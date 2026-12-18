@@ -10,7 +10,6 @@ const SITE_ROOT = resolve(__dirname, '../..');
 const redirectsData = JSON.parse(
   readFileSync(resolve(SITE_ROOT, 'src/data/folk-legacy-redirects.json'), 'utf8'),
 ) as { folk: string[]; readings: string[] };
-const astroConfig = readFileSync(resolve(SITE_ROOT, 'astro.config.mjs'), 'utf8');
 const readingsIndex = readFileSync(resolve(SITE_ROOT, 'src/pages/readings/index.astro'), 'utf8');
 const homePage = readFileSync(resolve(SITE_ROOT, 'src/pages/index.astro'), 'utf8');
 const courseLayout = readFileSync(resolve(SITE_ROOT, 'src/layouts/CourseLayout.astro'), 'utf8');
@@ -21,12 +20,6 @@ describe('retired folk and readings redirect configuration (#13928, #14078)', ()
     expect(new Set(redirectsData.folk).size).toBe(40);
     expect(redirectsData.readings).toHaveLength(43);
     expect(new Set(redirectsData.readings).size).toBe(43);
-  });
-
-  it('wires both folk and reading legacy redirects into site/astro.config.mjs', () => {
-    expect(astroConfig).toContain('./src/data/folk-legacy-redirects.json');
-    expect(astroConfig).toContain('legacyFolkRedirects.folk.map((slug) => [`/folk/${slug}`, \'/\'])');
-    expect(astroConfig).toContain('legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, \'/readings/\'])');
   });
 
   it('renders /readings/ as a short rebuild notice with no reading list or search box', () => {

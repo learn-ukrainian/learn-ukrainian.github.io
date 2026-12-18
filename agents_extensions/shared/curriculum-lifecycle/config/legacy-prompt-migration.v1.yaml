@@ -116,30 +116,6 @@ entries:
     owners: [CODE, CONFIG, PROMPT, POLICY]
     rationale_id: canonical-reference
     content_sha256: 8543f7b0a09ce9ffd246c5da45e3fe9455c151fd9b90055defa88c99610e0cc7
-  folk/preflight-readiness-audit-orchestrator.md:
-    operator_entry_point: false
-    disposition: retained-eval
-    owners: [CODE, CONFIG, POLICY, RETAIN-EVAL]
-    rationale_id: semantic-oracle
-    content_sha256: ee09b64f42951303426c988f5442259fd07c586850eab4f060a6fc7f88d8ba6f
-  folk/production-build-orchestrator.md:
-    operator_entry_point: false
-    disposition: reference-only
-    owners: [CODE, CONFIG, PROMPT, POLICY]
-    rationale_id: canonical-reference
-    content_sha256: 6d526cfccd3a9584787550d571a922a940fd081182f0a592549983d863f4da35
-  folk/quality-audit-orchestrator.md:
-    operator_entry_point: false
-    disposition: retained-eval
-    owners: [PROMPT, POLICY, RETAIN-EVAL]
-    rationale_id: semantic-oracle
-    content_sha256: b9ea5ec213986b8db743ad0681bb26227bcce5ac764b7e876857e722caa08f4e
-  folk/remediation-build-orchestrator.md:
-    operator_entry_point: false
-    disposition: reference-only
-    owners: [CODE, CONFIG, PROMPT, POLICY]
-    rationale_id: canonical-reference
-    content_sha256: 57fe0114dc4ee97aa51bd189df54bff5569ce343a81c495a8649f0df672fcfd2
   hist/suite-orchestrator.md:
     operator_entry_point: false
     disposition: reference-only
@@ -211,7 +187,7 @@ entries:
     disposition: reference-only
     owners: [REFERENCE]
     rationale_id: migration-index
-    content_sha256: ea939db56801c87dc8866ebb810160a5dc4437537bf236e154ecdbf7d7cb5648
+    content_sha256: a61e6f7f369b51fe5316216dc23384210af9649d7093be0679a0cd82261fa03e
   ruth/suite-orchestrator.md:
     operator_entry_point: false
     disposition: reference-only
@@ -235,7 +211,7 @@ entries:
     disposition: reference-only
     owners: [CODE, CONFIG, POLICY, REFERENCE]
     rationale_id: canonical-reference
-    content_sha256: da6d40893dfbae3f2a31cb5b7eab9129668542524123412e301c3ca44551f084
+    content_sha256: 00858f666bddee9531a4434bec5a4b48c0962a452b354baaf7e1cd1faab66011
   shared/repo-rules.md:
     operator_entry_point: false
     disposition: reference-only
@@ -253,7 +229,7 @@ entries:
     disposition: reference-only
     owners: [PROMPT, POLICY, REFERENCE]
     rationale_id: canonical-reference
-    content_sha256: 29f8e6f0fc03e17a84908e37418dc9be23bc420bc53e711e9e1750fb6c363639
+    content_sha256: 8dfd1333a209b90a2d79356595c9ee972446267ca1fcaba8d372879f72ca10bb
   shared/seminar-track-checklists.md:
     operator_entry_point: false
     disposition: reference-only

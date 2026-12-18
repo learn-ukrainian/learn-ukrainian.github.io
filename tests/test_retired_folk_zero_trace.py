@@ -12,6 +12,7 @@ import re
 import subprocess
 from collections.abc import Iterable
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -67,7 +68,7 @@ REFERENCE_EXCLUDES: tuple[str, ...] = (
 
 
 def _load_retired_redirects() -> dict[str, list[str]]:
-    return json.loads(REDIRECTS_PATH.read_text(encoding="utf-8"))
+    return cast(dict[str, list[str]], json.loads(REDIRECTS_PATH.read_text(encoding="utf-8")))
 
 
 def find_retired_paths(tracked_paths: Iterable[str]) -> list[str]:
@@ -90,6 +91,9 @@ def build_reference_pattern(slugs: Iterable[str]) -> str:
         rf"(?:^|[^a-z0-9-])(?:{escaped})(?:[^a-z0-9-]|$)|"
         r"(?:^|[^A-Za-z0-9_.-])/folk/[a-z]|"
         r"(?:plans|l2-uk-en|wiki|research|orchestrators)/folk\b|"
+        r"(?:^|[^A-Za-z0-9_.-])folk/(?:preflight-readiness-audit|production-build|quality-audit|remediation-build)-orchestrator\.md|"
+        r"poc-folk-lesson-design\.html|"
+        r"FOLK framing standard|"
         r"docs/folk-epic|folk-epic/|quick-ref/FOLK|seminar-folk"
     )
 
@@ -109,6 +113,9 @@ def test_retired_folk_and_reading_detector_catches_planted_regressions() -> None
     assert pattern.search("href='/folk/koliadky-shchedrivky/'")
     assert pattern.search("reading: duma-marusia-bohuslavka")
     assert pattern.search("see docs/folk-epic/rubric.md")
+    assert pattern.search("- `folk/production-build-orchestrator.md`")
+    assert pattern.search("- `docs/poc/poc-folk-lesson-design.html`")
+    assert pattern.search("Apply the FOLK framing standard as a hard gate.")
     assert not pattern.search("href='/folk/' and level='folk'")
 
 

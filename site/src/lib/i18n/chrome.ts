@@ -138,8 +138,6 @@ const en = {
     '93 released modules cover advanced syntax, register, professional communication, lexicology, and the B2 final exam.',
   'home.cardAtlasDesc':
     'A learner reference that goes beyond a lexicon: meanings, morphology, usage, etymology where available, and course links.',
-  'home.cardReadingsDesc':
-    'A searchable library of full primary-source texts that any seminar links into for close reading. Public-domain, verbatim, and sourced.',
   'home.courseMapHeading': 'Course Map',
   'home.courseMapBody':
     'Follow the core ladder from A1 through B2, or open the History and Biographies seminar tracks.',
@@ -240,9 +238,6 @@ const en = {
     'The primary-source anthology is being rebuilt from verified Ukrainian editions.',
   'readings.intro':
     'The earlier reading pages were retired with the old folklore course. A new anthology (Хрестоматія) is in preparation from named, verified Ukrainian editions.',
-  'readings.searchLabel': 'Search the reading reference',
-  'readings.searchPlaceholder': 'Search a text, genre, or author…',
-  'readings.empty': 'No matches. Try another word.',
 
   // Words of the Day hub chrome (#6711) — interface only; lemmas stay content.
   'wotd.subtitle': 'A daily Word Atlas pick capped to your current level.',
@@ -559,8 +554,6 @@ const uk: Record<ChromeKey, string> = {
     '93 випущені модулі охоплюють складний синтаксис, регістри, професійну комунікацію, лексикологію та фінальний іспит B2.',
   'home.cardAtlasDesc':
     'Довідник для учня, що виходить за межі словника: значення, морфологія, вживання, етимологія за наявності та посилання на курс.',
-  'home.cardReadingsDesc':
-    'Пошукова бібліотека повних текстів першоджерел, на які посилається будь-який семінар для детального читання. У суспільному надбанні, дослівно, із зазначеним джерелом.',
   'home.courseMapHeading': 'Карта програми',
   'home.courseMapBody':
     'Проходьте основні рівні від A1 до B2 або відкривайте семінарські напрями з історії та біографій.',
@@ -655,9 +648,6 @@ const uk: Record<ChromeKey, string> = {
     'Хрестоматію першоджерел перебудовуємо на основі перевірених українських видань.',
   'readings.intro':
     'Попередні сторінки для читання знято разом зі старим курсом фольклору. Нову хрестоматію готуємо на основі вивірених українських видань.',
-  'readings.searchLabel': 'Шукати у хрестоматії',
-  'readings.searchPlaceholder': 'Шукайте текст, жанр або автора…',
-  'readings.empty': 'Немає збігів. Спробуйте інше слово.',
 
   // Words of the Day hub chrome (#6711)
   'wotd.subtitle': 'Щоденна добірка слів з Атласу, обмежена вашим поточним рівнем.',

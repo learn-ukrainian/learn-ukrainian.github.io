@@ -9,7 +9,6 @@ The POC files are design intent, not source to copy:
 - `docs/poc/poc-site-design.html`
 - `docs/poc/poc-lesson-design.html`
 - `docs/poc/word-atlas/README.md`
-- `docs/poc/poc-folk-lesson-design.html`
 - `docs/poc/poc-lit-lesson-design.html`
 
 The post-foundation state contract is `docs/architecture/ui-template-state-spec.md`.
