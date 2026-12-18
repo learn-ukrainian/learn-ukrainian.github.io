@@ -60,6 +60,24 @@ texts:
     first_words: "В усному мовленні в кінці розповідного речення тон понижуємо."
     last_words: "у якому міститься суть запитання."
   supports: 'Grounds statement vs question intonation (S-102): tone falls at the end of a statement, rises at the end of a question, and the word carrying the question (here «Як») is made prominent.'
+- id: T-119
+  source:
+    table: textbooks
+    chunk_id: uni-ukrmova-sulm-attestation-vspu-2021_p0013
+  span:
+    first_words: "IV. За твердістю-м’якістю (палаталізація виникає внаслідок"
+    last_words: "ч’, ш’, дж’, ґ’, к’, х’, г’."
+  supports: >-
+    States that softening comes from an extra lift of the middle of the tongue towards the hard palate, and lists the
+    fully softened consonants (with с′, л′ and н′) and the partly softened ones (with в’, к’ and м’).
+- id: T-120
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0001_w001
+  span:
+    first_words: "Hi! — Привіт!"
+    last_words: "We use this word very often to greet our friends,"
+  supports: States that «Привіт!» is the basic informal "Hi!" in Ukrainian, used very often to greet friends.
 - id: T-110
   source:
     table: textbooks

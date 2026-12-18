@@ -71,7 +71,8 @@ lessons:
     learner tries it. Part 3 teaches П, И and В with print and sound so that «Привіт» is readable before the learner
     is asked to follow or answer it. These three are supported greeting letters; they are not part of the
     twelve-letter blending set that the first attempt draws on, and Lessons 2, 3 and 5 give В, И and П their
-    systematic teaching. «Привіт» is here as an attested first greeting (T-109, ULP 1-01); the PULS level list has no
+    systematic teaching. «Привіт» is here as an attested first greeting (T-109; ULP 1-01, T-120);
+    the PULS level list has no
     entry for it, and the State Standard 2024 has it in an A1 model for a short written message («Привіт із Києва»,
     section 1.3.1.1; the evidence pack quotes it directly, S-104, lines 348-351 of the standard text). Part 4 is a
     two-turn readable greeting. Part 5 rehearses, with support, every reading pattern the first attempt uses, on
@@ -111,7 +112,8 @@ lessons:
     the page offers no audio button and no "listen to this word" line for them. For the softer consonant in «сік»,
     «кіт», «сі», «кі» and «мі» the page gives the tongue cue worked out in s2, which follows the textbook description
     of softening: the middle of the tongue lifts further towards the hard palate, fully for с, л and н and only partly
-    for к and м (Гороф’янюк and others, 2021, p. 13; T-114, T-115). In s5 the learner hears «мама», «тато», «сумка»,
+    for к and м (Гороф’янюк and others, 2021, p. 13, T-119; T-114, T-115).
+    In s5 the learner hears «мама», «тато», «сумка»,
     «сестра» and «літак», all readable by then, and points to the letter for the place the page names; these words
     cover ten of the twelve letters. For Е and Н, which no readable recorded word models clearly, the learner sees the
     letter and says its sound from print, with no recording.
@@ -352,7 +354,7 @@ lessons:
       «лі-так» (V-130), «сум-ка» (V-131), and «се-стра» (sister, V-135), where consonants stand together. Four more
       words are worked on the page from letters already heard, with the meaning beside them. For «сік» (juice) and
       «кіт» (cat) the page first shows how to make the softer consonant: say the consonant while the middle of the
-      tongue lifts towards the roof of the mouth. The learner tries this first on л, comparing with the start of
+      tongue lifts towards the roof of the mouth (T-119). The learner tries this first on л, comparing with the start of
       «літак» (V-130), and then on н, which has no recording of its softer sound here. In «сік», the learner starts
       from the first sound of «сумка» (V-131), lifts the middle of the tongue for soft [с′], goes on to і for сі, and
       adds к. In «кіт», the learner starts from the last sound of «літак» (V-130), lifts the middle of the tongue a
@@ -379,6 +381,7 @@ lessons:
     - T-110
     - T-114
     - T-115
+    - T-119
     - V-123
     - V-124
     - V-125
@@ -401,11 +404,13 @@ lessons:
       sound of «прапор» (flag, V-152); И is heard as the stressed vowel of «дитина» (child, V-149), where the second и
       is marked; В is heard as the first sound of «валіза» (suitcase, V-142). In «валіза» the в is hard; before і it
       is partly softened ([в’], T-114). So the whole word «Привіт» (hi, V-101) plays first, and the page points to the
-      в before і. The learner makes it with the cue from s2: say в while the middle of the tongue lifts a little, and
+      в before і. The learner makes it with the cue from s2 (T-119):
+      say в while the middle of the tongue lifts a little, and
       go on to і. Only then does the learner read the greeting in two parts built from letters already known, при +
       віт, and hear the whole word again, with its stress mark from the word store on the second syllable. «Привіт» is
       a greeting (T-109), and an informal one: it is the basic informal "Hi!" of the first Ukrainian Lessons Podcast
-      lesson, "Informal Greetings in Ukrainian" (ULP 1-01). These three letters support the greeting only here; they
+      lesson, "Informal Greetings in Ukrainian" (ULP 1-01, T-120).
+      These three letters support the greeting only here; they
       are not part of the reading attempt in s6, and Lessons 2, 3 and 5 teach them systematically.
     introduces:
       letters: []
@@ -420,6 +425,8 @@ lessons:
     - T-109
     - T-114
     - T-117
+    - T-119
+    - T-120
     - S-104
     - V-101
     - V-142
@@ -436,6 +443,7 @@ lessons:
     evidence:
     - T-106
     - T-109
+    - T-120
     - V-101
     - V-133
     - V-134
@@ -612,6 +620,7 @@ lessons:
     evidence:
     - T-106
     - T-109
+    - T-120
     - V-101
     - V-133
     - V-134

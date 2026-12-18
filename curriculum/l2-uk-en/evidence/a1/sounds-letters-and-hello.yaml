@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: e5d093d3f17af8b42d3a61675bd76416fad521a1
+  mcp_commit: 6124cf996e4bd50b195e9b2b94a7c5a5174ea004
   overrides_sha256: 2d777b2f4f6b948e46aa1654f5c7b8febe87b865a34a25a23198ab092647bcba
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 78f97febaf858dae1e203670839a44db97a1ae376eb47d0d398c819d6eeb9fd5
+  sources_db: 08c2aef2cba4ca6177b02231505a458e78292e775574e9e7a6a1d8be7fce7f08
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 5b34d76f0ba543e64bbccd9a2d12842646a9b4620655d39ce85d2e7063358500
@@ -305,6 +305,43 @@ texts:
     section_id: 51411
   supports: 'Grounds statement vs question intonation (S-102): tone falls at the end of a statement, rises at the end of a
     question, and the word carrying the question (here «Як») is made prominent.'
+- id: T-119
+  quote: "IV. За твердістю-м’якістю (палаталізація виникає внаслідок \nдодаткового підняття середньої спинки язика в напрямі\
+    \ до твердого \nпіднебіння): \n1. М’який (палатальний): й; \n2. Пом’якшені (палаталізовані): д', т', з', с', ц', дз',\
+    \ л', н', р'; \n3. Напівпом’якшені (напівпалаталізовані): б’, п’, в’, м’, ф’, ж’, \nч’, ш’, дж’, ґ’, к’, х’, г’."
+  sha256: 5d48c589170693ed0f7c40928e7bf3b99d52c5f9fc7001c4368832f8872b9813
+  source:
+    author: Гороф’янюк та ін.
+    chunk_id: uni-ukrmova-sulm-attestation-vspu-2021_p0013
+    file: uni-ukrmova-sulm-attestation-vspu-2021
+    grade: university
+    kind: textbook
+    page: 13
+    row_sha256: 0626973e83c26e23e56ee52121b58e53a459b2df64e542fd8ae80dd5977e8682
+    section_id: 55385
+  supports: States that softening comes from an extra lift of the middle of the tongue towards the hard palate, and lists
+    the fully softened consonants (with с′, л′ and н′) and the partly softened ones (with в’, к’ and м’).
+- id: T-120
+  quote: 'Hi! — Привіт!
+
+    As I mentioned in the podcast, I met with my                  The basic informal “Hi!” in Ukrainian is:
+
+    friends in Shevchenko park in Ки́їв; we had
+
+    some ice cream — моро́зиво. Here is how our                                             Приві́т!
+
+    conversations started:                                        We use this word very often to greet our friends,'
+  sha256: 9737211ad4eaca8d7a1c6451868b14b4a6c428e2af01b111d54888750dbb5c2d
+  source:
+    author: Ukrainian Lessons Podcast
+    chunk_id: ulp-1-00-lesson-notes_l0001_w001
+    file: ulp-1-00-lesson-notes
+    grade: ''
+    kind: textbook
+    page: null
+    row_sha256: fdeae961eb4af3a1eed4bbb3ee94a23cf39126e488a7822c14a10ca7c6836c78
+    section_id: null
+  supports: States that «Привіт!» is the basic informal "Hi!" in Ukrainian, used very often to greet friends.
 - id: T-110
   quote: 'Прочитай літери в пазлах, склади слова.
 
