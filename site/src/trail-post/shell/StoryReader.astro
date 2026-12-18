@@ -122,10 +122,10 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
         <blockquote><Passage parts={story.sentence} /></blockquote>
         <p>{story.attribution}</p>
       </div>
-      {next && <section id="next">
-        <h2><a href={next.href}>{nextTitle}</a></h2>
+      {next && <>
+        <h2 id="next"><a href={next.href}>{nextTitle}</a></h2>
         {next.body && <Fragment set:html={next.body.join('')} />}
-      </section>}
+      </>}
     </div>
     <div class="wrap exercises">
       <details class="fold" id="practice"><summary>{practice}</summary>

@@ -161,10 +161,10 @@ test.describe('isolated static rendering of the same routes with published recor
       ['fixture', 'Test reader', 0],
     ] as const) {
       const href = '/bio/' + slug + '/';
-      const link = page.locator('#next h2 a');
+      const link = page.locator('.notes > h2#next a');
       await expect(link).toHaveText('Далі — ' + title);
       await expect(link).toHaveAttribute('href', href);
-      await expect(page.locator('#next p')).toHaveCount(paragraphs);
+      await expect(page.locator('.notes > #next ~ p')).toHaveCount(paragraphs);
       await page.locator('#contents').click();
       const contents = page.locator('#index a[href^="/bio/"]');
       await expect(contents).toHaveText('Далі — ' + title);
