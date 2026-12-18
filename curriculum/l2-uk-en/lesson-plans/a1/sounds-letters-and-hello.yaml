@@ -9,20 +9,21 @@ subtitle: First letters and sounds, first blended words, and a first readable gr
 focus: Letters and sounds first for a learner with no Ukrainian — А, М, Т, О to a first blend and the worked
   words мама and тато, then У, Е, І, Н, К, Л, С, Р with modelled examples — followed by the supported greeting
   letters П, И, В so that «Привіт» can be read, heard and answered in a two-turn greeting, and an unaided
-  first reading attempt on unseen items made from the twelve blending letters.
+  first reading attempt on unseen items made only from the blending letters.
 overview_en: >-
-  Hear and see your first Ukrainian letters and sounds: А, М, Т and О first, joined into syllables and into the
-  words «мама» (mum) and «тато» (dad), with recordings by Anna Ohoiko. Then meet У, Е, І, Н, К, Л, С and Р, each
-  with an example you hear before you try it, and read short words such as «літак» (airplane), «сумка» (bag),
-  «сестра» (sister) and «кіт» (cat). Three more letters, П, И and В, let you read «Привіт» (hi), so you can follow a
-  two-line greeting and say hi back. At the end, read a few new syllables and words on your own, then listen
-  to their sounds and read again.
+  Ukrainian letters stand for sounds, and sounds join into syllables and words. This lesson starts from zero: four
+  letters, А, М, Т and О, are already enough for «мама» (mum) and «тато» (dad), which you hear recorded by Anna
+  Ohoiko. Eight more letters, У, Е, І, Н, К, Л, С and Р, bring short words such as «літак» (airplane), «сумка» (bag),
+  «сестра» (sister) and «кіт» (cat) within reach, and you hear each letter in a recording before you read it. Three
+  extra letters, П, И and В, complete «Привіт» (hi), the greeting two friends exchange in this lesson and the one you
+  answer yourself. The last part has a few syllables and words you have not seen before. They show how far your
+  reading already takes you, and the recordings that help with them come afterwards.
 objectives:
 - Hear the sound of each of the twelve blending letters and find the letter that makes it.
 - Join sounds into syllables and syllables into short words, including words of two and three syllables and
   words with two consonants together.
 - Read «Привіт», follow a two-line greeting, and say hi back.
-- Read new syllables and words built from the twelve blending letters on your own.
+- Read new syllables and words built only from blending letters you have learned, on your own.
 connects_to:
 - whole-alphabet
 prerequisites: []
@@ -39,7 +40,9 @@ changelog:
   later qualifying point; the supported pass through all 33 letters moves to Lesson 2.
   Independent advisory corrections before the plan review: the worked blend of W-101 joins its two different
   syllables; every letter has a model heard in an existing recording (W-359 and W-364 join the worked words), and
-  words without a recording promise none; the first attempt scores letter sounds in order, not stress or meaning.'
+  words without a recording promise none; recordings play whole and the page says where to listen; the first
+  attempt scores letter sounds in order, not stress or meaning, and reports transfer for the eleven letters its
+  items contain.'
 arc_ref:
   level: a1
   position: 1
@@ -55,19 +58,18 @@ lessons:
   job: Read and sound out short syllables and words built from your first twelve Ukrainian letters, and read
     and answer a first greeting.
   rationale: >-
-    The learner starts with no Ukrainian, so the lesson starts with letters and sounds (owner decision C-11882).
-    Each part names what the learner already has from earlier parts — sound, print and meaning — and adds one
-    new thing on top of it. Part 1 teaches А, М, Т and О with print and sound and reaches a first blend and the
-    worked words «мама» and «тато». Part 2 adds the other eight blending letters, У, Е, І, Н, К, Л, С and Р,
-    each with a modelled example before the learner tries it. Part 3 teaches П, И and В with print and sound so
-    that «Привіт» is readable before the learner is asked to follow or answer it. These three are supported
-    greeting letters; they are not part of the twelve-letter blending set that the first attempt assesses, and
-    Lessons 2, 3 and 5 give В, И and П their systematic teaching. Part 4 is a two-turn readable greeting.
-    Part 5 rehearses, with support, every reading pattern the first attempt uses, on teaching examples only:
-    open syllables (ма, мо, та, то, су, лу, но, не, ка, ра), softening before і (лі, мі, сі, кі), closed words (кіт, сік),
-    two-syllable words (мама, тато, літак), a three-syllable word (молоко) and words with two consonants together
-    (сумка, метро, сестра), plus pointing to a letter from its sound.
-    Part 6 is the unaided first reading attempt.
+    The learner starts with no Ukrainian, so the lesson starts with letters and sounds (owner decision C-11882). Each
+    part names what the learner already has from earlier parts — sound, print and meaning — and adds one new thing on
+    top of it. Part 1 teaches А, М, Т and О with print and sound and reaches a first blend and the worked words «мама»
+    and «тато». Part 2 adds the other eight blending letters, У, Е, І, Н, К, Л, С and Р, each with a modelled example
+    before the learner tries it. Part 3 teaches П, И and В with print and sound so that «Привіт» is readable before
+    the learner is asked to follow or answer it. These three are supported greeting letters; they are not part of the
+    twelve-letter blending set that the first attempt draws on, and Lessons 2, 3 and 5 give В, И and П their
+    systematic teaching. Part 4 is a two-turn readable greeting. Part 5 rehearses, with support, every reading pattern
+    the first attempt uses, on teaching examples only: open syllables (ма, мо, та, то, су, лу, но, не, ка, ра),
+    softening before і (лі, мі, сі, кі), closed words (кіт, сік), two-syllable words (мама, тато, літак), a
+    three-syllable word (молоко) and words with two consonants together (сумка, метро, сестра), plus pointing to a
+    letter from its sound. Part 6 is the unaided first reading attempt.
 
     The check-in, the name exchange, the formal meeting and the ти/ви register contrast are not in this
     lesson: their words contain letters that are not taught yet. The five-action conversation check (A1 plan,
@@ -75,41 +77,53 @@ lessons:
     phrase it scores has been taught and is readable. The supported pass through all 33 letters belongs to
     Lesson 2.
 
-    Audio. The open syllables and «лі» above are heard inside a recording: «ма» in «мама» (V-133); «та» and «то»
-    in «тато» (V-134); «мо» at the start of «морква» (V-126); «су» and «ка» in «сумка» (V-131); «лу» in «яблуко»
-    (V-160); «но» at the start of «ножиці» (V-127); «не», stressed, in «енергія» (V-124); «ра», stressed, in «сестра»
-    (V-135); «лі» at the start of «літак» (V-130). Whole-word recordings
-    exist for «мама», «тато», «літак», «сумка», «сестра» (V-135) and «Привіт» (V-101). «Кіт», «сік», «молоко» and
-    «метро», and the syllables «мі», «сі», «кі», have no recording in the evidence pack. They are worked on the
-    page from the recorded sound of each letter, and the page offers no audio button and no "listen to this word"
-    line for them. The cue words that carry a letter sound (such as «морква» and «ножиці») are heard with their
-    English meaning; the learner is not asked to read them, because many contain letters not taught yet.
+    Audio. Every recording plays whole, exactly as the evidence pack cites it, and the page says in plain English
+    where in it to listen. The page never offers a single sound or syllable as a clip of its own. In the recordings
+    for the blending letters a vowel is said first and then its example word; a consonant recording says the letter
+    name first, so the learner listens for the named place in the example word that follows. The open syllables and
+    «лі» above are heard this way: «ма» in «мама» (V-133); «та» and «то» in «тато» (V-134); «мо» at the start of
+    «морква» (V-126); «су» and «ка» in «сумка» (V-131); «лу» in «яблуко» (V-160); «но» at the start of «ножиці»
+    (V-127); «не», stressed, in «енергія» (V-124); «ра», stressed, in «сестра» (V-135); «лі» at the start of «літак»
+    (V-130). Whole-word recordings exist for «мама», «тато», «літак», «сумка», «сестра» (V-135) and «Привіт» (V-101);
+    in V-130 and V-131 the word follows the letter name. «Кіт», «сік», «молоко» and «метро», and the syllables «мі»,
+    «сі», «кі», have no recording in the evidence pack. They are worked on the page from letters already heard, and
+    the page offers no audio button and no "listen to this word" line for them. The cue words that carry a letter
+    sound (such as «морква» and «ножиці») are heard with their English meaning; the learner is not asked to read them,
+    because many contain letters not taught yet.
 
-    First-attempt protocol (not printed on the learner page): the nine held-out items in s6.task.learner_reads
-    are the syllables «ну, ні, на, нан, нун» (T-110) and «ла» (T-111) and the words «ніс» (T-111), «море» (T-112)
-    and «місто» (T-113). Before s6 none of them is printed as a reading item, sounded out or pointed out in a
-    recording, and the three words do not appear at all. Each item uses only the twelve blending letters and the
-    operations taught in s1, s2 and s5: hard consonant plus vowel, softening before і, closed syllables,
-    two-syllable words and two consonants together. Before the first try the page shows only the print and plain
-    English instructions, with no audio, stress marks, translations or models. Vocabulary (Slovnyk) and resource
-    (Resursy) entries for «ніс», «море», «місто» and V-136 stay hidden until the first attempt is recorded.
+    First-attempt protocol (not printed on the learner page): the nine held-out items in s6.task.learner_reads are the
+    syllables «ну, ні, на, нан, нун» (T-110) and «ла» (T-111) and the words «ніс» (T-111), «море» (T-112) and «місто»
+    (T-113). Before s6 none of them is printed as a reading item, sounded out or pointed out in a recording, and the
+    three words do not appear at all. Each item uses only blending letters and the operations taught in s1, s2 and s5:
+    hard consonant plus vowel, softening before і, closed syllables, two-syllable words and two consonants together.
+    Before the first try the page shows only the print and plain English instructions, with no audio, stress marks,
+    translations or models. Vocabulary (Slovnyk) and resource (Resursy) entries for «ніс», «море», «місто» and V-136
+    stay hidden until all nine first readings are recorded, and no other resource line names a held-out item. The
+    rendered lesson has to show that the page, the workbook, the other tabs and the captions keep to this.
 
-    First-attempt scoring (not printed on the learner page): score each of the nine items once, on the first
-    reading, as decoded or not decoded. An item is decoded when every letter gets its taught sound, in print order,
-    and the sounds are joined into one syllable or word. A wrong, missing, added or swapped sound, or sounds said
-    one by one and never joined, is not decoded; write down which letter or join failed. Stress does not change the
-    result, because the print carries no stress mark. Meaning does not change the result, because no meaning is
-    asked. A hard consonant where a softer one is taught before і («ні», «ніс», «місто») is written down as a
-    separate pronunciation note and does not change the result. Report the number decoded out of nine with the
-    notes; the pass mark belongs to the pilot rubric (A1 plan, open item P1). The supported retry is recorded
-    separately and never replaces the first result.
+    First-attempt scoring (not printed on the learner page): score each of the nine items once, on the first reading,
+    as decoded or not decoded. An item is decoded when every letter gets its taught sound, in print order, and the
+    sounds are joined into one syllable or word. A wrong, missing, added or swapped sound, or sounds said one by one
+    and never joined, is not decoded; write down which letter or join failed. Stress does not change the result,
+    because the print carries no stress mark. Meaning does not change the result, because no meaning is asked. A hard
+    consonant where a softer one is taught before і («ні», «ніс», «місто») is written down as a separate pronunciation
+    note and does not change the result. Report the number decoded out of nine with the notes. The nine items contain
+    eleven of the twelve blending letters and no К, so the result shows transfer for those eleven letters only; К is
+    taught in s2 and rehearsed with support in s5, and this attempt says nothing about it; the pass mark belongs to
+    the pilot rubric (A1 plan, open item P1). The supported retry covers every item marked not decoded, whichever way
+    it failed; it is recorded separately and never replaces the first result.
 
-    Feedback starts only after all nine first readings are recorded. «Місто» has its own recording (V-136). The
-    other eight items have none, so the page shows the syllable split and plays the recorded sounds they are made
-    of: the vowels (V-121 to V-125); hard [н] at the start of «ножиці» (V-127) for «ну», «на», «нан» and «нун»;
-    soft [н′] at the end of «день» (V-102) for «ні» and «ніс»; hard [л] in «яблуко» (V-160) for «ла»; [с] at the
-    start of «сумка» (V-131) for «ніс»; and «мо» at the start of «морква» (V-126) with [р] at the start of «риба»
-    (V-132) for «море», split мо-ре. The learner then reads again.
+    Feedback starts only after all nine first readings are recorded. «Місто» has its own recording in the evidence
+    pack (V-136), which plays whole. The pack holds no recording of the other eight items, so for each of them the
+    page shows the letters and the syllable split, replays whole recordings the learner already knows, and says where
+    to listen; the learner does the joining. The course sound index also lists a recording of «ні»; it is not in this
+    pack and the lesson does not promise it. Where to listen: «ну», the first sound of «ножиці» (V-127) and the У said
+    at the start of V-123; «на», the end of «Україна» (V-123); «нан», the same «на» and then the last sound of
+    «телефон» (V-128); «нун», the first sound of «ножиці», У, and the last sound of «телефон»; «ні», the soft last
+    sound of «Добрий день» (V-102) and the І said at the start of V-125; «ніс», the same two and then the last sound
+    of «ананас» (V-121); «ла», the hard [л] in «яблуко» (V-160) and the А said at the start of V-121; «море», split
+    мо-ре, the start of «морква» (V-126), the first sound of «риба» (V-132) and the Е said at the start of V-124. The
+    learner then reads the marked items again.
   inventory:
     phonetics:
       letters:
@@ -235,16 +249,16 @@ lessons:
   - id: s1
     kind: teach
     teach: >-
-      Earlier knowledge: none; the learner has no Ukrainian sound, print or meaning yet. Part 1 shows that a
-      letter stands for a sound (T-101) and teaches four letters with print and sound. The vowels А and О are
-      heard at the start of V-121 and V-122; the consonants М and Т are heard as the first sound of «морква»
-      (carrot, V-126) and «телефон» (telephone, V-128), so the learner hears the sound, not the letter name
-      (T-102). Only then are sounds joined (T-110), using these four letters and no others. First м + а = ма, and
-      ма + ма = «мама» (mum, V-133). Then т + а = та and т + о = то, and та + то = «тато» (dad, V-134). The learner
-      hears each syllable inside the whole-word recording, with the English meaning beside the word. The accent
-      mark on these words shows the syllable said with more force (T-117, S-101). The learner then reads ма, та,
-      то, «мама» and «тато» with the two word recordings available, and reads мо, heard at the start of «морква»
-      (V-126).
+      Earlier knowledge: none; the learner has no Ukrainian sound, print or meaning yet. Part 1 shows that a letter
+      stands for a sound (T-101) and teaches four letters with print and sound. The vowels А and О are said at the
+      start of V-121 and V-122. The recordings for М and Т say the letter name and then a word; each plays whole, and
+      the learner is told to listen for the first sound of «морква» (carrot, V-126) and «телефон» (telephone, V-128),
+      because the letter stands for that sound and not for its name (T-102). Only then are sounds joined (T-110),
+      using these four letters and no others. First м + а = ма, and ма + ма = «мама» (mum, V-133). Then т + а = та and
+      т + о = то, and та + то = «тато» (dad, V-134). The learner hears each syllable inside the whole-word recording,
+      with the English meaning beside the word. The accent mark on these words shows the syllable said with more force
+      (T-117, S-101). The learner then reads ма, та, то, «мама» and «тато» with the two word recordings available, and
+      reads мо, heard at the start of «морква» (V-126).
     introduces:
       letters:
       - А
@@ -274,21 +288,21 @@ lessons:
   - id: s2
     kind: teach
     teach: >-
-      Earlier knowledge: from s1 the sounds and print of А, О, М and Т, joining a consonant to a vowel, and the
-      words «мама» and «тато» with their meanings. Part 2 adds eight letters, each heard before the learner reads
-      it. The vowels У, Е and І are heard at the start of V-123, V-124 and V-125. The consonants Н, К, С and Р are
-      heard as the first sound of «ножиці» (scissors, V-127), «книжка» (book, V-129), «сумка» (bag, V-131) and
-      «риба» (fish, V-132); hard [л] is heard before у in «яблуко» (apple, V-160). Each letter then appears in a
-      syllable that the learner hears inside a recording before reading it: но in «ножиці» (V-127), су and ка in
-      «сумка» (V-131), лу in «яблуко» (V-160), the stressed не in «енергія» (energy, V-124), and the stressed ра
-      in «сестра» (V-135). A consonant before і sounds
-      softer (T-114, T-115): лі is heard at the start of «літак» (airplane, V-130), and soft [н′] is heard at the
-      end of «день» (day) in V-102, where only the sound is used and the spelling comes later. Three worked words
-      built only from taught letters have whole-word recordings: «лі-так» (V-130), «сум-ка» (V-131), and «сест-ра»
-      (sister, V-135), where consonants stand together. Four more words are worked on the page from the recorded
-      sound of each letter, with the meaning beside them: «кіт» (cat) and «сік» (juice), with the softer consonant
-      before і, then «мо-ло-ко» (milk) and «мет-ро» (metro). These four have no word recording and the page does
-      not offer one.
+      Earlier knowledge: from s1 the sounds and print of А, О, М and Т, joining a consonant to a vowel, and the words
+      «мама» and «тато» with their meanings. Part 2 adds eight letters, each heard before the learner reads it. The
+      vowels У, Е and І are heard at the start of V-123, V-124 and V-125. The consonants Н, К, С and Р, after the
+      letter name in each recording, are heard as the first sound of «ножиці» (scissors, V-127), «книжка» (book,
+      V-129), «сумка» (bag, V-131) and «риба» (fish, V-132); hard [л] is heard before у in «яблуко» (apple, V-160).
+      Each letter then appears in a syllable. The whole recording plays again, and the page says where in the word to
+      listen, before the learner reads it: но in «ножиці» (V-127), су and ка in «сумка» (V-131), лу in «яблуко»
+      (V-160), the stressed не in «енергія» (energy, V-124), and the stressed ра in «сестра» (V-135). A consonant
+      before і sounds softer (T-114, T-115): лі is heard at the start of «літак» (airplane, V-130), and soft [н′] is
+      the last sound of «Добрий день» (hello, V-102); the whole phrase plays, the learner listens for its end, and
+      reading the phrase comes later. Three worked words built only from taught letters have whole-word recordings:
+      «лі-так» (V-130), «сум-ка» (V-131), and «сест-ра» (sister, V-135), where consonants stand together. Four more
+      words are worked on the page from letters already heard, with the meaning beside them: «кіт» (cat) and «сік»
+      (juice), with the softer consonant before і, then «мо-ло-ко» (milk) and «мет-ро» (metro). These four have no
+      word recording and the page does not offer one.
     introduces:
       letters:
       - У
@@ -326,14 +340,14 @@ lessons:
   - id: s3
     kind: teach
     teach: >-
-      Earlier knowledge: from s1 and s2 the twelve blending letters with their sounds, blending into syllables
-      and words, and the stress mark. Part 3 teaches three greeting letters so that «Привіт» can be read. П is
-      heard as the first sound of «прапор» (flag, V-152); И is heard as the stressed vowel of «дитина»
-      (child, V-149); В is heard as the first sound of «валіза» (suitcase, V-142). The learner then reads the
-      greeting in two parts built from letters already known: при + віт, and hears the whole word «Привіт»
-      (hi, V-101), with its stress mark from the word store on the second syllable. «Привіт» is an informal greeting
-      (T-109, X-101). These three letters support the greeting only here; they are not part of the
-      reading attempt in s6, and Lessons 2, 3 and 5 teach them systematically.
+      Earlier knowledge: from s1 and s2 the twelve blending letters with their sounds, blending into syllables and
+      words, and the stress mark. Part 3 teaches three greeting letters so that «Привіт» can be read. Each recording
+      plays whole, and the learner listens inside its example word. П is heard as the first sound of «прапор» (flag,
+      V-152); И is heard as the stressed vowel of «дитина» (child, V-149); В is heard as the first sound of «валіза»
+      (suitcase, V-142). The learner then reads the greeting in two parts built from letters already known: при + віт,
+      and hears the whole word «Привіт» (hi, V-101), with its stress mark from the word store on the second syllable.
+      «Привіт» is an informal greeting (T-109, X-101). These three letters support the greeting only here; they are
+      not part of the reading attempt in s6, and Lessons 2, 3 and 5 teach them systematically.
     introduces:
       letters: []
       grammar: []
@@ -375,6 +389,7 @@ lessons:
     - T-110
     - T-114
     - T-115
+    - V-102
     - V-121
     - V-122
     - V-123
@@ -426,16 +441,17 @@ lessons:
       action: respond
       context_en: >-
         You know twelve Ukrainian letters and how their sounds join into syllables and words. Here are a few
-        syllables and words you have not seen before, made only from those twelve letters.
+        syllables and words you have not seen before, made only from letters you know.
       instruction_en: >-
-        Read each syllable and word aloud on your own. After you have read them all, listen to the sounds they are
-        made of and read any tricky ones again.
+        Read each syllable and word aloud on your own. After you have read them all, play the
+        recordings, listen for the place the page points to, and read the tricky ones again.
       response_mode: spoken
       success_criteria_en:
       - On your first try, before you hear anything, you give every letter the sound you learned, in order, and join
         the sounds into one syllable or word.
       - Any stress is fine, because no stress mark is shown, and you do not need to know what the words mean.
-      - After listening, you read again any syllable or word where you gave a letter a different sound.
+      - After listening, you read again any syllable or word where a sound was different, missing, extra or out of
+        order, or where the sounds did not join into one.
       learner_reads:
       - ref: T-110
         words:
@@ -466,7 +482,7 @@ lessons:
       sound is the О sound for s1.
   - evidence: V-126
     use: Anna Ohoiko alphabet recording for consonant М (says the letter name and «морква», 0.0 to 2.07 s); the
-      first sound of «морква» is the М sound, and its start models «мо» in s1 and in feedback on «море».
+      first sound of «морква» is the М sound, and its start models «мо» in s1.
   - evidence: V-128
     use: Anna Ohoiko alphabet recording for consonant Т (says the letter name and «телефон», 0.0 to 1.95 s); the
       first sound of «телефон» is the Т sound for blending.
@@ -497,10 +513,10 @@ lessons:
       first sound of «риба» is the Р sound for blending.
   - evidence: V-160
     use: Anna Ohoiko alphabet recording for letter Я with «яблуко» (0.0 to 2.19 s); the hard [л] heard before у
-      is the hard Л; it models «лу» in s2 and is the cue for feedback on «ла».
+      is the hard Л; it models «лу» in s2.
   - evidence: V-102
-    use: Standalone Anna Ohoiko recording of «Добрий день.» (0.0 to 1.28 s); only the soft final [н′] of
-      «день» is used, as a sound cue in s2 and in feedback on «ні» and «ніс».
+    use: Standalone Anna Ohoiko recording of «Добрий день.» (0.0 to 1.28 s); the whole phrase plays, and its last sound
+      is the soft [н′] to listen for in s2.
   - evidence: V-135
     use: Standalone Anna Ohoiko recording of the worked word «сестра» (0.0 to 1.02 s).
   - evidence: V-152
