@@ -387,6 +387,8 @@ def validate_track(
     plan_dir = find_plan_dir(owner_level)
 
     if not plan_dir:
+        if not slugs:
+            return [], 0
         errors.append(f"[{level}] Plan directory not found: {PLANS_DIR / owner_level}")
         return errors, 0
 

@@ -52,9 +52,10 @@ describe('public track visibility (#13937)', () => {
     for (const id of PUBLIC_TRACK_IDS) {
       expect(hrefs, `home page missing public track /${id}/`).toContain(`/${id}/`);
     }
-    for (const surface of ['/practice/', '/lexicon/', '/readings/']) {
+    for (const surface of ['/practice/', '/lexicon/']) {
       expect(hrefs, `home page missing public surface ${surface}`).toContain(surface);
     }
+    expect(hrefs, 'home page must not link retired /readings/ surface').not.toContain('/readings/');
 
     // No unlinked planned track rows or hidden-track mentions on the home page.
     const mapItems = [...doc.querySelectorAll('.track-inventory-grid li')];
@@ -99,6 +100,7 @@ describe('public track visibility (#13937)', () => {
       const hrefs = [...containerEl!.querySelectorAll('a[href]')].map((a) => a.getAttribute('href') ?? '');
       const hiddenHrefs = hrefs.filter((href) => isHiddenTrackPath(href));
       expect(hiddenHrefs, `${selector} leaked hidden track links`).toEqual([]);
+      expect(hrefs, `${selector} must not link retired /readings/ surface`).not.toContain('/readings/');
     }
   });
 

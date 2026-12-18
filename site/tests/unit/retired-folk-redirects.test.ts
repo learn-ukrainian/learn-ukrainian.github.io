@@ -12,6 +12,8 @@ const redirectsData = JSON.parse(
 ) as { folk: string[]; readings: string[] };
 const astroConfig = readFileSync(resolve(SITE_ROOT, 'astro.config.mjs'), 'utf8');
 const readingsIndex = readFileSync(resolve(SITE_ROOT, 'src/pages/readings/index.astro'), 'utf8');
+const homePage = readFileSync(resolve(SITE_ROOT, 'src/pages/index.astro'), 'utf8');
+const courseLayout = readFileSync(resolve(SITE_ROOT, 'src/layouts/CourseLayout.astro'), 'utf8');
 
 describe('retired folk and readings redirect configuration (#13928, #14078)', () => {
   it('lists all 40 retired folk slugs and 43 retired reading slugs without duplicates', () => {
@@ -32,5 +34,11 @@ describe('retired folk and readings redirect configuration (#13928, #14078)', ()
     expect(readingsIndex).not.toContain('data-reading');
     expect(readingsIndex).not.toContain('id="readings-q"');
     expect(readingsIndex).not.toContain('getCollection');
+  });
+
+  it('removes retired /readings/ card from home page and header menu from CourseLayout (defect class: retired_readings_nav_leak)', () => {
+    expect(homePage).not.toContain('href="/readings/"');
+    expect(homePage).not.toContain('home.cardReadingsDesc');
+    expect(courseLayout).not.toContain("href: '/readings/'");
   });
 });

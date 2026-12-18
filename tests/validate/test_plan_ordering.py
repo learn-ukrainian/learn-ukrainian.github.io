@@ -43,6 +43,14 @@ def test_parallel_level_reports_missing_base_directory(tmp_path, monkeypatch):
     assert fixes == 0
 
 
+def test_empty_track_allows_missing_plan_directory_without_error(tmp_path, monkeypatch):
+    """Defect class: retired/empty in-preparation tracks with modules=[] fail plan ordering when plans/<track> is removed."""
+    monkeypatch.setattr(validator, "PLANS_DIR", tmp_path)
+    issues, fixes = validator.validate_track("folk", [])
+    assert issues == []
+    assert fixes == 0
+
+
 def test_parallel_level_checks_selected_metadata_only(tmp_path, monkeypatch):
     base_dir = tmp_path / "b2"
     base_dir.mkdir()
