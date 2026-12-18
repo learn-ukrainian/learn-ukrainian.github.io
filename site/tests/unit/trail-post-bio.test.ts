@@ -68,12 +68,17 @@ test('biography text, source links and dictionary indices survive conversion of 
   const prose = paragraphs.map((p) =>
     p.text.map((t) => (typeof t === 'string' ? t : t.label)).join(''),
   );
-  // SHA-256 of JSON.stringify([...document.querySelectorAll('.par p')].map(p => p.textContent)) in v3.
+  // From the approved page, in document order, with no whitespace normalization.
+  // JSON.stringify([...document.querySelectorAll('.par p')].map(p => p.textContent))
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'cb71a8a2e7724e131bb99c3ffbd559a5971caea1901856c5fa87ca3dc3b87f96',
+    '9d3a0ae4d985f04e50019579268325ba359e55f52ee7d5d0a87bbf302d41dfd2',
   );
-  expect(paragraphs).toHaveLength(68);
-  expect(story.glossary).toHaveLength(21);
+  expect(paragraphs).toHaveLength(88);
+  expect(story.glossary).toHaveLength(22);
+  expect(story.stops).toHaveLength(45);
+  for (const stop of story.stops) {
+    if (stop.pin >= 0) expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
+  }
   expect(() => validateReferences({ ...story, glossary: [] })).toThrow(/Missing word/);
   expect(() =>
     validateReferences({ ...story, years: [{ ...story.years[0], paragraph: 999 }] }),
@@ -87,7 +92,9 @@ test('photographs retain both display densities and their licence with no oversi
   const files = imagesFor({ ...story, slug: 'test', published: true, person: 10 });
   expect(files).toHaveLength(8);
   for (const [i, picture] of [story.opening, ...story.pictures].entries()) {
-    expect(picture.credit).toMatch(/Public domain|CC BY-SA 4.0/);
+    expect(picture.credit).toContain(
+      i === 0 ? 'Суспільне надбання (PD-US-expired)' : 'CC BY-SA 4.0',
+    );
     for (const scale of [1, 2]) {
       const file = files[2 * i + scale - 1];
       expect(await sharp(join(root, file)).metadata()).toMatchObject({

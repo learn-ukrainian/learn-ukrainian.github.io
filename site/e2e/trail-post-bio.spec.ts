@@ -214,9 +214,9 @@ test.describe('isolated static rendering of the same routes with published recor
             await checkPage(page, theme);
             await expect(page.locator('h1')).toHaveText(first ? 'Данило Романович' : 'Test reader');
             await expect(page.locator('.chapter')).toHaveCount(first ? 9 : 2);
-            await expect(page.locator('.par')).toHaveCount(first ? 68 : 2);
+            await expect(page.locator('.par')).toHaveCount(first ? 88 : 2);
             await expect(page.locator('.dates li')).toHaveCount(first ? 12 : 1);
-            await expect(page.locator('.tree a')).toHaveCount(first ? 6 : 2);
+            await expect(page.locator('.tree a')).toHaveCount(first ? 7 : 2);
             for (const part of [
               '.front',
               '#atlas',
@@ -264,7 +264,7 @@ test.describe('isolated static rendering of the same routes with published recor
               (id) => {
                 location.hash = id;
               },
-              first ? 'a30' : 'a7',
+              first ? 'a41' : 'a7',
             );
             await expect(page.locator('#town')).toHaveText(first ? 'Волга' : 'A');
             if (width === 390) await page.locator('.maphead').click();
