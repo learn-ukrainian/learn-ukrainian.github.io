@@ -52,17 +52,23 @@ describe("Noto Sans self-hosted (no Google Fonts runtime)", () => {
     expect(css).toContain("@fontsource/noto-sans/700.css");
   });
 
-  test("Fontsource weight CSS ships Cyrillic unicode-range for Ukrainian glyphs", () => {
-    const weightCss = resolve(
-      process.cwd(),
-      "node_modules/@fontsource/noto-sans/400.css",
-    );
-    expect(existsSync(weightCss)).toBe(true);
-    const css = readFileSync(weightCss, "utf8");
-    expect(css).toContain("noto-sans-cyrillic-400-normal");
-    // Cyrillic block is typically listed after combining marks (e.g. U+0301,…).
-    expect(css).toMatch(/unicode-range:[^;]*U\+0400-045F/i);
-  });
+  test.each(["400", "400-italic", "600", "700"])(
+    "Fontsource %s keeps the acute and Ukrainian letters in the same Cyrillic face",
+    (variant) => {
+      const css = readFileSync(
+        resolve(process.cwd(), `node_modules/@fontsource/noto-sans/${variant}.css`),
+        "utf8",
+      );
+      const [weight, style = "normal"] = variant.split("-");
+      const face = css.split("@font-face").find((block) =>
+        block.includes(`noto-sans-cyrillic-${weight}-${style}.woff2`),
+      );
+      const range = face?.match(/unicode-range:([^;]+)/i)?.[1];
+      expect(range).toContain("U+0301");
+      expect(range).toContain("U+0400-045F");
+      expect(range).toContain("U+0490-0491");
+    },
+  );
 
   test.skipIf(collectFiles(DIST_DIR, new Set([".css", ".html"])).length === 0)(
     "built dist CSS/HTML has no Google Fonts host references when dist/ is present",
