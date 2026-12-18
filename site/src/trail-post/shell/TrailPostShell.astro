@@ -19,9 +19,6 @@ interface Props {
 const { title, section, marks = [] } = Astro.props;
 const path = Astro.url.pathname;
 const menu = buildTrailPostMenuDestinations(path);
-menu.splice(menu.findIndex(item => item.href === '/readings/'), 0, {
-  href: '/bio/', uk: CHROME_STRINGS.uk['level.bio.name'], active: path.startsWith('/bio/'),
-});
 const links = buildTrailPostFooterLinks(path);
 ---
 <!doctype html>

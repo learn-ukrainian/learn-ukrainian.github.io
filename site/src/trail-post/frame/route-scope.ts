@@ -74,10 +74,11 @@ export function buildTrailPostHeaderLinks(currentPath = '/'): TrailPostNavDestin
 }
 
 /**
- * Single disclosure menu holding all existing site destinations from CourseLayout.
+ * Single disclosure menu holding the Trail Post site destinations.
  * Uses `site/src/trail-post/strings.ts` for every Trail Post key, Latin CEFR codes
- * for levels, and existing reviewed `CHROME_STRINGS` pairs for legacy destinations
- * not yet present in `strings.ts`.
+ * for levels, and existing reviewed `CHROME_STRINGS` pairs for destinations
+ * not yet present in `strings.ts`. Omits `/readings/` while it is being replaced
+ * by the Trail Post anthology (#14078).
  */
 export function buildTrailPostMenuDestinations(currentPath = '/'): TrailPostNavDestination[] {
   const canonical = normalizeTrailPostPath(currentPath);
@@ -136,12 +137,16 @@ export function buildTrailPostMenuDestinations(currentPath = '/'): TrailPostNavD
       en: TRAIL_POST_STRINGS.atlas.en,
       active: isDestinationActive('/lexicon/', canonical),
     },
-    {
-      href: '/readings/',
-      uk: CHROME_STRINGS.uk['nav.readings'],
-      en: CHROME_STRINGS.en['nav.readings'],
-      active: isDestinationActive('/readings/', canonical),
-    },
+    ...(isPublicTrack('bio')
+      ? [
+          {
+            href: '/bio/',
+            uk: CHROME_STRINGS.uk['level.bio.name'],
+            en: CHROME_STRINGS.en['level.bio.name'],
+            active: isDestinationActive('/bio/', canonical),
+          },
+        ]
+      : []),
     {
       href: '/search/',
       uk: TRAIL_POST_STRINGS.search.uk,
