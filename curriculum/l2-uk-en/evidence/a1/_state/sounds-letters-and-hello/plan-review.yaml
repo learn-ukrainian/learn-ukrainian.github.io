@@ -1,8 +1,8 @@
 access: full
-attempt_id: lessons6-l1-c1-a4
+attempt_id: lessons6-l1-c1-a5
 harness: codex
-manifest_sha256: a839d7d48f4ae3ca20520edb951b2661491e454dc582d3664840282befd30f14
+manifest_sha256: d0d0c7d267d9057f11943624881ae536c351489998e649dcf072d970f9d65860
 reviewer_family: openai
 reviewer_model: gpt-6.2-sol
-validated_at: '2026-12-18T09:40:48+00:00'
+validated_at: '2026-12-18T11:20:13+00:00'
 verdict: REVISE
