@@ -131,7 +131,7 @@
       },
       {
         "path": "scripts/lexicon/enrich_manifest.py",
-        "sha256": "079216d0ce16f68d45b439506c80353323fab2dd93fcfbe05baecc60c5800c7c"
+        "sha256": "5566391914d1ad569be0919079f2e5d7ea2b187f5db8ce022fe5078ed2aa3a61"
       },
       {
         "path": "scripts/lexicon/esum_garbled.py",

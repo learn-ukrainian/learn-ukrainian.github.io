@@ -8951,6 +8951,8 @@ def project_stage_a(inputs: Path, output: Path) -> None:
     join = load("atlas-stage-a-route-reconcile.json", "50724c36bacb0578f62efed95ebbadc539047f56cdd01c6303997400202ee46d")
     decisions = load("atlas-stage-a-per-slug-disposition.json", "34bd48490582d5459486e9adfc92e8096be9f6abb6773baf86c72bff6ddffd3c")
     leads = load("atlas-stage-a-official-leads.json", "7c85851239e3fa0df850e0047d1ddf1fb412ac9089ffa2a255c35a5fed370d39")
+    review = load("stage-a-resume-preflight.json", "67ae36654439af6b0da833c6cb52ed579481f20ecb5e5178e4bba44e8e170ad4")
+    pending_holds = set(review["known_hold_routes"])
     reviewed = {row["slug"]: row for row in decisions["rows"]}
     official = {row["slug"]: row["sources"] for row in leads["rows"]}
     manifest = load("manifest.json", join["manifest_sha256"])
@@ -8970,7 +8972,10 @@ def project_stage_a(inputs: Path, output: Path) -> None:
     kept = []
     audit: dict[str, Any] = {s: {"reason": "removed"} for s in baseline.keys() - routes.keys()}
     try:
-        with closing(cast(SQLiteConnection, _open_readonly(SOURCES_DB))) as conn:
+        source_db = SOURCES_DB.resolve()
+        if source_db.stem != review["inherited_controls"]["source_generation"]:
+            raise LookupUnavailable("Stage A source generation mismatch")
+        with closing(cast(SQLiteConnection, _open_readonly(source_db))) as conn:
             generation = conn.execute("SELECT state, source_fingerprint FROM ulif_forms_build").fetchone()
             if not generation or tuple(generation) != ("complete", ULIF_FINGERPRINT):
                 raise LookupUnavailable("Stage A requires the complete reviewed ULIF generation")
@@ -9015,7 +9020,18 @@ def project_stage_a(inputs: Path, output: Path) -> None:
                         block["definition_cards"] = [
                             c for c in block.get("definition_cards") or [] if c["id"] == "grinchenko"
                         ]
-                    if card and reading:
+                    if slug in pending_holds:
+                        # A mechanical match cannot clear independent reading doubts.
+                        # Keep route evidence only. A stale gloss, secondary card or
+                        # legacy paradigm would otherwise surface when the new card is absent.
+                        pending_holds.remove(slug)
+                        row.update(reason="review_hold", checked_reason=reason, card=None)
+                        entry = {key: entry[key] for key in (
+                            "url_slug", "lemma", "entry_type", "primary_source", "source_provenance",
+                            "course_usage", "heritage_status", "soviet_colonization_context",
+                        ) if key in entry}
+                        entry.update(gloss=None, pos=None, ipa=None)
+                    elif card and reading:
                         block["stress"] = {"form": reading["head"], "source": ULIF_LABEL}
                         # The legacy table can merge forms from unrelated homonyms.
                         block.pop("morphology", None)
@@ -9029,6 +9045,8 @@ def project_stage_a(inputs: Path, output: Path) -> None:
                 kept.append(entry)
     except (OSError, sqlite3.Error, json.JSONDecodeError) as exc:
         raise LookupUnavailable("Stage A dictionary unavailable") from exc
+    if pending_holds:
+        raise ValueError(f"unaccounted Stage A review holds: {sorted(pending_holds)}")
     manifest["entries"] = kept
     manifest["stage_a_descriptions"] = {
         e["url_slug"]: description_digest(e["gloss"]) for e in kept if e.get("gloss")
