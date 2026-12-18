@@ -20,6 +20,12 @@
 #                    Capacity prefers .context_window.context_window_size, then
 #                    the canonical per-session record. There is no universal 1M
 #                    or auto-compaction fallback; unknown capacity stays hidden.
+#                    Percentage prefers used/budget whenever both are positive
+#                    integers so Claude Code's auto-compact used_percentage is
+#                    never misread as a share of a 1M model window.
+#   [post-compact: XK] first main-session post-compaction assistant request
+#                    input/cache size after the latest compact_boundary; hidden
+#                    when no compaction or post-compaction request occurred.
 #   cwd-basename   basename(.workspace.current_dir), pwd fallback
 #   [wt:...]       basename(.workspace.git_worktree), omitted if not in a worktree
 #   (branch*)      git branch (--no-optional-locks, subsecond) + `*` if dirty
@@ -207,8 +213,28 @@ declared_window=$(printf '%s' "$record_json" | jq -r '.expected_context_window_t
 actual_window=$(printf '%s' "$record_json" | jq -r '.actual_context_window_tokens // empty' 2>/dev/null)
 model_mismatch=$(printf '%s' "$record_json" | jq -r '.model_mismatch // false' 2>/dev/null)
 window_mismatch=$(printf '%s' "$record_json" | jq -r '.window_mismatch // false' 2>/dev/null)
+effective_profile_id=""
+expected_profile_id=""
+if [ -n "$record_json" ]; then
+  effective_profile_id=$(printf '%s' "$record_json" | jq -r '.effective_profile_id // empty' 2>/dev/null)
+  expected_profile_id=$(printf '%s' "$record_json" | jq -r '.expected_profile_id // empty' 2>/dev/null)
+fi
 [ -z "$ctx_budget" ] && ctx_budget="$actual_window"
 [ -z "$observed_model_id" ] && observed_model_id=$(printf '%s' "$record_json" | jq -r '.observed_model_id // .effective_model_id // empty' 2>/dev/null)
+
+is_native_claude=0
+if [ "$effective_profile_id" = "native_claude" ] || [ "$expected_profile_id" = "native_claude" ]; then
+  is_native_claude=1
+elif [ -z "$effective_profile_id" ] || [ "$effective_profile_id" = "fallback" ]; then
+  case "${observed_model_id,,}" in
+    *claude*|opus|sonnet|haiku|opus-*|sonnet-*|haiku-*) is_native_claude=1 ;;
+    "")
+      case "${model,,}" in
+        *claude*|*opus*|*sonnet*|*haiku*) is_native_claude=1 ;;
+      esac
+      ;;
+  esac
+fi
 
 mismatch_seg=""
 if [ "$model_mismatch" = "true" ]; then
@@ -219,7 +245,8 @@ if [ "$window_mismatch" = "true" ]; then
 fi
 
 ctx_seg=""
-ctx_pct=$(json_get '.context_window.used_percentage')
+raw_ctx_pct=$(json_get '.context_window.used_percentage')
+ctx_pct=""
 
 # Compatibility fallbacks for older Claude Code clients.
 [ -z "$ctx_used" ] && ctx_used=$(json_get '.context_window.used_tokens')
@@ -230,9 +257,13 @@ if [ -z "$ctx_used" ] && [ -n "$transcript_path" ] && [ -f "$transcript_path" ];
   [ "$ctx_used" = "0" ] && ctx_used=""
 fi
 
-# Compute a percentage only when both values are trustworthy positive integers.
-if [ -z "$ctx_pct" ] && is_positive_integer "$ctx_used" && is_positive_integer "$ctx_budget"; then
+# Prefer the exact ratio when both used and model budget are trustworthy
+# positive integers: Claude Code's .context_window.used_percentage is relative
+# to the ~400K auto-compact threshold rather than the 1M model window.
+if is_positive_integer "$ctx_used" && is_positive_integer "$ctx_budget"; then
   ctx_pct=$(( ctx_used * 100 / ctx_budget ))
+elif [ -n "$raw_ctx_pct" ]; then
+  ctx_pct="$raw_ctx_pct"
 fi
 
 if [ -n "$ctx_pct" ]; then
@@ -266,9 +297,11 @@ fi
 # ── Steps & Compactions Telemetry ─────────────────────────────
 steps_seg=""
 compacts_seg=""
+post_compact_seg=""
 handoff_seg=""
 steps_count=0
 compacts_count=0
+post_compact_base=0
 
 # Fallback transcript resolution for AGY / Antigravity CLI / Claude Code paths
 if [ -n "$transcript_path" ] && [ ! -f "$transcript_path" ]; then
@@ -289,7 +322,7 @@ if [ -z "$transcript_path" ] || [ ! -f "$transcript_path" ]; then
   fi
 fi
 
-if [ -n "$transcript_path" ] && [ -f "$transcript_path" ]; then
+if [ -n "$transcript_path" ] && [ -f "$transcript_path" ] && [ -r "$transcript_path" ]; then
   steps_count=$(wc -l < "$transcript_path" 2>/dev/null | tr -d ' ')
   if is_positive_integer "$steps_count"; then
     steps_seg="[steps: ${steps_count}]"
@@ -297,14 +330,79 @@ if [ -n "$transcript_path" ] && [ -f "$transcript_path" ]; then
     steps_count=0
   fi
 
-  strict_compacts=$(jq -r 'select(.type == "compact" or .type == "COMPACT" or .type == "CONTEXT_COMPACT" or .subtype == "compact" or (.type == "SYSTEM_MESSAGE" and (.content | type == "string") and (.content | test("history compacted|context window compacted|auto-compacted"; "i")))) | .type' "$transcript_path" 2>/dev/null | wc -l | tr -d ' ')
-  if is_positive_integer "$strict_compacts"; then
+  # Single-pass streaming scan: pre-filter raw lines before JSON parsing so
+  # large transcripts stay fast and malformed lines never abort the scan.
+  transcript_stats=$(jq -Rrn --arg sid "${session_id:-}" '
+    def safe_tokens:
+      (if type == "number" then .
+       elif type == "string" then
+         if test("\\A[0-9]+(\\.[0-9]+)?\\z") then (tonumber? // 0) else 0 end
+       else 0 end)
+      | if isnan or (isfinite | not) or . > 1000000000000000 then 0
+        else [., 0] | max | floor end;
+    def usage_input_tokens:
+      (if (.iterations | type) == "array" then
+         ([.iterations[] | select(type == "object" and .type == "message")] | last) // .
+       else . end)
+      | ((.input_tokens | safe_tokens)
+         + (.cache_read_input_tokens | safe_tokens)
+         + (.cache_creation_input_tokens | safe_tokens))
+      | floor;
+    def main_session_row:
+      (.isSidechain == true | not)
+      and (.parent_tool_use_id == null or .parent_tool_use_id == "")
+      and (.parentToolUseId == null or .parentToolUseId == "")
+      and ($sid == "" or ((.sessionId | type) != "string") or .sessionId == "" or .sessionId == $sid);
+    def is_compact_boundary:
+      .type == "system" and .subtype == "compact_boundary" and main_session_row;
+    def is_legacy_compact:
+      .type == "compact" or .type == "COMPACT" or .type == "CONTEXT_COMPACT" or .subtype == "compact"
+      or (.type == "SYSTEM_MESSAGE" and (.content | type == "string")
+          and (.content | test("history compacted|context window compacted|auto-compacted"; "i")));
+    reduce inputs as $line (
+      {compacts: 0, awaiting: false, post_base: 0};
+      if ($line | test("compact_boundary|\"compact\"|\"COMPACT\"|\"CONTEXT_COMPACT\"|\"SYSTEM_MESSAGE\""))
+         or (.awaiting and ($line | contains("\"assistant\""))) then
+        ($line | try fromjson catch null) as $obj
+        | if ($obj | type) != "object" then .
+          elif ($obj | is_compact_boundary) then
+            {compacts: (.compacts + 1), awaiting: true, post_base: 0}
+          elif ($obj | is_legacy_compact) then
+            {compacts: (.compacts + 1), awaiting: false, post_base: 0}
+          elif .awaiting
+               and $obj.type == "assistant"
+               and ($obj | main_session_row)
+               and (($obj.message | type) == "object")
+               and ($obj.message.model != "<synthetic>")
+               and (($obj.message.usage | type) == "object") then
+            ($obj.message.usage | usage_input_tokens) as $tok
+            | if $tok > 0 then
+                {compacts: .compacts, awaiting: false, post_base: $tok}
+              else . end
+          else . end
+      else . end
+    )
+    | "\(.compacts) \(.post_base)"
+  ' "$transcript_path" 2>/dev/null || true)
+  strict_compacts=0
+  post_compact_raw=0
+  read -r strict_compacts post_compact_raw <<< "${transcript_stats:-0 0}"
+  if is_positive_integer "${strict_compacts:-}"; then
     compacts_count="$strict_compacts"
     if [ "$compacts_count" -ge 2 ]; then
       compacts_seg="\033[31m[compacts: ${compacts_count}]\033[0m"
     else
       compacts_seg="\033[33m[compacts: ${compacts_count}]\033[0m"
     fi
+  fi
+  if [ "$compacts_count" -ge 1 ] && is_positive_integer "${post_compact_raw:-}"; then
+    post_compact_base="$post_compact_raw"
+    if [ "$post_compact_base" -ge 1000 ]; then
+      post_compact_label="$(( (post_compact_base + 500) / 1000 ))K"
+    else
+      post_compact_label="${post_compact_base}"
+    fi
+    post_compact_seg="[post-compact: ${post_compact_label}]"
   fi
 fi
 
@@ -315,17 +413,28 @@ if [ -z "$steps_seg" ]; then
   fi
 fi
 
-# Handoff recommendation badge: warn to prepare for session handoff at 725K+ tokens.
-# Policy: Hand off at 725K+ tokens to avoid compactions, or if an actual compaction occurs.
+# Handoff recommendation badge.
+# Native-Claude seats auto-compact well inside their 1M window (~400K);
+# Claude Code's .context_window.used_percentage is relative to that
+# auto-compact threshold, so never let raw used_percentage or ordinary
+# auto-compactions fire a false 725K+/HANDOFF badge on native-Claude seats.
 handoff_seg=""
-if is_positive_integer "$ctx_used" && [ "$ctx_used" -ge 850000 ] \
-   || [ -n "${ctx_int:-}" ] && is_positive_integer "$ctx_int" && [ "$ctx_int" -ge 85 ] \
-   || [ "$compacts_count" -ge 2 ]; then
-  handoff_seg="\033[1;41;37m[HANDOFF NOW]\033[0m"
-elif is_positive_integer "$ctx_used" && [ "$ctx_used" -ge 725000 ] \
-     || [ -n "${ctx_int:-}" ] && is_positive_integer "$ctx_int" && [ "$ctx_int" -ge 70 ] \
-     || [ "$compacts_count" -ge 1 ]; then
-  handoff_seg="\033[1;33m[HANDOFF SUGGESTED (725K+)]\033[0m"
+if [ "$is_native_claude" -eq 1 ]; then
+  if is_positive_integer "$ctx_used" && [ "$ctx_used" -ge 850000 ]; then
+    handoff_seg="\033[1;41;37m[HANDOFF NOW]\033[0m"
+  elif is_positive_integer "$ctx_used" && [ "$ctx_used" -ge 725000 ]; then
+    handoff_seg="\033[1;33m[HANDOFF SUGGESTED (725K+)]\033[0m"
+  fi
+else
+  if { is_positive_integer "$ctx_used" && [ "$ctx_used" -ge 850000 ]; } \
+     || { [ -n "${ctx_int:-}" ] && is_positive_integer "$ctx_int" && [ "$ctx_int" -ge 85 ]; } \
+     || [ "$compacts_count" -ge 2 ]; then
+    handoff_seg="\033[1;41;37m[HANDOFF NOW]\033[0m"
+  elif { is_positive_integer "$ctx_used" && [ "$ctx_used" -ge 725000 ]; } \
+       || { [ -n "${ctx_int:-}" ] && is_positive_integer "$ctx_int" && [ "$ctx_int" -ge 70 ]; } \
+       || [ "$compacts_count" -ge 1 ]; then
+    handoff_seg="\033[1;33m[HANDOFF SUGGESTED (725K+)]\033[0m"
+  fi
 fi
 # Effort level
 effort_seg=""
@@ -382,6 +491,7 @@ parts+=("$cwd_name")
 [ -n "$mode_seg" ]     && parts+=("$mode_seg")
 [ -n "$steps_seg" ]    && parts+=("$steps_seg")
 [ -n "$compacts_seg" ] && parts+=("$compacts_seg")
+[ -n "$post_compact_seg" ] && parts+=("$post_compact_seg")
 [ -n "$handoff_seg" ]  && parts+=("$handoff_seg")
 [ -n "$mismatch_seg" ] && parts+=("$mismatch_seg")
 [ -n "$effort_seg" ]   && parts+=("$effort_seg")
