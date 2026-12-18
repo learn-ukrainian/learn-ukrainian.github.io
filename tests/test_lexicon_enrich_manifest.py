@@ -7771,7 +7771,8 @@ def test_stage_a_never_falls_through_a_held_short_hint_or_mixes_homonyms(stage_a
     assert lookup(db, "амперметр", "noun", None)[1:] == (None, "unbound_lemma_form")
 
 
-def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(stage_a_store, tmp_path, monkeypatch):
+@pytest.mark.parametrize("failure", [None, "generation", "unmatched_hold", "changed_review"])
+def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(stage_a_store, tmp_path, monkeypatch, failure):
     import hashlib
     import subprocess
     from unittest.mock import patch
@@ -7803,9 +7804,24 @@ def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(st
              {"tool": "query_sum20", "locator": "https://sum20ua.com/?wordid=1031",
               "output": "**АМПЕРМЕ́ТР** (ч.)\n1. Прилад, яким вимірюють силу електричного струму"}]
     added = [{"slug": e["url_slug"], "kind": "article"} for e in entries[1:]]
+    # One verified source match and one existing miss. Neither may fall back
+    # to legacy reading fields when the independent review holds the route.
+    holds = ["review-match", "review-miss"]
+    for slug, pos in zip(holds, ("noun", "verb"), strict=True):
+        entries.append({
+            "url_slug": slug, "lemma": "амперметр", "pos": pos, "gloss": "old translation",
+            "primary_source": "fixture", "heritage_status": {"classification": "fixture"},
+            "definition_cards": [{"source": "legacy"}], "sections": {"synonyms": {"items": ["other"]}},
+            "enrichment": {"morphology": {"forms": ["unrelated"]}, "meaning": {"source": "legacy"},
+                           "translation": {"en": "unrelated"}, "definition_cards": [{"source": "legacy"}]},
+        })
     inputs = {
         "manifest.json": {"entries": entries},
-        "atlas-stage-a-route-reconcile.json": {"live_total": 1, "candidate_total": 3, "live_only": [],
+        "stage-a-resume-preflight.json": {
+            "known_hold_routes": holds + (["absent"] if failure == "unmatched_hold" else []),
+            "inherited_controls": {"source_generation": "other" if failure == "generation" else db.stem},
+        },
+        "atlas-stage-a-route-reconcile.json": {"live_total": 3, "candidate_total": 5, "live_only": [],
                                                "candidate_only": added, "manifest_sha256": "fixture"},
         "atlas-stage-a-per-slug-disposition.json": {"rows": [
             {"slug": "held", "disposition": "withhold"}, {"slug": "амперметр", "disposition": "approved"}]},
@@ -7818,17 +7834,37 @@ def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(st
     verify = overview.verify_digest
     sealed = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in tmp_path.iterdir() if p.is_file()}
     monkeypatch.setattr(overview, "verify_digest", lambda data, digest, name: verify(data, sealed[name], name))
-    monkeypatch.setattr(overview, "active_atlas", lambda path: [{"slug": "group", "kind": "article", "entry": {}}])
+    monkeypatch.setattr(overview, "active_atlas", lambda path: [
+        {"slug": slug, "kind": "article", "entry": {"gloss": "амперметр"}} for slug in ["group", *holds]
+    ])
     output = tmp_path / "candidate.json"
     argv = ["--write", "--stage-a-inputs", str(tmp_path), "--output", str(output)]
+    if failure == "changed_review":
+        (tmp_path / "stage-a-resume-preflight.json").write_text("{}")
+        with pytest.raises(ValueError, match="stage-a-resume-preflight"):
+            enrich_manifest_module.main(argv)
+        assert not output.exists()
+        return
     with patch.object(subprocess, "run", side_effect=[
         subprocess.CompletedProcess([], 0, stdout=b"bundle"),
-        subprocess.CompletedProcess([], 0, stdout=b'[[null],[null],["ammeter"]]'),
+        subprocess.CompletedProcess([], 0, stdout=b'[[null],[null],["ammeter"],["old translation"],["old translation"]]'),
     ]) as run:
+        if failure:
+            error = source_heteronyms.LookupUnavailable if failure == "generation" else ValueError
+            message = "generation mismatch" if failure == "generation" else "unaccounted Stage A review holds"
+            with pytest.raises(error, match=message):
+                enrich_manifest_module.main(argv)
+            assert not output.exists() and not output.with_suffix(".census.json").exists()
+            return
         assert enrich_manifest_module.main(argv) == 0
     assert json.loads(run.call_args.kwargs["input"])[0][1] == "old"
     result = json.loads(output.read_text())
-    group_entry, official = result["entries"]
+    group_entry, official, *withheld = result["entries"]
+    assert withheld == [
+        {"url_slug": slug, "lemma": "амперметр", "primary_source": "fixture",
+         "heritage_status": {"classification": "fixture"}, "gloss": None, "pos": None, "ipa": None}
+        for slug in holds
+    ]
     assert group_entry["gloss"] is None
     first, second = group_entry["heteronyms"]
     assert "morphology" not in first and "morphology" not in second
@@ -7839,7 +7875,10 @@ def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(st
     census = json.loads(output.with_suffix(".census.json").read_text())
     assert {s: row["reason"] for s, row in census.items()} == {
         "group": "stress_group", "held": "withhold", "амперметр": "sum20-official",
+        "review-match": "review_hold", "review-miss": "review_hold",
     }
+    assert [census[slug]["checked_reason"] for slug in holds] == ["sum20-official", "head_pos_or_stress_mismatch"]
+    assert all(census[slug]["card"] is None for slug in holds)
     with pytest.raises(SystemExit) as refused:
         enrich_manifest_module.main(argv)
     assert refused.value.code == 2 and json.loads(output.read_text()) == result
