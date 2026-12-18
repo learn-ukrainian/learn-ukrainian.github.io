@@ -331,6 +331,54 @@ def checked_reading(conn: Any, lemma: str, pos: str, stress: str | None) -> tupl
     return matches[0], ""
 
 
+def printed_morphology(conn: Any, reading: dict[str, Any]) -> dict[str, Any] | None:
+    """Keep the printed cells and spans, never HTML or forms from a sibling homonym."""
+    from bs4 import BeautifulSoup
+
+    section = reading["paradigm_section"]
+    if section is None:
+        return None
+    result = conn.execute(
+        "SELECT payload_json FROM ulif_dictua_sections WHERE id=? AND entry_id=? AND kind='paradigm'",
+        (section, reading["entry_id"]),
+    ).fetchone()
+    if not result:
+        raise LookupUnavailable("Bound paradigm section unavailable")
+    payload = json.loads(result[0])
+    tables = BeautifulSoup(payload.get("raw_html") or "", "html.parser").find_all("table")
+    if len(tables) != 1:
+        return None
+    rows = []
+    count = 0
+    for tr in tables[0].find_all("tr"):
+        cells = []
+        for td in tr.find_all("td"):
+            style = td.get("class") or tr.get("class")
+            if not style or style not in (["td_style"], ["td_left_style"], ["td_inner_style"], ["td_inner_center_style"]):
+                return None
+            colspan, rowspan = str(td.get("colspan", "1")), str(td.get("rowspan", "1"))
+            if colspan not in {"1", "2", "3"} or rowspan not in {"1", "2", "3"}:
+                return None
+            text = " ".join(td.get_text(" ", strip=True).split())
+            form = style[0].startswith("td_inner")
+            count += int(form and bool(text))
+            cells.append({"text": text, "form": form, "cols": int(colspan), "rows": int(rowspan)})
+        if not cells:
+            return None
+        rows.append(cells)
+    # The normalized section omits all-empty rows. Preserve those cells in the
+    # rendered table so a following form cannot acquire an earlier heading.
+    printed = [[cell["text"] for cell in row] for row in rows]
+    if not count or [row for row in printed if any(row)] != payload["rows"]:
+        return None
+    morphology = {
+        "source": ULIF_LABEL, "pos": reading["label"], "form_count": count, "forms": [],
+        "printed": rows, "entry_id": reading["entry_id"], "paradigm_section": section,
+        "response_sha256": reading["response_sha256"],
+    }
+    return {**morphology, "projection_sha256": definition_digest(morphology)}
+
+
 def qualify_register(conn: Any, reading: dict[str, Any], card: dict[str, Any]) -> str:
     """A synonym group's labels belong to individual members, never to the group as a whole."""
     head = re.escape(reading["head"].upper())
@@ -443,6 +491,14 @@ def validate_named_definitions(entry: dict[str, Any], descriptions: dict[str, st
             if card.get("projection_sha256") != definition_digest(card):
                 raise ValueError("changed Atlas definition")
             binding = card.get("binding") or {}
+            morphology = block.get("morphology")
+            if "headword" not in entry and morphology is not None and (
+                not morphology.get("printed") or morphology.get("source") != ULIF_LABEL
+                or morphology.get("pos") != binding.get("label")
+                or any(morphology.get(key) != binding.get(key) for key in ("entry_id", "paradigm_section", "response_sha256"))
+                or morphology.get("projection_sha256") != definition_digest(morphology)
+            ):
+                raise ValueError("unbound Atlas paradigm")
             head = binding.get("head", "")
             stress = (entry.get("stress") or (entry.get("enrichment") or {}).get("stress") or {}).get("form")
             if (not head or head != stress or head != entry.get("headword", head)

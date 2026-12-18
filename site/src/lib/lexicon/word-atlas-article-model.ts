@@ -108,6 +108,7 @@ export interface Enrichment {
     pos: string;
     form_count: number;
     forms: Array<{ form: string; label: string; stress?: string }>;
+    printed?: Array<Array<{ text: string; form: boolean; cols: number; rows: number }>>;
     paradigm?: MorphologyParadigm;
     stress?: { source: string; forms: Record<string, string> };
     source: string;
@@ -1778,7 +1779,7 @@ function buildArticleOverview(args: {
       id: "morphology" as const,
       label: "Морфологія",
       detail: renderable.morphology && enrichment?.morphology
-        ? morphologyFormCountLabel(enrichment.morphology, isFullyMarked)
+        ? enrichment.morphology.printed ? enrichment.morphology.source : morphologyFormCountLabel(enrichment.morphology, isFullyMarked)
         : "очікує VESUM",
     },
     {

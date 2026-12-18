@@ -2859,3 +2859,24 @@ test("an unnamed meaning cannot borrow the official dictionary label", () => {
   const html = renderWordAtlasArticle(props);
   expect(html).not.toMatch(/UNNAMED|NO_SOURCE/);
 });
+
+test("a bound printed table keeps plural cells past the legacy cap and cannot mix in another homonym", () => {
+  const printed = Array.from({ length: 32 }, (_, i) => [
+    { text: i < 24 ? "singular" : "plural", form: false, cols: 1, rows: 1 },
+    { text: "printed-" + i, form: true, cols: 2, rows: 1 },
+  ]);
+  const props = articleProps({
+    lemma: "fixture", url_slug: "fixture", gloss: null, entry_type: "lemma",
+    enrichment: { morphology: {
+      pos: "adj", source: "printed source", printed, form_count: 32,
+      forms: [{ form: "WRONG_HOMONYM", label: "other" }],
+    } },
+  });
+  const doc = new DOMParser().parseFromString(renderWordAtlasArticle(props), "text/html");
+  const forms = doc.querySelectorAll(".paradigm-table td.form");
+  expect(forms).toHaveLength(32);
+  expect(forms[31].textContent).toBe("printed-31");
+  expect(forms[31].getAttribute("colspan")).toBe("2");
+  expect(doc.querySelector(".paradigm-table tr:last-child th")?.textContent).toBe("plural");
+  expect(doc.body.textContent).not.toContain("WRONG_HOMONYM");
+});

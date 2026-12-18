@@ -579,7 +579,31 @@ function WordAtlasArticleBody({
             </section>
           )}
 
-          {renderable.morphology && enrichment?.morphology && (
+          {renderable.morphology && enrichment?.morphology?.printed ? (
+            <section className="atlas-section">
+              <h2>Морфологія</h2>
+              <p className="atlas-muted">
+                {enrichment.morphology.pos} · <a href="https://lcorp.ulif.org.ua/dictua">{enrichment.morphology.source}</a>
+              </p>
+              <div style={{ overflowX: "auto" }}>
+                <table className="paradigm-table" style={{ tableLayout: "auto" }}>
+                  <tbody>
+                    {enrichment.morphology.printed.map((row, i) => (
+                      <tr key={i}>
+                        {row.map((cell, j) => {
+                          const Cell = cell.form ? "td" : "th";
+                          return (
+                            <Cell key={j} className={cell.form ? "form" : "case-name"}
+                              colSpan={cell.cols} rowSpan={cell.rows}>{cell.text}</Cell>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : renderable.morphology && enrichment?.morphology && (
             <section className="atlas-section">
               <h2>Морфологія</h2>
               <p className="atlas-muted">
