@@ -1,0 +1,115 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "lessons6-l1-c1"
+  attempt_id: "lessons6-l1-c1-a3"
+  manifest_sha256: "5f577bbd8be91154adf889f4fb8d0b0aa4c810420a6d305ebd742add88eb6cf8"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "3146d2c44afa465487c638379cbae69a2b36ee50c953e96efa42d5644583d03f"
+checks:
+  # The embedded recap asks the learner to recombine taught letters in unfamiliar print.
+  # English instructions and delayed feedback preserve the first spoken attempt. The greeting result is recorded separately.
+  # search_text, T-110–T-113, rr-1031e6ab69aaf3158c49, rr-9e06256b05ffae3179fd, rr-196aaf0cac759778f7c7, rr-6a3b268135b5bbd4961c.
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words attested 36/36 lexical forms, rr-9d968d7ae30d34b63083. inspect_words confirmed a clean analysis for each intended form, including the flag sense of прапор, rr-749c5921d3e17e412fbf.
+  # verify_stress, ULIF приві́т#1, ма́ма#2, та́то#1, сестра́#2 and дити́на#1, rr-7f2650992c4f3a271546, rr-ebf0797620315917ea28, rr-7fe872035e8b5d342af6, rr-5c92a918a37f7eda3095, rr-2a06760379b89f6404d8.
+  # check_russian_shadow for W-074, rr-efb8043e8fd1ffd08610. Batch check_text returned no shadow findings, rr-38b54bfa395d08f5c22a.
+  quoted_forms: clean
+  sequencing: [F-02]
+  # The letter models, worked blends, exchange and independent reading have distinct jobs. Optional glosses carry no recall burden. Total learner time remains unmeasured at plan stage.
+  sizing: clean
+  # W-074 earns independent use through the two-turn greeting. query_cefr_level found no PULS entry for it, rr-12bbffe8ac20116cdad1. Cached frequency was unavailable, rr-374ceceb28a32c64a2a4.
+  # query_cefr_level attested мама at A1 and енергія at A2, rr-5ee66a1ab27f907b04f1 and rr-e157e0e52b38a47df760. The latter serves only as a sound example.
+  # search_text, 11-klas-ukrajinska-mova-avramenko-2019_s0285, supports the greeting between friends, rr-a1add9cbcb8e0f175eb7.
+  inventory: clean
+  # The plan-stage report has no workbook types to compare under trial Change 3. The specified practice varies the operation from matching heard words to print, to answering aloud, to decoding fresh print and correcting errors.
+  activities: [F-03]
+  evidence_fit: [F-01]
+  # The position serves the reading and first-contact strand through sound–letter work, blending, a stress cue and an informal exchange.
+  # search_text, T-101 and T-117, rr-9d658baeaa942ec75e59 and rr-4f6ad23882041562238f. search_resources, ULP 1-01 catalogue record 206, rr-99e854b4a33ae0c7e969.
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  # The fresh reading items recombine taught letters. T-110–T-113 attest the print, with meaning outside the score.
+  activities_taught_only: clean
+  activities_practise_language: clean
+  # The greeting exchange uses Ukrainian turns together with one English gloss below. The staged print and credited recordings ground the sound work.
+  # search_resources, ULP 1-01 and Phrasebook: Essential Phrases, catalogue records 206 and 522, rr-99e854b4a33ae0c7e969 and rr-c86152865c1a9195233f.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-04]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, step: "s2", field: "teach", quote: "Three syllables are heard inside words the learner can now read" }
+      - { lesson: 1, step: "s2", field: "teach", quote: "су and ка in «сумка» (V-131), and the stressed ра in «сестра» (V-135)" }
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      The listening cue calls «су» and «ра» whole syllables in recordings that the
+      same step divides as «сум-ка» and «се-стра». In those models the learner
+      hears «су» at the start of «сум» and «ра» at the end of «стра». Calling
+      those partial sequences syllables teaches the wrong boundaries just before
+      independent blending. Keep the recordings and identify what portion to hear,
+      or model the complete syllables. Sources search_text,
+      uni-ukrmova-sulm-attestation-vspu-2021_p0022, defines the spoken syllable
+      and its boundary.
+    expected: "Складоподіл – реальна чи потенційна межа між складами."
+    evidence: { receipt: "rr-1b8f09ab53d7d773908e" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 1, step: "s3", field: "teach", quote: "В is heard as the first sound of «валіза»" }
+      - { lesson: 1, step: "s3", field: "teach", quote: "при + віт, and hears the whole word" }
+    dimension: learner_fit
+    severity: MAJOR
+    claim: >-
+      The learner is asked to blend the greeting after hearing hard В before а
+      in V-142. The first matched model of В before і comes after that blend
+      in V-101. Sources search_text, 5-klas-ukrmova-golub-2022_s0076 (T-114),
+      identifies В among the consonants that become partly softened before і.
+      Use the existing greeting recording and the tongue cue from s2 to model
+      that change before asking for the blend.
+    expected: "стають напівпом’якшеними"
+    evidence: { receipt: "rr-09151d3ed4bca0f20668" }
+  - id: F-03
+    status: active
+    locations:
+      - { field: "objectives", quote: "Hear the sound of each of the twelve blending letters and find the letter that makes it." }
+      - { lesson: 1, field: "rationale", quote: "the learner sees the letter and says its sound from print, with no recording." }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      For Е and Н the learner echoes the sound beside a highlighted letter in
+      s2 and produces it from print in s5. Neither response asks the learner
+      to hear the sound and select its letter, as the objective promises.
+      Using the unstressed Е in the existing «сестра» rehearsal would also
+      change the auditory cue. Sources search_text,
+      5-klas-ukrmova-zabolotnyi-2023_s0076, explains that unstressed Е
+      approaches И in pronunciation. Add a brief sound-to-letter choice with
+      V-124 and V-127 during their introductions, after the highlighted
+      examples, so both sounds receive the promised practice.
+    expected: "Ненаголошений [е] вимовляємо з наближенням до [и]."
+    evidence: { receipt: "rr-690655780ede3fb9debb" }
+  - id: F-04
+    status: active
+    locations:
+      - { field: "overview_en", quote: "This lesson starts from zero" }
+      - { field: "overview_en", quote: "In the last part you join letters you already know into syllables and words you have not seen before" }
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The opening clause advertises the starting level and the last sentence
+      narrates the lesson sequence. Check 15 calls for concrete language content
+      in the overview. Retain the named letters, words and greeting, and keep the
+      first-attempt directions in the recap. Sources search_text,
+      5-klas-ukrmova-zabolotnyi-2023_s0062 (T-101), supports the overview's
+      concrete opening about how letters represent sounds.
+    expected: "На письмі звуки позначаємо буквами."
+    evidence: { receipt: "rr-9d658baeaa942ec75e59" }
