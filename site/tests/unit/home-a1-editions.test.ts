@@ -98,8 +98,9 @@ describe('public A1 edition entry points', () => {
         row.querySelector('.track-meta')!,
       ]),
     );
-    // #13931: only the biography section has opened. Seminar links still omit counts.
-    for (const id of ['folk', 'hist', 'bio']) {
+    // #13931 / #13928: only History and Biographies appear in the seminar map; Folk is hidden.
+    expect(seminarRows.has('folk')).toBe(false);
+    for (const id of ['hist', 'bio']) {
       const metaEl = seminarRows.get(id);
       expect(metaEl, id).toBeDefined();
       const status = id === 'bio' ? 'status.available' : 'status.inPreparation';
