@@ -847,6 +847,8 @@
       box-shadow: 0 3px 6px #0001;
     }
     .maphead {
+      /* The sticky toggle is already visible in the space reserved for it. */
+      scroll-margin-top: calc(-1 * var(--map-inset));
       min-height: 46px;
       padding: 0.55rem 0.85rem;
       border: 0;
@@ -1078,6 +1080,7 @@
 }
 @media (max-width: 960px) {
   [data-trail-post]:has(.story) {
-    scroll-padding-top: calc(var(--nav) + 64px);
+    --map-inset: 64px;
+    scroll-padding-top: calc(var(--nav) + var(--map-inset));
   }
 }
