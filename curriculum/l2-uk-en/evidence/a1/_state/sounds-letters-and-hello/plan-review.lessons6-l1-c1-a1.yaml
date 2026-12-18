@@ -1,0 +1,121 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "lessons6-l1-c1"
+  attempt_id: "lessons6-l1-c1-a1"
+  manifest_sha256: "5baa992a658b511be156c7e5b81ded17b3135806f8a46b69b6a1d59f57f69e8d"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "03c0de228c199d68b1652a58ce296ac69686f39e3523bad11863b3d1c6535ba9"
+# Locations were checked against the manifest text. The checkout copy has a different structure.
+checks:
+  closing_shape: clean # s6 fits an embedded spoken reading recap for a teach lesson. search_text T-110, 1-klas-bukvar-zaharijchuk-2025-1_s0054, “Прочитай літери в пазлах, склади слова.” rr-85ee785ffd64487d382d. Scoring is covered under activities.
+  title_describes_job: clean # The title and subtitle describe the progression. search_text T-101, 5-klas-ukrmova-zabolotnyi-2023_s0062, “На письмі звуки позначаємо буквами.” rr-de2877c4a33232381b92. Overview filler is covered separately.
+  title_quantities: clean # “First” gives order. The titles state no inventory quantity.
+  quoted_forms: [F-01] # verify_words “Found: 39/39” rr-79af3044369098dfc558. inspect_words W-074 “CLEAN (clean=2, marked=0)” rr-8aad12427492c5742eda. verify_stress ULIF привіт#1 “приві́т — ok: приві́т” rr-bc5dd9a7f164d4bb18d0.
+  sequencing: clean # s1–s3 provide print and sound before s4, and s5 rehearses the reading operations before s6. search_text T-102, 1-klas-bukvar-zaharijchuk-2025-1_s0012, “Вимов перший звук у словах — назвах предметів.” rr-2198b82612246b9a173a.
+  sizing: clean # The first blend, greeting and transfer attempt fit one lesson. Cue words carry no recall demand. Total learner work can be checked once the writer supplies practice under Change 3.
+  inventory: clean # query_cefr_level W-074 “No results in PULS CEFR” rr-4731cc242d411bc6d228. search_resources ULP 1-01, catalogue 206, “Informal Greetings in Ukrainian” rr-a504fe3e6c8c8a799977. query_grac W-074 “5.96 per million” rr-d7c1b2ed6c38c40edd9b. check_russian_shadow W-074 “matches_russian”: false rr-8a065200288de731b7c6.
+  activities: [F-02, F-03] # The plan report has no workbook types to compare under Change 3. The specified operations cover matching sounds to print, supported joining, spoken turn-taking and independent reading.
+  evidence_fit: [F-04]
+  standard_and_ulp: clean # The pinned arc assigns Standard coverage to the Reading strand and supplies no position-specific Standard lines. search_text T-117, 5-klas-ukrmova-zabolotnyi-2023_s0069, “більшою силою голосу” rr-af81ca705d2d364d7e43. search_resources ULP 1-01, catalogue 206, “Informal Greetings in Ukrainian” rr-a504fe3e6c8c8a799977.
+  about_lesson_no_activities: clean # The lesson teaches sound, print and an exchange. R-30 selects normal early-A1 support for this lesson kind.
+  activities_taught_only: clean # s6 recombines taught letters and reading operations. search_text T-110, 1-klas-bukvar-zaharijchuk-2025-1_s0054, “ну ні на” rr-85ee785ffd64487d382d. T-111, 1-klas-bukvar-zaharijchuk-2025-1_s0072, rr-72cd46426c2e82fb0318. Writer-supplied stems remain for lesson review.
+  activities_practise_language: clean # s4 and s6 require a spoken response in Ukrainian. search_text T-110, 1-klas-bukvar-zaharijchuk-2025-1_s0054, “Прочитай.” rr-85ee785ffd64487d382d.
+  ulp_style_benchmark: [F-05]
+  no_filler_prose: [F-06]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 1, step: s2, field: teach, quote: "«сест-ра»"}
+      - {lesson: 1, step: s2, field: teach, quote: "«мет-ро»"}
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      The worked hyphens teach spoken syllable boundaries. Karaman §30, search_text
+      10-klas-ukrmova-karaman-2018_s0146, gives «се-стра» and keeps the consonants with
+      the following vowel when sonority rises, which also gives «ме-тро».
+      Use those splits when modelling how to join the two syllables aloud.
+    expected: "складу: се-стра, ви-шня, кас-ка."
+    evidence: {receipt: "rr-bc0e3adbf7e130f83e3a"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 1, step: s6, quote: "you give every letter the sound you learned"}
+      - {lesson: 1, step: s6, quote: "where a sound was different"}
+      - {lesson: 1, field: rationale, quote: "is written down as a separate pronunciation note and does not change the result"}
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The learner-facing criterion and the evaluator can classify the same first reading
+      differently. The spoken criteria count a different sound as a reason to retry.
+      The scoring protocol records a hard consonant before і separately and guarantees
+      a retry only for items scored as undecoded. Zabolotnyi, search_text
+      5-klas-ukrmova-zabolotnyi-2023_s0057 (T-115), distinguishes hard and soft sounds.
+      Use the same rule for the decoding score and the learner-facing criteria, and
+      specify whether a pronunciation-only note calls for a supported retry.
+    expected: "Тверді та м’які приголосні – це різні звуки."
+    evidence: {receipt: "rr-37699463e0f0c9c34b5a"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 1, field: dialogue.situation, quote: "The learner first follows the two lines, then answers a greeting with «Привіт!»."}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The plan leaves the response cue and the greeting observation unspecified.
+      A learner could receive credit for answering by reading the visible reply.
+      The arc and Pilot item 5 require a greeting result separate from the decoding
+      result. Avramenko's dialogue in search_text 8-klas-ukrmova-avramenko-2025_s0176
+      shows the greeting and reply in successive turns. After the model, cue the learner
+      with the taught greeting, leave their turn for them to say, and record whether
+      they followed and answered.
+    expected: "— Привіт! На жаль, ні."
+    evidence: {receipt: "rr-70a3ebacdca7ecdd0886"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 1, step: s3, field: teach, quote: "«Привіт» is an informal greeting (T-109, X-101)."}
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      T-109 shows that the word functions as a greeting. X-101 gives a mixed list to
+      sort for business use, so it leaves the informal register implicit. The search_text
+      receipt for 8-klas-ukrmova-avramenko-2025_s0104 shows the full exercise.
+      Cite the ULP Lesson 1 catalogue record 206 for the early informal-greeting context
+      alongside the greeting attestation.
+    expected: "Визначте етикетні формули ділового спілкування (усно)."
+    evidence: {receipt: "rr-29e3ec132cdb9f10827f"}
+  - id: F-05
+    status: active
+    locations:
+      - {lesson: 1, field: dialogue.situation, quote: "the English «Hi!» beside them"}
+    dimension: ulp_style_benchmark
+    severity: MAJOR
+    claim: >-
+      The plan puts the English gloss beside both Ukrainian turns. R-31 and Practice 4
+      in the ULP presentation pattern place the gloss after the exchange. The early
+      benchmark is ULP 1-01, search_resources catalogue 206. Present both Ukrainian
+      turns with their audio, then give one English gloss immediately below so the learner
+      can follow the exchange in Ukrainian first.
+    expected: "ULP 1-01 Informal Greetings in Ukrainian"
+    evidence: {receipt: "rr-ca2d4262d904d4259399"}
+  - id: F-06
+    status: active
+    locations:
+      - {field: overview_en, quote: "They show how far your reading already takes you"}
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The overview ends with reassurance where it can describe the reading operation.
+      The primer model, search_text 1-klas-bukvar-zaharijchuk-2025-1_s0054 (T-110),
+      names what readers do. State that the learner joins familiar letter sounds in
+      new syllables and words before hearing feedback. Keep that feedback timing
+      explicit and leave the held-out items unrevealed.
+    expected: "Прочитай літери в пазлах, склади слова."
+    evidence: {receipt: "rr-85ee785ffd64487d382d"}

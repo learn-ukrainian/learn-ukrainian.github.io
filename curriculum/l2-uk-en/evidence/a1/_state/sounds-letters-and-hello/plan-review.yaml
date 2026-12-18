@@ -1,8 +1,8 @@
 access: full
-attempt_id: cto-c6d5-trialplans3-l1-a10
-harness: claude
-manifest_sha256: ce93e34d313f519ac1817aae7fdd6b6a24c65866a0e178fbe0001c3022d534d0
-reviewer_family: anthropic
-reviewer_model: claude-opus-5-5
-validated_at: '2026-12-16T09:35:16+00:00'
-verdict: APPROVE
+attempt_id: lessons6-l1-c1-a1
+harness: codex
+manifest_sha256: 5baa992a658b511be156c7e5b81ded17b3135806f8a46b69b6a1d59f57f69e8d
+reviewer_family: openai
+reviewer_model: gpt-6.2-sol
+validated_at: '2026-12-18T07:34:59+00:00'
+verdict: REVISE

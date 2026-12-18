@@ -16,8 +16,8 @@ overview_en: >-
   Ohoiko. Eight more letters, У, Е, І, Н, К, Л, С and Р, bring short words such as «літак» (airplane), «сумка» (bag),
   «сестра» (sister) and «кіт» (cat) within reach, and you hear each letter in a recording before you read it. Three
   extra letters, П, И and В, complete «Привіт» (hi), the greeting two friends exchange in this lesson and the one you
-  answer yourself. The last part has a few syllables and words you have not seen before. They show how far your
-  reading already takes you, and the recordings that help with them come afterwards.
+  answer yourself. In the last part you join letters you already know into syllables and words you have not seen
+  before, and the recordings that help with them come after your first try.
 objectives:
 - Hear the sound of each of the twelve blending letters and find the letter that makes it.
 - Join sounds into syllables and syllables into short words, including words of two and three syllables and
@@ -106,12 +106,13 @@ lessons:
     sounds are joined into one syllable or word. A wrong, missing, added or swapped sound, or sounds said one by one
     and never joined, is not decoded; write down which letter or join failed. Stress does not change the result,
     because the print carries no stress mark. Meaning does not change the result, because no meaning is asked. A hard
-    consonant where a softer one is taught before і («ні», «ніс», «місто») is written down as a separate pronunciation
-    note and does not change the result. Report the number decoded out of nine with the notes. The nine items contain
-    eleven of the twelve blending letters and no К, so the result shows transfer for those eleven letters only; К is
-    taught in s2 and rehearsed with support in s5, and this attempt says nothing about it; the pass mark belongs to
-    the pilot rubric (A1 plan, open item P1). The supported retry covers every item marked not decoded, whichever way
-    it failed; it is recorded separately and never replaces the first result.
+    consonant where a softer one is taught before і («ні», «ніс», «місто») still counts as decoded; it is written down
+    as a separate pronunciation note, and the learner says that item again after feedback as pronunciation practice.
+    Report the number decoded out of nine with the notes. The nine items contain eleven of the twelve blending letters
+    and no К, so the result shows transfer for those eleven letters only; К is taught in s2 and rehearsed with support
+    in s5, and this attempt says nothing about it; the pass mark belongs to the pilot rubric (A1 plan, open item P1).
+    The supported retry covers every item marked not decoded, whichever way it failed; it is recorded separately and
+    never replaces the first result.
 
     Feedback starts only after all nine first readings are recorded. «Місто» has its own recording in the evidence
     pack (V-136), which plays whole. The pack holds no recording of the other eight items, so for each of them the
@@ -299,9 +300,9 @@ lessons:
       before і sounds softer (T-114, T-115): лі is heard at the start of «літак» (airplane, V-130), and soft [н′] is
       the last sound of «Добрий день» (hello, V-102); the whole phrase plays, the learner listens for its end, and
       reading the phrase comes later. Three worked words built only from taught letters have whole-word recordings:
-      «лі-так» (V-130), «сум-ка» (V-131), and «сест-ра» (sister, V-135), where consonants stand together. Four more
+      «лі-так» (V-130), «сум-ка» (V-131), and «се-стра» (sister, V-135), where consonants stand together. Four more
       words are worked on the page from letters already heard, with the meaning beside them: «кіт» (cat) and «сік»
-      (juice), with the softer consonant before і, then «мо-ло-ко» (milk) and «мет-ро» (metro). These four have no
+      (juice), with the softer consonant before і, then «мо-ло-ко» (milk) and «ме-тро» (metro). These four have no
       word recording and the page does not offer one.
     introduces:
       letters:
@@ -346,8 +347,9 @@ lessons:
       V-152); И is heard as the stressed vowel of «дитина» (child, V-149); В is heard as the first sound of «валіза»
       (suitcase, V-142). The learner then reads the greeting in two parts built from letters already known: при + віт,
       and hears the whole word «Привіт» (hi, V-101), with its stress mark from the word store on the second syllable.
-      «Привіт» is an informal greeting (T-109, X-101). These three letters support the greeting only here; they are
-      not part of the reading attempt in s6, and Lessons 2, 3 and 5 teach them systematically.
+      «Привіт» is a greeting (T-109), and an informal one: it is the basic informal "Hi!" of the first Ukrainian
+      Lessons Podcast lesson, "Informal Greetings in Ukrainian" (ULP 1-01). These three letters support the greeting
+      only here; they are not part of the reading attempt in s6, and Lessons 2, 3 and 5 teach them systematically.
     introduces:
       letters: []
       grammar: []
@@ -360,7 +362,6 @@ lessons:
     evidence:
     - T-109
     - T-117
-    - X-101
     - V-101
     - V-142
     - V-149
@@ -448,10 +449,11 @@ lessons:
       response_mode: spoken
       success_criteria_en:
       - On your first try, before you hear anything, you give every letter the sound you learned, in order, and join
-        the sounds into one syllable or word.
+        the sounds into one syllable or word. A consonant that should be soft still counts if it is not soft yet.
       - Any stress is fine, because no stress mark is shown, and you do not need to know what the words mean.
-      - After listening, you read again any syllable or word where a sound was different, missing, extra or out of
-        order, or where the sounds did not join into one.
+      - After listening, you read again any syllable or word where a letter had the wrong sound, where a sound was
+        missing, extra or out of order, or where the sounds did not join into one. You also say again any item where
+        a consonant should have been soft.
       learner_reads:
       - ref: T-110
         words:
@@ -537,12 +539,16 @@ lessons:
   dialogue:
     step: s4
     situation: >-
-      Two friends meet. Olena greets John with «Привіт!» and John greets her back with «Привіт!». Both lines are
-      printed with the stress mark from the word store and the English «Hi!» beside them, and each line plays the
-      matching recording V-101, in Anna Ohoiko's voice. Every letter in both lines was taught in s1 to s3. The
-      speaker names are labels with the English name beside them, not reading items, because «Джон» has letters not
-      taught yet. Earlier knowledge: the sound, print and meaning of «Привіт» from s3. The learner first follows
-      the two lines, then answers a greeting with «Привіт!».
+      Two friends meet. One English sentence sets the scene first and introduces the speaker names as labels, Олена
+      (Olena) and Джон (John); they are not reading items, because «Джон» has letters not taught yet. Then the two
+      Ukrainian lines stand together: Olena greets John with «Привіт!» and John greets her back with «Привіт!». Both
+      carry the stress mark from the word store, and each line plays the matching recording V-101, in Anna Ohoiko's
+      voice. One English gloss, "Hi!", comes below the whole exchange, not beside the lines. Every letter in both
+      lines was taught in s1 to s3. Earlier knowledge: the sound, print and meaning of «Привіт» from s3. First the
+      learner follows the exchange, pointing to each line as it plays. Then the printed lines are hidden, V-101 plays
+      as a friend's greeting, and the learner's own turn is left open: the learner answers aloud with «Привіт!». Write
+      down two results, followed and answered, separately from the reading result in s6. The model can be shown again
+      after the answer.
     setting: Two friends meeting informally.
     speakers:
     - name: Олена

@@ -1,5 +1,5 @@
 lessons:
-- entry_sha256: 196e2bbe0f150408386c722b5307c78c63306ba0751f5290b969b5f0f1bcd5b0
+- entry_sha256: 8058edb6cb7e1f8146b57e98381d47fccd00542f10ce8db85632300af8e918d0
   n: 1
   records:
   - id: S-101
@@ -134,8 +134,6 @@ lessons:
     sha256: 82ffd23d55897e395cccbf63052d8a72a687599cf1690a388b2e07fffe07da98
   - id: W-370
     sha256: 5bf418d00f05982a42cfa3ec05986940cb390781f2055f536e19c3ab664ba7cb
-  - id: X-101
-    sha256: ccd5407a8c1f3ce0521532e2e02d34864215bc02016db07dc34ed9023392d0ce
 lock_schema: 1
 module: a1/sounds-letters-and-hello
 shared:
