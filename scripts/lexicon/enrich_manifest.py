@@ -67,7 +67,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 from urllib.parse import quote, unquote, urlsplit
 
 import requests
@@ -8778,18 +8778,23 @@ def apply_cached_synsets(manifest: dict[str, Any]) -> int:
     return added
 
 
+# Screen the printed text itself. A bare pioneer reference is ambiguous.
+_STAGE_A_IDEOLOGY = re.compile(
+    r"(?<![^\W\d_])(?:ленін|більшов|радянськ|соціалістичн|комуністичн|пролетар|маркс|комсомол|"
+    r"колективіз|срср|кпрс|кпу|вкп|жовтнев|усуспільнення засобів виробництва|авангардна роль)"
+)
+
+
 def _screen_stage_a(lemma: str, pos: str, text: str) -> str:
     """Check the printed words without rewriting the quotation."""
-    from scripts.audit.sum11_sovietization_scan import classify_entry
     from scripts.lexicon.source_heteronyms import is_pointer_only, plain
     from scripts.verification.vesum import verify_words
 
     if not text.strip() or is_pointer_only(text) or _xref_target_lemmas(text, lemma):
         return "pointer_only"
-    if (classify_entry(text, "")[0] or cites_soviet_dictionary_outside_context(text)
-            or "усуспільнення засобів виробництва" in plain(text) or "авангардна роль" in plain(text)):
-        return "soviet_framing"
     body = plain(text)
+    if _STAGE_A_IDEOLOGY.search(body) or cites_soviet_dictionary_outside_context(text):
+        return "soviet_framing"
     if "давньоруськ" in body:
         return "needs_historical_context"
     if re.fullmatch(r"\((?:(?:у|в|за|з) [^;–—]+|.*фразеологічн.*|.*фразеологізм.*)\)", body):
@@ -8813,7 +8818,7 @@ def _screen_stage_a(lemma: str, pos: str, text: str) -> str:
 
 
 def stage_a_reading(
-    conn: sqlite3.Connection, lemma: str, pos: str, stress: str | None,
+    conn: SQLiteConnection, lemma: str, pos: str, stress: str | None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str]:
     """Return a secure reading, its optional card and one mutually exclusive disposition."""
     from scripts.lexicon.source_heteronyms import (
@@ -8854,7 +8859,7 @@ def stage_a_reading(
 
 
 def _stage_a_sides(
-    conn: sqlite3.Connection, lemma: str, sides: list[dict[str, Any]],
+    conn: SQLiteConnection, lemma: str, sides: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     from scripts.lexicon.source_heteronyms import make_side
 
@@ -8936,6 +8941,7 @@ def project_stage_a(inputs: Path, output: Path) -> None:
         ULIF_LABEL,
         LookupUnavailable,
         description_digest,
+        printed_morphology,
         validate_named_definitions,
     )
 
@@ -8964,7 +8970,7 @@ def project_stage_a(inputs: Path, output: Path) -> None:
     kept = []
     audit: dict[str, Any] = {s: {"reason": "removed"} for s in baseline.keys() - routes.keys()}
     try:
-        with closing(_open_readonly(SOURCES_DB)) as conn:
+        with closing(cast(SQLiteConnection, _open_readonly(SOURCES_DB))) as conn:
             generation = conn.execute("SELECT state, source_fingerprint FROM ulif_forms_build").fetchone()
             if not generation or tuple(generation) != ("complete", ULIF_FINGERPRINT):
                 raise LookupUnavailable("Stage A requires the complete reviewed ULIF generation")
@@ -9011,6 +9017,10 @@ def project_stage_a(inputs: Path, output: Path) -> None:
                         ]
                     if card and reading:
                         block["stress"] = {"form": reading["head"], "source": ULIF_LABEL}
+                        # The legacy table can merge forms from unrelated homonyms.
+                        block.pop("morphology", None)
+                        if morphology := printed_morphology(conn, reading):
+                            block["morphology"] = morphology
                         # Keep previously named support; never promote the legacy gloss as a definition.
                         block["definition_cards"] = [card, *(block.get("definition_cards") or [])]
                 else:

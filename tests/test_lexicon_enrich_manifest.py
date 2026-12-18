@@ -7729,6 +7729,29 @@ def test_stage_a_preserves_the_printed_gap_definition_and_refuses_quarantine_or_
         enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)
 
 
+def test_printed_paradigm_rejects_mismatched_cells_and_cross_homonym_substitution(stage_a_store):
+    from scripts.lexicon.source_heteronyms import printed_morphology, validate_named_definitions
+
+    reading, card, _ = enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+    assert printed_morphology(stage_a_store, reading) is None
+    html = ('<table><tr><td class="td_left_style">називний</td>'
+            '<td class="td_inner_style">амперме́тр</td><td class="td_inner_style"></td></tr></table>')
+    payload = {"raw_html": html, "rows": [["називний", "амперме́тр", ""]]}
+    stage_a_store.execute("UPDATE ulif_dictua_sections SET payload_json=?", (json.dumps(payload),))
+    table = printed_morphology(stage_a_store, reading)
+    assert [cell["text"] for cell in table["printed"][0]] == payload["rows"][0]
+    entry = {"lemma": "амперметр", "pos": "noun", "enrichment": {
+        "stress": {"form": reading["head"]}, "morphology": table, "definition_cards": [card],
+    }}
+    validate_named_definitions(entry)
+    table["entry_id"] += 1
+    with pytest.raises(ValueError, match="unbound Atlas paradigm"):
+        validate_named_definitions(entry)
+    payload["rows"][0][1] = "changed"
+    stage_a_store.execute("UPDATE ulif_dictua_sections SET payload_json=?", (json.dumps(payload),))
+    assert printed_morphology(stage_a_store, reading) is None
+
+
 def test_stage_a_never_falls_through_a_held_short_hint_or_mixes_homonyms(stage_a_store):
     db = stage_a_store
     lookup = enrich_manifest_module.stage_a_reading

@@ -346,6 +346,27 @@ def test_unnamed_meaning_is_rejected_before_replacing_the_database(tmp_path, nes
     assert db.read_bytes() == b"untouched"
 
 
+def test_legacy_search_evidence_cannot_become_an_unnamed_article_or_stage_a_card(tmp_path):
+    manifest = _manifest(tmp_path)
+    data = json.loads(manifest.read_text())
+    target = data["entries"][0]
+    cards = [{"id": "sum20", "definitions": ["index only"]}, {"source": "named", "definitions": ["visible"]}]
+    target["enrichment"]["definition_cards"] = cards
+    manifest.write_text(json.dumps(data))
+    db = tmp_path / "atlas.db"
+    atlas_db.migrate_manifest(manifest, db)
+    with sqlite3.connect(db) as conn:
+        payload = conn.execute("SELECT payload_json FROM article_payloads WHERE slug=?", (target["url_slug"],)).fetchone()
+        assert json.loads(payload[0])["enrichment"]["definition_cards"] == cards[1:]
+        assert json.loads(conn.execute("SELECT payload_json FROM enrichment WHERE section='definition_cards'").fetchone()[0]) == cards
+
+    data["stage_a_descriptions"] = {}
+    target.pop("gloss")
+    manifest.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="unnamed Atlas definition"):
+        atlas_db.migrate_manifest(manifest, db)
+
+
 def test_stage_a_rejects_restored_anonymous_gloss_even_beside_a_sourced_meaning(tmp_path):
     from scripts.lexicon.source_heteronyms import description_digest
 

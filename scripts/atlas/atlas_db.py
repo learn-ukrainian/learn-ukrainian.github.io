@@ -406,14 +406,28 @@ def migrate_manifest(
              "enrichment": {"cefr": {"level": card_field(card, "cefr")}}}
             for card in cards
         ]}
-    entries = []
+    entries: list[dict[str, Any]] = []
     withholding: dict[str, Any] = {
         "stage": "migrate", "entries_touched": 0, "citations_withheld": 0, "by_section": {},
         "clauses_withheld": 0, "items_withheld": 0, "items_kept": 0, "gate_notes_removed": 0,
         "relation_sections_touched": 0,
     }
+    # Legacy search uses ID-only evidence for browse flags and parent checks.
+    # Keep it in the index, never in the payload either article adapter reads.
+    search_cards: dict[int, list[Any]] = {}
     for entry in manifest.get("entries", []):
         projected, report = withhold_legacy_soviet_citations(entry)
+        if "stage_a_descriptions" not in manifest:
+            block = projected.get("enrichment") or {}
+            cards = block.get("definition_cards") or []
+            visible = [
+                card for card in cards
+                if not (isinstance(card, dict) and set(card) == {"id", "definitions"}
+                        and card["id"] not in {"ulif-short", "sum20-official"})
+            ]
+            if len(visible) != len(cards):
+                search_cards[len(entries)] = cards
+                projected = {**projected, "enrichment": {**block, "definition_cards": visible}}
         validate_named_definitions(projected, manifest.get("stage_a_descriptions"))
         entries.append(projected)
         withholding["entries_touched"] += report["entries_touched"]
@@ -554,6 +568,8 @@ def migrate_manifest(
             for sec, payload in enrichment.items():
                 if sec in ENRICHMENT_SECTIONS and payload:
                     buckets[sec] = payload
+        if route_order in search_cards:
+            buckets["definition_cards"] = search_cards[route_order]
         for sec, payload in (e.get("sections") or {}).items():
             if sec in ENRICHMENT_SECTIONS and payload:
                 buckets[sec] = payload
