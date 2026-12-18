@@ -1,0 +1,127 @@
+---
+import ChromeText from "../components/chrome/ChromeText.astro";
+---
+
+<search class="atlas-search">
+  <label for="atlas-query"><ChromeText k="nav.search" /></label>
+  <input id="atlas-query" type="search" autocomplete="off" spellcheck="false"
+    placeholder="офіс / ofis / office" enterkeyhint="search" aria-controls="atlas-results" />
+  <div role="status">
+    <span id="atlas-loading" hidden><ChromeText k="search.loadingCode" />…</span>
+    <span id="atlas-empty" hidden><ChromeText k="search.emptyCode" /></span>
+    <span id="atlas-error" hidden>
+      <ChromeText k="search.errorTitle" />
+      <button type="button"><ChromeText k="practice.retry" /></button>
+    </span>
+  </div>
+  <ul id="atlas-results" aria-live="polite"></ul>
+</search>
+
+<script>
+  import { lexiconArticlePath } from "../lib/lexicon/atlas-lexicon-path";
+  import { prepareLandingSearch } from "../lib/lexicon/search";
+
+  const input = document.querySelector<HTMLInputElement>("#atlas-query")!;
+  const results = document.querySelector<HTMLUListElement>("#atlas-results")!;
+  const loading = document.getElementById("atlas-loading")!;
+  const empty = document.getElementById("atlas-empty")!;
+  const error = document.getElementById("atlas-error")!;
+  const base = import.meta.env.BASE_URL;
+  let pending: Promise<ReturnType<typeof prepareLandingSearch>> | undefined;
+  let revision = 0;
+
+  async function load() {
+    const response = await fetch(base.replace(/\/$/, "") + "/lexicon/landing-search.json");
+    if (!response.ok) throw new Error("Atlas lookup unavailable");
+    return prepareLandingSearch(await response.json());
+  }
+
+  async function update(openFirst = false) {
+    const current = ++revision;
+    const query = input.value.trim();
+    results.replaceChildren();
+    error.hidden = empty.hidden = true;
+    loading.hidden = !query;
+    if (!query) return;
+
+    try {
+      pending ??= load().catch((reason) => {
+        pending = undefined;
+        throw reason;
+      });
+      const search = await pending;
+      if (current !== revision) return;
+      const matches = search(query);
+      empty.hidden = matches.length > 0;
+      for (const row of matches) {
+        const link = document.createElement("a");
+        link.href = lexiconArticlePath(encodeURIComponent(row.s), base);
+        const head = document.createElement("strong");
+        head.lang = "uk";
+        head.textContent = row.l;
+        link.append(head);
+        if (row.g) link.append(" — " + row.g);
+        const item = document.createElement("li");
+        item.append(link);
+        results.append(item);
+      }
+      if (openFirst) results.querySelector("a")?.click();
+    } catch {
+      if (current === revision) error.hidden = false;
+    } finally {
+      if (current === revision) loading.hidden = true;
+    }
+  }
+
+  input.addEventListener("input", () => update());
+  input.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      update(true);
+    } else if (event.key === "ArrowDown" && results.firstElementChild) {
+      event.preventDefault();
+      results.querySelector("a")?.focus();
+    }
+  });
+  error.querySelector("button")!.addEventListener("click", () => {
+    input.focus();
+    update();
+  });
+</script>
+
+<style>
+  .atlas-search {
+    max-width: 36rem;
+    margin: 1.25rem auto 0;
+    text-align: left;
+    color: var(--lu-text);
+  }
+  label { font-weight: 700; }
+  input, button {
+    background: var(--lu-surface);
+    color: inherit;
+    border: 1px solid var(--lu-border);
+    border-radius: 0.6rem;
+    min-height: 3rem;
+    padding: 0.65rem 1rem;
+    font: inherit;
+  }
+  input { display: block; width: 100%; margin: 0.35rem 0; font-size: 1.1rem; }
+  button { cursor: pointer; color: var(--lu-primary); }
+  ul { padding: 0; margin: 0; list-style: none; }
+  li { border-bottom: 1px solid var(--lu-border); }
+  .atlas-search :global(a) {
+    display: block;
+    padding: 0.75rem;
+    min-height: 2.75rem;
+    color: var(--lu-text);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .atlas-search :global(strong) { color: var(--lu-primary); }
+  .atlas-search :global(a:hover), .atlas-search :global(a:focus-visible) {
+    background: var(--lu-state-active);
+  }
+  .atlas-search :global(:focus-visible) { outline: 2px solid var(--lu-primary); }
+</style>
