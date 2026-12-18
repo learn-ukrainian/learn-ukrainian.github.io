@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export function buildFixture() {
+export function buildFixture({ realTimeline = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'trail-post-stories-'));
   symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
   for (const path of [
@@ -24,10 +24,22 @@ export function buildFixture() {
   }
   const data = join(root, 'src/data/bio');
   const first = join(data, 'entries/danylo-romanovych');
-  const second = join(data, 'entries/fixture');
   const save = (path, value) => writeFileSync(path, JSON.stringify(value));
   const original = JSON.parse(readFileSync(join(first, 'entry.json'), 'utf8'));
   save(join(first, 'entry.json'), { ...original, published: true });
+  if (realTimeline) {
+    cpSync('src/data/bio/people.json', join(data, 'people.json'));
+    const timeline = JSON.parse(readFileSync('src/data/bio/timeline.json', 'utf8'));
+    save(join(data, 'timeline.json'), { ...timeline, published: true });
+  } else {
+    addTestReaders(data, first, original, save);
+  }
+  execFileSync(resolve('node_modules/.bin/astro'), ['build'], { cwd: root, stdio: 'pipe' });
+  return root;
+}
+
+function addTestReaders(data, first, original, save) {
+  const second = join(data, 'entries/fixture');
   mkdirSync(second);
   // Use the supplied licensed photographs, with their credits. All story data
   // below are test labels, not claims about a second historical person.
@@ -103,10 +115,8 @@ export function buildFixture() {
       tone: n === 10 ? 'ochre' : 'pine',
     })),
   });
-  execFileSync(resolve('node_modules/.bin/astro'), ['build'], { cwd: root, stdio: 'pipe' });
-  return root;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  console.log(join(buildFixture(), 'dist'));
+  console.log(join(buildFixture({ realTimeline: true }), 'dist'));
 }
