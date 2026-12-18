@@ -1,7 +1,15 @@
 // Test-only Astro project. Nothing under src/pages imports this module. The real
 // catalog has no environment variable, URL or build mode that can expose a draft.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -13,7 +21,7 @@ export function buildFixture({ realTimeline = false } = {}) {
     'pages/bio',
     'data/bio/retired.mjs',
     'data/bio/series.json',
-    'data/bio/entries/danylo-romanovych',
+    'data/bio/entries',
     'data/arc-a1.json',
     'trail-post',
     'lib/a1-entry.ts',
@@ -24,11 +32,17 @@ export function buildFixture({ realTimeline = false } = {}) {
     cpSync(join('src', path), join(root, 'src', path), { recursive: true });
   }
   const data = join(root, 'src/data/bio');
-  const first = join(data, 'entries/danylo-romanovych');
+  const entriesDir = join(data, 'entries');
+  const first = join(entriesDir, 'danylo-romanovych');
   const save = (path, value) => writeFileSync(path, JSON.stringify(value));
   const original = JSON.parse(readFileSync(join(first, 'entry.json'), 'utf8'));
   save(join(first, 'entry.json'), { ...original, published: true });
   if (realTimeline) {
+    for (const slug of readdirSync(entriesDir).sort()) {
+      const file = join(entriesDir, slug, 'entry.json');
+      const entry = JSON.parse(readFileSync(file, 'utf8'));
+      save(file, { ...entry, published: true });
+    }
     cpSync('src/data/bio/people.json', join(data, 'people.json'));
     const timeline = JSON.parse(readFileSync('src/data/bio/timeline.json', 'utf8'));
     save(join(data, 'timeline.json'), { ...timeline, published: true });
