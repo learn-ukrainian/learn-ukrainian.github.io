@@ -203,7 +203,7 @@ L1 starts with letters and sounds and reaches its readable greeting in its fourt
 - **Exchange:** — Як справи? / — Добре, дякую. А в тебе? / — Теж добре. Then: — Повторіть, будь ласка.
 - **Words to use:** як справи, добре, теж, повторіть, будь ласка.
 - **Ear training only:** кіт–кит, дім–дим.
-- **Practice:** model stress with a teaching word. For the independent sound check, hear and pick и or і. For the stress check, play a different taught word and offer unmarked syllables or neutral tap positions. Record the response before showing the matching stressed transcript. Practise the listed exchange with a model. Answer «Як справи?» using two replies already taught in L1, and practise asking for a repeat. <!-- VERIFY -->
+- **Practice:** model stress with a teaching word. For the independent sound check, hear and pick и or і. For the stress check, play a different taught word and offer unmarked syllables or neutral tap positions. Record the response before showing the matching stressed transcript. Practise the listed exchange with a model. Teach the replies in this lesson’s exchange («Добре, дякую.», «Теж добре.») before the learner answers «Як справи?» with them, and practise asking for a repeat. <!-- VERIFY -->
 
 ### Lesson 4. Я, ю, є, ї
 
