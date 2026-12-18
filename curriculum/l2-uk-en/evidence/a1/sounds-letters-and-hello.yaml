@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: af150a182e9d00f49c0339aaf31b55743c2c5509
+  mcp_commit: 8aaf5455ae2a1b3a0d0e1bd1a4694183bd4384c7
   overrides_sha256: 2d777b2f4f6b948e46aa1654f5c7b8febe87b865a34a25a23198ab092647bcba
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 78f97febaf858dae1e203670839a44db97a1ae376eb47d0d398c819d6eeb9fd5
@@ -515,7 +515,7 @@ videos:
   title: Добрий день (Hello, formal)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
   use: Standalone recording of «Добрий день.» from the Ukrainian Lessons essential phrases page (clip 9-w02, 0.0 to 1.28 s);
-    also models the soft final [н′] of «день» for ь illustration and post-attempt feedback on «ні» and «ніс».
+    also models the soft final [н′] of «день» for ь illustration.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
@@ -897,8 +897,8 @@ videos:
   title: Letter О — огірок (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
   use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says standalone vowel
-    [о] then example word «огіро́к» (cucumber) — use standalone [о] at clip start as the blending cue (unstressed initial
-    о in огіро́к precedes і).
+    [о] then example word «огіро́к» (cucumber) — the clip opens with standalone [о] (unstressed initial о in огіро́к precedes
+    і).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -938,8 +938,7 @@ videos:
   title: Letter Е — енергія (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
   use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says standalone vowel
-    [е] then example word «ене́ргія» (energy) — use standalone [е] at clip start as the blending cue (stressed -не́- also
-    models [е]).
+    [е] then example word «ене́ргія» (energy) — the clip opens with standalone [е].
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -1000,7 +999,7 @@ videos:
   title: Letter Н — ножиці (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
   use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s; letter name «ен» then «но́жиці» — scissors);
-    use initial hard [н] for hard-Н blends.
+    initial н before о is hard [н].
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -1061,8 +1060,7 @@ videos:
   title: Letter Л — літак (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
   use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name
-    «ел» then example word «літа́к» (airplane) — alphabet pass only because initial л before і is soft [л′]; take hard [л]
-    blending and «ла» feedback cue from V-160 «яблуко» (-лу-).
+    «ел» then example word «літа́к» (airplane) — initial л before і is soft [л′].
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
@@ -1121,7 +1119,7 @@ videos:
     - W-081
   title: мама (mum)
   url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=292.75,293.43
-  use: Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s) for post-attempt audio feedback.
+  use: Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
@@ -1139,7 +1137,7 @@ videos:
     - W-101
   title: тато (dad)
   url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=303.5,304.08
-  use: Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s) for post-attempt audio feedback.
+  use: Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
@@ -1158,7 +1156,7 @@ videos:
   title: сестра (sister)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
   use: Standalone recording of reading word «сестра» from the Ukrainian Lessons essential phrases page (clip 12-w06, 0.0 to
-    1.02 s) for post-attempt audio feedback.
+    1.02 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-places/
@@ -1600,4 +1598,4 @@ videos:
   title: Letter Я — яблуко (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
   use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) —
-    also supplies the hard [л] heard before у for blending and «ла» feedback.
+    л before у is hard [л].

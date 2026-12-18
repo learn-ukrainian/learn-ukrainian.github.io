@@ -146,7 +146,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
-  use: Standalone recording of «Добрий день.» from the Ukrainian Lessons essential phrases page (clip 9-w02, 0.0 to 1.28 s); also models the soft final [н′] of «день» for ь illustration and post-attempt feedback on «ні» and «ніс».
+  use: Standalone recording of «Добрий день.» from the Ukrainian Lessons essential phrases page (clip 9-w02, 0.0 to 1.28 s); also models the soft final [н′] of «день» for ь illustration.
   models:
     letters: []
     words: [W-075, W-076]
@@ -379,7 +379,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says standalone vowel [о] then example word «огіро́к» (cucumber) — use standalone [о] at clip start as the blending cue (unstressed initial о in огіро́к precedes і).
+  use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says standalone vowel [о] then example word «огіро́к» (cucumber) — the clip opens with standalone [о] (unstressed initial о in огіро́к precedes і).
   models:
     letters: [О]
     words: [W-362]
@@ -403,7 +403,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says standalone vowel [е] then example word «ене́ргія» (energy) — use standalone [е] at clip start as the blending cue (stressed -не́- also models [е]).
+  use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says standalone vowel [е] then example word «ене́ргія» (energy) — the clip opens with standalone [е].
   models:
     letters: [Е]
     words: [W-354]
@@ -439,7 +439,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s; letter name «ен» then «но́жиці» — scissors); use initial hard [н] for hard-Н blends.
+  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s; letter name «ен» then «но́жиці» — scissors); initial н before о is hard [н].
   models:
     letters: [Н]
     words: [W-361]
@@ -475,7 +475,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name «ел» then example word «літа́к» (airplane) — alphabet pass only because initial л before і is soft [л′]; take hard [л] blending and «ла» feedback cue from V-160 «яблуко» (-лу-).
+  use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name «ел» then example word «літа́к» (airplane) — initial л before і is soft [л′].
   models:
     letters: [Л]
     words: [W-359]
@@ -511,7 +511,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
-  use: Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s) for post-attempt audio feedback.
+  use: Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s).
   models:
     letters: []
     words: [W-081]
@@ -523,7 +523,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
-  use: Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s) for post-attempt audio feedback.
+  use: Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s).
   models:
     letters: []
     words: [W-101]
@@ -535,8 +535,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
-  use: Standalone recording of reading word «сестра» from the Ukrainian Lessons essential phrases page (clip 12-w06,
-    0.0 to 1.02 s) for post-attempt audio feedback.
+  use: Standalone recording of reading word «сестра» from the Ukrainian Lessons essential phrases page (clip 12-w06, 0.0 to 1.02 s).
   models:
     letters: []
     words: [W-206]
@@ -813,7 +812,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) — also supplies the hard [л] heard before у for blending and «ла» feedback.
+  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) — л before у is hard [л].
   models:
     letters: [Я, Л]
     words: [W-370]

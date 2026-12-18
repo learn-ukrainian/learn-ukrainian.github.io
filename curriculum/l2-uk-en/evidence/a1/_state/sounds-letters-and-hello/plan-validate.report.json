@@ -42,8 +42,8 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "af756ce5e919dba0d7dcdc63aadecf13ff2d515b4c56ba2c2c8312664982cc6c",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "30600239a307799d879ad386b84b50eef8676c52148df25d69c4ce758b56117b",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "b63b8f7755e183883887f0218a1367f17526588c08c33538440fec4125ebd09d",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "26ba037ab3c6213321d375d785853224d421a205c71302184a617c1bf97eb6ef",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "7cae2da499831fec960b434aabcc0357ea4bc0fad4510864a0e7caceab44f57e",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "28f7f0567a8499b2afbb00ce58605f1e72b4e5b72d92e4bcee583caf8d35fffb",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "41c6906de828db03233d72f572041b8619af530043c9a021a4055b304de1aac4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
@@ -86,7 +86,7 @@
     {
       "code": "pending_promotion",
       "lesson": null,
-      "message": "evidence_ref.sha256 is a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6 and the provisional pack's sha256 is 30600239a307799d879ad386b84b50eef8676c52148df25d69c4ce758b56117b; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "message": "evidence_ref.sha256 is a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6 and the provisional pack's sha256 is 26ba037ab3c6213321d375d785853224d421a205c71302184a617c1bf97eb6ef; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
