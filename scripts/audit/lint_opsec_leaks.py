@@ -33,6 +33,7 @@ import zipfile
 import zlib
 from collections.abc import Iterator
 from contextlib import contextmanager
+from functools import lru_cache
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -257,8 +258,12 @@ def _lab_repository() -> str:
     return match[1]
 
 
-def _hosted_lab_record(repository: str, artifact_id: int, proof: str, statement: str, local: dict) -> dict:
-    """Bind the lab-pilot manifest, index and statement to a live public Actions artifact."""
+_LAB_WORKFLOW = ".github/workflows/lab-pilot.yml"
+
+
+@lru_cache(maxsize=2)
+def _hosted_artifact(repository: str, artifact_id: int) -> tuple[bytes, str, str, int, int, int]:
+    """Share successful downloads within a scan. Never cache a submitted proof or verdict."""
     repo = f"repos/{repository}"
     public = json.loads(_lab_api(repo))
     if public["private"] is not False or public["visibility"] != "public" or public["full_name"] != repository:
@@ -286,16 +291,27 @@ def _hosted_lab_record(repository: str, artifact_id: int, proof: str, statement:
     if any(run[key]["id"] != public["id"] or run[key]["full_name"] != repository
            or run[key]["private"] is not False for key in ("repository", "head_repository")):
         raise _ProofRefused("run from another or private repository")
+    branch = public["default_branch"]
+    if (not isinstance(branch, str) or not branch or run["head_branch"] != branch
+            or workflow["head_branch"] != branch or run["event"] not in ("push", "schedule")):
+        raise _ProofRefused("untrusted lab workflow ref or event")
     job = json.loads(_lab_api(f"{repo}/actions/jobs/{job_id}"))
-    if (run["id"] != run_id or run["run_attempt"] != attempt or run["path"] != ".github/workflows/lab-pilot.yml"
+    if (run["id"] != run_id or run["run_attempt"] != attempt or run["path"] != _LAB_WORKFLOW
             or job["id"] != job_id or job["run_id"] != run_id or job["run_attempt"] != attempt
             or job["runner_group_id"] != 0 or job["runner_group_name"] != "GitHub Actions"
             or job["conclusion"] != "success" or run["conclusion"] != "success"):
         raise _ProofRefused("unverified hosted lab job")
 
     raw = _lab_api(f"{endpoint}/zip")
-    if (len(raw) != artifact["size_in_bytes"] or artifact["digest"] != local["archive_digest"]
-            or artifact["digest"] != "sha256:" + hashlib.sha256(raw).hexdigest()):
+    if len(raw) != artifact["size_in_bytes"] or artifact["digest"] != "sha256:" + hashlib.sha256(raw).hexdigest():
+        raise _ProofRefused("artifact digest mismatch")
+    return raw, artifact["digest"], name[3], run_id, attempt, job_id
+
+
+def _hosted_lab_record(repository: str, artifact_id: int, proof: str, statement: str, local: dict) -> dict:
+    """Bind each submitted manifest, index and statement to the verified archive."""
+    raw, digest, manifest_digest, run_id, attempt, job_id = _hosted_artifact(repository, artifact_id)
+    if local["archive_digest"] != digest:
         raise _ProofRefused("artifact digest mismatch")
     directory = Path(proof).stem
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
@@ -311,13 +327,13 @@ def _hosted_lab_record(repository: str, artifact_id: int, proof: str, statement:
         manifest = member("manifest.sha256")
         index_bytes = member(f"{directory}/index.json")
         row = member(f"{directory}/{statement}.json")
-    if (manifest != local["manifest"].encode() or hashlib.sha256(manifest).hexdigest() != name[3]
+    if (manifest != local["manifest"].encode() or hashlib.sha256(manifest).hexdigest() != manifest_digest
             or f"{hashlib.sha256(index_bytes).hexdigest()}  {directory}/index.json".encode() not in manifest.splitlines()):
         raise _ProofRefused("invalid lab manifest")
     index = json.loads(index_bytes, object_pairs_hook=_unique_object)
     if (index != local["proofs"][proof] or index["schema"] != "kubedojo.lab_run.v1" or index["repository"] != repository
             or index["proof"] != proof or index["run_id"] != run_id or index["job_id"] != job_id
-            or index["workflow_path"] != run["path"] or index["run_attempt"] != attempt
+            or index["workflow_path"] != _LAB_WORKFLOW or index["run_attempt"] != attempt
             or index["statements"][statement] != hashlib.sha256(row).hexdigest()):
         raise _ProofRefused("invalid lab statement")
     record = json.loads(row, object_pairs_hook=_unique_object)
@@ -869,6 +885,7 @@ def scan_publication_event(event_file: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _hosted_artifact.cache_clear()
     parser = argparse.ArgumentParser(
         description="Lint committed or staged files for OPSEC leaks.\nUse commit ranges to check historical content before publication.",
         formatter_class=argparse.RawDescriptionHelpFormatter,

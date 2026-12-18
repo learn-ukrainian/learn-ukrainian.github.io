@@ -27,7 +27,8 @@ def lab_seed(monkeypatch, pushed_range):
     git, _, _ = pushed_range
     git("remote", "add", "origin", f"https://github.com/{LAB_REPO}.git")
 
-    def build(text=LAB_TEXT, stream="stdout", *, duplicate=False):
+    def build(text=LAB_TEXT, stream="stdout", *, duplicate=False, both_streams=False):
+        opsec_linter._hosted_artifact.cache_clear()
         def digest(data):
             return hashlib.sha256(data).hexdigest()
 
@@ -36,6 +37,8 @@ def lab_seed(monkeypatch, pushed_range):
 
         observation = {"command": "example", "exit_status": 0, "stdout": output(""), "stderr": output("")}
         observation[stream] = output(text)
+        if both_streams:
+            observation["stderr"] = output(text)
         row = json.dumps(observation).encode()
         workflow = ".github/workflows/lab-pilot.yml"
         index = {
@@ -65,17 +68,17 @@ def lab_seed(monkeypatch, pushed_range):
                 "observation": observation,
             }},
         }
-        repo = {"id": 21, "full_name": LAB_REPO, "private": False, "visibility": "public"}
+        repo = {"id": 21, "full_name": LAB_REPO, "private": False, "visibility": "public", "default_branch": "main"}
         responses = {
             "": repo,
             "/actions/artifacts/51": {
                 "id": 51, "name": f"lab-run-v1-2-31-{digest(manifest.encode())}",
                 "expired": False, "size_in_bytes": len(raw), "digest": archive_digest,
-                "workflow_run": {"id": 41, "repository_id": 21, "head_repository_id": 21},
+                "workflow_run": {"id": 41, "repository_id": 21, "head_repository_id": 21, "head_branch": "main"},
             },
             "/actions/runs/41/attempts/2": {
                 "id": 41, "path": workflow, "conclusion": "success", "run_attempt": 2,
-                "repository": repo.copy(), "head_repository": repo.copy(),
+                "repository": repo.copy(), "head_repository": repo.copy(), "event": "push", "head_branch": "main",
             },
             "/actions/jobs/31": {
                 "id": 31, "run_id": 41, "run_attempt": 2, "conclusion": "success",
@@ -94,7 +97,31 @@ def lab_seed(monkeypatch, pushed_range):
         monkeypatch.setattr(opsec_linter, "_lab_api", fetch)
         return seed, responses
 
-    return build
+    yield build
+    opsec_linter._hosted_artifact.cache_clear()
+
+
+def test_one_download_for_repeated_artifact_still_checks_each_stream(lab_seed, monkeypatch):
+    seed, _ = lab_seed(both_streams=True)
+    other = LAB_URI.replace("stdout", "stderr")
+    source = seed["sources"][other] = copy.deepcopy(seed["sources"][LAB_URI])
+    source["retrieval_uri"] = other
+    source["lab_run"]["scope"] = "stderr"
+    fetch = opsec_linter._lab_api
+    requests = []
+
+    def counted(endpoint):
+        requests.append(endpoint)
+        return fetch(endpoint)
+
+    monkeypatch.setattr(opsec_linter, "_lab_api", counted)
+    # Each source names one stream. The other stream in each observation remains refused.
+    findings = check_content(json.dumps(seed), SEED_PATH)
+    assert [r for _, _, r in findings] == ["RFC 1918 Private IPv4 address (invalid stream reference)"] * 2
+    source["observation"]["stderr"]["text"] += "changed"
+    assert any("stream bytes differ" in r for _, _, r in check_content(json.dumps(seed), SEED_PATH))
+    assert requests.count(f"repos/{LAB_REPO}/actions/artifacts/51/zip") == 1
+    assert len(requests) == len(set(requests))
 
 
 @pytest.mark.parametrize("stream", ["stdout", "stderr"])
@@ -173,6 +200,10 @@ def test_refuse_stream_rebound_to_different_evidence(lab_seed, field, reason):
                  "run from another or private repository", id="other-repository"),
     pytest.param("/actions/runs/41/attempts/2", {"head_repository": {"id": 22}},
                  "run from another or private repository", id="fork"),
+    pytest.param("/actions/runs/41/attempts/2", {"head_branch": "topic"},
+                 "untrusted lab workflow ref or event", id="branch-run"),
+    pytest.param("/actions/runs/41/attempts/2", {"event": "workflow_dispatch"},
+                 "untrusted lab workflow ref or event", id="manual-run"),
     pytest.param("/actions/jobs/31", {"runner_group_id": 4}, "unverified hosted lab job", id="self-hosted"),
     pytest.param("/actions/jobs/31", {"run_id": 42}, "unverified hosted lab job", id="other-run"),
     pytest.param("/actions/artifacts/51", {"expired": True}, "expired artifact", id="expired-artifact"),
