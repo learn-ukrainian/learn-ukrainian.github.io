@@ -402,7 +402,7 @@ describe('Astro build renders all pages', () => {
   }, 60_000);
 
   // Defect class: retired folk lesson or reading URLs 404 instead of redirecting
-  // to /folk/ or /readings/ in the static build (#13928, #14078).
+  // to / or /readings/ in the static build (#13928, #14078).
   it('emits meta-refresh redirects for every retired folk and reading slug', () => {
     const legacy = JSON.parse(
       readFileSync(join(STARLIGHT_DIR, 'src', 'data', 'folk-legacy-redirects.json'), 'utf-8'),
@@ -410,6 +410,10 @@ describe('Astro build renders all pages', () => {
 
     const folkIndex = join(STARLIGHT_DIR, 'dist', 'folk', 'index.html');
     expect(existsSync(folkIndex), `missing ${folkIndex}`).toBe(true);
+    const folkIndexHtml = readFileSync(folkIndex, 'utf-8');
+    expect(folkIndexHtml).toContain('http-equiv="refresh"');
+    expect(folkIndexHtml).toMatch(/url=\/["']/);
+
     const readingsIndex = join(STARLIGHT_DIR, 'dist', 'readings', 'index.html');
     expect(existsSync(readingsIndex), `missing ${readingsIndex}`).toBe(true);
     const readingsHtml = readFileSync(readingsIndex, 'utf-8');
@@ -420,7 +424,7 @@ describe('Astro build renders all pages', () => {
       expect(existsSync(target), `missing folk redirect stub: ${target}`).toBe(true);
       const html = readFileSync(target, 'utf-8');
       expect(html).toContain('http-equiv="refresh"');
-      expect(html).toContain('url=/folk/');
+      expect(html).toMatch(/url=\/["']/);
     }
 
     for (const slug of legacy.readings) {
@@ -428,7 +432,7 @@ describe('Astro build renders all pages', () => {
       expect(existsSync(target), `missing reading redirect stub: ${target}`).toBe(true);
       const html = readFileSync(target, 'utf-8');
       expect(html).toContain('http-equiv="refresh"');
-      expect(html).toContain('url=/readings/');
+      expect(html).toMatch(/url=\/readings\/["']/);
     }
   });
 });

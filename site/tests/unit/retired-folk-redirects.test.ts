@@ -25,7 +25,7 @@ describe('retired folk and readings redirect configuration (#13928, #14078)', ()
 
   it('wires both folk and reading legacy redirects into site/astro.config.mjs', () => {
     expect(astroConfig).toContain('./src/data/folk-legacy-redirects.json');
-    expect(astroConfig).toContain('legacyFolkRedirects.folk.map((slug) => [`/folk/${slug}`, \'/folk/\'])');
+    expect(astroConfig).toContain('legacyFolkRedirects.folk.map((slug) => [`/folk/${slug}`, \'/\'])');
     expect(astroConfig).toContain('legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, \'/readings/\'])');
   });
 

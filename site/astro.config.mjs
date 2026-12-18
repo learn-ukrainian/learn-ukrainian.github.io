@@ -44,7 +44,7 @@ const legacyFolkRedirects = JSON.parse(
 );
 const redirects = {
   ...Object.fromEntries(retiredBiographies.map((slug) => [`/bio/${slug}`, '/bio/'])),
-  ...Object.fromEntries(legacyFolkRedirects.folk.map((slug) => [`/folk/${slug}`, '/folk/'])),
+  ...Object.fromEntries(legacyFolkRedirects.folk.map((slug) => [`/folk/${slug}`, '/'])),
   ...Object.fromEntries(legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, '/readings/'])),
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',
