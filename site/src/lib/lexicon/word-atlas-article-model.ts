@@ -7,6 +7,7 @@ import { CHROME_STRINGS } from "../i18n/chrome";
 import {
   atlasNoteDetail,
   displayGloss,
+  preserveEsumWitness,
   resolveHeritageBoxes,
   standardAlternatives,
   SURZHYK_TO_AVOID_SOURCE,
@@ -107,6 +108,7 @@ export interface Enrichment {
     pos: string;
     form_count: number;
     forms: Array<{ form: string; label: string; stress?: string }>;
+    printed?: Array<Array<{ text: string; form: boolean; cols: number; rows: number }>>;
     paradigm?: MorphologyParadigm;
     stress?: { source: string; forms: Record<string, string> };
     source: string;
@@ -189,6 +191,7 @@ export interface ReverseCalque {
 }
 
 export interface HeritageStatus {
+  esum_referent?: string;
   classification: string;
   attestations: HeritageAttestation[];
   is_russianism: boolean;
@@ -699,7 +702,7 @@ export function isSum11DefinitionCard(card: DefinitionCard) {
 export function shouldRenderDefinitionCard(card: DefinitionCard) {
   // Exclude Soviet-era SUM-11 cards from modern definition cards.
   // Historical SUM-11 evidence is routed into the contextual soviet_colonization_context box.
-  return !isSum11DefinitionCard(card);
+  return hasArticleText(card.source) && !isSum11DefinitionCard(card);
 }
 
 const RUSALKA_CLASS_LEMMAS = new Set([
@@ -1137,6 +1140,43 @@ export function extractVerbParadigm(candidate: unknown): VerbParadigm | null {
   return null;
 }
 
+// Legacy curated readings predate the writer's pointer holds. Apply the
+// same whole-definition boundary to both the hint and the card.
+const POINTER_ONLY = /^(?:дія )?(?:в[іi]д|(?:прикм\. |однокр\. )?до|те ж, що|те саме, що|див\.):? ['’]?[\p{L}\u0301-]+['’]?[ \d]*\.?$/iu;
+
+export function projectStressReading(reading: LexiconEntry): LexiconEntry {
+  const own = (reading.enrichment ?? {}) as Enrichment;
+  const cards = (reading.definition_cards === undefined ? own.definition_cards : reading.definition_cards) as DefinitionCard[] | null;
+  const morphology = (reading.morphology === undefined ? own.morphology : reading.morphology) as Enrichment["morphology"];
+  const result = { ...reading };
+  if (cards) {
+    const kept = cards.filter(shouldRenderDefinitionCard).map((card) => ({
+      ...card, definitions: (card.definitions ?? []).filter((text) => !POINTER_ONLY.test(text.trim())),
+    })).filter((card) => card.definitions.length);
+    result.definition_cards = kept;
+    if (kept.length !== cards.length || kept.some((card, i) => card.definitions.length !== cards[i].definitions.length)) {
+      result.short_label = kept.flatMap((card) => card.definitions).join("; ");
+    }
+  }
+  if (morphology && !morphology.printed) {
+    const paradigm = morphology.paradigm;
+    let count = morphology.forms?.filter((item) => hasArticleText(item.form)).length ?? 0;
+    if (paradigm?.kind === "noun") {
+      count = CASE_ROWS.flatMap(({ key }) => [paradigm.cases?.[key]?.singular, paradigm.cases?.[key]?.plural])
+        .filter(hasArticleText).length;
+    } else if (paradigm?.kind === "verb") {
+      count = [
+        paradigm.infinitive, paradigm.impersonal, ...Object.values(paradigm.past ?? {}),
+        ...Object.values(paradigm.imperative ?? {}).flatMap((row) => Object.values(row)),
+        ...Object.values(paradigm.tenses ?? {}).flatMap((tense) => Object.values(tense)).flatMap((row) => Object.values(row)),
+      ].filter(hasArticleText).length;
+    }
+    const marked = morphology.marked_forms?.filter((item) => hasArticleText(item.form)).length ?? 0;
+    result.morphology = count || marked ? { ...morphology, form_count: count, marked_form_count: marked } : null;
+  }
+  return result;
+}
+
 export function buildWordAtlasArticleView(
   record: EntryRecord,
   generatedAt: string,
@@ -1175,10 +1215,14 @@ export function buildWordAtlasArticleView(
   const nounParadigm = paradigm?.kind === "noun" ? paradigm : null;
   const verbParadigm = paradigm?.kind === "verb" ? paradigm : null;
   const rawParticipleParadigm = paradigm?.kind === "participle" ? paradigm : null;
-  const linkCatalog = atlasLinkCatalog ?? EMPTY_ATLAS_LINK_CATALOG;
+  // An enrolled article can share a slug with a legacy catalog entry.
+  // Never infer its register, derivatives or practice from that other record.
+  const projected = Array.isArray(entry.heteronyms);
+  const sourceProof = projected ? null : usageSourceProof(entry.lemma);
+  const linkCatalog = projected ? EMPTY_ATLAS_LINK_CATALOG : atlasLinkCatalog ?? EMPTY_ATLAS_LINK_CATALOG;
   const linkResolver = buildAtlasLinkResolver(
     linkCatalog,
-    record.relations.map((relation) => relation.related_slug),
+    projected ? [] : record.relations.map((relation) => relation.related_slug),
   );
   const participleParentSlug =
     rawParticipleParadigm?.voice === "passive" && rawParticipleParadigm.verb
@@ -1216,7 +1260,9 @@ export function buildWordAtlasArticleView(
     definitionCards,
   });
   const headwordIpa = formatIpa(entry.pronunciation?.ipa ?? entry.ipa);
-  const heritageBoxes = resolveHeritageBoxes(entry);
+  const heritageBoxes = resolveHeritageBoxes(heritage?.esum_referent && !entry.gloss
+    ? { ...entry, heritage_status: preserveEsumWitness(heritage, entry.lemma, heritage.esum_referent) as HeritageStatus }
+    : entry, sourceProof);
   const etymologyStages = buildEtymologyStages(enrichment?.etymology, entry.lemma);
   const formattedOrigin = formatOrigin(enrichment?.etymology);
   const courseUsage = (entry.course_usage ?? []).slice().sort((a, b) => {
@@ -1236,7 +1282,7 @@ export function buildWordAtlasArticleView(
     gloss: entry.gloss ?? null,
     headword: entry.lemma,
     avoidListed: entry.primary_source === SURZHYK_TO_AVOID_SOURCE,
-    sourceProof: usageSourceProof(entry.lemma),
+    sourceProof,
   });
   const statusBadges = buildStatusBadges({
     heritageBoxes,
@@ -1317,7 +1363,7 @@ export function buildWordAtlasArticleView(
         ),
       ).join(", ")
     : "";
-  const hasPractice = (record.renderContext.practiceLevels ?? []).length > 0;
+  const hasPractice = !projected && (record.renderContext.practiceLevels ?? []).length > 0;
 
   function stressDisplay(form: string | undefined | null) {
     if (!form) return "";
@@ -1626,8 +1672,8 @@ function renderedArticleLayers(args: {
 }) {
   const { entry, enrichment, sections, definitionCards, suppressMorphology,
     styleNotes, heritageBoxes, courseUsage, externalGroups } = args;
-  const enrichedMeaning = Boolean(enrichment?.meaning?.definitions?.some(hasArticleText) ||
-    hasArticleText(enrichment?.meaning?.note));
+  const enrichedMeaning = hasArticleText(enrichment?.meaning?.source) && Boolean(
+    enrichment?.meaning?.definitions?.some(hasArticleText) || hasArticleText(enrichment?.meaning?.note));
   return {
     meaning: definitionCards.length > 0 || enrichedMeaning || hasArticleText(entry.gloss),
     meaningSection: definitionCards.length > 0 || enrichedMeaning || hasArticleText(entry.gloss),
@@ -1737,8 +1783,8 @@ function buildArticleOverview(args: {
       id: "morphology" as const,
       label: "Морфологія",
       detail: renderable.morphology && enrichment?.morphology
-        ? morphologyFormCountLabel(enrichment.morphology, isFullyMarked)
-        : "очікує VESUM",
+        ? enrichment.morphology.printed ? enrichment.morphology.source : morphologyFormCountLabel(enrichment.morphology, isFullyMarked)
+        : Array.isArray(entry.heteronyms) ? "очікує джерело" : "очікує VESUM",
     },
     {
       id: "formNotes" as const,

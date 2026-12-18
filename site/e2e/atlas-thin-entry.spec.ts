@@ -197,3 +197,48 @@ test.describe('thin entry', () => {
     }
   }
 });
+
+test.describe('stress reading isolation', () => {
+  for (const width of [390, 1280]) {
+    test(`switching readings keeps each meaning and its own forms at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+      for (const [slug, readings, legacyCells, printedCells] of [
+        ['замок', [['за́мок', 'будівля'], ['замо́к', 'пристрій для замикання тощо']], 14, [14, 14]],
+        ['виникати', [['ви́никати', 'позаглядати всюди'], ['виника́ти', "поставати, з'являтися"]], 0, [19, 27]],
+      ] as const) {
+        await page.goto(`/lexicon/${encodeURIComponent(slug)}/`);
+        const article = page.locator('[data-word-atlas]');
+        const tabs = article.getByRole('tab');
+        await expect(tabs).toHaveCount(2);
+        for (const [index, [head, meaning]] of readings.entries()) {
+          await tabs.nth(index).click();
+          const panel = article.getByRole('tabpanel');
+          await expect(panel).toHaveCount(1);
+          await expect(panel.locator('h1')).toContainText(head);
+          await expect(panel.locator('.def-text p')).toContainText(meaning);
+          await expect(panel).not.toContainText(readings[1 - index][1]);
+          await expect(panel.locator('.def-source')).toContainText('Коротко');
+          await expect(panel.locator('.def-source .src-pill')).toHaveAttribute('href', 'https://lcorp.ulif.org.ua/dictua');
+          // Older releases bundle curated paradigms. The projected card
+          // identifies a new article whose entire printed table is required.
+          const projected = await panel.locator('.def-card.ulif-short').count() === 1;
+          const cells = projected ? printedCells[index] : legacyCells;
+          await expect(panel.locator('.paradigm-table td.form')).toHaveCount(cells);
+          if (cells) {
+            await expect(panel.locator('.paradigm-table td.form').first()).toHaveText(head);
+            if (projected) {
+              await expect(panel.locator('section:has(.paradigm-table) .atlas-muted a'))
+                .toHaveAttribute('href', 'https://lcorp.ulif.org.ua/dictua');
+              await expect(panel).not.toContainText('VESUM');
+            } else {
+              await expect(panel).toContainText('14 форм');
+            }
+          } else {
+            await expect(panel.locator('.paradigm-table')).toHaveCount(0);
+          }
+          await expect(panel.locator('.soviet-colonization-box')).toHaveCount(0);
+        }
+      }
+    });
+  }
+});
