@@ -1,7 +1,11 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
+import { GET } from '@site/src/pages/lexicon/landing-search.json';
+import { readSelectedArtifactJson } from '@site/src/lib/lexicon/atlas-artifact-selection.mjs';
+import { withholdUnsourcedDescription } from '@site/src/lib/lexicon/unsourced-description';
 import {
   highlight,
   normalize,
+  prepareLandingSearch,
   rankMatches,
   rankSearchResults,
   searchShardForQuery,
@@ -153,5 +157,66 @@ describe('lexicon search helpers', () => {
     };
 
     expect(searchShardKeysForRow(manifest, rows[1])).toEqual(['latin-o', 'latin-w', 'u043e']);
+  });
+});
+
+describe('Atlas landing search', () => {
+  test('keeps canonical targets, withholds held articles and strips non-public fields across the selection', async () => {
+    const source: SearchRow[] = readSelectedArtifactJson('lexicon-search-index.json', process.cwd());
+    const meta = readSelectedArtifactJson('lexicon-browse-meta.json', process.cwd());
+    const held = new Set(meta.discoveryExclusions.slugs);
+    const expected = source.filter(row => !held.has(row.s));
+    const response = await GET({} as Parameters<typeof GET>[0]);
+    const data = await response.json();
+    expect(data).toEqual(expected.map(({ l, r, g, s }) => {
+      const safe = withholdUnsourcedDescription(g);
+      return [l, r, safe && /[a-z]/i.test(safe) ? safe : null, ...(l === s ? [] : [s])];
+    }));
+    expect(new Set(expected.map(row => row.s)).size).toBe(data.length);
+    const search = prepareLandingSearch(data);
+    expect(search('абажур')[0]).toMatchObject({ s: 'абажур', g: null });
+    expect(search('апаратне забезпечення')[0].s).toBe('апаратне-забезпечення');
+  });
+
+  test('copied sentence punctuation cannot hide a headword or change a question’s canonical slug', () => {
+    const search = prepareLandingSearch([
+      ['що', 'shcho', null],
+      ['Добрий день', 'dobryi-den', null, 'добрий-день'],
+      ['Як справи?', 'yak-spravy', null, 'як-справи'],
+    ]);
+    expect(search('Що?')[0].s).toBe('що');
+    expect(search('Добрий день!')[0].s).toBe('добрий-день');
+    expect(search('Як справи?')[0].s).toBe('як-справи');
+    expect(search('...')).toEqual([]);
+  });
+
+  test('never falls back to committed data for a missing pinned lookup', async () => {
+    vi.stubEnv('ATLAS_SEARCH_RUNTIME_TREE', 'missing-tree');
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue('/missing-atlas-fixture');
+    try {
+      await expect(async () => GET({} as Parameters<typeof GET>[0])).rejects.toThrow(/pinned hydrate/);
+    } finally {
+      cwd.mockRestore();
+      vi.unstubAllEnvs();
+    }
+  });
+
+  test('keeps exact Latin and gloss hits above truncated partial matches and folds apostrophes', () => {
+    const search = prepareLandingSearch([
+      ...Array.from({ length: 14 }, (_, i) => ['x' + i, 'office' + i, 'office park']),
+      ['офіс', 'ofis', 'office'],
+      ['п’ять', 'piat', 'five', 'п-ять'],
+    ]);
+    expect(search(' OFFICE ')[0].s).toBe('офіс');
+    expect(search('Ofis')[0].s).toBe('офіс');
+    expect(search("П'ЯТЬ")[0].s).toBe('п-ять');
+    expect(search('   ')).toEqual([]);
+  });
+
+  test('rejects malformed or non-article targets before creating links', () => {
+    for (const bad of [[], {}, [['x']], [['x', 'y', null, '../a']], [['x', 'y', null, '..']],
+      [['x', 'y', null, 'browse']], [['x', 'y', 42]], [['x', 'y', null, 'x', 'extra']]]) {
+      expect(() => prepareLandingSearch(bad)).toThrow();
+    }
   });
 });
