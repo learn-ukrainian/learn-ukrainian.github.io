@@ -1,4 +1,4 @@
-The fresh path has no word or activity target: judge size by job adequacy against a guide of about 45 minutes of total learner work; counts are descriptive, with no item or time quota.
+Judge whether the learner can do the stated job with the teaching and practice provided. Counts are descriptive. No word, activity, item or time quota applies.
 
 # Lesson Re-Review Prompt
 
@@ -106,8 +106,19 @@ The core lesson checks are evaluated and recorded in the checks object as clean 
 
 14. `teacher_review_vs_ulp`: Check 7 (Contract 2 teacher review vs ULP) — read this lesson side by side with the closest-in-topic Anna Ohoiko / Ukrainian Lessons Podcast lesson in the corpus (citing its corpus id) and judge as a teacher: warmth, richness of real Ukrainian, concrete take-away, and clarity of each task. Report concrete line-level fixes for any defect (MAJOR or BLOCKER blocks the lesson).
 
-Optional checks:
-- `fresh_learner_test`: Check 8 (Contract 2 fresh-learner test, `optional: true`) — run only by a separate read-only fresh-learner pass (for example `claude-haiku-5-5` or `gpt-6-luna` reading only the rendered lesson text as an English-speaking absolute beginner attempting every activity using only what the lesson taught). Omit this row when no separate blind fresh-learner pass receipt is supplied; never self-attest `fresh_learner_test: clean` from this full-context review. When a separate blind pass flags an item that cannot be done from lesson content alone, a confusing instruction, or an item answerable by scrolling up instead of using the language (rules 2–3), record a blocking finding under `fresh_learner_test`.
+{% if manifest.level == "a1" %}
+### Fresh A1 private pre-preview only (C-9751)
+
+Start on HOLD. Before returning a clean review for this preview, inspect all three independent receipts supplied by the coordinator for this exact Trail Post page, plan, sources, scoring, recordings and controls. Compare observations with the page yourself. The writer runner's Check 8 sense question, claims by the writers, a prior clean row and your own reconstruction cannot stand in for a reader.
+
+1. **Check 7 — teacher.** Require PASS or REVISE from outside both writers’ model family, the closest Anna Ohoiko corpus lesson ID (opener: ULP 1-01 and companion chunks), page locators and exact quotes on adult address. Compare introduction, explanation, conversational use and independent practice. Inspect the first task before looking ahead. For it and every scored item, locate the earlier shape, sound, meaning and supported example of the required operation. Flag narration, missing teaching and answers obtainable from translation alone.
+2. **Contract 2 Check 8 — novice.** Require a separate read-only English-speaking beginner with no Cyrillic, only the learner page and ordinary controls, no plan, notes, key, ledger or evaluator script. Reconcile all activities and item totals, including listening, choosing, building, matching and any unaided reading. For each attempt in order verify readable or audible material, earlier teaching locator, first answer, modality, feedback and help. Require separate partner observations where applicable. Unheard audio is unverified. Keep planned English support. Reject reliance on translations, visible solutions, model knowledge or later content. A single located quote of staff-facing prose, a sentence read twice or the point the reader would stop requires revision. Record the reason for each quote.
+3. **Cold Opus 5.5 whole-page read.** Withhold prior critiques and other verdicts. Ask “Does this page talk down to the learner?” Require YES or NO and exact quotes from the opening, explanations, practice and feedback in learner order. Require a separate teaching-prose PASS or REVISE. For each part, what was taught before the response? Which directions made the task possible? Check quoted explanations and any directions replacing teaching or repeating controls. Judge patterns without a count threshold. One necessary direction is fine.
+
+HOLD for any missing, stale, unknown, incomplete, unverified, assisted or failed receipt or item, YES, either REVISE, or missing quotes. An absent target, unsupported task or unexplained assessed operation overrides even NO and PASS. Stop and request missing evidence from the coordinator before submitting a verdict. Never invent a finding, Sources receipt or schema field to represent a hold. The optional schema row does not make the novice receipt optional for preview. Keep the three private reports outside the YAML. On repair, repeat the blind check and renew all evidence affected by changes to copy, order, scoring, sources or recordings. Verify the exact successor. Only three complete passes with no contrary observations clear this check for the coordinator’s device review.
+
+{% endif %}Optional checks:
+- `fresh_learner_test`: Check 8 (Contract 2 fresh-learner test, `optional: true`) — run only by a separate read-only fresh-learner pass as an English-speaking absolute beginner using only the rendered lesson and learner controls to attempt every activity. Omit this row when no separate blind fresh-learner pass receipt is supplied; never self-attest `fresh_learner_test: clean` from this full-context review. When a separate blind pass flags an item that cannot be done from lesson content alone, a confusing instruction, or an item answerable by scrolling up instead of using the language (rules 2–3), record a blocking finding under `fresh_learner_test`. One located quote of staff-facing prose, a sentence the learner had to read twice, or the point where they would stop also blocks. Record the reason and repeat the blind check after repair.
 - `evidence_gap`: Missing source evidence for needed material.
 - `plan_defect`: Structural issue arising from the plan that only shows when the lesson is built.
 - `engine_or_gate`: Defect in engine assembly or gate logic.
@@ -116,7 +127,7 @@ Optional checks:
 
 ## 3. Re-Review Evaluation Rules
 
-1. Judge the rebuilt lesson against the primary criteria first.
+1. Judge the rebuilt lesson against the primary criteria first. Recheck the separate novice evidence before carrying forward a clean Check 8. If it is missing, never drop earlier findings or treat them as resolved. Stop for the required receipt before updating their status.
 2. Edit the Return Draft at the end of this prompt in place. It contains the previous checks and full finding mappings, with their evidence fields. Keep each finding's ID and dimension. Set its status to `resolved` if corrected or `persisting` if the defect remains. Update its claim and quote the rebuilt lesson. Keep its ID in the matching check even when resolved.
 3. For each carried-forward finding, keep the evidence branch and references that still support the claim. Use the original status in the draft to decide whether to reuse or refresh its references:
    - If the finding was `active`, the pinned previous attempt issued its receipts. Reuse those references when they still apply, including the complete search list and outcomes for an unsupported claim.

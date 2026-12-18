@@ -6,7 +6,7 @@ Parent: #8397 (epic #7994). **Design draft r3 by the curriculum-upgrade driver, 
 
 ## Proposed one-page writer brief (R-26)
 
-This revision under #7994 awaits designated design approval and the owner's voice choice. It describes a contract for a separate implementation of the executable writer.
+This revision under #7994 awaits designated design approval. The September decisions below preserve the historical r3 record, including its original status line. It describes a contract for a separate implementation of the executable writer.
 
 The engine prepares one page for one lesson and one writer call. The page gives the writer:
 
@@ -16,7 +16,20 @@ The engine prepares one page for one lesson and one writer call. The page gives 
 - The position's immersion and support, including the permitted language for each field, Ukrainian reading or listening, and the English guidance, glosses or other scaffolding that the band calls for.
 - The selected voice example and the writing instructions needed for this lesson, including where to write and the response shape for each activity that applies.
 
-**Voice example — pending insertion.** The coordinator inserts the approved example here after the owner chooses it. This placeholder satisfies no approval, prompt-readiness or build gate.
+**Voice example (sample A, C-11800).** The four-opening package has SHA-256 `2915cd8bfd31f624893c5eec34d726331a8f565a0d7c051544b68e5375349c2c`.
+
+> Remember how you choose between мій and моя? The noun tells you which ending to put on “big” too.
+
+The example connects familiar material to one explanation. Beginning readers still need the prerequisite shapes and words. Adopt its economy and respect for the learner. Write original explanations and demonstrations from the lesson’s approved evidence. This editorial specimen supplies neither lesson copy nor language evidence.
+
+### Fresh A1 opener
+
+Before either call, pin the approved successor to Plan 4.1, the selected evidence, the ordered teaching, reading and listening record, and the exact Trail Post learner entry. The plan governs order and permitted help. For the first task and each scored item, identify where the learner already met the required shapes, sounds, meanings, constructions and operation. Return an evidence gap for a missing prerequisite. Each writer supplies the Sources evidence for their passages to assembly.
+
+- **Astra writes situations, dialogue and rehearsal.** Show an adult using a taught phrase for a purpose. Ground each turn in its earlier model and matching recording, make the meaning clear and give the learner a turn. Keep labels and narrator notes out of the scene.
+- **Sol writes explanations and feedback.** Connect the first letter to its sound, work through a blend and link print to meaning. Explain one useful difference with a focused example and the planned English support. Model each assessed operation before use. After the recorded first attempt, explain the discrepancy without repeating the steps.
+
+Give a short direction where the task needs it. Transitions and endings need no routine command.
 
 ### Binding the brief to the approved lesson
 
@@ -237,7 +250,7 @@ gaps: [ { step: s2, need: example | quote | error | word_form | video | image | 
 
 ## 5. The fixed style card
 
-The existing versioned card per band (A1, A2, B1+; decision 3) remains a pinned assembly and review input. The brief carries the applicable writing guidance and the approved voice example from the insertion point above. The card hash stays in the draft envelope and review record.
+The existing versioned card per band (A1, A2, B1+; decision 3) remains a pinned assembly and review input. The brief carries the applicable writing guidance and the approved voice example from the proposed brief above. The card hash stays in the draft envelope and review record.
 
 | In the card | In the plan |
 | --- | --- |
@@ -262,7 +275,7 @@ The existing versioned card per band (A1, A2, B1+; decision 3) remains a pinned 
 - l2-uk-direct: no L1 bridge (L1-agnostic track).
 - Weak-spot checklist: When these topics already occur in the plan, check aspect choice and pairing, prefixed motion verbs, case government, context-appropriate word order, and stress across inflected forms. Check negation and quantity constructions separately. This is an authoring checklist, not a syllabus or an assumption about every English-speaking learner.
 
-**Exemplars.** The existing safeguards apply to the selected voice example. Use attested corpus text with its source (R-35), from a domain outside the band's lessons. The reuse check rejects copying exemplar sentences. For the lesson's own situation, project the checked conversational models from the `EX-` records bound by `dialogue.evidence` into the brief. The pack retains the records and their provenance.
+**Exemplars.** Keep the editorial specimen above separate from corpus exemplars. For the latter, use attested corpus text with its source (R-35), from a domain outside the band's lessons. The reuse check rejects copying exemplar sentences. For the lesson's own situation, project the checked conversational models from the `EX-` records bound by `dialogue.evidence` into the brief. The pack retains the records and their provenance.
 
 ## 6. What the writer may not do, and the language rule
 
@@ -326,7 +339,6 @@ a structural pass alone cannot certify them.
 3. **Semantic canary, and what it cannot certify (r3):** position 1, lesson 1 is written once, passes checks 0–11 and is reviewed under #8430 before any second lesson is written. It succeeds when it passes with at most one regeneration; it stops the pilot when the same check fails twice, and the failure is fixed at its layer first. A literacy lesson exercises neither error correction, nor paradigms, nor hard homographs, nor recap inputs, nor later immersion bands; those paths are certified by **contract fixtures** (synthetic drafts through checks 1–9 for each: a same-stress sense ambiguity, a marked form, a hyphenated compound, an intentional error item, a regeneration that invalidates receipts) run in CI before the pilot, and by the held-out evaluation of #8430 as later lessons are built.
 
 ## Decisions of the operator, 2026-09-21 (unchanged in r3)
-
 Question 1 he answered himself; on the others he said **"i accept the defaults"**, so each proposal is a decision.
 1. **Any form of an allowed lemma may be used; an untaught form is memorised, not explained** (§3; plan schema revision 8).
 2. **The writer types no stress marks; the engine applies them and never guesses.** An ambiguous token gets one constrained question, answered by a language-lane seat and checked in review. The pilot measures how many tokens need it.
@@ -334,7 +346,7 @@ Question 1 he answered himself; on the others he said **"i accept the defaults"*
 3. **One style card per band — A1, A2, B1+.** Exemplars only under the three conditions of §5.
 4. **Two regenerations of a lesson, then the driver;** the same check failing twice is not retried but goes to the plan or the pack.
 
-The acceptance of r3 is historical. The proposed revision awaits the approvals stated above.
+**What is still missing before this design is final:** the operator's acceptance of r3 (two independent seats have read it).
 
 ## Deliverables (for implementing agents, after acceptance — briefed in the build program, `docs/epics/fresh-build-build-program.md`)
 

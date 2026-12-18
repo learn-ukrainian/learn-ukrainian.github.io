@@ -632,10 +632,10 @@ form for that word; a writer held to listed forms cannot write natural Ukrainian
 ## 5. What the lesson writer receives (R-26)
 
 **Proposed revision under #7994.** The [writer contract](fresh-build-writer-contract.md)
-specifies the one-page brief, structured return and verification pass. Designated design
-approval and the owner's voice choice are pending. The coordinator inserts the approved
-sample at the single insertion point in that contract. The executable writer requires
-separate implementation.
+specifies the one-page brief, selected voice example, structured return and verification
+pass. Designated approval and implementation of the brief remain separate steps.
+Section 7 preserves the historical decisions verbatim. For this proposal, apply the
+one-job sizing rule in §2a and keep practice proportionate to that job.
 
 The engine prepares one page for one job. It gives the writer the intended learner and
 the learner's starting point, the scene or context, what the learner should be able to do,
@@ -689,8 +689,9 @@ v1 plans stay as historical records outside the fresh engine.
    packs keep texts, exercises, examples, errors, videos and standard lines, and reference words by
    id. A correction (for example a ULIF stress fix) is made once. The store is versioned; a change
    lists the modules whose plans cite the changed records so they can be re-verified.
-3. **`minutes` is a descriptive observation** when computable (§2a), outside the authored
-   plan. The arc review judges scope by whether the lesson supports its stated job.
+3. **`minutes` is kept and computed**, not typed: reading time from the word target, a per-type time
+   per activity, and the video durations from the pack. The arc review uses it to spot overloaded
+   lessons; no gate fails on it.
 4. **Start clean.** No v1 plan is converted. v1 plans stay on disk as the record of `/a1-v1/` and
    are never read by the new engine. The arc author may look up which textbook pages they cited and
    re-verifies each citation through the MCP before using it (R-11).
