@@ -79,7 +79,7 @@ describe('public A1 edition entry points', () => {
     expect(ladder.querySelector('a[href="/a1/"]')?.textContent).toContain('in preparation');
   });
 
-  test('course map shows manifest-derived module counts on core rows and In preparation without counts on seminar rows', () => {
+  test('course map shows manifest-derived module counts on core rows and seminar availability without counts', () => {
     // The manifest, not the generated JSON, is the oracle for core ladder counts: a stale stats file must fail here.
     const manifest = yaml.load(
       readFileSync(new URL('../../../curriculum/l2-uk-en/curriculum.yaml', import.meta.url), 'utf8'),
@@ -98,12 +98,13 @@ describe('public A1 edition entry points', () => {
         row.querySelector('.track-meta')!,
       ]),
     );
-    // #13937: folk, hist and bio keep their links and show In preparation with no stale plan module counts.
+    // #13931: only the biography section has opened. Seminar links still omit counts.
     for (const id of ['folk', 'hist', 'bio']) {
       const metaEl = seminarRows.get(id);
       expect(metaEl, id).toBeDefined();
-      expect(metaEl!.querySelector('[data-loc="en"]')?.textContent).toBe(CHROME_STRINGS.en['status.inPreparation']);
-      expect(metaEl!.querySelector('[data-loc="uk"]')?.textContent).toBe(CHROME_STRINGS.uk['status.inPreparation']);
+      const status = id === 'bio' ? 'status.available' : 'status.inPreparation';
+      expect(metaEl!.querySelector('[data-loc="en"]')?.textContent).toBe(CHROME_STRINGS.en[status]);
+      expect(metaEl!.querySelector('[data-loc="uk"]')?.textContent).toBe(CHROME_STRINGS.uk[status]);
       expect(metaEl!.textContent, id).not.toMatch(/\d|modules|модулів|Preview|Анонс/i);
     }
   });
