@@ -283,7 +283,7 @@ describe('Astro build renders all pages', () => {
   it('renders directive admonitions instead of raw directive markers', () => {
     const htmlFiles = [
       ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'a1')),
-      ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'folk')),
+      ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'a1-v1')),
     ];
     if (htmlFiles.length === 0) return;
 
@@ -399,4 +399,18 @@ describe('Astro build renders all pages', () => {
       await app.close();
     }
   }, 60_000);
+
+  // Defect class: hidden_folk_track_not_redirected (#13928).
+  it('hides folk from the built home page and emits meta-refresh redirects to / for folk routes', () => {
+    const homeHtml = readFileSync(join(STARLIGHT_DIR, 'dist', 'index.html'), 'utf-8');
+    expect(homeHtml).not.toContain('href="/folk/"');
+
+    for (const rel of ['folk/index.html', 'folk/charivni-kazky/index.html']) {
+      const target = join(STARLIGHT_DIR, 'dist', rel);
+      expect(existsSync(target), `missing redirect stub ${target}`).toBe(true);
+      const html = readFileSync(target, 'utf-8');
+      expect(html).toContain('http-equiv="refresh"');
+      expect(html).toContain('url=/');
+    }
+  });
 });

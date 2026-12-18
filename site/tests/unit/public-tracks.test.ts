@@ -66,8 +66,9 @@ describe('public track visibility (#13937)', () => {
     expect(visibleText).not.toMatch(/\b(C1|C2|ISTORIO|LIT-ESSAY|LIT-DRAMA|OES|RUTH|B2-PRO|C1-PRO)\b/);
     expect(visibleText).not.toMatch(/Planned seminar|Запланований семінар/i);
 
-    // #13931: only the biography section has opened. Seminar links still omit counts.
-    for (const seminarId of ['folk', 'hist', 'bio']) {
+    // #13931 / #13928: only History and Biographies appear in the seminar map; Folk is hidden.
+    expect(doc.querySelector('.track-inventory-grid a.track-link[href="/folk/"]')).toBeNull();
+    for (const seminarId of ['hist', 'bio']) {
       const row = doc.querySelector(`.track-inventory-grid a.track-link[href="/${seminarId}/"]`);
       expect(row, `home page missing seminar link /${seminarId}/`).not.toBeNull();
       const meta = row!.querySelector('.track-meta');
@@ -160,7 +161,9 @@ describe('public track visibility (#13937)', () => {
         return [
           { id: 'a1-v1/index.mdx', data: { title: 'A1' } },
           { id: 'a2/index.mdx', data: { title: 'A2' } },
+          { id: 'hist/index.mdx', data: { title: 'Hist' } },
           { id: 'folk/index.mdx', data: { title: 'Folk' } },
+          { id: 'folk/charivni-kazky.mdx', data: { title: 'Charivni Kazky' } },
           { id: 'c1/index.mdx', data: { title: 'C1' } },
           { id: 'c1/academic-style.mdx', data: { title: 'Academic Style' } },
           { id: 'istorio/index.mdx', data: { title: 'Istorio' } },
@@ -182,7 +185,9 @@ describe('public track visibility (#13937)', () => {
         expect(slugs.filter((slug: string) => isHiddenTrackPath(`/${slug}/`, [hidden]))).toEqual([]);
       }
       expect(slugs).toContain('a2');
-      expect(slugs).toContain('folk');
+      expect(slugs).toContain('hist');
+      expect(slugs).not.toContain('folk');
+      expect(slugs).not.toContain('folk/charivni-kazky');
 
       const container = await AstroContainer.create();
       const html = await container.renderToString(slugRoute.default as any, {
@@ -194,7 +199,8 @@ describe('public track visibility (#13937)', () => {
       const items = JSON.parse(rawJson) as Array<{ href: string; track: string }>;
       const hiddenSearchItems = items.filter((item) => isHiddenTrackPath(item.href));
       expect(hiddenSearchItems).toEqual([]);
-      expect(items.some((item) => item.href === '/folk/')).toBe(true);
+      expect(items.some((item) => item.href === '/hist/')).toBe(true);
+      expect(items.some((item) => item.href === '/folk/')).toBe(false);
     } finally {
       vi.doUnmock('astro:content');
       vi.resetModules();

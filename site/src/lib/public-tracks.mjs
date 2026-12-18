@@ -57,7 +57,6 @@ export const PUBLIC_TRACK_IDS = Object.freeze([
   'a2',
   'b1',
   'b2',
-  'folk',
   'hist',
   'bio',
 ]);
