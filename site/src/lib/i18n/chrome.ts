@@ -114,7 +114,7 @@ const en = {
   'home.eyebrow': 'Course ladder and reference tools',
   'home.introHeading': 'Start with A1. Continue through A2 and B1. Move into B2 when you are ready.',
   'home.introBody':
-    'Choose the available A1 course below to start learning. Continue through A2, B1, and B2, or explore the Folklore, History, and Biographies tracks. Word Atlas, Practice, and Reading reference support your study.',
+    'Choose the available A1 course below to start learning. Continue through A2, B1, and B2, or explore the History and Biographies tracks. Word Atlas and Practice support your study.',
   'home.actionStartA1': 'Start A1',
   'home.actionOpenA1Previous': 'Open previous A1',
   'home.actionPreviewA1': 'Preview new A1 · in preparation',
@@ -142,7 +142,7 @@ const en = {
     'A searchable library of full primary-source texts that any seminar links into for close reading. Public-domain, verbatim, and sourced.',
   'home.courseMapHeading': 'Course Map',
   'home.courseMapBody':
-    'Follow the core ladder from A1 through B2, or open the Folklore, History, and Biographies seminar tracks.',
+    'Follow the core ladder from A1 through B2, or open the History and Biographies seminar tracks.',
   'home.courseLadder': 'Course Ladder',
   'home.seminarTracks': 'Seminar Tracks',
   'home.track.a1New': 'New A1',
@@ -535,7 +535,7 @@ const uk: Record<ChromeKey, string> = {
   'home.eyebrow': 'Драбина курсу та довідкові інструменти',
   'home.introHeading': 'Почніть з A1. Продовжуйте з A2 і B1. Переходьте до B2, коли будете готові.',
   'home.introBody':
-    'Оберіть доступний курс A1 нижче, щоб почати навчання. Продовжуйте з A2, B1 і B2 або відкривайте напрями фольклору, історії та біографій. Атлас слів, практика й хрестоматія підтримують навчання.',
+    'Оберіть доступний курс A1 нижче, щоб почати навчання. Продовжуйте з A2, B1 і B2 або відкривайте напрями історії та біографій. Атлас слів і практика підтримують навчання.',
   'home.actionStartA1': 'Почати A1',
   'home.actionOpenA1Previous': 'Відкрити попередню A1',
   'home.actionPreviewA1': 'Переглянути нову A1 · готується',
@@ -563,7 +563,7 @@ const uk: Record<ChromeKey, string> = {
     'Пошукова бібліотека повних текстів першоджерел, на які посилається будь-який семінар для детального читання. У суспільному надбанні, дослівно, із зазначеним джерелом.',
   'home.courseMapHeading': 'Карта програми',
   'home.courseMapBody':
-    'Проходьте основні рівні від A1 до B2 або відкривайте семінарські напрями з фольклору, історії та біографій.',
+    'Проходьте основні рівні від A1 до B2 або відкривайте семінарські напрями з історії та біографій.',
   'home.courseLadder': 'Драбина курсу',
   'home.seminarTracks': 'Семінарські напрями',
   'home.track.a1New': 'Нова A1',

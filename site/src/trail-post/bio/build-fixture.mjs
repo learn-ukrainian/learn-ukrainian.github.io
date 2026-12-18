@@ -21,7 +21,7 @@ export function buildFixture({ realTimeline = false } = {}) {
     'pages/bio',
     'data/bio/retired.mjs',
     'data/bio/series.json',
-    'data/bio/entries',
+    realTimeline ? 'data/bio/entries' : 'data/bio/entries/danylo-romanovych',
     'data/arc-a1.json',
     'trail-post',
     'lib/a1-entry.ts',

@@ -73,14 +73,15 @@ for (const { name, viewport, phone } of VIEWPORTS) {
       expect(removedRequests).toEqual([]);
     });
 
-    test('the empty state names no retired page and Folk carries its track name', async ({ page }) => {
+    test('the empty state names no retired page, hidden Folk is absent, and History carries its track name', async ({ page }) => {
       await page.goto('/search/?q=xyzzyqqqnotaword');
       const empty = page.locator('[data-search-empty]');
       await expect(empty).toBeVisible();
       await expect(empty).not.toContainText(/etymolog/i);
       await page.goto('/search/');
-      const folk = page.locator('[data-search-results] a[href="/folk/"]');
-      await expect(folk).toContainText('Фольклор та усна традиція');
+      await expect(page.locator('[data-search-results] a[href="/folk/"]')).toHaveCount(0);
+      const hist = page.locator('[data-search-results] a[href="/hist/"]');
+      await expect(hist).toContainText('Історія України');
       await expect(page.locator('[data-search-results]')).not.toContainText(/test track/i);
     });
 

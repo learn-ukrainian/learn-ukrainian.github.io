@@ -284,7 +284,6 @@ describe('Astro build renders all pages', () => {
     const htmlFiles = [
       ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'a1')),
       ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'a1-v1')),
-      ...collectHtmlFiles(join(STARLIGHT_DIR, 'dist', 'folk')),
     ];
     if (htmlFiles.length === 0) return;
 
@@ -402,11 +401,15 @@ describe('Astro build renders all pages', () => {
   }, 60_000);
 
   // Defect class: retired folk lesson or reading URLs 404 instead of redirecting
-  // to / or /readings/ in the static build (#13928, #14078).
-  it('emits meta-refresh redirects for every retired folk and reading slug', () => {
+  // to / or /readings/ in the static build, or leak /folk/ / /readings/ on home (#13928, #14078).
+  it('hides folk and readings links on home and emits meta-refresh redirects for every retired slug', () => {
     const legacy = JSON.parse(
       readFileSync(join(STARLIGHT_DIR, 'src', 'data', 'folk-legacy-redirects.json'), 'utf-8'),
     ) as { folk: string[]; readings: string[] };
+
+    const homeHtml = readFileSync(join(STARLIGHT_DIR, 'dist', 'index.html'), 'utf-8');
+    expect(homeHtml).not.toContain('href="/folk/"');
+    expect(homeHtml).not.toContain('href="/readings/"');
 
     const folkIndex = join(STARLIGHT_DIR, 'dist', 'folk', 'index.html');
     expect(existsSync(folkIndex), `missing ${folkIndex}`).toBe(true);
