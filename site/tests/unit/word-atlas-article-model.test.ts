@@ -2850,7 +2850,7 @@ describe("public-track course_usage filtering (#13929)", () => {
       entry_type: "lemma",
       primary_source: "built_vocabulary",
       course_usage: [
-        { track: "folk", module_num: 14, slug: "istorychni-pisni", context: "built_vocabulary" },
+        { track: "folk", module_num: 14, slug: "synthetic-folk-lesson", context: "built_vocabulary" },
         { track: "c1", module_num: 2, slug: "advanced-rhetoric", context: "built_vocabulary" },
         { track: "oes", module_num: 1, slug: "kyivan-rus", context: "built_vocabulary" },
         { track: "bio", module_num: 1, slug: "vasyl-stus", context: "content_backfill" },
@@ -2870,7 +2870,7 @@ describe("public-track course_usage filtering (#13929)", () => {
     expect(cards).toHaveLength(2);
     const hrefs = cards.map((card) => card.querySelector("a")?.getAttribute("href"));
     expect(hrefs).toEqual(["/a1/greetings/", "/bio/vasyl-stus/"]);
-    for (const forbidden of ["/folk/", "/c1/", "/oes/", "istorychni-pisni", "advanced-rhetoric", "kyivan-rus"]) {
+    for (const forbidden of ["/folk/", "/c1/", "/oes/", "synthetic-folk-lesson", "advanced-rhetoric", "kyivan-rus"]) {
       expect(doc.body.innerHTML).not.toContain(forbidden);
     }
   });
@@ -2884,7 +2884,7 @@ describe("public-track course_usage filtering (#13929)", () => {
       entry_type: "lemma",
       primary_source: "built_vocabulary",
       course_usage: [
-        { track: "folk", module_num: 12, slug: "kobzarstvo-lirnytstvo", context: "built_vocabulary" },
+        { track: "folk", module_num: 12, slug: "synthetic-folk-lesson-2", context: "built_vocabulary" },
         { track: "c2", module_num: 5, slug: "stylistics", context: "content_backfill" },
       ],
     });
