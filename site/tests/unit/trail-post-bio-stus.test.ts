@@ -1,11 +1,13 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { Window } from 'happy-dom';
 import sharp from 'sharp';
-import { expect, test } from 'vitest';
-import { catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
+import { afterAll, expect, test } from 'vitest';
+import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
+import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
 import original from '../../src/data/bio/entries/vasyl-stus/entry.json';
@@ -13,39 +15,88 @@ import { storySchema, validateReferences } from '../../src/trail-post/shell/stor
 
 const root = 'src/data/bio/entries/vasyl-stus';
 const story = storySchema.parse(original);
+const windows: Window[] = [];
 
-test('unpublished Vasyl Stus draft stays hidden from the public biography catalog and preserves series order when enabled', () => {
-  expect(original.published).toBe(false);
+function parseHtml(html: string) {
+  const window = new Window();
+  windows.push(window);
+  window.document.write(html);
+  return window.document;
+}
+
+afterAll(async () => {
+  await Promise.all(windows.map((window) => window.happyDOM.abort()));
+});
+
+test('published Vasyl Stus biography stays in the catalog at person 165 with route /bio/vasyl-stus/ (defect class: stus_missing_from_published_catalog_or_route_drift)', () => {
+  expect(original.published).toBe(true);
   expect(original.person).toBe(165);
   expect(series.order).toContain(165);
   expect(people).toContainEqual({ n: 165, name: 'Василь Стус' });
-  expect(catalog().entries.some((entry) => entry.person === 165)).toBe(false);
 
-  const temp = mkdtempSync(join(tmpdir(), 'bio-stus-series-'));
-  try {
-    cpSync('src/data/bio/entries/danylo-romanovych', join(temp, 'danylo-romanovych'), {
-      recursive: true,
-    });
-    cpSync(root, join(temp, 'vasyl-stus'), { recursive: true });
-    for (const slug of ['danylo-romanovych', 'vasyl-stus']) {
-      const file = join(temp, slug, 'entry.json');
-      const data = JSON.parse(readFileSync(file, 'utf8'));
-      writeFileSync(file, JSON.stringify({ ...data, published: true }));
-    }
-    const entries = loadPublished(temp);
-    expect(entries.map((entry) => [entry.person, entry.slug])).toEqual([
-      [10, 'danylo-romanovych'],
-      [165, 'vasyl-stus'],
-    ]);
-    expect(entries[0].next).toEqual({
-      title: 'Василь Стус',
-      href: '/bio/vasyl-stus/',
-      body: undefined,
-    });
-    expect(entries[1].next).toBeUndefined();
-  } finally {
-    rmSync(temp, { recursive: true });
+  const { entries } = catalog();
+  const stus = entries.find((entry) => entry.person === 165);
+  expect(stus).toBeDefined();
+  expect(stus).toMatchObject({
+    person: 165,
+    slug: 'vasyl-stus',
+    title: 'Василь Стус',
+  });
+  expect('/bio/' + stus!.slug + '/').toBe('/bio/vasyl-stus/');
+  expect(getStaticPaths().map((route) => route.params.person)).toContain('vasyl-stus');
+});
+
+test('Danylo closing link names the next published biography in series order with no stray pair passage (defect class: closing_link_targets_wrong_or_unpublished_biography)', async () => {
+  // Independent oracle from raw entry files and series.json (not derived from getStaticPaths).
+  const publishedOnDisk = new Map<number, { slug: string; title: string; person: number }>();
+  for (const slug of readdirSync('src/data/bio/entries').sort()) {
+    const data = JSON.parse(
+      readFileSync(join('src/data/bio/entries', slug, 'entry.json'), 'utf8'),
+    ) as { published: boolean; person: number; title: string };
+    if (!data.published) continue;
+    expect(
+      series.order,
+      `published entry ${slug} (${data.person}) missing from series.json`,
+    ).toContain(data.person);
+    publishedOnDisk.set(data.person, { slug, title: data.title, person: data.person });
   }
+  const orderedPublished = series.order.flatMap((id) => {
+    const entry = publishedOnDisk.get(id);
+    return entry ? [entry] : [];
+  });
+  const danyloOrderIndex = orderedPublished.findIndex(
+    (entry) => entry.slug === 'danylo-romanovych',
+  );
+  expect(danyloOrderIndex).toBeGreaterThan(-1);
+  const expectedNext = orderedPublished[danyloOrderIndex + 1];
+  expect(expectedNext).toBeDefined();
+  const expectedHref = '/bio/' + expectedNext.slug + '/';
+  const expectedLabel = 'Далі — ' + expectedNext.title;
+  const expectedPassage = series.passages.find(
+    (passage) => passage.from === 10 && passage.to === expectedNext.person,
+  );
+
+  const routes = getStaticPaths();
+  const danyloRoute = routes.find((route) => route.params.person === 'danylo-romanovych');
+  expect(danyloRoute).toBeDefined();
+
+  const container = await AstroContainer.create();
+  const danyloHtml = await container.renderToString(PersonPage as any, {
+    props: danyloRoute!.props,
+  });
+  const doc = parseHtml(danyloHtml);
+
+  const closingLink = doc.querySelector('.notes > h2#next a');
+  expect(closingLink?.textContent?.trim()).toBe(expectedLabel);
+  expect(closingLink?.getAttribute('href')).toBe(expectedHref);
+  expect(doc.querySelectorAll('.notes > #next ~ p')).toHaveLength(
+    expectedPassage ? expectedPassage.body.length : 0,
+  );
+
+  const contentsLinks = [...doc.querySelectorAll('#index a[href^="/bio/"]')];
+  expect(contentsLinks).toHaveLength(1);
+  expect(contentsLinks[0].textContent?.trim()).toBe(expectedLabel);
+  expect(contentsLinks[0].getAttribute('href')).toBe(expectedHref);
 });
 
 test('Vasyl Stus story prose, verse structure, evidence links and glossary indices cannot drift from the approved text', () => {

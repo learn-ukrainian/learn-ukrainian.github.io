@@ -9,6 +9,7 @@ import {
   PUBLIC_SEMINAR_TRACK_IDS,
   isPublicTrack,
 } from '../lib/public-tracks';
+import { catalog as bioCatalog } from '../trail-post/bio/catalog';
 
 type TrackStats = Record<string, { modules?: number } | number>;
 
@@ -94,6 +95,8 @@ const roadmapCoreRows: { label: string; descKey: ChromeKey }[] = [
       descKey: ROADMAP_CORE_KEYS[id] ?? 'status.available',
     })),
 ];
+
+const publishedBiographies = isPublicTrack('bio') ? bioCatalog().entries : [];
 ---
 
 <CourseLayout
@@ -192,6 +195,31 @@ const roadmapCoreRows: { label: string; descKey: ChromeKey }[] = [
       </a>
     </div>
   </section>
+
+  {publishedBiographies.length > 0 && (
+    <section class="home-biographies" aria-labelledby="home-biographies-heading">
+      <div class="home-bio-header">
+        <div class="section-heading">
+          <h2 id="home-biographies-heading"><ChromeText k="level.bio.name" /></h2>
+          <p><ChromeText k="level.bio.desc" /></p>
+        </div>
+        <a class="home-bio-all" href="/bio/">
+          <span class="lu-i18n">
+            <span data-loc="en" lang="en">All biographies →</span><span data-loc="uk" lang="uk">Усі біографії →</span>
+          </span>
+        </a>
+      </div>
+      <div class="home-bio-grid">
+        {publishedBiographies.map((entry) => (
+          <a class="lu-card home-bio-card" href={`/bio/${entry.slug}/`} lang="uk">
+            <span class="track-badge bio" lang="en">BIO</span>
+            <h3>{entry.title}</h3>
+            <p class="home-bio-meta">{entry.role} · {entry.period} · {entry.duration}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="track-inventory" aria-labelledby="upcoming-tracks">
     <div class="section-heading">
@@ -325,11 +353,52 @@ const roadmapCoreRows: { label: string; descKey: ChromeKey }[] = [
     .track-badge.b1 { background: #BF360C; }
     .track-badge.b2 { background: #C2185B; }
     .track-badge.atlas { background: var(--lu-teal); }
+    .track-badge.bio { background: var(--lu-brown); }
     .track-badge.practice { background: var(--lu-accent, #FFD700); color: var(--lu-on-accent, #1c1e21); }
-    /* In dark mode --lu-green/--lu-teal go pale, so white text fails. */
+    /* In dark mode --lu-green/--lu-teal/--lu-brown go pale, so white text fails. */
     :global([data-theme='dark']) .track-badge.a1,
-    :global([data-theme='dark']) .track-badge.atlas {
+    :global([data-theme='dark']) .track-badge.atlas,
+    :global([data-theme='dark']) .track-badge.bio {
       color: var(--lu-on-yellow);
+    }
+    .home-biographies {
+      margin-top: 38px;
+    }
+    .home-bio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .home-bio-header .section-heading {
+      margin-bottom: 12px;
+    }
+    .home-bio-all {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--lu-blue);
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .home-bio-all:hover {
+      text-decoration: underline;
+    }
+    .home-bio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      gap: 18px;
+    }
+    .home-bio-card h3 {
+      margin: 0 0 6px;
+      color: var(--lu-gray-900);
+    }
+    .home-bio-meta {
+      margin: 0;
+      color: var(--lu-gray-600);
+      font-size: 0.9rem;
     }
     .section-heading {
       max-width: 760px;

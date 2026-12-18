@@ -122,6 +122,114 @@ for (const width of sizes)
         await checkPage(page, theme === 'dark' ? 'light' : 'dark');
       },
     );
+
+    test(
+      'published Vasyl Stus biography renders all paragraphs without overflow or dead links at ' +
+        width +
+        ' ' +
+        theme +
+        ' (defect class: published_stus_layout_overflow_missing_paragraphs_or_dead_link)',
+      async ({ page }) => {
+        const entry = JSON.parse(read('src/data/bio/entries/vasyl-stus/entry.json')) as {
+          title: string;
+          chapters: { paragraphs: unknown[] }[];
+        };
+        const expectedParagraphs = entry.chapters.flatMap((c) => c.paragraphs).length;
+        const errors: string[] = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+
+        await page.setViewportSize({ width, height: 850 });
+        await page.goto('/bio/vasyl-stus/?theme=' + theme);
+        await checkPage(page, theme);
+        await expect(page.locator('h1')).toHaveText(entry.title);
+        await expect(page.locator('.par')).toHaveCount(expectedParagraphs);
+
+        const images = page.locator('main img');
+        await expect(images).toHaveCount(4);
+        for (const image of await images.all()) {
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate((img: HTMLImageElement) => img.decode());
+          expect(
+            await image.evaluate(
+              (img: HTMLImageElement) => img.naturalWidth === Number(img.getAttribute('width')),
+            ),
+          ).toBe(true);
+        }
+
+        const deadHashes = await page.evaluate(() => {
+          const missing: string[] = [];
+          for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
+            const id = a.getAttribute('href')!.slice(1);
+            if (id && !document.getElementById(id)) missing.push('#' + id);
+          }
+          return [...new Set(missing)];
+        });
+        expect(deadHashes).toEqual([]);
+
+        const internalHrefs = await page.evaluate(() => [
+          ...new Set(
+            [...document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')]
+              .map((a) => a.getAttribute('href')!)
+              .filter(Boolean),
+          ),
+        ]);
+        expect(internalHrefs).toContain('/bio/');
+        for (const href of internalHrefs) {
+          const response = await page.request.get(href);
+          expect(response.status(), `dead internal link ${href}`).toBeLessThan(400);
+        }
+        expect(errors).toEqual([]);
+      },
+    );
+
+    test(
+      'main page biographies block is visible with working links and no overflow at ' +
+        width +
+        ' ' +
+        theme +
+        ' (defect class: home_biographies_block_overflow_hidden_or_dead_link)',
+      async ({ page }) => {
+        const published = readdirSync('src/data/bio/entries')
+          .sort()
+          .map((slug) => ({
+            slug,
+            ...(JSON.parse(read(join('src/data/bio/entries', slug, 'entry.json'))) as {
+              published: boolean;
+              title: string;
+            }),
+          }))
+          .filter((entry) => entry.published);
+        const errors: string[] = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+
+        await page.setViewportSize({ width, height: 850 });
+        await page.goto('/?theme=' + theme);
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+        expect(
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            return document.documentElement.scrollWidth <= innerWidth;
+          }),
+        ).toBe(true);
+
+        const block = page.locator('.home-biographies');
+        await expect(block).toBeVisible();
+        const landing = block.locator('a[href="/bio/"]');
+        await expect(landing).toBeVisible();
+        expect((await page.request.get('/bio/')).status()).toBeLessThan(400);
+
+        const cards = block.locator('.home-bio-card');
+        await expect(cards).toHaveCount(published.length);
+        for (const entry of published) {
+          const href = '/bio/' + entry.slug + '/';
+          const card = block.locator(`a.home-bio-card[href="${href}"]`);
+          await expect(card).toBeVisible();
+          await expect(card.locator('h3')).toHaveText(entry.title);
+          expect((await page.request.get(href)).status(), `dead link ${href}`).toBeLessThan(400);
+        }
+        expect(errors).toEqual([]);
+      },
+    );
   }
 
 test.describe('isolated static rendering of the same routes with published records', () => {
