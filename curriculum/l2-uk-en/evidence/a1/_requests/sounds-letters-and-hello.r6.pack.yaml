@@ -35,12 +35,7 @@ texts:
     last_words: "а в другому – [с′]."
   supports: >-
     States that consonants before [і] are soft or semi-softened and that hard and soft consonants are distinct sounds.
-    12-letter and held-out blending cue rules:
-    vowels А (V-121), О (V-122 standalone [о]), У (V-123), Е (V-124 standalone [е]), І (V-125);
-    hard consonants М (V-126 мо́рква), Н (V-127 но́жиці), Т (V-128 телефо́н), К (V-129 кни́жка), Л (V-160 я́блуко, hard [л] heard before у), С (V-131 су́мка), Р (V-132 ри́ба);
-    soft/before-і cues — V-130 літа́к is alphabet pass only because initial л before і is soft [л′];
-    for held-out «ні» and «ніс», н softens to [н′] before і, using final soft [н′] of день in V-102 (not V-127);
-    for held-out «місто», use bound whole-word playback V-136.
+    The lesson plan decides which recording or cue models each sound and where it is used.
 - id: T-116
   source:
     table: textbooks
@@ -444,7 +439,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s; letter name «ен» then «но́жиці» — scissors); use initial hard [н] for hard-Н blends, and use final soft [н′] of «день» in V-102 for soft Н before і («ні», «ніс»).
+  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s; letter name «ен» then «но́жиці» — scissors); use initial hard [н] for hard-Н blends.
   models:
     letters: [Н]
     words: [W-361]

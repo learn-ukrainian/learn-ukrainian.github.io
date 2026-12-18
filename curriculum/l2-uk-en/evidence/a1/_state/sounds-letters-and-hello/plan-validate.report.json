@@ -42,13 +42,13 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "af756ce5e919dba0d7dcdc63aadecf13ff2d515b4c56ba2c2c8312664982cc6c",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "4697222c4840ddc968a13fe47e7fcb3006cf0a68d2d98fa0e9eff2e2371bc0c9",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "30600239a307799d879ad386b84b50eef8676c52148df25d69c4ce758b56117b",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "b63b8f7755e183883887f0218a1367f17526588c08c33538440fec4125ebd09d",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "28f7f0567a8499b2afbb00ce58605f1e72b4e5b72d92e4bcee583caf8d35fffb",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "41c6906de828db03233d72f572041b8619af530043c9a021a4055b304de1aac4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "2cbbf522f1912398e1727387fb4c9cc68ea04b7cf3a232ea89be6b73e1df688f",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "c0ff0f9672187a61fc7be80efbecb235bc2043f83b56cc16bc7917ec78d0562a",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "f7b6017f3afddaf2fc47e9706340d83fc58e8f1136fe03feee982229f6165487",
     "plans/a1-plan-v4-section-2.md": "67b7f78804cd4c6fff2e61a9febe6721f7fcd63d893ff660ee3bd30f8860ba90",
     "plans/a1-plan-v4.md": "710596df93d92f7dccd2d008de9dc20a65a305ebe1ebe8062e75df258a4b9fc9",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -81,6 +81,12 @@
       "code": "title_quantities_not_parsed",
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "step": null
+    },
+    {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6 and the provisional pack's sha256 is 30600239a307799d879ad386b84b50eef8676c52148df25d69c4ce758b56117b; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
@@ -126,12 +132,6 @@
       "lesson": 1,
       "message": "C29: W-074 привіт: absent from the A1 reference inventory; teaching replacements: аксесуар, акула, ананас (#9582; enforcement=advisory)",
       "step": "s3"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-075 добрий: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
     },
     {
       "code": "a1_reference_word_missing",
