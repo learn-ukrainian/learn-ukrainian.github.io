@@ -22,10 +22,10 @@ Every period below cites at least one commit that resolves on `main`.
 | Period | Milestone | Commits |
 | --- | --- | --- |
 | 2025-11-28 | Repository starts as `curricula-opus` (same repo) | `704a44d376` |
-| 2025-11-30 | First course plans; biographies only planned entries | `6d87019a9f` |
+| 2025-11-30 | First course plans (biographies only planned entries) and first six written B2 history lessons | `6d87019a9f`, `15dc7d0fd8` |
 | 2025-12-13 – 2025-12-19 | Early literature lessons on Ivan Kotliarevskyi and Hryhorii Kvitka-Osnovianenko | `19d8fe9eda`, `0778430d13` |
-| 2025-12-24 – 2025-12-25 | Planned biography block moves B2 to C1 (25 to 65 modules); early literature lessons archived; template-based Kvitka rewrite and C1 template added | `54cb3f746f`, `d219bc7dab`, `7f02facce8` |
-| 2025-12-30 – 2025-12-31 | B2 history sequence (lessons 71–106) written | `b14ffdceb2`, `f60416f1df` |
+| 2025-12-24 – 2025-12-25 | Planned biography block moves B2 to C1 (25 to 65 modules); early literature lessons archived; lightly edited Kvitka reissue and C1 biography template added | `54cb3f746f`, `d219bc7dab`, `7f02facce8` |
+| 2025-12-30 – 2025-12-31 | 36-lesson chronological B2 history sequence (lessons 71–106) written | `b14ffdceb2`, `f60416f1df` |
 | 2026-01-14 – 2026-01-18 | Dedicated `b2-hist` and `c1-bio` tracks, chronological reorder, `c1-hist` plan | `37899a0efa`, `e426b51348`, `3f8e622de2` |
 | 2026-02-27 – 2026-02-28 | Tracks renamed (`bio`, `hist`, `istoriohrafiia`); Gemini batch bio builds | `74c33b6180`, `fecb312801`, `f45d5220c0`, `c7f45674df` |
 | 2026-03 – 2026-04 | V6 plan conversion, artifact clean-ups, 12 research-only seminar tracks archived | `e1b357570a`, `be67f1a2f8`, `eb31032451` |
@@ -38,10 +38,13 @@ Every period below cites at least one commit that resolves on `main`.
 - **2025-11-28 (`704a44d376`) — Same repository from day one.**
   The project started with the initial `curricula-opus` setup commit. There is no separate
   older repository; all history and biography work sits in this Git history.
-- **2025-11-30 (`6d87019a9f`) — Biographies only as planned entries.**
+- **2025-11-30 (`6d87019a9f`, `15dc7d0fd8`) — First course plans and first six written B2 history lessons.**
   The first draft B1, B2, and C1 course plans included history overviews and named
   biographical topics (including Taras Shevchenko, Lesia Ukrainka, and Ivan Franko inside
-  literature blocks), without stand-alone biography lessons yet.
+  literature blocks), without stand-alone biography lessons yet (`6d87019a9f`). That same
+  day, the first six written B2 history lessons landed with rendered HTML (Pre-Slavic
+  Ukraine, Kyivan Rus I–II, Galicia-Volhynia, Under Lithuania, and Polish Rule;
+  `15dc7d0fd8`), putting written history ahead of the first biography lessons.
 - **2025-12-13 and 2025-12-19 (`19d8fe9eda`, `0778430d13`) — Earliest person-centred literature lessons.**
   Phase 1 of the literature track included a person-centred lesson on Ivan Kotliarevskyi
   (`19d8fe9eda`, 2025-12-13), followed by the original biography lesson on Hryhorii
@@ -52,11 +55,12 @@ Every period below cites at least one commit that resolves on `main`.
   original six literature lessons (including the December 19 Kvitka-Osnovianenko lesson)
   were moved into a reference archive to prepare for template-based recreation
   (`d219bc7dab`).
-- **2025-12-25 (`7f02facce8`) — Template-based Kvitka rewrite and first C1 biography template.**
-  The template-based replacement biography lesson on Hryhorii Kvitka-Osnovianenko landed
-  alongside the first C1 biography module template.
-- **2025-12-30 and 2025-12-31 (`b14ffdceb2`, `f60416f1df`) — Written content begins at scale with B2 history.**
-  The substantial written content in late 2025 was the B2 history sequence, lessons 71–106:
+- **2025-12-25 (`7f02facce8`) — Lightly edited Kvitka reissue and first C1 biography template.**
+  The December 19 Kvitka-Osnovianenko lesson returned as a lightly edited reissue (retaining
+  the original prose with minor heading and resource edits), alongside the separate addition
+  of the first C1 biography module template.
+- **2025-12-30 and 2025-12-31 (`b14ffdceb2`, `f60416f1df`) — 36-lesson chronological B2 history sequence.**
+  Late December added the 36-lesson chronological B2 history sequence, lessons 71–106:
   a chronological run from the Trypillian civilization (`b14ffdceb2`, lessons 71–74) through
   the Vistovtsi and neoclassicists (`f60416f1df`, lessons 75–106). A few person-centred
   lessons sat inside that history line: Ivan Mazepa I–III, Hryhorii Skovoroda, Taras
