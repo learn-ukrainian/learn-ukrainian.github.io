@@ -165,7 +165,7 @@ describe('public track visibility (#13937)', () => {
           { id: 'a2/index.mdx', data: { title: 'A2' } },
           { id: 'hist/index.mdx', data: { title: 'Hist' } },
           { id: 'folk/index.mdx', data: { title: 'Folk' } },
-          { id: 'folk/charivni-kazky.mdx', data: { title: 'Charivni Kazky' } },
+          { id: 'folk/sample-lesson.mdx', data: { title: 'Sample Folk Lesson' } },
           { id: 'c1/index.mdx', data: { title: 'C1' } },
           { id: 'c1/academic-style.mdx', data: { title: 'Academic Style' } },
           { id: 'istorio/index.mdx', data: { title: 'Istorio' } },
@@ -189,7 +189,7 @@ describe('public track visibility (#13937)', () => {
       expect(slugs).toContain('a2');
       expect(slugs).toContain('hist');
       expect(slugs).not.toContain('folk');
-      expect(slugs).not.toContain('folk/charivni-kazky');
+      expect(slugs).not.toContain('folk/sample-lesson');
 
       const container = await AstroContainer.create();
       const html = await container.renderToString(slugRoute.default as any, {
