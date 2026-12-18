@@ -482,12 +482,20 @@ def _binding_dictionary_source(
         src = next((s for s in pool if s["table"] == table and s["id"] == source_id), None)
         if src is None:
             return None, None, "binding_dictionary_entry_missing"
+        if "article" in (partition, part_label):
+            if partition and partition != part_label:
+                return None, None, "binding_malformed"
+            if not expected_sha or binding.get("dictionary_sha256", expected_sha) != expected_sha:
+                return None, None, "binding_dictionary_digest_mismatch"
         if expected_sha and src["sha256"] != expected_sha:
             return None, None, "binding_dictionary_digest_mismatch"
         if part_label and dic.explicit_partition(src, lemma, part_label) is None:
             return None, None, f"binding_partition_missing:{part_label}"
         return src, part_label, None
 
+    # A whole article has no distinguishing printed label. Never search the pool by label alone.
+    if partition == "article":
+        return None, None, "binding_dictionary_entry_missing"
     part_label = str(partition)
     expected_sha = binding.get("dictionary_sha256")
     for src in pool:

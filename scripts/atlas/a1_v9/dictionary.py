@@ -876,7 +876,8 @@ def explicit_partition(source: dict[str, Any], spelling: str, label: str) -> dic
 
     A decision names the printed homonym label: a numbered or distinct-stress СУМ-20 mirror
     head («КОСА́¹», «НІ¹», «У²», «ВИХО́ДИТИ», or a unique bare superscript «¹») or a ВТС Roman
-    number («I», «II»). The label must occur exactly once, every header of the page must run
+    number («I», «II»). For unnumbered ВТС rows, "article" must be the sole parsed partition.
+    The label must occur exactly once, every header of the page must run
     in valid order, and the partition ends at the next header of the same spelling. Redirect
     partitions carry `pos='redirect'` and `redirect_to`. Nothing is guessed: any other shape
     is None.
@@ -919,6 +920,9 @@ def explicit_partition(source: dict[str, Any], spelling: str, label: str) -> dic
             default_head = _vts_head(pre_head.group(1))
             roman_start = after_lookup + pre_head.end()
         markers = _vts_roman_markers(text, roman_start, end)
+        if not markers and label == "article":
+            parts = partitions(source, spelling)
+            return parts[0] if len(parts) == 1 and parts[0]["partition"] == label else None
         if not markers and re.fullmatch(r"s\d+", label):
             parts = partitions(source, spelling)
             sense_hits = [p for p in parts if p.get("partition") == label]

@@ -857,6 +857,7 @@ def test_explicit_partition_reads_period_redirect_unnumbered_mirror_and_crossref
     z2 = dic.explicit_partition(zakh, "західний", "II")
     assert z2 is not None and z2["head"] == "за́хідний"
     assert dic.explicit_partition(zakh, "західний", "IX") is None
+    assert dic.explicit_partition(zakh, "західний", "article") is None
 
 
 def test_lowercase_insert_definition_parsed_while_truncated_senses_stay_blank():
@@ -1242,6 +1243,7 @@ def test_vts_primary_sense_pos_splits_conj_and_adv_without_splitting_derived_adv
     assert exp_s1 is not None and exp_s1["pos"] == "conj"
     assert exp_s2 is not None and exp_s2["pos"] == "adv"
     assert dic.explicit_partition(prote_vts, "проте", "s9") is None
+    assert dic.explicit_partition(prote_vts, "проте", "article") is None
 
     # Derived POS + `у знач.` shift stays one `article` partition (preserves pilot `добре`).
     dobre_vts = {
@@ -1820,3 +1822,16 @@ def test_bracket_aware_definition_split_and_shown_only_completeness():
         compiler._senses_damaged(_EmptyReaders(), "під", "slovnyk_me_entries", inheriting_gov_senses, part=prep_part)
         is None
     )
+
+
+def test_explicit_article_requires_a_single_whole_partition(monkeypatch):
+    """An article label must never collapse numbered, mixed, duplicate or unresolved partitions."""
+    src = _vts(45, "замок замо́к -мка́, ч. Пристрій для замикання дверей ключем. Джерело: ВТС")
+    [part] = dic.partitions(src, "замок")
+    assert dic.explicit_partition(src, "замок", "article") == part
+    assert dic.explicit_partition(src, "замок", "s1") is None
+    assert dic.explicit_partition(src, "замок", "I") is None
+    numbered = {**part, "partition": "s1"}
+    for parts in ([], [numbered], [part, numbered], [part, part]):
+        monkeypatch.setattr(dic, "partitions", lambda *_args, parts=parts: parts)
+        assert dic.explicit_partition(src, "замок", "article") is None
