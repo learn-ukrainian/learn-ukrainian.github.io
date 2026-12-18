@@ -5,7 +5,7 @@ source:
   sha256: bb41ae3c865293107ca60ce53976de3cceebc12bc0668b3c940e84ba801425ee
   section_details:
   - path: plans/a1-plan-v4-section-2.md
-    sha256: 61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885
+    sha256: 67b7f78804cd4c6fff2e61a9febe6721f7fcd63d893ff660ee3bd30f8860ba90
 est_lessons_total: 65
 positions:
 - position: 1
