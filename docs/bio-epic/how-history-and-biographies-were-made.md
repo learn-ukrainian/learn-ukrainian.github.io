@@ -23,7 +23,8 @@ Every period below cites at least one commit that resolves on `main`.
 | --- | --- | --- |
 | 2025-11-28 | Repository starts as `curricula-opus` (same repo) | `704a44d376` |
 | 2025-11-30 | First course plans; biographies only planned entries | `6d87019a9f` |
-| 2025-12-24 – 2025-12-25 | 65-module biography block moves B2 to C1; first stand-alone bio lesson and C1 template | `54cb3f746f`, `7f02facce8` |
+| 2025-12-13 – 2025-12-19 | Early literature lessons on Ivan Kotliarevskyi and Hryhorii Kvitka-Osnovianenko | `19d8fe9eda`, `0778430d13` |
+| 2025-12-24 – 2025-12-25 | Planned biography block moves B2 to C1 (25 to 65 modules); early literature lessons archived; template-based Kvitka rewrite and C1 template added | `54cb3f746f`, `d219bc7dab`, `7f02facce8` |
 | 2025-12-30 – 2025-12-31 | B2 history sequence (lessons 71–106) written | `b14ffdceb2`, `f60416f1df` |
 | 2026-01-14 – 2026-01-18 | Dedicated `b2-hist` and `c1-bio` tracks, chronological reorder, `c1-hist` plan | `37899a0efa`, `e426b51348`, `3f8e622de2` |
 | 2026-02-27 – 2026-02-28 | Tracks renamed (`bio`, `hist`, `istoriohrafiia`); Gemini batch bio builds | `74c33b6180`, `fecb312801`, `f45d5220c0`, `c7f45674df` |
@@ -41,12 +42,20 @@ Every period below cites at least one commit that resolves on `main`.
   The first draft B1, B2, and C1 course plans included history overviews and named
   biographical topics (including Taras Shevchenko, Lesia Ukrainka, and Ivan Franko inside
   literature blocks), without stand-alone biography lessons yet.
-- **2025-12-24 (`54cb3f746f`) — Biography block moves from B2 to C1.**
-  A curriculum rebalance moved the planned 65-module biography block out of B2 and into C1.
-- **2025-12-25 (`7f02facce8`) — First stand-alone biography lesson and template.**
-  The first stand-alone biography lesson (on Hryhorii Kvitka-Osnovianenko, under the
-  literature track) landed alongside the first C1 biography module template.
-- **2025-12-30 and 2025-12-31 (`b14ffdceb2`, `f60416f1df`) — Written content begins with B2 history.**
+- **2025-12-13 and 2025-12-19 (`19d8fe9eda`, `0778430d13`) — Earliest person-centred literature lessons.**
+  Phase 1 of the literature track included a person-centred lesson on Ivan Kotliarevskyi
+  (`19d8fe9eda`, 2025-12-13), followed by the original biography lesson on Hryhorii
+  Kvitka-Osnovianenko (`0778430d13`, 2025-12-19).
+- **2025-12-24 (`54cb3f746f`, `d219bc7dab`) — Biography block moves to C1 and expands; early literature modules archived.**
+  A curriculum rebalance moved the planned biography block out of B2 and into C1, expanding
+  it from 25 planned B2 modules to 65 planned C1 modules (`54cb3f746f`). The same day, the
+  original six literature lessons (including the December 19 Kvitka-Osnovianenko lesson)
+  were moved into a reference archive to prepare for template-based recreation
+  (`d219bc7dab`).
+- **2025-12-25 (`7f02facce8`) — Template-based Kvitka rewrite and first C1 biography template.**
+  The template-based replacement biography lesson on Hryhorii Kvitka-Osnovianenko landed
+  alongside the first C1 biography module template.
+- **2025-12-30 and 2025-12-31 (`b14ffdceb2`, `f60416f1df`) — Written content begins at scale with B2 history.**
   The substantial written content in late 2025 was the B2 history sequence, lessons 71–106:
   a chronological run from the Trypillian civilization (`b14ffdceb2`, lessons 71–74) through
   the Vistovtsi and neoclassicists (`f60416f1df`, lessons 75–106). A few person-centred
@@ -112,9 +121,11 @@ Every period below cites at least one commit that resolves on `main`.
    Letters, memoirs, documents, and scholarly work for the person are collected before
    writing starts. Russian-language sources are never used.
 2. **Writing.**
-   One model writes the life as a true story for adult readers (B2–C1), with every sentence
-   carrying a note that names its source. Danylo Romanovych's writer was picked through a
-   blind contest of three writers; Vasyl Stus was written by GPT-6.3 Astra.
+   One model writes the life as a true story for adult readers (B2–C1), with source notes
+   attached to the story's paragraphs naming their historical sources (in the published
+   pages, each paragraph carries source notes or shared source references). Danylo
+   Romanovych's writer was picked through a blind contest of three writers; Vasyl Stus was
+   written by GPT-6.3 Astra.
 3. **Blind readers.**
    Three models from different companies read only the text, each playing a reader —
    including one playing someone raised abroad in a Ukrainian family without Ukrainian
