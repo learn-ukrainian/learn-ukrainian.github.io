@@ -58,7 +58,7 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   );
   expect(digest(prose)).toBe('4e50384e0385244b0244fcde78224d9fac2d3c9c7b57fa28d3cc3e59fe7c1499');
   expect(digest(paragraphs.map((p) => p.evidence))).toBe(
-    '28fe07dc2055a835c73e4f0002ae7837652c187b788651368602597d7bd40238',
+    'a89755805f4268a812574f15b7fd72364058546ede7b648b9f7863bb3519a9ec',
   );
   expect(story.glossary).toHaveLength(17);
   expect(digest(story.glossary)).toBe(
@@ -79,6 +79,10 @@ test('Amelina map stops, footnotes, word cards and exercises resolve to the righ
     doc.write(html);
     expect(doc.querySelectorAll('.geo')).toHaveLength(5);
     expect(doc.querySelectorAll('[data-place] title')).toHaveLength(14);
+    expect(doc.querySelector('[data-place="10"] title')?.textContent).toBe(
+      'Донецьк · Олена Стяжкіна',
+    );
+    expect(doc.querySelector('#geog')?.textContent).toContain('Олена Стяжкіна');
     for (const stop of story.stops) {
       // Negative pins show a region without suggesting an exact location.
       if (stop.pin >= 0) expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
@@ -86,6 +90,19 @@ test('Amelina map stops, footnotes, word cards and exercises resolve to the righ
     expect(doc.querySelectorAll('.par .fn')).toHaveLength(116);
     expect(doc.querySelectorAll('#ev1 .inside > p')).toHaveLength(116);
     expect(doc.querySelectorAll('#ev0 li')).toHaveLength(19);
+    expect(doc.querySelectorAll('#ev0 li a[href^="https://"]')).toHaveLength(19);
+    for (const note of doc.querySelectorAll('#ev1 .inside > p, #ev2 li, #open li')) {
+      expect(note.textContent).not.toMatch(/(?:[А-ЯІЇЄҐ], |у рядку )\d{2,}/u);
+      for (const link of note.querySelectorAll('a[href^="#ref"]')) {
+        const target = doc.querySelector(link.getAttribute('href')!);
+        expect(target?.querySelector('strong')?.textContent).toBe(link.textContent);
+      }
+    }
+    for (const n of [85, 86, 87]) {
+      const citation = doc.getElementById('e' + n)!;
+      expect(citation.textContent).toContain('Перестрибуючи з потягу на потяг');
+      expect(citation.querySelector('a[href="#ref3"]')?.textContent).toBe('В');
+    }
     expect(doc.querySelectorAll('#years .dates li')).toHaveLength(12);
     expect(doc.querySelectorAll('#family li')).toHaveLength(9);
     const words = Array.from(doc.querySelectorAll('.par .word'), (button) =>
