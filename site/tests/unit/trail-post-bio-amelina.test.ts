@@ -56,10 +56,12 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   const prose = paragraphs.map((p) =>
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  expect(digest(prose)).toBe('4e50384e0385244b0244fcde78224d9fac2d3c9c7b57fa28d3cc3e59fe7c1499');
+  expect(digest(prose)).toBe('67503c1d0c5e8a659979b2881e087f1270770007152ea496f6b47c9c78c31195');
   expect(digest(paragraphs.map((p) => p.evidence))).toBe(
-    'a89755805f4268a812574f15b7fd72364058546ede7b648b9f7863bb3519a9ec',
+    'c55ce390dd4aaa344afad758ad6a36688b548262dee32d88623bc8b3d38b9a4c',
   );
+  expect(prose[20]).toContain('Його батьки були полонізованими євреями.');
+  expect(paragraphs[20].evidence).toContain('«були полонізованими євреями»');
   expect(story.glossary).toHaveLength(17);
   expect(digest(story.glossary)).toBe(
     '97bd307216ef662d6b410d6699d434d87485b8ee9cbb3d4dd5af621f277de208',
