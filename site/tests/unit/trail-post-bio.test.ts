@@ -16,6 +16,54 @@ import { storySchema, validateReferences } from '../../src/trail-post/shell/stor
 const root = 'src/data/bio/entries/danylo-romanovych';
 const story = storySchema.parse(original);
 
+function editorialLeaks(entry: { unknown: string }) {
+  // Restore line boundaries escaped by JSON.stringify, including inside source notes.
+  const json = JSON.stringify(entry).replace(/\\[nrt]/g, ' ');
+  const pipeline = json.match(/\b(?:OPEN|EVIDENCE|VERIFY|TODO|FIXME|X-Agent|AROUND)\b|<!--/g);
+  const unknown = entry.unknown.replace(/<[^>]+>/g, '').replaceAll('&nbsp;', ' ');
+  // Joined sigla, zero-padded library locators and page citations. A year after У is a date.
+  const numbered = unknown.match(
+    /(?<![\p{L}\d])[А-ЯІЇЄҐ]{1,3}(?:\d+|\s+0\d{3}|,\s*с\.\s*\d+)(?![\p{L}\d])/gu,
+  );
+  // Bare source letters such as Б and М і Ц. Allow one-letter words and dotted initials.
+  const bare = unknown.match(/(?<![\p{L}\d])[БГҐДКЛМНПРСТФХЦЧШЩЮ](?![\p{L}\d.]|\s+ст\.)/gu);
+  // В can be a preposition, but in “У В стоїть дата” it names a source.
+  const cited = unknown.match(/(?<!\p{L})[УуВв]\s+[АВУ](?![\p{L}.])/gu);
+  return [...(pipeline ?? []), ...(numbered ?? []), ...(bare ?? []), ...(cited ?? [])];
+}
+
+test('published biographies expose neither pipeline markers nor unexplained source codes before the legend', () => {
+  for (const entry of loadPublished()) {
+    expect(editorialLeaks(entry), entry.slug).toEqual([]);
+  }
+});
+
+test('the biography guard catches leaked source notes and shorthand without rejecting dates or initials', () => {
+  const leaked = { sources: [{ body: ['<p>Note\nOPEN.</p>'] }], unknown: '<p>А 0152</p>' };
+  expect(editorialLeaks(leaked)).toEqual(['OPEN', 'А 0152']);
+  const markers = ['EVIDENCE', 'VERIFY', 'TODO', 'FIXME', 'X-Agent', 'AROUND', '<!--'];
+  const nested = { chapters: [{ paragraphs: [{ text: markers }] }], unknown: '' };
+  expect(editorialLeaks(nested)).toEqual(markers);
+  for (const code of [
+    'Ф93',
+    'ІК 0579',
+    'Л 0019',
+    'Г, с. 180',
+    'О2',
+    'Р4',
+    'Б',
+    'М і Ц',
+    'У В стоїть дата',
+  ]) {
+    expect(editorialLeaks({ unknown: code }), code).not.toEqual([]);
+  }
+  expect(
+    editorialLeaks({
+      unknown: 'У 1893 році. І. Я. Франко. У І ст. XIII століття. 1255 рік. У В. Стуса.',
+    }),
+  ).toEqual([]);
+});
+
 test('public theme cannot drift from the A1 day, night or no-script palette', () => {
   function tokens(path: string) {
     const source = readFileSync('src/trail-post/' + path, 'utf8');
