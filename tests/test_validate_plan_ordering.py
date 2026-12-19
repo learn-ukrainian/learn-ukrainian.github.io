@@ -39,3 +39,13 @@ def test_marked_slug_filename_mismatch_passes(tmp_path: Path, monkeypatch) -> No
 
     assert fixes == 0
     assert issues == []
+
+
+def test_bio_priority_a_pending_plan_boundary_prevents_missing_plan_regressions() -> None:
+    """Defect class: false missing-plan failures on Priority A bio roster rows (seq 411..457)
+    or silent exemption of adjacent seq 410 / unregistered seq 458."""
+    assert validate_plan_ordering._is_intentionally_missing_plan("bio", "kniaz-oleh", 411) is True
+    assert validate_plan_ordering._is_intentionally_missing_plan("bio", "oleksii-yukov", 457) is True
+    assert validate_plan_ordering._is_intentionally_missing_plan("bio", "marusia-churai", 410) is False
+    assert validate_plan_ordering._is_intentionally_missing_plan("bio", "unregistered-future-bio", 458) is False
+    assert validate_plan_ordering._is_intentionally_missing_plan("lit", "kniaz-oleh", 411) is False

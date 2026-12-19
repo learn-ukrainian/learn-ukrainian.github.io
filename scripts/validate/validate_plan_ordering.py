@@ -208,6 +208,7 @@ BIO_COSSACK_PENDING_PLAN_SLUGS = {
     "yurii-khmelnytskyi",
 }
 BIO_EXPANSION_PENDING_PLAN_RANGE = range(333, 410)
+BIO_PRIORITY_A_PENDING_PLAN_RANGE = range(411, 458)
 BIO_EXPANSION_READY_PLAN_SLUGS = {"oleksandr-bilash"}
 
 
@@ -216,6 +217,8 @@ def _is_intentionally_missing_plan(level: str, slug: str, seq: int) -> bool:
     if (level, f"{slug}.yaml", str(seq)) in LEGACY_MISSING_PLAN_FILES:
         return True
     if level == "bio" and slug in BIO_COSSACK_PENDING_PLAN_SLUGS:
+        return True
+    if level == "bio" and seq in BIO_PRIORITY_A_PENDING_PLAN_RANGE:
         return True
     return (
         level == "bio"
