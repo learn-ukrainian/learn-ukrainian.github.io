@@ -1,5 +1,11 @@
 {
   "published": true,
+  "whats_new": {
+    "published": "2026-12-19T15:26:57Z",
+    "en_title": "Ivan Franko",
+    "uk": "На шкільному іспиті Івана викликали по нагороду. Раптом він почув, як заплакав батько.",
+    "en": "At a school exam, Ivan was called up to receive a prize. Suddenly he heard his father burst into tears."
+  },
   "person": 76,
   "title": "Іван Франко",
   "role": "Письменник",
@@ -12,7 +18,7 @@
     "height": 412,
     "alt": "Іван Франко. Дрогобич",
     "caption": "Іван Франко. Дрогобич · <a href=\"https://commons.wikimedia.org/wiki/File:Ivan_Franko.jpg\">Frey (1875)</a> · Суспільне надбання",
-    "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Ivan_Franko.jpg\">Frey</a> · 1875 · public domain · Creative Commons Public Domain Mark 1.0"
+    "credit": "<span lang=\"en\"><a href=\"https://commons.wikimedia.org/wiki/File:Ivan_Franko.jpg\">Frey</a> · 1875 · public domain · Creative Commons Public Domain Mark 1.0</span>"
   },
   "chapters": [
     {

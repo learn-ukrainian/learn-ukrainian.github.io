@@ -49,6 +49,21 @@ requires every person to have one checked row with n, years, an HTTPS source,
 period and tone. Preserve uncertainty in the years label. Unfinished lives get
 a source link only. Changes under site/src/data require manual Pages certification.
 
+Before publishing a life, add `whats_new` to its entry. Set `published` inside
+that object to the editorial release instant with seconds and a UTC offset.
+Include `en_title` and paired plain-text notes `uk` and `en` about one concrete
+detail from the story. Check the translation against the original. The catalog
+rejects published lives without this material. Drafts never appear. The page
+and Atom feed use the person number for a stable link and show the latest
+publications first. An optional later `updated` instant records revisions
+without changing the original release order.
+
+Use `site/src/data/whats-new.json` for a collection, section or correction.
+Give it the same fields plus `uk_title`, a permanent `id` outside the `bio-`
+namespace, the `kind` and a public track entrance in `href`. For a correction
+to a life, use its `person` number in place of `href` and explain the earlier
+claim and the corrected reading with a source in the linked work.
+
 For visual checks run `node src/trail-post/bio/build-fixture.mjs` from site.
 It prints an isolated output directory with Danylo and the complete timeline.
 Browser tests use synthetic readers in a separate fixture. Never deploy either

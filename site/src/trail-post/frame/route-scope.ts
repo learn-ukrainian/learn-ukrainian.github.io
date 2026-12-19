@@ -1,13 +1,9 @@
 /**
- * Route classification and navigation model for the Trail Post A1 preview frame.
- *
- * Keeps Trail Post chrome strictly scoped to `/a1-v1/` (A1 home) and
- * `/a1-v1/<lesson>/` (A1 lessons) so every page outside A1 renders identically
- * to today's site.
+ * A1 preview route classification and navigation shared with TrailPostShell.
  */
 
 import { a1PrimaryEdition, a1SecondaryEdition } from '../../lib/a1-entry';
-import { CHROME_STRINGS } from '../../lib/i18n/chrome';
+import { CHROME_STRINGS, chromeBoth } from '../../lib/i18n/chrome';
 import { PUBLIC_CORE_TRACK_IDS, isPublicTrack } from '../../lib/public-tracks';
 import { TRAIL_POST_STRINGS } from '../strings';
 
@@ -37,6 +33,16 @@ export function isTrailPostA1LessonPath(currentPath = '/'): boolean {
 export function isTrailPostA1Path(currentPath = '/'): boolean {
   const canonical = normalizeTrailPostPath(currentPath);
   return canonical === '/a1-v1/' || canonical.startsWith('/a1-v1/');
+}
+
+export const newsPath = '/whats-new/';
+export const feedPath = newsPath + 'atom.xml';
+
+function newsLinks(path: string): TrailPostNavDestination[] {
+  const active = path === newsPath;
+  const links = [{ href: newsPath, ...chromeBoth('nav.whatsNew'), active }];
+  if (active) links.push({ href: feedPath, ...chromeBoth('nav.atom'), active: false });
+  return links;
 }
 
 function isDestinationActive(href: string, canonicalPath: string): boolean {
@@ -117,6 +123,7 @@ export function buildTrailPostMenuDestinations(currentPath = '/'): TrailPostNavD
       en: TRAIL_POST_STRINGS.courses.en,
       active: canonical === '/',
     },
+    ...newsLinks(canonical),
     ...a1Items,
     ...otherCoreItems,
     {
@@ -165,6 +172,10 @@ export function buildTrailPostMenuDestinations(currentPath = '/'): TrailPostNavD
 export function buildTrailPostFooterLinks(currentPath = '/'): TrailPostNavDestination[] {
   const canonical = normalizeTrailPostPath(currentPath);
   return [
+    ...newsLinks(canonical),
+    ...(canonical === newsPath && isPublicTrack('bio')
+      ? [{ href: '/bio/', ...chromeBoth('level.bio.name'), active: false }]
+      : []),
     {
       href: '/',
       uk: TRAIL_POST_STRINGS.courses.uk,

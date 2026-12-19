@@ -7,7 +7,7 @@ import './tokens.css';
 import './shell.css';
 import { CHROME_STRINGS } from '../../lib/i18n/chrome';
 import { buildOrnamentSpriteMarkup, type A1OrnamentId } from '../art/motifs';
-import { buildTrailPostMenuDestinations, buildTrailPostFooterLinks } from '../frame/route-scope';
+import { buildTrailPostMenuDestinations, buildTrailPostFooterLinks, newsPath } from '../frame/route-scope';
 import { TRAIL_POST_STRINGS as labels } from '../strings';
 
 interface Props {
@@ -19,7 +19,8 @@ interface Props {
 const { title, section, marks = [] } = Astro.props;
 const path = Astro.url.pathname;
 const menu = buildTrailPostMenuDestinations(path);
-const links = buildTrailPostFooterLinks(path);
+const paired = section.href === newsPath;
+const links = buildTrailPostFooterLinks(path).filter(item => item.href !== section.href);
 ---
 <!doctype html>
 <html lang="uk" data-trail-post data-section={section.href}>
@@ -31,6 +32,7 @@ const links = buildTrailPostFooterLinks(path);
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://learn-ukrainian.goatcounter.com; font-src 'self'; connect-src 'self' https://learn-ukrainian.goatcounter.com; object-src 'none'; base-uri 'self';" />
     <title>{title} · {labels.courseTitleSuffix.uk}</title>
     <link rel="icon" href="/favicon.svg" />
+    <slot name="head" />
     <script is:inline>
       if (window.top !== window.self) {
         document.documentElement.hidden = true;
@@ -78,7 +80,7 @@ const links = buildTrailPostFooterLinks(path);
   </head>
   <body id="top">
     <Fragment set:html={buildOrnamentSpriteMarkup(['lozenge', ...marks])} />
-    <a class="skip" href="#main">{labels.content.uk}</a>
+    <a class="skip" href="#main">{labels.content.uk} {paired && <span lang="en">{labels.content.en}</span>}</a>
     <header class="mast">
       <div class="wrap bar">
         <a class="brand" href={section.href}>
@@ -94,7 +96,10 @@ const links = buildTrailPostFooterLinks(path);
           <details class="site-menu">
             <summary><span aria-hidden="true">☰</span><span>{CHROME_STRINGS.uk['nav.menu']}</span></summary>
             <nav aria-label={CHROME_STRINGS.uk['nav.menu']}>
-              {menu.map(item => <a href={item.href} aria-current={item.active ? 'page' : undefined}>{item.uk}</a>)}
+              {menu.map(item => <a href={item.href} aria-current={item.active ? 'page' : undefined}>
+                {item.uk}
+                {(paired || item.href === newsPath) && item.en && <span lang="en">{item.en}</span>}
+              </a>)}
             </nav>
           </details>
         </div>
@@ -103,8 +108,13 @@ const links = buildTrailPostFooterLinks(path);
     </header>
     <main id="main"><slot /></main>
     <footer class="wrap site-footer">
-      <a href={section.href}>{section.name}</a>
-      {links.map(item => <a href={item.href}>{item.uk}</a>)}
+      <a href={section.href} aria-current={paired ? 'page' : undefined}>
+        {section.name} {paired && <span lang="en">{CHROME_STRINGS.en['nav.whatsNew']}</span>}
+      </a>
+      {links.map(item => <a href={item.href}>
+        {item.uk} {(paired || item.href === newsPath) && item.en && <span lang="en">{item.en}</span>}
+      </a>)}
+      <slot name="footer" />
     </footer>
   </body>
 </html>

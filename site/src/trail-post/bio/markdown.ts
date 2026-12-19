@@ -1,5 +1,6 @@
 import type { Story } from '../shell/story';
 import type { loadPublished } from './catalog';
+import { CHROME_STRINGS } from '../../lib/i18n/chrome';
 
 export const SITE_ORIGIN = 'https://learn-ukrainian.github.io';
 
@@ -872,6 +873,10 @@ export function renderLlmsTxt(
     '# Learn Ukrainian',
     '',
     '> Free, open-source Ukrainian language and cultural curriculum. Plain-text Markdown editions of published biographies include complete stories, glossaries, and primary sources.',
+    '',
+    '## Updates',
+    '',
+    `- [${CHROME_STRINGS.uk['nav.whatsNew']} / ${CHROME_STRINGS.en['nav.whatsNew']}](${SITE_ORIGIN}/whats-new/) — Bilingual reading updates ([Atom](${SITE_ORIGIN}/whats-new/atom.xml))`,
     '',
     '## Biographies',
   ];
