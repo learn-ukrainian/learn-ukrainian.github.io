@@ -101,7 +101,7 @@ export const storySchema = z.object({
   sentence: passages,
   attribution: text,
   sentenceNote: blocks.optional(),
-  exercises: blocks,
+  exercises: blocks.optional(),
 });
 
 export type Story = z.infer<typeof storySchema> & {

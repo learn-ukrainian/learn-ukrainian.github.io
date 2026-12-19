@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/hardened-browser.mjs';
@@ -57,24 +58,10 @@ test('retired pages redirect without inbound links, sitemap entries or inline se
   }
 });
 
-test('public output cannot leak draft story text, fixture assets or unchecked timeline data', async ({
-  page,
-}) => {
-  const directory = 'src/data/bio/entries';
-  const drafts = new Set<string>();
-  const signals = ['/bio/fixture/', 'Future reader'];
-  for (const slug of readdirSync(directory)) {
-    const folder = join(directory, slug);
-    const entry = JSON.parse(read(join(folder, 'entry.json')));
-    if (entry.published === true) continue;
-    signals.push(slug, entry.chapters[0].title);
-    for (const name of readdirSync(folder).filter((file) => file.endsWith('.webp'))) {
-      drafts.add(hash(join(folder, name)));
-    }
-  }
+function findDraftLeaks(distDir: string, signals: string[], drafts: Set<string>) {
   const leaks: string[] = [];
-  for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
-    const path = join('dist', file);
+  for (const file of readdirSync(distDir, { recursive: true, encoding: 'utf8' })) {
+    const path = join(distDir, file);
     if (/\.webp$/i.test(file) && drafts.has(hash(path))) leaks.push(file);
     if (!/\.(?:html|css|m?js|xml|svg|json)$/i.test(file)) continue;
     const source = read(path);
@@ -83,6 +70,65 @@ test('public output cannot leak draft story text, fixture assets or unchecked ti
         leaks.push(file + ' contains ' + signal);
     }
   }
+  return leaks;
+}
+
+test('draft leak detector catches bio/<slug> paths, URLs, chapter titles and image hashes while allowing non-bio tracks with the same slug (defect class: draft_leak_detector_misses_bio_leak_or_blocks_other_tracks)', () => {
+  const temp = mkdtempSync(join(tmpdir(), 'bio-leak-check-'));
+  try {
+    const slug = 'hryhorii-skovoroda';
+    const chapterTitle = 'У трьох словах';
+    const signals = ['bio/' + slug, chapterTitle];
+    const draftImg = join(temp, 'draft.webp');
+    writeFileSync(draftImg, 'draft-webp-bytes');
+    const draftHashes = new Set([hash(draftImg)]);
+
+    // Legitimate non-bio track referencing the same person slug must not trip the detector.
+    const cleanDist = join(temp, 'clean');
+    mkdirSync(join(cleanDist, 'hist'), { recursive: true });
+    writeFileSync(
+      join(cleanDist, 'hist/index.html'),
+      '<a href="/hist/hryhorii-skovoroda/">Сковорода</a>',
+    );
+    expect(findDraftLeaks(cleanDist, signals, draftHashes)).toEqual([]);
+
+    // Real bio draft leaks (path, URL, chapter title, image hash) must fail.
+    const leakedDist = join(temp, 'leaked');
+    mkdirSync(join(leakedDist, 'bio', slug), { recursive: true });
+    writeFileSync(join(leakedDist, 'bio', slug, 'index.html'), '<p>stub</p>');
+    writeFileSync(
+      join(leakedDist, 'sitemap-0.xml'),
+      '<loc>https://example.org/bio/hryhorii-skovoroda/</loc>',
+    );
+    writeFileSync(join(leakedDist, 'index.html'), `<p>${chapterTitle}</p>`);
+    writeFileSync(join(leakedDist, 'bio', 'copy.webp'), 'draft-webp-bytes');
+
+    const leaks = findDraftLeaks(leakedDist, signals, draftHashes);
+    expect(leaks).toContain(`bio/${slug}/index.html contains bio/${slug}`);
+    expect(leaks).toContain(`sitemap-0.xml contains bio/${slug}`);
+    expect(leaks).toContain(`index.html contains ${chapterTitle}`);
+    expect(leaks).toContain('bio/copy.webp');
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test('public output cannot leak draft story text, fixture assets or unchecked timeline data', async ({
+  page,
+}) => {
+  const directory = 'src/data/bio/entries';
+  const drafts = new Set<string>();
+  const signals = ['bio/fixture/', 'Future reader'];
+  for (const slug of readdirSync(directory)) {
+    const folder = join(directory, slug);
+    const entry = JSON.parse(read(join(folder, 'entry.json')));
+    if (entry.published === true) continue;
+    signals.push('bio/' + slug, entry.chapters[0].title);
+    for (const name of readdirSync(folder).filter((file) => file.endsWith('.webp'))) {
+      drafts.add(hash(join(folder, name)));
+    }
+  }
+  const leaks = findDraftLeaks('dist', signals, drafts);
   expect(leaks).toEqual([]);
   await page.goto('/bio/');
   const html = await page.content();
