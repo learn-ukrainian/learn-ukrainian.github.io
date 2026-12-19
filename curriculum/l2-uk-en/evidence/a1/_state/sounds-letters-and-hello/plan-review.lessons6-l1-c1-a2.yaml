@@ -1,0 +1,119 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "lessons6-l1-c1"
+  attempt_id: "lessons6-l1-c1-a2"
+  manifest_sha256: "decf10d00a2167f227909c440a3956ea9481c3f251a694eb79567373d4329e54"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "653e40b889cbfd1679992c71c739d29b50d48ab785b117c5f093618e817dddc0"
+checks:
+  # s6 recombines taught sounds in unseen print, with English instructions and feedback after the first readings.
+  # search_text, T-110–T-113, rr-a7bb21cc388a695b6f00, rr-b1831fe4215e9307f10e,
+  # rr-cd173f9cbaa84da8d574 and rr-ce70a2364685ae4bb129.
+  closing_shape: clean
+  # The title and overview name the sound-to-print and greeting jobs.
+  # search_text, T-101 and T-109, rr-711f3a61f4b2c710cdf3 and rr-de9d71b03bdf92512c61.
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words and inspect_words, W-074 and the quoted lexical inventory,
+  # rr-da94470770be9efd43ed and rr-37f40f525729772e9387.
+  # verify_stress, W-074, W-081 and W-101, rr-7e67d8524a1424c73b82,
+  # rr-b68b20f16e57e58758ac and rr-faa21c3a732c60c831eb.
+  # check_russian_shadow, W-074, rr-5ca551e7012b963c6f31.
+  quoted_forms: clean
+  sequencing: [F-02]
+  # Blending, one spoken exchange and an independent reading attempt fit one lesson with an embedded close.
+  sizing: clean
+  # search_text, T-109, "Вітання: Привіт!", rr-de9d71b03bdf92512c61.
+  # A1 and A2 incidental examples support listening for sounds. Their meanings are unscored.
+  # query_cefr_level, PULS 3332, 2760 and 4521, rr-fa8935813517462702db,
+  # rr-0cb5309a6ac1e39c401e and rr-b10d338cba1a97a1d1d8.
+  inventory: [F-04]
+  # The plan-stage report lists no workbook types, so rotation and repetition remain unobservable.
+  # Planned operations vary across sound matching, blending and spoken response.
+  # search_text, T-102 and T-110, rr-d53d343f8b25314285ec and rr-a7bb21cc388a695b6f00.
+  activities: [F-01]
+  evidence_fit: [F-03]
+  # The assigned literacy and greeting work is present. search_text, T-101 and T-117,
+  # rr-711f3a61f4b2c710cdf3 and rr-e2600dc482944947fb56.
+  # search_resources, catalogue record 206, "ULP 1-01 Informal Greetings in Ukrainian", rr-c80de532e5fd7151868c.
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  # The unseen items use taught letter and blending patterns. See the T-110–T-113 receipts under closing_shape.
+  activities_taught_only: clean
+  # The recap requires oral decoding, and the reply requires spoken Ukrainian.
+  # search_text, T-110 and T-109, rr-a7bb21cc388a695b6f00 and rr-de9d71b03bdf92512c61.
+  activities_practise_language: clean
+  # A short social scene, stressed Ukrainian print, a gloss after the exchange and a spoken return
+  # carry the relevant ULP pattern into the letters-first sequence. search_resources, record 206,
+  # rr-c80de532e5fd7151868c. search_text, ULP 1-01, ulp-1-00-lesson-notes_l0001_w001,
+  # rr-2c02e60c96521d159813, used for teaching-method context.
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 1, field: dialogue.situation, quote: "pointing to each line as it plays"}
+      - {lesson: 1, field: dialogue.situation, quote: "Write down two results, followed and answered"}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      Pointing to the two lines in playback order cannot establish the separate
+      following result. Both lines have identical print and replay V-101, so a learner
+      can point correctly without recognizing the greeting in print. Keep the two-turn
+      model and spoken reply. For the following result, ask the learner to match the
+      heard greeting to its print among words already taught. The Avramenko dialogue
+      in search_text chunk 8-klas-ukrmova-avramenko-2025_s0176 supports the greeting
+      and return turn. The scoring issue comes from the plan's pointing instruction.
+    evidence: {receipt: "rr-de9d71b03bdf92512c61"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 1, step: s2, field: teach, quote: "with the softer consonant before і"}
+      - {lesson: 1, step: s2, field: teach, quote: "These four have no word recording and the page does not offer one."}
+    dimension: learner_fit
+    severity: MAJOR
+    claim: >-
+      The one-syllable closed-word examples ask a beginner to produce the initial
+      sounds of «кіт» and «сік». The plan gives recorded models for softer Л and Н
+      and for hard К and С, then leaves these two applications to print. T-115
+      (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0057) distinguishes soft from
+      semi-softened sounds and contrasts hard and soft С. Specify a worked cue for
+      applying that distinction to each word before asking the learner to blend it.
+      Exact word recordings are a gap in the pack.
+    expected: "Перед [і] приголосні м’які або напівпом’якшені."
+    evidence: {receipt: "rr-a93286115a80dfdb08bc"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 1, field: rationale, quote: "words with two consonants together (сумка, метро, сестра)"}
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The rehearsal rationale groups «сестра» with two-consonant examples. The word
+      contains the three-consonant sequence стр. Search_text chunk
+      6-klas-ukrmova-avramenko-2023_s0003 independently attests «сестра» as a cluster
+      example. Describe it as the longer supported example so the writer can
+      distinguish it from the two-consonant pattern used in the unaided reading.
+    expected: "приголосних трапляються рідше: пухівка, сестра, сонце."
+    evidence: {receipt: "rr-4f1fbdb51d6ee644536f"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 1, step: s3, field: teach, quote: "«Привіт» is a greeting (T-109)"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The direct PULS lookup via query_cefr_level for W-074 «привіт» returned no
+      match, and the cache-only GRAC frequency lookup returned no usable record.
+      Its level and frequency remain unverified. Keep the attested first-contact use.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-3c178dc84655db579732", outcome: no_hits}
+        - {receipt: "rr-0d7e06363f5a256601dc", outcome: unavailable}

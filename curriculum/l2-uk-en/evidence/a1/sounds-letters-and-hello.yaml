@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 499ce781581cef77c35a124807870b533ae37cde
+  mcp_commit: 6124cf996e4bd50b195e9b2b94a7c5a5174ea004
   overrides_sha256: 2d777b2f4f6b948e46aa1654f5c7b8febe87b865a34a25a23198ab092647bcba
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 78f97febaf858dae1e203670839a44db97a1ae376eb47d0d398c819d6eeb9fd5
+  sources_db: 08c2aef2cba4ca6177b02231505a458e78292e775574e9e7a6a1d8be7fce7f08
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 5b34d76f0ba543e64bbccd9a2d12842646a9b4620655d39ce85d2e7063358500
@@ -54,6 +54,16 @@ standard:
   text: '      4.1.1. Український алфавіт. Друковані та писані літери. Великі і малі
 
     літери: Київ, київський, Олена, олівець, Україна, українець.'
+- file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+  id: S-104
+  lines: 348-351
+  text: '      написати чи переписати з друкованого зразка короткі, прості тексти на
+
+    листівці чи в смс-повідомленні, наприклад привітання зі святом, вітання з місця
+
+    перебування, побажання, висловлення вдячності: Вітаю. Бажаю успіху.
+
+    Щасти. Привіт із Києва. Дякую Вам. Ласкаво просимо;'
 texts:
 - id: T-101
   quote: 'На письмі звуки позначаємо буквами.
@@ -242,12 +252,8 @@ texts:
     page: 79
     row_sha256: 009cce084f22b37f5e538d9ada8f35e2f2f41ecd801afeb49501f9a5054f64aa
     section_id: 38987
-  supports: 'States that consonants before [і] are soft or semi-softened and that hard and soft consonants are distinct sounds.
-    12-letter and held-out blending cue rules: vowels А (V-121), О (V-122 standalone [о]), У (V-123), Е (V-124 standalone
-    [е]), І (V-125); hard consonants М (V-126 мо́рква), Н (V-127 но́жиці), Т (V-128 телефо́н), К (V-129 кни́жка), Л (V-160
-    я́блуко, hard [л] heard before у), С (V-131 су́мка), Р (V-132 ри́ба); soft/before-і cues — V-130 літа́к is alphabet pass
-    only because initial л before і is soft [л′]; for held-out «ні» and «ніс», н softens to [н′] before і, using final soft
-    [н′] of день in V-102 (not V-127); for held-out «місто», use bound whole-word playback V-136.'
+  supports: States that consonants before [і] are soft or semi-softened and that hard and soft consonants are distinct sounds.
+    The lesson plan decides which recording or cue models each sound and where it is used.
 - id: T-116
   quote: 'До побачення! — Goodbye!                                                     Дякую! — Thank you!
 
@@ -299,6 +305,43 @@ texts:
     section_id: 51411
   supports: 'Grounds statement vs question intonation (S-102): tone falls at the end of a statement, rises at the end of a
     question, and the word carrying the question (here «Як») is made prominent.'
+- id: T-119
+  quote: "IV. За твердістю-м’якістю (палаталізація виникає внаслідок \nдодаткового підняття середньої спинки язика в напрямі\
+    \ до твердого \nпіднебіння): \n1. М’який (палатальний): й; \n2. Пом’якшені (палаталізовані): д', т', з', с', ц', дз',\
+    \ л', н', р'; \n3. Напівпом’якшені (напівпалаталізовані): б’, п’, в’, м’, ф’, ж’, \nч’, ш’, дж’, ґ’, к’, х’, г’."
+  sha256: 5d48c589170693ed0f7c40928e7bf3b99d52c5f9fc7001c4368832f8872b9813
+  source:
+    author: Гороф’янюк та ін.
+    chunk_id: uni-ukrmova-sulm-attestation-vspu-2021_p0013
+    file: uni-ukrmova-sulm-attestation-vspu-2021
+    grade: university
+    kind: textbook
+    page: 13
+    row_sha256: 0626973e83c26e23e56ee52121b58e53a459b2df64e542fd8ae80dd5977e8682
+    section_id: 55385
+  supports: States that softening comes from an extra lift of the middle of the tongue towards the hard palate, and lists
+    the fully softened consonants (with с′, л′ and н′) and the partly softened ones (with в’, к’ and м’).
+- id: T-120
+  quote: 'Hi! — Привіт!
+
+    As I mentioned in the podcast, I met with my                  The basic informal “Hi!” in Ukrainian is:
+
+    friends in Shevchenko park in Ки́їв; we had
+
+    some ice cream — моро́зиво. Here is how our                                             Приві́т!
+
+    conversations started:                                        We use this word very often to greet our friends,'
+  sha256: 9737211ad4eaca8d7a1c6451868b14b4a6c428e2af01b111d54888750dbb5c2d
+  source:
+    author: Ukrainian Lessons Podcast
+    chunk_id: ulp-1-00-lesson-notes_l0001_w001
+    file: ulp-1-00-lesson-notes
+    grade: ''
+    kind: textbook
+    page: null
+    row_sha256: fdeae961eb4af3a1eed4bbb3ee94a23cf39126e488a7822c14a10ca7c6836c78
+    section_id: null
+  supports: States that «Привіт!» is the basic informal "Hi!" in Ukrainian, used very often to greet friends.
 - id: T-110
   quote: 'Прочитай літери в пазлах, склади слова.
 
@@ -488,7 +531,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
     http_status: 200
   id: V-101
@@ -506,7 +549,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
     http_status: 200
   id: V-102
@@ -519,14 +562,14 @@ videos:
   title: Добрий день (Hello, formal)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
   use: Standalone recording of «Добрий день.» from the Ukrainian Lessons essential phrases page (clip 9-w02, 0.0 to 1.28 s);
-    also models the soft final [н′] of «день» for ь illustration and post-attempt feedback on «ні» and «ніс».
+    also models the soft final [н′] of «день» for ь illustration.
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
     http_status: 200
   id: V-103
@@ -545,7 +588,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
     http_status: 200
   id: V-104
@@ -566,7 +609,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-105
@@ -586,7 +629,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_yak_ty.mp3
     http_status: 200
   id: V-107
@@ -605,7 +648,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_yak_vy.mp3
     http_status: 200
   id: V-108
@@ -624,7 +667,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/16_vse_dobre.mp3
     http_status: 200
   id: V-109
@@ -643,7 +686,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-110
@@ -661,7 +704,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/2ymli02xfpx2kjn889uaac6xy5c0?response-content-disposition=inline
     http_status: 200
   id: V-111
@@ -680,7 +723,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/2ymli02xfpx2kjn889uaac6xy5c0?response-content-disposition=inline
     http_status: 200
   id: V-112
@@ -699,7 +742,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-113
@@ -719,7 +762,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_duzhe_pryiemno.mp3
     http_status: 200
   id: V-114
@@ -738,7 +781,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3
     http_status: 200
   id: V-115
@@ -756,7 +799,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
     http_status: 200
   id: V-116
@@ -775,7 +818,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-117
@@ -809,7 +852,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-118
@@ -829,7 +872,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-119
@@ -848,7 +891,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-120
@@ -868,7 +911,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
     http_status: 200
   id: V-121
@@ -888,7 +931,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
     http_status: 200
   id: V-122
@@ -901,15 +944,15 @@ videos:
   title: Letter О — огірок (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
   use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says standalone vowel
-    [о] then example word «огіро́к» (cucumber) — use standalone [о] at clip start as the blending cue (unstressed initial
-    о in огіро́к precedes і).
+    [о] then example word «огіро́к» (cucumber) — the clip opens with standalone [о] (unstressed initial о in огіро́к precedes
+    і).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
     http_status: 200
   id: V-123
@@ -929,7 +972,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
     http_status: 200
   id: V-124
@@ -942,15 +985,14 @@ videos:
   title: Letter Е — енергія (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
   use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says standalone vowel
-    [е] then example word «ене́ргія» (energy) — use standalone [е] at clip start as the blending cue (stressed -не́- also
-    models [е]).
+    [е] then example word «ене́ргія» (energy) — the clip opens with standalone [е].
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
     http_status: 200
   id: V-125
@@ -970,7 +1012,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
     http_status: 200
   id: V-126
@@ -991,7 +1033,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
     http_status: 200
   id: V-127
@@ -1004,14 +1046,14 @@ videos:
   title: Letter Н — ножиці (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
   use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s; letter name «ен» then «но́жиці» — scissors);
-    use initial hard [н] for hard-Н blends, and use final soft [н′] of «день» in V-102 for soft Н before і («ні», «ніс»).
+    initial н before о is hard [н].
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
     http_status: 200
   id: V-128
@@ -1031,7 +1073,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3
     http_status: 200
   id: V-129
@@ -1052,7 +1094,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
     http_status: 200
   id: V-130
@@ -1065,15 +1107,14 @@ videos:
   title: Letter Л — літак (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
   use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name
-    «ел» then example word «літа́к» (airplane) — alphabet pass only because initial л before і is soft [л′]; take hard [л]
-    blending and «ла» feedback cue from V-160 «яблуко» (-лу-).
+    «ел» then example word «літа́к» (airplane) — initial л before і is soft [л′].
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3
     http_status: 200
   id: V-131
@@ -1094,7 +1135,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
     http_status: 200
   id: V-132
@@ -1114,7 +1155,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/i34ihgm7fvcz8ao73yjvxei9amya?response-content-disposition=inline
     http_status: 200
   id: V-133
@@ -1125,14 +1166,17 @@ videos:
     - W-081
   title: мама (mum)
   url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=292.75,293.43
-  use: Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s) for post-attempt audio feedback.
+  use: 'Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s). Independent listening check by gpt-6.3-astra
+    on the publisher MP3 (source sha256 bec9378963f27b18efe0bef97d6a002dcdcd40ccc1f9d68c01cbb9038eb32848, 9329759 bytes),
+    clip sha256 d74c704edc0afb68bbca6e411fd8f5655170609d8583d62ce0690fcf0a8b1a51 as mono 16 kHz PCM WAV: both syllables of
+    «мама» are audible. Review result sha256 6cbc3e152e19415b400d0bba4fd690689cd279ec564903a4a4b6cb29fc03500f.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/i34ihgm7fvcz8ao73yjvxei9amya?response-content-disposition=inline
     http_status: 200
   id: V-134
@@ -1143,14 +1187,17 @@ videos:
     - W-101
   title: тато (dad)
   url: https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=303.5,304.08
-  use: Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s) for post-attempt audio feedback.
+  use: 'Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s). Independent listening check by gpt-6.3-astra
+    on the publisher MP3 (source sha256 bec9378963f27b18efe0bef97d6a002dcdcd40ccc1f9d68c01cbb9038eb32848, 9329759 bytes),
+    clip sha256 ade2d39e278f76e3e2207e5d5e9dc03cdaea062ff366220b8b409e4fbff6308d as mono 16 kHz PCM WAV: both different syllables
+    of «тато» are audible, in order. Review result sha256 6cbc3e152e19415b400d0bba4fd690689cd279ec564903a4a4b6cb29fc03500f.'
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
     http_status: 200
   id: V-135
@@ -1162,14 +1209,14 @@ videos:
   title: сестра (sister)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
   use: Standalone recording of reading word «сестра» from the Ukrainian Lessons essential phrases page (clip 12-w06, 0.0 to
-    1.02 s) for post-attempt audio feedback.
+    1.02 s).
 - audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-places/
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_misto.mp3
     http_status: 200
   id: V-136
@@ -1188,7 +1235,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-137
@@ -1207,7 +1254,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://audio.buzzsprout.com/lsw4gtd2bdm4vpw8eauignaz3l2v?response-content-disposition=inline
     http_status: 200
   id: V-138
@@ -1228,7 +1275,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_b_baraban.mp3
     http_status: 200
   id: V-141
@@ -1247,7 +1294,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
     http_status: 200
   id: V-142
@@ -1266,7 +1313,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3
     http_status: 200
   id: V-143
@@ -1285,7 +1332,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_g_gudzyk.mp3
     http_status: 200
   id: V-144
@@ -1304,7 +1351,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3
     http_status: 200
   id: V-145
@@ -1323,7 +1370,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3
     http_status: 200
   id: V-146
@@ -1342,7 +1389,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_zh_zhaba.mp3
     http_status: 200
   id: V-147
@@ -1361,7 +1408,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3
     http_status: 200
   id: V-148
@@ -1380,7 +1427,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
     http_status: 200
   id: V-149
@@ -1400,7 +1447,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3
     http_status: 200
   id: V-150
@@ -1419,7 +1466,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_y_yoha.mp3
     http_status: 200
   id: V-151
@@ -1438,7 +1485,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
     http_status: 200
   id: V-152
@@ -1457,7 +1504,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/25_f_fotoaparat.mp3
     http_status: 200
   id: V-153
@@ -1476,7 +1523,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3
     http_status: 200
   id: V-154
@@ -1495,7 +1542,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/27_ts_tsukerka.mp3
     http_status: 200
   id: V-155
@@ -1514,7 +1561,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/28_ch_chai.mp3
     http_status: 200
   id: V-156
@@ -1533,7 +1580,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/29_sh_shapka.mp3
     http_status: 200
   id: V-157
@@ -1552,7 +1599,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/30_sch_schitka.mp3
     http_status: 200
   id: V-158
@@ -1571,7 +1618,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/31_yu_yupiter.mp3
     http_status: 200
   id: V-159
@@ -1590,7 +1637,7 @@ videos:
   channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-16'
+    date: '2026-12-18'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
     http_status: 200
   id: V-160
@@ -1604,4 +1651,48 @@ videos:
   title: Letter Я — яблуко (Anna Ohoiko)
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
   use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) —
-    also supplies the hard [л] heard before у for blending and «ла» feedback.
+    л before у is hard [л].
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode1/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-18'
+    final_url: https://audio.buzzsprout.com/qi0j2h3y3s6dmxszxl2kkkaqpqs9?response-content-disposition=inline
+    http_status: 200
+  id: V-161
+  models:
+    letters: []
+    segment: 323.6–324.6
+    words:
+    - W-074
+  title: Привіт (Hi)
+  url: https://www.buzzsprout.com/1370836/episodes/5566339-ulp-1-01-informal-greetings-in-ukrainian.mp3#t=323.6,324.6
+  use: 'Recording of «Привіт» from ULP 1-01, the repeat-after-me section (323.6 to 324.6 s); a different take from V-101.
+    Independent listening check by gpt-6.3-astra on the publisher MP3 (source sha256 28608bcfcb9e5b8e35fe7b0346985ebf246149470c87b4880528d6a37bff6b57,
+    12446429 bytes), clip sha256 9fbb34b360aad9a05cdf7412a660e30062f90edd08f1f54c8833686fa16adfc6 as mono 16 kHz PCM WAV:
+    «Приві́т» with a clear stressed і in the second syllable, slower and longer than V-101, no intelligible neighbouring speech
+    or music. Review result sha256 e5cd21bf3c2d0163c7359e50087805118a592d17531ff4bd68463eb7c1c7a2b9.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode1/
+  channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-18'
+    final_url: https://audio.buzzsprout.com/qi0j2h3y3s6dmxszxl2kkkaqpqs9?response-content-disposition=inline
+    http_status: 200
+  id: V-162
+  models:
+    letters: []
+    segment: 259.4–259.98
+    words:
+    - W-074
+  title: Привіт (Hi)
+  url: https://www.buzzsprout.com/1370836/episodes/5566339-ulp-1-01-informal-greetings-in-ukrainian.mp3#t=259.4,259.98
+  use: 'Recording of «Привіт» from ULP 1-01, the park dialogue, second exchange (259.4 to 259.98 s); a different take from
+    V-101. Independent listening check by gpt-6.3-astra on the publisher MP3 (source sha256 28608bcfcb9e5b8e35fe7b0346985ebf246149470c87b4880528d6a37bff6b57,
+    12446429 bytes), clip sha256 4131ef564caf9783e5b77aa0cc723e11cbfc604a647dade62cd19a689d357576 as mono 16 kHz PCM WAV:
+    «Приві́т» with a clear stressed і in the second syllable, brisker than V-101, slight background noise at the opening,
+    no intelligible neighbouring speech or music. Review result sha256 e5cd21bf3c2d0163c7359e50087805118a592d17531ff4bd68463eb7c1c7a2b9.'

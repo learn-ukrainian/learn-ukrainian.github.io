@@ -1,0 +1,97 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: lessons6-l1-c1
+  attempt_id: lessons6-l1-c1-a7
+  manifest_sha256: 9e997ec12859fc6d53ec455eb500d63235f7057c569890b9de89331752fa3765
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gemini-4-neon-high
+  harness: agy
+  family: gemini
+  prompt_sha256: "fc1990e7bfb2ce574e5c48756cdaaa82daf2f59931b4358f8d426f342f6bbb27"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-01
+  - F-02
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    field: rationale
+    quote: the middle of the tongue lifts further towards the hard palate, fully for
+      с, л and н and only partly for к and м (Гороф’янюк and others, 2021, p. 13;
+      T-114, T-115).
+  - lesson: 1
+    step: s2
+    field: teach
+    quote: say the consonant while the middle of the tongue lifts towards the roof
+      of the mouth.
+  - lesson: 1
+    step: s3
+    field: teach
+    quote: say в while the middle of the tongue lifts a little, and go on to і.
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: Steps s2 and s3 teach an articulatory tongue-lift cue for softening consonants
+    before і (lifting the middle of the tongue towards the hard palate/roof of the
+    mouth), and rationale cites "Гороф’янюк and others, 2021, p. 13; T-114, T-115".
+    Neither T-114 (5-klas-ukrmova-golub-2022_s0076) nor T-115 (5-klas-ukrmova-zabolotnyi-2023_s0057)
+    describes tongue position or the hard palate — they only classify soft vs semi-softened
+    consonants before і. The actual source exists in the corpus (search_text locator
+    uni-ukrmova-sulm-attestation-vspu-2021_p0013, Гороф’янюк та ін., 2021, p. 13)
+    but has no record in curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
+    and is absent from s2.evidence and s3.evidence. Under R-25 and R-26 the lesson
+    writer does not search, so this teaching point lacks pack evidence; the pack builder
+    should add uni-ukrmova-sulm-attestation-vspu-2021_p0013 to the module evidence
+    pack and the plan should cite its ID in s2.evidence and s3.evidence.
+  evidence:
+    receipt: rr-46d7eb009b471f9f4e9e
+  expected: додаткового підняття середньої спинки язика в напрямі до твердого
+  could_be_a_gate: 'no'
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s3
+    field: teach
+    quote: '«Привіт» is a greeting (T-109), and an informal one: it is the basic informal
+      "Hi!" of the first Ukrainian Lessons Podcast lesson, "Informal Greetings in
+      Ukrainian" (ULP 1-01).'
+  - lesson: 1
+    field: rationale
+    quote: «Привіт» is here as an attested first greeting (T-109, ULP 1-01)
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: 'Step s3 teaches that «Привіт» is informal and quotes ULP 1-01 ("the basic
+    informal ''Hi!'' of the first Ukrainian Lessons Podcast lesson, ''Informal Greetings
+    in Ukrainian'' (ULP 1-01)"), but no record in s3.evidence attests informal register
+    or ULP 1-01: T-109 quotes only "Вітання: Привіт!" from an 8th-grade exercise (8-klas-ukrmova-avramenko-2025_s0104),
+    S-104 quotes "Привіт із Києва.", and V-101 is the essential-phrases clip without
+    register notes. The ULP 1-01 lesson-notes source exists in the corpus (search_text
+    locator ulp-1-00-lesson-notes_l0001_w001; informal register is also corroborated
+    by ULIF section ulif:section:237672 marking ПРИВІ́Т фам.), but curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
+    contains no text record for ULP 1-01 (only T-116 for ULP 1-02). Under R-25 and
+    R-26, the pack builder should add ulp-1-00-lesson-notes_l0001_w001 to the evidence
+    pack and the plan should cite its ID in s3.evidence (and s4.evidence/dialogue.evidence
+    if relied on for register: informal).'
+  evidence:
+    receipt: rr-6e08b39b2e87323c340b
+  expected: 'The basic informal “Hi!” in Ukrainian is:'
+  could_be_a_gate: 'no'

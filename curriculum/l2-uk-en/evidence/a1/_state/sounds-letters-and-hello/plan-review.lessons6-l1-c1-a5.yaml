@@ -1,0 +1,78 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: lessons6-l1-c1
+  attempt_id: lessons6-l1-c1-a5
+  manifest_sha256: d0d0c7d267d9057f11943624881ae536c351489998e649dcf072d970f9d65860
+  previous_attempt_id: null
+reviewer:
+  resolved_model: gpt-6
+  harness: codex
+  family: openai
+  prompt_sha256: "f8b780edb07f407a48e0de6e7318dba3b7979adbaf6dcb5402acf87d75b46f3e"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-01
+  evidence_fit:
+  - F-02
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    field: dialogue.situation
+    quote: Five recordings play one at a time, in this order
+  - lesson: 1
+    field: dialogue.situation
+    quote: each line plays the matching recording V-101
+  dimension: activity
+  severity: MAJOR
+  claim: The scored greeting recognition reuses the exact audio-to-print pairing just
+    modelled in the dialogue, then counts two plays of V-101 as evidence that the
+    learner followed the greeting. This is useful rehearsal of a familiar pairing.
+    The first-attempt rule in plans/a1-plan-v4.md calls for a separate unseen test
+    item using taught language, and the planned score has no such item. Keep the matching
+    sequence for rehearsal and specify a fresh scored cue using the taught greeting.
+    If the pack cannot support a distinct cue, record that gap. The methodological
+    comparator is search_text, ULP 1-01, ulp-1-00-lesson-notes_l0001_w005, which gives
+    learners a separate prompt to answer after the model dialogue.
+  evidence:
+    receipt: rr-19674db291e1c137b10a
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    field: teach
+    quote: The learner hears each syllable inside the whole-word recording
+  dimension: evidence_gap
+  severity: MINOR
+  claim: V-133 and V-134 are the audio models for the beginner's first whole-word
+    blends. search_resources confirms the parent ULP 1-06 episode at catalogue record
+    375, and search_text finds the family words in ulp-1-00-lesson-notes_l0006_w006.
+    Neither result verifies what the learner hears at the two cited offsets. The pack's
+    link check establishes reachability. The pack builder still needs a listening
+    receipt for the exact playable segments before those clips count as verified blend
+    models.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-d57ed4864ddcf2f812b1
+      outcome: hits_but_no_support
+    - receipt: rr-83280016faa5b1c885c7
+      outcome: hits_but_no_support
+    - receipt: rr-4abccf4dbe5790e3b872
+      outcome: no_hits

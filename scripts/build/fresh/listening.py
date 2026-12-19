@@ -197,6 +197,39 @@ def adapt_ear_only_words(
     return frozenset(covered)
 
 
+def letter_carriers(
+    draft: dict[str, Any], lesson: dict[str, Any], pack: dict[str, Any], words: dict[str, Any], letters: Set[str] | None
+) -> tuple[frozenset[str], frozenset[str]]:
+    """Return (word IDs, clip URLs) that belong only beside the letter they introduce.
+
+    The carrier is an incidental word with untaught letters, heard in a letter recording that a step
+    places. Vocabulary and Resources would play or print it again without the cue for the target sound.
+    """
+    vocabulary = (lesson.get("inventory") or {}).get("vocabulary") or {}
+    listed = {
+        group: {item["evidence"] if isinstance(item, dict) else item for item in vocabulary.get(group) or []}
+        for group in ("core", "incidental", "recycled")
+    }
+    unreadable = {
+        record["id"] for record in words.get("words") or []
+        if record["id"] in listed["incidental"] - listed["core"] - listed["recycled"]
+        and _has_untaught_letters(printed(record), None if letters is None else set(letters))
+    }
+    placed = {
+        block.get("ref") for step in draft.get("steps") or [] for block in step.get("blocks") or []
+        if block.get("kind") == "video"
+    }
+    word_ids: set[str] = set()
+    urls: set[str] = set()
+    for record in pack.get("videos") or []:
+        models = record.get("models") or {}
+        modelled = set(models.get("words") or [])
+        if record["id"] in placed and models.get("letters") and modelled and modelled <= unreadable:
+            word_ids |= modelled
+            urls.add(record["url"])
+    return frozenset(word_ids), frozenset(urls)
+
+
 def ear_taught_clip_words(
     draft: dict[str, Any] | None,
     lesson: dict[str, Any],

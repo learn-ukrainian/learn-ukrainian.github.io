@@ -35,12 +35,7 @@ texts:
     last_words: "а в другому – [с′]."
   supports: >-
     States that consonants before [і] are soft or semi-softened and that hard and soft consonants are distinct sounds.
-    12-letter and held-out blending cue rules:
-    vowels А (V-121), О (V-122 standalone [о]), У (V-123), Е (V-124 standalone [е]), І (V-125);
-    hard consonants М (V-126 мо́рква), Н (V-127 но́жиці), Т (V-128 телефо́н), К (V-129 кни́жка), Л (V-160 я́блуко, hard [л] heard before у), С (V-131 су́мка), Р (V-132 ри́ба);
-    soft/before-і cues — V-130 літа́к is alphabet pass only because initial л before і is soft [л′];
-    for held-out «ні» and «ніс», н softens to [н′] before і, using final soft [н′] of день in V-102 (not V-127);
-    for held-out «місто», use bound whole-word playback V-136.
+    The lesson plan decides which recording or cue models each sound and where it is used.
 - id: T-116
   source:
     table: textbooks
@@ -65,6 +60,24 @@ texts:
     first_words: "В усному мовленні в кінці розповідного речення тон понижуємо."
     last_words: "у якому міститься суть запитання."
   supports: 'Grounds statement vs question intonation (S-102): tone falls at the end of a statement, rises at the end of a question, and the word carrying the question (here «Як») is made prominent.'
+- id: T-119
+  source:
+    table: textbooks
+    chunk_id: uni-ukrmova-sulm-attestation-vspu-2021_p0013
+  span:
+    first_words: "IV. За твердістю-м’якістю (палаталізація виникає внаслідок"
+    last_words: "ч’, ш’, дж’, ґ’, к’, х’, г’."
+  supports: >-
+    States that softening comes from an extra lift of the middle of the tongue towards the hard palate, and lists the
+    fully softened consonants (with с′, л′ and н′) and the partly softened ones (with в’, к’ and м’).
+- id: T-120
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0001_w001
+  span:
+    first_words: "Hi! — Привіт!"
+    last_words: "We use this word very often to greet our friends,"
+  supports: States that «Привіт!» is the basic informal "Hi!" in Ukrainian, used very often to greet friends.
 - id: T-110
   source:
     table: textbooks
@@ -151,7 +164,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
-  use: Standalone recording of «Добрий день.» from the Ukrainian Lessons essential phrases page (clip 9-w02, 0.0 to 1.28 s); also models the soft final [н′] of «день» for ь illustration and post-attempt feedback on «ні» and «ніс».
+  use: Standalone recording of «Добрий день.» from the Ukrainian Lessons essential phrases page (clip 9-w02, 0.0 to 1.28 s); also models the soft final [н′] of «день» for ь illustration.
   models:
     letters: []
     words: [W-075, W-076]
@@ -384,7 +397,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says standalone vowel [о] then example word «огіро́к» (cucumber) — use standalone [о] at clip start as the blending cue (unstressed initial о in огіро́к precedes і).
+  use: Public alphabet recording for vowel О by Anna Ohoiko (0.0 to 1.95 s); listening confirmed she says standalone vowel [о] then example word «огіро́к» (cucumber) — the clip opens with standalone [о] (unstressed initial о in огіро́к precedes і).
   models:
     letters: [О]
     words: [W-362]
@@ -408,7 +421,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says standalone vowel [е] then example word «ене́ргія» (energy) — use standalone [е] at clip start as the blending cue (stressed -не́- also models [е]).
+  use: Public alphabet recording for vowel Е by Anna Ohoiko (0.0 to 2.05 s); listening confirmed she says standalone vowel [е] then example word «ене́ргія» (energy) — the clip opens with standalone [е].
   models:
     letters: [Е]
     words: [W-354]
@@ -444,7 +457,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s; letter name «ен» then «но́жиці» — scissors); use initial hard [н] for hard-Н blends, and use final soft [н′] of «день» in V-102 for soft Н before і («ні», «ніс»).
+  use: Public alphabet recording for consonant Н by Anna Ohoiko (0.0 to 2.15 s; letter name «ен» then «но́жиці» — scissors); initial н before о is hard [н].
   models:
     letters: [Н]
     words: [W-361]
@@ -480,7 +493,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name «ел» then example word «літа́к» (airplane) — alphabet pass only because initial л before і is soft [л′]; take hard [л] blending and «ла» feedback cue from V-160 «яблуко» (-лу-).
+  use: Public alphabet recording for consonant Л by Anna Ohoiko (0.0 to 1.88 s); listening confirmed she says letter name «ел» then example word «літа́к» (airplane) — initial л before і is soft [л′].
   models:
     letters: [Л]
     words: [W-359]
@@ -516,7 +529,12 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
-  use: Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s) for post-attempt audio feedback.
+  use: >-
+    Recorded reading word «мама» from ULP 1-06 (clip 12-w03, 292.75 to 293.43 s). Independent listening check by
+    gpt-6.3-astra on the publisher MP3 (source sha256 bec9378963f27b18efe0bef97d6a002dcdcd40ccc1f9d68c01cbb9038eb32848,
+    9329759 bytes), clip sha256 d74c704edc0afb68bbca6e411fd8f5655170609d8583d62ce0690fcf0a8b1a51 as mono 16 kHz PCM WAV:
+    both syllables of «мама» are audible. Review result sha256
+    6cbc3e152e19415b400d0bba4fd690689cd279ec564903a4a4b6cb29fc03500f.
   models:
     letters: []
     words: [W-081]
@@ -528,7 +546,12 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/episode6/
-  use: Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s) for post-attempt audio feedback.
+  use: >-
+    Recorded reading word «тато» from ULP 1-06 (clip 12-w04, 303.5 to 304.08 s). Independent listening check by
+    gpt-6.3-astra on the publisher MP3 (source sha256 bec9378963f27b18efe0bef97d6a002dcdcd40ccc1f9d68c01cbb9038eb32848,
+    9329759 bytes), clip sha256 ade2d39e278f76e3e2207e5d5e9dc03cdaea062ff366220b8b409e4fbff6308d as mono 16 kHz PCM WAV:
+    both different syllables of «тато» are audible, in order. Review result sha256
+    6cbc3e152e19415b400d0bba4fd690689cd279ec564903a4a4b6cb29fc03500f.
   models:
     letters: []
     words: [W-101]
@@ -540,8 +563,7 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-essential/
-  use: Standalone recording of reading word «сестра» from the Ukrainian Lessons essential phrases page (clip 12-w06,
-    0.0 to 1.02 s) for post-attempt audio feedback.
+  use: Standalone recording of reading word «сестра» from the Ukrainian Lessons essential phrases page (clip 12-w06, 0.0 to 1.02 s).
   models:
     letters: []
     words: [W-206]
@@ -818,11 +840,47 @@ videos:
   audio_source:
     author: Anna Ohoiko
     url: https://www.ukrainianlessons.com/ph-alphabet/
-  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) — also supplies the hard [л] heard before у for blending and «ла» feedback.
+  use: Supported alphabet pass recording for letter Я with example word «я́блуко» (apple) by Anna Ohoiko (0.0 to 2.19 s) — л before у is hard [л].
   models:
     letters: [Я, Л]
     words: [W-370]
     segment: 0.0–2.19
+- id: V-161
+  title: Привіт (Hi)
+  url: https://www.buzzsprout.com/1370836/episodes/5566339-ulp-1-01-informal-greetings-in-ukrainian.mp3#t=323.6,324.6
+  channel: Ukrainian Lessons
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode1/
+  use: >-
+    Recording of «Привіт» from ULP 1-01, the repeat-after-me section (323.6 to 324.6 s); a different take from V-101.
+    Independent listening check by gpt-6.3-astra on the publisher MP3 (source sha256
+    28608bcfcb9e5b8e35fe7b0346985ebf246149470c87b4880528d6a37bff6b57, 12446429 bytes), clip sha256
+    9fbb34b360aad9a05cdf7412a660e30062f90edd08f1f54c8833686fa16adfc6 as mono 16 kHz PCM WAV: «Приві́т» with a clear
+    stressed і in the second syllable, slower and longer than V-101, no intelligible neighbouring speech or music.
+    Review result sha256 e5cd21bf3c2d0163c7359e50087805118a592d17531ff4bd68463eb7c1c7a2b9.
+  models:
+    letters: []
+    words: [W-074]
+    segment: 323.6–324.6
+- id: V-162
+  title: Привіт (Hi)
+  url: https://www.buzzsprout.com/1370836/episodes/5566339-ulp-1-01-informal-greetings-in-ukrainian.mp3#t=259.4,259.98
+  channel: Ukrainian Lessons
+  audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/episode1/
+  use: >-
+    Recording of «Привіт» from ULP 1-01, the park dialogue, second exchange (259.4 to 259.98 s); a different take from
+    V-101. Independent listening check by gpt-6.3-astra on the publisher MP3 (source sha256
+    28608bcfcb9e5b8e35fe7b0346985ebf246149470c87b4880528d6a37bff6b57, 12446429 bytes), clip sha256
+    4131ef564caf9783e5b77aa0cc723e11cbfc604a647dade62cd19a689d357576 as mono 16 kHz PCM WAV: «Приві́т» with a clear
+    stressed і in the second syllable, brisker than V-101, slight background noise at the opening, no intelligible
+    neighbouring speech or music. Review result sha256 e5cd21bf3c2d0163c7359e50087805118a592d17531ff4bd68463eb7c1c7a2b9.
+  models:
+    letters: []
+    words: [W-074]
+    segment: 259.4–259.98
 standard:
 - id: S-101
   lines: 586-586
@@ -830,6 +888,8 @@ standard:
   lines: 596-596
 - id: S-103
   lines: 571-572
+- id: S-104
+  lines: 348-351
 unsupported:
 - claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson
     3 s1 and lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos

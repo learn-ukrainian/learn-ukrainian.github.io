@@ -42,15 +42,15 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "af756ce5e919dba0d7dcdc63aadecf13ff2d515b4c56ba2c2c8312664982cc6c",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "4697222c4840ddc968a13fe47e7fcb3006cf0a68d2d98fa0e9eff2e2371bc0c9",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282",
-    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "e4d7b005b1ee50b20fef0d1ee1b4a68bd87c5a757b8df5e7191f61a0cb67c284",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "9f1df1c05e54e01ba1ff544993984f6bf3e7e2a108c108794ea8efe56abd1f19",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "28f7f0567a8499b2afbb00ce58605f1e72b4e5b72d92e4bcee583caf8d35fffb",
+    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "41c6906de828db03233d72f572041b8619af530043c9a021a4055b304de1aac4",
     "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "7dfcd7006b746e12df9f6cbd6bd8140ca112c28457d4e1ab4383c740da278f21",
-    "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
-    "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "2cbbf522f1912398e1727387fb4c9cc68ea04b7cf3a232ea89be6b73e1df688f",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "da2d85aa6d24132f42789ee0adbc14afcfdea15bfb0436bfba4b6410840087f5",
+    "plans/a1-plan-v4-section-2.md": "67b7f78804cd4c6fff2e61a9febe6721f7fcd63d893ff660ee3bd30f8860ba90",
+    "plans/a1-plan-v4.md": "710596df93d92f7dccd2d008de9dc20a65a305ebe1ebe8062e75df258a4b9fc9",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "1c368d39cfb80f14c9f3ca1e0376066e955e15504de8f550bb74d33ceebe5742",
     "schemas/arc.schema.json": "e3af8c59940c768b52dc7eef2009e574cc3a66534fad00b2f6497e9cd3b67519",
@@ -80,14 +80,20 @@
     {
       "code": "title_quantities_not_parsed",
       "lesson": null,
-      "message": "subtitle digits: 3; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "step": null
+    },
+    {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6 and the provisional pack's sha256 is e4d7b005b1ee50b20fef0d1ee1b4a68bd87c5a757b8df5e7191f61a0cb67c284; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
       "code": "token_unresolved",
       "lesson": 1,
-      "message": "step s1 teach text quotes 'ну', 'нан', 'нун', 'ла', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
-      "step": "s1"
+      "message": "step s2 teach text quotes 'ка', 'сум-ка', 'сум', 'стра', 'се-стра', 'лі-так', 'мо-ло-ко', 'ме-тро', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s2"
     },
     {
       "code": "mechanical_rule_not_checked",
@@ -110,117 +116,27 @@
       "step": "s1"
     },
     {
-      "code": "token_not_allowed",
+      "code": "teach_step_without_practice",
       "lesson": 1,
-      "message": "step s1 teach text quotes 'приємно', which resolves to W-272 — no record of lesson 1's allowed set (gate M3)",
-      "step": "s1"
+      "message": "a teach step lists no practice activity (advisory under A1 trial Change 3)",
+      "step": "s2"
     },
     {
-      "code": "token_not_allowed",
+      "code": "teach_step_without_practice",
       "lesson": 1,
-      "message": "step s1 teach text quotes 'побачення', which resolves to W-269 — no record of lesson 1's allowed set (gate M3)",
-      "step": "s1"
-    },
-    {
-      "code": "core_cefr_above_module",
-      "lesson": 1,
-      "message": "core lemma 'як' (W-279) is B1 in the word store, 2 bands above the module's level A1 (gate M5)",
-      "step": null
-    },
-    {
-      "code": "core_cefr_above_module",
-      "lesson": 1,
-      "message": "core lemma 'справа' (W-322) is A2 in the word store, 1 band above the module's level A1 (gate M5)",
-      "step": null
+      "message": "a teach step lists no practice activity (advisory under A1 trial Change 3)",
+      "step": "s3"
     },
     {
       "code": "a1_reference_word_missing",
       "lesson": 1,
       "message": "C29: W-074 привіт: absent from the A1 reference inventory; teaching replacements: аксесуар, акула, ананас (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 1,
-      "message": "C29: W-001 я: closed_class_a1 source attestation",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-270 звати: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-279 як: absent from the A1 reference inventory; teaching replacements: класно, мало, рано (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-322 справа: absent from the A1 reference inventory; teaching replacements: аксесуар, акула, ананас (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-075 добрий: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 1,
-      "message": "C29: W-053 а: closed_class_a1 source attestation",
-      "step": null
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 1,
-      "message": "C29: W-007 ви: closed_class_a1 source attestation",
-      "step": null
-    },
-    {
-      "code": "closed_class_a1",
-      "lesson": 1,
-      "message": "C29: W-002 ти: closed_class_a1 source attestation",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-350 барабан: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-352 горіх: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-355 жаба: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
+      "step": "s3"
     },
     {
       "code": "a1_reference_word_missing",
       "lesson": 1,
       "message": "C29: W-361 ножиці: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-365 фотоапарат: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
-      "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 1,
-      "message": "C29: W-368 щітка: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
       "step": null
     }
   ],

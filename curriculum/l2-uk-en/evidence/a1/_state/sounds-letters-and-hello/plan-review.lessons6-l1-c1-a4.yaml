@@ -1,0 +1,118 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "lessons6-l1-c1"
+  attempt_id: "lessons6-l1-c1-a4"
+  manifest_sha256: "a839d7d48f4ae3ca20520edb951b2661491e454dc582d3664840282befd30f14"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "8219f5c8ca4d058a8691afd0ccb98fe654c1117a6057bd7540c8807527849b06"
+checks:
+  # s6 asks for an independent spoken reading before feedback. The task recombines
+  # taught sounds and reports transfer for the eleven letters represented.
+  # search_text T-110 s0054 rr-7333c00e5fa46e466a23, T-111 s0072 rr-c91755d33e25eae2e878,
+  # T-112 s0038 rr-88415b708bab9530dc36, T-113 s0026 rr-2faacc1bc83e4c4c4130.
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words rr-05af7f266c8f7759d4bb returned "Found: 37/37".
+  # inspect_words rr-e575cebb2c573cb66958 confirms the clean flag sense of прапор
+  # (VESUM 309206, W-194). verify_stress W-074 rr-d8d1055448cd948b6dd8
+  # returned "приві́т — ok: приві́т".
+  quoted_forms: clean
+  # The print-to-sound sequence starts from zero and teaches the greeting letters
+  # before s4. search_text T-101 s0062 rr-e8f6a279214afadd9907 returned
+  # "На письмі звуки позначаємо буквами." The generated-tab exception is F-02.
+  sequencing: clean
+  # The embedded recap and short exchange fit one lesson. Each carrier asks for
+  # attention to one sound. Timing and workbook load remain rendered-pilot checks.
+  sizing: clean
+  # query_cefr_level for W-074 rr-40ce82a9c7f6257a5f4b found no PULS entry.
+  # search_resources 206 rr-cb7ac6b26de595ba261a supports first-lesson placement.
+  # query_grac rr-0b2b0413669f65ca15ac returned "relative = 5.96 per million"
+  # for the lemma. check_russian_shadow W-074 rr-5eeb01a24b8d5dd55fe4
+  # returned "matches_russian": false. PULS 5861 rr-1ccb5f39d19469fc0495
+  # identifies ананас as A2. Its assigned task is sound recognition.
+  inventory: clean
+  # The plan-stage activity report has no workbook types to compare under trial
+  # Change 3. The specified tasks vary the operation through matching, answering,
+  # and blending unfamiliar print. Judge workbook rotation on the rendered lesson.
+  activities: [F-01]
+  # search_text T-115 s0057 rr-f49b5b85d169e4ecfabf returned
+  # "Перед [і] приголосні м’які або напівпом’якшені." The tongue cue is
+  # supported by Гороф’янюк et al. p0013, rr-1215ad1438097eb6b18c.
+  evidence_fit: [F-02]
+  standard_and_ulp: [F-03]
+  about_lesson_no_activities: clean
+  # The assessed print uses taught letters and worked operations. T-110
+  # rr-7333c00e5fa46e466a23 attests "ну ні на" and "нан нун".
+  activities_taught_only: clean
+  activities_practise_language: clean
+  # Ukrainian Lessons Podcast 1-01, search_resources catalogue 206
+  # rr-cb7ac6b26de595ba261a. The two Ukrainian turns appear together before
+  # the gloss. The exchange gives the learner an audible, usable first reply.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-04]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 1, field: dialogue.situation, quote: "a mixed order that does not start with the greeting"}
+      - {lesson: 1, field: dialogue.situation, quote: "The model can be shown again after the answer."}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The greeting recognition score can come from elimination when each recording plays once and the
+      greeting plays last. The plan also records the spoken reply but makes feedback optional. Make each
+      recognition choice independent and give a specific correction and retry after recording the relevant
+      first result. Preserve the two-turn exchange. Sources search_text,
+      11-klas-ukrajinska-mova-avramenko-2019_s0285, grounds the use of this greeting between friends.
+    evidence: {receipt: "rr-aab0638f9f4c9c45821b"}
+    expected: "люди, які мають товариські стосунки."
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 1, field: rationale, quote: "it is used only in the introduction of its letter"}
+      - {lesson: 1, field: videos.14.use, quote: "Anna Ohoiko alphabet recording for letter Я with «яблуко»"}
+    dimension: engine_or_gate
+    severity: MAJOR
+    claim: >-
+      The plan confines the carrier to the hard Л introduction. The trial assembly in
+      scripts/build/fresh/assemble.py builds Vocabulary entries from incidental words and Resources entries
+      from cited recordings. V-160 declares both Я and Л, so Resources exposes the recording as a model for
+      both letters, and W-370 exposes the carrier again in Vocabulary. Sources search_resources catalogue
+      1071 identifies the publisher's alphabet entry as Я. Carry the introduction-only placement through
+      the generated tabs so the beginner hears this recording with the cue to isolate Л.
+    evidence: {receipt: "rr-d5e7d04acf8efa7f4d79"}
+    expected: "1071 — ULP alphabet — Я я"
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 1, field: rationale, quote: "the State Standard 2024 uses it in an A1 model phrase («Привіт із Києва»)"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The checkout locates the phrase in the A1 writing examples of the State Standard, section 1.3.1.1,
+      line 351. Sources search_text returned other documents, and the cited S-101 covers stress.
+      The pack builder owns the gap in the ledgered Standard citation. Sources search_resources catalogue
+      record 206 and search_text T-109 at 8-klas-ukrmova-avramenko-2025_s0104 support the greeting's placement
+      and use.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-1722c7a02683ba6188f4", outcome: "hits_but_no_support"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 1, field: rationale, quote: "and adds one new thing on top of it."}
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      This generic pacing assurance gives the writer no teaching action. The following sentences already state
+      the sequence and identify the new letter-sound pairs in s2. Sources search_text,
+      1-klas-bukvar-zaharijchuk-2025-1_s0054 (T-110), supplies the direct read-and-combine model.
+    evidence: {receipt: "rr-7333c00e5fa46e466a23"}
+    expected: "Прочитай літери в пазлах, склади слова."

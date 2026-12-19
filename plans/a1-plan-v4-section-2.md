@@ -46,7 +46,7 @@ Detail for Section 2 of `plans/a1-plan-v4.md` (State Standard 2024, A1: §§1.3�
   2. An older adult at a reception. Partner audio: `До́брий день`, `Як вас зва́ти?` (single files 9-w02 and 9-w04) and `А зві́дки ви?` (9-F). The learner greets, gives the name and place, and asks back with `А ви?`
   Score five actions: greeting, name, place, `Взає́мно`, and the right `ти` or `ви` question to each person.
   *Allowed help:* The two role cards, with the place shown as a flag or map and its English name. No phrases and no hint about `ти` or `ви`.
-- **Comes back from / comes back in:** From `Приві́т`, `Мене́ зва́ти…` (L1), `Як спра́ви?` (L3), `До́брий день` (L6) and the desk exchange in L8. Returns in L10 (the same conversation goes on), L14 (first conversation and form), L44 (`з, із, зі`) and L52 (`Зверта́ння`).
+- **Comes back from / comes back in:** From `Приві́т` (L1), `Як спра́ви?` (L3), `До́брий день` (L6) and the desk exchange in L8. Returns in L10 (the same conversation goes on), L14 (first conversation and form), L44 (`з, із, зі`) and L52 (`Зверта́ння`).
 - **Existing recordings:** 9-A to 9-H4. 9-H1 to 9-H4 are the replies `А тебе́?`, `А вас?`, `А у вас?` and `Непога́но.` said alone.
   *Single words:* `Приві́т.` 9-w01, `До́брий день.` 9-w02, `Мене́ зва́ти…` 9-w03, `Як вас зва́ти?` 9-w04, `Ду́же приє́мно.` 9-w05, `Взає́мно.` 9-w06, `зві́дки` 9-w07, `ти` 9-w08, `ви` 9-w09, `він` 9-w10, `вона́` 9-w11, `воно́` 9-w12, `ми` 9-w13, `вони́` 9-w14, `мі́сто` 9-w15, `ваш` 9-w16.
   *No recording found:* `зі США`.

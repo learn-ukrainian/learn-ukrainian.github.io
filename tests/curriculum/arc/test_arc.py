@@ -380,3 +380,34 @@ def test_loader_never_reads_plans_directory(tmp_path: Path, monkeypatch: pytest.
     monkeypatch.setattr(loader, "REPO_ROOT", root)
     with pytest.raises(FileNotFoundError):
         loader.load_arc("a1")
+
+
+def _position_one_history(arc_text: str) -> dict[str, dict]:
+    data = yaml.safe_load(arc_text)
+    first = data["positions"][0]
+    assert first["slug"] == "sounds-letters-and-hello"
+    return {entry["form"]: entry for entry in first["history"]["words"]}
+
+
+def test_lesson_one_history_comes_only_from_plan_text_defect_class_hardcoded_learner_claims(tmp_path: Path) -> None:
+    """Defect class: the generator adding lesson-one learner history the plan source does not teach.
+
+    The letters-first opener (C-11882) teaches only the readable greeting; check-in and name words
+    must not become position-1 learner history unless the plan's own Short exchange cell prints them.
+    """
+    history = _position_one_history(generate_arc.generate_yaml(PLAN_V4_DOC))
+    for form in ("як", "справи", "добре", "мене", "звати"):
+        assert form not in history, f"position 1 history claims untaught {form!r}"
+    assert history["привіт"]["tier"] == "use_alone"
+    for form in ("мама", "тато", "місто", "море", "ніс"):
+        assert history[form]["tier"] == "recognise"
+
+    plan_text = PLAN_V4_DOC.read_text(encoding="utf-8")
+    old_cell = "| — Привіт! — Привіт! |"
+    assert plan_text.count(old_cell) == 1
+    mutated = tmp_path / "a1-plan-v4.md"
+    mutated.write_text(plan_text.replace(old_cell, "| Привіт! Як справи? |"), encoding="utf-8")
+    shutil.copy(PLAN_V4_DOC.with_name("a1-plan-v4-section-2.md"), tmp_path / "a1-plan-v4-section-2.md")
+    derived = _position_one_history(generate_arc.generate_yaml(mutated))
+    assert derived["як"]["tier"] == "use_alone"
+    assert derived["справи"]["tier"] == "use_alone"
