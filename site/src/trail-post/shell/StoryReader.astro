@@ -146,11 +146,11 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
         {next.body && <Fragment set:html={next.body.join('')} />}
       </>}
     </div>
-    <div class="wrap exercises">
+    {Boolean(story.exercises?.length) && <div class="wrap exercises">
       <details class="fold" id="practice"><summary>{practice}</summary>
-        <div class="inside" set:html={story.exercises.join('')} />
+        <div class="inside" set:html={story.exercises!.join('')} />
       </details>
-    </div>
+    </div>}
     <dialog id="index" aria-label="Зміст">
       <div class="dtop">Зміст<button aria-label="Закрити">×</button></div>
       <div class="links">
@@ -158,7 +158,7 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
         <hr />
         {Object.entries(contents).map(([id, title]) => <a href={'#' + id}>{title}</a>)}
         {next && <a href={next.href}>{nextTitle}</a>}
-        <a href="#practice">{practice}</a>
+        {Boolean(story.exercises?.length) && <a href="#practice">{practice}</a>}
       </div>
     </dialog>
     <dialog id="dictionary" aria-label="Словник" data-words={JSON.stringify(story.glossary)}>

@@ -109,7 +109,8 @@ function initBookmarks(chapters: HTMLElement[]) {
 }
 
 export function initReader() {
-  initExercises(byId('practice'));
+  const practice = document.getElementById('practice');
+  if (practice) initExercises(practice);
   initDialogs();
   const chapters = Array.from(document.querySelectorAll<HTMLElement>('.chapter'));
   const remember = initBookmarks(chapters);
