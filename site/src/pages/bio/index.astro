@@ -76,7 +76,7 @@ const steps = [
   .entrance {display:grid;grid-template-columns:1fr 48%;align-items:center;gap:2rem;padding-block:clamp(2rem,6vw,5rem);border-bottom:3px double var(--rule)}
   .imprint {display:flex;align-items:center;gap:.8rem;color:var(--primary);font-size:.87rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
   .imprint img {background:var(--tp-stamp-paper);border:1px solid var(--rule);padding:.2rem;border-radius:50%}
-  h1 {font-size:clamp(3.2rem,7.3vw,5.9rem);line-height:1.04;letter-spacing:-.045em;margin:.8rem 0}
+  h1 {--title-size:clamp(3.2rem,7.3vw,5.9rem);line-height:1.04;letter-spacing:-.045em;margin:.8rem 0}
   .entrance p {font:1.5rem/1.35 var(--serif);margin-bottom:1.5rem}
   .entrance .notice {font:1.05rem/1.55 var(--sans);max-width:35ch;color:var(--soft);border-left:3px solid var(--metal);padding-left:1rem;margin-bottom:0}
   figure {margin:0}
@@ -96,11 +96,11 @@ const steps = [
   @media(max-width:760px){
     .entrance,.guide{grid-template-columns:1fr}
     .entrance{gap:1.5rem;padding-bottom:3rem}
-    h1{font-size:clamp(2.8rem,13vw,4.8rem)}
+    h1{--title-size:clamp(2.8rem,13vw,4.8rem)}
     .entrance p{font-size:1.25rem;margin-bottom:1rem}
     .entrance .notice{font-size:.98rem}
     .guide{margin-block:1.6rem}
-    .guide section{display:grid;grid-template-columns:minmax(5rem,28%) 1fr;gap:.4rem 1rem;align-items:center}
+    .guide section{display:grid;grid-template-columns:28% 1fr;gap:.4rem 1rem;align-items:center}
     .guide h2{margin:0;font-size:1.4rem}
     section p{grid-column:2;font-size:1rem}
   }
