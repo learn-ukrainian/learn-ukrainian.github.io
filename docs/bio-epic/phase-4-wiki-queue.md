@@ -1,5 +1,7 @@
 # Phase-4 Wiki Rewrite Queue (bio #2309)
 
+> **SUPERSEDED (2026-12-19):** This 310-row queue from May 2026 is stale and is **not** the biography roster. Use [`curriculum/l2-uk-en/curriculum.yaml`](../../curriculum/l2-uk-en/curriculum.yaml) (`levels.bio.modules`) as the canonical roster.
+
 > **Ordered, resumable work-queue for the dossier-grounded rewrite of ALL 310 bio wikis.**
 > Order = sequence 1→310 ("from start to end", user 2026-06-04). Process top-to-bottom; this is the
 > single source of truth for what's done vs pending — update `status` as each wiki merges.

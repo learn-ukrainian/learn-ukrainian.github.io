@@ -916,6 +916,21 @@ levels:
       - label: Ukrainian legend, song attribution, and contested memory additions
         start: marusia-churai
         end: marusia-churai
+      - label: Rus founders, medieval church, and Renaissance scholarship additions
+        start: kniaz-oleh
+        end: yurii-drohobych
+      - label: Early modern printing, Cossack era, and Baroque culture additions
+        start: ivan-fedorovych
+        end: artem-vedel
+      - label: National revival, patronage, scholarship, and arts additions
+        start: vasyl-karazin
+        end: oleksandra-ekster
+      - label: Ukrainian Revolution, twentieth-century science, arts, and dissent additions
+        start: kost-levytskyi
+        end: valerii-lobanovskyi
+      - label: Independent Ukraine, Revolution of Dignity, and Russo-Ukrainian war additions
+        start: ihor-yukhnovskyi
+        end: oleksii-yukov
     modules:
       - knyahynia-olha
       - kniaz-sviatoslav
@@ -1327,6 +1342,53 @@ levels:
       - nataliia-vorozhbyt
       - artem-chekh
       - marusia-churai
+      - kniaz-oleh
+      - mytropolyt-ilarion
+      - yaroslav-osmomysl
+      - yurii-drohobych
+      - ivan-fedorovych
+      - ivan-pidkova
+      - halshka-hulevychivna
+      - maksym-kryvonis
+      - samiilo-velychko
+      - yohann-heorh-pinzel
+      - artem-vedel
+      - vasyl-karazin
+      - mykhailo-maksymovych
+      - mykhailo-verbytskyi
+      - volodymyr-antonovych
+      - stepan-rudanskyi
+      - yurii-fedkovych
+      - vasyl-symyrenko
+      - serhii-vasylkivskyi
+      - ivan-horbachevskyi
+      - mykola-pymonenko
+      - vladyslav-horodetskyi
+      - danylo-zabolotnyi
+      - oleksandra-ekster
+      - kost-levytskyi
+      - pavlo-skoropadskyi
+      - volodymyr-filatov
+      - oleksandr-bohomolets
+      - omelian-kovch
+      - mykola-boholiubov
+      - oleksa-hirnyk
+      - tetiana-yablonska
+      - viktor-hlushkov
+      - yurii-mushketyk
+      - ivan-marchuk
+      - valerii-lobanovskyi
+      - ihor-yukhnovskyi
+      - heorhii-gongadze
+      - maryna-viazovska
+      - serhii-nihoian
+      - yurii-verbytskyi
+      - taras-matviiv
+      - vitalii-skakun
+      - oleksandr-oksanchenko
+      - borys-humeniuk
+      - pavlo-petrychenko
+      - oleksii-yukov
   lit:
     type: track
     groups:
