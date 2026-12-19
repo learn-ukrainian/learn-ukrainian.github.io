@@ -10,6 +10,7 @@ import {
 } from '../art/motifs';
 import { TRAIL_POST_STRINGS } from '../strings';
 import { resolveA1RouteUiCue } from './a1-ui-cue';
+import { resolveA1UiCue } from '../reader/a1-band';
 import {
   buildTrailPostFooterLinks,
   buildTrailPostHeaderLinks,
@@ -36,7 +37,9 @@ const {
 } = Astro.props;
 
 const canonicalPath = normalizeTrailPostPath(currentPath);
-const uiCueResolution = resolveA1RouteUiCue(canonicalPath);
+// The first reading has no prior vocabulary, even for the bilingual site menu.
+const firstReading = Astro.slots.has('first-reading');
+const uiCueResolution = firstReading ? resolveA1UiCue(1) : resolveA1RouteUiCue(canonicalPath);
 const uiCue = uiCueResolution.cue;
 const useEnglishLessonChrome = isLesson && uiCue === 'paired';
 const headerLinks = buildTrailPostHeaderLinks(canonicalPath);
@@ -44,7 +47,7 @@ const menuDestinations = buildTrailPostMenuDestinations(canonicalPath);
 const footerLinks = buildTrailPostFooterLinks(canonicalPath);
 const spriteMarkup = buildOrnamentSpriteMarkup([A1_BRAND_ORNAMENT, ...spriteOrnaments]);
 const brandSymbolHref = `#${getOrnamentSymbolId(A1_BRAND_ORNAMENT)}`;
-const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
+const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix[firstReading ? 'en' : 'uk']}`;
 ---
 
 <!doctype html>
@@ -53,6 +56,7 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
   data-trail-post
   data-trail-post-route={isLesson ? 'a1-lesson' : 'a1-home'}
   data-tp-ui-cue={uiCue}
+  data-first-reading={firstReading ? uiCueResolution.bandKey : undefined}
   data-chrome-locale={useEnglishLessonChrome ? 'en' : 'uk'}
 >
   <head>
@@ -193,7 +197,7 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
         });
       })();
     </script>
-    {useEnglishLessonChrome && (
+    {useEnglishLessonChrome && !firstReading && (
       <script is:inline>
         {/* Preserve CourseLayout's pre-paint chrome locale detection on A1 lessons 1-34
             so English-speaking beginners keep English activity labels, help, and feedback. */}
@@ -224,6 +228,10 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
   <body>
     <Fragment set:html={spriteMarkup} />
     <div class="tp-shell">
+      {firstReading ? (
+        <slot name="first-reading" />
+      ) : (
+      <Fragment>
       <a class="tp-skip-link" href="#main-content">
         <span class="tp-bi">
           <span class="tp-bi-uk" lang="uk">{TRAIL_POST_STRINGS.content.uk}</span>
@@ -384,6 +392,8 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
           </nav>
         </div>
       </footer>
+      </Fragment>
+      )}
     </div>
   </body>
 </html>

@@ -1,0 +1,190 @@
+---
+import Sound from './Sound.astro';
+import { words } from './lesson';
+---
+<h3>A turn together</h3>
+<p><strong>On your own</strong>, the recording is your partner.</p>
+<ol>
+  <li>“Voice” plays a word.</li>
+  <li>A tap on a word tile checks your reading.</li>
+  <li>Which button goes with it? You can point and echo the word.</li>
+</ol>
+<p>“Same voice, tiles exchanged” plays it again.
+  Only the word tiles move.</p>
+<p><strong>In class</strong>, you can each copy one word.
+  One tile gets <b lang="uk">тут</b> — here. The other gets <b lang="uk">там</b> — there.
+  Your partner says a place.
+  You point to the word, then the button.
+  As you point, can you echo the word?
+  If both match, your partner says <b lang="uk">так</b> — yes.
+  Now the paper tiles trade places for another turn.</p>
+<div class="board" data-worked>
+  <Sound sound="here" label="the worked example" exercise />
+  <div class="options">
+    <button data-answer="here"><b lang="uk">тут</b> · word tile</button>
+    <button data-answer="there"><b lang="uk">там</b> · word tile</button>
+  </div>
+  <p data-result role="status"></p>
+  <div class="tabletop">
+    <span><i class="token striped"></i>Beside you</span>
+    <span><i class="token"></i>Across the table</span>
+  </div>
+  <details><summary>Written cue and English help</summary>
+    <p>Your partner says <b lang="uk">тут</b> — here. That’s the striped button beside you.
+      The other tile, <b lang="uk">там</b> — there, points across.</p>
+  </details>
+  <button data-swap hidden>Same voice, tiles exchanged</button>
+</div>
+<details>
+  <summary>Handwriting · a closer look when you’re ready</summary>
+  <p>Joined handwriting can give <b lang="uk">т</b> three downstrokes.
+    It can look like an English m.
+    It still makes the first sound in <b lang="uk">та</b>.
+    Our humming letter <b lang="uk">м</b> has a valley.</p>
+  <div class="hands">
+    <strong lang="uk">т</strong> in print
+    <svg viewBox="0 0 46 58" role="img" aria-label="Three joined downstrokes" width="46">
+      <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"
+        d="M1 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 41 39" />
+    </svg> by hand
+  </div>
+  <p>Which parent is on this handwritten card?</p>
+  <div class="hands">
+    <svg viewBox="0 0 165 65" role="img" aria-label="Handwriting with three downstrokes, an oval with a stem, three downstrokes and a loop">
+      <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8">
+        {[0,74].map(x => <path transform={'translate('+x+' 0)'} d="M1 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 41 39" />)}
+        <path d="M62 26 C38 9 35 56 52 47 Q62 43 62 23 V42 Q63 55 77 40 M137 26 C118 8 109 52 127 48 C143 46 146 16 127 23 Q137 34 153 28" />
+      </g>
+    </svg>
+  </div>
+  <details><summary>Handwriting check</summary><p><b lang="uk">тато</b> — dad.
+    Both three-stroke letters are <b lang="uk">т</b>. The last loop is <b lang="uk">о</b>.</p></details>
+</details>
+<details class="rest">
+  <summary>A good place for a break or a second session</summary>
+  <p>A class can start part four another day.
+    When you come back, the first turn is yours.
+    The striped button starts beside you.</p>
+  <a href="#reply">Part four · the next turn</a>
+</details>
+
+<div class="eyebrow" id="reply">04 &nbsp; / &nbsp; 6 minutes</div>
+<h2>Now you give the cue</h2>
+<slot />
+<p>This time you want the seat across the table.
+  What word will get your partner to point there?</p>
+<p><strong>In class</strong>, your partner waits until you speak.
+  Then they point and echo your word.</p>
+<p><strong>On your own</strong>, a whisper or a written answer works.
+  Which tile matches your answer?
+  A tap checks it before your recorded partner answers.</p>
+<div class="board" data-response>
+  <div data-cue class="options">
+    <button data-retry><b lang="uk">тут</b> · first tile</button>
+    <button data-attempt><b lang="uk">там</b> · second tile</button>
+  </div>
+  <p role="status" data-cue-hint></p>
+  <div hidden data-follow>
+    <h3 tabindex="-1">Your partner’s echo</h3>
+    <p>Your partner points across the table.
+      “Voice” plays the echo. Does it match your cue?</p>
+    <Sound sound="there" label="your partner’s echo" exercise />
+    <details><summary>Written cue instead</summary><p><b lang="uk">там</b> — there</p></details>
+    <p>Your partner pointed to the right seat.
+      How will you say “yes”?</p>
+    <details>
+      <summary>Both turns · a check</summary>
+      <p>First, the cue and echo. Both should be <b lang="uk">там</b> — there.
+        Can you hear the hum at the end?</p>
+      <p>Then your reply, <b lang="uk">так</b> — yes.
+        A short <b lang="uk">к</b> replaces the hum.</p>
+      <Sound sound="yes" label="the reply" />
+    </details>
+    <p>What if you wanted the striped button beside you?</p>
+    <details>
+        <summary>My new cue</summary>
+        <p><b lang="uk">тут</b> — here. Both <b lang="uk">т</b> sounds frame one vowel.</p>
+        <Sound sound="here" label="the changed cue" />
+    </details>
+    <button data-again>Another turn</button>
+    <p>Two players can trade jobs again.
+      Alone, you can cover the tiles with paper.
+      Can you say both place words as you point?
+      How about the same two places in reverse?</p>
+  </div>
+</div>
+
+<div class="eyebrow">05 &nbsp; / &nbsp; 4 minutes</div>
+<h2>Before the cards go away</h2>
+<p>The buttons trade places. The words keep their meanings. The plain one is beside you. The striped one is across the table.
+  This time, the voice names a place.
+  Which button matches? A tap on the button will tell you.</p>
+<div class="board" data-transfer>
+  {(['there','here'] as const).map((key,i) => (
+    <div data-round hidden={i === 1}>
+      <Sound sound={key} label="the new place" secondVoice exercise />
+      <details><summary>Written cue instead</summary><p class="new-print"><b lang="uk">{words[key].print}</b> · place word</p></details>
+      <div class="tabletop">
+        {(['here','there'] as const).map((position,n) => (
+          <button data-place={position} data-match={position === key ? 'yes' : 'no'}>
+            <i class:list={['token', { striped: n === 1 }]}></i>{n === 0 ? 'Plain' : 'Striped'} · {n === 0 ? 'beside you' : 'across'}
+          </button>
+        ))}
+      </div>
+      <p data-result role="status"></p>
+      <div hidden data-solution>
+        <p class="new-print"><b lang="uk">{words[key].print}</b> — {words[key].meaning}. {i === 0
+          ? 'Did you hear the hum? That’s “there”, across the table.'
+          : 'The word starts and ends with the same sound. That’s “here”, beside you.'}</p>
+        <p>There’s room for both place words on your paper.
+          The one you heard comes first.</p>
+        <details><summary>Both place labels in order</summary>
+          <p><b lang="uk">{words[key].print}</b> — {words[key].meaning} · {i === 0
+            ? <span><b lang="uk">тут</b> — here</span>
+            : <span><b lang="uk">там</b> — there</span>}</p>
+        </details>
+        <button data-next>Another place cue</button>
+      </div>
+    </div>
+  ))}
+</div>
+<p>Both cards go face down. Imagine one has gone missing.
+  A voice tells you which one.
+  This time, the whole word comes from what you hear.
+  Will someone reading your new card know who it’s for?</p>
+<div class="board" data-transfer>
+  {(['dad','mom'] as const).map((key,i) => (
+    <div data-round hidden={i === 1}>
+      <Sound sound={key} label="the missing family card" exercise />
+      <details><summary>Without sound</summary><p>The missing card is for {words[key].meaning}.</p></details>
+      <details>
+        <summary>My four letters · a check</summary>
+        <p class="new-print"><strong lang="uk">{words[key].print}</strong> — {words[key].meaning}.</p>
+        {i === 0 ?
+          <p>That last <b lang="uk">о</b> closes in a loop. The first beat has <b lang="uk">а</b> instead.</p> :
+          <p>The same <b lang="uk">ма</b> beat comes twice. Both vowels have a stem.</p>}
+        <p>Do all four letters match, in order? If one slipped away, which beat needs another listen?
+          You can close this check and try again.</p>
+        <button data-next>A different card</button>
+      </details>
+    </div>
+  ))}
+</div>
+<h3>Who sits where?</h3>
+<p>Here’s a little seating plan.
+  Which family card goes by each button?</p>
+<div class="bare new-print" lang="uk"><b>Мама</b> · <b>Там</b><br /><b>Тато</b> · <b>Тут</b></div>
+<details>
+  <summary>The seating plan in English</summary>
+  <p>Mom sits there, by the striped button across the table.
+    Dad sits here, by the plain one beside you.</p>
+</details>
+<p>What if the parents change places?
+  Can you write a new seating plan?
+  Could a partner seat them from your labels?</p>
+<details><summary>After the swap</summary>
+    <p><b lang="uk">Мама</b> · <b lang="uk">Тут</b> — mom · here.<br />
+      <b lang="uk">Тато</b> · <b lang="uk">Там</b> — dad · there.</p>
+</details>
+<p>Which words could you read, hear and write without help?
+  A tricky one can be tomorrow’s first word.</p>

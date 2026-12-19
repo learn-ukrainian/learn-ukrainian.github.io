@@ -1,0 +1,50 @@
+---
+import LetterGrid from '../../../components/LetterGrid';
+import Sound from './Sound.astro';
+import { letters } from './lesson';
+interface Props { start: 0 | 2 | 4 }
+const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
+---
+<div class="pair">
+  {pair.map(({ lower, upper, key, note, motion, strokes }) => (
+    <div class="study">
+      <div class="glyph">
+        <span lang="uk">{lower}</span>
+        <Sound sound={key} label={'the sound of ' + lower} />
+      </div>
+      <p>{note}</p>
+      <div class="copy">
+        <svg viewBox="0 0 196 88" aria-hidden="true" fill="none" stroke="currentColor">
+          <path d="M0 26 H196 M0 64 H196" opacity=".38" stroke-width="1" />
+          {[0, 65].map(offset => (
+            <g transform={'translate(' + offset + ',0)'} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity={offset ? '.32' : '1'}>
+              {strokes.map((d,i) => <path d={d} pathLength="1" style={'--delay:' + i * 0.85 + 's'} />)}
+            </g>
+          ))}
+        </svg>
+        <button type="button" data-strokes aria-label={'Pen strokes for ' + lower}>Pen strokes</button>
+      </div>
+      <p>{motion}</p>
+    </div>
+  ))}
+</div>
+<div class="case-row">
+  <p>{Astro.props.start === 0 ? 'Here’s each letter in print. Capital first, then lowercase. Both make the same sound.' :
+      Astro.props.start === 2 ? 'A capital can start a label. Here it stands beside its lowercase partner.' :
+      'The lowercase vowel has a tail below the line. Its capital stops on the line.'}</p>
+  <div lang="uk"><LetterGrid letters={pair.map(({upper,lower,key}) => ({ upper, lower, sound_type: ['a','o','u'].includes(key) ? 'vowel' : 'consonant' }))} /></div>
+</div>
+<details>
+  <summary>How the capitals take shape</summary>
+  {Astro.props.start === 0 && <p>
+    <b lang="uk">А</b> — Two sloping strokes meet at the top.
+    A short line joins them halfway up.<br />
+    <b lang="uk">М</b> — The same strokes as the little hum, only taller.</p>}
+  {Astro.props.start === 2 && <p>
+    <b lang="uk">Т</b> — A longer roof, then a taller leg.<br />
+    <b lang="uk">О</b> — The same loop, reaching up as high as the roof.</p>}
+  {Astro.props.start === 4 && <p>
+    <b lang="uk">У</b> — Two sloping strokes meet halfway down.
+    The second continues down to the line.<br />
+    <b lang="uk">К</b> — A taller back. The two arms still meet halfway down.</p>}
+</details>
