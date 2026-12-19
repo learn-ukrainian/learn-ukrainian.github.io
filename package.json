@@ -73,8 +73,8 @@
   "license": "ISC",
   "type": "commonjs",
   "engines": {
-    "node": "24.22.3",
-    "npm": "11.19.1"
+    "node": "26.15.1",
+    "npm": "11.21.3"
   },
   "allowScripts": {
     "better-sqlite3@13.2.0": false,
