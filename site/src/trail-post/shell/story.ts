@@ -82,6 +82,13 @@ export const storySchema = z.object({
   glossary: z.array(z.object({ word: text, meaning: text, source: text })).nonempty(),
   years: z.array(year).nonempty(),
   family,
+  afterword: z
+    .object({
+      id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+      title: text,
+      body: blocks,
+    })
+    .optional(),
   world: blocks.optional(),
   witness: blocks,
   unknown: text,
@@ -93,6 +100,7 @@ export const storySchema = z.object({
   reading: blocks.optional(),
   sentence: passages,
   attribution: text,
+  sentenceNote: blocks.optional(),
   exercises: blocks.optional(),
 });
 
@@ -141,5 +149,24 @@ export function validateReferences(story: Story) {
   for (const id of ['ev1', 'credit']) {
     if (!story.sources.some((source) => source.id === id))
       throw new Error('Missing evidence or credits');
+  }
+  const reservedIds = new Set([
+    'years',
+    'family',
+    'world',
+    'witness',
+    'open',
+    'sources',
+    'now',
+    'media',
+    'reading',
+    'next',
+    'practice',
+    'index',
+    'dictionary',
+    'proof',
+  ]);
+  if (story.afterword && reservedIds.has(story.afterword.id)) {
+    throw new Error('Reserved afterword id: ' + story.afterword.id);
   }
 }

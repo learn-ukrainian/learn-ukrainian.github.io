@@ -17,6 +17,7 @@ const nextTitle = next && 'Далі — ' + next.title;
 const practice = 'Після розповіді';
 const familyList = story.family.list;
 const contents = {
+  ...(story.afterword ? { [story.afterword.id]: story.afterword.title } : {}),
   years: 'Роки',
   family: familyList ? 'Рідні й близькі' : 'Рідні',
   ...(story.world?.length ? { world: 'Тим часом у світі' } : {}),
@@ -75,7 +76,10 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
         </section>)}
       </article>
     </div>
-    <div class="wrap notes">
+    <div class="wrap notes">{story.afterword && <>
+        <h2 id={story.afterword.id}>{story.afterword.title}</h2>
+        <Fragment set:html={story.afterword.body.join('')} />
+      </>}
       <details class="fold" id="years">
         <summary>{contents.years}</summary>
         <div class="inside">
@@ -139,7 +143,7 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
       <div class="sentence">
         <div class="part"><svg class="lozenge" aria-hidden="true" viewBox="0 0 64 64"><use href="#tp-m-lozenge" /></svg>Одне речення</div>
         <blockquote><Passage parts={story.sentence} /></blockquote>
-        <p>{story.attribution}</p>
+        <p>{story.attribution}</p>{story.sentenceNote && <Fragment set:html={story.sentenceNote.join('')} />}
       </div>
       {next && <>
         <h2 id="next"><a href={next.href}>{nextTitle}</a></h2>
