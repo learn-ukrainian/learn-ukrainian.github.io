@@ -175,6 +175,37 @@ test('Hryhorii Skovoroda prose, fact-check repairs, maps, glossary, years and so
   expect(readFileSync(join(root, 'entry.json'), 'utf8')).not.toMatch(/wave\d+-/);
 });
 
+test('Hryhorii Skovoroda reader-visible evidence and source folds contain no OCR scan debris or broken citation splits (defect class: skovoroda_evidence_ocr_debris_or_broken_citation_split)', () => {
+  const paragraphs = story.chapters.flatMap((chapter) => chapter.paragraphs);
+  const allBlocks = [
+    ...paragraphs.map((p) => ({ id: 'p' + p.n, html: p.evidence ?? '' })),
+    ...story.sources.flatMap((s) => s.body.map((html, i) => ({ id: `${s.id}.${i}`, html }))),
+  ];
+
+  for (const { id, html } of allBlocks) {
+    const plain = html.replace(/<[^>]+>/g, '');
+    expect(plain, `${id}: line-break hyphen + space`).not.toMatch(
+      /[а-яіїєґА-ЯІЇЄҐA-Za-z]-\s+[а-яіїєґА-ЯІЇЄҐA-Za-z]/,
+    );
+    expect(plain, `${id}: soft hyphen or zero-width char`).not.toMatch(/[\u00ad\u200b-\u200f]/);
+    expect(plain, `${id}: stray Greek mu in Cyrillic`).not.toMatch(
+      /[\u0400-\u04ff]μ|μ[\u0400-\u04ff]/,
+    );
+    expect(plain, `${id}: OCR Serbian Dje instead of yat`).not.toMatch(/Ђ/);
+    expect(plain, `${id}: mixed Latin/Cyrillic token`).not.toMatch(
+      /\b(?=[A-Za-z\u0400-\u04ff]*[A-Za-z])(?=[A-Za-z\u0400-\u04ff]*[\u0400-\u04ff])[A-Za-z\u0400-\u04ff]+\b/,
+    );
+    expect(plain, `${id}: edition leaf or page marker`).not.toMatch(/\/\s*\d+\s*\/|\\[^\\]+\\/);
+    expect(plain, `${id}: tripled Cyrillic letter`).not.toMatch(/([а-яіїєґА-ЯІЇЄҐ])\1\1/);
+    expect(plain, `${id}: stray space before comma`).not.toMatch(/\s+,/);
+  }
+
+  for (const p of paragraphs) {
+    const [prefix] = (p.evidence ?? '').split('<br>');
+    expect(prefix.trim(), `p${p.n}: citation prefix ends cleanly before <br>`).toMatch(/\.$/);
+  }
+});
+
 test('Hryhorii Skovoroda photographs retain both display densities and licences with no oversized originals (defect class: skovoroda_image_density_or_licence_drift)', async () => {
   const files = imagesFor({
     ...story,
