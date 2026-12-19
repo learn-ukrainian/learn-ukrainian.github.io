@@ -322,8 +322,11 @@
     background: var(--metal);
     transform: rotate(45deg);
   }
+  .intro {
+    width: 100%;
+  }
   h1 {
-    font-size: clamp(4rem, 7.7vw, 6.6rem);
+    --title-size: clamp(4rem, 7.7vw, 6.6rem);
     line-height: 0.96;
     letter-spacing: -0.043em;
     margin: 1.1rem 0 2.1rem;
@@ -408,7 +411,7 @@
   }
   .chapter h2,
   .notes h2 {
-    font-size: clamp(2rem, 3.55vw, 2.95rem);
+    font-size: min(clamp(2rem, 3.55vw, 2.95rem), 11.5cqi);
     letter-spacing: -0.027em;
     line-height: 1.1;
     margin: 1rem 0 1.65rem;
@@ -946,7 +949,7 @@
       font-size: 0.7rem;
     }
     h1 {
-      font-size: clamp(2.6rem, 14vw, 4.35rem);
+      --title-size: clamp(2.6rem, 14vw, 4.35rem);
       margin: 0.55rem auto 1.25rem;
     }
     .start {

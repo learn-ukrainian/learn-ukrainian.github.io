@@ -100,7 +100,7 @@ function displayDate(instant: string, lang: keyof typeof dates) {
   .meta span {font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--period)}
   .meta a {color:inherit;text-decoration:none}
   .meta i {text-transform:none;letter-spacing:0;font:400 .83rem var(--sans);color:var(--soft)}
-  h2 {font-size:clamp(1.68rem,3.05vw,2.28rem);letter-spacing:-.025em;margin:.32rem 0 .45rem}
+  h2 {font-size:min(clamp(1.68rem,3.05vw,2.28rem),15cqi);letter-spacing:-.025em;margin:.32rem 0 .45rem}
   h2 a {color:var(--period);text-decoration:none}
   .meta a:hover,h2 a:hover {text-decoration:underline}
   h2 span {font:400 .76em/1 var(--sans);white-space:nowrap}
@@ -117,7 +117,7 @@ function displayDate(instant: string, lang: keyof typeof dates) {
   summary {padding:.6rem 0}
   @media(max-width:760px) {
     h1,article {grid-template-columns:minmax(0,1fr) min(25%,6.5rem);gap:0 1rem}
-    h1 {font-size:clamp(2.45rem,9.8vw,3.45rem);padding:1.65rem 0}
+    h1 {font-size:min(clamp(2.45rem,9.8vw,3.45rem),16vw);padding:1.65rem 0}
     h1 small {display:none}
     h1 [lang=en] {grid-column:1;font-size:.8em;margin-top:.18rem}
     .rose {grid-area:1/2/3/3;width:min(90%,4.3rem)}
@@ -130,7 +130,7 @@ function displayDate(instant: string, lang: keyof typeof dates) {
     article>div[lang=en] {grid-area:3/1/4/3;margin-top:1.1rem;border-left:2px solid var(--rule);padding-left:1rem}
     article>div[lang=en] .meta b {display:none}
     article>div[lang=en] .meta span {flex-basis:100%}
-    h2 {font-size:clamp(1.55rem,5.6vw,1.9rem);margin:.3rem 0}
+    h2 {font-size:min(clamp(1.55rem,5.6vw,1.9rem),15cqi);margin:.3rem 0}
     .meta {gap:.15rem .45rem;font-size:.8rem}
     .meta span {font-size:.69rem}
   }

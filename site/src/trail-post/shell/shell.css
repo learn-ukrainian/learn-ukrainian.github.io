@@ -51,6 +51,19 @@
     width: min(1080px, 100% - 2.5rem);
     margin-inline: auto;
   }
+  /* Size display type against the text column, excluding adjacent artwork.
+     Reserve at least 5.8em for a word even with larger browser text. */
+  .entrance > div,
+  .intro,
+  .chapter,
+  .notes,
+  .lead {
+    container-type: inline-size;
+  }
+  .entrance h1,
+  .intro h1 {
+    font-size: min(var(--title-size), 17cqi);
+  }
   .tp-svgdef {
     position: absolute;
   }
@@ -87,6 +100,7 @@
     line-height: 1.2;
     margin: 0;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   p {
     margin: 0 0 1rem;
@@ -135,6 +149,7 @@
   }
   .brand {
     font: 700 1.55rem var(--serif);
+    overflow-wrap: break-word;
     gap: 0.6rem;
   }
   .brand svg {
@@ -227,23 +242,26 @@
     background: var(--tp-stamp-paper);
     border-block: 3px double currentColor;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     :scope {
       --nav: 56px;
     }
+    .bar {
+      width: max(90%, 100% - 2.5rem);
+    }
     .bar,
     .tools {
-      gap: 0.65rem;
+      gap: min(0.65rem, 2.5vw);
     }
     .brand {
-      font-size: 1.18rem;
+      font-size: min(1.18rem, 5vw);
       gap: 0.25rem;
     }
     .brand svg {
       width: 30px;
     }
     .tools {
-      font-size: 0.875rem;
+      font-size: min(0.875rem, 4vw);
     }
     .tools > a {
       display: none;
