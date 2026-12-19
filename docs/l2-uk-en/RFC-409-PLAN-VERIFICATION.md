@@ -17,7 +17,7 @@ All curriculum plans have been reviewed for completeness against RFC #409 Curric
 
 | Level | Plan File | RFC #409 Modules | Status | Notes |
 |-------|-----------|------------------|--------|-------|
-| **A1** | A1-CURRICULUM-PLAN.md | M35-44 (10 practical) | ✅ Complete | Phase A1.4 fully specified |
+| **A1** | Earlier edition | M35-44 (10 practical) | Superseded | See [A1 plan v5](../../plans/a1-plan-v5/a1-plan-v5.md). |
 | **A2** | A2-CURRICULUM-PLAN.md | M59-70 (12 practical) | ✅ Complete | Phase A2.7 fully specified |
 | **B1** | B1-CURRICULUM-PLAN.md | M92-99 (8 skills) | ✅ Complete | Phase B1.9 fully specified |
 | **B2** | B2-CURRICULUM-PLAN.md | M85-94 (10 professional) | ✅ Complete | Phase B2.4 fully specified |

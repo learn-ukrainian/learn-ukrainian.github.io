@@ -191,7 +191,7 @@ decisions:
       2026-09-21 (docs/epics/fresh-build-requirements.md header). The A1-only
       import exception from 2026-10-16 (#10881, design PR #10882) was superseded
       by dec-020, then dec-021 (2026-12-07), and now dec-022 (2026-12-15), which
-      adopts plans/general-plan-v4.md and plans/a1-plan-v4.md as the plans in
+      adopts plans/general-plan-v4.md and the archived A1 draft as the plans in
       force while current writing, review and safety rules remain in force until
       explicitly amended.
     depends_on: []
@@ -543,7 +543,7 @@ decisions:
     reasoning: >-
       Two independent audits of all 55 A1-v1 modules and a module 1 pilot show
       that the old course's explanations, examples, dialogues and activities are
-      a sound base once cut into one-job lessons and fixed (docs/epics/a1-cut-plan.md).
+      a sound base once cut into one-job lessons and fixed (the historical A1 cut plan).
       The engine gets an adapt mode: the A1-v1 blocks the cut map names for a
       lesson are the writer's labelled input, with that lesson's listed fixes;
       lineage per block and the input hash go into the lesson manifest. Every
@@ -556,8 +556,8 @@ decisions:
       they match; any other source is an owner decision first. 130 lessons is an
       upper bound; new material in a lesson is practice, never more prose.
     evidence:
-      - "Owner decision 2026-12-07 (A1-PHASED-1207), defaults D1-D6 of docs/epics/a1-cut-plan.md section 2"
-      - "docs/epics/a1-cut-plan.md: audits a1-23-audit-a and a1-23-audit-b, pilot #13761"
+      - "Owner decision 2026-12-07 (A1-PHASED-1207), defaults D1-D6 of the historical A1 cut plan section 2"
+      - "the historical A1 cut plan: audits a1-23-audit-a and a1-23-audit-b, pilot #13761"
       - "#8397, #13778"
     alternatives:
       - option: "Keep the clean start (dec-020) and generate A1 from new plans"
@@ -569,8 +569,8 @@ decisions:
     superseded_by: dec-022
     superseded_note: >-
       Superseded on 2026-12-15 by dec-022: the draft-4 general curriculum plan
-      (plans/general-plan-v4.md) and draft-4 A1 plan (plans/a1-plan-v4.md)
-      replace docs/epics/a1-cut-plan.md as the plans in force. Current writing,
+      (plans/general-plan-v4.md) and draft-4 A1 plan
+      replace the historical A1 cut plan as the plans in force. Current writing,
       review and safety rules remain in force until each proposed trial rule
       change in general-plan-v4.md section 7 receives explicit approval.
     depends_on: [dec-015]
@@ -580,14 +580,15 @@ decisions:
     date: 2026-12-15
     expires: 2027-03-15
     scope: pipeline
-    title: "Adopt draft-4 general curriculum plan and A1 plan in place of the A1 cut plan"
+    title: "Adopt draft-4 general curriculum plan (A1 portion superseded by v5)"
     reasoning: >-
+      Only the general plan remains in force. For A1 use plans/a1-plan-v5/a1-plan-v5.md (#14109).
       On 2026-12-15 the owner decided that the draft-4 general curriculum plan
       (plans/general-plan-v4.md, sha256
       13c52742be6333788b663d02f8b8291b1b5274c3c95f37a7c4b7ebfc8ab40399) and the
-      draft-4 A1 plan (plans/a1-plan-v4.md, sha256
+      draft-4 A1 plan (sha256
       980258ea89496cb16d858bf9885f801e443bacc6a5389646b7e9f71966293c31) replace
-      the previous A1 cut plan (docs/epics/a1-cut-plan.md, dec-021) as the plans
+      the previous A1 cut plan (dec-021) as the plans
       in force, subject to any adjustments the owner makes after reading them.
       Scope and limits: (1) the 65-lesson A1 outline is a provisional count, to
       be settled after the Standard coverage audit, pilot observations and L8
@@ -601,12 +602,12 @@ decisions:
       designated approval), the final A1 lesson count, the blind choice among
       passing pilot opener candidates, and any paid spend (owner).
     evidence:
-      - "Owner decision 2026-12-15 adopting plans/a1-plan-v4.md and plans/general-plan-v4.md"
-      - "plans/a1-plan-v4.md sha256: 980258ea89496cb16d858bf9885f801e443bacc6a5389646b7e9f71966293c31"
+      - "Owner decision 2026-12-15 adopting the archived A1 draft and plans/general-plan-v4.md"
+      - "the archived A1 draft sha256: 980258ea89496cb16d858bf9885f801e443bacc6a5389646b7e9f71966293c31"
       - "plans/general-plan-v4.md sha256: 13c52742be6333788b663d02f8b8291b1b5274c3c95f37a7c4b7ebfc8ab40399"
       - "#13905, #7994"
     alternatives:
-      - option: "Keep docs/epics/a1-cut-plan.md (dec-021, 130 one-job lessons) as the governing A1 plan"
+      - option: "Keep the historical A1 cut plan (dec-021, 130 one-job lessons) as the governing A1 plan"
         rejected_because: "Replaced by the owner's 2026-12-15 decision to put both draft-4 plans in force."
       - option: "Wait to record the plans until every open rule change in section 7 is approved"
         rejected_because: "The plans are in force now while current writing, review and safety rules remain in force until each change is approved separately."
@@ -614,13 +615,14 @@ decisions:
     depends_on: [dec-015]
 
   - id: dec-023
-    status: active
+    status: superseded
+    superseded_note: "A1 v5 was approved on 2026-12-19 (#14109). Use plans/a1-plan-v5/a1-plan-v5.md."
     date: 2026-12-15
     expires: 2027-03-15
     scope: pipeline
     title: "Revise A1 plan to draft 4.1: 24 edits, L9-14 existing audio, family trial after L13"
     reasoning: >-
-      On 2026-12-15 the owner approved targeted revisions to plans/a1-plan-v4.md
+      On 2026-12-15 the owner approved targeted revisions to the archived A1 draft
       (draft 4 to draft 4.1, sha256
       e29ccb0c5016e404bf2ad23e9f62dee34b6de214c639b3add3e828d478901926) and minimal
       consistency edits to plans/general-plan-v4.md (sha256
@@ -637,11 +639,11 @@ decisions:
       (3) the family trial runs after Lesson 13 rather than after Lesson 12
       because it covers both Lessons 12 and 13. The scope limits and open
       approvals recorded in dec-022 remain in force; updates to
-      curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml and Section 2 detail follow
+      the former A1 arc and Section 2 detail follow
       separately.
     evidence:
-      - "Owner approval 2026-12-15 revising plans/a1-plan-v4.md from draft 4 to draft 4.1"
-      - "plans/a1-plan-v4.md sha256: e29ccb0c5016e404bf2ad23e9f62dee34b6de214c639b3add3e828d478901926"
+      - "Owner approval 2026-12-15 revising the archived A1 draft from draft 4 to draft 4.1"
+      - "the archived A1 draft sha256: e29ccb0c5016e404bf2ad23e9f62dee34b6de214c639b3add3e828d478901926"
       - "plans/general-plan-v4.md sha256: 52b278e586efd99e17848f67ce7e0882bfb6a355e2d5d30fde1d40ab4516ee2d"
       - "#13905, #7994"
     alternatives:
@@ -654,7 +656,7 @@ decisions:
           assumed new recordings for L9–14, and misaligned the family trial with
           L12–13 coverage.
       - option: >-
-          Update curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml and Section 2
+          Update the former A1 arc and Section 2
           detail in the same revision
         rejected_because: >-
           Kept separate so the approved plan text lands cleanly before

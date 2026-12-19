@@ -55,7 +55,7 @@ class TestPlanVocabMatching:
     """Test curriculum-plan vocabulary enforcement."""
 
     def test_vocab_plan_missing_is_blocking(self, monkeypatch, tmp_path):
-        plan_path = tmp_path / "A1-CURRICULUM-PLAN.md"
+        plan_path = tmp_path / "fixture-vocabulary.md"
         plan_path.write_text("placeholder", "utf-8")
 
         monkeypatch.setattr(

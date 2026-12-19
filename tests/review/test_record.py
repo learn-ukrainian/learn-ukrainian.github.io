@@ -79,7 +79,7 @@ class World:
             _, _, self.plan_dir, self.evidence_dir, self.state_dir, self.page_dir = _fixture(root)
         else:
             shutil.copytree(seed, root, dirs_exist_ok=True)
-            self.plan_dir = root / "curriculum/l2-uk-en/lesson-plans/a1"
+            self.plan_dir = root / "curriculum/l2-uk-en/lesson-plans" / "a1"
             self.evidence_dir = root / "curriculum/l2-uk-en/evidence/a1"
             self.state_dir = self.evidence_dir / "_state" / SLUG
             self.page_dir = root / "site/src/content/docs/a1" / SLUG

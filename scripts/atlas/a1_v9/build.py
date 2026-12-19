@@ -1,4 +1,4 @@
-"""Build every A1 plan 4.1 word card in one isolated run (`python -m scripts.atlas.a1_v9 build`).
+"""Build every published A1 word card in one isolated run (`python -m scripts.atlas.a1_v9 build`).
 
 Each row in `registry/atlas/a1-v9/words.json` is compiled independently so a `Refusal`,
 hold, blocker, or unexpected exception concerns that word alone. Approved decisions from

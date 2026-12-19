@@ -687,14 +687,14 @@ entries:
       - {topic: core build requirements, path: docs/epics/fresh-build-requirements.md}
       - {topic: writer contract, path: docs/epics/fresh-build-writer-contract.md}
       - {topic: review contracts, path: docs/epics/fresh-build-review-contracts.md}
-      - {topic: A1 arc plan, path: docs/epics/fresh-build-a1-arc.md}
+      - {topic: Published A1 landing order (historical), path: docs/epics/fresh-build-a1-arc.md}
     query:
       - {surface: cli, how: ".venv/bin/python -m scripts.build.fresh.cli --help"}
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- 'docs/epics/fresh-build-*'"}
     content_searchable: true
     overrides:
-      - {path: docs/epics/fresh-build-a1-arc.md, lifecycle: superseded, superseded_by: plans/a1-plan-v4.md, evidence: "Superseded for building A1 by dec-022 (2026-12-15): plans/a1-plan-v4.md and plans/general-plan-v4.md are in force while current writing, review and safety rules stay in force until amended."}
-      - {path: docs/epics/fresh-build-a1-v1-import.md, lifecycle: superseded, superseded_by: plans/a1-plan-v4.md, evidence: "Superseded by dec-021 (2026-12-07) and dec-022 (2026-12-15): plans/a1-plan-v4.md and plans/general-plan-v4.md are in force."}
+      - {path: docs/epics/fresh-build-a1-arc.md, lifecycle: superseded, superseded_by: plans/a1-plan-v5/a1-plan-v5.md, evidence: "Use the approved A1 v5 package for new work (#14109)."}
+      - {path: docs/epics/fresh-build-a1-v1-import.md, lifecycle: superseded, superseded_by: plans/a1-plan-v5/a1-plan-v5.md, evidence: "Use the approved A1 v5 package for new work (#14109)."}
 
   - id: epics-upgrade-abandoned
     kind: doc_family
@@ -721,8 +721,6 @@ entries:
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/epics"}
     content_searchable: true
-    overrides:
-      - {path: docs/epics/a1-cut-plan.md, lifecycle: superseded, superseded_by: plans/a1-plan-v4.md, evidence: "Replaced 2026-12-15 by dec-022 (plans/a1-plan-v4.md and plans/general-plan-v4.md)."}
 
   # ================================================================ datasets
   - id: datasets
@@ -1673,8 +1671,8 @@ entries:
   - id: curriculum-evidence-a1
     kind: evidence
     paths: [curriculum/l2-uk-en/evidence/a1/**]
-    purpose: Core fresh-build A1 evidence - per-module word records, evidence packs, plan-review manifests, promotion records and verify reports, plus the shared base request and word registry.
-    keywords: [evidence pack, word records, plan review manifest, promotion record, A1 evidence]
+    purpose: Shared A1 word records, sense bindings, base request, word registry and source material.
+    keywords: [source material, word records, sense bindings, A1 evidence]
     lifecycle: active
     owner: curriculum-upgrade
     query:

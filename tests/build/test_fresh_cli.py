@@ -1054,6 +1054,6 @@ def test_assemble_cli_prints_real_check11_toolchain_failure(tmp_path, monkeypatc
     assert f"Check 11: {check['reason']}" in out.err
     assert "Assembly succeeded" not in out.out
 def _admission_plan(root):
-    path = root / "curriculum/l2-uk-en/lesson-plans/a1/fixture-module.yaml"
+    path = root / "curriculum/l2-uk-en/lesson-plans" / "a1" / "fixture-module.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("plan_schema: 2\nslug: fixture-module\nlessons: []\n")

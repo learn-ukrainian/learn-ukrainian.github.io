@@ -31,7 +31,6 @@ LEVELS = {
 FIRST_BAND_KEY = {"a2": "a2-bridge", "b1": "b1-core", "b2": "b2+"}
 
 A1_ARC_DOC = REPO_ROOT / "docs/epics/fresh-build-a1-arc.md"
-A1_ARC_YAML = REPO_ROOT / "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml"
 # All 55 generated rows after the #10108 r6 floor ownership amendment and review reconciliations.
 A1_POSITIONS_BLOCK_SHA256 = "e04333c34d22d223a893cec229f6c2d73613322823ca1410992405329ce097a8"
 NON_A1_ARC_SHA256 = {
@@ -106,7 +105,7 @@ def test_loader_band_keys() -> None:
     assert loader.load_arc("b1")[0].band_key == "b1-core"
     assert loader.load_arc("b2")[0].band_key == "b2+"
     a1 = loader.load_arc("a1")
-    assert len(a1) == 65
+    assert len(a1) == 64
     assert all(position.band_key is None for position in a1)
     published_a1 = loader.load_published_arc("a1")
     assert published_a1[0].band_key == "a1-orientation"
@@ -122,16 +121,13 @@ def test_standard_line_refs_have_no_duplicate_pairs(level: str) -> None:
         )
 
 
-def test_a1_arc_follows_plan_v4_and_published_arc_stays_archived() -> None:
-    """Defect class: Plan 4.1 A1 _arc.yaml regressing to 55 old positions or mutating archived published arc."""
-    text = A1_ARC_YAML.read_text(encoding="utf-8")
-    data = yaml.safe_load(text)
+def test_a1_arc_follows_v5_and_published_arc_stays_archived() -> None:
+    """Catch the active and published readers exchanging sequences or band declarations."""
+    data = generate_arc.active_arc((REPO_ROOT / generate_arc.PLAN).parent)
     assert data["level"] == "a1"
-    assert data["source"]["path"] == "plans/a1-plan-v4.md"
+    assert data["source"]["path"] == "plans/a1-plan-v5/a1-plan-v5.md"
     assert "immersion_bands" not in data
-    assert len(data["positions"]) == 65
-    assert data["positions"][0]["slug"] == "sounds-letters-and-hello"
-    assert data["positions"][11]["slug"] == "my-family"
+    assert [row["slug"] for row in data["positions"]] == [f"lesson-{n:02}" for n in range(1, 65)]
     assert all("band_key" not in record for record in data["positions"])
 
     published_text = generate_arc.generate_yaml(A1_ARC_DOC, "a1")

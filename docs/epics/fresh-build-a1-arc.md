@@ -1,33 +1,14 @@
 ---
 lifecycle: superseded
-superseded_by: plans/a1-plan-v4.md
+superseded_by: plans/a1-plan-v5/a1-plan-v5.md
 ---
-# Fresh lesson-based build — A1 arc (module grain)
+# Published A1 landing order (historical)
 
-> **Superseded by:** [plans/a1-plan-v4.md](../../plans/a1-plan-v4.md)
-
-> Sub-epic #8397, child 4. Status: **revision r4, designated approval recorded in §8 (#10108)**.
-> Historical r3 was prepared by the curriculum-upgrade driver. r1 was reviewed by
-> AGY `gemini-3.8-flash-high` (task `plan-review-8397-a1-arc-r1`): REVISE, 9 findings; the driver
-> verified findings 1 and 3 against the Standard text and folded all nine in. **r3:** operator ruled
-> the Standard is a minimum and ULP is the schedule (D0); position 45 restored on ULP evidence (D6). Requirements: [`fresh-build-requirements.md`](fresh-build-requirements.md);
-> schema: [`fresh-build-plan-schema.md`](fresh-build-plan-schema.md). This document becomes
-> `curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml` once accepted. Ownership examples in the
-> amendment (§11) come from the State Standard A1. Lesson-level forms, stress and examples
-> are settled in the evidence packs by tools and the language lanes.
-> The intonation assessment amendment is recorded in §13.
-
-> **Superseded for building A1 (`dec-022`, owner decision 2026-12-15; previously superseded by `dec-021` on 2026-12-07).**
-> [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count) and
-> [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) replace [`a1-cut-plan.md`](a1-cut-plan.md)
-> as the plans in force. The published A1 course (`/a1-v1/`) stays published and unchanged, and
-> building lessons under the new plan has not started. Every current adapt-mode writing, review and
-> safety rule stays in force until its change is separately approved (`plans/general-plan-v4.md` §7
-> proposes trial rule changes; it does not enact them). This arc's 55-position map (§5)
-> and the fresh-build A1 plans written from it, including `introduction-to-ukrainian` v26/v27 and
-> the module 2 wave, stay retired for A1 and kept as reference only. The evidence and floor material
-> here (§1, §3, the State Standard floor ownership of §11, the OHO revision of §12, §13) stays
-> reference. The accepted decision sections below keep their text as the dated record.
+> **Superseded by:** [plans/a1-plan-v5/a1-plan-v5.md](../../plans/a1-plan-v5/a1-plan-v5.md)
+>
+> The site generator still uses the 55 positions in §5 to reproduce published routes.
+> Use only the 64 specifications in the linked plan for new A1 work. The accepted
+> decision sections below retain their original wording for historical verification.
 
 ## 1. Evidence this arc is built on
 

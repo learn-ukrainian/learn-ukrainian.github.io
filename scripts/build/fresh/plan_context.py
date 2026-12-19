@@ -10,6 +10,7 @@ from typing import Any
 
 import yaml
 
+from scripts.curriculum.arc.a1 import PLAN as A1_PLAN
 from scripts.curriculum.arc.loader import ArcStaleError, load_arc
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.evidence.words import record_hash
@@ -89,23 +90,19 @@ def snapshot_sections(data: bytes) -> dict[str, str]:
 
 
 ARC_SECTION = re.compile(r"(?ms)^## 3\..*?(?=^## |\Z)")
-PLAN_V4_SECTION_MAP = re.compile(r"(?ms)^## Section map\b.*?(?=^## |\Z)")
+A1_SEQUENCE = re.compile(r"(?ms)^## Sequence\b.*?(?=^## |\Z)")
 TABLE_SEPARATOR = re.compile(r"\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?")
-A1_PLAN_V4_SOURCE_REL = "plans/a1-plan-v4.md"
 
 
 def arc_table(arc_source: str, path: str) -> str:
-    """The system-or-chunk / section-map table of the arc source, nothing else.
-
-    Legacy arc documents keep that table under ``## 3.``; A1 Plan 4.1
-    (``plans/a1-plan-v4.md``) keeps its section-level overview table under
-    ``## Section map``. A source without the expected section or table is
-    refused by name so another module's lesson detail cannot arrive with it.
-    """
-    is_plan_v4 = path == A1_PLAN_V4_SOURCE_REL or path.endswith("/a1-plan-v4.md")
-    pattern = PLAN_V4_SECTION_MAP if is_plan_v4 else ARC_SECTION
-    section_label = "section '## Section map'" if is_plan_v4 else "section 3 (system or chunk table)"
-    section = pattern.search(arc_source)
+    """Return only the overview, excluding the detailed teaching material."""
+    if path == A1_PLAN:
+        sequence = A1_SEQUENCE.search(arc_source)
+        if not sequence or "[L01]" not in sequence.group() or "[L64]" not in sequence.group():
+            raise ValueError(f"the arc source {path} has no complete A1 sequence")
+        return sequence.group().strip()
+    section_label = "section 3 (system or chunk table)"
+    section = ARC_SECTION.search(arc_source)
     if section is None:
         raise ValueError(f"the arc source {path} has no {section_label}")
     tables: list[list[str]] = []
@@ -241,7 +238,7 @@ def project(root: Path, level: str, slug: str, plan: dict) -> dict[str, str]:
         section = "arc_table"
         allowed_sources = {f"docs/epics/fresh-build-{level}-arc.md"}
         if level == "a1":
-            allowed_sources.add(A1_PLAN_V4_SOURCE_REL)
+            allowed_sources.add(A1_PLAN)
         recorded_source = arc["source"]["path"]
         if recorded_source not in allowed_sources:
             expected = " or ".join(sorted(allowed_sources))
