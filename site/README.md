@@ -82,7 +82,7 @@ stack with one command.
 
 ### Prerequisites
 
-- Node.js matching `.nvmrc` (`24.22.3`) and dependencies installed (`npm ci` in `site/`).
+- Node.js matching `.nvmrc` (`26.15.1`) and dependencies installed (`npm ci` in `site/`).
 - Full checkout containing `site/src/content/` and committed `site/src/data/` artifacts (run `npm run hydrate` in `site/` first only if you need freshly hydrated release decks).
 
 ### Build and serve locally

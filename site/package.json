@@ -3,8 +3,8 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": "24.22.3",
-    "npm": "11.19.1"
+    "node": "26.15.1",
+    "npm": "11.21.3"
   },
   "scripts": {
     "atlas:build-db": "cd .. && \"${PYTHON:-.venv/bin/python}\" -m scripts.atlas.atlas_db --db data/atlas.db",

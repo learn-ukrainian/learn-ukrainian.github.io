@@ -41,7 +41,7 @@ def test_qualifying_report_keeps_pin_names_and_version_pins_only() -> None:
     rows = _table(body)
 
     assert rows["python"] == ["python", "3.14.10", "9.8.7", "withheld"]
-    assert rows["node"] == ["node", "24.22.3", "9.8.7", "withheld"]
+    assert rows["node"] == ["node", "26.15.1", "9.8.7", "withheld"]
     assert rows["postgresql"][1] == "18"
     assert rows["uv"][1] == "0.13.9"
     assert rows["uv"][3] == "withheld"
