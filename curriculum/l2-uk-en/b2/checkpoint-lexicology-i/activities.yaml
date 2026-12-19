@@ -84,7 +84,7 @@ inline:
     points: 1
 workbook:
 - type: quiz
-  title: Розпізнавання понять
+  title: Поняття та приклади
   instruction: Виберіть найточнішу відповідь.
   items:
   - question: Що є домінантою синонімічного ряду?
@@ -415,5 +415,5 @@ workbook:
     description: Показано ризик неточності.
     points: 2
   - criteria: Логіка
-    description: Відповідь логічна й має B2-регістр.
+    description: Відповідь логічна, а регістр доречний.
     points: 1

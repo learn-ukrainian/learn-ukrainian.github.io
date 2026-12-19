@@ -3490,7 +3490,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/academic-writing/activities.yaml",
-      "sha256": "70e027b10dedafa232bb9f6538c9ffe309a0fb8e13ef826d5c07b9b762a7eb0d"
+      "sha256": "4544053847c0f741320473e28cb89e5088b577fb45808526fddfbf79cbd108de"
     },
     {
       "path": "curriculum/l2-uk-en/b2/academic-writing/module.md",
@@ -3538,7 +3538,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/advanced-case-semantics/activities.yaml",
-      "sha256": "4944c2f7dcb167cad3c408c58fbecb88880292717454b94f58bba93f8c70f3a0"
+      "sha256": "d1761b1908bf6eac1170a1092b6522f8b5f4cce7c39fc0990937bea0189e2e74"
     },
     {
       "path": "curriculum/l2-uk-en/b2/advanced-case-semantics/module.md",
@@ -3554,7 +3554,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/advanced-conjunctions-i/activities.yaml",
-      "sha256": "5ad0613a4673ac1f77f39e04a32fde3bbfb7f9612654e7da4b334ff59c2bd6bb"
+      "sha256": "76a1509261521148554d6dac4c1330b6ea5741c6e4fd339d0c021e1411d6624d"
     },
     {
       "path": "curriculum/l2-uk-en/b2/advanced-conjunctions-i/module.md",
@@ -3570,7 +3570,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/advanced-conjunctions-ii/activities.yaml",
-      "sha256": "1c7dee7e1d958f3e94d90244f8b8cc7169edbd1f71495f19365fdb07f67a4eba"
+      "sha256": "dfb5ab68751bec418b2c7d6bf078c3ccb89adf92a7799e6a766eb4014d449fd7"
     },
     {
       "path": "curriculum/l2-uk-en/b2/advanced-conjunctions-ii/module.md",
@@ -3586,7 +3586,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/aspect-nuances-imperative-infinitive/activities.yaml",
-      "sha256": "b5e1c8f0a6298251682e0ee89a7741ba0f20100a0cb148b6ebd8a04dae4202df"
+      "sha256": "67b65ebbaf928d335843e91ab752488febe67cc5e6edb67dec87beb8d60ecbb5"
     },
     {
       "path": "curriculum/l2-uk-en/b2/aspect-nuances-imperative-infinitive/module.md",
@@ -3602,7 +3602,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/aspect-nuances-secondary-imperfectivization/activities.yaml",
-      "sha256": "c5a601400ceeb46a48f0d0c86e245c48ad6d5e851f4247c709103134dcd8ccfb"
+      "sha256": "a724d4a3741773c9cafc752fecb3688cd73a2bfd4e485c81b7dd2067ac960820"
     },
     {
       "path": "curriculum/l2-uk-en/b2/aspect-nuances-secondary-imperfectivization/module.md",
@@ -3618,7 +3618,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/b2-final-exam/activities.yaml",
-      "sha256": "e0ca455d18b758e0d217882bec40b662cbfabcb78fbf32f4bde10a0ecc92b6eb"
+      "sha256": "cd4d2c840130a6c44aded6f1c21a9080847ae650036fdde843aeade63d37e24b"
     },
     {
       "path": "curriculum/l2-uk-en/b2/b2-final-exam/module.md",
@@ -3666,7 +3666,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-cases-morphology/activities.yaml",
-      "sha256": "28d88bf732157cb073c13fbabdf8df0da2bce684f567acc183b801c586f09246"
+      "sha256": "f561716659eae7d97624e6bf4a96952ffbed70213713ad7b2efd3639bc76c213"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-cases-morphology/module.md",
@@ -3682,7 +3682,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-communication/activities.yaml",
-      "sha256": "e0dc0c44bae3520c892e1d47930418925fc1751ebb1c638b186e9578a1098dfb"
+      "sha256": "c1bc696f75a395dedccdaec9dd64f756d331c822d8091186e12761d5f88c4b11"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-communication/module.md",
@@ -3698,7 +3698,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-lexicology-i/activities.yaml",
-      "sha256": "8101e6f959d59210a85579a02e0dfcc9f9faafec7267f7246abd5df645aae5ff"
+      "sha256": "4081dfe8426430f42c94705b1656fa665352ace7932a337750623365162c8471"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-lexicology-i/module.md",
@@ -3714,7 +3714,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-lexicology-ii/activities.yaml",
-      "sha256": "483c3aff8d0d404fad4ffcc73ccd37f18e5c5a97fb504626a94ecfaf5d312e88"
+      "sha256": "6a6106a18eb1ba719e749c6e562467de20aa5278505bed59ecd310c6f46bb3a1"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-lexicology-ii/module.md",
@@ -3730,7 +3730,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-morphology/activities.yaml",
-      "sha256": "464f6f4754f5618e06d92f6f019b929907c67c7bb61f049f30c141d7b8e8556a"
+      "sha256": "e79e58ad37c160aa3bd720e64094b97499ef0aa605015ab9c4dbf1ba948295e2"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-morphology/module.md",
@@ -3762,7 +3762,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-register-domain/activities.yaml",
-      "sha256": "639ae22a1efa608bbdb428ad5ac91a32927388207b76a087edd091becce28905"
+      "sha256": "cb6633d307c7e205a4242a12f8d9ca732213a3ea4cacd8c722f3fa65c564b1e8"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-register-domain/module.md",
@@ -3778,7 +3778,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-syntax-i/activities.yaml",
-      "sha256": "84a3ab5c40796de48554fa460741b94fffc65f57f28197922542c8ca26343cf3"
+      "sha256": "df6f090590004bec702249dfe4dad6a30b02baf4cc1b2fa0b6749de2d14935ca"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-syntax-i/module.md",
@@ -3794,7 +3794,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-syntax-ii/activities.yaml",
-      "sha256": "9bf9ee0f17c90f77039f1eb740e33879639c2b4cc50880c0b9610a1082d51048"
+      "sha256": "dd4d6d194d5da5ae240526a6872d9ced537ffa5618777c0359f2d745761de887"
     },
     {
       "path": "curriculum/l2-uk-en/b2/checkpoint-syntax-ii/module.md",
@@ -3810,7 +3810,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/complex-syntax-ellipsis-parcelling/activities.yaml",
-      "sha256": "32a7efd8b2f2961690384725e5da29fa1573250d0aecd33f21318c603ecf3a87"
+      "sha256": "9ff3c7774a060faff69679a1408999a1d99bc4f9d03db580339fef026a9ef084"
     },
     {
       "path": "curriculum/l2-uk-en/b2/complex-syntax-ellipsis-parcelling/module.md",
@@ -3858,7 +3858,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/dative-advanced/activities.yaml",
-      "sha256": "d4a20b8c482251aa6728bd8312fbe3245bb1292e995c8f99ed1d732591a686f7"
+      "sha256": "4dc8c429bdad2523d8433065d1a59513d3fa407e1e4ccdd1a81e6595dbbd5484"
     },
     {
       "path": "curriculum/l2-uk-en/b2/dative-advanced/module.md",
@@ -3906,7 +3906,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/direct-indirect-speech/activities.yaml",
-      "sha256": "45fc712298c5b0d55e536ff5b7047d9ad2f672a7ed75398c6ae0ed781577542f"
+      "sha256": "c1592ed2e8be3ef30c0b158f7f07315c48573aa9a47d2c80df15c28ce63af82b"
     },
     {
       "path": "curriculum/l2-uk-en/b2/direct-indirect-speech/module.md",
@@ -3938,7 +3938,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/economics-business-vocabulary/activities.yaml",
-      "sha256": "f066232c9b06f761a6ba9cf2e38f33f122d39387d7904c69a96a3653aa6ea79d"
+      "sha256": "ad43e3cd8a042efda7920e900fb39352d940f73d35b25a66e8c637bde8f21cae"
     },
     {
       "path": "curriculum/l2-uk-en/b2/economics-business-vocabulary/module.md",
@@ -3970,7 +3970,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/genitive-advanced/activities.yaml",
-      "sha256": "cf05a32ad3d0ccff7040b1b91a927cba95be5b38e8a09826a7f156d39ae38d12"
+      "sha256": "d08f6e13aceaa30d19804ca9e28879d322e0b90dd3b897fbc6ae021d4c301dd0"
     },
     {
       "path": "curriculum/l2-uk-en/b2/genitive-advanced/module.md",
@@ -4034,7 +4034,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-somatic/activities.yaml",
-      "sha256": "dd49e747dbaa4d73c297d40a7982bf5cea490de575876743beb5d76e27d03749"
+      "sha256": "d6ec130b269b265d4f2b2a7d28e635b58fc4fd897463213f4d1942c2f33de6e2"
     },
     {
       "path": "curriculum/l2-uk-en/b2/idioms-somatic/module.md",
@@ -4050,7 +4050,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/instrumental-advanced/activities.yaml",
-      "sha256": "36f102bf4a7da29f9c7428b179ace371852eb2577ec34b8c93dc7b5dde05257f"
+      "sha256": "891d1f4d7b83db4c666871ba256140a43e91cb396ebce36bb5c22731bac239e4"
     },
     {
       "path": "curriculum/l2-uk-en/b2/instrumental-advanced/module.md",
@@ -4066,7 +4066,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/kharchuvannia-i-kukhnia/activities.yaml",
-      "sha256": "678ea3ca92c552e03633c7a0eea713532ee8c282ad4e3b0377997d8a6617ae7e"
+      "sha256": "17247eee3cc443ebd04cb46598f49f7b13ef5c1184bbaf63b55712225ebefc87"
     },
     {
       "path": "curriculum/l2-uk-en/b2/kharchuvannia-i-kukhnia/module.md",
@@ -4082,7 +4082,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/kupivlia-i-servisy/activities.yaml",
-      "sha256": "0ced5e9e80071e81209215630ce7a01663a7aa1af019bfa98e7f177cf6ce15ae"
+      "sha256": "8b13f3cfc2dcf87b3c9f77f1f907988aba74482206a3422e4610b049e69a3157"
     },
     {
       "path": "curriculum/l2-uk-en/b2/kupivlia-i-servisy/module.md",
@@ -4098,7 +4098,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/law-justice-vocabulary/activities.yaml",
-      "sha256": "4883983dd03525d0bdca9aa8d5fbde653f5e9c823abedaf54a84da245f026531"
+      "sha256": "6a51ee89bf5bfc2f786d816f16adf8cf685cd37516d2f3c0e923f09933b4e827"
     },
     {
       "path": "curriculum/l2-uk-en/b2/law-justice-vocabulary/module.md",
@@ -4114,7 +4114,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/lexical-stylistic-devices/activities.yaml",
-      "sha256": "e831bfd5816e31b9039ee4d49b51092076574a464058c1b6ab6cdcf99f26096b"
+      "sha256": "326a1d177180524fdfa9ec807ac64a14bc727b523f46589133d06cbb45410d39"
     },
     {
       "path": "curriculum/l2-uk-en/b2/lexical-stylistic-devices/module.md",
@@ -4130,7 +4130,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/mistsia-i-oriientyry/activities.yaml",
-      "sha256": "9fbc8abccd25cabc6081072ac25d7c0b629f6b939e8bd9f2329ee2b347661c92"
+      "sha256": "1dd942f73a539703426b6a83c8f394e16d906127d7d9640d74a14672c773a190"
     },
     {
       "path": "curriculum/l2-uk-en/b2/mistsia-i-oriientyry/module.md",
@@ -4146,7 +4146,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/modern-diaspora/activities.yaml",
-      "sha256": "1daf5cbc6daa1b7f2d31ab860ca3d0aaa61a0b41118b2ef8647126109d0c1ead"
+      "sha256": "65fc9b6966fbd57c81ebc34ee265a635b318ff3829806144084a87f6a93a1913"
     },
     {
       "path": "curriculum/l2-uk-en/b2/modern-diaspora/module.md",
@@ -4162,7 +4162,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/multi-clause-sentences/activities.yaml",
-      "sha256": "49aebd57c84b337ed302286b9a2572642d3f2dab9d0eaf42b9ff07eef7c9cb7f"
+      "sha256": "1c367b7b861f73ed52451f45faa2b8731746ed450cbaab6e563d36fad5e59392"
     },
     {
       "path": "curriculum/l2-uk-en/b2/multi-clause-sentences/module.md",
@@ -4178,7 +4178,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/mystetstvo-i-literatura/activities.yaml",
-      "sha256": "2179f9cffcd2486d8a9d7246c65315677a59894b47a55171dcc678b2de180c1a"
+      "sha256": "9144c4fc608a3a7acb5f0477c0e135e06a127e01976324e4cf2bc43dc2b33a10"
     },
     {
       "path": "curriculum/l2-uk-en/b2/mystetstvo-i-literatura/module.md",
@@ -4194,7 +4194,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/nauka-i-doslidzhennia/activities.yaml",
-      "sha256": "c8b735bf72a1f57edb9f5cf7dcaffbd63dce52c1888d862a7038d2c615095db6"
+      "sha256": "ed0372db256e9e1376d917a8ab401312fcde486aa070278d8894837e8a8fc5c3"
     },
     {
       "path": "curriculum/l2-uk-en/b2/nauka-i-doslidzhennia/module.md",
@@ -4210,7 +4210,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/neologisms-borrowings/activities.yaml",
-      "sha256": "7c31a02a11675655b7250e18c641dc6dd8ccb8d669a9dba376e2db21641d5b3f"
+      "sha256": "4af5ca652844c424e34f7d8a70b021b74eb92267d77c9ad17bea7085db4dcf3f"
     },
     {
       "path": "curriculum/l2-uk-en/b2/neologisms-borrowings/module.md",
@@ -4226,7 +4226,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/news-analysis/activities.yaml",
-      "sha256": "24e9a381e33512d668dd2bc8312ad90a5e9d24bee87771983d3b2e43445e4244"
+      "sha256": "307b5b3052695b68cfdebf86cf30302d42a46416947b4325e51a2619b6452349"
     },
     {
       "path": "curriculum/l2-uk-en/b2/news-analysis/module.md",
@@ -4274,7 +4274,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/parenthetical-expressions/activities.yaml",
-      "sha256": "1f582b4eea17a08170e61e4c540f5723271d21ea7d1428fb205b938911103e00"
+      "sha256": "81d5e04f5b639a9a09823443fdced20092bfc0b9ef70e876615610ca733a7086"
     },
     {
       "path": "curriculum/l2-uk-en/b2/parenthetical-expressions/module.md",
@@ -4354,7 +4354,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/phonetic-stylistic-devices/activities.yaml",
-      "sha256": "f91427ae1133b672b7fcd178bbd0a786b4509dcb030df099439b0314273b7149"
+      "sha256": "e05f60ab20e873fd757879ea1d8aa4c0d3df0ad955c5d8d23c37b638398971f4"
     },
     {
       "path": "curriculum/l2-uk-en/b2/phonetic-stylistic-devices/module.md",
@@ -4370,7 +4370,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/phrases-word-combinations/activities.yaml",
-      "sha256": "82e5823e4f8484edda008d44f6d84de32a402b032e2ce33a4df5405b316370de"
+      "sha256": "fa9d9bd6ffa6a33dad5a6f8c2d42d6eacec63aa3804b82f485908fe81d797746"
     },
     {
       "path": "curriculum/l2-uk-en/b2/phrases-word-combinations/module.md",
@@ -4386,7 +4386,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/pluperfect-tense/activities.yaml",
-      "sha256": "4560ec880d82a8e784144da5fc492f6a62dd079968c938ea7c84f64dc9b831d4"
+      "sha256": "1b84ffa36d5dd8bdfe31b1f7f4b52762492f7f1c1ad42d3416a23c0e9ed2c5c7"
     },
     {
       "path": "curriculum/l2-uk-en/b2/pluperfect-tense/module.md",
@@ -4402,7 +4402,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/pobut-shchodenne/activities.yaml",
-      "sha256": "128256492c4c5373a84e9951a764a878c9bbf474cde2793b7a4d044109d7e701"
+      "sha256": "f60e8c1694190b72f58271f1aa292c7d021b36bef248d0d02ca8155022da8415"
     },
     {
       "path": "curriculum/l2-uk-en/b2/pobut-shchodenne/module.md",
@@ -4418,7 +4418,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/politics-government-vocabulary/activities.yaml",
-      "sha256": "f58e62ed99f6609a867dfc4a934b4fcdc7bf7982c656e488795e2459554fde92"
+      "sha256": "0fafe46b08a5a0d35a546abcfa483b1d923345d9b31ff115cb7c75e2c723f3e7"
     },
     {
       "path": "curriculum/l2-uk-en/b2/politics-government-vocabulary/module.md",
@@ -4434,7 +4434,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/predicate-types/activities.yaml",
-      "sha256": "9f374e45f4ceb4bf7efa671fb19c4fbfc8e6e89097242ff7d5e521e6fb86600d"
+      "sha256": "2eba5730b2a1ffe6c21e5f7d2e84787ca1a0f81649c87067aed6aaef16a5f810"
     },
     {
       "path": "curriculum/l2-uk-en/b2/predicate-types/module.md",
@@ -4466,7 +4466,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/professional-email-advanced/activities.yaml",
-      "sha256": "1d4a20ef0b5c2d8c4beabbcdc7ed9fef86b0de8c468cbd42ef7abfb2015c3bf7"
+      "sha256": "4df453c5940b7a0b337e24c741b5183667e6bc9cb9970c60545422fb2612fe36"
     },
     {
       "path": "curriculum/l2-uk-en/b2/professional-email-advanced/module.md",
@@ -4498,7 +4498,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/professional-reports/activities.yaml",
-      "sha256": "5a2ed33810a8b6ec4a251a6ee58cf15d952b7415217647d8e95c2864fb95baf9"
+      "sha256": "1baf2d436aacb3ac4757e06ee80971cf06c42cf42f0e2608afea9792c9f8466d"
     },
     {
       "path": "curriculum/l2-uk-en/b2/professional-reports/module.md",
@@ -4514,7 +4514,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/pronoun-system-advanced/activities.yaml",
-      "sha256": "725a82f5445b4d6318f82b7a58a8da2c40419a6d6403f8e3b9218ac12b2dec45"
+      "sha256": "3825b0a969d4597eef353b0718aa20404fff3181ad9ab07cc2a99476745f9163"
     },
     {
       "path": "curriculum/l2-uk-en/b2/pronoun-system-advanced/module.md",
@@ -4562,7 +4562,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/questions-deliberative-rhetorical/activities.yaml",
-      "sha256": "1f5de5723614bde659a902cec0a7650fb9b6d8b4e0e714feeefa4e3cef80fea8"
+      "sha256": "ca14388b38f4433fb1ddcd7135cd53c48197e44ff5c0ad3768cdb73ab4d471d1"
     },
     {
       "path": "curriculum/l2-uk-en/b2/questions-deliberative-rhetorical/module.md",
@@ -4594,7 +4594,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-business-ukrainian/activities.yaml",
-      "sha256": "694f2bb8282c63c3e2a6f7616dbfb613d78656bc55a5e5bb42ddf98d24046974"
+      "sha256": "fcea557123840bc1b311f475aa58907cc8db943e4f27622dffe5bea7f97be4c7"
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-business-ukrainian/module.md",
@@ -4610,7 +4610,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-formal-informal/activities.yaml",
-      "sha256": "4074a3ff75b5e4ad923dc8312f2cf738a66f3a63ce0961d26a33ac51413939bc"
+      "sha256": "5a104e52c1581a1a9bca9c8ac583ff37c0613aa9e9a49763661d5c064abaf7cc"
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-formal-informal/module.md",
@@ -4626,7 +4626,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-formal-written/activities.yaml",
-      "sha256": "86ae289042728d61b346c0084efd2b32734af7ffbb224a6bb4e5fcf479511374"
+      "sha256": "ebae8d0fe5502a275226967c995a616abf113baf4c1352e9b08c302195b6640e"
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-formal-written/module.md",
@@ -4642,7 +4642,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-literary-ukrainian/activities.yaml",
-      "sha256": "0b3ea066320e6b25de93708fda8e525375ac5573e766838b69334e3a8e5a2e3c"
+      "sha256": "f8befd7f5d9e861530c610e127fd4c749fbeef58fcf6f5978810175158109fb8"
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-literary-ukrainian/module.md",
@@ -4658,7 +4658,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-practice-cross-register-rewriting/activities.yaml",
-      "sha256": "07c3e207ad4b3b04716808a8aedbe13107435c3e821e86451494779815483627"
+      "sha256": "e085dc0a42f15964fe4a1aa8d3c79d78e10f399a4f8928b2fc29b594966361a5"
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-practice-cross-register-rewriting/module.md",
@@ -4674,7 +4674,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-public-discourse/activities.yaml",
-      "sha256": "06657b5c0074412337ca27b4d9db318948656ebbcdb049694ade16d217a417cf"
+      "sha256": "f8b3cf0c40dfca9a7c848402fafd4ca997e5b9c7337f9e265dc2218f8d5323b9"
     },
     {
       "path": "curriculum/l2-uk-en/b2/register-public-discourse/module.md",
@@ -4690,7 +4690,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/religion-in-ukraine/activities.yaml",
-      "sha256": "76332ba1fde2c898b5fbb7eab2e3792466e4de08e99a3ed19b1e56192ba21914"
+      "sha256": "2f274a0d7b31be3ba072cc4ddf8efdb3c1236f80b42b8d48e92e582a50b51cc5"
     },
     {
       "path": "curriculum/l2-uk-en/b2/religion-in-ukraine/module.md",
@@ -4706,7 +4706,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/secondary-sentence-members/activities.yaml",
-      "sha256": "6e7d52297634f45c5d169e619c215be3dc2f3440f2307cbbeb95b72fe07f39a8"
+      "sha256": "8e1b7d85de612cab0d42365d516d658e0d073c3ef69181ca12af8d4d25d781d1"
     },
     {
       "path": "curriculum/l2-uk-en/b2/secondary-sentence-members/module.md",
@@ -4738,7 +4738,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/sport-i-dozvillia/activities.yaml",
-      "sha256": "8beb669bff88b8f36c43ead940264d0070d56ef2229666fa5a24d8564de62c99"
+      "sha256": "2924f2860fb0f39191b533d030fc0a5217a359fd2dde7d7e6b94cfde194d272c"
     },
     {
       "path": "curriculum/l2-uk-en/b2/sport-i-dozvillia/module.md",
@@ -4770,7 +4770,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/synonymy-in-registers/activities.yaml",
-      "sha256": "cd46e7f7bc200c6c5223f57f92197461e72dd3bf7dcb589effb84394c7eb2bc4"
+      "sha256": "1a304a51bc5cc3f30e48dfdb66fcfcb89a6a2d29709958f4603b654c66c42c66"
     },
     {
       "path": "curriculum/l2-uk-en/b2/synonymy-in-registers/module.md",
@@ -4786,7 +4786,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/synonymy-practice-precision/activities.yaml",
-      "sha256": "e2e8b40a0343847ba3d25b7f42357575532b0db0ce21a6dd5d3c9d8755215f8a"
+      "sha256": "0511114f892fb17cd4c078883a101b1864edc28a8c0a08b4bb4c870c5cad30f1"
     },
     {
       "path": "curriculum/l2-uk-en/b2/synonymy-practice-precision/module.md",
@@ -4818,7 +4818,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/syntactic-stylistic-devices/activities.yaml",
-      "sha256": "4d20ac6b60757e5f4c4d737407f496898ff25b7ee0901866a1aa02909e79fbfa"
+      "sha256": "9d7d0d379bd21ab1300ec14a898053a2fac4d6c4b207a0f9bfc160e0cec4e8c0"
     },
     {
       "path": "curriculum/l2-uk-en/b2/syntactic-stylistic-devices/module.md",
@@ -4834,7 +4834,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/tekhnolohii-ta-shi/activities.yaml",
-      "sha256": "54880a23e41642dd8785c78fbc9477bfeb35739da3e2af5d413bd1f1121385c8"
+      "sha256": "a6b0a6afd9c47bffb6103a6ec7a181efa3d02474882dacd9f164b58ed5912053"
     },
     {
       "path": "curriculum/l2-uk-en/b2/tekhnolohii-ta-shi/module.md",
@@ -4850,7 +4850,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/text-analysis/activities.yaml",
-      "sha256": "e0ab919c6a5acf38e80422b1894f8f8981fd34879a7cdec4c8f4857e98850e3d"
+      "sha256": "452fc3231cb981852e0418999ce0782dea1c49a19f70ca8be1955654b82b4492"
     },
     {
       "path": "curriculum/l2-uk-en/b2/text-analysis/module.md",
@@ -4882,7 +4882,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/tradytsii-i-zvychai/activities.yaml",
-      "sha256": "5c61596db0eea0852b12b531a5782bc47ea7381d3a052d1e540f23f0da834295"
+      "sha256": "53db107c72c6d2de1b0bc31658425f0f2184b9de98fabe3b781df13b8ad2e014"
     },
     {
       "path": "curriculum/l2-uk-en/b2/tradytsii-i-zvychai/module.md",
@@ -4914,7 +4914,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/word-formation-adjective-adverbs/activities.yaml",
-      "sha256": "4c369303dcd51829ce1a2f55a628599bf81a75d013ef51ec786fd601b2178176"
+      "sha256": "4e4e0658fcd6afcc6940c2c09d44ee8e5e0b650970178a08ca04812fe5ab76b5"
     },
     {
       "path": "curriculum/l2-uk-en/b2/word-formation-adjective-adverbs/module.md",
@@ -4930,7 +4930,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/b2/word-formation-person-suffixes/activities.yaml",
-      "sha256": "b0f15548fd706931dd2282777d03cba2968356691cb72fbb402e291977f806c0"
+      "sha256": "a831cbaa78897a96e725cb9e13325918981d8e2a6fd0083ff5e766bb5107fff7"
     },
     {
       "path": "curriculum/l2-uk-en/b2/word-formation-person-suffixes/module.md",
@@ -14850,7 +14850,7 @@
     },
     {
       "path": "site/src/content/docs/b2/academic-writing.mdx",
-      "sha256": "f483156631e496f783bacfbc102eb64baf2d7fba5f858e3bb616bccce20bf176"
+      "sha256": "4be9a9bdf784ab7631be7a2b4f0d65097c7fe23eca0c5ec4b6b771bd515fa589"
     },
     {
       "path": "site/src/content/docs/b2/active-participles-past.mdx",
@@ -14862,27 +14862,27 @@
     },
     {
       "path": "site/src/content/docs/b2/advanced-case-semantics.mdx",
-      "sha256": "bdd9d50f2705632cdea40d108b90a7f96ca56168ba3a58802bc425df81ea55cd"
+      "sha256": "2a050a3a5af58761c248272d9554911f0fbe12459eb6c1f5f92a75fd788aa68e"
     },
     {
       "path": "site/src/content/docs/b2/advanced-conjunctions-i.mdx",
-      "sha256": "f03fbfa673cc7db26887e72e6fdc25f84c673d0c9eb4778544c5bee059691703"
+      "sha256": "afd1afd594fc1a7a4515464609138182f4bdc09ed830fdae13d66998a5c409ab"
     },
     {
       "path": "site/src/content/docs/b2/advanced-conjunctions-ii.mdx",
-      "sha256": "a9b4e7f02717ca8440879c2edbacffae0c7da3f9e12f6146cbaa7274f6214fef"
+      "sha256": "9b0b861cd4f1bd3d97adca8b098ddabd9e58b4f1e7b6baaefbbe3cff6ba947f3"
     },
     {
       "path": "site/src/content/docs/b2/aspect-nuances-imperative-infinitive.mdx",
-      "sha256": "7477c0975a5a0b9f512f976d66faae258f9dc353a4d1ae9d993e5e6e094eafcd"
+      "sha256": "951f72a2cd64b95f0af72a18186295dbe2b95630756b42f01a12b5d6c7f6ab68"
     },
     {
       "path": "site/src/content/docs/b2/aspect-nuances-secondary-imperfectivization.mdx",
-      "sha256": "6c6624e4cc4082517b6723fde7a717c7d6f4c3217959dd20914e164741f044f0"
+      "sha256": "d1993ee677af330b9779aa2515d0ae33ece51efda19e82107c234b10abe3b547"
     },
     {
       "path": "site/src/content/docs/b2/b2-final-exam.mdx",
-      "sha256": "8c64e1b8d7f6687223462a0995acf1ca6c2df7d22223cae07e19d830e89e98e6"
+      "sha256": "8791692b00f53980bc9dff2eca1b4175fe1f117230f0e58b7e4e7077359c94a9"
     },
     {
       "path": "site/src/content/docs/b2/b2-impersonal-passive.mdx",
@@ -14894,23 +14894,23 @@
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-cases-morphology.mdx",
-      "sha256": "c26021b75f3d06da2790c1277f37748054a69953794d46e2b48db57f7f83f780"
+      "sha256": "1de61861a204b8f5ee051a3422069345c033265c87d0ac70685f183e140e4591"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-communication.mdx",
-      "sha256": "ce21b987456375ef2756ccf413d6f78ec9531ff55c69a1e64de54b56d00a632f"
+      "sha256": "aa4e1b60d6a06b36600acb961aafc17bf0f8677a3b3d7301228675e9c4bfe1ac"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-lexicology-i.mdx",
-      "sha256": "e6d87f3512c2ba98a0d2aaacd78711ddf2af869adea86ebfbe75b01912f742e7"
+      "sha256": "52a952d8fc7547476369519d16234eff21e470c97953380dd2f1585677d3b7be"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-lexicology-ii.mdx",
-      "sha256": "bba012dcd2a6e8576c0fc390bba2eaa603024ace31c2a98d8905dae3674bd875"
+      "sha256": "5d68a448b1fa33d255630f53eda9a072cb54c35fa5533ab3646dab9160e3f0a1"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-morphology.mdx",
-      "sha256": "d6e30ce3183b612074e057e05407d215ed4459b4d8687d022a8eefd8a2ebff07"
+      "sha256": "214271b916a3cb1b1ccabf7c7be8bbde7eb54520f324ebb8f9ea6f00f6cfa0b5"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-passive-voice.mdx",
@@ -14918,19 +14918,19 @@
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-register-domain.mdx",
-      "sha256": "cf2f6142027bd864536c92f0ad74f090fe6f20dab9601c32c33007933cabeb60"
+      "sha256": "2917323ab12569c2d7cfbc419cad80bc8685b968261f12d6cc796dc705b0c096"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-syntax-i.mdx",
-      "sha256": "fd1374d9b72024246e57b3fa1c68a16c77451db6c164159d72ec3a12b2c98940"
+      "sha256": "7a671b9eedef05bb7321c569d456a4ffdba549447c29cbd075c4774ba0c9ecd7"
     },
     {
       "path": "site/src/content/docs/b2/checkpoint-syntax-ii.mdx",
-      "sha256": "0ae0c65e03fba99a311d337596fa3c5f0f4c13dab5c4b5d171c5bfa320632f99"
+      "sha256": "eb1d3ca35b1ff6bbb448ff535de4e4b9906c6bef5ef3d11c75d0c23c7faf0fe8"
     },
     {
       "path": "site/src/content/docs/b2/complex-syntax-ellipsis-parcelling.mdx",
-      "sha256": "2e36c6f80037290a217ea5a41b06652e3fd7468b33728ed7c4bcd2fd71e68796"
+      "sha256": "ed4fef7d54a154154be97f077ff8e59aad16fccc4eea99cc3364a91b7ad5d111"
     },
     {
       "path": "site/src/content/docs/b2/conditional-mood-particles.mdx",
@@ -14942,7 +14942,7 @@
     },
     {
       "path": "site/src/content/docs/b2/dative-advanced.mdx",
-      "sha256": "4baf2cf40f552e52d66ac76ae4d82ee5d759a80192325b6ec4933160d3bc7a0e"
+      "sha256": "cdf45c91b57c93197dbe714a73ff9d235906de66981eaaf871f84221b4847a64"
     },
     {
       "path": "site/src/content/docs/b2/detached-members.mdx",
@@ -14954,7 +14954,7 @@
     },
     {
       "path": "site/src/content/docs/b2/direct-indirect-speech.mdx",
-      "sha256": "0d7b17c593f91675b46edbc321940a0e2558ba9e13ef6fede80c0003d2e4a9cd"
+      "sha256": "b284c2f9b09ed6403fd51e1cf02e9a68c322ea4da4d12bd4499adba7509b326f"
     },
     {
       "path": "site/src/content/docs/b2/discussion-debate.mdx",
@@ -14962,7 +14962,7 @@
     },
     {
       "path": "site/src/content/docs/b2/economics-business-vocabulary.mdx",
-      "sha256": "b964abbd96a68f7b4144093a978f5d889419db8e5ba95a3abef0b455ce87206a"
+      "sha256": "f0e2a0ba51b4f6fb31317240c04bd86d839093be89d5044ad25c407057e07c1d"
     },
     {
       "path": "site/src/content/docs/b2/emphasis-and-inversion.mdx",
@@ -14970,7 +14970,7 @@
     },
     {
       "path": "site/src/content/docs/b2/genitive-advanced.mdx",
-      "sha256": "25dbd352e7f91d61f11ee3dbe7471a0b1a3b1e9b7dac673f520c041eeed4fc1f"
+      "sha256": "b67d8c6a758fd4a12ebb79096b72455666b97d415cffeaf6a21a92fba90b6957"
     },
     {
       "path": "site/src/content/docs/b2/homogeneous-members.mdx",
@@ -14986,7 +14986,7 @@
     },
     {
       "path": "site/src/content/docs/b2/idioms-somatic.mdx",
-      "sha256": "92d62119a5166927f0eb9ea52e4c96f071944fa9257a8e1e6f54749e1550e1e1"
+      "sha256": "5a7745774487fccc8cb3a220c5680d40c97b24560849d25607d3f651b2a5aea9"
     },
     {
       "path": "site/src/content/docs/b2/index.mdx",
@@ -14994,51 +14994,51 @@
     },
     {
       "path": "site/src/content/docs/b2/instrumental-advanced.mdx",
-      "sha256": "ac2710e7fd67e5fa9b9f53ad7a80e652c9cedcdef9048309dd881fa2a5ac18ad"
+      "sha256": "ee57a41b329335087ab4167769511fa6bc84fc84f50f54d057e64aa6ff8ec758"
     },
     {
       "path": "site/src/content/docs/b2/kharchuvannia-i-kukhnia.mdx",
-      "sha256": "009cf4657e3da32cd415bc6b61cf52785e18b592fea041ebeb86574cd164aa78"
+      "sha256": "717f36ec34da65b4139422a5d52298d550d98de0651cf49dc394d0df9ddbdbab"
     },
     {
       "path": "site/src/content/docs/b2/kupivlia-i-servisy.mdx",
-      "sha256": "7d563fc46db89ead3df880e23f717a00506340ff903a7fac3b58c827b03b85e4"
+      "sha256": "6b3a7f34e5c51f9684b66b8ee865b683095bde7fe8a29910994225d8051c09bc"
     },
     {
       "path": "site/src/content/docs/b2/law-justice-vocabulary.mdx",
-      "sha256": "44c811793299a1c65b48793e5ca7fa2e18ed7d4d9cd981b4baba869ca67c1b22"
+      "sha256": "0f6b0cd0cb39cc1af16b7bc7ba1dd3113126121a521b0a37c7653e68e23f66dd"
     },
     {
       "path": "site/src/content/docs/b2/lexical-stylistic-devices.mdx",
-      "sha256": "85377482fb53c11a32fc32af8b882b744795de06c83e2a62c914d68831ebb2ec"
+      "sha256": "e9d0f551f10c703f965322e8e799240be1112bdc1f9167f3870981a043dad13b"
     },
     {
       "path": "site/src/content/docs/b2/mistsia-i-oriientyry.mdx",
-      "sha256": "4eb02fdbcf385a5ae94972686514065af1d0ecfc13caa7ae770edcf12d144f47"
+      "sha256": "4778aa4c68d6656b5e03b64fbe6825e6c08f01e9df0c679abf19f4927b379613"
     },
     {
       "path": "site/src/content/docs/b2/modern-diaspora.mdx",
-      "sha256": "baa3f0999b0946009fc081448189d63b2002c0a1227b948456914cac8da73b16"
+      "sha256": "8702211d16f0f20c25fd0acdaa101adec10b7e1831c701563a562e85fc123a96"
     },
     {
       "path": "site/src/content/docs/b2/multi-clause-sentences.mdx",
-      "sha256": "508a39d317141640eb2d6da4b7c16d394a3bc0b693707ff9082e3a85a5d5bf65"
+      "sha256": "1685e073dcdedb7416774ef59fa4f022eefce77970f0ec6afeab8a34e73bf6e2"
     },
     {
       "path": "site/src/content/docs/b2/mystetstvo-i-literatura.mdx",
-      "sha256": "102e26c773a96e7b370c7d513f4ef306f041efe30efec4be92afaf34c3f02dcd"
+      "sha256": "2bfbe134ee5594c7b200d7265097ab38560866adc74347a3293398960f21b9b1"
     },
     {
       "path": "site/src/content/docs/b2/nauka-i-doslidzhennia.mdx",
-      "sha256": "b4f9f7a931e7725432fc6f0adb6030c521c21d37355609b2abca9fcc327df84e"
+      "sha256": "fb8f84c53021263eb7d53dad7c7612acd2653a344aa7d5720141c8e40ed87920"
     },
     {
       "path": "site/src/content/docs/b2/neologisms-borrowings.mdx",
-      "sha256": "993f8530a746d785515f8137828bb6c94cb23da2b667bc0b3bfe188c9fb27fd6"
+      "sha256": "f8a59630a5cc859280cb7766a1664be9f8595862e837700a53d1fee8379b5c3d"
     },
     {
       "path": "site/src/content/docs/b2/news-analysis.mdx",
-      "sha256": "918503d20ee3f9f93c49d282e77aa90622d5ddd8cff93827d8037f0d40e8ad42"
+      "sha256": "18c74da1599d0a35ad8e6aea5881265cafbaeba993b2bf08428ed582583cc0f7"
     },
     {
       "path": "site/src/content/docs/b2/numeral-declension-compound-numbers.mdx",
@@ -15050,7 +15050,7 @@
     },
     {
       "path": "site/src/content/docs/b2/parenthetical-expressions.mdx",
-      "sha256": "2cd6d4feeb6ff8fcb24fd767a70023f76698d72301ddfcf19a0d39f4bbdfedbe"
+      "sha256": "64daafb107f804fb09b2f876fae6f53f34f9d620ff642aab07da6a7b3ddeff5a"
     },
     {
       "path": "site/src/content/docs/b2/participles-vs-relative-clauses.mdx",
@@ -15070,27 +15070,27 @@
     },
     {
       "path": "site/src/content/docs/b2/phonetic-stylistic-devices.mdx",
-      "sha256": "68f6c2225b3b33097d47d07a8108c0133c33d5a47f7d227a61b86f982bc71a51"
+      "sha256": "483b0ad2a4d6e8bf6c338c90bd63c3e3931bea33ac18ca57d5315231040e50db"
     },
     {
       "path": "site/src/content/docs/b2/phrases-word-combinations.mdx",
-      "sha256": "67b0db2232f72e49f1c6b277b924d5121c3de4b5aad91420b9575ee290aa8c55"
+      "sha256": "f407baceaf5d49f6ac27cafe379ee27b0b46812b752abc632af30f06e9e159a0"
     },
     {
       "path": "site/src/content/docs/b2/pluperfect-tense.mdx",
-      "sha256": "4bdec8393025875b77e911b6afd5b0c24ed083d2a2b49e66d053c6f2f1dc4af6"
+      "sha256": "6adb5d2043727b383eea2d771032145ebf3b994c653c243d333f1532a9b8733c"
     },
     {
       "path": "site/src/content/docs/b2/pobut-shchodenne.mdx",
-      "sha256": "a009237da401e3fb77fb4889e5280d8aec2d7e71a2880a12c4e185b2c1a78b18"
+      "sha256": "ec33f4a7fbdaf5355ce5d75928e5c8c5cbbaff03001a34669811dde2dc161c53"
     },
     {
       "path": "site/src/content/docs/b2/politics-government-vocabulary.mdx",
-      "sha256": "965585a592c64a715ff3f916a9b2215784becf68d71bc167a21cca8f06f71c35"
+      "sha256": "c7a099b1d31924fbf85d27ed14a0dcbd70f2f68bebca887f710e75e0276ce36e"
     },
     {
       "path": "site/src/content/docs/b2/predicate-types.mdx",
-      "sha256": "abb13d99a8f0a41da3c4a86236d7e82426f1122f7a92678c870f553a7c9b686e"
+      "sha256": "a18ec16972c3801778946c6f3130411c28a141d90558a75d42398fbdbb44c684"
     },
     {
       "path": "site/src/content/docs/b2/presentation-skills.mdx",
@@ -15098,7 +15098,7 @@
     },
     {
       "path": "site/src/content/docs/b2/professional-email-advanced.mdx",
-      "sha256": "b895f6a06d60eddd4c7972fdc8c2f98066c96e949e9cb1bf85c7fb5d6b243515"
+      "sha256": "dd2e76983eadf8ecb9cd401634efd4e29423180de44434d1a2613ddc32272902"
     },
     {
       "path": "site/src/content/docs/b2/professional-email-basics.mdx",
@@ -15106,11 +15106,11 @@
     },
     {
       "path": "site/src/content/docs/b2/professional-reports.mdx",
-      "sha256": "be0f6b26d065488dbf2846ce8f9339795fc5679f593e29bf0f4dbc9c740faa50"
+      "sha256": "0c550a4e8f39fb9ca4f3ec230ca7335fcf62e6aebf2c75d0bde831c86a4eef69"
     },
     {
       "path": "site/src/content/docs/b2/pronoun-system-advanced.mdx",
-      "sha256": "8c69e2ce6b443c383cb27b79bfded2b64c89a4bc1956e4854fc170b5380251fe"
+      "sha256": "70e890348ca365702b359778e281d94e407dae8fbfdfad07562679aab62e61a7"
     },
     {
       "path": "site/src/content/docs/b2/proverbs-nature-time-caution.mdx",
@@ -15122,7 +15122,7 @@
     },
     {
       "path": "site/src/content/docs/b2/questions-deliberative-rhetorical.mdx",
-      "sha256": "126b5445b9fd139d8e2b53519d97ce55404dfb0cbb48d77458dabd60392b2e2b"
+      "sha256": "0009d5d408d5351b8ee31026fe1cc96d38fe27cf443aa45b39d3b98f0e041b30"
     },
     {
       "path": "site/src/content/docs/b2/reflexive-passive.mdx",
@@ -15130,35 +15130,35 @@
     },
     {
       "path": "site/src/content/docs/b2/register-business-ukrainian.mdx",
-      "sha256": "0846a82c679247343ad1197cffd5f64d8971ce702ecb6c3052f75b9942dcd425"
+      "sha256": "f13b20e5d362041fc53051a79b285a5dae7bb84ae549bb10ae5ccf589ce32541"
     },
     {
       "path": "site/src/content/docs/b2/register-formal-informal.mdx",
-      "sha256": "99b9221fff8ae75d5bba62237e6e2734d8d008228919141075fc638b55cb4a2b"
+      "sha256": "239068d95e05cfd8ae9a49314271c0a2ab192f4eb49a9217888037e1230b96e3"
     },
     {
       "path": "site/src/content/docs/b2/register-formal-written.mdx",
-      "sha256": "d6b5df14728ceaee57b61800700a0e0df141166bb8d1703ebdf0b41c6cbd16c3"
+      "sha256": "9eb57eafc9e56e59cb3ed055c4ea3d5ce679e48b79ed2f215bf2eb96608b261e"
     },
     {
       "path": "site/src/content/docs/b2/register-literary-ukrainian.mdx",
-      "sha256": "650202384afa8014ae47b61d0418dbe1cd3d799b9520f48c7a6974c5b2308f64"
+      "sha256": "1c707a18d5eabaf017ad99f40a8c0670108135d3ae8d18a67b57d029363c027e"
     },
     {
       "path": "site/src/content/docs/b2/register-practice-cross-register-rewriting.mdx",
-      "sha256": "b6515b798fc0c042c505c41dc65a452377186a1a98961bf47effa2ee879dc6ad"
+      "sha256": "087fd7411b18a3674c2ffcb4b5a8a1f6434ac6dbf5aac0dbec4ef392ba29d0ec"
     },
     {
       "path": "site/src/content/docs/b2/register-public-discourse.mdx",
-      "sha256": "be4461d3ac8065d6e0166f3b378e715b58220c5a0add4f554f22a01662d70b53"
+      "sha256": "b118fce45ea7f713c1adccdba6cad9338e936fbedb6176fdcf0c93e59d6fc942"
     },
     {
       "path": "site/src/content/docs/b2/religion-in-ukraine.mdx",
-      "sha256": "63dd0e65be647eda4d7522663bf73be04de4d2d71c7650826dd01842b43d49f6"
+      "sha256": "17f103bac067bfede248a4f5e98ba66483ebd9fe63007fae1139f98fd1781cf5"
     },
     {
       "path": "site/src/content/docs/b2/secondary-sentence-members.mdx",
-      "sha256": "bd99a1abd06f7e332ab737da4429b1bd158f312e8174c18dd781c98d014f5f83"
+      "sha256": "7914c10bd7c9e822e78821bbe9731657ead8c4628269992c10f5f01b29079b3d"
     },
     {
       "path": "site/src/content/docs/b2/set-expressions-combined.mdx",
@@ -15166,7 +15166,7 @@
     },
     {
       "path": "site/src/content/docs/b2/sport-i-dozvillia.mdx",
-      "sha256": "a880fbefee1c5aea8028a95ccaca0257c8261ea972debba9e70dcc325075eb7f"
+      "sha256": "357d0e43b8675d4a6baff29390bbae6bfddcc5ea8e910580268c09700bc61628"
     },
     {
       "path": "site/src/content/docs/b2/stylistic-connectors.mdx",
@@ -15174,11 +15174,11 @@
     },
     {
       "path": "site/src/content/docs/b2/synonymy-in-registers.mdx",
-      "sha256": "2dff7487126edc9c6c68d2c9555ec31a3585bf1b869c3ccda3d5e9ccd419d361"
+      "sha256": "5844114957676177c7a69590b6c22a91f6cd538808fc6a55d817e691573afba0"
     },
     {
       "path": "site/src/content/docs/b2/synonymy-practice-precision.mdx",
-      "sha256": "f35326ade7664aaaa280ee860c12eebe628def3b4662c9caff3e54d01db9e59f"
+      "sha256": "14c9fa82604649c4d574d9f5740ac8e968c1f9825a3bf38be4d438f0daf273f8"
     },
     {
       "path": "site/src/content/docs/b2/synonymy-types-and-rows.mdx",
@@ -15186,15 +15186,15 @@
     },
     {
       "path": "site/src/content/docs/b2/syntactic-stylistic-devices.mdx",
-      "sha256": "c8b0ef78f7a3727501efba8782404929efc4855265059716637ec166dd29bb50"
+      "sha256": "2b78cdddf1341150f417b2a40bcc6ddb274a36a2b356f5452189126f478b6169"
     },
     {
       "path": "site/src/content/docs/b2/tekhnolohii-ta-shi.mdx",
-      "sha256": "3cfafad6118047a21da1ab944c2323fc2e0f7db51c2c9b17d84b1c06effd5495"
+      "sha256": "f2de75b93a6fa9c5f1eea7a23001f117ea72bb71ee750229477246e772c226d9"
     },
     {
       "path": "site/src/content/docs/b2/text-analysis.mdx",
-      "sha256": "9f5fd79cfb1507c454059a8240f469606e0613dbdd2e57ebaede50f3abfaa429"
+      "sha256": "3bfa55a58170c9d27411a9f7cd06850076fb8131b78e177be579d8ca2432ba26"
     },
     {
       "path": "site/src/content/docs/b2/third-person-plural-passive.mdx",
@@ -15202,7 +15202,7 @@
     },
     {
       "path": "site/src/content/docs/b2/tradytsii-i-zvychai.mdx",
-      "sha256": "9dc9f16ec9d424257fe85467461bf592cf091d3e369450e452416d62edfece4c"
+      "sha256": "5306acdc033f08e6d00426bcebbbbd4e9a14906f62ba709c1c0a839bfa41a44b"
     },
     {
       "path": "site/src/content/docs/b2/word-formation-abstract-nouns.mdx",
@@ -15210,11 +15210,11 @@
     },
     {
       "path": "site/src/content/docs/b2/word-formation-adjective-adverbs.mdx",
-      "sha256": "fed79f9263c2753d54bec0a7e782c1bc0d5f39b8508332ae7342cfbf12935b02"
+      "sha256": "74631987d48eb04b5680eeaf80d3588156bb561988d398e04f6e52ada0c4e2d4"
     },
     {
       "path": "site/src/content/docs/b2/word-formation-person-suffixes.mdx",
-      "sha256": "dcaaf5628c9edeba342f67147632d9646f18ee5e6bf1ece61820592381d69a48"
+      "sha256": "1c5b5234f0f6fd365b70e7fcf4e2560c5a0d72d20500f49de2e1e68abec3f2ed"
     },
     {
       "path": "site/src/content/docs/b2/word-formation-place-object-names.mdx",
