@@ -177,7 +177,17 @@ for (const [width, coverInset, readerInset, notesInset, proseWidth] of [
     expect(prose.left).toBeCloseTo(readerInset);
     expect(prose.width).toBeCloseTo(proseWidth, 1);
     expect((await box('#map')).right).toBeCloseTo(width - readerInset);
-    expect((await box('.plate')).width).toBeCloseTo((await box('.front')).width);
+    const portraitSlot = Math.min(486, (await box('.front')).width);
+    expect.soft((await box('.plate')).width).toBeCloseTo(portraitSlot);
+    await page.locator('#sources > summary').click();
+    await page.locator('#ev2 > summary').click();
+    expect.soft((await box('#ev2 table')).width).toBeLessThanOrEqual(750);
+    const oversized = await page
+      .locator('.relics img')
+      .evaluateAll((images: HTMLImageElement[]) =>
+        images.filter((img) => img.width > Number(img.getAttribute('width'))).map((img) => img.src),
+      );
+    expect(oversized).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }

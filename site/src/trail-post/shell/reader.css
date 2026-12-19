@@ -883,7 +883,8 @@
     .notes {
       max-width: none;
     }
-    .notes :is(p, li, blockquote) {
+    /* Wide disclosure rows, with the original measure for text and photos. */
+    .notes :is(p, li, blockquote, table, .relics) {
       max-width: 750px;
     }
     .dates {
@@ -891,15 +892,6 @@
       grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
       column-gap: 3rem;
       border-left: 0;
-    }
-    .relics {
-      grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
-    }
-    .real:first-child {
-      grid-column: auto;
-    }
-    .real:first-child img {
-      aspect-ratio: 1.6;
     }
   }
   @media (max-width: 1180px) {
@@ -1117,6 +1109,9 @@
   }
   .plate {
     position: relative;
+    /* The design's 45% of 1080px fits the supplied portrait resolutions. */
+    max-width: 486px;
+    margin: auto;
   }
   .plate img {
     position: absolute;
