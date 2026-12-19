@@ -65,6 +65,7 @@ from scripts.atlas.word_card_certification import (
 )
 from scripts.etymology.transliterate import transliterate
 from scripts.lexicon.source_attribution import withhold_legacy_soviet_citations
+from scripts.lexicon.source_heteronyms import validate_named_definitions
 
 try:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection
@@ -543,6 +544,19 @@ class EntryReplay:
     ) -> None:
         self._conn = conn
         self._practice_levels_by_slug = practice_levels_by_slug
+        descriptions = conn.execute(
+            "SELECT value_json FROM manifest_metadata WHERE key='stage_a_descriptions'"
+        ).fetchone()
+        self._descriptions = None
+        if descriptions is not None:
+            try:
+                self._descriptions = json.loads(descriptions[0])
+            except (TypeError, ValueError) as exc:
+                raise ExportError("Unreadable Stage A description inventory") from exc
+            if not isinstance(self._descriptions, dict) or not all(
+                isinstance(digest, str) for digest in self._descriptions.values()
+            ):
+                raise ExportError("Invalid Stage A description inventory")
         self.withholding: dict[str, Any] = {
             "stage": "export", "entries_touched": 0, "citations_withheld": 0, "by_section": {},
             "clauses_withheld": 0, "items_withheld": 0, "items_kept": 0, "gate_notes_removed": 0,
@@ -604,8 +618,11 @@ class EntryReplay:
 
         try:
             entry, withdrawn = withhold_legacy_soviet_citations(entry)
+            validate_named_definitions(entry, self._descriptions)
+            if self._descriptions is not None and not entry.get("form_of") and row["gloss"] != entry.get("gloss"):
+                raise ValueError("unapproved Atlas search description")
         except ValueError as exc:
-            raise ExportError(f"СУМ-11 citation withholding failed for {row['slug']!r}: {exc}") from exc
+            raise ExportError(f"Atlas definition or СУМ-11 citation withholding failed for {row['slug']!r}: {exc}") from exc
         self.withholding["entries_touched"] += withdrawn["entries_touched"]
         self.withholding["citations_withheld"] += withdrawn["citations_withheld"]
         for metric in ("clauses_withheld", "items_withheld", "items_kept", "gate_notes_removed",

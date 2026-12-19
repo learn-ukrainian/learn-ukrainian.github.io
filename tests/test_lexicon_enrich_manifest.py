@@ -7668,3 +7668,307 @@ def test_cache_publication_failure_preserves_previously_valid_rows(monkeypatch, 
         json.loads(path.read_text())["lookups"]["vts"], "vts", "sample"
     )
     assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.fixture
+def stage_a_store(monkeypatch):
+    """A checked ULIF lemma with an official fallback, without reading host stores."""
+    import hashlib
+
+    from scripts.verification import vesum
+
+    conn = sqlite3.connect(":memory:")
+    conn.executescript("""
+        CREATE TABLE ulif_dictua_entries(id, homonym_index, canonical_headword, grammatical_label,
+            sense_gloss, response_sha256, status, homonym_checked, normalized_query);
+        CREATE TABLE ulif_dictua_sections(id, entry_id, kind, payload_json);
+        CREATE TABLE sum20_articles(id, wordid, stressed_headword, pos, grammar, official_url,
+            content_sha256, article_html, normalized_lookup_key, quarantine_reason);
+        INSERT INTO ulif_dictua_sections VALUES(1,17014,'paradigm','{"rows":[["називний","амперме́тр",""]]}');
+    """)
+    conn.execute("INSERT INTO ulif_dictua_entries VALUES(17014,1,'амперме́тр','іменник чоловічого роду',"
+                 "'',?,'ok',1,'амперметр')", ("a" * 64,))
+    html = ('<article><div class="ENTRY"><div class="WORD">АМПЕРМЕ́ТР</div>'
+            '<div class="LPART"><b>,</b> а, <i>ч.</i></div><div class="INTF">'
+            '<div class="FORMULA">Прилад, яким вимірюють силу електричного струму</div>.</div></div></article>')
+    conn.execute("INSERT INTO sum20_articles VALUES(1,1031,'АМПЕРМЕ́ТР','ч.','а, ч.',"
+                 "'https://sum20ua.com/?wordid=1031',?,?,'амперметр','')",
+                 (hashlib.sha256(html.encode()).hexdigest(), html))
+    vocabulary = set(["амперметр", "прилад", "яким", "вимірюють", "силу", "електричного", "струму", "відпуск", "термічна", "обробка", "сталі"])
+    monkeypatch.setattr(vesum, "verify_words", lambda words: {
+        w: [{"lemma": w, "pos": "noun"}] if w in vocabulary else [] for w in words
+    })
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
+def test_stage_a_preserves_the_printed_gap_definition_and_refuses_quarantine_or_changed_source(stage_a_store):
+    from scripts.lexicon.source_heteronyms import LookupUnavailable, validate_named_definitions
+
+    db = stage_a_store
+    _, card, reason = enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", "амперме́тр")
+    assert reason == "sum20-official"
+    assert card["definitions"] == ["Прилад, яким вимірюють силу електричного струму"]
+    assert card["source"] == "СУМ-20" and card["source_url"] == "https://sum20ua.com/?wordid=1031"
+    assert card["binding"]["ulif_gap"] and card["binding"]["entry_id"] == 17014
+    entry = {"lemma": "амперметр", "pos": "noun", "enrichment": {
+        "stress": {"form": "амперме́тр"}, "definition_cards": [card],
+    }}
+    validate_named_definitions(entry)
+    with pytest.raises(ValueError, match="unbound"):
+        validate_named_definitions({**entry, "pos": "verb"})
+    card["definitions"][0] += " changed"
+    with pytest.raises(ValueError, match="changed"):
+        validate_named_definitions(entry)
+    db.execute("UPDATE sum20_articles SET quarantine_reason='withdrawn'")
+    assert enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)[1:] == (None, "no_official_article")
+    db.execute("UPDATE sum20_articles SET quarantine_reason='', content_sha256='invalid'")
+    with pytest.raises(LookupUnavailable):
+        enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)
+
+
+def test_printed_paradigm_rejects_mismatched_cells_and_cross_homonym_substitution(stage_a_store):
+    from scripts.lexicon.source_heteronyms import printed_morphology, validate_named_definitions
+
+    reading, card, _ = enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+    assert printed_morphology(stage_a_store, reading) is None
+    html = ('<table><tr><td class="td_left_style">називний</td>'
+            '<td class="td_inner_style">амперме́тр</td><td class="td_inner_style"></td></tr></table>')
+    payload = {"raw_html": html, "rows": [["називний", "амперме́тр", ""]]}
+    stage_a_store.execute("UPDATE ulif_dictua_sections SET payload_json=?", (json.dumps(payload),))
+    table = printed_morphology(stage_a_store, reading)
+    assert [cell["text"] for cell in table["printed"][0]] == payload["rows"][0]
+    entry = {"lemma": "амперметр", "pos": "noun", "enrichment": {
+        "stress": {"form": reading["head"]}, "morphology": table, "definition_cards": [card],
+    }}
+    validate_named_definitions(entry)
+    table["entry_id"] += 1
+    with pytest.raises(ValueError, match="unbound Atlas paradigm"):
+        validate_named_definitions(entry)
+    payload["rows"][0][1] = "changed"
+    stage_a_store.execute("UPDATE ulif_dictua_sections SET payload_json=?", (json.dumps(payload),))
+    assert printed_morphology(stage_a_store, reading) is None
+
+
+def test_stage_a_never_falls_through_a_held_short_hint_or_mixes_homonyms(stage_a_store):
+    db = stage_a_store
+    lookup = enrich_manifest_module.stage_a_reading
+    db.execute("UPDATE ulif_dictua_entries SET sense_gloss='(прилад)'")
+    _, card, reason = lookup(db, "амперметр", "noun", None)
+    assert reason == "ulif-short" and card["definitions"] == ["(прилад)"]
+    assert not card["binding"]["ulif_gap"]
+    for text, hold in [("(від: вало́к)", "pointer_only"), ("(радянський)", "soviet_framing"),
+                       ("(unattested)", "unsupported_wording"), ("(невідоме)", "vesum_word")]:
+        db.execute("UPDATE ulif_dictua_entries SET sense_gloss=?", (text,))
+        assert lookup(db, "амперметр", "noun", None)[1:] == (None, hold)
+    assert lookup(db, "амперметр", "verb", None)[1] is None
+    assert lookup(db, "амперметр", "noun", "а́мперметр")[1] is None
+    db.execute("INSERT INTO ulif_dictua_entries SELECT * FROM ulif_dictua_entries")
+    assert lookup(db, "амперметр", "noun", None)[1:] == (None, "ambiguous_reading")
+    db.execute("""UPDATE ulif_dictua_sections SET payload_json='{"rows":[["родовий","амперме́тр",""]]}'""")
+    assert lookup(db, "амперметр", "noun", None)[1:] == (None, "unbound_lemma_form")
+
+
+@pytest.mark.parametrize("failure", [
+    None, "generation", "redirected_connection", "missing_store", "source_outage", "unmatched_hold", "changed_review",
+])
+def test_stage_a_writer_cannot_inherit_a_mismatched_table_or_lose_held_routes(stage_a_store, tmp_path, monkeypatch, failure):
+    import hashlib
+    import subprocess
+    from unittest.mock import patch
+
+    from scripts.audit import ukrainian_data_overview as overview
+    from scripts.lexicon import source_heteronyms, sum20_store
+
+    db = tmp_path / "source.db"
+    stage_a_store.execute("CREATE TABLE ulif_forms_build(state,source_fingerprint)")
+    stage_a_store.execute("INSERT INTO ulif_forms_build VALUES('complete',?)", (overview.ULIF_FINGERPRINT,))
+    stage_a_store.commit()
+    with sqlite3.connect(db) as fixture:
+        stage_a_store.backup(fixture)
+    monkeypatch.delenv("SOURCES_DB_PATH", raising=False)
+    selected = tmp_path / "missing.db" if failure == "missing_store" else db
+    monkeypatch.setenv("LU_SOURCES_DB", str(selected))
+    if failure == "redirected_connection":
+        # An identical build fingerprint cannot vouch for a different main database.
+        other = tmp_path / "other.db"
+        other.write_bytes(db.read_bytes())
+        reader = sum20_store.open_readonly
+        monkeypatch.setattr(sum20_store, "open_readonly", lambda path: reader(other))
+    elif failure == "source_outage":
+        with sqlite3.connect(db) as fixture:
+            fixture.execute("DROP TABLE ulif_forms_build")
+    monkeypatch.setattr(enrich_manifest_module, "verify_word", lambda word: word == "амперметр")
+    group = tmp_path / "groups.json"
+    group.write_text(json.dumps({"group": [
+        {"headword": "амперме́тр", "pos": "noun", "morphology": {"source": "other reading"}},
+        {"headword": "амперметр", "pos": "noun", "morphology": {"source": "other reading"}},
+    ]}))
+    monkeypatch.setattr(source_heteronyms, "KEPT_PATH", group)
+    entries = [
+        {"url_slug": "group", "lemma": "амперметр", "gloss": "old"},
+        {"url_slug": "held", "lemma": "held"},
+        {"url_slug": "амперметр", "lemma": "амперметр", "pos": "noun", "gloss": "ammeter",
+         "enrichment": {"meaning": {"definitions": ["stale"]}}},
+    ]
+    leads = [{"tool": "query_ulif_records", "locator": "entry_id=17014 homonym_index=1"},
+             {"tool": "query_sum20", "locator": "https://sum20ua.com/?wordid=1031",
+              "output": "**АМПЕРМЕ́ТР** (ч.)\n1. Прилад, яким вимірюють силу електричного струму"}]
+    added = [{"slug": e["url_slug"], "kind": "article"} for e in entries[1:]]
+    # One verified source match and one existing miss. Neither may fall back
+    # to legacy reading fields when the independent review holds the route.
+    holds = ["review-match", "review-miss"]
+    for slug, pos in zip(holds, ("noun", "verb"), strict=True):
+        entries.append({
+            "url_slug": slug, "lemma": "амперметр", "pos": pos, "gloss": "old translation",
+            "primary_source": "fixture", "heritage_status": {"classification": "fixture"},
+            "definition_cards": [{"source": "legacy"}], "sections": {"synonyms": {"items": ["other"]}},
+            "enrichment": {"morphology": {"forms": ["unrelated"]}, "meaning": {"source": "legacy"},
+                           "translation": {"en": "unrelated"}, "definition_cards": [{"source": "legacy"}]},
+        })
+    inputs = {
+        "manifest.json": {"entries": entries},
+        "stage-a-resume-preflight.json": {
+            "known_hold_routes": holds + (["absent"] if failure == "unmatched_hold" else []),
+            "inherited_controls": {"source_generation": "other" if failure == "generation" else db.stem},
+        },
+        "atlas-stage-a-route-reconcile.json": {"live_total": 3, "candidate_total": 5, "live_only": [],
+                                               "candidate_only": added, "manifest_sha256": "fixture"},
+        "atlas-stage-a-per-slug-disposition.json": {"rows": [
+            {"slug": "held", "disposition": "withhold"}, {"slug": "амперметр", "disposition": "approved"}]},
+        "atlas-stage-a-official-leads.json": {"rows": [{"slug": "амперметр", "sources": leads}]},
+    }
+    for name, value in inputs.items():
+        (tmp_path / name).write_text(json.dumps(value))
+    # Substitute only the private snapshot and the site process boundary.
+    (tmp_path / "atlas.zip").write_bytes(b"fixture")
+    verify = overview.verify_digest
+    sealed = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in tmp_path.iterdir() if p.is_file()}
+    monkeypatch.setattr(overview, "verify_digest", lambda data, digest, name: verify(data, sealed[name], name))
+    monkeypatch.setattr(overview, "active_atlas", lambda path: [
+        {"slug": slug, "kind": "article", "entry": {"gloss": "амперметр"}} for slug in ["group", *holds]
+    ])
+    output = tmp_path / "candidate.json"
+    argv = ["--write", "--stage-a-inputs", str(tmp_path), "--output", str(output)]
+    if failure == "changed_review":
+        (tmp_path / "stage-a-resume-preflight.json").write_text("{}")
+        with pytest.raises(ValueError, match="stage-a-resume-preflight"):
+            enrich_manifest_module.main(argv)
+        assert not output.exists()
+        return
+    with patch.object(subprocess, "run", side_effect=[
+        subprocess.CompletedProcess([], 0, stdout=b"bundle"),
+        subprocess.CompletedProcess([], 0, stdout=b'[[null],[null],["ammeter"],["old translation"],["old translation"]]'),
+    ]) as run:
+        if failure:
+            error = source_heteronyms.LookupUnavailable
+            message = "dictionary unavailable"
+            if failure in {"generation", "redirected_connection"}:
+                message = "generation mismatch"
+            elif failure == "unmatched_hold":
+                error = ValueError
+                message = "unaccounted Stage A review holds"
+            with pytest.raises(error, match=message):
+                enrich_manifest_module.main(argv)
+            assert not output.exists() and not output.with_suffix(".census.json").exists()
+            if failure == "missing_store":
+                assert not selected.exists()
+            return
+        assert enrich_manifest_module.main(argv) == 0
+    assert json.loads(run.call_args.kwargs["input"])[0][1] == "old"
+    result = json.loads(output.read_text())
+    group_entry, official, *withheld = result["entries"]
+    assert withheld == [
+        {"url_slug": slug, "lemma": "амперметр", "primary_source": "fixture",
+         "heritage_status": {"classification": "fixture"}, "gloss": None, "pos": None, "ipa": None}
+        for slug in holds
+    ]
+    assert group_entry["gloss"] is None
+    first, second = group_entry["heteronyms"]
+    assert "morphology" not in first and "morphology" not in second
+    assert first["definition_cards"] and not second["definition_cards"]
+    assert "meaning" not in official["enrichment"]
+    assert official["enrichment"]["definition_cards"][0]["wordid"] == 1031
+    assert result["stage_a_descriptions"] == {"амперметр": source_heteronyms.description_digest("ammeter")}
+    census = json.loads(output.with_suffix(".census.json").read_text())
+    assert {s: row["reason"] for s, row in census.items()} == {
+        "group": "stress_group", "held": "withhold", "амперметр": "sum20-official",
+        "review-match": "review_hold", "review-miss": "review_hold",
+    }
+    assert [census[slug]["checked_reason"] for slug in holds] == ["sum20-official", "head_pos_or_stress_mismatch"]
+    assert all(census[slug]["card"] is None for slug in holds)
+    with pytest.raises(SystemExit) as refused:
+        enrich_manifest_module.main(argv)
+    assert refused.value.code == 2 and json.loads(output.read_text()) == result
+
+
+@pytest.mark.parametrize("raw", ["{", "[]", "{}", '{"rows":[null]}'])
+def test_malformed_paradigm_sections_raise_a_typed_source_stop(stage_a_store, raw):
+    from scripts.lexicon.source_heteronyms import LookupUnavailable, printed_morphology
+
+    reading, _, _ = enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+    stage_a_store.execute("UPDATE ulif_dictua_sections SET payload_json=?", (raw,))
+    with pytest.raises(LookupUnavailable, match="paradigm section"):
+        printed_morphology(stage_a_store, reading)
+    with pytest.raises(LookupUnavailable, match="paradigm section"):
+        enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+
+
+def test_stage_a_unavailable_sources_are_never_counted_as_misses(stage_a_store):
+    from scripts.lexicon.source_heteronyms import LookupUnavailable
+
+    stage_a_store.execute("DROP TABLE ulif_dictua_sections")
+    with pytest.raises(LookupUnavailable, match="source read failed"):
+        enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
+
+
+def test_stage_a_holds_the_entire_pointer_stratum_but_preserves_embedded_references():
+    from scripts.lexicon.source_heteronyms import KEPT_PATH, POINTER, is_pointer_only
+
+    pointers = [(slug, text) for slug, sides in json.loads(KEPT_PATH.read_text()).items()
+                for side in sides for card in side["definition_cards"] for text in card["definitions"]
+                if POINTER.fullmatch(text)]
+    assert (len(pointers), len({slug for slug, _ in pointers})) == (60, 42)
+    assert all(is_pointer_only(text) for _, text in pointers)
+    assert is_pointer_only("Дія за знач. абстрагува́ти і абстрагува́тися.")
+    assert not is_pointer_only("Дія за знач. анулюва́ти; скасування")
+    assert not is_pointer_only("(від: мі́на - снаряд)")
+
+
+def test_stage_a_preserves_printed_usage_and_holds_multiple_official_senses(stage_a_store):
+    import hashlib
+
+    db = stage_a_store
+    html = db.execute("SELECT article_html FROM sum20_articles").fetchone()[0]
+    html = html.replace("<i>ч.</i>", "<i>ч.</i>, <i>спец.</i>")
+
+    def lookup(source):
+        db.execute("UPDATE sum20_articles SET grammar='а, ч., спец.', article_html=?, content_sha256=?",
+                   (source, hashlib.sha256(source.encode()).hexdigest()))
+        return enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)[1:]
+
+    card, reason = lookup(html)
+    assert reason == "sum20-official"
+    assert card["definitions"] == ["спец. Прилад, яким вимірюють силу електричного струму"]
+    second = '<div class="INTN"><div class="FORMULA">Прилад</div>.</div>'
+    assert lookup(html.replace("</div></article>", second + "</div></article>")) == (None, "official_sense_count")
+
+
+def test_stage_a_register_is_never_borrowed_from_a_neighbour_or_another_sense(stage_a_store):
+    db = stage_a_store
+    db.execute("UPDATE ulif_dictua_entries SET sense_gloss='(прилад)'")
+
+    def lookup(text):
+        group = {"text": text, "terms": [{"text": "ПРИ́ЛАД"}]}
+        db.execute("DELETE FROM ulif_dictua_sections WHERE kind='synonyms'")
+        db.execute("INSERT INTO ulif_dictua_sections VALUES(2,17014,'synonyms',?)", (json.dumps(group),))
+        return enrich_manifest_module.stage_a_reading(db, "амперметр", "noun", None)[1:]
+
+    assert "note" not in lookup("ПРИ́ЛАД розм ., АМПЕРМЕ́ТР , З'АМПЕРМЕ́ТР заст .")[0]
+    card, _ = lookup("ПРИ́ЛАД , АМПЕРМЕ́ТР [ ВАРІАНТ ] заст .")
+    assert card["note"] == "заст." and card["register_section"] == 2
+    assert card["definitions"] == ["(прилад)"]
+    db.execute("UPDATE ulif_dictua_entries SET sense_gloss='(прилад; обробка)'")
+    assert lookup("ПРИ́ЛАД , АМПЕРМЕ́ТР розм .") == (None, "unresolved_register_scope")

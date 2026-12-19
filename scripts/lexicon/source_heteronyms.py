@@ -18,6 +18,7 @@ never counted as a miss.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -271,6 +272,267 @@ def check_group(word: str, records: list[dict[str, Any]], articles: list[dict[st
     if word in READ_AND_HELD:
         return [], READ_AND_HELD[word]
     return sides, ""
+
+
+def is_pointer_only(text: str) -> bool:
+    """Match complete references only. Never remove an embedded pointer."""
+    body = text.strip().removeprefix("(").removesuffix(")").strip()
+    if not re.search(r";| [–—-] ", body) and re.match(
+        r"^(?:[\w-]+\. )?(?:те (?:саме|ж), що |.*\bза знач\. |(?:дія )?від: |збірне до |див\. )", body, re.I,
+    ):
+        return True
+    return bool(POINTER.fullmatch(body) or re.fullmatch(
+        r"(?:(?:діал|заст|розм|рідко|спец)\.\s*)?(?:див\.|(?:дія|прикм\.|зменш\.|жін\.|присл\.) до|"
+        r"те саме, що|від:?)\s+[\wʼ’'\u0301-]+(?:\s*\d+|\s+\(у \d+ знач\.\))?\.?", body, re.I,
+    ))
+
+
+def paradigm_payload(raw: str) -> dict[str, Any]:
+    try:
+        section = json.loads(raw)
+    except (ValueError, TypeError) as exc:
+        raise LookupUnavailable("Unreadable paradigm section") from exc
+    if not isinstance(section, dict):
+        raise LookupUnavailable("Invalid paradigm section")
+    rows = section.get("rows")
+    if not isinstance(rows, list) or not all(
+        isinstance(row, list) and all(isinstance(cell, str) for cell in row) for row in rows
+    ) or not isinstance(section.get("raw_html", ""), str):
+        raise LookupUnavailable("Invalid paradigm section")
+    return section
+
+
+def checked_reading(conn: Any, lemma: str, pos: str, stress: str | None) -> tuple[dict[str, Any] | None, str]:
+    """Bind to the current printed table, even when the derived form index is stale."""
+    key = plain(lemma).replace("’", "'").replace("ʼ", "'")
+    rows = conn.execute(
+        """SELECT id, homonym_index, canonical_headword, grammatical_label, sense_gloss,
+                  response_sha256, status, homonym_checked
+           FROM ulif_dictua_entries WHERE normalized_query=? ORDER BY homonym_index""", (key,),
+    ).fetchall()
+    if not rows:
+        return None, "no_ulif_record"
+    if any(status != "ok" or not checked for *_, status, checked in rows):
+        return None, "unchecked_ulif"
+    if key in READ_AND_HELD:
+        return None, "editorial_hold"
+    matches = []
+    for ident, homonym, head, label, gloss, digest, _, _ in rows:
+        if not head or not label or not re.fullmatch("[0-9a-f]{64}", digest or ""):
+            return None, "incomplete_identity"
+        if head.replace(ACUTE, "") != lemma.replace(ACUTE, "") or (stress and head != stress):
+            continue
+        if head.count(ACUTE) != 1 and not (ACUTE not in head and len(re.findall("[аеєиіїоуюя]", head)) == 1):
+            return None, "ambiguous_stress"
+        if not pos or POS.get(label.split()[0]) != pos:
+            continue
+        tables = conn.execute(
+            "SELECT id, payload_json FROM ulif_dictua_sections WHERE entry_id=? AND kind='paradigm'", (ident,),
+        ).fetchall()
+        # An invariable adverb has only the printed header. For inflected
+        # entries require the actual head in its citation-form row.
+        slot = "інфінітив" if pos == "verb" else "називний"
+        table = paradigm_payload(tables[0][1])["rows"] if len(tables) == 1 else []
+        if not (pos == "adv" and not tables) and not any(
+            row and row[0].lower() == slot and any(head in cell.split(", ") for cell in row[1:])
+            for row in table
+        ):
+            return None, "unbound_lemma_form"
+        matches.append({"head": head, "label": label, "meaning": gloss, "entry_id": ident,
+                        "homonym_index": homonym, "response_sha256": digest,
+                        "paradigm_section": tables[0][0] if table else None})
+    if len(matches) != 1:
+        return None, "ambiguous_reading" if matches else "head_pos_or_stress_mismatch"
+    return matches[0], ""
+
+
+def printed_morphology(conn: Any, reading: dict[str, Any]) -> dict[str, Any] | None:
+    """Keep the printed cells and spans, never HTML or forms from a sibling homonym."""
+    from bs4 import BeautifulSoup
+
+    section = reading["paradigm_section"]
+    if section is None:
+        return None
+    result = conn.execute(
+        "SELECT payload_json FROM ulif_dictua_sections WHERE id=? AND entry_id=? AND kind='paradigm'",
+        (section, reading["entry_id"]),
+    ).fetchone()
+    if not result:
+        raise LookupUnavailable("Bound paradigm section unavailable")
+    payload = paradigm_payload(result[0])
+    tables = BeautifulSoup(payload.get("raw_html") or "", "html.parser").find_all("table")
+    if len(tables) != 1:
+        return None
+    rows = []
+    count = 0
+    for tr in tables[0].find_all("tr"):
+        cells = []
+        for td in tr.find_all("td"):
+            style = td.get("class") or tr.get("class")
+            if not style or style not in (["td_style"], ["td_left_style"], ["td_inner_style"], ["td_inner_center_style"]):
+                return None
+            colspan, rowspan = str(td.get("colspan", "1")), str(td.get("rowspan", "1"))
+            if colspan not in {"1", "2", "3"} or rowspan not in {"1", "2", "3"}:
+                return None
+            text = " ".join(td.get_text(" ", strip=True).split())
+            form = style[0].startswith("td_inner")
+            count += int(form and bool(text))
+            cells.append({"text": text, "form": form, "cols": int(colspan), "rows": int(rowspan)})
+        if not cells:
+            return None
+        rows.append(cells)
+    # The normalized section omits all-empty rows. Preserve those cells in the
+    # rendered table so a following form cannot acquire an earlier heading.
+    printed = [[cell["text"] for cell in row] for row in rows]
+    if not count or [row for row in printed if any(row)] != payload["rows"]:
+        return None
+    morphology = {
+        "source": ULIF_LABEL, "pos": reading["label"], "form_count": count, "forms": [],
+        "printed": rows, "entry_id": reading["entry_id"], "paradigm_section": section,
+        "response_sha256": reading["response_sha256"],
+    }
+    return {**morphology, "projection_sha256": definition_digest(morphology)}
+
+
+def qualify_register(conn: Any, reading: dict[str, Any], card: dict[str, Any]) -> str:
+    """A synonym group's labels belong to individual members, never to the group as a whole."""
+    head = re.escape(reading["head"].upper())
+    member = re.compile(
+        rf"(?<![\wʼ’'\u0301-]){head}(?![\wʼ’'\u0301-])(?:\s*\[ [^\]]+ \])*\s*"
+        r"(?P<label>(?:[а-яіїґєʼ’-]+\s*\.(?:,\s*)?)+|рідко\b|рідше\b)"
+    )
+    labels = []
+    for section_id, raw in conn.execute(
+        "SELECT id, payload_json FROM ulif_dictua_sections WHERE entry_id=? AND kind='synonyms' ORDER BY id",
+        (reading["entry_id"],),
+    ):
+        group = json.loads(raw)
+        for hit in member.finditer(group["text"]):
+            marker = re.sub(r"\s+\.", ".", hit["label"]).strip().rstrip(",")
+            labels.append((section_id, marker, group, hit.end(), hashlib.sha256(raw.encode()).hexdigest()))
+    if not labels:
+        return ""
+    # A short gloss naming exactly the group's principal term can inherit
+    # the matched member's register. A different or compound sense cannot.
+    if len(labels) != 1 or card["id"] != "ulif-short":
+        return "unresolved_register_scope"
+    section_id, marker, group, end, digest = labels[0]
+    terms = group["terms"]
+    if (not terms or plain(terms[0]["text"]) != plain(reading["meaning"]).strip("()")
+            or group["text"][end:].lstrip().startswith("(")
+            or not re.fullmatch(r"(?:розм|діал|заст|зневажл|книжн|поет|зах|жарт|фам)\.|рідко|рідше", marker)):
+        return "unresolved_register_scope"
+    card.update(note=marker, register_section=section_id, register_sha256=digest)
+    return ""
+
+
+def official_gap(conn: Any, reading: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
+    """One exact official partition and one sense. Never borrow mirror rows or flatten sub-senses."""
+    from scripts.wiki.sum20_official import live_article_predicate_for, normalize_sum20_lookup, parse_sum20_article
+
+    head, label = reading["head"], reading["label"]
+    articles = conn.execute(
+        f"""SELECT id, wordid, stressed_headword, pos, grammar, official_url, content_sha256, article_html
+            FROM sum20_articles WHERE normalized_lookup_key=? AND {live_article_predicate_for(conn)}""",
+        (normalize_sum20_lookup(head),),
+    ).fetchall()
+    if not articles:
+        return None, "no_official_article"
+    exact = [row for row in articles if row[2].lower() == head]
+    if len(exact) != 1:
+        return None, "official_stress_or_partition"
+    _, wordid, _, pos, grammar, url, digest, html = exact[0]
+    if url != f"https://sum20ua.com/?wordid={wordid}" or hashlib.sha256(html.encode()).hexdigest() != digest:
+        raise LookupUnavailable("official article identity mismatch")
+    # Grammar after the inflection can include usage labels. Preserve their order and punctuation.
+    expected = {"іменник чоловічого роду": "ч.", "іменник жіночого роду": "ж.",
+                "іменник середнього роду": "с.", "прислівник": "присл."}
+    marker = next((value for prefix, value in expected.items() if label.startswith(prefix)), None)
+    if not marker or pos != marker or grammar.count(marker) != 1:
+        return None, "official_grammar"
+    before, _, after = grammar.partition(marker)
+    if before and not re.fullmatch(r"[\wʼ’'\u0301-]+, ", before):
+        return None, "official_grammar"
+    usage = after.removeprefix(", ")
+    if usage and not re.fullmatch(r"[\w-]+\.(?:, [\w-]+\.)*", usage):
+        return None, "official_usage_scope"
+    article = parse_sum20_article(html, wordid)
+    if (article.stressed_headword, article.grammar, article.pos) != (exact[0][2], grammar, pos):
+        raise LookupUnavailable("official article fields disagree with the printed source")
+    if len(article.senses) != 1 or article.senses[0].sense_order != 1:
+        return None, "official_sense_count"
+    sense = article.senses[0]
+    order, definition = sense.sense_order, sense.definition
+    if sense.register_labels or not definition:
+        # PARAM includes labels nested in sub-senses in this source generation.
+        return None, "official_usage_scope"
+    if is_pointer_only(definition):
+        return None, "pointer_only"
+    return {"id": "sum20-official", "source": "СУМ-20", "source_url": url,
+            "definitions": [f"{usage} {definition}" if usage else definition],
+            "wordid": wordid, "sense_order": order, "content_sha256": digest}, ""
+
+
+def definition_digest(card: dict[str, Any]) -> str:
+    """Bind the quotation and display fields to the immutable source selection across hydration."""
+    fields = {k: v for k, v in card.items() if k != "projection_sha256"}
+    return hashlib.sha256(json.dumps(fields, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def description_digest(gloss: str) -> str:
+    """Seal English and editorial exceptions after applying the public reader's policy."""
+    return hashlib.sha256(gloss.encode()).hexdigest()
+
+
+def validate_named_definitions(entry: dict[str, Any], descriptions: dict[str, str] | None = None) -> None:
+    """Enforce attribution on both payload shapes, including nested stress readings."""
+    if (descriptions is not None and (gloss := entry.get("gloss"))
+            and description_digest(gloss) != descriptions.get(entry.get("url_slug", ""))):
+        raise ValueError("unapproved Atlas description")
+    for block in (entry, entry.get("enrichment") or {}):
+        for card in [block.get("meaning"), *(block.get("definition_cards") or [])]:
+            if card is None:
+                continue
+            if not isinstance(card, dict):
+                raise ValueError("invalid Atlas definition")
+            # Legacy top-level evidence names the work in source_label.
+            source = card.get("source", card.get("source_label") if block is entry else None)
+            if not isinstance(source, str) or not source.strip():
+                raise ValueError("unnamed Atlas definition")
+            if card.get("id") not in {"ulif-short", "sum20-official"}:
+                if "projection_sha256" in card:
+                    raise ValueError("unrecognized Atlas projection")
+                continue
+            if card.get("projection_sha256") != definition_digest(card):
+                raise ValueError("changed Atlas definition")
+            binding = card.get("binding") or {}
+            morphology = block.get("morphology")
+            if "headword" not in entry and morphology is not None and (
+                not morphology.get("printed") or morphology.get("source") != ULIF_LABEL
+                or morphology.get("pos") != binding.get("label")
+                or any(morphology.get(key) != binding.get(key) for key in ("entry_id", "paradigm_section", "response_sha256"))
+                or morphology.get("projection_sha256") != definition_digest(morphology)
+            ):
+                raise ValueError("unbound Atlas paradigm")
+            head = binding.get("head", "")
+            stress = (entry.get("stress") or (entry.get("enrichment") or {}).get("stress") or {}).get("form")
+            if (not head or head != stress or head != entry.get("headword", head)
+                    or head.replace(ACUTE, "") != entry.get("lemma", head).replace(ACUTE, "")
+                    or binding.get("pos") != entry.get("pos") or not binding.get("entry_id")
+                    or not binding.get("homonym_index") or not re.fullmatch("[0-9a-f]{64}", binding.get("response_sha256", ""))
+                    or len(card.get("definitions", [])) != 1 or is_pointer_only(card["definitions"][0])):
+                raise ValueError("unbound Atlas definition")
+            if card["id"] == "ulif-short":
+                if card.get("source") != ULIF_LABEL or card.get("source_url") != ULIF_URL or binding.get("ulif_gap") is not False:
+                    raise ValueError("unbound ULIF source")
+            elif (card.get("source") != "СУМ-20" or binding.get("ulif_gap") is not True or card.get("sense_order") != 1
+                  or not re.fullmatch("[0-9a-f]{64}", card.get("content_sha256", ""))
+                  or not card.get("wordid") or card.get("source_url") != f"https://sum20ua.com/?wordid={card['wordid']}"):
+                raise ValueError("unbound official source")
+    for side in entry.get("heteronyms") or []:
+        if plain(side.get("headword", "")) != plain(entry["lemma"]):
+            raise ValueError("unbound Atlas stress reading")
+        validate_named_definitions(side, {} if descriptions is not None else None)
 
 
 def main() -> int:
