@@ -114,7 +114,7 @@ const en = {
   'home.eyebrow': 'Course ladder and reference tools',
   'home.introHeading': 'Start with A1. Continue through A2 and B1. Move into B2 when you are ready.',
   'home.introBody':
-    'Choose the available A1 course below to start learning. Continue through A2, B1, and B2, or explore the History and Biographies tracks. Word Atlas, Practice, and Reading reference support your study.',
+    'Choose the available A1 course below to start learning. Continue through A2, B1, and B2, or explore the History and Biographies tracks. Word Atlas and Practice support your study.',
   'home.actionStartA1': 'Start A1',
   'home.actionOpenA1Previous': 'Open previous A1',
   'home.actionPreviewA1': 'Preview new A1 · in preparation',
@@ -138,8 +138,6 @@ const en = {
     '93 released modules cover advanced syntax, register, professional communication, lexicology, and the B2 final exam.',
   'home.cardAtlasDesc':
     'A learner reference that goes beyond a lexicon: meanings, morphology, usage, etymology where available, and course links.',
-  'home.cardReadingsDesc':
-    'A searchable library of full primary-source texts that any seminar links into for close reading. Public-domain, verbatim, and sourced.',
   'home.courseMapHeading': 'Course Map',
   'home.courseMapBody':
     'Follow the core ladder from A1 through B2, or open the History and Biographies seminar tracks.',
@@ -237,12 +235,9 @@ const en = {
   // Readings (Хрестоматія) landing
   'readings.eyebrow': 'Reference · Primary sources',
   'readings.subtitle':
-    'The full original texts the seminars teach from. Lessons study excerpts and link here for the complete work.',
+    'The primary-source anthology is being rebuilt from verified Ukrainian editions.',
   'readings.intro':
-    'A reference library of primary sources — the complete original texts the seminars study in excerpts. Every text is public domain, reproduced verbatim with its source cited. Lessons in any track link here for the full work.',
-  'readings.searchLabel': 'Search the reading reference',
-  'readings.searchPlaceholder': 'Search a text, genre, or author…',
-  'readings.empty': 'No matches. Try another word.',
+    'The earlier reading pages were retired with the old folklore course. A new anthology (Хрестоматія) is in preparation from named, verified Ukrainian editions.',
 
   // Words of the Day hub chrome (#6711) — interface only; lemmas stay content.
   'wotd.subtitle': 'A daily Word Atlas pick capped to your current level.',
@@ -535,7 +530,7 @@ const uk: Record<ChromeKey, string> = {
   'home.eyebrow': 'Драбина курсу та довідкові інструменти',
   'home.introHeading': 'Почніть з A1. Продовжуйте з A2 і B1. Переходьте до B2, коли будете готові.',
   'home.introBody':
-    'Оберіть доступний курс A1 нижче, щоб почати навчання. Продовжуйте з A2, B1 і B2 або відкривайте напрями історії та біографій. Атлас слів, практика й хрестоматія підтримують навчання.',
+    'Оберіть доступний курс A1 нижче, щоб почати навчання. Продовжуйте з A2, B1 і B2 або відкривайте напрями історії та біографій. Атлас слів і практика підтримують навчання.',
   'home.actionStartA1': 'Почати A1',
   'home.actionOpenA1Previous': 'Відкрити попередню A1',
   'home.actionPreviewA1': 'Переглянути нову A1 · готується',
@@ -559,8 +554,6 @@ const uk: Record<ChromeKey, string> = {
     '93 випущені модулі охоплюють складний синтаксис, регістри, професійну комунікацію, лексикологію та фінальний іспит B2.',
   'home.cardAtlasDesc':
     'Довідник для учня, що виходить за межі словника: значення, морфологія, вживання, етимологія за наявності та посилання на курс.',
-  'home.cardReadingsDesc':
-    'Пошукова бібліотека повних текстів першоджерел, на які посилається будь-який семінар для детального читання. У суспільному надбанні, дослівно, із зазначеним джерелом.',
   'home.courseMapHeading': 'Карта програми',
   'home.courseMapBody':
     'Проходьте основні рівні від A1 до B2 або відкривайте семінарські напрями з історії та біографій.',
@@ -652,12 +645,9 @@ const uk: Record<ChromeKey, string> = {
 
   'readings.eyebrow': 'Довідник · Першоджерела',
   'readings.subtitle':
-    'Повні оригінальні тексти, з яких викладають семінари. Уроки опрацьовують уривки й посилаються сюди на повний твір.',
+    'Хрестоматію першоджерел перебудовуємо на основі перевірених українських видань.',
   'readings.intro':
-    'Довідкова бібліотека першоджерел — повні оригінальні тексти, які семінари вивчають уривками. Кожен текст у суспільному надбанні, відтворений дослівно із зазначеним джерелом. Уроки будь-якого напряму посилаються сюди на повний твір.',
-  'readings.searchLabel': 'Шукати у хрестоматії',
-  'readings.searchPlaceholder': 'Шукайте текст, жанр або автора…',
-  'readings.empty': 'Немає збігів. Спробуйте інше слово.',
+    'Попередні сторінки для читання знято разом зі старим курсом фольклору. Нову хрестоматію готуємо на основі вивірених українських видань.',
 
   // Words of the Day hub chrome (#6711)
   'wotd.subtitle': 'Щоденна добірка слів з Атласу, обмежена вашим поточним рівнем.',

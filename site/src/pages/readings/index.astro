@@ -1,37 +1,16 @@
 ---
 /**
- * Хрестоматія landing — the global primary-source library: intro + browse-by-genre
- * + client-side typeahead. Any track's lessons link into individual readings.
+ * Хрестоматія landing — short status page while the primary-source anthology
+ * (#14078) is rebuilt from named, verified Ukrainian editions.
  */
-import { getCollection } from 'astro:content';
 import CourseLayout from '../../layouts/CourseLayout.astro';
 import ChromeText from '../../components/chrome/ChromeText.astro';
-import { CHROME_STRINGS } from '../../lib/i18n/chrome';
-import { isPublishedReading } from '../../lib/readings';
-
-const readings = (await getCollection('readings')).filter(isPublishedReading);
-const sorted = [...readings].sort(
-  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title, 'uk'),
-);
-
-// Group by genre (preserve first-seen order).
-const byGenre = new Map<string, typeof sorted>();
-for (const r of sorted) {
-  const g = r.data.genre || 'Інше';
-  (byGenre.get(g) ?? byGenre.set(g, []).get(g)!).push(r);
-}
-const genres = [...byGenre.keys()];
-
-const TRACK_LABELS: Record<string, string> = {
-  folk: 'Folk', lit: 'Literature', hist: 'History', bio: 'Biographies',
-  istorio: 'Historiography', oes: 'Old East Slavic', ruth: 'Ruthenian',
-};
 ---
 
 <CourseLayout
   title="Reading reference"
   titleKey="nav.readings"
-  description="The full original primary-source texts the seminars teach from — for reading and close study."
+  description="The primary-source anthology is being rebuilt from verified Ukrainian editions."
   eyebrowKey="readings.eyebrow"
   subtitleKey="readings.subtitle"
   currentPath="/readings/"
@@ -46,85 +25,5 @@ const TRACK_LABELS: Record<string, string> = {
     <p class="readings-intro">
       <ChromeText k="readings.intro" />
     </p>
-
-    <div class="readings-search">
-      <label for="readings-q" class="sr-only"><ChromeText k="readings.searchLabel" /></label>
-      <input
-        id="readings-q"
-        type="search"
-        placeholder={CHROME_STRINGS.en['readings.searchPlaceholder']}
-        data-i18n-placeholder={JSON.stringify({
-          en: CHROME_STRINGS.en['readings.searchPlaceholder'],
-          uk: CHROME_STRINGS.uk['readings.searchPlaceholder'],
-        })}
-        autocomplete="off"
-      />
-      <p class="readings-count" data-readings-count role="status" aria-live="polite" aria-atomic="true">
-        <span class="lu-i18n">
-          <span data-loc="en">{sorted.length} {sorted.length === 1 ? 'text' : 'texts'}</span>
-          <span data-loc="uk">{sorted.length} {sorted.length === 1 ? 'текст' : 'тексти'}</span>
-        </span>
-      </p>
-    </div>
-
-    {genres.map((genre) => (
-      <section class="readings-genre" data-genre-block>
-        <h2>{genre}</h2>
-        <div class="readings-grid">
-          {byGenre.get(genre)!.map((r) => (
-            <a
-              class="reading-card"
-              href={`/readings/${r.id}/`}
-              data-reading
-              data-haystack={`${r.data.title} ${r.data.genre} ${r.data.author ?? ''} ${r.data.excerpt}`.toLocaleLowerCase('uk')}
-            >
-              <span class="reading-scroll" aria-hidden="true">📜</span>
-              <span class="reading-meta">{r.data.genre}{r.data.author ? ` · ${r.data.author}` : ''}</span>
-              <span class="reading-title">{r.data.title}</span>
-              <span class="reading-excerpt">{r.data.excerpt}</span>
-              {r.data.tracks?.length ? (
-                <span class="reading-tracks">{(r.data.tracks as string[]).map((t) => TRACK_LABELS[t] ?? t).join(' · ')}</span>
-              ) : null}
-            </a>
-          ))}
-        </div>
-      </section>
-    ))}
-    <p class="readings-empty" data-readings-empty hidden><ChromeText k="readings.empty" /></p>
   </section>
-
-  <script is:inline define:vars={{ total: sorted.length }}>
-    (() => {
-      const input = document.getElementById('readings-q');
-      const cards = [...document.querySelectorAll('[data-reading]')];
-      const blocks = [...document.querySelectorAll('[data-genre-block]')];
-      const countEl = document.querySelector('[data-readings-count]');
-      const emptyEl = document.querySelector('[data-readings-empty]');
-      const plural = (n, loc) => (loc === 'uk' ? (n === 1 ? 'текст' : 'тексти') : (n === 1 ? 'text' : 'texts'));
-      const norm = (s) => String(s || '').toLocaleLowerCase('uk').trim();
-      const updateCount = (n) => {
-        if (!countEl) return;
-        const enSpan = countEl.querySelector('[data-loc="en"]');
-        const ukSpan = countEl.querySelector('[data-loc="uk"]');
-        if (enSpan) enSpan.textContent = `${n} ${plural(n, 'en')}`;
-        if (ukSpan) ukSpan.textContent = `${n} ${plural(n, 'uk')}`;
-      };
-      const run = () => {
-        const q = norm(input && input.value);
-        let shown = 0;
-        cards.forEach((c) => {
-          const hit = !q || c.dataset.haystack.includes(q);
-          c.hidden = !hit;
-          if (hit) shown++;
-        });
-        blocks.forEach((b) => {
-          b.hidden = ![...b.querySelectorAll('[data-reading]')].some((c) => !c.hidden);
-        });
-        updateCount(shown);
-        if (emptyEl) emptyEl.hidden = shown !== 0 || !q;
-      };
-      input && input.addEventListener('input', run);
-      run();
-    })();
-  </script>
 </CourseLayout>

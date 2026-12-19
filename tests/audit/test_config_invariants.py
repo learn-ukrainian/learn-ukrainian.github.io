@@ -35,8 +35,9 @@ def test_folk_resolves_to_seminar_thresholds_not_a1() -> None:
     from audit.config import get_level_config
     from audit.parsing import detect_focus, detect_level
 
+    track = "folk"
     fm = "level: FOLK\nphase: FOLK.B\n"
-    fp = "curriculum/l2-uk-en/folk/kalendarna-obriadovist-zvychai/module.md"
+    fp = f"curriculum/l2-uk-en/{track}/fixture-calendar-rites/module.md"
     level_code, module_num, _ = detect_level(fp, fm)
     module_focus = detect_focus(fm, level_code, module_num, "", fp)
 

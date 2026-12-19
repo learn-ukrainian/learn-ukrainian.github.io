@@ -2264,8 +2264,8 @@ def test_offline_bakeoff_tooled_run_firewalls_stray_reviewer_write(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """#4642 (second leak path): the tool-using opencode reviewer must run in an
-    out-of-repo cwd so a stray model write — the observed
-    curriculum/l2-uk-en/folk/status/bakeoff-koliadky-review.json — cannot land in
+    out-of-repo cwd so a stray model write — such as a seminar
+    status/bakeoff-review.json artifact — cannot land in
     the checkout. The no_module_persistence flag (leak 1) only gates our own
     markdown persistence, not the model's own writes; the offline harness for
     leak 1 never exercised a stray write, so this drives one explicitly and

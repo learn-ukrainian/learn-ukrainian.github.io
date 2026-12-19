@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from scripts.readings import generate_readings as gr
 from scripts.readings.generate_readings import (
     CorpusText,
     PrimaryReadingCandidate,
@@ -13,6 +14,54 @@ from scripts.readings.generate_readings import (
 )
 
 pytestmark = pytest.mark.reads_content
+
+
+@pytest.fixture(autouse=True)
+def _fixture_reading_metadata(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        gr,
+        "CURATED_METADATA",
+        {
+            "fixture-winter-carol": {
+                "title": "«Як ще не було початку світа» (космогонічна колядка)",
+                "title_en": '"When the world had no beginning" (cosmogonic carol)',
+                "genre": "Колядка",
+                "order": 20,
+            },
+            "fixture-evening-song": {
+                "title": "«Ой сивая та і зозулечка» (щедрівка з тріадою світил)",
+                "title_en": '"Oh, the grey cuckoo" (shchedrivka with a triad of lights)',
+                "genre": "Щедрівка",
+                "collector": "корпус ukrlib-narod-dumy; збирач не зазначений",
+                "year": "традиційний текст; корпусна дата 1600",
+                "period": "Зимова календарна обрядовість",
+                "excerpt": (
+                    "Щедрівка з образом саду й трьох теремів: місяць відповідає "
+                    "господареві, сонце — господині, а дрібні зірки — дітям."
+                ),
+                "source": (
+                    "Народна творчість; корпус ukrlib-narod-dumy. Текст у суспільному "
+                    "надбанні; подано дослівно за корпусним записом — архаїчні й "
+                    "діалектні форми збережено."
+                ),
+                "intro": (
+                    "Це **повний текст** щедрівки «Ой сивая та і зозулечка», яку "
+                    "розбирають у модулі {links}. Тут збережено корпусний запис із "
+                    "рефреном і приміткою до його повторення."
+                ),
+                "order": 30,
+            },
+        },
+    )
+    monkeypatch.setattr(
+        gr,
+        "SLUG_ALIASES",
+        {
+            "народна творчість::як ще не було початку світа": "fixture-winter-carol",
+            "народна творчість::ой сивая та і зозулечка": "fixture-evening-song",
+            "народна творчість::ой сивая та і зозуленька": "fixture-evening-song",
+        },
+    )
 
 OI_SYVA_TEXT = """ОЙ СИВАЯ ТА І ЗОЗУЛЕЧКА
 
@@ -63,8 +112,8 @@ def test_generate_reading_from_primary_block_and_packet_hint(tmp_path: Path) -> 
 
     summary = generate_for_modules([module_dir], output_dir=output_dir, sources_db=db_path)
 
-    generated = output_dir / "shchedrivka-oi-syvaia-ta-i-zozulechka.mdx"
-    assert [item.slug for item in summary.written] == ["shchedrivka-oi-syvaia-ta-i-zozulechka"]
+    generated = output_dir / "fixture-evening-song.mdx"
+    assert [item.slug for item in summary.written] == ["fixture-evening-song"]
     assert summary.skipped == ()
     text = generated.read_text(encoding="utf-8")
     assert 'title: "«Ой сивая та і зозулечка» (щедрівка з тріадою світил)"' in text
@@ -85,7 +134,7 @@ def test_existing_hand_authored_reading_is_not_clobbered_and_generated_is_idempo
     db_path = _write_sources_db(tmp_path)
     output_dir = tmp_path / "readings"
     output_dir.mkdir()
-    hand_authored = output_dir / "koliadka-yak-shche-ne-bulo.mdx"
+    hand_authored = output_dir / "fixture-winter-carol.mdx"
     hand_authored.write_text("hand-authored\n", encoding="utf-8")
 
     first = generate_for_modules([module_dir], output_dir=output_dir, sources_db=db_path)
@@ -121,11 +170,11 @@ def test_verification_failure_skips_without_writing(tmp_path: Path) -> None:
 
     assert summary.written == ()
     assert summary.skipped[0].reason == "quote verification failed: forced failure"
-    assert not (output_dir / "shchedrivka-oi-syvaia-ta-i-zozulechka.mdx").exists()
+    assert not (output_dir / "fixture-evening-song.mdx").exists()
 
 
 def _write_module(tmp_path: Path, *, include_existing_carol: bool) -> Path:
-    module_dir = tmp_path / "curriculum" / "l2-uk-en" / "folk" / "koliadky-shchedrivky"
+    module_dir = tmp_path / "curriculum" / "l2-uk-en" / "lit" / "fixture-carols"
     module_dir.mkdir(parents=True)
     blocks = []
     if include_existing_carol:

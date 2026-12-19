@@ -76,10 +76,6 @@ Paths below are relative to `docs/prompts/orchestrators/`.
 | File | Durable responsibility | Target / disposition |
 | --- | --- | --- |
 | `bio/suite-orchestrator.md` | Readiness ladder; dossier/plan/wiki dependencies; source tiers; portrait rights; naming; watchlists/holds; HIST alignment; human biography narrative; politically sensitive framing | Split to PREPARE/coordinator `CODE`, BIO `CONFIG`/`POLICY`/`PROMPT`; `RETAIN-EVAL`; do not port legacy QG closure authority |
-| `folk/preflight-readiness-audit-orchestrator.md` | FOLK framing, school-canon test, corpus-bound primary-text target, rights, hosted-reading, and quote provenance | PREPARE `CONFIG`/`POLICY`; `RETAIN-EVAL`, then `DEPRECATE` wrapper |
-| `folk/production-build-orchestrator.md` | Christian-heritage-first framing, primary readings, myth/high-culture components, hosted/link/excerpt decisions, seminar assembly | FOLK build `PROMPT`/`POLICY`/`CONFIG`; `DEPRECATE` wrapper |
-| `folk/quality-audit-orchestrator.md` | Rendered learner-page review; framing, reading, quotation, link, Lesson, and Workbook blockers | PBR FOLK `PROMPT`/`POLICY`; `RETAIN-EVAL`, then `DEPRECATE` wrapper |
-| `folk/remediation-build-orchestrator.md` | Repair order from framing through readings/rights to activities/style; preserve verified archaic/dialectal quotations | Repair `CODE` plus FOLK repair `PROMPT`; `DEPRECATE` wrapper |
 | `hist/suite-orchestrator.md` | Primary historical documents; evidence versus synthesis/historiography/memory; sourced regional perspectives; non-neutral imperial violence | HIST `PROMPT`/`POLICY`; lifecycle mechanics to `CODE`, then `DEPRECATE` suite |
 | `istorio/suite-orchestrator.md` | Competing interpretations and source bases; primary evidence versus historiography/memory artifacts; reject neutral imperial/Soviet authority | ISTORIO `PROMPT`/`POLICY`; `DEPRECATE` suite |
 | `lit/suite-orchestrator.md` | Primary literary text at center; Ukrainian periodization; BIO cross-reference checks; close reading versus history/reception/memory | LIT `PROMPT`/`POLICY`; `DEPRECATE` suite |

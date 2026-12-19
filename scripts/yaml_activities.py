@@ -1413,7 +1413,7 @@ class ActivityParser:
         Guards against a bare string being supplied where a list is expected:
         iterating a string yields one item per CHARACTER, which downstream
         rendered the essay-response «Взаємоперевірка» peer-review as single-letter
-        bullets (koliadky-shchedrivky exemplar bug, 2026-06-19). A non-empty
+        bullets (seminar exemplar bug, 2026-06-19). A non-empty
         string becomes a single-item list; blanks are dropped.
         """
         if value is None:

@@ -73,7 +73,7 @@ def test_base_first_seminar_plan_without_module_is_skipped(
         curriculum_root
         / "plans"
         / "folk"
-        / "rodynna-obriadovist-zvychai.yaml"
+        / "fixture-family-rites.yaml"
     )
     plan_path.parent.mkdir(parents=True)
     plan_path.write_text("phase: base-first\n", encoding="utf-8")
@@ -90,7 +90,7 @@ def test_base_first_seminar_plan_without_module_is_skipped(
             [
                 ModuleTarget(
                     level="folk",
-                    slug="rodynna-obriadovist-zvychai",
+                    slug="fixture-family-rites",
                     local_num=7,
                 )
             ]

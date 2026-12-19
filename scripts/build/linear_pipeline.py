@@ -3796,7 +3796,7 @@ def _inline_prompt_tokens(text: str, token_map: Mapping[str, Any]) -> str:
 
 
 SEMINAR_FOLK_WRITER_RULES_PATH = (
-    PROJECT_ROOT / "scripts" / "build" / "phases" / "linear-write-seminar-folk-rules.md"
+    PROJECT_ROOT / "scripts" / "build" / "phases" / "linear-write-seminar-rules.md"
 )
 
 

@@ -70,7 +70,7 @@ def test_resources_url_resolve_rejects_relative_urls() -> None:
             {
                 "title": "Topic wiki",
                 "role": "reading",
-                "url": "wiki/folk/kupalo",
+                "url": "wiki/periods/fixture-topic",
                 "notes": "прочитай короткий локальний огляд теми",
             }
         ],
@@ -131,7 +131,7 @@ def test_resources_url_resolve_does_not_http_check_relative_refs() -> None:
             {
                 "title": "Topic wiki",
                 "role": "reading",
-                "url": "wiki/folk/zamovliannia-zaklynannia-prymovky",
+                "url": "wiki/periods/fixture-charms",
                 "notes": "прочитай локальний огляд теми",
             }
         ],

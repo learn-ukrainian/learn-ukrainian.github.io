@@ -312,8 +312,36 @@ def generate_landing_page(level: str, curriculum: dict) -> str:
     groups = level_data.get("groups", [])
 
     if not modules:
-        print(f"  ⚠️  No modules found for {level}")
-        return ""
+        if level != "folk":
+            print(f"  ⚠️  No modules found for {level}")
+            return ""
+        config = TRACK_CONFIG[level]
+        track_subtitle = config.get("uk_sub", "")
+        subtitle = f"{track_subtitle} · у підготовці"
+        progress_title = "Стан побудови FOLK"
+        progress_description = "Курс готується до публікації"
+        description = f"{track_subtitle} — курс у підготовці"
+        return f"""---
+title: "{config["title"]}"
+description: "{escape_js_string(description)}"
+template: splash
+---
+
+import LevelLanding from '@site/src/components/LevelLanding';
+
+<LevelLanding
+  client:load
+  level="{level.upper()}"
+  title="{config["uk_title"]}"
+  subtitle="{escape_js_string(subtitle)}"
+  progressTitle="{escape_js_string(progress_title)}"
+  progressDescription="{escape_js_string(progress_description)}"
+  moduleCount={{0}}
+  wordTarget={{{config["word_target"]}}}
+  color="var(--lu-id-{level})"
+  modules={{[]}}
+/>
+"""
 
     validated_groups = validate_module_groups(level, modules, groups)
 

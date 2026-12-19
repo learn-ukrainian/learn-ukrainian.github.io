@@ -344,9 +344,9 @@ def sense_atlas(tmp_path, monkeypatch):
 # The six links GPT-6 Sol verified wrong on #8950 (issue #9002), with the
 # lesson card fields exactly as committed.
 _WRONG_SENSE_CARDS = [
-    ("folk/narodni-tantsi", "Поділля", "Podilia", "власна назва",
+    ("b2/fixture-podilia-1", "Поділля", "Podilia", "власна назва",
      "Поділля в описах козачка пов'язане з жвавою парною драматургією."),
-    ("folk/pysankarstvo", "Поділля", "Podilia", "власна назва",
+    ("b2/fixture-podilia-2", "Поділля", "Podilia", "власна назва",
      "Поділля часто пояснюють через геометричну виразність писанки."),
     ("b2/advanced-conjunctions-ii", "реєстр", "register", "noun",
      "Реєстр визначає, чи пасує бо, оскільки або незважаючи на те що."),

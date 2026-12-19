@@ -429,7 +429,7 @@ def test_push_stage_scans_intermediate_commits_even_with_empty_net_diff(surface_
 @pytest.mark.parametrize("path,refused", [
     ("site/src/content/docs/a1/topic.mdx", True),
     ("site/src/content/readings/topic.mdx", True),
-    ("curriculum/l2-uk-en/folk/topic/module.md", True),
+    ("curriculum/l2-uk-en/a2/topic/module.md", True),
     ("docs/author-notes.md", False),
 ])
 def test_push_stage_enforces_existing_internal_id_learner_filter(surface_repo: Path, path: str, refused: bool) -> None:

@@ -144,7 +144,7 @@ def discovery_dir(tmp_path):
         ],
     }
 
-    with open(discovery_path / "dumy-lytsarski.yaml", "w", encoding="utf-8") as f:
+    with open(discovery_path / "fixture-epics.yaml", "w", encoding="utf-8") as f:
         yaml.dump(discovery_data, f, allow_unicode=True)
 
     # A second discovery file
@@ -156,7 +156,7 @@ def discovery_dir(tmp_path):
         "rag_images": [],
         "rag_literary": [],
     }
-    with open(discovery_path / "zahadky.yaml", "w", encoding="utf-8") as f:
+    with open(discovery_path / "fixture-riddles.yaml", "w", encoding="utf-8") as f:
         yaml.dump(discovery_data_2, f, allow_unicode=True)
 
     return tmp_path / "curriculum" / "l2-uk-en"
@@ -260,7 +260,7 @@ class TestDiscovery:
     def test_load_discovery(self, discovery_dir):
         from wiki.sources import load_discovery
         with patch("wiki.sources.CURRICULUM_DIR", discovery_dir):
-            disc = load_discovery("folk", "dumy-lytsarski")
+            disc = load_discovery("folk", "fixture-epics")
         assert disc is not None
         assert "query_keywords" in disc
         assert len(disc["query_keywords"]) == 6
@@ -316,7 +316,7 @@ class TestDiscovery:
         from wiki.sources import list_discovery_slugs
         with patch("wiki.sources.CURRICULUM_DIR", discovery_dir):
             slugs = list_discovery_slugs("folk")
-        assert slugs == ["dumy-lytsarski", "zahadky"]
+        assert slugs == ["fixture-epics", "fixture-riddles"]
 
     def test_list_discovery_slugs_missing_track(self, discovery_dir):
         from wiki.sources import list_discovery_slugs
@@ -444,7 +444,7 @@ class TestGatherDiscoverySources:
         from wiki.sources import gather_discovery_sources
         with patch("wiki.sources.CURRICULUM_DIR", discovery_dir), \
              patch("wiki.sources.LITERARY_DIR", Path("/nonexistent")):
-            result = gather_discovery_sources("folk", "dumy-lytsarski")
+            result = gather_discovery_sources("folk", "fixture-epics")
         assert "discovery" in result
         assert len(result["literary_chunks"]) == 1
         assert len(result["textbook_chunks"]) == 1
@@ -503,10 +503,10 @@ class TestExtractUkrainianKeywords:
 
 
 class TestLoadFolkMicroGenres:
-    def test_loads_zahadky(self, folk_micro_genres_yaml):
+    def test_loads_riddles(self, folk_micro_genres_yaml):
         from wiki.enrichment import _load_folk_micro_genres
         with patch("wiki.enrichment.PROJECT_ROOT", folk_micro_genres_yaml.parent.parent):
-            chunks = _load_folk_micro_genres("zahadky")
+            chunks = _load_folk_micro_genres("fixture-zahadk-demo")
         assert len(chunks) == 2
         assert "не́бо" in chunks[0]["text"]
         assert chunks[0]["chunk_id"].startswith("folk-micro-")
@@ -514,20 +514,20 @@ class TestLoadFolkMicroGenres:
     def test_loads_prykazky(self, folk_micro_genres_yaml):
         from wiki.enrichment import _load_folk_micro_genres
         with patch("wiki.enrichment.PROJECT_ROOT", folk_micro_genres_yaml.parent.parent):
-            chunks = _load_folk_micro_genres("prykazky-ta-pryslivia")
+            chunks = _load_folk_micro_genres("fixture-prykazky-pryslivia")
         assert len(chunks) == 1  # Deduplicated — both keys map to same genre
         assert "слабіє сила" in chunks[0]["text"]
 
     def test_no_match_returns_empty(self, folk_micro_genres_yaml):
         from wiki.enrichment import _load_folk_micro_genres
         with patch("wiki.enrichment.PROJECT_ROOT", folk_micro_genres_yaml.parent.parent):
-            chunks = _load_folk_micro_genres("dumy-lytsarski")
+            chunks = _load_folk_micro_genres("fixture-epics")
         assert chunks == []
 
     def test_handles_missing_file(self, tmp_path):
         from wiki.enrichment import _load_folk_micro_genres
         with patch("wiki.enrichment.PROJECT_ROOT", tmp_path):
-            chunks = _load_folk_micro_genres("zahadky")
+            chunks = _load_folk_micro_genres("fixture-zahadk-demo")
         assert chunks == []
 
 
@@ -662,14 +662,14 @@ class TestSlugToTopic:
                 ],
             },
         }
-        topic = _slug_to_topic("dumy-lytsarski", "folk", sources_info)
+        topic = _slug_to_topic("fixture-epics", "folk", sources_info)
         assert "Думи лицарські" in topic
         assert "Український фольклор" in topic
 
     def test_falls_back_to_slug(self):
         from wiki.compile import _slug_to_topic
-        topic = _slug_to_topic("dumy-lytsarski", "folk")
-        assert "Dumy Lytsarski" in topic
+        topic = _slug_to_topic("fixture-epics", "folk")
+        assert "Fixture Epics" in topic
         assert "Український фольклор" in topic
 
     def test_falls_back_when_keywords_english_only(self):
@@ -684,15 +684,14 @@ class TestSlugToTopic:
 
 
 class TestDomainMapping:
-    def test_folk_domain_map(self):
+    def test_folk_domain_map(self, monkeypatch):
+        from wiki import domains
         from wiki.compile import _get_domain
-        # Updated for the 27->42 folk SSOT migration (renames/folds + new domain grouping)
-        assert _get_domain("folk", "dumy-nevilnytski-lytsarski") == "folk/genres"
-        assert _get_domain("folk", "koliadky-shchedrivky") == "folk/ritual"
-        assert _get_domain("folk", "kobzarstvo-lirnytstvo") == "folk/genres"
-        assert _get_domain("folk", "prykazky-ta-pryslivia") == "folk/short-forms"
-        assert _get_domain("folk", "narodni-balady") == "folk/lyric"
-        assert _get_domain("folk", "suspilno-pobutovi-pisni") == "folk/lyric"
+        monkeypatch.setitem(domains.FOLK_DOMAIN_MAP, "fixture-epics", "folk/genres")
+        monkeypatch.setitem(domains.FOLK_DOMAIN_MAP, "fixture-ritual", "folk/ritual")
+        assert _get_domain("folk", "fixture-epics") == "folk/genres"
+        assert _get_domain("folk", "fixture-ritual") == "folk/ritual"
+        assert _get_domain("folk", "unmapped-fixture") == "folk"
 
     def test_other_tracks(self):
         from wiki.compile import _get_domain

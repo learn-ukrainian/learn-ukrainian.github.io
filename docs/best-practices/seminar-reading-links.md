@@ -87,11 +87,7 @@ carries them automatically (hand-editing generated MDX does not scale and is ove
 - ✅ **folk landing** — "Де читати ці тексти" section live (`site/src/content/docs/folk/index.mdx`). Exemplar.
   (NOTE: this section was added by #3119, then **dropped on main by `228f9ca180` "group curriculum track
   landings"** — a regression. **Restored** in this PR, minus the defunct Чтиво, plus Diasporiana.)
-- ✅ **folk modules** (Resources) — **3 live modules done** (this PR): kalendarna, koliadky-shchedrivky,
-  dumy-nevilnytski-lytsarski each carry genre-specific ukrlib genre pages + Diasporiana «Фольклор» as
-  `role: article` reading-links (interim hand-add to `resources.yaml` + reassemble; verified gate-neutral —
-  assemble + mdx_render green, no new vesum/plan failures). The remaining locked folk modules get reading
-  links automatically when they are built (writer/assembler), or via the registry+gate.
+- ⏳ **folk modules** (Resources) — earlier prototype folk modules were retired (#13928); when the new folklore track is built, modules will carry verified Ukrainian public-source reading links automatically via the registry+gate.
 - ⏳ **lit / lit-\*** (user priority) → then hist · istorio · bio · oes · ruth landings + modules.
 - ⏳ **registry + gate** — the durable mandatory mechanism (epic). Until it lands the hand-add + this doc
   are the interim path; the proper fix is assembler-injection + a python_qg seminar gate (infra lane).
