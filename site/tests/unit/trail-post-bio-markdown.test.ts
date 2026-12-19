@@ -1,0 +1,255 @@
+// @vitest-environment node
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { loadPublished } from '../../src/trail-post/bio/catalog';
+import {
+  SITE_ORIGIN,
+  htmlToMarkdown,
+  renderBiographyMarkdown,
+  renderLlmsTxt,
+} from '../../src/trail-post/bio/markdown';
+import { GET as getPersonMarkdown, getStaticPaths } from '../../src/pages/bio/[person].md';
+import { GET as getLlmsTxt } from '../../src/pages/llms.txt';
+import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
+
+const ENTRIES_DIR = 'src/data/bio/entries';
+const RAW_HTML_TAG_RE = /<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?>/;
+const RAW_ENTITY_RE = /&(?:amp|lt|gt|quot|apos|nbsp|mdash|ndash|laquo|raquo|#x?[0-9a-fA-F]+);/;
+
+function readAllEntries() {
+  return readdirSync(ENTRIES_DIR)
+    .sort()
+    .map((slug) => ({
+      slug,
+      raw: JSON.parse(readFileSync(join(ENTRIES_DIR, slug, 'entry.json'), 'utf8')) as Record<
+        string,
+        unknown
+      >,
+    }));
+}
+
+function joinPassages(parts: (string | { word: number; label: string })[]) {
+  return parts.map((part) => (typeof part === 'string' ? part : part.label)).join('');
+}
+
+test('published biography markdown twins match entry.json across story, glossary, and sources without raw HTML leaks (defect class: published_bio_markdown_drops_story_glossary_sources_or_leaks_html)', async () => {
+  const published = loadPublished();
+  expect(published.length).toBeGreaterThan(0);
+
+  const staticPaths = getStaticPaths();
+  expect(staticPaths.map((item) => item.params.person)).toEqual(published.map((s) => s.slug));
+
+  for (const pathEntry of staticPaths) {
+    const story = pathEntry.props.story;
+    const response = await getPersonMarkdown({
+      params: pathEntry.params,
+      props: pathEntry.props,
+    } as unknown as Parameters<typeof getPersonMarkdown>[0]);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
+
+    const md = await response.text();
+    expect(md).toContain(`# ${story.title}`);
+    expect(md).toContain(`${story.role} · ${story.period} · ${story.duration}`);
+    expect(md).toContain(`${SITE_ORIGIN}/bio/${story.slug}/`);
+    expect(md).not.toMatch(RAW_HTML_TAG_RE);
+    expect(md).not.toMatch(RAW_ENTITY_RE);
+
+    for (const chapter of story.chapters) {
+      expect(md).toContain(`## Частина ${chapter.number}. ${chapter.title}`);
+      for (const p of chapter.paragraphs) {
+        const expectedText = joinPassages(p.text);
+        const expectedMarker =
+          p.evidenceRefs?.length &&
+          !(p.evidenceRefs.length === 1 && p.evidenceRefs[0] === String(p.n))
+            ? `[${p.n}; джерела: ${p.evidenceRefs.join(', ')}]`
+            : `[${p.n}]`;
+        if (p.verse) {
+          for (const line of expectedText.split('\n').map((l) => l.trim()).filter(Boolean)) {
+            expect(md).toContain(`> ${line}`);
+          }
+          expect(md).toContain(`> ${expectedMarker}`);
+        } else {
+          expect(md).toContain(`${expectedText} ${expectedMarker}`);
+        }
+      }
+    }
+
+    if (story.afterword) {
+      expect(md).toContain(`## ${story.afterword.title}`);
+    }
+
+    expect(md).toContain('## Одне речення');
+    expect(md).toContain(`> ${joinPassages(story.sentence)}`);
+    expect(md).toContain(`— ${story.attribution}`);
+
+    expect(md).toContain('## Словник');
+    for (const entry of story.glossary) {
+      expect(md).toContain(`- **${entry.word}** — ${entry.meaning} (${entry.source})`);
+    }
+
+    expect(md).toContain('## Джерела');
+    for (const source of story.sources) {
+      expect(md).toContain(`### ${source.title}`);
+    }
+    const paragraphsWithEvidence = story.chapters
+      .flatMap((c) => c.paragraphs)
+      .filter((p) => Boolean(p.evidence));
+    if (paragraphsWithEvidence.length > 0) {
+      for (const p of paragraphsWithEvidence) {
+        const plainExcerpt = htmlToMarkdown(p.evidence!, 4).slice(0, 40);
+        expect(md).toContain(plainExcerpt);
+      }
+    }
+    for (const pic of [story.opening, ...story.pictures]) {
+      const creditPlain = htmlToMarkdown(pic.credit);
+      expect(md).toContain(creditPlain);
+    }
+  }
+});
+
+test('all four entry schema variants render cleanly without errors, dropped sections, or raw HTML tags (defect class: bio_markdown_renderer_breaks_or_drops_optional_schema_variants)', () => {
+  const allEntries = readAllEntries();
+  expect(allEntries.map((e) => e.slug)).toEqual(
+    expect.arrayContaining([
+      'danylo-romanovych',
+      'vasyl-stus',
+      'ivan-franko',
+      'hryhorii-skovoroda',
+    ]),
+  );
+
+  for (const { slug, raw } of allEntries) {
+    const story = storySchema.parse(raw);
+    validateReferences(story);
+    const md = renderBiographyMarkdown(story, slug);
+
+    expect(md).toContain(`# ${story.title}`);
+    expect(md).not.toMatch(RAW_HTML_TAG_RE);
+    expect(md).not.toMatch(RAW_ENTITY_RE);
+    expect(md).not.toContain('[](');
+
+    if (story.afterword) {
+      expect(md).toContain(`## ${story.afterword.title}`);
+    }
+    if (story.world?.length) {
+      expect(md).toContain('## Тим часом у світі');
+    }
+    if (story.media?.length) {
+      expect(md).toContain('## Записи');
+    }
+    if (story.reading?.length) {
+      expect(md).toContain('## Читати далі');
+    }
+    if (story.sentenceNote?.length) {
+      for (const noteBlock of story.sentenceNote) {
+        expect(md).toContain(htmlToMarkdown(noteBlock, 3));
+      }
+    }
+    if (story.exercises?.length) {
+      expect(md).toContain('## Після розповіді');
+    } else {
+      expect(md).not.toContain('## Після розповіді');
+    }
+
+    for (const entry of story.glossary) {
+      expect(md).toContain(`- **${entry.word}** — ${entry.meaning}`);
+    }
+    for (const source of story.sources) {
+      expect(md).toContain(`### ${source.title}`);
+    }
+  }
+});
+
+test('unpublished entries are excluded from person markdown static paths and from llms.txt (defect class: unpublished_biography_draft_leaks_into_markdown_endpoint_or_llms_txt)', async () => {
+  const allEntries = readAllEntries();
+  const publishedSlugs = new Set(
+    allEntries.filter((e) => e.raw.published === true).map((e) => e.slug),
+  );
+  const unpublishedEntries = allEntries.filter((e) => e.raw.published !== true);
+
+  const pathSlugs = getStaticPaths().map((p) => p.params.person);
+  expect(new Set(pathSlugs)).toEqual(publishedSlugs);
+
+  const llmsResponse = await getLlmsTxt({} as unknown as Parameters<typeof getLlmsTxt>[0]);
+  expect(llmsResponse.status).toBe(200);
+  expect(llmsResponse.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+  const llmsBody = await llmsResponse.text();
+
+  for (const draft of unpublishedEntries) {
+    expect(pathSlugs).not.toContain(draft.slug);
+    expect(llmsBody).not.toContain(draft.slug);
+    expect(llmsBody).not.toContain(String(draft.raw.title));
+  }
+
+  // Also verify with a synthetic directory mixing published=true and published=false entries.
+  const temp = mkdtempSync(join(tmpdir(), 'bio-md-unpublished-'));
+  try {
+    const sample = JSON.parse(
+      readFileSync(join(ENTRIES_DIR, 'danylo-romanovych', 'entry.json'), 'utf8'),
+    ) as Record<string, unknown>;
+    mkdirSync(join(temp, 'published-life'), { recursive: true });
+    writeFileSync(
+      join(temp, 'published-life', 'entry.json'),
+      JSON.stringify({ ...sample, published: true, person: 10, title: 'Опублікований життєпис' }),
+    );
+    mkdirSync(join(temp, 'secret-draft'), { recursive: true });
+    writeFileSync(
+      join(temp, 'secret-draft', 'entry.json'),
+      JSON.stringify({ ...sample, published: false, person: 55, title: 'Чернетка життєпису' }),
+    );
+    const loaded = loadPublished(temp, { order: [10, 55], passages: [] });
+    expect(loaded.map((s) => s.slug)).toEqual(['published-life']);
+    const rendered = renderLlmsTxt(loaded);
+    expect(rendered).toContain(`${SITE_ORIGIN}/bio/published-life.md`);
+    expect(rendered).not.toContain('secret-draft');
+    expect(rendered).not.toContain('Чернетка життєпису');
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test('llms.txt follows the llms.txt convention and matches loadPublished order and titles (defect class: llms_txt_format_order_or_url_mismatch)', async () => {
+  const published = loadPublished();
+  const response = await getLlmsTxt({} as unknown as Parameters<typeof getLlmsTxt>[0]);
+  const body = await response.text();
+  const lines = body.trimEnd().split('\n');
+
+  expect(lines[0]).toMatch(/^# .+/);
+  expect(lines.some((line) => line.startsWith('> '))).toBe(true);
+  expect(lines).toContain('## Biographies');
+
+  const bulletLines = lines.filter((line) => line.startsWith('- ['));
+  expect(bulletLines).toHaveLength(published.length);
+
+  published.forEach((story, index) => {
+    const expectedLine = `- [${story.title}](${SITE_ORIGIN}/bio/${story.slug}.md): ${story.role} · ${story.period} · ${story.duration} ([HTML](${SITE_ORIGIN}/bio/${story.slug}/))`;
+    expect(bulletLines[index]).toBe(expectedLine);
+  });
+});
+
+test('htmlToMarkdown converts inline formatting, links, entities, tables, lists, and strips decorative SVG cleanly (defect class: html_to_markdown_corrupts_inline_markup_entities_or_tables)', () => {
+  const fragment = [
+    '<p>Цитата: <em>курсив</em>, <strong>жирний</strong>, <mark>виділення</mark>, <code>code_id</code>, <a href="https://example.org/a?x=1&amp;y=2">посилання &laquo;тест&raquo; &mdash; тут</a>.</p>',
+    '<p><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M0 0"></path></svg><button class="word">домовині</button> і <a href="#updates">Джерела про дітей ↗</a>.</p>',
+    '<table><thead><tr><th>Рік</th><th>Подія</th></tr></thead><tbody><tr><td>1253</td><td>Коронація <em>Данила</em></td></tr></tbody></table>',
+    '<ul><li>Перший<ul><li>Вкладений</li></ul></li><li><q>Дай Галич!</q><span class="src-w">Літопис руський, 1989</span><span class="src-id">Номер: <code>c0104</code></span></li></ul>',
+    '<figure><figcaption>Дмитро Дорошенко<span>1932</span></figcaption><blockquote><p>Цитата.</p></blockquote></figure>',
+  ].join('\n');
+
+  const md = htmlToMarkdown(fragment, 3);
+  expect(md).toContain(
+    'Цитата: *курсив*, **жирний**, **виділення**, `code_id`, [посилання «тест» — тут](https://example.org/a?x=1&y=2).',
+  );
+  expect(md).toContain('домовині і Джерела про дітей.');
+  expect(md).toContain('| Рік | Подія |\n| --- | --- |\n| 1253 | Коронація *Данила* |');
+  expect(md).toContain('- Перший\n\n  - Вкладений');
+  expect(md).toContain('- «Дай Галич!» — Літопис руський, 1989 — Номер: `c0104`');
+  expect(md).toContain('**Дмитро Дорошенко (1932)**');
+  expect(md).not.toContain('Дорошенко1932');
+  expect(md).not.toMatch(RAW_HTML_TAG_RE);
+  expect(md).not.toMatch(RAW_ENTITY_RE);
+});
