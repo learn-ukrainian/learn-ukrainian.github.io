@@ -290,8 +290,8 @@ passes silently and never invents a value.
   needs exist (reading speed, per-type activity time), it is not computed either, and the
   validator reports `not_checked: minutes_constants_undefined`. A `minutes` key in a plan fails.
 - **`word_target`** is optional deprecated legacy metadata. If present, it is a positive integer;
-  it has no default and is ignored by all gates, not a minimum. Lessons are sized by job and
-  content, using about 45 minutes of total learner work as guidance, never a quota.
+  it has no default and is ignored by all gates. Scope the lesson to what the learner needs to
+  do its one stated job. Include a related extension only when it serves that job.
 - **Structured activity declarations (#9541, decision #9540).** The schema gives optional shape,
   just as for `error_refs`; the validator owns requiredness. Presence, including `[]`, is authoritative
   for that field. `focus` remains writer/reviewer guidance and cannot override a declaration; gates
@@ -355,7 +355,7 @@ passes silently and never invents a value.
 A tutor reacts to the learner's actual sentences; a lesson must anticipate them and cannot ask back. This table is design guidance for plan and activity authors; it adds no writer scope beyond what the plan specifies.
 
 | Tutor behaviour | Pre-generated lesson equivalent |
-|---|---|
+| --- | --- |
 | "Природніше сказати" on the learner's own error | Anticipated-error notes ("Типова помилка -> правильно + чому") only where the plan carries evidence of real learner errors (UA-GEC via search_ua_gec_errors, plan known-difficulty notes); never invented errors |
 | "Як кажуть носії" upgrade + a question that makes the learner use it | A planned production activity whose answer key requires the new expression |
 | Immediate feedback | Answer keys with a one-line reason per wrong option where the activity schema has a field for it |
@@ -406,8 +406,9 @@ coverage; the rendered report counts workbook tasks actually rendered and playab
 reports help the reviewer judge variety and volume; a type count by itself is not variety.
 For a mapped v1 module, show v1 workbook activities and response opportunities beside the
 fresh totals. A reduction needs a stated reason in the plan review; it is not an automatic gate.
-No numeric word, activity, item or time quota applies. The reviewer judges objective coverage
-and job adequacy; about 45 minutes of total learner work is guidance (R-01/R-04).
+The reviewer judges whether the planned teaching and proportionate practice enable the
+learner to do the stated job (R-01/R-04). Activity counts and response opportunities
+describe the practice provided.
 
 The draft report's response unit is fixed by type; the plan report cannot count the units that
 depend on draft items. This table describes the A1 types and the shared counting rule where
@@ -630,36 +631,38 @@ form for that word; a writer held to listed forms cannot write natural Ukrainian
 
 ## 5. What the lesson writer receives (R-26)
 
-**r9:** what the writer *returns*, the style card, the resolver, the gap procedure and the verification pass are the writer contract, [`fresh-build-writer-contract.md`](fresh-build-writer-contract.md) (#8431 r3). The four inputs below are unchanged for A2–B2; A1 adds one labelled input (below).
+**Proposed revision under #7994.** The [writer contract](fresh-build-writer-contract.md)
+specifies the one-page brief, selected voice example, structured return and verification
+pass. Designated approval and implementation of the brief remain separate steps.
+Section 7 preserves the historical decisions verbatim. For this proposal, apply the
+one-job sizing rule in §2a and keep practice proportionate to that job.
 
-Exactly four things: the lesson's plan entry; the evidence records that entry cites; the learner
-state for that position (planned state as §4 defines it, held as word-store ids) with the
-immersion rule for it; the fixed style card (ULP practices, voice,
-four tabs). Not the other lessons' plans, not the whole pack, not any earlier edition — except, at
-A1, the labelled old blocks below.
+The engine prepares one page for one job. It gives the writer the intended learner and
+the learner's starting point, the scene or context, what the learner should be able to do,
+the checked examples, meanings and recordings needed for that job, the selected voice
+example, and the position's immersion and required learning support. For a recap, base
+the teaching material on the built lessons `1..N−1` of that module.
 
-**A1 adapt mode (`dec-021`, 2026-12-07; governing plan replaced by `dec-022`, 2026-12-15; requirements "A1 adapt mode").**
-On 2026-12-15 (`dec-022`), [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count)
-and [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) replaced [`a1-cut-plan.md`](a1-cut-plan.md)
-(`dec-021`) as the plans in force; building under the new plan has not started and `/a1-v1/` stays published.
-The adapt-mode input, writing, review and safety rules below stay in force until a change to them is
-separately approved (`plans/general-plan-v4.md` §7 proposes trial rule changes; it does not enact them).
-Under those rules, an A1
-lesson's writer also receives, as one labelled input, the old A1 module blocks
-(`curriculum/l2-uk-en/a1-v1/`) of that lesson's block selection, with its fix list, both fixed by
-the phase's review of the cut map (originally [`a1-cut-plan.md`](a1-cut-plan.md) §5, now replaced as the plan in force by `plans/a1-plan-v4.md`); the entry
-gives the lesson's job and scope. Nothing
-else from the earlier edition is an input. This qualifies §7 decision 4 ("Start clean") for A1
-lesson material only: no v1 plan is converted, v1 plans stay on disk as the record of `/a1-v1/` and
-the engine never reads them; adapting named lesson blocks is not converting a plan. Citations taken
-from old material are still re-verified through the MCP before use (R-11). How the engine carries
-the cut map, the lineage per block and the input hash is the adapt-mode design
-(`docs/epics/fresh-build-a1-adapt-mode.md`, landing with the engine change).
+The approved plan, source inventory, coverage and sequence rules, original block references
+and repair evidence stay with assembly and full-context review. The engine pins the brief
+and voice example to the approved inputs, maps the exposed references to the existing
+`lesson-draft-v1` slots and records, and verifies the returned draft under the existing
+schema, lock, structure and evidence checks. The plan and existing build gates retain
+authority.
 
-The recap writer additionally receives the **built** lessons `1..N−1` of the same module — this is
-the only place built lessons of this edition are an input, and only within the module being
-built. (The A1 labelled old blocks above are source input from the earlier edition, not built
-lessons.)
+**A1 adaptation.** `dec-021` established adapt mode. On 2026-12-15, `dec-022` replaced
+[`a1-cut-plan.md`](a1-cut-plan.md) with
+[`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count)
+and [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) as the plans in force.
+At that decision, building under the new plans had yet to start and `/a1-v1/` stayed published.
+The existing adapt-mode writing, review and safety rules apply until a change is separately
+approved. Section 7 of the general plan records proposed trial changes.
+The proposed brief exposes checked material from the phase-approved selection. Assembly
+and review retain the original blocks and references, per-block lineage, fix list and input
+hash ([adapt-mode design](fresh-build-a1-adapt-mode.md)). Re-verify citations from old material
+through the MCP (R-11). Correct factual lines using checked evidence or cut them where the
+job allows. Track the repair in review. Adapting approved blocks preserves the rule that
+v1 plans stay as historical records outside the fresh engine.
 
 ## 6. Gates implied (all deterministic unless stated)
 
@@ -674,7 +677,7 @@ lessons.)
 | practice | the generated deck contains every `practice` item of the lesson plan and nothing outside the lesson's inventory + learner state |
 | atlas-link | every core lemma resolves to an Atlas entry; a miss triggers Atlas enrichment and is reported, never linked blind (R-34) |
 | immersion | existing structural gates, keyed by learner position |
-| review | cross-family content review (LLM) — the only non-deterministic gate; specified in full by the review contracts, [`fresh-build-review-contracts.md`](fresh-build-review-contracts.md) (#8430 r4): one task per lesson, receipts for every language claim, an active validator, a seeded-defect measurement of every reviewer seat, the settle step, the fix loop with its budgets |
+| review | cross-family content review (LLM) — the only non-deterministic gate; specified in full by the review contracts, [`fresh-build-review-contracts.md`](fresh-build-review-contracts.md) (#8430 r4): the independent fresh-learner check first, then full-context language review with receipts for every language claim, an active validator, a seeded-defect measurement of every reviewer seat, the settle step, the fix loop with its budgets |
 
 ## 7. Design decisions (operator accepted the driver's recommendations, 2026-09-21)
 
