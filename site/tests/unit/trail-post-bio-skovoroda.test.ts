@@ -1,18 +1,15 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import sharp from 'sharp';
 import { afterAll, expect, test } from 'vitest';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
+import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
-import danylo from '../../src/data/bio/entries/danylo-romanovych/entry.json';
-import stus from '../../src/data/bio/entries/vasyl-stus/entry.json';
 import original from '../../src/data/bio/entries/hryhorii-skovoroda/entry.json';
 import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
 
@@ -31,47 +28,111 @@ afterAll(async () => {
   await Promise.all(windows.map((window) => window.happyDOM.abort()));
 });
 
-test('unpublished Hryhorii Skovoroda entry stays hidden from public catalog while preserving person 55 and /bio/hryhorii-skovoroda/ when published (defect class: unpublished_skovoroda_leaks_into_published_catalog)', () => {
-  expect(original.published).toBe(false);
+test('published Hryhorii Skovoroda entry appears in catalog at person 55 with /bio/hryhorii-skovoroda/, static route, and Danylo 3-paragraph pair passage (defect class: published_skovoroda_missing_from_catalog_routes_or_danylo_pair_passage)', async () => {
+  expect(original.published).toBe(true);
   expect(original.person).toBe(55);
   expect(series.order).toContain(55);
   expect(people).toContainEqual({ n: 55, name: 'Григорій Сковорода' });
 
-  const { entries } = catalog();
-  expect(entries.some((entry) => entry.person === 55 || entry.slug === 'hryhorii-skovoroda')).toBe(
-    false,
-  );
-  expect(getStaticPaths().map((route) => route.params.person)).not.toContain('hryhorii-skovoroda');
-
-  const temp = mkdtempSync(join(tmpdir(), 'bio-skovoroda-'));
-  try {
-    const writeEntry = (slug: string, data: unknown) => {
-      mkdirSync(join(temp, slug), { recursive: true });
-      writeFileSync(join(temp, slug, 'entry.json'), JSON.stringify(data));
-    };
-    writeEntry('danylo-romanovych', { ...danylo, published: true });
-    writeEntry('hryhorii-skovoroda', { ...original, published: true });
-    writeEntry('vasyl-stus', { ...stus, published: true });
-
-    const published = loadPublished(temp);
-    expect(published.map((entry) => [entry.person, entry.slug])).toEqual([
-      [10, 'danylo-romanovych'],
-      [55, 'hryhorii-skovoroda'],
-      [165, 'vasyl-stus'],
-    ]);
-    expect(published[0].next).toMatchObject({
-      title: 'Григорій Сковорода',
-      href: '/bio/hryhorii-skovoroda/',
-    });
-    expect(published[0].next?.body).toHaveLength(3);
-    expect(published[1].next).toEqual({
-      title: 'Василь Стус',
-      href: '/bio/vasyl-stus/',
-      body: undefined,
-    });
-  } finally {
-    rmSync(temp, { recursive: true });
+  // Independent oracle from raw entry files and series.json (does not hardcode other published slugs).
+  const publishedOnDisk = new Map<number, { slug: string; title: string; person: number }>();
+  for (const slug of readdirSync('src/data/bio/entries').sort()) {
+    const data = JSON.parse(
+      readFileSync(join('src/data/bio/entries', slug, 'entry.json'), 'utf8'),
+    ) as { published: boolean; person: number; title: string };
+    if (!data.published) continue;
+    expect(
+      series.order,
+      `published entry ${slug} (${data.person}) missing from series.json`,
+    ).toContain(data.person);
+    publishedOnDisk.set(data.person, { slug, title: data.title, person: data.person });
   }
+  const orderedPublished = series.order.flatMap((id) => {
+    const entry = publishedOnDisk.get(id);
+    return entry ? [entry] : [];
+  });
+  const skovorodaIndex = orderedPublished.findIndex((entry) => entry.person === 55);
+  expect(skovorodaIndex).toBeGreaterThan(-1);
+
+  const { entries } = catalog();
+  expect(entries.map((entry) => entry.person)).toEqual(
+    orderedPublished.map((entry) => entry.person),
+  );
+  const skovoroda = entries[skovorodaIndex];
+  expect(skovoroda).toMatchObject({
+    person: 55,
+    slug: 'hryhorii-skovoroda',
+    title: 'Григорій Сковорода',
+  });
+  expect('/bio/' + skovoroda.slug + '/').toBe('/bio/hryhorii-skovoroda/');
+
+  const danyloEntry = entries.find((entry) => entry.person === 10);
+  expect(danyloEntry?.next).toMatchObject({
+    title: 'Григорій Сковорода',
+    href: '/bio/hryhorii-skovoroda/',
+  });
+  expect(danyloEntry?.next?.body).toHaveLength(3);
+
+  const expectedNext = orderedPublished[skovorodaIndex + 1];
+  expect(expectedNext).toBeDefined();
+  const expectedNextHref = '/bio/' + expectedNext.slug + '/';
+  const expectedNextLabel = 'Далі — ' + expectedNext.title;
+  const expectedNextPassage = series.passages.find(
+    (passage) => passage.from === 55 && passage.to === expectedNext.person,
+  );
+  expect(skovoroda.next).toEqual({
+    title: expectedNext.title,
+    href: expectedNextHref,
+    body: expectedNextPassage?.body,
+  });
+
+  const routes = getStaticPaths();
+  expect(routes.map((route) => route.params.person)).toContain('hryhorii-skovoroda');
+
+  const danyloRoute = routes.find((route) => route.params.person === 'danylo-romanovych');
+  const skovorodaRoute = routes.find((route) => route.params.person === 'hryhorii-skovoroda');
+  expect(danyloRoute).toBeDefined();
+  expect(skovorodaRoute).toBeDefined();
+
+  const container = await AstroContainer.create();
+  const danyloHtml = await container.renderToString(PersonPage as any, {
+    props: danyloRoute!.props,
+  });
+  const danyloDoc = parseHtml(danyloHtml).document;
+  const danyloClosingLink = danyloDoc.querySelector('.notes > h2#next a');
+  expect(danyloClosingLink?.textContent?.trim()).toBe('Далі — Григорій Сковорода');
+  expect(danyloClosingLink?.getAttribute('href')).toBe('/bio/hryhorii-skovoroda/');
+  const nextSiblings = (doc: Window['document']) => {
+    const paragraphs: string[] = [];
+    for (
+      let el = doc.querySelector('.notes > h2#next')?.nextElementSibling;
+      el;
+      el = el.nextElementSibling
+    ) {
+      if (el.tagName === 'P') paragraphs.push(el.textContent?.trim() ?? '');
+    }
+    return paragraphs;
+  };
+  expect(nextSiblings(danyloDoc)).toHaveLength(3);
+  const danyloIndexLinks = [...danyloDoc.querySelectorAll('#index a[href^="/bio/"]')];
+  expect(danyloIndexLinks).toHaveLength(1);
+  expect(danyloIndexLinks[0].textContent?.trim()).toBe('Далі — Григорій Сковорода');
+  expect(danyloIndexLinks[0].getAttribute('href')).toBe('/bio/hryhorii-skovoroda/');
+
+  const skovorodaHtml = await container.renderToString(PersonPage as any, {
+    props: skovorodaRoute!.props,
+  });
+  const skovorodaDoc = parseHtml(skovorodaHtml).document;
+  const skovorodaClosingLink = skovorodaDoc.querySelector('.notes > h2#next a');
+  expect(skovorodaClosingLink?.textContent?.trim()).toBe(expectedNextLabel);
+  expect(skovorodaClosingLink?.getAttribute('href')).toBe(expectedNextHref);
+  expect(nextSiblings(skovorodaDoc)).toHaveLength(
+    expectedNextPassage ? expectedNextPassage.body.length : 0,
+  );
+  const skovorodaIndexLinks = [...skovorodaDoc.querySelectorAll('#index a[href^="/bio/"]')];
+  expect(skovorodaIndexLinks).toHaveLength(1);
+  expect(skovorodaIndexLinks[0].textContent?.trim()).toBe(expectedNextLabel);
+  expect(skovorodaIndexLinks[0].getAttribute('href')).toBe(expectedNextHref);
 });
 
 test('entry without exercises is accepted by schema, renders without practice fold or dead index link, and initializes reader without crashing (defect class: entry_without_exercises_rejected_or_crashes_reader)', async () => {
