@@ -872,6 +872,36 @@
   #proof {
     width: min(92%, 660px);
   }
+  @media (width > 1180px) {
+    .reader {
+      grid-template-columns: minmax(0, 650px) minmax(295px, 1fr);
+    }
+    /* Keep the sticky map's navigation in view as its column grows. */
+    .geo {
+      max-height: min(55vh, 100dvh - var(--nav) - 14rem);
+    }
+    .notes {
+      max-width: none;
+    }
+    .notes :is(p, li, blockquote) {
+      max-width: 750px;
+    }
+    .dates {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+      column-gap: 3rem;
+      border-left: 0;
+    }
+    .relics {
+      grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    }
+    .real:first-child {
+      grid-column: auto;
+    }
+    .real:first-child img {
+      aspect-ratio: 1.6;
+    }
+  }
   @media (max-width: 1180px) {
     .reader {
       width: calc(100% - 7rem);
@@ -1087,8 +1117,6 @@
   }
   .plate {
     position: relative;
-    max-width: 480px;
-    margin: auto;
   }
   .plate img {
     position: absolute;

@@ -142,6 +142,46 @@ test('public output cannot leak draft story text, fixture assets or unchecked ti
   for (const signal of signals) expect(index).not.toContain(signal);
 });
 
+// The design stacks the map through tablet size. On wide screens the map
+// takes the extra space while the story keeps its reading measure.
+for (const [width, coverInset, readerInset, notesInset, proseWidth] of [
+  [390, 20, 20, 20, 350],
+  [768, 20, 44, 20, 680],
+  [1024, 20, 56, 137, 500.56],
+  [1440, 56, 56, 56, 650],
+  [1920, 56, 56, 56, 650],
+  [2560, 56, 56, 56, 650],
+]) {
+  test(`biography layout container narrower than the design at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/bio/danylo-romanovych/');
+    await page.evaluate(() => document.fonts.ready);
+    const box = (selector: string) =>
+      page.locator(selector).evaluate((el) => {
+        const { left, right, width } = el.getBoundingClientRect();
+        return { left, right, width };
+      });
+    for (const [selector, inset] of [
+      ['.cover', 0],
+      ['.bar', coverInset],
+      ['.title', coverInset],
+      ['.reader', readerInset],
+      ['#years', notesInset],
+      ['#sources', notesInset],
+    ] as const) {
+      const { left, right } = await box(selector);
+      expect.soft(left, selector).toBeCloseTo(inset);
+      expect.soft(right, selector).toBeCloseTo(width - inset);
+    }
+    const prose = await box('#a1 p');
+    expect(prose.left).toBeCloseTo(readerInset);
+    expect(prose.width).toBeCloseTo(proseWidth, 1);
+    expect((await box('#map')).right).toBeCloseTo(width - readerInset);
+    expect((await box('.plate')).width).toBeCloseTo((await box('.front')).width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
 test('Danylo’s HTML and Markdown cite public sources without leaking record IDs or workflow notes', async ({
   page,
 }) => {
