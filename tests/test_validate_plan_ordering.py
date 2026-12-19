@@ -66,3 +66,10 @@ def test_bio_priority_a_pending_plan_boundary_prevents_missing_plan_regressions(
     assert "[bio] MISSING: marusia-churai.yaml (seq 410) has no plan file" in issues
     assert "[bio] MISSING: unregistered-future-bio.yaml (seq 458) has no plan file" in issues
     assert not any(f"(seq {seq})" in issue for seq in range(411, 458) for issue in issues)
+
+    lit_dir = tmp_path / "plans" / "lit"
+    lit_dir.mkdir(parents=True)
+    lit_issues, lit_fixes = validate_plan_ordering.validate_track("lit", slugs[:411])
+
+    assert lit_fixes == 0
+    assert "[lit] MISSING: kniaz-oleh.yaml (seq 411) has no plan file" in lit_issues
