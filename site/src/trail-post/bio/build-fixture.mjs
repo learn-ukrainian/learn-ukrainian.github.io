@@ -19,8 +19,10 @@ export function buildFixture({ realTimeline = false } = {}) {
   symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
   for (const path of [
     'pages/bio',
+    'pages/whats-new',
     'data/bio/retired.mjs',
     'data/bio/series.json',
+    'data/whats-new.json',
     realTimeline ? 'data/bio/entries' : 'data/bio/entries/danylo-romanovych',
     'data/arc-a1.json',
     'trail-post',
@@ -41,7 +43,7 @@ export function buildFixture({ realTimeline = false } = {}) {
     for (const slug of readdirSync(entriesDir).sort()) {
       const file = join(entriesDir, slug, 'entry.json');
       const entry = JSON.parse(readFileSync(file, 'utf8'));
-      save(file, { ...entry, published: true });
+      save(file, { whats_new: original.whats_new, ...entry, published: true });
     }
     cpSync('src/data/bio/people.json', join(data, 'people.json'));
     const timeline = JSON.parse(readFileSync('src/data/bio/timeline.json', 'utf8'));
@@ -72,6 +74,7 @@ function addTestReaders(data, first, original, save) {
   save(join(second, 'entry.json'), {
     published: true,
     person: 900,
+    whats_new: { ...original.whats_new, en_title: 'Test reader' },
     title: 'Test reader',
     role: 'Fixture',
     period: 'II',

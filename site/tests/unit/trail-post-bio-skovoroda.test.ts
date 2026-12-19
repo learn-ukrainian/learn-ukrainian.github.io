@@ -50,7 +50,7 @@ test('unpublished Hryhorii Skovoroda entry stays hidden from public catalog whil
       writeFileSync(join(temp, slug, 'entry.json'), JSON.stringify(data));
     };
     writeEntry('danylo-romanovych', { ...danylo, published: true });
-    writeEntry('hryhorii-skovoroda', { ...original, published: true });
+    writeEntry('hryhorii-skovoroda', { ...original, published: true, whats_new: danylo.whats_new });
     writeEntry('vasyl-stus', { ...stus, published: true });
 
     const published = loadPublished(temp);

@@ -31,6 +31,7 @@ const steps = [
         <p>{CHROME_STRINGS.uk['level.bio.desc']}</p>
         {!entries.length && <p class="notice">Готуємо перші розповіді про людей, які творили історію України.</p>}
         {entries.length > 0 && <a class="read" href={'/bio/' + entries[0].slug + '/'}>Читати · {entries[0].title} →</a>}
+        <a class="news" href="/whats-new/">{CHROME_STRINGS.uk['nav.whatsNew']} / <span lang="en">{CHROME_STRINGS.en['nav.whatsNew']}</span></a>
       </div>
       <figure>
         <img class="scene" src={day} data-night={night} width="600" height="400" alt="" loading="lazy" />
@@ -79,6 +80,7 @@ const steps = [
   .entrance p {font:1.5rem/1.35 var(--serif);margin-bottom:1.5rem}
   .entrance .notice {font:1.05rem/1.55 var(--sans);max-width:35ch;color:var(--soft);border-left:3px solid var(--metal);padding-left:1rem;margin-bottom:0}
   figure {margin:0}
+  .news {display:block;width:fit-content;margin-top:1rem;font-weight:600}
   .scene {display:block;width:100%;height:auto;border-radius:50% 50% .55rem .55rem / 16% 16% .55rem .55rem;box-shadow:0 .6rem 1rem var(--tp-shadow)}
   figcaption {margin:.8rem auto 0;max-width:48ch;text-align:center;color:var(--soft);font-size:.85rem;line-height:1.5;text-wrap:balance}
   figcaption a {color:inherit}

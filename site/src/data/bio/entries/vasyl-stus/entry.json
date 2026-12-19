@@ -1,5 +1,11 @@
 {
   "published": true,
+  "whats_new": {
+    "published": "2026-12-18T18:42:45Z",
+    "en_title": "Vasyl Stus",
+    "uk": "Як малий Василь пішов до школи без відома матері? Про це вона довідалася від учительки.",
+    "en": "How did young Vasyl start school without his mother knowing? She found out from his teacher."
+  },
   "person": 165,
   "title": "Василь Стус",
   "role": "Поет",
@@ -12,7 +18,7 @@
     "height": 368,
     "alt": "Пам’ятник Василеві Стусу у Вінниці",
     "caption": "Пізніший пам’ятник Василеві Стусу у Вінниці. <br><a href=\"https://commons.wikimedia.org/?curid=176819611\">Shev.vl.vas (2024)</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>",
-    "credit": "<a href=\"https://commons.wikimedia.org/?curid=176819611\">Shev.vl.vas</a> · 5 July 2024 · Creative Commons Attribution-Share Alike 4.0 International"
+    "credit": "<span lang=\"en\"><a href=\"https://commons.wikimedia.org/?curid=176819611\">Shev.vl.vas</a> · 5 July 2024 · Creative Commons Attribution-Share Alike 4.0 International</span>"
   },
   "chapters": [
     {
