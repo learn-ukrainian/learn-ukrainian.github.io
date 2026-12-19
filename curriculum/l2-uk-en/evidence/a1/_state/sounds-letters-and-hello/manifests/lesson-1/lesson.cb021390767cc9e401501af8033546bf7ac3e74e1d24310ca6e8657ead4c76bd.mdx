@@ -1,0 +1,490 @@
+---
+title: "Перші літери, перші слова"
+description: ""
+sidebar:
+  order: 1
+  label: "01. Перші літери, перші слова"
+pipeline: v7
+build_status: draft
+evidence:
+  lesson_entry_sha256: "d888d51145ec21016da1c70a1d760f462efa4c9d9dd9e853297f94ec3795a613"
+immersion: "a1-m01-03"
+job: "Greet someone, ask how they are, share names in a short casual conversation, and sound out short syllables and words built from your first twelve Ukrainian letters."
+prev: "/a1/sounds-letters-and-hello/"
+next: "/a1/sounds-letters-and-hello/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import ClipPlayer from '@site/src/components/ClipPlayer';
+import PhraseTable from '@site/src/components/PhraseTable';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Listen to John and Olena meet for the first time, following each recorded line alongside its English meaning.
+
+<DialogueBox
+  client:only="react"
+  title="Діалог"
+  exchanges={JSON.parse('[{"speaker":"Джон","text":"До́брий день.","translationEn":"Hello.","audioUrl":"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3","audioStart":0.0,"audioEnd":1.28,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/ph-essential/"},{"speaker":"Олена","text":"До́брий день.","translationEn":"Hello.","audioUrl":"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=184.74,185.43","audioStart":184.74,"audioEnd":185.43,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/episode3/"},{"speaker":"Джон","text":"Як спра́ви?","translationEn":"How are you?","audioUrl":"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=226.10,227.25","audioStart":226.1,"audioEnd":227.25,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/episode3/"},{"speaker":"Олена","text":"Непога́но.","translationEn":"Not bad.","audioUrl":"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=187.71,188.59","audioStart":187.71,"audioEnd":188.59,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/episode3/"},{"speaker":"Олена","text":"А у вас?","translationEn":"And how about you?","audioUrl":"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=239.8,240.69","audioStart":239.8,"audioEnd":240.69,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/episode3/"},{"speaker":"Джон","text":"Ду́же до́бре.","translationEn":"Very good.","audioUrl":"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=190.05,190.99","audioStart":190.05,"audioEnd":190.99,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/episode3/"},{"speaker":"Джон","text":"Як вас зва́ти?","translationEn":"What is your name? (formal)","audioUrl":"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3","audioStart":0.0,"audioEnd":1.44,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/ph-essential/"},{"speaker":"Олена","text":"Оле́на.","translationEn":"Olena.","audioUrl":"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=193.77,194.31","audioStart":193.77,"audioEnd":194.31,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/episode3/"},{"speaker":"Олена","text":"А вас?","translationEn":"And you? (formal, name)","audioUrl":"https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=186.1,186.99","audioStart":186.1,"audioEnd":186.99,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/fmu21/"},{"speaker":"Джон","text":"Мене́ зва́ти Джон.","translationEn":"My name is John.","audioUrl":"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=196.11,197.22","audioStart":196.11,"audioEnd":197.22,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/episode3/"},{"speaker":"Олена","text":"Ду́же приє́мно.","translationEn":"Nice to meet you.","audioUrl":"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_duzhe_pryiemno.mp3","audioStart":0.0,"audioEnd":1.26,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/ph-essential/"},{"speaker":"Джон","text":"Взає́мно.","translationEn":"Likewise.","audioUrl":"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3","audioStart":0.0,"audioEnd":0.99,"audioEpisode":"Audio: Anna Ohoiko, Ukrainian Lessons","audioSourceUrl":"https://www.ukrainianlessons.com/ph-essential/"}]')}
+/>
+
+Notice the accent mark on longer Ukrainian words: it marks the syllable said with more force.
+
+Play the continuous scene between John and Olena, then replay the individual lines above. In the full scene, Olena&#x27;s return check-in is heard short; practise its full written form with the standalone clip in the next step.
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=183.19,200.51"} audioStart={183.19} audioEnd={200.51} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/episode3/"} />
+
+До́брий день. (Hello.) opens a polite daytime meeting between adults. Як спра́ви? (How are you?) asks how things are going; непога́но (not bad), Ду́же до́бре. (Very good.), and Все до́бре. (Everything is fine.) answer it. А у вас? (And how about you?) is a fixed polite formula for asking how a newly met adult is doing. Як вас зва́ти? (What is your name?) asks an adult&#x27;s name politely, А вас? (And you?) returns the name question, and Мене́ зва́ти... (My name is...) introduces your own name. Ду́же приє́мно! (nice to meet you) and взає́мно (likewise) close the introduction warmly.
+
+:::tip[💡 Tip]
+Learn each phrase above as one whole spoken phrase — do not try to build them word by word. In the Vocabulary tab, spoken спра́ви, все, and вас are filed under their dictionary entries спра́ва (matter), весь (all), and ви (you) (alongside до́брий (good), день (day), як (how), ду́же (very), до́бре (well), and а (and)).
+:::
+
+Listen and repeat the four recordings below to hear Ukrainian sentence melody. In a statement such as Все до́бре. or Мене́ зва́ти..., the voice falls steadily toward the end. In Ukrainian questions, intonation highlights the word carrying the question — listen for strong prominence on Як in Як спра́ви? and Як вас зва́ти? (in the Як вас зва́ти? recording, the voice peaks early on Як and drops lower by the end, while other questions can rise at the end).
+
+Falling statement melody: listen and repeat Все до́бре. (Everything is fine.)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/16_vse_dobre.mp3"} audioStart={0.0} audioEnd={0.98} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-children/"} />
+
+Falling statement melody: listen and repeat Мене́ зва́ти... (My name is...)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3"} audioStart={0.0} audioEnd={1.34} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+Question melody with prominence on Як: listen and repeat Як спра́ви? (How are you?)
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=226.10,227.25"} audioStart={226.1} audioEnd={227.25} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/episode3/"} />
+
+Question melody with early prominence on Як and a lower ending: listen and repeat Як вас зва́ти? (What is your name? — formal)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3"} audioStart={0.0} audioEnd={1.44} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+Listen and repeat Непога́но. (Not bad.)
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=187.71,188.59"} audioStart={187.71} audioEnd={188.59} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/episode3/"} />
+
+Listen and repeat Ду́же до́бре. (Very good.)
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=190.05,190.99"} audioStart={190.05} audioEnd={190.99} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/episode3/"} />
+
+Listen and repeat Ду́же приє́мно. (Nice to meet you.)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_duzhe_pryiemno.mp3"} audioStart={0.0} audioEnd={1.26} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+Listen and repeat Взає́мно. (Likewise.)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3"} audioStart={0.0} audioEnd={0.99} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Compare John's two Ukrainian questions in the dialogue (lines 3 and 7) and replay both recordings. What is true of their Ukrainian wording?", "options": [{"text": "Both start with the same Ukrainian question word, and only the name question includes the polite word for you.", "correct": true}, {"text": "They start with two different Ukrainian question words, matching How and What in English.", "correct": false}, {"text": "Both include the polite Ukrainian word for you right after the first word.", "correct": false}], "explanation": "In Ukrainian, both questions begin with the same opening word even though English uses How and What, and only the three-word name question includes the polite word for you.", "kind": "comprehension", "option_why": ["Correct: line 3 and line 7 both start with the same opening question word, and only line 7 adds the polite word for you in the middle.", "Incorrect: English uses How and What, but both Ukrainian questions begin with the exact same opening word.", "Incorrect: line 7 includes the polite word for you, while line 3 has only two words and leaves it out."], "host": {"kind": "dialogue"}}, {"question": "Compare the Ukrainian lines for 'Very good.' and 'Nice to meet you.' in the dialogue (lines 6 and 11). What do the two Ukrainian phrases share that the English translations do not?", "options": [{"text": "Both start with the same two-syllable Ukrainian word stressed on its first syllable.", "correct": true}, {"text": "Both end with the same Ukrainian word, while their opening words are different.", "correct": false}, {"text": "Both start with the same Ukrainian word, stressed on its final syllable.", "correct": false}], "explanation": "In the Ukrainian dialogue, both phrases begin with the same two-syllable opening word meaning very (stressed on its first syllable), even though the English translations look unrelated.", "kind": "comprehension", "option_why": ["Correct: look at lines 6 and 11 in Ukrainian — both start with the exact same two-syllable word stressed on its first syllable.", "Incorrect: look at lines 6 and 11 in Ukrainian — the shared word comes first in both phrases, while their second words are different.", "Incorrect: check the accent mark on the first word of lines 6 and 11 — the stress falls on the first syllable, not the final syllable."], "host": {"kind": "dialogue"}}, {"question": "Find Olena's Ukrainian reply for 'Not bad.' (line 4) and replay her recording. Which statement matches the Ukrainian word and stress mark?", "options": [{"text": "It is one Ukrainian word with the stress mark on its third syllable.", "correct": true}, {"text": "It is two separate Ukrainian words, matching the two words in English.", "correct": false}, {"text": "It is one Ukrainian word with the stress mark on its first syllable.", "correct": false}], "explanation": "Unlike two-word English 'Not bad.', Olena's Ukrainian reply on line 4 is a single four-syllable word with the accent mark on its third syllable.", "kind": "comprehension", "option_why": ["Correct: look at Olena's reply for 'Not bad.' on line 4 — it is a single Ukrainian word with the stress mark on its third syllable.", "Incorrect: English uses two words ('Not bad.'), but Olena's Ukrainian reply on line 4 is written and spoken as one word.", "Incorrect: replay Olena's reply on line 4 and check the accent mark — the stress falls on the third syllable, not the first."], "host": {"kind": "dialogue"}}]`)} instruction={"Look closely at the Ukrainian lines and replay the recordings in the opening conversation to answer each question."} />
+
+Compare casual peer phrases with formal polite phrases, then rehearse both casual conversation shapes out loud.
+
+Ukrainian separates casual ти (you), used with friends and peers, from formal ви (you), used with newly met adults. Keep true ти and ви pairs on opposite sides: приві́т (hi) pairs with До́брий день. (Hello.); Як ти? (How are you?) pairs with Як ви? (How are you? — formal); Як тебе́ зва́ти? (What is your name? — casual) pairs with Як вас зва́ти? (What is your name? — formal); and А тебе́? (And you? — casual, name only) pairs with А вас? (And you? — formal, name only), while А у вас? (And how about you?) returns a formal check-in. Seven phrases work in both casual and formal meetings: Як спра́ви? (How are you?), Все до́бре. (Everything is fine.), Ду́же до́бре. (Very good.), непога́но (not bad), Мене́ зва́ти... (My name is...), Ду́же приє́мно! (nice to meet you), and взає́мно (likewise). До поба́чення! (goodbye) is the standard formal goodbye and is also possible with friends, though friends usually say something shorter. Remember that А тебе́? asks only for a name, and Як ти? is one casual way to ask a friend back how they are doing (later lessons add other casual returns). Practise saying the casual and neutral phrases aloud; listen to recognise До поба́чення. along with the formal phrases.
+
+| Job | Casual peer (ти) | Formal adult (ви — listen and recognise) |
+| --- | --- | --- |
+| Greeting | Приві́т. — Hi. | До́брий день. — Hello. |
+| Asking how someone is | Як ти? — How are you? | Як ви? — How are you? / А у вас? — And how about you? |
+| Asking a name | Як тебе́ зва́ти? — What is your name? | Як вас зва́ти? — What is your name? |
+| Returning a name question | А тебе́? — And you? (name only) | А вас? — And you? (name only) |
+
+Casual peer greeting: listen and repeat Приві́т. (Hi.)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3"} audioStart={0.0} audioEnd={0.71} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+Casual check-in and return check-in: listen and repeat Як ти? (How are you?)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_yak_ty.mp3"} audioStart={0.0} audioEnd={1.04} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-feelings/"} />
+
+Casual name question: listen and repeat Як тебе́ зва́ти? (What is your name?)
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=302.71,303.98"} audioStart={302.71} audioEnd={303.98} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/episode3/"} />
+
+Casual name-only return: listen and repeat А тебе́? (And you? — name only)
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=184.74,185.54"} audioStart={184.74} audioEnd={185.54} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/fmu21/"} />
+
+Formal greeting (recognise): listen to До́брий день. (Hello.)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3"} audioStart={0.0} audioEnd={1.28} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+Formal check-in (recognise): listen to Як ви? (How are you?)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_yak_vy.mp3"} audioStart={0.0} audioEnd={1.1} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-feelings/"} />
+
+Formal return check-in formula (recognise): listen to А у вас? (And how about you?)
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=239.8,240.69"} audioStart={239.8} audioEnd={240.69} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/episode3/"} />
+
+Formal name-only return (recognise): listen to А вас? (And you?)
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=186.1,186.99"} audioStart={186.1} audioEnd={186.99} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/fmu21/"} />
+
+Standard formal goodbye, also possible with ти (recognise): listen to До поба́чення. (Goodbye.)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3"} audioStart={0.0} audioEnd={1.19} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+:::tip[💡 Tip]
+Rehearsal A — you start a short casual chat (practice exchange written by us from the recorded phrases). Working solo: read each Partner line as your cue, pause, and say each You line aloud (you can also ask Як ти? instead of Як спра́ви?).
+:::
+
+| Turn | Ukrainian | English cue |
+| --- | --- | --- |
+| You (greet) | Приві́т. | Say hi to your friend. |
+| Partner | Приві́т. | Partner greets you back and pauses. |
+| You (check in) | Як спра́ви? | Ask how they are. |
+| Partner | Все до́бре. | Partner answers: Everything is fine. |
+
+:::tip[💡 Tip]
+Rehearsal B — your partner starts the casual chat (practice exchange written by us from the recorded phrases). Working solo: read each Partner line as your cue, answer aloud, ask back with Як ти?, say your own name in the slot below (following John&#x27;s model Мене́ зва́ти Джон.), and use А тебе́? or Як тебе́ зва́ти? to ask your partner&#x27;s name.
+:::
+
+| Turn | Ukrainian | English cue |
+| --- | --- | --- |
+| Partner | Приві́т. Як спра́ви? | Partner says: Hi. How are you? |
+| You (answer + ask back) | Непога́но. Як ти? | Say how you are and ask back. |
+| Partner | Ду́же до́бре. | Partner answers: Very good. |
+| You (your name + ask) | Мене́ зва́ти &#91;Your name]. А тебе́? | Say your own name in the slot, then ask theirs. |
+| Partner | Оле́на. Ду́же приє́мно. | Partner gives their name and says: Nice to meet you. |
+| You (close) | Взає́мно. | Close with: Likewise. |
+
+:::tip[💡 Tip]
+Learn every phrase in the table below as one whole spoken phrase. In the Vocabulary tab, spoken спра́ви is filed under спра́ва (matter) and spoken все under весь (all) (alongside до́брий (good), день (day), як (how), ду́же (very), до́бре (well), and а (and)).
+:::
+
+<PhraseTable client:only='react' groups={JSON.parse(`[{"label": "Casual with a friend", "function": "Casual with a friend", "phrases": [{"phrase": "Приві́т.", "context": "Hi. (casual greeting)"}, {"phrase": "Як ти?", "context": "How are you? (casual check-in and return check-in)"}, {"phrase": "Як тебе́ зва́ти?", "context": "What is your name? (casual)"}, {"phrase": "А тебе́?", "context": "And you? (casual, asks for a name only)"}]}, {"label": "Usable with both friends and newly met adults", "function": "Usable with both friends and newly met adults", "phrases": [{"phrase": "Як спра́ви?", "context": "How are you? / How are things?"}, {"phrase": "Все до́бре.", "context": "Everything is fine."}, {"phrase": "Ду́же до́бре.", "context": "Very good."}, {"phrase": "Непога́но.", "context": "Not bad."}, {"phrase": "Мене́ зва́ти Джон.", "context": "My name is John. (replace the name with yours)"}, {"phrase": "Ду́же приє́мно.", "context": "Nice to meet you."}, {"phrase": "Взає́мно.", "context": "Likewise."}]}, {"label": "Formal with a newly met adult (listen and recognise)", "function": "Formal with a newly met adult (listen and recognise)", "phrases": [{"phrase": "До́брий день.", "context": "Hello. (polite daytime greeting)"}, {"phrase": "Як ви?", "context": "How are you? (formal)"}, {"phrase": "А у вас?", "context": "And how about you? (formal return check-in)"}, {"phrase": "Як вас зва́ти?", "context": "What is your name? (formal)"}, {"phrase": "А вас?", "context": "And you? (formal, asks for a name only)"}, {"phrase": "До поба́чення.", "context": "Goodbye. (standard formal goodbye, also possible with a peer)"}]}]`)} instruction={"Review the first-contact phrases grouped by who you are speaking with."} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Play the clip and choose the English meaning of what you hear.", "options": [{"text": "hi", "correct": true}, {"text": "goodbye", "correct": false}, {"text": "well", "correct": false}], "explanation": "Приві́т. (hi) is the casual greeting used with friends and peers.", "kind": "listening", "option_why": ["Correct: the recording says Приві́т. (hi).", "Incorrect: listen again — this short one-word clip is an opening greeting, not a parting phrase.", "Incorrect: listen again — this opening greeting does not answer how someone is doing."], "host": {"kind": "audio", "ref": "V-101", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3", "audioStart": 0.0, "audioEnd": 0.71, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}, "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Correct: the recording says Приві́т. (hi).", "Incorrect: listen again — this short one-word clip is an opening greeting, not a parting phrase.", "Incorrect: listen again — this opening greeting does not answer how someone is doing."]}, {"question": "Play the two-word clip and choose the English meaning of its second word.", "options": [{"text": "well", "correct": true}, {"text": "hi", "correct": false}, {"text": "goodbye", "correct": false}], "explanation": "Все до́бре. (Everything is fine.) ends with до́бре (well) and works with both peers and newly met adults.", "kind": "listening", "option_why": ["Correct: the second word of Все до́бре. is до́бре (well).", "Incorrect: listen to the second word of this two-word reply — it is not a casual greeting.", "Incorrect: listen to the second word of this check-in reply — it is not a parting phrase."], "host": {"kind": "audio", "ref": "V-109", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/16_vse_dobre.mp3", "audioStart": 0.0, "audioEnd": 0.98, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-children/"}, "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Correct: the second word of Все до́бре. is до́бре (well).", "Incorrect: listen to the second word of this two-word reply — it is not a casual greeting.", "Incorrect: listen to the second word of this check-in reply — it is not a parting phrase."]}, {"question": "Play the two-word clip and choose the English meaning of its second word.", "options": [{"text": "to call", "correct": true}, {"text": "hi", "correct": false}, {"text": "goodbye", "correct": false}], "explanation": "Мене́ зва́ти... (My name is...) uses зва́ти (to call) as its second word to introduce your name.", "kind": "listening", "option_why": ["Correct: the second word of Мене́ зва́ти... is зва́ти (to call).", "Incorrect: listen to the second word of this introduction — it is not a casual greeting.", "Incorrect: listen to the second word of this introduction — it is not a parting phrase."], "host": {"kind": "audio", "ref": "V-103", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3", "audioStart": 0.0, "audioEnd": 1.34, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}, "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Correct: the second word of Мене́ зва́ти... is зва́ти (to call).", "Incorrect: listen to the second word of this introduction — it is not a casual greeting.", "Incorrect: listen to the second word of this introduction — it is not a parting phrase."]}, {"question": "Play the clip and choose the English meaning of the whole phrase.", "options": [{"text": "goodbye", "correct": true}, {"text": "hi", "correct": false}, {"text": "well", "correct": false}], "explanation": "До поба́чення. (goodbye) is the standard polite farewell and is also possible with friends.", "kind": "listening", "option_why": ["Correct: the recording says До поба́чення. (goodbye).", "Incorrect: listen again — this longer parting phrase is not a short opening greeting.", "Incorrect: listen again — this parting phrase does not answer how someone is doing."], "host": {"kind": "audio", "ref": "V-116", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3", "audioStart": 0.0, "audioEnd": 1.19, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}, "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Correct: the recording says До поба́чення. (goodbye).", "Incorrect: listen again — this longer parting phrase is not a short opening greeting.", "Incorrect: listen again — this parting phrase does not answer how someone is doing."]}]`)} instruction={"Play each recording by Anna Ohoiko and choose the English meaning asked for in each question."} />
+
+Hear all 33 letters of the Ukrainian alphabet in order with example words and English meanings.
+
+Speech sounds and written letters are different things: in writing, we represent speech sounds with letters, and the Ukrainian alphabet has 33 letters running in order from А to Я in capital and small shapes. Speech sounds divide into vowels and consonants. Thirty-two letters stand for speech sounds; one letter — the soft sign ь, placed near the end before Ю and Я — has no sound of its own and marks softness of the consonant before it, as in the soft final н of день (day) in До́брий день. (до́брий (good) день).
+
+Аа — анана́с (pineapple)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3"} audioStart={0.0} audioEnd={2.46} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Бб — бараба́н (drum)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_b_baraban.mp3"} audioStart={0.0} audioEnd={2.23} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Вв — валі́за (suitcase)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3"} audioStart={0.0} audioEnd={2.13} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Гг — горі́х (nut)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3"} audioStart={0.0} audioEnd={1.93} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Ґґ — ґу́дзик (button)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_g_gudzyk.mp3"} audioStart={0.0} audioEnd={2.25} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Дд — де́рево (tree)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3"} audioStart={0.0} audioEnd={1.93} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Ее — ене́ргія (energy)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3"} audioStart={0.0} audioEnd={2.05} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Єє — єно́т (raccoon)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3"} audioStart={0.0} audioEnd={2.01} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Жж — жа́ба (frog)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_zh_zhaba.mp3"} audioStart={0.0} audioEnd={2.03} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Зз — зуб (tooth)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3"} audioStart={0.0} audioEnd={1.97} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Ии — дити́на (child)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3"} audioStart={0.0} audioEnd={1.93} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Іі — і́грашка (toy)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3"} audioStart={0.0} audioEnd={2.17} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Її — їжа́к (hedgehog)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3"} audioStart={0.0} audioEnd={2.07} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Йй — йо́га (yoga)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_y_yoha.mp3"} audioStart={0.0} audioEnd={2.11} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Кк — кни́жка (book)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3"} audioStart={0.0} audioEnd={2.09} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Лл — літа́к (airplane) (initial л is soft before і here)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3"} audioStart={0.0} audioEnd={1.88} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Мм — мо́рква (carrot)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3"} audioStart={0.0} audioEnd={2.07} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Нн — но́жиці (scissors)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3"} audioStart={0.0} audioEnd={2.15} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Оо — огіро́к (cucumber)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3"} audioStart={0.0} audioEnd={1.95} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Пп — пра́пор (flag)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3"} audioStart={0.0} audioEnd={1.93} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Рр — ри́ба (fish)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3"} audioStart={0.0} audioEnd={1.84} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Сс — су́мка (bag)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3"} audioStart={0.0} audioEnd={2.03} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Тт — телефо́н (telephone)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3"} audioStart={0.0} audioEnd={1.95} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Уу — Украї́на (Ukraine)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3"} audioStart={0.0} audioEnd={2.01} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Фф — фотоапара́т (still camera)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/25_f_fotoaparat.mp3"} audioStart={0.0} audioEnd={2.42} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Хх — хліб (bread)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3"} audioStart={0.0} audioEnd={1.91} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Цц — цуке́рка (sweet)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/27_ts_tsukerka.mp3"} audioStart={0.0} audioEnd={2.07} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Чч — чай (tea)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/28_ch_chai.mp3"} audioStart={0.0} audioEnd={1.91} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Шш — ша́пка (hat)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/29_sh_shapka.mp3"} audioStart={0.0} audioEnd={1.93} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Щщ — щі́тка (brush)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/30_sch_schitka.mp3"} audioStart={0.0} audioEnd={2.29} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+ь (soft sign) — hear the softened final н of день in До́брий день.; ь has no sound of its own.
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3"} audioStart={0.0} audioEnd={1.28} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+Юю — Юпі́тер (Jupiter)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/31_yu_yupiter.mp3"} audioStart={0.0} audioEnd={2.11} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Яя — я́блуко (apple) (also listen to the hard л before у in the middle of this word)
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3"} audioStart={0.0} audioEnd={2.19} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-alphabet/"} />
+
+Focus on twelve letters — five vowels and seven consonants — and blend their sounds into short syllables and real words.
+
+Reading on your own in this lesson uses only twelve letters: five vowels (А, О, У, Е, І) and seven consonants (М, Н, Т, К, Л, С, Р). Always blend speech sounds, never letter names. For the five vowels, listen to the standalone vowel sound at the very start of each alphabet recording — especially О and Е. For the hard consonants М, Н, Т, К, С, and Р, take the very first sound of each example word: мо́рква (carrot), но́жиці (scissors), телефо́н (telephone), кни́жка (book), су́мка (bag), and ри́ба (fish). For hard Л, listen to л before у in я́блуко (apple) rather than the soft initial л of літа́к (airplane).
+
+Hard and soft consonants are distinct sounds in Ukrainian. Before the vowel і, consonants soften (н, т, л, с, р) or semi-soften (м, к). You already heard soft н at the end of день (day) in До́брий день. (до́брий (good) день) and soft л at the start of літа́к.
+
+| Blending stage | Worked examples (written by us for practice) | What to notice |
+| --- | --- | --- |
+| 1. Open syllables (consonant + vowel) | м + а → ма, т + о → то, л + у → лу, р + е → ре, н + о → но; before і: м + і → мі, с + і → сі, к + і → кі | Glide straight from the consonant sound into the vowel without pausing. Before і, say the consonant softer — recall soft л in літа́к and soft н in день, then say мі, сі, кі aloud. |
+| 2. Closed one-syllable words | кі + т → кіт (cat), сі + к → сік (juice) | Start from the joined before-і syllable (кі, сі), add the crisp final consonant, and read each whole word aloud. |
+| 3. Two-syllable words | ма́ма (mom), та́то (dad) | Join two open consonant-plus-vowel beats, then play the whole-word clip below to check. |
+| 4. Three-syllable word | молоко́ (milk): мо-ло-ко | Read the three open syllables in order, then put stronger stress on the final syllable (ко) to say the whole word молоко́. |
+| 5. Consonant-cluster words | метро́ (metro, subway), сестра́ (sister) | Keep every consonant sound crisp inside the cluster without inserting an extra vowel. |
+
+Try reading ма́ма aloud first, then play the recording to check.
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=292.75,293.43"} audioStart={292.75} audioEnd={293.43} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/episode6/"} />
+
+Try reading та́то aloud first, then play the recording to check.
+
+<ClipPlayer client:only="react" audioUrl={"https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=303.5,304.08"} audioStart={303.5} audioEnd={304.08} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/episode6/"} />
+
+Try reading сестра́ aloud first, then play the recording to check.
+
+<ClipPlayer client:only="react" audioUrl={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3"} audioStart={0.0} audioEnd={1.02} sourceEpisode={"Audio: Anna Ohoiko, Ukrainian Lessons"} sourceUrl={"https://www.ukrainianlessons.com/ph-essential/"} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which vowel letter matches the sound at the start of this clip?", "options": [{"text": "А", "correct": true}, {"text": "О", "correct": false}, {"text": "У", "correct": false}, {"text": "Е", "correct": false}], "explanation": "Replay the standalone vowel at the start of the clip before the example word to hear the wide, low, unrounded vowel А.", "kind": "listening", "option_why": ["Correct: the clip starts with А, made with a wide-open mouth, low tongue, and unrounded lips.", "Incorrect: replay the start — О rounds the lips with the tongue raised toward the back, while this vowel is wide open and unrounded.", "Incorrect: replay the start — У pulls the lips into a tight circle with a high back tongue, not a wide-open mouth.", "Incorrect: replay the start — Е raises the front of the tongue to mid height, whereas this vowel opens wide with a low tongue."], "host": {"kind": "audio", "ref": "V-121", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3", "audioStart": 0.0, "audioEnd": 2.46, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the clip starts with А, made with a wide-open mouth, low tongue, and unrounded lips.", "Incorrect: replay the start — О rounds the lips with the tongue raised toward the back, while this vowel is wide open and unrounded.", "Incorrect: replay the start — У pulls the lips into a tight circle with a high back tongue, not a wide-open mouth.", "Incorrect: replay the start — Е raises the front of the tongue to mid height, whereas this vowel opens wide with a low tongue."]}, {"question": "Which vowel letter matches the standalone sound at the start of this clip?", "options": [{"text": "О", "correct": true}, {"text": "А", "correct": false}, {"text": "У", "correct": false}, {"text": "І", "correct": false}], "explanation": "Replay the standalone vowel right at the start of the clip to hear the rounded, mid-open back vowel О.", "kind": "listening", "option_why": ["Correct: the clip opens with О, made with rounded lips and the tongue at mid height toward the back.", "Incorrect: replay the start — А is unrounded with a wide-open mouth and low tongue, unlike this rounded vowel.", "Incorrect: replay the start — У raises the tongue higher and narrows the lips tighter than О.", "Incorrect: replay the start — І pushes the tongue high and forward with unrounded lips, not rounded and back."], "host": {"kind": "audio", "ref": "V-122", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3", "audioStart": 0.0, "audioEnd": 1.95, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the clip opens with О, made with rounded lips and the tongue at mid height toward the back.", "Incorrect: replay the start — А is unrounded with a wide-open mouth and low tongue, unlike this rounded vowel.", "Incorrect: replay the start — У raises the tongue higher and narrows the lips tighter than О.", "Incorrect: replay the start — І pushes the tongue high and forward with unrounded lips, not rounded and back."]}, {"question": "Which vowel letter matches the sound at the start of this clip?", "options": [{"text": "У", "correct": true}, {"text": "О", "correct": false}, {"text": "Е", "correct": false}, {"text": "І", "correct": false}], "explanation": "Replay the standalone vowel at the start of the clip to hear the high, tightly rounded back vowel У.", "kind": "listening", "option_why": ["Correct: the clip starts with У, made with the tongue high in the back and tightly rounded lips.", "Incorrect: replay the start — О lowers the tongue and opens the lips wider than У.", "Incorrect: replay the start — Е keeps the lips unrounded and moves the tongue forward, not tightly rounded in the back.", "Incorrect: replay the start — І keeps the tongue high in the front with unrounded lips, unlike rounded back У."], "host": {"kind": "audio", "ref": "V-123", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3", "audioStart": 0.0, "audioEnd": 2.01, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the clip starts with У, made with the tongue high in the back and tightly rounded lips.", "Incorrect: replay the start — О lowers the tongue and opens the lips wider than У.", "Incorrect: replay the start — Е keeps the lips unrounded and moves the tongue forward, not tightly rounded in the back.", "Incorrect: replay the start — І keeps the tongue high in the front with unrounded lips, unlike rounded back У."]}, {"question": "Which vowel letter matches the standalone sound at the start of this clip?", "options": [{"text": "Е", "correct": true}, {"text": "А", "correct": false}, {"text": "І", "correct": false}, {"text": "У", "correct": false}], "explanation": "Replay the standalone vowel at the start of the clip to hear the unrounded, mid-height front vowel Е.", "kind": "listening", "option_why": ["Correct: the clip opens with Е, made with unrounded lips and the tongue at mid height toward the front.", "Incorrect: replay the start — А drops the tongue lower and opens the mouth wider than Е.", "Incorrect: replay the start — І raises the front of the tongue much higher and tighter than Е.", "Incorrect: replay the start — У pulls the tongue high in the back with tightly rounded lips, unlike unrounded front Е."], "host": {"kind": "audio", "ref": "V-124", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3", "audioStart": 0.0, "audioEnd": 2.05, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the clip opens with Е, made with unrounded lips and the tongue at mid height toward the front.", "Incorrect: replay the start — А drops the tongue lower and opens the mouth wider than Е.", "Incorrect: replay the start — І raises the front of the tongue much higher and tighter than Е.", "Incorrect: replay the start — У pulls the tongue high in the back with tightly rounded lips, unlike unrounded front Е."]}, {"question": "Which vowel letter matches the sound at the start of this clip?", "options": [{"text": "І", "correct": true}, {"text": "Е", "correct": false}, {"text": "А", "correct": false}, {"text": "О", "correct": false}], "explanation": "Replay the standalone vowel at the start of the clip to hear the high, narrow, unrounded front vowel І.", "kind": "listening", "option_why": ["Correct: the clip opens with І, made with unrounded lips and the tongue raised high toward the front.", "Incorrect: replay the start — Е lowers the front of the tongue to mid height, more open than І.", "Incorrect: replay the start — А drops the tongue low with a wide-open mouth, unlike high narrow І.", "Incorrect: replay the start — О rounds the lips with the tongue toward the back, not unrounded and high in the front."], "host": {"kind": "audio", "ref": "V-125", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3", "audioStart": 0.0, "audioEnd": 2.17, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the clip opens with І, made with unrounded lips and the tongue raised high toward the front.", "Incorrect: replay the start — Е lowers the front of the tongue to mid height, more open than І.", "Incorrect: replay the start — А drops the tongue low with a wide-open mouth, unlike high narrow І.", "Incorrect: replay the start — О rounds the lips with the tongue toward the back, not unrounded and high in the front."]}, {"question": "Which consonant letter matches the first sound of the example word in this clip?", "options": [{"text": "М", "correct": true}, {"text": "Н", "correct": false}, {"text": "Л", "correct": false}, {"text": "Р", "correct": false}], "explanation": "Replay the start of the example word (skip the letter name) to hear М, made by closing both lips with a steady nasal hum.", "kind": "listening", "option_why": ["Correct: the example word begins with М, made with both lips closed and a steady hum.", "Incorrect: replay the example word — Н presses the tongue tip behind the upper teeth instead of closing both lips.", "Incorrect: replay the example word — Л lets air flow along the sides of the tongue instead of closing both lips.", "Incorrect: replay the example word — Р taps the tongue tip rapidly instead of closing both lips."], "host": {"kind": "audio", "ref": "V-126", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3", "audioStart": 0.0, "audioEnd": 2.07, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the example word begins with М, made with both lips closed and a steady hum.", "Incorrect: replay the example word — Н presses the tongue tip behind the upper teeth instead of closing both lips.", "Incorrect: replay the example word — Л lets air flow along the sides of the tongue instead of closing both lips.", "Incorrect: replay the example word — Р taps the tongue tip rapidly instead of closing both lips."]}, {"question": "Which consonant letter matches the first sound of the example word in this clip?", "options": [{"text": "Н", "correct": true}, {"text": "М", "correct": false}, {"text": "Т", "correct": false}, {"text": "К", "correct": false}], "explanation": "Replay the first sound of the example word to hear hard Н, made with the tongue tip at the upper teeth and a nasal hum.", "kind": "listening", "option_why": ["Correct: the example word begins with hard Н, a humming sound made with the tongue tip at the upper teeth.", "Incorrect: replay the example word — М closes both lips, whereas this sound uses the tongue tip at the teeth.", "Incorrect: replay the example word — Т is a quick crisp burst, not a humming sound.", "Incorrect: replay the example word — К is a sharp burst from the back of the tongue, not a humming sound."], "host": {"kind": "audio", "ref": "V-127", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3", "audioStart": 0.0, "audioEnd": 2.15, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the example word begins with hard Н, a humming sound made with the tongue tip at the upper teeth.", "Incorrect: replay the example word — М closes both lips, whereas this sound uses the tongue tip at the teeth.", "Incorrect: replay the example word — Т is a quick crisp burst, not a humming sound.", "Incorrect: replay the example word — К is a sharp burst from the back of the tongue, not a humming sound."]}, {"question": "Which consonant letter matches the first sound of the example word in this clip?", "options": [{"text": "Т", "correct": true}, {"text": "К", "correct": false}, {"text": "С", "correct": false}, {"text": "Н", "correct": false}], "explanation": "Replay the first sound of the example word to hear hard Т, a crisp burst with the tongue tip at the upper teeth.", "kind": "listening", "option_why": ["Correct: the example word begins with hard Т, a crisp burst from the tongue tip at the upper teeth.", "Incorrect: replay the example word — К releases from the back of the tongue, not from the tongue tip at the teeth.", "Incorrect: replay the example word — С is a steady hissing airflow, not a quick burst.", "Incorrect: replay the example word — Н is a voiced hum through the nose, not a crisp burst."], "host": {"kind": "audio", "ref": "V-128", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3", "audioStart": 0.0, "audioEnd": 1.95, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the example word begins with hard Т, a crisp burst from the tongue tip at the upper teeth.", "Incorrect: replay the example word — К releases from the back of the tongue, not from the tongue tip at the teeth.", "Incorrect: replay the example word — С is a steady hissing airflow, not a quick burst.", "Incorrect: replay the example word — Н is a voiced hum through the nose, not a crisp burst."]}, {"question": "Which consonant letter matches the first sound of the example word in this clip?", "options": [{"text": "К", "correct": true}, {"text": "Т", "correct": false}, {"text": "Р", "correct": false}, {"text": "С", "correct": false}], "explanation": "Replay the very first sound of the example word to hear К, a crisp burst from the back of the tongue.", "kind": "listening", "option_why": ["Correct: the example word begins with К, a sharp burst released from the back of the tongue.", "Incorrect: replay the example word — Т releases from the tongue tip at the upper teeth, not the back of the tongue.", "Incorrect: replay the example word — Р taps the tongue tip rapidly, not a back-of-the-tongue burst.", "Incorrect: replay the example word — С is a steady hissing sound, not a sharp burst."], "host": {"kind": "audio", "ref": "V-129", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3", "audioStart": 0.0, "audioEnd": 2.09, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the example word begins with К, a sharp burst released from the back of the tongue.", "Incorrect: replay the example word — Т releases from the tongue tip at the upper teeth, not the back of the tongue.", "Incorrect: replay the example word — Р taps the tongue tip rapidly, not a back-of-the-tongue burst.", "Incorrect: replay the example word — С is a steady hissing sound, not a sharp burst."]}, {"question": "Which consonant letter matches the hard consonant sound heard before у in the example word?", "options": [{"text": "Л", "correct": true}, {"text": "М", "correct": false}, {"text": "Н", "correct": false}, {"text": "Р", "correct": false}], "explanation": "Replay the middle of the example word to hear hard Л right before у, made with the tongue tip at the teeth while air flows around its sides.", "kind": "listening", "option_why": ["Correct: hard Л is heard right before у, flowing smoothly around the sides of the tongue.", "Incorrect: replay the middle of the word — М closes both lips with a hum, unlike smooth Л.", "Incorrect: replay the middle of the word — Н hums through the nose, unlike smooth Л.", "Incorrect: replay the middle of the word — Р taps the tongue tip rapidly, unlike smooth Л."], "host": {"kind": "audio", "ref": "V-160", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3", "audioStart": 0.0, "audioEnd": 2.19, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: hard Л is heard right before у, flowing smoothly around the sides of the tongue.", "Incorrect: replay the middle of the word — М closes both lips with a hum, unlike smooth Л.", "Incorrect: replay the middle of the word — Н hums through the nose, unlike smooth Л.", "Incorrect: replay the middle of the word — Р taps the tongue tip rapidly, unlike smooth Л."]}, {"question": "Which consonant letter matches the first sound of the example word in this clip?", "options": [{"text": "С", "correct": true}, {"text": "Т", "correct": false}, {"text": "К", "correct": false}, {"text": "Л", "correct": false}], "explanation": "Replay the first sound of the example word to hear С, a steady hissing stream of air with the tongue near the upper teeth.", "kind": "listening", "option_why": ["Correct: the example word begins with С, a steady narrow stream of air through the teeth.", "Incorrect: replay the example word — Т is a quick burst, not a steady hissing sound.", "Incorrect: replay the example word — К is a sharp burst from the back of the tongue, not a steady hiss.", "Incorrect: replay the example word — Л glides smoothly with voice, not as a sharp hiss."], "host": {"kind": "audio", "ref": "V-131", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3", "audioStart": 0.0, "audioEnd": 2.03, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the example word begins with С, a steady narrow stream of air through the teeth.", "Incorrect: replay the example word — Т is a quick burst, not a steady hissing sound.", "Incorrect: replay the example word — К is a sharp burst from the back of the tongue, not a steady hiss.", "Incorrect: replay the example word — Л glides smoothly with voice, not as a sharp hiss."]}, {"question": "Which consonant letter matches the first sound of the example word in this clip?", "options": [{"text": "Р", "correct": true}, {"text": "Л", "correct": false}, {"text": "М", "correct": false}, {"text": "С", "correct": false}], "explanation": "Replay the first sound of the example word to hear Р, made with a quick tap of the tongue tip behind the upper teeth.", "kind": "listening", "option_why": ["Correct: the example word begins with Р, with a quick tap of the tongue tip.", "Incorrect: replay the example word — Л glides smoothly without tapping the tongue tip.", "Incorrect: replay the example word — М closes both lips with a hum instead of tapping the tongue tip.", "Incorrect: replay the example word — С is a steady hissing sound instead of a tapped tongue tip."], "host": {"kind": "audio", "ref": "V-132", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3", "audioStart": 0.0, "audioEnd": 1.84, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["Correct: the example word begins with Р, with a quick tap of the tongue tip.", "Incorrect: replay the example word — Л glides smoothly without tapping the tongue tip.", "Incorrect: replay the example word — М closes both lips with a hum instead of tapping the tongue tip.", "Incorrect: replay the example word — С is a steady hissing sound instead of a tapped tongue tip."]}]`)} instruction={"Play each sound recording and choose the matching Ukrainian letter."} />
+
+<CountSyllables client:only='react' instruction={"Count the syllables in each Ukrainian word (one syllable per vowel)."} items={JSON.parse(`[{"word": "кіт", "correct": 1, "explanation": "One vowel (і) gives one syllable."}, {"word": "сік", "correct": 1, "explanation": "One vowel (і) gives one syllable."}, {"word": "мама", "correct": 2, "explanation": "Two vowels (а, а) give two open syllables."}, {"word": "тато", "correct": 2, "explanation": "Two vowels (а, о) give two open syllables."}, {"word": "мене", "correct": 2, "explanation": "Two vowels (е, е) give two open syllables."}, {"word": "метро", "correct": 2, "explanation": "Two vowels (е, о) give two syllables even with the consonant cluster."}, {"word": "сестра", "correct": 2, "explanation": "Two vowels (е, а) give two syllables even with the consonant cluster."}, {"word": "молоко", "correct": 3, "explanation": "Three vowels (о, о, о) give three open syllables."}]`)} />
+
+Put your casual conversation phrases and your twelve blending letters to work without looking back at your notes.
+
+Cover the teaching phrases, stress marks, and English help before your first try. Complete the two short casual chats aloud first, then read each syllable and word below on your own before clicking Check.
+
+You are meeting two new friends for the first time in a casual setting. You also have a short set of new Ukrainian syllables and words built from the twelve letters you just learned.
+
+First, have two short chats with your partner: in the first chat, say hello and ask how they are; in the second, answer how you are, ask back, share your name, and find out theirs. Then read aloud the short syllables and words below on your own before checking how they sound.
+
+Response: spoken
+
+You greeted your partner, asked how they were, answered, asked back, and exchanged names without looking back at the phrases.
+
+You caught your partner&#x27;s name when they said it.
+
+You sounded out the syllables and words below on your own, then checked how they sound and tried any tricky ones again.
+
+ну / ні / на / нан / нун
+
+> — *Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 56*
+
+ніс / ла
+
+> — *Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 74*
+
+море
+
+> — *Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 39*
+
+місто
+
+> — *Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 28*
+
+<Observe client:only='react' examples={JSON.parse(`["мі́сто (city, town)", "мі-сто and ніс (nose) (ні, ніс): н softens before і — play the clip to hear soft final н in До́брий день. (до́брий (good) день (day)).", "ла: take the hard л heard before у in я́блуко (apple) (not soft initial л before і).", "ну, на, нан, нун: play the clip to hear hard initial н in но́жиці (scissors); blend hard н straight into а or у, then close нан (на + н) and нун (ну + н) with a crisp final hard н.", "Standalone vowel а for на, нан, and ла: play the standalone а at the start of анана́с (pineapple).", "Standalone vowel у for ну and нун: play the standalone у at the start of Украї́на (Ukraine).", "мо́ре (sea) (мо-ре): split this two-syllable word by its vowels, and play the standalone о at the start of огіро́к (cucumber).", "Standalone vowel е for the second syllable of мо-ре: play the standalone е at the start of ене́ргія (energy)."]`)} prompt={"Replay any clip you need, check the syllable split or consonant cue, and read any tricky item aloud once more."} instruction={"After reading every syllable and word above aloud on your own, click Check to play a comparison recording and review syllable splits and consonant cues."} practice={JSON.parse(`[{"closingRead": true, "afterCheck": true, "audio": {"src": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/21_misto.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-places/"}, "audioStart": 0.0, "audioEnd": 0.65}}, {"guided": true, "closingRead": true, "afterCheck": true, "audio": {"src": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}, "audioStart": 0.0, "audioEnd": 1.28}}, {"guided": true, "closingRead": true, "afterCheck": true, "audio": {"src": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "audioStart": 0.0, "audioEnd": 2.19}}, {"guided": true, "closingRead": true, "afterCheck": true, "audio": {"src": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "audioStart": 0.0, "audioEnd": 2.15}}, {"guided": true, "closingRead": true, "afterCheck": true, "audio": {"src": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "audioStart": 0.0, "audioEnd": 2.46}}, {"guided": true, "closingRead": true, "afterCheck": true, "audio": {"src": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "audioStart": 0.0, "audioEnd": 2.01}}, {"guided": true, "closingRead": true, "afterCheck": true, "audio": {"src": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "audioStart": 0.0, "audioEnd": 1.95}}, {"guided": true, "closingRead": true, "afterCheck": true, "audio": {"src": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3", "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-alphabet/"}, "audioStart": 0.0, "audioEnd": 2.05}}]`)} />
+
+Practise listening to worked words, reading them on your own, building words from letter tiles, and matching meanings in the workbook.
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"приві́т","translation":"hi","pos":"noun","forms":["приві́т"],"atlas_href":"/lexicon/привіт/"},{"word":"я","translation":"I","pos":"pronoun","forms":["мене́"],"atlas_href":"/lexicon/я/"},{"word":"зва́ти","translation":"to call","pos":"verb","forms":["зва́ти"],"atlas_href":"/lexicon/звати/"},{"word":"як","translation":"how","pos":"adv","forms":["як"],"atlas_href":"/lexicon/як/"},{"word":"спра́ва","translation":"matter","pos":"noun","forms":["спра́ви"],"atlas_href":"/lexicon/справа/"},{"word":"до́бре","translation":"well","pos":"adv","forms":["до́бре"],"atlas_href":"/lexicon/добре/"},{"word":"ма́ма","translation":"mom","pos":"noun","atlas_href":"/lexicon/мама/"},{"word":"та́то","translation":"dad","pos":"noun","atlas_href":"/lexicon/тато/"},{"word":"сестра́","translation":"sister","pos":"noun","atlas_href":"/lexicon/сестра/"},{"word":"метро́","translation":"metro, subway","pos":"noun","atlas_href":"/lexicon/метро/"},{"word":"молоко́","translation":"milk","pos":"noun","atlas_href":"/lexicon/молоко/"},{"word":"кіт","translation":"cat","pos":"noun","atlas_href":"/lexicon/кіт/"},{"word":"сік","translation":"juice","pos":"noun","atlas_href":"/lexicon/сік/"},{"word":"до́брий","translation":"good","pos":"adj","atlas_href":"/lexicon/добрий/"},{"word":"день","translation":"day","pos":"noun","atlas_href":"/lexicon/день/"},{"word":"непога́но","translation":"not bad","pos":"adv","atlas_href":"/lexicon/непогано/"},{"word":"ду́же","translation":"very","pos":"adv","atlas_href":"/lexicon/дуже/"},{"word":"а","translation":"and","pos":"conj"},{"word":"ви","translation":"you","pos":"pronoun","atlas_href":"/lexicon/ви/"},{"word":"ти","translation":"you","pos":"pronoun","atlas_href":"/lexicon/ти/"},{"word":"Ду́же приє́мно!","translation":"nice to meet you"},{"word":"взає́мно","translation":"likewise","pos":"adv"},{"word":"До поба́чення!","translation":"goodbye"},{"word":"весь","translation":"all","pos":"pronoun","atlas_href":"/lexicon/весь/"},{"word":"анана́с","translation":"pineapple","pos":"noun","atlas_href":"/lexicon/ананас/"},{"word":"бараба́н","translation":"drum","pos":"noun","atlas_href":"/lexicon/барабан/"},{"word":"валі́за","translation":"suitcase","pos":"noun","atlas_href":"/lexicon/валіза/"},{"word":"горі́х","translation":"nut","pos":"noun","atlas_href":"/lexicon/горіх/"},{"word":"ґу́дзик","translation":"button","pos":"noun","atlas_href":"/lexicon/ґудзик/"},{"word":"де́рево","translation":"tree","pos":"noun","atlas_href":"/lexicon/дерево/"},{"word":"ене́ргія","translation":"energy","pos":"noun","atlas_href":"/lexicon/енергія/"},{"word":"єно́т","translation":"raccoon","pos":"noun","atlas_href":"/lexicon/єнот/"},{"word":"жа́ба","translation":"frog","pos":"noun","atlas_href":"/lexicon/жаба/"},{"word":"зуб","translation":"tooth","pos":"noun","atlas_href":"/lexicon/зуб/"},{"word":"дити́на","translation":"child","pos":"noun","atlas_href":"/lexicon/дитина/"},{"word":"і́грашка","translation":"toy","pos":"noun","atlas_href":"/lexicon/іграшка/"},{"word":"їжа́к","translation":"hedgehog","pos":"noun","atlas_href":"/lexicon/їжак/"},{"word":"йо́га","translation":"yoga","pos":"noun","atlas_href":"/lexicon/йога/"},{"word":"кни́жка","translation":"book","pos":"noun","atlas_href":"/lexicon/книжка/"},{"word":"літа́к","translation":"airplane","pos":"noun","atlas_href":"/lexicon/літак/"},{"word":"мо́рква","translation":"carrot","pos":"noun","atlas_href":"/lexicon/морква/"},{"word":"но́жиці","translation":"scissors","pos":"noun","atlas_href":"/lexicon/ножиці/"},{"word":"огіро́к","translation":"cucumber","pos":"noun","atlas_href":"/lexicon/огірок/"},{"word":"пра́пор","translation":"flag","pos":"noun","atlas_href":"/lexicon/прапор/"},{"word":"ри́ба","translation":"fish","pos":"noun","atlas_href":"/lexicon/риба/"},{"word":"су́мка","translation":"bag","pos":"noun","atlas_href":"/lexicon/сумка/"},{"word":"телефо́н","translation":"telephone","pos":"noun","atlas_href":"/lexicon/телефон/"},{"word":"Украї́на","translation":"Ukraine","pos":"noun","atlas_href":"/lexicon/україна/"},{"word":"фотоапара́т","translation":"still camera","pos":"noun","atlas_href":"/lexicon/фотоапарат/"},{"word":"хліб","translation":"bread","pos":"noun","atlas_href":"/lexicon/хліб/"},{"word":"цуке́рка","translation":"sweet","pos":"noun","atlas_href":"/lexicon/цукерка/"},{"word":"чай","translation":"tea","pos":"noun","atlas_href":"/lexicon/чай/"},{"word":"ша́пка","translation":"hat","pos":"noun","atlas_href":"/lexicon/шапка/"},{"word":"щі́тка","translation":"brush","pos":"noun","atlas_href":"/lexicon/щітка/"},{"word":"Юпі́тер","translation":"Jupiter","pos":"noun","atlas_href":"/lexicon/юпітер/"},{"word":"я́блуко","translation":"apple","pos":"noun","atlas_href":"/lexicon/яблуко/"}]`)} />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"приві́т","back":"hi"},{"front":"я","back":"I"},{"front":"зва́ти","back":"to call"},{"front":"як","back":"how"},{"front":"спра́ва","back":"matter"},{"front":"до́бре","back":"well"},{"front":"ма́ма","back":"mom"},{"front":"та́то","back":"dad"},{"front":"сестра́","back":"sister"},{"front":"метро́","back":"metro, subway"},{"front":"молоко́","back":"milk"},{"front":"кіт","back":"cat"},{"front":"сік","back":"juice"},{"front":"до́брий","back":"good"},{"front":"день","back":"day"},{"front":"непога́но","back":"not bad"},{"front":"ду́же","back":"very"},{"front":"а","back":"and"},{"front":"ви","back":"you"},{"front":"ти","back":"you"},{"front":"Ду́же приє́мно!","back":"nice to meet you"},{"front":"взає́мно","back":"likewise"},{"front":"До поба́чення!","back":"goodbye"},{"front":"весь","back":"all"},{"front":"анана́с","back":"pineapple"},{"front":"бараба́н","back":"drum"},{"front":"валі́за","back":"suitcase"},{"front":"горі́х","back":"nut"},{"front":"ґу́дзик","back":"button"},{"front":"де́рево","back":"tree"},{"front":"ене́ргія","back":"energy"},{"front":"єно́т","back":"raccoon"},{"front":"жа́ба","back":"frog"},{"front":"зуб","back":"tooth"},{"front":"дити́на","back":"child"},{"front":"і́грашка","back":"toy"},{"front":"їжа́к","back":"hedgehog"},{"front":"йо́га","back":"yoga"},{"front":"кни́жка","back":"book"},{"front":"літа́к","back":"airplane"},{"front":"мо́рква","back":"carrot"},{"front":"но́жиці","back":"scissors"},{"front":"огіро́к","back":"cucumber"},{"front":"пра́пор","back":"flag"},{"front":"ри́ба","back":"fish"},{"front":"су́мка","back":"bag"},{"front":"телефо́н","back":"telephone"},{"front":"Украї́на","back":"Ukraine"},{"front":"фотоапара́т","back":"still camera"},{"front":"хліб","back":"bread"},{"front":"цуке́рка","back":"sweet"},{"front":"чай","back":"tea"},{"front":"ша́пка","back":"hat"},{"front":"щі́тка","back":"brush"},{"front":"Юпі́тер","back":"Jupiter"},{"front":"я́блуко","back":"apple"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+*(див. вкладку «Урок» — see the Lesson tab)*
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Listen to the word and choose its English meaning.", "options": [{"text": "mom", "correct": true}, {"text": "dad", "correct": false}, {"text": "sister", "correct": false}], "explanation": "This two-syllable family word repeats the same consonant and vowel.", "kind": "listening", "option_why": ["Correct: the recording says ма́ма.", "Incorrect: the word for dad begins with т.", "Incorrect: the word for sister begins with с."], "host": {"kind": "audio", "ref": "V-133", "url": "https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=292.75,293.43", "audioStart": 292.75, "audioEnd": 293.43, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/episode6/"}, "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Correct: the recording says ма́ма.", "Incorrect: the word for dad begins with т.", "Incorrect: the word for sister begins with с."]}, {"question": "Listen to the word and choose its English meaning.", "options": [{"text": "dad", "correct": true}, {"text": "mom", "correct": false}, {"text": "sister", "correct": false}], "explanation": "This two-syllable family word begins with hard т.", "kind": "listening", "option_why": ["Correct: the recording says та́то.", "Incorrect: the word for mom begins with м.", "Incorrect: the word for sister begins with с."], "host": {"kind": "audio", "ref": "V-134", "url": "https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3#t=303.5,304.08", "audioStart": 303.5, "audioEnd": 304.08, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/episode6/"}, "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Correct: the recording says та́то.", "Incorrect: the word for mom begins with м.", "Incorrect: the word for sister begins with с."]}, {"question": "Listen to the word and choose its English meaning.", "options": [{"text": "sister", "correct": true}, {"text": "mom", "correct": false}, {"text": "dad", "correct": false}], "explanation": "This two-syllable family word contains a consonant cluster.", "kind": "listening", "option_why": ["Correct: the recording says сестра́.", "Incorrect: the word for mom has no consonant cluster.", "Incorrect: the word for dad begins with т."], "host": {"kind": "audio", "ref": "V-135", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3", "audioStart": 0.0, "audioEnd": 1.02, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-essential/"}, "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Correct: the recording says сестра́.", "Incorrect: the word for mom has no consonant cluster.", "Incorrect: the word for dad begins with т."]}, {"question": "Play the two-word clip and choose the English meaning of its first word.", "options": [{"text": "how", "correct": true}, {"text": "hi", "correct": false}, {"text": "goodbye", "correct": false}], "explanation": "Як ти? (How are you?) begins with як (how).", "kind": "listening", "option_why": ["Correct: the first word of Як ти? is як (how).", "Incorrect: listen again to the first word of this two-word question — it is not a greeting.", "Incorrect: listen again to the first word of this two-word question — it is not a farewell."], "host": {"kind": "audio", "ref": "V-107", "url": "https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_yak_ty.mp3", "audioStart": 0.0, "audioEnd": 1.04, "credit": {"text": "Audio: Anna Ohoiko, Ukrainian Lessons", "url": "https://www.ukrainianlessons.com/ph-feelings/"}, "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Correct: the first word of Як ти? is як (how).", "Incorrect: listen again to the first word of this two-word question — it is not a greeting.", "Incorrect: listen again to the first word of this two-word question — it is not a farewell."]}]`)} instruction={"Play each recording and choose the matching English meaning."} />
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which Ukrainian word means cat?", "options": [{"text": "кіт", "correct": true}, {"text": "сік", "correct": false}, {"text": "метро́", "correct": false}], "explanation": "Sound out к, і, and т together to read кіт.", "kind": "vocabulary", "option_why": ["Correct: blend к, і, and т to read кіт (cat).", "Incorrect: this word starts with с and ends with к — look for the one-syllable word that starts with к and ends with т.", "Incorrect: this word has two syllables and a consonant cluster (тр), whereas the word for cat is a short one-syllable word."], "options_from": "words", "optionWhy": ["Correct: blend к, і, and т to read кіт (cat).", "Incorrect: this word starts with с and ends with к — look for the one-syllable word that starts with к and ends with т.", "Incorrect: this word has two syllables and a consonant cluster (тр), whereas the word for cat is a short one-syllable word."]}, {"question": "Which Ukrainian word means juice?", "options": [{"text": "сік", "correct": true}, {"text": "кіт", "correct": false}, {"text": "молоко́", "correct": false}], "explanation": "Sound out с, і, and к together to read сік.", "kind": "vocabulary", "option_why": ["Correct: blend с, і, and к to read сік (juice).", "Incorrect: this word starts with к and ends with т — look for the one-syllable word that starts with с and ends with к.", "Incorrect: this word has three open syllables with о, whereas the word for juice is a short one-syllable word."], "options_from": "words", "optionWhy": ["Correct: blend с, і, and к to read сік (juice).", "Incorrect: this word starts with к and ends with т — look for the one-syllable word that starts with с and ends with к.", "Incorrect: this word has three open syllables with о, whereas the word for juice is a short one-syllable word."]}, {"question": "Which Ukrainian word means metro or subway?", "options": [{"text": "метро́", "correct": true}, {"text": "молоко́", "correct": false}, {"text": "сестра́", "correct": false}], "explanation": "Read the first syllable and then the cluster to read метро́.", "kind": "vocabulary", "option_why": ["Correct: read ме and the cluster тро to get метро́ (metro or subway).", "Incorrect: this word has three open syllables with о and no consonant cluster — look for the two-syllable word starting with ме.", "Incorrect: this word starts with се and ends with а — look for the two-syllable word starting with ме and ending with о."], "options_from": "words", "optionWhy": ["Correct: read ме and the cluster тро to get метро́ (metro or subway).", "Incorrect: this word has three open syllables with о and no consonant cluster — look for the two-syllable word starting with ме.", "Incorrect: this word starts with се and ends with а — look for the two-syllable word starting with ме and ending with о."]}, {"question": "Which Ukrainian word means milk?", "options": [{"text": "молоко́", "correct": true}, {"text": "ма́ма", "correct": false}, {"text": "та́то", "correct": false}], "explanation": "Read all three open syllables together to read молоко́.", "kind": "vocabulary", "option_why": ["Correct: read all three open syllables together to get молоко́ (milk).", "Incorrect: this two-syllable word repeats ма — look for the three-syllable word with three о vowels.", "Incorrect: this two-syllable word starts with та — look for the three-syllable word starting with мо."], "options_from": "words", "optionWhy": ["Correct: read all three open syllables together to get молоко́ (milk).", "Incorrect: this two-syllable word repeats ма — look for the three-syllable word with three о vowels.", "Incorrect: this two-syllable word starts with та — look for the three-syllable word starting with мо."]}]`)} instruction={"Read each Ukrainian word built from your twelve taught letters and choose the word matching the English meaning."} />
+
+<Anagram client:only='react' items={JSON.parse(`[{"scrambled": "т к і", "answer": "кіт", "hint": "cat", "explanation": "Blend к, і, and т into кіт (cat)."}, {"scrambled": "к і с", "answer": "сік", "hint": "juice", "explanation": "Blend с, і, and к into сік (juice)."}, {"scrambled": "а м а м", "answer": "ма́ма", "hint": "mom", "explanation": "Two matching syllables build ма́ма (mom)."}, {"scrambled": "о т а т", "answer": "та́то", "hint": "dad", "explanation": "Hard т with а and о builds та́то (dad)."}, {"scrambled": "е н м е", "answer": "мене́", "hint": "me (first word of 'My name is...')", "explanation": "Мене́ begins the name-introduction phrase."}, {"scrambled": "о р т е м", "answer": "метро́", "hint": "metro, subway", "explanation": "Blend the first open syllable with the cluster to build метро́ (metro)."}]`)} instruction={"Arrange the letter tiles to spell each Ukrainian word matching the English cue."} />
+
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "ма́ма", "right": "mom", "left_record": "W-081", "why": "ма́ма means mom."}, {"left": "та́то", "right": "dad", "left_record": "W-101", "why": "та́то means dad."}, {"left": "сестра́", "right": "sister", "left_record": "W-206", "why": "сестра́ means sister."}, {"left": "метро́", "right": "metro, subway", "left_record": "W-323", "why": "метро́ means metro or subway."}, {"left": "молоко́", "right": "milk", "left_record": "W-325", "why": "молоко́ means milk."}, {"left": "кіт", "right": "cat", "left_record": "W-203", "why": "кіт means cat."}, {"left": "сік", "right": "juice", "left_record": "W-328", "why": "сік means juice."}]`)} left_role={"form"} right_role={"gloss"} instruction={"Match each Ukrainian word to its English meaning."} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 [Anna Ohoiko, «Ukrainian Lessons Podcast, Season 1 lesson notes»](https://www.ukrainianlessons.com/)
+- 📚 **Авраменко, «Українська мова», 8 клас, 2025, с. 80**
+- 📚 **Вашуленко, «Українська мова», 2 клас, ч. 1, 2019, с. 4**
+- 📚 **Голуб, «Українська мова», 5 клас, 2022, с. 77**
+- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 76**
+- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 83**
+- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 90**
+- 📚 **Заболотний, «Українська мова», 8 клас, 2025, с. 47**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 13**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 28**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 56**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 74**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 39**
+
+**🎧 Audio:**
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=239.8,240.69"}>And how about you? formal</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=186.1,186.99"}>And you? formal</a> — <a href={"https://www.ukrainianlessons.com/fmu21/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370695/episodes/6610096-fmu-1-21-how-to-introduce-yourself-in-ukrainian-5-minute-ukrainian.mp3#t=184.74,185.54"}>And you? informal</a> — <a href={"https://www.ukrainianlessons.com/fmu21/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=183.19,200.51"}>First greeting and introduction scene (ULP 1-03)</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3"}>Hello, formal</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=226.10,227.25"}>How are you?</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_yak_vy.mp3"}>How are you? formal</a> — <a href={"https://www.ukrainianlessons.com/ph-feelings/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=196.11,197.22"}>John&#x27;s name answer, ULP 1-03</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_b_baraban.mp3"}>Letter Б in the Ukrainian word for drum</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3"}>Letter В in the Ukrainian word for suitcase</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3"}>Letter Г in the Ukrainian word for nut</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3"}>Letter Д in the Ukrainian word for tree</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_zh_zhaba.mp3"}>Letter Ж in the Ukrainian word for frog</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3"}>Letter З in the Ukrainian word for tooth</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3"}>Letter И in the Ukrainian word for child</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_y_yoha.mp3"}>Letter Й in the Ukrainian word for yoga</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3"}>Letter Л in the Ukrainian word for airplane</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3"}>Letter П in the Ukrainian word for flag</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/25_f_fotoaparat.mp3"}>Letter Ф in the Ukrainian word for still camera</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3"}>Letter Х in the Ukrainian word for bread</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/27_ts_tsukerka.mp3"}>Letter Ц in the Ukrainian word for sweet</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/28_ch_chai.mp3"}>Letter Ч in the Ukrainian word for tea</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/29_sh_shapka.mp3"}>Letter Ш in the Ukrainian word for hat</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/30_sch_schitka.mp3"}>Letter Щ in the Ukrainian word for brush</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/31_yu_yupiter.mp3"}>Letter Ю in the Ukrainian word for Jupiter</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_ye_yenot.mp3"}>Letter Є in the Ukrainian word for raccoon</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yi_yizhak.mp3"}>Letter Ї in the Ukrainian word for hedgehog</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_g_gudzyk.mp3"}>Letter Ґ in the Ukrainian word for button</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_vzaiemno.mp3"}>Likewise.</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=187.71,188.59"}>Not bad.</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=193.77,194.31"}>Olena&#x27;s name answer, ULP 1-03</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=184.74,185.43"}>Olena&#x27;s returned greeting, ULP 1-03</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=190.05,190.99"}>Very good.</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/14_duzhe_pryiemno.mp3"}>Very nice to meet you.</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3"}>What is your name? formal</a> — <a href={"https://www.ukrainianlessons.com/ph-essential/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+- 🎧 <a href={"https://www.buzzsprout.com/1370836/episodes/5566333-ulp-1-03-how-to-introduce-yourself-in-ukrainian.mp3#t=302.71,303.98"}>What is your name? informal</a> — <a href={"https://www.ukrainianlessons.com/episode3/"}>Audio: Anna Ohoiko, Ukrainian Lessons</a>
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

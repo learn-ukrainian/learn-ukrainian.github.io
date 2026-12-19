@@ -1,0 +1,8 @@
+writer: agy
+model: gemini-4-neon-high
+effort: unknown
+prompt_sha256: 2771b6f97aa99e6c174493d2493af75cdf9373a54b6c223f9596948bb53a13f6
+task_id: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c
+attempt: 2
+created_at: '2026-12-16T15:20:37.986728+00:00'
+base_prompt_sha256: e4bbfb8193e5cf0846bff5ac76c48ac5fc499470a8981014d574fd1ad57ff2eb

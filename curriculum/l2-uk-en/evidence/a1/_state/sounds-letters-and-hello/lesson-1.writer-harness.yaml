@@ -1,0 +1,72 @@
+failures:
+- at: '2026-12-16T15:05:04.541416Z'
+  inputs:
+    card_sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+    pack_lock: a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6
+    plan_sha256: 7dfcd7006b746e12df9f6cbd6bd8140ca112c28457d4e1ab4383c740da278f21
+    prompt_sha256: e4bbfb8193e5cf0846bff5ac76c48ac5fc499470a8981014d574fd1ad57ff2eb
+    words_lock: dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc
+  reason: 'dispatch.py wait failed with exit code 124: wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c
+    status=running elapsed=60s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=120s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=180s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=240s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=300s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=360s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=420s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=480s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=540s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=600s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=660s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=720s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=780s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=840s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=900s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=960s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1020s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1080s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1140s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1200s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1260s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1320s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1380s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1440s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1500s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1560s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1620s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1680s
+
+    wait keepalive: write-a1-sounds-letters-and-hello-1-2-079af00ea9-feedback-2771b6f97aa99e6c status=running elapsed=1740s
+
+    '
+layer: harness
+n: 1
+slug: sounds-letters-and-hello
+terminal_state: null

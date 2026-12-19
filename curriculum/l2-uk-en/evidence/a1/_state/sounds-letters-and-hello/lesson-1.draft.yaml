@@ -1,0 +1,944 @@
+activities:
+- id: a1
+  instruction: Look closely at the Ukrainian lines and replay the recordings in the opening conversation to answer each question.
+  items:
+  - correct: 0
+    explanation: In Ukrainian, both questions begin with the same opening word even though English uses How and What, and
+      only the three-word name question includes the polite word for you.
+    host:
+      kind: dialogue
+    kind: comprehension
+    option_why:
+    - 'Correct: line 3 and line 7 both start with the same opening question word, and only line 7 adds the polite word for
+      you in the middle.'
+    - 'Incorrect: English uses How and What, but both Ukrainian questions begin with the exact same opening word.'
+    - 'Incorrect: line 7 includes the polite word for you, while line 3 has only two words and leaves it out.'
+    options:
+    - Both start with the same Ukrainian question word, and only the name question includes the polite word for you.
+    - They start with two different Ukrainian question words, matching How and What in English.
+    - Both include the polite Ukrainian word for you right after the first word.
+    question: Compare John's “How are you?” and “What is your name? (formal)” in the dialogue and replay both recordings. What
+      is true of their Ukrainian wording?
+  - correct: 0
+    explanation: In the Ukrainian dialogue, both phrases begin with the same two-syllable opening word meaning very (stressed
+      on its first syllable), even though the English translations look unrelated.
+    host:
+      kind: dialogue
+    kind: comprehension
+    option_why:
+    - 'Correct: look at lines 6 and 11 in Ukrainian — both start with the exact same two-syllable word stressed on its first
+      syllable.'
+    - 'Incorrect: look at lines 6 and 11 in Ukrainian — the shared word comes first in both phrases, while their second words
+      are different.'
+    - 'Incorrect: check the accent mark on the first word of lines 6 and 11 — the stress falls on the first syllable, not
+      the final syllable.'
+    options:
+    - Both start with the same two-syllable Ukrainian word stressed on its first syllable.
+    - Both end with the same Ukrainian word, while their opening words are different.
+    - Both start with the same Ukrainian word, stressed on its final syllable.
+    question: Compare John's “Very good.” and Olena's “Nice to meet you.” in the dialogue. What do the two Ukrainian phrases
+      share that the English translations do not?
+  - correct: 0
+    explanation: Unlike two-word English 'Not bad.', Olena's Ukrainian reply on line 4 is a single four-syllable word with
+      the accent mark on its third syllable.
+    host:
+      kind: dialogue
+    kind: comprehension
+    option_why:
+    - 'Correct: look at Olena''s reply for ''Not bad.'' on line 4 — it is a single Ukrainian word with the stress mark on
+      its third syllable.'
+    - 'Incorrect: English uses two words (''Not bad.''), but Olena''s Ukrainian reply on line 4 is written and spoken as one
+      word.'
+    - 'Incorrect: replay Olena''s reply on line 4 and check the accent mark — the stress falls on the third syllable, not
+      the first.'
+    options:
+    - It is one Ukrainian word with the stress mark on its third syllable.
+    - It is two separate Ukrainian words, matching the two words in English.
+    - It is one Ukrainian word with the stress mark on its first syllable.
+    question: Find Olena's “Not bad.” in the dialogue and replay her recording. Which statement matches the Ukrainian word and
+      stress mark?
+- groups:
+  - label: Casual with a friend
+    phrases:
+    - context: Hi. (casual greeting)
+      phrase: Привіт.
+    - context: How are you? (casual check-in and return check-in)
+      phrase: Як ти?
+    - context: What is your name? (casual)
+      phrase: Як тебе звати?
+    - context: And you? (casual, asks for a name only)
+      phrase: А тебе?
+  - label: Usable with both friends and newly met adults
+    phrases:
+    - context: How are you? / How are things?
+      phrase: Як справи?
+    - context: Everything is fine.
+      phrase: Все добре.
+    - context: Very good.
+      phrase: Дуже добре.
+    - context: Not bad.
+      phrase: Непогано.
+    - context: My name is John. (replace the name with yours)
+      phrase: Мене звати Джон.
+    - context: Nice to meet you.
+      phrase: Дуже приємно.
+    - context: Likewise.
+      phrase: Взаємно.
+  - label: Formal with a newly met adult (listen and recognise)
+    phrases:
+    - context: Hello. (polite daytime greeting)
+      phrase: Добрий день.
+    - context: How are you? (formal)
+      phrase: Як ви?
+    - context: And how about you? (formal return check-in)
+      phrase: А у вас?
+    - context: What is your name? (formal)
+      phrase: Як вас звати?
+    - context: And you? (formal, asks for a name only)
+      phrase: А вас?
+    - context: Goodbye. (standard formal goodbye, also possible with a peer)
+      phrase: До побачення.
+  id: a2
+  instruction: Review the first-contact phrases grouped by who you are speaking with.
+- id: a3
+  instruction: Play each recording by Anna Ohoiko and choose the English meaning asked for in each question.
+  items:
+  - explanation: '{{uk:Привіт.}} (hi) is the casual greeting used with friends and peers.'
+    kind: listening
+    option_why:
+    - 'Correct: the recording says {{uk:Привіт.}} (hi).'
+    - 'Incorrect: listen again — this short one-word clip is an opening greeting, not a parting phrase.'
+    - 'Incorrect: listen again — this opening greeting does not answer how someone is doing.'
+    options_from: glosses
+    question: Play the clip and choose the English meaning of what you hear.
+  - explanation: '{{uk:Все добре.}} (Everything is fine.) ends with {{uk:добре}} (well) and works with both peers and newly
+      met adults.'
+    kind: listening
+    option_why:
+    - 'Correct: the second word of {{uk:Все добре.}} is {{uk:добре}} (well).'
+    - 'Incorrect: listen to the second word of this two-word reply — it is not a casual greeting.'
+    - 'Incorrect: listen to the second word of this check-in reply — it is not a parting phrase.'
+    options_from: glosses
+    question: Play the two-word clip and choose the English meaning of its second word.
+  - explanation: '{{uk:Мене звати}}... (My name is...) uses {{uk:звати}} (to call) as its second word to introduce your name.'
+    kind: listening
+    option_why:
+    - 'Correct: the second word of {{uk:Мене звати}}... is {{uk:звати}} (to call).'
+    - 'Incorrect: listen to the second word of this introduction — it is not a casual greeting.'
+    - 'Incorrect: listen to the second word of this introduction — it is not a parting phrase.'
+    options_from: glosses
+    question: Play the two-word clip and choose the English meaning of its second word.
+  - explanation: '{{uk:До побачення.}} (goodbye) is the standard polite farewell and is also possible with friends.'
+    kind: listening
+    option_why:
+    - 'Correct: the recording says {{uk:До побачення.}} (goodbye).'
+    - 'Incorrect: listen again — this longer parting phrase is not a short opening greeting.'
+    - 'Incorrect: listen again — this parting phrase does not answer how someone is doing.'
+    options_from: glosses
+    question: Play the clip and choose the English meaning of the whole phrase.
+- id: a4
+  instruction: Play each sound recording and choose the matching Ukrainian letter.
+  items:
+  - explanation: Replay the standalone vowel at the start of the clip before the example word to hear the wide, low, unrounded
+      vowel {{uk:А}}.
+    kind: listening
+    option_why:
+    - 'Correct: the clip starts with {{uk:А}}, made with a wide-open mouth, low tongue, and unrounded lips.'
+    - 'Incorrect: replay the start — {{uk:О}} rounds the lips with the tongue raised toward the back, while this vowel is
+      wide open and unrounded.'
+    - 'Incorrect: replay the start — {{uk:У}} pulls the lips into a tight circle with a high back tongue, not a wide-open
+      mouth.'
+    - 'Incorrect: replay the start — {{uk:Е}} raises the front of the tongue to mid height, whereas this vowel opens wide
+      with a low tongue.'
+    options_from: letters
+    question: Which vowel letter matches the sound at the start of this clip?
+  - explanation: Replay the standalone vowel right at the start of the clip to hear the rounded, mid-open back vowel {{uk:О}}.
+    kind: listening
+    option_why:
+    - 'Correct: the clip opens with {{uk:О}}, made with rounded lips and the tongue at mid height toward the back.'
+    - 'Incorrect: replay the start — {{uk:А}} is unrounded with a wide-open mouth and low tongue, unlike this rounded vowel.'
+    - 'Incorrect: replay the start — {{uk:У}} raises the tongue higher and narrows the lips tighter than {{uk:О}}.'
+    - 'Incorrect: replay the start — {{uk:І}} pushes the tongue high and forward with unrounded lips, not rounded and back.'
+    options_from: letters
+    question: Which vowel letter matches the standalone sound at the start of this clip?
+  - explanation: Replay the standalone vowel at the start of the clip to hear the high, tightly rounded back vowel {{uk:У}}.
+    kind: listening
+    option_why:
+    - 'Correct: the clip starts with {{uk:У}}, made with the tongue high in the back and tightly rounded lips.'
+    - 'Incorrect: replay the start — {{uk:О}} lowers the tongue and opens the lips wider than {{uk:У}}.'
+    - 'Incorrect: replay the start — {{uk:Е}} keeps the lips unrounded and moves the tongue forward, not tightly rounded in
+      the back.'
+    - 'Incorrect: replay the start — {{uk:І}} keeps the tongue high in the front with unrounded lips, unlike rounded back
+      {{uk:У}}.'
+    options_from: letters
+    question: Which vowel letter matches the sound at the start of this clip?
+  - explanation: Replay the standalone vowel at the start of the clip to hear the unrounded, mid-height front vowel {{uk:Е}}.
+    kind: listening
+    option_why:
+    - 'Correct: the clip opens with {{uk:Е}}, made with unrounded lips and the tongue at mid height toward the front.'
+    - 'Incorrect: replay the start — {{uk:А}} drops the tongue lower and opens the mouth wider than {{uk:Е}}.'
+    - 'Incorrect: replay the start — {{uk:І}} raises the front of the tongue much higher and tighter than {{uk:Е}}.'
+    - 'Incorrect: replay the start — {{uk:У}} pulls the tongue high in the back with tightly rounded lips, unlike unrounded
+      front {{uk:Е}}.'
+    options_from: letters
+    question: Which vowel letter matches the standalone sound at the start of this clip?
+  - explanation: Replay the standalone vowel at the start of the clip to hear the high, narrow, unrounded front vowel {{uk:І}}.
+    kind: listening
+    option_why:
+    - 'Correct: the clip opens with {{uk:І}}, made with unrounded lips and the tongue raised high toward the front.'
+    - 'Incorrect: replay the start — {{uk:Е}} lowers the front of the tongue to mid height, more open than {{uk:І}}.'
+    - 'Incorrect: replay the start — {{uk:А}} drops the tongue low with a wide-open mouth, unlike high narrow {{uk:І}}.'
+    - 'Incorrect: replay the start — {{uk:О}} rounds the lips with the tongue toward the back, not unrounded and high in the
+      front.'
+    options_from: letters
+    question: Which vowel letter matches the sound at the start of this clip?
+  - explanation: Replay the start of the example word (skip the letter name) to hear {{uk:М}}, made by closing both lips with
+      a steady nasal hum.
+    kind: listening
+    option_why:
+    - 'Correct: the example word begins with {{uk:М}}, made with both lips closed and a steady hum.'
+    - 'Incorrect: replay the example word — {{uk:Н}} presses the tongue tip behind the upper teeth instead of closing both
+      lips.'
+    - 'Incorrect: replay the example word — {{uk:Л}} lets air flow along the sides of the tongue instead of closing both lips.'
+    - 'Incorrect: replay the example word — {{uk:Р}} taps the tongue tip rapidly instead of closing both lips.'
+    options_from: letters
+    question: Which consonant letter matches the first sound of the example word in this clip?
+  - explanation: Replay the first sound of the example word to hear hard {{uk:Н}}, made with the tongue tip at the upper teeth
+      and a nasal hum.
+    kind: listening
+    option_why:
+    - 'Correct: the example word begins with hard {{uk:Н}}, a humming sound made with the tongue tip at the upper teeth.'
+    - 'Incorrect: replay the example word — {{uk:М}} closes both lips, whereas this sound uses the tongue tip at the teeth.'
+    - 'Incorrect: replay the example word — {{uk:Т}} is a quick crisp burst, not a humming sound.'
+    - 'Incorrect: replay the example word — {{uk:К}} is a sharp burst from the back of the tongue, not a humming sound.'
+    options_from: letters
+    question: Which consonant letter matches the first sound of the example word in this clip?
+  - explanation: Replay the first sound of the example word to hear hard {{uk:Т}}, a crisp burst with the tongue tip at the
+      upper teeth.
+    kind: listening
+    option_why:
+    - 'Correct: the example word begins with hard {{uk:Т}}, a crisp burst from the tongue tip at the upper teeth.'
+    - 'Incorrect: replay the example word — {{uk:К}} releases from the back of the tongue, not from the tongue tip at the
+      teeth.'
+    - 'Incorrect: replay the example word — {{uk:С}} is a steady hissing airflow, not a quick burst.'
+    - 'Incorrect: replay the example word — {{uk:Н}} is a voiced hum through the nose, not a crisp burst.'
+    options_from: letters
+    question: Which consonant letter matches the first sound of the example word in this clip?
+  - explanation: Replay the very first sound of the example word to hear {{uk:К}}, a crisp burst from the back of the tongue.
+    kind: listening
+    option_why:
+    - 'Correct: the example word begins with {{uk:К}}, a sharp burst released from the back of the tongue.'
+    - 'Incorrect: replay the example word — {{uk:Т}} releases from the tongue tip at the upper teeth, not the back of the
+      tongue.'
+    - 'Incorrect: replay the example word — {{uk:Р}} taps the tongue tip rapidly, not a back-of-the-tongue burst.'
+    - 'Incorrect: replay the example word — {{uk:С}} is a steady hissing sound, not a sharp burst.'
+    options_from: letters
+    question: Which consonant letter matches the first sound of the example word in this clip?
+  - explanation: Replay the middle of the example word to hear hard {{uk:Л}} right before {{uk:у}}, made with the tongue tip
+      at the teeth while air flows around its sides.
+    kind: listening
+    option_why:
+    - 'Correct: hard {{uk:Л}} is heard right before {{uk:у}}, flowing smoothly around the sides of the tongue.'
+    - 'Incorrect: replay the middle of the word — {{uk:М}} closes both lips with a hum, unlike smooth {{uk:Л}}.'
+    - 'Incorrect: replay the middle of the word — {{uk:Н}} hums through the nose, unlike smooth {{uk:Л}}.'
+    - 'Incorrect: replay the middle of the word — {{uk:Р}} taps the tongue tip rapidly, unlike smooth {{uk:Л}}.'
+    options_from: letters
+    question: Which consonant letter matches the hard consonant sound heard before {{uk:у}} in the example word?
+  - explanation: Replay the first sound of the example word to hear {{uk:С}}, a steady hissing stream of air with the tongue
+      near the upper teeth.
+    kind: listening
+    option_why:
+    - 'Correct: the example word begins with {{uk:С}}, a steady narrow stream of air through the teeth.'
+    - 'Incorrect: replay the example word — {{uk:Т}} is a quick burst, not a steady hissing sound.'
+    - 'Incorrect: replay the example word — {{uk:К}} is a sharp burst from the back of the tongue, not a steady hiss.'
+    - 'Incorrect: replay the example word — {{uk:Л}} glides smoothly with voice, not as a sharp hiss.'
+    options_from: letters
+    question: Which consonant letter matches the first sound of the example word in this clip?
+  - explanation: Replay the first sound of the example word to hear {{uk:Р}}, made with a quick tap of the tongue tip behind
+      the upper teeth.
+    kind: listening
+    option_why:
+    - 'Correct: the example word begins with {{uk:Р}}, with a quick tap of the tongue tip.'
+    - 'Incorrect: replay the example word — {{uk:Л}} glides smoothly without tapping the tongue tip.'
+    - 'Incorrect: replay the example word — {{uk:М}} closes both lips with a hum instead of tapping the tongue tip.'
+    - 'Incorrect: replay the example word — {{uk:С}} is a steady hissing sound instead of a tapped tongue tip.'
+    options_from: letters
+    question: Which consonant letter matches the first sound of the example word in this clip?
+- id: a5
+  instruction: Count the syllables in each Ukrainian word (one syllable per vowel).
+  items:
+  - correct: 1
+    explanation: One vowel ({{uk:і}}) gives one syllable.
+    word: кіт
+  - correct: 1
+    explanation: One vowel ({{uk:і}}) gives one syllable.
+    word: сік
+  - correct: 2
+    explanation: Two vowels ({{uk:а}}, {{uk:а}}) give two open syllables.
+    word: мама
+  - correct: 2
+    explanation: Two vowels ({{uk:а}}, {{uk:о}}) give two open syllables.
+    word: тато
+  - correct: 2
+    explanation: Two vowels ({{uk:е}}, {{uk:е}}) give two open syllables.
+    word: мене
+  - correct: 2
+    explanation: Two vowels ({{uk:е}}, {{uk:о}}) give two syllables even with the consonant cluster.
+    word: метро
+  - correct: 2
+    explanation: Two vowels ({{uk:е}}, {{uk:а}}) give two syllables even with the consonant cluster.
+    word: сестра
+  - correct: 3
+    explanation: Three vowels ({{uk:о}}, {{uk:о}}, {{uk:о}}) give three open syllables.
+    word: молоко
+- id: a6
+  instruction: Play each recording and choose the matching English meaning.
+  items:
+  - explanation: This two-syllable family word repeats the same consonant and vowel.
+    kind: listening
+    option_why:
+    - 'Correct: the recording says {{uk:мама}}.'
+    - 'Incorrect: the word for dad begins with {{uk:т}}.'
+    - 'Incorrect: the word for sister begins with {{uk:с}}.'
+    options_from: glosses
+    question: Listen to the word and choose its English meaning.
+  - explanation: This two-syllable family word begins with hard {{uk:т}}.
+    kind: listening
+    option_why:
+    - 'Correct: the recording says {{uk:тато}}.'
+    - 'Incorrect: the word for mom begins with {{uk:м}}.'
+    - 'Incorrect: the word for sister begins with {{uk:с}}.'
+    options_from: glosses
+    question: Listen to the word and choose its English meaning.
+  - explanation: This two-syllable family word contains a consonant cluster.
+    kind: listening
+    option_why:
+    - 'Correct: the recording says {{uk:сестра}}.'
+    - 'Incorrect: the word for mom has no consonant cluster.'
+    - 'Incorrect: the word for dad begins with {{uk:т}}.'
+    options_from: glosses
+    question: Listen to the word and choose its English meaning.
+  - explanation: '{{uk:Як ти?}} (How are you?) begins with {{uk:як}} (how).'
+    kind: listening
+    option_why:
+    - 'Correct: the first word of {{uk:Як ти?}} is {{uk:як}} (how).'
+    - 'Incorrect: listen again to the first word of this two-word question — it is not a greeting.'
+    - 'Incorrect: listen again to the first word of this two-word question — it is not a farewell.'
+    options_from: glosses
+    question: Play the two-word clip and choose the English meaning of its first word.
+- id: a7
+  instruction: Read each Ukrainian word built from your twelve taught letters and choose the word matching the English meaning.
+  items:
+  - explanation: Sound out {{uk:к}}, {{uk:і}}, and {{uk:т}} together to read {{uk:кіт}}.
+    kind: vocabulary
+    option_why:
+    - 'Correct: blend {{uk:к}}, {{uk:і}}, and {{uk:т}} to read {{uk:кіт}} (cat).'
+    - 'Incorrect: this word starts with {{uk:с}} and ends with {{uk:к}} — look for the one-syllable word that starts with
+      {{uk:к}} and ends with {{uk:т}}.'
+    - 'Incorrect: this word has two syllables and a consonant cluster ({{uk:т}}{{uk:р}}), whereas the word for cat is a short
+      one-syllable word.'
+    options_from: words
+    question: Which Ukrainian word means cat?
+  - explanation: Sound out {{uk:с}}, {{uk:і}}, and {{uk:к}} together to read {{uk:сік}}.
+    kind: vocabulary
+    option_why:
+    - 'Correct: blend {{uk:с}}, {{uk:і}}, and {{uk:к}} to read {{uk:сік}} (juice).'
+    - 'Incorrect: this word starts with {{uk:к}} and ends with {{uk:т}} — look for the one-syllable word that starts with
+      {{uk:с}} and ends with {{uk:к}}.'
+    - 'Incorrect: this word has three open syllables with {{uk:о}}, whereas the word for juice is a short one-syllable word.'
+    options_from: words
+    question: Which Ukrainian word means juice?
+  - explanation: Read {{uk:м}}{{uk:е}} first, then blend the two consonants {{uk:т}}{{uk:р}} together and add the vowel {{uk:о}}
+      to form {{uk:т}}{{uk:р}}{{uk:о}} in {{uk:метро}}.
+    kind: vocabulary
+    option_why:
+    - 'Correct: read {{uk:м}}{{uk:е}}, then blend the two consonants {{uk:т}}{{uk:р}} together and add the vowel {{uk:о}}
+      to form {{uk:т}}{{uk:р}}{{uk:о}} in {{uk:метро}} (metro or subway).'
+    - 'Incorrect: this word has three open syllables with {{uk:о}} and no consonant cluster — look for the two-syllable word
+      starting with {{uk:м}}{{uk:е}}.'
+    - 'Incorrect: this word starts with {{uk:с}}{{uk:е}} and ends with {{uk:а}} — look for the two-syllable word starting
+      with {{uk:м}}{{uk:е}} and ending with {{uk:о}}.'
+    options_from: words
+    question: Which Ukrainian word means metro or subway?
+  - explanation: Read all three open syllables together to read {{uk:молоко}}.
+    kind: vocabulary
+    option_why:
+    - 'Correct: read all three open syllables together to get {{uk:молоко}} (milk).'
+    - 'Incorrect: this two-syllable word repeats {{uk:м}}{{uk:а}} — look for the three-syllable word with three {{uk:о}} vowels.'
+    - 'Incorrect: this two-syllable word starts with {{uk:т}}{{uk:а}} — look for the three-syllable word starting with {{uk:м}}{{uk:о}}.'
+    options_from: words
+    question: Which Ukrainian word means milk?
+- id: a8
+  instruction: Arrange the letter tiles to spell each Ukrainian word matching the English cue.
+  items:
+  - answer: кіт
+    explanation: Blend {{uk:к}}, {{uk:і}}, and {{uk:т}} into {{uk:кіт}} (cat).
+    hint: cat
+    letters:
+    - т
+    - к
+    - і
+  - answer: сік
+    explanation: Blend {{uk:с}}, {{uk:і}}, and {{uk:к}} into {{uk:сік}} (juice).
+    hint: juice
+    letters:
+    - к
+    - і
+    - с
+  - answer: мама
+    explanation: Two matching syllables build {{uk:мама}} (mom).
+    hint: mom
+    letters:
+    - а
+    - м
+    - а
+    - м
+  - answer: тато
+    explanation: Hard {{uk:т}} with {{uk:а}} and {{uk:о}} builds {{uk:тато}} (dad).
+    hint: dad
+    letters:
+    - о
+    - т
+    - а
+    - т
+  - answer: мене
+    explanation: '{{uk:Мене}} begins the name-introduction phrase.'
+    hint: me (first word of 'My name is...')
+    letters:
+    - е
+    - н
+    - м
+    - е
+  - answer: метро
+    explanation: Blend the first open syllable with the cluster to build {{uk:метро}} (metro).
+    hint: metro, subway
+    letters:
+    - о
+    - р
+    - т
+    - е
+    - м
+- id: a9
+  instruction: Match each Ukrainian word to its English meaning.
+  left_role: form
+  pairs:
+  - left: мама
+    left_record: W-081
+    right: mom
+    why: '{{uk:мама}} means mom.'
+  - left: тато
+    left_record: W-101
+    right: dad
+    why: '{{uk:тато}} means dad.'
+  - left: сестра
+    left_record: W-206
+    right: sister
+    why: '{{uk:сестра}} means sister.'
+  - left: метро
+    left_record: W-323
+    right: metro, subway
+    why: '{{uk:метро}} means metro or subway.'
+  - left: молоко
+    left_record: W-325
+    right: milk
+    why: '{{uk:молоко}} means milk.'
+  - left: кіт
+    left_record: W-203
+    right: cat
+    why: '{{uk:кіт}} means cat.'
+  - left: сік
+    left_record: W-328
+    right: juice
+    why: '{{uk:сік}} means juice.'
+  right_role: gloss
+- examples:
+  - '{{gloss:W-324}}'
+  - '{{uk:м}}{{uk:і}}-{{uk:с}}{{uk:т}}{{uk:о}} and {{gloss:W-327}} ({{uk:н}}{{uk:і}}, {{uk:н}}{{uk:і}}{{uk:с}}): {{uk:н}}
+    softens before {{uk:і}} — play the clip to hear soft final {{uk:н}} in {{uk:Добрий день.}} ({{gloss:W-075}} {{gloss:W-076}}).'
+  - '{{uk:л}}{{uk:а}}: take the hard {{uk:л}} heard before {{uk:у}} in {{gloss:W-370}} (not soft initial {{uk:л}} before {{uk:і}}).'
+  - '{{uk:н}}{{uk:у}}, {{uk:н}}{{uk:а}}, {{uk:н}}{{uk:а}}{{uk:н}}, {{uk:н}}{{uk:у}}{{uk:н}}: play the clip to hear hard initial
+    {{uk:н}} in {{gloss:W-361}}; blend hard {{uk:н}} straight into {{uk:а}} or {{uk:у}}, then close {{uk:н}}{{uk:а}}{{uk:н}}
+    ({{uk:н}}{{uk:а}} + {{uk:н}}) and {{uk:н}}{{uk:у}}{{uk:н}} ({{uk:н}}{{uk:у}} + {{uk:н}}) with a crisp final hard {{uk:н}}.'
+  - 'Standalone vowel {{uk:а}} for {{uk:н}}{{uk:а}}, {{uk:н}}{{uk:а}}{{uk:н}}, and {{uk:л}}{{uk:а}}: play the standalone {{uk:а}}
+    at the start of {{gloss:W-349}}.'
+  - 'Standalone vowel {{uk:у}} for {{uk:н}}{{uk:у}} and {{uk:н}}{{uk:у}}{{uk:н}}: play the standalone {{uk:у}} at the start
+    of {{gloss:W-183}}.'
+  - '{{gloss:W-326}} ({{uk:м}}{{uk:о}}-{{uk:р}}{{uk:е}}): split this two-syllable word by its vowels, and play the standalone
+    {{uk:о}} at the start of {{gloss:W-362}}.'
+  - 'Standalone vowel {{uk:е}} for the second syllable of {{uk:м}}{{uk:о}}-{{uk:р}}{{uk:е}}: play the standalone {{uk:е}}
+    at the start of {{gloss:W-354}}.'
+  id: a10
+  instruction: After reading every syllable and word above aloud on your own, click Check to play a comparison recording and
+    review syllable splits and consonant cues.
+  prompt: Replay any clip you need, check the syllable split or consonant cue, and read any tricky item aloud once more.
+consolidation:
+  activities:
+  - a6
+  - a7
+  - a8
+  - a9
+  lead_in: Practise listening to worked words, reading them on your own, building words from letter tiles, and matching meanings
+    in the workbook.
+dialogue:
+  lines:
+  - audio_ref: V-102
+    speaker: Джон
+    text: Добрий день.
+  - audio_ref: V-120
+    speaker: Олена
+    text: Добрий день.
+  - audio_ref: V-118
+    speaker: Джон
+    text: Як справи?
+  - audio_ref: V-110
+    speaker: Олена
+    text: Непогано.
+  - audio_ref: V-113
+    speaker: Олена
+    text: А у вас?
+  - audio_ref: V-119
+    speaker: Джон
+    text: Дуже добре.
+  - audio_ref: V-104
+    speaker: Джон
+    text: Як вас звати?
+  - audio_ref: V-137
+    speaker: Олена
+    text: Олена.
+  - audio_ref: V-112
+    speaker: Олена
+    text: А вас?
+  - audio_ref: V-138
+    speaker: Джон
+    text: Мене звати Джон.
+  - audio_ref: V-114
+    speaker: Олена
+    text: Дуже приємно.
+  - audio_ref: V-115
+    speaker: Джон
+    text: Взаємно.
+  translation_en:
+  - Hello.
+  - Hello.
+  - How are you?
+  - Not bad.
+  - And how about you?
+  - Very good.
+  - What is your name? (formal)
+  - Olena.
+  - And you? (formal, name)
+  - My name is John.
+  - Nice to meet you.
+  - Likewise.
+draft_schema: 1
+gaps: []
+inputs:
+  learner_state_sha256: 503260f9bd8e5bcb6d139b5aa5aad54d3bde115a5ba791c732a0687d74993db7
+  lesson_lock_entry_sha256: d888d51145ec21016da1c70a1d760f462efa4c9d9dd9e853297f94ec3795a613
+  pack_lock: a428211f2dc00adfbf5a85879c11a916ca4b7d91eb83e2564bccbea44b074fc6
+  plan_sha256: 7dfcd7006b746e12df9f6cbd6bd8140ca112c28457d4e1ab4383c740da278f21
+  style_card_sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+  words_lock: dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc
+lesson:
+  module: a1/sounds-letters-and-hello
+  n: 1
+status: ok
+steps:
+- blocks:
+  - kind: dialogue
+  - explains:
+    - T-117
+    - S-101
+    kind: pronunciation
+    text: 'Notice the accent mark on longer Ukrainian words: it marks the syllable said with more force.'
+  - kind: video
+    lead_in: Play the continuous scene between John and Olena, then replay the individual lines above. In the full scene,
+      Olena's return check-in is heard short; practise its full written form with the standalone clip in the next step.
+    ref: V-117
+  - explains:
+    - T-106
+    - T-109
+    - T-116
+    - X-101
+    kind: prose
+    text: '{{uk:Добрий день.}} (Hello.) opens a polite daytime meeting between adults. {{uk:Як справи?}} (How are you?) asks
+      how things are going; {{gloss:W-329}}, {{uk:Дуже добре.}} (Very good.), and {{uk:Все добре.}} (Everything is fine.) answer it.
+      {{uk:А у вас?}} (And how about you?) is a fixed polite formula for asking how a newly met adult is doing. {{uk:Як вас звати?}}
+      (What is your name?) asks an adult''s name politely, {{uk:А вас?}} (And you?) returns the name question, and {{uk:Мене
+      звати}}... (My name is...) introduces your own name. {{gloss:W-305}} and {{gloss:W-330}} close the introduction warmly.'
+  - kind: tip
+    text: Learn each phrase above as one whole spoken phrase — do not try to build them word by word. In the Vocabulary tab,
+      spoken {{uk:справи}}, {{uk:все}}, and {{uk:вас}} are filed under their dictionary entries {{gloss:W-322}}, {{gloss:W-331}},
+      and {{gloss:W-007}} (alongside {{gloss:W-075}}, {{gloss:W-076}}, {{gloss:W-279}}, {{gloss:W-276}}, {{gloss:W-236}},
+      and {{gloss:W-053}}).
+  - explains:
+    - T-118
+    - S-102
+    kind: pronunciation
+    text: Listen and repeat the four recordings below to hear Ukrainian sentence melody. In a statement such as {{uk:Все добре.}}
+      or {{uk:Мене звати}}..., the voice falls steadily toward the end. In Ukrainian questions, intonation highlights the word
+      carrying the question — listen for strong prominence on {{uk:Як}} in {{uk:Як справи?}} and {{uk:Як вас звати?}} (in the
+      {{uk:Як вас звати?}} recording, the voice peaks early on {{uk:Як}} and drops lower by the end, while other questions can
+      rise at the end).
+  - kind: video
+    lead_in: 'Falling statement melody: listen and repeat {{uk:Все добре.}} (Everything is fine.)'
+    ref: V-109
+  - kind: video
+    lead_in: 'Falling statement melody: listen and repeat {{uk:Мене звати}}... (My name is...)'
+    ref: V-103
+  - kind: video
+    lead_in: 'Question melody with prominence on {{uk:Як}}: listen and repeat {{uk:Як справи?}} (How are you?)'
+    ref: V-118
+  - kind: video
+    lead_in: 'Question melody with early prominence on {{uk:Як}} and a lower ending: listen and repeat {{uk:Як вас звати?}}
+      (What is your name? — formal)'
+    ref: V-104
+  - kind: video
+    lead_in: Listen and repeat {{uk:Непогано.}} (Not bad.)
+    ref: V-110
+  - kind: video
+    lead_in: Listen and repeat {{uk:Дуже добре.}} (Very good.)
+    ref: V-119
+  - kind: video
+    lead_in: Listen and repeat {{uk:Дуже приємно.}} (Nice to meet you.)
+    ref: V-114
+  - kind: video
+    lead_in: Listen and repeat {{uk:Взаємно.}} (Likewise.)
+    ref: V-115
+  - kind: activity
+    ref: a1
+  id: s1
+  lead_in: Listen to John and Olena meet for the first time, following each recorded line alongside its English meaning.
+- blocks:
+  - explains:
+    - T-106
+    - T-109
+    - T-116
+    - X-101
+    kind: prose
+    text: 'Ukrainian separates casual {{gloss:W-002}}, used with friends and peers, from formal {{gloss:W-007}}, used with
+      newly met adults. Keep true {{uk:ти}} and {{uk:ви}} pairs on opposite sides: {{gloss:W-074}} pairs with {{uk:Добрий
+      день.}} (Hello.); {{uk:Як ти?}} (How are you?) pairs with {{uk:Як ви?}} (How are you? — formal); {{uk:Як тебе звати?}}
+      (What is your name? — casual) pairs with {{uk:Як вас звати?}} (What is your name? — formal); and {{uk:А тебе?}} (And
+      you? — casual, name only) pairs with {{uk:А вас?}} (And you? — formal, name only), while {{uk:А у вас?}} (And how about
+      you?) returns a formal check-in. Seven phrases work in both casual and formal meetings: {{uk:Як справи?}} (How are you?),
+      {{uk:Все добре.}} (Everything is fine.), {{uk:Дуже добре.}} (Very good.), {{gloss:W-329}}, {{uk:Мене звати}}... (My name
+      is...), {{gloss:W-305}}, and {{gloss:W-330}}. {{gloss:W-290}} is the standard formal goodbye and is also possible with
+      friends, though friends usually say something shorter. Remember that {{uk:А тебе?}} asks only for a name, and {{uk:Як ти?}}
+      is one casual way to ask a friend back how they are doing (later lessons add other casual returns). Practise saying the
+      casual and neutral phrases aloud; listen to recognise {{uk:До побачення.}} along with the formal phrases.'
+  - explains:
+    - T-106
+    - T-109
+    - X-101
+    kind: table
+    rows:
+    - - Job
+      - Casual peer ({{uk:ти}})
+      - Formal adult ({{uk:ви}} — listen and recognise)
+    - - Greeting
+      - '{{uk:Привіт.}} — Hi.'
+      - '{{uk:Добрий день.}} — Hello.'
+    - - Asking how someone is
+      - '{{uk:Як ти?}} — How are you?'
+      - '{{uk:Як ви?}} — How are you? / {{uk:А у вас?}} — And how about you?'
+    - - Asking a name
+      - '{{uk:Як тебе звати?}} — What is your name?'
+      - '{{uk:Як вас звати?}} — What is your name?'
+    - - Returning a name question
+      - '{{uk:А тебе?}} — And you? (name only)'
+      - '{{uk:А вас?}} — And you? (name only)'
+  - kind: video
+    lead_in: 'Casual peer greeting: listen and repeat {{uk:Привіт.}} (Hi.)'
+    ref: V-101
+  - kind: video
+    lead_in: 'Casual check-in and return check-in: listen and repeat {{uk:Як ти?}} (How are you?)'
+    ref: V-107
+  - kind: video
+    lead_in: 'Casual name question: listen and repeat {{uk:Як тебе звати?}} (What is your name?)'
+    ref: V-105
+  - kind: video
+    lead_in: 'Casual name-only return: listen and repeat {{uk:А тебе?}} (And you? — name only)'
+    ref: V-111
+  - kind: video
+    lead_in: 'Formal greeting (recognise): listen to {{uk:Добрий день.}} (Hello.)'
+    ref: V-102
+  - kind: video
+    lead_in: 'Formal check-in (recognise): listen to {{uk:Як ви?}} (How are you?)'
+    ref: V-108
+  - kind: video
+    lead_in: 'Formal return check-in formula (recognise): listen to {{uk:А у вас?}} (And how about you?)'
+    ref: V-113
+  - kind: video
+    lead_in: 'Formal name-only return (recognise): listen to {{uk:А вас?}} (And you?)'
+    ref: V-112
+  - kind: video
+    lead_in: 'Standard formal goodbye, also possible with {{uk:ти}} (recognise): listen to {{uk:До побачення.}} (Goodbye.)'
+    ref: V-116
+  - kind: tip
+    text: 'Rehearsal A — you start a short casual chat (practice exchange written by us from the recorded phrases). Working
+      solo: read each Partner line as your cue, pause, and say each You line aloud (you can also ask {{uk:Як ти?}} instead
+      of {{uk:Як справи?}}).'
+  - explains:
+    - T-106
+    - T-109
+    - X-101
+    kind: table
+    rows:
+    - - Turn
+      - Ukrainian
+      - English cue
+    - - You (greet)
+      - '{{uk:Привіт.}}'
+      - Say hi to your friend.
+    - - Partner
+      - '{{uk:Привіт.}}'
+      - Partner greets you back and pauses.
+    - - You (check in)
+      - '{{uk:Як справи?}}'
+      - Ask how they are.
+    - - Partner
+      - '{{uk:Все добре.}}'
+      - 'Partner answers: Everything is fine.'
+  - kind: tip
+    text: 'Rehearsal B — your partner starts the casual chat (practice exchange written by us from the recorded phrases).
+      Working solo: read each Partner line as your cue, answer aloud, ask back with {{uk:Як ти?}}, say your own name in the
+      slot below (following John''s model {{uk:Мене звати Джон.}}), and use {{uk:А тебе?}} or {{uk:Як тебе звати?}} to ask
+      your partner''s name.'
+  - explains:
+    - T-106
+    - T-109
+    - X-101
+    kind: table
+    rows:
+    - - Turn
+      - Ukrainian
+      - English cue
+    - - Partner
+      - '{{uk:Привіт.}} {{uk:Як справи?}}'
+      - 'Partner says: Hi. How are you?'
+    - - You (answer + ask back)
+      - '{{uk:Непогано.}} {{uk:Як ти?}}'
+      - Say how you are and ask back.
+    - - Partner
+      - '{{uk:Дуже добре.}}'
+      - 'Partner answers: Very good.'
+    - - You (your name + ask)
+      - '{{uk:Мене звати}} [Your name]. {{uk:А тебе?}}'
+      - Say your own name in the slot, then ask theirs.
+    - - Partner
+      - '{{uk:Олена.}} {{uk:Дуже приємно.}}'
+      - 'Partner gives their name and says: Nice to meet you.'
+    - - You (close)
+      - '{{uk:Взаємно.}}'
+      - 'Close with: Likewise.'
+  - kind: tip
+    text: Learn every phrase in the table below as one whole spoken phrase. In the Vocabulary tab, spoken {{uk:справи}} is
+      filed under {{gloss:W-322}} and spoken {{uk:все}} under {{gloss:W-331}} (alongside {{gloss:W-075}}, {{gloss:W-076}},
+      {{gloss:W-279}}, {{gloss:W-276}}, {{gloss:W-236}}, and {{gloss:W-053}}).
+  - kind: activity
+    ref: a2
+  - kind: activity
+    ref: a3
+  id: s2
+  lead_in: Compare casual peer phrases with formal polite phrases, then rehearse both casual conversation shapes out loud.
+- blocks:
+  - explains:
+    - T-101
+    - T-102
+    - T-114
+    - S-103
+    kind: prose
+    text: 'Speech sounds and written letters are different things: in writing, we represent speech sounds with letters, and
+      the Ukrainian alphabet has 33 letters running in order from {{uk:А}} to {{uk:Я}} in capital and small shapes. Speech
+      sounds divide into vowels and consonants. Thirty-two letters stand for speech sounds; one letter — the soft sign {{uk:ь}},
+      placed near the end before {{uk:Ю}} and {{uk:Я}} — has no sound of its own and marks softness of the consonant before
+      it, as in the soft final {{uk:н}} of {{gloss:W-076}} in {{uk:Добрий день.}} ({{gloss:W-075}} {{uk:день}}).'
+  - kind: video
+    lead_in: '{{uk:Аа}} — {{gloss:W-349}}'
+    ref: V-121
+  - kind: video
+    lead_in: '{{uk:Бб}} — {{gloss:W-350}}'
+    ref: V-141
+  - kind: video
+    lead_in: '{{uk:Вв}} — {{gloss:W-351}}'
+    ref: V-142
+  - kind: video
+    lead_in: '{{uk:Гг}} — {{gloss:W-352}}'
+    ref: V-143
+  - kind: video
+    lead_in: '{{uk:Ґґ}} — {{gloss:W-216}}'
+    ref: V-144
+  - kind: video
+    lead_in: '{{uk:Дд}} — {{gloss:W-353}}'
+    ref: V-145
+  - kind: video
+    lead_in: '{{uk:Ее}} — {{gloss:W-354}}'
+    ref: V-124
+  - kind: video
+    lead_in: '{{uk:Єє}} — {{gloss:W-127}}'
+    ref: V-146
+  - kind: video
+    lead_in: '{{uk:Жж}} — {{gloss:W-355}}'
+    ref: V-147
+  - kind: video
+    lead_in: '{{uk:Зз}} — {{gloss:W-118}}'
+    ref: V-148
+  - kind: video
+    lead_in: '{{uk:Ии}} — {{gloss:W-202}}'
+    ref: V-149
+  - kind: video
+    lead_in: '{{uk:Іі}} — {{gloss:W-356}}'
+    ref: V-125
+  - kind: video
+    lead_in: '{{uk:Її}} — {{gloss:W-357}}'
+    ref: V-150
+  - kind: video
+    lead_in: '{{uk:Йй}} — {{gloss:W-358}}'
+    ref: V-151
+  - kind: video
+    lead_in: '{{uk:Кк}} — {{gloss:W-204}}'
+    ref: V-129
+  - kind: video
+    lead_in: '{{uk:Лл}} — {{gloss:W-359}} (initial {{uk:л}} is soft before {{uk:і}} here)'
+    ref: V-130
+  - kind: video
+    lead_in: '{{uk:Мм}} — {{gloss:W-360}}'
+    ref: V-126
+  - kind: video
+    lead_in: '{{uk:Нн}} — {{gloss:W-361}}'
+    ref: V-127
+  - kind: video
+    lead_in: '{{uk:Оо}} — {{gloss:W-362}}'
+    ref: V-122
+  - kind: video
+    lead_in: '{{uk:Пп}} — {{gloss:W-194}}'
+    ref: V-152
+  - kind: video
+    lead_in: '{{uk:Рр}} — {{gloss:W-363}}'
+    ref: V-132
+  - kind: video
+    lead_in: '{{uk:Сс}} — {{gloss:W-364}}'
+    ref: V-131
+  - kind: video
+    lead_in: '{{uk:Тт}} — {{gloss:W-207}}'
+    ref: V-128
+  - kind: video
+    lead_in: '{{uk:Уу}} — {{gloss:W-183}}'
+    ref: V-123
+  - kind: video
+    lead_in: '{{uk:Фф}} — {{gloss:W-365}}'
+    ref: V-153
+  - kind: video
+    lead_in: '{{uk:Хх}} — {{gloss:W-110}}'
+    ref: V-154
+  - kind: video
+    lead_in: '{{uk:Цц}} — {{gloss:W-366}}'
+    ref: V-155
+  - kind: video
+    lead_in: '{{uk:Чч}} — {{gloss:W-109}}'
+    ref: V-156
+  - kind: video
+    lead_in: '{{uk:Шш}} — {{gloss:W-367}}'
+    ref: V-157
+  - kind: video
+    lead_in: '{{uk:Щщ}} — {{gloss:W-368}}'
+    ref: V-158
+  - kind: video
+    lead_in: '{{uk:ь}} (soft sign) — hear the softened final {{uk:н}} of {{uk:день}} in {{uk:Добрий день.}}; {{uk:ь}} has
+      no sound of its own.'
+    ref: V-102
+  - kind: video
+    lead_in: '{{uk:Юю}} — {{gloss:W-369}}'
+    ref: V-159
+  - kind: video
+    lead_in: '{{uk:Яя}} — {{gloss:W-370}} (also listen to the hard {{uk:л}} before {{uk:у}} in the middle of this word)'
+    ref: V-160
+  id: s3
+  lead_in: Hear all 33 letters of the Ukrainian alphabet in order with example words and English meanings.
+- blocks:
+  - explains:
+    - T-102
+    - T-107
+    - T-110
+    - T-114
+    - T-115
+    kind: prose
+    text: 'Reading on your own in this lesson uses only twelve letters: five vowels ({{uk:А}}, {{uk:О}}, {{uk:У}}, {{uk:Е}},
+      {{uk:І}}) and seven consonants ({{uk:М}}, {{uk:Н}}, {{uk:Т}}, {{uk:К}}, {{uk:Л}}, {{uk:С}}, {{uk:Р}}). Always blend
+      speech sounds, never letter names. For the five vowels, listen to the standalone vowel sound at the very start of each
+      alphabet recording — especially {{uk:О}} and {{uk:Е}}. For the hard consonants {{uk:М}}, {{uk:Н}}, {{uk:Т}}, {{uk:К}},
+      {{uk:С}}, and {{uk:Р}}, take the very first sound of each example word: {{gloss:W-360}}, {{gloss:W-361}}, {{gloss:W-207}},
+      {{gloss:W-204}}, {{gloss:W-364}}, and {{gloss:W-363}}. For hard {{uk:Л}}, listen to {{uk:л}} before {{uk:у}} in {{gloss:W-370}}
+      rather than the soft initial {{uk:л}} of {{gloss:W-359}}.'
+  - explains:
+    - T-114
+    - T-115
+    kind: pronunciation
+    text: Hard and soft consonants are distinct sounds in Ukrainian. Before the vowel {{uk:і}}, consonants soften ({{uk:н}},
+      {{uk:т}}, {{uk:л}}, {{uk:с}}, {{uk:р}}) or semi-soften ({{uk:м}}, {{uk:к}}). You already heard soft {{uk:н}} at the
+      end of {{gloss:W-076}} in {{uk:Добрий день.}} ({{gloss:W-075}} {{uk:день}}) and soft {{uk:л}} at the start of {{uk:літак}}.
+  - explains:
+    - T-110
+    - T-114
+    - T-115
+    kind: table
+    rows:
+    - - Blending stage
+      - Worked examples (written by us for practice)
+      - What to notice
+    - - 1. Open syllables (consonant + vowel)
+      - '{{uk:м}} + {{uk:а}} → {{uk:м}}{{uk:а}}, {{uk:т}} + {{uk:о}} → {{uk:т}}{{uk:о}}, {{uk:л}} + {{uk:у}} → {{uk:л}}{{uk:у}},
+        {{uk:р}} + {{uk:е}} → {{uk:р}}{{uk:е}}, {{uk:н}} + {{uk:о}} → {{uk:н}}{{uk:о}}; before {{uk:і}}: {{uk:м}} + {{uk:і}}
+        → {{uk:м}}{{uk:і}}, {{uk:с}} + {{uk:і}} → {{uk:с}}{{uk:і}}, {{uk:к}} + {{uk:і}} → {{uk:к}}{{uk:і}}'
+      - Glide straight from the consonant sound into the vowel without pausing. Before {{uk:і}}, say the consonant softer
+        — recall soft {{uk:л}} in {{uk:літак}} and soft {{uk:н}} in {{uk:день}}, then say {{uk:м}}{{uk:і}}, {{uk:с}}{{uk:і}},
+        {{uk:к}}{{uk:і}} aloud.
+    - - 2. Closed one-syllable words
+      - '{{uk:к}}{{uk:і}} + {{uk:т}} → {{gloss:W-203}}, {{uk:с}}{{uk:і}} + {{uk:к}} → {{gloss:W-328}}'
+      - Start from the joined before-{{uk:і}} syllable ({{uk:к}}{{uk:і}}, {{uk:с}}{{uk:і}}), add the crisp final consonant,
+        and read each whole word aloud.
+    - - 3. Two-syllable words
+      - '{{gloss:W-081}}, {{gloss:W-101}}'
+      - Join two open consonant-plus-vowel beats, then play the whole-word clip below to check.
+    - - 4. Three-syllable word
+      - '{{gloss:W-325}}: {{uk:м}}{{uk:о}}-{{uk:л}}{{uk:о}}-{{uk:к}}{{uk:о}}'
+      - Read the three open syllables in order, then put stronger stress on the final syllable ({{uk:к}}{{uk:о}}) to say the
+        whole word {{uk:молоко}}.
+    - - 5. Consonant-cluster words
+      - '{{gloss:W-323}}, {{gloss:W-206}}'
+      - Keep every consonant sound crisp inside the cluster without inserting an extra vowel.
+  - kind: video
+    lead_in: Try reading {{uk:мама}} aloud first, then play the recording to check.
+    ref: V-133
+  - kind: video
+    lead_in: Try reading {{uk:тато}} aloud first, then play the recording to check.
+    ref: V-134
+  - kind: video
+    lead_in: Try reading {{uk:сестра}} aloud first, then play the recording to check.
+    ref: V-135
+  - kind: activity
+    ref: a4
+  - kind: activity
+    ref: a5
+  id: s4
+  lead_in: Focus on twelve letters — five vowels and seven consonants — and blend their sounds into short syllables and real
+    words.
+- blocks:
+  - explains:
+    - T-101
+    - T-102
+    - T-106
+    - T-110
+    - T-111
+    - T-112
+    - T-113
+    - T-114
+    - T-115
+    kind: prose
+    text: Cover the teaching phrases, stress marks, and English help before your first try. Complete the two short casual
+      chats aloud first, then read each syllable and word below on your own before clicking Check.
+  - kind: activity
+    ref: a10
+  id: s5
+  lead_in: Put your casual conversation phrases and your twelve blending letters to work without looking back at your notes.
