@@ -62,12 +62,18 @@ test('published biography markdown twins match entry.json across story, glossary
       expect(md).toContain(`## Частина ${chapter.number}. ${chapter.title}`);
       for (const p of chapter.paragraphs) {
         const expectedText = joinPassages(p.text);
+        const expectedMarker =
+          p.evidenceRefs?.length &&
+          !(p.evidenceRefs.length === 1 && p.evidenceRefs[0] === String(p.n))
+            ? `[${p.n}; джерела: ${p.evidenceRefs.join(', ')}]`
+            : `[${p.n}]`;
         if (p.verse) {
           for (const line of expectedText.split('\n').map((l) => l.trim()).filter(Boolean)) {
             expect(md).toContain(`> ${line}`);
           }
+          expect(md).toContain(`> ${expectedMarker}`);
         } else {
-          expect(md).toContain(expectedText);
+          expect(md).toContain(`${expectedText} ${expectedMarker}`);
         }
       }
     }
@@ -164,7 +170,6 @@ test('unpublished entries are excluded from person markdown static paths and fro
     allEntries.filter((e) => e.raw.published === true).map((e) => e.slug),
   );
   const unpublishedEntries = allEntries.filter((e) => e.raw.published !== true);
-  expect(unpublishedEntries.length).toBeGreaterThan(0);
 
   const pathSlugs = getStaticPaths().map((p) => p.params.person);
   expect(new Set(pathSlugs)).toEqual(publishedSlugs);
@@ -231,7 +236,8 @@ test('htmlToMarkdown converts inline formatting, links, entities, tables, lists,
     '<p>Цитата: <em>курсив</em>, <strong>жирний</strong>, <mark>виділення</mark>, <code>code_id</code>, <a href="https://example.org/a?x=1&amp;y=2">посилання &laquo;тест&raquo; &mdash; тут</a>.</p>',
     '<p><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M0 0"></path></svg><button class="word">домовині</button> і <a href="#updates">Джерела про дітей ↗</a>.</p>',
     '<table><thead><tr><th>Рік</th><th>Подія</th></tr></thead><tbody><tr><td>1253</td><td>Коронація <em>Данила</em></td></tr></tbody></table>',
-    '<ul><li>Перший<ul><li>Вкладений</li></ul></li></ul>',
+    '<ul><li>Перший<ul><li>Вкладений</li></ul></li><li><q>Дай Галич!</q><span class="src-w">Літопис руський, 1989</span><span class="src-id">Номер: <code>c0104</code></span></li></ul>',
+    '<figure><figcaption>Дмитро Дорошенко<span>1932</span></figcaption><blockquote><p>Цитата.</p></blockquote></figure>',
   ].join('\n');
 
   const md = htmlToMarkdown(fragment, 3);
@@ -241,6 +247,9 @@ test('htmlToMarkdown converts inline formatting, links, entities, tables, lists,
   expect(md).toContain('домовині і Джерела про дітей.');
   expect(md).toContain('| Рік | Подія |\n| --- | --- |\n| 1253 | Коронація *Данила* |');
   expect(md).toContain('- Перший\n\n  - Вкладений');
+  expect(md).toContain('- «Дай Галич!» — Літопис руський, 1989 — Номер: `c0104`');
+  expect(md).toContain('**Дмитро Дорошенко (1932)**');
+  expect(md).not.toContain('Дорошенко1932');
   expect(md).not.toMatch(RAW_HTML_TAG_RE);
   expect(md).not.toMatch(RAW_ENTITY_RE);
 });

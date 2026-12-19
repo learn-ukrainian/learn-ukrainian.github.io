@@ -339,7 +339,7 @@ function extractRawText(nodes: HtmlNode[]): string {
   return out;
 }
 
-function renderInlineNodes(nodes: HtmlNode[], inTableCell = false): string {
+function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption = false): string {
   let out = '';
   for (let i = 0; i < nodes.length; i += 1) {
     const node = nodes[i];
@@ -357,13 +357,13 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false): string {
       case 'strong':
       case 'b':
       case 'mark': {
-        const inner = renderInlineNodes(node.children, inTableCell);
+        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption);
         out += wrapInlineMarker(inner, '**');
         break;
       }
       case 'em':
       case 'i': {
-        const inner = renderInlineNodes(node.children, inTableCell);
+        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption);
         out += wrapInlineMarker(inner, '*');
         break;
       }
@@ -373,14 +373,14 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false): string {
         break;
       }
       case 'q': {
-        const inner = renderInlineNodes(node.children, inTableCell).trim();
+        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption).trim();
         if (!inner) break;
         const quoted = /^[«“"]/.test(inner) ? inner : `«${inner}»`;
         out += quoted;
         break;
       }
       case 'small': {
-        const inner = renderInlineNodes(node.children, inTableCell).trim();
+        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption).trim();
         if (!inner) break;
         if (out.length > 0 && !/[\s(—–·]$/.test(out)) {
           out += ' — ';
@@ -391,7 +391,7 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false): string {
         break;
       }
       case 'span': {
-        const inner = renderInlineNodes(node.children, inTableCell).trim();
+        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption).trim();
         if (!inner) break;
         if (classes.has('when')) {
           out = out.trimEnd() + (out.trimEnd() ? ` (${inner})` : inner);
@@ -399,10 +399,23 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false): string {
           out = out.trimEnd() + (out.trimEnd() ? ` — ${inner}` : inner);
         } else if (classes.has('cap')) {
           out += `**${inner}**: `;
+        } else if (inFigcaption && out.trimEnd().length > 0) {
+          out = /^\d{4}(?:[–-]\d{4})?$/.test(inner)
+            ? `${out.trimEnd()} (${inner})`
+            : `${out.trimEnd()} — ${inner}`;
         } else {
           if (out.length > 0 && !/[\s(\[«—–]$/.test(out) && !/^[,.;:!?)\]»]/.test(inner)) {
-            const prev = nodes[i - 1];
-            if (prev?.type === 'element' && (prev.tag === 'span' || prev.tag === 'b' || prev.tag === 'strong')) {
+            let prevIndex = i - 1;
+            while (prevIndex >= 0) {
+              const candidate = nodes[prevIndex];
+              if (candidate.type !== 'text' || candidate.value.trim()) break;
+              prevIndex -= 1;
+            }
+            const prev = prevIndex >= 0 ? nodes[prevIndex] : undefined;
+            if (
+              prev?.type === 'element' &&
+              (prev.tag === 'span' || prev.tag === 'b' || prev.tag === 'strong' || prev.tag === 'q')
+            ) {
               out += ' — ';
             }
           }
@@ -580,7 +593,7 @@ function renderBlockNodes(nodes: HtmlNode[], baseHeadingLevel: number): string {
         break;
       }
       case 'figcaption': {
-        const content = cleanInlineParagraph(renderInlineNodes(el.children));
+        const content = cleanInlineParagraph(renderInlineNodes(el.children, false, true));
         if (content) blocks.push(`**${content}**`);
         break;
       }
@@ -674,15 +687,24 @@ function joinPassages(parts: Story['sentence']): string {
   return parts.map((part) => (typeof part === 'string' ? part : part.label)).join('');
 }
 
-function formatVerse(text: string): string {
+function formatParagraphMarker(paragraph: Story['chapters'][number]['paragraphs'][number]): string {
+  if (paragraph.evidenceRefs?.length) {
+    if (paragraph.evidenceRefs.length === 1 && paragraph.evidenceRefs[0] === String(paragraph.n)) {
+      return `[${paragraph.n}]`;
+    }
+    return `[${paragraph.n}; джерела: ${paragraph.evidenceRefs.join(', ')}]`;
+  }
+  return `[${paragraph.n}]`;
+}
+
+function formatVerse(text: string, marker: string): string {
   const lines = text.split('\n');
-  return lines
-    .map((line, index) => {
-      const trimmed = line.trimEnd();
-      if (!trimmed) return '>';
-      return index < lines.length - 1 ? `> ${trimmed}  ` : `> ${trimmed}`;
-    })
-    .join('\n');
+  const rendered = lines.map((line) => {
+    const trimmed = line.trimEnd();
+    return trimmed ? `> ${trimmed}  ` : '>';
+  });
+  rendered.push(`> ${marker}`);
+  return rendered.join('\n');
 }
 
 function renderHtmlBlocks(blocks: string[], baseHeadingLevel = 3): string {
@@ -711,7 +733,8 @@ export function renderBiographyMarkdown(story: BiographyMarkdownInput, explicitS
     const chapterBlocks = [`## Частина ${chapter.number}. ${chapter.title}`];
     for (const p of chapter.paragraphs) {
       const text = joinPassages(p.text);
-      chapterBlocks.push(p.verse ? formatVerse(text) : text);
+      const marker = formatParagraphMarker(p);
+      chapterBlocks.push(p.verse ? formatVerse(text, marker) : `${text} ${marker}`);
     }
     sections.push(chapterBlocks.join('\n\n'));
   }
