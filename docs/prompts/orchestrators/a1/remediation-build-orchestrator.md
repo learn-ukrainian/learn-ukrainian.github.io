@@ -1,4 +1,7 @@
-# A1 Remediation Build Orchestrator
+# A1 Remediation Build Orchestrator (historical)
+
+> **Superseded.** The module paths below have been retired. Do not run this prompt.
+> Use [the A1 v5 package](../../../../plans/a1-plan-v5/a1-plan-v5.md) for new A1 work.
 
 Prompt version: 0.2
 Last reviewed: 2026-06-21
@@ -41,7 +44,7 @@ git rev-parse --show-toplevel
 - `scripts/curriculum/pedagogy_config.py`, especially A1 immersion policies
 - `scripts/audit/config.py`
 - for each target slug:
-  - `curriculum/l2-uk-en/plans/a1/<slug>.yaml`
+  - the corresponding historical module record
   - `curriculum/l2-uk-en/a1/<slug>/module.md`
   - `curriculum/l2-uk-en/a1/<slug>/activities.yaml`
   - `curriculum/l2-uk-en/a1/<slug>/vocabulary.yaml`

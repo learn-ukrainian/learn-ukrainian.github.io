@@ -44,3 +44,9 @@ G3-141 uses `коли слово змінюється` in place of temporal `п�
 G3-005 `представитися` is unchanged. The driver reported VESUM attestation, reconfirmed in this fix round; this round also checked Russian shadow (no match), the style-guide index (no result), and indexed «Як ми говоримо» prose (no result). The style-guide index is partial, and indexed-text absence is not a linguistic verdict.
 
 G3 file SHA-256: `152391220a5db3fd7ad4b48795d47a844bd223ad912d87dcaf6e12f10764fa53`. This supersedes the v5 item 6 hash only for the two explicitly ordered edits; it does not authorize model compute.
+
+The G3 file checksum after #14109 is `4e44b906c09f1d80e2cf34a1da91e6354b9510b73469880b9c350ba8584eaa6b`.
+The 55 A1 topic references now cite the original Git blob `2a85bc165692ad661947cc7ff6da1c53ad4ba5be`
+from commit `703e835153`. The published order has since changed. To inspect the
+original topics, run `git show 2a85bc165692ad661947cc7ff6da1c53ad4ba5be` in a checkout with that history.
+All query text, A2 rows and selection rules are unchanged.

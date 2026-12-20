@@ -1,6 +1,6 @@
 # Listening source selections for A1 positions 1–3
 
-Refs #8425. Curated against the fresh `lesson-plans/a1/` plans, with those plans unchanged. This is a source-selection handoff, not lesson-build approval. Record IDs below are local to their module pack. No synthetic speech or new premium-note quotations are introduced.
+Refs #8425. Historical source research from the first A1 pilot. Use [A1 v5](../../../../../plans/a1-plan-v5/a1-plan-v5.md) for new work. This is a source-selection handoff, not lesson-build approval. Record IDs below are local to their module pack. No synthetic speech or new premium-note quotations are introduced.
 
 Integration update: [current declarations and U-004 conversions](integrate-a1-p1-p3-listening.md) supersede the original open-gap disposition below. The tables below preserve the discovery evidence and its limitations.
 

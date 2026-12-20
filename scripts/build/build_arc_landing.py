@@ -4,7 +4,7 @@
 ``python -m scripts.build.build_arc_landing <level> --write | --check``
 
 Reads the accepted arc (``load_arc``), the authored English titles
-(``lesson-plans/<level>/_titles_en.yaml``), the v2 module plans, the scope sidecars
+(for A1, under ``scripts/build/published/a1/`` with the retired routes), optional module plans, scope sidecars
 and the build-state files, and writes three kinds of generated file:
 
 * ``site/src/data/arc-<level>.json`` — one record per arc position;
@@ -92,6 +92,9 @@ class Roots:
 
     @property
     def plans(self) -> Path:
+        # The published A1 routes have their own order, independent of the v5 lesson specifications.
+        if self.level == "a1":
+            return self.repo / "scripts/build/published/a1"
         return self.repo / "curriculum/l2-uk-en/lesson-plans" / self.level
 
     @property

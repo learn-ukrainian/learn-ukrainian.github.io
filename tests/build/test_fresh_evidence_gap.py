@@ -125,7 +125,7 @@ def module_build(tmp_path, monkeypatch):
     plan = _plan()
     slug = "sounds-letters-and-hello"
     ev = tmp_path / "curriculum/l2-uk-en/evidence/a1"
-    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     cards = tmp_path / "docs/style-cards"
     for directory in (ev, plans, cards):
         directory.mkdir(parents=True)

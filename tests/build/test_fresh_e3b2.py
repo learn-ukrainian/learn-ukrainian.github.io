@@ -30,7 +30,7 @@ def _fixture(root: Path):
 
     seed_publication_registry(root)  # publication reads the build root's registry (#13494 item e)
     level, slug = "a1", "fixture-module"
-    plan_dir = root / "curriculum/l2-uk-en/lesson-plans/a1"
+    plan_dir = root / "curriculum/l2-uk-en/lesson-plans" / "a1"
     evidence_dir = root / "curriculum/l2-uk-en/evidence/a1"
     state_dir = evidence_dir / "_state" / slug
     page_dir = root / "site/src/content/docs/a1" / slug
@@ -265,7 +265,7 @@ def test_manifest_names_every_file_a_reviewer_receives(tmp_path, monkeypatch):
             f"curriculum/l2-uk-en/evidence/a1/_state/{slug}/lesson-{n}.inputs.{inputs['slice']['sha256']}.yaml"
         )
         sliced = yaml.safe_load((tmp_path / inputs["slice"]["path"]).read_bytes())
-        assert sliced["plan"]["path"] == f"curriculum/l2-uk-en/lesson-plans/a1/{slug}.yaml"
+        assert sliced["plan"]["path"] == f"curriculum/l2-uk-en/lesson-plans/{level}/{slug}.yaml"
         assert sliced["plan"]["entry"] == yaml.safe_load((plan_dir / f"{slug}.yaml").read_bytes())["lessons"][n - 1]
         assert sliced["pack"]["path"] == f"curriculum/l2-uk-en/evidence/a1/{slug}.yaml"
         assert sliced["words"]["path"] == "curriculum/l2-uk-en/evidence/a1/_words.yaml"

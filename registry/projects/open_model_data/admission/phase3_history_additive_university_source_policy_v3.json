@@ -1,0 +1,188 @@
+{
+  "schema_version": "phase3_university_source_policy_v3",
+  "status": "ACTIVE_DEFAULT_DENY",
+  "default_disposition": "QUARANTINE_UNTIL_AUDIENCE_AND_CONTENT_CLASSIFIED",
+  "source_count": 10,
+  "sources": [
+    {
+      "source_file": "uni-istoriya-bachynska-2021",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "10b2275792962fd70091fefba734cccef7309edff8af21bf3dedbbc24ac106dd",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "459228fbabf4fd581238f2e100f27e10448c6013e0d9a818cc8be8eaf02b11c9",
+        "summary": "Odesa National University identifies this Ukrainian guide to ancient and medieval Ukrainian history as a required course for History and Archaeology undergraduates (032)."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-bushyn-hurzhii-2016",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "b4bf45c32fefa3e1fbd140beef235ddfe824528e3dd310e1b20dfb4e56022680",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "f7ddc200911199afd131b6fd8dda6edf44554da6fd3798b00f78765a6ada207e",
+        "summary": "Cherkasy State Technological University identifies a Ukrainian history survey textbook for university students in non-history majors. It shares material with the 2018 lectures and is not independent corroboration."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-bushyn-hurzhii-2018",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "5aa3facb1eb39e87d761b7a8174eb3e383233b22d0e3132c4ad9fb4c6b2ab6ed",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "92776b563787ee9ff70ceebb1e2d40f7bf81558a3aa2737e42bf3107c736c459",
+        "summary": "Cherkasy State Technological University identifies a Ukrainian collection of problem-based history lectures for university students in non-history majors. It shares material with the 2016 survey and is not independent corroboration."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-khmarskyi-2019",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "a6708c4af0917cb8f83b18b2807df4acea755e3f0db69db6297ff11be6c5f475",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "12c8afa232158640dd4bc8ca58fd67a6e667b0785f2218068a4afa9b6a57c666",
+        "summary": "Odesa National University identifies this Ukrainian history lecture outline for university students, postgraduate students and faculty."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-khmarskyi-2024",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "68d586573dae47c4e8e0bffce58cc1313ede0f15deb2f93cbbaa5cf8e58a30ed",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "948278e880daf3950232477cf5c515ebf8be8cf36446c42d2cb7facc49a3fe2f",
+        "summary": "Odesa National University identifies part two of this Ukrainian guide to modern Ukrainian history for History and Archaeology undergraduates (032)."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-novikova-2019",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "1c614dc0e609fc59ed07aa8dd15a9060b777fbf2013d640b13de8606f3ed53fd",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "fd4c69702fa20da9c5f4ffb19665338d46365dacf5942d90e52530cba307c276",
+        "summary": "Odesa National University identifies this Ukrainian introduction to the history of Ukraine for second-year undergraduates in the Faculty of History and Philosophy."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-parkhomenko-2022",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "0264c690d072b65781c1acde014d1652caac22f6977bab00f8665c89c5613b19",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "acbc2cf36fad1789a41fd54ad3697217e53f2a28dde49db528413c395e111496",
+        "summary": "Mykolaiv National University identifies a Ukrainian historiography handbook for blended higher education in History and Archaeology (032)."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-tantsiura-2014",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "85c6299ab51464171a8d6954516771f8763b3fd54ee6f24ef2cca5a8cfd30280",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "7deabf035450c0288f5c581b2527f0d0fbca0de04386acc9e3fe56b58e2ad717",
+        "summary": "Karazin University identifies a Ukrainian history coursebook for full-time, part-time and distance students in higher education."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-tantsiura-kulish-2010",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "01aafbb6a145282a865e98abe016f9bf33976628482e1de484e4c2f998d105d8",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "1d3277ec647ee0866ed1568bd7d85ed7f50e4f82f28d780ca0846d6fa6ccbcef",
+        "summary": "Karazin University identifies this Ukrainian history course collection for students and teachers. The revised second edition bears 2010 on its title page, despite the 2011 catalogue date."
+      }
+    },
+    {
+      "source_file": "uni-istoriya-vintskovskyi-2026",
+      "audience_class": "A_ukrainian_university_audience",
+      "subject_role": "history",
+      "content_disposition": "contextual_only",
+      "allowed_lanes": [
+        "contextual_retrieval",
+        "corpus_ingest"
+      ],
+      "evidence": {
+        "kind": "jsonl_front_matter",
+        "jsonl_sha256": "987f0e7212c3b5e6a0b8f18e10fd203d140e2fe85954df1aaeba1035decb590a",
+        "page_start": 1,
+        "page_end": 3,
+        "rows_sha256": "b85a73934f13ad4506393ce89c0573f0b395ce03b5dd6d3b236e6c96b0166060",
+        "summary": "Odesa National University identifies this Ukrainian guide to the history of Ukraine in 1914–1945 for History and Archaeology undergraduates (032)."
+      }
+    }
+  ]
+}

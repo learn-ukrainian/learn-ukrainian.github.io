@@ -473,5 +473,5 @@ yt-dlp "ytsearch5:Ukrainian verb conjugation beginners" --print "%(webpage_url)s
 ## Related Documents
 
 - `docs/l2-uk-en/MEDIA-SOURCES.md` - Source tracking
-- `docs/l2-uk-en/A1-CURRICULUM-PLAN.md` - Module specifications
+- [Current A1 media map](../../plans/a1-plan-v5/media-map.md)
 - `docs/l2-uk-en/MODULE-RICHNESS-GUIDELINES-v2.md` - Quality standards

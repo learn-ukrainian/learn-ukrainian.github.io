@@ -43,33 +43,10 @@ At the end, list any modules needing fixes with specific corrections.
 
 ---
 
-## A1 Specific Prompt
+## A1 review
 
-```
-Read these docs first:
-- `claude_extensions/skills/module-architect/SKILL.md`
-- `docs/l2-uk-en/A1-CURRICULUM-PLAN.md`
-- `docs/l2-uk-en/MODULE-RICHNESS-GUIDELINES-v2.md`
-- `docs/l2-uk-en/LINGUISTIC-PURITY-GUIDE.md`
-
-Review ALL 34 A1 modules (curriculum/l2-uk-en/a1/module-01.md through module-34.md).
-
-For each module:
-1. Run: `python3 scripts/audit_module.py curriculum/l2-uk-en/a1/module-{XX}.md`
-2. Verify Ukrainian grammar (no Surzhyk)
-3. Verify vocabulary matches A1-CURRICULUM-PLAN.md
-4. Verify "Soul" standard (specific Ukrainian settings, emotional stakes)
-5. Verify decolonization (Myth Buster / History Bite boxes)
-6. Verify activity progression (recognition → production)
-
-Output a summary table:
-| Module | Audit | Grammar | Vocab | Soul | Decol | Issues |
-|--------|-------|---------|-------|------|-------|--------|
-
-At the end, list any modules needing fixes with specific corrections.
-```
-
----
+Use the 64 lesson specifications and review sequence in [A1 plan v5](../../plans/a1-plan-v5/a1-plan-v5.md).
+The module review template above belongs to the earlier edition.
 
 ## Post-Review Actions
 

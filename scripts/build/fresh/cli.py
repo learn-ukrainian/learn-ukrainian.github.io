@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import yaml
+from lu_machinery.agent_runtime.codex_accounts import CODEX_ACCOUNT_ALIASES, CODEX_ACCOUNT_LABELS
 
 if __package__ in (None, ""):  # run as a file: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -59,6 +60,8 @@ from scripts.curriculum.learner_state.planned import PlannedState, planned_state
 from scripts.curriculum.validate.loader import PlanError, load_plan
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+CODEX_ACCOUNTS = (*CODEX_ACCOUNT_LABELS, *CODEX_ACCOUNT_ALIASES)
+CODEX_ACCOUNT_HELP = "Codex account for a new codex writer dispatch, e.g. b-sub (default: the dispatcher chooses)"
 
 
 def _resolve_repo_root(args: argparse.Namespace | None = None) -> Path:
@@ -240,6 +243,7 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Writer reasoning effort (e.g. medium; default: retain the seat's configured effort)",
     )
+    p_write.add_argument("--codex-account", choices=CODEX_ACCOUNTS, default=None, help=CODEX_ACCOUNT_HELP)
     p_write.add_argument(
         "--fake-seat",
         type=Path,
@@ -374,6 +378,7 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Writer reasoning effort (e.g. medium; default: retain the seat's configured effort)",
     )
+    p_build.add_argument("--codex-account", choices=CODEX_ACCOUNTS, default=None, help=CODEX_ACCOUNT_HELP)
     p_build.add_argument(
         "--question-seat",
         default=None,
@@ -922,6 +927,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.output is not None and args.output.suffix == ".sha256":
             parser.error("--output must name the prompt file rather than its .sha256 sidecar")
         external_scratch_options.add("output")
+    if getattr(args, "codex_account", None) is not None:
+        writer = args.writer if args.command == "write" else (args.writer_seat or "").partition(":")[0]
+        if writer != "codex":
+            parser.error("--codex-account requires a codex writer")
 
     try:
         validate_module(args.level, args.slug)
@@ -1063,12 +1072,16 @@ def main(argv: list[str] | None = None) -> int:
                 return 0 if report["passed"] and not report.get("awaiting_requires_confirmation") else 1
 
             writer_options = {}
+            account = {} if args.codex_account is None else {"codex_account": args.codex_account}
             if args.adapt:
                 writer_options["writer_dispatch"] = partial(
-                    dispatch_writer, effort=args.writer_effort, delegate_script=REPO_ROOT / "scripts/dispatch.py"
+                    dispatch_writer,
+                    effort=args.writer_effort,
+                    delegate_script=REPO_ROOT / "scripts/dispatch.py",
+                    **account,
                 )
-            elif args.writer_effort is not None:
-                writer_options["writer_dispatch"] = partial(dispatch_writer, effort=args.writer_effort)
+            elif args.writer_effort is not None or account:
+                writer_options["writer_dispatch"] = partial(dispatch_writer, effort=args.writer_effort, **account)
             report = build_module(
                 args.level,
                 args.slug,
@@ -1433,6 +1446,7 @@ def main(argv: list[str] | None = None) -> int:
                 fake_seat=args.fake_seat,
                 model=args.model,
                 effort=args.writer_effort,
+                codex_account=args.codex_account,
                 task_namespace=args.task_namespace,
                 repo_root=repo_root,
                 inputs=writer_inputs(hashes, card_sha, check_res.prompt_sha256),

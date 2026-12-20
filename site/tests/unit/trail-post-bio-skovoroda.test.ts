@@ -1,15 +1,22 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import sharp from 'sharp';
 import { afterAll, expect, test } from 'vitest';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
+import {
+  getStaticPaths as markdownPaths,
+  GET as getMarkdown,
+} from '../../src/pages/bio/[person].md';
+import { catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
+import danylo from '../../src/data/bio/entries/danylo-romanovych/entry.json';
+import stus from '../../src/data/bio/entries/vasyl-stus/entry.json';
 import original from '../../src/data/bio/entries/hryhorii-skovoroda/entry.json';
 import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
 
@@ -63,6 +70,11 @@ test('published Hryhorii Skovoroda entry appears in catalog at person 55 with /b
     person: 55,
     slug: 'hryhorii-skovoroda',
     title: 'Григорій Сковорода',
+    whats_new: {
+      en_title: 'Hryhorii Skovoroda',
+      uk: expect.stringContaining('Михайла'),
+      en: expect.stringContaining('Mykhailo'),
+    },
   });
   expect('/bio/' + skovoroda.slug + '/').toBe('/bio/hryhorii-skovoroda/');
 
@@ -135,6 +147,69 @@ test('published Hryhorii Skovoroda entry appears in catalog at person 55 with /b
   expect(skovorodaIndexLinks[0].getAttribute('href')).toBe(expectedNextHref);
 });
 
+test('Skovoroda links directly to Stus when no intervening story is published', () => {
+  const temp = mkdtempSync(join(tmpdir(), 'bio-skovoroda-'));
+  try {
+    const writeEntry = (slug: string, data: unknown) => {
+      mkdirSync(join(temp, slug), { recursive: true });
+      writeFileSync(join(temp, slug, 'entry.json'), JSON.stringify(data));
+    };
+    writeEntry('danylo-romanovych', { ...danylo, published: true });
+    writeEntry('hryhorii-skovoroda', { ...original, published: true });
+    writeEntry('vasyl-stus', { ...stus, published: true });
+
+    const published = loadPublished(temp);
+    expect(published.map((entry) => [entry.person, entry.slug])).toEqual([
+      [10, 'danylo-romanovych'],
+      [55, 'hryhorii-skovoroda'],
+      [165, 'vasyl-stus'],
+    ]);
+    expect(published[0].next).toMatchObject({
+      title: 'Григорій Сковорода',
+      href: '/bio/hryhorii-skovoroda/',
+    });
+    expect(published[0].next?.body).toHaveLength(3);
+    expect(published[1].next).toEqual({
+      title: 'Василь Стус',
+      href: '/bio/vasyl-stus/',
+      body: undefined,
+    });
+  } finally {
+    rmSync(temp, { recursive: true });
+  }
+});
+
+test('Skovoroda HTML and Markdown cite public sources without corpus IDs or research notes', async () => {
+  const slug = 'hryhorii-skovoroda';
+  const route = getStaticPaths().find(({ params }) => params.person === slug)!;
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: route.props });
+  const twin = markdownPaths().find(({ params }) => params.person === slug)!;
+  const response = await getMarkdown(twin as unknown as Parameters<typeof getMarkdown>[0]);
+  const markdown = await response.text();
+
+  for (const [format, content] of Object.entries({
+    HTML: parseHtml(html).document.body.textContent,
+    Markdown: markdown,
+  })) {
+    expect(content, format).toContain('Що залишилося невідомим');
+    expect(content, format).toContain('Джерела словника');
+    expect(content, format).toContain('лист 9, с. 233–234');
+    expect(content, format).toContain('Про 1769 рік див. абзаци 63 і 73');
+    expect(content, format).toContain('Василь Томара дякував йому за попередній лист');
+    expect
+      .soft(content, format)
+      .not.toMatch(
+        /(?:\b|_)[cs]\d{4}\b|ukrlib-skovoroda|\d+-klas-|Бібліотечний запис [\da-f]{8}|УМІФ \d+|212177/i,
+      );
+    expect
+      .soft(content, format)
+      .not.toMatch(
+        /вдалося прочитати анотацію|в третьому листі|лист до запрошення|після розповіді про обидві книжки|1744\?|копія slovnyk\.me|[´°]/,
+      );
+  }
+});
+
 test('entry without exercises is accepted by schema, renders without practice fold or dead index link, and initializes reader without crashing (defect class: entry_without_exercises_rejected_or_crashes_reader)', async () => {
   expect(story.exercises).toBeUndefined();
   expect(() => validateReferences(story)).not.toThrow();
@@ -185,7 +260,7 @@ test('entry without exercises is accepted by schema, renders without practice fo
     const { initReader } = await import('../../src/trail-post/shell/reader');
     expect(() => initReader()).not.toThrow();
     // In happy-dom all elements sit at top=0 <= scrollPaddingTop, so track() selects the last stop.
-    expect(doc.getElementById('town')?.textContent).toBe('Пан-Іванівка');
+    expect(doc.getElementById('town')?.textContent).toBe('Іванівка');
     expect(doc.getElementById('era')?.textContent).toBe('1794');
     expect(doc.getElementById('chapterlink')?.textContent).toBe('Частина 9 / 9');
   } finally {

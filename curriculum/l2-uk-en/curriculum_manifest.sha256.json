@@ -5701,104 +5701,12 @@
       "sha256": "f4eef46612db14e2785b64e62fa3a572487d4824bb5b013f147f3ff7b73a978c"
     },
     {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml",
-      "sha256": "a49b1c5e6a75e7e5e146f1e03d6c4e21284082f26bb06dc1470c7784a8409282"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml",
-      "sha256": "c54cd1ef2fbddd447c48b08c943e074baa506e929a6e2246bb007ee3ce152c44"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml",
-      "sha256": "23e351ca30e0f571df6be7d52e8d0bc86fb3d31c64a5fa88b770f511f5539cf4"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml",
-      "sha256": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/checkpoint-first-contact.yaml",
-      "sha256": "e695ef74a9ee5af4c8c5af38d3afa6e1071177a9cfaf0e82988d85160abc272c"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/first-conversations.yaml",
-      "sha256": "d22c3b64cbc468d3d9e5dbb99cc7c7d1e635148d872cf007403c69c62a528976"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml",
-      "sha256": "a191226dd4df0b4b43834f3c196c8ab9803b382d70c2112e2e3837ed5c0504f2"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml",
-      "sha256": "c53fdb802e397673800e22eb4446070d5d3cb0373058ec77fce70a7bf6471b29"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml",
-      "sha256": "8db8304a14dfff5f6b8c20892983f51dda358895b9715cd02beeb1c801a5819a"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml",
-      "sha256": "b0304d7b58e91c4129f3bc5ec4a7a728ce51387986451bea8879bff65b7fc635"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml",
-      "sha256": "5d45796b0a6fb52afb6c62c27ef9b47abede7c4e9bade3037a7a1e4e17331b5a"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/things-have-gender.yaml",
-      "sha256": "21e57c559a11c079d806afdeabf98265143306efde909c245d91cfcd0257a20b"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml",
-      "sha256": "8163a6ebe38428e7a3ef1a72429b332f8dedfbbc3bd83f6afc360b49942b3b33"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/_titles_en.yaml",
-      "sha256": "1b82b22b0dc49da5e7b231daf73a68cacdd59f90a882aaab135ac9c84eb95009"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml",
-      "sha256": "20eae6e2ece721ce9de36d567a089bab911c5bfdd2d84654a213894710dadaaf"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml",
-      "sha256": "c1cdd7c323907e070d677311482e134a80e5a120fb804d3d700c970822a7ba0f"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml",
-      "sha256": "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml",
-      "sha256": "8625a98f5e02aebac39ba1f15b8ab9069c7ba08a714bf5cc5a904c513bc8c167"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
-      "sha256": "d2a83f421c29257d3ff93d3985f14714b28b6a59e776c81bef028ce929e44642"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
-      "sha256": "7dfcd7006b746e12df9f6cbd6bd8140ca112c28457d4e1ab4383c740da278f21"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",
-      "sha256": "74f2fca8de73eecf402c0795b19c93bbb8a9f59d9b1cad431cc389ffcfdcf373"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml",
-      "sha256": "c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92"
-    },
-    {
-      "path": "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml",
-      "sha256": "fd752e73a30cd964d17050a9f1e4efeeb3214dfa4b049ba76a41a20a976bfc4f"
-    },
-    {
       "path": "curriculum/l2-uk-en/lesson-plans/a2/_arc.yaml",
       "sha256": "1ef2873d9643e70a5fec13a5240bbad0e3375977bc81429201c2d33a3f53fb30"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a2/_decisions.yaml",
-      "sha256": "e570e41a06ff37d4a6c9be2ff36c074d39d77d41f66aa6a040062168882f02e1"
+      "sha256": "fbf97e36346dd29037312d542085d2c76d04fe79ee922883eaa7d39f456fb798"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b1/_arc.yaml",
@@ -5806,7 +5714,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b1/_decisions.yaml",
-      "sha256": "584f48240f3aec78d37314d94675b6d2aec8fe2c7160365f4e9a82ca59d96e63"
+      "sha256": "d3e48d3c2b8e3e7ef4b9065049e552208957eca1b398edbdc393cfda05ab7087"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b2/_arc.yaml",
@@ -5814,7 +5722,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b2/_decisions.yaml",
-      "sha256": "276e87327a82a7b46ee1862d8b7b26721b67dd7361ec753893efc42f42725378"
+      "sha256": "e030138db4ac4f19e02f6847e8aa1283a2807603dcb241bf6ccc661f82423198"
     },
     {
       "path": "curriculum/l2-uk-en/module-mapping.json",

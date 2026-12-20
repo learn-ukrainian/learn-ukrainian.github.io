@@ -8,7 +8,9 @@ allowlist:
 - grammar_ids and letters: accumulated the same way
 - name_ids: speaker and place ids from every earlier plan and this plan's dialogues
   of lessons 1..lesson_n (admits names through current lesson; core stops at previous lesson; admitted for use, never counted as vocab)
-- cumulative_core_count = len(core_ids) — base layer excluded from count; a name id counts
+- A1 v5 uses its approved entry forecast for immersion, including taught recognition
+  targets. Recognition alone never adds a word to the independent-use allowlist.
+- In module plans the base layer is excluded from the count. A name id counts
   only when a plan declares that record core (a declared core record stays core when it is
   also a dialogue speaker or place, #9487)
 - incidental ids never enter state
@@ -227,14 +229,15 @@ def planned_state(
     plans_root = plans_dir or (REPO_ROOT / f"curriculum/l2-uk-en/lesson-plans/{level}")
     evidence_root = evidence_dir or (REPO_ROOT / f"curriculum/l2-uk-en/evidence/{level}")
 
-    if not plans_root.is_dir():
+    use_package = level == "a1" and plans_dir is None
+    if not use_package and not plans_root.is_dir():
         raise PlannedStateError(
             codes.PLAN_NOT_FOUND,
             f"plans directory does not exist: {plans_root}",
         )
 
     try:
-        plan_files = active_plan_paths(plans_root)
+        plan_files = [] if use_package else active_plan_paths(plans_root)
     except PlanError as err:
         raise PlannedStateError(err.code, err.message) from err
 
@@ -283,7 +286,7 @@ def planned_state(
         plans_by_position[pos] = data
 
     # 3. Check target position existence (or arc-history-backed pre-plan state for lesson 1)
-    arc_positions = _load_optional_arc(level, plans_root)
+    arc_positions = load_arc(level) if use_package else _load_optional_arc(level, plans_root)
     missing_prior = [p for p in range(1, position) if p not in plans_by_position]
     arc_hist: CumulativeArcHistory | None = None
     if arc_positions is not None and any(entry.history is not None for entry in arc_positions):
@@ -443,8 +446,10 @@ def planned_state(
     # a name that is never declared core stays in name_ids only.
     core_ids = {k: v for k, v in core_ids.items() if k not in base_id_set}
 
-    # cumulative_core_count = len(core_ids) + any unmapped use_alone arc-history words (base excluded)
-    cumulative_core_count = len(core_ids) + len(unmapped_use_alone)
+    # V5 counts the union of deliberately taught lemmas for immersion. The
+    # productive allowlist above remains separate from that entry forecast.
+    forecast = arc_by_pos[position].entry_core if use_package else None
+    cumulative_core_count = forecast if forecast is not None else len(core_ids) + len(unmapped_use_alone)
 
     return PlannedState(
         level=level,

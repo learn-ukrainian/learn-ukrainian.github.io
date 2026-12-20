@@ -254,6 +254,14 @@ def _fake_link(
     )
 
 
+@pytest.fixture
+def published_order(tmp_path: Path) -> None:
+    """Standalone Atlas builds have a card index independent of the curriculum."""
+    path = tmp_path / words.ORDER
+    path.parent.mkdir(parents=True)
+    path.write_text("{}")
+
+
 def _committed_records() -> list[dict[str, Any]]:
     path = words.ROOT / "registry/atlas/a1-v9/records.jsonl"
     return [json.loads(line) for line in path.read_text().split("\n") if line]
@@ -267,25 +275,15 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
     (tmp_path / "registry/atlas/a1-v9").mkdir(parents=True)
     (tmp_path / "registry/atlas/identity").mkdir(parents=True)
     (tmp_path / "curriculum/l2-uk-en/evidence/a1").mkdir(parents=True)
-    (tmp_path / "plans").mkdir(parents=True)
+    (tmp_path / words.PLACEMENT).parent.mkdir(parents=True)
 
     curriculum = {"levels": {"a1-v1": {"modules": [*(f"mod-{i}" for i in range(1, 55)), "holidays"]}}}
     (tmp_path / "curriculum/l2-uk-en/curriculum.yaml").write_text(yaml.safe_dump(curriculum))
 
-    plan = (
-        "## Sections and lessons\n"
-        "| # | Lesson | Goal | Exchange | old | OHO |\n"
-        "|---|---|---|---|---|---|\n"
-        "| 1 | L1 | g | e | 1 | 01 |\n"
-        "| 2 | L2 | g | e | 2 | 02 |\n"
-        "| 56 | L56 | g | e | 55 | 56 |\n"
-        "## Section 1 in detail\n"
-        "### Lesson 1. Перші літери\n"
-        "- **Words to read:** кіт.\n"
-        "## Open items\n"
+    (tmp_path / words.PLACEMENT).write_text(
+        json.dumps({"modules": {1: [1], 2: [2], 55: [56]}, "first_use": {"кіт": 1}})
     )
-    (tmp_path / "plans/a1-plan-v4.md").write_text(plan)
-    (tmp_path / "plans/a1-plan-v4-section-2.md").write_text("### Lesson 2. Другий урок\n")
+    (tmp_path / words.ORDER).write_text("{}")
 
     inventory = {
         "normalization": {"context_pos": {"noun": "noun", "verb": "verb"}},
@@ -439,7 +437,7 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
     assert by_word["Великдень"]["kind"] == "word" and by_word["Великдень"]["entry"] == 37660
 
     first_bytes = (tmp_path / words.WORDS_FILE).read_bytes()
-    assert set(doc1["sources"]["plan_files"]) == {"plans/a1-plan-v4.md", "plans/a1-plan-v4-section-2.md"}
+    assert set(doc1["sources"]["plan_files"]) == {words.PLACEMENT, words.ORDER}
     assert "pilot_sha256" in doc1["sources"]
     assert set(doc1["sources"]["identity_files"]) == {f"{words.IDENTITY_DIR}/slice.json"}
     assert doc1["sources"] == words.input_digests(tmp_path)
@@ -448,7 +446,7 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
     assert (tmp_path / words.WORDS_FILE).read_bytes() == first_bytes
 
     # Point 3/4: committed-list check refuses hand-edited list when inputs match, detects drift on
-    # plan files, pilot.json, and registry/atlas/identity/, while `write_word_list(..., check=True)`
+    # card metadata, pilot.json, and registry/atlas/identity/, while `write_word_list(..., check=True)`
     # keeps refusing any drift.
     words_path = tmp_path / words.WORDS_FILE
     edited = copy.deepcopy(doc1)
@@ -458,15 +456,15 @@ def test_word_list_normalization_old_module_45_and_rerun_preserves_ids(tmp_path:
         words.check_committed_word_list(tmp_path)
 
     words_path.write_bytes(first_bytes)
-    orig_plan2 = (tmp_path / "plans/a1-plan-v4-section-2.md").read_bytes()
+    original_order = (tmp_path / words.ORDER).read_bytes()
     orig_pilot = pilot_path.read_bytes()
     orig_id = id_file.read_bytes()
 
-    (tmp_path / "plans/a1-plan-v4-section-2.md").write_text("### Lesson 2. Новий текст\n")
+    (tmp_path / words.ORDER).write_text('{"2":[]}')
     assert words.check_committed_word_list(tmp_path)["inputs_match"] is False
     with pytest.raises(sources.Refusal, match="words_list_drift"):
         words.write_word_list(tmp_path, check=True)
-    (tmp_path / "plans/a1-plan-v4-section-2.md").write_bytes(orig_plan2)
+    (tmp_path / words.ORDER).write_bytes(original_order)
 
     pilot_path.write_text(json.dumps({"homonym_cards": {"W-999": {"cards": [{"card_id": "wc_999999999999"}]}}}))
     assert words.check_committed_word_list(tmp_path)["inputs_match"] is False
@@ -726,6 +724,7 @@ def test_decide_keeps_approved_rows_recomputes_digests_and_isolates_failures(tmp
     } <= skipped_reasons
 
 
+@pytest.mark.usefixtures("published_order")
 def test_build_isolates_refusal_and_exception_and_applies_finished_gate(tmp_path: Path) -> None:
     """Defect class: one word's Refusal or unexpected exception stops the build, a ready card without an
     approved sense and admitted example is marked finished, or a stale decision digest still applies."""
@@ -2286,6 +2285,7 @@ def test_f4_reason_text_maps_every_emitted_admit_and_decision_code_to_ukrainian(
     assert _is_ukrainian_text(small_el.visible_text())
 
 
+@pytest.mark.usefixtures("published_order")
 def test_f6_build_isolates_post_compile_cross_ref_and_decision_exceptions(tmp_path: Path) -> None:
     """Defect class (F6): an unexpected exception in entry_forms, resolve_cross_references, or
     apply_decision after compile stops the entire build instead of isolating that word."""
@@ -2421,6 +2421,7 @@ def test_examples_admit_f1_ignores_declared_family_and_refuses_unknown_contribut
         assert res["reason"] == "admission_review_not_independent"
 
 
+@pytest.mark.usefixtures("published_order")
 def test_build_bindings_sets_entry_ulif_partition_checks_two_families_and_ignores_stale_store(tmp_path: Path) -> None:
     """Defect class: `bindings` in decisions/*.json fails to bind `several_dictionary_entries` words,
     accepts same-family or spoofed-family `decided_by`, omits `homonym_key`, or applies a binding whose
@@ -2776,22 +2777,14 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
     (tmp_path / "registry/atlas/a1-v9").mkdir(parents=True)
     (tmp_path / "registry/atlas/identity").mkdir(parents=True)
     (tmp_path / "curriculum/l2-uk-en/evidence/a1").mkdir(parents=True)
-    (tmp_path / "plans").mkdir(parents=True)
+    (tmp_path / words.PLACEMENT).parent.mkdir(parents=True)
 
     curriculum = {"levels": {"a1-v1": {"modules": [f"mod-{i}" for i in range(1, 56)]}}}
     (tmp_path / "curriculum/l2-uk-en/curriculum.yaml").write_text(yaml.safe_dump(curriculum))
-    plan = (
-        "## Sections and lessons\n"
-        "| # | Lesson | Goal | Exchange | old | OHO |\n"
-        "|---|---|---|---|---|---|\n"
-        "| 1 | L1 | g | e | 1 | 01 |\n"
-        "| 4 | L4 | g | e | 4 | 04 |\n"
-        "| 7 | L7 | g | e | 7 | 07 |\n"
-        "| 9 | L9 | g | e | 9 | 09 |\n"
-        "## Open items\n"
+    (tmp_path / words.PLACEMENT).write_text(
+        json.dumps({"modules": {1: [1], 4: [4], 7: [7], 9: [9]}, "first_use": {}})
     )
-    (tmp_path / "plans/a1-plan-v4.md").write_text(plan)
-    (tmp_path / "plans/a1-plan-v4-section-2.md").write_text("### Lesson 2. Другий урок\n")
+    (tmp_path / words.ORDER).write_text("{}")
     (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(
         yaml.safe_dump(
             {
@@ -3238,6 +3231,7 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
     assert doc_check == doc
 
 
+@pytest.mark.usefixtures("published_order")
 def test_build_and_page_route_linked_forms_to_headword_and_count_them_separately(tmp_path: Path) -> None:
     """Defect class: `build_course` compiles `form_of` rows as separate cards, top summary mixes linked
     forms into headword counts, or searching/linking a form (`моя`) fails to land on its headword (`мій`)."""
@@ -3444,6 +3438,7 @@ def test_preview_opens_on_finished_view_and_omits_homonym_number_from_heading() 
     assert h2.visible_text() == "стіл"
 
 
+@pytest.mark.usefixtures("published_order")
 def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missing(tmp_path: Path) -> None:
     """Defect class: a binding on an inflected row (`хочеш`, `хочу`) naming another row's VESUM entry
     (`хотіти`) compiles duplicate `хотіти` cards instead of linking to `хотіти` like `form_of`, or
@@ -3621,6 +3616,7 @@ def test_binding_naming_another_rows_entry_links_like_form_of_or_waits_if_missin
     assert sub_lesson["selected_rows"] == 2
 
 
+@pytest.mark.usefixtures("published_order")
 def test_decide_writes_verified_bindings_and_build_compiles_bound_second_homonym(tmp_path: Path) -> None:
     """Defect class: `decide` never writes `bindings` or reads senses from the default unbound article,
     so a sense of a bound second homonym is refused, answer-file `decided_by` leaks into `bindings`,
@@ -4182,6 +4178,7 @@ def test_decide_review_with_card_id_never_approves_another_card_sharing_entry(tm
     }
 
 
+@pytest.mark.usefixtures("published_order")
 def test_decide_checks_both_sides_binding_digests_and_writes_store_digests(tmp_path: Path) -> None:
     """Defect class (Finding 3): the picker's binding locator overwrites or discards a stale dictionary
     or ULIF digest supplied by the reviewer, or the output omits live store digests."""
@@ -5237,6 +5234,7 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
         ),
     ],
 )
+@pytest.mark.usefixtures("published_order")
 def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
     tmp_path: Path,
     case_name: str,
@@ -5705,6 +5703,7 @@ def test_decide_skips_malformed_and_mismatching_fields_and_decides_good_row(
         assert b_wait["wc_bad000000001"]["reasons"] == ["refusal:aux_unavailable:RuntimeError:aux_db_down"]
 
 
+@pytest.mark.usefixtures("published_order")
 def test_build_rejects_oversized_numeric_ids_from_decision_files(tmp_path: Path) -> None:
     """Defect class: `build` passes an unbounded digit string or `bool` from a decision file
     to `int()` or store lookups instead of rejecting the binding or extra-card entry cleanly."""
@@ -5862,6 +5861,7 @@ def test_build_rejects_oversized_numeric_ids_from_decision_files(tmp_path: Path)
         ("expansion_keeps_saved_binding_beside_extras", "expand_keeps_binding", "binding_vesum_entry_missing", False),
     ],
 )
+@pytest.mark.usefixtures("published_order")
 def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing(
     tmp_path: Path,
     case_name: str,
@@ -6826,6 +6826,7 @@ def test_build_invalidates_decision_when_meaning_form_link_changes_or_is_missing
         assert preview.reason_text(expected_reason) in _parse_html((out_dir / "index.html").read_text()).visible_text()
 
 
+@pytest.mark.usefixtures("published_order")
 def test_binding_takeover_preserves_valid_entry_decision_and_rejects_stale_or_unrelated(tmp_path: Path) -> None:
     """Defect class: a saved binding on a multi-entry row silently drops a valid pre-binding
     entry-specific meaning and example decision, fails to isolate another row's crash, or
@@ -7240,6 +7241,7 @@ def test_binding_takeover_preserves_valid_entry_decision_and_rejects_stale_or_un
     assert "decision_definition_digest_mismatch" in wait_direct["reasons"]
 
 
+@pytest.mark.usefixtures("published_order")
 def test_preview_renders_singular_only_and_literary_verse_line_break_notices(tmp_path: Path) -> None:
     """Defect class: zero-marked or partially marked singular-only nouns lose the stable
     `noun_number_restriction_unreviewed` waiting state or its mapped preview notice, or a literary
@@ -7811,6 +7813,7 @@ def test_selected_div_redirect_puts_explanation_first_holds_unresolved_and_prese
     assert self_lead.find(tag="p", cls="wc-ref-def") is None
 
 
+@pytest.mark.usefixtures("published_order")
 def test_damaged_mirror_conjunction_decide_and_build_replay_binds_vts_and_rejects_stale_mirror(tmp_path: Path):
     """Defect class: decide/build fails to bind VTS fallback for a damaged mirror conjunction or still accepts stale mirror digests."""
     mirror_text = (

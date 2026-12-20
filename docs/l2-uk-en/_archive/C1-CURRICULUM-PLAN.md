@@ -3651,7 +3651,7 @@ Before generating any C1 module:
 
 ## Related Documents
 
-- A1-CURRICULUM-PLAN.md (complete)
+- [A1 plan](../../../plans/a1-plan-v5/a1-plan-v5.md)
 - A2-CURRICULUM-PLAN.md (complete)
 - B1-CURRICULUM-PLAN.md (complete)
 - B2-CURRICULUM-PLAN.md (complete)

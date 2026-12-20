@@ -110,6 +110,7 @@ const topNav: TopNavItem[] = [
 ];
 
 const footerCourseLinks: TopNavItem[] = [
+  { href: '/whats-new/', key: 'nav.whatsNew' },
   ...(a1PublicEditions.length > 0 ? [{ href: a1PrimaryHref, key: 'nav.a1' as ChromeKey }] : []),
   ...nonA1CoreNavItems,
   { href: '/words-of-the-day/', key: 'nav.dailyWords' },

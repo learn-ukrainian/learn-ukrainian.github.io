@@ -242,9 +242,11 @@ def test_missing_raw_blob_records_explicit_failure(tmp_path):
     # Delete the paradigm raw blob from cache
     raw_cache = ulif_raw_cache.cache_path(db_path)
     with sqlite3.connect(raw_cache) as raw_conn:
-        manifest_body = raw_conn.execute(
-            "SELECT body FROM ulif_dictua_raw_responses WHERE content_type='application/json'"
+        manifest_sha = raw_conn.execute(
+            "SELECT response_sha256 FROM ulif_dictua_raw_responses WHERE content_type='application/json'"
         ).fetchone()[0]
+        manifest_body = ulif_raw_cache.get(manifest_sha, conn=raw_conn)
+        assert manifest_body is not None
         manifest = json.loads(manifest_body)
         par_sha = manifest["paradigm"].removeprefix("sha256:")
         raw_conn.execute("DELETE FROM ulif_dictua_raw_responses WHERE response_sha256 = ?", (par_sha,))
@@ -842,13 +844,9 @@ def test_builder_itemizes_unavailable_relation_blobs(tmp_path):
     manifest_ref = entry[0].removeprefix("sha256:")
     raw_cache_path = ulif_raw_cache.cache_path(db_path)
     raw_conn = sqlite3.connect(raw_cache_path)
-    manifest_data = json.loads(
-        bytes(
-            raw_conn.execute(
-                "SELECT body FROM ulif_dictua_raw_responses WHERE response_sha256 = ?", (manifest_ref,)
-            ).fetchone()[0]
-        )
-    )
+    manifest_body = ulif_raw_cache.get(manifest_ref, conn=raw_conn)
+    assert manifest_body is not None
+    manifest_data = json.loads(manifest_body)
     syn_ref = manifest_data["synonyms"].removeprefix("sha256:")
     raw_conn.execute("DELETE FROM ulif_dictua_raw_responses WHERE response_sha256 = ?", (syn_ref,))
     raw_conn.commit()

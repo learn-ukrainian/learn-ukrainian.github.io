@@ -1325,7 +1325,7 @@ def test_duplicate_plan_ids_are_refused(document: str, scope: dict[str, Any]) ->
 
 
 def test_prepare_refuses_a_duplicate_plan_lesson_before_writing(tmp_path: Path) -> None:
-    document = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/fixture-module.yaml"
+    document = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1" / "fixture-module.yaml"
     document.parent.mkdir(parents=True)
     document.write_text(
         _PLAN + "  - n: 1\n    title: Also lesson one\n    steps:\n      - id: s9\n        teach: duplicate lesson\n",
@@ -1417,7 +1417,7 @@ def test_sum11_cannot_settle_language_authority(world, facet, outcome):
 def test_prepare_plan_uses_exact_byte_retirement_before_context_or_writes(tmp_path, record_kind, monkeypatch):
     from scripts.curriculum.validate.loader import PlanError
 
-    document = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/fixture-module.yaml"
+    document = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1" / "fixture-module.yaml"
     document.parent.mkdir(parents=True)
     document.write_text(_PLAN, encoding="utf-8")
     world = _world(tmp_path, document, "c" * 64, scope={"lesson": 1, "step": "s1"},

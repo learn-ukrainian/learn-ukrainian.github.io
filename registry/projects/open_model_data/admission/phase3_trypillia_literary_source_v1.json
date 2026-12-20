@@ -1,0 +1,32 @@
+{
+  "source_file": "wave14-burdo-videiko-trypilska-kultura-2007",
+  "collection": "literary_texts",
+  "subject_role": "history",
+  "content_disposition": "contextual_only",
+  "allowed_lanes": ["contextual_retrieval", "corpus_ingest"],
+  "title": "Трипільська культура. Спогади про золотий вік",
+  "authors": ["Н. Б. Бурдо", "М. Ю. Відейко"],
+  "edition": "Харків: Фоліо, 2007",
+  "isbn": "978-966-03-4005-3",
+  "original_language": "uk",
+  "genre": "scholarly",
+  "language_period": "modern",
+  "route": "owner-provided copy",
+  "pdf_file": "burdo-videiko-trypilska-kultura-2007.pdf",
+  "pdf_sha256": "6f0534aa785b47b3341bb4c981fc0fc400c7fa8d0cd3881b77e947778d946543",
+  "printed_pages": 415,
+  "pdf_pages": 449,
+  "pagination": {
+    "locator": "urn:isbn:978-966-03-4005-3#page={pdf_page}",
+    "printed_page": "Subtract 1 on PDF pages 2–225, 17 on 242–369 and 33 on 386–448. Leave the cover, two plate inserts and colophon unnumbered."
+  },
+  "extraction": {
+    "mode": "embedded_text",
+    "text_layer": "ABBYY FineReader 11",
+    "method": "Poppler pdftotext 26.01.0 in UTF-8 reading order, split on form feeds. Remove matching folios, join soft hyphens before a lowercase continuation within a page, retain other hyphens and fold single line breaks. No presentation ligatures found.",
+    "image_checks": "PDF 2–3 and 449 for initials, names, imprint and ISBN. PDF 227–236 for place names, stage numerals, captions and stray marks from photographs. Preserve other OCR readings.",
+    "chunking": "scripts/rag/scrape_diasporiana.py chunk_pages on each page separately, retaining the complete bibliography and plates. Use the PDF stem as slug and number chunks consecutively from zero."
+  },
+  "chunk_count": 797,
+  "jsonl_sha256": "a6753da76fac46f7814c53961d838170bc5416c5eecd47ba21a5887dae293f71"
+}

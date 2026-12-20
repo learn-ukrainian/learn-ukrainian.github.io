@@ -401,7 +401,7 @@ After moving M36-131 to bio:
 
 | Document | Changes |
 |----------|---------|
-| `A1-CURRICULUM-PLAN.md` | Add practical scenario modules (A1-35 to A1-44) |
+| A1 (retired proposal) | See [A1 plan v5](../../plans/a1-plan-v5/a1-plan-v5.md) for the current sequence. |
 | `A2-CURRICULUM-PLAN.md` | Add practical scenario modules (A2-59 to A2-70) |
 | `B1-CURRICULUM-PLAN.md` | Add skills modules (B1-92 to B1-99) |
 | `B2-CURRICULUM-PLAN.md` | Remove history section, add core skills, update phase structure |

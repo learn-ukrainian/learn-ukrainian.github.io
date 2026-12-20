@@ -20,6 +20,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from scripts.curriculum.arc.a1 import PLAN, active_arc
 from scripts.curriculum.arc.loader import load_arc, load_published_arc
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state import codes
@@ -214,7 +215,7 @@ def test_cli_planned_json_output(tmp_path: Path) -> None:
 def test_cli_band_json_output(tmp_path: Path) -> None:
     active_first = load_arc("a1")[0]
     assert (active_first.position, active_first.slug, active_first.band_key) == (
-        1, "sounds-letters-and-hello", None)
+        1, "lesson-01", None)
     published_first = load_published_arc("a1")[0]
     assert (published_first.position, published_first.slug, published_first.band_key) == (
         1, "introduction-to-ukrainian", "a1-orientation")
@@ -248,7 +249,7 @@ def test_cli_band_json_output(tmp_path: Path) -> None:
     assert codes.LESSON_STRUCTURAL_MINIMUMS_NOT_CALIBRATED in payload["not_checked"]
 
     # Explicit a1-orientation declaration on position 1 selects orientation for about lessons.
-    arc = yaml.safe_load(Path("curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml").read_text())
+    arc = active_arc(Path(PLAN).parent)
     arc["positions"][0]["band_key"] = "a1-orientation"
     orientation_arc = tmp_path / "_arc_orientation.yaml"
     _write_yaml(orientation_arc, arc)
@@ -282,8 +283,8 @@ def test_cli_band_json_output(tmp_path: Path) -> None:
 
 
 def test_cli_position_one_without_declaration_is_ordinary(tmp_path):
-    # Plan 4.1 position 1 carries no band_key declaration, so even an about lesson uses ulp_vocab.
-    arc = yaml.safe_load(Path("curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml").read_text())
+    # Plan v5 position 1 carries no band_key declaration, so even an about lesson uses ulp_vocab.
+    arc = active_arc(Path(PLAN).parent)
     arc["positions"][0].pop("band_key", None)
     arc_path = tmp_path / "_arc.yaml"
     _write_yaml(arc_path, arc)
@@ -300,20 +301,9 @@ def test_cli_position_one_without_declaration_is_ordinary(tmp_path):
     assert arc_path.read_bytes() == before
 
 
-def test_cli_planned_a1_reads_plan_v4_histories_and_only_use_alone_counts_defect_class() -> None:
-    """Defect class: non-use-alone words leaking into known core_ids or L1/L12/L14 history unreadable (AC-02)."""
-    from scripts.curriculum.validate.loader import active_plan_paths, load_plan
-
-    level_dir = Path("curriculum/l2-uk-en/lesson-plans/a1")
+def test_cli_planned_a1_uses_v5_history_without_counting_recognition_as_independent_use() -> None:
     arc_positions = load_arc("a1")
-    planned_positions = {
-        int(plan["arc_ref"]["position"])
-        for plan_path in active_plan_paths(level_dir)
-        for plan in (load_plan(plan_path),)
-        if isinstance(plan.get("arc_ref"), dict) and plan["arc_ref"].get("position") is not None
-    }
-
-    for pos, expected_letters in ((1, 0), (12, 33), (14, 33)):
+    for pos, expected_letters, entry in ((1, 0, 0), (3, 12, 10), (12, 33, 98), (14, 33, 129), (64, 33, 735)):
         res = subprocess.run(
             [PYTHON, "-m", "scripts.curriculum.learner_state", "planned", "a1", str(pos), "1", "--json"],
             capture_output=True,
@@ -324,9 +314,8 @@ def test_cli_planned_a1_reads_plan_v4_histories_and_only_use_alone_counts_defect
         assert res.returncode == 0, res.stderr
         payload = json.loads(res.stdout)
         assert len(payload["letters"]) == expected_letters
-        expected_history_positions = [p for p in range(1, pos) if p not in planned_positions]
-        if pos == 1:
-            assert payload["cumulative_core_count"] == 0
+        expected_history_positions = list(range(1, pos))
+        assert payload["cumulative_core_count"] == entry
         if not expected_history_positions:
             assert "arc_history" not in payload
         else:
@@ -335,21 +324,10 @@ def test_cli_planned_a1_reads_plan_v4_histories_and_only_use_alone_counts_defect
             use_alone_forms = {w["form"] for w in hist["use_alone"]}
             model_forms = {w["form"] for w in hist["use_with_model"]}
             recognise_forms = {w["form"] for w in hist["recognise"]}
-            if 1 in expected_history_positions:
-                assert "привіт" in use_alone_forms
-            else:
-                # Position 1 has an active plan: use_alone W-074 (привіт) enters core_ids,
-                # while recognise W-203 (кіт) must not.
-                assert "W-074" in payload["core_ids"]
-                assert "W-203" not in payload["core_ids"]
-            if 1 in expected_history_positions or 4 in expected_history_positions:
-                # Position 4 (and position 1 before its plan) supplies recognise "кіт" (W-203).
-                assert "кіт" in recognise_forms and "кіт" not in use_alone_forms
-            if pos > 12 and 12 in planned_positions:
-                # Position 12 teaches family nouns as use_with_model: W-081 (мама) stays out of core_ids.
-                assert "W-081" not in payload["core_ids"]
-            if 3 in expected_history_positions:
-                assert "кава" in model_forms and "кава" not in use_alone_forms
+            if pos == 3:
+                assert len(use_alone_forms) == 8
+                assert len(recognise_forms) == 2
+                assert use_alone_forms.isdisjoint(recognise_forms)
             expected_tiers = {
                 item.tier
                 for entry in arc_positions

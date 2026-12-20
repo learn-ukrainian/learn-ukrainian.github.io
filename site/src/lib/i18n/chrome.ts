@@ -29,6 +29,8 @@ export const CHROME_LOCALE_STORAGE_KEY = 'lu-chrome-locale';
 const en = {
   // Global nav / header / footer
   'nav.home': 'Home',
+  'nav.whatsNew': 'What’s new',
+  'nav.atom': 'Atom feed',
   'nav.a1': 'A1',
   'nav.a1Previous': 'A1 previous',
   'nav.a2': 'A2',
@@ -455,6 +457,8 @@ export type ChromeKey = keyof typeof en;
 // Ukrainian must cover every ChromeKey — a missing key is a compile error.
 const uk: Record<ChromeKey, string> = {
   'nav.home': 'Головна',
+  'nav.whatsNew': 'Що нового',
+  'nav.atom': 'Стрічка Atom',
   'nav.a1': 'A1',
   'nav.a1Previous': 'A1 попередня',
   'nav.a2': 'A2',

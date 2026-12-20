@@ -42,8 +42,8 @@ from scripts.wiki import sources_db
 
 PACK_PATH = ROOT / "curriculum/l2-uk-en/evidence/a1/_requests/sounds-letters-and-hello.pack.yaml"
 ARC_PATHS = {
-    level: ROOT / f"curriculum/l2-uk-en/lesson-plans/{level}/_arc.yaml"
-    for level in ("a1", "a2")
+    "a1": ROOT / "site/src/data/arc-a1.json",
+    "a2": ROOT / "curriculum/l2-uk-en/lesson-plans/a2/_arc.yaml",
 }
 GRAMMAR_SOURCE = ROOT / "docs/epics/fresh-build-a2-arc.md"
 GRAMMAR_TEXTBOOK_CHUNK = "11-klas-ukrajinska-mova-avramenko-2019_s0059"
