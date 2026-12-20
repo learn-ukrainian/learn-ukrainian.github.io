@@ -142,6 +142,26 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
   expect(story.era).toBe('madder');
 });
 
+test('Stus notes have no numbering gaps, misplaced clarifications or broken nested quotations', async () => {
+  const route = getStaticPaths().find(({ params }) => params.person === 'vasyl-stus')!;
+  const container = await AstroContainer.create();
+  const doc = parseHtml(await container.renderToString(PersonPage, { props: route.props }));
+  const notes = (section: string) =>
+    [...doc.querySelectorAll(`#${section} p[id]`)].map((note) => [
+      note.id,
+      note.querySelector('strong')?.textContent,
+    ]);
+  expect(notes('ev1')).toEqual(Array.from({ length: 91 }, (_, i) => [`e${i + 1}`, `${i + 1}.`]));
+  expect(notes('ev8')).toEqual([22, 29, 44, 66, 69, 82, 87, 88].map((n) => [`e${n}a`, `${n}а.`]));
+  expect(doc.querySelector('#ev1 blockquote')).toBeNull();
+  for (const block of doc.querySelectorAll('#sources p, #sources td')) {
+    // A complete excerpt may contain quoted words, but never a second pair of guillemets.
+    const outside = block.textContent.replace(/«(?:[^«»„“”"]|„[^«»„“”"]+“)+»/gu, '');
+    expect(outside, block.id).not.toMatch(/[«»„“”]/u);
+  }
+  expect(doc.querySelector('#e10')?.textContent).toContain('«Не одлюби свою тривогу ранню» · ЕСУ');
+});
+
 test('Stus HTML and Markdown do not leak editorial labels, source codes, record IDs or file names', async () => {
   const route = getStaticPaths().find(({ params }) => params.person === 'vasyl-stus')!;
   const container = await AstroContainer.create();
