@@ -142,6 +142,73 @@ test('public output cannot leak draft story text, fixture assets or unchecked ti
   for (const signal of signals) expect(index).not.toContain(signal);
 });
 
+// The design stacks the map through tablet size. On wide screens the map
+// takes the extra space while the story keeps its reading measure.
+for (const [width, coverInset, readerInset, notesInset, proseWidth] of [
+  [390, 20, 20, 20, 350],
+  [768, 20, 44, 20, 680],
+  [1024, 20, 56, 137, 500.56],
+  [1440, 56, 56, 56, 650],
+  [1920, 56, 56, 56, 650],
+  [2560, 56, 56, 56, 650],
+]) {
+  test(`biography layout container narrower than the design at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/bio/danylo-romanovych/');
+    await page.evaluate(() => document.fonts.ready);
+    const box = (selector: string) =>
+      page.locator(selector).evaluate((el) => {
+        const { left, right, width } = el.getBoundingClientRect();
+        return { left, right, width };
+      });
+    for (const [selector, inset] of [
+      ['.cover', 0],
+      ['.bar', coverInset],
+      ['.title', coverInset],
+      ['.reader', readerInset],
+      ['#years', notesInset],
+      ['#sources', notesInset],
+    ] as const) {
+      const { left, right } = await box(selector);
+      expect.soft(left, selector).toBeCloseTo(inset);
+      expect.soft(right, selector).toBeCloseTo(width - inset);
+    }
+    const prose = await box('#a1 p');
+    expect(prose.left).toBeCloseTo(readerInset);
+    expect(prose.width).toBeCloseTo(proseWidth, 1);
+    expect((await box('#map')).right).toBeCloseTo(width - readerInset);
+    const portraitSlot = Math.min(486, (await box('.front')).width);
+    expect.soft((await box('.plate')).width).toBeCloseTo(portraitSlot);
+    await page.locator('#sources > summary').click();
+    await page.locator('#ev2 > summary').click();
+    expect.soft((await box('#ev2 table')).width).toBeLessThanOrEqual(750);
+    const oversized = await page
+      .locator('.relics img')
+      .evaluateAll((images: HTMLImageElement[]) =>
+        images.filter((img) => img.width > Number(img.getAttribute('width'))).map((img) => img.src),
+      );
+    expect(oversized).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
+test('Danylo’s HTML and Markdown cite public sources without leaking record IDs or workflow notes', async ({
+  page,
+}) => {
+  await page.goto('/bio/danylo-romanovych/');
+  // Include the closed source and exercise panels a reader can expand.
+  const htmlText = await page.locator('main').textContent();
+  const markdown = read('dist/bio/danylo-romanovych.md');
+  for (const text of [htmlText, markdown]) {
+    expect(text).toContain('Махновець, с. 372–373');
+    expect(text).toContain('Звідки ці слова');
+    expect(text).not.toMatch(/[a-f0-9]{8}_c|[\w-]+_s(?:\d{4}|…)|yak-my-hovorymo_p\d+/);
+    expect(text).not.toMatch(/[ЛКГХВДІЩ] 0\d{3}|Номер у бібліотеці/);
+    expect(text).not.toMatch(/verify_words|query_ulif_records|check_russian_shadow|query_pravopys/);
+    expect(text).not.toContain('Остаточна редакція ще не мала незалежної перевірки');
+  }
+});
+
 for (const width of sizes)
   for (const theme of themes) {
     test(
@@ -408,7 +475,7 @@ test.describe('isolated static rendering of the same routes with published recor
             await page.keyboard.press('Escape');
             await page.locator('.fn').first().click();
             await expect(page.locator('#proof .excerpt')).toContainText(
-              first ? 'Л 0032' : 'Evidence 7',
+              first ? 'Літопис (Махновець, с. 372–373)' : 'Evidence 7',
             );
             await page.keyboard.press('Escape');
             await page.locator('#years > summary').click();

@@ -222,7 +222,14 @@ test('llms.txt follows the llms.txt convention and matches loadPublished order a
   expect(lines.some((line) => line.startsWith('> '))).toBe(true);
   expect(lines).toContain('## Biographies');
 
-  const bulletLines = lines.filter((line) => line.startsWith('- ['));
+  const biographies = lines.indexOf('## Biographies');
+  expect(lines.slice(lines.indexOf('## Updates'), biographies)).toEqual([
+    '## Updates',
+    '',
+    `- [Що нового / What’s new](${SITE_ORIGIN}/whats-new/) — Bilingual reading updates ([Atom](${SITE_ORIGIN}/whats-new/atom.xml))`,
+    '',
+  ]);
+  const bulletLines = lines.slice(biographies + 1).filter((line) => line.startsWith('- ['));
   expect(bulletLines).toHaveLength(published.length);
 
   published.forEach((story, index) => {

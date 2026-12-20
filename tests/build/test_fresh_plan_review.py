@@ -9,11 +9,14 @@ fake Sources, in ``test_real_pack_verify_function_is_called_strictly``.
 
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import re
 import stat
 import subprocess
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 import yaml
@@ -990,7 +993,19 @@ def test_every_plan_manifest_of_record_in_the_repository_still_validates() -> No
         timeout=30,
     )
     records = listed.stdout.split()
-    assert records, "git tracks no plan manifest of record; the position-1 manifest of record is expected"
+    # The old A1 modules no longer ship live manifests. Keep real compatibility
+    # examples in the gate even when the tracked module inventory is empty.
+    archive = subprocess.check_output(
+        ["git", "-C", str(repo), "cat-file", "blob", ":tests/curriculum/fixtures/retired_plans/reused-slug-evidence.zip"],
+        timeout=30,
+    )
+    with ZipFile(io.BytesIO(archive)) as fixtures:
+        historical = [name for name in fixtures.namelist() if "/manifests/plan/" in name and name.endswith(".yaml")]
+        assert len(historical) == 33
+        for name in historical:
+            raw = fixtures.read(name)
+            assert hashlib.sha256(raw).hexdigest() == Path(name).stem
+            plan_manifest.validate_manifest_document(yaml.safe_load(raw))
     for record in records:
         content = subprocess.run(
             ["git", "-C", str(repo), "cat-file", "blob", f":{record}"], capture_output=True, check=True, timeout=30

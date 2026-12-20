@@ -1,0 +1,143 @@
+---
+import { CHROME_STRINGS as chrome } from '../../lib/i18n/chrome';
+import TrailPostShell from '../../trail-post/shell/TrailPostShell.astro';
+import { newsPath, feedPath } from '../../trail-post/frame/route-scope';
+import { loadNews } from '../../trail-post/news';
+import day from '../../trail-post/bio/songbook.svg?url&no-inline';
+import night from '../../trail-post/bio/songbook-night.svg?url&no-inline';
+import rose from '../../trail-post/bio/rose.svg?url&no-inline';
+
+const news = loadNews();
+const section = { name: chrome.uk['nav.whatsNew'], href: newsPath };
+const languages = ['uk', 'en'] as const;
+const categories = {
+  biography: { uk: 'Життєпис', en: 'Biography' },
+  collection: { uk: 'Збірка', en: 'Collection' },
+  section: { uk: 'Розділ курсу', en: 'Course section' },
+  correction: { uk: 'Виправлення', en: 'Correction' },
+};
+const dateOptions = { timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long', year: 'numeric' } as const;
+const dates = {
+  uk: new Intl.DateTimeFormat('uk-UA', dateOptions),
+  en: new Intl.DateTimeFormat('en-GB', dateOptions),
+};
+function displayDate(instant: string, lang: keyof typeof dates) {
+  return dates[lang].formatToParts(Date.parse(instant))
+    .filter(part => part.type !== 'literal').map(part => part.value).join(' ');
+}
+---
+<TrailPostShell title={section.name} section={section}>
+  <link slot="head" rel="alternate" type="application/atom+xml" href={feedPath} title={chrome.uk['nav.atom']} />
+  <a slot="tools" href={feedPath} lang="en">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M1 2a13 13 0 0 1 13 13M1 7a8 8 0 0 1 8 8"/><circle cx="2.5" cy="13" r="1"/>
+    </svg>
+    {chrome.en['nav.atom']}
+  </a>
+  <div class="wrap">
+    <h1>
+      <span lang="uk"><small>Українська</small>{section.name}</span>
+      <span class="rose" aria-hidden="true"><img src={rose} width="56" height="56" alt="" /></span>
+      <span lang="en"><small>English</small>{chrome.en['nav.whatsNew']}</span>
+    </h1>
+    <ol role="list">
+      {news.map(item => (
+        <li>
+          <article id={item.id} data-era={item.era} aria-labelledby={item.id + '-uk ' + item.id + '-en'}>
+            {languages.map(lang => (
+              <div lang={lang}>
+                <div class="lead">
+                  <div class="meta">
+                    <a href={'#' + item.id} aria-describedby={item.id + '-' + lang}>
+                      <time datetime={item.published}>{displayDate(item.published, lang)}</time>
+                    </a>
+                    <b aria-hidden="true">·</b>
+                    <span>{categories[item.kind][lang]} {lang === 'en' && <i>in Ukrainian</i>}</span>
+                  </div>
+                  <h2 id={item.id + '-' + lang}>
+                    <a href={item.href} hreflang="uk">{lang === 'uk' ? item.uk_title : item.en_title}<span aria-hidden="true">&nbsp;→</span></a>
+                  </h2>
+                </div>
+                <p>{item[lang]}</p>
+              </div>
+            ))}
+            {item.opening && <img class="portrait" alt="" src={item.href + item.opening.file + '.webp'}
+              srcset={item.href + item.opening.file + '@2x.webp 2x'} />}
+            {item.id === 'collection-bio' && <>
+              <img class="portrait book day" src={day} alt="" />
+              <img class="portrait book night" src={night} alt="" />
+            </>}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <details slot="footer">
+    <summary>Ілюстрації <span lang="en">Image credits</span></summary>
+    <p lang="en">Images are cropped to fit their frames.</p>
+    {news.map(item => item.opening && <p>
+      {item.uk_title} · <span set:html={item.opening.credit} />
+    </p>)}
+    <p lang="en">Rose and songbook · Trail Post, after
+      <a href="https://museum.kh.ua/kolektsiia/tk-4041/">shirt Tk-4041, Sumtsov Kharkiv Historical Museum</a>.
+    </p>
+  </details>
+</TrailPostShell>
+<style>
+  h1,article {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(6.6rem,13vw,9.5rem) minmax(0,1fr);
+    column-gap:clamp(1.3rem,3.8vw,3.4rem);
+    align-items:center;
+  }
+  h1 {font-size:clamp(3rem,6.2vw,4.7rem);line-height:1.07;letter-spacing:-.043em;padding:clamp(2rem,4vw,3.6rem) 0;border-bottom:3px double var(--rule)}
+  h1 small {display:block;color:var(--primary);text-transform:uppercase;letter-spacing:.16em;font:700 .77rem/1.6 var(--sans);margin-bottom:.55rem}
+  .rose {justify-self:center;display:grid;place-items:center;background:var(--tp-stamp-paper);width:5rem;aspect-ratio:1;border:1px solid var(--rule);border-radius:50%;outline:1px solid var(--rule);outline-offset:4px}
+  ol {margin:0;padding:0;list-style:none}
+  article {border-bottom:1px solid var(--rule);padding:1.7rem 0}
+  article>div[lang=en] {grid-column:3}
+  .meta {font:600 .85rem/1.5 var(--sans);color:var(--soft);display:flex;gap:.18rem .52rem;align-items:baseline;flex-wrap:wrap}
+  .meta span {font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--period)}
+  .meta a {color:inherit;text-decoration:none}
+  .meta i {text-transform:none;letter-spacing:0;font:400 .83rem var(--sans);color:var(--soft)}
+  h2 {font-size:min(clamp(1.68rem,3.05vw,2.28rem),15cqi);letter-spacing:-.025em;margin:.32rem 0 .45rem}
+  h2 a {color:var(--period);text-decoration:none}
+  .meta a:hover,h2 a:hover {text-decoration:underline}
+  h2 span {font:400 .76em/1 var(--sans);white-space:nowrap}
+  article p {margin:0;text-wrap:pretty}
+  .portrait {grid-area:1/2;width:80%;max-width:7rem;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%;border-radius:50% 50% .4rem .4rem / 33% 33% .4rem .4rem;outline:1px solid var(--rule);outline-offset:4px;justify-self:center}
+  .book {width:100%;aspect-ratio:3/2;border-radius:50% 50% .45rem .45rem / 16% 16% .45rem .45rem}
+  .night,:global([data-theme=dark]) .day {display:none}
+  :global([data-theme=dark]) .night {display:block}
+  @media(prefers-color-scheme:dark) {
+    :global(html:not([data-theme])) .day {display:none}
+    :global(html:not([data-theme])) .night {display:block}
+  }
+  details {flex-basis:100%;font-size:.86rem;color:var(--soft)}
+  summary {padding:.6rem 0}
+  @media(max-width:760px) {
+    h1,article {grid-template-columns:minmax(0,1fr) min(25%,6.5rem);gap:0 1rem}
+    h1 {font-size:min(clamp(2.45rem,9.8vw,3.45rem),16vw);padding:1.65rem 0}
+    h1 small {display:none}
+    h1 [lang=en] {grid-column:1;font-size:.8em;margin-top:.18rem}
+    .rose {grid-area:1/2/3/3;width:min(90%,4.3rem)}
+    .rose img {width:76%;height:auto}
+    article {padding:1.45rem 0;align-items:start}
+    .portrait {width:90%;margin-top:.4rem;justify-self:end}
+    article>div[lang=uk] {display:contents}
+    .lead {grid-area:1/1;align-self:center}
+    article>div[lang=uk] p {grid-area:2/1/3/3;margin-top:.65rem}
+    article>div[lang=en] {grid-area:3/1/4/3;margin-top:1.1rem;border-left:2px solid var(--rule);padding-left:1rem}
+    article>div[lang=en] .meta b {display:none}
+    article>div[lang=en] .meta span {flex-basis:100%}
+    h2 {font-size:min(clamp(1.55rem,5.6vw,1.9rem),15cqi);margin:.3rem 0}
+    .meta {gap:.15rem .45rem;font-size:.8rem}
+    .meta span {font-size:.69rem}
+  }
+  @media(max-width:350px) {
+    .wrap {width:calc(100% - 1.8rem)}
+    .meta b {display:none}
+    .meta span {flex-basis:100%}
+  }
+  @media print {article{break-inside:avoid}}
+</style>

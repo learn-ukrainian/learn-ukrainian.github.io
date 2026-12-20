@@ -272,7 +272,12 @@
           "title_uk": {
             "type": "string",
             "minLength": 1,
-            "description": "Verbatim Ukrainian lesson title from plans/a1-plan-v4.md (A1 plan 4.1)"
+            "description": "Verbatim Ukrainian title when the source provides one"
+          },
+          "entry_core": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Planned distinct core lemmas at entry, including deliberate recognition targets"
           },
           "plan_line": {
             "type": "integer",
@@ -313,7 +318,7 @@
                     "form": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "VESUM-attested bare Ukrainian word form"
+                      "description": "Teaching form from the cited inventory"
                     },
                     "tier": {
                       "type": "string",

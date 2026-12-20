@@ -196,9 +196,9 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   `python -m scripts.atlas.a1_v9 words`. It merges the 2,144 rows of `registry/atlas/a1-v1-inventory.json`
   and the 321 entries of `curriculum/l2-uk-en/evidence/a1/_words.yaml` by normalized key (NFC, no stress
   marks, ASCII apostrophe, lowercase, trailing `! ? . …` stripped). Each row records `card_id`, `word`,
-  `pos`, VESUM `entry` (or `null`), `kind` (`word`, `phrase`, `name`), first `plans/a1-plan-v4.md` `lesson`
-  (mapped via `old` module numbers in `curriculum/l2-uk-en/curriculum.yaml` `a1-v1` and Section 1 word
-  lists; `null` for store-only entries not named in Section 1), `word_id` and `reason`. Eleven entries
+  `pos`, VESUM `entry` (or `null`), `kind` (`word`, `phrase`, `name`), first published Atlas `lesson`
+  (mapped via `a1-v1` module numbers and the frozen first-use index in
+  `scripts/atlas/a1_v9/card_placement.json`, with `null` for unplaced entries), `word_id` and `reason`. Eleven entries
   used solely in old module 45 (`when-and-where`) are left out and counted; `саме` (`W-073`) stays via
   `_words.yaml` with `lesson: null`, and `так` keeps both `_words.yaml`/`selection.json` POS entries
   (`part` and `adv`), giving 1,514 rows (1,186 headwords, 328 linked forms, 184 multiword). Store records marked `learner: false`
@@ -218,8 +218,8 @@ It refuses any textbook example whose page matches a Rule 1 mark, and requires `
   in passes over all rows (headwords before forms inside each pass: exact authoritative matches first, then
   exact prior signatures including renamed `_prior_key`, then spelling fallback only when that prior row was
   not matched by another row, then newly minted opaque IDs last). `sources` records the SHA-256 digest of
-  every input file read by `build_word_list` and `_load_existing_ids` (including all `plans/a1-plan-v4*.md`
-  files, `selection.json`, `pilot.json`, and `registry/atlas/identity/*.json`) through one shared
+  every input file read by `build_word_list` and `_load_existing_ids` (including the placement index,
+  `scripts/atlas/a1_v9/card_order.json`, `selection.json`, `pilot.json`, and `registry/atlas/identity/*.json`) through one shared
   `input_digests` function used for both writing and checking: the committed-list test runs the
   byte comparison and `_words.yaml`/`selection.json` checks only when those recorded digests match the
   present inputs (while always checking committed card IDs and row-count consistency), whereas

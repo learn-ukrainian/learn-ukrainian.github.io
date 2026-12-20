@@ -22,9 +22,10 @@ PLAN_SHA = "e7a9ac497da8bbeba5531937a4c8543369462942"
 MANIFEST = "registry/atlas/a1-v1-slice3.json"
 COMPANION = "registry/atlas/identity/a1-v1-slice3.json"
 PLAN_INPUTS = "registry/atlas/a1-v1-slice3-plan-inputs.json"
-PLAN_INPUTS_SHA256 = "bdaaab21adf8aa678921fa785f24fb9075f7e037fab22508d62c94791d85b91a"
-MANIFEST_SHA256 = "e83f6cb7465fdd917f3105a54632ad52174970b5211189e45b57f4effb57c07c"
-MANIFEST_FILE_SHA256 = "0f9cad89442347c263f4291e547914db11dda769107067fcdc430d1150c85af6"
+PLAN_INPUTS_FILE_SHA256 = "369c03ae7e2731ad60d659f5cae1ca48406a9b4c1555c38f3a6832a6d80bdb54"
+PLAN_INPUTS_SHA256 = "adaeefb84ff10e1bd3fc4ac159666f85bd62f752cfcd3ae2c6534a75824ad15a"
+MANIFEST_SHA256 = "06d2f6acf3d9e70d57c9d0dc03029f346fce21176e7ed98b567fe0cd3624a969"
+MANIFEST_FILE_SHA256 = "a526a49335b0e8a82927b252b0113ae64c8ef03d864a78db12c2af0e95226745"
 COMPANION_FILE_SHA256 = "7c0a03eb3ec793e99475259760849b743e6354905cba4d74c7801326ea4e58c9"
 VERSION = "a1-slice3-v1"
 JOIN = "reviewed_plan_vocabulary_to_inventory_mapping_lemma_v1"
@@ -72,7 +73,7 @@ def select(inventory, arc, plans, words):
 
 
 def frozen_selection(root):
-    """Read verbatim approved Git inputs without depending on checkout history."""
+    """Read frozen, namespaced Atlas inputs without depending on checkout history."""
     snapshot = cards.load(root / PLAN_INPUTS)
     cards.require(digest(snapshot) == PLAN_INPUTS_SHA256, "reviewed_plan_inputs_digest_mismatch")
     cards.require(snapshot["plan_sha"] == PLAN_SHA, "reviewed_plan_input_revision_mismatch")
@@ -83,7 +84,7 @@ def frozen_selection(root):
     arc = json.loads(frozen("site/src/data/arc-a1.json"))
     plans, pins = {}, {}
     for item in arc["positions"][:8]:
-        path = "curriculum/l2-uk-en/lesson-plans/a1/" + item["slug"] + ".yaml"
+        path = "snapshot/lessons/" + item["slug"] + ".yaml"
         raw = frozen(path)
         plans[item["slug"]] = yaml.safe_load(raw)
         pins[path] = hashlib.sha256(raw).hexdigest()

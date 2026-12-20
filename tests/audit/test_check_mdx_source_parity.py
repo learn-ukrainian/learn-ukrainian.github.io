@@ -41,7 +41,7 @@ def fresh_page(tmp_path, monkeypatch):
     inputs = {"lesson": {"path": page.relative_to(tmp_path).as_posix(), "sha256": digest}}
     # A schema-2 manifest pins the lesson's slice of the shared plan, pack, word store and lessons lock (#13803),
     # which the audit re-projects from these sources.
-    plan = sources / "lesson-plans/a1/demo.yaml"
+    plan = sources / "lesson-plans" / "a1" / "demo.yaml"
     plan.parent.mkdir(parents=True)
     plan.write_text(yaml.safe_dump({"level": "a1", "slug": "demo", "lessons": [{"n": 1, "title": "Demo"}]}))
     for name, body in (("demo.yaml", {"vocabulary": []}), ("_words.yaml", {"words": []})):
@@ -96,7 +96,7 @@ def test_fresh_hook_direct_script_invocation(fresh_page):
     result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stdout + result.stderr
     assert "falling back to staged files only" in result.stdout
-    plan = sources / "lesson-plans/a1/demo.yaml"
+    plan = sources / "lesson-plans" / "a1" / "demo.yaml"
     original = plan.read_text()
     plan.write_text(original.replace("Demo", "Changed"))
     subprocess.run([git, "add", plan], cwd=root, check=True, capture_output=True, timeout=30)
@@ -114,7 +114,7 @@ def test_fresh_hook_direct_script_invocation(fresh_page):
 def test_hand_edited_fresh_page_fails_even_with_source_change(fresh_page):
     page, sources, _ = fresh_page
     page.write_text(page.read_text() + "Manual edit\n")
-    violations = check_parity([page], {page, sources / "lesson-plans/a1/demo.yaml"})
+    violations = check_parity([page], {page, sources / "lesson-plans" / "a1" / "demo.yaml"})
     assert len(violations) == 1 and "engine snapshot" in violations[0][1]
 
 

@@ -6,12 +6,23 @@ import hashlib
 import json
 import os
 import sqlite3
+from compression import zstd
+from functools import lru_cache
 from pathlib import Path
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _shared_open_readonly
 from lu_machinery.storage.topology import GENERATIONS_DIRNAME, is_generation_name
 
 RAW_TABLE = "ulif_dictua_raw_responses"
+DICT_TABLE = "ulif_dictua_raw_dictionary"
+DICT_SCHEMA = """
+CREATE TABLE ulif_dictua_raw_dictionary (
+    singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+    dict_id INTEGER NOT NULL,
+    sha256 TEXT NOT NULL,
+    content BLOB NOT NULL
+)
+"""
 RAW_SCHEMA = """
 CREATE TABLE IF NOT EXISTS ulif_dictua_raw_responses (
     response_sha256 TEXT PRIMARY KEY,
@@ -74,6 +85,67 @@ def open_cache(path: str | Path | None = None, *, create: bool = True) -> sqlite
     return conn
 
 
+# Zstandard frame magic (RFC 8878). A legacy body can itself be a frame,
+# so a matching original digest always takes precedence over the marker.
+_ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
+
+
+@lru_cache(maxsize=2)
+def _checked_dictionary(dict_id: int, sha: str, content: bytes) -> zstd.ZstdDict:
+    # Cache only identical persisted values, never a path or a dictionary ID:
+    # different databases can share either, and a damaged row must fail closed.
+    if not isinstance(content, bytes) or hashlib.sha256(content).hexdigest() != sha:
+        raise ValueError("ULIF dictionary hash mismatch")
+    try:
+        dictionary = zstd.ZstdDict(content)
+    except zstd.ZstdError as exc:
+        raise ValueError("Invalid ULIF dictionary") from exc
+    if not dict_id or dictionary.dict_id != dict_id:
+        raise ValueError("ULIF dictionary ID mismatch")
+    return dictionary
+
+
+def load_dictionary(conn: sqlite3.Connection) -> zstd.ZstdDict | None:
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (DICT_TABLE,)).fetchone():
+        return None
+    row = conn.execute(f"SELECT dict_id, sha256, content FROM {DICT_TABLE} WHERE singleton=1").fetchone()
+    if row is None:
+        raise ValueError("Missing ULIF dictionary")
+    return _checked_dictionary(*row)
+
+
+def decode_body(
+    sha: str,
+    stored: bytes,
+    conn: sqlite3.Connection,
+    *,
+    dictionary: zstd.ZstdDict | None = None,
+    require_compressed: bool = False,
+) -> bytes:
+    """Return only the original, digest-verified bytes of a cache row."""
+    if not require_compressed and hashlib.sha256(stored).hexdigest() == sha:
+        return stored
+    if stored.startswith(_ZSTD_MAGIC):
+        try:
+            dict_id = zstd.get_frame_info(stored).dictionary_id
+            if dict_id:
+                dictionary = dictionary or load_dictionary(conn)
+                if dictionary is None or dictionary.dict_id != dict_id:
+                    raise ValueError(f"Missing or mismatched ULIF dictionary for frame: {sha}")
+            frame = zstd.ZstdDecompressor(zstd_dict=dictionary if dict_id else None)
+            body = frame.decompress(stored)
+        except zstd.ZstdError as exc:
+            raise ValueError(f"Invalid ULIF raw response frame: {sha}") from exc
+        if frame.eof and not frame.unused_data and hashlib.sha256(body).hexdigest() == sha:
+            return body
+    raise ValueError(f"ULIF raw response hash mismatch: {sha}")
+
+
+def encode_body(body: bytes, *, dictionary: zstd.ZstdDict | None = None) -> bytes:
+    """Only bulk migration uses the dictionary embedded in its output file."""
+    return zstd.compress(body, level=9, zstd_dict=dictionary.as_digested_dict if dictionary else None)
+
+
 def put(
     sha: str,
     body: bytes,
@@ -87,6 +159,7 @@ def put(
 
     An owned connection commits before returning. A borrowed connection is
     committed by its caller, allowing the offline migration to batch writes.
+    Fetches write standalone frames even in a migrated database.
     """
     if len(sha) != 64 or hashlib.sha256(body).hexdigest() != sha:
         raise ValueError(f"ULIF raw response hash mismatch: {sha}")
@@ -97,10 +170,10 @@ def put(
     try:
         conn.execute(
             f"INSERT OR IGNORE INTO {RAW_TABLE} (response_sha256, body, content_type, stored_at) VALUES (?, ?, ?, ?)",
-            (sha, body, content_type, stored_at),
+            (sha, encode_body(body), content_type, stored_at),
         )
         row = conn.execute(f"SELECT body FROM {RAW_TABLE} WHERE response_sha256 = ?", (sha,)).fetchone()
-        if row is None or bytes(row[0]) != body:
+        if row is None or decode_body(sha, bytes(row[0]), conn) != body:
             raise ValueError(f"ULIF raw response hash mismatch: {sha}")
         if owned:
             conn.commit()
@@ -121,10 +194,7 @@ def get(sha: str, *, path: str | Path | None = None, conn: sqlite3.Connection | 
         row = conn.execute(f"SELECT body FROM {RAW_TABLE} WHERE response_sha256 = ?", (sha,)).fetchone()
         if row is None:
             return None
-        body = bytes(row[0])
-        if hashlib.sha256(body).hexdigest() != sha:
-            raise ValueError(f"ULIF raw response hash mismatch: {sha}")
-        return body
+        return decode_body(sha, bytes(row[0]), conn)
     finally:
         if owned:
             conn.close()
@@ -146,7 +216,7 @@ def resolve_ref(ref: str, *, path: str | Path | None = None) -> bytes | None:
                 return None
             try:
                 manifest = json.loads(body)
-            except (UnicodeDecodeError, json.JSONDecodeError):
+            except UnicodeDecodeError, json.JSONDecodeError:
                 return body
             if isinstance(manifest, dict) and (
                 not manifest

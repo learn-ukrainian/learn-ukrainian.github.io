@@ -11,7 +11,7 @@
 **Changes.** The `--upgrade` command (preserve and expand an old module) is abandoned for A1–B2:
 it was expensive and it misled — upgraded Module 1 shipped with a plan that said "first 7 letters"
 while the content taught 33. "Curriculum upgrade" now means an **upgraded build engine**. For
-A2–B2 it creates modules fresh from new plans. For A1, [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count) and [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) replaced [`a1-cut-plan.md`](a1-cut-plan.md) (`dec-021`) as the plans in force on 2026-12-15 (`dec-022`); building under the new plan has not started and `/a1-v1/` stays published. Every current adapt-mode writing, review and safety rule below (from owner decision 2026-12-07, A1-PHASED-1207; [A1 adapt mode](#build-engine)) stays in force until its change is separately approved (`plans/general-plan-v4.md` §7 proposes trial rule changes; it does not enact them).
+A2–B2 it creates modules fresh from new plans. For A1, [A1 plan v5](../../plans/a1-plan-v5/a1-plan-v5.md) specifies 64 flat lessons. The earlier edition remains published.
 The largest visible change is the layout: a module is a sequence of lessons.
 
 **Does not change.** The methodology: decolonized pedagogy, Ukrainian State Standard 2024,
@@ -28,10 +28,7 @@ Each requirement has an id so plans, prompts, gates and reviews can cite it.
 - **R-01 Lessons.** A module is split into lessons sized by their job and content. About 45
   minutes of total learner work, including the workbook, is guidance, not a gate.
 - **R-02 No lesson cap.** A module has as many lessons as its content needs. Nobody pads a module
-  to reach a count or squeezes one to stay under a count. On 2026-12-15 (`dec-022`),
-  [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional count) replaced the
-  130-lesson cut-map upper bound in [`a1-cut-plan.md`](a1-cut-plan.md) ("A1 lesson count" under §2 Build engine);
-  building under the new plan has not started.
+  to reach a count or squeezes one to stay under a count. See [A1 plan v5](../../plans/a1-plan-v5/a1-plan-v5.md) for the current A1 sequence.
 - **R-03 Recap close.** A module closes with a learner recap of *that* module: normally its last
   lesson; for a short module, a recap section closing its last lesson, if the plan review agrees
   (so a short module is not dragged out). It is not a
@@ -66,49 +63,15 @@ Each requirement has an id so plans, prompts, gates and reviews can cite it.
   engine, except the A1 adapt-mode input below. The arc author may mine old plans for textbook
   citations only, and re-verifies each one through the MCP before using it.
 
-**A1 governing plan (`dec-022`, owner decision 2026-12-15) and A1 adapt mode (`dec-021`, 2026-12-07).**
-On 2026-12-15 (`dec-022`), [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md) (65 lessons, provisional
-count) and [`plans/general-plan-v4.md`](../../plans/general-plan-v4.md) replaced
-[`a1-cut-plan.md`](a1-cut-plan.md) (`dec-021`) as the plans in force. The published A1 course
-(`/a1-v1/`) stays published and unchanged, and building lessons under the new plan has not started.
-Every current adapt-mode writing, review and safety rule below stays in force until its change is
-separately approved (`plans/general-plan-v4.md` §7 proposes trial rule changes; it does not enact
-them). Historical `dec-021` context (A1-PHASED-1207): this replaced the
-2026-11-30 clean start (DEC-397F-A1CLEAN, `dec-020`) and dropped its blind comparison: the owner
-chose the old course as the base. Under `dec-021`, A1 adapted the old A1 course (`curriculum/l2-uk-en/a1-v1/`) cut
-into one-job lessons and fixed, as [`a1-cut-plan.md`](a1-cut-plan.md) (now superseded by `plans/a1-plan-v4.md`) set out. Its cut map
-(§5) gives each lesson's job and stands in for the module plan's `lessons[]`. Before any lesson
-of a phase is drafted, that phase's cut-map review fixes, for each lesson, the **block selection**
-(the old module files, line ranges and activity items it takes) and the **fix list** (that
-lesson's defects and their fixes), recorded in the repository as the authoritative writer input.
-The cut plan's appendices and the module 1 pilot map are its starting evidence; the engine design
-defines the record's format. For A1 the per-module Contract 1 plan review and plan
-promotion cycle is replaced by one review of the cut map per phase (cut plan §3, §4); the lesson
-reviews stay: Contract 2, the teacher review against Ukrainian Lessons (check 7) and the
-fresh-learner test (check 8). Adapted lessons take the canonical `/a1/<old-slug>/<n>/` routes, and
-the cut-phase plan entries replace the fresh A1 plan inputs for those slugs (D4); `/a1-v1/` stays
-published. Publishing a phase needs, for every lesson in it, a recorded Contract 2 approval and
-separate check 7 and check 8 receipts (the cut plan's review path, §4), then the owner's preview
-review and a current Pages GO.
-For each lesson the writer receives, as labelled input, only its reviewed
-block selection and fix list, and adapts and fixes those blocks; it may not reach other old text. The engine
-records lineage per block (kept, adapted, replaced, new) and the input hash in the lesson
-manifest. Old plans stay out of the inputs. Adapt mode changes inputs, never gates: VESUM and
-Sources verification, per-form stress, Russianism checks, the immersion bands (A1 keeps its
-designed English support), decodable print across the whole page, answer keys, cross-family
-review and R-12 all apply. The adapt-mode engine design lands with the engine change
-(`docs/epics/fresh-build-a1-adapt-mode.md`, a separate PR). The work goes phase by phase,
-starting with A1.1; the owner reviews phase 1 before phase 2. The fresh-build A1 plans
-(`introduction-to-ukrainian` v26/v27, the module 2 wave) are retired for A1 and kept as
-reference only. The A1-v1 edition stays published under R-05.
+**A1 governing plan (#14109).** [A1 plan v5](../../plans/a1-plan-v5/a1-plan-v5.md) supplies the sequence, detailed lesson
+specifications, entry states and review requirements. The earlier cut map and
+adaptation pilot are retired. Keep the published course at `/a1-v1/` unchanged.
+Continue to require independent review, Sources verification, the A1 immersion
+bands, decodable print, answer keys and the existing publication approvals.
 
 - **A1 audio (D5).** Every A1 lesson opens on audible Ukrainian. Models use credited Ukrainian
   Lessons (Anna Ohoiko) clips where one matches. Where none matches, any other audio source
   (human recordings or TTS) is an owner decision before those lessons build.
-- **A1 lesson count (D6, superseded as plan count by `dec-022`).** [`plans/a1-plan-v4.md`](../../plans/a1-plan-v4.md)
-  (provisional count of 65 lessons) replaces the 130-lesson cut map in `a1-cut-plan.md` (`dec-021`).
-  New material in a lesson remains practice (listening, speaking, writing), never more prose.
-
 - **R-12 No hand edits.** `module.md` and its siblings are produced by the engine. A defect is fixed
   in the plan, prompt, gate or code that caused it. In A1 adapt mode a defect in an old block is
   fixed in the engine's adapt step, through the lesson's fix list; never by hand in the output or in

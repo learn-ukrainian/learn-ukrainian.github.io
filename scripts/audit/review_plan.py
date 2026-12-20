@@ -364,7 +364,7 @@ def _retired_plan_refusal(level: str, slug: str | None) -> str | None:
 
     The legacy ``plans/a1`` plans are retired inputs (fresh-build requirement R-11), and
     so is any ``a1-*`` alias of that level;
-    current A1 plans live in ``lesson-plans/a1`` and use the plan-review skill. Level
+    the approved A1 specifications live in ``plans/a1-plan-v5/``. Level
     and slug are joined into the plan path, so only plain kebab-case names are
     accepted: ``a2/../a1`` or ``../a1/<slug>`` would otherwise reach the same plans.
     """
@@ -374,14 +374,24 @@ def _retired_plan_refusal(level: str, slug: str | None) -> str | None:
     if level == "a1" or level.startswith("a1-"):
         return (
             "review_plan: refused — the legacy plans/a1 plans are retired (R-11, #13295); "
-            "review current A1 plans in curriculum/l2-uk-en/lesson-plans/a1 with the plan-review skill."
+            "use the A1 review instructions in plans/a1-plan-v5/a1-plan-v5.md."
         )
     return None
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="LLM adversarial plan review via Gemini"
+        description=(
+            "Review YAML module plans before content generation.\n"
+            "For A1, use plans/a1-plan-v5/a1-plan-v5.md instead."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Examples:
+  .venv/bin/python scripts/audit/review_plan.py a2 aspect-concept --dry-run
+  .venv/bin/python scripts/audit/review_plan.py a2 --all --dry-run
+Outputs: prompts on stdout for --dry-run, otherwise reports under the level's plans/audit directory.
+Exit codes: 0 completed (inspect batch results), 1 missing modules or failed single review, 2 invalid or retired input.
+Related: scripts/audit/check_plan.py, #984, #14109.""",
     )
     parser.add_argument("level", help="Level to review (e.g., a2; core A1 plans are retired)")
     parser.add_argument("slug", nargs="?", help="Module slug (omit for --all)")

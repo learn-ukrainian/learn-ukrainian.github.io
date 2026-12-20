@@ -10,7 +10,10 @@ import original from '../../src/data/bio/entries/viktoriia-amelina/entry.json';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
+import {
+  GET as getMarkdown,
+  getStaticPaths as markdownPaths,
+} from '../../src/pages/bio/[person].md';
 import { getStaticPaths as imagePaths } from '../../src/pages/bio/[person]/[image]';
 import { GET as getLlms } from '../../src/pages/llms.txt';
 import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
@@ -21,26 +24,44 @@ const story = storySchema.parse(original);
 const paragraphs = story.chapters.flatMap((chapter) => chapter.paragraphs);
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-test('Amelina keeps person 192 and its reading order without leaking draft text, routes or images', async () => {
-  expect(original.published).toBe(false);
+test('published Amelina cannot disappear from the series, routes, images or llms.txt', async () => {
+  expect(original.published).toBe(true);
   expect(original.person).toBe(192);
   expect(people).toContainEqual({ n: 192, name: 'Вікторія Амеліна' });
   expect(story.title).toBe('Вікторія Амеліна');
   const reserved = [10, 41, 55, 76, 121, 165, 192];
   expect(series.order.filter((id) => reserved.includes(id))).toEqual(reserved);
-  expect(catalog().entries.some((entry) => entry.person === 192 || entry.slug === slug)).toBe(
-    false,
+  const entries = catalog().entries;
+  const entry = entries.find((item) => item.person === 192)!;
+  expect(entry).toMatchObject({ slug, title: story.title, published: true });
+  expect(entries.map((item) => item.person)).toEqual(
+    series.order.filter((id) => entries.some((item) => item.person === id)),
   );
-  for (const paths of [getStaticPaths(), markdownPaths(), imagePaths()]) {
-    expect(paths.map((path) => path.params.person)).not.toContain(slug);
+  for (const paths of [getStaticPaths(), markdownPaths()]) {
+    expect(paths.filter((path) => path.params.person === slug)).toHaveLength(1);
   }
+  const images = imagesFor(entry);
+  expect(
+    imagePaths()
+      .filter((path) => path.params.person === slug)
+      .map((path) => path.params.image),
+  ).toEqual(images);
   const index = await getLlms({} as Parameters<typeof getLlms>[0]);
-  expect(await index.text()).not.toContain(slug);
-  // CI supplies dist. Route assertions also run in a clean source checkout.
+  const checkIndex = (text: string) => {
+    const line = text.split('\n').find((row) => row.includes('[' + story.title + ']'));
+    expect(line).toContain('/bio/' + slug + '.md)');
+    expect(line).toContain('/bio/' + slug + '/)');
+  };
+  checkIndex(await index.text());
   if (existsSync('dist')) {
-    expect(readFileSync('dist/llms.txt', 'utf8')).not.toContain(slug);
-    expect(existsSync(`dist/bio/${slug}.md`)).toBe(false);
-    expect(existsSync(`dist/bio/${slug}`)).toBe(false);
+    checkIndex(readFileSync('dist/llms.txt', 'utf8'));
+    for (const file of [
+      slug + '.md',
+      join(slug, 'index.html'),
+      ...images.map((image) => join(slug, image)),
+    ]) {
+      expect(existsSync(join('dist/bio', file)), file).toBe(true);
+    }
   }
 });
 
@@ -56,15 +77,15 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   const prose = paragraphs.map((p) =>
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  expect(digest(prose)).toBe('67503c1d0c5e8a659979b2881e087f1270770007152ea496f6b47c9c78c31195');
+  expect(digest(prose)).toBe('82dbee3b3bf76a1fd2a0a8c15937cc84baa3aa9058ac4fe567e5d5e26610b8dc');
   expect(digest(paragraphs.map((p) => p.evidence))).toBe(
-    'c55ce390dd4aaa344afad758ad6a36688b548262dee32d88623bc8b3d38b9a4c',
+    'eb35cd7b9831913a1481381d81e1f5177e59026b9752eb8648ef81e3f8f22d04',
   );
   expect(prose[20]).toContain('Його батьки були полонізованими євреями.');
   expect(paragraphs[20].evidence).toContain('«були полонізованими євреями»');
   expect(story.glossary).toHaveLength(17);
   expect(digest(story.glossary)).toBe(
-    '97bd307216ef662d6b410d6699d434d87485b8ee9cbb3d4dd5af621f277de208',
+    'b814dc599574918f490f51476dd05772dc977982324c9fe5987d47ab997437b8',
   );
   expect(story.stops).toHaveLength(43);
   expect(digest(story.stops)).toBe(
@@ -72,13 +93,64 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   );
 });
 
-test('Amelina map stops, footnotes, word cards and exercises resolve to the right reader targets', async () => {
+test('Amelina HTML and Markdown hide editorial codes and keep reader targets intact', async () => {
   const container = await AstroContainer.create();
   const html = await container.renderToString(PersonPage, { props: { story } });
   const window = new Window();
   try {
     const doc = window.document;
     doc.write(html);
+    const route = markdownPaths().find((path) => path.params.person === slug)!;
+    expect(route).toBeDefined();
+    const response = await getMarkdown(route as Parameters<typeof getMarkdown>[0]);
+    expect(response.status).toBe(200);
+    const markdown = await response.text();
+    const open = doc.querySelector('#open')!;
+    const questions = markdown
+      .split('## Що залишилося невідомим')[1]
+      ?.split('## Що залишилося сьогодні')[0];
+    expect(open.querySelectorAll('li')).toHaveLength(27);
+    // Naming the sources must preserve the references behind each statement.
+    expect(
+      Array.from(open.querySelectorAll('a[href^="#ref"]'), (link) => link.getAttribute('href')),
+    ).toEqual(
+      [1, 6, 6, 6, 6, 15, 1, 6, 13, 17, 1, 16, 3, 8, 9, 10, 9, 8, 2, 14, 13, 11].map(
+        (n) => '#ref' + n,
+      ),
+    );
+    const definitions = doc.querySelectorAll('#lex li');
+    expect(definitions).toHaveLength(17);
+    for (const [i, definition] of Array.from(definitions).entries()) {
+      const { word, meaning, source } = story.glossary[i];
+      expect(definition.textContent).toBe(word + ' — ' + meaning + ' ' + source);
+    }
+    expect(doc.querySelector('img[src="amelina.webp"]')?.getAttribute('alt')).toContain(
+      'Вікторії Амеліної',
+    );
+    for (const text of [open.textContent, questions]) {
+      expect(text).toContain('Софією Челяк');
+      expect(text).not.toMatch(/(?<!\p{L})[АБВГҐДЕЄЖЗИІЇЙКЛМНО](?!\p{L})/u);
+    }
+    for (const text of [html, markdown]) {
+      expect(text).not.toMatch(
+        /№\s*\d{5,}|копія slovnyk\.me|Unicode|<code\b|дев'ятеро|\x60дев’ятеро\x60/iu,
+      );
+      expect(text).not.toMatch(
+        /скриня скриню|світлині світлини|рукопису рукописи|Голодомор Голодомору/u,
+      );
+      expect(text).toContain('вра́зливість, вразли́вість');
+      expect(text).toContain('дев’ятеро говорять');
+      expect(text).toContain('Амеліна пояснює: «Це питання');
+      expect(text).toContain('додавала: «Це питання');
+      for (const clause of [
+        'сказала так',
+        'говорила так',
+        'Вікторія відповіла',
+        'сказала про подругу',
+      ]) {
+        expect(text).toContain(clause + ':');
+      }
+    }
     expect(doc.querySelectorAll('.geo')).toHaveLength(5);
     expect(doc.querySelectorAll('[data-place] title')).toHaveLength(14);
     expect(doc.querySelector('[data-place="10"] title')?.textContent).toBe(
@@ -97,7 +169,12 @@ test('Amelina map stops, footnotes, word cards and exercises resolve to the righ
       expect(note.textContent).not.toMatch(/(?:[А-ЯІЇЄҐ], |у рядку )\d{2,}/u);
       for (const link of note.querySelectorAll('a[href^="#ref"]')) {
         const target = doc.querySelector(link.getAttribute('href')!);
-        expect(target?.querySelector('strong')?.textContent).toBe(link.textContent);
+        if (note.closest('#open')) {
+          expect(target?.closest('#ev0')).toBeTruthy();
+          expect(questions).toContain(link.textContent);
+        } else {
+          expect(target?.querySelector('strong')?.textContent).toBe(link.textContent);
+        }
       }
     }
     for (const n of [85, 86, 87]) {
@@ -112,6 +189,8 @@ test('Amelina map stops, footnotes, word cards and exercises resolve to the righ
     );
     expect(new Set(words)).toEqual(new Set(story.glossary.keys()));
     expect(doc.querySelectorAll('#practice section')).toHaveLength(3);
+    // Without the reader's icon size, each exercise ornament fills the entire column.
+    expect(doc.querySelectorAll('#practice .kind svg.lozenge')).toHaveLength(3);
     expect(doc.querySelectorAll('#practice [data-pick] .card')).toHaveLength(9);
     expect(doc.querySelector('#practice [data-reveal]')?.getAttribute('aria-controls')).toBe(
       'reading',

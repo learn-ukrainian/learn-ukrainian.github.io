@@ -93,7 +93,7 @@ def test_reviewed_plan_join_freezes_177_rows_and_45_targets(monkeypatch, capsys,
             "join": "reviewed_plan_vocabulary_to_inventory_mapping_lemma_v1", "rows": 177, "cards": 45}
 
     altered = cards.load(ROOT / inputs.PLAN_INPUTS)
-    altered["files"]["curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml"] += "\n# changed pinned plan bytes\n"
+    altered["files"]["snapshot/lessons/my-family.yaml"] += "\n# changed pinned plan bytes\n"
     altered_path = tmp_path / "altered-plan-inputs.json"
     altered_path.write_bytes(canonical(altered) + b"\n")
     monkeypatch.setattr(inputs, "PLAN_INPUTS", altered_path)

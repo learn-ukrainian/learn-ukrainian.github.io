@@ -45,7 +45,7 @@ from scripts.wiki.diagnostics import retrieval_probe_9233 as phase1
 
 G3_PATH = ROOT / "docs/research/retrieval-bakeoff-9233/g3-queries.yaml"
 QUERY_PATH = ROOT / "docs/research/retrieval-bakeoff-9233/queries.yaml"
-G3_SHA256 = "152391220a5db3fd7ad4b48795d47a844bd223ad912d87dcaf6e12f10764fa53"
+G3_SHA256 = "4e44b906c09f1d80e2cf34a1da91e6354b9510b73469880b9c350ba8584eaa6b"
 SEED = 9233
 RRF_K = 60
 TOP_FIRST_STAGE = 100

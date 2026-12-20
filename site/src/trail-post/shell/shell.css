@@ -51,6 +51,25 @@
     width: min(1080px, 100% - 2.5rem);
     margin-inline: auto;
   }
+  @media (width > 1180px) {
+    /* Continue the reader's footnote gutters across the biography frame. */
+    :scope[data-section='/bio/'] .wrap {
+      width: calc(100% - 7rem);
+    }
+  }
+  /* Size display type against the text column, excluding adjacent artwork.
+     Reserve at least 5.8em for a word even with larger browser text. */
+  .entrance > div,
+  .intro,
+  .chapter,
+  .notes,
+  .lead {
+    container-type: inline-size;
+  }
+  .entrance h1,
+  .intro h1 {
+    font-size: min(var(--title-size), 17cqi);
+  }
   .tp-svgdef {
     position: absolute;
   }
@@ -87,6 +106,7 @@
     line-height: 1.2;
     margin: 0;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   p {
     margin: 0 0 1rem;
@@ -135,6 +155,7 @@
   }
   .brand {
     font: 700 1.55rem var(--serif);
+    overflow-wrap: break-word;
     gap: 0.6rem;
   }
   .brand svg {
@@ -191,6 +212,27 @@
     border-radius: 0.7rem;
     box-shadow: 0 0.6rem 2rem var(--tp-shadow);
   }
+  .site-menu nav a {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .site-menu nav a span[lang='en'],
+  .site-footer a span[lang='en'] {
+    font-weight: 400;
+    font-size: 0.92em;
+    color: var(--soft);
+  }
+  :scope[data-section='/whats-new/'] .site-menu nav {
+    grid-template-columns: 1fr;
+  }
+  :scope[data-section='/whats-new/'] .bar {
+    min-height: var(--nav);
+    height: auto;
+    flex-wrap: wrap;
+  }
+  :scope[data-section='/whats-new/'] .tools {
+    margin-inline-start: auto;
+  }
   .site-footer {
     margin-block: 3rem 1rem;
     border-top: 1px solid var(--rule);
@@ -206,23 +248,26 @@
     background: var(--tp-stamp-paper);
     border-block: 3px double currentColor;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     :scope {
       --nav: 56px;
     }
+    :scope:not([data-section='/bio/']) .bar {
+      width: max(90%, 100% - 2.5rem);
+    }
     .bar,
     .tools {
-      gap: 0.65rem;
+      gap: min(0.65rem, 2.5vw);
     }
     .brand {
-      font-size: 1.18rem;
+      font-size: min(1.18rem, 5vw);
       gap: 0.25rem;
     }
     .brand svg {
       width: 30px;
     }
     .tools {
-      font-size: 0.875rem;
+      font-size: min(0.875rem, 4vw);
     }
     .tools > a {
       display: none;

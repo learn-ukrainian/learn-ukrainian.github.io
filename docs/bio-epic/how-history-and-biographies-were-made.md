@@ -2,7 +2,7 @@
 
 This note answers how the history lessons and biographies were built from the repository's
 first commit on 2025-11-28 through 2026-12-18, and records the single-biography process as
-of 2026-12-18.
+of 2026-12-19.
 
 History came first; biographies came later. The legacy biography track and empty history plans
 are scheduled for removal under `#13929`, so this page cites Git commits rather than legacy
@@ -119,7 +119,7 @@ Every period below cites at least one commit that resolves on `main`.
 
 ## How One Biography Is Made
 
-*Snapshot as of 2026-12-18. This process is actively evolving and will change.*
+*Snapshot as of 2026-12-19.*
 
 1. **Sources first.**
    Letters, memoirs, documents, and scholarly work for the person are collected before
@@ -141,14 +141,34 @@ Every period below cites at least one commit that resolves on `main`.
 5. **Ukrainian editor.**
    A final independent reader reads the whole text as a demanding Ukrainian editor.
 6. **The page.**
-   Map and timeline, sources beside the story, a small dictionary with stress marks, and
-   pictures with author and licence; screenshots are checked.
+   The reader brings together the map and timeline, sources beside the story, a small
+   dictionary with stress marks, and pictures with author and licence.
 7. **Into the site, hidden.**
    The checked text goes into the site data word for word, with tests, and a model from a
    different family reviews it before merge.
-8. **Owner look.**
-   The owner inspects screenshots and says go; then the biography is switched on, published,
-   and checked live.
+8. **Final review and publication.**
+   New biographies and corrections to published lives both go through the rendered-page
+   review below. The owner gives the go-ahead for production. The CTO then publishes the
+   approved revision and checks the live page and its Markdown counterpart.
+
+### Final rendered-page review
+
+1. Build the production site from a clean checkout. Record the full commit SHA of the
+   revision actually built. Serve that build on localhost and open both the biography
+   and its generated Markdown file.
+2. Expand every story section, including the notes and exercise sources. Save full-page
+   screenshots at desktop (1440 px wide) and phone (390 px wide), the expanded DOM,
+   the visible text and the Markdown. Keep them with the revision and the review report.
+3. Check links and fragment targets, image loading, browser console errors and axe
+   accessibility results. Inspect both captures for clipping, overlap, image crops and
+   legibility. Record failures and anything the checks could not settle.
+4. An independent Ukrainian editor reads both formats, inspects both captures and uses
+   Sources to check the language and citations. The editor follows each note back to
+   the story or exercise and looks for missing attributions and internal editing notes.
+   If a capture cannot be viewed, the visual review stays open.
+5. After corrections, rebuild and repeat the review on the new revision. Give the
+   owner the captures and report for that exact revision. Wait for explicit approval
+   before production rollout.
 
 ## Verification Notes
 

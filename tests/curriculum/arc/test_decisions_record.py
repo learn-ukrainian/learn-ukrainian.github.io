@@ -21,10 +21,12 @@ from scripts.curriculum.arc import generate_decisions as gd
 pytestmark = [pytest.mark.reads_content]
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-LEVELS = gd.SUPPORTED_LEVELS
+LEVELS = ("a1", *gd.SUPPORTED_LEVELS)
 
 
 def _committed(level: str) -> Path:
+    if level == "a1":
+        return Path(__file__).parent / "fixtures/a1-historical-decisions.yaml"
     return REPO_ROOT / gd.OUT_REL.format(level=level)
 
 
@@ -260,3 +262,14 @@ def test_historical_accepted_sections_and_non_a1_semantics_stay_identical():
             sources = sources[:2] + sources[6:]
         actual = [hashlib.sha256(json.dumps({k: v for k, v in entry.items() if k != "doc_sha256"}, ensure_ascii=False, sort_keys=True).encode()).hexdigest() for entry in sources]
         assert actual == expected, level
+
+
+def test_decisions_cli_does_not_recreate_a1_by_default(tmp_path):
+    """Catch bulk regeneration reintroducing a retired A1 authoring input."""
+    assert "a1" not in gd.SUPPORTED_LEVELS
+    with pytest.raises(SystemExit) as exc:
+        gd.main(["--level", "a1"])
+    assert exc.value.code == 2
+    export = tmp_path / "historical.yaml"
+    assert gd.main(["--level", "a1", "--output", str(export)]) == 0
+    assert export.read_bytes() == _committed("a1").read_bytes()

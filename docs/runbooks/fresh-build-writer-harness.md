@@ -22,6 +22,13 @@ After admission, the writer still uses its separate completion timeout (1800 sec
 default), and question completion still uses 1800 seconds. Both wait subprocesses retain
 their existing 30-second margin.
 
+## Codex account for the writer (#13723)
+
+Fresh `build` and `write` accept `--codex-account <account>`, for example `b-sub`, and pass
+it to the writer dispatch. Without it the dispatcher chooses the account. The option requires
+a codex writer and does not affect question dispatch. The account is not part of the writer task
+identity: a done or live task for the same inputs is reused, whatever account ran it.
+
 ## A1 requires confirmation (#9157)
 
 When check 7 needs an independent form confirmation, `build` reports

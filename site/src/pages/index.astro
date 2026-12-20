@@ -125,6 +125,7 @@ const publishedBiographies = isPublicTrack('bio') ? bioCatalog().entries : [];
           <a class="home-secondary" href="/b2/"><ChromeText k="home.actionOpenB2" /></a>
         )}
       </div>
+      <a class="home-news" href="/whats-new/"><ChromeText k="nav.whatsNew" /></a>
     </div>
     <aside class="roadmap-panel" aria-label="Roadmap">
       {roadmapCoreRows.map((row) => (
@@ -374,6 +375,8 @@ const publishedBiographies = isPublicTrack('bio') ? bioCatalog().entries : [];
     .home-bio-header .section-heading {
       margin-bottom: 12px;
     }
+    .home-news { margin-top: 8px; }
+    .home-news,
     .home-bio-all {
       display: inline-flex;
       align-items: center;
@@ -383,6 +386,7 @@ const publishedBiographies = isPublicTrack('bio') ? bioCatalog().entries : [];
       text-decoration: none;
       white-space: nowrap;
     }
+    .home-news:hover,
     .home-bio-all:hover {
       text-decoration: underline;
     }

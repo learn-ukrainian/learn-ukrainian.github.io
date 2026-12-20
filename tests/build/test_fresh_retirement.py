@@ -15,7 +15,7 @@ from scripts.review.digest import generator
 
 @pytest.fixture
 def root(tmp_path):
-    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     plans.mkdir(parents=True)
     path = plans / "old.yaml"
     path.write_text("invalid: [\n")
@@ -106,7 +106,7 @@ def test_in_memory_inputs_cannot_bypass_retired_disk_plan(root):
 
 
 def test_in_memory_inputs_cannot_bypass_invalid_record_without_disk_plan(tmp_path):
-    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     plans.mkdir(parents=True)
     (plans / "_retired.yaml").write_text("invalid: true\n")
     for operation in (
@@ -120,7 +120,7 @@ def test_in_memory_inputs_cannot_bypass_invalid_record_without_disk_plan(tmp_pat
 
 
 def test_assembly_invalid_retirement_record_with_disk_plan_precedes_all_other_reads(root, monkeypatch):
-    plans = root / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans = root / "curriculum/l2-uk-en/lesson-plans" / "a1"
     (plans / "_retired.yaml").write_text("invalid: true\n")
     before = snapshot(root)
     read_text = Path.read_text
@@ -138,7 +138,7 @@ def test_assembly_invalid_retirement_record_with_disk_plan_precedes_all_other_re
 
 
 def test_changed_retired_bytes_get_ordinary_plan_failure_without_writes(root, monkeypatch):
-    path = root / "curriculum/l2-uk-en/lesson-plans/a1/old.yaml"
+    path = root / "curriculum/l2-uk-en/lesson-plans" / "a1" / "old.yaml"
     path.write_text("plan_schema: 2\nslug: old\nword_target: 10\n")
     before = snapshot(root)
     monkeypatch.setattr(assemble, "Sources", lambda: pytest.fail("Sources opened for invalid replacement"))
