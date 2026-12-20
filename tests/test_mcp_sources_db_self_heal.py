@@ -368,6 +368,35 @@ def test_swallowed_damage_on_a_first_attempt_over_a_cached_connection_is_healed(
     }
 
 
+def test_thread_reader_damage_is_healed_instead_of_being_cached_as_a_dictionary_miss(
+    server, sdb, db, tmp_path, monkeypatch,
+):
+    _add_dictionary_tables(db)
+    generation = tmp_path / "sources-generations" / "test.db"
+    generation.parent.mkdir()
+    db.replace(generation)
+    generation.chmod(0o444)
+    monkeypatch.setattr(sdb, "SOURCES_DB_PATH", generation)
+    monkeypatch.setattr(sdb, "_thread_connection_factory", server._ObservedThreadConnection)
+    queried = []
+    original = server._ObservedThreadCursor.execute
+
+    def fail_once(cursor, sql, *args):
+        if "SELECT * FROM style_guide" in sql:
+            queried.append(cursor.connection)
+            if len(queried) == 1:
+                raise sqlite3.OperationalError("disk I/O error")
+        return original(cursor, sql, *args)
+
+    monkeypatch.setattr(server._ObservedThreadCursor, "execute", server._observe(fail_once))
+    content, is_error, _ = _dispatch(server, "search_style_guide", {"query": "участь"})
+
+    assert is_error is False and "Приймати участь" in content[0].text
+    assert len(queried) == 2 and queried[0] is not queried[1]
+    heal = _log_entries(tmp_path)[-1]["self_heal"]
+    assert heal["recovered"] is True and heal["reopened"] is True
+
+
 def test_swallowed_absent_table_is_not_a_database_failure(server, sdb, db, tmp_path):
     _dispatch(server, "collection_stats", {})  # no style_guide table in this database
 

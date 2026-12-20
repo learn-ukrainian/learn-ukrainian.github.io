@@ -63,9 +63,10 @@ def lookup_sum11_colonization_context(lemma: str, db_path: Path | str | None = N
             return None
         cur.execute(
             """
-            SELECT definition, text, sovietization_risk, sovietization_keywords
+            SELECT definition, sovietization_risk, sovietization_keywords
             FROM sum11
-            WHERE lower(word) = ?
+            WHERE word = ?1 COLLATE NOCASE AND lower(word) = ?1
+            ORDER BY rowid
             LIMIT 1
             """,
             (lemma.lower(),),

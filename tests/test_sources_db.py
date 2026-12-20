@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -35,6 +36,56 @@ def test_reader_missing_database_raises_without_creating_file(tmp_path: Path) ->
         sources_db._open_conn(missing, read_only=True)
 
     assert not missing.exists()
+
+
+def test_fts_char_count_preserves_weighted_ordered_top_k_and_legacy_counts(monkeypatch) -> None:
+    """Catch threshold drift, weight changes, and lost id tie-breaking in filtered FTS."""
+    with sqlite3.connect(":memory:") as conn:
+        conn.row_factory = sqlite3.Row
+        conn.executescript("""
+            CREATE TABLE literary_texts (id INTEGER PRIMARY KEY, title TEXT, text TEXT, char_count INTEGER);
+            CREATE VIRTUAL TABLE literary_fts USING fts5(title, text, content='literary_texts', content_rowid='id');
+        """)
+        text = "світ " * 60
+        conn.executemany("INSERT INTO literary_texts VALUES (?, ?, ?, ?)", [
+            (9, "світ", text, len(text)),
+            (3, "світ", text, len(text)),
+            (4, "приклад", text, 0),
+            (1, "світ світ світ", "світ", 4),
+            (2, "приклад", text[:-1], len(text) - 1),
+        ])
+        conn.execute("INSERT INTO literary_fts(literary_fts) VALUES ('rebuild')")
+        expected = [dict(row) for row in conn.execute("""
+            SELECT s.*, bm25(literary_fts, 5.0, 1.0) AS rank
+              FROM literary_fts JOIN literary_texts AS s ON s.id = literary_fts.rowid
+             WHERE literary_fts MATCH 'світ' AND length(s.text) >= 300
+             ORDER BY rank, s.id LIMIT 3
+        """)]
+        assert [row["id"] for row in expected] == [3, 9, 4]
+        statements = []
+        conn.set_trace_callback(statements.append)
+        monkeypatch.setattr(sources_db, "_get_conn", lambda: conn)
+        assert sources_db._fts_search("literary_fts", "literary_texts", {"світ"}, 3) == expected
+        assert any("nullif(s.char_count" in sql for sql in statements)
+
+
+def test_style_guide_cache_cannot_serve_stale_wal_rows_or_caller_mutations(tmp_path) -> None:
+    db_path = tmp_path / "style-guide.db"
+    with closing(sqlite3.connect(db_path)) as writer:
+        writer.execute("PRAGMA journal_mode=WAL")
+        writer.execute("CREATE TABLE style_guide (word TEXT, text TEXT)")
+        writer.execute("INSERT INTO style_guide VALUES ('query', 'before')")
+        writer.commit()
+
+        hit = sources_db.search_style_guide("query", db_path=db_path)[0]
+        hit["text"] = "caller mutation"
+        assert sources_db.search_style_guide("query", db_path=db_path)[0]["text"] == "before"
+
+        before = db_path.stat().st_mtime_ns
+        writer.execute("UPDATE style_guide SET text = 'after'")
+        writer.commit()
+        assert db_path.stat().st_mtime_ns == before
+        assert sources_db.search_style_guide("query", db_path=db_path)[0]["text"] == "after"
 
 
 def test_missing_sources_override_fails_closed(tmp_path: Path, monkeypatch) -> None:

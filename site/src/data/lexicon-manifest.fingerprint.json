@@ -335,11 +335,11 @@
       },
       {
         "path": "scripts/lexicon/sum20_lookup.py",
-        "sha256": "ca54ed2587e27afef8f8efd1ccb1dc4fe0edc07423cf7e0eca290166f69a15b2"
+        "sha256": "d59d67227a1001395b5c0e52f4adc44fa9c8f60b994f1c8094a2df93f566f956"
       },
       {
         "path": "scripts/lexicon/sum20_store.py",
-        "sha256": "48660af68d13ef50c28a7964104c327648ceba0f37d3b5c1cb75c46131981b2f"
+        "sha256": "1c0e79aed6dd9fd31bddd3a35ebfd93eef70db2081d817473c82d75e262a0ff2"
       },
       {
         "path": "scripts/lexicon/sync_curated_heteronyms_ts.py",

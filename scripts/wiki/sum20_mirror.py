@@ -25,6 +25,7 @@ from collections.abc import Iterable, Sequence
 from typing import Any
 
 from scripts.lexicon.reconcile_sum20 import _comparison_payload
+from scripts.wiki.reader_metadata import columns_on, reader_metadata
 from scripts.wiki.sum20_official import live_article_predicate, normalize_sum20_lookup
 
 MIRROR_SOURCE_ID = "sum20_slovnyk_mirror"
@@ -101,18 +102,18 @@ def is_served(relation: str) -> bool:
 
 
 def mirror_tables_present(conn: Any) -> bool:
-    names = {
-        str(row[0])
-        for row in conn.execute(
-            "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (?, ?)", MIRROR_TABLES
-        ).fetchall()
-    }
-    return names == set(MIRROR_TABLES)
+    def tables_present() -> bool:
+        names = {str(row[0]) for row in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (?, ?)", MIRROR_TABLES,
+        )}
+        return names == set(MIRROR_TABLES)
+
+    return reader_metadata(conn, "sum20_mirror_tables_present", tables_present)
 
 
 def official_rows(conn: Any, key: str) -> list[tuple[str, str, str, bool]]:
     """Every official row of ``key`` with its live flag; empty without an official table."""
-    columns = [str(row[1]) for row in conn.execute("PRAGMA table_info(sum20_articles)").fetchall()]
+    columns = columns_on(conn, "sum20_articles")
     if not columns:
         return []
     rows = conn.execute(
