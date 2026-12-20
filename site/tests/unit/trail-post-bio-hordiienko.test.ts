@@ -52,7 +52,7 @@ test('person 49 cannot drop out between Sirko and Skovoroda or lose either route
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'c37980eb8fbbf83e3c5dd2c81b144f2d8edb36df9712427c456b6521accc3661',
+    'b7787213b2847123819efea8fd71fe4249e3b352a2b008b7f7346481f5e32af9',
   );
   const route = markdownPaths().find((item) => item.params.person === slug);
   expect(route?.props.story.person).toBe(49);
@@ -65,6 +65,12 @@ test('prose drift, missing Markdown notes and leaked working labels break the re
     expect(md).toContain('**Абзац ' + n + '.**');
   });
   checkReaderText(md.replace(/https?:\/\/\S+/g, ''));
+  const practice = md.split('## Після розповіді\n')[1]?.split('## Словник\n')[0];
+  expect(practice).toContain('на отчизну матку нашу');
+  expect(practice).toContain('мертвих із гробів багатьох');
+  expect(practice).toContain('нижче Переволочанської переправи');
+  expect(md).not.toMatch(/^Перекладачі й видання$/m);
+  expect(md).not.toMatch(/Петр[оа] І(?!\p{L})|Даніел(?!ь|я)|козацьку піхоту/u);
 });
 
 test('HTML must not expose editorial IDs or point readers at a missing or mismatched note', async () => {
@@ -84,6 +90,27 @@ test('HTML must not expose editorial IDs or point readers at a missing or mismat
     while (walker.nextNode()) text.push(walker.currentNode.textContent ?? '');
     checkReaderText(text.join(' '));
     expect(doc.querySelectorAll('.par .fn')).toHaveLength(paragraphs.length);
+    // A paraphrase or a source hidden in the bibliography cannot replace the text being weighed.
+    const stops = doc.querySelectorAll('#practice section');
+    expect(stops).toHaveLength(3);
+    for (const [i, quote] of [
+      'рятування милої отчизни України нашої',
+      'не тільки з товариства, але й із ченців відкопували',
+      'щоб надалі там не споруджували жодних фортець',
+    ].entries()) {
+      const stop = stops[i];
+      expect(stop.querySelector('.sheet')?.textContent).toContain(quote);
+      expect(stop.querySelector('.ask')?.textContent).toContain('?');
+      expect(stop.querySelector('details.src summary')?.textContent).toBe('Звідки ці слова');
+      expect(stop.querySelector('details.src')?.textContent).toContain(quote);
+      expect(stop.querySelector('.src a[href*=".pdf#page="]')).toBeTruthy();
+    }
+    expect(doc.querySelector('#a34')?.textContent).toContain('запорозьку піхоту');
+    expect(doc.querySelector('#svidok .cards')?.textContent).toContain('запорозьку піхоту');
+    const words = Array.from(doc.querySelectorAll('main .word'), (el) =>
+      Number(el.getAttribute('data-word')),
+    );
+    expect(new Set(words)).toEqual(new Set(story.glossary.keys()));
     for (const { n, evidence } of paragraphs) {
       expect(doc.querySelector('#a' + n + ' .fn')?.getAttribute('href')).toBe('#e' + n);
       const note = doc.querySelector('#ev1 #e' + n + ' span')!;
