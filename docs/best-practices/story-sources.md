@@ -16,3 +16,9 @@ Apply these rules whenever you write or review a Ukrainian story or lesson.
 - **Dictionaries:** Dictionaries follow `ukrainian-linguistics.md` section 4; rule 2 does not ban Грінченко (1907–1909) as a pre-Soviet headword witness (never quote its Russian glosses as meanings).
 - **Library search:** Search leaves Russian-language works out by default; pass `include_russian=true` only to check a trail, never to read or copy text.
 - **Source note:** Record the work, edition, page or library record, and the first print when it differs.
+
+## After the story (biographies)
+
+Follow the [Danylo Romanovych page](../../site/src/data/bio/entries/danylo-romanovych/entry.json) for «Після розповіді». Build three stops from the story. At each stop, put the quoted words in front of readers and ask one open question they can think through. There is no single correct answer. Leave out recall questions and answer keys. A brief must never ask for answers stated explicitly in the story, because that turns the section into a quiz.
+
+Consult scholarly encyclopedias first, including Енциклопедія історії України (history.org.ua/cgi-bin/eiu) and ЕСУ. Use Wikipedia only when you record the reason. Save every cited web page and its SHA-256 hash in the evidence pack.

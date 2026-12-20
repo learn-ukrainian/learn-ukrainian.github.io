@@ -86,13 +86,88 @@ test('approved story, euphony corrections and source distinctions survive conver
   checkPublicText(JSON.stringify(original));
 });
 
-test('each story and people link opens its own evidence and the Crimea comparison points to two relevant accounts', async () => {
+test('a misspelt Глібовськ credit in any biography misidentifies the textbook author', () => {
+  const entries = import.meta.glob('../../src/data/bio/entries/*/entry.json', {
+    eager: true,
+    import: 'default',
+  });
+  expect(Object.values(entries)).toContainEqual(original);
+  for (const [file, entry] of Object.entries(entries)) {
+    expect(JSON.stringify(entry), file).not.toContain('Глібовськ');
+  }
+  expect(JSON.stringify(original).match(/Хлібовська/gu)).toHaveLength(10);
+});
+
+async function renderReader() {
   const container = await AstroContainer.create();
   const html = await container.renderToString(PersonPage as any, { props: { story } });
   const window = new Window();
+  window.document.write(html);
+  return window;
+}
+
+test('recall questions or an answer key replace the three open reflections after the story', async () => {
+  const window = await renderReader();
+  try {
+    const practice = window.document.querySelector('#practice')!;
+    expect(practice.textContent).toContain('Правильних відповідей тут немає');
+    expect(
+      practice.querySelector('button, .answer, [data-pick], [data-reveal], [data-choices]'),
+    ).toBeNull();
+    expect(practice.textContent).not.toMatch(/правильна відповідь|відповідь\s*[:—]|абзац|звірте/iu);
+    const stops = [...practice.querySelectorAll('section')];
+    expect(stops.map((s) => s.querySelector('h2')?.textContent)).toEqual([
+      'Одна мить, три голоси',
+      'Хто це розповідає',
+      'Двоє про одного',
+    ]);
+    expect(practice.textContent.match(/\?/gu)).toHaveLength(3);
+    const prompts = [/для вас звучить/u, /для вас найпереконливіша/u, /ви провели б межу/u];
+    for (const [index, stop] of stops.entries()) {
+      expect(stop.querySelectorAll('.ask')).toHaveLength(1);
+      const question = stop.querySelector('.ask')!.textContent;
+      expect(question).toMatch(prompts[index]);
+      expect(question).toMatch(/\?$/u);
+    }
+    expect(stops[0].textContent).toMatch(/1675.*Величк.*польській.*самих бранців/su);
+    expect(stops[1].textContent).toMatch(/Коховський.*Величко.*Історія Русів/su);
+    expect(stops[2].textContent).toMatch(/Конотоп.*Підгайц.*Руїн/su);
+  } finally {
+    await window.happyDOM.abort();
+  }
+});
+
+test('a quotation after the story is missing from its own note or points to a different source', async () => {
+  const window = await renderReader();
   try {
     const doc = window.document;
-    doc.write(html);
+    const practice = doc.querySelector('#practice')!;
+    for (const link of practice.querySelectorAll('a')) {
+      expect(doc.querySelectorAll(link.getAttribute('href')!)).toHaveLength(1);
+    }
+    for (const stop of practice.querySelectorAll('section')) {
+      const quotes = [...stop.querySelectorAll('a[href^="#e"]')].filter((a) =>
+        a.textContent.includes('«'),
+      );
+      expect(quotes.length).toBeGreaterThan(0);
+      expect(stop.textContent.match(/«/gu)).toHaveLength(quotes.length);
+      for (const quote of quotes) {
+        const target = quote.getAttribute('href')!;
+        expect(quote.textContent).toMatch(/^«[^«»]+»$/u);
+        expect(doc.querySelector(`#ev1 ${target} span`)?.textContent, target).toContain(
+          quote.textContent,
+        );
+      }
+    }
+  } finally {
+    await window.happyDOM.abort();
+  }
+});
+
+test('each story and people link opens its own evidence and the Crimea comparison points to two relevant accounts', async () => {
+  const window = await renderReader();
+  try {
+    const doc = window.document;
     expect(doc.querySelectorAll('.par .fn')).toHaveLength(92);
     for (const { n } of paragraphs) {
       expect(doc.querySelector(`#a${n} .fn`)?.getAttribute('href')).toBe('#e' + n);
@@ -122,16 +197,15 @@ test('each story and people link opens its own evidence and the Crimea compariso
       );
       expect(evidence.textContent).toMatch(/«|Сегеда/);
     });
-    const crimea = doc.querySelector('#p21')!;
-    expect(crimea.textContent).toContain('з татарами по-сусідськи');
-    expect(crimea.textContent).toContain('У Криму боялися');
-    expect(crimea.textContent).not.toMatch(/непереможність|сотню років/);
-    expect(Array.from(crimea.querySelectorAll('a'), (a) => a.getAttribute('href'))).toEqual([
-      '#a73',
-      '#a15',
-    ]);
-    expect(doc.querySelector('#p20')?.textContent).toContain('не програв жодної битви');
-    expect(doc.querySelector('#l-0')?.textContent).toContain('за сотню років по смерті Сірка');
+    const comparison = doc.querySelector('#svidok')!;
+    expect(comparison.querySelector('a[href="#a73"]')?.textContent).toContain(
+      'з татарами по-сусідськи',
+    );
+    expect(comparison.querySelector('a[href="#e15"]')?.textContent).toContain(
+      'ніби Сірко вже напав',
+    );
+    expect(comparison.textContent).toContain('жодної з них він не програв');
+    expect(comparison.textContent).toContain('за сотню років по смерті Сірка');
   } finally {
     await window.happyDOM.abort();
   }
