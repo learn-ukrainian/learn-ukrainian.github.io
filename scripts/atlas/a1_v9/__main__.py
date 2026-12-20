@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
 
     w_cmd = sub.add_parser(
         "words",
-        help="build or check the merged A1 plan 4.1 word list (registry/atlas/a1-v9/words.json) from Git files",
+        help="build or check the merged published A1 word list (registry/atlas/a1-v9/words.json) from Git files",
     )
     w_cmd.add_argument("--check", action="store_true", help="verify words.json matches Git inputs without writing")
     w_cmd.add_argument(
@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
         help="compile every A1 word independently and write cards.jsonl, waiting.jsonl, summary.json and index.html",
     )
     b_cmd.add_argument("--out", required=True, type=Path, help="output directory for build artifacts")
-    b_cmd.add_argument("--lessons", default=None, help="limit to plan 4.1 lessons, e.g. 1-8 or 1-3,12")
+    b_cmd.add_argument("--lessons", default=None, help="limit to published Atlas lessons, e.g. 1-8 or 1-3,12")
     b_cmd.add_argument("--word", action="append", default=[], help="limit to a word or card ID (repeatable)")
     b_cmd.add_argument("--words", type=Path, default=None, help="override words.json path")
     b_cmd.add_argument(

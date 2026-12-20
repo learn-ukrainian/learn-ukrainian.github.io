@@ -1,25 +1,8 @@
-"""Typed loaders for the active level arc and the published site arc.
+"""The active A1 order comes only from the verified v5 package.
 
-Two distinct readers so callers never confuse the active build order with the
-archived published-page order (#13975):
-
-- ``load_arc(level)`` reads ``curriculum/l2-uk-en/lesson-plans/<level>/_arc.yaml``,
-  validates it against ``schemas/arc.schema.json``, and re-verifies ``source.sha256``
-  (plus any ``source.section_details`` entries). For A1 this is the 65-lesson Plan 4.1
-  order generated from ``plans/a1-plan-v4.md``, carrying the L1–13 letter/word
-  histories the lesson builder and validators read.
-- ``load_published_arc(level)`` reads the order that owns the currently published
-  site pages. For A1 those pages (``site/src/content/docs/a1/``,
-  ``site/src/data/arc-a1.json``, ``docs/l2-uk-en/level-status.yaml``,
-  ``_titles_en.yaml``, retired plans in ``_retired.yaml``, and earlier
-  ``_state/`` and ``_grammar.yaml`` files) still follow the superseded 55-position
-  order in ``docs/epics/fresh-build-a1-arc.md``, parsed directly on demand without
-  creating a second ``_arc.yaml`` file. For A2–B2 it delegates to ``load_arc``.
-
-Scoping rule (docs/epics/fresh-build-plan-schema.md §1): ``load_arc`` resolves
-only ``curriculum/l2-uk-en/lesson-plans/<level>/_arc.yaml``. It never searches
-``curriculum/l2-uk-en/plans/`` and never falls back to it; the ``arc_path`` /
-``doc_path`` overrides exist for tests and must be passed explicitly.
+The published A1 landing still follows its 55-position document. Other levels
+use the same generated arc for both. Explicit YAML overrides support isolated
+validation and never fall back to earlier editions.
 """
 
 from __future__ import annotations
@@ -31,6 +14,8 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
+
+from .a1 import PLAN, active_arc
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -46,7 +31,7 @@ class ArcStaleError(Exception):
 
 @dataclass(frozen=True)
 class HistoryWord:
-    """One VESUM-attested word entry recorded in a lesson's arc history."""
+    """One teaching form recorded in a lesson's arc history."""
 
     form: str
     tier: str
@@ -106,6 +91,7 @@ class ArcPosition:
     plan_line: int | None = None
     letter_rulings: dict[str, str] | None = None
     history: ArcLessonHistory | None = None
+    entry_core: int | None = None
 
 
 def _parse_history(raw: dict | None) -> ArcLessonHistory | None:
@@ -165,11 +151,12 @@ def load_arc(level: str, *, arc_path: Path | None = None, doc_path: Path | None 
     """Load the active generated arc for a level, validated against the JSON schema.
 
     Raises ArcStaleError when the source document (or any recorded companion
-    section-detail document) no longer matches its recorded sha256 — regenerate with
-    ``scripts/curriculum/arc/generate_arc.py --level <level> --write``.
+    section-detail document) no longer matches its recorded sha256. Restore
+    the approved A1 package or regenerate the affected level’s YAML.
     arc_path / doc_path overrides exist for tests.
     """
-    arc_path = arc_path or REPO_ROOT / ARC_PATH.format(level=level)
+    direct = level == "a1" and arc_path is None
+    arc_path = arc_path or REPO_ROOT / (PLAN if direct else ARC_PATH.format(level=level))
     plans_root = (REPO_ROOT / "curriculum/l2-uk-en/plans").resolve()
     resolved_arc = arc_path.resolve()
     if resolved_arc == plans_root or plans_root in resolved_arc.parents:
@@ -178,7 +165,13 @@ def load_arc(level: str, *, arc_path: Path | None = None, doc_path: Path | None 
             "curriculum/l2-uk-en/lesson-plans/<level>/_arc.yaml (lesson-plans/, never plans/)"
         )
     schema = json.loads((REPO_ROOT / SCHEMA_PATH).read_text(encoding="utf-8"))
-    data = yaml.safe_load(arc_path.read_text(encoding="utf-8"))
+    if direct:
+        try:
+            data = active_arc(arc_path.parent)
+        except ValueError as exc:
+            raise ArcStaleError(str(exc)) from exc
+    else:
+        data = yaml.safe_load(arc_path.read_text(encoding="utf-8"))
     errors = sorted(Draft202012Validator(schema).iter_errors(data), key=str)
     if errors:
         details = "\n".join(
@@ -196,7 +189,7 @@ def load_arc(level: str, *, arc_path: Path | None = None, doc_path: Path | None 
             f".venv/bin/python scripts/curriculum/arc/generate_arc.py --level {level} --write"
         )
     section_details = source.get("section_details") or []
-    if section_details:
+    if section_details and not direct:
         if doc_path is None:
             detail_root: Path | None = REPO_ROOT
         else:
@@ -245,6 +238,7 @@ def load_arc(level: str, *, arc_path: Path | None = None, doc_path: Path | None 
             plan_line=record.get("plan_line"),
             letter_rulings=dict(record["letter_rulings"]) if "letter_rulings" in record else None,
             history=_parse_history(record.get("history")),
+            entry_core=record.get("entry_core"),
         )
         for record in data["positions"]
     ]
@@ -255,8 +249,7 @@ def load_published_arc(level: str, *, doc_path: Path | None = None) -> list[ArcP
 
     For A1, published pages under ``site/src/content/docs/a1/`` and
     ``site/src/data/arc-a1.json`` still reflect the superseded 55-position arc
-    in ``docs/epics/fresh-build-a1-arc.md`` until the new Plan 4.1 course cuts
-    over; parse that archived document directly rather than maintaining a second
+    in ``docs/epics/fresh-build-a1-arc.md`` for the published edition; parse that archived document directly rather than maintaining a second
     ``_arc.yaml`` order file. For A2–B2 this delegates directly to ``load_arc``.
     """
     if level != "a1":

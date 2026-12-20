@@ -69,7 +69,7 @@ def test_collect_curriculum_files(tmp_path: Path):
 
     assert "curriculum/l2-uk-en/curriculum.yaml" in paths
     assert "curriculum/l2-uk-en/module-mapping.json" in paths
-    assert "curriculum/l2-uk-en/lesson-plans/a1/lesson-1.yaml" in paths
+    assert (Path("curriculum/l2-uk-en/lesson-plans") / "a1" / "lesson-1.yaml").as_posix() in paths
     assert "curriculum/l2-uk-en/a1/lesson-1/module.md" in paths
     assert "curriculum/l2-uk-en/a1/lesson-1/vocabulary.yaml" in paths
     assert "curriculum/l2-uk-en/a1/lesson-1/activities.yaml" in paths

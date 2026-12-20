@@ -1,8 +1,8 @@
-"""Build the merged A1 plan 4.1 word list (`registry/atlas/a1-v9/words.json`) from Git files only.
+"""Build the merged published A1 word list (`registry/atlas/a1-v9/words.json`) from Git files only.
 
 Merges the 2,144 rows of `registry/atlas/a1-v1-inventory.json` and the 321 entries of
-`curriculum/l2-uk-en/evidence/a1/_words.yaml`, assigns each entry its first lesson in
-`plans/a1-plan-v4.md`, leaves out entries used only in old module 45, keeps every existing
+`curriculum/l2-uk-en/evidence/a1/_words.yaml`, assigns each entry its first lesson via
+the frozen Atlas placement index, leaves out entries used only in old module 45, keeps every existing
 `wc_` card ID from `selection.json`, `pilot.json`, the identity registry, and any prior
 `words.json`, and mints new opaque `wc_` IDs once for the remainder.
 """
@@ -32,7 +32,9 @@ ROOT = Path(__file__).resolve().parents[3]
 WORDS_FILE = "registry/atlas/a1-v9/words.json"
 INVENTORY = "registry/atlas/a1-v1-inventory.json"
 WORD_STORE = "curriculum/l2-uk-en/evidence/a1/_words.yaml"
-PLAN = "plans/a1-plan-v4.md"
+# Published Atlas metadata only. New lesson plans must never renumber existing cards.
+PLACEMENT = "scripts/atlas/a1_v9/card_placement.json"
+ORDER = "scripts/atlas/a1_v9/card_order.json"
 CURRICULUM = "curriculum/l2-uk-en/curriculum.yaml"
 SELECTION = "registry/atlas/a1/selection.json"
 PILOT = "registry/atlas/a1-v9/pilot.json"
@@ -435,30 +437,6 @@ def read_repo_bytes(root: Path, rel: str) -> bytes:
     raise FileNotFoundError(str(path))
 
 
-def _list_plan_files(root: Path) -> list[str]:
-    """Return sorted repo-relative paths matching `plans/a1-plan-v4*.md` on disk or in `HEAD`."""
-    rels: set[str] = set()
-    plans_dir = root / "plans"
-    if plans_dir.is_dir():
-        for path in plans_dir.glob("a1-plan-v4*.md"):
-            if path.is_file():
-                rels.add(f"plans/{path.name}")
-    if (root / ".git").exists():
-        try:
-            listing = subprocess.check_output(
-                ["git", "-C", str(root), "ls-tree", "--name-only", "HEAD", "plans/"],
-                stderr=subprocess.DEVNULL,
-                timeout=30,
-            ).decode("utf-8")
-        except subprocess.CalledProcessError, subprocess.TimeoutExpired:
-            listing = ""
-        for line in listing.splitlines():
-            rel = line.strip()
-            if rel.startswith("plans/") and fnmatch.fnmatch(rel.removeprefix("plans/"), "a1-plan-v4*.md"):
-                rels.add(rel)
-    return sorted(rels)
-
-
 def _list_identity_files(root: Path) -> list[str]:
     """Return sorted repo-relative paths matching `registry/atlas/identity/*.json` on disk or in `HEAD`."""
     rels: set[str] = set()
@@ -483,94 +461,10 @@ def _list_identity_files(root: Path) -> list[str]:
     return sorted(rels)
 
 
-def parse_plan_lessons(plan_text: str) -> tuple[dict[int, list[int]], dict[str, int]]:
-    """Return `(old_module_to_lessons, section1_word_to_first_lesson)` from `plans/a1-plan-v4.md`."""
-    old_to_lessons: dict[int, list[int]] = defaultdict(list)
-    for line in plan_text.splitlines():
-        if not re.match(r"^\|\s*\d+\s*\|", line):
-            continue
-        cols = [col.strip() for col in line.strip().strip("|").split("|")]
-        if len(cols) < 5:
-            continue
-        lesson = int(cols[0])
-        old_col = cols[-2]
-        for token in re.findall(r"\d+", old_col):
-            old_to_lessons[int(token)].append(lesson)
-    sec1_first: dict[str, int] = {}
-    if "## Section 1 in detail" in plan_text:
-        sec1 = plan_text.split("## Section 1 in detail", 1)[1]
-        if "## Open items" in sec1:
-            sec1 = sec1.split("## Open items", 1)[0]
-        current_lesson: int | None = None
-        for line in sec1.splitlines():
-            heading = re.match(r"^### Lesson (\d+)\.", line)
-            if heading:
-                current_lesson = int(heading.group(1))
-                continue
-            words_line = re.match(r"^- \*\*Words to (?:read|use|recognise):\*\*\s*(.+)$", line)
-            if words_line and current_lesson is not None:
-                raw = words_line.group(1).strip().rstrip(".")
-                for item in raw.split(","):
-                    key = normalize_key(item)
-                    if key:
-                        sec1_first.setdefault(key, current_lesson)
-    return dict(old_to_lessons), sec1_first
-
-
-CYRILLIC_RE = re.compile(r"[А-ЯІЇЄҐа-яіїєґ]")
-PAREN_GLOSS_RE = re.compile(r"\([^)]*\)")
-PLAN_WORDS_LINE_RE = re.compile(r"^- \*\*Words to (?:read|use|recognise):\*\*\s*(.+)$")
-LESSON_HEADING_RE = re.compile(r"^### Lesson (\d+)\.")
-
-
-def _extract_plan_items(raw: str) -> list[str]:
-    """Extract ordered Ukrainian word/phrase keys from one plan `Words to ...` bullet line."""
-    no_gloss = PAREN_GLOSS_RE.sub("", raw).replace("`", "").strip().rstrip(".")
-    out: list[str] = []
-    for chunk in re.split(r"[,;/]", no_gloss):
-        text = chunk.strip()
-        if not CYRILLIC_RE.search(text):
-            continue
-        # Strip leading English framing prose (e.g. "and four form words for Lesson 14: ім'я").
-        if ":" in text and not CYRILLIC_RE.search(text.split(":", 1)[0]):
-            text = text.split(":", 1)[1].strip()
-        # Split pairs joined by English "and"/"or" or spaced dash ("стіл – столи").
-        for sub in re.split(r"\s+(?:and|or|in)\s+|\s+[–—]\s+", text):
-            cleaned = re.sub(r"\b[A-Za-z][A-Za-z0-9'-]*\b", "", sub).strip()
-            if not CYRILLIC_RE.search(cleaned):
-                continue
-            key = normalize_key(cleaned)
-            if key:
-                out.append(key)
-    return out
-
-
 def parse_plan_word_order(root: Path = ROOT) -> dict[int, dict[str, int]]:
-    """Return `{lesson_number: {normalized_word: order_index}}` from `plans/a1-plan-v4*.md`."""
-    order: dict[int, dict[str, int]] = {}
-    for rel in _list_plan_files(root):
-        try:
-            text = read_repo_bytes(root, rel).decode("utf-8")
-        except FileNotFoundError:
-            continue
-        if rel == PLAN:
-            if "## Section 1 in detail" not in text:
-                continue
-            text = text.split("## Section 1 in detail", 1)[1]
-            if "## Open items" in text:
-                text = text.split("## Open items", 1)[0]
-        current_lesson: int | None = None
-        for line in text.splitlines():
-            heading = LESSON_HEADING_RE.match(line)
-            if heading:
-                current_lesson = int(heading.group(1))
-                continue
-            words_line = PLAN_WORDS_LINE_RE.match(line)
-            if words_line and current_lesson is not None:
-                bucket = order.setdefault(current_lesson, {})
-                for key in _extract_plan_items(words_line.group(1)):
-                    bucket.setdefault(key, len(bucket))
-    return order
+    """Read the published within-lesson card order independently of live plans."""
+    order = json.loads(read_repo_bytes(root, ORDER))
+    return {int(n): {key: i for i, key in enumerate(keys)} for n, keys in order.items()}
 
 
 def _load_existing_ids(
@@ -1117,20 +1011,21 @@ def build_word_list(
     existing_words: dict[str, Any] | None = None,
     readers: Any = None,
 ) -> dict[str, Any]:
-    """Build the canonical A1 plan 4.1 word list document from Git inputs and (when available) VESUM."""
+    """Build the canonical published A1 word list document from Git inputs and (when available) VESUM."""
     inv_bytes = read_repo_bytes(root, INVENTORY)
     store_bytes = read_repo_bytes(root, WORD_STORE)
-    plan_bytes = read_repo_bytes(root, PLAN)
+    plan_bytes = read_repo_bytes(root, PLACEMENT)
     cur_bytes = read_repo_bytes(root, CURRICULUM)
 
     inventory = json.loads(inv_bytes.decode("utf-8"))
     word_store = yaml.safe_load(store_bytes.decode("utf-8"))
-    plan_text = plan_bytes.decode("utf-8")
+    placement = json.loads(plan_bytes)
     curriculum = yaml.safe_load(cur_bytes.decode("utf-8"))
 
     a1_v1_modules = curriculum["levels"]["a1-v1"]["modules"]
     mod_num = {slug: idx + 1 for idx, slug in enumerate(a1_v1_modules)}
-    old_to_lessons, sec1_first = parse_plan_lessons(plan_text)
+    old_to_lessons = {int(k): v for k, v in placement["modules"].items()}
+    sec1_first = placement["first_use"]
     context_pos: dict[str, str] = (inventory.get("normalization") or {}).get("context_pos") or {}
 
     if existing_words is None and (root / WORDS_FILE).exists():
@@ -1485,7 +1380,7 @@ def build_word_list(
         preloaded={
             INVENTORY: inv_bytes,
             WORD_STORE: store_bytes,
-            PLAN: plan_bytes,
+            PLACEMENT: plan_bytes,
             CURRICULUM: cur_bytes,
         },
     )
@@ -1505,15 +1400,15 @@ def input_digests(root: Path = ROOT, *, preloaded: dict[str, bytes] | None = Non
     def _bytes(rel: str) -> bytes:
         return cache[rel] if rel in cache else read_repo_bytes(root, rel)
 
-    plan_files = {rel: hashlib.sha256(_bytes(rel)).hexdigest() for rel in _list_plan_files(root)}
+    plan_files = {rel: hashlib.sha256(_bytes(rel)).hexdigest() for rel in sorted((PLACEMENT, ORDER))}
     identity_files = {rel: hashlib.sha256(_bytes(rel)).hexdigest() for rel in _list_identity_files(root)}
     out: dict[str, Any] = {
         "inventory": INVENTORY,
         "inventory_sha256": hashlib.sha256(_bytes(INVENTORY)).hexdigest(),
         "word_store": WORD_STORE,
         "word_store_sha256": hashlib.sha256(_bytes(WORD_STORE)).hexdigest(),
-        "plan": PLAN,
-        "plan_sha256": hashlib.sha256(_bytes(PLAN)).hexdigest(),
+        "plan": PLACEMENT,
+        "plan_sha256": hashlib.sha256(_bytes(PLACEMENT)).hexdigest(),
         "plan_files": plan_files,
         "curriculum": CURRICULUM,
         "curriculum_sha256": hashlib.sha256(_bytes(CURRICULUM)).hexdigest(),

@@ -49,7 +49,7 @@ Each plan YAML must have:
 2. **Verify every vocabulary word** with verify_word/verify_words before adding to vocabulary_hints
 3. **Use Ukrainian section titles** — "Родовий відмінок без прийменника", not "Grammar 1"
 4. **Include real Ukrainian examples** in section points — not just rules, but example sentences
-5. **Track vocabulary progression** — don't repeat words from A1 (check curriculum/l2-uk-en/plans/a1/ for what's already taught)
+5. **Track vocabulary progression** — don't repeat words from A1 (check [the A1 v5 progression](../../plans/a1-plan-v5/learner-progression.md) for what's already taught)
 6. **Match the design doc** — every grammar point from the Core Content column must appear in the plan
 
 ### Process

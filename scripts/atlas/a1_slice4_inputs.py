@@ -50,7 +50,7 @@ def select(inventory, slice3, snapshot):
     terms = set()
     for position in arc["positions"][:8]:
         plan = yaml.safe_load(snapshot["files"][
-            "curriculum/l2-uk-en/lesson-plans/a1/" + position["slug"] + ".yaml"])
+            "snapshot/lessons/" + position["slug"] + ".yaml"])
         cards.require(plan["arc_ref"]["position"] == position["position"], "plan_position_mismatch")
         for lesson in plan["lessons"]:
             for role in ("core", "incidental", "recycled"):
@@ -102,6 +102,7 @@ def frozen_selection(root):
     # the historical file digests recorded in the selection snapshot.
     file_pins = {
         **FILE_SHA256,
+        previous.PLAN_INPUTS: previous.PLAN_INPUTS_FILE_SHA256,
         cards.MANIFEST: cards.MANIFEST_FILE_SHA256,
         previous.MANIFEST: previous.MANIFEST_FILE_SHA256,
         cards.COMPANION: cards.COMPANION_FILE_SHA256,

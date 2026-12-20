@@ -1084,7 +1084,7 @@ def _write_observed_from_receipts(state: Path, plan: dict) -> None:
 def _digest_tree(tmp_path: Path, state: Path, plan: dict) -> Path:
     """Arrange the runner's outputs in the canonical repo layout the digest generator reads."""
     root = tmp_path / "digest-root"
-    plans_dir = root / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans_dir = root / "curriculum/l2-uk-en/lesson-plans" / "a1"
     state_dir = root / "curriculum/l2-uk-en/evidence/a1/_state/sample-slug"
     mdx_dir = root / "site/src/content/docs/a1/sample-slug"
     schemas_dir = root / "schemas"

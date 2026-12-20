@@ -1195,6 +1195,7 @@ def test_the_cli_refuses_a_prompt_file_that_is_not_the_render_or_lacks_its_sha_s
 # Mechanism 2 - pin eligibility: which documents may reach the reviewer
 # ---------------------------------------------------------------------------
 
+FIXTURE_PLANS = Path("curriculum/l2-uk-en/lesson-plans") / "a1"
 STATE = "curriculum/l2-uk-en/evidence/a1/_state/fixture-module"
 PAGES = "site/src/content/docs/a1/fixture-module"
 HEX = "c" * 64
@@ -1355,7 +1356,7 @@ def test_rule_b_a_superseded_lesson_snapshot_or_another_attempts_file_is_refused
     "location, rel",
     [
         ("inputs.slice", f"curriculum/l2-uk-en/evidence/a1/_state/neighbour-unit/lesson-2.inputs.{HEX}.yaml"),
-        ("inputs.slice", "curriculum/l2-uk-en/lesson-plans/a1/neighbour-unit.yaml"),
+        ("inputs.slice", (FIXTURE_PLANS / "neighbour-unit.yaml").as_posix()),
         ("inputs.lesson", "site/src/content/docs/a1/neighbour-unit/2.mdx"),
         ("inputs.gate_report", "curriculum/l2-uk-en/evidence/a1/_state/neighbour-unit/lesson-2.gates.yaml"),
         ("module_digest", "curriculum/l2-uk-en/evidence/a1/_state/neighbour-unit/digest-upto-2.yaml"),
@@ -1374,7 +1375,7 @@ def test_rule_b_another_modules_or_levels_files_are_refused(tmp_path, monkeypatc
     [
         ("inputs.lesson", f"{PAGES}/1.mdx"),  # another lesson of this module is not this lesson
         ("inputs.style_card", "docs/style-cards/a2.md"),
-        ("inputs.slice", "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml"),
+        ("inputs.slice", (FIXTURE_PLANS / "_arc.yaml").as_posix()),
         ("inputs.slice", f"{STATE}/lesson-1.inputs.{HEX}.yaml"),  # another lesson's slice, not this digest
         ("module_digest", f"{STATE}/notes.yaml"),
         ("inputs.gate_report", "docs/epics/fresh-build-requirements.md"),

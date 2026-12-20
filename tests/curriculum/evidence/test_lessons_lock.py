@@ -19,37 +19,62 @@ PYTHON = sys.executable
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
-def committed_lesson_locks():
-    """Discover tracked module locks so new levels and modules join the CI gate."""
-    paths = subprocess.check_output(
-        ["git", "ls-files", "--", "curriculum/l2-uk-en/evidence/*/_state/*/lessons.lock.yaml"],
-        cwd=REPO_ROOT,
-        text=True,
-        timeout=10,
-    ).splitlines()
-    assert paths, "No committed per-lesson locks found"
-    parameters = []
-    for path in sorted(paths):
-        lock_path = Path(path)
-        level, slug = lock_path.parents[2].name, lock_path.parent.name
-        parameters.append(pytest.param(level, slug, id=f"{level}/{slug}"))
-    return parameters
+def committed_lesson_locks(root: Path) -> list[tuple[str, str]]:
+    """Compare two index inventories so a missing last lock cannot hide a module."""
+    def tracked(pattern: str) -> list[Path]:
+        output = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", f":(glob)curriculum/l2-uk-en/{pattern}"],
+            cwd=root, text=True, timeout=10,
+        )
+        return [Path(name) for name in output.split("\0") if name]
+
+    modules = {
+        (path.parent.name, path.stem)
+        for path in tracked("lesson-plans/*/*.yaml")
+        if not path.name.startswith("_")
+    }
+    locks = {
+        (path.parents[2].name, path.parent.name)
+        for path in tracked("evidence/*/_state/*/lessons.lock.yaml")
+    }
+    assert not modules - locks, f"Missing committed per-lesson locks: {sorted(modules - locks)}"
+    return sorted(locks)
 
 
 @pytest.mark.repo_wide
-@pytest.mark.parametrize("level,slug", committed_lesson_locks())
-def test_committed_lesson_lock_is_fresh(level, slug):
+def test_committed_lesson_lock_is_fresh():
     """Word-store and pack changes cannot leave committed lesson locks stale."""
-    plans = REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
     from scripts.curriculum.validate.loader import PlanError, load_plan, retired_plan_paths
 
-    if slug in {path.stem for path in retired_plan_paths(plans)}:
-        assert slug not in lesson_lock.find_level_slugs(level, plans_dir=plans)
-        with pytest.raises(PlanError, match="plan_retired"):
-            load_plan(plans / f"{slug}.yaml")
-        return
-    ok, diff = lesson_lock.check_lesson_lock(level, slug, repo_root=REPO_ROOT)
-    assert ok, diff
+    for level, slug in committed_lesson_locks(REPO_ROOT):
+        plans = REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
+        if slug in {path.stem for path in retired_plan_paths(plans)}:
+            assert slug not in lesson_lock.find_level_slugs(level, plans_dir=plans)
+            with pytest.raises(PlanError, match="plan_retired"):
+                load_plan(plans / f"{slug}.yaml")
+            continue
+        ok, diff = lesson_lock.check_lesson_lock(level, slug, repo_root=REPO_ROOT)
+        assert ok, diff
+
+
+def test_discovery_cannot_hide_a_tracked_module_by_losing_its_last_lock(tmp_path):
+    """Catch broken discovery, untracked locks masking omissions and orphan locks escaping checks."""
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True, timeout=10)
+
+    git("init")
+    plans, _ = setup_curriculum_fixture(tmp_path)
+    (plans / "_arc.yaml").write_text("positions: []\n")
+    git("add", str(plans / "_arc.yaml"))
+    assert committed_lesson_locks(tmp_path) == []
+    git("add", str(plans / "mod-one.yaml"))
+    lock_path, _ = lesson_lock.write_lesson_lock("a1", "mod-one", repo_root=tmp_path)
+    with pytest.raises(AssertionError, match=r"Missing committed per-lesson locks.*mod-one"):
+        committed_lesson_locks(tmp_path)
+    git("add", str(lock_path))
+    assert committed_lesson_locks(tmp_path) == [("a1", "mod-one")]
+    git("rm", "--cached", str(plans / "mod-one.yaml"))
+    assert committed_lesson_locks(tmp_path) == [("a1", "mod-one")]
 
 
 def make_record(word_id: str, lemma: str, forms: list[str]) -> dict:

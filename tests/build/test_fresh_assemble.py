@@ -2496,7 +2496,7 @@ def test_cli_blocked_report_prints_tokens_and_failures(tmp_path, capsys, monkeyp
     }
     monkeypatch.setattr("scripts.build.fresh.assemble.assemble_lesson", lambda *args, **kwargs: blocked_rep)
 
-    path = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/sample-slug.yaml"
+    path = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1" / "sample-slug.yaml"
     path.parent.mkdir(parents=True)
     path.write_text("plan_schema: 2\nslug: sample-slug\nlessons: []\n")
     rc = cli.main(["assemble", "a1", "sample-slug", "--lesson", "1", "--repo-root", str(tmp_path)])

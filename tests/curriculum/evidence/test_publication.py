@@ -662,7 +662,7 @@ def test_unit_charge_follows_the_chunks_canonical_section(parent, sections, ok):
 
 
 def _tree(root, modules, site_rows=()):
-    plans, evidence = root / "curriculum/l2-uk-en/lesson-plans/a1", root / "curriculum/l2-uk-en/evidence/a1"
+    plans, evidence = root / "curriculum/l2-uk-en/lesson-plans" / "a1", root / "curriculum/l2-uk-en/evidence/a1"
     plans.mkdir(parents=True)
     evidence.mkdir(parents=True)
     for slug, (plan, records) in modules.items():
