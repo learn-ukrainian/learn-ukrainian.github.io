@@ -21,4 +21,4 @@ Apply these rules whenever you write or review a Ukrainian story or lesson.
 
 Follow the [Danylo Romanovych page](../../site/src/data/bio/entries/danylo-romanovych/entry.json) for «Після розповіді». Build three stops from the story. At each stop, put the quoted words in front of readers and ask one open question they can think through. There is no single correct answer. Leave out recall questions and answer keys. A brief must never ask for answers stated explicitly in the story, because that turns the section into a quiz.
 
-Consult scholarly encyclopedias first, including Енциклопедія історії України (history.org.ua/cgi-bin/eiu) and ЕСУ. Use Wikipedia only when you record the reason. Save every cited web page and its SHA-256 hash in the evidence pack.
+Consult scholarly encyclopedias first, including Енциклопедія історії України (resource.history.org.ua/cgi-bin/eiu) and ЕСУ. Use Wikipedia only when you record the reason. Save every cited web page and its SHA-256 hash in the evidence pack.
