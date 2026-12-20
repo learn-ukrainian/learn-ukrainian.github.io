@@ -6,7 +6,7 @@ Facts for the lesson 1 author. Nothing was cut or listened to. Timings are the c
 
 - **Lesson 1 items:** 14 (6 letters, 3 syllables, 5 words). Anna source found for 11. Gap for 3 syllables (ма, та, то).
 - **Anna URLs checked:** 6 YouTube watch pages (all 200), 5 direct MP3 files (all 206 on a byte-range request), 6 publisher pages for episodes 6 and 7 and the ph-/alphabet pages (all 200).
-- **403 among lesson 1 candidates:** 2. The raw Buzzsprout MP3s behind the episode 6 and 7 family clips return 403 after redirect. Use the publisher episode pages, which answer 200. The media map gives only the count of 36 forbidden raw podcast URLs. That list is not in the repository, so the other 34 cannot be named here.
+- **403 among lesson 1 candidates:** 2. The raw Buzzsprout MP3s behind the episode 6 and 7 family clips return 403 after redirect. Use the publisher episode pages, which answer 200. The media map gives only the count of 36 forbidden raw podcast URLs. That list is not in the repository, so it cannot be checked whether these two are among the 36.
 - **Local copies of Anna audio:** 0. No audio files exist under `data/`, `curriculum/` or `site/public/`.
 - **Yabluko Elementary:** 13 SoundCloud playlists (introduction and modules 1–12), 119 tracks, 215.3 minutes. Track titles are "Запис N" ("Recording N"), some with a date suffix, and descriptions are empty. Metadata cannot match any track to a lesson 1 letter or word, so alphabet coverage is unknown in all 13 playlists. The introduction is the first to audition.
 - **Lesson 1 clip backup:** Halia Raptova, The Shtooka Project, CC BY 3.0 US. Credit is in `FirstReading.astro` on the PR #14116 branch. PR #14116 is open and on hold.
@@ -48,7 +48,7 @@ Times are seconds from the start of the file or episode. "Unlistened" means the 
 ## Next
 
 - Audition Yabluko tracks for alphabet sounds, starting with the introduction (tracks 1–24). Metadata cannot settle coverage in any of the 13 playlists.
-- Find or record a bare syllable source for ма, та, то. None is in the repository; the syllables occur only inside longer words.
+- Find or record a bare syllable source for ма, та, то. None is in the repository; the syllables occur only inside longer words or phrases.
 - Listen before choosing: тут and там on ph-needs (labelled frames) or ph-places (standalone); так on ph-essential.
-- Mom and dad: prefer the episode 6 and 7 single-word clips through the publisher episode pages. Do not use the raw MP3s, which return 403.
+- Mom and dad: the single-word clips are on episode 6 (12-w03, 12-w04). Episode 7 has phrases only. Use the publisher episode pages, not the raw MP3s, which return 403.
 - Track durations come from yt-dlp on the SoundCloud API. The publisher page returned 429 to a GET once; its HEAD returned 200.
