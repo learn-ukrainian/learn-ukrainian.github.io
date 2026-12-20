@@ -89,9 +89,16 @@ test('Danylo closing link names the next published biography in series order wit
   const closingLink = doc.querySelector('.notes > h2#next a');
   expect(closingLink?.textContent?.trim()).toBe(expectedLabel);
   expect(closingLink?.getAttribute('href')).toBe(expectedHref);
-  expect(doc.querySelectorAll('.notes > #next ~ p')).toHaveLength(
-    expectedPassage ? expectedPassage.body.length : 0,
-  );
+  // Traverse following sibling <p> elements directly (happy-dom's `~` combinator only returns the first sibling).
+  const nextParagraphs: string[] = [];
+  for (
+    let el = doc.querySelector('.notes > h2#next')?.nextElementSibling;
+    el;
+    el = el.nextElementSibling
+  ) {
+    if (el.tagName === 'P') nextParagraphs.push(el.textContent?.trim() ?? '');
+  }
+  expect(nextParagraphs).toHaveLength(expectedPassage ? expectedPassage.body.length : 0);
 
   const contentsLinks = [...doc.querySelectorAll('#index a[href^="/bio/"]')];
   expect(contentsLinks).toHaveLength(1);
