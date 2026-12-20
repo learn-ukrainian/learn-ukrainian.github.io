@@ -631,9 +631,8 @@ stays open until measured zero use and operator approval permit retirement.</p>
 <h2>Web dashboard</h2>
 <p>The machinery overview at <code>http://localhost:8765/machinery</code> shows Fleet Comms
 counts. Use the CLI for channels, deliveries and conversations. The former
-Fleet, Channels and Comms pages were removed in the Monitor cull. The browser POST
-endpoint <code>/api/comms/channels/{name}/post</code> stays: user-only, gated
-by localhost binding. Agents still post via CLI.</p>
+Fleet, Channels and Comms pages were removed in the Monitor cull. Agents post
+via CLI.</p>
 <p>The broker message endpoints that the old comms page polled are bounded by
 server-side <code>limit</code> defaults and keyset cursors; keep client
 polling paced so heavy views refresh no more often than every 30 seconds.</p>
@@ -656,18 +655,6 @@ on startup:</p>
 the counts look reasonable. Cleanup deletes acknowledged legacy
 messages and terminal channel deliveries/messages older than the
 threshold, then runs <code>VACUUM</code> to reclaim disk space.</p>
-<h2>API endpoints (for scripts + dashboards)</h2>
-<p>Read-only:</p>
-<ul>
-<li><code>GET /api/comms/channels/{name}</code> — channel metadata + context preview</li>
-<li><code>GET /api/comms/channels/{name}/messages?tail=N</code> — recent messages</li>
-<li><code>GET /api/comms/channels/{name}/threads/{thread_id}</code> — full thread</li>
-<li><code>GET /api/comms/channels/{name}/deliveries?status=pending</code> — routing state</li>
-</ul>
-<p>Write (user-only, localhost-gated):</p>
-<ul>
-<li><code>POST /api/comms/channels/{name}/post</code> — drop a new post</li>
-</ul>
 <h2>When channels drift</h2>
 <p>If <code>context.md</code> for a channel goes stale (the rules no longer match
 reality), fix it immediately:</p>
