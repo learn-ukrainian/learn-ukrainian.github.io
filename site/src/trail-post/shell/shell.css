@@ -51,6 +51,12 @@
     width: min(1080px, 100% - 2.5rem);
     margin-inline: auto;
   }
+  @media (width > 1180px) {
+    /* Continue the reader's footnote gutters across the biography frame. */
+    :scope[data-section='/bio/'] .wrap {
+      width: calc(100% - 7rem);
+    }
+  }
   /* Size display type against the text column, excluding adjacent artwork.
      Reserve at least 5.8em for a word even with larger browser text. */
   .entrance > div,
@@ -246,7 +252,7 @@
     :scope {
       --nav: 56px;
     }
-    .bar {
+    :scope:not([data-section='/bio/']) .bar {
       width: max(90%, 100% - 2.5rem);
     }
     .bar,
