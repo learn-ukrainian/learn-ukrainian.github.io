@@ -8,7 +8,7 @@ the 117 stories, the 31-story first build and the choice of North Stars can stan
 
 | New must-fix | Where | Defect | Passages |
 | --- | --- | --- | --- |
-| N1 | E4 ★, E0 | The design says pay appears only in the 1575–76 accounts. The 1572 charter itself mentions a paid contingent. | `5794da94_c0148` |
+| N1 | E4 ★, E0 | The 1572 charter itself mentions a paid contingent. The design never says so and introduces pay through the 1575–76 accounts. | `5794da94_c0148` |
 | N2 | B2 ★ | The scale model of Maidanetske is in Talne, not Legedzyne. | `9eb0a759_c0074`, `9eb0a759_c0075` |
 | N3 | H8, H7 | Two cited passages name Jews as targets. Neither row says so. | `7191ab62_c0478`, `ff4cddde_c0013` |
 
@@ -22,9 +22,10 @@ the 117 stories, the 31-story first build and the choice of North Stars can stan
 
 ### N1. E4 gives the charter too little
 
-The beat table sends the reader from "A wide jurisdiction" (H7.147) to "A narrower payroll" (H7.148) and
-credits the payroll to the 1575–76 treasury accounts. The optional cards separate "jurisdiction in the
-charter" from "300 on later pay evidence".
+The beat table sends the reader from "A wide jurisdiction" (H7.147) to "A narrower payroll" (H7.148). It
+rightly takes the number 300 and the rate from the 1575–76 treasury accounts, and the optional cards separate
+"jurisdiction in the charter" from "300 on later pay evidence". What is missing is the charter's own
+reference to paid men.
 
 H7.148 says more. Hrushevskyi reports that the charter confirms the recruitment, and he quotes it: Yazlovetskyi
 had chosen „межи козаки низовыми певный почетъ тыхъ козаковъ ку службе нашой, которымъ юргелтъ зъ
