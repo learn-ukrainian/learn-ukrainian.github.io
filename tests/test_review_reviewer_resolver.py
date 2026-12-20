@@ -1637,7 +1637,10 @@ def test_every_author_family_risk_profile_pick(family, author, risk, profile, re
     "primary,last_resort", [("openai_frontier", "claude-opus-5-5-agy"), ("claude-opus-5-5", "openai_frontier")]
 )
 def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary, last_resort, review_candidate_catalog):
-    fallback = replace(REVIEW_CANDIDATES[last_resort], last_resort=True)
+    # No author exclusions: the last resort must be eligible whatever the host catalog adds.
+    fallback = replace(
+        REVIEW_CANDIDATES[last_resort], last_resort=True, excluded_profile_author_families=frozenset()
+    )
     first = REVIEW_CANDIDATES[primary]
     inputs = ResolverInputs(
         author_model=_AUTHOR_MODELS["xai"], risk="medium", review_profile=profile, claude_account=HOST_ACCOUNT
@@ -1766,8 +1769,14 @@ def test_neon_seat_on_an_unusable_agy_account_is_excluded_not_selected(seat, mon
 
 
 _HIGH_RISK_RULE ="a formal review at high risk is performed only by gpt-6.2-sol, claude-opus-5-5"
-# Synthetic seat outside the high-risk list: a release need not offer a real one.
-OUTSIDE_HIGH_RISK = replace(OPENAI_FRONTIER, name="synthetic-terra", concrete_model="gpt-6.1-terra")
+# Synthetic seat outside the high-risk list: a release need not offer a real one. It drops the catalog's
+# author exclusions, which a host's runtime catalog can extend and which are checked before the high-risk rule.
+OUTSIDE_HIGH_RISK = replace(
+    OPENAI_FRONTIER,
+    name="synthetic-terra",
+    concrete_model="gpt-6.1-terra",
+    excluded_profile_author_families=frozenset(),
+)
 
 
 @pytest.mark.parametrize("profile", ["code", "infra"])
