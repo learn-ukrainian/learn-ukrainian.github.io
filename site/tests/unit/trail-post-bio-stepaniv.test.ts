@@ -136,7 +136,7 @@ test('Stepaniv’s dated stops select the correct drawing and leave uncertain lo
   }
 });
 
-test('Each Stepaniv footnote opens its own evidence and exercise controls have targets (defect class: stepaniv_broken_reader_references)', async () => {
+test('Stepaniv sources avoid skipped heading levels and reader controls have targets (defect class: stepaniv_broken_reader_references)', async () => {
   const container = await AstroContainer.create();
   const route = getStaticPaths().find((path) => path.params.person === slug)!;
   const html = await container.renderToString(PersonPage, { props: route.props });
@@ -145,6 +145,8 @@ test('Each Stepaniv footnote opens its own evidence and exercise controls have t
   try {
     const doc = window.document;
     doc.write(html);
+    expect(doc.querySelectorAll('#ev0 h3')).toHaveLength(4);
+    expect(doc.querySelector('#ev0 h4')).toBeNull();
     const notes = doc.querySelectorAll('.par .fn');
     expect(notes).toHaveLength(296);
     const evidence = [...doc.querySelectorAll('#ev1 div[id^="e"]')];
@@ -188,6 +190,33 @@ test('Each Stepaniv footnote opens its own evidence and exercise controls have t
     await window.happyDOM.abort();
   }
 });
+
+test.each([
+  { width: 1440, count: 1, column: '', ratio: '1.6 / 1' },
+  { width: 1440, count: 2, column: '', ratio: '1.6 / 1' },
+  { width: 1440, count: 3, column: '1/-1', ratio: '2 / 1', position: '50% 45%' },
+  { width: 1440, count: 4, column: '', ratio: '1.6 / 1' },
+  { width: 1440, count: 5, column: '1/-1', ratio: '2 / 1', position: '50% 45%' },
+  { width: 390, count: 2, column: '', ratio: '2 / 1', position: '50% 20%' },
+])(
+  '$count photos at $width px avoid orphan columns and cropped heads (defect class: gallery_banner_overcrop)',
+  async ({ width, count, column, ratio, position }) => {
+    const window = new Window({ width, height: 900 });
+    try {
+      const css = readFileSync('src/trail-post/shell/reader.css', 'utf8');
+      const photo = '<figure class="real"><img></figure>';
+      window.document.body.innerHTML = `<style>${css}</style>
+        <div data-trail-post><div class="story"><div class="relics">${photo.repeat(count)}</div></div></div>`;
+      const first = window.document.querySelector('figure')!;
+      const image = window.getComputedStyle(first.querySelector('img')!);
+      expect(window.getComputedStyle(first).gridColumn).toBe(column);
+      expect(image.aspectRatio).toBe(ratio);
+      if (position) expect(image.objectPosition).toBe(position);
+    } finally {
+      await window.happyDOM.abort();
+    }
+  },
+);
 
 test('Stepaniv photographs keep both WebP sizes and their credits (defect class: stepaniv_image_pair_or_credit_loss)', async () => {
   const photos = [story.opening, ...story.pictures];

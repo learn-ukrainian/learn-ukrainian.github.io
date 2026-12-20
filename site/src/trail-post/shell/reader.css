@@ -750,7 +750,7 @@
   .real {
     margin: 0;
   }
-  .real:first-child {
+  .real:first-child:nth-last-child(odd):not(:last-child) {
     grid-column: 1/-1;
   }
   .real img {
@@ -761,9 +761,9 @@
     object-fit: cover;
     border-radius: 9px;
   }
-  .real:first-child img {
-    aspect-ratio: 3;
-    object-position: 50% 20%;
+  .real:first-child:nth-last-child(odd):not(:last-child) img {
+    aspect-ratio: 2;
+    object-position: 50% 45%;
   }
   .real figcaption {
     font: 400 1rem/1.45 var(--sans);
@@ -1020,6 +1020,7 @@
     }
     .real:first-child img {
       aspect-ratio: 2;
+      object-position: 50% 20%;
     }
     .inside {
       font-size: 1rem;
