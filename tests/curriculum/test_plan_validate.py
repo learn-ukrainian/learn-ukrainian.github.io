@@ -27,6 +27,7 @@ import json
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 import yaml
@@ -1463,14 +1464,17 @@ def test_dual_extractor_agreement_on_all_nine_a1_plans():
     from scripts.build.fresh.prompt import extract_plan_citations
     from scripts.curriculum.validate.validate import _word_ids_in_plan
 
-    directory = Path(__file__).resolve().parents[2] / "curriculum/l2-uk-en/lesson-plans/a1"
+    directory = Path(__file__).parent / "fixtures/retired_plans"
     slugs = (
         "introduction-to-ukrainian", "sounds-letters-and-hello", "who-am-i", "my-family", "reading-ukrainian",
         "first-conversations", "checkpoint-first-contact", "things-have-gender", "special-signs",
     )
-    # The nine checked-in files include the retired historical special-signs plan.
+    # Exercise all nine distinct legacy layouts using only the pinned retirement fixtures.
+    with ZipFile(directory / "retired-plans.zip") as archive:
+        plans = {Path(key).name.split(".")[0]: archive.read(key) for key in archive.namelist() if key.count(".") == 2}
+    assert set(plans) == set(slugs)
     for slug in slugs:
-        plan = yaml.safe_load((directory / f"{slug}.yaml").read_bytes())
+        plan = yaml.safe_load(plans[slug])
         expected = set()
         for lesson in plan["lessons"]:
             n = lesson["n"]

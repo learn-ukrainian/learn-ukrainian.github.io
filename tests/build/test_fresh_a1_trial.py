@@ -55,7 +55,7 @@ from scripts.build.fresh.a1_trial import (
     word_tier,
 )
 from scripts.build.fresh.adapt import AdaptSelection, SelectedBlock
-from scripts.curriculum.arc.generate_arc import _extract_uk_words
+from scripts.curriculum.arc.a1 import _lesson as parse_lesson
 from scripts.curriculum.evidence import lesson_lock, lock
 from scripts.curriculum.learner_state import inventory_gate, planned
 from scripts.curriculum.resolver import classify
@@ -222,7 +222,7 @@ def test_plan_validate_reports_a1_trial_config_invalid_on_malformed_settings(tmp
 def test_a1_trial_hash_pinned_in_lesson_slice_and_stale_on_edit(tmp_path):
     """Defect class: AC-01 trial settings edit fails to stale recorded lesson slice/manifest."""
     slug = "sounds-letters-and-hello"
-    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     ev_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
     state_dir = ev_dir / "_state" / slug
     plans_dir.mkdir(parents=True)
@@ -388,7 +388,7 @@ def test_change1_plan_validate_relaxes_decodability_but_keeps_c21_learner_reads(
 
 def test_change2_planned_state_counts_only_use_alone_words_as_known(tmp_path):
     """Defect class: use_with_model / recognise / incidental words leak into later lessons' planned core_ids."""
-    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     ev_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
     plans_dir.mkdir(parents=True)
     ev_dir.mkdir(parents=True)
@@ -889,7 +889,9 @@ def test_stop3_refuses_non_about_lesson_without_activities():
 
 
 def test_arc_history_excludes_words_in_multiline_comments():
-    assert _extract_uk_words("<!-- Note for the author:\nмама -->") == []
+    bank = "**Recognise with support** — мама"
+    assert parse_lesson(bank, "fixture")["history"]["words"]
+    assert parse_lesson(f"<!-- Note for the author:\n{bank}\n-->", "fixture")["history"]["words"] == []
 
 
 def test_trial_plan_history_feeds_checks_and_manifest_with_active_plan_precedence(tmp_path):
@@ -984,7 +986,7 @@ def test_stop5b_unaided_reading_untaught_letters_refused_in_trial_assemble():
 
 def test_stop4_and_change2_inventory_gate_refuses_unglossed_non_use_alone_word(tmp_path):
     """Defect class: Stop 4 / Change 2 — non-use-alone word appears in prose without gloss or gloss_en."""
-    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     ev_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
     plans_dir.mkdir(parents=True)
     ev_dir.mkdir(parents=True)
@@ -1230,7 +1232,7 @@ def _seed_build_module_world(
     tmp_path: Path, *, slug: str = "sounds-letters-and-hello", install_trial: bool = True
 ) -> tuple[Path, Path, dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Build a minimal isolated module tree for build_module / writer / slice end-to-end tests."""
-    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     ev_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
     state_dir = ev_dir / "_state" / slug
     site_dir = tmp_path / "site/src/content/docs/a1" / slug

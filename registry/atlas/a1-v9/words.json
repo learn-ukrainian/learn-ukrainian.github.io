@@ -5,15 +5,11 @@
     "inventory_sha256": "4cbcb769f0e8379d43a2cd86e48ef353e2328e0b5a895b410f540547cc409a59",
     "word_store": "curriculum/l2-uk-en/evidence/a1/_words.yaml",
     "word_store_sha256": "dfa6ad9b0e6c5b60cdee2cc00076b759290e591180c90b9c7122a7b6cfdd93dc",
-    "plan": "plans/a1-plan-v4.md",
-    "plan_sha256": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833",
+    "plan": "scripts/atlas/a1_v9/card_placement.json",
+    "plan_sha256": "79b48a981015cbce0b2628dfb2e029a7d893e17ff862b2a3b0acbfff1ceb8033",
     "plan_files": {
-      "plans/a1-plan-v4-section-2.md": "61cd5c585e71e7270a162fd1b833575a6b60d754d0ff51164d09c7b89287a885",
-      "plans/a1-plan-v4-section-3.md": "e9709157f83d9d1aa0125c1f885433b1f3e13041982f3ba1f19c59f0d4c69202",
-      "plans/a1-plan-v4-section-4.md": "31bbbecd8ee6d1e10f8aad784838ab4aea26188fd03d310983726b537c21dcb4",
-      "plans/a1-plan-v4-section-5.md": "4c8b9e48b3e14f8369d8b2d1f1bfba2e40cdc486bd04a637e5b7b79c71b842ed",
-      "plans/a1-plan-v4-section-6.md": "522442b6de97a849178e5dd12b70d7274d83194da6cb6459d3989689d709416b",
-      "plans/a1-plan-v4.md": "445a6c2375349c5e3fcfaafabb5ea4669a1c1353338a41f86088271ec0d3b833"
+      "scripts/atlas/a1_v9/card_order.json": "79d7cce8edbf02c2e6464f7a39585240e21446dbd27bf3cf7726be0720b9e6a6",
+      "scripts/atlas/a1_v9/card_placement.json": "79b48a981015cbce0b2628dfb2e029a7d893e17ff862b2a3b0acbfff1ceb8033"
     },
     "curriculum": "curriculum/l2-uk-en/curriculum.yaml",
     "curriculum_sha256": "60b2c946b6f9c924187a50fb6f4d1c45b654921e273a14f8554b9778d81ef136",

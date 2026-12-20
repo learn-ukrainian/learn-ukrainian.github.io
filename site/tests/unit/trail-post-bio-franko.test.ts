@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
@@ -30,18 +31,89 @@ afterAll(async () => {
   await Promise.all(windows.map((window) => window.happyDOM.abort()));
 });
 
-test('unpublished Ivan Franko biography stays hidden from public catalog and static routes while reserving person 76 in series order (defect class: unpublished_franko_leaks_into_public_catalog_or_series_drift)', () => {
-  expect(original.published).toBe(false);
+test('published Ivan Franko biography stays in the catalog at person 76 with route /bio/ivan-franko/ and dynamic series-order links (defect class: franko_missing_from_published_catalog_route_or_series_order_drift)', async () => {
+  expect(original.published).toBe(true);
   expect(original.person).toBe(76);
   expect(series.order).toContain(76);
   expect(people).toContainEqual({ n: 76, name: 'Іван Франко' });
 
+  // Independent oracle from raw entry files and series.json (does not hardcode which other entries are published).
+  const publishedOnDisk = new Map<number, { slug: string; title: string; person: number }>();
+  for (const slug of readdirSync('src/data/bio/entries').sort()) {
+    const data = JSON.parse(
+      readFileSync(join('src/data/bio/entries', slug, 'entry.json'), 'utf8'),
+    ) as { published: boolean; person: number; title: string };
+    if (!data.published) continue;
+    expect(
+      series.order,
+      `published entry ${slug} (${data.person}) missing from series.json`,
+    ).toContain(data.person);
+    publishedOnDisk.set(data.person, { slug, title: data.title, person: data.person });
+  }
+  const orderedPublished = series.order.flatMap((id) => {
+    const entry = publishedOnDisk.get(id);
+    return entry ? [entry] : [];
+  });
+  const expectedFrankoIndex = orderedPublished.findIndex((entry) => entry.person === 76);
+  expect(expectedFrankoIndex).toBeGreaterThan(-1);
+
   const { entries } = catalog();
-  expect(
-    entries.find((entry) => entry.person === 76 || entry.slug === 'ivan-franko'),
-  ).toBeUndefined();
-  expect(getStaticPaths().map((route) => route.params.person)).not.toContain('ivan-franko');
-  expect(entries.map((entry) => entry.slug)).toEqual(['danylo-romanovych', 'vasyl-stus']);
+  expect(entries.map((entry) => entry.person)).toEqual(
+    orderedPublished.map((entry) => entry.person),
+  );
+  const franko = entries[expectedFrankoIndex];
+  expect(franko).toMatchObject({
+    person: 76,
+    slug: 'ivan-franko',
+    title: 'Іван Франко',
+  });
+  expect('/bio/' + franko.slug + '/').toBe('/bio/ivan-franko/');
+
+  const routes = getStaticPaths();
+  expect(routes.map((route) => route.params.person)).toContain('ivan-franko');
+  const frankoRoute = routes.find((route) => route.params.person === 'ivan-franko');
+  expect(frankoRoute).toBeDefined();
+
+  const expectedNext = orderedPublished[expectedFrankoIndex + 1];
+  const container = await AstroContainer.create();
+  const frankoHtml = await container.renderToString(PersonPage as any, {
+    props: frankoRoute!.props,
+  });
+  const doc = parseHtml(frankoHtml);
+
+  if (expectedNext) {
+    const expectedHref = '/bio/' + expectedNext.slug + '/';
+    const expectedLabel = 'Далі — ' + expectedNext.title;
+    const expectedPassage = series.passages.find(
+      (passage) => passage.from === 76 && passage.to === expectedNext.person,
+    );
+    const closingLink = doc.querySelector('.notes > h2#next a');
+    expect(closingLink?.textContent?.trim()).toBe(expectedLabel);
+    expect(closingLink?.getAttribute('href')).toBe(expectedHref);
+    expect(doc.querySelectorAll('.notes > #next ~ p')).toHaveLength(
+      expectedPassage ? expectedPassage.body.length : 0,
+    );
+    const contentsLinks = [...doc.querySelectorAll('#index a[href^="/bio/"]')];
+    expect(contentsLinks).toHaveLength(1);
+    expect(contentsLinks[0].textContent?.trim()).toBe(expectedLabel);
+    expect(contentsLinks[0].getAttribute('href')).toBe(expectedHref);
+  } else {
+    expect(doc.querySelector('.notes > h2#next')).toBeNull();
+    expect(doc.querySelectorAll('#index a[href^="/bio/"]')).toHaveLength(0);
+  }
+
+  const expectedPrev = orderedPublished[expectedFrankoIndex - 1];
+  if (expectedPrev) {
+    const prevEntry = entries[expectedFrankoIndex - 1];
+    const expectedPrevPassage = series.passages.find(
+      (passage) => passage.from === expectedPrev.person && passage.to === 76,
+    );
+    expect(prevEntry.next).toEqual({
+      title: 'Іван Франко',
+      href: '/bio/ivan-franko/',
+      body: expectedPrevPassage?.body,
+    });
+  }
 });
 
 test('Ivan Franko prose, verse blocks, fact-check repairs, glossary, map stops and evidence references match the approved text (defect class: franko_story_prose_or_references_drift)', () => {
@@ -52,7 +124,7 @@ test('Ivan Franko prose, verse blocks, fact-check repairs, glossary, map stops a
   );
   // SHA-256 of JSON.stringify of all 152 approved story paragraphs (with \n line breaks on the 2 verse blocks).
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '8d275909d2e40560d58ab73df19eeb0487bccae99880f5e56b2e8d4c7bfb4f41',
+    '950f3e644e745be97a14a765ec0bad0c1c1b6be5c218aeb6fe752c074e81f86c',
   );
   expect(story.chapters).toHaveLength(7);
   expect(paragraphs).toHaveLength(152);

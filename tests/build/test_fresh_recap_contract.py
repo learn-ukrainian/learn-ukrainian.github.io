@@ -634,7 +634,7 @@ def quoted_task_world(tmp_path, quote="село", *, slug="sample-slug"):
     from tests.build.test_fresh_assemble import seed_publication_registry
 
     seed_publication_registry(tmp_path)  # publication reads the build root's registry (#13494 item e)
-    plans_dir, evidence_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1", tmp_path / "curriculum/l2-uk-en/evidence/a1"
+    plans_dir, evidence_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1", tmp_path / "curriculum/l2-uk-en/evidence/a1"
     plans_dir.mkdir(parents=True)
     evidence_dir.mkdir(parents=True)
     for path, data in [

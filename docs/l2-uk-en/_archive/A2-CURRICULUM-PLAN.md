@@ -2493,7 +2493,7 @@ Before generating any A2 module:
 
 ## Related Documentation
 
-- `docs/l2-uk-en/A1-CURRICULUM-PLAN.md` - Prerequisites
+- [A1 prerequisites](../../../plans/a1-plan-v5/a1-plan-v5.md)
 - `docs/l2-uk-en/B1-CURRICULUM-PLAN.md` - Next level (Modules 01-80)
 - `docs/l2-uk-en/UKRAINIAN-STATE-STANDARD-2024.txt` - Official requirements
 - `docs/MARKDOWN-FORMAT.md` - Module syntax

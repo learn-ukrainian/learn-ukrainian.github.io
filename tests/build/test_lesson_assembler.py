@@ -100,7 +100,7 @@ def test_gold_activity_payloads_and_render(gold, tmp_path):
 
 def _approved_a1_route_membership():
     active = {position.slug for position in load_published_arc("a1")}
-    inventory = yaml.safe_load(Path("curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml").read_text())
+    inventory = yaml.safe_load(Path("scripts/build/published/a1/_retired.yaml").read_text())
     retired = {entry["slug"] for entry in inventory["routes"]}
     assert retired == {"special-signs", "stress-and-melody"}
     assert active.isdisjoint(retired)

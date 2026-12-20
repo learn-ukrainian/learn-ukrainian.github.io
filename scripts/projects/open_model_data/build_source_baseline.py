@@ -10,12 +10,18 @@ import argparse
 import hashlib
 import json
 import resource
+import sys
 import time
 from pathlib import Path
 from typing import Any, Literal
 
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
 from lu_machinery.lib.readonly_sqlite import open_readonly
 from lu_machinery.storage.topology import StoreRefusal, resolve_store
+
+from scripts.lexicon import ulif_raw_cache
 
 STAGES = (
     "acquisition",
@@ -600,12 +606,21 @@ def open_protected_store(store: Literal["sources", "vesum"], root: Path):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--primary-root", type=Path, required=True)
-    parser.add_argument("--repo-root", type=Path, required=True)
-    parser.add_argument("--artifacts-dir", type=Path, required=True)
-    parser.add_argument("--atlas-manifest", type=Path, required=True)
-    parser.add_argument("--input-hashes-json", type=Path, required=True)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Example:
+  .venv/bin/python scripts/projects/open_model_data/build_source_baseline.py \
+    --primary-root . --repo-root . --artifacts-dir out --atlas-manifest atlas.json --input-hashes-json hashes.json
+Outputs: cohort, packet and baseline artifacts under the output directory and JSON summary on stdout.
+Exit codes: 0 success, 1 build failure, 2 invalid arguments.
+Related: #13562 source baseline.""",
+    )
+    parser.add_argument("--primary-root", type=Path, required=True, help="Checkout containing the input data stores")
+    parser.add_argument("--repo-root", type=Path, required=True, help="Checkout containing the registry inputs")
+    parser.add_argument("--artifacts-dir", type=Path, required=True, help="Output directory for the baseline and packet")
+    parser.add_argument("--atlas-manifest", type=Path, required=True, help="Pinned Atlas manifest JSON file")
+    parser.add_argument("--input-hashes-json", type=Path, required=True, help="JSON file of input names and hashes")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -679,18 +694,16 @@ def main() -> int:
             "parser_version, status FROM ulif_dictua_entries WHERE id = 20369"
         ).fetchone()
         assert u20369 is not None
-        raw_manifest_blob = rcon.execute(
-            "SELECT body FROM ulif_dictua_raw_responses WHERE response_sha256 = ?", (u20369[11],)
-        ).fetchone()[0]
-        assert sha256_bytes(raw_manifest_blob) == u20369[11]
+        raw_manifest_blob = ulif_raw_cache.get(u20369[11], conn=rcon)
+        if raw_manifest_blob is None:
+            raise ValueError("Missing ULIF raw manifest for entry 20369")
         raw_manifest_json = json.loads(raw_manifest_blob.decode("utf-8"))
         extra_ulif_refs: list[dict[str, str]] = []
         for tab_name, tab_ref in sorted(raw_manifest_json.items()):
             tab_hash = tab_ref.removeprefix("sha256:")
-            tab_blob = rcon.execute(
-                "SELECT body FROM ulif_dictua_raw_responses WHERE response_sha256 = ?", (tab_hash,)
-            ).fetchone()[0]
-            assert sha256_bytes(tab_blob) == tab_hash
+            tab_blob = ulif_raw_cache.get(tab_hash, conn=rcon)
+            if tab_blob is None:
+                raise ValueError(f"Missing ULIF raw page: {tab_hash}")
             t_path = packet_ev_dir / "ulif" / f"entry-20369-{tab_name}.html"
             t_sha, _ = write_raw(t_path, tab_blob)
             extra_ulif_refs.append(

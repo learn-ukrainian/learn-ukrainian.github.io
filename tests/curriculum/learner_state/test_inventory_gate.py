@@ -891,7 +891,7 @@ def test_gate_disk_receipts_schema_break_fails(tmp_path: Path) -> None:
 
 def test_gate_allow_missing_prior_records_waiver(tmp_path: Path) -> None:
     # Setup fixture at position 2 without position 1 plan
-    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     evidence_dir = tmp_path / "curriculum/l2-uk-en/evidence/a1"
     plans_dir.mkdir(parents=True, exist_ok=True)
     evidence_dir.mkdir(parents=True, exist_ok=True)

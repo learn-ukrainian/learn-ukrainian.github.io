@@ -2,10 +2,16 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'astro/zod';
 import { retired } from '../../data/bio/retired.mjs';
+import { publication, text } from '../publication';
 import { storySchema, tone, validateReferences, type Period } from '../shell/story';
 
 const root = join(process.cwd(), 'src/data/bio');
-const entry = storySchema.extend({ published: z.literal(true), person: z.int().positive() });
+const entry = storySchema.extend({
+  published: z.literal(true),
+  person: z.int().positive(),
+  title: text,
+  whats_new: publication,
+});
 type Biography = z.infer<typeof entry> & { slug: string };
 const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
 
@@ -37,7 +43,9 @@ export function loadPublished(
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || retired.includes(slug)) {
       throw new Error('Invalid or retired biography slug: ' + slug);
     }
-    const story = entry.parse(data);
+    const result = entry.safeParse(data);
+    if (!result.success) throw new Error(slug + ': ' + z.prettifyError(result.error));
+    const story = result.data;
     validateReferences(story);
     if (!listed.has(story.person)) {
       throw new Error(
@@ -59,7 +67,7 @@ export function loadPublished(
   });
 }
 
-export function imagesFor(story: Biography) {
+export function imagesFor(story: Omit<Biography, 'whats_new'>) {
   return [story.opening, ...story.pictures].flatMap(({ file }) => [
     file + '.webp',
     file + '@2x.webp',

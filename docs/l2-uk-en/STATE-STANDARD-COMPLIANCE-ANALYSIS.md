@@ -293,7 +293,7 @@ All 21 themes have dedicated primary modules in C2.4:
 
 **Integration Status:**
 All gaps have been added as P0 (Critical) priority items to each level's improvement plan:
-- `A1-IMPROVEMENT-PLAN.md` - Item 0: Vocative basics, свій
+- Earlier A1 review, item 0: Vocative basics, свій
 - `A2-IMPROVEMENT-PLAN.md` - Item 0: Aspect pairs, verb prefixes, numerals with cases
 - `B1-IMPROVEMENT-PLAN.md` - Item 0: Participle phrases, one-member sentences, synthetic future, passive -но/-то
 - `B2-IMPROVEMENT-PLAN.md` - Item 0: State Standard verification
@@ -305,7 +305,7 @@ All gaps have been added as P0 (Critical) priority items to each level's improve
 ## References
 
 - Українська мова як іноземна. Рівні A1-C2 (2024) - Official State Standard
-- `/docs/l2-uk-en/A1-IMPROVEMENT-PLAN.md`
+- [Current A1 Standard map](../../plans/a1-plan-v5/standard-map-v5.md)
 - `/docs/l2-uk-en/A2-IMPROVEMENT-PLAN.md`
 - `/docs/l2-uk-en/B1-IMPROVEMENT-PLAN.md`
 - `/docs/l2-uk-en/B2-IMPROVEMENT-PLAN.md`

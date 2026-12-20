@@ -504,7 +504,7 @@ def test_two_regenerations_route_third_failure_to_driver(tmp_path):
 
 def test_clean_environment_build_cli_fails_closed_before_dispatch(tmp_path):
     # Supply an ordinary plan so this still tests the later driver admission.
-    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     plans.mkdir(parents=True)
     (plans / "sample-slug.yaml").write_text(yaml.safe_dump(_fixture()[1]))
     env = {"PATH": os.environ.get("PATH", ""), "LEARN_UKRAINIAN_REPO_ROOT": str(tmp_path)}

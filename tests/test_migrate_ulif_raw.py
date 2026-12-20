@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+from compression import zstd
 from contextlib import closing
 from pathlib import Path
 
@@ -49,7 +50,12 @@ def test_migration_preserves_lookups_and_swaps_cleanly(tmp_path: Path, capsys):
         source.execute(ulif_raw_cache.RAW_SCHEMA)
         source.executemany(
             "INSERT INTO ulif_dictua_raw_responses VALUES (?, ?, ?, ?)",
-            list(raw.execute("SELECT response_sha256, body, content_type, stored_at FROM ulif_dictua_raw_responses")),
+            [
+                (sha, zstd.decompress(stored), content_type, stored_at)
+                for sha, stored, content_type, stored_at in raw.execute(
+                    "SELECT response_sha256, body, content_type, stored_at FROM ulif_dictua_raw_responses"
+                )
+            ],
         )
         source.commit()
     lookup_file = tmp_path / "lookups.json"
@@ -66,7 +72,7 @@ def test_migration_preserves_lookups_and_swaps_cleanly(tmp_path: Path, capsys):
         assert source.execute("SELECT COUNT(*) FROM ulif_dictua_entries").fetchone()[0] == 2
         rows = list(raw.execute("SELECT response_sha256, body FROM ulif_dictua_raw_responses"))
         assert len(rows) == 3
-        assert all(hashlib.sha256(body).hexdigest() == sha for sha, body in rows)
+        assert all(hashlib.sha256(zstd.decompress(body)).hexdigest() == sha for sha, body in rows)
     assert db.with_name("sources.db.pre-8800").is_file()
     with closing(sqlite3.connect(db.with_name("sources.db.pre-8800"))) as post_drop:
         assert (
@@ -138,9 +144,7 @@ def test_row_added_after_preflight_is_copied(tmp_path: Path, monkeypatch: pytest
     assert report["preflight"]["raw_rows"] == 0
     assert report["copied_rows"] == 1
     with closing(ulif_raw_cache.open_cache(ulif_raw_cache.cache_path(db), create=False)) as raw:
-        assert raw.execute(
-            "SELECT body FROM ulif_dictua_raw_responses WHERE response_sha256 = ?", (sha,)
-        ).fetchone() == (body,)
+        assert ulif_raw_cache.get(sha, conn=raw) == body
 
 
 def test_same_count_but_different_cache_row_keeps_source_table(tmp_path: Path):
@@ -292,3 +296,141 @@ def test_hard_link_alias_store_is_refused_before_rename(tmp_path: Path):
     assert not db.with_name("sources.db.new").exists()
     assert not db.with_name("sources.db.pre-8800").exists()
     assert not ulif_raw_cache.cache_path(db).exists()
+
+
+def test_mixed_cache_does_not_double_decode_legacy_frame_or_mutate_existing_digest(tmp_path: Path):
+    cache = tmp_path / "raw.sqlite"
+    legacy = zstd.compress(b"legacy binary response")
+    sha = hashlib.sha256(legacy).hexdigest()
+    manifest = json.dumps({"page": f"sha256:{sha}"}).encode()
+    key = hashlib.sha256(manifest).hexdigest()
+    with closing(ulif_raw_cache.open_cache(cache)) as conn:
+        conn.execute("INSERT INTO ulif_dictua_raw_responses VALUES (?, ?, 'binary', 'first')", (sha, legacy))
+        ulif_raw_cache.put(sha, legacy, conn=conn)
+        ulif_raw_cache.put(key, manifest, "application/json", conn=conn)
+        conn.commit()
+        assert conn.execute(
+            "SELECT body, stored_at FROM ulif_dictua_raw_responses WHERE response_sha256=?", (sha,)
+        ).fetchone() == (legacy, "first")
+        assert ulif_raw_cache.get(sha, conn=conn) == legacy
+        assert ulif_raw_cache.get(key, conn=conn) == manifest
+    assert ulif_raw_cache.resolve_ref(f"sha256:{key}", path=cache) == manifest
+
+
+@pytest.fixture
+def legacy_cache(tmp_path: Path) -> Path:
+    cache = tmp_path / "raw.sqlite"
+    with closing(ulif_raw_cache.open_cache(cache)) as conn:
+        for index, body in enumerate((b"<html>\x00\xff</html>" * 2000, b"")):
+            conn.execute(
+                "INSERT INTO ulif_dictua_raw_responses VALUES (?, ?, ?, ?)",
+                (hashlib.sha256(body).hexdigest(), body, "text/html", str(index)),
+            )
+        conn.commit()
+    return cache
+
+
+def test_compress_cli_preserves_source_metadata_and_refuses_overwrite(legacy_cache: Path, capsys):
+    before = legacy_cache.read_bytes()
+    args = ["--cache", str(legacy_cache)]
+    assert migrate_ulif_raw.main([*args, "--compress-cache"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    new = Path(report["output"])
+    assert new == legacy_cache.with_name("raw.sqlite.new")
+    assert report["verified_rows"] == 2
+    assert report["output_bytes"] == new.stat().st_size < len(before)
+    with closing(sqlite3.connect(legacy_cache)) as old, closing(sqlite3.connect(new)) as target:
+        for sha, body, mime, stamp in old.execute("SELECT * FROM ulif_dictua_raw_responses"):
+            stored, content_type, stored_at = target.execute(
+                "SELECT body, content_type, stored_at FROM ulif_dictua_raw_responses WHERE response_sha256=?", (sha,)
+            ).fetchone()
+            assert (zstd.decompress(stored), content_type, stored_at) == (body, mime, stamp)
+            assert ulif_raw_cache.get(sha, conn=target) == body
+    compressed = new.read_bytes()
+    assert migrate_ulif_raw.main([*args, "--verify-cache"]) == 0
+    assert migrate_ulif_raw.main([*args, "--compress-cache"]) == 1
+    assert new.read_bytes() == compressed
+    assert legacy_cache.read_bytes() == before
+
+
+@pytest.mark.parametrize("damage", ["wrong body", "truncated frame", "different valid row", "metadata", "missing row"])
+def test_verify_rejects_silent_corruption_even_at_equal_counts(legacy_cache: Path, damage: str):
+    new = Path(migrate_ulif_raw.compress_cache(legacy_cache)["output"])
+    error = "hash mismatch"
+    with closing(sqlite3.connect(new)) as conn:
+        if damage == "missing row":
+            conn.execute("DELETE FROM ulif_dictua_raw_responses WHERE stored_at='1'")
+            error = "row counts differ"
+        elif damage == "metadata":
+            conn.execute("UPDATE ulif_dictua_raw_responses SET content_type='other'")
+            error = "raw rows differ"
+        elif damage == "different valid row":
+            conn.execute(
+                "UPDATE ulif_dictua_raw_responses SET response_sha256=?, body=? WHERE stored_at='1'",
+                (hashlib.sha256(b"replacement").hexdigest(), zstd.compress(b"replacement")),
+            )
+            error = "raw rows differ"
+        else:
+            stored = zstd.compress(b"wrong") if damage == "wrong body" else zstd.compress(b"")[:-1]
+            conn.execute("UPDATE ulif_dictua_raw_responses SET body=? WHERE stored_at='1'", (stored,))
+        conn.commit()
+    with pytest.raises((RuntimeError, ValueError), match=error):
+        migrate_ulif_raw.compress_cache(legacy_cache, verify_only=True)
+
+
+def test_dictionary_damage_cannot_silently_change_pages_or_poison_new_fetches(tmp_path: Path):
+    cache = tmp_path / "raw.sqlite"
+    pages = [f"<html>{n}</html>".encode() * 150 for n in range(510)]
+    with closing(ulif_raw_cache.open_cache(cache)) as conn:
+        conn.executemany(
+            "INSERT INTO ulif_dictua_raw_responses (response_sha256, body) VALUES (?, ?)",
+            ((hashlib.sha256(page).hexdigest(), page) for page in pages),
+        )
+        conn.commit()
+
+    report = migrate_ulif_raw.compress_cache(cache)
+    assert report["verified_rows"] == len(pages)
+    assert report["dictionary_bytes"] > 0
+    new = Path(report["output"])
+    sha = hashlib.sha256(pages[-1]).hexdigest()
+    fresh = b"next fetch"
+    key = hashlib.sha256(fresh).hexdigest()
+    with closing(ulif_raw_cache.open_cache(new)) as conn:
+        assert ulif_raw_cache.get(sha, conn=conn) == pages[-1]
+        ulif_raw_cache.put(sha, pages[-1], conn=conn)
+        ulif_raw_cache.put(key, fresh, conn=conn)
+        assert (
+            zstd.decompress(
+                conn.execute("SELECT body FROM ulif_dictua_raw_responses WHERE response_sha256=?", (key,)).fetchone()[0]
+            )
+            == fresh
+        )
+        conn.commit()
+
+        for statement, reason in [
+            ("UPDATE ulif_dictua_raw_dictionary SET content=X'00'", "dictionary hash mismatch"),
+            ("UPDATE ulif_dictua_raw_dictionary SET dict_id=dict_id+1", "dictionary ID mismatch"),
+            ("DELETE FROM ulif_dictua_raw_dictionary", "Missing ULIF dictionary"),
+            ("DROP TABLE ulif_dictua_raw_dictionary", "Missing or mismatched"),
+            ("UPDATE ulif_dictua_raw_responses SET body=substr(body,1,length(body)-1)", "hash mismatch"),
+        ]:
+            conn.execute("BEGIN")
+            conn.execute(statement)
+            with pytest.raises(ValueError, match=reason):
+                ulif_raw_cache.get(sha, conn=conn)
+            conn.rollback()
+
+        # A different valid dictionary with matching metadata still cannot decode
+        # frames that reference the original ID, even after a successful read.
+        other = zstd.train_dict(pages[::-1], 8192)
+        conn.execute(
+            "UPDATE ulif_dictua_raw_dictionary SET content=?, dict_id=?, sha256=?",
+            (other.dict_content, other.dict_id, hashlib.sha256(other.dict_content).hexdigest()),
+        )
+        with pytest.raises(ValueError, match="mismatched ULIF dictionary"):
+            ulif_raw_cache.get(sha, conn=conn)
+        assert ulif_raw_cache.get(key, conn=conn) == fresh
+        conn.execute("DELETE FROM ulif_dictua_raw_responses WHERE response_sha256=?", (key,))
+        conn.commit()
+    with pytest.raises(ValueError, match="mismatched ULIF dictionary"):
+        migrate_ulif_raw.compress_cache(cache, verify_only=True)

@@ -241,7 +241,7 @@ def test_retired_prior_plan_never_supplies_letters_grammar_or_core_ids(tmp_path)
 
 
 def test_malformed_retirement_record_precedes_base_layer_read(tmp_path):
-    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     plans.mkdir(parents=True)
     (plans / "_retired.yaml").write_text("invalid: true")
     with pytest.raises(PlannedStateError, match="retirement_record_invalid"):

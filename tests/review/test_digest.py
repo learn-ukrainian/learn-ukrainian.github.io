@@ -894,7 +894,7 @@ def test_symlink_pointing_outside_root_fails_and_reads_nothing(tmp_path: Path, m
     secret_file = outside_dir / "secret.yaml"
     secret_file.write_text("secret_content: 1\n", encoding="utf-8")
 
-    symlink_plan = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/mod-symlink.yaml"
+    symlink_plan = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1" / "mod-symlink.yaml"
     symlink_plan.symlink_to(secret_file)
 
     with record_file_reads(monkeypatch) as opened_files:
@@ -915,7 +915,7 @@ def test_symlink_pointing_to_forbidden_dir_fails_and_reads_nothing(
     forbidden_plan = forbidden_dir / "lit-humor.yaml"
     forbidden_plan.write_text("plan_schema: 1\n", encoding="utf-8")
 
-    symlink_plan = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/mod-symlink-forbidden.yaml"
+    symlink_plan = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1" / "mod-symlink-forbidden.yaml"
     symlink_plan.symlink_to(forbidden_plan)
 
     with record_file_reads(monkeypatch) as opened_files:

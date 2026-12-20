@@ -608,19 +608,20 @@
   },
   {
     "path": "scripts/lexicon/tools/migrate_ulif_raw.py",
-    "reference_count": 6,
+    "reference_count": 13,
     "kind": "writer",
-    "target_db": "sources.db; compacted sources DB",
-    "reason": "migrates and compacts ULIF raw store",
+    "target_db": "sources.db; compacted sources DB; new ULIF cache copy",
+    "reason": "migrates the legacy store and creates a verified compressed sibling cache",
     "calls": [
       "sqlite3.connect(db, timeout=0)",
       "sqlite3.connect(db, timeout=0)",
+      "sqlite3.connect(new)",
       "sqlite3.connect(new)"
     ]
   },
   {
     "path": "scripts/lexicon/ulif_raw_cache.py",
-    "reference_count": 4,
+    "reference_count": 6,
     "kind": "writer",
     "target_db": "ULIF raw cache DB",
     "reason": "persists raw crawler responses",

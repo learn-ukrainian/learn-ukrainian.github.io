@@ -47,33 +47,9 @@ When we expand levels with new practical/skills modules, the existing "final" ch
 
 These modules fill gaps identified in RFC #409 Curriculum Reorganization.
 
-### Ticket A1-PRACTICAL: A1 Practical Scenarios (M35-44)
+### A1-PRACTICAL (retired)
 
-**Level:** A1
-**Modules:** 10
-**Status:** Not started
-**Depends on:** RENAME-FINALS (M34 must be renamed first)
-
-| Module | Slug | Title | Content |
-|--------|------|-------|---------|
-| M35 | at-the-cafe | At the Café | Ordering drinks, basic transactions |
-| M36 | at-the-restaurant | At the Restaurant | Ordering food, understanding menus |
-| M37 | at-the-market | At the Market | Buying produce, negotiating |
-| M38 | at-the-store | At the Store | Shopping basics, asking for items |
-| M39 | buying-tickets | Buying Tickets | Transport tickets, events |
-| M40 | taking-transport | Taking Transport | Using buses, metro, taxis |
-| M41 | phone-basics | Phone Basics | Simple calls, voicemail |
-| M42 | introductions-extended | Introductions Extended | Meeting new people, small talk |
-| M43 | emergency-basics | Emergency Basics | Help, police, medical |
-| M44 | a1-final-exam | A1 Final Exam | CUMULATIVE: All A1 grammar + practical |
-
-**Instructions:**
-- Read `docs/l2-uk-en/A1-CURRICULUM-PLAN.md` for vocabulary/grammar constraints
-- Read `docs/l2-uk-en/templates/` for module template
-- Immersion: 25-50% Ukrainian
-- Activity count: 8+ per module
-
----
+The A1 tickets in this historical breakdown are closed to new work. Follow [A1 plan v5](../../plans/a1-plan-v5/a1-plan-v5.md).
 
 ### Ticket A2-PRACTICAL: A2 Practical Scenarios (M57-70)
 
@@ -211,7 +187,7 @@ This is a large ticket that should be broken into sub-tickets:
 
 | Ticket | Level | Modules | Priority | Effort |
 |--------|-------|---------|----------|--------|
-| A1-PRACTICAL | A1 | 10 | 1 | Medium |
+| A1-PRACTICAL | A1 | 10 | Retired | — |
 | A2-PRACTICAL | A2 | 12 | 1 | Medium |
 | B1-SKILLS | B1 | 8 | 1 | Medium |
 | B2-COMM | B2 | 10 | 1 | Medium |

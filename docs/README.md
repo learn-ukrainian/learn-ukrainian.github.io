@@ -234,7 +234,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `registry-open-model-data-archive` | registry | historical | `registry/projects/open_model_data/archive/**` | Quarantined historical and v1-production archive records of the open-model-data program. |
 | `registry-translations` | registry | historical | `registry/translations/**` | Legacy vocabulary translation batches and outputs (issue #462 era); the README lists files that are not present. |
 | `registry-ua-gec-gold` | registry | current | `registry/ua-gec-gold/**` | UA-GEC gold set and contested-calque list used for surzhyk and calque scoring. |
-| `curriculum-evidence-a1` | evidence | current | `curriculum/l2-uk-en/evidence/a1/**` | Core fresh-build A1 evidence - per-module word records, evidence packs, plan-review manifests, promotion records and verify reports, plus the shared base request and word registry. |
+| `curriculum-evidence-a1` | evidence | current | `curriculum/l2-uk-en/evidence/a1/**` | Shared A1 word records, sense bindings, base request, word registry and source material. |
 
 ### Local data stores (untracked, under `data/`)
 

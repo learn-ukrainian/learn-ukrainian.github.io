@@ -16,7 +16,7 @@ from scripts.curriculum.evidence import codes, lock, pack, publication, sources,
 def resolved_plan(tmp_path, monkeypatch):
     """Pack verification always has a real plan, even for grounding-only fixtures."""
     monkeypatch.setattr(verify, "REPO_ROOT", tmp_path)
-    plan_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plan_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     plan_dir.mkdir(parents=True)
     (plan_dir / "test-mod.yaml").write_text("steps: []\n")
 
@@ -1027,7 +1027,7 @@ def _texts_only_request(tmp_path) -> Path:
 def test_pack_verify_gloss_gate_names_record_and_exempts_proper_names(
     synthetic_sources, synthetic_standard, synthetic_word_store, tmp_path, location, proper_name
 ):
-    plan_path = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/test-mod.yaml"
+    plan_path = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1" / "test-mod.yaml"
     plan_path.write_text(yaml.safe_dump({location: ["W-001"]}))
     if proper_name:
         store_path = synthetic_word_store / "_words.yaml"
@@ -1217,7 +1217,7 @@ def test_publication_quote_and_listening_models_verify_and_assemble_together(
             }
         ],
     }
-    plan_path = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/test-mod.yaml"
+    plan_path = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1" / "test-mod.yaml"
     plan_path.write_text(yaml.safe_dump(plan))
     verified = _verify(synthetic_sources, synthetic_standard, synthetic_word_store, strict=False)
     assert verified["status"] == "ok", verified
@@ -1298,7 +1298,7 @@ def test_strict_timeout_is_unverifiable(
 def test_gloss_gate_word_store_load_failure_is_one_infrastructure_error(
     synthetic_sources, synthetic_standard, synthetic_word_store, tmp_path, bad_store, monkeypatch
 ):
-    plan_path = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/test-mod.yaml"
+    plan_path = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1" / "test-mod.yaml"
     plan_path.write_text(yaml.safe_dump({"core": ["W-001", "W-002"]}))
     with sources.Sources(sources_db=synthetic_sources, standard_path=synthetic_standard) as api:
         pack.build_pack(
@@ -1430,7 +1430,7 @@ def test_picture_pack_binds_plan_credit_and_bytes_at_build_and_strict_verify(
     from scripts.curriculum.evidence import lesson_lock
 
     images = picture_pair(tmp_path)
-    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     plan = {"lessons": [{"n": 1, "inventory": {}, "steps": [{"id": "s1", "evidence": ["I-2", "I-1"]}]}]}
     (plans / "test-mod.yaml").write_text(yaml.safe_dump(plan))
     request = tmp_path / "request.yaml"
@@ -1492,7 +1492,7 @@ def test_picture_pack_binds_plan_credit_and_bytes_at_build_and_strict_verify(
 
 @pytest.mark.parametrize("plan_text", ["", "false", "lessons: [42]", "lessons: [{steps: [{evidence: [null]}]}]", "["])
 def test_bad_plan_shape_fails_pack_build_with_an_input_error(tmp_path, plan_text):
-    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1"
+    plans = tmp_path / "curriculum/l2-uk-en/lesson-plans" / "a1"
     (plans / "test-mod.yaml").write_text(plan_text)
     request = tmp_path / "request.yaml"
     request.write_text(yaml.safe_dump({"request_schema": 1, "module": "a1/test-mod", "images": picture_pair(tmp_path)}))

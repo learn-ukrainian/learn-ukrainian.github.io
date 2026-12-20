@@ -359,6 +359,7 @@ def dispatch_writer(
     schemas_dir: Path | None = None,
     model: str | None = None,
     effort: str | None = None,
+    codex_account: str | None = None,
     task_namespace: str | None = None,
     inputs: Mapping[str, str],
     validate_prompt: Callable[[str], Any] | None = None,
@@ -373,6 +374,8 @@ def dispatch_writer(
     Structurally refuses if preflight_result did not pass (#8431 §7 row 0, Finding 4).
     Saves raw reply and seat metadata before schema validation so provenance is preserved
     even on schema failure (#8431 §1, Finding 11).
+    ``codex_account`` selects the account of a new codex dispatch. It is not part of the task identity,
+    so a done or live task for the same inputs is reused whatever account ran it.
     Fake seats may write <task-id>.json beside their result to supply resolved model/effort.
     ``inputs`` is the complete regeneration-ledger snapshot (``regeneration.writer_inputs``); its digest keys
     the base task ID. Done attempts are waited on and revalidated without another dispatch; terminal
@@ -387,6 +390,8 @@ def dispatch_writer(
         raise ValueError(f"Invalid writer {writer!r}. Explicit writer seat must be one of {ALLOWED_WRITERS}.")
     if effort is not None and effort not in WRITER_EFFORTS:
         raise ValueError(f"Invalid writer effort {effort!r}. Expected one of {WRITER_EFFORTS}.")
+    if codex_account is not None and writer != "codex":
+        raise ValueError(f"codex_account applies only to the codex writer, not {writer!r}.")
 
     root = repo_root or REPO_ROOT
     missing = [key for key in INPUT_KEYS if key not in inputs]
@@ -541,6 +546,8 @@ def dispatch_writer(
         dispatch_cmd.extend(("--model", requested_model))
         if effort is not None:
             dispatch_cmd.extend(("--effort", effort))
+        if codex_account is not None:
+            dispatch_cmd.extend(("--codex-account", codex_account))
         if not reuse:
             startup_timeout = dispatch_startup_timeout()
             if _on_dispatch is not None:

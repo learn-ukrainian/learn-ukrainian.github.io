@@ -367,7 +367,7 @@
       },
       {
         "path": "scripts/lexicon/ulif_raw_cache.py",
-        "sha256": "fef7797eedd645206efb9ba4d1e6762dad84f8e4e63fba2053231f31288a25be"
+        "sha256": "7bc8b4d4a30ce6be6ab10131431a7c2ea6d3e74dbd754e8344953199751a5c1c"
       },
       {
         "path": "scripts/lexicon/ulp_glossary_parse.py",

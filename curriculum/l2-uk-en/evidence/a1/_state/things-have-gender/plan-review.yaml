@@ -1,8 +1,0 @@
-access: full
-attempt_id: pos8v14-c1-08
-harness: claude
-manifest_sha256: 092ac748885f24cb02543fef449219b267ab2f587473eb57653498ce38ef4734
-reviewer_family: anthropic
-reviewer_model: claude-opus-5-5
-validated_at: '2026-12-04T23:11:29+00:00'
-verdict: APPROVE

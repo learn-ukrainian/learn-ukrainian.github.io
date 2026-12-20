@@ -35,7 +35,7 @@ SOURCES_REL = "scripts/curriculum/arc/decision_sources.yaml"
 SCHEMA_REL = "schemas/decisions-record-v1.schema.json"
 OUT_REL = "curriculum/l2-uk-en/lesson-plans/{level}/_decisions.yaml"
 GENERATOR_REL = "scripts/curriculum/arc/generate_decisions.py"
-SUPPORTED_LEVELS = ("a1", "a2", "b1", "b2")
+SUPPORTED_LEVELS = ("a2", "b1", "b2")
 
 HEADING_RE = re.compile(r"^(#{1,6}) \S")
 FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -275,8 +275,8 @@ Related:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     scope = parser.add_mutually_exclusive_group(required=True)
-    scope.add_argument("--level", choices=SUPPORTED_LEVELS, help="Generate the record for one level, e.g. a2")
-    scope.add_argument("--all", action="store_true", help="Generate the records for all levels (a1, a2, b1, b2)")
+    scope.add_argument("--level", choices=(*SUPPORTED_LEVELS, "a1"), help="Level, e.g. a2. Historical a1 requires --output")
+    scope.add_argument("--all", action="store_true", help="Generate the records for A2, B1 and B2. A1 uses the v5 package")
     parser.add_argument(
         "--check",
         action="store_true",
@@ -310,6 +310,8 @@ Related:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.level == "a1" and args.output is None:
+        parser.error("A1 uses plans/a1-plan-v5/. A historical decisions export requires --output.")
     if args.output is not None and args.all:
         parser.error("--output needs --level, not --all")
     try:
