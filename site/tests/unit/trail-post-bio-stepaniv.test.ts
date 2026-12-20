@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
@@ -8,8 +8,12 @@ import sharp from 'sharp';
 import { expect, test } from 'vitest';
 import original from '../../src/data/bio/entries/olena-stepaniv/entry.json';
 import people from '../../src/data/bio/people.json';
+import series from '../../src/data/bio/series.json';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
+import {
+  GET as getMarkdown,
+  getStaticPaths as markdownPaths,
+} from '../../src/pages/bio/[person].md';
 import { GET as getLlmsTxt } from '../../src/pages/llms.txt';
 import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
 import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
@@ -18,29 +22,79 @@ const slug = 'olena-stepaniv';
 const story = storySchema.parse(original);
 const digest = (data: unknown) => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 
-test('Stepaniv cannot lose her roster number or leak into published pages, Markdown or llms.txt (defect class: stepaniv_draft_leak)', async () => {
+const htmlPath = '/bio/olena-stepaniv/';
+const markdownPath = '/bio/olena-stepaniv.md';
+
+function expectPublicSources(text: string) {
+  expect(text).not.toMatch(
+    /(?:\b|_)[cs]\d{4}\b|\b[\da-f]{8}_[cs]|\b\d+-klas-|uni-istoriya-|antonenko-davydovych-|slovnyk\.me|Мовні свідчення|ідентифікатори записів|[Рр]ядки\s+\d|(?:УЛІФ|СУМ-20|ВЕСУМ)|№\s*\d{4,}/u,
+  );
+  expect(text).not.toMatch(
+    /(?<!\p{L})(?:Я[ЛРСТД]|РД|ГЛ|ГД|УЛЕ|ВЩ|ВС)(?!\p{L})|(?<!\p{L})[ЕЛРСІЖПДУГФХКТМВЩ],\s*(?:\d|с\.)/u,
+  );
+  expect(text).toContain('Львівський краєвид');
+  expect(text).toContain('Лісовичі');
+  expect(text).toContain('Лисовичі');
+  expect(text).not.toMatch(/Примітка 5 подає|покажчику місць|Докази? \d|Чого ми досі не знаємо/);
+}
+
+// І, У and В also introduce ordinary sentences. Flag them in citation contexts.
+function expectNoSourceCodes(questions: string) {
+  expect(questions).not.toMatch(
+    /(?<!\p{L})(?:[ЕЛРСЖПДГФХКТМЩ]|[ІУВ](?=,|\.| — | (?:називає|подає|пише|згадує)))(?!\p{L})/u,
+  );
+}
+
+test('published Stepaniv appears in reading order, on both routes and in llms.txt (defect class: stepaniv_missing_publication)', async () => {
   expect(original).toMatchObject({
-    published: false,
+    published: true,
     person: 121,
     title: 'Олена Степанів',
     era: 'quiet',
   });
   expect(people).toContainEqual({ n: 121, name: original.title });
-  expect(catalog().entries.some((entry) => entry.person === 121 || entry.slug === slug)).toBe(
-    false,
-  );
-  expect(getStaticPaths().map((route) => route.params.person)).not.toContain(slug);
-  expect(markdownPaths().map((route) => route.params.person)).not.toContain(slug);
-  const response = await getLlmsTxt({} as Parameters<typeof getLlmsTxt>[0]);
+  expect(series.order.filter((n) => [76, 121, 165].includes(n))).toEqual([76, 121, 165]);
+  const root = 'src/data/bio/entries';
+  const published = new Map<number, string>();
+  for (const dir of readdirSync(root)) {
+    const data = JSON.parse(readFileSync(join(root, dir, 'entry.json'), 'utf8'));
+    if (data.published) published.set(data.person, dir);
+  }
+  const expected = series.order.flatMap((id) => published.get(id) ?? []);
+  const { entries } = catalog();
+  expect(entries.map((entry) => entry.slug)).toEqual(expected);
+  const position = expected.indexOf(slug);
+  expect(position).toBeGreaterThan(0);
+  expect(entries[position]).toMatchObject({ person: 121, slug, title: original.title });
+  expect(entries[position - 1].next?.href).toBe(htmlPath);
+  const next = expected[position + 1];
+  expect(entries[position].next?.href).toBe(next && '/bio/' + next + '/');
+
+  const page = getStaticPaths().find((route) => route.params.person === slug);
+  const twin = markdownPaths().find((route) => route.params.person === slug);
+  expect(page?.props.story.person).toBe(121);
+  expect(twin?.props.story.person).toBe(121);
+  const response = await getMarkdown(twin as unknown as Parameters<typeof getMarkdown>[0]);
   expect(response.status).toBe(200);
-  const index = await response.text();
-  expect(index).not.toContain(slug);
-  expect(index).not.toContain(story.title);
-  // CI builds before Vitest. A source-only run still checks both routes and the live index above.
+  const md = await response.text();
+  expect(md).toContain('# ' + original.title);
+  expect(md).toContain(htmlPath);
+  expect(md.match(/^#{2,3} Словник$/gm)).toHaveLength(1);
+  expect(md.match(/25\. Докір товаришок\./g)).toHaveLength(1);
+  const questions = md.split('## Що залишилося невідомим')[1].split('## Що залишилося сьогодні')[0];
+  expectNoSourceCodes(questions);
+  expectPublicSources(md);
+
+  const indexResponse = await getLlmsTxt({} as Parameters<typeof getLlmsTxt>[0]);
+  expect(indexResponse.status).toBe(200);
+  const index = await indexResponse.text();
+  const line = index.split('\n').find((row) => row.includes('[' + original.title + ']'));
+  expect(line).toContain(markdownPath);
+  expect(line).toContain(htmlPath);
   if (existsSync('dist')) {
     expect(readFileSync('dist/llms.txt', 'utf8')).toBe(index);
-    expect(existsSync(`dist/bio/${slug}.md`)).toBe(false);
-    expect(existsSync(`dist/bio/${slug}`)).toBe(false);
+    expect(readFileSync('dist' + markdownPath, 'utf8')).toBe(md);
+    expectPublicSources(readFileSync('dist' + htmlPath + 'index.html', 'utf8'));
   }
 });
 
@@ -54,23 +108,17 @@ test('Stepaniv retains the approved prose, chapter breaks and glossary definitio
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
   expect(prose).toHaveLength(296);
-  expect(digest(prose)).toBe('a7954726d7197fddd739521308f5f4ae8f74fc9a94ee249d80d75e97bf94d9b8');
+  expect(digest(prose)).toBe('927fda725c86fda6877f3710ef107f81f70e1b02f23c2cdb473b46f6ec9c0531');
   expect(story.glossary).toHaveLength(18);
   expect(digest(story.glossary)).toBe(
-    '54b5b3f45e3740643dc76be6e5ec92fff8bc503a1a60cd1f2b07212ee69f989e',
+    '47f963aca0ff1bdf1193b0960ba44b3ae17186ef60e1e50927671805b771b206',
   );
   expect(story.years).toHaveLength(15);
   expect(story.family.list).toHaveLength(8);
   expect(story.world).toHaveLength(5);
-  expect(story.witness).toHaveLength(12);
-  expect(story.sources.map((source) => source.id)).toEqual([
-    'ev0',
-    'ev1',
-    'ev3',
-    'ev8',
-    'glossary',
-    'credit',
-  ]);
+  expect(story.witness).toHaveLength(6);
+  expect(story.unknown.match(/<li>/g)).toHaveLength(8);
+  expect(story.sources.map((source) => source.id)).toEqual(['ev0', 'ev1', 'ev3', 'credit']);
   expect(JSON.stringify(original)).not.toMatch(
     /\b(?:verify|query|check|search)_[a-z_]+\b|\b[\w-]+\.txt\b/,
   );
@@ -80,7 +128,7 @@ test('Stepaniv’s dated stops select the correct drawing and leave uncertain lo
   expect(story.maps).toHaveLength(2);
   expect(story.stops).toHaveLength(54);
   expect(digest(story.stops)).toBe(
-    '85adebb433eb7b9bfd4196d76845e3fd03fe2e921f97fc40c05d5e9168165749',
+    '9a965e4a111a93955d9a5bfee4c46900f3814d17981023cae0617da9ecfe0fdf',
   );
   for (const stop of story.stops) {
     if (stop.pin < 0) expect(stop.approx).toBe(true);
@@ -90,16 +138,44 @@ test('Stepaniv’s dated stops select the correct drawing and leave uncertain lo
 
 test('Each Stepaniv footnote opens its own evidence and exercise controls have targets (defect class: stepaniv_broken_reader_references)', async () => {
   const container = await AstroContainer.create();
-  const html = await container.renderToString(PersonPage, { props: { story } });
+  const route = getStaticPaths().find((path) => path.params.person === slug)!;
+  const html = await container.renderToString(PersonPage, { props: route.props });
+  expectPublicSources(html);
   const window = new Window();
   try {
     const doc = window.document;
     doc.write(html);
     const notes = doc.querySelectorAll('.par .fn');
     expect(notes).toHaveLength(296);
+    const evidence = [...doc.querySelectorAll('#ev1 div[id^="e"]')];
+    expect(evidence).toHaveLength(154);
+    for (const [i, block] of evidence.entries()) {
+      expect(block.id).toBe('e' + (i + 1));
+      expect(block.querySelector('strong')?.textContent).toMatch(
+        new RegExp('^' + (i + 1) + '\\. '),
+      );
+      const backLinks = block.querySelectorAll('.back a');
+      expect(backLinks.length).toBeGreaterThan(0);
+      for (const back of backLinks) {
+        const paragraph = Number(back.getAttribute('href')?.slice(2));
+        expect(notes[paragraph - 1]?.getAttribute('data-e')?.split(',')).toContain(String(i + 1));
+      }
+    }
     for (const [i, note] of notes.entries()) {
-      expect(note.getAttribute('data-e')).toBe(String(i + 1));
-      expect(doc.querySelector(`#ev1 #e${i + 1} .back`)?.getAttribute('href')).toBe(`#a${i + 1}`);
+      const refs = note.getAttribute('data-e')!.split(',');
+      expect(note.getAttribute('href')).toBe('#e' + refs[0]);
+      for (const ref of refs) {
+        expect(doc.querySelector(`#ev1 #e${ref} .back a[href="#a${i + 1}"]`)).toBeTruthy();
+      }
+    }
+    expect(doc.querySelector('#ev3 a[href="#e44"]')?.textContent).toBe('примітці 44');
+    expect(doc.querySelector('#e44')?.textContent).toMatch(/Лисовичі й Лісовичі/);
+    expect(doc.querySelector('#e152')?.textContent).toContain('Скінчилося!');
+    expectNoSourceCodes(doc.querySelector('#open')!.textContent);
+    for (const image of [story.opening, ...story.pictures]) {
+      expect(doc.querySelector(`img[src="${image.file}.webp"]`)?.getAttribute('srcset')).toContain(
+        image.file + '@2x.webp 2x',
+      );
     }
     expect(doc.querySelectorAll('#practice section')).toHaveLength(3);
     expect(doc.querySelectorAll('#practice [data-reveal]')).toHaveLength(1);
@@ -120,7 +196,7 @@ test('Stepaniv photographs keep both WebP sizes and their credits (defect class:
     ['rada', 338, 195],
     ['lychakiv', 512, 355],
   ]);
-  const files = imagesFor({ ...story, slug, person: original.person, published: true });
+  const files = imagesFor(catalog().entries.find((entry) => entry.slug === slug)!);
   expect(files).toHaveLength(6);
   for (const [i, photo] of photos.entries()) {
     expect(photo.credit).toContain('commons.wikimedia.org/wiki/File:');
@@ -134,6 +210,11 @@ test('Stepaniv photographs keep both WebP sizes and their credits (defect class:
     for (const scale of [1, 2]) {
       const file = files[2 * i + scale - 1];
       const meta = await sharp(join('src/data/bio/entries', slug, file)).metadata();
+      if (existsSync('dist')) {
+        expect(readFileSync('dist' + htmlPath + file)).toEqual(
+          readFileSync(join('src/data/bio/entries', slug, file)),
+        );
+      }
       expect(meta).toMatchObject({
         format: 'webp',
         width: photo.width * scale,
