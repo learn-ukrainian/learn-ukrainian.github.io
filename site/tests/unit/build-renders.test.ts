@@ -413,4 +413,14 @@ describe('Astro build renders all pages', () => {
       expect(html).toContain('url=/');
     }
   });
+
+  // Defect class: home_page_missing_google_site_verification_meta (#14131 AC-02).
+  it('emits the Google Search Console verification meta tag in the built home page head', () => {
+    const homeHtml = readFileSync(join(STARLIGHT_DIR, 'dist', 'index.html'), 'utf-8');
+    const headMatch = homeHtml.match(/<head>([\s\S]*?)<\/head>/i);
+    expect(headMatch).not.toBeNull();
+    expect(headMatch![1]).toMatch(
+      /<meta\s+name="google-site-verification"\s+content="6k4x4JikPHSL3eiMTEwmg3ZB6lOTKvwTYMdACIenZpU"\s*\/?>/,
+    );
+  });
 });
