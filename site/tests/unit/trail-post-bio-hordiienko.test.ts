@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
@@ -51,7 +52,7 @@ test('person 49 cannot drop out between Sirko and Skovoroda or lose either route
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '515bdbbff86becc8e6f244895dc34fa55d0df366e0af9e513c55ecef45900f4f',
+    'c37980eb8fbbf83e3c5dd2c81b144f2d8edb36df9712427c456b6521accc3661',
   );
   const route = markdownPaths().find((item) => item.params.person === slug);
   expect(route?.props.story.person).toBe(49);
@@ -74,6 +75,9 @@ test('HTML must not expose editorial IDs or point readers at a missing or mismat
     const doc = window.document;
     doc.write(html);
     expect(doc.querySelector('h1')?.textContent).toBe('Кость Гордієнко');
+    expect(doc.querySelector('.front figcaption')?.textContent).toBe(
+      'Надмогильний хрест Костя Гордієнка на Кам’янській Січі · Віктор Сердюк, 2007 · CC BY-SA 3.0',
+    );
     // Keep note numbers separate from years at the start of the next paragraph.
     const walker = doc.createTreeWalker(doc.querySelector('main')!, window.NodeFilter.SHOW_TEXT);
     const text: string[] = [];
@@ -95,15 +99,33 @@ test('HTML must not expose editorial IDs or point readers at a missing or mismat
   }
 });
 
+test('neither density may substitute Yerofiiovych’s cross under Hordiienko’s caption', () => {
+  // Both Commons titles name Hordiienko. Keep the pair checked against the inscription.
+  const dir = join('src/data/bio/entries', slug);
+  expect(story.opening.file).toBe('cross');
+  expect(story.opening.credit).toBe(story.opening.caption);
+  expect(
+    ['cross.webp', 'cross@2x.webp'].map((file) =>
+      createHash('sha256')
+        .update(readFileSync(join(dir, file)))
+        .digest('hex'),
+    ),
+  ).toEqual([
+    '050a296ca2b22f5dbbf61c987f177001c424ad537502a71a9e87540727f9e3cb',
+    'baf864af9ea7c6cbcfc97ea9d5af427d1f7f012a1d5c234e621ba2be5b22ffea',
+  ]);
+});
+
 test('missing author, licence or incorrectly scaled WebP breaks an illustration pair', async () => {
   const files = imagesFor({ ...story, slug, published: true, person: 49 });
   expect(files).toHaveLength(6);
-  const authors = ['Kosteckiy19', 'Håkan Henriksson', 'Володимир Дзюбак'];
+  const authors = ['Віктор Сердюк', 'Håkan Henriksson', 'Володимир Дзюбак'];
+  const licences = ['CC BY-SA 3.0', 'CC BY 3.0', 'CC BY-SA 4.0'];
   for (const [i, image] of [story.opening, ...story.pictures].entries()) {
     expect(image.credit).toContain('https://commons.wikimedia.org/wiki/File:');
     expect(image.credit).toContain(authors[i]);
     expect(image.credit).toMatch(/, 20\d\d · <a href="https:\/\/creativecommons\.org\/licenses\//);
-    expect(image.credit).toContain(i === 1 ? 'CC BY 3.0' : 'CC BY-SA 4.0');
+    expect(image.credit).toContain(licences[i]);
     for (const scale of [1, 2]) {
       const file = join('src/data/bio/entries', slug, files[2 * i + scale - 1]);
       expect(await sharp(file).metadata()).toMatchObject({
