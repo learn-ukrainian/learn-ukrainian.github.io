@@ -1801,8 +1801,9 @@ def test_high_risk_opus_pin_is_still_admitted(profile):
 
 
 def test_advisory_resolution_is_outside_the_formal_high_risk_rule():
-    inputs = ResolverInputs(author_model="gpt-6.2-sol", risk="high", formal_review=False, claude_account=HOST_ACCOUNT)
-    assert not (evaluate_candidate(OUTSIDE_HIGH_RISK, inputs).reason or "").startswith(_HIGH_RISK_RULE)
+    """Defect class: the formal high-risk reviewer list is applied to an advisory evaluation."""
+    inputs = ResolverInputs(author_model="grok-4.7", risk="high", formal_review=False, claude_account=HOST_ACCOUNT)
+    assert evaluate_candidate(OUTSIDE_HIGH_RISK, inputs).status == "eligible"
 
 
 @pytest.mark.parametrize("risk", ["low", "medium", "high"])
