@@ -760,6 +760,28 @@ entries:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/folk"}
     content_searchable: true
 
+  - id: research-a1
+    kind: doc_family
+    paths: [docs/research/a1/**]
+    purpose: Dated research notes for A1 lessons, such as the audio sources available for a lesson, written for the lesson author.
+    keywords: [A1 research, lesson audio sources, Anna Ohoiko, Yabluko, A1 lesson notes]
+    lifecycle: active
+    owner: curriculum-upgrade
+    query:
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/a1"}
+    content_searchable: true
+
+  - id: research-history
+    kind: doc_family
+    paths: [docs/research/history/**]
+    purpose: Research and review documents for the HIST seminar history design, including independent checks of design versions against their cited passages.
+    keywords: [history design, HIST seminar, design check, North Star, passage verification]
+    lifecycle: active
+    owner: seminars-cross
+    query:
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/history"}
+    content_searchable: true
+
   - id: research-dataset-notes
     kind: doc_family
     paths: [docs/research/*]
