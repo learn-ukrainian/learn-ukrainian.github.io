@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { afterAll, expect, test } from 'vitest';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
 import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
+import { renderBiographyMarkdown } from '../../src/trail-post/bio/markdown';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
 import original from '../../src/data/bio/entries/vasyl-stus/entry.json';
@@ -139,6 +140,53 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
   expect(story.witness).toHaveLength(6);
   expect(story.sources).toHaveLength(11);
   expect(story.era).toBe('madder');
+});
+
+test('Stus HTML and Markdown do not leak editorial labels, source codes, record IDs or file names', async () => {
+  const route = getStaticPaths().find(({ params }) => params.person === 'vasyl-stus')!;
+  const container = await AstroContainer.create();
+  const doc = parseHtml(await container.renderToString(PersonPage, { props: route.props }));
+  // Keep table cells and paragraphs separate even where Astro emits adjacent tags.
+  for (const block of doc.querySelectorAll('p, li, th, td, summary, h2, h3')) {
+    block.before('\n');
+    block.after('\n');
+  }
+  const markdown = renderBiographyMarkdown(route.props.story);
+
+  function leaks(rendered: string) {
+    // Link destinations can contain filenames. Check the visible labels, outside quotations.
+    const text = rendered
+      .replace(/\]\(https?:\/\/\S+\)/g, ']')
+      .replace(/«(?:[^«»\n]|«[^«»\n]*»)*»|“[^”\n]*”|"[^"\n]*"/g, '…')
+      .replaceAll('|', '\n')
+      .replace(/[*`]/g, '');
+    const labels =
+      /(?<!\p{L})(?:[Дд]оказ(?:и|у|і|ів|ах)?\s+\d+|[ЗДРМЦ]\d+)(?!\p{L})|^[ \t]*(?:Докази[ \t]*$|Л\.(?![ \t]*\p{Lu}))/gmu;
+    // Allow initials and page numbers. А, В, І, О and У are also ordinary words.
+    const codes =
+      /(?<![\p{L}\d])(?:УП|[БДМСНГШП]|[АВІОУ](?=[,.]|[ \t]+(?:0\d{3}|—|і |та |підтверджує|дає)|[ \t]*$))(?![\p{L}\d]|\.[ \t]*[\p{Lu}\d])/gmu;
+    const records =
+      /[a-f0-9]{8}_c\d+|\d+-klas-[\w-]+|ukrlib-[\w-]+|[\w.-]+\.pdf|запис\s+\d{6,}|(?<!\d)0\d{3}(?!\d)|[Бб]ібліотечні записи/gu;
+    const editing =
+      /[Вв]ідкрито звичайну сторінку|повторно відкрит|наданою архівною копією|в оповіді скорочено|епізод перенесено/gu;
+    return [labels, codes, records, editing].flatMap((pattern) =>
+      Array.from(text.matchAll(pattern), (match) => match[0].trim()),
+    );
+  }
+
+  expect(leaks('В. Овсієнко, ч. 1, п. 6, 1985 р. С. 5. «А 0378, Б, Доказ 3»')).toEqual([]);
+  expect(leaks('| Рік | Докази |\n**З8.** Б, Д, А 0378.')).toEqual([
+    'Докази',
+    'З8',
+    'Б',
+    'Д',
+    'А',
+    '0378',
+  ]);
+  for (const [format, text] of Object.entries({ html: doc.body.textContent, markdown })) {
+    expect(text).toContain('Основні джерела');
+    expect.soft(leaks(text), format).toEqual([]);
+  }
 });
 
 test('optional reader schema guards reject dangling evidenceRefs, dual evidence modes and half-linked year rows', () => {
