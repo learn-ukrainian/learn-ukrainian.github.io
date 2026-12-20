@@ -1260,20 +1260,7 @@ Public Monitor endpoints for SQLite FTS5 source corpora, textbook chunks, litera
 
 ## Agent Comms Endpoints — `/api/comms/`
 
-Live activity, batch progress tracking, broker channels, and cleanup. The message, conversation, zombie, stats, health and active-process routes were removed in lu-machinery 0.1.31 (machinery #756).
-
-### `GET /api/comms/live-activity[?minutes=15]`
-
-**What's being built RIGHT NOW** — module-level live feed. The primary endpoint for real-time monitoring.
-
-```bash
-curl -s http://localhost:8765/api/comms/live-activity | python3 -m json.tool
-```
-
-Returns three feeds:
-- `in_progress` — modules with recently updated orchestration state (track, slug, phase, status, age)
-- `recent_completions` — research files created in last hour (track, slug, size_kb)
-- `recent_dispatches` — last 30 broker messages (from, to, task_id, preview)
+Batch progress tracking. The agent inbox is described under Cold-Start Consolidation below. The message, conversation, zombie, stats, health and active-process routes were removed in lu-machinery 0.1.31 (machinery #756).
 
 ### `GET /api/comms/batch-progress`
 
@@ -1295,24 +1282,6 @@ Health logic: `complete` (log says BATCH COMPLETE) > `healthy` (process running 
 ### `GET /api/comms/batch-progress/{track}`
 
 Detailed progress for one track. Includes a timeline of the 20 most recent research files.
-
-### `POST /api/comms/cleanup[?max_age_hours=24]`
-
-Force-ack stale messages and clean orphan PID files. Safe to call anytime.
-
-### `GET /api/comms/by-module/{track}/{slug}`
-
-Full communication trail for a module. All broker messages where `task_id` contains the slug.
-
-```bash
-curl -s http://localhost:8765/api/comms/by-module/a1/reflexive-verbs | python3 -m json.tool
-```
-
-Returns messages grouped by `task_id` (e.g., `reflexive-verbs-phase-a`, `enrich-reflexive-verbs`) plus a flat list. Shows dispatch history, enrichment calls, repair loops — everything communicated about this module.
-
-### `POST /api/comms/acknowledge/{id}`
-
-Acknowledge a single message by ID.
 
 ---
 
@@ -2665,21 +2634,6 @@ If-None-Match token.
 
 Override the cache directory with `MONITOR_CACHE_DIR=...` for tests
 or alternate checkouts.
-
-### Deprecated endpoints (P3)
-
-These keep working but carry `X-Deprecated: true` + `X-Deprecated-Use`
-+ `Warning: 299` response headers. Migrate to the canonical endpoints
-noted in the header; the deprecated handlers will be removed in a
-future cleanup.
-
-| Deprecated | Replacement |
-|---|---|
-| `GET /api/comms/live-activity` | `GET /api/state/build-status/{track}` (the deprecation header still also names the removed `/api/build/events`) |
-
-The deprecated routes still work for existing dashboards and scripts
-that haven't been updated — the contract is "log a warning and
-migrate", not "break suddenly".
 
 ### Retired endpoints (HTTP 404)
 
