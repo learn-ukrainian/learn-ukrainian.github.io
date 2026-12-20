@@ -10,7 +10,7 @@ const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
     <div class="study">
       <div class="glyph">
         <span lang="uk">{lower}</span>
-        <Sound sound={key} label={'the sound of ' + lower} />
+        {key === 'o' && <Sound sound="o" label="the vowel о" />}
       </div>
       <p>{note}</p>
       <div class="copy">
@@ -29,8 +29,8 @@ const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
   ))}
 </div>
 <div class="case-row">
-  <p>{Astro.props.start === 0 ? 'Here’s each letter in print. Capital first, then lowercase. Both make the same sound.' :
-      Astro.props.start === 2 ? 'A capital can start a label. Here it stands beside its lowercase partner.' :
+  <p>{Astro.props.start === 0 ? 'Each pair shows the capital and lowercase forms of one letter.' :
+      Astro.props.start === 2 ? 'Compare the height of each capital with its lowercase form.' :
       'The lowercase vowel has a tail below the line. Its capital stops on the line.'}</p>
   <div lang="uk"><LetterGrid letters={pair.map(({upper,lower,key}) => ({ upper, lower, sound_type: ['a','o','u'].includes(key) ? 'vowel' : 'consonant' }))} /></div>
 </div>
@@ -41,10 +41,10 @@ const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
     A short line joins them halfway up.<br />
     <b lang="uk">М</b> — Like lowercase <b lang="uk">м</b>, only taller.</p>}
   {Astro.props.start === 2 && <p>
-    <b lang="uk">Т</b> — A longer roof, then a taller leg.<br />
+    <b lang="uk">Т</b> — Draw a horizontal bar and a vertical stem.<br />
     <b lang="uk">О</b> — A tall loop from the top line to the bottom.</p>}
   {Astro.props.start === 4 && <p>
     <b lang="uk">У</b> — Two sloping strokes meet halfway down.
     The second continues down to the line.<br />
-    <b lang="uk">К</b> — A taller back. The two arms still meet halfway down.</p>}
+    <b lang="uk">К</b> — Two diagonals meet halfway down the vertical stroke.</p>}
 </details>

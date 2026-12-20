@@ -1,16 +1,18 @@
 ---
-import '@fontsource/noto-sans/400.css';
-import '@fontsource/noto-sans/700.css';
+import '@fontsource/noto-sans/latin-400.css';
+import '@fontsource/noto-sans/cyrillic-400.css';
+import '@fontsource/noto-sans/latin-700.css';
+import '@fontsource/noto-sans/cyrillic-700.css';
 import Frame from '../../frame/TrailPostA1Frame.astro';
 import { A1_BRAND_ORNAMENT, getOrnamentSymbolId } from '../../art/motifs';
-import YouTubeVideo from '../../../components/YouTubeVideo';
 import Pair from './Pair.astro';
 import Sound from './Sound.astro';
 import TableGame from './TableGame.astro';
-import { alphabet, commons, essential, letters, needs, words } from './lesson';
+import { alphabet, commons, essential, letters, needs, words, type Clip } from './lesson';
 import '../reader.css';
 import './lesson.css';
 
+const yabluko = Object.values(import.meta.glob<Clip[]>('./yabluko/clips.ts', { eager: true, import: 'yabluko' })).flat();
 const title = 'A place at the table';
 const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof typeof words]][];
 ---
@@ -28,88 +30,69 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
     <main id="reading" class="tp-main" tabindex="-1">
       <article class="tp-lesson-page">
         <header class="tp-lesson-header">
-          <div class="eyebrow">First reading &nbsp; / &nbsp; About 28 minutes solo</div>
+          <div class="eyebrow">First reading &nbsp; / &nbsp; About 28 minutes</div>
           <h1>{title}</h1>
-          <p>Two guests, two seats. You’ll write the cards.</p>
+          <p>Learn six letters and read five words for mom, dad, here, there and yes.</p>
         </header>
         <div class="tp-reader">
           <section aria-labelledby="song">
-            <p class="lead" id="song">What makes a song Ukrainian? It could be written by an American. What matters is that the words are Ukrainian.</p>
+            <p class="lead" id="song">A song written in Ukrainian is a Ukrainian song, wherever the songwriter comes from.</p>
             <small><a href="#books">V. Kryshchenko · English paraphrase</a></small>
             <details>
               <summary>A thousand years in the history of a European language</summary>
               <small>English paraphrases · language and history</small>
-              <p>Where does Ukrainian live today?
-                The Zabolotnyi textbook mentions education, science, the press and television.</p>
-              <p>Haluzynska and Naumenko describe Taras Shevchenko’s contribution.
-                He blended everyday speech with other styles.
-                In their account, his work put Ukrainian on a par
-                with Europe’s highly developed languages.</p>
-              <p>Kupchynska and Piletskyi report Yurii Shevelov’s account.
-                He dates the Old Ukrainian period from the mid-eleventh century.
-                That’s roughly a thousand years ago.
-                Its roots reach further back.</p>
-              <small>A note on dates · A language has no single birthday.</small>
+              <p>The Zabolotnyi textbook names some places you’ll encounter Ukrainian, from schools and science labs to newspapers and television.</p>
+              <p>Haluzynska and Naumenko describe how Taras Shevchenko drew on everyday speech for words and expressions.
+                He also brought together literary, folk and borrowed elements. They credit him with putting Ukrainian on a par with Europe’s highly developed literary languages.</p>
+              <p>Kupchynska and Piletskyi report that Yurii Shevelov dated the start of the Old Ukrainian period to the mid-eleventh century, roughly a thousand years ago. The language has earlier roots.</p>
             </details>
           </section>
 
           <section id="first">
-            <p>You’ll need a pencil, scrap paper and two blank cards.
-              The times are a guide. Extra turns can wait.</p>
-            <small><a href="#teacher">For teachers · materials and voice cues</a> · One sitting or two, with a break after part three.</small>
+            <p>You’ll need a pencil, scrap paper and two blank cards. Extra practice is optional.</p>
+            <small>You can split this lesson after Part 3. <a href="#teacher">Using this lesson in class</a></small>
             <div class="eyebrow">01 &nbsp; / &nbsp; 4 minutes</div>
-            <h2>A vowel and a hum</h2>
-            <p>Imagine that song playing as you set the table.
-              One card is for mom, one for dad.</p>
-            <p>“Play” gives you the sound. The English hints are approximate.
-              “Pen strokes” shows the path.
-              Your finger can trace the pale letter on screen.
-              Then your pencil makes a fresh one on paper.</p>
+            <h2>First card · mom</h2>
+            <p>Use “Pen strokes” to see how to print each letter. Trace the pale copy, then write the letter on paper without looking.</p>
             <Pair start={0} />
             <div class="blend">
-              <div><p>Your finger slides from <b lang="uk">м</b> to <b lang="uk">а</b>.
-                Your voice follows in one beat, <b lang="uk">ма</b>.</p>
-                <Sound sound="ma" label="the first beat ма" /></div>
-              <div><p>Twice in a row, <b lang="uk">ма · ма</b> becomes <strong lang="uk">ма́ма</strong> — mom.</p>
+              <div><p>Read the two letters together as one syllable.</p>
+                <strong lang="uk">м + а → ма</strong></div>
+              <div><p>Repeat the syllable to make the word for mom.</p>
+                <strong lang="uk">ма · ма → ма́ма</strong>
                 <Sound sound="mom" label="mom" /></div>
             </div>
-            <p>One vowel sound makes one syllable, or beat.
-              The little mark shows which beat stands out.
-              Here it’s the first one.
-              That’s stress. We’ll leave the mark off the cards.</p>
-            <p><strong>Your first card</strong> · <b lang="uk">мама</b> — mom, in your own print.
-              Do the two halves look alike?</p>
+            <p>Each syllable has one vowel sound. The mark above the first vowel shows stress.
+              Listen for the stronger first syllable. Leave the mark off your card.</p>
+            <p><strong>Card 1</strong> · Print <b lang="uk">мама</b> (mom).</p>
           </section>
 
           <section id="second">
             <div class="eyebrow">02a &nbsp; / &nbsp; 5 minutes</div>
-            <h2>Another card, a different ending</h2>
+            <h2>Second card · dad</h2>
             <Pair start={2} />
             <div class="question" data-choice="а">
-              <h3>Which letter matches the sound?</h3>
-              <Sound sound="a" label="the mystery vowel" exercise />
-              <details><summary>Clue without audio</summary><p>It’s the vowel you used twice on card one.</p></details>
+              <h3>Which vowel do you hear twice?</h3>
+              <Sound sound="mom" label="the first card" exercise />
+              <details><summary>Clue without audio</summary><p>Look at the second and fourth letters on your first card.</p></details>
               <div class="options">
                 <button data-answer="о"><b lang="uk">о</b> · choice 1</button>
                 <button data-answer="а"><b lang="uk">а</b> · choice 2</button>
               </div>
               <p data-result role="status"></p>
-              <p hidden data-hint>The loop alone is <b lang="uk">о</b>. The vowel in <b lang="uk">ма</b> has a stem. Another listen?</p>
-              <p hidden data-right>Yes. The oval with a stem is <b lang="uk">а</b>, the vowel in <b lang="uk">ма</b>.</p>
+              <p hidden data-hint>The loop alone is <b lang="uk">о</b>. Look for the oval with a vertical stroke.</p>
+              <p hidden data-right>Both syllables in <b lang="uk">мама</b> (mom) use <b lang="uk">а</b>.</p>
             </div>
-            <p>Now <b lang="uk">т</b> starts both beats. Only the vowel changes.</p>
+            <p>In the word for dad, both syllables start with <b lang="uk">т</b>. The vowel changes.</p>
             <div class="blend">
-              <div><p><strong lang="uk">та</strong> — the first beat</p><Sound sound="ta" label="the first beat та" /></div>
-              <div><p><strong lang="uk">то</strong> — the last beat</p><Sound sound="to" label="the last beat то" /></div>
+              <div><p><strong lang="uk">та</strong> — first syllable</p></div>
+              <div><p><strong lang="uk">то</strong> — second syllable</p></div>
               <div><p><strong lang="uk">та́то</strong> — dad</p><Sound sound="dad" label="dad" /></div>
             </div>
-            <p>The first beat stands out again.</p>
-            <p><strong>Your second card</strong> · <b lang="uk">тато</b> — dad, in your own print.
-              A good moment to put the pencil down.</p>
+            <p>The stress falls on the first syllable. The final <b lang="uk">о</b> stays clear even without stress.</p>
+            <p><strong>Card 2</strong> · Print <b lang="uk">тато</b> (dad).</p>
             <h3>Two cards side by side</h3>
-            <p>Here on screen, both words start with a capital.
-              Your cards can stay as they are.
-              Which card goes with each word?</p>
+            <p>Match your cards to these words. Each starts with a capital letter.</p>
             <div class="bare new-print" lang="uk"><b>Тато</b> &nbsp; <b>Мама</b></div>
             <details><summary>The last letter · answer and sound</summary>
               <p>Dad comes first. The last <b lang="uk">о</b> is a loop.</p>
@@ -118,21 +101,17 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <Sound sound="mom" label="mom" />
             </details>
             <details><summary>Extra turn · both cards from memory</summary>
-            <p>One last reading before the cards go face down.<br />
-              <b lang="uk">мама</b> — mom · <b lang="uk">тато</b> — dad.</p>
-            <p>With both cards face down, can you print both words from memory?</p>
-            <p>Cards face up again. Do all the letters match?
-              One word repeats a beat. The other changes its vowel.</p>
+            <p>Read both cards once, turn them face down and print both words from memory.
+              Turn them over and check the vowels.</p>
             </details>
-            <details><summary>Extra turn · three beats to read</summary>
-              <p>These are separate beats. What do they sound like out of order?</p>
+            <details><summary>Extra practice · three syllables</summary>
+              <p>Read each syllable and find it on one of your cards.</p>
               <div class="bare new-print" lang="uk"><b>то</b> · <b>ма</b> · <b>та</b></div>
-              <details><summary>Each beat in turn</summary>
-                <p>Dad’s last beat, mom’s first beat, dad’s first beat.</p>
+              <details><summary>Check the order</summary>
                 <div class="strip">
-                  <div><b lang="uk">то</b> · last in dad<Sound sound="to" label="the last beat of dad" /></div>
-                  <div><b lang="uk">ма</b> · first in mom<Sound sound="ma" label="the first beat of mom" /></div>
-                  <div><b lang="uk">та</b> · first in dad<Sound sound="ta" label="the first beat of dad" /></div>
+                  <div><b lang="uk">то</b> · last in dad</div>
+                  <div><b lang="uk">ма</b> · both syllables in mom</div>
+                  <div><b lang="uk">та</b> · first in dad</div>
                 </div>
               </details>
             </details>
@@ -142,97 +121,80 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
             <div class="eyebrow">02b &nbsp; / &nbsp; 3 minutes</div>
             <h2>The last two letters</h2>
             <Pair start={4} />
-            <div>
-              <div class="question" data-choice="у">
-                <h3>Which vowel matches the voice?</h3>
-                <Sound sound="u" label="the mystery sound" exercise />
-                <details><summary>Clue without audio</summary><p>It’s the vowel you hear in “food”.</p></details>
-                <div class="options">
-                  <button data-answer="о"><b lang="uk">о</b> · choice 1</button>
-                  <button data-answer="у"><b lang="uk">у</b> · choice 2</button>
-                </div>
-                <p data-result role="status"></p>
-                <p hidden data-hint>The loop is the last vowel in <b lang="uk">тато</b> — dad.
-                  Which vowel sounds closer to the one in “food”?</p>
-                <p hidden data-right>Yes. The vowel with a tail is <b lang="uk">у</b>.
-                  The loop is <b lang="uk">о</b>, the last sound in <b lang="uk">тато</b> — dad.</p>
-              </div>
-            </div>
-            <details><summary>One more sound · an extra listening turn</summary>
-            <div class="question" data-choice="к">
-              <h3>Which letter do you hear?</h3>
-              <Sound sound="k" label="one of the two new sounds" exercise />
-              <details><summary>Clue without audio</summary><p>It’s the short sound in the middle of “sky”.</p></details>
+            <div class="question" data-choice="о">
+              <h3>Which vowel ends the word?</h3>
+              <Sound sound="dad" label="the recorded word" exercise />
+              <details><summary>Clue without audio</summary><p>Look at the last letter on your second card.</p></details>
               <div class="options">
-                <button data-answer="к"><b lang="uk">к</b> · choice 1</button>
+                <button data-answer="о"><b lang="uk">о</b> · choice 1</button>
                 <button data-answer="у"><b lang="uk">у</b> · choice 2</button>
               </div>
               <p data-result role="status"></p>
-              <p hidden data-hint>The tail belongs to the vowel in “food”.
-                Does this sound last, or stop short?</p>
-              <p hidden data-right>Yes, <b lang="uk">к</b> has a straight back and two arms. That short sound is like the k in “sky”.
-                The vowel <b lang="uk">у</b> has a tail.</p>
+              <p hidden data-hint>The lowercase letter <b lang="uk">у</b> extends below the line. Look for a closed oval.</p>
+              <p hidden data-right>The last vowel in <b lang="uk">тато</b> (dad) is <b lang="uk">о</b>.</p>
             </div>
-            </details>
           </section>
 
           <section id="strip">
             <div class="eyebrow">03 &nbsp; / &nbsp; 6 minutes</div>
             <h2>Two seats at the table</h2>
-            <p>Two circles mark the seats.
-              One has stripes. One is plain.
-              Playing alone? The screen supplies both.</p>
-            <p>The striped seat is beside you. The plain one is across the table.
-              In pairs, you sit side by side.
-              That way you share the same “here”.</p>
+            <p>Two circles mark the seats. The striped one is beside you. The plain one is across the table.</p>
             <div class="blend">
               <div><p><strong lang="uk">тут</strong> — here</p><Sound sound="here" label="here" />
                 <p class="sweep"><b lang="uk">т</b> → <b lang="uk">у</b> → <b lang="uk">т</b></p>
-                <p>The middle vowel sounds like the one in “food”.
-                  Three sounds blend into one beat.</p></div>
+                <p>The same letter comes before and after the vowel.</p></div>
               <div><p><strong lang="uk">там</strong> — there</p><Sound sound="there" label="there" />
-                <p>After <b lang="uk">та</b> comes the hum <b lang="uk">м</b>. That’s the seat across the table.</p></div>
+                <p class="sweep"><b lang="uk">т</b> → <b lang="uk">а</b> → <b lang="uk">м</b></p>
+                <p>Use this word for the seat across the table.</p></div>
             </div>
-            <p><strong>Two paper tiles</strong> · One piece of scrap paper, folded and torn in half.
-              Each half gets one word. <b lang="uk">тут</b> — here on one, <b lang="uk">там</b> — there on the other.
-              Which letter comes last on each tile?</p>
-            <h3>A word you can build</h3>
-            <p>You already have all the sounds for “yes”.
-              The first two letters are <b lang="uk">та</b>, as in <b lang="uk">там</b> — there.
-              The last sound is <b lang="uk">к</b>, like the k in “sky”.</p>
-            <p>Your voice first, then the recording. How will it sound?</p>
-            <div class="bare new-print"><b lang="uk">так</b> · your turn</div>
+            <p><strong>On paper</strong> · Tear a sheet in half. Print <b lang="uk">тут</b> (here) on one piece and <b lang="uk">там</b> (there) on the other.</p>
+            <h3>Read the word for “yes”</h3>
+            <p>Take <b lang="uk">та</b> from <b lang="uk">там</b> (there) and add <b lang="uk">к</b>.
+              Read the word aloud, then play the recording.</p>
+            <div class="bare new-print"><b lang="uk">так</b> · yes</div>
             <Sound sound="yes" label="yes" />
+            <details><summary>Extra listening · here or yes?</summary>
+              <div class="question" data-choice="yes">
+                <h3>Which word do you hear?</h3>
+                <Sound sound="yes" label="one of two words" exercise />
+                <details><summary>Clue without audio</summary><p>This word confirms an answer.</p></details>
+                <div class="options">
+                  <button data-answer="here"><b lang="uk">тут</b> · choice 1</button>
+                  <button data-answer="yes"><b lang="uk">так</b> · choice 2</button>
+                </div>
+                <p data-result role="status"></p>
+                <p hidden data-hint>The word for “here” has matching first and last letters. Listen to the ending again.</p>
+                <p hidden data-right><b lang="uk">так</b> means “yes”. It ends in <b lang="uk">к</b>.</p>
+              </div>
+            </details>
             <div class="question" data-choice="там">
               <h3>Three words, three endings</h3>
               <p>Which word matches the recording?</p>
               <Sound sound="there" label="one of the three endings" exercise />
-              <details><summary>Clue without audio</summary><p>You can hum the last sound with your lips closed.</p></details>
+              <details><summary>Clue without audio</summary><p>Choose the word for the seat across the table.</p></details>
               <div class="options">
                 <button data-answer="тут"><b lang="uk">тут</b> · word 1</button>
                 <button data-answer="там"><b lang="uk">там</b> · word 2</button>
                 <button data-answer="так"><b lang="uk">так</b> · word 3</button>
               </div>
               <p data-result role="status"></p>
-              <p hidden data-hint>“Here” has matching ends. “Yes” stops short.
-                Which letter gives you the hum?</p>
-              <p hidden data-right>Yes. The hum after <b lang="uk">та</b> gives you <b lang="uk">там</b> — there.
-                With <b lang="uk">к</b> instead, you’d have <b lang="uk">так</b> — yes.</p>
+              <p hidden data-hint>“Here” begins and ends in <b lang="uk">т</b>. “Yes” ends in <b lang="uk">к</b>. Listen for the ending in <b lang="uk">м</b>.</p>
+              <p hidden data-right><b lang="uk">там</b> means “there”. Its last letter is <b lang="uk">м</b>.</p>
             </div>
-            <details><summary>Extra turn · counting beats</summary>
+            <details><summary>Extra practice · counting syllables</summary>
             <div class="question" data-choice="one">
-              <h3>How many beats in <b lang="uk">тут</b> — here?</h3>
-              <p>In <b lang="uk">та́то</b> — dad, two vowels make two beats.</p>
+              <h3>How many syllables in <b lang="uk">тут</b> — here?</h3>
+              <p>In <b lang="uk">та́то</b> — dad, two vowels make two syllables.</p>
               <div class="options">
-                <button data-answer="one">One beat</button>
-                <button data-answer="two">Two beats</button>
+                <button data-answer="one">One syllable</button>
+                <button data-answer="two">Two syllables</button>
               </div>
               <p role="status" data-result></p>
-              <p hidden data-hint>Only the middle sound is a vowel. The two matching sounds frame it. How many vowels do you hear?</p>
-              <p hidden data-right>One beat. Only <b lang="uk">у</b> is a vowel here.</p>
+              <p hidden data-hint>Count the vowels. There is one between the two matching letters.</p>
+              <p hidden data-right>One syllable. Only <b lang="uk">у</b> is a vowel here.</p>
             </div>
             </details>
-            <details><summary>All five words · your voice first, then the recording</summary>
+            <details><summary>Read all five words, then listen</summary>
             <div class="strip">
               {strip.map(([key, card]) => <div>
                 <b lang="uk">{card.marked}</b> — <span>{card.meaning}</span>
@@ -240,28 +202,27 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               </div>)}
             </div>
             </details>
-            <p>Can you read the five words in a new order?</p>
+            <p>Read the five words in a new order.</p>
             <div class="bare new-print" lang="uk"><b>Тато</b> · <b>Тут</b> · <b>Мама</b> · <b>Там</b> · <b>Так</b></div>
             <details><summary>English help and a check</summary>
               <p>Dad · here · mom · there · yes.
-                The three short words starting with a capital <b lang="uk">Т</b> each have one beat.</p>
+                The three short words starting with a capital <b lang="uk">Т</b> each have one syllable.</p>
             </details>
             <details><summary>Extra turn · writing “yes” from memory</summary>
-              <p>Three letters on scrap paper. Which one comes last?</p>
+              <p>Print the three letters on scrap paper, then check the ending.</p>
               <details><summary>My answer</summary>
-              <p><b lang="uk">так</b> — yes. The last letter has a straight back and two arms.</p>
+              <p><b lang="uk">так</b> — yes. The last letter has a vertical stroke and two diagonals.</p>
             </details>
             </details>
             <TableGame>
               <div data-typing>
               <h3>Six keys, one word</h3>
-              <p>The tiles can go face down now.
-                A tap adds a letter. Backspace takes one away.
-                On paper, your finger can point to each key.</p>
+              <p>Turn your paper tiles face down. These six keys follow the Ukrainian keyboard layout.
+                Tap a key to add a letter. Backspace removes the last one. For paper practice, copy the grid below and point to each key in order.</p>
               <details><summary>Paper keyboard and a hint</summary>
-                <p>A small window on a Ukrainian keyboard.
+                <p>These keys keep their usual positions.
                   More keys lie to either side.
-                  Each dot stands for another key.</p>
+                  Each dot marks a key left out of this exercise.</p>
                 <pre class="paper-keys" lang="uk">{'у к · · ·\n · а · · о\n  · м · т'}</pre>
                 <p>In our grid, the bottom row ends with <b lang="uk">т</b>.
                   You’ll need that key twice for “here”.
@@ -269,7 +230,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                   That’s your middle letter.</p>
               </details>
               <div class="keyboard">
-                <label for="practice">Can you type “here” from memory?</label>
+                <label for="practice">Type “here” from memory.</label>
                 <input id="practice" lang="uk" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off" />
                 <div class="keys" lang="uk">
                   {['у','к','а','о','м','т'].map(key => <button type="button" data-key={key}>{key}</button>)}
@@ -280,7 +241,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                 <details><summary>Both words · help and a check for paper</summary>
                   <p><b lang="uk">тут</b> — here. The first and last letters match.</p>
                   <p>For “there”, the first letter stays.
-                    Then <b lang="uk">а</b> as in <b lang="uk">мама</b> — mom, then the hum.</p>
+                    Then <b lang="uk">а</b> as in <b lang="uk">мама</b> — mom, then <b lang="uk">м</b>.</p>
                   <p><b lang="uk">там</b> — there.</p>
                 </details>
               </div>
@@ -289,91 +250,64 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
           </section>
 
           <section id="cards">
-            <h2>Five words to come back to</h2>
-            <p>Each word opens to a short example and a voice.</p>
+            <h2>Word cards</h2>
+            <p>Open a word for an example and its pronunciation.</p>
             {strip.map(([key, card]) => <details>
               <summary><b lang="uk">{card.marked}</b> — {card.meaning}</summary>
               <p>{card.example} <b lang="uk">{card.marked}</b> — {card.meaning}.</p>
               <Sound sound={key} label={card.meaning} />
-              <small>{key === 'mom' || key === 'dad' ? 'Stress on the first beat.' : 'Just one beat.'}
+              {yabluko.filter(clip => clip.word === key).map(clip =>
+                <Sound sound={key} label={card.meaning + ' in Yabluko'} alternate={clip} />)}
+              <small>{key === 'mom' || key === 'dad' ? 'Stress on the first syllable.' : 'One syllable.'}
                 {' '}<a href="#books">Word sources</a></small>
             </details>)}
           </section>
 
-          <section id="sources">
-            <h2 id="teacher">For a shared lesson</h2>
+          <section aria-labelledby="teacher">
+            <h2 id="teacher">Teacher-guided practice</h2>
             <details>
-              <summary>Teacher’s guide · one screen or none</summary>
-              <p>The times allow for one pass through the main activities.
-                A mixed-age class can take two sessions.
-                Parts one to three make the first.
-                Parts four and five start fresh the next day.</p>
-              <p>Each learner needs a pencil, scrap paper and two cards.
-                A sheet torn in half gives two paper tiles.
-                The seat words go on these in part three.
-                Two paper circles mark the seats, one striped, one plain.
-                Before class, the recordings give you a sound check.
-                “Slower” helps with the short sounds.
-                The family can be imaginary.
-                The teacher sits beside a learner to model one turn.
-                Then pairs play side by side, sharing the same “here”.</p>
-              <p>With one screen, the teacher can play each clip.
-                Without one, the board takes its place.
-                The teacher draws a large letter and a faint copy.
-                A space beside them is for the learner’s own letter.
-                A finger can follow the path in the air.
-                For the handwriting match, three joined downstrokes stand for <b lang="uk">т</b>.
-                The teacher writes the word from the cue list that way.
-                Each learner holds up the matching printed card.
-                For typing, the board shows three rows of keys.
-                Each learner can copy the grid on paper.</p>
-              <h3>Voice cues in order</h3>
-              <ul>
-                <li>02a · Mystery vowel <b lang="uk">а</b> — the first vowel.
-                </li>
-                <li>02b · The mystery vowel <b lang="uk">у</b> — the vowel with a tail.
-                  Extra listening turn <b lang="uk">к</b> — the short sound.</li>
-                <li>03 · Endings <b lang="uk">там</b> — there.
-                  For the tiles, <b lang="uk">тут</b> — here.
-                  The word tiles trade places. The teacher repeats the cue.</li>
-                <li>04 · Handwriting <b lang="uk">тато</b> — dad. Echo <b lang="uk">там</b> — there. The learner confirms with <b lang="uk">так</b> — yes.</li>
-                <li>05 · <b lang="uk">там</b> — there, then <b lang="uk">тут</b> — here.
-                  For dictation, <b lang="uk">та́то</b> — dad, then <b lang="uk">ма́ма</b> — mom.</li>
-              </ul>
-              <p>Only one cue at a time, with the answer covered.</p>
-              <p>Today’s six letters are part of an alphabet of 33.
-                A younger learner can point while another reads. A confident listener can lead the echo, then try the printed card.
-                The listener waits for a cue before pointing and echoing.
-                Then the partners switch roles.
-                Both partners stay on the same side throughout.</p>
-              <p>For a fresh check, the cards go face down.
-                The speaker swaps the circles and names a place.
-                The listener points, then writes a family label from dictation.
-                Can a new reader tell which parent it names?</p>
-              <p>If an ending gets lost, a slower echo can help. Can the learner hear it on a different card?
-                Someone who prefers a quiet turn can whisper.
-                A transcript helps reading. Listening still needs a turn with the words hidden.</p>
+              <summary>Materials, voice cues and answer key</summary>
+              <p>Pencil, scrap paper, two cards and two seat markers (one plain, one striped).
+                In pairs, sitting side by side gives both readers the same “here”.</p>
+              <ol>
+                <li>Part 2a · <b lang="uk">ма́ма</b> (mom) uses <b lang="uk">а</b> twice.</li>
+                <li>Part 2b · <b lang="uk">та́то</b> (dad) ends in <b lang="uk">о</b>.</li>
+                <li>Part 3 · Extra listening, <b lang="uk">так</b> (yes).
+                  Three endings, <b lang="uk">там</b> (there).
+                  One syllable in <b lang="uk">тут</b> (here).
+                  Both tile orders use “here”, the striped circle.</li>
+                <li>Part 4 · Handwriting, <b lang="uk">тато</b> (dad).
+                  Typing, <b lang="uk">тут</b> (here) then <b lang="uk">там</b> (there).
+                  The recording repeats “there”. The reply is <b lang="uk">так</b> (yes).</li>
+                <li>Part 5 · <b lang="uk">там</b> (there, striped), then <b lang="uk">тут</b> (here, plain).
+                  Dictation, <b lang="uk">та́то</b> (dad) then <b lang="uk">ма́ма</b> (mom).
+                  Mom sits across the table and Dad sits beside you before the final swap.</li>
+              </ol>
+              <p>This lesson covers six of the 33 letters in the Ukrainian alphabet.</p>
             </details>
-            <h3>Anna Ohoiko’s <a href={alphabet}>Ukrainian Lessons alphabet</a></h3>
-            <p>Optional full videos for a teacher preparing the lesson. They may go beyond today’s six letters.
-              All the sounds for today are on this page.</p>
+          </section>
+          <section id="sources">
+            <h2>Recordings and references</h2>
+            <h3 id="voices">Voices</h3>
+            <p>Anna Ohoiko · Ukrainian Lessons · <a href={needs}>here and there</a> · <a href={essential}>yes</a>.</p>
+            <p>Halia Raptova · The Shtooka Project, recorded with Nicolas Vion ·
+              <a href={commons('мама')}>mom</a>, <a href={commons('тато')}>dad</a> and <a href={commons('о')}>the vowel</a>.
+              Trimmed and volume adjusted under <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
+            {yabluko.length > 0 && <p>Additional voices on the word cards come from Mariana Burak’s
+              <a href="https://studyukrainian.org.ua/books/yabluko-ukrainian-elementary/">Yabluko Elementary</a>,
+              UCU School of Ukrainian Language and Culture.
+              {yabluko.map(clip => <span> <a href={clip.source}>{clip.track}</a> · {clip.speaker} ({clip.seconds.join('–')} s).</span>)}</p>}
             <details>
-              <summary>Six full videos · YouTube</summary>
+              <summary>Optional alphabet videos · YouTube</summary>
+              <p>Anna Ohoiko’s <a href={alphabet}>full videos</a> include letters beyond this lesson.
+                Videos require an internet connection. If the player is unavailable, use the YouTube link.</p>
               <div class="videos">
                 {letters.map(({ lower, video }) => <div>
-                  <a href={'https://www.youtube.com/watch?v=' + video}>Anna Ohoiko · <span lang="uk">{lower}</span></a>
-                  <YouTubeVideo client:visible id={video} label={'Anna Ohoiko · ' + lower} />
+                  <button type="button" data-video={video}>Load video · <span lang="uk">{lower}</span></button>
+                  <a href={'https://www.youtube.com/watch?v=' + video}>Watch on YouTube · <span lang="uk">{lower}</span></a>
                 </div>)}
               </div>
             </details>
-            <h3 id="voices">Recordings</h3>
-            <p>Audio by Ukrainian Lessons · pages by Anna Ohoiko · <a href={needs}>here and there</a> · <a href={essential}>yes</a>.
-              Original recordings © Ukrainian Lessons.</p>
-            <p>Halia Raptova’s voice · recordings by Halia Raptova and Nicolas Vion, The Shtooka Project · <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.
-              We trimmed the sounds and adjusted the volume.
-              The original files are on Wikimedia Commons.</p>
-            <p class="links">{[...strip.map(([,card])=>[card.print,card.meaning]),['а','vowel recording'],['о','vowel recording']].map(([word,label]) =>
-              <a href={commons(word)}><span lang="uk">{word}</span> — {label}</a>)}</p>
             <details id="books">
               <summary>Reading and sources</summary>
             <p>Our pen paths show one way to print.
@@ -386,30 +320,14 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               Vashulenko, Grade 2 (2019), p. 14, on stress.
               Haluzynska and Naumenko (2006), p. 6, on Shevchenko and literary Ukrainian.
               Kupchynska and Piletskyi (2024), p. 14, on Shevelov’s timeline.</p>
-            <details>
-              <summary>Halia’s recordings · clips and backup audio</summary>
-              <p>Each link leads to the recording we used.
-                The times are in seconds.
-                Halia also voices the last listening game.
-                If the Ukrainian Lessons clips are unavailable, Halia covers those too.</p>
-              <ul>
-                <li><a href={commons('мама')}>Mom</a> · <span lang="uk">м</span> 0.622–0.738, <span lang="uk">ма</span> 0.215–0.586</li>
-                <li><a href={commons('тато')}>Dad</a> · <span lang="uk">та</span> 0.210–0.560, <span lang="uk">то</span> 0.575–0.995</li>
-                <li><a href={commons('тут')}>Here</a> · <span lang="uk">т</span> 0.635–0.880, <span lang="uk">у</span> 0.354–0.475</li>
-                <li><a href={commons('так')}>Yes</a> · <span lang="uk">к</span> 0.625–0.860</li>
-                <li>Single vowels · <a href={commons('а')} lang="uk">а</a> 0–0.750, <a href={commons('о')} lang="uk">о</a> 0.125–0.780</li>
-                <li>Whole words · mom 0.135–1.110, dad 0.120–1.010, here 0.140–0.920,
-                  there 0.140–0.780, yes 0.120–0.940</li>
-              </ul>
-            </details>
-            <p>Word forms · <a href="https://vesum.nlp.net.ua/">VESUM</a>. Forms and stress · <a href="https://lcorp.ulif.org.ua/dictua/">ULIF</a>.
-              Meanings · <a href="https://slovnyk.me/dict/newsum/">SUM-20 mirror</a>.
-              Stress marks · <a href="https://www.ulif.org.ua/system/files/pravopus-new.pdf">Ukrainian Orthography (2019), §65</a>.
+            <p>Word forms · <a href="https://vesum.nlp.net.ua/">VESUM</a>.
+              Teaching stress marks follow <a href="https://lcorp.ulif.org.ua/dictua/">ULIF</a>.
+              Ordinary print usually omits them. <a href="https://www.ulif.org.ua/system/files/pravopus-new.pdf">Ukrainian Orthography (2019), § 65</a>
+              covers unfamiliar words and words whose meaning changes with stress.
+              Meanings · <a href="https://slovnyk.me/dict/newsum/">SUM-20, unofficial slovnyk.me copy</a>.
               Teaching references · Anna Ohoiko’s <a href="https://www.ukrainianlessons.com/oho-a1/">Oho! A1</a> and <a href="https://www.ukrainianlessons.com/episode1/">Ukrainian Lessons Podcast</a>.</p>
             </details>
-            <p class="byline">A1 · Lesson 1 · Plan 5 · Written by GPT-6.3 Astra.
-              Readers · GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. Fact check · Claude Opus 5.5.
-              Nominated Ukrainian editor · Gemini 4 Neon. Review status in the revision record.</p>
+            <p class="byline">A1 · Lesson 1 · Written and revised by GPT-6.3 Astra. Unpublished draft.</p>
           </section>
         </div>
       </article>

@@ -6,6 +6,7 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
   const status = box.querySelector<HTMLElement>('.audio-status')!;
   for (const button of box.querySelectorAll<HTMLButtonElement>('[data-speed]')) {
     button.addEventListener('click', async () => {
+      status.textContent = '';
       playing?.pause();
       playing = voice;
       voice.currentTime = 0;
@@ -14,20 +15,6 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
         await voice.play();
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return;
-        const alternate = voice.dataset.alternate;
-        if (alternate && playing === voice) {
-          const rate = voice.playbackRate;
-          voice.src = alternate;
-          delete voice.dataset.alternate;
-          voice.playbackRate = rate;
-          status.textContent = 'Backup voice · Halia Raptova, Shtooka.';
-          try {
-            await voice.play();
-            return;
-          } catch (backupError) {
-            if (backupError instanceof DOMException && backupError.name === 'AbortError') return;
-          }
-        }
         status.textContent = 'Audio unavailable. The written version is here too.';
       }
     });
@@ -58,7 +45,7 @@ const change = document.querySelector<HTMLButtonElement>('[data-change]')!;
 let target: 'here' | 'there' = 'here';
 change.onclick = () => {
   target = target === 'here' ? 'there' : 'here';
-  document.querySelector('label[for=practice]')!.textContent = 'Can you type “' + target + '” from memory?';
+  document.querySelector('label[for=practice]')!.textContent = 'Type “' + target + '” from memory.';
   input.value = '';
   resetCopy();
   input.focus();
@@ -83,24 +70,24 @@ document.querySelector<HTMLButtonElement>('[data-check]')!.onclick = () => {
   const value = input.value.trim().toLowerCase();
   change.hidden = value !== words[target].print;
   if (/[a-z]/i.test(value)) {
-    feedback.textContent = 'A Latin letter slipped in. The six keys above give you Ukrainian letters.';
+    feedback.textContent = 'This contains a Latin letter. Use the Ukrainian keys above.';
   } else if (value === words[target].print) {
     feedback.textContent = target === 'here'
-      ? 'All three match. тут — here. The middle vowel sounds like the one in “food”.'
-      : 'All three match. там — there. The last letter gives you the hum.';
+      ? 'All three match. тут — here. The first and last letters are т.'
+      : 'All three match. там — there. The last letter is м.';
   } else if (value[0] !== 'т') {
-    feedback.textContent = 'The first letter needs a roof. Which key has one straight leg?';
+    feedback.textContent = 'The first letter is т. Look for a top bar and a vertical stem.';
   } else if (value[1] !== words[target].print[1]) {
     feedback.textContent = target === 'here'
-      ? 'Your first letter is right. The middle vowel needs a tail. In тут — here, the last letter repeats the first.'
+      ? 'The first letter matches. The middle vowel is у, the one that extends below the line.'
       : 'The first letter matches. The middle vowel is а, as in мама — mom.';
   } else if (value[2] !== words[target].print[2]) {
-    const erase = value.length > 2 ? ' Backspace can take you back to two.' : '';
+    const erase = value.length > 2 ? ' Use Backspace to leave the first two.' : '';
     feedback.textContent = 'Two letters match.' + erase + (target === 'here'
       ? ' Which key repeats the first letter?'
-      : ' Which key adds the hum at the end?');
+      : ' Finish with м, as in мама — mom.');
   } else {
-    feedback.textContent = 'The first three letters match. Is there anything extra at the end?';
+    feedback.textContent = 'The first three letters match. Remove the extra letters at the end.';
   }
 };
 
@@ -114,8 +101,8 @@ for (const tile of tiles.querySelectorAll<HTMLButtonElement>('button')) {
     for (const choice of tiles.children) choice.classList.remove('correct');
     tile.classList.toggle('correct', match);
     result.textContent = match
-      ? 'Yes. The same sound starts and ends тут — here. Your finger points to the striped circle.'
-      : 'That word ends with a hum. In the recording, the first and last sounds match. Another listen?';
+      ? 'Yes. The same sound starts and ends тут — here. Point to the striped circle.'
+      : 'That word ends in м. Listen for the same sound at the beginning and end.';
     swap.hidden = !match;
   };
 }
@@ -135,7 +122,7 @@ const follow = document.querySelector<HTMLElement>('[data-follow]')!;
 const cue = document.querySelector<HTMLElement>('[data-cue]')!;
 const cueHint = document.querySelector<HTMLElement>('[data-cue-hint]')!;
 cue.querySelector<HTMLButtonElement>('[data-retry]')!.onclick = () => {
-  cueHint.textContent = 'That word points to the circle beside you. Which word ends in a hum?';
+  cueHint.textContent = 'That word points to the circle beside you. For the seat across the table, choose the word ending in м.';
 };
 attempt.onclick = () => {
   cue.hidden = true;
@@ -162,7 +149,7 @@ for (const group of document.querySelectorAll('[data-transfer]')) {
         solution!.hidden = !match;
         status!.textContent = match
           ? (button.dataset.place === 'here' ? 'Yes, the plain circle beside you.' : 'Yes, the striped circle across the table.')
-          : 'Another listen? “Here” starts and ends with the same sound. “There” ends with a hum.';
+          : '“Here” starts and ends with т. “There” ends in м.';
       };
     }
     round.querySelector<HTMLButtonElement>('[data-next]')!.onclick = () => {
@@ -175,4 +162,15 @@ for (const group of document.querySelectorAll('[data-transfer]')) {
       next.querySelector('button')!.focus();
     };
   });
+}
+
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-video]')) {
+  button.onclick = () => {
+    const player = document.createElement('iframe');
+    player.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.video;
+    player.title = 'Anna Ohoiko · ' + button.textContent!.trim();
+    player.allowFullscreen = true;
+    button.replaceWith(player);
+    player.focus();
+  };
 }

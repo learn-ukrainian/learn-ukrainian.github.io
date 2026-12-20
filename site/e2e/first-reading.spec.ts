@@ -2,7 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from './support/hardened-browser.mjs';
-import { buildFirstReading } from './support/first-reading.mjs';
+import { buildFirstReading, standaloneReading } from './support/first-reading.mjs';
 
 test.describe('A1 first reading in isolation', () => {
   test.describe.configure({ mode: 'default' });
@@ -96,7 +96,7 @@ test.describe('A1 first reading in isolation', () => {
     await expect(typing.locator('[data-result]')).toContainText('match');
     await typing.locator('[data-change]').click();
     await expect(typing.locator('input')).toHaveValue('');
-    for (const [attempt, clue] of [['ма', 'first letter'], ['тут', 'middle vowel'], ['так', 'hum'], ['тама', 'extra']]) {
+    for (const [attempt, clue] of [['ма', 'first letter'], ['тут', 'middle vowel'], ['так', 'Finish with м'], ['тама', 'extra']]) {
       await typing.locator('input').fill(attempt);
       await typing.locator('[data-check]').click();
       await expect(typing.locator('[data-result]')).toContainText(clue);
@@ -104,14 +104,14 @@ test.describe('A1 first reading in isolation', () => {
     }
     await typing.locator('input').fill('там');
     await typing.locator('[data-check]').click();
-    await expect(typing.locator('[data-result]')).toContainText('hum');
+    await expect(typing.locator('[data-result]')).toContainText('The last letter is м');
     await typing.locator('[data-erase]').click();
     await expect(typing.locator('input')).toHaveValue('та');
     await expect(typing.locator('[data-change]')).toBeHidden();
     const worked = page.locator('[data-worked]');
     await expect(worked.locator('.correct')).toHaveCount(0);
     await worked.locator('[data-answer=there]').click();
-    await expect(worked.locator('[data-result]')).toContainText('hum');
+    await expect(worked.locator('[data-result]')).toContainText('ends in м');
     await worked.locator('[data-answer=here]').click();
     await expect(worked.locator('.correct')).toHaveCount(1);
     await worked.locator('[data-swap]').click();
@@ -120,7 +120,7 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('[data-follow]')).toBeHidden();
     await page.locator('[data-cue] summary').click();
     await page.locator('[data-retry]').press('Enter');
-    await expect(page.locator('[data-cue-hint]')).toContainText('hum');
+    await expect(page.locator('[data-cue-hint]')).toContainText('ending in м');
     await expect(page.locator('[data-follow]')).toBeHidden();
     await page.locator('[data-attempt]').press('Enter');
     await expect(page.locator('[data-follow] h3')).toBeFocused();
@@ -129,18 +129,39 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('[data-cue] summary')).toBeFocused();
   });
 
-  test('unavailable publisher audio still plays the requested cue slowly on the first tap', async ({ page }) => {
-    const worked = page.locator('[data-worked]');
+  test('local audio plays at both speeds and a broken clip leaves its written cue usable', async ({ page }) => {
+    const html = standaloneReading(project);
+    expect(html).not.toMatch(/(?:src|href)="\/|url\(\/_astro/);
+    const offline = await page.context().newPage();
+    await offline.context().setOffline(true);
+    await offline.setContent(html);
+    const worked = offline.locator('[data-worked]');
     const clip = worked.locator('audio');
-    const backup = await clip.getAttribute('data-alternate');
-    expect(backup).toMatch(/here\..*\.mp3$/);
+    await expect(worked.getByRole('link', { name: /Anna Ohoiko/ })).toHaveAttribute('href', /ph-needs/);
+    await expect(offline.locator('.glyph audio')).toHaveCount(1);
+    await expect(offline.locator('.glyph:has(audio) > span')).toHaveText('о');
+    for (const speed of [0.75, 1]) {
+      await worked.locator('[data-speed="' + speed + '"]').click();
+      await expect.poll(() => clip.evaluate((audio: HTMLAudioElement) =>
+        audio.currentTime > 0 && audio.playbackRate)).toBe(speed);
+    }
+    await expect(worked.locator('.correct')).toHaveCount(0);
+    const audio = await offline.locator('audio').evaluateAll(async nodes => {
+      const sources = [...new Set(nodes.map(node => (node as HTMLAudioElement).src))];
+      return Promise.all(sources.map(async src => {
+        const recording = new Audio(src);
+        await recording.play();
+        return src.startsWith('data:audio/mpeg;base64,') && recording.duration > 0;
+      }));
+    });
+    expect(audio.length).toBeGreaterThanOrEqual(6);
+    expect(audio.every(Boolean)).toBe(true);
     await clip.evaluate((node: HTMLAudioElement) => { node.src = 'data:audio/mpeg;base64,AA=='; });
     await worked.locator('[data-speed="0.75"]').click();
-    await expect(worked.locator('.audio-status')).toContainText('Halia Raptova');
-    await expect(clip).toHaveAttribute('src', backup!);
-    await expect.poll(() => clip.evaluate((audio: HTMLAudioElement) =>
-      audio.currentTime > 0 && audio.playbackRate === 0.75)).toBe(true);
-    await expect(worked.locator('.correct')).toHaveCount(0);
+    await expect(worked.locator('.audio-status')).toContainText('Audio unavailable');
+    await worked.getByText('Clue without audio').click();
+    await expect(worked.getByText(/word means “here”/)).toBeVisible();
+    await offline.close();
   });
 
   test('both changed cues stay hidden until a response and replay sounds locally', async ({ page }) => {

@@ -7,7 +7,7 @@
 }
 [data-first-reading] .tp-lesson-page, .mast > div { max-width: 52rem; }
 .mast { background:var(--paper); border-block:1px solid var(--tp-rule); }
-.mast > div, .glyph, .speeds, .options, .links, .hands, .case-row {
+.mast > div, .glyph, .speeds, .options, .hands, .case-row {
   display:flex; flex-wrap:wrap; align-items:center; gap:.625rem;
 }
 .mast > div { width:91vw; margin:auto; padding:.7rem 0; }
@@ -109,12 +109,8 @@
 }
 .token.striped { background:repeating-linear-gradient(45deg,var(--ink) 0 5px,var(--paper) 5px 9px); }
 .new-print b, .new-print strong[lang="uk"] { font:700 2rem var(--tp-serif); }
-/* The publisher thumbnails can show writing beyond this lesson. */
-.videos button img { display:none !important; }
-.videos button[aria-label] { min-height:4rem; background:var(--lu-surface-muted) !important; }
 .bare { line-height:1.75; word-spacing:.4rem; padding:.75rem 0; }
 .rest { margin-top:2rem; }
-.links { gap:.6rem 1rem; }
 .byline { padding-top:1rem; border-top:1px solid var(--tp-rule); }
 @media (max-width:42rem) {
   .pair, .videos { grid-template-columns:1fr; }
@@ -124,3 +120,5 @@
   .mast button { padding:.35rem; font-size:.8rem; }
   .tabletop { padding:.6rem; gap:.5rem; }
 }
+.videos iframe { width:100%; aspect-ratio:16/9; border:0; }
+.videos a { display:block; margin-top:.5rem; }

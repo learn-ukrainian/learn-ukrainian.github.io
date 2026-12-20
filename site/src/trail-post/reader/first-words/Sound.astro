@@ -1,25 +1,25 @@
 ---
-import { anna, essential, needs, type Sound } from './lesson';
-interface Props { sound: Sound; label: string; exercise?: boolean; secondVoice?: boolean }
-const { sound, label, exercise, secondVoice } = Astro.props;
+import { essential, needs, type Clip, type Sound } from './lesson';
+
+interface Props { sound: Sound; label: string; exercise?: boolean; alternate?: Clip }
+const { sound, label, exercise, alternate } = Astro.props;
 const recordings = import.meta.glob<string>('./voice/*.mp3', {
   eager: true, query: '?url&no-inline', import: 'default',
 });
-const local = recordings['./voice/' + sound + '.mp3'];
-if (!local) throw new Error('Missing first reading recording: ' + sound);
-const file = !secondVoice && Object.hasOwn(anna, sound) ? anna[sound as keyof typeof anna] : null;
-const url = file ? 'https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/' + file + '.mp3' : local;
+const url = alternate?.clip ?? recordings['./voice/' + sound + '.mp3'];
+if (!url) throw new Error('Missing first reading recording: ' + sound);
+const anna = sound === 'yes' || sound === 'here' || sound === 'there';
 ---
 <div class="listen" data-listen>
-  <audio preload="none" src={url} data-alternate={file ? local : undefined}></audio>
+  <audio preload="none" src={url}></audio>
   <div class="speeds">
     <button type="button" data-speed="1" aria-label={(exercise ? 'Voice · ' : 'Play ') + label}><span aria-hidden="true">▶</span> {exercise ? 'Voice' : 'Play'}</button>
     <button type="button" data-speed="0.75" aria-label={'Slower ' + label}>Slower</button>
   </div>
   <small>
-    {file ?
-      <a href={sound === 'yes' ? essential : needs}>Ukrainian Lessons · Anna Ohoiko’s page</a> :
-      <a href="#voices">Halia Raptova · Shtooka</a>}
+    {alternate ? <a href={alternate.source}>{alternate.speaker} · Yabluko, {alternate.track}</a>
+      : anna ? <a href={sound === 'yes' ? essential : needs}>Anna Ohoiko · Ukrainian Lessons</a>
+      : <a href="#voices">Halia Raptova</a>}
   </small>
   <span class="audio-status" role="status"></span>
 </div>

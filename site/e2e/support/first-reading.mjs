@@ -1,7 +1,7 @@
 // Build the real reader in a disposable Astro project. No route or build flag in
 // the shipping site can expose this lesson or its recordings.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -23,4 +23,23 @@ export function buildFirstReading() {
     "---\nimport FirstReading from '../trail-post/reader/first-words/FirstReading.astro';\n---\n<FirstReading />");
   execFileSync(resolve('node_modules/.bin/astro'), ['build'], { cwd: root, stdio: 'pipe' });
   return project;
+}
+
+// Export only the disposable build. Relative references would break when the
+// HTML is opened from disk, including font URLs inside the stylesheet.
+export function standaloneReading(project) {
+  const dist = join(project, 'site/dist');
+  const read = path => readFileSync(join(dist, path));
+  const data = (path, mime) => `data:${mime};base64,${read(path).toString('base64')}`;
+  return read('/index.html').toString()
+    .replace(/media-src [^;]+;/, 'media-src data:;')
+    .replace('href="/favicon.svg"', () => `href="${data('/favicon.svg', 'image/svg+xml')}"`)
+    .replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, href) => {
+      const css = read(href).toString().replace(/url\(\/?(_astro\/[^)]+\.(woff2?))\)/g,
+        (_, path, type) => `url(${data(path, 'font/' + type)})`);
+      return `<style>${css}</style>`;
+    })
+    .replace(/<script type="module" src="([^"]+)"><\/script>/g,
+      (_, src) => `<script type="module">${read(src).toString().replaceAll('</script', '<\\/script')}</script>`)
+    .replace(/src="(\/_astro\/[^"]+\.mp3)"/g, (_, src) => `src="${data(src, 'audio/mpeg')}"`);
 }

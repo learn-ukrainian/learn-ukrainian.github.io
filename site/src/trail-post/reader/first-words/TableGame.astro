@@ -2,19 +2,13 @@
 import Sound from './Sound.astro';
 import { words } from './lesson';
 ---
-<h3>A turn together</h3>
-<p><strong>On your own</strong> · The recording is your partner.
-  “Voice” plays a word.
-  A tap on the matching tile checks your reading.
-  Then you point to the circle and echo the word.
-  The circles are pictures for now.
-  “Same sound, new order” swaps the tiles and replays the word.</p>
+<h3>Match the seat</h3>
+<p>Press “Voice” and choose the matching tile. Say the word and point to its circle.
+  The circles are pictures in this round. “Same sound, new order” swaps the tiles and plays the word again.</p>
 <details><summary>In class · two paper tiles</summary>
-<p>Your partner says <b lang="uk">тут</b> or <b lang="uk">там</b>.
-  You point to the word, then the circle.
-  You echo the word as you point.
-  If both match, your partner says <b lang="uk">так</b> — yes.
-  Now the paper tiles trade places for another turn.</p>
+  <p>Write <b lang="uk">тут</b> (here) on one tile and <b lang="uk">там</b> (there) on the other.
+    One person says a word. The other points to the tile and the circle, then repeats the word.
+    Swap the tiles and try again.</p>
 </details>
 <div class="board" data-worked>
   <Sound sound="here" label="the worked example" exercise />
@@ -34,10 +28,8 @@ import { words } from './lesson';
   <button data-swap hidden>Same sound, new order</button>
 </div>
 <details class="rest">
-  <summary>A good place for a break or a second session</summary>
-  <p>A class can start part four another day.
-    When you come back, the first turn is yours.
-    The striped circle starts beside you.</p>
+  <summary>Optional break</summary>
+  <p>You can return to Part 4 later. The striped circle is still beside you.</p>
   <a href="#reply">Part four · the next turn</a>
 </details>
 
@@ -47,8 +39,7 @@ import { words } from './lesson';
   <h3>A handwritten card</h3>
   <p>In this handwriting sample, <b lang="uk">т</b> has three joined downstrokes.
     It can look like an English m.
-    It still makes the first sound in <b lang="uk">та</b>.
-    Our humming letter <b lang="uk">м</b> has a valley.</p>
+    In printed <b lang="uk">м</b>, two diagonal strokes meet in the middle.</p>
   <div class="hands">
     <strong lang="uk">т</strong> in print
     <svg viewBox="0 0 46 58" role="img" aria-label="Three joined downstrokes" width="46">
@@ -71,20 +62,19 @@ import { words } from './lesson';
   </div>
   <p data-result role="status"></p>
   <p hidden data-hint>The first shape looks like an English m.
-    Which Ukrainian letter did you see above?
+    Compare it with the three joined strokes above.
     There’s another clue in the last loop.</p>
   <p hidden data-right>Yes, <b lang="uk">тато</b> — dad.
     Both three-stroke letters are <b lang="uk">т</b>. The last loop is <b lang="uk">о</b>.</p>
 </div>
 <slot />
-<h3>Your turn to speak</h3>
-<p>You want the seat across the table.
-  What’s your word? A whisper or a written cue works too.</p>
-<p><strong>In pairs</strong> · Your partner points and echoes your word.
-  If they’re right, how do you say “yes”?
-  Then you trade jobs.</p>
-<p><strong>On your own</strong> · “My choices” shows two tiles.
-  A tap on your word brings a hint or an echo.</p>
+<h3>Choose a seat</h3>
+<p>You want the seat across the table. Say or write the word for “there”.
+  Open “My choices” and tap the word you used.</p>
+<details><summary>In class · in pairs</summary>
+  <p>One person names a seat. The other points to it and repeats the word.
+    If the two match, say “yes” in Ukrainian. Switch roles.</p>
+</details>
 <div class="board" data-response>
   <details data-cue><summary>My choices</summary>
   <div class="options">
@@ -94,18 +84,15 @@ import { words } from './lesson';
   <p role="status" data-cue-hint></p>
   </details>
   <div hidden data-follow>
-    <h3 tabindex="-1">Your partner’s echo</h3>
-    <p>“Voice” plays the echo.
-      Which sound comes last?</p>
-    <Sound sound="there" label="your partner’s echo" exercise />
+    <h3 tabindex="-1">Check the reply</h3>
+    <p>Play the recording and compare it with your word.</p>
+    <Sound sound="there" label="the spoken reply" exercise />
     <details><summary>Written cue instead</summary><p><b lang="uk">там</b> — there</p></details>
-    <p>Your partner got it right. What’s your word for “yes”?</p>
+    <p>The recording matches “there”. How do you answer “yes” in Ukrainian?</p>
     <details>
-      <summary>Both turns · a check</summary>
-      <p>First, the cue and echo. Both should be <b lang="uk">там</b> — there.
-        Can you hear the hum at the end?</p>
-      <p>Then your reply, <b lang="uk">так</b> — yes.
-        A short <b lang="uk">к</b> replaces the hum.</p>
+      <summary>Check both words</summary>
+      <p><b lang="uk">там</b> (there) ends in <b lang="uk">м</b>.
+        Change the last letter to <b lang="uk">к</b> for <b lang="uk">так</b> — yes.</p>
       <Sound sound="yes" label="the reply" />
     </details>
     <details>
@@ -118,15 +105,14 @@ import { words } from './lesson';
 </div>
 
 <div class="eyebrow">05 &nbsp; / &nbsp; 4 minutes</div>
-<h2>Before the cards go away</h2>
-<p>One seat, one missing card, then dinner.</p>
-<p>The circles have swapped places. Plain beside you, striped across.
-  This time the circles are buttons.
-  Which one matches the voice?</p>
+<h2>Final check</h2>
+<p>Match the seat by ear, then write a family card from memory.</p>
+<p>The circles have swapped places. The plain one is beside you and the striped one is across the table.
+  Play the word and tap the matching circle.</p>
 <div class="board" data-transfer>
   {(['there','here'] as const).map((key,i) => (
     <div data-round hidden={i === 1}>
-      <Sound sound={key} label="the new place" secondVoice exercise />
+      <Sound sound={key} label="the new place" exercise />
       <details><summary>Written cue instead</summary><p class="new-print"><b lang="uk">{words[key].print}</b> · place word</p></details>
       <div class="tabletop">
         {(['here','there'] as const).map((position,n) => (
@@ -138,10 +124,9 @@ import { words } from './lesson';
       <p data-result role="status"></p>
       <div hidden data-solution>
         <p>{i === 0
-          ? 'Did you hear the hum? That’s “there”, across the table.'
+          ? 'The word ends in м. It means “there”, across the table.'
           : 'The word starts and ends with the same sound. That’s “here”, beside you.'}</p>
-        <p><strong>From memory</strong> · Both seat words on scrap paper.
-          The one you heard comes first.</p>
+        <p><strong>From memory</strong> · Write both seat words on paper. Start with the one you heard.</p>
         <details><summary>Both seat words in order</summary>
           <p><b lang="uk">{words[key].print}</b> — {words[key].meaning} · {i === 0
             ? <span><b lang="uk">тут</b> — here</span>
@@ -152,10 +137,7 @@ import { words } from './lesson';
     </div>
   ))}
 </div>
-<p><strong>A missing card</strong> · Both family cards go face down.
-  The voice tells you which one to replace.
-  Your job is to print it on scrap paper.
-  Could someone else read it?</p>
+<p><strong>Dictation</strong> · Turn both family cards face down. Play the word and print it on paper.</p>
 <div class="board" data-transfer>
   {(['dad','mom'] as const).map((key,i) => (
     <div data-round hidden={i === 1}>
@@ -165,10 +147,9 @@ import { words } from './lesson';
         <summary>My four letters · a check</summary>
         <p class="new-print"><strong lang="uk">{words[key].print}</strong> — {words[key].meaning}.</p>
         {i === 0 ?
-          <p>That last <b lang="uk">о</b> closes in a loop. The first beat has <b lang="uk">а</b> instead.</p> :
-          <p>The same <b lang="uk">ма</b> beat comes twice. Both vowels have a stem.</p>}
-        <p>Do all four letters match, in order? If one slipped away, which beat needs another listen?
-          You can close this check and try again.</p>
+          <p>That last <b lang="uk">о</b> closes in a loop. The first syllable has <b lang="uk">а</b> instead.</p> :
+          <p>The syllable <b lang="uk">ма</b> appears twice. Both vowels have a stem.</p>}
+        <p>Check all four letters in order. To try again, close this box and replay the word.</p>
         <button data-next>Extra turn · another card</button>
       </details>
     </div>
@@ -186,19 +167,15 @@ import { words } from './lesson';
     Dad sits here, by the plain one beside you.</p>
 </details>
 <details><summary>Extra turn · a last-minute change</summary>
-<p>What if the parents change places?
-  Can you write a new seating plan?
-  Could a partner seat them from your plan?</p>
+<p>Swap the two seats. Write the new seating plan and check each row against the answer.</p>
 <details><summary>After the swap</summary>
     <p><b lang="uk">Мама</b> · <b lang="uk">Тут</b> — mom · here.<br />
       <b lang="uk">Тато</b> · <b lang="uk">Там</b> — dad · there.</p>
 </details>
 <p>After the swap, someone asks, “Is Mom beside you?”
-  What’s your one-word answer, spoken or in writing?</p>
+  Say or write a one-word answer.</p>
 <details><summary>One last word</summary>
   <p><b lang="uk">так</b> — yes. It ends in <b lang="uk">к</b>.</p>
   <Sound sound="yes" label="the confirmation" />
 </details>
 </details>
-<p>Which words could you read, hear and write without help?
-  A tricky one can be tomorrow’s first word.</p>
