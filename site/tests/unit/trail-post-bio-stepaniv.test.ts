@@ -84,6 +84,12 @@ test('published Stepaniv appears in reading order, on both routes and in llms.tx
   const [reflection, glossary] = md.split('## Після розповіді')[1].split('## Словник');
   expect(reflection).toContain('Правильних відповідей тут немає');
   expect(reflection.match(/\?/g)).toHaveLength(3);
+  expect(reflection.match(/Звідки ці слова/g)).toHaveLength(3);
+  expect(reflection).toContain('На бігу довідалась я, що наших багато попало в полон');
+  expect(md).not.toContain('від іншого стрільця');
+  const recordings = md.split('## Записи')[1].split('\n## ')[0];
+  expect(recordings).toMatch(/Матері-засновниці.*21:10.*open\.spotify\.com/u);
+  expect(recordings).toMatch(/Громадське радіо.*13:07.*hromadske\.radio/u);
   expect(reflection).not.toMatch(/абзац/iu);
   for (const { word } of story.glossary) expect(glossary).toContain(`- **${word}**`);
   const questions = md.split('## Що залишилося невідомим')[1].split('## Що залишилося сьогодні')[0];
@@ -103,20 +109,20 @@ test('published Stepaniv appears in reading order, on both routes and in llms.tx
   }
 });
 
-test('Stepaniv retains the approved prose, chapter breaks and glossary definitions (defect class: stepaniv_text_or_glossary_drift)', () => {
+test('Stepaniv retains the revised prose, chapter breaks and glossary definitions (defect class: stepaniv_text_or_glossary_drift)', () => {
   validateReferences(story);
   expect(story.chapters.map((c) => c.paragraphs.length)).toEqual([
-    6, 16, 13, 16, 31, 22, 21, 5, 21, 26, 20,
+    6, 16, 13, 16, 30, 22, 22, 5, 21, 26, 20,
   ]);
   const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
   const prose = paragraphs.map((p) =>
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
   expect(prose).toHaveLength(197);
-  expect(digest(prose)).toBe('0bc81134a7654f4787a7235d8418b9bf88b0552df135c4804bb04db14783405e');
-  // From the original 296 paragraphs, replacing only paragraph breaks with spaces.
+  expect(digest(prose)).toBe('54fff41d82ea74523dbe739f2f1858434bc3d8acd20aa94ba0ecf76961418f6f');
+  // Distinguish a changed paragraph break from a change to the words themselves.
   expect(digest(prose.join(' '))).toBe(
-    'f9615176fa597ff60dbef15914317f42f597384ee49a0348513714f43b771d12',
+    '434fe0f096dfa047e4a0907fc7ee0d6adf40b88644b767772fedb0c1ec762e53',
   );
   expect(prose).toEqual(
     expect.arrayContaining([
@@ -134,9 +140,9 @@ test('Stepaniv retains the approved prose, chapter breaks and glossary definitio
   ]) {
     expect(prose).not.toContain(transition);
   }
-  expect(story.glossary).toHaveLength(18);
+  expect(story.glossary).toHaveLength(26);
   const unmarked = story.glossary.map((g) => ({ ...g, word: g.word.replaceAll('\u0301', '') }));
-  expect(digest(unmarked)).toBe('47f963aca0ff1bdf1193b0960ba44b3ae17186ef60e1e50927671805b771b206');
+  expect(digest(unmarked)).toBe('5c00ca90441b673f588bab05e42a7cf27f714243632cddcb6370257b5b917134');
   expect(story.years).toHaveLength(15);
   expect(story.family.list).toHaveLength(8);
   expect(story.world).toHaveLength(5);
@@ -152,7 +158,7 @@ test('Stepaniv’s dated stops select the correct drawing and leave uncertain lo
   expect(story.maps).toHaveLength(2);
   expect(story.stops).toHaveLength(53);
   expect(digest(story.stops)).toBe(
-    'e9eb2d29a93a0f20e8251591ec981987a21822eeeeda9a5d015882cd4bd9c786',
+    '731c541a3046e3d5b094e3d3dfc29598ed4dd62d8b94c1be9579bd9e11447b87',
   );
   for (const stop of story.stops) {
     if (stop.pin < 0) expect(stop.approx).toBe(true);
@@ -173,7 +179,7 @@ test('Stepaniv glossary loses or misplaces verified stresses (defect class: step
     'мря́ка',
     'жовні́р',
     'розпи́ска',
-    'співа́ник',
+    'спі́ваник, співа́ник',
     'артиле́рія',
     'чета́р',
     'со́тник',
@@ -181,6 +187,14 @@ test('Stepaniv glossary loses or misplaces verified stresses (defect class: step
     'дру́жба',
     'торф',
     'паліту́рниця',
+    'зака́з',
+    'деся́тник',
+    'встид',
+    'пожи́ток',
+    'старшина́',
+    'припоручи́ти',
+    'пова́жно',
+    'пора́дня',
   ]);
 });
 
@@ -204,34 +218,91 @@ test('Stepaniv reflections regress to a recall quiz or detach quotations from no
     expect(practice.querySelector('button, [data-pick], [data-reveal], [data-choices]')).toBeNull();
     const sections = [...practice.querySelectorAll('section')];
     expect(sections.map((s) => s.querySelector('h2')?.textContent)).toEqual([
-      'Одна мить, три голоси',
+      'Олена і її чота',
       'Хто це розповідає',
-      'Двоє про одну',
+      'Два вибори',
     ]);
     expect(sections[0].textContent).toMatch(/1914.*вересня 1914.*1919.*1934.*жіночих частин/u);
     expect(sections[1].textContent).toMatch(
       /спогадах 1930-х.*щоденнику Гандзя Дмитерко.*історик Ярослав Дашкевич.*в’язнем/u,
     );
     expect(sections[2].textContent).toMatch(/1939.*Роман Дашкевич.*Олена.*1944.*Альпах/u);
-    for (const section of sections) {
+    expect(doc.body.textContent).not.toContain('від іншого стрільця');
+    expect(sections[1].textContent).toMatch(/довідалась.*20 грудня.*29 грудня.*30 грудня/u);
+    const noteIds = [
+      [28, 25, 66, 76, 78],
+      [72, 72, 43, 142],
+      [117, 152],
+    ];
+    for (const [i, section] of sections.entries()) {
       expect(section.textContent.match(/\?/g)).toHaveLength(1);
       expect(section.querySelector('.ask')?.textContent).toMatch(/^(Як |Що ви ).+\?$/u);
-    }
-    const quotes = [...practice.querySelectorAll('p')].flatMap((p) => [
-      ...p.innerHTML.matchAll(/«([^»]+)»[^«]*?href="#e(\d+)"/gu),
-    ]);
-    expect(quotes.map((m) => m[2])).toEqual(['28', '25', '66', '76', '78', '142', '117']);
-    for (const [, quote, id] of quotes) {
-      const links = doc.querySelectorAll(`#e${id} .back a`);
-      expect(
-        [...links].some((a) =>
-          doc.querySelector(a.getAttribute('href')! + ' p')?.textContent.includes(quote),
-        ),
-      ).toBe(true);
+      expect(section.querySelector('details.src summary')?.textContent).toBe('Звідки ці слова');
+      const quotes = [...section.querySelectorAll('p')].flatMap((p) =>
+        [...p.textContent.matchAll(/«([^»]+)»/gu)].map((match) => match[1]),
+      );
+      expect(quotes).toHaveLength(noteIds[i].length);
+      for (const [j, quote] of quotes.entries()) {
+        const id = noteIds[i][j];
+        expect(section.querySelector(`.src a[href="#e${id}"]`)).toBeTruthy();
+        const note = doc.querySelector(`#e${id}`)!;
+        expect(note.textContent).toContain(quote);
+        expect(
+          [...note.querySelectorAll('.back a')].some((a) =>
+            doc.querySelector(a.getAttribute('href')! + ' p')?.textContent.includes(quote),
+          ),
+        ).toBe(true);
+      }
     }
     for (const a of practice.querySelectorAll('a')) {
       expect(doc.querySelector(a.getAttribute('href')!)).toBeTruthy();
     }
+  } finally {
+    await window.happyDOM.abort();
+  }
+});
+
+test('Stepaniv’s geography and recordings lose their sources or story links (defect class: stepaniv_detached_evidence)', async () => {
+  const window = await renderReader();
+  try {
+    const doc = window.document;
+    expect(story.role).toBe('Хорунжа й географка');
+    expect(doc.querySelector('#a127 p')?.textContent).toMatch(/1929.*географічну комісію.*1933/u);
+    expect(doc.querySelector('#e98 .back a[href="#a127"]')).toBeTruthy();
+    expect(doc.querySelector('#a131 p')?.textContent).toMatch(/Кубійович.*Київ і про Львів/u);
+    expect(doc.querySelector('#a132 p')?.textContent).toContain('Другий том так і не вийшов');
+    for (const id of [131, 132]) {
+      expect(doc.querySelector(`#e102 .back a[href="#a${id}"]`)).toBeTruthy();
+    }
+    const heading = doc.querySelector('#media')!;
+    const recordings = [...doc.querySelectorAll('a.record')];
+    expect(heading.nextElementSibling).toBe(recordings[0]);
+    expect(recordings[0].nextElementSibling?.nextElementSibling).toBe(recordings[1]);
+    expect(recordings.map((a) => a.querySelector('small')?.textContent)).toEqual([
+      'Матері-засновниці · 21:10',
+      'Громадське радіо · 13:07',
+    ]);
+    expect(recordings[0].getAttribute('href')).toContain('3fWEnfZUvjjT6Vm64nV7bF?t=1270');
+    expect(recordings[1].getAttribute('href')).toMatch(/^https:\/\/hromadske\.radio\//);
+    const links = recordings.flatMap((recording) => [
+      ...recording.nextElementSibling!.querySelectorAll('a'),
+    ]);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      '#a17',
+      '#holosy',
+      '#a126',
+      '#svidok',
+    ]);
+    for (const link of links) expect(doc.querySelector(link.getAttribute('href')!)).toBeTruthy();
+    const places = [...doc.querySelectorAll('#ev3 a[href^="https://uk.wikipedia.org/wiki/"]')];
+    expect(places).toHaveLength(17);
+    for (const place of places) {
+      const article = decodeURIComponent(place.getAttribute('href')!.split('/wiki/')[1])
+        .replaceAll('_', ' ')
+        .replaceAll("'", '’');
+      expect(article.split(' (')[0]).toBe(place.textContent);
+    }
+    expect(doc.querySelector('#ev3 a[href*="en.wikipedia.org"]')).toBeNull();
   } finally {
     await window.happyDOM.abort();
   }
