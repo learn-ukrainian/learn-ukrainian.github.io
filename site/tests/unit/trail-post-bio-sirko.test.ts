@@ -1,0 +1,157 @@
+// @vitest-environment node
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { Window } from 'happy-dom';
+import sharp from 'sharp';
+import { expect, test } from 'vitest';
+import original from '../../src/data/bio/entries/ivan-sirko/entry.json';
+import people from '../../src/data/bio/people.json';
+import series from '../../src/data/bio/series.json';
+import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
+import { GET as markdown, getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
+import { GET as llms } from '../../src/pages/llms.txt';
+import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
+import { SITE_ORIGIN } from '../../src/trail-post/bio/markdown';
+import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
+
+const slug = 'ivan-sirko';
+const story = storySchema.parse(original);
+const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
+const prose = paragraphs.map((p) =>
+  p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+);
+
+test('person 41 cannot disappear from the published sequence, HTML, Markdown or llms.txt', async () => {
+  expect(original.published).toBe(true);
+  expect(people).toContainEqual({ n: 41, name: 'Іван Сірко' });
+  expect(series.order.filter((n) => [10, 41, 55].includes(n))).toEqual([10, 41, 55]);
+  const { entries } = catalog();
+  const i = entries.findIndex((entry) => entry.person === 41);
+  expect(entries[i]).toMatchObject({ slug, title: 'Іван Сірко' });
+  expect(entries[i - 1].next?.href).toBe('/bio/ivan-sirko/');
+  expect(entries[i].next?.href).toBe('/bio/' + entries[i + 1].slug + '/');
+  expect(getStaticPaths().map((route) => route.params.person)).toContain(slug);
+  const route = markdownPaths().find((item) => item.params.person === slug);
+  expect(route?.props.story.person).toBe(41);
+  const response = await markdown(route as unknown as Parameters<typeof markdown>[0]);
+  expect(response.status).toBe(200);
+  const md = await response.text();
+  expect(md).toContain('# Іван Сірко');
+  expect(md).toContain('Кистю на грудях. [92]');
+  expect(md).toContain('Л9. Людмила Крилова');
+  const index = await (await llms({} as Parameters<typeof llms>[0])).text();
+  const row = index.split('\n').find((line) => line.includes('/bio/ivan-sirko.md'));
+  expect(row).toContain('[Іван Сірко](' + SITE_ORIGIN + '/bio/ivan-sirko.md)');
+  expect(row).toContain('[HTML](' + SITE_ORIGIN + '/bio/ivan-sirko/)');
+  checkPublicText(md);
+});
+
+function checkPublicText(text: string) {
+  expect(text).not.toMatch(
+    /(?<!\p{L})Дб(?!\p{L})|b01b-|web-sources\.txt|panel2-|\.json\b|\b(?:scenes|people|places_terms|contradictions|too_thin|OPEN|EVIDENCE|AROUND)\b/u,
+  );
+  expect(text).not.toMatch(
+    /[a-f\d]{8}_c(?:\d+|NNNN)|[\w-]+_s(?:\d{4}|NNNN)|(?<!\p{L})(?:Ш|Гл|Г|В|Я|Д|Н|ПВ|Щ|К|Л|Ав)\s+\d{4}\b/iu,
+  );
+  expect(text).not.toMatch(
+    /Мовна перевірка|Перевірка змін і словника|Межа перевірки|stops me|оцінки 9\/10|git diff/i,
+  );
+  expect(text).not.toMatch(
+    /sources\.|\b(?:query|verify|check|search)_[a-z_]+|3633:0|\b(?:6721|9603|\d{5,6})\b/i,
+  );
+}
+
+test('approved story, euphony corrections and source distinctions survive conversion without editorial leaks', () => {
+  validateReferences(story);
+  expect(story.chapters).toHaveLength(11);
+  expect(paragraphs.map((p) => p.n)).toEqual(Array.from({ length: 92 }, (_, i) => i + 1));
+  // The staged 92 paragraphs with only the five approved grammar and euphony edits.
+  expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
+    '47cb307f833ddb759ba10ff511296c8a9fae4e3a929437f5bac5866cc1340367',
+  );
+  expect(prose[15]).toContain('із сотню років');
+  expect(prose[26]).toContain('А Запорожжям взялися порядкувати вдвох.');
+  expect(prose[31]).toContain('із жінки');
+  expect(prose[54]).toContain('із шаблями');
+  expect(prose[73]).toContain('із Сірком');
+  expect(story.unknown).toContain('історика XX століття Дмитра Дорошенка');
+  expect(story.glossary).toHaveLength(18);
+  expect(story.stops).toHaveLength(51);
+  expect(story.maps).toHaveLength(3);
+  for (const stop of story.stops) {
+    if (stop.pin >= 0) expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
+  }
+  expect(story.maps.join('')).not.toMatch(/Усерд|data-place="12"/);
+  checkPublicText(JSON.stringify(original));
+});
+
+test('each story and people link opens its own evidence and the Crimea comparison points to two relevant accounts', async () => {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: { story } });
+  const window = new Window();
+  try {
+    const doc = window.document;
+    doc.write(html);
+    expect(doc.querySelectorAll('.par .fn')).toHaveLength(92);
+    for (const { n } of paragraphs) {
+      expect(doc.querySelector(`#a${n} .fn`)?.getAttribute('href')).toBe('#e' + n);
+      expect(doc.querySelector(`#ev1 #e${n} span`)?.textContent).toMatch(/«|ЦДІАК|Яворницький/);
+    }
+    const sectionLinks = doc.querySelectorAll('#ev2 h3 a');
+    expect(Array.from(sectionLinks, (a) => a.getAttribute('href'))).toEqual([
+      '#years',
+      '#family',
+      '#world',
+      '#now',
+      '#witness',
+      '#sentence-source',
+    ]);
+    for (const link of doc.querySelectorAll('main a[href^="#ref-"], #ev2 a[href^="#"]')) {
+      const href = link.getAttribute('href')!;
+      expect(doc.querySelectorAll(href), href).toHaveLength(1);
+    }
+    const peopleRows = doc.querySelectorAll('#family li');
+    expect(peopleRows).toHaveLength(9);
+    peopleRows.forEach((item, i) => {
+      const anchor = item.querySelector('a')!;
+      expect(anchor.textContent).toBe('Л' + (i + 1));
+      const evidence = doc.querySelector('#ev2 ' + anchor.getAttribute('href'))!;
+      expect(evidence.querySelector('strong')?.textContent).toBe(
+        anchor.textContent + '. ' + item.querySelector('strong')!.textContent,
+      );
+      expect(evidence.textContent).toMatch(/«|Сегеда/);
+    });
+    const crimea = doc.querySelector('#p21')!;
+    expect(crimea.textContent).toContain('з татарами по-сусідськи');
+    expect(crimea.textContent).toContain('У Криму боялися');
+    expect(crimea.textContent).not.toMatch(/непереможність|сотню років/);
+    expect(Array.from(crimea.querySelectorAll('a'), (a) => a.getAttribute('href'))).toEqual([
+      '#a73',
+      '#a15',
+    ]);
+    expect(doc.querySelector('#p20')?.textContent).toContain('не програв жодної битви');
+    expect(doc.querySelector('#l-0')?.textContent).toContain('за сотню років по смерті Сірка');
+  } finally {
+    await window.happyDOM.abort();
+  }
+});
+
+test('all four credited illustrations keep their original WebP dimensions at both densities', async () => {
+  const files = imagesFor({ ...story, slug, published: true, person: 41 });
+  expect(files).toHaveLength(8);
+  for (const [i, image] of [story.opening, ...story.pictures].entries()) {
+    expect(image.credit).toContain('commons.wikimedia.org');
+    expect(image.credit).toContain(image.file === 'repin' ? 'Суспільне надбання' : 'CC BY-SA 4.0');
+    // The supplied higher-density files round odd source heights independently.
+    const doubleHeight = [960, 887, 651, 731][i];
+    for (const scale of [1, 2]) {
+      const file = join('src/data/bio/entries', slug, files[2 * i + scale - 1]);
+      expect(await sharp(file).metadata()).toMatchObject({
+        format: 'webp',
+        width: image.width * scale,
+        height: scale === 1 ? image.height : doubleHeight,
+      });
+    }
+  }
+});
