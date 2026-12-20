@@ -39,6 +39,29 @@ async function measureHeadings() {
   return { splits, overflow: document.documentElement.scrollWidth - innerWidth };
 }
 
+// Notes headings come from each life's afterword HTML, so a narrow column can meet
+// a long word that no live page carries yet (#13931: Stus's chapter subheadings).
+test('notes subheading sized in rem splits a long word mid-word at 390px with larger text', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  const session = await page.context().newCDPSession(page);
+  await page.goto(`/bio/${lives[0]}/`);
+  await expect(page.locator('html[data-trail-post] .notes')).toBeAttached();
+  await session.send('Page.setFontSizes', { fontSizes: { standard: 24 } });
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty('--tp-serif', '"Noto Sans", serif');
+    const notes = document.querySelector('.notes')!;
+    const heading = Object.assign(document.createElement('h3'), {
+      textContent: 'Двоє першокласників',
+    });
+    const afterword = notes.querySelector(':scope > h2');
+    if (afterword) afterword.after(heading);
+    else notes.prepend(heading);
+  });
+  expect(await page.evaluate(measureHeadings)).toEqual({ splits: [], overflow: 0 });
+});
+
 for (const locale of ['uk', 'en']) {
   test.describe(locale, () => {
     test.use({ locale });
