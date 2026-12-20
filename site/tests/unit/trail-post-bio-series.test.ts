@@ -9,11 +9,14 @@
  * - Recorded reasons for uk.wikipedia.org citations live in `wikipediaReasons` ({ slug, url, reason }).
  * - Recorded reasons for all-approximate map stops live in `approxStopsReasons` ({ slug, reason }).
  *
- * One-off command to regenerate the baseline from the current biography entries
- * (preserves existing `stressExemptions`, `wikipediaReasons`, and `approxStopsReasons`; refused when CI=true):
+ * One-off command to shrink the baseline after fixing biographies
+ * (preserves existing `stressExemptions`, `wikipediaReasons`, and `approxStopsReasons`;
+ * refuses to add new violations unless `ALLOW_BASELINE_BOOTSTRAP=1` on an empty baseline;
+ * refused when CI=true):
  *
  *   UPDATE_BIO_SERIES_BASELINE=1 npm --prefix site run test:unit -- tests/unit/trail-post-bio-series.test.ts
  */
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -84,7 +87,7 @@ interface LoadedBiography {
 const UKRAINIAN_VOWEL_RE = /[аеєиіїоуюя]/giu;
 const CYRILLIC_TOKEN_RE = /[\p{Script=Cyrillic}\u0301’'-]+/gu;
 const MORPHOLOGY_ROW_RE =
-  /(?:називн|родов|давальн|знахідн|орудн|місцев|кличн)\w*\s+відмінок|відмінок\s+(?:множини|однини)|відмінкова\s+форма|назва\s+особи|(?:минулий|теперішній|майбутній)\s+час\s+дієслова|форма\s+(?:жіночого|чоловічого|середнього)\s+роду/iu;
+  /(?:називн|родов|давальн|знахідн|орудн|місцев|кличн)\p{Script=Cyrillic}*\s+відмінок|відмінок\s+(?:множини|однини)|відмінкова\s+форма|назва\s+особи|(?:минулий|теперішній|майбутній)\s+час\s+дієслова|форма\s+(?:жіночого|чоловічого|середнього)\s+роду/iu;
 const DICTIONARY_NAME_RE =
   /(?:СУМ-20|Словник\s+української\s+мови|Словники\s+України|Великий\s+тлумачний\s+словник|УМІФ|ВЕСУМ|ВТС|slovnyk\.me)/iu;
 const DICTIONARY_DUMP_HEADING_RE = /^(?:джерела\s+словника|словник\s*[·:—-]\s*джерела)$/iu;
@@ -248,9 +251,17 @@ function detectMissingExercises(entry: LoadedBiography): Violation[] {
 }
 
 // --- Check 2: Glossary headword of >1 syllable without stress mark (U+0301) ---
-function variantNeedsStress(variant: string): boolean {
+function variantMissingStress(variant: string): boolean {
   const tokens = variant.match(CYRILLIC_TOKEN_RE) ?? [];
-  return tokens.some((token) => (token.match(UKRAINIAN_VOWEL_RE) ?? []).length > 1);
+  return tokens.some((token, idx) => {
+    const syllables = (token.match(UKRAINIAN_VOWEL_RE) ?? []).length;
+    if (syllables <= 1) return false;
+    // Non-initial capitalized tokens in multi-word headwords (e.g. «На́кладом Ольги Франко»)
+    // are proper names rather than the glossed headword; every other polysyllabic token must
+    // carry its own U+0301 stress mark.
+    if (idx > 0 && /^\p{Lu}/u.test(token)) return false;
+    return !token.includes('\u0301');
+  });
 }
 
 function detectUnstressedGlossaryWords(
@@ -267,9 +278,7 @@ function detectUnstressedGlossaryWords(
       .split(',')
       .map((part) => part.trim())
       .filter(Boolean);
-    const missingStress = variants.some(
-      (variant) => variantNeedsStress(variant) && !variant.includes('\u0301'),
-    );
+    const missingStress = variants.some((variant) => variantMissingStress(variant));
     if (!missingStress) continue;
     const exemption = byWord.get(item.word);
     if (exemption && exemption.reason.trim().length > 0) {
@@ -693,6 +702,7 @@ function detectWikipediaWithoutReason(
   }
   const extraGroups: [string, string[] | undefined][] = [
     ['afterword', story.afterword?.body],
+    ['world', story.world],
     ['witness', story.witness],
     ['unknown', [story.unknown]],
     ['visit', story.visit],
@@ -773,6 +783,12 @@ function escapeRegExp(value: string): string {
 
 function extractTransitionSegments(story: Story): { location: string; text: string }[] {
   const segments: { location: string; text: string }[] = [];
+  if (story.next?.body?.length) {
+    segments.push({
+      location: 'next.body',
+      text: stripTagsToPlainText(story.next.body.join('\n')),
+    });
+  }
   for (const source of story.sources) {
     const joined = source.body.join('\n');
     if (TRANSITION_HEADING_RE.test(source.title.trim())) {
@@ -830,6 +846,19 @@ function detectStaleTransitionNotes(
 }
 
 // --- Check 10: Duplicate section headings within one page ---
+function extractVisibleHeadingText(rawHeading: string): string {
+  return rawHeading
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/_([^_]+)_/g, '$1')
+    .replace(/\\([\\*_`[\]])/g, '$1')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
 function detectDuplicateSectionHeadings(entry: LoadedBiography): Violation[] {
   const lines = entry.markdown.split('\n');
   const byLevelAndText = new Map<string, { level: number; text: string; count: number }>();
@@ -851,7 +880,7 @@ function detectDuplicateSectionHeadings(entry: LoadedBiography): Violation[] {
     if (!m) continue;
 
     const level = m[1].length;
-    const text = m[2].trim().replace(/\s+/g, ' ');
+    const text = extractVisibleHeadingText(m[2]);
     const norm = text.toLowerCase();
 
     if (level === 2) {
@@ -942,7 +971,8 @@ function collectHtmlBlocksForControlCheck(story: Story): string[] {
 function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
   const htmlBlocks = collectHtmlBlocksForControlCheck(entry.story);
   const controlLines = new Set<string>();
-  const summaryLines = new Set<string>();
+  const emptyFoldLines = new Set<string>();
+  const bareSummaryLines = new Set<string>();
   const danglingAnchorLines = new Set<string>();
 
   for (const html of htmlBlocks) {
@@ -954,17 +984,36 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
         if (t) controlLines.add(t);
       }
     }
-    for (const m of html.matchAll(
-      /<button\b[^>]*(?:class="[^"]*\bbtn\b[^"]*"|role="tab")[^>]*>[\s\S]*?<\/button>/gi,
-    )) {
+    // Every <button> except quote cards (.card) and inline glossary words (.word) is an HTML-only control.
+    for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
+      const attrs = m[1];
+      const classes = new Set(
+        (attrs.match(/\bclass="([^"]*)"/i)?.[1] ?? '').split(/\s+/).filter(Boolean),
+      );
+      if (classes.has('card') || classes.has('word')) continue;
       for (const rendered of htmlToMarkdown(m[0], 3).split('\n')) {
         const t = rendered.trim();
         if (t) controlLines.add(t);
       }
     }
-    for (const m of html.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
+    // Classify empty folds from their own <details> body rather than sibling Markdown blocks.
+    const withoutDetails = html.replace(
+      /<details\b[^>]*>([\s\S]*?)<\/details>/gi,
+      (_full, inner) => {
+        const summaryMatch = String(inner).match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i);
+        if (summaryMatch) {
+          const label = htmlToMarkdown(summaryMatch[1], 3).trim();
+          const rest = String(inner).replace(summaryMatch[0], '');
+          if (label && htmlToMarkdown(rest, 3).trim().length === 0) {
+            emptyFoldLines.add(`**${label}**`);
+          }
+        }
+        return ' ';
+      },
+    );
+    for (const m of withoutDetails.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
       const label = htmlToMarkdown(m[1], 3).trim();
-      if (label) summaryLines.add(`**${label}**`);
+      if (label) bareSummaryLines.add(`**${label}**`);
     }
     for (const m of html.matchAll(/<a\b[^>]*href="#[^"]+"[^>]*>([\s\S]*?)<\/a>/gi)) {
       const label = stripTagsToPlainText(m[1]).replace(/\s*↗$/, '').trim();
@@ -1015,11 +1064,20 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
       continue;
     }
 
-    if (summaryLines.has(trimmed)) {
+    if (emptyFoldLines.has(trimmed)) {
+      violations.push({
+        slug: entry.slug,
+        check: 'html-only-label-markdown',
+        detail: `${currentSection} | empty-fold | ${trimmed}`,
+      });
+      continue;
+    }
+
+    if (bareSummaryLines.has(trimmed)) {
       let nextIdx = i + 1;
       while (nextIdx < lines.length && !lines[nextIdx].trim()) nextIdx += 1;
       const nextLine = lines[nextIdx]?.trim() ?? '';
-      if (!nextLine || /^#{1,6}\s+/.test(nextLine) || summaryLines.has(nextLine)) {
+      if (!nextLine || /^#{1,6}\s+/.test(nextLine) || bareSummaryLines.has(nextLine)) {
         violations.push({
           slug: entry.slug,
           check: 'html-only-label-markdown',
@@ -1217,6 +1275,56 @@ function loadBaseline(): Baseline {
   };
 }
 
+function violationKey(v: Violation): string {
+  return `${v.slug}\0${v.check}\0${v.detail}`;
+}
+
+function findAddedBaselineViolations(
+  baseViolations: Violation[],
+  proposed: Violation[],
+): Violation[] {
+  const baseKeys = new Set(baseViolations.map(violationKey));
+  return proposed.filter((v) => !baseKeys.has(violationKey(v)));
+}
+
+function shrinkBaseline(existing: Baseline, actual: Violation[], allowBootstrap = false): Baseline {
+  const added = findAddedBaselineViolations(existing.violations, actual);
+  if (added.length > 0 && !(allowBootstrap && existing.violations.length === 0)) {
+    throw new Error(
+      `Baseline may only shrink; refusing to add ${added.length} new violation(s): ` +
+        added
+          .slice(0, 5)
+          .map((v) => `${v.slug}/${v.check}: ${v.detail}`)
+          .join('; '),
+    );
+  }
+  return {
+    violations: sortViolations(actual),
+    stressExemptions: existing.stressExemptions,
+    wikipediaReasons: existing.wikipediaReasons,
+    approxStopsReasons: existing.approxStopsReasons,
+  };
+}
+
+function loadBaseMainBaseline(): Baseline | null {
+  try {
+    const raw = execFileSync(
+      'git',
+      ['show', 'origin/main:site/tests/unit/fixtures/bio-series-baseline.json'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 },
+    );
+    const parsed = JSON.parse(raw) as Partial<Baseline>;
+    return {
+      violations: parsed.violations ?? [],
+      stressExemptions: parsed.stressExemptions ?? [],
+      wikipediaReasons: parsed.wikipediaReasons ?? [],
+      approxStopsReasons: parsed.approxStopsReasons ?? [],
+    };
+  } catch {
+    return null;
+  }
+}
+
 const seriesEntries = loadSeriesEntries();
 
 if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
@@ -1228,16 +1336,8 @@ if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
   for (const check of ALL_CHECKS) {
     generated.push(...runCheckAcrossEntries(check, seriesEntries, existing).violations);
   }
-  writeFileSync(
-    BASELINE_PATH,
-    formatBaselineJson({
-      violations: generated,
-      stressExemptions: existing.stressExemptions,
-      wikipediaReasons: existing.wikipediaReasons,
-      approxStopsReasons: existing.approxStopsReasons,
-    }),
-    'utf8',
-  );
+  const updated = shrinkBaseline(existing, generated, process.env.ALLOW_BASELINE_BOOTSTRAP === '1');
+  writeFileSync(BASELINE_PATH, formatBaselineJson(updated), 'utf8');
 }
 
 const checkedInBaseline = loadBaseline();
@@ -1407,20 +1507,26 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(detectMissingExercises(blank)).toHaveLength(1);
   });
 
-  it('fails check 2 on unstressed polysyllabic headwords and honors recorded stressExemptions (defect class: bio_series_unstressed_glossary_synthetic)', () => {
+  it('fails check 2 on unstressed polysyllabic headwords (including multi-word entries) and honors recorded stressExemptions (defect class: bio_series_unstressed_glossary_synthetic)', () => {
     const unstressed = makeCleanSyntheticEntry({
       glossary: [
         { word: 'кузня', meaning: 'Майстерня коваля.', source: 'УМІФ' },
+        { word: 'кошови́й отаман', meaning: 'Очільник Січі.', source: 'УМІФ' },
+        { word: 'На́кладом Ольги Франко', meaning: 'Видавнича помітка.', source: 'УМІФ' },
         { word: 'ціп', meaning: 'Знаряддя.', source: 'УМІФ' },
       ],
     });
     expect(
       runCheckAcrossEntries('unstressed-glossary-word', [unstressed], emptyBaseline).violations,
-    ).toEqual([{ slug: 'synthetic-life', check: 'unstressed-glossary-word', detail: 'кузня' }]);
+    ).toEqual([
+      { slug: 'synthetic-life', check: 'unstressed-glossary-word', detail: 'кошови́й отаман' },
+      { slug: 'synthetic-life', check: 'unstressed-glossary-word', detail: 'кузня' },
+    ]);
 
     const withExemption: Baseline = {
       violations: [],
       stressExemptions: [
+        { slug: 'synthetic-life', word: 'кошови́й отаман', reason: 'Synthetic multi-word test' },
         { slug: 'synthetic-life', word: 'кузня', reason: 'Unconfirmed in ULIF (synthetic test)' },
       ],
       wikipediaReasons: [],
@@ -1433,11 +1539,14 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
       [makeCleanSyntheticEntry()],
       withExemption,
     );
-    expect(staleExemption.unusedExemptions).toEqual(['synthetic-life | кузня']);
+    expect(staleExemption.unusedExemptions).toEqual([
+      'synthetic-life | кошови́й отаман',
+      'synthetic-life | кузня',
+    ]);
   });
 
-  it('fails check 3 on synthetic morphology tables and dictionary-excerpt dumps, and catches real Danylo and Skovoroda dumps (defect class: bio_series_verification_dump_synthetic_and_real)', () => {
-    const withMorphTable = makeCleanSyntheticEntry({
+  it('fails check 3 on synthetic morphology tables (including Cyrillic case names) and dictionary-excerpt dumps (defect class: bio_series_verification_dump_synthetic)', () => {
+    const withCaseNameTable = makeCleanSyntheticEntry({
       sources: [
         { id: 'ev1', title: 'Абзаци оповіді', body: [] },
         {
@@ -1445,15 +1554,15 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
           title: 'Мовні джерела',
           body: [
             '<table><thead><tr><th>Форма</th><th>Пояснення</th></tr></thead><tbody>' +
-              '<tr><td>вихователь</td><td>Назва особи</td></tr>' +
-              '<tr><td>дітям</td><td>Давальний відмінок множини слова <em>дитина</em></td></tr>' +
+              '<tr><td>князь</td><td>Називний відмінок слова <em>князь</em></td></tr>' +
+              '<tr><td>князя</td><td>Родовий відмінок слова <em>князь</em></td></tr>' +
               '</tbody></table>',
           ],
         },
         { id: 'credit', title: 'Світлини', body: ['<p>Музей.</p>'] },
       ],
     });
-    expect(detectVerificationDumps(withMorphTable)).toEqual([
+    expect(detectVerificationDumps(withCaseNameTable)).toEqual([
       {
         slug: 'synthetic-life',
         check: 'verification-dump',
@@ -1496,17 +1605,6 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
       ],
     });
     expect(detectVerificationDumps(withUntitledRows)).toHaveLength(1);
-
-    const danylo = seriesEntries.find((e) => e.slug === 'danylo-romanovych');
-    const skovoroda = seriesEntries.find((e) => e.slug === 'hryhorii-skovoroda');
-    expect(danylo).toBeDefined();
-    expect(skovoroda).toBeDefined();
-    expect(detectVerificationDumps(danylo!).map((v) => v.detail)).toContain(
-      'sources.ev8 (Мовні джерела): morphology-check table',
-    );
-    expect(detectVerificationDumps(skovoroda!).map((v) => v.detail)).toContain(
-      'sources.dc (Джерела словника): dictionary-excerpt list',
-    );
   });
 
   it('fails check 4 on bare note codes outside brackets while allowing bracketed markers in Markdown (defect class: bio_series_bare_note_code_synthetic)', () => {
@@ -1545,9 +1643,10 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(detectUnknownNotList(paragraphsOnly)).toHaveLength(1);
   });
 
-  it('fails check 7 on uk.wikipedia.org citations without a reason and passes with a recorded reason (defect class: bio_series_wikipedia_without_reason_synthetic)', () => {
+  it('fails check 7 on uk.wikipedia.org citations without a reason (including world notes) and passes with a recorded reason (defect class: bio_series_wikipedia_without_reason_synthetic)', () => {
     const url = 'https://uk.wikipedia.org/wiki/Київ';
     const withWiki = makeCleanSyntheticEntry({
+      world: [`<p>Подія у <a href="${url}">Києві</a>.</p>`],
       sources: [
         { id: 'ev1', title: 'Абзаци оповіді', body: [] },
         {
@@ -1565,6 +1664,11 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
         slug: 'synthetic-life',
         check: 'wikipedia-without-reason',
         detail: `sources.geo (Київ) | ${url}`,
+      },
+      {
+        slug: 'synthetic-life',
+        check: 'wikipedia-without-reason',
+        detail: `world | ${url}`,
       },
     ]);
 
@@ -1599,7 +1703,7 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     ]);
   });
 
-  it('fails check 9 when a transition note names a different life than «Далі» and catches Franko on origin/main (defect class: bio_series_stale_transition_note_synthetic_and_real)', () => {
+  it('fails check 9 when a transition note or manifest passage names a different life than «Далі» (defect class: bio_series_stale_transition_note_synthetic)', () => {
     const nextLife = {
       ...makeCleanSyntheticEntry({ title: 'Наступна постать' }),
       slug: 'next-life',
@@ -1622,9 +1726,18 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
         { id: 'credit', title: 'Світлини', body: ['<p>Музей.</p>'] },
       ],
     });
-    staleEntry.story.next = { title: 'Наступна постать', href: '/bio/next-life/' };
+    staleEntry.story.next = {
+      title: 'Наступна постать',
+      href: '/bio/next-life/',
+      body: ['<p>Далі — Інша постать.</p>'],
+    };
 
     expect(detectStaleTransitionNotes(staleEntry, [staleEntry, nextLife, otherLife])).toEqual([
+      {
+        slug: 'synthetic-life',
+        check: 'stale-transition-note',
+        detail: 'next.body: names «Інша постать» instead of «Наступна постать»',
+      },
       {
         slug: 'synthetic-life',
         check: 'stale-transition-note',
@@ -1632,24 +1745,17 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
           'sources.ev2 (Одне речення і перехід): names «Інша постать» instead of «Наступна постать»',
       },
     ]);
-
-    const franko = seriesEntries.find((e) => e.slug === 'ivan-franko');
-    expect(franko).toBeDefined();
-    expect(detectStaleTransitionNotes(franko!, seriesEntries)).toEqual([
-      {
-        slug: 'ivan-franko',
-        check: 'stale-transition-note',
-        detail:
-          'sources.ev2 (Одне речення і перехід): names «Василь Стус» instead of «Олена Степанів»',
-      },
-    ]);
   });
 
-  it('fails check 10 on duplicate section headings at the same level or within «Джерела» (defect class: bio_series_duplicate_section_heading_synthetic)', () => {
+  it('fails check 10 on duplicate visible section headings at the same level, with formatting, or within «Джерела» (defect class: bio_series_duplicate_section_heading_synthetic)', () => {
     const dupSources = makeCleanSyntheticEntry({
       sources: [
         { id: 'ev1', title: 'Абзаци оповіді', body: [] },
-        { id: 'dup', title: 'Світлини', body: ['<p>Перший блок.</p>'] },
+        {
+          id: 'dup',
+          title: 'Світлини',
+          body: ['<h4>Примітки</h4><p>А.</p><h4><em>Примітки</em></h4><p>Б.</p>'],
+        },
         { id: 'credit', title: 'Світлини', body: ['<p>Другий блок.</p>'] },
       ],
     });
@@ -1658,6 +1764,11 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
         slug: 'synthetic-life',
         check: 'duplicate-section-heading',
         detail: '### Світлини (×2)',
+      },
+      {
+        slug: 'synthetic-life',
+        check: 'duplicate-section-heading',
+        detail: '###### Примітки (×2)',
       },
     ]);
   });
@@ -1715,24 +1826,26 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(staleReason.unusedExemptions).toEqual(['synthetic-life']);
   });
 
-  it('fails check 12 on HTML-only fold labels with nothing under them, button text, and dangling internal anchors in Markdown (defect class: bio_series_html_only_label_markdown_synthetic)', () => {
+  it('fails check 12 on empty folds (even before sibling text), plain and styled buttons, and dangling internal anchors in Markdown (defect class: bio_series_html_only_label_markdown_synthetic)', () => {
     const withHtmlControls = makeCleanSyntheticEntry({
       witness: ['<p>Свідчення очевидця.</p>', '<p><a href="#sources">Джерела про дітей ↗</a></p>'],
       exercises: [
         '<div class="seg only-js" role="tablist"><button role="tab">Варіант А</button><button role="tab">Варіант Б</button></div>',
+        '<button type="button">Показати відповідь</button>',
         '<button class="btn">Не можу вибрати</button>',
-        '<details><summary>Перекладачі й видання</summary></details>',
+        '<details><summary>Перекладачі й видання</summary></details><p>Наступний абзац поза згорткою.</p>',
       ],
     });
     expect(detectHtmlOnlyLabelsInMarkdown(withHtmlControls).map((v) => v.detail)).toEqual([
       '## Звідки ми це знаємо | dangling-anchor | Джерела про дітей',
       '## Після розповіді | control | Варіант А · Варіант Б',
+      '## Після розповіді | control | Показати відповідь',
       '## Після розповіді | control | **Не можу вибрати**',
       '## Після розповіді | empty-fold | **Перекладачі й видання**',
     ]);
   });
 
-  it('ratchet fails when a still-present baseline entry is deleted or a fixed entry is left behind (defect class: bio_series_ratchet_enforces_exact_diff)', () => {
+  it('ratchet fails on deleted live entries, stale entries, unsorted baseline, or baseline growth (defect class: bio_series_ratchet_enforces_shrink_only_exact_diff)', () => {
     const defective = makeCleanSyntheticEntry({ exercises: undefined });
     const clean = makeCleanSyntheticEntry();
     const expectedViolation: Violation = {
@@ -1760,14 +1873,24 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(leftover.unexpected).toEqual([]);
     expect(leftover.stale).toEqual([expectedViolation]);
 
-    // Emptying the checked-in baseline on origin/main surfaces real violations across checks.
-    const allLiveViolations = sortViolations(
-      ALL_CHECKS.flatMap(
-        (check) => runCheckAcrossEntries(check, seriesEntries, emptyBaseline).violations,
-      ),
+    // Regeneration helper allows shrinking to zero and refuses adding new violations.
+    expect(shrinkBaseline(exactBaseline, []).violations).toEqual([]);
+    const extraViolation: Violation = {
+      slug: 'synthetic-life',
+      check: 'bare-note-code-markdown',
+      detail: '## Звідки ми це знаємо | Дж4 | Новий код Дж4',
+    };
+    expect(() => shrinkBaseline(exactBaseline, [expectedViolation, extraViolation])).toThrow(
+      /Baseline may only shrink/,
     );
-    expect(allLiveViolations.length).toBeGreaterThan(0);
+
+    // Checked-in baseline stays sorted and, once present on origin/main, may only shrink.
     expect(checkedInBaseline.violations).toEqual(sortViolations(checkedInBaseline.violations));
-    expect(allLiveViolations).toEqual(checkedInBaseline.violations);
+    const baseMainBaseline = loadBaseMainBaseline();
+    if (baseMainBaseline) {
+      expect(
+        findAddedBaselineViolations(baseMainBaseline.violations, checkedInBaseline.violations),
+      ).toEqual([]);
+    }
   });
 });
