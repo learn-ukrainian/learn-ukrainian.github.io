@@ -17,8 +17,8 @@
     "width": 300,
     "height": 450,
     "alt": "Пам’ятник Григорію Сковороді на Контрактовій площі в Києві",
-    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Monument_to_Hryhorii_Skovoroda,_Kyiv,_2012.jpg\">Пам’ятник Григорію Сковороді на Контрактовій площі в Києві. Фото Xsandriel, 2012.</a> <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>.",
-    "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Monument_to_Hryhorii_Skovoroda,_Kyiv,_2012.jpg\">Київ — «Пам'ятник Сковороді, Київ, Контрактова пл.»</a> · «11 August 2012, 17:11:39» · «Own work» · «Xsandriel» · «This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.»"
+    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Monument_to_Hryhorii_Skovoroda,_Kyiv,_2012.jpg\">Пам’ятник Григорію Сковороді на Контрактовій площі в Києві. Фото Xsandriel, 2012.</a> <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC&nbsp;BY&#8209;SA&nbsp;4.0</a>.",
+    "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Monument_to_Hryhorii_Skovoroda,_Kyiv,_2012.jpg\">Київ (Вікісховище)</a> · Фото Xsandriel, 2012 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license\" data-license=\"Creative Commons Attribution-Share Alike 4.0 International\">CC&nbsp;BY-SA&nbsp;4.0</a>."
   },
   "chapters": [
     {
@@ -1821,15 +1821,15 @@
       "height": 468,
       "alt": "Клас у будинку колегіуму в Переяславі",
       "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%BA%D0%BE%D0%BB%D0%B5%D0%B3%D1%96%D1%83%D0%BC%D1%83%2C_%D0%9F%D0%B5%D1%80%D0%B5%D1%8F%D1%81%D0%BB%D0%B0%D0%B2-%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9.jpg\">Клас у будинку колегіуму в Переяславі. Музейна експозиція. Фото Kiyanka, 2017.</a> <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>.",
-      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%BA%D0%BE%D0%BB%D0%B5%D0%B3%D1%96%D1%83%D0%BC%D1%83%2C_%D0%9F%D0%B5%D1%80%D0%B5%D1%8F%D1%81%D0%BB%D0%B0%D0%B2-%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9.jpg\">Переяслав — «29 September 2017, 11:40:42»</a> · «Own work» · «Kiyanka» · «This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.»"
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%BA%D0%BE%D0%BB%D0%B5%D0%B3%D1%96%D1%83%D0%BC%D1%83%2C_%D0%9F%D0%B5%D1%80%D0%B5%D1%8F%D1%81%D0%BB%D0%B0%D0%B2-%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9.jpg\">Переяслав (Вікісховище)</a> · Фото Kiyanka, 2017 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license\" data-license=\"Creative Commons Attribution-Share Alike 4.0 International\">CC&nbsp;BY-SA&nbsp;4.0</a>."
     },
     {
       "file": "fountain",
-      "width": 440,
-      "height": 295,
+      "width": 560,
+      "height": 350,
       "alt": "Григорій Сковорода. Фонтан із «Букваря миру».",
       "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Skovoroda%27s_fountain.jpg\">Григорій Сковорода. Фонтан із «Букваря миру». До 1794 року.</a> Суспільне надбання.",
-      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Skovoroda%27s_fountain.jpg\">Фонтан — «before 1794»</a> · «Skovoroda museum» · «Hryhorii Skovoroda» · «This is a faithful photographic reproduction of a two-dimensional, public domain work of art.»"
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Skovoroda%27s_fountain.jpg\" data-license=\"Public domain\">Фонтан (Вікісховище)</a> · Григорій Сковорода, до 1794 року · Музей Сковороди · Суспільне надбання."
     },
     {
       "file": "grave",
@@ -1837,7 +1837,7 @@
       "height": 300,
       "alt": "Могила Григорія Сковороди у Сковородинівці",
       "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D0%BC%D0%BE%D1%80%D1%96%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%2C_%D0%A1%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D1%96%D0%B2%D0%BA%D0%B0%2C_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0.jpg\">Могила Григорія Сковороди у Сковородинівці. Фото Tala tamila, 2017.</a> <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>.",
-      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D0%BC%D0%BE%D1%80%D1%96%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%2C_%D0%A1%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D1%96%D0%B2%D0%BA%D0%B0%2C_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0.jpg\">Могила — «1 July 2017, 13:32:53»</a> · «Own work» · «Tala tamila» · «This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.»"
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D0%BC%D0%BE%D1%80%D1%96%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%2C_%D0%A1%D0%BA%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D1%96%D0%B2%D0%BA%D0%B0%2C_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0.jpg\">Могила (Вікісховище)</a> · Фото Tala tamila, 2017 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license\" data-license=\"Creative Commons Attribution-Share Alike 4.0 International\">CC&nbsp;BY-SA&nbsp;4.0</a>."
     }
   ],
   "visit": [
