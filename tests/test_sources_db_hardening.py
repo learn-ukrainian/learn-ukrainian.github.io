@@ -537,7 +537,7 @@ def test_cached_reader_follows_the_selector_and_keeps_calls_in_flight(
 def test_parallel_workers_of_one_lookup_share_its_generation(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A worker that starts after a publication still reads the lookup's generation."""
+    """Prevent a generation mix or cross-thread statement-cache sharing during publication."""
     import contextvars
 
     selector = _selector_store(tmp_path, monkeypatch)
@@ -553,12 +553,16 @@ def test_parallel_workers_of_one_lookup_share_its_generation(
         return conn
 
     monkeypatch.setattr(sources_db, "_cached_reader", reader)
-    results: dict[str, sqlite3.Connection] = {}
+    results: dict[str, tuple[sqlite3.Connection, str]] = {}
+
+    def lookup(name: str) -> None:
+        conn = sources_db._get_conn()
+        value = conn.execute("SELECT v FROM t WHERE id = 0").fetchone()[0]
+        assert sources_db._get_conn() is conn
+        results[name] = conn, value
 
     def worker(name: str, context: contextvars.Context) -> threading.Thread:
-        thread = threading.Thread(
-            name=name, target=lambda: results.__setitem__(name, context.run(sources_db._get_conn))
-        )
+        thread = threading.Thread(name=name, target=context.run, args=(lookup, name))
         thread.start()
         return thread
 
@@ -573,8 +577,12 @@ def test_parallel_workers_of_one_lookup_share_its_generation(
         a.join(timeout=30)
         b.join(timeout=30)
     try:
-        assert results["worker-a"] is results["worker-b"] is old
-        assert results["worker-b"].execute("SELECT v FROM t WHERE id = 0").fetchone()[0] == "v0"
+        first, first_value = results["worker-a"]
+        second, second_value = results["worker-b"]
+        assert first_value == second_value == "v0"
+        assert len({id(first), id(second), id(old), id(fresh)}) == 4
+        with pytest.raises(sqlite3.ProgrammingError, match="same thread"):
+            second.execute("SELECT 1")
     finally:
         old.close()
         fresh.close()

@@ -30,13 +30,15 @@ import re
 import sqlite3
 import sys
 import threading
+from bisect import bisect_left
 from collections import defaultdict
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import yaml
 
@@ -84,6 +86,8 @@ from .channels import rank_external_hits
 from .chunking import ChunkedPiece, chunk_text, policy_for
 from .dense_rerank import _get_tokenizer, dense_rerank_enabled, rerank_candidates, rerank_sections  # noqa: F401
 from .query_builder import build_query_buckets
+from .reader_metadata import columns_on as _columns_on
+from .reader_metadata import reader_metadata as _reader_metadata
 from .sources_schema import normalize_source_filename
 from .sum20_official import (
     PARSER_VERSION as SUM20_PARSER_VERSION,
@@ -238,16 +242,15 @@ def normalize_ulif_dictua_query(word: str) -> str:
 
 
 def _ulif_table_exists(conn: sqlite3.Connection, name: str) -> bool:
-    return conn.execute(
-        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
-        (name,),
-    ).fetchone() is not None
+    return _reader_metadata(conn, f"table:{name}", lambda: conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,),
+    ).fetchone() is not None)
 
 
 def _ulif_entry_columns(conn: sqlite3.Connection) -> set[str]:
     if not _ulif_table_exists(conn, "ulif_dictua_entries"):
         return set()
-    return {str(row[1]) for row in conn.execute("PRAGMA table_info(ulif_dictua_entries)")}
+    return set(_columns_on(conn, "ulif_dictua_entries"))
 
 
 def _ulif_has_homonym_unique(conn: sqlite3.Connection) -> bool:
@@ -1025,25 +1028,45 @@ def get_ulif_word_records(
     ordered section payloads (including raw_html and unknown keys), forms rows
     or explicit forms_state, and separate raw-derived identity attribution.
     """
+    records, _ = get_ulif_records_with_local_copy(words, db_path=db_path)
+    return records
+
+
+def _ulif_reader(db_path: str | Path | None) -> SQLiteConnection:
+    if db_path is not None:
+        return cast(SQLiteConnection, _thread_reader(Path(db_path)))
+    override = _active_connection.get()
+    if override is not None:
+        return cast(SQLiteConnection, override)
+    pin = reader_pin()
+    if pin is None:
+        return cast(SQLiteConnection, _thread_reader(_read_db_path(), slot="sources"))
+    with pin.lock:
+        if pin.generation is None:
+            pin.generation = _read_db_path()
+        return cast(SQLiteConnection, _thread_reader(pin.generation, slot="sources"))
+
+
+@contextmanager
+def _ulif_lookup(db_path: str | Path | None) -> Iterator[tuple[Any, dict[str, Any]]]:
+    with one_generation():
+        try:
+            conn: Any = _ulif_reader(db_path)
+        except FileNotFoundError:
+            if db_path is None and _sources_missing_observer is not None:
+                _sources_missing_observer()
+            yield None, {"state": "unavailable", "complete": False}
+        else:
+            yield conn, ulif_local_copy(conn)
+
+
+def get_ulif_records_with_local_copy(
+    words: str | list[str] | tuple[str, ...], *, db_path: str | Path | None = None,
+) -> tuple[list[dict], dict[str, Any]]:
+    """Return DictUA word records and the copy receipt from the same reader."""
     word_list = [words] if isinstance(words, str) else list(words)
-
-    conn = _ulif_dictua_conn(db_path)
-    if conn is None:
-        return [
-            {
-                "word": w,
-                "normalized_query": normalize_ulif_dictua_query(w),
-                "status": "unavailable",
-                "verified": False,
-                "entry_count": 0,
-                "entries": [],
-            }
-            for w in word_list
-        ]
-
-    try:
-        has_entries_table = _ulif_table_exists(conn, "ulif_dictua_entries")
-        if not has_entries_table:
+    with _ulif_lookup(db_path) as (conn, local_copy):
+        if conn is None or not _ulif_table_exists(conn, "ulif_dictua_entries"):
             return [
                 {
                     "word": w,
@@ -1054,14 +1077,11 @@ def get_ulif_word_records(
                     "entries": [],
                 }
                 for w in word_list
-            ]
+            ], local_copy
 
         has_failures_table = _ulif_table_exists(conn, "ulif_forms_failures")
         has_sections_table = _ulif_table_exists(conn, "ulif_dictua_sections")
 
-        # One reading of the receipt for both the forms state and the miss
-        # authority; it tolerates a legacy receipt without newer columns.
-        local_copy = ulif_local_copy(conn)
         copy_complete = local_copy["complete"]
         if copy_complete:
             global_forms_state = "complete"
@@ -1348,9 +1368,7 @@ def get_ulif_word_records(
 
             records.append(word_record)
 
-        return records
-    finally:
-        conn.close()
+        return records, local_copy
 
 
 def resolve_ulif_dictua_raw_response(
@@ -1708,6 +1726,12 @@ _ULIF_LOCAL_COPY_TABLES = ("ulif_dictua_entries", "ulif_dictua_sections", "ulif_
 
 
 def ulif_local_copy(conn: sqlite3.Connection) -> dict[str, Any]:
+    """Return the local-copy receipt, independent of any caller mutations."""
+    identity = _reader_metadata(conn, "ulif_local_copy", lambda: _read_ulif_local_copy(conn))
+    return deepcopy(identity)
+
+
+def _read_ulif_local_copy(conn: Any) -> dict[str, Any]:
     """Identity of the local DictUA copy, from the forms build receipt.
 
     ``complete`` is true only when every table of the copy is present, the
@@ -1791,14 +1815,9 @@ def _ulif_source_fields() -> dict[str, str]:
 
 
 def read_ulif_local_copy(*, db_path: str | Path | None = None) -> dict[str, Any]:
-    """Open the sources DB read-only and return :func:`ulif_local_copy`."""
-    conn = _ulif_dictua_conn(db_path)
-    if conn is None:
-        return {"state": "unavailable", "complete": False}
-    try:
-        return ulif_local_copy(conn)
-    finally:
-        conn.close()
+    """Return the copy receipt from the read-only Sources reader."""
+    with _ulif_lookup(db_path) as (_, local_copy):
+        return local_copy
 
 
 def query_ulif_local(
@@ -1821,11 +1840,9 @@ def query_ulif_local(
         raise ValueError(f"Unknown ULIF sections: {', '.join(sorted(unknown))}")
     key = ulif_lookup_key(word)
     base = {"word": word, "normalized_query": key, **_ulif_source_fields()}
-    conn = _ulif_dictua_conn(db_path)
-    if conn is None:
-        return {**base, "status": "unavailable", "reason": "sources_db_missing", "sections": {}}
-    try:
-        local_copy = ulif_local_copy(conn)
+    with _ulif_lookup(db_path) as (conn, local_copy):
+        if conn is None:
+            return {**base, "status": "unavailable", "reason": "sources_db_missing", "sections": {}}
         # An un-migrated table has no homonym_checked column and therefore no register rows.
         checked = "homonym_checked" in _ulif_entry_columns(conn) if key else False
         cached = _load_ulif_dictua_rows(conn, key) if key else []
@@ -1869,8 +1886,6 @@ def query_ulif_local(
             "inflected_form_of": _ulif_form_owners(conn, word) if key else [],
             "local_copy": local_copy,
         }
-    finally:
-        conn.close()
 
 
 #: Max wait (ms) for SQLite to acquire a shared read lock when another
@@ -1934,17 +1949,23 @@ def _read_db_path() -> Path:
 # The Sources MCP server installs a subclass that also reports database errors
 # the helpers below swallow (#11115).
 _connection_factory: type[sqlite3.Connection] | None = None
+_thread_connection_factory: type[SQLiteConnection] | None = None
+_sources_missing_observer: Callable[[], None] | None = None
 _vesum_failure_observer: Callable[[OSError | sqlite3.Error], None] | None = None
 
 
 def set_connection_factory(
     factory: type[sqlite3.Connection] | None,
     *,
+    thread_factory: type[SQLiteConnection] | None = None,
+    observe_sources_missing: Callable[[], None] | None = None,
     observe_vesum_failure: Callable[[OSError | sqlite3.Error], None] | None = None,
 ) -> None:
     """Use ``factory`` for later Sources connections (``None``: unobserved)."""
-    global _connection_factory, _vesum_failure_observer
+    global _connection_factory, _thread_connection_factory, _sources_missing_observer, _vesum_failure_observer
     _connection_factory = factory
+    _thread_connection_factory = thread_factory
+    _sources_missing_observer = observe_sources_missing
     _vesum_failure_observer = observe_vesum_failure
 
 
@@ -1964,6 +1985,34 @@ def _open_writer_conn(db_path: Path, options: dict[str, Any]) -> sqlite3.Connect
 
 _READER_CACHE_ATTR = "_sources_db_reader_cache"
 _READER_CACHE_LOCK_ATTR = "_sources_db_reader_cache_lock"
+_thread_readers = threading.local()
+_reader_epoch = 0
+_generation_cache_lock = threading.Lock()
+_generation_cache: dict[tuple[Path, int, int], tuple[Any, dict[str, Any]]] = {}
+
+
+def _is_readonly_generation(path: Path, mode: int) -> bool:
+    return path.parent.name == GENERATIONS_DIRNAME and mode & 0o222 == 0
+
+
+def _generation_metadata(path: Path, inode: int, mtime_ns: int) -> tuple[Any, dict[str, Any]]:
+    key = (path, inode, mtime_ns)
+    with _generation_cache_lock:
+        value = _generation_cache.pop(key, None)
+        if value is None:
+            value = (threading.RLock(), {})
+        _generation_cache[key] = value
+        if len(_generation_cache) > 8:
+            del _generation_cache[next(iter(_generation_cache))]
+        return value
+
+
+def invalidate_thread_readers() -> None:
+    """Make the next lookup reopen its own reader after a failed MCP attempt."""
+    global _reader_epoch
+    with _generation_cache_lock:
+        _reader_epoch += 1
+        _generation_cache.clear()
 
 
 class CachedReaderConnection(SerializedConnection):
@@ -1980,14 +2029,14 @@ class CachedReaderConnection(SerializedConnection):
         setattr(self, _READER_CACHE_LOCK_ATTR, threading.Lock())
 
 
-def _open_conn(db_path: Path, *, read_only: bool = False) -> sqlite3.Connection:
+def _open_conn(db_path: Path, *, read_only: bool = False, thread_bound: bool = False) -> sqlite3.Connection:
     if read_only:
-        # Shared across threads: open_readonly disables the statement cache
-        # that CPython 3.12 corrupts under concurrent use (#11217).
+        # Only thread-owned readers may use CPython's statement cache (#11217).
         conn = open_readonly(
             db_path,
-            check_same_thread=False,
-            factory=_connection_factory or CachedReaderConnection,
+            check_same_thread=thread_bound,
+            factory=(cast(Any, _thread_connection_factory) or _ThreadReaderConnection) if thread_bound
+            else (_connection_factory or CachedReaderConnection),
         )
     else:
         refuse_writable_corpus_database(db_path, factory="scripts/wiki/sources_db.py")
@@ -2000,6 +2049,12 @@ def _open_conn(db_path: Path, *, read_only: bool = False) -> sqlite3.Connection:
     # than silently returning empty rowsets — see §race-condition
     # comment on `_SQLITE_BUSY_TIMEOUT_MS` above.
     conn.execute(f"PRAGMA busy_timeout = {_SQLITE_BUSY_TIMEOUT_MS}")
+    if thread_bound:
+        conn.execute("PRAGMA cache_size = -131072")
+        # Published generations use atomic replacement. Mutable files can be
+        # truncated in place, which makes mapped pages unsafe to read.
+        if _is_readonly_generation(db_path, db_path.stat().st_mode):
+            conn.execute("PRAGMA mmap_size = 2147483648")
     if read_only and getattr(conn, _READER_CACHE_ATTR, None) is None:
         try:
             setattr(conn, _READER_CACHE_ATTR, {})
@@ -2009,32 +2064,89 @@ def _open_conn(db_path: Path, *, read_only: bool = False) -> sqlite3.Connection:
     return conn
 
 
+class _ThreadReaderConnection(CachedReaderConnection):
+    """The library's read-only reader factory with thread affinity enabled."""
+
+    generation_metadata: tuple[Any, dict[str, Any]]
+    generation_path: Path
+    generation_version: int
+    sealed_generation: bool
+
+
+def _thread_reader(path: Path, *, slot: str | None = None) -> _ThreadReaderConnection:
+    path = path.resolve()
+    stat = path.stat()
+    if not stat.st_size:
+        raise FileNotFoundError("Sources database is empty")
+    identity = (path, stat.st_ino, stat.st_mtime_ns)
+    epoch = _reader_epoch
+    if getattr(_thread_readers, "epoch", None) != epoch:
+        _thread_readers.epoch = epoch
+        _thread_readers.connections = {}
+    connections: dict[str | Path, tuple[tuple[Path, int, int], _ThreadReaderConnection]] = _thread_readers.connections
+    key = slot or path
+    entry = connections.pop(key, None)
+    published = _is_readonly_generation(path, stat.st_mode)
+    if entry is None or entry[0] != identity:
+        conn = cast(_ThreadReaderConnection, _open_conn(path, read_only=True, thread_bound=True))
+        conn.generation_path = path
+        if published:
+            conn.generation_metadata = _generation_metadata(*identity)
+        entry = (identity, conn)
+    conn = entry[1]
+    conn.sealed_generation = published
+    if not published:
+        # A writer in WAL mode may change the database without touching its
+        # main file. Use SQLite's change counter for explicitly supplied files.
+        version = conn.execute("PRAGMA data_version").fetchone()[0]
+        if getattr(conn, "generation_version", None) != version:
+            conn.generation_version = version
+            conn.generation_metadata = threading.RLock(), {}
+    connections[key] = entry
+    if len(connections) > 3:
+        del connections[next(iter(connections))]
+    return conn
+
+
 def _get_conn() -> sqlite3.Connection:
     """The request's connection, a pinned generation's reader, or the cached reader."""
     override = _active_connection.get()
     if override is not None:
         return override
-    pin = reader_pin()
-    if pin is None:
-        return _cached_reader()
-    with pin.lock:
-        reader = pin.readers.get(__name__)
-        if reader is None:
-            reader = _cached_reader()
-            path = Path(reader.execute("PRAGMA database_list").fetchone()[2])
-            if pin.generation is None:
-                pin.generation = path
-            elif path != pin.generation:
-                # Another thread or import name fixed the generation first and
-                # this cache has moved on since: read the pinned generation.
-                reader = _open_conn(pin.generation, read_only=True)
-            pin.readers[__name__] = reader
-        return reader
+    try:
+        pin = reader_pin()
+        if pin is None:
+            return _cached_reader()
+        with pin.lock:
+            if pin.generation is not None and pin.generation.parent.name == GENERATIONS_DIRNAME:
+                return _thread_reader(pin.generation, slot="sources")
+            reader = pin.readers.get(__name__)
+            if reader is None:
+                reader = _cached_reader()
+                path = getattr(reader, "generation_path", None)
+                if path is None:
+                    path = Path(reader.execute("PRAGMA database_list").fetchone()[2])
+                if pin.generation is None:
+                    pin.generation = path
+                elif path != pin.generation:
+                    # The cache moved after another reader fixed this request's generation.
+                    reader = _open_conn(pin.generation, read_only=True)
+                if path.parent.name != GENERATIONS_DIRNAME:
+                    pin.readers[__name__] = reader
+            return reader
+    except FileNotFoundError:
+        if _sources_missing_observer is not None:
+            _sources_missing_observer()
+        raise
 
 
 def _cached_reader() -> SQLiteConnection:
     """Reuse the cached reader until the selector's target, inode or mtime changes."""
     global _conn, _conn_state
+    if _conn is None:
+        path = _read_db_path()
+        if path.parent.name == GENERATIONS_DIRNAME:
+            return cast(SQLiteConnection, _thread_reader(path, slot="sources"))
     with _conn_lock:
         if _conn is not None and _conn_state is not None and _conn_state[0] is not _conn:
             # The MCP self-healer replaced the cached connection directly.
@@ -2084,10 +2196,15 @@ def _cached_reader() -> SQLiteConnection:
                     )
                     if file_replaced:
                         reopen_path = _read_db_path()
+                        if reopen_path.parent.name == GENERATIONS_DIRNAME:
+                            reader = _thread_reader(reopen_path, slot="sources")
+                            _conn = _conn_state = None
+                            return cast(SQLiteConnection, reader)
                         fresh = _open_conn(reopen_path, read_only=True)
                         _conn = fresh
                         _conn_state = (fresh, reopen_path, identity)
-    return _conn
+        conn = _conn
+    return conn
 
 
 def reader_cache_version(conn: Any) -> tuple[Any, ...] | None:
@@ -2293,10 +2410,7 @@ def _table_columns(table: str, db_path: str | Path | None = None) -> set[str]:
     except FileNotFoundError:
         return set()
     try:
-        return {
-            row["name"]
-            for row in conn.execute(f"PRAGMA table_info({table})").fetchall()
-        }
+        return set(_columns_on(conn, table))
     finally:
         _close_if_temporary(conn, db_path)
 
@@ -3687,8 +3801,17 @@ def _fts_search(fts_table: str, data_table: str,
     if extra_cols:
         cols = f"s.*, {extra_cols}, bm25({fts_table}, 5.0, 1.0) AS rank"
 
-    # Filter out short/noise chunks (TOC pages, captions, exercise headers)
-    length_filter = f"AND length(s.text) >= {min_text_len}" if min_text_len > 0 else ""
+    length_filter = ""
+    if min_text_len > 0:
+        length = "length(s.text)"
+        if (
+            getattr(conn, "sealed_generation", False)
+            and data_table in {"literary_texts", "textbooks"}
+            and "char_count" in _columns_on(conn, data_table)
+        ):
+            # Mutable copies can change text independently of the stored count.
+            length = "coalesce(nullif(s.char_count, 0), length(s.text))"
+        length_filter = f"AND {length} >= {min_text_len}"
 
     sql = f"""SELECT {cols}
             FROM {fts_table}
@@ -4085,17 +4208,20 @@ def _dict_lookup_contains(
     if not query_key:
         return []
 
+    def load_folded_rows() -> list[tuple[dict, str, str]]:
+        items = (dict(row) for row in conn.execute(f"SELECT * FROM {table} ORDER BY rowid"))
+        return [(item, _fold_dict_key(str(item.get("word", ""))), _fold_dict_key(str(item.get("text", ""))))
+                for item in items]
+
     try:
-        rows = conn.execute(f"SELECT * FROM {table} ORDER BY rowid").fetchall()
+        rows = _reader_metadata(conn, f"folded_rows:{table}", load_folded_rows)
     except sqlite3.OperationalError:
         return []
 
     exact: list[dict] = []
     partial: list[dict] = []
     body: list[dict] = []
-    for row in rows:
-        item = dict(row)
-        headword_key = _fold_dict_key(str(item.get("word", "")))
+    for item, headword_key, text_key in rows:
         if headword_key:
             if headword_key == query_key:
                 exact.append(item)
@@ -4103,11 +4229,10 @@ def _dict_lookup_contains(
             if query_key in headword_key or headword_key in query_key:
                 partial.append(item)
                 continue
-        text_key = _fold_dict_key(str(item.get("text", "")))
         if text_key and query_key in text_key:
             body.append(item)
 
-    return (exact + partial + body)[:limit]
+    return [dict(item) for item in (exact + partial + body)[:limit]]
 
 
 def _dict_lookup(
@@ -4116,13 +4241,8 @@ def _dict_lookup(
     limit: int = 10,
     *,
     db_path: str | Path | None = None,
-    contains: bool = False,
 ) -> list[dict]:
-    """Generic headword lookup on an indexed dictionary table.
-
-    Pass ``contains=True`` for tables whose headwords are multi-word
-    phrases — see :func:`_dict_lookup_contains`.
-    """
+    """Generic headword lookup on an indexed dictionary table."""
     conn = None
     try:
         conn = _get_conn_for(db_path)
@@ -4130,9 +4250,6 @@ def _dict_lookup(
         return []
 
     try:
-        if contains:
-            return _dict_lookup_contains(conn, table, word, limit)
-
         cleaned_word = _fold_dict_key(word)
         query_variants = list(dict.fromkeys([
             word.strip(),
@@ -4583,12 +4700,61 @@ def _outside_loaded_esum_volume(query: str, volume: int | None) -> bool:
 
 
 def _single_loaded_esum_volume(conn: sqlite3.Connection) -> int | None:
-    rows = conn.execute(
+    rows = _reader_metadata(conn, "esum_volumes", lambda: conn.execute(
         "SELECT DISTINCT vol FROM esum_etymology_meta ORDER BY vol LIMIT 2"
-    ).fetchall()
+    ).fetchall())
     if len(rows) == 1:
         return int(rows[0]["vol"])
     return None
+
+
+_SQLITE_ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+
+
+def _esum_stressed_lemmas(conn: SQLiteConnection) -> list[tuple[str, str]]:
+    return sorted(
+        (lemma.replace("\u0301", "").translate(_SQLITE_ASCII_LOWER), lemma)
+        for (lemma,) in conn.execute(
+            "SELECT DISTINCT lemma FROM esum_etymology_meta WHERE instr(lemma, char(0x301)) > 0"
+        )
+    )
+
+
+def _esum_lemma_where(
+    conn: SQLiteConnection, query_variants: list[str], clean_query: str, prefix: bool,
+) -> tuple[str, list[object]]:
+    # Published stores index the original lemma. Resolve only the spellings
+    # that the old stress-stripping SQL could match beyond that index.
+    aliases: list[str] = []
+    use_index = getattr(conn, "generation_metadata", None) is not None and not any(
+        character in clean_query for character in "%_\0"
+    )
+    if use_index:
+        lemmas = _reader_metadata(conn, "esum_stressed_lemmas", lambda: _esum_stressed_lemmas(conn))
+        key = clean_query.translate(_SQLITE_ASCII_LOWER)
+        start = bisect_left(lemmas, (key, ""))
+        for index in range(start, len(lemmas)):
+            folded, lemma = lemmas[index]
+            if folded != key and (not prefix or not folded.startswith(key)):
+                break
+            aliases.append(lemma)
+            if len(aliases) > 512:
+                # Bound bind variables for broad prefixes on older SQLite builds.
+                use_index = False
+                break
+
+    exact = list(dict.fromkeys([*query_variants, *aliases])) if use_index else query_variants
+    placeholders = ",".join("?" for _ in exact)
+    folded_sql = "lemma" if use_index else "replace(lemma, char(0x301), '')"
+    where = f"lemma IN ({placeholders}) OR {folded_sql} = ? COLLATE NOCASE"
+    params: list[object] = [*exact, clean_query]
+    if prefix:
+        where += " OR lemma LIKE ? COLLATE NOCASE"
+        params.append(f"{clean_query}%")
+        if not use_index:
+            where += f" OR {folded_sql} LIKE ? COLLATE NOCASE"
+            params.append(f"{clean_query}%")
+    return f"({where})", params
 
 
 def _goroh_override_for_esum(conn: sqlite3.Connection, lemma: str) -> dict[str, str] | None:
@@ -4665,16 +4831,9 @@ def search_esum(
     Exact lemma matches are returned first, followed by FTS5 body matches.
     Volume can be restricted for staged ingestion; #1662 loads volume 1 only.
     """
-    conn = None
     try:
-        conn = _get_conn_for(db_path)
-    except FileNotFoundError:
-        return []
-
-    try:
-        if not _table_columns("esum_etymology", db_path) or not _table_columns(
-            "esum_etymology_meta", db_path
-        ):
+        conn = _get_conn() if db_path is None else _thread_reader(Path(db_path))
+        if not _columns_on(conn, "esum_etymology") or not _columns_on(conn, "esum_etymology_meta"):
             return []
         loaded_volume = volume if volume is not None else _single_loaded_esum_volume(conn)
         if _outside_loaded_esum_volume(query, loaded_volume):
@@ -4692,14 +4851,8 @@ def search_esum(
             clean_query.upper(),
             query.replace("\u0301", "").strip(),
         ]))
-        meta_placeholders = ",".join("?" for _ in query_variants)
         fuzzy_query_is_safe = _dictionary_fuzzy_query_is_safe(clean_query)
-        meta_where = f"(lemma IN ({meta_placeholders}) OR replace(lemma, char(0x301), '') = ? COLLATE NOCASE"
-        meta_params: list[object] = [*query_variants, clean_query]
-        if fuzzy_query_is_safe:
-            meta_where += " OR lemma LIKE ? COLLATE NOCASE OR replace(lemma, char(0x301), '') LIKE ? COLLATE NOCASE"
-            meta_params.extend((f"{clean_query}%", f"{clean_query}%"))
-        meta_where += ")"
+        meta_where, meta_params = _esum_lemma_where(cast(SQLiteConnection, conn), query_variants, clean_query, fuzzy_query_is_safe)
         meta_vol_filter = ""
         if volume is not None:
             meta_vol_filter = " AND vol = ?"
@@ -4768,8 +4921,8 @@ def search_esum(
             item.pop("_fts_order", None)
 
         return cleaned[:limit]
-    finally:
-        _close_if_temporary(conn, db_path)
+    except FileNotFoundError:
+        return []
 
 
 def translate_en_uk(
@@ -4853,7 +5006,11 @@ def search_style_guide(
     `COLLATE NOCASE`) and phrase-substring in headwords as well as body
     text matches — see :func:`_dict_lookup_contains`.
     """
-    rows = _dict_lookup("style_guide", word, limit, db_path=db_path, contains=True)
+    try:
+        conn = _get_conn() if db_path is None else _thread_reader(Path(db_path))
+    except FileNotFoundError:
+        return []
+    rows = _dict_lookup_contains(conn, "style_guide", word, limit)
     for row in rows:
         row["source"] = row.get("source") or "Антоненко-Давидович"
     return rows
@@ -5182,6 +5339,14 @@ def _json_string_list(value: object) -> list[str]:
     return [str(item) for item in decoded] if isinstance(decoded, list) else []
 
 
+def _sum20_sources_reader(path: Path) -> SQLiteConnection:
+    # Import verification queries an unsealed candidate before closing its last
+    # connection. A pooled reader would keep that candidate's WAL sidecar alive.
+    if _is_readonly_generation(path, path.stat().st_mode):
+        return cast(SQLiteConnection, _thread_reader(path, slot="sources"))
+    return cast(SQLiteConnection, open_readonly(path))
+
+
 def query_sum20(query: str, *, db_path: str | Path | None = None) -> list[dict]:
     """Return every exact-matching СУМ-20 article: official records, then served mirror records.
 
@@ -5199,9 +5364,9 @@ def query_sum20(query: str, *, db_path: str | Path | None = None) -> list[dict]:
         return []
     from scripts.lexicon.sum20_store import open_sum20
 
-    conn = open_sum20(db_path, repository_root=PROJECT_ROOT)
+    conn = open_sum20(db_path, repository_root=PROJECT_ROOT, borrow_sources=_sum20_sources_reader)
     try:
-        columns = {str(row["name"]) for row in conn.execute("PRAGMA table_info(sum20_articles)").fetchall()}
+        columns = _columns_on(conn, "sum20_articles")
         if not columns:
             return _sum20_mirror_records(conn, db_path, normalized_lookup_key)
         where = sum20_live_article_where(columns, prefix=False)
@@ -5268,7 +5433,8 @@ def query_sum20(query: str, *, db_path: str | Path | None = None) -> list[dict]:
         records.extend(_sum20_mirror_records(conn, db_path, normalized_lookup_key))
         return records
     finally:
-        conn.close()
+        if getattr(conn, "generation_metadata", None) is None:
+            conn.close()
 
 
 def _sum20_mirror_records(official, db_path: str | Path | None, key: str) -> list[dict]:
@@ -5276,7 +5442,7 @@ def _sum20_mirror_records(official, db_path: str | Path | None, key: str) -> lis
     from scripts.lexicon.sum20_store import open_sum20_mirror
     from scripts.wiki.sum20_mirror import mirror_records
 
-    mirror = open_sum20_mirror(official, db_path, repository_root=PROJECT_ROOT)
+    mirror = open_sum20_mirror(official, db_path, repository_root=PROJECT_ROOT, borrow_sources=_sum20_sources_reader)
     if mirror is None:
         return []
     if mirror is official:
@@ -5284,7 +5450,8 @@ def _sum20_mirror_records(official, db_path: str | Path | None, key: str) -> lis
     try:
         return mirror_records(mirror, key, official)
     finally:
-        mirror.close()
+        if getattr(mirror, "generation_metadata", None) is None:
+            mirror.close()
 
 
 def _heritage_text(hit: dict) -> str:
