@@ -29,6 +29,8 @@ export function buildFixture({ realTimeline = false } = {}) {
     'lib/a1-entry.ts',
     'lib/public-tracks.ts',
     'lib/public-tracks.mjs',
+    'lib/public-tracks-core.mjs',
+    'lib/public-tracks-core.d.mts',
     'lib/i18n',
   ]) {
     cpSync(join('src', path), join(root, 'src', path), { recursive: true });

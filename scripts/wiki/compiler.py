@@ -92,7 +92,7 @@ def compile_article(
 
     Args:
         topic: Human-readable topic name (e.g., "Думи козацькі").
-        slug: URL-safe article identifier (e.g., "dumy-lytsarski").
+        slug: URL-safe article identifier (e.g., "aspect-complete-system").
         domain: Wiki domain path (e.g., "folk/genres").
         sources: List of source chunk dicts with 'text', 'chunk_id', etc.
         track: Track name (e.g., "a1", "folk") — selects the prompt template.
@@ -1139,5 +1139,5 @@ def update_index() -> None:
 
     index_path = WIKI_DIR / "index.md"
     WIKI_DIR.mkdir(parents=True, exist_ok=True)
-    index_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    index_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"📑 Updated {index_path} ({len(articles)} articles)")

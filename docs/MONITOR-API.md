@@ -1134,22 +1134,21 @@ Callers must use canonical `/api/state/preparation/{track}/{slug}`.
 ### `GET /api/state/scores/{track}` and `GET /api/state/scores/{track}/{slug}`
 
 Per-module **status + LLM-QG quality scores** — the live view for watching the
-seminar quality-gate prototype converge to ≥8
-(`docs/folk-epic/seminar-quality-gate-design.md`). Source of truth:
+seminar quality-gate prototype converge to ≥8. Source of truth:
 `curriculum/l2-uk-en/<track>/<slug>/llm_qg.json` (`.aggregate` + `.dimensions`)
 plus the audit status cache. Always fresh (small reads, no TTL cache) so polling
 during a build reflects the latest correction round.
 
 ```bash
-curl -s http://localhost:8765/api/state/scores/folk | python3 -m json.tool
-curl -s http://localhost:8765/api/state/scores/folk/kalendarna-obriadovist-zvychai | python3 -m json.tool
+curl -s http://localhost:8765/api/state/scores/b2 | python3 -m json.tool
+curl -s http://localhost:8765/api/state/scores/b2/passive-voice-system | python3 -m json.tool
 ```
 
 Track response: `{track, count, scored, modules[], meta}`. Each module:
 
 ```json
 {
-  "track": "folk", "num": 4, "slug": "kalendarna-obriadovist-zvychai",
+  "track": "b2", "num": 4, "slug": "passive-voice-system",
   "status": "not_run", "word_count": null, "word_target": null,
   "scored": true,
   "aggregate": {

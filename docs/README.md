@@ -112,7 +112,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 
 <!-- BEGIN GENERATED: catalogue families. Edit docs/knowledge/catalogue.yaml, then run python -m scripts.docs.catalogue readme -->
 
-117 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
+114 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
 
 ### Document families
 
@@ -164,7 +164,6 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `epics-other` | doc_family | current | `docs/epics/*` | Other epic documents that are not part of the fresh-build or abandoned upgrade sets. |
 | `datasets` | doc_family | current | `docs/datasets/**` | Dataset release documentation covering source permissions, certification, cited export formats and withdrawal procedures. |
 | `research-bio-dossiers` | doc_family | current | `docs/research/bio/**` | One research dossier per BIO module slug (sources, tiers, cross-track plan paths) feeding bio planning and builds. |
-| `research-folk-dossiers` | doc_family | current | `docs/research/folk/**` | One research dossier or reading catalog per FOLK genre or topic, with supporting chunk ids. |
 | `research-dataset-notes` | doc_family | current | `docs/research/*` | Research notes, evidence records and decisions behind the Ukrainian dataset and open-model-data work, including the Literary Poltava candidate audit. |
 | `research-atlas-session-reports` | evidence | historical | `docs/research/2026-06-12-*.md`, `docs/research/atlas/**`, `docs/research/lexicon/**` | Dated June 2026 Atlas and lexicon run reports and a calque candidate list. |
 | `research-retrieval-bakeoff` | evidence | current | `docs/research/retrieval-bakeoff-9233/**` | Query sets, judging rubric and phase-1 results of the #9233 retrieval bake-off (exact FTS versus lemma-aware FTS versus embedder and reranker). |
@@ -200,7 +199,6 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `build-rule-data` | registry | current | `docs/rules/**` | Build-tooling data, not binding rules - the VESUM false-positive whitelist, the pedagogy pattern library and the global friction log, read by the pipeline and VESUM checks. |
 | `pedagogy` | doc_family | current | `docs/pedagogy/**` | A1/A2 lesson construction standard, retrofit audit protocol, template and report, and the commercial-source use policy. |
 | `human-and-exam-eval` | doc_family | current | `docs/eval/**`, `docs/evaluations/**` | Native-speaker module evaluation rubric and template, and the ZNO/NMT exam evaluation harness guide. |
-| `folk-epic-specs` | doc_family | current | `docs/folk-epic/**` | FOLK seminar standards, review rubric, dossier and text-layer specs, quality-gate designs and queue. |
 | `bio-epic-queues` | doc_family | current | `docs/bio-epic/**` | BIO phase-2 sequence allocation and the phase-4 wiki rewrite queue with its rubric (epic #2309). |
 | `resources-external-links` | resource_catalogue | current | `docs/resources/external_resources*`, `docs/resources/EXTERNAL_RESOURCES_SCHEMA.md` | Per-module external resource links (articles, videos) read by the audit gate and wiki enrichment, with its schema. |
 | `resources-curated-link-maps` | resource_catalogue | current | `docs/resources/trusted_sources.yaml`, `docs/resources/ulp-resources.yaml`, `docs/resources/ulp-alphabet.yaml`, `docs/resources/primary-letter-videos.yaml`, `docs/resources/ulp-articles-index.yaml`, `docs/resources/ulp-article-mappings.yaml`, `docs/resources/miyklas-resources.yaml`, `docs/resources/miyklas-url-index.yaml`, `docs/resources/podcasts/ulp_mapping.yaml` | Curated trusted-source registry and ULP and Miyklas resource-to-module maps (including the recommended ULP podcast episodes per module) used by build enrichment and the resource-catalogue ingest; ULP is link-only (commercial). |
@@ -219,7 +217,6 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `projects-eval-packages` | doc_family | current | `docs/projects/ua-eval-harness/**`, `docs/projects/ua-open-weight-eval/**` | Public docs of the frozen UA Eval 0.1.1 correction benchmark and the UA open-weight evaluation 0.1.0 suite. |
 | `projects-qg-quality-gate` | doc_family | current | `docs/projects/qg-quality-gate/**` | Calque and grammar quality-gate evidence schema, gate designs, annotation guides, fixture rights and scoring docs. |
 | `projects-fleet-design-memos` | doc_family | current | `docs/projects/arc-layer/**`, `docs/projects/fleet-taxonomy/**`, `docs/projects/fleet-trails/**`, `docs/projects/launcher-consolidation/**`, `docs/projects/vesum/**` | Single-file advisor design memos - arc layer, fleet taxonomy alias audit, fleet trails, launcher consolidation and the VESUM re-ingest design. |
-| `projects-folk-remediation` | doc_family | current | `docs/projects/folk-reading-coverage-remediation.md` | FOLK reading coverage remediation tracker. |
 | `registry-reference-inputs` | registry | current | `registry/authors_rights.yaml`, `registry/canonical_anchors.yaml`, `registry/folk_heritage_attestations.yaml`, `registry/folk_micro_genres.yaml`, `registry/foreign_proper_noun_attestations.yaml`, `registry/historical_language_corpus_denominator.yaml`, `registry/pidruchnyk_urls.yaml`, `registry/primary_text_sources.yaml`, `registry/textbook_curriculum_denominator.yaml`, `registry/university_corpus_denominator.yaml`, `registry/lexicon-dataset.pointer.json`, `registry/lt_replacements.json`, `registry/russianism-patterns-ua-gec.csv` | Frozen reference inputs and denominators - authors' rights, canonical anchors, folk and proper-noun attestations, primary text sources, textbook, university and historical corpus denominators, Russianism patterns and replacement table. |
 | `registry-artifacts` | registry | current | `registry/artifacts/**` | Group manifests that bind content-addressed payloads in the local artifact store, the frozen storage classification table and the tracked-data allowlist. |
 | `registry-corpus-audit` | evidence | current | `registry/corpus_audit/**` | Corpus gap taxonomy, ingestion roadmap and NAVSI-200 catalog. |

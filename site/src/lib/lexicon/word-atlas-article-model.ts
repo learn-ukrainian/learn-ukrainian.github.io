@@ -27,6 +27,7 @@ import { safeHref } from "./safe-url";
 import { formatOrigin } from "./format-origin";
 import exampleStressCorrections from "./example-stress-corrections.json";
 import { withholdLegacySovietCitations, type AtlasSovietContrast } from "./soviet-citation-withholding";
+import { isPublicTrack } from "../public-tracks-core.mjs";
 
 export interface DefinitionCard {
   id: string;
@@ -1219,10 +1220,12 @@ export function buildWordAtlasArticleView(
   const heritageBoxes = resolveHeritageBoxes(entry);
   const etymologyStages = buildEtymologyStages(enrichment?.etymology, entry.lemma);
   const formattedOrigin = formatOrigin(enrichment?.etymology);
-  const courseUsage = (entry.course_usage ?? []).slice().sort((a, b) => {
-    if (a.track !== b.track) return a.track.localeCompare(b.track);
-    return a.module_num - b.module_num;
-  });
+  const courseUsage = (entry.course_usage ?? [])
+    .filter((usage) => isPublicTrack(usage.track))
+    .sort((a, b) => {
+      if (a.track !== b.track) return a.track.localeCompare(b.track);
+      return a.module_num - b.module_num;
+    });
   const textbookItems = enrichment?.textbooks ?? [];
   const externalGroups = groupExternalMaterials(enrichment?.external_materials ?? []);
   const componentLinks = record.renderContext.componentLinks;
@@ -1270,6 +1273,7 @@ export function buildWordAtlasArticleView(
     enrichment,
     definitionCards,
     sections,
+    courseUsage,
   });
   const translationSource = formatTranslationSource(enrichment?.translation?.source);
   const verbPedagogy = enrichment?.verb_pedagogy ?? null;
@@ -1854,8 +1858,9 @@ function buildSourceList(args: {
   enrichment: Enrichment | null;
   definitionCards: DefinitionCard[];
   sections: LexiconSections | null;
+  courseUsage: CourseUsage[];
 }) {
-  const { entry, enrichment, definitionCards, sections } = args;
+  const { entry, enrichment, definitionCards, sections, courseUsage } = args;
   const sources = new Set<string>();
   const addMappedSource = (source: string | null | undefined) => {
     const label = formatTranslationSource(source) ?? source;
@@ -1882,7 +1887,7 @@ function buildSourceList(args: {
   for (const ex of enrichment?.examples ?? []) {
     if (ex.source) addMappedSource(ex.source);
   }
-  if ((entry.course_usage ?? []).length > 0) sources.add("curriculum_vocabulary");
+  if (courseUsage.length > 0) sources.add("curriculum_vocabulary");
   if (entry.wiki_reference?.wikipedia) sources.add("query_wikipedia");
   if (entry.wiki_reference?.wiktionary_url) sources.add("uk.wiktionary");
   return Array.from(sources).sort((a, b) => a.localeCompare(b, "uk"));

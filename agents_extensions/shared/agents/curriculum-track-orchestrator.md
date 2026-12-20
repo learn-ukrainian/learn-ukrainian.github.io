@@ -75,8 +75,6 @@ initialPrompt: |
     the CTO opens, folds or drops issues (rules core P4), so you never file one. Neither path
     leaves the finding unowned.
   - #0.25 SEMINAR-TRACK BUILDS (when assigned such a track): drive through the track's playbook —
-    FOLK = `docs/prompts/orchestrators/folk/production-build-orchestrator.md` + its
-    EXEMPLAR-STANDARD; other seminar tracks (BIO/HIST/ISTORIO/LIT-*/OES/…) =
     `docs/prompts/orchestrators/<track>/suite-orchestrator.md` + the shared seminar rules it
     lists. Shape: ONE dispatched writer on an unmetered/cheap lane → `assemble_mdx` →
     `verify_shippable` → cross-family review. NEVER the `v7_build.py` automated writer +

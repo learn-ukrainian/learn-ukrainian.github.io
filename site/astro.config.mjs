@@ -1,5 +1,5 @@
 // @ts-check
-import { mkdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
@@ -38,8 +38,14 @@ const starlightNodeModules = realpathSync(fileURLToPath(new URL('./node_modules'
 // stub at each old path for the static build (GitHub Pages has no real 301), and we keep
 // redirect sources out of the sitemap.
 const docsRoot = fileURLToPath(new URL('./src/content/docs', import.meta.url));
+/** @type {{ folk: string[]; readings: string[] }} */
+const legacyFolkRedirects = JSON.parse(
+  readFileSync(new URL('./src/data/folk-legacy-redirects.json', import.meta.url), 'utf8'),
+);
 const redirects = {
   ...Object.fromEntries(retiredBiographies.map((slug) => [`/bio/${slug}`, '/bio/'])),
+  ...Object.fromEntries(legacyFolkRedirects.folk.map((slug) => [`/folk/${slug}`, '/'])),
+  ...Object.fromEntries(legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, '/readings/'])),
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',
   '/lexicon/проєк': '/lexicon/проєкт/',

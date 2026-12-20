@@ -35,7 +35,7 @@ Word Atlas's §5/§6 decolonization layer.** Build it **once**; it has **two con
 
 ## 1. The problem (evidence — folk kalendarna rebuild, 2026-06-10)
 
-`vesum_verified` flagged, across rebuilds of `folk/kalendarna-obriadovist-zvychai`:
+`vesum_verified` flagged, across rebuilds of the retired calendar-rituals folk module:
 
 | Form | Reality | Source proof |
 |---|---|---|

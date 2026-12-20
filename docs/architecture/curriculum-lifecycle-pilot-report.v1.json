@@ -6,11 +6,11 @@
     },
     {
       "path": "agents_extensions/shared/curriculum-lifecycle/config/pilot-matrix.v1.yaml",
-      "sha256": "0487cf2746b718913587ebb3ba67ae1d906edf0eef4f4bc68f6661067a28dc81"
+      "sha256": "1448562a44221e3fb0ce0c88b0dae1dc40c2223fc18fcd5a9f4a9f0efdc04dc3"
     },
     {
       "path": "agents_extensions/shared/curriculum-lifecycle/config/readiness-profiles.v1.yaml",
-      "sha256": "e618368f399322f769e0d5f318ec8933cf80e08c8a490f4646ff381fa271c894"
+      "sha256": "7f8f6e99537c0ce9380cde30f4cea98a584b040e8e737006c32102b5f6b1ecb4"
     },
     {
       "path": "agents_extensions/shared/curriculum-lifecycle/schema/certification-profiles.v1.schema.json",
@@ -22,7 +22,7 @@
     },
     {
       "path": "agents_extensions/shared/curriculum-lifecycle/schema/pilot-matrix.v1.schema.json",
-      "sha256": "39f55c732a02d79d55a9d54b85ee12fd4629dadcd2dcf945977e9f599fb7b28f"
+      "sha256": "18ea66bf6e520f6dda59f69368449dee2304c6679d4ebe0f64086e2c5accad5e"
     },
     {
       "path": "agents_extensions/shared/curriculum-lifecycle/schema/pilot-report.v1.schema.json",
@@ -30,7 +30,7 @@
     },
     {
       "path": "agents_extensions/shared/curriculum-lifecycle/schema/readiness-profiles.v1.schema.json",
-      "sha256": "a4d638970e1bc93ae01f0570f2304298dd4e2c60806ea5af82a496d685f56843"
+      "sha256": "2aed637461b9d23938e0d45cda485e0c43cc4a521d26575e6113c051ca2d87a5"
     },
     {
       "path": "agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-common.md",
@@ -73,14 +73,6 @@
       "sha256": "ae3808bd5ef287f7b27dce344ae1b51139be23b1da08770b70b9806350222d68"
     },
     {
-      "path": "agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar-folk-v1-2.md",
-      "sha256": "33c8e08b1bce41e398d323c86ed9ccca2e76b569473a865eafe9494cbfea58cb"
-    },
-    {
-      "path": "agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar-folk.md",
-      "sha256": "927a498d5a0bf2fc9385980a4113e64d8142b39e9746c5ff86a0665d63fc2fbc"
-    },
-    {
       "path": "agents_extensions/shared/prompt-contracts/fragments/curriculum-lifecycle-seminar-hist-v1-2.md",
       "sha256": "aa6bb1d3b2b3c24f063d846b811b1a948f3e4c7befb5bcadc41914c763e6fbe8"
     },
@@ -110,15 +102,15 @@
     },
     {
       "path": "agents_extensions/shared/prompt-contracts/manifests/curriculum-lifecycle.module.v2.yaml",
-      "sha256": "d89413c564e753eb01d3c58f4bc22cd9d14ab627a4526bd5dc208d2f8e9d86f3"
+      "sha256": "4960aa4ab541c131fa46cd1b20b31cbca448fa29010b8c1c1ce2b734709bca97"
     },
     {
       "path": "agents_extensions/shared/prompt-contracts/manifests/curriculum-lifecycle.module.v3.yaml",
-      "sha256": "5daaa6cdb47b79cababfd8f4bedc855da6fa1b711ca33e5591dc27e0a4ce7af9"
+      "sha256": "c0f72ca35362471afabea6aa5f53e9325fc8b0074129f7f38ec6246fccf22103"
     },
     {
       "path": "agents_extensions/shared/prompt-contracts/profiles/curriculum-lifecycle.v1.yaml",
-      "sha256": "55c6c3459d995a6b873c2c82f08c749e7db73e1a3bb6f1ac54068c80cbcb1c99"
+      "sha256": "ca1130e1878ee0136d519f023bfb847490b09aad0fc12bb888b6c7999aa888ee"
     },
     {
       "path": "agents_extensions/shared/prompt-contracts/registry.v1.yaml",
@@ -134,15 +126,15 @@
     },
     {
       "path": "agents_extensions/shared/rules/operator-expectations.md",
-      "sha256": "2534de993b71cd97168778cb3be0e86a28522d492a0511ad79a489a15ee11add"
+      "sha256": "8da42e1099e85da1a2a1b5e02fb0e8dca6e2e9524e4b53000e501514b7a01c3b"
     },
     {
       "path": "agents_extensions/shared/rules/workflow.md",
-      "sha256": "cf6786d645004e37c086a46c7991a740bfd7024eb33b6c0847a63575a4eb29b1"
+      "sha256": "3f0391a34c32b160b33b917946aa526b5308b1b1de74c4fd1c9f5aa62a7e3359"
     },
     {
       "path": "agents_extensions/shared/skills/post-build-review/config/track-policy.v1.yaml",
-      "sha256": "12e137b1f2b8befc17a3315cb5dda458dc9efc69f7aa1de9bf346404d002c097"
+      "sha256": "867467edaf0e4ecf5d593d9ae62dc78f780c5ab6018ea2a00ba2521e2ed9ceaa"
     },
     {
       "path": "agents_extensions/shared/skills/post-build-review/schema/review-result.v2.schema.json",
@@ -150,31 +142,15 @@
     },
     {
       "path": "agents_extensions/shared/skills/track-completion/config/track-completion.v1.yaml",
-      "sha256": "621586b698fd6a99bdb4e1813726c0956cc484d62bc840c2e7923d3178abc10b"
+      "sha256": "cebb3056c006e0abd98c6b5c0a269c1ddaa738a1da1ee27df28b984aa79504ed"
     },
     {
       "path": "agents_extensions/shared/skills/track-completion/scripts/track_completion.py",
-      "sha256": "3bae729f220475c5f14d5c3001d6ee97890397bc31bb31554f73f4b951176d69"
+      "sha256": "8f4767180a8cedfc1bf5f74c1e7d333117cb92338ecd3cef642d80a8edb4f48a"
     },
     {
       "path": "scripts/audit/post_build_review.py",
-      "sha256": "4ab1fb2abf2fcf23f3e41015d89fe08b1ee2b6d0c979544b00c0137bb0ce80bf"
-    },
-    {
-      "path": "scripts/orchestration/curriculum_coordinator.py",
-      "sha256": "aaaf65706d547d29540d9320fe08443db0299273ab05bc56889c1eb501e174d4"
-    },
-    {
-      "path": "scripts/orchestration/curriculum_lifecycle_pilot.py",
-      "sha256": "ba6754c19b42d11715a59cefda6fdddd47685b7d71c82e8aa0239af34d9c0a65"
-    },
-    {
-      "path": "scripts/orchestration/curriculum_readiness.py",
-      "sha256": "a062c652008984244f4a12dd5467421ca794d9f1d0662765fe0a5a9bbbd6a168"
-    },
-    {
-      "path": "scripts/orchestration/prompt_contracts.py",
-      "sha256": "e908fa7258cc0bafcf79c26de68c5d6126b272a0c13e6c2d79a159f23218cf15"
+      "sha256": "b0176a3efcf8276fd4d2649b6aa121e6527ca8f5a7db1aa4a1e20dba0f78348a"
     },
     {
       "path": "tests/fixtures/post_build_review/bio-oleksandr-bilash.result.v2.json",
@@ -182,30 +158,30 @@
     },
     {
       "path": "tests/orchestration/test_curriculum_coordinator.py",
-      "sha256": "1cc09db6cc13d734a44e0ab30ab1131bf9de08495985ee4efb46a204a0f28843"
+      "sha256": "f9545b1f0606c3e44a0a8411f3b298f49ce4e91ec9a7c6aea57cf1c34f02a9af"
     },
     {
       "path": "tests/orchestration/test_curriculum_lifecycle_pilot.py",
-      "sha256": "2b14dd3bc09a8244248ce1c18e5b0991c36a952e4bc8f29230f45c6b121077c0"
+      "sha256": "4330e502412939ac9fcb9f25834eb0180ac2921714cb92914fe6434ba68166d0"
     },
     {
       "path": "tests/orchestration/test_curriculum_readiness.py",
-      "sha256": "3d39205a76cef7677e77ce8da87baf3d5ba59dc1993d684e95d1abc559920f9c"
+      "sha256": "3d326112d707c617ed3b9c191a2d58b0c1f088805958242e3a24c4a6b78f4a9f"
     },
     {
       "path": "tests/test_certification_evidence.py",
-      "sha256": "32b00f78f30da797afcc73a836a58b7b1e56f65fba422f013754afe36e35fc9e"
+      "sha256": "505ef33591d77929868554cbe7f61d4444e4ed3bcd134cfecaeef9954716f41f"
     },
     {
       "path": "tests/test_track_completion.py",
-      "sha256": "c29612dce6dd8471804aabffa9df704678acbe0da498a97adf3518331306a623"
+      "sha256": "c24a34f37b020c1dc782776ab0c93b1b7ea2435111d8c2e30c22cc34d66de97c"
     }
   ],
-  "identity_sha256": "2075777f4f74468ad3d5f437ab6b6c9b0e90893bf2414ec0c1757e3a4612ed8c",
+  "identity_sha256": "d5f6b9f616ec486d3ac2d684f45749d9f9416c8a2efd84930711495227a72ca3",
   "learner_tree": {
-    "after_sha256": "cdc9ed2c16616755a5014e2825c0aa361ebf19acb9bc7c70089f71a4fb7d0091",
-    "before_sha256": "cdc9ed2c16616755a5014e2825c0aa361ebf19acb9bc7c70089f71a4fb7d0091",
-    "file_count": 44,
+    "after_sha256": "e7cfc10dbf24f681659beea9924e12b9c1df5f2928a1dc98fbc715897be6cdca",
+    "before_sha256": "e7cfc10dbf24f681659beea9924e12b9c1df5f2928a1dc98fbc715897be6cdca",
+    "file_count": 29,
     "unchanged": true
   },
   "live_authorization": {
@@ -213,205 +189,25 @@
     "production_qg_armed": false,
     "reason": "separate-exact-report-review-and-human-authorization-required"
   },
-  "matrix_sha256": "0487cf2746b718913587ebb3ba67ae1d906edf0eef4f4bc68f6661067a28dc81",
+  "matrix_sha256": "1448562a44221e3fb0ce0c88b0dae1dc40c2223fc18fcd5a9f4a9f0efdc04dc3",
   "metrics": {
-    "context_bytes": 2687,
+    "context_bytes": 1701,
     "evidence_freshness": "current",
     "external_cache_used": false,
-    "false_positive_checks": 53,
+    "false_positive_checks": 37,
     "false_positive_failures": 0,
     "model_calls": 0,
-    "prompt_bytes": 32338,
+    "prompt_bytes": 15452,
     "provider_cost_usd": 0,
-    "resolver_exact_replays": 14,
-    "resolver_requests": 28,
-    "row_count": 22
+    "resolver_exact_replays": 9,
+    "resolver_requests": 18,
+    "row_count": 17
   },
   "mode": "shadow",
   "rows": [
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "ee5b8455dc738055fd508262bdb993a83c280c9d65ee3c5d258ac74311138e8a",
-      "disposition": "preparation-repair-required",
-      "entry": {
-        "module_state": "built",
-        "next_action": "prepare",
-        "preparation_state": "stale",
-        "state": "built-preparation-drift"
-      },
-      "freshness": "current",
-      "id": "folk-m01-shadow",
-      "kind": "repository",
-      "mutation_detected": false,
-      "passed": true,
-      "prompt": {
-        "context_bytes": 200,
-        "exact_replay": true,
-        "identity_sha256": "817cb65537abbd9f887d9b9fcad478296e4e307f56fbaf71a021a7cfcff2b875",
-        "policy_checks_passed": true,
-        "profile": "seminar-folk",
-        "prompt_bytes": 3380,
-        "prompt_sha256": "fe24372b4747df2ca7f6788f796202092b7aac02e2bad1cf3ce87b9eaa99ef57"
-      },
-      "resume_evidence": "test_preparation_change_invalidates_build_pbr_and_qg_identities",
-      "scenario": "built-folk-m01",
-      "selector": "folk/narodna-kultura-yak-systema",
-      "transitions": [
-        {
-          "event": "PREPARATION_STALE",
-          "from": "built-preparation-drift",
-          "to": "preparation-required"
-        }
-      ]
-    },
-    {
-      "cleanup_state": "unchanged",
-      "dependency_identity": "37e27f3cb9ca9ddc779fd4ed681596e034ffb6088e9911584d1c3647a696c62a",
-      "disposition": "preparation-rebuild-required",
-      "entry": {
-        "module_state": "built",
-        "next_action": "prepare",
-        "preparation_state": "stale",
-        "state": "built-preparation-drift"
-      },
-      "freshness": "current",
-      "id": "folk-m02-shadow",
-      "kind": "repository",
-      "mutation_detected": false,
-      "passed": true,
-      "prompt": {
-        "context_bytes": 203,
-        "exact_replay": true,
-        "identity_sha256": "1f4b55fcd60648823393ec70f3574692831d2d9c5bf1dd6f32e3497f11f255f4",
-        "policy_checks_passed": true,
-        "profile": "seminar-folk",
-        "prompt_bytes": 3383,
-        "prompt_sha256": "ad678468b4daa69ab424b5171d7f6b95435a6e7b90c9ed45382c012345bbb1dc"
-      },
-      "resume_evidence": "test_certification_rejects_built_bundle_without_consumed_preparation_identity",
-      "scenario": "built-folk-wave",
-      "selector": "folk/kalendarna-obriadovist-zvychai",
-      "transitions": [
-        {
-          "event": "PREPARATION_STALE",
-          "from": "built-preparation-drift",
-          "to": "build-required"
-        }
-      ]
-    },
-    {
-      "cleanup_state": "unchanged",
-      "dependency_identity": "974f0d9cc194cc79246b7a6ea5d5cd0fcdbb48982cf2d107d14173b0ed8c2d68",
-      "disposition": "preparation-rebuild-required",
-      "entry": {
-        "module_state": "built",
-        "next_action": "prepare",
-        "preparation_state": "stale",
-        "state": "built-preparation-drift"
-      },
-      "freshness": "current",
-      "id": "folk-m03-shadow",
-      "kind": "repository",
-      "mutation_detected": false,
-      "passed": true,
-      "prompt": {
-        "context_bytes": 193,
-        "exact_replay": true,
-        "identity_sha256": "16bfa0698160750a00cd71fcc6556832376b0b3b4d974b4018293b0ac7a75742",
-        "policy_checks_passed": true,
-        "profile": "seminar-folk",
-        "prompt_bytes": 3373,
-        "prompt_sha256": "911cb45da0ac199c75dadde8b52b98fee472f533e873686929c7c3af76315a66"
-      },
-      "resume_evidence": "test_certification_rejects_built_bundle_without_consumed_preparation_identity",
-      "scenario": "built-folk-wave",
-      "selector": "folk/koliadky-shchedrivky",
-      "transitions": [
-        {
-          "event": "PREPARATION_STALE",
-          "from": "built-preparation-drift",
-          "to": "build-required"
-        }
-      ]
-    },
-    {
-      "cleanup_state": "not-required",
-      "dependency_identity": "ee5b8455dc738055fd508262bdb993a83c280c9d65ee3c5d258ac74311138e8a",
-      "disposition": "material-repair-pass",
-      "entry": {
-        "module_state": "built",
-        "next_action": "prepare",
-        "preparation_state": "stale",
-        "state": "built-preparation-drift"
-      },
-      "freshness": "historical-current",
-      "id": "folk-material-repair-history",
-      "kind": "historical",
-      "mutation_detected": false,
-      "passed": true,
-      "prompt": {
-        "context_bytes": 200,
-        "exact_replay": true,
-        "identity_sha256": "817cb65537abbd9f887d9b9fcad478296e4e307f56fbaf71a021a7cfcff2b875",
-        "policy_checks_passed": true,
-        "profile": "seminar-folk",
-        "prompt_bytes": 3380,
-        "prompt_sha256": "fe24372b4747df2ca7f6788f796202092b7aac02e2bad1cf3ce87b9eaa99ef57"
-      },
-      "resume_evidence": "issue-5090-pr-5093",
-      "scenario": "built-folk-material-repair",
-      "selector": "folk/narodna-kultura-yak-systema",
-      "transitions": [
-        {
-          "event": "REVIEW_BLOCKED",
-          "from": "post-build-review-required",
-          "to": "repair-required"
-        },
-        {
-          "event": "REPAIR_REVIEWED",
-          "from": "repair-required",
-          "to": "certified-final"
-        }
-      ]
-    },
-    {
-      "cleanup_state": "not-required",
-      "dependency_identity": "ee5b8455dc738055fd508262bdb993a83c280c9d65ee3c5d258ac74311138e8a",
-      "disposition": "minimal-repair-pass",
-      "entry": {
-        "module_state": "built",
-        "next_action": "prepare",
-        "preparation_state": "stale",
-        "state": "built-preparation-drift"
-      },
-      "freshness": "historical-current",
-      "id": "folk-minimal-repair-history",
-      "kind": "historical",
-      "mutation_detected": false,
-      "passed": true,
-      "prompt": {
-        "context_bytes": 200,
-        "exact_replay": true,
-        "identity_sha256": "817cb65537abbd9f887d9b9fcad478296e4e307f56fbaf71a021a7cfcff2b875",
-        "policy_checks_passed": true,
-        "profile": "seminar-folk",
-        "prompt_bytes": 3380,
-        "prompt_sha256": "fe24372b4747df2ca7f6788f796202092b7aac02e2bad1cf3ce87b9eaa99ef57"
-      },
-      "resume_evidence": "issue-5105-pr-5116",
-      "scenario": "built-folk-minimal-repair",
-      "selector": "folk/narodna-kultura-yak-systema",
-      "transitions": [
-        {
-          "event": "REVIEW_PASSED",
-          "from": "post-build-review-required",
-          "to": "certified-final"
-        }
-      ]
-    },
-    {
-      "cleanup_state": "unchanged",
-      "dependency_identity": "bdfb1428f2f09c60a4fd4d9cef1f291f2bb4b60c11b2480fe50170b0c9bcf77c",
+      "dependency_identity": "50af6efd86a7b7ef74be3a12ad8e6d5b0dccc3cb99c139eb95e4de3e20c35144",
       "disposition": "preparation-repair-required",
       "entry": {
         "module_state": "built",
@@ -427,11 +223,11 @@
       "prompt": {
         "context_bytes": 188,
         "exact_replay": true,
-        "identity_sha256": "6fd978cfea964b845cd251e4b5e85191973feb0159e40c502e1aafa080fedfdd",
+        "identity_sha256": "5594f470fd35a3fa87814641dda80884457a2eefe2d23331cb58a77b081187f8",
         "policy_checks_passed": true,
         "profile": "seminar-bio",
         "prompt_bytes": 3715,
-        "prompt_sha256": "278b1abc16a4d54e4da04ab3d52fd6b274bc4ec0f4847fe026508a82639dbd6e"
+        "prompt_sha256": "ae574c16d131ae0d6740ed99b660b8724d7837e8b5c78c5f632c3d85d98a3fe4"
       },
       "resume_evidence": "test_missing_bio_evidence_fails_closed_with_preparation_owner",
       "scenario": "built-bio",
@@ -446,7 +242,7 @@
     },
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "7ccf0c7afb2bc8082d1c57371bb7c5a522ca133a972270857f7c061213e3d217",
+      "dependency_identity": "fcacd2aa6f5b7634fddd4a646ca93908ef59391b1344af4a6b1da16e24b1d419",
       "disposition": "preparation-rebuild-required",
       "entry": {
         "module_state": "built",
@@ -462,11 +258,11 @@
       "prompt": {
         "context_bytes": 192,
         "exact_replay": true,
-        "identity_sha256": "ce1565d0fd0dc6bb97a7576146a7631240f5a03319a04833e1fb8a1517f0a14c",
+        "identity_sha256": "b33d0c1e2fd68b1a9c66fbe0425120936125df0572ecadb517d8b4460f61a43d",
         "policy_checks_passed": true,
         "profile": "core-a1",
         "prompt_bytes": 805,
-        "prompt_sha256": "046c888be78d236d2154cb3cf561990a35eb6f9e99744fecd2189e7295d7e49b"
+        "prompt_sha256": "01bedeee25871c90f2e67f5b28e654b5d57ba28b97e570581173a2dead292456"
       },
       "resume_evidence": "test_built_module_is_current_only_with_consumed_preparation_identity",
       "scenario": "built-a1",
@@ -481,7 +277,7 @@
     },
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "0df1e758a4facdd45736ccb23c69ff49c5e3d5d48f6710a8f380861da4c399ef",
+      "dependency_identity": "5c8ecb4e1d1ba6d9041cd2d2c31523a51bc1977606a010629d32de41a0769d92",
       "disposition": "preparation-rebuild-required",
       "entry": {
         "module_state": "built",
@@ -497,11 +293,11 @@
       "prompt": {
         "context_bytes": 177,
         "exact_replay": true,
-        "identity_sha256": "b2356aa113c78ba89e13f6ab8b1a3abccf421c0415655f4a0ed738a95b995e2e",
+        "identity_sha256": "c5fba68019021e17cc3a44dc63606000b84fb8f1325ddb3fcdd2b7bafc2b87e9",
         "policy_checks_passed": true,
         "profile": "core-a2",
         "prompt_bytes": 768,
-        "prompt_sha256": "fd4ef6c11a117641e7c1eb16d3a196cce988a32d62080241180a80dc120700d6"
+        "prompt_sha256": "9a47b292b53caac3678db5c894443c71943fbc97c22ae85ad43a6b5959657b88"
       },
       "resume_evidence": "test_built_module_is_current_only_with_consumed_preparation_identity",
       "scenario": "built-a2",
@@ -516,7 +312,7 @@
     },
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "d34822a827391eb96424eef4bafae8b3fea6ae63ee49e6407581b15b7a713d34",
+      "dependency_identity": "c23a5d08b586ee22aefed4bed7956a607e8b880e17b954948fd904218cffae37",
       "disposition": "preparation-rebuild-required",
       "entry": {
         "module_state": "built",
@@ -532,11 +328,11 @@
       "prompt": {
         "context_bytes": 192,
         "exact_replay": true,
-        "identity_sha256": "13cbc6721426db269401699aba15674dba774b2837b3d8864608394f3e69e539",
+        "identity_sha256": "1660cc70bfdcb7441dc5c399ab4cfbf22de71b99e377b6744b9796909584f96f",
         "policy_checks_passed": true,
         "profile": "core-b1",
         "prompt_bytes": 791,
-        "prompt_sha256": "fd4ba973d1663bdfafcc2d9e674d98d2b63debe89fc32edd1e435d20546edb20"
+        "prompt_sha256": "687909b2d01a29217ffcf0c193aa9eec2b05456ebfd9f565b7f8d176ba0e7f0e"
       },
       "resume_evidence": "test_built_module_is_current_only_with_consumed_preparation_identity",
       "scenario": "built-b1",
@@ -551,7 +347,7 @@
     },
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "982f4d12582306cff0538b837e17b3451befa12da4a8363df092472908906da0",
+      "dependency_identity": "ff85c50e271da4e8a7de10c7ee0cfcfc5686e67b540efbf38b9d62212277c4d2",
       "disposition": "preparation-rebuild-required",
       "entry": {
         "module_state": "built",
@@ -567,11 +363,11 @@
       "prompt": {
         "context_bytes": 188,
         "exact_replay": true,
-        "identity_sha256": "550545cfbbec47ae3a4ba86386ddba30fc95202e39e32e05389d03701091fee8",
+        "identity_sha256": "d37ec33766c5d34bbaa11f60c25fd236d87971533b99740897b87521d45cf796",
         "policy_checks_passed": true,
         "profile": "core-b2",
         "prompt_bytes": 757,
-        "prompt_sha256": "b226a8c21e12ac03f3a65a5f6e13058eb4986482766dbad23807f11e7903e572"
+        "prompt_sha256": "58f4737858b150e8f7e115fecbf543fd569310a47a67debdd5af0591616d3699"
       },
       "resume_evidence": "test_built_module_is_current_only_with_consumed_preparation_identity",
       "scenario": "built-b2",
@@ -586,13 +382,13 @@
     },
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "ceb86029661db96500732e7dbe8004ffd59383d939fcc7cb7e6cb9a694a0d9a5",
-      "disposition": "build-required",
+      "dependency_identity": "32d4c658853b2c6bb79997f25623b6953ef2c571dee18e17b2f9c17029d6d66e",
+      "disposition": "preparation-required",
       "entry": {
         "module_state": "unbuilt",
-        "next_action": "build",
-        "preparation_state": "current",
-        "state": "prepared-plan"
+        "next_action": "prepare",
+        "preparation_state": "missing",
+        "state": "preparation-required"
       },
       "freshness": "current",
       "id": "bio-unbuilt-shadow",
@@ -600,32 +396,32 @@
       "mutation_detected": false,
       "passed": true,
       "prompt": {
-        "context_bytes": 188,
+        "context_bytes": 190,
         "exact_replay": true,
-        "identity_sha256": "00b77543fb2373114cdf2802522082b1039b24fe050a51905681e904717d8a30",
+        "identity_sha256": "ea8343afcd0dc5cbac3ed081b225acab602f0345135f5a3d28b6cf98704b3b84",
         "policy_checks_passed": true,
         "profile": "seminar-bio",
-        "prompt_bytes": 3715,
-        "prompt_sha256": "54f78df4209c114bb316db7e36aae7604801a5ae8eebc08834bd28aaac7899e3"
+        "prompt_bytes": 3717,
+        "prompt_sha256": "b02a2b7267e5f3d359d58e6d9bc3b838108f514c4e55117b12dba295826213c3"
       },
       "resume_evidence": "test_prepared_unbuilt_bio_uses_real_validators_and_exact_sources",
       "scenario": "unbuilt-bio-prepare",
       "selector": "bio/borys-hrinchenko",
       "transitions": [
         {
-          "event": "PREPARE_PASSED",
-          "from": "prepared-plan",
-          "to": "build-required"
+          "event": "PREPARATION_REQUIREMENTS_MISSING",
+          "from": "preparation-required",
+          "to": "preparation-required"
         }
       ]
     },
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "ab32782c7651041f63284035f0205dd3d0395b7bef787098c0d2e06970f8819d",
-      "disposition": "plan-review-required",
+      "dependency_identity": "852f9a5a084c9094fa9089df319f2f5cba6f3df8b7185138e6ebfb477663760c",
+      "disposition": "preparation-required",
       "entry": {
         "module_state": "unbuilt",
-        "next_action": "plan",
+        "next_action": "prepare",
         "preparation_state": "missing",
         "state": "preparation-required"
       },
@@ -635,32 +431,32 @@
       "mutation_detected": false,
       "passed": true,
       "prompt": {
-        "context_bytes": 183,
+        "context_bytes": 186,
         "exact_replay": true,
-        "identity_sha256": "ed9b65a0b70484a28a22616e811cf92ec080aa1ec2c2d5455e9597f3967310d8",
+        "identity_sha256": "b0e5e9ccbf5648458bafab733bc899c796830abf5c32dc5ca619f12768bfaae4",
         "policy_checks_passed": true,
         "profile": "core-c1",
-        "prompt_bytes": 750,
-        "prompt_sha256": "72c284788d40f2f6ca8ab6f4a94c7fd66ad87e15bc0018d2213fb9d8ce2f38b1"
+        "prompt_bytes": 753,
+        "prompt_sha256": "e68c4b662f053e32b2a431456aeed0a294352e9cc80f7bc0c65039e9815a0846"
       },
       "resume_evidence": "test_unbuilt_core_and_generic_seminar_profile_seams",
       "scenario": "unbuilt-c1",
       "selector": "c1/b2-review-bridge",
       "transitions": [
         {
-          "event": "PLAN_MISSING",
+          "event": "PREPARATION_REQUIREMENTS_MISSING",
           "from": "preparation-required",
-          "to": "plan-review-required"
+          "to": "preparation-required"
         }
       ]
     },
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "0fa1a2dde84c480454cd579e13cf3913be7816dffd697f16682e26d73b52f4ad",
-      "disposition": "plan-review-required",
+      "dependency_identity": "d88e5785d929739d4695852bf9e92a3dabb1476577c052b6b7e5affb98dbf85f",
+      "disposition": "preparation-required",
       "entry": {
         "module_state": "unbuilt",
-        "next_action": "plan",
+        "next_action": "prepare",
         "preparation_state": "missing",
         "state": "preparation-required"
       },
@@ -670,34 +466,34 @@
       "mutation_detected": false,
       "passed": true,
       "prompt": {
-        "context_bytes": 187,
+        "context_bytes": 190,
         "exact_replay": true,
-        "identity_sha256": "f3753292a53b20d5620f42c9adc52598b02851447216d8afebe5eef0d9e8eb45",
+        "identity_sha256": "d1c7b1d67f746345077b2a2547b7f91fcd0c08f403e87a8dceefc6f1cb421a7d",
         "policy_checks_passed": true,
         "profile": "core-c2",
-        "prompt_bytes": 758,
-        "prompt_sha256": "cfa833108578125a8182d8ee9315ecbe876db99e68208e9a391864fd4a62f897"
+        "prompt_bytes": 761,
+        "prompt_sha256": "7ad9a7fd33ddeea73c27b03588bdf84c77cec0cae378424a44424bd987e87ed0"
       },
       "resume_evidence": "test_unbuilt_core_and_generic_seminar_profile_seams",
       "scenario": "unbuilt-c2",
       "selector": "c2/c1-bridge-assessment",
       "transitions": [
         {
-          "event": "PLAN_MISSING",
+          "event": "PREPARATION_REQUIREMENTS_MISSING",
           "from": "preparation-required",
-          "to": "plan-review-required"
+          "to": "preparation-required"
         }
       ]
     },
     {
       "cleanup_state": "unchanged",
-      "dependency_identity": "72709f43c1cb16a3c3851b38ef81b59cdf4795ad05e7c19399efaa91b2ed1d15",
-      "disposition": "build-required",
+      "dependency_identity": "d79bb297f0c917c9c2ae4636f6d642807f30687e72ca99a583a738fbd7e78248",
+      "disposition": "preparation-required",
       "entry": {
         "module_state": "unbuilt",
-        "next_action": "build",
-        "preparation_state": "current",
-        "state": "prepared-plan"
+        "next_action": "prepare",
+        "preparation_state": "missing",
+        "state": "preparation-required"
       },
       "freshness": "current",
       "id": "seminar-unbuilt-shadow",
@@ -705,22 +501,22 @@
       "mutation_detected": false,
       "passed": true,
       "prompt": {
-        "context_bytes": 196,
+        "context_bytes": 198,
         "exact_replay": true,
-        "identity_sha256": "5aa3a31910f8345ed5d341c7b1c454e64064082ab50133ae8aede30707b62c54",
+        "identity_sha256": "359035f3d587d3442dd8f0cbf529301da2f88e7003df5666be0eac2aa82c8ecf",
         "policy_checks_passed": true,
         "profile": "seminar-hist",
-        "prompt_bytes": 3383,
-        "prompt_sha256": "bcb629301037d8ebf671ee8d2dee21d4ea9ec040d0e6540c0cbcd76e4f987e03"
+        "prompt_bytes": 3385,
+        "prompt_sha256": "db129dbe829d43020c8f6c9b9c90bd2d3f17753af84479b84fab20c1e0766e0f"
       },
       "resume_evidence": "test_unbuilt_core_and_generic_seminar_profile_seams",
       "scenario": "unbuilt-seminar",
       "selector": "hist/trypillian-civilization",
       "transitions": [
         {
-          "event": "PREPARE_PASSED",
-          "from": "prepared-plan",
-          "to": "build-required"
+          "event": "PREPARATION_REQUIREMENTS_MISSING",
+          "from": "preparation-required",
+          "to": "preparation-required"
         }
       ]
     },
@@ -942,7 +738,7 @@
     }
   ],
   "schema_version": "curriculum-lifecycle-pilot-report.v1",
-  "source_commit": "069e0cf2c8449eb8673088d9998efc230309a577",
-  "source_tree_sha256": "7f5b7c4d9999d67001a55dd6af8132d173a2b757b005756409dc27a6fcf41de2",
+  "source_commit": "37a6ac8ceda170a100a93fafe6c495bf0695fce8",
+  "source_tree_sha256": "2b5d1cd7e5ea449544c8e4fb07e77d41781a4eb9f6cac4147e916854aa8a33b5",
   "verdict": "PASS"
 }

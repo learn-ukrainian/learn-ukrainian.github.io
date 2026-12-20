@@ -1,5 +1,6 @@
 """Regression tests for Anna Ohoiko FMU Vocabulary Booster intake (#7454)."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -100,12 +101,22 @@ def test_fmu_booster_all_single_words_vesum_attested(requires_vesum_db):
 
 @pytest.mark.needs_sparse_tree("site/src/data")
 def test_fmu_booster_manifest_pointer_and_fingerprint():
+    """Defect class: stale manifest pointer/richness record or vanished FMU booster entries.
+
+    Validates lexicon-code freshness, pointer richness_gate schema, and — whenever
+    the pinned manifest is hydrated locally (matching pointer json_sha256, never
+    downloading under socket-guard) — that every FMU Vocabulary Booster lemma and
+    episode provenance locator remains present in the published manifest.
+    """
     assert POINTER_PATH.is_file()
     assert FINGERPRINT_PATH.is_file()
 
     pointer = json.loads(POINTER_PATH.read_text(encoding="utf-8"))
+    from scripts.lexicon.admit_fmu_boosters import EPISODES_DATA
+    from scripts.lexicon.build_data_manifest import _lemma_key
     from scripts.lexicon.check_manifest_freshness import check_freshness
     from scripts.lexicon.manifest_fingerprint import build_fingerprint, sidecar_payload
+    from scripts.lexicon.publish_manifest import validate_richness_gate_record
 
     # Sidecar tracks lexicon-code bytes. The pointer digest pins the published
     # release asset and must not be rewritten on script-only CI fixes.
@@ -114,10 +125,31 @@ def test_fmu_booster_manifest_pointer_and_fingerprint():
     assert sidecar == sidecar_payload(build_fingerprint(PROJECT_ROOT))
     assert pointer["manifest_fingerprint"]
     assert len(pointer["manifest_fingerprint"]) == 64
-    assert (
-        "fmu" in pointer["richness_gate"]["override_reason"].lower()
-        or "booster" in pointer["richness_gate"]["override_reason"].lower()
-    )
+    validate_richness_gate_record(pointer["richness_gate"])
+
+    manifest_path = POINTER_PATH.with_name("lexicon-manifest.json")
+    if manifest_path.is_file():
+        manifest_bytes = manifest_path.read_bytes()
+        if hashlib.sha256(manifest_bytes).hexdigest() == pointer.get("json_sha256"):
+            manifest = json.loads(manifest_bytes.decode("utf-8"))
+            by_key = {
+                _lemma_key(str(entry.get("lemma") or "")): entry
+                for entry in manifest.get("entries", [])
+                if isinstance(entry, dict)
+            }
+            missing = []
+            for ep in EPISODES_DATA:
+                locator = f"fmu-booster-ep-{ep['num']}"
+                for lemma, _, _ in ep["words"]:
+                    entry = by_key.get(_lemma_key(lemma))
+                    provenance = entry.get("source_provenance") if isinstance(entry, dict) else None
+                    has_locator = isinstance(provenance, list) and any(
+                        isinstance(item, dict) and item.get("source_locator") == locator
+                        for item in provenance
+                    )
+                    if not has_locator:
+                        missing.append((lemma, locator))
+            assert missing == [], f"FMU booster entries/provenance vanished from manifest: {missing[:10]}"
 
 
 def test_fmu_booster_unsupported_attribution_rejected():

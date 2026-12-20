@@ -123,7 +123,7 @@ describe('LevelLanding rendered from the committed track landings', () => {
     });
   }
 
-  for (const track of ['folk']) {
+  for (const track of ['b2']) {
     it(`${track} landing keeps available modules as real links`, () => {
       const { moduleCount, items } = landingInput(track);
       render(<LevelLanding level={track.toUpperCase()} moduleCount={moduleCount} modules={[{ unit: 'All', items }]} />);
@@ -137,4 +137,13 @@ describe('LevelLanding rendered from the committed track landings', () => {
       expect(screen.getAllByRole('link')).toHaveLength(available.length);
     });
   }
+
+  it('folk empty-state landing renders zero module links while in preparation', () => {
+    const { moduleCount, items } = landingInput('folk');
+    render(<LevelLanding level="FOLK" moduleCount={moduleCount} modules={[]} />);
+
+    expect(moduleCount).toBe(0);
+    expect(items).toEqual([]);
+    expect(screen.queryAllByRole('link')).toEqual([]);
+  });
 });

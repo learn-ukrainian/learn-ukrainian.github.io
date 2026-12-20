@@ -101,7 +101,7 @@
       "additionalProperties": false,
       "required": ["id", "position"],
       "properties": {
-        "id": {"const": "folk-m01-m03"},
+        "id": {"$ref": "#/$defs/id"},
         "position": {"type": "integer", "minimum": 1, "maximum": 3}
       }
     },

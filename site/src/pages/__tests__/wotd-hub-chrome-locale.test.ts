@@ -74,12 +74,11 @@ function mountDualAndExpectVisible(
   return rootEl;
 }
 
-describe("readings chrome locale (#6750 already on HEAD)", () => {
-  test("readings index wires hero + search through Chrome Locale Runtime", () => {
+describe("readings chrome locale (#6750, rebuilt notice #14078)", () => {
+  test("readings index wires hero and rebuild notice through Chrome Locale Runtime", () => {
     expect(readingsIndex).toContain('titleKey="nav.readings"');
     expect(readingsIndex).toContain('subtitleKey="readings.subtitle"');
-    expect(readingsIndex).toContain("data-i18n-placeholder");
-    expect(readingsIndex).toContain("readings.searchPlaceholder");
+    expect(readingsIndex).toContain('k="readings.intro"');
   });
 });
 

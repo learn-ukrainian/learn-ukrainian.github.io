@@ -119,8 +119,8 @@ class TestStateSummaryEndpoint:
         assert meta["stale_after_s"] == 60.0
         assert "dossier_done" in data["totals"]
         assert "published_mdx" in data["totals"]
-        assert data["tracks"]["folk"]["profile"] == "seminar"
-        assert data["tracks"]["folk"]["is_seminar"] is True
+        assert data["tracks"]["hist"]["profile"] == "seminar"
+        assert data["tracks"]["hist"]["is_seminar"] is True
 
 
 class TestBuildStatusEndpoint:

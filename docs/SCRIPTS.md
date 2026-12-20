@@ -607,8 +607,7 @@ sqlite3 /absolute/path/to/empty-recovery-directory/data/sources.db "
 #    For backups older than 2026-04-23, ukrainian_wiki is missing.
 #    Use the per-subdir loop (NOT `wiki/ --encode` — that command is
 #    broken until #1570 ships, see scripts/wiki/ingest_ukrainian_wiki.py).
-SUBDIRS="wiki/academic/c1 wiki/figures wiki/folk/genres wiki/folk/lyric \
-         wiki/folk/prose wiki/folk/ritual wiki/folk/short-forms wiki/folk/tradition \
+SUBDIRS="wiki/academic/c1 wiki/figures \
          wiki/grammar/a2 wiki/grammar/b1 wiki/grammar/b2 wiki/historiography \
          wiki/linguistics/oes wiki/linguistics/ruthenian wiki/literature/works \
          wiki/pedagogy/a1 wiki/periods"
@@ -1068,7 +1067,7 @@ Single end-to-end build entry point.
 
 ```bash
 # Single module
-.venv/bin/python scripts/build/v7_build.py folk narodna-kultura-yak-systema --worktree
+.venv/bin/python scripts/build/v7_build.py b2 passive-voice-system --worktree
 
 # Resume from prior state
 .venv/bin/python scripts/build/v7_build.py hist m12-kyivan-rus --worktree --resume
@@ -1090,7 +1089,7 @@ v7_build.py emits JSONL events on stdout (`module_start`, `phase_done`, `review_
 
 ```
 Monitor(
-    command=".venv/bin/python -u scripts/build/v7_build.py folk narodna-kultura-yak-systema --worktree --resume 2>&1 | grep --line-buffered '^{\"event\"'",
+    command=".venv/bin/python -u scripts/build/v7_build.py b2 passive-voice-system --worktree --resume 2>&1 | grep --line-buffered '^{\"event\"'",
     description="V7 build events",
     persistent=True,
     timeout_ms=3600000
@@ -1173,7 +1172,7 @@ Use this before content generation to verify plan files still match `scripts/aud
 
 | Script | Purpose | Command |
 | --- | --- | --- |
-| `scripts/build/v7_build.py` | End-to-end module build | `.venv/bin/python scripts/build/v7_build.py folk narodna-kultura-yak-systema --worktree` |
+| `scripts/build/v7_build.py` | End-to-end module build | `.venv/bin/python scripts/build/v7_build.py b2 passive-voice-system --worktree` |
 | `scripts/audit_level.py` | Audit a level, module, or range | `npm run audit -- b1 1-10` |
 | `scripts/audit_module.py` | Audit a single module file | `.venv/bin/python scripts/audit_module.py <file>` |
 | `scripts/pipeline.py` | Technical validation pipeline | `npm run pipeline l2-uk-en a1 5` |

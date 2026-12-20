@@ -231,7 +231,7 @@ def test_seminar_no_verify_attested_fragment_passes(monkeypatch):
     result = _textbook_quote_fidelity_gate(
         module_text,
         level="folk",
-        module_slug="narodni-balady",
+        module_slug="fixture-ballads",
     )
 
     assert result["passed"] is True
@@ -252,7 +252,7 @@ def test_seminar_no_verify_fabricated_fragment_fails_without_exemption(monkeypat
     result = _textbook_quote_fidelity_gate(
         module_text,
         level="folk",
-        module_slug="narodni-balady",
+        module_slug="fixture-ballads",
     )
 
     assert result["passed"] is False
@@ -270,9 +270,9 @@ def test_seminar_no_verify_fabricated_fragment_fails_without_exemption(monkeypat
 
 def test_seminar_no_verify_fabricated_fragment_with_exemption_warns(monkeypatch):
     quote = "Цей уривок вигаданий і не має бути в корпусі."
-    exemption_key = seminar_quote_exemption_key("narodni-balady", quote)
+    exemption_key = seminar_quote_exemption_key("fixture-ballads", quote)
     exemption = {
-        "module_slug": "narodni-balady",
+        "module_slug": "fixture-ballads",
         "reason": "manual reviewer attestation pending corpus ingest",
         "reviewer": "folk-track-driver",
         "date": "2026-07-05",
@@ -293,7 +293,7 @@ def test_seminar_no_verify_fabricated_fragment_with_exemption_warns(monkeypatch)
     result = _textbook_quote_fidelity_gate(
         module_text,
         level="folk",
-        module_slug="narodni-balady",
+        module_slug="fixture-ballads",
     )
 
     assert result["passed"] is True

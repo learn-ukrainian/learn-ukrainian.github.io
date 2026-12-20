@@ -13,7 +13,7 @@ Writer defaults to ``claude-tools`` (the folk module writer) only to satisfy the
 no-self-review assertion in ``_run_llm_qg`` — no writing happens here.
 
 Usage:
-    .venv/bin/python scripts/build/run_llm_qg_parity.py folk koliadky-shchedrivky
+    .venv/bin/python scripts/build/run_llm_qg_parity.py b2 passive-voice-system
     .venv/bin/python scripts/build/run_llm_qg_parity.py folk <slug> --reviewer codex-tools
 
 The shared QG runner resumes dimensions whose prompt/raw-response artifacts

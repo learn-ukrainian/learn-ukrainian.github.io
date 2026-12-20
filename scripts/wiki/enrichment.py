@@ -409,7 +409,7 @@ def _load_folk_micro_genres(slug: str) -> list[dict]:
 
     # Map slug keywords to YAML genre keys
     slug_genre_map: dict[str, list[str]] = {
-        "zahadky": ["загадки"],
+        "zahadk": ["загадки"],
         "prykazky": ["прислів'я"],
         "pryslivia": ["прислів'я"],
         "koliadky": ["колядки"],

@@ -110,6 +110,5 @@ generated_by_model: gemini-3.1-pro-preview
 
 ## Пов'язані статті
 - [Руська мова: Риторика та логіка в Києво-Могилянській академії](wiki/linguistics/ruthenian-rhetoric)
-- [Філософія Г. Сковороди: концепція мікрокосму і макрокосму](wiki/folk/skovoroda-philosophy)
 - [Староукраїнська термінологія барокової доби](wiki/linguistics/baroque-terminology)
 - [Вплив латини на середньоукраїнський синтаксис](wiki/linguistics/latin-influence-ruthenian)

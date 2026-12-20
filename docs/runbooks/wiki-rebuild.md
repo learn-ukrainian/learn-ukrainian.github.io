@@ -164,9 +164,8 @@ the underlying `_collect_article_paths` glob is non-recursive.
 cp data/sources.db "data/sources.db.bak-$(date +%Y%m%d-%H%M%S)-pre-reingest"
 
 SUBDIRS="wiki/academic/c1 wiki/academic/c2 \
-         wiki/figures wiki/folk/genres wiki/folk/lyric \
-         wiki/folk/prose wiki/folk/ritual wiki/folk/short-forms \
-         wiki/folk/tradition wiki/grammar/a2 wiki/grammar/b1 \
+         wiki/figures \
+         wiki/grammar/a2 wiki/grammar/b1 \
          wiki/grammar/b2 wiki/historiography wiki/linguistics/oes \
          wiki/linguistics/ruthenian wiki/literature/works \
          wiki/pedagogy/a1 wiki/periods"
