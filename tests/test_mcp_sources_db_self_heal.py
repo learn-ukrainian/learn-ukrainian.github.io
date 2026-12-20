@@ -397,6 +397,43 @@ def test_thread_reader_damage_is_healed_instead_of_being_cached_as_a_dictionary_
     assert heal["recovered"] is True and heal["reopened"] is True
 
 
+@pytest.mark.parametrize(("tool", "args", "read_query", "healthy_text"), [
+    ("search_style_guide", {"query": "участь"}, "SELECT * FROM style_guide", "Приймати участь"),
+    ("query_ulif_records", {"words": ["вода"]}, "FROM sqlite_master", "missing_table"),
+])
+def test_missing_published_generation_during_reopen_is_a_typed_error_not_a_dictionary_miss(
+    server, sdb, db, tmp_path, monkeypatch, tool, args, read_query, healthy_text,
+):
+    _add_dictionary_tables(db)
+    generation = tmp_path / "sources-generations" / "test.db"
+    generation.parent.mkdir()
+    db.replace(generation)
+    generation.chmod(0o444)
+    monkeypatch.setattr(sdb, "SOURCES_DB_PATH", generation)
+    monkeypatch.setattr(sdb, "_thread_connection_factory", server._ObservedThreadConnection)
+    withdrawn = generation.with_suffix(".withdrawn")
+    original = server._ObservedThreadCursor.execute
+
+    def withdraw_generation(cursor, sql, *args):
+        if read_query in sql and not withdrawn.exists():
+            generation.replace(withdrawn)
+            raise sqlite3.OperationalError("disk I/O error")
+        return original(cursor, sql, *args)
+
+    monkeypatch.setattr(server._ObservedThreadCursor, "execute", server._observe(withdraw_generation))
+    content, is_error, typed = _dispatch(server, tool, args)
+
+    assert is_error is True and json.loads(content[0].text) == typed
+    assert typed["error_code"] == "database_unavailable" and typed["database"] == "sources.db"
+    assert typed["reopened"] is False
+    assert _heal_record(tmp_path)["recovered"] is False
+
+    monkeypatch.setattr(server._ObservedThreadCursor, "execute", original)
+    withdrawn.replace(generation)
+    content, is_error, _ = _dispatch(server, tool, args)
+    assert is_error is False and healthy_text in content[0].text
+
+
 def test_swallowed_absent_table_is_not_a_database_failure(server, sdb, db, tmp_path):
     _dispatch(server, "collection_stats", {})  # no style_guide table in this database
 
@@ -467,11 +504,12 @@ def test_failed_reopen_replaces_the_held_connection_with_one_that_fails_every_qu
             call()
 
 
-def test_reader_paused_before_returning_the_connection_never_gets_none_when_a_heal_runs(server, sdb, db):
+@pytest.mark.parametrize("transition", ["heal", "publish"])
+def test_legacy_reader_keeps_a_usable_connection_when_the_cache_changes(server, sdb, db, transition):
     _stats(server)
     held = sdb._conn
     source, first_line = inspect.getsourcelines(sdb._cached_reader)  # the cache behind _get_conn
-    return_line = first_line + next(i for i, text in enumerate(source) if text.strip() == "return _conn")
+    return_line = first_line + next(i for i, text in enumerate(source) if text in {"    return _conn\n", "    return conn\n"})
     code = sdb._cached_reader.__code__
     paused, resume = threading.Event(), threading.Event()
     outcome: dict[str, object] = {}
@@ -497,15 +535,28 @@ def test_reader_paused_before_returning_the_connection_never_gets_none_when_a_he
 
     thread = threading.Thread(target=reader)
     thread.start()
-    assert paused.wait(timeout=30)  # the reader has seen a cached connection and is about to return it
-    assert server._discard_cached_connections("sources.db") is True  # the heal runs now
-    resume.set()
-    thread.join(timeout=30)
+    try:
+        assert paused.wait(timeout=30)
+        if transition == "heal":
+            assert server._discard_cached_connections("sources.db") is True
+        else:
+            generation = db.parent / "sources-generations" / "published.db"
+            generation.parent.mkdir()
+            shutil.copyfile(db, generation)
+            generation.chmod(0o444)
+            selector = db.with_suffix(".next")
+            selector.symlink_to(generation)
+            selector.replace(db)
+            assert sdb._cached_reader().execute("SELECT COUNT(*) FROM textbooks").fetchone()[0] == ROW_COUNT
+            assert sdb._conn is None
+    finally:
+        resume.set()
+        thread.join(timeout=30)
 
     returned = outcome["conn"]
     assert returned is not None
     assert returned.execute("SELECT COUNT(*) FROM textbooks").fetchone()[0] == ROW_COUNT  # open and usable
-    assert returned is sdb._conn and returned is not held
+    assert returned is held or (transition == "heal" and returned is sdb._conn)
 
 
 def test_simultaneous_heals_of_one_stale_connection_reopen_once(server, sdb, db, tmp_path, monkeypatch):

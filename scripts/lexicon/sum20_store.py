@@ -17,7 +17,7 @@ from lu_machinery.storage.topology import StoreBinding, StoreRefusal, main_check
 from scripts.lexdata.generation import Unavailable, open_generation
 from scripts.wiki.sum20_official import normalize_sum20_lookup, sum20_live_article_where
 
-_SourceReader = Callable[[Path], sqlite3.Connection]
+_SourceReader = Callable[[Path], SQLiteConnection]
 
 
 class Sum20StoreError(ValueError):
@@ -40,7 +40,11 @@ def open_sources(
     if isinstance(resolved, StoreRefusal):
         raise Sum20StoreError(resolved.reason)
     try:
-        conn = (borrow_sources or open_readonly)(resolved.path)
+        if borrow_sources is not None:
+            borrowed = borrow_sources(resolved.path)
+            borrowed.row_factory = sqlite3.Row
+            return borrowed
+        conn = open_readonly(resolved.path)
     except (OSError, sqlite3.Error):
         raise Sum20StoreError("sources_unavailable") from None
     conn.row_factory = sqlite3.Row

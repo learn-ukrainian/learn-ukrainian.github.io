@@ -1032,27 +1032,29 @@ def get_ulif_word_records(
     return records
 
 
-def _ulif_reader(db_path: str | Path | None) -> sqlite3.Connection:
+def _ulif_reader(db_path: str | Path | None) -> SQLiteConnection:
     if db_path is not None:
-        return _thread_reader(Path(db_path))
+        return cast(SQLiteConnection, _thread_reader(Path(db_path)))
     override = _active_connection.get()
     if override is not None:
-        return override
+        return cast(SQLiteConnection, override)
     pin = reader_pin()
     if pin is None:
-        return _thread_reader(_read_db_path(), slot="sources")
+        return cast(SQLiteConnection, _thread_reader(_read_db_path(), slot="sources"))
     with pin.lock:
         if pin.generation is None:
             pin.generation = _read_db_path()
-        return _thread_reader(pin.generation, slot="sources")
+        return cast(SQLiteConnection, _thread_reader(pin.generation, slot="sources"))
 
 
 @contextmanager
-def _ulif_lookup(db_path: str | Path | None) -> Iterator[tuple[sqlite3.Connection | None, dict[str, Any]]]:
+def _ulif_lookup(db_path: str | Path | None) -> Iterator[tuple[Any, dict[str, Any]]]:
     with one_generation():
         try:
-            conn = _ulif_reader(db_path)
+            conn: Any = _ulif_reader(db_path)
         except FileNotFoundError:
+            if db_path is None and _sources_missing_observer is not None:
+                _sources_missing_observer()
             yield None, {"state": "unavailable", "complete": False}
         else:
             yield conn, ulif_local_copy(conn)
@@ -1729,7 +1731,7 @@ def ulif_local_copy(conn: sqlite3.Connection) -> dict[str, Any]:
     return deepcopy(identity)
 
 
-def _read_ulif_local_copy(conn: sqlite3.Connection) -> dict[str, Any]:
+def _read_ulif_local_copy(conn: Any) -> dict[str, Any]:
     """Identity of the local DictUA copy, from the forms build receipt.
 
     ``complete`` is true only when every table of the copy is present, the
@@ -1947,20 +1949,23 @@ def _read_db_path() -> Path:
 # The Sources MCP server installs a subclass that also reports database errors
 # the helpers below swallow (#11115).
 _connection_factory: type[sqlite3.Connection] | None = None
-_thread_connection_factory: type[sqlite3.Connection] | None = None
+_thread_connection_factory: type[SQLiteConnection] | None = None
+_sources_missing_observer: Callable[[], None] | None = None
 _vesum_failure_observer: Callable[[OSError | sqlite3.Error], None] | None = None
 
 
 def set_connection_factory(
     factory: type[sqlite3.Connection] | None,
     *,
-    thread_factory: type[sqlite3.Connection] | None = None,
+    thread_factory: type[SQLiteConnection] | None = None,
+    observe_sources_missing: Callable[[], None] | None = None,
     observe_vesum_failure: Callable[[OSError | sqlite3.Error], None] | None = None,
 ) -> None:
     """Use ``factory`` for later Sources connections (``None``: unobserved)."""
-    global _connection_factory, _thread_connection_factory, _vesum_failure_observer
+    global _connection_factory, _thread_connection_factory, _sources_missing_observer, _vesum_failure_observer
     _connection_factory = factory
     _thread_connection_factory = thread_factory
+    _sources_missing_observer = observe_sources_missing
     _vesum_failure_observer = observe_vesum_failure
 
 
@@ -2030,7 +2035,7 @@ def _open_conn(db_path: Path, *, read_only: bool = False, thread_bound: bool = F
         conn = open_readonly(
             db_path,
             check_same_thread=thread_bound,
-            factory=(_thread_connection_factory or _ThreadReaderConnection) if thread_bound
+            factory=(cast(Any, _thread_connection_factory) or _ThreadReaderConnection) if thread_bound
             else (_connection_factory or CachedReaderConnection),
         )
     else:
@@ -2059,14 +2064,15 @@ def _open_conn(db_path: Path, *, read_only: bool = False, thread_bound: bool = F
     return conn
 
 
-class _ThreadReaderConnection(sqlite3.Connection):
-    """SQLite's native thread affinity, with room for reader metadata."""
+class _ThreadReaderConnection(CachedReaderConnection):
+    """The library's read-only reader factory with thread affinity enabled."""
 
     generation_metadata: tuple[Any, dict[str, Any]]
+    generation_path: Path
     generation_version: int
 
 
-def _thread_reader(path: Path, *, slot: str | None = None) -> sqlite3.Connection:
+def _thread_reader(path: Path, *, slot: str | None = None) -> _ThreadReaderConnection:
     path = path.resolve()
     stat = path.stat()
     if not stat.st_size:
@@ -2082,6 +2088,7 @@ def _thread_reader(path: Path, *, slot: str | None = None) -> sqlite3.Connection
     published = _is_readonly_generation(path, stat.st_mode)
     if entry is None or entry[0] != identity:
         conn = cast(_ThreadReaderConnection, _open_conn(path, read_only=True, thread_bound=True))
+        conn.generation_path = path
         if published:
             conn.generation_metadata = _generation_metadata(*identity)
         entry = (identity, conn)
@@ -2104,25 +2111,31 @@ def _get_conn() -> sqlite3.Connection:
     override = _active_connection.get()
     if override is not None:
         return override
-    pin = reader_pin()
-    if pin is None:
-        return _cached_reader()
-    with pin.lock:
-        if pin.generation is not None and pin.generation.parent.name == GENERATIONS_DIRNAME:
-            return _thread_reader(pin.generation, slot="sources")
-        reader = pin.readers.get(__name__)
-        if reader is None:
-            reader = _cached_reader()
-            path = Path(reader.execute("PRAGMA database_list").fetchone()[2])
-            if pin.generation is None:
-                pin.generation = path
-            elif path != pin.generation:
-                # Another thread or import name fixed the generation first and
-                # this cache has moved on since: read the pinned generation.
-                reader = _open_conn(pin.generation, read_only=True)
-            if path.parent.name != GENERATIONS_DIRNAME:
-                pin.readers[__name__] = reader
-        return reader
+    try:
+        pin = reader_pin()
+        if pin is None:
+            return _cached_reader()
+        with pin.lock:
+            if pin.generation is not None and pin.generation.parent.name == GENERATIONS_DIRNAME:
+                return _thread_reader(pin.generation, slot="sources")
+            reader = pin.readers.get(__name__)
+            if reader is None:
+                reader = _cached_reader()
+                path = getattr(reader, "generation_path", None)
+                if path is None:
+                    path = Path(reader.execute("PRAGMA database_list").fetchone()[2])
+                if pin.generation is None:
+                    pin.generation = path
+                elif path != pin.generation:
+                    # The cache moved after another reader fixed this request's generation.
+                    reader = _open_conn(pin.generation, read_only=True)
+                if path.parent.name != GENERATIONS_DIRNAME:
+                    pin.readers[__name__] = reader
+            return reader
+    except FileNotFoundError:
+        if _sources_missing_observer is not None:
+            _sources_missing_observer()
+        raise
 
 
 def _cached_reader() -> SQLiteConnection:
@@ -2188,7 +2201,8 @@ def _cached_reader() -> SQLiteConnection:
                         fresh = _open_conn(reopen_path, read_only=True)
                         _conn = fresh
                         _conn_state = (fresh, reopen_path, identity)
-    return _conn
+        conn = _conn
+    return conn
 
 
 def reader_cache_version(conn: Any) -> tuple[Any, ...] | None:
@@ -4691,7 +4705,7 @@ def _single_loaded_esum_volume(conn: sqlite3.Connection) -> int | None:
 _SQLITE_ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
 
 
-def _esum_stressed_lemmas(conn: sqlite3.Connection) -> list[tuple[str, str]]:
+def _esum_stressed_lemmas(conn: SQLiteConnection) -> list[tuple[str, str]]:
     return sorted(
         (lemma.replace("\u0301", "").translate(_SQLITE_ASCII_LOWER), lemma)
         for (lemma,) in conn.execute(
@@ -4701,7 +4715,7 @@ def _esum_stressed_lemmas(conn: sqlite3.Connection) -> list[tuple[str, str]]:
 
 
 def _esum_lemma_where(
-    conn: sqlite3.Connection, query_variants: list[str], clean_query: str, prefix: bool,
+    conn: SQLiteConnection, query_variants: list[str], clean_query: str, prefix: bool,
 ) -> tuple[str, list[object]]:
     # Published stores index the original lemma. Resolve only the spellings
     # that the old stress-stripping SQL could match beyond that index.
@@ -4799,7 +4813,6 @@ def _esum_match_tier(query: str, lemma: str) -> int:
 
 
 @_one_generation_lookup
-@_one_generation_lookup
 def search_esum(
     query: str,
     volume: int | None = None,
@@ -4833,7 +4846,7 @@ def search_esum(
             query.replace("\u0301", "").strip(),
         ]))
         fuzzy_query_is_safe = _dictionary_fuzzy_query_is_safe(clean_query)
-        meta_where, meta_params = _esum_lemma_where(conn, query_variants, clean_query, fuzzy_query_is_safe)
+        meta_where, meta_params = _esum_lemma_where(cast(SQLiteConnection, conn), query_variants, clean_query, fuzzy_query_is_safe)
         meta_vol_filter = ""
         if volume is not None:
             meta_vol_filter = " AND vol = ?"
@@ -5320,12 +5333,12 @@ def _json_string_list(value: object) -> list[str]:
     return [str(item) for item in decoded] if isinstance(decoded, list) else []
 
 
-def _sum20_sources_reader(path: Path) -> sqlite3.Connection:
+def _sum20_sources_reader(path: Path) -> SQLiteConnection:
     # Import verification queries an unsealed candidate before closing its last
     # connection. A pooled reader would keep that candidate's WAL sidecar alive.
     if _is_readonly_generation(path, path.stat().st_mode):
-        return _thread_reader(path, slot="sources")
-    return open_readonly(path)
+        return cast(SQLiteConnection, _thread_reader(path, slot="sources"))
+    return cast(SQLiteConnection, open_readonly(path))
 
 
 def query_sum20(query: str, *, db_path: str | Path | None = None) -> list[dict]:
@@ -5347,7 +5360,7 @@ def query_sum20(query: str, *, db_path: str | Path | None = None) -> list[dict]:
 
     conn = open_sum20(db_path, repository_root=PROJECT_ROOT, borrow_sources=_sum20_sources_reader)
     try:
-        columns = _columns_on(cast(sqlite3.Connection, conn), "sum20_articles")
+        columns = _columns_on(conn, "sum20_articles")
         if not columns:
             return _sum20_mirror_records(conn, db_path, normalized_lookup_key)
         where = sum20_live_article_where(columns, prefix=False)

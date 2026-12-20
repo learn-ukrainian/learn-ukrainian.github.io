@@ -339,7 +339,7 @@
       },
       {
         "path": "scripts/lexicon/sum20_store.py",
-        "sha256": "1c0e79aed6dd9fd31bddd3a35ebfd93eef70db2081d817473c82d75e262a0ff2"
+        "sha256": "26793762b84b63b80085c20d2e3e42177c07036b45c4556e145f00ebd73c24c8"
       },
       {
         "path": "scripts/lexicon/sync_curated_heteronyms_ts.py",

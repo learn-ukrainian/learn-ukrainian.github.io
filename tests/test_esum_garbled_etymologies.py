@@ -1,4 +1,6 @@
+import shutil
 import sqlite3
+from contextlib import closing
 
 from scripts.lexicon.esum_garbled import has_mojibake_marker, is_garbled_esum_lemma
 from scripts.wiki.sources_db import search_esum
@@ -123,3 +125,23 @@ def test_uncurated_garbled_esum_row_is_filtered_from_search(tmp_path) -> None:
 
     assert not is_garbled_esum_lemma("аспірант")
     assert search_esum("аспірант", limit=3, db_path=db_path) == []
+
+
+def test_published_esum_index_lookup_keeps_stressed_aliases_for_exact_and_prefix_search(tmp_path) -> None:
+    mutable = tmp_path / "sources.db"
+    _build_sources_db(mutable)
+    aliases = ["a\u0301lpha", "a\u0301lphabet"]
+    with closing(sqlite3.connect(mutable)) as conn, conn:
+        conn.executemany(
+            "INSERT INTO esum_etymology_meta (lemma, vol, page, etymology_text) VALUES (?, 1, ?, ?)",
+            [(lemma, index, CLEAN_ESUM) for index, lemma in enumerate(aliases, start=1)],
+        )
+    published = tmp_path / "sources-generations" / "test.db"
+    published.parent.mkdir()
+    shutil.copyfile(mutable, published)
+    published.chmod(0o444)
+
+    for query in ("alpha", "alph"):
+        expected = search_esum(query, db_path=mutable)
+        assert [row["lemma"] for row in expected] == aliases
+        assert search_esum(query, db_path=published) == expected

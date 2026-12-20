@@ -2106,6 +2106,13 @@ def _note_database_damage(exc: OSError | sqlite3.Error, *, required: bool = Fals
             attempt.errors.append(exc)
 
 
+def _note_missing_sources_on_retry() -> None:
+    """Report a failed open even if the lookup treats a missing file as an empty result."""
+    attempt = _ATTEMPT_DAMAGE.get()
+    if attempt is not None and attempt.markers is _STALE_CONNECTION_MARKERS:
+        _note_database_damage(sqlite3.OperationalError("unable to open database file"))
+
+
 def _observe(method: Any) -> Any:
     """Wrap a cursor method so damage-class database errors reach the running attempt."""
 
@@ -2178,9 +2185,7 @@ class _ObservedThreadConnection(sqlite3.Connection):
 class _UnavailableConnection(sqlite3.Connection):
     """Stands in for a cached connection that could not be replaced; every query on it fails.
 
-    Clearing the cache instead would let a lock-free ``_get_conn`` reader that
-    already saw it set return ``None``, and a retry that opens the database
-    lazily would see a helper swallow ``FileNotFoundError`` as "no results".
+    The next request can detect the failure and try a fresh legacy connection.
     """
 
     def _unavailable(self) -> sqlite3.OperationalError:
@@ -2204,13 +2209,9 @@ class _UnavailableConnection(sqlite3.Connection):
 def _discard_sources_conn(module: Any) -> bool:
     """Swap the cached connection for a freshly opened one; never keep the failed one.
 
-    ``_get_conn`` reads ``_conn`` without a lock, so the swap is one attribute
-    store: a reader gets the old or the new connection, never nothing. The old
-    one is not closed here (a call in another thread may still be reading it).
-    If the reopen fails the failed connection is still replaced, by one that
-    fails every query (``_UnavailableConnection``): the retry reports the
-    failure instead of reusing the damaged object, and the next call heals
-    again once the file can be opened.
+    Other threads may hold the old reader. Legacy readers get a replacement
+    or an unavailable sentinel. Thread-owned readers reopen on the retry,
+    which observes a missing generation before a lookup can turn it into a miss.
     """
     invalidate = getattr(module, "invalidate_thread_readers", None)
     if invalidate is not None:
@@ -2246,6 +2247,7 @@ def _install_observed_connections() -> None:
         module.set_connection_factory(
             _ObservedConnection,
             thread_factory=_ObservedThreadConnection,
+            observe_sources_missing=_note_missing_sources_on_retry,
             observe_vesum_failure=functools.partial(_note_database_damage, required=True),
         )
 
