@@ -112,7 +112,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 
 <!-- BEGIN GENERATED: catalogue families. Edit docs/knowledge/catalogue.yaml, then run python -m scripts.docs.catalogue readme -->
 
-117 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
+118 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
 
 ### Document families
 
@@ -165,6 +165,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `datasets` | doc_family | current | `docs/datasets/**` | Dataset release documentation covering source permissions, certification, cited export formats and withdrawal procedures. |
 | `research-bio-dossiers` | doc_family | current | `docs/research/bio/**` | One research dossier per BIO module slug (sources, tiers, cross-track plan paths) feeding bio planning and builds. |
 | `research-folk-dossiers` | doc_family | current | `docs/research/folk/**` | One research dossier or reading catalog per FOLK genre or topic, with supporting chunk ids. |
+| `research-a1` | doc_family | current | `docs/research/a1/**` | Dated research notes for A1 lessons, such as the audio sources available for a lesson, written for the lesson author. |
 | `research-dataset-notes` | doc_family | current | `docs/research/*` | Research notes, evidence records and decisions behind the Ukrainian dataset and open-model-data work, including the Literary Poltava candidate audit. |
 | `research-atlas-session-reports` | evidence | historical | `docs/research/2026-06-12-*.md`, `docs/research/atlas/**`, `docs/research/lexicon/**` | Dated June 2026 Atlas and lexicon run reports and a calque candidate list. |
 | `research-retrieval-bakeoff` | evidence | current | `docs/research/retrieval-bakeoff-9233/**` | Query sets, judging rubric and phase-1 results of the #9233 retrieval bake-off (exact FTS versus lemma-aware FTS versus embedder and reranker). |
