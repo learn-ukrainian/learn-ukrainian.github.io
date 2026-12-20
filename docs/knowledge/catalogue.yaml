@@ -771,6 +771,17 @@ entries:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/a1"}
     content_searchable: true
 
+  - id: research-history
+    kind: doc_family
+    paths: [docs/research/history/**]
+    purpose: Research and review documents for the HIST seminar history design, including independent checks of design versions against their cited passages.
+    keywords: [history design, HIST seminar, design check, North Star, passage verification]
+    lifecycle: active
+    owner: seminars-cross
+    query:
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/history"}
+    content_searchable: true
+
   - id: research-dataset-notes
     kind: doc_family
     paths: [docs/research/*]
