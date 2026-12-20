@@ -646,7 +646,7 @@ def _prometheus_value(body: str, name: str, labels: dict[str, str]) -> float:
 
 
 def test_metrics_endpoint_counts_requests_and_5xx_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Request totals and 5xx counters use route templates, never raw paths."""
+    """Guard against raw-path/query label leaks, miscounted 3xx/4xx/5xx metrics, and unpinned /metrics content negotiation."""
 
     @asynccontextmanager
     async def no_lifespan(_app):
@@ -654,8 +654,8 @@ def test_metrics_endpoint_counts_requests_and_5xx_errors(tmp_path: Path, monkeyp
 
     app = api_main.create_app(fixture_context(tmp_path), lifespan=no_lifespan)
     with TestClient(app, raise_server_exceptions=False) as client:
-        redirect = client.get("/api", follow_redirects=False)
-        assert redirect.status_code == 307
+        redirect = client.get("/milestones", follow_redirects=False)
+        assert redirect.status_code == 308
 
         raw_path = "/opsec-raw-path-should-not-be-labelled"
         missing = client.get(raw_path, params={"token": "should-not-appear"})
@@ -665,7 +665,7 @@ def test_metrics_endpoint_counts_requests_and_5xx_errors(tmp_path: Path, monkeyp
             raise RuntimeError("metrics probe")
 
         monkeypatch.setattr(api_main, "RedirectResponse", explode)
-        failed = client.get("/api", follow_redirects=False)
+        failed = client.get("/milestones", follow_redirects=False)
         assert failed.status_code == 500
 
         # /metrics serves a periodic snapshot; run the refresh the lifespan would, so the counters are visible.
@@ -681,9 +681,9 @@ def test_metrics_endpoint_counts_requests_and_5xx_errors(tmp_path: Path, monkeyp
         assert raw_path not in body
         assert "should-not-appear" not in body
 
-        ok_labels = {"method": "GET", "route": "/api", "status": "3xx"}
+        ok_labels = {"method": "GET", "route": "/{path:path}", "status": "3xx"}
         missing_labels = {"method": "GET", "route": "/{path:path}", "status": "4xx"}
-        error_labels = {"method": "GET", "route": "/api", "status": "5xx"}
+        error_labels = {"method": "GET", "route": "/{path:path}", "status": "5xx"}
         assert _prometheus_value(body, "monitor_http_requests_total", ok_labels) == 1
         assert _prometheus_value(body, "monitor_http_requests_total", missing_labels) == 1
         assert _prometheus_value(body, "monitor_http_requests_total", error_labels) == 1
