@@ -22,9 +22,9 @@ AC-02 (disposition) and AC-03 (cleanup tickets) are out of scope for this PR.
 
 | State | Count | Share |
 | --- | ---: | ---: |
-| `current` | 526 | 34.2% |
-| `stale` | 939 | 61.1% |
-| `obsolete` | 70 | 4.6% |
+| `current` | 543 | 35.3% |
+| `stale` | 926 | 60.2% |
+| `obsolete` | 66 | 4.3% |
 | `duplicate` | 0 | 0.0% |
 | `unknown` | 3 | 0.2% |
 | **Total** | **1538** | **100.0%** |
@@ -41,11 +41,11 @@ AC-02 (disposition) and AC-03 (cleanup tickets) are out of scope for this PR.
 
 | Top folder | Total | current | stale | obsolete | duplicate | unknown |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `research` | 480 | 89 | 385 | 6 | 0 | 0 |
+| `research` | 480 | 104 | 373 | 3 | 0 | 0 |
 | `l2-uk-en` | 134 | 11 | 105 | 18 | 0 | 0 |
 | `references` | 102 | 10 | 91 | 0 | 0 | 1 |
 | `projects` | 99 | 75 | 20 | 4 | 0 | 0 |
-| `decisions` | 66 | 17 | 38 | 11 | 0 | 0 |
+| `decisions` | 66 | 18 | 38 | 10 | 0 | 0 |
 | `best-practices` | 64 | 35 | 29 | 0 | 0 | 0 |
 | `architecture` | 63 | 23 | 36 | 4 | 0 | 0 |
 | `atlas` | 50 | 49 | 0 | 0 | 0 | 1 |
@@ -60,7 +60,7 @@ AC-02 (disposition) and AC-03 (cleanup tickets) are out of scope for this PR.
 | `practice` | 19 | 12 | 7 | 0 | 0 | 0 |
 | `l2-uk-direct` | 18 | 1 | 16 | 1 | 0 | 0 |
 | `poc` | 14 | 6 | 8 | 0 | 0 | 0 |
-| `audits` | 13 | 3 | 9 | 1 | 0 | 0 |
+| `audits` | 13 | 4 | 8 | 1 | 0 | 0 |
 | `design` | 13 | 3 | 9 | 1 | 0 | 0 |
 | `proposals` | 12 | 2 | 10 | 0 | 0 | 0 |
 | `folk-epic` | 11 | 6 | 5 | 0 | 0 | 0 |
@@ -102,7 +102,7 @@ AC-02 (disposition) and AC-03 (cleanup tickets) are out of scope for this PR.
 | `token-usage` | 1 | 1 | 0 | 0 | 0 | 0 |
 | `verification` | 1 | 1 | 0 | 0 | 0 | 0 |
 | `workflows` | 1 | 0 | 0 | 1 | 0 | 0 |
-| **Total** | **1538** | **526** | **939** | **70** | **0** | **3** |
+| **Total** | **1538** | **543** | **926** | **66** | **0** | **3** |
 
 ## Top 30 clearest obsolete candidates
 
@@ -121,10 +121,10 @@ Ranked deterministically by: strong status marker, `docs/archive/` location, zer
 | 9 | `docs/decisions/2026-07-22-pytest-four-shard-matrix.md` | 2026-10-01 | 2 | 2 | 2 | L2: lifecycle: superseded |
 | 10 | `docs/workflows/review-content.md` | 2026-10-01 | 2 | 4 | 2 | L2: lifecycle: superseded |
 | 11 | `docs/agents/AGENT-CAPABILITY-MATRIX.md` | 2026-11-17 | 7 | 16 | 2 | L2: lifecycle: superseded |
-| 12 | `docs/epics/fresh-build-a1-arc.md` | 2026-12-20 | 43 | 48 | 2 | L2: lifecycle: superseded |
-| 13 | `docs/v5-v3-to-v6-phase-mapping.md` | 2026-04-17 | 3 | 3 | 1 | L3: > **STATUS — SHELVED (2026-04-14).** This migration was superseded by |
-| 14 | `docs/decisions/2026-06-14-autonomous-codex-dispatch-narrow-class.md` | 2026-10-01 | 3 | 3 | 1 | L2: lifecycle: superseded |
-| 15 | `docs/epics/a1-upgrade-operating-rules.md` | 2026-11-18 | 3 | 6 | 1 | L3: **Superseded (2026-09-21).** `--upgrade` is abandoned for A1–B2 |
+| 12 | `docs/v5-v3-to-v6-phase-mapping.md` | 2026-04-17 | 3 | 3 | 1 | L3: > **STATUS — SHELVED (2026-04-14).** This migration was superseded by |
+| 13 | `docs/decisions/2026-06-14-autonomous-codex-dispatch-narrow-class.md` | 2026-10-01 | 3 | 3 | 1 | L2: lifecycle: superseded |
+| 14 | `docs/epics/a1-upgrade-operating-rules.md` | 2026-11-18 | 3 | 6 | 1 | L3: **Superseded (2026-09-21).** `--upgrade` is abandoned for A1–B2 |
+| 15 | `docs/epics/fresh-build-a1-arc.md` | 2026-12-20 | 43 | 48 | 1 | L2: lifecycle: superseded |
 | 16 | `docs/decisions/2026-06-14-wiki-driven-prompt-generator.md` | 2026-06-14 | 1 | 1 | 0 | L1: # SUPERSEDED — Wiki-driven prompt generator (V7.1 evolution, NOT V8 greenfield) |
 | 17 | `docs/audits/bio-4005-bilash-agy-review-2026-06-29.md` | 2026-06-29 | 1 | 1 | 0 | L1: > **Superseded framing note (2026-06-29):** this raw AGY review is retained as |
 | 18 | `docs/projects/open-model-data/cycle007-evidence-compile-throughput.md` | 2026-09-14 | 1 | 2 | 0 | L5: > Superseded by the active ULDR dataset architecture under epic `#6321`. |
@@ -144,6 +144,7 @@ Ranked deterministically by: strong status marker, `docs/archive/` location, zer
 ## Method notes and known limits
 
 - `inbound_refs` is the count of matching lines across all tracked non-binary repository files (excluding the file itself) matching either the repo-relative `path` or the `basename`, matching `git grep -I -F -e <path> -e <basename>`. The `evidence` column breaks this into `path_refs` and `basename_refs` and flags generic basenames (e.g., `README.md`, `index.md`, `STATUS.md`).
-- `dead_code_refs` counts unique inline-backtick paths (outside fenced code blocks) starting with tracked repository prefixes (plus historical `starlight/`) that do not exist in `git ls-files`. External/runtime/deployed paths (`lu_machinery/`, `dashboards/`, `.agent/`, `.claude/`, `.codex/`, `.gemini/`, `data/`, `audit/`, `batch_state/`) are excluded to avoid false positives. Note that `docs/research/bio/` dossiers deliberately list absent/not-yet-built module paths (e.g. `curriculum/l2-uk-en/bio/...`) and `docs/architecture/writer-worker-lifecycle.md` references rules that moved to `lu_machinery`.
+- `dead_code_refs` counts unique inline-backtick paths (outside fenced code blocks) starting with tracked repository prefixes (plus historical `starlight/`) that do not exist in `git ls-files`. Every counted path is listed in full in the CSV `evidence` column (`dead_refs=N(...)`, no truncation). Curriculum shorthand `plans/<track>/...` resolves against `curriculum/l2-uk-en/plans/<track>/...` when present. Paths explicitly described in source text as unbuilt/absent/not-existing are excluded from `dead_code_refs` and recorded separately in `evidence` as `unbuilt_refs=N(...)`. External/runtime/deployed paths (`lu_machinery/`, `dashboards/`, `.agent/`, `.claude/`, `.codex/`, `.gemini/`, `data/`, `audit/`, `batch_state/`) are excluded to avoid false positives. Note that `docs/architecture/writer-worker-lifecycle.md` references rules that moved to `lu_machinery`.
+- Top-level status/lifecycle markers require file-level metadata (YAML column-0 keys, JSON top-level keys, Markdown frontmatter, or a top-of-file banner/heading). Nested record statuses (such as individual entries in `docs/decisions/decisions.yaml`) are not treated as document status.
 - Age ≥180 days drives a large share of `stale` counts in static dossiers and reference catalogues (especially `docs/research/` and `docs/references/`); AC-02 should weigh document family before retiring old reference material.
 - `proposed_state` is a deterministic triage signal for AC-02, not a deletion decision.
