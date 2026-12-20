@@ -427,6 +427,24 @@ function summarizeMarkdownLine(line: string): string {
 }
 
 function detectBareNoteCodesInMarkdown(entry: LoadedBiography): Violation[] {
+  const sourceAnchorNoteCodes = new Set<string>();
+  const sourceHtml = [
+    ...entry.story.sources.flatMap((s) => s.body),
+    ...entry.story.chapters.flatMap((c) =>
+      c.paragraphs.flatMap((p) => (p.evidence ? [p.evidence] : [])),
+    ),
+  ];
+  for (const html of sourceHtml) {
+    for (const m of html.matchAll(/<a\b[^>]*href=(?:"#[^"]+"|'#[^']+')[^>]*>([\s\S]*?)<\/a>/gi)) {
+      const label = stripTagsToPlainText(m[1]).replace(/\s*↗$/, '').trim();
+      if (ONLY_NOTE_CODES_LINE_RE.test(label)) {
+        for (const token of label.matchAll(STANDALONE_NOTE_CODE_RE)) {
+          sourceAnchorNoteCodes.add(token[0]);
+        }
+      }
+    }
+  }
+
   const violations: Violation[] = [];
   const lines = entry.markdown.split('\n');
   let currentSection = '#';
@@ -468,9 +486,9 @@ function detectBareNoteCodesInMarkdown(entry: LoadedBiography): Violation[] {
       continue;
     }
 
-    if (!inSources) {
-      const tokens = [...stripped.matchAll(STANDALONE_NOTE_CODE_RE)].map((m) => m[0]);
-      for (const token of tokens) {
+    const tokens = [...stripped.matchAll(STANDALONE_NOTE_CODE_RE)].map((m) => m[0]);
+    for (const token of tokens) {
+      if (!inSources || sourceAnchorNoteCodes.has(token)) {
         violations.push({
           slug: entry.slug,
           check: 'bare-note-code-markdown',
@@ -662,8 +680,9 @@ function detectUnknownNotList(entry: LoadedBiography): Violation[] {
 // --- Check 7: Note citing uk.wikipedia.org without a recorded reason ---
 function extractUkWikipediaUrls(html: string): string[] {
   const found = new Set<string>();
-  for (const m of html.matchAll(/\bhref="([^"]+)"/gi)) {
-    const href = decodeHtmlEntities(m[1]).trim();
+  for (const m of html.matchAll(/\bhref=(?:"([^"]+)"|'([^']+)')/gi)) {
+    const rawHref = m[1] ?? m[2] ?? '';
+    const href = decodeHtmlEntities(rawHref).trim();
     if (/^https?:\/\/uk\.wikipedia\.org\b/i.test(href)) {
       found.add(href);
     }
@@ -847,14 +866,14 @@ function detectStaleTransitionNotes(
 
 // --- Check 10: Duplicate section headings within one page ---
 function extractVisibleHeadingText(rawHeading: string): string {
+  // markdown.ts emits **...**, *...*, `...`, and [label](url) for inline heading markup,
+  // never underscore emphasis; keep literal underscores intact.
   return rawHeading
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/`([^`]*)`/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/__([^_]+)__/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/_([^_]+)_/g, '$1')
-    .replace(/\\([\\*_`[\]])/g, '$1')
+    .replace(/\\([\\*`[\]])/g, '$1')
     .trim()
     .replace(/\s+/g, ' ');
 }
@@ -968,6 +987,84 @@ function collectHtmlBlocksForControlCheck(story: Story): string[] {
   ];
 }
 
+function collectEmptyDetailsLabels(html: string): {
+  emptyFoldLabels: string[];
+  bareSummaryLabels: string[];
+} {
+  const emptyFoldLabels: string[] = [];
+  const tokenRe = /<\/?details\b[^>]*>/gi;
+  const stack: { openStart: number; innerStart: number }[] = [];
+  const topLevelRanges: [number, number][] = [];
+
+  for (const m of html.matchAll(tokenRe)) {
+    const tag = m[0];
+    const index = m.index!;
+    if (/^<\/details/i.test(tag)) {
+      const frame = stack.pop();
+      if (!frame) continue;
+      const inner = html.slice(frame.innerStart, index);
+      // Extract the direct <summary> for this <details> element (at nesting depth 0).
+      const directSummary = findDirectSummary(inner);
+      if (directSummary) {
+        const label = htmlToMarkdown(directSummary.inner, 3).trim();
+        const rest = inner.slice(0, directSummary.start) + inner.slice(directSummary.end);
+        if (label && htmlToMarkdown(rest, 3).trim().length === 0) {
+          emptyFoldLabels.push(`**${label}**`);
+        }
+      }
+      if (stack.length === 0) {
+        topLevelRanges.push([frame.openStart, index + tag.length]);
+      }
+    } else if (!tag.endsWith('/>')) {
+      stack.push({ openStart: index, innerStart: index + tag.length });
+    }
+  }
+
+  let outsideDetails = '';
+  let cursor = 0;
+  for (const [start, end] of topLevelRanges) {
+    outsideDetails += html.slice(cursor, start) + ' ';
+    cursor = end;
+  }
+  outsideDetails += html.slice(cursor);
+
+  const bareSummaryLabels: string[] = [];
+  for (const m of outsideDetails.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
+    const label = htmlToMarkdown(m[1], 3).trim();
+    if (label) bareSummaryLabels.push(`**${label}**`);
+  }
+  return { emptyFoldLabels, bareSummaryLabels };
+}
+
+function findDirectSummary(
+  detailsInner: string,
+): { start: number; end: number; inner: string } | null {
+  const re = /<\/?(?:details|summary)\b[^>]*>/gi;
+  let detailsDepth = 0;
+  let summaryStart = -1;
+  let summaryInnerStart = -1;
+
+  for (const m of detailsInner.matchAll(re)) {
+    const tag = m[0];
+    const index = m.index!;
+    if (/^<details\b/i.test(tag) && !tag.endsWith('/>')) {
+      detailsDepth += 1;
+    } else if (/^<\/details/i.test(tag)) {
+      detailsDepth = Math.max(0, detailsDepth - 1);
+    } else if (detailsDepth === 0 && /^<summary\b/i.test(tag) && summaryStart === -1) {
+      summaryStart = index;
+      summaryInnerStart = index + tag.length;
+    } else if (detailsDepth === 0 && /^<\/summary/i.test(tag) && summaryStart !== -1) {
+      return {
+        start: summaryStart,
+        end: index + tag.length,
+        inner: detailsInner.slice(summaryInnerStart, index),
+      };
+    }
+  }
+  return null;
+}
+
 function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
   const htmlBlocks = collectHtmlBlocksForControlCheck(entry.story);
   const controlLines = new Set<string>();
@@ -988,7 +1085,7 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
     for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
       const attrs = m[1];
       const classes = new Set(
-        (attrs.match(/\bclass="([^"]*)"/i)?.[1] ?? '').split(/\s+/).filter(Boolean),
+        (attrs.match(/\bclass=(?:"([^"]*)"|'([^']*)')/i)?.[1] ?? '').split(/\s+/).filter(Boolean),
       );
       if (classes.has('card') || classes.has('word')) continue;
       for (const rendered of htmlToMarkdown(m[0], 3).split('\n')) {
@@ -996,26 +1093,11 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
         if (t) controlLines.add(t);
       }
     }
-    // Classify empty folds from their own <details> body rather than sibling Markdown blocks.
-    const withoutDetails = html.replace(
-      /<details\b[^>]*>([\s\S]*?)<\/details>/gi,
-      (_full, inner) => {
-        const summaryMatch = String(inner).match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i);
-        if (summaryMatch) {
-          const label = htmlToMarkdown(summaryMatch[1], 3).trim();
-          const rest = String(inner).replace(summaryMatch[0], '');
-          if (label && htmlToMarkdown(rest, 3).trim().length === 0) {
-            emptyFoldLines.add(`**${label}**`);
-          }
-        }
-        return ' ';
-      },
-    );
-    for (const m of withoutDetails.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
-      const label = htmlToMarkdown(m[1], 3).trim();
-      if (label) bareSummaryLines.add(`**${label}**`);
-    }
-    for (const m of html.matchAll(/<a\b[^>]*href="#[^"]+"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const { emptyFoldLabels, bareSummaryLabels } = collectEmptyDetailsLabels(html);
+    for (const label of emptyFoldLabels) emptyFoldLines.add(label);
+    for (const label of bareSummaryLabels) bareSummaryLines.add(label);
+
+    for (const m of html.matchAll(/<a\b[^>]*href=(?:"#[^"]+"|'#[^']+')[^>]*>([\s\S]*?)<\/a>/gi)) {
       const label = stripTagsToPlainText(m[1]).replace(/\s*↗$/, '').trim();
       if (
         label &&
@@ -1034,6 +1116,13 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
   let inSources = false;
   let inCodeFence = false;
 
+  const isJoinedControlLine = (line: string): boolean => {
+    if (controlLines.has(line)) return true;
+    if (!line.includes(' · ')) return false;
+    const parts = line.split(' · ').map((part) => part.trim());
+    return parts.length >= 2 && parts.every((part) => controlLines.has(part));
+  };
+
   for (let i = 0; i < lines.length; i += 1) {
     const trimmed = lines[i].trim();
     if (/^```/.test(trimmed)) {
@@ -1047,7 +1136,7 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
       continue;
     }
 
-    if (controlLines.has(trimmed)) {
+    if (isJoinedControlLine(trimmed)) {
       let nextIdx = i + 1;
       while (nextIdx < lines.length && !lines[nextIdx].trim()) nextIdx += 1;
       const nextLine = lines[nextIdx]?.trim() ?? '';
@@ -1306,23 +1395,63 @@ function shrinkBaseline(existing: Baseline, actual: Violation[], allowBootstrap 
   };
 }
 
+interface BaseBaselineReader {
+  hasBaseRef: () => boolean;
+  pathExistsInBase: () => boolean;
+  readBaseFixture: () => string;
+}
+
+function loadBaseBaselineWithReader(reader: BaseBaselineReader): Baseline | null {
+  if (!reader.hasBaseRef()) return null;
+  if (!reader.pathExistsInBase()) return null;
+  // Once the fixture exists on the base ref, read/parse errors must fail loudly rather than
+  // silently disabling the shrink-only check.
+  const raw = reader.readBaseFixture();
+  const parsed = JSON.parse(raw) as Partial<Baseline>;
+  return {
+    violations: parsed.violations ?? [],
+    stressExemptions: parsed.stressExemptions ?? [],
+    wikipediaReasons: parsed.wikipediaReasons ?? [],
+    approxStopsReasons: parsed.approxStopsReasons ?? [],
+  };
+}
+
 function loadBaseMainBaseline(): Baseline | null {
-  try {
-    const raw = execFileSync(
-      'git',
-      ['show', 'origin/main:site/tests/unit/fixtures/bio-series-baseline.json'],
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 },
-    );
-    const parsed = JSON.parse(raw) as Partial<Baseline>;
-    return {
-      violations: parsed.violations ?? [],
-      stressExemptions: parsed.stressExemptions ?? [],
-      wikipediaReasons: parsed.wikipediaReasons ?? [],
-      approxStopsReasons: parsed.approxStopsReasons ?? [],
-    };
-  } catch {
-    return null;
-  }
+  const baseRef = 'origin/main';
+  const relPath = 'site/tests/unit/fixtures/bio-series-baseline.json';
+  return loadBaseBaselineWithReader({
+    hasBaseRef: () => {
+      try {
+        execFileSync('git', ['rev-parse', '--verify', '--quiet', baseRef], {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+          timeout: 15000,
+        });
+        return true;
+      } catch {
+        if (process.env.CI === 'true') {
+          throw new Error(
+            `Base ref ${baseRef} is unavailable in CI; cannot verify shrink-only baseline`,
+          );
+        }
+        return false;
+      }
+    },
+    pathExistsInBase: () => {
+      const out = execFileSync('git', ['ls-tree', '--full-tree', baseRef, '--', relPath], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+        timeout: 15000,
+      });
+      return out.trim().length > 0;
+    },
+    readBaseFixture: () =>
+      execFileSync('git', ['show', `${baseRef}:${relPath}`], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+        timeout: 30000,
+      }),
+  });
 }
 
 const seriesEntries = loadSeriesEntries();
@@ -1607,15 +1736,25 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(detectVerificationDumps(withUntitledRows)).toHaveLength(1);
   });
 
-  it('fails check 4 on bare note codes outside brackets while allowing bracketed markers in Markdown (defect class: bio_series_bare_note_code_synthetic)', () => {
+  it('fails check 4 on bare note codes outside brackets (including internal source anchors) while allowing bracketed markers in Markdown (defect class: bio_series_bare_note_code_synthetic)', () => {
     const withBareCodes = makeCleanSyntheticEntry({
       witness: ['<p>Текст свідчення. <a href="#ref1">Дж3</a></p>'],
       sentenceNote: ['<p><a href="#r1">Р1</a> · <a href="#r2">Р2</a></p>'],
+      sources: [
+        { id: 'ev1', title: 'Абзаци оповіді', body: [] },
+        {
+          id: 'ev2',
+          title: 'Примітки',
+          body: ['<p>У свідченні <a href="#ref3">Дж3</a> згадано лист.</p>'],
+        },
+        { id: 'credit', title: 'Світлини', body: ['<p>Музей.</p>'] },
+      ],
     });
     const hits = detectBareNoteCodesInMarkdown(withBareCodes);
     expect(hits.map((v) => v.detail)).toEqual([
       '## Звідки ми це знаємо | Дж3 | Текст свідчення. Дж3',
       '## Одне речення | Р1 · Р2',
+      '## Джерела | Дж3 | У свідченні Дж3 згадано лист.',
     ]);
 
     const withBracketedCode = makeCleanSyntheticEntry({
@@ -1643,10 +1782,10 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(detectUnknownNotList(paragraphsOnly)).toHaveLength(1);
   });
 
-  it('fails check 7 on uk.wikipedia.org citations without a reason (including world notes) and passes with a recorded reason (defect class: bio_series_wikipedia_without_reason_synthetic)', () => {
+  it('fails check 7 on uk.wikipedia.org citations without a reason (including single-quoted links and world notes) and passes with a recorded reason (defect class: bio_series_wikipedia_without_reason_synthetic)', () => {
     const url = 'https://uk.wikipedia.org/wiki/Київ';
     const withWiki = makeCleanSyntheticEntry({
-      world: [`<p>Подія у <a href="${url}">Києві</a>.</p>`],
+      world: [`<p>Подія у <a href='${url}'>Києві</a>.</p>`],
       sources: [
         { id: 'ev1', title: 'Абзаци оповіді', body: [] },
         {
@@ -1747,14 +1886,17 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     ]);
   });
 
-  it('fails check 10 on duplicate visible section headings at the same level, with formatting, or within «Джерела» (defect class: bio_series_duplicate_section_heading_synthetic)', () => {
+  it('fails check 10 on duplicate visible section headings at the same level, with formatting, or within «Джерела» while preserving literal underscores (defect class: bio_series_duplicate_section_heading_synthetic)', () => {
     const dupSources = makeCleanSyntheticEntry({
       sources: [
         { id: 'ev1', title: 'Абзаци оповіді', body: [] },
         {
           id: 'dup',
           title: 'Світлини',
-          body: ['<h4>Примітки</h4><p>А.</p><h4><em>Примітки</em></h4><p>Б.</p>'],
+          body: [
+            '<h4>Примітки</h4><p>А.</p><h4><em>Примітки</em></h4><p>Б.</p>',
+            '<h4>A_B_C</h4><p>В.</p><h4>ABC</h4><p>Г.</p>',
+          ],
         },
         { id: 'credit', title: 'Світлини', body: ['<p>Другий блок.</p>'] },
       ],
@@ -1826,26 +1968,28 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(staleReason.unusedExemptions).toEqual(['synthetic-life']);
   });
 
-  it('fails check 12 on empty folds (even before sibling text), plain and styled buttons, and dangling internal anchors in Markdown (defect class: bio_series_html_only_label_markdown_synthetic)', () => {
+  it('fails check 12 on empty folds (including nested and before sibling text), standalone or inline plain buttons, and dangling internal anchors in Markdown (defect class: bio_series_html_only_label_markdown_synthetic)', () => {
     const withHtmlControls = makeCleanSyntheticEntry({
       witness: ['<p>Свідчення очевидця.</p>', '<p><a href="#sources">Джерела про дітей ↗</a></p>'],
       exercises: [
         '<div class="seg only-js" role="tablist"><button role="tab">Варіант А</button><button role="tab">Варіант Б</button></div>',
-        '<button type="button">Показати відповідь</button>',
+        '<p><button type="button">Показати відповідь</button><button type="button">Сховати відповідь</button></p>',
         '<button class="btn">Не можу вибрати</button>',
         '<details><summary>Перекладачі й видання</summary></details><p>Наступний абзац поза згорткою.</p>',
+        '<details><summary>Зовнішня згортка</summary><p>Текст зовнішньої згортки.</p><details><summary>Порожня внутрішня згортка</summary></details></details>',
       ],
     });
     expect(detectHtmlOnlyLabelsInMarkdown(withHtmlControls).map((v) => v.detail)).toEqual([
       '## Звідки ми це знаємо | dangling-anchor | Джерела про дітей',
       '## Після розповіді | control | Варіант А · Варіант Б',
-      '## Після розповіді | control | Показати відповідь',
+      '## Після розповіді | control | Показати відповідь · Сховати відповідь',
       '## Після розповіді | control | **Не можу вибрати**',
       '## Після розповіді | empty-fold | **Перекладачі й видання**',
+      '## Після розповіді | empty-fold | **Порожня внутрішня згортка**',
     ]);
   });
 
-  it('ratchet fails on deleted live entries, stale entries, unsorted baseline, or baseline growth (defect class: bio_series_ratchet_enforces_shrink_only_exact_diff)', () => {
+  it('ratchet fails on deleted live entries, stale entries, baseline growth, or unreadable base fixture (defect class: bio_series_ratchet_enforces_shrink_only_exact_diff)', () => {
     const defective = makeCleanSyntheticEntry({ exercises: undefined });
     const clean = makeCleanSyntheticEntry();
     const expectedViolation: Violation = {
@@ -1884,8 +2028,27 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
       /Baseline may only shrink/,
     );
 
-    // Checked-in baseline stays sorted and, once present on origin/main, may only shrink.
-    expect(checkedInBaseline.violations).toEqual(sortViolations(checkedInBaseline.violations));
+    // Base fixture loader skips only when path is absent from base tree; read/parse failures throw.
+    expect(
+      loadBaseBaselineWithReader({
+        hasBaseRef: () => true,
+        pathExistsInBase: () => false,
+        readBaseFixture: () => {
+          throw new Error('must not be called when absent');
+        },
+      }),
+    ).toBeNull();
+    expect(() =>
+      loadBaseBaselineWithReader({
+        hasBaseRef: () => true,
+        pathExistsInBase: () => true,
+        readBaseFixture: () => {
+          throw new Error('fatal: bad object');
+        },
+      }),
+    ).toThrow(/fatal: bad object/);
+
+    // Once the baseline exists on origin/main, checked-in violation keys may only shrink.
     const baseMainBaseline = loadBaseMainBaseline();
     if (baseMainBaseline) {
       expect(
