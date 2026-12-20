@@ -7,9 +7,9 @@ export const commons = (text: string) =>
 export const words = {
   mom: { print: 'мама', marked: 'ма́ма', meaning: 'mom', example: 'Who’s on the first card?' },
   dad: { print: 'тато', marked: 'та́то', meaning: 'dad', example: 'Who’s on the second card?' },
-  here: { print: 'тут', marked: 'тут', meaning: 'here', example: 'Where is the button? Beside me.' },
-  there: { print: 'там', marked: 'там', meaning: 'there', example: 'Where is the button? Across the table.' },
-  yes: { print: 'так', marked: 'так', meaning: 'yes', example: 'Did I point to the right button?' },
+  here: { print: 'тут', marked: 'тут', meaning: 'here', example: 'Where is the circle? Beside me.' },
+  there: { print: 'там', marked: 'там', meaning: 'there', example: 'Where is the circle? Across the table.' },
+  yes: { print: 'так', marked: 'так', meaning: 'yes', example: 'Did I point to the right circle?' },
 } as const;
 
 export const letters = [
@@ -29,7 +29,7 @@ export const letters = [
     strokes: ['M12 28 H52', 'M32 28 V63'],
   },
   {
-    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Rounded lips. Like the o in “port”, without the r. The sound stays short and steady.',
+    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Rounded lips, one steady sound. The recording is your model. The o in “port” comes close for some speakers.',
     motion: 'The pencil starts at the top. It curves left, down and around to the start.',
     strokes: ['M34 27 C8 24 8 65 32 64 S55 26 34 27'],
   },

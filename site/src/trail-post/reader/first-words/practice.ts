@@ -92,8 +92,8 @@ document.querySelector<HTMLButtonElement>('[data-check]')!.onclick = () => {
     feedback.textContent = 'The first letter needs a roof. Which key has one straight leg?';
   } else if (value[1] !== words[target].print[1]) {
     feedback.textContent = target === 'here'
-      ? 'The first letter matches. The middle vowel has a tail.'
-      : 'The first letter matches. The middle vowel is the one in “mom”.';
+      ? 'Your first letter is right. The middle vowel needs a tail. In тут — here, the last letter repeats the first.'
+      : 'The first letter matches. The middle vowel is а, as in мама — mom.';
   } else if (value[2] !== words[target].print[2]) {
     const erase = value.length > 2 ? ' Backspace can take you back to two.' : '';
     feedback.textContent = 'Two letters match.' + erase + (target === 'here'
@@ -114,7 +114,7 @@ for (const tile of tiles.querySelectorAll<HTMLButtonElement>('button')) {
     for (const choice of tiles.children) choice.classList.remove('correct');
     tile.classList.toggle('correct', match);
     result.textContent = match
-      ? 'Yes. The same sound starts and ends “here”. Your finger points to the striped button.'
+      ? 'Yes. The same sound starts and ends тут — here. Your finger points to the striped circle.'
       : 'That word ends with a hum. In the recording, the first and last sounds match. Another listen?';
     swap.hidden = !match;
   };
@@ -135,7 +135,7 @@ const follow = document.querySelector<HTMLElement>('[data-follow]')!;
 const cue = document.querySelector<HTMLElement>('[data-cue]')!;
 const cueHint = document.querySelector<HTMLElement>('[data-cue-hint]')!;
 cue.querySelector<HTMLButtonElement>('[data-retry]')!.onclick = () => {
-  cueHint.textContent = 'That would keep your partner on this side. Which word ends in a hum?';
+  cueHint.textContent = 'That word points to the circle beside you. Which word ends in a hum?';
 };
 attempt.onclick = () => {
   cue.hidden = true;
@@ -147,7 +147,8 @@ follow.querySelector<HTMLButtonElement>('[data-again]')!.onclick = () => {
   follow.hidden = true;
   for (const note of follow.querySelectorAll('details')) note.open = false;
   cue.hidden = false;
-  cue.querySelector('button')!.focus();
+  (cue as HTMLDetailsElement).open = false;
+  cue.querySelector('summary')!.focus();
 };
 
 for (const group of document.querySelectorAll('[data-transfer]')) {
@@ -160,8 +161,8 @@ for (const group of document.querySelectorAll('[data-transfer]')) {
         const match = button.dataset.match === 'yes';
         solution!.hidden = !match;
         status!.textContent = match
-          ? (button.dataset.place === 'here' ? 'Yes, the plain button beside you.' : 'Yes, the striped button across the table.')
-          : 'Another listen? Matching sounds at both ends mean “here”. A final hum means “there”.';
+          ? (button.dataset.place === 'here' ? 'Yes, the plain circle beside you.' : 'Yes, the striped circle across the table.')
+          : 'Another listen? “Here” starts and ends with the same sound. “There” ends with a hum.';
       };
     }
     round.querySelector<HTMLButtonElement>('[data-next]')!.onclick = () => {

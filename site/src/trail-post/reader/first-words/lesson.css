@@ -88,6 +88,7 @@
 .tp-reader summary { padding:.6rem 0; cursor:pointer; font-weight:700; }
 .tp-reader details[open] { padding-bottom:1rem; }
 .hands svg { max-width:10rem; }
+.hands { margin-bottom:.75rem; }
 .tp-reader .paper-keys {
   font: 1.15rem/1.5 monospace; background:var(--paper); color:var(--ink);
   padding:.55rem .85rem; width:fit-content; border:1px dashed var(--tp-rule);
@@ -96,10 +97,10 @@
 .keys button { font-size:1.33rem; padding:.22rem; }
 .keys button:nth-child(3) { grid-area:2/2; }
 .keys button:nth-child(4) { grid-area:2/5; }
-.keys button:nth-child(5) { grid-area:3/3; }
-.keys button:nth-child(6) { grid-area:3/5; }
+.keys button:nth-child(5) { grid-area:3/2; }
+.keys button:nth-child(6) { grid-area:3/4; }
 .keys button:nth-child(3), .keys button:nth-child(4) { transform:translateX(25%); }
-.keys button:nth-child(5), .keys button:nth-child(6) { transform:translateX(-25%); }
+.keys button:nth-child(5), .keys button:nth-child(6) { transform:translateX(75%); }
 .keyboard input { display:block; margin-top:.6rem; max-width:100%; font-size:1.4rem; cursor:text; }
 .tabletop { border-radius:1.25rem; background:var(--lu-surface-muted); padding:1rem; text-align:center; }
 .token {

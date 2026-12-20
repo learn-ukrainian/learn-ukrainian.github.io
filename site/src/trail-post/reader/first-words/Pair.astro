@@ -24,7 +24,7 @@ const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
         </svg>
         <button type="button" data-strokes aria-label={'Pen strokes for ' + lower}>Pen strokes</button>
       </div>
-      <p>{motion}</p>
+      <details><summary>The strokes in words</summary><p>{motion}</p></details>
     </div>
   ))}
 </div>
@@ -39,10 +39,10 @@ const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
   {Astro.props.start === 0 && <p>
     <b lang="uk">А</b> — Two sloping strokes meet at the top.
     A short line joins them halfway up.<br />
-    <b lang="uk">М</b> — The same strokes as the little hum, only taller.</p>}
+    <b lang="uk">М</b> — Like lowercase <b lang="uk">м</b>, only taller.</p>}
   {Astro.props.start === 2 && <p>
     <b lang="uk">Т</b> — A longer roof, then a taller leg.<br />
-    <b lang="uk">О</b> — The same loop, reaching up as high as the roof.</p>}
+    <b lang="uk">О</b> — A tall loop from the top line to the bottom.</p>}
   {Astro.props.start === 4 && <p>
     <b lang="uk">У</b> — Two sloping strokes meet halfway down.
     The second continues down to the line.<br />
