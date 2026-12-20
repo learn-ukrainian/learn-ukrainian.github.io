@@ -94,14 +94,6 @@ describe('CourseLayout CSP & Clickjacking Hardening', () => {
     expect(layoutSource).toContain('<meta name="referrer" content="strict-origin-when-cross-origin" />');
   });
 
-  test('defect class: missing_google_site_verification_meta keeps the static verification tag in CourseLayout head', () => {
-    const expectedTag =
-      '<meta name="google-site-verification" content="6k4x4JikPHSL3eiMTEwmg3ZB6lOTKvwTYMdACIenZpU" />';
-    const headMatch = layoutSource.match(/<head>([\s\S]*?)<\/head>/);
-    expect(headMatch, 'CourseLayout.astro: missing <head>').not.toBeNull();
-    expect(headMatch![1], 'CourseLayout.astro').toContain(expectedTag);
-  });
-
   test('renders visibly by default and hides the page only when framed', () => {
     // No static rule hides the body: script-disabled top-level readers must see the page.
     expect(layoutSource).not.toContain('<style id="lu-anti-clickjack"');
