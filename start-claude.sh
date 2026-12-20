@@ -9,8 +9,19 @@ case "$bootstrap_python" in
 esac
 source "$("$bootstrap_python" -I -c 'from lu_machinery.common.repo_root import machinery_path; print(machinery_path("lib/launcher_core.sh"))')"
 
+# Launcher cores through 0.1.141 name Sonnet 5.5 as the settings model in their help.
+for arg in "$@"; do
+  case "$arg" in
+    --) break ;;
+    -h|--help)
+      printf 'Default model without --model or LAUNCHER_MODEL: the project settings model, claude-opus-5-5\n'
+      printf '(this replaces any other project settings model named below).\n'
+      break
+      ;;
+  esac
+done
 # Model/effort: inject only when --model / --effort (or LAUNCHER_MODEL /
 # LAUNCHER_EFFORT) are set. Otherwise Claude Code resolves its model from
-# settings (repository default: Sonnet 5.5 + Opus 5.5 advisor) or a resumed
+# settings (repository default: Opus 5.5) or a resumed
 # session. Explicit named agents stay pinned; the driver launcher pins Opus.
 launcher_main claude interactive "$@"
