@@ -31,11 +31,23 @@ function parseHtml(html: string) {
   return window;
 }
 
+function nextSiblings(doc: Window['document']) {
+  const paragraphs: string[] = [];
+  for (
+    let el = doc.querySelector('.notes > h2#next')?.nextElementSibling;
+    el;
+    el = el.nextElementSibling
+  ) {
+    if (el.tagName === 'P') paragraphs.push(el.textContent?.trim() ?? '');
+  }
+  return paragraphs;
+}
+
 afterAll(async () => {
   await Promise.all(windows.map((window) => window.happyDOM.abort()));
 });
 
-test('published Hryhorii Skovoroda entry appears in catalog at person 55 with /bio/hryhorii-skovoroda/, static route, and Danylo 3-paragraph pair passage (defect class: published_skovoroda_missing_from_catalog_routes_or_danylo_pair_passage)', async () => {
+test('published Hryhorii Skovoroda has a static route and links with its published neighbors (defect class: published_skovoroda_missing_from_catalog_routes_or_biography_links)', async () => {
   expect(original.published).toBe(true);
   expect(original.person).toBe(55);
   expect(series.order).toContain(55);
@@ -78,12 +90,16 @@ test('published Hryhorii Skovoroda entry appears in catalog at person 55 with /b
   });
   expect('/bio/' + skovoroda.slug + '/').toBe('/bio/hryhorii-skovoroda/');
 
-  const danyloEntry = entries.find((entry) => entry.person === 10);
-  expect(danyloEntry?.next).toMatchObject({
+  const expectedPrev = orderedPublished[skovorodaIndex - 1];
+  expect(expectedPrev).toBeDefined();
+  const expectedPrevPassage = series.passages.find(
+    (passage) => passage.from === expectedPrev.person && passage.to === 55,
+  );
+  expect(entries[skovorodaIndex - 1].next).toEqual({
     title: 'Григорій Сковорода',
     href: '/bio/hryhorii-skovoroda/',
+    body: expectedPrevPassage?.body,
   });
-  expect(danyloEntry?.next?.body).toHaveLength(3);
 
   const expectedNext = orderedPublished[skovorodaIndex + 1];
   expect(expectedNext).toBeDefined();
@@ -101,35 +117,24 @@ test('published Hryhorii Skovoroda entry appears in catalog at person 55 with /b
   const routes = getStaticPaths();
   expect(routes.map((route) => route.params.person)).toContain('hryhorii-skovoroda');
 
-  const danyloRoute = routes.find((route) => route.params.person === 'danylo-romanovych');
+  const prevRoute = routes.find((route) => route.params.person === expectedPrev.slug);
   const skovorodaRoute = routes.find((route) => route.params.person === 'hryhorii-skovoroda');
-  expect(danyloRoute).toBeDefined();
+  expect(prevRoute).toBeDefined();
   expect(skovorodaRoute).toBeDefined();
 
   const container = await AstroContainer.create();
-  const danyloHtml = await container.renderToString(PersonPage as any, {
-    props: danyloRoute!.props,
+  const prevHtml = await container.renderToString(PersonPage as any, {
+    props: prevRoute!.props,
   });
-  const danyloDoc = parseHtml(danyloHtml).document;
-  const danyloClosingLink = danyloDoc.querySelector('.notes > h2#next a');
-  expect(danyloClosingLink?.textContent?.trim()).toBe('Далі — Григорій Сковорода');
-  expect(danyloClosingLink?.getAttribute('href')).toBe('/bio/hryhorii-skovoroda/');
-  const nextSiblings = (doc: Window['document']) => {
-    const paragraphs: string[] = [];
-    for (
-      let el = doc.querySelector('.notes > h2#next')?.nextElementSibling;
-      el;
-      el = el.nextElementSibling
-    ) {
-      if (el.tagName === 'P') paragraphs.push(el.textContent?.trim() ?? '');
-    }
-    return paragraphs;
-  };
-  expect(nextSiblings(danyloDoc)).toHaveLength(3);
-  const danyloIndexLinks = [...danyloDoc.querySelectorAll('#index a[href^="/bio/"]')];
-  expect(danyloIndexLinks).toHaveLength(1);
-  expect(danyloIndexLinks[0].textContent?.trim()).toBe('Далі — Григорій Сковорода');
-  expect(danyloIndexLinks[0].getAttribute('href')).toBe('/bio/hryhorii-skovoroda/');
+  const prevDoc = parseHtml(prevHtml).document;
+  const prevClosingLink = prevDoc.querySelector('.notes > h2#next a');
+  expect(prevClosingLink?.textContent?.trim()).toBe('Далі — Григорій Сковорода');
+  expect(prevClosingLink?.getAttribute('href')).toBe('/bio/hryhorii-skovoroda/');
+  expect(nextSiblings(prevDoc)).toHaveLength(expectedPrevPassage?.body.length ?? 0);
+  const prevIndexLinks = [...prevDoc.querySelectorAll('#index a[href^="/bio/"]')];
+  expect(prevIndexLinks).toHaveLength(1);
+  expect(prevIndexLinks[0].textContent?.trim()).toBe('Далі — Григорій Сковорода');
+  expect(prevIndexLinks[0].getAttribute('href')).toBe('/bio/hryhorii-skovoroda/');
 
   const skovorodaHtml = await container.renderToString(PersonPage as any, {
     props: skovorodaRoute!.props,
@@ -147,7 +152,7 @@ test('published Hryhorii Skovoroda entry appears in catalog at person 55 with /b
   expect(skovorodaIndexLinks[0].getAttribute('href')).toBe(expectedNextHref);
 });
 
-test('Skovoroda links directly to Stus when no intervening story is published', () => {
+test('Skovoroda links directly to Stus when no intervening story is published, and Danylo renders the three-paragraph passage to Skovoroda', async () => {
   const temp = mkdtempSync(join(tmpdir(), 'bio-skovoroda-'));
   try {
     const writeEntry = (slug: string, data: unknown) => {
@@ -174,6 +179,12 @@ test('Skovoroda links directly to Stus when no intervening story is published', 
       href: '/bio/vasyl-stus/',
       body: undefined,
     });
+
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(PersonPage as any, {
+      props: { story: published[0] },
+    });
+    expect(nextSiblings(parseHtml(html).document)).toHaveLength(3);
   } finally {
     rmSync(temp, { recursive: true });
   }
