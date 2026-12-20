@@ -162,9 +162,10 @@ test('Stus HTML and Markdown do not leak editorial labels, source codes, record 
       .replace(/[*`]/g, '');
     const labels =
       /(?<!\p{L})(?:[Дд]оказ(?:и|у|і|ів|ах)?\s+\d+|[ЗДРМЦ]\d+)(?!\p{L})|^[ \t]*(?:Докази[ \t]*$|Л\.(?![ \t]*\p{Lu}))/gmu;
-    // Allow initials and page numbers. А, В, І, О and У are also ordinary words.
+    // Allow initials, page numbers, in-word apostrophes and the conjunction in "А, втім".
+    // А, В, І, О and У are also ordinary words.
     const codes =
-      /(?<![\p{L}\d])(?:УП|[БДМСНГШП]|[АВІОУ](?=[,.]|[ \t]+(?:0\d{3}|—|і |та |підтверджує|дає)|[ \t]*$))(?![\p{L}\d]|\.[ \t]*[\p{Lu}\d])/gmu;
+      /(?<![\p{L}\d])(?!А,[ \t]+\p{Ll})(?:УП|[БДМСНГШП]|[АВІОУ](?=[,.]|[ \t]+(?:0\d{3}|—|і |та |підтверджує|дає)|[ \t]*$))(?![\p{L}\d]|['’]\p{L}|\.[ \t]*[\p{Lu}\d])/gmu;
     const records =
       /[a-f0-9]{8}_c\d+|\d+-klas-[\w-]+|ukrlib-[\w-]+|[\w.-]+\.pdf|запис\s+\d{6,}|(?<!\d)0\d{3}(?!\d)|[Бб]ібліотечні записи/gu;
     const editing =
@@ -175,6 +176,9 @@ test('Stus HTML and Markdown do not leak editorial labels, source codes, record 
   }
 
   expect(leaks('В. Овсієнко, ч. 1, п. 6, 1985 р. С. 5. «А 0378, Б, Доказ 3»')).toEqual([]);
+  expect(leaks('П’ять років. Б’ють у дзвін. М’яч. А, втім, ні.')).toEqual([]);
+  expect(leaks("П'ять років. Б'ють у дзвін. М'яч.")).toEqual([]);
+  expect(leaks('А, Б, УП.')).toEqual(['А', 'Б', 'УП']);
   expect(leaks('| Рік | Докази |\n**З8.** Б, Д, А 0378.')).toEqual([
     'Докази',
     'З8',
