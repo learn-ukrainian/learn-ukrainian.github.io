@@ -1,0 +1,116 @@
+// @vitest-environment node
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { Window } from 'happy-dom';
+import sharp from 'sharp';
+import { expect, test } from 'vitest';
+import original from '../../src/data/bio/entries/kost-hordiyenko/entry.json';
+import series from '../../src/data/bio/series.json';
+import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
+import { GET as markdown, getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
+import { GET as llms } from '../../src/pages/llms.txt';
+import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
+import { SITE_ORIGIN } from '../../src/trail-post/bio/markdown';
+import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
+
+const slug = 'kost-hordiyenko';
+const story = storySchema.parse(original);
+const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
+const prose = paragraphs.map((p) =>
+  p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+);
+
+function checkReaderText(text: string) {
+  expect(text).not.toMatch(
+    /b01b-|web-sources\.txt|factcheck\.result|\.json\b|\b(?:OPEN|EVIDENCE|AROUND|STORY|ULIF|VESUM|MCP)\b|(?:query|verify|check|search)_[a-z_]+/u,
+  );
+  expect(text).not.toMatch(
+    /[a-f\d]{8}_c\d+|[\w-]+_s\d{4}|(?<!\p{L})(?:Дб|Дж|Л|С|М|Р|Ш|ПВ|Гл)\d+\b|(?<!\d)\d{5,6}(?!\d)/iu,
+  );
+}
+
+test('person 49 cannot drop out between Sirko and Skovoroda or lose either route in llms.txt', async () => {
+  const pos = series.order.indexOf(49);
+  expect(series.order.slice(pos - 1, pos + 2)).toEqual([41, 49, 55]);
+  const { entries } = catalog();
+  expect(entries[pos - 1].next?.href).toBe('/bio/kost-hordiyenko/');
+  expect(entries[pos]).toMatchObject({
+    person: 49,
+    slug,
+    title: 'Кость Гордієнко',
+    next: { href: '/bio/hryhorii-skovoroda/' },
+  });
+  expect(getStaticPaths().map((route) => route.params.person)).toContain(slug);
+  const index = await (await llms({} as Parameters<typeof llms>[0])).text();
+  const row = index.split('\n').find((line) => line.includes('/bio/kost-hordiyenko.md'));
+  expect(row).toContain('[Кость Гордієнко](' + SITE_ORIGIN + '/bio/kost-hordiyenko.md)');
+  expect(row).toContain('[HTML](' + SITE_ORIGIN + '/bio/kost-hordiyenko/)');
+});
+
+test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
+  validateReferences(story);
+  expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
+    '515bdbbff86becc8e6f244895dc34fa55d0df366e0af9e513c55ecef45900f4f',
+  );
+  const route = markdownPaths().find((item) => item.params.person === slug);
+  expect(route?.props.story.person).toBe(49);
+  const response = await markdown(route as unknown as Parameters<typeof markdown>[0]);
+  expect(response.status).toBe(200);
+  const md = await response.text();
+  expect(md).toContain('# Кость Гордієнко');
+  paragraphs.forEach(({ n }, i) => {
+    expect(md).toContain(prose[i] + ' [' + n + ']');
+    expect(md).toContain('**Абзац ' + n + '.**');
+  });
+  checkReaderText(md.replace(/https?:\/\/\S+/g, ''));
+});
+
+test('HTML must not expose editorial IDs or point readers at a missing or mismatched note', async () => {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: { story } });
+  const window = new Window();
+  try {
+    const doc = window.document;
+    doc.write(html);
+    expect(doc.querySelector('h1')?.textContent).toBe('Кость Гордієнко');
+    // Keep note numbers separate from years at the start of the next paragraph.
+    const walker = doc.createTreeWalker(doc.querySelector('main')!, window.NodeFilter.SHOW_TEXT);
+    const text: string[] = [];
+    while (walker.nextNode()) text.push(walker.currentNode.textContent ?? '');
+    checkReaderText(text.join(' '));
+    expect(doc.querySelectorAll('.par .fn')).toHaveLength(paragraphs.length);
+    for (const { n, evidence } of paragraphs) {
+      expect(doc.querySelector('#a' + n + ' .fn')?.getAttribute('href')).toBe('#e' + n);
+      const note = doc.querySelector('#ev1 #e' + n + ' span')!;
+      expect(note.innerHTML).toBe(evidence);
+      expect(note.querySelector('a[href^="https://"]')).toBeTruthy();
+    }
+    for (const link of doc.querySelectorAll('main a[href^="#"]')) {
+      const href = link.getAttribute('href')!;
+      expect(doc.querySelectorAll(href), href).toHaveLength(1);
+    }
+  } finally {
+    await window.happyDOM.abort();
+  }
+});
+
+test('missing author, licence or incorrectly scaled WebP breaks an illustration pair', async () => {
+  const files = imagesFor({ ...story, slug, published: true, person: 49 });
+  expect(files).toHaveLength(6);
+  const authors = ['Kosteckiy19', 'Håkan Henriksson', 'Володимир Дзюбак'];
+  for (const [i, image] of [story.opening, ...story.pictures].entries()) {
+    expect(image.credit).toContain('https://commons.wikimedia.org/wiki/File:');
+    expect(image.credit).toContain(authors[i]);
+    expect(image.credit).toMatch(/, 20\d\d · <a href="https:\/\/creativecommons\.org\/licenses\//);
+    expect(image.credit).toContain(i === 1 ? 'CC BY 3.0' : 'CC BY-SA 4.0');
+    for (const scale of [1, 2]) {
+      const file = join('src/data/bio/entries', slug, files[2 * i + scale - 1]);
+      expect(await sharp(file).metadata()).toMatchObject({
+        format: 'webp',
+        width: image.width * scale,
+        height: image.height * scale,
+      });
+    }
+  }
+});
