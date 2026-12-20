@@ -38,9 +38,13 @@ def test_reader_missing_database_raises_without_creating_file(tmp_path: Path) ->
     assert not missing.exists()
 
 
-def test_fts_char_count_preserves_weighted_ordered_top_k_and_legacy_counts(monkeypatch) -> None:
+@pytest.mark.parametrize("sealed", [True, False], ids=["published", "mutable"])
+def test_fts_char_count_preserves_weighted_ordered_top_k_and_legacy_counts(tmp_path, monkeypatch, sealed) -> None:
     """Catch threshold drift, weight changes, and lost id tie-breaking in filtered FTS."""
-    with sqlite3.connect(":memory:") as conn:
+    folder = tmp_path / "sources-generations" if sealed else tmp_path
+    folder.mkdir(exist_ok=True)
+    db_path = folder / "sources.db"
+    with closing(sqlite3.connect(db_path)) as conn, conn:
         conn.row_factory = sqlite3.Row
         conn.executescript("""
             CREATE TABLE literary_texts (id INTEGER PRIMARY KEY, title TEXT, text TEXT, char_count INTEGER);
@@ -48,7 +52,7 @@ def test_fts_char_count_preserves_weighted_ordered_top_k_and_legacy_counts(monke
         """)
         text = "світ " * 60
         conn.executemany("INSERT INTO literary_texts VALUES (?, ?, ?, ?)", [
-            (9, "світ", text, len(text)),
+            (9, "світ", text, len(text) if sealed else 1),
             (3, "світ", text, len(text)),
             (4, "приклад", text, 0),
             (1, "світ світ світ", "світ", 4),
@@ -62,11 +66,14 @@ def test_fts_char_count_preserves_weighted_ordered_top_k_and_legacy_counts(monke
              ORDER BY rank, s.id LIMIT 3
         """)]
         assert [row["id"] for row in expected] == [3, 9, 4]
+    if sealed:
+        db_path.chmod(0o444)
+    with closing(sources_db._thread_reader(db_path)) as conn:
         statements = []
         conn.set_trace_callback(statements.append)
         monkeypatch.setattr(sources_db, "_get_conn", lambda: conn)
         assert sources_db._fts_search("literary_fts", "literary_texts", {"світ"}, 3) == expected
-        assert any("nullif(s.char_count" in sql for sql in statements)
+        assert any("nullif(s.char_count" in sql for sql in statements) is sealed
 
 
 def test_style_guide_cache_cannot_serve_stale_wal_rows_or_caller_mutations(tmp_path) -> None:

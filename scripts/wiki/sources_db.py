@@ -2070,6 +2070,7 @@ class _ThreadReaderConnection(CachedReaderConnection):
     generation_metadata: tuple[Any, dict[str, Any]]
     generation_path: Path
     generation_version: int
+    sealed_generation: bool
 
 
 def _thread_reader(path: Path, *, slot: str | None = None) -> _ThreadReaderConnection:
@@ -2093,6 +2094,7 @@ def _thread_reader(path: Path, *, slot: str | None = None) -> _ThreadReaderConne
             conn.generation_metadata = _generation_metadata(*identity)
         entry = (identity, conn)
     conn = entry[1]
+    conn.sealed_generation = published
     if not published:
         # A writer in WAL mode may change the database without touching its
         # main file. Use SQLite's change counter for explicitly supplied files.
@@ -3802,8 +3804,12 @@ def _fts_search(fts_table: str, data_table: str,
     length_filter = ""
     if min_text_len > 0:
         length = "length(s.text)"
-        if data_table in {"literary_texts", "textbooks"} and "char_count" in _columns_on(conn, data_table):
-            # Older imports can leave the count at its default (0) or NULL.
+        if (
+            getattr(conn, "sealed_generation", False)
+            and data_table in {"literary_texts", "textbooks"}
+            and "char_count" in _columns_on(conn, data_table)
+        ):
+            # Mutable copies can change text independently of the stored count.
             length = "coalesce(nullif(s.char_count, 0), length(s.text))"
         length_filter = f"AND {length} >= {min_text_len}"
 
