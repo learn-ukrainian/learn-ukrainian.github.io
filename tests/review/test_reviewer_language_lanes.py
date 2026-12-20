@@ -252,14 +252,15 @@ def test_ukrainian_semantic_profile_admits_only_the_opus_claude_seat():
     """Defect class: a Ukrainian review selects a Claude route other than the admitted native Opus seat.
 
     Machinery 0.1.88 (CLAUDE-UK-REVIEW-1129, operator order 2026-11-29) admits claude-opus-5-5 as a
-    Ukrainian seat; Sonnet and every other Claude route stay refused.
+    Ukrainian seat; every other Claude route stays refused.
     """
     resolution = resolve_reviewer(ResolverInputs(author_model="codex", review_profile="ukrainian", claude_account=HOST_ACCOUNT))
     assert resolution.fail_closed_reason is None
     assert resolution.selected.concrete_model == "claude-opus-5-5"
     assert resolution.selected.family == "anthropic"
     assert not any(item.status == "selected" and item.name != "claude-opus-5-5" for item in resolution.trace)
-    assert any(item.name == "claude-sonnet-5-5" and item.status == "excluded" for item in resolution.trace)
+    others = [item for item in resolution.trace if item.family == "anthropic" and item.name != "claude-opus-5-5"]
+    assert others and all(item.status == "excluded" for item in others)
 
 
 @pytest.mark.parametrize("author,expected", [("gpt-6.2-sol", "claude-opus-5-5"), ("claude-opus-5-5", "gpt-6.2-sol")])

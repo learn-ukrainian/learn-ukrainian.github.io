@@ -687,6 +687,9 @@ def test_every_wrapper_enters_one_verified_scope_then_reaches_its_provider_once(
             assert forward[-1 - len(role_and_args) : -1] == role_and_args
         else:
             assert forward[-1 - len(TRICKY) : -1] == list(TRICKY)
+            if wrapper == "start-claude-cto.sh":
+                # No --model was passed: the wrapper's own default must be admitted by the installed launcher.
+                assert (identity["model"], identity["effort"]) == (CLAUDE_CTO_MODEL, CTO_EFFORT)
         state_lane = "cto" if wrapper in ("start-claude-cto.sh", *WORKSPACE_WRAPPERS) else label
         assert forward[-1].startswith(
             f"First run lu-driver-state render --lane {state_lane}, then lu-driver-state check --lane {state_lane}."
@@ -753,7 +756,6 @@ def test_scope_replays_the_invoked_wrapper_with_the_callers_argv(tmp_path: Path,
         ("start-codex.sh", ("--epic", "devops"), "0", 2, "interactive launchers reject --epic"),
         ("start-claude-driver.sh", ("--epic", "devops", "--model", "not-certified"), "0", 4, "not certified"),
         ("start-gemini-driver.sh", ("--epic", "devops", "--model", "gemini-unknown"), "0", 4, "not certified"),
-        ("start-claude.sh", ("--model", "opus"), "0", 7, "Opus is blocked"),
         (f"{MACHINERY}/start-bio-driver.sh", (), "99", 7, "Claude weekly usage is 99%"),
         ("start-codex-cto.sh", ("--force",), "0", 2, "CTO launchers reject --force"),
     ],

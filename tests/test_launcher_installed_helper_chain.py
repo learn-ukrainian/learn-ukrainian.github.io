@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import shlex
 import subprocess
 import sys
@@ -187,7 +188,7 @@ def test_installed_release_runs_a_driver_launch_helper_chain_without_a_provider(
     _bind_host(tmp_path, root, interpreter, release, env)
 
     result = subprocess.run(
-        ["bash", str(root / WRAPPER), "--epic", "devops", "--model", "claude-sonnet-5-5", "--effort", "high"],
+        ["bash", str(root / WRAPPER), "--epic", "devops", "--effort", "high"],
         cwd=root,
         env=env,
         stdin=subprocess.DEVNULL,
@@ -204,10 +205,10 @@ def test_installed_release_runs_a_driver_launch_helper_chain_without_a_provider(
         "LAUNCHER_DRY_RUN=1: would deploy agent extensions (agents:deploy)",
         "launcher: session epic=devops slot=claude-devops ",
         "launcher: would select agent infra-orchestrator for lane devops",
-        "would exec claude --model claude-sonnet-5-5 --effort high ",
     ):
         assert expected in output, (expected, output)
-    assert "would exec claude" in result.stdout.splitlines()[-1]
+    # The release chooses the driver's default model; the launch must carry one.
+    assert re.search(r"would exec claude --model claude-\S+ --effort high ", result.stdout.splitlines()[-1]), output
 
     records = [json.loads(line) for line in children.read_text(encoding="utf-8").splitlines()]
     modules = set()

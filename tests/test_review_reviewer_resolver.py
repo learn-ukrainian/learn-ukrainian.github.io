@@ -23,7 +23,6 @@ from lu_machinery.review.reviewer_resolver import (
     OPENAI_FRONTIER,
     REVIEW_CANDIDATES,
     REVIEW_LADDERS,
-    SONNET_5_5,
     UNKNOWN_AUTHOR_FAMILY,
     ResolverInputs,
     evaluate_candidate,
@@ -48,13 +47,20 @@ PRACTICAL_ASTRA = replace(
     quality_tier="frontier_practical",
     model_roles=frozenset({"implementation", "investigation", "standard_review"}),
 )
+# Synthetic same-tier Claude peer, so ranking tests do not depend on which Claude seats a release offers.
+PRACTICAL_CLAUDE = replace(
+    REVIEW_CANDIDATES["claude-opus-5-5"],
+    name="synthetic-practical-claude",
+    quality_tier="frontier_practical",
+    model_roles=frozenset({"implementation", "agentic_coding", "strong_review"}),
+)
 
 
 # Historical candidate supplied by a stale caller must fail retirement admission.
-GLM = replace(SONNET_5_5, name="glm-5.3", concrete_model="glm-5.3", family="zhipu", route="glm", transport="opencode")
+GLM = replace(PRACTICAL_CLAUDE, name="glm-5.3", concrete_model="glm-5.3", family="zhipu", route="glm", transport="opencode")
 
 
-@pytest.mark.parametrize("candidate,author", [(OPENAI_FRONTIER, "gpt-6-luna"), (SONNET_5_5, "claude-opus-5-5")])
+@pytest.mark.parametrize("candidate,author", [(OPENAI_FRONTIER, "gpt-6-luna"), (PRACTICAL_CLAUDE, "claude-sonnet-5-5")])
 def test_explicit_red_team_allows_same_family_without_changing_default(candidate, author):
     inputs = ResolverInputs(author_model=author, risk="medium", claude_account=HOST_ACCOUNT)
     assert candidate.family == resolve_author_family(author)
@@ -68,7 +74,7 @@ def test_explicit_red_team_allows_same_family_without_changing_default(candidate
     [
         (OPENAI_FRONTIER, "gpt-6.2-sol", "RED_TEAM_REFUSED: reviewer model equals a branch author model"),
         (
-            SONNET_5_5,
+            PRACTICAL_CLAUDE,
             "cursor:auto",
             "RED_TEAM_REFUSED: --review-author-model is not a catalog model; the flag only adds a comparison model",
         ),
@@ -84,7 +90,7 @@ def test_red_team_does_not_bypass_subject_or_risk():
     inputs = ResolverInputs(author_model="gpt-6.2-sol", subject_seats=frozenset({"codex"}), claude_account=HOST_ACCOUNT)
     assert evaluate_candidate(OPENAI_FRONTIER, inputs, review_mode="red_team").status == "excluded"
     inputs = ResolverInputs(author_model="claude-sonnet-5-5", risk="critical", claude_account=HOST_ACCOUNT)
-    assert evaluate_candidate(SONNET_5_5, inputs, review_mode="red_team").status == "excluded"
+    assert evaluate_candidate(PRACTICAL_CLAUDE, inputs, review_mode="red_team").status == "excluded"
 
 
 def test_unknown_candidate_cannot_self_certify_even_as_red_team():
@@ -95,7 +101,7 @@ def test_unknown_candidate_cannot_self_certify_even_as_red_team():
 
 # Deliberately forbidden candidates exercise custom-ladder admission, never fleet seats.
 DEEPSEEK_V4_PRO = replace(
-    SONNET_5_5, name="deepseek-v4-pro", concrete_model="deepseek-v4-pro", family="deepseek", route="deepseek"
+    PRACTICAL_CLAUDE, name="deepseek-v4-pro", concrete_model="deepseek-v4-pro", family="deepseek", route="deepseek"
 )
 DEEPSEEK_V4_1_FLASH = replace(DEEPSEEK_V4_PRO, name="deepseek-v4.1-flash", concrete_model="deepseek-v4.1-flash")
 
@@ -103,6 +109,7 @@ DEEPSEEK_V4_1_FLASH = replace(DEEPSEEK_V4_PRO, name="deepseek-v4.1-flash", concr
 @pytest.fixture
 def practical_astra(monkeypatch):
     monkeypatch.setitem(REVIEW_CANDIDATES, PRACTICAL_ASTRA.name, PRACTICAL_ASTRA)
+    monkeypatch.setitem(REVIEW_CANDIDATES, PRACTICAL_CLAUDE.name, PRACTICAL_CLAUDE)
     return PRACTICAL_ASTRA
 
 
@@ -396,8 +403,8 @@ def test_invalid_or_conflicting_author_identity_fails_closed():
 
 def test_critical_uses_authority_while_routine_uses_practical_defaults():
     # #9394: OpenAI author gets Opus at critical; #9538: high is Opus too. lu-machinery 0.1.84
-    # (REVIEW-ROTATION-GROK-1127): Opus is in the rotation group at medium and low too, ahead of
-    # the Sonnet fallback, so the OpenAI author gets Opus at every risk.
+    # (REVIEW-ROTATION-GROK-1127): Opus is in the rotation group at medium and low too, so the
+    # OpenAI author gets Opus at every risk.
     for risk in ("critical", "high", "medium", "low"):
         resolution = resolve_reviewer(ResolverInputs(author_model="codex", risk=risk, claude_account=HOST_ACCOUNT))
         assert resolution.selected.name == "claude-opus-5-5", risk
@@ -429,35 +436,20 @@ def test_retired_model_is_excluded_before_quality_even_on_custom_ladder(model):
     assert resolution.trace[0].selection_score is None
 
 
-@pytest.mark.parametrize("model", ["claude-sonnet-5-5", "claude-sonnet-5"])
+@pytest.mark.parametrize(
+    "model", ["claude-sonnet-5-5", "claude-sonnet-5", "cursor:CLAUDE-SONNET-5-5-high", "claude-sonnet-5[1m]"]
+)
 def test_critical_security_sonnet_pin_and_custom_ladder_fail_closed(model):
-    resolution = resolve_reviewer(
-        ResolverInputs(
-            author_model="gpt-6.2-sol",
-            risk="critical",
-            pinned_candidate=model,
-            pressure_override_reason="test explicit pin", claude_account=HOST_ACCOUNT,
-        )
-    )
-    assert resolution.selected is None
-    if model == "claude-sonnet-5":
-        assert model not in REVIEW_CANDIDATES
-        assert resolution.fail_closed_reason
-    else:
-        assert "hard eligibility gate" in resolution.fail_closed_reason
-        assert "Sonnet is excluded" in next(item for item in resolution.trace if item.name == model).reason
-    candidate = replace(SONNET_5_5, concrete_model=model)
-    result = evaluate_candidate(candidate, ResolverInputs(author_model="codex", risk="critical", claude_account=HOST_ACCOUNT))
-    assert result.status == "excluded"
-    assert "Sonnet is excluded" in result.reason
-
-
-@pytest.mark.parametrize("model", ["cursor:CLAUDE-SONNET-5-5-high", "claude-sonnet-5[1m]"])
-def test_qualified_sonnet_pin_cannot_bypass_security_filter(model):
-    candidate = replace(SONNET_5_5, concrete_model=model, model_roles=frozenset({"critical_review"}))
-    result = evaluate_candidate(candidate, ResolverInputs(author_model="codex", risk="critical", claude_account=HOST_ACCOUNT))
-    assert result.status == "excluded"
-    assert "Sonnet is excluded" in result.reason
+    """Defect class: a Sonnet pin or caller-built seat reviews security code, whatever the spelling or roles."""
+    inputs = ResolverInputs(author_model="gpt-6.2-sol", risk="critical", claude_account=HOST_ACCOUNT)
+    pinned = resolve_reviewer(replace(inputs, pinned_candidate=model, pressure_override_reason="test explicit pin"))
+    assert pinned.selected is None and pinned.fail_closed_reason
+    candidate = replace(PRACTICAL_CLAUDE, concrete_model=model, model_roles=frozenset({"critical_review"}))
+    custom = resolve_reviewer(inputs, ladder=((candidate,),))
+    assert custom.selected is None
+    # One release names the security rule, the next the model's retirement (machinery #2643).
+    reason = custom.trace[0].reason
+    assert "Sonnet is excluded" in reason or "retired" in reason
 
 
 def test_opus_keeps_native_claude_when_native_health_is_degraded():
@@ -475,7 +467,6 @@ def test_opus_keeps_native_claude_when_native_health_is_degraded():
 
 
 def test_medium_risk_uses_the_rotation_and_omits_retired_pool():
-    # lu-machinery 0.1.84 (REVIEW-ROTATION-GROK-1127): Sonnet is only the fallback below the group.
     resolution = resolve_reviewer(ResolverInputs(author_model="codex", risk="medium", claude_account=HOST_ACCOUNT))
     assert resolution.selected.name == "claude-opus-5-5"
     assert "pool" not in {entry.name for entry in resolution.trace}
@@ -543,7 +534,7 @@ def test_real_routing_budget_payload_is_normalized_without_crashing():
 
 def test_gemini_code_review_refuses_forged_endpoint_in_ladder_and_pin(monkeypatch):
     injected = replace(
-        SONNET_5_5,
+        PRACTICAL_CLAUDE,
         name="injected-gemini",
         concrete_model="gemini-4-neon-high",
         family="google",
@@ -723,7 +714,7 @@ def test_required_capabilities_and_isolation_fail_closed():
     assert "capabilities" in missing.reason
 
     isolation = evaluate_candidate(
-        REVIEW_CANDIDATES["claude-sonnet-5-5-agy"],
+        REVIEW_CANDIDATES["claude-opus-5-5-agy"],
         ResolverInputs(author_model="codex", isolation_required=True, formal_review=False, claude_account=HOST_ACCOUNT),
         author_family="openai",
     )
@@ -752,10 +743,10 @@ def test_learner_content_profile_fails_before_reviewer_ladder_resolution():
 
 
 def test_same_tier_balancing_is_stable_and_yaml_order_independent(practical_astra):
-    sonnet = REVIEW_CANDIDATES["claude-sonnet-5-5"]
+    claude = PRACTICAL_CLAUDE
     inputs = ResolverInputs(author_model="grok-4.7", exact_head="a" * 40, claude_account=HOST_ACCOUNT)
-    forward = resolve_reviewer(inputs, ladder=((PRACTICAL_ASTRA, sonnet),))
-    reverse = resolve_reviewer(inputs, ladder=((sonnet, PRACTICAL_ASTRA),))
+    forward = resolve_reviewer(inputs, ladder=((PRACTICAL_ASTRA, claude),))
+    reverse = resolve_reviewer(inputs, ladder=((claude, PRACTICAL_ASTRA),))
 
     assert forward.selected is not None
     assert forward.selected.name == reverse.selected.name
@@ -763,13 +754,13 @@ def test_same_tier_balancing_is_stable_and_yaml_order_independent(practical_astr
     # candidate index); catalog position breaks only a remaining tie, so the pick and its count
     # and rung agree in both orders and the index is the pick's own position in each ladder.
     assert forward.selected.selection_score[:2] == reverse.selected.selection_score[:2]
-    assert forward.selected.selection_score[2] == [c.name for c in (PRACTICAL_ASTRA, sonnet)].index(forward.selected.name)
-    assert reverse.selected.selection_score[2] == [c.name for c in (sonnet, PRACTICAL_ASTRA)].index(reverse.selected.name)
+    assert forward.selected.selection_score[2] == [c.name for c in (PRACTICAL_ASTRA, claude)].index(forward.selected.name)
+    assert reverse.selected.selection_score[2] == [c.name for c in (claude, PRACTICAL_ASTRA)].index(reverse.selected.name)
 
 
 def test_load_capacity_headroom_and_freshness_balance_only_within_best_tier(practical_astra):
-    sonnet = REVIEW_CANDIDATES["claude-sonnet-5-5"]
-    ladder = ((PRACTICAL_ASTRA, sonnet),)
+    claude = PRACTICAL_CLAUDE
+    ladder = ((PRACTICAL_ASTRA, claude),)
     inputs = ResolverInputs(author_model="grok-4.7", exact_head="b" * 40, requested_role="implementation", claude_account=HOST_ACCOUNT)
     capacity_weighted = {
         "agents": {
@@ -778,7 +769,7 @@ def test_load_capacity_headroom_and_freshness_balance_only_within_best_tier(prac
         }
     }
     weighted_terra = replace(PRACTICAL_ASTRA, capacity_weight=2.0)
-    weighted = resolve_reviewer(inputs, ladder=((weighted_terra, sonnet),), runtime_state=capacity_weighted)
+    weighted = resolve_reviewer(inputs, ladder=((weighted_terra, claude),), runtime_state=capacity_weighted)
     assert weighted.selected.name == "synthetic-practical-astra"
 
     baseline = resolve_reviewer(inputs, ladder=ladder)
@@ -858,7 +849,7 @@ def test_kimi_never_receives_automatic_review_load():
 
 
 def test_weaker_idle_or_cheaper_route_never_beats_the_best_suitable_quality_tier(practical_astra, monkeypatch):
-    weaker = replace(SONNET_5_5, quality_tier="economical", model_roles=PRACTICAL_ASTRA.model_roles)
+    weaker = replace(PRACTICAL_CLAUDE, quality_tier="economical", model_roles=PRACTICAL_ASTRA.model_roles)
     monkeypatch.setitem(REVIEW_CANDIDATES, weaker.name, weaker)
     resolution = resolve_reviewer(
         ResolverInputs(author_model="grok-4.7", formal_review=False, exact_head="e" * 40, claude_account=HOST_ACCOUNT),
@@ -891,19 +882,19 @@ def test_weaker_idle_or_cheaper_route_never_beats_the_best_suitable_quality_tier
 
 
 def test_circuit_and_shared_bucket_are_hard_exclusions_before_balancing(practical_astra):
-    sonnet = REVIEW_CANDIDATES["claude-sonnet-5-5"]
-    ladder = ((PRACTICAL_ASTRA, sonnet),)
+    claude = PRACTICAL_CLAUDE
+    ladder = ((PRACTICAL_ASTRA, claude),)
     inputs = ResolverInputs(author_model="grok-4.7", exact_head="c" * 40, claude_account=HOST_ACCOUNT)
     circuit = resolve_reviewer(
         inputs,
         ladder=ladder,
         runtime_state={"agents": {"codex": {"scheduler": {"circuit_open": True}}}},
     )
-    assert circuit.selected.name == "claude-sonnet-5-5"
+    assert circuit.selected.name == claude.name
     assert "circuit is open" in next(item.reason for item in circuit.trace if item.name == "synthetic-practical-astra")
 
     bucket = resolve_reviewer(inputs, ladder=ladder, excluded_quota_buckets=frozenset({"codex:a"}))
-    assert bucket.selected.name == "claude-sonnet-5-5"
+    assert bucket.selected.name == claude.name
     assert "already reserved" in next(item.reason for item in bucket.trace if item.name == "synthetic-practical-astra")
 
     full_credential = resolve_reviewer(
@@ -911,7 +902,7 @@ def test_circuit_and_shared_bucket_are_hard_exclusions_before_balancing(practica
         ladder=ladder,
         runtime_state={"agents": {"codex": {"scheduler": {"capacity_exhausted": True}}}},
     )
-    assert full_credential.selected.name == "claude-sonnet-5-5"
+    assert full_credential.selected.name == claude.name
     assert "no unreserved concurrency slot" in next(
         item.reason for item in full_credential.trace if item.name == "synthetic-practical-astra"
     )
@@ -933,10 +924,10 @@ def test_dispatch_capacity_exclusions_do_not_change_normal_resolver_selection():
 
 
 def test_explicit_pin_requires_reason_and_cannot_bypass_formal_transport_gate(practical_astra):
-    sonnet = REVIEW_CANDIDATES["claude-sonnet-5-5"]
+    claude = PRACTICAL_CLAUDE
     missing_reason = resolve_reviewer(
-        ResolverInputs(author_model="gemini", pinned_candidate=sonnet.name, claude_account=HOST_ACCOUNT),
-        ladder=((PRACTICAL_ASTRA, sonnet),),
+        ResolverInputs(author_model="gemini", pinned_candidate=claude.name, claude_account=HOST_ACCOUNT),
+        ladder=((PRACTICAL_ASTRA, claude),),
     )
     assert missing_reason.selected is None
     assert "pressure_override_reason" in missing_reason.fail_closed_reason
@@ -949,14 +940,13 @@ def test_explicit_pin_requires_reason_and_cannot_bypass_formal_transport_gate(pr
             pressure_override_reason="native capacity incident",
             claude_account=HOST_ACCOUNT,
         ),
-        ladder=((REVIEW_CANDIDATES["claude-sonnet-5-5-agy"],),),
+        ladder=((REVIEW_CANDIDATES["claude-opus-5-5-agy"],),),
     )
     assert unsafe.selected is None
     assert "unknown explicit reviewer pin" in unsafe.fail_closed_reason
 
 
 def test_explicit_pin_may_override_ladder_preference_but_not_hard_gates():
-    # At medium the ladder prefers Sonnet for an OpenAI author; the pin overrides that.
     pin = REVIEW_CANDIDATES["claude-opus-5-5"]
     selected = resolve_reviewer(
         ResolverInputs(
@@ -1021,11 +1011,11 @@ def test_glm_on_ladder_is_skipped_unless_explicitly_pinned():
             exact_head="f" * 40,
             claude_account=HOST_ACCOUNT,
         ),
-        ladder=((GLM,), (SONNET_5_5,)),
+        ladder=((GLM,), (REVIEW_CANDIDATES["claude-opus-5-5"],)),
     )
 
     assert resolution.selected is not None
-    assert resolution.selected.name == "claude-sonnet-5-5"
+    assert resolution.selected.name == "claude-opus-5-5"
     glm_entry = next(entry for entry in resolution.trace if entry.name == "glm-5.3")
     assert glm_entry.status == "excluded"
     assert "retired" in glm_entry.reason
@@ -1084,9 +1074,9 @@ def test_every_risk_ladder_has_unique_candidates_and_a_cross_family_outcome():
 
 
 @pytest.mark.parametrize("risk", ["medium", "low"])
-def test_ladders_put_the_rotation_group_before_the_sonnet_fallback(risk):
+def test_ladders_put_the_rotation_group_first(risk):
     ladder = REVIEW_LADDERS[risk]
-    # Sol, Opus, Neon and Grok share the first rung. Sonnet is the fallback. Every Neon seat the catalog
+    # Sol, Opus, Neon and Grok share the first rung. Every Neon seat the catalog
     # registers (one per AGY account) sits in that rung as one block right after the Opus seats, account a
     # first: a release that adds or drops a Neon account seat keeps passing, while a Neon seat left out of the
     # rotation, a Sonnet seat promoted into it or a reordered rung still fails.
@@ -1101,7 +1091,8 @@ def test_ladders_put_the_rotation_group_before_the_sonnet_fallback(risk):
     neon_block = first_rung[4 : 4 + len(_NEON_SEATS)]
     assert set(neon_block) == set(_NEON_SEATS)
     assert neon_block[0] == "gemini-4-neon-high"
-    assert [[c.name for c in rung] for rung in ladder[1:]] == [["claude-sonnet-5-5", "claude-sonnet-5-5-agy"]]
+    # A release that still offers Sonnet keeps it below the rotation; later releases retire it (machinery #2643).
+    assert {c.concrete_model for rung in ladder[1:] for c in rung} <= {"claude-sonnet-5-5"}
     assert tuple(c.name for rung in ladder for c in rung if c.transport == "cursor") == CURSOR_TRANSPORT_REVIEWERS
     assert "muse" not in {c.name for rung in ladder for c in rung}
     assert "glm-5.3" not in {c.name for rung in ladder for c in rung}
@@ -1642,9 +1633,14 @@ def test_every_author_family_risk_profile_pick(family, author, risk, profile, re
 
 
 @pytest.mark.parametrize("profile", ["code", "infra"])
-@pytest.mark.parametrize("primary", ["openai_frontier", "claude-opus-5-5"])
-def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary, review_candidate_catalog):
-    fallback = replace(REVIEW_CANDIDATES["claude-sonnet-5-5-agy"], last_resort=True)
+@pytest.mark.parametrize(
+    "primary,last_resort", [("openai_frontier", "claude-opus-5-5-agy"), ("claude-opus-5-5", "openai_frontier")]
+)
+def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary, last_resort, review_candidate_catalog):
+    # No author exclusions: the last resort must be eligible whatever the host catalog adds.
+    fallback = replace(
+        REVIEW_CANDIDATES[last_resort], last_resort=True, excluded_profile_author_families=frozenset()
+    )
     first = REVIEW_CANDIDATES[primary]
     inputs = ResolverInputs(
         author_model=_AUTHOR_MODELS["xai"], risk="medium", review_profile=profile, claude_account=HOST_ACCOUNT
@@ -1773,14 +1769,22 @@ def test_neon_seat_on_an_unusable_agy_account_is_excluded_not_selected(seat, mon
 
 
 _HIGH_RISK_RULE ="a formal review at high risk is performed only by gpt-6.2-sol, claude-opus-5-5"
+# Synthetic seat outside the high-risk list: a release need not offer a real one. It drops the catalog's
+# author exclusions, which a host's runtime catalog can extend and which are checked before the high-risk rule.
+OUTSIDE_HIGH_RISK = replace(
+    OPENAI_FRONTIER,
+    name="synthetic-terra",
+    concrete_model="gpt-6.1-terra",
+    excluded_profile_author_families=frozenset(),
+)
 
 
 @pytest.mark.parametrize("profile", ["code", "infra"])
-@pytest.mark.parametrize("name", ["claude-sonnet-5-5"])
-def test_high_risk_pin_and_custom_ladder_refuse_seats_outside_sol_and_opus(profile, name):
+def test_high_risk_pin_and_custom_ladder_refuse_seats_outside_sol_and_opus(profile, monkeypatch):
     """#9538: the rule is an eligibility gate, so neither a pin nor a caller ladder bypasses it."""
-    author = "claude-opus-5-5" if name.startswith("grok") else "gpt-6.2-sol"
-    inputs = ResolverInputs(author_model=author, review_profile=profile, domain=profile, risk="high", claude_account=HOST_ACCOUNT)
+    name = OUTSIDE_HIGH_RISK.name
+    monkeypatch.setitem(REVIEW_CANDIDATES, name, OUTSIDE_HIGH_RISK)
+    inputs = ResolverInputs(author_model="grok-4.7", review_profile=profile, domain=profile, risk="high", claude_account=HOST_ACCOUNT)
     pinned = resolve_reviewer(replace(inputs, pinned_candidate=name, pressure_override_reason="pressure probe"))
     assert pinned.selected is None
     assert pinned.fail_closed_reason == f"explicit reviewer pin {name!r} failed a hard eligibility gate"
@@ -1806,8 +1810,9 @@ def test_high_risk_opus_pin_is_still_admitted(profile):
 
 
 def test_advisory_resolution_is_outside_the_formal_high_risk_rule():
-    inputs = ResolverInputs(author_model="gpt-6.2-sol", risk="high", formal_review=False, claude_account=HOST_ACCOUNT)
-    assert not (evaluate_candidate(SONNET_5_5, inputs).reason or "").startswith(_HIGH_RISK_RULE)
+    """Defect class: the formal high-risk reviewer list is applied to an advisory evaluation."""
+    inputs = ResolverInputs(author_model="grok-4.7", risk="high", formal_review=False, claude_account=HOST_ACCOUNT)
+    assert evaluate_candidate(OUTSIDE_HIGH_RISK, inputs).status == "eligible"
 
 
 @pytest.mark.parametrize("risk", ["low", "medium", "high"])
@@ -1832,9 +1837,11 @@ def test_security_diff_has_critical_floor_before_ladder_selection(risk, profile,
 
 
 @pytest.mark.parametrize("risk", ["low", "medium", "high"])
-@pytest.mark.parametrize("candidate", [SONNET_5_5])
+@pytest.mark.parametrize("candidate", [PRACTICAL_CLAUDE])
 @pytest.mark.parametrize("launcher_path", ["scripts/dispatch.py", "scripts/delegate.py"])
-def test_security_floor_cannot_be_bypassed_by_pin_custom_ladder_or_direct_evaluation(risk, candidate, launcher_path):
+def test_security_floor_cannot_be_bypassed_by_pin_custom_ladder_or_direct_evaluation(
+    risk, candidate, launcher_path, practical_astra
+):
     inputs = ResolverInputs(author_model="gpt-6.2-sol", risk=risk, changed_paths=(launcher_path,), claude_account=HOST_ACCOUNT)
     direct = evaluate_candidate(candidate, inputs)
     assert direct.status == "excluded" and direct.reason
@@ -2036,9 +2043,9 @@ def test_review_ignores_credit_period_model_allowlist(monkeypatch):
 
 
 def test_review_ranks_by_load_regardless_of_credit_balance(practical_astra):
-    sonnet = REVIEW_CANDIDATES["claude-sonnet-5-5"]
+    claude = PRACTICAL_CLAUDE
     inputs = ResolverInputs(author_model="grok-4.7", exact_head="d" * 40, requested_role="implementation", claude_account=HOST_ACCOUNT)
-    ladder = ((PRACTICAL_ASTRA, sonnet),)
+    ladder = ((PRACTICAL_ASTRA, claude),)
     # The lighter-loaded Codex seat wins with or without credit evidence.
     light_codex = {"completed_input_bytes": 0, "active_reserved_input_bytes": 0}
     busy_claude = {"completed_input_bytes": 900, "active_reserved_input_bytes": 0}
@@ -2054,7 +2061,7 @@ def test_review_ranks_by_load_regardless_of_credit_balance(practical_astra):
     }
     resolution = resolve_reviewer(inputs, ladder=ladder, runtime_state=credit_backed)
     assert resolution.selected.name == "synthetic-practical-astra"
-    assert next(item for item in resolution.trace if item.name == "claude-sonnet-5-5").status == "eligible"
+    assert next(item for item in resolution.trace if item.name == claude.name).status == "eligible"
 
     # Claude cap protection still excludes its near-cap seat.
     only_credit = {
@@ -2146,7 +2153,7 @@ def test_cursor_auto_member_keeps_cursor_transport_restrictions():
     assert resolution.selected.family == "anthropic"
 
 
-@pytest.mark.parametrize("candidate", [SONNET_5_5, OPENAI_FRONTIER, REVIEW_CANDIDATES["claude-opus-5-5-agy"]])
+@pytest.mark.parametrize("candidate", [REVIEW_CANDIDATES["claude-opus-5-5"], OPENAI_FRONTIER, REVIEW_CANDIDATES["claude-opus-5-5-agy"]])
 @pytest.mark.parametrize("author_model", ["", "unmapped"])
 def test_unknown_committed_author_accepts_any_qualified_known_family(candidate, author_model):
     inputs = ResolverInputs(author_model=author_model, author_families=frozenset({"unknown"}), risk="medium", claude_account=HOST_ACCOUNT)
@@ -2164,7 +2171,7 @@ def test_unknown_committed_author_does_not_hide_known_author_exclusions():
     assert resolution.selected.family != "anthropic"
     assert (
         evaluate_candidate(
-            SONNET_5_5, ResolverInputs(author_model="", author_families=frozenset({"unknown", "anthropic"}), claude_account=HOST_ACCOUNT)
+            PRACTICAL_CLAUDE, ResolverInputs(author_model="", author_families=frozenset({"unknown", "anthropic"}), claude_account=HOST_ACCOUNT)
         ).status
         == "excluded"
     )
@@ -2197,7 +2204,7 @@ def test_empty_complete_set_keeps_single_author_selection_identical():
     assert resolve_reviewer(single) == resolve_reviewer(replace(single, author_families=frozenset()))
 
 
-@pytest.mark.parametrize("candidate", [SONNET_5_5, OPENAI_FRONTIER])
+@pytest.mark.parametrize("candidate", [PRACTICAL_CLAUDE, OPENAI_FRONTIER])
 def test_cursor_author_accepts_each_other_qualified_family(candidate):
     inputs = ResolverInputs(author_model="cursor:auto", risk="medium", claude_account=HOST_ACCOUNT)
     assert evaluate_candidate(candidate, inputs).status == "eligible"
