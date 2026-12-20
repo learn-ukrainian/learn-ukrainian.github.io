@@ -155,8 +155,10 @@ def test_gemini_ukrainian_review_of_record_is_admitted_only_read_only(
         worker.start.assert_not_called()
 
 
-@pytest.mark.parametrize("complete", [False, True])
-@pytest.mark.parametrize("model", ["gpt-6-luna", "claude-haiku-5-5", "haiku"])
+# Haiku takes no implementation work from machinery #2643 on, so only its refusal holds across releases.
+@pytest.mark.parametrize("model,complete", [
+    ("gpt-6-luna", False), ("gpt-6-luna", True), ("claude-haiku-5-5", False), ("haiku", False),
+])
 def test_driver_brief_exception_requires_acceptance_command(launch, complete, capsys, tmp_path, model):
     """Defect class: concrete or alias models bypass brief validation or reject valid bounded implementation."""
     if model != "gpt-6-luna":

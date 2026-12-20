@@ -11,6 +11,6 @@ source "$("$bootstrap_python" -I -c 'from lu_machinery.common.repo_root import m
 
 # Model/effort: inject only when --model / --effort (or LAUNCHER_MODEL /
 # LAUNCHER_EFFORT) are set. Otherwise Claude Code resolves its model from
-# settings (repository default: Sonnet 5.5 + Opus 5.5 advisor) or a resumed
+# settings (repository default: Opus 5.5) or a resumed
 # session. Explicit named agents stay pinned; the driver launcher pins Opus.
 launcher_main claude interactive "$@"
