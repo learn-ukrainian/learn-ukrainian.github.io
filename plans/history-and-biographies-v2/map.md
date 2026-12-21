@@ -20,7 +20,7 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 | [1.2 A bracelet from Mizyn](eras.md#l1-2) | — | — |
 | [1.3 Trypillia • Who fed such a large settlement?](eras.md#l1-3) | — | — |
 | [1.4 Trypillia • A cave and a family tree](eras.md#l1-4) | — | — |
-| [1.5 Trypillia • Who could speak at the congress?](eras.md#l1-5) | — | — |
+| [1.5 Trypillia • Three dates for a discovery](eras.md#l1-5) | — | — |
 | [1.6 The army that could not catch its enemy](eras.md#l1-6) | — | — |
 | [1.7 Who could swear the oath?](eras.md#l1-7) | — | — |
 | [1.8 The winner’s inscription](eras.md#l1-8) | — | — |
@@ -54,7 +54,7 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 
 ## Era 3 · The Kingdom of Rus, the invasion and Crimea
 
-[1 pages first placed here](people.md#era-3) · [Claims to check](myths.md#era-3)
+[1 page first placed here](people.md#era-3) · [Claims to check](myths.md#era-3)
 
 | Story | Separate lives | Lesson only |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 | --- | --- | --- |
 | [5.1 The khan decides](eras.md#l5-1) | [Богдан Хмельницький](people.md#b032) | — |
 | [5.2 Inside Polonne](eras.md#l5-2) | [Богдан Хмельницький](people.md#b032) | — |
-| [5.3 Lviv buys time](eras.md#l5-3) | ↗ [Ліна Костенко](people.md#b160) | [Маруся Чурай](people.md#b410) |
+| [5.3 Lviv buys time](eras.md#l5-3) | — | — |
 | [5.4 Forty thousand places](eras.md#l5-4) | [Богдан Хмельницький](people.md#b032) | — |
 | [5.5 Shoes at the crossing](eras.md#l5-5) | [Іван Богун](people.md#b033) | — |
 | [5.6 The marriage road to Iași](eras.md#l5-6) | — | — |
@@ -146,7 +146,7 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 
 ## Era 7 · Under two empires
 
-[41 pages first placed here](people.md#era-7) · [Claims to check](myths.md#era-7)
+[40 pages first placed here](people.md#era-7) · [Claims to check](myths.md#era-7)
 
 | Story | Separate lives | Lesson only |
 | --- | --- | --- |
@@ -158,7 +158,7 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 | [7.6 Land after freedom](eras.md#l7-6) | [Марко Вовчок](people.md#b064) · [Іван Нечуй-Левицький](people.md#b066) · [Панас Мирний](people.md#b218) | [Устим Кармалюк](people.md#b333) |
 | [7.7 A schoolbook stopped at the border](eras.md#l7-7) | [Тарас Шевченко](people.md#b061) · [Іван Нечуй-Левицький](people.md#b066) · [Михайло Драгоманов](people.md#b069) · [Борис Грінченко](people.md#b078) · [Павло Грабовський](people.md#b215) · [Леонід Глібов](people.md#b220) · [Христина Алчевська](people.md#b346) · [Павло Чубинський](people.md#b354) | [Пантелеймон Куліш](people.md#b062) |
 | [7.8 Where the rails lead](eras.md#l7-8) | [Михайло Туган-Барановський](people.md#b347) | — |
-| [7.9 Who keeps a reading room open?](eras.md#l7-9) | [Микола Лисенко](people.md#b070) · [Олена Пчілка](people.md#b072) · [Іван Франко](people.md#b076) · ↗ [Михайло Грушевський](people.md#b087) · [Андрій Чайковський](people.md#b198) · [Микола Аркас](people.md#b352) · [Олександр Кониський](people.md#b356) · [Олена Кульчицька](people.md#b385) · [Іван Труш](people.md#b387) · [Богдан Лепкий](people.md#b390) | [Іван Пулюй](people.md#b071) · [Марія Грушевська](people.md#b090) · [Іван Манжура](people.md#b219) · [Олександр Барвінський](people.md#b353) |
+| [7.9 Who keeps a reading room open?](eras.md#l7-9) | [Микола Лисенко](people.md#b070) · [Олена Пчілка](people.md#b072) · [Іван Франко](people.md#b076) · ↗ [Михайло Грушевський](people.md#b087) · [Андрій Чайковський](people.md#b198) · [Микола Аркас](people.md#b352) · [Олександр Кониський](people.md#b356) · [Іван Труш](people.md#b387) · [Богдан Лепкий](people.md#b390) | [Іван Пулюй](people.md#b071) · [Марія Грушевська](people.md#b090) · [Іван Манжура](people.md#b219) · [Олександр Барвінський](people.md#b353) · [Олена Кульчицька](people.md#b385) |
 | [7.9a The song leaves the village](eras.md#l7-9a) | [Леся Українка](people.md#b094) | [Федір Вовк](people.md#b357) · [Володимир Гнатюк](people.md#b358) · [Філарет Колесса](people.md#b359) · [Климент Квітка](people.md#b360) |
 | [7.10 The curtain goes up](eras.md#l7-10) | [Іван Котляревський](people.md#b058) · [Марко Кропивницький](people.md#b067) · [Михайло Старицький](people.md#b068) · [Микола Лисенко](people.md#b070) · [Марія Заньковецька](people.md#b074) · [Леся Українка](people.md#b094) · [Соломія Крушельницька](people.md#b096) · [Гнат Хоткевич](people.md#b100) · [Микола Вороний](people.md#b206) · [Іван Карпенко-Карий](people.md#b217) · [Станіслав Людкевич](people.md#b367) · [Микола Садовський](people.md#b380) · [Панас Саксаганський](people.md#b381) | [Семен Гулак-Артемовський](people.md#b060) |
 | [7.11 A newspaper from Bakhchysarai](eras.md#l7-11) | — | — |
@@ -177,7 +177,7 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 | Story | Separate lives | Lesson only |
 | --- | --- | --- |
 | [8.1 A ridge changes hands](eras.md#l8-1) | [Андрей Шептицький](people.md#b084) · [Олена Степанів](people.md#b121) · [Василь Вишиваний (Вільгельм фон Габсбурґ-Лотрінґен)](people.md#b128) | — |
-| [8.2 Delegates hear the First Universal](eras.md#l8-2) | [Михайло Грушевський](people.md#b087) · [Людмила Старицька-Черняхівська](people.md#b089) · ↗ [Микола Міхновський](people.md#b097) · ↗ [Євген Коновалець](people.md#b117) · [Володимир Винниченко](people.md#b222) · [Олександр Лотоцький](people.md#b342) · [Софія Русова](people.md#b345) · ↗ [Сергій Єфремов](people.md#b348) | [Марія Грушевська](people.md#b090) · [Іван Стешенко](people.md#b349) |
+| [8.2 Delegates hear the First Universal](eras.md#l8-2) | [Михайло Грушевський](people.md#b087) · [Людмила Старицька-Черняхівська](people.md#b089) · ↗ [Микола Міхновський](people.md#b097) · [Володимир Винниченко](people.md#b222) · [Олександр Лотоцький](people.md#b342) · [Софія Русова](people.md#b345) · ↗ [Сергій Єфремов](people.md#b348) | [Марія Грушевська](people.md#b090) · [Євген Коновалець](people.md#b117) · [Іван Стешенко](people.md#b349) |
 | [8.3 Two assemblies claim authority](eras.md#l8-3) | ↗ [Михайло Туган-Барановський](people.md#b347) | — |
 | [8.4 The first Kurultai](eras.md#l8-4) | — | — |
 | [8.5 The station at Kruty](eras.md#l8-5) | — | — |
@@ -198,17 +198,17 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 
 ## Era 9 · Divided lands, the Holodomor and the Second World War
 
-[33 pages first placed here](people.md#era-9) · [Claims to check](myths.md#era-9)
+[30 pages first placed here](people.md#era-9) · [Claims to check](myths.md#era-9)
 
 | Story | Separate lives | Lesson only |
 | --- | --- | --- |
 | [9.1 A market reopens while grain leaves](eras.md#l9-1) | — | — |
 | [9.2 A metropolitan chosen in Kyiv](eras.md#l9-2) | [Василь Липківський](people.md#b320) · ↗ [Олександр Лотоцький](people.md#b342) · ↗ [Володимир Чехівський](people.md#b344) · ↗ [Кирило Стеценко](people.md#b368) | — |
-| [9.3 A university in exile](eras.md#l9-3) | [В’ячеслав Липинський](people.md#b106) · [Юрій Липа](people.md#b136) · [Олена Теліга](people.md#b140) · [Олег Ольжич (Олег Кандиба)](people.md#b201) · ↗ [Олександр Олесь](people.md#b221) · [Євген Маланюк](people.md#b226) · ↗ [Дмитро Дорошенко](people.md#b351) · ↗ [Богдан Лепкий](people.md#b390) | [Василь Королів-Старий](people.md#b225) · [Юрій Дараган](people.md#b228) · [Наталя Лівицька-Холодна](people.md#b229) · [Леонід Мосендз](people.md#b230) · [Оксана Лятуринська](people.md#b231) |
+| [9.3 A university in exile](eras.md#l9-3) | [В’ячеслав Липинський](people.md#b106) · [Юрій Липа](people.md#b136) · ↗ [Олександр Олесь](people.md#b221) · [Євген Маланюк](people.md#b226) · ↗ [Дмитро Дорошенко](people.md#b351) · ↗ [Богдан Лепкий](people.md#b390) | [Олена Теліга](people.md#b140) · [Олег Ольжич (Олег Кандиба)](people.md#b201) · [Василь Королів-Старий](people.md#b225) · [Юрій Дараган](people.md#b228) · [Наталя Лівицька-Холодна](people.md#b229) · [Леонід Мосендз](people.md#b230) · [Оксана Лятуринська](people.md#b231) |
 | [9.4 The spelling book and the dock](eras.md#l9-4) | ↗ [Людмила Старицька-Черняхівська](people.md#b089) · ↗ [Агатангел Кримський](people.md#b093) · [Михайло Кравчук](people.md#b308) · [Степан Рудницький](people.md#b309) · [Катерина Грушевська](people.md#b311) · ↗ [Володимир Чехівський](people.md#b344) · [Сергій Єфремов](people.md#b348) | [Клавдія Латишева](people.md#b130) |
-| [9.5 The writers’ house](eras.md#l9-5) | [Лесь Курбас](people.md#b111) · [Микола Зеров](people.md#b114) · [Майк Йогансен](people.md#b127) · [Євген Плужник](people.md#b133) · [Григорій Косинка (справж. Стрілець)](people.md#b134) · [Валер’ян Підмогильний](people.md#b137) · [Михайль Семенко (Михайло Семенко)](people.md#b203) · [Володимир Свідзінський](people.md#b204) · [Михайло Драй-Хмара](people.md#b205) · [Юрій Яновський](people.md#b250) | [Олекса Слісаренко](people.md#b115) · [Павло Филипович](people.md#b116) · [Микола Куліш](people.md#b120) · [Микола Хвильовий](people.md#b122) · [Гео (Ґео) Шкурупій](people.md#b138) · [Михайло Яловий (Юліан Шпол)](people.md#b207) · [Валер’ян Поліщук](people.md#b209) · [Олекса Влизько](people.md#b210) · [Максим Рильський](people.md#b248) |
+| [9.5 The writers’ house](eras.md#l9-5) | [Лесь Курбас](people.md#b111) · [Микола Зеров](people.md#b114) · [Майк Йогансен](people.md#b127) · [Євген Плужник](people.md#b133) · [Григорій Косинка (справж. Стрілець)](people.md#b134) · [Валер’ян Підмогильний](people.md#b137) · [Михайль Семенко (Михайло Семенко)](people.md#b203) · [Володимир Свідзінський](people.md#b204) · [Михайло Драй-Хмара](people.md#b205) · [Юрій Яновський](people.md#b250) | [Олекса Слісаренко](people.md#b115) · [Павло Филипович](people.md#b116) · [Микола Куліш](people.md#b120) · [Микола Хвильовий](people.md#b122) · [Гео (Ґео) Шкурупій](people.md#b138) · [Михайло Яловий (Юліан Шпол)](people.md#b207) · [Валер’ян Поліщук](people.md#b209) · [Олекса Влизько](people.md#b210) · [Павло Тичина](people.md#b247) · [Максим Рильський](people.md#b248) · [Остап Вишня (Павло Губенко)](people.md#b251) · [Микола Бажан](people.md#b252) |
 | [9.5a A mural that can no longer be seen](eras.md#l9-5a) | [Казимир Малевич](people.md#b101) · [Михайло Бойчук](people.md#b105) · [Олександр Архипенко](people.md#b112) · [Анатоль Петрицький](people.md#b125) | [Олександр Богомазов](people.md#b103) · [Олександр Довженко](people.md#b124) · [Софія Налепинська-Бойчук](people.md#b214) · [Іван Падалка](people.md#b316) · [Василь Седляр](people.md#b317) · [Данило Щербаківський](people.md#b319) |
-| [9.6 A ballot, a cooperative and an underground](eras.md#l9-6) | [Євген Коновалець](people.md#b117) · [Богдан-Ігор Антонич](people.md#b145) · ↗ [Ірина Вільде (Дарина Полотнюк)](people.md#b199) · ↗ [Олена Кульчицька](people.md#b385) · [Олекса Новаківський](people.md#b386) | [Дмитро Донцов](people.md#b107) · [Ольга Басараб](people.md#b113) · [Степан Бандера](people.md#b299) · [Софія Яблонська](people.md#b389) |
+| [9.6 A ballot, a cooperative and an underground](eras.md#l9-6) | [Богдан-Ігор Антонич](people.md#b145) · [Олекса Новаківський](people.md#b386) | [Дмитро Донцов](people.md#b107) · [Ольга Басараб](people.md#b113) · [Євген Коновалець](people.md#b117) · [Ірина Вільде (Дарина Полотнюк)](people.md#b199) · [Степан Бандера](people.md#b299) · [Олена Кульчицька](people.md#b385) · [Софія Яблонська](people.md#b389) |
 | [9.7 The wrecked reading room](eras.md#l9-7) | [Мілена Рудницька](people.md#b119) | — |
 | [9.8 The rapids disappear](eras.md#l9-8) | [Юрій Кондратюк (справж. Олександр Гнатович Шаргей)](people.md#b131) · [Дмитро Яворницький](people.md#b310) | — |
 | [9.9 The village resists](eras.md#l9-9) | [Григорій Косинка (справж. Стрілець)](people.md#b134) · [Тодось Осьмачка](people.md#b224) | [Олександр Довженко](people.md#b124) |
@@ -217,12 +217,12 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 | [9.12 A playbill and an execution entry](eras.md#l9-12) | ↗ [Гнат Хоткевич](people.md#b100) · [Михайло Бойчук](people.md#b105) · [Лесь Курбас](people.md#b111) · [Микола Зеров](people.md#b114) · [Анатоль Петрицький](people.md#b125) · [Майк Йогансен](people.md#b127) · ↗ [Алла Горська](people.md#b158) · [Михайло Драй-Хмара](people.md#b205) · ↗ [Микола Вороний](people.md#b206) · ↗ [Іван Багряний](people.md#b223) · ↗ [Юрій Лавріненко](people.md#b245) · ↗ [Борис Антоненко-Давидович](people.md#b263) · ↗ [Лесь Танюк](people.md#b284) · [Михайло Кравчук](people.md#b308) · [Степан Рудницький](people.md#b309) · [Катерина Грушевська](people.md#b311) · [Василь Липківський](people.md#b320) | [Микола Куліш](people.md#b120) · [Марко Вороний](people.md#b211) · [Антін Крушельницький](people.md#b213) · [Зінаїда Тулуб](people.md#b253) · [Олександр Ковінька](people.md#b254) · [Надія Суровцова](people.md#b350) |
 | [9.13 A vote in Khust](eras.md#l9-13) | [Августин Волошин](people.md#b304) | — |
 | [9.14 The ballot after the invasion](eras.md#l9-14) | — | — |
-| [9.15 A week in Lviv](eras.md#l9-15) | ↗ [Андрей Шептицький](people.md#b084) · ↗ [Наталія Полонська-Василенко](people.md#b109) · [Володимир Свідзінський](people.md#b204) | [Степан Бандера](people.md#b299) · [Ярослав Стецько](people.md#b300) · [Лев Ребет](people.md#b305) · [Климентій Шептицький](people.md#b326) · [Зиновій (Зеновій) Ковалик](people.md#b328) |
-| [9.16 Babyn Yar](eras.md#l9-16) | [Олена Теліга](people.md#b140) | — |
+| [9.15 A week in Lviv](eras.md#l9-15) | ↗ [Андрей Шептицький](people.md#b084) · [Володимир Свідзінський](people.md#b204) | [Наталія Полонська-Василенко](people.md#b109) · [Олена Теліга](people.md#b140) · [Степан Бандера](people.md#b299) · [Ярослав Стецько](people.md#b300) · [Лев Ребет](people.md#b305) · [Климентій Шептицький](people.md#b326) · [Зиновій (Зеновій) Ковалик](people.md#b328) |
+| [9.16 Babyn Yar](eras.md#l9-16) | — | — |
 | [9.17 The road out of Odesa](eras.md#l9-17) | — | — |
 | [9.18 Roma families in the occupation record](eras.md#l9-18) | — | — |
 | [9.19 A letter asking to come home](eras.md#l9-19) | — | [Улас Самчук](people.md#b391) |
-| [9.20 Different undergrounds](eras.md#l9-20) | [Олег Ольжич (Олег Кандиба)](people.md#b201) | [Роман Шухевич](people.md#b142) · [Андрій Мельник](people.md#b301) |
+| [9.20 Different undergrounds](eras.md#l9-20) | — | [Роман Шухевич](people.md#b142) · [Олег Ольжич (Олег Кандиба)](people.md#b201) · [Андрій Мельник](people.md#b301) |
 | [9.21 Worshippers in Porytsk](eras.md#l9-21) | — | [Роман Шухевич](people.md#b142) · [Дмитро Клячківський](people.md#b302) |
 | [9.22 Crossing the Dnipro](eras.md#l9-22) | — | — |
 | [9.23 Sürgünlik • A train to Uzbekistan](eras.md#l9-23) | — | — |
@@ -232,14 +232,14 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 
 ## Era 10 · Soviet rule, resistance and the road to independence
 
-[66 pages first placed here](people.md#era-10) · [Claims to check](myths.md#era-10)
+[58 pages first placed here](people.md#era-10) · [Claims to check](myths.md#era-10)
 
 | Story | Separate lives | Lesson only |
 | --- | --- | --- |
 | [10.1 A border crosses a home](eras.md#l10-1) | — | — |
-| [10.2 A university starts again](eras.md#l10-2) | ↗ [Іван Огієнко](people.md#b104) · [Наталія Полонська-Василенко](people.md#b109) · [Йосиф Сліпий](people.md#b118) · [Юрій Шевельов (Юрій Шерех)](people.md#b144) · [Іван Багряний](people.md#b223) · ↗ [Тодось Осьмачка](people.md#b224) · ↗ [Василь Барка](people.md#b232) · [Дмитро Чижевський](people.md#b244) | [Михайло Орест (Михайло Зеров)](people.md#b237) |
+| [10.2 A university starts again](eras.md#l10-2) | ↗ [Іван Огієнко](people.md#b104) · [Йосиф Сліпий](people.md#b118) · [Юрій Шевельов (Юрій Шерех)](people.md#b144) · [Іван Багряний](people.md#b223) · ↗ [Тодось Осьмачка](people.md#b224) · ↗ [Василь Барка](people.md#b232) · [Дмитро Чижевський](people.md#b244) | [Наталія Полонська-Василенко](people.md#b109) · [Михайло Орест (Михайло Зеров)](people.md#b237) |
 | [10.2a The book that brought a generation back](eras.md#l10-2a) | [Емма Андієвська](people.md#b240) · [Омелян Пріцак](people.md#b243) · [Юрій Лавріненко](people.md#b245) · [Надія Світлична](people.md#b274) · [Іван Лисяк-Рудницький](people.md#b364) | [Квітка Цісик](people.md#b175) · [Богдан Бойчук](people.md#b238) · [Юрій Тарнавський](people.md#b239) · [Богдан Рубчак](people.md#b241) · [Віра Вовк (Віра Селянська)](people.md#b242) · [Юрій Луцький](people.md#b365) |
-| [10.3 Rebuilding under orders](eras.md#l10-3) | [Борис Лятошинський](people.md#b126) · [Катерина Білокур](people.md#b135) · [Марія Примаченко (Приймаченко)](people.md#b146) · [Ірина Вільде (Дарина Полотнюк)](people.md#b199) · [Анатолій Дімаров (Анатолій Гарасюта)](people.md#b202) · ↗ [Юрій Яновський](people.md#b250) · [Василь Барвінський](people.md#b312) · ↗ [Станіслав Людкевич](people.md#b367) | [Євген Патон](people.md#b091) · [Максим Рильський](people.md#b248) · [Володимир Сосюра](people.md#b249) · [Левко Ревуцький](people.md#b369) · [Павло Загребельний](people.md#b394) · [Михайло Стельмах](people.md#b401) |
+| [10.3 Rebuilding under orders](eras.md#l10-3) | [Борис Лятошинський](people.md#b126) · [Катерина Білокур](people.md#b135) · [Марія Примаченко (Приймаченко)](people.md#b146) · [Анатолій Дімаров (Анатолій Гарасюта)](people.md#b202) · ↗ [Юрій Яновський](people.md#b250) · [Василь Барвінський](people.md#b312) · ↗ [Станіслав Людкевич](people.md#b367) | [Євген Патон](people.md#b091) · [Ірина Вільде (Дарина Полотнюк)](people.md#b199) · [Максим Рильський](people.md#b248) · [Володимир Сосюра](people.md#b249) · [Левко Ревуцький](people.md#b369) · [Павло Загребельний](people.md#b394) · [Михайло Стельмах](people.md#b401) |
 | [10.4 A council without its bishops](eras.md#l10-4) | ↗ [Андрей Шептицький](people.md#b084) · [Йосиф Сліпий](people.md#b118) | [Любомир Гузар](people.md#b162) · [Миколай Чарнецький](people.md#b321) · [Василь Величковський](people.md#b322) · [Йосафат Коциловський](people.md#b323) · [Григорій Хомишин](people.md#b324) · [Микита Будка](people.md#b325) · [Климентій Шептицький](people.md#b326) · [Іван Зятик](people.md#b327) · [Теодор Ромжа](people.md#b329) · [Петро Вергун](people.md#b330) |
 | [10.5 The train west for bread](eras.md#l10-5) | — | — |
 | [10.6 Operation Vistula](eras.md#l10-6) | — | [Віталій Портников](people.md#b182) · [Йосафат Коциловський](people.md#b323) |
@@ -247,20 +247,20 @@ Jump to an era · [1](map.md#era-1) · [2](map.md#era-2) · [3](map.md#era-3) ·
 | [10.8 The camp refuses work](eras.md#l10-8) | [Сергій Корольов](people.md#b143) · [Данило Шумук](people.md#b280) | — |
 | [10.9 A decree without a right of return](eras.md#l10-9) | — | — |
 | [10.10 A key to a flat](eras.md#l10-10) | [Всеволод Нестайко](people.md#b396) | — |
-| [10.10a A program written in Kyiv](eras.md#l10-10a) | [Олег Антонов](people.md#b141) · [Сергій Корольов](people.md#b143) · [Микола Амосов](people.md#b149) | [Михайло Янгель](people.md#b147) · [Борис Патон](people.md#b151) · [Катерина Ющенко (до шлюбу Рвачова)](people.md#b154) |
-| [10.11 The flooded Dnipro lands](eras.md#l10-11) | ↗ [Дмитро Яворницький](people.md#b310) | — |
-| [10.12 The premiere at Ukraina cinema](eras.md#l10-12) | [Олесь Гончар](people.md#b152) · [Євген Сверстюк](people.md#b157) · [Ліна Костенко](people.md#b160) · [Іван Дзюба](people.md#b161) · [Василь Симоненко](people.md#b163) · [В’ячеслав Чорновіл](people.md#b164) · [Іван Миколайчук](people.md#b166) · [Іван Світличний](people.md#b257) · [Сергій Параджанов](people.md#b267) · [Мирослав Скорик](people.md#b376) | [Богдан Ступка](people.md#b167) · [Євген Гуцало](people.md#b255) · [Маруся Чурай](people.md#b410) |
+| [10.10a A program written in Kyiv](eras.md#l10-10a) | [Сергій Корольов](people.md#b143) | [Олег Антонов](people.md#b141) · [Михайло Янгель](people.md#b147) · [Микола Амосов](people.md#b149) · [Борис Патон](people.md#b151) · [Катерина Ющенко (до шлюбу Рвачова)](people.md#b154) |
+| [10.11 The flooded Dnipro lands](eras.md#l10-11) | ↗ [Дмитро Яворницький](people.md#b310) | [Іван Сірко](people.md#b041) · [Олександр Довженко](people.md#b124) |
+| [10.12 The premiere at Ukraina cinema](eras.md#l10-12) | [Євген Сверстюк](people.md#b157) · [Ліна Костенко](people.md#b160) · [Василь Симоненко](people.md#b163) · [В’ячеслав Чорновіл](people.md#b164) · [Іван Миколайчук](people.md#b166) · [Іван Світличний](people.md#b257) · [Сергій Параджанов](people.md#b267) · [Мирослав Скорик](people.md#b376) | [Олесь Гончар](people.md#b152) · [Іван Дзюба](people.md#b161) · [Богдан Ступка](people.md#b167) · [Євген Гуцало](people.md#b255) · [Маруся Чурай](people.md#b410) |
 | [10.12a A window that did not survive](eras.md#l10-12a) | [Алла Горська](people.md#b158) · [Григір Тютюнник](people.md#b258) · [Микола Вінграновський](people.md#b260) · [Опанас Заливаха](people.md#b261) · [Лесь Танюк](people.md#b284) · [Віктор Зарецький](people.md#b285) | [Веніамін Кушнір](people.md#b286) · [Іван Гончар](people.md#b315) |
-| [10.13 The second wave of arrests](eras.md#l10-13) | [Юрій Шевельов (Юрій Шерех)](people.md#b144) · [Василь Сухомлинський](people.md#b153) · [Євген Сверстюк](people.md#b157) · [Іван Дзюба](people.md#b161) · [Василь Стус](people.md#b165) · [Юрій Бадзьо](people.md#b264) · [Олекса Тихий](people.md#b265) · [Леонід Плющ](people.md#b270) · [Ірина Калинець](people.md#b273) · [Михайло Горинь](people.md#b276) · [Валентин Мороз](people.md#b283) · ↗ [Лариса Масенко](people.md#b363) · [Роман Іваничук](people.md#b393) | [Микола Погрібний](people.md#b155) · [Стефанія Шабатура](people.md#b262) · [Богдан Горинь](people.md#b277) |
+| [10.13 The second wave of arrests](eras.md#l10-13) | [Юрій Шевельов (Юрій Шерех)](people.md#b144) · [Василь Сухомлинський](people.md#b153) · [Євген Сверстюк](people.md#b157) · [Василь Стус](people.md#b165) · [Юрій Бадзьо](people.md#b264) · [Олекса Тихий](people.md#b265) · [Леонід Плющ](people.md#b270) · [Ірина Калинець](people.md#b273) · [Михайло Горинь](people.md#b276) · [Валентин Мороз](people.md#b283) · ↗ [Лариса Масенко](people.md#b363) · [Роман Іваничук](people.md#b393) | [Микола Погрібний](people.md#b155) · [Іван Дзюба](people.md#b161) · [Стефанія Шабатура](people.md#b262) · [Богдан Горинь](people.md#b277) |
 | [10.13a The manuscript changes hands](eras.md#l10-13a) | [Іван Світличний](people.md#b257) · [Борис Антоненко-Давидович](people.md#b263) · [Василь Голобородько](people.md#b266) · [Ігор Калинець](people.md#b272) · [Надія Світлична](people.md#b274) · [Святослав Караванський](people.md#b275) · [Микола Лукаш](people.md#b361) · [Григорій Кочур](people.md#b362) · [Валерій Шевчук](people.md#b395) | — |
 | [10.14 A petition for home](eras.md#l10-14) | [Мустафа Джемілєв](people.md#b331) | — |
 | [10.15 A window breaks](eras.md#l10-15) | [Левко Лук’яненко](people.md#b156) · [В’ячеслав Чорновіл](people.md#b164) · [Василь Стус](people.md#b165) · [Микола Руденко](people.md#b256) · [Олекса Тихий](people.md#b265) · [Валерій Марченко](people.md#b268) · [Леонід Плющ](people.md#b270) · [Ніна Строката](people.md#b271) · [Святослав Караванський](people.md#b275) · [Оксана Мешко](people.md#b278) · [Юрій Шухевич](people.md#b279) · [Данило Шумук](people.md#b280) · [Василь Овсієнко](people.md#b282) | [Мирослав Маринович](people.md#b170) · [Юрій Литвин](people.md#b269) · [Іван Кандиба](people.md#b281) · [Олесь Бердник](people.md#b399) |
 | [10.15a A war ordered elsewhere](eras.md#l10-15a) | — | — |
 | [10.16 When Prypiat waited](eras.md#l10-16) | — | [Юрій Щербак](people.md#b402) · [Тамара Гундорова](people.md#b404) |
 | [10.17 A mine stops work](eras.md#l10-17) | — | — |
-| [10.18 The sound of 1989](eras.md#l10-18) | [Дмитро Павличко](people.md#b159) · [Іван Драч](people.md#b259) | [Ніна Матвієнко](people.md#b169) |
+| [10.18 The sound of 1989](eras.md#l10-18) | — | [Дмитро Павличко](people.md#b159) · [Ніна Матвієнко](people.md#b169) · [Іван Драч](people.md#b259) |
 | [10.18a A song changes singers](eras.md#l10-18a) | [Володимир Івасюк](people.md#b171) · [Мирослав Скорик](people.md#b376) | [Анатолій Кос-Анатольський](people.md#b370) · [Андрій Малишко](people.md#b371) · [Платон Майборода](people.md#b372) · [Дмитро Гнатюк](people.md#b373) · [Олександр Білаш](people.md#b374) · [Анатолій Солов’яненко](people.md#b375) · [Євген Станкович](people.md#b377) · [Раїса Кириченко](people.md#b378) · [Іван Карабиць](people.md#b379) |
-| [10.19 The human chain](eras.md#l10-19) | [Дмитро Павличко](people.md#b159) · [В’ячеслав Чорновіл](people.md#b164) · [Іван Драч](people.md#b259) · [Ірина Калинець](people.md#b273) · [Михайло Горинь](people.md#b276) | — |
+| [10.19 The human chain](eras.md#l10-19) | [В’ячеслав Чорновіл](people.md#b164) · [Ірина Калинець](people.md#b273) · [Михайло Горинь](people.md#b276) | [Дмитро Павличко](people.md#b159) · [Іван Драч](people.md#b259) |
 | [10.20 The Revolution on Granite](eras.md#l10-20) | — | — |
 | [10.21 Different questions on different ballots](eras.md#l10-21) | — | — |
 

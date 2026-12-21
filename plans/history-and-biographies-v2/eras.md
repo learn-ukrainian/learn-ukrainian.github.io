@@ -58,15 +58,13 @@ Extend the material timeline into the Bronze Age. Compare burials and metalworki
 
 <a id="l1-5"></a>
 
-### 1.5 · Trypillia • Who could speak at the congress?
+### 1.5 · Trypillia • Three dates for a discovery
 
-Follow Vikentii Khvoika from Kyiv’s Kyrylivska site in 1893 to the Trypillia area in 1896 and the Kyiv congress of 1899. The Russian imperial ministry would allow Ukrainian papers only behind closed doors with at most 25 people present. The Shevchenko Scientific Society refused. Turn to the Trypillia volume that Valeriia Kozlovska and Petro Kurinnyi edited in Kyiv in 1926. The National Historical Library traces the loss of the intended series to Soviet repression.
+Follow Vikentii Khvoika from Kyiv’s Kyrylivska site in 1893 to the Trypillia area in 1896 and the Kyiv congress of 1899. Why do two textbooks give different years for the discovery? Mark the site beside each date before deciding what the books disagree about.
 
-**On the page** · Congress record beside the 1926 title page and modern expedition photographs. Distinguish restrictions on scholars and publication from a supposed blanket ban on digging. **Then and now** · Kyiv’s Kyrylivska landscape.
+**On the page** · Put the two excavations on a map and the public presentation on the timeline. **Then and now** · Kyiv’s Kyrylivska landscape.
 
-**How we know** · `6-klas-istoriia-shchupak-2023_s0053` · [Gelabert et al., 2022](https://doi.org/10.1038/s41598-022-11117-8) · [N. Bulyk, the Society and archaeology, pp. 63–64](https://nasplib.isofts.kiev.ua/bitstreams/8d1da099-f5c4-4707-b785-c7b1176dab0d/download#page=7) · [Burdo, Trypillia research, 1994, p. 12](https://ukrsvit1.com.ua/wp-content/uploads/2024/01/1994-3-4-ua.pdf#page=12) · [Institute of History, Hrushevskyi and the Society, p. 407](https://history.org.ua/LiberUA/978-966-441-031-8/978-966-441-031-8.pdf#page=407) · [National Historical Library of Ukraine, centenary of the 1926 volume](https://nibu.kyiv.ua/news/855/)
-
-Read the 1926 editors’ plan for a continuing publication next to Kozlovska’s study of clay house models. Follow the Society’s work in [7.9](eras.md#l7-9).
+**How we know** · `6-klas-istoriya-gisem-2023_s0030` · `6-klas-istoriia-shchupak-2023_s0053` · [UINP, Khvoika](https://uinp.gov.ua/istorychnyy-kalendar/lyutyy/8/1850-narodyvsya-vikentiy-hvoyka-arheolog) · [Rzhyshchiv Archaeological Museum](https://muzeum-r.fitshi.com/?p=4758)
 
 <a id="l1-6"></a>
 
@@ -194,9 +192,9 @@ Put Korsun in Crimea and Tmutorokan on Taman on the regional map. A story of bap
 
 After the contest involving Bolesław in 1018, Yaroslav secured Kyiv in 1019. Mstyslav’s power in Chernihiv forced a settlement in 1026. Only in 1036 did Yaroslav rule alone.
 
-**On the page** · Show both seats and the later Golden Gate. The sword legend projects the gate back into 1018. **Then and now** · Chernihiv and Kyiv from opposite banks.
+**On the page** · Show both seats. Hrushevskyi found the same sword story attached to two Bolesławs. Can that story date Kyiv’s Golden Gate or prove a blow in 1018? Leave the construction date open. **Then and now** · Chernihiv and Kyiv from opposite banks.
 
-**How we know** · `wave1-galytsko-volynskyi` `45f18a4c_c0689` · [Great Ukrainian Encyclopedia on the cathedral](https://vue.gov.ua/Спасо-Преображенський_собор_у_Чернігові)
+**How we know** · `wave1-galytsko-volynskyi` `45f18a4c_c0689` · [Great Ukrainian Encyclopedia on the cathedral](https://vue.gov.ua/Спасо-Преображенський_собор_у_Чернігові) · `wave4-hrushevsky-iur-t2-3` `c44f1207_c0551`
 
 Trace the Cherven towns through 981, 1018 and 1030–31. Preserve the uncertainty about who held them before the first entry. `wave4-hrushevsky-iur-t1` `5739d24f_c0800`
 
@@ -210,11 +208,13 @@ Go close enough to the plaster in Kyiv to see where a line breaks. A writer reco
 
 **How we know** · `wave1-kyivskyi-litopys` `aff8f05d_c1067` · [Saint Sophia audio guide](https://sofiia-kyivska.ua/audioguide/ukr/2/) · [Land purchase, record 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) · [Petro, record 926](https://saintsophia.dh.gu.se/inscriptions/inscription/926/) · [Peace, record 84](https://saintsophia.dh.gu.se/inscriptions/inscription/84/)
 
-Put the words in front of the reader in three layers. Show the marks, the editor’s transcription with uncertain letters, then the modern Ukrainian rendering. In record 88 Vysotskyi proposed the widow of Vsevolod Olhovych. Korniienko favours the widow of Vsevolod Yaroslavich and a range of 1075–1115. Neither the location of the land nor the identification of Boian as the singer is settled. In record 84 distinguish the site of the peace from the wall recording it. Close with Aleks addressing later readers in Armenian.
+Put the words in front of the reader in three layers. Show the marks, the editor’s transcription with uncertain letters, then the modern Ukrainian rendering. In record 88 Vysotskyi proposed the widow of Vsevolod Olhovych. Korniienko favours the widow of Vsevolod Yaroslavich and a range of 1075–1115. Neither the location of the land nor the identification of Boian as the singer is settled. In record 84 distinguish the site of the peace from the wall recording it. Compare the signature in 926 with the obituary of subdeacon Petro in 1221 ([899](https://saintsophia.dh.gu.se/inscriptions/inscription/899/)). The shared name spans two lives. Follow Khachatur from Kaffa to Kyiv in his Armenian account of arrival in 1577 ([1387](https://saintsophia.dh.gu.se/inscriptions/inscription/1387/)). Read the 1688 prayer naming priest Hryhorii and Uliana together ([44](https://saintsophia.dh.gu.se/inscriptions/inscription/44/)). Return to the Armenian appeal by Aleks (2781). This time the visitor is asking something of the reader.
 
-**The sound of Kyiv** · Read the dative endings in records 112 and 96 beside the editor’s expansions. These are Church Slavonic prayers. Compare the forms with Ukrainian usage and with the chronology in Shevelov’s historical phonology. One ending cannot locate a speaker’s birthplace. In the historical term Old East Slavic (*давньоруська мова*), *руська* refers to Kyivan Rus’, distinct from modern Russia. [Prayer 112](https://saintsophia.dh.gu.se/inscriptions/inscription/112/) · [Prayer 96](https://saintsophia.dh.gu.se/inscriptions/inscription/96/) · [Shevelov](https://litopys.org.ua/shevelov/shev04.htm) · [Ukrainian orthography §83](https://www.ulif.org.ua/system/files/pravopus-new.pdf)
+**The sound of Kyiv** · Compare Bezui’s prayer (112) and signature ([89](https://saintsophia.dh.gu.se/inscriptions/inscription/89/)). Korniienko links the hands. The proposed year 1019 depends on context and the second name is disputed. Read the dative endings in records 112 and 96 beside the editor’s expansions. These are Church Slavonic prayers. Compare the forms with Ukrainian usage and with the chronology in Shevelov’s historical phonology. One ending cannot locate a speaker’s birthplace. In the historical term Old East Slavic (*давньоруська мова*), *руська* refers to Kyivan Rus’, distinct from modern Russia. [Prayer 112](https://saintsophia.dh.gu.se/inscriptions/inscription/112/) · [Prayer 96](https://saintsophia.dh.gu.se/inscriptions/inscription/96/) · [Shevelov](https://litopys.org.ua/shevelov/shev04.htm) · [Ukrainian orthography §83](https://www.ulif.org.ua/system/files/pravopus-new.pdf)
 
 **At the wall** · Compare the reserve’s 1011–18 interpretation, the annal traditions of 1017 and 1037, and Domanovskyi’s later construction window. The Easter numeral in record 275 has been read as 1022, 1032 and 1042. Even a secure date would date the plaster’s existence, not determine the founding year. [Early dating](https://history.org.ua/LiberUA/arh_zb16/arh_zb16.pdf#page=114) · [Critical review](https://philosophy.karazin.ua/ua/kafedra/visn_ua/19/01_domanovsky.pdf#page=1) · [Aleks](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/) · [Easter](https://saintsophia.dh.gu.se/inscriptions/inscription/275/) · [Freeman plan, CC BY 2.0](https://commons.wikimedia.org/wiki/File:Evan_Freeman_-_Plan_of_St_Sophia,_Kyiv.jpg)
+
+**The 1054 notice outside the collection** · Vysotskyi read the notice on the fresco as recording Yaroslav’s death. An alternative reading takes 20 February 1054 as the placing of his body in the sarcophagus, a day after the death reported for 19 February. Show the fresco and sarcophagus separately. The notice has no verified record in our crawl. Do not assign it record 1538 or supply a database translation. [Vysotskyi, 1991](https://lib.in.ua/97634-stattia-napys-pro-smert-iaroslava-mudrogo-u-sofijskomu-sobori-v-kyievi-ta-deiaki-pytannia-jogo-vyvchennia) · [Korniienko, part IV, publication account](https://byzantina.wordpress.com/2014/11/26/kornienko/) · [Unidentified Yaroslav](https://saintsophia.dh.gu.se/inscriptions/inscription/1538/)
 
 **After the story** · What would you trust the drawing to show better than the photograph? What did the named witnesses add to the purchase? What might Aleks have hoped a later visitor would do?
 
@@ -258,7 +258,7 @@ In March 1169 a coalition attacked Kyiv. Trace the difference between Andrii Boh
 
 **On the page** · Chronicle passage and a city plan. The sack transferred no automatic right of succession to Moscow. **Then and now** · the named Kyiv churches.
 
-**How we know** · `wave1-kyivskyi-litopys` `aff8f05d_c0250` · [Encyclopedia of the History of Ukraine on Slobidska Ukraina](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Slobidska_Ukraina&Z21ID=) · [Saint Sophia National Reserve](https://museum.mincult.gov.ua/museums/natsionalnyy-zapovidnyk-sofiya-kyyivska)
+**How we know** · `wave1-kyivskyi-litopys` `aff8f05d_c0249` `aff8f05d_c0250` · `7-klas-istoria-ukr-hlibovska-2024_s0087`
 
 <a id="l2-12"></a>
 
@@ -268,7 +268,7 @@ Follow Ihor Sviatoslavych toward the Donets in 1185 and hear the consequences fr
 
 **On the page** · Campaign route and annal image. The attestation is firm, its precise geographical reach debated. **Then and now** · Putyvl above the river.
 
-**How we know** · `7-klas-istoria-ukr-hlibovska-2024_s0017` · `wave1-kyivskyi-litopys` `aff8f05d_c0250` · [Encyclopedia of the History of Ukraine on Slobidska Ukraina](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Slobidska_Ukraina&Z21ID=) · `wave1-kyivskyi-litopys` `aff8f05d_c0332` · [Yavornytskyi Dnipro National Historical Museum](https://www.museum.dp.ua/uk/exhibits_009/)
+**How we know** · `7-klas-istoria-ukr-hlibovska-2024_s0017` · `wave1-kyivskyi-litopys` `aff8f05d_c0342` · `wave1-kyivskyi-litopys` `aff8f05d_c0332` · [Yavornytskyi Dnipro National Historical Museum](https://www.museum.dp.ua/uk/exhibits_009/)
 
 Read the lament at Putyvl as literary evidence. Keep the annal of the campaign alongside it. `7-klas-istoria-ukr-hlibovska-2024` `s0090`
 
@@ -422,11 +422,11 @@ Compare Lviv with Sanok’s earlier charter and the separate chronology of Belz.
 
 ### 4.2 · From Krevo to Grunwald
 
-Follow the Ruthenian lands drawn into the Grand Duchy after Blue Waters. Jogaila’s marriage bargain at Krevo in 1385 preceded the coalition that defeated the Teutonic Order at Grunwald in 1410. Read Horodło in 1413 through the privileges it distributed.
+Follow the Ruthenian lands drawn into the Grand Duchy after Blue Waters. Jogaila’s marriage bargain at Krevo in 1385 preceded the coalition that defeated the Teutonic Order at Grunwald in 1410. Read Horodło in 1413 through the privileges it distributed. Follow Ruthenian chancery practice into the Lithuanian Statutes of 1529, 1566 and 1588. Whose privileges were written into law? Look for the 1566 code in Volhynian courts after the Union of Lublin.
 
 **On the page** · Chancery writing, battlefield and seals. A shared victory did not end distinctions of confession. **Then and now** · the battlefield at Grunwald.
 
-**How we know** · `7-klas-istoria-ukr-hlibovska-2024_s0145` · `7-klas-istoria-ukr-hlibovska-2024_s0146` · `7-klas-istoria-ukr-hlibovska-2024_s0166` · [Institute of History archaeological study](https://history.org.ua/LiberUA/Book/Sha/ShaBul.pdf#page=6) · `8-klas-istoria-ukr-hlibovska-2025_s0029`
+**How we know** · `7-klas-istoria-ukr-hlibovska-2024_s0145` · `7-klas-istoria-ukr-hlibovska-2024_s0146` · `7-klas-istoria-ukr-hlibovska-2024_s0166` · [Institute of History archaeological study](https://history.org.ua/LiberUA/Book/Sha/ShaBul.pdf#page=6) · `8-klas-istoria-ukr-hlibovska-2025_s0029` · `8-klas-istoria-ukr-hlibovska-2025_s0027`
 
 <a id="l4-3"></a>
 
@@ -444,11 +444,11 @@ Use the congress at Lutsk to open the question of what happened to the seats of 
 
 ### 4.4 · At the khan’s court
 
-From Hacı Geray’s rise to the Ottoman intervention of 1475–78, follow the court that governed through the khan and his council. Turn from the palace and literary culture of Bakhchysarai to the experience of people taken captive in raids such as Kyiv’s in 1482.
+Begin at Qırq Yer (Chufut-Kale). What do Hacı Geray’s coins of the 1440s tell us about his claim to rule? Compare them with accounts of support from the leading clans. Distinguish the assembly (Qurultay) from the khan’s council (Divan). Follow the Ottoman conquest of Kaffa and Mangup in 1475 and Meñli Geray’s return under Ottoman supremacy in 1478. Trace the fate of people taken captive in the 1482 raid on Kyiv.
 
-**On the page** · Palace archive photographs, ports and slave routes. Neither court poetry nor captivity alone describes Crimea. **Then and now** · the Khan’s Palace before occupation.
+**On the page** · Map Qırq Yer and nearby Salachyk separately from the sixteenth-century palace at Bakhchysarai. Use the palace and court poetry to explore later life at court. Show the ports and slave routes on a dated map. **Then and now** · a pre-occupation view of the later palace.
 
-**How we know** · `7-klas-istoriya-shchupak-2024-full_s0385` · `7-klas-istoria-ukr-hlibovska-2024_s0162` · `7-klas-istoriya-shchupak-2024-full_s0393` · `7-klas-istoria-ukr-hlibovska-2024_s0160` · [Bakhchysarai reserve](https://museum.mincult.gov.ua/museums/bakhchysarayskyy-istoryko-kulturnyy-zapovidnyk)
+**How we know** · `7-klas-istoriya-shchupak-2024-full_s0385` · `7-klas-istoria-ukr-hlibovska-2024_s0162` · `7-klas-istoriya-shchupak-2024-full_s0393` · `7-klas-istoria-ukr-hlibovska-2024_s0160` · [Bakhchysarai reserve](https://museum.mincult.gov.ua/museums/bakhchysarayskyy-istoryko-kulturnyy-zapovidnyk) · `7-klas-istoriya-shchupak-2024-full_s0387` · [EIU, Crimean Khanate](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU1&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Krimskii_Hanat&Z21ID=)
 
 Show the route of the raid and the return journey in captivity. `7-klas-istoria-ukr-hlibovska-2024` `s0159`
 
@@ -558,7 +558,7 @@ After the Kurukove settlement of 1625 and Fedorovych’s campaign at Pereiaslav 
 
 **On the page** · Fort earthworks and Ordination clauses. A restricted register could not end resistance. **Then and now** · the remains of Kodak.
 
-**How we know** · `8-klas-istoria-ukr-hlibovska-2025_s0134` · `8-klas-istoria-ukr-schupak-2025_s0122` · `8-klas-istoria-ukr-schupak-2025_s0122` `b9b76e31_c0578` · [Museum exhibition](https://www.museum.dp.ua/uk/exhibition_0656/)
+**How we know** · `8-klas-istoria-ukr-hlibovska-2025_s0134` · `8-klas-istoria-ukr-schupak-2025_s0122` · `wave13-yakovenko-narys-istoriyi-ukrayiny-2006` `b9b76e31_c0578` · [Museum exhibition](https://www.museum.dp.ua/uk/exhibition_0656/)
 
 Follow refugees after 1638 to Chuhuiv on the eastern borderlands. `8-klas-istoria-ukr-schupak-2025_s0122`
 
@@ -688,11 +688,9 @@ After Khmelnytskyi’s death in 1657, Vyhovskyi faced the Pushkar–Barabash rev
 
 In 1659 Vyhovskyi and Mehmed IV Geray defeated Muscovite forces near Konotop. Trace the Crimean cavalry’s part in the victory and the divisions that outlasted it.
 
-**On the page** · Battle terrain and two accounts of losses. Drop the unsupported exact toll of 40,000. **Then and now** · the approaches to Konotop.
+**On the page** · Battle terrain and the allies’ lines of attack. What would it take to verify the schoolbook’s figure of 40,000 dead? **Then and now** · the approaches to Konotop.
 
-**How we know** · `8-klas-istoria-ukr-hlibovska-2025` `s0195` · `8-klas-istoria-ukr-schupak-2025` `s0196` · [Vernadsky Library](https://www.nbuv.gov.ua/node/4283) · `8-klas-istoria-ukr-schupak-2025_s0200`
-
-**Parallel lines of authority** · Ivan Bezpalyi — place his acting command in 1658–59 on the Muscovite side of the battle. [EIU, Ivan Bezpalyi](https://www.history.org.ua/?termin=Bezpalyj_I)
+**How we know** · `8-klas-istoria-ukr-hlibovska-2025` `s0196` · `8-klas-istoria-ukr-schupak-2025_s0200` · [ESU 1453](https://esu.com.ua/article-1453)
 
 <a id="l5-12"></a>
 
@@ -706,7 +704,7 @@ After the restrictive Pereiaslav terms of 1659, Chudniv and Slobodyshche in 1660
 
 Carry Briukhovetskyi’s story through his turn against Moscow and death in 1668. Keep acting hetmans and rival claimants visible. Do not equate holding office with speaking for both banks.
 
-**Parallel lines of authority** · Vasyl Zolotarenko — name Somko’s other rival in 1663. Follow the arrest and execution of both defeated contenders. `wave13-yakovenko-narys-istoriyi-ukrayiny-2006` `b9b76e31_c0783` · `8-klas-istoria-ukr-schupak-2025` `s0210` • Stepan Opara — mark the short Right-Bank tenure between Teteria and Doroshenko, June–August 1665. [EIU, Stepan Opara](https://www.history.org.ua/?termin=Opara_S)
+**A third contender** · Vasyl Zolotarenko — name Somko’s other rival in 1663. Follow the arrest and execution of both defeated contenders. `wave13-yakovenko-narys-istoriyi-ukrayiny-2006` `b9b76e31_c0783` · `8-klas-istoria-ukr-schupak-2025` `s0210`
 
 <a id="l5-13"></a>
 
@@ -728,21 +726,15 @@ Doroshenko briefly claimed both banks in 1668 and sought Ottoman protection at K
 
 **How we know** · `8-klas-istoria-ukr-hlibovska-2025` `s0211` · `wave12-velychko-litopys` `1b0a1014_c0927` · [Kamianets reserve](https://museum.mincult.gov.ua/museums/natsionalnyy-istoryko-arkhitekturnyy-zapovidnyk-kamyanets)
 
-**Parallel lines of authority** · Petro Sukhovii — after Briukhovetskyi’s death, compare the Zaporizhian election and search for Crimean support with Doroshenko’s claim. Shchupak et al., History of Ukraine, grade 8 (2025), p. 164 • Ostap Hohol — show a competing acting hetman on the Right Bank in 1675–79. [EIU, Ostap Hohol](https://www.history.org.ua/?termin=Gogol_O)
-
 <a id="l5-15"></a>
 
 ### 5.15 · A capital falls, settlements move
 
-The first Ottoman siege of Chyhyryn failed in 1677. The second devastated the capital in 1678. Follow Samoilovych’s forced removal of households to the Bakhchysarai settlement in 1681. Compare earlier migration to Kharkiv, Sumy and the other Sloboda regiments from the 1650s.
+The first Ottoman siege of Chyhyryn failed in 1677. The second devastated the capital in 1678. Trace Samoilovych’s forced removal of households from the Right Bank. Then read the terms agreed at Bakhchysarai in 1681. Compare earlier migration to Kharkiv, Sumy and the other Sloboda regiments from the 1650s.
 
 **On the page** · Fort ruins and separate routes for resettlement and forced removal. Slobozhanshchyna had Ukrainian institutions. **Then and now** · the Chyhyryn heights.
 
-**How we know** · `8-klas-istoria-ukr-hlibovska-2025` `s0215` · `8-klas-istoria-ukr-hlibovska-2025` `s0222` · `wave5-oldukr-xvii` `f82cfba8_c0272` · [Chyhyryn reserve](https://museum.mincult.gov.ua/museums/natsionalnyy-istoryko-kulturnyy-zapovidnyk-chyhyryn) · [Kharkiv architectural guide](https://lib.kh.ua/libdruk/LibKh-00000000002.pdf#page=36)
-
-**Parallel lines of authority** · Gheorghe Duca and Jan Drahynych — put the Moldavian ruler’s 1681–83 office and his deputy beside the displacement of households. [EIU, Gheorghe Duca](https://www.history.org.ua/?termin=Dudka_G) · [EIU, Jan Drahynych](https://www.history.org.ua/?termin=Dragynych_Yan) • Stefan Kunytskyi and Andrii Mohyla — trace the council of 1683, the Moldavian campaign and change of command in 1684. [EIU, Stefan Kunytskyi](https://www.history.org.ua/?termin=Kunitskii_S) · [EIU, Andrii Mohyla](https://www.history.org.ua/?termin=Mohyla_A)
-
-**Two dates for one commander** · The [contents of Chukhlib’s 2012 book](https://resource.history.org.ua/book/en/0007673) end Kunytskyi’s life in 1683. His [EIU entry](https://www.history.org.ua/?termin=Kunitskii_S) follows the expedition into 1684 and dates the death to March. Use the detailed account. Leave the date discrepancy visible in the caption.
+**How we know** · `8-klas-istoria-ukr-hlibovska-2025` `s0215` · `8-klas-istoria-ukr-hlibovska-2025` `s0222` · `wave5-oldukr-xvii` `f82cfba8_c0272` · [Chyhyryn reserve](https://museum.mincult.gov.ua/museums/natsionalnyy-istoryko-kulturnyy-zapovidnyk-chyhyryn)
 
 <a id="l5-16"></a>
 
@@ -772,8 +764,6 @@ At Kolomak in 1687 officers replaced Samoilovych with Mazepa. Compare the limits
 
 Show Cossack cooperation with Muscovy at Azov in 1695–96 before asking why Mazepa broke away. `8-klas-istoria-ukr-hlibovska-2025` `s0229`
 
-**Parallel lines of authority** · Hryshko and Samiilo Samus — trace acting authority from 1689–92 to Samus, attested in office in 1693. Put Samus beside Palii in the uprising of 1702–04. [EIU, Hryshko](https://www.history.org.ua/?termin=Gryshko_getman) · [EIU, Samiilo Samus](https://www.history.org.ua/?termin=Samus_S) • Teodor Sulymenko, Stepan Lozynskyi, Ivan Bahatyi and Petro Ivanenko — give Yahorlyk a separate line on the map. Show the changing authority of the Porte and the khan, and the attacks by Samus and Palii on these settlements. [EIU, Khan’s Ukraine](https://www.history.org.ua/?termin=Khanska_Ukraina)
-
 <a id="l6-2"></a>
 
 ### 6.2 · Those who got out of Baturyn
@@ -798,7 +788,7 @@ In 1709 Peter’s forces destroyed the Chortomlyk Sich. Hordiienko’s Zaporizhi
 
 ### 6.4 · An election in exile
 
-At Bender on 5 April 1710 Orlyk swore to a compact limiting the hetman through a council and separate treasury. Read its religious exclusions too. Follow his bargain with the khan to the failed 1711 campaign at Bila Tserkva.
+At Bender on 5 April 1710 (Julian, 16 April Gregorian) Orlyk swore to a compact limiting the hetman through a council and separate treasury. Read its religious exclusions too. Follow his bargain with the khan to the failed 1711 campaign at Bila Tserkva.
 
 **On the page** · Manuscript clauses and campaign map. Neither nationwide enforcement nor world priority follows from a signature. **Then and now** · Bender and the view towards the Dnister.
 
@@ -813,6 +803,14 @@ Open a drawer in Stockholm with the 1657 Korsun seals in mind. Compare the Bende
 **On the page** · Read Vkraina south of Kyiv, turn the south-up sheet, enlarge Beauplan’s vulgo Ukraina and Homann’s VKRANIA. Names establish usage. Neither ownership of the sheets nor their colouring settles a modern border. **Then and now** · the same stretch of the Dnipro on two Swedish holdings.
 
 **How we know** · `8-klas-istoria-ukr-schupak-2025` `s0246` · [Uppsala, 1613](https://www.alvin-portal.org/alvin/view.jsf?pid=alvin-record:88438) · [Krigsarkivet, c. 1639](https://sok.riksarkivet.se/bildvisning/K0024437_00001) · [Beauplan, 1648](https://sok.riksarkivet.se/bildvisning/K0021633_00001) · [Homann, 1720](https://sok.riksarkivet.se/bildvisning/K0021694_00001) · Realna Istoriia, viewing lead `ext-realna_istoria-6`
+
+**Whose property?** · In Riksarkivet’s Bender Commission file (act 5552), put Andrii Voinarovskyi’s inheritance claim beside the Host’s claim to public assets. Read the treasury clause again. Compare the 1709 dispute with the fate of the Baturyn archive. Menshikov took papers in 1708. Ruslana Kotsa’s photographs of three universals let a reader check what spelling changed in print. [Commission](https://filer.riksarkivet.se/Ukrainas-politiska-historia/Treasures-from-the-Swedish-Archives-English-edition.pdf#page=53) · [Kotsa, 2025](https://doi.org/10.37919/3083-6212.2025.2.102-111)
+
+**A demand and a settlement** · Read Thomas Funck’s report with the Pruth campaign plan (SE/KrA/0425/12/208b). Compare the negotiated peace with what Charles XII asked Funck to obtain for Ukraine in his letter from Bender dated 14 September 1711 (Diplomatica Turcica, vol. 13). Keep the identification of the document in the film provisional. [Pruth](https://filer.riksarkivet.se/Ukrainas-politiska-historia/Treasures-from-the-Swedish-Archives-English-edition.pdf#page=117) · [Instructions](https://filer.riksarkivet.se/Ukrainas-politiska-historia/Treasures-from-the-Swedish-Archives-English-edition.pdf#page=86)
+
+**Keeping a household together** · At Ystad on 6 December 1715 Pylyp Orlyk wrote about winter quarters, firewood and food. In Lund on 23 and 27 November 1717 Hryhor Orlyk signed for books. Compare the regional state archive’s letters (Skånska guvernementskansliet, D IIIa:19, :20, :22) with the university library’s ledger. [Letters](https://www.medievist.org.ua/2017/03/blog-post_17.html) · [Lund University](https://alumni.blogg.lu.se/the-elusive-lund-alumnus-who-fought-for-ukraine/)
+
+**Who was the audience?** · At Stockholm’s Kungliga biblioteket, compare the Poltava engraving (KoB Sv. HP CXII A.83/1) with newsprint in *Ordinari Post Tijdender* of 11 April 1687. At Krigsarkivet, find the salt works on the anonymous Bakhmut plan (probably 1730s, SE/KrA/0406/19/004/001) and the two seas on van Kinsbergen’s *La Crimée* (1772–76, SE/KrA/0403/33/0245). Contrast the information a soldier needed with the ten districts on Wilbrecht’s Sloboda plate of 1800. [Engraving](https://www.kb.se/upptack-samlingarna/samlingsbloggen/blogginlagg/2022-05-25-en-blagul-historia-om-krig-fred-och-samarbete.html) · [Newspaper](https://filer.riksarkivet.se/Ukrainas-politiska-historia/Treasures-from-the-Swedish-Archives-English-edition.pdf#page=12) · [Bakhmut](https://commons.wikimedia.org/wiki/File:Historical_map_of_Bakhmut_in_Ukraine.jpg) · [Crimea](https://filer.riksarkivet.se/Ukrainas-politiska-historia/Treasures-from-the-Swedish-Archives-English-edition.pdf#page=123) · [Wilbrecht](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~356390~90123287)
 
 Separate the Latin preamble and abridgment in Stockholm from the signed Old Ukrainian original described in the Ukrainian critical edition. Compare Article II on the Sluch with Article I’s anti-Jewish exclusion. A variant between the 1930 printing and the 2011 transcription cannot establish deliberate censorship. Getkant’s atlas has evidence of seizure at Warsaw in 1655. Uppsala bought its Carta marina in 1962. Leave the acquisition routes of the Beauplan and Homann sheets open. [Ukrainian critical edition](https://resource.history.org.ua/item/0006255) · [Atlas provenance](https://www.academia.edu/30385037/Karol_%C5%81opatecki_Wojciech_Walczak_Maps_and_plans_of_the_Polish_Commonwealth_of_the_17th_c_in_archives_in_Stockholm_Mapy_i_plany_Rzeczypospolitej_XVII_w_znajduj%C4%85ce_si%C4%99_w_archiwach_w_Sztokholmie_t_I_Warszawa_2011_pp_332_only_pages_3_15_28_222_) · [Chancellery records](https://filer.riksarkivet.se/Ukrainas-politiska-historia/Treasures-from-the-Swedish-Archives-English-edition.pdf#page=85) · [Riksarkivet scan, Public Domain Mark](https://outreach.wikimedia.org/wiki/File:Pylyp_Orlyk%27s_constitution,_latin_version.pdf)
 
@@ -834,7 +832,7 @@ Apostol’s election in 1727 revived the hetmanate’s office. Compare his estat
 
 **On the page** · Market plan and Kosh records. The Sich and the hetman’s administration were distinct. **Then and now** · the former Pidpilna landscape.
 
-**How we know** · `8-klas-istoria-ukr-schupak-2025` `s0267` · `8-klas-istoria-ukr-hlibovska-2025` `s0270` · `8-klas-istoria-ukr-schupak-2025` `s0170` · `wave6-scherer-litopys-malorosiyi` `f46c62dc_c0127` · [Kamianka heritage register](https://ciss.org.ua/ua/sk_page.html?object_code=3182138794715383480)
+**How we know** · `8-klas-istoria-ukr-schupak-2025` `s0267` · `8-klas-istoria-ukr-hlibovska-2025` `s0270` · [Kamianka heritage register](https://ciss.org.ua/ua/sk_page.html?object_code=3182138794715383480)
 
 <a id="l6-8"></a>
 
@@ -860,7 +858,7 @@ Follow Skovoroda from the colleges of Pereiaslav and Kharkiv into the circulatio
 
 ### 6.10 · After the last hetman
 
-Rozumovskyi pursued court and military reforms from 1750. In 1764 Catherine forced him out. Follow a surveyor counting households for the Second Collegium, the end of Sloboda regiments in 1765 and the later dismantling of the regimental order and binding of peasants.
+Rozumovskyi pursued court and military reforms from 1750. In 1764 Catherine forced him out. Follow a surveyor counting households for the Second Collegium, the end of Sloboda regiments in 1765 and the later dismantling of the regimental order and binding of peasants. Compare an officer’s estate with the labour obligations of a peasant household. Who could acquire land and who could leave it?
 
 **On the page** · Baturyn, a survey return and a 1751–64 inset for New Serbia and Slavo-Serbia. The resignation formula hides compulsion. **Then and now** · the Baturyn residence and town plan.
 
@@ -870,7 +868,7 @@ Rozumovskyi pursued court and military reforms from 1750. In 1764 Catherine forc
 
 ### 6.11 · The garrison changes sides
 
-In 1768 follow Zalizniak from Kholodnyi Yar to Uman, where Honta changed sides. Place Koliivshchyna against estate burdens, confessional pressure and the Bar Confederation. Face the murders of Jewish and Polish residents and the suppression of the revolt.
+In 1768 follow Zalizniak from Kholodnyi Yar to Uman, where Honta changed sides. Place Koliivshchyna against estate burdens, confessional pressure and the Bar Confederation. Examine the rebels’ killing of Jewish, Polish and Ukrainian Greek Catholic (Uniate) townspeople and the suppression of the revolt.
 
 **On the page** · Town plan and memorials read beside accounts. Do not turn the killing of Honta’s sons in poetry into fact. **Then and now** · Uman’s streets and places of remembrance.
 
@@ -880,7 +878,7 @@ In 1768 follow Zalizniak from Kholodnyi Yar to Uman, where Honta changed sides. 
 
 ### 6.12 · Which office owns the register?
 
-After the first partition in 1772 a Galician household had new officials. Compare Bukovyna’s military occupation in 1774, formal transfer in 1775 and administrative change in 1786 with Zakarpattia under the Hungarian crown. Return to the partitions of 1793 and 1795 on the Right Bank.
+After the first partition in 1772 a Galician household had new officials. Compare Bukovyna’s military occupation in 1774, formal transfer in 1775 and administrative change in 1786 with Zakarpattia under the Hungarian crown. Return to the partitions of 1793 and 1795 on the Right Bank. Compare Maria Theresa’s and Joseph II’s changes to schooling, religious administration and peasant status. Which dues survived personal freedom?
 
 **On the page** · Cadastral leaf and successive borders. The three western regions never had one administrative timetable. **Then and now** · Chernivtsi under successive administrations.
 
@@ -970,11 +968,11 @@ Start with Shevchenko’s book of 1840. In Kyiv in 1846–47 the Brotherhood of 
 
 ### 7.5 · A village sends a deputy
 
-In 1848 the Supreme Ruthenian Council and a Ukrainian newspaper appeared in Lviv. Follow Lukian Kobylytsia from Bukovyna to Vienna and back to the struggle over land and obligations. What changed when labour dues ended?
+In 1848 the Supreme Ruthenian Council and the newspaper *Zoria Halytska* appeared in Lviv. Follow Lukian Kobylytsia from Bukovyna to Vienna and back to the struggle over land and obligations. What changed when labour dues ended? Trace the public use of blue and yellow as national colours in 1848. Compare political representation with the later writing of Bukovynian poet Yurii Fedkovych.
 
 **On the page** · Parliamentary record and Putyla landscape. A Galician movement cannot be explained away as an Austrian invention. **Then and now** · Putyla and the journey to Vienna.
 
-**How we know** · `9-klas-istorija-ukrajini-gisem-2017` `s0364` · `9-klas-istorija-ukrajini-gisem-2017` `s0091` · `wave12-podolynskyi-slovo-perestorohy-1848` `bd33ed2d_c0018` · [Archive exhibition](https://tsdial.archives.gov.ua/index5_33.html) · `wave13-polonska-vasylenko-istoriya-ukrayiny-t2-1976` `22fcabe5_c0605` · [Archive dossier](https://cv.archives.gov.ua/lukian.html) · `9-klas-istorija-ukrajini-gisem-2017_s0086` · `uni-istoriya-khmarskyi-2024_s0027`
+**How we know** · `9-klas-istorija-ukrajini-gisem-2017` `s0364` · `9-klas-istorija-ukrajini-gisem-2017` `s0091` · `wave12-podolynskyi-slovo-perestorohy-1848` `bd33ed2d_c0018` · [Archive exhibition](https://tsdial.archives.gov.ua/index5_33.html) · `wave13-polonska-vasylenko-istoriya-ukrayiny-t2-1976` `22fcabe5_c0605` · [Archive dossier](https://cv.archives.gov.ua/lukian.html) · `9-klas-istorija-ukrajini-gisem-2017_s0086` · `uni-istoriya-khmarskyi-2024_s0027` · [UINP, Fedkovych](https://www.uinp.gov.ua/index.php/istorychnyy-kalendar/serpen/8/1834ya-na-bukovyni-narodyvsya-pysmennyk-yuriy-fedkovych) · [UINP, the flag in Lviv](https://www.uinp.gov.ua/index.php/informaciyni-materialy/vchytelyam/metodychni-rekomendaciyi/znak-tvoyeyi-svobody-zatverdzhennya-tryzuba-gerbom-unr-derzhavni-symvoly-y-atrybuty-ukrayiny) · [UINP, the Council and its newspaper](https://www.uinp.gov.ua/index.php/istorychnyy-kalendar/traven/2/1848-stvorena-golovna-ruska-rada)
 
 Carry Bukovyna’s administrative timeline into 1849. `9-klas-istorija-ukrajini-gisem-2017` `s0063`
 
@@ -996,7 +994,7 @@ Follow a Kyiv hromada teacher through Osnova and the crisis around the January U
 
 **On the page** · Schoolbook and publication routes. Distinguish prohibitions by genre, import and performance. **Then and now** · a Kyiv classroom and a Geneva imprint.
 
-**How we know** · `9-klas-istorija-ukrajini-gisem-2017` `s0364` · `uni-istoriya-tantsiura-2014_s0374` · `wave8-ukr-lit-entsyklopediia` `fc2291b5_c0890` · [Institute of History, Ems act and bibliography](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21FMT=eiu_all&S21STR=Emsky_akt_1876)
+**How we know** · `9-klas-istorija-ukrajini-gisem-2017` `s0364` · `uni-istoriya-tantsiura-2014_s0374` · [Institute of History, Ems act and bibliography](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21FMT=eiu_all&S21STR=Emsky_akt_1876)
 
 <a id="l7-8"></a>
 
@@ -1016,7 +1014,7 @@ After 1867 compare a schoolbook’s prospects in Zakarpattia with those in Galic
 
 **On the page** · Reading room, book stamps and council records. Conditions differed on the two sides of the Dual Monarchy. **Then and now** · a Galician reading room.
 
-**How we know** · `wave13-hrytsak-narysy-istoriyi-ukrayiny-znu-0025318` `56fbac0f_c0111` · `9-klas-istorija-ukrajini-gisem-2017` `s0364` · `wave13-krypiakevych-istoriya-ukrayiny-1990` `594b4c4d_c0816` · `wave8-ukr-lit-entsyklopediia` `fc2291b5_c2201` · [NBUV-hosted study of the educational works](https://irbis-nbuv.gov.ua/cgi-bin/irbis_nbuv/cgiirbis_64.exe?C21COM=2&I21DBN=UJRN&IMAGE_FILE_DOWNLOAD=1&Image_file_name=PDF%2Fvgnpu_2016_32_27.pdf) · `uni-istoriya-tantsiura-2014_s0799` · `9-klas-istorija-ukrajini-gisem-2017`
+**How we know** · `wave13-hrytsak-narysy-istoriyi-ukrayiny-znu-0025318` `56fbac0f_c0111` · `9-klas-istorija-ukrajini-gisem-2017` `s0364` · `wave13-krypiakevych-istoriya-ukrayiny-1990` `594b4c4d_c0816` · [NBUV-hosted study of the educational works](https://irbis-nbuv.gov.ua/cgi-bin/irbis_nbuv/cgiirbis_64.exe?C21COM=2&I21DBN=UJRN&IMAGE_FILE_DOWNLOAD=1&Image_file_name=PDF%2Fvgnpu_2016_32_27.pdf) · `uni-istoriya-tantsiura-2014_s0799` · `9-klas-istorija-ukrajini-gisem-2017`
 
 Add Chernivtsi University from 1875. Compare the opportunities in Uzhhorod under Hungarian rule. `9-klas-istorija-ukrajini-gisem-2017` `s0254` · `9-klas-istorija-ukrajini-gisem-2017` `s0321`
 
@@ -1024,11 +1022,11 @@ Add Chernivtsi University from 1875. Compare the opportunities in Uzhhorod under
 
 ### 7.9a · The song leaves the village
 
-At the turn of the twentieth century Lesia Ukrainka, Klyment Kvitka and Filaret Kolessa helped preserve performances on wax cylinders. Follow one recording from a singer to a scholar’s transcription and the readers of a learned society in Lviv.
+At the turn of the twentieth century Lesia Ukrainka, Klyment Kvitka and Filaret Kolessa helped preserve performances on wax cylinders. Follow one recording from a singer to a scholar’s transcription and the readers of a learned society in Lviv. Begin the choral comparison in Peremyshl with Mykhailo Verbytskyi.
 
 **On the page** · Cylinder, score and archive photograph. A transcription cannot capture the whole performance. **Then and now** · the Stryi collection.
 
-**How we know** · [ESU 5631](https://esu.com.ua/article-5631) · [ESU 11614](https://esu.com.ua/article-11614) · `ukrlib-lesya` · [Music Academy collection study](https://lnma.edu.ua/wp-content/uploads/2016/07/em-7-broshura.pdf#page=52)
+**How we know** · [ESU 5631](https://esu.com.ua/article-5631) · [ESU 11614](https://esu.com.ua/article-11614) · `ukrlib-lesya` · [Music Academy collection study](https://lnma.edu.ua/wp-content/uploads/2016/07/em-7-broshura.pdf#page=52) · `9-klas-istorija-ukrajini-gisem-2017_s0111`
 
 The Lviv National Music Academy preserves copies. Follow the cylinder associated with Hnat Honcharenko to the Verkhovyna museum in Stryi.
 
@@ -1052,7 +1050,7 @@ In 1883 İsmail Gaspıralı brought out Terciman. Follow a reader from the press
 
 **On the page** · Masthead and school photograph. Crimean Tatars were making a modern movement of their own. **Then and now** · Bakhchysarai’s old streets.
 
-**How we know** · `wave8-ukr-lit-entsyklopediia` `fc2291b5_c3950` · [NBUV newspaper holdings](https://www.nbuv.gov.ua/node/2468) · `9-klas-istorija-ukrajini-gisem-2017_s0207`
+**How we know** · [UINP, *Our Crimea*, pp. 92–94](https://old.uinp.gov.ua/sites/default/files/nash_krym_2016.pdf#page=92) · [NBUV newspaper holdings](https://www.nbuv.gov.ua/node/2468) · `9-klas-istorija-ukrajini-gisem-2017_s0207`
 
 <a id="l7-12"></a>
 
@@ -1068,11 +1066,11 @@ From the Stanislaviv women’s association in 1884 to the Lviv almanac of 1887, 
 
 ### 7.13 · The return journey to Nebyliv
 
-In 1891 Ivan Pylypiv and Vasyl Yelyniak reached Canada. Follow Pylypiv home to tell other families what he had seen. Set a ship register against village memory of land shortages and work abroad.
+In 1891 Ivan Pylypiv and Vasyl Yelyniak reached Canada. Follow Pylypiv home to tell other families what he had seen. Set a ship register against village memory of land shortages and work abroad. Draw separate routes to the United States and to Zelenyi Klyn in the Far East. Which journeys crossed an imperial border?
 
 **On the page** · Manifest and paired settlement images. Famous arrivals need not be the first people ever to cross. **Then and now** · Nebyliv and a Canadian destination.
 
-**How we know** · `wave13-hrytsak-narysy-istoriyi-ukrayiny-znu-0025318` `56fbac0f_c0121` · `wave13-subtelny-ukrayina-istoriya-1991` `bfa0fd49_c0972` · [Library and Archives Canada passenger records](https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/immigration/passenger-lists-1865-1935.html) · `uni-istoriya-khmarskyi-2024_s0027` · `uni-istoriya-tantsiura-2014_s0799`
+**How we know** · `wave13-hrytsak-narysy-istoriyi-ukrayiny-znu-0025318` `56fbac0f_c0121` · `wave13-subtelny-ukrayina-istoriya-1991` `bfa0fd49_c0972` · [Library and Archives Canada passenger records](https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/immigration/passenger-lists-1865-1935.html) · `uni-istoriya-khmarskyi-2024_s0027` · `uni-istoriya-tantsiura-2014_s0799` · [ESU 16799](https://esu.com.ua/article-16799)
 
 <a id="l7-14"></a>
 
@@ -1350,11 +1348,11 @@ Use 1923 for the start and 1932–33 for the violent turn. Some surveys extend t
 
 ### 9.5 · The writers’ house
 
-At Kharkiv’s Slovo building on 13 May 1933 Mykola Khvylovyi died by suicide. Begin with the literary disputes, plays, paintings and experiments that brought the residents together. Let their books show what the Executed Renaissance created before telling what was destroyed.
+At Kharkiv’s Slovo building on 13 May 1933 Mykola Khvylovyi died by suicide. Begin with the literary disputes, plays, paintings and experiments that brought the residents together. Let their books show what the Executed Renaissance created before telling what was destroyed. Read three careers across the break in the 1930s. Compare Pavlo Tychyna’s early modernism with his later official verse and state office, Ostap Vyshnia’s satire with his imprisonment and commissioned work, and Mykola Bazhan’s early experiments with the demands of censorship and executive office.
 
 **On the page** · Building plan, magazine covers and a contemporary exterior. Soviet promotion and suppression happened within the lives of the same writers. **Then and now** · the Slovo building in Kharkiv.
 
-**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0192` · `wave7-popovych-narys-kultury` `68ba0555_c0959` · [Kharkiv Literary Museum](https://litme.com.ua/uk/virtual-events/ne-pro-hvilovogo/) · Realna Istoriia, viewing lead `ext-realna_istoria-115`
+**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0192` · `wave7-popovych-narys-kultury` `68ba0555_c0959` · [Kharkiv Literary Museum](https://litme.com.ua/uk/virtual-events/ne-pro-hvilovogo/) · Realna Istoriia, viewing lead `ext-realna_istoria-115` · [Tychyna](people.md#b247) · [Vyshnia](people.md#b251) · [Bazhan](people.md#b252)
 
 Realna Istoriia, viewing lead `ext-realna_istoria-161` · Check the passage about Khvylovyi beside his own writing.
 
@@ -1372,11 +1370,11 @@ In the 1920s Mykhailo Boichuk’s circle worked on a public scale in Ukraine. Fo
 
 ### 9.6 · A ballot, a cooperative and an underground
 
-In Polish-ruled Galicia and Volhynia during the 1920s follow a cooperative member to parliamentary politics through the Ukrainian National Democratic Alliance. In Vienna in 1929 Konovalets helped found the Organization of Ukrainian Nationalists. Compare Romanian restrictions on schooling in Bukovyna with Czechoslovak rule in Zakarpattia.
+In Polish-ruled Galicia and Volhynia during the 1920s follow a cooperative member to parliamentary politics through the Ukrainian National Democratic Alliance. In Vienna in 1929 Konovalets helped found the Organization of Ukrainian Nationalists. Compare Romanian restrictions on schooling in Bukovyna with Czechoslovak rule in Zakarpattia. Mark the 1924 Tatarbunary uprising separately in southern Bessarabia, also under Romanian rule.
 
 **On the page** · Election leaflet, school registers and four jurisdictions. The underground was one response among several. **Then and now** · a school in Bukovyna.
 
-**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0206` · `10-klas-istorija-ukrajiny-gisem-2018` `s0202` · `10-klas-istorija-ukrajiny-gisem-2018` `s0210` · [Chernivtsi archive inventory](https://cv.archives.gov.ua/opusu/opusu10.html) · `10-klas-istorija-ukrajiny-gisem-2018` · Realna Istoriia, viewing lead `ext-realna_istoria-122`
+**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0206` · `10-klas-istorija-ukrajiny-gisem-2018` `s0202` · `10-klas-istorija-ukrajiny-gisem-2018` `s0210` · [Chernivtsi archive inventory](https://cv.archives.gov.ua/opusu/opusu10.html) · `10-klas-istorija-ukrajiny-gisem-2018` · Realna Istoriia, viewing lead `ext-realna_istoria-122` · [EIU, Tatarbunary uprising](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&FT_PREFIX=&FT_REQUEST=&I21DBN=EIU&P21DBN=EIU&S21ALL=%28%3C.%3ETRN%3DTatarbunarske_povstannia_1924%3C.%3E%29&S21CNR=20&S21FMT=eiu_all&S21REF=10&S21SRW=nz&S21STN=1&Z21ID=)
 
 <a id="l9-7"></a>
 
@@ -1396,17 +1394,17 @@ Dmytro Yavornytskyi pressed for archaeology ahead of DniproHES. Follow the worke
 
 **On the page** · Yavornytskyi’s 1928 photographs and the 1931–34 waterline. The Great Meadow was flooded by a later dam. **Then and now** · Khortytsia looking towards the former rapids.
 
-**How we know** · `uni-istoriya-tantsiura-2014_s0803` `s0158` · [ESU, Dnipro rapids](https://esu.com.ua/article-22188)
+**How we know** · `uni-istoriya-tantsiura-2014_s0803` · `10-klas-istorija-ukrajiny-gisem-2018_s0158` · [ESU, Dnipro rapids](https://esu.com.ua/article-22188) · [ESU 22217](https://esu.com.ua/article-22217) · [Zaporizhzhia State Archive](https://www.archivzp.gov.ua/uk/2017-03-15-09-03-12)
 
 <a id="l9-9"></a>
 
 ### 9.9 · The village resists
 
-Follow families labelled kulaks as Soviet officials forced farms into collectives. At Pavlohrad in 1930 peasants organized resistance. Look again at who controlled equipment through the machine-tractor stations and who lost land and home.
+Follow families labelled kulaks as Soviet officials forced farms into collectives. In the Pavlohrad district in 1930 peasants organized resistance. Look again at who controlled equipment through the machine-tractor stations and who lost land and home.
 
 **On the page** · Confiscation record and district map through 1937. A membership total cannot prove consent. **Then and now** · the Pavlohrad countryside.
 
-**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0162` · `uni-istoriya-tantsiura-2014_s0566` · `uni-istoriya-bushyn-hurzhii-2016_s0352`
+**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0162` · `uni-istoriya-tantsiura-2014_s0566` · `uni-istoriya-bushyn-hurzhii-2016_s0352` · [UINP, *Resistance to Genocide*, Pavlohrad, p. 26](https://uinp.gov.ua/elektronni-vydannya/sprotyv-genocydu-knyga-katalog-vystavky/zavantazhyty/knyga-katalog-vystavky-sprotyv-genocydu#page=26)
 
 <a id="l9-10"></a>
 
@@ -1428,7 +1426,7 @@ Return to the famine of 1932–33 through survivors’ accounts and writing carr
 
 **How we know** · `wave13-subtelny-ukrayina-istoriya-1991` `bfa0fd49_c0733` · `wave13-subtelny-ukrayina-istoriya-1991` `bfa0fd49_c0736` · [Zmiiv-area testimonies](https://holodomormuseum.org.ua/zibrannya/golodomor-na-kharkivshchini-okremi-ryadki-nacionalnoi-tragedii-uklad-peredm-statti-o-v-kornyev/) · [ESU 40577](https://esu.com.ua/article-40577)
 
-Compare Viktor Kravchenko’s recollection as quoted by Subtelny with Alexander Wienerberger’s photographs of Kharkiv. Request a non-graphic street scene with a confirmed credit. [museum on the Wienerberger photographs](https://holodomormuseum.org.ua/novyny/muzej-holodomoru-stav-partnerom-filmu-simejnyj-albom/)
+Use the Holodomor Museum’s catalogue description of Alexander Wienerberger’s Kharkiv photographs to compare the date and place with Viktor Kravchenko’s recollection as quoted by Subtelny. The gallery contains graphic images of the dead. Use a text description only, with no gallery link or preview.
 
 <a id="l9-12"></a>
 
@@ -1438,7 +1436,7 @@ Place Les Kurbas’s 1923 Berezil poster beside the record for 3 November 1937. 
 
 **On the page** · Playbill, register and forest memorials. Never interchange the burial places or reduce the Great Terror to one profession. **Then and now** · the Bykivnia memorial landscape.
 
-**How we know** · `wave13-hrytsak-narysy-istoriyi-ukrayiny-znu-0025318` `56fbac0f_c0255` · `wave8-ukr-lit-entsyklopediia` `fc2291b5_c4117` · [Kurbas museum-estate poster record](https://museum.mincult.gov.ua/collections/afisha-do-vistavi-gaz-za-g-kayzerom-rezhiser-les-kurbas-126965)
+**How we know** · [Kurbas museum-estate poster record](https://museum.mincult.gov.ua/collections/afisha-do-vistavi-gaz-za-g-kayzerom-rezhiser-les-kurbas-126965) · [UINP, Sandarmokh execution list](https://www.uinp.gov.ua/index.php/pres-centr/novyny/sogodni-po-vsomu-sviti-chytayut-imena-zhertv-sandarmohu-spysok-rozstrilyanyh-ukrayinciv) · [UINP, Bykivnia burial records](https://www.uinp.gov.ua/index.php/pres-centr/novyny/bykivnya-pamyat-zarady-zhyttya)
 
 <a id="l9-13"></a>
 
@@ -1464,21 +1462,23 @@ Begin with the German–Soviet pact of August 1939. Follow a voter in Lviv from 
 
 ### 9.15 · A week in Lviv
 
-In June 1941 the retreating NKVD murdered prisoners. German forces entered Lviv. On 30 June Stetsko proclaimed renewed statehood for OUN(B), with a cooperation pledge in a surviving text. Follow German rejection and arrests alongside the pogrom against Jewish neighbours and the role of local participants.
+In June 1941 the retreating NKVD murdered prisoners. German forces entered Lviv. On 30 June Stetsko proclaimed renewed statehood for OUN(B), with a cooperation pledge in a surviving text. Follow German rejection and arrests alongside the pogrom against Jewish neighbours and the role of local participants. In early July, members of the newly formed Ukrainian militia and local civilians rounded up Jews and abused them. Distinguish this militia organized under OUN(B) auspices from the Ukrainian Auxiliary Police formed in August. Some personnel continued into the latter force, which guarded the ghetto and helped round up Jews for the German occupiers.
 
-**On the page** · Prison memorial, square and proclamation variants. Neither Soviet crimes nor later Nazi repression excuses participation in the pogrom. **Then and now** · the Lviv prison memorial.
+**On the page** · Prison memorial, square and proclamation variants. Neither Soviet crimes nor later Nazi repression excuse participation in the pogrom. **Then and now** · the Lviv prison memorial.
 
-**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0258` · `10-klas-istorija-ukrajiny-gisem-2018` `s0246` · `wave7-ukrxx-derzhavnist` `53691244_c0274` · [Prison museum exhibition](https://lonckoho.lviv.ua/ekspozytsiya/pershyj-etap-ekspozytsiji) · `uni-istoriya-tantsiura-2014_s0804` · `uni-istoriya-vintskovskyi-2026_s0035` · `10-klas-istorija-ukrajiny-gisem-2018_s0250`
+**How we know** · `wave7-ukrxx-derzhavnist` `53691244_c0274` · `10-klas-istorija-ukrajiny-gisem-2018_s0250` · Centre for Urban History, *Interactive Lviv*, ReHerit, “Ethnic violence” and “Ukrainian Auxiliary Police” (editorial text only, omit images) · Prison on Lontskyi Museum, first exhibition stage, NKVD murders (editorial description only, no images)
+
+**A separate press record** · In occupied Kyiv, read Olena Teliha’s work as editor of *Lytavry*, the cultural supplement to the occupation newspaper *Ukrainske slovo*. Her arrest and death in 1942 do not establish the precise place of execution. Keep that question open and her story separate from the murder of Kyiv’s Jews in September 1941. [Teliha](people.md#b140)
 
 <a id="l9-16"></a>
 
 ### 9.16 · Babyn Yar
 
-On 29–30 September 1941 Jewish Kyivans followed an order to assemble near Lukianivka. Trace their route to the ravine and identify German perpetrators and assisting forces. Follow how Soviet commemoration obscured the Jewish identity of those murdered.
+On 29–30 September 1941 Jewish Kyivans followed an order to assemble near Lukianivka. The German perpetrators reported murdering 33,771 Jews in two days. Trace the victims’ route to the ravine and identify German perpetrators and assisting forces. Read the report alongside the record of Jewish families’ later gatherings on 29 September. Follow how Soviet commemoration obscured the Jewish identity of those murdered.
 
 **On the page** · Summons, prewar street plan and memorials. Distinguish those two days from later killings at the ravine. **Then and now** · the ravine and memorial landscape.
 
-**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0258` · `10-klas-vsesvitnia-istoriia-gisem-2018-stand` `s0206` · [Preserve’s archival account and Report No. 101](https://babynyar.gov.ua/education/archive/historical-and-architectural-information)
+**How we know** · `10-klas-vsesvitnia-istoriia-gisem-2018-stand` `s0206` · [Preserve’s archival account and Report No. 101](https://babynyar.gov.ua/education/archive/historical-and-architectural-information) · `11-klas-istoriya-ukr-hlibovska-2024_s0249`
 
 <a id="l9-17"></a>
 
@@ -1508,7 +1508,7 @@ Follow Mykola Bolkun’s wartime letter from forced labour in Germany back to th
 
 **On the page** · Letter as preserved in memoir, labour card and village memorial. Recruitment posters cannot establish free choice. **Then and now** · the route from home to forced labour.
 
-**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0258` · `ukrlib-samchuk` `91e59aff_c0262` · [Archive exhibition and file references](https://tsdahou.archives.gov.ua/arhiv-vystavkovyh-proyektiv/vystavkovi-proyekty-czdago-ukrayiny/2178-2/) · `10-klas-istorija-ukrajiny-gisem-2018_s0250` · `uni-istoriya-vintskovskyi-2026_s0035`
+**How we know** · `10-klas-istorija-ukrajiny-gisem-2018_s0260` · `ukrlib-samchuk` `91e59aff_c0262` · [Archive exhibition and file references](https://tsdahou.archives.gov.ua/arhiv-vystavkovyh-proyektiv/vystavkovi-proyekty-czdago-ukrayiny/2178-2/) · `10-klas-istorija-ukrajiny-gisem-2018_s0261` · [UINP, March 1943](https://uinp.gov.ua/istorychnyy-kalendar/berezen/1/1943-znyshchennya-koryukivky)
 
 <a id="l9-20"></a>
 
@@ -1518,7 +1518,7 @@ In Volhynia and Polissia in 1942–44 compare a UPA fighter’s chain of command
 
 **On the page** · Separate commands, leaflets and forest memorial. Opposition to one occupier never settles conduct toward another or toward civilians. **Then and now** · the forests of Volhynia.
 
-**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0267` · `10-klas-istorija-ukrajiny-gisem-2018_s0250` · `uni-istoriya-vintskovskyi-2026_s0035` · Realna Istoriia, viewing lead `ext-realna_istoria-136`
+**How we know** · `10-klas-istorija-ukrajiny-gisem-2018` `s0267` · `10-klas-istorija-ukrajiny-gisem-2018_s0266` · `uni-istoriya-vintskovskyi-2026_s0035` · Realna Istoriia, viewing lead `ext-realna_istoria-136`
 
 <a id="l9-21"></a>
 
@@ -1538,7 +1538,7 @@ From Kharkiv and the Donbas in 1943 follow hastily mobilized men in civilian clo
 
 **On the page** · Crossing landscape, call-up evidence and family photographs. Soviet rule returned and casualty claims need defined units. **Then and now** · the Dnipro near Kyiv.
 
-**How we know** · `10-klas-vsesvitnia-istoriia-gisem-2018-stand` `s0198` · `10-klas-istorija-ukrajiny-gisem-2018_s0250` · `uni-istoriya-vintskovskyi-2026_s0035`
+**How we know** · `10-klas-vsesvitnia-istoriia-gisem-2018-stand` `s0198` · `10-klas-istorija-ukrajiny-gisem-2018_s0274` · `10-klas-istorija-ukrajiny-gisem-2018_s0279`
 
 <a id="l9-23"></a>
 
@@ -1572,11 +1572,11 @@ From the border negotiations of 1944–45 and Mukachevo’s change of rule, foll
 
 ### 10.1 · A border crosses a home
 
-The UN Charter entered into force in October 1945. Follow families facing the Polish–Soviet border changes through 1951 and compare Zakarpattia’s transfer by treaty in June 1945 with incorporation in January 1946.
+The UN Charter entered into force in October 1945. Follow families facing the Polish–Soviet border changes through 1951 and compare Zakarpattia’s transfer by treaty in June 1945 with incorporation in January 1946. Draw the 1945 border treaty, population transfers in both directions and the 1951 territorial exchange in separate layers. The USSR received the area around Krystynopil (now Sheptytskyi) and Poland the area around Ustrzyki Dolne.
 
 **On the page** · Treaty lines and household documents. A common republican boundary could be achieved by coercion. **Then and now** · a border village on both maps.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0022` · `11-klas-istoriya-ukr-gisem-2024` `s0013` · `11-klas-istoriya-ukr-hlibovska-2024` `s0034` · [Foreign Ministry archive](https://mfa.gov.ua/news/37703-mzs-ukrajini-vpershe-vidkrivaje-arkhiv-ta-vikladaje-u-vidkritij-dostup-unikalyni-dokumenti-shhodo-uchasti-ukrajinskoji-delegaciji-v-konferenciji-u-san-francisko-1945-roku)
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0022` · `11-klas-istoriya-ukr-gisem-2024` `s0013` · `11-klas-istoriya-ukr-hlibovska-2024` `s0034` · [Foreign Ministry archive](https://mfa.gov.ua/news/37703-mzs-ukrajini-vpershe-vidkrivaje-arkhiv-ta-vikladaje-u-vidkritij-dostup-unikalyni-dokumenti-shhodo-uchasti-ukrajinskoji-delegaciji-v-konferenciji-u-san-francisko-1945-roku) · `11-klas-istoriya-ukr-hlibovska-2024_s0030` · `11-klas-istoriya-ukr-hlibovska-2024_s0032`
 
 <a id="l10-2"></a>
 
@@ -1602,11 +1602,11 @@ Open Yurii Lavrinenko’s 1959 anthology in Paris. Look for the work of writers 
 
 ### 10.3 · Rebuilding under orders
 
-Between 1946 and 1950 planners directed labour toward Donbas industry while households in Poltava rebuilt daily life. Compare who could set a factory target with who could publish a history, teach science or compose music under the campaigns of 1946–52.
+Between 1946 and 1950 planners directed labour toward Donbas industry while households in Poltava rebuilt daily life. Compare who could set a factory target with who could publish a history, teach science or compose music under the campaigns of 1946–52. Read the party resolutions against the anti-cosmopolitan campaign targeting Jewish intellectuals. Soviet authorities fabricated a case against the Jewish Anti-Fascist Committee and executed its leaders in 1952.
 
 **On the page** · Factory photograph, school page and censured work. Industrial output conceals privation and censorship. **Then and now** · an archival view of a Donbas industrial town.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0023` · `11-klas-istoriya-ukr-hlibovska-2024` `s0056` · `11-klas-istoriya-ukr-gisem-2024` `s0088`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0023` · `11-klas-istoriya-ukr-hlibovska-2024` `s0056`
 
 <a id="l10-4"></a>
 
@@ -1616,7 +1616,7 @@ On 8–10 March 1946 in Lviv a Soviet-backed assembly claimed to end the Greek C
 
 **On the page** · Council record, cathedral and underground objects. Coercion makes the claim of free reunion untenable. **Then and now** · St George’s Cathedral in Lviv.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0043` · [UGCC exhibition and archival partners](https://synod.ugcc.ua/data/u-sobori-svyatoy-sofiy-vidkryly-vystavku-pro-lvivskyy-psevdosobor-19158/) · `11-klas-istoriya-ukr-hlibovska-2024_s0569` · `11-klas-istoriya-ukr-gisem-2024_s0399`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0043` · UGCC exhibition and archival partners (editorial text only) · `11-klas-istoriya-ukr-hlibovska-2024_s0569` · `11-klas-istoriya-ukr-gisem-2024_s0399`
 
 <a id="l10-5"></a>
 
@@ -1626,7 +1626,7 @@ In 1947 Lidiia Kapustina travelled from Zaporizhzhia region to Drohobych and bro
 
 **On the page** · Rail route and report. Keep this famine distinct from the Holodomor and the hunger of 1921–23. **Then and now** · the rail journey from Zaporizhzhia region.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0044` · `11-klas-istoriya-ukr-hlibovska-2024` `s0046` · [National Museum of the Holodomor-Genocide exhibition](https://holodomormuseum.org.ua/vystavka/fotodokumentalna-vystavka-masoviy-golod-1946-1947-rokiv-v-radyanskiy-ukraini/) · `11-klas-istoriya-ukr-gisem-2024_s0028` · `11-klas-istoriya-ukr-hlibovska-2024_s0047`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0044` · `11-klas-istoriya-ukr-hlibovska-2024` `s0046` · National Museum of the Holodomor-Genocide exhibition (editorial text only) · `11-klas-istoriya-ukr-gisem-2024_s0028` · `11-klas-istoriya-ukr-hlibovska-2024_s0047`
 
 <a id="l10-6"></a>
 
@@ -1642,21 +1642,21 @@ On 15 June 1947 in the Kholm region Yakiv Samoshchuk remembered troops surroundi
 
 ### 10.7 · Operation West
 
-After the Great Blockade of 1945–46, Soviet authorities deported families from western Ukraine in October 1947. Follow Kateryna Pelekhata’s father buying water on the train out of Drohobych. Trace resistance through Shukhevych’s death and Vasyl Kuk’s capture in the 1950s.
+After the Great Blockade of 1945–46, Soviet authorities deported families from western Ukraine in October 1947. Follow Kateryna Pelekhata’s father buying water on the train out of Drohobych. Trace resistance through Shukhevych’s death and Vasyl Kuk’s capture in the 1950s. Examine attacks by the nationalist underground on Ukrainian civilians in the Stanislav region in 1945–46. Test attribution in each case against evidence of Soviet impersonation.
 
 **On the page** · Order, train testimony and underground prints. Separate Soviet deportation east from Poland’s Operation Vistula. **Then and now** · the departure stations on a regional map.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0064` · `11-klas-istoriya-ukr-hlibovska-2024` `s0095` · [UINP archival map](https://www.uinp.gov.ua/index.php/elektronni-vydannya/nastilna-gra-upa-vidpovid-neskorenogo-narodu/fayly-dlya-druku-gry-mozhna-skachaty-tut/1591#page=35) · `11-klas-istoriya-ukr-gisem-2024_s0399` · `11-klas-istoriya-ukr-hlibovska-2024_s0569`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0064` · `11-klas-istoriya-ukr-hlibovska-2024` `s0095` · UINP archival map (editorial text only) · `11-klas-istoriya-ukr-gisem-2024_s0399` · `11-klas-istoriya-ukr-hlibovska-2024_s0569` · [Underground violence, Stanislav region, 1945–46, discussion at note 28](https://www.istpravda.com.ua/articles/2012/10/13/96716/view_print/) · `11-klas-istoriya-ukr-hlibovska-2024_s0066`
 
 <a id="l10-8"></a>
 
 ### 10.8 · The camp refuses work
 
-From Norilsk and Vorkuta in 1953 to Kengir in 1954, follow Ukrainian political prisoners organizing with other inmates. Compare their demands with the releases and selective rehabilitation that followed under Khrushchev.
+From Norilsk and Vorkuta in 1953 to Kengir in 1954, follow Ukrainian political prisoners organizing with other inmates. At Norilsk, identify Yevhen Hrytsiak as a leader of prisoners in the fourth zone of Gorlag. Compare their demands with the releases and selective rehabilitation that followed under Khrushchev.
 
 **On the page** · Camp plans, demands and rehabilitation papers. Stalin’s death did not automatically open the gates. **Then and now** · the memorial record of the camps.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0076` · `11-klas-istoriya-ukr-hlibovska-2024_s0113` · `11-klas-istoriya-ukr-gisem-2024_s0399`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0076` · `11-klas-istoriya-ukr-hlibovska-2024_s0113` · `11-klas-istoriya-ukr-gisem-2024_s0399` · [ESU 31811](https://esu.com.ua/article-31811)
 
 <a id="l10-9"></a>
 
@@ -1692,23 +1692,27 @@ In postwar Kyiv in the 1950s and 1960s follow Kateryna Yushchenko’s work on pr
 
 ### 10.11 · The flooded Dnipro lands
 
-Begin in Zarubyntsi with a family returning to an emptied house before moving to Novi Tsybli. Trace Soviet resettlement, salvage excavations and lost cemeteries across all six reservoirs from 1931 to 1976. Separate the rapids above Zaporizhzhia from the Great Meadow and Sich sites flooded below by Kakhovka.
+Begin in Zarubyntsi with Vira Hrynevych’s account of her family returning to an emptied house before moving to Novi Tsybli. Trace Soviet resettlement, salvage excavations and lost cemeteries across all six reservoirs from 1931 to 1976. Separate the rapids above Zaporizhzhia from the Great Meadow and Sich sites flooded below by Kakhovka.
 
 **On the page** · Old village maps over shorelines, old Tsybli church and Kamianka remains. Mark first filling and completion separately. A submerged locality need not have vanished in full. **Then and now** · Old Tsybli and the resettlement route to Novi Tsybli.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0023` · `11-klas-istoriya-ukr-hlibovska-2024` `s0276` · [Texty, settlement reconstruction](https://texty.org.ua/projects/112107/230-zatoplenyh-sil-yak-vyhlyadalo-stare-ruslo-dnipra-do-zatoplennya-vsih-vodoshovysh-i-teper/) · [Zarubyntsi recollection](https://www.ukrainer.net/zatopleni-sela/) · [Old Tsybli, photo and licence](https://commons.wikimedia.org/wiki/File:Циблі.JPG)
+**How we know** · Texty, settlement reconstruction (editorial text only) · Old Tsybli, photo and licence (editorial text only) · [Bazhan, 2023](https://doi.org/10.15407/kraieznavstvo2023.03-04.147) · [Dnipro museum, Sirko](https://www.museum.dp.ua/uk/sirco_12/) · [Koval-Fuchylo, 2020](https://nz.lviv.ua/archiv/2020-6/20.pdf) · `11-klas-istoriya-ukr-gisem-2024_s0118`
 
 Read upstream to downstream on the map, then by filling date on the timeline. Dnipro filled in 1931–34 and again in 1947–51, Kakhovka from 1955, Kremenchuk in 1959–61, Kamianske in 1963–64, Kyiv in 1964–66 and Kaniv in 1974–76. Hydrological tables sometimes begin a year later. Texty mapped 232 affected settlements. That total includes evacuation and partial loss. It is not a census of completely submerged villages. [Khrystiuk, 2024, table p. 101](https://uacademic.info/download/file/0524U000358/%D0%94%D0%B8%D1%81%D0%B5%D1%80%D1%82%D0%B0%D1%86%D1%96%D1%8F_%D0%A5%D1%80%D0%B8%D1%81%D1%82%D1%8E%D0%BA.pdf#page=101)
+
+**What counted as a loss?** · Read the Soviet decree of 20 September 1950 authorizing Kakhovka against the homes lost in Dovzhenko’s screenplay *Poem of the Sea*. Compare the screenplay with the record of Ivan Sirko’s reburial in November 1967. A grave moved when threatened by water and a flooded Sich are different things to put on a timeline.
+
+**Five village records** · Keep these names in the editorial record so the accounts can be located. Omit them from the lesson. In Tarasovychi, Halyna Hrymych describes childhood before flooding (Duliby, 2013). In Zarubyntsi, Hrynevych recalls the return to an empty home (Sloboda, Ukraïner, 2021/24). At Staryi Orlyk, Nelia Babenko saw resettlement from the census commission (Bulanova, 2024). At Voinska Hreblia, compare Oleksandra Slabko’s memories of looms with Svitlana Sliusarenko’s family account of rebuilding streets (Suspilne Poltava, 2026). At Novovorontsovka, Tamara Kostiantynivna remembers neighbours building walls together (Antypenko, Suspilne, 2026). Distinguish recollection, inherited memory and the census record. Omit links, family details and present locations.
 
 <a id="l10-12"></a>
 
 ### 10.12 · The premiere at Ukraina cinema
 
-In Kyiv on 4 September 1965 Dziuba spoke about arrests as the audience gathered for Parajanov’s Shadows of Forgotten Ancestors. Follow the Sixtiers from art and poetry into protest and the reaction to Honchar’s Sobor in 1968.
+In Kyiv on 4 September 1965 Dziuba spoke about arrests as the audience gathered for Parajanov’s Shadows of Forgotten Ancestors. Follow the Sixtiers from art and poetry into protest and the reaction to Honchar’s Sobor in 1968. In a later literary return to the past, compare the legendary singer Marusia Churai with Lina Kostenko’s verse novel. What can a novel establish about the time of its writing?
 
 **On the page** · Cinema, poster and stained-glass records. A cultural thaw did not secure freedom of speech. **Then and now** · the Ukraina cinema in Kyiv.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0165` · `11-klas-istoriya-ukr-gisem-2024` `s0152` · `11-klas-istoriya-ukr-gisem-2024` `s0177` · [Film catalogue](https://dovzhenkocentre.org/top-100/tini-zabutyh-predkiv/) · Realna Istoriia, viewing lead `ext-realna_istoria-151`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0165` · `11-klas-istoriya-ukr-gisem-2024` `s0152` · `11-klas-istoriya-ukr-gisem-2024` `s0177` · [Film catalogue](https://dovzhenkocentre.org/top-100/tini-zabutyh-predkiv/) · Realna Istoriia, viewing lead `ext-realna_istoria-151` · [Churai and the literary sources](people.md#b410)
 
 <a id="l10-12a"></a>
 
@@ -1724,11 +1728,11 @@ In 1964 Alla Horska and fellow artists made a stained-glass tribute to Shevchenk
 
 ### 10.13 · The second wave of arrests
 
-Follow a family’s school-language choices after 1958 into the restrictions that favoured Russian. In 1972 arrests tore through circles of writers and translators in Kyiv and Lviv. Compare Shelest’s removal and Shcherbytskyi’s leadership with classroom policy through the 1980s.
+Follow a family’s school-language choices after 1958 into the restrictions that favoured Russian. In 1972 arrests tore through circles of writers and translators in Kyiv and Lviv. Compare Shelest’s removal and Shcherbytskyi’s leadership with classroom policy through the 1980s. Trace what the Ukrainian SSR party leadership did under Petro Shelest and Volodymyr Shcherbytskyi. Who exercised power within the republic?
 
 **On the page** · School registers and confiscated publications. Formal choice could mask systemic Russification. **Then and now** · a school in Kyiv or Lviv.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0152` · `11-klas-istoriya-ukr-gisem-2024` `s0151` · `11-klas-istoriya-ukr-hlibovska-2024_s0569` · `uni-istoriya-bushyn-hurzhii-2016_s0496`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0152` · `11-klas-istoriya-ukr-gisem-2024` `s0151` · `11-klas-istoriya-ukr-hlibovska-2024_s0569` · `uni-istoriya-bushyn-hurzhii-2016_s0496` · `11-klas-istoriya-ukr-hlibovska-2024_s0210` · `11-klas-istoriya-ukr-hlibovska-2024_s0212`
 
 <a id="l10-13a"></a>
 
@@ -1744,11 +1748,11 @@ In Kyiv and Lviv in the 1960s and 1970s, a text could circulate through apartmen
 
 ### 10.14 · A petition for home
 
-From the easing of restrictions in 1956 through petitions in Central Asia and demonstrations in Moscow, follow Mustafa Dzhemilev and fellow Crimean Tatars seeking return. End with delegates choosing representatives in Crimea in 1991.
+From the easing of restrictions in 1956 through petitions in Central Asia and demonstrations in Moscow, follow Mustafa Dzhemilev and fellow Crimean Tatars seeking return. Follow Petro Hryhorenko’s advocacy for the movement and his work with the Ukrainian Helsinki Group. End with delegates choosing representatives in Crimea in 1991.
 
 **On the page** · Petition signatures and a family’s return route. Restoration of residence took organizing over decades. **Then and now** · a family’s route home to Crimea.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0225` · `11-klas-istoriya-ukr-hlibovska-2024` `s0136` · [Mejlis account of the Qurultay](https://qtmm.org/pro-kurultaj/) · `11-klas-istoriya-ukr-gisem-2024_s0165` · `11-klas-istoriya-ukr-hlibovska-2024_s0447`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0225` · `11-klas-istoriya-ukr-hlibovska-2024` `s0136` · Mejlis account of the Qurultay (editorial text only) · `11-klas-istoriya-ukr-gisem-2024_s0165` · `11-klas-istoriya-ukr-hlibovska-2024_s0447` · `11-klas-istoriya-ukr-hlibovska-2024_s0253` · `11-klas-istoriya-ukr-hlibovska-2024_s0241` · `11-klas-istoriya-ukr-hlibovska-2024_s0307`
 
 <a id="l10-15"></a>
 
@@ -1764,11 +1768,11 @@ On 9 November 1976 in Kyiv Mykola Rudenko and colleagues announced the Ukrainian
 
 ### 10.15a · A war ordered elsewhere
 
-Between 1979 and 1989 Soviet authorities sent people from Ukraine to war in Afghanistan. Read the military totals beside a Ukrainian family’s record of service and trace the 1989 withdrawal. What can one letter tell us that a total cannot?
+In 1979 the Soviet leadership sent troops into Afghanistan. Follow the service of conscripts from Ukraine through the end of the withdrawal in 1989. What does a memorial in Ukraine tell us about the cost of the war, and whose losses are absent?
 
-**On the page** · Historical map, memorial and a letter with documented provenance. Identify the Soviet decision and leave room for Afghan civilian experience. **Then and now** · a local memorial in Ukraine.
+**On the page** · Compare a dated map with the Institute of National Memory’s estimate of Ukrainians who served. Explain why this count cannot measure the losses of Afghan civilians. **Then and now** · a local memorial in Ukraine, without identifying living veterans.
 
-**How we know** · O. Hisem and O. Martyniuk, History of Ukraine, grade 11 (2024), §16, p. 139 · Hlibovska et al., History of Ukraine, grade 11 (2024), p. 183
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0189` · [UINP, remembering the war in Afghanistan, 1979–89](https://www.uinp.gov.ua/pres-centr/anonsy-podiy/kruglyy-stil-yak-nam-pamyataty-viynu-v-afganistani) · [UINP, the withdrawal](https://uinp.gov.ua/istorychnyy-kalendar/lyutyy/15/1989-zavershennya-vyvedennya-radyanskyh-viysk-iz-afganistanu)
 
 <a id="l10-16"></a>
 
@@ -1778,7 +1782,7 @@ After the reactor exploded on 26 April 1986 at Chornobyl, residents waited until
 
 **On the page** · Evacuation audio, bus photograph and historical exclusion zone. Political openness did not guarantee prompt warning. **Then and now** · Prypiat’s streets in dated views.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0189` · `11-klas-istoriya-ukr-hlibovska-2024` `s0389` · [Audiovisual archive exhibition](https://tsdaea.archives.gov.ua/Publications/2024/chornobyl/)
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0189` · `11-klas-istoriya-ukr-hlibovska-2024` `s0389` · Audiovisual archive exhibition (editorial text only)
 
 <a id="l10-17"></a>
 
@@ -1788,7 +1792,7 @@ At Makiivka on 15 July 1989 miners stopped work. Follow demands about working co
 
 **On the page** · Mine entrance in archival photographs and strike demands. The east had its own civic movements. **Then and now** · the Makiivka miners’ gathering.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0366` · `11-klas-istoriya-ukr-hlibovska-2024` `s0367` · [Donetsk Oblast archival exhibition](https://dn.archives.gov.ua/do-nezalezhnosti-kriz-chas/)
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0366` · `11-klas-istoriya-ukr-hlibovska-2024` `s0367` · Donetsk Oblast archival exhibition (editorial text only)
 
 <a id="l10-18"></a>
 
@@ -1798,7 +1802,7 @@ Listen to the September 1989 Chervona Ruta festival in Chernivtsi. Follow the la
 
 **On the page** · Concert programme, audio and law. A public stage and an enforceable language right are different gains. **Then and now** · the festival setting in Chernivtsi.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0212` · [UINP festival chronology](https://uinp.gov.ua/index.php/istorychnyy-kalendar/veresen/17/1989-v-chernivcyah-startuvav-pershyy-festyval-ukrayinskoyi-suchasnoyi-pisni-chervona-ruta)
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0212` · UINP festival chronology, 1989 (editorial text only)
 
 Date both gatherings to September 1989. Show the dates in order on the timeline even though the story opens at the festival.
 
@@ -1820,7 +1824,7 @@ On 21 January 1990 people joined hands from Ivano-Frankivsk through Lviv to Kyiv
 
 **On the page** · Street photographs and the route through Stryi. Distinguish the day of the chain from the anniversary itself. **Then and now** · one point on the chain between Ivano-Frankivsk and Kyiv.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0373` · [Suspilne Mediateka](https://mediateka.suspilne.media/media/103) · `11-klas-istoriya-ukr-hlibovska-2024_s0377` · `11-klas-istoriya-ukr-gisem-2024_s0216`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0373` · Suspilne Mediateka, item 103 (editorial text only) · `11-klas-istoriya-ukr-hlibovska-2024_s0377` · `11-klas-istoriya-ukr-gisem-2024_s0216`
 
 <a id="l10-20"></a>
 
@@ -1830,11 +1834,11 @@ On 2 October 1990 students from Kyiv and Lviv pitched tents on Kyiv’s October 
 
 **On the page** · Tents, the second camp at parliament on 16 October, Resolution 402-XII and the 23 October vote removing Masol. Ending the strike did not implement every demand. **Then and now** · the square later named Maidan Nezalezhnosti.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0216` · `11-klas-istoriya-ukr-hlibovska-2024` `s0375` · [Maidan Museum](https://www.maidanmuseum.org/uk/node/16) · `11-klas-istoriya-ukr-hlibovska-2024_s0377` · `11-klas-istoriya-ukr-gisem-2024_s0216`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0216` · `11-klas-istoriya-ukr-hlibovska-2024` `s0375` · Maidan Museum, item 16 (editorial text only) · `11-klas-istoriya-ukr-hlibovska-2024_s0377` · `11-klas-istoriya-ukr-gisem-2024_s0216`
 
 Place the five demands beside the actual clauses. Ask why workers supported the second camp, which decisions parliament deferred and why the students ended the strike before the resignation vote.
 
-[static.rada.gov.ua](https://static.rada.gov.ua/zakon/skl1/BUL12/171090_18.htm) · [Resolution 402-XII](https://docs.dtkt.ua/doc/402-12) · [UINP chronology](https://www.uinp.gov.ua/index.php/informaciyni-materialy/vchytelyam/metodychni-rekomendaciyi/postaly-za-a-ne-proty-do-richnyci-revolyuciyi-na-graniti-2-17-zhovtnya-1990-roku)
+[static.rada.gov.ua](https://static.rada.gov.ua/zakon/skl1/BUL12/171090_18.htm) · [Resolution 402-XII](https://docs.dtkt.ua/doc/402-12) · UINP chronology (editorial text only)
 
 <a id="l10-21"></a>
 
@@ -1844,7 +1848,7 @@ Start in Crimea in January 1991 with the autonomy referendum. In August a failed
 
 **On the page** · Ballot facsimiles and regional returns. Support for autonomy cannot be substituted for a vote against independence. **Then and now** · a polling place and the historical ballot.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0381` · `11-klas-istoriya-ukr-hlibovska-2024` `s0136` · [Mejlis account of the Qurultay](https://qtmm.org/pro-kurultaj/) · `11-klas-istoriya-ukr-gisem-2024` `s0229` · [Suspilne parliamentary footage](https://mediateka.suspilne.media/media/131)
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0381` · `11-klas-istoriya-ukr-hlibovska-2024` `s0136` · Mejlis account of the Qurultay (editorial text only) · `11-klas-istoriya-ukr-gisem-2024` `s0229` · Suspilne parliamentary footage, item 131 (editorial text only)
 
 <a id="era-11"></a>
 
@@ -1870,37 +1874,37 @@ Inside the Verkhovna Rada on 24 August 1991 follow the independence text to its 
 
 **On the page** · Facsimile, recorded session and return by region. The vote preceded the agreements dissolving the Soviet Union. **Then and now** · the parliamentary chamber in Kyiv.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0229` · [Contemporary parliamentary footage](https://mediateka.suspilne.media/media/131) · `11-klas-istoriya-ukr-hlibovska-2024_s0381` · [UINP referendum dossier](https://www.uinp.gov.ua/index.php/informaciyni-materialy/muzeynykam/informaciyni-materialy-ukrayinskogo-instytutu-nacionalnoyi-pamyati-do-30-richchya-vseukrainskogo-referendumu-1-grudnya-1991-roku) · [holodomor-era.history.org.ua](https://holodomor-era.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=2.19.+4&Z21ID=) · `11-klas-istoriya-ukr-hlibovska-2024_s0380` · [TsDAVO exhibition](https://old.archives.gov.ua/Sections/15r-V_Ref/)
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0229` · Contemporary parliamentary footage, item 131 (editorial text only) · `11-klas-istoriya-ukr-hlibovska-2024_s0381` · UINP referendum dossier (editorial text only) · [holodomor-era.history.org.ua](https://holodomor-era.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=2.19.+4&Z21ID=) · `11-klas-istoriya-ukr-hlibovska-2024_s0380` · TsDAVO exhibition (editorial text only)
 
 <a id="l11-3"></a>
 
 ### 11.3 · The first recognitions
 
-From the November 1991 declaration of minority rights follow messages from Warsaw and Ottawa on 2 December. The armed forces law followed on 6 December, the Viskuli and Alma-Ata agreements on 8 and 21 December, and state symbols by February 1992. Meet the government in exile handing over its mandate that August.
+From the November 1991 declaration of minority rights follow messages from Warsaw and Ottawa on 2 December. The armed forces law followed on 6 December, the Viskuli and Alma-Ata agreements on 8 and 21 December, and state symbols by February 1992. In 1992 Mykola Plaviuk handed the UNR government-in-exile’s authority and insignia to Leonid Kravchuk. What did that ceremony add to diplomatic recognition?
 
 **On the page** · Diplomatic documents, flags and handover photograph. Recognition followed a Ukrainian decision. **Then and now** · the handover in Kyiv.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0237` · [Declaration No. 1771-XII, text](https://zakononline.ua/documents/show/154596___154596) · `11-klas-istoriya-ukr-hlibovska-2024_s0381` · [UINP chronology of recognition and dissolution](https://www.uinp.gov.ua/index.php/informaciyni-materialy/muzeynykam/informaciyni-materialy-ukrayinskogo-instytutu-nacionalnoyi-pamyati-do-30-richchya-vseukrainskogo-referendumu-1-grudnya-1991-roku) · `11-klas-istoriya-ukr-gisem-2024_s0221` · [history.org.ua](https://history.org.ua/LiberUA/978-966-02-4859-5/978-966-02-4859-5.pdf#page=149)
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0237` · [Declaration No. 1771-XII, text](https://zakononline.ua/documents/show/154596___154596) · `11-klas-istoriya-ukr-hlibovska-2024_s0381` · [UINP chronology of recognition and dissolution](https://www.uinp.gov.ua/index.php/informaciyni-materialy/muzeynykam/informaciyni-materialy-ukrayinskogo-instytutu-nacionalnoyi-pamyati-do-30-richchya-vseukrainskogo-referendumu-1-grudnya-1991-roku) · `11-klas-istoriya-ukr-gisem-2024_s0221` · [history.org.ua](https://history.org.ua/LiberUA/978-966-02-4859-5/978-966-02-4859-5.pdf#page=149) · [UINP, the government in exile](https://unr.uinp.gov.ua/photohistory/zavershalniy-etap-ta-uryad-v-ekzili/uryad-v-ekzili)
 
 <a id="l11-4"></a>
 
 ### 11.4 · The miners come back to the square
 
-Prices outran wages in the early 1990s. In June 1993 Donetsk miners took economic and political demands into the square. Follow the crisis through parliamentary elections in March 1994 and the presidential runoff of 10 July that brought Kuchma to office.
+Prices outran wages in the early 1990s. In June 1993 Donetsk miners took economic and political demands into the square. Follow the crisis through parliamentary elections in March 1994 and the presidential runoff of 10 July that brought Kuchma to office. Follow privatization into the mid-1990s. Compare the promise of widely shared ownership with the rise of regional groups able to influence national politics.
 
 **On the page** · Wage slip, price list and election returns. The change of president came through ballots. **Then and now** · a wage protest in Donetsk.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0426` · `uni-istoriya-bushyn-hurzhii-2018_s0530` · [Election law No. 3470-XII](https://docs.dtkt.ua/doc/3470-12) · [Svoboda, 11 June 1993, no. 110, front page](https://archive.svoboda-news.com/wp-content/uploads/Svoboda-1993-110.pdf#page=1)
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0426` · `uni-istoriya-bushyn-hurzhii-2018_s0530` · [Election law No. 3470-XII](https://docs.dtkt.ua/doc/3470-12) · [Svoboda, 11 June 1993, no. 110, front page](https://archive.svoboda-news.com/wp-content/uploads/Svoboda-1993-110.pdf#page=1) · [ESU 76415](https://esu.com.ua/article-76415)
 
 <a id="l11-5"></a>
 
 ### 11.5 · What Budapest promised
 
-On 5 December 1994 in Budapest Ukraine joined the nonproliferation treaty as a non-nuclear-weapon state. Read the commitments of Russia, the United States and the United Kingdom beside the disarmament process. Which words did Russia violate?
+On 5 December 1994 in Budapest Ukraine joined the nonproliferation treaty as a non-nuclear-weapon state. Read the commitments of Russia, the United States and the United Kingdom beside the disarmament process. Which words did Russia violate? Separate weapons stationed in Ukraine, claims to ownership and operational control. Moscow retained launch control over the inherited intercontinental missiles. Ukraine’s potential to develop independent control is a separate historical question.
 
 **On the page** · Signature page and border clauses. Security assurances contained no automatic military response. **Then and now** · the signing in Budapest.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0461` · [Memorandum, paragraph 1](https://prometheus.ngo/docs/budapest-memorandum/) · `11-klas-istoriya-ukr-hlibovska-2024_s0409`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0461` · [Memorandum, paragraph 1](https://prometheus.ngo/docs/budapest-memorandum/) · `11-klas-istoriya-ukr-hlibovska-2024_s0409` · [Budjeryn, Ukraine and the NPT, on control of ICBMs](https://www.wilsoncenter.org/blog-post/ukraine-and-the-treaty-the-non-proliferation-nuclear-weapons)
 
 <a id="l11-6"></a>
 
@@ -1942,7 +1946,7 @@ After Kuchma’s 1999 re-election and the 2000 referendum on powers, Georgiy Gon
 
 **On the page** · Letter, memorial and dated demonstrations. Separate court findings from claims made about the recordings. **Then and now** · the public space of the Kyiv protests.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0251` · `11-klas-istoriya-ukr-hlibovska-2024_s0407` · [Suspilne chronology](https://suspilne.media/63149-20-rokiv-z-vikradenna-georgia-gongadze-hronika/) · [Gongadze’s letter, Ukrainska Pravda, 14 July](https://www.pravda.com.ua/articles/2000/07/14/2980837/) · `11-klas-istoriya-ukr-gisem-2024_s0253` · `11-klas-istoriya-ukr-hlibovska-2024_s0409`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0251` · `11-klas-istoriya-ukr-hlibovska-2024_s0407` · Suspilne chronology, item 63149 (editorial text only) · [Gongadze’s letter, Ukrainska Pravda, 14 July](https://www.pravda.com.ua/articles/2000/07/14/2980837/) · `11-klas-istoriya-ukr-gisem-2024_s0253` · `11-klas-istoriya-ukr-hlibovska-2024_s0409`
 
 <a id="l11-10"></a>
 
@@ -1966,7 +1970,7 @@ From late September to October 2003 Russian construction advanced toward Ukraine
 
 **On the page** · Dated aerial views of the island and official statements. Russian pressure on borders preceded 2014. **Then and now** · the line of the dam at Tuzla.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0467` · [Suspilne Crimea chronology](https://suspilne.media/amp/crimea/1414802-cej-den-v-istorii-krimu-29-veresna-2003-roku-rosia-pocala-buduvati-dambu-vid-tamani-do-tuzli/) · [Contemporary Ukrainska Pravda dispatch](https://www.pravda.com.ua/news/2003/10/23/2996084/) · `11-klas-istoriya-ukr-gisem-2024_s0253` · `11-klas-istoriya-ukr-hlibovska-2024_s0409`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0467` · Suspilne Crimea chronology, item 1414802 (editorial text only) · Ukrainska Pravda, 23 October 2003, item 2996084 (editorial text only) · `11-klas-istoriya-ukr-gisem-2024_s0253` · `11-klas-istoriya-ukr-hlibovska-2024_s0409`
 
 <a id="l11-12"></a>
 
@@ -1980,7 +1984,7 @@ After the 21 November 2004 runoff the announced result favoured Yanukovych. Foll
 
 The repeat runoff gave Yushchenko 51.99% and Yanukovych 44.20%. Compare the national result with votes for both candidates within individual regions. Do not reduce voters to two solid blocks.
 
-[CEC count](https://www.cvk.gov.ua/pls/vp2004/wp3002e3e.html) · [Archive exhibition](https://tsdahou.archives.gov.ua/arhiv-vystavkovyh-proyektiv/vystavkovi-proekty-czdago-ukrayiny/pomarancheva-revolyucziya-2004-roku/) · [Suspilne Mediateka, item 4995](https://mediateka.suspilne.media/media/4995)
+[CEC count](https://www.cvk.gov.ua/pls/vp2004/wp3002e3e.html) · Archive exhibition (editorial text only) · Suspilne Mediateka, item 4995 (editorial text only)
 
 <a id="l11-13"></a>
 
@@ -2000,7 +2004,7 @@ After the 2010 election Yanukovych extended Russian fleet basing under the Khark
 
 **On the page** · Signed terms and chamber record. A fleet lease did not authorize occupation. **Then and now** · the signing in Kharkiv.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0402` · [Maidan Museum, pre-2013 protest chronology, p. 18](https://maidanmuseum.org/sites/default/files/imce/informaciyno_metodychni_den_gidnosti_ta_svobody_2021_nmrg_0.pdf#page=18) · `11-klas-istoriya-ukr-gisem-2024_s0270` · [CEC 2010 runoff](https://cvk.gov.ua/pls/vp2010/wp3005191.html?PT001F01=701) · `11-klas-istoriya-ukr-hlibovska-2024`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0402` · Maidan Museum, pre-2013 protest chronology, p. 18 (editorial text only) · `11-klas-istoriya-ukr-gisem-2024_s0270` · [CEC 2010 runoff](https://cvk.gov.ua/pls/vp2010/wp3005191.html?PT001F01=701) · `11-klas-istoriya-ukr-hlibovska-2024`
 
 <a id="l11-15"></a>
 
@@ -2010,7 +2014,7 @@ Compare entrepreneurs at the Tax Maidan in 2010, language protesters at Kyiv’s
 
 **On the page** · Protest placards, festival programmes and four host cities. Civic mobilization began long before November 2013. **Then and now** · the Ukrainian House in Kyiv.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0402` · [Maidan Museum, pre-2013 protest chronology, p. 18](https://maidanmuseum.org/sites/default/files/imce/informaciyno_metodychni_den_gidnosti_ta_svobody_2021_nmrg_0.pdf#page=18) · `11-klas-istoriya-ukr-gisem-2024_s0295` · [ESU, Ruslana](https://esu.com.ua/article-54610) · `11-klas-istoriya-ukr-gisem-2024_s0270` · [Lesia Ukrainka Public Library dossier](https://lukl.kyiv.ua/ievro-2012-55/) · `11-klas-istoriya-ukr-hlibovska-2024`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0402` · Maidan Museum, pre-2013 protest chronology, p. 18 (editorial text only) · `11-klas-istoriya-ukr-gisem-2024_s0295` · [ESU, Ruslana](https://esu.com.ua/article-54610) · `11-klas-istoriya-ukr-gisem-2024_s0270` · [Lesia Ukrainka Public Library dossier](https://lukl.kyiv.ua/ievro-2012-55/) · `11-klas-istoriya-ukr-hlibovska-2024`
 
 Set the former metropolitan residence in Chernivtsi, listed by UNESCO in 2011, beside the stadiums that visitors saw in 2012. `11-klas-istoriya-ukr-gisem-2024_s0300` · `11-klas-istoriya-ukr-gisem-2024_s0270`
 
@@ -2032,7 +2036,7 @@ On 21 November 2013 the cabinet in Kyiv suspended preparations for the EU agreem
 
 **On the page** · Order, calendar and first public gathering. A decision to suspend preparations was not a signed treaty. **Then and now** · the square and the route to Vilnius.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0313` · [Maidan Museum, 21 November](https://maidanmuseum.org/uk/node/1679) · `11-klas-istoriya-ukr-hlibovska-2024_s0565` · [Order No. 905-р as published on 21 November](https://www.rbc.ua/ukr/news/kabmin-reshil-priostanovit-zaklyuchenie-soglasheniya-ob-assotsiatsii-21112013150700)
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0313` · Maidan Museum, 21 November, item 1679 (editorial text only) · `11-klas-istoriya-ukr-hlibovska-2024_s0565` · [Cabinet Order 905-r, 21 November 2013](https://zakon.rada.gov.ua/laws/show/905-2013-%D1%80#Text) · [Rada debate, 22 November](https://www.rada.gov.ua/news/Plenarni_zasidannya/85809.html)
 
 <a id="era-12"></a>
 
@@ -2048,9 +2052,7 @@ In Kyiv Berkut beat demonstrators on 30 November 2013. Compare gatherings in Lvi
 
 **On the page** · Bells, tower and regional squares, with a dated recording. An argument about Europe had widened into a fight over violence and rights. **Then and now** · St Michael’s bell tower.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0313` · [Lviv exhibition](https://suspilne.media/lviv/81450-u-lvovi-vidkrili-vistavku-pro-pocatok-evromajdanu/) · [Digital Maidan Archive, 21 and 30 November entries](https://digitalmaidan.org/history/history-maidan/hronologija-revoliuciji-gidnosti) · `uni-istoriya-bushyn-hurzhii-2016` `s0560` · [Maidan Museum, 11 December entry](https://maidanmuseum.org/uk/node/1268) · `5-klas-istoriya-schupak-2022_s0154` · `11-klas-istoriya-ukr-hlibovska-2024_s0564`
-
-[Lviv exhibition and photo credits](https://suspilne.media/lviv/81450-u-lvovi-vidkrili-vistavku-pro-pocatok-evromajdanu/)
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0313` · Suspilne Lviv, exhibition report 81450 (editorial text only) · Digital Maidan Archive, 21 and 30 November entries (editorial text only) · `uni-istoriya-bushyn-hurzhii-2016` `s0560` · Maidan Museum, 11 December, item 1268 (editorial text only) · `5-klas-istoriya-schupak-2022_s0154` · `11-klas-istoriya-ukr-hlibovska-2024_s0564`
 
 <a id="l12-2"></a>
 
@@ -2060,7 +2062,7 @@ In December 2013 Serhii Nihoian, a young Ukrainian of Armenian heritage from Dni
 
 **On the page** · Recording, legislative text and street memorial. The museum and textbook disagree by a day on the filming. January deaths precede the February peak. **Then and now** · the memorial on Hrushevskoho Street.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0313` · `11-klas-istoriya-ukr-hlibovska-2024` `s0503` · [Maidan Museum, biography and commemoration](https://maidanmuseum.org/uk/node/1822) · `5-klas-istoriya-schupak-2022_s0154` · `11-klas-istoriya-ukr-hlibovska-2024_s0564`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0313` · `11-klas-istoriya-ukr-hlibovska-2024` `s0503` · Maidan Museum, biography and commemoration, item 1822 (editorial text only) · `5-klas-istoriya-schupak-2022_s0154` · `11-klas-istoriya-ukr-hlibovska-2024_s0564`
 
 <a id="l12-3"></a>
 
@@ -2070,9 +2072,9 @@ On Instytutska in Kyiv flowers marked where people had been killed. Return from 
 
 **On the page** · North Star. Walk the memorial alley on a historical map beside the square and parliament. The toll on 20 February, the commemorative roll and state awards count different things. **Then and now** · the Alley of the Heavenly Hundred.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0572` · [Rada, 22 February 2014 notice, preamble](https://www.rada.gov.ua/news/Povidomlennya/87969.html) · `11-klas-istoriya-ukr-gisem-2024` `s0321` · `5-klas-istoriya-schupak-2022_s0154` · `11-klas-istoriya-ukr-hlibovska-2024_s0564` · [Maidan Museum, song program](https://www.maidanmuseum.org/uk/node/2767)
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0502` · [Rada, 22 February 2014 notice, preamble](https://www.rada.gov.ua/news/Povidomlennya/87969.html) · `11-klas-istoriya-ukr-gisem-2024` `s0321` · `5-klas-istoriya-schupak-2022_s0154` · `11-klas-istoriya-ukr-hlibovska-2024_s0564` · Maidan Museum, song program, item 2767 (editorial text only)
 
-Begin by returning to Nihoian’s voice. Name Mykhailo Zhyznevskyi and Yurii Verbytskyi alongside him, without treating three different deaths as one event. Place the song Plyve kacha beside the flowers. Hlibovska counts 48 deaths on 20 February. Hisem gives 107 in a broader commemorative account. Print the scope with each figure and date any list used. [Maidan Museum biography](https://maidanmuseum.org/uk/node/1796) · [Maidan Museum biography](https://maidanmuseum.org/uk/node/1779) · `11-klas-istoriya-ukr-hlibovska-2024` `s0502` · `11-klas-istoriya-ukr-gisem-2024` `s0320`
+Begin by returning to Nihoian’s voice. Name Mykhailo Zhyznevskyi and Yurii Verbytskyi alongside him, without treating three different deaths as one event. Place the song Plyve kacha beside the flowers. Hlibovska counts 48 deaths on 20 February. Hisem gives 107 in a broader commemorative account. Print the scope with each figure and date any list used. Maidan Museum, biographies of Zhyznevskyi and Verbytskyi, items 1796 and 1779 (editorial text only) · `11-klas-istoriya-ukr-hlibovska-2024` `s0502` · `11-klas-istoriya-ukr-gisem-2024` `s0320`
 
 **After the story** · What does hearing the poem change about the way you read a name? Why might a family choose a song alongside a photograph? Which questions about responsibility remain after reading the parliamentary record?
 
@@ -2086,7 +2088,7 @@ On 26 February 2014 Crimean Tatars and other Ukrainians rallied in Simferopol. R
 
 **On the page** · Parliament exterior and UN Resolution 68/262 of 27 March. A vote under occupation cannot transfer sovereignty. **Then and now** · the parliament before the seizure.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0322` · [ppu.gov.ua](https://ppu.gov.ua/press-center/26-kvitnia-9-rokiv-zaborony-okupatsiynoiu-administratsiieiu-medzhlisu-v-krymu/) · `uni-istoriya-bushyn-hurzhii-2016` `s0565` · [UINP rally photograph, album p. 97](https://www.uinp.gov.ua/elektronni-vydannya/nezalezhnist-naykrashchyy-chas-fotoalbom/zavantazhyty-elektronnu-versiyu/nezalezhnist-naykrashchyy-chas-independence-prime-time1#page=97) · [ESU biography](https://esu.com.ua/article-77526)
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0322` · Presidential Representation in Crimea, 26 April, ninth anniversary of the ban on the Mejlis (editorial text only) · `uni-istoriya-bushyn-hurzhii-2016` `s0565` · UINP rally photograph, album p. 97 (editorial text only) · [ESU biography](https://esu.com.ua/article-77526)
 
 Follow Reshat Ametov’s solitary protest and abduction on 3 March. Distinguish the statutory start of aggression on 19 February from the official occupation date and the later seizure of the legislature. [National memory law, article 1](https://zakon.rada.gov.ua/laws/show/4579-20)
 
@@ -2094,11 +2096,11 @@ Follow Reshat Ametov’s solitary protest and abduction on 3 March. Distinguish 
 
 ### 12.5 · When the buildings were seized
 
-In April 2014 follow the recapture of the Kharkiv administration and Russia-backed seizures in Donetsk and Luhansk regions. Separate the deadly violence and fire in Odesa on 2 May. Trace Ukrainian forces retaking Mariupol in June and Sloviansk in July.
+In April 2014 follow the recapture of the Kharkiv administration and Russia-backed seizures in Donetsk and Luhansk regions. Separate the deadly violence and fire in Odesa on 2 May. Trace Ukrainian forces retaking Mariupol in June and Sloviansk in July. Ask what Ukrainian authorities could have prevented and how they investigated the deaths.
 
 **On the page** · Historical city centres and civil records. Neither a uniform local revolt nor a single script explains these cities. **Then and now** · the flag returning to Sloviansk.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0520` · [UINP, 14 April entry](https://www.uinp.gov.ua/istorychnyy-kalendar/kviten/14/2014-oficiyno-ogolosheno-pro-pochatok-antyterorystychnoyi-operaciyi-na-shodi-ukrayiny) · `11-klas-istoriya-ukr-gisem-2024` `s0326` · [Kharkiv participant account](https://suspilne.media/kharkiv/120417-dopomogla-raptovist-ak-zvilnali-harkivsku-oda-spogadi-vinnickogo-aguaru/) · `11-klas-istoriya-ukr-hlibovska-2024_s0516` · `uni-istoriya-bushyn-hurzhii-2016_s0578` · Realna Istoriia, viewing lead `ext-realna_istoria-60`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0514` · `11-klas-istoriya-ukr-gisem-2024_s0326` · `11-klas-istoriya-ukr-gisem-2024_s0331` · [European Court of Human Rights, *Vyacheslavova and Others v. Ukraine*](https://www.echr.coe.int/w/judgment-concerning-ukraine-2?p_l_back_url=%2Fsearch%3Fq%3Dukraine%26sort%3DcreateDate-) · Suspilne Kharkiv, April 2014 administration chronology, report 120417 (editorial text only, omit participants and service details)
 
 <a id="l12-6"></a>
 
@@ -2108,7 +2110,7 @@ On 17 July 2014 flight MH17 was shot down over Donetsk region. Follow relatives 
 
 **On the page** · Flight path, reconstruction and memorial. A chain of evidence outweighs competing unsourced scenarios. **Then and now** · the memorial to passengers and crew.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0520` · [UINP, 14 April entry](https://www.uinp.gov.ua/istorychnyy-kalendar/kviten/14/2014-oficiyno-ogolosheno-pro-pochatok-antyterorystychnoyi-operaciyi-na-shodi-ukrayiny) · `11-klas-istoriya-ukr-gisem-2024` `s0332` · [Dutch verdict](https://suspilne.media/318650-sprava-mh17-sud-v-gaazi-ogolosiv-virok-obvinuvacenim/) · `11-klas-istoriya-ukr-hlibovska-2024_s0516` · `uni-istoriya-bushyn-hurzhii-2016_s0578`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0332` · Dutch verdict, item 318650 (editorial text only) · `uni-istoriya-bushyn-hurzhii-2016_s0578`
 
 <a id="l12-7"></a>
 
@@ -2118,7 +2120,7 @@ In August 2014 regular Russian intervention encircled Ukrainian forces. On 29 Au
 
 **On the page** · Museum object and remembrance ceremony. State the period each casualty count covers and identify Russian forces. **Then and now** · a museum object from the withdrawal.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0520` · [UINP, 14 April entry](https://www.uinp.gov.ua/istorychnyy-kalendar/kviten/14/2014-oficiyno-ogolosheno-pro-pochatok-antyterorystychnoyi-operaciyi-na-shodi-ukrayiny) · `11-klas-istoriya-ukr-hlibovska-2024` `s0572` · `11-klas-istoriya-ukr-gisem-2024` `s0331` · [Maidan Museum, Paslavskyi](https://www.maidanmuseum.org/uk/node/811) · `11-klas-istoriya-ukr-hlibovska-2024_s0516` · `uni-istoriya-bushyn-hurzhii-2016_s0578`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0331` · Maidan Museum, Paslavskyi, item 811 (editorial text only) · `11-klas-istoriya-ukr-hlibovska-2024_s0516`
 
 Return to the volunteer Marko Paslavskyi, killed at Ilovaisk, through the Maidan Museum record. Keep the date of the withdrawal separate from the span of a casualty report.
 
@@ -2130,7 +2132,7 @@ From May 2014 to January 2015 defenders known as the Cyborgs held the airport th
 
 **On the page** · Tower before and after and monitor reports. Show why accounts give 242 or 244 days and why signing did not end the fighting. **Then and now** · the airport tower in dated archival views.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0520` · [UINP, 14 April entry](https://www.uinp.gov.ua/istorychnyy-kalendar/kviten/14/2014-oficiyno-ogolosheno-pro-pochatok-antyterorystychnoyi-operaciyi-na-shodi-ukrayiny) · `11-klas-istoriya-ukr-hlibovska-2024` `s0572` · `11-klas-istoriya-ukr-gisem-2024` `s0403` · `11-klas-istoriya-ukr-hlibovska-2024` `s0498` · [UINP, oral-history collection](https://old.uinp.gov.ua/sites/default/files/war-2014-2018.pdf#page=13) · `11-klas-istoriya-ukr-hlibovska-2024_s0516` · `uni-istoriya-bushyn-hurzhii-2016_s0578`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0498` · `11-klas-istoriya-ukr-hlibovska-2024_s0520` · `11-klas-istoriya-ukr-gisem-2024_s0403` · UINP, war of 2014–18, p. 13 (editorial chronology only, omit names, units and oral histories)
 
 The Institute of National Memory gives 242 days and 23 January, Hlibovska gives 244 and 22 January. Show both conventions without inventing a reconciliation. Use May 2014–January 2015 in the story.
 
@@ -2138,11 +2140,11 @@ The Institute of National Memory gives 242 days and 23 January, Hlibovska gives 
 
 ### 12.9 · What a community can decide
 
-After the 2014 presidential election follow a local council through decentralization and the 2015 decommunization laws. Track a traveller from the two-stage EU Association Agreement of 2014 to visa-free short stays in 2017, then a voter to the 2019 transfer of power.
+After the 2014 election of Petro Poroshenko, follow a local council through decentralization and the 2015 decommunization laws. Track a traveller from the two-stage EU Association Agreement of 2014 to visa-free short stays in 2017, then a voter to Volodymyr Zelenskyy’s victory over Poroshenko in 2019.
 
 **On the page** · Municipal budgets, renamed street and passport rules. Local reform, association and EU membership are separate decisions. **Then and now** · the same street under two names.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0514` · [Ukrainian World Congress annual reports](https://www.ukrainianworldcongress.org/ua/richni-zviti-3/) · `11-klas-istoriya-ukr-hlibovska-2024` `s0572` · [Ukrainian government’s EU timeline, entries 11–16](https://eu-ua.kmu.gov.ua/integration/tajmlajn-shlyah-ukrayiny-do-yes/) · `11-klas-istoriya-ukr-hlibovska-2024` `s0522` · [Diia launch notice](https://diia.gov.ua/news/reliz-mobilnogo-zastosunku-diya) · `11-klas-istoriya-ukr-hlibovska-2024_s0572` · `11-klas-istoriya-ukr-gisem-2024`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0504` · `11-klas-istoriya-ukr-gisem-2024_s0355` · `11-klas-istoriya-ukr-hlibovska-2024_s0528` · `11-klas-istoriya-ukr-hlibovska-2024_s0522` · [Ukrainian government’s EU timeline, entries 11–16](https://eu-ua.kmu.gov.ua/integration/tajmlajn-shlyah-ukrayiny-do-yes/)
 
 <a id="l12-10"></a>
 
@@ -2152,9 +2154,7 @@ Begin with Jamala singing 1944 in Stockholm in 2016 and listen again through QIR
 
 **On the page** · Public recordings and the text of the law. A single national language does not erase the languages of Indigenous peoples. **Then and now** · the 2016 stage in Stockholm through programme art.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0351` · [Suspilne Culture on the 2016 contest](https://suspilne.media/culture/1213678-ce-bula-spravzna-zaruba-jamala-prigadala-nacionalnij-vidbir-na-evrobacenna-2016/) · `11-klas-istoriya-ukr-hlibovska-2024_s0572` · `11-klas-istoriya-ukr-gisem-2024`
-
-[Suspilne, national selection and family account](https://suspilne.media/culture/674974-vid-priznacenna-predstavnika-do-masstabnogo-sou-ak-zminivsa-nacvidbir-na-evrobacenna-z-2003-do-2024-roku/)
+**How we know** · [Law 2704-VIII, scope and public use](https://zakon.rada.gov.ua/laws/show/2704-19#Text) · Jamala, Eurovision final performance of *1944* (2016) and *QIRIM* album notes (2023), public work only
 
 <a id="l12-11"></a>
 
@@ -2164,7 +2164,7 @@ At the Kyiv council of December 2018 delegates formed the Orthodox Church of Ukr
 
 **On the page** · Council site, Tomos and earlier church act. Autocephaly did not make every congregation one body. **Then and now** · the council at Saint Sophia.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0572`
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0572` · `11-klas-istoriya-ukr-hlibovska-2024_s0522`
 
 Distinguish the council, signature and liturgical handover. Compare the image caption with the account in `11-klas-istoriya-ukr-gisem-2024` `s0353`.
 
@@ -2172,21 +2172,21 @@ Distinguish the council, signature and liturgical handover. Compare the image ca
 
 ### 12.12 · The battle for Kyiv
 
-On 24 February 2022 Russia widened its war to a full-scale invasion. Follow defenders and civilians through the defence of Kyiv to early April, with Chernihiv, Sumy and Kharkiv on the map. How did the attempted rapid capture of the capital fail?
+On 24 February 2022 Russia widened its war to a full-scale invasion. Follow defenders and civilians through the defence of Kyiv to early April, with Chernihiv, Sumy and Kharkiv on the map. How did the attempted rapid capture of the capital fail? Compare the wartime story of the Ghost of Kyiv with the Ukrainian Air Force’s correction. How does a collective emblem become a claim about a single pilot?
 
 **On the page** · Historical overview, public decrees and damaged civilian buildings. The war had already lasted eight years. **Then and now** · a civilian street in the Kyiv region.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Presidential decree 64/2022, article 1](https://www.president.gov.ua/documents/642022-41397) · `11-klas-istoriya-ukr-gisem-2024` `s0377` · [Suspilne’s Kharkiv-region retrospective](https://suspilne.media/567241-deokupacia-harkivsini-suspilne-rozpovidae-pro-rik-zvilnenna-ta-persij-kontrnastup-zsu-suspilne-i-videonovini/) · `11-klas-istoriya-ukr-gisem-2024_s0369` · `11-klas-istoriya-ukr-hlibovska-2024_s0536`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0369` · `11-klas-istoriya-ukr-hlibovska-2024_s0534` · [Presidential decree 64/2022, article 1](https://www.president.gov.ua/documents/642022-41397) · Air Force Command statement, 30 April 2022, reproduced by Ukrainska Pravda, article 7343195 (text only, omit personal details)
 
 <a id="l12-13"></a>
 
 ### 12.13 · Mariupol’s theatre
 
-On 16 March 2022 families sheltering at the drama theatre faced a Russian air strike. Follow the siege through civilian testimony and the later defence and evacuation at Azovstal. Stop where the witnesses’ knowledge stops.
+On 16 March 2022 a Russian strike hit the drama theatre where families had taken shelter. Trace the continuing defence at Azovstal and the May evacuation of civilians. Distinguish their passage from the later departure and captivity of defenders.
 
-**On the page** · Prewar theatre façade and survivor accounts without identifiers. Estimates of shelter occupants and deaths differ. **Then and now** · the prewar theatre square.
+**On the page** · Prewar theatre façade and an anonymized account from the UN commission. Estimates of shelter occupants and deaths differ. **Then and now** · the prewar theatre square.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Presidential decree 64/2022, article 1](https://www.president.gov.ua/documents/642022-41397) · [Suspilne, survivor interviews, opening and first interview](https://suspilne.media/282277-zvuk-litaka-lunae-svist-colovik-porad-zakrivae-mene-sobou-istorii-svidkiv-bombarduvanna-mariupolskogo-dramteatru/)
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0538` · `11-klas-istoriya-ukr-gisem-2024_s0379` · UN Commission of Inquiry, A/HRC/52/CRP.4, p. 41 (editorial text only) · UINP, 20 May 2022, chronology of the defence and departure from Azovstal (editorial text only) · ICRC, 3 May 2022, *Civilians leave Azovstal in safe passage operation* (aggregate text only)
 
 <a id="l12-14"></a>
 
@@ -2196,9 +2196,9 @@ In Bucha and Irpin in March–April 2022 investigators had to establish what hap
 
 **On the page** · Use a dated diagram, memorials and findings in words. The chronology refutes staging after withdrawal without displaying the dead. **Then and now** · a memorial in the Kyiv region.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Presidential decree 64/2022, article 1](https://www.president.gov.ua/documents/642022-41397) · [Suspilne, dated imagery and assessment](https://suspilne.media/225637-britanska-rozvidka-pidtverdila-so-tila-vbitih-u-buci-lezali-z-kinca-berezna/) · `11-klas-istoriya-ukr-hlibovska-2024_s0539` · `11-klas-istoriya-ukr-gisem-2024_s0372`
+**How we know** · Suspilne, 5 April 2022, reports 225627 and 225637 (graphic material, editorial text only, no links, previews or images) · `11-klas-istoriya-ukr-hlibovska-2024_s0539` · `11-klas-istoriya-ukr-gisem-2024_s0403`
 
-Use reports on torture under occupation and the mass burials at Izium with the source, place and period attached to each finding. Keep victims and witnesses unidentifiable. `11-klas-istoriya-ukr-gisem-2024_s0372`
+Use reports on torture under occupation and the mass burials at Izium with the source, place and period attached to each finding. Keep victims and witnesses unidentifiable. Suspilne Kharkiv, 23 September 2022, report 284930 (graphic material, editorial text only, no links or images).
 
 <a id="l12-15"></a>
 
@@ -2208,7 +2208,7 @@ In September 2022 Ukrainians liberated much of Kharkiv region. Follow the news s
 
 **On the page** · Historical regional shading and flag detail. The city and the entire oblast are different claims. **Then and now** · Freedom Square in Kherson.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Presidential decree 64/2022, article 1](https://www.president.gov.ua/documents/642022-41397) · `11-klas-istoriya-ukr-gisem-2024` `s0377` · [Suspilne’s Kharkiv-region retrospective](https://suspilne.media/567241-deokupacia-harkivsini-suspilne-rozpovidae-pro-rik-zvilnenna-ta-persij-kontrnastup-zsu-suspilne-i-videonovini/) · `11-klas-istoriya-ukr-hlibovska-2024` `s0552` · [Suspilne Kherson, protest account and photo credits](https://suspilne.media/amp/kherson/404462-persij-miting-proti-okupacii-rf-u-hersoni-ak-ce-bulo/) · `11-klas-istoriya-ukr-gisem-2024_s0369` · `11-klas-istoriya-ukr-hlibovska-2024_s0536`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0378` · `11-klas-istoriya-ukr-gisem-2024_s0377` · `11-klas-istoriya-ukr-gisem-2024_s0403`
 
 Return to the liberated Kharkiv region through the recovery of Volodymyr Vakulenko’s diary. Read a page with the story of Viktoriia Amelina’s search. Omit identifying details about surviving neighbours. [ESU 891165](https://esu.com.ua/article-891165) · occupation diary, Vivat, 2023 · PEN Ukraine essays and interviews · *Looking at Women, Looking at War*
 
@@ -2216,11 +2216,11 @@ Return to the liberated Kharkiv region through the recovery of Volodymyr Vakulen
 
 ### 12.16 · The Black Sea opens again
 
-In 2022 follow the defenders of Snake Island, the sinking of the Russian cruiser Moskva and the withdrawal of Russian forces from the island. Read the battle for the Black Sea into 2023 through the experience of Ukrainian port workers and merchant crews.
+In 2022 follow the defenders of Snake Island, the sinking of the Russian cruiser Moskva and the withdrawal of Russian forces from the island. Compare the UN-brokered Black Sea Grain Initiative with the Ukrainian sea corridor used by merchant crews shipping grain from Chornomorsk in September 2023. Use cargo records only.
 
 **On the page** · Archival island view and dated shipping totals. Sea access did not mean the threat had ended. **Then and now** · Snake Island in a historical view.
 
-**How we know** · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Presidential decree 64/2022, article 1](https://www.president.gov.ua/documents/642022-41397) · `11-klas-istoriya-ukr-gisem-2024_s0369` · `11-klas-istoriya-ukr-hlibovska-2024_s0536`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0376` · UINP, *We stood firm, we will win*, slide 21, Snake Island (editorial chronology only) · [UN, Black Sea Initiative](https://www.un.org/en/node/213260) · [Ukrinform, first grain shipment through the new corridor](https://www.ukrinform.ua/rubric-economy/3764282-perse-sudno-iz-ukrainskim-zernom-pribulo-do-tureccini-po-timcasovomu-koridoru.html)
 
 <a id="l12-17"></a>
 
@@ -2230,29 +2230,29 @@ In 2022–23 trace the records of displacement across occupied Ukraine, forced t
 
 **On the page** · Anonymized documents and aggregate displacement maps. A warrant is a procedural act, not a conviction. **Then and now** · an aggregate record of deportations with personal details removed.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0514` · [Ukrainian World Congress annual reports](https://www.ukrainianworldcongress.org/ua/richni-zviti-3/) · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Presidential decree 64/2022, article 1](https://www.president.gov.ua/documents/642022-41397) · `11-klas-istoriya-ukr-hlibovska-2024` `s0558` · [Zakarpattia evacuation retrospective](https://suspilne.media/uzhhorod/395228-cergi-na-kordonah-perepovneni-goteli-volonteri-ta-dobrovolci-ak-zapamatae-zakarpatta-persi-dni-vijni/) · `11-klas-istoriya-ukr-hlibovska-2024_s0539` · `11-klas-istoriya-ukr-gisem-2024_s0372`
+**How we know** · `11-klas-istoriya-ukr-gisem-2024_s0384` · `11-klas-istoriya-ukr-gisem-2024_s0386` · `11-klas-istoriya-ukr-gisem-2024_s0420` · [OHCHR, prisoners of war, Olenivka, p. 21](https://ukraine.un.org/sites/default/files/2024-06/23-03-24-ukraine-thematic-report-pows-en.pdf#page=21) · [ICC, warrants of 17 March 2023](https://www.icc-cpi.int/sites/default/files/2026-05/TheCourtToday-Eng.pdf#page=10)
 
-Date the Olenivka deaths to July 2022 and the warrants to March 2023. Read the Rada’s April 2022 statement on genocide as a parliamentary determination. Identify the body, standard and scope whenever citing a legal finding. `11-klas-istoriya-ukr-hlibovska-2024_s0539`
+Date the Olenivka deaths to the night of 28–29 July 2022 and the warrants to March 2023. Read the Rada’s April 2022 statement on genocide as a parliamentary determination. Identify the body, standard and scope whenever citing a legal finding. `11-klas-istoriya-ukr-hlibovska-2024_s0539`
 
 <a id="l12-18"></a>
 
 ### 12.18 · Keeping a city lit
 
-During Russian strikes on Ukraine’s power system from autumn 2022, follow repair workers and volunteers through an outage. Compare the cost for a household, a displaced family in Zakarpattia and a business adapting to the wartime economy.
+From October 2022 Russian strikes disrupted electricity, water and heating in Ukraine. Follow the consequences of an outage from the household to businesses trying to stay open. Which costs appear in the National Bank’s figures? Compare the needs of families displaced to Zakarpattia with the provision of public warming and charging points in Kyiv region.
 
 **On the page** · Historical outage notices, household objects and aggregate economic data. No infrastructure diagrams or locations. Civilian work is part of the war’s history. **Then and now** · a household object used during an outage.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0514` · [Ukrainian World Congress annual reports](https://www.ukrainianworldcongress.org/ua/richni-zviti-3/) · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Presidential decree 64/2022, article 1](https://www.president.gov.ua/documents/642022-41397) · `11-klas-istoriya-ukr-hlibovska-2024` `s0558` · [Zakarpattia evacuation retrospective](https://suspilne.media/uzhhorod/395228-cergi-na-kordonah-perepovneni-goteli-volonteri-ta-dobrovolci-ak-zapamatae-zakarpatta-persi-dni-vijni/) · `11-klas-istoriya-ukr-hlibovska-2024_s0539` · `11-klas-istoriya-ukr-gisem-2024_s0372`
+**How we know** · [UN Human Rights Monitoring Mission, 2 December 2022, p. 2](https://ukraine.un.org/sites/default/files/2022-12/ENG_2022-12-02%20HRMMU%20Three%20Month%20Update.pdf#page=2) · [NBU, December 2022, electricity shortages and production, p. 15](https://bank.gov.ua/admin_uploads/article/MM_2022-12.pdf?v=4#page=15) · `11-klas-istoriya-ukr-hlibovska-2024_s0558` · Suspilne Uzhhorod, retrospective 395228 and presidential office, Vyshhorod, notice 79437 (aggregate editorial text only)
 
 <a id="l12-19"></a>
 
 ### 12.19 · Kakhovka • Two directions of the water
 
-On 6 June 2023 Russian forces destroyed the occupied dam at Nova Kakhovka. Follow residents fleeing flooding downstream, then turn upstream where the reservoir drained. At Khortytsia museum staff documented anchors and pottery. What can a find say about the lost Great Meadow?
+On 6 June 2023 Russian forces destroyed the occupied dam at Nova Kakhovka. Follow residents fleeing flooding downstream, then turn upstream where the reservoir drained. At Khortytsia museum staff documented anchors and pottery. What can a find say about the lost Great Meadow? Distinguish the hollowed oak boat reported in June 2023 from the vessel examined in 2025. Both age estimates are provisional. At Pokrovske, the identification of masonry with the later stone Church of the Intercession awaits archaeological confirmation. The earlier Sich church was wooden.
 
 **On the page** · NASA overview, exposed stumps and a pre-breach Kamianka photograph. Distinguish cause, ecological damage and legal findings. Six intact fortresses did not emerge. **Then and now** · the river above and below Nova Kakhovka.
 
-**How we know** · [Suspilne Kherson, first resident interview](https://suspilne.media/kherson/647518-podia-2023-roku-pidriv-kahovskoi-ges-ta-jogo-naslidki-dla-hersonsini/) · [Truth Hounds and Project Expedite Justice](https://warcrimes.legalaid.gov.ua/index.php/items/show/144) · [NASA Terra/MODIS, August 2023](https://commons.wikimedia.org/wiki/File:Kakhovka_Reservoir_Drys_Up_(MODIS).jpg) · `11-klas-istoriya-ukr-gisem-2024_s0394` · [Khortytsia reserve finds](https://suspilne.media/zaporizhzhia/603253-za-malenkimi-fragmentami-bagato-istorii-aki-artefakti-znajsli-v-zaporizzi-pisla-obmilinna-dnipra/)
+**How we know** · Truth Hounds and Project Expedite Justice, item 144 (editorial text only) · [NASA Terra/MODIS, August 2023](https://commons.wikimedia.org/wiki/File:Kakhovka_Reservoir_Drys_Up_(MODIS).jpg) · `11-klas-istoriya-ukr-gisem-2024_s0394` · Hromadske Radio, 30 June 2023, and Suspilne Zaporizhzhia, reports 603253 and 1120030, on the two vessels and conservation. Suspilne Culture, report 508251, and Suspilne Dnipro, report 641414, on the exposed sites and the Pokrovske identification. Editorial text only, omit locations, photographs and interviewees.
 
 Use the public record of the breach together with hydrology and independent investigation. A seismic signal helps date an explosion. It cannot alone identify the perpetrator. Caption the satellite pair by month where the catalogue disagrees about the day. Do not publish find locations or invite visits to the exposed bed.
 
@@ -2264,16 +2264,16 @@ Follow volunteer networks from 2014 into the full-scale war and the experience o
 
 **On the page** · Aggregate relief records and accession documents. Candidacy and opening negotiations did not confer membership. **Then and now** · the public record of the Luxembourg talks.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0514` · [Ukrainian World Congress annual reports](https://www.ukrainianworldcongress.org/ua/richni-zviti-3/) · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Ukrainian government announcement, opening paragraph](https://eu-ua.kmu.gov.ua/news/ukrayina-ofitsijno-rozpochala-peremovyny-pro-vstup-z-yes/)
+**How we know** · `11-klas-istoriya-ukr-hlibovska-2024_s0558` · [Ukrainian World Congress annual reports](https://www.ukrainianworldcongress.org/ua/richni-zviti-3/) · `11-klas-istoriya-ukr-gisem-2024` `s0403` · [Ukrainian government announcement, opening paragraph](https://eu-ua.kmu.gov.ua/news/ukrayina-ofitsijno-rozpochala-peremovyny-pro-vstup-z-yes/)
 
 <a id="l12-21"></a>
 
 ### 12.21 · Cardboard outside parliament
 
-In Kyiv on 22–31 July 2025 protesters challenged restrictions on the independence of anti-corruption institutions. Follow the wording on a placard to the vote restoring independence. Close on the dated record of martial law in 2026 and leave the outcome of the war open.
+In Kyiv on 22–31 July 2025 protesters challenged restrictions on the independence of anti-corruption institutions. Follow a public demand to the vote restoring independence. Close on the dated record of martial law in 2026 and leave the outcome of the war open.
 
-**On the page** · Transcribed placard and roll call for bill 13533. Wartime civic agency continued. Remove personal identifiers. **Then and now** · the words on a placard beside the vote in Kyiv.
+**On the page** · Paraphrase of a demand and roll call for bill 13533. Wartime civic agency continued. Remove personal identifiers. **Then and now** · the demand beside the vote in Kyiv.
 
-**How we know** · `11-klas-istoriya-ukr-hlibovska-2024` `s0514` · [Ukrainian World Congress annual reports](https://www.ukrainianworldcongress.org/ua/richni-zviti-3/) · [Presidential decree 1060/2026, article 1](https://www.president.gov.ua/documents/10602026-62221) · [Suspilne, first Kyiv protest](https://suspilne.media/amp/kyiv/1073087-u-centri-kieva-vidbuvaetsa-piket-cerez-uhvalenna-vr-zakonoproektu-pro-obmezenna-povnovazen-nabu-i-sap/)
+**How we know** · Suspilne Kyiv, 22 July 2025, report 1073087 (editorial chronology only, paraphrase placards and omit images and names) · [Presidential decree 1060/2026, article 1](https://www.president.gov.ua/documents/10602026-62221)
 
 [Rada, 31 July plenary record](https://meeting.rada.gov.ua/work/vote/pz-20250731)
