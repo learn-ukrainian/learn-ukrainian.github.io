@@ -8,6 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from lu_machinery.review.reviewer_resolver import REVIEW_CANDIDATES
 
 from scripts.atlas import word_card_certification as cert
 from scripts.atlas import word_card_golden_set as gold
@@ -475,7 +476,14 @@ def native_inspection(root, monkeypatch, rows, frozen, selection_sha256, input_s
 
 # Two automated review seats from two families outside the fixture's author family (openai). The certifier
 # proves only the AGY reader for google; the second family is a test stand-in for a not-yet-proven reader.
-SEATS = (("engine-seat-google", "gemini-4-neon-high"), ("engine-seat-anthropic", "claude-opus-5-5"))
+# The anthropic seat is the release's Claude authority reviewer, whichever Claude model it names (#14203).
+_CLAUDE_REVIEWER = next(
+    candidate.concrete_model
+    for candidate in REVIEW_CANDIDATES.values()
+    if candidate.family == "anthropic" and candidate.quality_tier == "frontier_authority"
+    and candidate.transport == "native_claude"
+)
+SEATS = (("engine-seat-google", "gemini-4-neon-high"), ("engine-seat-anthropic", _CLAUDE_REVIEWER))
 
 
 def full_review(root, monkeypatch, packet, frozen, *, seats=SEATS, verdicts=None, skip=None, forged=None,

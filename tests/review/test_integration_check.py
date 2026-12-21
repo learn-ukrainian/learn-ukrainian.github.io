@@ -22,6 +22,7 @@ from lu_machinery.review import (
     findings_db,
     second_seat,  # the subjects record.py, fixloop.py and integration_check.py run the installed release
 )
+from lu_machinery.review.model_catalog import substitution_default_model
 
 from scripts.build.fresh import assemble
 from scripts.build.fresh import plan_manifest as pm
@@ -211,7 +212,8 @@ def test_prepare_writes_three_cards_with_exact_hashes_and_commands(prepared: tup
         assert manifest["kind"] == kind
         argv = one["dispatch"]
         assert Path(argv[1]).name == "dispatch.py"
-        assert argv[2:7] == ["dispatch", "--agent", "claude", "--model", "claude-sonnet-5-5"]
+        # The release's configured Claude review model, whichever it names (#14203).
+        assert argv[2:7] == ["dispatch", "--agent", "claude", "--model", substitution_default_model("claude")]
         assert argv[argv.index("--review-profile") + 1] == "ukrainian"
         assert not {"--review-access", "--review-attempt", "--review-id", "--attempt-id"} & set(argv)
         assert (

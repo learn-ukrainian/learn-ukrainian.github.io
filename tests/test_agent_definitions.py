@@ -31,4 +31,5 @@ def test_reserved_agent_frontmatter_pins_assigned_model(name: str, model: str) -
     assert body.strip()
     assert definition["model"] == model, f"{name} must pin its assigned model"
     catalog = yaml.safe_load((machinery_path("config/model_catalog.yaml")).read_text(encoding="utf-8"))
-    assert catalog["models"][definition["model"]].get("lifecycle", "active") == "active"
+    # A release may keep a pinned model as an explicit fallback (machinery #3160); retired pins still fail.
+    assert catalog["models"][definition["model"]].get("lifecycle", "active") in {"active", "fallback"}
