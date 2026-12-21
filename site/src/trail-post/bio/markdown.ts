@@ -352,8 +352,12 @@ function encodeMarkdownUrl(url: string): string {
   return url.trim().replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
 }
 
-function escapeLinkLabel(label: string): string {
-  return label.replace(/([[\]])/g, '\\$1');
+function escapeLinkLabel(label: string, escapePipes = false): string {
+  return escapePipes ? label.replace(/([\\[\]|])/g, '\\$1') : label.replace(/([\\[\]])/g, '\\$1');
+}
+
+function escapeTableCellText(text: string): string {
+  return text.replace(/([\\|])/g, '\\$1');
 }
 
 function resolveHref(rawHref: string | undefined): string | null {
@@ -412,12 +416,18 @@ function exerciseLabel(panel: ElementNode, controls: ReadonlyMap<string, Element
     .replace(/[\\`*_[\]<>~&#]/g, '\\$&');
 }
 
-function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption = false): string {
+function renderInlineNodes(
+  nodes: HtmlNode[],
+  inTableCell = false,
+  inFigcaption = false,
+  escapeTablePipes = false,
+): string {
   let out = '';
   for (let i = 0; i < nodes.length; i += 1) {
     const node = nodes[i];
     if (node.type === 'text') {
-      out += normalizeInlineWhitespace(node.value);
+      const normalized = normalizeInlineWhitespace(node.value);
+      out += escapeTablePipes ? escapeTableCellText(normalized) : normalized;
       continue;
     }
 
@@ -430,30 +440,42 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption 
       case 'strong':
       case 'b':
       case 'mark': {
-        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption);
+        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption, escapeTablePipes);
         out += wrapInlineMarker(inner, '**');
         break;
       }
       case 'em':
       case 'i': {
-        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption);
+        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption, escapeTablePipes);
         out += wrapInlineMarker(inner, '*');
         break;
       }
       case 'code': {
         const raw = extractRawText(node.children).trim();
-        if (raw) out += formatCodeSpan(raw);
+        if (raw) {
+          out += formatCodeSpan(escapeTablePipes ? escapeTableCellText(raw) : raw);
+        }
         break;
       }
       case 'q': {
-        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption).trim();
+        const inner = renderInlineNodes(
+          node.children,
+          inTableCell,
+          inFigcaption,
+          escapeTablePipes,
+        ).trim();
         if (!inner) break;
         const quoted = /^[«“"]/.test(inner) ? inner : `«${inner}»`;
         out += quoted;
         break;
       }
       case 'small': {
-        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption).trim();
+        const inner = renderInlineNodes(
+          node.children,
+          inTableCell,
+          inFigcaption,
+          escapeTablePipes,
+        ).trim();
         if (!inner) break;
         if (out.length > 0 && !/[\s(—–·]$/.test(out)) {
           out += ' — ';
@@ -464,7 +486,12 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption 
         break;
       }
       case 'span': {
-        const inner = renderInlineNodes(node.children, inTableCell, inFigcaption).trim();
+        const inner = renderInlineNodes(
+          node.children,
+          inTableCell,
+          inFigcaption,
+          escapeTablePipes,
+        ).trim();
         if (!inner) break;
         if (classes.has('when')) {
           out = out.trimEnd() + (out.trimEnd() ? ` (${inner})` : inner);
@@ -504,24 +531,25 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption 
         }
         if (url) {
           const fallback = (node.attrs.title || node.attrs['aria-label'] || url).trim();
-          const finalLabel = escapeLinkLabel(label || fallback);
+          const finalLabel = escapeLinkLabel(label || fallback, escapeTablePipes);
           out += `[${finalLabel}](${url})`;
         } else {
           const code = isFragmentLink(node) ? fragmentLabel(node) : '';
-          out += NOTE_CODES_RE.test(code) ? `[${code}]` : label.replace(/\s*↗$/, '').trim();
+          const plain = NOTE_CODES_RE.test(code) ? `[${code}]` : label.replace(/\s*↗$/, '').trim();
+          out += escapeTablePipes ? escapeTableCellText(plain) : plain;
         }
         break;
       }
       case 'div':
       case 'p': {
-        const inner = renderInlineNodes(node.children, inTableCell).trim();
+        const inner = renderInlineNodes(node.children, inTableCell, false, escapeTablePipes).trim();
         if (!inner) break;
         if (out.length > 0 && !/\s$/.test(out)) out += ' ';
         out += inner;
         break;
       }
       case 'button': {
-        const inner = renderInlineNodes(node.children, inTableCell).trim();
+        const inner = renderInlineNodes(node.children, inTableCell, false, escapeTablePipes).trim();
         if (!inner) break;
         let prevIndex = i - 1;
         while (prevIndex >= 0) {
@@ -539,7 +567,7 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption 
         break;
       }
       default: {
-        out += renderInlineNodes(node.children, inTableCell);
+        out += renderInlineNodes(node.children, inTableCell, false, escapeTablePipes);
         break;
       }
     }
@@ -585,7 +613,7 @@ function renderTable(table: ElementNode): string {
         if (cellNodes.length === 0) continue;
         const isHeader = inThead || cellNodes.every((c) => c.tag === 'th');
         const cells = cellNodes.map((cell) =>
-          renderInlineNodes(cell.children, true).replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|'),
+          renderInlineNodes(cell.children, true, false, true).replace(/\s+/g, ' ').trim(),
         );
         rows.push({ cells, isHeader });
       }

@@ -365,3 +365,31 @@ test('Markdown export preserves quote cards, glossary words, external links, and
     ].join('\n\n'),
   );
 });
+
+test('Markdown export escapes backslashes alongside brackets in link labels (defect class: bio_markdown_incomplete_link_label_backslash_escaping)', () => {
+  expect(htmlToMarkdown('<p><a href="https://example.org/x">a\\]b [c] d\\\\e</a></p>')).toBe(
+    '[a\\\\\\]b \\[c\\] d\\\\\\\\e](https://example.org/x)',
+  );
+});
+
+test('Markdown export escapes backslashes alongside pipes in table cells without double-escaping link labels (defect class: bio_markdown_incomplete_table_cell_backslash_escaping)', () => {
+  const tableHtml = [
+    '<table><thead><tr><th>Key</th><th>Value</th></tr></thead><tbody>',
+    '<tr><td>pipe</td><td>a|b and a\\|b and a\\\\|b</td></tr>',
+    '<tr><td>link</td><td><a href="https://example.org/t">x[y] and a\\|b</a></td></tr>',
+    '<tr><td>code</td><td><code>a|b and a\\|b</code></td></tr>',
+    '<tr><td>anchor</td><td><a href="#note">a\\|b</a></td></tr>',
+    '</tbody></table>',
+  ].join('');
+
+  expect(htmlToMarkdown(tableHtml)).toBe(
+    [
+      '| Key | Value |',
+      '| --- | --- |',
+      '| pipe | a\\|b and a\\\\\\|b and a\\\\\\\\\\|b |',
+      '| link | [x\\[y\\] and a\\\\\\|b](https://example.org/t) |',
+      '| code | `a\\|b and a\\\\\\|b` |',
+      '| anchor | a\\\\\\|b |',
+    ].join('\n'),
+  );
+});

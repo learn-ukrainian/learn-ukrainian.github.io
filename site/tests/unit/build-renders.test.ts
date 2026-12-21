@@ -106,17 +106,22 @@ const AUTHOR_PROSE_RES = [
 ];
 
 function parsePage(html: string): Document {
-  // Strip asset loaders before parsing and keep neighbouring text blocks apart.
-  const spaced = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/<link\b[^>]*>/gi, '')
-    .replace(/</g, ' <');
-  return new DOMParser().parseFromString(spaced, 'text/html');
+  // Parse with the HTML parser and drop asset loaders via DOM APIs.
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script, link').forEach((node) => node.remove());
+  return doc;
 }
 
 /** Text a reader sees: no comments, scripts, styles or attributes. */
 function visibleText(doc: Document): string {
   doc.querySelectorAll('script, style, template').forEach((node) => node.remove());
-  return (doc.body.textContent ?? '').replace(/\s+/g, ' ');
+  const parts: string[] = [];
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const text = walker.currentNode.nodeValue?.trim();
+    if (text) parts.push(text);
+  }
+  return parts.join(' ').replace(/\s+/g, ' ');
 }
 
 function propStrings(value: unknown): string[] {
@@ -333,6 +338,10 @@ describe('Astro build renders all pages', () => {
 
   it.each([
     ['a hidden VERIFY comment', '<p>Я знаю, де кафе.</p><!-- VERIFY: source="textbook" -->'],
+    [
+      'a script tag with a malformed end tag',
+      '<p>Я знаю, де кафе.</p><script>VERIFY</script foo="bar">',
+    ],
     ['a learner speaking in a dialogue', '<td>Learner: I am from Canada. I am learning Ukrainian.</td>'],
     ['advice addressed to the learner', '<p>You do not need to explain every ending. Make a plan for tomorrow.</p>'],
     ['a spelling note', '<p>Avoid the Russian-imperial spelling <b>Kiev</b>.</p>'],
