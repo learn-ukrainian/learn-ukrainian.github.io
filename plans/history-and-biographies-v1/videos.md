@@ -8,10 +8,6 @@ V numbers are the final components of Sources records `ext-realna_istoria-N`. Ti
 
 [Реальна історія Зеленого клину!](https://www.youtube.com/watch?v=LnqhbvsvYYM)
 
-### V004
-
-[Реальна історія і граф Розумовський у Краматорську](https://www.youtube.com/watch?v=GhBDgtu69x4)
-
 ### V007
 
 [Я побував у найвідоміших тюрмах нквс на заході України](https://www.youtube.com/watch?v=AGbKwHU-Bh4)
@@ -247,6 +243,10 @@ V numbers are the final components of Sources records `ext-realna_istoria-N`. Ti
 ### V113
 
 [Каральна психіатрія. Метод кремля. Реальна історія з Акімом Галімовим](https://www.youtube.com/watch?v=zyJiw1Y9bkk)
+
+### V114
+
+[Що ховає нащадок останнього гетьмана України? Реальна історія з Акімом Галімовим](https://www.youtube.com/watch?v=YlE21QdNUGA)
 
 ### V115
 

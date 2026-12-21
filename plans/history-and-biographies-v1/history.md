@@ -36,7 +36,7 @@ Whose work went into a burial mound, and who gets named by the finds?
 
 Who could trade, own land or speak for the port? Compare Olbia with the Greek settlements of Crimea.
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Ольвія) О́львія — найважливіша грецька колонія в Нижньому Побужжі, у дельті Гіпаніса (Бугу) та Борисфена (Дніпра), заснована вихідцями з Мілета в 647—646 р. до н. е.
+`594b4c4d_c0618` Ольбія (Ольвія, Бористен) -- давньогрецьке місто на Бузькому лимані недалеко від сучасного Очакова Миколаївської області.
 
 ### H004
 
@@ -68,7 +68,7 @@ Set the founding story beside the oldest inhabited layers. What can each date?
 
 What did tribute buy on the routes between steppe and river?
 
-`7-klas-istoria-ukr-hlibovska-2024_s0029` 964 року він вийшов із Києва в землі племінного союзу в’ятичів, які платили данину хозарам, і підкорив їх, приєднавши до Русі-України.
+`7-klas-istoria-ukr-hlibovska-2024_s0020` Хозари панували у причорноморських степах до Х століття і змушували слов’янські племінні союзи полян та сіверян виплачувати їм данину.
 
 ### H008
 
@@ -524,7 +524,7 @@ Read with [B018](people.md#b018) · [B029](people.md#b029).
 
 Read a raid from the boat, the captive’s route and the shore under attack.
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Морські_походи_запорозьких_козаків) Козаки дуже ретельно готувалися до морських походів.
+`8-klas-istoria-ukr-hlibovska-2025_s0123` У 1616 році козаки здобули Кафу (нині – Феодосія).
 
 Read with [B023](people.md#b023) · [S411](people.md#s411).
 
@@ -550,7 +550,7 @@ Use these links for later testimony, reception and family histories. Keep held e
 
 **Exemplar** [H058](history.md#h058). Leave the battlefield for the next council. Test who could actually collect tax or offer protection.
 
-Collate rival articles, registers, petitions, Jewish testimony, town losses and Crimean diplomacy. Give civilians their own chronology.
+Seek women’s letters, petitions and captivity accounts. Collate rival articles, registers, petitions, Jewish testimony, town losses and Crimean diplomacy. Give civilians their own chronology.
 
 Return to earlier lives through [B019](people.md#b019) · [B023](people.md#b023) · [B024](people.md#b024).
 
@@ -564,7 +564,7 @@ Earlier register — [all E04 lives](people.md#e04).
 
 Who promised land and protection to settlers, and what service was due?
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Слобідська_Україна) На заході межувала з Гетьманщиною, на півдні із Запорожжям та володіннями Кримського ханства, на сході з Доном, на півночі з Московщиною.
+`uni-istoriya-tantsiura-2014_s0289` Хоча п’ять слобідських полків очолювала полкова й сотенна старшина, але політично-адміністративну владу у Слобожанщині в основному здійснював від імені царського уряду воєвода Бєлгорода.
 
 Read with [B030](people.md#b030).
 
@@ -622,7 +622,7 @@ Where did a new government collect taxes and hear complaints?
 
 Read with [B032](people.md#b032) · [B033](people.md#b033).
 
-Additional research — [X31](additions.md#x31) · [X32](additions.md#x32) · [X34](additions.md#x34) · [X35](additions.md#x35).
+Additional research — [X31](additions.md#x31) · [X32](additions.md#x32) · [X34](additions.md#x34) · [X35](additions.md#x35) · [X44](additions.md#x44).
 
 [Trace the mandates on both banks](offices.md#mandates).
 
@@ -650,13 +650,15 @@ Read with [B035](people.md#b035) · [B036](people.md#b036).
 
 `ruina-i` · [V149](videos.md#v149)
 
-Why could a battlefield victory fail to settle who governed? Follow the rival councils.
+Why did peasants and poorer Cossacks rise in Poltava? Follow their grievances through the rival councils. Why could a battlefield victory fail to settle who governed?
+
+`8-klas-istoria-ukr-hlibovska-2025_s0195` Нехтування інтересами селян та козацької сіроми (бідноти) призвело до бунтів проти гетьмана.
 
 `8-klas-istoria-ukr-schupak-2025_s0200` 8 липня 1659 р. відбулася генеральна Конотопська битва, у якій перемогли козаки на чолі з І. Виговським.
 
 Read with [B037](people.md#b037) · [B038](people.md#b038) · [B039](people.md#b039).
 
-Additional research — [X09](additions.md#x09) · [X27](additions.md#x27) · [X28](additions.md#x28) · [X29](additions.md#x29) · [X30](additions.md#x30).
+Additional research — [X09](additions.md#x09) · [X27](additions.md#x27) · [X28](additions.md#x28) · [X29](additions.md#x29) · [X30](additions.md#x30) · [X36](additions.md#x36) · [X37](additions.md#x37) · [X48](additions.md#x48).
 
 [Trace the mandates on both banks](offices.md#mandates).
 
@@ -670,7 +672,7 @@ Who claimed the Right Bank as families crossed the river? Follow competing manda
 
 Read with [B042](people.md#b042) · [B043](people.md#b043) · [B044](people.md#b044) · [B045](people.md#b045).
 
-Additional research — [X10](additions.md#x10) · [X11](additions.md#x11) · [X12](additions.md#x12) · [X13](additions.md#x13) · [X14](additions.md#x14) · [X15](additions.md#x15) · [X16](additions.md#x16) · [X19](additions.md#x19) · [X20](additions.md#x20) · [X21](additions.md#x21) · [X25](additions.md#x25) · [X26](additions.md#x26) · [X36](additions.md#x36) · [X37](additions.md#x37) · [X42](additions.md#x42).
+Additional research — [X10](additions.md#x10) · [X11](additions.md#x11) · [X12](additions.md#x12) · [X13](additions.md#x13) · [X14](additions.md#x14) · [X15](additions.md#x15) · [X16](additions.md#x16) · [X19](additions.md#x19) · [X20](additions.md#x20) · [X21](additions.md#x21) · [X25](additions.md#x25) · [X26](additions.md#x26) · [X42](additions.md#x42) · [X47](additions.md#x47).
 
 [Trace the mandates on both banks](offices.md#mandates).
 
@@ -718,7 +720,7 @@ Use these links for later testimony, reception and family histories. Keep held e
 
 **Exemplar** [H065](history.md#h065). Follow the choice made at the Sich and return to what happened to the people who stayed.
 
-Compare council records, letters, treaties, property inventories and the testimony of those displaced. Read imperial measures through Ukrainian scholarship.
+Find women’s petitions, convent accounts and property cases. Compare council records, letters, treaties, property inventories and the testimony of those displaced. Read imperial measures through Ukrainian scholarship.
 
 Return to earlier lives through [B032](people.md#b032) · [B035](people.md#b035) · [B042](people.md#b042).
 
@@ -732,7 +734,7 @@ Earlier register — [all E05 lives](people.md#e05).
 
 Which decisions could still be made in a regimental town?
 
-`uni-istoriya-kalynichenko-olianych-2025_s0070` Коломацькі статті 1687 р. були підписані в м. Коломак новообраним гетьманом І. Мазепою (зі старшиною) і представниками московського уряду .
+`uni-istoriya-kalynichenko-olianych-2025_s0070` Коломацькі статті 1687 р. були підписані в м. Коломак новообраним гетьманом І. Мазепою (зі старшиною) і представниками московського уряду.
 
 Read with [B046](people.md#b046) · [B047](people.md#b047) · [B048](people.md#b048).
 
@@ -764,7 +766,13 @@ Read with [B049](people.md#b049).
 
 `ivan-mazepa-poltava` · [V079](videos.md#v079)
 
-Follow an army’s needs through Baturyn and Poltava. What did residents lose?
+Who ordered the destruction of Baturyn, who carried it out and what happened to the people inside? Reconstruct the killings before following the armies to Poltava. Test casualty estimates against archaeology.
+
+`e65c8b4f_c0090` На вістку про це, цар вислав Меншикова зруйнувати Батурин і звелів вибрати нового гетьмана в особі полковника Скоропадського.
+
+[Вікіпедія](https://uk.wikipedia.org/wiki/Батуринська_трагедія) Батуринська трагедія (також Батуринська різанина, Знищення Батурина московськими військами або Геноцид у Батурині) — каральні дії московських військ із захоплення і знищення столиці гетьмана Мазепи Батурина і його мешканців, що були проведені 2 листопада (13 листопада) 1708.
+
+`uni-istoriya-kalynichenko-olianych-2025_s0073` Полтавська битва (27 червня 1709 р.) між російськими і шведськими військами стала одним з вирішальних боїв Північної війни 1700 –1721 рр.
 
 [Вікіпедія](https://uk.wikipedia.org/wiki/Полтавська_битва) Полта́вська би́тва — битва між союзними військами Карла XII, гетьмана Івана Мазепи та Костя Гордієнка з одного боку, і московською армією Петра I з іншого.
 
@@ -794,7 +802,7 @@ Read with [B055](people.md#b055) · [B056](people.md#b056) · [B057](people.md#b
 
 ### H069
 
-`pavlo-polubotok` · [V027](videos.md#v027)
+`pavlo-polubotok` · [V027](videos.md#v027) · [V114](videos.md#v114)
 
 What did petitioners actually ask for? Separate the petition from the treasure legend.
 
@@ -802,13 +810,15 @@ What did petitioners actually ask for? Separate the petition from the treasure l
 
 Read with [B051](people.md#b051) · [B052](people.md#b052) · [B053](people.md#b053).
 
+Additional research — [X45](additions.md#x45).
+
 ### H070
 
 `danylo-apostol` · —
 
 How much authority could an election restore?
 
-[ЕІУ](https://history.org.ua/?termin=Apostol_D) АПОСТОЛ Данило Павлович (14(04).12.1654–29(17).01.1734) – військ. і держ. діяч України, гетьман (1727–34) Лівобережної України.
+`8-klas-istoria-ukr-schupak-2025_s0266` У 1727 р. в Глухові на гетьманство було обрано Данила Апостола (1727-1734 рр.).
 
 Read with [B052](people.md#b052).
 
@@ -880,9 +890,11 @@ Read with [A420](people.md#a420).
 
 `pivden-novorosiia` · [V104](videos.md#v104) · [V169](videos.md#v169)
 
-Whose ports and settlements disappear when a map starts with imperial renaming?
+What did Russia’s annexation of Crimea in 1783 mean for Crimean Tatar landholders and families who left? Which earlier settlements disappear under imperial place names?
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Коцюбіїв) Коцюбі́їв (також Ґаджибе́й тюрк. حَاجِی‌بَیْ Hacıbey, польськ. Cacybei, Cacubius) — історичне поселення (кам'яний замок, стоянка для суден і порт зі спорудами), що існувало у XV—XVIII століттях на півдні України, на березі Одеської затоки.
+`uni-istoriya-tantsiura-2014_s0320` У 1783 р. російські війська без бою зайняли весь Кримський півострів і приєднали його до володінь своєї імперії.
+
+`feaa5fa7_c0087 · Енциклопедія українознавства` За аналогією з назвою Малоросія з середини XVIII ст. починають вживати штучної назви Новоросія на означення території Південної України.
 
 Read with [B054](people.md#b054).
 
@@ -902,11 +914,11 @@ Use these links for later testimony, reception and family histories. Keep held e
 
 [B032](people.md#b032) · [B033](people.md#b033) · [B034](people.md#b034) · [B035](people.md#b035) · [B036](people.md#b036) · [B037](people.md#b037) · [B038](people.md#b038) · [B039](people.md#b039) · [B040](people.md#b040) · [B041](people.md#b041) · [B042](people.md#b042) · [B043](people.md#b043)
 
-[B044](people.md#b044) · [B045](people.md#b045) · [B410](people.md#b410) · [A418](people.md#a418) · [X33](additions.md#x33) · [X31](additions.md#x31) · [X32](additions.md#x32) · [X34](additions.md#x34) · [X35](additions.md#x35) · [X09](additions.md#x09) · [X27](additions.md#x27) · [X28](additions.md#x28)
+[B044](people.md#b044) · [B045](people.md#b045) · [B410](people.md#b410) · [A418](people.md#a418) · [X33](additions.md#x33) · [X31](additions.md#x31) · [X32](additions.md#x32) · [X34](additions.md#x34) · [X35](additions.md#x35) · [X44](additions.md#x44) · [X09](additions.md#x09) · [X27](additions.md#x27)
 
-[X29](additions.md#x29) · [X30](additions.md#x30) · [X10](additions.md#x10) · [X11](additions.md#x11) · [X12](additions.md#x12) · [X13](additions.md#x13) · [X14](additions.md#x14) · [X15](additions.md#x15) · [X16](additions.md#x16) · [X19](additions.md#x19) · [X20](additions.md#x20) · [X21](additions.md#x21)
+[X28](additions.md#x28) · [X29](additions.md#x29) · [X30](additions.md#x30) · [X36](additions.md#x36) · [X37](additions.md#x37) · [X48](additions.md#x48) · [X10](additions.md#x10) · [X11](additions.md#x11) · [X12](additions.md#x12) · [X13](additions.md#x13) · [X14](additions.md#x14) · [X15](additions.md#x15)
 
-[X25](additions.md#x25) · [X26](additions.md#x26) · [X36](additions.md#x36) · [X37](additions.md#x37) · [X42](additions.md#x42)
+[X16](additions.md#x16) · [X19](additions.md#x19) · [X20](additions.md#x20) · [X21](additions.md#x21) · [X25](additions.md#x25) · [X26](additions.md#x26) · [X42](additions.md#x42) · [X47](additions.md#x47)
 
 ## E07
 
@@ -958,7 +970,7 @@ Read with [B058](people.md#b058) · [B059](people.md#b059) · [B061](people.md#b
 
 Which books, songs and performances could still reach an audience?
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Емський_указ) Емський указ доповнював основні положення так званого Валуєвського циркуляра 1863 року.
+`9-klas-istorija-ukrajini-gisem-2017_s0323` Валуєвський циркуляр та Емський указ чітко визначили головний напрямок освітньої політики російського царизму на українських землях: не допустити українську мову в школу.
 
 Read with [B060](people.md#b060) · [B061](people.md#b061) · [B062](people.md#b062) · [B067](people.md#b067) · [B068](people.md#b068) · [B070](people.md#b070) · [B074](people.md#b074) · [B096](people.md#b096) · [B217](people.md#b217) · [B380](people.md#b380) · [B381](people.md#b381).
 
@@ -966,11 +978,13 @@ Read with [B060](people.md#b060) · [B061](people.md#b061) · [B062](people.md#b
 
 `hromady` · [V075](videos.md#v075)
 
-Who paid to keep a school or newspaper open?
+Who could pay for a school or a newspaper? Compare the hromady with the distinct Crimean Tatar movement in Bakhchysarai. Trace readers beyond the founding circle.
 
 `uni-istoriya-tantsiura-2014_s0373` Декларація київських громадівців 1873 р., яка вважалася «програмою мінімум» або «основою програми», висувала три провідні ідеї: «федералізм», «демократизм», «раціоналізм».
 
 Read with [B075](people.md#b075) · [B077](people.md#b077) · [B082](people.md#b082) · [B216](people.md#b216) · [B346](people.md#b346) · [B352](people.md#b352) · [B353](people.md#b353) · [B356](people.md#b356) · [A425](people.md#a425) · [A428](people.md#a428).
+
+Additional research — [X46](additions.md#x46).
 
 ### H084
 
@@ -1000,7 +1014,7 @@ Whose version of a national awakening reaches the printed record? Follow the rai
 
 [Вікіпедія](https://uk.wikipedia.org/wiki/Українське_національне_відродження) Існує безліч різних теорій і оцінок сутності українського національного відродження, як політичного, соціального, національно-визвольного руху.
 
-Read with [B071](people.md#b071) · [B073](people.md#b073) · [B086](people.md#b086) · [B383](people.md#b383) · [B385](people.md#b385) · [B386](people.md#b386) · [B387](people.md#b387) · [A429](people.md#a429) · [A430](people.md#a430) · [A431](people.md#a431) · [A432](people.md#a432) · [A433](people.md#a433).
+Read with [B071](people.md#b071) · [B073](people.md#b073) · [B086](people.md#b086) · [B112](people.md#b112) · [B383](people.md#b383) · [B385](people.md#b385) · [B386](people.md#b386) · [B387](people.md#b387) · [A429](people.md#a429) · [A430](people.md#a430) · [A431](people.md#a431) · [A432](people.md#a432) · [A433](people.md#a433).
 
 ### H087
 
@@ -1020,7 +1034,7 @@ Use these links for later testimony, reception and family histories. Keep held e
 
 [B334](people.md#b334) · [B336](people.md#b336) · [B337](people.md#b337) · [A419](people.md#a419) · [A420](people.md#a420) · [A421](people.md#a421) · [X17](additions.md#x17) · [X18](additions.md#x18) · [X22](additions.md#x22) · [X23](additions.md#x23) · [X38](additions.md#x38) · [X39](additions.md#x39)
 
-[X40](additions.md#x40) · [X41](additions.md#x41) · [X24](additions.md#x24)
+[X40](additions.md#x40) · [X41](additions.md#x41) · [X45](additions.md#x45) · [X24](additions.md#x24)
 
 ## E08
 
@@ -1074,7 +1088,7 @@ Who could open a university, and who could reclaim an estate?
 
 [ЕІУ](https://history.org.ua/?termin=Skoropadskyj_P) СКОРОПАДСЬКИЙ Павло Петрович (15(03).05.1873—28.04. 1945) — держ. і військ. діяч, Гетьман всієї України та військ козацьких (1918).
 
-Read with [B053](people.md#b053) · [B080](people.md#b080) · [B088](people.md#b088) · [B093](people.md#b093) · [B104](people.md#b104) · [B347](people.md#b347) · [B382](people.md#b382) · [A436](people.md#a436).
+Read with [B053](people.md#b053) · [B080](people.md#b080) · [B088](people.md#b088) · [B093](people.md#b093) · [B104](people.md#b104) · [B347](people.md#b347) · [B382](people.md#b382) · [A434](people.md#a434) · [A436](people.md#a436).
 
 ### H092
 
@@ -1102,7 +1116,7 @@ Read with [B089](people.md#b089) · [B090](people.md#b090) · [B106](people.md#b
 
 What did an alliance cost people on either side of the border?
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Волинь) 21 квітня 1920 р. представники Польщі і УНР підписали так званий Варшавський договір (договір Пілсудський — Петлюра).
+`56fbac0f_c0210` Варшавський договір між Польщею й Україною називали “договором Пілсудського і Петлюри”.
 
 Read with [B098](people.md#b098) · [B102](people.md#b102) · [B108](people.md#b108) · [B303](people.md#b303) · [B340](people.md#b340).
 
@@ -1110,7 +1124,9 @@ Read with [B098](people.md#b098) · [B102](people.md#b102) · [B108](people.md#b
 
 `bilshovytsko-ukrainska-viyna` · [V096](videos.md#v096)
 
-Who could requisition grain and mobilise a village? Compare orders with resistance.
+How did Bolshevik Russia invade Ukraine and deny responsibility? Begin with the ultimatum and follow the offensives before reading the Directory’s response. Who resisted requisition and mobilisation?
+
+`uni-istoriya-bushyn-hurzhii-2016_s0286` У відповідь на запитання щодо вторгнення (причому без оголошення війни) російських військ в Україну, уряд УНР отримав від Раднаркому РСФРР таку відповідь: це не російські війська, а збройні сили незалежного радянського уряду України.
 
 `uni-istoriya-tantsiura-2014_s0510` 16 січня 1919 р. Директорія УНР оголосила війну більшовицькій Росії, що засвідчило країнам Європи принципове відмежування українських соціалістів від російських більшовиків.
 
@@ -1120,7 +1136,7 @@ Read with [B102](people.md#b102) · [B338](people.md#b338).
 
 `kholodnyi-yar` · —
 
-How did local insurgents organise supplies and decide whom to trust?
+How did the local insurgents organise supplies and decide whom to trust? Use Makhno only for comparison with a different movement.
 
 `8-klas-istoria-ukr-hlibovska-2025_s0283` Символічно, що в цьому урочищі в 1919—1921 роках перебував штаб Холодноярської республіки, яка виборювала волю під знаменами незалежності України.
 
@@ -1144,15 +1160,15 @@ Use these links for later testimony, reception and family histories. Keep held e
 
 [B070](people.md#b070) · [B071](people.md#b071) · [B072](people.md#b072) · [B073](people.md#b073) · [B074](people.md#b074) · [B075](people.md#b075) · [B076](people.md#b076) · [B077](people.md#b077) · [B078](people.md#b078) · [B079](people.md#b079) · [B081](people.md#b081) · [B082](people.md#b082)
 
-[B083](people.md#b083) · [B086](people.md#b086) · [B087](people.md#b087) · [B092](people.md#b092) · [B094](people.md#b094) · [B095](people.md#b095) · [B096](people.md#b096) · [B097](people.md#b097) · [B198](people.md#b198) · [B215](people.md#b215) · [B216](people.md#b216) · [B217](people.md#b217)
+[B083](people.md#b083) · [B086](people.md#b086) · [B087](people.md#b087) · [B092](people.md#b092) · [B094](people.md#b094) · [B095](people.md#b095) · [B096](people.md#b096) · [B097](people.md#b097) · [B112](people.md#b112) · [B198](people.md#b198) · [B215](people.md#b215) · [B216](people.md#b216)
 
-[B218](people.md#b218) · [B219](people.md#b219) · [B220](people.md#b220) · [B221](people.md#b221) · [B310](people.md#b310) · [B333](people.md#b333) · [B335](people.md#b335) · [B346](people.md#b346) · [B352](people.md#b352) · [B353](people.md#b353) · [B354](people.md#b354) · [B355](people.md#b355)
+[B217](people.md#b217) · [B218](people.md#b218) · [B219](people.md#b219) · [B220](people.md#b220) · [B221](people.md#b221) · [B310](people.md#b310) · [B333](people.md#b333) · [B335](people.md#b335) · [B346](people.md#b346) · [B352](people.md#b352) · [B353](people.md#b353) · [B354](people.md#b354)
 
-[B356](people.md#b356) · [B357](people.md#b357) · [B358](people.md#b358) · [B359](people.md#b359) · [B360](people.md#b360) · [B380](people.md#b380) · [B381](people.md#b381) · [B383](people.md#b383) · [B385](people.md#b385) · [B386](people.md#b386) · [B387](people.md#b387) · [B390](people.md#b390)
+[B355](people.md#b355) · [B356](people.md#b356) · [B357](people.md#b357) · [B358](people.md#b358) · [B359](people.md#b359) · [B360](people.md#b360) · [B380](people.md#b380) · [B381](people.md#b381) · [B383](people.md#b383) · [B385](people.md#b385) · [B386](people.md#b386) · [B387](people.md#b387)
 
-[B392](people.md#b392) · [A422](people.md#a422) · [A423](people.md#a423) · [A424](people.md#a424) · [A425](people.md#a425) · [A426](people.md#a426) · [A427](people.md#a427) · [A428](people.md#a428) · [A429](people.md#a429) · [A430](people.md#a430) · [A431](people.md#a431) · [A432](people.md#a432)
+[B390](people.md#b390) · [B392](people.md#b392) · [A422](people.md#a422) · [A423](people.md#a423) · [A424](people.md#a424) · [A425](people.md#a425) · [A426](people.md#a426) · [A427](people.md#a427) · [A428](people.md#a428) · [A429](people.md#a429) · [A430](people.md#a430) · [A431](people.md#a431)
 
-[A433](people.md#a433)
+[A432](people.md#a432) · [A433](people.md#a433) · [X46](additions.md#x46)
 
 ## E09
 
@@ -1172,21 +1188,21 @@ Earlier register — [all E08 lives](people.md#e08).
 
 `rozstriliane-vidrodzennia` · [V115](videos.md#v115) · [V161](videos.md#v161)
 
-Reconstruct one editorial circle through its publications and the gaps left by arrests.
+Reconstruct one editorial circle through its publications and the gaps left by Soviet arrests. Establish the fate of each participant separately.
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Розстріляне_відродження) Розстрі́ляне відро́дження (також Червоний ренесанс) — науково-просвітницьке, духовно-культурне та літературно-мистецьке покоління 20-х і 30-х років XX століття в Українській РСР, яке дало високохудожні твори й здобутки у галузі літератури, філософії, живопису, музики, театру, кіно, освіти, науки та яке було знищене здебільшого під час великого терору.
+`11-klas-ukrajinska-literatura-avramenko-2019_s0406` «Розстріляне відродження» — умовна назва літературно-мистецької генерації українських митців 1920-х — початку 1930-х років, які були репресовані більшовицьким режимом.
 
-Read with [B094](people.md#b094) · [B100](people.md#b100) · [B101](people.md#b101) · [B103](people.md#b103) · [B105](people.md#b105) · [B111](people.md#b111) · [B112](people.md#b112) · [B114](people.md#b114) · [B115](people.md#b115) · [B116](people.md#b116) · [B120](people.md#b120) · [B122](people.md#b122) · [B124](people.md#b124) · [B125](people.md#b125) · [B126](people.md#b126) · [B127](people.md#b127) · [B133](people.md#b133) · [B134](people.md#b134) · [B137](people.md#b137) · [B138](people.md#b138) · [B139](people.md#b139) · [B203](people.md#b203) · [B204](people.md#b204) · [B205](people.md#b205) · [B206](people.md#b206) · [B207](people.md#b207) · [B208](people.md#b208) · [B209](people.md#b209) · [B210](people.md#b210) · [B211](people.md#b211) · [B212](people.md#b212) · [B213](people.md#b213) · [B214](people.md#b214) · [B247](people.md#b247) · [B248](people.md#b248) · [B249](people.md#b249) · [B250](people.md#b250) · [B251](people.md#b251) · [B252](people.md#b252) · [B253](people.md#b253) · [B254](people.md#b254) · [B263](people.md#b263) · [B316](people.md#b316) · [B317](people.md#b317) · [B382](people.md#b382) · [B384](people.md#b384) · [B388](people.md#b388) · [A434](people.md#a434).
+Read with [B094](people.md#b094) · [B100](people.md#b100) · [B101](people.md#b101) · [B103](people.md#b103) · [B105](people.md#b105) · [B111](people.md#b111) · [B114](people.md#b114) · [B115](people.md#b115) · [B116](people.md#b116) · [B120](people.md#b120) · [B122](people.md#b122) · [B124](people.md#b124) · [B125](people.md#b125) · [B126](people.md#b126) · [B127](people.md#b127) · [B133](people.md#b133) · [B134](people.md#b134) · [B137](people.md#b137) · [B138](people.md#b138) · [B203](people.md#b203) · [B204](people.md#b204) · [B205](people.md#b205) · [B206](people.md#b206) · [B207](people.md#b207) · [B208](people.md#b208) · [B209](people.md#b209) · [B210](people.md#b210) · [B211](people.md#b211) · [B212](people.md#b212) · [B213](people.md#b213) · [B214](people.md#b214) · [B247](people.md#b247) · [B248](people.md#b248) · [B249](people.md#b249) · [B250](people.md#b250) · [B251](people.md#b251) · [B252](people.md#b252) · [B253](people.md#b253) · [B254](people.md#b254) · [B263](people.md#b263) · [B316](people.md#b316) · [B317](people.md#b317) · [B382](people.md#b382) · [B384](people.md#b384) · [B388](people.md#b388).
 
 ### H099
 
 `pacyfikatsiia` · [V089](videos.md#v089)
 
-What did a punitive search mean for a school or cooperative?
+Trace the effects of state violence in interwar Galicia. Keep the adjoining exile file separate. Compare the cultural networks of people working across borders without assuming the same cause of departure.
 
 `uni-istoriya-tantsiura-2014_s0610` У відповідь уряд вдався до репресій, названих «пацифікацією» (заспокоєнням), яка охопила 500 сіл.
 
-Read with [B119](people.md#b119) · [B121](people.md#b121) · [B145](people.md#b145) · [B225](people.md#b225) · [B226](people.md#b226) · [B227](people.md#b227) · [B228](people.md#b228) · [B229](people.md#b229) · [B230](people.md#b230) · [B231](people.md#b231) · [B312](people.md#b312) · [B367](people.md#b367) · [B389](people.md#b389) · [B400](people.md#b400).
+Read with [B119](people.md#b119) · [B121](people.md#b121) · [B139](people.md#b139) · [B145](people.md#b145) · [B225](people.md#b225) · [B226](people.md#b226) · [B227](people.md#b227) · [B228](people.md#b228) · [B229](people.md#b229) · [B230](people.md#b230) · [B231](people.md#b231) · [B312](people.md#b312) · [B367](people.md#b367) · [B389](people.md#b389) · [B400](people.md#b400).
 
 Additional research — [X05](additions.md#x05).
 
@@ -1206,7 +1222,7 @@ Read with [B107](people.md#b107) · [B117](people.md#b117) · [B299](people.md#b
 
 Trace a grain demand to a household search and a blocked road out.
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Голодомор_%281932—1933%29) Голодомо́р — масовий штучний голод, що був організований на території Української СРР у 1932—1933 роках керівництвом ВКП(б) та урядом СРСР.
+`bfa0fd49_c0733` Щоб забезпечити збір необхідного режимові зерна, Сталін вирядив своїх перших заступників Вячеслава Молотова й Лазаря Кагановича для нагляду за зернозаготівлею на Україні.
 
 Read with [B232](people.md#b232).
 
@@ -1254,9 +1270,9 @@ Read with [B084](people.md#b084) · [B140](people.md#b140) · [B201](people.md#b
 
 `babyn-yar` · —
 
-Restore a Jewish family’s names and last route. Who organised and assisted the murders?
+Reconstruct a Jewish family’s last route. Who organised and assisted the murders? Find Roma testimony and family names. How did survivors preserve evidence that official memorials left out?
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Меморіальний_центр_Голокосту_«Бабин_Яр») Серед них найвідоміші фото Бабиного Яру, зроблені одразу після масового розстрілу понад 33 тисяч євреїв 29-30 вересня 1941 року.
+`56fbac0f_c0329` Після захоплення Києва у Бабиному Яру лише за два дні (29 і 30 вересня 1941 р.) було розстріляно 33,7 тис. євреїв.
 
 Read with [B084](people.md#b084) · [A439](people.md#a439).
 
@@ -1302,13 +1318,13 @@ Use these links for later testimony, reception and family histories. Keep held e
 
 [B110](people.md#b110) · [B113](people.md#b113) · [B117](people.md#b117) · [B121](people.md#b121) · [B123](people.md#b123) · [B128](people.md#b128) · [B222](people.md#b222) · [B303](people.md#b303) · [B313](people.md#b313) · [B338](people.md#b338) · [B339](people.md#b339) · [B340](people.md#b340)
 
-[B341](people.md#b341) · [B342](people.md#b342) · [B343](people.md#b343) · [B344](people.md#b344) · [B345](people.md#b345) · [B347](people.md#b347) · [B348](people.md#b348) · [B349](people.md#b349) · [B351](people.md#b351) · [B368](people.md#b368) · [B382](people.md#b382) · [A435](people.md#a435)
+[B341](people.md#b341) · [B342](people.md#b342) · [B343](people.md#b343) · [B344](people.md#b344) · [B345](people.md#b345) · [B347](people.md#b347) · [B348](people.md#b348) · [B349](people.md#b349) · [B351](people.md#b351) · [B368](people.md#b368) · [B382](people.md#b382) · [A434](people.md#a434)
 
-[A436](people.md#a436) · [S416](people.md#s416)
+[A435](people.md#a435) · [A436](people.md#a436) · [S416](people.md#s416)
 
 ## E10
 
-**Reconstruction, exile, dissent and return** · After 1945 through 1990 · 11 history modules
+**Armed resistance, reconstruction, exile, dissent and return** · After 1945 through 1990 · 11 history modules
 
 **Exemplar** [H115](history.md#h115). Follow a report from its signatories to the person who got it out.
 
@@ -1318,27 +1334,29 @@ Return to earlier lives through [B114](people.md#b114) · [B122](people.md#b122)
 
 Earlier register — [all E09 lives](people.md#e09).
 
+Follow armed resistance beyond 1945 through [B150](people.md#b150), [B307](people.md#b307) and [B318](people.md#b318). Read underground publications against arrest records. When did the war end for a family hiding a printer?
+
 [People and shared research questions](people.md#e10)
 
 ### H109
 
 `povoienne-vidbudova` · —
 
-Who rebuilt homes and workplaces, and who controlled food and movement?
+Who rebuilt homes and workplaces? Trace a second thread through the closure of churches, the persecution of Greek Catholics and clandestine worship under Soviet rule.
 
 `11-klas-istoriya-ukr-hlibovska-2024_s0072` Відбудову системи освіти розпочали ще наприкінці війни, а в 1950 році була відновлена довоєнна мережа шкіл.
 
-Read with [B091](people.md#b091) · [B135](people.md#b135) · [B141](people.md#b141) · [B143](people.md#b143) · [B146](people.md#b146) · [B147](people.md#b147) · [B148](people.md#b148) · [B149](people.md#b149) · [B151](people.md#b151) · [B152](people.md#b152) · [B153](people.md#b153) · [B154](people.md#b154) · [B155](people.md#b155) · [B199](people.md#b199) · [B202](people.md#b202) · [B371](people.md#b371) · [B372](people.md#b372) · [B373](people.md#b373) · [B401](people.md#b401) · [A440](people.md#a440) · [A443](people.md#a443).
+Read with [B091](people.md#b091) · [B118](people.md#b118) · [B135](people.md#b135) · [B141](people.md#b141) · [B143](people.md#b143) · [B146](people.md#b146) · [B147](people.md#b147) · [B148](people.md#b148) · [B149](people.md#b149) · [B151](people.md#b151) · [B152](people.md#b152) · [B153](people.md#b153) · [B154](people.md#b154) · [B155](people.md#b155) · [B199](people.md#b199) · [B202](people.md#b202) · [B321](people.md#b321) · [B322](people.md#b322) · [B327](people.md#b327) · [B329](people.md#b329) · [B371](people.md#b371) · [B372](people.md#b372) · [B373](people.md#b373) · [B401](people.md#b401) · [A440](people.md#a440) · [A443](people.md#a443).
 
 ### H110
 
 `deportatsii-ukraintsiv` · [V032](videos.md#v032) · [V022](videos.md#v022)
 
-Reconstruct a forced journey from a village list and the destination restrictions.
+Reconstruct forced resettlement in Poland from a village list and the restrictions at the destination. Distinguish Operation Vistula from Soviet action against churches in Transcarpathia.
 
 `uni-istoriya-tantsiura-2014_s0804` 1947, квітень – операція «Вісла» – депортація українського населення Холмщини та Лемківщини до Західної Польщі.
 
-Read with [B084](people.md#b084) · [B118](people.md#b118) · [B321](people.md#b321) · [B322](people.md#b322) · [B327](people.md#b327) · [B329](people.md#b329).
+Read with [B084](people.md#b084).
 
 ### H112
 
@@ -1352,7 +1370,7 @@ Read with [B331](people.md#b331) · [S416](people.md#s416).
 
 ### H113
 
-`destalinizatsiia` · [V113](videos.md#v113)
+`destalinizatsiia` · —
 
 Who could return from imprisonment, and what could they say publicly?
 
@@ -1376,7 +1394,7 @@ Read with [B061](people.md#b061) · [B094](people.md#b094) · [B157](people.md#b
 
 Trace a signed report from a home search to a reader abroad.
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Українська_Гельсінська_група) Українська громадська група сприяння виконанню Гельсінських угод, відома також як Українська Гельсінська група (УГГ), об'єднання діячів українського правозахисного руху, утворене в Українській РСР 9 листопада 1976.
+`11-klas-istoriya-ukr-hlibovska-2024_s0241` У відповідь на заклик Групи Сприяння виконанню Гельсінських Угод в СРСР творити національні групи 9 листопада 1976 року в Києві була створена Українська Група Сприяння у складі: Олесь Бердник, Петро Григоренко, Левко Лук’яненко, Оксана Мешко, Микола Руденко (керівник Групи), Ніна Строката та інші.
 
 Read with [B156](people.md#b156) · [B164](people.md#b164) · [B165](people.md#b165) · [B170](people.md#b170) · [B256](people.md#b256) · [B264](people.md#b264) · [B265](people.md#b265) · [B268](people.md#b268) · [B269](people.md#b269) · [B270](people.md#b270) · [B271](people.md#b271) · [B273](people.md#b273) · [B274](people.md#b274) · [B275](people.md#b275) · [B276](people.md#b276) · [B277](people.md#b277) · [B278](people.md#b278) · [B279](people.md#b279) · [B280](people.md#b280) · [B281](people.md#b281) · [B282](people.md#b282) · [B283](people.md#b283) · [A441](people.md#a441).
 
@@ -1394,7 +1412,7 @@ How did conscription reach a Ukrainian household? Read letters alongside the off
 
 Compare the timing of warnings with the decisions available to an evacuee.
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Чорнобильська_катастрофа) Чорно́бильська катастро́фа — техногенна екологічно-гуманітарна катастрофа, спричинена двома тепловими вибухами і подальшим руйнуванням четвертого енергоблока Чорнобильської атомної електростанції, розташованої на території України (тоді УРСР), в ніч на 26 квітня 1986 року.
+`uni-istoriya-tantsiura-2014_s0805` 1986, 26 квітня – аварія на Чорнобильській АЕС.
 
 Read with [B402](people.md#b402).
 
@@ -1406,7 +1424,7 @@ How did displaced writers find printers and keep contact across borders?
 
 [Вікіпедія](https://uk.wikipedia.org/wiki/Українська_діаспора) Украї́нська діа́спора — збірне визначення української національної спільноти поза межами українських земель (української етнічної території), яка почуває духовний зв'язок з Україною.
 
-Read with [B109](people.md#b109) · [B144](people.md#b144) · [B175](people.md#b175) · [B200](people.md#b200) · [B223](people.md#b223) · [B224](people.md#b224) · [B226](people.md#b226) · [B232](people.md#b232) · [B234](people.md#b234) · [B236](people.md#b236) · [B237](people.md#b237) · [B238](people.md#b238) · [B239](people.md#b239) · [B240](people.md#b240) · [B241](people.md#b241) · [B242](people.md#b242) · [B243](people.md#b243) · [B244](people.md#b244) · [B245](people.md#b245) · [B246](people.md#b246) · [B364](people.md#b364) · [B365](people.md#b365).
+Read with [B109](people.md#b109) · [B112](people.md#b112) · [B139](people.md#b139) · [B144](people.md#b144) · [B175](people.md#b175) · [B200](people.md#b200) · [B223](people.md#b223) · [B224](people.md#b224) · [B226](people.md#b226) · [B232](people.md#b232) · [B234](people.md#b234) · [B236](people.md#b236) · [B237](people.md#b237) · [B238](people.md#b238) · [B239](people.md#b239) · [B240](people.md#b240) · [B241](people.md#b241) · [B242](people.md#b242) · [B243](people.md#b243) · [B244](people.md#b244) · [B245](people.md#b245) · [B246](people.md#b246) · [B364](people.md#b364) · [B365](people.md#b365) · [A434](people.md#a434).
 
 ### H119
 
@@ -1432,23 +1450,23 @@ Read with [B164](people.md#b164) · [B259](people.md#b259) · [B402](people.md#b
 
 Use these links for later testimony, reception and family histories. Keep held entries inside their hosts.
 
-[B084](people.md#b084) · [B100](people.md#b100) · [B101](people.md#b101) · [B103](people.md#b103) · [B105](people.md#b105) · [B107](people.md#b107) · [B111](people.md#b111) · [B112](people.md#b112) · [B114](people.md#b114) · [B115](people.md#b115) · [B116](people.md#b116) · [B119](people.md#b119)
+[B084](people.md#b084) · [B100](people.md#b100) · [B101](people.md#b101) · [B103](people.md#b103) · [B105](people.md#b105) · [B107](people.md#b107) · [B111](people.md#b111) · [B114](people.md#b114) · [B115](people.md#b115) · [B116](people.md#b116) · [B119](people.md#b119) · [B120](people.md#b120)
 
-[B120](people.md#b120) · [B122](people.md#b122) · [B124](people.md#b124) · [B125](people.md#b125) · [B126](people.md#b126) · [B127](people.md#b127) · [B129](people.md#b129) · [B130](people.md#b130) · [B131](people.md#b131) · [B132](people.md#b132) · [B133](people.md#b133) · [B134](people.md#b134)
+[B122](people.md#b122) · [B124](people.md#b124) · [B125](people.md#b125) · [B126](people.md#b126) · [B127](people.md#b127) · [B129](people.md#b129) · [B130](people.md#b130) · [B131](people.md#b131) · [B132](people.md#b132) · [B133](people.md#b133) · [B134](people.md#b134) · [B135](people.md#b135)
 
-[B135](people.md#b135) · [B136](people.md#b136) · [B137](people.md#b137) · [B138](people.md#b138) · [B139](people.md#b139) · [B140](people.md#b140) · [B142](people.md#b142) · [B145](people.md#b145) · [B146](people.md#b146) · [B150](people.md#b150) · [B201](people.md#b201) · [B203](people.md#b203)
+[B136](people.md#b136) · [B137](people.md#b137) · [B138](people.md#b138) · [B139](people.md#b139) · [B140](people.md#b140) · [B142](people.md#b142) · [B145](people.md#b145) · [B146](people.md#b146) · [B150](people.md#b150) · [B201](people.md#b201) · [B203](people.md#b203) · [B204](people.md#b204)
 
-[B204](people.md#b204) · [B205](people.md#b205) · [B206](people.md#b206) · [B207](people.md#b207) · [B208](people.md#b208) · [B209](people.md#b209) · [B210](people.md#b210) · [B211](people.md#b211) · [B212](people.md#b212) · [B213](people.md#b213) · [B214](people.md#b214) · [B225](people.md#b225)
+[B205](people.md#b205) · [B206](people.md#b206) · [B207](people.md#b207) · [B208](people.md#b208) · [B209](people.md#b209) · [B210](people.md#b210) · [B211](people.md#b211) · [B212](people.md#b212) · [B213](people.md#b213) · [B214](people.md#b214) · [B225](people.md#b225) · [B226](people.md#b226)
 
-[B226](people.md#b226) · [B227](people.md#b227) · [B228](people.md#b228) · [B229](people.md#b229) · [B230](people.md#b230) · [B231](people.md#b231) · [B232](people.md#b232) · [B233](people.md#b233) · [B235](people.md#b235) · [B247](people.md#b247) · [B248](people.md#b248) · [B249](people.md#b249)
+[B227](people.md#b227) · [B228](people.md#b228) · [B229](people.md#b229) · [B230](people.md#b230) · [B231](people.md#b231) · [B232](people.md#b232) · [B233](people.md#b233) · [B235](people.md#b235) · [B247](people.md#b247) · [B248](people.md#b248) · [B249](people.md#b249) · [B250](people.md#b250)
 
-[B250](people.md#b250) · [B251](people.md#b251) · [B252](people.md#b252) · [B253](people.md#b253) · [B254](people.md#b254) · [B263](people.md#b263) · [B299](people.md#b299) · [B300](people.md#b300) · [B301](people.md#b301) · [B302](people.md#b302) · [B304](people.md#b304) · [B305](people.md#b305)
+[B251](people.md#b251) · [B252](people.md#b252) · [B253](people.md#b253) · [B254](people.md#b254) · [B263](people.md#b263) · [B299](people.md#b299) · [B300](people.md#b300) · [B301](people.md#b301) · [B302](people.md#b302) · [B304](people.md#b304) · [B305](people.md#b305) · [B306](people.md#b306)
 
-[B306](people.md#b306) · [B307](people.md#b307) · [B308](people.md#b308) · [B309](people.md#b309) · [B311](people.md#b311) · [B312](people.md#b312) · [B314](people.md#b314) · [B316](people.md#b316) · [B317](people.md#b317) · [B318](people.md#b318) · [B319](people.md#b319) · [B320](people.md#b320)
+[B307](people.md#b307) · [B308](people.md#b308) · [B309](people.md#b309) · [B311](people.md#b311) · [B312](people.md#b312) · [B314](people.md#b314) · [B316](people.md#b316) · [B317](people.md#b317) · [B318](people.md#b318) · [B319](people.md#b319) · [B320](people.md#b320) · [B323](people.md#b323)
 
-[B323](people.md#b323) · [B324](people.md#b324) · [B325](people.md#b325) · [B326](people.md#b326) · [B328](people.md#b328) · [B330](people.md#b330) · [B350](people.md#b350) · [B367](people.md#b367) · [B369](people.md#b369) · [B384](people.md#b384) · [B388](people.md#b388) · [B389](people.md#b389)
+[B324](people.md#b324) · [B325](people.md#b325) · [B326](people.md#b326) · [B328](people.md#b328) · [B330](people.md#b330) · [B350](people.md#b350) · [B367](people.md#b367) · [B369](people.md#b369) · [B384](people.md#b384) · [B388](people.md#b388) · [B389](people.md#b389) · [B391](people.md#b391)
 
-[B391](people.md#b391) · [B400](people.md#b400) · [A434](people.md#a434) · [A437](people.md#a437) · [A438](people.md#a438) · [A439](people.md#a439) · [A442](people.md#a442) · [X05](additions.md#x05) · [X06](additions.md#x06) · [X07](additions.md#x07)
+[B400](people.md#b400) · [A437](people.md#a437) · [A438](people.md#a438) · [A439](people.md#a439) · [A442](people.md#a442) · [X05](additions.md#x05) · [X06](additions.md#x06) · [X07](additions.md#x07)
 
 ## E11
 
@@ -1508,9 +1526,11 @@ Read with [A448](people.md#a448).
 
 `movna-polityka` · [V069](videos.md#v069)
 
-How did a language decision change what a child could hear at school or on air?
+Where did the constitutional guarantee reach a classroom or a broadcaster between 1991 and 2013? Compare the later legal framework only in a clearly dated coda.
 
-[Вікіпедія](https://uk.wikipedia.org/wiki/Мовна_політика_в_Україні) Мовну політику в Україні засновано на її Конституції, міжнародних зобов'язаннях, а з 16 липня 2019 року — і Законі України «Про забезпечення функціонування української мови як державної».
+`uni-ukrmova-sociolinguistics-masenko-2010_s0272` У статті 10 Конституції України, прийнятої Верховною Радою 28 червня 1996 р., зафіксовано: «Державною мовою в Україні є українська мова. Держава забезпечує всебічний розвиток і функціонування української мови в усіх сферах суспільного життя на всій території України. В Україні гарантується вільний розвиток, використання і захист російської мови, інших мов національних меншин... Застосування мов в Україні гарантується Конституцією України та визначається законом» [Українська мова. Енциклопедія 2007:142].
+
+`uni-istoriya-bushyn-hurzhii-2016_s0542` За формою державного правління і устрою Україна визначається як унітарна республіка, а українська мова проголошується державною.
 
 Read with [B078](people.md#b078) · [B161](people.md#b161) · [B168](people.md#b168) · [B176](people.md#b176) · [B180](people.md#b180) · [B363](people.md#b363) · [B366](people.md#b366) · [B403](people.md#b403) · [B404](people.md#b404) · [B405](people.md#b405) · [B406](people.md#b406).
 
@@ -1600,7 +1620,7 @@ Read with [B188](people.md#b188) · [B294](people.md#b294) · [B295](people.md#b
 
 What could a parish decide for itself, and what required a wider church decision?
 
-`11-klas-istoriya-ukr-hlibovska-2024_s0522` 6 січня 2019 року Вселенський патріарх Варфоломій надав їй томос (указ у важливих питаннях церковного устрою) про автокефалію.
+`11-klas-istoriya-ukr-hlibovska-2024_s0522` На об’єднавчому соборі в грудні 2018 року утворено Православну церкву України (ПЦУ). 6 січня 2019 року Вселенський патріарх Варфоломій надав їй томос (указ у важливих питаннях церковного устрою) про автокефалію.
 
 Read with [B024](people.md#b024) · [B084](people.md#b084).
 
@@ -1620,7 +1640,7 @@ Read with [B287](people.md#b287) · [B289](people.md#b289) · [B293](people.md#b
 
 Which decisions kept a community connected when Russia widened its invasion?
 
-`uni-istoriya-kalynichenko-olianych-2025_s0125` 24 лютого 2022 р. в 5.00 РФ почала повномасштабне вторгнення в Україну (конвенційна війна ).
+`uni-istoriya-kalynichenko-olianych-2025_s0125` 24 лютого 2022 р. в 5.00 РФ почала повномасштабне вторгнення в Україну (конвенційна війна).
 
 Read with [B189](people.md#b189) · [B193](people.md#b193) · [B194](people.md#b194) · [B195](people.md#b195) · [B196](people.md#b196) · [B288](people.md#b288) · [A453](people.md#a453) · [A454](people.md#a454) · [A456](people.md#a456).
 
