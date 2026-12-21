@@ -148,36 +148,6 @@
       "detail": "sources.dc (Джерела словника): dictionary-excerpt list"
     },
     {
-      "slug": "ivan-franko",
-      "check": "all-stops-approximate",
-      "detail": "all 55 map stops flagged approximate"
-    },
-    {
-      "slug": "ivan-franko",
-      "check": "duplicate-section-heading",
-      "detail": "## Джерела | Світлини · Wikimedia Commons (×2)"
-    },
-    {
-      "slug": "ivan-franko",
-      "check": "stale-transition-note",
-      "detail": "sources.ev2 (Одне речення і перехід): names «Василь Стус» instead of «Олена Степанів»"
-    },
-    {
-      "slug": "ivan-franko",
-      "check": "straight-typography",
-      "detail": "sources.ev1#e16 | quote | \"Громади\""
-    },
-    {
-      "slug": "ivan-franko",
-      "check": "verification-dump",
-      "detail": "sources.updates (Родина, карта, світлини й словник): dictionary-excerpt list"
-    },
-    {
-      "slug": "ivan-franko",
-      "check": "wikipedia-without-reason",
-      "detail": "sources.ev0 (У) | https://uk.wikipedia.org/wiki/%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D0%BE_%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D0%BA%D0%BE%D0%B2%D0%B8%D1%87"
-    },
-    {
       "slug": "ivan-sirko",
       "check": "wikipedia-without-reason",
       "detail": "p.11.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
