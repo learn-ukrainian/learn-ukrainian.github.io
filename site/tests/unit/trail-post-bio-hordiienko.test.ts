@@ -183,7 +183,7 @@ test('series pass preserves standardized headings, sourced evidence, clean Ukrai
   expect(prose[36]).toContain('їх не помилують');
 
   const rawEntry = readFileSync(join('src/data/bio/entries', slug, 'entry.json'), 'utf8');
-  expect(rawEntry).not.toMatch(/wikipedia\.org/i);
+  expect(rawEntry.toLowerCase()).not.toContain('wikipedia.org');
 
   const publishedRoute = getStaticPaths().find((route) => route.params.person === slug);
   expect(publishedRoute).toBeDefined();
