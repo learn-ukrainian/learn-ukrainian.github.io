@@ -5,7 +5,7 @@ import Pair from './Pair.astro';
 import StrokeGuide from './StrokeGuide.astro';
 import Sound from './Sound.astro';
 import TableGame from './TableGame.astro';
-import { alphabet, commons, essential, firstTry, letters, needs, words, type Clip } from './lesson';
+import { alphabet, capitals, rows, commons, essential, firstTry, letters, needs, words, type Clip } from './lesson';
 import './lesson.css';
 
 // Draft by GPT-6.3 Astra. Earlier revisions by Claude Sonnet 5.5 and Astra.
@@ -13,7 +13,7 @@ import './lesson.css';
 const yabluko = Object.values(import.meta.glob<Clip[]>('./yabluko/clips.ts', { eager: true, import: 'yabluko' })).flat();
 const title = 'A place at the table';
 const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof typeof words]][];
-const models = strip.map(([, word]) => word.print).join(' ');
+const models = [strip.slice(0, 2), strip.slice(2)].map(group => group.map(([, word]) => word.print).join(' '));
 ---
 <Frame title={title} isLesson>
   <Fragment slot="first-reading">
@@ -30,46 +30,67 @@ const models = strip.map(([, word]) => word.print).join(' ');
       <article class="tp-lesson-page">
         <header class="tp-lesson-header">
           <h1>{title}</h1>
-          <p>Read two dinner place cards and find a seat for each guest. Six letters, five Ukrainian words, about 30 minutes. Pause after step 3.</p>
-          <div>All you need is this screen. Know the words from home? Try each card before you press Play.</div>
-          <nav aria-label="Lesson steps" class="steps">
+          <p>Read two dinner place cards and find a seat for each guest. Six letters, five Ukrainian words, about 30 minutes solo.</p>
+          <div>New to Cyrillic? Welcome! All you need is this screen.<br />Know the words from home? Try each card before you press Play.</div>
+          <nav id="steps" aria-label="Lesson steps" class="steps">
             {['first','second','strip','reply','final','first-try'].map((id, i) =>
               <a href={'#' + id} aria-label={'Step ' + (i + 1)}>{i + 1}</a>)}
             <a href="#paper">Practice sheet</a>
-            <a href="#reply">Part 2 · Resume at 4</a>
           </nav>
+          <div>Pause after step 3. <a href="#reply">Part 2 · Resume at 4</a></div>
+          <label class="silent"><input type="checkbox" id="silent" /> No sound? Show written cues throughout</label>
         </header>
         <div class="tp-reader">
           <section id="first">
             <h2>1 · The first place card</h2>
             <p>Ukrainian uses Cyrillic. Look, listen and say the word in two beats, or syllables.</p>
-            <div class="card"><strong lang="uk">мама</strong><Sound sound="mom" label="the first card" />
+            <div class="card"><strong lang="uk">мама</strong><Sound sound="mom" label="the first card" cue="Use m as in “map” and the vowel in “father”. Say the pair twice." />
               <details><summary>Who is it?</summary>Mom</details>
             </div>
-            <details id="silent">
-              <summary>No sound?</summary>
-              <p>Leave this open for letter clues. The listening quiz has its own hints. Start with the m in “map” and the vowel in “father”. Say that pair twice.</p>
-            </details>
-            <p>Follow the arrows. Tap Trace to draw over the pale letter. Tap again to scroll.</p>
+            <p>Start at the numbers and follow the arrows. Capitals reach the top line, small letters the dotted line. Both rest on the bottom line.</p>
+            <p>Tap a pale letter to start tracing. Scroll outside the box or tap Done tracing.</p>
             <Pair start={0} />
             <p>Slide from <b lang="uk">м</b> into <b lang="uk">а</b>. One vowel sound makes one beat.</p>
             <p>The mark in <b lang="uk">ма́ма</b> (mom) shows stress. Give the first beat more weight. Everyday print usually leaves it off.</p>
             <div class="bare" lang="uk"><strong>м + а → ма</strong><br /><strong>ма · ма → ма́ма</strong></div>
-            <div class="card"><strong lang="uk">мама</strong> · mom <Sound sound="mom" label="mom again" /></div>
+            <div class="tools"><Sound sound="ma" label="ма" showLabel="uk" /><Sound sound="mom" label="мама" showLabel="uk" /></div>
+            <details class="study word-pad" data-glyph="мама">
+              <summary>Trace the whole word</summary>
+              <div class="copy">
+                <div class="guide">
+                  <svg viewBox="0 0 220 88" role="img" aria-label="Trace мама">
+                    <path d="M0 64 H220" stroke="currentColor" opacity=".45" />
+                    <path d="M0 26 H220" stroke="currentColor" stroke-dasharray="3 2" opacity=".45" />
+                    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".32">
+                      {[0,1,0,1].map((n,i) => <g transform={'translate(' + 52*i + ' 0)'}>
+                        {letters[n].strokes.map(d => <path d={d} />)}
+                      </g>)}
+                    </g>
+                    <g class="ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+                  </svg>
+                  <div data-trace aria-hidden="true"><span>Tap to trace</span></div>
+                </div>
+                <div class="tools">
+                  <button type="button" data-draw aria-pressed="false">Trace</button>
+                  <button type="button" data-undo disabled>Undo</button>
+                  <button type="button" data-clear disabled>Clear ink</button>
+                </div>
+              </div>
+            </details>
             <p>Print it from memory, in the air or on paper.</p>
-            <p class="step-end">You just read a word in Ukrainian! <a href="#second">Next step · 2 →</a></p>
+            <p class="step-end">You just read a word in Ukrainian! <a href="#steps">Steps ↑</a> <a data-next-step href="#second">Next step · 2 →</a></p>
           </section>
 
           <section id="second">
             <h2>2 · The second place card</h2>
-            <p>Which beat sounds stronger? Try it, then listen.</p>
+            <p>Listen first. Which beat sounds stronger? Then say it aloud.</p>
             <div class="card"><strong lang="uk">тато</strong><Sound sound="dad" label="the second card" cue="Say two beats, with more weight on the first." />
-              <details><summary>Who is it?</summary>Dad</details>
+              <details><summary>Who is it?</summary>Dad · The first beat is stronger.</details>
             </div>
             <Pair start={2} />
             <div class="bare" lang="uk"><strong>та · то → та́то</strong></div>
             <p>Stress the first beat. Keep your lips round for the last <b lang="uk">о</b>.</p>
-            <div class="card"><strong lang="uk">тато</strong> · dad <Sound sound="dad" label="dad again" /></div>
+            <div class="tools">{(['ta','to','dad'] as const).map((key,i) => <Sound sound={key} label={['та','то','тато'][i]} showLabel="uk" />)}</div>
             <p>Write it in the air. Now picture both cards.</p>
             <div class="question" data-choice="а">
               <h3>Which vowel repeats on Mom’s card?</h3>
@@ -81,35 +102,38 @@ const models = strip.map(([, word]) => word.print).join(' ');
               <p hidden data-hint>The plain oval ends Dad’s card. Look for the stroke on the right.</p>
               <p hidden data-right>Yes. Both beats in <b lang="uk">мама</b> (mom) use <b lang="uk">а</b>.</p>
             </div>
-            <div class="question" data-choice="о">
-              <h3>Which vowel ends Dad’s card?</h3>
+            <div class="question" data-choice="dad" data-family>
+              <h3>Which card do you hear?</h3>
+              <Sound sound="dad" label="a family card" />
               <div class="options">
-                {['о','а'].map(letter => <button type="button" data-answer={letter} lang="uk">{letter}</button>)}
+                {(['mom','dad'] as const).map(key => <button type="button" data-answer={key} lang="uk">{words[key].print}</button>)}
               </div>
+              <details><summary>No sound? Show a clue</summary>Find the card that starts with a bar across the top.</details>
               <p data-result role="status"></p>
-              <p hidden data-hint>Trace the last letter. Look for a plain oval.</p>
-              <p hidden data-right>You found the <b lang="uk">о</b> in <b lang="uk">тато</b> (dad).</p>
+              <p hidden data-hint>Listen for the first sound. Find the letter with a bar across the top.</p>
+              <p hidden data-right>Dad! <b lang="uk">тато</b> starts with <b lang="uk">т</b> and ends with a round <b lang="uk">о</b>.</p>
             </div>
-            <p class="step-end">You can read both cards! <a href="#strip">Next step · 3 →</a></p>
+            <p class="step-end">You can read both cards! <a href="#steps">Steps ↑</a> <a data-next-step href="#strip">Next step · 3 →</a></p>
           </section>
 
           <section id="strip">
             <h2>3 · Two seats at the table</h2>
             <div id="last-pair">
-              <p>Try both words aloud. Then check where to point.</p>
+              <p>You know every letter in <b lang="uk">там</b>. Try it, then meet the last two letters.</p>
+              <Pair start={4} />
+              <p>Say “oo” for <b lang="uk">у</b> in the middle of <b lang="uk">тут</b>. Read both cards aloud and point to each seat.</p>
               <div class="tabletop">
-                <div><i class="token striped"></i><strong lang="uk">тут</strong><Sound sound="here" label={words.here.print} showLabel="uk" cue="Look for the tail in the middle." /></div>
-                <div><i class="token"></i><strong lang="uk">там</strong><Sound sound="there" label={words.there.print} showLabel="uk" cue="Finish with the first sound in “mom”." /></div>
+                <div class="across"><i class="token"></i><strong lang="uk">там</strong><Sound sound="there" label={words.there.print} cue="End with the m in “map”." /></div>
+                <div class="near"><i class="token striped"></i><strong lang="uk">тут</strong><Sound sound="here" label={words.here.print} cue="Say the same short t twice." /></div>
+                <b class="you">You</b>
               </div>
               <details><summary>Check the seats</summary>
                 <p>Striped · <b lang="uk">тут</b> means “here”, beside you.<br />Plain · <b lang="uk">там</b> means “there”, across the table.</p>
               </details>
-              <p>Find <b lang="uk">у</b> in the middle of <b lang="uk">тут</b>. You’ll need <b lang="uk">к</b> next.</p>
-              <Pair start={4} />
             </div>
             <h3>Change the last letter</h3>
-            <div class="card"><strong lang="uk">там → так</strong><Sound sound="yes" label={words.yes.print} showLabel="uk" cue="Keep the first two sounds. Finish like the k in “sky”." /></div>
-            <p>“There” becomes “yes”. Pick a seat. Say “here” or “there” in Ukrainian, then “yes”.</p>
+            <Sound sound={['there','yes']} contrast label="both words" showLabel="en" cue="Keep the first two sounds. Finish like the k in “sky”." />
+            <p>“There” becomes “yes”. Point beside you and ask <b lang="uk">Тут?</b> (Here?) Your guest nods. <b lang="uk">Так!</b> (Yes!)</p>
             {(['there', 'yes', 'here'] as const).map((key, index) => (
               <div class="question" data-choice={words[key].print} data-ear hidden={index > 0}>
                 <h3>Which short word do you hear? · {index + 1}/3</h3>
@@ -131,22 +155,16 @@ const models = strip.map(([, word]) => word.print).join(' ');
                 <button type="button" hidden data-next>{index < 2 ? 'Try another · ' + (index + 2) + ' of 3' : 'Listen again from the start'}</button>
               </div>
             ))}
-            <h3>Read all five words</h3>
-            <p>Spot the capitals and the little feet on these serif letters.</p>
-            <Sound sound={['dad','here','mom','there','yes']} label="all five" showLabel="en" />
-            <details><summary>Check the order</summary>
-              <p>Dad · here · mom · there · yes. Each of the three short words has one vowel and one syllable.</p>
-            </details>
             <div class="finish">
               <h3>Good place to stop</h3>
-              <p>All five! Return with “Resume at 4”.</p>
-              <a href="#reply">Next step · 4 →</a>
+              <p>You know five words. Come back for a quick warm-up.</p>
+              <a href="#steps">Steps ↑</a> <a data-next-step href="#reply">Next step · 4 →</a>
             </div>
           </section>
           <TableGame />
 
           <section id="first-try">
-            <h2>6 · Two new words</h2>
+            <h2>6 · Read on your own</h2>
             <p>Try each word aloud, then listen to check. No need to memorize these.</p>
             <div class="blend">
               {firstTry.map(({ key, print, meaning }, i) => <div>
@@ -155,60 +173,80 @@ const models = strip.map(([, word]) => word.print).join(' ');
                   <summary>Check word {i + 1}</summary>
                   <Sound sound={key} label={'word ' + (i + 1)} />
                   <p>{meaning} · {key === 'poppy'
-                    ? <>One beat. Start with <b lang="uk">ма</b> as in “mom”. Finish with <b lang="uk">к</b>.</>
+                    ? <>Think of poppy seed rolls. One beat. Start with <b lang="uk">ма</b> as in “mom”. Finish with <b lang="uk">к</b>.</>
                     : <>Sound familiar? Stress <b lang="uk">о</b> in the first beat. End with <b lang="uk">ма</b>.</>}</p>
                 </details>
               </div>)}
             </div>
+            <details>
+              <summary>One more challenge · <b lang="uk">кут</b></summary>
+              <p>Corner. Point to a corner of the table. Did you hear the “oo” sound between the two short consonants?</p>
+            </details>
+            <h3>One last exchange</h3>
+            <p><strong lang="uk">Тато там?</strong><br /><strong lang="uk">Так, тато там. Мама тут.</strong></p>
+            <details><summary>Check the conversation</summary>Is Dad over there? Yes, Dad’s there. Mom’s here.</details>
             <div class="finish">
               <h3>Look what six letters can do!</h3>
-              <p>With 6 of the 33 letters you’ve read three sentences and tried two new words on your own.</p>
-              <p>Next time, read a street sign and a drink label in Lesson 2.</p>
+              <p>With 6 of the 33 letters you’ve read a conversation. Can you catch one of today’s words <a href="#song">in a song</a>?</p>
+              <p><strong>Next time · Lesson 2</strong><br />Read a street sign and a drink label.</p>
+              <a data-next-step href="#steps">Steps ↑</a>
             </div>
           </section>
           <details id="paper">
             <summary>Preview the practice sheet</summary>
             <button type="button" data-print="practice">Print or save the practice sheet</button>
-            <small>On a phone, swipe sideways to see the whole line.</small>
-            <div class="sheet" tabindex="0" role="region" aria-label="Practice sheet preview">
+            <small>On a phone, choose Save as PDF if your print menu offers it.</small>
+            <div class="sheet" role="region" aria-label="Practice sheet preview">
               <h2>A place at the table · Practice</h2>
+              <p>Name ______________________ &nbsp; Date __________</p>
               <p>Say each sound. Follow the arrows, trace the pale letters, then print your own.
                 Capitals reach the top line, small letters the dotted line. Let <b lang="uk">у</b> dip below.</p>
               {letters.map(letter => (
                 <svg viewBox="0 0 760 88" role="img" aria-label={'Practice ' + letter.upper + ' and ' + letter.lower}>
                   <path d="M92 10 H760 M92 64 H760" stroke="#888" />
                   <path d="M92 26 H760" stroke="#888" stroke-dasharray="4 4" />
-                  <text x="0" y="52" font-size="19">{letter.cue}</text>
-                  <text lang="uk" x="96" y="64" font-size="75">{letter.upper}</text>
-                  <g transform="translate(174 0)"><StrokeGuide letter={letter} /></g>
-                  <text lang="uk" x="260" y="64" font-size="75" opacity=".35">{letter.upper}</text>
-                  {[335, 407].map(offset => <g transform={'translate(' + offset + ',0)'} fill="none" stroke="#aaa"
+                  <text x="0" y="52" font-size="16">{letter.key === 'u' ? 'oo' : letter.key} in {letter.cue}</text>
+                  <g transform="translate(103 0)"><StrokeGuide letter={capitals[letter.key]} /></g>
+                  <g transform="translate(181 0)"><StrokeGuide letter={letter} /></g>
+                  {[capitals[letter.key],letter].map((model,i) => <g transform={'translate(' + (258 + 75*i) + ',0)'} fill="none" stroke="#aaa"
                     stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                    {letter.strokes.map(d => <path d={d} />)}
+                    {model.strokes.map(d => <path d={d} />)}
                   </g>)}
                 </svg>
               ))}
               <p>Trace each word. Cover the models and print both family cards below.</p>
-              <svg class="word-models" viewBox="0 0 760 88" role="img" aria-label={models} lang="uk">
+              {models.map(line => <svg class="word-models" viewBox="0 0 760 88" role="img" aria-label={line} lang="uk">
                 <path d="M0 64 H760" stroke="#888" />
                 <path d="M0 26 H760" stroke="#888" stroke-dasharray="4 4" />
                 <g fill="none" stroke="#999" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                  {[...models].map((char, i) => char !== ' ' && <g transform={'translate(' + (i * 36) + ' 0) scale(.75 1)'}>
+                  {[...line].map((char, i) => char !== ' ' && <g transform={'translate(' + (i * 54) + ' 0)'}>
                     {letters.find(letter => letter.lower === char)!.strokes.map(d => <path d={d} />)}
                   </g>)}
                 </g>
-              </svg>
+              </svg>)}
               {[1,2].map(() => <svg viewBox="0 0 760 88" aria-hidden="true">
                 <path d="M0 10 H760 M0 64 H760" stroke="#888" />
                 <path d="M0 26 H760" stroke="#888" stroke-dasharray="4 4" />
               </svg>)}
-              <p>Circle “here” and underline “there”.</p>
-              <strong lang="uk">Там · Так · Тут</strong>
+              <div class="paper-bottom">
+                <div>Circle “here” and underline “there”.<br /><strong lang="uk">Там · Так · Тут</strong></div>
+                <div class="keys" lang="uk" role="img" aria-label="Six keys for paper typing">
+                  {rows.map(row => <div>{row.map(key => <span>{key}</span>)}</div>)}
+                </div>
+              </div>
             </div>
           </details>
 
           <section id="more">
             <h2>For later</h2>
+            <details id="setup">
+              <summary>Add a Ukrainian keyboard</summary>
+              <p><a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/guide/iphone/add-or-change-keyboards-iph73b71eb/ios">iOS</a> · Settings → General → Keyboard → Keyboards → Add New Keyboard → Ukrainian.<br />{' '}
+                <a target="_blank" rel="noopener noreferrer" href="https://support.google.com/gboard/answer/2842292">Android</a> · Gboard settings → Languages → Add keyboard. Choose Ukrainian.</p>
+              <p><a target="_blank" rel="noopener noreferrer" href="https://support.google.com/chromebook/answer/1059492?hl=en">Chromebook</a> · Settings → Device → Keyboard and inputs → Input settings → Add input methods. Choose Ukrainian.</p>
+              <p><a target="_blank" rel="noopener noreferrer" href="https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows">Windows</a> · Settings → Time &amp; language → Language &amp; region → Add a language → Ukrainian. If needed, use … → Language options → Add a keyboard.{' '}
+                <a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/en-gb/guide/mac-help/-mchlp1406/mac">macOS</a> · System Settings → Keyboard → Text Input → Edit → +. Choose Ukrainian.</p>
+            </details>
             <details id="cards">
               <summary>Listen again · five word cards</summary>
               <div class="strip">
@@ -216,6 +254,10 @@ const models = strip.map(([, word]) => word.print).join(' ');
                   <b lang="uk">{card.marked}</b> — {card.meaning}
                   <p>{card.example}</p>
                   <Sound sound={key} label={card.print} showLabel="uk" />
+                  {(key === 'mom' || key === 'dad' || key === 'there') && <div>
+                    <small>Another voice</small>
+                    <Sound sound={key === 'mom' ? 'jenkala-mom' : key === 'dad' ? 'jenkala-dad' : 'shtooka-there'} label={card.print} showLabel="uk" />
+                  </div>}
                   {yabluko.filter(clip => clip.word === key).map(clip => <div>
                     <small>Another voice</small>
                     <Sound sound={key} label={card.print} showLabel="uk" alternate={clip} />
@@ -223,11 +265,11 @@ const models = strip.map(([, word]) => word.print).join(' ');
                 </div>)}
               </div>
             </details>
-            <details>
+            <details id="song">
               <summary>Ukrainian today and a thousand years ago</summary>
-              <p>What makes a song Ukrainian? It’s the language of the song, wherever the songwriter is from.</p>
+              <p>Listen for <b lang="uk">мама</b> (mom) or <b lang="uk">так</b> (yes) in a song you love. What makes a song Ukrainian? It’s the language of the song, wherever the songwriter is from.</p>
               <p>You’ll hear Ukrainian on TV and read it in newspapers, schoolbooks and science journals. It has a long story. The Old Ukrainian period began about a thousand years ago, and the language has even deeper roots.</p>
-              <p>When Taras Shevchenko wrote, he drew on the speech of people around him, on folklore and on books. Listen for everyday words in a song you love. You might already recognize one.</p>
+              <p>When Taras Shevchenko wrote, he drew on the speech of people around him, on folklore and on books.</p>
               <a href="#books">Reading and sources</a>
             </details>
             <details>
@@ -242,6 +284,7 @@ const models = strip.map(([, word]) => word.print).join(' ');
               </div>
             </details>
           </section>
+          <h2 class="credits">Teacher notes &amp; credits</h2>
           <details id="teacher">
             <summary>For teachers</summary>
             <div class="tools">
@@ -250,19 +293,19 @@ const models = strip.map(([, word]) => word.print).join(' ');
             </div>
             <details id="cues">
               <summary>Board and voice cues</summary>
-              <p>Allow about 10 minutes each for steps 1–2, step 3 and steps 4–6. Younger readers can act out the seats and pause after step 3. Faster readers can try the handwriting cards.</p>
+              <p>Plan two 25-minute sessions, pausing after step 3. For silent projection, turn on “No sound?” at the top. Faster readers can try handwriting.</p>
               <p>Sit partners side by side so they share the same “here”. Use the screen or give each reader a pencil and two cards. On a board, draw a striped circle nearby and a plain one across the table.</p>
               <p>Read one cue at a time. Let everyone point or write before you show the answer.
                 With one device, pass it on after each word.</p>
               <p>1 · Mom’s card · <b lang="uk">ма́ма</b><br />
                 2 · Dad’s card · <b lang="uk">та́то</b></p>
-              <p><strong>Short class finish</strong> · Point to each card on screen or hold it up. Have each reader say both words aloud.</p>
-              <p>3 · Two seats at the table · <b lang="uk">тут</b> · <b lang="uk">там</b>, then <b lang="uk">так</b><br />
-                Board · <b lang="uk">Тато · Тут · Мама · Там · Так</b></p>
-              <p><a href="#reply">4 · Type two words</a> · One partner points, the other types. Switch roles. Without a device, draw the six keys on paper and tap them.</p>
-              <p>5 · Set the table · Show one row at a time. Let readers choose the seat before they hear the row. Ask if Dad sits beside them. Then show the new note.<br />
+              <p><strong>Short class finish · youngest readers after step 2</strong> · Point to each card on screen or hold it up. Have each reader say both words aloud.</p>
+              <p>3 · Two seats at the table · <b lang="uk">там</b> · <b lang="uk">тут</b>, then <b lang="uk">так</b></p>
+              <p><a href="#reply">4 · Read and type</a><br />
+                Board · <b lang="uk">Тато · Тут · Мама · Там · Так</b><br />One partner points, the other types. Switch roles. Without a device, tap the keys on the practice sheet.</p>
+              <p>5 · Set the table · Show one sentence at a time. Let readers choose a seat, then model the sentence in one breath. Ask if Dad sits beside them. Then show the new note.<br />
                 Board · <b lang="uk">Мама там.</b><br /><b lang="uk">Тато тут.</b><br />New note · <b lang="uk">Мама тут.</b></p>
-              <p>6 · Two new words · Show only the print. Wait for each reader to try before playing the checks.<br />
+              <p>6 · Read on your own · Show only the print. Wait for each reader to try before playing the checks.<br />
                 Board · <b lang="uk">{firstTry[0].print} · {firstTry[1].print}</b></p>
             </details>
             <details>
@@ -270,12 +313,12 @@ const models = strip.map(([, word]) => word.print).join(' ');
               <ol>
                 <li>Mom · <b lang="uk">ма́ма</b> has the same vowel twice.</li>
                 <li>Dad · <b lang="uk">та́то</b> ends with a plain oval, <b lang="uk">о</b>.</li>
-                <li>Listen for <b lang="uk">там</b> (there), then optionally “yes” and “here”. Board order · dad, here, mom, there, yes.</li>
-                <li>Type <b lang="uk">тут</b> (here), then <b lang="uk">там</b> (there).
-                  Optional typing · yes, mom, dad.</li>
+                <li>Listen for <b lang="uk">там</b> (there), then optionally “yes” and “here”.</li>
+                <li>Board order · dad, here, mom, there, yes. Type <b lang="uk">тут</b> (here), then <b lang="uk">там</b> (there).
+                  Then yes and dad. Bonus · mom.</li>
                 <li>Plain, then striped. Mom sits across from you. Dad sits beside you.
                   The final answer is <b lang="uk">так</b> (yes). In the new note Mom is beside you. Optional handwriting · dad, then mom.</li>
-                <li>{firstTry.map(word => <span><b lang="uk">{word.print}</b> ({word.meaning}) </span>)}</li>
+                <li>{firstTry.map(word => <span><b lang="uk">{word.print}</b> ({word.meaning}) </span>)} Bonus · corner. Dad is there, Mom is here.</li>
               </ol>
               <p>Practice sheet · Circle <b lang="uk">Тут</b> (here). Underline <b lang="uk">Там</b> (there).</p>
             </details>
@@ -285,7 +328,7 @@ const models = strip.map(([, word]) => word.print).join(' ');
             <details id="voices">
               <summary>Voices and recording credits</summary>
               <p>All six letter sounds · Marta Jenkala’s <a target="_blank" rel="noopener noreferrer" href="https://www.ukrainianlanguage.uk/read/unit01/page1-2.htm">Read Ukrainian!, 1.2</a>.{' '}
-                <a target="_blank" rel="noopener noreferrer" href="https://www.ukrainianlanguage.uk/read/intro/about.htm">Recording acknowledgments</a>.</p>
+                <a target="_blank" rel="noopener noreferrer" href="https://www.ukrainianlanguage.uk/read/intro/about.htm">Recording acknowledgments</a>. The extra family readings and syllables come from the same course’s <a href="https://www.ukrainianlanguage.uk/read/mp3/mama.mp3">mom</a> and <a href="https://www.ukrainianlanguage.uk/read/mp3/tato.mp3">dad</a> recordings, cut at the pauses.</p>
               <p>Anna Ohoiko · Ukrainian Lessons · <a target="_blank" rel="noopener noreferrer" href={needs}>here and there</a> · <a target="_blank" rel="noopener noreferrer" href={essential}>yes</a>.
                 We raised the volume on “yes”.</p>
               <p>The Shtooka Project · Halia Raptova and Nicolas Vion ·{' '}

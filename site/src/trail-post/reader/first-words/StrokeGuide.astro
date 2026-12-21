@@ -1,7 +1,7 @@
 ---
-import type { letters } from './lesson';
+import type { capitals, letters } from './lesson';
 
-interface Props { letter: typeof letters[number] }
+interface Props { letter: typeof letters[number] | typeof capitals[keyof typeof capitals] }
 const { strokes, guides } = Astro.props.letter;
 ---
 <g class="model" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">

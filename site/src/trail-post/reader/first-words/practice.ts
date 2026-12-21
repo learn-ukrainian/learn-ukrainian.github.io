@@ -4,6 +4,17 @@ document.querySelector<HTMLAnchorElement>('a[href="#books"]')!.onclick = () => {
   document.querySelector<HTMLDetailsElement>('#sources')!.open = true;
   document.querySelector<HTMLDetailsElement>('#books')!.open = true;
 };
+for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#setup"], a[href="#song"]')) {
+  link.onclick = () => { document.querySelector<HTMLDetailsElement>(link.hash)!.open = true; };
+}
+// Mark only a step the learner explicitly leaves via its Next link.
+for (const link of document.querySelectorAll<HTMLAnchorElement>('.tp-reader section a[data-next-step]')) {
+  link.onclick = () => {
+    const step = document.querySelector<HTMLAnchorElement>('.steps a[href="#' + link.closest('section')!.id + '"]')!;
+    step.classList.add('complete');
+    step.setAttribute('aria-label', 'Step ' + step.textContent + ' completed');
+  };
+}
 const paper = document.querySelector<HTMLDetailsElement>('#paper')!;
 for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#paper"]')) {
   link.onclick = () => { paper.open = true; };
@@ -76,8 +87,9 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
           if (stopPlayback !== stop) return;
           stop();
           status.textContent = 'Audio unavailable. Use the written clues.';
-          const local = box.closest('[data-ear]')?.querySelector('details');
-          (local ?? document.querySelector<HTMLDetailsElement>('#silent')!).open = true;
+          const local = box.closest('[data-ear], [data-family]')?.querySelector('details');
+          if (local) local.open = true;
+          else document.querySelector<HTMLInputElement>('#silent')!.checked = true;
         });
       }
       playClip(0);
@@ -85,34 +97,65 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
   }
 }
 
+let finishTracing: (() => void) | undefined;
 for (const study of document.querySelectorAll<HTMLElement>('.study')) {
-  const model = study.querySelector('svg')!;
-  study.querySelector<HTMLButtonElement>('[data-strokes]')!.onclick = () => {
+  let model = study.querySelector('svg')!;
+  const watch = study.querySelector<HTMLButtonElement>('[data-strokes]');
+  if (watch) watch.onclick = () => {
     model.classList.remove('drawing');
     model.getBoundingClientRect();
     model.classList.add('drawing');
   };
 
-  // The browser decides whether to pan before the first pointermove.
   const trace = study.querySelector<HTMLButtonElement>('[data-draw]')!;
-  trace.onclick = () => {
-    const active = trace.getAttribute('aria-pressed') === 'true';
-    document.querySelector('[data-draw][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
-    trace.setAttribute('aria-pressed', String(!active));
-  };
   const pad = study.querySelector<HTMLDivElement>('[data-trace]')!;
-  const ink = model.querySelector<SVGGElement>('.ink')!;
   const clear = study.querySelector<HTMLButtonElement>('[data-clear]')!;
-  clear.onclick = () => {
-    ink.replaceChildren();
-    clear.disabled = true;
+  const undo = study.querySelector<HTMLButtonElement>('[data-undo]')!;
+  const swap = study.querySelector<HTMLButtonElement>('[data-case-switch]');
+  const { pronounce, capital, glyph } = study.dataset;
+  let ink = model.querySelector<SVGGElement>('.ink')!;
+  function syncTools() {
+    clear.disabled = undo.disabled = !ink.childElementCount;
+    const label = model.dataset.case === 'capital' ? capital : pronounce ?? glyph;
+    for (const control of [trace, clear, undo, watch]) {
+      if (control) control.setAttribute('aria-label', control.textContent + ' ' + label);
+    }
+  }
+  if (swap && pronounce && capital) swap.onclick = () => {
+    const upper = study.classList.toggle('capital');
+    model = study.querySelector<SVGSVGElement>(upper ? '[data-case=capital]' : '[data-case=small]')!;
+    ink = model.querySelector<SVGGElement>('.ink')!;
+    swap.firstChild!.textContent = upper ? 'Try small ' : 'Try capital ';
+    swap.querySelector('span')!.textContent = upper ? pronounce : capital;
+    syncTools();
   };
+  // Only an explicit tap arms touch drawing. A pan cancels the click.
+  const setTracing = (active: boolean) => {
+    trace.setAttribute('aria-pressed', String(active));
+    trace.textContent = active ? 'Done tracing' : 'Trace';
+    finishTracing = active ? () => setTracing(false) : undefined;
+    syncTools();
+  };
+  trace.onclick = () => {
+    const enable = trace.getAttribute('aria-pressed') !== 'true';
+    finishTracing?.();
+    if (enable) setTracing(true);
+  };
+  pad.onclick = () => {
+    if (trace.getAttribute('aria-pressed') !== 'true') trace.click();
+  };
+  clear.onclick = () => { ink.replaceChildren(); syncTools(); };
+  undo.onclick = () => { ink.lastElementChild?.remove(); syncTools(); };
   pad.onpointerdown = event => {
-    if (trace.getAttribute('aria-pressed') !== 'true' || !event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0) return;
+    if (trace.getAttribute('aria-pressed') !== 'true') {
+      if (event.pointerType === 'touch') return;
+      trace.click();
+    }
     pad.setPointerCapture(event.pointerId);
     const stroke = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
     ink.append(stroke);
-    clear.disabled = false;
+    syncTools();
     const draw = (point: PointerEvent) => {
       if (point.pointerId !== event.pointerId) return;
       const screen = model.createSVGPoint();
@@ -158,6 +201,8 @@ for (const question of document.querySelectorAll<HTMLElement>('[data-choice]')) 
         choice.classList.toggle('wrong', choice === button && !match);
       }
       if (next) next.hidden = !match;
+      const confirmation = question.querySelector<HTMLElement>('[data-confirm]');
+      if (confirmation) confirmation.hidden = !match;
       if (match) question.querySelector<HTMLButtonElement>('[data-peek][aria-expanded="false"]')?.click();
       const explanation = match ? question.querySelector('[data-right]')!
         : question.querySelector('[data-hint-for="' + button.dataset.answer + '"]') ?? question.querySelector('[data-hint]')!;
@@ -188,6 +233,7 @@ change.onclick = () => {
   document.querySelector<HTMLDetailsElement>('.keyboard details')!.open = false;
   const prompt = document.querySelector<HTMLLabelElement>('label[for=practice]')!;
   prompt.textContent = 'Type “' + words[target].meaning + '” from memory.';
+  document.querySelector('[data-count]')!.textContent = target === 'mom' ? 'Bonus' : (current + 1) + ' of 4';
   input.value = '';
   resetCopy();
   prompt.focus();
@@ -199,6 +245,11 @@ function resetCopy() {
 }
 for (const key of document.querySelectorAll<HTMLButtonElement>('[data-key]')) {
   key.onclick = () => {
+    if (!document.querySelector<HTMLInputElement>('#silent')!.checked) {
+      const play = document.querySelector<HTMLButtonElement>('[data-pronounce="' + key.dataset.key + '"] [data-speed="1"]')!;
+      stopPlayback?.();
+      play.click();
+    }
     input.value += key.dataset.key;
     resetCopy();
   };
@@ -225,13 +276,13 @@ check.onclick = () => {
   } else if (/[a-z]/i.test(value)) {
     feedback.textContent = 'You used a letter from the English alphabet. Switch to Ukrainian or use the six keys.';
   } else if (value === word.print) {
-    change.textContent = current === 0 ? 'Now type “there”'
-      : current === typingWords.length - 1 ? 'Start again'
-      : 'Optional · Try “' + words[typingWords[current + 1]].meaning + '”';
+    const next = typingWords[current + 1];
+    change.textContent = !next ? 'Start again'
+      : (next === 'mom' ? 'Optional · Try “' : 'Now type “') + words[next].meaning + '”';
     feedback.textContent = target !== 'here' && target !== 'there'
-      ? 'All letters match. ' + word.print + ' — ' + word.meaning + '.'
+      ? (target === 'dad' ? 'All six keys! ' : 'All letters match. ') + word.print + ' — ' + word.meaning + '.'
       : target === 'here' ? 'You typed тут — here! The first and last letters match.'
-      : 'Both words done! там — there. The last letter is м.';
+      : 'там — there. The last letter is м.';
   } else if (target !== 'here' && target !== 'there') {
     const miss = [...word.print].findIndex((letter, i) => value[i] !== letter);
     feedback.textContent = miss < 0 ? 'Remove the extra letters at the end.'
@@ -243,7 +294,7 @@ check.onclick = () => {
       ? 'The first letter matches. The middle vowel is у, the one that extends below the line.'
       : 'The first letter matches. The middle vowel is а, as in мама — mom.';
   } else if (value[2] !== word.print[2]) {
-    const erase = value.length > 2 ? ' Use Backspace to leave the first two.' : '';
+    const erase = value.length > 2 ? ' Remove everything after the first two.' : '';
     feedback.textContent = 'Two letters match.' + erase + (target === 'here'
       ? ' Which key repeats the first letter?'
       : ' Finish with м, as in мама — mom.');

@@ -7,9 +7,10 @@ interface Props {
   showLabel?: 'uk' | 'en';
   cue?: string;
   sentence?: boolean;
+  contrast?: boolean;
   alternate?: Clip;
 }
-const { sound, label, showLabel, cue, sentence, alternate } = Astro.props;
+const { sound, label, showLabel, cue, sentence, contrast, alternate } = Astro.props;
 const accessibleLabel = alternate ? label + ' in Yabluko' : label;
 const recordings = import.meta.glob<string>('./voice/*.mp3', {
   eager: true, query: '?url&no-inline', import: 'default',
@@ -27,7 +28,7 @@ const urls = (Array.isArray(sound) ? sound : [sound]).map(key => {
     {sound.map((key, index) => {
       const word = words[key].print;
       const capital = word[0].toUpperCase() + word.slice(1);
-      return <Fragment>{index > 0 && (sentence ? ' ' : ' · ')}<b>{sentence && index > 0 ? word : capital}</b>{sentence && index === sound.length - 1 && '.'}</Fragment>;
+      return <Fragment>{index > 0 && (contrast ? ' → ' : sentence ? ' ' : ' · ')}<b>{contrast || (sentence && index > 0) ? word : capital}</b>{sentence && index === sound.length - 1 && '.'}</Fragment>;
     })}
   </div>}
   <slot name="before-play" />
