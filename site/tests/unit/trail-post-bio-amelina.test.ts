@@ -191,9 +191,12 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
     // Without the reader's icon size, each exercise ornament fills the entire column.
     expect(doc.querySelectorAll('#practice .kind svg.lozenge')).toHaveLength(3);
     expect(doc.querySelectorAll('#practice [data-pick] .card')).toHaveLength(3);
-    expect(doc.querySelector('#practice [data-reveal]')?.getAttribute('aria-controls')).toBe(
-      'vakulenko-note',
-    );
+    expect(doc.querySelectorAll('#practice [data-reveal]')).toHaveLength(0);
+    expect(
+      Array.from(doc.querySelectorAll('#slovo [role="tab"]'), (tab) =>
+        tab.getAttribute('aria-controls'),
+      ),
+    ).toEqual(['p-virshi', 'p-dity', 'p-rukopys']);
     expect(doc.querySelector('#practice [data-choices]')?.getAttribute('data-choices')).toBe(
       'pravosuddia-end',
     );
@@ -220,6 +223,37 @@ test('Amelina «Після розповіді» uses the open 3-stop Danylo mode
   expect(joined).toContain('id="dim"');
   expect(joined).toContain('id="slovo"');
   expect(joined).toContain('id="pravosuddia"');
+});
+
+test('Amelina links Kyiv to ESU article-11194, keeps Stop 2 free of recall reveals, and preserves interview order and verse lineation (defect class: amelina_wrong_esu_or_recall_reveal_or_quote_drift)', () => {
+  // F1: Kyiv map source must point to ESU article-11194 (city of Kyiv), not article-11195.
+  const geog = story.sources.find((source) => source.id === 'geog')!.body.join('\n');
+  expect(geog).toContain('https://esu.com.ua/article-11194');
+  expect(geog).not.toContain('https://esu.com.ua/article-11195');
+
+  const stop1 = story.exercises![2];
+  const stop2 = story.exercises![3];
+
+  // F2: Stop 2 invites interpretation alongside quoted evidence, with no recall prompt or answer reveal.
+  expect(stop2).not.toContain('data-reveal');
+  expect(stop2).not.toContain('class="answer"');
+  expect(stop2).not.toContain('А що вона написала про порятунок чужого рукопису?');
+  expect(stop2).toContain('id="p-rukopys"');
+  expect(stop2).toContain('«намагатися щось передати світу і не змогти»');
+  expect(stop2).toContain('«А поки письменника читають, він живий».');
+
+  // F3: Stop 1 does not falsely claim immediacy; Stop 2 preserves the exact verse line break from paragraph 57 without an inserted slash.
+  expect(stop1).not.toContain('Відразу після цих слів');
+  const verse = paragraphs.find((p) => p.n === 57)!.text.join('');
+  const verseLines = verse.split('\n').slice(2);
+  expect(verseLines).toEqual([
+    'і всі його мертві — це мої мертві',
+    'і всі вцілілі — це мої сестри',
+  ]);
+  const expectedBreak = verseLines.join('<br>');
+  expect(stop2).not.toContain('мої мертві / і всі вцілілі');
+  expect(stop2).toContain(`<blockquote>«${expectedBreak}»</blockquote>`);
+  expect(stop2).toContain(`<q>${expectedBreak}</q>`);
 });
 
 test('Amelina removes the duplicate sources.lex glossary and fixes the duplicate Карта heading (defect class: amelina_duplicate_lex_or_karta_heading)', async () => {
