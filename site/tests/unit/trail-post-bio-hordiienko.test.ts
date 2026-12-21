@@ -9,10 +9,10 @@ import { expect, test } from 'vitest';
 import original from '../../src/data/bio/entries/kost-hordiyenko/entry.json';
 import series from '../../src/data/bio/series.json';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
+import { GET as markdown, getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
 import { GET as llms } from '../../src/pages/llms.txt';
 import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
-import { renderBiographyMarkdown } from '../../src/trail-post/bio/markdown';
+import { SITE_ORIGIN } from '../../src/trail-post/bio/markdown';
 import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
 
 const slug = 'kost-hordiyenko';
@@ -31,18 +31,24 @@ function checkReaderText(text: string) {
   );
 }
 
-test('person 49 stays reserved in series order while unpublished and absent from routes and llms.txt', async () => {
-  expect(original.published).toBe(false);
+test('person 49 cannot drop out between Sirko and Skovoroda or lose either route in llms.txt', async () => {
+  expect(original.published).toBe(true);
   const pos = series.order.indexOf(49);
   expect(series.order.slice(pos - 1, pos + 2)).toEqual([41, 49, 55]);
   const { entries } = catalog();
-  expect(entries.some((entry) => entry.person === 49 || entry.slug === slug)).toBe(false);
-  const sirko = entries.find((entry) => entry.person === 41);
-  expect(sirko?.next?.href).toBe('/bio/hryhorii-skovoroda/');
-  expect(getStaticPaths().map((route) => route.params.person)).not.toContain(slug);
-  expect(markdownPaths().map((route) => route.params.person)).not.toContain(slug);
+  expect(entries[pos - 1].next?.href).toBe('/bio/kost-hordiyenko/');
+  expect(entries[pos]).toMatchObject({
+    person: 49,
+    slug,
+    title: 'Кость Гордієнко',
+    next: { href: '/bio/hryhorii-skovoroda/' },
+  });
+  expect(getStaticPaths().map((route) => route.params.person)).toContain(slug);
+  expect(markdownPaths().map((route) => route.params.person)).toContain(slug);
   const index = await (await llms({} as Parameters<typeof llms>[0])).text();
-  expect(index).not.toContain('/bio/' + slug);
+  const row = index.split('\n').find((line) => line.includes('/bio/kost-hordiyenko.md'));
+  expect(row).toContain('[Кость Гордієнко](' + SITE_ORIGIN + '/bio/kost-hordiyenko.md)');
+  expect(row).toContain('[HTML](' + SITE_ORIGIN + '/bio/kost-hordiyenko/)');
 });
 
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
@@ -50,8 +56,11 @@ test('prose drift, missing Markdown notes and leaked working labels break the re
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
     'd46e627e222fb7e9be6133d5b59e8e7196235a044856bd6f3ce5ea795566ef25',
   );
-  expect(markdownPaths().find((item) => item.params.person === slug)).toBeUndefined();
-  const md = renderBiographyMarkdown(story, slug);
+  const route = markdownPaths().find((item) => item.params.person === slug);
+  expect(route?.props.story.person).toBe(49);
+  const response = await markdown(route as unknown as Parameters<typeof markdown>[0]);
+  expect(response.status).toBe(200);
+  const md = await response.text();
   expect(md).toContain('# Кость Гордієнко');
   paragraphs.forEach(({ n }, i) => {
     expect(md).toContain(prose[i] + ' [' + n + ']');
@@ -157,7 +166,7 @@ test('missing author, licence or incorrectly scaled WebP breaks an illustration 
   }
 });
 
-test('series pass preserves standardized headings, sourced evidence, clean Ukrainian prose, media recordings, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_russianism_calque_regression, bio_wikipedia_citation_leak, bio_media_recording_drift)', async () => {
+test('series pass preserves standardized headings, sourced evidence, clean Ukrainian prose, media recordings, post-story section order, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_wording_regression, bio_wikipedia_citation_leak, bio_media_recording_drift, bio_html_post_story_section_order_drift)', async () => {
   expect(story.visit[0]).toBe('<h3>Куди можна поїхати</h3>');
   const visitHtml = story.visit.join('\n');
   for (const noteId of ['#ref-note12', '#ref-note13', '#ref-note14', '#ref-note15']) {
@@ -176,13 +185,17 @@ test('series pass preserves standardized headings, sourced evidence, clean Ukrai
   const rawEntry = readFileSync(join('src/data/bio/entries', slug, 'entry.json'), 'utf8');
   expect(rawEntry).not.toMatch(/wikipedia\.org/i);
 
+  const publishedRoute = getStaticPaths().find((route) => route.params.person === slug);
+  expect(publishedRoute).toBeDefined();
   const container = await AstroContainer.create();
-  const html = await container.renderToString(PersonPage as any, { props: { story } });
+  const html = await container.renderToString(PersonPage as any, {
+    props: publishedRoute!.props,
+  });
   const window = new Window();
   try {
     const doc = window.document;
     doc.write(html);
-    const visitHeading = doc.querySelector('#now')?.nextElementSibling?.nextElementSibling;
+    const visitHeading = doc.querySelector('#now ~ h3');
     expect(visitHeading?.tagName).toBe('H3');
     expect(visitHeading?.textContent).toBe('Куди можна поїхати');
     const mediaHeading = doc.querySelector('#media');
@@ -198,6 +211,31 @@ test('series pass preserves standardized headings, sourced evidence, clean Ukrai
     for (const a of recordings) {
       expect(a.getAttribute('href')).toMatch(/^https:\/\/hromadske\.radio\/podcasts\//);
     }
+    const sectionSelectors = [
+      '#witness',
+      '#open',
+      '#now',
+      '#media',
+      '.sentence',
+      '#practice',
+      '#next',
+      '#sources',
+    ];
+    const sectionNodes = sectionSelectors.map((selector) => {
+      const el = doc.querySelector(selector);
+      expect(el, `missing ${selector}`).not.toBeNull();
+      return el!;
+    });
+    for (let i = 1; i < sectionNodes.length; i++) {
+      expect(
+        Boolean(sectionNodes[i - 1].compareDocumentPosition(sectionNodes[i]) & 4),
+        `expected ${sectionSelectors[i - 1]} before ${sectionSelectors[i]}`,
+      ).toBe(true);
+    }
+    const sources = sectionNodes.at(-1)!;
+    expect(sources.tagName).toBe('DETAILS');
+    expect(sources.hasAttribute('open')).toBe(false);
+    expect(doc.querySelector('.notes')?.lastElementChild).toBe(sources);
   } finally {
     await window.happyDOM.abort();
   }
