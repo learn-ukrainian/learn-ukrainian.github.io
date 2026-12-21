@@ -1572,7 +1572,7 @@ function detectInPageNavigationLeaks(entry: LoadedBiography): Violation[] {
         const menuItem = normalize(
           Array.from(anchor.children, (node) => node.textContent).join(' — '),
         );
-        if (lines.has(menuItem || label)) leaked = menuItem || label;
+        leaked = [menuItem, label].find((item) => item && lines.has(item));
       } else if (isFragmentNavigationLabel(label)) {
         const plain = label.replace(/\s*↗$/, '');
         const context = anchor.closest('p,li,td,th,figcaption')?.textContent;
@@ -1994,9 +1994,6 @@ function loadBaseMainBaseline(): Baseline | null {
 }
 
 const seriesEntries = loadSeriesEntries();
-const publishedEntries = seriesEntries.filter(
-  ({ story }) => 'published' in story && story.published,
-);
 
 if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
   if (process.env.CI === 'true') {
@@ -2131,8 +2128,8 @@ describe('biography series apparatus checks (site/src/data/bio/series.json)', ()
     assertRatchetClean('unknown-not-list', seriesEntries, checkedInBaseline);
   });
 
-  it('requires a recorded reason for every Wikipedia citation and caps the unique count across published lives (defect class: bio_series_wikipedia_without_reason)', () => {
-    assertRatchetClean('wikipedia-without-reason', publishedEntries, checkedInBaseline);
+  it('requires a recorded reason for every Wikipedia citation and caps the unique count across the series (defect class: bio_series_wikipedia_without_reason)', () => {
+    assertRatchetClean('wikipedia-without-reason', seriesEntries, checkedInBaseline);
     const base = loadBaseMainBaseline();
     if (base) {
       const recordedOnBase = new Set(
@@ -2170,24 +2167,24 @@ describe('biography series apparatus checks (site/src/data/bio/series.json)', ()
     assertRatchetClean('reveal-button-missing-markdown', seriesEntries, checkedInBaseline);
   });
 
-  it('catches mixed Latin/Cyrillic tokens and invisible format characters across published lives (defect class: bio_series_mixed_script_or_invisible_character)', () => {
-    assertRatchetClean('mixed-script-or-invisible-character', publishedEntries, checkedInBaseline);
+  it('catches mixed Latin/Cyrillic tokens and invisible format characters across the series (defect class: bio_series_mixed_script_or_invisible_character)', () => {
+    assertRatchetClean('mixed-script-or-invisible-character', seriesEntries, checkedInBaseline);
   });
 
-  it('catches cross-references to missing sections or items within the wrong section across published lives (defect class: bio_series_missing_section_cross_reference)', () => {
-    assertRatchetClean('missing-section-cross-reference', publishedEntries, checkedInBaseline);
+  it('catches cross-references to missing sections or items within the wrong section across the series (defect class: bio_series_missing_section_cross_reference)', () => {
+    assertRatchetClean('missing-section-cross-reference', seriesEntries, checkedInBaseline);
   });
 
-  it('catches in-page navigation labels leaking into Markdown across published lives (defect class: bio_series_in_page_navigation_markdown)', () => {
-    assertRatchetClean('in-page-navigation-markdown', publishedEntries, checkedInBaseline);
+  it('catches in-page navigation labels leaking into Markdown across the series (defect class: bio_series_in_page_navigation_markdown)', () => {
+    assertRatchetClean('in-page-navigation-markdown', seriesEntries, checkedInBaseline);
   });
 
-  it('catches buttons without working targets or bindings across published lives (defect class: bio_series_inert_button)', () => {
-    assertRatchetClean('inert-button', publishedEntries, checkedInBaseline);
+  it('catches buttons without working targets or bindings across the series (defect class: bio_series_inert_button)', () => {
+    assertRatchetClean('inert-button', seriesEntries, checkedInBaseline);
   });
 
-  it('caps story paragraphs per displayed reading minute across published lives (defect class: bio_series_paragraph_rhythm)', () => {
-    assertRatchetClean('paragraph-rhythm', publishedEntries, checkedInBaseline);
+  it('caps story paragraphs per displayed reading minute across the series (defect class: bio_series_paragraph_rhythm)', () => {
+    assertRatchetClean('paragraph-rhythm', seriesEntries, checkedInBaseline);
   });
 });
 
@@ -2313,9 +2310,12 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(detectVerificationDumps(withUntitledRows)).toHaveLength(1);
   });
 
-  it('fails check 4 on bare note codes outside brackets (including internal source anchors) while allowing bracketed markers in Markdown (defect class: bio_series_bare_note_code_synthetic)', () => {
+  it('fails check 4 on bare note codes and missing numbered note markers while allowing bracketed markers in Markdown (defect class: bio_series_bare_note_code_synthetic)', () => {
     const entry = makeCleanSyntheticEntry({
-      witness: ['<p>Текст свідчення. <a href="#ref1">Дж3</a></p>'],
+      witness: [
+        '<p>Текст свідчення. <a href="#ref1">Дж3</a></p>',
+        '<p>Згадано лист.<sup><a href="#ref-note1">1</a></sup></p>',
+      ],
       sentenceNote: ['<p><a href="#r1">Р1</a> · <a href="#r2">Р2</a></p>'],
       sources: [
         { id: 'ev1', title: 'Абзаци оповіді', body: [] },
@@ -2332,6 +2332,7 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
       markdown: [
         '## Звідки ми це знаємо',
         'Текст свідчення. Дж3',
+        'Згадано лист.1',
         '## Одне речення',
         'Р1 · Р2',
         '## Джерела',
@@ -2340,11 +2341,13 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     };
     const hits = detectBareNoteCodesInMarkdown(regressed);
     expect(hits.map((v) => v.detail)).toEqual([
+      '#ref-note1 | expected 1 [прим. 1] marker(s), found 0',
       '## Звідки ми це знаємо | Дж3 | Текст свідчення. Дж3',
       '## Одне речення | Р1 · Р2',
       '## Джерела | Дж3 | У свідченні Дж3 згадано лист.',
     ]);
     expect(entry.markdown).toContain('Текст свідчення. [Дж3]');
+    expect(entry.markdown).toContain('[прим. 1]');
     expect(entry.markdown).toContain('[Р1] · [Р2]');
     expect(entry.markdown).toContain('У свідченні [Дж3] згадано лист.');
     expect(detectBareNoteCodesInMarkdown(entry)).toEqual([]);
@@ -2479,10 +2482,10 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     ]);
   });
 
-  it('rejects exported inline jump labels, exercise menus and back-jumps (defect class: bio_series_in_page_navigation_markdown_synthetic)', () => {
+  it('rejects exported inline jump labels, exercise menus including spaced child labels, and back-jumps (defect class: bio_series_in_page_navigation_markdown_synthetic)', () => {
     const entry = makeCleanSyntheticEntry({
       exercises: [
-        '<nav><ol><li><a href="#story"><b>Меню</b><span>До оповіді</span></a></li></ol></nav>',
+        '<nav><ol><li><a href="#story"><b>Меню</b><span>До оповіді</span></a></li><li><a href="#holosy"><b>Чия «отчизна»?</b> <span>Два листи Гордієнка й одна рада</span></a></li></ol></nav>',
         '<p>Зверніть увагу (<a href="#now">перейти до світлин</a>).</p>',
         '<p>Оповідь (<a href="#a1">абзац 1</a>).</p>',
         '<span class="back">↑ Абзац <a href="#a1">1</a></span>',
@@ -2492,10 +2495,11 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     const regressed = {
       ...entry,
       markdown:
-        '1. **Меню** — До оповіді\n\nЗверніть увагу (перейти до світлин).\n\nОповідь (абзац 1).\n\n↑ Абзац 1',
+        '1. **Меню** — До оповіді\n2. **Чия «отчизна»?** Два листи Гордієнка й одна рада\n\nЗверніть увагу (перейти до світлин).\n\nОповідь (абзац 1).\n\n↑ Абзац 1',
     };
     expect(detectInPageNavigationLeaks(regressed).map(({ detail }) => detail)).toEqual([
       'exercises | #story | Меню — До оповіді',
+      'exercises | #holosy | Чия «отчизна»? Два листи Гордієнка й одна рада',
       'exercises | #now | перейти до світлин',
       'exercises | #a1 | ↑ Абзац 1',
     ]);
