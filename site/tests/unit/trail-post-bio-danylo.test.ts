@@ -1,8 +1,10 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { Window } from 'happy-dom';
+import { describe, expect, it, vi } from 'vitest';
 import { htmlToMarkdown, renderBiographyMarkdown } from '../../src/trail-post/bio/markdown';
+import { initExercises } from '../../src/trail-post/shell/exercises';
 import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
 
 const ENTRY_PATH = join(process.cwd(), 'src/data/bio/entries/danylo-romanovych/entry.json');
@@ -108,5 +110,69 @@ describe('Danylo Romanovych biography series-reference regressions', () => {
     const mdNote = htmlToMarkdown(bishopNote!, 3);
     expect(mdNote).toContain(`*${bishopNameMatch![1]}*`);
     expect(mdNote).not.toContain('Іоанном');
+  });
+
+  it('wires #lean choice buttons via data-choices="end" and preserves all three response labels in Markdown (defect class: bio_danylo_inert_choice_buttons)', async () => {
+    const win = new Window();
+    const doc = win.document;
+    doc.body.innerHTML = `<section id="practice">${(story.exercises ?? []).join('\n')}</section>`;
+    const practice = doc.getElementById('practice');
+    expect(practice).not.toBeNull();
+
+    const lean = doc.getElementById('lean');
+    expect(lean).not.toBeNull();
+    expect(lean!.getAttribute('data-choices')).toBe('end');
+
+    const expectedChoices = [
+      { id: 'l-h', label: 'До Грушевського', excerpt: 'Тоді найважче пояснити корону й Холм.' },
+      { id: 'l-d', label: 'До Дорошенка', excerpt: 'Тоді найважче пояснити Болохівську землю.' },
+      { id: 'l-n', label: 'Не можу вибрати', excerpt: 'І не треба.' },
+    ] as const;
+
+    const buttons = Array.from(lean!.querySelectorAll('button[data-for]'));
+    expect(buttons.map((button) => button.getAttribute('data-for'))).toEqual(
+      expectedChoices.map((choice) => choice.id),
+    );
+    expect(buttons.map((button) => button.textContent?.trim())).toEqual(
+      expectedChoices.map((choice) => choice.label),
+    );
+
+    const end = doc.getElementById('end');
+    expect(end).not.toBeNull();
+    const answers = expectedChoices.map(({ id }) => {
+      const answer = doc.getElementById(id);
+      expect(answer, `#${id}`).not.toBeNull();
+      return answer!;
+    });
+
+    vi.stubGlobal('document', doc);
+    try {
+      initExercises(practice as unknown as HTMLElement);
+
+      expect(end!.hidden).toBe(true);
+      for (const answer of answers) {
+        expect(answer.hidden).toBe(true);
+      }
+      for (const button of buttons) {
+        expect(button.getAttribute('aria-pressed')).toBe('false');
+      }
+
+      for (const [activeIndex, activeButton] of buttons.entries()) {
+        activeButton.click();
+        expect(end!.hidden).toBe(false);
+        for (const [index, button] of buttons.entries()) {
+          expect(button.getAttribute('aria-pressed')).toBe(String(index === activeIndex));
+          expect(answers[index].hidden).toBe(index !== activeIndex);
+        }
+      }
+    } finally {
+      vi.unstubAllGlobals();
+      await win.happyDOM.abort();
+    }
+
+    const dvoieSection = markdown.split('### Двоє про одного\n\n')[1]?.split('\n\n## ')[0] ?? '';
+    for (const { label, excerpt } of expectedChoices) {
+      expect(dvoieSection).toContain(`#### ${label}\n\n${excerpt}`);
+    }
   });
 });
