@@ -244,7 +244,7 @@ test('llms.txt follows the llms.txt convention and matches loadPublished order a
 test('htmlToMarkdown converts inline formatting, links, entities, tables, lists, and strips decorative SVG cleanly (defect class: html_to_markdown_corrupts_inline_markup_entities_or_tables)', () => {
   const fragment = [
     '<p>Цитата: <em>курсив</em>, <strong>жирний</strong>, <mark>виділення</mark>, <code>code_id</code>, <a href="https://example.org/a?x=1&amp;y=2">посилання &laquo;тест&raquo; &mdash; тут</a>.</p>',
-    '<p><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M0 0"></path></svg><button class="word">домовині</button> і <a href="#updates">Джерела про дітей ↗</a>.</p>',
+    '<p><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M0 0"></path></svg><button class="word">домовині</button> і <a href="#updates">Джерела про дітей</a>.</p>',
     '<table><thead><tr><th>Рік</th><th>Подія</th></tr></thead><tbody><tr><td>1253</td><td>Коронація <em>Данила</em></td></tr></tbody></table>',
     '<ul><li>Перший<ul><li>Вкладений</li></ul></li><li><q>Дай Галич!</q><span class="src-w">Літопис руський, 1989</span><span class="src-id">Номер: <code>c0104</code></span></li></ul>',
     '<figure><figcaption>Дмитро Дорошенко<span>1932</span></figcaption><blockquote><p>Цитата.</p></blockquote></figure>',
@@ -272,6 +272,32 @@ test('Markdown export brackets bare note codes in fragment links (defect class: 
   ].join('\n');
 
   expect(htmlToMarkdown(fragment)).toBe('A witness. [Дж1]\n\n[Р1 · Р2]\n\n[С1] · [С2]');
+});
+
+test('Markdown exports numbered superscript notes with exactly one pair of brackets (defect class: bio_series_bare_note_code_markdown_numeric)', () => {
+  const fragment = [
+    '<p>Перший. <sup><a href="#ref-note1">1</a></sup></p>',
+    '<p>Другий. <sup><a href="#ref-note2"><b>[2]</b></a></sup></p>',
+    '<p>Третій. [<sup><a href="#ref-note3">3</a></sup>]</p>',
+    '<p><a href="#a12">Дванадцятий абзац</a> і <sup>²</sup>.</p>',
+  ].join('\n');
+  expect(htmlToMarkdown(fragment)).toBe(
+    'Перший. [прим. 1]\n\nДругий. [прим. 2]\n\nТретій. [прим. 3]\n\nДванадцятий абзац і ².',
+  );
+});
+
+test('Markdown removes fragment navigation and its empty parentheses while preserving paragraph citations (defect class: bio_series_in_page_navigation_markdown_export)', () => {
+  const fragment = [
+    '<nav><ul><li><a href="#story"><b>Меню</b><span>До оповіді</span></a></li></ul></nav>',
+    '<p>Див. «Що залишилося сьогодні» (<a href="#now"><em>перейти до світлин</em></a>).</p>',
+    '<p>Збереглося <a href="#now">Світлини &nearr;</a> чимало.</p>',
+    '<p>Розповідь (<a href="#a91">абзаци 91–93</a>). <a href="#a91">Абзац 91 ↗</a></p>',
+    '<span class="back">↑ Абзац <a href="#a91">91</a></span><p>Джерело.</p>',
+    '<p class="noteLink">Для порівняння · <a href="#e1">Свідчення ↗</a></p>',
+  ].join('\n');
+  expect(htmlToMarkdown(fragment)).toBe(
+    'Див. «Що залишилося сьогодні».\n\nЗбереглося чимало.\n\nРозповідь (абзаци 91–93). Абзац 91\n\nДжерело.',
+  );
 });
 
 test('Markdown export omits HTML-only tablist, button, only-js controls, and dangling internal # anchors (defect class: bio_markdown_leaks_html_only_controls_or_dangling_anchors)', () => {
@@ -374,6 +400,14 @@ test('Markdown export keeps data-reveal prompts paired before their controlled a
   expect(md).not.toMatch(RAW_HTML_TAG_RE);
   expect(md).not.toMatch(RAW_ENTITY_RE);
   expect(md).not.toMatch(/data-reveal|aria-controls|aria-expanded|only-js/);
+});
+
+test('a card with data-reveal emits one prompt before its answer (defect class: bio_series_card_reveal_duplicate)', () => {
+  const fragment = [
+    '<button class="card" data-reveal aria-controls="answer">A card prompt</button>',
+    '<div id="answer"><p>The answer.</p></div>',
+  ].join('\n');
+  expect(htmlToMarkdown(fragment, 3)).toBe('#### A card prompt\n\nThe answer.');
 });
 
 test('Markdown export preserves quote cards, glossary words, external links, and non-empty details (defect class: bio_markdown_drops_cards_words_links_or_nonempty_details)', () => {
