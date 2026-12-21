@@ -31,6 +31,17 @@ function parseHtml(html: string) {
   return window;
 }
 
+const textWindow = new Window();
+windows.push(textWindow);
+
+function plainText(html: string): string {
+  textWindow.document.body.innerHTML = html;
+  textWindow.document.body
+    .querySelectorAll('script, style, template')
+    .forEach((node) => node.remove());
+  return textWindow.document.body.textContent ?? '';
+}
+
 function nextSiblings(doc: Window['document']) {
   const paragraphs: string[] = [];
   for (
@@ -330,7 +341,7 @@ test('Hryhorii Skovoroda reader-visible evidence and source folds contain no OCR
   ];
 
   for (const { id, html } of allBlocks) {
-    const plain = html.replace(/<[^>]+>/g, '');
+    const plain = plainText(html);
     expect(plain, `${id}: line-break hyphen + space`).not.toMatch(
       /[а-яіїєґА-ЯІЇЄҐA-Za-z]-\s+[а-яіїєґА-ЯІЇЄҐA-Za-z]/,
     );
