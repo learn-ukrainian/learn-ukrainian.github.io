@@ -1,6 +1,10 @@
 ---
 import LexiconPracticeMount from "../lexicon/LexiconPracticeMount.astro";
 import CourseLayout from "../layouts/CourseLayout.astro";
+// Astro 7.5.1's plugin-css.js treats propagatedSsrCssModules globally across the
+// build, so MDX lesson propagation can suppress Activities.module.css on this
+// client:only page unless the server-rendered page imports it explicitly.
+import "../components/Activities.module.css";
 
 const frontmatter = {
   title: "Практика",

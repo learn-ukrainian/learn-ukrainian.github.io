@@ -454,4 +454,55 @@ describe('Astro build renders all pages', () => {
       '6k4x4JikPHSL3eiMTEwmg3ZB6lOTKvwTYMdACIenZpU',
     );
   });
+
+  // Defect class: client_only_page_drops_propagated_css_module (PR #14164 F1, Astro 7.5.1).
+  it('links stylesheets on /practice/ defining every emitted CSS-module class its island chunks import', () => {
+    const distDir = join(STARLIGHT_DIR, 'dist');
+    const practiceHtml = readFileSync(join(distDir, 'practice', 'index.html'), 'utf-8');
+    const doc = new DOMParser().parseFromString(practiceHtml, 'text/html');
+    const linkedHrefs = [...doc.querySelectorAll('link[rel="stylesheet"][href]')]
+      .map((link) => link.getAttribute('href')!)
+      .filter((href) => href.startsWith('/'));
+    const linkedCss = linkedHrefs
+      .map((href) => readFileSync(join(distDir, href.slice(1)), 'utf-8'))
+      .join('\n');
+    const astroDir = join(distDir, '_astro');
+    const emittedCss = readdirSync(astroDir)
+      .filter((name) => name.endsWith('.css'))
+      .map((name) => readFileSync(join(astroDir, name), 'utf-8'))
+      .join('\n');
+
+    const queue = [...doc.querySelectorAll('astro-island[component-url]')]
+      .map((island) => island.getAttribute('component-url')!)
+      .filter((url) => url.startsWith('/'));
+    expect(queue.length, 'expected at least one client island on /practice/').toBeGreaterThan(0);
+
+    const seen = new Set<string>();
+    const cssModuleChunks: string[] = [];
+    const missing: string[] = [];
+    while (queue.length > 0) {
+      const url = queue.shift()!;
+      if (seen.has(url)) continue;
+      seen.add(url);
+      const chunkPath = join(distDir, url.slice(1));
+      if (!existsSync(chunkPath)) continue;
+      const code = readFileSync(chunkPath, 'utf-8');
+      for (const match of code.matchAll(/(?:from|import)\s*["'](\.\/[^"']+\.js)["']/g)) {
+        queue.push(`/_astro/${match[1].slice(2)}`);
+      }
+      if (/\.module\./.test(url)) {
+        cssModuleChunks.push(url);
+        const classes = [...new Set([...code.matchAll(/_[a-zA-Z0-9-]+_[a-z0-9]{5}_\d+/g)].map((m) => m[0]))];
+        for (const cls of classes) {
+          const selectorRe = new RegExp(`\\.${cls}(?![a-zA-Z0-9_-])`);
+          if (selectorRe.test(emittedCss) && !selectorRe.test(linkedCss)) {
+            missing.push(`${url}: ${cls}`);
+          }
+        }
+      }
+    }
+
+    expect(cssModuleChunks.length, 'expected /practice/ island graph to reach Activities.module CSS').toBeGreaterThan(0);
+    expect(missing).toEqual([]);
+  });
 });

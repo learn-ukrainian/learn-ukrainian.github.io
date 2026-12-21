@@ -102,14 +102,15 @@ def test_sealed_envelope_admission_and_record(launch, capsys, tmp_path, defect, 
         worker.start.assert_called_once()
 
 
-@pytest.mark.parametrize("model", ["gpt-6.2-sol", "gemini-4-hydrogen-medium"])
-def test_non_bounded_model_needs_no_advisory(launch, capsys, model):
+@pytest.mark.parametrize("agent,model", [("sol", "gpt-6.2-sol"), ("agy", "gemini-4-neon-high")])
+def test_non_bounded_model_needs_no_advisory(launch, capsys, agent, model):
     """Defect class: bounded admission refuses Sol, or Gemini without an advisory task."""
+    launch[launch.index("--agent") + 1] = agent
     launch[launch.index("--model") + 1] = model
     launch = launch[:-2]  # owned paths on a read-only non-review task are refused (#12141)
     assert cli.main(launch) == 0
     assert "advisory_envelope" not in store.read("worker")
-    if model == "gemini-4-hydrogen-medium":
+    if agent == "agy":
         refused = launch.copy()
         refused[refused.index("--task-id") + 1] = "worker-flag"
         assert cli.main([*refused, "--advisory-task", "advisor"]) == 2

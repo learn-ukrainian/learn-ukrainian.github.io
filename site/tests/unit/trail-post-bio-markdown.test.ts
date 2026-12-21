@@ -462,3 +462,35 @@ test('Markdown export escapes backslashes alongside pipes in table cells without
     ].join('\n'),
   );
 });
+
+test('biography Markdown renders post-story headings in CTO-approved order with «Після розповіді» before «Далі», «Словник», and «Джерела» (defect class: bio_markdown_post_story_heading_order_drift)', async () => {
+  const paths = getStaticPaths();
+  expect(paths.length).toBeGreaterThan(1);
+
+  for (const pathEntry of paths) {
+    const story = pathEntry.props.story;
+    const response = await getPersonMarkdown({
+      params: pathEntry.params,
+      props: pathEntry.props,
+    } as unknown as Parameters<typeof getPersonMarkdown>[0]);
+    const md = await response.text();
+    const h2Headings = [...md.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+
+    const expectedTail = [
+      'Звідки ми це знаємо',
+      'Що залишилося невідомим',
+      'Що залишилося сьогодні',
+      ...(story.media?.length ? ['Записи'] : []),
+      ...(story.reading?.length ? ['Читати далі'] : []),
+      'Одне речення',
+      ...(story.exercises?.length ? ['Після розповіді'] : []),
+      ...(story.next ? [`Далі — ${story.next.title}`] : []),
+      'Словник',
+      'Джерела',
+    ];
+
+    const start = h2Headings.indexOf('Звідки ми це знаємо');
+    expect(start, story.slug).toBeGreaterThan(-1);
+    expect(h2Headings.slice(start), story.slug).toEqual(expectedTail);
+  }
+});

@@ -528,3 +528,279 @@ test.describe('isolated static rendering of the same routes with published recor
         );
       }
 });
+
+const publishedEntries = () =>
+  readdirSync('src/data/bio/entries')
+    .sort()
+    .map((slug) => ({
+      slug,
+      ...(JSON.parse(read(join('src/data/bio/entries', slug, 'entry.json'))) as {
+        published: boolean;
+        title: string;
+        afterword?: { id: string };
+        world?: string[];
+        media?: string[];
+        reading?: string[];
+        exercises?: string[];
+        chapters: { paragraphs: { n: number; verse?: boolean }[] }[];
+      }),
+    }))
+    .filter((entry) => entry.published);
+
+for (const width of [390, 1440]) {
+  test(`post-story section order, #index order, and #next separator hold at ${width}px (defect class: bio_post_story_order_or_next_separator_regression)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const slug of ['danylo-romanovych', 'ivan-sirko', 'vasyl-stus', 'viktoriia-amelina']) {
+      await page.goto(`/bio/${slug}/`);
+      await page.evaluate(() => document.fonts.ready);
+
+      const layout = await page.evaluate(() => {
+        const order = [
+          '#years',
+          '#family',
+          '#world',
+          '#witness',
+          '#open',
+          '#now',
+          '#media',
+          '#reading',
+          '.sentence',
+          '#practice',
+          '#next',
+          '#sources',
+        ];
+        const present = order
+          .map((sel) => ({ sel, el: document.querySelector<HTMLElement>(sel) }))
+          .filter((item): item is { sel: string; el: HTMLElement } => Boolean(item.el));
+        const outOfOrder: string[] = [];
+        for (let i = 1; i < present.length; i++) {
+          const prev = present[i - 1];
+          const curr = present[i];
+          if (!(prev.el.compareDocumentPosition(curr.el) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+            outOfOrder.push(`${prev.sel} not before ${curr.sel}`);
+          }
+        }
+
+        const indexLinks = [...document.querySelectorAll<HTMLAnchorElement>('#index .links a')]
+          .map((a) => a.getAttribute('href') ?? '')
+          .filter((href) => !href.startsWith('#ch'));
+        const practiceIdx = indexLinks.indexOf('#practice');
+        const nextIdx = indexLinks.findIndex((href) => href.startsWith('/bio/'));
+        const sourcesIdx = indexLinks.indexOf('#sources');
+
+        const practice = document.getElementById('practice');
+        const next = document.getElementById('next');
+        const sources = document.getElementById('sources');
+        const nextStyle = next ? getComputedStyle(next) : null;
+        const practiceRect = practice?.getBoundingClientRect();
+        const nextRect = next?.getBoundingClientRect();
+        const sourcesRect = sources?.getBoundingClientRect();
+        const prevBeforeSourcesRect = sources?.previousElementSibling?.getBoundingClientRect();
+
+        return {
+          outOfOrder,
+          practiceIdx,
+          nextIdx,
+          sourcesIdx,
+          sourcesIsLast: sourcesIdx === indexLinks.length - 1,
+          hasNext: Boolean(next),
+          practiceToNextGap: practiceRect && nextRect ? nextRect.top - practiceRect.bottom : null,
+          nextBorderTopWidth: nextStyle ? parseFloat(nextStyle.borderTopWidth) : null,
+          nextPaddingTop: nextStyle ? parseFloat(nextStyle.paddingTop) : null,
+          beforeSourcesGap:
+            prevBeforeSourcesRect && sourcesRect
+              ? sourcesRect.top - prevBeforeSourcesRect.bottom
+              : null,
+        };
+      });
+
+      expect(layout.outOfOrder, slug).toEqual([]);
+      expect(layout.practiceIdx, `${slug} #practice in #index`).toBeGreaterThan(-1);
+      expect(layout.sourcesIsLast, `${slug} #sources last in #index`).toBe(true);
+      if (layout.hasNext) {
+        expect(layout.nextIdx, `${slug} #next after #practice in #index`).toBeGreaterThan(
+          layout.practiceIdx,
+        );
+        expect(layout.sourcesIdx, `${slug} #sources after #next in #index`).toBeGreaterThan(
+          layout.nextIdx,
+        );
+        expect(
+          layout.nextBorderTopWidth,
+          `${slug} #next top rule at ${width}px`,
+        ).toBeGreaterThanOrEqual(1);
+        expect(
+          layout.practiceToNextGap,
+          `${slug} breathing room between closed #practice and #next at ${width}px`,
+        ).toBeGreaterThanOrEqual(32);
+        expect(
+          layout.nextPaddingTop,
+          `${slug} #next top padding at ${width}px`,
+        ).toBeGreaterThanOrEqual(20);
+        expect(
+          layout.beforeSourcesGap,
+          `${slug} separation above #sources at ${width}px`,
+        ).toBeGreaterThanOrEqual(24);
+      } else {
+        expect(
+          layout.beforeSourcesGap,
+          `${slug} separation between #practice and #sources at ${width}px`,
+        ).toBeGreaterThanOrEqual(24);
+      }
+    }
+
+    // Verify separation also holds when #practice is expanded on a biography with #next.
+    await page.goto('/bio/ivan-sirko/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#practice > summary').click();
+    await expect(page.locator('#practice')).toHaveAttribute('open', '');
+    const openGap = await page.evaluate(() => {
+      const p = document.getElementById('practice')!.getBoundingClientRect();
+      const n = document.getElementById('next')!.getBoundingClientRect();
+      return n.top - p.bottom;
+    });
+    expect(openGap, `open #practice to #next gap at ${width}px`).toBeGreaterThanOrEqual(32);
+  });
+}
+
+test('glossary word buttons never orphan immediately following closing punctuation onto a new line at 390px (defect class: bio_orphaned_punctuation_after_glossary_word)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  const entries = publishedEntries();
+  expect(entries.length).toBeGreaterThan(0);
+
+  let checkedBounds = 0;
+  for (const entry of entries) {
+    await page.goto(`/bio/${entry.slug}/`);
+    await page.evaluate(() => document.fonts.ready);
+
+    const result = await page.evaluate(() => {
+      const violations: string[] = [];
+      const bounds = [...document.querySelectorAll<HTMLElement>('.word-bound')];
+      for (const bound of bounds) {
+        const button = bound.querySelector<HTMLElement>('button.word');
+        if (!button) continue;
+        const punctNode = button.nextSibling;
+        if (!punctNode || punctNode.nodeType !== Node.TEXT_NODE || !punctNode.textContent) {
+          violations.push(`missing trailing punctuation text node in "${bound.textContent}"`);
+          continue;
+        }
+        const btnRange = document.createRange();
+        btnRange.selectNodeContents(button);
+        const btnRects = [...btnRange.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+        const punctRange = document.createRange();
+        punctRange.selectNodeContents(punctNode);
+        const punctRects = [...punctRange.getClientRects()].filter(
+          (r) => r.width > 0 && r.height > 0,
+        );
+        if (!btnRects.length || !punctRects.length) continue;
+        const lastBtn = btnRects[btnRects.length - 1];
+        const firstPunct = punctRects[0];
+        if (Math.abs(firstPunct.top - lastBtn.top) > lastBtn.height * 0.5) {
+          violations.push(
+            `orphaned punctuation "${punctNode.textContent}" after "${button.textContent}" (btn top=${lastBtn.top.toFixed(1)}, punct top=${firstPunct.top.toFixed(1)})`,
+          );
+        }
+      }
+      // Also guard against any bare button.word directly followed by closing punctuation in text.
+      const bareViolations: string[] = [];
+      for (const button of document.querySelectorAll<HTMLElement>('button.word')) {
+        if (button.parentElement?.classList.contains('word-bound')) continue;
+        const next = button.nextSibling;
+        if (next?.nodeType === Node.TEXT_NODE && /^[,.;:!?…»)\]]/.test(next.textContent ?? '')) {
+          bareViolations.push(
+            `unwrapped punctuation after "${button.textContent}": "${(next.textContent ?? '').slice(0, 10)}"`,
+          );
+        }
+      }
+      return {
+        boundCount: bounds.length,
+        violations,
+        bareViolations,
+        scrollWidth: document.documentElement.scrollWidth,
+      };
+    });
+
+    checkedBounds += result.boundCount;
+    expect(result.violations, `${entry.slug} orphaned punctuation`).toEqual([]);
+    expect(result.bareViolations, `${entry.slug} unwrapped punctuation`).toEqual([]);
+    expect(result.scrollWidth, `${entry.slug} 390px horizontal overflow`).toBe(390);
+  }
+  expect(checkedBounds).toBeGreaterThan(50);
+});
+
+for (const width of [390, 1440]) {
+  test(`paragraph numbers including verse .fn never clip, wrap digits, or overflow at ${width}px (defect class: bio_fn_paragraph_number_clipping_or_overflow)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const slugs = [
+      'ivan-sirko',
+      'ivan-franko',
+      'vasyl-stus',
+      'viktoriia-amelina',
+      'olena-stepaniv',
+    ];
+
+    for (const slug of slugs) {
+      await page.goto(`/bio/${slug}/`);
+      await page.evaluate(() => document.fonts.ready);
+
+      const report = await page.evaluate((vw) => {
+        const issues: string[] = [];
+        const fns = [...document.querySelectorAll<HTMLElement>('.par .fn')];
+        for (const fn of fns) {
+          const rect = fn.getBoundingClientRect();
+          const parId = fn.closest('.par')?.id ?? '?';
+          if (rect.left < 0 || rect.right > vw) {
+            issues.push(
+              `${parId} .fn out of viewport: left=${rect.left.toFixed(1)}, right=${rect.right.toFixed(1)}, vw=${vw}`,
+            );
+          }
+          if (fn.scrollWidth > fn.clientWidth + 0.5) {
+            issues.push(
+              `${parId} .fn clipped: scrollWidth=${fn.scrollWidth} > clientWidth=${fn.clientWidth}`,
+            );
+          }
+          const range = document.createRange();
+          range.selectNodeContents(fn);
+          const textRects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+          if (textRects.length !== 1) {
+            issues.push(
+              `${parId} .fn wrapped onto ${textRects.length} lines ("${fn.textContent}")`,
+            );
+          }
+          const par = fn.closest<HTMLElement>('.par');
+          if (par?.classList.contains('verse')) {
+            const spans = par.querySelectorAll<HTMLElement>('p > span');
+            for (const span of spans) {
+              const sRange = document.createRange();
+              sRange.selectNodeContents(span);
+              for (const tr of sRange.getClientRects()) {
+                if (tr.width <= 0 || tr.height <= 0) continue;
+                const overlapX = Math.min(tr.right, rect.right) - Math.max(tr.left, rect.left);
+                const overlapY = Math.min(tr.bottom, rect.bottom) - Math.max(tr.top, rect.top);
+                if (overlapX > 0.5 && overlapY > 0.5) {
+                  issues.push(
+                    `${parId} verse text overlaps .fn (overlapX=${overlapX.toFixed(1)}, overlapY=${overlapY.toFixed(1)})`,
+                  );
+                }
+              }
+            }
+          }
+        }
+        return {
+          fnCount: fns.length,
+          issues,
+          scrollWidth: document.documentElement.scrollWidth,
+        };
+      }, width);
+
+      expect(report.fnCount, slug).toBeGreaterThan(0);
+      expect(report.issues, `${slug} .fn issues at ${width}px`).toEqual([]);
+      expect(report.scrollWidth, `${slug} scrollWidth at ${width}px`).toBe(width);
+    }
+  });
+}
