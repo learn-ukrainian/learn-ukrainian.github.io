@@ -540,11 +540,33 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
   expect(svitAfterText).toContain(epitaphMatch![0]);
   expect(svitAfterText).not.toMatch(/«світ не спіймав»/i);
 
-  // F3: #svit-n2 describes all documented school departures accurately without claiming all
-  // three followed refusals to yield to bishops (paragraph 55 documents hostile leadership).
+  // F3: #svit-n2 distinguishes the Pereiaslav and 1769 dismissals (after refusal/teaching dispute)
+  // from the 1764 departure under hostile new leadership (paragraph 55), without claiming all
+  // three followed refusals to yield to bishops or grouping 1764 with the dismissals.
   const svitN2Text = doc.getElementById('svit-n2')?.textContent ?? '';
   expect(svitN2Text).not.toMatch(/тричі[\s\S]*не поступившись перед єпископами/i);
-  expect(svitN2Text).toContain('неприхильність нового єпископа й ректора');
-  expect(svitN2Text).toContain('відмови переробляти');
+  expect(svitN2Text).not.toMatch(/тричі[\s\S]*звільн/i);
+  expect(svitN2Text.match(/звільн\p{L}*/giu) ?? [], '#svit-n2 dismissal count').toHaveLength(2);
+
+  const pereiaslavClause = svitN2Text.match(/[^.]*Переяславі[^.]*абзаци 20–22\)/);
+  expect(pereiaslavClause, '#svit-n2 Pereiaslav dismissal clause').not.toBeNull();
+  expect(pereiaslavClause![0]).toMatch(/звільнили[\s\S]*відмови переробляти[\s\S]*вимогу єпископа/);
+  expect(pereiaslavClause![0]).not.toMatch(/неприхильн|1764|1769/i);
+  expect(doc.querySelector('#svit-n2 a[href="#a20"]')).not.toBeNull();
+
+  const departure1764Clause = svitN2Text.match(/[^.,;]*1764 року[^.]*?абзац 55\)/);
+  expect(departure1764Clause, '#svit-n2 1764 hostile-leadership departure clause').not.toBeNull();
+  expect(departure1764Clause![0]).toMatch(
+    /мусив залишити колегіум[\s\S]*неприхильність нового єпископа й ректора/,
+  );
+  expect(departure1764Clause![0]).not.toMatch(/звільн|відмов|1769/i);
   expect(doc.querySelector('#svit-n2 a[href="#a55"]')).not.toBeNull();
+
+  const dismissal1769Clause = svitN2Text.match(/[^.,;]*1769 року[^.]*?абзаци 61–63\)/);
+  expect(dismissal1769Clause, '#svit-n2 1769 teaching-dispute dismissal clause').not.toBeNull();
+  expect(dismissal1769Clause![0]).toMatch(
+    /звільнили[\s\S]*новому єпископові не сподобалося[\s\S]*без духовного сану навчає про Бога інакше/,
+  );
+  expect(dismissal1769Clause![0]).not.toMatch(/неприхильн|1764/i);
+  expect(doc.querySelector('#svit-n2 a[href="#a61"]')).not.toBeNull();
 });
