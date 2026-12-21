@@ -415,7 +415,7 @@
     width: 19px;
   }
   .chapter h2,
-  .notes h2 {
+  .notes > h2 {
     font-size: min(clamp(2rem, 3.55vw, 2.95rem), 11.5cqi);
     letter-spacing: -0.027em;
     line-height: 1.1;
@@ -428,7 +428,7 @@
   .par p,
   .notes > p,
   .notes > ul,
-  .notes blockquote {
+  .notes > :not(.exercises) blockquote {
     font: 400 1.36rem/1.65 var(--serif);
     margin: 0 0 1.2rem;
   }
@@ -440,7 +440,7 @@
     font-style: italic;
     line-height: 1.55;
   }
-  .verse span {
+  .verse p > span {
     display: block;
     padding-left: 1em;
     text-indent: -1em;
@@ -477,10 +477,6 @@
       font-size: 1.06rem;
       margin-left: 0;
     }
-    .verse .fn {
-      font-size: 0.67rem;
-      width: 18px;
-    }
   }
   .chapter:first-child .par:nth-child(3) p:first-letter {
     float: left;
@@ -499,11 +495,21 @@
     text-decoration: none;
     text-align: center;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .fn:hover,
   .fn:focus-visible {
     color: var(--primary);
     text-decoration: underline;
+  }
+  .word-bound {
+    white-space: nowrap;
+  }
+  .word-bound-wrap .word {
+    white-space: normal;
+  }
+  .word-bound-wrap .word-tail {
+    white-space: nowrap;
   }
   .word {
     display: inline;
@@ -636,12 +642,13 @@
   }
   .notes {
     max-width: 750px;
-    padding-bottom: 2.4rem;
+    padding-bottom: 5rem;
   }
-  .notes h2 {
+  .notes > h2 {
     margin-top: 3rem;
   }
-  .notes h3 {
+  .notes > h3,
+  .notes > :not(.exercises) h3 {
     margin: 2rem 0 1rem;
     /* Reserve 10em of the notes column for one word, as the titles above do. */
     font-size: min(1.65rem, 10cqi);
@@ -649,7 +656,7 @@
   .notes > ul {
     padding-left: 1.3rem;
   }
-  .notes li {
+  .notes > :not(.exercises) li {
     margin-bottom: 1rem;
   }
   .fold {
@@ -815,11 +822,16 @@
     color: var(--soft);
     font-size: 0.95rem;
   }
-  .exercises {
-    padding-bottom: 5rem;
-  }
   #practice > summary {
     font-size: 2rem;
+  }
+  .notes > h2#next {
+    margin-top: 3.5rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  #sources {
+    margin-top: 3rem;
   }
   dialog {
     background: var(--surface);
@@ -890,7 +902,8 @@
       max-width: none;
     }
     /* Wide disclosure rows, with the original measure for text and photos. */
-    .notes :is(p, li, blockquote, table, .relics) {
+    .notes > :is(p, blockquote, table, .relics),
+    .notes > :not(.exercises) :is(p, li, blockquote, table, .relics) {
       max-width: 750px;
     }
     .dates {
@@ -1006,11 +1019,14 @@
       float: right;
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin: 0.15rem -0.5rem 0 0.25rem;
-      width: 29px;
+      justify-content: flex-end;
+      margin: 0.15rem 0 0 0.4rem;
+      min-width: 1.75rem;
+      width: auto;
       height: 26px;
       font-size: 0.72rem;
+      line-height: 1;
+      white-space: nowrap;
     }
     .chapter h2 {
       margin: 0.65rem 0 1.35rem;
@@ -1045,7 +1061,14 @@
       font-size: 0.83rem;
       padding: 0.3rem;
     }
-    .notes h2 {
+    .notes > h2 {
+      margin-top: 2.5rem;
+    }
+    .notes > h2#next {
+      margin-top: 2.75rem;
+      padding-top: 1.75rem;
+    }
+    #sources {
       margin-top: 2.5rem;
     }
   }

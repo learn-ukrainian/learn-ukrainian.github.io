@@ -3,9 +3,11 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import sharp from 'sharp';
 import { Window } from 'happy-dom';
 import { afterAll, expect, test } from 'vitest';
+import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
 import { buildTimeline, catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
 import { retired } from '../../src/data/bio/retired.mjs';
 import people from '../../src/data/bio/people.json';
@@ -295,5 +297,111 @@ test('published readers always lead to the next published title and route in ser
     expect(() => reorder([10, 10])).toThrow(/Duplicate.*series/);
   } finally {
     rmSync(temp, { recursive: true });
+  }
+});
+
+test('rendered biography HTML orders post-story sections and #index links in CTO-approved sequence with #sources last (defect class: bio_html_post_story_section_or_index_order_drift)', async () => {
+  const container = await AstroContainer.create();
+  const routes = getStaticPaths();
+  expect(routes.length).toBeGreaterThan(0);
+
+  for (const route of routes) {
+    const story = route.props.story;
+    const html = await container.renderToString(PersonPage as any, { props: route.props });
+    const win = new Window();
+    try {
+      win.document.write(html);
+      const doc = win.document;
+
+      const expectedSelectors = [
+        ...(story.afterword ? [`#${story.afterword.id}`] : []),
+        '#years',
+        '#family',
+        ...(story.world?.length ? ['#world'] : []),
+        '#witness',
+        '#open',
+        '#now',
+        ...(story.media?.length ? ['#media'] : []),
+        ...(story.reading?.length ? ['#reading'] : []),
+        '.sentence',
+        ...(story.exercises?.length ? ['#practice'] : []),
+        ...(story.next ? ['#next'] : []),
+        '#sources',
+      ];
+      const nodes = expectedSelectors.map((selector) => {
+        const el = doc.querySelector(selector);
+        expect(el, `${story.slug} missing ${selector}`).not.toBeNull();
+        return el!;
+      });
+      for (let i = 1; i < nodes.length; i++) {
+        const pos = nodes[i - 1].compareDocumentPosition(nodes[i]);
+        expect(
+          Boolean(pos & 4),
+          `${story.slug}: expected ${expectedSelectors[i - 1]} before ${expectedSelectors[i]}`,
+        ).toBe(true);
+      }
+
+      const indexHrefs = [...doc.querySelectorAll('#index .links a')]
+        .map((a) => a.getAttribute('href'))
+        .filter((href) => href && !href.startsWith('#ch'));
+      const expectedIndexHrefs = [
+        ...(story.afterword ? [`#${story.afterword.id}`] : []),
+        '#years',
+        '#family',
+        ...(story.world?.length ? ['#world'] : []),
+        '#witness',
+        '#now',
+        ...(story.media?.length ? ['#media'] : []),
+        ...(story.reading?.length ? ['#reading'] : []),
+        ...(story.exercises?.length ? ['#practice'] : []),
+        ...(story.next ? [story.next.href] : []),
+        '#sources',
+      ];
+      expect(indexHrefs, `${story.slug} #index link order`).toEqual(expectedIndexHrefs);
+
+      const toolHrefs = [...doc.querySelectorAll('.mast .tools > a')].map((a) =>
+        a.getAttribute('href'),
+      );
+      expect(toolHrefs, `${story.slug} masthead tools`).toEqual(['#years', '#family', '#sources']);
+    } finally {
+      await win.happyDOM.abort();
+    }
+  }
+});
+
+test('Passage binds trailing closing punctuation to glossary word buttons without altering button text or data-word (defect class: bio_glossary_word_trailing_punctuation_detached)', async () => {
+  const container = await AstroContainer.create();
+  const routes = getStaticPaths();
+
+  for (const [slug, parId, expectedWord, expectedBound, expectedTail] of [
+    ['ivan-sirko', 'a79', 'гетьмана', 'гетьмана,', null],
+    ['vasyl-stus', 'a40', 'трутнів', 'трутнів.', null],
+    ['vasyl-stus', 'a58', 'вахти', 'вахти,', null],
+    ['ivan-franko', 'a87', 'Накладом Ольги Франко', 'Накладом Ольги Франко».', 'Франко'],
+  ] as const) {
+    const route = routes.find((r) => r.params.person === slug);
+    expect(route, `missing route for ${slug}`).toBeDefined();
+    const html = await container.renderToString(PersonPage as any, { props: route!.props });
+    const win = new Window();
+    try {
+      win.document.write(html);
+      const par = win.document.getElementById(parId)!;
+      expect(par, `${slug} #${parId}`).not.toBeNull();
+      const bound = [...par.querySelectorAll('.word-bound')].find(
+        (el) => el.textContent === expectedBound,
+      );
+      expect(bound, `${slug} #${parId} .word-bound for ${expectedBound}`).toBeDefined();
+      const button = bound!.querySelector('button.word');
+      expect(button?.textContent).toBe(expectedWord);
+      expect(button?.getAttribute('data-word')).toMatch(/^\d+$/);
+      if (expectedTail) {
+        expect(bound!.classList.contains('word-bound-wrap')).toBe(true);
+        expect(button?.querySelector('.word-tail')?.textContent).toBe(expectedTail);
+      } else {
+        expect(bound!.classList.contains('word-bound-wrap')).toBe(false);
+      }
+    } finally {
+      await win.happyDOM.abort();
+    }
   }
 });

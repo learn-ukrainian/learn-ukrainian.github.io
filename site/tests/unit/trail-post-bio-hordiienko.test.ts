@@ -58,7 +58,7 @@ test('prose drift, missing Markdown notes and leaked working labels break the re
     expect(md).toContain('**Абзац ' + n + '.**');
   });
   checkReaderText(md.replace(/https?:\/\/\S+/g, ''));
-  const practice = md.split('## Після розповіді\n')[1]?.split('## Словник\n')[0];
+  const practice = md.split('## Після розповіді\n')[1]?.split('\n## ')[0];
   expect(practice).toContain('на отчизну матку нашу');
   expect(practice).toContain('мертвих із гробів багатьох');
   expect(practice).toContain('нижче Переволочанської переправи');

@@ -81,7 +81,8 @@ test('published Stepaniv appears in reading order, on both routes and in llms.tx
   expect(md).toContain(htmlPath);
   expect(md.match(/^#{2,3} Словник$/gm)).toHaveLength(1);
   expect(md.match(/25\. Докір товаришок\./g)).toHaveLength(1);
-  const [reflection, glossary] = md.split('## Після розповіді')[1].split('## Словник');
+  const reflection = md.split('## Після розповіді')[1].split('\n## ')[0];
+  const glossary = md.split('## Словник')[1].split('\n## ')[0];
   expect(reflection).toContain('Правильних відповідей тут немає');
   expect(reflection.match(/\?/g)).toHaveLength(3);
   expect(reflection.match(/Звідки ці слова/g)).toHaveLength(3);
