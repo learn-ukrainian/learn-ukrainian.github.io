@@ -233,9 +233,22 @@ test('each story and people link opens its own evidence and the Crimea compariso
   }
 });
 
-test('all four credited illustrations keep their original WebP dimensions at both densities', async () => {
+test('all four credited illustrations keep their original WebP dimensions at both densities (defect class: sirko_cover_or_illustration_webp_dimensions_drift)', async () => {
   const files = imagesFor({ ...story, slug, published: true, person: 41 });
   expect(files).toHaveLength(8);
+  expect(story.opening).toMatchObject({ file: 'merefa', width: 360, height: 480 });
+  expect(await sharp(join('src/data/bio/entries', slug, 'merefa.webp')).metadata()).toMatchObject({
+    format: 'webp',
+    width: 360,
+    height: 480,
+  });
+  expect(
+    await sharp(join('src/data/bio/entries', slug, 'merefa@2x.webp')).metadata(),
+  ).toMatchObject({
+    format: 'webp',
+    width: 720,
+    height: 960,
+  });
   for (const [i, image] of [story.opening, ...story.pictures].entries()) {
     expect(image.credit).toContain('commons.wikimedia.org');
     expect(image.credit).toContain(image.file === 'repin' ? 'Суспільне надбання' : 'CC BY-SA 4.0');
@@ -249,5 +262,53 @@ test('all four credited illustrations keep their original WebP dimensions at bot
         height: scale === 1 ? image.height : doubleHeight,
       });
     }
+  }
+});
+
+test('maps[1] places Chortomlyk Sich south of Kapulivka without the anachronistic 1956 Kakhovka Reservoir fill (defect class: sirko_map1_sich_north_of_kapulivka_or_reservoir_anachronism)', () => {
+  const map1 = story.maps[1];
+  expect(map1).not.toContain('V300 H-10Z');
+  const pinCenter = (place: number) => {
+    const match = map1.match(
+      new RegExp(
+        `<g data-place="${place}">[\\s\\S]*?<circle class="pin" cx="([\\d.]+)" cy="([\\d.]+)"`,
+      ),
+    );
+    expect(match, `missing pin data-place="${place}"`).not.toBeNull();
+    return { cx: Number(match![1]), cy: Number(match![2]) };
+  };
+  const sich = pinCenter(13);
+  const kapulivka = pinCenter(19);
+  const hrushivka = pinCenter(20);
+  const nikopol = pinCenter(18);
+  expect(sich.cy).toBeGreaterThan(kapulivka.cy);
+  expect(sich.cx).toBeGreaterThan(kapulivka.cx);
+  expect(hrushivka.cx).toBeLessThan(kapulivka.cx);
+  expect(nikopol.cx).toBeGreaterThan(sich.cx);
+});
+
+test('visit opens with the standard Куди можна поїхати heading and media lists verified non-Wikipedia recordings (defect class: sirko_missing_visit_heading_or_unverified_media_records)', async () => {
+  expect(story.visit[0]).toBe('<h3>Куди можна поїхати</h3>');
+  expect(story.media?.length).toBeGreaterThanOrEqual(2);
+  const mediaHtml = story.media!.join('\n');
+  expect(mediaHtml).not.toMatch(/wikipedia\.org/i);
+  const records = [...mediaHtml.matchAll(/<a class="record" href="(https:\/\/[^"]+)">/g)];
+  expect(records.length).toBeGreaterThanOrEqual(2);
+  for (const [, href] of records) {
+    expect(href).not.toMatch(/wikipedia\.org/i);
+  }
+  const window = await renderReader();
+  try {
+    const doc = window.document;
+    expect(doc.querySelector('#now ~ h3')?.textContent).toBe('Куди можна поїхати');
+    const mediaHeading = doc.querySelector('#media');
+    expect(mediaHeading?.textContent).toBe('Записи');
+    const renderedRecords = [...doc.querySelectorAll('.notes a.record')];
+    expect(renderedRecords.length).toBe(records.length);
+    for (const record of renderedRecords) {
+      expect(mediaHeading!.compareDocumentPosition(record) & 4).toBe(4);
+    }
+  } finally {
+    await window.happyDOM.abort();
   }
 });
