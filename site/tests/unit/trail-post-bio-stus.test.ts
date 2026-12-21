@@ -139,32 +139,33 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
   const prose = paragraphs.map((paragraph) =>
     paragraph.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  // SHA-256 of JSON.stringify of all 118 approved story paragraphs (with \n line breaks on the 4 verse blocks).
-  // Updated from df42a35a… solely for 5 Правопис 2019 punctuation fixes (#14149 AC-02, zero words or verses altered):
-  // - p.10, p.21, p.98: removed trailing period after inline direct speech ending in «!» (§ 167, I, п. 2);
-  // - p.15, p.86: replaced spaced en dash «–» with em dash «—» (§ 161).
+  // SHA-256 of JSON.stringify of all 119 approved story paragraphs (with \n line breaks on the 4 verse blocks).
+  // Updated from 46cdc3f3… for the rr3-vasyl-stus rendered-page review pass (#14149, C-12633):
+  // linear Ch II chronology & Horlivka Russian-school context, Ch III closing, poet/translator & «Палімпсести»
+  // paragraphs, ¶30 «відразу ж», ¶57 «згадував», ¶67 1979 return clarification, ¶83–84 quote lead-in & «„Птах душі“»,
+  // ¶104 карцер stool mechanics; all 4 authentic Stus verses remain 100% verbatim at [26, 40, 47, 58].
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '46cdc3f3c3072d37bd0eb951218f426325c00506de96501b1d693a6bbdbda6a4',
+    'ec14179982aad85e22cc20ad1ca984f8ba0a7d28dc404fcc914a82011a7c65e4',
   );
   expect(story.chapters).toHaveLength(11);
-  expect(paragraphs).toHaveLength(118);
+  expect(paragraphs).toHaveLength(119);
   expect(paragraphs.filter((paragraph) => paragraph.verse).map((paragraph) => paragraph.n)).toEqual(
     [26, 40, 47, 58],
   );
-  expect(story.glossary).toHaveLength(12);
+  expect(story.glossary).toHaveLength(18);
   expect(story.glossary.find((entry) => entry.word === 'ва\u0301хта')).toEqual({
     word: 'ва\u0301хта',
     meaning: 'Прохідна табору.',
     source: 'Ярослав Гомза, «Спогади»',
   });
-  expect(story.stops).toHaveLength(38);
+  expect(story.stops).toHaveLength(18);
   expect(story.years).toHaveLength(17);
   expect(story.years.at(-1)?.date).toBe('1990');
   expect(story.years.at(-1)?.paragraph).toBeUndefined();
   expect(story.years.at(-1)?.link).toBeUndefined();
   expect(story.family.list).toHaveLength(7);
-  expect(story.world).toBeUndefined();
-  expect(story.media).toBeUndefined();
+  expect(story.world).toHaveLength(3);
+  expect(story.media).toHaveLength(3);
   expect(story.reading).toHaveLength(1);
   expect(story.witness).toHaveLength(7);
   expect(story.sources).toHaveLength(11);
@@ -180,8 +181,11 @@ test('Stus notes have no numbering gaps, misplaced clarifications or broken nest
       note.id,
       note.querySelector('strong')?.textContent,
     ]);
-  expect(notes('ev1')).toEqual(Array.from({ length: 91 }, (_, i) => [`e${i + 1}`, `${i + 1}.`]));
-  expect(notes('ev8')).toEqual([22, 29, 44, 66, 69, 82, 87, 88].map((n) => [`e${n}a`, `${n}а.`]));
+  expect(notes('ev1')).toEqual(Array.from({ length: 93 }, (_, i) => [`e${i + 1}`, `${i + 1}.`]));
+  expect(doc.querySelector('#ev8')).toBeNull();
+  expect(doc.querySelector('#sources')?.textContent).not.toMatch(
+    /\b(?:22|29|44|66|69|82|87|88)[aа]\./u,
+  );
   expect(doc.querySelector('#ev1 blockquote')).toBeNull();
   for (const block of doc.querySelectorAll('#sources p, #sources td')) {
     // A complete excerpt may contain quoted words, but never a second pair of guillemets.
@@ -305,20 +309,26 @@ test('Stus header duration, ULIF glossary stresses, map approx flags, and author
   // AC-04: reading time in duration
   expect(story.duration).toMatch(/^\d+ частин · ≈ \d+ хв читання$/);
 
-  // AC-04: all 12 glossary headwords carry ULIF-verified U+0301 stress
+  // AC-04: all 18 glossary headwords carry ULIF-verified U+0301 stress in exact text order (ва́хта between бла́говість and клопота́ння)
   expect(story.glossary.map((item) => item.word)).toEqual([
     'навшпи\u0301ньки',
     'ке\u0301лія',
     'сльота\u0301вий',
+    'оббрі\u0301хувати',
+    'склепи\u0301ти',
     'тру\u0301тень',
+    'окра\u0301сти',
+    'засла\u0301ння',
     'бла\u0301говість',
+    'ва\u0301хта',
+    'напризволя\u0301ще',
     'клопота\u0301ння',
     'дисиде\u0301нт',
+    'натруди\u0301ти',
     'на\u0301ри',
     'стри\u0301жень',
     'домови\u0301на',
     'ві\u0301ко',
-    'ва\u0301хта',
   ]);
 
   // AC-04: named towns/cities use approx: false; only regional pins (Мордовія, Колима) use approx: true
@@ -326,8 +336,8 @@ test('Stus header duration, ULIF glossary stresses, map approx flags, and author
   const exactTowns = new Set(story.stops.filter((stop) => !stop.approx).map((stop) => stop.town));
   expect([...approxTowns].sort()).toEqual(['Колима', 'Мордовія']);
   expect(exactTowns.size).toBeGreaterThanOrEqual(9);
-  expect(story.stops.filter((stop) => stop.approx)).toHaveLength(10);
-  expect(story.stops.filter((stop) => !stop.approx)).toHaveLength(28);
+  expect(story.stops.filter((stop) => stop.approx)).toHaveLength(3);
+  expect(story.stops.filter((stop) => !stop.approx)).toHaveLength(15);
 
   // AC-02 & AC-04: zero uk.wikipedia.org links and zero spaced en dashes used as dashes in prose/sources/exercises
   for (const value of collectStrings(original)) {
@@ -366,12 +376,12 @@ test('Stus post-story note uses plural «примітки 42» and main «Зві
   const doc = parseHtml(await container.renderToString(PersonPage, { props: route.props }));
   const markdown = renderBiographyMarkdown(route.props.story);
 
-  // (a) Plural «примітки 42» before multiple note numbers in post-story source note (#ev9)
+  // (a) Plural «примітки 44» before multiple note numbers in post-story source note (#ev9) without -а suffixes
   const ev9Text = doc.querySelector('#ev9')?.textContent ?? '';
-  expect(ev9Text).toContain('примітки 42, 53, 69, 69а, 75 і 88');
-  expect(ev9Text).not.toContain('примітка 42, 53');
-  expect(markdown).toContain('примітки 42, 53, 69, 69а, 75 і 88');
-  expect(markdown).not.toContain('примітка 42, 53');
+  expect(ev9Text).toContain('примітки 44, 55, 71, 77 і 90');
+  expect(ev9Text).not.toContain('примітка 44, 55');
+  expect(markdown).toContain('примітки 44, 55, 71, 77 і 90');
+  expect(markdown).not.toContain('примітка 44, 55');
 
   // (b) Main «Звідки ми це знаємо» (witness) covers rehabilitation & 1990 Верховний Суд УРСР rulings
   const witnessParagraphs: string[] = [];
@@ -491,4 +501,70 @@ test('Vasyl Stus photographs retain both display densities and licences with no 
       );
     }
   }
+});
+
+test('Stus map keeps Horlivka beside its Donetsk pin, draws the book route without a Brussels stop pin, marks Far East distance break, and avoids consecutive duplicate stops (defect class: stus_map_horlivka_label_drift_or_book_route_missing)', () => {
+  const doc = parseHtml(story.maps[0]);
+  const horlivka = doc.querySelector('g[data-place="2"] text');
+  expect(horlivka?.textContent?.trim()).toBe('Горлівка');
+  expect(horlivka?.getAttribute('text-anchor')).toBe('middle');
+  expect(Math.abs(Number(horlivka?.getAttribute('x')))).toBeLessThanOrEqual(5);
+  expect(Number(horlivka?.getAttribute('y'))).toBe(-13);
+
+  // Book route path drawn between Prague (pin 9) and London (pin 10); non-stop Brussels pin (11) removed
+  expect(doc.querySelector('path.book-route')).not.toBeNull();
+  expect(doc.querySelector('g[data-place="11"]')).toBeNull();
+  expect(story.maps[0]).toContain('ШЛЯХ КНИЖКИ · КИЇВ → ПРАГА → ЛОНДОН');
+  expect(story.maps[0]).toContain('ДАЛЕКИЙ СХІД');
+
+  // Stop list has no consecutive duplicate towns
+  for (let i = 1; i < story.stops.length; i++) {
+    expect(
+      story.stops[i].town,
+      `consecutive duplicate stop ${story.stops[i].town} at index ${i}`,
+    ).not.toBe(story.stops[i - 1].town);
+  }
+});
+
+test('Stus photo credits include titles and CC BY-SA 4.0 crop/resize disclosure, apparatus has zero orphaned witness entries or -а suffixes, and prose fixes stay intact (defect class: stus_cc_bysa_attribution_or_apparatus_prose_regression)', async () => {
+  // CC BY-SA 4.0 photo titles and modification note
+  expect(story.opening.credit).toContain('Пам’ятник Василеві Стусу у Вінниці');
+  expect(story.pictures[0].credit).toContain('кінотеатр «Україна»');
+  expect(story.pictures[1].credit).toContain('Коридор табору біля Кучина');
+  expect(story.pictures[2].credit).toContain('Хрест на могилі Василя Стуса');
+  const creditSection = story.sources.find((s) => s.id === 'credit');
+  expect(creditSection?.body.join(' ')).toContain('обрізано');
+  expect(creditSection?.body.join(' ')).toContain('зменшено');
+
+  // Synchronized source headings & 1:1 witness/ev5 correspondence (zero orphaned entries)
+  expect(story.sources.find((s) => s.id === 'ev4')?.title).toBe('Що залишилося сьогодні');
+  const ev5 = story.sources.find((s) => s.id === 'ev5');
+  expect(ev5?.body).toHaveLength(story.witness.length);
+  expect(ev5?.body.join(' ')).not.toContain('Протест у кінотеатрі.');
+  expect(ev5?.body.join(' ')).not.toContain('Дорога на заслання.');
+
+  // Zero -a/-а note suffixes anywhere in serialized entry and zero Wikipedia links
+  const serialized = JSON.stringify(original);
+  expect(serialized).not.toMatch(/#e\d+a\b/u);
+  expect(serialized).not.toMatch(/wikipedia\.org/i);
+
+  // Prose & rubric fixes from rr3-vasyl-stus
+  const allProse = story.chapters
+    .flatMap((c) => c.paragraphs)
+    .map((p) => p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''));
+  expect(allProse[29]).not.toContain('тут же');
+  expect(allProse[29]).toContain('відразу ж');
+  expect(allProse[56]).toContain('згадував');
+  expect(allProse[56]).not.toContain('згадує');
+  expect(allProse[66]).toContain('зарахували один за три дні заслання');
+  expect(allProse[82]).toContain('У них він писав:');
+  expect(allProse[83]).toContain('„Птах душі“');
+  expect(allProse[83]).not.toContain('“Птах душі”');
+  expect(allProse[103]).toContain('прикута єдина табуретка');
+  expect(story.visit.join(' ')).toContain('2018');
+  expect(story.world?.join(' ')).toContain('Солідарність');
+  expect(story.world?.join(' ')).toContain('Берлінський мур');
+  expect(story.media?.join(' ')).toContain('youtube.com/watch?v=-UX548HiRso');
+  expect(story.media?.join(' ')).toContain('stus.center/tags/golos-vasilya-stusa-16050');
+  expect(story.media?.join(' ')).toContain('youtube.com/watch?v=0tb_EFKX-aY');
 });
