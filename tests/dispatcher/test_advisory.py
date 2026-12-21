@@ -102,7 +102,7 @@ def test_sealed_envelope_admission_and_record(launch, capsys, tmp_path, defect, 
         worker.start.assert_called_once()
 
 
-@pytest.mark.parametrize("agent,model", [("sol", "gpt-6.2-sol"), ("agy", "gemini-helium-medium")])
+@pytest.mark.parametrize("agent,model", [("sol", "gpt-6.2-sol"), ("agy", "gemini-4-neon-high")])
 def test_non_bounded_model_needs_no_advisory(launch, capsys, agent, model):
     """Defect class: bounded admission refuses Sol, or Gemini without an advisory task."""
     launch[launch.index("--agent") + 1] = agent
