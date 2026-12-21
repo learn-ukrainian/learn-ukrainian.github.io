@@ -260,3 +260,50 @@ test('htmlToMarkdown converts inline formatting, links, entities, tables, lists,
   expect(md).not.toMatch(RAW_HTML_TAG_RE);
   expect(md).not.toMatch(RAW_ENTITY_RE);
 });
+
+test('Markdown export brackets bare note codes in fragment links', () => {
+  const fragment = [
+    '<p>A witness. <sup><a href="#witness"><strong>Дж1</strong></a></sup></p>',
+    '<p><a href="#quote">Р1 &middot; Р2</a></p>',
+    '<p><a href="#first">С1</a> · <a href="#second">С2</a></p>',
+  ].join('\n');
+
+  expect(htmlToMarkdown(fragment)).toBe('A witness. [Дж1]\n\n[Р1 · Р2]\n\n[С1] · [С2]');
+});
+
+test('Markdown export omits HTML-only tablist, button, only-js controls, and dangling internal # anchors', () => {
+  const fragment = [
+    '<div role="tablist"><div>Tab label</div><button>Tab action</button></div>',
+    '<span class="control only-js"><strong>Script action</strong></span>',
+    '<p><button>Inline action</button><a href="#section">Skip to the story ↗</a></p>',
+    '<button class="btn">Show more</button>',
+    '<div><a href="#section">Back to the story</a></div>',
+    '<details><summary>Empty fold</summary> <!-- Nothing here --> <p> </p></details>',
+    '<details><summary>Controls only</summary><button>Reveal answer</button></details>',
+    '<summary>Bare summary</summary>',
+    '<p>What did <a href="#person">the witness</a> see?</p>',
+  ].join('\n');
+
+  expect(htmlToMarkdown(fragment)).toBe('What did the witness see?');
+});
+
+test('Markdown export preserves quote cards, glossary words, external links, and non-empty details', () => {
+  const fragment = [
+    '<details><summary>Read the quotations</summary>',
+    '<button class="card"><q>A quotation</q></button>',
+    '<figure><figcaption>Author</figcaption><blockquote>Another quotation</blockquote>',
+    '<a href="#chapter">Return to the chapter</a></figure>',
+    '<p>What does <button class="word">this word</button> mean?</p>',
+    '<p><a href="https://example.org/book">Read the book</a> or <a href="/bio/">see the series</a>.</p>',
+    '</details>',
+  ].join('\n');
+
+  expect(htmlToMarkdown(fragment)).toBe([
+    '**Read the quotations**',
+    '«A quotation»',
+    '**Author**',
+    '> Another quotation',
+    'What does this word mean?',
+    `[Read the book](https://example.org/book) or [see the series](${SITE_ORIGIN}/bio/).`,
+  ].join('\n\n'));
+});
