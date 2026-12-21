@@ -1,0 +1,44 @@
+---
+import StrokeGuide from './StrokeGuide.astro';
+import { capitals, letters, rows, small } from './lesson';
+// Prints on one page of A4 or Letter.
+---
+<div class="sheet" role="region" aria-label="Practice sheet preview">
+  <h3>Your first six Ukrainian letters · Practice sheet</h3>
+  <p>Name ______________________ &nbsp; Date __________</p>
+  <p>Say each sound. Follow the arrows, trace the pale letters, then print your own.
+    Capitals reach the top line and small letters the dotted line. Small <b lang="uk">у</b> goes below the line.</p>
+  {letters.map(letter => (
+    <svg viewBox="0 0 760 88" role="img" aria-label={'Practice ' + letter.upper + ' and ' + letter.lower}>
+      <path d="M92 10 H760 M92 64 H760" stroke="#888" />
+      <path d="M92 26 H760" stroke="#888" stroke-dasharray="4 4" />
+      <text x="0" y="52" font-size="14">{letter.cue}</text>
+      <g transform="translate(103 0)"><StrokeGuide letter={capitals[letter.key]} /></g>
+      <g transform="translate(181 0)"><StrokeGuide letter={letter} /></g>
+      {[capitals[letter.key], letter].map((model, i) => <g transform={'translate(' + (258 + 75 * i) + ',0)'} fill="none" stroke="#aaa"
+        stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        {model.strokes.map(d => <path d={d} />)}
+      </g>)}
+    </svg>
+  ))}
+  <p>Trace the words. Then cover them and print the words for “mom” and “dad” on the empty lines.</p>
+  {['мама тато', 'тут там так'].map(line => <svg class="word-models" viewBox="0 0 760 88" role="img" aria-label={line} lang="uk">
+    <path d="M0 64 H760" stroke="#888" />
+    <path d="M0 26 H760" stroke="#888" stroke-dasharray="4 4" />
+    <g fill="none" stroke="#999" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      {[...line].map((char, i) => char !== ' ' && <g transform={'translate(' + (i * 54) + ' 0)'}>
+        {small(char).strokes.map(d => <path d={d} />)}
+      </g>)}
+    </g>
+  </svg>)}
+  {[1, 2].map(() => <svg viewBox="0 0 760 88" aria-hidden="true">
+    <path d="M0 10 H760 M0 64 H760" stroke="#888" />
+    <path d="M0 26 H760" stroke="#888" stroke-dasharray="4 4" />
+  </svg>)}
+  <div class="paper-bottom">
+    <div>Circle “here”. Underline “there”.<br /><strong lang="uk">Там · Так · Тут</strong></div>
+    <div class="keys" lang="uk" role="img" aria-label="The six keys on a Ukrainian keyboard">
+      {rows.map(row => <div>{row.map(key => <span>{key}</span>)}</div>)}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+---
+import { uk } from './lesson';
+// Tap the tiles in order to build a word or a sentence. Spare tiles are allowed.
+interface Props { prompt: string; tiles: readonly string[]; target: readonly string[]; right: string; hint: string }
+const { prompt, tiles, target, right, hint } = Astro.props;
+for (const part of target) {
+  if (tiles.filter(tile => tile === part).length < target.filter(other => other === part).length) throw new Error('Missing tile: ' + part);
+}
+const sentence = target.some(part => part.length > 1);
+---
+<li class="question" data-tiles={target.join('|')} data-join={sentence ? ' ' : ''}>
+  <div class="ask" role="group" aria-label={'Build: ' + prompt}>
+    <p>{prompt}</p>
+    <output lang="uk" class:list={{ sentence }}><span aria-hidden="true">{target.map(() => '_').join(' ')}</span></output>
+    <div class="options">
+      {tiles.map(tile => <button type="button" data-tile lang="uk">{tile}</button>)}
+      <button type="button" data-restart hidden>Again</button>
+    </div>
+  </div>
+  <p data-result role="status"></p>
+  <div hidden>
+    <span data-reply="right" set:html={uk(right)} />
+    <span data-reply="wrong" set:html={uk(hint)} />
+  </div>
+</li>

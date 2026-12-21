@@ -1,0 +1,25 @@
+---
+// Original drawings of joined handwriting, one path per letter.
+interface Props { word: string; label: string }
+const { word, label } = Astro.props;
+const shapes: Record<string, { d: string; advance: number; shift?: number }> = {
+  т: { d: 'M0 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 42 39', advance: 42 },
+  м: { d: 'M0 43 Q4 52 7 42 Q10 34 12 22 L20 43 Q22 49 24 43 L32 22 V42 Q32 55 42 39', advance: 42 },
+  о: { d: 'M0 39 C0 19 22 15 22 32 C22 51 0 54 0 39 Z', advance: 24 },
+  у: { d: 'M0 42 Q6 36 7 22 V42 Q10 55 25 37 V22 V55 Q23 76 10 66 Q5 59 25 52 L40 39', advance: 40 },
+  к: { d: 'M0 43 Q5 37 7 22 V48 M7 36 C26 36 20 18 32 22 M11 36 Q20 31 25 44 Q29 55 41 39', advance: 41 },
+  а: { d: 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43', advance: 32, shift: -42 },
+};
+let x = 14;
+const glyphs = [...word].map(char => {
+  const { d, advance, shift = 0 } = shapes[char];
+  const at = x + shift;
+  x += advance;
+  return { d, at };
+});
+---
+<svg class="hand" viewBox={'0 8 ' + (x + 6) + ' ' + (word.includes('у') ? 68 : 50)} style={'--w:' + (x + 6)} role="img" aria-label={label}>
+  <g transform="skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
+    {glyphs.map(({ d, at }) => <path transform={'translate(' + (at + 6) + ' 0)'} d={d} />)}
+  </g>
+</svg>

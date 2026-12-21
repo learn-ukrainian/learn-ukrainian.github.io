@@ -1,0 +1,21 @@
+---
+import Sound from './Sound.astro';
+import { core, fresh, words, type Word } from './lesson';
+const groups: [string, readonly Word[]][] = [['Words to remember', core], ['Words you read for practice', fresh]];
+const isCore = (key: Word): key is typeof core[number] => (core as readonly Word[]).includes(key);
+---
+<section id="dictionary">
+  <h2>Lesson dictionary</h2>
+  <p>Here is every word from this lesson. The mark shows the stressed vowel. Short words with one vowel don’t need it.</p>
+  {groups.map(([name, keys]) => <>
+    <h3>{name}</h3>
+    <ul class="entries">
+      {keys.map(key => <li data-entry={key}>
+        <strong lang="uk">{words[key].marked}</strong>
+        <span>{words[key].meaning}</span>
+        <Sound sound={key} label={words[key].print + ' from the dictionary'} slower />
+        {isCore(key) && <span class="second">Second voice{(key === 'here' || key === 'there') && ', Anna Ohoiko'} <Sound sound={`${key}-2`} label={words[key].print + ' in a second voice'} /></span>}
+      </li>)}
+    </ul>
+  </>)}
+</section>

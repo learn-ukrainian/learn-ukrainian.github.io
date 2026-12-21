@@ -1,0 +1,37 @@
+---
+import Sound from './Sound.astro';
+import { uk, words, type Sound as Recording, type Word } from './lesson';
+// One question. A wrong answer gets a written clue, so it also works without sound.
+interface Props {
+  n: number;
+  sound?: Recording;
+  prompt?: string;
+  options: readonly string[];
+  answer: string;
+  right: string;
+  hint: string | Record<string, string>;
+  // After a right answer, play this word.
+  after?: Word;
+}
+const { n, sound, prompt, options, answer, right, hint, after } = Astro.props;
+if (!options.includes(answer)) throw new Error('No right answer: ' + answer);
+const clue = (option: string) => typeof hint === 'string' ? hint : hint[option];
+const cyrillic = /\p{Script=Cyrillic}/u;
+const known = Object.values(words).map(word => word.print) as string[];
+if (sound && known.includes(answer) && words[sound as Word]?.print !== answer) throw new Error('Wrong recording for ' + answer);
+---
+<li class="question" data-choice={answer}>
+  <div class="ask" role="group" aria-label={'Question ' + n}>
+    {sound && <Sound sound={sound} label={'question ' + n} />}
+    {prompt && <p set:html={uk(prompt)} />}
+    <slot />
+    <div class="options">
+      {options.map(option => <button type="button" data-answer={option} lang={cyrillic.test(option) ? 'uk' : undefined}>{option}</button>)}
+    </div>
+  </div>
+  <p data-result role="status"></p>
+  <div hidden>
+    {options.map(option => <span data-reply={option} set:html={uk(option === answer ? right : clue(option))} />)}
+    {after && <span data-after><Sound sound={after} label={'the answer to question ' + n} /></span>}
+  </div>
+</li>

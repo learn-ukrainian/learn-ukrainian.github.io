@@ -1,0 +1,23 @@
+---
+// “Here” is where the speaker stands. “There” is farther away.
+interface Props { near: string; far: string; label: string; print?: boolean }
+const { near, far, label, print } = Astro.props;
+// In print mode the labels are Ukrainian words for the places, not names of people.
+const person = 'M0 -34 a7 7 0 1 0 .1 0 Z M-9 0 V-12 a9 9 0 0 1 18 0 V0 Z';
+---
+<svg class="scene" viewBox={'0 0 320 ' + (print ? 130 : 108)} role="img" aria-label={label}>
+  <path d="M0 74 H320" stroke="currentColor" opacity=".45" />
+  <g fill="currentColor">
+    <path transform="translate(40 74) scale(1.35)" d={person} />
+    {!print && <path transform="translate(92 74) scale(1.35)" d={person} opacity=".55" />}
+    <path transform="translate(276 74) scale(.85)" d={person} opacity=".55" />
+  </g>
+  {print && <path d="M8 100 v8 H72 v-8 M244 100 v8 H308 v-8" fill="none" stroke="currentColor" />}
+  <path d={(print ? 'M84' : 'M124') + ' 60 H244 m-9 -5 l9 5 l-9 5'} fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".6" />
+  <g fill="currentColor" font-size="14" text-anchor="middle">
+    <text x="40" y="94">You</text>
+    {print
+      ? <g lang="uk" font-weight="700" font-size="17"><text x="40" y="124">{near}</text><text x="276" y="124">{far}</text></g>
+      : <><text x="92" y="94">{near}</text><text x="276" y="94">{far}</text></>}
+  </g>
+</svg>

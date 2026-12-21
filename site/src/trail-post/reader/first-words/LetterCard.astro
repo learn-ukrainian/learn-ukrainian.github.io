@@ -1,0 +1,26 @@
+---
+import Pad from './Pad.astro';
+import Sound from './Sound.astro';
+import { capitals, ohoiko, small } from './lesson';
+interface Props { char: string }
+const letter = small(Astro.props.char);
+const { upper, lower, video, key, note } = letter;
+---
+<div class="letter" data-letter={lower}>
+  <div class="letter-head">
+    <span class="cases" lang="uk">{upper} {lower}</span>
+    <p>{note}</p>
+    <Sound sound={key} label={'the sound of ' + lower} slower />
+  </div>
+  <div class="pads">
+    <Pad label={'small ' + lower} letter={letter} />
+    <Pad label={'capital ' + upper} letter={capitals[key]} />
+  </div>
+  <div class="video">
+    <button type="button" data-video={video} data-title={upper + ' ' + lower}>
+      <span aria-hidden="true">▶</span> Watch the video for <span lang="uk">{upper} {lower}</span>
+    </button>
+    <p>Anna Ohoiko, <a target="_blank" rel="noopener noreferrer" href={ohoiko}>Ukrainian Lessons</a> ·{' '}
+      <a target="_blank" rel="noopener noreferrer" href={'https://www.youtube.com/watch?v=' + video}>open <span lang="uk">{lower}</span> on YouTube</a></p>
+  </div>
+</div>

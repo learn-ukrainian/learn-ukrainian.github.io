@@ -1,45 +1,34 @@
 ---
-import { words, type Clip, type Sound } from './lesson';
+import { words, type Sound, type Word } from './lesson';
 
 interface Props {
-  sound: Sound | (keyof typeof words)[];
+  // One recording, or the words of a sentence in order.
+  sound: Sound | Word[];
+  // Finishes the accessible name, “Play …”.
   label: string;
-  showLabel?: 'uk' | 'en';
-  cue?: string;
-  sentence?: boolean;
-  contrast?: boolean;
-  alternate?: Clip;
+  // The printed sentence. Each word lights up as it plays.
+  line?: string;
+  slower?: boolean;
 }
-const { sound, label, showLabel, cue, sentence, contrast, alternate } = Astro.props;
-const accessibleLabel = alternate ? label + ' in Yabluko' : label;
+const { sound, label, line, slower } = Astro.props;
 const recordings = import.meta.glob<string>('./voice/*.mp3', {
   eager: true, query: '?url&no-inline', import: 'default',
 });
-// Natural single-take slots. Add the credited recordings as voice/mom-there.mp3,
-// dad-here.mp3, mom-here.mp3 and dad-there.mp3. Each replaces just its own pair.
-const take = sentence && Array.isArray(sound) ? recordings['./voice/' + sound.join('-') + '.mp3'] : undefined;
-const urls = take ? [take] : (Array.isArray(sound) ? sound : [sound]).map(key => {
-  const file = sentence && (key === 'here' || key === 'there') ? 'shtooka-' + key : key;
-  const url = alternate?.clip ?? recordings['./voice/' + file + '.mp3'];
+const urls = [sound].flat().map(key => {
+  const url = recordings['./voice/' + key + '.mp3'];
   if (!url) throw new Error('Missing first reading recording: ' + key);
   return url;
 });
+const printed = line?.split(' ') ?? [];
+if (Array.isArray(sound) && line) {
+  const spoken = printed.map(word => word.toLowerCase().replace(/[.,?]/g, ''));
+  if (spoken.join() !== sound.map(key => words[key].print).join()) throw new Error('Recording does not match: ' + line);
+}
 ---
-<div class="listen" data-listen data-sentence={sentence} data-take={take ? true : undefined}>
+<span class="listen" data-listen>
   {urls.map(url => <audio preload="none" src={url}></audio>)}
-  {Array.isArray(sound) && <div class="new-print" lang="uk">
-    {sound.map((key, index) => {
-      const word = words[key].print;
-      const capital = word[0].toUpperCase() + word.slice(1);
-      return <Fragment>{index > 0 && (contrast ? ' → ' : sentence ? ' ' : ' · ')}<b>{contrast || (sentence && index > 0) ? word : capital}</b>{sentence && index === sound.length - 1 && '.'}</Fragment>;
-    })}
-  </div>}
-  <slot name="before-play" />
-  {sentence && <small>{take ? "Full sentence" : "Word by word"}</small>}
-  <div class="speeds">
-    <button type="button" data-speed="1" aria-label={'Play ' + accessibleLabel}>Play{showLabel && <span lang={showLabel}>{' ' + label}</span>}</button>
-    <button type="button" data-speed="0.75" aria-label={'Slower ' + accessibleLabel}>Slower</button>
-  </div>
+  {line && <strong class="line" lang="uk">{printed.map((word, i) => <>{i > 0 && ' '}<span data-word>{word}</span></>)}</strong>}
+  <button type="button" data-speed="1" aria-label={'Play ' + label}>Play</button>
+  {slower && <button type="button" data-speed="0.75" aria-label={'Slower ' + label}>Slower</button>}
   <span class="audio-status" role="status"></span>
-  {cue && <p class="silent-cue">{cue}</p>}
-</div>
+</span>

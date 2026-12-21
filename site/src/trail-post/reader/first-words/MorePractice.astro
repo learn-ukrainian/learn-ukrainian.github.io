@@ -1,0 +1,88 @@
+---
+import Choice from './Choice.astro';
+import Scene from './Scene.astro';
+import Tiles from './Tiles.astro';
+import { words } from './lesson';
+const listening = [
+  ['yes', ['мак', 'так'], 'The first sound is the t in “stop”.'],
+  ['corner', ['тут', 'кут'], 'The first sound is the k in “sky”.'],
+  ['there', ['там', 'так'], 'The last sound is a hum, м.'],
+  ['comma', ['мама', 'кома'], 'The first sound is the k in “sky”.'],
+  ['poppy', ['мак', 'там'], 'The first sound is a hum, м.'],
+  ['atom', ['тато', 'атом'], 'The word starts with a vowel.'],
+] as const;
+const signs = [
+  ['ТУТ', ['here', 'there', 'yes'], 'here'], ['ТАТО', ['mom', 'dad', 'atom'], 'dad'],
+  ['КУТ', ['here', 'corner', 'poppy'], 'corner'], ['МАК', ['yes', 'mom', 'poppy'], 'poppy'],
+] as const;
+---
+<section id="more-practice">
+  <h2>More practice</h2>
+  <p>Use these exercises today, tomorrow or before the next lesson, in any order.</p>
+
+  <div class="exercise">
+    <h3>A · Read across, then down</h3>
+    <p>Read the syllables aloud. Across, the first sound stays and the vowel changes. Down, the vowel stays.</p>
+    <table class="grid" lang="uk" aria-label="Syllables to read aloud">
+      {[...'мтк'].map(first => <tr>{[...'аоу'].map(vowel => <td>{first + vowel}</td>)}</tr>)}
+    </table>
+  </div>
+
+  <div class="exercise">
+    <h3>B · One sound makes the difference</h3>
+    <p>Which word do you hear?</p>
+    <ol>
+      {listening.map(([key, options, hint], i) =>
+        <Choice n={i + 1} sound={key} options={options} answer={words[key].print} right={words[key].print + ' · ' + words[key].meaning} hint={hint} />)}
+    </ol>
+  </div>
+
+  <div class="exercise">
+    <h3>C · Read the capitals</h3>
+    <p>Signs and headings often use capital letters only. What does each word mean?</p>
+    <ol>
+      {signs.map(([sign, options, answer], i) =>
+        <Choice n={i + 1} prompt={sign} options={options} answer={answer} right={sign.toLowerCase() + ' · ' + answer} hint="Read it aloud, letter by letter. You can check the words in the dictionary above." />)}
+    </ol>
+  </div>
+
+  <div class="exercise">
+    <h3>D · Build more words</h3>
+    <p>Tap the letters in order. One letter is extra.</p>
+    <ol>
+      <Tiles prompt="yes" tiles={['к', 'т', 'о', 'а']} target={['т', 'а', 'к']} right="так · yes" hint="Not that one yet. The word starts like “stop” without the s." />
+      <Tiles prompt="corner" tiles={['т', 'а', 'к', 'у']} target={['к', 'у', 'т']} right="кут · corner" hint="Not that one yet. The vowel is the oo in “food”, and т comes last." />
+      <Tiles prompt="comma" tiles={['а', 'м', 'т', 'о', 'к']} target={['к', 'о', 'м', 'а']} right="кома · comma" hint="Not that one yet. The two syllables are ко and ма." />
+    </ol>
+  </div>
+
+  <div class="exercise">
+    <h3>E · Right or wrong?</h3>
+    <p>Look at the picture. Mom is next to you and Dad is far away. Is each sentence right?</p>
+    <Scene near="Mom" far="Dad" label="You stand on the left with Mom beside you. Dad is far away on the right." />
+    <ol>
+      <Choice n={1} prompt="Мама тут." options={['Right', 'Wrong']} answer="Right" right="Yes. Mom is here, next to you." hint="Mom is next to you, and тут means “here”." />
+      <Choice n={2} prompt="Тато тут." options={['Right', 'Wrong']} answer="Wrong" right="Dad is far away. Тато там." hint="Look at the picture again. Dad is far away, and тут means “here”." />
+      <Choice n={3} prompt="Тато там." options={['Right', 'Wrong']} answer="Right" right="Yes. Dad is there, far away." hint="Dad is far away, and там means “there”." />
+    </ol>
+  </div>
+
+  <div class="exercise">
+    <h3>F · Say it in Ukrainian</h3>
+    <p>Say the sentence first. Then build it. One word is extra.</p>
+    <ol>
+      <Tiles prompt="Mom is there." tiles={['там.', 'Мама', 'тут.']} target={['Мама', 'там.']} right="Yes. Now say it without looking." hint="Not that one yet. Start with the person, then add the place." />
+      <Tiles prompt="Is Dad here?" tiles={['тут?', 'тут.', 'Тато']} target={['Тато', 'тут?']} right="Yes. Say it with a rising voice." hint="Not that one yet. Start with the person and finish with a question." />
+      <Tiles prompt="Yes, Dad is here." tiles={['тато', 'там.', 'Так,', 'тут.']} target={['Так,', 'тато', 'тут.']} right="Yes. Now ask and answer aloud." hint="Not that one yet. The order is yes, Dad, here." />
+    </ol>
+  </div>
+
+  <div class="exercise">
+    <h3>G · Away from the screen</h3>
+    <ul>
+      <li>Play a word from the dictionary without looking. Print it, then compare.</li>
+      <li>Find a family photo. Point to people near you and far from you, and say where they are.</li>
+      <li>Label two places in a room with <b lang="uk">тут</b> and <b lang="uk">там</b>. Stand at one and say both words. Then change places. Which word belongs to each place now?</li>
+    </ul>
+  </div>
+</section>

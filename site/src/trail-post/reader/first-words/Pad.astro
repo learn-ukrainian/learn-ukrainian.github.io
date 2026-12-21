@@ -1,0 +1,31 @@
+---
+import StrokeGuide from './StrokeGuide.astro';
+import { small, type Model } from './lesson';
+// A numbered model beside a tracing box, or one box with a whole word to trace.
+interface Props { label: string; letter?: Model; word?: string }
+const { label, letter, word } = Astro.props;
+const glyphs = word ? [...word] : [];
+const width = word ? glyphs.length * 54 + 12 : 160;
+---
+<div class="pad">
+  <div class:list={['guide', { word }]}>
+    <svg viewBox={'0 0 ' + width + ' 88'} role="img" aria-label={(word ? 'Trace ' : 'How to print ') + label}>
+      {letter && <path d={'M0 10 H' + width} stroke="currentColor" opacity=".45" />}
+      <path d={'M0 64 H' + width} stroke="currentColor" opacity=".45" />
+      <path d={'M0 26 H' + width} stroke="currentColor" stroke-dasharray="3 2" opacity=".45" />
+      {letter && <g transform="translate(8 0)"><StrokeGuide letter={letter} /></g>}
+      <g class="pale" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".32">
+        {letter && <g transform="translate(88 0)">{letter.strokes.map(d => <path d={d} />)}</g>}
+        {glyphs.map((char, i) => <g transform={'translate(' + (i * 54 + 4) + ' 0)'}>{small(char).strokes.map(d => <path d={d} />)}</g>)}
+      </g>
+      <g class="ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+    </svg>
+    <div data-trace aria-hidden="true"><span>Tap to trace</span></div>
+  </div>
+  <div class="tools">
+    <button type="button" data-draw aria-pressed="false" aria-label={'Trace ' + label}>Trace</button>
+    {letter && <button type="button" data-strokes aria-label={'Watch strokes for ' + label}>Watch strokes</button>}
+    <button type="button" data-undo disabled aria-label={'Undo last stroke for ' + label}>Undo</button>
+    <button type="button" data-clear disabled aria-label={'Clear ink for ' + label}>Clear</button>
+  </div>
+</div>

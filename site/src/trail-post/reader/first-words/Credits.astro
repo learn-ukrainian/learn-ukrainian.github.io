@@ -1,0 +1,17 @@
+---
+import { alphabet, commons, core, fresh, ohoiko, words } from './lesson';
+---
+<section id="credits">
+  <h2>Credits</h2>
+  <ul>
+    <li><strong>Letter videos</strong> are by Anna Ohoiko from <a target="_blank" rel="noopener noreferrer" href={ohoiko}>Ukrainian Lessons</a>. You’ll find all 33 on her <a target="_blank" rel="noopener noreferrer" href={alphabet}>alphabet page</a>. The second voice for “here” and “there” is also hers, from her <a target="_blank" rel="noopener noreferrer" href={ohoiko + 'ph-needs/'}>free phrasebook</a>, unchanged.</li>
+    <li><strong>Words</strong> are read by Halia Raptova and were recorded with Nicolas Vion for the Shtooka Project. We trimmed the pauses and evened out the volume. Listen to the originals of{' '}
+      {[...core, ...fresh].map((key, i, all) => <>{i > 0 && (i === all.length - 1 ? ' and ' : ', ')}<a target="_blank" rel="noopener noreferrer" href={commons(words[key].print)}>{words[key].meaning}</a></>)}.
+      Licence <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</li>
+    <li><strong>Letter sounds, syllables</strong> and the second voice for “mom” and “dad” come from Marta Jenkala’s course <a target="_blank" rel="noopener noreferrer" href="https://www.ukrainianlanguage.uk/read/unit01/page1-2.htm">Read Ukrainian!</a> We cut the syllables and words from longer recordings.</li>
+    <li><strong>The second voice for “yes”</strong> is a short excerpt from the recordings for <a target="_blank" rel="noopener noreferrer" href="https://studyukrainian.org.ua/books/yabluko-ukrainian-elementary/">Yabluko Elementary</a> by Mariana Burak and the School of Ukrainian Language and Culture at the Ukrainian Catholic University.</li>
+    <li><strong>Spelling, stress and meanings</strong> were checked in the dictionaries of the Ukrainian Lingua-Information Fund and in the open <a target="_blank" rel="noopener noreferrer" href="https://vesum.nlp.net.ua/">dictionary of Ukrainian word forms</a>.</li>
+    <li><strong>The language notes</strong> follow Ukrainian school textbooks by O. and V. Zabolotnyi (grade 5), O. Avramenko (grade 8) and M. Vashulenko and O. Dubovyk (grade 2).</li>
+    <li><strong>The drawings</strong> of letters, handwriting and people were made for this lesson.</li>
+  </ul>
+</section>
