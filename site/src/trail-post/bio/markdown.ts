@@ -46,6 +46,8 @@ const VOID_TAGS = new Set([
 ]);
 
 const SKIPPED_SUBTREES = new Set(['svg', 'script', 'style']);
+const NOTE_CODE = '[А-ЯІЇЄҐ][а-яіїєґ]?\\d+';
+const NOTE_CODES_RE = new RegExp(`^${NOTE_CODE}(?:\\s*[·,;]\\s*${NOTE_CODE})*$`, 'u');
 
 const BLOCK_TAGS = new Set([
   'article',
@@ -265,7 +267,10 @@ function parseHtmlFragment(html: string): HtmlNode[] {
 
     const attrs = parseAttributes(body.slice(tag.length));
     const node: ElementNode = { type: 'element', tag, attrs, children: [] };
-    stack[stack.length - 1].children.push(node);
+    const parent = stack[stack.length - 1];
+    if (!isHtmlOnlyControl(node) && (tag !== 'summary' || parent.tag === 'details')) {
+      parent.children.push(node);
+    }
     if (!selfClosing && !VOID_TAGS.has(tag)) {
       stack.push(node);
     }
@@ -278,15 +283,20 @@ function classList(node: ElementNode): Set<string> {
   return new Set((node.attrs.class ?? '').split(/\s+/).filter(Boolean));
 }
 
+function isHtmlOnlyControl(node: ElementNode): boolean {
+  const classes = classList(node);
+  return (
+    classes.has('only-js') ||
+    (node.tag === 'div' && node.attrs.role === 'tablist') ||
+    (node.tag === 'button' && !classes.has('card') && !classes.has('word'))
+  );
+}
+
 function isBlockNode(node: HtmlNode): boolean {
   if (node.type !== 'element') return false;
   if (BLOCK_TAGS.has(node.tag)) return true;
   if (node.tag === 'a' && classList(node).has('record')) return true;
-  if (node.tag === 'button') {
-    const classes = classList(node);
-    if (classes.has('card') || classes.has('btn')) return true;
-  }
-  return false;
+  return node.tag === 'button' && classList(node).has('card');
 }
 
 function normalizeInlineWhitespace(value: string): string {
@@ -326,6 +336,10 @@ function resolveHref(rawHref: string | undefined): string | null {
   return null;
 }
 
+function isFragmentLink(node: ElementNode): boolean {
+  return node.tag === 'a' && (node.attrs.href ?? '').trim().startsWith('#');
+}
+
 function extractRawText(nodes: HtmlNode[]): string {
   let out = '';
   for (const node of nodes) {
@@ -338,6 +352,10 @@ function extractRawText(nodes: HtmlNode[]): string {
     }
   }
   return out;
+}
+
+function fragmentLabel(link: ElementNode): string {
+  return extractRawText(link.children).replace(/\s+/g, ' ').trim().replace(/\s*↗$/, '');
 }
 
 function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption = false): string {
@@ -440,7 +458,8 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption 
           const finalLabel = escapeLinkLabel(label || fallback);
           out += `[${finalLabel}](${url})`;
         } else {
-          out += label.replace(/\s*↗$/, '').trim();
+          const code = isFragmentLink(node) ? fragmentLabel(node) : '';
+          out += NOTE_CODES_RE.test(code) ? `[${code}]` : label.replace(/\s*↗$/, '').trim();
         }
         break;
       }
@@ -485,6 +504,19 @@ function cleanInlineParagraph(text: string): string {
     .map((line) => line.replace(/[ \t]+/g, ' ').trim())
     .filter((line) => line.length > 0)
     .join('\n');
+}
+
+function renderInlineBlock(nodes: HtmlNode[], keepStandaloneFragments: boolean): string {
+  if (!keepStandaloneFragments) {
+    const content = nodes.filter((node) => node.type !== 'text' || node.value.trim());
+    const [link] = content;
+    if (content.length === 1 && link.type === 'element' && isFragmentLink(link)) {
+      const label = fragmentLabel(link);
+      // These short labels are citations even when they have no surrounding prose.
+      if (!NOTE_CODES_RE.test(label) && !/^(?:\d+|[А-ЯІЇЄҐ])$/u.test(label)) return '';
+    }
+  }
+  return cleanInlineParagraph(renderInlineNodes(nodes));
 }
 
 function renderTable(table: ElementNode): string {
@@ -544,7 +576,8 @@ function renderList(list: ElementNode, ordered: boolean, baseHeadingLevel: numbe
   items.forEach((item, idx) => {
     const marker = ordered ? `${idx + 1}. ` : '- ';
     const indent = ' '.repeat(marker.length);
-    const content = renderBlockNodes(item.children, baseHeadingLevel);
+    // A list item can use a fragment label as its description, such as a source list.
+    const content = renderBlockNodes(item.children, baseHeadingLevel, true);
     if (!content) return;
     const lines = content.split('\n');
     const first = `${marker}${lines[0]}`;
@@ -554,13 +587,17 @@ function renderList(list: ElementNode, ordered: boolean, baseHeadingLevel: numbe
   return renderedItems.join('\n');
 }
 
-function renderBlockNodes(nodes: HtmlNode[], baseHeadingLevel: number): string {
+function renderBlockNodes(
+  nodes: HtmlNode[],
+  baseHeadingLevel: number,
+  keepStandaloneFragments: boolean,
+): string {
   const blocks: string[] = [];
   let inlineBuffer: HtmlNode[] = [];
 
   const flushInline = () => {
     if (inlineBuffer.length === 0) return;
-    const text = cleanInlineParagraph(renderInlineNodes(inlineBuffer));
+    const text = renderInlineBlock(inlineBuffer, keepStandaloneFragments);
     inlineBuffer = [];
     if (text) blocks.push(text);
   };
@@ -573,7 +610,6 @@ function renderBlockNodes(nodes: HtmlNode[], baseHeadingLevel: number): string {
 
     flushInline();
     const el = node as ElementNode;
-    const classes = classList(el);
 
     switch (el.tag) {
       case 'h1':
@@ -589,7 +625,7 @@ function renderBlockNodes(nodes: HtmlNode[], baseHeadingLevel: number): string {
         break;
       }
       case 'p': {
-        const content = cleanInlineParagraph(renderInlineNodes(el.children));
+        const content = renderInlineBlock(el.children, keepStandaloneFragments);
         if (content) blocks.push(content);
         break;
       }
@@ -599,7 +635,7 @@ function renderBlockNodes(nodes: HtmlNode[], baseHeadingLevel: number): string {
         break;
       }
       case 'blockquote': {
-        const inner = renderBlockNodes(el.children, baseHeadingLevel);
+        const inner = renderBlockNodes(el.children, baseHeadingLevel, keepStandaloneFragments);
         if (inner) {
           blocks.push(
             inner
@@ -630,19 +666,10 @@ function renderBlockNodes(nodes: HtmlNode[], baseHeadingLevel: number): string {
           (c): c is ElementNode => c.type === 'element' && c.tag === 'summary',
         );
         const rest = el.children.filter((c) => c !== summary);
-        const parts: string[] = [];
-        if (summary) {
-          const title = cleanInlineParagraph(renderInlineNodes(summary.children));
-          if (title) parts.push(`**${title}**`);
-        }
-        const body = renderBlockNodes(rest, baseHeadingLevel);
-        if (body) parts.push(body);
-        if (parts.length > 0) blocks.push(parts.join('\n\n'));
-        break;
-      }
-      case 'summary': {
-        const title = cleanInlineParagraph(renderInlineNodes(el.children));
-        if (title) blocks.push(`**${title}**`);
+        const body = renderBlockNodes(rest, baseHeadingLevel, keepStandaloneFragments);
+        if (!body) break;
+        const title = summary ? cleanInlineParagraph(renderInlineNodes(summary.children)) : '';
+        blocks.push(title ? `**${title}**\n\n${body}` : body);
         break;
       }
       case 'hr': {
@@ -650,22 +677,17 @@ function renderBlockNodes(nodes: HtmlNode[], baseHeadingLevel: number): string {
         break;
       }
       case 'a': {
-        const text = cleanInlineParagraph(renderInlineNodes([el]));
+        const text = renderInlineBlock([el], keepStandaloneFragments);
         if (text) blocks.push(text);
         break;
       }
       case 'button': {
         const text = cleanInlineParagraph(renderInlineNodes(el.children));
-        if (!text) break;
-        if (classes.has('card')) {
-          blocks.push(text);
-        } else {
-          blocks.push(`**${text}**`);
-        }
+        if (text) blocks.push(text);
         break;
       }
       default: {
-        const inner = renderBlockNodes(el.children, baseHeadingLevel);
+        const inner = renderBlockNodes(el.children, baseHeadingLevel, keepStandaloneFragments);
         if (inner) blocks.push(inner);
         break;
       }
@@ -676,8 +698,12 @@ function renderBlockNodes(nodes: HtmlNode[], baseHeadingLevel: number): string {
   return blocks.join('\n\n');
 }
 
-export function htmlToMarkdown(html: string, baseHeadingLevel = 3): string {
-  return renderBlockNodes(parseHtmlFragment(html), baseHeadingLevel).trim();
+export function htmlToMarkdown(
+  html: string,
+  baseHeadingLevel = 3,
+  keepStandaloneFragments = false,
+): string {
+  return renderBlockNodes(parseHtmlFragment(html), baseHeadingLevel, keepStandaloneFragments).trim();
 }
 
 export function htmlInlineToMarkdown(html: string): string {
@@ -708,8 +734,12 @@ function formatVerse(text: string, marker: string): string {
   return rendered.join('\n');
 }
 
-function renderHtmlBlocks(blocks: string[], baseHeadingLevel = 3): string {
-  return htmlToMarkdown(blocks.join('\n'), baseHeadingLevel);
+function renderHtmlBlocks(
+  blocks: string[],
+  baseHeadingLevel = 3,
+  keepStandaloneFragments = false,
+): string {
+  return htmlToMarkdown(blocks.join('\n'), baseHeadingLevel, keepStandaloneFragments);
 }
 
 export function renderBiographyMarkdown(story: BiographyMarkdownInput, explicitSlug?: string): string {
@@ -837,13 +867,13 @@ export function renderBiographyMarkdown(story: BiographyMarkdownInput, explicitS
   sections.push(['## Словник', glossaryLines.join('\n')].join('\n\n'));
 
   const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
-  const sourceParts = ['## Джерела', htmlToMarkdown(story.sourceIntro, 3)];
+  const sourceParts = ['## Джерела', htmlToMarkdown(story.sourceIntro, 3, true)];
   for (const source of story.sources) {
     const blockParts = [`### ${source.title}`];
     if (source.id === 'ev1') {
       for (const p of paragraphs) {
         if (!p.evidence) continue;
-        const rendered = htmlToMarkdown(p.evidence, 4);
+        const rendered = htmlToMarkdown(p.evidence, 4, true);
         if (!rendered) continue;
         const hasNumberPrefix = new RegExp(`^(?:\\*\\*)?${p.n}\\.`).test(rendered);
         blockParts.push(hasNumberPrefix ? rendered : `**Абзац ${p.n}.** ${rendered}`);
@@ -856,7 +886,7 @@ export function renderBiographyMarkdown(story: BiographyMarkdownInput, explicitS
       if (credits.length > 0) blockParts.push(credits.join('\n'));
     }
     if (source.body.length > 0) {
-      const body = renderHtmlBlocks(source.body, 4);
+      const body = renderHtmlBlocks(source.body, 4, true);
       if (body) blockParts.push(body);
     }
     sourceParts.push(blockParts.join('\n\n'));
