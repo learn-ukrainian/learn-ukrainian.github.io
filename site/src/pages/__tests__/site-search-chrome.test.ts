@@ -16,12 +16,12 @@ import { matchPages, type SiteSearchItem } from "../../lib/site-search";
 describe("site search filters inline course, lesson, and reading items without network fetches", () => {
   const items: SiteSearchItem[] = [
     { title: "A1 · Beginner Ukrainian", href: "/a1/", type: "Core track", track: "A1", text: "alphabet greetings gender" },
-    { title: "Колядки та щедрівки", href: "/folk/koliadky-shchedrivky/", type: "Seminar lesson", track: "FOLK", text: "winter songs" },
+    { title: "Давальний відмінок іменників", href: "/a2/dative-nouns/", type: "Core lesson", track: "A2", text: "dative case endings" },
   ];
 
   test("matches Ukrainian and English queries case-insensitively without fetching search data", () => {
     expect(matchPages(items, "gender").map((item) => item.href)).toEqual(["/a1/"]);
-    expect(matchPages(items, "КОЛЯДКИ").map((item) => item.href)).toEqual(["/folk/koliadky-shchedrivky/"]);
+    expect(matchPages(items, "ДАВАЛЬНИЙ").map((item) => item.href)).toEqual(["/a2/dative-nouns/"]);
     expect(matchPages(items, "   ")).toEqual([]);
   });
 });

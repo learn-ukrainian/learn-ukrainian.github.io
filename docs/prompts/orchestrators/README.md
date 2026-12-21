@@ -45,12 +45,8 @@ replacement, and frozen byte hash.
 
 ## Seminar Track Index
 
-FOLK is the pilot seminar track. Its prompts should be treated as the model for later HIST, BIO, LIT, active `lit-*`, ISTORIO, OES, and RUTH suites, adjusted to each track's source base.
+The retained seminar suites cover HIST, BIO, LIT, active `lit-*`, ISTORIO, OES, and RUTH, adjusted to each track's source base (the retired FOLK orchestrator prompts were removed in #13928).
 
-- `folk/preflight-readiness-audit-orchestrator.md`: read-only readiness audit for FOLK plans, dossiers, wiki/source coverage, reading candidates, copyright status, and quote/source gates.
-- `folk/production-build-orchestrator.md`: FOLK module production with mandatory primary readings, `:::primary-reading` blocks, reading-reference wiring, folk text-layer components, and `verify_shippable`.
-- `folk/quality-audit-orchestrator.md`: post-build audit for FOLK modules against the exemplar standard, source fidelity, readings, decolonization, and rendered-site behavior.
-- `folk/remediation-build-orchestrator.md`: remediation prompt for FOLK findings, including reading-link/copyright fixes and source-grounded content repair.
 - `hist/suite-orchestrator.md`: combined suite for Ukrainian history seminar modules, primary historical documents, source criticism, and decolonized framing.
 - `bio/suite-orchestrator.md`: combined suite for biography modules, source-tier dossiers, portrait rights, primary voice readings, and politically charged framing.
 - `lit/suite-orchestrator.md`: combined suite for the main Ukrainian literature canon track.
@@ -101,15 +97,14 @@ For helper summaries, logs, searches, or handoffs over roughly 200 lines or 20 K
 
 Use this order unless the user changes priorities:
 
-1. `folk` as the seminar pilot.
-2. `b2`.
-3. `hist` and `bio`.
-4. `c1`.
-5. `lit`.
-6. Active `lit-*` subtracks from the current manifest.
-7. `istorio`.
-8. `oes` and `ruth`.
-9. `c2`.
+1. `b2`.
+2. `hist` and `bio`.
+3. `c1`.
+4. `lit`.
+5. Active `lit-*` subtracks from the current manifest.
+6. `istorio`.
+7. `oes` and `ruth`.
+8. `c2`.
 
 Do not infer active tracks from stale plan-only directories. Verify active track names from the current `curriculum/l2-uk-en/` source directories, site content config, landing pages, and `curriculum.yaml`. For example, if `lit-crimea` or `lit-doc` exist only as old plan directories but not as active curriculum/site tracks, do not create prompt suites for them.
 

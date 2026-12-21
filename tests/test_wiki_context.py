@@ -23,21 +23,21 @@ def wiki_dir(tmp_path):
     # folk/genres — two articles
     genres_dir = wiki / "folk" / "genres"
     genres_dir.mkdir(parents=True)
-    (genres_dir / "dumy-lytsarski.md").write_text(
-        "<!-- wiki-meta domain=folk/genres slug=dumy-lytsarski -->\n"
+    (genres_dir / "fixture-epics.md").write_text(
+        "<!-- wiki-meta domain=folk/genres slug=fixture-epics -->\n"
         "# Думи лицарські\n\n"
         "Думи лицарські оспівують подвиги козаків.\n"
         "Самійло Кішка — один із головних героїв лицарських дум.\n",
         encoding="utf-8",
     )
-    (genres_dir / "dumy-lytsarski.sources.yaml").write_text(
+    (genres_dir / "fixture-epics.sources.yaml").write_text(
         "sources:\n"
         "  - id: S1\n"
         "    file: feaa5fa7_c0001\n"
         "    type: literary\n",
         encoding="utf-8",
     )
-    (genres_dir / "charivni-kazky.md").write_text(
+    (genres_dir / "fixture-tales.md").write_text(
         "# Чарівні казки\n\n"
         "Чарівні казки — жанр усної народної творчості.\n",
         encoding="utf-8",
@@ -46,7 +46,7 @@ def wiki_dir(tmp_path):
     # folk/ritual — one article
     ritual_dir = wiki / "folk" / "ritual"
     ritual_dir.mkdir(parents=True)
-    (ritual_dir / "koliadky-shchedrivky.md").write_text(
+    (ritual_dir / "fixture-carols.md").write_text(
         "# Колядки та щедрівки\n\n"
         "Колядки — обрядові пісні зимового циклу.\n",
         encoding="utf-8",
@@ -149,6 +149,6 @@ class TestGetWikiContext:
         from wiki.context import get_wiki_context
 
         with patch("wiki.context.WIKI_DIR", wiki_dir):
-            ctx = get_wiki_context("folk", "dumy-lytsarski", include_sources_registry=True)
+            ctx = get_wiki_context("folk", "fixture-epics", include_sources_registry=True)
 
         assert "Sources: S1=feaa5fa7_c0001" in ctx

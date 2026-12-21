@@ -18,8 +18,8 @@ import pytest
 
 from scripts.build import linear_pipeline, v7_build
 
-LEVEL = "folk"
-SLUG = "narodna-kultura-yak-systema"
+LEVEL = "b2"
+SLUG = "passive-voice-system"
 GATE_PASS = {"verdict": "PASS", "checks": {}}
 
 pytestmark = pytest.mark.reads_content

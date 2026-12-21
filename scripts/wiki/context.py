@@ -78,7 +78,7 @@ def get_wiki_context(
 
     Args:
         track: Any track (e.g., "a2", "folk", "hist", "bio").
-        slug: Module slug (e.g., "genitive-intro", "dumy-lytsarski").
+        slug: Module slug (e.g., "genitive-intro", "passive-voice-system").
 
     Returns:
         Formatted markdown string with wiki articles, or empty string

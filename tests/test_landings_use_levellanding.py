@@ -95,7 +95,13 @@ def test_track_landing_uses_levellanding_contract(path: Path) -> None:
 
     module_count = re.search(r"\bmoduleCount=\{(\d+)\}", text)
     word_target = re.search(r"\bwordTarget=\{(\d+)\}", text)
-    assert module_count is not None and int(module_count.group(1)) > 0
+    curriculum = yaml.safe_load((PROJECT_ROOT / "curriculum" / "l2-uk-en" / "curriculum.yaml").read_text("utf-8"))
+    manifest_count = len(curriculum["levels"].get(track, {}).get("modules", []))
+    assert module_count is not None
+    if manifest_count > 0:
+        assert int(module_count.group(1)) > 0
+    else:
+        assert int(module_count.group(1)) == 0
     assert word_target is not None and int(word_target.group(1)) > 0
 
 

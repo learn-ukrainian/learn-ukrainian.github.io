@@ -405,17 +405,43 @@ describe('Astro build renders all pages', () => {
     }
   }, 60_000);
 
-  // Defect class: hidden_folk_track_not_redirected (#13928).
-  it('hides folk from the built home page and emits meta-refresh redirects to / for folk routes', () => {
+  // Defect class: retired folk or reading URLs lead to a missing or wrong
+  // destination, or retired track links leak onto home (#13928, #14078).
+  it('redirects every retired folk and reading URL to its notice and keeps old links off home', () => {
+    const legacy = JSON.parse(
+      readFileSync(join(STARLIGHT_DIR, 'src', 'data', 'folk-legacy-redirects.json'), 'utf-8'),
+    ) as { folk: string[]; readings: string[] };
+
     const homeHtml = readFileSync(join(STARLIGHT_DIR, 'dist', 'index.html'), 'utf-8');
     expect(homeHtml).not.toContain('href="/folk/"');
+    expect(homeHtml).not.toContain('href="/readings/"');
 
-    for (const rel of ['folk/index.html', 'folk/charivni-kazky/index.html']) {
-      const target = join(STARLIGHT_DIR, 'dist', rel);
-      expect(existsSync(target), `missing redirect stub ${target}`).toBe(true);
+    const folkNotice = parsePage(
+      readFileSync(join(STARLIGHT_DIR, 'dist', 'folk-stories', 'index.html'), 'utf-8'),
+    );
+    expect(folkNotice.querySelector('meta[http-equiv="refresh"]')).toBeNull();
+    expect(visibleText(folkNotice)).toContain('stories about Ukrainian traditions');
+    expect(folkNotice.querySelector('main a[href="/readings/"]')).not.toBeNull();
+
+    const readingsIndex = join(STARLIGHT_DIR, 'dist', 'readings', 'index.html');
+    expect(existsSync(readingsIndex), `missing ${readingsIndex}`).toBe(true);
+    const readingsHtml = readFileSync(readingsIndex, 'utf-8');
+    expect(readingsHtml).not.toContain('data-reading');
+
+    for (const slug of ['', ...legacy.folk]) {
+      const target = join(STARLIGHT_DIR, 'dist', 'folk', slug, 'index.html');
+      expect(existsSync(target), `missing folk redirect stub: ${target}`).toBe(true);
       const html = readFileSync(target, 'utf-8');
       expect(html).toContain('http-equiv="refresh"');
-      expect(html).toContain('url=/');
+      expect(html).toMatch(/url=\/folk-stories\/["']/);
+    }
+
+    for (const slug of legacy.readings) {
+      const target = join(STARLIGHT_DIR, 'dist', 'readings', slug, 'index.html');
+      expect(existsSync(target), `missing reading redirect stub: ${target}`).toBe(true);
+      const html = readFileSync(target, 'utf-8');
+      expect(html).toContain('http-equiv="refresh"');
+      expect(html).toMatch(/url=\/readings\/["']/);
     }
   });
 

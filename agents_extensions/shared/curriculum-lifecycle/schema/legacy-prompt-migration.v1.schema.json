@@ -48,8 +48,8 @@
     },
     "entries": {
       "type": "object",
-      "minProperties": 39,
-      "maxProperties": 39,
+      "minProperties": 35,
+      "maxProperties": 35,
       "patternProperties": {
         "^(?:[a-z0-9-]+/)*(?:[A-Za-z0-9-]+)\\.md$": {"$ref": "#/$defs/entry"}
       },

@@ -217,7 +217,7 @@ def test_folk_fixture_assembles_text_layer_without_deferred_surfaces(tmp_path):
 module: 1
 level: folk
 sequence: 1
-slug: koliadky-shchedrivky
+slug: fixture-winter-rituals
 title: Колядки і щедрівки
 subtitle: Test
 word_target: 100

@@ -52,6 +52,28 @@
     "pos": "phrase"
   },
   {
+    "lemma": "адресант",
+    "slug": "адресант",
+    "gloss": "sender, applicant",
+    "k": "vyv",
+    "weight": 3,
+    "lessonTag": "b1",
+    "cefr": "B2",
+    "pos": "noun",
+    "example": "Адресант — той, хто передає інформацію.",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "7-klas-ukrmova-litvinova-2024_s0245",
+      "title": "Сторінка 241"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    },
+    "etymology": "Borrowed from Russian адреса́нт, from French adressant."
+  },
+  {
     "lemma": "аналогічно",
     "slug": "аналогічно",
     "gloss": "similarly, likewise",
@@ -322,28 +344,6 @@
     }
   },
   {
-    "lemma": "біб",
-    "slug": "біб",
-    "gloss": "broad bean, fava bean",
-    "k": "other",
-    "weight": 3,
-    "lessonTag": "folk",
-    "cefr": "C1",
-    "pos": "noun",
-    "example": "Одночасно уповноважений архонт виймав зі скриньок біб і табличку з іменем кандидата.",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "6-klas-istoriia-shchupak-2023_s0147",
-      "title": "Сторінка 145"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    },
-    "exampleEn": "At the same time, the authorized archon took out of the boxes a bean and a tablet with the candidate's name."
-  },
-  {
     "lemma": "варта",
     "slug": "варта",
     "gloss": "worth, feminine",
@@ -580,6 +580,17 @@
       "status": "not_openly_licensed",
       "useBasis": "short educational quotation with attribution"
     }
+  },
+  {
+    "lemma": "високочастотний",
+    "slug": "високочастотний",
+    "gloss": "high-frequency",
+    "k": "other",
+    "weight": 3,
+    "lessonTag": "a2",
+    "cefr": "C1",
+    "pos": "adj",
+    "etymology": "From висо́кий + -о- + частота́ + -ний."
   },
   {
     "lemma": "витратити",
@@ -1145,28 +1156,6 @@
     }
   },
   {
-    "lemma": "дальший",
-    "slug": "дальший",
-    "gloss": "further (more, additional)",
-    "k": "other",
-    "weight": 5,
-    "lessonTag": "folk",
-    "cefr": "A2",
-    "pos": "adj",
-    "example": "Кримського наводить тільки слово дальший: \"Дальші чотири століття\".",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "antonenko-davydovych-yak-my-hovorymo_p053",
-      "title": "Antonenko-Davydovych «Як ми говоримо», p. 53"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    },
-    "etymology": "Inherited from Proto-Slavic *daľьši. Cognate with Russian да́льше, Polish dalszy."
-  },
-  {
     "lemma": "дарувати",
     "slug": "дарувати",
     "gloss": "to give as a gift",
@@ -1296,6 +1285,28 @@
       "status": "not_openly_licensed",
       "useBasis": "short educational quotation with attribution"
     }
+  },
+  {
+    "lemma": "дивувати",
+    "slug": "дивувати",
+    "gloss": "to surprise, to amaze, to astonish, to astound",
+    "k": "other",
+    "weight": 5,
+    "lessonTag": "b1",
+    "cefr": "B1",
+    "pos": "verb",
+    "example": "Але вона може дивувати звуками, які нагадують крик котів, що б’ються.",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "4-klas-ukrayinska-mova-kravtsova-2021-1_s0036",
+      "title": "Сторінка 38"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    },
+    "etymology": "Inherited from Proto-Slavic *divovati. By surface analysis, ди́во + -ува́ти."
   },
   {
     "lemma": "добродійко",
@@ -1599,6 +1610,28 @@
       "useBasis": "short educational quotation with attribution"
     },
     "etymology": "From за́гадка + -о́вий."
+  },
+  {
+    "lemma": "заздрість",
+    "slug": "заздрість",
+    "gloss": "envy",
+    "k": "other",
+    "weight": 5,
+    "lessonTag": "b2",
+    "cefr": "A2",
+    "pos": "noun",
+    "example": "Людина, яка відчуває незлобну заздрість, прагне мати те, що має інший, досягти такого самого успіху.",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "5-klas-ukrlit-zabolotnyi-2022_s0051",
+      "title": "Сторінка 45"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    },
+    "etymology": "From за́здрий + -ість."
   },
   {
     "lemma": "запис",
@@ -1926,6 +1959,27 @@
     "etymology": "З- + ни́щити"
   },
   {
+    "lemma": "зіпсований",
+    "slug": "зіпсований",
+    "gloss": "spoiled, rotten, ruined, tainted, vitiated",
+    "k": "other",
+    "weight": 3,
+    "lessonTag": "bio",
+    "cefr": "B2",
+    "pos": "adj",
+    "example": "Які риси характеру виявив індус, коли зрозумів, що овоч зіпсований?",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "6-klas-ukrlit-kovalenko-2023_s0017",
+      "title": "Сторінка 18"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    }
+  },
+  {
     "lemma": "зіставити",
     "slug": "зіставити",
     "gloss": "to compare, to juxtapose",
@@ -2093,7 +2147,7 @@
     "gloss": "With colour, not colourless.",
     "k": "other",
     "weight": 5,
-    "lessonTag": "folk",
+    "lessonTag": "b1",
     "cefr": "A2",
     "pos": "adj",
     "example": "Чому біле світло, проходячи крізь призму, розкладається в кольоровий спектр?",
@@ -2217,28 +2271,6 @@
     "etymology": "From контро́ль + -ювати."
   },
   {
-    "lemma": "космос",
-    "slug": "космос",
-    "gloss": "space, cosmos",
-    "k": "other",
-    "weight": 5,
-    "lessonTag": "folk",
-    "cefr": "B1",
-    "pos": "noun",
-    "example": "Вже через чотири роки космонавт Олексій Леонов здійснив 12-хвилинний вихід у відкритий космос.",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "6-klas-piznaemo-pryrodu-korshevniuk-2023_s0138",
-      "title": "Сторінка 140"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    },
-    "etymology": "From Ancient Greek κόσμος."
-  },
-  {
     "lemma": "кошик",
     "slug": "кошик",
     "gloss": "shopping cart",
@@ -2325,6 +2357,16 @@
       "useBasis": "short educational quotation with attribution"
     },
     "etymology": "Inherited from Old Ruthenian ки́лька, from Proto-Slavic *koliko. Doublet of кі́лько. Borrowed from Russian ки́лька, from Estonian kilu."
+  },
+  {
+    "lemma": "кінопоказ",
+    "slug": "кінопоказ",
+    "gloss": "film screening",
+    "k": "vyv",
+    "weight": 3,
+    "lessonTag": "b1",
+    "cefr": "B2",
+    "pos": "noun"
   },
   {
     "lemma": "лавка",
@@ -2828,6 +2870,27 @@
     }
   },
   {
+    "lemma": "наведено",
+    "slug": "наведено",
+    "gloss": "it is presented, provided",
+    "k": "vyv",
+    "weight": 5,
+    "lessonTag": "b2",
+    "cefr": "A2",
+    "pos": "impersonal verb",
+    "example": "Перший варіант програми обчислення чисел Фібоначчі Ще один варіант програми обчислення чисел Фібоначчі наведено на рис.",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "11-klas-informatyka-rudenko-2019_s0172",
+      "title": "Сторінка 115"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    }
+  },
+  {
     "lemma": "навислий",
     "slug": "навислий",
     "gloss": "overhanging",
@@ -2900,28 +2963,6 @@
       "status": "not_openly_licensed",
       "useBasis": "short educational quotation with attribution"
     }
-  },
-  {
-    "lemma": "найняти",
-    "slug": "найняти",
-    "gloss": "to hire (employ)",
-    "k": "other",
-    "weight": 5,
-    "lessonTag": "folk",
-    "cefr": "B1",
-    "pos": "verb",
-    "example": "Скільки ж необхідно найняти робітників на кухню?",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "10-klas-ekonomika-krupska-2018_s0143",
-      "title": "Сторінка 76"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    },
-    "etymology": "From на- + йня́ти."
   },
   {
     "lemma": "наліво",
@@ -3087,6 +3128,28 @@
     "etymology": "From не- + зго́да."
   },
   {
+    "lemma": "нейтральність",
+    "slug": "нейтральність",
+    "gloss": "neutrality",
+    "k": "vyv",
+    "weight": 3,
+    "lessonTag": "b2",
+    "cefr": "B2",
+    "pos": "noun",
+    "example": "Модератор збирає за «круглим столом» прихильників різних думок, але сам зберігає нейтральність і скеровує бесіду в певне русло.",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "7-klas-mystetstvo-masol-2024_s0084",
+      "title": "Сторінка 85"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    },
+    "etymology": "From нейтра́льний + -ість."
+  },
+  {
     "lemma": "неперехідність",
     "slug": "неперехідність",
     "gloss": "intransitivity",
@@ -3199,7 +3262,7 @@
     "gloss": "oats, oat",
     "k": "other",
     "weight": 5,
-    "lessonTag": "folk",
+    "lessonTag": "b1",
     "cefr": "B1",
     "pos": "noun",
     "example": "Зеленеє жито ще й овес — Тут зібрався рід наш увесь.",
@@ -3468,28 +3531,6 @@
     "etymology": "From Proto-Slavic *palati, frequentative of *polěti."
   },
   {
-    "lemma": "пасіка",
-    "slug": "пасіка",
-    "gloss": "apiary",
-    "k": "other",
-    "weight": 3,
-    "lessonTag": "folk",
-    "cefr": "B2",
-    "pos": "noun",
-    "example": "Сад, пасіка й ліки – се була його робота.",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "7-klas-ukrlit-zabolotnyi-2024_s0032",
-      "title": "Сторінка 29"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    },
-    "etymology": "Inherited from Old Ruthenian па́сѣка, from Proto-Slavic *pasěka. By surface analysis, па- + сікти́ + -а."
-  },
-  {
     "lemma": "перевантаження",
     "slug": "перевантаження",
     "gloss": "overload",
@@ -3510,6 +3551,28 @@
       "useBasis": "short educational quotation with attribution"
     },
     "etymology": "Переванта́жити + -ення"
+  },
+  {
+    "lemma": "переглянути",
+    "slug": "переглянути",
+    "gloss": "to review",
+    "k": "vyv",
+    "weight": 5,
+    "lessonTag": "b2",
+    "cefr": "B1",
+    "pos": "verb",
+    "example": "Переглянути відео та встановити значення властивостей майбутньої анімації.",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "7-klas-informatyka-ryvkind-2024_s0253",
+      "title": "Сторінка 223"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    },
+    "etymology": "From пере- + гля́нути."
   },
   {
     "lemma": "перетворити",
@@ -3998,49 +4061,6 @@
     "etymology": "Deverbal from прикра́си́ти."
   },
   {
-    "lemma": "приспів",
-    "slug": "приспів",
-    "gloss": "refrain",
-    "k": "vyv",
-    "weight": 5,
-    "lessonTag": "folk",
-    "cefr": "B1",
-    "pos": "noun",
-    "example": "Приспів: Дам лиха закаблукам, Закаблукам лиха дам.",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "6-klas-mystetstvo-rublia-2023_s0056",
-      "title": "Сторінка 57"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    }
-  },
-  {
-    "lemma": "пристосовувати",
-    "slug": "пристосовувати",
-    "gloss": "to adapt, to adjust, to accommodate, to conform, to fit",
-    "k": "other",
-    "weight": 3,
-    "lessonTag": "folk",
-    "cefr": "B2",
-    "pos": "verb",
-    "example": "Однак тогочасні умови життя також змусили пристосовувати ці церкви до оборони.",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "8-klas-istoriya-ukr-gisem-2021_s0070",
-      "title": "Сторінка 37"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    },
-    "etymology": "From пристосува́ти + -увати."
-  },
-  {
     "lemma": "присудковий",
     "slug": "присудковий",
     "gloss": "predicative",
@@ -4355,6 +4375,27 @@
     "etymology": "From пів- + о́стрів."
   },
   {
+    "lemma": "підробити",
+    "slug": "підробити",
+    "gloss": "to forge; to work extra",
+    "k": "vyv",
+    "weight": 3,
+    "lessonTag": "b1",
+    "cefr": "B2",
+    "pos": "verb",
+    "example": "Результати якого неможливо підробити.",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "ulp-5-00-lesson-notes_l0188_w020",
+      "title": "Lesson 188: Шкільна система в Україні (part 20/28)"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    }
+  },
+  {
     "lemma": "підряд",
     "slug": "підряд",
     "gloss": "in succession, running",
@@ -4625,6 +4666,28 @@
     "etymology": "Inherited from Old Ruthenian рꙋчникъ. By surface analysis, рука́ + -ни́к."
   },
   {
+    "lemma": "рідко",
+    "slug": "рідко",
+    "gloss": "rarely",
+    "k": "vyv",
+    "weight": 5,
+    "lessonTag": "a1",
+    "cefr": "A2",
+    "pos": "adverb",
+    "example": "У формі називного відмінка іменник, яким виражено звертання, уживають рідко — зазвичай у поетичних творах.",
+    "exampleProvenance": {
+      "source": "textbook",
+      "label": "Ukrainian school textbook",
+      "locator": "11-klas-ukrajinska-mova-glazova-2019_s0149",
+      "title": "Сторінка 104"
+    },
+    "exampleLicense": {
+      "status": "not_openly_licensed",
+      "useBasis": "short educational quotation with attribution"
+    },
+    "etymology": "From рідки́й + -о."
+  },
+  {
     "lemma": "різдвяний",
     "slug": "різдвяний",
     "gloss": "Christmas (attributive) (of or relating to Christmas)",
@@ -4794,49 +4857,6 @@
       "useBasis": "short educational quotation with attribution"
     },
     "etymology": "From Proto-Slavic *serdьňь. Morphologically, from середа́ + -ній."
-  },
-  {
-    "lemma": "символічно",
-    "slug": "символічно",
-    "gloss": "symbolically",
-    "k": "other",
-    "weight": 5,
-    "lessonTag": "folk",
-    "cefr": "A2",
-    "pos": "adv",
-    "example": "До них Так художник символічно зобразив укладення Великої хартії вольностей.",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "10-klas-hromadianska-gisem-2018_s0044",
-      "title": "Сторінка 26"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    },
-    "etymology": "Adverbial form of символі́чний."
-  },
-  {
-    "lemma": "скарб",
-    "slug": "скарб",
-    "gloss": "a collection of valuable things (money, jewels etc.)",
-    "k": "other",
-    "weight": 5,
-    "lessonTag": "folk",
-    "cefr": "B1",
-    "pos": "noun",
-    "example": "У гру «Зачарований скарб» діти грають на майданчику.",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "3-klas-ukrainska-mova-kravtsova-2020-1_s0122",
-      "title": "Сторінка 124"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    }
   },
   {
     "lemma": "словотвір",
@@ -5119,16 +5139,6 @@
     "pos": "noun"
   },
   {
-    "lemma": "судома",
-    "slug": "судома",
-    "gloss": "cramp, spasm, convulsion",
-    "k": "other",
-    "weight": 3,
-    "lessonTag": "folk",
-    "cefr": "B2",
-    "pos": "noun"
-  },
-  {
     "lemma": "сума",
     "slug": "сума",
     "gloss": "sum, total, amount",
@@ -5322,28 +5332,6 @@
     }
   },
   {
-    "lemma": "січовий",
-    "slug": "січовий",
-    "gloss": "Sich (somebody or something related to Sich, usually the Zaporozhian Sich)",
-    "k": "other",
-    "weight": 3,
-    "lessonTag": "folk",
-    "cefr": "B2",
-    "pos": "adj",
-    "example": "До нього дібрав музику мій брат, Левко Лепкий, січовий стрілець, і ця композиція стала улюбленою стрілецькою піснею...».",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "8-klas-ukrlit-zabolotnyi-2025_s0072",
-      "title": "Сторінка 51"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    },
-    "etymology": "Січ + -ови́й."
-  },
-  {
     "lemma": "телефонувати",
     "slug": "телефонувати",
     "gloss": "to call",
@@ -5384,6 +5372,16 @@
     "lessonTag": "a1",
     "cefr": "C1",
     "pos": "adj"
+  },
+  {
+    "lemma": "тест",
+    "slug": "тест",
+    "gloss": "test",
+    "k": "other",
+    "weight": 5,
+    "lessonTag": "a2",
+    "cefr": "A1",
+    "pos": "noun"
   },
   {
     "lemma": "товариський",
@@ -5891,27 +5889,6 @@
       "useBasis": "short educational quotation with attribution"
     },
     "etymology": "From як(о) + -сь."
-  },
-  {
-    "lemma": "ясир",
-    "slug": "ясир",
-    "gloss": "captives taken in raids; forced captivity",
-    "k": "vyv",
-    "weight": 3,
-    "lessonTag": "folk",
-    "cefr": "B2",
-    "pos": "noun",
-    "example": "Влада Речі Посполитої як плату за допомогу дозволила татарським воїнам забрати в ясир місцевих жителів.",
-    "exampleProvenance": {
-      "source": "textbook",
-      "label": "Ukrainian school textbook",
-      "locator": "8-klas-istoria-ukr-galimov-2025_s0236",
-      "title": "Сторінка 143"
-    },
-    "exampleLicense": {
-      "status": "not_openly_licensed",
-      "useBasis": "short educational quotation with attribution"
-    }
   },
   {
     "lemma": "інвалідність",

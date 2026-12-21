@@ -20,7 +20,7 @@ selectors:
     lit-humor: seminar-lit
     lit-youth: seminar-lit
     lit-drama: seminar-lit
-    folk: seminar-folk
+    folk: seminar-generic
   manifest_types:
     core: core
     track: seminar-generic
@@ -73,10 +73,6 @@ profiles:
     prompt_id: curriculum-lifecycle.module
     prompt_version: 1.2.0
     variant: seminar-lit
-  seminar-folk:
-    prompt_id: curriculum-lifecycle.module
-    prompt_version: 1.2.0
-    variant: seminar-folk
   seminar-oes:
     prompt_id: curriculum-lifecycle.module
     prompt_version: 1.2.0

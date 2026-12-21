@@ -8,6 +8,7 @@
 import { getCollection, render } from 'astro:content';
 import CourseLayout from '../../layouts/CourseLayout.astro';
 import { isPublishedReading } from '../../lib/readings';
+import { isPublicTrack } from '../../lib/public-tracks';
 
 const normalizeDocId = (id: string) => id.replace(/\.mdx?$/, '').replace(/\/index$/, '');
 
@@ -37,16 +38,18 @@ const links = sorted.map((r) => ({
 }));
 
 const docsBySlug = new Map(
-  docs.map((doc) => {
-    const id = normalizeDocId(doc.id);
-    const slug = id.split('/').pop() ?? id;
-    return [slug, { href: `/${id}/`, title: doc.data.title }];
-  }),
+  docs
+    .filter((doc) => isPublicTrack(normalizeDocId(doc.id).split('/')[0]))
+    .map((doc) => {
+      const id = normalizeDocId(doc.id);
+      const slug = id.split('/').pop() ?? id;
+      return [slug, { href: `/${id}/`, title: doc.data.title }];
+    }),
 );
 const taughtInLinks = (entry.data.taught_in ?? [])
-  .map((slug) => {
+  .flatMap((slug) => {
     const doc = docsBySlug.get(slug);
-    return doc ? { ...doc, slug } : { href: null, title: slug, slug };
+    return doc ? [{ ...doc, slug }] : [];
   });
 
 const sidebar = {

@@ -749,17 +749,6 @@ entries:
       - {surface: git_grep, how: "git grep -n -i -F '<name>' -- docs/research/bio"}
     content_searchable: true
 
-  - id: research-folk-dossiers
-    kind: doc_family
-    paths: [docs/research/folk/**]
-    purpose: One research dossier or reading catalog per FOLK genre or topic, with supporting chunk ids.
-    keywords: [folk dossier, folk genre, reading catalog, FOLK track]
-    lifecycle: active
-    owner: seminars-folk
-    query:
-      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/folk"}
-    content_searchable: true
-
   - id: research-a1
     kind: doc_family
     paths: [docs/research/a1/**]
@@ -1236,20 +1225,6 @@ entries:
       - {surface: cli, how: ".venv/bin/python -m scripts.eval.zno_nmt --help"}
     content_searchable: true
 
-  - id: folk-epic-specs
-    kind: doc_family
-    paths: [docs/folk-epic/**]
-    purpose: FOLK seminar standards, review rubric, dossier and text-layer specs, quality-gate designs and queue.
-    keywords: [folk framing standard, exemplar standard, folk review rubric, folk dossier schema, folk queue, riddles, proverbs]
-    lifecycle: active
-    owner: seminars-folk
-    entrypoints:
-      - {topic: FOLK framing standard, path: docs/folk-epic/FOLK-FRAMING-STANDARD.md}
-      - {topic: FOLK review rubric, path: docs/folk-epic/folk-review-rubric.md}
-    query:
-      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/folk-epic"}
-    content_searchable: true
-
   - id: bio-epic-queues
     kind: doc_family
     paths: [docs/bio-epic/**]
@@ -1505,17 +1480,6 @@ entries:
     owner: infra-harness
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/projects/arc-layer docs/projects/fleet-trails docs/projects/launcher-consolidation docs/projects/vesum"}
-    content_searchable: true
-
-  - id: projects-folk-remediation
-    kind: doc_family
-    paths: [docs/projects/folk-reading-coverage-remediation.md]
-    purpose: FOLK reading coverage remediation tracker.
-    keywords: [folk reading coverage, remediation]
-    lifecycle: active
-    owner: seminars-folk
-    query:
-      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/projects/folk-reading-coverage-remediation.md"}
     content_searchable: true
 
   # ================================================================ registry/
@@ -2969,8 +2933,6 @@ residual:
   - {path: docs/bio-epic/phase-4-wiki-queue.md, owner: seminars-bio, reason: "Queue says to update status per merged wiki but last changed 2026-06-04; not checked against wiki state."}
   - {path: docs/bio-epic/phase-2-sequence-allocation.yaml, owner: seminars-bio, reason: "No consumer found; whether the allocation is still driven is unverified."}
   - {path: docs/playbooks/anti-hallucination-review-protocol.md, owner: infra-harness, reason: "April 2026 portable protocol; relation to current exact-head review rules unstated."}
-  - {path: docs/folk-epic/folk-wiki-compile-grounding-register-gap.md, owner: seminars-folk, reason: "Own status 'OPEN finding' (2026-06-12); closure unverified."}
-  - {path: docs/folk-epic/phase-folk-queue.md, owner: seminars-folk, reason: "Stage-0 queue (2026-06-06); whether still driven is unverified."}
   - {path: docs/plans/HRAMATKA_APP_PRODUCT_ROADMAP.md, owner: hramatka, reason: "Header calls it the master roadmap (2026-07-24, #5699) but states no draft or accepted status, and no tracked file links to it; currency against epic #4542 unverified."}
   - {path: docs/decisions/2026-05-17-clawpatch-adoption.md, owner: infra-harness, reason: "Own status 'PROPOSED, awaiting user sign-off', but commit 25b69074ec moved it out of pending/ as signed off; the status line was never updated."}
   - {path: docs/decisions/2026-05-17-path3-per-obligation-review-loop.md, owner: infra-harness, reason: "Own status 'PROPOSED, awaiting user sign-off', but commit 25b69074ec records its sign-off; the status line was never updated."}

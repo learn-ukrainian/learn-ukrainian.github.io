@@ -114,8 +114,6 @@ def test_committed_lessons_keep_wrong_sense_links_out():
     """#9002: the region Поділля and the language register реєстр have no
     matching Atlas sense, so these lessons carry no link for them."""
     wrong = {
-        ("folk/narodni-tantsi.mdx", "Поділля", "поділля"),
-        ("folk/pysankarstvo.mdx", "Поділля", "поділля"),
         ("b2/advanced-conjunctions-ii.mdx", "реєстр", "реєстр"),
         ("b2/active-participles-past.mdx", "реєстр", "реєстр"),
         ("b2/advanced-conjunctions-i.mdx", "реєстр", "реєстр"),

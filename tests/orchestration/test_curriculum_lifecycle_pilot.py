@@ -50,13 +50,9 @@ def test_matrix_is_complete_strict_and_shadow_only(pilot_matrix: dict[str, Any])
     matrix = pilot_matrix
 
     assert matrix["mode"] == "shadow"
-    assert len(matrix["rows"]) == 22
-    assert {row["scenario"] for row in matrix["rows"]} == pilot.REQUIRED_SCENARIOS
-    assert [(row["wave"]["position"], row["selector"]) for row in matrix["rows"] if row.get("wave")] == [
-        (1, "folk/narodna-kultura-yak-systema"),
-        (2, "folk/kalendarna-obriadovist-zvychai"),
-        (3, "folk/koliadky-shchedrivky"),
-    ]
+    assert len(matrix["rows"]) == 17
+    assert pilot.REQUIRED_FIXTURE_SCENARIOS.issubset({row["scenario"] for row in matrix["rows"]})
+    assert all(not str(row["selector"]).startswith("folk/") for row in matrix["rows"])
     assert not any(pilot._is_generated_artifact_path(Path(path)) for path in matrix["identity_paths"])
 
     invalid = dict(matrix)
@@ -76,7 +72,7 @@ def test_shadow_report_passes_all_rows_without_learner_mutation_or_model_cost(
     assert report["learner_tree"]["before_sha256"] == report["learner_tree"]["after_sha256"]
     assert report["metrics"] == {
         **report["metrics"],
-        "row_count": 22,
+        "row_count": 17,
         "model_calls": 0,
         "provider_cost_usd": 0,
         "external_cache_used": False,
@@ -250,10 +246,15 @@ def test_live_scope_rejects_fixture_historical_and_nonpassing_rows(
             ["partial-ambiguous-fixture"],
             maximum_mutating_modules=1,
         )
+    rows["historical-shadow-fixture"] = {
+        **rows["a1-built-shadow"],
+        "id": "historical-shadow-fixture",
+        "kind": "historical",
+    }
     with pytest.raises(pilot.PilotError, match="repository rows only"):
         pilot._authorized_selectors(
             rows,
-            ["folk-material-repair-history"],
+            ["historical-shadow-fixture"],
             maximum_mutating_modules=1,
         )
     rows["a1-built-shadow"]["passed"] = False

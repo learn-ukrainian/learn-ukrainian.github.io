@@ -52,9 +52,10 @@ describe('public track visibility (#13937)', () => {
     for (const id of PUBLIC_TRACK_IDS) {
       expect(hrefs, `home page missing public track /${id}/`).toContain(`/${id}/`);
     }
-    for (const surface of ['/practice/', '/lexicon/', '/readings/']) {
+    for (const surface of ['/practice/', '/lexicon/']) {
       expect(hrefs, `home page missing public surface ${surface}`).toContain(surface);
     }
+    expect(hrefs, 'home page must not link retired /readings/ surface').not.toContain('/readings/');
 
     // No unlinked planned track rows or hidden-track mentions on the home page.
     const mapItems = [...doc.querySelectorAll('.track-inventory-grid li')];
@@ -100,6 +101,7 @@ describe('public track visibility (#13937)', () => {
       const hrefs = [...containerEl!.querySelectorAll('a[href]')].map((a) => a.getAttribute('href') ?? '');
       const hiddenHrefs = hrefs.filter((href) => isHiddenTrackPath(href));
       expect(hiddenHrefs, `${selector} leaked hidden track links`).toEqual([]);
+      expect(hrefs, `${selector} must not link retired /readings/ surface`).not.toContain('/readings/');
     }
   });
 
@@ -110,11 +112,11 @@ describe('public track visibility (#13937)', () => {
       expect(HIDDEN_TRACK_IDS).not.toContain(id);
     }
 
-    // Real astro.config.mjs wiring: every hidden track must be registered as a redirect to /
-    // and no public track may be registered as a redirect.
+    // Hidden tracks get a redirect. Folk has a notice for readers following old links.
     const configRedirects = (astroConfig.redirects ?? {}) as Record<string, string>;
     for (const id of HIDDEN_TRACK_IDS) {
-      expect(configRedirects[`/${id}`], `astro.config.mjs missing redirect for /${id}`).toBe('/');
+      const destination = id === 'folk' ? '/folk-stories/' : '/';
+      expect(configRedirects[`/${id}`], `wrong redirect for /${id}`).toBe(destination);
     }
     for (const id of PUBLIC_TRACK_IDS) {
       expect(configRedirects[`/${id}`], `astro.config.mjs must not redirect public track /${id}`).toBeUndefined();
@@ -163,7 +165,7 @@ describe('public track visibility (#13937)', () => {
           { id: 'a2/index.mdx', data: { title: 'A2' } },
           { id: 'hist/index.mdx', data: { title: 'Hist' } },
           { id: 'folk/index.mdx', data: { title: 'Folk' } },
-          { id: 'folk/charivni-kazky.mdx', data: { title: 'Charivni Kazky' } },
+          { id: 'folk/sample-lesson.mdx', data: { title: 'Sample Folk Lesson' } },
           { id: 'c1/index.mdx', data: { title: 'C1' } },
           { id: 'c1/academic-style.mdx', data: { title: 'Academic Style' } },
           { id: 'istorio/index.mdx', data: { title: 'Istorio' } },
@@ -187,7 +189,7 @@ describe('public track visibility (#13937)', () => {
       expect(slugs).toContain('a2');
       expect(slugs).toContain('hist');
       expect(slugs).not.toContain('folk');
-      expect(slugs).not.toContain('folk/charivni-kazky');
+      expect(slugs).not.toContain('folk/sample-lesson');
 
       const container = await AstroContainer.create();
       const html = await container.renderToString(slugRoute.default as any, {

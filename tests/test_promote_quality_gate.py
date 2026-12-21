@@ -11,7 +11,8 @@ from scripts.curriculum.quality.thresholds import seminar_promote_floors_for
 
 pytestmark = pytest.mark.reads_content
 
-SLUG = "koliadky-shchedrivky"
+TRACK = "folk"
+SLUG = "fixture-winter-rituals"
 
 
 def _write_stub_repo(tmp_path: Path, *, slug: str = SLUG) -> tuple[Path, Path]:
@@ -70,11 +71,11 @@ def test_content_hash_stable_and_changes_for_any_hashed_file(tmp_path: Path) -> 
     assert gate.content_hash("folk", SLUG, module_dir=module_dir, repo_root=repo_root) == baseline
 
     rel_paths = [
-        Path("curriculum/l2-uk-en/plans/folk") / f"{SLUG}.yaml",
-        Path("curriculum/l2-uk-en/folk") / SLUG / "module.md",
-        Path("curriculum/l2-uk-en/folk") / SLUG / "activities.yaml",
-        Path("curriculum/l2-uk-en/folk") / SLUG / "vocabulary.yaml",
-        Path("curriculum/l2-uk-en/folk") / SLUG / "resources.yaml",
+        Path("curriculum", "l2-uk-en", "plans", TRACK, f"{SLUG}.yaml"),
+        Path("curriculum", "l2-uk-en", TRACK, SLUG, "module.md"),
+        Path("curriculum", "l2-uk-en", TRACK, SLUG, "activities.yaml"),
+        Path("curriculum", "l2-uk-en", TRACK, SLUG, "vocabulary.yaml"),
+        Path("curriculum", "l2-uk-en", TRACK, SLUG, "resources.yaml"),
     ]
     for rel_path in rel_paths:
         path = repo_root / rel_path

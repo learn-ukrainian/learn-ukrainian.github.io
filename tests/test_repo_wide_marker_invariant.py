@@ -118,6 +118,8 @@ KNOWN_REPO_WIDE_FUNCTIONS = (
     "tests/test_ohoiko_source_inventory_scope.py::test_ohoiko_abetka_inventory_covers_all_committed_key_words",
     "tests/test_review_reviewer_resolver.py::test_resolve_reviewer_classifies_every_adapter_and_reviewer_hook",
     "tests/test_readonly_source_db_connects.py::test_repo_has_no_unallowlisted_writable_source_db_connect",
+    "tests/test_retired_folk_zero_trace.py::test_retired_folk_and_readings_paths_have_zero_trace",
+    "tests/test_retired_folk_zero_trace.py::test_retired_folk_and_readings_references_return_only_redirects_and_history",
     "tests/test_schema_validation.py::TestPlanYamlSchemaCheck.test_a2_plans_match_module_schema",
     "tests/test_sources_db_hardening.py::test_shared_sqlite_connections_route_through_open_readonly",
     "tests/test_storage_classification_table.py::test_frozen_rows_and_git_index_totals",

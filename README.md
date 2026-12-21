@@ -14,10 +14,10 @@ A free, open-source Ukrainian language course from A1 to C2, based on the **Ukra
 
 ## What is this?
 
-A comprehensive Ukrainian language curriculum with 1,778 modules across 22 tracks:
+A comprehensive Ukrainian language curriculum across 21 tracks:
 
 - **6 core CEFR levels** (A1 -- C2) covering grammar, vocabulary, and communication
-- **16 specialization tracks** -- history, biographies, literature, professional Ukrainian, folk culture, Old East Slavic, and Ruthenian
+- **15 specialization tracks** -- history, biographies, literature, professional Ukrainian, Old East Slavic, and Ruthenian
 - **Theory-first approach** -- understand grammar deeply, not just memorize phrases
 - **Interactive exercises** -- quizzes, matching, fill-in-the-blank, error correction
 - **Cultural context** -- decolonization perspective, authentic Ukrainian sources
@@ -44,7 +44,6 @@ A comprehensive Ukrainian language curriculum with 1,778 modules across 22 track
 | [**ISTORIO**](https://learn-ukrainian.github.io/istorio/) | 136 | Advanced historiography -- primary sources, imperial mechanisms |
 | [**BIO**](https://learn-ukrainian.github.io/bio/) | 180 | Notable Ukrainians through history |
 | [**LIT**](https://learn-ukrainian.github.io/lit/) | 232 | Ukrainian classics and literary analysis |
-| [**FOLK**](https://learn-ukrainian.github.io/folk/) | 27 | Folk Culture -- music, crafts, traditions, mythology |
 | [**OES**](https://learn-ukrainian.github.io/oes/) | 102 | Old East Slavic -- historical linguistics (X--XIII century) |
 | [**RUTH**](https://learn-ukrainian.github.io/ruth/) | 115 | Ruthenian -- Middle Ukrainian (XIV--XVIII century) |
 

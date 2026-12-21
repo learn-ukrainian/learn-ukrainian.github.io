@@ -328,7 +328,7 @@ class TestParsing:
 
     def test_parse_essay_response_string_peer_guidelines_not_char_exploded(self, parser, tmp_path):
         """A bare-string peer_review_guidelines must become a single bullet, not one
-        bullet per character (koliadky-shchedrivky exemplar bug, 2026-06-19)."""
+        bullet per character (seminar exemplar bug, 2026-06-19)."""
         activity_path = tmp_path / "activities.yaml"
         activity_path.write_text(
             """

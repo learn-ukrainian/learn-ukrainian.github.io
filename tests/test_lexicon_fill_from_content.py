@@ -46,7 +46,7 @@ def test_fill_manifest_from_folk_vocab_adds_only_vesum_verified_single_token_lem
             {
                 "track": "folk",
                 "module_num": 1,
-                "slug": "koliadky-shchedrivky",
+                "slug": "fixture-winter-rituals",
                 "context": "built_vocabulary",
             }
         ],
@@ -84,14 +84,14 @@ def test_fill_manifest_from_folk_vocab_is_idempotent(tmp_path: Path) -> None:
 
 def _write_curriculum(tmp_path: Path) -> Path:
     root = tmp_path / "curriculum" / "l2-uk-en"
-    module_dir = root / "folk" / "koliadky-shchedrivky"
+    module_dir = root / "folk" / "fixture-winter-rituals"
     module_dir.mkdir(parents=True)
     (root / "curriculum.yaml").write_text(
         """
 levels:
   folk:
     modules:
-      - koliadky-shchedrivky
+      - fixture-winter-rituals
 """,
         encoding="utf-8",
     )

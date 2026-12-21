@@ -131,6 +131,8 @@ def test_canonical_site_routes_and_frontmatter_groups(gold, tmp_path):
 
     probe = r'''
 const fs = require('fs');
+const path = require('path');
+const { pathToFileURL } = require('url');
 const ts = require('typescript');
 const demodule = (src) => src
   .replace(/^\s*import\s[\s\S]*?;\s*$/gm, '')
@@ -153,9 +155,8 @@ const selected = tree.statements.filter(statement => {
 const helper = demodule(fs.readFileSync('site/src/lib/a1-archive-routes.ts', 'utf8'));
 const nav = demodule(fs.readFileSync('site/src/lib/doc-nav.ts', 'utf8'));
 const entry = demodule(fs.readFileSync('site/src/lib/a1-entry.ts', 'utf8'));
-const publicTracks = demodule(fs.readFileSync('site/src/lib/public-tracks.mjs', 'utf8'));
 const arc = JSON.parse(fs.readFileSync('site/src/data/arc-a1.json', 'utf8'));
-const compiled = ts.transpileModule(publicTracks + '\n' + helper + '\n' + nav + '\n' + entry + '\n' + selected, {
+const compiled = ts.transpileModule(helper + '\n' + nav + '\n' + entry + '\n' + selected, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText.replace(/^\s*exports?\.[^\n]*\n/gm, '').replace(/^\s*export\s*\{\s*\}\s*;?\s*$/gm, '');
 const docs = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -165,9 +166,18 @@ const lessonId = 'a1/things-have-gender/2';
 const prelude = `const props = {kind: 'doc', entry: allDocs.find(e => normalizeId(e.id) === '${lessonId}')};
 const docRoute = '${lessonId}'; const docTrack = 'a1';`;
 const body = compiled.replace(/^const sidebar\b/m, prelude + '\nconst sidebar');
-new AsyncFunction('getCollection', 'moduleCount', 'formatLessonCount', 'arc', body + '\nreturn {routes: (await getStaticPaths()).map(r => ({params: r.params, kind: r.props.kind, arc: r.props.entry?.data ?? {}})), sidebar, visible: [...deployedDocsByTrack.keys()]};')(
- async name => name === 'docs' ? docs : [], () => 0, count => ({en: `${count} lessons`, uk: `${count} уроки`}), arc
-).then(result => process.stdout.write(JSON.stringify(result))).catch(error => {console.error(error); process.exitCode = 1;});
+(async () => {
+  const publicTracks = await import(pathToFileURL(path.resolve('site/src/lib/public-tracks.mjs')).href);
+  const publicTrackEntries = Object.entries(publicTracks).filter(([name]) => name !== 'default');
+  const result = await new AsyncFunction(
+    'getCollection', 'moduleCount', 'formatLessonCount', 'arc', ...publicTrackEntries.map(([name]) => name),
+    body + '\nreturn {routes: (await getStaticPaths()).map(r => ({params: r.params, kind: r.props.kind, arc: r.props.entry?.data ?? {}})), sidebar, visible: [...deployedDocsByTrack.keys()]};',
+  )(
+    async name => name === 'docs' ? docs : [], () => 0, count => ({en: `${count} lessons`, uk: `${count} уроки`}), arc,
+    ...publicTrackEntries.map(([, value]) => value),
+  );
+  process.stdout.write(JSON.stringify(result));
+})().catch(error => {console.error(error); process.exitCode = 1;});
 '''
     module, plan = gold
     pages = assemble_lessons(module, tmp_path / "site", plan)
