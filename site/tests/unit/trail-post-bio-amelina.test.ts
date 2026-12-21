@@ -77,7 +77,7 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   const prose = paragraphs.map((p) =>
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  expect(digest(prose)).toBe('20fe4c253337d78e85d87f1d4e6c6e5e8d0f84e070ec5c919f0105bae9f8b454');
+  expect(digest(prose)).toBe('ed8a111fb1853253d2b51f46c7c2dc74d07afc55c4ee902d45a36c6eb2e4232e');
   expect(paragraphs.every((p) => p.evidence === undefined && Boolean(p.evidenceRefs?.length))).toBe(
     true,
   );
@@ -86,13 +86,13 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   expect(ev1.body.find((block) => block.includes('id="e21"'))).toContain(
     'Родина Лемів мала єврейське коріння',
   );
-  expect(story.glossary).toHaveLength(17);
+  expect(story.glossary).toHaveLength(23);
   expect(digest(story.glossary)).toBe(
-    'b814dc599574918f490f51476dd05772dc977982324c9fe5987d47ab997437b8',
+    'cf92dea47f91feba4f87650e16c3994b22ce10604bc853444f3375eddd24ed2e',
   );
-  expect(story.stops).toHaveLength(43);
+  expect(story.stops).toHaveLength(24);
   expect(digest(story.stops)).toBe(
-    'c6fa571a7c2ef13e773f378e8963eaffa388f474f07c06015b336a0c65b6f3cf',
+    'f1cbbbe57dc7b878b122687dc13c42a05453679645285177b9b85257bbe67603',
   );
 });
 
@@ -112,15 +112,11 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
     const questions = markdown
       .split('## Що залишилося невідомим')[1]
       ?.split('## Що залишилося сьогодні')[0];
-    expect(open.querySelectorAll('li')).toHaveLength(27);
+    expect(open.querySelectorAll('li')).toHaveLength(9);
     // Naming the sources must preserve the references behind each statement.
     expect(
       Array.from(open.querySelectorAll('a[href^="#ref"]'), (link) => link.getAttribute('href')),
-    ).toEqual(
-      [1, 6, 6, 6, 6, 20, 1, 6, 13, 24, 17, 27, 1, 23, 3, 8, 9, 10, 9, 8, 2, 14, 13, 11].map(
-        (n) => '#ref' + n,
-      ),
-    );
+    ).toEqual([1, 6, 20, 1, 3, 12, 23, 3, 8, 9, 10, 8, 9, 13, 11, 6, 13].map((n) => '#ref' + n));
     expect(doc.querySelector('#lex')).toBeNull();
     expect(doc.querySelector('img[src="amelina.webp"]')?.getAttribute('alt')).toContain(
       'Вікторії Амеліної',
@@ -152,9 +148,10 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
     expect(doc.querySelectorAll('.geo')).toHaveLength(5);
     expect(doc.querySelectorAll('[data-place] title')).toHaveLength(14);
     expect(doc.querySelector('[data-place="10"] title')?.textContent).toBe(
-      'Донецьк · Олена Стяжкіна',
+      'Донецьк · Обласний центр, орієнтир на карті',
     );
-    expect(doc.querySelector('#geog')?.textContent).toContain('Олена Стяжкіна');
+    expect(doc.querySelector('#geog')?.textContent).toContain('Обласний центр, орієнтир на карті');
+    expect(doc.querySelector('#geog')?.textContent).not.toContain('Олена Стяжкіна');
     for (const stop of story.stops) {
       // Negative pins show a region without suggesting an exact location.
       if (stop.pin >= 0) expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
@@ -181,8 +178,8 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
     const trains = doc.getElementById('e85-87')!;
     expect(trains.textContent).toContain('Перестрибуючи з потягу на потяг');
     expect(trains.querySelector('a[href="#ref3"]')?.textContent).toBe('В');
-    expect(doc.querySelectorAll('#years .dates li')).toHaveLength(12);
-    expect(doc.querySelectorAll('#family li')).toHaveLength(9);
+    expect(doc.querySelectorAll('#years .dates li')).toHaveLength(13);
+    expect(doc.querySelectorAll('#family li')).toHaveLength(12);
     const words = Array.from(doc.querySelectorAll('.par .word'), (button) =>
       Number(button.getAttribute('data-word')),
     );
@@ -346,5 +343,118 @@ test('Amelina photographs retain both WebP sizes, authors, years and licences', 
         height: height * scale,
       });
     }
+  }
+});
+
+test('Amelina family list links Tetiana Teren to her first appearance (¶78) and groups relatives before friends/colleagues (defect class: amelina_broken_family_first_appearance_link)', () => {
+  const list = story.family.list!;
+  const teren = list.find((item) => item.includes('Тетяна Терен'))!;
+  expect(teren).toContain('href="#a78"');
+  expect(teren).toContain('Абзац 78 ↗');
+  expect(teren).not.toContain('#a99');
+
+  // Relatives from the story appear first, followed by non-relatives in ascending paragraph order.
+  expect(list.slice(0, 4).map((item) => item.match(/<strong>([^<]+)<\/strong>/)?.[1])).toEqual([
+    'Батьки Вікторії.',
+    'Дід зі Слобожанщини.',
+    'Алекс.',
+    'Син Вікторії.',
+  ]);
+  const nonRelativeRefs = list.slice(4).map((item) => Number(item.match(/href="#a(\d+)"/)?.[1]));
+  expect(nonRelativeRefs).toEqual([...nonRelativeRefs].sort((a, b) => a - b));
+});
+
+test('Amelina unifies inner quotes to „…“, fixes «з письменницькою» euphony, clarifies ¶3 year, and modernizes the «руко́пис» gloss (defect class: amelina_inner_quote_drift_or_euphony_or_anachronistic_gloss)', () => {
+  const serialized = JSON.stringify(story);
+  // Zero English closing curly quotes (U+201D); all inner quotes use Ukrainian „…“ (U+201E…U+201C).
+  expect(serialized).not.toContain('\u201d');
+  expect(serialized).toContain('„Дім для Дома“');
+  expect(serialized).toContain('„justice“');
+
+  const textOf = (n: number) =>
+    paragraphs
+      .find((p) => p.n === n)!
+      .text.map((part) => (typeof part === 'string' ? part : part.label))
+      .join('');
+
+  expect(textOf(3)).toContain('І 2021 року знову так зватиметься.');
+  expect(textOf(3)).not.toContain('І за рік знову');
+  expect(textOf(10)).toContain('Львівській політехніці');
+  expect(textOf(43)).toContain('в розмові з письменницькою організацією');
+  expect(textOf(43)).not.toContain('в розмові із письменницькою');
+
+  const rukopys = story.glossary.find((item) => item.word === 'руко́пис')!;
+  expect(rukopys.meaning).not.toContain('на машинці');
+  expect(rukopys.meaning).toContain('видання друком');
+
+  for (const headword of [
+    'полонізо́ваний',
+    'позивни́й',
+    'непопра́вний',
+    'примудри́тися',
+    'протипіхо́тний',
+    'впорядкува́ти',
+  ]) {
+    expect(
+      story.glossary.some((item) => item.word === headword),
+      headword,
+    ).toBe(true);
+  }
+});
+
+test('Amelina timeline includes February 2022 full-scale invasion milestone and self-contained entries, and photo captions give respectful context (defect class: amelina_missing_feb2022_timeline_or_bare_photo_captions)', () => {
+  const feb2022 = story.years.find((y) => y.date === 'Лютий 2022');
+  expect(feb2022).toBeDefined();
+  expect(feb2022!.paragraph).toBe(52);
+  expect(feb2022!.event).toContain('повномасштабного вторгнення');
+  expect(feb2022!.event).toContain('Truth Hounds');
+
+  expect(story.years.find((y) => y.date === '2017')?.event).toContain('Дім для Дома');
+  expect(story.years.find((y) => y.date === '2021')?.event).toContain('фестиваль');
+  expect(story.years.find((y) => y.date === '24 вересня 2022')?.event).toContain('Вакуленка');
+  expect(story.years.find((y) => y.date === '24 вересня 2022')?.event).toContain('щоденник');
+
+  const vakulenko = story.pictures.find((pic) => pic.file === 'vakulenko')!;
+  expect(vakulenko.caption).toContain('1972–2022');
+  expect(vakulenko.caption).toContain('щоденник');
+  expect(vakulenko.caption).toContain('2020');
+
+  const lviv = story.pictures.find((pic) => pic.file === 'lviv')!;
+  expect(lviv.caption).toContain('Дім для Дома');
+  const niu = story.pictures.find((pic) => pic.file === 'niu')!;
+  expect(niu.caption).toContain('2019');
+  expect(niu.caption).toContain('окупації');
+});
+
+test('Amelina map stops eliminate duplicates, Україна stubs, and fictional novel locations while matching «До карти» (defect class: amelina_duplicate_or_stub_or_mismatched_map_stops)', () => {
+  const keys = story.stops.map((s) => `${s.date} · ${s.town}`);
+  expect(new Set(keys).size).toBe(keys.length);
+  expect(story.stops.some((s) => s.town === 'Україна')).toBe(false);
+  expect(story.stops.some((s) => s.date === 'У романі')).toBe(false);
+  expect(keys).not.toContain('Весна 2020 · Нью-Йорк · Донеччина');
+  expect(story.stops.some((s) => s.town === 'Нью-Йорк · США' && s.pin === 12)).toBe(true);
+  const geog = story.sources.find((s) => s.id === 'geog')!.body.join('\n');
+  expect(geog).toContain('Канада');
+  expect(geog).toContain('Нью-Йорк · США');
+});
+
+test('Amelina Stop 2 cites the Sloviansk dialogue, «Що залишилося невідомим» avoids fictional-character bloat, and «Записи» lists verified Ukrainian recordings (defect class: amelina_missing_stop2_citation_or_unknown_bloat_or_missing_media)', () => {
+  const stop2 = story.exercises![3];
+  const srcSection = stop2.split('<details class="src">')[1] ?? '';
+  expect(srcSection).toContain('Дуже втомлена принцеса');
+  expect(srcSection).toContain('href="#e88-92"');
+
+  expect(story.unknown).not.toContain('розпорядження про надання квартири Ціликам');
+  expect(story.unknown).not.toContain('Як саме потрапляла на територію танкового заводу');
+  expect(story.unknown).not.toContain('<strong>Вік.</strong>');
+
+  expect(story.sources.find((s) => s.id === 'ev0')?.title).toBe('Список джерел');
+  expect(story.sources.some((s) => s.id === 'lang' && s.title === 'Мовні джерела')).toBe(true);
+
+  expect(story.media).toBeDefined();
+  expect(story.media!.length).toBeGreaterThanOrEqual(3);
+  for (const item of story.media!) {
+    expect(item).toContain('class="record"');
+    expect(item).toMatch(/href="https:\/\/(?:www\.youtube\.com\/watch\?v=|hromadske\.radio\/)/);
   }
 });
