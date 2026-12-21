@@ -217,7 +217,7 @@ test('Skovoroda HTML and Markdown cite public sources without corpus IDs or rese
     expect(content, format).toContain('Що залишилося невідомим');
     expect(content, format).not.toContain('Джерела словника');
     expect(content, format).toContain('лист 9, с. 233–234');
-    expect(content, format).toContain('Про 1769 рік див. абзаци 63 і 73');
+    expect(content, format).toContain('Про 1769 рік див. абзаци 64 і 74');
     expect(content, format).toContain('Василь Томара дякував йому за попередній лист');
     expect
       .soft(content, format)
@@ -249,7 +249,7 @@ test('entry without exercises is accepted by schema, renders without practice fo
   expect(doc.getElementById('practice')).toBeNull();
   expect(doc.querySelector('#index a[href="#practice"]')).toBeNull();
   expect(doc.querySelectorAll('.chapter')).toHaveLength(9);
-  expect(doc.querySelectorAll('.par')).toHaveLength(139);
+  expect(doc.querySelectorAll('.par')).toHaveLength(135);
 
   // Run initReader() against the rendered DOM without #practice to ensure no crash.
   const prev = {
@@ -297,35 +297,35 @@ test('Hryhorii Skovoroda prose, fact-check repairs, maps, glossary, years and so
   const prose = paragraphs.map((paragraph) =>
     paragraph.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  // SHA-256 of JSON.stringify of all 139 approved story paragraphs after the three p4-check repairs.
+  // SHA-256 of JSON.stringify of all 135 approved story paragraphs after the rr3 reader-review pass.
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '48599713e297cdbba1ad9fe9cff45ceb061ac15ddf7053f7114908fe98fd1c8a',
+    'ebe381043a294ab68f88cce21ad56901d8f81cf05c7dde95b3f3c672157cad36',
   );
-  expect(prose[44]).toContain(
+  expect(prose[45]).toContain(
     'Сковорода писав йому, що дехто нерозумно втрутився. Це завадило більше, ніж побоювання, що учневі буде заважко. Хто саме, не сказав.',
   );
   expect(prose[103]).toContain(
-    'У квітні писав, що згодом прийде до Якова з недописаною книжкою «Лотова дружина».',
+    'У квітні писав, що згодом прийде до Якова з недописаною книжкою «Лотова дружина»',
   );
-  expect(prose[110]).toContain(
+  expect(prose[106]).toContain(
     'У грудні Григорій Савич писав із Гусинки одному з приятелів, що все від Михайла одержав.',
   );
 
   expect(story.chapters).toHaveLength(9);
-  expect(paragraphs).toHaveLength(139);
+  expect(paragraphs).toHaveLength(135);
   expect(story.maps).toHaveLength(3);
-  expect(story.stops).toHaveLength(42);
+  expect(story.stops).toHaveLength(39);
   for (const stop of story.stops) {
     expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
   }
-  expect(story.glossary).toHaveLength(22);
-  expect(story.years).toHaveLength(19);
+  expect(story.glossary).toHaveLength(25);
+  expect(story.years).toHaveLength(20);
   expect(story.years.filter((y) => y.paragraph === undefined).map((y) => y.date)).toEqual([
     '1736',
-    '1750',
+    '1750?',
     '1798',
   ]);
-  expect(story.family.list).toHaveLength(8);
+  expect(story.family.list).toHaveLength(7);
   expect(story.world).toHaveLength(3);
   expect(story.witness).toHaveLength(9);
   expect(story.sources.map((s) => s.id)).toEqual(['ev0', 'ev1', 'ev2', 'credit']);
@@ -444,7 +444,7 @@ test('Hryhorii Skovoroda includes open «Після розповіді» on the 
 test('Hryhorii Skovoroda removes the «Джерела словника» verification dump while keeping per-word glossary sources (defect class: skovoroda_dictionary_verification_dump_reintroduced)', () => {
   expect(story.sources.some((s) => s.id === 'dc')).toBe(false);
   expect(story.sources.some((s) => /Джерела словника/i.test(s.title))).toBe(false);
-  expect(story.glossary).toHaveLength(22);
+  expect(story.glossary).toHaveLength(25);
   for (const item of story.glossary) {
     expect(item.source.trim().length, `glossary source for ${item.word}`).toBeGreaterThan(0);
   }
@@ -455,7 +455,7 @@ test('Hryhorii Skovoroda glossary carries ULIF-verified U+0301 stress on every p
   const polysyllabic = story.glossary.filter((item) =>
     item.word.split(',').some((variant) => (variant.match(vowelRe) ?? []).length > 1),
   );
-  expect(polysyllabic).toHaveLength(17);
+  expect(polysyllabic).toHaveLength(19);
   for (const item of polysyllabic) {
     for (const variant of item.word.split(',').map((v) => v.trim())) {
       expect(variant, `missing U+0301 stress in ${item.word}`).toContain('\u0301');
@@ -480,12 +480,13 @@ test('Hryhorii Skovoroda renders «Що залишилося невідомим�
   );
   const refFor = (n: number) => paragraphs.find((p) => p.n === n)?.evidenceRefs;
   expect([refFor(3), refFor(4), refFor(5)]).toEqual([['3-5'], ['3-5'], ['3-5']]);
-  expect([refFor(27), refFor(28)]).toEqual([['27-28'], ['27-28']]);
-  expect([refFor(91), refFor(92), refFor(93)]).toEqual([['91-93'], ['91-93'], ['91-93']]);
-  expect([refFor(137), refFor(138)]).toEqual([['137-138'], ['137-138']]);
+  expect([refFor(15), refFor(16)]).toEqual([['15-16'], ['15-16']]);
+  expect([refFor(28), refFor(29)]).toEqual([['28-29'], ['28-29']]);
+  expect([refFor(92), refFor(93), refFor(94)]).toEqual([['92-94'], ['92-94'], ['92-94']]);
+  expect([refFor(133), refFor(134)]).toEqual([['133-134'], ['133-134']]);
 
   const ev1 = story.sources.find((s) => s.id === 'ev1')!;
-  expect(ev1.body).toHaveLength(133);
+  expect(ev1.body).toHaveLength(128);
   const stripNoteBody = (block: string) =>
     block
       .replace(/^<div[^>]*><span class="back">[\s\S]*?<\/span><p><strong>[^<]*<\/strong>\s*/, '')
@@ -537,27 +538,27 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
     expect(historianCaption?.querySelector('span')?.textContent?.trim()).toBe('2022');
   }
 
-  // F2: Epitaph reflection in #svit-after quotes paragraph 135 verbatim rather than putting an
+  // F2: Epitaph reflection in #svit-after quotes paragraph 131 verbatim rather than putting an
   // altered shortened phrase inside quotation marks.
-  const paragraph135 = story.chapters
+  const paragraph131 = story.chapters
     .flatMap((chapter) => chapter.paragraphs)
-    .find((p) => p.n === 135);
-  const p135Text = paragraph135!.text
+    .find((p) => p.n === 131);
+  const p131Text = paragraph131!.text
     .map((part) => (typeof part === 'string' ? part : part.label))
     .join('');
-  const epitaphMatch = p135Text.match(/«[^»]+»/);
+  const epitaphMatch = p131Text.match(/«[^»]+»/);
   expect(epitaphMatch).not.toBeNull();
   const svitAfterText = doc.getElementById('svit-after')?.textContent ?? '';
   expect(svitAfterText).toContain(epitaphMatch![0]);
   expect(svitAfterText).not.toMatch(/«світ не спіймав»/i);
 
   // F3: #svit-n2 distinguishes the affirmative Pereiaslav and 1769 dismissals (after refusal /
-  // teaching dispute) from the 1764 departure under hostile new leadership (paragraph 55), without
+  // teaching dispute) from the 1764 departure under hostile new leadership (paragraph 56), without
   // claiming all three followed refusals to yield to bishops, negating either dismissal, grouping
   // 1764 with the dismissals, wrapping/hiding clauses in HTML tags or attributes (e.g. <s>, <del>,
   // hidden, style), or appending/inserting any retraction anywhere in the note.
   const expectedSvitN2InnerHtml =
-    '<p>У Переяславі його звільнили після відмови переробляти свою книжку на вимогу єпископа (<a href="#a20">абзаци 20–22</a>). У Харкові він відмовився від чернецтва, де йому обіцяли славу й достаток (<a href="#a37">абзац 37</a>), улітку 1764 року мусив залишити колегіум через неприхильність нового єпископа й ректора (<a href="#a55">абзац 55</a>), а навесні 1769 року його знову звільнили, коли новому єпископові не сподобалося, що людина без духовного сану навчає про Бога інакше, ніж заведено (<a href="#a61">абзаци 61–63</a>). А коли Михайло запропонував грошей на останню дорогу, Сковорода запитав, чи ж він іще не навчився довіряти Богові — і Михайло зі своїми грішми замовк (<a href="#a130">абзаци 130–131</a>).</p>';
+    '<p>У Переяславі його звільнили після відмови переробляти свою книжку на вимогу єпископа (<a href="#a21">абзаци 21–23</a>). У Харкові він відмовився від чернецтва, де йому обіцяли славу й достаток (<a href="#a38">абзац 38</a>), улітку 1764 року мусив залишити колегіум через неприхильність нового єпископа й ректора (<a href="#a56">абзац 56</a>), а навесні 1769 року його знову звільнили, коли новому єпископові не сподобалося, що людина без духовного сану навчає про Бога інакше, ніж заведено (<a href="#a62">абзаци 62–64</a>). А коли Михайло запропонував грошей на останню дорогу, Сковорода запитав, чи ж він іще не навчився довіряти Богові — і Михайло зі своїми грішми замовк (<a href="#a126">абзаци 126–127</a>).</p>';
   const expectedSvitN2OuterHtml = `<div class="note" id="svit-n2">${expectedSvitN2InnerHtml}</div>`;
 
   const rawExercisesHtml = (story.exercises ?? []).join('');
@@ -658,11 +659,11 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
     svitN2DescendantElements.map((anchor) => [anchor.getAttribute('href'), anchor.textContent]),
     '#svit-n2 anchors must match the exact verified hrefs and labels',
   ).toEqual([
-    ['#a20', 'абзаци 20–22'],
-    ['#a37', 'абзац 37'],
-    ['#a55', 'абзац 55'],
-    ['#a61', 'абзаци 61–63'],
-    ['#a130', 'абзаци 130–131'],
+    ['#a21', 'абзаци 21–23'],
+    ['#a38', 'абзац 38'],
+    ['#a56', 'абзац 56'],
+    ['#a62', 'абзаци 62–64'],
+    ['#a126', 'абзаци 126–127'],
   ]);
 
   expect(
@@ -693,23 +694,23 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
   );
   expect(svitN2Text.match(/звільн\p{L}*/giu) ?? [], '#svit-n2 dismissal count').toHaveLength(2);
 
-  const pereiaslavClause = svitN2Text.match(/[^.]*Переяславі[^.]*абзаци 20–22\)/);
+  const pereiaslavClause = svitN2Text.match(/[^.]*Переяславі[^.]*абзаци 21–23\)/);
   expect(pereiaslavClause, '#svit-n2 Pereiaslav dismissal clause').not.toBeNull();
   expect(pereiaslavClause![0].trim()).toMatch(
-    /^У Переяславі його звільнили після відмови переробляти[\s\S]*вимогу єпископа\s*\(абзаци 20–22\)$/,
+    /^У Переяславі його звільнили після відмови переробляти[\s\S]*вимогу єпископа\s*\(абзаци 21–23\)$/,
   );
   expect(pereiaslavClause![0]).not.toMatch(
     /(?<![\p{L}])(?:не|ані|без)(?![\p{L}])|неприхильн|ворож|залиш\p{L}*|пішов|1764|1769/iu,
   );
-  expect(doc.querySelector('#svit-n2 a[href="#a20"]')).not.toBeNull();
+  expect(doc.querySelector('#svit-n2 a[href="#a21"]')).not.toBeNull();
 
-  const departure1764Clause = svitN2Text.match(/[^.,;]*1764 року[^.]*?абзац 55\)/);
+  const departure1764Clause = svitN2Text.match(/[^.,;]*1764 року[^.]*?абзац 56\)/);
   expect(departure1764Clause, '#svit-n2 1764 hostile-leadership departure clause').not.toBeNull();
   expect(departure1764Clause![0]).toMatch(
     /мусив залишити колегіум[\s\S]*неприхильність нового єпископа й ректора/,
   );
   expect(departure1764Clause![0]).not.toMatch(/звільн|відмов|1769/i);
-  expect(doc.querySelector('#svit-n2 a[href="#a55"]')).not.toBeNull();
+  expect(doc.querySelector('#svit-n2 a[href="#a56"]')).not.toBeNull();
 
   const svitN2Outside1764 = svitN2Text.replace(departure1764Clause![0], '');
   expect(
@@ -719,14 +720,14 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
     /відставк|помилков|спрост|неправд|неприхильн|ворож|керівництв|начальств|залиш|пішов|сам\s+подав|добровільн/iu,
   );
 
-  const dismissal1769Clause = svitN2Text.match(/[^.,;]*1769 року[^.]*?абзаци 61–63\)/);
+  const dismissal1769Clause = svitN2Text.match(/[^.,;]*1769 року[^.]*?абзаци 62–64\)/);
   expect(dismissal1769Clause, '#svit-n2 1769 teaching-dispute dismissal clause').not.toBeNull();
   const dismissal1769Text = dismissal1769Clause![0].trim();
   expect(dismissal1769Text).toMatch(
-    /^(?:а\s+)?навесні 1769 року його знову звільнили,\s*коли новому єпископові не сподобалося,\s*що людина без духовного сану навчає про Бога інакше,\s*ніж заведено\s*\(абзаци 61–63\)$/,
+    /^(?:а\s+)?навесні 1769 року його знову звільнили,\s*коли новому єпископові не сподобалося,\s*що людина без духовного сану навчає про Бога інакше,\s*ніж заведено\s*\(абзаци 62–64\)$/,
   );
   expect(svitN2Text).toMatch(
-    /\(абзац 55\),\s*а навесні 1769 року його знову звільнили,\s*коли новому єпископові не сподобалося,\s*що людина без духовного сану навчає про Бога інакше,\s*ніж заведено\s*\(абзаци 61–63\)\./,
+    /\(абзац 56\),\s*а навесні 1769 року його знову звільнили,\s*коли новому єпископові не сподобалося,\s*що людина без духовного сану навчає про Бога інакше,\s*ніж заведено\s*\(абзаци 62–64\)\./,
   );
   expect(dismissal1769Text, '#svit-n2 1769 dismissal must be affirmative').not.toMatch(
     /(?<![\p{L}])(?:не|ані|без)(?![\p{L}])[^.,;]*?(?<![\p{L}])звільн\p{L}*/iu,
@@ -734,12 +735,12 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
   expect(dismissal1769Text).not.toMatch(
     /неприхильн|ворож|керівництв|начальств|залиш\p{L}*|пішов|відставк|1764/iu,
   );
-  expect(doc.querySelector('#svit-n2 a[href="#a61"]')).not.toBeNull();
+  expect(doc.querySelector('#svit-n2 a[href="#a62"]')).not.toBeNull();
 
   const expectedSvitN2Sentences = [
-    'У Переяславі його звільнили після відмови переробляти свою книжку на вимогу єпископа (абзаци 20–22).',
-    'У Харкові він відмовився від чернецтва, де йому обіцяли славу й достаток (абзац 37), улітку 1764 року мусив залишити колегіум через неприхильність нового єпископа й ректора (абзац 55), а навесні 1769 року його знову звільнили, коли новому єпископові не сподобалося, що людина без духовного сану навчає про Бога інакше, ніж заведено (абзаци 61–63).',
-    'А коли Михайло запропонував грошей на останню дорогу, Сковорода запитав, чи ж він іще не навчився довіряти Богові — і Михайло зі своїми грішми замовк (абзаци 130–131).',
+    'У Переяславі його звільнили після відмови переробляти свою книжку на вимогу єпископа (абзаци 21–23).',
+    'У Харкові він відмовився від чернецтва, де йому обіцяли славу й достаток (абзац 38), улітку 1764 року мусив залишити колегіум через неприхильність нового єпископа й ректора (абзац 56), а навесні 1769 року його знову звільнили, коли новому єпископові не сподобалося, що людина без духовного сану навчає про Бога інакше, ніж заведено (абзаци 62–64).',
+    'А коли Михайло запропонував грошей на останню дорогу, Сковорода запитав, чи ж він іще не навчився довіряти Богові — і Михайло зі своїми грішми замовк (абзаци 126–127).',
   ];
   const svitN2Sentences = svitN2Text
     .split(/(?<=[.!?])\s+/)
@@ -751,4 +752,111 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
   expect(svitN2Text, '#svit-n2 whole-note normalized text integrity').toBe(
     expectedSvitN2Sentences.join(' '),
   );
+});
+
+test('Hryhorii Skovoroda notes fix OCR/corrupt-translation defects, unify Pelageia, and contain zero Wikipedia links (defect class: skovoroda_note_ocr_corrupt_quote_or_wikipedia_regression)', () => {
+  const raw = readFileSync(join(root, 'entry.json'), 'utf8');
+  expect(raw).not.toMatch(/wikipedia\.org/i);
+  expect(raw).not.toContain('Потоп Зміни');
+  expect(raw).toContain('«Потоп Зміин»');
+  expect(raw).not.toContain('презирливого й утримуючого');
+  expect(raw).toContain('проницающій и содержащій оное ум не виден');
+  expect(raw).not.toContain('коли я був У твоєму віці');
+  expect(raw).toContain('коли я був у твоєму віці');
+  expect(raw).not.toContain('схожий(м)');
+  expect(raw).not.toMatch(/zmist\.pl\.ua|ЗМІСТ/i);
+  expect(raw).not.toContain('Пелагія');
+  expect(raw).toContain('Пелагея');
+  expect(raw).not.toContain('зворотньому');
+  expect(raw).toContain('на зворотному шляху');
+  expect(story.sourceIntro).toContain('староукраїнською книжною мовою доби бароко');
+});
+
+test('Hryhorii Skovoroda map includes Petersburg (1742–1744), removes false approximate flags and duplicate stops, and keeps Ivanivka label beside its pin (defect class: skovoroda_map_missing_petersburg_false_approx_or_duplicate_stops)', () => {
+  const partIIStops = story.stops.filter((s) => s.paragraph >= 7 && s.paragraph <= 19);
+  expect(partIIStops.map((s) => [s.town, s.date])).toEqual([
+    ['Чорнухи', '1722?'],
+    ['Київ', 'XVIII століття'],
+    ['Глухів', '1742'],
+    ['Москва', 'Грудень 1742'],
+    ['Петербург', '1742–1744'],
+    ['Токай', 'Дата непевна'],
+    ['Відень', 'Дата непевна'],
+  ]);
+  const petersburgEarly = partIIStops.find((s) => s.town === 'Петербург')!;
+  expect(petersburgEarly).toMatchObject({ pin: 14, map: 2, approx: false });
+
+  // Only Huzhvynske has approximate coordinates per sources; Ostrohozk and Khotetove are exact.
+  expect(story.stops.filter((s) => s.approx).map((s) => s.town)).toEqual(['Гужвинське']);
+  expect(story.stops.find((s) => s.town === 'Острогозьк')?.approx).toBe(false);
+  expect(story.stops.find((s) => s.town === 'Хотетове')?.approx).toBe(false);
+
+  // No back-to-back Chornukhy, Babai, or Husynka duplicates, and no same-letter Ivanivka split.
+  expect(story.stops.filter((s) => s.town === 'Чорнухи')).toHaveLength(1);
+  expect(story.stops.filter((s) => s.town === 'Бабаї')).toHaveLength(1);
+  expect(story.stops.some((s) => s.town === 'Іванівка' && s.date === 'Осінь 1790')).toBe(false);
+  expect(story.maps[1]).toContain(
+    '<g data-place="7" transform="translate(55 125)"><circle class="halo" r="11"></circle><circle class="pin" r="4"></circle><text x="9" y="-9" text-anchor="start">Іванівка</text></g>',
+  );
+});
+
+test('Hryhorii Skovoroda exercises align card 3 heading, remove absent Zemborskyi, and verify all paragraph cross-references (defect class: skovoroda_exercises_heading_mismatch_or_broken_paragraph_refs)', async () => {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: { story } });
+  const doc = parseHtml(html).document;
+
+  const card3Btn = doc.querySelector('button[aria-controls="svit-n2"]');
+  expect(card3Btn?.textContent).not.toContain('Перед останньою дорогою');
+  expect(card3Btn?.textContent).toContain('Відмови — від Переяслава до останньої дороги');
+  expect(card3Btn?.textContent).toContain('1750-ті — 1794');
+
+  const svitN0Text = doc.getElementById('svit-n0')?.textContent ?? '';
+  expect(svitN0Text).not.toContain('Земборських');
+  expect(svitN0Text).toContain('Сошальських');
+  expect(svitN0Text).toContain('Андрія Ковалівського');
+
+  const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
+  const validNums = new Set(paragraphs.map((p) => p.n));
+
+  // Verify every #aN href and every "абзац(и) N" mention in exercises and ev2 resolves to 1..135.
+  const refBlocks = [
+    ...(story.exercises ?? []),
+    ...(story.sources.find((s) => s.id === 'ev2')?.body ?? []),
+  ];
+  for (const block of refBlocks) {
+    for (const m of block.matchAll(/#a(\d+)/g)) {
+      expect(validNums.has(Number(m[1])), `dangling #a${m[1]}`).toBe(true);
+    }
+    for (const m of block.matchAll(/абзац(?:и)?\s+(\d+)(?:–(\d+))?/gi)) {
+      expect(validNums.has(Number(m[1])), `invalid paragraph ref ${m[0]}`).toBe(true);
+      if (m[2]) {
+        expect(validNums.has(Number(m[2])), `invalid paragraph range end ${m[0]}`).toBe(true);
+      }
+    }
+  }
+});
+
+test('Hryhorii Skovoroda includes прихо́дько glossary, philosophical prose anchors, grave survival note, and verified media recordings (defect class: skovoroda_missing_glossary_philosophy_grave_or_media_repairs)', () => {
+  const prose = story.chapters
+    .flatMap((c) => c.paragraphs)
+    .map((p) => p.text.map((t) => (typeof t === 'string' ? t : t.label)).join(''))
+    .join('\n');
+
+  expect(prose).toContain('«сродній праці»');
+  expect(prose).toContain('«De libertate»');
+  expect(prose).toContain('«Бджола та Шершень»');
+  expect(prose).toContain('соляний стовп');
+  expect(prose).toContain('наклеп');
+  expect(prose).toContain('Григорій вар Сава Сковорода, Даниїл Мейнгард');
+
+  const prykhodko = story.glossary.find((g) => g.word === 'прихо\u0301дько');
+  expect(prykhodko).toBeDefined();
+  expect(prykhodko?.source).toContain('Українського мовно-інформаційного фонду');
+  expect(story.glossary.find((g) => g.word === 'гаря\u0301чка')).toBeDefined();
+  expect(story.glossary.find((g) => g.word === 'вісь')).toBeDefined();
+
+  expect(story.visit.join('\n')).toContain('Сама могила вціліла.');
+  expect(story.media).toBeDefined();
+  expect(story.media!.filter((block) => block.includes('class="record"'))).toHaveLength(3);
+  expect(story.media!.join('\n')).not.toMatch(/wikipedia\.org/i);
 });
