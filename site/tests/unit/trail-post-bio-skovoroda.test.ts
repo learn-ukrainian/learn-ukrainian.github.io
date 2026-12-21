@@ -370,7 +370,9 @@ test('Hryhorii Skovoroda includes open «Після розповіді» on the 
   const practice = doc.getElementById('practice');
   expect(practice).not.toBeNull();
   expect(doc.querySelector('#index a[href="#practice"]')).not.toBeNull();
-  expect(practice!.querySelector('p.lede')?.textContent).toContain('Правильних відповідей тут немає');
+  expect(practice!.querySelector('p.lede')?.textContent).toContain(
+    'Правильних відповідей тут немає',
+  );
   expect(practice!.querySelector('nav[aria-label="Три зупинки"]')).not.toBeNull();
 
   const sections = [...practice!.querySelectorAll('section[id]')];
@@ -440,9 +442,7 @@ test('Hryhorii Skovoroda removes the «Джерела словника» verific
 test('Hryhorii Skovoroda glossary carries ULIF-verified U+0301 stress on every polysyllabic headword (defect class: skovoroda_unstressed_polysyllabic_glossary_headwords)', () => {
   const vowelRe = /[аеєиіїоуюя]/giu;
   const polysyllabic = story.glossary.filter((item) =>
-    item.word
-      .split(',')
-      .some((variant) => (variant.match(vowelRe) ?? []).length > 1),
+    item.word.split(',').some((variant) => (variant.match(vowelRe) ?? []).length > 1),
   );
   expect(polysyllabic).toHaveLength(17);
   for (const item of polysyllabic) {
