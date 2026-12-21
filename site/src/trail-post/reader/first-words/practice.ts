@@ -40,6 +40,9 @@ for (const question of document.querySelectorAll<HTMLElement>('[data-choice]')) 
   for (const button of question.querySelectorAll<HTMLButtonElement>('[data-answer]')) {
     button.onclick = () => {
       const match = question.dataset.choice === button.dataset.answer;
+      for (const choice of question.querySelectorAll('[data-answer]')) {
+        choice.classList.toggle('correct', choice === button && match);
+      }
       const explanation = match ? question.querySelector('[data-right]')!
         : question.querySelector('[data-hint-for="' + button.dataset.answer + '"]') ?? question.querySelector('[data-hint]')!;
       question.querySelector('[data-result]')!.replaceChildren(...Array.from(explanation.childNodes, node => node.cloneNode(true)));
@@ -155,6 +158,7 @@ follow.querySelector<HTMLButtonElement>('[data-again]')!.onclick = () => {
   follow.hidden = true;
   follow.querySelector<HTMLElement>('[data-confirm]')!.hidden = true;
   follow.querySelector('[data-result]')!.replaceChildren();
+  follow.querySelector('.correct')?.classList.remove('correct');
   for (const note of follow.querySelectorAll('details')) note.open = false;
   cue.hidden = false;
   (cue as HTMLDetailsElement).open = false;
@@ -170,10 +174,13 @@ for (const group of document.querySelectorAll('[data-transfer]')) {
       button.onclick = () => {
         const match = button.dataset.match === 'yes';
         solution!.hidden = !match;
+        if (!match) {
+          for (const note of solution!.querySelectorAll('details')) note.open = false;
+        }
         if (match) round.querySelector('details')!.open = false;
         status!.textContent = match
           ? (button.dataset.place === 'here' ? 'Yes, the plain circle beside you.' : 'Yes, the striped circle across the table.')
-          : '“Here” starts and ends with т. “There” ends in м.';
+          : 'The circles have moved. “Here” starts and ends with т. “There” ends in м. Check the last sound and try again.';
       };
     }
     round.querySelector<HTMLButtonElement>('[data-next]')!.onclick = () => {
@@ -192,7 +199,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-video]'
   button.onclick = () => {
     const player = document.createElement('iframe');
     player.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.video;
-    player.title = 'Anna Ohoiko · ' + button.textContent!.trim();
+    player.title = 'Ukrainian Lessons · ' + button.dataset.letter;
     player.allowFullscreen = true;
     button.replaceWith(player);
     player.focus();

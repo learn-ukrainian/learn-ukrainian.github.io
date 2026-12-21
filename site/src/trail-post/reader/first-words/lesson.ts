@@ -14,9 +14,9 @@ export const words = {
 
 export const letters = [
   {
-    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. Draw an oval and a vertical stroke on its right. Leave off the extra curve you see above.',
+    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. Both shapes are the same letter. Copy the guide below, an oval with a vertical stroke on its right.',
     motion: 'Draw an oval, then a vertical stroke on the right.',
-    strokes: ['M46 35 C39 22 17 26 15 46 S36 71 46 53', 'M46 28 V63'],
+    strokes: ['M46 35 C39 22 17 26 15 46 S36 68 46 53', 'M46 28 V63'],
   },
   {
     key: 'm', upper: 'М', lower: 'м', video: 'Ez95H4ibuJo', note: 'As in “map”.',
@@ -26,10 +26,10 @@ export const letters = [
   {
     key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like the t in “stop”.',
     motion: 'Draw the top bar from left to right, then a vertical line down from its center.',
-    strokes: ['M12 30 H52', 'M32 30 V63'],
+    strokes: ['M12 29 H52', 'M32 29 V63'],
   },
   {
-    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Start with the vowel in English “oh”. Hold it steady, without the glide at the end.',
+    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Listen to this vowel on its own. Start with English “oh” and hold the vowel steady, without the glide at the end.',
     motion: 'Start at the top and draw an oval counterclockwise.',
     strokes: ['M32 28 A16 17.5 0 1 0 32 63 A16 17.5 0 1 0 32 28'],
   },
@@ -39,7 +39,7 @@ export const letters = [
     strokes: ['M13 28 L32 63', 'M51 28 L25 77 Q22 82 15 81'],
   },
   {
-    key: 'k', upper: 'К', lower: 'к', video: 'J7sGEI4-xJo', note: 'Like the k in “sky”.',
+    key: 'k', upper: 'К', lower: 'к', video: 'J7sGEI4-xJo', note: 'Like the k in “sky”. Keep this lowercase letter short. All three strokes fit between the lines.',
     motion: 'Draw a vertical line. From the top right, draw a diagonal to its center. Add a diagonal down to the right.',
     strokes: ['M16 28 V63', 'M47 28 L16 46', 'M25 41 L49 63'],
   },
@@ -52,6 +52,5 @@ export interface Clip {
   clip: string;
   track: string;
   source: string;
-  speaker: string;
   seconds: [number, number];
 }

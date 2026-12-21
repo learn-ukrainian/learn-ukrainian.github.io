@@ -5,13 +5,13 @@ import type { Clip } from '../lesson';
 
 export const yabluko: Clip[] = [
   {
-    word: 'here', clip: here, track: 'Introduction, track 6',
+    word: 'here', clip: here, track: 'Track 6',
     source: 'https://soundcloud.com/ukrainian-school-ucu/6-1',
-    speaker: 'Narrator', seconds: [23.000, 23.890],
+    seconds: [23.000, 23.890],
   },
   {
-    word: 'yes', clip: yes, track: 'Introduction, track 12',
+    word: 'yes', clip: yes, track: 'Track 12',
     source: 'https://soundcloud.com/ukrainian-school-ucu/12-23-06',
-    speaker: 'Nadiia in the dialogue', seconds: [22.087, 22.596],
+    seconds: [22.087, 22.596],
   },
 ];

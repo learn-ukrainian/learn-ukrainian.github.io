@@ -56,6 +56,9 @@ header.mast span, .mast a { margin-right:auto; }
   border:1px solid var(--tp-rule); border-radius:1rem; margin:1rem 0;
 }
 .study { display:flex; flex-direction:column; margin:0; border-top:4px solid var(--rust); }
+@media (min-width:42.01rem) {
+  .study { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
+}
 .study p, .blend p, .board p, .question p { font-size:1rem; }
 .glyph { justify-content:space-between; }
 .glyph > span { font-size:4.7rem; line-height:1.15; padding:0 .35rem .5rem; }

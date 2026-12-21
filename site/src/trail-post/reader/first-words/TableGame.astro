@@ -2,22 +2,23 @@
 import Sound from './Sound.astro';
 import { words } from './lesson';
 const handT = 'M0 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 42 39';
-const handM = 'M0 43 Q4 52 7 42 Q10 34 12 22 L22 47 L32 22 V42 Q32 55 42 39';
+const handM = 'M0 43 Q4 52 7 42 Q10 34 12 22 L20 43 Q22 49 24 43 L32 22 V42 Q32 55 42 39';
 const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43';
 ---
 <h3>Match the seat</h3>
 <p>Press “Voice” and choose the matching tile. Say the word and point to its circle.
-  Try the same sound with the tiles reversed, then listen for a new word.</p>
+  Swap the paper tiles or tap “Same sound, new order”. Leave the circles in place.
+  Match the same sound again, then listen for a new word.</p>
 <details><summary>In class · two paper tiles</summary>
   <p>Sit side by side so you share the same “here”. Use your two paper tiles.
-    One person says a word. The other points to the tile and the circle, then repeats the word.
+    One person says one of the two seat words. The other points to the tile and the circle, then repeats the word.
     Swap the tiles and try again.</p>
 </details>
 <div class="board" data-worked>
   <Sound sound="here" label="the worked example" exercise />
   <div class="options">
-    <button data-answer="here"><b lang="uk">тут</b> · word tile</button>
-    <button data-answer="there"><b lang="uk">там</b> · word tile</button>
+    <button type="button" data-answer="here"><b lang="uk">тут</b> · word tile</button>
+    <button type="button" data-answer="there"><b lang="uk">там</b> · word tile</button>
   </div>
   <p data-result role="status"></p>
   <div class="tabletop">
@@ -28,7 +29,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     <p>The word means “here”. Which tile fits?</p>
     <details><summary>Transcript</summary><p><b lang="uk">тут</b> — here.</p></details>
   </details>
-  <button data-swap hidden>Same sound, new order</button>
+  <button type="button" data-swap hidden>Same sound, new order</button>
 </div>
 <div class="board" data-new-cue hidden>
   <h3 tabindex="-1">A new word</h3>
@@ -36,8 +37,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
   <details><summary>Clue without audio</summary><p>Point across the table.</p></details>
   <div data-choice="there">
     <div class="options">
-      <button data-answer="there"><b lang="uk">там</b> · word tile</button>
-      <button data-answer="here"><b lang="uk">тут</b> · word tile</button>
+      <button type="button" data-answer="there"><b lang="uk">там</b> · word tile</button>
+      <button type="button" data-answer="here"><b lang="uk">тут</b> · word tile</button>
     </div>
     <p data-result role="status"></p>
     <p hidden data-hint>That’s the striped seat beside you. Listen for a different ending this time.</p>
@@ -54,20 +55,20 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
 <h2>Back at the table</h2>
 <p>Read your two cards again. Today you only need to recognize the handwriting below. Keep printing on your cards.</p>
 <div class="question" data-choice="тато">
-  <h3>Two handwritten cards</h3>
+  <h3>Reading handwriting</h3>
   <p>In this handwriting sample, <b lang="uk">т</b> has three joined downstrokes.
     It can look like an English m.
     The handwritten <b lang="uk">м</b> has a sharp dip between two tall strokes.</p>
   <div class="hands">
     <strong lang="uk">т</strong> in print
-    <svg viewBox="0 0 46 58" role="img" aria-label="Three joined downstrokes" width="46">
+    <svg viewBox="-4 0 52 58" role="img" aria-label="Three joined downstrokes" width="52">
       <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"
         d={handT} />
     </svg> by hand
   </div>
   <div class="hands">
     <strong lang="uk">м</strong> in print
-    <svg viewBox="0 0 46 58" role="img" aria-label="Two sloping strokes meeting low in the middle" width="46">
+    <svg viewBox="-4 0 52 58" role="img" aria-label="Two sloping strokes meeting low in the middle" width="52">
       <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8" d={handM} />
     </svg> by hand
   </div>
@@ -82,8 +83,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     </svg>
   </div>
   <div class="options">
-    <button data-answer="мама"><b lang="uk">мама</b> · card 1</button>
-    <button data-answer="тато"><b lang="uk">тато</b> · card 2</button>
+    <button type="button" data-answer="мама"><b lang="uk">мама</b> · card 1</button>
+    <button type="button" data-answer="тато"><b lang="uk">тато</b> · card 2</button>
   </div>
   <p data-result role="status"></p>
   <p hidden data-hint>The first shape looks like an English m.
@@ -93,8 +94,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     Both three-stroke letters are <b lang="uk">т</b>. The last loop is <b lang="uk">о</b>.</p>
 </div>
 <div class="question" data-choice="мама">
-  <h3>Read the second card</h3>
-  <p>Trace the first letter with your finger. Which card starts with that shape?</p>
+  <h3>Same name or different?</h3>
+  <p>It could be either name. Trace the first letter with your finger. Find it again in the word. Which name do you read?</p>
   <div class="hands">
     <svg viewBox="0 0 165 65" role="img" aria-label="A sharp dip followed by an oval with a stem, repeated twice">
       <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
@@ -103,8 +104,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     </svg>
   </div>
   <div class="options">
-    <button data-answer="тато"><b lang="uk">тато</b> · dad</button>
-    <button data-answer="мама"><b lang="uk">мама</b> · mom</button>
+    <button type="button" data-answer="тато"><b lang="uk">тато</b> · dad</button>
+    <button type="button" data-answer="мама"><b lang="uk">мама</b> · mom</button>
   </div>
   <p data-result role="status"></p>
   <p hidden data-hint>Look at the first stroke again. Find the sharp dip between two tall strokes.</p>
@@ -119,11 +120,12 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
 </details>
 <div class="board" data-response>
   <p>Someone repeats a seat word to check where you want to sit.
-    Open “My choices”, tap the word you used and listen. If the words match, say “yes” in Ukrainian.</p>
+    Open “My choices” and tap the word you said. Then press “Voice” and choose the last letter of the word you hear.
+    If the words match, say “yes” in Ukrainian.</p>
   <details data-cue><summary>My choices</summary>
   <div class="options">
-    <button data-retry><b lang="uk">тут</b> · first tile</button>
-    <button data-attempt><b lang="uk">там</b> · second tile</button>
+    <button type="button" data-retry><b lang="uk">тут</b> · first tile</button>
+    <button type="button" data-attempt><b lang="uk">там</b> · second tile</button>
   </div>
   <p role="status" data-cue-hint></p>
   </details>
@@ -135,9 +137,9 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     <div data-choice="м">
       <p>Which letter ends the word?</p>
       <div class="options">
-        <button data-answer="к"><b lang="uk">к</b> · choice 1</button>
-        <button data-answer="т"><b lang="uk">т</b> · choice 2</button>
-        <button data-answer="м"><b lang="uk">м</b> · choice 3</button>
+        <button type="button" data-answer="к"><b lang="uk">к</b> · choice 1</button>
+        <button type="button" data-answer="т"><b lang="uk">т</b> · choice 2</button>
+        <button type="button" data-answer="м"><b lang="uk">м</b> · choice 3</button>
       </div>
       <p data-result role="status"></p>
       <p hidden data-hint>Listen again. The last sound is also the first sound in the word for mom.</p>
@@ -150,15 +152,20 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
       </details>
     </div>
     <details>
-        <summary>Extra turn · a cue for the seat beside you</summary>
-        <p><b lang="uk">тут</b> — here. It begins and ends with <b lang="uk">т</b>.</p>
-        <Sound sound="here" label="the changed cue" />
+        <summary>Extra turn · do you still agree?</summary>
+        <p>You still want the seat across the table. Listen again. Would you say “yes” this time?</p>
+        <Sound sound="here" label="the changed cue" exercise />
+        <details><summary>Silent clue for the extra turn</summary><p>The speaker points to the seat beside you.</p></details>
+        <details><summary>Check the change</summary>
+          <p>No. You heard <b lang="uk">тут</b> — here. It begins and ends with <b lang="uk">т</b>.
+            Point across the table and repeat <b lang="uk">там</b> — there.</p>
+        </details>
     </details>
-    <button data-again>Another turn</button>
+    <button type="button" data-again>Another turn</button>
   </div>
 </div>
 
-<div class="eyebrow">05 &nbsp; / &nbsp; 5 minutes</div>
+<div class="eyebrow" id="final">05 &nbsp; / &nbsp; 5 minutes</div>
 <h2>Final check</h2>
 <p>Match the seat by ear, then write a family card from memory.</p>
 <p>Swap your two circles. The plain one is now beside you and the striped one is across the table.
@@ -170,7 +177,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
       <details><summary>Written cue instead</summary><p class="new-print"><b lang="uk">{words[key].print}</b> · place word</p></details>
       <div class="tabletop">
         {(['here','there'] as const).map((position,n) => (
-          <button data-place={position} data-match={position === key ? 'yes' : 'no'}>
+          <button type="button" data-place={position} data-match={position === key ? 'yes' : 'no'}>
             <i class:list={['token', { striped: n === 1 }]}></i>{n === 0 ? 'Plain' : 'Striped'} · {n === 0 ? 'beside you' : 'across'}
           </button>
         ))}
@@ -186,7 +193,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
             ? <span><b lang="uk">тут</b> — here</span>
             : <span><b lang="uk">там</b> — there</span>}</p>
         </details>
-        <button data-next>Extra turn · another place</button>
+        <button type="button" data-next>Extra turn · another place</button>
       </div>
     </div>
   ))}
@@ -204,7 +211,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
           <p>That last <b lang="uk">о</b> closes in a loop. The first syllable has <b lang="uk">а</b> instead.</p> :
           <p>The syllable <b lang="uk">ма</b> appears twice. Both vowels have a vertical stroke.</p>}
         <p>Check all four letters in order. To try again, close this box and replay the word.</p>
-        <button data-next>Extra turn · another card</button>
+        <button type="button" data-next>Extra turn · another card</button>
       </details>
     </div>
   ))}

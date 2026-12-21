@@ -60,6 +60,11 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('#sources')).toContainText('Nicolas Vion · mom');
     await expect(page.locator('#sources')).toContainText('Burak’s Yabluko Elementary');
     await expect(page.locator('#books')).toContainText('§ 65 specifies');
+    await expect(page.locator('#books')).toContainText('new readers. Ukrainian Orthography');
+    const prompts = page.locator('.listen:has(button[aria-label^="Voice"])');
+    expect(await prompts.count()).toBeGreaterThan(5);
+    await expect(prompts.locator('a:not([href="#voices"])')).toHaveCount(0);
+    await expect(page.locator('[data-confirm] .listen a')).toHaveAttribute('href', /ph-essential/);
     await page.getByText('In class · before you start').click();
     await page.locator('a[href="#cues"]').click();
     await expect(page.locator('#cues p').nth(1)).toBeVisible();
@@ -105,6 +110,7 @@ test.describe('A1 first reading in isolation', () => {
         await expect(choice.locator('[data-result]')).toHaveText(await hint.textContent() ?? '');
       }
       await choice.locator('[data-answer="' + expected + '"]').click();
+      await expect(choice.locator('.correct')).toHaveAttribute('data-answer', expected!);
       await expect(choice.locator('[data-result]')).toHaveText(await choice.locator('[data-right]').textContent() ?? '');
     }
     await expect(page.locator('[data-typing] input')).toBeVisible();
@@ -188,11 +194,18 @@ test.describe('A1 first reading in isolation', () => {
     await reply.locator('[data-answer="м"]').press('Enter');
     await answer.locator('summary').click();
     await expect(answer).toContainText('так — yes');
+    await reply.getByText('Extra turn · do you still agree?').click();
+    await reply.getByText('Silent clue for the extra turn').click();
+    await expect(reply.getByText('No. You heard', { exact: false })).toBeHidden();
+    await reply.getByText('Check the change').click();
+    await expect(reply.getByText('No. You heard', { exact: false })).toContainText('тут — here');
     await page.locator('[data-again]').click();
     await expect(page.locator('[data-cue] summary')).toBeFocused();
     await page.locator('[data-cue] summary').click();
     await page.locator('[data-attempt]').press('Enter');
     await expect(answer).toBeHidden();
+    await expect(reply.locator('details[open]')).toHaveCount(0);
+    await expect(reply.locator('.correct')).toHaveCount(0);
     await expect(reply.locator('[data-result]')).toBeEmpty();
   });
 
@@ -204,7 +217,9 @@ test.describe('A1 first reading in isolation', () => {
     await offline.setContent(html);
     const worked = offline.locator('[data-worked]');
     const clip = worked.locator('audio');
-    await expect(worked.getByRole('link', { name: /Anna Ohoiko/ })).toHaveAttribute('href', /ph-needs/);
+    await expect(worked.getByRole('link', { name: /Anna Ohoiko/ })).toHaveAttribute('href', '#voices');
+    await expect(offline.locator('#sources a', { hasText: 'here and there' })).toHaveAttribute('href', /ph-needs/);
+    await expect(offline.locator('#sources a', { hasText: /^yes$/ })).toHaveAttribute('href', /ph-essential/);
     await expect(offline.locator('.glyph audio')).toHaveCount(1);
     await expect(offline.locator('.glyph:has(audio) > span')).toHaveText('о');
     for (const speed of [0.75, 1]) {
@@ -240,6 +255,8 @@ test.describe('A1 first reading in isolation', () => {
       await expect.poll(() => round.locator('audio').evaluate((audio: HTMLAudioElement) =>
         audio.currentTime > 0 && audio.playbackRate === 0.75)).toBe(true);
       await round.locator('[data-match=no]').click();
+      await expect(round.locator('[data-result]')).toContainText('The circles have moved');
+      await expect(round.locator('[data-result]')).toContainText('try again');
       await expect(round.locator('[data-solution]')).toBeHidden();
       await round.getByText('Written cue instead').click();
       await expect(round.locator('.new-print')).toBeVisible();
@@ -248,6 +265,10 @@ test.describe('A1 first reading in isolation', () => {
       await expect(round.locator('[data-solution]')).toBeVisible();
       await round.locator('[data-solution] summary').click();
       await expect(round.locator('[data-solution] details b').first()).toHaveText(match === 'there' ? 'там' : 'тут');
+      await round.locator('[data-match=no]').click();
+      await expect(round.locator('[data-solution]')).toBeHidden();
+      await round.locator('[data-match=yes]').click();
+      await expect(round.locator('[data-solution] details b').first()).toBeHidden();
       await round.locator('[data-next]').click();
     }
     const family = page.locator('[data-transfer]').last();
