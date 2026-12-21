@@ -24,21 +24,21 @@ export const letters = [
     strokes: ['M12 28 V62', 'M12 28 L32 52 L52 28', 'M52 28 V62'],
   },
   {
-    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. The extra curve in print sounds the same.',
+    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. See the hook on top? By hand, an oval and a line will do.',
     motion: 'From the upper right, curve left and around the oval. Lift, then draw the right side down.',
     cue: 'father', guides: [[27,15,22,32,144], [48,15,46,48,90]],
     strokes: ['M46 35 C39 24 17 26 15 46 S36 66 46 53', 'M46 28 V62'],
   },
   {
-    key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like t in “stop”. Short, with a bar on top.',
+    key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like t in “stop”. Keep it short. The top bar sits just below the dotted line.',
     motion: 'Draw the top bar from left to right, then a vertical line down from its center.',
     cue: 'stop', guides: [[10,15,22,29,0], [33,15,32,48,90]],
     strokes: ['M12 29 H52', 'M32 29 V62'],
   },
   {
-    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Round your lips. Hold the vowel steady without sliding into “oo”.',
+    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Try the o in “more” without the r. Round your lips and hold it steady.',
     motion: 'Start at the top and draw an oval counterclockwise.',
-    cue: 'steady o', guides: [[32,15,18,37,120]],
+    cue: 'more', guides: [[32,15,18,37,120]],
     strokes: ['M32 28 A16 17 0 1 0 32 62 A16 17 0 1 0 32 28'],
   },
   {
@@ -50,7 +50,7 @@ export const letters = [
   {
     key: 'k', upper: 'К', lower: 'к', video: 'J7sGEI4-xJo', note: 'Like k in “sky”. Keep the whole letter short, even the upright.',
     motion: 'Draw a vertical line. From the top right, draw a diagonal to its center. Add a diagonal down to the right.',
-    cue: 'sky', guides: [[14,15,16,48,90], [48,15,35,35,150], [56,46,37,52,41]],
+    cue: 'sky', guides: [[14,15,16,48,90], [48,15,35,35,150], [25,31,37,52,41]],
     strokes: ['M16 28 V62', 'M47 28 L16 46', 'M25 41 L49 62'],
   },
 ] as const;

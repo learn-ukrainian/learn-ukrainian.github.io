@@ -15,12 +15,13 @@ const recordings = import.meta.glob<string>('./voice/*.mp3', {
   eager: true, query: '?url&no-inline', import: 'default',
 });
 const urls = (Array.isArray(sound) ? sound : [sound]).map(key => {
-  const url = alternate?.clip ?? recordings['./voice/' + key + '.mp3'];
+  const file = sentence && (key === 'here' || key === 'there') ? 'shtooka-' + key : key;
+  const url = alternate?.clip ?? recordings['./voice/' + file + '.mp3'];
   if (!url) throw new Error('Missing first reading recording: ' + key);
   return url;
 });
 ---
-<div class="listen" data-listen>
+<div class="listen" data-listen data-sentence={sentence}>
   {urls.map(url => <audio preload="none" src={url}></audio>)}
   {Array.isArray(sound) && <div class="new-print" lang="uk">
     {sound.map((key, index) => {

@@ -28,8 +28,9 @@ const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
         </div>
         <div class="tools">
           <Sound sound={letter.key} label={'the sound of ' + letter.lower} />
-          <button type="button" data-strokes aria-label={'Watch strokes for ' + letter.lower}>Watch<span> strokes</span></button>
-          <button type="button" data-clear disabled aria-label={'Clear ink for ' + letter.lower}>Clear<span> ink</span></button>
+          <button type="button" data-draw aria-pressed="false" aria-label={'Trace ' + letter.lower}>Trace</button>
+          <button type="button" data-strokes aria-label={'Watch strokes for ' + letter.lower}>Watch strokes</button>
+          <button type="button" data-clear disabled aria-label={'Clear ink for ' + letter.lower}>Clear ink</button>
         </div>
       </div>
     </div>

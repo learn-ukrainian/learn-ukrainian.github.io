@@ -13,6 +13,7 @@ import './lesson.css';
 const yabluko = Object.values(import.meta.glob<Clip[]>('./yabluko/clips.ts', { eager: true, import: 'yabluko' })).flat();
 const title = 'A place at the table';
 const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof typeof words]][];
+const models = strip.map(([, word]) => word.print).join(' ');
 ---
 <Frame title={title} isLesson>
   <Fragment slot="first-reading">
@@ -29,7 +30,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
       <article class="tp-lesson-page">
         <header class="tp-lesson-header">
           <h1>{title}</h1>
-          <p>Six letters, five Ukrainian words and a seat at dinner. About 30 minutes. Pause after step 3.</p>
+          <p>Read two dinner place cards and find a seat for each guest. Six letters, five Ukrainian words, about 30 minutes. Pause after step 3.</p>
           <div>All you need is this screen. Know the words from home? Try each card before you press Play.</div>
           <nav aria-label="Lesson steps" class="steps">
             {['first','second','strip','reply','final','first-try'].map((id, i) =>
@@ -40,30 +41,34 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
         </header>
         <div class="tp-reader">
           <section id="first">
-            <h2>1 · Mom’s card</h2>
-            <p>Ukrainian uses Cyrillic. Listen to “mom” and say it in two beats, or syllables.</p>
-            <div class="card"><Sound sound="mom" label="mom" /><strong lang="uk">мама</strong></div>
+            <h2>1 · The first place card</h2>
+            <p>Ukrainian uses Cyrillic. Look, listen and say the word in two beats, or syllables.</p>
+            <div class="card"><strong lang="uk">мама</strong><Sound sound="mom" label="the first card" />
+              <details><summary>Who is it?</summary>Mom</details>
+            </div>
             <details id="silent">
               <summary>No sound?</summary>
               <p>Leave this open for letter clues. The listening quiz has its own hints. Start with the m in “map” and the vowel in “father”. Say that pair twice.</p>
             </details>
-            <p>Follow the numbered arrows. Trace the pale lowercase letter with a finger or mouse.</p>
+            <p>Follow the arrows. Tap Trace to draw over the pale letter. Tap again to scroll.</p>
             <Pair start={0} />
             <p>Slide from <b lang="uk">м</b> into <b lang="uk">а</b>. One vowel sound makes one beat.</p>
             <p>The mark in <b lang="uk">ма́ма</b> (mom) shows stress. Give the first beat more weight. Everyday print usually leaves it off.</p>
             <div class="bare" lang="uk"><strong>м + а → ма</strong><br /><strong>ма · ма → ма́ма</strong></div>
             <div class="card"><strong lang="uk">мама</strong> · mom <Sound sound="mom" label="mom again" /></div>
-            <p>Write it in the air or on paper.</p>
-            <p class="step-end">Your first word in Ukrainian! <a href="#second">Next step · 2 →</a></p>
+            <p>Print it from memory, in the air or on paper.</p>
+            <p class="step-end">You just read a word in Ukrainian! <a href="#second">Next step · 2 →</a></p>
           </section>
 
           <section id="second">
-            <h2>2 · Dad’s card</h2>
-            <p>Listen for the stronger beat in “dad”.</p>
-            <div class="card"><Sound sound="dad" label="dad" cue="Say two beats, with more weight on the first." /><strong lang="uk">тато</strong></div>
-            <div class="bare" lang="uk"><strong>та · то → та́то</strong></div>
-            <p>Stress the first beat. Keep the last <b lang="uk">о</b> clear.</p>
+            <h2>2 · The second place card</h2>
+            <p>Which beat sounds stronger? Try it, then listen.</p>
+            <div class="card"><strong lang="uk">тато</strong><Sound sound="dad" label="the second card" cue="Say two beats, with more weight on the first." />
+              <details><summary>Who is it?</summary>Dad</details>
+            </div>
             <Pair start={2} />
+            <div class="bare" lang="uk"><strong>та · то → та́то</strong></div>
+            <p>Stress the first beat. Keep your lips round for the last <b lang="uk">о</b>.</p>
             <div class="card"><strong lang="uk">тато</strong> · dad <Sound sound="dad" label="dad again" /></div>
             <p>Write it in the air. Now picture both cards.</p>
             <div class="question" data-choice="а">
@@ -91,21 +96,23 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
           <section id="strip">
             <h2>3 · Two seats at the table</h2>
             <div id="last-pair">
-              <p>Point beside you, then across the table.</p>
+              <p>Try both words aloud. Then check where to point.</p>
               <div class="tabletop">
-                <div><i class="token striped"></i><strong lang="uk">тут</strong> · here<Sound sound="here" label={words.here.print} showLabel="uk" cue="Look for the tail in the middle." /></div>
-                <div><i class="token"></i><strong lang="uk">там</strong> · there<Sound sound="there" label={words.there.print} showLabel="uk" cue="Finish with the first sound in “mom”." /></div>
+                <div><i class="token striped"></i><strong lang="uk">тут</strong><Sound sound="here" label={words.here.print} showLabel="uk" cue="Look for the tail in the middle." /></div>
+                <div><i class="token"></i><strong lang="uk">там</strong><Sound sound="there" label={words.there.print} showLabel="uk" cue="Finish with the first sound in “mom”." /></div>
               </div>
-              <p>Listen for the vowel in <b lang="uk">тут</b>. The same letter sits on both sides.</p>
+              <details><summary>Check the seats</summary>
+                <p>Striped · <b lang="uk">тут</b> means “here”, beside you.<br />Plain · <b lang="uk">там</b> means “there”, across the table.</p>
+              </details>
+              <p>Find <b lang="uk">у</b> in the middle of <b lang="uk">тут</b>. You’ll need <b lang="uk">к</b> next.</p>
               <Pair start={4} />
             </div>
             <h3>Change the last letter</h3>
             <div class="card"><strong lang="uk">там → так</strong><Sound sound="yes" label={words.yes.print} showLabel="uk" cue="Keep the first two sounds. Finish like the k in “sky”." /></div>
             <p>“There” becomes “yes”. Pick a seat. Say “here” or “there” in Ukrainian, then “yes”.</p>
-            <h3>Review · All five words</h3>
             {(['there', 'yes', 'here'] as const).map((key, index) => (
               <div class="question" data-choice={words[key].print} data-ear hidden={index > 0}>
-                <h3>Which word do you hear? · {index + 1}/3</h3>
+                <h3>Which short word do you hear? · {index + 1}/3</h3>
                 <Sound sound={key} label="one of three words" />
                 <details><summary>No sound? Show a clue</summary>
                   <p>{[
@@ -124,7 +131,8 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                 <button type="button" hidden data-next>{index < 2 ? 'Try another · ' + (index + 2) + ' of 3' : 'Listen again from the start'}</button>
               </div>
             ))}
-            <p>Read first. Spot the capitals and the little feet on these serif letters.</p>
+            <h3>Read all five words</h3>
+            <p>Spot the capitals and the little feet on these serif letters.</p>
             <Sound sound={['dad','here','mom','there','yes']} label="all five" showLabel="en" />
             <details><summary>Check the order</summary>
               <p>Dad · here · mom · there · yes. Each of the three short words has one vowel and one syllable.</p>
@@ -161,7 +169,8 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
           <details id="paper">
             <summary>Preview the practice sheet</summary>
             <button type="button" data-print="practice">Print or save the practice sheet</button>
-            <div class="sheet">
+            <small>On a phone, swipe sideways to see the whole line.</small>
+            <div class="sheet" tabindex="0" role="region" aria-label="Practice sheet preview">
               <h2>A place at the table · Practice</h2>
               <p>Say each sound. Follow the arrows, trace the pale letters, then print your own.
                 Capitals reach the top line, small letters the dotted line. Let <b lang="uk">у</b> dip below.</p>
@@ -180,7 +189,15 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                 </svg>
               ))}
               <p>Trace each word. Cover the models and print both family cards below.</p>
-              <div class="word-models" lang="uk">{strip.map(([, word]) => <span>{word.print}</span>)}</div>
+              <svg class="word-models" viewBox="0 0 760 88" role="img" aria-label={models} lang="uk">
+                <path d="M0 64 H760" stroke="#888" />
+                <path d="M0 26 H760" stroke="#888" stroke-dasharray="4 4" />
+                <g fill="none" stroke="#999" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  {[...models].map((char, i) => char !== ' ' && <g transform={'translate(' + (i * 36) + ' 0) scale(.75 1)'}>
+                    {letters.find(letter => letter.lower === char)!.strokes.map(d => <path d={d} />)}
+                  </g>)}
+                </g>
+              </svg>
               {[1,2].map(() => <svg viewBox="0 0 760 88" aria-hidden="true">
                 <path d="M0 10 H760 M0 64 H760" stroke="#888" />
                 <path d="M0 26 H760" stroke="#888" stroke-dasharray="4 4" />
@@ -273,7 +290,8 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                 We raised the volume on “yes”.</p>
               <p>The Shtooka Project · Halia Raptova and Nicolas Vion ·{' '}
                 <a target="_blank" rel="noopener noreferrer" href={commons('мама')}>mom</a>, <a target="_blank" rel="noopener noreferrer" href={commons('тато')}>dad</a>, <a target="_blank" rel="noopener noreferrer" href={commons('мак')}>poppy</a> and <a target="_blank" rel="noopener noreferrer" href={commons('кома')}>comma</a>.
-                Converted from Ogg to MP3 and volume adjusted. Both family words were trimmed at the start. <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
+                Step 5 pairs the family words with Raptova’s <a target="_blank" rel="noopener noreferrer" href={commons('тут')}>here</a> and <a target="_blank" rel="noopener noreferrer" href={commons('там')}>there</a>.
+                Converted from Ogg to MP3 and volume adjusted. The four words used in pairs were trimmed at the start. <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
             {yabluko.length > 0 && <p>Additional voices on the word cards come from Mariana Burak’s{' '}
               <a target="_blank" rel="noopener noreferrer" href="https://studyukrainian.org.ua/books/yabluko-ukrainian-elementary/">Yabluko Elementary</a>,
               UCU School of Ukrainian Language and Culture. The excerpt notes give the source times. Each player may include a short pause.

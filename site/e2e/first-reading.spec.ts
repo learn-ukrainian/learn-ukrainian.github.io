@@ -47,12 +47,16 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('data-first-reading', 'a1-m01-03');
     const welcome = page.locator('main header');
-    await expect(welcome.locator('p')).toHaveText(/five Ukrainian words.*seat.*30 minutes/);
+    await expect(welcome.locator('p')).toHaveText(/dinner place cards.*seat.*five Ukrainian words.*30 minutes/);
     await expect(welcome).toContainText('All you need is this screen');
     await expect(welcome).toContainText('Know the words from home?');
     await expect(page.locator('[data-print]')).toHaveText(['Print or save the practice sheet', 'Print teacher sheet']);
     await welcome.getByRole('link', { name: 'Practice sheet' }).click();
     await expect(page.locator('.sheet')).toBeVisible();
+    const viewport = page.viewportSize()!;
+    await page.setViewportSize({ width: 390, height: 900 });
+    expect(await page.locator('.sheet').evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+    await page.setViewportSize(viewport);
     await page.locator('#paper summary').click();
     await expect(page.locator('#second')).not.toContainText('Short class finish');
     await expect(page.locator('#teacher')).toContainText('Short class finish');
@@ -76,12 +80,22 @@ test.describe('A1 first reading in isolation', () => {
     expect(await page.locator('body').innerText()).not.toMatch(/Unpublished draft|GPT-|Claude Opus/);
     await expect(page.locator('#sources')).toContainText('Written by GPT-6.3 Astra');
     // Heritage readers can try print while the sound-first route still starts before the letter study.
-    for (const [id, word] of [['first', 'мама'], ['second', 'тато'], ['last-pair', 'тут']]) {
+    for (const [id, word, answer] of [['first', 'мама', 'Mom'], ['second', 'тато', 'Dad'], ['last-pair', 'тут', 'across the table']]) {
       const section = page.locator('#' + id);
       await expect(section.locator('strong[lang=uk]').first()).toHaveText(word);
       await expect(section.locator('audio, .pair').first()).toHaveJSProperty('tagName', 'AUDIO');
       await expect(section.locator('[lang=uk], .pair').first()).toHaveText(word);
+      const start = section.locator('.card, .tabletop').first();
+      expect(await start.innerText()).not.toMatch(/\b(mom|dad|here|there)\b/i);
+      const lead = await section.locator(':scope > h2, :scope > p:first-of-type').allInnerTexts();
+      expect(lead.join(' ')).not.toMatch(/\b(mom|dad|here|there)\b/i);
+      const meaning = section.locator('details').first();
+      await meaning.locator('summary').click();
+      expect(await meaning.innerText()).toContain(answer);
+      await meaning.locator('summary').click();
     }
+    await expect(page.locator('#second .pair + .bare')).toHaveText('та · то → та́то');
+    await expect(page.locator('#second .letter-note p')).toHaveText([/dotted line/, /“more”/]);
     await expect(page.locator('#strip').getByRole('button', { name: 'Play так' })).toBeVisible();
     await expect(page.locator('.cases')).toHaveText(['М м', 'А а', 'Т т', 'О о', 'У у', 'К к']);
     await expect(page.locator('.copy .starts text')).toHaveText(['1','2','3','1','2','1','2','1','1','2','1','2','3']);
@@ -96,11 +110,12 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('.listen a')).toHaveCount(0);
     await expect(page.locator('#strip .tabletop [data-speed="1"]')).toHaveText(['Play тут', 'Play там']);
     await expect(page.locator('#cards small')).toHaveText(['Another voice', 'Another voice']);
-    for (const play of await page.locator('[data-speed="1"]').all()) {
-      const visibleLabel = (await play.textContent())!.trim();
+    const labels = await page.locator('[data-speed="1"]').evaluateAll(buttons =>
+      buttons.map(button => [button.textContent!.trim(), button.getAttribute('aria-label')]));
+    for (const [visibleLabel, accessibleLabel] of labels) {
       expect(visibleLabel).toMatch(/^Play( |$)/);
-      expect(await play.getAttribute('aria-label')).toMatch(/^Play /);
-      expect(await play.getAttribute('aria-label')).toContain(visibleLabel);
+      expect(accessibleLabel).toMatch(/^Play /);
+      expect(accessibleLabel).toContain(visibleLabel);
     }
     for (const choice of await page.locator('[data-answer]:lang(uk), [data-answer]:has([lang=uk])').all()) {
       await expect(choice).toHaveText(/^[амтоук]+$/u);
@@ -181,6 +196,9 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('[data-typing] input')).toBeVisible();
     const handwriting = page.locator('[data-choice="тато"]');
     for (const sample of await page.locator('#handwriting .question').all()) {
+      await expect(sample.locator('.ending')).toBeVisible();
+      await expect(sample.locator('[data-peek]')).toHaveAttribute('aria-expanded', 'true');
+      await sample.locator('[data-peek]').click();
       await expect(sample.locator('.ending')).toBeHidden();
       await sample.locator('[data-peek]').click();
       await expect(sample.locator('.ending')).toBeVisible();
@@ -197,6 +215,8 @@ test.describe('A1 first reading in isolation', () => {
     await typing.getByRole('button', { name: 'Use my own keyboard' }).click();
     await expect(typing.locator('input')).toHaveAttribute('inputmode', 'text');
     await expect(typing.locator('input')).toBeFocused();
+    for (const selector of ['.keys', '#key-gaps', '[data-erase]']) await expect(typing.locator(selector)).toBeHidden();
+    await expect(typing.locator('[data-check]')).toBeVisible();
     await expect(typing.locator('[data-key]')).toHaveText(['у', 'к', 'а', 'о', 'м', 'т']);
     await expect(typing.locator('details p').first()).toBeHidden();
     await typing.locator('input').fill('тyт');
@@ -205,6 +225,7 @@ test.describe('A1 first reading in isolation', () => {
     await typing.getByRole('button', { name: 'Use the six keys' }).click();
     await expect(typing.locator('input')).toHaveAttribute('inputmode', 'none');
     await expect(typing.locator('input')).toHaveValue('тyт');
+    for (const selector of ['.keys', '#key-gaps', '[data-erase]']) await expect(typing.locator(selector)).toBeVisible();
     await typing.locator('input').fill('');
     for (const letter of 'тут') await typing.locator('[data-key="' + letter + '"]').click();
     await typing.locator('[data-check]').click();
@@ -237,7 +258,11 @@ test.describe('A1 first reading in isolation', () => {
       await expect(typing.locator('[data-tip]:visible')).toHaveAttribute('data-tip', key);
       await expect(typing.locator('[data-dictation]:visible audio')).toHaveAttribute('src', new RegExp('/' + key + '\\.'));
       await typing.locator('[data-check]').click();
+      await expect(typing.locator('[data-result]')).toContainText('Type the word first');
+      await typing.locator('[data-key="у"]').click();
+      await typing.locator('[data-check]').click();
       await expect(typing.locator('[data-result]')).toContainText('Check letter 1');
+      await typing.locator('[data-erase]').click();
       for (const letter of word) await typing.locator('[data-key="' + letter + '"]').click();
       await typing.locator('[data-check]').click();
       await expect(typing.locator('[data-result]')).toContainText(word);
@@ -290,12 +315,19 @@ test.describe('A1 first reading in isolation', () => {
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
     await expect(page.locator('#first')).toBeHidden();
-    await expect(page.locator('.sheet svg:visible')).toHaveCount(8);
-    await expect(page.locator('.sheet svg:visible [stroke-dasharray]')).toHaveCount(8);
+    await expect(page.locator('.sheet svg:visible')).toHaveCount(9);
+    await expect(page.locator('.sheet svg:visible [stroke-dasharray]')).toHaveCount(9);
     await expect(page.locator('.sheet text[lang=uk]')).toHaveText(['М','М','А','А','Т','Т','О','О','У','У','К','К']);
     await expect(page.locator('.sheet .starts text')).toHaveText(await page.locator('.copy .starts text').allTextContents());
     await expect(page.locator('.sheet .starts path')).toHaveCount(13);
-    await expect(page.locator('.word-models span')).toHaveText(['мама','тато','тут','там','так']);
+    await expect(page.locator('.word-models')).toHaveAccessibleName('мама тато тут там так');
+    const strokes = (selector: string) => page.locator(selector).evaluateAll(
+      groups => groups.map(group => Array.from(group.querySelectorAll('path'), path => path.getAttribute('d'))),
+    );
+    const models = await strokes('.sheet .model');
+    expect(await strokes('.word-models > g > g')).toEqual(
+      [...'мамататотуттамтак'].map(letter => models['матоук'.indexOf(letter)]),
+    );
     await expect(page.locator('.sheet strong')).toHaveText('Там · Так · Тут');
     await expect(page.locator('[data-print]:visible')).toHaveCount(0);
     await expect(page.locator('#teacher')).toBeHidden();
@@ -319,7 +351,7 @@ test.describe('A1 first reading in isolation', () => {
   test('local audio plays at both speeds and a broken clip leaves its written cue usable', async ({ page }) => {
     const html = standaloneReading(project);
     expect(html).not.toMatch(/(?:src|href)="\/|url\(\/_astro/);
-    expect(html.match(/data:audio\/mpeg;base64,/g)).toHaveLength(15);
+    expect(html.match(/data:audio\/mpeg;base64,/g)).toHaveLength(17);
     expect(html.match(/data:font\/woff2;base64,/g)).toHaveLength(4);
     expect(html).not.toContain('data:font/woff;');
     const offline = await page.context().newPage();
@@ -361,8 +393,9 @@ test.describe('A1 first reading in isolation', () => {
     // A row can look correct while the player skips, reorders or leaks a word from another row.
     for (const [label, order] of [
       ['all five', ['dad', 'here', 'mom', 'there', 'yes']],
-      ['row 1', ['mom', 'there']],
-      ['row 2', ['dad', 'here']],
+      ['row 1', ['mom', 'shtooka-there']],
+      ['row 2', ['dad', 'shtooka-here']],
+      ['the note', ['mom', 'shtooka-here']],
     ] as const) {
       const play = offline.getByRole('button', { name: 'Play ' + label, exact: true });
       const row = offline.locator('[data-listen]').filter({ has: play });
@@ -387,14 +420,15 @@ test.describe('A1 first reading in isolation', () => {
       const played = await completed.jsonValue();
       await completed.dispose();
       expect(played.map(clip => clip.marked)).toEqual(order.map((_, i) => i));
-      expect(played.slice(1).every(clip => clip.pause >= 450)).toBe(true);
+      if (label === 'all five') expect(played.slice(1).every(clip => clip.pause >= 450)).toBe(true);
+      else expect(played[1].pause).toBeLessThan(400);
       await expect(row.locator('.speaking')).toHaveCount(0);
       expect(played.map(({ src }) => createHash('sha256').update(Buffer.from(src, 'base64')).digest('hex')))
         .toEqual(order.map(key => createHash('sha256')
           .update(readFileSync('src/trail-post/reader/first-words/voice/' + key + '.mp3')).digest('hex')));
     }
     // Choral replay needs a longer gap than ordinary word-by-word playback.
-    const chorus = offline.locator('#final .listen:has(.new-print)').first();
+    const chorus = offline.locator('#strip .listen:has(.new-print)');
     const gap = chorus.evaluate(box => new Promise<number>(resolve => {
       const [first, second] = box.querySelectorAll('audio');
       first.addEventListener('ended', () => {
@@ -415,9 +449,13 @@ test.describe('A1 first reading in isolation', () => {
       !audio.paused && audio.playbackRate)).toBe(0.75);
     for (const speed of [0.75, 1]) {
       await worked.locator('[data-speed="' + speed + '"]').click();
+      await expect(worked.getByRole('button', { name: 'Stop playback' })).toHaveText('Stop');
       await expect.poll(() => clip.evaluate((audio: HTMLAudioElement) =>
         audio.currentTime > 0 && audio.playbackRate)).toBe(speed);
     }
+    await worked.getByRole('button', { name: 'Stop playback' }).click();
+    await expect(clip).toHaveJSProperty('paused', true);
+    await expect(worked.locator('[data-speed]')).toHaveText(['Play', 'Slower']);
     await expect(line.locator('audio').first()).toHaveJSProperty('paused', true);
     await expect(worked.locator('.correct')).toHaveCount(0);
     const audio = await offline.locator('audio').evaluateAll(async nodes => {
@@ -428,11 +466,12 @@ test.describe('A1 first reading in isolation', () => {
         return src.startsWith('data:audio/mpeg;base64,') && recording.duration > 0;
       }));
     });
-    expect(audio).toHaveLength(15);
+    expect(audio).toHaveLength(17);
     expect(audio.every(Boolean)).toBe(true);
     await clip.evaluate((node: HTMLAudioElement) => { node.src = 'data:audio/mpeg;base64,AA=='; });
     await worked.locator('[data-speed="0.75"]').click();
     await expect(worked.locator('.audio-status')).toContainText('Audio unavailable');
+    await expect(worked.locator('[data-playing]')).toHaveCount(0);
     await expect(offline.locator('#silent')).toHaveJSProperty('open', false);
     await expect(worked.locator('details p')).toBeVisible();
     await expect(worked.locator('details p')).toContainText('across the table');
@@ -444,40 +483,56 @@ test.describe('A1 first reading in isolation', () => {
     await offline.close();
   });
 
-  test('the printed rows work without sound or paper and a retry clears stale seat feedback', async ({ page }) => {
+  test('idle pads scroll without ink, active pads draw, and seat retries clear stale feedback without sound', async ({ page }) => {
     await page.getByText('No sound?', { exact: true }).click();
     await expect(page.locator('#second .silent-cue')).toBeVisible();
     await expect(page.locator('[data-ear]:visible details p')).toBeHidden();
-    const pad = page.locator('[data-trace]').first();
-    await pad.scrollIntoViewIfNeeded();
+    const session = await page.context().newCDPSession(page);
+    const swipe = async (x: number, y: number, direction: number) => {
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      for (const dy of [16, 32, 54, 80]) {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + direction * dy }] });
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    // A mouse drag cannot detect a right-thumb swipe being swallowed on a phone.
+    const viewport = page.viewportSize()!;
+    await page.setViewportSize({ width: 390, height: 900 });
+    for (const target of await page.locator('[data-trace]').all()) {
+      await target.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const rect = (await target.boundingBox())!;
+      const before = await page.evaluate(() => window.scrollY);
+      const scrolled = page.evaluate(() => new Promise<void>(resolve =>
+        document.addEventListener('scrollend', () => resolve(), { once: true })));
+      await swipe(rect.x + rect.width * .7, rect.y + rect.height * .8, -1);
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
+      await scrolled;
+      await expect(page.locator('.ink polyline')).toHaveCount(0);
+    }
+    const study = page.locator('.study').first();
+    const pad = study.locator('[data-trace]');
+    await study.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await study.locator('[data-draw]').click();
     const box = (await pad.boundingBox())!;
     const start = await page.evaluate(() => window.scrollY);
-    // A mouse drag alone misses Chrome cancelling the stroke to pan the page.
-    const session = await page.context().newCDPSession(page);
-    const x = box.x + 25;
     const y = box.y + 35;
-    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-    for (const dy of [16, 32, 54, 80]) {
-      await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + dy }] });
-    }
-    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await swipe(box.x + 25, y, 1);
     expect((await pad.boundingBox())!.height).toBe(box.height);
     expect((await pad.boundingBox())!.y).toBe(box.y);
     expect(await page.evaluate(() => window.scrollY)).toBe(start);
-    const study = page.locator('.study').first();
     expect(await study.locator('polyline').evaluate(el => (el as SVGPolylineElement).getTotalLength())).toBeGreaterThan(30);
     await expect(study.locator('[data-clear]')).toBeEnabled();
     await study.locator('[data-clear]').click();
     await expect(study.locator('[data-clear]')).toBeDisabled();
     // A swipe on the numbered reference must scroll, even when the pad captures ink.
     const left = box.x - box.width / 2;
-    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: left, y }] });
-    for (const dy of [20, 45, 80]) {
-      await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: left, y: y - dy }] });
-    }
-    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await swipe(left, y, -1);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(start);
     await session.detach();
+    await study.locator('[data-draw]').click();
+    await expect(study.locator('[data-draw]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(pad).toHaveCSS('touch-action', 'auto');
+    await page.setViewportSize(viewport);
     await expect(study.locator('polyline')).toHaveCount(0);
     await study.locator('[data-strokes]').click();
     await expect(study.locator('svg')).toHaveClass(/drawing/);
@@ -501,7 +556,7 @@ test.describe('A1 first reading in isolation', () => {
       await expect(row.locator('[data-result]')).toContainText('last word');
     }
     const note = page.locator('#final [data-choice=mom]');
-    await expect(note.locator('strong')).toHaveText('Мама тут.');
+    await expect(note.locator('.new-print')).toHaveText('Мама тут.');
     await note.getByRole('button', { name: 'Mom' }).click();
     await expect(note.locator('[data-result]')).toContainText('Mom is here');
     await expect(page.locator('#final > details').first().locator('p')).toBeHidden();

@@ -35,7 +35,7 @@ header.mast span, .mast a { margin-right:auto; }
 .steps a:nth-last-child(-n+2) { font-size:.9rem; font-weight:400; }
 .card { width:fit-content; padding:.25rem 1rem; border-block:1px solid var(--tp-rule); background:var(--paper); }
 .card .listen { margin:.25rem 0; }
-.card > strong { order:-1; }
+.tp-reader .card details { border:0; padding:0; font-size:.95rem; }
 #final .question .listen { margin:0; }
 #final .new-print { font:700 2rem Georgia,'Times New Roman',serif; }
 #final .tabletop { margin:.5rem 0; padding:0; background:none; }
@@ -80,13 +80,14 @@ header.mast span, .mast a { margin-right:auto; }
 .study p, .blend p, .question p { font-size:1rem; }
 .listen { margin:.6rem 0; }
 .speeds { gap:.4rem; }
-.speeds button { padding:.48rem .7rem; }
+.speeds button { padding:.48rem .7rem; min-width:4rem; }
 .speeds button:first-child { background:var(--ink); color:var(--paper); }
-.speeds [data-playing] { min-width:5rem; }
+[data-first-reading] .speeds button[data-playing], [data-first-reading] button[data-draw][aria-pressed="true"] {
+  color:var(--paper); background:var(--rust); border-color:var(--rust);
+}
 .speaking { color:var(--paper); background:var(--ink); border-radius:.18em; }
 .letter-note { display:flex; align-items:center; gap:1rem; margin-bottom:.4rem; }
 .cases { flex:none; font-size:clamp(2rem,9vw,2.7rem); white-space:nowrap; line-height:1.2; }
-.copy { container:letter / inline-size; }
 .guide { position:relative; max-width:23rem; margin:auto; }
 .guide svg { display:block; width:100%; }
 .ink { stroke:var(--rust); clip-path:inset(0 0 0 50%); }
@@ -95,12 +96,17 @@ header.mast span, .mast a { margin-right:auto; }
 /* Chrome cancels pen moves on an SVG rect. Give only the tracing half a CSS box. */
 [data-trace] {
   position:absolute; inset:0 0 0 50%; border:2px dashed var(--rust); border-radius:.7rem;
-  cursor:crosshair; touch-action:pinch-zoom; user-select:none;
+  user-select:none;
+}
+.copy:has([data-draw][aria-pressed="true"]) [data-trace] {
+  cursor:crosshair; touch-action:pinch-zoom; border-style:solid;
 }
 .tools { justify-content:space-between; gap:.6rem; }
-.copy .tools { margin-top:.3rem; }
-.copy .tools > button { flex:1 0 auto; padding-inline:.3rem; }
-.copy .speeds button { min-width:44px; white-space:nowrap; }
+.copy .tools { margin-top:.4rem; display:grid; grid-template-columns:1fr 1fr; gap:.4rem; }
+.copy .tools button { padding-inline:.25rem; font-size:.875rem; }
+.copy .speeds { flex-wrap:nowrap; }
+.copy .speeds button { flex:1; min-width:44px; }
+.copy .tools [data-draw][aria-pressed="true"]::after { content:' ✓' / ''; }
 .copy button:disabled { cursor:default; color:var(--lu-text-muted); background:var(--lu-surface-muted); }
 .study .listen { margin:0; }
 .tp-reader .study p { margin:0; }
@@ -126,6 +132,7 @@ header.mast span, .mast a { margin-right:auto; }
 #second [data-result] { flex-basis:100%; }
 #final .token { display:inline-block; width:1.65rem; height:1.65rem; margin:0 .4rem 0 0; vertical-align:middle; }
 #final .tabletop button { padding:.6rem .25rem; }
+#final .options { margin-bottom:.5rem; }
 
 .tp-reader details { border-block-start:1px solid var(--tp-rule); padding:.25rem 0; }
 .tp-reader summary { padding:.6rem 0; cursor:pointer; font-weight:700; }
@@ -141,7 +148,10 @@ header.mast span, .mast a { margin-right:auto; }
 }
 .keys > div:nth-child(2) { padding:0 0 0 5%; }
 .keys > div:last-child { padding:0 9.5% 0 14.5%; grid-template-columns:repeat(4,minmax(0,1fr)); }
-.keys span { background:var(--lu-surface-muted); border-radius:.6rem; border:1px solid var(--lu-border); }
+.keys span { background:var(--lu-surface-muted); border-radius:.6rem; }
+.keyboard input[inputmode="text"] ~ :is(.keys, #key-gaps),
+.keyboard input[inputmode="text"] ~ .options [data-erase] { display:none; }
+.keyboard input::placeholder { font-size:1rem; color:var(--lu-text-muted); }
 [data-first-reading] .keys button { font-size:1.5rem; padding:.2rem; min-height:52px; }
 .dictation { justify-content:space-between; gap:.2rem; }
 .dictation .listen { margin:0; }
@@ -168,7 +178,12 @@ header.mast span, .mast a { margin-right:auto; }
 
 .sheet { --paper:white; --rust:black; padding:.6rem; color:black; background:white; }
 .sheet svg { display:block; width:100%; break-inside:avoid; }
-.sheet .word-models { display:flex; justify-content:space-between; font-size:clamp(1rem,5vw,2.6rem); color:#666; }
+@media screen {
+  .sheet { overflow-x:auto; }
+  .sheet svg { min-width:40rem; }
+  .sheet :is(h2,p,strong) { position:sticky; left:0; }
+  @media (min-width:45rem) { #paper > small { display:none; } }
+}
 .tp-reader .sheet h2 { color:black; }
 @media print {
   @page { margin:13mm; }
@@ -182,7 +197,6 @@ header.mast span, .mast a { margin-right:auto; }
   .tp-reader .sheet { border:none; margin:0; padding:0; color:black; font:11pt/1.3 var(--tp-font-sans); }
   .tp-reader .sheet h2 { font-size:17pt; margin:0; }
   .sheet svg { max-height:21mm; }
-  .sheet .word-models { font-size:27pt; color:#aaa; print-color-adjust:exact; }
   .tp-reader .sheet p, .tp-reader #teacher p, #teacher ol { max-width:none; margin:2mm 0; }
   .tp-reader #teacher > summary { font:bold 17pt var(--tp-serif); display:block; }
   .tp-reader #teacher details summary { font:bold 14pt var(--tp-serif); display:block; }
@@ -215,19 +229,12 @@ header.mast span, .mast a { margin-right:auto; }
 .videos iframe { width:100%; aspect-ratio:16/9; border:0; }
 .videos a { display:block; margin-top:.5rem; }
 
-@container letter (max-width:22rem) {
-  .copy .tools { gap:.55rem; }
-  .copy .speeds { gap:.35rem; }
-  .copy .tools button { padding-inline:.4rem; font-size:.875rem; }
-}
-@container letter (max-width:20rem) {
-  .copy button span { display:none; }
-}
 @media (max-width:30rem) {
   .tp-reader .blend .listen { display:flex; flex-wrap:wrap; gap:.25rem; }
   .blend .audio-status:empty { display:none; }
   .tabletop .speeds { flex-direction:column; gap:.35rem; }
   .tp-reader .tabletop button[data-answer] { font-size:.98rem; padding-inline:.35rem; }
+  #final .token { display:block; margin:0 auto .25rem; }
   .pair, .blend { grid-template-columns:1fr; }
   .tabletop { padding:.4rem; }
   .card { padding-inline:.5rem; gap:.4rem; }

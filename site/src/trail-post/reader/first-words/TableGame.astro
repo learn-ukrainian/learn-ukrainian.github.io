@@ -20,9 +20,9 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
         <Sound sound={key} label={'the word for “' + words[key].meaning + '”'} />
       </div>)}
     </div>
-    <input id="practice" lang="uk" inputmode="none" enterkeyhint="done" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off" />
+    <input id="practice" lang="uk" placeholder="Tap the keys below" inputmode="none" enterkeyhint="done" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off" />
     <button type="button" data-device aria-controls="practice">Use my own keyboard</button>
-    <small id="key-gaps">Tap the six letters. Pale keys are for later.</small>
+    <small id="key-gaps">These six letters sit in their usual places on a Ukrainian keyboard.</small>
     <div class="keys" role="group" aria-label="Ukrainian keyboard" aria-describedby="key-gaps">
       {rows.map(row => <div>{row.map(key => key
         ? <button type="button" lang="uk" data-key={key}>{key}</button>
@@ -41,11 +41,11 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
   </div>
   <details id="setup">
     <summary>Add a Ukrainian keyboard</summary>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/guide/iphone/add-or-change-keyboards-iph73b71eb/ios">iOS</a> · Settings → General → Keyboard → Keyboards → Add New Keyboard → Ukrainian.<br />{' '}
+      <a target="_blank" rel="noopener noreferrer" href="https://support.google.com/gboard/answer/2842292">Android</a> · Gboard settings → Languages → Add keyboard. Choose Ukrainian.</p>
     <p><a target="_blank" rel="noopener noreferrer" href="https://support.google.com/chromebook/answer/1059492?hl=en">Chromebook</a> · Settings → Device → Keyboard and inputs → Input settings → Add input methods. Choose Ukrainian.</p>
     <p><a target="_blank" rel="noopener noreferrer" href="https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows">Windows</a> · Language &amp; region → … → Language options → Add a keyboard.{' '}
       <a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/en-gb/guide/mac-help/-mchlp1406/mac">macOS</a> · Keyboard → Text Input → Edit → +. Choose Ukrainian.</p>
-    <p><a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/guide/iphone/add-or-change-keyboards-iph73b71eb/ios">iOS</a> · Settings → General → Keyboard → Keyboards → Add New Keyboard.{' '}
-      <a target="_blank" rel="noopener noreferrer" href="https://support.google.com/gboard/answer/2842292">Android</a> · Gboard settings → Languages → Add keyboard. Choose Ukrainian.</p>
     <p>On a physical QWERTY keyboard set to Ukrainian, use {keys.map((letter,i) =>
       <span class="key-map">{'ERFJVN'[i]} → <b lang="uk">{letter}</b>{i === 5 ? '.' : ', '}</span>)}</p>
   </details>
@@ -53,7 +53,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
 </section>
 <section id="final" aria-labelledby="final-heading">
   <h2 id="final-heading">5 · Set the table</h2>
-  <p>Read, tap a seat, then listen. These sentences need no word for “is”.</p>
+  <p>Read, tap a seat, then listen to the two words. These sentences need no word for “is”.</p>
   {([['mom', 'there'], ['dad', 'here']] as const).map(([person, place], i) => (
     <div class="question" data-choice={place} role="group" aria-label={'Row ' + (i + 1)}>
       <Sound sound={[person, place]} label={'row ' + (i + 1)} showLabel="en" sentence>
@@ -78,12 +78,15 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
   </details>
   <div class="question" data-choice="mom">
     <h3>A new note</h3>
-    <strong lang="uk">Мама тут.</strong>
-    <p>The seats have changed. Who’s beside you now?</p>
-    <div class="options">
-      <button type="button" data-answer="dad">Dad</button>
-      <button type="button" data-answer="mom">Mom</button>
-    </div>
+    <Sound sound={['mom', 'here']} label="the note" showLabel="en" sentence>
+      <div slot="before-play">
+        <p>The seats have changed. Who’s beside you now?</p>
+        <div class="options">
+          <button type="button" data-answer="dad">Dad</button>
+          <button type="button" data-answer="mom">Mom</button>
+        </div>
+      </div>
+    </Sound>
     <p data-result role="status"></p>
     <p hidden data-hint>Read the first word again. Does it start with the bar on top or with two peaks?</p>
     <p hidden data-right>Mom is here, beside you. You read the new note!</p>
