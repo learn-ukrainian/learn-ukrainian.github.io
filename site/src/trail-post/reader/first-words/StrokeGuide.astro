@@ -1,0 +1,16 @@
+---
+import type { letters } from './lesson';
+
+interface Props { letter: typeof letters[number] }
+const { strokes, guides } = Astro.props.letter;
+---
+<g class="model" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  {strokes.map((d, i) => <path d={d} pathLength="1" style={'--delay:' + i * .85 + 's'} />)}
+</g>
+<g class="starts" aria-hidden="true">
+  {guides.map(([x, y, ax, ay, angle], i) => <g>
+    <circle cx={x} cy={y} r="7" />
+    <text x={x} y={y + 3.8} text-anchor="middle">{i + 1}</text>
+    <path transform={'translate(' + ax + ' ' + ay + ') rotate(' + angle + ')'} d="M7 0 L-5 -6 L-5 6 Z" />
+  </g>)}
+</g>

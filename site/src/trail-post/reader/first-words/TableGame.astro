@@ -1,6 +1,6 @@
 ---
 import Sound from './Sound.astro';
-import { words } from './lesson';
+import { typingWords, words } from './lesson';
 const rows = [
   ['у', 'к', '', '', ''],
   ['', 'а', '', '', 'о'],
@@ -13,11 +13,16 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
 ---
 <section id="reply" aria-labelledby="reply-heading">
   <h2 id="reply-heading">4 · Type two words</h2>
-  <p>Use the six keys below or tap the box for your own keyboard.</p>
   <div class="keyboard" data-typing>
-    <label for="practice" tabindex="-1">Type “here” from memory.</label>
-    <input id="practice" lang="uk" inputmode="text" enterkeyhint="done" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off" />
-    <small id="key-gaps">Ukrainian key positions · pale keys are for later.</small>
+    <div class="dictation">
+      <label for="practice" tabindex="-1">Type “here” from memory.</label>
+      {typingWords.map(key => <div data-dictation={key} hidden={key !== 'here'}>
+        <Sound sound={key} label={'the word for “' + words[key].meaning + '”'} />
+      </div>)}
+    </div>
+    <input id="practice" lang="uk" inputmode="none" enterkeyhint="done" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off" />
+    <button type="button" data-device aria-controls="practice">Use my own keyboard</button>
+    <small id="key-gaps">Tap the six letters. Pale keys are for later.</small>
     <div class="keys" role="group" aria-label="Ukrainian keyboard" aria-describedby="key-gaps">
       {rows.map(row => <div>{row.map(key => key
         ? <button type="button" lang="uk" data-key={key}>{key}</button>
@@ -27,12 +32,16 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     <p data-result role="status"></p>
     <button type="button" data-change hidden>Now type “there”</button>
     <details><summary>Need a hint?</summary>
-      <p>For “here”, find <b lang="uk">т</b> on the bottom row. Use it twice, with the top left key <b lang="uk">у</b> between.</p>
-      <p>For “there”, keep the first letter. Then use the left key in the middle row and the key below and slightly to its right.</p>
+      <p data-tip="here">Find <b lang="uk">т</b> on the bottom row. Use it twice, with the top left key <b lang="uk">у</b> between.</p>
+      <p data-tip="there" hidden>For “there”, keep the first letter. Tap the left letter in the middle row, then the one just below it.</p>
+      <p data-tip="yes" hidden>Start like “there”. Change the last letter to the second key in the top row.</p>
+      <p data-tip="mom" hidden>Start with the left letter on the bottom row. Go up one row for the vowel. Repeat the pair.</p>
+      <p data-tip="dad" hidden>Use the right letter on the bottom row twice. Follow it with the left vowel first, then the right vowel.</p>
     </details>
   </div>
-  <details>
+  <details id="setup">
     <summary>Add a Ukrainian keyboard</summary>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://support.google.com/chromebook/answer/1059492?hl=en">Chromebook</a> · Settings → Device → Keyboard and inputs → Input settings → Add input methods. Choose Ukrainian.</p>
     <p><a target="_blank" rel="noopener noreferrer" href="https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows">Windows</a> · Language &amp; region → … → Language options → Add a keyboard.{' '}
       <a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/en-gb/guide/mac-help/-mchlp1406/mac">macOS</a> · Keyboard → Text Input → Edit → +. Choose Ukrainian.</p>
     <p><a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/guide/iphone/add-or-change-keyboards-iph73b71eb/ios">iOS</a> · Settings → General → Keyboard → Keyboards → Add New Keyboard.{' '}
@@ -40,6 +49,45 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     <p>On a physical QWERTY keyboard set to Ukrainian, use {keys.map((letter,i) =>
       <span class="key-map">{'ERFJVN'[i]} → <b lang="uk">{letter}</b>{i === 5 ? '.' : ', '}</span>)}</p>
   </details>
+  <p class="step-end">Ready to use both words? <a href="#final">Next step · 5 →</a></p>
+</section>
+<section id="final" aria-labelledby="final-heading">
+  <h2 id="final-heading">5 · Set the table</h2>
+  <p>Read, tap a seat, then listen. These sentences need no word for “is”.</p>
+  {([['mom', 'there'], ['dad', 'here']] as const).map(([person, place], i) => (
+    <div class="question" data-choice={place} role="group" aria-label={'Row ' + (i + 1)}>
+      <Sound sound={[person, place]} label={'row ' + (i + 1)} showLabel="en" sentence>
+        <div class="tabletop" slot="before-play">
+          {(['here','there'] as const).map(position => (
+            <button type="button" data-answer={position}>
+              <i class:list={['token', { striped: position === 'here' }]}></i>{position === 'here' ? 'Beside you' : 'Across'}
+            </button>
+          ))}
+        </div>
+      </Sound>
+      <p data-result role="status"></p>
+      <p hidden data-hint>Read the last word again. <b lang="uk">тут</b> (here) ends in <b lang="uk">т</b>. <b lang="uk">там</b> (there) ends in <b lang="uk">м</b>.</p>
+      <p hidden data-right>{person === 'mom' ? 'Mom sits across from you at the plain circle.' : 'Dad sits beside you at the striped circle.'}</p>
+    </div>
+  ))}
+  <p>Is Dad beside you? Say your reply and picture its three letters.</p>
+  <details>
+    <summary>Check your reply</summary>
+    <p><b lang="uk">так</b> — yes! Did you finish with <b lang="uk">к</b>?</p>
+    <Sound sound="yes" label={words.yes.print} showLabel="uk" />
+  </details>
+  <div class="question" data-choice="mom">
+    <h3>A new note</h3>
+    <strong lang="uk">Мама тут.</strong>
+    <p>The seats have changed. Who’s beside you now?</p>
+    <div class="options">
+      <button type="button" data-answer="dad">Dad</button>
+      <button type="button" data-answer="mom">Mom</button>
+    </div>
+    <p data-result role="status"></p>
+    <p hidden data-hint>Read the first word again. Does it start with the bar on top or with two peaks?</p>
+    <p hidden data-right>Mom is here, beside you. You read the new note!</p>
+  </div>
   <details id="handwriting">
     <summary>Optional · Reading handwriting</summary>
     <div class="question" data-choice="тато">
@@ -59,7 +107,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
           <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8" d={handM} />
         </svg> by hand
       </div>
-      <p>Read the first three letters. Which card is this?</p>
+      <p>The oval with a stem is <b lang="uk">а</b>. Read the first three letters. Which card is this?</p>
       <div class="hands">
         <svg viewBox="0 0 165 65" role="img" aria-label="Handwriting with three downstrokes, an oval with a stem, then three downstrokes">
           <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
@@ -83,7 +131,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     </div>
     <div class="question" data-choice="мама">
       <h3>Which card is this?</h3>
-      <p>Look at the first stroke. Does it dip or loop?</p>
+      <p>Look at the first stroke. Do you see a sharp dip or three joined downstrokes?</p>
       <div class="hands">
         <svg viewBox="0 0 165 65" role="img" aria-label="A sharp dip, an oval with a stem, then another dip">
           <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
@@ -101,31 +149,5 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
       <p hidden data-right><b lang="uk">мама</b> — mom. Both halves start with <b lang="uk">м</b> and end in <b lang="uk">а</b>.</p>
     </div>
   </details>
-  <p class="step-end">Ready to use both words? <a href="#final">Next step · 5 →</a></p>
-</section>
-<section id="final" aria-labelledby="final-heading">
-  <h2 id="final-heading">5 · Set the table</h2>
-  <p>Who sits where? Read each row and tap the seat for that person. Play the row to check how it sounds.</p>
-  {([['mom', 'there'], ['dad', 'here']] as const).map(([person, place], i) => (
-    <div class="question" data-choice={place} role="group" aria-label={'Row ' + (i + 1)}>
-      <Sound sound={[person, place]} label={'row ' + (i + 1)} showLabel="en" />
-      <div class="tabletop">
-        {(['here','there'] as const).map(position => (
-          <button type="button" data-answer={position}>
-            <i class:list={['token', { striped: position === 'here' }]}></i>{position === 'here' ? 'Beside you' : 'Across'}
-          </button>
-        ))}
-      </div>
-      <p data-result role="status"></p>
-      <p hidden data-hint>Read the last word again. <b lang="uk">тут</b> (here) ends in <b lang="uk">т</b>. <b lang="uk">там</b> (there) ends in <b lang="uk">м</b>.</p>
-      <p hidden data-right>{person === 'mom' ? 'Mom sits across from you at the plain circle.' : 'Dad sits beside you at the striped circle.'}</p>
-    </div>
-  ))}
-  <p>Is Dad beside you? Say your answer in Ukrainian, then spell it without looking back.</p>
-  <details>
-    <summary>Check your reply</summary>
-    <p><b lang="uk">так</b> — yes! Did you finish with <b lang="uk">к</b>?</p>
-    <Sound sound="yes" label={words.yes.print} showLabel="uk" />
-  </details>
-  <p class="step-end">You read the seating plan! <a href="#first-try">Next step · 6 →</a></p>
+  <p class="step-end">Three sentences! <a href="#first-try">Next step · 6 →</a></p>
 </section>

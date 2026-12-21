@@ -6,9 +6,10 @@ interface Props {
   label: string;
   showLabel?: 'uk' | 'en';
   cue?: string;
+  sentence?: boolean;
   alternate?: Clip;
 }
-const { sound, label, showLabel, cue, alternate } = Astro.props;
+const { sound, label, showLabel, cue, sentence, alternate } = Astro.props;
 const accessibleLabel = alternate ? label + ' in Yabluko' : label;
 const recordings = import.meta.glob<string>('./voice/*.mp3', {
   eager: true, query: '?url&no-inline', import: 'default',
@@ -24,9 +25,11 @@ const urls = (Array.isArray(sound) ? sound : [sound]).map(key => {
   {Array.isArray(sound) && <div class="new-print" lang="uk">
     {sound.map((key, index) => {
       const word = words[key].print;
-      return <Fragment>{index > 0 && ' · '}<b>{word[0].toUpperCase() + word.slice(1)}</b></Fragment>;
+      const capital = word[0].toUpperCase() + word.slice(1);
+      return <Fragment>{index > 0 && (sentence ? ' ' : ' · ')}<b>{sentence && index > 0 ? word : capital}</b>{sentence && index === sound.length - 1 && '.'}</Fragment>;
     })}
   </div>}
+  <slot name="before-play" />
   <div class="speeds">
     <button type="button" data-speed="1" aria-label={'Play ' + accessibleLabel}>Play{showLabel && <span lang={showLabel}>{' ' + label}</span>}</button>
     <button type="button" data-speed="0.75" aria-label={'Slower ' + accessibleLabel}>Slower</button>

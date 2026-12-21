@@ -12,47 +12,50 @@ export const words = {
   yes: { print: 'так', marked: 'так', meaning: 'yes', example: '“Is Mom home?”' },
 } as const;
 
-// Each numbered guide has a label x and the stroke’s starting x/y in the copy SVG.
+export const typingWords = ['here', 'there', 'yes', 'mom', 'dad'] as const;
+
+// Guides share the pen path’s coordinate space. Each tuple locates the number
+// (x, y) and the arrow along that stroke (x, y, clockwise degrees from right).
 export const letters = [
   {
-    key: 'm', upper: 'М', lower: 'м', video: 'Ez95H4ibuJo', note: 'Like the m in “map”. Keep the sides straight.',
+    key: 'm', upper: 'М', lower: 'м', video: 'Ez95H4ibuJo', note: 'Like m in “map”. Start 1 and 2 at the top left.',
     motion: 'Draw a vertical line down. Lift your hand. From the top left, slope down to the middle, then up to the top right. Draw the right side straight down.',
-    starts: [[3,12,28], [21,12,28], [52,52,28]],
+    cue: 'map', guides: [[1,29,12,48,90], [21,15,23,41,50], [52,15,52,48,90]],
     strokes: ['M12 28 V62', 'M12 28 L32 52 L52 28', 'M52 28 V62'],
   },
   {
-    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'Like the vowel in “father”. Draw an oval with a stroke down the right.',
-    motion: 'Draw an oval, then a vertical stroke on the right.',
-    starts: [[30,46,35], [55,46,28]],
+    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. The extra curve in print sounds the same.',
+    motion: 'From the upper right, curve left and around the oval. Lift, then draw the right side down.',
+    cue: 'father', guides: [[27,15,22,32,144], [48,15,46,48,90]],
     strokes: ['M46 35 C39 24 17 26 15 46 S36 66 46 53', 'M46 28 V62'],
   },
   {
-    key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like the t in “stop”. Draw the bar first.',
+    key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like t in “stop”. Short, with a bar on top.',
     motion: 'Draw the top bar from left to right, then a vertical line down from its center.',
-    starts: [[12,12,29], [32,32,29]],
+    cue: 'stop', guides: [[10,15,22,29,0], [33,15,32,48,90]],
     strokes: ['M12 29 H52', 'M32 29 V62'],
   },
   {
-    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Round your lips for a steady “oh”. Don’t let it turn into “oo”.',
+    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Round your lips. Hold the vowel steady without sliding into “oo”.',
     motion: 'Start at the top and draw an oval counterclockwise.',
-    starts: [[32,32,28]],
+    cue: 'steady o', guides: [[32,15,18,37,120]],
     strokes: ['M32 28 A16 17 0 1 0 32 62 A16 17 0 1 0 32 28'],
   },
   {
-    key: 'u', upper: 'У', lower: 'у', video: 'VB1O6PmtYRU', note: 'It looks like English y, but it always sounds like “oo” in “food”.',
+    key: 'u', upper: 'У', lower: 'у', video: 'VB1O6PmtYRU', note: 'Looks like English y. Say “oo” as in “food”. Only the small letter dips below.',
     motion: 'Start at the top left and slope down to the right. From the top right, draw a longer stroke down to the left, past the line.',
-    starts: [[13,13,28], [51,51,28]],
+    cue: 'food', guides: [[13,15,21,43,62], [51,15,43,43,118]],
     strokes: ['M13 28 L32 63', 'M51 28 L25 77 Q22 82 15 81'],
   },
   {
-    key: 'k', upper: 'К', lower: 'к', video: 'J7sGEI4-xJo', note: 'Like the k in “sky”. Keep both slants between the lines.',
+    key: 'k', upper: 'К', lower: 'к', video: 'J7sGEI4-xJo', note: 'Like k in “sky”. Keep the whole letter short, even the upright.',
     motion: 'Draw a vertical line. From the top right, draw a diagonal to its center. Add a diagonal down to the right.',
-    starts: [[9,16,28], [50,47,28], [29,25,41]],
+    cue: 'sky', guides: [[14,15,16,48,90], [48,15,35,35,150], [56,46,37,52,41]],
     strokes: ['M16 28 V62', 'M47 28 L16 46', 'M25 41 L49 62'],
   },
 ] as const;
 
-// Decoding only. Keep these out of the model words and teacher cues.
+// Decoding only. Keep the answers out of the learner’s model words.
 export const firstTry = [
   { key: 'poppy', print: 'мак', meaning: 'poppy' },
   { key: 'comma', print: 'ко́ма', meaning: 'comma' },

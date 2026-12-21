@@ -1,10 +1,34 @@
-import { words } from './lesson';
+import { typingWords, words } from './lesson';
 
 document.querySelector<HTMLAnchorElement>('a[href="#books"]')!.onclick = () => {
   document.querySelector<HTMLDetailsElement>('#sources')!.open = true;
   document.querySelector<HTMLDetailsElement>('#books')!.open = true;
 };
-document.querySelector<HTMLButtonElement>('[data-print]')!.onclick = () => window.print();
+const paper = document.querySelector<HTMLDetailsElement>('#paper')!;
+for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#paper"]')) {
+  link.onclick = () => { paper.open = true; };
+}
+
+// Browser print defaults to the practice sheet. Restore the teacher’s closed
+// key after printing so answers never stay on the classroom screen.
+const teacher = document.querySelector<HTMLDetailsElement>('#teacher')!;
+let openedForPrint: HTMLDetailsElement[] = [];
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-print]')) {
+  button.onclick = () => {
+    teacher.classList.toggle('print-teacher', button.dataset.print === 'teacher');
+    window.print();
+  };
+}
+window.addEventListener('beforeprint', () => {
+  const sheets = teacher.classList.contains('print-teacher')
+    ? [...teacher.querySelectorAll('details')] : [paper];
+  openedForPrint = sheets.filter(sheet => !sheet.open);
+  for (const sheet of openedForPrint) sheet.open = true;
+});
+window.addEventListener('afterprint', () => {
+  for (const sheet of openedForPrint) sheet.open = false;
+  teacher.classList.remove('print-teacher');
+});
 
 // Only one playback owns the current highlight and any pending inter-word pause.
 let stopPlayback: (() => void) | undefined;
@@ -48,13 +72,14 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
         voice.onended = () => {
           line[index]?.classList.remove('speaking');
           if (index + 1 === clips.length) stop();
-          else timer = window.setTimeout(() => playClip(index + 1), 500);
+          else timer = window.setTimeout(() => playClip(index + 1), voice.playbackRate < 1 ? 1100 : 500);
         };
         voice.play().catch(() => {
           if (stopPlayback !== stop) return;
           stop();
           status.textContent = 'Audio unavailable. Use the written clues.';
-          document.querySelector<HTMLDetailsElement>('#silent')!.open = true;
+          const local = box.closest('[data-ear]')?.querySelector('details');
+          (local ?? document.querySelector<HTMLDetailsElement>('#silent')!).open = true;
         });
       }
       playClip(0);
@@ -70,20 +95,20 @@ for (const study of document.querySelectorAll<HTMLElement>('.study')) {
     model.classList.add('drawing');
   };
 
-  // Capture only the pale copy. Pan outside the SVG or pinch to zoom.
-  const pad = model.querySelector<SVGRectElement>('[data-trace]')!;
+  // Capture only the pale copy. The model stays scrollable.
+  const pad = study.querySelector<HTMLDivElement>('[data-trace]')!;
   const ink = model.querySelector<SVGGElement>('.ink')!;
   const clear = study.querySelector<HTMLButtonElement>('[data-clear]')!;
   clear.onclick = () => {
     ink.replaceChildren();
-    clear.hidden = true;
+    clear.disabled = true;
   };
   pad.onpointerdown = event => {
     if (!event.isPrimary || event.button !== 0) return;
     pad.setPointerCapture(event.pointerId);
     const stroke = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
     ink.append(stroke);
-    clear.hidden = false;
+    clear.disabled = false;
     const draw = (point: PointerEvent) => {
       if (point.pointerId !== event.pointerId) return;
       const screen = model.createSVGPoint();
@@ -110,7 +135,14 @@ for (const question of document.querySelectorAll<HTMLElement>('[data-choice]')) 
   if (next) next.onclick = () => {
     stopPlayback?.();
     question.hidden = true;
-    const following = question.nextElementSibling as HTMLElement;
+    const following = question.nextElementSibling?.matches('[data-ear]')
+      ? question.nextElementSibling as HTMLElement
+      : document.querySelector<HTMLElement>('[data-ear]')!;
+    following.querySelector('details')!.open = false;
+    following.querySelector('[data-result]')!.replaceChildren();
+    following.querySelectorAll('[data-answer]').forEach(choice => choice.classList.remove('correct', 'wrong'));
+    following.querySelector<HTMLButtonElement>('[data-next]')!.hidden = true;
+    following.querySelector('.audio-status')!.textContent = '';
     following.hidden = false;
     following.querySelector('button')!.focus();
   };
@@ -131,12 +163,25 @@ for (const question of document.querySelectorAll<HTMLElement>('[data-choice]')) 
 
 const input = document.querySelector<HTMLInputElement>('#practice')!;
 const change = document.querySelector<HTMLButtonElement>('[data-change]')!;
-const prompts = ['here', 'there', 'yes', 'mom', 'dad'] as const;
+const device = document.querySelector<HTMLButtonElement>('[data-device]')!;
+device.onclick = () => {
+  const own = input.inputMode === 'none';
+  input.inputMode = own ? 'text' : 'none';
+  device.textContent = own ? 'Use the six keys' : 'Use my own keyboard';
+  if (own) input.focus();
+  else input.blur();
+};
 let current = 0;
 change.onclick = () => {
-  current = (current + 1) % prompts.length;
+  current = (current + 1) % typingWords.length;
+  stopPlayback?.();
+  const target = typingWords[current];
+  for (const part of document.querySelectorAll<HTMLElement>('[data-tip], [data-dictation]')) {
+    part.hidden = (part.dataset.tip ?? part.dataset.dictation) !== target;
+  }
+  document.querySelector<HTMLDetailsElement>('.keyboard details')!.open = false;
   const prompt = document.querySelector<HTMLLabelElement>('label[for=practice]')!;
-  prompt.textContent = 'Type “' + words[prompts[current]].meaning + '” from memory.';
+  prompt.textContent = 'Type “' + words[target].meaning + '” from memory.';
   input.value = '';
   resetCopy();
   prompt.focus();
@@ -165,19 +210,19 @@ input.onkeydown = event => {
   }
 };
 check.onclick = () => {
-  const target = prompts[current];
+  const target = typingWords[current];
   const word = words[target];
   const value = input.value.trim().toLowerCase();
   change.hidden = value !== word.print;
   if (/[a-z]/i.test(value)) {
-    feedback.textContent = 'You used a letter from the English alphabet. Tap the Ukrainian keys above.';
+    feedback.textContent = 'You used a letter from the English alphabet. Tap the Ukrainian keys in this card.';
   } else if (value === word.print) {
     change.textContent = current === 0 ? 'Now type “there”'
-      : current === prompts.length - 1 ? 'Start again'
-      : 'Optional · Try “' + words[prompts[current + 1]].meaning + '”';
+      : current === typingWords.length - 1 ? 'Start again'
+      : 'Optional · Try “' + words[typingWords[current + 1]].meaning + '”';
     feedback.textContent = target !== 'here' && target !== 'there'
       ? 'All letters match. ' + word.print + ' — ' + word.meaning + '.'
-      : target === 'here' ? 'All three match. тут — here. The first and last letters are т.'
+      : target === 'here' ? 'You typed тут — here! The first and last letters match.'
       : 'All three match. там — there. The last letter is м.';
   } else if (target !== 'here' && target !== 'there') {
     const miss = [...word.print].findIndex((letter, i) => value[i] !== letter);

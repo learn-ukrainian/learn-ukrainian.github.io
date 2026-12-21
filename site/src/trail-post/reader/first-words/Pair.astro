@@ -1,42 +1,37 @@
 ---
 import Sound from './Sound.astro';
+import StrokeGuide from './StrokeGuide.astro';
 import { letters } from './lesson';
 interface Props { start: 0 | 2 | 4 }
 const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
 ---
 <div class="pair">
-  {pair.map(({ lower, upper, key, note, motion, strokes, starts }) => (
+  {pair.map(letter => (
     <div class="study">
-      <div class="copy">
-        <span class="cases" lang="uk">{upper} {lower}</span>
-        <svg viewBox="0 0 160 88" role="img" aria-label={'Copy lowercase ' + lower} fill="none" stroke="currentColor">
-          <desc>{motion}</desc>
-          <path d="M0 26 H160 M0 64 H160" opacity=".38" stroke-width="1" />
-          {[0, 65].map(offset => (
-            <g transform={'translate(' + (offset + 14) + ',0)'} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity={offset ? '.32' : '1'}>
-              {strokes.map((d,i) => <path d={d} pathLength="1" style={'--delay:' + i * 0.85 + 's'} />)}
-            </g>
-          ))}
-          <g transform="translate(14 0)" class="starts" aria-hidden="true">
-            {starts.map(([label, x, y], i) => <g>
-              <path d={'M' + label + ' 19 L' + x + ' ' + y} stroke-width="1" />
-              <circle cx={x} cy={y} r="2" />
-              <text x={label} y="16" stroke="none" text-anchor="middle">{i + 1}</text>
-            </g>)}
-          </g>
-          <g class="ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></g>
-          <rect data-trace x="80" y="0" width="80" height="88" fill="transparent" stroke="none" />
-        </svg>
+      <div class="letter-note">
+        <span class="cases" lang="uk">{letter.upper} {letter.lower}</span>
+        <p>{letter.note}</p>
       </div>
-      <p>{note}</p>
-      <div class="tools">
-        <Sound sound={key} label={'the sound of ' + lower} />
-        <button type="button" data-strokes aria-label={'Watch strokes for ' + lower}>Watch strokes</button>
-        <button type="button" data-clear hidden>Clear ink</button>
+      <div class="copy">
+        <div class="guide">
+          <svg viewBox="0 0 160 88" role="img" aria-label={'Copy lowercase ' + letter.lower}>
+            <desc>{letter.motion}</desc>
+            <path d="M0 5 H160 M0 64 H160" stroke="currentColor" opacity=".45" />
+            <path d="M0 26 H160" stroke="currentColor" stroke-dasharray="3 2" opacity=".45" />
+            <g transform="translate(8 0)"><StrokeGuide letter={letter} /></g>
+            <g transform="translate(88 0)" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".32">
+              {letter.strokes.map(d => <path d={d} />)}
+            </g>
+            <g class="ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+          </svg>
+          <div data-trace aria-hidden="true"></div>
+        </div>
+        <div class="tools">
+          <Sound sound={letter.key} label={'the sound of ' + letter.lower} />
+          <button type="button" data-strokes aria-label={'Watch strokes for ' + letter.lower}>Watch<span> strokes</span></button>
+          <button type="button" data-clear disabled aria-label={'Clear ink for ' + letter.lower}>Clear<span> ink</span></button>
+        </div>
       </div>
     </div>
   ))}
 </div>
-<p class="case-note">{Astro.props.start === 0 ? <>In print, the small <b lang="uk">а</b> can have an extra curve. It sounds the same.</> :
-    Astro.props.start === 2 ? <>Keep the little <b lang="uk">т</b> short, with its bar on top.</> :
-    <>The tail of <b lang="uk">у</b> dips below the line. The capital stops on it.</>}</p>
