@@ -309,8 +309,55 @@ test('Ivan Franko «Після розповіді» provides three open Danylo-m
   expect(
     practice?.querySelector('#svidky [data-tabs]')?.querySelectorAll('[role="tab"]'),
   ).toHaveLength(3);
+  expect(practice?.querySelector('[data-reveal]')).toBeNull();
   expect(practice?.querySelector('footer')).toBeTruthy();
   expect(practice?.querySelector('a[href="#a130"]')).toBeNull();
+
+  // Defect class: franko_stop3_recall_qa_or_answer_reveal_regression
+  // Stop 3 panels present contrasting primary voices for the open comparison prompt — never factual recall Q&A or answer reveals.
+  const stop3 = practice?.querySelector('#svidky');
+  const stop3Panels = [...(stop3?.querySelectorAll('[role="tabpanel"]') ?? [])];
+  expect(stop3Panels).toHaveLength(3);
+  for (const panel of stop3Panels) {
+    // Strip verbatim blockquotes so historical quotations with '?' wouldn't false-positive, then assert zero recall questions in framing or glosses.
+    const panelClone = panel.cloneNode(true) as typeof panel;
+    for (const bq of panelClone.querySelectorAll('blockquote')) bq.remove();
+    expect(panelClone.textContent).not.toMatch(/\?/);
+    expect(panelClone.querySelector('.ask, .answer, [data-reveal]')).toBeNull();
+    for (const gloss of panel.querySelectorAll('.gloss')) {
+      expect(gloss.textContent).not.toMatch(/підтверджу|правильн|насправді|відповід/iu);
+    }
+  }
+
+  // Defect class: franko_stop3_pavlyk_quote_wording_alteration
+  // Preserve Pavlyk's exact original wording «доси» from Salii (2022, p. 34) in both panel and source list.
+  const stop3Panel1Quotes = [...(stop3?.querySelectorAll('#p-s1 blockquote') ?? [])].map(
+    (el) => el.textContent ?? '',
+  );
+  const stop3PavlykSources = [...(stop3?.querySelectorAll('details.src q') ?? [])]
+    .map((el) => el.textContent ?? '')
+    .filter((text) => text.includes('власти'));
+  expect(
+    stop3Panel1Quotes.some((q) => q.includes('власти й доси не знають, що лист був до мене')),
+  ).toBe(true);
+  expect(stop3PavlykSources).toEqual(['власти й доси не знають, що лист був до мене']);
+  expect(stop3?.textContent).not.toContain('власти й досі');
+
+  // Defect class: franko_stop2_ungrounded_timing_or_note81_misattribution
+  // Stop 2 «Різні миті» keeps timing as an open reading (never claiming Petro places it at first news at home)
+  // and aligns Petro Franko's citation with note 81 («Спогади про батька», «Спогади про Івана Франка», 2011, с. 653).
+  const stop2 = practice?.querySelector('#dvoie');
+  const dTimeText = stop2?.querySelector('#d-time')?.textContent ?? '';
+  expect(dTimeText).toMatch(/можлив|не називає/iu);
+  expect(dTimeText).not.toMatch(/першу звістку|вдома/iu);
+  const stop2PetroCaption = stop2?.querySelector('figure figcaption')?.textContent ?? '';
+  const stop2SrcText = stop2?.querySelector('details.src')?.textContent ?? '';
+  expect(stop2PetroCaption).toContain('Спогади про батька');
+  expect(stop2PetroCaption).not.toContain('Іван Франко з близька');
+  expect(stop2SrcText).toContain('Спогади про батька');
+  expect(stop2SrcText).toContain('Спогади про Івана Франка');
+  expect(stop2SrcText).toContain('653');
+  expect(stop2SrcText).not.toContain('Іван Франко з близька');
 });
 
 test('Ivan Franko apparatus removes stale Stus transition, duplicate photo credits, dictionary dump, straight quotes and Wikipedia citations (defect class: franko_apparatus_stale_transition_duplicate_photo_or_dump_regression)', () => {
