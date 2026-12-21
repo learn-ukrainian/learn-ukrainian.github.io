@@ -939,6 +939,13 @@ export function renderBiographyMarkdown(
   }
   sections.push(sentenceParts.join('\n\n'));
 
+  if (story.exercises?.length) {
+    const exercisesText = renderHtmlBlocks(story.exercises, 3);
+    if (exercisesText) {
+      sections.push(['## Після розповіді', exercisesText].join('\n\n'));
+    }
+  }
+
   if (story.next) {
     const nextHtmlUrl = `${SITE_ORIGIN}${story.next.href}`;
     const nextMdUrl = `${SITE_ORIGIN}${story.next.href.replace(/\/$/, '')}.md`;
@@ -951,13 +958,6 @@ export function renderBiographyMarkdown(
       if (body) nextParts.push(body);
     }
     sections.push(nextParts.join('\n\n'));
-  }
-
-  if (story.exercises?.length) {
-    const exercisesText = renderHtmlBlocks(story.exercises, 3);
-    if (exercisesText) {
-      sections.push(['## Після розповіді', exercisesText].join('\n\n'));
-    }
   }
 
   const glossaryLines = story.glossary.map(

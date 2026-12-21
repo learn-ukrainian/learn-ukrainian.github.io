@@ -3,7 +3,38 @@ import type { Story } from './story';
 interface Props { parts: Story['sentence']; verse?: boolean }
 const { parts, verse } = Astro.props;
 type Part = Story['sentence'][number];
-const lines: Part[][] = [];
+type Token =
+  | { kind: 'text'; text: string }
+  | { kind: 'word'; word: number; label: string; punct?: string };
+
+const TRAILING_PUNCT = /^[,.;:!?…»)\]]+/;
+
+function tokenize(seq: Part[]): Token[] {
+  const out: Token[] = [];
+  for (let i = 0; i < seq.length; i++) {
+    const part = seq[i];
+    if (typeof part === 'string') {
+      if (part) out.push({ kind: 'text', text: part });
+      continue;
+    }
+    const next = seq[i + 1];
+    if (typeof next === 'string') {
+      const match = next.match(TRAILING_PUNCT);
+      if (match) {
+        const punct = match[0];
+        const rest = next.slice(punct.length);
+        out.push({ kind: 'word', word: part.word, label: part.label, punct });
+        if (rest) out.push({ kind: 'text', text: rest });
+        i++;
+        continue;
+      }
+    }
+    out.push({ kind: 'word', word: part.word, label: part.label });
+  }
+  return out;
+}
+
+const lines: Token[][] = [];
 if (verse) {
   let line: Part[] = [];
   for (const part of parts) {
@@ -11,7 +42,7 @@ if (verse) {
       const pieces = part.split('\n');
       pieces.forEach((piece, i) => {
         if (i > 0) {
-          lines.push(line);
+          lines.push(tokenize(line));
           line = [];
         }
         if (piece) line.push(piece);
@@ -20,7 +51,10 @@ if (verse) {
       line.push(part);
     }
   }
-  if (line.length) lines.push(line);
+  if (line.length) lines.push(tokenize(line));
 }
+const tokens = verse ? [] : tokenize(parts);
 ---
-{verse ? <p>{lines.map(line => <span>{line.map(part => typeof part === 'string' ? part : <button class="word" data-word={part.word} aria-haspopup="dialog">{part.label}</button>)}</span>)}</p> : <p>{parts.map(part => typeof part === 'string' ? part : <button class="word" data-word={part.word} aria-haspopup="dialog">{part.label}</button>)}</p>}
+{verse
+  ? <p>{lines.map(line => <span>{line.map(token => token.kind === 'text' ? token.text : token.punct ? <span class="word-bound"><button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>{token.punct}</span> : <button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>)}</span>)}</p>
+  : <p>{tokens.map(token => token.kind === 'text' ? token.text : token.punct ? <span class="word-bound"><button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>{token.punct}</span> : <button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>)}</p>}
