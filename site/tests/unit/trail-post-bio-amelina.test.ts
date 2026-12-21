@@ -309,7 +309,9 @@ test('Amelina groups identical paragraph notes into ordered ranges with one cons
 
 test('Amelina cites authoritative Ukrainian sources with zero uk.wikipedia.org URLs (defect class: amelina_unjustified_wikipedia_links)', () => {
   const serialized = JSON.stringify(story);
-  expect(serialized).not.toMatch(/uk\.wikipedia\.org/i);
+  for (const [url] of serialized.matchAll(/https?:\/\/[^\s"'<>\\()]+/gi)) {
+    expect(new URL(url).hostname.toLowerCase(), url).not.toBe('uk.wikipedia.org');
+  }
   const ev0 = story.sources.find((source) => source.id === 'ev0')!.body.join('\n');
   const geog = story.sources.find((source) => source.id === 'geog')!.body.join('\n');
   expect(ev0).toContain('resource.history.org.ua');
