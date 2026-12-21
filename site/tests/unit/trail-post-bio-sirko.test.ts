@@ -39,7 +39,7 @@ test('person 41 cannot disappear from the published sequence, HTML, Markdown or 
   const md = await response.text();
   expect(md).toContain('# Іван Сірко');
   expect(md).toContain('Кистю на грудях. [92]');
-  expect(md).toContain('Л9. Людмила Крилова');
+  expect(md).toContain('Л8. Людмила Крилова, Галина Лебединська й Сергій Сегеда');
   const index = await (await llms({} as Parameters<typeof llms>[0])).text();
   const row = index.split('\n').find((line) => line.includes('/bio/ivan-sirko.md'));
   expect(row).toContain('[Іван Сірко](' + SITE_ORIGIN + '/bio/ivan-sirko.md)');
@@ -62,26 +62,72 @@ function checkPublicText(text: string) {
   );
 }
 
-test('approved story, euphony corrections and source distinctions survive conversion without editorial leaks', () => {
+test('approved story, euphony corrections, Ruin transitions, glossary and URL host filters survive conversion without editorial leaks (defect class: sirko_prose_transition_glossary_or_unverified_host_regression)', () => {
   validateReferences(story);
   expect(story.chapters).toHaveLength(11);
+  expect(story.chapters[10].title).toBe('Два обличчя');
   expect(paragraphs.map((p) => p.n)).toEqual(Array.from({ length: 92 }, (_, i) => i + 1));
-  // The 92 paragraphs after approved euphony edits, rr-sirko-1 reader fixes, and Wikipedia removal.
+  // The 92 paragraphs after approved euphony edits, rr-sirko-1 reader fixes, Wikipedia removal,
+  // and per-life rendered-page review fixes.
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '2f15deac051c7245974ed07ea3a6404c5d0547e408edf55a4c3f66edc9075f73',
+    '31d9d0642a52681057f5a528ebf2e203b1c29ededfa133009950fcb611c89bbe',
   );
   expect(prose[7]).toContain('воював разом із Богданом Хмельницьким');
   expect(prose[13]).toContain('в оповіді про похорон Сірка');
   expect(prose[15]).toContain('із сотню років');
+  expect(prose[21]).toContain('Під час тих осінніх походів 1667 року, зокрема до Кафи');
   expect(prose[26]).toContain('А Запорожжям взялися порядкувати вдвох.');
+  expect(prose[29]).toContain('А в київському архіві');
+  expect(prose[29]).toContain('В описі документа це вмістилося в одне речення.');
   expect(prose[31]).toContain('із жінки');
+  expect(prose[34]).toContain(
+    'На Січі стався розкол: частина запорожців обрала собі іншого гетьмана — Петра Суховія',
+  );
+  expect(prose[35]).toContain('Сірко, який не пішов за Суховієм, прийшов гетьманові на порятунок.');
+  expect(prose[38]).toContain('На той час він уже полишив Поділля');
+  expect(prose[41]).toContain('коли Сірко був поза Січчю, на Лівобережжі');
+  expect(prose[54]).toContain('А коли лави ворогів на вулицях порідшали');
   expect(prose[54]).toContain('із шаблями');
+  expect(prose[56]).toContain('Далі Величко згадує');
   expect(prose[73]).toContain('із Сірком');
+  expect(prose[75]).toContain('З ім’ям Сірка пов’язаний ще один лист.');
+  expect(prose[87]).toContain(
+    'Минуло майже вісімдесят років — і погляд Сірка спробували повернути вже не з натурників, а за черепом.',
+  );
   expect(prose[90]).toContain('права рука похованого');
-  expect(JSON.stringify(original)).not.toMatch(/wikipedia\.org|ochakiv\.mk\.ua/i);
+
+  // Verify blocked domains via URL hostname parsing plus plain lowercase substring checks
+  // (no unanchored hostname regex alternation — PR #14197 review-of-record note).
+  const rawEntry = JSON.stringify(original);
+  const rawEntryLower = rawEntry.toLowerCase();
+  expect(rawEntryLower).not.toContain('wikipedia.org');
+  expect(rawEntryLower).not.toContain('ochakiv.mk.ua');
+  for (const [rawUrl] of rawEntry.matchAll(/https?:\/\/[^"\\<>\s)]+/gi)) {
+    const host = new URL(rawUrl).hostname.toLowerCase();
+    expect(host === 'wikipedia.org' || host.endsWith('.wikipedia.org'), rawUrl).toBe(false);
+    expect(host === 'ochakiv.mk.ua' || host.endsWith('.ochakiv.mk.ua'), rawUrl).toBe(false);
+  }
+
   expect(story.unknown).toContain('історика XX століття Дмитра Дорошенка');
-  expect(story.glossary).toHaveLength(18);
-  expect(story.stops).toHaveLength(47);
+  expect(story.glossary).toHaveLength(30);
+  const glossaryWords = story.glossary.map((item) => item.word);
+  expect(glossaryWords).toEqual(
+    expect.arrayContaining([
+      'старши́на',
+      'квати́рка',
+      'віко́нниця',
+      'дрючо́к',
+      'підво́да',
+      'повиту́ха',
+      'при́ступ',
+      'обляга́ти, облягти́',
+      'бусурма́н',
+      'порохови́й льох',
+      'за́грава, загра́ва',
+      'спа́ти',
+    ]),
+  );
+  expect(story.stops).toHaveLength(40);
   const stopKeys = story.stops.map((stop) => `${stop.date} · ${stop.town}`);
   expect(new Set(stopKeys).size).toBe(story.stops.length);
   expect(story.stops.map((stop) => stop.town)).not.toEqual(
@@ -92,7 +138,7 @@ test('approved story, euphony corrections and source distinctions survive conver
     if (stop.pin >= 0) expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
   }
   expect(story.maps.join('')).not.toMatch(/Усерд|data-place="12"/);
-  checkPublicText(JSON.stringify(original));
+  checkPublicText(rawEntry);
 });
 
 test('a misspelt Глібовськ credit in any biography misidentifies the textbook author', () => {
@@ -104,7 +150,7 @@ test('a misspelt Глібовськ credit in any biography misidentifies the te
   for (const [file, entry] of Object.entries(entries)) {
     expect(JSON.stringify(entry), file).not.toContain('Глібовськ');
   }
-  expect(JSON.stringify(original).match(/Хлібовська/gu)).toHaveLength(10);
+  expect(JSON.stringify(original).match(/Хлібовська/gu)).toHaveLength(13);
 });
 
 async function renderReader() {
@@ -115,38 +161,54 @@ async function renderReader() {
   return window;
 }
 
-test('recall questions or an answer key replace the three open reflections after the story', async () => {
+test('after-story reflections follow the Danylo interactive model with open questions, real historian debate, and no answer key or recall (defect class: sirko_practice_static_cards_recall_or_missing_historian_debate)', async () => {
   const window = await renderReader();
   try {
     const practice = window.document.querySelector('#practice')!;
     expect(practice.textContent).toContain('Правильних відповідей тут немає');
-    expect(
-      practice.querySelector('button, .answer, [data-pick], [data-reveal], [data-choices]'),
-    ).toBeNull();
     expect(practice.textContent).not.toMatch(/правильна відповідь|відповідь\s*[:—]|абзац|звірте/iu);
     const stops = [...practice.querySelectorAll('section')];
     expect(stops.map((s) => s.querySelector('h2')?.textContent)).toEqual([
-      'Одна мить, три голоси',
+      'Одна мить, два голоси й тиша',
       'Хто це розповідає',
       'Двоє про одного',
     ]);
-    expect(practice.textContent.match(/\?/gu)).toHaveLength(3);
-    const prompts = [/для вас звучить/u, /для вас найпереконливіша/u, /ви провели б межу/u];
-    for (const [index, stop] of stops.entries()) {
-      expect(stop.querySelectorAll('.ask')).toHaveLength(1);
-      const question = stop.querySelector('.ask')!.textContent;
-      expect(question).toMatch(prompts[index]);
-      expect(question).toMatch(/\?$/u);
+    expect(stops.every((s) => s.querySelectorAll('.ask').length === 1)).toBe(true);
+    for (const stop of stops) {
+      expect(stop.querySelector('.ask')!.textContent).toMatch(/\?$/u);
+      expect(stop.querySelector('details.src > summary')?.textContent).toBe('Звідки ці слова');
     }
-    expect(stops[0].textContent).toMatch(/1675.*Величк.*польській.*самих бранців/su);
-    expect(stops[1].textContent).toMatch(/Коховський.*Величко.*Історія Русів/su);
-    expect(stops[2].textContent).toMatch(/Конотоп.*Підгайц.*Руїн/su);
+
+    // Stop 1 (#holosy): interactive card picker with two textual accounts + silence of captives.
+    const holosy = practice.querySelector('#holosy')!;
+    expect(holosy.querySelector('[data-pick="a"]')).not.toBeNull();
+    expect(holosy.querySelectorAll('[data-pick="a"] button.card')).toHaveLength(3);
+    expect(holosy.querySelector('#a-after')).not.toBeNull();
+    expect(holosy.textContent).toMatch(/Величко.*Польська віршована хроніка.*Самі бранці/su);
+
+    // Stop 2 (#svidok): interactive source-criticism card picker.
+    const svidok = practice.querySelector('#svidok')!;
+    expect(svidok.querySelector('[data-pick="c"]')).not.toBeNull();
+    expect(svidok.querySelectorAll('[data-pick="c"] button.card')).toHaveLength(3);
+    expect(svidok.querySelector('#c-after')).not.toBeNull();
+    expect(svidok.textContent).toMatch(/Коховський.*Величко.*Історія Русів/su);
+
+    // Stop 3 (#dvoie): real historian debate (Yavornytskyi vs Doroshenko) with tabs & counter-prompts.
+    const dvoie = practice.querySelector('#dvoie')!;
+    expect(dvoie.querySelector('[data-tabs]')).not.toBeNull();
+    expect(dvoie.querySelectorAll('[role="tab"]')).toHaveLength(2);
+    expect(dvoie.querySelectorAll('[role="tabpanel"]')).toHaveLength(2);
+    expect(dvoie.querySelector('[data-choices="end"]')).not.toBeNull();
+    expect(dvoie.querySelectorAll('[data-choices="end"] button[data-for]')).toHaveLength(3);
+    expect(dvoie.querySelector('#end')).not.toBeNull();
+    expect(dvoie.textContent).toMatch(/Дмитро Яворницький.*Дмитро Дорошенко/su);
+    expect(practice.querySelector('footer')).not.toBeNull();
   } finally {
     await window.happyDOM.abort();
   }
 });
 
-test('a quotation after the story is missing from its own note or points to a different source', async () => {
+test('every quotation after the story is attributed inside its own source disclosure without ghost paragraph links (defect class: sirko_practice_ghost_quote_or_unattributed_citation)', async () => {
   const window = await renderReader();
   try {
     const doc = window.document;
@@ -154,21 +216,24 @@ test('a quotation after the story is missing from its own note or points to a di
     for (const link of practice.querySelectorAll('a')) {
       expect(doc.querySelectorAll(link.getAttribute('href')!)).toHaveLength(1);
     }
+    // No ghost links claiming absent verbatim quotes live inside §16 or §69.
+    expect(practice.querySelectorAll('a[href="#a16"], a[href="#a69"]')).toHaveLength(0);
+    expect(practice.textContent).not.toContain('Отож хай кожен розкаже свою думку щиро');
+
     for (const stop of practice.querySelectorAll('section')) {
-      const quotes = [...stop.querySelectorAll('a[href^="#e"]')].filter((a) =>
-        a.textContent.includes('«'),
+      const srcItems = [...stop.querySelectorAll('details.src li')];
+      expect(srcItems.length).toBeGreaterThanOrEqual(3);
+      const srcQuotes = srcItems.map((li) => li.querySelector('q')?.textContent ?? '');
+      const cardQuotes = [...stop.querySelectorAll('.card .say, blockquote')].map((el) =>
+        el.textContent.replace(/^[«]|[»]$/gu, ''),
       );
-      const citeTitles = [...stop.querySelectorAll('cite')].filter((c) =>
-        c.textContent.includes('«'),
-      );
-      expect(quotes.length).toBeGreaterThan(0);
-      expect(stop.textContent.match(/«/gu)).toHaveLength(quotes.length + citeTitles.length);
-      for (const quote of quotes) {
-        const target = quote.getAttribute('href')!;
-        expect(quote.textContent).toMatch(/^«[^«»]+»$/u);
-        expect(doc.querySelector(`#ev1 ${target} span`)?.textContent, target).toContain(
-          quote.textContent,
-        );
+      expect(cardQuotes.length).toBeGreaterThanOrEqual(3);
+      for (const quote of cardQuotes) {
+        const prefix = quote.slice(0, 28);
+        expect(
+          srcQuotes.some((sq) => sq.includes(prefix)),
+          `Missing <details class="src"> attribution for "${quote}"`,
+        ).toBe(true);
       }
     }
   } finally {
@@ -176,61 +241,145 @@ test('a quotation after the story is missing from its own note or points to a di
   }
 });
 
-test('each story and people link opens its own evidence and the Crimea comparison points to two relevant accounts', async () => {
+test('footnote numbering ascends in visual page order and every story, people, and family link resolves cleanly (defect class: sirko_footnote_order_inversion_or_broken_reference)', async () => {
   const window = await renderReader();
   try {
     const doc = window.document;
     expect(doc.querySelectorAll('.par .fn')).toHaveLength(92);
     for (const { n } of paragraphs) {
       expect(doc.querySelector(`#a${n} .fn`)?.getAttribute('href')).toBe('#e' + n);
-      expect(doc.querySelector(`#ev1 #e${n} span`)?.textContent).toMatch(/«|ЦДІАК|Яворницький/);
+      expect(doc.querySelector(`#ev1 #e${n} span`)?.textContent?.trim().length).toBeGreaterThan(5);
     }
     const sectionLinks = doc.querySelectorAll('#ev2 h3 a');
     expect(Array.from(sectionLinks, (a) => a.getAttribute('href'))).toEqual([
+      '#liudy',
       '#years',
       '#family',
-      '#liudy',
       '#world',
-      '#now',
       '#witness',
+      '#now',
       '#sentence-source',
     ]);
     for (const link of doc.querySelectorAll('main a[href^="#ref-"], #ev2 a[href^="#"]')) {
       const href = link.getAttribute('href')!;
       expect(doc.querySelectorAll(href), href).toHaveLength(1);
     }
-    expect(doc.querySelector('#family > summary')?.textContent).toBe('Рідні');
-    expect(doc.querySelectorAll('#family .tree a')).toHaveLength(5);
-    const familyAnchors = [...doc.querySelectorAll('#family a[href^="#ref-person"]')];
-    expect(familyAnchors.map((a) => a.textContent)).toEqual(['Л1', 'Л1', 'Л2']);
-    for (const anchor of familyAnchors) {
-      const evidence = doc.querySelector('#ev2 ' + anchor.getAttribute('href'))!;
-      expect(evidence.textContent).toMatch(/«|Сегеда/);
-    }
+
+    // Visual order: #liudy renders before #family, so Л1–Л8 must precede Л9–Л10.
     expect(doc.querySelector('#liudy')?.textContent).toBe('Люди в цій історії');
     const peopleRows = doc.querySelectorAll('#liudy + ul li');
-    expect(peopleRows).toHaveLength(7);
+    expect(peopleRows).toHaveLength(8);
+    const peopleText = [...peopleRows].map((li) => li.textContent).join('\n');
+    expect(peopleText).toContain('Богдан і Юрій Хмельницькі та Іван Виговський');
+    expect(peopleText).toContain('Веспасіан Коховський, Григорій Грабянка й Самійло Величко');
+    expect(peopleText).toContain('Ілля Рєпін і Дмитро Яворницький');
+    expect(peopleText).toContain(
+      'Сірко допоміг йому під Підгайцями, а Собеський по смерті Сірка взяв під опіку його сина Романа.',
+    );
+
     peopleRows.forEach((item, i) => {
       const anchor = item.querySelector('a')!;
-      expect(anchor.textContent).toBe('Л' + (i + 3));
+      expect(anchor.textContent).toBe('Л' + (i + 1));
       const evidence = doc.querySelector('#ev2 ' + anchor.getAttribute('href'))!;
       expect(evidence.querySelector('strong')?.textContent).toBe(
         anchor.textContent + '. ' + item.querySelector('strong')!.textContent,
       );
-      expect(evidence.textContent).toMatch(/«|Сегеда/);
     });
-    const comparison = doc.querySelector('#svidok')!;
-    expect(comparison.querySelector('a[href="#a73"]')?.textContent).toContain(
-      'з татарами по-сусідськи',
+
+    expect(doc.querySelector('#family > summary')?.textContent).toBe('Рідні');
+    expect(doc.querySelectorAll('#family .tree a')).toHaveLength(5);
+    const familyAnchors = [...doc.querySelectorAll('#family a[href^="#ref-person"]')];
+    expect(familyAnchors.map((a) => a.textContent)).toEqual(['Л9', 'Л9', 'Л10']);
+    for (const anchor of familyAnchors) {
+      const evidence = doc.querySelector('#ev2 ' + anchor.getAttribute('href'))!;
+      expect(evidence.textContent).toMatch(/Мицик|Сегеда/);
+    }
+
+    // Confirm #liudy precedes #family in DOM order and Л-numbers strictly ascend across main.
+    const liudyEl = doc.querySelector('#liudy')!;
+    const familyEl = doc.querySelector('#family')!;
+    expect(liudyEl.compareDocumentPosition(familyEl) & 4).toBe(4);
+    const renderedPersonLabels = [...doc.querySelectorAll('main a[href^="#ref-person"]')].map((a) =>
+      Number(a.textContent.replace('Л', '')),
     );
-    expect(comparison.querySelector('a[href="#e15"]')?.textContent).toContain(
-      'ніби Сірко вже напав',
-    );
-    expect(comparison.textContent).toContain('жодної з них він не програв');
-    expect(comparison.textContent).toContain('за сотню років по смерті Сірка');
+    for (let i = 1; i < renderedPersonLabels.length; i++) {
+      expect(renderedPersonLabels[i]).toBeGreaterThanOrEqual(renderedPersonLabels[i - 1]);
+    }
   } finally {
     await window.happyDOM.abort();
   }
+});
+
+test('map stops match named places without consecutive duplicate towns and limit Chortomlyk Sich repetition (defect class: sirko_map_stops_mismatch_or_duplicate_sequence)', () => {
+  expect(story.stops).toHaveLength(40);
+  const sichCount = story.stops.filter((s) => s.town === 'Чортомлицька Січ').length;
+  expect(sichCount).toBeLessThanOrEqual(6);
+  for (let i = 1; i < story.stops.length; i++) {
+    expect(story.stops[i].town).not.toBe(story.stops[i - 1].town);
+  }
+  const stop85 = story.stops.find((s) => s.paragraph === 85);
+  expect(stop85).toMatchObject({ town: 'Чортомлицька Січ', map: 1 });
+  const stop29 = story.stops.find((s) => s.paragraph === 29);
+  expect(stop29).toMatchObject({ town: 'Харків' });
+
+  const placeAliases: Record<string, RegExp> = {
+    'Чортомлицька Січ': /Січ|Запорожж/iu,
+    Львів: /Льв/iu,
+    Київ: /Києв|Київ/iu,
+    'Степ понад Дніпром': /Криму|Величко не каже/iu,
+  };
+  for (const stop of story.stops) {
+    const text = prose[stop.paragraph - 1];
+    const matcher =
+      placeAliases[stop.town] ?? new RegExp(stop.town.split(/[,\s]/u)[0].slice(0, 4), 'iu');
+    expect(text, `Stop p.${stop.paragraph} (${stop.town}) not grounded in paragraph`).toMatch(
+      matcher,
+    );
+  }
+});
+
+test('one sentence replaces the tripled Velychko panegyric and sources use concise citations with single-witness daggers (defect class: sirko_sentence_triple_repetition_or_bloated_sources)', () => {
+  const sentenceText = story.sentence
+    .map((part) => (typeof part === 'string' ? part : part.label))
+    .join('');
+  expect(sentenceText).toContain('при коші, на полі 2 серпня');
+  expect(sentenceText).not.toContain('за батька свого шанувало');
+  expect(story.sourceIntro).toContain('†');
+  expect(story.sources.map((s) => s.title)).toContain('Праці та записи');
+  const fullVelychkoImprint =
+    /Самійло Величко, «Літопис», том другий, переклад Валерія Шевчука\. Київ, 1991\./gu;
+  expect(JSON.stringify(original).match(fullVelychkoImprint)).toHaveLength(1);
+  const daggerNotes = paragraphs.filter((p) => (p.evidence ?? '').includes('†'));
+  expect(daggerNotes.length).toBeGreaterThanOrEqual(20);
+  expect(paragraphs[66].evidence).toContain('Спіте');
+  expect(paragraphs[80].evidence).toContain('цьогобічному');
+});
+
+test('years timeline, world context, witness framing, stone caption and visit museum link match rendered-page fixes (defect class: sirko_apparatus_coverage_caption_or_visit_link_regression)', () => {
+  expect(story.years).toHaveLength(12);
+  expect(story.years.map((y) => y.date)).toEqual(
+    expect.arrayContaining(['Близько 1618', '1648', '1664', '1667', '1668', '1–2 серпня 1680']),
+  );
+  const yearLinks = story.years.map((y) => y.link);
+  expect(yearLinks).toContain('Кватирка ↗');
+  expect(yearLinks).toContain('Куди кому додому ↗');
+
+  const world = story.world ?? [];
+  expect(world).toHaveLength(3);
+  expect(world[0]).toContain('<strong>1648.</strong>');
+  expect(world[1]).toContain('<strong>1652.</strong>');
+  expect(world[2]).toContain('<strong>1666.</strong>');
+  expect(world.join('\n')).not.toContain('Собеський');
+
+  expect(story.witness).toHaveLength(4);
+  expect(story.witness[3]).toContain('XIX–XX століттях');
+
+  const stonePic = story.pictures.find((p) => p.file === 'stone');
+  expect(stonePic?.caption).toContain('Сторожовій могилі');
+  expect(stonePic?.caption).toContain('1680');
+
+  const visitHtml = story.visit.join('\n');
+  expect(visitHtml).toContain('https://www.museum.dp.ua/uk/');
 });
 
 test('all four credited illustrations keep their original WebP dimensions at both densities (defect class: sirko_cover_or_illustration_webp_dimensions_drift)', async () => {
