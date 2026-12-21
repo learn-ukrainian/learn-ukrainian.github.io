@@ -1,136 +1,5 @@
 {
-  "violations": [
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.11.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.12.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.13.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.24.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.25.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.25.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.26.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.31.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.32.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.42.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.44.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.45.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.5.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.76.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.8.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.80.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.83.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.88.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "p.90.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "sources.ev2#ref-person1 | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "sources.ev2#ref-person6 | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "sources.ev2#ref-place1 | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "sources.ev2#ref-place2 | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "sources.ev2#ref-witness3 | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "sources.ev2#ref-year1 | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    },
-    {
-      "slug": "ivan-sirko",
-      "check": "wikipedia-without-reason",
-      "detail": "sources.ev2#ref-year6 | https://uk.wikipedia.org/wiki/Іван_Сірко"
-    }
-  ],
+  "violations": [],
   "stressExemptions": [
     {
       "slug": "olena-stepaniv",
@@ -138,6 +7,17 @@
       "reason": "ULIF has no feminine headword; VESUM attests the noun and stress comes only from fallback trie (verified in #14144)"
     }
   ],
-  "wikipediaReasons": [],
+  "wikipediaReasons": [
+    {
+      "slug": "ivan-sirko",
+      "url": "https://uk.wikipedia.org/wiki/Іван_Сірко",
+      "reason": "Note 25 uses this article for the dates of Sirko’s separate Kharkiv terms (1664–65 and 1667). Horobets’s ЕІУ article covers the broader period and names the Zmiiv regiment."
+    },
+    {
+      "slug": "ivan-sirko",
+      "url": "https://uk.wikipedia.org/wiki/Чортомлицька_Січ",
+      "reason": "Note 12 uses this article for the tower by each passage, alongside Shcherbak and Kashchenko. Note 25 uses it to identify Oleksandr Urbanovych as koshovyi in February 1668, alongside Horobets’s account."
+    }
+  ],
   "approxStopsReasons": []
 }
