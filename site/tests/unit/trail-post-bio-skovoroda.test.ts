@@ -508,3 +508,43 @@ test('Hryhorii Skovoroda photographs retain both display densities and licences 
     }
   }
 });
+
+test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbatim epitaph quotation, and documented school departure reasons (defect class: skovoroda_exercises_misattributed_historian_altered_epitaph_or_ungrounded_departure_claim)', async () => {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: { story } });
+  const doc = parseHtml(html).document;
+
+  // F1: Archival comparison cards in #svidok credit Maksym Yaremenko (2022) instead of
+  // displaying modern historian prose under primary archival document headings.
+  for (const panelId of ['p-rik', 'p-kyiv', 'p-tokai']) {
+    const figures = [...doc.querySelectorAll(`#${panelId} figure`)];
+    expect(figures, `#${panelId} comparison pair`).toHaveLength(2);
+    const historianCaption = figures[1].querySelector('figcaption');
+    expect(historianCaption?.textContent, `#${panelId} historian attribution`).toContain(
+      'Максим Яременко',
+    );
+    expect(historianCaption?.querySelector('span')?.textContent?.trim()).toBe('2022');
+  }
+
+  // F2: Epitaph reflection in #svit-after quotes paragraph 135 verbatim rather than putting an
+  // altered shortened phrase inside quotation marks.
+  const paragraph135 = story.chapters
+    .flatMap((chapter) => chapter.paragraphs)
+    .find((p) => p.n === 135);
+  const p135Text = paragraph135!.text
+    .map((part) => (typeof part === 'string' ? part : part.label))
+    .join('');
+  const epitaphMatch = p135Text.match(/«[^»]+»/);
+  expect(epitaphMatch).not.toBeNull();
+  const svitAfterText = doc.getElementById('svit-after')?.textContent ?? '';
+  expect(svitAfterText).toContain(epitaphMatch![0]);
+  expect(svitAfterText).not.toMatch(/«світ не спіймав»/i);
+
+  // F3: #svit-n2 describes all documented school departures accurately without claiming all
+  // three followed refusals to yield to bishops (paragraph 55 documents hostile leadership).
+  const svitN2Text = doc.getElementById('svit-n2')?.textContent ?? '';
+  expect(svitN2Text).not.toMatch(/тричі[\s\S]*не поступившись перед єпископами/i);
+  expect(svitN2Text).toContain('неприхильність нового єпископа й ректора');
+  expect(svitN2Text).toContain('відмови переробляти');
+  expect(doc.querySelector('#svit-n2 a[href="#a55"]')).not.toBeNull();
+});
