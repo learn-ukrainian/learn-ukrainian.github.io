@@ -1417,13 +1417,12 @@ describe('lexicon SRS facade', () => {
     );
   });
 
-  test('selector handles a warmed 18k-candidate transition under the perf budget', () => {
+  test('selector bounds candidate reads against quadratic ranking scans', () => {
+    const candidateCount = 512;
     const testDeck = flashcardDeck(
-      Array.from({ length: 18_000 }, (_, index) => ({
+      Array.from({ length: candidateCount }, (_, index) => ({
         id: `bench-${String(index).padStart(5, '0')}`,
       })),
-      'A1',
-      'bench-optimized',
     );
     const history: SelectionHistoryItem[] = [
       { itemId: 'history-choice-1', lemmaId: 'history-choice-1', mode: 'choice' },
@@ -1431,22 +1430,30 @@ describe('lexicon SRS facade', () => {
     ];
 
     selectNextPracticeItem(testDeck, { now: NOW, modeFilter: 'flashcards', sessionSeed: 123456789 });
-    const start = performance.now();
+    let modeReads = 0;
     const selection = selectNextPracticeItem(testDeck, {
       now: NOW,
       modeFilter: 'flashcards',
       history,
       sessionSeed: 123456789,
+      poolFilter(candidate) {
+        // Observe full-pool mode scans through the real candidates passed before ranking.
+        const { mode } = candidate;
+        Object.defineProperty(candidate, 'mode', {
+          configurable: true,
+          get() {
+            modeReads += 1;
+            return mode;
+          },
+        });
+        return true;
+      },
     });
-    const elapsed = performance.now() - start;
 
-    console.info(
-      `BENCH optimized selectNextPracticeItem 18000 candidates: ${elapsed.toFixed(2)}ms selected=${
-        selection?.itemId ?? 'null'
-      }`,
-    );
-    expect(selection).not.toBeNull();
-    expect(elapsed).toBeLessThan(50);
+    expect(selection?.mode).toBe('flashcards');
+    // Allow several linear passes over the pool. Rebuilding the mode context
+    // for every ranked candidate would read candidateCount squared modes.
+    expect(modeReads).toBeLessThanOrEqual(12 * candidateCount);
   });
 
   test('explicit cloze mode reaches authored cloze before recognition mastery', () => {
