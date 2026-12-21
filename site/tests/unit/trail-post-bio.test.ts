@@ -88,6 +88,14 @@ test('public theme cannot drift from the A1 day, night or no-script palette', ()
   expect(a1[2]).toMatchObject(shell[2]);
 });
 
+test('exercise SVGs without .lozenge cannot expand to column width', () => {
+  const css = readFileSync('src/trail-post/shell/reader.css', 'utf8');
+  const rule = css.match(/\.kind\s+svg\s*\{([^}]+)\}/)?.[1] ?? '';
+  expect(rule).toMatch(/(?:^|;)\s*width:\s*24px;/);
+  expect(rule).toMatch(/(?:^|;)\s*height:\s*24px;/);
+  expect(rule).toMatch(/(?:^|;)\s*flex:\s*none;/);
+});
+
 test('missing, string-valued or retired publication flags cannot create person or image routes', () => {
   const temp = mkdtempSync(join(tmpdir(), 'bio-flags-'));
   try {

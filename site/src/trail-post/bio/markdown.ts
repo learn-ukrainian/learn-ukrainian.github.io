@@ -119,25 +119,38 @@ const NAMED_ENTITIES: Record<string, string> = {
 };
 
 export function decodeHtmlEntities(input: string): string {
-  return input.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]+);/g, (match, entity: string) => {
-    if (entity.startsWith('#x') || entity.startsWith('#X')) {
-      const code = Number.parseInt(entity.slice(2), 16);
-      if (Number.isFinite(code) && code >= 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff)) {
-        return String.fromCodePoint(code);
+  return input.replace(
+    /&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]+);/g,
+    (match, entity: string) => {
+      if (entity.startsWith('#x') || entity.startsWith('#X')) {
+        const code = Number.parseInt(entity.slice(2), 16);
+        if (
+          Number.isFinite(code) &&
+          code >= 0 &&
+          code <= 0x10ffff &&
+          (code < 0xd800 || code > 0xdfff)
+        ) {
+          return String.fromCodePoint(code);
+        }
+        return match;
       }
-      return match;
-    }
-    if (entity.startsWith('#')) {
-      const code = Number.parseInt(entity.slice(1), 10);
-      if (Number.isFinite(code) && code >= 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff)) {
-        return String.fromCodePoint(code);
+      if (entity.startsWith('#')) {
+        const code = Number.parseInt(entity.slice(1), 10);
+        if (
+          Number.isFinite(code) &&
+          code >= 0 &&
+          code <= 0x10ffff &&
+          (code < 0xd800 || code > 0xdfff)
+        ) {
+          return String.fromCodePoint(code);
+        }
+        return match;
       }
-      return match;
-    }
-    return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, entity)
-      ? NAMED_ENTITIES[entity]
-      : match;
-  });
+      return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, entity)
+        ? NAMED_ENTITIES[entity]
+        : match;
+    },
+  );
 }
 
 function parseAttributes(raw: string): Record<string, string> {
@@ -192,7 +205,7 @@ function findTagEnd(html: string, start: number): number {
   return -1;
 }
 
-function parseHtmlFragment(html: string): HtmlNode[] {
+function parseHtmlFragment(html: string, exerciseControls?: Map<string, ElementNode>): HtmlNode[] {
   const root: ElementNode = { type: 'element', tag: '#root', attrs: {}, children: [] };
   const stack: ElementNode[] = [root];
   let skippedDepth = 0;
@@ -268,6 +281,19 @@ function parseHtmlFragment(html: string): HtmlNode[] {
     const attrs = parseAttributes(body.slice(tag.length));
     const node: ElementNode = { type: 'element', tag, attrs, children: [] };
     const parent = stack[stack.length - 1];
+    // Keep references to exercise buttons even when their strip is detached from the output tree.
+    if (exerciseControls && tag === 'button') {
+      // Older biographies use data-for without a data-choices wrapper.
+      if (attrs['data-for']) {
+        exerciseControls.set(attrs['data-for'], node);
+      } else if (
+        attrs.role === 'tab' &&
+        attrs['aria-controls'] &&
+        stack.some((el) => 'data-tabs' in el.attrs)
+      ) {
+        exerciseControls.set(attrs['aria-controls'], node);
+      }
+    }
     if (!isHtmlOnlyControl(node) && (tag !== 'summary' || parent.tag === 'details')) {
       parent.children.push(node);
     }
@@ -315,7 +341,10 @@ function formatCodeSpan(raw: string): string {
   const text = raw.replace(/\r?\n/g, ' ');
   const runs = [...text.matchAll(/`+/g)].map((m) => m[0].length);
   const fence = '`'.repeat((runs.length ? Math.max(...runs) : 0) + 1);
-  const needsPad = text.startsWith('`') || text.endsWith('`') || (text.startsWith(' ') && text.endsWith(' ') && text.trim().length > 0);
+  const needsPad =
+    text.startsWith('`') ||
+    text.endsWith('`') ||
+    (text.startsWith(' ') && text.endsWith(' ') && text.trim().length > 0);
   return needsPad ? `${fence} ${text} ${fence}` : `${fence}${text}${fence}`;
 }
 
@@ -356,6 +385,31 @@ function extractRawText(nodes: HtmlNode[]): string {
 
 function fragmentLabel(link: ElementNode): string {
   return extractRawText(link.children).replace(/\s+/g, ' ').trim().replace(/\s*↗$/, '');
+}
+
+function containsHeading(nodes: HtmlNode[]): boolean {
+  return nodes.some(
+    (node) =>
+      node.type === 'element' &&
+      (/^h[1-6]$/.test(node.tag) ||
+        node.attrs.role === 'heading' ||
+        containsHeading(node.children)),
+  );
+}
+
+function exerciseLabel(panel: ElementNode, controls: ReadonlyMap<string, ElementNode>): string {
+  const control = controls.get(panel.attrs.id);
+  if (!control) return '';
+  if (
+    control.attrs.role === 'tab' &&
+    (panel.attrs.role !== 'tabpanel' || containsHeading(panel.children))
+  ) {
+    return '';
+  }
+  return extractRawText(control.children)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[\\`*_[\]<>~&#]/g, '\\$&');
 }
 
 function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption = false): string {
@@ -444,14 +498,9 @@ function renderInlineNodes(nodes: HtmlNode[], inTableCell = false, inFigcaption 
       }
       case 'a': {
         const url = resolveHref(node.attrs.href);
-        let label = renderInlineNodes(node.children, true)
-          .replace(/\s+/g, ' ')
-          .trim();
+        let label = renderInlineNodes(node.children, true).replace(/\s+/g, ' ').trim();
         if (classes.has('record')) {
-          label = label
-            .replace(/^▷\s*/, '')
-            .replace(/\s*↗$/, '')
-            .trim();
+          label = label.replace(/^▷\s*/, '').replace(/\s*↗$/, '').trim();
         }
         if (url) {
           const fallback = (node.attrs.title || node.attrs['aria-label'] || url).trim();
@@ -536,10 +585,7 @@ function renderTable(table: ElementNode): string {
         if (cellNodes.length === 0) continue;
         const isHeader = inThead || cellNodes.every((c) => c.tag === 'th');
         const cells = cellNodes.map((cell) =>
-          renderInlineNodes(cell.children, true)
-            .replace(/\s+/g, ' ')
-            .trim()
-            .replace(/\|/g, '\\|'),
+          renderInlineNodes(cell.children, true).replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|'),
         );
         rows.push({ cells, isHeader });
       }
@@ -568,7 +614,12 @@ function renderTable(table: ElementNode): string {
   return lines.join('\n');
 }
 
-function renderList(list: ElementNode, ordered: boolean, baseHeadingLevel: number): string {
+function renderList(
+  list: ElementNode,
+  ordered: boolean,
+  baseHeadingLevel: number,
+  controls: ReadonlyMap<string, ElementNode>,
+): string {
   const items = list.children.filter(
     (c): c is ElementNode => c.type === 'element' && c.tag === 'li',
   );
@@ -577,7 +628,7 @@ function renderList(list: ElementNode, ordered: boolean, baseHeadingLevel: numbe
     const marker = ordered ? `${idx + 1}. ` : '- ';
     const indent = ' '.repeat(marker.length);
     // A list item can use a fragment label as its description, such as a source list.
-    const content = renderBlockNodes(item.children, baseHeadingLevel, true);
+    const content = renderBlockNodes(item.children, baseHeadingLevel, true, controls);
     if (!content) return;
     const lines = content.split('\n');
     const first = `${marker}${lines[0]}`;
@@ -591,6 +642,7 @@ function renderBlockNodes(
   nodes: HtmlNode[],
   baseHeadingLevel: number,
   keepStandaloneFragments: boolean,
+  controls: ReadonlyMap<string, ElementNode>,
 ): string {
   const blocks: string[] = [];
   let inlineBuffer: HtmlNode[] = [];
@@ -610,6 +662,8 @@ function renderBlockNodes(
 
     flushInline();
     const el = node as ElementNode;
+    const label = exerciseLabel(el, controls);
+    if (label) blocks.push(`${'#'.repeat(Math.min(6, baseHeadingLevel + 1))} ${label}`);
 
     switch (el.tag) {
       case 'h1':
@@ -635,7 +689,12 @@ function renderBlockNodes(
         break;
       }
       case 'blockquote': {
-        const inner = renderBlockNodes(el.children, baseHeadingLevel, keepStandaloneFragments);
+        const inner = renderBlockNodes(
+          el.children,
+          baseHeadingLevel,
+          keepStandaloneFragments,
+          controls,
+        );
         if (inner) {
           blocks.push(
             inner
@@ -647,12 +706,12 @@ function renderBlockNodes(
         break;
       }
       case 'ul': {
-        const rendered = renderList(el, false, baseHeadingLevel);
+        const rendered = renderList(el, false, baseHeadingLevel, controls);
         if (rendered) blocks.push(rendered);
         break;
       }
       case 'ol': {
-        const rendered = renderList(el, true, baseHeadingLevel);
+        const rendered = renderList(el, true, baseHeadingLevel, controls);
         if (rendered) blocks.push(rendered);
         break;
       }
@@ -666,7 +725,7 @@ function renderBlockNodes(
           (c): c is ElementNode => c.type === 'element' && c.tag === 'summary',
         );
         const rest = el.children.filter((c) => c !== summary);
-        const body = renderBlockNodes(rest, baseHeadingLevel, keepStandaloneFragments);
+        const body = renderBlockNodes(rest, baseHeadingLevel, keepStandaloneFragments, controls);
         if (!body) break;
         const title = summary ? cleanInlineParagraph(renderInlineNodes(summary.children)) : '';
         blocks.push(title ? `**${title}**\n\n${body}` : body);
@@ -687,7 +746,12 @@ function renderBlockNodes(
         break;
       }
       default: {
-        const inner = renderBlockNodes(el.children, baseHeadingLevel, keepStandaloneFragments);
+        const inner = renderBlockNodes(
+          el.children,
+          baseHeadingLevel,
+          keepStandaloneFragments,
+          controls,
+        );
         if (inner) blocks.push(inner);
         break;
       }
@@ -703,7 +767,9 @@ export function htmlToMarkdown(
   baseHeadingLevel = 3,
   keepStandaloneFragments = false,
 ): string {
-  return renderBlockNodes(parseHtmlFragment(html), baseHeadingLevel, keepStandaloneFragments).trim();
+  const controls = new Map<string, ElementNode>();
+  const nodes = parseHtmlFragment(html, controls);
+  return renderBlockNodes(nodes, baseHeadingLevel, keepStandaloneFragments, controls).trim();
 }
 
 export function htmlInlineToMarkdown(html: string): string {
@@ -742,7 +808,10 @@ function renderHtmlBlocks(
   return htmlToMarkdown(blocks.join('\n'), baseHeadingLevel, keepStandaloneFragments);
 }
 
-export function renderBiographyMarkdown(story: BiographyMarkdownInput, explicitSlug?: string): string {
+export function renderBiographyMarkdown(
+  story: BiographyMarkdownInput,
+  explicitSlug?: string,
+): string {
   const slug = explicitSlug ?? story.slug;
   const sections: string[] = [];
 
@@ -779,9 +848,7 @@ export function renderBiographyMarkdown(story: BiographyMarkdownInput, explicitS
   const stopLines = story.stops.map(
     (stop) => `- ${stop.date} · ${stop.town}${stop.approx ? ' · Місце приблизне' : ''}`,
   );
-  sections.push(
-    ['## Роки', yearLines.join('\n'), '### Карта', stopLines.join('\n')].join('\n\n'),
-  );
+  sections.push(['## Роки', yearLines.join('\n'), '### Карта', stopLines.join('\n')].join('\n\n'));
 
   const familyHeading = story.family.list ? '## Рідні й близькі' : '## Рідні';
   if (story.family.list) {
@@ -807,15 +874,11 @@ export function renderBiographyMarkdown(story: BiographyMarkdownInput, explicitS
 
   sections.push(['## Звідки ми це знаємо', renderHtmlBlocks(story.witness, 3)].join('\n\n'));
 
-  sections.push(
-    ['## Що залишилося невідомим', htmlToMarkdown(story.unknown, 3)].join('\n\n'),
-  );
+  sections.push(['## Що залишилося невідомим', htmlToMarkdown(story.unknown, 3)].join('\n\n'));
 
   const nowParts = ['## Що залишилося сьогодні'];
   if (story.pictures.length > 0) {
-    nowParts.push(
-      story.pictures.map((pic) => `- ${htmlInlineToMarkdown(pic.caption)}`).join('\n'),
-    );
+    nowParts.push(story.pictures.map((pic) => `- ${htmlInlineToMarkdown(pic.caption)}`).join('\n'));
   }
   const visitText = renderHtmlBlocks(story.visit, 3);
   if (visitText) nowParts.push(visitText);

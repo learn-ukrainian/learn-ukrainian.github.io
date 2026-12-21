@@ -272,3 +272,134 @@ test('Ivan Franko photographs retain both display densities, dimensions and Wiki
     }
   }
 });
+
+test('Ivan Franko «Після розповіді» provides three open Danylo-model stops without answer keys or dangling anchors (defect class: franko_exercises_stub_or_missing_open_stops)', async () => {
+  expect(story.exercises).toBeDefined();
+  expect(story.exercises).toHaveLength(6);
+
+  const container = await AstroContainer.create();
+  const frankoHtml = await container.renderToString(PersonPage as any, {
+    props: { story, section },
+  });
+  const doc = parseHtml(frankoHtml);
+
+  const practice = doc.querySelector('#practice');
+  expect(practice).toBeTruthy();
+  expect(practice?.querySelector('.lede')?.textContent).toContain(
+    'Правильних відповідей тут немає',
+  );
+
+  const navLinks = [...(practice?.querySelectorAll('nav[aria-label="Три зупинки"] a') ?? [])].map(
+    (anchor) => anchor.getAttribute('href'),
+  );
+  expect(navLinks).toEqual(['#shliub', '#dvoie', '#svidky']);
+
+  const sections = [...(practice?.querySelectorAll('section[id]') ?? [])];
+  expect(sections.map((el) => el.id)).toEqual(['shliub', 'dvoie', 'svidky']);
+  for (const sec of sections) {
+    expect(sec.querySelector('.ask')?.textContent?.trim()).toMatch(/\?/);
+    expect(sec.querySelector('details.src > summary')?.textContent?.trim()).toBe('Звідки ці слова');
+  }
+  expect(
+    practice?.querySelector('#shliub [data-pick="m"]')?.querySelectorAll('.card'),
+  ).toHaveLength(3);
+  expect(
+    practice?.querySelector('#dvoie [data-choices="dvoie-end"]')?.querySelectorAll('button'),
+  ).toHaveLength(3);
+  expect(
+    practice?.querySelector('#svidky [data-tabs]')?.querySelectorAll('[role="tab"]'),
+  ).toHaveLength(3);
+  expect(practice?.querySelector('[data-reveal]')).toBeNull();
+  expect(practice?.querySelector('footer')).toBeTruthy();
+  expect(practice?.querySelector('a[href="#a130"]')).toBeNull();
+
+  // Defect class: franko_stop3_recall_qa_or_answer_reveal_regression
+  // Stop 3 panels present contrasting primary voices for the open comparison prompt — never factual recall Q&A or answer reveals.
+  const stop3 = practice?.querySelector('#svidky');
+  const stop3Panels = [...(stop3?.querySelectorAll('[role="tabpanel"]') ?? [])];
+  expect(stop3Panels).toHaveLength(3);
+  for (const panel of stop3Panels) {
+    // Strip verbatim blockquotes so historical quotations with '?' wouldn't false-positive, then assert zero recall questions in framing or glosses.
+    const panelClone = panel.cloneNode(true) as typeof panel;
+    for (const bq of panelClone.querySelectorAll('blockquote')) bq.remove();
+    expect(panelClone.textContent).not.toMatch(/\?/);
+    expect(panelClone.querySelector('.ask, .answer, [data-reveal]')).toBeNull();
+    for (const gloss of panel.querySelectorAll('.gloss')) {
+      expect(gloss.textContent).not.toMatch(/підтверджу|правильн|насправді|відповід/iu);
+    }
+  }
+
+  // Defect class: franko_stop3_pavlyk_quote_wording_alteration
+  // Preserve Pavlyk's exact original wording «доси» from Salii (2022, p. 34) in both panel and source list.
+  const stop3Panel1Quotes = [...(stop3?.querySelectorAll('#p-s1 blockquote') ?? [])].map(
+    (el) => el.textContent ?? '',
+  );
+  const stop3PavlykSources = [...(stop3?.querySelectorAll('details.src q') ?? [])]
+    .map((el) => el.textContent ?? '')
+    .filter((text) => text.includes('власти'));
+  expect(
+    stop3Panel1Quotes.some((q) => q.includes('власти й доси не знають, що лист був до мене')),
+  ).toBe(true);
+  expect(stop3PavlykSources).toEqual(['власти й доси не знають, що лист був до мене']);
+  expect(stop3?.textContent).not.toContain('власти й досі');
+
+  // Defect class: franko_stop2_ungrounded_timing_or_note81_misattribution
+  // Stop 2 «Різні миті» keeps timing as an open reading (never claiming Petro places it at first news at home)
+  // and aligns Petro Franko's citation with note 81 («Спогади про батька», «Спогади про Івана Франка», 2011, с. 653).
+  const stop2 = practice?.querySelector('#dvoie');
+  const dTimeText = stop2?.querySelector('#d-time')?.textContent ?? '';
+  expect(dTimeText).toMatch(/можлив|не називає/iu);
+  expect(dTimeText).not.toMatch(/першу звістку|вдома/iu);
+  const stop2PetroCaption = stop2?.querySelector('figure figcaption')?.textContent ?? '';
+  const stop2SrcText = stop2?.querySelector('details.src')?.textContent ?? '';
+  expect(stop2PetroCaption).toContain('Спогади про батька');
+  expect(stop2PetroCaption).not.toContain('Іван Франко з близька');
+  expect(stop2SrcText).toContain('Спогади про батька');
+  expect(stop2SrcText).toContain('Спогади про Івана Франка');
+  expect(stop2SrcText).toContain('653');
+  expect(stop2SrcText).not.toContain('Іван Франко з близька');
+});
+
+test('Ivan Franko apparatus removes stale Stus transition, duplicate photo credits, dictionary dump, straight quotes and Wikipedia citations (defect class: franko_apparatus_stale_transition_duplicate_photo_or_dump_regression)', () => {
+  const sourcesById = new Map(story.sources.map((source) => [source.id, source]));
+  const ev0 = sourcesById.get('ev0')!.body.join('\n');
+  const ev1 = sourcesById.get('ev1')!.body.join('\n');
+  const ev2 = sourcesById.get('ev2')!.body.join('\n');
+  const updates = sourcesById.get('updates')!.body.join('\n');
+
+  expect(ev2).not.toContain('Василь Стус');
+  expect(ev2).toContain('Олена Степанів');
+
+  expect(updates).not.toContain('Світлини · Wikimedia Commons');
+  expect(updates).not.toContain('Словник · джерела');
+  expect(updates).not.toContain('УМІФ, №');
+  expect(sourcesById.get('credit')?.title).toBe('Світлини · Wikimedia Commons');
+
+  expect(ev1).not.toContain('"Громади"');
+  expect(ev1).toContain('„Громади“');
+
+  const allSourceHtml = story.sources.flatMap((source) => source.body).join('\n');
+  expect(allSourceHtml).not.toContain('uk.wikipedia.org');
+  expect(ev0).toContain('resource.history.org.ua');
+  expect(ev2).toContain('esu.com.ua/article-891955');
+});
+
+test('Ivan Franko map stops name verified geographic places and do not mark known cities as approximate (defect class: franko_map_stops_non_place_or_blanket_approximate)', () => {
+  expect(story.stops.every((stop) => stop.approx)).toBe(false);
+  expect(story.stops.filter((stop) => stop.approx)).toHaveLength(0);
+
+  const stop102 = story.stops.find((stop) => stop.paragraph === 102);
+  expect(stop102).toEqual({
+    paragraph: 102,
+    pin: -1,
+    town: 'Довгополе',
+    date: '1898',
+    map: 0,
+    approx: false,
+  });
+  expect(story.stops.some((stop) => /Лист до/i.test(stop.town))).toBe(false);
+
+  const stop104 = story.stops.find((stop) => stop.paragraph === 104);
+  expect(stop104?.town).toBe('Київ');
+  expect(stop104?.approx).toBe(false);
+});

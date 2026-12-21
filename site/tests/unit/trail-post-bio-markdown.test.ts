@@ -68,7 +68,10 @@ test('published biography markdown twins match entry.json across story, glossary
             ? `[${p.n}; джерела: ${p.evidenceRefs.join(', ')}]`
             : `[${p.n}]`;
         if (p.verse) {
-          for (const line of expectedText.split('\n').map((l) => l.trim()).filter(Boolean)) {
+          for (const line of expectedText
+            .split('\n')
+            .map((l) => l.trim())
+            .filter(Boolean)) {
             expect(md).toContain(`> ${line}`);
           }
           expect(md).toContain(`> ${expectedMarker}`);
@@ -287,6 +290,59 @@ test('Markdown export omits HTML-only tablist, button, only-js controls, and dan
   expect(htmlToMarkdown(fragment)).toBe('What did the witness see?');
 });
 
+test('Danylo’s Markdown keeps choice labels paired with their responses instead of dropping them', async () => {
+  const path = getStaticPaths().find(({ params }) => params.person === 'danylo-romanovych')!;
+  const response = await getPersonMarkdown(
+    path as unknown as Parameters<typeof getPersonMarkdown>[0],
+  );
+  const md = await response.text();
+  const exercise = md.split('### Двоє про одного\n\n')[1]?.split('\n\n## ')[0] ?? '';
+
+  expect(exercise).toContain('#### До Грушевського\n\nТоді найважче пояснити корону й Холм.');
+  expect(exercise).toContain('#### До Дорошенка\n\nТоді найважче пояснити Болохівську землю.');
+  expect(exercise).toContain('#### Не можу вибрати\n\nІ не треба.');
+  expect(exercise).not.toMatch(RAW_HTML_TAG_RE);
+  expect(exercise).not.toMatch(/data-for|aria-pressed/);
+});
+
+test('exercise export prevents swapped or duplicated labels and does not repeat existing tab headings', () => {
+  const fragment = [
+    '<div data-tabs>',
+    '<div role="tablist" class="only-js">',
+    '<button role="tab" aria-controls="a">Existing heading</button>',
+    '<button role="tab" aria-controls="b">Second tab</button>',
+    '</div>',
+    '<div role="tabpanel" id="a"><div><h3>Existing heading</h3></div><p>First panel.</p></div>',
+    '<div role="tabpanel" id="b"><p>Second panel.</p></div>',
+    '</div>',
+    '<div data-choices="end">',
+    '<div class="only-js"><button data-for="right"> Right&nbsp;<span>side</span> </button>',
+    '<button data-for="left">Left side</button></div>',
+    '<p id="left">Left response.</p>',
+    '<div id="right"><p>Right response.</p><p>More context.</p></div>',
+    '<div id="end">Conclusion.</div>',
+    '</div>',
+    '<button data-for="missing">Ignore me</button>',
+    '<p id="unrelated">Unrelated paragraph.</p>',
+  ].join('\n');
+
+  expect(htmlToMarkdown(fragment)).toBe(
+    [
+      '#### Existing heading',
+      'First panel.',
+      '#### Second tab',
+      'Second panel.',
+      '#### Left side',
+      'Left response.',
+      '#### Right side',
+      'Right response.',
+      'More context.',
+      'Conclusion.',
+      'Unrelated paragraph.',
+    ].join('\n\n'),
+  );
+});
+
 test('Markdown export preserves quote cards, glossary words, external links, and non-empty details (defect class: bio_markdown_drops_cards_words_links_or_nonempty_details)', () => {
   const fragment = [
     '<details><summary>Read the quotations</summary>',
@@ -298,12 +354,14 @@ test('Markdown export preserves quote cards, glossary words, external links, and
     '</details>',
   ].join('\n');
 
-  expect(htmlToMarkdown(fragment)).toBe([
-    '**Read the quotations**',
-    '«A quotation»',
-    '**Author**',
-    '> Another quotation',
-    'What does this word mean?',
-    `[Read the book](https://example.org/book) or [see the series](${SITE_ORIGIN}/bio/).`,
-  ].join('\n\n'));
+  expect(htmlToMarkdown(fragment)).toBe(
+    [
+      '**Read the quotations**',
+      '«A quotation»',
+      '**Author**',
+      '> Another quotation',
+      'What does this word mean?',
+      `[Read the book](https://example.org/book) or [see the series](${SITE_ORIGIN}/bio/).`,
+    ].join('\n\n'),
+  );
 });
