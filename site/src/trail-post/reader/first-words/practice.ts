@@ -122,11 +122,12 @@ for (const tile of tiles.querySelectorAll<HTMLButtonElement>('button')) {
 swap.onclick = () => {
   reversed = true;
   tiles.append(tiles.firstElementChild!);
-  example.querySelector('details')!.open = false;
+  for (const note of example.querySelectorAll('details')) note.open = false;
   for (const tile of tiles.children) tile.classList.remove('correct');
   result.textContent = '';
   swap.hidden = true;
-  const replay = example.querySelector<HTMLButtonElement>('[data-speed]')!;
+  const speed = example.querySelector('audio')!.playbackRate;
+  const replay = example.querySelector<HTMLButtonElement>('[data-speed="' + speed + '"]')!;
   replay.focus();
   replay.click();
 };
@@ -163,6 +164,7 @@ for (const group of document.querySelectorAll('[data-transfer]')) {
       button.onclick = () => {
         const match = button.dataset.match === 'yes';
         solution!.hidden = !match;
+        if (match) round.querySelector('details')!.open = false;
         status!.textContent = match
           ? (button.dataset.place === 'here' ? 'Yes, the plain circle beside you.' : 'Yes, the striped circle across the table.')
           : '“Here” starts and ends with т. “There” ends in м.';

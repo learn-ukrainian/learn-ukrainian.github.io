@@ -20,7 +20,7 @@ export const letters = [
   },
   {
     key: 'm', upper: 'М', lower: 'м', video: 'Ez95H4ibuJo', note: 'As in “map”.',
-    motion: 'Draw a vertical line down. From the top left, draw two diagonals that meet below the middle. Finish with a vertical line on the right.',
+    motion: 'Draw a vertical line down. Lift your pencil. From the top left, slope down to the middle, then up to the top right. Draw the right side straight down.',
     strokes: ['M12 27 V63', 'M12 27 L32 52 L52 27', 'M52 27 V63'],
   },
   {
@@ -29,7 +29,7 @@ export const letters = [
     strokes: ['M12 28 H52', 'M32 28 V63'],
   },
   {
-    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'A steady vowel. Listen for how it ends, without the glide of English “oh”.',
+    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Start with the vowel in English “oh”. Hold it steady, without the glide at the end.',
     motion: 'Start at the top and draw an oval counterclockwise.',
     strokes: ['M34 27 C8 24 8 65 32 64 S55 26 34 27'],
   },

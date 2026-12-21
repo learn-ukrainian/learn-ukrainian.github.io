@@ -96,6 +96,10 @@ test.describe('A1 first reading in isolation', () => {
     await expect(handwriting.locator('[data-result]')).toContainText('тато — dad');
     await expect(page.locator('[data-choice="мама"] [data-result]')).toContainText('мама — mom');
     const typing = page.locator('.keyboard');
+    const grid = page.locator('details:has(.paper-keys)');
+    await grid.locator('summary').click();
+    await expect(grid.locator('pre')).toBeVisible();
+    await expect(page.getByText(/You’ll need that key twice/)).toBeHidden();
     await typing.locator('input').fill('тyт');
     await typing.locator('[data-check]').click();
     await expect(typing.locator('[data-result]')).toContainText('Latin');
@@ -124,7 +128,13 @@ test.describe('A1 first reading in isolation', () => {
     await expect(worked.locator('[data-result]')).toContainText('ends in м');
     await worked.locator('[data-answer=here]').click();
     await expect(worked.locator('.correct')).toHaveCount(1);
+    await worked.getByText('Clue without audio').click();
+    await worked.getByText('Transcript').click();
+    await worked.locator('[data-speed="0.75"]').click();
     await worked.locator('[data-swap]').click();
+    await expect(worked.locator('details[open]')).toHaveCount(0);
+    await expect(worked.locator('audio')).toHaveJSProperty('playbackRate', 0.75);
+    await expect(worked.locator('[data-speed="0.75"]')).toBeFocused();
     await expect(worked.locator('.correct')).toHaveCount(0);
     await expect(worked.locator('[data-answer]').first()).toHaveAttribute('data-answer', 'there');
     const newCue = page.locator('[data-new-cue]');
@@ -144,6 +154,8 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('[data-follow] h3')).toBeFocused();
     await expect(page.locator('[data-follow] details[open]')).toHaveCount(0);
     const reply = page.locator('[data-follow]');
+    await reply.getByText('Without sound').click();
+    await expect(reply.locator('details[open]')).not.toContainText(/\p{Script=Cyrillic}/u);
     const answer = reply.locator('[data-confirm]');
     await expect(answer).toBeHidden();
     for (const ending of ['к', 'т']) {
@@ -207,7 +219,10 @@ test.describe('A1 first reading in isolation', () => {
         audio.currentTime > 0 && audio.playbackRate === 0.75)).toBe(true);
       await round.locator('[data-match=no]').click();
       await expect(round.locator('[data-solution]')).toBeHidden();
+      await round.getByText('Written cue instead').click();
+      await expect(round.locator('.new-print')).toBeVisible();
       await round.locator('[data-place=' + match + ']').click();
+      await expect(round.locator('.new-print')).toBeHidden();
       await expect(round.locator('[data-solution]')).toBeVisible();
       await round.locator('[data-solution] summary').click();
       await expect(round.locator('[data-solution] details b').first()).toHaveText(match === 'there' ? 'там' : 'тут');
