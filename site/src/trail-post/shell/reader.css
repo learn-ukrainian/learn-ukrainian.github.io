@@ -52,6 +52,11 @@
     align-items: center;
     gap: 0.55rem;
   }
+  .kind svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
   .sheet {
     background: var(--surface);
     border: 1px solid var(--rule);
