@@ -4,7 +4,7 @@
 
 A woman buys land. Someone scratches the terms into the plaster of Saint Sophia. Centuries later a young man in Kyiv recites a poem into a camera. We still have the marks and the voice. Start with what survived, ask who left it and follow the story as far as the evidence takes us.
 
-The proposal joins **204 history lessons** to **186 separate biographies** across **12 eras**. Of the 410 people on the starting list, another 197 appear only in history and 27 are left out. A name in a chronicle, a museum record or an order can matter even when the person has no separate page.
+The proposal joins **204 history lessons** to **183 separate biographies** across **12 eras**. Of the 410 people on the starting list, another 200 appear only in history and 27 are left out. A name in a chronicle, a museum record or an order can matter even when the person has no separate page.
 
 Read the [stories in order](eras.md), [choose a lesson and follow the lives](map.md), [look up a decision on a person](people.md), [test a disputed claim](myths.md) or [see what was left out and where each topic went](left-out.md).
 
@@ -30,11 +30,11 @@ Read a number such as 5.11 as era 5, lesson 11. A letter marks a further, separa
 | [Era 6 · The Hetmanate, the Khanate and the advance of empires](eras.md#era-6) | 15 | [6](map.md#era-6) | 17 / 17 | [13](myths.md#era-6) |
 | [Era 7 · Under two empires](eras.md#era-7) | 17 | [40](map.md#era-7) | 22 / 22 | [9](myths.md#era-7) |
 | [Era 8 · World war, revolution and Ukrainian states](eras.md#era-8) | 17 | [20](map.md#era-8) | 18 / 18 | [10](myths.md#era-8) |
-| [Era 9 · Divided lands, the Holodomor and the Second World War](eras.md#era-9) | 25 | [30](map.md#era-9) | 26 / 26 | [14](myths.md#era-9) |
-| [Era 10 · Soviet rule, resistance and the road to independence](eras.md#era-10) | 27 | [58](map.md#era-10) | 25 / 25 | [13](myths.md#era-10) |
+| [Era 9 · Divided lands, the Holodomor and the Second World War](eras.md#era-9) | 25 | [29](map.md#era-9) | 26 / 26 | [14](myths.md#era-9) |
+| [Era 10 · Soviet rule, resistance and the road to independence](eras.md#era-10) | 27 | [56](map.md#era-10) | 25 / 25 | [13](myths.md#era-10) |
 | [Era 11 · Building independent Ukraine](eras.md#era-11) | 17 | [6](map.md#era-11) | 20 / 20 | [9](myths.md#era-11) |
 | [Era 12 · The Revolution of Dignity and Russia’s war against Ukraine](eras.md#era-12) | 21 | [7](map.md#era-12) | 7 / 7 | [14](myths.md#era-12) |
-| **Total** | **204** | **186** | **218 / 218** | **120** |
+| **Total** | **204** | **183** | **218 / 218** | **120** |
 
 The [event index](left-out.md#events) also places **44 of 44** items from the separate gap audit and gives a destination for **140 of 140** positions in the earlier curriculum manifest. Of 100 rows marked only as secondary, 99 inform a story or comparison. The uncertainty about Cossack contingents in the Thirty Years’ War is explained in the exclusions. These counts describe the plan. They do not measure how much a reader will learn.
 
@@ -80,12 +80,12 @@ Apply one limit whatever the person’s later reputation. Keep documented securi
 
 | Starting recommendation | Own page | Lesson only | Left out |
 | --- | --- | --- | --- |
-| Own page (217) | 186 | 27 | 4 |
+| Own page (217) | 183 | 30 | 4 |
 | History lesson (121) | 0 | 120 | 1 |
 | More research (56) | 0 | 42 | 14 |
 | No biography (16) | 0 | 8 | 8 |
 
-Each of the 27 changes from a proposed page to a lesson is marked “Audit proposed a page” with the reason. The writers [Tychyna](people.md#b247), [Ostap Vyshnia](people.md#b251) and [Bazhan](people.md#b252) stay together in [the writers’ house](eras.md#l9-5), the episode identified as H098 in the audits. Nine exclusions withhold identifying details for safety.
+Each of the 30 changes from a proposed page to a lesson is marked “Audit proposed a page” with the reason. The writers [Tychyna](people.md#b247), [Ostap Vyshnia](people.md#b251) and [Bazhan](people.md#b252) stay together in [the writers’ house](eras.md#l9-5), the episode identified as H098 in the audits. Nine exclusions withhold identifying details for safety.
 
 ### Reading the references
 

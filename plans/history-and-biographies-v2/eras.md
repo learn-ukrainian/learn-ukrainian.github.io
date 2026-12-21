@@ -1692,7 +1692,7 @@ In postwar Kyiv in the 1950s and 1960s follow Kateryna Yushchenko’s work on pr
 
 ### 10.11 · The flooded Dnipro lands
 
-Begin in Zarubyntsi with Vira Hrynevych’s account of her family returning to an emptied house before moving to Novi Tsybli. Trace Soviet resettlement, salvage excavations and lost cemeteries across all six reservoirs from 1931 to 1976. Separate the rapids above Zaporizhzhia from the Great Meadow and Sich sites flooded below by Kakhovka.
+Begin in Zarubyntsi with a family returning to an emptied house before moving to Novi Tsybli. Trace Soviet resettlement, salvage excavations and lost cemeteries across all six reservoirs from 1931 to 1976. Separate the rapids above Zaporizhzhia from the Great Meadow and Sich sites flooded below by Kakhovka.
 
 **On the page** · Old village maps over shorelines, old Tsybli church and Kamianka remains. Mark first filling and completion separately. A submerged locality need not have vanished in full. **Then and now** · Old Tsybli and the resettlement route to Novi Tsybli.
 
@@ -1702,7 +1702,7 @@ Read upstream to downstream on the map, then by filling date on the timeline. Dn
 
 **What counted as a loss?** · Read the Soviet decree of 20 September 1950 authorizing Kakhovka against the homes lost in Dovzhenko’s screenplay *Poem of the Sea*. Compare the screenplay with the record of Ivan Sirko’s reburial in November 1967. A grave moved when threatened by water and a flooded Sich are different things to put on a timeline.
 
-**Five village records** · Keep these names in the editorial record so the accounts can be located. Omit them from the lesson. In Tarasovychi, Halyna Hrymych describes childhood before flooding (Duliby, 2013). In Zarubyntsi, Hrynevych recalls the return to an empty home (Sloboda, Ukraïner, 2021/24). At Staryi Orlyk, Nelia Babenko saw resettlement from the census commission (Bulanova, 2024). At Voinska Hreblia, compare Oleksandra Slabko’s memories of looms with Svitlana Sliusarenko’s family account of rebuilding streets (Suspilne Poltava, 2026). At Novovorontsovka, Tamara Kostiantynivna remembers neighbours building walls together (Antypenko, Suspilne, 2026). Distinguish recollection, inherited memory and the census record. Omit links, family details and present locations.
+**Five village records** · Keep these names in the editorial record so the accounts can be located. Omit them from the lesson. In Tarasovychi, Halyna Hrymych describes childhood before flooding (Duliby, 2013). In Zarubyntsi, Vira Hrynevych recalls the return to an empty home (Sloboda, Ukraïner, 2021/24). At Staryi Orlyk, Nelia Babenko saw resettlement from the census commission (Bulanova, 2024). At Voinska Hreblia, compare Oleksandra Slabko’s memories of looms with Svitlana Sliusarenko’s family account of rebuilding streets (Suspilne Poltava, 2026). At Novovorontsovka, Tamara Kostiantynivna remembers neighbours building walls together (Antypenko, Suspilne, 2026). Distinguish recollection, inherited memory and the census record. Omit links, family details and present locations.
 
 <a id="l10-12"></a>
 
