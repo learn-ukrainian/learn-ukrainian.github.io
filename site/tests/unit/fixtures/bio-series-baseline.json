@@ -118,6 +118,8 @@
     {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-witness3 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
     {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-year1 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
     {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-year6 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
+    {"slug":"kost-hordiyenko","check":"html-only-label-markdown","detail":"## Одне речення | dangling-anchor | «Пакти й Конституції», Львів, 2011, с. 282"},
+    {"slug":"kost-hordiyenko","check":"html-only-label-markdown","detail":"## Після розповіді | control | Фортеці · Переправа"},
     {"slug":"olena-stepaniv","check":"html-only-label-markdown","detail":"## Після розповіді | control | **А скільки листів на рік довгий час дозволяли писати в’язням?**"},
     {"slug":"olena-stepaniv","check":"html-only-label-markdown","detail":"## Після розповіді | control | **Антоніна Струтинська**"},
     {"slug":"olena-stepaniv","check":"html-only-label-markdown","detail":"## Після розповіді | control | **О. Волосенко**"},
