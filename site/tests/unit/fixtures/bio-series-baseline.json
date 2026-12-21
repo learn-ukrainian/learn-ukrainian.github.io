@@ -7,17 +7,6 @@
       "reason": "ULIF has no feminine headword; VESUM attests the noun and stress comes only from fallback trie (verified in #14144)"
     }
   ],
-  "wikipediaReasons": [
-    {
-      "slug": "ivan-sirko",
-      "url": "https://uk.wikipedia.org/wiki/Іван_Сірко",
-      "reason": "Note 25 uses this article for the dates of Sirko’s separate Kharkiv terms (1664–65 and 1667). Horobets’s ЕІУ article covers the broader period and names the Zmiiv regiment."
-    },
-    {
-      "slug": "ivan-sirko",
-      "url": "https://uk.wikipedia.org/wiki/Чортомлицька_Січ",
-      "reason": "Note 12 uses this article for the tower by each passage, alongside Shcherbak and Kashchenko. Note 25 uses it to identify Oleksandr Urbanovych as koshovyi in February 1668, alongside Horobets’s account."
-    }
-  ],
+  "wikipediaReasons": [],
   "approxStopsReasons": []
 }
