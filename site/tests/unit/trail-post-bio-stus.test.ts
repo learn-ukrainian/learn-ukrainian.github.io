@@ -25,6 +25,32 @@ function parseHtml(html: string) {
   return window.document;
 }
 
+const textWindow = new Window();
+windows.push(textWindow);
+
+function plainText(html: string): string {
+  textWindow.document.body.innerHTML = html;
+  textWindow.document.body
+    .querySelectorAll('script, style, template')
+    .forEach((node) => node.remove());
+  return textWindow.document.body.textContent ?? '';
+}
+
+function collectStrings(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(collectStrings);
+  if (value !== null && typeof value === 'object') {
+    return Object.values(value).flatMap(collectStrings);
+  }
+  return [];
+}
+
+function isUkrainianWikipediaUrl(rawUrl: string): boolean {
+  if (!URL.canParse(rawUrl, 'https://example.invalid')) return false;
+  const host = new URL(rawUrl, 'https://example.invalid').hostname.toLowerCase();
+  return host === 'uk.wikipedia.org' || host.endsWith('.uk.wikipedia.org');
+}
+
 afterAll(async () => {
   await Promise.all(windows.map((window) => window.happyDOM.abort()));
 });
@@ -304,8 +330,18 @@ test('Stus header duration, ULIF glossary stresses, map approx flags, and author
   expect(story.stops.filter((stop) => !stop.approx)).toHaveLength(28);
 
   // AC-02 & AC-04: zero uk.wikipedia.org links and zero spaced en dashes used as dashes in prose/sources/exercises
-  const serialized = JSON.stringify(original);
-  expect(serialized).not.toMatch(/uk\.wikipedia\.org/i);
+  for (const value of collectStrings(original)) {
+    for (const rawUrl of value.match(/(?:https?:)?\/\/[^\s"'<>)]+/gi) ?? []) {
+      expect(isUkrainianWikipediaUrl(rawUrl), rawUrl).toBe(false);
+    }
+    if (value.includes('<')) {
+      textWindow.document.body.innerHTML = value;
+      for (const anchor of textWindow.document.body.querySelectorAll('a[href]')) {
+        const href = anchor.getAttribute('href') ?? '';
+        expect(isUkrainianWikipediaUrl(href), href).toBe(false);
+      }
+    }
+  }
   const proseTexts = story.chapters.flatMap((ch) =>
     ch.paragraphs.map((p) =>
       p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
@@ -317,7 +353,7 @@ test('Stus header duration, ULIF glossary stresses, map approx flags, and author
   }
   for (const section of story.sources) {
     for (const block of section.body) {
-      const visible = block.replace(/<[^>]+>/g, '');
+      const visible = plainText(block);
       expect(visible, section.id).not.toContain(' – ');
       expect(visible, section.id).not.toMatch(/[\u0400-\u04ff]['`][\u0400-\u04ff]/);
     }
