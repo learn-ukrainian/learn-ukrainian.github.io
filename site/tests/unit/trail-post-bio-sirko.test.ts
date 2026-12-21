@@ -265,8 +265,9 @@ test('all four credited illustrations keep their original WebP dimensions at bot
   }
 });
 
-test('maps[1] places Chortomlyk Sich south of Kapulivka without the anachronistic 1956 Kakhovka Reservoir fill (defect class: sirko_map1_sich_north_of_kapulivka_or_reservoir_anachronism)', () => {
+test('maps[1] places Chortomlyk Sich SSE of Kapulivka, Nikopol on the right bank east of Sich, and Hrushivka east of Nikopol without the 1956 Kakhovka Reservoir fill (defect class: sirko_map1_wrong_settlement_order_or_reservoir_anachronism)', () => {
   const map1 = story.maps[1];
+  expect(map1).toContain('viewBox="0 0 360 292"');
   expect(map1).not.toContain('V300 H-10Z');
   const pinCenter = (place: number) => {
     const match = map1.match(
@@ -283,8 +284,24 @@ test('maps[1] places Chortomlyk Sich south of Kapulivka without the anachronisti
   const nikopol = pinCenter(18);
   expect(sich.cy).toBeGreaterThan(kapulivka.cy);
   expect(sich.cx).toBeGreaterThan(kapulivka.cx);
-  expect(hrushivka.cx).toBeLessThan(kapulivka.cx);
   expect(nikopol.cx).toBeGreaterThan(sich.cx);
+  expect(hrushivka.cx).toBeGreaterThan(nikopol.cx);
+  for (const pin of [kapulivka, sich, nikopol, hrushivka]) {
+    expect(pin.cx).toBeGreaterThan(15);
+    expect(pin.cx).toBeLessThan(345);
+    expect(pin.cy).toBeGreaterThan(15);
+    expect(pin.cy).toBeLessThan(277);
+  }
+  const textAnchors = [...map1.matchAll(/<text\b[^>]*\bx="([\d.]+)"[^>]*\by="([\d.]+)"/g)];
+  expect(textAnchors.length).toBeGreaterThanOrEqual(6);
+  for (const [, rawX, rawY] of textAnchors) {
+    const x = Number(rawX);
+    const y = Number(rawY);
+    expect(x).toBeGreaterThan(10);
+    expect(x).toBeLessThan(350);
+    expect(y).toBeGreaterThan(15);
+    expect(y).toBeLessThan(285);
+  }
 });
 
 test('visit opens with the standard Куди можна поїхати heading and media lists verified non-Wikipedia recordings (defect class: sirko_missing_visit_heading_or_unverified_media_records)', async () => {
