@@ -1,15 +1,14 @@
 ---
-import type { Clip, Sound } from './lesson';
+import { words, type Clip, type Sound } from './lesson';
 
 interface Props {
-  sound: Sound | Sound[];
+  sound: Sound | (keyof typeof words)[];
   label: string;
   showLabel?: 'uk' | 'en';
   cue?: string;
-  cueLang?: string;
   alternate?: Clip;
 }
-const { sound, label, showLabel, cue, cueLang, alternate } = Astro.props;
+const { sound, label, showLabel, cue, alternate } = Astro.props;
 const accessibleLabel = alternate ? label + ' in Yabluko' : label;
 const recordings = import.meta.glob<string>('./voice/*.mp3', {
   eager: true, query: '?url&no-inline', import: 'default',
@@ -22,10 +21,16 @@ const urls = (Array.isArray(sound) ? sound : [sound]).map(key => {
 ---
 <div class="listen" data-listen>
   {urls.map(url => <audio preload="none" src={url}></audio>)}
+  {Array.isArray(sound) && <div class="new-print" lang="uk">
+    {sound.map((key, index) => {
+      const word = words[key].print;
+      return <Fragment>{index > 0 && ' · '}<b>{word[0].toUpperCase() + word.slice(1)}</b></Fragment>;
+    })}
+  </div>}
   <div class="speeds">
     <button type="button" data-speed="1" aria-label={'Play ' + accessibleLabel}>Play{showLabel && <span lang={showLabel}>{' ' + label}</span>}</button>
     <button type="button" data-speed="0.75" aria-label={'Slower ' + accessibleLabel}>Slower</button>
   </div>
   <span class="audio-status" role="status"></span>
-  {cue && <p class="silent-cue" lang={cueLang}>{cue}</p>}
+  {cue && <p class="silent-cue">{cue}</p>}
 </div>

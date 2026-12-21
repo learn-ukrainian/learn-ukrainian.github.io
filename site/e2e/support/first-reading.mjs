@@ -31,15 +31,31 @@ export function standaloneReading(project) {
   const dist = join(project, 'site/dist');
   const read = path => readFileSync(join(dist, path));
   const data = (path, mime) => `data:${mime};base64,${read(path).toString('base64')}`;
+  const clips = new Map();
   return read('/index.html').toString()
     .replace(/media-src [^;]+;/, 'media-src data:;')
     .replace('href="/favicon.svg"', () => `href="${data('/favicon.svg', 'image/svg+xml')}"`)
     .replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, href) => {
-      const css = read(href).toString().replace(/url\(\/?(_astro\/[^)]+\.(woff2?))\)/g,
-        (_, path, type) => `url(${data(path, 'font/' + type)})`);
+      // The course frame imports every Noto Sans subset and a legacy WOFF
+      // fallback. Preserve unicode-range so Ukrainian and Latin use the right face.
+      const css = read(href).toString().replace(/@font-face\{[^}]+\}/g, face => {
+        const path = face.match(/_astro\/noto-sans-(?:latin|cyrillic)-(?:400|700)-normal\.[\w-]+\.woff2/)?.[0];
+        if (!path) return '';
+        return face.replace(/src:[^;}]+/, () => `src:url(${data(path, 'font/woff2')}) format("woff2")`);
+      });
       return `<style>${css}</style>`;
     })
     .replace(/<script type="module" src="([^"]+)"><\/script>/g,
       (_, src) => `<script type="module">${read(src).toString().replaceAll('</script', '<\\/script')}</script>`)
-    .replace(/src="(\/_astro\/[^"]+\.mp3)"/g, (_, src) => `src="${data(src, 'audio/mpeg')}"`);
+    .replace(/src="(\/_astro\/[^"]+\.mp3)"/g, (_, src) => {
+      if (clips.has(src)) return `data-repeat="${clips.get(src)}"`;
+      clips.set(src, clips.size);
+      return `src="${data(src, 'audio/mpeg')}"`;
+    })
+    .replace('</body>', `<script>
+      const originals = document.querySelectorAll('audio[src]');
+      for (const clip of document.querySelectorAll('audio[data-repeat]')) {
+        clip.src = originals[clip.dataset.repeat].src;
+      }
+    </script></body>`);
 }

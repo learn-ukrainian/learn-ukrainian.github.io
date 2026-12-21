@@ -47,13 +47,21 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('data-first-reading', 'a1-m01-03');
     const welcome = page.locator('main header');
-    await expect(welcome.locator('p')).toHaveText(/five Ukrainian words.*choose your seat.*30 minutes/);
-    await expect(welcome).toContainText('a pencil, scrap paper and two cards');
-    await expect(welcome.getByRole('button', { name: 'Print a practice sheet' })).toBeVisible();
-    await expect(page.locator('#second small')).toContainText('Short class finish');
+    await expect(welcome.locator('p')).toHaveText(/five Ukrainian words.*seat.*30 minutes/);
+    await expect(welcome).toContainText('All you need is this screen');
+    await expect(welcome).toContainText('Know the words from home?');
+    await expect(page.locator('[data-print]')).toHaveText(/Optional.*Print or save/);
+    await expect(page.locator('#second')).not.toContainText('Short class finish');
+    await expect(page.locator('#teacher')).toContainText('Short class finish');
+    await expect(page.locator('#first')).toContainText('ма́ма (mom) shows stress');
+    await expect(page.locator('#last-pair')).toContainText('English y');
+    await welcome.getByRole('link', { name: 'Resume at 4' }).click();
+    await expect(page.locator(':target')).toHaveId('reply');
     await expect(page.locator('#strip .finish')).toContainText('Good place to stop');
     const steps = ['first', 'second', 'strip', 'reply', 'final', 'first-try'];
     for (const [i, id] of steps.entries()) {
+      await welcome.getByRole('link', { name: 'Step ' + (i + 1) }).click();
+      await expect(page.locator(':target')).toHaveId(id);
       const step = page.locator('#' + id);
       await expect(step.locator('h2')).toHaveText(new RegExp('^' + (i + 1) + ' · '));
       if (i + 1 < steps.length) {
@@ -62,12 +70,16 @@ test.describe('A1 first reading in isolation', () => {
       }
     }
     expect(await welcome.innerText()).not.toMatch(/\p{Script=Cyrillic}/u);
-    await expect(page.locator('body')).not.toContainText(/Unpublished draft|GPT-|Claude Opus/);
+    expect(await page.locator('body').innerText()).not.toMatch(/Unpublished draft|GPT-|Claude Opus/);
+    await expect(page.locator('#sources')).toContainText('Written by GPT-6.3 Astra');
     for (const id of ['first', 'second', 'last-pair']) {
       const section = page.locator('#' + id);
       await expect(section.locator('audio, [lang=uk]').first()).toHaveJSProperty('tagName', 'AUDIO');
     }
-    await expect(page.locator('[data-activity="letter-card"]')).toHaveCount(6);
+    await expect(page.locator('.cases')).toHaveText(['М м', 'А а', 'Т т', 'О о', 'У у', 'К к']);
+    await expect(page.locator('.copy .starts text')).toHaveText(['1','2','3','1','2','1','2','1','1','2','1','2','3']);
+    await expect(page.locator('.copy [data-trace]')).toHaveCount(6);
+    await expect(page.locator('#second .silent-cue')).toContainText('first');
     await expect(page.locator('#cards .strip > div')).toHaveCount(5);
     await expect(page.locator('iframe')).toHaveCount(0);
     await expect(page.locator('#handwriting .question').first()).toBeHidden();
@@ -80,7 +92,7 @@ test.describe('A1 first reading in isolation', () => {
       expect(await play.getAttribute('aria-label')).toMatch(/^Play /);
       expect(await play.getAttribute('aria-label')).toContain(visibleLabel);
     }
-    for (const choice of await page.locator('[data-answer]').all()) {
+    for (const choice of await page.locator('[data-answer]:lang(uk), [data-answer]:has([lang=uk])').all()) {
       await expect(choice).toHaveText(/^[амтоук]+$/u);
     }
     await page.getByText('Ukrainian today and a thousand years ago').click();
@@ -91,6 +103,7 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('#sources')).toContainText('Marta Jenkala');
     await expect(page.locator('#books')).toContainText('§ 65 specifies');
     await expect(page.locator('#books')).toContainText('new readers. Ukrainian Orthography');
+    await page.locator('#teacher > summary').click();
     await page.locator('#cues summary').click();
     await expect(page.locator('#cues')).toContainText('Тато · Тут · Мама · Там · Так');
     await expect(page.locator('#cues')).toContainText('Мама · Там');
@@ -100,7 +113,7 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('#cues + details ol')).toBeHidden();
     expect(await page.locator('body').textContent()).not.toMatch(/vowel\.ма/u);
     await expect(page.locator('#reply')).not.toContainText(/\.(macOS|Android)/);
-    const typefaces = await page.locator('p.new-print [lang=uk]').evaluateAll(
+    const typefaces = await page.locator('.new-print b').evaluateAll(
       labels => labels.map(label => getComputedStyle(label).fontFamily),
     );
     expect(typefaces.length).toBeGreaterThan(1);
@@ -121,6 +134,12 @@ test.describe('A1 first reading in isolation', () => {
         expect(word).toMatch(/^(?:[амтоук]|ма|та|то|ма́?ма|та́?то|тут|там|так|мак|ко́ма)$/iu);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      for (const selector of ['.pair', '.blend']) {
+        for (const grid of await page.locator(selector).all()) {
+          const columns = await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+          expect(columns).toBe(width === 390 ? 1 : 2);
+        }
+      }
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map(v => v.id)).toEqual([]);
     }
@@ -130,29 +149,39 @@ test.describe('A1 first reading in isolation', () => {
   });
 
   test('wrong endings, fixed seat choices and mixed-script typing get a fresh attempt', async ({ page }) => {
-    for (const choice of await page.locator('[data-choice]').all()) {
+    for (const choice of await page.locator('[data-choice]:not([hidden])').all()) {
       await choice.evaluate(el => { const note = el.closest('details'); if (note) note.open = true; });
       const expected = await choice.getAttribute('data-choice');
       for (const miss of await choice.locator('button[data-answer]:not([data-answer="' + expected + '"])').all()) {
         await miss.click();
+        await expect(miss).toHaveClass(/wrong/);
+        await expect(choice.locator('.correct')).toHaveCount(0);
         const answer = await miss.getAttribute('data-answer');
         const specific = choice.locator('[data-hint-for="' + answer + '"]');
         const hint = await specific.count() ? specific : choice.locator('[data-hint]');
         await expect(choice.locator('[data-result]')).toHaveText(await hint.textContent() ?? '');
       }
       await choice.locator('[data-answer="' + expected + '"]').click();
+      await expect(choice.locator('.wrong')).toHaveCount(0);
       await expect(choice.locator('.correct')).toHaveAttribute('data-answer', expected!);
       await expect(choice.locator('[data-result]')).toHaveText(await choice.locator('[data-right]').textContent() ?? '');
     }
     await expect(page.locator('[data-typing] input')).toBeVisible();
     const handwriting = page.locator('[data-choice="тато"]');
+    for (const sample of await page.locator('#handwriting .question').all()) {
+      await expect(sample.locator('.ending')).toBeHidden();
+      await sample.locator('[data-peek]').click();
+      await expect(sample.locator('.ending')).toBeVisible();
+      await sample.locator('[data-peek]').click();
+      await expect(sample.locator('.ending')).toBeHidden();
+    }
     await handwriting.locator('[data-answer="мама"]').press('Enter');
     await expect(handwriting.locator('[data-result]')).toContainText('last loop');
     await handwriting.locator('[data-answer="тато"]').press('Enter');
     await expect(handwriting.locator('[data-result]')).toContainText('тато — dad');
     await expect(page.locator('[data-choice="мама"] [data-result]')).toContainText('мама — mom');
     const typing = page.locator('.keyboard');
-    await expect(typing.locator('input')).toHaveAttribute('inputmode', 'none');
+    await expect(typing.locator('input')).toHaveAttribute('inputmode', 'text');
     await expect(typing.locator('[data-key]')).toHaveText(['у', 'к', 'а', 'о', 'м', 'т']);
     await expect(typing.locator('details p').first()).toBeHidden();
     await typing.locator('input').fill('тyт');
@@ -181,6 +210,18 @@ test.describe('A1 first reading in isolation', () => {
     await typing.locator('[data-erase]').click();
     await expect(typing.locator('input')).toHaveValue('та');
     await expect(typing.locator('[data-change]')).toBeHidden();
+    await typing.locator('input').fill('там');
+    await typing.locator('input').press('Enter');
+    for (const word of ['так', 'мама', 'тато']) {
+      await typing.locator('[data-change]').click();
+      await typing.locator('[data-check]').click();
+      await expect(typing.locator('[data-result]')).toContainText('Check letter 1');
+      for (const letter of word) await typing.locator('[data-key="' + letter + '"]').click();
+      await typing.locator('[data-check]').click();
+      await expect(typing.locator('[data-result]')).toContainText(word);
+    }
+    await typing.getByRole('button', { name: 'Start again' }).click();
+    await expect(typing.locator('label')).toContainText('“here”');
     const seat = page.locator('#strip [data-choice="там"]');
     await seat.locator('[data-answer="тут"]').press('Enter');
     await expect(seat.locator('.correct')).toHaveCount(0);
@@ -188,6 +229,16 @@ test.describe('A1 first reading in isolation', () => {
     await seat.locator('[data-answer="там"]').press('Enter');
     await expect(seat.locator('[data-result]')).toContainText('Point across the table');
     await expect(seat.locator('details')).toHaveCount(0);
+    for (const answer of ['так', 'тут']) {
+      await page.locator('[data-ear]:visible [data-next]').click();
+      const next = page.locator('[data-ear]:visible');
+      await expect(next.locator('[data-result]')).toBeEmpty();
+      await next.locator('[data-answer="там"]').click();
+      await expect(next.locator('[data-next]')).toBeHidden();
+      await next.locator('[data-answer="' + answer + '"]').click();
+      await expect(next.locator('[data-result]')).toContainText(answer);
+    }
+    await expect(page.locator('[data-ear]:visible [data-next]')).toHaveCount(0);
     await expect(page.locator('#reply [data-choice]:not(details *)')).toHaveCount(0);
     await expect(typing.locator('#key-gaps')).toBeVisible();
     await page.setViewportSize({ width: 390, height: 900 });
@@ -195,12 +246,19 @@ test.describe('A1 first reading in isolation', () => {
       const box = (await key.boundingBox())!;
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(52);
     }
+    for (const width of [320, 375, 390, 400, 430, 480]) {
+      await page.setViewportSize({ width, height: 900 });
+      const panel = (await typing.boundingBox())!;
+      const last = (await typing.locator('[data-key="о"]').boundingBox())!;
+      expect(panel.x + panel.width - last.x - last.width).toBeGreaterThan(12);
+      expect(last.width).toBeGreaterThanOrEqual(44);
+    }
     await expect(page.locator('#first-try .finish')).toContainText('6 of the 33 letters');
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('#first')).toBeHidden();
     await expect(page.locator('.sheet svg:visible')).toHaveCount(8);
     await expect(page.locator('.sheet svg:visible [stroke-dasharray]')).toHaveCount(8);
-    await expect(page.locator('.sheet text')).toHaveText(['А', 'М', 'Т', 'О', 'У', 'К']);
+    await expect(page.locator('.sheet text')).toHaveText(['М', 'А', 'Т', 'О', 'У', 'К']);
     await expect(page.locator('.sheet strong')).toHaveText('Там · Так · Тут');
     await expect(page.locator('[data-print]')).toBeHidden();
   });
@@ -208,10 +266,13 @@ test.describe('A1 first reading in isolation', () => {
   test('local audio plays at both speeds and a broken clip leaves its written cue usable', async ({ page }) => {
     const html = standaloneReading(project);
     expect(html).not.toMatch(/(?:src|href)="\/|url\(\/_astro/);
+    expect(html.match(/data:audio\/mpeg;base64,/g)).toHaveLength(15);
+    expect(html.match(/data:font\/woff2;base64,/g)).toHaveLength(4);
+    expect(html).not.toContain('data:font/woff;');
     const offline = await page.context().newPage();
     await offline.context().setOffline(true);
     await offline.setContent(html);
-    const worked = offline.locator('#strip .question');
+    const worked = offline.locator('[data-ear]:visible');
     const clip = worked.locator('audio');
     await expect(offline.locator('#sources a', { hasText: 'here and there' })).toHaveAttribute('href', /ph-needs/);
     await expect(offline.locator('#sources a', { hasText: /^yes$/ })).toHaveAttribute('href', /ph-essential/);
@@ -253,10 +314,18 @@ test.describe('A1 first reading in isolation', () => {
       const play = offline.getByRole('button', { name: 'Play ' + label, exact: true });
       const row = offline.locator('[data-listen]').filter({ has: play });
       const completed = await row.evaluateHandle(box => {
-        const clips: string[] = [];
+        const clips: { src: string, marked: number, pause: number }[] = [];
+        let ended = 0;
+        let marked = -1;
+        let pause = 0;
+        box.addEventListener('playing', () => {
+          marked = [...box.querySelectorAll('b')].findIndex(word => word.classList.contains('speaking'));
+          pause = performance.now() - ended;
+        }, true);
         box.addEventListener('ended', event => {
           const audio = event.target as HTMLAudioElement;
-          clips.push(audio.currentSrc.split(',')[1]);
+          ended = performance.now();
+          clips.push({ src: audio.currentSrc.split(',')[1], marked, pause });
         }, true);
         return clips;
       });
@@ -264,11 +333,19 @@ test.describe('A1 first reading in isolation', () => {
       await expect(row.locator('audio').last()).toHaveJSProperty('ended', true);
       const played = await completed.jsonValue();
       await completed.dispose();
-      expect(played.map(src => createHash('sha256').update(Buffer.from(src, 'base64')).digest('hex')))
+      expect(played.map(clip => clip.marked)).toEqual(order.map((_, i) => i));
+      expect(played.slice(1).every(clip => clip.pause >= 450)).toBe(true);
+      await expect(row.locator('.speaking')).toHaveCount(0);
+      expect(played.map(({ src }) => createHash('sha256').update(Buffer.from(src, 'base64')).digest('hex')))
         .toEqual(order.map(key => createHash('sha256')
           .update(readFileSync('src/trail-post/reader/first-words/voice/' + key + '.mp3')).digest('hex')));
     }
-    const line = offline.locator('[data-listen]').filter({ hasText: 'Play all five' });
+    const line = offline.locator('#strip [data-listen]:has(.new-print)');
+    await line.locator('[data-speed="1"]').click();
+    await expect(line.locator('.speaking')).toHaveText('Тато');
+    await line.getByRole('button', { name: 'Stop playback' }).click();
+    await expect(line.locator('.speaking')).toHaveCount(0);
+    await expect(line.locator('audio').first()).toHaveJSProperty('paused', true);
     await line.locator('[data-speed="0.75"]').click();
     await expect.poll(() => line.locator('audio').first().evaluate((audio: HTMLAudioElement) =>
       !audio.paused && audio.playbackRate)).toBe(0.75);
@@ -298,42 +375,51 @@ test.describe('A1 first reading in isolation', () => {
     await offline.close();
   });
 
-  test('fixed seat cues close on recall and both dictation answers wait for a reveal', async ({ page }) => {
+  test('the printed rows work without sound or paper and a retry clears stale seat feedback', async ({ page }) => {
     await page.getByText('No sound?', { exact: true }).click();
-    const places = page.locator('[data-transfer]').first();
-    for (const match of ['there', 'here']) {
-      const round = places.locator('[data-round]:visible');
-      await expect(round.locator('[data-solution]')).toBeHidden();
-      await round.locator('[data-speed="0.75"]').click();
-      await expect.poll(() => round.locator('audio').evaluate((audio: HTMLAudioElement) =>
-        audio.currentTime > 0 && audio.playbackRate === 0.75)).toBe(true);
-      await round.locator('[data-match=no]').click();
-      await expect(round.locator('[data-place=here] .striped')).toHaveCount(1);
-      await expect(round.locator('[data-place=there] .striped')).toHaveCount(0);
-      await expect(round.locator('[data-result]')).toContainText('try again');
-      await expect(round.locator('[data-solution]')).toBeHidden();
-      await expect(round.locator('.silent-cue')).toBeVisible();
-      await expect(round.locator('.silent-cue')).toHaveText(match === 'there' ? 'там' : 'тут');
-      await round.locator('[data-place=' + match + ']').click();
-      await expect(round.locator('.correct')).toHaveAttribute('data-place', match);
-      await expect(round.locator('.silent-cue')).toBeHidden();
-      await expect(round.locator('[data-solution]')).toBeVisible();
-      await round.locator('[data-solution] summary').click();
-      await expect(round.locator('[data-solution] details b').first()).toHaveText(match === 'there' ? 'там' : 'тут');
-      await round.locator('[data-match=no]').click();
-      await expect(round.locator('[data-solution]')).toBeHidden();
-      await expect(round.locator('.correct')).toHaveCount(0);
-      await round.locator('[data-match=yes]').click();
-      await expect(round.locator('[data-solution] details b').first()).toBeHidden();
-      await round.locator('[data-next]').click();
+    await expect(page.locator('#second .silent-cue')).toBeVisible();
+    const pad = page.locator('[data-trace]').first();
+    await pad.scrollIntoViewIfNeeded();
+    const box = (await pad.boundingBox())!;
+    const start = await page.evaluate(() => window.scrollY);
+    // A mouse drag alone misses Chrome cancelling the stroke to pan the page.
+    const session = await page.context().newCDPSession(page);
+    const x = box.x + 25;
+    const y = box.y + 44;
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (const dy of [16, 32, 54]) {
+      await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + dy }] });
     }
-    const family = page.locator('[data-transfer]').last();
-    for (const word of ['тато', 'мама']) {
-      const round = family.locator('[data-round]:visible');
-      await expect(round.locator('.new-print')).toBeHidden();
-      await round.locator('summary').last().click();
-      await expect(round.locator('.new-print')).toContainText(word);
-      await round.locator('[data-next]').click();
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await session.detach();
+    expect(await page.evaluate(() => window.scrollY)).toBe(start);
+    const study = page.locator('.study').first();
+    expect(await study.locator('polyline').evaluate(el => (el as SVGPolylineElement).getTotalLength())).toBeGreaterThan(30);
+    await study.locator('[data-clear]').click();
+    await expect(study.locator('polyline')).toHaveCount(0);
+    await study.locator('[data-strokes]').click();
+    await expect(study.locator('svg')).toHaveClass(/drawing/);
+    for (const [i, match] of ['there', 'here'].entries()) {
+      const row = page.locator('#final .question').nth(i);
+      await expect(row.locator('.new-print b')).toHaveText(i ? ['Тато', 'Тут'] : ['Мама', 'Там']);
+      await expect(row.locator('audio').first()).toHaveJSProperty('currentTime', 0);
+      await expect(row.locator('[data-answer=here] .striped')).toHaveCount(1);
+      await expect(row.locator('[data-answer=there] .striped')).toHaveCount(0);
+      const wrong = row.locator('[data-answer]:not([data-answer=' + match + '])');
+      const right = row.locator('[data-answer=' + match + ']');
+      await wrong.click();
+      const missColor = await wrong.evaluate(el => getComputedStyle(el).backgroundColor);
+      await expect(row.locator('[data-result]')).toContainText('last word');
+      await right.click();
+      await expect(row.locator('.correct')).toHaveAttribute('data-answer', match);
+      expect(await right.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(missColor);
+      await expect(row.locator('[data-result]')).toContainText(i ? 'Dad sits beside' : 'Mom sits across');
+      await wrong.click();
+      await expect(row.locator('.correct')).toHaveCount(0);
+      await expect(row.locator('[data-result]')).toContainText('last word');
     }
+    await expect(page.locator('#final details p')).toBeHidden();
+    await page.locator('#final summary').click();
+    await expect(page.locator('#final details p')).toContainText('так — yes');
   });
 });
