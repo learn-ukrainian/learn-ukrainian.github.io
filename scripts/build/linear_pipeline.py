@@ -69,6 +69,7 @@ from lu_machinery.common.jsonl import jsonl_lines as split_jsonl_lines
 
 from scripts.audit.content_surface_gates import scan_module_surface
 from scripts.audit.failure_classes import FailureClass, FailureRecord
+from scripts.audit.llm_reviewer_dispatch import CLAUDE_SPOT_AUDIT_MODEL_ID
 from scripts.audit.module_size_policy_audit import markdown_module_evidence
 from scripts.audit.wiki_completeness_gate import SEMINAR_LEVELS
 from scripts.batch.batch_gemini_config import GEMINI_REVIEW_MODEL, GEMINI_ROUTINE_MODEL
@@ -135,7 +136,9 @@ WRITER_CHOICES = (
     "agy-tools",
 )
 WRITER_DEFAULTS: dict[str, dict[str, str]] = {
-    "claude-tools": {"model": "claude-opus-5-5", "effort": "xhigh"},
+    # Same catalog Claude seat as REVIEWER_DEFAULTS: the self-review guard compares these models, so a
+    # Claude writer must never differ from the Claude reviewer by model alone (#14203).
+    "claude-tools": {"model": CLAUDE_SPOT_AUDIT_MODEL_ID, "effort": "xhigh"},
     "gemini-tools": {"model": GEMINI_ROUTINE_MODEL, "effort": "high"},
     "codex-tools": {"model": "gpt-6.2-sol", "effort": "high"},
     "grok-tools": {"model": "grok-4.7", "effort": "medium"},
@@ -179,7 +182,8 @@ REVIEWER_CHOICES = (
     "agy-tools",
 )
 REVIEWER_DEFAULTS: dict[str, dict[str, str]] = {
-    "claude-tools": {"model": "claude-opus-5-5", "effort": "xhigh"},
+    # The catalog's native Claude reviewer, whichever Claude model it names (#14203).
+    "claude-tools": {"model": CLAUDE_SPOT_AUDIT_MODEL_ID, "effort": "xhigh"},
     "gemini-tools": {"model": GEMINI_REVIEW_MODEL, "effort": "high"},
     "codex-tools": {"model": "gpt-6.2-sol", "effort": "high"},
     "deepseek-tools": {"model": "deepseek-v4.1-flash", "effort": "medium"},

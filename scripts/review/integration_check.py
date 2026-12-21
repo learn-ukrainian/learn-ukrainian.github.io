@@ -489,6 +489,12 @@ class ModuleWorld(World):
         The crafted attempt is bound like a real one (#12114): a done full-access dispatch record, its saved
         result and an ok Sources receipt, which ``plan-promote`` verifies before promoting.
         """
+        from lu_machinery.review.model_catalog import substitution_default_model
+
+        # The release's configured Claude review model, whichever it names (#14203).
+        claude_model = substitution_default_model("claude")
+        if not claude_model:
+            raise RuntimeError("no configured Claude review model for the crafted plan review")
         try:
             record_plan_review(
                 self.root,
@@ -497,7 +503,7 @@ class ModuleWorld(World):
                 self.plan_review_digest,
                 review_id="review-plan",
                 attempt_id="attempt-plan",
-                seat=("claude", "claude-sonnet-5-5"),
+                seat=("claude", claude_model),
                 tasks=self.tasks_dir,
             )
         except AssertionError as error:

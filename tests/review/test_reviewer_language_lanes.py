@@ -23,6 +23,15 @@ from lu_machinery.review.reviewer_resolver import (
 # built from the release's own account type: the release resolver refuses another type.
 HOST_ACCOUNT = ClaudeAccount("a", "builtin")
 
+# The release's native Claude authority review seat, whichever Claude model it names (#14203).
+(OPUS,) = (
+    candidate.name
+    for candidate in REVIEW_CANDIDATES.values()
+    if candidate.family == "anthropic"
+    and candidate.quality_tier == "frontier_authority"
+    and candidate.transport == "native_claude"
+)
+
 
 @pytest.fixture(scope="module")
 def grok_candidate() -> ReviewerCandidate:
@@ -251,19 +260,19 @@ def test_closeout_uses_target_changed_paths_and_language_flag(tmp_path, capsys):
 def test_ukrainian_semantic_profile_admits_only_the_opus_claude_seat():
     """Defect class: a Ukrainian review selects a Claude route other than the admitted native Opus seat.
 
-    Machinery 0.1.88 (CLAUDE-UK-REVIEW-1129, operator order 2026-11-29) admits claude-opus-5-5 as a
+    Machinery 0.1.88 (CLAUDE-UK-REVIEW-1129, operator order 2026-11-29) admits the native Opus seat as a
     Ukrainian seat; every other Claude route stays refused.
     """
     resolution = resolve_reviewer(ResolverInputs(author_model="codex", review_profile="ukrainian", claude_account=HOST_ACCOUNT))
     assert resolution.fail_closed_reason is None
-    assert resolution.selected.concrete_model == "claude-opus-5-5"
+    assert resolution.selected.concrete_model == OPUS
     assert resolution.selected.family == "anthropic"
-    assert not any(item.status == "selected" and item.name != "claude-opus-5-5" for item in resolution.trace)
-    others = [item for item in resolution.trace if item.family == "anthropic" and item.name != "claude-opus-5-5"]
+    assert not any(item.status == "selected" and item.name != OPUS for item in resolution.trace)
+    others = [item for item in resolution.trace if item.family == "anthropic" and item.name != OPUS]
     assert others and all(item.status == "excluded" for item in others)
 
 
-@pytest.mark.parametrize("author,expected", [("gpt-6.2-sol", "claude-opus-5-5"), ("claude-opus-5-5", "gpt-6.2-sol")])
+@pytest.mark.parametrize("author,expected", [("gpt-6.2-sol", OPUS), ("claude-opus-5-5", "gpt-6.2-sol")])
 def test_critical_ukrainian_code_review_prefers_opus_and_sol(author, expected):
     resolution = resolve_reviewer(ResolverInputs(author_model=author, risk="critical", language_lane=True, claude_account=HOST_ACCOUNT))
     assert resolution.selected.concrete_model == expected

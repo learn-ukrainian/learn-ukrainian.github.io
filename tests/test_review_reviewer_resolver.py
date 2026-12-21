@@ -40,6 +40,28 @@ from lu_machinery.review.subject_seat import (
 
 from tests.claude_route_accounts import HOST_ACCOUNT
 
+
+def _claude_authority_seat(transport: str):
+    """The release's one Anthropic authority review seat on `transport`, whichever Claude model it names.
+
+    Each machinery release names its own Claude reviewer model, so a test that means "the Claude reviewer"
+    reads it here and never indexes the catalog by a model ID that only one release offers (#14203).
+    """
+    (seat,) = (
+        candidate
+        for candidate in REVIEW_CANDIDATES.values()
+        if candidate.family == "anthropic"
+        and candidate.quality_tier == "frontier_authority"
+        and candidate.transport == transport
+    )
+    return seat
+
+
+CLAUDE_REVIEWER = _claude_authority_seat("native_claude")
+CLAUDE_REVIEWER_AGY = _claude_authority_seat("agy")
+OPUS = CLAUDE_REVIEWER.name
+OPUS_AGY = CLAUDE_REVIEWER_AGY.name
+
 # Synthetic same-tier OpenAI candidate for ranking tests, never a fleet route.
 PRACTICAL_ASTRA = replace(
     OPENAI_FRONTIER,
@@ -49,7 +71,7 @@ PRACTICAL_ASTRA = replace(
 )
 # Synthetic same-tier Claude peer, so ranking tests do not depend on which Claude seats a release offers.
 PRACTICAL_CLAUDE = replace(
-    REVIEW_CANDIDATES["claude-opus-5-5"],
+    CLAUDE_REVIEWER,
     name="synthetic-practical-claude",
     quality_tier="frontier_practical",
     model_roles=frozenset({"implementation", "agentic_coding", "strong_review"}),
@@ -185,10 +207,10 @@ def test_family_resolution_across_model_and_harness_aliases():
         ("claude-opus-5-5", "agy:claude-opus-5-5", "anthropic", "gpt-6.2-sol"),
         ("claude-opus-5-5", "antigravity:claude-opus-5-5", "anthropic", "gpt-6.2-sol"),
         ("claude-opus-5-5", "AGY/CLAUDE-OPUS-5-5[1m]", "anthropic", "gpt-6.2-sol"),
-        ("gpt-6.2-sol", "agy:gpt-6.2-sol", "openai", "claude-opus-5-5"),
-        ("gpt-6.2-sol", "gpt-6.2-sol-antigravity", "openai", "claude-opus-5-5"),
-        ("gpt-6.2-sol", "ANTIGRAVITY:GPT-6.2-SOL[1m]", "openai", "claude-opus-5-5"),
-        ("gpt-6.2-sol", "gpt-6.2-sol[agy]", "openai", "claude-opus-5-5"),
+        ("gpt-6.2-sol", "agy:gpt-6.2-sol", "openai", OPUS),
+        ("gpt-6.2-sol", "gpt-6.2-sol-antigravity", "openai", OPUS),
+        ("gpt-6.2-sol", "ANTIGRAVITY:GPT-6.2-SOL[1m]", "openai", OPUS),
+        ("gpt-6.2-sol", "gpt-6.2-sol[agy]", "openai", OPUS),
     ],
 )
 @pytest.mark.parametrize("risk", ["low", "medium", "high", "critical"])
@@ -407,7 +429,7 @@ def test_critical_uses_authority_while_routine_uses_practical_defaults():
     # OpenAI author gets Opus at every risk.
     for risk in ("critical", "high", "medium", "low"):
         resolution = resolve_reviewer(ResolverInputs(author_model="codex", risk=risk, claude_account=HOST_ACCOUNT))
-        assert resolution.selected.name == "claude-opus-5-5", risk
+        assert resolution.selected.name == OPUS, risk
 
 
 @pytest.mark.parametrize("author_model", ("gpt-6.2-sol", "grok-4.7"))
@@ -461,14 +483,14 @@ def test_opus_keeps_native_claude_when_native_health_is_degraded():
         )
     )
 
-    assert resolution.selected.name == "claude-opus-5-5"
+    assert resolution.selected.name == OPUS
     assert resolution.selected.transport == "native_claude"
     assert resolution.selected.health == "degraded"
 
 
 def test_medium_risk_uses_the_rotation_and_omits_retired_pool():
     resolution = resolve_reviewer(ResolverInputs(author_model="codex", risk="medium", claude_account=HOST_ACCOUNT))
-    assert resolution.selected.name == "claude-opus-5-5"
+    assert resolution.selected.name == OPUS
     assert "pool" not in {entry.name for entry in resolution.trace}
 
 
@@ -497,7 +519,7 @@ def test_codexbar_unavailable_status_fail_open_does_not_ban_lane():
         )
     )
     assert resolution.selected is not None
-    assert resolution.selected.name == "claude-opus-5-5"
+    assert resolution.selected.name == OPUS
     assert resolution.selected.health in {None, "healthy"}
 
 
@@ -510,7 +532,7 @@ def test_unhealthy_route_is_unavailable_and_falls_to_the_next_quality_tier():
         )
     )
     # Rotation group (lu-machinery 0.1.84): Sol unhealthy, so Opus is next (Claude healthy by default).
-    assert resolution.selected.name == "claude-opus-5-5"
+    assert resolution.selected.name == OPUS
     terra = next(entry for entry in resolution.trace if entry.name == "openai_frontier")
     assert terra.status == "excluded"
     assert "unhealthy" in terra.reason
@@ -527,7 +549,7 @@ def test_real_routing_budget_payload_is_normalized_without_crashing():
         },
     }
     resolution = resolve_reviewer(ResolverInputs(author_model="codex", risk="medium", routing_snapshot=snapshot, claude_account=HOST_ACCOUNT))
-    assert resolution.selected.name == "claude-opus-5-5"
+    assert resolution.selected.name == OPUS
     assert resolution.selected.health == "healthy"
     assert resolution.selected.capacity.freshness == credit_lane.UNKNOWN
 
@@ -571,7 +593,7 @@ def test_health_statuses_are_case_normalized_and_unsupported_values_fail_closed(
             routing_snapshot={"agy": "UNHEALTHY", "grok": "healthy", "muse": "unhealthy"}, claude_account=HOST_ACCOUNT,
         )
     )
-    assert unhealthy.selected.name == "claude-opus-5-5"
+    assert unhealthy.selected.name == OPUS
 
     invalid = resolve_reviewer(
         ResolverInputs(
@@ -593,7 +615,7 @@ def test_pre_launch_is_healthy_and_unknown_is_fail_open():
             routing_snapshot={"agy": "pre_launch", "grok": "near_cap", "muse": "unhealthy"}, claude_account=HOST_ACCOUNT,
         )
     )
-    assert pre_launch.selected.name == "claude-opus-5-5"
+    assert pre_launch.selected.name == OPUS
     assert pre_launch.selected.health is None
 
     unknown = resolve_reviewer(
@@ -604,7 +626,7 @@ def test_pre_launch_is_healthy_and_unknown_is_fail_open():
         )
     )
     missing = resolve_reviewer(ResolverInputs(author_model="codex", risk="medium", claude_account=HOST_ACCOUNT))
-    assert unknown.selected.name == missing.selected.name == "claude-opus-5-5"
+    assert unknown.selected.name == missing.selected.name == OPUS
     assert unknown.substitution_note is None
 
 
@@ -714,7 +736,7 @@ def test_required_capabilities_and_isolation_fail_closed():
     assert "capabilities" in missing.reason
 
     isolation = evaluate_candidate(
-        REVIEW_CANDIDATES["claude-opus-5-5-agy"],
+        CLAUDE_REVIEWER_AGY,
         ResolverInputs(author_model="codex", isolation_required=True, formal_review=False, claude_account=HOST_ACCOUNT),
         author_family="openai",
     )
@@ -940,14 +962,14 @@ def test_explicit_pin_requires_reason_and_cannot_bypass_formal_transport_gate(pr
             pressure_override_reason="native capacity incident",
             claude_account=HOST_ACCOUNT,
         ),
-        ladder=((REVIEW_CANDIDATES["claude-opus-5-5-agy"],),),
+        ladder=((CLAUDE_REVIEWER_AGY,),),
     )
     assert unsafe.selected is None
     assert "unknown explicit reviewer pin" in unsafe.fail_closed_reason
 
 
 def test_explicit_pin_may_override_ladder_preference_but_not_hard_gates():
-    pin = REVIEW_CANDIDATES["claude-opus-5-5"]
+    pin = CLAUDE_REVIEWER
     selected = resolve_reviewer(
         ResolverInputs(
             author_model="gpt-5.6-terra",
@@ -958,7 +980,7 @@ def test_explicit_pin_may_override_ladder_preference_but_not_hard_gates():
         )
     )
     assert selected.selected is not None
-    assert selected.selected.name == "claude-opus-5-5"
+    assert selected.selected.name == OPUS
     assert "explicit pressure override" in selected.substitution_note
 
     same_family = resolve_reviewer(
@@ -1011,11 +1033,11 @@ def test_glm_on_ladder_is_skipped_unless_explicitly_pinned():
             exact_head="f" * 40,
             claude_account=HOST_ACCOUNT,
         ),
-        ladder=((GLM,), (REVIEW_CANDIDATES["claude-opus-5-5"],)),
+        ladder=((GLM,), (CLAUDE_REVIEWER,)),
     )
 
     assert resolution.selected is not None
-    assert resolution.selected.name == "claude-opus-5-5"
+    assert resolution.selected.name == OPUS
     glm_entry = next(entry for entry in resolution.trace if entry.name == "glm-5.3")
     assert glm_entry.status == "excluded"
     assert "retired" in glm_entry.reason
@@ -1084,8 +1106,8 @@ def test_ladders_put_the_rotation_group_first(risk):
     assert [name for name in first_rung if name not in _NEON_SEATS] == [
         "openai_frontier_b",
         "openai_frontier",
-        "claude-opus-5-5",
-        "claude-opus-5-5-agy",
+        OPUS,
+        OPUS_AGY,
         GROK_REVIEWER,
     ]
     neon_block = first_rung[4 : 4 + len(_NEON_SEATS)]
@@ -1320,7 +1342,7 @@ def test_resolve_reviewer_subject_seat_cursor_excludes_cursor_transport_only():
         )
     )
     # The Cursor subject governs the Grok reviewer on either transport.
-    native = next(entry for entry in resolution.trace if entry.name == "claude-opus-5-5")
+    native = next(entry for entry in resolution.trace if entry.name == OPUS)
     assert "subject exclusion" not in (native.reason or "")
     assert tuple(entry.name for entry in resolution.trace if entry.transport == "cursor") == CURSOR_TRANSPORT_REVIEWERS
     grok = next(entry for entry in resolution.trace if entry.name == GROK_REVIEWER)
@@ -1625,7 +1647,7 @@ def review_candidate_catalog():
 def test_every_author_family_risk_profile_pick(family, author, risk, profile, review_candidate_catalog):
     # With no recent reviews, the rotation group's catalog order decides among eligible seats.
     sol_exclusions = review_candidate_catalog["openai_frontier"].get("excluded_author_families_by_profile", {})
-    expected = "claude-opus-5-5" if family == "openai" or family in sol_exclusions.get(profile, ()) else "gpt-6.2-sol"
+    expected = OPUS if family == "openai" or family in sol_exclusions.get(profile, ()) else "gpt-6.2-sol"
     resolution = resolve_reviewer(ResolverInputs(author_model=author, risk=risk, review_profile=profile, claude_account=HOST_ACCOUNT))
     assert resolution.fail_closed_reason is None
     assert resolution.selected.concrete_model == expected
@@ -1634,7 +1656,7 @@ def test_every_author_family_risk_profile_pick(family, author, risk, profile, re
 
 @pytest.mark.parametrize("profile", ["code", "infra"])
 @pytest.mark.parametrize(
-    "primary,last_resort", [("openai_frontier", "claude-opus-5-5-agy"), ("claude-opus-5-5", "openai_frontier")]
+    "primary,last_resort", [("openai_frontier", OPUS_AGY), (OPUS, "openai_frontier")]
 )
 def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary, last_resort, review_candidate_catalog):
     # No author exclusions: the last resort must be eligible whatever the host catalog adds.
@@ -1664,15 +1686,15 @@ def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary, last_res
     assert "last resort" in resolution.substitution_note
 
 
-_SOL_OPUS = {"gpt-6.2-sol", "claude-opus-5-5"}
+_SOL_OPUS = {"gpt-6.2-sol", OPUS}
 # Neon follows Sol and Opus in the HIGH rotation group's catalog order: with no recent reviews it
 # reviews only when Sol and Opus cannot.
 _HIGH_REVIEWERS = _SOL_OPUS | {"gemini-4-neon"}
 _HIGH_SEATS = {
     "openai_frontier_b",
     "openai_frontier",
-    "claude-opus-5-5",
-    "claude-opus-5-5-agy",
+    OPUS,
+    OPUS_AGY,
     *_NEON_SEATS,
     GROK_REVIEWER,
 }
@@ -1683,7 +1705,7 @@ _HIGH_DENOMINATOR = {
     (author, sol, profile): (
         ("gpt-6.2-sol" if sol == "healthy" else "gemini-4-neon")
         if author in {"claude-opus-5-5", "claude-sonnet-5-5"}
-        else ("gpt-6.2-sol" if author in {"grok-4.7", "composer-2.5"} and sol == "healthy" else "claude-opus-5-5")
+        else ("gpt-6.2-sol" if author in {"grok-4.7", "composer-2.5"} and sol == "healthy" else OPUS)
     )
     for author in ("claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol", "gpt-6-luna", "grok-4.7", "composer-2.5")
     for sol in ("healthy", "unavailable")
@@ -1768,7 +1790,7 @@ def test_neon_seat_on_an_unusable_agy_account_is_excluded_not_selected(seat, mon
     assert resolution.selected is None or resolution.selected.name != seat
 
 
-_HIGH_RISK_RULE ="a formal review at high risk is performed only by gpt-6.2-sol, claude-opus-5-5"
+_HIGH_RISK_RULE = f"a formal review at high risk is performed only by gpt-6.2-sol, {OPUS}"
 # Synthetic seat outside the high-risk list: a release need not offer a real one. It drops the catalog's
 # author exclusions, which a host's runtime catalog can extend and which are checked before the high-risk rule.
 OUTSIDE_HIGH_RISK = replace(
@@ -1803,10 +1825,10 @@ def test_high_risk_opus_pin_is_still_admitted(profile):
         review_profile=profile,
         domain=profile,
         risk="high",
-        pinned_candidate="claude-opus-5-5",
+        pinned_candidate=OPUS,
         pressure_override_reason="pressure probe", claude_account=HOST_ACCOUNT,
     )
-    assert resolve_reviewer(inputs).selected.name == "claude-opus-5-5"
+    assert resolve_reviewer(inputs).selected.name == OPUS
 
 
 def test_advisory_resolution_is_outside_the_formal_high_risk_rule():
@@ -1828,7 +1850,7 @@ def test_security_diff_has_critical_floor_before_ladder_selection(risk, profile,
     )
     result = resolve_reviewer(inputs)
     assert result.resolved_risk == "critical"
-    assert result.selected.concrete_model == "claude-opus-5-5"
+    assert result.selected.concrete_model == OPUS
     assert "critical_review" in REVIEW_CANDIDATES[result.selected.name].model_roles
     assert {entry.name for entry in result.trace} == {
         candidate.name for rung in REVIEW_LADDERS["critical"] for candidate in rung
@@ -2153,7 +2175,7 @@ def test_cursor_auto_member_keeps_cursor_transport_restrictions():
     assert resolution.selected.family == "anthropic"
 
 
-@pytest.mark.parametrize("candidate", [REVIEW_CANDIDATES["claude-opus-5-5"], OPENAI_FRONTIER, REVIEW_CANDIDATES["claude-opus-5-5-agy"]])
+@pytest.mark.parametrize("candidate", [CLAUDE_REVIEWER, OPENAI_FRONTIER, CLAUDE_REVIEWER_AGY])
 @pytest.mark.parametrize("author_model", ["", "unmapped"])
 def test_unknown_committed_author_accepts_any_qualified_known_family(candidate, author_model):
     inputs = ResolverInputs(author_model=author_model, author_families=frozenset({"unknown"}), risk="medium", claude_account=HOST_ACCOUNT)

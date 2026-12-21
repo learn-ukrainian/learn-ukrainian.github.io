@@ -190,7 +190,15 @@ def test_git_and_cli_classify_both_rename_names_and_deletions(repo, capsys, oper
     assert main(["--state-file", str(state), *resolve_args]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["resolved_risk"] == "critical"
-    assert payload["selected"]["concrete_model"] == "claude-opus-5-5"
+    # The release's native Claude authority seat, whichever Claude model it names (#14203).
+    from lu_machinery.review.reviewer_resolver import REVIEW_CANDIDATES
+
+    assert payload["selected"]["concrete_model"] == next(
+        candidate.concrete_model
+        for candidate in REVIEW_CANDIDATES.values()
+        if candidate.family == "anthropic" and candidate.quality_tier == "frontier_authority"
+        and candidate.transport == "native_claude"
+    )
 
 
 def test_git_collection_failure_is_a_refusal(repo):

@@ -472,6 +472,7 @@ def phase_review(ctx: DirectModuleContext) -> bool:
     prompt = prompt.replace("{{LEVEL}}", ctx.level.upper())
     prompt = prompt.replace("{{MODULE_TYPE}}", ctx.module_data.get("type", ""))
     from scripts.audit.llm_reviewer import invoke_reviewer_with_schema
+    from scripts.audit.llm_reviewer_dispatch import CLAUDE_SPOT_AUDIT_MODEL_ID
     from scripts.audit.qg_schema import render_reviewer_output_contract
 
     prompt = prompt.replace("{{REVIEWER_OUTPUT_SCHEMA}}", render_reviewer_output_contract("direct"))
@@ -483,7 +484,7 @@ def phase_review(ctx: DirectModuleContext) -> bool:
     try:
         response, result = invoke_reviewer_with_schema(
             "claude", prompt, profile="direct", cwd=PROJECT_ROOT,
-            mode="read-only", model="claude-opus-5-5", task_id=task_id,
+            mode="read-only", model=CLAUDE_SPOT_AUDIT_MODEL_ID, task_id=task_id,
             entrypoint="dispatch", hard_timeout=600,
         )
         verdict = parse_direct_review_response(response)

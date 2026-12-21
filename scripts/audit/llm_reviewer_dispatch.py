@@ -49,7 +49,23 @@ FRONTIER_MODEL_ID = "gemini-3.1-pro-high"
 # so the seminar/factual opencode route pins the step-1-validated gemma-4-31b-it
 # endpoint until the bakeoff selects the frontier model.
 FRONTIER_OPENCODE_MODEL_ID = "openrouter/google/gemma-4-31b-it"
-CLAUDE_SPOT_AUDIT_MODEL_ID = "claude-opus-5-5"
+
+
+def catalog_claude_reviewer() -> str:
+    """The native Claude reviewer the installed catalog admits, whichever Claude model it names (#14203).
+
+    Product review and judge seats use this instead of a literal model ID, which a machinery release that
+    moves the review role to a newer Claude model would refuse.
+    """
+    from lu_machinery.review.model_catalog import ModelCatalogError, resolve_role
+
+    candidates = resolve_role("anthropic_authority_reviewer", purpose="inspect", transport="native_claude").candidates
+    if not candidates:
+        raise ModelCatalogError("the model catalog offers no native Claude authority reviewer")
+    return candidates[0].model_id
+
+
+CLAUDE_SPOT_AUDIT_MODEL_ID = catalog_claude_reviewer()
 # The sources MCP endpoint opencode reviewer routes ground against (mirrors the
 # `sources` entry in ~/.config/opencode/opencode.jsonc).
 SOURCES_MCP_URL = "http://127.0.0.1:8766/mcp"
