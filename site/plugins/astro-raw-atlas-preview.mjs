@@ -26,7 +26,13 @@ const require = createRequire(import.meta.url);
 // byte-identical, as is static-preview-server.js, whose setup this adapter copies;
 // the version provider and messages/runtime.js differ only in the embedded version string.
 // The same comparison between 7.4.13 and 7.4.14 found only embedded version changes.
-const supportedAstroVersions = new Set(['7.2.9', '7.3.1', '7.3.2', '7.3.3', '7.3.5', '7.3.8', '7.4.2', '7.4.4', '7.4.7', '7.4.10', '7.4.12', '7.4.13', '7.4.14']);
+// Compared again between 7.4.14 and 7.5.1 (npm tarballs): config.js,
+// piccolore-text-styler.js, preview/util.js, vite-plugin-astro-preview.js and
+// static-preview-server.js are byte-identical; build-time-astro-version-provider.js
+// differs only in the embedded version string; messages/runtime.js updates that
+// version string and drops the /g flag from STACK_LINE_REGEXP and
+// IRRELEVANT_STACK_REGEXP inside formatErrorStackTrace.
+const supportedAstroVersions = new Set(['7.2.9', '7.3.1', '7.3.2', '7.3.3', '7.3.5', '7.3.8', '7.4.2', '7.4.4', '7.4.7', '7.4.10', '7.4.12', '7.4.13', '7.4.14', '7.5.1']);
 const { version: installedAstroVersion } = require('../node_modules/astro/package.json');
 
 if (!supportedAstroVersions.has(installedAstroVersion)) {
