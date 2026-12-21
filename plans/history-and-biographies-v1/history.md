@@ -1,6 +1,6 @@
 # History by era
 
-[Decision and method](README.md) · [Lives](people.md) · [Additional names](additions.md) · [Offices and decisions](offices.md) · [Film index](videos.md)
+[Proposal and method](README.md) · [Lives](people.md) · [Additional names](additions.md) · [Offices and decisions](offices.md) · [Film index](videos.md)
 
 Each H number preserves a manifest position. Read in the order below. Some regional stories overlap in time. The question directs research and the quoted sentence anchors the topic. It does not answer the whole question. The links are editorial routes, including comparisons across centuries. A dash means no close video selected. See the [evidence key](README.md#evidence).
 

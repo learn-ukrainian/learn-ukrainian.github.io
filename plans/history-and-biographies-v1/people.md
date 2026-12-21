@@ -1,6 +1,6 @@
 # One home for each life
 
-[Owner summary](README.md) · [History](history.md) · [Additions only](additions.md) · [Decisions](offices.md#decisions)
+[Proposal](README.md) · [History](history.md) · [Additions only](additions.md) · [Decisions](offices.md#decisions)
 
 B marks the original list. A marks later manifest entries. S marks people found only in the site preview. Preserve these distinctions when sorting. Each row is a research reservation. **Hold** bars a standalone page. **Check** requires a documented decision about conduct before commissioning. The framing link calls for review of liberation, persecution and civilian harm without presuming personal responsibility. Every other row still needs the ordinary source and conduct checks. See the [evidence key](README.md#evidence).
 

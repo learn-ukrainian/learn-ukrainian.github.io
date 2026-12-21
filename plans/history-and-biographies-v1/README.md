@@ -6,14 +6,14 @@ issue: 13931
 
 # History of Ukraine, era by era
 
-## Owner decision
+## Proposal
 
-**Keep all 410 lives and all 140 history positions.** Give the historian and the biographer one research file for each event. Let the event follow a community through a change. Let each life follow one person’s choices, including the years outside the home era. A thin record calls for more research. It never costs someone a place.
+**Start from the list of 410 lives and 140 history positions.** The 410 is the starting list; an audited inventory (marking every person as own page, history lesson only, research first, or remove, with reason) is in progress, and the owner decides on it. Give the historian and the biographer one research file for each event. Let the event follow a community through a change. Let each life follow one person’s choices, including the years outside the home era. Where a record is thin, note it for the inventory rather than assuming a place is kept or dropped.
 
-- **[Four proposed folds](offices.md#decisions), zero removals.** B034 into B035, B040 into B042, B132 into B134 and B233 into B235. Each awaits its own decision. No standalone treatment while held.
+- **[Four proposed folds](offices.md#decisions), no removals decided yet.** B034 into B035, B040 into B042, B132 into B134 and B233 into B235. Each awaits its own decision. No standalone treatment while held.
 - **[Separate additions](additions.md).** Carry forward 47 later manifest names and four further preview names. Consider 48 new research entries separately, including twelve proposed lives and 36 officeholders, deputies or claims to investigate. These numbers count reservations, not commissioned pages.
 - **First builds** — [the broken promise at Liubech](history.md#h017), [a name on a wall](history.md#h014), then [the crown](history.md#h023). Test the method before expanding the series.
-- **Decision record** — [#13931](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/13931) remains open. Plan approval (AC-07) and the four individual decisions are pending. A plan vote cannot silently approve a fold. This proposal changes no lesson, manifest, publication or prior file.
+- **Decision record** — [#13931](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/13931) remains open. The earlier requirement to keep all 410 lives was a coordinator-written criterion (AC-01, now corrected), not an owner order. Plan approval (AC-07), the audited inventory decisions (AC-01) and the four individual fold decisions are pending. A plan vote cannot silently approve a fold or a removal. This proposal changes no lesson, manifest, publication or prior file.
 
 The links in the first column open the teaching order, research questions and exemplar for that era. H counts history positions. B counts the original lives. A and S are the later lists. X counts new proposals, including people who would appear only in passing.
 

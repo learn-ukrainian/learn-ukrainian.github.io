@@ -1,10 +1,10 @@
 # Office, conduct and the owner’s decisions
 
-[Owner summary](README.md) · [People](people.md) · [Additional names](additions.md)
+[Proposal](README.md) · [People](people.md) · [Additional names](additions.md)
 
 ## Decisions
 
-**Four proposed folds, no proposed removals.** All four original places remain reserved. Decide each separately on [#13931](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/13931). Record the ID, decision, evidence, date and owner’s comment link here in the next approved version. Until then there is no standalone commission, opening scene, title, portrait feature or separate navigation entry for any of the four. The proposed host gets at most the passing reference needed to understand someone else’s choice. A refusal leaves the question open for research. It cannot waive the bar on pages for agents and collaborators of Moscow.
+**Four proposed folds; no removals decided in this draft.** All four places below remain pending alongside the audited inventory (own page, history lesson only, research first, or remove, with reason) that is in progress for the owner’s decision on [#13931](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/13931). Decide each separately there. Record the ID, decision, evidence, date and owner’s comment link here in the next approved version. Until then there is no standalone commission, opening scene, title, portrait feature or separate navigation entry for any of the four. The proposed host gets at most the passing reference needed to understand someone else’s choice. A refusal leaves the question open for research. It cannot waive the bar on pages for agents and collaborators of Moscow.
 
 ### [B034](people.md#b034) Мартин Пушкар · pending
 

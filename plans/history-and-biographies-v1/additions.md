@@ -1,6 +1,6 @@
 # Additions only
 
-[Owner summary](README.md) · [People](people.md) · [Mandates](offices.md#mandates)
+[Proposal](README.md) · [People](people.md) · [Mandates](offices.md#mandates)
 
 ## Already on a later list
 

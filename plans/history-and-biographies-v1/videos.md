@@ -1,6 +1,6 @@
 # Realna Istoriia viewing index
 
-[History](history.md) · [Lives](people.md) · [Decision](README.md)
+[History](history.md) · [Lives](people.md) · [Proposal](README.md)
 
 V numbers are the final components of Sources records `ext-realna_istoria-N`. Titles and URLs come from the channel catalogue. These are viewing suggestions for the question, sometimes about its setting. Check the recording, language, availability and relevant interval before embedding. A transcript, headline or host’s interpretation cannot establish a fact on its own.
 
