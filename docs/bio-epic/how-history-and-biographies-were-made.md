@@ -180,12 +180,19 @@ Every period below cites at least one commit that resolves on `main`.
 in-pipeline reviews had passed, each live biography gets a separate reader review after
 deployment.
 
+As a standing post-deploy step, an independent Gemini Neon reader using the
+outside-the-repo `ukrainian-tutor` instruction set (skill) reads the live deployed
+biography as a rendered page at phone (390 px) and desktop (1280 px) viewports with
+folded sections opened and the map shown, alongside the `.md` Markdown export for exact
+quotes, and compares the live page with the series exemplar (Danylo Romanovych). Findings
+go back into that biography's next fix PR, and shared template defects are fixed once in
+the shared template.
+
 - **When.** Every time a biography goes live or changes live, after the Pages deploy,
   review both the live page and its Markdown (`.md`) version.
-- **Who.** A Gemini Neon reader with web access and only the tutor instruction set (kept
-  outside this repository). The reader receives no project brief, plans, rules, or review
-  history, so it reads like an outside reader, and compares the page with the series
-  exemplar (Danylo Romanovych).
+- **Who.** A Gemini Neon reader with web access and only the `ukrainian-tutor` instruction
+  set — no project brief, plans, rules, or review history — so it reads like an outside
+  reader.
 - **What it looks at.** The story, «Після розповіді» (open questions, not recall checks),
   the glossary stress marks, the sources apparatus, and leftover export text.
 - **What happens to findings.** Each finding goes on the biography's issue and is fixed
