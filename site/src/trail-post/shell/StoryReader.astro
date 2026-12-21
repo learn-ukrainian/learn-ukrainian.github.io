@@ -16,6 +16,8 @@ const paragraphs = chapters.flatMap(c => c.paragraphs);
 const nextTitle = next && 'Далі — ' + next.title;
 const practice = 'Після розповіді';
 const sourcesLabel = 'Джерела';
+const sourceHeading = (title: string) =>
+  title.trim() === sourcesLabel ? 'Основні джерела' : title;
 const familyList = story.family.list;
 const contents = {
   ...(story.afterword ? { [story.afterword.id]: story.afterword.title } : {}),
@@ -99,7 +101,7 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
         <div class="inside">
           {familyList
             ? <ul class="people">{familyList.map(item => <li set:html={item} />)}</ul>
-            : <FamilyTree family={story.family} />}
+            : <FamilyTree family={story.family} subject={story.title} />}
         </div>
       </details>
       {story.world && <details class="fold" id="world">
@@ -143,7 +145,7 @@ const imageProps = ({ file, width, height, alt }: Story['opening']) => ({
         <div class="inside">
           <p set:html={story.sourceIntro} />
           {story.sources.map(source => <details class="fold" id={source.id}>
-            <summary>{source.title}</summary>
+            <summary>{sourceHeading(source.title)}</summary>
             <div class="inside">
               {source.id === 'ev1' && paragraphs.map(p => p.evidence && <p id={'e' + p.n}>
                 <a class="back" href={'#a' + p.n}>↑ Абзац {p.n}</a><span set:html={p.evidence} />
