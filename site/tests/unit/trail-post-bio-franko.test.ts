@@ -272,3 +272,87 @@ test('Ivan Franko photographs retain both display densities, dimensions and Wiki
     }
   }
 });
+
+test('Ivan Franko «Після розповіді» provides three open Danylo-model stops without answer keys or dangling anchors (defect class: franko_exercises_stub_or_missing_open_stops)', async () => {
+  expect(story.exercises).toBeDefined();
+  expect(story.exercises).toHaveLength(6);
+
+  const container = await AstroContainer.create();
+  const frankoHtml = await container.renderToString(PersonPage as any, {
+    props: { story, section },
+  });
+  const doc = parseHtml(frankoHtml);
+
+  const practice = doc.querySelector('#practice');
+  expect(practice).toBeTruthy();
+  expect(practice?.querySelector('.lede')?.textContent).toContain(
+    'Правильних відповідей тут немає',
+  );
+
+  const navLinks = [...(practice?.querySelectorAll('nav[aria-label="Три зупинки"] a') ?? [])].map(
+    (anchor) => anchor.getAttribute('href'),
+  );
+  expect(navLinks).toEqual(['#shliub', '#dvoie', '#svidky']);
+
+  const sections = [...(practice?.querySelectorAll('section[id]') ?? [])];
+  expect(sections.map((el) => el.id)).toEqual(['shliub', 'dvoie', 'svidky']);
+  for (const sec of sections) {
+    expect(sec.querySelector('.ask')?.textContent?.trim()).toMatch(/\?/);
+    expect(sec.querySelector('details.src > summary')?.textContent?.trim()).toBe('Звідки ці слова');
+  }
+  expect(
+    practice?.querySelector('#shliub [data-pick="m"]')?.querySelectorAll('.card'),
+  ).toHaveLength(3);
+  expect(
+    practice?.querySelector('#dvoie [data-choices="dvoie-end"]')?.querySelectorAll('button'),
+  ).toHaveLength(3);
+  expect(
+    practice?.querySelector('#svidky [data-tabs]')?.querySelectorAll('[role="tab"]'),
+  ).toHaveLength(3);
+  expect(practice?.querySelector('footer')).toBeTruthy();
+  expect(practice?.querySelector('a[href="#a130"]')).toBeNull();
+});
+
+test('Ivan Franko apparatus removes stale Stus transition, duplicate photo credits, dictionary dump, straight quotes and Wikipedia citations (defect class: franko_apparatus_stale_transition_duplicate_photo_or_dump_regression)', () => {
+  const sourcesById = new Map(story.sources.map((source) => [source.id, source]));
+  const ev0 = sourcesById.get('ev0')!.body.join('\n');
+  const ev1 = sourcesById.get('ev1')!.body.join('\n');
+  const ev2 = sourcesById.get('ev2')!.body.join('\n');
+  const updates = sourcesById.get('updates')!.body.join('\n');
+
+  expect(ev2).not.toContain('Василь Стус');
+  expect(ev2).toContain('Олена Степанів');
+
+  expect(updates).not.toContain('Світлини · Wikimedia Commons');
+  expect(updates).not.toContain('Словник · джерела');
+  expect(updates).not.toContain('УМІФ, №');
+  expect(sourcesById.get('credit')?.title).toBe('Світлини · Wikimedia Commons');
+
+  expect(ev1).not.toContain('"Громади"');
+  expect(ev1).toContain('„Громади“');
+
+  const allSourceHtml = story.sources.flatMap((source) => source.body).join('\n');
+  expect(allSourceHtml).not.toContain('uk.wikipedia.org');
+  expect(ev0).toContain('resource.history.org.ua');
+  expect(ev2).toContain('esu.com.ua/article-891955');
+});
+
+test('Ivan Franko map stops name verified geographic places and do not mark known cities as approximate (defect class: franko_map_stops_non_place_or_blanket_approximate)', () => {
+  expect(story.stops.every((stop) => stop.approx)).toBe(false);
+  expect(story.stops.filter((stop) => stop.approx)).toHaveLength(0);
+
+  const stop102 = story.stops.find((stop) => stop.paragraph === 102);
+  expect(stop102).toEqual({
+    paragraph: 102,
+    pin: -1,
+    town: 'Довгополе',
+    date: '1898',
+    map: 0,
+    approx: false,
+  });
+  expect(story.stops.some((stop) => /Лист до/i.test(stop.town))).toBe(false);
+
+  const stop104 = story.stops.find((stop) => stop.paragraph === 104);
+  expect(stop104?.town).toBe('Київ');
+  expect(stop104?.approx).toBe(false);
+});
