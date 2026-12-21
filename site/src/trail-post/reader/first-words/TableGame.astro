@@ -1,248 +1,150 @@
 ---
 import Sound from './Sound.astro';
 import { words } from './lesson';
+const keys = ['у','к','а','о','м','т'];
 const handT = 'M0 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 42 39';
 const handM = 'M0 43 Q4 52 7 42 Q10 34 12 22 L20 43 Q22 49 24 43 L32 22 V42 Q32 55 42 39';
 const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43';
 ---
-<h3>Match the seat</h3>
-<ol>
-  <li>Press “Voice” and choose the matching tile. Say the word and point to its circle.</li>
-  <li>Tap “Same sound, new order” or swap your paper tiles. Leave the circles in place.</li>
-  <li>Match the same sound again, then listen for a new word.</li>
-</ol>
-<details><summary>In class · two paper tiles</summary>
-  <p>Sit side by side so you share the same “here”. Use your two paper tiles.
-    One person says one of the two seat words. The other points to the tile and the circle, then repeats the word.
-    Swap the tiles and try again.</p>
-</details>
-<div class="board" data-worked>
-  <Sound sound="here" label="the worked example" exercise />
-  <div class="options">
-    <button type="button" data-answer="here"><b lang="uk">тут</b> · word tile</button>
-    <button type="button" data-answer="there"><b lang="uk">там</b> · word tile</button>
-  </div>
-  <p data-result role="status"></p>
-  <div class="tabletop">
-    <span><i class="token striped"></i>Striped · beside you</span>
-    <span><i class="token"></i>Plain · across the table</span>
-  </div>
-  <details><summary>Clue without audio</summary>
-    <p>The word means “here”. Which tile fits?</p>
-    <details><summary>Transcript</summary><p><b lang="uk">тут</b> — here.</p></details>
-  </details>
-  <button type="button" data-swap hidden>Same sound, new order</button>
-</div>
-<div class="board" data-new-cue hidden>
-  <h3 tabindex="-1">A new word</h3>
-  <Sound sound="there" label="the next seat" exercise />
-  <details><summary>Clue without audio</summary><p>Point across the table.</p></details>
-  <div data-choice="there">
+<section id="reply" aria-labelledby="reply-heading">
+  <h2 id="reply-heading">4 · Back at the table</h2>
+  <div class="question" data-choice="there">
+    <h3>Choose a seat</h3>
+    <p>You’d like to sit across the table. Which word will you say?</p>
     <div class="options">
-      <button type="button" data-answer="there"><b lang="uk">там</b> · word tile</button>
-      <button type="button" data-answer="here"><b lang="uk">тут</b> · word tile</button>
+      <button type="button" lang="uk" data-answer="here">тут</button>
+      <button type="button" lang="uk" data-answer="there">там</button>
     </div>
     <p data-result role="status"></p>
-    <p hidden data-hint>That’s the striped seat beside you. Listen for a different ending this time.</p>
-    <p hidden data-right><b lang="uk">там</b> — there. It ends in <b lang="uk">м</b>. Point to the plain circle across the table.</p>
+    <p hidden data-hint>That’s the seat beside you. For the other seat, try the word ending in <b lang="uk">м</b>.</p>
+    <p hidden data-right>Take your seat! <b lang="uk">там</b> means “there”.</p>
   </div>
-</div>
-<details class="rest">
-  <summary>Optional break</summary>
-  <p>You can return to Part 4 later. The striped circle is still beside you.</p>
-  <a href="#reply">Part four · the next turn</a>
-</details>
 
-<section id="reply" aria-labelledby="reply-heading">
-<div class="eyebrow">04 &nbsp; / &nbsp; 7 minutes</div>
-<h2 id="reply-heading">Back at the table</h2>
-<p>Read your two cards again. Today you only need to recognize the handwriting below. Keep printing on your cards.</p>
-<div class="question" data-choice="тато">
-  <h3>Reading handwriting</h3>
-  <p>In this handwriting sample, <b lang="uk">т</b> has three joined downstrokes.
-    It can look like an English m.
-    The handwritten <b lang="uk">м</b> has a sharp dip between two peaks.</p>
-  <div class="hands">
-    <strong lang="uk">т</strong> in print
-    <svg viewBox="-4 0 52 58" role="img" aria-label="Three joined downstrokes" width="52">
-      <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"
-        d={handT} />
-    </svg> by hand
+  <h3>Try a Ukrainian keyboard</h3>
+  <p>Use the keys below to type two words. The gaps are for letters you’ll meet later.</p>
+  <div class="keyboard" data-typing>
+    <label for="practice" tabindex="-1">Type “here” from memory.</label>
+    <input id="practice" lang="uk" inputmode="none" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off" />
+    <div class="keys" lang="uk">
+      {keys.map(key => <button type="button" data-key={key}>{key}</button>)}
+    </div>
+    <div class="options"><button type="button" data-erase>Backspace</button><button type="button" data-check>Check my typing</button></div>
+    <p data-result role="status"></p>
+    <button type="button" data-change hidden>Now type “there”</button>
+    <details><summary>Need a hint?</summary>
+      <p>For “here”, find <b lang="uk">т</b> on the bottom row. Use it twice, with the top left key <b lang="uk">у</b> between.</p>
+      <p>For “there”, keep the first letter. Then use the left key in the middle row and the key just below it.</p>
+    </details>
   </div>
-  <div class="hands">
-    <strong lang="uk">м</strong> in print
-    <svg viewBox="-4 0 52 58" role="img" aria-label="Two sloping strokes meeting low in the middle" width="52">
-      <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8" d={handM} />
-    </svg> by hand
-  </div>
-  <p>Cover the last letter and read the first three. Which card is this?</p>
-  <div class="hands">
-    <svg viewBox="0 0 165 65" role="img" aria-label="Handwriting with three downstrokes, an oval with a stem, three downstrokes and a loop">
-      <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
-        {[0,74].map(x => <path transform={'translate('+x+' 0)'} d={handT} />)}
-        <path d={handA} />
-        <path d="M116 39 C116 19 138 15 138 32 C138 51 116 54 116 39 Z" />
-      </g>
-    </svg>
-  </div>
-  <div class="options">
-    <button type="button" data-answer="мама"><b lang="uk">мама</b> · card 1</button>
-    <button type="button" data-answer="тато"><b lang="uk">тато</b> · card 2</button>
-  </div>
-  <p data-result role="status"></p>
-  <p hidden data-hint>The first shape looks like an English m.
-    Compare the first and third letters with the three joined strokes above.
-    If you need another clue, uncover the last loop.</p>
-  <p hidden data-right>Yes, <b lang="uk">тато</b> — dad.
-    Both three-stroke letters are <b lang="uk">т</b>. The last loop is <b lang="uk">о</b>.</p>
-</div>
-<div class="question" data-choice="мама">
-  <h3>Which name is this?</h3>
-  <p>It could be either name. Cover the last letter again. Trace the first letter with your finger. Which name do you read?</p>
-  <div class="hands">
-    <svg viewBox="0 0 165 65" role="img" aria-label="A sharp dip followed by an oval with a stem, repeated twice">
-      <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
-        {[0,74].map(x => <g transform={'translate('+x+' 0)'}><path d={handM} /><path d={handA} /></g>)}
-      </g>
-    </svg>
-  </div>
-  <div class="options">
-    <button type="button" data-answer="тато"><b lang="uk">тато</b> · dad</button>
-    <button type="button" data-answer="мама"><b lang="uk">мама</b> · mom</button>
-  </div>
-  <p data-result role="status"></p>
-  <p hidden data-hint>Look at the first stroke again. Find the sharp dip between two peaks.</p>
-  <p hidden data-right><b lang="uk">мама</b> — mom. Both halves start with <b lang="uk">м</b> and end in <b lang="uk">а</b>.</p>
-</div>
-<slot />
-<h3>Choose a seat</h3>
-<p>You want the seat across the table. Say or write the word for “there”.</p>
-<details><summary>In class · in pairs</summary>
-  <p>Sit side by side. One person names a seat. The other points to it and repeats the word.
-    If the two match, say “yes” in Ukrainian. Switch roles.</p>
-</details>
-<div class="board" data-response>
-  <p>Say your word first. Then open “My choices” and tap it.
-    When the next panel opens, press “Voice” to hear the seat word repeated back to you.</p>
-  <details data-cue><summary>My choices</summary>
-  <div class="options">
-    <button type="button" data-retry><b lang="uk">тут</b> · first tile</button>
-    <button type="button" data-attempt><b lang="uk">там</b> · second tile</button>
-  </div>
-  <p role="status" data-cue-hint></p>
-  </details>
-  <div hidden data-follow>
-    <h3 tabindex="-1">Check what they said</h3>
-    <p>Press “Voice” and choose the last letter of the word you hear.
-      If the words match, say “yes” in Ukrainian.</p>
-    <Sound sound="there" label="the repeated seat word" exercise />
-    <details><summary>Without sound</summary><p>The speaker repeats the Ukrainian word for “there”. Recall the last letter.</p></details>
-    <div data-choice="м">
-      <p>Which letter ends the word?</p>
+  <p>Switch a physical QWERTY keyboard to Ukrainian. {keys.map((letter,i) =>
+    <span class="key-map">{'ERFJVN'[i]} → <b lang="uk">{letter}</b>{i === 5 ? '.' : ', '}</span>)}</p>
+  <details id="handwriting">
+    <summary>Optional · Reading handwriting</summary>
+    <div class="question" data-choice="тато">
+      <p>In this handwriting sample, <b lang="uk">т</b> has three joined downstrokes.
+        It can look like an English m.
+        The handwritten <b lang="uk">м</b> has a sharp dip between two peaks.</p>
+      <div class="hands">
+        <strong lang="uk">т</strong> in print
+        <svg viewBox="-4 0 52 58" role="img" aria-label="Three joined downstrokes" width="52">
+          <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"
+            d={handT} />
+        </svg> by hand
+      </div>
+      <div class="hands">
+        <strong lang="uk">м</strong> in print
+        <svg viewBox="-4 0 52 58" role="img" aria-label="Two sloping strokes meeting low in the middle" width="52">
+          <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8" d={handM} />
+        </svg> by hand
+      </div>
+      <p>Cover the last letter and read the first three. Which card is this?</p>
+      <div class="hands">
+        <svg viewBox="0 0 165 65" role="img" aria-label="Handwriting with three downstrokes, an oval with a stem, three downstrokes and a loop">
+          <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
+            {[0,74].map(x => <path transform={'translate('+x+' 0)'} d={handT} />)}
+            <path d={handA} />
+            <path d="M116 39 C116 19 138 15 138 32 C138 51 116 54 116 39 Z" />
+          </g>
+        </svg>
+      </div>
       <div class="options">
-        <button type="button" data-answer="к"><b lang="uk">к</b> · choice 1</button>
-        <button type="button" data-answer="т"><b lang="uk">т</b> · choice 2</button>
-        <button type="button" data-answer="м"><b lang="uk">м</b> · choice 3</button>
+        <button type="button" data-answer="мама"><b lang="uk">мама</b></button>
+        <button type="button" data-answer="тато"><b lang="uk">тато</b></button>
       </div>
       <p data-result role="status"></p>
-      <p hidden data-hint>Listen again. The last sound is also the first sound in the word for mom.</p>
-      <p hidden data-right>The word ends in <b lang="uk">м</b>. It matches your seat. Say “yes” in Ukrainian.</p>
-      <details data-confirm hidden>
-        <summary>Check your reply</summary>
-        <p><b lang="uk">там</b> (there) ends in <b lang="uk">м</b>.
-          Change the last letter to <b lang="uk">к</b> for <b lang="uk">так</b> — yes.</p>
-        <Sound sound="yes" label="the reply" />
-      </details>
+      <p hidden data-hint>The first shape looks like an English m.
+        Compare the first and third letters with the three joined strokes above.
+        If you need another clue, uncover the last loop.</p>
+      <p hidden data-right>Yes, <b lang="uk">тато</b> — dad.
+        Both three-stroke letters are <b lang="uk">т</b>. The last loop is <b lang="uk">о</b>.</p>
     </div>
-    <details>
-        <summary>Extra turn · do you still agree?</summary>
-        <p>You still want the seat across the table. Listen again. Would you say “yes” this time?</p>
-        <Sound sound="here" label="the changed cue" exercise />
-        <details><summary>Silent clue for the extra turn</summary><p>The speaker points to the seat beside you.</p></details>
-        <details><summary>Check the change</summary>
-          <p>No. You heard <b lang="uk">тут</b> — here. It begins and ends with <b lang="uk">т</b>.
-            Point across the table and repeat <b lang="uk">там</b> — there.</p>
-        </details>
-    </details>
-    <button type="button" data-again>Reset this turn</button>
-  </div>
-</div>
-
+    <div class="question" data-choice="мама">
+      <h3>Which card is this?</h3>
+      <p>Cover the last letter again. Trace the first one with your finger.</p>
+      <div class="hands">
+        <svg viewBox="0 0 165 65" role="img" aria-label="A sharp dip followed by an oval with a stem, repeated twice">
+          <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+            {[0,74].map(x => <g transform={'translate('+x+' 0)'}><path d={handM} /><path d={handA} /></g>)}
+          </g>
+        </svg>
+      </div>
+      <div class="options">
+        <button type="button" data-answer="тато"><b lang="uk">тато</b></button>
+        <button type="button" data-answer="мама"><b lang="uk">мама</b></button>
+      </div>
+      <p data-result role="status"></p>
+      <p hidden data-hint>Look at the first stroke again. Find the sharp dip between two peaks.</p>
+      <p hidden data-right><b lang="uk">мама</b> — mom. Both halves start with <b lang="uk">м</b> and end in <b lang="uk">а</b>.</p>
+    </div>
+  </details>
 </section>
 <section id="final" aria-labelledby="final-heading">
-<div class="eyebrow">05 &nbsp; / &nbsp; 5 minutes</div>
-<h2 id="final-heading">Final check</h2>
-<p>Match the seat by ear, then write a family card from memory.</p>
-<p>Swap your two circles. The plain one is now beside you and the striped one is across the table.
-  Press “Voice” and tap the matching circle.</p>
-<div class="board" data-transfer>
-  {(['there','here'] as const).map((key,i) => (
-    <div data-round hidden={i === 1}>
-      <Sound sound={key} label="the new place" exercise />
-      <details><summary>Written cue instead</summary><p class="new-print"><b lang="uk">{words[key].print}</b> · place word</p></details>
-      <div class="tabletop">
-        {(['here','there'] as const).map((position,n) => (
-          <button type="button" data-place={position} data-match={position === key ? 'yes' : 'no'}>
-            <i class:list={['token', { striped: n === 1 }]}></i>{n === 0 ? 'Plain' : 'Striped'} · {n === 0 ? 'beside you' : 'across'}
-          </button>
-        ))}
+  <h2 id="final-heading">5 · Final check</h2>
+  <p>Listen and tap the seat. The striped one is still beside you.</p>
+  <div class="board" data-transfer>
+    {(['there','here'] as const).map((key,i) => (
+      <div data-round hidden={i === 1}>
+        <Sound sound={key} label="the seat" cue={words[key].print} cueLang="uk" />
+        <div class="tabletop">
+          {(['here','there'] as const).map(position => (
+            <button type="button" data-place={position} data-match={position === key ? 'yes' : 'no'}>
+              <i class:list={['token', { striped: position === 'here' }]}></i>{position === 'here' ? 'Beside you' : 'Across'}
+            </button>
+          ))}
+        </div>
+        <p data-result role="status"></p>
+        <div hidden data-solution>
+          <p>Print both seat words from memory, starting with the one you just matched.</p>
+          <details><summary>Check both words</summary>
+            <p>{[key, i === 0 ? 'here' as const : 'there' as const].map(place =>
+              <span><b lang="uk">{words[place].print}</b> — {words[place].meaning}.{' '}</span>)}</p>
+          </details>
+          <button type="button" data-next>Try the other seat</button>
+        </div>
       </div>
-      <p data-result role="status"></p>
-      <div hidden data-solution>
-        <p>{i === 0
-          ? 'The word ends in м. It means “there”, across the table.'
-          : 'The word starts and ends with the same sound. That’s “here”, beside you.'}</p>
-        <p><strong>From memory</strong> · Write both seat words on paper. Start with the one you just matched.</p>
-        <details><summary>Both seat words in order</summary>
-          <p><b lang="uk">{words[key].print}</b> — {words[key].meaning} · {i === 0
-            ? <span><b lang="uk">тут</b> — here</span>
-            : <span><b lang="uk">там</b> — there</span>}</p>
+    ))}
+  </div>
+  <h3>Can you write a card by ear?</h3>
+  <p>Turn both cards face down. Play the word and print it on the back of a card.</p>
+  <div class="board" data-transfer>
+    {(['dad','mom'] as const).map((key,i) => (
+      <div data-round hidden={i === 1}>
+        <Sound sound={key} label="the missing family card" cue={'Write the word for ' + words[key].meaning + '.'} />
+        <details>
+          <summary>Check all four letters</summary>
+          <p class="new-print"><strong lang="uk">{words[key].print}</strong> — {words[key].meaning}.</p>
+          <p>{i === 0 ? 'Look for the loop at the end.' : 'The two halves match.'}</p>
+          <button type="button" data-next>Try the other card</button>
         </details>
-        <button type="button" data-next>Extra turn · another place</button>
       </div>
-    </div>
-  ))}
-</div>
-<p><strong>Dictation</strong> · Turn both family cards face down. Press “Voice” and print the word on paper.</p>
-<div class="board" data-transfer>
-  {(['dad','mom'] as const).map((key,i) => (
-    <div data-round hidden={i === 1}>
-      <Sound sound={key} label="the missing family card" exercise />
-      <details><summary>Without sound</summary><p>The missing card is for {words[key].meaning}.</p></details>
-      <details>
-        <summary>My four letters · a check</summary>
-        <p class="new-print"><strong lang="uk">{words[key].print}</strong> — {words[key].meaning}.</p>
-        {i === 0 ?
-          <p>That last <b lang="uk">о</b> closes in a loop. The first syllable has <b lang="uk">а</b> instead.</p> :
-          <p>The syllable <b lang="uk">ма</b> appears twice. Both vowels are <b lang="uk">а</b>.</p>}
-        <p>Check all four letters in order. To try again, close this box and replay the word.</p>
-        <button type="button" data-next>Extra turn · another card</button>
-      </details>
-    </div>
-  ))}
-</div>
-<h3>Who sits where?</h3>
-<p>The plain circle is still beside you.
-  The striped one is across the table.
-  Each row pairs a person with a seat.
-  With both cards face up, which goes on each circle?</p>
-<div class="bare new-print" lang="uk"><b>Мама</b> · <b>Там</b><br /><b>Тато</b> · <b>Тут</b></div>
-<details>
-  <summary>The seating plan in English</summary>
-  <p>Mom sits there, by the striped circle across the table.
-    Dad sits here, by the plain one beside you.</p>
-</details>
-<details><summary>Extra turn · a last-minute change</summary>
-<p>Swap Mom’s and Dad’s cards. Leave the circles in place. Write the new seating plan and check each row against the answer.</p>
-<details><summary>After the swap</summary>
-    <p><b lang="uk">Мама</b> · <b lang="uk">Тут</b> — mom · here.<br />
-      <b lang="uk">Тато</b> · <b lang="uk">Там</b> — dad · there.</p>
-</details>
-<p>After the swap, someone asks, “Is Mom beside you?”
-  Say or write a one-word answer.</p>
-<details><summary>One last word</summary>
-  <p><b lang="uk">так</b> — yes. It ends in <b lang="uk">к</b>.</p>
-  <Sound sound="yes" label="the confirmation" />
-</details>
-</details>
+    ))}
+  </div>
+  <h3>Who sits where?</h3>
+  <p>Turn your cards over. Read each row and put the card where it belongs. Is Dad beside you? Answer in Ukrainian.</p>
+  <div class="bare new-print" lang="uk"><b>Мама</b> · <b>Там</b><br /><b>Тато</b> · <b>Тут</b></div>
+  <details>
+    <summary>Check your table</summary>
+    <p><b lang="uk">так</b> — yes! Dad sits beside you at the striped circle. Mom sits across from you at the plain one.</p>
+    <Sound sound="yes" label="the reply" />
+  </details>
 </section>

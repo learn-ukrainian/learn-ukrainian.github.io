@@ -1,10 +1,9 @@
 import { words } from './lesson';
 
-for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#books"], a[href="#cues"]')) {
-  link.addEventListener('click', () => {
-    document.querySelector<HTMLDetailsElement>(link.hash)!.open = true;
-  });
-}
+document.querySelector<HTMLAnchorElement>('a[href="#books"]')!.onclick = () => {
+  document.querySelector<HTMLDetailsElement>('#books')!.open = true;
+};
+document.querySelector<HTMLButtonElement>('[data-print]')!.onclick = () => window.print();
 
 let playing: HTMLAudioElement | undefined;
 for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
@@ -21,7 +20,8 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
         await voice.play();
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return;
-        status.textContent = 'Audio unavailable. The written version is here too.';
+        status.textContent = 'Audio unavailable. Use the written clues.';
+        document.querySelector<HTMLDetailsElement>('#silent')!.open = true;
       }
     });
   }
@@ -46,11 +46,6 @@ for (const question of document.querySelectorAll<HTMLElement>('[data-choice]')) 
       const explanation = match ? question.querySelector('[data-right]')!
         : question.querySelector('[data-hint-for="' + button.dataset.answer + '"]') ?? question.querySelector('[data-hint]')!;
       question.querySelector('[data-result]')!.replaceChildren(...Array.from(explanation.childNodes, node => node.cloneNode(true)));
-      const confirm = question.querySelector<HTMLDetailsElement>('[data-confirm]');
-      if (confirm) {
-        confirm.hidden = !match;
-        if (!match) confirm.open = false;
-      }
     };
   }
 }
@@ -108,64 +103,6 @@ document.querySelector<HTMLButtonElement>('[data-check]')!.onclick = () => {
   }
 };
 
-const example = document.querySelector<HTMLElement>('[data-worked]')!;
-const tiles = example.querySelector('.options')!;
-const result = example.querySelector('[data-result]')!;
-const swap = example.querySelector<HTMLButtonElement>('[data-swap]')!;
-const newCue = document.querySelector<HTMLElement>('[data-new-cue]')!;
-let reversed = false;
-for (const tile of tiles.querySelectorAll<HTMLButtonElement>('button')) {
-  tile.onclick = () => {
-    const match = tile.dataset.answer === 'here';
-    for (const choice of tiles.children) choice.classList.remove('correct');
-    tile.classList.toggle('correct', match);
-    result.textContent = match
-      ? 'Yes. The same sound starts and ends тут — here. Point to the striped circle.'
-      : 'That word ends in м. Listen for the same sound at the beginning and end.';
-    swap.hidden = !match || reversed;
-    if (match && reversed && newCue.hidden) {
-      newCue.hidden = false;
-      newCue.querySelector('h3')!.focus();
-    }
-  };
-}
-swap.onclick = () => {
-  reversed = true;
-  tiles.append(tiles.firstElementChild!);
-  for (const note of example.querySelectorAll('details')) note.open = false;
-  for (const tile of tiles.children) tile.classList.remove('correct');
-  result.textContent = '';
-  swap.hidden = true;
-  const speed = example.querySelector('audio')!.playbackRate;
-  const replay = example.querySelector<HTMLButtonElement>('[data-speed="' + speed + '"]')!;
-  replay.focus();
-  replay.click();
-};
-
-const attempt = document.querySelector<HTMLButtonElement>('[data-attempt]')!;
-const follow = document.querySelector<HTMLElement>('[data-follow]')!;
-const cue = document.querySelector<HTMLElement>('[data-cue]')!;
-const cueHint = document.querySelector<HTMLElement>('[data-cue-hint]')!;
-cue.querySelector<HTMLButtonElement>('[data-retry]')!.onclick = () => {
-  cueHint.textContent = 'That word points to the circle beside you. For the seat across the table, choose the word ending in м.';
-};
-attempt.onclick = () => {
-  cue.hidden = true;
-  cueHint.textContent = '';
-  follow.hidden = false;
-  follow.querySelector('h3')!.focus();
-};
-follow.querySelector<HTMLButtonElement>('[data-again]')!.onclick = () => {
-  follow.hidden = true;
-  follow.querySelector<HTMLElement>('[data-confirm]')!.hidden = true;
-  follow.querySelector('[data-result]')!.replaceChildren();
-  follow.querySelector('.correct')?.classList.remove('correct');
-  for (const note of follow.querySelectorAll('details')) note.open = false;
-  cue.hidden = false;
-  (cue as HTMLDetailsElement).open = false;
-  cue.querySelector('summary')!.focus();
-};
-
 for (const group of document.querySelectorAll('[data-transfer]')) {
   const rounds = group.querySelectorAll<HTMLElement>('[data-round]');
   rounds.forEach((round, index) => {
@@ -181,14 +118,17 @@ for (const group of document.querySelectorAll('[data-transfer]')) {
         if (!match) {
           for (const note of solution!.querySelectorAll('details')) note.open = false;
         }
-        if (match) round.querySelector('details')!.open = false;
+        round.querySelector<HTMLElement>('.silent-cue')!.hidden = match;
         status!.textContent = match
-          ? (button.dataset.place === 'here' ? 'Yes, the plain circle beside you.' : 'Yes, the striped circle across the table.')
-          : 'The circles have moved. “Here” starts and ends with т. “There” ends in м. Check the last sound and try again.';
+          ? (button.dataset.place === 'here' ? 'Yes, the striped circle beside you.' : 'Yes, the plain circle across the table.')
+          : '“Here” starts and ends with т. “There” ends in м. Check the last sound and try again.';
       };
     }
     round.querySelector<HTMLButtonElement>('[data-next]')!.onclick = () => {
-      if (solution) solution.hidden = true;
+      if (solution) {
+        solution.hidden = true;
+        round.querySelector<HTMLElement>('.silent-cue')!.hidden = false;
+      }
       round.querySelector('.correct')?.classList.remove('correct');
       if (status) status.textContent = '';
       for (const note of round.querySelectorAll('details')) note.open = false;
