@@ -1,0 +1,803 @@
+{
+  "schema": "bio-roster-second-opinion.v1",
+  "issue": 14211,
+  "roster": "history-and-biographies-v2/people.md (PR #14192), B001-B410",
+  "counts": {
+    "entries_checked": 410,
+    "flag_rows": 43,
+    "people_flagged": 42,
+    "probable_rows": 13,
+    "check_rows": 30,
+    "missing_proposed": 30,
+    "spot_checked": 20
+  },
+  "flags": [
+    {
+      "id": "B247",
+      "name": "Павло Тичина",
+      "flag": "soviet-regime",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Held top office in the regime: minister of education of the UkrSSR 1943–48 and head of its Supreme Soviet 1953–59.",
+      "sources": [
+        "https://history.org.ua/?termin=Tychyna_P"
+      ]
+    },
+    {
+      "id": "B132",
+      "name": "Дмитро Фальківський",
+      "flag": "soviet-regime",
+      "strength": "probable",
+      "on_site_list": false,
+      "reason": "Served in the Cheka 1920–23. His first printed work, the poem «Чекіст», romanticised the Red Terror. The regime shot him in 1934.",
+      "sources": [
+        "https://history.org.ua/?termin=Falkivskyj_D"
+      ]
+    },
+    {
+      "id": "B233",
+      "name": "Віктор Домонтович (Петров)",
+      "flag": "soviet-regime",
+      "strength": "probable",
+      "on_site_list": false,
+      "reason": "Served in Soviet intelligence 1941–45 and crossed the front for it in 1942.",
+      "sources": [
+        "https://history.org.ua/?termin=Petrov_V_P"
+      ]
+    },
+    {
+      "id": "B236",
+      "name": "Юрій Косач",
+      "flag": "soviet-regime",
+      "strength": "probable",
+      "on_site_list": false,
+      "reason": "Edited the pro-Soviet magazine «За синім океаном» in New York 1959–64 and was printed by the Soviet press.",
+      "sources": [
+        "https://history.org.ua/?termin=Kosach_Yu"
+      ]
+    },
+    {
+      "id": "B252",
+      "name": "Микола Бажан",
+      "flag": "soviet-regime",
+      "strength": "probable",
+      "on_site_list": false,
+      "reason": "Deputy head of the government of the UkrSSR 1943–48; Hero of Socialist Labour.",
+      "sources": [
+        "https://history.org.ua/?termin=Bazhan_M"
+      ]
+    },
+    {
+      "id": "B212",
+      "name": "Мирослав Ірчан",
+      "flag": "soviet-regime",
+      "strength": "probable",
+      "on_site_list": false,
+      "reason": "Went over from the Ukrainian Galician Army to the Red Army in 1920, then edited pro-communist magazines in Canada.",
+      "sources": [
+        "https://history.org.ua/?termin=Irchan_M"
+      ]
+    },
+    {
+      "id": "B248",
+      "name": "Максим Рильський",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Headed the Writers’ Union, deputy of the USSR Supreme Soviet, two Stalin Prizes. The same article says he was persecuted first and later defended the language.",
+      "sources": [
+        "https://history.org.ua/?termin=Rylskyj_Ma"
+      ]
+    },
+    {
+      "id": "B249",
+      "name": "Володимир Сосюра",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Worked as a propagandist for the Communist Party’s Central Committee 1941–44. He had fought in the UNR army and was later attacked for «Любіть Україну».",
+      "sources": [
+        "https://history.org.ua/?termin=Sosiura_V"
+      ]
+    },
+    {
+      "id": "B208",
+      "name": "Григорій Епік",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Komsomol secretary for Poltava province and head of a district executive committee; his novel defends collectivisation. The regime arrested him in 1934.",
+      "sources": [
+        "https://esu.com.ua/article-17936"
+      ]
+    },
+    {
+      "id": "B124",
+      "name": "Олександр Довженко",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Made films to Stalin’s direct order («Аероград», «Щорс»); Stalin Prize 1941. The regime also arrested and censored him.",
+      "sources": [
+        "https://esu.com.ua/article-20465"
+      ]
+    },
+    {
+      "id": "B251",
+      "name": "Остап Вишня",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Wrote pamphlets against “Ukrainian bourgeois nationalists”. The encyclopedia calls them clearly commissioned; he had been a camp prisoner.",
+      "sources": [
+        "https://esu.com.ua/article-34331"
+      ]
+    },
+    {
+      "id": "B394",
+      "name": "Павло Загребельний",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "First secretary of the Writers’ Union 1979–86 and deputy of the USSR Supreme Soviet.",
+      "sources": [
+        "https://esu.com.ua/article-15239"
+      ]
+    },
+    {
+      "id": "B141",
+      "name": "Олег Антонов",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Member of the Central Committee of the Communist Party of Ukraine 1971–76 and 1981–84. He also signed an open protest against arrests of Ukrainian cultural figures.",
+      "sources": [
+        "https://esu.com.ua/article-42988"
+      ]
+    },
+    {
+      "id": "B303",
+      "name": "Юрій Тютюнник",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "After his capture in 1923 he wrote, to the secret police’s order, texts that blackened UNR leaders, and taught at a Red officers’ school. He acted as a captive.",
+      "sources": [
+        "https://history.org.ua/?termin=Tiutiunnyk_Yurij_Yurko_Josypovych_vijsk_diiach_UNR"
+      ]
+    },
+    {
+      "id": "B339",
+      "name": "Євген Петрушевич",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "In the 1920s had contacts with Bolshevik diplomats and special services and was pro-Soviet for a time, then broke with them.",
+      "sources": [
+        "https://esu.com.ua/article-879937"
+      ]
+    },
+    {
+      "id": "B399",
+      "name": "Олесь Бердник",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "After release from prison in 1984 he publicly refused to support the Helsinki movement («Заява»). It may have been forced.",
+      "sources": [
+        "https://esu.com.ua/article-39187"
+      ]
+    },
+    {
+      "id": "B122",
+      "name": "Микола Хвильовий",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "Fought against UNR, Hetmanate and Directory troops, then joined the Bolshevik party in 1919. Later the leading voice of “away from Moscow”.",
+      "sources": [
+        "https://history.org.ua/?termin=Khvylovyj_M"
+      ]
+    },
+    {
+      "id": "B213",
+      "name": "Антін Крушельницький",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "Published the pro-Soviet magazine «Нові шляхи» 1929–32 and moved to Soviet Kharkiv in 1934, where he was arrested that year.",
+      "sources": [
+        "https://esu.com.ua/article-221"
+      ]
+    },
+    {
+      "id": "B338",
+      "name": "Нестор Махно",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "In early 1919 his force joined the Red Army as a brigade by agreement. He later fought the Bolsheviks and made a short alliance with the UNR army.",
+      "sources": [
+        "https://history.org.ua/?termin=Makhno_N_I"
+      ]
+    },
+    {
+      "id": "B371",
+      "name": "Андрій Малишко",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "Two Stalin Prizes (1947, 1951). Weak on its own: prizes alone are not a flag for others in this check.",
+      "sources": [
+        "https://esu.com.ua/article-63095"
+      ]
+    },
+    {
+      "id": "B143",
+      "name": "Сергій Корольов",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "Chief designer of Soviet long-range ballistic missiles from 1946; twice Hero of Socialist Labour. He had been a prisoner of the regime.",
+      "sources": [
+        "https://history.org.ua/?termin=Korolov_S"
+      ]
+    },
+    {
+      "id": "B147",
+      "name": "Михайло Янгель",
+      "flag": "soviet-regime",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "Soviet missile designer, twice Hero of Socialist Labour. Born in Irkutsk province, not in Ukraine; worked in Dnipro 1954–71.",
+      "sources": [
+        "https://history.org.ua/?termin=Yanhel_M"
+      ]
+    },
+    {
+      "id": "B080",
+      "name": "Володимир Вернадський",
+      "flag": "russia-link",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "In 1918 an independent Ukraine looked to him a worse catastrophe than the Bolshevik revolution. He belonged to the Central Committee of the Russian Kadet party. He also founded the Ukrainian Academy of Sciences.",
+      "sources": [
+        "https://www.radiosvoboda.org/a/1113165.html",
+        "https://history.org.ua/?termin=Vernadskyj_V"
+      ]
+    },
+    {
+      "id": "B123",
+      "name": "Віра Холодна",
+      "flag": "russia-link",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "The encyclopedia calls her a Russian film actress. She was born in Poltava and trained and worked in Moscow.",
+      "sources": [
+        "https://history.org.ua/?termin=Kholodna_V"
+      ]
+    },
+    {
+      "id": "B167",
+      "name": "Богдан Ступка",
+      "flag": "russia-link",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Accepted Russian state orders in 2006 and 2011 and played the lead in the Russian film «Тарас Бульба», which a Ukrainian review calls propaganda.",
+      "sources": [
+        "https://history.org.ua/?termin=Stupka_B",
+        "https://zaxid.net/taras_bulba_n1075434"
+      ]
+    },
+    {
+      "id": "B046",
+      "name": "Семен Палій",
+      "flag": "russia-link",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Fought at Poltava in 1709 in hetman Skoropadskyi’s troops, on Peter I’s side. Peter had earlier exiled him to Siberia.",
+      "sources": [
+        "https://history.org.ua/?termin=Palij_S"
+      ]
+    },
+    {
+      "id": "B062",
+      "name": "Пантелеймон Куліш",
+      "flag": "russia-link",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "Took a Russian government post in Warsaw in 1864, after the Polish uprising was crushed. Forced out in 1867 for refusing to drop his Galician contacts.",
+      "sources": [
+        "https://history.org.ua/?termin=Kulish_P_O"
+      ]
+    },
+    {
+      "id": "B053",
+      "name": "Кирило Розумовський",
+      "flag": "russia-link",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "President of the Russian Academy of Sciences 1745–65 and senator, besides being the last hetman.",
+      "sources": [
+        "https://history.org.ua/?termin=Rozumovskyj_K"
+      ]
+    },
+    {
+      "id": "B073",
+      "name": "Марія Павлова",
+      "flag": "russia-link",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "Born in Kozelets, but her scientific career was at Moscow University. I found no entry in the Ukrainian encyclopedias.",
+      "sources": [
+        "https://extinctworld.in.ua/pavlova-mariya-vasylivna-persha-zhinka-profesor-paleontologiyi/"
+      ]
+    },
+    {
+      "id": "B185",
+      "name": "Павло Шеремет",
+      "flag": "russia-link",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "Minsk-born journalist who ran special projects at the Russian TV channel ОРТ. He lived in Kyiv for his last five years and was murdered there in 2016.",
+      "sources": [
+        "https://www.radiosvoboda.org/a/27869620.html"
+      ]
+    },
+    {
+      "id": "B139",
+      "name": "Серж Лифар",
+      "flag": "nazi-contact",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "Not a Russian or Soviet link: received Nazi leaders at the Paris Opera; a French court barred him from the stage for a time after the war.",
+      "sources": [
+        "https://localhistory.org.ua/texts/statti/ukrayinskii-prometei-frantsuzkogo-baletu/"
+      ]
+    },
+    {
+      "id": "B289",
+      "name": "Володимир Рибак",
+      "flag": "ambiguous-identity",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Same name as the Party of Regions speaker of parliament (2012–14). Write “Володимир Іванович Рибак (1971–2014)”, the murdered Horlivka councillor.",
+      "sources": [
+        "https://esu.com.ua/article-77597",
+        "https://www.radiosvoboda.org/a/24797210.html"
+      ]
+    },
+    {
+      "id": "B154",
+      "name": "Катерина Ющенко",
+      "flag": "ambiguous-identity",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Same name as the wife of President Yushchenko. Write “Катерина Логвинівна Ющенко (1919–2001)”, the programmer.",
+      "sources": [
+        "https://old.nas.gov.ua/UA//PersonalSite/Pages/Biography.aspx?PersonID=0000015592",
+        "https://www.pravda.com.ua/articles/2005/08/23/3012686/"
+      ]
+    },
+    {
+      "id": "B346",
+      "name": "Христина Алчевська",
+      "flag": "ambiguous-identity",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Mother and daughter share the name. Write “Христина Данилівна Алчевська (1841–1920)”, the educator; the poet was Христина Олексіївна (1882–1931).",
+      "sources": [
+        "https://history.org.ua/?termin=Alchevska_KD",
+        "https://esu.com.ua/article-43865"
+      ]
+    },
+    {
+      "id": "B352",
+      "name": "Микола Аркас",
+      "flag": "ambiguous-identity",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Three generations share the name and patronymic. Add “(1853–1909)”, the composer and historian.",
+      "sources": [
+        "https://history.org.ua/?termin=Arkas_M",
+        "https://esu.com.ua/article-43247"
+      ]
+    },
+    {
+      "id": "B301",
+      "name": "Андрій Мельник",
+      "flag": "ambiguous-identity",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Same name as the present-day diplomat. Write “Андрій Атанасович Мельник (1890–1964)”, the OUN leader.",
+      "sources": [
+        "https://history.org.ua/?termin=Melnyk_A_A",
+        "https://www.radiosvoboda.org/a/news-melnyk-posol-brazyliyi/32467363.html"
+      ]
+    },
+    {
+      "id": "B410",
+      "name": "Маруся Чурай",
+      "flag": "wrong-era",
+      "strength": "probable",
+      "on_site_list": false,
+      "reason": "Placed in Soviet times (era 10). Tradition dates her birth to 1625, so she belongs to the Cossack era (era 5).",
+      "sources": [
+        "https://suspilne.media/culture/923895-ci-isnuvala-marusa-curaj-400-rokiv-napivlegendarnij-narodnij-spivacci-ta-poetci/"
+      ]
+    },
+    {
+      "id": "B410",
+      "name": "Маруся Чурай",
+      "flag": "weak-source",
+      "strength": "probable",
+      "on_site_list": false,
+      "reason": "No document mentions her, and some scholars think a 19th-century writer invented her. A page can tell the legend, not a life.",
+      "sources": [
+        "https://suspilne.media/culture/923895-ci-isnuvala-marusa-curaj-400-rokiv-napivlegendarnij-narodnij-spivacci-ta-poetci/"
+      ]
+    },
+    {
+      "id": "B129",
+      "name": "Берта Рапопорт",
+      "flag": "weak-source",
+      "strength": "check",
+      "on_site_list": false,
+      "reason": "I found no entry in the Ukrainian encyclopedias. The only Ukrainian source I could open is a local newspaper article, which calls her a sea captain; plan v2 calls her a navigator.",
+      "sources": [
+        "https://odessa-life.od.ua/uk/article-uk/history-uk/zhinka-na-korabli-odesitki-na-posadi-starpoma-ta-kapitana"
+      ]
+    },
+    {
+      "id": "B372",
+      "name": "Платон Майборода",
+      "flag": "list-mismatch",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "The site retired this page, but the name is still in the site’s people list.",
+      "sources": [
+        "https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/main/site/src/data/bio/retired.mjs"
+      ]
+    },
+    {
+      "id": "B374",
+      "name": "Олександр Білаш",
+      "flag": "list-mismatch",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "The site retired this page, but the name is still in the site’s people list.",
+      "sources": [
+        "https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/main/site/src/data/bio/retired.mjs"
+      ]
+    },
+    {
+      "id": "B377",
+      "name": "Євген Станкович",
+      "flag": "list-mismatch",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "The site retired this page, but the name is still in the site’s people list.",
+      "sources": [
+        "https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/main/site/src/data/bio/retired.mjs"
+      ]
+    },
+    {
+      "id": "B378",
+      "name": "Раїса Кириченко",
+      "flag": "list-mismatch",
+      "strength": "check",
+      "on_site_list": true,
+      "reason": "The site retired this page, but the name is still in the site’s people list.",
+      "sources": [
+        "https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/main/site/src/data/bio/retired.mjs"
+      ]
+    }
+  ],
+  "missing_people": [
+    {
+      "era": 2,
+      "name": "Іларіон Київський",
+      "why": "first metropolitan of Kyiv from Rus itself; «Слово про закон і благодать»",
+      "source": "https://history.org.ua/?termin=Ilarion"
+    },
+    {
+      "era": 2,
+      "name": "Феодосій Печерський",
+      "why": "shaped the Kyiv Cave Monastery",
+      "source": "https://history.org.ua/?termin=Feodosij_P"
+    },
+    {
+      "era": 3,
+      "name": "Володимир Василькович",
+      "why": "prince of Volhynia, town builder and patron of books",
+      "source": "https://history.org.ua/?termin=Volodymyr_Va"
+    },
+    {
+      "era": 4,
+      "name": "Галшка Гулевичівна",
+      "why": "gave the land for the Kyiv Brotherhood school",
+      "source": "https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21P02=0&S21P03=TRN%3D&S21COLORTERMS=0&S21STR=Gulevychivna_E",
+      "check": "the encyclopedia says the deed’s authenticity is doubted"
+    },
+    {
+      "era": 4,
+      "name": "Іван Вишенський",
+      "why": "leading Orthodox polemical writer",
+      "source": "https://history.org.ua/?termin=Vyshenskyj_I"
+    },
+    {
+      "era": 5,
+      "name": "Данило Нечай",
+      "why": "Khmelnytsky’s colonel, hero of the songs",
+      "source": "https://history.org.ua/?termin=Nechaj_D"
+    },
+    {
+      "era": 6,
+      "name": "Самійло Величко",
+      "why": "author of the great Cossack chronicle",
+      "source": "https://history.org.ua/?termin=Velychko_S"
+    },
+    {
+      "era": 7,
+      "name": "Михайло Вербицький",
+      "why": "composer of the national anthem",
+      "source": "https://history.org.ua/?termin=Verbytskyj_M"
+    },
+    {
+      "era": 7,
+      "name": "Юрій Федькович",
+      "why": "founder of modern Bukovynian literature",
+      "source": "https://history.org.ua/?termin=Fedkovych_Y"
+    },
+    {
+      "era": 7,
+      "name": "Володимир Антонович",
+      "why": "founder of the Kyiv school of historians",
+      "source": "https://history.org.ua/?termin=Antonovych_V"
+    },
+    {
+      "era": 7,
+      "name": "Ісмаїл Гаспринський",
+      "why": "Crimean Tatar educator and publisher",
+      "source": "https://history.org.ua/?termin=Gasprynskij_I"
+    },
+    {
+      "era": 8,
+      "name": "Павло Скоропадський",
+      "why": "hetman of the Ukrainian State, 1918",
+      "source": "https://history.org.ua/?termin=Skoropadskyj_P",
+      "check": "his charter of 14 November 1918 announced federation with a non-Bolshevik Russia, so he may have been left out on purpose"
+    },
+    {
+      "era": 8,
+      "name": "Михайло Омелянович-Павленко",
+      "why": "commander of the First Winter Campaign",
+      "source": "https://history.org.ua/?termin=Omelianovych_Pavlenko_M"
+    },
+    {
+      "era": 8,
+      "name": "Мирон Тарнавський",
+      "why": "commander of the Ukrainian Galician Army",
+      "source": "https://history.org.ua/?termin=Tarnavskyj_M"
+    },
+    {
+      "era": 8,
+      "name": "Василь Чучупак",
+      "why": "chief otaman of Kholodnyi Yar",
+      "source": "https://uinp.gov.ua/istorychnyy-kalendar/berezen/11/895-narodyvsya-vasyl-chuchupak-otaman-holodnogo-yaru"
+    },
+    {
+      "era": 8,
+      "name": "Олександра Екстер",
+      "why": "avant-garde painter and stage designer",
+      "source": "https://history.org.ua/?termin=Ekster_O"
+    },
+    {
+      "era": 9,
+      "name": "Олександра Радченко",
+      "why": "teacher who recorded the Holodomor in her diary",
+      "source": "https://www.radiosvoboda.org/a/29704941.html"
+    },
+    {
+      "era": 9,
+      "name": "Тарас Боровець (Бульба)",
+      "why": "founder of the Polissian Sich",
+      "source": "https://history.org.ua/?termin=Borovets_T",
+      "check": "his wartime contacts are disputed"
+    },
+    {
+      "era": 10,
+      "name": "Євген Грицяк",
+      "why": "a leader of the Norilsk camp uprising",
+      "source": "https://esu.com.ua/article-31811"
+    },
+    {
+      "era": 10,
+      "name": "Петро Григоренко",
+      "why": "general who became a rights defender",
+      "source": "https://history.org.ua/?termin=Grygorenko_P"
+    },
+    {
+      "era": 10,
+      "name": "Василь Макух",
+      "why": "burned himself in protest in 1968",
+      "source": "https://history.org.ua/?termin=Makuh_V"
+    },
+    {
+      "era": 10,
+      "name": "Олекса Гірник",
+      "why": "burned himself in protest in 1978",
+      "source": "https://history.org.ua/?termin=Girnyk_O"
+    },
+    {
+      "era": 11,
+      "name": "Маркіян Іващишин",
+      "why": "Revolution on Granite: led the Lviv student brotherhood",
+      "source": "https://www.radiosvoboda.org/a/29956468.html"
+    },
+    {
+      "era": 11,
+      "name": "Олесь Доній",
+      "why": "Revolution on Granite: headed the Kyiv student union",
+      "source": "https://suspilne.media/67513-30-ta-ricnica-revolucii-na-graniti-hronika/"
+    },
+    {
+      "era": 11,
+      "name": "Георгій Ґонґадзе",
+      "why": "journalist murdered in 2000; founder of «Українська правда»",
+      "source": "https://history.org.ua/?termin=Gongadze_G"
+    },
+    {
+      "era": 11,
+      "name": "Віктор Ющенко",
+      "why": "Orange Revolution: its candidate, then president",
+      "source": "https://history.org.ua/?termin=Yuschenko_V"
+    },
+    {
+      "era": 11,
+      "name": "Наталія Дмитрук",
+      "why": "Orange Revolution: the sign-language interpreter who told viewers the results were false",
+      "source": "https://detector.media/withoutsection/article/21611/2004-11-25-veducha-surdoperekladu-ut-1-natalya-dmytruk-rozpovila-100-tysyachniy-audytorii-glukhykh-ukraintsiv-pro-falsyfikatsiyu-vyboriv/"
+    },
+    {
+      "era": 12,
+      "name": "Сергій Нігоян",
+      "why": "Maidan: among the first protesters killed, January 2014",
+      "source": "https://www.radiosvoboda.org/a/26808446.html"
+    },
+    {
+      "era": 12,
+      "name": "Юрій Вербицький",
+      "why": "Maidan: scientist who died in January 2014",
+      "source": "https://esu.com.ua/article-881360"
+    },
+    {
+      "era": 12,
+      "name": "Решат Аметов",
+      "why": "among the first victims of the occupation of Crimea",
+      "source": "https://www.radiosvoboda.org/a/reshat-ametov-rozsliduvannya/30137885.html"
+    }
+  ],
+  "spot_checks": [
+    {
+      "id": "B005",
+      "name": "Анна Ярославна",
+      "years": "?–1075/1079",
+      "source": "https://history.org.ua/?termin=Anna_Y"
+    },
+    {
+      "id": "B010",
+      "name": "Данило Галицький",
+      "years": "бл. 1201–1264",
+      "source": "https://history.org.ua/?termin=Danylo_Galycky"
+    },
+    {
+      "id": "B013",
+      "name": "Костянтин Острозький",
+      "years": "бл. 1460–1530",
+      "source": "https://www.istpravda.com.ua/articles/51efaac21dee8/"
+    },
+    {
+      "id": "B024",
+      "name": "Петро Могила",
+      "years": "1596–1647",
+      "source": "https://history.org.ua/?termin=Mohyla_P"
+    },
+    {
+      "id": "B050",
+      "name": "Пилип Орлик",
+      "years": "1672–1742",
+      "source": "https://history.org.ua/?termin=Orlyk_P"
+    },
+    {
+      "id": "B055",
+      "name": "Григорій Сковорода",
+      "years": "1722–1794",
+      "source": "https://history.org.ua/?termin=Skovoroda_H"
+    },
+    {
+      "id": "B070",
+      "name": "Микола Лисенко",
+      "years": "1842–1912",
+      "source": "https://history.org.ua/?termin=Lysenko_M_V"
+    },
+    {
+      "id": "B096",
+      "name": "Соломія Крушельницька",
+      "years": "1872–1952",
+      "source": "https://esu.com.ua/article-219"
+    },
+    {
+      "id": "B099",
+      "name": "Микола Леонтович",
+      "years": "1877–1921",
+      "source": "https://history.org.ua/?termin=Leontovich_M_D"
+    },
+    {
+      "id": "B340",
+      "name": "Марко Безручко",
+      "years": "1883–1944",
+      "source": "https://esu.com.ua/article-41587"
+    },
+    {
+      "id": "B105",
+      "name": "Михайло Бойчук",
+      "years": "1882–1937",
+      "source": "https://esu.com.ua/article-36196"
+    },
+    {
+      "id": "B117",
+      "name": "Євген Коновалець",
+      "years": "1891–1938",
+      "source": "https://esu.com.ua/article-4876"
+    },
+    {
+      "id": "B137",
+      "name": "Валер’ян Підмогильний",
+      "years": "1901–1937",
+      "source": "https://esu.com.ua/article-879628"
+    },
+    {
+      "id": "B310",
+      "name": "Дмитро Яворницький",
+      "years": "1855–1940",
+      "source": "https://www.dnipro.libr.dp.ua/vcheniy_istorik_arheolog"
+    },
+    {
+      "id": "B135",
+      "name": "Катерина Білокур",
+      "years": "1900–1961",
+      "source": "https://esu.com.ua/article-40828"
+    },
+    {
+      "id": "B165",
+      "name": "Василь Стус",
+      "years": "1938–1985",
+      "source": "https://history.org.ua/?termin=Stus_V"
+    },
+    {
+      "id": "B278",
+      "name": "Оксана Мешко",
+      "years": "1905–1991",
+      "source": "https://uinp.gov.ua/istorychnyy-kalendar/sichen/30/1905-narodylasya-oksana-meshko-odna-iz-zasnovnyc-ugg"
+    },
+    {
+      "id": "B331",
+      "name": "Мустафа Джемілєв",
+      "years": "нар. 1943",
+      "source": "https://esu.com.ua/article-23964"
+    },
+    {
+      "id": "B172",
+      "name": "Леонід Каденюк",
+      "years": "1951–2018",
+      "source": "https://esu.com.ua/article-12076"
+    },
+    {
+      "id": "B291",
+      "name": "Ірина Цибух",
+      "years": "1998–2024",
+      "source": "https://esu.com.ua/article-888349"
+    }
+  ]
+}
