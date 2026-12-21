@@ -638,6 +638,7 @@ TABLE_READERS = {
     "scripts/projects/open_model_data/phase3_source_universe.py": "Lists what the project owns.",
     "scripts/rag/convert_dictionaries.py": "Builds the data.",
     "scripts/rag/convert_phase2.py": "Builds the data.",
+    "scripts/research/slovko/validate.py": "Reads the table only to flag copied definitions and quotes in Slovko, never as a source (#14177).",
     "scripts/wiki/build_sources_db.py": "Builds the data.",
     "scripts/wiki/sources_db.py": "Counts the rows.",
 }

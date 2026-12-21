@@ -18,10 +18,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import random
 import re
-import sqlite3
 import sys
 import unicodedata
 import urllib.request
@@ -30,7 +28,9 @@ import zipfile
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
+
+from lu_machinery.lib.readonly_sqlite import SQLiteConnection, open_readonly
 
 # Ensure repo root is importable when invoked as a script path.
 _REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -40,13 +40,34 @@ if str(_REPO_ROOT) not in sys.path:
 ZENODO_RECORD_ID = "25255780"
 ZENODO_DOI = f"10.5281/zenodo.{ZENODO_RECORD_ID}"
 ARCHIVE_FILENAME = "slovko-wordnet-2026-12-15-18575.zip"
-ARCHIVE_URL = f"https://zenodo.org/records/{ZENODO_RECORD_ID}/files/{ARCHIVE_FILENAME}/content"
+ARCHIVE_URL = f"https://zenodo.org/api/records/{ZENODO_RECORD_ID}/files/{ARCHIVE_FILENAME}/content"
 ARCHIVE_MD5 = "d04c0abf7d4d8cb9c30623eecf4c2f09"
 
 DEFAULT_DATA_DIR = Path("data/corpus_audit/slovko")
-DEFAULT_SOURCES_DB = Path("data/sources.db")
-DEFAULT_VESUM_DB = Path("data/vesum.db")
 DEFAULT_REPORT_PATH = Path("docs/research/2026-12-slovko-validation.md")
+
+
+def _dict_row_factory(cursor: Any, row: tuple[Any, ...]) -> dict[str, Any]:
+    return {col[0]: row[i] for i, col in enumerate(cursor.description)}
+
+
+def open_sources_ro(path: Path) -> SQLiteConnection:
+    """Open a SQLite store strictly read-only via the shared boundary helper."""
+    conn = open_readonly(path)
+    conn.row_factory = _dict_row_factory
+    return cast(SQLiteConnection, conn)
+
+
+def _default_sources_db_path() -> Path:
+    from scripts.wiki.sources_db import SOURCES_DB_PATH
+
+    return SOURCES_DB_PATH
+
+
+def _default_vesum_db_path() -> Path:
+    from scripts.verification.vesum import _resolve_vesum_db_path
+
+    return _resolve_vesum_db_path()
 
 DC_NS = "https://globalwordnet.github.io/schemas/dc/"
 DC_IDENTIFIER = f"{{{DC_NS}}}identifier"
@@ -532,6 +553,12 @@ def evaluate_stress_check(
             idxs = tuple(sorted(json.loads(raw_idx)))
             if idxs:
                 ulif_indices_set.add(idxs)
+                form_unstressed = str(row.get("form_unstressed") or "")
+                # Non-hyphenated ULIF dual-stress rows encode both permitted
+                # single-stress variants in one row (matching ulif_stress.py).
+                if row.get("dual_stress_flag") and len(idxs) > 1 and "-" not in form_unstressed:
+                    for single_idx in idxs:
+                        ulif_indices_set.add((single_idx,))
                 form_s = str(row.get("form_stressed") or "")
                 if form_s and form_s not in ulif_forms_sample:
                     ulif_forms_sample.append(form_s)
@@ -582,7 +609,7 @@ def load_vesum_batch(words: set[str], vesum_db_path: Path) -> dict[str, list[dic
     return result
 
 
-def load_ulif_stress_batch(forms: set[str], sources_conn: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
+def load_ulif_stress_batch(forms: set[str], sources_conn: SQLiteConnection) -> dict[str, list[dict[str, Any]]]:
     """Batch-fetch stressed rows from ``ulif_forms`` for the requested unstressed forms."""
     result: dict[str, list[dict[str, Any]]] = defaultdict(list)
     ordered = sorted(f for f in forms if f)
@@ -604,7 +631,7 @@ def load_ulif_stress_batch(forms: set[str], sources_conn: sqlite3.Connection) ->
     return result
 
 
-def load_sum11_by_words(words: set[str], sources_conn: sqlite3.Connection) -> dict[str, list[dict[str, Any]]]:
+def load_sum11_by_words(words: set[str], sources_conn: SQLiteConnection) -> dict[str, list[dict[str, Any]]]:
     """Batch-fetch СУМ-11 entries strictly for provenance/contamination detection."""
     result: dict[str, list[dict[str, Any]]] = defaultdict(list)
     ordered = sorted(w for w in words if w)
@@ -630,8 +657,7 @@ def load_style_guide_matches(lemmas: set[str], sources_db_path: Path) -> dict[st
     """Query ``scripts.wiki.sources_db.search_style_guide`` for exact/headword matches."""
     from scripts.wiki.sources_db import search_style_guide
 
-    conn = sqlite3.connect(f"file:{sources_db_path}?mode=ro", uri=True)
-    conn.row_factory = sqlite3.Row
+    conn = open_sources_ro(sources_db_path)
     try:
         rows = conn.execute(
             "SELECT word, section, russianism_pattern FROM style_guide"
@@ -678,7 +704,7 @@ def load_style_guide_matches(lemmas: set[str], sources_db_path: Path) -> dict[st
 
 
 def sample_ac01_lemmas(
-    sources_conn: sqlite3.Connection,
+    sources_conn: SQLiteConnection,
     *,
     per_level_per_pos: int = 10,
     seed: int = 20261221,
@@ -722,10 +748,14 @@ def sample_ac01_lemmas(
     return chosen
 
 
-def lookup_ukrajinet_exact(lemma: str, sources_conn: sqlite3.Connection) -> list[dict[str, Any]]:
-    """Return ``ukrajinet`` synsets containing the exact normalized ``lemma``."""
+def lookup_ukrajinet_exact(lemma: str, sources_conn: SQLiteConnection) -> list[dict[str, Any]]:
+    """Return ``ukrajinet`` synsets containing the exact normalized ``lemma``.
+
+    Scans every substring candidate with no row cap so short lemmas cannot be
+    truncated behind more than 100 unrelated substring matches.
+    """
     candidates = sources_conn.execute(
-        "SELECT synset_id, words, text, source FROM ukrajinet WHERE words LIKE ? COLLATE NOCASE LIMIT 100",
+        "SELECT synset_id, words, text, source FROM ukrajinet WHERE words LIKE ? COLLATE NOCASE",
         (f"%{lemma}%",),
     ).fetchall()
     hits: list[dict[str, Any]] = []
@@ -749,20 +779,27 @@ def lookup_ukrajinet_exact(lemma: str, sources_conn: sqlite3.Connection) -> list
 
 def run_ac01_comparison(
     senses: list[dict[str, Any]],
-    sources_conn: sqlite3.Connection,
+    sources_conn: SQLiteConnection,
     vesum_db_path: Path,
     *,
     per_level_per_pos: int = 10,
     seed: int = 20261221,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Compare Slovko vs ``ukrajinet`` on a 200-lemma stratified CEFR sample (AC-01)."""
+    """Compare Slovko vs ``ukrajinet`` on a 200-lemma stratified CEFR sample (AC-01).
+
+    ``ukrajinet`` has no POS column in ``sources.db``, so the headline comparison
+    matches both Slovko and ``ukrajinet`` by lemma only; POS-matched Slovko
+    coverage is reported separately as ``slovko_pos_matched``.
+    """
     from scripts.verification.check_ru_morph import check_russian_patterns_batch
 
     sample = sample_ac01_lemmas(sources_conn, per_level_per_pos=per_level_per_pos, seed=seed)
 
-    # Index Slovko senses by (lemma_norm, pos)
+    # Index Slovko senses both lemma-only (matching ukrajinet) and by (lemma_norm, pos).
+    slovko_by_lemma: dict[str, list[dict[str, Any]]] = defaultdict(list)
     slovko_index: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for sense in senses:
+        slovko_by_lemma[sense["lemma_norm"]].append(sense)
         slovko_index[(sense["lemma_norm"], sense["pos"])].append(sense)
 
     raw_rows: list[dict[str, Any]] = []
@@ -771,7 +808,8 @@ def run_ac01_comparison(
         lemma = item["lemma"]
         pos = item["pos"]
         level = item["level"]
-        sl_senses = slovko_index.get((lemma, pos), [])
+        sl_senses = slovko_by_lemma.get(lemma, [])
+        sl_pos_senses = slovko_index.get((lemma, pos), [])
         sl_syns: list[str] = []
         sl_defs = 0
         sl_examples = 0
@@ -798,14 +836,15 @@ def run_ac01_comparison(
                     uk_syns.append(nw)
 
         # Also check ULIF DictUA synonym section count for reference
-        ulif_syn_cnt = sources_conn.execute(
+        ulif_row = sources_conn.execute(
             """
-            SELECT count(*) FROM ulif_dictua_sections s
+            SELECT count(*) AS cnt FROM ulif_dictua_sections s
             JOIN ulif_dictua_entries e ON e.id = s.entry_id
             WHERE e.normalized_query = ? AND s.kind = 'synonyms'
             """,
             (lemma,),
-        ).fetchone()[0]
+        ).fetchone()
+        ulif_syn_cnt = int(ulif_row["cnt"]) if ulif_row is not None else 0
 
         all_syn_words.add(lemma)
         for w in sl_syns + uk_syns:
@@ -817,7 +856,9 @@ def run_ac01_comparison(
             "level": level,
             "pos": pos,
             "in_slovko": bool(sl_senses),
+            "in_slovko_pos_matched": bool(sl_pos_senses),
             "slovko_senses": len(sl_senses),
+            "slovko_pos_senses": len(sl_pos_senses),
             "slovko_with_def": sl_defs,
             "slovko_examples": sl_examples,
             "slovko_synonyms": sl_syns[:15],
@@ -839,8 +880,14 @@ def run_ac01_comparison(
     sl_syn_total = sl_syn_vesum_ok = sl_syn_shadow = 0
     uk_syn_total = uk_syn_vesum_ok = uk_syn_shadow = 0
     final_rows: list[dict[str, Any]] = []
-    by_level: dict[str, dict[str, int]] = {lv: {"total": 0, "slovko": 0, "ukrajinet": 0, "both": 0} for lv in CEFR_LEVELS}
-    by_pos: dict[str, dict[str, int]] = {p: {"total": 0, "slovko": 0, "ukrajinet": 0, "both": 0} for p in ("n", "v", "a", "r")}
+    by_level: dict[str, dict[str, int]] = {
+        lv: {"total": 0, "slovko": 0, "slovko_pos": 0, "ukrajinet": 0, "both": 0}
+        for lv in CEFR_LEVELS
+    }
+    by_pos: dict[str, dict[str, int]] = {
+        p: {"total": 0, "slovko": 0, "slovko_pos": 0, "ukrajinet": 0, "both": 0}
+        for p in ("n", "v", "a", "r")
+    }
 
     for r in raw_rows:
         sl_all = [w for w in r.pop("_all_sl_syns") if " " not in w]
@@ -868,18 +915,22 @@ def run_ac01_comparison(
         lv = by_level[r["level"]]
         lv["total"] += 1
         lv["slovko"] += int(r["in_slovko"])
+        lv["slovko_pos"] += int(r["in_slovko_pos_matched"])
         lv["ukrajinet"] += int(r["in_ukrajinet"])
         lv["both"] += int(r["in_slovko"] and r["in_ukrajinet"])
         bp = by_pos[r["pos"]]
         bp["total"] += 1
         bp["slovko"] += int(r["in_slovko"])
+        bp["slovko_pos"] += int(r["in_slovko_pos_matched"])
         bp["ukrajinet"] += int(r["in_ukrajinet"])
         bp["both"] += int(r["in_slovko"] and r["in_ukrajinet"])
 
     summary = {
         "sample_size": len(final_rows),
         "seed": seed,
+        "matching_rule": "lemma_only_for_headline_parity",
         "slovko_covered": sum(1 for r in final_rows if r["in_slovko"]),
+        "slovko_pos_matched": sum(1 for r in final_rows if r["in_slovko_pos_matched"]),
         "ukrajinet_covered": sum(1 for r in final_rows if r["in_ukrajinet"]),
         "both_covered": sum(1 for r in final_rows if r["in_slovko"] and r["in_ukrajinet"]),
         "slovko_only": sum(1 for r in final_rows if r["in_slovko"] and not r["in_ukrajinet"]),
@@ -909,8 +960,6 @@ def validate_senses(
     from scripts.curriculum.resolver.tokenize import tokenize
     from scripts.verification.antonenko_patterns import find_book_calques
     from scripts.verification.check_ru_morph import check_russian_patterns_batch
-
-    os.environ["LU_SOURCES_DB"] = str(sources_db_path.resolve())
 
     # 1. Gather unique lemmas, tokens (multi-word + Antonenko phrase tokens), and stress lookup keys
     single_lemmas: set[str] = set()
@@ -961,9 +1010,8 @@ def validate_senses(
     # 4. Антоненко-Давидович style_guide lookup (lemmas)
     style_guide_map = load_style_guide_matches(all_lemmas_for_vesum, sources_db_path)
 
-    # 5. Open read-only sources.db connection for ULIF stress + СУМ-11 overlap
-    sources_conn = sqlite3.connect(f"file:{sources_db_path}?mode=ro", uri=True)
-    sources_conn.row_factory = sqlite3.Row
+    # 5. Open read-only sources store connection for ULIF stress + СУМ-11 overlap
+    sources_conn = open_sources_ro(sources_db_path)
     try:
         stress_keys = {
             s["lemma_norm"]
@@ -1264,7 +1312,7 @@ def render_markdown_report(
         "## Input provenance & reproducibility",
         "",
         f"- **Dataset:** Slovko Ukrainian WordNet (`{release_meta.get('lexicon_id')}:{release_meta.get('lexicon_version')}`)",
-        f"- **Zenodo DOI:** `{ZENODO_DOI}` — `{ARCHIVE_FILENAME}` (MD5 `{ARCHIVE_MD5}`)",
+        f"- **Zenodo DOI:** `{ZENODO_DOI}` — `{ARCHIVE_FILENAME}` (MD5 `{release_meta.get('archive_md5', ARCHIVE_MD5)}`, matches pinned: `{release_meta.get('archive_md5_matches_pinned', True)}`)",
         f"- **Internal SHA-256 verified:** `slovko.xml` (`{sha256_verified.get('slovko.xml', 'unverified')[:16]}…`), `concepts.jsonl` (`{sha256_verified.get('concepts.jsonl', 'unverified')[:16]}…`)",
         f"- **License declared in `release.json`:** `{(release_meta.get('release_data_license') or {}).get('identifier', 'unknown')}` (`status={(release_meta.get('release_data_license') or {}).get('status', 'unknown')}`, `scope={(release_meta.get('release_data_license') or {}).get('scope', 'unknown')}`)",
         f"- **Release review status:** `expert_gold={release_meta.get('expert_gold')}` (model-reviewed; expert review pending per upstream release notes)",
@@ -1320,37 +1368,37 @@ def render_markdown_report(
         "",
         f"## AC-01: Side-by-side comparison — Slovko vs `ukrajinet` ({ac01_summary['sample_size']} lemmas)",
         "",
-        f"Deterministic stratified sample from `puls_cefr` (`seed={ac01_summary['seed']}`, balanced across A1–C1 and `n/v/a/r`). `ukrajinet` counts are exact JSON member matches in the `ukrajinet` table (excluding ULIF DictUA sections so `ukrajinet` is measured independently).",
+        f"Deterministic stratified sample from `puls_cefr` (`seed={ac01_summary['seed']}`, balanced across A1–C1 and `n/v/a/r`). `ukrajinet` has no `pos` column in the local store, so the headline comparison matches **both** Slovko and `ukrajinet` by **lemma only**; POS-matched Slovko coverage is shown separately.",
         "",
-        "| Metric | Slovko | `ukrajinet` | ULIF synonyms (ref) |",
-        "| --- | ---: | ---: | ---: |",
-        f"| Lemmas covered (/{ac01_summary['sample_size']}) | {ac01_summary['slovko_covered']} ({100.0 * ac01_summary['slovko_covered'] / ac_n:.1f}%) | {ac01_summary['ukrajinet_covered']} ({100.0 * ac01_summary['ukrajinet_covered'] / ac_n:.1f}%) | {ac01_summary['ulif_synonyms_covered']} ({100.0 * ac01_summary['ulif_synonyms_covered'] / ac_n:.1f}%) |",
-        f"| Covered exclusively | {ac01_summary['slovko_only']} | {ac01_summary['ukrajinet_only']} | — |",
-        f"| Single-word synonym tokens inspected | {ac01_summary['slovko_syn_single_words']} | {ac01_summary['ukrajinet_syn_single_words']} | — |",
-        f"| Synonym tokens valid in VESUM | {ac01_summary['slovko_syn_vesum_ok']} ({100.0 * ac01_summary['slovko_syn_vesum_ok'] / sl_syn_n:.1f}%) | {ac01_summary['ukrajinet_syn_vesum_ok']} ({100.0 * ac01_summary['ukrajinet_syn_vesum_ok'] / uk_syn_n:.1f}%) | — |",
-        f"| Synonym tokens flagged by `check_russian_shadow` (suspicion) | {ac01_summary['slovko_syn_shadow_suspicions']} ({100.0 * ac01_summary['slovko_syn_shadow_suspicions'] / sl_syn_n:.2f}%) | {ac01_summary['ukrajinet_syn_shadow_suspicions']} ({100.0 * ac01_summary['ukrajinet_syn_shadow_suspicions'] / uk_syn_n:.2f}%) | — |",
+        "| Metric | Slovko (lemma) | Slovko (POS-matched) | `ukrajinet` (lemma) | ULIF synonyms (ref) |",
+        "| --- | ---: | ---: | ---: | ---: |",
+        f"| Lemmas covered (/{ac01_summary['sample_size']}) | {ac01_summary['slovko_covered']} ({100.0 * ac01_summary['slovko_covered'] / ac_n:.1f}%) | {ac01_summary.get('slovko_pos_matched', ac01_summary['slovko_covered'])} ({100.0 * ac01_summary.get('slovko_pos_matched', ac01_summary['slovko_covered']) / ac_n:.1f}%) | {ac01_summary['ukrajinet_covered']} ({100.0 * ac01_summary['ukrajinet_covered'] / ac_n:.1f}%) | {ac01_summary['ulif_synonyms_covered']} ({100.0 * ac01_summary['ulif_synonyms_covered'] / ac_n:.1f}%) |",
+        f"| Covered exclusively (lemma) | {ac01_summary['slovko_only']} | — | {ac01_summary['ukrajinet_only']} | — |",
+        f"| Single-word synonym tokens inspected | {ac01_summary['slovko_syn_single_words']} | — | {ac01_summary['ukrajinet_syn_single_words']} | — |",
+        f"| Synonym tokens valid in VESUM | {ac01_summary['slovko_syn_vesum_ok']} ({100.0 * ac01_summary['slovko_syn_vesum_ok'] / sl_syn_n:.1f}%) | — | {ac01_summary['ukrajinet_syn_vesum_ok']} ({100.0 * ac01_summary['ukrajinet_syn_vesum_ok'] / uk_syn_n:.1f}%) | — |",
+        f"| Synonym tokens flagged by `check_russian_shadow` (suspicion) | {ac01_summary['slovko_syn_shadow_suspicions']} ({100.0 * ac01_summary['slovko_syn_shadow_suspicions'] / sl_syn_n:.2f}%) | — | {ac01_summary['ukrajinet_syn_shadow_suspicions']} ({100.0 * ac01_summary['ukrajinet_syn_shadow_suspicions'] / uk_syn_n:.2f}%) | — |",
         "",
-        f"Both covered: **{ac01_summary['both_covered']}** · Neither covered: **{ac01_summary['neither']}**.",
+        f"Both covered (lemma): **{ac01_summary['both_covered']}** · Neither covered: **{ac01_summary['neither']}**.",
         "",
         "### Coverage by CEFR level",
         "",
-        "| Level | Sample | Slovko | `ukrajinet` | Both |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| Level | Sample | Slovko (lemma) | Slovko (POS) | `ukrajinet` (lemma) | Both (lemma) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ])
     for lv in CEFR_LEVELS:
         d = ac01_summary["by_level"][lv]
-        lines.append(f"| `{lv}` | {d['total']} | {d['slovko']} | {d['ukrajinet']} | {d['both']} |")
+        lines.append(f"| `{lv}` | {d['total']} | {d['slovko']} | {d.get('slovko_pos', d['slovko'])} | {d['ukrajinet']} | {d['both']} |")
 
     lines.extend([
         "",
-        "### Coverage by POS",
+        "### Coverage by POS (sampled `puls_cefr` POS)",
         "",
-        "| POS | Sample | Slovko | `ukrajinet` | Both |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| POS | Sample | Slovko (lemma) | Slovko (POS) | `ukrajinet` (lemma) | Both (lemma) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ])
     for p in ("n", "v", "a", "r"):
         d = ac01_summary["by_pos"][p]
-        lines.append(f"| `{p}` | {d['total']} | {d['slovko']} | {d['ukrajinet']} | {d['both']} |")
+        lines.append(f"| `{p}` | {d['total']} | {d['slovko']} | {d.get('slovko_pos', d['slovko'])} | {d['ukrajinet']} | {d['both']} |")
 
     # Pick 12 illustrative AC-01 examples (4 both, 4 slovko-only, 4 ukrajinet-only)
     both_ex = [r for r in ac01_rows if r["in_slovko"] and r["in_ukrajinet"]][:4]
@@ -1394,12 +1442,37 @@ def render_markdown_report(
     return "\n".join(lines)
 
 
+def _format_repro_command(args: argparse.Namespace, out_dir: Path) -> str:
+    """Format a repo-relative reproduction command without leaking local scratch paths."""
+    parts = [
+        ".venv/bin/python scripts/research/slovko/validate.py",
+        f"--data-dir {args.data_dir}",
+    ]
+    if args.sources_db is not None and not str(args.sources_db).startswith("/"):
+        parts.append(f"--sources-db {args.sources_db}")
+    if args.vesum_db is not None and not str(args.vesum_db).startswith("/"):
+        parts.append(f"--vesum-db {args.vesum_db}")
+    try:
+        rel_out = out_dir.resolve().relative_to(_REPO_ROOT.resolve())
+        parts.append(f"--out-dir {rel_out}")
+    except ValueError:
+        parts.append(f"--out-dir {args.data_dir / 'out'}")
+    parts.append(f"--report-path {args.report_path}")
+    if args.include_clean:
+        parts.append("--include-clean")
+    if args.ac01_per_cell != 10:
+        parts.append(f"--ac01-per-cell {args.ac01_per_cell}")
+    if args.seed != 20261221:
+        parts.append(f"--seed {args.seed}")
+    return " ".join(parts)
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR, help="Ignored local directory for archive download.")
     parser.add_argument("--zip-path", type=Path, default=None, help="Existing local Slovko ZIP path (skips download).")
-    parser.add_argument("--sources-db", type=Path, default=DEFAULT_SOURCES_DB, help="Path to read-only sources.db.")
-    parser.add_argument("--vesum-db", type=Path, default=DEFAULT_VESUM_DB, help="Path to read-only vesum.db.")
+    parser.add_argument("--sources-db", type=Path, default=None, help="Path to read-only Sources database (defaults to configured store).")
+    parser.add_argument("--vesum-db", type=Path, default=None, help="Path to read-only VESUM database (defaults to configured store).")
     parser.add_argument("--out-dir", type=Path, default=None, help="Directory for findings.jsonl, ac01_comparison.jsonl, summary.json.")
     parser.add_argument("--report-path", type=Path, default=DEFAULT_REPORT_PATH, help="Markdown summary report output path.")
     parser.add_argument("--include-clean", action="store_true", help="Include senses with no flags in findings.jsonl.")
@@ -1412,13 +1485,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_arg_parser()
     args = parser.parse_args(argv)
 
-    sources_db = args.sources_db.resolve()
-    vesum_db = args.vesum_db.resolve()
+    sources_db = (args.sources_db if args.sources_db is not None else _default_sources_db_path()).resolve()
+    vesum_db = (args.vesum_db if args.vesum_db is not None else _default_vesum_db_path()).resolve()
     if not sources_db.exists():
-        print(f"ERROR: sources.db not found at {sources_db}", file=sys.stderr)
+        print(f"ERROR: sources DB not found at {sources_db}", file=sys.stderr)
         return 2
     if not vesum_db.exists():
-        print(f"ERROR: vesum.db not found at {vesum_db}", file=sys.stderr)
+        print(f"ERROR: vesum DB not found at {vesum_db}", file=sys.stderr)
         return 2
 
     if args.zip_path is not None:
@@ -1426,11 +1499,18 @@ def main(argv: list[str] | None = None) -> int:
         if not zip_path.exists():
             print(f"ERROR: zip archive not found at {zip_path}", file=sys.stderr)
             return 2
+        actual_md5 = _file_md5(zip_path)
+        if zip_path.name == ARCHIVE_FILENAME and actual_md5 != ARCHIVE_MD5:
+            print(f"ERROR: MD5 mismatch for {zip_path.name}: expected {ARCHIVE_MD5}, got {actual_md5}", file=sys.stderr)
+            return 2
     else:
         zip_path = download_archive(args.data_dir)
+        actual_md5 = _file_md5(zip_path)
 
     sha256_verified = verify_zip_sha256sums(zip_path)
     senses, release_meta = parse_slovko_zip(zip_path)
+    release_meta["archive_md5"] = actual_md5
+    release_meta["archive_md5_matches_pinned"] = actual_md5 == ARCHIVE_MD5
 
     findings, validation_summary = validate_senses(
         senses,
@@ -1439,8 +1519,7 @@ def main(argv: list[str] | None = None) -> int:
         include_clean=args.include_clean,
     )
 
-    sources_conn = sqlite3.connect(f"file:{sources_db}?mode=ro", uri=True)
-    sources_conn.row_factory = sqlite3.Row
+    sources_conn = open_sources_ro(sources_db)
     try:
         ac01_rows, ac01_summary = run_ac01_comparison(
             senses,
@@ -1470,6 +1549,8 @@ def main(argv: list[str] | None = None) -> int:
         "generated_at": generated_at,
         "zenodo_doi": ZENODO_DOI,
         "archive_filename": ARCHIVE_FILENAME,
+        "archive_md5": actual_md5,
+        "archive_md5_matches_pinned": actual_md5 == ARCHIVE_MD5,
         "sha256_verified": sha256_verified,
         "release_meta": release_meta,
         "validation": validation_summary,
@@ -1477,11 +1558,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     summary_path.write_text(json.dumps(full_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    cmd_display = (
-        f".venv/bin/python scripts/research/slovko/validate.py "
-        f"--data-dir {args.data_dir} --sources-db data/sources.db --vesum-db data/vesum.db "
-        f"--out-dir {out_dir} --report-path {args.report_path}"
-    )
+    cmd_display = _format_repro_command(args, out_dir)
     report_md = render_markdown_report(
         release_meta=release_meta,
         sha256_verified=sha256_verified,

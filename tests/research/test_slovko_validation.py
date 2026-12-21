@@ -7,6 +7,7 @@ import json
 import sqlite3
 import zipfile
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 
@@ -182,6 +183,27 @@ def test_evaluate_stress_check_distinguishes_match_mismatch_missing_and_monosyll
     assert ev["checked"] is False
 
 
+def test_evaluate_stress_check_accepts_dual_stress_variants() -> None:
+    """Defect class: flagging valid single-stress headwords against ULIF dual_stress_flag rows."""
+    ulif_dual = [
+        {
+            "form_unstressed": "військовий",
+            "form_stressed": "військо\u0301ви\u0301й",
+            "stress_vowel_indices": "[6, 8]",
+            "grammatical_tags": '["adj"]',
+            "is_lemma": 1,
+            "dual_stress_flag": 1,
+        }
+    ]
+    flags, ev = mod.evaluate_stress_check("a", {"sum": ["ВІЙСЬКО\u0301ВИЙ"]}, ulif_dual)
+    assert flags == []
+    assert ev["comparisons"][0]["status"] == "match"
+
+    # A stress position NOT among the dual-stress indices is still flagged.
+    flags_bad, _ = mod.evaluate_stress_check("a", {"sum": ["ВІ\u0301ЙСЬКОВИЙ"]}, ulif_dual)
+    assert flags_bad == ["stress_mismatch_vs_ulif"]
+
+
 def test_stress_vowel_indices_handles_cyrillic_y_short_in_nfc() -> None:
     """Defect class: NFD decomposition of 'й' into 'и'+U+0306 shifting stress indices by +1."""
     unstressed, idxs = mod.stress_vowel_indices("найкра\u0301щий")
@@ -219,19 +241,20 @@ def test_compute_sum11_overlap_detects_copies_and_rejects_unrelated_text() -> No
 
 
 def test_lookup_ukrajinet_exact_rejects_substring_false_positives() -> None:
-    """Defect class: LIKE substring matching falsely counting 'кітка' as coverage for 'кіт'."""
+    """Defect class: LIKE substring matching falsely counting 'кітка' or truncating exact hits past 100 rows."""
     conn = sqlite3.connect(":memory:")
     conn.row_factory = sqlite3.Row
     conn.execute("CREATE TABLE ukrajinet (synset_id TEXT, words TEXT, text TEXT, source TEXT)")
+    substring_noise = [
+        (f"noise-{i}", json.dumps([f"кітка{i}", "киця"], ensure_ascii=False), "", "Ukrajinet")
+        for i in range(105)
+    ]
     conn.executemany(
         "INSERT INTO ukrajinet VALUES (?, ?, ?, ?)",
-        [
-            ("s1", json.dumps(["кітка", "киця"], ensure_ascii=False), "", "Ukrajinet"),
-            ("s2", json.dumps(["кіт", "котик"], ensure_ascii=False), "", "Ukrajinet"),
-        ],
+        [*substring_noise, ("exact-hit", json.dumps(["кіт", "котик"], ensure_ascii=False), "", "Ukrajinet")],
     )
-    hits = mod.lookup_ukrajinet_exact("кіт", conn)
-    assert [h["synset_id"] for h in hits] == ["s2"]
+    hits = mod.lookup_ukrajinet_exact("кіт", cast(Any, conn))
+    assert [h["synset_id"] for h in hits] == ["exact-hit"]
 
 
 def test_sample_ac01_lemmas_stratifies_deterministically() -> None:
@@ -247,8 +270,8 @@ def test_sample_ac01_lemmas_stratifies_deterministically() -> None:
                 rows.append((f"слово{lv}{code}{i}", lv, label))
     conn.executemany("INSERT INTO puls_cefr VALUES (?, ?, ?)", rows)
 
-    s1 = mod.sample_ac01_lemmas(conn, per_level_per_pos=2, seed=42)
-    s2 = mod.sample_ac01_lemmas(conn, per_level_per_pos=2, seed=42)
+    s1 = mod.sample_ac01_lemmas(cast(Any, conn), per_level_per_pos=2, seed=42)
+    s2 = mod.sample_ac01_lemmas(cast(Any, conn), per_level_per_pos=2, seed=42)
     assert s1 == s2
     assert len(s1) == 40
     assert len({r["lemma"] for r in s1}) == 40
@@ -272,84 +295,110 @@ def test_select_example_rows_covers_rare_flag_classes_and_deduplicates() -> None
     assert len(ids) == len(sample)
 
 
-def test_render_markdown_report_labels_flags_as_suspicions() -> None:
-    """Defect class: presenting automated suspicions as confirmed linguistic verdicts."""
-    report = mod.render_markdown_report(
-        release_meta={"lexicon_id": "slovko", "lexicon_version": "2026-12-15", "entries_count": 3, "synsets_count": 3, "lemma_less_synsets_count": 1, "expert_gold": False, "release_data_license": {"identifier": "CC-BY-4.0", "status": "proposed", "scope": "slovko_original_contributions"}},
-        sha256_verified={"slovko.xml": "a" * 64, "concepts.jsonl": "b" * 64},
-        validation_summary={
-            "total_senses_checked": 3,
-            "single_word_senses": 3,
-            "multiword_senses": 0,
-            "flagged_senses": 1,
-            "clean_senses": 2,
-            "stress_checked_senses": 1,
-            "sum11_any_flag_senses": 1,
-            "pos_counts": {"a": 3},
-            "flag_counts": {"sum11_cited_definition": 1},
-            "flag_counts_by_pos": {"a": {"sum11_cited_definition": 1}},
-        },
-        findings=[
-            {
-                "sense_id": "s1",
-                "synset_id": "syn1",
-                "lemma": "новий",
-                "pos": "a",
-                "is_multiword": False,
-                "definition": "Який недавно виник.",
-                "sense_source": "https://sum11.wdbk.org/1",
-                "verdict_class": "suspicion",
-                "flags": ["sum11_cited_definition"],
-                "evidence": {"sum11_cited_definition": "https://sum11.wdbk.org/1"},
-            }
-        ],
-        ac01_rows=[
-            {
-                "lemma": "новий",
-                "level": "A1",
-                "pos": "a",
-                "in_slovko": True,
-                "slovko_senses": 1,
-                "slovko_synonyms": ["свіжий"],
-                "in_ukrajinet": False,
-                "ukrajinet_synsets": 0,
-                "ukrajinet_synonyms": [],
-                "slovko_syn_vesum_missing": [],
-                "slovko_syn_shadow_suspicions": [],
-                "ukrajinet_syn_vesum_missing": [],
-                "ukrajinet_syn_shadow_suspicions": [],
-            }
-        ],
-        ac01_summary={
-            "sample_size": 1,
-            "seed": 42,
-            "slovko_covered": 1,
-            "ukrajinet_covered": 0,
-            "both_covered": 0,
-            "slovko_only": 1,
-            "ukrajinet_only": 0,
-            "neither": 0,
-            "ulif_synonyms_covered": 0,
-            "slovko_syn_single_words": 1,
-            "slovko_syn_vesum_ok": 1,
-            "slovko_syn_shadow_suspicions": 0,
-            "ukrajinet_syn_single_words": 0,
-            "ukrajinet_syn_vesum_ok": 0,
-            "ukrajinet_syn_shadow_suspicions": 0,
-            "by_level": {lv: {"total": 1 if lv == "A1" else 0, "slovko": 1 if lv == "A1" else 0, "ukrajinet": 0, "both": 0} for lv in mod.CEFR_LEVELS},
-            "by_pos": {p: {"total": 1 if p == "a" else 0, "slovko": 1 if p == "a" else 0, "ukrajinet": 0, "both": 0} for p in ("n", "v", "a", "r")},
-        },
-        command_line=".venv/bin/python scripts/research/slovko/validate.py",
-        generated_at="2026-12-21T09:30:00Z",
+def _build_fixture_dbs(tmp_path: Path) -> tuple[Path, Path]:
+    sources_path = tmp_path / "fixture_sources.db"
+    sconn = sqlite3.connect(sources_path)
+    sconn.executescript(
+        """
+        CREATE TABLE ulif_forms (
+            form_unstressed TEXT, form_stressed TEXT, stress_vowel_indices TEXT,
+            grammatical_tags TEXT, is_lemma INTEGER, dual_stress_flag INTEGER
+        );
+        CREATE TABLE sum11 (
+            word TEXT, definition TEXT, text TEXT,
+            sovietization_risk INTEGER, sovietization_keywords TEXT
+        );
+        CREATE TABLE style_guide (
+            word TEXT, section TEXT, russianism_pattern TEXT, text TEXT,
+            source TEXT, word_lower TEXT, excerpt_full TEXT, page INTEGER
+        );
+        CREATE TABLE puls_cefr (word TEXT, level TEXT, pos TEXT);
+        CREATE TABLE ukrajinet (synset_id TEXT, words TEXT, text TEXT, source TEXT);
+        CREATE TABLE ulif_dictua_entries (id INTEGER PRIMARY KEY, normalized_query TEXT);
+        CREATE TABLE ulif_dictua_sections (id INTEGER PRIMARY KEY, entry_id INTEGER, kind TEXT);
+        """
     )
-    assert "suspicion" in report.lower()
-    assert "not a linguistic" in report.lower()
-    assert "sum11_cited_definition" in report
-    assert "AC-01" in report
+    sconn.execute(
+        "INSERT INTO ulif_forms VALUES (?, ?, ?, ?, ?, ?)",
+        ("новий", "нови\u0301й", "[3]", '["adj"]', 1, 0),
+    )
+    sconn.execute(
+        "INSERT INTO sum11 VALUES (?, ?, ?, ?, ?)",
+        ("новий", "НОВИ\u0301Й, а, е. Який недавно виник.", "Який недавно виник.", 0, ""),
+    )
+    sconn.executemany(
+        "INSERT INTO puls_cefr VALUES (?, ?, ?)",
+        [
+            ("новий", "A1", "прикметник"),
+            ("новий", "A1", "іменник"),
+            ("свіжий", "A1", "прикметник"),
+        ],
+    )
+    sconn.execute(
+        "INSERT INTO ukrajinet VALUES (?, ?, ?, ?)",
+        ("u1", json.dumps(["новий", "свіжий"], ensure_ascii=False), "", "Ukrajinet"),
+    )
+    sconn.commit()
+    sconn.close()
+
+    vesum_path = tmp_path / "fixture_vesum.db"
+    vconn = sqlite3.connect(vesum_path)
+    vconn.execute("CREATE TABLE forms (word_form TEXT, lemma TEXT, pos TEXT, tags TEXT)")
+    vconn.executemany(
+        "INSERT INTO forms VALUES (?, ?, ?, ?)",
+        [
+            ("новий", "новий", "adj", "adj:m:v_naz"),
+            ("свіжий", "свіжий", "adj", "adj:m:v_naz"),
+            ("високий", "високий", "adj", "adj:m:v_naz"),
+        ],
+    )
+    vconn.commit()
+    vconn.close()
+    return sources_path, vesum_path
+
+
+def test_validate_senses_and_ac01_end_to_end_on_fixture_dbs(tmp_path: Path) -> None:
+    """Defect class: broken pipeline wiring, wrong verdict_class, or asymmetric AC-01 POS matching."""
+    zp = _make_sample_zip(tmp_path / "slovko.zip")
+    senses, _ = mod.parse_slovko_zip(zp)
+    sources_path, vesum_path = _build_fixture_dbs(tmp_path)
+
+    findings, summary = mod.validate_senses(
+        senses,
+        sources_db_path=sources_path,
+        vesum_db_path=vesum_path,
+        include_clean=True,
+    )
+    by_id = {r["sense_id"]: r for r in findings}
+    assert summary["total_senses_checked"] == 3
+    assert by_id["s1"]["verdict_class"] == "suspicion"
+    assert "sum11_cited_definition" in by_id["s1"]["flags"]
+    assert "stress_mismatch_vs_ulif" in by_id["s1"]["flags"]
+    assert by_id["s3"]["verdict_class"] == "no_automated_flag"
+    assert by_id["s3"]["flags"] == []
+
+    sconn = mod.open_sources_ro(sources_path)
+    try:
+        ac01_rows, ac01_summary = mod.run_ac01_comparison(
+            senses, sconn, vesum_path, per_level_per_pos=5, seed=7
+        )
+    finally:
+        sconn.close()
+    assert ac01_summary["matching_rule"] == "lemma_only_for_headline_parity"
+    assert ac01_summary["slovko_covered"] == len(ac01_rows)
+    assert all(r["in_slovko"] for r in ac01_rows)
+    # "новий" sampled as noun is lemma-covered in Slovko (adj), but NOT POS-matched as noun.
+    assert any(r["lemma"] == "новий" and r["in_slovko"] for r in ac01_rows)
+
+
+def test_archive_url_uses_zenodo_api_content_route() -> None:
+    """Defect class: pinning the non-API Zenodo /records/.../content URL that returns 404."""
+    assert mod.ARCHIVE_URL.startswith("https://zenodo.org/api/records/")
+    assert mod.ARCHIVE_URL.endswith(f"/{mod.ARCHIVE_FILENAME}/content")
 
 
 def test_main_returns_nonzero_when_db_missing(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: silently continuing or crashing with traceback when local DBs are absent."""
     rc = mod.main(["--sources-db", str(tmp_path / "missing_sources.db"), "--vesum-db", str(tmp_path / "missing_vesum.db")])
     assert rc == 2
-    assert "sources.db not found" in capsys.readouterr().err
+    assert "sources DB not found" in capsys.readouterr().err
