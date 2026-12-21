@@ -1906,8 +1906,8 @@
     {
       "paragraph": 91,
       "pin": -1,
-      "town": "Село Н.",
-      "date": "Весна 1919",
+      "town": "Галичина",
+      "date": "Весна 1919 · Село Н.",
       "map": 0,
       "approx": true
     },
@@ -1946,9 +1946,9 @@
     {
       "paragraph": 110,
       "pin": -1,
-      "town": "Полон",
-      "date": "Роман Дашкевич",
-      "map": 0,
+      "town": "Забайкалля",
+      "date": "1915–1917 · Полон Романа Дашкевича",
+      "map": 1,
       "approx": true
     },
     {
@@ -2051,7 +2051,7 @@
       "paragraph": 160,
       "pin": 0,
       "town": "Львів",
-      "date": "Після війни",
+      "date": "Виступ Галана",
       "map": 0,
       "approx": false
     },
@@ -2577,7 +2577,7 @@
         "<h3>До сторінки</h3>",
         "<p><strong>Роман Дашкевич.</strong> Ярослав Дашкевич, «Постаті», с. 588–590. Сварник, «Ярослав Дашкевич на тлі родини». Український інститут національної пам’яті, нарис про Романа Дашкевича. Див. також «Рідні й близькі», п. 3, та примітки 85–88 і 116.</p>",
         "<p><strong>Карта.</strong> Береги й річки — Natural Earth, 1:10 000 000. На карті позначено витік Збруча, а не місце переправи. Координати позначають орієнтири на схемі. За посиланнями — українські статті про ці місця. Потьма — орієнтир у Мордовії. Точного місця табору на карті не вказано.</p>",
-        "<ul>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%9B%D1%8C%D0%B2%D1%96%D0%B2\">Львів</a> — 49.8425° пн. ш., 24.03222° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%92%D0%B8%D1%88%D0%BD%D1%96%D0%B2%D1%87%D0%B8%D0%BA_(%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD)\">Вишнівчик</a> — 49.69722° пн. ш., 24.74639° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%B8%D0%B9\">Стрий</a> — 49.25611° пн. ш., 23.85028° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%91%D0%BE%D0%BB%D0%B5%D1%85%D1%96%D0%B2\">Болехів</a> — 49.06694° пн. ш., 23.85139° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BA%D1%96%D0%B2%D0%BA%D0%B0_(%D0%B3%D0%BE%D1%80%D0%B0)\">Маківка</a> — 48.904336° пн. ш., 23.419418° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%A1%D0%B2%D0%B0%D0%BB%D1%8F%D0%B2%D0%B0\">Свалява</a> — 48.54722° пн. ш., 22.98639° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%A5%D0%BE%D0%B4%D0%BE%D1%80%D1%96%D0%B2\">Ходорів</a> — 49.40583° пн. ш., 24.31028° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%97%D0%B1%D1%80%D1%83%D1%87\">Збруч</a> — 49.729° пн. ш., 26.166° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%BA%D0%BE%D1%81%D1%82%D1%8F%D0%BD%D1%82%D0%B8%D0%BD%D1%96%D0%B2\">Старокостянтинів</a> — 49.75389° пн. ш., 27.22028° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BC%27%D1%8F%D0%BD%D0%B5%D1%86%D1%8C-%D0%9F%D0%BE%D0%B4%D1%96%D0%BB%D1%8C%D1%81%D1%8C%D0%BA%D0%B8%D0%B9\">Кам’янець-Подільський</a> — 48.68333° пн. ш., 26.58333° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%9B%D0%B8%D1%87%D0%B0%D0%BA%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%86%D0%B2%D0%B8%D0%BD%D1%82%D0%B0%D1%80\">Личаківський цвинтар</a> — 49.833° пн. ш., 24.056° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%92%D1%96%D0%B4%D0%B5%D0%BD%D1%8C\">Відень</a> — 48.2083° пн. ш., 16.3725° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%9A%D0%B8%D1%97%D0%B2\">Київ</a> — 50.45° пн. ш., 30.52361° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D1%8C%D1%81%D1%8C%D0%BA\">Вольськ</a> — 52.05° пн. ш., 47.38333° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82\">Ташкент</a> — 41.31111° пн. ш., 69.27972° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D1%8C%D0%BC%D0%B0_(%D1%81%D0%BC%D1%82)\">Потьма</a> — 54.117° пн. ш., 42.917° сх. д.</li>\n<li><a href=\"https://uk.wikipedia.org/wiki/%D0%93%D0%B0%D0%BF%D0%B0%D1%80%D0%B0%D0%BD%D0%B4%D0%B0\">Гапаранда</a> — 65.83653° пн. ш., 24.12557° сх. д.</li>\n</ul>"
+        "<ul>\n<li><a href=\"https://esu.com.ua/article-59572\">Львів</a> — 49.8425° пн. ш., 24.03222° сх. д.</li>\n<li>Вишнівчик — 49.69722° пн. ш., 24.74639° сх. д.</li>\n<li><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Stryj_mst&amp;Z21ID=\">Стрий</a> — 49.25611° пн. ш., 23.85028° сх. д.</li>\n<li><a href=\"https://esu.com.ua/article-36740\">Болехів</a> — 49.06694° пн. ш., 23.85139° сх. д.</li>\n<li><a href=\"https://esu.com.ua/article-60736\">Маківка</a> — 48.904336° пн. ш., 23.419418° сх. д.</li>\n<li><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Svaliava_mst&amp;Z21ID=\">Свалява</a> — 48.54722° пн. ш., 22.98639° сх. д.</li>\n<li><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khodoriv_mst&amp;Z21ID=\">Ходорів</a> — 49.40583° пн. ш., 24.31028° сх. д.</li>\n<li><a href=\"https://esu.com.ua/article-16567\">Збруч</a> — 49.729° пн. ш., 26.166° сх. д.</li>\n<li><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Starokostiantyniv_mst&amp;Z21ID=\">Старокостянтинів</a> — 49.75389° пн. ш., 27.22028° сх. д.</li>\n<li><a href=\"https://esu.com.ua/article-10954\">Кам’янець-Подільський</a> — 48.68333° пн. ш., 26.58333° сх. д.</li>\n<li><a href=\"https://esu.com.ua/article-55336\">Личаківський цвинтар</a> — 49.833° пн. ш., 24.056° сх. д.</li>\n<li><a href=\"https://esu.com.ua/article-34377\">Відень</a> — 48.2083° пн. ш., 16.3725° сх. д.</li>\n<li><a href=\"https://esu.com.ua/article-11194\">Київ</a> — 50.45° пн. ш., 30.52361° сх. д.</li>\n<li>Вольськ — 52.05° пн. ш., 47.38333° сх. д.</li>\n<li>Ташкент — 41.31111° пн. ш., 69.27972° сх. д.</li>\n<li>Потьма — 54.117° пн. ш., 42.917° сх. д.</li>\n<li>Гапаранда — 65.83653° пн. ш., 24.12557° сх. д.</li>\n</ul>"
       ]
     },
     {

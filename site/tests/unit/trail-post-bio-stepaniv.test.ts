@@ -158,12 +158,39 @@ test('Stepaniv’s dated stops select the correct drawing and leave uncertain lo
   expect(story.maps).toHaveLength(2);
   expect(story.stops).toHaveLength(53);
   expect(digest(story.stops)).toBe(
-    '731c541a3046e3d5b094e3d3dfc29598ed4dd62d8b94c1be9579bd9e11447b87',
+    '06a7108d7fb58e31752f01b50f8e76672cb1d2db4f73a71f8e1f095e63a06a7d',
   );
   for (const stop of story.stops) {
     if (stop.pin < 0) expect(stop.approx).toBe(true);
     else expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
   }
+});
+
+test('Stepaniv map stops reject non-place labels and straight typography (defect class: stepaniv_non_place_stop)', () => {
+  const placesByMap = story.maps.map(
+    (svg) =>
+      new Set(
+        [...svg.matchAll(/<text\b[^>]*>([^<]+)<\/text>/gu)].map(([, name]) => name.toLowerCase()),
+      ),
+  );
+  // The memoir locates Roman’s camp in this region, beyond the drawing’s extent.
+  placesByMap[1].add('забайкалля');
+
+  expect(story.stops.filter(({ town, map }) => !placesByMap[map].has(town.toLowerCase()))).toEqual(
+    [],
+  );
+  for (const { town, date } of story.stops) {
+    expect(`${date} · ${town}`).not.toMatch(/['"]/u);
+  }
+});
+
+test('Stepaniv polysyllabic glossary headwords carry a combining acute (defect class: unstressed-glossary-word)', () => {
+  const unmarked = story.glossary
+    .flatMap(({ word }) => word.split(', '))
+    .filter((word) => (word.match(/[аеєиіїоуюя]/giu)?.length ?? 0) > 1 && !word.includes('\u0301'));
+
+  // The feminine rank is attested in VESUM, but has no corresponding ULIF record.
+  expect(unmarked).toEqual(['хорунжа']);
 });
 
 test('Stepaniv glossary loses or misplaces verified stresses (defect class: stepaniv_glossary_stress_loss)', () => {
@@ -294,15 +321,33 @@ test('Stepaniv’s geography and recordings lose their sources or story links (d
       '#svidok',
     ]);
     for (const link of links) expect(doc.querySelector(link.getAttribute('href')!)).toBeTruthy();
-    const places = [...doc.querySelectorAll('#ev3 a[href^="https://uk.wikipedia.org/wiki/"]')];
-    expect(places).toHaveLength(17);
-    for (const place of places) {
-      const article = decodeURIComponent(place.getAttribute('href')!.split('/wiki/')[1])
-        .replaceAll('_', ' ')
-        .replaceAll("'", '’');
-      expect(article.split(' (')[0]).toBe(place.textContent);
-    }
-    expect(doc.querySelector('#ev3 a[href*="en.wikipedia.org"]')).toBeNull();
+    const mapHeading = [...doc.querySelectorAll('#ev3 p > strong')].find(
+      (label) => label.textContent === 'Карта.',
+    );
+    const landmarks = mapHeading?.parentElement?.nextElementSibling;
+    expect(landmarks?.tagName).toBe('UL');
+    expect(landmarks?.querySelectorAll('li')).toHaveLength(17);
+    expect(
+      [...landmarks!.querySelectorAll('a[href^="https://esu.com.ua/article-"]')].map(
+        (a) => a.textContent,
+      ),
+    ).toEqual([
+      'Львів',
+      'Болехів',
+      'Маківка',
+      'Збруч',
+      'Кам’янець-Подільський',
+      'Личаківський цвинтар',
+      'Відень',
+      'Київ',
+    ]);
+    expect(
+      [...landmarks!.querySelectorAll('a[href^="https://resource.history.org.ua/"]')].map(
+        (a) => a.textContent,
+      ),
+    ).toEqual(['Стрий', 'Свалява', 'Ходорів', 'Старокостянтинів']);
+    expect(landmarks?.querySelectorAll('a')).toHaveLength(12);
+    expect(doc.querySelector('#ev3 a[href*="wikipedia.org"]')).toBeNull();
   } finally {
     await window.happyDOM.abort();
   }
