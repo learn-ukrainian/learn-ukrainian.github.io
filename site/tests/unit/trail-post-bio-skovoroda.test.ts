@@ -204,7 +204,7 @@ test('Skovoroda HTML and Markdown cite public sources without corpus IDs or rese
     Markdown: markdown,
   })) {
     expect(content, format).toContain('Що залишилося невідомим');
-    expect(content, format).toContain('Джерела словника');
+    expect(content, format).not.toContain('Джерела словника');
     expect(content, format).toContain('лист 9, с. 233–234');
     expect(content, format).toContain('Про 1769 рік див. абзаци 63 і 73');
     expect(content, format).toContain('Василь Томара дякував йому за попередній лист');
@@ -222,13 +222,14 @@ test('Skovoroda HTML and Markdown cite public sources without corpus IDs or rese
 });
 
 test('entry without exercises is accepted by schema, renders without practice fold or dead index link, and initializes reader without crashing (defect class: entry_without_exercises_rejected_or_crashes_reader)', async () => {
-  expect(story.exercises).toBeUndefined();
-  expect(() => validateReferences(story)).not.toThrow();
+  const withoutExercises = storySchema.parse({ ...original, exercises: undefined });
+  expect(withoutExercises.exercises).toBeUndefined();
+  expect(() => validateReferences(withoutExercises)).not.toThrow();
   expect(() => storySchema.parse({ ...original, exercises: [] })).toThrow();
 
   const container = await AstroContainer.create();
   const html = await container.renderToString(PersonPage as any, {
-    props: { story },
+    props: { story: withoutExercises },
   });
   const win = parseHtml(html);
   const doc = win.document;
@@ -316,7 +317,7 @@ test('Hryhorii Skovoroda prose, fact-check repairs, maps, glossary, years and so
   expect(story.family.list).toHaveLength(8);
   expect(story.world).toHaveLength(3);
   expect(story.witness).toHaveLength(9);
-  expect(story.sources.map((s) => s.id)).toEqual(['ev0', 'ev1', 'ev2', 'dc', 'credit']);
+  expect(story.sources.map((s) => s.id)).toEqual(['ev0', 'ev1', 'ev2', 'credit']);
   expect(story.pictures).toHaveLength(3);
   expect(story.era).toBe('pine');
   expect(readFileSync(join(root, 'entry.json'), 'utf8')).not.toMatch(/wave\d+-/);
@@ -347,9 +348,142 @@ test('Hryhorii Skovoroda reader-visible evidence and source folds contain no OCR
     expect(plain, `${id}: stray space before comma`).not.toMatch(/\s+,/);
   }
 
-  for (const p of paragraphs) {
-    const [prefix] = (p.evidence ?? '').split('<br>');
-    expect(prefix.trim(), `p${p.n}: citation prefix ends cleanly before <br>`).toMatch(/\.$/);
+  const ev1 = story.sources.find((s) => s.id === 'ev1')!;
+  expect(ev1.body.length).toBeGreaterThan(0);
+  for (const [i, block] of ev1.body.entries()) {
+    const bodyMatch = block.match(/<p>([\s\S]*?)<\/p>/);
+    expect(bodyMatch, `ev1[${i}] has note paragraph`).not.toBeNull();
+    const [prefix] = bodyMatch![1].split('<br>');
+    expect(prefix.trim(), `ev1[${i}]: citation prefix ends cleanly before <br>`).toMatch(/\.$/);
+  }
+});
+
+test('Hryhorii Skovoroda includes open «Після розповіді» on the Danylo model with working anchors and controls (defect class: skovoroda_missing_or_broken_post_story_exercises)', async () => {
+  expect(story.exercises).toBeDefined();
+  expect(story.exercises!.length).toBeGreaterThanOrEqual(5);
+
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: { story } });
+  const win = parseHtml(html);
+  const doc = win.document;
+
+  const practice = doc.getElementById('practice');
+  expect(practice).not.toBeNull();
+  expect(doc.querySelector('#index a[href="#practice"]')).not.toBeNull();
+  expect(practice!.querySelector('p.lede')?.textContent).toContain('Правильних відповідей тут немає');
+  expect(practice!.querySelector('nav[aria-label="Три зупинки"]')).not.toBeNull();
+
+  const sections = [...practice!.querySelectorAll('section[id]')];
+  expect(sections.map((s) => s.id)).toEqual(['svit', 'fontan', 'svidok']);
+  expect(practice!.querySelector('footer')).not.toBeNull();
+
+  // Every internal fragment link inside exercises must resolve in the rendered document.
+  for (const link of [...practice!.querySelectorAll('a[href^="#"]')]) {
+    const targetId = link.getAttribute('href')!.slice(1);
+    expect(doc.getElementById(targetId), `dangling anchor #${targetId}`).not.toBeNull();
+  }
+
+  // Initialize reader with #practice present and confirm interactive exercise controls work.
+  const prev = {
+    window: globalThis.window,
+    document: globalThis.document,
+    location: globalThis.location,
+    localStorage: globalThis.localStorage,
+    matchMedia: globalThis.matchMedia,
+    getComputedStyle: globalThis.getComputedStyle,
+    requestAnimationFrame: globalThis.requestAnimationFrame,
+    addEventListener: globalThis.addEventListener,
+    innerHeight: globalThis.innerHeight,
+    HTMLDetailsElement: globalThis.HTMLDetailsElement,
+  };
+  try {
+    Object.assign(globalThis, {
+      window: win,
+      document: doc,
+      location: win.location,
+      localStorage: win.localStorage,
+      matchMedia: () => ({ matches: false, addEventListener: () => {} }),
+      getComputedStyle: () => ({ scrollPaddingTop: '82px' }),
+      requestAnimationFrame: (cb: () => void) => {
+        cb();
+        return 0;
+      },
+      addEventListener: () => {},
+      innerHeight: 850,
+      HTMLDetailsElement: win.HTMLDetailsElement,
+    });
+    const { initReader } = await import('../../src/trail-post/shell/reader');
+    expect(() => initReader()).not.toThrow();
+    expect(doc.getElementById('svit-after')?.hasAttribute('hidden')).toBe(true);
+    expect(doc.getElementById('fontan-end')?.hasAttribute('hidden')).toBe(true);
+    (doc.querySelector('#svit .card') as unknown as { click(): void } | null)?.click();
+    expect(doc.getElementById('svit-after')?.hasAttribute('hidden')).toBe(false);
+    (
+      doc.querySelector('#fontan [data-for="f-voc"]') as unknown as { click(): void } | null
+    )?.click();
+    expect(doc.getElementById('f-voc')?.hasAttribute('hidden')).toBe(false);
+    expect(doc.getElementById('fontan-end')?.hasAttribute('hidden')).toBe(false);
+  } finally {
+    Object.assign(globalThis, prev);
+  }
+});
+
+test('Hryhorii Skovoroda removes the «Джерела словника» verification dump while keeping per-word glossary sources (defect class: skovoroda_dictionary_verification_dump_reintroduced)', () => {
+  expect(story.sources.some((s) => s.id === 'dc')).toBe(false);
+  expect(story.sources.some((s) => /Джерела словника/i.test(s.title))).toBe(false);
+  expect(story.glossary).toHaveLength(22);
+  for (const item of story.glossary) {
+    expect(item.source.trim().length, `glossary source for ${item.word}`).toBeGreaterThan(0);
+  }
+});
+
+test('Hryhorii Skovoroda glossary carries ULIF-verified U+0301 stress on every polysyllabic headword (defect class: skovoroda_unstressed_polysyllabic_glossary_headwords)', () => {
+  const vowelRe = /[аеєиіїоуюя]/giu;
+  const polysyllabic = story.glossary.filter((item) =>
+    item.word
+      .split(',')
+      .some((variant) => (variant.match(vowelRe) ?? []).length > 1),
+  );
+  expect(polysyllabic).toHaveLength(17);
+  for (const item of polysyllabic) {
+    for (const variant of item.word.split(',').map((v) => v.trim())) {
+      expect(variant, `missing U+0301 stress in ${item.word}`).toContain('\u0301');
+    }
+  }
+  expect(story.glossary.map((item) => item.word)).toContain('не\u0301біж, небі\u0301ж');
+});
+
+test('Hryhorii Skovoroda renders «Що залишилося невідомим» as a list and merges adjacent duplicate notes into ranges with clean typography (defect class: skovoroda_unknown_not_list_or_unmerged_duplicate_notes)', async () => {
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: { story } });
+  const doc = parseHtml(html).document;
+
+  const openInside = doc.querySelector('#open .inside');
+  expect(openInside?.querySelector('ul')).not.toBeNull();
+  expect(openInside?.querySelectorAll('ul > li')).toHaveLength(18);
+  expect(openInside?.querySelectorAll(':scope > p')).toHaveLength(0);
+
+  const paragraphs = story.chapters.flatMap((chapter) => chapter.paragraphs);
+  expect(paragraphs.every((p) => p.evidence === undefined && Boolean(p.evidenceRefs?.length))).toBe(
+    true,
+  );
+  const refFor = (n: number) => paragraphs.find((p) => p.n === n)?.evidenceRefs;
+  expect([refFor(3), refFor(4), refFor(5)]).toEqual([['3-5'], ['3-5'], ['3-5']]);
+  expect([refFor(27), refFor(28)]).toEqual([['27-28'], ['27-28']]);
+  expect([refFor(91), refFor(92), refFor(93)]).toEqual([['91-93'], ['91-93'], ['91-93']]);
+  expect([refFor(137), refFor(138)]).toEqual([['137-138'], ['137-138']]);
+
+  const ev1 = story.sources.find((s) => s.id === 'ev1')!;
+  expect(ev1.body).toHaveLength(133);
+  const stripNoteBody = (block: string) =>
+    block
+      .replace(/^<div[^>]*><span class="back">[\s\S]*?<\/span><p><strong>[^<]*<\/strong>\s*/, '')
+      .replace(/<\/p><\/div>$/, '');
+  for (let i = 1; i < ev1.body.length; i += 1) {
+    expect(
+      stripNoteBody(ev1.body[i]),
+      `adjacent duplicate ev1 notes at ${i - 1} and ${i}`,
+    ).not.toBe(stripNoteBody(ev1.body[i - 1]));
   }
 });
 
