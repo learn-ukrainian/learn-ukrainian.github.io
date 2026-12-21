@@ -1,170 +1,587 @@
 {
   "violations": [
-    {"slug":"danylo-romanovych","check":"empty-family-note","detail":"family.beside: Данило"},
-    {"slug":"danylo-romanovych","check":"straight-typography","detail":"pictures.portal.alt | apostrophe | білокам'яні"},
-    {"slug":"danylo-romanovych","check":"straight-typography","detail":"pictures.portal.caption | apostrophe | білокам'яні"},
-    {"slug":"danylo-romanovych","check":"straight-typography","detail":"pictures.portal.credit | apostrophe | білокам'яні"},
-    {"slug":"danylo-romanovych","check":"verification-dump","detail":"sources.ev8 (Мовні джерела): morphology-check table"},
-    {"slug":"hryhorii-skovoroda","check":"missing-exercises","detail":"missing or empty exercises («Після розповіді»)"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.100.evidence | apostrophe | дев'ятнадцяти"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.100.evidence | apostrophe | п'ять"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.11.evidence | quote | \"Ідолу"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.126.evidence | apostrophe | дев'ятнадцяти"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.126.evidence | apostrophe | п'ять"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.128.evidence | apostrophe | полум'я"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.131.evidence | apostrophe | довір'я"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.21.evidence | apostrophe | прислів'я"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.24.evidence | apostrophe | обов'язки"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.27.evidence | quote | \"Вибач, мій пане! Мені тебе шкода!\""},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.28.evidence | quote | \"Вибач, мій пане! Мені тебе шкода!\""},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.29.evidence | apostrophe | любов'ю"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.53.evidence | apostrophe | кур'єрами"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.73.evidence | apostrophe | злослів'я"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.73.evidence | apostrophe | злослів'ям"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.73.evidence | apostrophe | м'яса"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.96.evidence | apostrophe | ім'ям"},
-    {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.97.evidence | apostrophe | дев'ятнадцяти"},
-    {"slug":"hryhorii-skovoroda","check":"unknown-not-list","detail":"unknown field rendered as plain paragraphs instead of a list"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"барильце"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"жменя"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"жупан"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"знемогтися"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"небіж"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"оправити"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"орач"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"пазуха"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"пасіка"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"первісток"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"поетика"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"попервах"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"півчий"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"родовід"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"свита"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"чернець"},
-    {"slug":"hryhorii-skovoroda","check":"unstressed-glossary-word","detail":"чеснота"},
-    {"slug":"hryhorii-skovoroda","check":"verification-dump","detail":"sources.dc (Джерела словника): dictionary-excerpt list"},
-    {"slug":"ivan-franko","check":"all-stops-approximate","detail":"all 55 map stops flagged approximate"},
-    {"slug":"ivan-franko","check":"duplicate-section-heading","detail":"## Джерела | Світлини · Wikimedia Commons (×2)"},
-    {"slug":"ivan-franko","check":"stale-transition-note","detail":"sources.ev2 (Одне речення і перехід): names «Василь Стус» instead of «Олена Степанів»"},
-    {"slug":"ivan-franko","check":"straight-typography","detail":"sources.ev1#e16 | quote | \"Громади\""},
-    {"slug":"ivan-franko","check":"verification-dump","detail":"sources.updates (Родина, карта, світлини й словник): dictionary-excerpt list"},
-    {"slug":"ivan-franko","check":"wikipedia-without-reason","detail":"sources.ev0 (У) | https://uk.wikipedia.org/wiki/%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D0%BE_%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D0%BA%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.11.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.12.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.13.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.24.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.25.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.25.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.26.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.31.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.32.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.42.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.44.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.45.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.5.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.76.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.8.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.80.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.83.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.88.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"p.90.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-person1 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-person6 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-place1 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-place2 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-witness3 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-year1 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"ivan-sirko","check":"wikipedia-without-reason","detail":"sources.ev2#ref-year6 | https://uk.wikipedia.org/wiki/Іван_Сірко"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"артилерія"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"багнет"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"дружба"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"жовнір"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"мряка"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"нічичирк"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"однострій"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"палітурниця"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"припадковий"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"розписка"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"сотник"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"сотня"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"співаник"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"хорунжа"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"хорунжий"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"четар"},
-    {"slug":"olena-stepaniv","check":"unstressed-glossary-word","detail":"чота"},
-    {"slug":"olena-stepaniv","check":"wikipedia-without-reason","detail":"sources.ev3 (Вольськ) | https://uk.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D1%8C%D1%81%D1%8C%D0%BA"},
-    {"slug":"olena-stepaniv","check":"wikipedia-without-reason","detail":"sources.ev3 (Гапаранда) | https://uk.wikipedia.org/wiki/%D0%93%D0%B0%D0%BF%D0%B0%D1%80%D0%B0%D0%BD%D0%B4%D0%B0"},
-    {"slug":"olena-stepaniv","check":"wikipedia-without-reason","detail":"sources.ev3 (Збруч) | https://uk.wikipedia.org/wiki/%D0%97%D0%B1%D1%80%D1%83%D1%87"},
-    {"slug":"olena-stepaniv","check":"wikipedia-without-reason","detail":"sources.ev3 (Київ) | https://uk.wikipedia.org/wiki/%D0%9A%D0%B8%D1%97%D0%B2"},
-    {"slug":"olena-stepaniv","check":"wikipedia-without-reason","detail":"sources.ev3 (Маківка) | https://uk.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BA%D1%96%D0%B2%D0%BA%D0%B0_(%D0%B3%D0%BE%D1%80%D0%B0)"},
-    {"slug":"olena-stepaniv","check":"wikipedia-without-reason","detail":"sources.ev3 (Свалява) | https://uk.wikipedia.org/wiki/%D0%A1%D0%B2%D0%B0%D0%BB%D1%8F%D0%B2%D0%B0"},
-    {"slug":"olena-stepaniv","check":"wikipedia-without-reason","detail":"sources.ev3 (Старокостянтинів) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%BA%D0%BE%D1%81%D1%82%D1%8F%D0%BD%D1%82%D0%B8%D0%BD%D1%96%D0%B2"},
-    {"slug":"olena-stepaniv","check":"wikipedia-without-reason","detail":"sources.ev3 (Ходорів) | https://uk.wikipedia.org/wiki/%D0%A5%D0%BE%D0%B4%D0%BE%D1%80%D1%96%D0%B2"},
-    {"slug":"vasyl-stus","check":"all-stops-approximate","detail":"all 38 map stops flagged approximate"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e20 | apostrophe | В'ячеслав"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e37 | quote | \"ж\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e37 | quote | \"р\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e40 | apostrophe | в'язниці"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e44 | quote | \"Татусю, до побачення!\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e45 | quote | \"вахта\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e57 | quote | \"Спорт\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e78 | apostrophe | Лук'яненко"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e78 | quote | \"Ахи!\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e78 | quote | \"Василю, здоров!\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e82 | apostrophe | в'язня"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e82 | apostrophe | ув'язнення"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e86 | apostrophe | зв'язку"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e86 | quote | \"у"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e88 | quote | \"Це тато\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev1#e91 | quote | \"націоналістичні\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev4 (М3.) | apostrophe | пам'ятника"},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev5 (З8.) | quote | \"відбою\""},
-    {"slug":"vasyl-stus","check":"straight-typography","detail":"sources.ev8#e88a | quote | \"Северное\""},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"благовість"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"вахта"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"віко"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"дисидент"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"домовина"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"келія"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"клопотання"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"навшпиньки"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"нари"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"сльотавий"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"стрижень"},
-    {"slug":"vasyl-stus","check":"unstressed-glossary-word","detail":"трутень"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev0 (В) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev1#e13 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev1#e25 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev1#e4 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev1#e43 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev1#e52 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev1#e54 | https://uk.wikipedia.org/wiki/%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%93%D0%B5%D0%BB%D1%8C%D1%81%D1%96%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%B3%D1%80%D1%83%D0%BF%D0%B0"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev4 (М1.) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev4 (М2.) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"vasyl-stus","check":"wikipedia-without-reason","detail":"sources.ev4 (М3.) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"},
-    {"slug":"viktoriia-amelina","check":"duplicate-section-heading","detail":"### Карта (×2)"},
-    {"slug":"viktoriia-amelina","check":"verification-dump","detail":"sources.lex (Словник): dictionary-excerpt list"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.ev0#ref15 | https://uk.wikipedia.org/wiki/Амеліна_Вікторія_Юріївна"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.ev0#ref16 | https://uk.wikipedia.org/wiki/Вакуленко_Володимир_Володимирович"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.ev0#ref17 | https://uk.wikipedia.org/w/index.php?oldid=48988516"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.ev0#ref18 | https://uk.wikipedia.org/wiki/Розстріляне_відродження"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.ev0#ref19 | https://uk.wikipedia.org/wiki/Слобідська_Україна"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Ізюм) | https://uk.wikipedia.org/wiki/Ізюм"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Бостон) | https://uk.wikipedia.org/wiki/Бостон"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Дніпро) | https://uk.wikipedia.org/wiki/Дніпро_%28місто%29"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Донецьк) | https://uk.wikipedia.org/wiki/Донецьк"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Капитолівка) | https://uk.wikipedia.org/wiki/Капитолівка"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Київ) | https://uk.wikipedia.org/wiki/Київ"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Краматорськ) | https://uk.wikipedia.org/wiki/Краматорськ"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Луганськ) | https://uk.wikipedia.org/wiki/Луганськ"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Львів) | https://uk.wikipedia.org/wiki/Львів"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Нью-Йорк · Донеччина) | https://uk.wikipedia.org/wiki/Нью-Йорк_%28селище%29"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Нью-Йорк · США) | https://uk.wikipedia.org/wiki/Нью-Йорк"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Слов’янськ) | https://uk.wikipedia.org/wiki/Слов%27янськ"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Франкфурт) | https://uk.wikipedia.org/wiki/Франкфурт-на-Майні"},
-    {"slug":"viktoriia-amelina","check":"wikipedia-without-reason","detail":"sources.geog (Харків) | https://uk.wikipedia.org/wiki/Харків"}
+    {
+      "slug": "danylo-romanovych",
+      "check": "empty-family-note",
+      "detail": "family.beside: Данило"
+    },
+    {
+      "slug": "danylo-romanovych",
+      "check": "straight-typography",
+      "detail": "pictures.portal.alt | apostrophe | білокам'яні"
+    },
+    {
+      "slug": "danylo-romanovych",
+      "check": "straight-typography",
+      "detail": "pictures.portal.caption | apostrophe | білокам'яні"
+    },
+    {
+      "slug": "danylo-romanovych",
+      "check": "straight-typography",
+      "detail": "pictures.portal.credit | apostrophe | білокам'яні"
+    },
+    {
+      "slug": "danylo-romanovych",
+      "check": "verification-dump",
+      "detail": "sources.ev8 (Мовні джерела): morphology-check table"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "missing-exercises",
+      "detail": "missing or empty exercises («Після розповіді»)"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.100.evidence | apostrophe | дев'ятнадцяти"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.100.evidence | apostrophe | п'ять"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.11.evidence | quote | \"Ідолу"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.126.evidence | apostrophe | дев'ятнадцяти"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.126.evidence | apostrophe | п'ять"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.128.evidence | apostrophe | полум'я"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.131.evidence | apostrophe | довір'я"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.21.evidence | apostrophe | прислів'я"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.24.evidence | apostrophe | обов'язки"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.27.evidence | quote | \"Вибач, мій пане! Мені тебе шкода!\""
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.28.evidence | quote | \"Вибач, мій пане! Мені тебе шкода!\""
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.29.evidence | apostrophe | любов'ю"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.53.evidence | apostrophe | кур'єрами"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.73.evidence | apostrophe | злослів'я"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.73.evidence | apostrophe | злослів'ям"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.73.evidence | apostrophe | м'яса"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.96.evidence | apostrophe | ім'ям"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "straight-typography",
+      "detail": "p.97.evidence | apostrophe | дев'ятнадцяти"
+    },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "unknown-not-list",
+      "detail": "unknown field rendered as plain paragraphs instead of a list"
+    },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "барильце" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "жменя" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "жупан" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "знемогтися" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "небіж" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "оправити" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "орач" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "пазуха" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "пасіка" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "первісток" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "поетика" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "попервах" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "півчий" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "родовід" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "свита" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "чернець" },
+    { "slug": "hryhorii-skovoroda", "check": "unstressed-glossary-word", "detail": "чеснота" },
+    {
+      "slug": "hryhorii-skovoroda",
+      "check": "verification-dump",
+      "detail": "sources.dc (Джерела словника): dictionary-excerpt list"
+    },
+    {
+      "slug": "ivan-franko",
+      "check": "all-stops-approximate",
+      "detail": "all 55 map stops flagged approximate"
+    },
+    {
+      "slug": "ivan-franko",
+      "check": "duplicate-section-heading",
+      "detail": "## Джерела | Світлини · Wikimedia Commons (×2)"
+    },
+    {
+      "slug": "ivan-franko",
+      "check": "stale-transition-note",
+      "detail": "sources.ev2 (Одне речення і перехід): names «Василь Стус» instead of «Олена Степанів»"
+    },
+    {
+      "slug": "ivan-franko",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e16 | quote | \"Громади\""
+    },
+    {
+      "slug": "ivan-franko",
+      "check": "verification-dump",
+      "detail": "sources.updates (Родина, карта, світлини й словник): dictionary-excerpt list"
+    },
+    {
+      "slug": "ivan-franko",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev0 (У) | https://uk.wikipedia.org/wiki/%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D0%BE_%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D0%BA%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.11.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.12.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.13.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.24.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.25.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.25.evidence | https://uk.wikipedia.org/wiki/Чортомлицька_Січ"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.26.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.31.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.32.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.42.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.44.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.45.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.5.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.76.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.8.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.80.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.83.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.88.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "p.90.evidence | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev2#ref-person1 | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev2#ref-person6 | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev2#ref-place1 | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev2#ref-place2 | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev2#ref-witness3 | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev2#ref-year1 | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "ivan-sirko",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev2#ref-year6 | https://uk.wikipedia.org/wiki/Іван_Сірко"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "all-stops-approximate",
+      "detail": "all 38 map stops flagged approximate"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e20 | apostrophe | В'ячеслав"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e37 | quote | \"ж\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e37 | quote | \"р\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e40 | apostrophe | в'язниці"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e44 | quote | \"Татусю, до побачення!\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e45 | quote | \"вахта\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e57 | quote | \"Спорт\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e78 | apostrophe | Лук'яненко"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e78 | quote | \"Ахи!\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e78 | quote | \"Василю, здоров!\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e82 | apostrophe | в'язня"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e82 | apostrophe | ув'язнення"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e86 | apostrophe | зв'язку"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e86 | quote | \"у"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e88 | quote | \"Це тато\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev1#e91 | quote | \"націоналістичні\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev4 (М3.) | apostrophe | пам'ятника"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev5 (З8.) | quote | \"відбою\""
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "straight-typography",
+      "detail": "sources.ev8#e88a | quote | \"Северное\""
+    },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "благовість" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "вахта" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "віко" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "дисидент" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "домовина" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "келія" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "клопотання" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "навшпиньки" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "нари" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "сльотавий" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "стрижень" },
+    { "slug": "vasyl-stus", "check": "unstressed-glossary-word", "detail": "трутень" },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev0 (В) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev1#e13 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev1#e25 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev1#e4 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev1#e43 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev1#e52 | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev1#e54 | https://uk.wikipedia.org/wiki/%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%93%D0%B5%D0%BB%D1%8C%D1%81%D1%96%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%B3%D1%80%D1%83%D0%BF%D0%B0"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev4 (М1.) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev4 (М2.) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "vasyl-stus",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev4 (М3.) | https://uk.wikipedia.org/wiki/%D0%A1%D1%82%D1%83%D1%81_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "duplicate-section-heading",
+      "detail": "### Карта (×2)"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "verification-dump",
+      "detail": "sources.lex (Словник): dictionary-excerpt list"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev0#ref15 | https://uk.wikipedia.org/wiki/Амеліна_Вікторія_Юріївна"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev0#ref16 | https://uk.wikipedia.org/wiki/Вакуленко_Володимир_Володимирович"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev0#ref17 | https://uk.wikipedia.org/w/index.php?oldid=48988516"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev0#ref18 | https://uk.wikipedia.org/wiki/Розстріляне_відродження"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.ev0#ref19 | https://uk.wikipedia.org/wiki/Слобідська_Україна"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Ізюм) | https://uk.wikipedia.org/wiki/Ізюм"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Бостон) | https://uk.wikipedia.org/wiki/Бостон"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Дніпро) | https://uk.wikipedia.org/wiki/Дніпро_%28місто%29"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Донецьк) | https://uk.wikipedia.org/wiki/Донецьк"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Капитолівка) | https://uk.wikipedia.org/wiki/Капитолівка"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Київ) | https://uk.wikipedia.org/wiki/Київ"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Краматорськ) | https://uk.wikipedia.org/wiki/Краматорськ"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Луганськ) | https://uk.wikipedia.org/wiki/Луганськ"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Львів) | https://uk.wikipedia.org/wiki/Львів"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Нью-Йорк · Донеччина) | https://uk.wikipedia.org/wiki/Нью-Йорк_%28селище%29"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Нью-Йорк · США) | https://uk.wikipedia.org/wiki/Нью-Йорк"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Слов’янськ) | https://uk.wikipedia.org/wiki/Слов%27янськ"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Франкфурт) | https://uk.wikipedia.org/wiki/Франкфурт-на-Майні"
+    },
+    {
+      "slug": "viktoriia-amelina",
+      "check": "wikipedia-without-reason",
+      "detail": "sources.geog (Харків) | https://uk.wikipedia.org/wiki/Харків"
+    }
   ],
-  "stressExemptions": [],
+  "stressExemptions": [
+    {
+      "slug": "olena-stepaniv",
+      "word": "хорунжа",
+      "reason": "ULIF has no feminine headword; VESUM attests the noun and stress comes only from fallback trie (verified in #14144)"
+    }
+  ],
   "wikipediaReasons": [],
   "approxStopsReasons": []
 }
