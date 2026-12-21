@@ -664,7 +664,7 @@ for (const width of [390, 1440]) {
   });
 }
 
-test('glossary word buttons never orphan immediately following closing punctuation onto a new line at 390px (defect class: bio_orphaned_punctuation_after_glossary_word)', async ({
+test('glossary word buttons never orphan adjacent opening or closing punctuation onto another line at 390px (defect class: bio_orphaned_punctuation_around_glossary_word)', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 900 });
@@ -672,51 +672,87 @@ test('glossary word buttons never orphan immediately following closing punctuati
   expect(entries.length).toBeGreaterThan(0);
 
   let checkedBounds = 0;
+  let checkedOpeningBounds = 0;
   for (const entry of entries) {
     await page.goto(`/bio/${entry.slug}/`);
     await page.evaluate(() => document.fonts.ready);
 
     const result = await page.evaluate(() => {
       const violations: string[] = [];
+      let openingBoundCount = 0;
       const bounds = [...document.querySelectorAll<HTMLElement>('.word-bound')];
       for (const bound of bounds) {
         const button = bound.querySelector<HTMLElement>('button.word');
         if (!button) continue;
+        const openNode = button.previousSibling;
+        const hasOpen =
+          openNode?.nodeType === Node.TEXT_NODE && Boolean(openNode.textContent?.length);
         const punctNode = button.nextSibling;
-        if (!punctNode || punctNode.nodeType !== Node.TEXT_NODE || !punctNode.textContent) {
-          violations.push(`missing trailing punctuation text node in "${bound.textContent}"`);
+        const hasPunct =
+          punctNode?.nodeType === Node.TEXT_NODE && Boolean(punctNode.textContent?.length);
+        if (!hasOpen && !hasPunct) {
+          violations.push(`missing adjacent punctuation text node in "${bound.textContent}"`);
           continue;
         }
         const btnRange = document.createRange();
         btnRange.selectNodeContents(button);
         const btnRects = [...btnRange.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
-        const punctRange = document.createRange();
-        punctRange.selectNodeContents(punctNode);
-        const punctRects = [...punctRange.getClientRects()].filter(
-          (r) => r.width > 0 && r.height > 0,
-        );
-        if (!btnRects.length || !punctRects.length) continue;
-        const lastBtn = btnRects[btnRects.length - 1];
-        const firstPunct = punctRects[0];
-        if (Math.abs(firstPunct.top - lastBtn.top) > lastBtn.height * 0.5) {
-          violations.push(
-            `orphaned punctuation "${punctNode.textContent}" after "${button.textContent}" (btn top=${lastBtn.top.toFixed(1)}, punct top=${firstPunct.top.toFixed(1)})`,
+        if (!btnRects.length) continue;
+
+        if (hasOpen && openNode) {
+          openingBoundCount++;
+          const openRange = document.createRange();
+          openRange.selectNodeContents(openNode);
+          const openRects = [...openRange.getClientRects()].filter(
+            (r) => r.width > 0 && r.height > 0,
           );
+          if (openRects.length) {
+            const firstBtn = btnRects[0];
+            const lastOpen = openRects[openRects.length - 1];
+            if (Math.abs(lastOpen.top - firstBtn.top) > firstBtn.height * 0.5) {
+              violations.push(
+                `orphaned opening punctuation "${openNode.textContent}" before "${button.textContent}" (open top=${lastOpen.top.toFixed(1)}, btn top=${firstBtn.top.toFixed(1)})`,
+              );
+            }
+          }
+        }
+        if (hasPunct && punctNode) {
+          const punctRange = document.createRange();
+          punctRange.selectNodeContents(punctNode);
+          const punctRects = [...punctRange.getClientRects()].filter(
+            (r) => r.width > 0 && r.height > 0,
+          );
+          if (punctRects.length) {
+            const lastBtn = btnRects[btnRects.length - 1];
+            const firstPunct = punctRects[0];
+            if (Math.abs(firstPunct.top - lastBtn.top) > lastBtn.height * 0.5) {
+              violations.push(
+                `orphaned trailing punctuation "${punctNode.textContent}" after "${button.textContent}" (btn top=${lastBtn.top.toFixed(1)}, punct top=${firstPunct.top.toFixed(1)})`,
+              );
+            }
+          }
         }
       }
-      // Also guard against any bare button.word directly followed by closing punctuation in text.
+      // Guard against any bare button.word adjacent to opening or closing punctuation outside .word-bound.
       const bareViolations: string[] = [];
       for (const button of document.querySelectorAll<HTMLElement>('button.word')) {
-        if (button.parentElement?.classList.contains('word-bound')) continue;
-        const next = button.nextSibling;
+        const inBound = Boolean(button.parentElement?.classList.contains('word-bound'));
+        const prev = inBound ? button.parentElement!.previousSibling : button.previousSibling;
+        if (prev?.nodeType === Node.TEXT_NODE && /[«(\[„“]+$/.test(prev.textContent ?? '')) {
+          bareViolations.push(
+            `unwrapped opening punctuation before "${button.textContent}": "${(prev.textContent ?? '').slice(-10)}"`,
+          );
+        }
+        const next = inBound ? button.parentElement!.nextSibling : button.nextSibling;
         if (next?.nodeType === Node.TEXT_NODE && /^[,.;:!?…»)\]]/.test(next.textContent ?? '')) {
           bareViolations.push(
-            `unwrapped punctuation after "${button.textContent}": "${(next.textContent ?? '').slice(0, 10)}"`,
+            `unwrapped trailing punctuation after "${button.textContent}": "${(next.textContent ?? '').slice(0, 10)}"`,
           );
         }
       }
       return {
         boundCount: bounds.length,
+        openingBoundCount,
         violations,
         bareViolations,
         scrollWidth: document.documentElement.scrollWidth,
@@ -724,11 +760,13 @@ test('glossary word buttons never orphan immediately following closing punctuati
     });
 
     checkedBounds += result.boundCount;
+    checkedOpeningBounds += result.openingBoundCount;
     expect(result.violations, `${entry.slug} orphaned punctuation`).toEqual([]);
     expect(result.bareViolations, `${entry.slug} unwrapped punctuation`).toEqual([]);
     expect(result.scrollWidth, `${entry.slug} 390px horizontal overflow`).toBe(390);
   }
   expect(checkedBounds).toBeGreaterThan(50);
+  expect(checkedOpeningBounds).toBeGreaterThanOrEqual(3);
 });
 
 for (const width of [390, 1440]) {
@@ -801,6 +839,322 @@ for (const width of [390, 1440]) {
       expect(report.fnCount, slug).toBeGreaterThan(0);
       expect(report.issues, `${slug} .fn issues at ${width}px`).toEqual([]);
       expect(report.scrollWidth, `${slug} scrollWidth at ${width}px`).toBe(width);
+    }
+  });
+}
+
+test('«Після розповіді» cards, tabs, and nav never clip or overlap at 390x844 and show expandability affordance (defect class: bio_practice_cards_tabs_clip_overlap_or_missing_affordance)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const slug of [
+    'danylo-romanovych',
+    'hryhorii-skovoroda',
+    'viktoriia-amelina',
+    'vasyl-stus',
+    'ivan-sirko',
+  ]) {
+    await page.goto(`/bio/${slug}/`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#practice > summary').click();
+    await expect(page.locator('#practice')).toHaveAttribute('open', '');
+
+    // Verify nav links stack uniformly on 390px (bold title above subtitle).
+    const navIssues = await page.evaluate(() => {
+      const issues: string[] = [];
+      for (const link of document.querySelectorAll<HTMLElement>('#practice nav a')) {
+        const b = link.querySelector('b')?.getBoundingClientRect();
+        const span = link.querySelector('span')?.getBoundingClientRect();
+        if (b && span && span.top < b.bottom - 1) {
+          issues.push(`nav link subtitle not stacked below title: "${link.textContent?.trim()}"`);
+        }
+      }
+      return issues;
+    });
+    expect(navIssues, `${slug} #practice nav stacking`).toEqual([]);
+
+    // Click through visible tab groups and card pickers, checking card affordance and zero clipping/overlap.
+    const tabGroups = page.locator('#practice [data-tabs]');
+    for (let g = 0; g < (await tabGroups.count()); g++) {
+      const tabs = tabGroups.nth(g).locator('[role=tab]');
+      for (let t = 0; t < (await tabs.count()); t++) {
+        await tabs.nth(t).click();
+        const picks = tabGroups.nth(g).locator('[data-pick]:visible');
+        for (let pk = 0; pk < (await picks.count()); pk++) {
+          const cards = picks.nth(pk).locator('.card:visible');
+          for (let c = 0; c < (await cards.count()); c++) {
+            await cards.nth(c).click();
+          }
+        }
+      }
+    }
+
+    const pickGroups = page.locator('#practice [data-pick]:visible');
+    for (let g = 0; g < (await pickGroups.count()); g++) {
+      const cards = pickGroups.nth(g).locator('.card:visible');
+      for (let c = 0; c < (await cards.count()); c++) {
+        await cards.nth(c).click();
+        const issues = await pickGroups.nth(g).evaluate((el) => {
+          const out: string[] = [];
+          const sheet = el.closest('.sheet')?.getBoundingClientRect();
+          const cells = [...el.querySelectorAll<HTMLElement>(':scope > .cell')];
+          for (let i = 0; i < cells.length; i++) {
+            const cr = cells[i].getBoundingClientRect();
+            const btn = cells[i].querySelector<HTMLElement>('.card');
+            if (btn) {
+              if (btn.scrollHeight > btn.clientHeight + 2) {
+                out.push(`card ${i} clipped vertically`);
+              }
+              const cue = getComputedStyle(btn, '::after').content;
+              if (!cue || cue === 'none' || cue === '""') {
+                out.push(`card ${i} missing expandability cue`);
+              }
+            }
+            if (sheet && cr.bottom > sheet.bottom + 1) {
+              out.push(`cell ${i} exceeds sheet bottom`);
+            }
+            if (i > 0) {
+              const prev = cells[i - 1].getBoundingClientRect();
+              if (cr.top < prev.bottom - 1) {
+                out.push(`cell ${i} overlaps cell ${i - 1}`);
+              }
+            }
+          }
+          return out;
+        });
+        expect(issues, `${slug} pick group ${g} card ${c}`).toEqual([]);
+      }
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      `${slug} 390px overflow with #practice open`,
+    ).toBe(390);
+  }
+});
+
+for (const [width, height] of [
+  [390, 844],
+  [1280, 900],
+] as const) {
+  test(`timeline diamonds, media records, headings, family tree, paragraph spacing, and sources render cleanly at ${width}x${height} (defect class: bio_shared_template_geometry_or_hierarchy_regression)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+
+    // 1. Timeline diamonds clearance + media records + family tree + chronology table + #sources heading on Danylo, Sirko, Stepaniv.
+    for (const slug of ['danylo-romanovych', 'ivan-sirko', 'olena-stepaniv']) {
+      await page.goto(`/bio/${slug}/`);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        document
+          .querySelectorAll('main details')
+          .forEach((d) => ((d as HTMLDetailsElement).open = true));
+      });
+
+      const report = await page.evaluate((vw) => {
+        const issues: string[] = [];
+
+        // Timeline diamonds must have positive left clearance inside #years .inside (never sliced on left edge).
+        const inside = document.querySelector<HTMLElement>('#years .inside');
+        const datesItems = [...document.querySelectorAll<HTMLElement>('#years .dates li')];
+        if (inside && datesItems.length) {
+          const insideLeft = inside.getBoundingClientRect().left;
+          for (const li of datesItems) {
+            const liRect = li.getBoundingClientRect();
+            const cs = getComputedStyle(li, '::before');
+            const beforeLeft = parseFloat(cs.left);
+            const size = parseFloat(cs.width) || 10;
+            // Rotated 45deg square extends (sqrt(2) - 1) / 2 * size (~2.1px) beyond its unrotated left edge.
+            const diamondLeft = liRect.left + beforeLeft - (Math.SQRT2 - 1) * 0.5 * size;
+            if (diamondLeft < insideLeft + 4) {
+              issues.push(
+                `timeline diamond too close to left edge: diamondLeft=${diamondLeft.toFixed(1)}, insideLeft=${insideLeft.toFixed(1)}`,
+              );
+              break;
+            }
+          }
+        }
+
+        // #media heading must match #witness/#now section heading styling (serif, non-italic, bold, same font-size).
+        const media = document.getElementById('media');
+        const now = document.getElementById('now');
+        const witness = document.getElementById('witness');
+        if (now && witness) {
+          const nowCs = getComputedStyle(now);
+          const witCs = getComputedStyle(witness);
+          if (nowCs.fontSize !== witCs.fontSize || nowCs.fontFamily !== witCs.fontFamily) {
+            issues.push(`#now style mismatch vs #witness: ${nowCs.fontSize} vs ${witCs.fontSize}`);
+          }
+          const relics = now.nextElementSibling;
+          if (relics) {
+            const gap = relics.getBoundingClientRect().top - now.getBoundingClientRect().bottom;
+            if (gap < 18) issues.push(`#now too close to .relics: gap=${gap.toFixed(1)}`);
+          }
+        }
+        if (media && witness) {
+          const mediaCs = getComputedStyle(media);
+          const witCs = getComputedStyle(witness);
+          if (mediaCs.fontStyle !== 'normal') issues.push(`#media italic: ${mediaCs.fontStyle}`);
+          if (mediaCs.fontSize !== witCs.fontSize) {
+            issues.push(`#media fontSize ${mediaCs.fontSize} !== #witness ${witCs.fontSize}`);
+          }
+          if (parseFloat(mediaCs.marginTop) < 32) {
+            issues.push(`#media marginTop too small: ${mediaCs.marginTop}`);
+          }
+        }
+
+        // .record cards must keep right padding >= 8px and never clip their trailing arrow.
+        for (const rec of document.querySelectorAll<HTMLElement>('.record')) {
+          const cs = getComputedStyle(rec);
+          const rr = rec.getBoundingClientRect();
+          if (parseFloat(cs.paddingRight) < 8) {
+            issues.push(`.record paddingRight < 8px (${cs.paddingRight})`);
+          }
+          if (rec.scrollWidth > rec.clientWidth + 1 || rr.right > vw) {
+            issues.push(
+              `.record clipped/overflowing: scrollW=${rec.scrollWidth}, clientW=${rec.clientWidth}, right=${rr.right}`,
+            );
+          }
+        }
+
+        // Family tree: distinguish main figure and separate spouse connector from children row.
+        const tree = document.querySelector<HTMLElement>('#family .tree');
+        if (tree) {
+          const selfNode = tree.querySelector<HTMLElement>('[data-self="true"]');
+          const regularNode = tree.querySelector<HTMLElement>('[data-gen="after"] a');
+          if (!selfNode) issues.push('family tree missing [data-self="true"] main figure');
+          else if (regularNode) {
+            const selfBg = getComputedStyle(selfNode).backgroundColor;
+            const regBg = getComputedStyle(regularNode).backgroundColor;
+            if (selfBg === regBg)
+              issues.push('family tree main figure not visually distinct from regular node');
+          }
+          const spouseLink = tree.querySelector<HTMLElement>(
+            '[data-relation="spouse"] .spouse-link',
+          );
+          if (!spouseLink || spouseLink.getBoundingClientRect().width < 6) {
+            issues.push('family tree missing visible spouse connector');
+          }
+        }
+
+        // No duplicate consecutive «Джерела» -> «Джерела» summary headings inside #sources.
+        const outerSrc = document.querySelector('#sources > summary')?.textContent?.trim();
+        const firstSrc = document
+          .querySelector('#sources > .inside > details > summary')
+          ?.textContent?.trim();
+        if (outerSrc && firstSrc && outerSrc === firstSrc) {
+          issues.push(`duplicate #sources summary: "${outerSrc}" -> "${firstSrc}"`);
+        }
+
+        // Chronology table on 390px: no awkward 1-char mid-word break in first column (e.g. «Найімовірніш / е, 1253»).
+        if (vw === 390) {
+          for (const td of document.querySelectorAll<HTMLElement>('#ev2 table td:first-child')) {
+            const text = td.textContent?.trim() ?? '';
+            if (text.includes('Найімовірніше')) {
+              const range = document.createRange();
+              const node = td.firstChild;
+              if (node && node.nodeType === Node.TEXT_NODE) {
+                const wordEnd =
+                  (node.textContent ?? '').indexOf('Найімовірніше') + 'Найімовірніше'.length;
+                const wordStart = (node.textContent ?? '').indexOf('Найімовірніше');
+                range.setStart(node, wordStart);
+                range.setEnd(node, wordEnd);
+                const rects = [...range.getClientRects()].filter(
+                  (r) => r.width > 0 && r.height > 0,
+                );
+                if (rects.length > 1) {
+                  issues.push(
+                    `mid-word break in #ev2 table cell "${text}" (${rects.length} line boxes)`,
+                  );
+                }
+              }
+            }
+          }
+        }
+
+        return { issues, scrollWidth: document.documentElement.scrollWidth };
+      }, width);
+
+      expect(report.issues, `${slug} at ${width}px`).toEqual([]);
+      expect(report.scrollWidth, `${slug} scrollWidth at ${width}px with folds open`).toBe(width);
+    }
+
+    // 2. Uniform chapter/post-story paragraph spacing + styled verse blocks on Skovoroda and Stus.
+    for (const slug of ['hryhorii-skovoroda', 'vasyl-stus']) {
+      await page.goto(`/bio/${slug}/`);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        document
+          .querySelectorAll('main details')
+          .forEach((d) => ((d as HTMLDetailsElement).open = true));
+      });
+
+      const spacingReport = await page.evaluate(() => {
+        const issues: string[] = [];
+        for (const ch of document.querySelectorAll<HTMLElement>('.chapter')) {
+          const pars = [...ch.querySelectorAll<HTMLElement>('.par')];
+          for (let i = 1; i < pars.length; i++) {
+            const prev = pars[i - 1];
+            const curr = pars[i];
+            if (prev.classList.contains('verse') || curr.classList.contains('verse')) continue;
+            const gap = curr.getBoundingClientRect().top - prev.getBoundingClientRect().bottom;
+            if (Math.abs(gap - 19.2) > 2) {
+              issues.push(
+                `${ch.id} uneven gap between ${prev.id} and ${curr.id}: ${gap.toFixed(1)}px`,
+              );
+              break;
+            }
+          }
+        }
+        // Check verse blocks have visible left border and left padding.
+        for (const verseP of document.querySelectorAll<HTMLElement>('.par.verse p')) {
+          const cs = getComputedStyle(verseP);
+          if (parseFloat(cs.borderLeftWidth) < 2 || parseFloat(cs.paddingLeft) < 10) {
+            issues.push(
+              `unstyled verse block: borderLeft=${cs.borderLeftWidth}, paddingLeft=${cs.paddingLeft}`,
+            );
+          }
+        }
+        return { issues, scrollWidth: document.documentElement.scrollWidth };
+      });
+
+      expect(spacingReport.issues, `${slug} spacing/verse at ${width}px`).toEqual([]);
+      expect(spacingReport.scrollWidth, `${slug} scrollWidth at ${width}px`).toBe(width);
+    }
+
+    // 3. Balanced 2-column desktop photo gallery on mixed portrait/landscape biographies.
+    if (width === 1280) {
+      for (const slug of ['viktoriia-amelina', 'vasyl-stus', 'ivan-franko']) {
+        await page.goto(`/bio/${slug}/`);
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          for (const img of document.querySelectorAll<HTMLImageElement>('.relics img')) {
+            img.loading = 'eager';
+            await img.decode().catch(() => {});
+          }
+        });
+        const galleryReport = await page.evaluate(() => {
+          const imgs = [...document.querySelectorAll<HTMLImageElement>('.relics figure img')];
+          const paired = imgs.filter((img) => {
+            const fig = img.closest('figure')!;
+            return fig.getBoundingClientRect().width < 500;
+          });
+          if (paired.length < 2) return { diff: 0, upscaled: [] };
+          const heights = paired.map((img) => img.getBoundingClientRect().height);
+          const diff = Math.max(...heights) - Math.min(...heights);
+          const upscaled = paired
+            .filter(
+              (img) => img.getBoundingClientRect().width > Number(img.getAttribute('width')) + 1,
+            )
+            .map((img) => img.src);
+          return { diff, upscaled };
+        });
+        expect(galleryReport.upscaled, `${slug} upscaled .relics images`).toEqual([]);
+        expect(
+          galleryReport.diff,
+          `${slug} paired .relics image height imbalance at 1280px`,
+        ).toBeLessThanOrEqual(45);
+      }
     }
   });
 }

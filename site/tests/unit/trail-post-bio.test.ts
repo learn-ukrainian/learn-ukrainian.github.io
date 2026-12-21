@@ -369,15 +369,24 @@ test('rendered biography HTML orders post-story sections and #index links in CTO
   }
 });
 
-test('Passage binds trailing closing punctuation to glossary word buttons without altering button text or data-word (defect class: bio_glossary_word_trailing_punctuation_detached)', async () => {
+test('Passage binds opening and trailing punctuation to glossary word buttons without altering button text or data-word (defect class: bio_glossary_word_punctuation_detached)', async () => {
   const container = await AstroContainer.create();
   const routes = getStaticPaths();
 
-  for (const [slug, parId, expectedWord, expectedBound, expectedTail] of [
-    ['ivan-sirko', 'a79', 'гетьмана', 'гетьмана,', null],
-    ['vasyl-stus', 'a40', 'трутнів', 'трутнів.', null],
-    ['vasyl-stus', 'a58', 'вахти', 'вахти,', null],
-    ['ivan-franko', 'a87', 'Накладом Ольги Франко', 'Накладом Ольги Франко».', 'Франко'],
+  for (const [slug, parId, expectedWord, expectedBound, expectedHead, expectedTail] of [
+    ['ivan-sirko', 'a79', 'гетьмана', 'гетьмана,', null, null],
+    ['vasyl-stus', 'a40', 'трутнів', 'трутнів.', null, null],
+    ['vasyl-stus', 'a58', 'вахти', 'вахти,', null, null],
+    ['danylo-romanovych', 'a50', 'Рать', '«Рать', null, null],
+    ['olena-stepaniv', 'a173', 'Хорунжий', '«Хорунжий', null, null],
+    [
+      'ivan-franko',
+      'a87',
+      'Накладом Ольги Франко',
+      '«Накладом Ольги Франко».',
+      'Накладом',
+      'Франко',
+    ],
   ] as const) {
     const route = routes.find((r) => r.params.person === slug);
     expect(route, `missing route for ${slug}`).toBeDefined();
@@ -394,12 +403,71 @@ test('Passage binds trailing closing punctuation to glossary word buttons withou
       const button = bound!.querySelector('button.word');
       expect(button?.textContent).toBe(expectedWord);
       expect(button?.getAttribute('data-word')).toMatch(/^\d+$/);
-      if (expectedTail) {
+      if (expectedHead || expectedTail) {
         expect(bound!.classList.contains('word-bound-wrap')).toBe(true);
-        expect(button?.querySelector('.word-tail')?.textContent).toBe(expectedTail);
+        if (expectedHead) {
+          expect(button?.querySelector('.word-head')?.textContent).toBe(expectedHead);
+        }
+        if (expectedTail) {
+          expect(button?.querySelector('.word-tail')?.textContent).toBe(expectedTail);
+        }
       } else {
         expect(bound!.classList.contains('word-bound-wrap')).toBe(false);
       }
+    } finally {
+      await win.happyDOM.abort();
+    }
+  }
+});
+
+test('rendered #sources disclosure avoids consecutive duplicate «Джерела» summary headings while preserving #ev0 and anchors (defect class: bio_sources_duplicate_consecutive_heading)', async () => {
+  const container = await AstroContainer.create();
+  const routes = getStaticPaths();
+
+  for (const route of routes) {
+    const html = await container.renderToString(PersonPage as any, { props: route.props });
+    const win = new Window();
+    try {
+      win.document.write(html);
+      const doc = win.document;
+      const outer = doc.querySelector('#sources > summary')?.textContent?.trim();
+      expect(outer, route.params.person).toBe('Джерела');
+      const childSummaries = [
+        ...doc.querySelectorAll('#sources > .inside > details > summary'),
+      ].map((el) => el.textContent?.trim());
+      expect(childSummaries.length, route.params.person).toBeGreaterThan(0);
+      expect(childSummaries[0], `${route.params.person} first child summary`).not.toBe(outer);
+      expect(doc.getElementById('ev0'), `${route.params.person} #ev0 preserved`).not.toBeNull();
+    } finally {
+      await win.happyDOM.abort();
+    }
+  }
+});
+
+test('FamilyTree visually distinguishes the main biography figure and separates spouse connectors from child branches (defect class: bio_family_tree_conflates_spouses_siblings_or_omits_subject)', async () => {
+  const container = await AstroContainer.create();
+  const routes = getStaticPaths();
+
+  for (const [slug, expectedSelf, expectedSpouse, expectedChildren] of [
+    ['danylo-romanovych', 'Данило', 'Дружини', ['Сини', 'Дочки']],
+    ['ivan-sirko', 'Іван Сірко', 'Софія Сірчиха', ['Петро й Роман Сірченки', 'Дві дочки Сірка']],
+  ] as const) {
+    const route = routes.find((r) => r.params.person === slug);
+    expect(route, `missing route for ${slug}`).toBeDefined();
+    const html = await container.renderToString(PersonPage as any, { props: route!.props });
+    const win = new Window();
+    try {
+      win.document.write(html);
+      const doc = win.document;
+      const selfNode = doc.querySelector('#family .tree [data-self="true"]');
+      expect(selfNode?.textContent?.trim(), `${slug} self node`).toBe(expectedSelf);
+      const spouseBranch = doc.querySelector('#family .tree [data-relation="spouse"]');
+      expect(spouseBranch?.querySelector('.spouse-link'), `${slug} spouse link`).not.toBeNull();
+      expect(spouseBranch?.textContent?.trim(), `${slug} spouse node`).toBe(expectedSpouse);
+      const childNodes = [...doc.querySelectorAll('#family .tree [data-gen="after"] a')].map((a) =>
+        a.textContent?.trim(),
+      );
+      expect(childNodes, `${slug} children`).toEqual([...expectedChildren]);
     } finally {
       await win.happyDOM.abort();
     }

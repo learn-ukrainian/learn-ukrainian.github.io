@@ -62,20 +62,24 @@
     border: 1px solid var(--rule);
     border-radius: 10px;
     padding: clamp(1rem, 3vw, 2rem);
-    margin: 1.5rem 0 1rem;
+    margin: 1.5rem 0 1.25rem;
+    overflow: visible;
   }
   .seg {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.45rem;
+    align-items: stretch;
     border-bottom: 1px solid var(--rule);
     padding-bottom: 0.85rem;
     margin-bottom: 1.35rem;
   }
   .seg button {
+    display: inline-flex;
+    align-items: center;
     min-height: 46px;
     padding: 0.6em 1em;
-    border: 0;
+    border: 1px solid var(--rule);
     border-radius: 8px;
     background: transparent;
     font-weight: 700;
@@ -84,12 +88,14 @@
   }
   .seg button:hover {
     color: var(--primary);
+    border-color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 0.24em;
   }
   .seg button[aria-selected='true'] {
     color: var(--primary);
     background: var(--muted);
+    border-color: var(--primary);
     box-shadow: inset 0 -3px var(--primary);
   }
   .old {
@@ -110,25 +116,46 @@
   }
   .cards {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
   }
+  .cards .cell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     width: 100%;
+    height: auto;
     text-align: left;
-    padding: 1rem 1.1rem;
+    padding: 1rem 2.5rem 1rem 1.1rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
     cursor: pointer;
   }
+  .card[aria-expanded]::after {
+    content: '+';
+    position: absolute;
+    top: 0.85rem;
+    right: 0.95rem;
+    font: 400 1.4rem/1 var(--sans);
+    color: var(--primary);
+  }
+  .card[aria-expanded='true']::after {
+    content: '−';
+  }
   .card:hover {
     background: var(--muted);
+    border-color: var(--primary);
   }
   .card[aria-expanded='true'] {
     background: var(--muted);
+    border-color: var(--primary);
     box-shadow: inset 4px 0 var(--primary);
   }
   .who {
@@ -145,7 +172,7 @@
     line-height: 1.48;
   }
   .note {
-    padding: 0.8rem 1.1rem 0.4rem;
+    padding: 0.85rem 1.1rem 0.75rem;
   }
   .note p:last-child,
   .after p:last-child {
@@ -240,6 +267,12 @@
     border-top: 1px solid var(--rule);
     padding: 0.75rem 0;
     max-width: 70ch;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .src li a,
+  .src li code {
+    overflow-wrap: anywhere;
   }
   .src q {
     display: block;
@@ -259,15 +292,15 @@
     overflow-wrap: anywhere;
   }
   footer {
-    margin-top: 3rem;
-    padding: 1.5rem 0 3rem;
+    margin-top: 2rem;
+    padding: 1.25rem 0 0.75rem;
     border-top: 1px solid var(--rule);
     color: var(--soft);
     font-size: 0.97rem;
   }
   @media (min-width: 860px) {
     .cards {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: start;
       gap: 1.1rem;
     }
@@ -405,7 +438,7 @@
     min-width: 0;
   }
   .chapter {
-    padding: 0 0 3.2rem;
+    padding: 0 0 3.5rem;
   }
   .part {
     font-size: 0.76rem;
@@ -415,7 +448,8 @@
     width: 19px;
   }
   .chapter h2,
-  .notes > h2 {
+  .notes > h2,
+  .notes > h3#media {
     font-size: min(clamp(2rem, 3.55vw, 2.95rem), 11.5cqi);
     letter-spacing: -0.027em;
     line-height: 1.1;
@@ -424,6 +458,10 @@
   }
   .par {
     position: relative;
+    margin: 0 0 1.2rem;
+  }
+  .chapter .par:last-child {
+    margin-bottom: 0;
   }
   .par p,
   .notes > p,
@@ -433,10 +471,16 @@
     margin: 0 0 1.2rem;
   }
   .par p {
+    margin: 0;
     max-width: none;
   }
+  .par.verse {
+    margin: 1.5rem 0;
+  }
   .par.verse p {
-    margin-left: 1em;
+    margin: 0 0 0 0.75rem;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 2.5px solid var(--metal);
     font-style: italic;
     line-height: 1.55;
   }
@@ -466,8 +510,21 @@
   .real.portrait img {
     aspect-ratio: auto;
     object-fit: contain;
-    max-width: 360px;
+    width: auto;
+    max-width: min(100%, 360px);
     margin-inline: auto;
+  }
+  @media (min-width: 761px) {
+    .relics:has(.real.portrait) {
+      align-items: start;
+    }
+    .relics:has(.real.portrait) .real:not(:first-child:nth-last-child(odd)):not(.portrait) img {
+      aspect-ratio: 4 / 3;
+    }
+    .relics .real.portrait img {
+      max-height: 290px;
+      height: auto;
+    }
   }
   #proof .excerpt p {
     margin-bottom: 1rem;
@@ -475,14 +532,16 @@
   @media (max-width: 520px) {
     .par.verse p {
       font-size: 1.06rem;
-      margin-left: 0;
+      margin-left: 0.25rem;
+      padding-left: 0.85rem;
     }
   }
   .chapter:first-child .par:nth-child(3) p:first-letter {
     float: left;
     color: var(--primary);
-    font: bold 4.7rem/0.85 var(--serif);
-    margin: 0.36rem 0.42rem 0 0;
+    font: bold 4.3rem/0.88 var(--serif);
+    margin: 0.24rem 0.45rem 0.14rem 0;
+    padding-bottom: 0.1rem;
   }
   .fn {
     position: absolute;
@@ -508,6 +567,7 @@
   .word-bound-wrap .word {
     white-space: normal;
   }
+  .word-bound-wrap .word-head,
   .word-bound-wrap .word-tail {
     white-space: nowrap;
   }
@@ -644,11 +704,12 @@
     max-width: 750px;
     padding-bottom: 5rem;
   }
-  .notes > h2 {
+  .notes > h2,
+  .notes > h3#media {
     margin-top: 3rem;
   }
-  .notes > h3,
-  .notes > :not(.exercises) h3 {
+  .notes > h3:not(#media),
+  .notes > :not(.exercises) h3:not(#media) {
     margin: 2rem 0 1rem;
     /* Reserve 10em of the notes column for one word, as the titles above do. */
     font-size: min(1.65rem, 10cqi);
@@ -658,6 +719,9 @@
   }
   .notes > :not(.exercises) li {
     margin-bottom: 1rem;
+  }
+  .notes > :not(.exercises) li:last-child {
+    margin-bottom: 0;
   }
   .fold {
     border-top: 1px solid var(--rule);
@@ -691,18 +755,31 @@
   }
   .inside {
     padding: 0.5rem 0 1rem;
+    min-width: 0;
   }
   .inside ul {
     padding-left: 1.25rem;
+    margin: 0 0 1rem;
   }
   .inside p {
     max-width: 100%;
+    margin: 0 0 1.1rem;
+    overflow-wrap: break-word;
+  }
+  .inside > p:last-child,
+  .inside > ul:last-child,
+  .inside > div:last-child > p:last-child {
+    margin-bottom: 0;
+  }
+  .inside a,
+  .inside code {
+    overflow-wrap: anywhere;
   }
   .dates {
-    padding: 0 0 0 1.35rem;
+    padding: 0 0 0 1.6rem;
     list-style: none;
     border-left: 1px solid var(--metal);
-    margin-left: 0.5rem;
+    margin-left: 0.9rem;
   }
   .dates li {
     position: relative;
@@ -714,7 +791,7 @@
     position: absolute;
     background: var(--metal);
     transform: rotate(45deg);
-    left: calc(-1.35rem - 5.5px);
+    left: calc(-1.6rem - 5.5px);
     top: 9px;
   }
   .dates a {
@@ -737,7 +814,7 @@
     font: 400 0.96rem/1.45 var(--sans);
     width: 100%;
     border-collapse: collapse;
-    table-layout: fixed;
+    table-layout: auto;
     margin: 1rem 0;
   }
   td,
@@ -746,10 +823,17 @@
     text-align: left;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  td a,
+  td code {
+    overflow-wrap: anywhere;
   }
   th:first-child,
   td:first-child {
     width: 27%;
+    min-width: 6.5rem;
   }
   .back {
     display: block;
@@ -793,15 +877,18 @@
     gap: 0.9rem;
     align-items: center;
     border-top: 1px solid var(--rule);
-    padding: 1rem 0;
+    padding: 1rem 0.75rem 1rem 0.25rem;
     font-weight: bold;
     text-decoration: none;
+    max-width: 750px;
   }
   .record div {
     flex: 1;
+    min-width: 0;
   }
   .record span {
     font-size: 1.5rem;
+    flex: none;
   }
   .noteLink {
     display: flex;
@@ -825,10 +912,19 @@
   #practice > summary {
     font-size: 2rem;
   }
+  .exercises:has(+ #next) .fold:last-child {
+    border-bottom: 0;
+  }
   .notes > h2#next {
     margin-top: 3.5rem;
+    margin-bottom: 1.25rem;
     padding-top: 2.25rem;
     border-top: 1px solid var(--rule);
+  }
+  .notes > h2#next a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    min-height: 44px;
   }
   #sources {
     margin-top: 3rem;
@@ -1008,6 +1104,9 @@
       padding-top: 1.75rem;
       gap: 1.65rem;
     }
+    .par {
+      display: flow-root;
+    }
     .par p,
     .notes > p,
     .notes > ul {
@@ -1032,7 +1131,7 @@
       margin: 0.65rem 0 1.35rem;
     }
     .chapter {
-      padding-bottom: 2.45rem;
+      padding-bottom: 2.75rem;
     }
     .part {
       font-size: 0.71rem;
@@ -1053,15 +1152,31 @@
     #practice > summary {
       font-size: 1.65rem;
     }
+    #practice nav a {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+    #practice .seg button {
+      flex: 1 1 auto;
+      justify-content: center;
+      text-align: center;
+    }
     #practice section {
       padding-top: 2rem;
     }
     td,
     th {
       font-size: 0.83rem;
-      padding: 0.3rem;
+      padding: 0.35rem 0.3rem;
     }
-    .notes > h2 {
+    th:first-child,
+    td:first-child {
+      width: auto;
+      min-width: 0;
+    }
+    .notes > h2,
+    .notes > h3#media {
       margin-top: 2.5rem;
     }
     .notes > h2#next {
