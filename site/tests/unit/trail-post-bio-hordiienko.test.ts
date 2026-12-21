@@ -9,10 +9,10 @@ import { expect, test } from 'vitest';
 import original from '../../src/data/bio/entries/kost-hordiyenko/entry.json';
 import series from '../../src/data/bio/series.json';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { GET as markdown, getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
+import { getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
 import { GET as llms } from '../../src/pages/llms.txt';
 import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
-import { SITE_ORIGIN } from '../../src/trail-post/bio/markdown';
+import { renderBiographyMarkdown } from '../../src/trail-post/bio/markdown';
 import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
 
 const slug = 'kost-hordiyenko';
@@ -31,22 +31,18 @@ function checkReaderText(text: string) {
   );
 }
 
-test('person 49 cannot drop out between Sirko and Skovoroda or lose either route in llms.txt', async () => {
+test('person 49 stays reserved in series order while unpublished and absent from routes and llms.txt', async () => {
+  expect(original.published).toBe(false);
   const pos = series.order.indexOf(49);
   expect(series.order.slice(pos - 1, pos + 2)).toEqual([41, 49, 55]);
   const { entries } = catalog();
-  expect(entries[pos - 1].next?.href).toBe('/bio/kost-hordiyenko/');
-  expect(entries[pos]).toMatchObject({
-    person: 49,
-    slug,
-    title: 'Кость Гордієнко',
-    next: { href: '/bio/hryhorii-skovoroda/' },
-  });
-  expect(getStaticPaths().map((route) => route.params.person)).toContain(slug);
+  expect(entries.some((entry) => entry.person === 49 || entry.slug === slug)).toBe(false);
+  const sirko = entries.find((entry) => entry.person === 41);
+  expect(sirko?.next?.href).toBe('/bio/hryhorii-skovoroda/');
+  expect(getStaticPaths().map((route) => route.params.person)).not.toContain(slug);
+  expect(markdownPaths().map((route) => route.params.person)).not.toContain(slug);
   const index = await (await llms({} as Parameters<typeof llms>[0])).text();
-  const row = index.split('\n').find((line) => line.includes('/bio/kost-hordiyenko.md'));
-  expect(row).toContain('[Кость Гордієнко](' + SITE_ORIGIN + '/bio/kost-hordiyenko.md)');
-  expect(row).toContain('[HTML](' + SITE_ORIGIN + '/bio/kost-hordiyenko/)');
+  expect(index).not.toContain('/bio/' + slug);
 });
 
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
@@ -54,11 +50,8 @@ test('prose drift, missing Markdown notes and leaked working labels break the re
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
     'b7787213b2847123819efea8fd71fe4249e3b352a2b008b7f7346481f5e32af9',
   );
-  const route = markdownPaths().find((item) => item.params.person === slug);
-  expect(route?.props.story.person).toBe(49);
-  const response = await markdown(route as unknown as Parameters<typeof markdown>[0]);
-  expect(response.status).toBe(200);
-  const md = await response.text();
+  expect(markdownPaths().find((item) => item.params.person === slug)).toBeUndefined();
+  const md = renderBiographyMarkdown(story, slug);
   expect(md).toContain('# Кость Гордієнко');
   paragraphs.forEach(({ n }, i) => {
     expect(md).toContain(prose[i] + ' [' + n + ']');
