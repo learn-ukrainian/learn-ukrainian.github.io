@@ -8,8 +8,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
 <h3>Match the seat</h3>
 <ol>
   <li>Press “Voice” and choose the matching tile. Say the word and point to its circle.</li>
-  <li>Tap “Same sound, new order” or swap your paper tiles. Leave the circles in place.
-    Match the same sound again, then listen for a new word.</li>
+  <li>Tap “Same sound, new order” or swap your paper tiles. Leave the circles in place.</li>
+  <li>Match the same sound again, then listen for a new word.</li>
 </ol>
 <details><summary>In class · two paper tiles</summary>
   <p>Sit side by side so you share the same “here”. Use your two paper tiles.
@@ -61,11 +61,11 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
   <h3>Reading handwriting</h3>
   <p>In this handwriting sample, <b lang="uk">т</b> has three joined downstrokes.
     It can look like an English m.
-    The handwritten <b lang="uk">м</b> has a sharp dip between two tall strokes.</p>
+    The handwritten <b lang="uk">м</b> has a sharp dip between two peaks.</p>
   <div class="hands">
     <strong lang="uk">т</strong> in print
     <svg viewBox="-4 0 52 58" role="img" aria-label="Three joined downstrokes" width="52">
-      <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"
+      <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"
         d={handT} />
     </svg> by hand
   </div>
@@ -78,7 +78,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
   <p>Cover the last letter and read the first three. Which card is this?</p>
   <div class="hands">
     <svg viewBox="0 0 165 65" role="img" aria-label="Handwriting with three downstrokes, an oval with a stem, three downstrokes and a loop">
-      <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8">
+      <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
         {[0,74].map(x => <path transform={'translate('+x+' 0)'} d={handT} />)}
         <path d={handA} />
         <path d="M116 39 C116 19 138 15 138 32 C138 51 116 54 116 39 Z" />
@@ -98,7 +98,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
 </div>
 <div class="question" data-choice="мама">
   <h3>Which name is this?</h3>
-  <p>It could be either name. Trace the first letter with your finger. Find it again in the word. Which name do you read?</p>
+  <p>It could be either name. Cover the last letter again. Trace the first letter with your finger. Which name do you read?</p>
   <div class="hands">
     <svg viewBox="0 0 165 65" role="img" aria-label="A sharp dip followed by an oval with a stem, repeated twice">
       <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
@@ -111,7 +111,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     <button type="button" data-answer="мама"><b lang="uk">мама</b> · mom</button>
   </div>
   <p data-result role="status"></p>
-  <p hidden data-hint>Look at the first stroke again. Find the sharp dip between two tall strokes.</p>
+  <p hidden data-hint>Look at the first stroke again. Find the sharp dip between two peaks.</p>
   <p hidden data-right><b lang="uk">мама</b> — mom. Both halves start with <b lang="uk">м</b> and end in <b lang="uk">а</b>.</p>
 </div>
 <slot />
@@ -123,7 +123,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
 </details>
 <div class="board" data-response>
   <p>Say your word first. Then open “My choices” and tap it.
-    Someone will repeat a seat word to check where you want to sit.</p>
+    When the next panel opens, press “Voice” to hear the seat word repeated back to you.</p>
   <details data-cue><summary>My choices</summary>
   <div class="options">
     <button type="button" data-retry><b lang="uk">тут</b> · first tile</button>

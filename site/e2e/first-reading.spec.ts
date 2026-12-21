@@ -69,7 +69,10 @@ test.describe('A1 first reading in isolation', () => {
     await page.locator('a[href="#cues"]').click();
     await expect(page.locator('#cues p').nth(1)).toBeVisible();
     await expect(page.locator('#cues')).toContainText('Part 2b · тут · так · vowel check · та́то');
-    await expect(page.locator('#cues')).toContainText('Part 3 · Extra listening · так');
+    await expect(page.locator('#cues')).toContainText('Extra listening · так');
+    await expect(page.locator('#cues')).toContainText('vowel alone · о');
+    await expect(page.locator('#cues')).toContainText('Мама · Там');
+    await expect(page.locator('#cues')).toContainText('Тато · Тут');
     await expect(page.locator('#cues + details ol')).toContainText('The final answer is так (yes)');
     await expect(page.locator('#cues + details ol')).toBeHidden();
     await page.getByText('Written words · find the two new letters').click();
@@ -136,6 +139,8 @@ test.describe('A1 first reading in isolation', () => {
     await expect(typing.locator('[data-result]')).toContainText('match');
     await expect(typing.locator('[data-change]')).toHaveText('Now type “there”');
     await typing.locator('[data-change]').click();
+    await expect(typing.locator('label')).toBeFocused();
+    await expect(typing.locator('label')).toHaveText('Type “there” from memory.');
     await expect(typing.locator('input')).toHaveValue('');
     await page.getByText('Stuck? A hint for “there”').click();
     await expect(page.getByText('Keep the first key from “here”')).toBeVisible();
@@ -263,12 +268,14 @@ test.describe('A1 first reading in isolation', () => {
       await round.getByText('Written cue instead').click();
       await expect(round.locator('.new-print')).toBeVisible();
       await round.locator('[data-place=' + match + ']').click();
+      await expect(round.locator('.correct')).toHaveAttribute('data-place', match);
       await expect(round.locator('.new-print')).toBeHidden();
       await expect(round.locator('[data-solution]')).toBeVisible();
       await round.locator('[data-solution] summary').click();
       await expect(round.locator('[data-solution] details b').first()).toHaveText(match === 'there' ? 'там' : 'тут');
       await round.locator('[data-match=no]').click();
       await expect(round.locator('[data-solution]')).toBeHidden();
+      await expect(round.locator('.correct')).toHaveCount(0);
       await round.locator('[data-match=yes]').click();
       await expect(round.locator('[data-solution] details b').first()).toBeHidden();
       await round.locator('[data-next]').click();

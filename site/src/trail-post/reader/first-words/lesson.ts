@@ -16,7 +16,7 @@ export const letters = [
   {
     key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. The printed letter above has an extra curve. Copy the simpler shape below, an oval with a vertical stroke on its right.',
     motion: 'Draw an oval, then a vertical stroke on the right.',
-    strokes: ['M46 35 C39 22 17 26 15 46 S36 68 46 53', 'M46 28 V62'],
+    strokes: ['M46 35 C39 24 17 26 15 46 S36 66 46 53', 'M46 28 V62'],
   },
   {
     key: 'm', upper: 'М', lower: 'м', video: 'Ez95H4ibuJo', note: 'As in “map”. This lowercase letter has straight sides, like a small capital M.',
@@ -24,7 +24,7 @@ export const letters = [
     strokes: ['M12 28 V62', 'M12 28 L32 52 L52 28', 'M52 28 V62'],
   },
   {
-    key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like the t in “stop”.',
+    key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like the t in “stop”. Keep the lowercase letter short, with the bar at the top.',
     motion: 'Draw the top bar from left to right, then a vertical line down from its center.',
     strokes: ['M12 29 H52', 'M32 29 V62'],
   },

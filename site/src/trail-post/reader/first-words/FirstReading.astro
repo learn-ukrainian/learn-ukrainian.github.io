@@ -30,7 +30,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
     <main id="reading" class="tp-main" tabindex="-1">
       <article class="tp-lesson-page">
         <header class="tp-lesson-header">
-          <div class="eyebrow">First reading &nbsp; / &nbsp; About 30 minutes plus extra turns</div>
+          <div class="eyebrow">First reading &nbsp; / &nbsp; About 30 minutes · one or two sittings</div>
           <h1>{title}</h1>
           <p>Make two place cards and seat Mom and Dad. You’ll read five words with just six letters.</p>
         </header>
@@ -45,7 +45,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <p>Kupchynska and Piletskyi describe Yurii Shevelov’s timeline. His Old Ukrainian period begins in the mid-eleventh century, roughly a thousand years ago. He traces the language’s roots further back.</p>
               <p>A university guide compiled by Haluzynska and Naumenko says Taras Shevchenko is considered the founder of modern literary Ukrainian.
                 He drew on the rich store of words and expressions in the language of the people.
-                He wove together elements from books, folklore and other languages into a single stylistic system.
+                He combined bookish expressions with elements of folklore and other languages in a single stylistic system.
                 In the guide’s account, he brought Ukrainian to the level of Europe’s highly developed languages.</p>
             </details>
           </section>
@@ -94,7 +94,10 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
             <Sound sound="dad" label="dad" />
             <p>Without sound, meet the two new letters first. Then compare Dad’s two syllables.</p>
             <Pair start={2} />
-            <p>In the word for dad, both syllables start with <b lang="uk">т</b>. Which vowel changes?</p>
+            <p>In the word for dad, both syllables start with <b lang="uk">т</b>. Which vowel comes second?
+              Listen again or open the blend to compare the syllables.</p>
+            <Sound sound="dad" label="dad before the vowel check" />
+            <details><summary>Blend the two syllables and check</summary>
             <div class="blend">
               <div><p><strong lang="uk">та</strong> — first syllable</p></div>
               <div><p><strong lang="uk">то</strong> — second syllable</p></div>
@@ -102,7 +105,8 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
             </div>
             <p>First comes <b lang="uk">а</b>, then <b lang="uk">о</b>. The stress falls on the first syllable.
               The final <b lang="uk">о</b> stays clear even without stress.</p>
-            <p><strong>Card 2</strong> · Print <b lang="uk">тато</b> (dad).</p>
+            </details>
+            <p><strong>Card 2</strong> · Open the blend above. Print the word for dad, leaving off the stress mark.</p>
             <div class="question" data-choice="а">
               <h3>Back to Mom’s card. Which vowel do you hear twice?</h3>
               <Sound sound="mom" label="the first card" exercise />
@@ -113,7 +117,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                 <button type="button" data-answer="а"><b lang="uk">а</b> · choice 2</button>
               </div>
               <p data-result role="status"></p>
-              <p hidden data-hint>The loop alone is <b lang="uk">о</b>. Look for the letter with a curve above the oval, like the printed model for your first card.</p>
+              <p hidden data-hint>The loop alone is <b lang="uk">о</b>. Look for the curve above the oval on screen. Your paper card can use the simpler shape without that curve.</p>
               <p hidden data-right>Both syllables in <b lang="uk">мама</b> (mom) use <b lang="uk">а</b>.</p>
             </div>
             <h3>Two cards side by side</h3>
@@ -186,15 +190,15 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                 <p class="sweep"><b lang="uk">т</b> → <b lang="uk">у</b> → <b lang="uk">т</b></p>
                 <p>The same letter comes before and after the vowel.</p></div>
               <div><p>Read <b lang="uk">там</b> aloud. Which letter finishes the word?</p>
-                <p class="sweep"><b lang="uk">т</b> → <b lang="uk">а</b> → <b lang="uk">м</b></p>
                 <details><summary>Listen and check</summary>
+                  <p class="sweep"><b lang="uk">т</b> → <b lang="uk">а</b> → <b lang="uk">м</b></p>
                   <p><b lang="uk">там</b> — there. It ends in <b lang="uk">м</b>. Point across the table.</p>
                   <Sound sound="there" label="there" />
                 </details></div>
             </div>
             <p><strong>On paper</strong> · Take your two word tiles. Print <b lang="uk">тут</b> (here) on one and <b lang="uk">там</b> (there) on the other.</p>
             <h3>One letter changes the word</h3>
-            <p>Read these two words aloud. What changed? Open the check for the meaning of the second word.</p>
+            <p>Read these two words aloud. What changed? What does the second word mean? Open the check to find out.</p>
             <div class="bare new-print" lang="uk"><b>там</b> · <b>так</b></div>
             <details><summary>Check the ending and meaning</summary>
               <p>Keep <b lang="uk">та</b>. Replace the final <b lang="uk">м</b> with <b lang="uk">к</b>.
@@ -248,7 +252,9 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <p hidden data-right>One syllable. Only <b lang="uk">у</b> is a vowel here.</p>
             </div>
             </details>
-            <details><summary>Read all five words, then listen</summary>
+            <p>Read the five words in a new order.</p>
+            <div class="bare new-print" lang="uk"><b>Тато</b>&nbsp;· <b>Тут</b>&nbsp;· <b>Мама</b>&nbsp;· <b>Там</b>&nbsp;· <b>Так</b></div>
+            <details><summary>Listen to all five in their original order</summary>
             <div class="strip">
               {strip.map(([key, card]) => <div>
                 <b lang="uk">{card.marked}</b> — <span>{card.meaning}</span>
@@ -256,9 +262,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               </div>)}
             </div>
             </details>
-            <p>Read the five words in a new order.</p>
-            <div class="bare new-print" lang="uk"><b>Тато</b>&nbsp;· <b>Тут</b>&nbsp;· <b>Мама</b>&nbsp;· <b>Там</b>&nbsp;· <b>Так</b></div>
-            <details><summary>English help and a check</summary>
+            <details><summary>Check the five words in the new order</summary>
               <p>Dad · here · mom · there · yes.
                 The three short words starting with a capital <b lang="uk">Т</b> each have one syllable.</p>
             </details>
@@ -286,14 +290,14 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                 <p>Find <b lang="uk">т</b> on the bottom row of our grid.
                   You’ll need that key twice for “here”.
                   The top row starts with <b lang="uk">у</b>.
-                  That’s your middle letter. It looks like an English y. Use the Ukrainian key.</p>
+                  That’s your middle letter. Tap the Ukrainian key on the top row.</p>
               </details>
               <details><summary>Stuck? A hint for “there”</summary>
                 <p>Keep the first key from “here”. For the ending, think of the first sound in the Ukrainian word for “mom”.</p>
               </details>
               <div class="keyboard">
-                <p>Six practice keys</p>
-                <label for="practice">Type “here” from memory.</label>
+                <p>The six practice keys keep their places on a Ukrainian keyboard. The gaps are unused keys.</p>
+                <label for="practice" tabindex="-1">Type “here” from memory.</label>
                 <input id="practice" lang="uk" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off" />
                 <div class="keys" lang="uk">
                   {['у','к','а','о','м','т'].map(key => <button type="button" data-key={key}>{key}</button>)}
@@ -321,8 +325,10 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <summary><b lang="uk">{card.marked}</b> — {card.meaning}</summary>
               <p>{card.example} <b lang="uk">{card.marked}</b> — {card.meaning}.</p>
               <Sound sound={key} label={card.meaning} />
-              {yabluko.filter(clip => clip.word === key).map(clip =>
-                <Sound sound={key} label={card.meaning + ' in Yabluko'} alternate={clip} />)}
+              {yabluko.filter(clip => clip.word === key).map(clip => <div>
+                <small>Another voice · Yabluko</small>
+                <Sound sound={key} label={card.meaning + ' in Yabluko'} alternate={clip} />
+              </div>)}
               <small>{key === 'mom' || key === 'dad' ? 'Stress on the first syllable.' : 'One syllable.'}
                 {' '}<a href="#books">Word sources</a></small>
             </details>)}
@@ -332,18 +338,23 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
             <h2 id="teacher">Teacher-guided practice</h2>
             <details id="cues">
               <summary>One device or a board · cues only</summary>
-              <p>Copy the two handwriting samples and the paper keyboard onto the board before Part 4.
-                Keep the key below closed. Say one word at a time, then wait for a response.</p>
+              <p>Keep the key below closed. Say one word at a time, then wait for a response.</p>
               <p>Part 1 · <b lang="uk">ма́ма</b><br />
-                Part 2a · <b lang="uk">та́то</b> · vowel check · <b lang="uk">ма́ма</b><br />
+                Part 2a · <b lang="uk">та́то</b> · vowel alone · <b lang="uk">о</b> · vowel check · <b lang="uk">ма́ма</b><br />
+                Board · <b lang="uk">Тато · Мама</b><br />
                 Part 2b · <b lang="uk">тут</b> · <b lang="uk">так</b> · vowel check · <b lang="uk">та́то</b></p>
-              <p>Part 3 · Extra listening · <b lang="uk">так</b><br />
+              <p>Part 3 · Board · <b lang="uk">там · так</b><br />
+                Extra listening · <b lang="uk">так</b><br />
                 Three endings · <b lang="uk">там</b><br />
                 Seat tiles · <b lang="uk">тут</b> · swap the tiles · <b lang="uk">тут</b> · <b lang="uk">там</b></p>
-              <p>Part 4 · After the learner names the seat · <b lang="uk">там</b><br />
+              <p>Part 4 · Copy each handwriting sample onto the board, showing the first three shapes before the last.
+                Draw the paper keyboard. Everyone points out the keys on paper first. Let one learner tap “here” and another tap “there”.<br />
+                After the learner names the seat · <b lang="uk">там</b><br />
                 Extra turn · <b lang="uk">тут</b></p>
               <p>Part 5 · Swap the circles · <b lang="uk">там</b> · dictate <b lang="uk">та́то</b>.<br />
                 Extra turns · <b lang="uk">тут</b> · dictate <b lang="uk">ма́ма</b>.<br />
+                Write the seating plan on the board, one row at a time.<br />
+                <b lang="uk">Мама · Там</b><br /><b lang="uk">Тато · Тут</b><br />
                 After the card swap, ask “Is Mom beside you?”</p>
             </details>
             <details>
@@ -351,7 +362,8 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <p>Per reader · a pencil, two cards and a practice sheet. Per pair · two paper tiles and two seat markers (one plain, one striped).
                 In pairs, sitting side by side gives both readers the same “here”.</p>
               <ol>
-                <li>Part 2a · <b lang="uk">ма́ма</b> (mom) uses <b lang="uk">а</b> twice.</li>
+                <li>Part 2a · <b lang="uk">та́то</b> (dad) has <b lang="uk">о</b> as its second vowel.
+                  <b lang="uk">ма́ма</b> (mom) uses <b lang="uk">а</b> twice.</li>
                 <li>Part 2b · <b lang="uk">та́то</b> (dad) ends in <b lang="uk">о</b>.</li>
                 <li>Part 3 · Extra listening, <b lang="uk">так</b> (yes).
                   Three endings, <b lang="uk">там</b> (there).
@@ -405,6 +417,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               Key order follows the Ukrainian layout in xkeyboard-config.</p>
             <p>V. Kryshchenko, as retold in Hlazova (2019), p. 114, exercise 199.
               O. and V. Zabolotnyi, Grade 5 (2022), on the state language (p. 6), syllables (§ 21, p. 87) and unstressed vowels (p. 97).
+              Pohribnyi, Ukrainian Literary Pronunciation (1992), p. 7, on the pronunciation of unstressed vowels.
               Bolshakova and Prystinska, Grade 2, Part 1 (2019), p. 27, on the alphabet.
               Vashulenko and Dubovyk, Grade 2, Part 1 (2019), p. 14, on stress.
               University course guide compiled by Haluzynska and Naumenko (2006), p. 6, on Shevchenko and literary Ukrainian.

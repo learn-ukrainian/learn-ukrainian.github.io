@@ -61,10 +61,11 @@ let target: 'here' | 'there' = 'here';
 change.onclick = () => {
   target = target === 'here' ? 'there' : 'here';
   change.textContent = target === 'here' ? 'Now type “there”' : 'Try “here” again';
-  document.querySelector('label[for=practice]')!.textContent = 'Type “' + target + '” from memory.';
+  const prompt = document.querySelector<HTMLLabelElement>('label[for=practice]')!;
+  prompt.textContent = 'Type “' + target + '” from memory.';
   input.value = '';
   resetCopy();
-  input.focus();
+  prompt.focus();
 };
 const feedback = document.querySelector<HTMLElement>('.keyboard [data-result]')!;
 function resetCopy() {
@@ -173,6 +174,9 @@ for (const group of document.querySelectorAll('[data-transfer]')) {
     for (const button of round.querySelectorAll<HTMLButtonElement>('[data-place]')) {
       button.onclick = () => {
         const match = button.dataset.match === 'yes';
+        for (const seat of round.querySelectorAll('[data-place]')) {
+          seat.classList.toggle('correct', seat === button && match);
+        }
         solution!.hidden = !match;
         if (!match) {
           for (const note of solution!.querySelectorAll('details')) note.open = false;
@@ -185,6 +189,7 @@ for (const group of document.querySelectorAll('[data-transfer]')) {
     }
     round.querySelector<HTMLButtonElement>('[data-next]')!.onclick = () => {
       if (solution) solution.hidden = true;
+      round.querySelector('.correct')?.classList.remove('correct');
       if (status) status.textContent = '';
       for (const note of round.querySelectorAll('details')) note.open = false;
       round.hidden = true;
