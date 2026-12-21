@@ -542,13 +542,28 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
 
   // F3: #svit-n2 distinguishes the affirmative Pereiaslav and 1769 dismissals (after refusal /
   // teaching dispute) from the 1764 departure under hostile new leadership (paragraph 55), without
-  // claiming all three followed refusals to yield to bishops, negating either dismissal, or
-  // grouping 1764 with the dismissals.
-  const svitN2Text = doc.getElementById('svit-n2')?.textContent ?? '';
+  // claiming all three followed refusals to yield to bishops, negating either dismissal, grouping
+  // 1764 with the dismissals, or appending/inserting any retraction anywhere in the note.
+  const svitN2El = doc.getElementById('svit-n2');
+  expect(svitN2El, '#svit-n2 note element').not.toBeNull();
+  expect(svitN2El!.querySelectorAll('p'), '#svit-n2 paragraph count').toHaveLength(1);
+  const svitN2Text = (svitN2El!.innerHTML ?? '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:!?»)])/g, '$1')
+    .replace(/([«(])\s+/g, '$1')
+    .trim();
+  expect((svitN2El!.textContent ?? '').replace(/\s+/g, ' ').trim()).toBe(svitN2Text);
   expect(svitN2Text).not.toMatch(/тричі[\s\S]*не поступившись перед єпископами/i);
   expect(svitN2Text).not.toMatch(/тричі[\s\S]*звільн/i);
   expect(svitN2Text, '#svit-n2 must not negate a dismissal').not.toMatch(
     /(?<![\p{L}])(?:не|ані|без)(?![\p{L}])[^.;!?]*?(?<![\p{L}])звільн\p{L}*/iu,
+  );
+  expect(
+    svitN2Text,
+    '#svit-n2 must not contain retraction or voluntary-departure language anywhere in the note',
+  ).not.toMatch(
+    /відставк|помилков|спрост|неправд|ворож|керівництв|начальств|пішов|сам\s+подав|добровільн/iu,
   );
   expect(svitN2Text.match(/звільн\p{L}*/giu) ?? [], '#svit-n2 dismissal count').toHaveLength(2);
 
@@ -570,6 +585,14 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
   expect(departure1764Clause![0]).not.toMatch(/звільн|відмов|1769/i);
   expect(doc.querySelector('#svit-n2 a[href="#a55"]')).not.toBeNull();
 
+  const svitN2Outside1764 = svitN2Text.replace(departure1764Clause![0], '');
+  expect(
+    svitN2Outside1764,
+    '#svit-n2 must not contain retraction, hostile-leadership, or voluntary-departure language outside the 1764 clause',
+  ).not.toMatch(
+    /відставк|помилков|спрост|неправд|неприхильн|ворож|керівництв|начальств|залиш|пішов|сам\s+подав|добровільн/iu,
+  );
+
   const dismissal1769Clause = svitN2Text.match(/[^.,;]*1769 року[^.]*?абзаци 61–63\)/);
   expect(dismissal1769Clause, '#svit-n2 1769 teaching-dispute dismissal clause').not.toBeNull();
   const dismissal1769Text = dismissal1769Clause![0].trim();
@@ -586,4 +609,20 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
     /неприхильн|ворож|керівництв|начальств|залиш\p{L}*|пішов|відставк|1764/iu,
   );
   expect(doc.querySelector('#svit-n2 a[href="#a61"]')).not.toBeNull();
+
+  const expectedSvitN2Sentences = [
+    'У Переяславі його звільнили після відмови переробляти свою книжку на вимогу єпископа (абзаци 20–22).',
+    'У Харкові він відмовився від чернецтва, де йому обіцяли славу й достаток (абзац 37), улітку 1764 року мусив залишити колегіум через неприхильність нового єпископа й ректора (абзац 55), а навесні 1769 року його знову звільнили, коли новому єпископові не сподобалося, що людина без духовного сану навчає про Бога інакше, ніж заведено (абзаци 61–63).',
+    'А коли Михайло запропонував грошей на останню дорогу, Сковорода запитав, чи ж він іще не навчився довіряти Богові — і Михайло зі своїми грішми замовк (абзаци 130–131).',
+  ];
+  const svitN2Sentences = svitN2Text
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+  expect(svitN2Sentences, '#svit-n2 must contain only the three verified sentences').toEqual(
+    expectedSvitN2Sentences,
+  );
+  expect(svitN2Text, '#svit-n2 whole-note normalized text integrity').toBe(
+    expectedSvitN2Sentences.join(' '),
+  );
 });
