@@ -4,12 +4,13 @@
   "roster": "history-and-biographies-v2/people.md (PR #14192), B001-B410",
   "counts": {
     "entries_checked": 410,
-    "flag_rows": 43,
-    "people_flagged": 42,
-    "probable_rows": 13,
+    "flag_rows": 46,
+    "people_flagged": 45,
+    "probable_rows": 16,
     "check_rows": 30,
     "missing_proposed": 30,
-    "spot_checked": 20
+    "spot_checked": 20,
+    "restore": 6
   },
   "flags": [
     {
@@ -491,6 +492,74 @@
       "sources": [
         "https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/main/site/src/data/bio/retired.mjs"
       ]
+    },
+    {
+      "id": "B186",
+      "name": "withheld",
+      "flag": "active-service",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Active service: leave out until the service ends.",
+      "sources": [],
+      "source_note": "A dated 2026 source was sent to the coordinator. It is not published, for the person's safety."
+    },
+    {
+      "id": "B188",
+      "name": "withheld",
+      "flag": "active-service",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Active service: leave out until the service ends.",
+      "sources": [],
+      "source_note": "A dated 2026 source was sent to the coordinator. It is not published, for the person's safety."
+    },
+    {
+      "id": "B409",
+      "name": "withheld",
+      "flag": "active-service",
+      "strength": "probable",
+      "on_site_list": true,
+      "reason": "Active service: leave out until the service ends.",
+      "sources": [],
+      "source_note": "A dated 2026 source was sent to the coordinator. It is not published, for the person's safety."
+    }
+  ],
+  "restore": [
+    {
+      "id": "B190",
+      "name": "Олександра Матвійчук",
+      "now": "heads the Centre for Civil Liberties (December 2026)",
+      "source": "https://detector.media/infospace/article/254790/2026-12-17-meta-vidnovyla-feysbuk-akaunt-oleksandry-matviychuk-pislya-odnodennoi-deaktyvatsii/"
+    },
+    {
+      "id": "B293",
+      "name": "Станіслав Асєєв",
+      "now": "journalist and writer; called a former serviceman (November 2026)",
+      "source": "https://detector.media/infospace/article/254063/2026-11-17-stanislav-asieiev-stav-lavreatom-cheskoi-nagorody-pamyati-narodiv/"
+    },
+    {
+      "id": "B294",
+      "name": "Владислав Єсипенко",
+      "now": "journalist with Крим.Реалії (June 2026)",
+      "source": "https://www.radiosvoboda.org/a/news-zelensky-iesypenko-orden-za-zasluhy/33791131.html"
+    },
+    {
+      "id": "B332",
+      "name": "Наріман Джелял",
+      "now": "ambassador to Türkiye",
+      "source": "https://www.radiosvoboda.org/a/krymski-zhurnalisty-uvyaznennya-rosiya/33747631.html"
+    },
+    {
+      "id": "B407",
+      "name": "Ірина Цілик",
+      "now": "film director (March 2026)",
+      "source": "https://detector.media/community/article/248417/2026-03-18-chervona-zona-iryny-tsilyk-zdobula-pidtrymku-arte-france-cinma/"
+    },
+    {
+      "id": "B408",
+      "name": "Наталка Ворожбит",
+      "now": "playwright and film director (August 2026)",
+      "source": "https://suspilne.media/culture/1445767-vze-ne-maemo-prava-na-vidkritij-final-natalka-vorozbit-pro-demoniv-i-robotu-z-ruslanou-pisankou-ta-aktorom-rosianinom/"
     }
   ],
   "missing_people": [

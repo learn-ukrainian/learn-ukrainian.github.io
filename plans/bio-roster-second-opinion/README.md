@@ -5,12 +5,13 @@ Everyone without a flag below can stay.
 
 ## Result
 
-- **42 people have a flag; 368 have none.** Of the 43 flags, 13 are "probable" and 30 are "check".
+- **45 people have a flag; 365 have none.** Of the 46 flags, 16 are "probable" and 30 are "check".
 - **Probable** means the source states the fact plainly and it fits the rule for removal or correction. **Check** means the
   facts are real but point both ways, or the evidence is thin; the owner decides.
 - **Clearest case still on the site: B247 Павло Тичина.** I found nobody else still on the site
   with such high posts in the Soviet state. I suggest removing him, or keeping him as a deliberate exception.
 - **Five names need a patronymic or years**, because a well-known other person has the same name.
+- **Nine names that plan v2 withholds:** six can come back; three are people now serving in the armed forces and stay out (section 7).
 - No duplicates. No entry matched to the wrong person.
 - 30 important people are missing; they are listed at the end.
 
@@ -100,7 +101,24 @@ Both are already off the site.
   Омелян Ковч, Номан Челебіджіхан, Борис Тен.
 - Already decided, so not flagged: B034 Пушкар is told with B035 Виговський, and B040 Брюховецький with B042 Дорошенко.
 
-## 7. Important people missing
+## 7. The nine withheld entries
+
+The rule: living public people stay; only people now serving in the armed forces are left out.
+
+- **Leave out, active service:** B186, B188, B409. I found a dated 2026 source for each. The sources go to the coordinator and are not
+  published here, for the people's safety.
+- **Restore:** I found no sign that any of these six is serving now.
+
+| No. | Name | What the source shows | Source |
+| --- | --- | --- | --- |
+| B190 | Олександра Матвійчук | heads the Centre for Civil Liberties (December 2026) | [Детектор медіа](https://detector.media/infospace/article/254790/2026-12-17-meta-vidnovyla-feysbuk-akaunt-oleksandry-matviychuk-pislya-odnodennoi-deaktyvatsii/) |
+| B293 | Станіслав Асєєв | journalist and writer; called a former serviceman (November 2026) | [Детектор медіа](https://detector.media/infospace/article/254063/2026-11-17-stanislav-asieiev-stav-lavreatom-cheskoi-nagorody-pamyati-narodiv/) |
+| B294 | Владислав Єсипенко | journalist with Крим.Реалії (June 2026) | [Радіо Свобода](https://www.radiosvoboda.org/a/news-zelensky-iesypenko-orden-za-zasluhy/33791131.html) |
+| B332 | Наріман Джелял | ambassador to Türkiye | [Радіо Свобода](https://www.radiosvoboda.org/a/krymski-zhurnalisty-uvyaznennya-rosiya/33747631.html) |
+| B407 | Ірина Цілик | film director (March 2026) | [Детектор медіа](https://detector.media/community/article/248417/2026-03-18-chervona-zona-iryny-tsilyk-zdobula-pidtrymku-arte-france-cinma/) |
+| B408 | Наталка Ворожбит | playwright and film director (August 2026) | [Суспільне](https://suspilne.media/culture/1445767-vze-ne-maemo-prava-na-vidkritij-final-natalka-vorozbit-pro-demoniv-i-robotu-z-ruslanou-pisankou-ta-aktorom-rosianinom/) |
+
+## 8. Important people missing
 
 30 proposals, none on either list. For anyone killed since 2014, ask the family first.
 
@@ -144,7 +162,6 @@ Both are already off the site.
 - Judgements rest on Ukrainian sources: the Encyclopedia of the History of Ukraine (EIU), the Encyclopedia of Modern Ukraine
   (ЕСУ), the Institute of National Memory (УІНП) and Ukrainian media. No Russian or Soviet source is used as proof.
 - This was a search for warning signs, not a full biography of 410 people. A fact that the opened articles leave out can still be missing here.
-- Nine people whose names plan v2 withholds for wartime safety were checked too. None has a flag.
 - Two dates on the site differ slightly from ЕСУ: B098 Греків died on [2 December 1958](https://esu.com.ua/article-26958) (site: 1959), and B315 Іван Гончар was
   born in [1911](https://esu.com.ua/article-30815) (site: 1910/1911).
 
