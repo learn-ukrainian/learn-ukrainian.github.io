@@ -1006,10 +1006,10 @@ function collectEmptyDetailsLabels(html: string): {
       // Extract the direct <summary> for this <details> element (at nesting depth 0).
       const directSummary = findDirectSummary(inner);
       if (directSummary) {
-        const label = htmlToMarkdown(directSummary.inner, 3).trim();
+        const label = stripTagsToPlainText(directSummary.inner);
         const rest = inner.slice(0, directSummary.start) + inner.slice(directSummary.end);
         if (label && htmlToMarkdown(rest, 3).trim().length === 0) {
-          emptyFoldLabels.push(`**${label}**`);
+          emptyFoldLabels.push(label);
         }
       }
       if (stack.length === 0) {
@@ -1030,8 +1030,8 @@ function collectEmptyDetailsLabels(html: string): {
 
   const bareSummaryLabels: string[] = [];
   for (const m of outsideDetails.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
-    const label = htmlToMarkdown(m[1], 3).trim();
-    if (label) bareSummaryLabels.push(`**${label}**`);
+    const label = stripTagsToPlainText(m[1]);
+    if (label) bareSummaryLabels.push(label);
   }
   return { emptyFoldLabels, bareSummaryLabels };
 }
@@ -1072,26 +1072,21 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
   const bareSummaryLines = new Set<string>();
   const danglingAnchorLines = new Set<string>();
 
+  // Read the labels from the HTML so a correct exporter cannot hide them from the check.
   for (const html of htmlBlocks) {
     for (const m of html.matchAll(
-      /<div\b[^>]*(?:role="tablist"|class="[^"]*\bonly-js\b[^"]*")[^>]*>[\s\S]*?<\/div>/gi,
+      /<div\b[^>]*(?:role="tablist"|class="[^"]*\bonly-js\b[^"]*")[^>]*>([\s\S]*?)<\/div>/gi,
     )) {
-      for (const rendered of htmlToMarkdown(m[0], 3).split('\n')) {
-        const t = rendered.trim();
-        if (t) controlLines.add(t);
-      }
+      const label = stripTagsToPlainText(m[1]);
+      if (label) controlLines.add(label);
     }
     // Every <button> except quote cards (.card) and inline glossary words (.word) is an HTML-only control.
     for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
-      const attrs = m[1];
-      const classes = new Set(
-        (attrs.match(/\bclass=(?:"([^"]*)"|'([^']*)')/i)?.[1] ?? '').split(/\s+/).filter(Boolean),
-      );
-      if (classes.has('card') || classes.has('word')) continue;
-      for (const rendered of htmlToMarkdown(m[0], 3).split('\n')) {
-        const t = rendered.trim();
-        if (t) controlLines.add(t);
-      }
+      const [, doubleQuoted, singleQuoted] = m[1].match(/\bclass=(?:"([^"]*)"|'([^']*)')/i) ?? [];
+      const classes = (doubleQuoted ?? singleQuoted ?? '').split(/\s+/);
+      if (classes.includes('card') || classes.includes('word')) continue;
+      const label = stripTagsToPlainText(m[2]);
+      if (label) controlLines.add(label);
     }
     const { emptyFoldLabels, bareSummaryLabels } = collectEmptyDetailsLabels(html);
     for (const label of emptyFoldLabels) emptyFoldLines.add(label);
@@ -1136,7 +1131,8 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
       continue;
     }
 
-    if (isJoinedControlLine(trimmed)) {
+    const label = trimmed.replace(/\*\*/g, '');
+    if (isJoinedControlLine(label)) {
       let nextIdx = i + 1;
       while (nextIdx < lines.length && !lines[nextIdx].trim()) nextIdx += 1;
       const nextLine = lines[nextIdx]?.trim() ?? '';
@@ -1153,7 +1149,7 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
       continue;
     }
 
-    if (emptyFoldLines.has(trimmed)) {
+    if (emptyFoldLines.has(label)) {
       violations.push({
         slug: entry.slug,
         check: 'html-only-label-markdown',
@@ -1162,11 +1158,12 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
       continue;
     }
 
-    if (bareSummaryLines.has(trimmed)) {
+    if (bareSummaryLines.has(label)) {
       let nextIdx = i + 1;
       while (nextIdx < lines.length && !lines[nextIdx].trim()) nextIdx += 1;
       const nextLine = lines[nextIdx]?.trim() ?? '';
-      if (!nextLine || /^#{1,6}\s+/.test(nextLine) || bareSummaryLines.has(nextLine)) {
+      const nextLabel = nextLine.replace(/\*\*/g, '');
+      if (!nextLine || /^#{1,6}\s+/.test(nextLine) || bareSummaryLines.has(nextLabel)) {
         violations.push({
           slug: entry.slug,
           check: 'html-only-label-markdown',
@@ -1737,7 +1734,7 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
   });
 
   it('fails check 4 on bare note codes outside brackets (including internal source anchors) while allowing bracketed markers in Markdown (defect class: bio_series_bare_note_code_synthetic)', () => {
-    const withBareCodes = makeCleanSyntheticEntry({
+    const entry = makeCleanSyntheticEntry({
       witness: ['<p>Текст свідчення. <a href="#ref1">Дж3</a></p>'],
       sentenceNote: ['<p><a href="#r1">Р1</a> · <a href="#r2">Р2</a></p>'],
       sources: [
@@ -1750,12 +1747,27 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
         { id: 'credit', title: 'Світлини', body: ['<p>Музей.</p>'] },
       ],
     });
-    const hits = detectBareNoteCodesInMarkdown(withBareCodes);
+    const regressed: LoadedBiography = {
+      ...entry,
+      markdown: [
+        '## Звідки ми це знаємо',
+        'Текст свідчення. Дж3',
+        '## Одне речення',
+        'Р1 · Р2',
+        '## Джерела',
+        'У свідченні Дж3 згадано лист.',
+      ].join('\n\n'),
+    };
+    const hits = detectBareNoteCodesInMarkdown(regressed);
     expect(hits.map((v) => v.detail)).toEqual([
       '## Звідки ми це знаємо | Дж3 | Текст свідчення. Дж3',
       '## Одне речення | Р1 · Р2',
       '## Джерела | Дж3 | У свідченні Дж3 згадано лист.',
     ]);
+    expect(entry.markdown).toContain('Текст свідчення. [Дж3]');
+    expect(entry.markdown).toContain('[Р1] · [Р2]');
+    expect(entry.markdown).toContain('У свідченні [Дж3] згадано лист.');
+    expect(detectBareNoteCodesInMarkdown(entry)).toEqual([]);
 
     const withBracketedCode = makeCleanSyntheticEntry({
       witness: ['<p>Текст свідчення [Л1].</p>'],
@@ -1968,25 +1980,51 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(staleReason.unusedExemptions).toEqual(['synthetic-life']);
   });
 
-  it('fails check 12 on empty folds (including nested and before sibling text), standalone or inline plain buttons, and dangling internal anchors in Markdown (defect class: bio_series_html_only_label_markdown_synthetic)', () => {
-    const withHtmlControls = makeCleanSyntheticEntry({
+  it('fails check 12 on leaked controls, empty folds, orphan summaries, and dangling internal anchors in Markdown (defect class: bio_series_html_only_label_markdown_synthetic)', () => {
+    const entry = makeCleanSyntheticEntry({
       witness: ['<p>Свідчення очевидця.</p>', '<p><a href="#sources">Джерела про дітей ↗</a></p>'],
       exercises: [
         '<div class="seg only-js" role="tablist"><button role="tab">Варіант А</button><button role="tab">Варіант Б</button></div>',
+        '<div class="only-js"><strong>Toggle hints</strong></div>',
         '<p><button type="button">Показати відповідь</button><button type="button">Сховати відповідь</button></p>',
         '<button class="btn">Не можу вибрати</button>',
         '<details><summary>Перекладачі й видання</summary></details><p>Наступний абзац поза згорткою.</p>',
         '<details><summary>Зовнішня згортка</summary><p>Текст зовнішньої згортки.</p><details><summary>Порожня внутрішня згортка</summary></details></details>',
+        '<summary><strong>Orphan summary</strong></summary>',
       ],
     });
-    expect(detectHtmlOnlyLabelsInMarkdown(withHtmlControls).map((v) => v.detail)).toEqual([
+    const regressed: LoadedBiography = {
+      ...entry,
+      markdown: [
+        '## Звідки ми це знаємо',
+        'Свідчення очевидця.',
+        'Джерела про дітей',
+        '## Після розповіді',
+        'Варіант А · Варіант Б',
+        '**Toggle hints**',
+        '**Показати відповідь** · Сховати відповідь',
+        '**Не можу вибрати**',
+        '**Перекладачі й видання**',
+        'Наступний абзац поза згорткою.',
+        '**Зовнішня згортка**',
+        'Текст зовнішньої згортки.',
+        'Порожня внутрішня згортка',
+        '**Orphan summary**',
+      ].join('\n\n'),
+    };
+    expect(detectHtmlOnlyLabelsInMarkdown(regressed).map((v) => v.detail)).toEqual([
       '## Звідки ми це знаємо | dangling-anchor | Джерела про дітей',
       '## Після розповіді | control | Варіант А · Варіант Б',
-      '## Після розповіді | control | Показати відповідь · Сховати відповідь',
+      '## Після розповіді | control | **Toggle hints**',
+      '## Після розповіді | control | **Показати відповідь** · Сховати відповідь',
       '## Після розповіді | control | **Не можу вибрати**',
       '## Після розповіді | empty-fold | **Перекладачі й видання**',
-      '## Після розповіді | empty-fold | **Порожня внутрішня згортка**',
+      '## Після розповіді | empty-fold | Порожня внутрішня згортка',
+      '## Після розповіді | empty-fold | **Orphan summary**',
     ]);
+    expect(entry.markdown).toContain('Наступний абзац поза згорткою.');
+    expect(entry.markdown).toContain('**Зовнішня згортка**\n\nТекст зовнішньої згортки.');
+    expect(detectHtmlOnlyLabelsInMarkdown(entry)).toEqual([]);
   });
 
   it('ratchet fails on deleted live entries, stale entries, baseline growth, or unreadable base fixture (defect class: bio_series_ratchet_enforces_shrink_only_exact_diff)', () => {
