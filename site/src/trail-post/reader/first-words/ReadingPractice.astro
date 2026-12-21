@@ -1,7 +1,7 @@
 ---
 import Sound from './Sound.astro';
 import { rows, typingWords, words } from './lesson';
-const keys = rows.flat().filter(Boolean);
+const keys = rows.flat();
 const handT = 'M0 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 42 39';
 const handM = 'M0 43 Q4 52 7 42 Q10 34 12 22 L20 43 Q22 49 24 43 L32 22 V42 Q32 55 42 39';
 const handO = 'M0 39 C0 19 22 15 22 32 C22 51 0 54 0 39 Z';
@@ -12,14 +12,18 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
 <section id="reply" aria-labelledby="reply-heading">
   <h2 id="reply-heading">4 · Read and type</h2>
   <h3>Read all five words</h3>
-  <p>Spot the capitals and the little feet on these serif letters.</p>
+  <p>Read aloud before you press Play. Spot the capitals and the little feet on these serif letters. Use Slower to leave time to repeat each word.</p>
   <Sound sound={['dad','here','mom','there','yes']} label="all five" showLabel="en" />
   <details><summary>Check the order</summary>
     <p>Dad · here · mom · there · yes. Each of the three short words has one vowel and one syllable.</p>
   </details>
+  <details>
+    <summary>Read capitals on signs · <span lang="uk">ТУТ · ТАК · ТАТО</span></summary>
+    <p>Here · yes · dad. Compare <b lang="uk">А а</b> and <b lang="uk">У у</b>. Only the capital <b lang="uk">А</b> has a crossbar. Only the small <b lang="uk">у</b> dips below the line.</p>
+  </details>
   <h3>Type four words</h3>
   <div class="keyboard" data-typing>
-    <small id="key-gaps">Blank spaces are for later letters. The six keys follow the Ukrainian layout.</small>
+    <small id="key-help">Tap a letter to hear it and type it. Backspace removes the last letter. On paper, point to the keys on your practice sheet.</small>
     <div class="dictation">
       <b data-count>1 of 4</b>
       <label for="practice" tabindex="-1">Type “here” from memory.</label>
@@ -30,10 +34,9 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     <input id="practice" lang="uk" placeholder="Tap the keys below" inputmode="none" enterkeyhint="done" autocorrect="off" spellcheck="false" autocapitalize="off" autocomplete="off" />
     <p class="physical">Physical QWERTY with Ukrainian selected<br />{keys.map((letter,i) =>
       <span class="key-map">{'ERFJVN'[i]} → <b lang="uk">{letter}</b>{i === 5 ? '.' : ', '}</span>)}</p>
-    <div class="keys" role="group" aria-label="Ukrainian keyboard" aria-describedby="key-gaps">
-      {rows.map(row => <div>{row.map(key => key
-        ? <button type="button" lang="uk" data-key={key}>{key}</button>
-        : <span aria-hidden="true"></span>)}</div>)}
+    <div class="keys" role="group" aria-label="Ukrainian keyboard" aria-describedby="key-help">
+      {rows.map(row => <div>{row.map(key =>
+        <button type="button" lang="uk" data-key={key}>{key}</button>)}</div>)}
     </div>
     <div class="options"><button type="button" data-erase>Backspace</button><button type="button" data-check>Check my typing</button></div>
     <button type="button" data-device aria-controls="practice">Use my own keyboard</button>
@@ -41,7 +44,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     <button type="button" data-change hidden>Now type “there”</button>
     <details><summary>Need a hint?</summary>
       <p data-tip="here">Start and end with <b lang="uk">т</b>. In between, use the vowel that dips below the line.</p>
-      <p data-tip="there" hidden>For “there”, keep the first letter. Add the vowel in Mom’s card, then its first letter.</p>
+      <p data-tip="there" hidden>For “there”, keep the first letter. Add the vowel in the word for “mom”, then the sound it starts with.</p>
       <p data-tip="yes" hidden>Start like “there”. Change the last letter to the sound of k in “sky”.</p>
       <p data-tip="mom" hidden>Start with <b lang="uk">м</b>. Add the vowel in “father”. Repeat the pair.</p>
       <p data-tip="dad" hidden>Start each beat with <b lang="uk">т</b>. Finish with the round vowel.</p>
@@ -52,50 +55,58 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     <summary>Quick sound check · <b lang="uk">м + а · т + у · к + о</b></summary>
     <p>Slide the sounds together. Did you use the vowel in “food” for the middle pair? Finish the last pair with round lips.</p>
   </details>
-  <p class="step-end">Ready for dinner? <a href="#steps">Steps ↑</a> <a data-next-step href="#final">Next step · 5 →</a></p>
+  <p class="step-end">Now put the words together. <a href="#steps">Steps ↑</a> <a data-next-step href="#final">Next step · 5 →</a></p>
 </section>
 <section id="final" aria-labelledby="final-heading">
-  <h2 id="final-heading">5 · Set the table</h2>
-  <p>Read, tap a seat, then play the words one by one. Say them together in one breath. These sentences need no word for “is”.</p>
+  <h2 id="final-heading">5 · Read short sentences</h2>
+  <p>Read the first word to find out who. Read the second to find out where. These sentences need no word for “is”.</p>
+  <p>Choose the meaning, then listen. “Word by word” means you’ll hear two separate recordings. Try saying the whole sentence in one breath.</p>
   {([['mom', 'there'], ['dad', 'here']] as const).map(([person, place], i) => (
     <div class="question" data-choice={place} role="group" aria-label={'Sentence ' + (i + 1)}>
       <Sound sound={[person, place]} label={'sentence ' + (i + 1)} showLabel="en" sentence>
-        <div class="tabletop" slot="before-play">
-          {(['there','here'] as const).map(position => (
-            <button type="button" class={position === 'here' ? 'near' : 'across'} data-answer={position}>
-              <span class="place-card" lang="uk">{words[person].print}</span>
-              <i class:list={['token', { striped: position === 'here' }]}></i>{position === 'here' ? 'Beside you' : 'Across'}
-            </button>
-          ))}
-          <b class="you">You</b>
+        <div slot="before-play">
+          <p>Where is {i ? 'Dad' : 'Mom'}?</p>
+          <div class="options">
+            <button type="button" data-answer="here">Here</button>
+            <button type="button" data-answer="there">There</button>
+          </div>
         </div>
       </Sound>
       <p data-result role="status"></p>
       <p hidden data-hint>Read the last word again. <b lang="uk">тут</b> (here) ends in <b lang="uk">т</b>. <b lang="uk">там</b> (there) ends in <b lang="uk">м</b>.</p>
-      <p hidden data-right>{person === 'mom' ? 'Mom sits across the table from you.' : 'Dad sits beside you.'}</p>
+      <p hidden data-right>{person === 'mom' ? 'Mom is there.' : 'Dad is here.'}</p>
     </div>
   ))}
-  <p>Is Dad beside you? Say your reply and picture its three letters.</p>
+  <p>Is Dad here? Say your reply in Ukrainian. Can you write its three letters from memory?</p>
   <details>
     <summary>Check your reply</summary>
     <p><b lang="uk">так</b> — yes! Did you finish with <b lang="uk">к</b>?</p>
     <Sound sound="yes" label={words.yes.print} showLabel="uk" />
   </details>
-  <div class="question" data-choice="mom">
-    <h3>A new note</h3>
-    <Sound sound={['mom', 'here']} label="the note" showLabel="en" sentence>
-      <div slot="before-play">
-        <p>The seats have changed. Who’s beside you now?</p>
-        <div class="options">
-          <button type="button" data-answer="dad">Dad</button>
-          <button type="button" data-answer="mom">Mom</button>
+  <h3>Now change the first word</h3>
+  {([['mom', 'here'], ['dad', 'there']] as const).map(([person, place], i) => (
+    <div class="question" data-choice={person} role="group" aria-label={'Sentence ' + (i + 3)}>
+      <Sound sound={[person, place]} label={'sentence ' + (i + 3)} showLabel="en" sentence>
+        <div slot="before-play">
+          <p>Who is {place} now?</p>
+          <div class="options">
+            <button type="button" data-answer="dad">Dad</button>
+            <button type="button" data-answer="mom">Mom</button>
+          </div>
         </div>
-      </div>
-    </Sound>
-    <p data-result role="status"></p>
-    <p hidden data-hint>Read the first word again. Does it start with the bar on top or with two peaks?</p>
-    <p hidden data-right>Mom is here, beside you. You read the new note!</p>
-  </div>
+      </Sound>
+      <p data-result role="status"></p>
+      <p hidden data-hint>Read the first word again. Does it start with the bar on top or with two peaks?</p>
+      <p hidden data-right>{person === 'mom' ? 'Mom is here.' : 'Dad is there.'}</p>
+    </div>
+  ))}
+  <details>
+    <summary>Write by ear</summary>
+    <p>Play each word and print it in the air or on paper.</p>
+    <details><summary>No sound? Show the words in English</summary>Dad, then mom.</details>
+    <div class="tools"><Sound sound="dad" label="word one" showLabel="en" /><Sound sound="mom" label="word two" showLabel="en" /></div>
+    <details><summary>Check your spelling</summary><p lang="uk">тато · мама</p></details>
+  </details>
   <details id="handwriting">
     <summary>Optional · Reading handwriting</summary>
     <div class="question" data-choice="тато">
@@ -111,7 +122,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
       </div>
       <p>Three joined downstrokes make <b lang="uk">т</b> look like an English m, even in some italic print.
         Look for a sharp dip in <b lang="uk">м</b>. The oval with a stem is <b lang="uk">а</b>.</p>
-      <p>We covered the last letter so you can try the first three. Which card is this?</p>
+      <p>We covered the last letter so you can try the first three. Which word is this?</p>
       <div class="hands">
         <svg viewBox="0 0 165 65" role="img" aria-label="Handwriting with three downstrokes, an oval with a stem, then three downstrokes">
           <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
@@ -132,10 +143,10 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
         If you need another clue, uncover the last loop.</p>
       <p hidden data-right>Yes, <b lang="uk">тато</b> — dad.
         Both three-stroke letters are <b lang="uk">т</b>. The last loop is <b lang="uk">о</b>.</p>
-      <div hidden data-confirm><Sound sound="dad" label="the handwritten card" /></div>
+      <div hidden data-confirm><Sound sound="dad" label="the handwritten word" /></div>
     </div>
     <div class="question" data-choice="мама">
-      <h3>Which card is this?</h3>
+      <h3>Which word is this?</h3>
       <p>Look at the first stroke. Do you see a sharp dip or three joined downstrokes?</p>
       <div class="hands">
         <svg viewBox="0 0 165 65" role="img" aria-label="A sharp dip, an oval with a stem, then another dip">
@@ -152,8 +163,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
       <p data-result role="status"></p>
       <p hidden data-hint>Look at the first stroke again. Find the sharp dip between two peaks.</p>
       <p hidden data-right><b lang="uk">мама</b> — mom. Both halves start with <b lang="uk">м</b> and end in <b lang="uk">а</b>.</p>
-      <div hidden data-confirm><Sound sound="mom" label="the handwritten card" /></div>
+      <div hidden data-confirm><Sound sound="mom" label="the handwritten word" /></div>
     </div>
   </details>
-  <p class="step-end">Three sentences! <a href="#steps">Steps ↑</a> <a data-next-step href="#first-try">Next step · 6 →</a></p>
+  <p class="step-end">You read four sentences! <a href="#steps">Steps ↑</a> <a data-next-step href="#first-try">Next step · 6 →</a></p>
 </section>

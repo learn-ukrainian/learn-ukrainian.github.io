@@ -20,10 +20,9 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#paper"
   link.onclick = () => { paper.open = true; };
 }
 
-// Browser print defaults to the practice sheet. Restore the teacher’s closed
-// key after printing so answers never stay on the classroom screen.
+// Browser print defaults to the practice sheet. Restore its previous state afterwards.
 const teacher = document.querySelector<HTMLDetailsElement>('#teacher')!;
-let openedForPrint: HTMLDetailsElement[] = [];
+let openedForPrint = false;
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-print]')) {
   button.onclick = () => {
     teacher.classList.toggle('print-teacher', button.dataset.print === 'teacher');
@@ -31,13 +30,12 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-print]'
   };
 }
 window.addEventListener('beforeprint', () => {
-  const sheets = teacher.classList.contains('print-teacher')
-    ? [...teacher.querySelectorAll('details')] : [paper];
-  openedForPrint = sheets.filter(sheet => !sheet.open);
-  for (const sheet of openedForPrint) sheet.open = true;
+  openedForPrint = !teacher.classList.contains('print-teacher') && !paper.open;
+  if (openedForPrint) paper.open = true;
 });
 window.addEventListener('afterprint', () => {
-  for (const sheet of openedForPrint) sheet.open = false;
+  if (openedForPrint) paper.open = false;
+  openedForPrint = false;
   teacher.classList.remove('print-teacher');
 });
 
@@ -75,7 +73,8 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
         voice = clips[index];
         voice.currentTime = 0;
         voice.playbackRate = Number(button.dataset.speed);
-        line[index]?.classList.add('speaking');
+        if (box.hasAttribute('data-take')) line.forEach(word => word.classList.add('speaking'));
+        else line[index]?.classList.add('speaking');
         voice.onended = () => {
           line[index]?.classList.remove('speaking');
           if (index + 1 === clips.length) stop();
@@ -306,10 +305,13 @@ check.onclick = () => {
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-video]')) {
   button.onclick = () => {
     const player = document.createElement('iframe');
-    player.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.video;
+    stopPlayback?.();
+    player.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.video + '?autoplay=1';
+    player.allow = 'autoplay; fullscreen';
+    player.tabIndex = 0;
     player.title = 'Ukrainian Lessons · ' + button.dataset.letter;
     player.allowFullscreen = true;
     button.replaceWith(player);
-    player.focus();
+    player.focus({ preventScroll: true });
   };
 }

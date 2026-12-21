@@ -15,14 +15,17 @@ const accessibleLabel = alternate ? label + ' in Yabluko' : label;
 const recordings = import.meta.glob<string>('./voice/*.mp3', {
   eager: true, query: '?url&no-inline', import: 'default',
 });
-const urls = (Array.isArray(sound) ? sound : [sound]).map(key => {
+// Natural single-take slots. Add the credited recordings as voice/mom-there.mp3,
+// dad-here.mp3, mom-here.mp3 and dad-there.mp3. Each replaces just its own pair.
+const take = sentence && Array.isArray(sound) ? recordings['./voice/' + sound.join('-') + '.mp3'] : undefined;
+const urls = take ? [take] : (Array.isArray(sound) ? sound : [sound]).map(key => {
   const file = sentence && (key === 'here' || key === 'there') ? 'shtooka-' + key : key;
   const url = alternate?.clip ?? recordings['./voice/' + file + '.mp3'];
   if (!url) throw new Error('Missing first reading recording: ' + key);
   return url;
 });
 ---
-<div class="listen" data-listen data-sentence={sentence}>
+<div class="listen" data-listen data-sentence={sentence} data-take={take ? true : undefined}>
   {urls.map(url => <audio preload="none" src={url}></audio>)}
   {Array.isArray(sound) && <div class="new-print" lang="uk">
     {sound.map((key, index) => {
@@ -32,6 +35,7 @@ const urls = (Array.isArray(sound) ? sound : [sound]).map(key => {
     })}
   </div>}
   <slot name="before-play" />
+  {sentence && <small>{take ? "Full sentence" : "Word by word"}</small>}
   <div class="speeds">
     <button type="button" data-speed="1" aria-label={'Play ' + accessibleLabel}>Play{showLabel && <span lang={showLabel}>{' ' + label}</span>}</button>
     <button type="button" data-speed="0.75" aria-label={'Slower ' + accessibleLabel}>Slower</button>

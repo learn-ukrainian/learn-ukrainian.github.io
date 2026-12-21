@@ -7,7 +7,7 @@ export const commons = (text: string) =>
 export const words = {
   mom: { print: 'мама', marked: 'ма́ма', meaning: 'mom', example: '“Who’s that in the photo?”' },
   dad: { print: 'тато', marked: 'та́то', meaning: 'dad', example: '“Who’s picking you up today?”' },
-  here: { print: 'тут', marked: 'тут', meaning: 'here', example: '“Where can I sit?” You point beside you.' },
+  here: { print: 'тут', marked: 'тут', meaning: 'here', example: '“Where’s my phone?” You point to the phone in your hand.' },
   there: { print: 'там', marked: 'там', meaning: 'there', example: '“Where’s the bus stop?” You point across the street.' },
   yes: { print: 'так', marked: 'так', meaning: 'yes', example: '“Is Mom home?”' },
 } as const;
@@ -61,11 +61,7 @@ export const firstTry = [
   { key: 'comma', print: 'ко́ма', meaning: 'comma' },
 ] as const;
 
-export const rows = [
-  ['у', 'к', '', '', ''],
-  ['', 'а', '', '', 'о'],
-  ['', 'м', '', 'т'],
-];
+export const rows = [['у', 'к'], ['а', 'о'], ['м', 'т']] as const;
 
 // Capital models share the baseline of their lowercase partners.
 export const capitals = {
