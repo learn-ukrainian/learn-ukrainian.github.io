@@ -122,27 +122,28 @@ test('Ivan Franko prose, verse blocks, fact-check repairs, glossary, map stops a
   const prose = paragraphs.map((paragraph) =>
     paragraph.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  // SHA-256 of JSON.stringify of all 152 approved story paragraphs (with \n line breaks on the 2 verse blocks).
+  // SHA-256 of JSON.stringify of all 146 approved story paragraphs (with \n line breaks on the 2 verse blocks).
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '950f3e644e745be97a14a765ec0bad0c1c1b6be5c218aeb6fe752c074e81f86c',
+    'ba0936cbae56360b30c1c6b4177f8996d1e0e10f52161f56e4e56c8800ef88cb',
   );
   expect(story.chapters).toHaveLength(7);
-  expect(paragraphs).toHaveLength(152);
+  expect(paragraphs).toHaveLength(146);
   expect(paragraphs.filter((paragraph) => paragraph.verse).map((paragraph) => paragraph.n)).toEqual(
-    [12, 117],
+    [12, 116],
   );
   expect(story.era).toBe('indigo');
-  expect(story.glossary).toHaveLength(17);
+  expect(story.glossary).toHaveLength(22);
   expect(story.glossary.find((entry) => entry.word === 'паліту́рник')).toEqual({
     word: 'паліту́рник',
     meaning: 'Майстер, який оправляє книжки.',
     source: 'ВЕСУМ · УМІФ · СУМ-20',
   });
-  expect(story.stops).toHaveLength(55);
+  expect(story.stops).toHaveLength(31);
   const reachablePins = new Set(story.stops.map((stop) => stop.pin).filter((pin) => pin >= 0));
-  expect(reachablePins.size).toBe(17);
+  expect(reachablePins.size).toBe(18);
   for (const stop of story.stops) {
-    if (stop.pin >= 0) expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
+    expect(stop.pin).toBeGreaterThanOrEqual(0);
+    expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
   }
   expect(story.years).toHaveLength(21);
   expect(story.years.at(-1)?.date).toBe('1917–1922');
@@ -165,7 +166,7 @@ test('Ivan Franko prose, verse blocks, fact-check repairs, glossary, map stops a
   expect(fullProse).toContain(
     'Сповідатися в отця Василя Давидяка відмовився. У своєму домі 28 травня 1916 року й помер.',
   );
-  expect(fullProse).toContain('«Накладом Ольги Франко».\nУгоду підписала Ольга, гроші дав книгар.');
+  expect(fullProse).toContain('«Накладом Ольги Франко». Угоду підписала Ольга, гроші дав книгар.');
   expect(fullProse).toContain(
     'поліція перехопила його листа до Франкового товариша Михайла Павлика.',
   );
@@ -384,22 +385,203 @@ test('Ivan Franko apparatus removes stale Stus transition, duplicate photo credi
   expect(ev2).toContain('esu.com.ua/article-891955');
 });
 
-test('Ivan Franko map stops name verified geographic places and do not mark known cities as approximate (defect class: franko_map_stops_non_place_or_blanket_approximate)', () => {
+test('Ivan Franko map stops name verified geographic places, include Dovhopole pin and Bukovyna/inset labels, avoid consecutive duplicates, and do not mark known cities as approximate (defect class: franko_map_stops_non_place_missing_pin_duplicates_or_blanket_approximate)', () => {
   expect(story.stops.every((stop) => stop.approx)).toBe(false);
   expect(story.stops.filter((stop) => stop.approx)).toHaveLength(0);
 
-  const stop102 = story.stops.find((stop) => stop.paragraph === 102);
-  expect(stop102).toEqual({
-    paragraph: 102,
-    pin: -1,
+  const svg = story.maps[0];
+  expect(svg).toContain('data-place="17"');
+  expect(svg).toContain('>Довгополе<');
+  expect(svg).toContain('>Буковина<');
+  expect(svg).toContain('>Поза Галичиною<');
+  expect(svg).not.toContain('>Європа<');
+
+  const stopDovhopole = story.stops.find((stop) => stop.paragraph === 101);
+  expect(stopDovhopole).toEqual({
+    paragraph: 101,
+    pin: 17,
     town: 'Довгополе',
     date: '1898',
     map: 0,
     approx: false,
   });
   expect(story.stops.some((stop) => /Лист до/i.test(stop.town))).toBe(false);
+  expect(story.stops.every((stop) => stop.pin >= 0)).toBe(true);
 
-  const stop104 = story.stops.find((stop) => stop.paragraph === 104);
-  expect(stop104?.town).toBe('Київ');
-  expect(stop104?.approx).toBe(false);
+  // Zero consecutive duplicate towns in the map stop list.
+  for (let i = 1; i < story.stops.length; i += 1) {
+    expect(story.stops[i].town, `duplicate consecutive stop at index ${i}`).not.toBe(
+      story.stops[i - 1].town,
+    );
+  }
+
+  // Non-biographical stops carry explicit parenthetical context.
+  expect(story.stops.find((stop) => stop.pin === 10)?.town).toBe('Тухля (повість «Захар Беркут»)');
+  expect(story.stops.find((stop) => stop.pin === 16)?.town).toBe('Харків (навчання Ольги)');
+  expect(story.stops.find((stop) => stop.pin === 12)?.town).toBe('Женева (друкарня Драгоманова)');
+
+  // Every map stop points to a paragraph that names its place.
+  const paragraphText = new Map(
+    story.chapters
+      .flatMap((chapter) => chapter.paragraphs)
+      .map((p) => [
+        p.n,
+        p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+      ]),
+  );
+  const placePatterns: Record<number, RegExp> = {
+    0: /Нагуєвич/iu,
+    1: /Ясениц/iu,
+    2: /Дрогобич/iu,
+    3: /Льв(?:ів|ов)/iu,
+    4: /Борислав/iu,
+    5: /Лолин/iu,
+    6: /Коломи/iu,
+    7: /Яблунів/iu,
+    8: /Берез/iu,
+    9: /Криворівн/iu,
+    10: /Тухл/iu,
+    11: /Чернівц/iu,
+    12: /Женев/iu,
+    13: /Відн/iu,
+    14: /Краков/iu,
+    15: /Ки(?:їв|єв)/iu,
+    16: /Харков/iu,
+    17: /Довгопол/iu,
+  };
+  for (const stop of story.stops) {
+    const text = paragraphText.get(stop.paragraph) ?? '';
+    expect(text, `stop p.${stop.paragraph} (${stop.town}) must name its place`).toMatch(
+      placePatterns[stop.pin],
+    );
+  }
+
+  const stopKyivUndated = story.stops.find((stop) => stop.paragraph === 103);
+  expect(stopKyivUndated?.town).toBe('Київ');
+  expect(stopKyivUndated?.approx).toBe(false);
+});
+
+test('Ivan Franko sources, unknown section, and photo credits remove dead notes, out-of-order jumps, legacy section titles, editorial residue, and raw English metadata (defect class: franko_sources_unknown_or_credit_editorial_residue_regression)', () => {
+  const ev1 = story.sources.find((s) => s.id === 'ev1')!;
+  const ev2 = story.sources.find((s) => s.id === 'ev2')!;
+  const updates = story.sources.find((s) => s.id === 'updates')!;
+
+  // All ev1 notes are contiguous 1..87 in exact narrative first-use order with zero unreferenced notes.
+  const definedIds = ev1.body
+    .map((block) => block.match(/^<div id="e(\d+)">/)?.[1])
+    .filter((id): id is string => Boolean(id))
+    .map(Number);
+  expect(definedIds).toEqual(Array.from({ length: 87 }, (_, i) => i + 1));
+
+  const seenFirstUse: number[] = [];
+  const seenSet = new Set<number>();
+  for (const p of story.chapters.flatMap((c) => c.paragraphs)) {
+    for (const ref of p.evidenceRefs ?? []) {
+      const n = Number(ref);
+      if (!seenSet.has(n)) {
+        seenSet.add(n);
+        seenFirstUse.push(n);
+      }
+    }
+  }
+  expect(seenFirstUse).toEqual(definedIds);
+
+  // Current section names in ev2, no legacy working titles anywhere in sources.
+  const ev2Html = ev2.body.join('\n');
+  expect(ev2Html).toContain('<h4>Рідні й близькі</h4>');
+  expect(ev2Html).toContain('<h4>Тим часом у світі</h4>');
+  expect(ev2Html).toContain('<h4>Що залишилося сьогодні</h4>');
+  expect(ev2Html).toContain('<h4>Звідки ми це знаємо</h4>');
+  const allSourcesHtml = story.sources.flatMap((s) => s.body).join('\n');
+  expect(allSourcesHtml).not.toContain('Свої люди');
+  expect(allSourcesHtml).not.toContain('Куди можна піти');
+  expect(allSourcesHtml).not.toContain('Звідки ми знаємо');
+  expect(updates.body.join('\n')).not.toContain('у вправі');
+  expect(updates.body.join('\n')).not.toContain('нових записів');
+
+  // Reader-facing «Що залишилося невідомим»: concise, no unmentioned topics or audit jargon.
+  const unknownItems = [...story.unknown.matchAll(/<li>/g)];
+  expect(unknownItems.length).toBe(12);
+  expect(story.unknown).not.toMatch(
+    /Джеджалик|москвофільств|Перепоховання|Інтернаціоналу|Докази 42|використаному раніше|залишено в доказах|не використано/iu,
+  );
+
+  // Photo credits localized in Ukrainian (no raw English dates or Creative Commons prose).
+  const credits = [story.opening.credit, ...story.pictures.map((pic) => pic.credit)];
+  for (const credit of credits) {
+    expect(credit).not.toMatch(/15 January 2008|public domain|Unported|International/);
+  }
+  expect(story.opening.credit).toContain('Суспільне надбання');
+  expect(story.pictures[0].credit).toContain('15 січня 2008 року');
+  expect(story.pictures[1].credit).toContain('Архівна світлина');
+});
+
+test('Ivan Franko prose, glossary, world, visit links, recordings, and «Після розповіді» verbatim quotes match rendered-page review repairs (defect class: franko_prose_glossary_world_visit_media_or_exercise_quotes_regression)', async () => {
+  const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
+  const fullProse = paragraphs
+    .map((p) => p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''))
+    .join('\n');
+
+  // Targeted prose repairs.
+  expect(fullProse).toContain('забороняли друк українською');
+  expect(fullProse).not.toContain('обмежували друк українською');
+  expect(fullProse).toContain('Прожив на них три дні.');
+  expect(fullProse).not.toContain('Прожив ними три дні.');
+  expect(fullProse).toContain('У повісті монголи в Тухлі');
+  expect(fullProse).toContain('не затвердило цього рішення');
+  expect(fullProse).toContain('в листі з Довгополого');
+  expect(fullProse).toContain('25-річчя його літературної праці');
+  expect(fullProse).toContain('світоглядні суперечки');
+
+  // Five new verified B2 glossary words present and linked in prose.
+  const newWords = ['нада́рмо', 'при́крий', 'сухо́ти', 'докона́ти', 'гризо́та'];
+  const linkedIndices = new Set(
+    paragraphs
+      .flatMap((p) => p.text)
+      .filter((part): part is { word: number; label: string } => typeof part !== 'string')
+      .map((part) => part.word),
+  );
+  for (const word of newWords) {
+    const idx = story.glossary.findIndex((entry) => entry.word === word);
+    expect(idx, `glossary missing ${word}`).toBeGreaterThan(-1);
+    expect(linkedIndices.has(idx), `glossary word ${word} not linked in prose`).toBe(true);
+  }
+
+  // «Тим часом у світі», museum links in «Що залишилося сьогодні», and «Записи».
+  expect(story.world).toHaveLength(4);
+  const visitHtml = story.visit.join('\n');
+  expect(visitHtml).toContain('https://dimfranka.lviv.ua/');
+  expect(visitHtml).toContain('https://kamenyar.info/');
+  expect(visitHtml).toContain('https://lviv-lychakiv.com.ua/');
+  expect(story.media).toBeDefined();
+  const mediaHtml = story.media!.join('\n');
+  expect(mediaHtml).toContain('https://www.youtube.com/watch?v=51AH5J6Rmcw');
+  expect(mediaHtml).toContain('https://www.youtube.com/watch?v=s55Q4jsTfpA');
+  expect(mediaHtml).toContain(
+    'https://hromadske.radio/podcasts/hromadska-hvylya/ivan-franko-komisar-chy-vil-ukrayinskoyi-literatury',
+  );
+
+  // «Після розповіді»: language notes for Olha & зрезигнований, and verbatim quotes in Stop 3 (#svidky).
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: { story, section } });
+  const doc = parseHtml(html);
+
+  expect(doc.querySelector('#m-n1')?.textContent).toContain('предложення');
+  expect(doc.querySelector('#dvoie .gloss')?.textContent).toContain('Зрезигнований');
+
+  const stop3Quotes = [...doc.querySelectorAll('#svidky [role="tabpanel"] blockquote')].map(
+    (el) => el.textContent?.trim() ?? '',
+  );
+  expect(stop3Quotes).toHaveLength(6);
+  for (const quote of stop3Quotes) {
+    expect(quote, 'Stop 3 blockquote must be a direct quotation, not a paraphrase').toMatch(
+      /^«.*»\.?$/u,
+    );
+  }
+  expect(stop3Quotes[0]).toContain('адресованого мені листа від М. Драгоманова');
+  expect(stop3Quotes[3]).toContain('Врятував Франка готельний слуга');
+  expect(doc.querySelector('#svidky')?.textContent).not.toContain(
+    'Через шістнадцять років після арешту Франко згадував',
+  );
+  expect(doc.querySelector('#svidky')?.textContent).not.toContain('Описує готельного слугу');
 });
