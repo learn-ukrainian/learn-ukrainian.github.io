@@ -59,7 +59,9 @@ def catalog_claude_reviewer() -> str:
     """
     from lu_machinery.review.model_catalog import ModelCatalogError, resolve_role
 
-    candidates = resolve_role("anthropic_authority_reviewer", purpose="inspect", transport="native_claude").candidates
+    # An inspect resolution lists every route of the seat and marks the others in exclusion_reasons.
+    resolution = resolve_role("anthropic_authority_reviewer", purpose="inspect", transport="native_claude")
+    candidates = [candidate for candidate in resolution.candidates if not candidate.exclusion_reasons]
     if not candidates:
         raise ModelCatalogError("the model catalog offers no native Claude authority reviewer")
     return candidates[0].model_id
