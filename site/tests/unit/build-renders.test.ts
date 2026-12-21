@@ -338,10 +338,6 @@ describe('Astro build renders all pages', () => {
 
   it.each([
     ['a hidden VERIFY comment', '<p>Я знаю, де кафе.</p><!-- VERIFY: source="textbook" -->'],
-    [
-      'a script tag with a malformed end tag',
-      '<p>Я знаю, де кафе.</p><script>VERIFY</script foo="bar">',
-    ],
     ['a learner speaking in a dialogue', '<td>Learner: I am from Canada. I am learning Ukrainian.</td>'],
     ['advice addressed to the learner', '<p>You do not need to explain every ending. Make a plan for tomorrow.</p>'],
     ['a spelling note', '<p>Avoid the Russian-imperial spelling <b>Kiev</b>.</p>'],

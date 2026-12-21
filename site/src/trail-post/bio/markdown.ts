@@ -349,7 +349,12 @@ function formatCodeSpan(raw: string): string {
 }
 
 function encodeMarkdownUrl(url: string): string {
-  return url.trim().replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
+  return url
+    .trim()
+    .replace(/ /g, '%20')
+    .replace(/\(/g, '%28')
+    .replace(/\)/g, '%29')
+    .replace(/\|/g, '%7C');
 }
 
 function escapeLinkLabel(label: string, escapePipes = false): string {
