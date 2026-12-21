@@ -84,8 +84,9 @@ test('published Stepaniv appears in reading order, on both routes and in llms.tx
   const reflection = md.split('## Після розповіді')[1].split('\n## ')[0];
   const glossary = md.split('## Словник')[1].split('\n## ')[0];
   expect(reflection).toContain('Правильних відповідей тут немає');
-  expect(reflection.match(/\?/g)).toHaveLength(3);
-  expect(reflection.match(/Звідки ці слова/g)).toHaveLength(3);
+  expect(reflection).toContain('писати нічого не треба, будь-яку можна пропустити');
+  expect(reflection.match(/\?/g)).toHaveLength(4);
+  expect(reflection.match(/^\*\*Звідки ці слова\*\*$/gm)).toHaveLength(3);
   expect(reflection).toContain('На бігу довідалась я, що наших багато попало в полон');
   expect(md).not.toContain('від іншого стрільця');
   const recordings = md.split('## Записи')[1].split('\n## ')[0];
@@ -113,17 +114,17 @@ test('published Stepaniv appears in reading order, on both routes and in llms.tx
 test('Stepaniv retains the revised prose, chapter breaks and glossary definitions (defect class: stepaniv_text_or_glossary_drift)', () => {
   validateReferences(story);
   expect(story.chapters.map((c) => c.paragraphs.length)).toEqual([
-    6, 16, 13, 16, 30, 22, 22, 5, 21, 26, 20,
+    6, 13, 10, 11, 14, 6, 18, 14, 5, 18, 22, 17,
   ]);
   const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
   const prose = paragraphs.map((p) =>
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  expect(prose).toHaveLength(197);
-  expect(digest(prose)).toBe('54fff41d82ea74523dbe739f2f1858434bc3d8acd20aa94ba0ecf76961418f6f');
+  expect(prose).toHaveLength(154);
+  expect(digest(prose)).toBe('7decf4e59b0a35540563d31f736f4db6e84cb0728dafe68af0d4600f1bd5975e');
   // Distinguish a changed paragraph break from a change to the words themselves.
   expect(digest(prose.join(' '))).toBe(
-    '434fe0f096dfa047e4a0907fc7ee0d6adf40b88644b767772fedb0c1ec762e53',
+    '990ff24d389a21d1064ee81ce0a8db9535e7708826b6a013fbb90a5c8b6378f6',
   );
   expect(prose).toEqual(
     expect.arrayContaining([
@@ -141,9 +142,9 @@ test('Stepaniv retains the revised prose, chapter breaks and glossary definition
   ]) {
     expect(prose).not.toContain(transition);
   }
-  expect(story.glossary).toHaveLength(26);
+  expect(story.glossary).toHaveLength(31);
   const unmarked = story.glossary.map((g) => ({ ...g, word: g.word.replaceAll('\u0301', '') }));
-  expect(digest(unmarked)).toBe('5c00ca90441b673f588bab05e42a7cf27f714243632cddcb6370257b5b917134');
+  expect(digest(unmarked)).toBe('4dfa7f82d8f8af6accdf053f6acf8de8a7e45573c1b6e0d2342b17cb306231df');
   expect(story.years).toHaveLength(15);
   expect(story.family.list).toHaveLength(8);
   expect(story.world).toHaveLength(5);
@@ -157,9 +158,9 @@ test('Stepaniv retains the revised prose, chapter breaks and glossary definition
 
 test('Stepaniv’s dated stops select the correct drawing and leave uncertain locations unpinned (defect class: stepaniv_wrong_map_or_pin)', () => {
   expect(story.maps).toHaveLength(2);
-  expect(story.stops).toHaveLength(53);
+  expect(story.stops).toHaveLength(37);
   expect(digest(story.stops)).toBe(
-    '06a7108d7fb58e31752f01b50f8e76672cb1d2db4f73a71f8e1f095e63a06a7d',
+    '20c550b6c0e1857202c031ccb3197799e9267e79c4db2cc438ceb09c56c30f37',
   );
   for (const stop of story.stops) {
     if (stop.pin < 0) expect(stop.approx).toBe(true);
@@ -174,8 +175,6 @@ test('Stepaniv map stops reject non-place labels and straight typography (defect
         [...svg.matchAll(/<text\b[^>]*>([^<]+)<\/text>/gu)].map(([, name]) => name.toLowerCase()),
       ),
   );
-  // The memoir locates Roman’s camp in this region, beyond the drawing’s extent.
-  placesByMap[1].add('забайкалля');
 
   expect(story.stops.filter(({ town, map }) => !placesByMap[map].has(town.toLowerCase()))).toEqual(
     [],
@@ -200,29 +199,34 @@ test('Stepaniv glossary loses or misplaces verified stresses (defect class: step
     'однострі́й',
     'багне́т',
     'чота́',
-    'со́тня',
-    'припа́дковий',
-    'хорунжа',
-    'хору́нжий',
-    'мря́ка',
-    'жовні́р',
-    'розпи́ска',
-    'спі́ваник, співа́ник',
-    'артиле́рія',
-    'чета́р',
-    'со́тник',
-    'нічичи́рк',
-    'дру́жба',
-    'торф',
-    'паліту́рниця',
     'зака́з',
+    'со́тня',
+    'дивогля́д',
+    'припа́дковий',
     'деся́тник',
     'встид',
     'пожи́ток',
     'старшина́',
+    'хорунжа',
+    'мря́ка',
+    'жовні́р',
+    'розпи́ска',
+    'спі́ваник, співа́ник',
+    'чета́р',
+    'хору́нжий',
     'припоручи́ти',
+    'со́тник',
+    'драбиня́стий',
     'пова́жно',
+    'нічичи́рк',
+    'зача́ти',
+    'подопта́ти',
+    'пого́рда',
+    'артиле́рія',
+    'дру́жба',
     'пора́дня',
+    'торф',
+    'паліту́рниця',
   ]);
 });
 
@@ -242,38 +246,53 @@ test('Stepaniv reflections regress to a recall quiz or detach quotations from no
     const doc = window.document;
     const practice = doc.querySelector('#practice')!;
     expect(practice.textContent).toContain('Правильних відповідей тут немає');
+    expect(practice.textContent).toContain('писати нічого не треба, будь-яку можна пропустити');
     expect(practice.textContent).not.toMatch(/абзац|звірте|правильна відповідь/iu);
-    expect(practice.querySelector('button, [data-pick], [data-reveal], [data-choices]')).toBeNull();
     const sections = [...practice.querySelectorAll('section')];
     expect(sections.map((s) => s.querySelector('h2')?.textContent)).toEqual([
       'Олена і її чота',
       'Хто це розповідає',
       'Два вибори',
     ]);
-    expect(sections[0].textContent).toMatch(/1914.*вересня 1914.*1919.*1934.*жіночих частин/u);
+    expect(sections[0].textContent).toMatch(/1914.*вересня 1914.*1919.*жіночих частин.*1934/u);
     expect(sections[1].textContent).toMatch(
       /спогадах 1930-х.*щоденнику Гандзя Дмитерко.*історик Ярослав Дашкевич.*в’язнем/u,
     );
     expect(sections[2].textContent).toMatch(/1939.*Роман Дашкевич.*Олена.*1944.*Альпах/u);
     expect(doc.body.textContent).not.toContain('від іншого стрільця');
     expect(sections[1].textContent).toMatch(/довідалась.*20 грудня.*29 грудня.*30 грудня/u);
-    const noteIds = [
-      [28, 25, 66, 76, 78],
-      [72, 72, 43, 142],
-      [117, 152],
+    const expectedQuotes: { quote: string; noteId: number }[][] = [
+      [
+        { quote: 'Я не була припадковим гостем серед стрільців', noteId: 28 },
+        { quote: 'Ми розійшлися і нічого не рішили', noteId: 25 },
+        {
+          quote:
+            'Пане полковнику, прошу комусь іншому припоручити цю місію, я є проти жіночих частин у війську, а навіть і проти масової участі жінок на війні…',
+          noteId: 66,
+        },
+        { quote: 'Можеш бути вояком!', noteId: 76 },
+        { quote: 'Думаю — ні', noteId: 78 },
+      ],
+      [
+        { quote: 'На салі нічичирк…', noteId: 72 },
+        { quote: 'Буде зле. Зачну інакше', noteId: 72 },
+        {
+          quote: 'На бігу довідалась я, що наших багато попало в полон, а між ними Степанівна',
+          noteId: 43,
+        },
+        { quote: 'Мама писала часто, тепло, добре', noteId: 142 },
+      ],
+      [
+        { quote: 'Скінчилося!', noteId: 152 },
+        { quote: 'Я залишаюся з своїм народом', noteId: 117 },
+      ],
     ];
     for (const [i, section] of sections.entries()) {
-      expect(section.textContent.match(/\?/g)).toHaveLength(1);
-      expect(section.querySelector('.ask')?.textContent).toMatch(/^(Як |Що ви ).+\?$/u);
       expect(section.querySelector('details.src summary')?.textContent).toBe('Звідки ці слова');
-      const quotes = [...section.querySelectorAll('p')].flatMap((p) =>
-        [...p.textContent.matchAll(/«([^»]+)»/gu)].map((match) => match[1]),
-      );
-      expect(quotes).toHaveLength(noteIds[i].length);
-      for (const [j, quote] of quotes.entries()) {
-        const id = noteIds[i][j];
-        expect(section.querySelector(`.src a[href="#e${id}"]`)).toBeTruthy();
-        const note = doc.querySelector(`#e${id}`)!;
+      for (const { quote, noteId } of expectedQuotes[i]) {
+        expect(section.textContent).toContain(`«${quote}»`);
+        expect(section.querySelector(`.src a[href="#e${noteId}"]`)).toBeTruthy();
+        const note = doc.querySelector(`#e${noteId}`)!;
         expect(note.textContent).toContain(quote);
         expect(
           [...note.querySelectorAll('.back a')].some((a) =>
@@ -282,6 +301,9 @@ test('Stepaniv reflections regress to a recall quiz or detach quotations from no
         ).toBe(true);
       }
     }
+    expect(sections[0].querySelector('#a-after .ask')?.textContent).toMatch(/^Як ви .+\?$/u);
+    expect(sections[1].querySelector('#b-after .ask')?.textContent).toMatch(/^Як ви .+\?$/u);
+    expect(sections[2].querySelector('#end .coda')?.textContent).toMatch(/^Що ви .+\?$/u);
     for (const a of practice.querySelectorAll('a')) {
       expect(doc.querySelector(a.getAttribute('href')!)).toBeTruthy();
     }
@@ -295,11 +317,11 @@ test('Stepaniv’s geography and recordings lose their sources or story links (d
   try {
     const doc = window.document;
     expect(story.role).toBe('Хорунжа й географка');
-    expect(doc.querySelector('#a127 p')?.textContent).toMatch(/1929.*географічну комісію.*1933/u);
-    expect(doc.querySelector('#e98 .back a[href="#a127"]')).toBeTruthy();
-    expect(doc.querySelector('#a131 p')?.textContent).toMatch(/Кубійович.*Київ і про Львів/u);
-    expect(doc.querySelector('#a132 p')?.textContent).toContain('Другий том так і не вийшов');
-    for (const id of [131, 132]) {
+    expect(doc.querySelector('#a94 p')?.textContent).toMatch(/1929.*географічну комісію.*1933/u);
+    expect(doc.querySelector('#e98 .back a[href="#a94"]')).toBeTruthy();
+    expect(doc.querySelector('#a98 p')?.textContent).toMatch(/Кубійович.*Київ і про Львів/u);
+    expect(doc.querySelector('#a99 p')?.textContent).toContain('Другий том так і не вийшов');
+    for (const id of [98, 99]) {
       expect(doc.querySelector(`#e102 .back a[href="#a${id}"]`)).toBeTruthy();
     }
     const heading = doc.querySelector('#media')!;
@@ -316,9 +338,9 @@ test('Stepaniv’s geography and recordings lose their sources or story links (d
       ...recording.nextElementSibling!.querySelectorAll('a'),
     ]);
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
-      '#a17',
+      '#a14',
       '#holosy',
-      '#a126',
+      '#a93',
       '#svidok',
     ]);
     for (const link of links) expect(doc.querySelector(link.getAttribute('href')!)).toBeTruthy();
@@ -359,11 +381,11 @@ test('Stepaniv map repeats a stop or source headings and family order drift (def
   try {
     const doc = window.document;
     const stops = [...doc.querySelectorAll('#years details a')].map((a) => a.textContent);
-    expect(new Set(stops).size).toBe(53);
-    expect(stops).toHaveLength(53);
+    expect(new Set(stops).size).toBe(37);
+    expect(stops).toHaveLength(37);
     expect(stops.slice(-2)).toEqual([
-      '13 липня 1963 · Личаківський цвинтар',
-      '11 липня 2013 · Львів',
+      '13 липня 1963 · Похорон · Личаківський цвинтар',
+      '11 липня 2013 · Вечір пам’яті · Львів',
     ]);
     const headings = [...doc.querySelectorAll('#ev3 h4')];
     const targets = [
@@ -396,7 +418,7 @@ test('Stepaniv sources avoid skipped heading levels and reader controls have tar
     expect(doc.querySelectorAll('#ev0 h3')).toHaveLength(4);
     expect(doc.querySelector('#ev0 h4')).toBeNull();
     const notes = doc.querySelectorAll('.par .fn');
-    expect(notes).toHaveLength(197);
+    expect(notes).toHaveLength(154);
     const evidence = [...doc.querySelectorAll('#ev1 div[id^="e"]')];
     expect(evidence).toHaveLength(154);
     for (const [i, block] of evidence.entries()) {
@@ -464,16 +486,18 @@ test('Stepaniv photographs keep both WebP sizes and their credits (defect class:
   const photos = [story.opening, ...story.pictures];
   expect(photos.map((p) => [p.file, p.width, p.height])).toEqual([
     ['olena', 450, 674],
+    ['makivka', 640, 480],
     ['rada', 338, 195],
     ['lychakiv', 512, 355],
   ]);
   const files = imagesFor(catalog().entries.find((entry) => entry.slug === slug)!);
-  expect(files).toHaveLength(6);
+  expect(files).toHaveLength(8);
   for (const [i, photo] of photos.entries()) {
     expect(photo.credit).toContain('commons.wikimedia.org/wiki/File:');
     expect(photo.credit).toMatch(
       [
         /1915.*Фотограф невідомий.*Public Domain/,
+        /2015.*Ennkko.*CC BY-SA 4\.0/,
         /1912.*Фотограф невідомий.*Public Domain/,
         /2008.*Dmytro Petishkin.*CC BY 4\.0/,
       ][i],
@@ -492,5 +516,120 @@ test('Stepaniv photographs keep both WebP sizes and their credits (defect class:
         height: photo.height * scale,
       });
     }
+  }
+});
+
+test('Stepaniv map geometry keeps Zbruch river path, unambiguous labels, and grounded stops (defect class: stepaniv_map_label_collision_or_phantom_stop)', () => {
+  const [west, east] = story.maps;
+  expect(west).toContain('M262.1,73.6');
+  expect(west).toContain('<text x="72" y="196" class="land">КАРПАТИ</text>');
+  expect(west).toContain('<text x="22" y="24" text-anchor="end">Старокостянтинів</text>');
+  expect(west).toContain('<text x="0" y="-12" text-anchor="middle">Збруч</text>');
+  expect(west).toContain('<text x="61" y="-12" text-anchor="end">Кам’янець-Подільський</text>');
+  expect(west).toContain('<text x="7" y="-12" text-anchor="middle">Вишнівчик</text>');
+  expect(west).toContain('<text class="land" x="242" y="246" text-anchor="middle">центр</text>');
+  expect(east).toContain('<text class="land" x="220" y="224">СЕРЕДНЯ АЗІЯ</text>');
+  expect(story.stops.some((s) => s.town.toLowerCase().includes('забайкал'))).toBe(false);
+  expect(
+    story.stops.filter((s) => s.town === 'Львів' && /^\d{4}(?:–\d{4})?$/u.test(s.date.trim())),
+  ).toEqual([]);
+
+  const textByParagraph = new Map(
+    story.chapters
+      .flatMap((c) => c.paragraphs)
+      .map((p) => [p.n, p.text.map((x) => (typeof x === 'string' ? x : x.label)).join('')]),
+  );
+  const placePatterns: Record<string, RegExp> = {
+    Львів: /льв[іо]в/iu,
+    Вишнівчик: /вишнівчик/iu,
+    Стрий: /стри[йяю]/iu,
+    Карпати: /карпат/iu,
+    Відень: /відн[ія]/iu,
+    Свалява: /сваляв/iu,
+    Маківка: /маківк/iu,
+    Болехів: /болехов/iu,
+    Вольськ: /вольськ/iu,
+    Ташкент: /ташкент/iu,
+    Гапаранда: /гапаранд/iu,
+    Ходорів: /ходоров/iu,
+    Збруч: /збруч/iu,
+    Старокостянтинів: /старокостянтинов/iu,
+    'Кам’янець-Подільський': /кам’янц[іь]-подільськ/iu,
+    Київ: /києв|київ/iu,
+    Мордовія: /мордові/iu,
+    'Личаківський цвинтар': /личаківськ/iu,
+  };
+  for (const stop of story.stops) {
+    expect(textByParagraph.get(stop.paragraph)).toMatch(placePatterns[stop.town]);
+  }
+});
+
+test('Stepaniv prose seams, chapter split, and балевики note do not regress (defect class: stepaniv_prose_seam_or_structure_regression)', () => {
+  const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
+  const prose = paragraphs.map((p) =>
+    p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+  );
+  const fullText = prose.join('\n');
+  expect(fullText).toContain('у російській та австро-угорській арміях.');
+  expect(fullText).not.toContain('у російському та австро-угорському військах.');
+  expect(fullText).toContain('у нарисі «Жінка-вояк» у львівському часописі «Назустріч».');
+  expect(fullText).toContain('Удома про війну вона майже не говорила, зате писала про неї.');
+  expect(prose).toContain('Наприкінці року Роман знову виїхав зі Львова. Цього разу назавжди.');
+  expect(story.chapters[4].title).toBe('Розписка');
+  expect(story.chapters[5].title).toBe('Осине гніздо');
+  expect(story.years.find((y) => y.date === '16 травня 1918')?.link).toBe('Осине гніздо');
+  const e14 = story.sources.find((s) => s.id === 'ev1')!.body[13];
+  expect(e14).toContain('«балевики» означає гостей, учасників балу');
+});
+
+test('Stepaniv glossary stays ordered by first appearance with new ULIF-verified lemmas linked (defect class: stepaniv_glossary_order_or_coverage_drift)', () => {
+  const firstSeen = new Map<number, number>();
+  let pos = 0;
+  for (const ch of story.chapters) {
+    for (const p of ch.paragraphs) {
+      for (const part of p.text) {
+        pos += 1;
+        if (typeof part !== 'string' && !firstSeen.has(part.word)) {
+          firstSeen.set(part.word, pos);
+        }
+      }
+    }
+  }
+  expect(firstSeen.size).toBe(story.glossary.length);
+  for (let i = 1; i < story.glossary.length; i += 1) {
+    expect(firstSeen.get(i)!).toBeGreaterThan(firstSeen.get(i - 1)!);
+  }
+  for (const word of ['дивогля́д', 'драбиня́стий', 'зача́ти', 'подопта́ти', 'пого́рда']) {
+    expect(story.glossary.map((g) => g.word)).toContain(word);
+  }
+});
+
+test('Stepaniv «Після розповіді» uses Danylo-model interactive widgets and internal media links omit external arrows (defect class: stepaniv_after_story_essay_or_media_arrow_regression)', async () => {
+  const window = await renderReader();
+  try {
+    const doc = window.document;
+    const practice = doc.querySelector('#practice')!;
+    expect([...practice.querySelectorAll('.kind')].map((el) => el.textContent?.trim())).toEqual([
+      'Порівняння слів',
+      'Оцінка джерела',
+      'Дискусія',
+    ]);
+    expect(practice.querySelectorAll('[data-pick="a"] button.card')).toHaveLength(3);
+    expect(practice.querySelectorAll('[data-pick="b"] button.card')).toHaveLength(3);
+    expect(practice.querySelectorAll('[data-choices="end"] button[data-for]')).toHaveLength(3);
+    expect(practice.querySelectorAll('#dvoie .two figure')).toHaveLength(2);
+    expect(practice.textContent).toContain('«Можеш бути вояком!».');
+    expect(practice.querySelector('footer')?.textContent).toContain(
+      'Ваш вибір ніде не зберігається',
+    );
+
+    for (const link of doc.querySelectorAll('.noteLink a[href^="#"]')) {
+      expect(link.textContent).not.toContain('↗');
+    }
+    for (const record of doc.querySelectorAll('a.record[href^="https://"]')) {
+      expect(record.textContent).toContain('↗');
+    }
+  } finally {
+    await window.happyDOM.abort();
   }
 });
