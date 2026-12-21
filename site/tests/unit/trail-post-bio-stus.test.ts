@@ -233,12 +233,22 @@ test('Stus «Після розповіді» provides three open Danylo-model st
     expect(doc.getElementById(targetId), `dangling anchor #${targetId}`).not.toBeNull();
   }
 
-  // F1 regression (defect class: stus_stop2_recall_qa_reveal): Stop 2 must stay an open
-  // interpretive source comparison with no data-reveal toggle or .answer recall-reveal panel.
-  expect(exRoot!.querySelectorAll('[data-reveal]')).toHaveLength(0);
+  for (const control of exRoot!.querySelectorAll('[aria-controls]')) {
+    const targetId = control.getAttribute('aria-controls')!;
+    expect(doc.getElementById(targetId), `dangling aria-controls #${targetId}`).not.toBeNull();
+  }
+
+  // AC-01 regression (defect class: stus_after_story_answer_or_reveal_panel): the entire
+  // «Після розповіді» section (all three stops, not only Stop 2) must stay open interpretive
+  // reflection with zero data-reveal toggles, zero .answer panels, and zero [data-choices]
+  // click-to-reveal answer groups.
+  expect(exRoot!.querySelectorAll('[data-reveal], .answer, [data-choices]')).toHaveLength(0);
+  expect(story.exercises!.join('\n')).not.toMatch(
+    /\bdata-reveal\b|\bdata-choices\b|\bclass="[^"]*\banswer\b/i,
+  );
+
   const kino = exRoot!.querySelector('section#kino');
   expect(kino).not.toBeNull();
-  expect(kino!.querySelectorAll('[data-reveal], .answer')).toHaveLength(0);
   expect(kino!.querySelector('p.coda')?.textContent).toContain(
     'систематичне порушення норм поведінки',
   );
@@ -253,6 +263,16 @@ test('Stus «Після розповіді» provides three open Danylo-model st
   expect(memoNote).toContain('переказує зміст сказаного');
   expect(eyewitnessNote).toContain('як саме він говорив');
   expect(eyewitnessNote).toContain('тремтів');
+
+  // Stop 3 (#dvoie) regression (defect class: stus_stop3_answer_panel_regression): Stop 3 pairs
+  // the two-period tabs with open [data-pick="d"] reflection cards and notes (zero .answer panels).
+  const dvoie = exRoot!.querySelector('section#dvoie');
+  expect(dvoie).not.toBeNull();
+  expect(dvoie!.querySelectorAll('[data-tabs] [role="tab"]')).toHaveLength(2);
+  expect(dvoie!.querySelectorAll('[data-pick="d"] .card')).toHaveLength(3);
+  expect(dvoie!.querySelectorAll('[data-pick="d"] .note')).toHaveLength(3);
+  expect(dvoie!.querySelector('#d-after')).not.toBeNull();
+  expect(dvoie!.querySelector('p.coda')?.textContent).toContain('«Це тато»');
 });
 
 test('Stus header duration, ULIF glossary stresses, map approx flags, and authoritative non-Wikipedia sources meet the series bar (defect class: stus_series_metadata_or_source_regression)', () => {
