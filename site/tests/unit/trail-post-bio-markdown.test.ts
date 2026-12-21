@@ -261,7 +261,7 @@ test('htmlToMarkdown converts inline formatting, links, entities, tables, lists,
   expect(md).not.toMatch(RAW_ENTITY_RE);
 });
 
-test('Markdown export brackets bare note codes in fragment links', () => {
+test('Markdown export brackets bare note codes in fragment links (defect class: bio_markdown_bare_note_code_unbracketed)', () => {
   const fragment = [
     '<p>A witness. <sup><a href="#witness"><strong>Дж1</strong></a></sup></p>',
     '<p><a href="#quote">Р1 &middot; Р2</a></p>',
@@ -271,7 +271,7 @@ test('Markdown export brackets bare note codes in fragment links', () => {
   expect(htmlToMarkdown(fragment)).toBe('A witness. [Дж1]\n\n[Р1 · Р2]\n\n[С1] · [С2]');
 });
 
-test('Markdown export omits HTML-only tablist, button, only-js controls, and dangling internal # anchors', () => {
+test('Markdown export omits HTML-only tablist, button, only-js controls, and dangling internal # anchors (defect class: bio_markdown_leaks_html_only_controls_or_dangling_anchors)', () => {
   const fragment = [
     '<div role="tablist"><div>Tab label</div><button>Tab action</button></div>',
     '<span class="control only-js"><strong>Script action</strong></span>',
@@ -287,7 +287,7 @@ test('Markdown export omits HTML-only tablist, button, only-js controls, and dan
   expect(htmlToMarkdown(fragment)).toBe('What did the witness see?');
 });
 
-test('Markdown export preserves quote cards, glossary words, external links, and non-empty details', () => {
+test('Markdown export preserves quote cards, glossary words, external links, and non-empty details (defect class: bio_markdown_drops_cards_words_links_or_nonempty_details)', () => {
   const fragment = [
     '<details><summary>Read the quotations</summary>',
     '<button class="card"><q>A quotation</q></button>',
