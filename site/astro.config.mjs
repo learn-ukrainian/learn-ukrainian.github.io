@@ -34,23 +34,29 @@ const starlightNodeModules = realpathSync(fileURLToPath(new URL('./node_modules'
 
 // Re-homed routes and hidden curriculum tracks. The practice surface moved from the Word
 // Atlas (`/lexicon/`) to Words of the Day (its real home), and hidden tracks redirect back
-// to `/` from the single list in `src/lib/public-tracks.mjs`. Astro emits a meta-refresh
-// stub at each old path for the static build (GitHub Pages has no real 301), and we keep
-// redirect sources out of the sitemap.
+// to `/` from the single list in `src/lib/public-tracks.mjs` unless they have a
+// dedicated notice. Astro emits a meta-refresh stub at each old path for the
+// static build (GitHub Pages has no real 301), and we keep redirect sources out
+// of the sitemap.
 const docsRoot = fileURLToPath(new URL('./src/content/docs', import.meta.url));
 /** @type {{ folk: string[]; readings: string[] }} */
 const legacyFolkRedirects = JSON.parse(
   readFileSync(new URL('./src/data/folk-legacy-redirects.json', import.meta.url), 'utf8'),
 );
+const folkNotice = '/folk-stories/';
+const hiddenTrackRedirects = buildHiddenTrackRedirects(docsRoot);
+if (Object.hasOwn(hiddenTrackRedirects, '/folk')) {
+  hiddenTrackRedirects['/folk'] = folkNotice;
+}
 const redirects = {
   ...Object.fromEntries(retiredBiographies.map((slug) => [`/bio/${slug}`, '/bio/'])),
-  ...Object.fromEntries(legacyFolkRedirects.folk.map((slug) => [`/folk/${slug}`, '/'])),
   ...Object.fromEntries(legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, '/readings/'])),
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',
   '/lexicon/проєк': '/lexicon/проєкт/',
   '/lexicon/%D0%BF%D1%80%D0%BE%D1%94%D0%BA': '/lexicon/проєкт/',
-  ...buildHiddenTrackRedirects(docsRoot),
+  ...hiddenTrackRedirects,
+  ...Object.fromEntries(legacyFolkRedirects.folk.map((slug) => [`/folk/${slug}`, folkNotice])),
 };
 
 /** @param {string} page */

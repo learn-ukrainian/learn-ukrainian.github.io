@@ -58,6 +58,7 @@ REFERENCE_EXCLUDES: tuple[str, ...] = (
     ":!docs/decisions/2026-06-18-seminar-terminal-dims-decolonization-only.md",
     ":!docs/epics/a1-obsolete-input-exclusion-proof.md",
     ":!docs/knowledge/inventory/catalogue-census-2026-10-01.md",
+    ":!docs/knowledge/inventory/docs-census-2026-12-20.csv",
     ":!docs/l2-uk-en/C1-PLAN-GENERATED.md",
     ":!docs/proposals/module-size-policy-rfc-4801.md",
     ":!docs/research/EXISTING_CORPUS_ASSET_RECOVERY_AND_LINEAGE_AUDIT.md",

@@ -1,0 +1,16 @@
+---
+import ChromeText from '../components/chrome/ChromeText.astro';
+import CourseLayout from '../layouts/CourseLayout.astro';
+import { CHROME_STRINGS } from '../lib/i18n/chrome';
+---
+
+<CourseLayout
+  title={CHROME_STRINGS.en['level.folk.name']}
+  titleKey="level.folk.name"
+  description={CHROME_STRINGS.en['folkStories.subtitle']}
+  subtitleKey="folkStories.subtitle"
+  currentPath="/folk-stories/"
+  heroVariant="folk"
+>
+  <p><a href="/readings/"><ChromeText k="nav.readings" /></a></p>
+</CourseLayout>

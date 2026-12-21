@@ -112,11 +112,11 @@ describe('public track visibility (#13937)', () => {
       expect(HIDDEN_TRACK_IDS).not.toContain(id);
     }
 
-    // Real astro.config.mjs wiring: every hidden track must be registered as a redirect to /
-    // and no public track may be registered as a redirect.
+    // Hidden tracks get a redirect. Folk has a notice for readers following old links.
     const configRedirects = (astroConfig.redirects ?? {}) as Record<string, string>;
     for (const id of HIDDEN_TRACK_IDS) {
-      expect(configRedirects[`/${id}`], `astro.config.mjs missing redirect for /${id}`).toBe('/');
+      const destination = id === 'folk' ? '/folk-stories/' : '/';
+      expect(configRedirects[`/${id}`], `wrong redirect for /${id}`).toBe(destination);
     }
     for (const id of PUBLIC_TRACK_IDS) {
       expect(configRedirects[`/${id}`], `astro.config.mjs must not redirect public track /${id}`).toBeUndefined();

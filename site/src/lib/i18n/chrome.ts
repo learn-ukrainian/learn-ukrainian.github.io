@@ -240,6 +240,8 @@ const en = {
     'The primary-source anthology is being rebuilt from verified Ukrainian editions.',
   'readings.intro':
     'The earlier reading pages were retired with the old folklore course. A new anthology (Хрестоматія) is in preparation from named, verified Ukrainian editions.',
+  'folkStories.subtitle':
+    'We are rebuilding the folklore course as a collection of stories about Ukrainian traditions.',
 
   // Words of the Day hub chrome (#6711) — interface only; lemmas stay content.
   'wotd.subtitle': 'A daily Word Atlas pick capped to your current level.',
@@ -652,6 +654,8 @@ const uk: Record<ChromeKey, string> = {
     'Хрестоматію першоджерел перебудовуємо на основі перевірених українських видань.',
   'readings.intro':
     'Попередні сторінки для читання знято разом зі старим курсом фольклору. Нову хрестоматію готуємо на основі вивірених українських видань.',
+  'folkStories.subtitle':
+    'Ми оновлюємо курс із фольклору. У ньому розповідатимемо історії про українські традиції.',
 
   // Words of the Day hub chrome (#6711)
   'wotd.subtitle': 'Щоденна добірка слів з Атласу, обмежена вашим поточним рівнем.',

@@ -14,7 +14,7 @@ A free, open-source Ukrainian language course from A1 to C2, based on the **Ukra
 
 ## What is this?
 
-A comprehensive Ukrainian language curriculum with 1,778 modules across 21 tracks:
+A comprehensive Ukrainian language curriculum across 21 tracks:
 
 - **6 core CEFR levels** (A1 -- C2) covering grammar, vocabulary, and communication
 - **15 specialization tracks** -- history, biographies, literature, professional Ukrainian, Old East Slavic, and Ruthenian
