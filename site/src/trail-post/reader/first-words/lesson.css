@@ -76,6 +76,7 @@ header.mast span, .mast a { margin-right:auto; }
   .copy .drawing g:first-of-type path { animation-timing-function:steps(1,end); }
 }
 .case-row { justify-content:space-between; }
+.case-row, .keyboard .options { margin-bottom:.75rem; }
 .case-row p { max-width:25rem; flex:1 1 16rem; }
 .case-row [data-activity="letter-grid"] { margin:0; width:14rem; }
 .case-row [data-activity="letter-card"] {

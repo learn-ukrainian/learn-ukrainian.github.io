@@ -17,7 +17,7 @@ const pair = letters.slice(Astro.props.start, Astro.props.start + 2);
         <svg viewBox="0 0 196 88" aria-hidden="true" fill="none" stroke="currentColor">
           <path d="M0 26 H196 M0 64 H196" opacity=".38" stroke-width="1" />
           {[0, 65].map(offset => (
-            <g transform={'translate(' + offset + ',0)'} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity={offset ? '.32' : '1'}>
+            <g transform={'translate(' + (offset + 33) + ',0)'} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity={offset ? '.32' : '1'}>
               {strokes.map((d,i) => <path d={d} pathLength="1" style={'--delay:' + i * 0.85 + 's'} />)}
             </g>
           ))}

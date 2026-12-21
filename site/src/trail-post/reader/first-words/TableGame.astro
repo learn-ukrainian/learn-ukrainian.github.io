@@ -3,12 +3,14 @@ import Sound from './Sound.astro';
 import { words } from './lesson';
 const handT = 'M0 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 42 39';
 const handM = 'M0 43 Q4 52 7 42 Q10 34 12 22 L20 43 Q22 49 24 43 L32 22 V42 Q32 55 42 39';
-const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43';
+const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43';
 ---
 <h3>Match the seat</h3>
-<p>Press “Voice” and choose the matching tile. Say the word and point to its circle.
-  Swap the paper tiles or tap “Same sound, new order”. Leave the circles in place.
-  Match the same sound again, then listen for a new word.</p>
+<ol>
+  <li>Press “Voice” and choose the matching tile. Say the word and point to its circle.</li>
+  <li>Tap “Same sound, new order” or swap your paper tiles. Leave the circles in place.
+    Match the same sound again, then listen for a new word.</li>
+</ol>
 <details><summary>In class · two paper tiles</summary>
   <p>Sit side by side so you share the same “here”. Use your two paper tiles.
     One person says one of the two seat words. The other points to the tile and the circle, then repeats the word.
@@ -51,8 +53,9 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
   <a href="#reply">Part four · the next turn</a>
 </details>
 
-<div class="eyebrow" id="reply">04 &nbsp; / &nbsp; 7 minutes</div>
-<h2>Back at the table</h2>
+<section id="reply" aria-labelledby="reply-heading">
+<div class="eyebrow">04 &nbsp; / &nbsp; 7 minutes</div>
+<h2 id="reply-heading">Back at the table</h2>
 <p>Read your two cards again. Today you only need to recognize the handwriting below. Keep printing on your cards.</p>
 <div class="question" data-choice="тато">
   <h3>Reading handwriting</h3>
@@ -94,7 +97,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     Both three-stroke letters are <b lang="uk">т</b>. The last loop is <b lang="uk">о</b>.</p>
 </div>
 <div class="question" data-choice="мама">
-  <h3>Same name or different?</h3>
+  <h3>Which name is this?</h3>
   <p>It could be either name. Trace the first letter with your finger. Find it again in the word. Which name do you read?</p>
   <div class="hands">
     <svg viewBox="0 0 165 65" role="img" aria-label="A sharp dip followed by an oval with a stem, repeated twice">
@@ -119,9 +122,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     If the two match, say “yes” in Ukrainian. Switch roles.</p>
 </details>
 <div class="board" data-response>
-  <p>Someone repeats a seat word to check where you want to sit.
-    Open “My choices” and tap the word you said. Then press “Voice” and choose the last letter of the word you hear.
-    If the words match, say “yes” in Ukrainian.</p>
+  <p>Say your word first. Then open “My choices” and tap it.
+    Someone will repeat a seat word to check where you want to sit.</p>
   <details data-cue><summary>My choices</summary>
   <div class="options">
     <button type="button" data-retry><b lang="uk">тут</b> · first tile</button>
@@ -131,7 +133,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
   </details>
   <div hidden data-follow>
     <h3 tabindex="-1">Check what they said</h3>
-    <p>Press “Voice” and compare what you hear with your word.</p>
+    <p>Press “Voice” and choose the last letter of the word you hear.
+      If the words match, say “yes” in Ukrainian.</p>
     <Sound sound="there" label="the repeated seat word" exercise />
     <details><summary>Without sound</summary><p>The speaker repeats the Ukrainian word for “there”. Recall the last letter.</p></details>
     <div data-choice="м">
@@ -161,12 +164,14 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
             Point across the table and repeat <b lang="uk">там</b> — there.</p>
         </details>
     </details>
-    <button type="button" data-again>Another turn</button>
+    <button type="button" data-again>Reset this turn</button>
   </div>
 </div>
 
-<div class="eyebrow" id="final">05 &nbsp; / &nbsp; 5 minutes</div>
-<h2>Final check</h2>
+</section>
+<section id="final" aria-labelledby="final-heading">
+<div class="eyebrow">05 &nbsp; / &nbsp; 5 minutes</div>
+<h2 id="final-heading">Final check</h2>
 <p>Match the seat by ear, then write a family card from memory.</p>
 <p>Swap your two circles. The plain one is now beside you and the striped one is across the table.
   Press “Voice” and tap the matching circle.</p>
@@ -209,7 +214,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
         <p class="new-print"><strong lang="uk">{words[key].print}</strong> — {words[key].meaning}.</p>
         {i === 0 ?
           <p>That last <b lang="uk">о</b> closes in a loop. The first syllable has <b lang="uk">а</b> instead.</p> :
-          <p>The syllable <b lang="uk">ма</b> appears twice. Both vowels have a vertical stroke.</p>}
+          <p>The syllable <b lang="uk">ма</b> appears twice. Both vowels are <b lang="uk">а</b>.</p>}
         <p>Check all four letters in order. To try again, close this box and replay the word.</p>
         <button type="button" data-next>Extra turn · another card</button>
       </details>
@@ -240,3 +245,4 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
   <Sound sound="yes" label="the confirmation" />
 </details>
 </details>
+</section>

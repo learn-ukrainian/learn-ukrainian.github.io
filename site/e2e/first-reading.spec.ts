@@ -69,6 +69,8 @@ test.describe('A1 first reading in isolation', () => {
     await page.locator('a[href="#cues"]').click();
     await expect(page.locator('#cues p').nth(1)).toBeVisible();
     await expect(page.locator('#cues')).toContainText('Part 2b · тут · так · vowel check · та́то');
+    await expect(page.locator('#cues')).toContainText('Part 3 · Extra listening · так');
+    await expect(page.locator('#cues + details ol')).toContainText('The final answer is так (yes)');
     await expect(page.locator('#cues + details ol')).toBeHidden();
     await page.getByText('Written words · find the two new letters').click();
     await expect(page.locator('#last-pair details[open] > p')).toContainText('тут (here)');

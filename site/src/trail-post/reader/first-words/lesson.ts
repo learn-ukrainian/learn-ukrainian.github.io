@@ -14,24 +14,24 @@ export const words = {
 
 export const letters = [
   {
-    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. Both shapes are the same letter. Copy the guide below, an oval with a vertical stroke on its right.',
+    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. The printed letter above has an extra curve. Copy the simpler shape below, an oval with a vertical stroke on its right.',
     motion: 'Draw an oval, then a vertical stroke on the right.',
-    strokes: ['M46 35 C39 22 17 26 15 46 S36 68 46 53', 'M46 28 V63'],
+    strokes: ['M46 35 C39 22 17 26 15 46 S36 68 46 53', 'M46 28 V62'],
   },
   {
-    key: 'm', upper: 'М', lower: 'м', video: 'Ez95H4ibuJo', note: 'As in “map”.',
+    key: 'm', upper: 'М', lower: 'м', video: 'Ez95H4ibuJo', note: 'As in “map”. This lowercase letter has straight sides, like a small capital M.',
     motion: 'Draw a vertical line down. Lift your pencil. From the top left, slope down to the middle, then up to the top right. Draw the right side straight down.',
-    strokes: ['M12 27 V63', 'M12 27 L32 52 L52 27', 'M52 27 V63'],
+    strokes: ['M12 28 V62', 'M12 28 L32 52 L52 28', 'M52 28 V62'],
   },
   {
     key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like the t in “stop”.',
     motion: 'Draw the top bar from left to right, then a vertical line down from its center.',
-    strokes: ['M12 29 H52', 'M32 29 V63'],
+    strokes: ['M12 29 H52', 'M32 29 V62'],
   },
   {
-    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Listen to this vowel on its own. Start with English “oh” and hold the vowel steady, without the glide at the end.',
+    key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Listen to this vowel on its own to hear how it stays steady. Start with English “oh” and leave off the glide at the end.',
     motion: 'Start at the top and draw an oval counterclockwise.',
-    strokes: ['M32 28 A16 17.5 0 1 0 32 63 A16 17.5 0 1 0 32 28'],
+    strokes: ['M32 28 A16 17 0 1 0 32 62 A16 17 0 1 0 32 28'],
   },
   {
     key: 'u', upper: 'У', lower: 'у', video: 'VB1O6PmtYRU', note: 'Looks like English y. Read it as “oo” in “food”.',
@@ -41,7 +41,7 @@ export const letters = [
   {
     key: 'k', upper: 'К', lower: 'к', video: 'J7sGEI4-xJo', note: 'Like the k in “sky”. Keep this lowercase letter short. All three strokes fit between the lines.',
     motion: 'Draw a vertical line. From the top right, draw a diagonal to its center. Add a diagonal down to the right.',
-    strokes: ['M16 28 V63', 'M47 28 L16 46', 'M25 41 L49 63'],
+    strokes: ['M16 28 V62', 'M47 28 L16 46', 'M25 41 L49 62'],
   },
 ] as const;
 
