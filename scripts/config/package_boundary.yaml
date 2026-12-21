@@ -108,6 +108,9 @@ packages:
   readings:
     reason: operator classification
     role: product
+  research:
+    reason: Research and validation scripts for external lexical datasets (#14177).
+    role: product
   review:
     reason: operator classification
     role: machinery
