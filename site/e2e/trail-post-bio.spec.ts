@@ -58,6 +58,13 @@ test('retired pages redirect without inbound links, sitemap entries or inline se
   }
 });
 
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function matchesDraftSignal(text: string, signal: string) {
+  if (signal.includes('/')) return text.includes(signal);
+  return new RegExp(`(?<!\\p{L})${escapeRegExp(signal)}(?!\\p{L})`, 'u').test(text);
+}
+
 function findDraftLeaks(distDir: string, signals: string[], drafts: Set<string>) {
   const leaks: string[] = [];
   for (const file of readdirSync(distDir, { recursive: true, encoding: 'utf8' })) {
@@ -66,30 +73,33 @@ function findDraftLeaks(distDir: string, signals: string[], drafts: Set<string>)
     if (!/\.(?:html|css|m?js|xml|svg|json)$/i.test(file)) continue;
     const source = read(path);
     for (const signal of signals) {
-      if (file.includes(signal) || source.includes(signal))
+      if (file.includes(signal) || matchesDraftSignal(source, signal))
         leaks.push(file + ' contains ' + signal);
     }
   }
   return leaks;
 }
 
-test('draft leak detector catches bio/<slug> paths, URLs, chapter titles and image hashes while allowing non-bio tracks with the same slug (defect class: draft_leak_detector_misses_bio_leak_or_blocks_other_tracks)', () => {
+test('draft leak detector catches bio/<slug> paths, URLs, whole-word chapter titles and image hashes while allowing non-bio tracks with the same slug or longer words (defect class: draft_leak_detector_misses_bio_leak_or_blocks_other_tracks)', () => {
   const temp = mkdtempSync(join(tmpdir(), 'bio-leak-check-'));
   try {
     const slug = 'hryhorii-skovoroda';
     const chapterTitle = 'У трьох словах';
-    const signals = ['bio/' + slug, chapterTitle];
+    const shortTitle = 'Перевіз';
+    const signals = ['bio/' + slug, chapterTitle, shortTitle];
     const draftImg = join(temp, 'draft.webp');
     writeFileSync(draftImg, 'draft-webp-bytes');
     const draftHashes = new Set([hash(draftImg)]);
 
-    // Legitimate non-bio track referencing the same person slug must not trip the detector.
+    // Legitimate non-bio track referencing the same person slug or a longer word starting with a draft title must not trip the detector.
     const cleanDist = join(temp, 'clean');
     mkdirSync(join(cleanDist, 'hist'), { recursive: true });
+    mkdirSync(join(cleanDist, 'b2'), { recursive: true });
     writeFileSync(
       join(cleanDist, 'hist/index.html'),
       '<a href="/hist/hryhorii-skovoroda/">Сковорода</a>',
     );
+    writeFileSync(join(cleanDist, 'b2/index.html'), '<p>Перевізник фіксує стан посилки.</p>');
     expect(findDraftLeaks(cleanDist, signals, draftHashes)).toEqual([]);
 
     // Real bio draft leaks (path, URL, chapter title, image hash) must fail.
@@ -100,13 +110,14 @@ test('draft leak detector catches bio/<slug> paths, URLs, chapter titles and ima
       join(leakedDist, 'sitemap-0.xml'),
       '<loc>https://example.org/bio/hryhorii-skovoroda/</loc>',
     );
-    writeFileSync(join(leakedDist, 'index.html'), `<p>${chapterTitle}</p>`);
+    writeFileSync(join(leakedDist, 'index.html'), `<p>${chapterTitle}</p><h2>${shortTitle}</h2>`);
     writeFileSync(join(leakedDist, 'bio', 'copy.webp'), 'draft-webp-bytes');
 
     const leaks = findDraftLeaks(leakedDist, signals, draftHashes);
     expect(leaks).toContain(`bio/${slug}/index.html contains bio/${slug}`);
     expect(leaks).toContain(`sitemap-0.xml contains bio/${slug}`);
     expect(leaks).toContain(`index.html contains ${chapterTitle}`);
+    expect(leaks).toContain(`index.html contains ${shortTitle}`);
     expect(leaks).toContain('bio/copy.webp');
   } finally {
     rmSync(temp, { recursive: true, force: true });
@@ -138,8 +149,8 @@ test('public output cannot leak draft story text, fixture assets or unchecked ti
     timeline.published ? timeline.dates.length : 0,
   );
   await page.goto('/search/');
-  const index = await page.locator('[data-search-items]').textContent();
-  for (const signal of signals) expect(index).not.toContain(signal);
+  const index = (await page.locator('[data-search-items]').textContent()) ?? '';
+  for (const signal of signals) expect(matchesDraftSignal(index, signal), signal).toBe(false);
 });
 
 // The design stacks the map through tablet size. On wide screens the map
