@@ -166,7 +166,7 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
   expect(story.world).toBeUndefined();
   expect(story.media).toBeUndefined();
   expect(story.reading).toHaveLength(1);
-  expect(story.witness).toHaveLength(6);
+  expect(story.witness).toHaveLength(7);
   expect(story.sources).toHaveLength(11);
   expect(story.era).toBe('madder');
 });
@@ -358,6 +358,49 @@ test('Stus header duration, ULIF glossary stresses, map approx flags, and author
       expect(visible, section.id).not.toMatch(/[\u0400-\u04ff]['`][\u0400-\u04ff]/);
     }
   }
+});
+
+test('Stus post-story note uses plural «примітки 42» and main «Звідки ми це знаємо» covers 1990 rehabilitation in HTML and Markdown (defect class: bio_stus_reader_microfixes)', async () => {
+  const route = getStaticPaths().find(({ params }) => params.person === 'vasyl-stus')!;
+  const container = await AstroContainer.create();
+  const doc = parseHtml(await container.renderToString(PersonPage, { props: route.props }));
+  const markdown = renderBiographyMarkdown(route.props.story);
+
+  // (a) Plural «примітки 42» before multiple note numbers in post-story source note (#ev9)
+  const ev9Text = doc.querySelector('#ev9')?.textContent ?? '';
+  expect(ev9Text).toContain('примітки 42, 53, 69, 69а, 75 і 88');
+  expect(ev9Text).not.toContain('примітка 42, 53');
+  expect(markdown).toContain('примітки 42, 53, 69, 69а, 75 і 88');
+  expect(markdown).not.toContain('примітка 42, 53');
+
+  // (b) Main «Звідки ми це знаємо» (witness) covers rehabilitation & 1990 Верховний Суд УРСР rulings
+  const witnessParagraphs: string[] = [];
+  for (
+    let el = doc.querySelector('h2#witness')?.nextElementSibling;
+    el && el.id !== 'open';
+    el = el.nextElementSibling
+  ) {
+    if (el.tagName === 'P') witnessParagraphs.push(el.textContent?.trim() ?? '');
+  }
+  const witnessHtmlText = witnessParagraphs.join('\n');
+  expect(witnessHtmlText).toMatch(/реабілітаці/i);
+  expect(witnessHtmlText).toContain('Анатолія Музики');
+  expect(witnessHtmlText).toContain('Верховного Суду УРСР');
+  expect(witnessHtmlText).toContain('15 червня 1990 року');
+  expect(witnessHtmlText).toContain('2 серпня 1990 року');
+  expect(witnessHtmlText).toContain('відсутність складу злочину');
+
+  const witnessMdMatch = markdown.match(
+    /## Звідки ми це знаємо\n\n([\s\S]*?)\n\n## Що залишилося невідомим/,
+  );
+  expect(witnessMdMatch).not.toBeNull();
+  const witnessMdText = witnessMdMatch![1];
+  expect(witnessMdText).toMatch(/реабілітаці/i);
+  expect(witnessMdText).toContain('Анатолія Музики');
+  expect(witnessMdText).toContain('Верховного Суду УРСР');
+  expect(witnessMdText).toContain('15 червня 1990 року');
+  expect(witnessMdText).toContain('2 серпня 1990 року');
+  expect(witnessMdText).toContain('відсутність складу злочину');
 });
 
 test('optional reader schema guards reject dangling evidenceRefs, dual evidence modes and half-linked year rows', () => {
