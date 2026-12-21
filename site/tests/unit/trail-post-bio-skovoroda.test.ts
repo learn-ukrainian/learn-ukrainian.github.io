@@ -543,10 +543,125 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
   // F3: #svit-n2 distinguishes the affirmative Pereiaslav and 1769 dismissals (after refusal /
   // teaching dispute) from the 1764 departure under hostile new leadership (paragraph 55), without
   // claiming all three followed refusals to yield to bishops, negating either dismissal, grouping
-  // 1764 with the dismissals, or appending/inserting any retraction anywhere in the note.
+  // 1764 with the dismissals, wrapping/hiding clauses in HTML tags or attributes (e.g. <s>, <del>,
+  // hidden, style), or appending/inserting any retraction anywhere in the note.
+  const expectedSvitN2InnerHtml =
+    '<p>У Переяславі його звільнили після відмови переробляти свою книжку на вимогу єпископа (<a href="#a20">абзаци 20–22</a>). У Харкові він відмовився від чернецтва, де йому обіцяли славу й достаток (<a href="#a37">абзац 37</a>), улітку 1764 року мусив залишити колегіум через неприхильність нового єпископа й ректора (<a href="#a55">абзац 55</a>), а навесні 1769 року його знову звільнили, коли новому єпископові не сподобалося, що людина без духовного сану навчає про Бога інакше, ніж заведено (<a href="#a61">абзаци 61–63</a>). А коли Михайло запропонував грошей на останню дорогу, Сковорода запитав, чи ж він іще не навчився довіряти Богові — і Михайло зі своїми грішми замовк (<a href="#a130">абзаци 130–131</a>).</p>';
+  const expectedSvitN2OuterHtml = `<div class="note" id="svit-n2">${expectedSvitN2InnerHtml}</div>`;
+
+  const rawExercisesHtml = (story.exercises ?? []).join('');
+  expect(
+    rawExercisesHtml.match(/id="svit-n2"/g) ?? [],
+    'raw story.exercises must declare id="svit-n2" exactly once',
+  ).toHaveLength(1);
+  const rawSvitN2El = parseHtml(rawExercisesHtml).document.getElementById('svit-n2');
+  expect(rawSvitN2El, 'raw entry.json #svit-n2 element').not.toBeNull();
+  expect(
+    rawSvitN2El!.innerHTML.trim(),
+    'raw entry.json #svit-n2 innerHTML must match verified HTML verbatim',
+  ).toBe(expectedSvitN2InnerHtml);
+  expect(
+    rawExercisesHtml,
+    'raw entry.json #svit-n2 markup must match verified outer HTML verbatim',
+  ).toContain(expectedSvitN2OuterHtml);
+
+  expect(
+    doc.querySelectorAll('#svit-n2'),
+    '#svit-n2 must appear once in rendered DOM',
+  ).toHaveLength(1);
+  expect(
+    doc.querySelectorAll('#practice style'),
+    '#practice must not contain inline <style> tags',
+  ).toHaveLength(0);
   const svitN2El = doc.getElementById('svit-n2');
   expect(svitN2El, '#svit-n2 note element').not.toBeNull();
+  expect(svitN2El!.tagName, '#svit-n2 tag name').toBe('DIV');
+  const svitN2Attrs = Object.fromEntries(
+    [...svitN2El!.attributes].map((attr) => [attr.name, attr.value]),
+  );
+  expect(
+    svitN2Attrs,
+    '#svit-n2 must have only class="note" and id="svit-n2" (no hidden, style, aria-hidden, or unexpected attributes)',
+  ).toEqual({
+    class: 'note',
+    id: 'svit-n2',
+  });
+  expect(svitN2El!.parentElement?.tagName, '#svit-n2 parent element tag').toBe('DIV');
+  expect(svitN2El!.parentElement?.getAttribute('class'), '#svit-n2 parent class').toBe('cell');
+  for (let ancestor = svitN2El!.parentElement; ancestor; ancestor = ancestor.parentElement) {
+    expect(
+      ['S', 'DEL', 'STRIKE', 'TEMPLATE', 'NOSCRIPT'],
+      `#svit-n2 must not be wrapped in <${ancestor.tagName.toLowerCase()}>`,
+    ).not.toContain(ancestor.tagName);
+    expect(
+      ancestor.hasAttribute('hidden'),
+      `#svit-n2 ancestor <${ancestor.tagName.toLowerCase()}> must not be hidden`,
+    ).toBe(false);
+    expect(
+      ancestor.hasAttribute('style'),
+      `#svit-n2 ancestor <${ancestor.tagName.toLowerCase()}> must not carry inline style`,
+    ).toBe(false);
+    expect(
+      ancestor.hasAttribute('aria-hidden'),
+      `#svit-n2 ancestor <${ancestor.tagName.toLowerCase()}> must not set aria-hidden`,
+    ).toBe(false);
+  }
+
+  // Exact DOM allowlist inside #svit-n2: sole child node is an unattributed <p> whose child nodes
+  // are strictly text nodes and the verified <a href="..."> elements (zero <s>, <del>, <span>,
+  // comments, extra elements, or extra attributes).
+  const svitN2ChildNodes = [...svitN2El!.childNodes];
+  expect(svitN2ChildNodes, '#svit-n2 must have exactly one direct child node').toHaveLength(1);
+  expect(svitN2ChildNodes[0].nodeType, '#svit-n2 sole child must be an element node').toBe(1);
   expect(svitN2El!.querySelectorAll('p'), '#svit-n2 paragraph count').toHaveLength(1);
+  const svitN2Paragraph = svitN2El!.children[0];
+  expect(svitN2Paragraph.tagName, '#svit-n2 sole child element must be <p>').toBe('P');
+  expect(
+    [...svitN2Paragraph.attributes],
+    '#svit-n2 <p> must have no attributes (no style, hidden, aria-hidden, or class)',
+  ).toHaveLength(0);
+  for (const node of [...svitN2Paragraph.childNodes]) {
+    const isTextNode = node.nodeType === 3;
+    const isAnchorElement = node.nodeType === 1 && node.nodeName === 'A';
+    expect(
+      isTextNode || isAnchorElement,
+      `#svit-n2 <p> may contain only text nodes and <a> elements (found nodeType=${node.nodeType}, nodeName=${node.nodeName})`,
+    ).toBe(true);
+  }
+  const svitN2DescendantElements = [...svitN2Paragraph.querySelectorAll('*')];
+  expect(
+    svitN2DescendantElements.map((el) => el.tagName),
+    '#svit-n2 <p> must contain only <a> elements (zero <s>, <del>, <span>, or other elements)',
+  ).toEqual(['A', 'A', 'A', 'A', 'A']);
+  for (const anchor of svitN2DescendantElements) {
+    expect(
+      [...anchor.attributes].map((attr) => attr.name),
+      `#svit-n2 anchor ${anchor.getAttribute('href')} must have only the href attribute`,
+    ).toEqual(['href']);
+    expect(
+      [...anchor.childNodes].every((child) => child.nodeType === 3),
+      `#svit-n2 anchor ${anchor.getAttribute('href')} must contain only text nodes`,
+    ).toBe(true);
+  }
+  expect(
+    svitN2DescendantElements.map((anchor) => [anchor.getAttribute('href'), anchor.textContent]),
+    '#svit-n2 anchors must match the exact verified hrefs and labels',
+  ).toEqual([
+    ['#a20', 'абзаци 20–22'],
+    ['#a37', 'абзац 37'],
+    ['#a55', 'абзац 55'],
+    ['#a61', 'абзаци 61–63'],
+    ['#a130', 'абзаци 130–131'],
+  ]);
+
+  expect(
+    svitN2El!.innerHTML.trim(),
+    'rendered #svit-n2 innerHTML must match verified HTML verbatim',
+  ).toBe(expectedSvitN2InnerHtml);
+  expect(
+    svitN2El!.innerHTML.trim(),
+    'rendered #svit-n2 innerHTML must equal raw entry.json #svit-n2 innerHTML',
+  ).toBe(rawSvitN2El!.innerHTML.trim());
   const svitN2Text = (svitN2El!.innerHTML ?? '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
