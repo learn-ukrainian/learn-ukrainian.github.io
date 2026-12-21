@@ -48,7 +48,7 @@ test('person 49 stays reserved in series order while unpublished and absent from
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'b7787213b2847123819efea8fd71fe4249e3b352a2b008b7f7346481f5e32af9',
+    'd46e627e222fb7e9be6133d5b59e8e7196235a044856bd6f3ce5ea795566ef25',
   );
   expect(markdownPaths().find((item) => item.params.person === slug)).toBeUndefined();
   const md = renderBiographyMarkdown(story, slug);
@@ -154,5 +154,51 @@ test('missing author, licence or incorrectly scaled WebP breaks an illustration 
         height: image.height * scale,
       });
     }
+  }
+});
+
+test('series pass preserves standardized headings, sourced evidence, clean Ukrainian prose, media recordings, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_russianism_calque_regression, bio_wikipedia_citation_leak, bio_media_recording_drift)', async () => {
+  expect(story.visit[0]).toBe('<h3>Куди можна поїхати</h3>');
+  const visitHtml = story.visit.join('\n');
+  for (const noteId of ['#ref-note12', '#ref-note13', '#ref-note14', '#ref-note15']) {
+    expect(visitHtml).toContain(`href="${noteId}"`);
+  }
+
+  const ev2 = story.sources.find((section) => section.id === 'ev2');
+  expect(ev2?.body).toContain('<h3><a href="#family">Люди · Рідні й близькі</a></h3>');
+
+  const p30 = paragraphs.find((p) => p.n === 30);
+  expect(p30?.evidence).toContain('див. розділ IX праці Оглоблина');
+
+  expect(prose[36]).not.toContain('пощади не буде');
+  expect(prose[36]).toContain('їх не помилують');
+
+  const rawEntry = readFileSync(join('src/data/bio/entries', slug, 'entry.json'), 'utf8');
+  expect(rawEntry).not.toMatch(/wikipedia\.org/i);
+
+  const container = await AstroContainer.create();
+  const html = await container.renderToString(PersonPage as any, { props: { story } });
+  const window = new Window();
+  try {
+    const doc = window.document;
+    doc.write(html);
+    const visitHeading = doc.querySelector('#now')?.nextElementSibling?.nextElementSibling;
+    expect(visitHeading?.tagName).toBe('H3');
+    expect(visitHeading?.textContent).toBe('Куди можна поїхати');
+    const mediaHeading = doc.querySelector('#media');
+    expect(mediaHeading?.tagName).toBe('H3');
+    const recordings = [...doc.querySelectorAll('a.record')];
+    expect(recordings).toHaveLength(2);
+    expect(mediaHeading?.nextElementSibling).toBe(recordings[0]);
+    expect(recordings[0].nextElementSibling).toBe(recordings[1]);
+    expect(recordings.map((a) => a.querySelector('small')?.textContent)).toEqual([
+      'Громадське радіо, подкаст «Громадська хвиля» · 36:33',
+      'Громадське радіо, подкаст «Ранкова хвиля» · 23:38',
+    ]);
+    for (const a of recordings) {
+      expect(a.getAttribute('href')).toMatch(/^https:\/\/hromadske\.radio\/podcasts\//);
+    }
+  } finally {
+    await window.happyDOM.abort();
   }
 });
