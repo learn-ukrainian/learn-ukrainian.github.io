@@ -519,10 +519,10 @@
       align-items: start;
     }
     .relics:has(.real.portrait) .real:not(:first-child:nth-last-child(odd)):not(.portrait) img {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: auto;
     }
     .relics .real.portrait img {
-      max-height: 290px;
+      max-height: 275px;
       height: auto;
     }
   }
@@ -757,18 +757,18 @@
     padding: 0.5rem 0 1rem;
     min-width: 0;
   }
-  .inside ul {
+  :where(.inside) ul {
     padding-left: 1.25rem;
     margin: 0 0 1rem;
   }
-  .inside p {
+  :where(.inside) p {
     max-width: 100%;
     margin: 0 0 1.1rem;
     overflow-wrap: break-word;
   }
-  .inside > p:last-child,
-  .inside > ul:last-child,
-  .inside > div:last-child > p:last-child {
+  :where(.inside) > p:where(:last-child),
+  :where(.inside) > ul:where(:last-child),
+  :where(.inside > div:last-child) > p:where(:last-child) {
     margin-bottom: 0;
   }
   .inside a,

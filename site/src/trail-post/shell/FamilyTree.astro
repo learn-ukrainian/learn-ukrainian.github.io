@@ -11,6 +11,7 @@ function matchesSubject(name: string, title?: string): boolean {
   return Boolean(n) && (s === n || s.startsWith(n + ' ') || n.startsWith(s + ' '));
 }
 
+// Convention: family.beside lists kin up to and including subject, followed by spouse entries.
 const emptyNoteSelf = family.beside.findIndex((member) => !member.note);
 const matchedSelf =
   emptyNoteSelf >= 0
@@ -19,6 +20,9 @@ const matchedSelf =
 const selfIndex = matchedSelf;
 const besideKin = selfIndex >= 0 ? family.beside.slice(0, selfIndex + 1) : family.beside;
 const besideSpouses = selfIndex >= 0 ? family.beside.slice(selfIndex + 1) : [];
+const besideCount = besideKin.length + besideSpouses.length;
+const kinShare =
+  besideSpouses.length > 0 && besideCount > 0 ? besideKin.length / besideCount : 1;
 const hasBefore = family.before.length > 0;
 const hasAfter = family.after.length > 0;
 ---
@@ -36,7 +40,19 @@ const hasAfter = family.after.length > 0;
     </div>
   )}
   {family.beside.length > 0 && (
-    <div class:list={['gen', 'gen-beside', { 'has-spouse': besideSpouses.length > 0, 'single-kin': besideKin.length === 1 }]} data-gen="beside">
+    <div
+      class:list={[
+        'gen',
+        'gen-beside',
+        {
+          'has-spouse': besideSpouses.length > 0,
+          'single-kin': besideKin.length === 1,
+          'has-after': hasAfter,
+        },
+      ]}
+      data-gen="beside"
+      style={besideSpouses.length > 0 ? `--kin-share: ${kinShare}` : undefined}
+    >
       <div class:list={['branch', 'branch-kin', { 'has-parent': hasBefore, 'is-multi': besideKin.length > 1 }]}>
         {besideKin.map((member, j) => {
           const isSelf = j === selfIndex;
@@ -55,7 +71,9 @@ const hasAfter = family.after.length > 0;
       </div>
       {besideSpouses.length > 0 && (
         <div class="branch branch-spouse" data-relation="spouse">
-          <span class="spouse-link" aria-hidden="true"></span>
+          <span class="spouse-link" aria-hidden="true">
+            {hasAfter && <span class="descent-stem" aria-hidden="true"></span>}
+          </span>
           {besideSpouses.map((member, k) => {
             const j = selfIndex + 1 + k;
             return (
@@ -88,6 +106,7 @@ const hasAfter = family.after.length > 0;
     display: grid;
     gap: 0;
     position: relative;
+    max-width: 750px;
     margin: 0 0 1.5rem;
     text-align: center;
     font: 700 1.04rem/1.3 var(--serif);
@@ -123,7 +142,7 @@ const hasAfter = family.after.length > 0;
     gap: 0;
     padding-bottom: 1.25rem;
   }
-  .gen-beside::after {
+  .gen-beside:not(.has-spouse).has-after::after {
     content: '';
     position: absolute;
     left: 50%;
@@ -131,6 +150,19 @@ const hasAfter = family.after.length > 0;
     height: 1.25rem;
     border-left: 2px solid var(--period);
     transform: translateX(-1px);
+  }
+  .gen-beside.has-spouse {
+    --marriage-x: calc((100% - var(--spouse-gap)) * var(--kin-share, 0.5) + var(--spouse-gap) / 2);
+  }
+  /* Horizontal bridge along the top of .gen-after linking the marriage stem to the children rail */
+  .gen-beside.has-spouse.has-after::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: calc(min(50%, var(--marriage-x)) - 1px);
+    right: calc(min(50%, 100% - var(--marriage-x)) - 1px);
+    height: 0;
+    border-top: 2px solid var(--period);
   }
   .gen-beside:last-child {
     padding-bottom: 0;
@@ -144,24 +176,24 @@ const hasAfter = family.after.length > 0;
     position: relative;
   }
   .branch-kin {
-    flex: 3 1 0;
+    flex: 1 1 0;
     gap: 0.55rem;
     padding-top: 1rem;
+  }
+  .gen-beside.has-spouse .branch-kin {
+    flex: 0 0 calc((100% - var(--spouse-gap)) * var(--kin-share, 0.5));
   }
   .gen-beside:not(.has-spouse) .branch-kin {
     flex: 0 1 16rem;
   }
-  /* Single kin + spouse: keep both card columns equal width so the marriage bar sits dead-center at 50% */
+  .gen-beside:not(.has-spouse) .branch-kin.is-multi {
+    flex: 1 1 0;
+  }
+  /* Single kin + spouse: cap width to two standard card columns so the marriage bar sits at 50% */
   .gen-beside.single-kin.has-spouse {
     max-width: calc(32rem + var(--spouse-gap));
     width: 100%;
     margin-inline: auto;
-  }
-  .gen-beside.single-kin.has-spouse .branch-kin {
-    flex: 1 1 0;
-  }
-  .gen-beside.single-kin.has-spouse .branch-spouse {
-    flex: 0 0 calc(50% + var(--spouse-gap) / 2);
   }
   .branch-kin:not(.has-parent) {
     padding-top: 0;
@@ -206,7 +238,7 @@ const hasAfter = family.after.length > 0;
   /* Distinct horizontal double-line spouse connector (separate from sibling/parent hierarchy) */
   .branch-spouse {
     flex: 1 1 0;
-    align-items: center;
+    align-items: stretch;
     padding-top: 1rem;
   }
   .gen-beside:has(.branch-kin:not(.has-parent)) .branch-spouse {
@@ -214,10 +246,30 @@ const hasAfter = family.after.length > 0;
   }
   .spouse-link {
     flex: none;
+    align-self: stretch;
+    position: relative;
     width: var(--spouse-gap);
+  }
+  .spouse-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
     height: 6px;
     border-top: 2px solid var(--period);
     border-bottom: 2px solid var(--period);
+    transform: translateY(-50%);
+  }
+  /* Vertical descent stem dropping directly from the center of the marriage bar to the children rail */
+  .descent-stem {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 2px);
+    bottom: calc(-1.25rem - 2px);
+    width: 2px;
+    background: var(--period);
+    transform: translateX(-1px);
   }
   .node-spouse {
     flex: 1 1 0;

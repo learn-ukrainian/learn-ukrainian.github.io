@@ -448,9 +448,15 @@ test('FamilyTree visually distinguishes the main biography figure and separates 
   const container = await AstroContainer.create();
   const routes = getStaticPaths();
 
-  for (const [slug, expectedSelf, expectedSpouse, expectedChildren] of [
-    ['danylo-romanovych', 'Данило', 'Дружини', ['Сини', 'Дочки']],
-    ['ivan-sirko', 'Іван Сірко', 'Софія Сірчиха', ['Петро й Роман Сірченки', 'Дві дочки Сірка']],
+  for (const [slug, expectedSelf, expectedSpouse, expectedChildren, expectedShare] of [
+    ['danylo-romanovych', 'Данило', 'Дружини', ['Сини', 'Дочки'], '0.75'],
+    [
+      'ivan-sirko',
+      'Іван Сірко',
+      'Софія Сірчиха',
+      ['Петро й Роман Сірченки', 'Дві дочки Сірка'],
+      '0.5',
+    ],
   ] as const) {
     const route = routes.find((r) => r.params.person === slug);
     expect(route, `missing route for ${slug}`).toBeDefined();
@@ -459,10 +465,18 @@ test('FamilyTree visually distinguishes the main biography figure and separates 
     try {
       win.document.write(html);
       const doc = win.document;
+      const beside = doc.querySelector('#family .tree [data-gen="beside"]');
+      expect(beside?.getAttribute('style'), `${slug} --kin-share`).toContain(
+        `--kin-share: ${expectedShare}`,
+      );
       const selfNode = doc.querySelector('#family .tree [data-self="true"]');
       expect(selfNode?.textContent?.trim(), `${slug} self node`).toBe(expectedSelf);
       const spouseBranch = doc.querySelector('#family .tree [data-relation="spouse"]');
       expect(spouseBranch?.querySelector('.spouse-link'), `${slug} spouse link`).not.toBeNull();
+      expect(
+        spouseBranch?.querySelector('.spouse-link .descent-stem'),
+        `${slug} descent stem anchored on marriage bar`,
+      ).not.toBeNull();
       expect(spouseBranch?.textContent?.trim(), `${slug} spouse node`).toBe(expectedSpouse);
       const childNodes = [...doc.querySelectorAll('#family .tree [data-gen="after"] a')].map((a) =>
         a.textContent?.trim(),
@@ -472,4 +486,17 @@ test('FamilyTree visually distinguishes the main biography figure and separates 
       await win.happyDOM.abort();
     }
   }
+});
+
+test('reader.css keeps .inside prose spacing at low specificity and preserves natural landscape aspect ratios in mixed portrait pairs (defect classes: bio_inside_prose_margin_clobbers_practice_components, bio_mixed_relics_pair_crops_landscape_image)', () => {
+  const css = readFileSync('src/trail-post/shell/reader.css', 'utf8');
+  expect(css).toMatch(/:where\(\.inside\)\s+p\s*\{/);
+  expect(css).toMatch(/:where\(\.inside\)\s+ul\s*\{/);
+  expect(css).not.toMatch(/^\s*\.inside\s+[pu]l?\s*\{/m);
+  const mixedLandscapeRule =
+    css.match(
+      /\.relics:has\(\.real\.portrait\)\s+\.real:not\(:first-child:nth-last-child\(odd\)\):not\(\.portrait\)\s+img\s*\{([^}]+)\}/,
+    )?.[1] ?? '';
+  expect(mixedLandscapeRule).toMatch(/aspect-ratio:\s*auto;/);
+  expect(mixedLandscapeRule).not.toMatch(/aspect-ratio:\s*4\s*\/\s*3/);
 });

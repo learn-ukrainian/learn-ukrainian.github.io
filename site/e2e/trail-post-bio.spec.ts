@@ -1139,7 +1139,7 @@ for (const [width, height] of [
             const fig = img.closest('figure')!;
             return fig.getBoundingClientRect().width < 500;
           });
-          if (paired.length < 2) return { diff: 0, upscaled: [] };
+          if (paired.length < 2) return { diff: 0, upscaled: [], cropped: [] };
           const heights = paired.map((img) => img.getBoundingClientRect().height);
           const diff = Math.max(...heights) - Math.min(...heights);
           const upscaled = paired
@@ -1147,9 +1147,18 @@ for (const [width, height] of [
               (img) => img.getBoundingClientRect().width > Number(img.getAttribute('width')) + 1,
             )
             .map((img) => img.src);
-          return { diff, upscaled };
+          const cropped = paired
+            .filter((img) => {
+              const rect = img.getBoundingClientRect();
+              const renderedRatio = rect.width / rect.height;
+              const naturalRatio = img.naturalWidth / img.naturalHeight;
+              return Math.abs(renderedRatio - naturalRatio) > 0.03;
+            })
+            .map((img) => img.src);
+          return { diff, upscaled, cropped };
         });
         expect(galleryReport.upscaled, `${slug} upscaled .relics images`).toEqual([]);
+        expect(galleryReport.cropped, `${slug} cropped mixed-pair .relics images`).toEqual([]);
         expect(
           galleryReport.diff,
           `${slug} paired .relics image height imbalance at 1280px`,
@@ -1158,3 +1167,207 @@ for (const [width, height] of [
     }
   });
 }
+
+for (const [width, height] of [
+  [390, 844],
+  [1280, 900],
+] as const) {
+  test(`FamilyTree children descent stem originates from the self-to-spouse marriage bar at ${width}x${height} (defect class: bio_family_tree_descent_misaligned_from_marriage)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+
+    for (const slug of ['danylo-romanovych', 'ivan-sirko'] as const) {
+      await page.goto(`/bio/${slug}/`);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        const family = document.getElementById('family') as HTMLDetailsElement | null;
+        if (family) family.open = true;
+      });
+
+      const geom = await page.evaluate((currentSlug) => {
+        const tree = document.querySelector<HTMLElement>('#family .tree');
+        if (!tree) return { ok: false as const, error: 'missing #family .tree' };
+        const beside = tree.querySelector<HTMLElement>('[data-gen="beside"]');
+        const after = tree.querySelector<HTMLElement>('[data-gen="after"]');
+        const children = tree.querySelector<HTMLElement>('.branch-children');
+        const selfNode = tree.querySelector<HTMLElement>('.node-self');
+        const spouseLink = tree.querySelector<HTMLElement>('[data-relation="spouse"] .spouse-link');
+        const spouseNode = tree.querySelector<HTMLElement>('[data-relation="spouse"] .node-spouse');
+        const stem = tree.querySelector<HTMLElement>('[data-relation="spouse"] .descent-stem');
+        if (!beside || !after || !children || !selfNode || !spouseLink || !spouseNode || !stem) {
+          return { ok: false as const, error: 'missing required family tree elements' };
+        }
+        const besideRect = beside.getBoundingClientRect();
+        const afterRect = after.getBoundingClientRect();
+        const childrenRect = children.getBoundingClientRect();
+        const selfRect = selfNode.getBoundingClientRect();
+        const spouseLinkRect = spouseLink.getBoundingClientRect();
+        const spouseRect = spouseNode.getBoundingClientRect();
+        const stemRect = stem.getBoundingClientRect();
+
+        const stemCenterX = (stemRect.left + stemRect.right) / 2;
+        const spouseLinkCenterX = (spouseLinkRect.left + spouseLinkRect.right) / 2;
+        const childrenCenterX = (childrenRect.left + childrenRect.right) / 2;
+
+        const bridgeCs = getComputedStyle(beside, '::after');
+        const bridgeLeft = besideRect.left + parseFloat(bridgeCs.left);
+        const bridgeRight = besideRect.right - parseFloat(bridgeCs.right);
+
+        const prevSibling = selfNode.previousElementSibling as HTMLElement | null;
+        const prevSiblingRect = prevSibling ? prevSibling.getBoundingClientRect() : null;
+
+        return {
+          ok: true as const,
+          error: null,
+          slug: currentSlug,
+          stemWidth: stemRect.width,
+          stemHeight: stemRect.height,
+          stemTop: stemRect.top,
+          stemBottom: stemRect.bottom,
+          stemCenterX,
+          spouseLinkCenterX,
+          spouseLinkTop: spouseLinkRect.top,
+          spouseLinkBottom: spouseLinkRect.bottom,
+          selfLeft: selfRect.left,
+          selfRight: selfRect.right,
+          spouseLeft: spouseRect.left,
+          afterTop: afterRect.top,
+          childrenCenterX,
+          bridgeLeft,
+          bridgeRight,
+          prevSiblingRight: prevSiblingRect ? prevSiblingRect.right : null,
+        };
+      }, slug);
+
+      expect(geom.error, `${slug} at ${width}px`).toBeNull();
+      if (!geom.ok) continue;
+
+      expect(geom.stemWidth, `${slug} stem width`).toBeGreaterThanOrEqual(1.5);
+      expect(geom.stemHeight, `${slug} stem height`).toBeGreaterThanOrEqual(16);
+      // Stem originates horizontally at the center of .spouse-link (between self and spouse).
+      expect(
+        Math.abs(geom.stemCenterX - geom.spouseLinkCenterX),
+        `${slug} stem x aligned with .spouse-link center`,
+      ).toBeLessThanOrEqual(2);
+      expect(
+        geom.stemCenterX,
+        `${slug} stem x must be to the right of self card`,
+      ).toBeGreaterThanOrEqual(geom.selfRight - 1);
+      expect(
+        geom.stemCenterX,
+        `${slug} stem x must be to the left of spouse card`,
+      ).toBeLessThanOrEqual(geom.spouseLeft + 1);
+      // On Danylo (multi-kin), ensure stem is NOT in the gap between Сестра and Данило.
+      if (geom.prevSiblingRight !== null) {
+        expect(
+          geom.stemCenterX,
+          `${slug} stem must not hang between previous sibling and self`,
+        ).toBeGreaterThan(geom.selfLeft + 10);
+      }
+      // Stem starts at the marriage bar vertical midpoint and connects down to .gen-after top rail.
+      const marriageMidY = (geom.spouseLinkTop + geom.spouseLinkBottom) / 2;
+      expect(
+        Math.abs(geom.stemTop - marriageMidY),
+        `${slug} stem starts at marriage bar`,
+      ).toBeLessThanOrEqual(6);
+      expect(
+        Math.abs(geom.stemBottom - geom.afterTop),
+        `${slug} stem meets .gen-after rail`,
+      ).toBeLessThanOrEqual(4);
+      // Horizontal bridge connects children rail center and marriage stem cleanly.
+      const expectedMinX = Math.min(geom.childrenCenterX, geom.stemCenterX);
+      const expectedMaxX = Math.max(geom.childrenCenterX, geom.stemCenterX);
+      expect(
+        geom.bridgeLeft,
+        `${slug} bridge left covers stem-to-children span`,
+      ).toBeLessThanOrEqual(expectedMinX + 2);
+      expect(
+        geom.bridgeRight,
+        `${slug} bridge right covers stem-to-children span`,
+      ).toBeGreaterThanOrEqual(expectedMaxX - 2);
+    }
+  });
+}
+
+test('low-specificity .inside prose rules preserve .kind, .ask, .coda, .old, .people, and .src ul spacing (defect class: bio_inside_prose_margin_clobbers_practice_components)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const slug of [
+    'danylo-romanovych',
+    'hryhorii-skovoroda',
+    'ivan-franko',
+    'vasyl-stus',
+    'viktoriia-amelina',
+  ] as const) {
+    await page.goto(`/bio/${slug}/`);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      document
+        .querySelectorAll('main details')
+        .forEach((d) => ((d as HTMLDetailsElement).open = true));
+    });
+
+    const report = await page.evaluate(() => {
+      const issues: string[] = [];
+      const kinds = [...document.querySelectorAll<HTMLElement>('#practice .inside .kind')];
+      for (const el of kinds) {
+        const cs = getComputedStyle(el);
+        if (parseFloat(cs.marginBottom) !== 0 || parseFloat(cs.marginTop) !== 0) {
+          issues.push(`.kind margin clobbered: top=${cs.marginTop}, bottom=${cs.marginBottom}`);
+        }
+      }
+      for (const el of document.querySelectorAll<HTMLElement>('#practice .inside .ask')) {
+        const cs = getComputedStyle(el);
+        if (parseFloat(cs.marginTop) < 18 || parseFloat(cs.marginBottom) > 16) {
+          issues.push(`.ask margin clobbered: top=${cs.marginTop}, bottom=${cs.marginBottom}`);
+        }
+      }
+      for (const el of document.querySelectorAll<HTMLElement>('#practice .inside .coda')) {
+        const cs = getComputedStyle(el);
+        if (parseFloat(cs.marginTop) < 20) {
+          issues.push(`.coda marginTop clobbered: ${cs.marginTop}`);
+        }
+      }
+      for (const el of document.querySelectorAll<HTMLElement>('#practice .inside .old')) {
+        const cs = getComputedStyle(el);
+        if (parseFloat(cs.marginBottom) < 20) {
+          issues.push(`.old marginBottom clobbered: ${cs.marginBottom}`);
+        }
+      }
+      for (const el of document.querySelectorAll<HTMLElement>('#practice .inside .src ul')) {
+        const cs = getComputedStyle(el);
+        if (parseFloat(cs.paddingLeft) !== 0 || parseFloat(cs.marginBottom) !== 0) {
+          issues.push(
+            `.src ul spacing clobbered: paddingLeft=${cs.paddingLeft}, marginBottom=${cs.marginBottom}`,
+          );
+        }
+      }
+      for (const el of document.querySelectorAll<HTMLElement>('#family .inside ul.people')) {
+        const cs = getComputedStyle(el);
+        if (parseFloat(cs.paddingLeft) !== 0) {
+          issues.push(`.people paddingLeft clobbered: ${cs.paddingLeft}`);
+        }
+      }
+      // Plain prose paragraphs inside #open .inside or #sources .inside still get 1.1rem spacing (and 0 on last-child).
+      const plainPs = [
+        ...document.querySelectorAll<HTMLElement>('#open .inside > p, #sources .inside > p'),
+      ];
+      for (const p of plainPs) {
+        const cs = getComputedStyle(p);
+        const isLast = p.matches(':last-child');
+        if (isLast && parseFloat(cs.marginBottom) !== 0) {
+          issues.push(`last plain .inside > p marginBottom=${cs.marginBottom}`);
+        } else if (!isLast && parseFloat(cs.marginBottom) < 15) {
+          issues.push(`non-last plain .inside > p marginBottom=${cs.marginBottom}`);
+        }
+      }
+      return { kindCount: kinds.length, plainPCount: plainPs.length, issues };
+    });
+
+    expect(report.kindCount, `${slug} has .kind headers`).toBeGreaterThan(0);
+    expect(report.plainPCount, `${slug} has plain .inside > p`).toBeGreaterThan(0);
+    expect(report.issues, `${slug} .inside specificity regressions`).toEqual([]);
+  }
+});
