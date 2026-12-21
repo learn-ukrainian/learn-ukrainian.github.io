@@ -77,7 +77,7 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   const prose = paragraphs.map((p) =>
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  expect(digest(prose)).toBe('ed8a111fb1853253d2b51f46c7c2dc74d07afc55c4ee902d45a36c6eb2e4232e');
+  expect(digest(prose)).toBe('6b499651980b28bb457036937534d8346fbb9bf8ae4567e5b8bddc2e47e98d25');
   expect(paragraphs.every((p) => p.evidence === undefined && Boolean(p.evidenceRefs?.length))).toBe(
     true,
   );
@@ -90,9 +90,9 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   expect(digest(story.glossary)).toBe(
     'cf92dea47f91feba4f87650e16c3994b22ce10604bc853444f3375eddd24ed2e',
   );
-  expect(story.stops).toHaveLength(24);
+  expect(story.stops).toHaveLength(22);
   expect(digest(story.stops)).toBe(
-    'f1cbbbe57dc7b878b122687dc13c42a05453679645285177b9b85257bbe67603',
+    '7da2087407a52bdd6c2699d3f66a8a41a9536a9d3bd56364d55be4cf7e9b460f',
   );
 });
 
@@ -457,4 +457,71 @@ test('Amelina Stop 2 cites the Sloviansk dialogue, «Що залишилося �
     expect(item).toContain('class="record"');
     expect(item).toMatch(/href="https:\/\/(?:www\.youtube\.com\/watch\?v=|hromadske\.radio\/)/);
   }
+});
+
+test('every Amelina map stop points to a paragraph that names the stop place (defect class: amelina_map_stop_paragraph_place_mismatch)', () => {
+  const placePatterns: Record<string, RegExp> = {
+    'Нью-Йорк · Донеччина': /Нью-Йорк|Донеччин/u,
+    'Нью-Йорк · США': /Нью-Йорк/u,
+    Луганськ: /Луганськ/u,
+    Львів: /Львів|Львов/u,
+    Канада: /Канад/u,
+    Донеччина: /Донеччин/u,
+    Франкфурт: /Франкфурт/u,
+    Бостон: /Бостон/u,
+    Капитолівка: /Капитолів/u,
+    Харків: /Харків|Харков/u,
+    Ізюм: /Ізюм/u,
+    'Слов’янськ': /Слов’янськ/u,
+    Київ: /Київ|Києв/u,
+    Краматорськ: /Краматорськ/u,
+    Дніпро: /Дніпр/u,
+  };
+  const byNumber = new Map(
+    paragraphs.map((p) => [
+      p.n,
+      p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+    ]),
+  );
+  for (const stop of story.stops) {
+    const pattern = placePatterns[stop.town];
+    expect(pattern, `unmapped stop town: ${stop.town}`).toBeDefined();
+    const text = byNumber.get(stop.paragraph);
+    expect(text, `missing paragraph ${stop.paragraph} for ${stop.town}`).toBeDefined();
+    expect(
+      text,
+      `stop «${stop.date} · ${stop.town}» points to ¶${stop.paragraph}, which does not name the place`,
+    ).toMatch(pattern);
+  }
+  const nyUsa = story.stops.find((s) => s.town === 'Нью-Йорк · США');
+  expect(nyUsa).toBeDefined();
+  expect(nyUsa!.paragraph).toBe(43);
+});
+
+test('Amelina preserves notebook supposition, § 164 п. 3 citation, Lviv setting, master degree wording, and post-colon title note (defect class: amelina_r2_supposition_citation_setting_degree_title_drift)', () => {
+  const parents = story.family.list![0];
+  expect(parents).toContain('За словами Вікторії');
+  expect(parents).toContain('мав бути зошит');
+  expect(parents).not.toContain('Мати берегла зошит');
+
+  const lang = story.sources.find((source) => source.id === 'lang')!.body.join('\n');
+  expect(lang).toContain('§ 164, п. 3 — уніфіковані внутрішні лапки');
+  expect(lang).not.toContain('§ 167 — оформлення прямої мови та уніфіковані внутрішні лапки');
+
+  const lviv = story.pictures.find((pic) => pic.file === 'lviv')!;
+  expect(lviv.alt).toContain('Історичний центр Львова');
+  expect(lviv.caption).toContain('Історичний центр Львова');
+  expect(lviv.alt).not.toContain('Старе місто');
+  expect(lviv.caption).not.toContain('Старе місто');
+
+  const p10 = paragraphs
+    .find((p) => p.n === 10)!
+    .text.map((part) => (typeof part === 'string' ? part : part.label))
+    .join('');
+  expect(p10).toContain('здобула ступінь магістра');
+  expect(p10).not.toContain('фах магістра');
+
+  const stop3 = story.exercises![4];
+  expect(stop3).toContain('частини після двокрапки');
+  expect(stop3).not.toContain('(українською — «Дивлячись на жінок, які дивляться на війну»)');
 });
