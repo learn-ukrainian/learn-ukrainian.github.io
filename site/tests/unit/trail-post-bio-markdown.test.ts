@@ -343,6 +343,39 @@ test('exercise export prevents swapped or duplicated labels and does not repeat 
   );
 });
 
+test('Markdown export keeps data-reveal prompts paired before their controlled answers without HTML or attribute leaks (defect class: bio_markdown_reveal_button_dropped)', () => {
+  const fragment = [
+    '<section>',
+    '<h2>Хто це розповідає</h2>',
+    '<button id="more-a" data-reveal class="btn only-js" aria-expanded="false" aria-controls="ans-a">Чи назвав Величко місце зупинки?</button>',
+    '<div class="answer" id="ans-a"><p>Ні. Він згадує його раніше.</p></div>',
+    '<button id="more-b" data-reveal="" class="btn only-js" aria-expanded="false" aria-controls="ans-b">А хто поїхав <span>замість &laquo;нього&raquo;</span>?</button>',
+    '<div class="answer" id="ans-b"><p>Брат Василько.</p><p>Холм не здався.</p></div>',
+    '<button data-reveal aria-controls="missing">Dangling reveal</button>',
+    '</section>',
+  ].join('\n');
+
+  const md = htmlToMarkdown(fragment, 3);
+  expect(md).toBe(
+    [
+      '### Хто це розповідає',
+      '#### Чи назвав Величко місце зупинки?',
+      'Ні. Він згадує його раніше.',
+      '#### А хто поїхав замість «нього»?',
+      'Брат Василько.',
+      'Холм не здався.',
+    ].join('\n\n'),
+  );
+  expect(md.indexOf('Чи назвав Величко місце зупинки?')).toBeLessThan(
+    md.indexOf('Ні. Він згадує його раніше.'),
+  );
+  expect(md.indexOf('А хто поїхав замість «нього»?')).toBeLessThan(md.indexOf('Брат Василько.'));
+  expect(md).not.toContain('Dangling reveal');
+  expect(md).not.toMatch(RAW_HTML_TAG_RE);
+  expect(md).not.toMatch(RAW_ENTITY_RE);
+  expect(md).not.toMatch(/data-reveal|aria-controls|aria-expanded|only-js/);
+});
+
 test('Markdown export preserves quote cards, glossary words, external links, and non-empty details (defect class: bio_markdown_drops_cards_words_links_or_nonempty_details)', () => {
   const fragment = [
     '<details><summary>Read the quotations</summary>',

@@ -283,15 +283,18 @@ function parseHtmlFragment(html: string, exerciseControls?: Map<string, ElementN
     const parent = stack[stack.length - 1];
     // Keep references to exercise buttons even when their strip is detached from the output tree.
     if (exerciseControls && tag === 'button') {
+      const ariaControls = attrs['aria-controls']?.trim();
       // Older biographies use data-for without a data-choices wrapper.
       if (attrs['data-for']) {
         exerciseControls.set(attrs['data-for'], node);
       } else if (
         attrs.role === 'tab' &&
-        attrs['aria-controls'] &&
+        ariaControls &&
         stack.some((el) => 'data-tabs' in el.attrs)
       ) {
-        exerciseControls.set(attrs['aria-controls'], node);
+        exerciseControls.set(ariaControls, node);
+      } else if ('data-reveal' in attrs && ariaControls) {
+        exerciseControls.set(ariaControls, node);
       }
     }
     if (!isHtmlOnlyControl(node) && (tag !== 'summary' || parent.tag === 'details')) {

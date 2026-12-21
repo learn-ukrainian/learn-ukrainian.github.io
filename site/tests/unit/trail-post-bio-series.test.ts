@@ -19,7 +19,8 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { Window } from 'happy-dom';
+import { afterAll, describe, expect, it } from 'vitest';
 import { loadPublished } from '../../src/trail-post/bio/catalog';
 import {
   decodeHtmlEntities,
@@ -45,7 +46,8 @@ type CheckId =
   | 'stale-transition-note'
   | 'duplicate-section-heading'
   | 'all-stops-approximate'
-  | 'html-only-label-markdown';
+  | 'html-only-label-markdown'
+  | 'reveal-button-missing-markdown';
 
 interface Violation {
   slug: string;
@@ -1185,6 +1187,202 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
   return dedupeViolations(violations);
 }
 
+const htmlParseWindow = new Window();
+afterAll(async () => {
+  await htmlParseWindow.happyDOM.abort();
+});
+
+// --- Check 13: data-reveal button visible text missing before its controlled panel in Markdown ---
+function collectHtmlSectionsForRevealCheck(story: Story): {
+  location: string;
+  html: string;
+  baseHeadingLevel: number;
+  keepStandaloneFragments: boolean;
+}[] {
+  return [
+    ...(story.afterword
+      ? [
+          {
+            location: `afterword.${story.afterword.id}`,
+            html: story.afterword.body.join('\n'),
+            baseHeadingLevel: 3,
+            keepStandaloneFragments: false,
+          },
+        ]
+      : []),
+    {
+      location: 'witness',
+      html: story.witness.join('\n'),
+      baseHeadingLevel: 3,
+      keepStandaloneFragments: false,
+    },
+    {
+      location: 'unknown',
+      html: story.unknown,
+      baseHeadingLevel: 3,
+      keepStandaloneFragments: false,
+    },
+    {
+      location: 'visit',
+      html: story.visit.join('\n'),
+      baseHeadingLevel: 3,
+      keepStandaloneFragments: false,
+    },
+    ...(story.media?.length
+      ? [
+          {
+            location: 'media',
+            html: story.media.join('\n'),
+            baseHeadingLevel: 3,
+            keepStandaloneFragments: false,
+          },
+        ]
+      : []),
+    ...(story.reading?.length
+      ? [
+          {
+            location: 'reading',
+            html: story.reading.join('\n'),
+            baseHeadingLevel: 3,
+            keepStandaloneFragments: false,
+          },
+        ]
+      : []),
+    ...(story.sentenceNote?.length
+      ? [
+          {
+            location: 'sentenceNote',
+            html: story.sentenceNote.join('\n'),
+            baseHeadingLevel: 3,
+            keepStandaloneFragments: false,
+          },
+        ]
+      : []),
+    ...(story.next?.body?.length
+      ? [
+          {
+            location: 'next.body',
+            html: story.next.body.join('\n'),
+            baseHeadingLevel: 3,
+            keepStandaloneFragments: false,
+          },
+        ]
+      : []),
+    ...(story.exercises?.length
+      ? [
+          {
+            location: 'exercises',
+            html: story.exercises.join('\n'),
+            baseHeadingLevel: 3,
+            keepStandaloneFragments: false,
+          },
+        ]
+      : []),
+    ...(story.family.list?.length
+      ? [
+          {
+            location: 'family.list',
+            html: story.family.list.join('\n'),
+            baseHeadingLevel: 3,
+            keepStandaloneFragments: false,
+          },
+        ]
+      : []),
+    ...story.sources.map((source) => ({
+      location: `sources.${source.id}`,
+      html: source.body.join('\n'),
+      baseHeadingLevel: 4,
+      keepStandaloneFragments: true,
+    })),
+  ];
+}
+
+function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation[] {
+  const violations: Violation[] = [];
+  const doc = htmlParseWindow.document;
+
+  for (const section of collectHtmlSectionsForRevealCheck(entry.story)) {
+    if (!/data-reveal/i.test(section.html)) continue;
+    doc.body.innerHTML = section.html;
+    try {
+      const buttons = Array.from(doc.body.querySelectorAll('button[data-reveal]'));
+      for (const button of buttons) {
+        const scratch = doc.createElement('div');
+        scratch.innerHTML = button.innerHTML;
+        scratch.querySelectorAll('svg, script, style, template').forEach((node) => node.remove());
+        const label = (scratch.textContent ?? '').replace(/\s+/g, ' ').trim();
+        if (!label) continue;
+
+        const targetId = button.getAttribute('aria-controls')?.trim();
+        if (!targetId) {
+          violations.push({
+            slug: entry.slug,
+            check: 'reveal-button-missing-markdown',
+            detail: `${section.location} | missing aria-controls | ${label}`,
+          });
+          continue;
+        }
+        const panel = doc.getElementById(targetId);
+        if (!panel) {
+          violations.push({
+            slug: entry.slug,
+            check: 'reveal-button-missing-markdown',
+            detail: `${section.location}#${targetId} | missing controlled element | ${label}`,
+          });
+          continue;
+        }
+
+        const panelMd = htmlToMarkdown(
+          panel.outerHTML,
+          section.baseHeadingLevel,
+          section.keepStandaloneFragments,
+        ).trim();
+        const escapedLabel = label.replace(/[\\`*_[\]<>~&#]/g, '\\$&');
+        if (!panelMd) {
+          const hasLabel =
+            entry.markdown.includes(label) ||
+            (escapedLabel !== label && entry.markdown.includes(escapedLabel));
+          if (!hasLabel) {
+            violations.push({
+              slug: entry.slug,
+              check: 'reveal-button-missing-markdown',
+              detail: `${section.location}#${targetId} | ${label}`,
+            });
+          }
+          continue;
+        }
+
+        const panelIndex = entry.markdown.indexOf(panelMd);
+        if (panelIndex === -1) {
+          violations.push({
+            slug: entry.slug,
+            check: 'reveal-button-missing-markdown',
+            detail: `${section.location}#${targetId} | controlled panel missing in Markdown | ${label}`,
+          });
+          continue;
+        }
+
+        const beforePanel = entry.markdown.slice(0, panelIndex);
+        const labelIndex = Math.max(
+          beforePanel.lastIndexOf(label),
+          escapedLabel !== label ? beforePanel.lastIndexOf(escapedLabel) : -1,
+        );
+        if (labelIndex === -1) {
+          violations.push({
+            slug: entry.slug,
+            check: 'reveal-button-missing-markdown',
+            detail: `${section.location}#${targetId} | ${label}`,
+          });
+        }
+      }
+    } finally {
+      doc.body.innerHTML = '';
+    }
+  }
+
+  return dedupeViolations(violations);
+}
+
 function runCheckAcrossEntries(
   check: CheckId,
   entries: LoadedBiography[],
@@ -1274,6 +1472,9 @@ function runCheckAcrossEntries(
     case 'html-only-label-markdown':
       violations = entries.flatMap(detectHtmlOnlyLabelsInMarkdown);
       break;
+    case 'reveal-button-missing-markdown':
+      violations = entries.flatMap(detectRevealButtonsMissingInMarkdown);
+      break;
   }
 
   return { violations: sortViolations(violations), unusedExemptions: [], invalidReasons };
@@ -1349,6 +1550,7 @@ const ALL_CHECKS: CheckId[] = [
   'duplicate-section-heading',
   'all-stops-approximate',
   'html-only-label-markdown',
+  'reveal-button-missing-markdown',
 ];
 
 function loadBaseline(): Baseline {
@@ -1609,6 +1811,10 @@ describe('biography series apparatus checks (site/src/data/bio/series.json)', ()
   it('catches HTML-only control, fold, or button labels left in the Markdown edition across the series (defect class: bio_series_html_only_label_markdown)', () => {
     assertRatchetClean('html-only-label-markdown', seriesEntries, checkedInBaseline);
   });
+
+  it('catches data-reveal button prompts missing before their controlled panels in Markdown across the series (defect class: bio_series_reveal_button_missing_markdown)', () => {
+    assertRatchetClean('reveal-button-missing-markdown', seriesEntries, checkedInBaseline);
+  });
 });
 
 describe('synthetic defect detection, real-entry anchors, and ratchet mechanics', () => {
@@ -1619,7 +1825,7 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     approxStopsReasons: [],
   };
 
-  it('passes all 12 checks on a clean synthetic biography entry (defect class: bio_series_false_positive_on_clean_entry)', () => {
+  it('passes all 13 checks on a clean synthetic biography entry (defect class: bio_series_false_positive_on_clean_entry)', () => {
     const clean = makeCleanSyntheticEntry();
     for (const check of ALL_CHECKS) {
       expect(runCheckAcrossEntries(check, [clean], emptyBaseline).violations, check).toEqual([]);
@@ -2024,6 +2230,46 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     ]);
     expect(entry.markdown).toContain('Наступний абзац поза згорткою.');
     expect(entry.markdown).toContain('**Зовнішня згортка**\n\nТекст зовнішньої згортки.');
+    expect(detectHtmlOnlyLabelsInMarkdown(entry)).toEqual([]);
+  });
+
+  it('fails check 13 when a data-reveal button prompt is missing or appears after its controlled panel in Markdown (defect class: bio_series_reveal_button_missing_markdown_synthetic)', () => {
+    const entry = makeCleanSyntheticEntry({
+      exercises: [
+        '<section><h2>Перевірка</h2><button id="more" data-reveal class="btn only-js" aria-expanded="false" aria-controls="reveal-ans">Хто поїхав замість нього?</button><div class="answer" id="reveal-ans"><p>Брат і син.</p></div></section>',
+      ],
+    });
+
+    const missingPrompt: LoadedBiography = {
+      ...entry,
+      markdown: ['## Після розповіді', '### Перевірка', 'Брат і син.'].join('\n\n'),
+    };
+    expect(detectRevealButtonsMissingInMarkdown(missingPrompt)).toEqual([
+      {
+        slug: 'synthetic-life',
+        check: 'reveal-button-missing-markdown',
+        detail: 'exercises#reveal-ans | Хто поїхав замість нього?',
+      },
+    ]);
+
+    const promptAfterAnswer: LoadedBiography = {
+      ...entry,
+      markdown: [
+        '## Після розповіді',
+        '### Перевірка',
+        'Брат і син.',
+        '#### Хто поїхав замість нього?',
+      ].join('\n\n'),
+    };
+    expect(detectRevealButtonsMissingInMarkdown(promptAfterAnswer)).toEqual([
+      {
+        slug: 'synthetic-life',
+        check: 'reveal-button-missing-markdown',
+        detail: 'exercises#reveal-ans | Хто поїхав замість нього?',
+      },
+    ]);
+
+    expect(detectRevealButtonsMissingInMarkdown(entry)).toEqual([]);
     expect(detectHtmlOnlyLabelsInMarkdown(entry)).toEqual([]);
   });
 

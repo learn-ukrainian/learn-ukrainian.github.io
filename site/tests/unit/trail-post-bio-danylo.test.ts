@@ -250,9 +250,13 @@ describe('Danylo Romanovych biography series-reference regressions', () => {
 
     const svidokSection =
       markdown.split('### Хто це розповідає\n\n')[1]?.split('\n\n### Двоє про одного')[0] ?? '';
-    expect(svidokSection).toContain('Брат Василько, син Лев і холмський владика Іоанн.');
+    const revealQuestion = 'А хто того разу поїхав до Бурундая замість нього?';
+    const revealAnswer = 'Брат Василько, син Лев і холмський владика Іоанн.';
+    expect(svidokSection).toContain(revealQuestion);
+    expect(svidokSection).toContain(revealAnswer);
+    expect(svidokSection).toContain(`#### ${revealQuestion}\n\n${revealAnswer}`);
+    expect(svidokSection.indexOf(revealQuestion)).toBeLessThan(svidokSection.indexOf(revealAnswer));
     expect(svidokSection).toContain('Василько «узяв собі в руку каміння».');
-    expect(svidokSection).not.toContain('А хто того разу поїхав до Бурундая замість нього?');
     expect(svidokSection).not.toMatch(/<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?>/);
     expect(svidokSection).not.toMatch(/data-reveal|aria-controls|aria-expanded|only-js/);
   });
