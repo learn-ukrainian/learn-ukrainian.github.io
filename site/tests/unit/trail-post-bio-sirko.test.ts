@@ -308,11 +308,13 @@ test('visit opens with the standard Куди можна поїхати heading a
   expect(story.visit[0]).toBe('<h3>Куди можна поїхати</h3>');
   expect(story.media?.length).toBeGreaterThanOrEqual(2);
   const mediaHtml = story.media!.join('\n');
-  expect(mediaHtml).not.toMatch(/wikipedia\.org/i);
+  expect(mediaHtml.toLowerCase()).not.toContain('wikipedia.org');
   const records = [...mediaHtml.matchAll(/<a class="record" href="(https:\/\/[^"]+)">/g)];
   expect(records.length).toBeGreaterThanOrEqual(2);
   for (const [, href] of records) {
-    expect(href).not.toMatch(/wikipedia\.org/i);
+    const host = new URL(href).hostname.toLowerCase();
+    expect(host === 'wikipedia.org' || host.endsWith('.wikipedia.org')).toBe(false);
+    expect(href.toLowerCase()).not.toContain('wikipedia.org');
   }
   const window = await renderReader();
   try {
