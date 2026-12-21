@@ -638,7 +638,8 @@
   }
   .notes h3 {
     margin: 2rem 0 1rem;
-    font-size: 1.65rem;
+    /* Reserve 10em of the notes column for one word, as the titles above do. */
+    font-size: min(1.65rem, 10cqi);
   }
   .notes > ul {
     padding-left: 1.3rem;
