@@ -83,4 +83,30 @@ describe('Danylo Romanovych biography series-reference regressions', () => {
 
     expect(markdown).not.toMatch(/\p{Script=Cyrillic}'\p{Script=Cyrillic}/u);
   });
+
+  it('quotes the exact accusative bishop name form from Paragraph 74 in «Ім’я святого і єпископа» rather than instrumental (defect class: danylo_language_note_misquotes_paragraph_74_case_form)', () => {
+    const paragraph74 = story.chapters
+      .flatMap((chapter) => chapter.paragraphs)
+      .find((paragraph) => paragraph.n === 74);
+    expect(paragraph74).toBeDefined();
+
+    const paragraph74Text = paragraph74!.text
+      .map((part) => (typeof part === 'string' ? part : part.label))
+      .join('');
+    const bishopNameMatch = paragraph74Text.match(
+      /холмського єпископа (Іоанн\p{Script=Cyrillic}*)/u,
+    );
+    expect(bishopNameMatch?.[1]).toBe('Іоанна');
+
+    const ev8 = story.sources.find((source) => source.id === 'ev8');
+    expect(ev8).toBeDefined();
+    const bishopNote = ev8!.body.find((block) => block.includes('Ім’я святого і єпископа'));
+    expect(bishopNote).toBeDefined();
+    expect(bishopNote).toContain(`<em>${bishopNameMatch![1]}</em>`);
+    expect(bishopNote).not.toContain('Іоанном');
+
+    const mdNote = htmlToMarkdown(bishopNote!, 3);
+    expect(mdNote).toContain(`*${bishopNameMatch![1]}*`);
+    expect(mdNote).not.toContain('Іоанном');
+  });
 });
