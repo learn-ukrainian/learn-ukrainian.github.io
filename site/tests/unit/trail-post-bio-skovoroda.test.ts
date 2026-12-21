@@ -297,10 +297,31 @@ test('Hryhorii Skovoroda prose, fact-check repairs, maps, glossary, years and so
   const prose = paragraphs.map((paragraph) =>
     paragraph.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  // SHA-256 of JSON.stringify of all 135 approved story paragraphs after the rr3 reader-review pass.
+  // SHA-256 of JSON.stringify of all 135 approved story paragraphs after the rr3 reader-review pass and r1 chronology fix.
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'ebe381043a294ab68f88cce21ad56901d8f81cf05c7dde95b3f3c672157cad36',
+    'ea9fdc4e11c99c4201d8c269d2682337b53fd0007f524ad5a874be75f7b17d24',
   );
+  // Paragraph 74 preserves Kovalynskyi's chronology: retreat -> writing «Наркіс» -> later («Згодом») meat-and-wine slander.
+  const p74 = prose[73];
+  const retreatPos = p74.indexOf('сховався від лихих язиків');
+  const writingPos = p74.indexOf('написав книжку «Наркіс»');
+  const laterPos = p74.indexOf('Згодом');
+  const slanderPos = p74.indexOf('наклеп — ніби він осуджує м’ясо й вино');
+  expect(retreatPos).toBeGreaterThan(-1);
+  expect(writingPos).toBeGreaterThan(retreatPos);
+  expect(laterPos).toBeGreaterThan(writingPos);
+  expect(slanderPos).toBeGreaterThan(laterPos);
+  expect(story.unknown).toContain(
+    'Пізніший наклеп про м’ясо й вино Ковалинський переказує, а що саме говорили про Сковороду до усамітнення, не розповідає.',
+  );
+
+  // «De libertate» Kovrai attribution stays hedged; paragraph 103 names Babai explicitly.
+  expect(prose[32]).toMatch(/Імовірно,[\s\S]*«De libertate»/);
+  expect(story.years.find((y) => y.paragraph === 25)?.event).toMatch(
+    /імовірно,[\s\S]*«De libertate»/,
+  );
+  expect(prose[102]).toContain('Бабаївський священник Яків Правицький');
+  expect(prose[102]).not.toContain('Тамтешній священник');
   expect(prose[45]).toContain(
     'Сковорода писав йому, що дехто нерозумно втрутився. Це завадило більше, ніж побоювання, що учневі буде заважко. Хто саме, не сказав.',
   );
@@ -859,4 +880,8 @@ test('Hryhorii Skovoroda includes прихо́дько glossary, philosophical p
   expect(story.media).toBeDefined();
   expect(story.media!.filter((block) => block.includes('class="record"'))).toHaveLength(3);
   expect(story.media!.join('\n')).not.toMatch(/wikipedia\.org/i);
+  const nakypiloRecord = story.media!.find((block) => block.includes('4O1ExsDgars'));
+  expect(nakypiloRecord).toBeDefined();
+  expect(nakypiloRecord).toContain('<small>Радіо «Накипіло»</small>');
+  expect(nakypiloRecord).not.toContain('Парамоновим');
 });
