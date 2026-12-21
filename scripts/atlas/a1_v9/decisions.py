@@ -1,7 +1,7 @@
 """Editorial sense and example decisions for the full A1 v9 build.
 
 `decide` merges one picks file and one independent review file into a verified
-`a1-v9-decisions.v1` JSON document under `registry/atlas/a1-v9/decisions/`,
+`a1-v9-decisions.v1` JSON document under `data/datasets/word-cards/a1-v9/decisions/`,
 re-reading every approved example substring from the store and computing digests.
 At build time, `apply_decision` re-verifies every digest against the compiled
 card and store and calls `examples.admit` for example admission.
@@ -23,7 +23,7 @@ from .sources import Refusal, digest, text_sha256
 from .words import ALPHABET, PILOT, ROOT, normalize_key
 
 SCHEMA = "a1-v9-decisions.v1"
-DECISIONS_DIR = "registry/atlas/a1-v9/decisions"
+DECISIONS_DIR = "data/datasets/word-cards/a1-v9/decisions"
 ASCII_DIGITS_RE = re.compile(r"^[0-9]+$")
 AT_RE = re.compile(r"^([a-zA-Z0-9_]+):([^\s]+)\s+\[([^\s:]+):([^\s\]]+)\]$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")

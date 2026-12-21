@@ -1,0 +1,1079 @@
+{
+  "cards": [
+    {
+      "card_id": "wc_ypzn1h33by3s",
+      "cefr": "A1",
+      "display_headword": "ба́чити",
+      "examples": [
+        {
+          "attribution": "Заболотний · 9-klas-ukrlit-zabolotnyi-2026 · Сторінка 260",
+          "passage": {
+            "chunk_id": "9-klas-ukrlit-zabolotnyi-2026_s0268",
+            "chunk_sha256": "eddd5869184c92ee4f9bfb49151b9ad4cedeaca6bb414776676ba60d7254e48f",
+            "id": 98692,
+            "source_file": "9-klas-ukrlit-zabolotnyi-2026",
+            "span": [
+              345,
+              367
+            ],
+            "table": "textbooks"
+          },
+          "review": {
+            "id": "wc-v9-next-readm-sol",
+            "reviewer_model": "gpt-6.2-sol",
+            "verdict": "APPROVE"
+          },
+          "sense_id": "s2",
+          "source_label": "Українська література, 9 клас (Заболотний)",
+          "text": "Я його у вікно бачила.",
+          "value_sha256": "99e5007cf3627346af13b4b62149a9de6dd88023fd89b5539be119dc5e0ae50d"
+        }
+      ],
+      "forms": {
+        "profile": "verb_paired",
+        "tables": [
+          {
+            "group": "core",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "inf",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чити",
+                        "origin": "vesum",
+                        "plain": "бачити",
+                        "stress_evidence": [
+                          "ulif_forms:252896"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310349
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "інфінітив"
+              }
+            ],
+            "title": "Інфінітив"
+          },
+          {
+            "group": "core",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "pres",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чу",
+                        "origin": "vesum",
+                        "plain": "бачу",
+                        "stress_evidence": [
+                          "ulif_forms:252907"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310354
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "я"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чиш",
+                        "origin": "vesum",
+                        "plain": "бачиш",
+                        "stress_evidence": [
+                          "ulif_forms:252910"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310355
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ти"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чить",
+                        "origin": "vesum",
+                        "plain": "бачить",
+                        "stress_evidence": [
+                          "ulif_forms:252912"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310356
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "він, вона, воно"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чимо",
+                        "origin": "vesum",
+                        "plain": "бачимо",
+                        "stress_evidence": [
+                          "ulif_forms:252908"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310358
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ми"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чите",
+                        "origin": "vesum",
+                        "plain": "бачите",
+                        "stress_evidence": [
+                          "ulif_forms:252911"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310360
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ви"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чать",
+                        "origin": "vesum",
+                        "plain": "бачать",
+                        "stress_evidence": [
+                          "ulif_forms:252913"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310361
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "вони"
+              }
+            ],
+            "title": "Теперішній час"
+          },
+          {
+            "group": "core",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "past",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чив",
+                        "origin": "vesum",
+                        "plain": "бачив",
+                        "stress_evidence": [
+                          "ulif_forms:252915"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310370
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "він"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чила",
+                        "origin": "vesum",
+                        "plain": "бачила",
+                        "stress_evidence": [
+                          "ulif_forms:252917"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310371
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "вона"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чило",
+                        "origin": "vesum",
+                        "plain": "бачило",
+                        "stress_evidence": [
+                          "ulif_forms:252918"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310372
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "воно"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чили",
+                        "origin": "vesum",
+                        "plain": "бачили",
+                        "stress_evidence": [
+                          "ulif_forms:252916"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310373
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "вони"
+              }
+            ],
+            "title": "Минулий час"
+          },
+          {
+            "group": "core",
+            "headers": [
+              "Недоконаний вид, складена форма",
+              "Недоконаний вид, складна форма"
+            ],
+            "key": "future",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "бу́ду ба́чити",
+                        "origin": "synthesized",
+                        "plain": "буду бачити",
+                        "rule": "pravopys_2019_115_8_1a",
+                        "stress_evidence": [
+                          "ulif_forms:384959",
+                          "ulif_forms:252896"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  },
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́читиму",
+                        "origin": "vesum",
+                        "plain": "бачитиму",
+                        "stress_evidence": [
+                          "ulif_forms:252900"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310363
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "я"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "бу́деш ба́чити",
+                        "origin": "synthesized",
+                        "plain": "будеш бачити",
+                        "rule": "pravopys_2019_115_8_1a",
+                        "stress_evidence": [
+                          "ulif_forms:384962",
+                          "ulif_forms:252896"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  },
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́читимеш",
+                        "origin": "vesum",
+                        "plain": "бачитимеш",
+                        "stress_evidence": [
+                          "ulif_forms:252903"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310364
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ти"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "бу́де ба́чити",
+                        "origin": "synthesized",
+                        "plain": "буде бачити",
+                        "rule": "pravopys_2019_115_8_1a",
+                        "stress_evidence": [
+                          "ulif_forms:384964",
+                          "ulif_forms:252896"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  },
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́читиме",
+                        "origin": "vesum",
+                        "plain": "бачитиме",
+                        "stress_evidence": [
+                          "ulif_forms:252905"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310365
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "він, вона, воно"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "бу́демо ба́чити",
+                        "origin": "synthesized",
+                        "plain": "будемо бачити",
+                        "rule": "pravopys_2019_115_8_1a",
+                        "stress_evidence": [
+                          "ulif_forms:384960",
+                          "ulif_forms:252896"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  },
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́читимемо",
+                        "origin": "vesum",
+                        "plain": "бачитимемо",
+                        "stress_evidence": [
+                          "ulif_forms:252901"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310367
+                      },
+                      {
+                        "display": "ба́читимем",
+                        "origin": "vesum",
+                        "plain": "бачитимем",
+                        "stress_evidence": [
+                          "ulif_forms:252902"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310366
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ми"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "бу́дете ба́чити",
+                        "origin": "synthesized",
+                        "plain": "будете бачити",
+                        "rule": "pravopys_2019_115_8_1a",
+                        "stress_evidence": [
+                          "ulif_forms:384963",
+                          "ulif_forms:252896"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  },
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́читимете",
+                        "origin": "vesum",
+                        "plain": "бачитимете",
+                        "stress_evidence": [
+                          "ulif_forms:252904"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310368
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ви"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "бу́дуть ба́чити",
+                        "origin": "synthesized",
+                        "plain": "будуть бачити",
+                        "rule": "pravopys_2019_115_8_1a",
+                        "stress_evidence": [
+                          "ulif_forms:384965",
+                          "ulif_forms:252896"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  },
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́читимуть",
+                        "origin": "vesum",
+                        "plain": "бачитимуть",
+                        "stress_evidence": [
+                          "ulif_forms:252906"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310369
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "вони"
+              }
+            ],
+            "title": "Майбутній час"
+          },
+          {
+            "group": "core",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "impr",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "бач",
+                        "origin": "vesum",
+                        "plain": "бач",
+                        "stress_evidence": [],
+                        "stress_state": "none",
+                        "vesum_form_id": 310351
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ти"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чмо",
+                        "origin": "vesum",
+                        "plain": "бачмо",
+                        "stress_evidence": [
+                          "ulif_forms:252897"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310352
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ми"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чте",
+                        "origin": "vesum",
+                        "plain": "бачте",
+                        "stress_evidence": [
+                          "ulif_forms:252899"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310353
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "ви"
+              }
+            ],
+            "title": "Наказовий спосіб"
+          },
+          {
+            "group": "advanced",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "conditional",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чив би",
+                        "origin": "synthesized",
+                        "plain": "бачив би",
+                        "rule": "pravopys_2019_117",
+                        "stress_evidence": [
+                          "ulif_forms:252915"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "він"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чила б",
+                        "origin": "synthesized",
+                        "plain": "бачила б",
+                        "rule": "pravopys_2019_117",
+                        "stress_evidence": [
+                          "ulif_forms:252917"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "вона"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чило б",
+                        "origin": "synthesized",
+                        "plain": "бачило б",
+                        "rule": "pravopys_2019_117",
+                        "stress_evidence": [
+                          "ulif_forms:252918"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "воно"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чили б",
+                        "origin": "synthesized",
+                        "plain": "бачили б",
+                        "rule": "pravopys_2019_117",
+                        "stress_evidence": [
+                          "ulif_forms:252916"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "вони"
+              }
+            ],
+            "title": "Умовний спосіб"
+          },
+          {
+            "group": "advanced",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "pluperfect",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чив був",
+                        "origin": "synthesized",
+                        "plain": "бачив був",
+                        "rule": "pravopys_2019_115_9",
+                        "stress_evidence": [
+                          "ulif_forms:252915"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "він"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чила була́",
+                        "origin": "synthesized",
+                        "plain": "бачила була",
+                        "rule": "pravopys_2019_115_9",
+                        "stress_evidence": [
+                          "ulif_forms:252917",
+                          "ulif_forms:384977"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "вона"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чило було́",
+                        "origin": "synthesized",
+                        "plain": "бачило було",
+                        "rule": "pravopys_2019_115_9",
+                        "stress_evidence": [
+                          "ulif_forms:252918",
+                          "ulif_forms:384978"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "воно"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чили були́",
+                        "origin": "synthesized",
+                        "plain": "бачили були",
+                        "rule": "pravopys_2019_115_9",
+                        "stress_evidence": [
+                          "ulif_forms:252916",
+                          "ulif_forms:384976"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "вони"
+              }
+            ],
+            "title": "Давноминулий час"
+          },
+          {
+            "group": "advanced",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "impr_analytical",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "(не)хай ба́чить",
+                        "origin": "synthesized",
+                        "plain": "(не)хай бачить",
+                        "rule": "analytical_3p_nekhai",
+                        "stress_evidence": [
+                          "ulif_forms:252912"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "він, вона, воно"
+              },
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "(не)хай ба́чать",
+                        "origin": "synthesized",
+                        "plain": "(не)хай бачать",
+                        "rule": "analytical_3p_nekhai",
+                        "stress_evidence": [
+                          "ulif_forms:252913"
+                        ],
+                        "stress_state": "marked"
+                      }
+                    ],
+                    "state": "synthesized"
+                  }
+                ],
+                "label": "вони"
+              }
+            ],
+            "title": "Наказовий спосіб (3-тя особа)"
+          },
+          {
+            "group": "advanced",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "adjp",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чений",
+                        "origin": "vesum",
+                        "plain": "бачений",
+                        "stress_evidence": [
+                          "ulif_forms:252919"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310270
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "дієприкметник"
+              }
+            ],
+            "title": "Дієприкметник"
+          },
+          {
+            "group": "advanced",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "advp",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чачи",
+                        "origin": "vesum",
+                        "plain": "бачачи",
+                        "stress_evidence": [
+                          "ulif_forms:252914"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310161
+                      },
+                      {
+                        "display": "ба́чивши",
+                        "origin": "vesum",
+                        "plain": "бачивши",
+                        "stress_evidence": [
+                          "ulif_forms:252921"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310317
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "дієприслівник"
+              }
+            ],
+            "title": "Дієприслівник"
+          },
+          {
+            "group": "advanced",
+            "headers": [
+              "Недоконаний вид: бачити"
+            ],
+            "key": "impers",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "forms": [
+                      {
+                        "display": "ба́чено",
+                        "origin": "vesum",
+                        "plain": "бачено",
+                        "stress_evidence": [
+                          "ulif_forms:252920"
+                        ],
+                        "stress_state": "marked",
+                        "vesum_form_id": 310374
+                      }
+                    ],
+                    "state": "attested"
+                  }
+                ],
+                "label": "безособова форма"
+              }
+            ],
+            "title": "Безособова форма"
+          }
+        ],
+        "vesum_citation": [
+          310349,
+          "verb:imperf:inf"
+        ],
+        "vesum_entry_ids": [
+          18381
+        ]
+      },
+      "grammar": {
+        "animacy": null,
+        "aspect": "imperf",
+        "aspect_label": "недоконаний вид",
+        "conjugation": [
+          "II дієвідміна"
+        ],
+        "gender": null,
+        "gender_label": null,
+        "pos": "verb",
+        "pos_label": "дієслово"
+      },
+      "headword": "бачити",
+      "lesson": 25,
+      "meaning": {
+        "definition": "Сприймати очима, спостерігати.",
+        "definition_locator": "sum20_mirror_articles:5703 [458:488]",
+        "definition_sha256": "86708343c961b91adc99a0061fabfc5bd8c14ff697b6466449c4112d90837814",
+        "government": "кого, що",
+        "number": 2,
+        "other_senses": [
+          {
+            "definition": "Сприймати зором.",
+            "definition_locator": "sum20_mirror_articles:5703 [35:51]",
+            "number": 1,
+            "qualifier": "",
+            "sense_id": "s1"
+          },
+          {
+            "definition": "Зустрічати кого-небудь; мати особисту зустріч із кимсь.",
+            "definition_locator": "sum20_mirror_articles:5703 [727:782]",
+            "number": "2.1",
+            "qualifier": "",
+            "sense_id": "s2.1"
+          },
+          {
+            "definition": "Уявляти собі що-небудь.",
+            "definition_locator": "sum20_mirror_articles:5703 [1034:1057]",
+            "number": "2.2",
+            "qualifier": "",
+            "sense_id": "s2.2"
+          },
+          {
+            "definition": "Зазнати, пережити що-небудь.",
+            "definition_locator": "sum20_mirror_articles:5703 [1157:1185]",
+            "number": "2.3",
+            "qualifier": "",
+            "sense_id": "s2.3"
+          },
+          {
+            "definition": "Добре розуміти, усвідомлювати.",
+            "definition_locator": "sum20_mirror_articles:5703 [1277:1307]",
+            "number": 3,
+            "qualifier": "",
+            "sense_id": "s3"
+          },
+          {
+            "definition": "Мати, вбачати.",
+            "definition_locator": "sum20_mirror_articles:5703 [1551:1565]",
+            "number": "3.1",
+            "qualifier": "в кому, в чому кого, що.",
+            "sense_id": "s3.1"
+          },
+          {
+            "definition": "Вважати, визнавати.",
+            "definition_locator": "sum20_mirror_articles:5703 [1641:1660]",
+            "number": 4,
+            "qualifier": "кого, що чим.",
+            "sense_id": "s4"
+          },
+          {
+            "definition": "Уживається при потребі звернути чиюсь увагу на що-небудь.",
+            "definition_locator": "sum20_mirror_articles:5703 [1790:1847]",
+            "number": 5,
+            "qualifier": "ба́чиш (ба́чите, ба́чте), у знач. вставн. сл.",
+            "sense_id": "s5"
+          }
+        ],
+        "qualifier": "кого, що.",
+        "sense_id": "s2",
+        "source": {
+          "id": 5703,
+          "label": "СУМ-20 (дзеркало)",
+          "partition": "article",
+          "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+          "table": "sum20_mirror_articles"
+        }
+      },
+      "provenance": {
+        "decision": {
+          "approved_by": {
+            "family": "openai",
+            "model": "gpt-6.2-sol",
+            "task": "wc-v9-next-readm-sol"
+          },
+          "file_sha256": "ab6c2a3295aa2b1c06301f4ecb9c334baaa48816696beb9d22698f3d611d3181",
+          "picked_by": {
+            "family": "anthropic",
+            "model": "claude-opus-5-5",
+            "task": "wc-v9-next"
+          },
+          "source_file": "wc_ypzn1h33by3s.json"
+        },
+        "dictionary": {
+          "id": 5703,
+          "label": "СУМ-20 (дзеркало)",
+          "partition": "article",
+          "sha256": "f67ddb18c1080cb66c373eb5bd4de8d65697b4e91c9b1a545d1ce00a3a5da868",
+          "table": "sum20_mirror_articles"
+        },
+        "meaning_form_link_sha256": "601ffd1e0f5e97943f9d709ac52d0c1baeda84ed092abea08ccdf008a04100e9",
+        "ulif_entries": [
+          {
+            "headword": "ба́чити",
+            "label": "дієслово недоконаного виду",
+            "sha256": "5bcec6daa7d31ac270e62633c586c9f904c446f0d60b1283aa514468fa3c8580",
+            "ulif_entry_id": 22798
+          }
+        ],
+        "vesum_citation": [
+          310349,
+          "verb:imperf:inf"
+        ],
+        "vesum_entry_ids": [
+          18381
+        ]
+      },
+      "slug": "бачити",
+      "stress": {
+        "readings": [
+          {
+            "evidence": [
+              "ulif_forms:252896"
+            ],
+            "reading": "ба́чити"
+          }
+        ],
+        "source_label": "УМІФ",
+        "state": "marked"
+      }
+    }
+  ],
+  "decision_files": [
+    "wc_ypzn1h33by3s.json"
+  ],
+  "decisions_dir": "data/datasets/word-cards/a1-v9/decisions",
+  "schema": "a1-v9-site-cards.v1"
+}
