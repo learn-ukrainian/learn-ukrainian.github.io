@@ -505,6 +505,12 @@
   .word-bound {
     white-space: nowrap;
   }
+  .word-bound-wrap .word {
+    white-space: normal;
+  }
+  .word-bound-wrap .word-tail {
+    white-space: nowrap;
+  }
   .word {
     display: inline;
     color: inherit;

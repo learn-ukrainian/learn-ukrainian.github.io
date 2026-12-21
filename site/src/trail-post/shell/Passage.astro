@@ -5,9 +5,19 @@ const { parts, verse } = Astro.props;
 type Part = Story['sentence'][number];
 type Token =
   | { kind: 'text'; text: string }
-  | { kind: 'word'; word: number; label: string; punct?: string };
+  | { kind: 'word'; word: number; label: string; prefix?: string; tail?: string; punct?: string };
 
 const TRAILING_PUNCT = /^[,.;:!?…»)\]]+/;
+
+function wordToken(word: number, label: string, punct?: string): Token {
+  if (punct) {
+    const multi = label.match(/^([\s\S]*\s)(\S+)$/);
+    if (multi) {
+      return { kind: 'word', word, label, prefix: multi[1], tail: multi[2], punct };
+    }
+  }
+  return { kind: 'word', word, label, punct };
+}
 
 function tokenize(seq: Part[]): Token[] {
   const out: Token[] = [];
@@ -23,13 +33,13 @@ function tokenize(seq: Part[]): Token[] {
       if (match) {
         const punct = match[0];
         const rest = next.slice(punct.length);
-        out.push({ kind: 'word', word: part.word, label: part.label, punct });
+        out.push(wordToken(part.word, part.label, punct));
         if (rest) out.push({ kind: 'text', text: rest });
         i++;
         continue;
       }
     }
-    out.push({ kind: 'word', word: part.word, label: part.label });
+    out.push(wordToken(part.word, part.label));
   }
   return out;
 }
@@ -56,5 +66,5 @@ if (verse) {
 const tokens = verse ? [] : tokenize(parts);
 ---
 {verse
-  ? <p>{lines.map(line => <span>{line.map(token => token.kind === 'text' ? token.text : token.punct ? <span class="word-bound"><button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>{token.punct}</span> : <button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>)}</span>)}</p>
-  : <p>{tokens.map(token => token.kind === 'text' ? token.text : token.punct ? <span class="word-bound"><button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>{token.punct}</span> : <button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>)}</p>}
+  ? <p>{lines.map(line => <span>{line.map(token => token.kind === 'text' ? token.text : token.punct ? <span class:list={['word-bound', { 'word-bound-wrap': Boolean(token.tail) }]}><button class="word" data-word={token.word} aria-haspopup="dialog">{token.tail ? <>{token.prefix}<span class="word-tail">{token.tail}</span></> : token.label}</button>{token.punct}</span> : <button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>)}</span>)}</p>
+  : <p>{tokens.map(token => token.kind === 'text' ? token.text : token.punct ? <span class:list={['word-bound', { 'word-bound-wrap': Boolean(token.tail) }]}><button class="word" data-word={token.word} aria-haspopup="dialog">{token.tail ? <>{token.prefix}<span class="word-tail">{token.tail}</span></> : token.label}</button>{token.punct}</span> : <button class="word" data-word={token.word} aria-haspopup="dialog">{token.label}</button>)}</p>}
