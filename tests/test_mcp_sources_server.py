@@ -495,6 +495,23 @@ class TestUlifHandlers:
 
 
 class TestQueryUlifRecordsHandler:
+    def test_records_and_receipt_do_not_open_two_source_connections(self, server_module, ulif_local, monkeypatch):
+        from wiki import sources_db
+
+        opened = []
+        open_readonly = sources_db.open_readonly
+
+        def capture(path, **kwargs):
+            opened.append(path)
+            return open_readonly(path, **kwargs)
+
+        monkeypatch.setattr(sources_db, "open_readonly", capture)
+        result = _run(server_module.handle_query_ulif_records({"words": ["пилосмок"]}))
+        assert opened == [ulif_local]
+        response = json.loads(result[0].text)
+        assert response["records"][0]["authoritative"] is True
+        assert response["local_copy"]["source_fingerprint"] == ULIF_FINGERPRINT
+
     def test_query_ulif_records_schema(self, server_module):
         tools = _run(server_module.list_tools())
         record_tool = next(t for t in tools if t.name == "query_ulif_records")
@@ -532,7 +549,7 @@ class TestQueryUlifRecordsHandler:
                 ],
             }
         ]
-        with patch("wiki.sources_db.get_ulif_word_records", return_value=mock_records) as mock_fn:
+        with patch("wiki.sources_db.get_ulif_records_with_local_copy", return_value=(mock_records, {})) as mock_fn:
             result = _run(server_module.handle_query_ulif_records({"words": ["стіл"], "detail": "full"}))
             mock_fn.assert_called_once_with(["стіл"])
 
@@ -560,7 +577,7 @@ class TestQueryUlifRecordsHandler:
                 ],
             }
         ]
-        with patch("wiki.sources_db.get_ulif_word_records", return_value=mock_records):
+        with patch("wiki.sources_db.get_ulif_records_with_local_copy", return_value=(mock_records, {})):
             result = _run(server_module.handle_query_ulif_records({"words": ["стіл"], "detail": "compact"}))
 
         data = json.loads(result[0].text)
@@ -571,7 +588,7 @@ class TestQueryUlifRecordsHandler:
     def test_query_ulif_records_truncates_at_200(self, server_module):
         words = [f"word_{i}" for i in range(250)]
         mock_records = [{"word": w, "status": "not_found", "verified": False, "entries": []} for w in words[:200]]
-        with patch("wiki.sources_db.get_ulif_word_records", return_value=mock_records) as mock_fn:
+        with patch("wiki.sources_db.get_ulif_records_with_local_copy", return_value=(mock_records, {})) as mock_fn:
             result = _run(server_module.handle_query_ulif_records({"words": words}))
             assert len(mock_fn.call_args[0][0]) == 200
 

@@ -15,7 +15,7 @@ RESERVED_AGENTS = {
     "curriculum-orchestrator": "claude-opus-5-5",
     "curriculum-track-orchestrator": "claude-opus-5-5",
     "curriculum-writer": "claude-opus-5-5",
-    "infra-orchestrator": "claude-sonnet-5-5",
+    "infra-orchestrator": "claude-opus-5-5",
 }
 
 

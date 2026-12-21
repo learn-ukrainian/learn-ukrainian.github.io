@@ -129,7 +129,10 @@ Every period below cites at least one commit that resolves on `main`.
    attached to the story's paragraphs naming their historical sources (in the published
    pages, each paragraph carries source notes or shared source references). Danylo
    Romanovych's writer was picked through a blind contest of three writers; Vasyl Stus was
-   written by GPT-6.3 Astra.
+   written by GPT-6.3 Astra. Avoid chopping the story into micro-paragraphs. Fold a brief lead-in
+   into the quotation or scene it introduces, and group routine transitions into paragraphs of
+   two to four sentences. Aim for Danylo Romanovych’s rhythm of about five story paragraphs
+   per reading minute.
 3. **Blind readers.**
    Three models from different companies read only the text, each playing a reader —
    including one playing someone raised abroad in a Ukrainian family without Ukrainian
@@ -169,6 +172,25 @@ Every period below cites at least one commit that resolves on `main`.
 5. After corrections, rebuild and repeat the review on the new revision. Give the
    owner the captures and report for that exact revision. Wait for explicit approval
    before production rollout.
+
+### Independent reader review after publication
+
+*Added 2026-12-21.* After an outside reader's review of the published series found problems
+— quiz-style «Після розповіді», missing stress marks, and duplicated apparatus — that the
+in-pipeline reviews had passed, each live biography gets a separate reader review after
+deployment.
+
+- **When.** Every time a biography goes live or changes live, after the Pages deploy,
+  review both the live page and its Markdown (`.md`) version.
+- **Who.** A Gemini Neon reader with web access and only the tutor instruction set (kept
+  outside this repository). The reader receives no project brief, plans, rules, or review
+  history, so it reads like an outside reader, and compares the page with the series
+  exemplar (Danylo Romanovych).
+- **What it looks at.** The story, «Після розповіді» (open questions, not recall checks),
+  the glossary stress marks, the sources apparatus, and leftover export text.
+- **What happens to findings.** Each finding goes on the biography's issue and is fixed
+  like any other finding. A finding that repeats across pages goes into the writer brief
+  and, where it can be checked mechanically, into the series check.
 
 ## Verification Notes
 

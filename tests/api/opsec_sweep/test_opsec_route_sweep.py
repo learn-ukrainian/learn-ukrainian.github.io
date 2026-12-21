@@ -907,8 +907,9 @@ def test_every_mutation_has_a_recipe_or_a_cited_skip() -> None:
     mutations = {record.key: record for record in records if record.classification == "mutation"}
     skipped = {key for key, record in mutations.items() if record.fixture == "skip"}
     assert skipped == set(registry.MUTATION_SKIPS)
-    assert set(mutation_recipes.RECIPES) | skipped == set(mutations)
-    for key, recipe in mutation_recipes.RECIPES.items():
+    recipes = registry.required_recipes(api_main.app)
+    assert set(recipes) | skipped == set(mutations)
+    for key, recipe in recipes.items():
         record = mutations[key]
         assert record.fixture == "isolated" and record.store == recipe.store
         assert record.expected_statuses and not any(500 <= status < 600 for status in record.expected_statuses)
@@ -1323,7 +1324,7 @@ def _exercise_mutations(
                         failures.append(f"{record.key} store not mutated as expected: {exc}")
                 findings.extend(_scan_response(record, response, isolated_fixture.canaries))
     failures.extend(f"side effect escaped the fixture: {violation}" for violation in violations)
-    expected = {(key, recipe.expected_statuses) for key, recipe in mutation_recipes.RECIPES.items()}
+    expected = {(key, recipe.expected_statuses) for key, recipe in registry.required_recipes(api_main.app).items()}
     expected.update(
         (key, recipe.expected_statuses)
         for key, recipes in mutation_recipes.REFUSAL_RECIPES.items()
@@ -1331,6 +1332,56 @@ def _exercise_mutations(
     )
     unexercised = sorted(expected - set(exercised))
     failures.extend(f"{key} recipe expecting {statuses} was never exercised" for key, statuses in unexercised)
+
+
+def _drop_routes(keys: frozenset[str]) -> None:
+    """Replace each included router that serves one of ``keys`` with a copy that does not."""
+    routes = api_main.app.router.routes
+    for index, included in enumerate(list(routes)):
+        router = getattr(included, "original_router", None)
+        if router is None:
+            continue
+        prefix = included.include_context.prefix
+        kept = [
+            route
+            for route in router.routes
+            if keys.isdisjoint(operation.key for _kind, operation in registry._walk_routes(route, prefix))
+        ]
+        if len(kept) != len(router.routes):
+            api_main.app.include_router(APIRouter(routes=kept), prefix=prefix)
+            routes[index] = routes.pop()
+    api_main.app.openapi_schema = None
+
+
+def test_only_retiring_routes_may_leave_the_app_before_their_recipes(
+    isolated_fixture: IsolatedFixture, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Defect class: the sweep refuses a release that removed a retiring route, or accepts any other stale recipe."""
+    retiring = mutation_recipes.RETIRING_ROUTE_KEYS
+    other = "POST /api/observer/presence"
+    assert retiring < set(mutation_recipes.RECIPES) and other not in retiring
+    snapshot = tmp_path / "route_snapshot.json"
+    monkeypatch.setattr(registry, "ROUTE_SNAPSHOT_PATH", snapshot)
+    served = {operation.key for operation in registry.enumerate_http_operations(api_main.app)}
+    original_routes = list(api_main.app.router.routes)
+    original_schema = api_main.app.openapi_schema
+    try:
+        _drop_routes(retiring)
+        left = {operation.key for operation in registry.enumerate_http_operations(api_main.app)}
+        assert left == served - retiring
+        snapshot.write_text(registry.render_route_snapshot(api_main.app), encoding="utf-8")
+        test_every_mutation_has_a_recipe_or_a_cited_skip()
+        failures: list[str] = []
+        _exercise_mutations(registry.build_registry(api_main.app), isolated_fixture, monkeypatch, [], failures)
+        assert not failures
+
+        _drop_routes(frozenset({other}))
+        snapshot.write_text(registry.render_route_snapshot(api_main.app), encoding="utf-8")
+        with pytest.raises(AssertionError, match=f"operations the app no longer has: \\['{other}'\\]"):
+            registry.build_registry(api_main.app)
+    finally:
+        api_main.app.router.routes[:] = original_routes
+        api_main.app.openapi_schema = original_schema
 
 
 def test_opsec_route_sweep_isolated_and_bounded(

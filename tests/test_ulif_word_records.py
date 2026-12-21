@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,44 @@ from scripts.lexicon.runner import ulif_forms
 from scripts.wiki import sources_db
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures" / "ulif_dictua"
+
+
+def test_ulif_hot_lookup_does_not_repeat_schema_probes_or_serve_replaced_receipt(tmp_path, monkeypatch):
+    """Catch reader churn, repeated catalog probes, and metadata from a superseded inode."""
+    db_path = tmp_path / "sources.db"
+    replacement = tmp_path / "replacement.db"
+    with closing(sqlite3.connect(db_path)) as writer:
+        sources_db.ensure_ulif_dictua_schema(writer)
+    with closing(sqlite3.connect(replacement)) as writer:
+        writer.execute("CREATE TABLE fixture (id INTEGER PRIMARY KEY)")
+
+    readers = []
+    statements = []
+    real_open = sources_db._open_conn
+
+    def trace_open(*args, **kwargs):
+        conn = real_open(*args, **kwargs)
+        conn.set_trace_callback(statements.append)
+        readers.append(conn)
+        return conn
+
+    monkeypatch.setattr(sources_db, "_open_conn", trace_open)
+    first, receipt = sources_db.get_ulif_records_with_local_copy("fixture", db_path=db_path)
+    assert receipt == {"state": "unbuilt", "complete": False}
+    assert first[0]["reason"] == "local_copy_incomplete"
+    receipt["state"] = "mutated"
+
+    statements.clear()
+    assert sources_db.query_ulif_local("fixture", db_path=db_path)["local_copy"]["state"] == "unbuilt"
+    assert len(readers) == 1
+    assert not any("sqlite_master" in sql or "table_info" in sql for sql in statements)
+
+    replacement.replace(db_path)
+    second, receipt = sources_db.get_ulif_records_with_local_copy("fixture", db_path=db_path)
+    assert len(readers) == 2
+    assert second[0]["status"] == "unavailable"
+    assert "reason" not in second[0]
+    assert receipt["state"] == "missing_table"
 
 
 @pytest.mark.parametrize("gap", ["empty", "absent"])

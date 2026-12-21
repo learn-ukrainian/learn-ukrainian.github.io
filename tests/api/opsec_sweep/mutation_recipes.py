@@ -498,6 +498,19 @@ RECIPES: dict[str, MutationRecipe] = {
     ),
 }
 
+# The 410 tombstones a coming lu-machinery release removes (machinery #3062).
+# Only these recipes may name a route the app no longer serves, so the sweep
+# passes on the release before the removal and on the one after it. While a
+# route is served, its recipe still runs. Once the removal is adopted, delete
+# this set together with the three recipes.
+RETIRING_ROUTE_KEYS = frozenset(
+    {
+        "POST /api/comms/acknowledge/{message_id}",
+        "POST /api/comms/channels/{name}/post",
+        "POST /api/comms/cleanup",
+    }
+)
+
 
 # Expected refusals exercised alongside a route's primary recipe. Each runs
 # before the primary (so the fixture's own policy is still in force), is

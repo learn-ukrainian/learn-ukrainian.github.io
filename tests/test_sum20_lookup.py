@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import urllib.request
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -198,6 +199,47 @@ def _expected_article(article_id: int) -> dict[str, object]:
         ],
         "url": "https://example.invalid/sum20/42",
     }
+
+
+def test_query_sum20_reuses_one_reader_without_reopening_on_each_lookup(tmp_path, monkeypatch) -> None:
+    db = _seed_articles(tmp_path / "sources-generations", name="fixture.db")
+    db.chmod(0o444)
+    opened = []
+    connect = sqlite3.connect
+
+    def observe(database, **options):
+        opened.append(database)
+        return connect(database, **options)
+
+    monkeypatch.setattr(sqlite3, "connect", observe)
+    first = sources_db.query_sum20("вода", db_path=db)
+    assert first[0]["headword"] == "ВОДА"
+    assert sources_db.query_sum20("вода", db_path=db) == first
+    assert opened == [db.as_uri() + "?mode=ro"]
+
+
+def test_sum11_historical_lookup_uses_word_index_and_preserves_ascii_folded_first_row(tmp_path, monkeypatch) -> None:
+    db = _seed_articles(tmp_path, with_sum11=True)
+    with closing(sqlite3.connect(db)) as writer:
+        writer.execute("CREATE INDEX idx_sum11_word ON sum11(word COLLATE NOCASE)")
+        writer.executemany("INSERT INTO sum11 VALUES (?, ?, '', 0, '')", [("ABC", "first"), ("abc", "second")])
+        writer.commit()
+
+    traced = []
+    get_db = sum20_lookup._get_db
+
+    def trace(*args, **kwargs):
+        conn = get_db(*args, **kwargs)
+        conn.set_trace_callback(traced.append)
+        return conn
+
+    monkeypatch.setattr(sum20_lookup, "_get_db", trace)
+    result = sum20_lookup.lookup_sum11_colonization_context("AbC", db)
+    assert result is not None and result["red_flag"] is True and result["definition"] == "first"
+    lookup = next(sql for sql in traced if "FROM sum11" in sql)
+    with closing(sqlite3.connect(db)) as reader:
+        plan = list(reader.execute(f"EXPLAIN QUERY PLAN {lookup}"))
+    assert any("SEARCH sum11 USING INDEX idx_sum11_word" in row[3] for row in plan)
 
 
 def test_unknown_lemma_is_a_local_miss(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

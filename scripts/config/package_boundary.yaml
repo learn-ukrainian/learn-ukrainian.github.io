@@ -69,6 +69,9 @@ packages:
   linguistics:
     reason: operator classification
     role: product
+  media:
+    reason: Reusable YouTube media verification helper via the Gemini API (#14110).
+    role: product
   migrate:
     reason: One-shot curriculum and content tree migrations.
     role: product
@@ -107,6 +110,9 @@ packages:
     role: product
   readings:
     reason: operator classification
+    role: product
+  research:
+    reason: Research and validation scripts for external lexical datasets (#14177).
     role: product
   review:
     reason: operator classification

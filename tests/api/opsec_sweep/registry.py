@@ -35,7 +35,14 @@ from lu_machinery.common import json_depth
 from starlette.routing import Mount, Route, WebSocketRoute
 
 from . import tracking_issues
-from .mutation_recipes import RECIPES, REFUSAL_RECIPES, MutationEnv, MutationRecipe, Prepared
+from .mutation_recipes import (
+    RECIPES,
+    REFUSAL_RECIPES,
+    RETIRING_ROUTE_KEYS,
+    MutationEnv,
+    MutationRecipe,
+    Prepared,
+)
 
 HTTP_METHODS = frozenset({"DELETE", "GET", "PATCH", "POST", "PUT"})
 MUTATION_METHODS = frozenset({"DELETE", "PATCH", "POST", "PUT"})
@@ -747,6 +754,12 @@ def _mutation_record(operation: Operation, path_values: Mapping[str, str], statu
     )
 
 
+def required_recipes(app: Any) -> dict[str, MutationRecipe]:
+    """Every recipe except those for a retiring route this app no longer serves."""
+    served = {operation.key for operation in enumerate_http_operations(app)}
+    return {key: recipe for key, recipe in RECIPES.items() if key in served or key not in RETIRING_ROUTE_KEYS}
+
+
 def build_registry(app: Any) -> tuple[ExerciseRecord, ...]:
     """Build one record per frozen operation after the denominator checks."""
     assert_frozen_denominator(app)
@@ -762,7 +775,7 @@ def build_registry(app: Any) -> tuple[ExerciseRecord, ...]:
     assert {record.key for record in records} == {operation.key for operation in operations}, (
         "an app operation has no OPSEC exercise record"
     )
-    stale_recipes = sorted(set(RECIPES) - {record.key for record in records})
+    stale_recipes = sorted(set(required_recipes(app)) - {record.key for record in records})
     assert not stale_recipes, f"mutation recipes name operations the app no longer has: {stale_recipes}"
     orphan_refusals = sorted(set(REFUSAL_RECIPES) - set(RECIPES))
     assert not orphan_refusals, f"refusal recipes need a primary recipe for the same route: {orphan_refusals}"

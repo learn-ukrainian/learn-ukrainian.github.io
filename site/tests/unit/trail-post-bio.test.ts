@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { expect, test } from 'vitest';
+import { Window } from 'happy-dom';
+import { afterAll, expect, test } from 'vitest';
 import { buildTimeline, catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
 import { retired } from '../../src/data/bio/retired.mjs';
 import people from '../../src/data/bio/people.json';
@@ -15,12 +16,25 @@ import { storySchema, validateReferences } from '../../src/trail-post/shell/stor
 
 const root = 'src/data/bio/entries/danylo-romanovych';
 const story = storySchema.parse(original);
+const textWindow = new Window();
+
+afterAll(async () => {
+  await textWindow.happyDOM.abort();
+});
+
+function plainText(html: string): string {
+  textWindow.document.body.innerHTML = html;
+  textWindow.document.body
+    .querySelectorAll('script, style, template')
+    .forEach((node) => node.remove());
+  return textWindow.document.body.textContent ?? '';
+}
 
 function editorialLeaks(entry: { unknown: string }) {
   // Restore line boundaries escaped by JSON.stringify, including inside source notes.
   const json = JSON.stringify(entry).replace(/\\[nrt]/g, ' ');
   const pipeline = json.match(/\b(?:OPEN|EVIDENCE|VERIFY|TODO|FIXME|X-Agent|AROUND)\b|<!--/g);
-  const unknown = entry.unknown.replace(/<[^>]+>/g, '').replaceAll('&nbsp;', ' ');
+  const unknown = plainText(entry.unknown).replaceAll('\u00a0', ' ');
   // Joined sigla, zero-padded library locators and page citations. A year after У is a date.
   const numbered = unknown.match(
     /(?<![\p{L}\d])[А-ЯІЇЄҐ]{1,3}(?:\d+|\s+0\d{3}|,\s*с\.\s*\d+)(?![\p{L}\d])/gu,
@@ -86,6 +100,14 @@ test('public theme cannot drift from the A1 day, night or no-script palette', ()
   expect(shell[1]).toEqual(a1[1]);
   expect(shell[2]).toEqual(shell[1]);
   expect(a1[2]).toMatchObject(shell[2]);
+});
+
+test('exercise SVGs without .lozenge cannot expand to column width', () => {
+  const css = readFileSync('src/trail-post/shell/reader.css', 'utf8');
+  const rule = css.match(/\.kind\s+svg\s*\{([^}]+)\}/)?.[1] ?? '';
+  expect(rule).toMatch(/(?:^|;)\s*width:\s*24px;/);
+  expect(rule).toMatch(/(?:^|;)\s*height:\s*24px;/);
+  expect(rule).toMatch(/(?:^|;)\s*flex:\s*none;/);
 });
 
 test('missing, string-valued or retired publication flags cannot create person or image routes', () => {

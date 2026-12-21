@@ -52,6 +52,11 @@
     align-items: center;
     gap: 0.55rem;
   }
+  .kind svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
   .sheet {
     background: var(--surface);
     border: 1px solid var(--rule);
@@ -638,7 +643,8 @@
   }
   .notes h3 {
     margin: 2rem 0 1rem;
-    font-size: 1.65rem;
+    /* Reserve 10em of the notes column for one word, as the titles above do. */
+    font-size: min(1.65rem, 10cqi);
   }
   .notes > ul {
     padding-left: 1.3rem;
@@ -750,7 +756,7 @@
   .real {
     margin: 0;
   }
-  .real:first-child {
+  .real:first-child:nth-last-child(odd):not(:last-child) {
     grid-column: 1/-1;
   }
   .real img {
@@ -761,9 +767,9 @@
     object-fit: cover;
     border-radius: 9px;
   }
-  .real:first-child img {
-    aspect-ratio: 3;
-    object-position: 50% 20%;
+  .real:first-child:nth-last-child(odd):not(:last-child) img {
+    aspect-ratio: 2;
+    object-position: 50% 45%;
   }
   .real figcaption {
     font: 400 1rem/1.45 var(--sans);
@@ -1020,6 +1026,7 @@
     }
     .real:first-child img {
       aspect-ratio: 2;
+      object-position: 50% 20%;
     }
     .inside {
       font-size: 1rem;

@@ -2090,6 +2090,7 @@ class _AttemptDamage:
     def __init__(self, markers: tuple[str, ...]) -> None:
         self.markers = markers
         self.errors: list[OSError | sqlite3.Error] = []
+        self.thread_reader_opened = False
         self.lock = threading.Lock()
 
 
@@ -2103,6 +2104,13 @@ def _note_database_damage(exc: OSError | sqlite3.Error, *, required: bool = Fals
     if attempt is not None and (required or _has_marker(exc, attempt.markers)):
         with attempt.lock:
             attempt.errors.append(exc)
+
+
+def _note_missing_sources_on_retry() -> None:
+    """Report a failed open even if the lookup treats a missing file as an empty result."""
+    attempt = _ATTEMPT_DAMAGE.get()
+    if attempt is not None and attempt.markers is _STALE_CONNECTION_MARKERS:
+        _note_database_damage(sqlite3.OperationalError("unable to open database file"))
 
 
 def _observe(method: Any) -> Any:
@@ -2146,12 +2154,38 @@ class _ObservedConnection(SerializedConnection):
         return self.cursor().executescript(script)
 
 
+class _ObservedThreadCursor(sqlite3.Cursor):
+    execute = _observe(sqlite3.Cursor.execute)
+    executemany = _observe(sqlite3.Cursor.executemany)
+    executescript = _observe(sqlite3.Cursor.executescript)
+    fetchone = _observe(sqlite3.Cursor.fetchone)
+    fetchmany = _observe(sqlite3.Cursor.fetchmany)
+    fetchall = _observe(sqlite3.Cursor.fetchall)
+    __next__ = _observe(sqlite3.Cursor.__next__)
+
+
+class _ObservedThreadConnection(sqlite3.Connection):
+    """Keep the same damage observer on SQLite's thread-affine readers."""
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        attempt = _ATTEMPT_DAMAGE.get()
+        if attempt is not None:
+            with attempt.lock:
+                attempt.thread_reader_opened = True
+
+    def cursor(self, factory: Any = _ObservedThreadCursor) -> Any:
+        return super().cursor(factory)
+
+    execute = _ObservedConnection.execute
+    executemany = _ObservedConnection.executemany
+    executescript = _ObservedConnection.executescript
+
+
 class _UnavailableConnection(sqlite3.Connection):
     """Stands in for a cached connection that could not be replaced; every query on it fails.
 
-    Clearing the cache instead would let a lock-free ``_get_conn`` reader that
-    already saw it set return ``None``, and a retry that opens the database
-    lazily would see a helper swallow ``FileNotFoundError`` as "no results".
+    The next request can detect the failure and try a fresh legacy connection.
     """
 
     def _unavailable(self) -> sqlite3.OperationalError:
@@ -2175,14 +2209,13 @@ class _UnavailableConnection(sqlite3.Connection):
 def _discard_sources_conn(module: Any) -> bool:
     """Swap the cached connection for a freshly opened one; never keep the failed one.
 
-    ``_get_conn`` reads ``_conn`` without a lock, so the swap is one attribute
-    store: a reader gets the old or the new connection, never nothing. The old
-    one is not closed here (a call in another thread may still be reading it).
-    If the reopen fails the failed connection is still replaced, by one that
-    fails every query (``_UnavailableConnection``): the retry reports the
-    failure instead of reusing the damaged object, and the next call heals
-    again once the file can be opened.
+    Other threads may hold the old reader. Legacy readers get a replacement
+    or an unavailable sentinel. Thread-owned readers reopen on the retry,
+    which observes a missing generation before a lookup can turn it into a miss.
     """
+    invalidate = getattr(module, "invalidate_thread_readers", None)
+    if invalidate is not None:
+        invalidate()
     if getattr(module, "_conn", None) is None:
         return False
     try:
@@ -2213,6 +2246,8 @@ def _install_observed_connections() -> None:
     for module in (sources_db_short_name, sources_db_full_name):
         module.set_connection_factory(
             _ObservedConnection,
+            thread_factory=_ObservedThreadConnection,
+            observe_sources_missing=_note_missing_sources_on_retry,
             observe_vesum_failure=functools.partial(_note_database_damage, required=True),
         )
 
@@ -2278,9 +2313,10 @@ def _discard_cached_connections(database: str | None, seen: dict[str, int] | Non
     return refreshed
 
 
-async def _run_attempt(handler: Any, markers: tuple[str, ...]) -> Any:
+async def _run_attempt(handler: Any, markers: tuple[str, ...], *, attempt: _AttemptDamage | None = None) -> Any:
     """Run ``handler`` once and fail on any reported database read error."""
-    attempt = _AttemptDamage(markers)
+    if attempt is None:
+        attempt = _AttemptDamage(markers)
     token = _ATTEMPT_DAMAGE.set(attempt)
     try:
         # One attempt reads one Sources generation, through either import name of
@@ -2323,17 +2359,21 @@ async def _call_with_database_self_heal(handler: Any, heal: dict[str, Any]) -> A
             reopened=reopened,
             recovered=False,
         )
+        retry = _AttemptDamage(_STALE_CONNECTION_MARKERS)
+        retrying_sources = database != "vesum.db"
         try:
-            result = await _run_attempt(handler, _STALE_CONNECTION_MARKERS)
+            result = await _run_attempt(handler, _STALE_CONNECTION_MARKERS, attempt=retry)
         except (OSError, sqlite3.Error) as second:
             second_database = _failing_database(second)
             if second_database != "vesum.db" and not isinstance(second, sqlite3.DatabaseError):
                 raise
             database = second_database or database
             heal["database"] = database or _UNATTRIBUTED_DATABASE
+            heal["reopened"] = reopened or (retrying_sources and retry.thread_reader_opened)
             raise SourcesDatabaseUnavailable(
-                database or _UNATTRIBUTED_DATABASE, type(second).__name__, reopened
+                database or _UNATTRIBUTED_DATABASE, type(second).__name__, heal["reopened"]
             ) from second
+        heal["reopened"] = reopened or (retrying_sources and retry.thread_reader_opened)
         heal["recovered"] = True
         return result
 
@@ -4309,8 +4349,7 @@ async def handle_query_ulif_records(args: dict) -> list[TextContent]:
         ULIF_DICTUA_OFFICIAL_URL,
         ULIF_DICTUA_SOURCE_ID,
         _read_db_path,
-        get_ulif_word_records,
-        read_ulif_local_copy,
+        get_ulif_records_with_local_copy,
     )
 
     try:
@@ -4345,7 +4384,7 @@ async def handle_query_ulif_records(args: dict) -> list[TextContent]:
         warning = f"Requested {len(words)} words; truncated to maximum 200 words."
         words = words[:200]
 
-    records = await asyncio.to_thread(get_ulif_word_records, words)
+    records, local_copy = await asyncio.to_thread(get_ulif_records_with_local_copy, words)
     if detail == "compact":
         records = strip_raw_html(records)
 
@@ -4355,7 +4394,7 @@ async def handle_query_ulif_records(args: dict) -> list[TextContent]:
             "official_url": ULIF_DICTUA_OFFICIAL_URL,
             "attribution_label": ULIF_DICTUA_ATTRIBUTION_LABEL,
         },
-        "local_copy": await asyncio.to_thread(read_ulif_local_copy),
+        "local_copy": local_copy,
         "detail": detail,
         "record_count": len(records),
         "records": records,

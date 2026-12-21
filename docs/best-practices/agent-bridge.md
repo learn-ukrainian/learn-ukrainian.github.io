@@ -517,9 +517,8 @@ stays open until measured zero use and operator approval permit retirement.
 
 The machinery overview at `http://localhost:8765/machinery` shows Fleet Comms
 counts. Use the CLI for channels, deliveries and conversations. The former
-Fleet, Channels and Comms pages were removed in the Monitor cull. The browser POST
-endpoint `/api/comms/channels/{name}/post` stays: user-only, gated
-by localhost binding. Agents still post via CLI.
+Fleet, Channels and Comms pages were removed in the Monitor cull. Agents post
+via CLI.
 
 The broker message endpoints that the old comms page polled are bounded by
 server-side `limit` defaults and keyset cursors; keep client
@@ -552,17 +551,6 @@ Recommended schedule: run the dry-run weekly, then run the cleanup if
 the counts look reasonable. Cleanup deletes acknowledged legacy
 messages and terminal channel deliveries/messages older than the
 threshold, then runs `VACUUM` to reclaim disk space.
-
-## API endpoints (for scripts + dashboards)
-
-Read-only:
-- `GET /api/comms/channels/{name}` — channel metadata + context preview
-- `GET /api/comms/channels/{name}/messages?tail=N` — recent messages
-- `GET /api/comms/channels/{name}/threads/{thread_id}` — full thread
-- `GET /api/comms/channels/{name}/deliveries?status=pending` — routing state
-
-Write (user-only, localhost-gated):
-- `POST /api/comms/channels/{name}/post` — drop a new post
 
 ## When channels drift
 

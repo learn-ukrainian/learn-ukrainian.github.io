@@ -106,17 +106,22 @@ const AUTHOR_PROSE_RES = [
 ];
 
 function parsePage(html: string): Document {
-  // Strip asset loaders before parsing and keep neighbouring text blocks apart.
-  const spaced = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-    .replace(/<link\b[^>]*>/gi, '')
-    .replace(/</g, ' <');
-  return new DOMParser().parseFromString(spaced, 'text/html');
+  // Parse with the HTML parser and drop asset loaders via DOM APIs.
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script, link').forEach((node) => node.remove());
+  return doc;
 }
 
 /** Text a reader sees: no comments, scripts, styles or attributes. */
 function visibleText(doc: Document): string {
   doc.querySelectorAll('script, style, template').forEach((node) => node.remove());
-  return (doc.body.textContent ?? '').replace(/\s+/g, ' ');
+  const parts: string[] = [];
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const text = walker.currentNode.nodeValue?.trim();
+    if (text) parts.push(text);
+  }
+  return parts.join(' ').replace(/\s+/g, ' ');
 }
 
 function propStrings(value: unknown): string[] {
@@ -437,5 +442,15 @@ describe('Astro build renders all pages', () => {
       expect(html).toContain('http-equiv="refresh"');
       expect(html).toMatch(/url=\/readings\/["']/);
     }
+  });
+
+  // Defect class: home_page_missing_google_site_verification_meta (#14131 AC-02).
+  it('emits the Google Search Console verification meta tag in the built home page head', () => {
+    const homeHtml = readFileSync(join(STARLIGHT_DIR, 'dist', 'index.html'), 'utf-8');
+    const doc = new DOMParser().parseFromString(homeHtml, 'text/html');
+    const metas = [...doc.head.querySelectorAll('meta[name="google-site-verification"]')];
+    expect(metas.map((meta) => meta.getAttribute('content'))).toContain(
+      '6k4x4JikPHSL3eiMTEwmg3ZB6lOTKvwTYMdACIenZpU',
+    );
   });
 });

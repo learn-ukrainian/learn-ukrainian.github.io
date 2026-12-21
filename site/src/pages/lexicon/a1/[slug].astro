@@ -1,0 +1,394 @@
+---
+/**
+ * Rebuilt A1 v9 word card page (`/lexicon/a1/<slug>/`).
+ *
+ * Renders solely from `site/src/data/a1-v9-word-cards.json`, which is
+ * rebuilt from committed decision records and verified against the in-process
+ * VESUM, ULIF, dictionary, and textbook Sources readers.
+ */
+import CourseLayout from '../../../layouts/CourseLayout.astro';
+import {
+  A1_V9_ROUTE_PREFIX,
+  a1V9StaticPaths,
+  type A1V9SiteCard,
+  type A1V9TableCell,
+} from '../../../lib/lexicon/a1-v9-cards';
+
+export function getStaticPaths() {
+  return a1V9StaticPaths();
+}
+
+interface Props {
+  card: A1V9SiteCard;
+}
+
+const { card } = Astro.props;
+const pagePath = `${A1_V9_ROUTE_PREFIX}${card.slug}/`;
+const coreTables = card.forms.tables.filter((table) => table.group === 'core');
+const advancedTables = card.forms.tables.filter((table) => table.group === 'advanced');
+const grammarParts = [
+  card.grammar.pos_label,
+  card.grammar.aspect_label,
+  ...card.grammar.conjugation,
+  card.grammar.gender_label,
+  card.cefr,
+].filter((part): part is string => Boolean(part && part.trim()));
+
+const pageTitle = `${card.display_headword} — картка слова ${card.cefr}`;
+const pageDescription = `${card.display_headword}: ${card.meaning.definition} (${card.meaning.source.label})`;
+const stressSourceText =
+  card.stress.source_label === 'УМІФ'
+    ? 'УМІФ (Словники України, УМІФ НАН України)'
+    : card.stress.source_label;
+const hasSynthesizedForms = card.forms.tables.some((table) =>
+  table.rows.some((row) => row.cells.some((cell) => cell.state === 'synthesized')),
+);
+const formsSourceText = hasSynthesizedForms
+  ? 'ВЕСУМ (Великий електронний словник української мови); складені й аналітичні форми — за Українським правописом (2019)'
+  : 'ВЕСУМ (Великий електронний словник української мови)';
+
+function formatCell(cell: A1V9TableCell): string {
+  if (cell.state === 'absent') return '—';
+  if (cell.state === 'empty' || cell.forms.length === 0) return '';
+  return cell.forms
+    .map((form, idx) => {
+      const cond = form.condition ? ` (${form.condition})` : '';
+      return idx === 0 ? `${form.display}${cond}` : `або ${form.display}${cond}`;
+    })
+    .join('\n');
+}
+---
+
+<CourseLayout
+  title={pageTitle}
+  description={pageDescription}
+  currentPath={pagePath}
+  heroVariant="lexicon"
+  wide
+  showHero={false}
+>
+  <article
+    class="a1-word-card"
+    lang="uk"
+    data-a1-word-card={card.card_id}
+    data-headword={card.headword}
+    data-cefr={card.cefr}
+  >
+    <nav class="a1-word-card__crumb" aria-label="Навігація Лексикону">
+      <a href="/lexicon/">Атлас слів</a>
+      <span aria-hidden="true">/</span>
+      <span>{card.cefr}</span>
+    </nav>
+
+    <header class="a1-word-card__header">
+      <h1 class="a1-word-card__headword">{card.display_headword}</h1>
+      <p class="a1-word-card__meta" data-grammar-meta>
+        {grammarParts.join(' · ')}
+        {card.lesson !== null && ` · Урок ${card.lesson}`}
+      </p>
+    </header>
+
+    <section class="a1-word-card__section" aria-labelledby="card-meaning-heading" data-meaning-section>
+      <h2 id="card-meaning-heading">Значення</h2>
+      {card.meaning.government && (
+        <p class="a1-word-card__government" data-meaning-government>
+          <strong>Керування:</strong> {card.meaning.government}
+        </p>
+      )}
+      <p class="a1-word-card__definition" data-meaning-definition>
+        {card.meaning.qualifier && <span class="a1-word-card__qualifier">{card.meaning.qualifier} </span>}
+        {card.meaning.definition}
+      </p>
+      <p class="a1-word-card__source" data-meaning-source>
+        Джерело: <strong>{card.meaning.source.label}</strong>
+      </p>
+
+      {card.meaning.other_senses.length > 0 && (
+        <details class="a1-word-card__details">
+          <summary>Інші значення у словнику ({card.meaning.other_senses.length})</summary>
+          <ul class="a1-word-card__other-senses">
+            {card.meaning.other_senses.map((sense) => (
+              <li data-sense-id={sense.sense_id}>
+                {sense.number !== null && sense.number !== '' && (
+                  <strong class="a1-word-card__sense-num">{sense.number}. </strong>
+                )}
+                {sense.qualifier && <span class="a1-word-card__qualifier">{sense.qualifier} </span>}
+                {sense.definition}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+
+    <section class="a1-word-card__section" aria-labelledby="card-examples-heading" data-examples-section>
+      <h2 id="card-examples-heading">Приклад уживання</h2>
+      {card.examples.map((example) => (
+        <figure class="a1-word-card__example" data-example-sense={example.sense_id}>
+          <blockquote>«{example.text}»</blockquote>
+          <figcaption data-example-source>
+            Джерело: {example.source_label}
+          </figcaption>
+        </figure>
+      ))}
+    </section>
+
+    {coreTables.length > 0 && (
+      <section class="a1-word-card__section" aria-labelledby="card-forms-heading" data-forms-section>
+        <h2 id="card-forms-heading">Форми слова</h2>
+        <div class="a1-word-card__tables">
+          {coreTables.map((table) => (
+            <div class="a1-word-card__table-block" data-paradigm-table={table.key}>
+              <h3>{table.title}</h3>
+              <div class="a1-word-card__table-wrap" tabindex="0">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Форма</th>
+                      {table.headers.map((header) => (
+                        <th scope="col">{header}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row) => (
+                      <tr>
+                        <th scope="row">{row.label}</th>
+                        {row.cells.map((cell) => (
+                          <td class:list={{ 'is-absent': cell.state === 'absent' }}>
+                            {formatCell(cell)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {advancedTables.length > 0 && (
+          <details class="a1-word-card__details">
+            <summary>Складніші та додаткові форми</summary>
+            <div class="a1-word-card__tables">
+              {advancedTables.map((table) => (
+                <div class="a1-word-card__table-block" data-paradigm-table={table.key}>
+                  <h3>{table.title}</h3>
+                  <div class="a1-word-card__table-wrap" tabindex="0">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">Форма</th>
+                          {table.headers.map((header) => (
+                            <th scope="col">{header}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {table.rows.map((row) => (
+                          <tr>
+                            <th scope="row">{row.label}</th>
+                            {row.cells.map((cell) => (
+                              <td class:list={{ 'is-absent': cell.state === 'absent' }}>
+                                {formatCell(cell)}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
+      </section>
+    )}
+
+    <section class="a1-word-card__section a1-word-card__provenance" aria-labelledby="card-sources-heading" data-sources-section>
+      <h2 id="card-sources-heading">Джерела картки</h2>
+      <dl class="a1-word-card__source-list">
+        <div>
+          <dt>Тлумачення</dt>
+          <dd>{card.meaning.source.label}</dd>
+        </div>
+        <div>
+          <dt>Форми слова</dt>
+          <dd>{formsSourceText}</dd>
+        </div>
+        <div>
+          <dt>Наголос</dt>
+          <dd>{stressSourceText}</dd>
+        </div>
+        <div>
+          <dt>Приклад</dt>
+          <dd>{card.examples.map((example) => example.source_label).join('; ')}</dd>
+        </div>
+      </dl>
+    </section>
+  </article>
+</CourseLayout>
+
+<style>
+  .a1-word-card {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    font-family: 'Noto Sans', system-ui, sans-serif;
+  }
+
+  .a1-word-card__crumb {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--lu-text-muted, #4b5563);
+    margin-bottom: 1rem;
+  }
+
+  .a1-word-card__header {
+    border-bottom: 1px solid var(--lu-border, #e5e7eb);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .a1-word-card__headword {
+    margin: 0 0 0.4rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+  }
+
+  .a1-word-card__meta {
+    margin: 0;
+    color: var(--lu-text-muted, #4b5563);
+    font-size: 1rem;
+  }
+
+  .a1-word-card__section {
+    margin-bottom: 2rem;
+  }
+
+  .a1-word-card__section h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .a1-word-card__definition {
+    font-size: 1.15rem;
+    line-height: 1.55;
+    margin: 0 0 0.5rem;
+  }
+
+  .a1-word-card__qualifier {
+    font-style: italic;
+    color: var(--lu-text-muted, #4b5563);
+  }
+
+  .a1-word-card__government {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .a1-word-card__source {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--lu-text-muted, #4b5563);
+  }
+
+  .a1-word-card__example {
+    margin: 0 0 1rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--lu-accent, #1d4ed8);
+    background: var(--lu-surface-muted, #f8fafc);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .a1-word-card__example blockquote {
+    margin: 0 0 0.35rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  .a1-word-card__example figcaption {
+    font-size: 0.88rem;
+    color: var(--lu-text-muted, #4b5563);
+  }
+
+  .a1-word-card__tables {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .a1-word-card__table-block h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.45rem;
+  }
+
+  .a1-word-card__table-wrap {
+    overflow-x: auto;
+  }
+
+  .a1-word-card__table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .a1-word-card__table-wrap th,
+  .a1-word-card__table-wrap td {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--lu-border, #e5e7eb);
+    text-align: left;
+    vertical-align: top;
+    white-space: pre-line;
+  }
+
+  .a1-word-card__table-wrap thead th {
+    background: var(--lu-surface-muted, #f8fafc);
+    font-weight: 600;
+  }
+
+  .a1-word-card__table-wrap td.is-absent {
+    color: var(--lu-text-muted, #6b7280);
+  }
+
+  .a1-word-card__details {
+    margin-top: 1rem;
+  }
+
+  .a1-word-card__details summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .a1-word-card__other-senses {
+    margin: 0.65rem 0 0;
+    padding-left: 0;
+    list-style: none;
+    line-height: 1.5;
+  }
+
+  .a1-word-card__other-senses li + li {
+    margin-top: 0.35rem;
+  }
+
+  .a1-word-card__source-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+  }
+
+  .a1-word-card__source-list dt {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .a1-word-card__source-list dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.92rem;
+    color: var(--lu-text-muted, #4b5563);
+  }
+</style>

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+from collections.abc import Callable
 from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
@@ -16,6 +17,8 @@ from lu_machinery.storage.topology import StoreBinding, StoreRefusal, main_check
 from scripts.lexdata.generation import Unavailable, open_generation
 from scripts.wiki.sum20_official import normalize_sum20_lookup, sum20_live_article_where
 
+_SourceReader = Callable[[Path], SQLiteConnection]
+
 
 class Sum20StoreError(ValueError):
     """A path-free refusal; an invalid store is never a dictionary miss."""
@@ -25,13 +28,22 @@ class Sum20StoreError(ValueError):
         super().__init__(reason)
 
 
-def open_sources(db_path: Path | str | None = None, *, repository_root: Path | None = None) -> SQLiteConnection:
+def open_sources(
+    db_path: Path | str | None = None,
+    *,
+    repository_root: Path | None = None,
+    borrow_sources: _SourceReader | None = None,
+) -> SQLiteConnection:
     """Open an injected or canonical sources store through the read boundary."""
     binding = None if db_path is None else StoreBinding("sources", Path(db_path))
     resolved = resolve_store("sources", repository_root, binding=binding)
     if isinstance(resolved, StoreRefusal):
         raise Sum20StoreError(resolved.reason)
     try:
+        if borrow_sources is not None:
+            borrowed = borrow_sources(resolved.path)
+            borrowed.row_factory = sqlite3.Row
+            return borrowed
         conn = open_readonly(resolved.path)
     except (OSError, sqlite3.Error):
         raise Sum20StoreError("sources_unavailable") from None
@@ -39,16 +51,22 @@ def open_sources(db_path: Path | str | None = None, *, repository_root: Path | N
     return conn
 
 
-def open_sum20(db_path: Path | str | None = None, *, repository_root: Path | None = None) -> SQLiteConnection:
+def open_sum20(
+    db_path: Path | str | None = None,
+    *,
+    repository_root: Path | None = None,
+    borrow_sources: _SourceReader | None = None,
+) -> SQLiteConnection:
     """Open canonical articles, validating every selected lexdata generation.
 
     Injected sources paths take precedence. Explicit lexdata overrides are
     exclusive, including the legacy LEXDATA_DB_PATH spelling. Only an absent
     default lexdata file or a valid generation without SUM-20 uses sources.
-    The caller closes the connection. No input grants write access.
+    The caller closes new connections. With ``borrow_sources``, the caller
+    supplies and retains ownership of its read-only Sources reader.
     """
     if db_path is not None:
-        return open_sources(db_path, repository_root=repository_root)
+        return open_sources(db_path, repository_root=repository_root, borrow_sources=borrow_sources)
     env = dict(os.environ)
     if "LEXDATA_DB_PATH" in env:
         if "LU_LEXDATA_DB" in env and env["LU_LEXDATA_DB"] != env["LEXDATA_DB_PATH"]:
@@ -58,7 +76,7 @@ def open_sum20(db_path: Path | str | None = None, *, repository_root: Path | Non
     resolved = resolve_store("lexdata", repository_root, env=env)
     if isinstance(resolved, StoreRefusal):
         if resolved.reason == "store_missing" and not exclusive:
-            return open_sources(repository_root=repository_root)
+            return open_sources(repository_root=repository_root, borrow_sources=borrow_sources)
         raise Sum20StoreError(resolved.reason)
     opened = open_generation(resolved.path, repository_root=repository_root, env=env)
     if isinstance(opened, Unavailable):
@@ -77,7 +95,7 @@ def open_sum20(db_path: Path | str | None = None, *, repository_root: Path | Non
             conn.close()
     if exclusive:
         raise Sum20StoreError("sum20_table_missing")
-    return open_sources(repository_root=repository_root)
+    return open_sources(repository_root=repository_root, borrow_sources=borrow_sources)
 
 
 def open_sum20_mirror(
@@ -85,6 +103,7 @@ def open_sum20_mirror(
     db_path: Path | str | None = None,
     *,
     repository_root: Path | None = None,
+    borrow_sources: _SourceReader | None = None,
 ) -> SQLiteConnection | None:
     """The connection holding imported mirror rows for a query answered from ``selected``.
 
@@ -93,7 +112,7 @@ def open_sum20_mirror(
     mirror tables and for an explicit lexdata override, which is exclusive and
     never falls back. Otherwise the official rows may come from a lexdata
     generation while the mirror lives in the sources store, which is opened
-    here (the caller closes it). An absent default sources store means no mirror
+    here (the caller closes it, unless borrowed). An absent default sources store means no mirror
     rows (``None``), never a lost official answer. An explicit ``LU_SOURCES_DB``
     and every other refusal stay typed errors.
     """
@@ -104,7 +123,7 @@ def open_sum20_mirror(
     if "LU_LEXDATA_DB" in os.environ or "LEXDATA_DB_PATH" in os.environ:
         return selected
     try:
-        return open_sources(repository_root=repository_root)
+        return open_sources(repository_root=repository_root, borrow_sources=borrow_sources)
     except Sum20StoreError as exc:
         if exc.reason == "store_missing" and "LU_SOURCES_DB" not in os.environ:
             return None

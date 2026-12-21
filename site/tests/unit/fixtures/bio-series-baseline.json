@@ -1,0 +1,12 @@
+{
+  "violations": [],
+  "stressExemptions": [
+    {
+      "slug": "olena-stepaniv",
+      "word": "хорунжа",
+      "reason": "ULIF has no feminine headword; VESUM attests the noun and stress comes only from fallback trie (verified in #14144)"
+    }
+  ],
+  "wikipediaReasons": [],
+  "approxStopsReasons": []
+}

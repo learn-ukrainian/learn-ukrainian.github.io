@@ -68,7 +68,10 @@ test('published biography markdown twins match entry.json across story, glossary
             ? `[${p.n}; джерела: ${p.evidenceRefs.join(', ')}]`
             : `[${p.n}]`;
         if (p.verse) {
-          for (const line of expectedText.split('\n').map((l) => l.trim()).filter(Boolean)) {
+          for (const line of expectedText
+            .split('\n')
+            .map((l) => l.trim())
+            .filter(Boolean)) {
             expect(md).toContain(`> ${line}`);
           }
           expect(md).toContain(`> ${expectedMarker}`);
@@ -241,7 +244,7 @@ test('llms.txt follows the llms.txt convention and matches loadPublished order a
 test('htmlToMarkdown converts inline formatting, links, entities, tables, lists, and strips decorative SVG cleanly (defect class: html_to_markdown_corrupts_inline_markup_entities_or_tables)', () => {
   const fragment = [
     '<p>Цитата: <em>курсив</em>, <strong>жирний</strong>, <mark>виділення</mark>, <code>code_id</code>, <a href="https://example.org/a?x=1&amp;y=2">посилання &laquo;тест&raquo; &mdash; тут</a>.</p>',
-    '<p><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M0 0"></path></svg><button class="word">домовині</button> і <a href="#updates">Джерела про дітей ↗</a>.</p>',
+    '<p><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M0 0"></path></svg><button class="word">домовині</button> і <a href="#updates">Джерела про дітей</a>.</p>',
     '<table><thead><tr><th>Рік</th><th>Подія</th></tr></thead><tbody><tr><td>1253</td><td>Коронація <em>Данила</em></td></tr></tbody></table>',
     '<ul><li>Перший<ul><li>Вкладений</li></ul></li><li><q>Дай Галич!</q><span class="src-w">Літопис руський, 1989</span><span class="src-id">Номер: <code>c0104</code></span></li></ul>',
     '<figure><figcaption>Дмитро Дорошенко<span>1932</span></figcaption><blockquote><p>Цитата.</p></blockquote></figure>',
@@ -259,4 +262,203 @@ test('htmlToMarkdown converts inline formatting, links, entities, tables, lists,
   expect(md).not.toContain('Дорошенко1932');
   expect(md).not.toMatch(RAW_HTML_TAG_RE);
   expect(md).not.toMatch(RAW_ENTITY_RE);
+});
+
+test('Markdown export brackets bare note codes in fragment links (defect class: bio_markdown_bare_note_code_unbracketed)', () => {
+  const fragment = [
+    '<p>A witness. <sup><a href="#witness"><strong>Дж1</strong></a></sup></p>',
+    '<p><a href="#quote">Р1 &middot; Р2</a></p>',
+    '<p><a href="#first">С1</a> · <a href="#second">С2</a></p>',
+  ].join('\n');
+
+  expect(htmlToMarkdown(fragment)).toBe('A witness. [Дж1]\n\n[Р1 · Р2]\n\n[С1] · [С2]');
+});
+
+test('Markdown exports numbered superscript notes with exactly one pair of brackets (defect class: bio_series_bare_note_code_markdown_numeric)', () => {
+  const fragment = [
+    '<p>Перший. <sup><a href="#ref-note1">1</a></sup></p>',
+    '<p>Другий. <sup><a href="#ref-note2"><b>[2]</b></a></sup></p>',
+    '<p>Третій. [<sup><a href="#ref-note3">3</a></sup>]</p>',
+    '<p><a href="#a12">Дванадцятий абзац</a> і <sup>²</sup>.</p>',
+  ].join('\n');
+  expect(htmlToMarkdown(fragment)).toBe(
+    'Перший. [прим. 1]\n\nДругий. [прим. 2]\n\nТретій. [прим. 3]\n\nДванадцятий абзац і ².',
+  );
+});
+
+test('Markdown removes fragment navigation and its empty parentheses while preserving paragraph citations (defect class: bio_series_in_page_navigation_markdown_export)', () => {
+  const fragment = [
+    '<nav><ul><li><a href="#story"><b>Меню</b><span>До оповіді</span></a></li></ul></nav>',
+    '<p>Див. «Що залишилося сьогодні» (<a href="#now"><em>перейти до світлин</em></a>).</p>',
+    '<p>Збереглося <a href="#now">Світлини &nearr;</a> чимало.</p>',
+    '<p>Розповідь (<a href="#a91">абзаци 91–93</a>). <a href="#a91">Абзац 91 ↗</a></p>',
+    '<span class="back">↑ Абзац <a href="#a91">91</a></span><p>Джерело.</p>',
+    '<p class="noteLink">Для порівняння · <a href="#e1">Свідчення ↗</a></p>',
+  ].join('\n');
+  expect(htmlToMarkdown(fragment)).toBe(
+    'Див. «Що залишилося сьогодні».\n\nЗбереглося чимало.\n\nРозповідь (абзаци 91–93). Абзац 91\n\nДжерело.',
+  );
+});
+
+test('Markdown export omits HTML-only tablist, button, only-js controls, and dangling internal # anchors (defect class: bio_markdown_leaks_html_only_controls_or_dangling_anchors)', () => {
+  const fragment = [
+    '<div role="tablist"><div>Tab label</div><button>Tab action</button></div>',
+    '<span class="control only-js"><strong>Script action</strong></span>',
+    '<p><button>Inline action</button><a href="#section">Skip to the story ↗</a></p>',
+    '<button class="btn">Show more</button>',
+    '<div><a href="#section">Back to the story</a></div>',
+    '<details><summary>Empty fold</summary> <!-- Nothing here --> <p> </p></details>',
+    '<details><summary>Controls only</summary><button>Reveal answer</button></details>',
+    '<summary>Bare summary</summary>',
+    '<p>What did <a href="#person">the witness</a> see?</p>',
+  ].join('\n');
+
+  expect(htmlToMarkdown(fragment)).toBe('What did the witness see?');
+});
+
+test('Danylo’s Markdown keeps choice labels paired with their responses instead of dropping them', async () => {
+  const path = getStaticPaths().find(({ params }) => params.person === 'danylo-romanovych')!;
+  const response = await getPersonMarkdown(
+    path as unknown as Parameters<typeof getPersonMarkdown>[0],
+  );
+  const md = await response.text();
+  const exercise = md.split('### Двоє про одного\n\n')[1]?.split('\n\n## ')[0] ?? '';
+
+  expect(exercise).toContain('#### До Грушевського\n\nТоді найважче пояснити корону й Холм.');
+  expect(exercise).toContain('#### До Дорошенка\n\nТоді найважче пояснити Болохівську землю.');
+  expect(exercise).toContain('#### Не можу вибрати\n\nІ не треба.');
+  expect(exercise).not.toMatch(RAW_HTML_TAG_RE);
+  expect(exercise).not.toMatch(/data-for|aria-pressed/);
+});
+
+test('exercise export prevents swapped or duplicated labels and does not repeat existing tab headings', () => {
+  const fragment = [
+    '<div data-tabs>',
+    '<div role="tablist" class="only-js">',
+    '<button role="tab" aria-controls="a">Existing heading</button>',
+    '<button role="tab" aria-controls="b">Second tab</button>',
+    '</div>',
+    '<div role="tabpanel" id="a"><div><h3>Existing heading</h3></div><p>First panel.</p></div>',
+    '<div role="tabpanel" id="b"><p>Second panel.</p></div>',
+    '</div>',
+    '<div data-choices="end">',
+    '<div class="only-js"><button data-for="right"> Right&nbsp;<span>side</span> </button>',
+    '<button data-for="left">Left side</button></div>',
+    '<p id="left">Left response.</p>',
+    '<div id="right"><p>Right response.</p><p>More context.</p></div>',
+    '<div id="end">Conclusion.</div>',
+    '</div>',
+    '<button data-for="missing">Ignore me</button>',
+    '<p id="unrelated">Unrelated paragraph.</p>',
+  ].join('\n');
+
+  expect(htmlToMarkdown(fragment)).toBe(
+    [
+      '#### Existing heading',
+      'First panel.',
+      '#### Second tab',
+      'Second panel.',
+      '#### Left side',
+      'Left response.',
+      '#### Right side',
+      'Right response.',
+      'More context.',
+      'Conclusion.',
+      'Unrelated paragraph.',
+    ].join('\n\n'),
+  );
+});
+
+test('Markdown export keeps data-reveal prompts paired before their controlled answers without HTML or attribute leaks (defect class: bio_markdown_reveal_button_dropped)', () => {
+  const fragment = [
+    '<section>',
+    '<h2>Хто це розповідає</h2>',
+    '<button id="more-a" data-reveal class="btn only-js" aria-expanded="false" aria-controls="ans-a">Чи назвав Величко місце зупинки?</button>',
+    '<div class="answer" id="ans-a"><p>Ні. Він згадує його раніше.</p></div>',
+    '<button id="more-b" data-reveal="" class="btn only-js" aria-expanded="false" aria-controls="ans-b">А хто поїхав <span>замість &laquo;нього&raquo;</span>?</button>',
+    '<div class="answer" id="ans-b"><p>Брат Василько.</p><p>Холм не здався.</p></div>',
+    '<button data-reveal aria-controls="missing">Dangling reveal</button>',
+    '</section>',
+  ].join('\n');
+
+  const md = htmlToMarkdown(fragment, 3);
+  expect(md).toBe(
+    [
+      '### Хто це розповідає',
+      '#### Чи назвав Величко місце зупинки?',
+      'Ні. Він згадує його раніше.',
+      '#### А хто поїхав замість «нього»?',
+      'Брат Василько.',
+      'Холм не здався.',
+    ].join('\n\n'),
+  );
+  expect(md.indexOf('Чи назвав Величко місце зупинки?')).toBeLessThan(
+    md.indexOf('Ні. Він згадує його раніше.'),
+  );
+  expect(md.indexOf('А хто поїхав замість «нього»?')).toBeLessThan(md.indexOf('Брат Василько.'));
+  expect(md).not.toContain('Dangling reveal');
+  expect(md).not.toMatch(RAW_HTML_TAG_RE);
+  expect(md).not.toMatch(RAW_ENTITY_RE);
+  expect(md).not.toMatch(/data-reveal|aria-controls|aria-expanded|only-js/);
+});
+
+test('a card with data-reveal emits one prompt before its answer (defect class: bio_series_card_reveal_duplicate)', () => {
+  const fragment = [
+    '<button class="card" data-reveal aria-controls="answer">A card prompt</button>',
+    '<div id="answer"><p>The answer.</p></div>',
+  ].join('\n');
+  expect(htmlToMarkdown(fragment, 3)).toBe('#### A card prompt\n\nThe answer.');
+});
+
+test('Markdown export preserves quote cards, glossary words, external links, and non-empty details (defect class: bio_markdown_drops_cards_words_links_or_nonempty_details)', () => {
+  const fragment = [
+    '<details><summary>Read the quotations</summary>',
+    '<button class="card"><q>A quotation</q></button>',
+    '<figure><figcaption>Author</figcaption><blockquote>Another quotation</blockquote>',
+    '<a href="#chapter">Return to the chapter</a></figure>',
+    '<p>What does <button class="word">this word</button> mean?</p>',
+    '<p><a href="https://example.org/book">Read the book</a> or <a href="/bio/">see the series</a>.</p>',
+    '</details>',
+  ].join('\n');
+
+  expect(htmlToMarkdown(fragment)).toBe(
+    [
+      '**Read the quotations**',
+      '«A quotation»',
+      '**Author**',
+      '> Another quotation',
+      'What does this word mean?',
+      `[Read the book](https://example.org/book) or [see the series](${SITE_ORIGIN}/bio/).`,
+    ].join('\n\n'),
+  );
+});
+
+test('Markdown export escapes backslashes alongside brackets in link labels (defect class: bio_markdown_incomplete_link_label_backslash_escaping)', () => {
+  expect(htmlToMarkdown('<p><a href="https://example.org/x">a\\]b [c] d\\\\e</a></p>')).toBe(
+    '[a\\\\\\]b \\[c\\] d\\\\\\\\e](https://example.org/x)',
+  );
+});
+
+test('Markdown export escapes backslashes alongside pipes in table cells without double-escaping link labels (defect class: bio_markdown_incomplete_table_cell_backslash_escaping)', () => {
+  const tableHtml = [
+    '<table><thead><tr><th>Key</th><th>Value</th></tr></thead><tbody>',
+    '<tr><td>pipe</td><td>a|b and a\\|b and a\\\\|b</td></tr>',
+    '<tr><td>link</td><td><a href="https://example.org/t">x[y] and a\\|b</a></td></tr>',
+    '<tr><td>url</td><td><a href="https://example.org/a|b">u</a></td></tr>',
+    '<tr><td>code</td><td><code>a|b and a\\|b</code></td></tr>',
+    '<tr><td>anchor</td><td><a href="#note">a\\|b</a></td></tr>',
+    '</tbody></table>',
+  ].join('');
+
+  expect(htmlToMarkdown(tableHtml)).toBe(
+    [
+      '| Key | Value |',
+      '| --- | --- |',
+      '| pipe | a\\|b and a\\\\\\|b and a\\\\\\\\\\|b |',
+      '| link | [x\\[y\\] and a\\\\\\|b](https://example.org/t) |',
+      '| url | [u](https://example.org/a%7Cb) |',
+      '| code | `a\\|b and a\\\\\\|b` |',
+      '| anchor | a\\\\\\|b |',
+    ].join('\n'),
+  );
 });

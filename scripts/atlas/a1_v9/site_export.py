@@ -1,0 +1,566 @@
+"""Export finished A1 v9 word cards for static `/lexicon/a1/<slug>/` rendering.
+
+Each exported card is rebuilt from `registry/atlas/a1-v9/words.json`, committed decisions in
+`registry/atlas/a1-v9/decisions/*.json`, and the in-process VESUM/ULIF/Sources readers.
+Export fails closed (`Refusal`) whenever any required field — VESUM forms, ULIF stress,
+named dictionary meaning source (#14025), or admitted example provenance — loses its source.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from scripts.curriculum.evidence.lock import atomic_write
+
+from .build import build_course
+from .decisions import DECISIONS_DIR, load_decisions
+from .examples import MODEL_FAMILIES, UKRAINIAN_REVIEWERS, display_text
+from .preview import (
+    PERSON_ROWS,
+    SOURCE_NAMES,
+    VERB_ADVANCED_SECTIONS,
+    VERB_CORE_SECTIONS,
+    _cell_is_empty,
+    _headword_display,
+    _human_example_source,
+    _human_source_label,
+    _stress_source_label,
+    sense_government_text,
+)
+from .sources import Refusal, require, text_sha256
+from .words import normalize_key
+
+SITE_CARDS_SCHEMA = "a1-v9-site-cards.v1"
+SITE_CARDS_FILE = "site/src/data/a1-v9-word-cards.json"
+ALLOWED_DICTIONARY_SOURCES = frozenset({"sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"})
+
+
+def _nonempty_str(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _valid_stress_object(stress: Any, *, field_prefix: str) -> None:
+    require(isinstance(stress, dict), f"{field_prefix}_stress_missing")
+    state = stress.get("state")
+    if state == "none":
+        return
+    require(state == "marked", f"{field_prefix}_stress_source_missing")
+    readings = stress.get("readings")
+    require(isinstance(readings, list) and len(readings) >= 1, f"{field_prefix}_stress_source_missing")
+    for reading in readings:
+        require(isinstance(reading, dict) and _nonempty_str(reading.get("reading")), f"{field_prefix}_stress_missing")
+        ev = reading.get("evidence")
+        require(
+            isinstance(ev, list) and len(ev) >= 1 and all(_nonempty_str(item) for item in ev),
+            f"{field_prefix}_stress_source_missing",
+        )
+
+
+def _iter_paradigm_cells(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
+    profile = paradigm.get("profile")
+    cells: list[dict[str, Any]] = []
+    if profile == "verb_paired":
+        columns = list(paradigm.get("own_columns") or []) + list(paradigm.get("partner_columns") or [])
+        require(bool(columns), "forms_source_missing")
+        for col in columns:
+            require(isinstance(col, dict) and isinstance(col.get("vesum_entry_id"), int), "forms_source_missing")
+            sections = col.get("sections") or {}
+            require(isinstance(sections, dict) and bool(sections), "forms_source_missing")
+            for sec_cells in sections.values():
+                if isinstance(sec_cells, list):
+                    cells.extend(c for c in sec_cells if isinstance(c, dict))
+    elif profile == "nominal":
+        table = paradigm.get("table")
+        require(isinstance(table, dict) and isinstance(table.get("cells"), dict), "forms_source_missing")
+        assert isinstance(table, dict)
+        for col_cells in table["cells"].values():
+            if isinstance(col_cells, list):
+                cells.extend(c for c in col_cells if isinstance(c, dict))
+    elif profile in ("indeclinable", "invariable"):
+        return []
+    else:
+        raise Refusal(f"forms_profile_unsupported:{profile}")
+    return cells
+
+
+def _extract_ulif_entries(ulif: Any) -> list[dict[str, Any]]:
+    if not isinstance(ulif, dict):
+        return []
+    if isinstance(ulif.get("by_aspect"), list):
+        entries = ulif["by_aspect"]
+    elif isinstance(ulif.get("entries"), list):
+        entries = ulif["entries"]
+    elif ulif.get("ulif_entry_id") is not None:
+        entries = [ulif]
+    else:
+        entries = []
+    out: list[dict[str, Any]] = []
+    for item in entries:
+        if not isinstance(item, dict):
+            continue
+        uid = item.get("ulif_entry_id")
+        sha = item.get("sha256")
+        headword = item.get("headword")
+        label = item.get("label") or ""
+        if isinstance(uid, int) and uid > 0 and _nonempty_str(sha) and _nonempty_str(headword):
+            out.append({"ulif_entry_id": uid, "headword": headword, "label": label, "sha256": sha})
+    return out
+
+
+def validate_finished_card_sources(record: dict[str, Any]) -> None:
+    """Refuse any finished card whose forms, stress, meaning, example, or decision lacks a verified source."""
+    require(isinstance(record, dict), "card_malformed")
+    pub = record.get("publication") or {}
+    require(
+        pub.get("status") == "ready" and not pub.get("blockers") and not pub.get("holds"),
+        "card_not_ready",
+    )
+
+    identity = record.get("identity") or {}
+    vesum_ids = identity.get("vesum_entry_ids")
+    require(
+        isinstance(vesum_ids, list) and len(vesum_ids) >= 1 and all(isinstance(e, int) and e > 0 for e in vesum_ids),
+        "vesum_source_missing",
+    )
+    citation = identity.get("vesum_citation")
+    require(
+        isinstance(citation, list)
+        and len(citation) == 2
+        and isinstance(citation[0], int)
+        and citation[0] > 0
+        and _nonempty_str(citation[1]),
+        "vesum_source_missing",
+    )
+
+    ulif_entries = _extract_ulif_entries(identity.get("ulif"))
+    require(bool(ulif_entries), "ulif_source_missing")
+
+    _valid_stress_object(record.get("stress"), field_prefix="headword")
+
+    dictionary = identity.get("dictionary") or {}
+    dict_source = dictionary.get("source")
+    require(
+        dict_source in ALLOWED_DICTIONARY_SOURCES
+        and dict_source in SOURCE_NAMES
+        and isinstance(dictionary.get("id"), int)
+        and dictionary["id"] > 0
+        and _nonempty_str(dictionary.get("sha256")),
+        "meaning_source_missing",
+    )
+
+    views_a1 = (record.get("views") or {}).get("a1") or {}
+    sense_id = views_a1.get("sense_id")
+    require(_nonempty_str(sense_id), "meaning_sense_missing")
+    senses = record.get("senses") or []
+    chosen_sense = next((s for s in senses if isinstance(s, dict) and s.get("sense_id") == sense_id), None)
+    require(chosen_sense is not None and _nonempty_str(chosen_sense.get("definition")), "meaning_sense_missing")
+    assert chosen_sense is not None
+    require(_nonempty_str(chosen_sense.get("definition_locator")), "meaning_locator_missing")
+    require(chosen_sense.get("cross_reference") is None, "cross_reference_sense_not_projected")
+
+    decision = views_a1.get("decision") or {}
+    picked = decision.get("picked_by") or {}
+    approved = decision.get("approved_by") or {}
+    p_model = str(picked.get("model") or "")
+    a_model = str(approved.get("model") or "")
+    p_fam = MODEL_FAMILIES.get(p_model, "")
+    a_fam = UKRAINIAN_REVIEWERS.get(a_model, "")
+    require(
+        bool(p_fam) and bool(a_fam) and p_fam != a_fam and _nonempty_str(decision.get("source_file")),
+        "decision_provenance_missing",
+    )
+
+    admitted_examples = [
+        ex
+        for ex in (record.get("examples") or [])
+        if isinstance(ex, dict) and ex.get("state") == "admitted" and ex.get("sense_id") == sense_id
+    ]
+    require(bool(admitted_examples), "example_source_missing")
+    for ex in admitted_examples:
+        require(_nonempty_str(ex.get("text")), "example_source_missing")
+        require(_nonempty_str(ex.get("attribution")), "example_source_missing")
+        require(_nonempty_str(ex.get("value_sha256")), "example_source_missing")
+        passage = ex.get("passage") or {}
+        span = passage.get("span")
+        require(
+            _nonempty_str(passage.get("table"))
+            and isinstance(passage.get("id"), int)
+            and passage["id"] > 0
+            and isinstance(span, list)
+            and len(span) == 2
+            and all(isinstance(n, int) and n >= 0 for n in span)
+            and span[1] > span[0]
+            and _nonempty_str(passage.get("chunk_sha256")),
+            "example_provenance_missing",
+        )
+        review = ex.get("review") or {}
+        require(
+            review.get("verdict") == "APPROVE"
+            and str(review.get("reviewer_model") or "") in UKRAINIAN_REVIEWERS
+            and _nonempty_str(review.get("id")),
+            "example_review_missing",
+        )
+
+    paradigm = record.get("paradigm") or {}
+    cells = _iter_paradigm_cells(paradigm)
+    attested_count = 0
+    for cell in cells:
+        state = str(cell.get("form_state") or "")
+        if state.startswith("unresolved:"):
+            require(cell.get("obligation") == "optional", "form_unresolved_required")
+            continue
+        if state.startswith("structurally_absent:"):
+            continue
+        require(state in ("attested", "synthesized"), f"form_state_invalid:{state}")
+        forms = cell.get("forms")
+        require(isinstance(forms, list) and len(forms) >= 1, "forms_source_missing")
+        assert isinstance(forms, list)
+        for form in forms:
+            require(isinstance(form, dict) and _nonempty_str(form.get("plain")), "forms_source_missing")
+            origin = form.get("origin")
+            if state == "attested":
+                attested_count += 1
+                require(
+                    origin == "vesum" and isinstance(form.get("vesum_form_id"), int) and form["vesum_form_id"] > 0,
+                    "forms_source_missing",
+                )
+            else:
+                require(origin == "synthesized" and _nonempty_str(form.get("rule")), "forms_source_missing")
+            _valid_stress_object(form.get("stress"), field_prefix="form")
+    if paradigm.get("profile") in ("verb_paired", "nominal"):
+        require(attested_count > 0, "forms_source_missing")
+
+
+def _project_cell(cell: dict[str, Any] | None) -> dict[str, Any]:
+    if cell is None or _cell_is_empty(cell):
+        return {"state": "empty", "forms": []}
+    state = str(cell["form_state"])
+    if state.startswith("structurally_absent:"):
+        return {"state": "absent", "forms": []}
+    out_forms: list[dict[str, Any]] = []
+    for form in cell.get("forms") or []:
+        stress = form["stress"]
+        if stress["state"] == "marked":
+            display = " / ".join(r["reading"] for r in stress["readings"])
+            evidence = [ev for r in stress["readings"] for ev in r["evidence"]]
+        else:
+            display = str(form["plain"])
+            evidence = []
+        item: dict[str, Any] = {
+            "plain": str(form["plain"]),
+            "display": display,
+            "origin": str(form["origin"]),
+            "stress_state": str(stress["state"]),
+            "stress_evidence": evidence,
+        }
+        if form.get("vesum_form_id") is not None:
+            item["vesum_form_id"] = int(form["vesum_form_id"])
+        if form.get("rule"):
+            item["rule"] = str(form["rule"])
+        if form.get("condition"):
+            item["condition"] = str(form["condition"])
+        out_forms.append(item)
+    return {"state": state, "forms": out_forms}
+
+
+def _project_table(
+    key: str,
+    title: str,
+    group: str,
+    headers: list[str],
+    raw_rows: list[tuple[str, list[dict[str, Any] | None]]],
+) -> dict[str, Any] | None:
+    if not raw_rows or not headers:
+        return None
+    active_cols = [
+        idx
+        for idx in range(len(headers))
+        if any(idx < len(cells) and not _cell_is_empty(cells[idx]) for _, cells in raw_rows)
+    ]
+    if not active_cols:
+        return None
+    filtered_headers = [headers[idx] for idx in active_cols]
+    rows: list[dict[str, Any]] = []
+    for label, cells in raw_rows:
+        projected = [cells[idx] if idx < len(cells) else None for idx in active_cols]
+        if any(not _cell_is_empty(c) for c in projected):
+            rows.append({"label": label, "cells": [_project_cell(c) for c in projected]})
+    if not rows:
+        return None
+    return {"key": key, "title": title, "group": group, "headers": filtered_headers, "rows": rows}
+
+
+def _project_paradigm_tables(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
+    profile = paradigm.get("profile")
+    tables: list[dict[str, Any]] = []
+    if profile == "verb_paired":
+        columns = sorted(
+            list(paradigm.get("own_columns") or []) + list(paradigm.get("partner_columns") or []),
+            key=lambda c: c["aspect"] != "imperf",
+        )
+        imperf = next((c for c in columns if c["aspect"] == "imperf"), None)
+        perf = next((c for c in columns if c["aspect"] == "perf"), None)
+        pair = [c for c in (imperf, perf) if c]
+        heads = [("Недоконаний вид" if c["aspect"] == "imperf" else "Доконаний вид") + f": {c['lemma']}" for c in pair]
+
+        def section(col: dict[str, Any] | None, sec_key: str) -> list[dict[str, Any]]:
+            return col["sections"].get(sec_key, []) if col else []
+
+        def by_label(sec_cells: list[dict[str, Any]], lbl: str) -> dict[str, Any] | None:
+            return next((c for c in sec_cells if c["label"] == lbl), None)
+
+        def build_section(sec_key: str, title: str, group: str) -> dict[str, Any] | None:
+            if sec_key == "future":
+                sources: list[tuple[str, list[dict[str, Any]]]] = []
+                if imperf:
+                    sources.append(("Недоконаний вид, складена форма", section(imperf, "futr_analytic")))
+                    sources.append(("Недоконаний вид, складна форма", section(imperf, "futr_synthetic")))
+                if perf:
+                    sources.append(("Доконаний вид, проста форма", section(perf, "futr_simple")))
+                head = [name for name, _ in sources]
+                rows = [(lbl, [by_label(cells, lbl) for _, cells in sources]) for lbl in PERSON_ROWS]
+                return _project_table(sec_key, title, group, head, rows)
+            if sec_key == "impr":
+                rows = [
+                    (lbl, [by_label(section(c, "impr_synthetic"), lbl) for c in pair]) for lbl in ("ти", "ми", "ви")
+                ]
+                return _project_table(sec_key, title, group, heads, rows)
+            if sec_key == "impr_analytical":
+                rows = [
+                    (lbl, [by_label(section(c, "impr_analytical"), lbl) for c in pair])
+                    for lbl in ("він, вона, воно", "вони")
+                ]
+                return _project_table(sec_key, title, group, heads, rows)
+            labels: list[str] = []
+            for col in pair:
+                for cell in section(col, sec_key):
+                    if cell["label"] not in labels:
+                        labels.append(cell["label"])
+            rows = [(lbl, [by_label(section(c, sec_key), lbl) for c in pair]) for lbl in labels]
+            return _project_table(sec_key, title, group, heads, rows)
+
+        for sec_key, title in VERB_CORE_SECTIONS:
+            tbl = build_section(sec_key, title, "core")
+            if tbl is not None:
+                tables.append(tbl)
+        for sec_key, title in VERB_ADVANCED_SECTIONS:
+            tbl = build_section(sec_key, title, "advanced")
+            if tbl is not None:
+                tables.append(tbl)
+    elif profile == "nominal":
+        table = paradigm["table"]
+        keys = [c["key"] for c in table["columns"]]
+        headers = [c["label"] for c in table["columns"]]
+        labels = [cell["label"] for cell in table["cells"][keys[0]]]
+        rows = [
+            (lbl, [next((c for c in table["cells"][k] if c["label"] == lbl), None) for k in keys]) for lbl in labels
+        ]
+        tbl = _project_table("declension", "Відмінювання", "core", headers, rows)
+        if tbl is not None:
+            tables.append(tbl)
+    return tables
+
+
+def project_site_card(record: dict[str, Any], *, decision_file_sha256: str) -> dict[str, Any]:
+    """Validate all sources on a finished `word-card.v3` record and project one site-ready card."""
+    validate_finished_card_sources(record)
+    require(_nonempty_str(decision_file_sha256), "decision_provenance_missing")
+
+    identity = record["identity"]
+    dictionary = identity["dictionary"]
+    dict_source = dictionary["source"]
+    dict_source_label = _human_source_label(dict_source)
+    views_a1 = record["views"]["a1"]
+    sense_id = views_a1["sense_id"]
+    senses = record["senses"]
+    chosen = next(s for s in senses if s["sense_id"] == sense_id)
+    other_senses = [
+        {
+            "sense_id": s["sense_id"],
+            "number": s.get("number"),
+            "qualifier": s.get("qualifier") or "",
+            "definition": s["definition"],
+            "definition_locator": s.get("definition_locator") or "",
+        }
+        for s in senses
+        if s["sense_id"] != sense_id and s.get("definition") and not s.get("candidate_only")
+    ]
+
+    display_headword, _stress_attr, _audit_note = _headword_display(record["headword"], record["stress"])
+    admitted = [ex for ex in record["examples"] if ex.get("state") == "admitted" and ex.get("sense_id") == sense_id]
+    projected_examples = [
+        {
+            "text": display_text(ex["text"]),
+            "sense_id": ex["sense_id"],
+            "source_label": _human_example_source(ex),
+            "attribution": ex["attribution"],
+            "passage": {
+                "table": ex["passage"]["table"],
+                "id": int(ex["passage"]["id"]),
+                "chunk_id": str(ex["passage"].get("chunk_id") or ""),
+                "source_file": str(ex["passage"].get("source_file") or ""),
+                "span": [int(ex["passage"]["span"][0]), int(ex["passage"]["span"][1])],
+                "chunk_sha256": str(ex["passage"]["chunk_sha256"]),
+            },
+            "value_sha256": str(ex["value_sha256"]),
+            "review": {
+                "id": str(ex["review"]["id"]),
+                "reviewer_model": str(ex["review"]["reviewer_model"]),
+                "verdict": str(ex["review"]["verdict"]),
+            },
+        }
+        for ex in admitted
+    ]
+
+    grammar = record["grammar"]
+    return {
+        "card_id": record["card_id"],
+        "slug": normalize_key(record["headword"]),
+        "headword": record["headword"],
+        "display_headword": display_headword,
+        "cefr": "A1",
+        "lesson": views_a1.get("lesson"),
+        "grammar": {
+            "pos": grammar.get("pos"),
+            "pos_label": grammar.get("pos_label"),
+            "aspect": grammar.get("aspect"),
+            "aspect_label": grammar.get("aspect_label"),
+            "conjugation": list(grammar.get("conjugation") or []),
+            "gender": grammar.get("gender"),
+            "gender_label": grammar.get("gender_label"),
+            "animacy": grammar.get("animacy"),
+        },
+        "stress": {
+            "state": record["stress"]["state"],
+            "readings": [
+                {"reading": r["reading"], "evidence": list(r["evidence"])}
+                for r in (record["stress"].get("readings") or [])
+            ],
+            "source_label": _stress_source_label(record["stress"]),
+        },
+        "meaning": {
+            "sense_id": chosen["sense_id"],
+            "number": chosen.get("number"),
+            "qualifier": chosen.get("qualifier") or "",
+            "government": sense_government_text(chosen),
+            "definition": chosen["definition"],
+            "definition_locator": chosen["definition_locator"],
+            "definition_sha256": text_sha256(chosen["definition"]),
+            "source": {
+                "table": dict_source,
+                "label": dict_source_label,
+                "id": int(dictionary["id"]),
+                "sha256": str(dictionary["sha256"]),
+                "partition": str(dictionary.get("partition") or "article"),
+            },
+            "other_senses": other_senses,
+        },
+        "examples": projected_examples,
+        "forms": {
+            "profile": record["paradigm"]["profile"],
+            "vesum_entry_ids": [int(e) for e in identity["vesum_entry_ids"]],
+            "vesum_citation": [int(identity["vesum_citation"][0]), str(identity["vesum_citation"][1])],
+            "tables": _project_paradigm_tables(record["paradigm"]),
+        },
+        "provenance": {
+            "vesum_entry_ids": [int(e) for e in identity["vesum_entry_ids"]],
+            "vesum_citation": [int(identity["vesum_citation"][0]), str(identity["vesum_citation"][1])],
+            "ulif_entries": _extract_ulif_entries(identity.get("ulif")),
+            "dictionary": {
+                "table": dict_source,
+                "label": dict_source_label,
+                "id": int(dictionary["id"]),
+                "sha256": str(dictionary["sha256"]),
+                "partition": str(dictionary.get("partition") or "article"),
+            },
+            "meaning_form_link_sha256": str(record["meaning_form_link_sha256"]),
+            "decision": {
+                "source_file": str(views_a1["decision"]["source_file"]),
+                "file_sha256": decision_file_sha256,
+                "picked_by": dict(views_a1["decision"]["picked_by"]),
+                "approved_by": dict(views_a1["decision"]["approved_by"]),
+            },
+        },
+    }
+
+
+def export_site_cards(
+    root: Path,
+    readers: Any,
+    out_path: Path | None = None,
+    *,
+    words: list[str] | None = None,
+    words_path: Path | None = None,
+    decisions_dir: Path | None = None,
+    check: bool = False,
+) -> dict[str, Any]:
+    """Rebuild every decided A1 word card from `root` and export (or `--check`) `site-cards.json`."""
+    d_dir = decisions_dir or (root / DECISIONS_DIR)
+    decisions_by_card, _decision_files = load_decisions(d_dir)
+    require(bool(decisions_by_card), "no_committed_decisions")
+
+    target_ids = sorted(decisions_by_card)
+    if words:
+        require(out_path is not None and not check, "site_export_word_filter_requires_out")
+        wanted = {w.strip() for w in words if w.strip()}
+        target_ids = [
+            cid
+            for cid in target_ids
+            if cid in wanted
+            or normalize_key(str(decisions_by_card[cid].get("word") or "")) in {normalize_key(w) for w in wanted}
+        ]
+        require(bool(target_ids), "selected_decision_missing")
+
+    with tempfile.TemporaryDirectory(prefix="a1-v9-site-export-") as td:
+        tmp_out = Path(td)
+        summary = build_course(
+            root,
+            readers,
+            tmp_out,
+            words=target_ids,
+            words_path=words_path,
+            decisions_dir=d_dir,
+        )
+        require(
+            summary["finished"] == len(target_ids) and summary["waiting"] == 0,
+            f"decided_card_not_finished:finished={summary['finished']}:expected={len(target_ids)}",
+        )
+        compiled = [
+            json.loads(line) for line in (tmp_out / "cards.jsonl").read_text(encoding="utf-8").split("\n") if line
+        ]
+
+    by_id = {card["card_id"]: card for card in compiled}
+    projected: list[dict[str, Any]] = []
+    seen_slugs: set[str] = set()
+    for cid in target_ids:
+        require(cid in by_id, f"decided_card_missing:{cid}")
+        dec = decisions_by_card[cid]
+        card_out = project_site_card(by_id[cid], decision_file_sha256=str(dec["_file_sha256"]))
+        require(card_out["slug"] not in seen_slugs, f"duplicate_site_slug:{card_out['slug']}")
+        seen_slugs.add(card_out["slug"])
+        projected.append(card_out)
+
+    used_files = sorted({c["provenance"]["decision"]["source_file"] for c in projected})
+    doc: dict[str, Any] = {
+        "schema": SITE_CARDS_SCHEMA,
+        "decisions_dir": DECISIONS_DIR,
+        "decision_files": used_files,
+        "cards": projected,
+    }
+    payload = (json.dumps(doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    target = out_path or (root / SITE_CARDS_FILE)
+    if check:
+        require(target.exists(), f"site_cards_missing:{target}")
+        actual = target.read_bytes()
+        require(
+            hashlib.sha256(actual).hexdigest() == hashlib.sha256(payload).hexdigest(),
+            "site_cards_drift",
+        )
+    else:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write(target, payload)
+    return doc
