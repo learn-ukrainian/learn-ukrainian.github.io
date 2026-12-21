@@ -52,12 +52,12 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
 
 <div class="eyebrow" id="reply">04 &nbsp; / &nbsp; 7 minutes</div>
 <h2>Back at the table</h2>
-<p>Read your two cards again. Now look at the same letters in someone else’s handwriting.</p>
+<p>Read your two cards again. Today you only need to recognize the handwriting below. Keep printing on your cards.</p>
 <div class="question" data-choice="тато">
   <h3>Two handwritten cards</h3>
   <p>In this handwriting sample, <b lang="uk">т</b> has three joined downstrokes.
     It can look like an English m.
-    The handwritten <b lang="uk">м</b> has a sharp dip in the middle.</p>
+    The handwritten <b lang="uk">м</b> has a sharp dip between two tall strokes.</p>
   <div class="hands">
     <strong lang="uk">т</strong> in print
     <svg viewBox="0 0 46 58" role="img" aria-label="Three joined downstrokes" width="46">
@@ -118,7 +118,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     If the two match, say “yes” in Ukrainian. Switch roles.</p>
 </details>
 <div class="board" data-response>
-  <p>Open “My choices” and tap the word you used. Then check what you hear back.</p>
+  <p>Someone repeats a seat word to check where you want to sit.
+    Open “My choices”, tap the word you used and listen. If the words match, say “yes” in Ukrainian.</p>
   <details data-cue><summary>My choices</summary>
   <div class="options">
     <button data-retry><b lang="uk">тут</b> · first tile</button>
@@ -127,9 +128,9 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
   <p role="status" data-cue-hint></p>
   </details>
   <div hidden data-follow>
-    <h3 tabindex="-1">Check the reply</h3>
-    <p>Play the recording and compare it with your word.</p>
-    <Sound sound="there" label="the spoken reply" exercise />
+    <h3 tabindex="-1">Check what they said</h3>
+    <p>Press “Voice” and compare what you hear with your word.</p>
+    <Sound sound="there" label="the repeated seat word" exercise />
     <details><summary>Without sound</summary><p>The speaker repeats the Ukrainian word for “there”. Recall the last letter.</p></details>
     <div data-choice="м">
       <p>Which letter ends the word?</p>
@@ -160,8 +161,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
 <div class="eyebrow">05 &nbsp; / &nbsp; 5 minutes</div>
 <h2>Final check</h2>
 <p>Match the seat by ear, then write a family card from memory.</p>
-<p>The circles have swapped places. The plain one is beside you and the striped one is across the table.
-  Play the word and tap the matching circle.</p>
+<p>Swap your two circles. The plain one is now beside you and the striped one is across the table.
+  Press “Voice” and tap the matching circle.</p>
 <div class="board" data-transfer>
   {(['there','here'] as const).map((key,i) => (
     <div data-round hidden={i === 1}>
@@ -190,7 +191,7 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43
     </div>
   ))}
 </div>
-<p><strong>Dictation</strong> · Turn both family cards face down. Play the word and print it on paper.</p>
+<p><strong>Dictation</strong> · Turn both family cards face down. Press “Voice” and print the word on paper.</p>
 <div class="board" data-transfer>
   {(['dad','mom'] as const).map((key,i) => (
     <div data-round hidden={i === 1}>

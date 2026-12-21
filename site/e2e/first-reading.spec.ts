@@ -60,6 +60,15 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('#sources')).toContainText('Nicolas Vion · mom');
     await expect(page.locator('#sources')).toContainText('Burak’s Yabluko Elementary');
     await expect(page.locator('#books')).toContainText('§ 65 specifies');
+    await page.getByText('In class · before you start').click();
+    await page.locator('a[href="#cues"]').click();
+    await expect(page.locator('#cues p').nth(1)).toBeVisible();
+    await expect(page.locator('#cues')).toContainText('Part 2b · тут · так · vowel check · та́то');
+    await expect(page.locator('#cues + details ol')).toBeHidden();
+    await page.getByText('Written words · find the two new letters').click();
+    await expect(page.locator('#last-pair details[open] > p')).toContainText('тут (here)');
+    await expect(page.locator('#last-pair details[open] > p')).toContainText('так (yes)');
+    await expect(page.getByText('The two matching letters surround', { exact: false })).toBeHidden();
     const typefaces = await page.locator('p.new-print [lang=uk]').evaluateAll(
       labels => labels.map(label => getComputedStyle(label).fontFamily),
     );
@@ -112,7 +121,7 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.getByText(/You’ll need that key twice/)).toBeHidden();
     await typing.locator('input').fill('тyт');
     await typing.locator('[data-check]').click();
-    await expect(typing.locator('[data-result]')).toContainText('Latin');
+    await expect(typing.locator('[data-result]')).toContainText('English alphabet');
     await typing.locator('input').fill('');
     for (const letter of 'тут') await typing.locator('[data-key="' + letter + '"]').click();
     await typing.locator('[data-check]').click();
@@ -120,6 +129,9 @@ test.describe('A1 first reading in isolation', () => {
     await expect(typing.locator('[data-change]')).toHaveText('Now type “there”');
     await typing.locator('[data-change]').click();
     await expect(typing.locator('input')).toHaveValue('');
+    await page.getByText('Stuck? A hint for “there”').click();
+    await expect(page.getByText('Keep the first key from “here”')).toBeVisible();
+    await expect(typing.locator('details p').first()).toBeHidden();
     for (const [attempt, clue] of [['ма', 'first letter'], ['тут', 'middle vowel'], ['так', 'Finish with м'], ['тама', 'extra']]) {
       await typing.locator('input').fill(attempt);
       await typing.locator('[data-check]').click();

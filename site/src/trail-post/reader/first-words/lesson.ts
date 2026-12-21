@@ -14,7 +14,7 @@ export const words = {
 
 export const letters = [
   {
-    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. The letter above has an extra curve. You can leave it off when you print.',
+    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. Draw an oval and a vertical stroke on its right. Leave off the extra curve you see above.',
     motion: 'Draw an oval, then a vertical stroke on the right.',
     strokes: ['M46 35 C39 22 17 26 15 46 S36 71 46 53', 'M46 28 V63'],
   },

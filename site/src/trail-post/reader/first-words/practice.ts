@@ -1,8 +1,8 @@
 import { words } from './lesson';
 
-for (const link of document.querySelectorAll('a[href="#books"]')) {
+for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#books"], a[href="#cues"]')) {
   link.addEventListener('click', () => {
-    document.querySelector<HTMLDetailsElement>('#books')!.open = true;
+    document.querySelector<HTMLDetailsElement>(link.hash)!.open = true;
   });
 }
 
@@ -83,7 +83,7 @@ document.querySelector<HTMLButtonElement>('[data-check]')!.onclick = () => {
   const value = input.value.trim().toLowerCase();
   change.hidden = value !== words[target].print;
   if (/[a-z]/i.test(value)) {
-    feedback.textContent = 'This contains a Latin letter. Use the Ukrainian keys above.';
+    feedback.textContent = 'You used a letter from the English alphabet. Tap the Ukrainian keys above.';
   } else if (value === words[target].print) {
     feedback.textContent = target === 'here'
       ? 'All three match. тут — here. The first and last letters are т.'
