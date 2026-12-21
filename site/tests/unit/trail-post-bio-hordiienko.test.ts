@@ -166,7 +166,7 @@ test('missing author, licence or incorrectly scaled WebP breaks an illustration 
   }
 });
 
-test('series pass preserves standardized headings, sourced evidence, clean Ukrainian prose, media recordings, post-story section order, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_wording_regression, bio_wikipedia_citation_leak, bio_media_recording_drift, bio_html_post_story_section_order_drift)', async () => {
+test('series pass preserves standardized headings, sourced evidence, clean Ukrainian prose, media recordings, post-story section order, bound word punctuation, and zero Wikipedia links (defect classes: bio_visit_heading_missing, bio_sources_family_heading_mismatch, bio_vague_evidence_citation, bio_wording_regression, bio_wikipedia_citation_leak, bio_media_recording_drift, bio_html_post_story_section_order_drift, bio_orphaned_punctuation_after_glossary_word)', async () => {
   expect(story.visit[0]).toBe('<h3>Куди можна поїхати</h3>');
   const visitHtml = story.visit.join('\n');
   for (const noteId of ['#ref-note12', '#ref-note13', '#ref-note14', '#ref-note15']) {
@@ -236,6 +236,13 @@ test('series pass preserves standardized headings, sourced evidence, clean Ukrai
     expect(sources.tagName).toBe('DETAILS');
     expect(sources.hasAttribute('open')).toBe(false);
     expect(doc.querySelector('.notes')?.lastElementChild).toBe(sources);
+    const barePunctButtons = [...doc.querySelectorAll('button.word')].filter((button) => {
+      if (button.parentElement?.classList.contains('word-bound')) return false;
+      const next = button.nextSibling;
+      return next?.nodeType === 3 && /^[,.;:!?…»)\]]/.test(next.textContent ?? '');
+    });
+    expect(barePunctButtons, 'bare button.word followed by closing punctuation').toHaveLength(0);
+    expect(doc.querySelector('#world .word-bound')?.textContent).toBe('курфюрстові,');
   } finally {
     await window.happyDOM.abort();
   }
