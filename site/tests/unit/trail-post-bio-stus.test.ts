@@ -216,7 +216,7 @@ test('Stus HTML and Markdown do not leak editorial labels, source codes, record 
   }
 });
 
-test('Stus «Після розповіді» provides three open Danylo-model stops with resolved anchors and no answer key (defect class: stus_after_story_stub_or_broken_anchors)', async () => {
+test('Stus «Після розповіді» provides three open Danylo-model stops with resolved anchors, no recall reveal, and an accurate memo-vs-eyewitness distinction (defect class: stus_after_story_recall_reveal_or_memo_misrepresentation)', async () => {
   expect(story.exercises).toHaveLength(6);
   const route = getStaticPaths().find(({ params }) => params.person === 'vasyl-stus')!;
   const container = await AstroContainer.create();
@@ -232,6 +232,27 @@ test('Stus «Після розповіді» provides three open Danylo-model st
     const targetId = link.getAttribute('href')!.slice(1);
     expect(doc.getElementById(targetId), `dangling anchor #${targetId}`).not.toBeNull();
   }
+
+  // F1 regression (defect class: stus_stop2_recall_qa_reveal): Stop 2 must stay an open
+  // interpretive source comparison with no data-reveal toggle or .answer recall-reveal panel.
+  expect(exRoot!.querySelectorAll('[data-reveal]')).toHaveLength(0);
+  const kino = exRoot!.querySelector('section#kino');
+  expect(kino).not.toBeNull();
+  expect(kino!.querySelectorAll('[data-reveal], .answer')).toHaveLength(0);
+  expect(kino!.querySelector('p.coda')?.textContent).toContain(
+    'систематичне порушення норм поведінки',
+  );
+
+  // F2 regression (defect class: stus_stop2_memo_omission_misrepresentation): Stop 2 must reflect
+  // that Stus's 7 September 1965 memo recounts his intervention and summarizes what he said,
+  // contrasting that with Kotsiubynska's eyewitness account of how he spoke and reacted in the hall.
+  const memoNote = kino!.querySelector('#c-n0')?.textContent ?? '';
+  const eyewitnessNote = kino!.querySelector('#c-n1')?.textContent ?? '';
+  expect(memoNote).not.toMatch(/про власні вигуки[^.]*не йдеться/i);
+  expect(memoNote).toContain('виступив у залі');
+  expect(memoNote).toContain('переказує зміст сказаного');
+  expect(eyewitnessNote).toContain('як саме він говорив');
+  expect(eyewitnessNote).toContain('тремтів');
 });
 
 test('Stus header duration, ULIF glossary stresses, map approx flags, and authoritative non-Wikipedia sources meet the series bar (defect class: stus_series_metadata_or_source_regression)', () => {
@@ -266,7 +287,9 @@ test('Stus header duration, ULIF glossary stresses, map approx flags, and author
   const serialized = JSON.stringify(original);
   expect(serialized).not.toMatch(/uk\.wikipedia\.org/i);
   const proseTexts = story.chapters.flatMap((ch) =>
-    ch.paragraphs.map((p) => p.text.map((part) => (typeof part === 'string' ? part : part.label)).join('')),
+    ch.paragraphs.map((p) =>
+      p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+    ),
   );
   for (const text of proseTexts) {
     expect(text).not.toContain(' – ');
