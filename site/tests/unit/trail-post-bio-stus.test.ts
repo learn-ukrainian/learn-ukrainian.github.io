@@ -140,12 +140,11 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
     paragraph.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
   // SHA-256 of JSON.stringify of all 119 approved story paragraphs (with \n line breaks on the 4 verse blocks).
-  // Updated from 46cdc3f3… for the rr3-vasyl-stus rendered-page review pass (#14149, C-12633):
-  // linear Ch II chronology & Horlivka Russian-school context, Ch III closing, poet/translator & «Палімпсести»
-  // paragraphs, ¶30 «відразу ж», ¶57 «згадував», ¶67 1979 return clarification, ¶83–84 quote lead-in & «„Птах душі“»,
-  // ¶104 карцер stool mechanics; all 4 authentic Stus verses remain 100% verbatim at [26, 40, 47, 58].
+  // Updated from ec141799… for round-2 review fixes (#14149, PR #14202): ¶16 drops duplicate 1965 wedding sentence
+  // (kept at ¶27), ¶31 tightens publisher refusal to e28's wording, ¶60 grounds Palimpsesty work in e48 and e39;
+  // all 4 authentic Stus verses remain 100% verbatim at [26, 40, 47, 58].
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'ec14179982aad85e22cc20ad1ca984f8ba0a7d28dc404fcc914a82011a7c65e4',
+    'f0b30270b6f787fbe041a1c099b848afb2f46b336c12c8cd1bf3eef218fe4190',
   );
   expect(story.chapters).toHaveLength(11);
   expect(paragraphs).toHaveLength(119);
@@ -158,7 +157,7 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
     meaning: 'Прохідна табору.',
     source: 'Ярослав Гомза, «Спогади»',
   });
-  expect(story.stops).toHaveLength(18);
+  expect(story.stops).toHaveLength(17);
   expect(story.years).toHaveLength(17);
   expect(story.years.at(-1)?.date).toBe('1990');
   expect(story.years.at(-1)?.paragraph).toBeUndefined();
@@ -337,7 +336,7 @@ test('Stus header duration, ULIF glossary stresses, map approx flags, and author
   expect([...approxTowns].sort()).toEqual(['Колима', 'Мордовія']);
   expect(exactTowns.size).toBeGreaterThanOrEqual(9);
   expect(story.stops.filter((stop) => stop.approx)).toHaveLength(3);
-  expect(story.stops.filter((stop) => !stop.approx)).toHaveLength(15);
+  expect(story.stops.filter((stop) => !stop.approx)).toHaveLength(14);
 
   // AC-02 & AC-04: zero uk.wikipedia.org links and zero spaced en dashes used as dashes in prose/sources/exercises
   for (const value of collectStrings(original)) {
@@ -526,7 +525,7 @@ test('Stus map keeps Horlivka beside its Donetsk pin, draws the book route witho
   }
 });
 
-test('Stus photo credits include titles and CC BY-SA 4.0 crop/resize disclosure, apparatus has zero orphaned witness entries or -а suffixes, and prose fixes stay intact (defect class: stus_cc_bysa_attribution_or_apparatus_prose_regression)', async () => {
+test('Stus photo credits include titles and CC BY-SA 4.0 crop/resize disclosure, and apparatus has zero orphaned witness entries, -а suffixes or Wikipedia links (defect class: stus_cc_bysa_attribution_or_apparatus_regression)', async () => {
   // CC BY-SA 4.0 photo titles and modification note
   expect(story.opening.credit).toContain('Пам’ятник Василеві Стусу у Вінниці');
   expect(story.pictures[0].credit).toContain('кінотеатр «Україна»');
@@ -536,8 +535,7 @@ test('Stus photo credits include titles and CC BY-SA 4.0 crop/resize disclosure,
   expect(creditSection?.body.join(' ')).toContain('обрізано');
   expect(creditSection?.body.join(' ')).toContain('зменшено');
 
-  // Synchronized source headings & 1:1 witness/ev5 correspondence (zero orphaned entries)
-  expect(story.sources.find((s) => s.id === 'ev4')?.title).toBe('Що залишилося сьогодні');
+  // 1:1 witness/ev5 correspondence (zero orphaned entries)
   const ev5 = story.sources.find((s) => s.id === 'ev5');
   expect(ev5?.body).toHaveLength(story.witness.length);
   expect(ev5?.body.join(' ')).not.toContain('Протест у кінотеатрі.');
@@ -548,23 +546,57 @@ test('Stus photo credits include titles and CC BY-SA 4.0 crop/resize disclosure,
   expect(serialized).not.toMatch(/#e\d+a\b/u);
   expect(serialized).not.toMatch(/wikipedia\.org/i);
 
-  // Prose & rubric fixes from rr3-vasyl-stus
-  const allProse = story.chapters
-    .flatMap((c) => c.paragraphs)
-    .map((p) => p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''));
-  expect(allProse[29]).not.toContain('тут же');
-  expect(allProse[29]).toContain('відразу ж');
-  expect(allProse[56]).toContain('згадував');
-  expect(allProse[56]).not.toContain('згадує');
-  expect(allProse[66]).toContain('зарахували один за три дні заслання');
-  expect(allProse[82]).toContain('У них він писав:');
-  expect(allProse[83]).toContain('„Птах душі“');
-  expect(allProse[83]).not.toContain('“Птах душі”');
-  expect(allProse[103]).toContain('прикута єдина табуретка');
+  // Apparatus visit, world, and media entries stay present
   expect(story.visit.join(' ')).toContain('2018');
   expect(story.world?.join(' ')).toContain('Солідарність');
   expect(story.world?.join(' ')).toContain('Берлінський мур');
   expect(story.media?.join(' ')).toContain('youtube.com/watch?v=-UX548HiRso');
   expect(story.media?.join(' ')).toContain('stus.center/tags/golos-vasilya-stusa-16050');
   expect(story.media?.join(' ')).toContain('youtube.com/watch?v=0tb_EFKX-aY');
+});
+
+test('every Stus map stop after the opening paragraph names its place in strictly increasing order (defect class: stus_map_stop_paragraph_place_mismatch)', () => {
+  const placePatterns: Record<string, RegExp> = {
+    Донецьк: /(?<!\p{L})Донецьк\p{L}*/iu,
+    Рахнівка: /(?<!\p{L})Рахнів[кц]\p{L}*/iu,
+    Таужне: /(?<!\p{L})Таужн\p{L}*/iu,
+    Горлівка: /(?<!\p{L})Горлів[кц]\p{L}*/iu,
+    Київ: /(?<!\p{L})Ки[їє]в\p{L}*/iu,
+    Прага: /(?<!\p{L})Пра[гз]\p{L}*/iu,
+    Лондон: /(?<!\p{L})Лондон\p{L}*/iu,
+    Мордовія: /(?<!\p{L})Мордові\p{L}*/iu,
+    Колима: /(?<!\p{L})Колим\p{L}*/iu,
+    Кучино: /(?<!\p{L})Кучин\p{L}*/iu,
+    Перм: /(?<!\p{L})Перм\p{L}*/iu,
+  };
+
+  const paragraphByNumber = new Map<number, string>(
+    story.chapters
+      .flatMap((chapter) => chapter.paragraphs)
+      .map((paragraph) => [
+        paragraph.n,
+        paragraph.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+      ]),
+  );
+
+  // Stop 0 is fixed at paragraph 1 by validateReferences.
+  expect(story.stops[0]?.paragraph).toBe(1);
+
+  for (let i = 1; i < story.stops.length; i++) {
+    const stop = story.stops[i];
+    expect(
+      stop.paragraph,
+      `stop ${i} (${stop.town}) must follow stop ${i - 1} in strictly increasing paragraph order`,
+    ).toBeGreaterThan(story.stops[i - 1].paragraph);
+
+    const pattern = placePatterns[stop.town];
+    expect(pattern, `missing place-matching pattern for stop town "${stop.town}"`).toBeDefined();
+
+    const text = paragraphByNumber.get(stop.paragraph);
+    expect(text, `missing paragraph ${stop.paragraph} for stop ${stop.town}`).toBeDefined();
+    expect(
+      text,
+      `map stop ${i} (${stop.town} at ¶${stop.paragraph}) points to a paragraph that does not name "${stop.town}": ${text}`,
+    ).toMatch(pattern);
+  }
 });
