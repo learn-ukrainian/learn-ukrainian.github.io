@@ -66,18 +66,27 @@ test('approved story, euphony corrections and source distinctions survive conver
   validateReferences(story);
   expect(story.chapters).toHaveLength(11);
   expect(paragraphs.map((p) => p.n)).toEqual(Array.from({ length: 92 }, (_, i) => i + 1));
-  // The staged 92 paragraphs with only the five approved grammar and euphony edits.
+  // The 92 paragraphs after approved euphony edits, rr-sirko-1 reader fixes, and Wikipedia removal.
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '47cb307f833ddb759ba10ff511296c8a9fae4e3a929437f5bac5866cc1340367',
+    '2f15deac051c7245974ed07ea3a6404c5d0547e408edf55a4c3f66edc9075f73',
   );
+  expect(prose[7]).toContain('воював разом із Богданом Хмельницьким');
+  expect(prose[13]).toContain('в оповіді про похорон Сірка');
   expect(prose[15]).toContain('із сотню років');
   expect(prose[26]).toContain('А Запорожжям взялися порядкувати вдвох.');
   expect(prose[31]).toContain('із жінки');
   expect(prose[54]).toContain('із шаблями');
   expect(prose[73]).toContain('із Сірком');
+  expect(prose[90]).toContain('права рука похованого');
+  expect(JSON.stringify(original)).not.toMatch(/wikipedia\.org|ochakiv\.mk\.ua/i);
   expect(story.unknown).toContain('історика XX століття Дмитра Дорошенка');
   expect(story.glossary).toHaveLength(18);
-  expect(story.stops).toHaveLength(51);
+  expect(story.stops).toHaveLength(47);
+  const stopKeys = story.stops.map((stop) => `${stop.date} · ${stop.town}`);
+  expect(new Set(stopKeys).size).toBe(story.stops.length);
+  expect(story.stops.map((stop) => stop.town)).not.toEqual(
+    expect.arrayContaining(['Місце народження', 'Родина', 'Запорожці']),
+  );
   expect(story.maps).toHaveLength(3);
   for (const stop of story.stops) {
     if (stop.pin >= 0) expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
@@ -149,8 +158,11 @@ test('a quotation after the story is missing from its own note or points to a di
       const quotes = [...stop.querySelectorAll('a[href^="#e"]')].filter((a) =>
         a.textContent.includes('«'),
       );
+      const citeTitles = [...stop.querySelectorAll('cite')].filter((c) =>
+        c.textContent.includes('«'),
+      );
       expect(quotes.length).toBeGreaterThan(0);
-      expect(stop.textContent.match(/«/gu)).toHaveLength(quotes.length);
+      expect(stop.textContent.match(/«/gu)).toHaveLength(quotes.length + citeTitles.length);
       for (const quote of quotes) {
         const target = quote.getAttribute('href')!;
         expect(quote.textContent).toMatch(/^«[^«»]+»$/u);
@@ -177,6 +189,7 @@ test('each story and people link opens its own evidence and the Crimea compariso
     expect(Array.from(sectionLinks, (a) => a.getAttribute('href'))).toEqual([
       '#years',
       '#family',
+      '#liudy',
       '#world',
       '#now',
       '#witness',
@@ -186,11 +199,20 @@ test('each story and people link opens its own evidence and the Crimea compariso
       const href = link.getAttribute('href')!;
       expect(doc.querySelectorAll(href), href).toHaveLength(1);
     }
-    const peopleRows = doc.querySelectorAll('#family li');
-    expect(peopleRows).toHaveLength(9);
+    expect(doc.querySelector('#family > summary')?.textContent).toBe('Рідні');
+    expect(doc.querySelectorAll('#family .tree a')).toHaveLength(5);
+    const familyAnchors = [...doc.querySelectorAll('#family a[href^="#ref-person"]')];
+    expect(familyAnchors.map((a) => a.textContent)).toEqual(['Л1', 'Л1', 'Л2']);
+    for (const anchor of familyAnchors) {
+      const evidence = doc.querySelector('#ev2 ' + anchor.getAttribute('href'))!;
+      expect(evidence.textContent).toMatch(/«|Сегеда/);
+    }
+    expect(doc.querySelector('#liudy')?.textContent).toBe('Люди в цій історії');
+    const peopleRows = doc.querySelectorAll('#liudy + ul li');
+    expect(peopleRows).toHaveLength(7);
     peopleRows.forEach((item, i) => {
       const anchor = item.querySelector('a')!;
-      expect(anchor.textContent).toBe('Л' + (i + 1));
+      expect(anchor.textContent).toBe('Л' + (i + 3));
       const evidence = doc.querySelector('#ev2 ' + anchor.getAttribute('href'))!;
       expect(evidence.querySelector('strong')?.textContent).toBe(
         anchor.textContent + '. ' + item.querySelector('strong')!.textContent,
