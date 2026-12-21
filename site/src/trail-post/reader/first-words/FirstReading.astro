@@ -33,32 +33,35 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
       <article class="tp-lesson-page">
         <header class="tp-lesson-header">
           <h1>{title}</h1>
-          <p>You need a pencil and two cards.</p>
+          <p>You’ll read five Ukrainian words and choose your seat in about 30 minutes.</p>
+          <div>You need a pencil, scrap paper and two cards. <button type="button" data-print>Print a practice sheet</button></div>
         </header>
         <div class="tp-reader">
           <section id="first">
             <h2>1 · Mom’s card</h2>
+            <p>Let’s make place cards for Mom and Dad before dinner.</p>
             <p>Listen to “mom” in Ukrainian. Say it back in two beats.</p>
             <Sound sound="mom" label="mom" />
             <details id="silent">
               <summary>No sound?</summary>
               <p>Leave this open for written clues. Start with the m in “map” and the vowel in “father”. Say that pair twice.</p>
             </details>
-            <p>Trace the pale letters. Try them on the back of a card.</p>
+            <p>Trace with your finger, then copy with your pencil on scrap paper.</p>
             <Pair start={0} />
-            <p>Start with <b lang="uk">м</b> and slide straight into <b lang="uk">а</b>. That’s one syllable, a beat with one vowel sound.</p>
+            <p>Slide from <b lang="uk">м</b> into <b lang="uk">а</b>. That’s one syllable, a beat with one vowel sound.</p>
             <div class="bare" lang="uk"><strong>м + а → ма</strong><br /><strong>ма · ма → ма́ма</strong></div>
-            <p>Give the first beat a little more weight. That’s what the mark above the vowel means.</p>
+            <p>The mark above the vowel tells you to give the first beat more weight.</p>
             <p><strong>Card 1</strong> · Print <b lang="uk">мама</b> (mom) without the mark.</p>
+            <p class="step-end">Your first word in Ukrainian! <a href="#second">Next step · 2 →</a></p>
           </section>
 
           <section id="second">
             <h2>2 · Dad’s card</h2>
-            <p>Listen to “dad” in Ukrainian. Do the two beats sound the same?</p>
+            <p>Listen to “dad” in Ukrainian. Do the beats match?</p>
             <Sound sound="dad" label="dad" />
             <Pair start={2} />
             <div class="bare" lang="uk"><strong>та · то → та́то</strong></div>
-            <p>The vowels change. Stress the first syllable and keep the final <b lang="uk">о</b> clear even on the lighter beat.</p>
+            <p>The vowels change. Stress the first beat and keep the final <b lang="uk">о</b> clear.</p>
             <p><strong>Card 2</strong> · Print <b lang="uk">тато</b> (dad). Put the two cards side by side.</p>
             <div class="question" data-choice="а">
               <h3>Which vowel comes twice on Mom’s card?</h3>
@@ -70,16 +73,20 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <p hidden data-hint>The plain oval ends Dad’s card. Look for the stroke on the right.</p>
               <p hidden data-right>Yes. Both beats in <b lang="uk">мама</b> (mom) use <b lang="uk">а</b>.</p>
             </div>
+            <small>Short class finish · Hold up each card and read it aloud.</small>
+            <p class="step-end">Both place cards are ready! <a href="#strip">Next step · 3 →</a></p>
           </section>
 
-          <section id="last-pair">
-            <h2>Two more sounds</h2>
-            <p>Listen for the middle sound in “here” and the last sound in “yes”.</p>
-            <div class="blend">
-              <div>Here<Sound sound="here" label="here" cue="Look for the middle letter in the next part." /></div>
-              <div>Yes<Sound sound="yes" label="yes" cue="Look for the ending in the next part." /></div>
+          <section id="strip">
+            <h2>3 · Two seats at the table</h2>
+            <div id="last-pair">
+              <p>Listen to the Ukrainian words for “here” and “yes”. Catch the middle sound in the first word and the last sound in the second.</p>
+              <div class="blend">
+                <Sound sound="here" label="here" showLabel="en" cue="Look for the letter with a tail below the line." />
+                <Sound sound="yes" label="yes" showLabel="en" cue="Look for the letter with two slants." />
+              </div>
+              <Pair start={4} />
             </div>
-            <Pair start={4} />
             <div class="question" data-choice="о">
               <h3>Which vowel ends Dad’s card?</h3>
               <div class="options">
@@ -89,22 +96,18 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <p hidden data-hint>Trace the last letter. It’s a loop with no tail.</p>
               <p hidden data-right>You found the <b lang="uk">о</b> in <b lang="uk">тато</b> (dad).</p>
             </div>
-          </section>
-
-          <section id="strip">
-            <h2>3 · Two seats at the table</h2>
             <p>Point beside you for “here” and across the table for “there”.</p>
             <div class="tabletop">
-              <div><i class="token striped"></i><strong lang="uk">тут</strong> · here<Sound sound="here" label="here" /></div>
-              <div><i class="token"></i><strong lang="uk">там</strong> · there<Sound sound="there" label="there" /></div>
+              <div><i class="token striped"></i><strong lang="uk">тут</strong> · here<Sound sound="here" label={words.here.print} showLabel="uk" /></div>
+              <div><i class="token"></i><strong lang="uk">там</strong> · there<Sound sound="there" label={words.there.print} showLabel="uk" /></div>
             </div>
             <p>In <b lang="uk">тут</b> (here), the same letter sits on both sides of <b lang="uk">у</b>.
               Read <b lang="uk">там</b> (there). Now change its last letter.</p>
             <p><strong lang="uk">там → так</strong> · there → yes</p>
-            <p>“Is that your seat?” Say “yes” in Ukrainian. Cover the word and print it on the back of a card.</p>
+            <p>Choose your seat. Point and say “here” or “there” in Ukrainian. Now cover the word for “yes” and print it on scrap paper.</p>
             <details><summary>Check your answer</summary>
               <p><b lang="uk">так</b> means “yes”. Keep <b lang="uk">та</b> and finish with <b lang="uk">к</b>.</p>
-              <Sound sound="yes" label="yes" />
+              <Sound sound="yes" label={words.yes.print} showLabel="uk" />
             </details>
             <div class="question" data-choice="там">
               <h3>Which word do you hear?</h3>
@@ -117,17 +120,23 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <p hidden data-hint-for="так">That’s “yes”. Change the last letter to the one that starts <b lang="uk">мама</b> (mom).</p>
               <p hidden data-right>Yes, <b lang="uk">там</b> means “there”. Point across the table.</p>
             </div>
-            <p>Read all five in a new order. Each starts with a capital.</p>
-            <div class="bare new-print" lang="uk"><b>Тато</b> · <b>Тут</b> · <b>Мама</b> · <b>Там</b> · <b>Так</b></div>
+            <p>Read aloud, then play the line. Same letters, now in a serif typeface with little feet. Each word starts with a capital.</p>
+            <div class="bare new-print" lang="uk"><b>Тато</b> · <b>Тут</b> · <b>Мама</b> · <b>Там</b> · <b>Так</b></div>
+            <Sound sound={['dad','here','mom','there','yes']} label="all five" showLabel="en" />
             <details><summary>Check the order</summary>
               <p>Dad · here · mom · there · yes. Each of the three short words has one vowel and one syllable.</p>
             </details>
+            <div class="finish">
+              <h3>Good place to stop</h3>
+              <p>You read five words in a new order! Keep your cards. Come back to type the seat words.</p>
+              <a href="#reply">Next step · 4 →</a>
+            </div>
           </section>
           <TableGame />
 
           <section id="first-try">
-            <h2>Two new words</h2>
-            <p>Try each word aloud before you listen. Then check how it sounds and what it means. No need to memorize it.</p>
+            <h2>6 · Two new words</h2>
+            <p>Try each word aloud, then listen to check. No need to memorize these.</p>
             <div class="blend">
               {firstTry.map(({ key, print, meaning }, i) => <div>
                 <strong lang="uk">{print}</strong>
@@ -141,11 +150,11 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               </div>)}
             </div>
             <div class="finish">
-              <h3>You just read five Ukrainian words!</h3>
-              <p>And you tried two new ones on your own. You already know 6 of the 33 letters in the Ukrainian alphabet.</p>
+              <h3>Look what six letters can do!</h3>
+              <p>You read five words, set the table and tried two new words on your own. You’ve met 6 of the 33 letters in the Ukrainian alphabet.</p>
+              <p>Keep your cards. Read them again before Lesson 2, when you’ll read a street sign and a drink label.</p>
             </div>
           </section>
-          <button type="button" data-print>Print a practice sheet</button>
           <div class="sheet">
             <h2>Practice sheet · A place at the table</h2>
             <p>Trace the pale letter, then print your own. Small letters start at the dotted line. Let the tail of <b lang="uk">у</b> hang below the bottom line.</p>
@@ -165,6 +174,8 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               <path d="M0 10 H760 M0 64 H760" stroke="#777" />
               <path d="M0 26 H760" stroke="#777" stroke-dasharray="4 4" />
             </svg>)}
+            <p>Read aloud. Circle “here” and underline “there”.</p>
+            <strong lang="uk">Там · Так · Тут</strong>
           </div>
 
           <section id="more">
@@ -175,10 +186,10 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
                 {strip.map(([key, card]) => <div>
                   <b lang="uk">{card.marked}</b> — {card.meaning}
                   <p>{card.example}</p>
-                  <Sound sound={key} label={card.meaning} />
+                  <Sound sound={key} label={card.print} showLabel="uk" />
                   {yabluko.filter(clip => clip.word === key).map(clip => <div>
-                    <small>From Yabluko</small>
-                    <Sound sound={key} label={card.meaning + ' in Yabluko'} alternate={clip} />
+                    <small>Another voice</small>
+                    <Sound sound={key} label={card.print} showLabel="uk" alternate={clip} />
                   </div>)}
                 </div>)}
               </div>
@@ -196,32 +207,34 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
             <h2>For teachers</h2>
             <details id="cues">
               <summary>Board and voice cues</summary>
-              <p>Give each reader a pencil and two cards. Sit partners side by side so they share the same “here”.
+              <p>Give each reader a pencil, scrap paper and two cards. Sit partners side by side so they share the same “here”.
                 Draw a striped circle nearby and a plain one across the table. Leave them in place.</p>
               <p>Read one cue at a time. Let everyone point or write before you show the answer.
                 With one device, pass it on after each word.</p>
               <p>1 · Mom’s card · <b lang="uk">ма́ма</b><br />
-                2 · Dad’s card · <b lang="uk">та́то</b><br />
-                Two more sounds · <b lang="uk">тут</b> · <b lang="uk">так</b></p>
-              <p>3 · Two seats at the table · <b lang="uk">там</b><br />
+                2 · Dad’s card · <b lang="uk">та́то</b></p>
+              <p><strong>Short class finish</strong> · Have each reader hold up both cards and read them aloud. Collect the cards for step 3.</p>
+              <p>3 · Two seats at the table · <b lang="uk">тут</b> · <b lang="uk">так</b>, then <b lang="uk">там</b><br />
                 Board · <b lang="uk">Тато · Тут · Мама · Там · Так</b></p>
-              <p>Pause here if you want two sittings. <a href="#reply">4 · Back at the table</a> starts with a seat choice.
-                One partner points across, the other names the seat. Switch roles for typing.</p>
-              <p>5 · Final check · <b lang="uk">там</b>, then <b lang="uk">тут</b>. Dictate <b lang="uk">та́то</b>, then <b lang="uk">ма́ма</b>.<br />
+              <p><a href="#reply">4 · Type two words</a> · One partner points, the other types. Switch roles. Without a device, draw the six keys on paper and tap them.</p>
+              <p>5 · Set the table · <b lang="uk">там</b>, then <b lang="uk">тут</b>. Dictate <b lang="uk">та́то</b>, then <b lang="uk">ма́ма</b>.<br />
                 Board · <b lang="uk">Мама · Там</b><br /><b lang="uk">Тато · Тут</b></p>
-              <p>For the two new words, show only the print. Wait for each reader to try before playing the checks.</p>
+              <p>6 · Two new words · Show only the print. Wait for each reader to try before playing the checks.</p>
             </details>
             <details>
               <summary>Answer key</summary>
               <ol>
                 <li>Mom · <b lang="uk">ма́ма</b> has the same vowel twice.</li>
-                <li>Dad · <b lang="uk">та́то</b> has <b lang="uk">о</b> as its second vowel. Compare it with the tail on <b lang="uk">у</b>.</li>
-                <li>Listen for <b lang="uk">там</b> (there). Board order · dad, here, mom, there, yes.</li>
-                <li>Choose <b lang="uk">там</b> (there). Type <b lang="uk">тут</b> (here), then <b lang="uk">там</b> (there).
+                <li>Dad · <b lang="uk">та́то</b> ends with a different vowel from the first.</li>
+                <li>Dad’s last vowel is <b lang="uk">о</b>, a loop without the tail on <b lang="uk">у</b>.
+                  Listen for <b lang="uk">там</b> (there). Board order · dad, here, mom, there, yes.</li>
+                <li>Type <b lang="uk">тут</b> (here), then <b lang="uk">там</b> (there).
                   Optional handwriting · dad, then mom.</li>
                 <li>Plain, then striped. Mom sits across from you. Dad sits beside you.
                   The final answer is <b lang="uk">так</b> (yes).</li>
+                <li>Check each new word with its recording and meaning in step 6.</li>
               </ol>
+              <p>Practice sheet · Circle <b lang="uk">Тут</b> (here). Underline <b lang="uk">Там</b> (there).</p>
             </details>
           </section>
           <section id="sources">

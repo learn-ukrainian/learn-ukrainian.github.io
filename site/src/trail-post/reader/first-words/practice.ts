@@ -7,22 +7,28 @@ document.querySelector<HTMLButtonElement>('[data-print]')!.onclick = () => windo
 
 let playing: HTMLAudioElement | undefined;
 for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
-  const voice = box.querySelector('audio')!;
+  const clips = box.querySelectorAll('audio');
   const status = box.querySelector<HTMLElement>('.audio-status')!;
   for (const button of box.querySelectorAll<HTMLButtonElement>('[data-speed]')) {
-    button.addEventListener('click', async () => {
+    button.addEventListener('click', () => {
       status.textContent = '';
-      playing?.pause();
-      playing = voice;
-      voice.currentTime = 0;
-      voice.playbackRate = Number(button.dataset.speed);
-      try {
-        await voice.play();
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-        status.textContent = 'Audio unavailable. Use the written clues.';
-        document.querySelector<HTMLDetailsElement>('#silent')!.open = true;
+      if (playing) {
+        playing.onended = null;
+        playing.pause();
       }
+      function playClip(index: number) {
+        const voice = clips[index];
+        playing = voice;
+        voice.currentTime = 0;
+        voice.playbackRate = Number(button.dataset.speed);
+        voice.onended = index + 1 < clips.length ? () => playClip(index + 1) : null;
+        voice.play().catch(error => {
+          if (playing !== voice || error.name === 'AbortError') return;
+          status.textContent = 'Audio unavailable. Use the written clues.';
+          document.querySelector<HTMLDetailsElement>('#silent')!.open = true;
+        });
+      }
+      playClip(0);
     });
   }
 }

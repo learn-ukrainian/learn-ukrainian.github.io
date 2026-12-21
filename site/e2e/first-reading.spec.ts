@@ -47,7 +47,20 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('data-first-reading', 'a1-m01-03');
     const welcome = page.locator('main header');
-    await expect(welcome.locator('p')).toHaveText('You need a pencil and two cards.');
+    await expect(welcome.locator('p')).toHaveText(/five Ukrainian words.*choose your seat.*30 minutes/);
+    await expect(welcome).toContainText('a pencil, scrap paper and two cards');
+    await expect(welcome.getByRole('button', { name: 'Print a practice sheet' })).toBeVisible();
+    await expect(page.locator('#second small')).toContainText('Short class finish');
+    await expect(page.locator('#strip .finish')).toContainText('Good place to stop');
+    const steps = ['first', 'second', 'strip', 'reply', 'final', 'first-try'];
+    for (const [i, id] of steps.entries()) {
+      const step = page.locator('#' + id);
+      await expect(step.locator('h2')).toHaveText(new RegExp('^' + (i + 1) + ' · '));
+      if (i + 1 < steps.length) {
+        await step.getByRole('link', { name: 'Next step' }).click();
+        await expect(page.locator(':target')).toHaveId(steps[i + 1]);
+      }
+    }
     expect(await welcome.innerText()).not.toMatch(/\p{Script=Cyrillic}/u);
     await expect(page.locator('body')).not.toContainText(/Unpublished draft|GPT-|Claude Opus/);
     for (const id of ['first', 'second', 'last-pair']) {
@@ -59,9 +72,13 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('iframe')).toHaveCount(0);
     await expect(page.locator('#handwriting .question').first()).toBeHidden();
     await expect(page.locator('.listen a')).toHaveCount(0);
+    await expect(page.locator('#strip .tabletop [data-speed="1"]')).toHaveText(['Play тут', 'Play там']);
+    await expect(page.locator('#cards small')).toHaveText(['Another voice', 'Another voice']);
     for (const play of await page.locator('[data-speed="1"]').all()) {
-      await expect(play).toHaveText('Play');
-      await expect(play).toHaveAttribute('aria-label', /^Play /);
+      const visibleLabel = (await play.textContent())!.trim();
+      expect(visibleLabel).toMatch(/^Play( |$)/);
+      expect(await play.getAttribute('aria-label')).toMatch(/^Play /);
+      expect(await play.getAttribute('aria-label')).toContain(visibleLabel);
     }
     for (const choice of await page.locator('[data-answer]').all()) {
       await expect(choice).toHaveText(/^[амтоук]+$/u);
@@ -82,6 +99,7 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('#cues + details ol')).toContainText('The final answer is так (yes)');
     await expect(page.locator('#cues + details ol')).toBeHidden();
     expect(await page.locator('body').textContent()).not.toMatch(/vowel\.ма/u);
+    await expect(page.locator('#reply')).not.toContainText(/\.(macOS|Android)/);
     const typefaces = await page.locator('p.new-print [lang=uk]').evaluateAll(
       labels => labels.map(label => getComputedStyle(label).fontFamily),
     );
@@ -106,6 +124,9 @@ test.describe('A1 first reading in isolation', () => {
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map(v => v.id)).toEqual([]);
     }
+    // The six physical key mappings must wrap even on a narrow phone.
+    await page.setViewportSize({ width: 320, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 
   test('wrong endings, fixed seat choices and mixed-script typing get a fresh attempt', async ({ page }) => {
@@ -160,19 +181,28 @@ test.describe('A1 first reading in isolation', () => {
     await typing.locator('[data-erase]').click();
     await expect(typing.locator('input')).toHaveValue('та');
     await expect(typing.locator('[data-change]')).toBeHidden();
-    const seat = page.locator('#reply [data-choice=there]');
-    await seat.locator('[data-answer=here]').press('Enter');
+    const seat = page.locator('#strip [data-choice="там"]');
+    await seat.locator('[data-answer="тут"]').press('Enter');
     await expect(seat.locator('.correct')).toHaveCount(0);
-    await expect(seat.locator('[data-result]')).toContainText('ending in м');
-    await seat.locator('[data-answer=there]').press('Enter');
-    await expect(seat.locator('[data-result]')).toContainText('Take your seat');
+    await expect(seat.locator('[data-result]')).toContainText('first sound in мама');
+    await seat.locator('[data-answer="там"]').press('Enter');
+    await expect(seat.locator('[data-result]')).toContainText('Point across the table');
     await expect(seat.locator('details')).toHaveCount(0);
+    await expect(page.locator('#reply [data-choice]:not(details *)')).toHaveCount(0);
+    await expect(typing.locator('#key-gaps')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 900 });
+    for (const key of await typing.locator('[data-key]').all()) {
+      const box = (await key.boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(52);
+    }
     await expect(page.locator('#first-try .finish')).toContainText('6 of the 33 letters');
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('#first')).toBeHidden();
     await expect(page.locator('.sheet svg:visible')).toHaveCount(8);
     await expect(page.locator('.sheet svg:visible [stroke-dasharray]')).toHaveCount(8);
     await expect(page.locator('.sheet text')).toHaveText(['А', 'М', 'Т', 'О', 'У', 'К']);
+    await expect(page.locator('.sheet strong')).toHaveText('Там · Так · Тут');
+    await expect(page.locator('[data-print]')).toBeHidden();
   });
 
   test('local audio plays at both speeds and a broken clip leaves its written cue usable', async ({ page }) => {
@@ -214,11 +244,40 @@ test.describe('A1 first reading in isolation', () => {
       const src = await model.evaluate((audio: HTMLAudioElement) => audio.currentSrc);
       expect(Buffer.from(src.split(',')[1], 'base64')).toEqual(readFileSync('src/trail-post/reader/first-words/voice/' + key + '.mp3'));
     }
+    // A row can look correct while the player skips, reorders or leaks a word from another row.
+    for (const [label, order] of [
+      ['all five', ['dad', 'here', 'mom', 'there', 'yes']],
+      ['row 1', ['mom', 'there']],
+      ['row 2', ['dad', 'here']],
+    ] as const) {
+      const play = offline.getByRole('button', { name: 'Play ' + label, exact: true });
+      const row = offline.locator('[data-listen]').filter({ has: play });
+      const completed = await row.evaluateHandle(box => {
+        const clips: string[] = [];
+        box.addEventListener('ended', event => {
+          const audio = event.target as HTMLAudioElement;
+          clips.push(audio.currentSrc.split(',')[1]);
+        }, true);
+        return clips;
+      });
+      await play.click();
+      await expect(row.locator('audio').last()).toHaveJSProperty('ended', true);
+      const played = await completed.jsonValue();
+      await completed.dispose();
+      expect(played.map(src => createHash('sha256').update(Buffer.from(src, 'base64')).digest('hex')))
+        .toEqual(order.map(key => createHash('sha256')
+          .update(readFileSync('src/trail-post/reader/first-words/voice/' + key + '.mp3')).digest('hex')));
+    }
+    const line = offline.locator('[data-listen]').filter({ hasText: 'Play all five' });
+    await line.locator('[data-speed="0.75"]').click();
+    await expect.poll(() => line.locator('audio').first().evaluate((audio: HTMLAudioElement) =>
+      !audio.paused && audio.playbackRate)).toBe(0.75);
     for (const speed of [0.75, 1]) {
       await worked.locator('[data-speed="' + speed + '"]').click();
       await expect.poll(() => clip.evaluate((audio: HTMLAudioElement) =>
         audio.currentTime > 0 && audio.playbackRate)).toBe(speed);
     }
+    await expect(line.locator('audio').first()).toHaveJSProperty('paused', true);
     await expect(worked.locator('.correct')).toHaveCount(0);
     const audio = await offline.locator('audio').evaluateAll(async nodes => {
       const sources = [...new Set(nodes.map(node => (node as HTMLAudioElement).src))];

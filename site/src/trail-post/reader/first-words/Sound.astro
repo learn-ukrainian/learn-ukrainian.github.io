@@ -1,19 +1,30 @@
 ---
 import type { Clip, Sound } from './lesson';
 
-interface Props { sound: Sound; label: string; cue?: string; cueLang?: string; alternate?: Clip }
-const { sound, label, cue, cueLang, alternate } = Astro.props;
+interface Props {
+  sound: Sound | Sound[];
+  label: string;
+  showLabel?: 'uk' | 'en';
+  cue?: string;
+  cueLang?: string;
+  alternate?: Clip;
+}
+const { sound, label, showLabel, cue, cueLang, alternate } = Astro.props;
+const accessibleLabel = alternate ? label + ' in Yabluko' : label;
 const recordings = import.meta.glob<string>('./voice/*.mp3', {
   eager: true, query: '?url&no-inline', import: 'default',
 });
-const url = alternate?.clip ?? recordings['./voice/' + sound + '.mp3'];
-if (!url) throw new Error('Missing first reading recording: ' + sound);
+const urls = (Array.isArray(sound) ? sound : [sound]).map(key => {
+  const url = alternate?.clip ?? recordings['./voice/' + key + '.mp3'];
+  if (!url) throw new Error('Missing first reading recording: ' + key);
+  return url;
+});
 ---
 <div class="listen" data-listen>
-  <audio preload="none" src={url}></audio>
+  {urls.map(url => <audio preload="none" src={url}></audio>)}
   <div class="speeds">
-    <button type="button" data-speed="1" aria-label={'Play ' + label}>Play</button>
-    <button type="button" data-speed="0.75" aria-label={'Slower ' + label}>Slower</button>
+    <button type="button" data-speed="1" aria-label={'Play ' + accessibleLabel}>Play{showLabel && <span lang={showLabel}>{' ' + label}</span>}</button>
+    <button type="button" data-speed="0.75" aria-label={'Slower ' + accessibleLabel}>Slower</button>
   </div>
   <span class="audio-status" role="status"></span>
   {cue && <p class="silent-cue" lang={cueLang}>{cue}</p>}
