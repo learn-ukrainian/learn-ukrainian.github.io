@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { afterAll, expect, test } from 'vitest';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
 import { catalog, imagesFor } from '../../src/trail-post/bio/catalog';
+import { renderBiographyMarkdown } from '../../src/trail-post/bio/markdown';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
 import original from '../../src/data/bio/entries/vasyl-stus/entry.json';
@@ -22,6 +23,32 @@ function parseHtml(html: string) {
   windows.push(window);
   window.document.write(html);
   return window.document;
+}
+
+const textWindow = new Window();
+windows.push(textWindow);
+
+function plainText(html: string): string {
+  textWindow.document.body.innerHTML = html;
+  textWindow.document.body
+    .querySelectorAll('script, style, template')
+    .forEach((node) => node.remove());
+  return textWindow.document.body.textContent ?? '';
+}
+
+function collectStrings(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(collectStrings);
+  if (value !== null && typeof value === 'object') {
+    return Object.values(value).flatMap(collectStrings);
+  }
+  return [];
+}
+
+function isUkrainianWikipediaUrl(rawUrl: string): boolean {
+  if (!URL.canParse(rawUrl, 'https://example.invalid')) return false;
+  const host = new URL(rawUrl, 'https://example.invalid').hostname.toLowerCase();
+  return host === 'uk.wikipedia.org' || host.endsWith('.uk.wikipedia.org');
 }
 
 afterAll(async () => {
@@ -106,15 +133,18 @@ test('Danylo closing link names the next published biography in series order wit
   expect(contentsLinks[0].getAttribute('href')).toBe(expectedHref);
 });
 
-test('Vasyl Stus story prose, verse structure, evidence links and glossary indices cannot drift from the approved text', () => {
+test('Vasyl Stus story prose, verse structure, evidence links and glossary indices cannot drift from the approved text (defect class: stus_story_prose_or_structure_drift)', () => {
   validateReferences(story);
   const paragraphs = story.chapters.flatMap((chapter) => chapter.paragraphs);
   const prose = paragraphs.map((paragraph) =>
     paragraph.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
   // SHA-256 of JSON.stringify of all 118 approved story paragraphs (with \n line breaks on the 4 verse blocks).
+  // Updated from df42a35a… solely for 5 Правопис 2019 punctuation fixes (#14149 AC-02, zero words or verses altered):
+  // - p.10, p.21, p.98: removed trailing period after inline direct speech ending in «!» (§ 167, I, п. 2);
+  // - p.15, p.86: replaced spaced en dash «–» with em dash «—» (§ 161).
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'df42a35ad915ac6c6fa977325cd5f317cfa2d41af787cabc7ce46c54bb87177c',
+    '46cdc3f3c3072d37bd0eb951218f426325c00506de96501b1d693a6bbdbda6a4',
   );
   expect(story.chapters).toHaveLength(11);
   expect(paragraphs).toHaveLength(118);
@@ -122,8 +152,8 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
     [26, 40, 47, 58],
   );
   expect(story.glossary).toHaveLength(12);
-  expect(story.glossary.find((entry) => entry.word === 'вахта')).toEqual({
-    word: 'вахта',
+  expect(story.glossary.find((entry) => entry.word === 'ва\u0301хта')).toEqual({
+    word: 'ва\u0301хта',
     meaning: 'Прохідна табору.',
     source: 'Ярослав Гомза, «Спогади»',
   });
@@ -139,6 +169,195 @@ test('Vasyl Stus story prose, verse structure, evidence links and glossary indic
   expect(story.witness).toHaveLength(6);
   expect(story.sources).toHaveLength(11);
   expect(story.era).toBe('madder');
+});
+
+test('Stus notes have no numbering gaps, misplaced clarifications or broken nested quotations (defect class: stus_notes_numbering_or_nested_quote_corruption)', async () => {
+  const route = getStaticPaths().find(({ params }) => params.person === 'vasyl-stus')!;
+  const container = await AstroContainer.create();
+  const doc = parseHtml(await container.renderToString(PersonPage, { props: route.props }));
+  const notes = (section: string) =>
+    [...doc.querySelectorAll(`#${section} p[id]`)].map((note) => [
+      note.id,
+      note.querySelector('strong')?.textContent,
+    ]);
+  expect(notes('ev1')).toEqual(Array.from({ length: 91 }, (_, i) => [`e${i + 1}`, `${i + 1}.`]));
+  expect(notes('ev8')).toEqual([22, 29, 44, 66, 69, 82, 87, 88].map((n) => [`e${n}a`, `${n}а.`]));
+  expect(doc.querySelector('#ev1 blockquote')).toBeNull();
+  for (const block of doc.querySelectorAll('#sources p, #sources td')) {
+    // A complete excerpt may contain quoted words, but never a second pair of guillemets.
+    const outside = block.textContent.replace(/«(?:[^«»„“”"]|„[^«»„“”"]+“)+»/gu, '');
+    expect(outside, block.id).not.toMatch(/[«»„“”]/u);
+  }
+  expect(doc.querySelector('#e10')?.textContent).toContain('«Не одлюби свою тривогу ранню» · ЕСУ');
+});
+
+test('Stus HTML and Markdown do not leak editorial labels, source codes, record IDs or file names (defect class: stus_pipeline_note_or_store_id_leak)', async () => {
+  const route = getStaticPaths().find(({ params }) => params.person === 'vasyl-stus')!;
+  const container = await AstroContainer.create();
+  const doc = parseHtml(await container.renderToString(PersonPage, { props: route.props }));
+  // Keep table cells and paragraphs separate even where Astro emits adjacent tags.
+  for (const block of doc.querySelectorAll('p, li, th, td, summary, h2, h3')) {
+    block.before('\n');
+    block.after('\n');
+  }
+  const markdown = renderBiographyMarkdown(route.props.story);
+
+  function leaks(rendered: string) {
+    // Link destinations can contain filenames. Check the visible labels, outside quotations.
+    const text = rendered
+      .replace(/\]\(https?:\/\/\S+\)/g, ']')
+      .replace(/«(?:[^«»\n]|«[^«»\n]*»)*»|“[^”\n]*”|"[^"\n]*"/g, '…')
+      .replaceAll('|', '\n')
+      .replace(/[*`]/g, '');
+    const labels =
+      /(?<!\p{L})(?:[Дд]оказ(?:и|у|і|ів|ах)?\s+\d+|[ЗДРМЦ]\d+)(?!\p{L})|^[ \t]*(?:Докази[ \t]*$|Л\.(?![ \t]*\p{Lu}))/gmu;
+    // Allow initials, page numbers, in-word apostrophes and the conjunction in "А, втім".
+    // А, В, І, О and У are also ordinary words.
+    const codes =
+      /(?<![\p{L}\d])(?!А,[ \t]+\p{Ll})(?:УП|[БДМСНГШП]|[АВІОУ](?=[,.]|[ \t]+(?:0\d{3}|—|і |та |підтверджує|дає)|[ \t]*$))(?![\p{L}\d]|['’]\p{L}|\.[ \t]*[\p{Lu}\d])/gmu;
+    const records =
+      /[a-f0-9]{8}_c\d+|\d+-klas-[\w-]+|ukrlib-[\w-]+|[\w.-]+\.pdf|запис\s+\d{6,}|(?<!\d)0\d{3}(?!\d)|[Бб]ібліотечні записи/gu;
+    const editing =
+      /[Вв]ідкрито звичайну сторінку|повторно відкрит|наданою архівною копією|в оповіді скорочено|епізод перенесено/gu;
+    return [labels, codes, records, editing].flatMap((pattern) =>
+      Array.from(text.matchAll(pattern), (match) => match[0].trim()),
+    );
+  }
+
+  expect(leaks('В. Овсієнко, ч. 1, п. 6, 1985 р. С. 5. «А 0378, Б, Доказ 3»')).toEqual([]);
+  expect(leaks('П’ять років. Б’ють у дзвін. М’яч. А, втім, ні.')).toEqual([]);
+  expect(leaks("П'ять років. Б'ють у дзвін. М'яч.")).toEqual([]);
+  expect(leaks('А, Б, УП.')).toEqual(['А', 'Б', 'УП']);
+  expect(leaks('| Рік | Докази |\n**З8.** Б, Д, А 0378.')).toEqual([
+    'Докази',
+    'З8',
+    'Б',
+    'Д',
+    'А',
+    '0378',
+  ]);
+  for (const [format, text] of Object.entries({ html: doc.body.textContent, markdown })) {
+    expect(text).toContain('Основні джерела');
+    expect.soft(leaks(text), format).toEqual([]);
+  }
+});
+
+test('Stus «Після розповіді» provides three open Danylo-model stops with resolved anchors, no recall reveal, and an accurate memo-vs-eyewitness distinction (defect class: stus_after_story_recall_reveal_or_memo_misrepresentation)', async () => {
+  expect(story.exercises).toHaveLength(6);
+  const route = getStaticPaths().find(({ params }) => params.person === 'vasyl-stus')!;
+  const container = await AstroContainer.create();
+  const doc = parseHtml(await container.renderToString(PersonPage, { props: route.props }));
+  const exRoot = doc.querySelector('.exercises');
+  expect(exRoot).not.toBeNull();
+  expect(exRoot!.querySelector('p.lede')?.textContent).toContain('Правильних відповідей тут немає');
+  expect(exRoot!.querySelector('nav[aria-label="Три зупинки"]')).not.toBeNull();
+  const sections = [...exRoot!.querySelectorAll('section[id]')];
+  expect(sections.map((section) => section.id)).toEqual(['kuchyno', 'kino', 'dvoie']);
+  expect(exRoot!.querySelector('footer')).not.toBeNull();
+  for (const link of exRoot!.querySelectorAll('a[href^="#"]')) {
+    const targetId = link.getAttribute('href')!.slice(1);
+    expect(doc.getElementById(targetId), `dangling anchor #${targetId}`).not.toBeNull();
+  }
+
+  for (const control of exRoot!.querySelectorAll('[aria-controls]')) {
+    const targetId = control.getAttribute('aria-controls')!;
+    expect(doc.getElementById(targetId), `dangling aria-controls #${targetId}`).not.toBeNull();
+  }
+
+  // AC-01 regression (defect class: stus_after_story_answer_or_reveal_panel): the entire
+  // «Після розповіді» section (all three stops, not only Stop 2) must stay open interpretive
+  // reflection with zero data-reveal toggles, zero .answer panels, and zero [data-choices]
+  // click-to-reveal answer groups.
+  expect(exRoot!.querySelectorAll('[data-reveal], .answer, [data-choices]')).toHaveLength(0);
+  expect(story.exercises!.join('\n')).not.toMatch(
+    /\bdata-reveal\b|\bdata-choices\b|\bclass="[^"]*\banswer\b/i,
+  );
+
+  const kino = exRoot!.querySelector('section#kino');
+  expect(kino).not.toBeNull();
+  expect(kino!.querySelector('p.coda')?.textContent).toContain(
+    'систематичне порушення норм поведінки',
+  );
+
+  // F2 regression (defect class: stus_stop2_memo_omission_misrepresentation): Stop 2 must reflect
+  // that Stus's 7 September 1965 memo recounts his intervention and summarizes what he said,
+  // contrasting that with Kotsiubynska's eyewitness account of how he spoke and reacted in the hall.
+  const memoNote = kino!.querySelector('#c-n0')?.textContent ?? '';
+  const eyewitnessNote = kino!.querySelector('#c-n1')?.textContent ?? '';
+  expect(memoNote).not.toMatch(/про власні вигуки[^.]*не йдеться/i);
+  expect(memoNote).toContain('виступив у залі');
+  expect(memoNote).toContain('переказує зміст сказаного');
+  expect(eyewitnessNote).toContain('як саме він говорив');
+  expect(eyewitnessNote).toContain('тремтів');
+
+  // Stop 3 (#dvoie) regression (defect class: stus_stop3_answer_panel_regression): Stop 3 pairs
+  // the two-period tabs with open [data-pick="d"] reflection cards and notes (zero .answer panels).
+  const dvoie = exRoot!.querySelector('section#dvoie');
+  expect(dvoie).not.toBeNull();
+  expect(dvoie!.querySelectorAll('[data-tabs] [role="tab"]')).toHaveLength(2);
+  expect(dvoie!.querySelectorAll('[data-pick="d"] .card')).toHaveLength(3);
+  expect(dvoie!.querySelectorAll('[data-pick="d"] .note')).toHaveLength(3);
+  expect(dvoie!.querySelector('#d-after')).not.toBeNull();
+  expect(dvoie!.querySelector('p.coda')?.textContent).toContain('«Це тато»');
+});
+
+test('Stus header duration, ULIF glossary stresses, map approx flags, and authoritative non-Wikipedia sources meet the series bar (defect class: stus_series_metadata_or_source_regression)', () => {
+  // AC-04: reading time in duration
+  expect(story.duration).toMatch(/^\d+ частин · ≈ \d+ хв читання$/);
+
+  // AC-04: all 12 glossary headwords carry ULIF-verified U+0301 stress
+  expect(story.glossary.map((item) => item.word)).toEqual([
+    'навшпи\u0301ньки',
+    'ке\u0301лія',
+    'сльота\u0301вий',
+    'тру\u0301тень',
+    'бла\u0301говість',
+    'клопота\u0301ння',
+    'дисиде\u0301нт',
+    'на\u0301ри',
+    'стри\u0301жень',
+    'домови\u0301на',
+    'ві\u0301ко',
+    'ва\u0301хта',
+  ]);
+
+  // AC-04: named towns/cities use approx: false; only regional pins (Мордовія, Колима) use approx: true
+  const approxTowns = new Set(story.stops.filter((stop) => stop.approx).map((stop) => stop.town));
+  const exactTowns = new Set(story.stops.filter((stop) => !stop.approx).map((stop) => stop.town));
+  expect([...approxTowns].sort()).toEqual(['Колима', 'Мордовія']);
+  expect(exactTowns.size).toBeGreaterThanOrEqual(9);
+  expect(story.stops.filter((stop) => stop.approx)).toHaveLength(10);
+  expect(story.stops.filter((stop) => !stop.approx)).toHaveLength(28);
+
+  // AC-02 & AC-04: zero uk.wikipedia.org links and zero spaced en dashes used as dashes in prose/sources/exercises
+  for (const value of collectStrings(original)) {
+    for (const rawUrl of value.match(/(?:https?:)?\/\/[^\s"'<>)]+/gi) ?? []) {
+      expect(isUkrainianWikipediaUrl(rawUrl), rawUrl).toBe(false);
+    }
+    if (value.includes('<')) {
+      textWindow.document.body.innerHTML = value;
+      for (const anchor of textWindow.document.body.querySelectorAll('a[href]')) {
+        const href = anchor.getAttribute('href') ?? '';
+        expect(isUkrainianWikipediaUrl(href), href).toBe(false);
+      }
+    }
+  }
+  const proseTexts = story.chapters.flatMap((ch) =>
+    ch.paragraphs.map((p) =>
+      p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+    ),
+  );
+  for (const text of proseTexts) {
+    expect(text).not.toContain(' – ');
+    expect(text).not.toMatch(/[!?…]»\./);
+  }
+  for (const section of story.sources) {
+    for (const block of section.body) {
+      const visible = plainText(block);
+      expect(visible, section.id).not.toContain(' – ');
+      expect(visible, section.id).not.toMatch(/[\u0400-\u04ff]['`][\u0400-\u04ff]/);
+    }
+  }
 });
 
 test('optional reader schema guards reject dangling evidenceRefs, dual evidence modes and half-linked year rows', () => {

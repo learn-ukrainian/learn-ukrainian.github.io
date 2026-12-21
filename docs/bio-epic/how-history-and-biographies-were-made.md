@@ -170,6 +170,25 @@ Every period below cites at least one commit that resolves on `main`.
    owner the captures and report for that exact revision. Wait for explicit approval
    before production rollout.
 
+### Independent reader review after publication
+
+*Added 2026-12-21.* After an outside reader's review of the published series found problems
+— quiz-style «Після розповіді», missing stress marks, and duplicated apparatus — that the
+in-pipeline reviews had passed, each live biography gets a separate reader review after
+deployment.
+
+- **When.** Every time a biography goes live or changes live, after the Pages deploy,
+  review both the live page and its Markdown (`.md`) version.
+- **Who.** A Gemini Neon reader with web access and only the tutor instruction set (kept
+  outside this repository). The reader receives no project brief, plans, rules, or review
+  history, so it reads like an outside reader, and compares the page with the series
+  exemplar (Danylo Romanovych).
+- **What it looks at.** The story, «Після розповіді» (open questions, not recall checks),
+  the glossary stress marks, the sources apparatus, and leftover export text.
+- **What happens to findings.** Each finding goes on the biography's issue and is fixed
+  like any other finding. A finding that repeats across pages goes into the writer brief
+  and, where it can be checked mechanically, into the series check.
+
 ## Verification Notes
 
 - Every commit SHA above can be verified on `main` with `git cat-file -e <sha>` and

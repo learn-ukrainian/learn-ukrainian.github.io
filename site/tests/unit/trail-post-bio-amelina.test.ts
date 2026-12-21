@@ -78,11 +78,14 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
   expect(digest(prose)).toBe('20fe4c253337d78e85d87f1d4e6c6e5e8d0f84e070ec5c919f0105bae9f8b454');
-  expect(digest(paragraphs.map((p) => p.evidence))).toBe(
-    '653a4effa10035b50ba617edd5e37a785b0be1771fab58a37747d689df44c7f6',
+  expect(paragraphs.every((p) => p.evidence === undefined && Boolean(p.evidenceRefs?.length))).toBe(
+    true,
   );
   expect(prose[20]).toContain('Його батьки були полонізованими євреями.');
-  expect(paragraphs[20].evidence).toContain('«були полонізованими євреями»');
+  const ev1 = story.sources.find((source) => source.id === 'ev1')!;
+  expect(ev1.body.find((block) => block.includes('id="e21"'))).toContain(
+    'Родина Лемів мала єврейське коріння',
+  );
   expect(story.glossary).toHaveLength(17);
   expect(digest(story.glossary)).toBe(
     'b814dc599574918f490f51476dd05772dc977982324c9fe5987d47ab997437b8',
@@ -114,22 +117,17 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
     expect(
       Array.from(open.querySelectorAll('a[href^="#ref"]'), (link) => link.getAttribute('href')),
     ).toEqual(
-      [1, 6, 6, 6, 6, 15, 1, 6, 13, 17, 1, 16, 3, 8, 9, 10, 9, 8, 2, 14, 13, 11].map(
+      [1, 6, 6, 6, 6, 20, 1, 6, 13, 24, 17, 27, 1, 23, 3, 8, 9, 10, 9, 8, 2, 14, 13, 11].map(
         (n) => '#ref' + n,
       ),
     );
-    const definitions = doc.querySelectorAll('#lex li');
-    expect(definitions).toHaveLength(17);
-    for (const [i, definition] of Array.from(definitions).entries()) {
-      const { word, meaning, source } = story.glossary[i];
-      expect(definition.textContent).toBe(word + ' — ' + meaning + ' ' + source);
-    }
+    expect(doc.querySelector('#lex')).toBeNull();
     expect(doc.querySelector('img[src="amelina.webp"]')?.getAttribute('alt')).toContain(
       'Вікторії Амеліної',
     );
     for (const text of [open.textContent, questions]) {
       expect(text).toContain('Софією Челяк');
-      expect(text).not.toMatch(/(?<!\p{L})[АБВГҐДЕЄЖЗИІЇЙКЛМНО](?!\p{L})/u);
+      expect(text).not.toMatch(/(?<!\p{L})[АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТФХЦ](?!\p{L})/u);
     }
     for (const text of [html, markdown]) {
       expect(text).not.toMatch(
@@ -162,10 +160,10 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
       if (stop.pin >= 0) expect(story.maps[stop.map]).toContain(`data-place="${stop.pin}"`);
     }
     expect(doc.querySelectorAll('.par .fn')).toHaveLength(116);
-    expect(doc.querySelectorAll('#ev1 .inside > p')).toHaveLength(116);
-    expect(doc.querySelectorAll('#ev0 li')).toHaveLength(19);
-    expect(doc.querySelectorAll('#ev0 li a[href^="https://"]')).toHaveLength(19);
-    for (const note of doc.querySelectorAll('#ev1 .inside > p, #ev2 li, #open li')) {
+    expect(doc.querySelectorAll('#ev1 .inside > div[id^="e"]')).toHaveLength(75);
+    expect(doc.querySelectorAll('#ev0 li')).toHaveLength(27);
+    expect(doc.querySelectorAll('#ev0 li a[href^="https://"]')).toHaveLength(27);
+    for (const note of doc.querySelectorAll('#ev1 .inside > div[id^="e"], #ev2 li, #open li')) {
       expect(note.textContent).not.toMatch(/(?:[А-ЯІЇЄҐ], |у рядку )\d{2,}/u);
       for (const link of note.querySelectorAll('a[href^="#ref"]')) {
         const target = doc.querySelector(link.getAttribute('href')!);
@@ -178,10 +176,11 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
       }
     }
     for (const n of [85, 86, 87]) {
-      const citation = doc.getElementById('e' + n)!;
-      expect(citation.textContent).toContain('Перестрибуючи з потягу на потяг');
-      expect(citation.querySelector('a[href="#ref3"]')?.textContent).toBe('В');
+      expect(paragraphs.find((p) => p.n === n)?.evidenceRefs).toContain('85-87');
     }
+    const trains = doc.getElementById('e85-87')!;
+    expect(trains.textContent).toContain('Перестрибуючи з потягу на потяг');
+    expect(trains.querySelector('a[href="#ref3"]')?.textContent).toBe('В');
     expect(doc.querySelectorAll('#years .dates li')).toHaveLength(12);
     expect(doc.querySelectorAll('#family li')).toHaveLength(9);
     const words = Array.from(doc.querySelectorAll('.par .word'), (button) =>
@@ -191,11 +190,16 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
     expect(doc.querySelectorAll('#practice section')).toHaveLength(3);
     // Without the reader's icon size, each exercise ornament fills the entire column.
     expect(doc.querySelectorAll('#practice .kind svg.lozenge')).toHaveLength(3);
-    expect(doc.querySelectorAll('#practice [data-pick] .card')).toHaveLength(9);
-    expect(doc.querySelector('#practice [data-reveal]')?.getAttribute('aria-controls')).toBe(
-      'reading',
+    expect(doc.querySelectorAll('#practice [data-pick] .card')).toHaveLength(3);
+    expect(doc.querySelectorAll('#practice [data-reveal]')).toHaveLength(0);
+    expect(
+      Array.from(doc.querySelectorAll('#slovo [role="tab"]'), (tab) =>
+        tab.getAttribute('aria-controls'),
+      ),
+    ).toEqual(['p-virshi', 'p-dity', 'p-rukopys']);
+    expect(doc.querySelector('#practice [data-choices]')?.getAttribute('data-choices')).toBe(
+      'pravosuddia-end',
     );
-    expect(doc.querySelector('#practice [data-choices]')?.getAttribute('data-choices')).toBe('end');
     for (const link of doc.querySelectorAll('.story a[href^="#"], .story [aria-controls]')) {
       const id = link.getAttribute('aria-controls') ?? link.getAttribute('href')!.slice(1);
       expect(doc.getElementById(id), id).not.toBeNull();
@@ -203,6 +207,115 @@ test('Amelina HTML and Markdown hide editorial codes and keep reader targets int
   } finally {
     await window.happyDOM.abort();
   }
+});
+
+test('Amelina «Після розповіді» uses the open 3-stop Danylo model with no Yes/No quiz or stale template labels (defect class: amelina_quiz_or_template_labels_reintroduced)', async () => {
+  expect(story.exercises).toHaveLength(6);
+  const joined = story.exercises!.join('\n');
+  expect(story.exercises![0]).toContain('Правильних відповідей тут немає');
+  expect(story.exercises![1]).toContain('<nav aria-label="Три зупинки">');
+  expect(story.exercises![5]).toMatch(/^<footer>[\s\S]*<\/footer>$/);
+  for (const staleLabel of ['Порівняння варіантів', 'Оцінка джерела', 'Дискусія']) {
+    expect(joined).not.toContain(staleLabel);
+  }
+  expect(joined).not.toMatch(/<p>(?:Так|Ні)\./u);
+  expect(joined).not.toContain('Виберіть відповідь і звірте її з оповіддю');
+  expect(joined).toContain('id="dim"');
+  expect(joined).toContain('id="slovo"');
+  expect(joined).toContain('id="pravosuddia"');
+});
+
+test('Amelina links Kyiv to ESU article-11194, keeps Stop 2 free of recall reveals, and preserves interview order and verse lineation (defect class: amelina_wrong_esu_or_recall_reveal_or_quote_drift)', () => {
+  // F1: Kyiv map source must point to ESU article-11194 (city of Kyiv), not article-11195.
+  const geog = story.sources.find((source) => source.id === 'geog')!.body.join('\n');
+  expect(geog).toContain('https://esu.com.ua/article-11194');
+  expect(geog).not.toContain('https://esu.com.ua/article-11195');
+
+  const stop1 = story.exercises![2];
+  const stop2 = story.exercises![3];
+
+  // F2: Stop 2 invites interpretation alongside quoted evidence, with no recall prompt or answer reveal.
+  expect(stop2).not.toContain('data-reveal');
+  expect(stop2).not.toContain('class="answer"');
+  expect(stop2).not.toContain('А що вона написала про порятунок чужого рукопису?');
+  expect(stop2).toContain('id="p-rukopys"');
+  expect(stop2).toContain('«намагатися щось передати світу і не змогти»');
+  expect(stop2).toContain('«А поки письменника читають, він живий».');
+
+  // F3: Stop 1 does not falsely claim immediacy; Stop 2 preserves the exact verse line break from paragraph 57 without an inserted slash.
+  expect(stop1).not.toContain('Відразу після цих слів');
+  const verse = paragraphs.find((p) => p.n === 57)!.text.join('');
+  const verseLines = verse.split('\n').slice(2);
+  expect(verseLines).toEqual([
+    'і всі його мертві — це мої мертві',
+    'і всі вцілілі — це мої сестри',
+  ]);
+  const expectedBreak = verseLines.join('<br>');
+  expect(stop2).not.toContain('мої мертві / і всі вцілілі');
+  expect(stop2).toContain(`<blockquote>«${expectedBreak}»</blockquote>`);
+  expect(stop2).toContain(`<q>${expectedBreak}</q>`);
+});
+
+test('Amelina removes the duplicate sources.lex glossary and fixes the duplicate Карта heading (defect class: amelina_duplicate_lex_or_karta_heading)', async () => {
+  expect(story.sources.some((source) => source.id === 'lex')).toBe(false);
+  expect(JSON.stringify(story)).not.toContain('#lex');
+  const geog = story.sources.find((source) => source.id === 'geog')!;
+  expect(geog.title).toBe('До карти');
+  const route = markdownPaths().find((path) => path.params.person === slug)!;
+  const markdown = await (await getMarkdown(route as Parameters<typeof getMarkdown>[0])).text();
+  const kartaHeadings = markdown.split('\n').filter((line) => line.trim() === '### Карта');
+  expect(kartaHeadings).toHaveLength(1);
+});
+
+test('Amelina groups identical paragraph notes into ordered ranges with one consistent prefix style (defect class: amelina_unmerged_adjacent_notes_or_inconsistent_prefix)', () => {
+  const ev1 = story.sources.find((source) => source.id === 'ev1')!;
+  expect(ev1.body).toHaveLength(75);
+  const refFor = (n: number) => paragraphs.find((p) => p.n === n)?.evidenceRefs;
+  expect([refFor(1), refFor(2), refFor(3)]).toEqual([['1-42'], ['2-42'], ['3']]);
+  expect([refFor(4), refFor(5)]).toEqual([['4-5'], ['4-5']]);
+  expect([refFor(16), refFor(17)]).toEqual([['12-16', '16-17'], ['16-17']]);
+  expect([refFor(53), refFor(54), refFor(55), refFor(56)]).toEqual([
+    ['53-56'],
+    ['53-56'],
+    ['53-56'],
+    ['53-56'],
+  ]);
+  expect([refFor(88), refFor(89), refFor(90), refFor(91), refFor(92)]).toEqual([
+    ['88-92'],
+    ['88-92'],
+    ['88-92'],
+    ['88-92'],
+    ['88-92'],
+  ]);
+
+  const stripPrefix = (block: string) =>
+    block
+      .replace(
+        /^<div[^>]*><span class="back">[\s\S]*?<\/span><p><strong>Абзац(?:и)?\s+\d+(?:–\d+)?(?:,\s*\d+(?:–\d+)?)*\.\s*/,
+        '',
+      )
+      .replace(/<\/p><\/div>$/, '');
+
+  const seen = new Set<string>();
+  for (let i = 0; i < ev1.body.length; i += 1) {
+    expect(ev1.body[i]).toMatch(/<p><strong>Абзац(?:и)?\s+\d+(?:–\d+)?(?:,\s*\d+(?:–\d+)?)*\.\s+/u);
+    expect(ev1.body[i]).not.toContain(' \u2013 ');
+    expect(ev1.body[i]).not.toContain('<br><br>');
+    const normalized = stripPrefix(ev1.body[i]);
+    expect(seen.has(normalized), `duplicate note at index ${i}`).toBe(false);
+    seen.add(normalized);
+  }
+});
+
+test('Amelina cites authoritative Ukrainian sources with zero uk.wikipedia.org URLs (defect class: amelina_unjustified_wikipedia_links)', () => {
+  const serialized = JSON.stringify(story);
+  expect(serialized).not.toMatch(/uk\.wikipedia\.org/i);
+  const ev0 = story.sources.find((source) => source.id === 'ev0')!.body.join('\n');
+  const geog = story.sources.find((source) => source.id === 'geog')!.body.join('\n');
+  expect(ev0).toContain('resource.history.org.ua');
+  expect(ev0).toContain('esu.com.ua');
+  expect(geog).toContain('resource.history.org.ua');
+  expect(geog).toContain('esu.com.ua');
 });
 
 test('Amelina photographs retain both WebP sizes, authors, years and licences', async () => {
