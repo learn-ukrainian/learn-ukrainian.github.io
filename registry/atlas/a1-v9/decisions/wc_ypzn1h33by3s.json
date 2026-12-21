@@ -1,0 +1,42 @@
+{
+  "schema": "a1-v9-decisions.v1",
+  "picks_sha256": "2589e867a82ad458e7dcd168ed23401f9b1d02f99d2890abf2bb7467e554d582",
+  "review_sha256": "e733f375e58276c5c0eb505d95b2894a4af34129417afefe4d6ca73d75ee1dff",
+  "cards": {
+    "wc_ypzn1h33by3s": {
+      "word": "бачити",
+      "entry": 18381,
+      "sense_id": "s2",
+      "definition_sha256": "86708343c961b91adc99a0061fabfc5bd8c14ff697b6466449c4112d90837814",
+      "meaning_form_link_sha256": "601ffd1e0f5e97943f9d709ac52d0c1baeda84ed092abea08ccdf008a04100e9",
+      "picked_by": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "approved_by": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "task": "wc-v9-next-readm-sol"
+      },
+      "examples": [
+        {
+          "text": "Я його у вікно бачила.",
+          "passage": {
+            "table": "textbooks",
+            "id": 98692,
+            "span": [
+              345,
+              367
+            ],
+            "chunk_sha256": "eddd5869184c92ee4f9bfb49151b9ad4cedeaca6bb414776676ba60d7254e48f"
+          },
+          "value_sha256": "db8fbd7013c1d432b36a356f2c4c871b02ac2db3e1a174d56f1056de045f017d"
+        }
+      ],
+      "government_sha256": "44eff4a34844cd746cfdc0077ea5dc18ef840fe37b166e6e469acd8508d4a96c",
+      "pos": "verb"
+    }
+  },
+  "bindings": {}
+}

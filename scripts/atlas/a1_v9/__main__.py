@@ -14,6 +14,7 @@ from .build import build_course, parse_lesson_spec
 from .decisions import DECISIONS_DIR, decide, validate_attestation
 from .paradigm import is_clean
 from .preview import render_page
+from .site_export import SITE_CARDS_FILE, export_site_cards
 from .sources import Refusal, SourceReaders
 from .words import ROOT, WORDS_FILE, write_word_list
 
@@ -45,7 +46,8 @@ def main(argv: list[str] | None = None) -> int:
             "  .venv/bin/python -m scripts.atlas.a1_v9 build --out /tmp/a1-v9-l1-8 --lessons 1-8\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 decide --picks picks.json --review review.json "
             "--picked-by-model MODEL --approved-by-model MODEL --picks-sha256 SHA256 "
-            "--out registry/atlas/a1-v9/decisions/batch.json\n"
+            f"--out {DECISIONS_DIR}/batch.json\n"
+            f"  .venv/bin/python -m scripts.atlas.a1_v9 site-export --out {SITE_CARDS_FILE}\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 certify\n"
             "  .venv/bin/python -m scripts.atlas.a1_v9 preview --out /tmp/word-cards-v9.html\n\n"
             "Outputs: words writes registry/atlas/a1-v9/words.json; build writes cards.jsonl, waiting.jsonl, "
@@ -124,6 +126,21 @@ def main(argv: list[str] | None = None) -> int:
     )
     ex.add_argument("--card", action="append", default=[], help="card ID to list (repeatable; default: every card)")
     ex.add_argument("--limit", type=int, default=12, help="candidates per card, shortest first (default: 12)")
+
+    se = sub.add_parser(
+        "site-export",
+        help=f"rebuild decided A1 cards and write or check {SITE_CARDS_FILE} for /lexicon/a1/<slug>/",
+    )
+    se.add_argument("--out", type=Path, default=None, help=f"output JSON path (default: {SITE_CARDS_FILE})")
+    se.add_argument("--check", action="store_true", help="verify committed site-cards.json matches live rebuild")
+    se.add_argument("--word", action="append", default=[], help="limit to a word or card ID (repeatable)")
+    se.add_argument("--words", type=Path, default=None, help="override words.json path")
+    se.add_argument(
+        "--decisions-dir",
+        type=Path,
+        default=None,
+        help=f"override decisions directory (default: {DECISIONS_DIR})",
+    )
 
     args = parser.parse_args(argv)
     try:
@@ -205,6 +222,30 @@ def main(argv: list[str] | None = None) -> int:
                         "bindings": len(doc.get("bindings") or {}),
                         "skipped": len(skipped),
                         "out": str(args.out),
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            return 0
+        if args.command == "site-export":
+            with ExitStack() as stack:
+                readers = SourceReaders(ROOT, stack)
+                doc = export_site_cards(
+                    ROOT,
+                    readers,
+                    out_path=args.out,
+                    words=args.word,
+                    words_path=args.words,
+                    decisions_dir=args.decisions_dir,
+                    check=args.check,
+                )
+            print(
+                json.dumps(
+                    {
+                        "cards": len(doc["cards"]),
+                        "slugs": [card["slug"] for card in doc["cards"]],
+                        "checked": bool(args.check),
+                        "out": str(args.out or (ROOT / SITE_CARDS_FILE)),
                     },
                     ensure_ascii=False,
                 )
