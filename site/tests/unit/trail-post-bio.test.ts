@@ -488,11 +488,14 @@ test('FamilyTree visually distinguishes the main biography figure and separates 
   }
 });
 
-test('reader.css keeps .inside prose spacing at low specificity and preserves natural landscape aspect ratios in mixed portrait pairs (defect classes: bio_inside_prose_margin_clobbers_practice_components, bio_mixed_relics_pair_crops_landscape_image)', () => {
+test('reader.css keeps .inside prose spacing at low specificity, bounds .word-bound-wrap to 100% width, and preserves natural landscape aspect ratios in mixed portrait pairs (defect classes: bio_inside_prose_margin_clobbers_practice_components, bio_word_bound_wrap_overflows_narrow_viewport_at_large_font, bio_mixed_relics_pair_crops_landscape_image)', () => {
   const css = readFileSync('src/trail-post/shell/reader.css', 'utf8');
   expect(css).toMatch(/:where\(\.inside\)\s+p\s*\{/);
   expect(css).toMatch(/:where\(\.inside\)\s+ul\s*\{/);
   expect(css).not.toMatch(/^\s*\.inside\s+[pu]l?\s*\{/m);
+  const wordBoundWrapRule = css.match(/\.word-bound-wrap\s*\{([^}]+)\}/)?.[1] ?? '';
+  expect(wordBoundWrapRule).toMatch(/display:\s*inline-flex;/);
+  expect(wordBoundWrapRule).toMatch(/max-width:\s*100%;/);
   const mixedLandscapeRule =
     css.match(
       /\.relics:has\(\.real\.portrait\)\s+\.real:not\(:first-child:nth-last-child\(odd\)\):not\(\.portrait\)\s+img\s*\{([^}]+)\}/,

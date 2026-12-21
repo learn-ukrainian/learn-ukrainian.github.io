@@ -564,8 +564,15 @@
   .word-bound {
     white-space: nowrap;
   }
+  .word-bound-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    max-width: 100%;
+  }
   .word-bound-wrap .word {
     white-space: normal;
+    min-width: 0;
+    text-align: start;
   }
   .word-bound-wrap .word-head,
   .word-bound-wrap .word-tail {
