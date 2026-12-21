@@ -34,8 +34,14 @@ for (const question of document.querySelectorAll<HTMLElement>('[data-choice]')) 
   for (const button of question.querySelectorAll<HTMLButtonElement>('[data-answer]')) {
     button.onclick = () => {
       const match = question.dataset.choice === button.dataset.answer;
-      const explanation = question.querySelector(match ? '[data-right]' : '[data-hint]')!;
+      const explanation = match ? question.querySelector('[data-right]')!
+        : question.querySelector('[data-hint-for="' + button.dataset.answer + '"]') ?? question.querySelector('[data-hint]')!;
       question.querySelector('[data-result]')!.replaceChildren(...Array.from(explanation.childNodes, node => node.cloneNode(true)));
+      const confirm = question.querySelector<HTMLDetailsElement>('[data-confirm]');
+      if (confirm) {
+        confirm.hidden = !match;
+        if (!match) confirm.open = false;
+      }
     };
   }
 }
@@ -45,6 +51,7 @@ const change = document.querySelector<HTMLButtonElement>('[data-change]')!;
 let target: 'here' | 'there' = 'here';
 change.onclick = () => {
   target = target === 'here' ? 'there' : 'here';
+  change.textContent = target === 'here' ? 'Now type “there”' : 'Try “here” again';
   document.querySelector('label[for=practice]')!.textContent = 'Type “' + target + '” from memory.';
   input.value = '';
   resetCopy();
@@ -95,6 +102,8 @@ const example = document.querySelector<HTMLElement>('[data-worked]')!;
 const tiles = example.querySelector('.options')!;
 const result = example.querySelector('[data-result]')!;
 const swap = example.querySelector<HTMLButtonElement>('[data-swap]')!;
+const newCue = document.querySelector<HTMLElement>('[data-new-cue]')!;
+let reversed = false;
 for (const tile of tiles.querySelectorAll<HTMLButtonElement>('button')) {
   tile.onclick = () => {
     const match = tile.dataset.answer === 'here';
@@ -103,10 +112,15 @@ for (const tile of tiles.querySelectorAll<HTMLButtonElement>('button')) {
     result.textContent = match
       ? 'Yes. The same sound starts and ends тут — here. Point to the striped circle.'
       : 'That word ends in м. Listen for the same sound at the beginning and end.';
-    swap.hidden = !match;
+    swap.hidden = !match || reversed;
+    if (match && reversed && newCue.hidden) {
+      newCue.hidden = false;
+      newCue.querySelector('h3')!.focus();
+    }
   };
 }
 swap.onclick = () => {
+  reversed = true;
   tiles.append(tiles.firstElementChild!);
   example.querySelector('details')!.open = false;
   for (const tile of tiles.children) tile.classList.remove('correct');
@@ -132,6 +146,8 @@ attempt.onclick = () => {
 };
 follow.querySelector<HTMLButtonElement>('[data-again]')!.onclick = () => {
   follow.hidden = true;
+  follow.querySelector<HTMLElement>('[data-confirm]')!.hidden = true;
+  follow.querySelector('[data-result]')!.replaceChildren();
   for (const note of follow.querySelectorAll('details')) note.open = false;
   cue.hidden = false;
   (cue as HTMLDetailsElement).open = false;
