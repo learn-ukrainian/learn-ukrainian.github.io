@@ -1,9 +1,9 @@
 ---
 import Sound from './Sound.astro';
 import { words } from './lesson';
-const handT = 'M1 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 41 39';
-const handM = 'M0 43 Q3 51 7 44 L14 22 L20 47 L32 22 V42 Q32 54 42 39';
-const handA = 'M62 26 C38 9 35 56 52 47 Q62 43 62 23 V42 Q63 55 77 40';
+const handT = 'M0 43 Q5 37 7 22 L7 48 C7 14 19 14 19 28 V48 C19 14 31 14 31 28 V41 Q31 56 42 39';
+const handM = 'M0 43 Q4 52 7 42 Q10 34 12 22 L22 47 L32 22 V42 Q32 55 42 39';
+const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V23 V42 Q62 54 74 43';
 ---
 <h3>Match the seat</h3>
 <p>Press “Voice” and choose the matching tile. Say the word and point to its circle.
@@ -68,7 +68,7 @@ const handA = 'M62 26 C38 9 35 56 52 47 Q62 43 62 23 V42 Q63 55 77 40';
   <div class="hands">
     <strong lang="uk">м</strong> in print
     <svg viewBox="0 0 46 58" role="img" aria-label="Two sloping strokes meeting low in the middle" width="46">
-      <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8" d={handM} />
+      <path transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8" d={handM} />
     </svg> by hand
   </div>
   <p>Cover the last letter and read the first three. Which card is this?</p>
@@ -77,7 +77,7 @@ const handA = 'M62 26 C38 9 35 56 52 47 Q62 43 62 23 V42 Q63 55 77 40';
       <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8">
         {[0,74].map(x => <path transform={'translate('+x+' 0)'} d={handT} />)}
         <path d={handA} />
-        <path d="M137 26 C118 8 109 52 127 48 C143 46 146 16 127 23 Q137 34 153 28" />
+        <path d="M116 39 C116 19 138 15 138 32 C138 51 116 54 116 39 Z" />
       </g>
     </svg>
   </div>
@@ -112,13 +112,13 @@ const handA = 'M62 26 C38 9 35 56 52 47 Q62 43 62 23 V42 Q63 55 77 40';
 </div>
 <slot />
 <h3>Choose a seat</h3>
-<p>You want the seat across the table. Say or write the word for “there”.
-  Open “My choices” and tap the word you used.</p>
+<p>You want the seat across the table. Say or write the word for “there”.</p>
 <details><summary>In class · in pairs</summary>
   <p>Sit side by side. One person names a seat. The other points to it and repeats the word.
     If the two match, say “yes” in Ukrainian. Switch roles.</p>
 </details>
 <div class="board" data-response>
+  <p>Open “My choices” and tap the word you used. Then check what you hear back.</p>
   <details data-cue><summary>My choices</summary>
   <div class="options">
     <button data-retry><b lang="uk">тут</b> · first tile</button>

@@ -1,5 +1,11 @@
 import { words } from './lesson';
 
+for (const link of document.querySelectorAll('a[href="#books"]')) {
+  link.addEventListener('click', () => {
+    document.querySelector<HTMLDetailsElement>('#books')!.open = true;
+  });
+}
+
 let playing: HTMLAudioElement | undefined;
 for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
   const voice = box.querySelector('audio')!;

@@ -55,6 +55,16 @@ test.describe('A1 first reading in isolation', () => {
     await expect(page.locator('[data-activity="letter-card"]')).toHaveCount(6);
     await expect(page.locator('#cards details')).toHaveCount(5);
     await expect(page.locator('iframe')).toHaveCount(0);
+    await page.locator('a[href="#books"]').first().click();
+    await expect(page.locator('#books p').first()).toBeVisible();
+    await expect(page.locator('#sources')).toContainText('Nicolas Vion · mom');
+    await expect(page.locator('#sources')).toContainText('Burak’s Yabluko Elementary');
+    await expect(page.locator('#books')).toContainText('§ 65 specifies');
+    const typefaces = await page.locator('p.new-print [lang=uk]').evaluateAll(
+      labels => labels.map(label => getComputedStyle(label).fontFamily),
+    );
+    expect(typefaces.length).toBeGreaterThan(1);
+    expect(new Set(typefaces).size).toBe(1);
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(async () => {

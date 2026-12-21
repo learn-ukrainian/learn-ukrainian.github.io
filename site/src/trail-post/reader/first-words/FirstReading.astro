@@ -235,7 +235,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
             </div>
             </details>
             <p>Read the five words in a new order.</p>
-            <div class="bare new-print" lang="uk"><b>Тато</b> · <b>Тут</b> · <b>Мама</b> · <b>Там</b> · <b>Так</b></div>
+            <div class="bare new-print" lang="uk"><b>Тато</b>&nbsp;· <b>Тут</b>&nbsp;· <b>Мама</b>&nbsp;· <b>Там</b>&nbsp;· <b>Так</b></div>
             <details><summary>English help and a check</summary>
               <p>Dad · here · mom · there · yes.
                 The three short words starting with a capital <b lang="uk">Т</b> each have one syllable.</p>
@@ -340,11 +340,11 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
             <h2>Recordings and references</h2>
             <h3 id="voices">Voices</h3>
             <p>Anna Ohoiko · Ukrainian Lessons · <a href={needs}>here and there</a> · <a href={essential}>yes</a> (volume adjusted).</p>
-            <p>Halia Raptova · The Shtooka Project, recorded with Nicolas Vion ·
+            <p>Halia Raptova · The Shtooka Project, recorded with Nicolas Vion ·{' '}
               <a href={commons('мама')}>mom</a>, <a href={commons('тато')}>dad</a> and <a href={commons('о')}>the vowel</a>.
               Trimmed and volume adjusted under <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
             <p>In Part 5, Anna Ohoiko reads the seat cues and the final “yes”. Halia Raptova reads the family cards.</p>
-            {yabluko.length > 0 && <p>Additional voices on the word cards come from Mariana Burak’s
+            {yabluko.length > 0 && <p>Additional voices on the word cards come from Mariana Burak’s{' '}
               <a href="https://studyukrainian.org.ua/books/yabluko-ukrainian-elementary/">Yabluko Elementary</a>,
               UCU School of Ukrainian Language and Culture. Times mark the source passages. Each player may include a short pause.
               {yabluko.map(clip => <span> <a href={clip.source}>{clip.track}</a> · {clip.speaker} ({clip.seconds.join('–')} s).</span>)}</p>}
@@ -373,7 +373,7 @@ const strip = Object.entries(words) as [keyof typeof words, typeof words[keyof t
               Kupchynska and Piletskyi (2024), p. 14, on Shevelov’s timeline.</p>
             <p>Word forms · <a href="https://vesum.nlp.net.ua/">VESUM</a>.
               We add stress marks for learners using <a href="https://lcorp.ulif.org.ua/dictua/">ULIF</a>.
-              <a href="https://www.ulif.org.ua/system/files/pravopus-new.pdf">Ukrainian Orthography (2019), § 65</a>
+              <a href="https://www.ulif.org.ua/system/files/pravopus-new.pdf">Ukrainian Orthography (2019), § 65</a>{' '}
               specifies stress marks for little-known words, such as regionalisms, and for words whose meaning changes with stress.
               Meanings · <a href="https://slovnyk.me/dict/newsum/">SUM-20, unofficial slovnyk.me copy</a>.
               Teaching references · Anna Ohoiko’s <a href="https://www.ukrainianlessons.com/oho-a1/">Oho! A1</a> and <a href="https://www.ukrainianlessons.com/episode1/">Ukrainian Lessons Podcast</a>.</p>

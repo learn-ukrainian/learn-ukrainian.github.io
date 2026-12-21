@@ -14,8 +14,8 @@ export const words = {
 
 export const letters = [
   {
-    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”.',
-    motion: 'Draw an oval, then a vertical stroke on the right. In print, а may also have a curve above the oval.',
+    key: 'a', upper: 'А', lower: 'а', video: 'hvB3VpcR3ZE', note: 'The vowel in “father”. The letter above has an extra curve. You can leave it off when you print.',
+    motion: 'Draw an oval, then a vertical stroke on the right.',
     strokes: ['M46 35 C39 22 17 26 15 46 S36 71 46 53', 'M46 28 V63'],
   },
   {
@@ -26,12 +26,12 @@ export const letters = [
   {
     key: 't', upper: 'Т', lower: 'т', video: 'm-jcLR_gK0k', note: 'Like the t in “stop”.',
     motion: 'Draw the top bar from left to right, then a vertical line down from its center.',
-    strokes: ['M12 28 H52', 'M32 28 V63'],
+    strokes: ['M12 30 H52', 'M32 30 V63'],
   },
   {
     key: 'o', upper: 'О', lower: 'о', video: 'gJFxRIPRZbI', note: 'Start with the vowel in English “oh”. Hold it steady, without the glide at the end.',
     motion: 'Start at the top and draw an oval counterclockwise.',
-    strokes: ['M34 27 C8 24 8 65 32 64 S55 26 34 27'],
+    strokes: ['M32 28 A16 17.5 0 1 0 32 63 A16 17.5 0 1 0 32 28'],
   },
   {
     key: 'u', upper: 'У', lower: 'у', video: 'VB1O6PmtYRU', note: 'Looks like English y. Read it as “oo” in “food”.',
