@@ -175,4 +175,85 @@ describe('Danylo Romanovych biography series-reference regressions', () => {
       expect(dvoieSection).toContain(`#### ${label}\n\n${excerpt}`);
     }
   });
+
+  it('binds every #practice button including #more via [data-reveal] and renders #vasylko cleanly in Markdown (defect class: bio_danylo_inert_reveal_button)', async () => {
+    const win = new Window();
+    const doc = win.document;
+    doc.body.innerHTML = `<section id="practice">${(story.exercises ?? []).join('\n')}</section>`;
+    const practice = doc.getElementById('practice');
+    expect(practice).not.toBeNull();
+
+    const allButtons = Array.from(practice!.querySelectorAll('button'));
+    expect(allButtons.length).toBeGreaterThan(0);
+
+    for (const button of allButtons) {
+      const ariaControls = button.getAttribute('aria-controls');
+      const dataFor = button.getAttribute('data-for');
+      const pickGroup = button.closest('[data-pick]');
+      const choicesGroup = button.closest('[data-choices]');
+
+      const isBoundTab =
+        button.getAttribute('role') === 'tab' &&
+        button.closest('[data-tabs]') !== null &&
+        Boolean(ariaControls && doc.getElementById(ariaControls));
+      const isBoundCard =
+        button.classList.contains('card') &&
+        pickGroup !== null &&
+        Boolean(ariaControls && doc.getElementById(ariaControls)) &&
+        Boolean(doc.getElementById(`${pickGroup.getAttribute('data-pick')}-after`));
+      const isBoundReveal =
+        button.hasAttribute('data-reveal') &&
+        Boolean(ariaControls && doc.getElementById(ariaControls));
+      const isBoundChoice =
+        Boolean(dataFor && doc.getElementById(dataFor)) &&
+        choicesGroup !== null &&
+        Boolean(doc.getElementById(choicesGroup.getAttribute('data-choices') ?? ''));
+
+      expect(
+        isBoundTab || isBoundCard || isBoundReveal || isBoundChoice,
+        `inert #practice button: ${button.outerHTML}`,
+      ).toBe(true);
+    }
+
+    const more = doc.getElementById('more');
+    const vasylko = doc.getElementById('vasylko');
+    expect(more).not.toBeNull();
+    expect(vasylko).not.toBeNull();
+    expect(more!.hasAttribute('data-reveal')).toBe(true);
+    expect(more!.getAttribute('aria-controls')).toBe('vasylko');
+    expect(more!.getAttribute('aria-expanded')).toBe('false');
+
+    vi.stubGlobal('document', doc);
+    try {
+      initExercises(practice as unknown as HTMLElement);
+
+      for (const button of allButtons) {
+        expect(typeof button.onclick, `missing onclick handler: ${button.outerHTML}`).toBe(
+          'function',
+        );
+      }
+
+      expect(vasylko!.hidden).toBe(true);
+      expect(more!.getAttribute('aria-expanded')).toBe('false');
+
+      more!.click();
+      expect(vasylko!.hidden).toBe(false);
+      expect(more!.getAttribute('aria-expanded')).toBe('true');
+
+      more!.click();
+      expect(vasylko!.hidden).toBe(true);
+      expect(more!.getAttribute('aria-expanded')).toBe('false');
+    } finally {
+      vi.unstubAllGlobals();
+      await win.happyDOM.abort();
+    }
+
+    const svidokSection =
+      markdown.split('### Хто це розповідає\n\n')[1]?.split('\n\n### Двоє про одного')[0] ?? '';
+    expect(svidokSection).toContain('Брат Василько, син Лев і холмський владика Іоанн.');
+    expect(svidokSection).toContain('Василько «узяв собі в руку каміння».');
+    expect(svidokSection).not.toContain('А хто того разу поїхав до Бурундая замість нього?');
+    expect(svidokSection).not.toMatch(/<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?>/);
+    expect(svidokSection).not.toMatch(/data-reveal|aria-controls|aria-expanded|only-js/);
+  });
 });
