@@ -1074,6 +1074,6 @@
   "decision_files": [
     "wc_ypzn1h33by3s.json"
   ],
-  "decisions_dir": "data/datasets/word-cards/a1-v9/decisions",
+  "decisions_dir": "registry/atlas/a1-v9/decisions",
   "schema": "a1-v9-site-cards.v1"
 }

@@ -2,7 +2,7 @@
 
 Each row in `registry/atlas/a1-v9/words.json` is compiled independently so a `Refusal`,
 hold, blocker, or unexpected exception concerns that word alone. Approved decisions from
-`data/datasets/word-cards/a1-v9/decisions/*.json` fill `views.a1.sense_id` and run `examples.admit`.
+`registry/atlas/a1-v9/decisions/*.json` fill `views.a1.sense_id` and run `examples.admit`.
 Outputs: `cards.jsonl`, `waiting.jsonl`, `summary.json`, and `index.html`.
 """
 

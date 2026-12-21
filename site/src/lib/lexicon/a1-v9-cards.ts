@@ -3,7 +3,7 @@
  * served at `/lexicon/a1/<slug>/`.
  */
 
-import rawSiteCards from '../../../../data/datasets/word-cards/a1-v9/site-cards.json';
+import rawSiteCards from '../../data/a1-v9-word-cards.json';
 
 export const A1_V9_SITE_CARDS_SCHEMA = 'a1-v9-site-cards.v1';
 export const A1_V9_ROUTE_PREFIX = '/lexicon/a1/';

@@ -2,7 +2,7 @@
 /**
  * Rebuilt A1 v9 word card page (`/lexicon/a1/<slug>/`).
  *
- * Renders solely from `data/datasets/word-cards/a1-v9/site-cards.json`, which is
+ * Renders solely from `site/src/data/a1-v9-word-cards.json`, which is
  * rebuilt from committed decision records and verified against the in-process
  * VESUM, ULIF, dictionary, and textbook Sources readers.
  */
@@ -40,6 +40,12 @@ const stressSourceText =
   card.stress.source_label === 'УМІФ'
     ? 'УМІФ (Словники України, УМІФ НАН України)'
     : card.stress.source_label;
+const hasSynthesizedForms = card.forms.tables.some((table) =>
+  table.rows.some((row) => row.cells.some((cell) => cell.state === 'synthesized')),
+);
+const formsSourceText = hasSynthesizedForms
+  ? 'ВЕСУМ (Великий електронний словник української мови); складені й аналітичні форми — за Українським правописом (2019)'
+  : 'ВЕСУМ (Великий електронний словник української мови)';
 
 function formatCell(cell: A1V9TableCell): string {
   if (cell.state === 'absent') return '—';
@@ -100,14 +106,17 @@ function formatCell(cell: A1V9TableCell): string {
       {card.meaning.other_senses.length > 0 && (
         <details class="a1-word-card__details">
           <summary>Інші значення у словнику ({card.meaning.other_senses.length})</summary>
-          <ol class="a1-word-card__other-senses">
+          <ul class="a1-word-card__other-senses">
             {card.meaning.other_senses.map((sense) => (
               <li data-sense-id={sense.sense_id}>
+                {sense.number !== null && sense.number !== '' && (
+                  <strong class="a1-word-card__sense-num">{sense.number}. </strong>
+                )}
                 {sense.qualifier && <span class="a1-word-card__qualifier">{sense.qualifier} </span>}
                 {sense.definition}
               </li>
             ))}
-          </ol>
+          </ul>
         </details>
       )}
     </section>
@@ -207,7 +216,7 @@ function formatCell(cell: A1V9TableCell): string {
         </div>
         <div>
           <dt>Форми слова</dt>
-          <dd>ВЕСУМ (Великий електронний словник української мови)</dd>
+          <dd>{formsSourceText}</dd>
         </div>
         <div>
           <dt>Наголос</dt>
@@ -356,8 +365,13 @@ function formatCell(cell: A1V9TableCell): string {
 
   .a1-word-card__other-senses {
     margin: 0.65rem 0 0;
-    padding-left: 1.25rem;
+    padding-left: 0;
+    list-style: none;
     line-height: 1.5;
+  }
+
+  .a1-word-card__other-senses li + li {
+    margin-top: 0.35rem;
   }
 
   .a1-word-card__source-list {

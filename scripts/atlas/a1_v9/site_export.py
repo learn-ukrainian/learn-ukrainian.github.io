@@ -1,7 +1,7 @@
 """Export finished A1 v9 word cards for static `/lexicon/a1/<slug>/` rendering.
 
 Each exported card is rebuilt from `registry/atlas/a1-v9/words.json`, committed decisions in
-`data/datasets/word-cards/a1-v9/decisions/*.json`, and the in-process VESUM/ULIF/Sources readers.
+`registry/atlas/a1-v9/decisions/*.json`, and the in-process VESUM/ULIF/Sources readers.
 Export fails closed (`Refusal`) whenever any required field — VESUM forms, ULIF stress,
 named dictionary meaning source (#14025), or admitted example provenance — loses its source.
 """
@@ -35,7 +35,7 @@ from .sources import Refusal, require, text_sha256
 from .words import normalize_key
 
 SITE_CARDS_SCHEMA = "a1-v9-site-cards.v1"
-SITE_CARDS_FILE = "data/datasets/word-cards/a1-v9/site-cards.json"
+SITE_CARDS_FILE = "site/src/data/a1-v9-word-cards.json"
 ALLOWED_DICTIONARY_SOURCES = frozenset({"sum20_articles", "sum20_mirror_articles", "slovnyk_me_entries"})
 
 
@@ -160,6 +160,7 @@ def validate_finished_card_sources(record: dict[str, Any]) -> None:
     require(chosen_sense is not None and _nonempty_str(chosen_sense.get("definition")), "meaning_sense_missing")
     assert chosen_sense is not None
     require(_nonempty_str(chosen_sense.get("definition_locator")), "meaning_locator_missing")
+    require(chosen_sense.get("cross_reference") is None, "cross_reference_sense_not_projected")
 
     decision = views_a1.get("decision") or {}
     picked = decision.get("picked_by") or {}
@@ -504,6 +505,7 @@ def export_site_cards(
 
     target_ids = sorted(decisions_by_card)
     if words:
+        require(out_path is not None and not check, "site_export_word_filter_requires_out")
         wanted = {w.strip() for w in words if w.strip()}
         target_ids = [
             cid

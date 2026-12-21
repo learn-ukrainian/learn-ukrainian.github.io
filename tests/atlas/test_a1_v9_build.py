@@ -2781,7 +2781,9 @@ def test_word_list_links_inflected_forms_adds_missing_headwords_and_resolves_ves
 
     curriculum = {"levels": {"a1-v1": {"modules": [f"mod-{i}" for i in range(1, 56)]}}}
     (tmp_path / "curriculum/l2-uk-en/curriculum.yaml").write_text(yaml.safe_dump(curriculum))
-    (tmp_path / words.PLACEMENT).write_text(json.dumps({"modules": {1: [1], 4: [4], 7: [7], 9: [9]}, "first_use": {}}))
+    (tmp_path / words.PLACEMENT).write_text(
+        json.dumps({"modules": {1: [1], 4: [4], 7: [7], 9: [9]}, "first_use": {}})
+    )
     (tmp_path / words.ORDER).write_text("{}")
     (tmp_path / "curriculum/l2-uk-en/evidence/a1/_words.yaml").write_text(
         yaml.safe_dump(
@@ -4386,7 +4388,7 @@ def test_decide_reads_default_decisions_dir_never_output_dir_and_excludes_out_fi
     cli_rev = {"model": "gpt-6.2-sol", "task": "rev-f5"}
 
     fake_root = tmp_path / "repo"
-    default_dir = fake_root / decisions.DECISIONS_DIR
+    default_dir = fake_root / "registry/atlas/a1-v9/decisions"
     default_dir.mkdir(parents=True)
     binding_doc = {
         "schema": "a1-v9-decisions.v1",

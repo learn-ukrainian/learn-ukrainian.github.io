@@ -45,7 +45,10 @@ describe('A1 v9 exemplar word card page (/lexicon/a1/бачити/)', () => {
     expect(html).toContain('ба́чив');
     expect(html).toContain('ба́чила');
     expect(html).toContain('ВЕСУМ');
+    expect(html).toContain('Українським правописом (2019)');
     expect(html).toContain('УМІФ');
+    expect(html).toContain('2.1.');
+    expect(html).toContain('3.');
   });
 
   test.each([

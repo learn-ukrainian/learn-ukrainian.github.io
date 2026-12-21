@@ -224,6 +224,7 @@ def test_exemplar_rebuild_fails_when_decision_source_binding_breaks(tmp_path: Pa
         ("drop_form_vesum_id", "forms_source_missing"),
         ("drop_form_stress_evidence", "form_stress_source_missing"),
         ("same_family_decision", "decision_provenance_missing"),
+        ("unprojected_cross_reference", "cross_reference_sense_not_projected"),
     ],
 )
 def test_validate_finished_card_sources_refuses_loss_of_any_source(mutation: str, expected_reason: str) -> None:
@@ -256,9 +257,22 @@ def test_validate_finished_card_sources_refuses_loss_of_any_source(mutation: str
         record["paradigm"]["own_columns"][0]["sections"]["inf"][0]["forms"][0]["stress"]["readings"][0]["evidence"] = []
     elif mutation == "same_family_decision":
         record["views"]["a1"]["decision"]["approved_by"] = copy.deepcopy(record["views"]["a1"]["decision"]["picked_by"])
+    elif mutation == "unprojected_cross_reference":
+        record["senses"][0]["cross_reference"] = {"status": "resolved", "target": "інший", "definition": "Тлумачення."}
 
     with pytest.raises(Refusal, match=expected_reason):
         site_export.validate_finished_card_sources(record)
+
+
+def test_site_export_refuses_word_filter_without_explicit_out() -> None:
+    """Defect class: `site-export --word` without `--out` overwrites the full committed site card file
+    with a filtered subset or reports false drift under `--check`."""
+    with pytest.raises(Refusal, match="site_export_word_filter_requires_out"):
+        site_export.export_site_cards(ROOT, readers=None, words=[EXEMPLAR_HEADWORD])
+    with pytest.raises(Refusal, match="site_export_word_filter_requires_out"):
+        site_export.export_site_cards(
+            ROOT, readers=None, out_path=SITE_CARDS_PATH, words=[EXEMPLAR_HEADWORD], check=True
+        )
 
 
 def test_committed_exemplar_decision_and_site_card_stay_bound() -> None:
