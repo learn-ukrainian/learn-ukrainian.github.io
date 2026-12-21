@@ -1,16 +1,11 @@
 {
   "violations": [
-    {"slug":"danylo-romanovych","check":"empty-family-note","detail":"family.beside: Данило"},
     {"slug":"danylo-romanovych","check":"html-only-label-markdown","detail":"## Після розповіді | control | **А хто того разу поїхав до Бурундая замість нього?**"},
     {"slug":"danylo-romanovych","check":"html-only-label-markdown","detail":"## Після розповіді | control | **До Грушевського**"},
     {"slug":"danylo-romanovych","check":"html-only-label-markdown","detail":"## Після розповіді | control | **До Дорошенка**"},
     {"slug":"danylo-romanovych","check":"html-only-label-markdown","detail":"## Після розповіді | control | **Не можу вибрати**"},
     {"slug":"danylo-romanovych","check":"html-only-label-markdown","detail":"## Після розповіді | control | Відповідь ханові · Слово «холоп»"},
     {"slug":"danylo-romanovych","check":"html-only-label-markdown","detail":"## Після розповіді | control | Ким він був · Болохівська земля · Перед татарами"},
-    {"slug":"danylo-romanovych","check":"straight-typography","detail":"pictures.portal.alt | apostrophe | білокам'яні"},
-    {"slug":"danylo-romanovych","check":"straight-typography","detail":"pictures.portal.caption | apostrophe | білокам'яні"},
-    {"slug":"danylo-romanovych","check":"straight-typography","detail":"pictures.portal.credit | apostrophe | білокам'яні"},
-    {"slug":"danylo-romanovych","check":"verification-dump","detail":"sources.ev8 (Мовні джерела): morphology-check table"},
     {"slug":"hryhorii-skovoroda","check":"missing-exercises","detail":"missing or empty exercises («Після розповіді»)"},
     {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.100.evidence | apostrophe | дев'ятнадцяти"},
     {"slug":"hryhorii-skovoroda","check":"straight-typography","detail":"p.100.evidence | apostrophe | п'ять"},
