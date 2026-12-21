@@ -6,7 +6,7 @@
  * - Existing violations on origin/main live in `violations` and may only shrink.
  * - Any violation not in the baseline fails; any baseline entry whose violation is gone also fails.
  * - Exemptions for unconfirmed ULIF stresses live in `stressExemptions` ({ slug, word, reason }).
- * - Recorded reasons for uk.wikipedia.org citations live in `wikipediaReasons` ({ slug, url, reason }).
+ * - Recorded reasons for Wikipedia citations live in `wikipediaReasons` ({ slug, url, reason }).
  * - Recorded reasons for all-approximate map stops live in `approxStopsReasons` ({ slug, reason }).
  *
  * One-off command to shrink the baseline after fixing biographies
@@ -25,6 +25,7 @@ import { loadPublished } from '../../src/trail-post/bio/catalog';
 import {
   decodeHtmlEntities,
   htmlToMarkdown,
+  isFragmentNavigationLabel,
   renderBiographyMarkdown,
 } from '../../src/trail-post/bio/markdown';
 import { storySchema, validateReferences, type Story } from '../../src/trail-post/shell/story';
@@ -47,7 +48,12 @@ type CheckId =
   | 'duplicate-section-heading'
   | 'all-stops-approximate'
   | 'html-only-label-markdown'
-  | 'reveal-button-missing-markdown';
+  | 'reveal-button-missing-markdown'
+  | 'mixed-script-or-invisible-character'
+  | 'missing-section-cross-reference'
+  | 'in-page-navigation-markdown'
+  | 'inert-button'
+  | 'paragraph-rhythm';
 
 interface Violation {
   slug: string;
@@ -118,7 +124,7 @@ const PAIRED_STRAIGHT_QUOTE_UK_RE = /"[^"\n]*\p{Script=Cyrillic}[^"\n]*"/gu;
 const STRAY_STRAIGHT_QUOTE_UK_RE =
   /(?:^|[\s(«—–:,])"\p{Script=Cyrillic}[\p{Script=Cyrillic}\u0301’'-]*|[\p{Script=Cyrillic}\u0301’'-]*"(?=$|[\s.,;:!?)»—–])/gu;
 
-const UK_WIKI_URL_RE = /https?:\/\/uk\.wikipedia\.org[^\s"'<>]+/gi;
+const WIKI_HOST_RE = /(?:^|\.)wikipedia\.org$/i;
 const TRANSITION_HEADING_RE = /(?:перехід|^далі$)/iu;
 
 function compareStrings(a: string, b: string): number {
@@ -195,6 +201,14 @@ function stripTagsToPlainText(html: string): string {
 
 function joinPassages(parts: Story['sentence']): string {
   return parts.map((part) => (typeof part === 'string' ? part : part.label)).join('');
+}
+
+function storyStrings(value: unknown, location = ''): { location: string; text: string }[] {
+  if (typeof value === 'string') return [{ location, text: value }];
+  if (!value || typeof value !== 'object') return [];
+  return Object.entries(value).flatMap(([key, child]) =>
+    storyStrings(child, location ? `${location}.${key}` : key),
+  );
 }
 
 function splitHtmlNoteUnits(
@@ -429,6 +443,29 @@ function summarizeMarkdownLine(line: string): string {
 }
 
 function detectBareNoteCodesInMarkdown(entry: LoadedBiography): Violation[] {
+  const violations: Violation[] = [];
+  const notes = new Map<string, number>();
+  const renderedNotes = new Map<string, number>();
+  for (const { text } of storyStrings(entry.story)) {
+    for (const [, number] of text.matchAll(
+      /<sup\b[^>]*>\s*<a\b[^>]*\bhref\s*=\s*["']#ref-note(\d+)["']/gi,
+    )) {
+      notes.set(number, (notes.get(number) ?? 0) + 1);
+    }
+  }
+  for (const [, number] of entry.markdown.matchAll(/\[прим\. (\d+)\]/gu)) {
+    renderedNotes.set(number, (renderedNotes.get(number) ?? 0) + 1);
+  }
+  for (const [number, expected] of notes) {
+    const actual = renderedNotes.get(number) ?? 0;
+    if (actual !== expected) {
+      violations.push({
+        slug: entry.slug,
+        check: 'bare-note-code-markdown',
+        detail: `#ref-note${number} | expected ${expected} [прим. ${number}] marker(s), found ${actual}`,
+      });
+    }
+  }
   const sourceAnchorNoteCodes = new Set<string>();
   const sourceHtml = [
     ...entry.story.sources.flatMap((s) => s.body),
@@ -447,7 +484,6 @@ function detectBareNoteCodesInMarkdown(entry: LoadedBiography): Violation[] {
     }
   }
 
-  const violations: Violation[] = [];
   const lines = entry.markdown.split('\n');
   let currentSection = '#';
   let inSources = false;
@@ -679,92 +715,33 @@ function detectUnknownNotList(entry: LoadedBiography): Violation[] {
   ];
 }
 
-// --- Check 7: Note citing uk.wikipedia.org without a recorded reason ---
-function extractUkWikipediaUrls(html: string): string[] {
-  const found = new Set<string>();
-  for (const m of html.matchAll(/\bhref=(?:"([^"]+)"|'([^']+)')/gi)) {
-    const rawHref = m[1] ?? m[2] ?? '';
-    const href = decodeHtmlEntities(rawHref).trim();
-    if (/^https?:\/\/uk\.wikipedia\.org\b/i.test(href)) {
-      found.add(href);
-    }
-  }
-  const withoutTags = html.replace(/<[^>]+>/g, ' ');
-  for (const m of withoutTags.matchAll(UK_WIKI_URL_RE)) {
-    const url = decodeHtmlEntities(m[0]).replace(/[.,;:!?]+$/, '');
-    found.add(url);
-  }
-  return [...found].sort(compareStrings);
+// --- Check 7: Every Wikipedia citation requires a reason and counts toward the series ceiling ---
+function wikipediaUrls(text: string): string[] {
+  const decoded = decodeHtmlEntities(text);
+  const links = [...decoded.matchAll(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)].map(
+    (match) => (match[1] ?? match[2] ?? match[3]).trim(),
+  );
+  const bare = decoded
+    .replace(/<[^>]+>/g, ' ')
+    .match(/(?<![\w./-])(?:(?:https?:)?\/\/)?(?:[\w-]+\.)*wikipedia\.org\b[^\s<>"'«»]*/gi);
+  for (const url of bare ?? []) links.push(url.replace(/[.,;:!?)\]]+$/, ''));
+  return [...new Set(links)].filter((url) => {
+    const absolute = url.startsWith('//')
+      ? `https:${url}`
+      : url.includes('://')
+        ? url
+        : `https://${url}`;
+    const parsed = URL.parse(absolute);
+    return (
+      parsed !== null && /^https?:$/.test(parsed.protocol) && WIKI_HOST_RE.test(parsed.hostname)
+    );
+  });
 }
 
-function detectWikipediaWithoutReason(
-  entry: LoadedBiography,
-  reasons: WikipediaReason[],
-  usedReasons: Set<string>,
-): Violation[] {
-  const { story, slug } = entry;
-  const reasonByUrl = new Map(reasons.filter((r) => r.slug === slug).map((r) => [r.url, r]));
-
-  const noteUnits: { location: string; html: string }[] = [
-    { location: 'opening.credit', html: story.opening.credit },
-  ];
-  for (const pic of story.pictures) {
-    noteUnits.push({ location: `pictures.${pic.file}.credit`, html: pic.credit });
-  }
-  for (const ch of story.chapters) {
-    for (const p of ch.paragraphs) {
-      if (p.evidence) noteUnits.push({ location: `p.${p.n}.evidence`, html: p.evidence });
-    }
-  }
-  for (const source of story.sources) {
-    for (const block of source.body) {
-      noteUnits.push(...splitHtmlNoteUnits(block, `sources.${source.id}`));
-    }
-  }
-  const extraGroups: [string, string[] | undefined][] = [
-    ['afterword', story.afterword?.body],
-    ['world', story.world],
-    ['witness', story.witness],
-    ['unknown', [story.unknown]],
-    ['visit', story.visit],
-    ['media', story.media],
-    ['reading', story.reading],
-    ['sentenceNote', story.sentenceNote],
-    ['exercises', story.exercises],
-    ['family.list', story.family.list],
-  ];
-  for (const [name, blocks] of extraGroups) {
-    if (!blocks) continue;
-    for (const block of blocks) {
-      noteUnits.push(...splitHtmlNoteUnits(block, name));
-    }
-  }
-  for (const group of ['before', 'beside', 'after'] as const) {
-    for (const member of story.family[group]) {
-      if (member.note) {
-        noteUnits.push({ location: `family.${group}.${member.name}`, html: member.note });
-      }
-    }
-  }
-
-  const violations: Violation[] = [];
-  for (const unit of noteUnits) {
-    const urls = extractUkWikipediaUrls(unit.html);
-    for (const url of urls) {
-      const recorded = reasonByUrl.get(url);
-      if (recorded && recorded.reason.trim().length > 0) {
-        usedReasons.add(`${recorded.slug}\0${recorded.url}`);
-        continue;
-      }
-      violations.push({
-        slug,
-        check: 'wikipedia-without-reason',
-        detail: `${unit.location} | ${url}`,
-      });
-    }
-  }
-
-  return dedupeViolations(violations);
+function collectWikipediaCitations(entry: LoadedBiography) {
+  return storyStrings(entry.story).flatMap(({ location, text }) =>
+    wikipediaUrls(text).map((url) => ({ slug: entry.slug, location, url })),
+  );
 }
 
 // --- Check 8: Family node with an empty note ---
@@ -1187,7 +1164,13 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
   return dedupeViolations(violations);
 }
 
-const htmlParseWindow = new Window();
+const htmlParseWindow = new Window({
+  settings: {
+    disableJavaScriptEvaluation: true,
+    disableJavaScriptFileLoading: true,
+    disableCSSFileLoading: true,
+  },
+});
 afterAll(async () => {
   await htmlParseWindow.happyDOM.abort();
 });
@@ -1284,10 +1267,44 @@ function collectHtmlSectionsForRevealCheck(story: Story): {
             location: 'family.list',
             html: story.family.list.join('\n'),
             baseHeadingLevel: 3,
-            keepStandaloneFragments: false,
+            keepStandaloneFragments: true,
           },
         ]
       : []),
+    {
+      location: 'world',
+      html: (story.world ?? []).join('\n'),
+      baseHeadingLevel: 3,
+      keepStandaloneFragments: true,
+    },
+    ...(['before', 'beside', 'after'] as const).flatMap((group) =>
+      story.family[group].map((member) => ({
+        location: `family.${group}.${member.name}`,
+        html: member.note,
+        baseHeadingLevel: 3,
+        keepStandaloneFragments: false,
+      })),
+    ),
+    {
+      location: 'sourceIntro',
+      html: story.sourceIntro,
+      baseHeadingLevel: 3,
+      keepStandaloneFragments: true,
+    },
+    ...story.chapters.flatMap((chapter) =>
+      chapter.paragraphs.flatMap((p) =>
+        p.evidence
+          ? [
+              {
+                location: `p.${p.n}.evidence`,
+                html: p.evidence,
+                baseHeadingLevel: 4,
+                keepStandaloneFragments: true,
+              },
+            ]
+          : [],
+      ),
+    ),
     ...story.sources.map((source) => ({
       location: `sources.${source.id}`,
       html: source.body.join('\n'),
@@ -1300,6 +1317,7 @@ function collectHtmlSectionsForRevealCheck(story: Story): {
 function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation[] {
   const violations: Violation[] = [];
   const doc = htmlParseWindow.document;
+  const markdown = entry.markdown.replace(/^(?: {2,}|- )(?=\S)/gm, '');
 
   for (const section of collectHtmlSectionsForRevealCheck(entry.story)) {
     if (!/data-reveal/i.test(section.html)) continue;
@@ -1340,8 +1358,7 @@ function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation
         const escapedLabel = label.replace(/[\\`*_[\]<>~&#]/g, '\\$&');
         if (!panelMd) {
           const hasLabel =
-            entry.markdown.includes(label) ||
-            (escapedLabel !== label && entry.markdown.includes(escapedLabel));
+            markdown.includes(label) || (escapedLabel !== label && markdown.includes(escapedLabel));
           if (!hasLabel) {
             violations.push({
               slug: entry.slug,
@@ -1352,7 +1369,7 @@ function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation
           continue;
         }
 
-        const panelIndex = entry.markdown.indexOf(panelMd);
+        const panelIndex = markdown.indexOf(panelMd);
         if (panelIndex === -1) {
           violations.push({
             slug: entry.slug,
@@ -1362,17 +1379,27 @@ function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation
           continue;
         }
 
-        const beforePanel = entry.markdown.slice(0, panelIndex);
-        const labelIndex = Math.max(
-          beforePanel.lastIndexOf(label),
-          escapedLabel !== label ? beforePanel.lastIndexOf(escapedLabel) : -1,
-        );
-        if (labelIndex === -1) {
+        const promptHeading = `${'#'.repeat(Math.min(6, section.baseHeadingLevel + 1))} ${escapedLabel}`;
+        const beforePanel = markdown.slice(0, panelIndex).trimEnd();
+        if (!beforePanel.endsWith(promptHeading)) {
           violations.push({
             slug: entry.slug,
             check: 'reveal-button-missing-markdown',
             detail: `${section.location}#${targetId} | ${label}`,
           });
+        } else if (button.classList.contains('card')) {
+          const previousBlock = beforePanel
+            .slice(0, -promptHeading.length)
+            .trimEnd()
+            .split('\n')
+            .at(-1);
+          if (previousBlock && extractVisibleHeadingText(previousBlock) === label) {
+            violations.push({
+              slug: entry.slug,
+              check: 'reveal-button-missing-markdown',
+              detail: `${section.location}#${targetId} | duplicate card prompt | ${label}`,
+            });
+          }
         }
       }
     } finally {
@@ -1381,6 +1408,282 @@ function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation
   }
 
   return dedupeViolations(violations);
+}
+
+function proseWithoutUrlsOrCode(text: string): string {
+  return text
+    .replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, ' ')
+    .replace(/(?:https?:\/\/|www\.)[^\s<>"«»]+/gi, ' ');
+}
+
+function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Violation[] {
+  const check = 'mixed-script-or-invisible-character';
+  const { slug, story, markdown } = entry;
+  const violations: Violation[] = [];
+  const template = htmlParseWindow.document.createElement('template');
+  const passages = [
+    { location: 'sentence', text: joinPassages(story.sentence) },
+    ...story.chapters.flatMap((chapter) =>
+      chapter.paragraphs.map((p) => ({ location: `p.${p.n}`, text: joinPassages(p.text) })),
+    ),
+  ];
+
+  for (const { location, text } of [
+    ...storyStrings(story),
+    ...passages,
+    { location: 'Markdown', text: markdown },
+  ]) {
+    // The pinned Stus quotation has one discretionary source hyphen. The exporter
+    // removes it, and any additional hyphen of this kind still fails this check.
+    const raw =
+      slug === 'vasyl-stus' && location === 'sources.6.body.0'
+        ? text.replace(
+            '«Маю себе за лю\u00ADдину, що пише вірші.»',
+            '«Маю себе за людину, що пише вірші.»',
+          )
+        : text;
+    let visible = raw;
+    let decoded = raw;
+    if (location !== 'Markdown' && /[<&]/.test(raw)) {
+      template.innerHTML = raw;
+      const fragment = template.content;
+      decoded = fragment.textContent;
+      fragment.querySelectorAll('pre,code,script,style').forEach((node) => node.replaceWith(' '));
+      // The reader displays the attribution in captions on a separate line.
+      if (location.endsWith('.caption')) {
+        fragment.querySelectorAll('small').forEach((node) => node.before(' '));
+      }
+      // Inline markup can split a single word. Block boundaries separate words.
+      fragment
+        .querySelectorAll(
+          'article,aside,blockquote,br,details,div,figcaption,figure,h1,h2,h3,h4,h5,h6,li,p,section,summary,td,th,text',
+        )
+        .forEach((node) => {
+          node.before(' ');
+          node.after(' ');
+        });
+      visible = fragment.textContent;
+    }
+    const invisible = new Set((raw + decoded).match(/\p{Cf}/gu));
+    for (const char of invisible) {
+      const codePoint = char.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0');
+      violations.push({ slug, check, detail: `${location} | U+${codePoint}` });
+    }
+
+    // Preserve the publisher's mixed-script masthead in this Franko citation only.
+    if (slug === 'ivan-franko' && visible.includes('«Родинні трагедії Івана Франка»')) {
+      visible = visible.replace(
+        '«НейроNEWS», 2018, № 1 (94), с. 56–62.',
+        '2018, № 1 (94), с. 56–62.',
+      );
+    }
+    const prose = proseWithoutUrlsOrCode(visible);
+    const words = prose.match(/[\p{L}\p{M}\p{N}]+(?:[’'][\p{L}\p{M}\p{N}]+)*/gu);
+    for (const word of new Set(words)) {
+      if (/\p{Script=Latin}/u.test(word) && /\p{Script=Cyrillic}/u.test(word)) {
+        violations.push({ slug, check, detail: `${location} | ${word}` });
+      }
+    }
+  }
+  return violations;
+}
+
+function sectionName(text: string): string {
+  return extractVisibleHeadingText(text)
+    .normalize('NFC')
+    .replace(/[.:!?]$/u, '')
+    .toLowerCase();
+}
+
+function detectMissingSectionCrossReferences(entry: LoadedBiography): Violation[] {
+  const sections = new Map<string, Set<string>>();
+  const parents: { level: number; items: Set<string> }[] = [];
+  const lines = proseWithoutUrlsOrCode(entry.markdown).split('\n');
+
+  for (const line of lines) {
+    const heading = line.trim().match(/^(#{1,6})\s+(.+)$/);
+    if (heading) {
+      const level = heading[1].length;
+      const name = sectionName(heading[2]);
+      while (parents.length && parents[parents.length - 1].level >= level) parents.pop();
+      for (const parent of parents) parent.items.add(name);
+      const items = sections.get(name) ?? new Set<string>();
+      sections.set(name, items);
+      parents.push({ level, items });
+      continue;
+    }
+    // Witness notes can name an item with a bold run-in heading instead of an ATX heading.
+    const item = line.trim().match(/^(?:(?:[-*+] |\d+\. ))?\*\*(.+?)\*\*/)?.[1];
+    if (item) for (const parent of parents) parent.items.add(sectionName(item));
+  }
+
+  const references = lines
+    .join('\n')
+    .matchAll(
+      /(?<!\p{L})(?:див\.\s+(?:(?:у|в)\s+)?розділ(?:і)?|(?:у|в)\s+розділі)\s+«([^»\n]+)»(?:\s*,\s*«([^»\n]+)»)?/giu,
+    );
+  const violations: Violation[] = [];
+  for (const [reference, section, item] of references) {
+    const items = sections.get(sectionName(section));
+    if (!items || (item && !items.has(sectionName(item)))) {
+      violations.push({
+        slug: entry.slug,
+        check: 'missing-section-cross-reference',
+        detail: reference,
+      });
+    }
+  }
+  return dedupeViolations(violations);
+}
+
+function detectInPageNavigationLeaks(entry: LoadedBiography): Violation[] {
+  const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
+  const markdown = entry.markdown
+    .split('\n')
+    .map((line) => extractVisibleHeadingText(line.replace(/\[↗\]\([^)]*\)/g, '')));
+  const lines = new Set(markdown.map((line) => line.replace(/^(?:[-*+] |\d+\. )/, '')));
+  const violations: Violation[] = [];
+  const template = htmlParseWindow.document.createElement('template');
+
+  const fragments = [
+    ...collectHtmlSectionsForRevealCheck(entry.story).map(({ location, html }) => ({
+      location,
+      html,
+    })),
+    ...[entry.story.opening, ...entry.story.pictures].flatMap((picture) => [
+      { location: `${picture.file}.caption`, html: picture.caption },
+      { location: `${picture.file}.credit`, html: picture.credit },
+    ]),
+  ];
+  for (const { location, html } of fragments) {
+    if (!/<a\b/i.test(html)) continue;
+    template.innerHTML = html;
+    for (const anchor of template.content.querySelectorAll('a[href]')) {
+      const target = anchor.getAttribute('href')?.trim() ?? '';
+      if (!target.startsWith('#')) continue;
+      const label = normalize(anchor.textContent);
+      const wrapper = anchor.closest('.back,.noteLink');
+      const nav = anchor.closest('nav');
+      let leaked: string | undefined;
+      if (wrapper) {
+        const control = normalize(wrapper.textContent.replace(/↗/g, ''));
+        if (lines.has(control)) leaked = control;
+      } else if (nav) {
+        const menuItem = normalize(
+          Array.from(anchor.children, (node) => node.textContent).join(' — '),
+        );
+        leaked = [menuItem, label].find((item) => item && lines.has(item));
+      } else if (isFragmentNavigationLabel(label)) {
+        const plain = label.replace(/\s*↗$/, '');
+        const context = anchor.closest('p,li,td,th,figcaption')?.textContent;
+        const candidate = context
+          ? normalize(context).replace(label, plain || label)
+          : plain || label;
+        if (markdown.some((line) => line.includes(candidate))) leaked = label;
+      }
+      if (leaked) {
+        violations.push({
+          slug: entry.slug,
+          check: 'in-page-navigation-markdown',
+          detail: `${location} | ${target} | ${leaked}`,
+        });
+      }
+    }
+  }
+  return dedupeViolations(violations);
+}
+
+function detectInertButtons(entry: LoadedBiography): Violation[] {
+  const doc = htmlParseWindow.document;
+  const fragments = [
+    { location: 'exercises', text: (entry.story.exercises ?? []).join('\n') },
+    ...storyStrings(entry.story).filter(({ location }) => !location.startsWith('exercises.')),
+  ];
+
+  // The reader wires exercises inside #practice and glossary buttons throughout the page.
+  // ARIA announces a relationship but does not implement a click handler.
+  const template = doc.createElement('template');
+  const violations: Violation[] = [];
+  for (const { location, text } of fragments) {
+    if (!/<button\b/i.test(text)) continue;
+    template.innerHTML = text;
+    const target = (id: string | null) => (id ? template.content.getElementById(id) : null);
+    for (const button of template.content.querySelectorAll('button')) {
+      const controls = target(button.getAttribute('aria-controls'));
+      const word = button.getAttribute('data-word');
+      const pick = button.closest('[data-pick]')?.getAttribute('data-pick');
+      const choices = button.closest('[data-choices]')?.getAttribute('data-choices') ?? null;
+      const form = button.getAttribute('form');
+      const hasForm = form ? target(form)?.localName === 'form' : button.closest('form') !== null;
+      const hasNativeAction =
+        (hasForm && ['submit', 'reset'].includes(button.type)) ||
+        (button.hasAttribute('command') && target(button.getAttribute('commandfor'))) ||
+        target(button.getAttribute('popovertarget'))?.hasAttribute('popover');
+      const hasGlossaryAction =
+        button.classList.contains('word') &&
+        word !== null &&
+        /^\d+$/.test(word) &&
+        Number(word) < entry.story.glossary.length;
+      const hasExerciseAction =
+        location === 'exercises' &&
+        ((button.hasAttribute('data-reveal') && controls) ||
+          (button.getAttribute('role') === 'tab' && button.closest('[data-tabs]') && controls) ||
+          (button.classList.contains('card') && pick && target(`${pick}-after`) && controls) ||
+          (target(choices) && target(button.getAttribute('data-for'))));
+      if (
+        button.hasAttribute('disabled') ||
+        button.getAttribute('onclick')?.trim() ||
+        hasNativeAction ||
+        hasGlossaryAction ||
+        hasExerciseAction
+      )
+        continue;
+      violations.push({
+        slug: entry.slug,
+        check: 'inert-button',
+        detail: `${location} | ${button.textContent.replace(/\s+/g, ' ').trim()}`,
+      });
+    }
+  }
+  return violations;
+}
+
+const NEW_BIO_PARAGRAPHS_PER_MINUTE = 6.5;
+
+// The biography owner signed off on these seven initial lives (C-12588).
+// Use the original count / displayed minutes so rounding cannot loosen their ceilings.
+const LEGACY_PARAGRAPHS_PER_MINUTE: Readonly<Record<string, number>> = {
+  'danylo-romanovych': 88 / 18,
+  'hryhorii-skovoroda': 139 / 15,
+  'vasyl-stus': 118 / 17,
+  'viktoriia-amelina': 116 / 15,
+  'ivan-franko': 152 / 18,
+  'olena-stepaniv': 197 / 26,
+  'ivan-sirko': 92 / 20,
+};
+
+function detectChoppyNarrative(entry: LoadedBiography): Violation[] {
+  const check = 'paragraph-rhythm';
+  // StoryReader.astro displays story.duration directly beside the reading link.
+  const minutes = Number(entry.story.duration.match(/(\d+)\s+хв(?:илин[аи]?)?(?!\p{L})/u)?.[1]);
+  if (!Number.isSafeInteger(minutes) || minutes < 1) {
+    return [{ slug: entry.slug, check, detail: `invalid reading time: ${entry.story.duration}` }];
+  }
+  const paragraphs = entry.story.chapters.reduce(
+    (count, chapter) => count + chapter.paragraphs.length,
+    0,
+  );
+  const ceiling = LEGACY_PARAGRAPHS_PER_MINUTE[entry.slug] ?? NEW_BIO_PARAGRAPHS_PER_MINUTE;
+  const rate = paragraphs / minutes;
+  return rate > ceiling
+    ? [
+        {
+          slug: entry.slug,
+          check,
+          detail: `${paragraphs} / ${minutes} = ${rate.toFixed(2)} p/min (limit ${ceiling.toFixed(2)})`,
+        },
+      ]
+    : [];
 }
 
 function runCheckAcrossEntries(
@@ -1437,9 +1740,26 @@ function runCheckAcrossEntries(
           invalidReasons.push(`duplicate wikipediaReason: ${item.slug} / ${item.url}`);
         seen.add(key);
       }
-      violations = entries.flatMap((entry) =>
-        detectWikipediaWithoutReason(entry, baseline.wikipediaReasons, used),
+      const citations = entries.flatMap(collectWikipediaCitations);
+      const urls = new Set(citations.map(({ url }) => url));
+      if (urls.size > baseline.wikipediaReasons.length) {
+        invalidReasons.push(
+          `Wikipedia citation count ${urls.size} exceeds the ${baseline.wikipediaReasons.length} recorded reasons`,
+        );
+      }
+      const recorded = new Set(
+        baseline.wikipediaReasons
+          .filter(({ reason }) => reason.trim())
+          .map(({ slug, url }) => `${slug}\0${url}`),
       );
+      for (const { slug, location, url } of citations) {
+        const key = `${slug}\0${url}`;
+        if (recorded.has(key)) {
+          used.add(key);
+        } else {
+          violations.push({ slug, check, detail: `${location} | ${url}` });
+        }
+      }
       const unusedExemptions = baseline.wikipediaReasons
         .filter((item) => !slugs.has(item.slug) || !used.has(`${item.slug}\0${item.url}`))
         .map((item) => `${item.slug} | ${item.url}`);
@@ -1474,6 +1794,21 @@ function runCheckAcrossEntries(
       break;
     case 'reveal-button-missing-markdown':
       violations = entries.flatMap(detectRevealButtonsMissingInMarkdown);
+      break;
+    case 'mixed-script-or-invisible-character':
+      violations = entries.flatMap(detectMixedScriptsAndInvisibleCharacters);
+      break;
+    case 'missing-section-cross-reference':
+      violations = entries.flatMap(detectMissingSectionCrossReferences);
+      break;
+    case 'in-page-navigation-markdown':
+      violations = entries.flatMap(detectInPageNavigationLeaks);
+      break;
+    case 'inert-button':
+      violations = entries.flatMap(detectInertButtons);
+      break;
+    case 'paragraph-rhythm':
+      violations = entries.flatMap(detectChoppyNarrative);
       break;
   }
 
@@ -1551,6 +1886,11 @@ const ALL_CHECKS: CheckId[] = [
   'all-stops-approximate',
   'html-only-label-markdown',
   'reveal-button-missing-markdown',
+  'mixed-script-or-invisible-character',
+  'missing-section-cross-reference',
+  'in-page-navigation-markdown',
+  'inert-button',
+  'paragraph-rhythm',
 ];
 
 function loadBaseline(): Baseline {
@@ -1788,8 +2128,19 @@ describe('biography series apparatus checks (site/src/data/bio/series.json)', ()
     assertRatchetClean('unknown-not-list', seriesEntries, checkedInBaseline);
   });
 
-  it('catches uk.wikipedia.org citations without a recorded reason across the series (defect class: bio_series_wikipedia_without_reason)', () => {
+  it('requires a recorded reason for every Wikipedia citation and caps the unique count across the series (defect class: bio_series_wikipedia_without_reason)', () => {
     assertRatchetClean('wikipedia-without-reason', seriesEntries, checkedInBaseline);
+    const base = loadBaseMainBaseline();
+    if (base) {
+      const recordedOnBase = new Set(
+        base.wikipediaReasons.map(({ slug, url }) => `${slug}\0${url}`),
+      );
+      expect(
+        checkedInBaseline.wikipediaReasons.filter(
+          ({ slug, url }) => !recordedOnBase.has(`${slug}\0${url}`),
+        ),
+      ).toEqual([]);
+    }
   });
 
   it('catches family nodes with an empty note across the series (defect class: bio_series_empty_family_note)', () => {
@@ -1815,6 +2166,26 @@ describe('biography series apparatus checks (site/src/data/bio/series.json)', ()
   it('catches data-reveal button prompts missing before their controlled panels in Markdown across the series (defect class: bio_series_reveal_button_missing_markdown)', () => {
     assertRatchetClean('reveal-button-missing-markdown', seriesEntries, checkedInBaseline);
   });
+
+  it('catches mixed Latin/Cyrillic tokens and invisible format characters across the series (defect class: bio_series_mixed_script_or_invisible_character)', () => {
+    assertRatchetClean('mixed-script-or-invisible-character', seriesEntries, checkedInBaseline);
+  });
+
+  it('catches cross-references to missing sections or items within the wrong section across the series (defect class: bio_series_missing_section_cross_reference)', () => {
+    assertRatchetClean('missing-section-cross-reference', seriesEntries, checkedInBaseline);
+  });
+
+  it('catches in-page navigation labels leaking into Markdown across the series (defect class: bio_series_in_page_navigation_markdown)', () => {
+    assertRatchetClean('in-page-navigation-markdown', seriesEntries, checkedInBaseline);
+  });
+
+  it('catches buttons without working targets or bindings across the series (defect class: bio_series_inert_button)', () => {
+    assertRatchetClean('inert-button', seriesEntries, checkedInBaseline);
+  });
+
+  it('caps story paragraphs per displayed reading minute across the series (defect class: bio_series_paragraph_rhythm)', () => {
+    assertRatchetClean('paragraph-rhythm', seriesEntries, checkedInBaseline);
+  });
 });
 
 describe('synthetic defect detection, real-entry anchors, and ratchet mechanics', () => {
@@ -1825,7 +2196,7 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     approxStopsReasons: [],
   };
 
-  it('passes all 13 checks on a clean synthetic biography entry (defect class: bio_series_false_positive_on_clean_entry)', () => {
+  it('passes all checks on a clean synthetic biography entry (defect class: bio_series_false_positive_on_clean_entry)', () => {
     const clean = makeCleanSyntheticEntry();
     for (const check of ALL_CHECKS) {
       expect(runCheckAcrossEntries(check, [clean], emptyBaseline).violations, check).toEqual([]);
@@ -1939,9 +2310,12 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     expect(detectVerificationDumps(withUntitledRows)).toHaveLength(1);
   });
 
-  it('fails check 4 on bare note codes outside brackets (including internal source anchors) while allowing bracketed markers in Markdown (defect class: bio_series_bare_note_code_synthetic)', () => {
+  it('fails check 4 on bare note codes and missing numbered note markers while allowing bracketed markers in Markdown (defect class: bio_series_bare_note_code_synthetic)', () => {
     const entry = makeCleanSyntheticEntry({
-      witness: ['<p>Текст свідчення. <a href="#ref1">Дж3</a></p>'],
+      witness: [
+        '<p>Текст свідчення. <a href="#ref1">Дж3</a></p>',
+        '<p>Згадано лист.<sup><a href="#ref-note1">1</a></sup></p>',
+      ],
       sentenceNote: ['<p><a href="#r1">Р1</a> · <a href="#r2">Р2</a></p>'],
       sources: [
         { id: 'ev1', title: 'Абзаци оповіді', body: [] },
@@ -1958,6 +2332,7 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
       markdown: [
         '## Звідки ми це знаємо',
         'Текст свідчення. Дж3',
+        'Згадано лист.1',
         '## Одне речення',
         'Р1 · Р2',
         '## Джерела',
@@ -1966,11 +2341,13 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     };
     const hits = detectBareNoteCodesInMarkdown(regressed);
     expect(hits.map((v) => v.detail)).toEqual([
+      '#ref-note1 | expected 1 [прим. 1] marker(s), found 0',
       '## Звідки ми це знаємо | Дж3 | Текст свідчення. Дж3',
       '## Одне речення | Р1 · Р2',
       '## Джерела | Дж3 | У свідченні Дж3 згадано лист.',
     ]);
     expect(entry.markdown).toContain('Текст свідчення. [Дж3]');
+    expect(entry.markdown).toContain('[прим. 1]');
     expect(entry.markdown).toContain('[Р1] · [Р2]');
     expect(entry.markdown).toContain('У свідченні [Дж3] згадано лист.');
     expect(detectBareNoteCodesInMarkdown(entry)).toEqual([]);
@@ -2020,12 +2397,12 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
       {
         slug: 'synthetic-life',
         check: 'wikipedia-without-reason',
-        detail: `sources.geo (Київ) | ${url}`,
+        detail: `sources.1.body.0 | ${url}`,
       },
       {
         slug: 'synthetic-life',
         check: 'wikipedia-without-reason',
-        detail: `world | ${url}`,
+        detail: `world.0 | ${url}`,
       },
     ]);
 
@@ -2045,6 +2422,124 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
       withReason,
     );
     expect(staleReason.unusedExemptions).toEqual([`synthetic-life | ${url}`]);
+
+    const additional = 'https://en.m.wikipedia.org/wiki/Kyiv';
+    const secondLife = {
+      ...makeCleanSyntheticEntry({
+        sourceIntro: `<a href=${additional}>Kyiv</a> and https://wikipedia.org.example/wiki/Kyiv.`,
+      }),
+      slug: 'second-life',
+    };
+    expect(compareRatchet('wikipedia-without-reason', [withWiki, secondLife], withReason)).toEqual({
+      unexpected: [
+        {
+          slug: 'second-life',
+          check: 'wikipedia-without-reason',
+          detail: `sourceIntro | ${additional}`,
+        },
+      ],
+      stale: [],
+      unusedExemptions: [],
+      invalidReasons: ['Wikipedia citation count 2 exceeds the 1 recorded reasons'],
+    });
+    expect(
+      compareRatchet('wikipedia-without-reason', [withWiki], emptyBaseline).invalidReasons,
+    ).toEqual(['Wikipedia citation count 1 exceeds the 0 recorded reasons']);
+  });
+
+  it('flags mixed letters and invisible characters while allowing URLs, attributes and code examples (defect class: bio_series_mixed_script_or_invisible_character_synthetic)', () => {
+    const protectedText = makeCleanSyntheticEntry({
+      sourceIntro:
+        '<p title="Киïв">Київ, Kyiv, <code>Киïв</code>, <a href="https://example.org/Киïв">Київ</a>.</p>',
+    });
+    expect(detectMixedScriptsAndInvisibleCharacters(protectedText)).toEqual([]);
+    const broken = makeCleanSyntheticEntry({
+      witness: ['<p>Ки<em>ï</em>в&ZeroWidthSpace;. Контроль\u200C\u200D\uFEFF\u2060.</p>'],
+    });
+    expect(
+      new Set(
+        detectMixedScriptsAndInvisibleCharacters(broken).map(
+          ({ detail }) => detail.split(' | ')[1],
+        ),
+      ),
+    ).toEqual(new Set(['Киïв', 'U+200B', 'U+200C', 'U+200D', 'U+FEFF', 'U+2060']));
+  });
+
+  it('rejects a missing section and a real item named under the wrong section (defect class: bio_series_missing_section_cross_reference_synthetic)', () => {
+    const entry = makeCleanSyntheticEntry({
+      witness: ['<p><strong>Перший день.</strong> Розповідь очевидця.</p>'],
+      visit: ['<h3>Музей</h3><p>У місті.</p>'],
+      sourceIntro: [
+        'У розділі «Прогалина» є згадки.',
+        'Див. розділ «Звідки ми це знаємо», «Музей».',
+        'Див. розділ «Звідки ми це знаємо», «Перший день».',
+        'Див. у розділі «Що залишилося сьогодні», «Музей».',
+      ].join(' '),
+    });
+    expect(detectMissingSectionCrossReferences(entry).map(({ detail }) => detail)).toEqual([
+      'У розділі «Прогалина»',
+      'Див. розділ «Звідки ми це знаємо», «Музей»',
+    ]);
+  });
+
+  it('rejects exported inline jump labels, exercise menus including spaced child labels, and back-jumps (defect class: bio_series_in_page_navigation_markdown_synthetic)', () => {
+    const entry = makeCleanSyntheticEntry({
+      exercises: [
+        '<nav><ol><li><a href="#story"><b>Меню</b><span>До оповіді</span></a></li><li><a href="#holosy"><b>Чия «отчизна»?</b> <span>Два листи Гордієнка й одна рада</span></a></li></ol></nav>',
+        '<p>Зверніть увагу (<a href="#now">перейти до світлин</a>).</p>',
+        '<p>Оповідь (<a href="#a1">абзац 1</a>).</p>',
+        '<span class="back">↑ Абзац <a href="#a1">1</a></span>',
+      ],
+    });
+    expect(detectInPageNavigationLeaks(entry)).toEqual([]);
+    const regressed = {
+      ...entry,
+      markdown:
+        '1. **Меню** — До оповіді\n2. **Чия «отчизна»?** Два листи Гордієнка й одна рада\n\nЗверніть увагу (перейти до світлин).\n\nОповідь (абзац 1).\n\n↑ Абзац 1',
+    };
+    expect(detectInPageNavigationLeaks(regressed).map(({ detail }) => detail)).toEqual([
+      'exercises | #story | Меню — До оповіді',
+      'exercises | #holosy | Чия «отчизна»? Два листи Гордієнка й одна рада',
+      'exercises | #now | перейти до світлин',
+      'exercises | #a1 | ↑ Абзац 1',
+    ]);
+  });
+
+  it('rejects inert buttons even when ARIA names an existing target (defect class: bio_series_inert_button_synthetic)', () => {
+    const entry = makeCleanSyntheticEntry({
+      exercises: [
+        '<button>Без дії</button><button aria-controls="answer">Лише ARIA</button>',
+        '<button data-reveal aria-controls="missing">Без цілі</button>',
+        '<button data-reveal aria-controls="answer">Показати</button><div id="answer">Відповідь</div>',
+        '<div data-tabs><button role="tab" aria-controls="panel">Вкладка</button><div id="panel" role="tabpanel">Панель</div></div>',
+        '<button disabled>Недоступно</button>',
+      ],
+      world: ['<button class="word" data-word="0">кузня</button>'],
+    });
+    expect(detectInertButtons(entry).map(({ detail }) => detail)).toEqual([
+      'exercises | Без дії',
+      'exercises | Лише ARIA',
+      'exercises | Без цілі',
+    ]);
+  });
+
+  it('rejects choppy new and signed-off stories and unreadable durations (defect class: bio_series_paragraph_rhythm_synthetic)', () => {
+    const short = makeCleanSyntheticEntry({ duration: '1 частина · ≈ 2 хв читання' });
+    const chapter = short.story.chapters[0];
+    chapter.paragraphs = Array.from({ length: 13 }, (_, index) => ({
+      ...chapter.paragraphs[0],
+      n: index + 1,
+    }));
+    expect(detectChoppyNarrative(short)).toEqual([]);
+    expect(detectChoppyNarrative({ ...short, slug: 'danylo-romanovych' })).toHaveLength(1);
+    chapter.paragraphs.push({ ...chapter.paragraphs[0], n: 14 });
+    expect(detectChoppyNarrative(short).map(({ detail }) => detail)).toEqual([
+      '14 / 2 = 7.00 p/min (limit 6.50)',
+    ]);
+    short.story.duration = '1 частина · ≈ 0 хв читання';
+    expect(detectChoppyNarrative(short).map(({ detail }) => detail)).toEqual([
+      'invalid reading time: 1 частина · ≈ 0 хв читання',
+    ]);
   });
 
   it('fails check 8 on a family node with an empty note (defect class: bio_series_empty_family_note_synthetic)', () => {
@@ -2271,6 +2766,43 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
 
     expect(detectRevealButtonsMissingInMarkdown(entry)).toEqual([]);
     expect(detectHtmlOnlyLabelsInMarkdown(entry)).toEqual([]);
+  });
+
+  it('checks reveal prompts in world notes, family notes, source introductions, and paragraph evidence (defect class: bio_series_reveal_button_section_coverage)', () => {
+    const reveal = (id: string) =>
+      `<button data-reveal aria-controls="${id}">Prompt ${id}</button><div id="${id}"><p>Answer ${id}.</p></div>`;
+    const { chapters } = makeCleanSyntheticEntry().story;
+    chapters[0].paragraphs[0].evidence = reveal('evidence');
+    const entry = makeCleanSyntheticEntry({
+      chapters,
+      world: [reveal('world')],
+      family: { before: [{ name: 'Іван', note: reveal('family') }], beside: [], after: [] },
+      sourceIntro: reveal('intro'),
+    });
+    expect(detectRevealButtonsMissingInMarkdown(entry)).toEqual([]);
+    const regressed = { ...entry, markdown: entry.markdown.replace(/#{4,5} Prompt \w+/g, '') };
+    expect(detectRevealButtonsMissingInMarkdown(regressed).map(({ detail }) => detail)).toEqual([
+      'world#world | Prompt world',
+      'family.before.Іван#family | Prompt family',
+      'sourceIntro#intro | Prompt intro',
+      'p.1.evidence#evidence | Prompt evidence',
+    ]);
+  });
+
+  it('rejects a reveal card that appears both alone and before the panel (defect class: bio_series_card_reveal_duplicate_synthetic)', () => {
+    const entry = makeCleanSyntheticEntry({
+      exercises: [
+        '<button class="card" data-reveal aria-controls="answer">Card prompt</button><div id="answer"><p>Answer.</p></div>',
+      ],
+    });
+    const regressed = {
+      ...entry,
+      markdown: entry.markdown.replace('#### Card prompt', 'Card prompt\n\n#### Card prompt'),
+    };
+    expect(detectRevealButtonsMissingInMarkdown(entry)).toEqual([]);
+    expect(detectRevealButtonsMissingInMarkdown(regressed).map(({ detail }) => detail)).toEqual([
+      'exercises#answer | duplicate card prompt | Card prompt',
+    ]);
   });
 
   it('ratchet fails on deleted live entries, stale entries, baseline growth, or unreadable base fixture (defect class: bio_series_ratchet_enforces_shrink_only_exact_diff)', () => {

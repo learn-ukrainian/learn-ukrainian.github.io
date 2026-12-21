@@ -129,7 +129,10 @@ Every period below cites at least one commit that resolves on `main`.
    attached to the story's paragraphs naming their historical sources (in the published
    pages, each paragraph carries source notes or shared source references). Danylo
    Romanovych's writer was picked through a blind contest of three writers; Vasyl Stus was
-   written by GPT-6.3 Astra.
+   written by GPT-6.3 Astra. Avoid chopping the story into micro-paragraphs. Fold a brief lead-in
+   into the quotation or scene it introduces, and group routine transitions into paragraphs of
+   two to four sentences. Aim for Danylo Romanovych’s rhythm of about five story paragraphs
+   per reading minute.
 3. **Blind readers.**
    Three models from different companies read only the text, each playing a reader —
    including one playing someone raised abroad in a Ukrainian family without Ukrainian

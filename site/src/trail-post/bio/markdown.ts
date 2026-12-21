@@ -48,6 +48,17 @@ const VOID_TAGS = new Set([
 const SKIPPED_SUBTREES = new Set(['svg', 'script', 'style']);
 const NOTE_CODE = '[А-ЯІЇЄҐ][а-яіїєґ]?\\d+';
 const NOTE_CODES_RE = new RegExp(`^${NOTE_CODE}(?:\\s*[·,;]\\s*${NOTE_CODE})*$`, 'u');
+const NUMBERED_NOTE_HREF_RE = /^#ref-note(\d+)$/;
+
+export function isFragmentNavigationLabel(label: string): boolean {
+  const text = label.trim();
+  if (/^абзац(?:и)?\s+\d/iu.test(text) || NOTE_CODES_RE.test(text.replace(/\s*↗$/, ''))) {
+    return false;
+  }
+  return /[↗↑←→]$|^[↗↑←→]|^(?:перейти (?:до|на)|повернутися (?:до|на|назад)|назад до|jump to|skip to|back to|return to)\s/iu.test(
+    text,
+  );
+}
 
 const BLOCK_TAGS = new Set([
   'article',
@@ -119,9 +130,8 @@ const NAMED_ENTITIES: Record<string, string> = {
 };
 
 export function decodeHtmlEntities(input: string): string {
-  return input.replace(
-    /&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]+);/g,
-    (match, entity: string) => {
+  return input
+    .replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]+);/g, (match, entity: string) => {
       if (entity.startsWith('#x') || entity.startsWith('#X')) {
         const code = Number.parseInt(entity.slice(2), 16);
         if (
@@ -149,8 +159,8 @@ export function decodeHtmlEntities(input: string): string {
       return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, entity)
         ? NAMED_ENTITIES[entity]
         : match;
-    },
-  );
+    })
+    .replace(/\u00AD/g, '');
 }
 
 function parseAttributes(raw: string): Record<string, string> {
@@ -297,7 +307,12 @@ function parseHtmlFragment(html: string, exerciseControls?: Map<string, ElementN
         exerciseControls.set(ariaControls, node);
       }
     }
-    if (!isHtmlOnlyControl(node) && (tag !== 'summary' || parent.tag === 'details')) {
+    const navigationLink = isFragmentLink(node) && stack.some((el) => el.tag === 'nav');
+    if (
+      !navigationLink &&
+      !isHtmlOnlyControl(node) &&
+      (tag !== 'summary' || parent.tag === 'details')
+    ) {
       parent.children.push(node);
     }
     if (!selfClosing && !VOID_TAGS.has(tag)) {
@@ -316,8 +331,11 @@ function isHtmlOnlyControl(node: ElementNode): boolean {
   const classes = classList(node);
   return (
     classes.has('only-js') ||
+    (node.tag === 'span' && classes.has('back')) ||
+    (node.tag === 'p' && classes.has('noteLink')) ||
     (node.tag === 'div' && node.attrs.role === 'tablist') ||
-    (node.tag === 'button' && !classes.has('card') && !classes.has('word'))
+    (node.tag === 'button' &&
+      ('data-reveal' in node.attrs || (!classes.has('card') && !classes.has('word'))))
   );
 }
 
@@ -399,6 +417,14 @@ function fragmentLabel(link: ElementNode): string {
   return extractRawText(link.children).replace(/\s+/g, ' ').trim().replace(/\s*↗$/, '');
 }
 
+function numberedNote(node: ElementNode): string | undefined {
+  if (node.tag !== 'sup') return;
+  const link = node.children.find((child) => child.type === 'element' && child.tag === 'a');
+  return link?.type === 'element'
+    ? link.attrs.href?.trim().match(NUMBERED_NOTE_HREF_RE)?.[1]
+    : undefined;
+}
+
 function containsHeading(nodes: HtmlNode[]): boolean {
   return nodes.some(
     (node) =>
@@ -436,6 +462,29 @@ function renderInlineNodes(
     if (node.type === 'text') {
       const normalized = normalizeInlineWhitespace(node.value);
       out += escapeTablePipes ? escapeTableCellText(normalized) : normalized;
+      continue;
+    }
+
+    const note = numberedNote(node);
+    const isJump = isFragmentLink(node) && isFragmentNavigationLabel(extractRawText(node.children));
+    if (note || isJump) {
+      const next = nodes[i + 1];
+      let following = next?.type === 'text' ? normalizeInlineWhitespace(next.value) : '';
+      const closing = note ? /^\s*\]/ : /^\s*\)/;
+      const opening = note ? /\[\s*$/ : /\(\s*$/;
+      if (opening.test(out) && closing.test(following)) {
+        out = out.replace(opening, '');
+        following = following.replace(closing, '');
+      }
+      if (isJump && /^[\s]*[,.;:!?)]/.test(following)) {
+        out = out.trimEnd();
+        following = following.trimStart();
+      }
+      if (note) out += `[прим. ${note}]`;
+      if (next?.type === 'text') {
+        out += escapeTablePipes ? escapeTableCellText(following) : following;
+        i += 1;
+      }
       continue;
     }
 
