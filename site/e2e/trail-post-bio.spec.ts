@@ -448,7 +448,7 @@ test.describe('isolated static rendering of the same routes with published recor
             await expect(page.locator('.chapter')).toHaveCount(first ? 9 : 2);
             await expect(page.locator('.par')).toHaveCount(first ? 88 : 2);
             await expect(page.locator('.dates li')).toHaveCount(first ? 12 : 1);
-            await expect(page.locator('.tree a')).toHaveCount(first ? 7 : 2);
+            await expect(page.locator('.tree a')).toHaveCount(first ? 8 : 2);
             for (const part of [
               '.front',
               '#atlas',

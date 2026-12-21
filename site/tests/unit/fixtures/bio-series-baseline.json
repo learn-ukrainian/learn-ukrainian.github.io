@@ -1,31 +1,6 @@
 {
   "violations": [
     {
-      "slug": "danylo-romanovych",
-      "check": "empty-family-note",
-      "detail": "family.beside: Данило"
-    },
-    {
-      "slug": "danylo-romanovych",
-      "check": "straight-typography",
-      "detail": "pictures.portal.alt | apostrophe | білокам'яні"
-    },
-    {
-      "slug": "danylo-romanovych",
-      "check": "straight-typography",
-      "detail": "pictures.portal.caption | apostrophe | білокам'яні"
-    },
-    {
-      "slug": "danylo-romanovych",
-      "check": "straight-typography",
-      "detail": "pictures.portal.credit | apostrophe | білокам'яні"
-    },
-    {
-      "slug": "danylo-romanovych",
-      "check": "verification-dump",
-      "detail": "sources.ev8 (Мовні джерела): morphology-check table"
-    },
-    {
       "slug": "hryhorii-skovoroda",
       "check": "missing-exercises",
       "detail": "missing or empty exercises («Після розповіді»)"
