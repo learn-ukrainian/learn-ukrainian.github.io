@@ -33,7 +33,7 @@ test('an unapproved life leaks into a route, a listing or llms.txt', async () =>
 test('the checked story drifts, or its Markdown loses a paragraph or a note', () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'b0ba62608f63e45caed8b6c5cb6a76ed49f3cdd4a5839e217b2b024d9de2b9ff',
+    'f19d6b7441e03e45a81f9fe23971ca7a30274c5de6c0aa098ca0bf87883620ab',
   );
   const md = renderBiographyMarkdown(story, slug);
   expect(md).toContain('# Ольга');
@@ -51,6 +51,7 @@ test('chronicle speech or a legend is presented as established fact', () => {
   }
   const text = prose.join('\n');
   for (const signal of [
+    'Розповідають, що до Києва припливли свати.',
     'сватання, човен, лазню й бенкет додала легенда',
     'Про те, як Київ урятувався, розповідали легенду.',
     'Це сватання — така сама легенда, як і перше.',
@@ -59,6 +60,14 @@ test('chronicle speech or a legend is presented as established fact', () => {
     expect(text).toContain(signal);
   }
   expect(story.visit.join('')).toContain('Легенда каже, що тут купалася княгиня.');
+});
+
+test('a quotation keeps an old spelling although the page says it was modernised', () => {
+  const page = JSON.stringify(original);
+  expect(page).toContain('осучаснено правопис і закінчення, слова авторів збережено');
+  const old =
+    /Київі|(?:щен|тан|чін)нє|иньш|ріжн|леґенд|льоґ|фіґур|візантий|була ся|мусіл|жадним|(?:цареви|послови|чести|Повісти|анали)(?![а-яіїєґ])/;
+  expect(page.match(old)?.[0]).toBeUndefined();
 });
 
 test('HTML points readers at a missing note, or a closing story loses its open question', async () => {
