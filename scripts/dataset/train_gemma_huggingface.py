@@ -113,7 +113,7 @@ def train() -> None:
         fp16=False,
         bf16=True,
         max_grad_norm=0.3,
-        warmup_ratio=0.03,
+        warmup_steps=0.03,
         lr_scheduler_type="constant",
         save_strategy="epoch",
         push_to_hub=False,
