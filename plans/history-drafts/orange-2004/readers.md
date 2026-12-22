@@ -56,7 +56,7 @@ The author checked the final page, including captions, image descriptions, map l
 
 The [dictionary register](sources.md#reading-the-words) distinguishes stress evidence from meaning. The lookup gaps leave the levels unknown. This adult reading has no assigned CEFR band.
 
-## Held reading copy
+## Held reading copy at 04175a325ce
 
 Open [the standalone page](render/draft.html) in a browser after downloading the render directory. Keep the three JPEGs beside the HTML. The map is inline. The record links need a connection. [The Markdown](render/lesson.md) is a byte-for-byte copy of the revised [lesson](draft.md). The [phone](render/390.webp) and [desktop](render/1440.webp) captures include every section.
 
@@ -99,4 +99,15 @@ The full-page PNGs are preserved separately. The repository copies have the same
 
 For the final visual reading, **gemini-4-neon-high** on AGY inspected the full page in six desktop strips and nine phone strips, plus enlarged views of the dictionary and navigation. The reader compared the Danylo entry and checked the revised closing quotation, the exhibition question and all three accents. No required revisions remained. The note gives the year of the reunion. I retained the eighth anniversary in the prose to parallel the twentieth anniversary in Kyiv. The HTML breaks the long constitutional explanation into two paragraphs under one note and gives the map labels slightly more clearance. The wording is the same in both formats.
 
-The separate native Claude editing assignment concerns the earlier draft. Its report was unavailable when these captures were recorded. No editorial sign-off is inferred from that assignment.
+The two native Claude readings of the earlier draft are now recorded in the [editorial decisions](opus56-dispositions.md). The checks above describe the editions as originally read.
+
+## Revised reading copy after the two editorial readings
+
+[Open the page](render/draft.html) or read the [Markdown](render/lesson.md). The [phone](render/390.webp) and [desktop](render/1440.webp) captures show three city markers and a separate link to the Donetsk oblast passage. [SHA256SUMS](SHA256SUMS) identifies the current edition. Run `sha256sum -c SHA256SUMS` from this directory.
+
+The author reproduced both original PNG digests before rendering the revision. Chromium at 320, 390, 768 and 1440 px showed identical text, 25 notes, three decoded photographs, nine dates, three entries and three prompts. The 86 external links matched the 36 Markdown reference URLs. All internal targets resolved. There were no browser errors, horizontal overflows, overlapping prose and note columns or axe violations. The Markdown export matches the draft byte for byte.
+
+| Width | Full height | WebP encoding | Source PNG SHA-256 |
+| ---: | ---: | --- | --- |
+| 390 | 13,453 | lossless | `0bf3c16ce6fee471f7ef751c2133163c76ab194eba8f915728337a5557d7dbe7` |
+| 1440 | 9,577 | quality 95 | `7f1fafdf8029f355c0df3164e944347a94baf5ac8457e3e32a8aa57a658c27ee` |

@@ -91,7 +91,7 @@ An independent **gemini-4-neon-high** reading on AGY checked the earlier Markdow
 
 The reader matched the singular firework to the Kharkiv report, the upper-left notice and limited credit to the guide, the cancelled resolution to the order, the domestic scope to Article 2(12–13) and the earlier reunion quotation to its speaker. The two geographic repositories remained inaccessible to the reader. Using the source data supplied with this round, the reader matched 98 of 98 outline points and four of four city coordinates. No factual correction was requested.
 
-The additional native Claude fact check for this edition remains outstanding. The earlier reading of the story is not a second fact check of the revised text.
+The later native Claude fact check concerned the earlier draft. See the [editorial decisions](opus56-dispositions.md).
 
 ## Round 6 · Returning to the campsite
 
@@ -100,3 +100,7 @@ The formal reviewer found two problems with the first illustrated edition. F1 co
 **gemini-4-neon-high** checked the replacement passage and all the earlier changes against source extracts. The reader requested the encyclopedia record itself and the start of the election report section. I retrieved the author page and the archive item record with HTTP 200. I added the author heading, printed page 33 of the OSCE report, the inventory title page and the photograph’s camera comment to the evidence packet. Section XII.B explicitly identifies the voting day as 21 November. The title page identifies the academy’s scientific archive.
 
 A further independent **gemini-4-neon-high** check covered the entire [revised lesson](render/lesson.md), all 25 notes and their paragraphs, map, captions, nine dates, three terms and three prompts. The reader checked the revised ending, the new source material and the words of the closing quotation. No factual corrections remained. This reading used supplied extracts for the external records. The inventory and the video description support catalogue-level claims only.
+
+## Correction to the earlier readings
+
+The [two editorial readings](opus56-dispositions.md) supersede earlier support for the city attribution in notes 1, 3, 12 and 21. The observer report establishes the two incidents. [CEC resolution 154](https://docs.dtkt.ua/doc/v0154359-04) establishes that neither district included Donetsk city. The [revised map](render/draft.html#map) leaves the precincts unplotted. The earlier four-point checks established where the symbols were drawn. They could not establish where the incidents happened.
