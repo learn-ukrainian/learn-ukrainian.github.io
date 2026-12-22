@@ -58,7 +58,7 @@ The checker compared SHA-256 `d28ae8424cd4b057358596770f90da00f9286ce8fd3e7846ab
 | Map, labels and timeline | Segment locations, two gallery labels, dates for 84 and 88 supported. The code appears in the list, which needs saying explicitly. |
 | Glossary, myth and links | 88, Ukrainian encyclopedia and dictionary checks. No inference about the speech of named witnesses. Replace the two unofficial mirror links with ULIF for plaster and ВТС for the architectural sense of the gallery. |
 
-The author retained combining marks and the nonbreaking space inside the translations because they occur in the record. Normalizing these strings would defeat comparison with the source. The four substantive refinements above went to a further check.
+The author retained combining marks and the nonbreaking space inside the translations because they occur in the record. That comparison used the raw catalogue strings. The four substantive refinements above went to a further check.
 
 ## Round 3 · Gemini 4 Neon High · 22 December 2026
 
@@ -74,3 +74,19 @@ The checker compared SHA-256 `66d51ab11f2e0e19d9905ccaffa1d6a1254e6861af87eac8c2
 The final check covered the two changed sentences in paragraph 4 of the section on the two Vsevolods, SHA-256 `e8fe4afbd443197c3e36ec91b46acc8ff3ebad9b5557ae535724e0d41047bd9d`. The checker supported both. The first now attributes the relation of the two sums to the translation. The second directs attention to the braces around the divided verb in the [Ukrainian rendering of 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/). The sentence paraphrases the verb without the print line break. The checker found no outstanding factual gap in the revision.
 
 The author compared all 17 quotation fragments with the linked transcription, interpretive edition or translation. All matched without Unicode normalization. Of the 21 link targets in the manuscript, 20 responded directly. The encyclopedia article opened in a separate web reader after a failed direct connection.
+
+## Author’s check of the revised reading copy · 22 December 2026
+
+Manuscript SHA-256 `b66ed740016f942ef60b5429200b845e87f9300b91f268eec48e5f51095046f9`. The four checks above describe earlier copies. The [concordance](sources.md) documents how to reproduce the current comparisons.
+
+| Passage | Evidence and result |
+| --- | --- |
+| Notes 3–6 | Plate 225 and the edition of 88 give the last three letters on line 11 and the next five as one word. The fifth letter on line 12 follows the edition. The translation continues after Illia with another witness. The ellipsis marks that cut (Правопис 2019, § 162.6). The question about sides comes after removing the supplied words. |
+| Payment after note 9 | The Ukrainian translation of 88 supplies the linking verb in braces. Joining its print break exposes the word readers are asked to remove. Vysotskyi’s chapter gives 700 as the price and 70 as the tithe. Both readings retain their own attribution. |
+| Notes 13 and 24 | Record 926 gives Petro’s name. No comparable signature identifies the writer of 88. The wish for a signature and the possible reason for listing witnesses remain conjectural. The adverb in the photograph question specifies viewing order. |
+| Note 22 | The edition of 899 preserves the title before the name. The linked handbook supports the church role. The exact modern equivalent is presented as probable. ULIF 90951 attests the modern noun. Its short gloss is empty. The СУМ-20 mirror describes assistance at worship. |
+| Note 26 and language paragraph | The prayer retains the punctuation of 2781. The numeral in 926 uses two scripts. The Armenian text is centuries later. The encyclopedia supplies the evidence for dialect diversity in Kyivan Rus’. The lesson leaves the witnesses’ own speech open. |
+
+All five stored catalogue objects matched the live records. Eight historical extracts matched the transcription or edition exactly. Ten translation extracts matched after the documented display changes. The two mentions of the reserve’s name are credits. The lesson has five punctuated block quotations. The 267 distinct lookup keys from revised lines outside quotations were attested by ВЕСУМ. Five shadow matches were names. PULS lists *спершу* at B1 and gives no level for *іподиякон*.
+
+The separate reading copy was rebuilt from this manuscript and the 183 mapped surfaces in the stored collection. Chromium showed identical text at 390 × 13275 and 1440 × 13617. At each width six images loaded, all six opened at least at their natural width and closed with Escape, and the map showed five markers. Neither view had horizontal page overflow, console errors or axe violations. The measurements in [the earlier reader report](readers.md) apply to the preceding copy.
