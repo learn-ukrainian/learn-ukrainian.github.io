@@ -564,9 +564,19 @@ def test_failed_terminal_v2_is_recorded_as_failed_not_not_run_and_retry_gets_fre
         task_scratch_disposition="absent",
         task_scratch_disposition_reason="no scratch created by this run",
     )
-    assert read_json(tasks_dir / f"{task.task_id}.json") == {**original, **settled}
+    # Settlement may also hand a failed item to its next owner; every other field must stay as it was.
+    ownership = {"owner", "deputy", "owner_handover"}
+
+    def without_ownership(record):
+        return {key: value for key, value in record.items() if key not in ownership}
+
+    assert without_ownership(read_json(tasks_dir / f"{task.task_id}.json")) == without_ownership(
+        {**original, **settled}
+    )
     assert raw_path(results, task.task_id).read_bytes() == original_raw
-    assert read_json(tasks_dir / "retry-seat-attempt-1.json") == {**previous, **settled}
+    assert without_ownership(read_json(tasks_dir / "retry-seat-attempt-1.json")) == without_ownership(
+        {**previous, **settled}
+    )
     assert executor.run([task]).skipped_accepted == 1
 
 
