@@ -68,3 +68,27 @@ The reader opened the archive inventory and verified the unit on p. 5 against fi
 | Glossary and spacing throughout | The separated dictionary credit applies to all three words. The spacing changes preserve the figures and the quoted text. |
 
 The author separately compared ten election figures and eight quoted passages or titles with the saved text, inspected the notice on the photograph and checked the four map points against the coordinate data. The evidence package retains the three checks with their input versions, source snapshots, lookup results and browser captures.
+
+## Round 4 · Full reading before the held render
+
+The independent reader **gemini-4-neon-high** on AGY checked the whole round 3 text again, including its captions and the sentences that had survived earlier rewrites. The return identifies 96 prose, caption and map-key sentences, 25 notes, 12 headings or titles, the map, nine dates, three entries with their credit and three prompts. The reviewer grouped these into 150 checks. Of those, 147 were supported directly or by extract. The remaining three concerned the attribution, the visual directions and access to the geographic data. The reader opened 33 of the 35 reference URLs and both original photographs.
+
+| Passage | Evidence and disposition |
+| --- | --- |
+| 1–4 | Both Donetsk precincts, not just the first, appear in note 79 of the observation report. The hypothetical recount makes no claim to recover the vote. The two returns, the museum’s guide, the preliminary count and the student’s account support the sequence. Retained. |
+| 5–7 | The encyclopedia prints the historian’s initials. Added the author record to [the register](sources.md). Retained the spelling from the Commons description and documented the variant in the camera comment. The archive describes the book and its 300 leaves. The catalogue, not an inspection of the manuscript, is the evidence. The inventory download redirects to the file. |
+| 8–9 | The report uses a singular firework. Changed the plural. Two text notices intervene between the appeal and the cartoons. Removed the distracting direction and kept the upper-left location, page and opening words. The archive credit is visible on the original. Added the guide’s attribution limit to the note. |
+| 10–12 | Specified the resolution the court cancelled instead of describing the totals as cancelled. The other resolution is explained in 13–15. The congress and the renaming are supported separately. The reviewer verified the projection but could not access the two GitHub records. The author retrieved both raw datasets and reproduced all 98 outline points and four markers with the formula in the register. |
+| 13–16 | The fifth request, the reasoning on Article 84, the violations, both annulments, the operative quotation and the commission’s later scheduling act match the court record and the report of 4 December. Retained. |
+| 17–18 | The two changes discussed were part of a three-bill package. Kept the distinction. Limited the commission rule to polling places in Ukraine because Article 2(13) treated overseas commissions separately. The reference sites reproduce the laws. The older Article 114 link redirects to the legal database. |
+| 19–24 | The evening photograph’s categories locate the square. The date appears in the description and camera data. Clarified the register. The witness, national and regional returns, observation report, 2010 result and exhibition support the remaining sentences. |
+| 25 and final question 3 | The Kharkiv report attributes the orange to Andrii Borodavka. Named him in the narrative and used quotation marks around the same six words as in the final prompt. The return to the campsite is a separate recollection in that report. |
+| Calendar, dictionary, prompts 1–2 and typography | No correction requested to the dates, headwords, stresses or other two quotations. Retained the dictionary’s explicit mirror credit and consistent typographic apostrophes. Lookup keys use straight apostrophes. |
+
+## Round 5 · Revised copy and captures
+
+An independent **gemini-4-neon-high** reading on AGY checked the [held Markdown](render/lesson.md), SHA-256 `d1485eab6c7fb310b8154bc3bdabe4a48fda1fada9ab480a1d7bd250371f70ba`, the pictured records, source extracts, changed passages and the complete rendered page. The reader supported all 43 factual units in its ledger. This groups each of 25 passages with its note, plus the map, nine dates, three entries and two prompts with factual content. The other prompt is hypothetical. The reader checked all three opening quotations in the prompts.
+
+The reader matched the singular firework to the Kharkiv report, the upper-left notice and limited credit to the guide, the cancelled resolution to the order, the domestic scope to Article 2(12–13) and the quotation about the orange to the named speaker. The two geographic repositories remained inaccessible to the reader. Using the source data supplied with this round, the reader matched 98 of 98 outline points and four of four city coordinates. No factual correction was requested.
+
+The additional native Claude fact check for this edition remains outstanding. The earlier reading of the story is not a second fact check of the revised text.
