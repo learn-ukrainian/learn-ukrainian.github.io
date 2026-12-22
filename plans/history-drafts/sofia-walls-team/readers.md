@@ -42,4 +42,4 @@ The reader remembered the contrast between the named witnesses and the unnamed p
 
 ## Browser checks of the final page
 
-Chromium at 1440 and 390 px: no horizontal overflow, 9 of 9 images loaded, no broken anchors, no console errors, no axe violations. All 27 distinct links opened on 22 December 2026, and so did the added link to the drawing.
+Chromium at 1440 and 390 px: no horizontal overflow, 9 of 9 images loaded, no broken anchors, no console errors, no axe violations. Repeated after the formal review with the same result. All 30 distinct links opened on 22 December 2026.

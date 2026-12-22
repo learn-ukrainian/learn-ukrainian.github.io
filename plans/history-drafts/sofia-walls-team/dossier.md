@@ -96,6 +96,9 @@ These records were not in the first dossier. All chronicle quotations are from t
 | Vsevolod's princess and Metropolitan Mykola asked Volodymyr Monomakh for peace in 1097. | [Chronicle, 1097][l12], chunk `45f18a4c_c0782`. Record [84][r84] cites the same talks when it weighs Vysotskyi's date. | Korniienko does not accept that these talks are the peace on the wall. |
 | The purchase could fall on 18 dates, 30 January 1094 to 30 January 1111. | Our calculation from the two death dates. The catalogue range 1075–1115 holds 41. | It holds only if the buyer was the widow of Vsevolod Yaroslavych. |
 | Korniienko explains why a sale was written on a church wall and calls it the oldest surviving medieval Ukrainian deed of land sale. | Commentary to [88][r88]. | His assessment, quoted as such. |
+| The second Petro was a cleric of Saint Sophia. | [Korniienko, part III, p. 344][v3]: «одного з кліриків Софії Київської подьяка Петра». The [glossary of ranks, p. 795][ranks] lists «іподиякон (піддиякон)» below «диякон». | Reading «подьяк» as «іподиякон» is our interpretation, and the lesson says so. |
+| Church Slavonic was a language of church and books. | [Hryhorii Pivtorak][pivt]: it became «мовою православної церкви, освіти і культури». For the East Slavs it «була хоч і зрозуміла, проте все ж таки не рідна». Chunk `ffcfbeb9_c0124`. | Pivtorak treats the written language of law and chronicles as a second one. The label for record 88 is the catalogue's. |
+| Sviatopolk invited Vasylko, who was seized at his court. | [Chronicle, 1097][l12], chunks `45f18a4c_c0777`, `_c0778` and `_c0781`. | Davyd Ihorovych urged both the seizure and the blinding. Sviatopolk at first wanted to let Vasylko go. |
 | Researchers date the marble sarcophagus differently. | [Reserve audio guide][tomb]. | Three versions are reported without a decision. |
 
 [l11]: http://izbornyk.org.ua/litop/lit11.htm
@@ -104,6 +107,7 @@ These records were not in the first dossier. All chronicle quotations are from t
 [l20]: http://izbornyk.org.ua/litop/lit20.htm
 [yar]: http://izbornyk.org.ua/pvlyar/yar.htm
 [kyryl]: https://sofiia-kyivska.ua/mus/4/
+[pivt]: http://izbornyk.org.ua/pivtorak/pivt10.htm
 [tomb]: https://sofiia-kyivska.ua/audioguide/ukr/9/
 [portal]: https://saintsophia.dh.gu.se/
 [reserve]: https://sofiia-kyivska.ua/audioguide/ukr/2/

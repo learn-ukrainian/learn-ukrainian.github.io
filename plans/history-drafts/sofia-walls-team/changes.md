@@ -2,7 +2,7 @@
 
 First version: GPT-6.3 Astra, [PR 14231](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14231), commit `928a4670a03`. Second author: Claude Opus 5.6.
 
-**Share kept.** The story had 1073 words and now has 1417. 80% of Astra's story words stay, and they make up 61% of the new story. For the whole lesson, with map, timeline, glossary and questions: 1390 words became 1888, 75% kept, 55% of the new text. Counted are runs of three or more identical words in the same section. Source notes and links are not counted.
+**Share kept.** The story had 1073 words and now has 1417. 80% of Astra's story words stay, and they make up 61% of the new story. For the whole lesson, with map, timeline, glossary and questions: 1390 words became 1888, 75% kept, 55% of the new text. Counted are runs of three or more identical words in the same section. Source notes and links are not counted. These shares and the table below were counted before the formal review. Its small corrections are listed at the end.
 
 ## The main change
 
@@ -23,8 +23,8 @@ This also puts people at the centre of the lesson, as the history format asks, a
 | Що лишається від руки | 133 of 165 (81%) | Aleks's inscription is shown, not only quoted. Smaller wording changes. | The reader sees the writing that addresses them. |
 | Карта написів | 9 of 64 (14%) | Marks are numbered and each has its place and wall segment. Upper and lower floors are explained. | The map can be read without the story. |
 | Стрічка часу | 35 of 71 (49%) | Adds 1093, 1094–1111, 1097 and 1111. Each row has a source. | It follows the new part of the story. |
-| Чого стіна не каже | new section | New. | The history format asks for open questions and limits in one place. |
-| Слова зі стіни й один міф | 96 of 110 (87%) | The glossary is a list and adds преставитися and подьяк. The myth is unchanged. | Both words stand in quotations and were not explained. |
+| Чого стіна не каже | new section | New. | It puts what stays unknown in one place. |
+| Слова зі стіни й один міф | 96 of 110 (87%) | The glossary is a list and adds преставитися and подьяк. The myth was unchanged until the formal review. | Both words stand in quotations and were not explained. |
 | Куди піти сьогодні | new section | New. | The history format asks for places to visit now. |
 | Після розповіді | 46 of 72 (64%) | Two of four questions are new or changed. | They ask for a judgement about Anna and about the evidence. |
 
@@ -34,6 +34,14 @@ This also puts people at the centre of the lesson, as the history format asks, a
 - **Quotations.** Block quotations moved into the sentences that introduce them. Every quotation was compared with its record or chronicle page.
 - **Links.** The `https://` chronicle links redirected in a loop on 22 December 2026. They now use the address that opens.
 - **Images.** Aleks's inscription now has its photograph, Petro's notice its drawing, and the duck an outlined second view.
+
+## After the formal review
+
+- «Ціна й співець» is a new heading over two paragraphs that stood at the end of «Дві вдови».
+- The myth says what Church Slavonic was, and why one inscription cannot show how people spoke.
+- «Подьяк» is explained from Korniienko and a glossary of ranks, not from the English translation.
+- Sviatopolk's part in the capture of Vasylko is told as in the chronicle.
+- Smaller corrections are in [the fact check](fact-check.md).
 
 ## What stayed on purpose
 

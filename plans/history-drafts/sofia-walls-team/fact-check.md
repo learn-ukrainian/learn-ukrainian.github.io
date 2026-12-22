@@ -31,9 +31,26 @@ Text read: SHA-256 `8d550a319ed415ef6fe95d4c3b74dec17d8675efc18f275da834a0ec9325
 | Finding | Decision |
 | --- | --- |
 | The witness quotation is cut at both ends without ellipses and has no full stop. | Accepted. |
-| The gloss of «подьяк» cites an English translation that was not in the evidence packet. | Declined. The live record reads "the servant of God, the deacon Petro", and round 2 confirmed it. The proposed ranks, sexton's helper or subdeacon, have no source for this inscription. |
+| The gloss of «подьяк» cites an English translation that was not in the evidence packet. | Declined then, because the live record does read "the servant of God, the deacon Petro". Reversed after the formal review below. |
 
-The final text differs from the text of round 3 only in those ellipses and the full stop.
+After round 3 only those ellipses and the full stop changed, until the formal review.
+
+## Formal review, round 1
+
+Reviewer: gemini-4-neon-high, recorded on PR 14255 at commit `e9b3c012b5a`. Verdict: changes requested. We checked each finding against its source before editing. Corrected text (`render/lesson.md`): SHA-256 `d5e7fb0268d89e6181c4ab095362f7abaa314355793c0504004735ba3bebf8d3`.
+
+| Finding | Decision |
+| --- | --- |
+| F1. «дійшли до напису, в якому» breaks the rule for the preposition after a comma. | Accepted: «у якому» (Правопис 2019, § 23, 1.6). A scan of the whole text for у/в, і/й and з/із found no other case. |
+| F2. The gloss of «подьяк» repeats the catalogue's English "deacon", a higher rank. | Accepted, with a correction. The proposed text gives «іподиякон» as a fact, and no source we found says so of this Petro. Korniienko calls him a cleric (part III, p. 344). The gloss now says that, marks «іподиякон» as our reading, and cites a glossary of ranks for its place below the deacon. |
+| F3. The myth never says that Church Slavonic was a bookish language, so its argument has a gap. | Accepted. Two sentences after Pivtorak supply the missing step, and one clause after the encyclopedia explains the second point. Both are quoted in note 35. |
+| F4a. The sentence on the Old East Slavic text describes our checking. | Accepted, with «тексті літопису» instead of the proposed «оригіналі літопису»: we have later copies, not the original. |
+| F4b. The price and Boian stand under «Дві вдови». | Accepted. They have their own heading, «Ціна й співець». |
+| F4c. Sviatopolk's part is softened, and the metropolitan's name varies. | Accepted. The chronicle says that Sviatopolk invited Vasylko and that he was seized at Sviatopolk's court. The text has «Миколая», as in Makhnovets and record 84, and note 21 shows both forms. |
+| F4d. «Приставився» and «подьяк» are not explained where they appear. | Accepted. Note 27 explains the first and points to the word list for the second. |
+| F4e. The reader is told to reread words not quoted before. | Accepted. The task now says these words stand before the familiar «кꙋпи землю». |
+| F4f. The order of adjectives in the gallery names shifts. | Accepted: «колишній внутрішній північній галереї», as in the map list. |
+| F4f. «Чого стіна не каже» repeats limits stated earlier. | Declined. The four short entries let a reader check in one place what stays unknown. The section also adds a point of its own, on the prince's speech, which the reviewer finds useful. |
 
 ## Round 1 ledger, as the checker wrote it
 
