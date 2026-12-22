@@ -1,6 +1,6 @@
 # Second opinion on the biography list
 
-All 410 entries stay unless you decide otherwise. 27 people have a flag: 10 are probable mistakes, the rest are points to check. No duplicates were found. All 410 rows are in [entries.json](entries.json).
+All 410 entries stay unless you decide otherwise. 26 people have a flag: 10 are probable mistakes, the rest are points to check. No duplicates were found. All 410 rows are in [entries.json](entries.json).
 
 P1: central to the era, rich sources, strong story. P2: important, adequate sources. P3: unsure, or not enough content yet; research first. Living people keep their tier and are written after the historical lives of their era.
 
@@ -52,7 +52,6 @@ P1: central to the era, rich sources, strong story. P2: important, adequate sour
 | B073 | Марія Павлова | identification | Palaeontologist born in Kozelets whose career was in Moscow; only an encyclopedia-style page was found. | [Ukrainian Wikipedia](https://uk.wikipedia.org/wiki/%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B0_%D0%9C%D0%B0%D1%80%D1%96%D1%8F_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%96%D0%B2%D0%BD%D0%B0) |
 | B080 | Володимир Вернадський | role towards Moscow | Member of the Russian Constitutional Democrats' central committee and deputy minister of the 1917 Provisional Government; also first president of the Ukrainian Academy. Gap: no opened source on his view of Ukrainian independence. Suggestion: keep. | [Encyclopedia of History](https://history.org.ua/?termin=Vernadskyj_V) |
 | B122 | Микола Хвильовий | role towards Moscow | Fought against the UNR and joined the Bolshevik party in 1919, then wrote against Moscow's cultural control. Suggestion: keep. | [Encyclopedia of History](https://history.org.ua/?termin=Khvylovyj_M) |
-| B139 | Серж Лифар (Сергій Михайлович Лифар) | other wartime role | Ran the Paris Opera ballet under German occupation and was accused of collaboration after the war. This is not collaboration with Moscow. | [Ukrinform](https://www.ukrinform.ua/rubric-culture/3689093-serz-lifar-2-vignanij-prometej.html) |
 | B141 | Олег Антонов | role towards Moscow | Member of the Ukrainian Communist Party's central committee and Soviet deputy, but signed a protest letter against political arrests. Suggestion: keep. | [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-42988) |
 | B143 | Сергій Корольов | identification | Born in Zhytomyr and a Gulag prisoner, then chief designer of Soviet ballistic missiles near Moscow. | [Encyclopedia of History](https://history.org.ua/?termin=Korolov_S) |
 | B185 | Павло Шеремет | identification | Belarusian journalist born in Minsk who earlier worked for Russian state television; killed in Kyiv in 2016. The page also calls him a Ukrainian journalist. | [Ukrainian Wikipedia](https://uk.wikipedia.org/wiki/%D0%A8%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D1%82_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%87) |
@@ -80,7 +79,7 @@ P1: central to the era, rich sources, strong story. P2: important, adequate sour
 | B129 | Берта Рапопорт | Only one local-memory page found, and the birth year differs between sources. | [Odesa memory site](https://odessa-memory.info/ua/index.php?id=87) |
 | B130 | Клавдія Латишева | The encyclopedia entry is a short career record; personal material must be found first. | [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-53414) |
 | B132 | Дмитро Фальківський (справж. Левчук) | See the flag above. | [Encyclopedia of History](https://history.org.ua/?termin=Falkivskyj_D) |
-| B139 | Серж Лифар (Сергій Михайлович Лифар) | See the flag above. | [Ukrinform](https://www.ukrinform.ua/rubric-culture/3689093-serz-lifar-2-vignanij-prometej.html) |
+| B139 | Серж Лифар (Сергій Михайлович Лифар) | Accused of collaboration for running the Paris Opera ballet under German occupation; settle this before writing. | [Ukrinform](https://www.ukrinform.ua/rubric-culture/3689093-serz-lifar-2-vignanij-prometej.html) |
 | B143 | Сергій Корольов | See the flag above. | [Encyclopedia of History](https://history.org.ua/?termin=Korolov_S) |
 | B147 | Михайло Янгель | See the flag above. | [Encyclopedia of History](https://history.org.ua/?termin=Yanhel_M) |
 | B148 | Петро Вескляров (дід Панас · уродж. Пінхас Вексляр) | Known mostly from one television role; the encyclopedia entry is a short career record. | [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-33779) |
@@ -92,7 +91,7 @@ P1: central to the era, rich sources, strong story. P2: important, adequate sour
 | B211 | Марко Вороний | Mostly known as Mykola Voronyi's son; few own texts and one short life sketch found. | [uinp.gov.ua](https://uinp.gov.ua/istorychnyy-kalendar/berezen/18/1904-narodyvsya-marko-voronyy-poet) |
 | B212 | Мирослав Ірчан | See the flag above. | [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-12635) |
 | B213 | Антін Крушельницький | See the flag above. | [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-221) |
-| B228 | Юрій Дараган | First poet of the Prague school, but one book, a life of 32 years and only a short encyclopedia entry. | [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-23637) |
+| B228 | Юрій Дараган | Early poet of the Prague school, but one book, a life of 32 years and only a short encyclopedia entry. | [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-23637) |
 | B233 | Віктор Домонтович | See the flag above. | [Encyclopedia of History](https://history.org.ua/?termin=Petrov_V_P) |
 | B236 | Юрій Косач | See the flag above. | [Encyclopedia of History](https://history.org.ua/?termin=Kosach_Yu) |
 | B252 | Микола Бажан | See the flag above. | [Encyclopedia of History](https://history.org.ua/?termin=Bazhan_M) |
