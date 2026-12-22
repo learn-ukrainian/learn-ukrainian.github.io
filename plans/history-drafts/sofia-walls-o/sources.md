@@ -25,7 +25,7 @@ The story rests on the wall itself. Every quoted inscription links to its record
 | [Аудіогід заповідника](https://sofiia-kyivska.ua/audioguide/ukr/2/) | The reserve's own date, 1011–1018 |
 | [Біографія С. Висоцького](https://www.iananu.org.ua/pro-institut/istoriya/personaliji/spivrobitniki?id=1571), Інститут археології НАН України | Birth, thirty years of work, more than 400 graffiti |
 | [«Культура і життя», № 23, 2013, с. 10](https://upload.wikimedia.org/wikipedia/commons/5/57/Culture_and_life%2C_23-2013.pdf#page=10) | Side-light photography, the 2013 readings, «Храм і люди» |
-| І. Щупак, «Історія України», 5 клас, 2022, с. 190 (corpus: `5-klas-istoriya-schupak-2022_s0190`) | More than 7,000 graffiti |
+| І. Щупак, О. Бурлака, І. Піскарьова, А. Посунько, «Вступ до історії України та громадянської освіти», 5 клас, 2022, с. 190 (corpus: `5-klas-istoriya-schupak-2022_s0190`) | More than 7,000 graffiti |
 | Г. Івакін, «Історичний розвиток Києва XIII–XVI ст.», 1996, с. 162–163 (corpus: `6cadb199_c0192`) | Life in Kyiv after 1240 |
 | [Енциклопедія історії України, «Тмуторокань»](http://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=DOP&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21P02=0&S21P03=TRN%3D&S21COLORTERMS=0&S21STR=Tmutorokan) | The map pin |
 
@@ -79,7 +79,7 @@ The numbers are the notes in `draft.md`. Catalogue words come from the Ukrainian
 | 32 | 1387 | «що ім’ям зветься Кафський, року 1026 (1577) приїхав до Манкрмана» |
 | 33 | 2781 | «На жаль, рука моя піде, але праця (написане мною) тут міцно залишиться» |
 | 34 | Biography; «Культура і життя» | «15 липня 1923 м. Полтава»; «Протягом 30 років»; «Дослідив понад 400 графіті»; «винайшов спосіб бічного фотографування» |
-| 35 | Щупак; panel 118-02 | «Сьогодні виявлено понад 7000 графіті»; «проведені у 2024 та 2025 роках міжнародною командою» |
+| 35 | Щупак та ін.; panel 118-02 | «Сьогодні виявлено понад 7000 графіті»; «проведені у 2024 та 2025 роках міжнародною командою» |
 | 36 | 88, 1873, 2781 | «Хто написане прочитає – скаже: Господи помилуй цього раба» |
 
 ## Pictures and map
