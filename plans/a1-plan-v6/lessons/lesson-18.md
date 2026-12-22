@@ -94,14 +94,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `match-up`, `observe`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Match the ending · 8** — The four forms of синій with зошит, ручка, небо and очі, then the four of зелений with фото in place of небо.
-- **Find the person · 5** — Two heard details, three fictional portraits.
-- **Write the caption · 3** — Height, hair or eyes for a new portrait.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`match-up` · 8** — The four forms of синій with зошит, ручка, небо and очі, then the four of зелений with фото in place of небо.
+- **`quiz` · 5** — Hear two details and pick one of three fictional portraits.
+- **`observe` · 3** — Write the height, hair or eyes for a new portrait.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

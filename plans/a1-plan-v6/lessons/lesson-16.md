@@ -87,14 +87,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `order`, `match-up`, `error-correction`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `error-correction`, independent change `error-correction` and `dictation`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Hear the digit · 8** — Single numbers from нуль to десять, out of order.
-- **Read it back · 5** — Invented three-digit groups. Confirm with Правильно! or correct the last digit.
-- **Spell the number · 5** — п’ять, шість, вісім, дев’ять and десять from sound.
-- **Translate · 4** — Two lines of the telephone exchange into English and two back into Ukrainian.
+- **`quiz` · 8** — Hear single numbers from нуль to десять, out of order, and pick the digit.
+- **`quiz` · 5** — Hear invented three-digit groups. Pick Правильно! or the right last digit.
+- **`dictation` · 5** — п’ять, шість, вісім, дев’ять and десять.
+- **`translate` · 4** — Two lines of the telephone exchange into English and two back into Ukrainian.
 
 ## Recording and video desk
 

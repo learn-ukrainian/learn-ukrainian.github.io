@@ -92,14 +92,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `odd-one-out`, `fill-in`, `match-up`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Near or far · 8** — цей, ця, це, ці, той, та, те and ті with светр, сорочка, фото and речі.
-- **Name it or point to it · 4** — Це ваша сумка? against ця сумка.
-- **Match the word · 5** — сірий, коричневий, домашній, літній and останній to English.
-- **Translate · 5** — Three lines into English and two back into Ukrainian.
+- **`quiz` · 8** — Near or far. Pick from цей, ця, це, ці, той, та, те and ті with светр, сорочка, фото and речі.
+- **`quiz` · 4** — Pick Це ваша сумка? or ця сумка for naming it or pointing to it.
+- **`match-up` · 5** — сірий, коричневий, домашній, літній and останній to English.
+- **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
 ## Recording and video desk
 

@@ -105,14 +105,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `true-false`, `order`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `order` and `fill-in`, independent change `order` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Person and verb · 6** — One form of могти for each person, out of order.
-- **Order the shift · 4** — Початок роботи, обідня перерва and кінець роботи on four different strips.
-- **Statement or question · 6** — Він сьогодні працює with the voice falling or rising.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`fill-in` · 6** — One form of могти for each person, out of order.
+- **`order` · 4** — Початок роботи, обідня перерва and кінець роботи on four different strips.
+- **`quiz` · 6** — Hear Він сьогодні працює with the voice falling or rising. Pick statement or question.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

@@ -76,15 +76,17 @@ Plan in minutes — 4 + 8 + 6 + 6 + 4 for recall, model, guided discrimination, 
 
 Suggested activity types — `letter-grid`, `observe`, `anagram`, `classify`, `watch-and-repeat`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `match-up` and `fill-in`, independent change `dictation` and `image-to-letter`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 25 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Hear and choose · 6** — г or ґ from the voice.
-- **Which sign · 4** — Apostrophe, soft sign or neither in м’яч, день, сіль and чай.
-- **Type from the hand · 6** — All six words from a joined sample.
-- **Alphabet rounds · 3** — Eleven letters in each round, capital matched to lowercase, until all 33 are covered.
-- **Translate · 6** — The four working words both ways, ґудзик and м’яч into English only.
+- **`quiz` · 6** — Hear г or ґ and pick the letter.
+- **`quiz` · 4** — Pick the apostrophe, the soft sign or neither for м’яч, день, сіль and чай.
+- **`dictation` · 6** — Type all six words by ear. The joined sample is the help on a retry.
+- **`match-up` · 3** — Eleven letters in each round, capital matched to lowercase, until all 33 are covered.
+- **`translate` · 6** — The four working words both ways, ґудзик and м’яч into English only.
 
 ## Recording and video desk
 

@@ -106,14 +106,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `order`, `match-up`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `fill-in`, independent change `observe` and `match-up`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Match the past · 8** — сміявся, сміялася and сміялися with seven new subjects in all, then сміялося once with дитя in a new scene.
-- **Hear the label · 6** — Слухаємо, Читаємо and Пишемо as quotations, each twice, with the English beside them.
-- **Retell the message · 3** — Two short lines after an illustrated event.
-- **Translate · 5** — Three lines into English and two back into Ukrainian.
+- **`fill-in` · 8** — сміявся, сміялася and сміялися with seven new subjects in all, then сміялося once with дитя in a new scene.
+- **`quiz` · 6** — Hear Слухаємо, Читаємо and Пишемо as quotations, each twice, and pick the English meaning.
+- **`observe` · 3** — Two short lines after an illustrated event.
+- **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
 ## Recording and video desk
 

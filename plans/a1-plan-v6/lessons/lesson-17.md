@@ -86,14 +86,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `group-sort`, `fill-in`, `true-false`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `group-sort`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 25 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Choose the year word · 8** — рік, роки or років after numbers from the taught bank.
-- **Hear the number · 8** — Numbers from 11 to 20, matched to digits.
-- **Ask and answer · 4** — мені, тобі or вам with an age from a fictional card.
-- **Translate · 5** — Three lines into English and two back into Ukrainian.
+- **`quiz` · 8** — Pick рік, роки or років after numbers from the taught bank.
+- **`quiz` · 8** — Hear numbers from 11 to 20 and pick the digits.
+- **`quiz` · 4** — Pick мені, тобі or вам for an age on a fictional card.
+- **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
 ## Recording and video desk
 

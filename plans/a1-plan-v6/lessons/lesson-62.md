@@ -138,15 +138,17 @@ Plan in minutes — 4 + 8 + 7 + 10 + 6 for recall, model, guided discrimination,
 
 Suggested activity types — `classify`, `order`, `error-correction`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `fill-in` and `quiz`, independent change `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Call the person · 4** — Остап, Соломія, пан and пані in the form of address.
-- **Friend or guest · 6** — скажи or скажіть, decided by the person addressed.
-- **Place the comma · 4** — Name and request in one line, then read with the pause.
-- **Arrange to meet · 3** — Place and time from a fictional card.
-- **Translate · 5** — Three lines into English and two back into Ukrainian.
+- **`observe` · 4** — Call Остап, Соломія, пан and пані in the form of address.
+- **`fill-in` · 6** — скажи or скажіть, decided by the person addressed.
+- **`quiz` · 4** — Pick the line with the comma in the right place for a name and a request, then read it with the pause.
+- **`observe` · 3** — Arrange a place and time from a fictional card.
+- **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
 ## Recording and video desk
 

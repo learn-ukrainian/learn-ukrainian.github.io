@@ -126,14 +126,16 @@ Plan in minutes — 4 + 8 + 7 + 10 + 6 for recall, model, guided discrimination,
 
 Suggested activity types — `order`, `fill-in`, `match-up`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `observe` and `quiz`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Person and verb · 6** — One form of бути in the future for each person, out of order.
-- **Yesterday, today or tomorrow · 6** — Place each heard line on the strip.
-- **Match the weather · 6** — сонячний, дощ, сніг, вітер, хмара and мороз to pictures.
-- **Translate · 5** — Three lines into English and two back into Ukrainian.
+- **`fill-in` · 6** — One form of бути in the future for each person, out of order.
+- **`quiz` · 6** — Hear each line and pick yesterday, today or tomorrow on the strip.
+- **`quiz` · 6** — Pick the picture for сонячний, дощ, сніг, вітер, хмара and мороз.
+- **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
 ## Recording and video desk
 

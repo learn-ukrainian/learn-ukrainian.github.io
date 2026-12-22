@@ -24,7 +24,7 @@ Budget 26–31 minutes for literacy, 29–35 for an ordinary exchange, 32–38 f
 
 1. **Literacy.** Each new letter arrives with its own sound and shape, then a short blend and a familiar referent. Print upper and lower case, read joined writing in different hands and type on a Ukrainian layout. Teach the apostrophe outside the letter count. No transliteration or anatomical coaching. L01 opens with the first voice and the first two letters. Keep all other unfamiliar writing out of the opening.
 2. **Conversation.** After literacy, establish a social reason for a short encounter. Teach the needed pieces with immediate meaning and then play the whole exchange before unpacking its grammar. Let a second listen answer a real question. Keep turns Ukrainian and provide a separate aligned English version in plain view after the exchange. Contrast one form, act it out, change a detail, write a reply and recover it later. Present tense earns a past by L32. The future first contrasts location with action and then activity with a promised result.
-3. **Practice.** For every worked item provide a plausible competing response using known material, explain why the decisive cue matters, allow a retry and remove the hint for a new combination. Reserve a new voice or a changed document for independent transfer. Rotate recently taught items back at one, three and six lessons. On a miss, replay the model and log the needed scaffold. Prefer real work in the language to recall of cultural facts. After the main flow, every lesson has its own extra-practice section on the page, with about 20–26 more items for teachers to choose from. Each specification names the kinds and the numbers. Translation belongs there. The minutes budgeted above cover the main flow only.
+3. **Practice.** For every worked item provide a plausible competing response using known material, explain why the decisive cue matters, allow a retry and remove the hint for a new combination. Reserve a new voice or a changed document for independent transfer. Rotate recently taught items back at one, three and six lessons. On a miss, replay the model and log the needed scaffold. Prefer real work in the language to recall of cultural facts. After the main flow, every lesson has its own extra-practice section on the page, with about 20–26 more items for teachers to choose from. Each specification gives an existing [activity type](#activity-types-in-the-lessons) and a number for every exercise. Translation belongs there. The minutes budgeted above cover the main flow only.
 4. **Vocabulary.** Each deliberately practised entry gets a beginner card with its contextual sense, pronunciation, stress, short known example and source. Pictures serve concrete everyday referents only, in style A with creator and licence. Functional keys, route diagrams and field layouts may explain a task. Keep the reference banks off the practice screen. A recognised label is available for matching, a taught fixed reply for that reply, a productive word only in its taught forms. Free production starts after modelling and a successful changed example. Every lesson ends with a lesson dictionary of its words, each with stress, meaning and audio, in addition to the per-word cards.
 
 Nothing is folded away for learners. Explanations, translations of dialogues and readings, extra practice and the lesson dictionary stay open on the page. Only the teacher part may fold. An answer or transcript shown after an attempt is part of the exercise.
@@ -148,6 +148,32 @@ The forecast uses `scripts/curriculum/pedagogy_config.py` and `compute_immersion
 
 The Standard text controls content. Its YAML index helps locate sections. Anna Ohoiko’s [Ukrainian Lessons](https://www.ukrainianlessons.com/ukrainian-alphabet/) videos and podcast are credited at the point of use, beside the clip or episode. Her book [Oho!](https://www.ukrainianlessons.com/oho-a1/) is recommended to learners. Lessons are never presented as based on it. Sources `ulp-1-00-lesson-notes_l0009_w001` and `ulp-2-00-lesson-notes_l0041_w004` inform listening before analysis and supported re-use in another scene. See [ULP 9](https://www.ukrainianlessons.com/episode9/) and [ULP 41](https://www.ukrainianlessons.com/episode41/). Private material is for method alone. The examples here are editorial models or curricular patterns, with public audio wording identified separately. See `docs/best-practices/ulp-presentation-pattern.md` for nearby English support and the change in density between seasons.
 
+## Activity types in the lessons
+
+Every exercise uses an activity type that already exists, under its exact name from the inventory below. A1 allows 19 of them for new lessons. Each specification names the types for its worked choice, its independent change and every line of extra practice. The other three steps work the same way in all 64 lessons. Recall and response use `observe`, where the learner answers first and then taps Check to see the model. The model uses `watch-and-repeat` for a video and `observe` for a recording.
+
+**One new type, `dictation`.** No existing type lets a learner type what they hear and then checks the letters. `docs/best-practices/activity-pedagogy.md` already lists it as the missing type. It needs a schema and a page component before the first lesson that uses it. Until then those items run as `observe`, where the learner writes the word on paper and taps Check.
+
+| Type | What the learner does | Main flow | Extra practice |
+|---|---|---|---|
+| `quiz` | Pick one answer. The question can be a sound, a picture, a map or a line of text. Also a choice between different words. | L01–L02, L04, L08–L09, L12–L14, L17–L19, L21–L24, L26–L27, L30–L31, L34, L36–L42, L45–L49, L51–L55, L57–L62, L64 | L01–L14, L16–L19, L21–L31, L33–L40, L42–L43, L45–L55, L57–L64 |
+| `fill-in` | One gap. Choose between forms of the same word, or put in a missing sign. | L04, L06, L11, L15, L22, L25, L28–L29, L32–L33, L39, L41–L46, L56, L60, L62 | L11, L14–L15, L20, L22, L24–L25, L29, L31–L33, L38–L39, L41–L42, L45–L46, L52, L54, L56, L60, L62 |
+| `match-up` | Pairs. A word with its meaning, a capital with its lowercase, handwriting with print. | L06, L20, L26, L31, L33, L36, L48, L50, L60, L63 | L01–L06, L10–L11, L13–L15, L18–L21, L24, L26, L30, L34–L37, L41, L44–L46, L48, L61 |
+| `group-sort` | Sort into two or more groups. | L17, L20, L28, L34, L46, L50 | L08, L12, L19, L28, L43, L50, L56 |
+| `order` | Put lines, steps or words in order. | L07–L08, L25, L29, L35, L38, L63 | L07, L09, L25, L29, L35, L51, L63 |
+| `unjumble` | Rebuild a sentence. Only after L10. | L59 | L59 |
+| `anagram` | Build a word from letter tiles. Only L01–L10. | L02 | L01–L02 |
+| `count-syllables` | Count the beats in a word. | L03 | L03 |
+| `divide-words` | Split a word for a line break. | L03 | L03 |
+| `image-to-letter` | See a picture, pick the first letter. Main flow only. | L05–L06 | — |
+| `error-correction` | Find one mistake and put it right. | L10, L16, L20, L35, L48–L49 | L10, L20, L35, L44, L49 |
+| `true-false` | Judge a statement against a Ukrainian text. At most four in a set. | — | L22 |
+| `observe` | Say, act out or write a reply, then tap Check to see and hear the model. Used for role cards and short messages. | L07, L09–L15, L17–L19, L21–L27, L29–L30, L32–L44, L46–L64 | L07–L08, L13–L15, L18, L23–L24, L27, L29, L32–L33, L36–L37, L39, L41–L43, L45, L50–L53, L55–L59, L61–L64 |
+| `translate` | English to Ukrainian and Ukrainian to English. Extra practice only. | — | L01–L64 |
+| `dictation` | **New.** Hear a word, type it and get each letter checked. | L01, L05–L06, L16, L20, L28 | L04–L06, L09, L16 |
+
+`letter-grid`, `phrase-table`, `odd-one-out`, `pick-syllables` and `watch-and-repeat` stay available to the writer on each lesson’s list of suggested types. Two v5 suggestions do not fit the current A1 rules and run under another name. Use `group-sort` wherever a lesson suggests `classify`. Use `match-up` for the `anagram` in L20. The remaining types in the inventory stay for the levels and tracks after A1.
+
 ## Activity inventory
 
 The writer chooses. Audit names come from `scripts/audit/config.py`, A1 and Base from their respective activity schemas. Kit comes from `packages/activity-kit/src/lu.activity.v1.schema.json`, whose level is pinned to B1. Player means a real branch in `ActivityPlayer.tsx`. Other kit entries reach a placeholder there. The final column identifies matching files under `site/src/components`, without assuming every component is mounted in Trail Post. Confirm the selected route in the rendered page. A dot means absent in that particular list. Keep specialist and exam items available for inspection but outside A1 delivery unless the route supports them. Use a supported interaction for the same teaching action. Extra site practice surfaces include FlashcardDeck, PracticeFlashcard, PracticeStress and ZnoPractice.
@@ -168,6 +194,7 @@ Use sound replay for a meaningful difference, ordering for a recoverable exchang
 | `creative-writing` | yes | · | · | · | · | — |
 | `critical-analysis` | yes | · | yes | · | · | CriticalAnalysis |
 | `dialect-comparison` | yes | · | yes | · | · | DialectComparison |
+| `dictation` | new | new | · | · | · | — |
 | `divide-words` | yes | yes | · | · | · | DivideWords |
 | `error-correction` | yes | yes | yes | yes | yes | ErrorCorrection |
 | `essay-response` | yes | · | yes | · | · | EssayResponse |

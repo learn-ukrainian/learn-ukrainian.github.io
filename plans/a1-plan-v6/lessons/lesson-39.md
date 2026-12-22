@@ -118,14 +118,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `group-sort`, `unjumble`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `observe` and `fill-in`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Person and verb · 6** — One form of їхати for each person, out of order.
-- **Walk or ride · 6** — The same destination, on foot or by transport.
-- **Name the destination · 4** — у парк, на пошту, в університет and у центр.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`fill-in` · 6** — One form of їхати for each person, out of order.
+- **`quiz` · 6** — The same destination, on foot or by transport. Pick the verb.
+- **`observe` · 4** — Name the destination with у парк, на пошту, в університет and у центр.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

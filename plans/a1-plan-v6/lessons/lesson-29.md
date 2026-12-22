@@ -104,15 +104,17 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `order`, `fill-in`, `unjumble`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `order` and `fill-in`, independent change `order` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Person and verb · 6** — One form of дивитися for each person, out of order.
-- **Morning or evening · 4** — Вранці or ввечері for a pictured action.
-- **How often · 4** — завжди, часто, інколи and зрідка from most to least.
-- **Write the day · 3** — Two time stamps, two lines.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`fill-in` · 6** — One form of дивитися for each person, out of order.
+- **`quiz` · 4** — Pick Вранці or ввечері for a pictured action.
+- **`order` · 4** — завжди, часто, інколи and зрідка from most to least.
+- **`observe` · 3** — Two time stamps, two written lines about the day.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

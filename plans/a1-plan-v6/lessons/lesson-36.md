@@ -109,14 +109,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `match-up`, `quiz`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `match-up` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Label to answer · 8** — The eight printed form labels, each matched to a fictional answer.
-- **Birth, home or origin · 5** — Put each place in the right field.
-- **Complete the form · 2** — Two new fictional guests, one from print and one from sound.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`match-up` · 8** — The eight printed form labels, each matched to a fictional answer.
+- **`quiz` · 5** — Pick the right field for each place. Birth, home or origin.
+- **`observe` · 2** — Fill the form for two new fictional guests, one from print and one from sound.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

@@ -126,14 +126,16 @@ Plan in minutes — 4 + 8 + 7 + 10 + 6 for recall, model, guided discrimination,
 
 Suggested activity types — `classify`, `true-false`, `match-up`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `group-sort` and `match-up`, independent change `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Fact or rule · 6** — Ми не працюємо against Не курити! and Не палити!
-- **Fill the shelves · 7** — мило, шампунь, зубна паста, папір, ручка, зошит and олівець on two shelves.
-- **Copy the sign · 3** — Не курити!, Не палити! and Зачинити двері, exactly.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`quiz` · 6** — Pick fact or rule for Ми не працюємо against Не курити! and Не палити!
+- **`group-sort` · 7** — мило, шампунь, зубна паста, папір, ручка, зошит and олівець on two shelves.
+- **`observe` · 3** — Copy Не курити!, Не палити! and Зачинити двері, exactly.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

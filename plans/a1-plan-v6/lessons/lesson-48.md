@@ -119,14 +119,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `match-up`, `group-sort`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `match-up` and `error-correction`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Match the measure · 6** — The six taught measures, each with its product.
-- **Check the bag · 5** — A heard order and a packed bag. Find the wrong item or unit.
-- **Complete the order · 4** — A missing product after a taught measure.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`match-up` · 6** — The six taught measures, each with its product.
+- **`quiz` · 5** — Hear an order and see a packed bag. Pick the wrong item or unit.
+- **`quiz` · 4** — Pick the missing product after a taught measure.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

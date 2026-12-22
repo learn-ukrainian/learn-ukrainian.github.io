@@ -73,15 +73,17 @@ Plan in minutes — 4 + 8 + 6 + 6 + 4 for recall, model, guided discrimination, 
 
 Suggested activity types — `image-to-letter`, `letter-grid`, `pick-syllables`, `watch-and-repeat`, `match-up`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `dictation`, independent change `dictation` and `image-to-letter`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Hear and choose · 6** — і, ї or є from the voice, with їжа and моє as the anchors.
-- **Type the label · 4** — їжа, їсти, хліб and школа on the Ukrainian layout.
-- **Find the wrong key · 4** — One Latin lookalike in each typed label. Retype it with the Ukrainian letter.
-- **Read the hand · 4** — The same four words from a pen sample, matched to print.
-- **Translate · 4** — The four working words both ways.
+- **`quiz` · 6** — Hear і, ї or є and pick the letter, with їжа and моє as the anchors.
+- **`dictation` · 4** — Type їжа, їсти, хліб and школа on the Ukrainian layout.
+- **`quiz` · 4** — On the pictured layout, pick the Ukrainian key over its Latin lookalike, one letter in each label.
+- **`match-up` · 4** — The same four words from a pen sample, matched to print.
+- **`translate` · 4** — The four working words both ways.
 
 ## Recording and video desk
 

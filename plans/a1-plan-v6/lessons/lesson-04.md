@@ -72,15 +72,17 @@ Plan in minutes — 4 + 8 + 6 + 6 + 4 for recall, model, guided discrimination, 
 
 Suggested activity types — `observe`, `classify`, `anagram`, `letter-grid`, `watch-and-repeat`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `fill-in`, independent change `quiz` and `fill-in`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Hear the ending · 6** — чай, сіль or день from the voice, in a new order each time.
-- **Restore the sign · 4** — ь or й at the end of день, чай, сіль and гість.
-- **Read the hand · 5** — Each word from a second hand, matched to print.
-- **Print from sound · 4** — день, чай, сіль and зима after one replay.
-- **Translate · 5** — The four working words both ways, гість into English only.
+- **`quiz` · 6** — Hear чай, сіль or день and pick the word, in a new order each time.
+- **`quiz` · 4** — Pick ь or й for the end of день, чай, сіль and гість.
+- **`match-up` · 5** — Each word from a second hand, matched to print.
+- **`dictation` · 4** — день, чай, сіль and зима after one replay.
+- **`translate` · 5** — The four working words both ways, гість into English only.
 
 ## Recording and video desk
 

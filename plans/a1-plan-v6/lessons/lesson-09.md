@@ -89,15 +89,17 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `fill-in`, `order`, `quiz`, `match-up`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Which box · 6** — Остап, Соломія or Коваль by ear into the first-name or surname field.
-- **Repair the call · 5** — Повторіть, будь ласка. or Вибачте, можна запитати? for each situation.
-- **Put in order · 4** — The words of the polite requests.
-- **Type from sound · 3** — ім’я, прізвище and Остап Коваль.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`quiz` · 6** — Hear Остап, Соломія or Коваль and pick the first-name or surname field.
+- **`quiz` · 5** — Pick Повторіть, будь ласка. or Вибачте, можна запитати? for each situation.
+- **`order` · 4** — The words of the polite requests.
+- **`dictation` · 3** — ім’я, прізвище and Остап Коваль.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

@@ -128,14 +128,16 @@ Plan in minutes — 4 + 8 + 7 + 10 + 6 for recall, model, guided discrimination,
 
 Suggested activity types — `match-up`, `order`, `unjumble`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `unjumble`, independent change `observe` and `quiz`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Reason or time · 6** — Pick the answer that fits Чому?
-- **Join the reason · 6** — Three known reasons, each with бо and then with тому що.
-- **Decline the invitation · 3** — A short message with a reason and another day.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`quiz` · 6** — Pick the answer that fits Чому?
+- **`unjumble` · 6** — Three known reasons, each with бо and then with тому що.
+- **`observe` · 3** — Decline with a short message, a reason and another day.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

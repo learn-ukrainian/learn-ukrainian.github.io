@@ -72,14 +72,16 @@ Plan in minutes — 4 + 8 + 6 + 6 + 4 for recall, model, guided discrimination, 
 
 Suggested activity types — `letter-grid`, `watch-and-repeat`, `match-up`, `count-syllables`, `image-to-letter`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `dictation`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Hear and point · 6** — One of two letters or syllables, with ма against та and та against то.
-- **Build and print · 5** — Each of the five words from letter tiles, then in print without the model.
-- **Match the pair · 6** — Capital to lowercase for each of the six letters, two of them in a second typeface.
-- **Translate · 5** — Each word to its English meaning, then the same five from English to the Ukrainian tile.
+- **`quiz` · 6** — Hear a letter or syllable and pick one of two, with ма against та and та against то.
+- **`anagram` · 5** — Build each of the five words from letter tiles, then print it without the model.
+- **`match-up` · 6** — Capital to lowercase for each of the six letters, two of them in a second typeface.
+- **`translate` · 5** — Each word to its English meaning, then the same five from English to the Ukrainian tile.
 
 ## Recording and video desk
 

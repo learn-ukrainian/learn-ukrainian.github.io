@@ -104,14 +104,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `match-up`, `group-sort`, `true-false`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Complete the frame · 6** — Мені with подобається, Я with люблю, in known likes and dislikes.
-- **Take the clue · 6** — A positive or negative preference by ear. Pick the activity.
-- **Match the word · 5** — спортзал, футбол, музика, хобі and читання to English.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`match-up` · 6** — Мені with подобається, Я with люблю, in known likes and dislikes.
+- **`quiz` · 6** — Hear a positive or negative preference and pick the activity.
+- **`match-up` · 5** — спортзал, футбол, музика, хобі and читання to English.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

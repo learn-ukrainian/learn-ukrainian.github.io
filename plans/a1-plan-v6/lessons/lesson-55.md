@@ -135,14 +135,16 @@ Plan in minutes — 4 + 8 + 7 + 10 + 6 for recall, model, guided discrimination,
 
 Suggested activity types — `match-up`, `odd-one-out`, `quiz`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Match the scene · 8** — кіт, собака, дерево, квітка, кущ, озеро, річка and гора on cards, each matched to the picture.
-- **Listen twice · 4** — Two new captions in known words, one gist and one detail question each.
-- **Describe the change · 3** — One thing has moved or gone.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`quiz` · 8** — кіт, собака, дерево, квітка, кущ, озеро, річка and гора on cards. Pick the picture for each.
+- **`quiz` · 4** — Hear two new captions in known words, one gist and one detail question each.
+- **`observe` · 3** — Describe one thing that has moved or gone.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

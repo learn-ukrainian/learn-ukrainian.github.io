@@ -118,14 +118,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `match-up`, `odd-one-out`, `phrase-table`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Read the key · 10** — Ten taught place names, matched to map symbols.
-- **Join the pair · 3** — і or й in the three taught pairs of places. Only і fits after a consonant, both are right after a vowel.
-- **Near or far · 4** — близько or далеко from a small map.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`match-up` · 10** — Ten taught place names, matched to map symbols.
+- **`observe` · 3** — Join the three taught pairs of places with і or й. Only і fits after a consonant, both are right after a vowel.
+- **`quiz` · 4** — Pick близько or далеко from a small map.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

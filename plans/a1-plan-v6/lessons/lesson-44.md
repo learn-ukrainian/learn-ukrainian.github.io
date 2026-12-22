@@ -118,14 +118,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `order`, `match-up`, `error-correction`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `fill-in`, independent change `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Moving or still · 8** — на стіл, у кімнату, у місто and на місце, each with its resting partner.
-- **Correct the caption · 4** — The picture shows a hand in motion or an object at rest.
-- **Match the word · 5** — зарядка, комп’ютер, серце, морозиво and телевізор to English.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`match-up` · 8** — на стіл, у кімнату, у місто and на місце, each with its resting partner.
+- **`error-correction` · 4** — Correct the caption when the picture shows a hand in motion or an object at rest.
+- **`match-up` · 5** — зарядка, комп’ютер, серце, морозиво and телевізор to English.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

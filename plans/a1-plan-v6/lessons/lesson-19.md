@@ -100,14 +100,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `match-up`, `quiz`, `unjumble`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Match the room · 4** — кухня, спальня, ванна and вітальня on cards, each matched to its use.
-- **Sort the nouns · 8** — стіл, будинок, кімната, кухня, квартира, шафа, вікно and ліжко into three groups.
-- **Read the plan · 4** — Answer Де? with Ось тут, Там or на столі.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`match-up` · 4** — кухня, спальня, ванна and вітальня on cards, each matched to its use.
+- **`group-sort` · 8** — стіл, будинок, кімната, кухня, квартира, шафа, вікно and ліжко into three groups.
+- **`quiz` · 4** — Read the plan and answer Де? with Ось тут, Там or на столі.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

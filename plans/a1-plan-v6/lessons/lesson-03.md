@@ -73,15 +73,17 @@ Plan in minutes — 4 + 8 + 6 + 6 + 4 for recall, model, guided discrimination, 
 
 Suggested activity types — `divide-words`, `count-syllables`, `observe`, `match-up`, `watch-and-repeat`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `divide-words`, independent change `divide-words` and `count-syllables`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Count the beats · 5** — One tap for each vowel in the five words.
-- **Break the line · 4** — вода, небо and поле over two lines, with дім kept whole.
-- **Read the hand · 5** — Each word in joined writing, matched to print.
-- **Restore the letter · 4** — One missing vowel in вода, дім, небо and яблуко.
-- **Translate · 5** — The four working words both ways, поле into English only.
+- **`count-syllables` · 5** — One tap for each vowel in the five words.
+- **`divide-words` · 4** — Break вода, небо and поле over two lines and keep дім whole.
+- **`match-up` · 5** — Each word in joined writing, matched to print.
+- **`quiz` · 4** — Pick the missing vowel in вода, дім, небо and яблуко.
+- **`translate` · 5** — The four working words both ways, поле into English only.
 
 ## Recording and video desk
 

@@ -117,15 +117,17 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `group-sort`, `observe`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `fill-in`, independent change `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Whom you see · 5** — Choose сина, тата, учителя, бабусю or доню from form cards after Бачу.
-- **Who is wearing it · 5** — Choose на синові, на татові, на вчителеві, на бабусі or на доні from form cards.
-- **Person or place · 4** — The changed form of a person beside the unchanged парк and готель.
-- **Caption the snapshot · 3** — Whom you see and where the coat is.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`quiz` · 5** — Choose сина, тата, учителя, бабусю or доню from form cards after Бачу.
+- **`quiz` · 5** — Choose на синові, на татові, на вчителеві, на бабусі or на доні from form cards.
+- **`group-sort` · 4** — The changed form of a person beside the unchanged парк and готель.
+- **`observe` · 3** — Write whom you see and where the coat is.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

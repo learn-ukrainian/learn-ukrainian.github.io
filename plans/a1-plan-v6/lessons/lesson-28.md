@@ -97,13 +97,15 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `classify`, `match-up`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `group-sort` and `fill-in`, independent change `group-sort` and `dictation`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Fill the seasons · 12** — Each month under зима, весна, літо or осінь.
-- **Month or weekday · 5** — у травні or у вересні for a month, у суботу for a day.
-- **Translate · 6** — The four seasons, травень and вересень, both ways.
+- **`group-sort` · 12** — Each month under зима, весна, літо or осінь.
+- **`quiz` · 5** — Pick у травні or у вересні for a month, у суботу for a day.
+- **`translate` · 6** — The four seasons, травень and вересень, both ways.
 
 ## Recording and video desk
 

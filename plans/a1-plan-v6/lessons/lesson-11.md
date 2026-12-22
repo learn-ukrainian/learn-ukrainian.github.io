@@ -86,14 +86,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `group-sort`, `fill-in`, `phrase-table`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `fill-in`, independent change `fill-in` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Choose the owner word · 7** — мій, моя or моє with брат, син, сестра, бабуся, мати, сім’я and фото.
-- **His name or hers · 5** — Його звати or Її звати for a pictured relative.
-- **Match the relative · 6** — дідусь, батько, донька, дружина, чоловік and родина to English.
-- **Translate · 6** — Three captions into English and three back into Ukrainian.
+- **`fill-in` · 7** — мій, моя or моє with брат, син, сестра, бабуся, мати, сім’я and фото.
+- **`quiz` · 5** — Pick Його звати or Її звати for a pictured relative.
+- **`match-up` · 6** — дідусь, батько, донька, дружина, чоловік and родина to English.
+- **`translate` · 6** — Three captions into English and three back into Ukrainian.
 
 ## Recording and video desk
 

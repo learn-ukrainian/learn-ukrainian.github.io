@@ -109,15 +109,17 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `order`, `fill-in`, `error-correction`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `error-correction`, independent change `order` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Hear the address · 4** — Building, block and flat into the right boxes.
-- **Order the envelope · 4** — Fictional address lines, shuffled.
-- **Match the word · 6** — вулиця, площа, проспект, корпус, індекс and район to English.
-- **Correct the copy · 4** — One wrong number on each envelope.
-- **Translate · 5** — Three lines into English and two back into Ukrainian.
+- **`quiz` · 4** — Hear the address and pick the boxes for building, block and flat.
+- **`order` · 4** — Fictional address lines, shuffled.
+- **`match-up` · 6** — вулиця, площа, проспект, корпус, індекс and район to English.
+- **`error-correction` · 4** — One wrong number on each envelope.
+- **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
 ## Recording and video desk
 

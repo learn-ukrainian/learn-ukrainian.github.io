@@ -120,15 +120,17 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `group-sort`, `fill-in`, `unjumble`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `fill-in`, independent change `quiz` and `fill-in`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Change the whole group · 6** — The bag, the hotel and the city, each as object and as location.
-- **Find the bag · 4** — Colour and contents by ear.
-- **Match the word · 5** — приміряти, розмір, дешевий, дорогий and ціна to English.
-- **Answer the assistant · 3** — A reply after Вам допомогти?
-- **Translate · 5** — Three lines into English and two back into Ukrainian.
+- **`fill-in` · 6** — The bag, the hotel and the city, each as object and as location.
+- **`quiz` · 4** — Hear colour and contents and pick the bag.
+- **`match-up` · 5** — приміряти, розмір, дешевий, дорогий and ціна to English.
+- **`observe` · 3** — A reply after Вам допомогти?
+- **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
 ## Recording and video desk
 

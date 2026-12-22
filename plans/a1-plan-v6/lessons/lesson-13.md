@@ -87,14 +87,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `match-up`, `classify`, `fill-in`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Origin or home · 6** — Звідки ви? or А де ви зараз живете? for each answer heard.
-- **Complete the place · 5** — з України, із Києва, зі Львова, в Україні and у Києві as whole chunks.
-- **Move the pin · 4** — A new home on a fictional card. Change one line and leave the origin alone.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`quiz` · 6** — Pick Звідки ви? or А де ви зараз живете? for each answer heard.
+- **`match-up` · 5** — з України, із Києва, зі Львова, в Україні and у Києві as whole chunks, each matched to origin or home on a card.
+- **`observe` · 4** — A new home on a fictional card. Change one line and leave the origin alone.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

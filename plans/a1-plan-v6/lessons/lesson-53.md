@@ -126,15 +126,17 @@ Plan in minutes — 4 + 8 + 7 + 10 + 6 for recall, model, guided discrimination,
 
 Suggested activity types — `order`, `phrase-table`, `error-correction`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Waiting for whom · 4** — мене, тебе, нас and вас after на.
-- **Convenient for whom · 4** — мені, тобі, нам and вам with зручно.
-- **Wait or do not wait · 5** — A changed instruction by ear.
-- **Book the slot · 3** — Two free times on a card and a short message.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`quiz` · 4** — Pick мене, тебе, нас or вас after на.
+- **`quiz` · 4** — Pick мені, тобі, нам or вам with зручно.
+- **`quiz` · 5** — Hear a changed instruction and pick wait or do not wait.
+- **`observe` · 3** — Two free times on a card and a short booking message.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

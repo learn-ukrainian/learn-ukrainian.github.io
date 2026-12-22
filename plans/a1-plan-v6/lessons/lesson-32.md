@@ -109,14 +109,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `group-sort`, `fill-in`, `order`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `fill-in`, independent change `fill-in` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Match the past · 8** — Був, була, було, були and the four past forms of читати, each in a new scene. The neuter keeps дитя.
-- **Today or yesterday · 6** — читають with зараз, читали with учора.
-- **Where they were · 4** — у Львові, в Києві, в парку and у бібліотеці with a fictional traveller.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`fill-in` · 8** — Був, була, було, були and the four past forms of читати, each in a new scene. The neuter keeps дитя.
+- **`fill-in` · 6** — читають with зараз, читали with учора.
+- **`observe` · 4** — у Львові, в Києві, в парку and у бібліотеці with a fictional traveller.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 

@@ -123,14 +123,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `quiz`, `order`, `true-false`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `quiz`, independent change `quiz` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Which message · 6** — Delay, door warning or platform reply by ear.
-- **Catch the detail · 6** — Minutes or track number from slow, clear speech.
-- **Check the ticket · 4** — A ticket and a board. Find the one that has changed.
-- **Translate · 5** — Three announcements into English and two platform lines back into Ukrainian.
+- **`quiz` · 6** — Hear the message and pick delay, door warning or platform reply.
+- **`quiz` · 6** — Hear slow, clear speech and pick the minutes or track number.
+- **`quiz` · 4** — Read a ticket and a board. Pick the detail that has changed.
+- **`translate` · 5** — Three announcements into English and two platform lines back into Ukrainian.
 
 ## Recording and video desk
 

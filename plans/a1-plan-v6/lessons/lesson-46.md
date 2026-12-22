@@ -124,14 +124,16 @@ Plan in minutes — 4 + 7 + 7 + 9 + 5 for recall, model, guided discrimination, 
 
 Suggested activity types — `observe`, `fill-in`, `quiz`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `group-sort` and `fill-in`, independent change `quiz`, `fill-in` and `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 20 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Object or location · 6** — The stage, the camp and the assignment in both taught forms.
-- **Read the programme · 5** — What is on and where, from a new short notice in known words.
-- **Match the word · 4** — майданчик, вистава, оголошення and афіша to English.
-- **Translate · 5** — Three lines into English and two back into Ukrainian.
+- **`fill-in` · 6** — The stage, the camp and the assignment in both taught forms.
+- **`quiz` · 5** — Read a new short notice in known words. Pick what is on and where.
+- **`match-up` · 4** — майданчик, вистава, оголошення and афіша to English.
+- **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
 ## Recording and video desk
 

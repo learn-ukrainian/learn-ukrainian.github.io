@@ -146,15 +146,17 @@ Plan in minutes — 4 + 8 + 7 + 10 + 6 for recall, model, guided discrimination,
 
 Suggested activity types — `order`, `unjumble`, `quiz`. Writer chooses the best supported types. The [full inventory](../a1-plan-v6.md#activity-inventory) includes delivery restrictions. Translation belongs in the extra practice below.
 
+Types by step — worked choice `match-up` and `order`, independent change `observe`. Recall, model and response follow the [plan-wide rule](../a1-plan-v6.md#activity-types-in-the-lessons).
+
 ## Extra practice
 
 On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Which field · 6** — Name, home, work, language, hobby or family for each heard line.
-- **Order the email · 3** — A short self-introduction, shuffled.
-- **Speak from the card · 3** — A new fictional person in four short lines.
-- **Ask for the missing detail · 3** — One empty field, one taught question.
-- **Translate · 6** — Three lines into English and three back into Ukrainian.
+- **`quiz` · 6** — Hear each line and pick name, home, work, language, hobby or family.
+- **`order` · 3** — A short self-introduction, shuffled.
+- **`observe` · 3** — A new fictional person in four short spoken lines.
+- **`quiz` · 3** — One empty field. Pick the taught question that fills it.
+- **`translate` · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk
 
