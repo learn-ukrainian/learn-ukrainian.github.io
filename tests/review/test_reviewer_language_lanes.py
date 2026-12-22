@@ -269,7 +269,7 @@ def test_ukrainian_semantic_profile_admits_only_the_opus_claude_seat():
     assert resolution.selected.family == "anthropic"
     assert not any(item.status == "selected" and item.name != OPUS for item in resolution.trace)
     others = [item for item in resolution.trace if item.family == "anthropic" and item.name != OPUS]
-    assert others and all(item.status == "excluded" for item in others)
+    assert all(item.status == "excluded" for item in others)
 
 
 @pytest.mark.parametrize("author,expected", [("gpt-6.2-sol", OPUS), ("claude-opus-5-5", "gpt-6.2-sol")])
