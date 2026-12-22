@@ -20,6 +20,7 @@ PLAN = Path("/repo/curriculum/l2-uk-en/plans/bio/someone.yaml")
     [
         ("Гельсінських угод 1975 pоку", "Latin letters inside «pоку»", "року"),
         ("Прислів'я Аlіа", "Cyrillic letters inside «Аlіа»", "Alia"),
+        ("Людовик V\u0406", "Cyrillic letters inside", "VI"),
         ("«Бои\u0306ко»", "«й» is stored as two characters", "single letter й"),
         ("за лю\u00adдину", "U+00AD", "check the word"),
         ("Джерело: 68ba0555_c0442", "68ba0555_c0442", "remove it"),
@@ -44,6 +45,7 @@ def test_mistakes_that_blocked_real_reviews_are_errors(line: str, problem: str, 
         ("його арест", "possible Russianism"),
         ("За ВЕСУМ обидва слова правильні", "tool name"),
         ("PULS — «родич» і «приятель».", "tool name"),
+        ("у виданні дослівно «[Z\u0406]», тобто 17", "Cyrillic letters inside"),
     ],
 )
 def test_suspicions_warn_and_never_block(line: str, problem: str) -> None:
@@ -110,6 +112,29 @@ def test_only_new_and_changed_lines_are_read(
     draft.write_text("\nнoве\n", encoding="utf-8")
     assert check.main(["--changed-vs-base", "main"]) == 1
     assert "plans/history-drafts/new/draft.md:2: error: Latin letters inside «нoве»" in capsys.readouterr().out
+
+    draft.unlink()
+    (draft.parent / "fact-check.md").write_text("S001: chunk 6cadb199_c0192, за ВЕСУМ\n", encoding="utf-8")
+    assert check.main(["--changed-vs-base", "main"]) == 0, "working papers beside a draft are not learner text"
+
+
+@pytest.mark.parametrize("setting", ["diff.noprefix=true", "diff.mnemonicPrefix=true", "diff.interHunkContext=9"])
+def test_diff_settings_and_plus_signs_do_not_hide_changed_lines(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, setting: str
+) -> None:
+    """Fails when a personal git setting or an added line that starts with ++ hides a change or adds old lines."""
+    monkeypatch.setattr(check, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(check_no_internal_ids, "PROJECT_ROOT", tmp_path)
+    page = tmp_path / "site/src/content/docs/b1/page.mdx"
+    page.parent.mkdir(parents=True)
+    page.write_text("один\n-- два\nтри\nчотири\nп'ять\n", encoding="utf-8")
+    _git(tmp_path, "init", "-q", "-b", "main")
+    _git(tmp_path, "config", *setting.split("="))
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-q", "-m", "accepted")
+
+    page.write_text("один\n++ примітка\nтри\nчотири\nшість\n", encoding="utf-8")
+    assert check.changed_lines("main") == {"site/src/content/docs/b1/page.mdx": {2, 5}}
 
 
 def test_unreadable_base_is_not_reported_as_clean(capsys: pytest.CaptureFixture[str]) -> None:

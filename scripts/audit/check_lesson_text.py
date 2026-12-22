@@ -24,13 +24,15 @@ if str(PROJECT_ROOT) not in sys.path:
 from scripts.audit import check_no_internal_ids as internal
 from scripts.validate import lint_seminar_quality as seminar
 
+# Of a history draft only draft.md is learner text; the files beside it are working papers with source identifiers.
 SURFACES = re.compile(
     r"site/src/content/(?:docs|readings)/.+\.mdx"
     r"|site/src/data/bio/entries/[^/]+/entry\.json"
-    r"|plans/history-drafts/.+\.md"
+    r"|plans/history-drafts/.+/draft\.md"
     r"|curriculum/l2-uk-en/(?:lesson-plans|plans)/.+\.yaml"
     r"|curriculum/l2-uk-en/(?!_archive/)[^/]+/[^/]+/(?:module\.md|(?:activities|vocabulary|resources)\.yaml)"
 )
+SURFACE_DIRS = ("site/src/content", "site/src/data/bio/entries", "plans/history-drafts", "curriculum/l2-uk-en")
 
 LATIN = "aceiopxyABCEHIKMOPTXY"
 CYRILLIC = "асеіорхуАВСЕНІКМОРТХУ"
@@ -48,7 +50,7 @@ CUT_WORD = re.compile(rf"[{UK}][{LOWER}]+- (?!(?:та|чи|або|але|до|н
 # Without the colon it is mostly a labelled block quotation, which needs no full stop.
 NO_FULL_STOP = re.compile(rf"\w:\s*«[^«»]*[!?…]»(?=\s+[{UPPER}]|\s*(?:\",?)?\s*$)")
 # Plans are working papers: source identifiers and tool names belong there.
-PLAN = re.compile(r"/curriculum/l2-uk-en/(?:lesson-plans|plans)/")
+PLAN = re.compile(r"(?:^|/)curriculum/l2-uk-en/(?:lesson-plans|plans)/")
 TOOL_NAME = re.compile(r"\b(?:VESUM|ВЕСУМ|ULIF|УЛІФ|PULS)\b")
 
 HUNK = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@")
@@ -84,7 +86,10 @@ def _mixed_words(text: str) -> Iterator[tuple[str, str, str]]:
             elif latin <= set(LATIN):
                 yield "error", f"Latin letters inside «{part}»", f"retype it in Cyrillic: {part.translate(TO_CYRILLIC)}"
             elif cyrillic <= set(CYRILLIC):
-                yield "error", f"Cyrillic letters inside «{part}»", f"retype it in Latin: {part.translate(TO_LATIN)}"
+                # Two letters do not prove the alphabet: «ZІ» is a numeral quoted from an edition. «VІ» is certain.
+                latin_form = part.translate(TO_LATIN)
+                level = "error" if len(part) > 2 or seminar._ROMAN_RE.fullmatch(latin_form) else "warning"
+                yield level, f"Cyrillic letters inside «{part}»", f"retype it in Latin: {latin_form}"
             else:
                 yield "warning", f"«{part}» mixes Latin and Cyrillic", "retype it, or keep it if the name is written so"
 
@@ -134,16 +139,23 @@ def scan_text(text: str, path: Path, lines: set[int] | None = None) -> list[Find
 def changed_lines(base: str) -> dict[str, set[int] | None]:
     """New and changed lines since the merge base, uncommitted work included; None for a whole new file."""
     merge_base = internal._git_output(["merge-base", base, "HEAD"]).strip()
-    diff = internal._git_output(["-c", "core.quotepath=off", "diff", "-U0", "--no-color", "--no-ext-diff", merge_base])
+    # diff-index ignores personal diff settings (prefixes, extra context) that would hide files or add old lines.
+    diff = internal._git_output(
+        ["-c", "core.quotepath=off", "diff-index", "-p", "-U0", merge_base, "--", *SURFACE_DIRS]
+    )
     untracked = internal._git_output(["ls-files", "-z", "--others", "--exclude-standard"]).split("\0")
     changed: dict[str, set[int] | None] = {name: None for name in untracked if SURFACES.fullmatch(name)}
-    path = ""
-    for line in diff.splitlines():
-        if line.startswith("+++ "):
+    path, in_header = "", False
+    for line in diff.split("\n"):
+        if line.startswith("diff --git "):
+            path, in_header = "", True
+        elif in_header and line.startswith("+++ "):
             path = line.removeprefix("+++ b/")
-        elif (hunk := HUNK.match(line)) and SURFACES.fullmatch(path):
-            start, count = int(hunk[1]), int(hunk[2] or 1)
-            changed[path] = (changed.get(path) or set()) | set(range(start, start + count))
+        elif hunk := HUNK.match(line):
+            in_header = False
+            if SURFACES.fullmatch(path):
+                start, count = int(hunk[1]), int(hunk[2] or 1)
+                changed[path] = (changed.get(path) or set()) | set(range(start, start + count))
     return changed
 
 
