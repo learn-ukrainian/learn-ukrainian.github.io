@@ -123,6 +123,9 @@ packages:
   shared:
     reason: Helpers both sides import.
     role: shared
+  sophia_names:
+    reason: Name index for the Saint Sophia inscriptions page (#14189).
+    role: product
   storage:
     reason: operator classification
     role: machinery
