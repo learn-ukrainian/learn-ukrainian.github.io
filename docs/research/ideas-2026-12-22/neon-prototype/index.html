@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мовний рентген · Ukrainian Text X-Ray &amp; Decolonization Clinic (Prototype)</title>
+  <style>
+    :root {
+      --bg: #f8f5ee;
+      --surface: #fffdf8;
+      --surface-2: #f1ece1;
+      --ink: #1d222b;
+      --muted: #5a6270;
+      --border: #ddd5c5;
+      --indigo: #234b7a;
+      --indigo-soft: #e6eef7;
+      --madder: #a93226;
+      --madder-soft: #fbeae8;
+      --ochre: #9a6510;
+      --ochre-soft: #fbf2dd;
+      --pine: #1e6b4a;
+      --pine-soft: #e4f3eb;
+      --cefr-a1: #1f7a53;
+      --cefr-a2: #24669c;
+      --cefr-b1: #96610c;
+      --cefr-b2: #a94426;
+      --cefr-c1: #723685;
+      --shadow: 0 2px 10px rgba(29, 34, 43, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #14171d;
+      --surface: #1c2029;
+      --surface-2: #242a35;
+      --ink: #eef0f4;
+      --muted: #9aa3b2;
+      --border: #303746;
+      --indigo: #7ab0f0;
+      --indigo-soft: #1d2c40;
+      --madder: #f28b82;
+      --madder-soft: #3a1f21;
+      --ochre: #f2c06b;
+      --ochre-soft: #362a16;
+      --pine: #6fd3a3;
+      --pine-soft: #183226;
+      --cefr-a1: #6fd3a3;
+      --cefr-a2: #7ab0f0;
+      --cefr-b1: #f2c06b;
+      --cefr-b2: #f29672;
+      --cefr-c1: #cfa0e8;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1rem 1.25rem;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--indigo);
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Noto Serif", serif;
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .top-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.88rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--indigo); }
+    button.primary {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      font-weight: 600;
+    }
+    [data-theme="dark"] button.primary { color: #0f141c; }
+    main {
+      padding: 1.25rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .chip-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 0.25rem;
+    }
+    .chip {
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--surface);
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+    .chip.clinic[aria-pressed="true"] {
+      background: var(--madder-soft);
+      border-color: var(--madder);
+      color: var(--madder);
+    }
+    .chip.heritage[aria-pressed="true"] {
+      background: var(--pine-soft);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+    .chip.cefr[aria-pressed="true"] {
+      background: var(--ochre-soft);
+      border-color: var(--ochre);
+      color: var(--ochre);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+      gap: 1.15rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 1rem 1.15rem;
+    }
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.98rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 118px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.98rem;
+      padding: 0.7rem 0.85rem;
+      line-height: 1.55;
+    }
+    textarea:focus {
+      outline: 2px solid var(--indigo);
+      outline-offset: 1px;
+    }
+    .xray-surface {
+      margin-top: 0.9rem;
+      padding: 1.1rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: Georgia, "Noto Serif", serif;
+      font-size: 1.18rem;
+      line-height: 1.95;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .tok {
+      display: inline;
+      padding: 0.08rem 0.16rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .tok:hover { background: rgba(35, 75, 122, 0.14); }
+    .tok.selected {
+      outline: 2px solid var(--indigo);
+      outline-offset: 1px;
+    }
+    .tok.homograph {
+      border-bottom: 2px dotted var(--ochre);
+    }
+    .tok.heritage-hit {
+      background: var(--pine-soft);
+      border-bottom: 2px solid var(--pine);
+    }
+    .tok.vesum-bad {
+      background: var(--madder-soft);
+      text-decoration: wavy underline var(--madder);
+      text-underline-offset: 4px;
+    }
+    .span-calque {
+      background: var(--madder-soft);
+      border-bottom: 2px solid var(--madder);
+      border-radius: 6px;
+      padding: 0.08rem 0.2rem;
+      cursor: pointer;
+    }
+    .span-nuance {
+      background: var(--ochre-soft);
+      border-bottom: 2px dashed var(--ochre);
+      border-radius: 6px;
+      padding: 0.08rem 0.2rem;
+      cursor: pointer;
+    }
+    .cefr-on .tok[data-cefr="A1"] { box-shadow: inset 0 -3px 0 var(--cefr-a1); }
+    .cefr-on .tok[data-cefr="A2"] { box-shadow: inset 0 -3px 0 var(--cefr-a2); }
+    .cefr-on .tok[data-cefr="B1"] { box-shadow: inset 0 -3px 0 var(--cefr-b1); }
+    .cefr-on .tok[data-cefr="B2"] { box-shadow: inset 0 -3px 0 var(--cefr-b2); }
+    .cefr-on .tok[data-cefr="C1"] { box-shadow: inset 0 -3px 0 var(--cefr-c1); }
+    .span-calque .tok, .span-nuance .tok, .tok.heritage-hit { box-shadow: none !important; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+    }
+    .stat .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .stat .lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .cefr-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--border);
+      margin: 0.8rem 0 0.35rem;
+    }
+    .cefr-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 0.25rem;
+    }
+    .inspector-empty {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-right: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+    .badge.calque { background: var(--madder-soft); color: var(--madder); }
+    .badge.heritage { background: var(--pine-soft); color: var(--pine); }
+    .badge.homograph { background: var(--ochre-soft); color: var(--ochre); }
+    .badge.cefr { background: var(--indigo-soft); color: var(--indigo); }
+    .findings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+    .finding-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--madder);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      background: var(--bg);
+      font-size: 0.88rem;
+    }
+    .finding-item.heritage { border-left-color: var(--pine); }
+    .finding-item.nuance { border-left-color: var(--ochre); }
+    .finding-item .src {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .finding-item .fix-row {
+      margin-top: 0.45rem;
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .small-btn {
+      padding: 0.28rem 0.6rem;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+    .atlas-link {
+      color: var(--indigo);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .atlas-link:hover { text-decoration: underline; }
+    .deck-box {
+      margin-top: 0.9rem;
+      display: none;
+    }
+    .deck-box.open { display: block; }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      max-height: 220px;
+    }
+    footer {
+      padding: 1rem 1.25rem 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div class="brand">
+        <span class="eyebrow">Learn Ukrainian · Concept Prototype (100% Client-Side, Zero Egress)</span>
+        <h1>Мовний рентген · Ukrainian Text X-Ray &amp; Decolonization Clinic</h1>
+        <p class="subtitle">Live ULIF stress marks, Antonenko-Davydovych calque clinic, Hrinchenko (1907) heritage shield, and PULS CEFR reading map — all compiled from our Sources corpus.</p>
+      </div>
+      <div class="top-actions">
+        <button id="btn-deck" type="button" class="primary">Build Practice Deck</button>
+        <button id="btn-theme" type="button" aria-label="Toggle dark mode">Dark / Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="controls">
+      <div class="chip-group" role="group" aria-label="Sample presets">
+        <span class="chip-label">Samples:</span>
+        <button type="button" class="chip" data-preset="office">1. Лист із офісу (Calque Clinic)</button>
+        <button type="button" class="chip" data-preset="kyiv">2. Софія й мова (CEFR + Stress)</button>
+        <button type="button" class="chip" data-preset="heritage">3. Сковорода й Грінченко (Heritage)</button>
+      </div>
+      <div class="chip-group" role="group" aria-label="X-Ray layers">
+        <span class="chip-label">Layers:</span>
+        <button type="button" class="chip" id="t-stress" aria-pressed="true">Наголоси (ULIF)</button>
+        <button type="button" class="chip clinic" id="t-clinic" aria-pressed="true">Кальки (Clinic)</button>
+        <button type="button" class="chip heritage" id="t-heritage" aria-pressed="true">Щит спадщини (1907)</button>
+        <button type="button" class="chip cefr" id="t-cefr" aria-pressed="false">CEFR (PULS)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-label="Text input and X-Ray output">
+        <h2>
+          <span>Ваш український текст / Paste or edit Ukrainian text</span>
+          <span style="font-size:0.78rem;font-weight:500;color:var(--muted);">Text never leaves your browser</span>
+        </h2>
+        <textarea id="input-text" spellcheck="false" aria-label="Ukrainian text input"></textarea>
+
+        <div id="xray-out" class="xray-surface cefr-on" aria-live="polite"></div>
+
+        <div class="stats-row">
+          <div class="stat"><div class="val" id="s-words">0</div><div class="lbl">Слів / Words</div></div>
+          <div class="stat"><div class="val" id="s-calques" style="color:var(--madder);">0</div><div class="lbl">Кальки / Clinic flags</div></div>
+          <div class="stat"><div class="val" id="s-heritage" style="color:var(--pine);">0</div><div class="lbl">Щит спадщини (1907)</div></div>
+          <div class="stat"><div class="val" id="s-homographs" style="color:var(--ochre);">0</div><div class="lbl">Омографи / Ambiguous stress</div></div>
+        </div>
+
+        <div class="cefr-bar" id="cefr-bar" aria-label="CEFR distribution"></div>
+        <div class="cefr-legend" id="cefr-legend"></div>
+
+        <div class="deck-box" id="deck-box">
+          <h2>
+            <span>Generated Practice Hub Deck (FSRS-ready preview)</span>
+            <button type="button" class="small-btn" id="btn-close-deck">Close</button>
+          </h2>
+          <p class="subtitle" style="margin-bottom:0.5rem;">In production, one click saves these B1+/flagged lemmas directly into <code>learn-ukrainian.github.io/practice/</code> local FSRS storage.</p>
+          <pre id="deck-json"></pre>
+        </div>
+      </section>
+
+      <aside class="card" aria-label="Inspector and Clinic findings">
+        <h2><span>Інспектор слова / Word &amp; Rule Inspector</span></h2>
+        <div id="inspector" class="inspector-empty">
+          Click any word or highlighted phrase in the X-Ray view to inspect its ULIF stress, homographs, PULS CEFR level, Hrinchenko (1907) heritage status, or Antonenko-Davydovych citation.
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;" />
+
+        <h2><span>Знахідки в тексті / Live Clinic &amp; Heritage Findings</span></h2>
+        <div id="findings" class="findings-list"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    Prototype data extracted deterministically from Learn Ukrainian's verified Sources corpus (ULIF <code>ulif_forms</code>, VESUM <code>forms_all</code>, Borys Antonenko-Davydovych <em>Як ми говоримо</em>, <em>Movne Pytannia</em>, PULS CEFR, and Borys Hrinchenko 1907). Zero Russian sources; zero SUM-11; zero external API calls.
+  </footer>
+
+  <script>
+  const DATA = {"presets":{"office":"Добрий день! Я надіюся, що у листопаді наша команда буде приймати участь у важливому міроприємстві. Я рахую, що це вірна відповідь на нові виклики, хоча мій графік не завжди співпадає з планом колег. Будь ласка, відкрийте вікно в залі й включіть світло, бо ввечері тут темно. Старий замок на дверях працює погано, а дорога до офісу сьогодні довга. Наше відношення до цієї роботи має бути серйозним: протягом тижня ми працюємо виключно над головним проєктом.","kyiv":"У центрі Києва стоїть Софійський собор — свідок тисячолітньої історії України. На його стінах збереглися давні написи: люди писали молитви, імена й навіть абетки. Сьогодні українська мова об’єднує мільйони читачів у всьому світі. Коли ми читаємо книжки, говоримо вільно й не боїмося вагатися над складним словом, наш досвід зростає щодня. Кожне живе слово має свою дорогу й свою силу.","heritage":"Свободний духом чоловік не боїться довгої дороги й тихої праці. Григорій Сковорода писав учневі про здоров’я серця, правду і волю. У давній пісні та в живій мові народу звучать слова, зафіксовані ще у словнику Грінченка. Відтак ми повертаємо собі не лише старі книжки, а й чисте відчуття рідного слова — без чужих кальок, але й без страху перед власним спадком."},"lex":{"а":{"l":"а","p":["conj","intj"],"s":["а"],"c":"A1","g":1,"b":0},"абетки":{"l":"абетка","p":["noun"],"s":["абе́тки"],"c":"A2","g":1,"b":0},"але":{"l":"але","p":["conj","intj"],"s":["але́"],"c":"B1","g":1,"b":0},"бачити":{"l":"бачити","p":["verb"],"s":["ба́чити"],"c":"A1","g":1,"b":0},"без":{"l":"без","p":["prep"],"s":["без"],"c":"A1","g":0,"b":0},"бо":{"l":"бо","p":["conj","part"],"s":["бо"],"c":"B2","g":1,"b":0},"боїмося":{"l":"боятися","p":["verb"],"s":["боїмо́ся"],"c":"A2","g":1,"b":0},"боїться":{"l":"боятися","p":["verb"],"s":["бої́ться"],"c":"A2","g":1,"b":0},"брати":{"l":"брати","p":["verb"],"s":["брати́","бра́ти"],"c":"A2","g":1,"b":0},"буде":{"l":"бути","p":["verb"],"s":["бу́де"],"c":"A1","g":1,"b":0},"будь":{"l":"бути","p":["verb"],"s":["будь"],"c":"A1","g":1,"b":0},"бути":{"l":"бути","p":["verb"],"s":["бу́ти","бути́"],"c":"A1","g":1,"b":0},"в":{"l":"в","p":["prep"],"s":["в"],"c":null,"g":1,"b":0},"вагатися":{"l":"вагатися","p":["verb"],"s":["вага́тися"],"c":"B2","g":1,"b":0},"важливому":{"l":"важливий","p":["adj"],"s":["важли́вому"],"c":"A1","g":1,"b":0},"вважаю":{"l":"вважати","p":["verb"],"s":["вважа́ю"],"c":null,"g":0,"b":0},"ввечері":{"l":"ввечері","p":["adv"],"s":["вве́чері"],"c":null,"g":0,"b":0},"великий":{"l":"великий","p":["adj"],"s":["вели́кий"],"c":"A1","g":1,"b":0},"виклики":{"l":"виклик","p":["noun"],"s":["ви́клики"],"c":null,"g":1,"b":0},"виключно":{"l":"виключно","p":["adv"],"s":["ви́ключно"],"c":null,"g":0,"b":0},"включіть":{"l":"включити","p":["verb"],"s":["включі́ть"],"c":"B1","g":0,"b":0},"власним":{"l":"власний","p":["adj"],"s":["вла́сним"],"c":"A2","g":1,"b":0},"вода":{"l":"вода","p":["noun"],"s":["вода́"],"c":"A1","g":1,"b":0},"волю":{"l":"воля","p":["noun"],"s":["во́лю"],"c":"B1","g":1,"b":0},"воля":{"l":"воля","p":["noun"],"s":["во́ля"],"c":"B1","g":1,"b":0},"всьому":{"l":"весь","p":["adj"],"s":["всьо́му"],"c":"A2","g":1,"b":0},"відкрийте":{"l":"відкрити","p":["verb"],"s":["відкри́йте"],"c":"A1","g":0,"b":0},"відношення":{"l":"відношення","p":["noun"],"s":["відно́шення"],"c":"B2","g":0,"b":0},"відповідь":{"l":"відповідь","p":["noun"],"s":["ві́дповідь"],"c":"A1","g":1,"b":0},"відтак":{"l":"відтак","p":["adv"],"s":["відта́к"],"c":null,"g":1,"b":0},"відчиніть":{"l":"відчинити","p":["verb"],"s":["відчині́ть"],"c":"A2","g":1,"b":0},"відчуття":{"l":"відчуття","p":["noun"],"s":["відчуття́"],"c":"B1","g":0,"b":0},"вікно":{"l":"вікно","p":["noun"],"s":["вікно́"],"c":"A1","g":1,"b":0},"вільний":{"l":"вільний","p":["adj"],"s":["ві́льний"],"c":"A2","g":1,"b":0},"вільно":{"l":"вільно","p":["adv"],"s":["ві́льно"],"c":"B1","g":1,"b":0},"вірна":{"l":"вірний","p":["adj"],"s":["ві́рна"],"c":"B1","g":1,"b":0},"вірогідний":{"l":"вірогідний","p":["adj"],"s":["вірогі́дний"],"c":null,"g":0,"b":0},"гарно":{"l":"гарно","p":["adv"],"s":["га́рно"],"c":"A1","g":1,"b":0},"говоримо":{"l":"говорити","p":["verb"],"s":["гово́римо"],"c":"A1","g":1,"b":0},"говорити":{"l":"говорити","p":["verb"],"s":["говори́ти"],"c":"A1","g":1,"b":0},"головним":{"l":"головний","p":["adj"],"s":["головни́м"],"c":"A1","g":1,"b":0},"горня":{"l":"горня","p":["noun"],"s":["го́рня","горня́"],"c":null,"g":1,"b":0},"горнятко":{"l":"горнятко","p":["noun"],"s":["горня́тко"],"c":"B1","g":1,"b":0},"графік":{"l":"графік","p":["noun"],"s":["гра́фік"],"c":null,"g":0,"b":0},"григорій":{"l":"Григорій","p":["noun"],"s":[],"c":null,"g":0,"b":0},"грінченка":{"l":"Грінченко","p":["noun"],"s":[],"c":null,"g":0,"b":0},"гучно":{"l":"гучно","p":["adv"],"s":["гу́чно"],"c":null,"g":1,"b":0},"давні":{"l":"давній","p":["adj"],"s":["да́вні"],"c":"A2","g":1,"b":0},"давній":{"l":"давній","p":["adj"],"s":["да́вній"],"c":"A2","g":1,"b":0},"дверях":{"l":"двері","p":["noun"],"s":["две́рях"],"c":"A1","g":1,"b":0},"день":{"l":"день","p":["noun"],"s":["день"],"c":"A1","g":1,"b":0},"до":{"l":"до","p":["noun","prep"],"s":["до"],"c":"A1","g":0,"b":0},"добре":{"l":"добре","p":["adv"],"s":["до́бре"],"c":"A1","g":1,"b":0},"добрий":{"l":"добрий","p":["adj"],"s":["до́брий","добри́й"],"c":"A1","g":1,"b":0},"довга":{"l":"довгий","p":["adj"],"s":["до́вга"],"c":"A1","g":1,"b":0},"довгої":{"l":"довгий","p":["adj"],"s":["до́вгої"],"c":"A1","g":1,"b":0},"дорога":{"l":"дорога","p":["noun"],"s":["доро́га","дорога́"],"c":"A2","g":1,"b":0},"дороги":{"l":"дорога","p":["noun"],"s":["доро́ги"],"c":"A2","g":1,"b":0},"дорогу":{"l":"дорога","p":["noun"],"s":["доро́гу","дорогу́"],"c":"A2","g":1,"b":0},"досвід":{"l":"досвід","p":["noun"],"s":["до́свід"],"c":"B1","g":1,"b":0},"думати":{"l":"думати","p":["verb"],"s":["ду́мати"],"c":"A1","g":1,"b":0},"духом":{"l":"дух","p":["noun"],"s":["ду́хом"],"c":"C1","g":1,"b":0},"дякую":{"l":"дякувати","p":["verb"],"s":["дя́кую","дяку́ю"],"c":"A1","g":1,"b":0},"дім":{"l":"дім","p":["noun"],"s":["дім"],"c":"A1","g":1,"b":0},"живе":{"l":"жити","p":["verb"],"s":["живе́"],"c":"A1","g":1,"b":0},"живій":{"l":"живий","p":["adj"],"s":["живі́й"],"c":"A2","g":1,"b":0},"життя":{"l":"життя","p":["noun"],"s":["життя́"],"c":"A1","g":1,"b":0},"з":{"l":"з","p":["prep"],"s":["з"],"c":null,"g":1,"b":0},"завжди":{"l":"завжди","p":["adv"],"s":["за́вжди́"],"c":"A1","g":1,"b":0},"залі":{"l":"зала","p":["noun"],"s":["за́лі"],"c":"B1","g":0,"b":0},"замок":{"l":"замок","p":["noun"],"s":["за́мок","замо́к"],"c":"A2","g":1,"b":0},"зараз":{"l":"зараз","p":["adv"],"s":["за́раз","зара́з"],"c":"A1","g":1,"b":0},"зафіксовані":{"l":"зафіксований","p":["adj"],"s":["зафіксо́вані"],"c":null,"g":0,"b":0},"заході":{"l":"захід","p":["noun"],"s":["за́хо́ді","за́ході"],"c":"A2","g":0,"b":0},"захід":{"l":"захід","p":["noun"],"s":["за́хі́д","за́хід"],"c":"A2","g":0,"b":0},"збереглися":{"l":"зберегтися","p":["verb"],"s":["зберегли́ся"],"c":"C1","g":0,"b":0},"збігається":{"l":"збігатися","p":["verb"],"s":["збі́гається","збіга́ється"],"c":null,"g":0,"b":0},"звучать":{"l":"звучати","p":["verb"],"s":["звуча́ть"],"c":"B1","g":0,"b":0},"здоров'я":{"l":"здоров'я","p":["noun"],"s":["здоро́в'я"],"c":null,"g":1,"b":0},"земля":{"l":"земля","p":["noun"],"s":["земля́"],"c":"A1","g":1,"b":0},"знати":{"l":"знати","p":["verb"],"s":["зна́ти"],"c":"A1","g":1,"b":0},"зростає":{"l":"зростати","p":["verb"],"s":["зроста́є"],"c":"B2","g":1,"b":0},"й":{"l":"й","p":["conj","part"],"s":["й"],"c":null,"g":1,"b":0},"ймовірний":{"l":"ймовірний","p":["adj"],"s":["ймові́рний"],"c":null,"g":1,"b":0},"його":{"l":"він","p":["noun"],"s":["йо́го"],"c":"A1","g":1,"b":0},"йти":{"l":"йти","p":["verb"],"s":["йти"],"c":null,"g":1,"b":0},"кальок":{"l":"калька","p":["noun"],"s":["ка́льок"],"c":null,"g":0,"b":0},"києва":{"l":"Київ","p":["noun"],"s":[],"c":null,"g":1,"b":0},"книжка":{"l":"книжка","p":["noun"],"s":["кни́жка"],"c":"A1","g":1,"b":0},"книжки":{"l":"книжка","p":["noun"],"s":["книжки́","кни́жки"],"c":"A1","g":1,"b":0},"кожне":{"l":"кожний","p":["adj"],"s":["ко́жне"],"c":null,"g":1,"b":0},"колег":{"l":"колега","p":["noun"],"s":["коле́г"],"c":"A1","g":0,"b":0},"коли":{"l":"коли","p":["adv","conj"],"s":["коли́","ко́ли"],"c":"A1","g":1,"b":0},"колишній":{"l":"колишній","p":["adj"],"s":["коли́шній"],"c":"A2","g":1,"b":0},"команда":{"l":"команда","p":["noun"],"s":["кома́нда"],"c":"A1","g":1,"b":0},"країна":{"l":"країна","p":["noun"],"s":["краї́на"],"c":"A1","g":1,"b":0},"ласка":{"l":"ласка","p":["noun"],"s":["ла́ска"],"c":"B1","g":1,"b":0},"листопаді":{"l":"листопад","p":["noun"],"s":["листопа́ді"],"c":"A1","g":1,"b":0},"лише":{"l":"лише","p":["conj","part"],"s":["лише́"],"c":"A2","g":1,"b":0},"любити":{"l":"любити","p":["verb"],"s":["люби́ти"],"c":"A1","g":1,"b":0},"люди":{"l":"людина","p":["noun"],"s":["лю́ди"],"c":"A1","g":1,"b":0},"людина":{"l":"людина","p":["noun"],"s":["люди́на"],"c":"A1","g":1,"b":0},"малий":{"l":"малий","p":["adj"],"s":["мали́й"],"c":"A1","g":1,"b":0},"мати":{"l":"мати","p":["noun","verb"],"s":["ма́ти"],"c":"A1","g":0,"b":0},"має":{"l":"мати","p":["verb"],"s":["ма́є"],"c":"A1","g":1,"b":0},"ми":{"l":"ми","p":["noun"],"s":[],"c":"A1","g":1,"b":0},"мова":{"l":"мова","p":["noun"],"s":["мо́ва"],"c":"A1","g":1,"b":0},"мови":{"l":"мова","p":["noun"],"s":["мо́ви"],"c":"A1","g":1,"b":0},"мову":{"l":"мова","p":["noun"],"s":["мо́ву"],"c":"A1","g":1,"b":0},"мові":{"l":"мова","p":["noun"],"s":["мо́ві"],"c":"A1","g":1,"b":0},"могти":{"l":"могти","p":["verb"],"s":["могти́"],"c":"A1","g":1,"b":0},"можна":{"l":"можна","p":["noninfl"],"s":["мо́жна"],"c":"A1","g":1,"b":0},"молитви":{"l":"молитва","p":["noun"],"s":["молитви́","моли́тви"],"c":null,"g":1,"b":0},"мука":{"l":"мука","p":["noun"],"s":["му́ка","мука́"],"c":"B1","g":0,"b":0},"мій":{"l":"мій","p":["adj"],"s":["мій"],"c":"A1","g":1,"b":0},"мільйони":{"l":"мільйон","p":["noun"],"s":["мільйо́ни"],"c":"A1","g":0,"b":0},"міроприємстві":{"l":"міроприємство","p":["noun"],"s":[],"c":null,"g":0,"b":1},"місто":{"l":"місто","p":["noun"],"s":["мі́сто"],"c":"A1","g":0,"b":0},"на":{"l":"на","p":["intj","part"],"s":["на"],"c":"A1","g":0,"b":0},"навчання":{"l":"навчання","p":["noun"],"s":["навча́ння"],"c":"B1","g":1,"b":0},"навіть":{"l":"навіть","p":["part"],"s":["на́віть"],"c":"A2","g":1,"b":0},"над":{"l":"над","p":["prep"],"s":["над"],"c":"A2","g":1,"b":0},"надіюся":{"l":"надіятися","p":["verb"],"s":["наді́юся"],"c":"B1","g":1,"b":0},"надіятися":{"l":"надіятися","p":["verb"],"s":["наді́ятися"],"c":"B1","g":1,"b":0},"найкращий":{"l":"найкращий","p":["adj"],"s":["найкра́щий"],"c":"A1","g":0,"b":0},"написи":{"l":"напис","p":["noun"],"s":["на́писи"],"c":null,"g":1,"b":0},"народу":{"l":"народ","p":["noun"],"s":["на́роду","наро́ду"],"c":"A2","g":1,"b":0},"наступний":{"l":"наступний","p":["adj"],"s":["насту́пний"],"c":"A1","g":0,"b":0},"наш":{"l":"наш","p":["adj"],"s":["наш"],"c":"A1","g":1,"b":0},"наша":{"l":"наш","p":["adj"],"s":["на́ша"],"c":"A1","g":1,"b":0},"наше":{"l":"наш","p":["adj"],"s":["на́ше"],"c":"A1","g":1,"b":0},"не":{"l":"не","p":["part"],"s":["не"],"c":"A1","g":1,"b":0},"новий":{"l":"новий","p":["adj"],"s":["нови́й"],"c":"A1","g":1,"b":0},"нові":{"l":"новий","p":["adj"],"s":["нові́"],"c":"A1","g":1,"b":0},"ніколи":{"l":"ніколи","p":["adv"],"s":["ні́коли","ніко́ли"],"c":"A1","g":1,"b":0},"ніч":{"l":"ніч","p":["noun"],"s":["ніч"],"c":"A1","g":1,"b":0},"об'єднує":{"l":"об'єднувати","p":["verb"],"s":["об'є́днує"],"c":null,"g":0,"b":0},"око":{"l":"око","p":["noun"],"s":["о́ко"],"c":"A1","g":1,"b":0},"опісля":{"l":"опісля","p":["adv","prep"],"s":["опі́сля́"],"c":null,"g":1,"b":0},"орган":{"l":"орган","p":["noun"],"s":["о́рган","орга́н"],"c":null,"g":1,"b":0},"оскільки":{"l":"оскільки","p":["conj"],"s":["оскі́льки"],"c":null,"g":0,"b":0},"отже":{"l":"отже","p":["conj","part"],"s":["о́тже"],"c":"A2","g":1,"b":0},"офісу":{"l":"офіс","p":["noun"],"s":["о́фісу"],"c":"A1","g":0,"b":0},"перед":{"l":"перед","p":["noun","prep"],"s":["пе́ре́д","пе́ред"],"c":"B1","g":1,"b":0},"писав":{"l":"писати","p":["verb"],"s":["писа́в"],"c":"A1","g":1,"b":0},"писали":{"l":"писати","p":["verb"],"s":["писа́ли"],"c":"A1","g":1,"b":0},"писати":{"l":"писати","p":["verb"],"s":["писа́ти"],"c":"A1","g":1,"b":0},"планом":{"l":"план","p":["noun"],"s":["пла́ном"],"c":"A1","g":0,"b":0},"повертаємо":{"l":"повертати","p":["verb"],"s":["поверта́ємо"],"c":"A2","g":1,"b":0},"погано":{"l":"погано","p":["adv"],"s":["пога́но"],"c":"A1","g":1,"b":0},"подія":{"l":"подія","p":["noun"],"s":["по́дія","поді́я"],"c":"B1","g":1,"b":0},"події":{"l":"подія","p":["noun"],"s":["по́дії","поді́ї"],"c":"B1","g":1,"b":0},"потім":{"l":"потім","p":["adv"],"s":["по́тім"],"c":"A1","g":1,"b":0},"правда":{"l":"правда","p":["noun"],"s":["пра́вда"],"c":"A1","g":1,"b":0},"правду":{"l":"правда","p":["noun"],"s":["пра́вду"],"c":"A1","g":1,"b":0},"правильна":{"l":"правильний","p":["adj"],"s":["пра́вильна","прави́льна"],"c":"A2","g":0,"b":0},"право":{"l":"право","p":["noun"],"s":["пра́во"],"c":"B1","g":0,"b":0},"працює":{"l":"працювати","p":["verb"],"s":["працю́є"],"c":"A1","g":1,"b":0},"працюємо":{"l":"працювати","p":["verb"],"s":["працю́ємо"],"c":"A1","g":1,"b":0},"праці":{"l":"праця","p":["noun"],"s":["пра́ці"],"c":"B1","g":1,"b":0},"привіт":{"l":"привіт","p":["noun"],"s":["приві́т"],"c":null,"g":1,"b":0},"приймати":{"l":"приймати","p":["verb"],"s":["прийма́ти"],"c":"A1","g":1,"b":0},"прийняти":{"l":"прийняти","p":["verb"],"s":["прийня́ти"],"c":"A2","g":1,"b":0},"про":{"l":"про","p":["prep"],"s":["про"],"c":"A1","g":1,"b":0},"пропозицію":{"l":"пропозиція","p":["noun"],"s":["пропози́цію"],"c":"B1","g":0,"b":0},"протягом":{"l":"протягом","p":["adv","prep"],"s":["про́тягом"],"c":"B1","g":1,"b":0},"проєктом":{"l":"проєкт","p":["noun"],"s":["проє́ктом"],"c":"B1","g":0,"b":0},"пісні":{"l":"пісня","p":["noun"],"s":["пісні́","пі́сні"],"c":"A1","g":1,"b":0},"разом":{"l":"раз","p":["noun"],"s":["ра́зом"],"c":"A1","g":1,"b":0},"рахую":{"l":"рахувати","p":["verb"],"s":["раху́ю"],"c":"A2","g":1,"b":0},"робота":{"l":"робота","p":["noun"],"s":["робо́та","ро́бота"],"c":"A1","g":1,"b":0},"роботи":{"l":"робота","p":["noun"],"s":["робо́ти","ро́боти"],"c":"A1","g":1,"b":0},"розуміти":{"l":"розуміти","p":["verb"],"s":["розумі́ти"],"c":"A1","g":0,"b":0},"рука":{"l":"рука","p":["noun"],"s":["рука́"],"c":"A1","g":1,"b":0},"рідного":{"l":"рідний","p":["adj"],"s":["рі́дного"],"c":"A2","g":1,"b":0},"свобода":{"l":"свобода","p":["noun"],"s":["свобо́да"],"c":"B1","g":1,"b":0},"свободний":{"l":"свободний","p":["adj"],"s":[],"c":null,"g":1,"b":1},"свою":{"l":"свій","p":["adj"],"s":["свою́"],"c":"B1","g":1,"b":0},"свідок":{"l":"свідок","p":["noun"],"s":["сві́док"],"c":null,"g":1,"b":0},"світло":{"l":"світло","p":["adv","noun"],"s":["сві́тло"],"c":"A2","g":0,"b":0},"світі":{"l":"світ","p":["noun"],"s":["сві́ті"],"c":"A1","g":1,"b":0},"серйозним":{"l":"серйозний","p":["adj"],"s":["серйо́зним"],"c":"A1","g":0,"b":0},"серця":{"l":"серце","p":["noun"],"s":["серця́","се́рця"],"c":"A1","g":1,"b":0},"силу":{"l":"сила","p":["noun"],"s":["си́лу"],"c":"A2","g":0,"b":0},"складаний":{"l":"складаний","p":["adj"],"s":["склада́ний"],"c":null,"g":1,"b":0},"складний":{"l":"складний","p":["adj"],"s":["скла́дний","складни́й"],"c":"B1","g":1,"b":0},"складним":{"l":"складний","p":["adj"],"s":["скла́дним","складни́м"],"c":"B1","g":1,"b":0},"сковорода":{"l":"сковорода","p":["noun"],"s":["сковорода́"],"c":null,"g":1,"b":0},"слова":{"l":"слово","p":["noun"],"s":["слова́","сло́ва"],"c":"A1","g":1,"b":0},"словнику":{"l":"словник","p":["noun"],"s":["словнику́"],"c":"A1","g":1,"b":0},"слово":{"l":"слово","p":["noun"],"s":["сло́во"],"c":"A1","g":1,"b":0},"словом":{"l":"слово","p":["noun"],"s":["сло́вом"],"c":"A1","g":1,"b":0},"слів":{"l":"слово","p":["noun"],"s":["слів"],"c":"A1","g":1,"b":0},"собор":{"l":"собор","p":["noun"],"s":["собо́р"],"c":"A2","g":1,"b":0},"собі":{"l":"себе","p":["noun"],"s":["собі́"],"c":"A2","g":1,"b":0},"сонце":{"l":"сонце","p":["noun"],"s":["со́нце"],"c":"A1","g":1,"b":0},"софійський":{"l":"софійський","p":["adj"],"s":["софі́йський"],"c":null,"g":0,"b":0},"спадком":{"l":"спадок","p":["noun"],"s":["спа́дком"],"c":null,"g":1,"b":0},"сподіватися":{"l":"сподіватися","p":["verb"],"s":["сподіва́тися"],"c":"A2","g":1,"b":0},"сподіваюся":{"l":"сподіватися","p":["verb"],"s":["сподіва́юся"],"c":"A2","g":1,"b":0},"співпадає":{"l":"співпадати","p":["verb"],"s":["співпада́є"],"c":null,"g":0,"b":1},"ставлення":{"l":"ставлення","p":["noun"],"s":["ста́влення"],"c":"B2","g":0,"b":0},"старий":{"l":"старий","p":["adj","noun"],"s":["стари́й"],"c":"A1","g":1,"b":0},"старі":{"l":"старий","p":["adj"],"s":["старі́"],"c":"A1","g":1,"b":0},"стоїть":{"l":"стояти","p":["verb"],"s":["стої́ть"],"c":"A1","g":1,"b":0},"страху":{"l":"страх","p":["noun"],"s":["стра́ху́","страху́","стра́ху"],"c":"B1","g":0,"b":0},"стінах":{"l":"стіна","p":["noun"],"s":["сті́нах"],"c":"A1","g":1,"b":0},"суто":{"l":"суто","p":["adv"],"s":["су́то"],"c":null,"g":1,"b":0},"сьогодні":{"l":"сьогодні","p":["adv"],"s":["сього́дні"],"c":"A1","g":1,"b":0},"та":{"l":"та","p":["conj","part"],"s":["та"],"c":"B1","g":1,"b":0},"темно":{"l":"темно","p":["adv"],"s":["те́мно"],"c":"A2","g":1,"b":0},"тепер":{"l":"тепер","p":["adv"],"s":["тепе́р"],"c":"A1","g":1,"b":0},"тижня":{"l":"тиждень","p":["noun"],"s":["ти́жня"],"c":"A1","g":1,"b":0},"тисячолітньої":{"l":"тисячолітній","p":["adj"],"s":["тисячолі́тньої"],"c":null,"g":1,"b":0},"тихо":{"l":"тихо","p":["adv"],"s":["ти́хо"],"c":"A2","g":1,"b":0},"тихої":{"l":"тихий","p":["adj"],"s":["ти́хої"],"c":"A2","g":1,"b":0},"тому":{"l":"той","p":["adj"],"s":["тому́","то́му"],"c":"A1","g":1,"b":0},"треба":{"l":"треба","p":["noninfl","noun"],"s":["тре́ба"],"c":"A1","g":1,"b":0},"тут":{"l":"тут","p":["adv"],"s":["тут"],"c":"A1","g":1,"b":0},"тільки":{"l":"тільки","p":["adv","conj"],"s":["ті́льки"],"c":"B1","g":1,"b":0},"у":{"l":"у","p":["prep"],"s":["у"],"c":null,"g":1,"b":0},"увімкніть":{"l":"увімкнути","p":["verb"],"s":["увімкні́ть"],"c":null,"g":0,"b":0},"україна":{"l":"Україна","p":["noun"],"s":["украї́на"],"c":null,"g":0,"b":0},"україни":{"l":"Україна","p":["noun"],"s":["украї́ни"],"c":null,"g":0,"b":0},"українська":{"l":"український","p":["adj"],"s":["украї́нська"],"c":null,"g":1,"b":0},"української":{"l":"український","p":["adj"],"s":["украї́нської"],"c":null,"g":1,"b":0},"ухвалити":{"l":"ухвалити","p":["verb"],"s":["ухвали́ти"],"c":null,"g":1,"b":0},"участь":{"l":"участь","p":["noun"],"s":["у́часть"],"c":"B1","g":0,"b":0},"учневі":{"l":"учень","p":["noun"],"s":["у́чневі"],"c":"A1","g":1,"b":0},"хотіти":{"l":"хотіти","p":["verb"],"s":["хоті́ти"],"c":"A1","g":1,"b":0},"хоча":{"l":"хоча","p":["conj","part"],"s":["хоча́"],"c":"C1","g":0,"b":0},"це":{"l":"це","p":["noun","part"],"s":["це"],"c":"A1","g":1,"b":0},"центрі":{"l":"центр","p":["noun"],"s":["це́нтрі"],"c":"A1","g":0,"b":0},"цієї":{"l":"цей","p":["adj"],"s":["ціє́ї"],"c":"A1","g":1,"b":0},"час":{"l":"час","p":["noun"],"s":["час"],"c":"A1","g":1,"b":0},"чисте":{"l":"чистий","p":["adj"],"s":["чи́сте"],"c":"A2","g":1,"b":0},"читати":{"l":"читати","p":["verb"],"s":["чита́ти"],"c":"A1","g":1,"b":0},"читачів":{"l":"читач","p":["noun"],"s":["читачі́в"],"c":"B1","g":1,"b":0},"читаємо":{"l":"читати","p":["verb"],"s":["чита́ємо"],"c":"A1","g":1,"b":0},"чоловік":{"l":"чоловік","p":["noun"],"s":["чолові́к"],"c":"A1","g":1,"b":0},"чужих":{"l":"чужий","p":["adj"],"s":["чужи́х"],"c":"B1","g":1,"b":0},"чути":{"l":"чути","p":["verb"],"s":["чу́ти","чути́"],"c":"A1","g":1,"b":0},"швидко":{"l":"швидко","p":["adv"],"s":["шви́дко"],"c":"A1","g":1,"b":0},"шлях":{"l":"шлях","p":["noun"],"s":["шлях"],"c":"B1","g":1,"b":0},"ще":{"l":"ще","p":["adv"],"s":["ще"],"c":"A1","g":1,"b":0},"що":{"l":"що","p":["conj","noun"],"s":["що"],"c":"A1","g":1,"b":0},"щодня":{"l":"щодня","p":["adv"],"s":["щодня́"],"c":"A2","g":0,"b":0},"я":{"l":"я","p":["noun"],"s":["я"],"c":"A1","g":1,"b":0},"і":{"l":"і","p":["conj","part"],"s":["і"],"c":null,"g":0,"b":0},"імена":{"l":"ім'я","p":["noun"],"s":["імена́"],"c":null,"g":1,"b":0},"історії":{"l":"історія","p":["noun"],"s":["істо́рії"],"c":"A1","g":1,"b":0},"іти":{"l":"іти","p":["verb"],"s":["іти́"],"c":null,"g":1,"b":0}},"rules":[{"id":"sg-172-uchast","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])прийма(?:ти|ю|єш|є|ємо|єте|ють|в|ла|ло|ли)\\s+участь(?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"приймати участь → брати участь","fix_map":{"приймати участь":"брати участь","приймаю участь":"беру участь","приймає участь":"бере участь","приймаємо участь":"беремо участь","приймають участь":"беруть участь","приймав участь":"брав участь","приймала участь":"брала участь","приймали участь":"брали участь"},"default_fix":"брати участь","source":"Б. Антоненко-Давидович, «Як ми говоримо» (SG#172)","note_uk":"Стійка калька. По-українському кажуть «брати (взяти) участь», а не «приймати участь».","note_en":"Calque from Russian «принимать участие». Idiomatic Ukrainian uses «брати / взяти участь»."},{"id":"sg-44-miropryiemstvo","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])міроприємств[а-яіїєґ]*(?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"міроприємство → захід / подія","fix_map":{"міроприємство":"захід","міроприємства":"заходи","міроприємстві":"заході","міроприємству":"заходу","міроприємством":"заходом"},"default_fix":"захід","source":"Б. Антоненко-Давидович (SG#44) + ВЕСУМ (:bad)","note_uk":"ВЕСУМ позначає це слово як ненормативне (:bad), а Антоненко-Давидович називає його неоковирною канцелярською калькою. Вживайте «захід» або «подія».","note_en":"Tagged :bad in VESUM and flagged by Antonenko-Davydovych as a bureaucratic calque. Use «захід» or «подія»."},{"id":"sg-175-rakhuu","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])я\\s+рахую,\\s*що(?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"я рахую, що → я вважаю, що","fix_map":{"я рахую, що":"я вважаю, що"},"default_fix":"я вважаю, що","source":"Б. Антоненко-Давидович, «Як ми говоримо» (SG#175)","note_uk":"«Рахувати» означає лічити числа чи гроші. Для висловлення думки вживайте «вважати» або «гадати».","note_en":"«Рахувати» means to count. To express an opinion, Ukrainian uses «вважати» or «гадати»."},{"id":"sg-84-virna","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])вірн(?:а|у|ої|ій|ою)\\s+відповід[а-яіїєґ]*(?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"вірна відповідь → правильна відповідь","fix_map":{"вірна відповідь":"правильна відповідь","вірну відповідь":"правильну відповідь","вірної відповіді":"правильної відповіді"},"default_fix":"правильна відповідь","source":"Б. Антоненко-Давидович, «Як ми говоримо» (SG#84)","note_uk":"«Вірний» — це відданий (вірний друг). Відповідь, думка чи розв’язок — «правильні», «слушні» або «точні».","note_en":"«Вірний» means loyal/faithful. An answer or solution is «правильна» or «слушна»."},{"id":"sg-177-spivpadaie","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])співпада(?:ти|ю|єш|є|ємо|єте|ють|в|ла|ло|ли)(?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"співпадати → збігатися","fix_map":{"співпадати":"збігатися","співпадає":"збігається","співпадають":"збігаються","співпадав":"збігався","співпадала":"збігалася","співпадали":"збігалися"},"default_fix":"збігається","source":"Б. Антоненко-Давидович (SG#177) + ВЕСУМ (:bad)","note_uk":"«Дієслова співпадати нема в українській мові, це — калька з російського совпадать» (Антоненко-Давидович). Вживайте «збігатися».","note_en":"Tagged :bad in VESUM; direct calque of Russian «совпадать». Use «збігатися»."},{"id":"sg-130-vidkryite-vikno","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])відкри(?:йте|й|ти|в|ла|ли)\\s+вікн[оаіу](?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"відкрити вікно → відчинити вікно","fix_map":{"відкрийте вікно":"відчиніть вікно","відкрий вікно":"відчини вікно","відкрити вікно":"відчинити вікно"},"default_fix":"відчиніть вікно","source":"Б. Антоненко-Давидович, «Як ми говоримо» (SG#130)","note_uk":"Двері, вікно, браму чи кватирку — «відчиняють». Крамницю, виставку чи нову землю — «відкривають». Книжку — «розгортають».","note_en":"Doors and windows take «відчиняти»; shops and exhibitions take «відкривати»; books take «розгортати»."},{"id":"sg-134-vkliuchit-svitlo","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])включ(?:іть|и|ити|ив|ила|или)\\s+світл[оа](?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"включити світло → увімкнути світло","fix_map":{"включіть світло":"увімкніть світло","включи світло":"увімкни світло","включити світло":"увімкнути світло"},"default_fix":"увімкніть світло","source":"Б. Антоненко-Давидович, «Як ми говоримо» (SG#134)","note_uk":"Електрику, світло, прилад — «умикають / увімкніть» (або «вимикають»), тоді як «включати» вживається у значенні «долучати до списку».","note_en":"Lights and appliances use «увімкнути / вимкнути», not «включити»."},{"id":"sg-18-vidnoshennia","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])відношенн(?:я|ю|ям|і)\\s+до(?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"відношення до → ставлення до","fix_map":{"відношення до":"ставлення до","відношенню до":"ставленню до"},"default_fix":"ставлення до","source":"Б. Антоненко-Давидович, «Як ми говоримо» (SG#18)","note_uk":"У значенні «позиція / емоційна оцінка когось чи чогось» природно казати «ставлення до», а між людьми — «взаємини» або «стосунки».","note_en":"For attitude toward something, use «ставлення до»; for interpersonal relations, use «взаємини» or «стосунки»."},{"id":"sg-207-vykliuchno","kind":"calque","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])виключно(?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"виключно → лише / тільки / суто","fix_map":{"виключно":"лише"},"default_fix":"лише","source":"Б. Антоненко-Давидович, «Як ми говоримо» (SG#207)","note_uk":"У значенні обмежувальної частки краще вживати природні «лише», «тільки», «суто» або «винятково».","note_en":"When used as a limiter ('only'), prefer «лише», «тільки», «суто», or «винятково»."},{"id":"mp-vidtak","kind":"nuance","pattern":"(?<![А-Яа-яІіЇїЄєҐґ'’ʼ])відтак(?![А-Яа-яІіЇїЄєҐґ'’ʼ])","label":"відтак — перевірте значення («опісля / потім», не «отже»)","fix_map":{"відтак":"отже"},"default_fix":"отже","source":"Мовне питання (movne_pytannya.db)","note_uk":"Автентичне українське слово, але його часто плутають: «відтак» означає «опісля, потім», а не «тому / отже» (і не відокремлюється комою як вставне).","note_en":"Authentic Ukrainian word, but watch the nuance: «відтак» means 'thereafter / then', not 'therefore' («отже»)."}],"heritage":{"надіюся":{"lemma":"надіятися","source":"Словник Грінченка (1907) + Мовне питання (not_russianism)","note_uk":"Не росіянізм! «Надіятися» і «сподіватися» — повноцінні українські синоніми-дублети, зафіксовані ще в Грінченка й в усіх українських словниках.","note_en":"Not a Russianism. Both «надіятися» and «сподіватися» are authentic Ukrainian synonyms attested in Hrinchenko (1907) and VESUM."},"надіятися":{"lemma":"надіятися","source":"Словник Грінченка (1907) + Мовне питання (not_russianism)","note_uk":"Не росіянізм! Повноцінний український дублет до «сподіватися», зафіксований у Грінченка (1907).","note_en":"Not a Russianism; authentic Ukrainian doublet of «сподіватися», attested in Hrinchenko (1907)."},"свободний":{"lemma":"свободний","source":"Словник Грінченка (1907) + Мовне питання (not_russianism)","note_uk":"Не росіянізм, а давня українська форма! Зафіксована у Грінченка (1907): «А люде дякують за те, що вона стала свободна». У сучасній нормі ВЕСУМ надає перевагу слову «вільний», але походження — українське.","note_en":"Not a Russianism — attested in pre-Soviet Hrinchenko (1907). Modern standard Ukrainian prefers «вільний» (hence VESUM :bad), but it is historic Ukrainian vocabulary."},"горня":{"lemma":"горня","source":"Словник Грінченка (1907) + Мовне питання (not_russianism)","note_uk":"Автентичне українське слово, зафіксоване у Грінченка (1907): «горнятко», маленький глиняний горщик або філіжанка.","note_en":"Authentic Ukrainian word attested in Hrinchenko (1907)."},"горнятко":{"lemma":"горнятко","source":"Словник Грінченка (1907) + Мовне питання (not_russianism)","note_uk":"Автентичне українське слово (зменшене від «горня»), зафіксоване у Грінченка (1907).","note_en":"Authentic Ukrainian diminutive of «горня», attested in Hrinchenko (1907)."},"листопаді":{"lemma":"листопад","source":"Словник Грінченка (1907) + УЛІФ + ВЕСУМ","note_uk":"Питомо українська назва місяця («листопа́д»), зафіксована в Грінченка (1907); перевірте наголос: листопа́д (не листо́пад у сучасній нормі назви місяця).","note_en":"Native Ukrainian month name attested in Hrinchenko (1907); ULIF stress: листопа́д."},"вагатися":{"lemma":"вагатися","source":"Словник Грінченка (1907) + УЛІФ (B2)","note_uk":"Живе українське дієслово, зафіксоване у Грінченка (1907); наголос за УЛІФ — вага́тися.","note_en":"Authentic Ukrainian verb attested in Hrinchenko (1907); ULIF stress вага́тися (PULS B2)."}},"homographs":{"замок":"за́мок (фортеця / castle) vs замо́к (механізм на дверях / lock)","дорога":"доро́га (шлях / road) vs дорога́ (коштовна, люба / dear, expensive)","роботи":"робо́ти (род. відм. або мн. від «робота» / work) vs ро́боти (мн. від «робот» / robots)","книжки":"книжки́ (мн. / books) vs кни́жки (род. відм. одн. / of a book)","захід":"за́хід (подія, сторона світу / event, west) — УЛІФ також фіксує подвійний наголос у певних значеннях","заході":"за́ході (на заході / event, west) vs заходи́ (наказовий спосіб від «заходити»)","брати":"бра́ти (дієслово / to take) vs брати́ (іменник мн. / brothers)","мука":"му́ка (страждання / torment) vs мука́ (борошно / flour)","орган":"о́рган (частина тіла або установа / organ, body) vs орга́н (музичний інструмент / pipe organ)"}};
+
+  const state = {
+    stress: true,
+    clinic: true,
+    heritage: true,
+    cefr: false,
+    selected: null,
+  };
+
+  const $input = document.getElementById("input-text");
+  const $xray = document.getElementById("xray-out");
+  const $inspector = document.getElementById("inspector");
+  const $findings = document.getElementById("findings");
+  const $deckBox = document.getElementById("deck-box");
+  const $deckJson = document.getElementById("deck-json");
+
+  function normKey(word) {
+    return word.toLowerCase().replace(/[’ʼ]/g, "'");
+  }
+
+  function preserveCase(orig, stressed) {
+    if (!stressed) return orig;
+    if (orig === orig.toUpperCase() && orig.length > 1) return stressed.toUpperCase();
+    if (orig[0] === orig[0].toUpperCase() && orig[0] !== orig[0].toLowerCase()) {
+      return stressed[0].toUpperCase() + stressed.slice(1);
+    }
+    return stressed;
+  }
+
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function findRuleMatches(text) {
+    const matches = [];
+    for (const rule of DATA.rules) {
+      const re = new RegExp(rule.pattern, "giu");
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        matches.push({
+          start: m.index,
+          end: m.index + m[0].length,
+          raw: m[0],
+          rule,
+        });
+      }
+    }
+    matches.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+    const filtered = [];
+    let lastEnd = -1;
+    for (const m of matches) {
+      if (m.start >= lastEnd) {
+        filtered.push(m);
+        lastEnd = m.end;
+      }
+    }
+    return filtered;
+  }
+
+  function pickReplacement(raw, rule) {
+    const low = raw.toLowerCase().replace(/[’ʼ]/g, "'").replace(/\s+/g, " ");
+    let rep = rule.fix_map[low] || rule.default_fix;
+    if (raw[0] === raw[0].toUpperCase() && raw[0] !== raw[0].toLowerCase()) {
+      rep = rep[0].toUpperCase() + rep.slice(1);
+    }
+    return rep;
+  }
+
+  function applyRuleFix(start, end, rule) {
+    const txt = $input.value;
+    const raw = txt.slice(start, end);
+    const rep = pickReplacement(raw, rule);
+    $input.value = txt.slice(0, start) + rep + txt.slice(end);
+    render();
+  }
+
+  function renderTokens(segment, stats) {
+    const re = /([А-Яа-яІіЇїЄєҐґ'’ʼ-]+|[^А-Яа-яІіЇїЄєҐґ'’ʼ-]+)/gu;
+    let html = "";
+    let m;
+    while ((m = re.exec(segment)) !== null) {
+      const part = m[0];
+      if (!/[А-Яа-яІіЇїЄєҐґ]/u.test(part)) {
+        html += esc(part);
+        continue;
+      }
+      stats.words += 1;
+      const key = normKey(part);
+      const info = DATA.lex[key];
+      const heritage = DATA.heritage[key];
+      let display = part;
+      const classes = ["tok"];
+      let cefrAttr = "";
+
+      if (info) {
+        if (info.c) {
+          cefrAttr = ` data-cefr="${info.c}"`;
+          stats.cefr[info.c] = (stats.cefr[info.c] || 0) + 1;
+        }
+        if (info.s && info.s.length === 1 && state.stress) {
+          display = preserveCase(part, info.s[0]);
+        } else if (info.s && info.s.length > 1) {
+          stats.homographs += 1;
+          if (state.stress) classes.push("homograph");
+        }
+        if (info.b && !heritage && state.clinic) {
+          classes.push("vesum-bad");
+        }
+      }
+      if (heritage && state.heritage) {
+        classes.push("heritage-hit");
+        stats.heritageHits.set(key, { raw: part, heritage, info });
+      }
+      html += `<span class="${classes.join(" ")}"${cefrAttr} data-word="${esc(key)}" data-raw="${esc(part)}" tabindex="0">${esc(display)}</span>`;
+    }
+    return html;
+  }
+
+  function showWordInspector(key, raw) {
+    const info = DATA.lex[key];
+    const heritage = DATA.heritage[key];
+    const homoNote = DATA.homographs[key];
+    if (!info && !heritage) {
+      $inspector.innerHTML = `<p><strong>${esc(raw)}</strong></p><p class="inspector-empty">Not in the 252-word prototype slice. In production, the full client-side shard resolves all 4.74M ULIF forms and 6.97M VESUM forms.</p>`;
+      return;
+    }
+    const lemma = info ? info.l : heritage.lemma;
+    const badges = [];
+    if (info && info.c) badges.push(`<span class="badge cefr">PULS ${esc(info.c)}</span>`);
+    if (info && info.s && info.s.length > 1) badges.push(`<span class="badge homograph">Homograph (ambiguous stress)</span>`);
+    if (heritage) badges.push(`<span class="badge heritage">Heritage Shield · 1907</span>`);
+    else if (info && info.g) badges.push(`<span class="badge heritage">Hrinchenko 1907 ✓</span>`);
+    if (info && info.b && !heritage) badges.push(`<span class="badge calque">VESUM :bad</span>`);
+
+    const stressLine = info && info.s && info.s.length
+      ? info.s.join(" / ")
+      : "— (monosyllable, proper noun, or non-normative form)";
+
+    const atlasUrl = `https://learn-ukrainian.github.io/lexicon/${encodeURIComponent(lemma.toLowerCase())}/`;
+    $inspector.innerHTML = `
+      <div style="margin-bottom:0.4rem;">${badges.join("")}</div>
+      <div style="font-size:1.25rem;font-weight:800;font-family:Georgia,serif;">${esc(raw)} → <span style="color:var(--indigo);">${esc(lemma)}</span></div>
+      <div style="margin:0.45rem 0;font-size:0.9rem;">
+        <strong>ULIF stress:</strong> ${esc(stressLine)}<br />
+        <strong>POS:</strong> ${esc(info && info.p && info.p.length ? info.p.join(", ") : "—")}
+      </div>
+      ${homoNote ? `<div class="finding-item nuance" style="margin:0.5rem 0;"><strong>Why stress isn't auto-guessed:</strong><br/>${esc(homoNote)}</div>` : ""}
+      ${heritage ? `<div class="finding-item heritage" style="margin:0.5rem 0;"><strong>Heritage Shield:</strong> ${esc(heritage.note_uk)}<div class="src">${esc(heritage.note_en)}<br/>Source: ${esc(heritage.source)}</div></div>` : ""}
+      <div style="margin-top:0.65rem;">
+        <a class="atlas-link" href="${atlasUrl}" target="_blank" rel="noopener">Open «${esc(lemma)}» in Word Atlas ↗</a>
+      </div>
+    `;
+  }
+
+  function showRuleInspector(match) {
+    const { rule, raw, start, end } = match;
+    const rep = pickReplacement(raw, rule);
+    const cls = rule.kind === "nuance" ? "nuance" : "calque";
+    $inspector.innerHTML = `
+      <span class="badge ${cls}">${rule.kind === "nuance" ? "Usage nuance" : "Calque / Russianism Clinic"}</span>
+      <div style="font-size:1.15rem;font-weight:800;font-family:Georgia,serif;margin-top:0.2rem;">${esc(rule.label)}</div>
+      <p style="margin:0.5rem 0 0.35rem;font-size:0.92rem;">${esc(rule.note_uk)}</p>
+      <p style="margin:0 0 0.5rem;font-size:0.84rem;color:var(--muted);">${esc(rule.note_en)}</p>
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.65rem;"><strong>Source:</strong> ${esc(rule.source)}</div>
+      <button type="button" class="primary small-btn" id="btn-apply-inline">Виправити «${esc(raw)}» → «${esc(rep)}»</button>
+    `;
+    document.getElementById("btn-apply-inline").addEventListener("click", () => applyRuleFix(start, end, rule));
+  }
+
+  function render() {
+    const text = $input.value;
+    const matches = state.clinic ? findRuleMatches(text) : [];
+    const stats = { words: 0, homographs: 0, cefr: {}, heritageHits: new Map() };
+
+    let outHtml = "";
+    let cursor = 0;
+    matches.forEach((m, idx) => {
+      if (m.start > cursor) {
+        outHtml += renderTokens(text.slice(cursor, m.start), stats);
+      }
+      const spanCls = m.rule.kind === "nuance" ? "span-nuance" : "span-calque";
+      outHtml += `<span class="${spanCls}" data-match-idx="${idx}" tabindex="0">${renderTokens(text.slice(m.start, m.end), stats)}</span>`;
+      cursor = m.end;
+    });
+    if (cursor < text.length) {
+      outHtml += renderTokens(text.slice(cursor), stats);
+    }
+
+    $xray.classList.toggle("cefr-on", state.cefr);
+    $xray.innerHTML = outHtml || '<span class="inspector-empty">Вставте український текст вище…</span>';
+
+    // Update KPI counters
+    document.getElementById("s-words").textContent = stats.words;
+    document.getElementById("s-calques").textContent = matches.length;
+    document.getElementById("s-heritage").textContent = stats.heritageHits.size;
+    document.getElementById("s-homographs").textContent = stats.homographs;
+
+    // CEFR bar
+    const levels = [
+      ["A1", "var(--cefr-a1)"],
+      ["A2", "var(--cefr-a2)"],
+      ["B1", "var(--cefr-b1)"],
+      ["B2", "var(--cefr-b2)"],
+      ["C1", "var(--cefr-c1)"],
+    ];
+    const totalCefr = levels.reduce((acc, [lv]) => acc + (stats.cefr[lv] || 0), 0);
+    const $bar = document.getElementById("cefr-bar");
+    const $leg = document.getElementById("cefr-legend");
+    $bar.innerHTML = levels
+      .filter(([lv]) => stats.cefr[lv])
+      .map(([lv, col]) => `<div style="width:${((stats.cefr[lv] / Math.max(totalCefr, 1)) * 100).toFixed(1)}%;background:${col};" title="${lv}: ${stats.cefr[lv]}"></div>`)
+      .join("");
+    $leg.innerHTML = levels
+      .map(([lv, col]) => `<span><i class="dot" style="background:${col};"></i>${lv}: <strong>${stats.cefr[lv] || 0}</strong></span>`)
+      .join("");
+
+    // Bind clicks on X-Ray tokens & rule spans
+    $xray.querySelectorAll("[data-match-idx]").forEach((el) => {
+      const idx = Number(el.dataset.matchIdx);
+      const openRule = (e) => {
+        e.stopPropagation();
+        showRuleInspector(matches[idx]);
+      };
+      el.addEventListener("click", openRule);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRule(e); } });
+    });
+    $xray.querySelectorAll(".tok").forEach((el) => {
+      const openWord = () => {
+        if (el.closest("[data-match-idx]")) return;
+        $xray.querySelectorAll(".tok.selected").forEach((s) => s.classList.remove("selected"));
+        el.classList.add("selected");
+        showWordInspector(el.dataset.word, el.dataset.raw);
+      };
+      el.addEventListener("click", openWord);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openWord(); } });
+    });
+
+    // Render findings sidebar
+    const items = [];
+    matches.forEach((m, idx) => {
+      const rep = pickReplacement(m.raw, m.rule);
+      items.push(`
+        <div class="finding-item ${m.rule.kind === "nuance" ? "nuance" : ""}">
+          <strong>${esc(m.rule.label)}</strong>
+          <div style="margin-top:0.2rem;">${esc(m.rule.note_uk)}</div>
+          <div class="src">${esc(m.rule.source)}</div>
+          <div class="fix-row">
+            <button type="button" class="small-btn primary" data-fix-idx="${idx}">Виправити → «${esc(rep)}»</button>
+          </div>
+        </div>
+      `);
+    });
+    if (state.heritage) {
+      stats.heritageHits.forEach(({ raw, heritage }, key) => {
+        items.push(`
+          <div class="finding-item heritage">
+            <strong>Щит спадщини: «${esc(raw)}» — не росіянізм</strong>
+            <div style="margin-top:0.2rem;">${esc(heritage.note_uk)}</div>
+            <div class="src">${esc(heritage.source)}</div>
+          </div>
+        `);
+      });
+    }
+    $findings.innerHTML = items.length
+      ? items.join("")
+      : '<div class="inspector-empty">No calques flagged in this text — clean Ukrainian! Click any word to inspect its ULIF stress, CEFR level, and Hrinchenko heritage status.</div>';
+
+    $findings.querySelectorAll("[data-fix-idx]").forEach((btn) => {
+      const m = matches[Number(btn.dataset.fixIdx)];
+      btn.addEventListener("click", () => applyRuleFix(m.start, m.end, m.rule));
+    });
+
+    // Keep deck preview fresh if open
+    if ($deckBox.classList.contains("open")) {
+      buildDeckPreview(text, matches);
+    }
+  }
+
+  function buildDeckPreview(text, matches) {
+    const seen = new Set();
+    const cards = [];
+    for (const m of matches) {
+      const rep = pickReplacement(m.raw, m.rule);
+      if (!seen.has(m.rule.id)) {
+        seen.add(m.rule.id);
+        cards.push({
+          mode: "calque_clinic",
+          prompt_uk: `Замініть кальку: «${m.raw}»`,
+          answer_uk: rep,
+          source: m.rule.source,
+        });
+      }
+    }
+    const re = /[А-Яа-яІіЇїЄєҐґ'’ʼ-]+/gu;
+    let tok;
+    while ((tok = re.exec(text)) !== null) {
+      const key = normKey(tok[0]);
+      const info = DATA.lex[key];
+      if (!info || seen.has(info.l)) continue;
+      if (info.c === "B1" || info.c === "B2" || info.c === "C1" || (info.s && info.s.length > 1)) {
+        seen.add(info.l);
+        cards.push({
+          mode: info.s && info.s.length > 1 ? "stress_homograph" : "vocab_recall",
+          lemma: info.l,
+          stresses_ulif: info.s,
+          cefr: info.c || "unrated",
+          atlas_url: `https://learn-ukrainian.github.io/lexicon/${encodeURIComponent(info.l.toLowerCase())}/`,
+        });
+      }
+    }
+    $deckJson.textContent = JSON.stringify({ deck_source: "xray-client-v0", card_count: cards.length, cards: cards.slice(0, 12) }, null, 2);
+  }
+
+  // Wire controls
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $input.value = DATA.presets[btn.dataset.preset];
+      render();
+    });
+  });
+  [["t-stress", "stress"], ["t-clinic", "clinic"], ["t-heritage", "heritage"], ["t-cefr", "cefr"]].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    el.addEventListener("click", () => {
+      state[key] = !state[key];
+      el.setAttribute("aria-pressed", String(state[key]));
+      render();
+    });
+  });
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+  document.getElementById("btn-deck").addEventListener("click", () => {
+    $deckBox.classList.toggle("open");
+    if ($deckBox.classList.contains("open")) {
+      buildDeckPreview($input.value, findRuleMatches($input.value));
+    }
+  });
+  document.getElementById("btn-close-deck").addEventListener("click", () => {
+    $deckBox.classList.remove("open");
+  });
+  $input.addEventListener("input", render);
+
+  // Boot with Preset 1 and inspect its first finding
+  $input.value = DATA.presets.office;
+  render();
+  const initMatches = findRuleMatches($input.value);
+  if (initMatches.length) showRuleInspector(initMatches[0]);
+  </script>
+</body>
+</html>
