@@ -6,7 +6,8 @@ Example (from the repository root):
 
 Reads (never writes) sources.db, vesum.db, grac_frequency.db and atlas.db in --data, and the lesson plans
 from Git. Writes data.js and counts.tsv beside this file, and a full candidate list (lines.pkl) in --work.
-Takes about two minutes with six processes. Exit code 0 on success, 1 if a chosen line fails its check.
+Takes about two minutes with six processes. Exit code 0 on success, 1 if a chosen line is not in its source
+passage (data.js and counts.tsv are then left as they were).
 
 A lesson is one number from 1 (A1 lesson 1) to 554 (C2 lesson 110). A word form unlocks at the later of two
 lessons: the one that teaches the word and the one that teaches its ending. A line unlocks at its latest word.
@@ -45,6 +46,7 @@ def level_of(u):
 
 # ---------------------------------------------------------------- 1. sentences
 WORD = re.compile(r"[^\W\d_]+(?:['-][^\W\d_]+)*")
+STRESSED = re.compile(r"(?:[^\W\d_]\u0301?)+(?:['-](?:[^\W\d_]\u0301?)+)*")  # the same words, with stress marks kept
 SENTENCE_END = re.compile(r'(?<=[.!?…])(["»”)]*)(?:\s+|\Z)')
 STOP = re.compile(r'[.!?…]["»”)]*\Z')
 NORM = str.maketrans({"’": "'", "ʼ": "'", "`": "'", "‘": "'", "‑": "-", "\u00ad": None, "\u0301": None, "\u0300": None, "\xa0": " ", "\r": None})
@@ -341,16 +343,17 @@ def scan(rows):
 
 
 # ---------------------------------------------------------------- 4. the demo data
-def demo(lines, table, freq, data, known):
+def demo(lines, table, freq, data):
     """Re-check the 30 chosen lines against the corpus and write their word cards."""
     src, atlas, out, failed = ro(data, "sources.db"), ro(data, "atlas.db"), [], 0
-    letters = lambda s: re.findall(r"\w+", s.translate(NORM))  # noqa: E731
+    joined = lambda s: " " + " ".join(re.findall(r"\w+", s.translate(NORM))) + " "  # noqa: E731  (whole words only)
+    keep_stress = {k: v for k, v in NORM.items() if k != 0x301}
     for c in json.loads((HERE / "chosen.json").read_text())["lines"]:
         text, url = src.execute("select text,source_url from literary_texts where chunk_id=?", (c["c"],)).fetchone()
-        shown = letters(c["s"])
-        if " ".join(shown) not in " ".join(letters(text)):
+        if not joined(c["s"]).strip() or joined(c["s"]) not in joined(text):
             print("NOT IN SOURCE", c["c"], c["s"])
             failed += 1
+            continue
         words = WORD.findall(c["s"].translate(NORM))
         fixed = dict(table)
         for form, lemma in c.get("r", {}).items():
@@ -358,7 +361,7 @@ def demo(lines, table, freq, data, known):
             fixed[form] = [a for a in table[form] if a[4] == lemma and case in ("", a[2])]
             assert fixed[form], (c["c"], form, lemma, case)
         ws, rule = line_lessons(c["s"].translate(NORM), words, fixed, freq)
-        stressed = re.findall(r"[^\W\d_]+(?:\u0301[^\W\d_]*)*(?:'[^\W\d_]+(?:\u0301[^\W\d_]*)*)*", c["s"])
+        stressed = STRESSED.findall(c["s"].translate(keep_stress))
         cards = []
         for w, st, (lesson, new) in zip(words, stressed, ws, strict=True):
             rs = sorted(fixed[w], key=lambda a: ("prop" in a[5].split(":"), a[3] >= P("b2", 40), -freq.get(a[4].lower(), 1)))
@@ -369,6 +372,8 @@ def demo(lines, table, freq, data, known):
             cards.append([st, lemma, min(rs[0][0], lesson), lesson, page[0] if page else "", 2 if "prop" in rs[0][5].split(":") else int(new)])
         out.append({"id": c["c"], "who": c["who"], "work": c["w"], "line": c["s"].replace("\u0301", ""), "lesson": max(rule, *(u for u, _ in ws)),
                     "rule": rule, "words": cards, "url": url, **({"en": c["en"]} if "en" in c else {}), **({"note": c["t"]} if "t" in c else {})})
+    if failed:
+        return out, {}, failed
     out.sort(key=lambda x: x["lesson"])
     writers = collections.defaultdict(collections.Counter)
     for u, new, r in lines:
@@ -424,7 +429,10 @@ def main():
             seen.add(key)
             lines.append((*x, r))
     (a.work / "lines.pkl").write_bytes(pickle.dumps(lines, 4))
-    chosen, writers, failed = demo(lines, table, freq, a.data, known)
+    chosen, writers, failed = demo(lines, table, freq, a.data)
+    if failed:
+        print(failed, "chosen line(s) failed; data.js and counts.tsv are unchanged")
+        return 1
     print("sentences", len(rows), "| word forms", len(forms), "| dropped", dict(dropped), "| kept", len(lines))
     by_level = collections.Counter((level_of(u), min(new, 3)) for u, new, _ in lines)
     for level in END:
@@ -440,7 +448,7 @@ def main():
     for c in chosen:
         level = level_of(c["lesson"])
         print(level.upper(), c["lesson"] - BASE[level], c["who"], c["line"], "| new:", [w[1] for w in c["words"] if w[5] == 1])
-    return 1 if failed else 0
+    return 0
 
 
 if __name__ == "__main__":

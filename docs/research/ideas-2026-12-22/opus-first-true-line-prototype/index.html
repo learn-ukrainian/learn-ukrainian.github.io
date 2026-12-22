@@ -83,7 +83,10 @@ const name = u => { const l = lvOf(u); return `${l.k.toUpperCase()}, урок ${
 const inLesson = u => { const l = lvOf(u); return `в уроці ${u - l.base} (${l.k.toUpperCase()})`; };
 const TABS = [["lesson", "Кінець уроку", "End of a lesson"], ["mine", "Що я вже можу читати?", "What can I read now?"], ["writers", "Письменники", "Writers"], ["bio", "На сторінці біографії", "On a biography page"]];
 const S = Object.assign({u: 19, v: "lesson", who: "", bio: "Іван Франко"}, Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
-S.u = Math.min(554, Math.max(1, +S.u || 19));
+S.u = Math.min(554, Math.max(1, Math.trunc(+S.u) || 19));
+if (!TABS.some(([k]) => k === S.v)) S.v = "lesson";
+if (!D.lines.some(l => l.who === S.who)) S.who = "";
+if (!D.lines.some(l => l.who === S.bio)) S.bio = "Іван Франко";
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); for (const k of kids) if (k != null) e.append(k); return e; };
 const en = t => el("div", {className: "en", lang: "en", textContent: t});
 const both = (uk, e) => { const d = el("div", {}, uk); d.append(en(e)); return d; };
@@ -133,21 +136,22 @@ function lineCard(l, small) {
   }
   const pr = el("button", {type: "button", className: "main"}, both("Додати слова до практики", "Add the words to practice"));
   pr.querySelectorAll(".en").forEach(x => x.style.color = "inherit");
-  pr.onclick = () => { const id = toPractice(l); pr.replaceWith(el("a", {className: "btn", href: `https://learn-ukrainian.github.io/practice/?deck=${id}`, textContent: "Слова додано. Відкрити практику"})); };
-  tools.append(pr); card.append(tools);
+  pr.onclick = () => { toPractice(l); pr.replaceWith(el("a", {className: "btn", href: "https://learn-ukrainian.github.io/practice/", textContent: "Слова додано. Відкрити практику"})); };
+  if (deckWords(l).length) tools.append(pr);  // «І я — це ти.» has only one- and two-letter words
+  card.append(tools);
   return card;
 }
 
 // The same record Practice Hub reads today (CustomSet in site/src/lib/lexicon/custom-decks.ts).
+const deckWords = l => [...new Set(l.words.filter(w => w[5] !== 2 && w[1].length > 2).map(w => w[1]))];
 function toPractice(l) {
   const key = "learn_ukrainian_custom_sets_v1", id = "true_line_" + l.id + "_" + l.lesson, now = new Date().toISOString();
-  const lemma_keys = [...new Set(l.words.filter(w => w[5] !== 2 && w[1].length > 2).map(w => w[1]))];
+  const lemma_keys = deckWords(l);
   try {
     const sets = JSON.parse(localStorage.getItem(key) || "[]").filter(s => s.id !== id);
     sets.push({id, title: `${l.who}: ${l.work}`, description: l.line, lemma_keys, created_at: now, updated_at: now, device_id: localStorage.getItem("learn_ukrainian_device_id") || "demo", revision: 1});
     localStorage.setItem(key, JSON.stringify(sets));
   } catch { /* storage is blocked; the demo still shows the next step */ }
-  return id;
 }
 
 const nextCard = l => l && el("div", {className: "card next"}, both(`Далі: ${name(l.lesson)} — ${l.who}`, "Your next line"));
@@ -210,7 +214,7 @@ function draw() {
   $("levels").replaceChildren(...LV.map(v => { const b = el("button", {type: "button", textContent: v.k.toUpperCase()}); b.setAttribute("aria-pressed", String(v === l)); b.onclick = () => { S.u = v.base + v.n; draw(); }; return b; }));
   const r = $("lesson"); r.max = l.n; r.value = S.u - l.base; $("here").textContent = name(S.u); r.setAttribute("aria-valuetext", name(S.u));
   $("tabs").replaceChildren(...TABS.map(([k, uk, e]) => { const b = el("button", {type: "button", role: "tab"}, both(uk, e)); b.setAttribute("aria-selected", String(k === S.v)); if (k === S.v) b.querySelector(".en").style.color = "inherit"; b.onclick = () => { S.v = k; draw(); }; return b; }));
-  $("view").replaceChildren(...VIEWS[S.v in VIEWS ? S.v : "lesson"]().filter(Boolean)); team();
+  $("view").replaceChildren(...VIEWS[S.v]().filter(Boolean)); team();
   history.replaceState(null, "", "#" + new URLSearchParams({u: S.u, v: S.v, ...(S.who && {who: S.who}), bio: S.bio}));
 }
 $("lesson").oninput = e => { S.u = lvOf(S.u).base + +e.target.value; draw(); };

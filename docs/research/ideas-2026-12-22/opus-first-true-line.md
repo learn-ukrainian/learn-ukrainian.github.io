@@ -220,7 +220,7 @@ These are modern Ukrainian translations, and the page says so. At C2 the origina
 ## How it connects to what we already have
 
 - **Word Atlas.** Each word on a card links to its Atlas page. Later an Atlas page can show "a line you can read with this word".
-- **Practice Hub.** The button writes a normal custom deck, in the format Practice Hub already reads. The demo does this. I have not opened that deck in the live Practice Hub.
+- **Practice Hub.** The button writes a normal custom deck, in the format Practice Hub already reads. Practice Hub cannot yet open one deck from a link, so the learner would have to pick it from the list. A direct link is a small addition there. I have not opened a demo deck in the live Practice Hub.
 - **Text X-Ray** (Neon's proposal). X-Ray explains any text a learner pastes. If each word form also carries its lesson number, X-Ray can answer a new question: "From which lesson can I read this?" It is one extra field in data that X-Ray needs anyway.
 - **The readings page.** Issue #14078 plans to turn it into an anthology. "What can I read now?" can be its front door, so we do not build two pages for one purpose.
 
