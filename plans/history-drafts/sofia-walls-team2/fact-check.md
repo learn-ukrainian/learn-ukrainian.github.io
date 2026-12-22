@@ -57,7 +57,7 @@ The second blind reading copy has 449 numbered units, of which 417 match the sec
 | 204–207 | Memorial conference and book, «Культура і життя», no. 23 (2013), pp. 1 and 10. |
 | 308, 312 | Open prompts checked against 88 and the upright plates. |
 
-After that reading the sole Markdown edit was to lowercase «лютий» in unit 232 as suggested. The two line-break repairs were in the rendering. Final Markdown from the title onward has SHA-256 `248430e22b29c66420990bc5551c0620f77059ce2292b8d48b3041740a5c4124`.
+After that reading the sole Markdown edit was to lowercase «лютий» in unit 232 as suggested. The two line-break repairs were in the rendering. At `7270507`, the Markdown from the title onward has SHA-256 `248430e22b29c66420990bc5551c0620f77059ce2292b8d48b3041740a5c4124`.
 
 ## Linked quotations
 
@@ -118,3 +118,7 @@ All **51** labels matched contiguous source text after stripping HTML, collapsin
 | 49 | «Повість врем’яних літ» | [yar05.htm](http://litopys.org.ua/pvlyar/yar05.htm) |
 | 50 | «Людські долі на стінах Святої Софії» | [essay](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) |
 | 51 | «на пам’ять святого Федора Тірена» | [1074](https://saintsophia.dh.gu.se/inscriptions/inscription/1074/) |
+
+## After the first review
+
+The revised Markdown from the title onward has SHA-256 `d94ee11dfb5839874bef8e08fdf284a849cd3959478873a04ec5eea3d1156af4`. All 51 linked excerpts and titles above remain in the same order with identical text and destinations. The author compared the seven dated catalogue rows with the date bounds in records 67, 84, 88, 926, 1033, 1074 and 1387. The [source notes](sources.md#second-edition-evidence) give the evidence for the changed passages. The earlier independent readings cover the earlier text.

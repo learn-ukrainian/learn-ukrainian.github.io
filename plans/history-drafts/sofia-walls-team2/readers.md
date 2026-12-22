@@ -46,6 +46,12 @@ After this reading we joined two periods to their historical quotations, kept no
 
 The reader’s remaining preferences concerned minor map lettering placement and the shape of the titlo in Ponomar. All labels and signs were readable. The map uses approximate town centres and is not for measuring distances.
 
-## Local checks
+## Local checks at 7270507
 
-Chromium rendered 1440 × 20570 and 390 × 26365. Both widths loaded all five local images, had 36 note anchors and 36 return links, no duplicate IDs, no unresolved fragments and no horizontal overflow. The contents link and a round trip through note 15 worked at each width. [SHA256SUMS](render/SHA256SUMS) covers the two full captures. The reading copy carries Ponomar with its SIL Open Font License.
+Chromium rendered 1440 × 20570 and 390 × 26365. Both widths loaded all five local images, had 36 note anchors and 36 return links, no duplicate IDs, no unresolved fragments and no horizontal overflow. The contents link and a round trip through note 15 worked at each width. The reading copy carries Ponomar with its SIL Open Font License.
+
+## Reading copy after the first review
+
+The author rebuilt the offline page from the revised Markdown, the four linked images, the map from the earlier desktop capture and the Ponomar font. The text of all 17 sections and 36 notes matches the draft. Chromium rendered the [desktop](render/1440.jpg) and [mobile](render/390.jpg) copies at 1440 × 20708 and 390 × 26495. [SHA256SUMS](render/SHA256SUMS) covers both captures.
+
+At both widths all five images and Ponomar loaded offline. The contents link and all 36 note links and returns worked. There were no duplicate IDs, missing targets or horizontal overflow. Both deed plates are upright. These are local checks by the author. The independent readings above preceded this revision.

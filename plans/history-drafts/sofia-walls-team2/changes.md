@@ -22,7 +22,9 @@ The deed still opens the story. We meet people who wrote over one another on the
 | Evidence and questions | Place the lettering exercise beside the plates. Quote a continuous fragment without dropping a character. Give the reader three decisions about telling the widow’s story, drawing the deed and speaking Aleks’s words. Each starts with the record open in front of the reader. |
 | Presentation | The reading copy omits author metadata. It uses the project’s light reader palette, a linked contents list, notes with return links, the catalogue plates turned upright, and a map of the seven places. Narrow screens stack the table cells in reading order. |
 
-## How much of the first draft remains
+## How much of the first draft remained at 7270507
+
+The comparison below predates the first review fixes. It describes the manuscript the reviewer read.
 
 For each Markdown section, take the longest common subsequence of words between the original and the revision, preserving order and case. Normalize Unicode to NFC and preserve internal apostrophes and hyphens. Exclude headings, front matter, image tags with their alt text, link destinations, note markers, comments and the endnotes. Include the visible quotations and captions. This counts a moved passage only where it still appears in the original section. Moving the lettering exercise therefore lowers the whole-page percentage.
 
