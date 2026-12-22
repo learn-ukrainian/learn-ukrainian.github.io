@@ -1,0 +1,242 @@
+# Which content mistakes repeat in reviews, and which checks earn their place
+
+Study for #14258 (AC-01 and AC-02). Window: 2026-11-22 to 2026-12-22. Nothing is deleted here.
+
+## Result
+
+1. **Most repeated mistakes are about meaning, and no program finds them.** The four largest classes (evidence, facts, quiz questions, labs) hold 703 of 878 findings, 80%.
+2. **Few findings can be found by reading the text with a program, but they block.** Here it is 11 of 188 findings, in 8 pull requests: letters and spaces that look right but are wrong, words cut by extraction, a missing full stop after a quotation, internal identifiers. In four of the eight (#14076, #14093, #14105, #14178) such a finding blocked approval; in #14178 it was the only one.
+3. **The checks for them partly exist, but nobody runs them on the text under review.** `lint_seminar_quality.py` calls itself a filter that runs before review. No CI job or hook starts it; only the biography readiness scripts and one skill use it, for plans. It cannot read biography entries.
+4. **In KubeDojo the largest class is not about lessons at all.** 161 of its 282 evidence findings are in written review and repair records. The strongest saving there is to generate those records or stop committing them, not another check.
+5. Of 123 check scripts, 4 should run before review, 95 stay as they are and 24 are candidates for deletion.
+
+## How the findings were counted
+
+Source: the public verdict comments on pull requests in both projects, read through the GitHub API. Counted are findings on lesson, plan, biography, history and Ukrainian text, and on the records that support them.
+
+| | Ukrainian reviews | Lesson reviews |
+| --- | --- | --- |
+| This repository | 363 (208 approved, 150 changes requested, 5 blocked) | 98 (51, 46, 1) |
+| KubeDojo | 43 (25, 18, 0) | 1,247 (855, 391, 1) |
+
+These gave 878 findings in 305 pull requests: 188 here, 690 in KubeDojo.
+
+Limits:
+
+- Findings here were labelled one by one by a single reader. KubeDojo's structured findings were sorted by path and title rules; in a hand check of 100 random rows about 8 were arguable.
+- Reviewers kept some findings private: 334 here and 737 in KubeDojo, over all review types. Only their number is public, so they are not in the classes.
+- A finding repeated in a second round counts twice.
+
+## The ten most frequent classes
+
+| # | Class | All | Here | KubeDojo | Can a program find it? |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Evidence: a source record, census or citation entry does not support or match the page | 284 | 2 | 282 | Partly. It can confirm that a cited file, line or digest exists. Whether the source supports the claim needs a reader. Generating the records removes the bookkeeping part. |
+| 2 | Fact: a claim is wrong, too broad or goes beyond its source | 183 | 43 | 140 | No. It needs the source and an understanding of the claim. |
+| 3 | Quiz: an unclear question, an answer that gives itself away, two right answers | 130 | 13 | 117 | No. Whether another option is also right, or an answer gives itself away, is a question of meaning. |
+| 4 | Lab: setup, cleanup, a command or its expected output is wrong | 106 | 0 | 106 | Not by reading. Running the lab finds it, so the check is a lab run. |
+| 5 | Twin page: a translation, changelog or linked page was left behind | 27 | 0 | 27 | Yes, as a warning: the English page changed and its Ukrainian page did not. |
+| 6 | Sense: a dictionary sense, label or example does not match the word | 26 | 26 | 0 | No. ULIF lists the senses; choosing one needs the sentence. |
+| 7 | Locator: wrong page, link, note, author or paragraph | 23 | 21 | 2 | Partly, by the author: `verify_source_attribution` in the Sources tools. CI has no copy of the sources. |
+| 8 | Debris: Latin letters in Ukrainian words, split letters, non-breaking spaces, cut words, truncated text | 17 | 17 | 0 | **Yes for 4 of 17**, those visible in the text. The other 13 are truncated definitions and wrong fields that a program produced for word cards; their check is a test of that program. |
+| 9 | Form: calque, case, spelling, euphony | 17 | 11 | 6 | Partly, as warnings: `check_text` compares with VESUM and the calque lists. It needs the dictionaries, so the author runs it. |
+| 10 | Quote: the text differs from its source | 10 | 10 | 0 | Partly, by the author: `verify_quote`. CI has no copy of the sources. |
+
+Below the ten: exam or tool version 9, stress 8, style 8, other 7, punctuation 6, gloss 6, coverage 6 (all in one pull request), internal text on the page 5. Seven of these can also be found in the text: three punctuation errors, three internal identifiers or tool names, and one word printed with two stress marks. They belong in the same command.
+
+## What the checks would have found
+
+A trial on the first reviewed version of ten texts (eight biographies and two history drafts):
+
+- **Certain errors in 5 of 10:** Latin letters inside Ukrainian words in three biographies, split letters in one draft, non-breaking or invisible characters in both drafts and three biographies.
+- **Suspicions that need a look:** words cut by a hyphen (`під- писанням`), two stress marks in one word, no full stop after `!»`, `?»` or `…»` at the end of a statement (Правопис 2019, § 164, п. 1, прим. 2).
+- **False alarms already seen:** the title `НейроNEWS` and foreign names in `ё` or `ѣ` are correct although they mix scripts; compound prefixes such as `Києво- Могилянської` look like cut words.
+
+Source excerpts quoted in a biography contain most of the mixed letters. The check therefore reports certain errors only in changed lines, and an exception must be possible for a correct title. The exact counts of caught findings and false alarms (AC-05) will be measured with the finished command.
+
+A run over 403 current pages also showed which rules must not block: Latin joined by a hyphen (`B1-помилки`) appears 622 times on accepted pages.
+
+## What runs before review
+
+One command for the text a pull request changes, built from what exists:
+
+| Check | Level | Built from |
+| --- | --- | --- |
+| Latin letters inside a Ukrainian word | error | `lint_seminar_quality.py` |
+| Split letters, non-breaking and invisible characters | error | new rule beside it |
+| Internal identifiers and build text | error | `check_no_internal_ids.py` |
+| Two stress marks, cut words, no full stop after a closed quotation | warning | new rules beside it |
+| Known Russianisms and calques | warning | `lint_seminar_quality.py` |
+
+A suspicion never blocks. Only changed lines are read, so accepted pages stay as they are. `check_text` stays the author's step in the Sources tools, because CI has no dictionaries.
+
+**KubeDojo** already has the place for this: `check_uk_changed.py` runs in CI on changed Ukrainian pages, and `verify_module.py` on modules. Its command should call both and add one warning, class 5. That is a separate change in that repository.
+
+## Existing check scripts
+
+The task card counts 81 scripts by file name. The table has 123, because it also covers names that carry the word in the middle or at the end (`..._gate`, `..._audit`). Sixteen more files in the root of `scripts/` start a script in the table under a shorter path and share its decision.
+
+"Last found something" comes from three sources:
+
+- the 400 failed runs of the main CI workflow from 2026-11-18 to 2026-12-22, and the recorded failures of the plan, workflow, deploy and pull-request-text workflows;
+- a run of the script on the current tree on 2026-12-22, where it could run without a database or the network;
+- otherwise "no record". This means that no trace was found. It does not prove that the script never found anything.
+
+"Nobody" means that no workflow, hook, skill or other script names the file. A person can still start it by hand.
+
+### Candidates for deletion
+
+Each needs its own decision by the owner; its tests would go with it.
+
+- `audit/check_atlas_intake_freeze.py`: compared one intake run before and after; that run is over.
+- `audit/check_content_spelling.py`: `check_text` does the same VESUM lookup with better sentence-start and label rules.
+- `audit/check_promote_quality_changed.py`: wrapper nobody calls; `promote_quality_gate.py` itself is used.
+- `audit/check_research_registry_pilot.py`: accepted the pilot of ADR-011; the pilot is over.
+- `audit/check_writer_prompt_size.py`: cannot start as a command (import error); only its own test runs it.
+- `audit/lint_anti_menu.py`: named only in a comment and its own test.
+- `audit/naturalness_check.py`: asks two models for an opinion; the review of record replaced it.
+- `audit/paronym_residual_audit.py`: explained one residual list (#6338).
+- `audit/relation_residual_audit.py`: explained one residual list (#6338).
+- `build/phases/plan_validator.py`: served the retired v6 pre-build gate.
+- `build/preflight_check.py`: expects the old module layout; no caller, no test.
+- `ingest/verify_stem_coverage.py`: one census for #4593.
+- `lexicon/audit_sum11_relations.py`: one audit for #8990.
+- `lexicon/verify_synonym_pairs.py`: one extraction; no caller.
+- `tools/check_gate.py`: stages `skeleton`, `content`, `activities` no longer exist.
+- `validate/check_citation_resolution.py`: reports 191 of 191 files, because it looks for a source list the wiki files no longer carry; it separates nothing.
+- `validate/validate_activities_schema.py`: looks for `<level>/activities/*.yaml`; no such file is tracked, so it reports success on 0 files.
+- `validate/validate_activities_v2.py`: same missing folder: it finds no file to check.
+- `projects/open_model_data/v4_a10_pilot_review_gate.py`: 10-line redirect to the runtime package; only tests import it.
+- `projects/open_model_data/v4_a11_silver_release_gate.py`: 10-line redirect to the runtime package; only tests import it.
+- `projects/open_model_data/v4_a12_gold_overlay_gate.py`: 10-line redirect to the runtime package; only tests import it.
+- `projects/open_model_data/v4_a3_d1_transition_validator.py`: 10-line redirect to the runtime package; only tests import it.
+- `projects/open_model_data/v4_a3_reference_check.py`: 10-line redirect to the runtime package; only tests import it.
+- `projects/open_model_data/v4_a3_split_duplicate_check.py`: 10-line redirect to the runtime package; only tests import it.
+
+### All scripts
+
+| Script | Run by | Last found something | Decision |
+| --- | --- | --- | --- |
+| `atlas/word_card_assertion_check.py` | 7 other scripts | no record | keep |
+| `atlas/word_card_human_audit.py` | 1 other script | no record | keep |
+| `audit/alignment_audit.py` | a skill; 1 other script | no record | keep |
+| `audit/atlas_intake_gate.py` | 2 other scripts | no record | keep |
+| `audit/audit_atlas_poc_richness.py` | 4 other scripts | no record | keep |
+| `audit/audit_atlas_thin_enriched.py` | 3 other scripts | no record | keep |
+| `audit/audit_external_resources.py` | nobody | no record | keep |
+| `audit/audit_level.py` | package.json | no record | keep |
+| `audit/audit_module.py` | 14 other scripts | no record | keep |
+| `audit/check_adrs.py` | 2 other scripts | run 2026-12-22: one decision open for 161 days, index out of date | keep |
+| `audit/check_atlas_intake_freeze.py` | nobody | no record | delete |
+| `audit/check_atlas_manifest_enrichment.py` | CI: checks.sh; pre-commit; 2 other scripts | no failure in the window | keep |
+| `audit/check_content_spelling.py` | nobody | no record | delete |
+| `audit/check_decisions.py` | 2 other scripts | run 2026-12-22: overdue decision reviews | keep |
+| `audit/check_locked_module_not_published.py` | CI: checks.sh; pre-commit | no failure in the window | keep |
+| `audit/check_mdx_forward_parity.py` | CI: checks.sh; pre-commit | no failure in the window | keep |
+| `audit/check_mdx_generation_drift.py` | CI: checks.sh; 1 other script | no failure in the window | keep |
+| `audit/check_mdx_source_parity.py` | CI: checks.sh; pre-commit; 4 other scripts | CI, 2026-12-10 (24 failed runs) | keep |
+| `audit/check_module_continuity.py` | nobody | no record | keep |
+| `audit/check_no_internal_ids.py` | CI: ci.yml; pre-commit; 3 other scripts | no failure in the window | run before review |
+| `audit/check_no_private_source_review_exports.py` | pre-commit | no record | keep |
+| `audit/check_plan.py` | a skill; 1 other script | no record | keep |
+| `audit/check_postmortems.py` | CI: checks.sh | no failure in the window | keep |
+| `audit/check_promote_quality_changed.py` | nobody | no record | delete |
+| `audit/check_research_registry.py` | 1 other script | no record | keep |
+| `audit/check_research_registry_pilot.py` | nobody | no record | delete |
+| `audit/check_review_issues.py` | nobody | no record | keep |
+| `audit/check_static_practice_assets.py` | CI: checks.sh; package.json | no failure in the window | keep |
+| `audit/check_teacher_cloze_content.py` | CI: checks.sh; 1 other script | no failure in the window | keep |
+| `audit/check_teacher_deck.py` | 2 other scripts | no record | keep |
+| `audit/check_ua_eval_public_doc_language.py` | pre-commit | no record | keep |
+| `audit/check_untrusted_workflow_interpolation.py` | CI: actionlint.yml; 1 other script | no failure in the window | keep |
+| `audit/check_workflows.sh` | CI: actionlint.yml; 1 other script | CI, 2026-12-01 (its workflow, 15 failed runs) | keep |
+| `audit/check_writer_prompt_size.py` | nobody | run 2026-12-22: import error | delete |
+| `audit/checks/meta_validator.py` | 1 other script | no record | keep |
+| `audit/checks/morphological_validator.py` | 6 other scripts | no record | keep |
+| `audit/checks/yaml_lint.py` | 1 other script | no record | keep |
+| `audit/lint_agent_trailer.py` | pre-commit; 2 other scripts | no record | keep |
+| `audit/lint_anti_menu.py` | 1 other script | no record | delete |
+| `audit/lint_bio_dossier_xref.py` | pre-commit; 2 other scripts | no record | keep |
+| `audit/lint_dispatch_brief.py` | pre-commit; 2 other scripts | no record | keep |
+| `audit/lint_opsec_leaks.py` | CI: ci.yml, pr-body-guard.yml, pr-publication-scan.yml; pre-commit; 1 other script | no failure in the window | keep |
+| `audit/lint_pr_closing_references.py` | CI: pr-body-guard.yml | CI, 2026-11-05 (14 failed runs) | keep |
+| `audit/lint_session_state.py` | pre-commit; 1 other script | no record | keep |
+| `audit/lint_word_atlas.py` | CI: checks.sh; a skill | no failure in the window | keep |
+| `audit/module_quality_audit.py` | 1 other script | no record | keep |
+| `audit/module_size_policy_audit.py` | a skill; 3 other scripts | no record | keep |
+| `audit/naturalness_check.py` | nobody | no record | delete |
+| `audit/nightly_audit.py` | nobody | no record | keep |
+| `audit/paronym_residual_audit.py` | nobody | no record | delete |
+| `audit/plan_references_audit.py` | nobody | no record | keep |
+| `audit/practice_quality_gate.py` | 1 other script | no record | keep |
+| `audit/qg_tier2_canary_check.py` | a skill | no record | keep |
+| `audit/relation_residual_audit.py` | nobody | no record | delete |
+| `audit/track_deterministic_audit.py` | a skill; 2 other scripts | no record | keep |
+| `audit/ulp_fidelity_gate.py` | 2 other scripts | no record | keep |
+| `audit/validate_atlas_conformance.py` | 5 other scripts | no record | keep |
+| `audit/verbatim_overlap_gate.py` | nobody | no record | keep |
+| `audit/wiki_completeness_gate.py` | 9 other scripts | no record | keep |
+| `audit/wiki_coverage_gate.py` | 7 other scripts | no record | keep |
+| `build/activity_validator.py` | 1 other script | no record | keep |
+| `build/fresh/path_guard.py` | 19 other scripts | no record | keep |
+| `build/mdx_render_gate.py` | 2 other scripts | no record | keep |
+| `build/phases/plan_validator.py` | nobody | no record | delete |
+| `build/preflight_check.py` | nobody | no record | delete |
+| `build/promote_quality_gate.py` | 3 other scripts | no record | keep |
+| `build/verify_shippable.py` | a skill; 6 other scripts | no record | keep |
+| `ci/bio_preparation_gate.py` | CI: checks.sh | CI, 2026-11-16 (2 failed runs) | keep |
+| `curriculum/learner_state/inventory_gate.py` | 4 other scripts | no record | keep |
+| `dataset/audit_literary_poltava_candidate.py` | nobody | no record | keep |
+| `deploy/check_site_size.py` | CI: deploy-pages.yml | no failure in the window | keep |
+| `deploy/verify_pages_deployment_marker.py` | CI: deploy-pages.yml | no failure in the window | keep |
+| `ingest/verify_stem_coverage.py` | nobody | no record | delete |
+| `lexicon/audit_sum11_relations.py` | nobody | no record | delete |
+| `lexicon/check_manifest_freshness.py` | CI: checks.sh; a skill | no failure in the window | keep |
+| `lexicon/check_manifest_vocabulary_coverage.py` | nobody | no record | keep |
+| `lexicon/runner/sources_guard.py` | 3 other scripts | no record | keep |
+| `lexicon/validate_paradigm_stress.py` | 3 other scripts | no record | keep |
+| `lexicon/verify_manifest.py` | package.json; 9 other scripts | through the manifest canary: CI, 2026-12-18 (23 failed runs) | keep |
+| `lexicon/verify_synonym_pairs.py` | nobody | no record | delete |
+| `media/check_youtube.py` | nobody | no record | keep |
+| `projects/open_model_data/audit_assistant_quality.py` | nobody | no record | keep |
+| `projects/open_model_data/audit_corpus_training_usability.py` | nobody | no record | keep |
+| `projects/open_model_data/audit_dataset_acceptance.py` | 2 other scripts | no record | keep |
+| `projects/open_model_data/audit_model_ready_receipts.py` | nobody | no record | keep |
+| `projects/open_model_data/phase3_cycle007_evidence_validator.py` | 1 other script | no record | keep |
+| `projects/open_model_data/phase3_disposition_audit.py` | 4 other scripts | no record | keep |
+| `projects/open_model_data/phase3_live_ingest_gate.py` | 1 other script | no record | keep |
+| `projects/open_model_data/phase3_vspu_post_ingest_audit.py` | 1 other script | no record | keep |
+| `projects/open_model_data/v4_a10_pilot_review_gate.py` | nobody | no record | delete |
+| `projects/open_model_data/v4_a11_silver_release_gate.py` | nobody | no record | delete |
+| `projects/open_model_data/v4_a12_gold_overlay_gate.py` | nobody | no record | delete |
+| `projects/open_model_data/v4_a3_d1_transition_validator.py` | nobody | no record | delete |
+| `projects/open_model_data/v4_a3_reference_check.py` | nobody | no record | delete |
+| `projects/open_model_data/v4_a3_split_duplicate_check.py` | nobody | no record | delete |
+| `projects/open_model_data/v5_pretraining_contradiction_audit.py` | nobody | no record | keep |
+| `projects/open_model_data/validate_source_records.py` | 4 other scripts | no record | keep |
+| `projects/open_model_data/verify_phase3_source_universe_freeze.py` | 5 other scripts | no record | keep |
+| `projects/ua_eval_harness/validate_v02_annotations.py` | nobody | no record | keep |
+| `projects/ua_eval_harness/verify_release_freeze.py` | 2 other scripts | no record | keep |
+| `projects/ua_eval_harness/verify_release_freeze_v011.py` | 2 other scripts | no record | keep |
+| `review/integration_check.py` | nobody | no record | keep |
+| `tools/check_gate.py` | nobody | no record | delete |
+| `validate/check_citation_resolution.py` | nobody | run 2026-12-22: 191 of 191 files | delete |
+| `validate/check_discovery_integrity.py` | 2 other scripts | run 2026-12-22: 2 of 187 files | keep |
+| `validate/check_wiki_subject.py` | 2 other scripts | run 2026-12-22: 1 of 191 files | keep |
+| `validate/check_wiki_verify_markers.py` | 2 other scripts | run 2026-12-22: 289 open markers in 191 files | keep |
+| `validate/lint_seminar_quality.py` | a skill; 2 other scripts | run 2026-12-22: 13 certain, 974 suspected in 550 plans | run before review |
+| `validate/validate_activities.py` | 2 other scripts | no record | keep |
+| `validate/validate_activities_schema.py` | nobody | run 2026-12-22: 0 files read | delete |
+| `validate/validate_activities_v2.py` | nobody | run 2026-12-22: 0 files read | delete |
+| `validate/validate_direct.py` | 1 other script | no record | keep |
+| `validate/validate_mdx.py` | package.json; 4 other scripts | no record | keep |
+| `validate/validate_plan_config.py` | CI: validate-yaml.yml; a skill; 3 other scripts | CI, 2026-06-26 (3 failed runs) | keep |
+| `validate/validate_plan_ordering.py` | CI: validate-yaml.yml; a skill; 1 other script | CI, 2026-12-19 (13 failed runs) | keep |
+| `validate/validate_plans.py` | CI: validate-yaml.yml; package.json; a skill; 2 other scripts | no failure in the window | keep |
+| `validate/validate_vocab_yaml.py` | 1 other script | no record | keep |
+| `validate/validate_yaml.py` | CI: validate-yaml.yml; package.json; 1 other script | no failure in the window | keep |
+| `validate/verify_track.py` | nobody | no record | keep |
+| `verification/check_ru_morph.py` | 10 other scripts | no record | run before review |
+| `verification/check_text.py` | 9 other scripts | no record | run before review |
+| `verification/verify_antonenko_citations.py` | nobody | no record | keep |
+| `wiki/quality_gate.py` | 2 other scripts | no record | keep |
