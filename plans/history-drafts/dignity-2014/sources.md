@@ -41,8 +41,14 @@ The Digital Maidan Archive chronology, entries for 21 and 30 November and 20 Feb
 
 ## Objects and images
 
+**Opening.** [Mstyslav Chernov/Unframe, panoramic view of Euromaidan, 8 December 2013](https://commons.wikimedia.org/wiki/File:Euromaidan_panoramic_view_taken_from_the_top_of_the_Revolution_Christmas_tree._December_8,_2013-2.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The date in the caption distinguishes this gathering from the first night. The distant view shows the crowd around the stage. It cannot establish attendance or the reasons people came.
+
+**7.** [Мандрівниця, bells at St Michael’s Golden-Domed Monastery, Kyiv, 8 November 2024](https://commons.wikimedia.org/wiki/File:Дзвони_на_дзвіниці_5.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This later photograph shows how the bells hang. For the people and actions on the night of the assault, use Sydor’s account and the linked recording.
+
+Both photographs are reduced, full-frame WebP copies. No names have been added to the crowd. The standalone page embeds all four pictures so opening it makes no media requests.
+
 **23.** The 24 February 2014 Instytutska frame, 12:00:50, Wikimedia Commons, two lines of lamps, was inspected for its foreground. The description uses only lamps and flowers. The image contains identifiable mourners and is not embedded. No link to the photographer, original file or participant gallery is included.
 
-**24.** [National Bank of Ukraine, *Банкноти і монети України*, 2015–2019, p. 9](https://bank.gov.ua/admin_uploads/article/Banknotes_coins_Ukraine_2015-2019.pdf?v=14#page=9). Five-hryvnia coin issued 18 February 2015. The held preview shows both catalogue images, unaltered, obverse then reverse. Artists Volodymyr Taran, Oleksandr Kharuk and Serhii Kharuk. Sculptors Volodymyr Atamanchuk and Anatolii Demianenko. The bank’s catalogue identifies the artists and describes the design. No separate licence is asserted for the catalogue photographs. The Markdown links to the catalogue.
+**24.** [National Bank of Ukraine, *Банкноти і монети України*, 2015–2019, p. 9](https://bank.gov.ua/admin_uploads/article/Banknotes_coins_Ukraine_2015-2019.pdf?v=14#page=9). Five-hryvnia coin issued 18 February 2015. The first preview used the catalogue. The held reading now shows the National Bank’s [obverse](https://commons.wikimedia.org/wiki/File:Nebesna_sotnia_coin_a.jpg) and [reverse](https://commons.wikimedia.org/wiki/File:Nebesna_sotnia_coin_r.jpg) from the two individual Commons records, both marked public domain (PD-UA-exempt). Artists Volodymyr Taran, Oleksandr Kharuk and Serhii Kharuk. Sculptors Volodymyr Atamanchuk and Anatolii Demianenko. The bank’s catalogue identifies the artists and describes the design. The text and both images link to their respective records in the Markdown and the page captions.
 
 **Sound.** The three media references are links only. The draft neither copies recordings nor plays them automatically. Check the destinations again before any release.

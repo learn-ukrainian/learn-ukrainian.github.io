@@ -37,3 +37,16 @@ At 390 and 1440 CSS pixels the author checked the map and the stressed headwords
 The three media destinations were checked by record and metadata. No reader or author playback test is claimed. The questions can be discussed without playing them.
 
 The revised preview has SHA-256 `ddd7aca1b37357c7994475574a9821565596d8faeb6ae1b125979fbf359577c9`. Its source is the [reading](draft.md) checked in the last factual round. The preview is a separate reading copy and has no site route.
+
+## Held reading for the history series · 22 December 2026
+
+[Standalone lesson](render/draft.html) · [Markdown](render/draft.md) · [Desktop](render/draft-1440.png) · [Phone](render/draft-390.png) · [SHA-256](render/SHA256SUMS)
+
+The standalone page borrows the Danylo Romanovych reader’s paper and ink colours, opening plate, chapter numbering, passage notes, linked dates and glossary. The square takes the place of the portrait. The five chapters follow people between the square, the monastery and two streets. The map uses the street names of that winter. Its three dates take the reader back to the passages about those journeys. The council decision in note 24 explains what changed on the street signs. The photograph beside the bell-ringer’s account is dated 2024.
+
+### Author’s checks on the saved page
+
+- Both full-page captures use indexed PNG colour at the original dimensions and show all 29 notes open. The 1440 px page is 11,504 px tall. The 390 px page is 19,259 px tall. At both widths all 29 disclosures worked with Enter and Space, all 25 local links resolved, and all four pictures loaded. No console error or horizontal overflow. All seven dated entries and five question groups are visible.
+- In the first capture a street label crossed the name of the square. Moved the label to the stretch leading toward European Square and inspected the map at both sizes. Checked the placement of the three stress marks visually.
+- Axe reported no violations at either width. It left the fourteen SVG labels for manual contrast checking. The four text colours against the pale map ground measured 11.05, 8.00, 7.78 and 8.05 to one.
+- The Markdown export matches the reading byte for byte. Compared the page against the Markdown, including all 29 notes and 46 outgoing links. The 32 distinct destinations responded to HTTPS requests. Checked the three recordings by title and provider metadata only. Playback remains unverified.
