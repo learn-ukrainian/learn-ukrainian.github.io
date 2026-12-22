@@ -35,6 +35,7 @@ Task `sofia-walls-o-read1`. The reader used the Ukrainian Tutor skill (without i
 | «зупинку», «по-сучасному» | «запитання», «сучасною мовою» |
 | «Ігоревича» | «Ігоровича» (VESUM has it; it lacks «Ігоревич») |
 | «в Святій Софії» | «у Святій Софії» |
+| «й» after «я, ю, є» | «і», everywhere in the author's own words (orthography of 2019, § 24, 4) |
 
 **Kept, with the reason**
 
@@ -46,7 +47,6 @@ Task `sofia-walls-o-read1`. The reader used the Ukrainian Tutor skill (without i
 
 **Open**
 
-- «й» or «і» after «я, ю, є» (three author's sentences, and one after a comma): the reader cites § 24 of the 2019 orthography. The orthography tool did not answer when I checked, so I changed nothing. <!-- VERIFY -->
 - A picture of Foma's dog and Petro's duck is missed most. It needs a photograph with a clear licence.
 - A small frame that marks the deed on the fresco, and larger note numbers on a phone: for whoever builds the page.
 - No reader has seen the revised page yet.
