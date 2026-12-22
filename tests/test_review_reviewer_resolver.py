@@ -58,9 +58,18 @@ def _claude_authority_seat(transport: str):
 
 
 CLAUDE_REVIEWER = _claude_authority_seat("native_claude")
-CLAUDE_REVIEWER_AGY = _claude_authority_seat("agy")
 OPUS = CLAUDE_REVIEWER.name
-OPUS_AGY = CLAUDE_REVIEWER_AGY.name
+# Releases before machinery #3249 also offer the Claude reviewer through AGY; later ones do not, because AGY lists
+# no Opus 5.6.
+CLAUDE_AGY_SEATS = tuple(
+    candidate.name
+    for candidate in REVIEW_CANDIDATES.values()
+    if candidate.family == "anthropic" and candidate.transport == "agy"
+)
+# A Claude reviewer without the native seat's isolation, for the capability tests; never a fleet route.
+CLAUDE_CODE_REVIEW_ONLY = replace(
+    CLAUDE_REVIEWER, name="synthetic-claude-code-review-only", capabilities=frozenset({"code_review"})
+)
 
 # Synthetic same-tier OpenAI candidate for ranking tests, never a fleet route.
 PRACTICAL_ASTRA = replace(
@@ -378,6 +387,10 @@ _NEON_SEATS = tuple(name for name, cand in REVIEW_CANDIDATES.items() if cand.con
 NATIVE_GROK = "grok-4.7-native" in REVIEW_CANDIDATES
 GROK_REVIEWER = "grok-4.7-native" if NATIVE_GROK else "grok-4.7-cursor-fallback"
 CURSOR_TRANSPORT_REVIEWERS = () if NATIVE_GROK else (GROK_REVIEWER,)
+# Grok is closed for the fleet: a release may keep its seat only to read old verdicts, on no ladder.
+GROK_LADDER_SEATS = tuple(
+    name for name in (GROK_REVIEWER,) if any(name == c.name for ladder in REVIEW_LADDERS.values() for rung in ladder for c in rung)
+)
 
 
 def test_cursor_as_reviewer_excluded_against_xai_and_moonshot_authors():
@@ -736,7 +749,7 @@ def test_required_capabilities_and_isolation_fail_closed():
     assert "capabilities" in missing.reason
 
     isolation = evaluate_candidate(
-        CLAUDE_REVIEWER_AGY,
+        CLAUDE_CODE_REVIEW_ONLY,
         ResolverInputs(author_model="codex", isolation_required=True, formal_review=False, claude_account=HOST_ACCOUNT),
         author_family="openai",
     )
@@ -962,7 +975,7 @@ def test_explicit_pin_requires_reason_and_cannot_bypass_formal_transport_gate(pr
             pressure_override_reason="native capacity incident",
             claude_account=HOST_ACCOUNT,
         ),
-        ladder=((CLAUDE_REVIEWER_AGY,),),
+        ladder=((CLAUDE_CODE_REVIEW_ONLY,),),
     )
     assert unsafe.selected is None
     assert "unknown explicit reviewer pin" in unsafe.fail_closed_reason
@@ -1107,10 +1120,11 @@ def test_ladders_put_the_rotation_group_first(risk):
         "openai_frontier_b",
         "openai_frontier",
         OPUS,
-        OPUS_AGY,
-        GROK_REVIEWER,
+        *CLAUDE_AGY_SEATS,
+        *GROK_LADDER_SEATS,
     ]
-    neon_block = first_rung[4 : 4 + len(_NEON_SEATS)]
+    neon_start = first_rung.index(OPUS) + 1 + len(CLAUDE_AGY_SEATS)
+    neon_block = first_rung[neon_start : neon_start + len(_NEON_SEATS)]
     assert set(neon_block) == set(_NEON_SEATS)
     assert neon_block[0] == "gemini-4-neon-high"
     # A release that still offers Sonnet keeps it below the rotation; later releases retire it (machinery #2643).
@@ -1345,8 +1359,9 @@ def test_resolve_reviewer_subject_seat_cursor_excludes_cursor_transport_only():
     native = next(entry for entry in resolution.trace if entry.name == OPUS)
     assert "subject exclusion" not in (native.reason or "")
     assert tuple(entry.name for entry in resolution.trace if entry.transport == "cursor") == CURSOR_TRANSPORT_REVIEWERS
-    grok = next(entry for entry in resolution.trace if entry.name == GROK_REVIEWER)
-    assert grok.status == "excluded" and "subject exclusion" in (grok.reason or "")
+    grok = [entry for entry in resolution.trace if entry.name == GROK_REVIEWER]
+    assert tuple(entry.name for entry in grok) == GROK_LADDER_SEATS
+    assert all(entry.status == "excluded" and "subject exclusion" in (entry.reason or "") for entry in grok)
     assert "composer-2.5" not in {entry.name for entry in resolution.trace}
 
 
@@ -1656,7 +1671,7 @@ def test_every_author_family_risk_profile_pick(family, author, risk, profile, re
 
 @pytest.mark.parametrize("profile", ["code", "infra"])
 @pytest.mark.parametrize(
-    "primary,last_resort", [("openai_frontier", OPUS_AGY), (OPUS, "openai_frontier")]
+    "primary,last_resort", [("openai_frontier", OPUS), (OPUS, "openai_frontier")]
 )
 def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary, last_resort, review_candidate_catalog):
     # No author exclusions: the last resort must be eligible whatever the host catalog adds.
@@ -1694,9 +1709,9 @@ _HIGH_SEATS = {
     "openai_frontier_b",
     "openai_frontier",
     OPUS,
-    OPUS_AGY,
+    *CLAUDE_AGY_SEATS,
     *_NEON_SEATS,
-    GROK_REVIEWER,
+    *GROK_LADDER_SEATS,
 }
 _SOL_UNAVAILABLE = {"codex": "unhealthy"}
 # (author, Sol state, profile) -> expected concrete reviewer (excluding the two
@@ -2175,7 +2190,7 @@ def test_cursor_auto_member_keeps_cursor_transport_restrictions():
     assert resolution.selected.family == "anthropic"
 
 
-@pytest.mark.parametrize("candidate", [CLAUDE_REVIEWER, OPENAI_FRONTIER, CLAUDE_REVIEWER_AGY])
+@pytest.mark.parametrize("candidate", [CLAUDE_REVIEWER, OPENAI_FRONTIER, *(REVIEW_CANDIDATES[name] for name in CLAUDE_AGY_SEATS)])
 @pytest.mark.parametrize("author_model", ["", "unmapped"])
 def test_unknown_committed_author_accepts_any_qualified_known_family(candidate, author_model):
     inputs = ResolverInputs(author_model=author_model, author_families=frozenset({"unknown"}), risk="medium", claude_account=HOST_ACCOUNT)
