@@ -126,7 +126,9 @@ The four new page elements most likely to change a reading have these checks.
 
 ## Team version
 
-Everything above records Astra's first version and its numbering. The team version has 59 paragraphs, numbered as in the current [draft.md](draft.md). [changes.md](changes.md) shows which paragraphs are new or edited.
+Everything above records Astra's first version and its numbering. The team version has 59 paragraphs. [changes.md](changes.md) shows which paragraphs are new or edited.
+
+Paragraph numbers in this section are those before the first review. Since then 10–12 are 9–11, 13 is 14, 14 and 15 are 12 and 13, 16–45 are 15–44, 47 is 45, 9 is 46 and 46 is 47. The rest are the same.
 
 ### Sentence check · team 1
 
@@ -157,3 +159,14 @@ Everything above records Astra's first version and its numbering. The team versi
 - The quotations from the 2024 school history and from the museum pages were compared with their sources for version 1 and were not read again for this version.
 - The Byzantine book of ceremonies and the German chronicle are used only through Hrushevskyi. The text and the notes say so.
 - No blind reader has read the team version. That is the purpose of the comparison.
+
+### After the first review
+
+The repairs are listed in [changes.md](changes.md#after-the-first-review). These points were checked against the sources:
+
+| Place | Check |
+| --- | --- |
+| Note 18 | The Sources record of Hrushevskyi (`5739d24f_c0741`) and litopys.org.ua both print «ся війна Ольга з Деревлянами». |
+| Note 45 | `5739d24f_c0746` and litopys.org.ua print «прикрашенай таріль» and go on «подарований до тої церкви Ольгою». |
+| Note 26 | The 2004 report, p. 68: «срібні дротяні скроневі кільця», just before the sentence already quoted. |
+| New wording | Every changed word form was looked up in ВЕСУМ. The check for Russian shadow and for calques found nothing. |
