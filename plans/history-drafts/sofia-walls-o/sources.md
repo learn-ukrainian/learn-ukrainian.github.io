@@ -59,7 +59,7 @@ The numbers are the notes in `draft.md`. Catalogue words come from the Ukrainian
 | 12 | Літопис 1093; 85 | Died «місяця квітня [в] тринадцятий день», buried «чотирнадцятий день»; «квітня [у] двадцять і четвертий [день, був] початок Святополкового [в] Києві княжіння»; «на фресці з образами свв. Лазаря чотириденного та Стефана» |
 | 13 | Літопис 1093, 1097 | «послав [послів] до Володимира … Володимир тоді зібрав воїв своїх і послав [гінця] по Ростислава, брата свого»; «ми вчинимо мир із ними»; «перейшли Стугну-ріку, а вона тоді вельми наводнилася була»; «не матір’ю Володимира Мономаха, а мачухою» |
 | 14 | Літопис 1093 | «став утопати Ростислав перед очима Володимировими, і хотів він підхватити брата свого, і мало не втонув сам» |
-| 15 | 477 | «Місяця травня у 26-те утонув князь ...»; «інші дослідники не заперечували цьому твердженню» |
+| 15 | 477 | «Місяця травня у 26-те утонув князь ...»; «інші дослідники не заперечували цьому твердженню»; «Питання відновлення тексту нижнього рядка наразі лишається відкритим»; «скорочений варіант молитовної формули» |
 | 16 | Літопис 1093 | «знайшли в ріці. І, взявши його, принесли його до Києва»; «положили його в церкві святої Софії коло отця його» |
 | 17 | Патерик 28 | «всі ви у воді помрете із князем вашим»; «повелів зв'язати йому руки і ноги, й камінь на шию повісити, та вкинути у воду» |
 | 18 | Літопис 1097 | «цілували хреста»; «окувавши у дві окови»; «послані Святополком і Давидом, Сновид Ізечевич … і Дмитро»; «збиралися [іти] через Дніпро на Святополка, а Святополк хотів утекти з Києва. Та не дали йому кияни втекти» |
@@ -90,7 +90,7 @@ The numbers are the notes in `draft.md`. Catalogue words come from the Ukrainian
 | Peace inscription (plate 57), deed photograph (224), deed drawing (225) | Viacheslav Korniienko, «Корпус графіті Софії Київської», part VIII, 2018 | CC BY-NC, as the catalogue marks them |
 | Map | Coastline and rivers: Natural Earth. Coordinates: © OpenStreetMap contributors | Public domain; ODbL |
 
-The map shows today's coastline and rivers. Bilhorod is pinned at Bilohorodka on the Irpin, Tmutorokan at Taman, the Stuhna crossing at Trypillia. Zhelian is not pinned, because scholars place it differently.
+The map shows today's coastline and rivers. Bilhorod is pinned at Bilohorodka on the Irpin, Tmutorokan at Taman, the Stuhna crossing at Trypillia. Zhelian is not pinned, because scholars place it differently: record 84 reports Vysotskyi's «на північний захід від Києва», and the index to Makhnovets's translation of the chronicle has «Желянь, р., п. пр. Ірпеня (Ірпіні); нині — Борщагівка» (corpus record `aff8f05d_c0842`).
 
 ## Language checks
 
@@ -99,7 +99,7 @@ Checked with the Sources dictionaries on 22 December 2026.
 | Item | Facet | Status | Tool and evidence |
 | --- | --- | --- | --- |
 | фре́ска, княги́ня, о́трок, протопі́п, не́біж, глаго́лиця, гри́вня | stress | confirmed | `verify_stresses`, ULIF. «Небіж» also allows «небі́ж» |
-| графі́ті, приста́витися | stress | confirmed | `verify_stresses`, trie; ULIF supports «графі́ті» |
+| графі́ті, преста́витися | stress | confirmed | `verify_stresses`, trie; ULIF confirms both |
 | хо́ри (gallery) | stress, meaning | confirmed | СУМ-20 mirror and ВТС: «Відкрита галерея, балкон у верхній частині … в церкві» |
 | ча́ю, from «чаяти» | form, stress, meaning | confirmed, dated | ЕСУМ vol. 1; СУМ-20 mirror «ЧА́ЯТИ, ча́ю, ча́єш, заст.». VESUM lacks the verb |
 | протопоп → протопіп | form | corrected | VESUM and ULIF have «протопіп»; not «протопоп» |
