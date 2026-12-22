@@ -1,8 +1,8 @@
 {
   "schema": "atlas-cards.v1",
-  "generatedAt": "2026-12-22T15:44:28+00:00",
+  "generatedAt": "2026-12-22T16:00:14+00:00",
   "atlasTotalArticles": 27128,
-  "cardCount": 280,
+  "cardCount": 281,
   "cards": {
     "а": {
       "slug": "а",
@@ -363,6 +363,38 @@
         "word": "бере",
         "stressed": "бе́ре",
         "stressVowelIndex": 0
+      }
+    },
+    "берет": {
+      "slug": "берет",
+      "lemma": "берет",
+      "displayHead": "берет",
+      "stressedHeads": [
+        "бере́т"
+      ],
+      "pos": "noun",
+      "cefr": null,
+      "meaning": "Жіночий або чоловічий головний убір з м’якої тканини (або плетений) без окола і козирка. Червоне вино грає у його жилах, берет палає на сонці (Коцюб., II, 1955, 417); Марія, одя...",
+      "meaningSource": "Атлас слів",
+      "heritageClassification": "unknown",
+      "usageBox": null,
+      "sampleForms": [
+        "берет",
+        "берета",
+        "беретові",
+        "берету",
+        "берет",
+        "берета"
+      ],
+      "synonyms": [],
+      "courses": [],
+      "atlasUrl": "https://learn-ukrainian.github.io/lexicon/берет/",
+      "practiceUrl": "https://learn-ukrainian.github.io/practice/?lemmaId=берет",
+      "heritageDrills": [],
+      "stressDrill": {
+        "word": "берет",
+        "stressed": "бере́т",
+        "stressVowelIndex": 1
       }
     },
     "брат": {
@@ -1983,9 +2015,7 @@
       "synonyms": [],
       "courses": [
         "a2 · real-conditionals",
-        "b1 · aspect-past-tense",
-        "folk · istorychni-pisni",
-        "folk · narodne-zhytlo-sadyba-hospodarstvo"
+        "b1 · aspect-past-tense"
       ],
       "atlasUrl": "https://learn-ukrainian.github.io/lexicon/город/",
       "practiceUrl": "https://learn-ukrainian.github.io/practice/?lemmaId=город",
@@ -3142,8 +3172,7 @@
       "synonyms": [],
       "courses": [
         "b2 · synonymy-practice-precision",
-        "bio · raisa-kyrychenko",
-        "folk · narodni-remesla-ta-khudozhni-promysly"
+        "bio · raisa-kyrychenko"
       ],
       "atlasUrl": "https://learn-ukrainian.github.io/lexicon/занепад/",
       "practiceUrl": "https://learn-ukrainian.github.io/practice/?lemmaId=занепад",
@@ -6649,7 +6678,6 @@
       ],
       "synonyms": [],
       "courses": [
-        "folk · narodni-remesla-ta-khudozhni-promysly",
         "b2 · mystetstvo-i-literatura"
       ],
       "atlasUrl": "https://learn-ukrainian.github.io/lexicon/проект/",

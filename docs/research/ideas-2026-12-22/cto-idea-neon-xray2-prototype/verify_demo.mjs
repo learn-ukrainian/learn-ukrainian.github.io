@@ -34,6 +34,8 @@ for (const [name, content] of [
 ]) {
   assert.ok(!/сум-11|sum-11|sum11/i.test(content), `SUM-11 leaked in ${name}`);
 }
+// Retired folk/readings track references must never appear in exported Atlas cards
+assert.ok(!/"folk\s*·|"readings\s*·/i.test(JSON.stringify(atlas)), 'retired folk/readings leaked in atlas-cards.v1.json');
 
 // 2. Screen 1: Check my own text — calques, convergence, Heritage Shield, homograph refusal
 const s1 = exercises.samples.find((s) => s.id === 'sample-office-calques');
@@ -50,6 +52,29 @@ for (let step = 0; step < 20; step += 1) {
   fixed = E.applyFix(fixed, res.findings[0]);
 }
 assert.equal(E.analyzeText(fixed, bundle).findings.length, 0, 'applyFix did not converge to 0 findings');
+
+// Defect class: uninflected fallback replacement — every matched inflected form must
+// produce an inflected grammatical fix (never an infinitive/nominative fallback).
+const inflectedChecks = [
+  ['Він прийняв участь у конкурсі.', 'Він взяв участь у конкурсі.'],
+  ['Вони приймали участь у зустрічі.', 'Вони брали участь у зустрічі.'],
+  ['Включила світло в кімнаті.', 'Увімкнула світло в кімнаті.'],
+  ['Включає комп’ютер зранку.', 'Вмикає комп’ютер зранку.'],
+  ['На міроприємствах було людно.', 'На заходах було людно.'],
+  ['Вона відкрила двері гостям.', 'Вона відчинила двері гостям.'],
+];
+for (const [src, expected] of inflectedChecks) {
+  const res = E.analyzeText(src, bundle);
+  assert.equal(res.findings.length, 1, `expected 1 finding on: ${src}`);
+  assert.equal(res.findings[0].canAutoFix, true, `expected mapped fix on: ${src}`);
+  assert.equal(E.applyFix(src, res.findings[0]), expected, `wrong inflected fix for: ${src}`);
+}
+// And an unmapped form must never fall back to an uninflected lemma
+const unmappedRule = { ...rules.calqueRules[0], defaultFixByForm: {} };
+const unmappedRes = E.analyzeText('міроприємстві', { ...bundle, rules: { ...rules, calqueRules: [unmappedRule] } });
+assert.equal(unmappedRes.findings[0].suggestedFix, null, 'unmapped form must not fall back to uninflected lemma');
+assert.equal(unmappedRes.findings[0].canAutoFix, false);
+assert.equal(E.applyFix('міроприємстві', unmappedRes.findings[0]), 'міроприємстві');
 
 // Sample 2: Real UA-GEC text triggers the exact same shared calque rule
 const s2 = exercises.samples.find((s) => s.id === 'sample-uagec-real');

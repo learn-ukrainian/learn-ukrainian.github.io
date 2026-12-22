@@ -147,7 +147,7 @@
       span.textContent = state.layers.stress ? tok.stressedDisplay : tok.text;
 
       const hints = [];
-      if (tok.finding) hints.push(`Калька → ${tok.finding.suggestedFix}`);
+      if (tok.finding) hints.push(`Калька → ${tok.finding.suggestedFix || tok.finding.nativeLemma}`);
       if (tok.shield) hints.push('Щит спадщини: питоме слово');
       if (tok.stressStatus === 'homograph') hints.push(`Омограф: ${tok.stressVariants.join(' / ')}`);
       if (tok.cefr) hints.push(`CEFR ${tok.cefr}`);
@@ -180,7 +180,7 @@
       <div class="stat-box"><span class="stat-val">${analysis.attestationCounts.atlas_attested}/${wordTotal}</span><span class="stat-lbl">В Атласі</span></div>
     `;
 
-    el('btn-fix-all').disabled = analysis.findings.length === 0;
+    el('btn-fix-all').disabled = !analysis.findings.some((f) => f.canAutoFix);
 
     // Findings panel
     const fHost = el('xray-findings');
@@ -191,9 +191,12 @@
       analysis.findings.forEach((f) => {
         const card = document.createElement('div');
         card.className = `finding-card ${f.severity === 'red' ? 'sev-red' : ''}`;
+        const headLabel = f.suggestedFix
+          ? `«${escapeHtml(f.matchedText)}» → «${escapeHtml(f.suggestedFix)}»`
+          : `«${escapeHtml(f.matchedText)}» → варіанти: ${escapeHtml((f.replacements || [f.nativeLemma]).join(', '))}`;
         card.innerHTML = `
           <div class="finding-head">
-            <strong>«${escapeHtml(f.matchedText)}» → «${escapeHtml(f.suggestedFix)}»</strong>
+            <strong>${headLabel}</strong>
             <span class="tag ${f.severity === 'red' ? 'tag-red' : 'tag-yellow'}">${escapeHtml(f.titleUk)}</span>
           </div>
           <p class="small" style="margin:0 0 0.35rem;">${escapeHtml(f.explanationUk)}</p>
@@ -201,21 +204,23 @@
         `;
         const row = document.createElement('div');
         row.className = 'pill-row';
-        const fixBtn = document.createElement('button');
-        fixBtn.type = 'button';
-        fixBtn.className = 'btn btn-sm btn-primary';
-        fixBtn.textContent = `Виправити на «${f.suggestedFix}»`;
-        fixBtn.addEventListener('click', () => {
-          state.xrayText = E.applyFix(state.xrayText, f);
-          el('xray-input').value = state.xrayText;
-          renderXray();
-        });
+        if (f.canAutoFix && f.suggestedFix) {
+          const fixBtn = document.createElement('button');
+          fixBtn.type = 'button';
+          fixBtn.className = 'btn btn-sm btn-primary';
+          fixBtn.textContent = `Виправити на «${f.suggestedFix}»`;
+          fixBtn.addEventListener('click', () => {
+            state.xrayText = E.applyFix(state.xrayText, f);
+            el('xray-input').value = state.xrayText;
+            renderXray();
+          });
+          row.appendChild(fixBtn);
+        }
         const atlasBtn = document.createElement('button');
         atlasBtn.type = 'button';
         atlasBtn.className = 'btn btn-sm';
         atlasBtn.textContent = `Картка Атласу: ${f.nativeLemma}`;
         atlasBtn.addEventListener('click', () => openAtlasWord(f.nativeSlug || f.nativeLemma));
-        row.appendChild(fixBtn);
         row.appendChild(atlasBtn);
         card.appendChild(row);
         fHost.appendChild(card);
@@ -920,8 +925,9 @@
       let guard = 0;
       while (guard < 30) {
         const res = E.analyzeText(txt, state.bundle);
-        if (!res.findings.length) break;
-        txt = E.applyFix(txt, res.findings[0]);
+        const fixable = res.findings.find((f) => f.canAutoFix && f.suggestedFix);
+        if (!fixable) break;
+        txt = E.applyFix(txt, fixable);
         guard += 1;
       }
       state.xrayText = txt;

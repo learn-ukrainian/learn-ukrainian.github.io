@@ -83,10 +83,7 @@
       while ((m = re.exec(text)) !== null) {
         const matched = m[0];
         const key = normKey(matched);
-        const mappedFix =
-          (rule.defaultFixByForm && rule.defaultFixByForm[key]) ||
-          (rule.replacements && rule.replacements[0]) ||
-          rule.nativeLemma;
+        const mappedFix = (rule.defaultFixByForm && rule.defaultFixByForm[key]) || null;
         findings.push({
           id: `${rule.id}@${m.index}`,
           ruleId: rule.id,
@@ -96,7 +93,8 @@
           matchedText: matched,
           start: m.index,
           end: m.index + matched.length,
-          suggestedFix: preserveCase(matched, mappedFix),
+          suggestedFix: mappedFix ? preserveCase(matched, mappedFix) : null,
+          canAutoFix: Boolean(mappedFix),
           replacements: rule.replacements || [],
           nativeLemma: rule.nativeLemma,
           nativeSlug: rule.nativeSlug,
@@ -207,7 +205,9 @@
   }
 
   function applyFix(text, finding, customReplacement) {
-    const rep = customReplacement ? preserveCase(finding.matchedText, customReplacement) : finding.suggestedFix;
+    const raw = customReplacement || finding.suggestedFix;
+    if (!raw) return text;
+    const rep = preserveCase(finding.matchedText, raw);
     return text.slice(0, finding.start) + rep + text.slice(finding.end);
   }
 

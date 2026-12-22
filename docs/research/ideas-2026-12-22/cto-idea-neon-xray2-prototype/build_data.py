@@ -452,13 +452,18 @@ def build_rules(
             "scope": "lemma",
             "severity": "red",
             "headword": "міроприємство",
-            "pattern": rf"{wb_l}міроприємств[а-яіїєґ']*{wb_r}",
-            "replacements": ["захід", "заході", "подія"],
+            "pattern": rf"{wb_l}міроприємств(?:о|а|у|ом|і|ам|ами|ах)?{wb_r}",
+            "replacements": ["захід", "подія"],
             "defaultFixByForm": {
                 "міроприємство": "захід",
-                "міроприємстві": "заході",
                 "міроприємства": "заходи",
+                "міроприємству": "заходу",
+                "міроприємством": "заходом",
+                "міроприємстві": "заході",
                 "міроприємств": "заходів",
+                "міроприємствам": "заходам",
+                "міроприємствами": "заходами",
+                "міроприємствах": "заходах",
             },
             "nativeLemma": "захід",
             "nativeSlug": "захід",
@@ -474,9 +479,19 @@ def build_rules(
             "replacements": ["брати участь", "взяти участь"],
             "defaultFixByForm": {
                 "приймати участь": "брати участь",
-                "прийняти участь": "взяти участь",
                 "приймаю участь": "беру участь",
+                "приймаєш участь": "береш участь",
                 "приймає участь": "бере участь",
+                "приймаємо участь": "беремо участь",
+                "приймаєте участь": "берете участь",
+                "приймають участь": "беруть участь",
+                "приймав участь": "брав участь",
+                "приймала участь": "брала участь",
+                "приймали участь": "брали участь",
+                "прийняти участь": "взяти участь",
+                "прийняв участь": "взяв участь",
+                "прийняла участь": "взяла участь",
+                "прийняли участь": "взяли участь",
             },
             "nativeLemma": "брати",
             "nativeSlug": "брати",
@@ -489,12 +504,13 @@ def build_rules(
             "severity": "red",
             "headword": "співпадати",
             "pattern": rf"{wb_l}співпада(?:ти|є|ють|в|ла|ли){wb_r}",
-            "replacements": ["збігатися", "збігаються", "збігається"],
+            "replacements": ["збігатися"],
             "defaultFixByForm": {
                 "співпадати": "збігатися",
                 "співпадає": "збігається",
                 "співпадають": "збігаються",
                 "співпадав": "збігався",
+                "співпадала": "збігалася",
                 "співпадали": "збігалися",
             },
             "nativeLemma": "збігатися",
@@ -508,13 +524,16 @@ def build_rules(
             "severity": "yellow",
             "headword": "вірний",
             "pattern": rf"{wb_l}вірн(?:а|е|ий|і|у|ого|им|их){wb_r}(?=\s+(?:відповід|рішенн|варіант|шлях|крок|висновок))",
-            "replacements": ["правильна", "правильне", "правильний", "слушна"],
+            "replacements": ["правильний", "слушний"],
             "defaultFixByForm": {
                 "вірна": "правильна",
                 "вірне": "правильне",
                 "вірний": "правильний",
                 "вірні": "правильні",
                 "вірну": "правильну",
+                "вірного": "правильного",
+                "вірним": "правильним",
+                "вірних": "правильних",
             },
             "nativeLemma": "правильний",
             "nativeSlug": "правильний",
@@ -527,7 +546,7 @@ def build_rules(
             "severity": "yellow",
             "headword": "відкривати",
             "pattern": rf"{wb_l}відкри(?:ти|йте|й|ває|вати|в|ла|ли){wb_r}(?=\s+(?:двер|вікн|кватирк|ворот|брам))",
-            "replacements": ["відчинити", "відчиніть", "відчиняти"],
+            "replacements": ["відчинити", "відчиняти"],
             "defaultFixByForm": {
                 "відкрити": "відчинити",
                 "відкрийте": "відчиніть",
@@ -536,6 +555,7 @@ def build_rules(
                 "відкривати": "відчиняти",
                 "відкрив": "відчинив",
                 "відкрила": "відчинила",
+                "відкрили": "відчинили",
             },
             "nativeLemma": "відчиняти",
             "nativeSlug": "відчиняти",
@@ -548,13 +568,15 @@ def build_rules(
             "severity": "yellow",
             "headword": "включити",
             "pattern": rf"{wb_l}включ(?:ити|іть|и|ає|ати|ив|ила){wb_r}(?=\s+(?:світл|ламп|телевізор|комп|радіо|прилад|чайник|музик))",
-            "replacements": ["увімкнути", "увімкніть", "вмикати"],
+            "replacements": ["увімкнути", "вмикати"],
             "defaultFixByForm": {
                 "включити": "увімкнути",
                 "включіть": "увімкніть",
                 "включи": "увімкни",
+                "включає": "вмикає",
                 "включати": "вмикати",
                 "включив": "увімкнув",
+                "включила": "увімкнула",
             },
             "nativeLemma": "увімкнути",
             "nativeSlug": "увімкнути",
@@ -572,6 +594,7 @@ def build_rules(
                 "відношення": "ставлення",
                 "відношенням": "ставленням",
                 "відношенню": "ставленню",
+                "відношенні": "ставленні",
             },
             "nativeLemma": "ставлення",
             "nativeSlug": "ставлення",
@@ -601,7 +624,7 @@ def build_rules(
             "severity": "yellow",
             "headword": "рахувати",
             "pattern": rf"{wb_l}раху(?:ю|єш|є|ємо|єте|ють){wb_r}(?=,\s*що{wb_r})",
-            "replacements": ["вважаю", "вважає", "вважаємо"],
+            "replacements": ["вважати"],
             "defaultFixByForm": {
                 "рахую": "вважаю",
                 "рахуєш": "вважаєш",
@@ -620,7 +643,7 @@ def build_rules(
             "scope": "sense",
             "severity": "yellow",
             "headword": "пара",
-            "pattern": rf"{wb_l}пар(?:у|и|ою){wb_r}(?=\s+(?:рок|хвилин|годин|днів|тижн|місяц|слів))",
+            "pattern": rf"{wb_l}пар(?:у|и){wb_r}(?=\s+(?:рок|хвилин|годин|днів|тижн|місяц|слів))",
             "replacements": ["кілька", "декілька"],
             "defaultFixByForm": {
                 "пару": "кілька",
@@ -1006,13 +1029,18 @@ def build_forms_and_atlas(
         ).fetchall()
         sample_forms = [r["word_form"] for r in v_forms]
 
-        # Extract course appearances
+        # Extract active course appearances (skip retired folk/readings tracks)
+        retired_tracks = {"folk", "readings"}
         course_usage = payload.get("course_usage") if isinstance(payload.get("course_usage"), list) else []
         courses = []
-        for cu in course_usage[:4]:
+        for cu in course_usage:
+            if len(courses) >= 4:
+                break
             if isinstance(cu, dict):
-                lvl = cu.get("level") or cu.get("track") or ""
-                mod = cu.get("module") or cu.get("slug") or cu.get("title") or ""
+                lvl = str(cu.get("level") or cu.get("track") or "").strip()
+                mod = str(cu.get("module") or cu.get("slug") or cu.get("title") or "").strip()
+                if lvl.lower() in retired_tracks or mod.lower().startswith(("folk", "readings")):
+                    continue
                 if lvl or mod:
                     courses.append(f"{lvl} · {mod}".strip(" ·"))
 
