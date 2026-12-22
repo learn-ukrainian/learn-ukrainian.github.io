@@ -1,78 +1,87 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { expect, test } from 'vitest';
-import index from '../../src/data/sophia-names/index.json';
 import Page from '../../src/pages/sophia-names/index.astro';
 import TrailPostShell from '../../src/trail-post/shell/TrailPostShell.astro';
 import {
-  dates, inscriptions, isUnsure, languageTag, nearby, normalize, order, spellings, wallWord, type Names, type Records,
+  dates, dative, inscriptions, isUnsure, languageTag, pick, queries, tidy, type Inscription,
 } from '../../src/pages/sophia-names/_names';
 
-const names = index.names as Names;
-const records = index.records as unknown as Records;
-const known = spellings(names);
+// Made-up records: the portal's texts must not be stored in this repository.
+let id = 0;
+const made = (translation: string, more: Partial<Inscription> = {}): Inscription => ({
+  id: ++id, title: '0', first: 1100, last: 1200, panel: '0', genres: [], reading: '', translation, english: '',
+  language: 'und', photo: '', ...more,
+});
+const finds = (name: string, translation: string) => pick([made(translation)], tidy(name)).length === 1;
 
 // The policy every Trail Post page had before this page could add origins.
 const SHARED_POLICY =
   "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://learn-ukrainian.goatcounter.com; font-src 'self'; connect-src 'self' https://learn-ukrainian.goatcounter.com; object-src 'none'; base-uri 'self';";
 const policyTag = (policy: string) => `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
 
-test('defect class: a visitor name in another alphabet, case or apostrophe finds nothing', () => {
-  for (const [typed, name] of [
-    ['John', 'Іван'], [' олена ', 'Олена'], ['Іва́н', 'Іван'], ['Дем’ян', "Дем'ян"], ['Ганна', 'Анна (Ганна)'],
-    ['Oksana', 'Ксенія (Оксана)'], ['MARK', 'Марко'],
+test('defect class: case, stress mark, apostrophe or stray symbols in a typed name lose the inscription', () => {
+  expect([' оЛЕНА ', 'Іва́н', "Дем'ян", 'Марко.*(', 'JOHN', '!'].map(tidy)).toEqual([
+    'Олена', 'Іван', 'Дем’ян', 'Марко', 'John', '',
+  ]);
+});
+
+test('defect class: a name in another case form is not found', () => {
+  expect(queries('Марко')).toEqual(['Марк']);
+  expect(queries('Федір')).toEqual(['Федір', 'Федор']);
+  expect(queries('Mark')).toEqual(['Mark']);
+  for (const [name, text] of [
+    ['Марко', 'Приклад для Марка'], ['Олена', 'Приклад про Олену'], ['Федір', 'Приклад Федора'],
+    ['Андрій', 'Приклад Андрієві'], ['Ілля', 'Приклад Іллі'], ['Марія', 'Приклад Марії'], ['Іван', 'Іван-Приклад'],
   ]) {
-    expect(known.get(normalize(typed)), typed).toBe(name);
+    expect(finds(name, text), `${name}: ${text}`).toBe(true);
   }
-  expect(nearby('Зенон', known)).toContain('Захар');
+  expect(pick([made('', { english: 'An example for Mark.' })], 'Mark')).toHaveLength(1);
+});
+
+test('defect class: a surname, a longer name or a hit in a comment is shown as the visitor’s name', () => {
+  for (const text of ['Приклад Маркович', 'Приклад Марків', 'Приклад Маркіян', 'маркований приклад', '']) {
+    expect(finds('Марко', text), text).toBe(false);
+  }
 });
 
 test('defect class: a saint is shown as a visitor', () => {
-  // Captions and prayers to saints that an earlier index listed as people.
-  for (const id of [179, 181, 183, 501, 730, 1095, 2067, 2068, 2811, 3208, 4076, 4187, 4251]) {
-    expect(records, String(id)).not.toHaveProperty(String(id));
+  for (const text of [
+    'Святий Миколо, приклад', 'на день Миколи', 'святих Прикладу та Миколи', 'апостола {Миколи}',
+  ]) {
+    expect(finds('Микола', text), text).toBe(false);
   }
-  // Records that name both a saint and a person keep only the person.
-  expect(names['Микола'].ids).not.toContain(4181);
-  expect(names['Петро'].ids).toContain(4181);
-  expect(names['Іван'].ids).not.toContain(2183);
-  expect(names['Йона'].ids).toContain(2183);
+  expect(pick([made('Микола', { genres: ['Signature'] }), made('Микола', { genres: ['Theonym'] })], 'Микола')).toEqual([]);
+  expect(pick([made('', { english: 'of the martyrs Example and John' })], 'John')).toEqual([]);
+  // A record that names both a saint and a person stays, for the person.
+  expect(finds('Микола', 'Святий Миколо, пом’яни Миколу')).toBe(true);
 });
 
-test('defect class: portal texts or image addresses leak into the repository', () => {
-  for (const [id, facts] of Object.entries(records)) {
-    expect(facts, id).toHaveLength(3);
-    expect(facts[2], id).toMatch(/^[\w.-]+$/);
-    expect(facts[2] in index.panels, id).toBe(true);
-  }
-  expect(Object.keys(index).sort()).toEqual(['names', 'panels', 'records']);
-  expect(JSON.stringify(index)).not.toMatch(/https?:|<p>|Господи/);
+test('defect class: the dative box shows a word that is not this name’s dative', () => {
+  const mark = made('Поможи рабу своєму Маркови', { reading: 'прикладъ раб(оу) своемоу Ма[рк]ови, далѣ' });
+  expect(dative(mark, 'Марко')).toEqual({ wall: 'Маркови', modern: 'Маркові' });
+  expect(dative(mark, 'Mark')).toEqual({ wall: 'Маркови', modern: 'Маркові' });
+  expect(dative(mark, 'Петро')).toBeNull();
+  // The scholars corrected more than the ending, so "this is how we write it now" would be false.
+  expect(dative({ ...mark, reading: 'рабоу своємоу Мраькови' }, 'Марко')).toBeNull();
+  expect(dative({ ...mark, translation: 'Поможи рабу своєму Марку' }, 'Марко')).toBeNull();
+  expect(dative(made('рабу своєму Іванові', { reading: 'рабоу своемоу Иванови' }), 'Іван')?.modern).toBe('Іванові');
 });
 
-test('defect class: the dative box appears on a record that does not belong to the name', () => {
-  for (const [name, entry] of Object.entries(names)) {
-    for (const id of entry.ids) expect(records, name).toHaveProperty(String(id));
-    if (!entry.dative) continue;
-    expect(entry.dative, name).toMatch(/[оеє]ві$/);
-    expect(entry.ids, name).toEqual(expect.arrayContaining(entry.ending!));
-    expect(entry.ending, name).toContain(order(entry, records)[0]);
-  }
-});
-
-test('defect class: editors’ brackets hide the name or its ending on the wall', () => {
-  expect(wallWord('прикладъ раб(оу) своемоу Ма[рк]ови, далѣ')).toBe('Маркови');
-  expect(wallWord('прикладъ рабоу своємоу Пєтро/в/ви')).toBe('Пєтровви');
-  expect(wallWord('Марко')).toBe('');
+test('defect class: a double answer, a wrong order or a missing year breaks the list', () => {
+  const old = made('Марко', { first: 1050 });
+  const unknown = made('Марко', { first: null });
+  const living = made('рабу своєму Маркові', { first: 1300, reading: 'рабу своему Маркови' });
+  expect(pick([unknown, old, living, { ...old }], 'Марко').map((one) => one.id)).toEqual([living.id, old.id, unknown.id]);
 });
 
 test('defect class: counts, dates and doubtful readings are misreported', () => {
   expect([1, 2, 5, 11, 21, 138].map(inscriptions)).toEqual([
     '1 напис', '2 написи', '5 написів', '11 написів', '21 напис', '138 написів',
   ]);
-  expect([dates([1019, 1019, '']), dates([1175, 1315, '']), dates([1025, null, ''])]).toEqual([
-    '1019', '1175–1315', 'від 1025',
-  ]);
+  expect([[1019, 1019], [1175, 1315], [1025, null], [1300, 13015], [1600, 1597], [null, null]].map(([first, last]) =>
+    dates({ first, last }))).toEqual(['1019', '1175–1315', 'від 1025', 'від 1300', 'від 1600', 'невідомо']);
   expect(['Валентин (?)', 'Станіслав/Стефан', 'Марко'].map(isUnsure)).toEqual([true, true, false]);
   expect([languageTag('https://iso639-3.sil.org/code/chu'), languageTag(null)]).toEqual(['cu', 'und']);
 });
@@ -92,6 +101,13 @@ test('defect class: portal origins widen the policy of other pages, or this page
     ),
   );
   expect(page).toContain('<meta name="robots" content="noindex">');
+});
+
+test('defect class: a copy of the portal’s data comes back into the repository or the page', async () => {
+  expect(existsSync('src/data/sophia-names')).toBe(false);
+  const page = await (await AstroContainer.create()).renderToString(Page);
+  // No record number, wall panel or inscription is in the page before the portal answers.
+  expect(page).not.toMatch(/inscriptions\/id\/\d|\d{3}-\d{2}|Господи|раб[уа] /);
 });
 
 test('defect class: the hidden page is listed in the sitemap', () => {

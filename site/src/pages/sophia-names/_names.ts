@@ -1,49 +1,72 @@
-/** Search and display rules for the Saint Sophia names page. The index comes from scripts/sophia_names. */
+/** Search and display rules for the Saint Sophia names page. Every inscription comes live from the portal. */
 
-export interface NameEntry {
-  ids: number[];
-  aliases: string[];
-  woman?: boolean;
-  /** Modern dative in -ові/-еві, with the records where the wall shows the same ending. */
-  dative?: string;
-  ending?: number[];
-}
-/** First year, last year or null, wall panel. */
-export type RecordFacts = [number, number | null, string];
-export type Names = Record<string, NameEntry>;
-export type Records = Record<string, RecordFacts>;
-
-export const normalize = (value: string) =>
-  value.normalize('NFD').replace(/\u0301/g, '').normalize('NFC').trim().toLowerCase().replace(/[’ʼ`´]/g, "'");
-
-/** Every spelling a visitor may type, mapped to the name in the index. */
-export function spellings(names: Names): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const [name, entry] of Object.entries(names)) for (const alias of entry.aliases) map.set(alias, name);
-  // «Анна (Ганна)» answers to both; a name itself always wins over another name's alias.
-  for (const name of Object.keys(names)) for (const part of name.split(/[ ()]+/)) if (part) map.set(normalize(part), name);
-  for (const name of Object.keys(names)) map.set(normalize(name), name);
-  return map;
+/** One inscription from the portal's search, with the HTML removed from its texts. */
+export interface Inscription {
+  id: number;
+  title: string;
+  first: number | null;
+  last: number | null;
+  panel: string;
+  genres: string[];
+  reading: string;
+  translation: string;
+  english: string;
+  language: string;
+  photo: string;
+  drawing?: string;
 }
 
-/** Names with a spelling that starts with the same letter, for a visitor whose name is missing. */
-export function nearby(typed: string, known: Map<string, string>): string[] {
-  const letter = normalize(typed)[0];
-  return [...new Set([...known].filter(([spelling]) => spelling[0] === letter).map(([, name]) => name))].slice(0, 8);
+/** The typed name as the portal writes names: a capital first, a curly apostrophe, no stress mark. */
+export function tidy(typed: string): string {
+  const name = typed
+    .normalize('NFD').replace(/\u0301/g, '').normalize('NFC')
+    .replace(/['ʼ`´]/g, '’').replace(/[^\p{L}’ -]/gu, '').trim().toLowerCase();
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
-/** Records with the living dative first, then the oldest. */
-export function order(entry: NameEntry, records: Records): number[] {
-  const living = new Set(entry.ending);
-  return [...entry.ids].sort(
-    (a, b) =>
-      Number(living.has(b)) - Number(living.has(a)) ||
-      records[a][0] - records[b][0],
-  );
+const isLatin = (name: string) => /\p{Script=Latin}/u.test(name);
+
+/** What to ask the portal: its search matches parts of words, so «Олен» also finds «Олену». */
+export function queries(name: string): string[] {
+  if (isLatin(name)) return [name];
+  const stem = name.length > 3 ? name.replace(/[аеєиіїоуюяьй]$/, '') : name;
+  // Федір, Федора: the vowel changes when an ending opens the syllable.
+  return [...new Set([stem, stem.replace(/і(?=[^аеєиіїоуюяьй]$)/, 'о')])];
 }
 
-export function dates([first, last]: RecordFacts): string {
-  if (last === null) return `від ${first}`;
+const HOLY = /(?<!\p{L})(?:(?:св\.|свят\S*|апостол\S*|архангел\S*|пророк\S*|мученик\S*|saints?|st\.?|holy|martyrs?|apostles?|archangels?|prophets?)(?:\s+\S+\s+[{(]?(?:та|і|й|and)[})]?)?|день)\s*[{([]?\s*$/iu;
+
+/** Finds a name in any case form, but not a surname made from it and not a saint. */
+function names(name: string, text: string): boolean {
+  const ending = isLatin(name) ? '' : '(?:[аяойьуюиії]|[оеє]м|[оеє]ю|[оеє]в[иі])?';
+  const word = new RegExp(`(?<![\\p{L}’-])(?:${queries(name).join('|')})${ending}(?![\\p{L}’])`, 'gu');
+  return [...text.matchAll(word)].some(({ index }) => !HOLY.test(text.slice(0, index)));
+}
+
+/**
+ * The living dative: the name after "servant his" on the wall and in Ukrainian today.
+ * Shown only when nothing but the letter и has changed.
+ */
+export function dative({ reading, translation }: Inscription, name: string): { wall: string; modern: string } | null {
+  const wall = reading.replace(/[[\](){}<>?|/]/g, '').match(/раб\S*\s+(?:с?во[єеѥ]\S*|тво[єеѥ]\S*),?\s+([^\s.,]+)/i)?.[1] ?? '';
+  const modern = (translation.match(/рабу\s+(?:с?во|тво)\S+\s+(\p{Lu}\p{L}*[оеє]в[иі])(?!\p{L})/u)?.[1] ?? '').replace(/и$/, 'і');
+  if (!modern || wall.toLowerCase().replace(/^и|и$/g, 'і') !== modern.toLowerCase()) return null;
+  return isLatin(name) || names(name, modern) ? { wall, modern } : null;
+}
+
+/** The inscriptions that name this person: the living dative first, then the oldest. */
+export function pick(found: Inscription[], name: string): Inscription[] {
+  const text = (one: Inscription) => (isLatin(name) ? one.english : one.translation);
+  return [...new Map(found.map((one) => [one.id, one])).values()]
+    // The portal marks captions of painted saints with these two genres.
+    .filter((one) => !one.genres.some((genre) => genre === 'Signature' || genre === 'Theonym') && names(name, text(one)))
+    .sort((a, b) => Number(!dative(a, name)) - Number(!dative(b, name)) || (a.first ?? 9999) - (b.first ?? 9999));
+}
+
+export function dates({ first, last }: Pick<Inscription, 'first' | 'last'>): string {
+  if (first === null) return 'невідомо';
+  // One record on the portal ends in the year 13015.
+  if (last === null || last < first || last > 2100) return `від ${first}`;
   return first === last ? `${first}` : `${first}–${last}`;
 }
 
@@ -55,12 +78,6 @@ export function inscriptions(count: number): string {
 /** The portal's font keeps some old letters in the private-use area. */
 export const oldLetters = (value: string) =>
   value.normalize('NFC').replace(/\ue026/g, 'Ѳ').replace(/\ue027/g, 'ѳ').replace(/\ue02f/g, 'ꙗ');
-
-/** The name after "servant his" in the scholarly reading, without the editors' brackets. */
-export function wallWord(reading: string): string {
-  const plain = reading.replace(/[[\](){}<>?|/]/g, '');
-  return plain.match(/раб\S*\s+(?:с?во[єеѥ]\S*|тво[єеѥ]\S*),?\s+([^\s.,]+)/i)?.[1] ?? '';
-}
 
 /** The translation offers two readings or marks one with (?). */
 export const isUnsure = (translation: string) => /\(\?\)|\p{L}\s?\/\s?\p{L}/u.test(translation);
