@@ -86,9 +86,13 @@ The numbers are the notes in `draft.md`. Catalogue words come from the Ukrainian
 
 | Picture | Credit | Licence |
 | --- | --- | --- |
-| Deed and Saint Onuphrius, colour | Saint Sophia of Kyiv National Reserve and the University of Gothenburg, panel 118-02, 2024–2025 | Linked from the catalogue. The licence of these new images still has to be confirmed before publication |
-| Peace inscription (plate 57), deed photograph (224), deed drawing (225) | Viacheslav Korniienko, «Корпус графіті Софії Київської», part VIII, 2018 | CC BY-NC, as the catalogue marks them |
+| Saint Onuphrius, colour | Google Art Project, [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:St._Onuphrius_-_Google_Art_Project.jpg). It shows the fresco of panel 118-02: I compared the two photographs | Public domain, as the Commons file page marks it |
+| Peace inscription (plate 57), deed photograph (224), deed drawing (225) | Viacheslav Korniienko, «Корпус графіті Софії Київської», part VIII, 2018 | CC BY-NC: the field `type_of_license` of each image in catalogue records [84](https://saintsophia.dh.gu.se/api/inscriptions/inscription/84/?depth=1) and [88](https://saintsophia.dh.gu.se/api/inscriptions/inscription/88/?depth=1) |
 | Map | Coastline and rivers: Natural Earth. Coordinates: © OpenStreetMap contributors | Public domain; ODbL |
+
+The catalogue's own new photographs (2024–2025) are not used. On 22 December 2026 neither their image records, nor the portal, nor the project pages of the University of Gothenburg that I read gave a licence for them. The lesson only links to the panel.
+
+The deed plates (224, 225) lie on their side in the catalogue. The page has to turn them a quarter clockwise.
 
 The map shows today's coastline and rivers. Bilhorod is pinned at Bilohorodka on the Irpin, Tmutorokan at Taman, the Stuhna crossing at Trypillia. Zhelian is not pinned, because scholars place it differently: record 84 reports Vysotskyi's «на північний захід від Києва», and the index to Makhnovets's translation of the chronicle has «Желянь, р., п. пр. Ірпеня (Ірпіні); нині — Борщагівка» (corpus record `aff8f05d_c0842`).
 
@@ -98,7 +102,7 @@ Checked with the Sources dictionaries on 22 December 2026.
 
 | Item | Facet | Status | Tool and evidence |
 | --- | --- | --- | --- |
-| фре́ска, княги́ня, о́трок, протопі́п, не́біж, глаго́лиця, гри́вня | stress | confirmed | `verify_stresses`, ULIF. «Небіж» also allows «небі́ж» |
+| фре́ска, княги́ня, о́трок, протопі́п, не́біж, на́ва, глаго́лиця, гри́вня | stress | confirmed | `verify_stresses`, ULIF. «Небіж» also allows «небі́ж» |
 | графі́ті, преста́витися | stress | confirmed | `verify_stresses`, trie; ULIF confirms both |
 | хо́ри (gallery) | stress, meaning | confirmed | СУМ-20 mirror and ВТС: «Відкрита галерея, балкон у верхній частині … в церкві» |
 | ча́ю, from «чаяти» | form, stress, meaning | confirmed, dated | ЕСУМ vol. 1; СУМ-20 mirror «ЧА́ЯТИ, ча́ю, ча́єш, заст.». VESUM lacks the verb |
