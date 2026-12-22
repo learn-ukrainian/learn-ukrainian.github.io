@@ -32,7 +32,7 @@ test('unpublished Olha cannot leak through the series, page, export or image rou
   }
 });
 
-test('the reader and Markdown preserve the checked story and pair every passage with its own note', async () => {
+test('the reader and Markdown keep passage notes and independent world event citations attached', async () => {
   validateReferences(story);
   const container = await AstroContainer.create();
   const html = await container.renderToString(PersonPage, { props: { story } });
@@ -64,6 +64,19 @@ test('the reader and Markdown preserve the checked story and pair every passage 
       expect(plain).toContain(text);
     }
     expect(plain).toContain(note);
+  }
+
+  const events = doc.querySelectorAll('#world li');
+  const exported = markdown.split('## Тим часом у світі')[1].split('\n## ')[0];
+  const context = [...draft.matchAll(/^- (\*\*(\d{3})\.\*\* .+\]\((https:\/\/[^)]+)\)\.)$/gm)];
+  expect(context.map(([, , year]) => year)).toEqual(['960', '962', '966']);
+  expect(events).toHaveLength(context.length);
+  for (const [i, [, line, , url]] of context.entries()) {
+    expect(events[i].textContent).toBe(
+      line.replaceAll('**', '').replace(/\[([^\]]+)\]\([^)]+\)/, '$1'),
+    );
+    expect(events[i].querySelector('a')?.getAttribute('href')).toBe(url);
+    expect(exported).toContain(line);
   }
 });
 

@@ -123,3 +123,13 @@ The four new page elements most likely to change a reading have these checks.
 - **Map.** The [Canadian Institute of Ukrainian Studies](https://www.encyclopediaofukraine.com/pages/K/O/Korosten.htm) identifies present-day Korosten on the Uzh with Iskorosten. The map locates the town, leaving the burial site unspecified. The Kyiv baptism is a possibility. The date of the audience follows Hrushevskyi.
 - **Words.** The ten entries use УЛІФ records 237718, 65845, 57303, 141370, 238824, 227602, 170933, 183744, 48599 and 257150 in page order. The monosyllable at 19 needs no accent. The conditional reading of the form at 23 is a plural noun. The [historical sense of dependent people](https://www.encyclopediaofukraine.com/pages/C/H/CheliadIT.htm) matters at 40. The page distinguishes УЛІФ, СУМ-20 mirror entries, ВТС and historical sources.
 - **Pictures.** The Commons file descriptions credit [Xsandriel](https://commons.wikimedia.org/wiki/File:Monument_to_Olga_of_Kyiv.jpg) under CC BY-SA 4.0 and [Oksana Makarenko](https://commons.wikimedia.org/wiki/File:Korosten_park-Olga.JPG) under CC BY-SA 3.0. The [reproduction of the audience](https://commons.wikimedia.org/wiki/File:Reception_by_Emperor_Constantine_Porphyrogenitus_of_Princess_Olga_and_her_entourage.jpg) carries CC BY-SA 4.0. The page credits Skylitzes as the chronicler, leaving the illustrator unnamed. Each image links to its file and licence.
+
+## Revision for the comparison page
+
+The world events section follows the three-entry format of the Danylo biography. Each item has its own link in both editions. The dates come from the Ukrainian textbook *Всесвітня історія*, grade 7 (2020).
+
+| Year | Source and limit of the claim |
+| --- | --- |
+| 960 | [§ 23, part 4](https://uahistory.co/pidruchniki/gisem-2020-world-history-7-class/21.php) dates the Song dynasty to 960–1279. The entry dates the start of its rule and leaves the timing of reunification open. |
+| 962 | [§ 14, part 2](https://uahistory.co/pidruchniki/gisem-2020-world-history-7-class/14.php) places Otto I’s imperial coronation in Rome on 2 February. He is still king in the account for 959 at paragraph 32. |
+| 966 | [§§ 19–20, Poland](https://uahistory.co/pidruchniki/gisem-2020-world-history-7-class/18.php) dates Mieszko I’s acceptance of Christianity in the Western rite. The text limits the claim to the prince. |
