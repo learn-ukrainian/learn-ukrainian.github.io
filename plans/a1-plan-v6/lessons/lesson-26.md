@@ -99,7 +99,7 @@ Suggested activity types — `match-up`, `order`, `quiz`. Writer chooses the bes
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Read the clock · 8** — The first four hours, then the same hours with ten minutes added.
 - **Now or later · 6** — Котра година? or О котрій годині? for a clock or a listing.

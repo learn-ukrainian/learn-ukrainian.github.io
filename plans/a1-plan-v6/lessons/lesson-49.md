@@ -124,7 +124,7 @@ Suggested activity types — `quiz`, `error-correction`, `order`. Writer chooses
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Choose the money word · 8** — гривня, гривні or гривень after a taught number.
 - **Hear the total · 6** — Tens and units by ear, written as digits.

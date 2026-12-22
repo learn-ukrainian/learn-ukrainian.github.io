@@ -90,7 +90,7 @@ Suggested activity types — `phrase-table`, `group-sort`, `quiz`. Writer choose
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Name or manner · 6** — українська or українською in the two taught frames.
 - **Which question word · 4** — який, яка, яке and які with known labels.

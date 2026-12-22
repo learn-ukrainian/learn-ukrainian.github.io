@@ -128,7 +128,7 @@ Suggested activity types — `order`, `fill-in`, `match-up`. Writer chooses the 
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Person and verb · 6** — One form of бути in the future for each person, out of order.
 - **Yesterday, today or tomorrow · 6** — Place each heard line on the strip.

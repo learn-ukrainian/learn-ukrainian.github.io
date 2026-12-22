@@ -75,7 +75,7 @@ Suggested activity types — `divide-words`, `count-syllables`, `observe`, `matc
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Count the beats · 5** — One tap for each vowel in the five words.
 - **Break the line · 4** — вода, небо and поле over two lines, with дім kept whole.

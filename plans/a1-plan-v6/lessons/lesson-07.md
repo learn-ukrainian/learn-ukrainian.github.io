@@ -92,7 +92,7 @@ Suggested activity types — `order`, `phrase-table`, `match-up`, `quiz`. Writer
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Choose the reply · 6** — One heard line, two possible answers.
 - **Put in order · 3** — The name exchange with its turns shuffled and Остап and Соломія changing places.

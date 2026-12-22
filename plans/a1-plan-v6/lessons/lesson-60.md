@@ -135,7 +135,7 @@ Suggested activity types — `group-sort`, `match-up`, `fill-in`. Writer chooses
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Match the ending · 9** — The first three ordinals with день, зустріч and число.
 - **Name or date · 6** — перше число on the calendar against першого числа in an answer.

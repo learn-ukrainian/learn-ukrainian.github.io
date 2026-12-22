@@ -104,9 +104,9 @@ Suggested activity types — `phrase-table`, `order`, `fill-in`. Writer chooses 
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Order the drink · 5** — Дайте, будь ласка with воду, каву, чай, сік and какао.
+- **Order the drink · 5** — Дайте, будь ласка with воду, каву, чай and сік, then with какао from a given card.
 - **Hungry or cold · 6** — голодний, голодна or холодний for a person or a drink.
 - **Choose the reply · 5** — A thirsty or hungry customer. Send them to the right place.
 - **Translate · 6** — Three lines into English and three back into Ukrainian.

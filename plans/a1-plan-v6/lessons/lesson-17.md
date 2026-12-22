@@ -88,7 +88,7 @@ Suggested activity types — `group-sort`, `fill-in`, `true-false`. Writer choos
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 25 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 25 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Choose the year word · 8** — рік, роки or років after numbers from the taught bank.
 - **Hear the number · 8** — Numbers from 11 to 20, matched to digits.

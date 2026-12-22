@@ -120,7 +120,7 @@ Suggested activity types — `order`, `match-up`, `error-correction`. Writer cho
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Moving or still · 8** — на стіл, у кімнату, у місто and на місце, each with its resting partner.
 - **Correct the caption · 4** — The picture shows a hand in motion or an object at rest.

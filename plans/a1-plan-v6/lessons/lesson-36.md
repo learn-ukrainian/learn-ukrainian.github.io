@@ -111,7 +111,7 @@ Suggested activity types — `match-up`, `quiz`, `fill-in`. Writer chooses the b
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Label to answer · 8** — The eight printed form labels, each matched to a fictional answer.
 - **Birth, home or origin · 5** — Put each place in the right field.

@@ -99,11 +99,11 @@ Suggested activity types — `match-up`, `quiz`, `order`. Writer chooses the bes
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Order the dish · 4** — Я хочу with борщ, суп, кашу and рагу.
+- **Order the dish · 4** — Я хочу with борщ, суп and кашу, then with рагу from a given card.
 - **Set the table · 4** — Request ложку or виделку for each incomplete tray.
-- **Say it is good · 4** — смачний, смачна or смачне with four dishes.
+- **Say it is good · 4** — Choose from the given forms смачний, смачна and смачне for four dishes.
 - **Match the word · 4** — посуд, страва, склянка and чашка to English.
 - **Translate · 6** — Three lines into English and three back into Ukrainian.
 

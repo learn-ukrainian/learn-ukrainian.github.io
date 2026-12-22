@@ -94,10 +94,10 @@ Suggested activity types — `group-sort`, `fill-in`, `unjumble`. Writer chooses
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Person and verb · 6** — One form of працювати for each person, out of order.
-- **Pair the roles · 6** — друг, сусід, студент, учитель, лікар and інженер with their partner forms. продавчиня waits for the editor hold.
+- **Match the roles · 6** — друг, сусід, студент, учитель, лікар and інженер, each matched to its partner form on a card. продавчиня waits for the editor hold.
 - **Introduce from a roster · 4** — Two short lines for each fictional colleague.
 - **Translate · 6** — Three lines into English and three back into Ukrainian.
 

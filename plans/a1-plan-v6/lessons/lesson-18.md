@@ -96,7 +96,7 @@ Suggested activity types — `match-up`, `observe`, `fill-in`. Writer chooses th
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Match the ending · 8** — The four forms of синій with зошит, ручка, небо and очі, then the four of зелений with фото in place of небо.
 - **Find the person · 5** — Two heard details, three fictional portraits.

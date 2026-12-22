@@ -148,7 +148,7 @@ Suggested activity types — `order`, `unjumble`, `quiz`. Writer chooses the bes
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Which field · 6** — Name, home, work, language, hobby or family for each heard line.
 - **Order the email · 3** — A short self-introduction, shuffled.

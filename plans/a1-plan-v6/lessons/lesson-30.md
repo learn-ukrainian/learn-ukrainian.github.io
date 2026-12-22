@@ -106,7 +106,7 @@ Suggested activity types — `match-up`, `group-sort`, `true-false`. Writer choo
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Complete the frame · 6** — Мені with подобається, Я with люблю, in known likes and dislikes.
 - **Take the clue · 6** — A positive or negative preference by ear. Pick the activity.

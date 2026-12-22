@@ -107,7 +107,7 @@ Suggested activity types — `true-false`, `order`, `fill-in`. Writer chooses th
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Person and verb · 6** — One form of могти for each person, out of order.
 - **Order the shift · 4** — Початок роботи, обідня перерва and кінець роботи on four different strips.

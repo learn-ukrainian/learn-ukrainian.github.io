@@ -106,7 +106,7 @@ Suggested activity types — `order`, `fill-in`, `unjumble`. Writer chooses the 
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Person and verb · 6** — One form of дивитися for each person, out of order.
 - **Morning or evening · 4** — Вранці or ввечері for a pictured action.

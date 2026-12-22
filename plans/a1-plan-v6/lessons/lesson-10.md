@@ -91,7 +91,7 @@ Suggested activity types — `true-false`, `match-up`, `error-correction`. Write
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Who or what · 6** — Що це? or Хто це? for a person or an object.
 - **Correct the tag · 6** — Книга, зошит and ручка with the wrong label. Deny it, then give the right word.

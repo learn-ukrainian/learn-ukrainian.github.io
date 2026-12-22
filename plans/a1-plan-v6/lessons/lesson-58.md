@@ -129,11 +129,11 @@ Suggested activity types — `order`, `fill-in`, `unjumble`. Writer chooses the 
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 20 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 20 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Add or change course · 6** — Addition with і or й against contrast with але, between two known clauses.
-- **Place the comma · 5** — Two joined clauses against a simple list.
-- **Ask about a dream · 3** — Про що ти мрієш? with a new answer from the taught pair.
+- **Place the comma · 6** — Two joined clauses against a simple list.
+- **Ask about a dream · 2** — Про що ти мрієш? answered once with each of the two taught topics.
 - **Translate · 6** — Three lines into English and three back into Ukrainian.
 
 ## Recording and video desk

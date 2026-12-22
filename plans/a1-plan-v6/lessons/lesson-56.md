@@ -128,7 +128,7 @@ Suggested activity types — `unjumble`, `group-sort`, `fill-in`. Writer chooses
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 20 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 20 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Person and plan · 6** — One form of бути for each person, with the activity unchanged.
 - **Place or activity · 5** — A future with a location against a future with an activity.

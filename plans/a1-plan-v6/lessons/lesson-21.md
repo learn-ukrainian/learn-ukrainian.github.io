@@ -94,7 +94,7 @@ Suggested activity types — `odd-one-out`, `fill-in`, `match-up`. Writer choose
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Near or far · 8** — цей, ця, це, ці, той, та, те and ті with светр, сорочка, фото and речі.
 - **Name it or point to it · 4** — Це ваша сумка? against ця сумка.

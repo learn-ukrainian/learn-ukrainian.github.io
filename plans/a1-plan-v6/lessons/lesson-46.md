@@ -126,7 +126,7 @@ Suggested activity types — `observe`, `fill-in`, `quiz`. Writer chooses the be
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 20 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 20 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Object or location · 6** — The stage, the camp and the assignment in both taught forms.
 - **Read the programme · 5** — What is on and where, from a new short notice in known words.

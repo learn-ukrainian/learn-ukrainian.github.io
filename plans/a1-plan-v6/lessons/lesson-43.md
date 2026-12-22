@@ -119,10 +119,10 @@ Suggested activity types — `group-sort`, `observe`, `fill-in`. Writer chooses 
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Whom you see · 5** — сина, тата, учителя, бабусю and доню after Бачу.
-- **Who is wearing it · 5** — на синові, на татові, на вчителеві, на бабусі and на доні.
+- **Whom you see · 5** — Choose сина, тата, учителя, бабусю or доню from form cards after Бачу.
+- **Who is wearing it · 5** — Choose на синові, на татові, на вчителеві, на бабусі or на доні from form cards.
 - **Person or place · 4** — The changed form of a person beside the unchanged парк and готель.
 - **Caption the snapshot · 3** — Whom you see and where the coat is.
 - **Translate · 6** — Three lines into English and three back into Ukrainian.

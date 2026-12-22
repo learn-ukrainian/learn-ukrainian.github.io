@@ -89,7 +89,7 @@ Suggested activity types — `match-up`, `classify`, `fill-in`. Writer chooses t
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Origin or home · 6** — Звідки ви? or А де ви зараз живете? for each answer heard.
 - **Complete the place · 5** — з України, із Києва, зі Львова, в Україні and у Києві as whole chunks.

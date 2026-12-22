@@ -128,9 +128,9 @@ Suggested activity types — `match-up`, `fill-in`, `true-false`. Writer chooses
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **One or several · 7** — Болить with горло, рука, голова, живіт and спина, болять with ноги and очі.
+- **One or several · 7** — Болить or болять for a given word, with горло, рука, голова, живіт and спина against ноги and очі.
 - **Fill the slip · 4** — A fictional patient by ear. No advice on treatment.
 - **Choose the reply · 4** — How they feel or what hurts.
 - **Translate · 6** — Three lines into English and three back into Ukrainian.

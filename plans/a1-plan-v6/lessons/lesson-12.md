@@ -90,7 +90,7 @@ Suggested activity types — `match-up`, `order`, `fill-in`. Writer chooses the 
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 25 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 25 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Choose the reply · 5** — The full answer with є or the short немає from a fictional family card.
 - **Sort the owner words · 9** — наш, ваш and твій in all three forms, under син, сім’я and фото.

@@ -101,9 +101,9 @@ Suggested activity types — `order`, `true-false`, `fill-in`. Writer chooses th
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Name the day · 7** — Calendar heading to у or в with the day, once for each weekday.
+- **Name the day · 7** — Each weekday heading into a short line after у or в. Both are right, except that вівторок takes у.
 - **Open or closed · 5** — A door notice and a day. Say whether the visit can go ahead.
 - **Move the meeting · 4** — A closed day on the calendar. Write the next open one.
 - **Translate · 6** — Three lines into English and three back into Ukrainian.

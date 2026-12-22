@@ -102,9 +102,9 @@ Suggested activity types — `match-up`, `quiz`, `unjumble`. Writer chooses the 
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **Name the room · 4** — кухня, спальня, ванна or вітальня from its use.
+- **Match the room · 4** — кухня, спальня, ванна and вітальня on cards, each matched to its use.
 - **Sort the nouns · 8** — стіл, будинок, кімната, кухня, квартира, шафа, вікно and ліжко into three groups.
 - **Read the plan · 4** — Answer Де? with Ось тут, Там or на столі.
 - **Translate · 6** — Three lines into English and three back into Ukrainian.

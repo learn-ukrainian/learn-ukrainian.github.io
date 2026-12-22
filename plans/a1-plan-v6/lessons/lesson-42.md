@@ -116,10 +116,10 @@ Suggested activity types — `classify`, `match-up`, `fill-in`. Writer chooses t
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Where to or where · 6** — Європу or Європі, Іспанію or Іспанії, лінію or лінії.
-- **Label the map · 7** — The seven taught names of parts of the world.
+- **Match the map · 7** — The seven taught names of parts of the world on cards, each matched to its place.
 - **Write the caption · 3** — A place to visit and its region.
 - **Translate · 5** — Three lines into English and two back into Ukrainian.
 

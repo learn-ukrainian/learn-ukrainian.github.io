@@ -98,7 +98,7 @@ Suggested activity types — `classify`, `group-sort`, `anagram`. Writer chooses
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 26 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 26 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **One to many · 12** — Twelve of the model pairs, half by ear and half in print.
 - **Whose things · 5** — мої, твої, наші, ваші and їхні with a pictured group.

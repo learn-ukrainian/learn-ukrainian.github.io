@@ -75,7 +75,7 @@ Suggested activity types — `image-to-letter`, `letter-grid`, `pick-syllables`,
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Hear and choose · 6** — і, ї or є from the voice, with їжа and моє as the anchors.
 - **Type the label · 4** — їжа, їсти, хліб and школа on the Ukrainian layout.

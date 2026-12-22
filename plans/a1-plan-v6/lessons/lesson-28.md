@@ -99,7 +99,7 @@ Suggested activity types — `classify`, `match-up`, `fill-in`. Writer chooses t
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Fill the seasons · 12** — Each month under зима, весна, літо or осінь.
 - **Month or weekday · 5** — у травні or у вересні for a month, у суботу for a day.

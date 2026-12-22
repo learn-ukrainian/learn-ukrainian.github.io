@@ -89,7 +89,7 @@ Suggested activity types — `order`, `match-up`, `error-correction`. Writer cho
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 22 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Hear the digit · 8** — Single numbers from нуль to десять, out of order.
 - **Read it back · 5** — Invented three-digit groups. Confirm with Правильно! or correct the last digit.

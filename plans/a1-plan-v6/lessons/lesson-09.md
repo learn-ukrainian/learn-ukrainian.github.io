@@ -91,7 +91,7 @@ Suggested activity types — `fill-in`, `order`, `quiz`, `match-up`. Writer choo
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Which box · 6** — Остап, Соломія or Коваль by ear into the first-name or surname field.
 - **Repair the call · 5** — Повторіть, будь ласка. or Вибачте, можна запитати? for each situation.

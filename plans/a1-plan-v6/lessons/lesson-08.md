@@ -87,7 +87,7 @@ Suggested activity types — `group-sort`, `order`, `true-false`, `phrase-table`
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Sort the greetings · 6** — Hello or goodbye for Доброго ранку!, Добрий день!, Добрий вечір!, Привіт!, Бувай! and Добраніч!
 - **Choose the reply · 6** — The desk or a friend speaks first. Pick the line that fits.

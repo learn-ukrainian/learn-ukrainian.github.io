@@ -74,7 +74,7 @@ Suggested activity types — `observe`, `classify`, `anagram`, `letter-grid`, `w
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Hear the ending · 6** — чай, сіль or день from the voice, in a new order each time.
 - **Restore the sign · 4** — ь or й at the end of день, чай, сіль and гість.

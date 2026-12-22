@@ -76,7 +76,7 @@ Suggested activity types — `pick-syllables`, `anagram`, `letter-grid`, `watch-
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 24 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **Hear and choose · 6** — і or и on letter cards, then ліс or лист by the last sound.
 - **Build and print · 3** — сік, таксі and ліс from tiles, then in print.

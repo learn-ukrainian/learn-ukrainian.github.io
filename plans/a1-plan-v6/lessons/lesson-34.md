@@ -108,7 +108,7 @@ Suggested activity types — `observe`, `phrase-table`, `classify`. Writer choos
 
 ## Extra practice
 
-On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry.
+On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **One or several · 8** — The eight model pairs, from one friend to a class.
 - **Going on or finished · 5** — читай or прочитай, пиши or напиши, decided by the endpoint.
