@@ -38,6 +38,10 @@ test('the reader and Markdown preserve the checked story and pair every passage 
   const html = await container.renderToString(PersonPage, { props: { story } });
   const doc = window.document;
   doc.write(html);
+  // The embassy accounts belong to the story. A second, mislabelled chronology
+  // used to send readers to the procession note for a claim about dinner.
+  expect(doc.querySelector('#world, a[href="#world"]')).toBeNull();
+  expect(markdown).not.toContain('## Тим часом у світі');
   expect(passages).toHaveLength(46);
   expect(notes.size).toBe(46);
   const paragraphs = doc.querySelectorAll('article .par');

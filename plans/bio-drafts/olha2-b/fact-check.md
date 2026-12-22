@@ -123,3 +123,23 @@ The four new page elements most likely to change a reading have these checks.
 - **Map.** The [Canadian Institute of Ukrainian Studies](https://www.encyclopediaofukraine.com/pages/K/O/Korosten.htm) identifies present-day Korosten on the Uzh with Iskorosten. The map locates the town, leaving the burial site unspecified. The Kyiv baptism is a possibility. The date of the audience follows Hrushevskyi.
 - **Words.** The ten entries use УЛІФ records 237718, 65845, 57303, 141370, 238824, 227602, 170933, 183744, 48599 and 257150 in page order. The monosyllable at 19 needs no accent. The conditional reading of the form at 23 is a plural noun. The [historical sense of dependent people](https://www.encyclopediaofukraine.com/pages/C/H/CheliadIT.htm) matters at 40. The page distinguishes УЛІФ, СУМ-20 mirror entries, ВТС and historical sources.
 - **Pictures.** The Commons file descriptions credit [Xsandriel](https://commons.wikimedia.org/wiki/File:Monument_to_Olga_of_Kyiv.jpg) under CC BY-SA 4.0 and [Oksana Makarenko](https://commons.wikimedia.org/wiki/File:Korosten_park-Olga.JPG) under CC BY-SA 3.0. The [reproduction of the audience](https://commons.wikimedia.org/wiki/File:Reception_by_Emperor_Constantine_Porphyrogenitus_of_Princess_Olga_and_her_entourage.jpg) carries CC BY-SA 4.0. The page credits Skylitzes as the chronicler, leaving the illustrator unnamed. Each image links to its file and licence.
+
+## Revised page · author’s source check
+
+The earlier hashes identify the copies those readers saw. This check covers the changes since the first page review.
+
+| Passage | Reading checked against the source |
+| --- | --- |
+| 12 | [Makhnovets, p. 33](http://litopys.org.ua/litop/lit03.htm) places the locking after the men begin washing and the fire at the doors. Both details remain. |
+| 22 | [Makhnovets, p. 35, note 3](http://litopys.org.ua/litop/lit04.htm) explains the levies and obligations. [Kotliar, p. 199](https://history.org.ua/JournALL/journal/2010/5/13.pdf) also distinguishes the heavy tribute from the duties Olha fixed. Neither passage supplies a rate for the story. |
+| 24–33 | [Hrushevskyi on the regency](http://litopys.org.ua/hrushrus/iur10803.htm) describes the order of entry, the invitation to sit and the separate dinners. The audience record says nothing about a baptism. The date in 31 belongs to the chronicle. The lack of support for Adalbert is the historian’s inference. The account gives no part in his return to Sviatoslav. |
+| 38–39 | [Makhnovets, p. 39](http://litopys.org.ua/litop/lit04.htm) questions the placement of the line about the horse in note 3. [Hrushevskyi on Sviatoslav](http://litopys.org.ua/hrushrus/iur10804.htm) reads it as evidence that the blockade continued. The story identifies that reading and retains the mother and children in the reunion. |
+| 44 | [Makhnovets, p. 33](http://litopys.org.ua/litop/lit03.htm) has «Ідуть вслід за мною». [Yaremenko, 945](http://litopys.org.ua/pvlyar/yar02.htm) has «Йдуть за мною». The question asks readers to hear the difference. |
+
+The two embassy accounts remain in the story and dated timeline. The optional world chronology is absent. [Правопис 2019, § 24.4](https://www.ulif.org.ua/system/files/pravopus-new.pdf) governs the conjunctions in note 38, the witness passage and both the heading and opening paragraph of the guide to dates and places. ВЕСУМ attested all 142 distinct forms in the replacement phrases. The СУМ-20 mirror entry for «відбувати» includes «відбували повинності». PULS gives no level for «данина», «повинність», «відбувати» or «підтримка».
+
+| Revised input | SHA-256 |
+| --- | --- |
+| `draft.md` | `87329036fd1fd7754a2b30153b0d96221aeeb754f4dd3bcebe02ff6ae1b5c77e` |
+| `sources.md` | `cf5468bfa3bf65cddeb9902bc0c46b77c8e370ba078b14f971eb20309512709c` |
+| `entry.json` | `b058e68b5549c80f0c1167f66587d9b6ca14c6d3bf5caf3f6a5bcb513d336d84` |
