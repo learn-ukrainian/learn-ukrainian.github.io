@@ -798,6 +798,17 @@ entries:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/atlas docs/research/lexicon 'docs/research/2026-06-12-*'"}
     content_searchable: true
 
+  - id: research-ideas
+    kind: doc_family
+    paths: [docs/research/ideas-*/**]
+    purpose: Feature proposals from dated ideas rounds (one folder per round), usually a note per author with a runnable prototype beside it; proposals awaiting a decision, not accepted designs.
+    keywords: [ideas round, feature proposal, prototype, bold ideas]
+    lifecycle: draft
+    owner: docs-knowledge
+    query:
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- 'docs/research/ideas-*'"}
+    content_searchable: true
+
   - id: research-retrieval-bakeoff
     kind: evidence
     paths: [docs/research/retrieval-bakeoff-9233/**]
