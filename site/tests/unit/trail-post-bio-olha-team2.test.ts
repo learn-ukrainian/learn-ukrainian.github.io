@@ -33,7 +33,7 @@ test('an unapproved life leaks into a route, a listing or llms.txt', async () =>
 test('the checked story drifts, or its Markdown loses a paragraph or a note', () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '86caff9aab0bef6e14b0925f861ef5bf29039ad5e7a004c92bf5688c8c126cea',
+    'dbf4c524512177dc18717a2e8ed3bded509c69944f9f915958b56d997f83ede4',
   );
   const md = renderBiographyMarkdown(story, slug);
   expect(md).toContain('# Ольга');
@@ -130,4 +130,20 @@ test('the quotation on the last card disagrees with the chronicle in the story',
   expect(prose[64]).toBe('— ' + story.sentence.join(''));
   expect(prose[60]).toBe('— Перехитрила ти мене єси, Ольго.');
   expect(prose[78]).toContain('дбаєш [про неї]');
+});
+
+test('readers lose help with archaic dialogue or see disputed map dates as certain', () => {
+  for (const [n, label, headword] of [
+    [61, 'єси', 'єси́'],
+    [83, 'Погребши', 'погребти́'],
+  ] as const) {
+    const link = paragraphs[n - 1].text.find(
+      (part) => typeof part !== 'string' && part.label === label,
+    );
+    if (!link || typeof link === 'string') throw new Error('Missing glossary link for ' + label);
+    expect(story.glossary[link.word].word).toBe(headword);
+  }
+  for (const n of [1, 14, 17, 21, 30, 34]) {
+    expect(story.stops.find((stop) => stop.paragraph === n)?.date).toMatch(/^За літописом, /);
+  }
 });
