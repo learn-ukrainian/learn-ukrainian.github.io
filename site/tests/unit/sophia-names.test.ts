@@ -42,11 +42,11 @@ test('defect class: a saint is shown as a visitor', () => {
 
 test('defect class: portal texts or image addresses leak into the repository', () => {
   for (const [id, facts] of Object.entries(records)) {
-    expect(facts, id).toHaveLength(4);
+    expect(facts, id).toHaveLength(3);
     expect(facts[2], id).toMatch(/^[\w.-]+$/);
     expect(facts[2] in index.panels, id).toBe(true);
   }
-  expect(Object.keys(index).sort()).toEqual(['names', 'panels', 'records', 'total']);
+  expect(Object.keys(index).sort()).toEqual(['names', 'panels', 'records']);
   expect(JSON.stringify(index)).not.toMatch(/https?:|<p>|Господи/);
 });
 
@@ -61,8 +61,8 @@ test('defect class: the dative box appears on a record that does not belong to t
 });
 
 test('defect class: editors’ brackets hide the name or its ending on the wall', () => {
-  expect(wallWord('Г(оспод)и помози рабоу своемоу Ма[рк]ови, грѣшномоу')).toBe('Маркови');
-  expect(wallWord('Г(оспод)и помоzи рабоу своємоу Пєтро/в/ви')).toBe('Пєтровви');
+  expect(wallWord('прикладъ раб(оу) своемоу Ма[рк]ови, далѣ')).toBe('Маркови');
+  expect(wallWord('прикладъ рабоу своємоу Пєтро/в/ви')).toBe('Пєтровви');
   expect(wallWord('Марко')).toBe('');
 });
 
@@ -70,7 +70,7 @@ test('defect class: counts, dates and doubtful readings are misreported', () => 
   expect([1, 2, 5, 11, 21, 138].map(inscriptions)).toEqual([
     '1 напис', '2 написи', '5 написів', '11 написів', '21 напис', '138 написів',
   ]);
-  expect([dates([1019, 1019, '', 0]), dates([1175, 1315, '', 0]), dates([1025, null, '', 0])]).toEqual([
+  expect([dates([1019, 1019, '']), dates([1175, 1315, '']), dates([1025, null, ''])]).toEqual([
     '1019', '1175–1315', 'від 1025',
   ]);
   expect(['Валентин (?)', 'Станіслав/Стефан', 'Марко'].map(isUnsure)).toEqual([true, true, false]);

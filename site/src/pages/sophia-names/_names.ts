@@ -8,8 +8,8 @@ export interface NameEntry {
   dative?: string;
   ending?: number[];
 }
-/** First year, last year or null, wall panel, 1 when the portal has a drawing. */
-export type RecordFacts = [number, number | null, string, number];
+/** First year, last year or null, wall panel. */
+export type RecordFacts = [number, number | null, string];
 export type Names = Record<string, NameEntry>;
 export type Records = Record<string, RecordFacts>;
 
@@ -32,13 +32,12 @@ export function nearby(typed: string, known: Map<string, string>): string[] {
   return [...new Set([...known].filter(([spelling]) => spelling[0] === letter).map(([, name]) => name))].slice(0, 8);
 }
 
-/** Records with the living dative first, then those with a drawing, then the oldest. */
+/** Records with the living dative first, then the oldest. */
 export function order(entry: NameEntry, records: Records): number[] {
   const living = new Set(entry.ending);
   return [...entry.ids].sort(
     (a, b) =>
       Number(living.has(b)) - Number(living.has(a)) ||
-      records[b][3] - records[a][3] ||
       records[a][0] - records[b][0],
   );
 }

@@ -42,6 +42,7 @@ const height = Math.ceil((north - south) * scale + 20);
       <div>
         <h1>Ваше ім’я на стіні Софії</h1>
         <p class="en" lang="en">Your name on the wall of Saint Sophia</p>
+        <p class="credit">Написи, фото й переклади надходять із порталу <a href={portal}>«Написи Святої Софії» ↗</a>. Його створили Національний заповідник «Софія Київська», Національний музей історії України та Гетеборзький університет. <span lang="en">The inscriptions, photos and translations come from the portal <a href={portal}>Saint Sophia’s Inscriptions ↗</a>, made by the National Conservation Area “St. Sophia of Kyiv”, the National Museum of the History of Ukraine and the University of Gothenburg.</span></p>
       </div>
       <div>
         <p>Століттями люди залишали на стінах Софії Київської імена й молитви. Введіть своє ім’я і подивіться, чи є воно там.</p>
@@ -78,6 +79,7 @@ const height = Math.ceil((north - south) * scale + 20);
       </div>
       <div class="spread">
         <article aria-labelledby="heading" aria-busy="false">
+          <p><a id="record" class="action" href={portal}>Подивитися цей напис на порталі ↗ <span lang="en">See this inscription on the portal</span></a></p>
           <div id="wait" class="notice" hidden>
             <p id="waiting">Завантажуємо напис із порталу… <span lang="en">Loading from the portal…</span></p>
             <p id="slow" hidden>Портал відповідає повільно. Зачекайте ще трохи. <span lang="en">The portal is slow to answer. Please wait a little longer.</span></p>
@@ -118,7 +120,6 @@ const height = Math.ceil((north - south) * scale + 20);
               <span id="others"><span class="key same"></span>інші написи з цим іменем <span lang="en">others with this name</span></span>
             </figcaption>
           </figure>
-          <a id="record" href={portal}>Запис на порталі ↗ <span lang="en">Portal record</span></a>
         </div>
       </div>
     </section>
@@ -139,10 +140,11 @@ const height = Math.ceil((north - south) * scale + 20);
 
     <section class="credits">
       <h2>Звідки це <span lang="en">Sources</span></h2>
-      <p>Фото, прориси, прочитання й переклади надходять просто з <a href={portal}>порталу написів Софії Київської</a> (Гетеборзький університет і Національний заповідник «Софія Київська»). Прориси Вячеслава Корнієнка мають ліцензію CC BY-NC. У нас зберігаються лише номери написів, дати, ділянки стін та імена. Введене ім’я ми нікуди не надсилаємо: портал отримує лише номер напису.</p>
-      <p class="en" lang="en">Photos, drawings, readings and translations come straight from the <a href={portal}>Saint Sophia inscriptions portal</a> (University of Gothenburg and the National Conservation Area “St. Sophia of Kyiv”). Drawings by Viacheslav Korniienko, CC BY-NC. We keep only record numbers, dates, wall panels and names. The name you type is not sent anywhere: the portal receives only the record number.</p>
+      <p>Фото, прориси, прочитання й переклади надходять просто з порталу <a href={portal}>«Написи Святої Софії»</a>, і вони належать його авторам. Прориси Вячеслава Корнієнка мають ліцензію CC BY-NC. Англійські переклади на порталі зроблено за допомогою штучного інтелекту. У нас зберігаються лише номери написів, дати, ділянки стін та імена. Введене ім’я ми нікуди не надсилаємо: портал отримує лише номер напису.</p>
+      <p class="en" lang="en">Photos, drawings, readings and translations come straight from the portal <a href={portal}>Saint Sophia’s Inscriptions</a> and belong to its authors. Drawings by Viacheslav Korniienko, CC BY-NC. The portal’s English translations were made with artificial intelligence. We keep only record numbers, dates, wall panels and names. The name you type is not sent anywhere: the portal receives only the record number.</p>
       <p>Дати визначили дослідники, здебільшого за формою літер, тому це проміжки. Один напис може називати кількох людей, і не завжди його залишила сама названа людина. Підписи до образів святих ми не показуємо.</p>
       <p class="en" lang="en">Scholars set the dates, mostly from the shapes of the letters, so they are ranges. One inscription can name several people, and the person named did not always write it. Captions to images of saints are left out.</p>
+      <p>Як посилатися на портал <span lang="en">How to cite the portal</span>: <cite lang="en">Westin, J., Almevik, G., Bridge, T., Tomasini, M., Karimi, A., Green, A. &amp; Alfter, D. (2024). Saint Sophia’s Inscriptions. v.1.6, Gothenburg Research Infrastructure in Digital Humanities.</cite></p>
     </section>
   </div>
 </TrailPostShell>
@@ -319,6 +321,8 @@ const height = Math.ceil((north - south) * scale + 20);
   label span {font-weight:400}
   form div {display:flex;gap:.6rem}
   input {flex:1;min-width:0;min-height:52px;font:1.35rem var(--serif);padding:.4rem .9rem;color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:.45rem}
+  .credit {font-size:.95rem;margin:1.2rem 0 0}
+  .credit [lang=en] {display:block;margin-top:.4rem}
   form button,.action {min-height:52px;padding:.4rem 1.3rem;background:var(--primary);color:var(--lu-on-primary);font-weight:700;border-radius:.45rem}
   .names {display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0 0}
   .names :global(button) {min-height:44px;padding:.3rem .9rem;border:1px solid var(--border);border-radius:2rem;background:var(--surface)}
@@ -361,7 +365,7 @@ const height = Math.ceil((north - south) * scale + 20);
   .key {display:inline-block;width:1.6rem;border-radius:1rem;vertical-align:middle;margin-right:.5rem}
   .key.now {height:12px;background:var(--primary)}
   .key.same {height:6px;background:var(--metal)}
-  #record {display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 .4rem;min-height:44px;margin-top:.5rem}
+  #record {display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 .6rem;text-decoration:none}
   .lesson {margin:2rem 0 0;font:700 1.4rem var(--serif)}
   .women,.credits {margin-top:3rem;border-top:3px double var(--rule)}
   .women h2 {color:var(--period);margin-top:1rem}

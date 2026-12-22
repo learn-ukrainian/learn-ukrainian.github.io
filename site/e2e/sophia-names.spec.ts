@@ -7,7 +7,7 @@ import { expect, test } from './support/hardened-browser.mjs';
 // A made-up record: the portal's texts and images must not be stored in this repository.
 const record = {
   title: '0000',
-  interpretative_edition: '<p>Г(оспод)и помози рабоу своемоу Ма[рк]ови</p>',
+  interpretative_edition: '<p>прикладъ рабоу своемоу Ма[рк]ови</p>',
   transcription: null,
   translation_ukr: '<p>Вигаданий переклад для перевірки.</p>',
   translation_eng: '<p>A made-up translation for the test.</p>',
@@ -61,6 +61,21 @@ test('defect class: a typed name, a missing name or a shared link leads nowhere'
   await expect(page.locator('#found h2')).toContainText('Захар: ');
   await page.getByRole('button', { name: 'Наступний напис' }).click();
   await expect(page.locator('#position')).toHaveText(/^2 \/ /);
+});
+
+test('defect class: the page keeps visitors away from the portal that made the inscriptions public', async ({ page }) => {
+  const record = page.locator('#record');
+  await portal(page);
+  await page.goto('/sophia-names/');
+  await expect(page.locator('h1 ~ .credit a').first()).toHaveAttribute('href', 'https://saintsophia.dh.gu.se/');
+  await expect(record).toHaveAttribute('href', 'https://saintsophia.dh.gu.se/inscriptions/id/1926');
+  await page.getByRole('button', { name: 'Наступний напис' }).click();
+  await expect(page.locator('#position')).toHaveText(/^2 \/ /);
+  await expect(record).not.toHaveAttribute('href', /\/1926$/);
+  await portal(page, 'down');
+  await page.goto('/sophia-names/#Борис');
+  await expect(page.locator('#down')).toBeVisible();
+  await expect(record).toBeVisible();
 });
 
 test('defect class: a portal outage leaves the visitor without a message or a way back', async ({ page }) => {
