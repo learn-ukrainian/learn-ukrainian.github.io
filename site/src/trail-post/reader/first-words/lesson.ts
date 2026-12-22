@@ -5,11 +5,11 @@ export const commons = (text: string) =>
   'https://commons.wikimedia.org/wiki/File:Uk-' + encodeURIComponent(text) + '.ogg';
 
 export const words = {
-  mom: { print: 'мама', marked: 'ма́ма', meaning: 'mom', example: '“Who’s that in the photo?”' },
-  dad: { print: 'тато', marked: 'та́то', meaning: 'dad', example: '“Who’s picking you up today?”' },
-  here: { print: 'тут', marked: 'тут', meaning: 'here', example: '“Where’s my phone?” You point to the phone in your hand.' },
-  there: { print: 'там', marked: 'там', meaning: 'there', example: '“Where’s the bus stop?” You point across the street.' },
-  yes: { print: 'так', marked: 'так', meaning: 'yes', example: '“Is Mom home?”' },
+  mom: { print: 'мама', marked: 'ма́ма', meaning: 'mom' },
+  dad: { print: 'тато', marked: 'та́то', meaning: 'dad' },
+  here: { print: 'тут', marked: 'тут', meaning: 'here' },
+  there: { print: 'там', marked: 'там', meaning: 'there' },
+  yes: { print: 'так', marked: 'так', meaning: 'yes' },
 } as const;
 
 export const typingWords = ['here', 'there', 'yes', 'dad', 'mom'] as const;
@@ -57,8 +57,9 @@ export const letters = [
 
 // Decoding only. Keep the answers out of the learner’s model words.
 export const firstTry = [
-  { key: 'poppy', print: 'мак', meaning: 'poppy' },
-  { key: 'comma', print: 'ко́ма', meaning: 'comma' },
+  { key: 'poppy', print: 'мак', marked: 'мак', meaning: 'poppy' },
+  { key: 'comma', print: 'кома', marked: 'ко́ма', meaning: 'comma' },
+  { key: 'corner', print: 'кут', marked: 'кут', meaning: 'corner' },
 ] as const;
 
 export const rows = [['у', 'к'], ['а', 'о'], ['м', 'т']] as const;

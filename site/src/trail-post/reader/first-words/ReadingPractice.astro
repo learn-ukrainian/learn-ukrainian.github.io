@@ -14,15 +14,19 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
   <h3>Read all five words</h3>
   <p>Read aloud before you press Play. Spot the capitals and the little feet on these serif letters. Use Slower to leave time to repeat each word.</p>
   <Sound sound={['dad','here','mom','there','yes']} label="all five" showLabel="en" />
-  <details><summary>Check the order</summary>
-    <p>Dad · here · mom · there · yes. Each of the three short words has one vowel and one syllable.</p>
-  </details>
-  <details>
-    <summary>Read capitals on signs · <span lang="uk">ТУТ · ТАК · ТАТО</span></summary>
-    <p>Here · yes · dad. Compare <b lang="uk">А а</b> and <b lang="uk">У у</b>. Only the capital <b lang="uk">А</b> has a crossbar. Only the small <b lang="uk">у</b> dips below the line.</p>
-  </details>
+  <p>Dad · here · mom · there · yes. Each of the three short words has one vowel and one beat.</p>
+  <h3>Read the capitals</h3>
+  <p>Find “yes” in this line. Which letter gave it away?</p>
+  <p lang="uk"><strong>ТУТ · ТАК · ТАТО</strong></p>
+  <p>Here · yes · dad. The middle word ends in <b lang="uk">К</b>. Compare <b lang="uk">А а</b> and <b lang="uk">У у</b>.
+    Only the capital <b lang="uk">А</b> has a crossbar. Only the small <b lang="uk">у</b> dips below the line.</p>
   <h3>Type four words</h3>
+  <label class="silent"><input type="checkbox" id="silent" /> Mute the typing keys</label>
   <div class="keyboard" data-typing>
+    <p>Start with “here” or choose a word. The fifth one is a bonus.</p>
+    <div class="options prompts" role="group" aria-label="Choose a word to type">
+      {typingWords.map(key => <button type="button" data-prompt={key} aria-pressed={key === 'here' ? 'true' : 'false'}>{words[key].meaning}</button>)}
+    </div>
     <small id="key-help">Tap a letter to hear it and type it. Backspace removes the last letter. On paper, point to the keys on your practice sheet.</small>
     <div class="dictation">
       <b data-count>1 of 4</b>
@@ -42,19 +46,18 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     <button type="button" data-device aria-controls="practice">Use my own keyboard</button>
     <p data-result role="status"></p>
     <button type="button" data-change hidden>Now type “there”</button>
-    <details><summary>Need a hint?</summary>
+    <div class="tips">
       <p data-tip="here">Start and end with <b lang="uk">т</b>. In between, use the vowel that dips below the line.</p>
-      <p data-tip="there" hidden>For “there”, keep the first letter. Add the vowel in the word for “mom”, then the sound it starts with.</p>
+      <p data-tip="there" hidden>For “there”, keep the first letter of “here”. Add the vowel in the word for “mom”, then the sound it starts with.</p>
       <p data-tip="yes" hidden>Start like “there”. Change the last letter to the sound of k in “sky”.</p>
       <p data-tip="mom" hidden>Start with <b lang="uk">м</b>. Add the vowel in “father”. Repeat the pair.</p>
       <p data-tip="dad" hidden>Start each beat with <b lang="uk">т</b>. Finish with the round vowel.</p>
-    </details>
+    </div>
   </div>
   <a href="#setup">Add a Ukrainian keyboard later →</a>
-  <details>
-    <summary>Quick sound check · <b lang="uk">м + а · т + у · к + о</b></summary>
-    <p>Slide the sounds together. Did you use the vowel in “food” for the middle pair? Finish the last pair with round lips.</p>
-  </details>
+  <h3>Quick sound check</h3>
+  <p>Slide each pair together. <b lang="uk">м + а · т + у · к + о</b></p>
+  <p>Did you use the vowel in “food” for the middle pair? Finish the last pair with round lips.</p>
   <p class="step-end">Now put the words together. <a href="#steps">Steps ↑</a> <a data-next-step href="#final">Next step · 5 →</a></p>
 </section>
 <section id="final" aria-labelledby="final-heading">
@@ -78,11 +81,10 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
     </div>
   ))}
   <p>Is Dad here? Say your reply in Ukrainian. Can you write its three letters from memory?</p>
-  <details>
-    <summary>Check your reply</summary>
+  <div class="reply-check">
     <p><b lang="uk">так</b> — yes! Did you finish with <b lang="uk">к</b>?</p>
     <Sound sound="yes" label={words.yes.print} showLabel="uk" />
-  </details>
+  </div>
   <h3>Now change the first word</h3>
   {([['mom', 'here'], ['dad', 'there']] as const).map(([person, place], i) => (
     <div class="question" data-choice={person} role="group" aria-label={'Sentence ' + (i + 3)}>
@@ -100,17 +102,14 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
       <p hidden data-right>{person === 'mom' ? 'Mom is here.' : 'Dad is there.'}</p>
     </div>
   ))}
-  <details>
-    <summary>Write by ear</summary>
-    <p>Play each word and print it in the air or on paper.</p>
-    <details><summary>No sound? Show the words in English</summary>Dad, then mom.</details>
-    <div class="tools"><Sound sound="dad" label="word one" showLabel="en" /><Sound sound="mom" label="word two" showLabel="en" /></div>
-    <details><summary>Check your spelling</summary><p lang="uk">тато · мама</p></details>
-  </details>
-  <details id="handwriting">
-    <summary>Optional · Reading handwriting</summary>
+  <h3>Write by ear</h3>
+  <p>Play each word and print it in the air or on paper. Without sound, write “dad” and then “mom”.</p>
+  <div class="tools"><Sound sound="dad" label="word one" showLabel="en" /><Sound sound="mom" label="word two" showLabel="en" /></div>
+  <p>Check your spelling against <b lang="uk">тато · мама</b>. Which word changes its vowel?</p>
+  <div id="handwriting">
+    <h3>Read a handwritten note</h3>
     <div class="question" data-choice="тато">
-      <p>Ever tried to read a family recipe? Keep printing your own letters. Here’s how to read a handwritten note.</p>
+      <p>You can keep printing your own letters. Compare each printed letter with the shape someone might write by hand.</p>
       <div class="samples">
         {[handT,handM,handA,handO,handU,handK].map((path,i) => <div>
           <strong lang="uk">{'тмаоук'[i]}</strong>
@@ -122,16 +121,15 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
       </div>
       <p>Three joined downstrokes make <b lang="uk">т</b> look like an English m, even in some italic print.
         Look for a sharp dip in <b lang="uk">м</b>. The oval with a stem is <b lang="uk">а</b>.</p>
-      <p>We covered the last letter so you can try the first three. Which word is this?</p>
+      <p>Read the first three shapes, then check the last loop. Which word is this?</p>
       <div class="hands">
         <svg viewBox="0 0 165 65" role="img" aria-label="Handwriting with three downstrokes, an oval with a stem, then three downstrokes">
           <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
             {[0,74].map(x => <path transform={'translate('+x+' 0)'} d={handT} />)}
             <path d={handA} />
-            <path class="ending" transform="translate(116 0)" d={handO} />
+            <path transform="translate(116 0)" d={handO} />
           </g>
         </svg>
-        <button type="button" data-peek aria-expanded="false">Show last letter</button>
       </div>
       <div class="options">
         <button type="button" data-answer="мама"><b lang="uk">мама</b></button>
@@ -140,10 +138,10 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
       <p data-result role="status"></p>
       <p hidden data-hint>The first shape looks like an English m.
         Compare the first and third letters with the three joined strokes above.
-        If you need another clue, uncover the last loop.</p>
+        The last loop is round.</p>
       <p hidden data-right>Yes, <b lang="uk">тато</b> — dad.
         Both three-stroke letters are <b lang="uk">т</b>. The last loop is <b lang="uk">о</b>.</p>
-      <div hidden data-confirm><Sound sound="dad" label="the handwritten word" /></div>
+      <div data-confirm><Sound sound="dad" label="the handwritten word" /></div>
     </div>
     <div class="question" data-choice="мама">
       <h3>Which word is this?</h3>
@@ -151,10 +149,9 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
       <div class="hands">
         <svg viewBox="0 0 165 65" role="img" aria-label="A sharp dip, an oval with a stem, then another dip">
           <g transform="translate(14 0) skewX(-12)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
-            {[0,74].map(x => <g transform={'translate('+x+' 0)'}><path d={handM} /><path class:list={{ ending: x === 74 }} d={handA} /></g>)}
+            {[0,74].map(x => <g transform={'translate('+x+' 0)'}><path d={handM} /><path d={handA} /></g>)}
           </g>
         </svg>
-        <button type="button" data-peek aria-expanded="false">Show last letter</button>
       </div>
       <div class="options">
         <button type="button" data-answer="тато"><b lang="uk">тато</b></button>
@@ -163,8 +160,8 @@ const handA = 'M62 28 C58 17 42 23 42 39 C42 55 62 48 62 30 V26 V42 Q62 54 74 43
       <p data-result role="status"></p>
       <p hidden data-hint>Look at the first stroke again. Find the sharp dip between two peaks.</p>
       <p hidden data-right><b lang="uk">мама</b> — mom. Both halves start with <b lang="uk">м</b> and end in <b lang="uk">а</b>.</p>
-      <div hidden data-confirm><Sound sound="mom" label="the handwritten word" /></div>
+      <div data-confirm><Sound sound="mom" label="the handwritten word" /></div>
     </div>
-  </details>
+  </div>
   <p class="step-end">You read four sentences! <a href="#steps">Steps ↑</a> <a data-next-step href="#first-try">Next step · 6 →</a></p>
 </section>

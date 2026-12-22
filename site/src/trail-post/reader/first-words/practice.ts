@@ -1,12 +1,5 @@
 import { typingWords, words } from './lesson';
 
-document.querySelector<HTMLAnchorElement>('a[href="#books"]')!.onclick = () => {
-  document.querySelector<HTMLDetailsElement>('#sources')!.open = true;
-  document.querySelector<HTMLDetailsElement>('#books')!.open = true;
-};
-for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#setup"], a[href="#song"]')) {
-  link.onclick = () => { document.querySelector<HTMLDetailsElement>(link.hash)!.open = true; };
-}
 // Mark only a step the learner explicitly leaves via its Next link.
 for (const link of document.querySelectorAll<HTMLAnchorElement>('.tp-reader section a[data-next-step]')) {
   link.onclick = () => {
@@ -15,29 +8,15 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('.tp-reader sect
     step.setAttribute('aria-label', 'Step ' + step.textContent + ' completed');
   };
 }
-const paper = document.querySelector<HTMLDetailsElement>('#paper')!;
-for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#paper"]')) {
-  link.onclick = () => { paper.open = true; };
-}
-
-// Browser print defaults to the practice sheet. Restore its previous state afterwards.
-const teacher = document.querySelector<HTMLDetailsElement>('#teacher')!;
-let openedForPrint = false;
+// The optional teacher card is the only alternate print target.
+const teacher = document.querySelector('#teacher');
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-print]')) {
   button.onclick = () => {
-    teacher.classList.toggle('print-teacher', button.dataset.print === 'teacher');
+    teacher?.classList.toggle('print-teacher', button.dataset.print === 'teacher');
     window.print();
   };
 }
-window.addEventListener('beforeprint', () => {
-  openedForPrint = !teacher.classList.contains('print-teacher') && !paper.open;
-  if (openedForPrint) paper.open = true;
-});
-window.addEventListener('afterprint', () => {
-  if (openedForPrint) paper.open = false;
-  openedForPrint = false;
-  teacher.classList.remove('print-teacher');
-});
+window.addEventListener('afterprint', () => teacher?.classList.remove('print-teacher'));
 
 // Only one playback owns the current highlight and any pending inter-word pause.
 let stopPlayback: (() => void) | undefined;
@@ -86,9 +65,6 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-listen]')) {
           if (stopPlayback !== stop) return;
           stop();
           status.textContent = 'Audio unavailable. Use the written clues.';
-          const local = box.closest('[data-ear], [data-family]')?.querySelector('details');
-          if (local) local.open = true;
-          else document.querySelector<HTMLInputElement>('#silent')!.checked = true;
         });
       }
       playClip(0);
@@ -168,30 +144,7 @@ for (const study of document.querySelectorAll<HTMLElement>('.study')) {
   };
 }
 
-for (const button of document.querySelectorAll<HTMLButtonElement>('[data-peek]')) {
-  button.onclick = () => {
-    const show = button.getAttribute('aria-expanded') !== 'true';
-    button.setAttribute('aria-expanded', String(show));
-    button.textContent = show ? 'Hide last letter' : 'Show last letter';
-  };
-}
-
 for (const question of document.querySelectorAll<HTMLElement>('[data-choice]')) {
-  const next = question.querySelector<HTMLButtonElement>('[data-next]');
-  if (next) next.onclick = () => {
-    stopPlayback?.();
-    question.hidden = true;
-    const following = question.nextElementSibling?.matches('[data-ear]')
-      ? question.nextElementSibling as HTMLElement
-      : document.querySelector<HTMLElement>('[data-ear]')!;
-    following.querySelector('details')!.open = false;
-    following.querySelector('[data-result]')!.replaceChildren();
-    following.querySelectorAll('[data-answer]').forEach(choice => choice.classList.remove('correct', 'wrong'));
-    following.querySelector<HTMLButtonElement>('[data-next]')!.hidden = true;
-    following.querySelector('.audio-status')!.textContent = '';
-    following.hidden = false;
-    following.querySelector('button')!.focus();
-  };
   for (const button of question.querySelectorAll<HTMLButtonElement>('[data-answer]')) {
     button.onclick = () => {
       const match = question.dataset.choice === button.dataset.answer;
@@ -199,10 +152,6 @@ for (const question of document.querySelectorAll<HTMLElement>('[data-choice]')) 
         choice.classList.toggle('correct', choice === button && match);
         choice.classList.toggle('wrong', choice === button && !match);
       }
-      if (next) next.hidden = !match;
-      const confirmation = question.querySelector<HTMLElement>('[data-confirm]');
-      if (confirmation) confirmation.hidden = !match;
-      if (match) question.querySelector<HTMLButtonElement>('[data-peek][aria-expanded="false"]')?.click();
       const explanation = match ? question.querySelector('[data-right]')!
         : question.querySelector('[data-hint-for="' + button.dataset.answer + '"]') ?? question.querySelector('[data-hint]')!;
       question.querySelector('[data-result]')!.replaceChildren(...Array.from(explanation.childNodes, node => node.cloneNode(true)));
@@ -222,21 +171,24 @@ device.onclick = () => {
   else input.blur();
 };
 let current = 0;
-change.onclick = () => {
-  current = (current + 1) % typingWords.length;
+const prompts = document.querySelectorAll<HTMLButtonElement>('[data-prompt]');
+prompts.forEach((button, index) => { button.onclick = () => startWord(index); });
+change.onclick = () => startWord((current + 1) % typingWords.length);
+function startWord(index: number) {
+  current = index;
+  prompts.forEach((button, i) => button.setAttribute('aria-pressed', String(current === i)));
   stopPlayback?.();
   const target = typingWords[current];
   for (const part of document.querySelectorAll<HTMLElement>('[data-tip], [data-dictation]')) {
     part.hidden = (part.dataset.tip ?? part.dataset.dictation) !== target;
   }
-  document.querySelector<HTMLDetailsElement>('.keyboard details')!.open = false;
   const prompt = document.querySelector<HTMLLabelElement>('label[for=practice]')!;
   prompt.textContent = 'Type “' + words[target].meaning + '” from memory.';
   document.querySelector('[data-count]')!.textContent = target === 'mom' ? 'Bonus' : (current + 1) + ' of 4';
   input.value = '';
   resetCopy();
   prompt.focus();
-};
+}
 const feedback = document.querySelector<HTMLElement>('.keyboard [data-result]')!;
 function resetCopy() {
   feedback.textContent = '';
