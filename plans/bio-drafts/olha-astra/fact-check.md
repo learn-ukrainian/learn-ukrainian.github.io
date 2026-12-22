@@ -78,4 +78,6 @@ Sources returned VESUM matches for all 1,053 normalized forms in the draft and n
 
 ## Independent findings
 
-The independent verdict belongs to the exact reviewed commit in the pull request. This table is the writer’s source map. It confers no approval. Findings requiring a correction or a qualification are tracked here against their paragraph numbers.
+Gemini 4 Neon High (Google, AGY) reviewed the 188 sentence positions, their paragraph notes and the bibliography on `c8320bb4b88e42f0f270ca887752a13db9cd5918`. It approved P01–P54, including all three stops, and requested changes on B00. The [PR review record](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14217) carries the verdict for each head.
+
+**B00 · Bibliography links, corrected.** Five links to the chronicle and Hrushevskyi and one to Kotliar failed certificate checks. The corrected notes use the same editions on the Izbornyk HTTPS mirror and the encyclopedia’s working domain. The Yaremenko link now opens the translation at the relevant sequence of years instead of a catalogue challenge page. No wording in the biography or its 54 notes changed.
