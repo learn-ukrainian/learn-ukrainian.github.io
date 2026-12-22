@@ -1,14 +1,17 @@
-# Working Demo — «Мовний рентген» (Ukrainian Text X-Ray & Decolonization Clinic)
+# Working Demo — «Мовний рентген» (X-Ray + Word Atlas + Practice Hub as One Tool)
 
-Standalone, offline-capable interactive prototype for Idea #1 in [`../neon.md`](../neon.md).
+Standalone, offline-capable, phone-sized interactive prototype for Idea #1 in [`../neon.md`](../neon.md), updated to show **Text X-Ray (`/lexicon/xray/`)**, **Word Atlas (`/lexicon/<slug>/`)**, and **Practice Hub (`/practice/`)** operating as a single tool on one shared rule source.
 
-![Rendered preview of the Мовний рентген browser prototype](./preview.png)
+![Desktop render of the unified X-Ray + Atlas prototype](./preview.png)
+
+![Phone-sized (390×844) render of X-Ray, Atlas Card, and Practice Hub Deck](./preview-phone.png)
 
 ## What Is Inside
 
-- [`index.html`](./index.html) — Complete zero-dependency browser workbench powered by verified records extracted from our Sources corpus (`ulif_forms`, `vesum.db`, Borys Antonenko-Davydovych *Як ми говоримо*, *Movne Pytannia*, `puls_cefr`, `grac_frequency.db`, and Borys Hrinchenko 1907). Zero external requests; zero Russian sources; zero СУМ-11.
-- [`verify_demo.mjs`](./verify_demo.mjs) — Automated Node.js check confirming JS validity, calque matching, Heritage Shield protection, homograph refusal, and 9/9 one-click fix convergence.
-- [`preview.png`](./preview.png) — Headless Chrome render of `index.html` running on Sample 1 (`Лист із офісу`).
+- [`index.html`](./index.html) — Zero-dependency offline browser workbench backed by **213 real Word Atlas cards** (`data/atlas.db` + `lexicon-browse-meta.json` `#9603` `usageSources` + ULIF MCP), **252 verified Sources tokens**, **5 SHA-256-bound `PracticeHeritageItem` drills** verbatim from `registry/lexicon/heritage_pairs.yaml`, and **145 ULIF `PracticeStressItem` vowel-tap drills** matching `PracticeStress.tsx`. Zero external requests; zero Russian sources; zero СУМ-11.
+- [`verify_demo.mjs`](./verify_demo.mjs) — Automated Node.js check verifying JS syntax, real Atlas card & `#9603` `usageSources` integrity, 9/9 calque detection & 1-click fix convergence, 0 false positives on clean Ukrainian, Heritage Shield protection, ULIF homograph refusal, exact Practice Hub `CustomSet` / `PracticeHeritageItem` / `PracticeStressItem` schemas, and zero Russian / СУМ-11 leakage.
+- [`preview.png`](./preview.png) — Headless Chrome desktop render (`1366×850`).
+- [`preview-phone.png`](./preview-phone.png) — Headless Chrome phone render (`390×844`) showing the 3-view mobile flow.
 
 ## How to View and Run
 
@@ -17,17 +20,16 @@ Standalone, offline-capable interactive prototype for Idea #1 in [`../neon.md`](
 Open `docs/research/ideas-2026-12-22/neon-prototype/index.html` directly from your file manager or serve the folder locally:
 
 ```bash
-.venv/bin/python -m http.server 8080 --directory docs/research/ideas-2026-12-22/neon-prototype
+/home/ops/learn-ukrainian/.venv/bin/python -m http.server 8080 --directory docs/research/ideas-2026-12-22/neon-prototype
 # Then open http://localhost:8080/
 ```
 
 ### 2. What to try in the live demo
 
-1. **Sample 1 (`Лист із офісу`):** Observe 9 live calques flagged with Borys Antonenko-Davydovych citations + VESUM `:bad` tags, 2 **Heritage Shield** badges (`надіюся`, `листопаді` — proving they are *not* Russianisms), and dotted amber homographs (`замок`, `дорога`, `роботи`).
-2. **Click any red/amber highlight or sidebar finding:** Click **«Виправити»** to apply the idiomatic Ukrainian fix in place and watch the X-Ray, CEFR bar, and ULIF stress marks update immediately.
-3. **Click any word:** Inspect its ULIF stress(es), homograph note, PULS CEFR level, Hrinchenko (1907) status, and direct link to Word Atlas (`/lexicon/<lemma>/`).
-4. **Click `Build Practice Deck`:** Preview the FSRS-ready JSON deck generated automatically from the user's own text.
-5. **Switch to Sample 2 (`Софія й мова`) or Sample 3 (`Сковорода й Грінченко`)** — or paste your own Ukrainian sentences into the editor.
+1. **1. Рентген (`/lexicon/xray/`):** On Sample 1 (*Лист із офісу*), inspect 9 `#9603`-scoped calques/Russianisms, 2 Heritage Shield words (*надіюся*, *листопаді*), and dotted amber ULIF homographs (*замок*, *дорога*, *роботи*). Click **«Виправити»** to rewrite in place.
+2. **2. Картка Атласу (`/lexicon/<slug>/`):** Tap **any word** in the text (e.g., *міроприємстві*, *вірна*, *замок*, *надіюся*, *відчинити*) or tap **«Картка Атласу»** on any finding to open its real Word Atlas card with ULIF stress, VESUM morphology forms, `#9603` digest-bound usage box, meaning, synonyms, course appearances, clickable replacement jump, and `/practice/?lemmaId=<slug>` link.
+3. **3. Практика (`learn_ukrainian_custom_sets_v1`):** Tap **«У Практику →»** to inspect the `#6073` fail-closed attestation bar, save the `CustomSet` JSON into `localStorage` under Practice Hub's exact key `learn_ukrainian_custom_sets_v1`, and play live drills in the three currently enabled Practice modes (`heritage`, `stress`, and `document-context` `cloze`).
+4. **Phone check:** Resize to `390×844` — the 3-tab top navigation (`1. Рентген` · `2. Картка Атласу` · `3. Практика`) switches cleanly with 44 px+ touch targets and zero horizontal overflow.
 
 ### 3. Run the automated verification script
 

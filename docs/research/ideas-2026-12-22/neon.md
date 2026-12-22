@@ -1,82 +1,163 @@
 # Bold Ideas Proposal — Gemini Neon
 
-**Date:** 2026-12-22  
+**Date:** 2026-12-22 (Revision 2 — unified X-Ray + Word Atlas + Practice Hub architecture)  
 **Card:** `agentic-machinery/machinery#3178`  
-**Author seat:** Gemini Neon (`agy/cto-idea-neon`)  
-**Working prototype:** [`neon-prototype/index.html`](./neon-prototype/index.html) (standalone, offline-capable HTML built from verified Sources corpus records)
+**Author seat:** Gemini Neon (`agy/cto-idea-neon`, revised on `agy/cto-idea-neon3`)  
+**Working prototype:** [`neon-prototype/index.html`](./neon-prototype/index.html) (standalone, offline-capable, phone-sized HTML demonstrating X-Ray → Word Atlas card → Practice Hub deck on verified repository and Sources corpus data)
+
+> **Revision note (2026-12-22):** Following the operator's decision on `agentic-machinery/machinery#3178` (Text X-Ray selected to build second, after Opus's *Your name on the wall of Saint Sophia*) and question on how X-Ray relates to the Word Atlas (`/lexicon/`) and Practice Hub (`/practice/`), this revision replaces the earlier standalone `/xray/` pitch with a single unified lexical workbench: **X-Ray lives inside Word Atlas at `/lexicon/xray/`**, shares **one** calque/heritage rule source and shard layer with Atlas, and writes directly into Practice Hub's own `CustomSet` format (`learn_ukrainian_custom_sets_v1`), replacing the buried paste-text step in `#5882`. Ideas #2 and #3 remain below as the original round's record.
 
 ---
 
-## What I Checked Before Proposing
+## What I Checked Before Proposing (and Revising)
 
-To avoid duplicating active work or proposing infrastructure we do not have, I inspected the live sites, open issues across all three repositories, existing plans/designs, and the actual Sources databases:
+To avoid duplicating active work or proposing infrastructure we do not have, I inspected the live sites, open issues across all three repositories, existing Word Atlas and Practice Hub code and data, and the Sources databases:
 
 - **Live sites (HTTP 200 verified):**
   - `https://learn-ukrainian.github.io/` (`/`, `/bio/`, `/bio/danylo-romanovych/`, `/practice/`, `/lexicon/`, `/etymology/`, `/readings/`, `/a1/`): 8 published Trail Post biographies (`site/src/data/bio/entries/`), 395 people in `people.json`, Word Atlas (`/lexicon/`), Practice Hub (`/practice/`), and `/readings/` currently a stub while `#14078` rebuilds the anthology.
   - `https://kube-dojo.github.io/` (`/`, `/uk/`, `/daily/`, `/k8s/`, `/ai/`, `/cloud/`, `/progress/`): `1,097` English docs and `562` Ukrainian docs (`1,659` total), `48` Daily Dojo packs (`src/data/daily/`), and `144` Killercoda lab scenarios (`97` `kubernetes-kubeadm-1node` + `47` `ubuntu`, `491` steps total) in `kubedojo-labs/`.
-- **Open issues checked (290 total across three repos):**
-  - `learn-ukrainian/learn-ukrainian.github.io`: **117 open issues** — notably `#4387` / `#8312` / `#9860` / `#13448` (Word Atlas cards, static per-word «Russification exposed» section, machine-readable Atlas export), `#11151` / `#8407` (Practice Hub decks), `#4542` (Hramatka teacher lesson service), `#14078` (Readings anthology), `#14189` (single history North Star lesson `E02` on Saint Sophia inscriptions + `E12`), `#13903` (Trail Post design).
-  - `kube-dojo/kube-dojo`: **50 open issues** — notably `#2272` (content upgrade), `#4080` / `#4417` (Daily Dojo closed-book Q&A packs), `#4772` (one isolated Ukrainian `kubectl` lab), `#4773` (Cloud Atlas / Kube Isles visual design), `#4776` / `#4783`–`#4786` (Kubernetes 1.38 upgrades), `#4777` (CKNE prep track).
-  - `agentic-machinery/machinery`: **123 open issues** — fleet reliability, pacing, telemetry, sandbox, and hygiene work.
-- **Plans, research docs, and Sources corpus inspected:**
-  - `docs/plans/`, `docs/research/` (including `history/history-design-v3-check-2026-12-20.md` — 117 planned history stories), `curriculum/l2-uk-en/plans/`, and `kube-dojo/docs/design/design.md`.
-  - **Sources corpus (`sources.db` + auxiliary SQLite stores):** VESUM (`6,970,759` inflected forms, including `279,483` `:bad` non-normative forms across `13,756` lemmas), ULIF (`4,742,272` stressed paradigm forms across `269,269` entries), `historical_source_records` (`4,157` Saint Sophia Cathedral inscriptions across `183` architectural panels with `4,156` IIIF crop URLs and `3,233` Korniienko tracings), `literary_texts` (`145,820` chunks, including `797` chunks of Burdo & Videiko's *Trypilska kultura*), `textbooks` (`56,892` chunks), `grinchenko` (`67,275` pre-Soviet 1907 entries), `esum_etymology` (`36,177` entries + `134,836` cognate forms), `puls_cefr` (`5,939` entries: A1 `962`, A2 `1,386`, B1 `2,164`, B2 `1,194`, C1 `233`), `grac_frequency` (`42,110` frequency items), `style_guide` (`342` Borys Antonenko-Davydovych *Як ми говоримо* entries), `movne_pytannya` (`789` curated word pairs, including `29` explicit `not_russianism` verdicts), `movaua` (`580` usage pairs), `ua_gec_errors` (`8,937` annotated real errors: `5,024` `G/Case`, `2,397` `F/Calque`, `1,057` `G/Gender`, `459` `F/Collocation`), and `zno_tasks` (`1,646` tasks).
+- **Live Word Atlas code & data inspected (`#4387`, `#8312`, `#9860`, `#13448`):**
+  - Routes: `site/src/pages/lexicon/index.astro` (`/lexicon/`), `browse.astro` (`/lexicon/browse/`, with `atlas-view-nav` view switcher), and `[lemma].astro` (`/lexicon/<slug>/`, client-hydrated via `WordAtlasClientShell.tsx` + `HttpAtlasDataSource` from `/atlas/`).
+  - Data: `27,127` entries in `lexicon-browse-meta.json` (`27,128` rows in `data/atlas.db`), 31 per-letter browse shards (`/lexicon/browse/<letter>.json`), and 4,096 hash-sharded VESUM form lookup shards (`site/src/lib/lexicon/vesum-form-shard.ts`, generated by `scripts/lexicon/generate_vesum_form_shards.py`).
+  - Usage-label & decolonization engine (`#9603`, `docs/atlas/usage-label-scope.md`): `resolveUsageLabel()`, `resolveHeritageBoxes()`, and `displayGloss()` in `site/src/lib/lexicon/heritage-severity.ts` (mirroring `scripts/lexicon/heritage_classifier.py`), fed by `usageSources` (`schema: atlas-usage-sources.v1`, currently `21` digest-bound records in `lexicon-browse-meta.json`) compiled from `registry/lexicon/heritage_pairs.yaml` (`262` curated pairs: `203` `lexical`, `58` `sense_restricted`, `1` `phrasal`) and `scripts/lexicon/calque_corrections.py`. Every Atlas article already links out to Practice Hub via `atlasPracticeHref(entry.url_slug)` → `/practice/?lemmaId=<slug>` (`#5435`).
+  - Active Atlas programmes: `#8312` moves entry & search data off GitHub Pages to scale from `27,127` to the full VESUM lemma set (`~408k`) with prerendered headword stubs; `#9860` renders the gated «Russification exposed» presentation section on word pages; `#13448` scopes a versioned machine-readable Atlas form for AI clients (decision-only, gated on council/security review + owner ULIF confirmation).
+- **Live Practice Hub code & data inspected (`#11151`, `#8407`, `#4387`):**
+  - Routes & shell: `site/src/pages/practice.astro`, `site/src/lexicon/LexiconPracticeMount.astro`, `site/src/components/LexiconPractice.tsx`, organized into 3 tracks (`VocabularyTrack.tsx`, `GrammarTrack.tsx`, `CoursesTrack.tsx`) plus `LexiconCustomDeckManager.tsx`.
+  - Storage & SRS: `ts-fsrs` (`SRS_STORAGE_KEY = 'lu-lexicon-srs'`), `CustomSet` decks in `site/src/lib/lexicon/custom-decks.ts` (`CUSTOM_SETS_STORAGE_KEY = 'learn_ukrainian_custom_sets_v1'`, synced optionally via `google-drive-sync.ts`), and `55` published practice shards in `lexicon-practice-deck.pointer.json`.
+  - Existing paste-text flow (`#5882`): `site/src/lib/lexicon/paste-text-vocab.ts` + `document-importer.ts` + `LexiconCustomDeckManager.tsx` already implement a buried 3-step paste/upload modal using `VesumFormShardClient` + `/lexicon/browse/<letter>.json` with `#6073` fail-closed save eligibility (`atlas_attested` / `vesum_form` / `unverified`) and regex-stem `PracticeClozeItem` extraction (`caseRule.code = 'document-context'`). It has no inline text view, no ULIF stress or homograph refusal, no calque/Heritage Shield analysis, no inline Atlas card inspection, and no `heritage`/`stress` handoff.
+  - Critical live mode gate: `MEANING_MODES_ENABLED = false` (`#9160`) and `SYNONYM_MODE_ENABLED = false` (`#8714`) in `site/src/lib/lexicon/srs.ts`, so the **currently live playable modes** are `cloze`, `heritage` (`PracticeHeritageItem`), `stress` (`PracticeStress.tsx`), `paronym` (`197` pairs in `paronym_pairs.yaml`), `paradigm`, `classify`, `imperative`, ZNO, and Culture of Speech. `#11151` splits Practice Hub into its own lane; `#8407` adds deterministic per-lesson deck generation (R-33) in the same `Practice*Item` schemas.
+- **Sources corpus (`sources.db` + auxiliary SQLite stores):** VESUM (`6,970,759` inflected forms, including `279,483` `:bad` non-normative forms across `13,756` lemmas), ULIF (`4,742,272` stressed paradigm forms across `269,269` entries), `historical_source_records` (`4,157` Saint Sophia Cathedral inscriptions), `literary_texts` (`145,820` chunks), `textbooks` (`56,892` chunks), `grinchenko` (`67,275` pre-Soviet 1907 entries), `esum_etymology` (`36,177` entries), `puls_cefr` (`5,939` entries: A1 `962`, A2 `1,386`, B1 `2,164`, B2 `1,194`, C1 `233`), `grac_frequency` (`42,110` items), `style_guide` (`342` Borys Antonenko-Davydovych *Як ми говоримо* entries), `movne_pytannya` (`789` curated pairs, including `29` explicit `not_russianism` verdicts), `movaua` (`580` usage pairs), `ua_gec_errors` (`8,937` annotated real errors: `5,024` `G/Case`, `2,397` `F/Calque`, `1,057` `G/Gender`, `459` `F/Collocation`), and `zno_tasks` (`1,646` tasks).
 
-**Novelty check:** None of the three ideas below exists in any open issue or active plan across all three repositories.
+**Novelty check (updated):** Practice Hub already ships a basic paste-text custom-deck modal (`#5882`), and Word Atlas already owns `#9603` source-scoped usage labels and `heritage_pairs.yaml`. What does **not** exist in any open issue or active plan is unifying those pieces into an interactive, source-cited **Text X-Ray** inside Word Atlas (`/lexicon/xray/`) with live ULIF stress (and honest homograph refusal), inline `#9603`-scoped calque coaching, a Hrinchenko (1907) Heritage Shield, an inline Atlas Card Drawer, and one-click export to Practice Hub's live `heritage` / `stress` / `cloze` modes. Ideas #2 and #3 also had no matching open issues at proposal time.
+
+---
+
+## X-Ray, Atlas and Practice as one tool
+
+**Core decision:** Do **not** build Text X-Ray as a separate fourth silo at `/xray/` with its own rule files and word index. Make it the **third view of Word Atlas at `/lexicon/xray/`** — sitting directly beside **Атлас** (`/lexicon/`, single-word search) and **Перегляд А–Я** (`/lexicon/browse/`, alphabetical index) in `atlas-view-nav` — and use the **exact same X-Ray intake component** to upgrade Practice Hub's buried `#5882` paste-text wizard.
+
+One product, three connected modes of working with Ukrainian: **read a whole text** (`/lexicon/xray/`), **inspect any single word** (`/lexicon/<slug>/` or inline Atlas drawer), and **drill what mattered** (`/practice/?deck=<id>` or `/practice/?lemmaId=<slug>`).
+
+### 1. What a learner does across the three in one session
+
+1. **Paste & scan (`/lexicon/xray/`):** A learner, switcher, or teacher opens Word Atlas, taps the **«Рентген тексту»** tab (or enters from Practice Hub's «Створити з тексту»), and pastes an email, news paragraph, or essay. Everything runs locally in the browser; the text never leaves the device.
+2. **Read the four live layers:**
+   - **Наголоси (ULIF):** Every unambiguous word receives its exact ULIF stress mark (*наді́юся*, *листопа́ді*, *про́тягом*). Multi-stress homographs (*за́мок / замо́к*, *доро́га / дорога́*, *робо́ти / ро́боти*, *книжки́ / кни́жки*) get a dotted amber underline and refuse to guess.
+   - **Кальки й пастки (`#9603`-scoped clinic):** Lexical Russianisms (`міроприємство → захід`, `співпадати → збігатися`) and matched phrasal / sense-restricted calques (`приймати участь → брати участь`, `вірна відповідь → правильна відповідь`, `відкрийте вікно → відчиніть вікно`, `включіть світло → увімкніть світло`, `відношення до → ставлення до`) highlight inline with digest-bound Antonenko-Davydovych / NUS textbook locators and a one-click **«Виправити»** rewrite button. Sense-restricted words used in their authentic sense (e.g., *вірний друг*, *відкрити крамницю*) are **not** red-flagged.
+   - **Щит спадщини (1907):** Authentic Ukrainian words that switchers frequently hypercorrect (*надіятися*, *свободний*, *горнятко*, *листопад*, *вагатися*) get a pine-green attestation badge citing Borys Hrinchenko (1907), VESUM/ULIF, and `movne_pytannya` `not_russianism` verdicts.
+   - **CEFR (PULS):** Optional level tint (`A1`–`C1`) and distribution bar showing which words sit above the learner's comfort zone.
+3. **Tap any word → inline Word Atlas card:** Tapping *міроприємстві*, *вірна*, *замок*, *відчинити*, or *надіюся* opens an inline **Atlas Card Drawer** rendered from that word's real `EntryRecord` (ULIF headword stress & grammar label, VESUM paradigm preview, `#9603` scoped heritage box, ULIF / СУМ-20 / ВТС meaning, synonyms, course appearances) with two one-tap links: **«Повна картка в Атласі →»** (`/lexicon/<slug>/`) and **«Тренувати це слово →»** (`/practice/?lemmaId=<slug>`, existing `#5435`).
+4. **One tap → Practice Hub deck (`/practice/?deck=<id>`):** After fixing the text (or while reviewing findings), the learner taps **«У Практику»**. X-Ray applies `#6073` fail-closed attestation (`atlas_attested` / `vesum_form` / `unverified`), maps flagged calques to their **native replacement slugs** (`захід`, `брати`, `правильний`, `відчинити`, `увімкнути`, `ставлення`, `збігатися`, `лише`), attaches matching SHA-256-bound `heritage` pairs + ULIF `stress` targets + `document-context` `cloze_items` built from the learner's own sentences, saves a standard `CustomSet` into `learn_ukrainian_custom_sets_v1` (inheriting Google Drive AppData sync), and opens `/practice/?deck=<id>`.
+5. **Drill immediately on live Practice Hub modes:** Practice Hub opens straight onto the deck's **currently enabled modes** — `heritage` (choose the authentic Ukrainian form in context), `stress` (tap the stressed vowel in `PracticeStress.tsx`), and `cloze` (fill in the corrected word inside the learner's own sentence) — scheduled by `ts-fsrs` (`lu-lexicon-srs`) alongside the learner's daily queue and per-lesson decks (`#8407`).
+
+### 2. Shared data — one rule source, never two copies
+
+| Shared concern | Single canonical source of truth | Compiled client/runtime artifacts | Consumed by |
+| --- | --- | --- | --- |
+| **Calques, Russianisms & sense/phrase rules** | `registry/lexicon/heritage_pairs.yaml` (`262` pairs) + `scripts/lexicon/calque_corrections.py` (`SOURCE_CHECKED_CHUNKS`) + `scripts/lexicon/heritage_classifier.py` (all bound by `#9603` SHA-256 `normativeJudgment` / chunk digests) | One compiler emits: (a) `usageSources` in `lexicon-browse-meta.json` (`atlas-usage-sources.v1`), (b) `practice-heritage.<LEVEL>.json`, and (c) `xray-rules.v1.json` (lexical + phrasal + contextual matchers) | **Word Atlas** (`heritage-severity.ts`), **Practice Hub** (`heritage` drills), **X-Ray** (inline clinic + 1-click fixes) |
+| **Heritage Shield (`not_russianism` anti-hypercorrection)** | One new canonical registry `registry/lexicon/heritage_shield.yaml` seeded from `movne_pytannya.db` (`29` explicit `not_russianism` verdicts) + Hrinchenko (1907) + VESUM/ULIF attestations | Projected into the same `usageSources` / `xray-rules.v1.json` build step | **Word Atlas** (green attestation note, never claiming «питома» from VESUM alone), **X-Ray** (Heritage Shield layer) |
+| **Paronym confusions** | `registry/lexicon/paronym_pairs.yaml` (`197` pairs) | Existing `practice-paronym.<LEVEL>.json` + Atlas `sections.paronyms` + optional nuance markers in `xray-rules.v1.json` | **Word Atlas**, **Practice Hub**, **X-Ray** |
+| **Inflected-form lookup & ULIF stress** | `data/vesum.db` + `ulif_forms` in `sources.db` via `scripts/lexicon/generate_vesum_form_shards.py` | Existing 4,096 hash shards (`/lexicon/vesum-forms/<shardId>.json`, `VesumFormShardClient`) extended with ULIF unambiguous stress + multi-stress homograph array (or a twin hash-sharded stress companion on the same `#8312` asset host) | **Word Atlas**, **Practice Hub** (`#5882`), **X-Ray** |
+| **Word cards, CEFR & glosses** | `data/atlas.db` (`27,128` rows today → `~408k` under `#8312`) + `PULS CEFR` + `#9860` gated «Russification exposed» contrast objects | Existing `/lexicon/browse/<letter>.json` + `HttpAtlasDataSource` (`/atlas/`, moving off GitHub Pages under `#8312`) | **Word Atlas**, **X-Ray** (inline Atlas Card Drawer + CEFR map + `#6073` attestation), **AI Export** (`#13448`, separate versioned API once approved) |
+| **Learner custom decks & SRS state** | Browser `localStorage` + optional Google Drive AppData (`google-drive-sync.ts`) | `CUSTOM_SETS_STORAGE_KEY = 'learn_ukrainian_custom_sets_v1'` (`CustomSet`) and `SRS_STORAGE_KEY = 'lu-lexicon-srs'` (`ts-fsrs`) | **X-Ray** (writes `CustomSet`), **Practice Hub** (reads, drills, syncs, schedules) |
+
+**Non-negotiable invariant:** No Russian or Russian-language sources, and never СУМ-11 as a norm or definition source. A word is labelled a Russianism only on positive `#9603` digest-bound normative evidence (absent from VESUM, Russian morphological shadow, no heritage attestation, and a bound normative passage). `usageSources` and `xray-rules.v1.json` are generated in lockstep from the same commit so X-Ray and an Atlas word page can never disagree about a word.
+
+### 3. What each part owns
+
+| Surface / Lane | Owns | Explicitly does NOT own |
+| --- | --- | --- |
+| **X-Ray** (`/lexicon/xray/`, built under Atlas lane `#4387`; shared intake component reused by Practice `#11151`) | Multi-word text analysis: Ukrainian tokenization, phrasal/contextual rule matching, inline ULIF stress overlay + homograph refusal, inline `#9603`-scoped calque & Heritage Shield highlights, one-click text rewrite, CEFR text profile, fail-closed (`#6073`) word selection, and emitting a Practice `CustomSet` payload | Single-word authority or editorial definitions; private copy of calque rules; FSRS scheduling or drill grading |
+| **Word Atlas** (`/lexicon/`, `/lexicon/browse/`, `/lexicon/<slug>/`, Atlas lane `#4387`) | Single-word canonical reference: `EntryRecord`, ULIF/VESUM morphology & paradigms, ULIF / СУМ-20 / ВТС meanings, ЕСУМ etymology, `#9603` usage-label scope (`resolveUsageLabel` / `resolveHeritageBoxes` / `displayGloss`), `#9860` «Russification exposed» section, `#8312` off-site scale hosting (`~408k`), and `#13448` machine-readable export | Spaced repetition; drill sessions; multi-word document editing |
+| **Practice Hub** (`/practice/`, Practice lane `#11151`; lesson decks from `#8407`) | Retention & drills: FSRS scheduling (`ts-fsrs`), `CustomSet` storage & Google Drive AppData sync, `?lemmaId=` & `?deck=` deep-link session entry, live drill components (`PracticeStress.tsx`, `heritage`, `cloze`, `paronym`, `paradigm`, `classify`, `imperative`, ZNO, Culture of Speech), and weak-area/daily pacing | Full-text X-Ray editor; dictionary card authoring; separate paste-text lemmatizer or calque rules |
+
+### 4. What changes in the Word Atlas and the Practice Hub
+
+**Minimal changes in Word Atlas (`#4387`):**
+1. **Navigation (`site/src/pages/lexicon/browse.astro`, `index.astro`, new `xray.astro`):** Add a third tab **«Рентген тексту»** (`/lexicon/xray/`) to `atlas-view-nav` alongside `Атлас` and `Перегляд А–Я`, plus a compact entry button on `/lexicon/` below `AtlasLandingSearch`.
+2. **Inline Atlas Card Drawer (`site/src/lexicon/`):** Extract a compact drawer renderer over the existing `buildWordAtlasArticleView()` + `resolveHeritageBoxes()` + `displayGloss()` (`word-atlas-article-model.ts`, `heritage-severity.ts`) fed by `HttpAtlasDataSource`, so tapping a word in X-Ray displays the real Atlas card in place (and automatically shows `#9860` «Russification exposed» cards when present) with links to `/lexicon/<slug>/` and `/practice/?lemmaId=<slug>`.
+3. **Single rule compiler (`scripts/lexicon/heritage_classifier.py`, `scripts/audit/generate_search_index.py`):** Add `registry/lexicon/heritage_shield.yaml` and emit `xray-rules.v1.json` in the same compiler pass that produces `usageSources` in `lexicon-browse-meta.json`, recording SHA-256 digests of the shared inputs.
+4. **Stress in existing form shards (`scripts/lexicon/generate_vesum_form_shards.py`, `site/src/lib/lexicon/vesum-form-shard.ts`):** Extend the 4,096 hash-sharded VESUM form shards (or publish a sibling hash-sharded ULIF stress table on the `#8312` asset host) with unambiguous ULIF stress and multi-stress homograph lists so X-Ray needs zero monolithic multi-megabyte client download.
+
+**Minimal changes in Practice Hub (`#11151`):**
+1. **Unify `#5882` Paste-Text (`site/src/components/LexiconCustomDeckManager.tsx`, `paste-text-vocab.ts`, `document-importer.ts`):** Replace the buried paste-text step 1 with a handoff to (or embedded mount of) the shared X-Ray intake workbench, and replace naive regex-stem cloze matching (`getUkrainianStem`) with VESUM-lemmatized `PracticeClozeItem`s built from the exact scanned tokens.
+2. **Deep-link deck activation (`site/src/components/LexiconPractice.tsx`):** Support `/practice/?deck=<customSetId>` alongside existing `/practice/?lemmaId=<slug>` (`#5435`), selecting the newly saved `CustomSet` immediately on load.
+3. **Playable modes today under `#9160` (`site/src/lib/lexicon/custom-decks.ts`, `site/src/components/LexiconPractice.tsx`):** Add three optional, backward-compatible fields on `CustomSet`:
+   - `origin?: 'manual' | 'import' | 'xray'`
+   - `heritage_pair_ids?: string[]` (or `heritage_items?: PracticeHeritageItem[]` referencing canonical `heritage_pairs.yaml` ids)
+   - `stress_lemmas?: string[]` (or `stress_items?: PracticeStressItem[]` in `PracticeStress.tsx`'s vowel-index format)
+   Update `ensureDeckCustomSetCoverage()` so custom decks no longer default solely to `'flashcards'` (which `withoutDisabledPracticeModes()` currently strips while `MEANING_MODES_ENABLED = false` under `#9160`), and instead activate the deck's real `heritage`, `stress`, `cloze`, and `paronym` drills immediately — staying 100% schema-compatible with `#8407` per-lesson decks.
+
+### 5. What we would build first (smallest-first vertical slice)
+
+1. **Slice 1 — Single Rule Compiler & Precision Gate (~2–3 days, shared data):**
+   - Seed `registry/lexicon/heritage_shield.yaml` from the `29` verified `not_russianism` verdicts in `movne_pytannya.db` + Hrinchenko (1907).
+   - Emit `xray-rules.v1.json` from the existing `heritage_pairs.yaml` (`262` pairs) + `calque_corrections.py` + `heritage_shield.yaml` compiler pass, enforcing `#9603` scope rules (`lexical` / `phrasal` / `sense_restricted` context patterns only; zero blanket flags on authentic senses).
+   - Add ULIF form-stress + homograph flags to the hash-sharded form pipeline and benchmark precision/recall on held-out `ua_gec_errors` (`F/Calque`) plus a clean `literary_texts` negative control (`>= 95%` precision, `<= 0.5%` false-positive rate).
+2. **Slice 2 — `/lexicon/xray/` inside Word Atlas (~3–4 days, Atlas lane `#4387`):**
+   - Add the **«Рентген тексту»** tab to `atlas-view-nav` and `/lexicon/` landing.
+   - Mount the client-side X-Ray workbench over `VesumFormShardClient` + `/lexicon/browse/<letter>.json` + `xray-rules.v1.json`, plus the inline **Atlas Card Drawer** over `HttpAtlasDataSource` + `resolveHeritageBoxes()` + `displayGloss()` + links to `/lexicon/<slug>/` and `/practice/?lemmaId=<slug>`.
+3. **Slice 3 — Practice Hub `CustomSet` Bridge (~2–3 days, Practice lane `#11151`):**
+   - Wire X-Ray's **«У Практику»** action to `saveLocalCustomSet()` (`learn_ukrainian_custom_sets_v1`) with fail-closed `#6073` attestation, VESUM-lemmatized `cloze_items`, `heritage_pair_ids`, and `stress_lemmas`.
+   - Add `/practice/?deck=<id>` activation and live `heritage` / `stress` / `cloze` coverage in `LexiconPractice.tsx`, then point `LexiconCustomDeckManager.tsx`'s `#5882` paste flow to the shared X-Ray intake.
+4. **Slice 4 — Scale & Content Growth (parallel, zero rework):**
+   - Grow `heritage_pairs.yaml` (`262` → `~1,500` digest-bound entries) and `heritage_shield.yaml` (`29` → `~200`), automatically upgrading X-Ray, Atlas cards, and Practice `heritage` drills together from one commit.
+   - Automatically inherit `#8312` (`~408k` off-site Atlas shards) and `#9860` («Russification exposed» cards) as soon as those issues land.
 
 ---
 
 ## Top 3 Ideas, Ranked
 
-### 1. «Мовний рентген» — Ukrainian Text X-Ray & Decolonization Clinic (`learn-ukrainian.github.io/xray/`)
+### 1. «Мовний рентген» — Text X-Ray inside Word Atlas (`/lexicon/xray/`) & Practice Hub (`/practice/`)
 
-*Status in open issues: **Not proposed anywhere.** `#9860` adds a static section to individual Word Atlas cards; `#13448` exports Atlas for AI clients; `#4542` builds a separate teacher lesson generator. Nothing lets a human paste arbitrary Ukrainian text into the site for instant, source-cited stress, calque, heritage, and CEFR analysis.*
+*Selected to build #2 (`agentic-machinery/machinery#3178`). Integrated directly into Word Atlas (`/lexicon/xray/`) and Practice Hub (`/practice/`) as detailed in [X-Ray, Atlas and Practice as one tool](#x-ray-atlas-and-practice-as-one-tool) above.*
 
 #### What a learner, teacher, or reader sees
 
-A clean, zero-login, zero-tracking page at `/xray/` where anyone pastes **any** Ukrainian text — a news article, a work email, a school essay, a Telegram post, or a poem — and toggles four live layers that run 100% locally in the browser:
+A zero-login, zero-tracking, phone-ready text workbench at `/lexicon/xray/` (the third view of Word Atlas beside `/lexicon/` and `/lexicon/browse/`, also reachable from `/practice/` Custom Deck Studio) where anyone pastes **any** Ukrainian text and toggles four 100% client-side layers:
 
-1. **Live Stress Overlay («Наголоси»):** Every unambiguous word receives its exact ULIF stress mark (*наді́юся*, *листопа́ді*, *про́тягом*, *вага́тися*). Multi-stress homographs (*за́мок / замо́к*, *доро́га / дорога́*, *робо́ти / ро́боти*, *книжки́ / кни́жки*, *бра́ти / брати́*) get a subtle dotted indicator and a side-panel explanation instead of a silent guess.
-2. **Decolonization & Calque Clinic («Кальки й пастки»):** Highlights Russianisms, bureaucratic calques, and paronym traps (*приймати участь → брати участь*, *міроприємство → захід/подія*, *співпадати → збігатися*, *я рахую, що → я вважаю, що*, *відкрити вікно → відчинити вікно*, *включити світло → увімкнути світло*, *вірна відповідь → правильна відповідь*) with verbatim explanations from Borys Antonenko-Davydovych (*Як ми говоримо*), *Movne Pytannia*, and VESUM `:bad` — plus a one-click **«Виправити»** button that rewrites the text live.
-3. **Heritage Shield («Це не росіянізм!»):** Combats hypercorrection by flagging genuine Ukrainian words that switchers frequently panic about (*надіятися*, *свободний*, *горня/горнятко*, *листопад*, *вагатися*) and proving their authenticity via Borys Hrinchenko (1907), VESUM, and the 29 explicit `not_russianism` verdicts already in `movne_pytannya`.
-4. **CEFR Readability Map & 1-Click Practice Deck:** Colors words by PULS CEFR (`A1`–`C1`), shows the text's level distribution bar, links every word to its Word Atlas card (`/lexicon/<lemma>/`), and converts the user's flagged calques, homographs, and `B1+` vocabulary into a personal FSRS deck inside `/practice/` (`localStorage`) in one click.
+1. **Live Stress Overlay («Наголоси»):** Every unambiguous word receives its exact ULIF stress mark (*наді́юся*, *листопа́ді*, *про́тягом*, *вага́тися*). Multi-stress homographs (*за́мок / замо́к*, *доро́га / дорога́*, *робо́ти / ро́боти*, *книжки́ / кни́жки*, *бра́ти / брати́*) get a dotted amber indicator and explain every ULIF reading instead of guessing.
+2. **Decolonization & Calque Clinic («Кальки й пастки»):** Highlights `#9603`-scoped lexical Russianisms and matched phrasal/contextual calques (*приймати участь → брати участь*, *міроприємство → захід/подія*, *співпадати → збігатися*, *я рахую, що → я вважаю, що*, *відкрийте вікно → відчиніть вікно*, *включіть світло → увімкніть світло*, *вірна відповідь → правильна відповідь*, *відношення до → ставлення до*) with digest-bound citations from Borys Antonenko-Davydovych (*Як ми говоримо*), NUS textbooks, and `heritage_pairs.yaml` — plus a one-click **«Виправити»** rewrite button.
+3. **Heritage Shield («Щит спадщини»):** Prevents hypercorrection by confirming genuine Ukrainian forms (*надіятися*, *свободний*, *горня/горнятко*, *листопад*, *вагатися*) via Borys Hrinchenko (1907), VESUM/ULIF, and `movne_pytannya` `not_russianism` verdicts.
+4. **Inline Word Atlas Card + 1-Click Practice Hub Deck:** Tapping any word opens its real **Word Atlas card** inline (stress, VESUM morphology, ULIF/СУМ-20/ВТС meaning, `#9603` scoped usage box, synonyms, course appearances, `/lexicon/<slug>/`, and `/practice/?lemmaId=<slug>`). Tapping **«У Практику»** builds a fail-closed (`#6073`) Practice Hub `CustomSet` (`learn_ukrainian_custom_sets_v1`) with `lemma_keys`, `cloze_items` (`document-context`), matching `heritage` drills from `heritage_pairs.yaml`, and ULIF `stress` items for `PracticeStress.tsx`.
 
-> **Working Demo — How to View & Run:**
-> - **Interactive browser demo:** Open [`neon-prototype/index.html`](./neon-prototype/index.html) directly in any browser (zero build step, zero network calls) or run `.venv/bin/python -m http.server 8080 --directory docs/research/ideas-2026-12-22/neon-prototype` and visit `http://localhost:8080/`. See [`neon-prototype/README.md`](./neon-prototype/README.md) for a guided walkthrough and [`neon-prototype/preview.png`](./neon-prototype/preview.png) for a live rendered screenshot.
-> - **Automated verification:** Run `node docs/research/ideas-2026-12-22/neon-prototype/verify_demo.mjs` to verify JS syntax, 9/9 calque detection and one-click fix convergence on the workplace sample, 0 false positives on the clean Kyiv sample, Hrinchenko (1907) Heritage Shield protection, and ULIF homograph refusal on 252 verified Sources-corpus tokens.
+> **Working Demo — How to View & Run (Updated for Atlas + Practice integration):**
+> - **Interactive browser demo (desktop & 390 px phone):** Open [`neon-prototype/index.html`](./neon-prototype/index.html) directly in any browser (zero build step, zero network calls) or run `/home/ops/learn-ukrainian/.venv/bin/python -m http.server 8080 --directory docs/research/ideas-2026-12-22/neon-prototype` and visit `http://localhost:8080/`. Built from **213 real Word Atlas cards** (`data/atlas.db` + `usageSources` + ULIF MCP), **252 verified Sources tokens**, and **real `heritage_pairs.yaml` frames**; includes an interactive **Atlas Card Drawer** and a live **Practice Hub Deck** tab (`learn_ukrainian_custom_sets_v1` JSON + playable `heritage`, `stress`, and `cloze` drills). See [`neon-prototype/README.md`](./neon-prototype/README.md), [`neon-prototype/preview.png`](./neon-prototype/preview.png) (desktop), and [`neon-prototype/preview-phone.png`](./neon-prototype/preview-phone.png) (390×844 phone).
+> - **Automated verification:** Run `node docs/research/ideas-2026-12-22/neon-prototype/verify_demo.mjs` to verify JS syntax, 9/9 calque detection and one-click fix convergence, 0 false positives on clean Ukrainian, real Atlas card data & `#9603` scoped citations, Heritage Shield protection, ULIF homograph refusal, valid Practice Hub `CustomSet` / `PracticeClozeItem` / `PracticeHeritageItem` / `PracticeStressItem` schemas (with exact vowel-index check), and zero Russian or СУМ-11 strings.
 
 #### Why it matters
 
-Right now, our richest linguistic moat — `6.97M` VESUM forms, `4.74M` stressed ULIF forms, `279K` VESUM `:bad` forms, `67K` pre-Soviet Hrinchenko entries, Antonenko-Davydovych, *Movne Pytannia*, `8.9K` real UA-GEC errors, and `5.9K` PULS CEFR ratings — is locked behind an internal MCP server or exposed one word at a time. Meanwhile, millions of Ukrainians actively transitioning from Russian to Ukrainian, diaspora learners reading real news, and teachers preparing authentic readings have **no free, private, ad-free, decolonized tool on the web** that cites Ukrainian academic authorities (and never СУМ-11 or Russian sources). A single public utility that turns *any* Ukrainian text into a stressed, decolonized, CEFR-mapped, FSRS-connected study sheet will bring recurring organic traffic straight into our lessons, Word Atlas, and Practice Hub every single day.
+Our deepest linguistic moat — `6.97M` VESUM forms, `4.74M` stressed ULIF forms, `279K` VESUM `:bad` forms, `67K` pre-Soviet Hrinchenko entries, Antonenko-Davydovych, *Movne Pytannia*, `262` curated `heritage_pairs.yaml` entries, `8.9K` real UA-GEC errors, and `5.9K` PULS CEFR ratings — already powers Word Atlas cards one headword at a time and Practice Hub drills one card at a time. Connecting them through `/lexicon/xray/` turns *any* real Ukrainian text a user pastes into an entry ramp into both Word Atlas and Practice Hub — with zero duplicate rules, zero backend servers, and total privacy.
 
 #### What of our resources it uses
 
-- **Corpus:** `ulif_forms`, `vesum.db` (including `:bad` markers), `style_guide` (Antonenko-Davydovych), `movne_pytannya.db`, `movaua.db`, `ua_gec_errors` (development + held-out evaluation split), `grinchenko`, `puls_cefr`, and `grac_frequency.db`. Zero Russian sources; zero СУМ-11.
-- **Fleet & compute:** Parallel curation and cross-family verification across our frontier model seats (Claude Opus/Sonnet, Codex Astra/Sol, and Gemini Neon) to compile ~1,500 precision-checked multi-word calque/paronym rules + ~200 heritage-shield cards, each verified deterministically against VESUM/ULIF/Hrinchenko via `sources` MCP; static shard compilation on existing build hosts.
-- **Hosting:** Zero new servers, zero API costs. Precompiled gzipped static JSON/prefix shards (~1.5–3 MB for top 40,000 inflected forms + full clinic rules + PULS CEFR) served on GitHub Pages and lazy-loaded only when `/xray/` opens. User text never leaves the browser.
+- **Shared Atlas + Practice infrastructure:** `registry/lexicon/heritage_pairs.yaml`, `scripts/lexicon/calque_corrections.py`, `scripts/lexicon/heritage_classifier.py`, `site/src/lib/lexicon/heritage-severity.ts`, `VesumFormShardClient`, `HttpAtlasDataSource`, `custom-decks.ts` (`learn_ukrainian_custom_sets_v1`), `PracticeStress.tsx`, and `LexiconPractice.tsx`.
+- **Corpus:** `ulif_forms`, `vesum.db`, `style_guide` (Antonenko-Davydovych), `movne_pytannya.db`, `movaua.db`, `ua_gec_errors` (held-out benchmark), `grinchenko`, `puls_cefr`, and `grac_frequency.db`. Zero Russian sources; zero СУМ-11.
+- **Fleet & hosting:** Zero new servers, zero API costs. Reuses the existing `/lexicon/vesum-forms/` hash-shard pattern and `#8312` off-site asset host; user text never leaves the browser.
 
 #### Effort and risk
 
-- **Effort:** Medium (~10–14 days for v1: 3 days shard compiler + tokenizer/matcher engine; 5 days parallel fleet curation & cross-family verification of the 1,500-rule clinic + 200 heritage-shield entries; 3 days Astro/Trail Post UI + `/practice/` FSRS bridge + Playwright tests).
+- **Effort:** Small-to-Medium (~8–10 days for the integrated vertical slice across Slices 1–3 above, down from 10–14 days because `VesumFormShardClient`, `heritage-severity.ts`, `usageSources`, `custom-decks.ts`, `PracticeStress.tsx`, and `heritage` drills already exist). Rule growth in Slice 4 runs incrementally in parallel.
 - **Risks & mitigations:**
-  - *False positives on legitimate Ukrainian (hypercorrection harm):* Mitigated by requiring every clinic rule to pass an automated Hrinchenko 1907 + literary-corpus + held-out UA-GEC precision gate (`>= 95%` precision; zero flags on clean classical/modern Ukrainian benchmark paragraphs).
-  - *Client payload bloat:* Mitigated by splitting into an instant core shard (~350 KB gzipped: top 15K GRAC lemmas + clinic rules + PULS CEFR) and on-demand alphabetic stress shards for rare inflections.
-  - *Stress homograph errors:* Mitigated by explicit refusal to guess — ambiguous forms are visibly marked with all ULIF variants so the tool never teaches a wrong stress.
+  - *Rule divergence between Atlas, X-Ray, and Practice:* Eliminated structurally by compiling `usageSources`, `practice-heritage.<LEVEL>.json`, and `xray-rules.v1.json` from the same `heritage_pairs.yaml` + `calque_corrections.py` + `heritage_shield.yaml` sources with SHA-256 provenance.
+  - *False positives on legitimate Ukrainian (hypercorrection harm):* Mitigated by `#9603` scope discipline (`sense_restricted` words only match with explicit context/collocation patterns, never blanket-flagged), Hrinchenko 1907 Heritage Shield, and a `>= 95%` precision / `<= 0.5%` clean-text false-positive gate on held-out UA-GEC + `literary_texts`.
+  - *Empty Practice sessions while `#9160` holds meaning modes:* Mitigated by saving `cloze_items`, `heritage_pair_ids`, and `stress_lemmas` into `CustomSet` and launching Practice Hub on currently enabled modes (`heritage`, `stress`, `cloze`, `paronym`) rather than disabled `flashcards`.
+  - *Stress homograph errors:* Explicit refusal to guess — ambiguous forms show all ULIF variants and link to the Atlas card's heteronym/homonym tabs.
 
 #### First concrete step we can start today
 
-Write a single deterministic Python shard-builder script (`scripts/xray/build_shards.py`) that compiles (a) the top 25,000 GRAC-ranked inflected forms with unambiguous ULIF stress + homograph flags + PULS CEFR + Hrinchenko flags, and (b) an initial 100-rule clinic table seeded from `style_guide` + `movne_pytannya.db`, then benchmark its precision/recall on the held-out `ua_gec_errors` `F/Calque` partition (`2,397` real calques) and a clean-text negative control from `literary_texts`.
+Execute **Slice 1**: seed `registry/lexicon/heritage_shield.yaml` from `movne_pytannya.db` (`29` `not_russianism` verdicts) + Hrinchenko (1907), extend the existing `heritage_classifier.py` / `generate_search_index.py` compiler to emit `xray-rules.v1.json` alongside `usageSources` (from the existing `262` `heritage_pairs.yaml` + `calque_corrections.py` rules), and run the automated precision/recall gate on held-out `ua_gec_errors` (`F/Calque`) and clean `literary_texts`.
 
 #### How we would know it worked
 
-1. **Automated linguistic accuracy gate (pre-launch):** `>= 95%` precision on the held-out UA-GEC `F/Calque` benchmark, `<= 0.5%` false-positive rate on 500 clean Ukrainian literary/news paragraphs, and `100%` stress fidelity against ULIF (zero guessed homographs).
-2. **Learner/user adoption (30 days post-launch via existing privacy-safe GoatCounter analytics):** `/xray/` ranks in the top 5 landing pages on `learn-ukrainian.github.io`, with measurable click-through from `/xray/` into `/lexicon/<lemma>/` and `/practice/` FSRS decks.
+1. **Automated linguistic & schema gates (pre-launch):** `>= 95%` precision on held-out UA-GEC `F/Calque`, `<= 0.5%` false positives on 500 clean Ukrainian literary/news paragraphs, `100%` ULIF stress fidelity (zero guessed homographs), `100%` parity between X-Ray rule scopes and Atlas `resolveUsageLabel()`, and Playwright E2E proof at `1366×768` and `390×844` that a pasted text opens a real Atlas card and launches a playable Practice Hub `heritage` / `stress` / `cloze` session from `learn_ukrainian_custom_sets_v1`.
+2. **Learner adoption (30 days post-launch via existing privacy-safe GoatCounter analytics):** Measurable end-to-end funnel from `/lexicon/xray/` → Atlas word cards (`/lexicon/<slug>/`) → saved Practice Hub decks (`/practice/?deck=<id>`), with higher return practice completion than the legacy `#5882` paste modal.
 
 ---
 
 ### 2. «Стіни Софії» — The Walls of Saint Sophia: 1,000 Years of Voices in Stone (`learn-ukrainian.github.io/sophia/`)
 
-*Status in open issues: **Not proposed anywhere.** `#14189` plans one static history lesson (`E02`) citing a handful of inscriptions. The other ~4,140 records in `historical_source_records` sit invisible inside `sources.db`.*
+*Original round record (operator selected Opus's «Your name on the wall of Saint Sophia» to build first on `agentic-machinery/machinery#3178`). Kept here intact for reference.*
 
 #### What a learner, teacher, or reader sees
 
@@ -94,25 +175,22 @@ Russia's foundational imperial lie is that Ukrainian is a "19th-century inventio
 #### What of our resources it uses
 
 - **Corpus:** `historical_source_records` (`4,157` records already in `sources.db`, including `183` architectural panels, `4,156` IIIF URLs, `3,233` Korniienko tracings, `1,917` UK translations, `1,610` EN translations, `2,956` UK commentaries, `2,706` EN commentaries) + VESUM/ULIF for modern-Ukrainian lemma cross-links + Trail Post biographies & history index.
-- **Fleet & compute:** Automated data-hygiene pass (quarantining upstream anomalies like `max_year=13015` on `#58` and contextualizing the 10 later imperial-era Russian-labeled scratches as historical witnesses, never norms); parallel curation by Gemini Neon, Claude Opus/Sonnet, and Codex Astra/Sol to craft 60–100 "Featured Voices" deep commentary cards and verify every linguistic note through `sources` MCP + cross-family review.
-- **Hosting:** Static JSON index (~1.2 MB gzipped) + Astro page on GitHub Pages; primary imagery linked/referenced via existing `saintsophia.dh.gu.se` provenance URLs (respecting upstream attribution and zero bulk mirror bloat).
+- **Fleet & compute:** Automated data-hygiene pass (quarantining upstream anomalies like `max_year=13015` on `#58` and contextualizing later imperial-era non-local scratches as historical witnesses, never norms); parallel curation across frontier seats to craft 60–100 "Featured Voices" deep commentary cards and verify every linguistic note through `sources` MCP + cross-family review.
+- **Hosting:** Static JSON index (~1.2 MB gzipped) + Astro page on GitHub Pages; primary imagery linked/referenced via existing `saintsophia.dh.gu.se` provenance URLs.
 
 #### Effort and risk
 
-- **Effort:** Low-to-Medium (~7–10 days: 2 days data-cleaning & static JSON compiler; 4 days fleet curation & cross-family scholarly verification of 60–100 Featured Voices + thematic essays; 3 days Trail Post interactive UI).
-- **Risks & mitigations:**
-  - *Upstream metadata anomalies or untranslated fragments (`1,718` rows have no language label; `max_year=13015` on `#58`):* Mitigated by surfacing the verified ~1,600 fully translated bilingual records in the main explorer, quarantining anomalous dates, and labeling fragmentary inscriptions honestly rather than hallucinating translations.
-  - *Terminology & decolonization accuracy:* Strictly follow historical-linguistics rules — "Old East Slavic" / *давньоруська мова* (clarifying *руська* = Kyivan Rus', never "Old Russian"), with zero Russian-language scholarship cited.
-  - *External IIIF image link rot or hotlinking terms:* Link cleanly to the authoritative `saintsophia.dh.gu.se/inscriptions/inscription/<id>/` record and verify IIIF display policy before embedding any remote crop.
+- **Effort:** Low-to-Medium (~7–10 days).
+- **Risks & mitigations:** Surface the verified ~1,600 fully translated bilingual records in the main explorer, quarantine anomalous dates, label fragmentary inscriptions honestly, use "Old East Slavic" / *давньоруська мова* (clarifying *руська* = Kyivan Rus'), and verify IIIF display policy before embedding remote crops.
 
-#### First concrete step we can start today
+#### First concrete step
 
-Run a deterministic audit and export script over `historical_source_records` to produce a clean `sophia-curated-candidates.json` manifest: validate date bounds (`1010–1800`), separate the `1,500+` bilingual translated inscriptions by century/language/genre, select the top 30 human-interest "Featured Voices" (spanning 11th–17th c. Ukrainian, Old East Slavic/Church Slavonic, Greek, Armenian, Polish, and Latin), and verify every link and attribution field.
+Run a deterministic audit and export script over `historical_source_records` to produce a clean `sophia-curated-candidates.json` manifest with validated date bounds (`1010–1800`) and verified attributions.
 
 #### How we would know it worked
 
-1. **Scholarly integrity:** `100%` of Featured Voices pass cross-family fact-check against `historical_source_records` and `saintsophia.dh.gu.se` with zero fabricated readings, zero date anomalies, and verified attributions.
-2. **Reader engagement & reach:** Measurable inbound referrals and shares to `/sophia/`, high interaction depth (timeline/theme filter usage), and click-throughs from `/sophia/` into the `E02` history story and Trail Post biographies.
+1. **Scholarly integrity:** `100%` of Featured Voices pass cross-family fact-check against `historical_source_records` and `saintsophia.dh.gu.se` with zero fabricated readings or date anomalies.
+2. **Reader engagement & reach:** Measurable inbound referrals and click-throughs into `E02` and Trail Post biographies.
 
 ---
 
@@ -130,32 +208,29 @@ An instant **"Debug this incident"** button embedded directly on KubeDojo lesson
 
 #### Why it matters
 
-KubeDojo already has `1,659` pages (`1,097` EN + `562` UK), `48` Daily Dojo packs, and `144` Killercoda labs, yet there is a steep cliff between reading prose and launching an external Killercoda VM (login wall, 60–90 s boot wait, session caps, English-only). Most Kubernetes exam and on-call skill is **diagnostic muscle memory**: knowing *which* `kubectl` command reveals the root cause and *which* YAML field fixes it. A deterministic client-side cluster simulator eliminates the external sandbox friction entirely, works offline during blackouts, upgrades KubeDojo from a textbook into an interactive troubleshooting dojo, and pairs seamlessly with Cloud Atlas / Kube Isles (`#4773`) and Daily Dojo (`#4417`).
+KubeDojo already has `1,659` pages (`1,097` EN + `562` UK), `48` Daily Dojo packs, and `144` Killercoda labs, yet there is a steep cliff between reading prose and launching an external Killercoda VM (login wall, 60–90 s boot wait, session caps, English-only). A deterministic client-side cluster simulator eliminates that friction, works offline during blackouts, and pairs seamlessly with Cloud Atlas / Kube Isles (`#4773`) and Daily Dojo (`#4417`).
 
 #### What of our resources it uses
 
 - **Existing curriculum & lab specs:** The `97` Kubernetes lab directories (`491` total steps with `setup.sh` + `verify.sh`) in `kubedojo-labs/`, KubeDojo's verified Kubernetes 1.38 upgrade notes (`#4783`–`#4786`), and `src/content/docs/uk/glossary.md`.
-- **Fleet & compute:** Codex (Astra/Sol) and Claude (Opus/Sonnet) build the compact deterministic TypeScript cluster state-machine + `kubectl` command interpreter + YAML diff/patch evaluator (~1,200 LOC, zero backend); parallel fleet workers author 40–60 bilingual EN/UK incident snapshots compiled from existing labs, each validated by automated Vitest unit tests (broken state fails check → reference fix passes check) and cross-family review; Ukrainian debriefs checked via `sources` MCP (`verify-ukrainian`).
 - **Hosting:** Pure static TypeScript/JS bundle on GitHub Pages — zero new servers, zero VM billing, zero third-party quota dependencies.
 
 #### Effort and risk
 
-- **Effort:** Medium (~12–16 days for v1: 5 days deterministic state-machine + `kubectl` parser + accessible terminal/YAML UI; 5 days converting 30 core CKA/CKAD/CKS/CKNE/K8s-1.38 incidents in EN + UK with automated solution tests; 3–4 days integration into Starlight/Cloud Atlas + Playwright E2E checks).
-- **Risks & mitigations:**
-  - *Trying to emulate all of Kubernetes (scope creep):* Mitigated strictly by scoping to the **exact 12 `kubectl` verbs** and **8 core resource kinds** (`Pod`, `Deployment`, `Service`, `Endpoints`/`EndpointSlice`, `ConfigMap`, `Secret`, `NetworkPolicy`, `Role`/`RoleBinding` + `Node`/`Event`) used in real CKA/CKAD/CKS/CKNE triage, with honest messaging pointing to the full Killercoda lab for kernel/etcd/kubeadm work.
-  - *Teaching inaccurate `kubectl` behavior:* Mitigated by validating every incident's simulated `kubectl` output format and K8s 1.38 semantics against the real Kubernetes API specification and pinning automated tests per scenario.
+- **Effort:** Medium (~12–16 days for v1).
+- **Risks & mitigations:** Strictly scope to the exact 12 `kubectl` verbs and 8 core resource kinds used in CKA/CKAD/CKS/CKNE triage, with honest links to Killercoda for kernel/etcd/kubeadm work; pin Vitest broken→fixed state-transition tests per scenario.
 
-#### First concrete step we can start today
+#### First concrete step
 
-Build a minimal TypeScript engine prototype in `kube-dojo` implementing 5 `kubectl` commands (`get`, `describe`, `logs`, `patch`, `apply`) over a JSON cluster snapshot for **3 high-value incidents** — (1) CKA 2.1 `CrashLoopBackOff` / broken command, (2) CKA 3.1 `Service` selector mismatch (`0` endpoints), and (3) K8s 1.38 RBAC WebSocket permission change (`#4785`) — with both EN and UK briefs and Vitest proofs that the initial snapshot fails health checks and the target patch heals it.
+Build a minimal TypeScript engine prototype in `kube-dojo` implementing 5 `kubectl` commands (`get`, `describe`, `logs`, `patch`, `apply`) over a JSON cluster snapshot for 3 core incidents (CKA 2.1 `CrashLoopBackOff`, CKA 3.1 `Service` selector mismatch, K8s 1.38 RBAC WebSocket permission change `#4785`) in EN + UK.
 
 #### How we would know it worked
 
 1. **Deterministic correctness:** `100%` of shipped incidents pass automated broken→fixed state-transition tests and KubeDojo's Ukrainian glossary/linguistics checks.
-2. **Learner completion & conversion:** Track incident start-to-solve completion rate on both `/incidents/` and `/uk/incidents/` (target `>= 40%` solve rate on first 30 incidents, with zero third-party login drop-off) and higher return-visit rates compared to static lesson pages.
+2. **Learner completion & conversion:** Target `>= 40%` incident solve rate on `/incidents/` and `/uk/incidents/` with zero third-party login drop-off.
 
 ---
 
 ## Single Strongest Recommendation
 
-Build **#1: «Мовний рентген» (Ukrainian Text X-Ray & Decolonization Clinic)** first — starting today. While «Стіни Софії» is a breathtaking cultural showcase and «KubeSim» removes KubeDojo's biggest friction cliff, **«Мовний рентген» is the only project that turns our single deepest, most unrepeatable technical asset — 6.97M VESUM forms, 4.74M stressed ULIF forms, 279K `:bad` markers, 67K pre-Soviet Hrinchenko entries, Antonenko-Davydovych, *Movne Pytannia*, 8.9K UA-GEC errors, and 5.9K PULS CEFR levels — into an everyday public utility for every Ukrainian speaker, switcher, learner, and teacher on Earth.** Nothing on the web combines live ULIF stress (with honest homograph refusal), primary-source decolonization coaching, an anti-hypercorrection Hrinchenko Heritage Shield, and one-click CEFR-to-FSRS practice decks — running 100% client-side on GitHub Pages with zero server cost and total privacy. It directly advances the core decolonization mission, converts every pasted news article or email into a funnel back into our lessons and Word Atlas, makes ideal parallel use of our multi-model fleet (Claude, Codex, and Gemini) for high-precision rule curation and cross-family verification, and is already proven viable by the working prototype in [`neon-prototype/index.html`](./neon-prototype/index.html).
+Build **#1: «Мовний рентген» as the unified `/lexicon/xray/` view inside Word Atlas, bridged directly into Practice Hub** (now scheduled #2 overall after Opus's Saint Sophia wall experience). Making X-Ray part of Word Atlas instead of a separate `/xray/` silo cuts build effort, eliminates duplicate calque/heritage rule sets by sharing `heritage_pairs.yaml` + `calque_corrections.py` + `#9603` `usageSources` + `VesumFormShardClient`, upgrades Practice Hub's buried `#5882` paste-text wizard into a genuine learning loop, works immediately on today's enabled Practice modes (`heritage`, `stress`, `cloze`, `paronym`) while `#9160` holds meaning modes, and rides `#8312` (`~408k` Atlas scale) and `#9860` («Russification exposed») for free. The unified workflow — live X-Ray, real inline Word Atlas cards, and Practice Hub `CustomSet` decks with playable `heritage` / `stress` / `cloze` drills — is working offline and phone-ready today in [`neon-prototype/index.html`](./neon-prototype/index.html).
