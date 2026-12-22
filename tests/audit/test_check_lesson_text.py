@@ -43,6 +43,7 @@ def test_mistakes_that_blocked_real_reviews_are_errors(line: str, problem: str, 
         ("том\u00a01", "non-breaking space"),
         ("його арест", "possible Russianism"),
         ("За ВЕСУМ обидва слова правильні", "tool name"),
+        ("PULS — «родич» і «приятель».", "tool name"),
     ],
 )
 def test_suspicions_warn_and_never_block(line: str, problem: str) -> None:

@@ -49,7 +49,7 @@ CUT_WORD = re.compile(rf"[{UK}][{LOWER}]+- (?!(?:та|чи|або|але|до|н
 NO_FULL_STOP = re.compile(rf"\w:\s*«[^«»]*[!?…]»(?=\s+[{UPPER}]|\s*(?:\",?)?\s*$)")
 # Plans are working papers: source identifiers and tool names belong there.
 PLAN = re.compile(r"/curriculum/l2-uk-en/(?:lesson-plans|plans)/")
-TOOL_NAME = re.compile(r"\b(?:VESUM|ВЕСУМ|ULIF|УЛІФ)\b")
+TOOL_NAME = re.compile(r"\b(?:VESUM|ВЕСУМ|ULIF|УЛІФ|PULS)\b")
 
 HUNK = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@")
 ESCAPE = re.compile(r"\\(?:u([0-9a-fA-F]{4})|(.))")
