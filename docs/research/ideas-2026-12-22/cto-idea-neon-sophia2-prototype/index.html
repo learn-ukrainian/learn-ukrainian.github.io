@@ -678,7 +678,7 @@
 
       <div class="table-scroll" style="margin-top:1.1rem;">
         <table class="ref-table">
-          <caption>Наші власні приклади відмінювання імен (наголоси й форми перевірено за УЛІФ і ВЕСУМ)</caption>
+          <caption>Наші власні приклади відмінювання імен (форми й наголоси перших трьох стовпців перевірено за УЛІФ і ВЕСУМ; у четвертому подано давні форми для пошуку на порталі)</caption>
           <thead>
             <tr>
               <th scope="col">Ім’я (називний)</th>
@@ -725,24 +725,24 @@
       const SLOW_MS = 4000;
       const TIMEOUT_MS = 20000;
 
-      // 100% OUR OWN DATA: zero portal text, dates, readings, translations, panels, or image URLs.
-      // Only integer record IDs (per operator decision 2026-12-22 12:33 UTC) + our own Ukrainian labels & lesson links.
+      // 100% OUR OWN DATA: zero portal text, dates, readings, translations, panels, places, personal names, or image URLs.
+      // Only integer record IDs (record-ID-only data policy) + our own neutral Ukrainian thematic labels & lesson links.
       const CURATED_VOICES = [
-        { id: 88,   tag: 'Право й угода',     title: 'Купівля землі на стіні собору', desc: 'Угода княгині перед священниками й свідками (урок #14189)', lesson: { label: 'Данило Романович (XIII ст.)', href: 'https://learn-ukrainian.github.io/bio/danylo-romanovych/' } },
-        { id: 1970, tag: 'Переписувач',       title: 'Молитва писати все добре',      desc: 'Прохання про вправну руку українською мовою',               lesson: { label: 'Слово «писати» в Атласі', href: 'https://learn-ukrainian.github.io/lexicon/%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B8/' } },
-        { id: 2318, tag: 'Жіночий голос',     title: 'Молитва Марії',                 desc: 'Коротке українське звернення на стіні храму',                lesson: { label: 'Кличний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/vocative-expanded/' } },
-        { id: 3226, tag: 'Повсякденне життя', title: 'Суперечка про межу',            desc: 'Жива розмовна українська XV століття',                       lesson: { label: 'Атлас слів', href: 'https://learn-ukrainian.github.io/lexicon/' } },
-        { id: 96,   tag: 'Живий давальний',   title: 'Молитва й підпис Войняти',      desc: 'Давальне закінчення на фресці святого Онуфрія',              lesson: { label: 'Давальний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/dative-nouns/' } },
-        { id: 1033, tag: 'Судова драма',      title: 'Справа Анни та Якова',          desc: 'Звернення в кличному відмінку про неправедний суд',          lesson: { label: 'Кличний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/vocative-expanded/' } },
-        { id: 1387, tag: 'Багатомовний Київ', title: 'Вірменський мандрівник із Кафи', desc: 'Пам’ятний запис гостя з Криму в XVI столітті',              lesson: { label: 'Атлас слів', href: 'https://learn-ukrainian.github.io/lexicon/' } },
-        { id: 2781, tag: 'Слово про письмо',  title: '«Рука піде, а праця лишиться»', desc: 'Роздум про силу написаного слова на стіні',                  lesson: { label: 'Слово «рука» в Атласі', href: 'https://learn-ukrainian.github.io/lexicon/%D1%80%D1%83%D0%BA%D0%B0/' } },
-        { id: 53,   tag: 'Європейські гості', title: 'Запис 1643 року польською',     desc: 'Свідчення відкритого й багатомовного Києва XVII ст.',        lesson: { label: 'Іван Сірко (XVII ст.)', href: 'https://learn-ukrainian.github.io/bio/ivan-sirko/' } },
-        { id: 926,  tag: 'Датований запис',   title: 'Підпис Петра (XI століття)',    desc: 'Один із ранніх точно датованих підписів у соборі',           lesson: { label: 'Данило Романович (XIII ст.)', href: 'https://learn-ukrainian.github.io/bio/danylo-romanovych/' } },
+        { id: 88,   tag: 'Право й угода',     title: 'Середньовічна угода на стіні', desc: 'Юридичний запис у просторі собору (пов’язано з уроком #14189)', lesson: { label: 'Данило Романович (XIII ст.)', href: 'https://learn-ukrainian.github.io/bio/danylo-romanovych/' } },
+        { id: 1970, tag: 'Переписувач',       title: 'Молитва переписувача',         desc: 'Прохання про добру працю пером і живий давальний відмінок',      lesson: { label: 'Слово «писати» в Атласі', href: 'https://learn-ukrainian.github.io/lexicon/%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B8/' } },
+        { id: 2318, tag: 'Жіночий голос',     title: 'Коротка жіноча молитва',       desc: 'Приклад звертання в кличному відмінку на стіні собору',           lesson: { label: 'Кличний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/vocative-expanded/' } },
+        { id: 3226, tag: 'Повсякденне життя', title: 'Розмовна суперечка',           desc: 'Жива повсякденна українська мова на тиньку храму',                lesson: { label: 'Атлас слів', href: 'https://learn-ukrainian.github.io/lexicon/' } },
+        { id: 96,   tag: 'Живий давальний',   title: 'Молитва й підпис митця',       desc: 'Поєднання давального закінчення та підпису автора',               lesson: { label: 'Давальний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/dative-nouns/' } },
+        { id: 1033, tag: 'Судова історія',    title: 'Звернення про судову справу',  desc: 'Приклад давнього кличного відмінка в живій мові',                 lesson: { label: 'Кличний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/vocative-expanded/' } },
+        { id: 1387, tag: 'Багатомовний Київ', title: 'Гість із півдня',              desc: 'Свідчення культурних зв’язків і багатомовності Києва',            lesson: { label: 'Атлас слів', href: 'https://learn-ukrainian.github.io/lexicon/' } },
+        { id: 2781, tag: 'Слово про письмо',  title: 'Роздум про силу письма',       desc: 'Напис про те, що написане переживає автора',                      lesson: { label: 'Слово «рука» в Атласі', href: 'https://learn-ukrainian.github.io/lexicon/%D1%80%D1%83%D0%BA%D0%B0/' } },
+        { id: 53,   tag: 'Європейські гості', title: 'Пам’ятний запис гостя',        desc: 'Свідчення відкритого й багатомовного простору собору',            lesson: { label: 'Іван Сірко (XVII ст.)', href: 'https://learn-ukrainian.github.io/bio/ivan-sirko/' } },
+        { id: 926,  tag: 'Датований підпис',  title: 'Ранній датований запис',       desc: 'Один із ранніх підписів із датуванням на стіні',                  lesson: { label: 'Данило Романович (XIII ст.)', href: 'https://learn-ukrainian.github.io/bio/danylo-romanovych/' } },
       ];
 
-      // Our own VESUM/ULIF-verified modern <-> older name equivalence table
+      // Our own modern <-> older name equivalence table (older search keys follow portal translations; Іоанн/Йоан in VESUM)
       const NAME_PAIRS = [
-        { modern: 'Іван',     older: 'Йоанн',   note: 'У перекладах порталу часто вжито давню форму «Йоанн»' },
+        { modern: 'Іван',     older: 'Йоанн',   note: 'У перекладах порталу вжито правопис «Йоанн» (у ВЕСУМ — «Іоанн» / «Йоан»)' },
         { modern: 'Юрій',     older: 'Георгій', note: 'Давня церковна форма імені Юрій — Георгій' },
         { modern: 'Степан',   older: 'Стефан',  note: 'Давня форма імені Степан — Стефан' },
         { modern: 'Семен',    older: 'Симеон',  note: 'Давня форма імені Семен — Симеон' },
@@ -756,7 +756,7 @@
       // Exact ULIF-verified paradigms (checked via query_ulif_records) for offline-capable Learn Ukrainian grammar table
       const ULIF_NAMES_TABLE = [
         { nom: 'Марко́',     dat: 'Марко́ві, Марку́',          voc: 'Марку́',     alt: '—' },
-        { nom: 'Іва́н',      dat: 'Іва́нові, Іва́ну',          voc: 'Іва́не',     alt: 'Йоанн / Іоанн' },
+        { nom: 'Іва́н',      dat: 'Іва́нові, Іва́ну',          voc: 'Іва́не',     alt: 'Іоанн (на порталі: Йоанн)' },
         { nom: 'Петро́',     dat: 'Петро́ві, Петру́',          voc: 'Пе́тре',     alt: '—' },
         { nom: 'Васи́ль',    dat: 'Василе́ві, Василю́',        voc: 'Васи́лю',    alt: 'Василій' },
         { nom: 'Фе́дір',     dat: 'Фе́дорові, Фе́дору',        voc: 'Фе́доре',    alt: 'Феодор' },
