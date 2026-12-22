@@ -108,4 +108,6 @@ Checked with the Sources dictionaries on 22 December 2026.
 | ча́ю, from «чаяти» | form, stress, meaning | confirmed, dated | ЕСУМ vol. 1; СУМ-20 mirror «ЧА́ЯТИ, ча́ю, ча́єш, заст.». VESUM lacks the verb |
 | протопоп → протопіп | form | corrected | VESUM and ULIF have «протопіп»; not «протопоп» |
 | прорисовка → прорис | form | corrected | VESUM lacks «прорисовка» and has «прорис» |
+| Ігорович → Ігорьович | form | corrected | Правопис 2019, § 32, 11, note; VESUM tags the two as the norms of 1992 and 2019 |
+| дяк | meaning | corrected | ULIF gives the rank only, СУМ-20 has no article; ВТС: helps the priest in church, in old Rus also a scribe |
 | касог, касожич, тмутороканець, Манкрман, names of people | form | kept | Historical names from the records. VESUM does not list them |
