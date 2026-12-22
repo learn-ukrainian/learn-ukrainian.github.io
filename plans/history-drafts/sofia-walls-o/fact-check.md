@@ -648,6 +648,20 @@ Note 27 now adds that the essay, unlike the catalogue, dates the two Kuzma inscr
 
 ## After round 6
 
-Eight sentences changed as the table above says. `claude-opus-5-6` checked them again, approved the facts and found two faults of wording in the paragraph about Foma: a contrast that misled, and a plural verb with «хтось». Both are corrected. The independent check of these last sentences is the review of record on the pull request.
+Eight places in the draft changed as the table above says. `claude-opus-5-6` checked them again, approved the facts and found two faults of wording in the paragraph about Foma: a contrast that misled, and a plural verb with «хтось». Both are corrected. The independent check of these last changes is the review of record on the pull request.
 
-All 40 linked quotations were compared with their sources again on 22 December 2026, by script, and match. In one of them, the first line of the deed, the catalogue has one more sign above the line that ordinary fonts cannot show.
+The 40 linked quotations were compared with their sources again on 22 December 2026:
+
+- 38 match by script, which ignores letter case, spacing and the style of quotation marks and dashes.
+- The title of Zabashta's article matches; it was compared by hand.
+- The first line of the deed is an adapted transcription. The catalogue has one more sign above the line (U+E003, a private-use character), which ordinary fonts cannot show. The lesson says so beside the line and links to the full version.
+
+## After the first review of record
+
+Two reviewers judged the lesson at `6669d3bb0760`. `gemini-4-neon-high` approved it. `gpt-6.2-sol` asked for three corrections, and all three are made:
+
+| Finding | Correction |
+| --- | --- |
+| The first line of the deed was shown as an exact transcription, though one sign is missing | The lesson now says that one sign is left out and that the catalogue has it. The list above separates script-checked, adapted and hand-checked quotations |
+| «Желянь була з протилежного боку Києва» stood as a settled fact, though scholars dispute the place | The lesson now names Rybakov as the author of the later date and of both arguments (catalogue, record 84) |
+| `sources.md` named volume 1 of ЕСУМ for «чаяти» | Volume 6, page 283 |

@@ -105,7 +105,7 @@ Checked with the Sources dictionaries on 22 December 2026.
 | фре́ска, княги́ня, о́трок, протопі́п, не́біж, на́ва, глаго́лиця, гри́вня | stress | confirmed | `verify_stresses`, ULIF. «Небіж» also allows «небі́ж» |
 | графі́ті, преста́витися | stress | confirmed | `verify_stresses`, trie; ULIF confirms both |
 | хо́ри (gallery) | stress, meaning | confirmed | СУМ-20 mirror and ВТС: «Відкрита галерея, балкон у верхній частині … в церкві» |
-| ча́ю, from «чаяти» | form, stress, meaning | confirmed, dated | ЕСУМ vol. 1; СУМ-20 mirror «ЧА́ЯТИ, ча́ю, ча́єш, заст.». VESUM lacks the verb |
+| ча́ю, from «чаяти» | form, stress, meaning | confirmed, dated | ЕСУМ vol. 6, p. 283; СУМ-20 mirror «ЧА́ЯТИ, ча́ю, ча́єш, заст.». VESUM lacks the verb |
 | протопоп → протопіп | form | corrected | VESUM and ULIF have «протопіп»; not «протопоп» |
 | прорисовка → прорис | form | corrected | VESUM lacks «прорисовка» and has «прорис» |
 | Ігорович → Ігорьович | form | corrected | Правопис 2019, § 32, 11, note; VESUM tags the two as the norms of 1992 and 2019 |
