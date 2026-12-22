@@ -251,6 +251,8 @@ export default defineConfig({
                 !pathname.startsWith('/lexicon-review/') &&
                 pathname !== '/preview' &&
                 !pathname.startsWith('/preview/') &&
+                // Hidden until the operator publishes the Saint Sophia names page.
+                pathname !== '/sophia-names/' &&
                 !isRedirectSource(page) &&
                 !isHiddenTrackPath(pathname)
               );
