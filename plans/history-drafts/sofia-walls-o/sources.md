@@ -26,7 +26,7 @@ The story rests on the wall itself. Every quoted inscription links to its record
 | [Біографія С. Висоцького](https://www.iananu.org.ua/pro-institut/istoriya/personaliji/spivrobitniki?id=1571), Інститут археології НАН України | Birth, thirty years of work, more than 400 graffiti |
 | [«Культура і життя», № 23, 2013, с. 10](https://upload.wikimedia.org/wikipedia/commons/5/57/Culture_and_life%2C_23-2013.pdf#page=10) | Side-light photography, the 2013 readings, «Храм і люди» |
 | І. Щупак, О. Бурлака, І. Піскарьова, А. Посунько, «Вступ до історії України та громадянської освіти», 5 клас, 2022, с. 190 (corpus: `5-klas-istoriya-schupak-2022_s0190`) | More than 7,000 graffiti |
-| Г. Івакін, «Історичний розвиток Києва XIII–XVI ст.», 1996, с. 162–163 (corpus: `6cadb199_c0192`) | Life in Kyiv after 1240 |
+| Г. Івакін, «Історичний розвиток Києва XIII — середини XVI ст.», 1996, с. 162–163 (corpus: `6cadb199_c0192`) | Life in Kyiv after 1240 |
 | [Енциклопедія історії України, «Тмуторокань»](http://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=DOP&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21CNR=20&S21P01=0&S21P02=0&S21P03=TRN%3D&S21COLORTERMS=0&S21STR=Tmutorokan) | The map pin |
 
 No Russian-language source and no Ukrainian Wikipedia page was used. Catalogue commentaries cite Russian-language scholarship. I quote only the Ukrainian commentary and name such work only where Korniienko reports a disagreement.
@@ -90,7 +90,7 @@ The numbers are the notes in `draft.md`. Catalogue words come from the Ukrainian
 | Peace inscription (plate 57), deed photograph (224), deed drawing (225) | Viacheslav Korniienko, «Корпус графіті Софії Київської», part VIII, 2018 | CC BY-NC, as the catalogue marks them |
 | Map | Coastline and rivers: Natural Earth. Coordinates: © OpenStreetMap contributors | Public domain; ODbL |
 
-The map shows today's coastline and rivers. Bilhorod is pinned at Bilohorodka on the Irpin, Tmutorokan at Taman, the Stuhna crossing at Trypillia. Zhelian is not pinned, because its place is a proposal.
+The map shows today's coastline and rivers. Bilhorod is pinned at Bilohorodka on the Irpin, Tmutorokan at Taman, the Stuhna crossing at Trypillia. Zhelian is not pinned, because scholars place it differently.
 
 ## Language checks
 
