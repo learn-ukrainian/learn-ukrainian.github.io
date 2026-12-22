@@ -650,9 +650,9 @@ Note 27 now adds that the essay, unlike the catalogue, dates the two Kuzma inscr
 
 Eight places in the draft changed as the table above says. `claude-opus-5-6` checked them again, approved the facts and found two faults of wording in the paragraph about Foma: a contrast that misled, and a plural verb with «хтось». Both are corrected. The independent check of these last changes is the review of record on the pull request.
 
-The 40 linked quotations (37 excerpts and 3 titles, numbered in the last section) were compared with their sources again on 22 December 2026:
+The 41 linked quotations (38 excerpts and 3 titles, numbered in the last section) were compared with their sources again on 22 December 2026:
 
-- 38 match by script, which ignores letter case, spacing and the style of quotation marks and dashes.
+- 39 match by script, which ignores letter case, spacing and the style of quotation marks and dashes.
 - The title of Zabashta's article matches; it was compared by hand.
 - The first line of the deed is an adapted transcription. The catalogue has one more sign above the line (U+E003, a private-use character), which ordinary fonts cannot show. The lesson says so beside the line and links to the full version.
 
@@ -666,9 +666,9 @@ Two reviewers judged the lesson at `6669d3bb0760`. `gemini-4-neon-high` approved
 | «Желянь була з протилежного боку Києва» stood as a settled fact, though scholars dispute the place | The lesson now names Rybakov as the author of the later date and of both arguments (catalogue, record 84) |
 | `sources.md` named volume 1 of ЕСУМ for «чаяти» | Volume 6, page 283 |
 
-At `870644653f53` the second review by `gpt-6.2-sol` confirmed the second and third corrections. It counted 41 linked quotations against the 40 named here. A new count by script gives 40, and the list below shows each one.
+At `870644653f53` the second review by `gpt-6.2-sol` confirmed the second and third corrections. It counted 41 linked quotations against the 40 named here, and it was right. My script stopped at the square bracket inside No. 19, «мати його [княгиня Анна]», and passed over that quotation without a word. I first answered that 40 was correct. At `d13c8aa04402` both reviewers found the missing one. The links are now read with a Markdown parser, and No. 19 matches the chronicle. The sentence itself had been checked in round 1 (S087).
 
-## The 40 linked quotations
+## The 41 linked quotations
 
 These are all the links in `draft.md` whose whole text is a quotation or a quoted title, in the order of the lesson. Two more links have «Культура і життя», the name of a newspaper, inside a longer reference to one of its issues. They quote nothing and are not counted.
 
@@ -692,25 +692,26 @@ These are all the links in `draft.md` whose whole text is a quotation or a quote
 | 16 | «Ми волимо битися» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit11.htm) | script |
 | 17 | «хотів він підхватити брата свого, і мало не втонув сам» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit11.htm) | script |
 | 18 | «Місяця травня у 26-те утонув князь ...» | excerpt | [inscription 477](https://saintsophia.dh.gu.se/inscriptions/inscription/477/) | script |
-| 19 | «Чи мені зичиш смерті від води, тому, хто вміє плавати?» | excerpt | [litopys.org.ua](http://litopys.org.ua/paterikon/pat28.htm) | script |
-| 20 | «Воістину отці наші і діди наші оберегли Руськую землю, а ми її хочем погубити» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit12.htm) | script |
-| 21 | «бо поважав він її, як матір» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit12.htm) | script |
-| 22 | «Місяця грудня в 4-те створили мир на Желяні Святополк, Володимир та Олег» | excerpt | [inscription 84](https://saintsophia.dh.gu.se/inscriptions/inscription/84/) | script |
-| 23 | «сімсот гривень “драничних”» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
-| 24 | «З Анною, грішниче Яків, ти розлучився у суді брехливо. Збав мене, Господи, від мук» | excerpt | [inscription 1033](https://saintsophia.dh.gu.se/inscriptions/inscription/1033/) | script |
-| 25 | «ах» | excerpt | [inscription 2199](https://saintsophia.dh.gu.se/inscriptions/inscription/2199/) | script |
-| 26 | «О горе тобі, Андрониче, ох тобі, небоже, чому ти зло створив» | excerpt | [inscription 368](https://saintsophia.dh.gu.se/inscriptions/inscription/368/) | script |
-| 27 | «Кузьма-злодій, ти вкрав м’ясо. Бодай тобі ноги сплутало. Амінь» | excerpt | [inscription 281](https://saintsophia.dh.gu.se/inscriptions/inscription/281/) | script |
-| 28 | «Грамоті навчаючись, Фома-євнух писав це» | excerpt | [localhistory.org.ua](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) | script |
-| 29 | «Писав Петро» | excerpt | [inscription 926](https://saintsophia.dh.gu.se/inscriptions/inscription/926/) | script |
-| 30 | «приставився раб Божий Захарія» | excerpt | [inscription 1074](https://saintsophia.dh.gu.se/inscriptions/inscription/1074/) | script |
-| 31 | «ієрей Святої Софії» | excerpt | [inscription 924](https://saintsophia.dh.gu.se/inscriptions/inscription/924/) | script |
-| 32 | «приїхав до Манкрмана» | excerpt | [inscription 1387](https://saintsophia.dh.gu.se/inscriptions/inscription/1387/) | script |
-| 33 | «На жаль, рука моя піде, але праця (написане мною) тут міцно залишиться» | excerpt | [inscription 2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/) | script |
-| 34 | «Хто написане прочитає – скаже: Господи помилуй цього раба» | excerpt | [inscription 2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/) | script |
-| 35 | «мцⷭѧѥнарѧвъ·л҃·» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | by hand; adapted, one sign left out |
-| 36 | «М(ѣ)с(ѧ)цѧ ѥнарѧ въ ·л҃·» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
-| 37 | «Місяця січня 30-го» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
-| 38 | «Історія шанування та образного потрактування св. Онуфрія Великого в Русі-Україні періоду Середньовіччя – раннього Нового часу: вступ до теми» | title | [www.sm.etnolog.org.ua](https://www.sm.etnolog.org.ua/zmist/2019/2/14.pdf) | by hand |
-| 39 | «Повість врем’яних літ» | title | [litopys.org.ua](http://litopys.org.ua/pvlyar/yar05.htm) | script |
-| 40 | «Людські долі на стінах Святої Софії» | title | [localhistory.org.ua](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) | script |
+| 19 | «І плакала за ним мати його [княгиня Анна], і всі люди плакали за ним сильно, юності його заради» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit11.htm) | script |
+| 20 | «Чи мені зичиш смерті від води, тому, хто вміє плавати?» | excerpt | [litopys.org.ua](http://litopys.org.ua/paterikon/pat28.htm) | script |
+| 21 | «Воістину отці наші і діди наші оберегли Руськую землю, а ми її хочем погубити» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit12.htm) | script |
+| 22 | «бо поважав він її, як матір» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit12.htm) | script |
+| 23 | «Місяця грудня в 4-те створили мир на Желяні Святополк, Володимир та Олег» | excerpt | [inscription 84](https://saintsophia.dh.gu.se/inscriptions/inscription/84/) | script |
+| 24 | «сімсот гривень “драничних”» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
+| 25 | «З Анною, грішниче Яків, ти розлучився у суді брехливо. Збав мене, Господи, від мук» | excerpt | [inscription 1033](https://saintsophia.dh.gu.se/inscriptions/inscription/1033/) | script |
+| 26 | «ах» | excerpt | [inscription 2199](https://saintsophia.dh.gu.se/inscriptions/inscription/2199/) | script |
+| 27 | «О горе тобі, Андрониче, ох тобі, небоже, чому ти зло створив» | excerpt | [inscription 368](https://saintsophia.dh.gu.se/inscriptions/inscription/368/) | script |
+| 28 | «Кузьма-злодій, ти вкрав м’ясо. Бодай тобі ноги сплутало. Амінь» | excerpt | [inscription 281](https://saintsophia.dh.gu.se/inscriptions/inscription/281/) | script |
+| 29 | «Грамоті навчаючись, Фома-євнух писав це» | excerpt | [localhistory.org.ua](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) | script |
+| 30 | «Писав Петро» | excerpt | [inscription 926](https://saintsophia.dh.gu.se/inscriptions/inscription/926/) | script |
+| 31 | «приставився раб Божий Захарія» | excerpt | [inscription 1074](https://saintsophia.dh.gu.se/inscriptions/inscription/1074/) | script |
+| 32 | «ієрей Святої Софії» | excerpt | [inscription 924](https://saintsophia.dh.gu.se/inscriptions/inscription/924/) | script |
+| 33 | «приїхав до Манкрмана» | excerpt | [inscription 1387](https://saintsophia.dh.gu.se/inscriptions/inscription/1387/) | script |
+| 34 | «На жаль, рука моя піде, але праця (написане мною) тут міцно залишиться» | excerpt | [inscription 2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/) | script |
+| 35 | «Хто написане прочитає – скаже: Господи помилуй цього раба» | excerpt | [inscription 2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/) | script |
+| 36 | «мцⷭѧѥнарѧвъ·л҃·» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | by hand; adapted, one sign left out |
+| 37 | «М(ѣ)с(ѧ)цѧ ѥнарѧ въ ·л҃·» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
+| 38 | «Місяця січня 30-го» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
+| 39 | «Історія шанування та образного потрактування св. Онуфрія Великого в Русі-Україні періоду Середньовіччя – раннього Нового часу: вступ до теми» | title | [www.sm.etnolog.org.ua](https://www.sm.etnolog.org.ua/zmist/2019/2/14.pdf) | by hand |
+| 40 | «Повість врем’яних літ» | title | [litopys.org.ua](http://litopys.org.ua/pvlyar/yar05.htm) | script |
+| 41 | «Людські долі на стінах Святої Софії» | title | [localhistory.org.ua](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) | script |
