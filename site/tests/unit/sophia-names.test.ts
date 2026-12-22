@@ -31,6 +31,7 @@ test('defect class: a name in another case form is not found', () => {
   expect(queries('Марко')).toEqual(['Марк']);
   expect(queries('Федір')).toEqual(['Федір', 'Федор']);
   expect(queries('Mark')).toEqual(['Mark']);
+  expect(queries('Йона')).toEqual(['Йон', 'Йон'.normalize('NFD')]);
   for (const [name, text] of [
     ['Марко', 'Приклад для Марка'], ['Олена', 'Приклад про Олену'], ['Федір', 'Приклад Федора'],
     ['Андрій', 'Приклад Андрієві'], ['Ілля', 'Приклад Іллі'], ['Марія', 'Приклад Марії'], ['Іван', 'Іван-Приклад'],
@@ -41,6 +42,8 @@ test('defect class: a name in another case form is not found', () => {
 });
 
 test('defect class: a surname, a longer name or a hit in a comment is shown as the visitor’s name', () => {
+  expect(finds('Тимофій', 'Приклад Тимофійович'.normalize('NFD'))).toBe(false);
+  expect(finds('Тимофій', 'Приклад Тимофій'.normalize('NFD'))).toBe(true);
   for (const text of ['Приклад Маркович', 'Приклад Марків', 'Приклад Маркіян', 'маркований приклад', '']) {
     expect(finds('Марко', text), text).toBe(false);
   }

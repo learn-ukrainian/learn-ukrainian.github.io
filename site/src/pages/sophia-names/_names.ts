@@ -26,8 +26,8 @@ export function tidy(typed: string): string {
 
 const isLatin = (name: string) => /\p{Script=Latin}/u.test(name);
 
-/** What to ask the portal: its search matches parts of words, so «Олен» also finds «Олену». */
-export function queries(name: string): string[] {
+/** The part of a name that stays in every case form: «Олен» is in «Олена» and in «Олену». */
+function stems(name: string): string[] {
   if (isLatin(name)) return [name];
   const stem = name.length > 3 ? name.replace(/[аеєиіїоуюяьй]$/, '') : name;
   // Федір, Федора: the vowel changes when an ending opens the syllable.
@@ -36,10 +36,14 @@ export function queries(name: string): string[] {
 
 const HOLY = /(?<!\p{L})(?:(?:св\.|свят\S*|апостол\S*|архангел\S*|пророк\S*|мученик\S*|saints?|st\.?|holy|martyrs?|apostles?|archangels?|prophets?)(?:\s+\S+\s+[{(]?(?:та|і|й|and)[})]?)?|день)\s*[{([]?\s*$/iu;
 
+/** What to ask the portal. Some of its texts write й and ї as two characters, and its search tells the two apart. */
+export const queries = (name: string) => [...new Set(stems(name).flatMap((stem) => [stem, stem.normalize('NFD')]))];
+
 /** Finds a name in any case form, but not a surname made from it and not a saint. */
-function names(name: string, text: string): boolean {
+function names(name: string, written: string): boolean {
+  const text = written.normalize('NFC');
   const ending = isLatin(name) ? '' : '(?:[аяойьуюиії]|[оеє]м|[оеє]ю|[оеє]в[иі])?';
-  const word = new RegExp(`(?<![\\p{L}’-])(?:${queries(name).join('|')})${ending}(?![\\p{L}’])`, 'gu');
+  const word = new RegExp(`(?<![\\p{L}’-])(?:${stems(name).join('|')})${ending}(?![\\p{L}’])`, 'gu');
   return [...text.matchAll(word)].some(({ index }) => !HOLY.test(text.slice(0, index)));
 }
 
