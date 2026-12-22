@@ -1,0 +1,6232 @@
+{
+  "schema": "vesum-ulif-forms.v1",
+  "generatedAt": "2026-12-22T15:44:28+00:00",
+  "formCount": 374,
+  "forms": {
+    "а": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "а"
+      ],
+      "pos": [
+        "conj",
+        "intj",
+        "part"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "а",
+      "attestation": "atlas_attested"
+    },
+    "або": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "або"
+      ],
+      "pos": [
+        "conj"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "а́бо",
+        "або́"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "або",
+      "attestation": "atlas_attested"
+    },
+    "адаптуватися": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "адаптуватися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "адаптува́тися",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "адаптуватися",
+      "attestation": "atlas_attested"
+    },
+    "але": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "але"
+      ],
+      "pos": [
+        "conj",
+        "intj",
+        "part"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "але́",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "але",
+      "attestation": "atlas_attested"
+    },
+    "андрушівка": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Андрушівка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "андру́шівка",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "астероїдів": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "астероїд"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "астеро́їдів",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "астероїд",
+      "attestation": "atlas_attested"
+    },
+    "атмосфера": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "атмосфера"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "атмосфе́ра",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "атмосфера",
+      "attestation": "atlas_attested"
+    },
+    "багато": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "багато"
+      ],
+      "pos": [
+        "adv",
+        "numr"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "бага́то",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "багато",
+      "attestation": "atlas_attested"
+    },
+    "банально": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "банально"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "бана́льно",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "банально",
+      "attestation": "atlas_attested"
+    },
+    "батьки": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "батьки",
+        "батько"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "батьки́",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "батьки",
+      "attestation": "atlas_attested"
+    },
+    "бере": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Бер",
+        "бер",
+        "брати"
+      ],
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "бе́ре",
+        "бере́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "бере",
+      "attestation": "atlas_attested"
+    },
+    "беру": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Бер",
+        "бер",
+        "брати"
+      ],
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "бе́ру",
+        "беру́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "брати",
+      "attestation": "atlas_attested"
+    },
+    "брала": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "брати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "бра́ла",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "брати",
+      "attestation": "atlas_attested"
+    },
+    "брати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "брат",
+        "брати"
+      ],
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "бра́ти",
+        "брати́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "брати",
+      "attestation": "atlas_attested"
+    },
+    "буде": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "бути"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "бу́де",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "бути",
+      "attestation": "atlas_attested"
+    },
+    "будь": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "бути"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "бути",
+      "attestation": "atlas_attested"
+    },
+    "будь-яка": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "будь-який"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "будь-яка́",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "будь-який",
+      "attestation": "atlas_attested"
+    },
+    "буквально": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "буквально"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "буква́льно",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "буквально",
+      "attestation": "atlas_attested"
+    },
+    "більшої": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "більший"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "бі́льшої",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "більший",
+      "attestation": "atlas_attested"
+    },
+    "біля": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "біля"
+      ],
+      "pos": [
+        "prep"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "бі́ля",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "біля",
+      "attestation": "atlas_attested"
+    },
+    "в": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "в"
+      ],
+      "pos": [
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "в",
+      "attestation": "atlas_attested"
+    },
+    "вагатися": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вагатися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вага́тися",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "вагатися",
+      "attestation": "atlas_attested"
+    },
+    "важко": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "важко"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ва́жко",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "важко",
+      "attestation": "atlas_attested"
+    },
+    "вас": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ви"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "ви",
+      "attestation": "atlas_attested"
+    },
+    "ваше": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ваш"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ва́ше",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "ваш",
+      "attestation": "atlas_attested"
+    },
+    "вашу": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ваш"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ва́шу",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "ваш",
+      "attestation": "atlas_attested"
+    },
+    "вважати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вважати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вважа́ти",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вважати",
+      "attestation": "atlas_attested"
+    },
+    "вважаю": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вважати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вважа́ю",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вважати",
+      "attestation": "atlas_attested"
+    },
+    "вважають": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вважати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вважа́ють",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вважати",
+      "attestation": "atlas_attested"
+    },
+    "вважає": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вважати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вважа́є",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вважати",
+      "attestation": "atlas_attested"
+    },
+    "вважаємо": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вважати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вважа́ємо",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вважати",
+      "attestation": "atlas_attested"
+    },
+    "вважаєте": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вважати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вважа́єте",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вважати",
+      "attestation": "atlas_attested"
+    },
+    "вважаєш": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вважати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вважа́єш",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вважати",
+      "attestation": "atlas_attested"
+    },
+    "вдома": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вдома"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вдо́ма",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вдома",
+      "attestation": "atlas_attested"
+    },
+    "вечерю": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вечеря"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вече́рю",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "вечеря",
+      "attestation": "atlas_attested"
+    },
+    "вже": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вже"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вже",
+      "attestation": "atlas_attested"
+    },
+    "взяти": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "взяти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "взя́ти",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "взяти",
+      "attestation": "atlas_attested"
+    },
+    "ви": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ви"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "ви",
+      "attestation": "atlas_attested"
+    },
+    "вибір": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вибір"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ви́бір",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "вибір",
+      "attestation": "atlas_attested"
+    },
+    "вимагає": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вимагати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вимага́є",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "вимагати",
+      "attestation": "atlas_attested"
+    },
+    "виробилась": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "виробитися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ви́робилась",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "вирішенню": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вирішення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ви́рішенню",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вирішення",
+      "attestation": "atlas_attested"
+    },
+    "вирішення": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вирішення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ви́рішення",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вирішення",
+      "attestation": "atlas_attested"
+    },
+    "вирішенням": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вирішення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ви́рішенням",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вирішення",
+      "attestation": "atlas_attested"
+    },
+    "включати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "включати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "включа́ти",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "включати",
+      "attestation": "atlas_attested"
+    },
+    "включи": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "включити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "включи́",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "включити",
+      "attestation": "atlas_attested"
+    },
+    "включив": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "включити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "включи́в",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "включити",
+      "attestation": "atlas_attested"
+    },
+    "включити": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "включити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "включи́ти",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "включити",
+      "attestation": "atlas_attested"
+    },
+    "включіть": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "включити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "включі́ть",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "включити",
+      "attestation": "atlas_attested"
+    },
+    "власні": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "власний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вла́сні",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "власний",
+      "attestation": "atlas_attested"
+    },
+    "вмикати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вмикати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вмика́ти",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "вмикати",
+      "attestation": "atlas_attested"
+    },
+    "вона": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Вон",
+        "вона"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "во́на",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "вона",
+      "attestation": "atlas_attested"
+    },
+    "впродовж": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "впродовж"
+      ],
+      "pos": [
+        "adv",
+        "prep"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "впродо́вж",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "впродовж",
+      "attestation": "atlas_attested"
+    },
+    "все": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ввесь",
+        "весь",
+        "все"
+      ],
+      "pos": [
+        "adj",
+        "adv",
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "все",
+      "attestation": "atlas_attested"
+    },
+    "всюди": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "всюди"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "всю́ди",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "всюди",
+      "attestation": "atlas_attested"
+    },
+    "входила": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "входити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "вхо́дила",
+        "входи́ла"
+      ],
+      "cefr": "B1",
+      "atlasSlug": "входити",
+      "attestation": "atlas_attested"
+    },
+    "входило": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "входити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "вхо́дило",
+        "входи́ло"
+      ],
+      "cefr": "B1",
+      "atlasSlug": "входити",
+      "attestation": "atlas_attested"
+    },
+    "вчитися": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вчитися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вчи́тися",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "вчитися",
+      "attestation": "atlas_attested"
+    },
+    "відвідували": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відвідувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відві́дували",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "відвідувати",
+      "attestation": "atlas_attested"
+    },
+    "відкрив": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відкрити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відкри́в",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "відкрити",
+      "attestation": "atlas_attested"
+    },
+    "відкривати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відкривати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відкрива́ти",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "відкривати",
+      "attestation": "atlas_attested"
+    },
+    "відкриває": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відкривати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відкрива́є",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "відкривати",
+      "attestation": "atlas_attested"
+    },
+    "відкрий": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відкрити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відкри́й",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "відкрити",
+      "attestation": "atlas_attested"
+    },
+    "відкрийте": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відкрити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відкри́йте",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "відкрити",
+      "attestation": "atlas_attested"
+    },
+    "відкрила": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відкрити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відкри́ла",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "відкрити",
+      "attestation": "atlas_attested"
+    },
+    "відкрити": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відкрити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відкри́ти",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "відкрити",
+      "attestation": "atlas_attested"
+    },
+    "відношенню": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відношення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відно́шенню",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "відношення",
+      "attestation": "atlas_attested"
+    },
+    "відношення": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відношення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відно́шення",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "відношення",
+      "attestation": "atlas_attested"
+    },
+    "відношенням": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відношення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відно́шенням",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "відношення",
+      "attestation": "atlas_attested"
+    },
+    "відповідь": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відповідь"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ві́дповідь",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "відповідь",
+      "attestation": "atlas_attested"
+    },
+    "відраза": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відраза"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відра́за",
+      "stressVariants": [],
+      "cefr": "C1",
+      "atlasSlug": "відраза",
+      "attestation": "atlas_attested"
+    },
+    "відчини": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відчинити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відчини́",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "відчинити",
+      "attestation": "atlas_attested"
+    },
+    "відчинив": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відчинити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відчини́в",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "відчинити",
+      "attestation": "atlas_attested"
+    },
+    "відчинила": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відчинити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відчини́ла",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "відчинити",
+      "attestation": "atlas_attested"
+    },
+    "відчинити": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відчинити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відчини́ти",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "відчинити",
+      "attestation": "atlas_attested"
+    },
+    "відчиняти": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відчиняти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відчиня́ти",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "відчиняти",
+      "attestation": "atlas_attested"
+    },
+    "відчиняє": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відчиняти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відчиня́є",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "відчиняти",
+      "attestation": "atlas_attested"
+    },
+    "відчиніть": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "відчинити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "відчині́ть",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "відчинити",
+      "attestation": "atlas_attested"
+    },
+    "вікно": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Вікно",
+        "вікно"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "вікно́",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "вікно",
+      "attestation": "atlas_attested"
+    },
+    "вірна": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вірний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ві́рна",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "вірний",
+      "attestation": "atlas_attested"
+    },
+    "вірне": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вірний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ві́рне",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "вірний",
+      "attestation": "atlas_attested"
+    },
+    "вірний": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вірний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ві́рний",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "вірний",
+      "attestation": "atlas_attested"
+    },
+    "вірну": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вірний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ві́рну",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "вірний",
+      "attestation": "atlas_attested"
+    },
+    "вірні": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "вірний",
+        "вірні"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ві́рні",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "вірний",
+      "attestation": "atlas_attested"
+    },
+    "гальчин": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Гальчин"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "га́льчин",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "горнятко": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "горнятко"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "горня́тко",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "горнятко",
+      "attestation": "atlas_attested"
+    },
+    "городі": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Город",
+        "город"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "го́роді",
+        "горо́ді"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "город",
+      "attestation": "atlas_attested"
+    },
+    "готуючи": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "готуючи"
+      ],
+      "pos": [
+        "advp"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "готу́ючи",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "гратися": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "гратися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "гра́тися",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "гратися",
+      "attestation": "atlas_attested"
+    },
+    "громадські": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Громадський",
+        "громадський"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "грома́дські",
+        "громадські́"
+      ],
+      "cefr": "B1",
+      "atlasSlug": "громадський",
+      "attestation": "atlas_attested"
+    },
+    "громаду": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Громада",
+        "громада"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "грома́ду",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "громада",
+      "attestation": "atlas_attested"
+    },
+    "громаді": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Громада",
+        "громада"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "грома́ді",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "громада",
+      "attestation": "atlas_attested"
+    },
+    "грядками": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Грядки",
+        "грядка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "гря́дками",
+        "грядка́ми"
+      ],
+      "cefr": null,
+      "atlasSlug": "грядка",
+      "attestation": "atlas_attested"
+    },
+    "гірська": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Гірськ",
+        "гірський"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "гі́рська",
+        "гірська́"
+      ],
+      "cefr": "B1",
+      "atlasSlug": "гірський",
+      "attestation": "atlas_attested"
+    },
+    "далі": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Даль",
+        "Даля",
+        "Далі",
+        "даль",
+        "далі"
+      ],
+      "pos": [
+        "adv",
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "да́лі",
+        "далі́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "далі",
+      "attestation": "atlas_attested"
+    },
+    "два": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "два"
+      ],
+      "pos": [
+        "numr"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "два",
+      "attestation": "atlas_attested"
+    },
+    "двері": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "двері"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "две́рі",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "двері",
+      "attestation": "atlas_attested"
+    },
+    "дезорієнтувала": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "дезорієнтувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "дезорієнтува́ла",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "декілька": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "декілька"
+      ],
+      "pos": [
+        "numr"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "де́кілька",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "декілька",
+      "attestation": "atlas_attested"
+    },
+    "дзвінків": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Дзвінки",
+        "дзвінок"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "дзві́нків",
+        "дзвінкі́в"
+      ],
+      "cefr": "B1",
+      "atlasSlug": "дзвінок",
+      "attestation": "atlas_attested"
+    },
+    "дитинстві": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "дитинство"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "дити́нстві",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "дитинство",
+      "attestation": "atlas_attested"
+    },
+    "до": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "до"
+      ],
+      "pos": [
+        "noun",
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "до",
+      "attestation": "atlas_attested"
+    },
+    "довелося": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "довестися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "довело́ся",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "довелося",
+      "attestation": "atlas_attested"
+    },
+    "дома": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Дома",
+        "дома"
+      ],
+      "pos": [
+        "adv",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "до́ма",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "дома",
+      "attestation": "atlas_attested"
+    },
+    "домашня": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "домашній"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "дома́шня",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "домашній",
+      "attestation": "atlas_attested"
+    },
+    "допоможуть": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "допомогти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "допомо́жуть",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "допомогти",
+      "attestation": "atlas_attested"
+    },
+    "дорога": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "дорога",
+        "дорогий"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "доро́га",
+        "дорога́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "дорога",
+      "attestation": "atlas_attested"
+    },
+    "досить": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "досить"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "до́сить",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "досить",
+      "attestation": "atlas_attested"
+    },
+    "дослідження": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "дослідження"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "дослі́дження",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "дослідження",
+      "attestation": "atlas_attested"
+    },
+    "друг": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "друг"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "друг",
+      "attestation": "atlas_attested"
+    },
+    "думки": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Думка",
+        "думка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "ду́мки",
+        "думки́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "думка",
+      "attestation": "atlas_attested"
+    },
+    "жаль": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "жаль"
+      ],
+      "pos": [
+        "adv",
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "жаль",
+      "attestation": "atlas_attested"
+    },
+    "життя": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "життя"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "життя́",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "життя",
+      "attestation": "atlas_attested"
+    },
+    "з": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "з"
+      ],
+      "pos": [
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "з",
+      "attestation": "atlas_attested"
+    },
+    "з'явилась": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "з'явитися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "з'яви́лась",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "з-явитися",
+      "attestation": "atlas_attested"
+    },
+    "за": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "за"
+      ],
+      "pos": [
+        "adv",
+        "part",
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "за",
+      "attestation": "atlas_attested"
+    },
+    "забув": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "забути"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "забу́в",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "забути",
+      "attestation": "atlas_attested"
+    },
+    "завітає": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "завітати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "завіта́є",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "завітати",
+      "attestation": "atlas_attested"
+    },
+    "закладають": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "закладати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "заклада́ють",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "закладати",
+      "attestation": "atlas_attested"
+    },
+    "залученості": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "залученість"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "залу́ченості",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "замок": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Замок",
+        "замок",
+        "замокти"
+      ],
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "за́мок",
+        "замо́к"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "замок",
+      "attestation": "atlas_attested"
+    },
+    "занепаді": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "занепад"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "зане́паді",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "занепад",
+      "attestation": "atlas_attested"
+    },
+    "зараз": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "зараз",
+        "зараза"
+      ],
+      "pos": [
+        "adv",
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "за́раз",
+        "зара́з"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "зараз",
+      "attestation": "atlas_attested"
+    },
+    "засвоюють": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "засвоювати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "засво́юють",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "засвоювати",
+      "attestation": "atlas_attested"
+    },
+    "захмарні": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "захмарний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "захма́рні",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "заходи": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "захід"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "за́ходи",
+        "заходи́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "заходи",
+      "attestation": "atlas_attested"
+    },
+    "заході": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "захід"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "за́хо́ді",
+        "за́ході"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "захід",
+      "attestation": "atlas_attested"
+    },
+    "заходів": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "захід"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "за́ходів",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "захід",
+      "attestation": "atlas_attested"
+    },
+    "захід": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "захід"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "за́хі́д",
+        "за́хід"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "захід",
+      "attestation": "atlas_attested"
+    },
+    "збігався": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "збігатися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "збі́гався",
+        "збіга́вся"
+      ],
+      "cefr": null,
+      "atlasSlug": "збігатися",
+      "attestation": "atlas_attested"
+    },
+    "збігалися": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "збігатися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "збі́галися",
+        "збіга́лися"
+      ],
+      "cefr": null,
+      "atlasSlug": "збігатися",
+      "attestation": "atlas_attested"
+    },
+    "збігатися": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "збігатися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "збі́гатися",
+        "збіга́тися"
+      ],
+      "cefr": null,
+      "atlasSlug": "збігатися",
+      "attestation": "atlas_attested"
+    },
+    "збігаються": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "збігатися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "збі́гаються",
+        "збіга́ються"
+      ],
+      "cefr": null,
+      "atlasSlug": "збігатися",
+      "attestation": "atlas_attested"
+    },
+    "збігається": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "збігатися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "збі́гається",
+        "збіга́ється"
+      ],
+      "cefr": null,
+      "atlasSlug": "збігатися",
+      "attestation": "atlas_attested"
+    },
+    "зможете": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "змогти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "змо́жете",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "змогти",
+      "attestation": "atlas_attested"
+    },
+    "знайти": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "знайти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "знайти́",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "знайти",
+      "attestation": "atlas_attested"
+    },
+    "знаходила": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "знаходити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "знахо́дила",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "знаходити",
+      "attestation": "atlas_attested"
+    },
+    "значить": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "значити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "зна́чить",
+        "значи́ть"
+      ],
+      "cefr": "B2",
+      "atlasSlug": "значить",
+      "attestation": "atlas_attested"
+    },
+    "значною": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "значний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "значно́ю",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "значний",
+      "attestation": "atlas_attested"
+    },
+    "зусиль": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "зусилля"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "зуси́ль",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "зусилля",
+      "attestation": "atlas_attested"
+    },
+    "й": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "й"
+      ],
+      "pos": [
+        "conj",
+        "part"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "й",
+      "attestation": "atlas_attested"
+    },
+    "кави": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "кава"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ка́ви",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "кава",
+      "attestation": "atlas_attested"
+    },
+    "кажуть": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "казати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ка́жуть",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "казати",
+      "attestation": "atlas_attested"
+    },
+    "карантин": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "карантин"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "каранти́н",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "карантин",
+      "attestation": "atlas_attested"
+    },
+    "карантину": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "карантин"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "каранти́ну",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "карантин",
+      "attestation": "atlas_attested"
+    },
+    "ключ": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ключ"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "ключ",
+      "attestation": "atlas_attested"
+    },
+    "колег": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "колега"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "коле́г",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "колега",
+      "attestation": "atlas_attested"
+    },
+    "коли": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "кола",
+        "коли",
+        "колоти",
+        "кіл"
+      ],
+      "pos": [
+        "adv",
+        "conj",
+        "noun",
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "ко́ли",
+        "коли́"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "коли",
+      "attestation": "atlas_attested"
+    },
+    "компанія": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "компанія"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "компа́нія",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "компанія",
+      "attestation": "atlas_attested"
+    },
+    "коштувати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "коштувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ко́штува́ти",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "коштувати",
+      "attestation": "atlas_attested"
+    },
+    "крамницю": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "крамниця"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "крамни́цю",
+      "stressVariants": [],
+      "cefr": "C1",
+      "atlasSlug": "крамниця",
+      "attestation": "atlas_attested"
+    },
+    "країна": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "країна"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "краї́на",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "країна",
+      "attestation": "atlas_attested"
+    },
+    "країнам": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "країна"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "краї́нам",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "країна",
+      "attestation": "atlas_attested"
+    },
+    "країнами": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "країна"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "краї́нами",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "країна",
+      "attestation": "atlas_attested"
+    },
+    "кілька": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "кілька"
+      ],
+      "pos": [
+        "noun",
+        "numr"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "кі́лька",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "кілька",
+      "attestation": "atlas_attested"
+    },
+    "кількох": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "кілька"
+      ],
+      "pos": [
+        "numr"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "кілько́х",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "кілька",
+      "attestation": "atlas_attested"
+    },
+    "ласка": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ласка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ла́ска",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "ласка",
+      "attestation": "atlas_attested"
+    },
+    "липневий": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "липневий"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "липне́вий",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "липневий",
+      "attestation": "atlas_attested"
+    },
+    "листопад": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Листопад",
+        "листопад"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "листопа́д",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "листопад",
+      "attestation": "atlas_attested"
+    },
+    "листопаді": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Листопад",
+        "листопад"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "листопа́ді",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "листопад",
+      "attestation": "atlas_attested"
+    },
+    "лише": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "лише"
+      ],
+      "pos": [
+        "conj",
+        "part"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "лише́",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "лише",
+      "attestation": "atlas_attested"
+    },
+    "логіки": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "логік",
+        "логіка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ло́гіки",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "логіка",
+      "attestation": "atlas_attested"
+    },
+    "м": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "м"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "машині": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Машина",
+        "машина"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "маши́ні",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "машина",
+      "attestation": "atlas_attested"
+    },
+    "маю": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Мая",
+        "мати",
+        "маяти"
+      ],
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "ма́ю",
+        "маю́"
+      ],
+      "cefr": "A1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "має": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Мая",
+        "мати",
+        "маяти"
+      ],
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ма́є",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "межах": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "межа"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ме́жах",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "межа",
+      "attestation": "atlas_attested"
+    },
+    "мене": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Мен",
+        "я"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "ме́не",
+        "мене́"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "я",
+      "attestation": "atlas_attested"
+    },
+    "ми": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ми"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "ми",
+      "attestation": "atlas_attested"
+    },
+    "мов": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "мов",
+        "мова"
+      ],
+      "pos": [
+        "conj",
+        "noun",
+        "part"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "мов",
+      "attestation": "atlas_attested"
+    },
+    "мова": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "мова"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мо́ва",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "мова",
+      "attestation": "atlas_attested"
+    },
+    "може": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "могти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мо́же",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "може",
+      "attestation": "atlas_attested"
+    },
+    "можна": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "можна",
+        "можний"
+      ],
+      "pos": [
+        "adj",
+        "noninfl"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мо́жна",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "можна",
+      "attestation": "atlas_attested"
+    },
+    "мотивує": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "мотивувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мотиву́є",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "мотивувати",
+      "attestation": "atlas_attested"
+    },
+    "мої": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "мій"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мої́",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "мій",
+      "attestation": "atlas_attested"
+    },
+    "моїх": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "мій"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мої́х",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "мій",
+      "attestation": "atlas_attested"
+    },
+    "музеїв": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "музей"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "музе́їв",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "музей",
+      "attestation": "atlas_attested"
+    },
+    "між": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "між"
+      ],
+      "pos": [
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "між",
+      "attestation": "atlas_attested"
+    },
+    "мій": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "мій"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "мій",
+      "attestation": "atlas_attested"
+    },
+    "мірка": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "мірка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мі́рка",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "мірка",
+      "attestation": "atlas_attested"
+    },
+    "міркам": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Мірки",
+        "мірка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мі́ркам",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "мірка",
+      "attestation": "atlas_attested"
+    },
+    "мірками": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Мірки",
+        "мірка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мі́рками",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "мірка",
+      "attestation": "atlas_attested"
+    },
+    "міроприємств": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "міроприємства": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "міроприємство": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "міроприємство",
+      "attestation": "atlas_attested"
+    },
+    "міроприємстві": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "мірою": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "міра"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мі́рою",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "міра",
+      "attestation": "atlas_attested"
+    },
+    "міста": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "місто"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "мі́ста",
+        "міста́"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "міста",
+      "attestation": "atlas_attested"
+    },
+    "містам": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "місто"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "міста́м",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "місто",
+      "attestation": "atlas_attested"
+    },
+    "містами": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "місто"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "міста́ми",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "місто",
+      "attestation": "atlas_attested"
+    },
+    "місто": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "місто"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "мі́сто",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "місто",
+      "attestation": "atlas_attested"
+    },
+    "на": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "на"
+      ],
+      "pos": [
+        "intj",
+        "part",
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "на",
+      "attestation": "atlas_attested"
+    },
+    "навантажували": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "навантажувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "наванта́жували",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "навантажувати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "навантажувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "наванта́жувати",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "навчання": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "навчання"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "навча́ння",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "навчання",
+      "attestation": "atlas_attested"
+    },
+    "навіть": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "навіть"
+      ],
+      "pos": [
+        "part"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "на́віть",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "навіть",
+      "attestation": "atlas_attested"
+    },
+    "нагружали": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "надіюся": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "надіятися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "наді́юся",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "надіятися",
+      "attestation": "atlas_attested"
+    },
+    "надія": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Надія",
+        "надія"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "наді́я",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "надіятися": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "надіятися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "наді́ятися",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "надіятися",
+      "attestation": "atlas_attested"
+    },
+    "нас": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ми"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "ми",
+      "attestation": "atlas_attested"
+    },
+    "натомість": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "натомість"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "нато́мість",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "натомість",
+      "attestation": "atlas_attested"
+    },
+    "наша": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "наш"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "на́ша",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "наш",
+      "attestation": "atlas_attested"
+    },
+    "наші": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "наш",
+        "наші"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "на́ші",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "наші",
+      "attestation": "atlas_attested"
+    },
+    "не": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "не"
+      ],
+      "pos": [
+        "part"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "не",
+      "attestation": "atlas_attested"
+    },
+    "немаленької": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "немаленький"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "несвідомо": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "несвідомо"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "несвідо́мо",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "несвідомо",
+      "attestation": "atlas_attested"
+    },
+    "нові": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "новий"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "но́ві",
+        "нові́"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "новий",
+      "attestation": "atlas_attested"
+    },
+    "обов'язки": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "обов'язок"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "обо́в'язки",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "обов-язок",
+      "attestation": "atlas_attested"
+    },
+    "обов'язків": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "обов'язок"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "обо́в'язків",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "обов-язок",
+      "attestation": "atlas_attested"
+    },
+    "обов'язок": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "обов'язок"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "обо́в'язок",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "обов-язок",
+      "attestation": "atlas_attested"
+    },
+    "обсерваторій": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "обсерваторія"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "обсервато́рій",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "обсерваторія",
+      "attestation": "atlas_attested"
+    },
+    "обсерваторія": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "обсерваторія"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "обсервато́рія",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "обсерваторія",
+      "attestation": "atlas_attested"
+    },
+    "обставин": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "обставина"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "обста́вин",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "обставина",
+      "attestation": "atlas_attested"
+    },
+    "обчислювальної": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "обчислювальний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "обчи́слювальної",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "обчислювальний",
+      "attestation": "atlas_attested"
+    },
+    "організації": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "організація"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "організа́ції",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "організація",
+      "attestation": "atlas_attested"
+    },
+    "організувати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "організувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "організува́ти",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "організувати",
+      "attestation": "atlas_attested"
+    },
+    "орієнтоване": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "орієнтований"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "орієнто́ване",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "орієнтований",
+      "attestation": "atlas_attested"
+    },
+    "освітні": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "освітній"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "осві́тні",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "освітній",
+      "attestation": "atlas_attested"
+    },
+    "освітній": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "освітній"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "осві́тній",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "освітній",
+      "attestation": "atlas_attested"
+    },
+    "особисто": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "особисто"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "особи́сто",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "особисто",
+      "attestation": "atlas_attested"
+    },
+    "оточення": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "оточення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ото́чення",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "оточення",
+      "attestation": "atlas_attested"
+    },
+    "отримують": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "отримувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "отри́мують",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "отримувати",
+      "attestation": "atlas_attested"
+    },
+    "оце": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "оце",
+        "оцей"
+      ],
+      "pos": [
+        "adj",
+        "noun",
+        "part"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "оце́",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "оце",
+      "attestation": "atlas_attested"
+    },
+    "пара": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "пара"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "па́ра",
+        "пара́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "пара",
+      "attestation": "atlas_attested"
+    },
+    "пари": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "пар",
+        "пара"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "па́ри",
+        "пари́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "парків": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "парк"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "па́рків",
+        "паркі́в"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "парк",
+      "attestation": "atlas_attested"
+    },
+    "пару": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "пар",
+        "пара"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "па́ру",
+        "пару́"
+      ],
+      "cefr": "A2",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "перебуває": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "перебувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "перебува́є",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "перебувати",
+      "attestation": "atlas_attested"
+    },
+    "перевірте": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "перевірити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "переві́рте",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "перевірити",
+      "attestation": "atlas_attested"
+    },
+    "писав": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "писати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "писа́в",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "писати",
+      "attestation": "atlas_attested"
+    },
+    "плани": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "план"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "пла́ни",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "план",
+      "attestation": "atlas_attested"
+    },
+    "по": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "по"
+      ],
+      "pos": [
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "по",
+      "attestation": "atlas_attested"
+    },
+    "по-третє": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "по-третє"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "по-тре́тє",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "по-третє",
+      "attestation": "atlas_attested"
+    },
+    "погане": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "поганий",
+        "погань"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "по́гане",
+        "пога́не"
+      ],
+      "cefr": "B1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "подорожували": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "подорожувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "подорожува́ли",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "подорожувати",
+      "attestation": "atlas_attested"
+    },
+    "подорожувати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "подорожувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "подорожува́ти",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "подорожувати",
+      "attestation": "atlas_attested"
+    },
+    "подія": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "подія"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "по́дія",
+        "поді́я"
+      ],
+      "cefr": "B1",
+      "atlasSlug": "подія",
+      "attestation": "atlas_attested"
+    },
+    "поставити": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "поставити"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "поста́вити",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "поставити",
+      "attestation": "atlas_attested"
+    },
+    "потребує": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "потребувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "потребу́є",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "потребувати",
+      "attestation": "atlas_attested"
+    },
+    "потужності": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "потужність"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "поту́жності",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "потужність",
+      "attestation": "atlas_attested"
+    },
+    "почався": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "початися"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "поча́вся",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "початися",
+      "attestation": "atlas_attested"
+    },
+    "правильна": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "правильний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "пра́вильна",
+        "прави́льна"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "правильний",
+      "attestation": "atlas_attested"
+    },
+    "правильне": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "правильний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "пра́вильне",
+        "прави́льне"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "правильний",
+      "attestation": "atlas_attested"
+    },
+    "правильний": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "правильний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "пра́вильний",
+        "прави́льний"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "правильний",
+      "attestation": "atlas_attested"
+    },
+    "правильну": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "правильний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "пра́вильну",
+        "прави́льну"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "правильний",
+      "attestation": "atlas_attested"
+    },
+    "правильні": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "правильний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "пра́вильні",
+        "прави́льні"
+      ],
+      "cefr": "A2",
+      "atlasSlug": "правильний",
+      "attestation": "atlas_attested"
+    },
+    "працюють": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "працювати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "працю́ють",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "працювати",
+      "attestation": "atlas_attested"
+    },
+    "прибуток": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Прибуток",
+        "прибуток"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "прибу́ток",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "прибуток",
+      "attestation": "atlas_attested"
+    },
+    "приватна": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "приватний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "прива́тна",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "приватний",
+      "attestation": "atlas_attested"
+    },
+    "приймати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "приймати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "прийма́ти",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "приймати",
+      "attestation": "atlas_attested"
+    },
+    "приймаю": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "приймати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "прийма́ю",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "приймати",
+      "attestation": "atlas_attested"
+    },
+    "приймає": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "приймати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "прийма́є",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "приймати",
+      "attestation": "atlas_attested"
+    },
+    "прийняти": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "прийняти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "прийня́ти",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "прийняти",
+      "attestation": "atlas_attested"
+    },
+    "про": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "про"
+      ],
+      "pos": [
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "про",
+      "attestation": "atlas_attested"
+    },
+    "проблем": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "проблема"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "пробле́м",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "проблема",
+      "attestation": "atlas_attested"
+    },
+    "проблема": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "проблема"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "пробле́ма",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "проблема",
+      "attestation": "atlas_attested"
+    },
+    "проблеми": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "проблема"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "пробле́ми",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "проблема",
+      "attestation": "atlas_attested"
+    },
+    "проект": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "проект"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "проект",
+      "attestation": "atlas_attested"
+    },
+    "пропуск": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "пропуск"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "про́пуск",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "пропуск",
+      "attestation": "atlas_attested"
+    },
+    "простіше": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "простіше",
+        "простіший"
+      ],
+      "pos": [
+        "adj",
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "прості́ше",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "простіше",
+      "attestation": "atlas_attested"
+    },
+    "протягом": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "протяг",
+        "протягом"
+      ],
+      "pos": [
+        "adv",
+        "noun",
+        "prep"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "про́тягом",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "протягом",
+      "attestation": "atlas_attested"
+    },
+    "протязі": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "протяг"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "протяг",
+      "attestation": "atlas_attested"
+    },
+    "проєкт": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "проєкт"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "проє́кт",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "проєкт",
+      "attestation": "atlas_attested"
+    },
+    "психологічні": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "психологічний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "психологі́чні",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "психологічний",
+      "attestation": "atlas_attested"
+    },
+    "під": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "під"
+      ],
+      "pos": [
+        "noun",
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "під",
+      "attestation": "atlas_attested"
+    },
+    "підхід": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "підхід"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "підхі́д",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "підхід",
+      "attestation": "atlas_attested"
+    },
+    "разом": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "раз",
+        "разом"
+      ],
+      "pos": [
+        "adv",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ра́зом",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "разом",
+      "attestation": "atlas_attested"
+    },
+    "ранок": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ранка",
+        "ранок"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ра́нок",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "ранок",
+      "attestation": "atlas_attested"
+    },
+    "рахувати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рахувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "рахува́ти",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "рахувати",
+      "attestation": "atlas_attested"
+    },
+    "рахую": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рахувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "раху́ю",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "рахувати",
+      "attestation": "atlas_attested"
+    },
+    "рахують": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рахувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "раху́ють",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "рахувати",
+      "attestation": "atlas_attested"
+    },
+    "рахує": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рахувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "раху́є",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "рахувати",
+      "attestation": "atlas_attested"
+    },
+    "рахуємо": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рахувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "раху́ємо",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "рахувати",
+      "attestation": "atlas_attested"
+    },
+    "рахуєте": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рахувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "раху́єте",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "рахувати",
+      "attestation": "atlas_attested"
+    },
+    "рахуєш": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рахувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "раху́єш",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "рахувати",
+      "attestation": "atlas_attested"
+    },
+    "реальних": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "реальний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "реа́льних",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "реальний",
+      "attestation": "atlas_attested"
+    },
+    "реалізований": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "реалізований"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "реалізо́ваний",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "реалізований",
+      "attestation": "atlas_attested"
+    },
+    "реалізувати": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "реалізувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "реалізува́ти",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "реалізувати",
+      "attestation": "atlas_attested"
+    },
+    "ресурси": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ресурс"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ресу́рси",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "ресурс",
+      "attestation": "atlas_attested"
+    },
+    "речі": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "річ"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ре́чі",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "річ",
+      "attestation": "atlas_attested"
+    },
+    "роботи": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "робот",
+        "робота"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "ро́боти",
+        "робо́ти"
+      ],
+      "cefr": "B1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "роботу": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "робот",
+        "робота"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "ро́боту",
+        "робо́ту"
+      ],
+      "cefr": "B1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "розв'язанню": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "розв'язання"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "розв'яза́нню",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "розв-язання",
+      "attestation": "atlas_attested"
+    },
+    "розв'язання": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "розв'язання"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "розв'яза́ння",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "розв-язання",
+      "attestation": "atlas_attested"
+    },
+    "розв'язанням": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "розв'язання"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "розв'яза́нням",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "розв-язання",
+      "attestation": "atlas_attested"
+    },
+    "роки": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рік"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ро́ки́",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "рік",
+      "attestation": "atlas_attested"
+    },
+    "років": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "рік"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ро́кі́в",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "рік",
+      "attestation": "atlas_attested"
+    },
+    "с": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "с"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "с",
+      "attestation": "atlas_attested"
+    },
+    "саботуватиму": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "саботувати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "саботува́тиму",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "саботувати",
+      "attestation": "atlas_attested"
+    },
+    "свобідний": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "свобідний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "свобі́дний",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "свобідний",
+      "attestation": "atlas_attested"
+    },
+    "свої": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "свій"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "свої́",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "свій",
+      "attestation": "atlas_attested"
+    },
+    "своїй": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "свій"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "свої́й",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "свій",
+      "attestation": "atlas_attested"
+    },
+    "свідомо": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "свідомо"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "свідо́мо",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "свідомо",
+      "attestation": "atlas_attested"
+    },
+    "свій": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "свій"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "свій",
+      "attestation": "atlas_attested"
+    },
+    "світ": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "світ"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "світ",
+      "attestation": "atlas_attested"
+    },
+    "світло": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "світло"
+      ],
+      "pos": [
+        "adv",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "сві́тло",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "світло",
+      "attestation": "atlas_attested"
+    },
+    "світу": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "світ",
+        "світа"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "сві́ту",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "світі": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "світ",
+        "світа"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "сві́ті",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "середня": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "середній"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "сере́дня",
+        "середня́"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "середній",
+      "attestation": "atlas_attested"
+    },
+    "сидячи": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "сидячи"
+      ],
+      "pos": [
+        "adv",
+        "advp"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "си́дячи",
+        "сидячи́"
+      ],
+      "cefr": "B2",
+      "atlasSlug": "сидячи",
+      "attestation": "atlas_attested"
+    },
+    "скоріше": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "скоріше",
+        "скоріший"
+      ],
+      "pos": [
+        "adj",
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "скорі́ше",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "скоріше",
+      "attestation": "atlas_attested"
+    },
+    "слухавку": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "слухавка"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "слу́хавку",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "слухавка",
+      "attestation": "atlas_attested"
+    },
+    "слушна": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "слушний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "слу́шна",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "слушний",
+      "attestation": "atlas_attested"
+    },
+    "спокійно": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "спокійно"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "спокі́йно",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "спокійно",
+      "attestation": "atlas_attested"
+    },
+    "справи": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "справа"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "спра́ви",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "справа",
+      "attestation": "atlas_attested"
+    },
+    "співбесіди": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "співбесіда"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "співбе́сіди",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "співбесіда",
+      "attestation": "atlas_attested"
+    },
+    "співпадав": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "unambiguous",
+      "stressed": "співпада́в",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "співпадали": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "unambiguous",
+      "stressed": "співпада́ли",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "співпадати": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "unambiguous",
+      "stressed": "співпада́ти",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "співпадають": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "unambiguous",
+      "stressed": "співпада́ють",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "співпадає": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "unambiguous",
+      "stressed": "співпада́є",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "співробітнику": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "співробітник"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "співробі́тнику",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "співробітник",
+      "attestation": "atlas_attested"
+    },
+    "ставленню": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ставлення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ста́вленню",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "ставлення",
+      "attestation": "atlas_attested"
+    },
+    "ставлення": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ставлення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ста́влення",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "ставлення",
+      "attestation": "atlas_attested"
+    },
+    "ставленням": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ставлення"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ста́вленням",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "ставлення",
+      "attestation": "atlas_attested"
+    },
+    "стандарти": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "стандарт"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "станда́рти",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "стандарт",
+      "attestation": "atlas_attested"
+    },
+    "старий": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "старий"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "стари́й",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "старий",
+      "attestation": "atlas_attested"
+    },
+    "стосунок": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "стосунок"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "стосу́нок",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "стосунок",
+      "attestation": "atlas_attested"
+    },
+    "студенти": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "студент"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "студе́нти",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "студент",
+      "attestation": "atlas_attested"
+    },
+    "студентів": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "студент"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "студе́нтів",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "студент",
+      "attestation": "atlas_attested"
+    },
+    "стіл": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "стіл"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "стіл",
+      "attestation": "atlas_attested"
+    },
+    "суспільно": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "суспільно"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "суспі́льно",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "суспільно-орієнтоване": {
+      "vesum": false,
+      "vesumBad": false,
+      "lemmas": [],
+      "pos": [],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "unverified"
+    },
+    "суспільства": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "суспільство"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "суспі́льства",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "суспільство",
+      "attestation": "atlas_attested"
+    },
+    "суспільство": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "суспільство"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "суспі́льство",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "суспільство",
+      "attestation": "atlas_attested"
+    },
+    "сучасний": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "сучасний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "суча́сний",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "сучасний",
+      "attestation": "atlas_attested"
+    },
+    "сучасним": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "сучасне",
+        "сучасний"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "суча́сним",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "сучасними": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "сучасний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "суча́сними",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "сучасний",
+      "attestation": "atlas_attested"
+    },
+    "схильність": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "схильність"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "схи́льність",
+      "stressVariants": [],
+      "cefr": "B2",
+      "atlasSlug": "схильність",
+      "attestation": "atlas_attested"
+    },
+    "та": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "та",
+        "той"
+      ],
+      "pos": [
+        "adj",
+        "conj",
+        "part"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "та",
+      "attestation": "atlas_attested"
+    },
+    "такі": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "такий"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "такі́",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "такий",
+      "attestation": "atlas_attested"
+    },
+    "телефонних": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "телефонний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "телефо́нних",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "телефонний",
+      "attestation": "atlas_attested"
+    },
+    "тижня": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "тиждень"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ти́жня",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "тиждень",
+      "attestation": "atlas_attested"
+    },
+    "топ": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "топ"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "топ",
+      "attestation": "atlas_attested"
+    },
+    "тренування": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "тренування"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "тренува́ння",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "тренування",
+      "attestation": "atlas_attested"
+    },
+    "тримають": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "тримати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "трима́ють",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "тримати",
+      "attestation": "atlas_attested"
+    },
+    "у": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "у"
+      ],
+      "pos": [
+        "prep"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "у",
+      "attestation": "atlas_attested"
+    },
+    "увазі": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "увага"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ува́зі",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "увага",
+      "attestation": "atlas_attested"
+    },
+    "увімкни": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "увімкнути"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "увімкни́",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "увімкнути",
+      "attestation": "atlas_attested"
+    },
+    "увімкнув": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "увімкнути"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "увімкну́в",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "увімкнути",
+      "attestation": "atlas_attested"
+    },
+    "увімкнути": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "увімкнути"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "увімкну́ти",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "увімкнути",
+      "attestation": "atlas_attested"
+    },
+    "увімкніть": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "увімкнути"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "увімкні́ть",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "увімкнути",
+      "attestation": "atlas_attested"
+    },
+    "удома": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "удома"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "удо́ма",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "удома",
+      "attestation": "atlas_attested"
+    },
+    "уже": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Уж",
+        "уже"
+      ],
+      "pos": [
+        "adv",
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "у́же",
+        "уже́"
+      ],
+      "cefr": null,
+      "atlasSlug": "уже",
+      "attestation": "atlas_attested"
+    },
+    "україні": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "Україна",
+        "україна"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "украї́ні",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "упродовж": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "упродовж"
+      ],
+      "pos": [
+        "adv",
+        "prep"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "упродо́вж",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "упродовж",
+      "attestation": "atlas_attested"
+    },
+    "уранці": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "уранці"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "ура́нці",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "уранці",
+      "attestation": "atlas_attested"
+    },
+    "участь": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "участь"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "у́часть",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "участь",
+      "attestation": "atlas_attested"
+    },
+    "фактори": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "фактор"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "фа́ктори",
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "фактор",
+      "attestation": "atlas_attested"
+    },
+    "хоча": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "хоча"
+      ],
+      "pos": [
+        "conj",
+        "part"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "хоча́",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "хоча",
+      "attestation": "atlas_attested"
+    },
+    "хочемо": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "хотіти",
+        "хтіти"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "хо́чемо",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "це": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "це",
+        "цей"
+      ],
+      "pos": [
+        "adj",
+        "noun",
+        "part"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "це",
+      "attestation": "atlas_attested"
+    },
+    "цим": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "це",
+        "цей"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "цього": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "це",
+        "цей"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "цього́",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "цьому": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "це",
+        "цей"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "цьо́му",
+        "цьому́"
+      ],
+      "cefr": "A1",
+      "atlasSlug": "цьому",
+      "attestation": "atlas_attested"
+    },
+    "чекають": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "чекати"
+      ],
+      "pos": [
+        "verb"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "чека́ють",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "чекати",
+      "attestation": "atlas_attested"
+    },
+    "через": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "через"
+      ],
+      "pos": [
+        "prep"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "че́рез",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "через",
+      "attestation": "atlas_attested"
+    },
+    "чесне": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "чесний",
+        "чеснути"
+      ],
+      "pos": [
+        "adj",
+        "verb"
+      ],
+      "stressStatus": "homograph",
+      "stressed": null,
+      "stressVariants": [
+        "че́сне",
+        "чесне́"
+      ],
+      "cefr": "B1",
+      "atlasSlug": "чесний",
+      "attestation": "atlas_attested"
+    },
+    "чи": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "чи"
+      ],
+      "pos": [
+        "conj",
+        "part"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "чи",
+      "attestation": "atlas_attested"
+    },
+    "чимало": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "чимало"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "чима́ло",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "чимало",
+      "attestation": "atlas_attested"
+    },
+    "чиста": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "чистий"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "чи́ста",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "чистий",
+      "attestation": "atlas_attested"
+    },
+    "ще": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "ще"
+      ],
+      "pos": [
+        "adv"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "ще",
+      "attestation": "atlas_attested"
+    },
+    "що": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "що"
+      ],
+      "pos": [
+        "conj",
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "що",
+      "attestation": "atlas_attested"
+    },
+    "я": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "я"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "я",
+      "attestation": "atlas_attested"
+    },
+    "якась": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "якийсь"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "яка́сь",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": "якийсь",
+      "attestation": "atlas_attested"
+    },
+    "який": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "який"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "яки́й",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "який",
+      "attestation": "atlas_attested"
+    },
+    "єдина": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "єдиний"
+      ],
+      "pos": [
+        "adj"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "єди́на",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": "єдиний",
+      "attestation": "atlas_attested"
+    },
+    "і": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "і"
+      ],
+      "pos": [
+        "conj",
+        "part"
+      ],
+      "stressStatus": "monosyllabic",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": "і",
+      "attestation": "atlas_attested"
+    },
+    "івент": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "івент"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "none",
+      "stressed": null,
+      "stressVariants": [],
+      "cefr": null,
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "інформацію": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "інформація"
+      ],
+      "pos": [
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "інформа́цію",
+      "stressVariants": [],
+      "cefr": "A1",
+      "atlasSlug": "інформація",
+      "attestation": "atlas_attested"
+    },
+    "іншим": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "інше",
+        "інший",
+        "інші"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "і́ншим",
+      "stressVariants": [],
+      "cefr": "B1",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "іншими": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "інший",
+        "інші"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "і́ншими",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    },
+    "інших": {
+      "vesum": true,
+      "vesumBad": false,
+      "lemmas": [
+        "інший",
+        "інші"
+      ],
+      "pos": [
+        "adj",
+        "noun"
+      ],
+      "stressStatus": "unambiguous",
+      "stressed": "і́нших",
+      "stressVariants": [],
+      "cefr": "A2",
+      "atlasSlug": null,
+      "attestation": "vesum_form"
+    }
+  }
+}
