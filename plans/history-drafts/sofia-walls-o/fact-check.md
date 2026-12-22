@@ -650,7 +650,7 @@ Note 27 now adds that the essay, unlike the catalogue, dates the two Kuzma inscr
 
 Eight places in the draft changed as the table above says. `claude-opus-5-6` checked them again, approved the facts and found two faults of wording in the paragraph about Foma: a contrast that misled, and a plural verb with «хтось». Both are corrected. The independent check of these last changes is the review of record on the pull request.
 
-The 40 linked quotations were compared with their sources again on 22 December 2026:
+The 40 linked quotations (37 excerpts and 3 titles, numbered in the last section) were compared with their sources again on 22 December 2026:
 
 - 38 match by script, which ignores letter case, spacing and the style of quotation marks and dashes.
 - The title of Zabashta's article matches; it was compared by hand.
@@ -665,3 +665,52 @@ Two reviewers judged the lesson at `6669d3bb0760`. `gemini-4-neon-high` approved
 | The first line of the deed was shown as an exact transcription, though one sign is missing | The lesson now says that one sign is left out and that the catalogue has it. The list above separates script-checked, adapted and hand-checked quotations |
 | «Желянь була з протилежного боку Києва» stood as a settled fact, though scholars dispute the place | The lesson now names Rybakov as the author of the later date and of both arguments (catalogue, record 84) |
 | `sources.md` named volume 1 of ЕСУМ for «чаяти» | Volume 6, page 283 |
+
+At `870644653f53` the second review by `gpt-6.2-sol` confirmed the second and third corrections. It counted 41 linked quotations against the 40 named here. A new count by script gives 40, and the list below shows each one.
+
+## The 40 linked quotations
+
+These are all the links in `draft.md` whose whole text is a quotation or a quoted title, in the order of the lesson. Two more links have «Культура і життя», the name of a newspaper, inside a longer reference to one of its issues. They quote nothing and are not counted.
+
+| No. | Quotation | Kind | Source | Compared |
+| --- | --- | --- | --- | --- |
+| 1 | «Господи, поможи рабу своєму Георгію-Нечуєві, а грішний Войнята писав» | excerpt | [inscription 96](https://saintsophia.dh.gu.se/inscriptions/inscription/96/) | script |
+| 2 | «купила землю княгині Боянової всю» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
+| 3 | «А за неї віддала сімдесят гривень соболиних» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
+| 4 | «Безуй писав» | excerpt | [inscription 89](https://saintsophia.dh.gu.se/inscriptions/inscription/89/) | script |
+| 5 | «Місяця серпня у 22-ге приставився раб Божий Лука, єпископ блажений Білогородський» | excerpt | [inscription 67](https://saintsophia.dh.gu.se/inscriptions/inscription/67/) | script |
+| 6 | «Господи, поможи рабу своєму Дмитру» | excerpt | [inscription 328](https://saintsophia.dh.gu.se/inscriptions/inscription/328/) | script |
+| 7 | «ходивши до мучеників» | excerpt | [inscription 329](https://saintsophia.dh.gu.se/inscriptions/inscription/329/) | script |
+| 8 | «Воннег писав, Журягович, полочанин» | excerpt | [inscription 93](https://saintsophia.dh.gu.se/inscriptions/inscription/93/) | script |
+| 9 | «йдучи від святих» | excerpt | [inscription 117](https://saintsophia.dh.gu.se/inscriptions/inscription/117/) | script |
+| 10 | «Я ж бо, Господи, чаю прийти до Тебе на воскресіння. Ох, душе моя» | excerpt | [inscription 117](https://saintsophia.dh.gu.se/inscriptions/inscription/117/) | script |
+| 11 | «Сподоб мене грішного, старче Христов, нехай не повисну я з цими черицями разом» | excerpt | [inscription 94](https://saintsophia.dh.gu.se/inscriptions/inscription/94/) | script |
+| 12 | «Кволий написав» | excerpt | [inscription 1731](https://saintsophia.dh.gu.se/inscriptions/inscription/1731/) | script |
+| 13 | «Семьюне, люба борода, брови» | excerpt | [inscription 1807](https://saintsophia.dh.gu.se/inscriptions/inscription/1807/) | script |
+| 14 | «Прийшов Святополк до Києва» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit11.htm) | script |
+| 15 | «Прийшов князь Святополк» | excerpt | [inscription 85](https://saintsophia.dh.gu.se/inscriptions/inscription/85/) | script |
+| 16 | «Ми волимо битися» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit11.htm) | script |
+| 17 | «хотів він підхватити брата свого, і мало не втонув сам» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit11.htm) | script |
+| 18 | «Місяця травня у 26-те утонув князь ...» | excerpt | [inscription 477](https://saintsophia.dh.gu.se/inscriptions/inscription/477/) | script |
+| 19 | «Чи мені зичиш смерті від води, тому, хто вміє плавати?» | excerpt | [litopys.org.ua](http://litopys.org.ua/paterikon/pat28.htm) | script |
+| 20 | «Воістину отці наші і діди наші оберегли Руськую землю, а ми її хочем погубити» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit12.htm) | script |
+| 21 | «бо поважав він її, як матір» | excerpt | [litopys.org.ua](http://litopys.org.ua/litop/lit12.htm) | script |
+| 22 | «Місяця грудня в 4-те створили мир на Желяні Святополк, Володимир та Олег» | excerpt | [inscription 84](https://saintsophia.dh.gu.se/inscriptions/inscription/84/) | script |
+| 23 | «сімсот гривень “драничних”» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
+| 24 | «З Анною, грішниче Яків, ти розлучився у суді брехливо. Збав мене, Господи, від мук» | excerpt | [inscription 1033](https://saintsophia.dh.gu.se/inscriptions/inscription/1033/) | script |
+| 25 | «ах» | excerpt | [inscription 2199](https://saintsophia.dh.gu.se/inscriptions/inscription/2199/) | script |
+| 26 | «О горе тобі, Андрониче, ох тобі, небоже, чому ти зло створив» | excerpt | [inscription 368](https://saintsophia.dh.gu.se/inscriptions/inscription/368/) | script |
+| 27 | «Кузьма-злодій, ти вкрав м’ясо. Бодай тобі ноги сплутало. Амінь» | excerpt | [inscription 281](https://saintsophia.dh.gu.se/inscriptions/inscription/281/) | script |
+| 28 | «Грамоті навчаючись, Фома-євнух писав це» | excerpt | [localhistory.org.ua](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) | script |
+| 29 | «Писав Петро» | excerpt | [inscription 926](https://saintsophia.dh.gu.se/inscriptions/inscription/926/) | script |
+| 30 | «приставився раб Божий Захарія» | excerpt | [inscription 1074](https://saintsophia.dh.gu.se/inscriptions/inscription/1074/) | script |
+| 31 | «ієрей Святої Софії» | excerpt | [inscription 924](https://saintsophia.dh.gu.se/inscriptions/inscription/924/) | script |
+| 32 | «приїхав до Манкрмана» | excerpt | [inscription 1387](https://saintsophia.dh.gu.se/inscriptions/inscription/1387/) | script |
+| 33 | «На жаль, рука моя піде, але праця (написане мною) тут міцно залишиться» | excerpt | [inscription 2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/) | script |
+| 34 | «Хто написане прочитає – скаже: Господи помилуй цього раба» | excerpt | [inscription 2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/) | script |
+| 35 | «мцⷭѧѥнарѧвъ·л҃·» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | by hand; adapted, one sign left out |
+| 36 | «М(ѣ)с(ѧ)цѧ ѥнарѧ въ ·л҃·» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
+| 37 | «Місяця січня 30-го» | excerpt | [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) | script |
+| 38 | «Історія шанування та образного потрактування св. Онуфрія Великого в Русі-Україні періоду Середньовіччя – раннього Нового часу: вступ до теми» | title | [www.sm.etnolog.org.ua](https://www.sm.etnolog.org.ua/zmist/2019/2/14.pdf) | by hand |
+| 39 | «Повість врем’яних літ» | title | [litopys.org.ua](http://litopys.org.ua/pvlyar/yar05.htm) | script |
+| 40 | «Людські долі на стінах Святої Софії» | title | [localhistory.org.ua](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) | script |
