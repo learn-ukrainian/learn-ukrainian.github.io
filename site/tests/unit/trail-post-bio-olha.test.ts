@@ -111,7 +111,7 @@ test('a picture loses its author, licence or double-density file', async () => {
   const pictures = [story.opening, ...story.pictures];
   expect(files).toHaveLength(2 * pictures.length);
   const credits = [
-    ['Невідомий автор, XV століття', 'суспільне надбання'],
+    ['Фото Xsandriel (2025), фрагмент', 'CC BY-SA 4.0'],
     ['Невідомий автор, XV століття', 'суспільне надбання'],
     ['Рукопис XII століття', 'CC BY-SA 4.0'],
     ['Микола Голяка (2014)', 'CC BY-SA 4.0'],
