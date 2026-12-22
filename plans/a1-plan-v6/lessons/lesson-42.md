@@ -121,7 +121,7 @@ Types by step — worked choice `fill-in`, independent change `quiz` and `observ
 On the lesson page, after the main flow and before the lesson dictionary. About 21 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **`fill-in` · 6** — Європу or Європі, Іспанію or Іспанії, лінію or лінії.
-- **`quiz` · 7** — One place is marked on the map. Pick its name from cards with the seven taught parts of the world.
+- **`quiz` · 7** — One place is marked on the map. Pick its name from the given ones, until all seven taught parts of the world are used.
 - **`observe` · 3** — Write a place to visit and its region.
 - **`translate` · 5** — Three lines into English and two back into Ukrainian.
 

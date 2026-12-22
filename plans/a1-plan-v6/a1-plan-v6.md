@@ -156,8 +156,8 @@ Every exercise uses an activity type that already exists, under its exact name f
 
 | Type | What the learner does | Main flow | Extra practice |
 |---|---|---|---|
-| `quiz` | Pick one answer. The question can be a sound, a picture, a map or a line of text. Also a choice between different words. | L01–L02, L04, L08–L09, L12–L14, L17–L19, L21–L24, L26–L27, L30–L31, L34, L36–L42, L45–L49, L51–L55, L57–L62, L64 | L01–L14, L16–L19, L21–L31, L33–L40, L42–L43, L45–L55, L57–L64 |
-| `fill-in` | One gap. Choose between forms of the same word, or put in a missing sign. | L04, L06, L11, L15, L22, L25, L28–L29, L32–L33, L39, L41–L46, L56, L60, L62 | L11, L14–L15, L20, L22, L24–L25, L29, L31–L33, L38–L39, L41–L42, L45–L46, L52, L54, L56, L60, L62 |
+| `quiz` | Pick one answer. The question can be a sound, a picture, a map or a line of text. Also a choice between different words. | L01–L02, L04, L08–L09, L12–L14, L17–L19, L21–L24, L26–L27, L30–L31, L34, L36–L42, L45–L49, L51–L55, L57–L62, L64 | L01–L13, L16–L31, L33–L40, L42–L43, L45–L55, L57–L64 |
+| `fill-in` | One gap. Choose between forms of the same word, or put in a missing sign. | L04, L06, L11, L15, L22, L25, L28–L29, L32–L33, L39, L41–L46, L56, L60, L62 | L11, L14–L15, L17, L22, L24–L25, L29, L31–L33, L38–L39, L41–L42, L45–L46, L49, L52, L54, L56, L60, L62 |
 | `match-up` | Pairs. A word with its meaning, a capital with its lowercase, handwriting with print. | L06, L20, L26, L31, L33, L36, L48, L50, L60, L63 | L01–L06, L10–L11, L13–L15, L18–L21, L24, L26, L30, L34–L37, L41, L44–L46, L48, L61 |
 | `group-sort` | Sort into two or more groups. | L17, L20, L28, L34, L46, L50 | L08, L12, L19, L28, L43, L50, L56 |
 | `order` | Put lines, steps or words in order. | L07–L08, L25, L29, L35, L38, L63 | L07, L09, L25, L29, L35, L51, L63 |
@@ -171,6 +171,8 @@ Every exercise uses an activity type that already exists, under its exact name f
 | `observe` | Say, act out or write a reply, then tap Check to see and hear the model. Used for role cards and short messages. | L07, L09–L15, L17–L19, L21–L27, L29–L30, L32–L44, L46–L64 | L07–L08, L13–L15, L18, L23–L24, L27, L29, L32–L33, L36–L37, L39, L41–L43, L45, L50–L53, L55–L59, L61–L64 |
 | `translate` | English to Ukrainian and Ukrainian to English. Extra practice only. | — | L01–L64 |
 | `dictation` | **New.** Hear a word, type it and get each letter checked. | L01, L05–L06, L16, L20, L28 | L04–L06, L09, L16 |
+
+Every `quiz` and `fill-in` item carries a cue, such as a picture, a card or the speaker, that leaves one right answer. Where two answers are right, accept both.
 
 `letter-grid`, `phrase-table`, `odd-one-out`, `pick-syllables` and `watch-and-repeat` stay available to the writer on each lesson’s list of suggested types. Two v5 suggestions do not fit the current A1 rules and run under another name. Use `group-sort` wherever a lesson suggests `classify`. Use `match-up` for the `anagram` in L20. The remaining types in the inventory stay for the levels and tracks after A1.
 

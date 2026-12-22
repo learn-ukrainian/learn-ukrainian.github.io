@@ -128,7 +128,7 @@ Types by step — worked choice `quiz`, independent change `quiz`, `error-correc
 
 On the lesson page, after the main flow and before the lesson dictionary. About 23 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
-- **`quiz` · 8** — Pick гривня, гривні or гривень after a taught number.
+- **`fill-in` · 8** — гривня, гривні or гривень after a taught number.
 - **`quiz` · 6** — Hear tens and units and pick the total in digits.
 - **`error-correction` · 4** — One wrong digit on each receipt.
 - **`translate` · 5** — Three lines into English and two back into Ukrainian.

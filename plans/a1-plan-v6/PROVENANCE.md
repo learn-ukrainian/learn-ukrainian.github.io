@@ -4,7 +4,7 @@ A proposal for owner approval, derived from the adopted [v5 package](../a1-plan-
 The v5 manifest it starts from has SHA-256
 `e8081d76ec4b50b21fa3f448cd3a64e5747ce02a336b3121751b8fbf0010efbb`.
 [SHA256SUMS](SHA256SUMS) lists the 72 v6 files as committed. Its SHA-256 is
-`b8ae715d1587aece1c7869656c6d42a0a0fbbc945c96bc2779ed1d21e631f383`.
+`5dd5e0a653541d9dc3a03be7f4eaa535d90e2e2cfd6c1484c8b74247ab9944a0`.
 
 The 72 files are the 70 of v5, with `a1-plan-v5.md` renamed to `a1-plan-v6.md`, the new
 [CHANGES.md](CHANGES.md) and the new [one-page.html](one-page.html). The page is generated from the

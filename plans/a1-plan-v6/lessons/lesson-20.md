@@ -103,7 +103,7 @@ Types by step — worked choice `match-up`, independent change `error-correction
 On the lesson page, after the main flow and before the lesson dictionary. About 26 more items for the teacher to choose from. Same taught words and forms in new combinations, each with its answer and a retry. Give recognition-only words on cards or as choices, never from memory. Accept every correct variant.
 
 - **`match-up` · 12** — One to many for twelve of the model pairs, half by ear and half in print.
-- **`fill-in` · 5** — мої, твої, наші, ваші and їхні with a pictured group.
+- **`quiz` · 5** — Pick мої, твої, наші, ваші or їхні for a pictured group.
 - **`error-correction` · 4** — One caption on each packing list has the wrong number.
 - **`translate` · 5** — Three lines into English and two back into Ukrainian.
 
