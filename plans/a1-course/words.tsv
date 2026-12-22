@@ -1,0 +1,1481 @@
+lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_per_million	note	ulif_entry	ulif_gloss	meaning_source	stress_source
+1	мама	мама	ма́ма		noun f	mum	use	read	2 9 18 37	A1	129.1		мама#2		SUM-20	ULIF
+1	тато	тато	та́то		noun m	dad	use	read	2 9 22 24 25	A1	47.1		тато#1		SUM-20	ULIF
+1	тут	тут	тут		adverb	here	use	read	2 9 25 37 92	A1	692.4		тут#1		SUM-20	ULIF
+1	там	там	там		adverb	there	use	read	2 9 25	A1	656.5		там#1		SUM-20	ULIF
+1	так	так	так		particle	yes	use	read	2 9 12 20 30	A1	1798.7		так#2		SUM-20	ULIF
+1	привіт	привіт	приві́т		interjection	hi; hello	use	ear	3 9 10 25 92	A1	14.9		привіт#1		SUM-20	ULIF
+1	як	як	як		adverb	how	use	ear	2 9 10 14 95	A1	4076.0		як#2		SUM-20	ULIF
+1	добре	добре	до́бре		adverb	well; fine; OK	use	ear	2 9 12 31	A1	251.2		добре#2		VTS	ULIF
+1	справа	справа	спра́ва		noun f	matter; Як справи? = How are you?	understand	ear	2	A2	794.1		справа#1	робота, праця; завдання; питання	ULIF	ULIF
+1	мак	мак	мак		noun m	poppy	understand	read	9	B1	9.7		мак#2		SUM-20	ULIF
+2	це	це	це		pronoun	this is; it is	use	read	3 6 9 15 16 31	A1	4917.7				SUM-20	one syllable
+2	не	не	не		particle	not	use	read	3 7 9 12 16 28	A1	9921.2		не#1		SUM-20	ULIF
+2	ні	ні	ні		particle	no	use	read	3 9 14 15 39	A1	567.9		ні#1		SUM-20	ULIF
+2	а	а	а		conjunction	and; but (contrast)	use	read	3 9 18 19 24 29	A1	4803.3		а#2		SUM-20	ULIF
+2	сік	сік	сік		noun m	juice	use	read	3 9 34	A1	17.9		сік#1		SUM-20	ULIF
+2	кіт	кіт	кіт		noun m	cat (male)	use	read	3 9 20 40	A1	30.8		кіт#2		SUM-20	ULIF
+2	дякувати	дякувати	дя́кувати		verb impf	to thank; Дякую! = Thank you!	use	ear	5 9 10 35	A1	200.8		дякувати#1	складати подяку	ULIF	ULIF
+2	будь ласка	будь ласка	будь ла́ска		phrase	please; you're welcome	use	ear	3 9 16 27	-	-		будь ласка#1		State Standard	ULIF
+2	село	село	село́		noun n	village	understand	read	5	A1	366.2		село#2		SUM-20	ULIF
+2	кіно	кіно	кіно́		noun n	cinema; films	understand	read	9	A1	43.8		кіно#1		SUM-20	ULIF
+3	хто	хто	хто		pronoun	who	use	read	4 9 15 39	A1	820.4				SUM-20	one syllable
+3	де	де	де		adverb	where	use	read	4 9 25 40 81	A1	825.1		де#1		VTS	ULIF
+3	він	він	він		pronoun	he	use	read	4 9 16 19 22 44	A1	5437.8				SUM-20	one syllable
+3	вона	вона	вона́		pronoun	she	use	read	4 9 12 14 19 23 28	A1	2629.3				SUM-20	stress oracle
+3	звати	звати	зва́ти		verb impf	to call; Мене звати… = My name is…	use	ear	4 8 9 10 13 27	A1	28.6		звати#1		VTS	ULIF
+3	ти	ти	ти		pronoun	you (one friend)	use	ear	4 9 11 15 20 25	A1	1139.5		ти#1		SUM-20	ULIF
+3	один	один	оди́н	одна, одне	numeral	one	use	read	4 9 13 38	A1	1996.1		один#1		SUM-20	ULIF
+3	два	два	два	дві	numeral	two	use	read	6 9 13 38 84	A1	947.6		два#1		VTS	ULIF
+3	три	три	три		numeral	three	use	read	4 9 13 30	A1	481.0		три#1		SUM-20	ULIF
+3	слово	слово	сло́во		noun n	word	understand	read	4	A1	963.1		слово#1		SUM-20	ULIF
+4	добрий	добрий	до́брий		adjective	good; kind	use	read	5 9 13 23 27	A1	158.9		добрий#1		VTS	ULIF
+4	день	день	день		noun m	day	use	read	5 9 10 110	A1	1073.1		день#1		VTS	ULIF
+4	я	я	я		pronoun	I	use	read	5 8 9 11 13 28	A1	4887.6		я#1		SUM-20	ULIF
+4	друг	друг	друг	подруга	noun m	friend	use	read	5 9 14 113	A1	174.7		друг#1		VTS	ULIF
+4	і	і	і	й	conjunction	and	use	read	5 9 12 49 66 90	A1	14509.1		і#1		SUM-20	ULIF
+4	хліб	хліб	хліб		noun m	bread	use	read	5 9 30 41	A1	68.8		хліб#2	печений	ULIF	ULIF
+4	магазин	магазин	магази́н		noun m	shop	use	read	7 9 31	A1	74.9		магазин#2	крамниця	ULIF	ULIF
+4	до побачення	до побачення	до поба́чення		phrase	goodbye	use	ear	5 9 13 27	-	-		до побачення#1		State Standard	ULIF
+4	звук	звук	звук		noun m	sound	understand	read	6	A2	45.1		звук#1	в музиці, лінгвістиці	ULIF	ULIF
+4	літера	літера	лі́тера		noun f	letter (of the alphabet)	understand	read	6	A2	18.1		літера#1		SUM-20	ULIF
+5	жити	жити	жи́ти		verb impf	to live	use	read	6 9 25 43	A1	304.2		жити#1		VTS	ULIF
+5	в	в	в	у	preposition	in	use	read	6 9 25 47 61 70	A1	13847.1		в#1		SUM-20	ULIF
+5	Україна	Україна	Украї́на		noun f	Ukraine	use	read	8 9 10 48	-	4167.3		україна#1	назва країни	ULIF	ULIF
+5	дуже	дуже	ду́же		adverb	very	use	read	6 9 13 23 92	A1	773.9		дуже#1		VTS	ULIF
+5	школа	школа	шко́ла		noun f	school	use	read	8 9 12 73	A1	314.0		школа#1		SUM-20	ULIF
+5	жінка	жінка	жі́нка		noun f	woman	use	read	6 9 10 25	A1	434.6		жінка#1		VTS	ULIF
+5	чоловік	чоловік	чолові́к		noun m	man; husband	use	read	6 9 10 25	A1	563.0		чоловік#1		SUM-20	ULIF
+5	повторити	повторити	повтори́ти		verb pf	to repeat; Повторіть! = Say it again!	use	ear	6 9 16 24	A1	27.7		повторити#1		SUM-20	ULIF
+5	їжа	їжа	ї́жа		noun f	food	understand	read	6	A1	59.2		їжа#1		VTS	ULIF
+5	журнал	журнал	журна́л		noun m	magazine	understand	read	8	A1	67.2		журнал#1		VTS	ULIF
+6	що	що	що		pronoun	what	use	read	7 9 10 25	A1	10477.9				SUM-20	one syllable
+6	борщ	борщ	борщ		noun m	borshch (beetroot soup)	use	read	7 9 27	A1	10.1		борщ#2		SUM-20	ULIF
+6	ім'я	ім'я	ім'я́		noun n	first name	use	read	8 9 10 25	A1	255.8		ім'я#1		VTS	ULIF
+6	кафе	кафе	кафе́		noun n	café	use	read	7 9 28	A1	20.0		кафе#1		SUM-20	ULIF
+6	телефон	телефон	телефо́н		noun m	phone	use	read	7 9 13 62	A1	94.5		телефон#1		SUM-20	ULIF
+6	фото	фото	фо́то		noun n	photo	use	read	7 9 13 43	A1	176.3		фото#1		SUM-20	ULIF
+6	ще	ще	ще		adverb	still; more	use	read	7 9 10 40	A1	1589.1		ще#1		SUM-20	ULIF
+6	добраніч	добраніч	добра́ніч		interjection	good night	use	ear	8 9 10 27	-	4.6		добраніч#1		VTS	ULIF
+6	ґудзик	ґудзик	ґу́дзик		noun m	button	understand	read	9	B1	4.2		ґудзик#1		VTS	ULIF
+6	алфавіт	алфавіт	алфаві́т		noun m	alphabet	understand	read	8	A1	1.9		алфавіт#1		SUM-20	ULIF
+7	відчинено	відчинити	відчи́нено		predicative	open (sign)	use	read	8 9 11 65	A2	18.0		відчинити#1		VTS	ULIF
+7	зачинено	зачинити	зачи́нено		predicative	closed (sign)	use	read	8 9 11 57	A2	8.6		зачинити#1		VTS	ULIF
+7	вхід	вхід	вхід		noun m	entrance	use	read	8 9 11 61	A2	40.1		вхід#1		SUM-20	ULIF
+7	вихід	вихід	ви́хід		noun m	exit	use	read	8 9 11 65	A2	116.1		вихід#1		SUM-20	ULIF
+7	туалет	туалет	туале́т		noun m	toilet	use	read	8 9 11 57	A1	13.4		туалет#1		SUM-20	ULIF
+7	метро	метро	метро́		noun n	underground; metro	use	read	9 10 20 75	A1	32.4		метро#1		SUM-20	ULIF
+7	ресторан	ресторан	рестора́н		noun m	restaurant	use	read	9 10 28	A1	42.4		ресторан#1		SUM-20	ULIF
+7	увага	увага	ува́га		noun f	attention	understand	read	9	A1	322.8		увага#1	зосередженість; турбота	ULIF	ULIF
+7	курити	курити	кури́ти		verb impf	to smoke	understand	read	14	A1	12.8		курити#1	палити	ULIF	ULIF
+7	палити	палити	пали́ти		verb impf	to smoke; to burn	understand	read	14	B1	12.4		палити#1	знищувати вогнем; спалювати; обдавати жаром; пекти, припікати; вдихати і видихати дим тютюну, потягуючи його з чубука люльки, цигарки і т. ін.	ULIF	ULIF
+8	мій	мій	мій	моя, моє, мої	pronoun	my	use	read	9 10 12 13 18 25	A1	727.8		мій#1		SUM-20	ULIF
+8	місто	місто	мі́сто		noun n	town; city	use	read	9 11 61 75 112	A1	810.4		місто#1	населений пункт	ULIF	ULIF
+8	столиця	столиця	столи́ця		noun f	capital city	use	read	9 10 11 86	A1	121.4		столиця#1		SUM-20	ULIF
+8	великий	великий	вели́кий		adjective	big	use	read	9 11 23 112	A1	794.9		великий#2		SUM-20	ULIF
+8	маленький	маленький	мале́нький		adjective	small	use	read	9 11 22 112	A1	114.3		маленький#1		SUM-20	ULIF
+8	гарний	гарний	га́рний		adjective	beautiful; nice	use	read	9 11 23 90	A1	86.2		гарний#1		SUM-20	ULIF
+8	море	море	мо́ре		noun n	sea	use	read	9 10 30 77	A1	133.5		море#1		SUM-20	ULIF
+8	писати	писати	писа́ти		verb impf	to write	use	read	9 12 15 58	A1	393.0		писати#1		SUM-20	ULIF
+8	речення	речення	ре́чення		noun n	sentence	understand	read	15	A1	18.7		речення#1	цілісна мовна одиниця, яка є основним засобом формування та вираження думки	ULIF	ULIF
+8	текст	текст	текст		noun m	text	understand	read	15	A1	122.9		текст#1		SUM-20	ULIF
+10	ви	ви	ви		pronoun	you (polite, or several people)	use	read	11 17 25 77	A1	1452.3				SUM-20	one syllable
+10	прізвище	прізвище	прі́звище		noun n	surname	use	read	11 17 25 35	A1	57.9		прізвище#1		SUM-20	ULIF
+10	ранок	ранок	ра́нок		noun m	morning	use	read	11 17 21 34	A1	103.0		ранок#1		SUM-20	ULIF
+10	вечір	вечір	ве́чір		noun m	evening	use	read	13 17 21 34	A1	96.6		вечір#1		SUM-20	ULIF
+10	бувай	бувати	бува́й		interjection	bye	use	ear	11 17 25 35	A1	98.0		бувати#1		VTS	ULIF
+10	приємно	приємно	приє́мно		adverb	pleasant; Дуже приємно! = Nice to meet you!	use	read	13 17 25 35	A1	27.7		приємно#1		SUM-20	ULIF
+10	теж	теж	теж		adverb	too; also	use	read	11 17 18 39	A1	266.2		теж#1		SUM-20	ULIF
+10	нормально	нормально	норма́льно		adverb	fine; OK	use	read	13 17 25 35	A1	25.1		нормально#1		SUM-20	ULIF
+10	знайомий	знайомий	знайо́мий	знайома	noun m	acquaintance	understand	read	18	A2	76.9		знайомий#1		VTS	ULIF
+10	радий	радий	ра́дий		adjective	glad	understand	read	23	A1	44.2		радий#1		SUM-20	ULIF
+11	звідки	звідки	зві́дки		adverb	where from	use	read	12 17 48	A1	57.1		звідки#1		VTS	ULIF
+11	з	з	з	із, зі	preposition	from; with	use	read	12 17 23 27 63	A1	11051.3		з#1		VTS	ULIF
+11	країна	країна	краї́на		noun f	country	use	read	12 17 43 112	A1	973.7		країна#1		SUM-20	ULIF
+11	називатися	називатися	назива́тися		verb impf	to be called (things and places)	use	read	12 17 48	A1	43.8		називатися#1		SUM-20	ULIF
+11	Канада	Канада	Кана́да		noun f	Canada	use	read	12 17 73 86	-	55.1		канада#1		proper name	ULIF
+11	Польща	Польща	По́льща		noun f	Poland	use	read	12 17 43	-	204.4		польща#1		proper name	ULIF
+11	Німеччина	Німеччина	Німе́ччина		noun f	Germany	use	read	12 17 48	-	189.7		німеччина#1		proper name	ULIF
+11	Америка	Америка	Аме́рика		noun f	America	use	read	12 17 75	A1	69.7		америка#1	множина вживається через наявність відокремлених регіонів: Північна, Південна і Центральна Америка	ULIF	ULIF
+11	Англія	Англія	А́нглія		noun f	England	understand	read	12	-	30.6		англія#1	складова частина Великобританії	ULIF	ULIF
+11	Франція	Франція	Фра́нція		noun f	France	understand	read	12	-	127.4		франція#1		proper name	ULIF
+12	мова	мова	мо́ва		noun f	language	use	read	15 17 24 48	A1	415.6		мова#1		SUM-20	ULIF
+12	рідний	рідний	рі́дний		adjective	native; own	use	read	16 17 24 54	A2	120.8		рідний#1		SUM-20	ULIF
+12	український	український	украї́нський		adjective	Ukrainian (adjective)	use	read	15 17 24 48	-	1615.2		український#2		SUM-20	ULIF
+12	англійський	англійський	англі́йський		adjective	English (adjective)	use	read	16 17 24 54	-	52.2		англійський#1		SUM-20	ULIF
+12	українець	українець	украї́нець	українка	noun m	Ukrainian (person)	use	read	14 17 48	-	355.1		українець#2		SUM-20	ULIF
+12	який	який	яки́й	яка, яке, які	pronoun	which; what kind of	use	read	13 17 25 95	A1	6308.7		який#1		SUM-20	ULIF
+12	вивчати	вивчати	вивча́ти		verb impf	to study; to learn	use	read	14 17 24 56	A2	40.9		вивчати#1		SUM-20	ULIF
+12	трохи	трохи	тро́хи		adverb	a little	use	read	13 17 18 34	A1	182.5		трохи#1		SUM-20	ULIF
+12	національність	національність	націона́льність		noun f	nationality	understand	read	14	A1	15.3		національність#1		SUM-20	ULIF
+12	іноземець	іноземець	інозе́мець	іноземка	noun m	foreigner	understand	read	14	A1	32.6		іноземець#1		VTS	ULIF
+13	нуль	нуль	нуль		noun m	zero	use	read	14 17 21 32	A1	19.6		нуль#1		SUM-20	ULIF
+13	чотири	чотири	чоти́ри		numeral	four	use	read	14 17 20 33	A1	213.2		чотири#1		SUM-20	ULIF
+13	п'ять	п'ять	п'ять		numeral	five	use	read	14 17 20 21 32	A1	181.7		п'ять#1		VTS	ULIF
+13	шість	шість	шість		numeral	six	use	read	14 17 21 33	A1	112.5		шість#1		SUM-20	ULIF
+13	сім	сім	сім		numeral	seven	use	read	14 17 20 38	A1	86.8		сім#1		SUM-20	ULIF
+13	вісім	вісім	ві́сім		numeral	eight	use	read	14 17 21 32	A1	67.1		вісім#1		SUM-20	ULIF
+13	дев'ять	дев'ять	де́в'ять		numeral	nine	use	read	14 17 20 33	A1	41.0		дев'ять#1		VTS	ULIF
+13	десять	десять	де́сять		numeral	ten	use	read	14 17 21 33 85	A1	94.4		десять#1		VTS	ULIF
+13	номер	номер	но́мер		noun m	number (phone, house, room)	use	read	16 17 20 87	A1	126.2		номер#1		SUM-20	ULIF
+13	скільки	скільки	скі́льки		numeral	how much; how many	use	read	14 17 21 31 32	A1	139.9		скільки#1		SUM-20	ULIF
+13	мобільний	мобільний	мобі́льний		adjective	mobile	understand	read	17	A1	65.1		мобільний#1		SUM-20	ULIF
+14	вчитель	вчитель	вчи́тель	вчителька, учитель, учителька	noun m	teacher	use	read	15 17 19 50	A1	59.0		вчитель#1		SUM-20	ULIF
+14	лікар	лікар	лі́кар	лікарка	noun m	doctor	use	read	15 17 101 105	A1	177.6		лікар#1		SUM-20	ULIF
+14	студент	студент	студе́нт	студентка	noun m	student	use	read	15 17 19 48	A1	103.8		студент#1		SUM-20	ULIF
+14	робота	робота	робо́та		noun f	work; job	use	read	15 17 19 78	A1	925.3		робота#1		SUM-20	ULIF
+14	колега	колега	коле́га		noun m/f	colleague	use	read	15 17 19 54	A1	207.4		колега#1		SUM-20	ULIF
+14	інженер	інженер	інжене́р	інженерка	noun m	engineer	use	read	15 17 19 47	A1	24.7		інженер#1		VTS	ULIF
+14	програміст	програміст	програмі́ст	програмістка	noun m	programmer	use	read	15 17 19 50	A1	4.5		програміст#1		SUM-20	ULIF
+14	водій	водій	воді́й	водійка	noun m	driver	use	read	15 17 20 75	A1	146.6		водій#1		SUM-20	ULIF
+14	професія	професія	профе́сія		noun f	profession	understand	read	19	A1	31.9		професія#1		SUM-20	ULIF
+14	журналіст	журналіст	журналі́ст	журналістка	noun m	journalist	understand	read	19	A1	213.8		журналіст#1		VTS	ULIF
+15	чи	чи	чи		particle	whether (opens a yes/no question); or	use	read	16 17 18 34	A1	1362.3		чи#2		SUM-20	ULIF
+15	зошит	зошит	зо́шит		noun m	notebook	use	read	16 17 19 56	A1	7.6		зошит#1		VTS	ULIF
+15	ручка	ручка	ру́чка		noun f	pen	use	read	16 17 19 58	A1	15.7		ручка#3	рукоятка; письмове приладдя	ULIF	ULIF
+15	олівець	олівець	оліве́ць		noun m	pencil	use	read	16 17 19 47	A1	7.8		олівець#1		SUM-20	ULIF
+15	книжка	книжка	кни́жка	книга	noun f	book	use	read	16 17 19 72	A1	116.8		книжка#1		SUM-20	ULIF
+15	воно	воно	воно́		pronoun	it	use	read	17 18 19 22 35	A1	236.1				SUM-20	stress oracle
+15	словник	словник	словни́к		noun m	dictionary	use	read	16 17 24 54	A1	19.8		словник#1		SUM-20	ULIF
+15	або	або	або́		conjunction	or	use	read	16 17 18 40	A1	1013.7		або#2		SUM-20	ULIF
+15	підручник	підручник	підру́чник		noun m	textbook	understand	read	16	A1	21.4		підручник#1		SUM-20	ULIF
+15	вправа	вправа	впра́ва		noun f	exercise	understand	read	16	A1	19.6		вправа#1	завдання	ULIF	ULIF
+16	вибачити	вибачити	ви́бачити		verb pf	to excuse; Вибачте! = Excuse me! Sorry!	use	read	17 18 25 35	A2	24.4		вибачити#1		SUM-20	ULIF
+16	розуміти	розуміти	розумі́ти		verb impf	to understand	use	read	17 18 24 48	A1	245.5		розуміти#1		SUM-20	ULIF
+16	можна	можна	мо́жна		predicative	may I; it is allowed	use	read	17 18 19 81	A1	782.8		можна#1		SUM-20	ULIF
+16	запитати	запитати	запита́ти		verb pf	to ask (a question)	use	read	17 18 24 54	A1	96.9		запитати#1		VTS	ULIF
+16	сказати	сказати	сказа́ти		verb pf	to say; to tell	use	read	17 18 24 48	A1	1201.2		сказати#1		SUM-20	ULIF
+16	читати	читати	чита́ти		verb impf	to read	use	read	17 19 24 50	A1	161.9		читати#1		SUM-20	ULIF
+16	слухати	слухати	слу́хати		verb impf	to listen	use	read	17 19 24 50	A1	89.1		слухати#1		SUM-20	ULIF
+16	треба	треба	тре́ба		predicative	it is necessary; one must	use	read	17 18 20 105	A1	535.7		треба#1		SUM-20	ULIF
+16	знати	знати	зна́ти		verb impf	to know	use	read	17 18 21 40	A1	758.0		знати#1		VTS	ULIF
+16	пробачити	пробачити	проба́чити		verb pf	to forgive; Пробачте мені! = I'm sorry!	understand	read	27	-	16.2		пробачити#1		SUM-20	ULIF
+16	повільно	повільно	пові́льно		adverb	slowly	understand	read	24	A2	30.2		повільно#1		SUM-20	ULIF
+18	сім'я	сім'я	сім'я́		noun f	family	use	read	19 26 37 59	A1	162.7		сім'я#2	родина	ULIF	ULIF
+18	батьки	батьки	батьки́		noun pl	parents	use	read	19 26 29 44	A1	130.4		батьки#2		SUM-20	ULIF
+18	брат	брат	брат		noun m	brother	use	read	20 37 59	A1	128.1		брат#1		SUM-20	ULIF
+18	сестра	сестра	сестра́		noun f	sister	use	read	19 29 44	A1	67.4		сестра#2		SUM-20	ULIF
+18	син	син	син		noun m	son	use	read	19 37 39 59	A1	207.1		син#1		SUM-20	ULIF
+18	батько	батько	ба́тько		noun m	father	use	read	19 29 44	A1	182.9		батько#1		SUM-20	ULIF
+18	бабуся	бабуся	бабу́ся		noun f	grandmother	use	read	19 37 59	A2	39.0		бабуся#2		SUM-20	ULIF
+18	дідусь	дідусь	діду́сь		noun m	grandfather	use	read	19 29 44	A2	18.3		дідусь#1		VTS	ULIF
+18	дружина	дружина	дружи́на		noun f	wife	use	read	19 37 59	A1	161.7		дружина#1	одружена жінка стосовно до свого чоловіка; одружений чоловік стосовно до своєї жінки - поет.	ULIF	ULIF
+18	дитина	дитина	дити́на		noun f	child	use	read	19 24 29 71	A1	686.3		дитина#1		VTS	ULIF
+18	мати	мати	ма́ти		noun f	mother	understand	read	23	A1	2228.0		мати#1		SUM-20	ULIF
+18	родина	родина	роди́на		noun f	family with all relatives	understand	read	20	A2	143.3		родина#1		SUM-20	ULIF
+19	твій	твій	твій	твоя, твоє, твої	pronoun	your (one friend)	use	read	20 26 28 54	A1	169.3		твій#1		SUM-20	ULIF
+19	наш	наш	наш	наша, наше, наші	pronoun	our	use	read	20 26 35 37 45 75	A1	1360.1		наш#1		SUM-20	ULIF
+19	ваш	ваш	ваш	ваша, ваше, ваші	pronoun	your (polite, or several people)	use	read	20 26 40 48	A1	306.1		ваш#2		SUM-20	ULIF
+19	їхній	їхній	ї́хній	їхня, їхнє, їхні	pronoun	their	use	read	20 26 27 50	A1	451.4		їхній#1		VTS	ULIF
+19	його	його	його́		pronoun	his	use	read	22 26 28 54	A1	1611.9				VTS	stress oracle
+19	її	її	її́		pronoun	her	use	read	20 26 29 45	A1	792.2				VTS	stress oracle
+19	донька	донька	до́нька	дочка	noun f	daughter	use	read	20 26 29 44	A1	57.4		донька#1		VTS	ULIF
+19	дядько	дядько	дя́дько		noun m	uncle	use	read	20 26 29 59	A1	33.9		дядько#1		VTS	ULIF
+19	тітка	тітка	ті́тка		noun f	aunt	use	read	20 26 29 44	A1	19.7		тітка#1		SUM-20	ULIF
+19	чий	чий	чий	чия, чиє, чиї	pronoun	whose	understand	read	21	A1	47.3		чий#1	означає питання про належність кого-, чого-небудь комусь	ULIF	ULIF
+19	родич	родич	ро́дич	родичка	noun m	relative	understand	read	22	A2	57.9		родич#1		SUM-20	ULIF
+19	онук	онук	ону́к	онучка	noun m	grandson; granddaughter	understand	read	21	A2	15.1		онук#1		SUM-20	ULIF
+19	двоюрідний	двоюрідний	двою́рідний		adjective	first (cousin): двоюрідний брат = cousin	understand	read	22	A1	4.6		двоюрідний#1		VTS	ULIF
+20	бути	бути	бу́ти		verb impf	to be; є = there is; Я маю, у мене є = I have	use	read	21 26 27 33 35 40 48	A1	8704.4		бути#2		SUM-20	ULIF
+20	немає	немає	нема́є		predicative	there is no; not available	use	read	21 26 35 48	A1	387.1		немає#1		SUM-20	ULIF
+20	старший	старший	ста́рший		adjective	older; elder	use	read	21 26 29 44	A1	105.3		старший#1	старіший; який більше прожив; вищий за посадою, чином	ULIF	ULIF
+20	молодший	молодший	моло́дший		adjective	younger	use	read	21 26 37 44	A1	42.4		молодший#1		SUM-20	ULIF
+20	тільки	тільки	ті́льки		particle	only	use	read	21 26 27 48	A1	887.6		тільки#1		SUM-20	ULIF
+20	багато	багато	бага́то		numeral	many; much	use	read	21 26 32 104	A1	607.4		багато#1		SUM-20	ULIF
+20	дівчина	дівчина	дівчи́на		noun f	girl; young woman	use	read	21 26 37 47	A1	207.2		дівчина#1		SUM-20	ULIF
+20	хлопець	хлопець	хло́пець		noun m	boy; young man	use	read	21 26 37 47	A1	193.5		хлопець#1		SUM-20	ULIF
+20	машина	машина	маши́на		noun f	car	use	read	21 26 75	A1	175.1		машина#2		SUM-20	ULIF
+20	хлопчик	хлопчик	хло́пчик		noun m	little boy	understand	read	22	A1	65.5		хлопчик#1		SUM-20	ULIF
+20	дівчинка	дівчинка	ді́вчинка		noun f	little girl	understand	read	22	A1	57.2		дівчинка#1		VTS	ULIF
+20	також	також	тако́ж		adverb	also	understand	read	22	A1	1636.9		також#1		SUM-20	ULIF
+21	одинадцять	одинадцять	одина́дцять		numeral	eleven	use	read	22 26 31 43	A1	6.9		одинадцять#1		SUM-20	ULIF
+21	дванадцять	дванадцять	двана́дцять		numeral	twelve	use	read	22 26 32 43	A1	14.7		дванадцять#1		VTS	ULIF
+21	тринадцять	тринадцять	трина́дцять		numeral	thirteen	use	read	22 26 33 43	A1	4.4		тринадцять#1		SUM-20	ULIF
+21	чотирнадцять	чотирнадцять	чотирна́дцять		numeral	fourteen	use	read	22 26 30 43	A1	4.8		чотирнадцять#1		SUM-20	ULIF
+21	п'ятнадцять	п'ятнадцять	п'ятна́дцять		numeral	fifteen	use	read	22 26 31 43	A1	14.6		п'ятнадцять#1		VTS	ULIF
+21	шістнадцять	шістнадцять	шістна́дцять		numeral	sixteen	use	read	22 26 32 43	A1	4.2		шістнадцять#1		SUM-20	ULIF
+21	сімнадцять	сімнадцять	сімна́дцять		numeral	seventeen	use	read	22 26 33 43	A1	3.7		сімнадцять#1		SUM-20	ULIF
+21	вісімнадцять	вісімнадцять	вісімна́дцять		numeral	eighteen	use	read	22 26 30 43	A1	4.3		вісімнадцять#1		SUM-20	ULIF
+21	дев'ятнадцять	дев'ятнадцять	дев'ятна́дцять		numeral	nineteen	use	read	22 26 31 51	A1	1.7		дев'ятнадцять#1		VTS	ULIF
+21	двадцять	двадцять	два́дцять		numeral	twenty	use	read	24 26 32 43	A1	51.6		двадцять#1		VTS	ULIF
+21	тридцять	тридцять	три́дцять		numeral	thirty	use	read	22 26 33 51	A1	28.8		тридцять#1		SUM-20	ULIF
+21	сорок	сорок	со́рок		numeral	forty	use	read	23 26 30 57	A1	25.1		сорок#1	число	ULIF	ULIF
+21	п'ятдесят	п'ятдесят	п'ятдеся́т		numeral	fifty	use	read	24 26 31 43	A1	19.3		п'ятдесят#1		VTS	ULIF
+21	рік	рік	рік		noun m	year	use	read	24 26 34 47	-	3698.9		рік#1		SUM-20	ULIF
+22	волосся	волосся	воло́сся		noun n	hair	use	read	23 26 42	A1	50.3		волосся#1		SUM-20	ULIF
+22	око	око	о́ко		noun n	eye	use	read	23 26 42	A1	366.0		око#1		SUM-20	ULIF
+22	високий	високий	висо́кий		adjective	tall; high	use	read	23 26 42	A1	220.5		високий#2		SUM-20	ULIF
+22	низький	низький	низьки́й		adjective	short (person); low	use	read	23 26 42	A1	59.1		низький#1		SUM-20	ULIF
+22	чорний	чорний	чо́рний		adjective	black	use	read	23 26 30 45	A1	191.1		чорний#1		SUM-20	ULIF
+22	темний	темний	те́мний		adjective	dark	use	read	23 26 42	A1	55.4		темний#1		SUM-20	ULIF
+22	світлий	світлий	сві́тлий		adjective	light; fair	use	read	23 26 42	A1	32.7		світлий#2		SUM-20	ULIF
+22	довгий	довгий	до́вгий		adjective	long	use	read	23 26 42	A1	105.1		довгий#2		VTS	ULIF
+22	короткий	короткий	коро́ткий		adjective	short (not long)	use	read	23 26 42	A1	66.0		короткий#1		SUM-20	ULIF
+22	обличчя	обличчя	обли́ччя		noun n	face	understand	read	23	A1	167.2		обличчя#1		SUM-20	ULIF
+22	борода	борода	борода́		noun f	beard	understand	read	23	A2	13.2		борода#1		SUM-20	ULIF
+22	красивий	красивий	краси́вий		adjective	beautiful	understand	read	23	A2	23.8		красивий#1		SUM-20	ULIF
+23	веселий	веселий	весе́лий		adjective	cheerful	use	read	24 26 67	A1	36.1		веселий#1		SUM-20	ULIF
+23	сумний	сумний	сумни́й		adjective	sad	use	read	24 26 67	A1	25.1		сумний#1		SUM-20	ULIF
+23	розумний	розумний	розу́мний		adjective	clever	use	read	24 26 67	A1	38.2		розумний#1		SUM-20	ULIF
+23	спокійний	спокійний	спокі́йний		adjective	calm	use	read	24 26 67	A1	28.5		спокійний#1		SUM-20	ULIF
+23	серйозний	серйозний	серйо́зний		adjective	serious	use	read	24 26 67	A1	92.9		серйозний#1		SUM-20	ULIF
+23	цікавий	цікавий	ціка́вий		adjective	interesting	use	read	24 26 67	A1	96.6		цікавий#1		SUM-20	ULIF
+23	людина	людина	люди́на		noun f	person	use	read	24 26 37 47	A1	1731.4		людина#1		SUM-20	ULIF
+23	молодий	молодий	молоди́й		adjective	young	use	read	24 26 42	A1	185.4		молодий#1		SUM-20	ULIF
+23	старий	старий	стари́й		adjective	old	use	read	25 26 42 90 94	A1	239.9		старий#1		SUM-20	ULIF
+23	характер	характер	хара́ктер		noun m	character	understand	read	40	A1	110.0		характер#1		SUM-20	ULIF
+23	лінивий	лінивий	ліни́вий		adjective	lazy	understand	read	27	A2	3.4		лінивий#1		SUM-20	ULIF
+23	активний	активний	акти́вний		adjective	active	understand	read	28	A1	105.4		активний#1		SUM-20	ULIF
+24	робити	робити	роби́ти		verb impf	to do; to make	use	read	25 26 44	A1	462.8		робити#1		SUM-20	ULIF
+24	вони	вони	вони́		pronoun	they	use	read	25 26 27 29 34 48	A1	3256.1				SUM-20	stress oracle
+24	ми	ми	ми		pronoun	we	use	read	25 26 27 48 57 65	A1	3114.5				SUM-20	one syllable
+24	малювати	малювати	малюва́ти		verb impf	to draw; to paint	use	read	26 28 50	A1	20.6		малювати#1		SUM-20	ULIF
+24	думати	думати	ду́мати		verb impf	to think	use	read	25 26 44	A1	333.5		думати#1		VTS	ULIF
+24	гуляти	гуляти	гуля́ти		verb impf	to go for a walk	use	read	25 26 44 66 69	A1	20.2		гуляти#1		VTS	ULIF
+24	музика	музика	му́зика		noun f	music	use	read	26 28 50	A1	81.1		музика#2	вид мистецтва	ULIF	ULIF
+24	разом	разом	ра́зом		adverb	together	use	read	25 26 27 48	A1	342.2		разом#1		SUM-20	ULIF
+24	зараз	зараз	за́раз		adverb	now	use	read	25 26 34 47	A1	591.8		зараз#1		VTS	ULIF
+24	газета	газета	газе́та		noun f	newspaper	understand	read	27	A1	138.6		газета#1		SUM-20	ULIF
+24	питати	питати	пита́ти		verb impf	to ask	understand	read	32	A1	51.4		питати#1		SUM-20	ULIF
+24	відповідати	відповідати	відповіда́ти		verb impf	to answer	understand	read	34	A1	182.1		відповідати#1		SUM-20	ULIF
+25	пан	пан	пан		noun m	Mr; sir	use	read	26 27 37 47	A1	212.1		пан#1		SUM-20	ULIF
+25	пані	пані	па́ні		noun f	Mrs, Ms; madam	use	read	26 27 37 47	A1	74.4		пані#1		SUM-20	ULIF
+25	сусід	сусід	сусі́д	сусідка	noun m	neighbour	use	read	26 27 37 47	A1	57.9		сусід#1		SUM-20	ULIF
+25	ось	ось	ось		particle	here is; look, here	use	read	26 27 28 86	A1	249.1		ось#1		SUM-20	ULIF
+25	сюди	сюди	сюди́		adverb	here (to this place)	use	read	26 27 40 45	A1	81.7		сюди#1		SUM-20	ULIF
+25	вдома	вдома	вдо́ма	удома	adverb	at home	use	read	26 27 40 53	A1	62.4		вдома#1		SUM-20	ULIF
+25	швидко	швидко	шви́дко		adverb	quickly	use	read	26 27 44	A1	125.9		швидко#1		SUM-20	ULIF
+25	звичайно	звичайно	звича́йно		adverb	of course; usually	use	read	26 27 28 48	A1	141.7		звичайно#1		VTS	ULIF
+25	тихо	тихо	ти́хо		adverb	quietly; quiet	use	read	26 27 44	A2	43.4		тихо#1		SUM-20	ULIF
+25	товариш	товариш	това́риш	товаришка	noun m	friend; companion	understand	read	37	A2	80.7		товариш#1		SUM-20	ULIF
+25	добридень	добридень	добри́день		interjection	good day; hello	understand	read	27	B1	2.1		добридень#1		VTS	ULIF
+25	учень	учень	у́чень	учениця	noun m	pupil	understand	read	27	A1	80.9		учень#1		SUM-20	ULIF
+27	кава	кава	ка́ва		noun f	coffee	use	read	28 29 85	A1	38.8		кава#1	напій	ULIF	ULIF
+27	чай	чай	чай		noun m	tea	use	read	28 63 85	A1	31.4		чай#1		SUM-20	ULIF
+27	молоко	молоко	молоко́		noun n	milk	use	read	28 35 85	A1	41.3		молоко#1		SUM-20	ULIF
+27	вода	вода	вода́		noun f	water	use	read	28 33 85 104	A1	322.7		вода#1		SUM-20	ULIF
+27	дати	дати	да́ти		verb pf	to give; Дайте, будь ласка = Please give me	use	read	30 42 103	A1	387.9		дати#1		VTS	ULIF
+27	без	без	без		preposition	without	use	read	28 41 52	A1	657.6		без#1		SUM-20	ULIF
+27	цукор	цукор	цу́кор		noun m	sugar	use	read	28 29 53	A1	33.9		цукор#1	харчовий продукт	ULIF	ULIF
+27	гарячий	гарячий	гаря́чий		adjective	hot (to touch, to drink)	use	read	28 41 72	A1	68.9		гарячий#1		SUM-20	ULIF
+27	холодний	холодний	холо́дний		adjective	cold	use	read	28 31 52	A1	65.9		холодний#2		SUM-20	ULIF
+27	смачний	смачний	смачни́й		adjective	tasty	use	read	28 34 53	A1	15.2		смачний#1		SUM-20	ULIF
+27	пиво	пиво	пи́во		noun n	beer	understand	read	28	A1	26.3		пиво#1		SUM-20	ULIF
+27	вино	вино	вино́		noun n	wine	understand	read	28	A1	42.5		вино#1	напій	ULIF	ULIF
+27	напій	напій	напі́й		noun m	drink	understand	read	28	A1	34.1		напій#1		SUM-20	ULIF
+27	какао	какао	кака́о		noun n	cocoa	understand	read	28	A1	2.7		какао#1		VTS	ULIF
+27	компот	компот	компо́т		noun m	compote (drink made of boiled fruit)	understand	read	28	A2	1.7		компот#1		SUM-20	ULIF
+28	любити	любити	люби́ти		verb impf	to love; to like	use	read	29 37 56	A1	157.2		любити#1		SUM-20	ULIF
+28	подобатися	подобатися	подо́батися		verb impf	to be liked; Мені подобається = I like	use	read	29 37 54	A1	57.7		подобатися#1		SUM-20	ULIF
+28	але	але	але́		conjunction	but	use	read	29 37 54	A1	2284.4		але#1		SUM-20	ULIF
+28	шоколад	шоколад	шокола́д		noun m	chocolate	use	read	29 30 53	A1	9.0		шоколад#1		SUM-20	ULIF
+28	морозиво	морозиво	моро́зиво		noun n	ice cream	use	read	29 41 52	A1	6.3		морозиво#1		SUM-20	ULIF
+28	торт	торт	торт		noun m	cake	use	read	29 30 53	A1	7.1		торт#1		SUM-20	ULIF
+28	солодкий	солодкий	соло́дкий		adjective	sweet	use	read	29 41 52	A1	20.4		солодкий#1		SUM-20	ULIF
+28	улюблений	улюблений	улю́блений		adjective	favourite	use	read	29 50 58	A1	34.9		улюблений#2	той, кого люблять	ULIF	ULIF
+28	цукерка	цукерка	цуке́рка		noun f	sweet; candy	use	read	29 34 53	A1	8.7		цукерка#1		SUM-20	ULIF
+28	чудовий	чудовий	чудо́вий		adjective	wonderful	use	read	29 45 75	A1	60.2		чудовий#1		SUM-20	ULIF
+28	печиво	печиво	пе́чиво		noun n	biscuits	understand	read	32	A1	5.8		печиво#1		SUM-20	ULIF
+28	десерт	десерт	десе́рт		noun m	dessert	understand	read	34	A1	4.0		десерт#1		VTS	ULIF
+28	солоний	солоний	соло́ний		adjective	salty	understand	read	29	A2	5.8		солоний#1		SUM-20	ULIF
+28	зовсім	зовсім	зо́всім		adverb	quite; at all	understand	read	30	A2	212.6		зовсім#1		VTS	ULIF
+28	смак	смак	смак		noun m	taste	understand	read	31	A2	34.7		смак#1		SUM-20	ULIF
+29	їсти	їсти	ї́сти		verb impf	to eat	use	read	30 34 36 41 52	A1	71.3		їсти#1		VTS	ULIF
+29	пити	пити	пи́ти		verb impf	to drink	use	read	33 36 63 85 104	A1	55.2		пити#1		SUM-20	ULIF
+29	риба	риба	ри́ба		noun f	fish	use	read	30 36 53	A1	49.0		риба#1		SUM-20	ULIF
+29	каша	каша	ка́ша		noun f	porridge; cooked grain	use	read	30 36 41 52	A2	9.9		каша#1		SUM-20	ULIF
+29	суп	суп	суп		noun m	soup	use	read	30 36 53	A1	7.2		суп#1		SUM-20	ULIF
+29	рис	рис	рис		noun m	rice	use	read	30 36 41 52	A1	8.2		рис#1		SUM-20	ULIF
+29	картопля	картопля	карто́пля		noun f	potatoes	use	read	30 31 53	A1	25.3		картопля#1		SUM-20	ULIF
+29	салат	салат	сала́т		noun m	salad	use	read	30 41 52	A1	9.9		салат#1		SUM-20	ULIF
+29	вареник	вареник	варе́ник		noun m	varenyk (filled dumpling)	use	read	30 31 53	A1	5.7		вареник#1		VTS	ULIF
+29	курка	курка	ку́рка		noun f	chicken	use	read	30 41 52	A1	5.8		курка#1		SUM-20	ULIF
+29	макарони	макарони	макаро́ни		noun pl	pasta	understand	read	30	A1	2.5		макарони#1		SUM-20	ULIF
+29	піца	піца	пі́ца		noun f	pizza	understand	read	30	A1	3.6		піца#1		SUM-20	ULIF
+29	гриб	гриб	гриб		noun m	mushroom	understand	read	30	A1	18.0		гриб#2		VTS	ULIF
+29	гречка	гречка	гре́чка		noun f	buckwheat	understand	read	30	A2	7.9		гречка#2		VTS	ULIF
+29	сало	сало	са́ло		noun n	salted pork fat	understand	read	31	A2	11.2		сало#1		SUM-20	ULIF
+30	яблуко	яблуко	я́блуко		noun n	apple	use	read	32 36 53	A1	19.3		яблуко#1		SUM-20	ULIF
+30	груша	груша	гру́ша		noun f	pear	use	read	31 36 41 53	A2	6.7		груша#2		VTS	ULIF
+30	огірок	огірок	огіро́к		noun m	cucumber	use	read	31 36 41 52	A1	8.0		огірок#1		SUM-20	ULIF
+30	помідор	помідор	помідо́р		noun m	tomato	use	read	31 36 53	A1	8.4		помідор#1		SUM-20	ULIF
+30	апельсин	апельсин	апельси́н		noun m	orange	use	read	31 36 41 52	A1	3.7		апельсин#1		SUM-20	ULIF
+30	банан	банан	бана́н		noun m	banana	use	read	31 36 53	A1	4.5		банан#1		SUM-20	ULIF
+30	цибуля	цибуля	цибу́ля		noun f	onion	use	read	31 36 41 52	A1	12.0		цибуля#1		SUM-20	ULIF
+30	морква	морква	мо́рква		noun f	carrot	use	read	31 36 53	A1	7.7		морква#1		SUM-20	ULIF
+30	фрукт	фрукт	фрукт		noun m	fruit	use	read	31 36 41 52	A1	16.4		фрукт#1		SUM-20	ULIF
+30	овоч	овоч	о́воч		noun m	vegetable	use	read	31 36 53	A1	23.9		овоч#1		SUM-20	ULIF
+30	капуста	капуста	капу́ста		noun f	cabbage	understand	read	31	A1	12.3		капуста#1		VTS	ULIF
+30	буряк	буряк	буря́к		noun m	beetroot	understand	read	31	A1	13.6		буряк#2	один корінь	ULIF	ULIF
+30	виноград	виноград	виногра́д		noun m	grapes	understand	read	31	A1	7.1		виноград#2		SUM-20	ULIF
+30	полуниця	полуниця	полуни́ця		noun f	strawberry	understand	read	32	A1	3.8		полуниця#1		SUM-20	ULIF
+30	вишня	вишня	ви́шня		noun f	cherry	understand	read	34	A1	6.7		вишня#2		SUM-20	ULIF
+31	шістдесят	шістдесят	шістдеся́т		numeral	sixty	use	read	32 36 43 51	A1	8.0		шістдесят#1		SUM-20	ULIF
+31	сімдесят	сімдесят	сімдеся́т		numeral	seventy	use	read	32 36 43 51	A1	6.4		сімдесят#1		SUM-20	ULIF
+31	вісімдесят	вісімдесят	вісімдеся́т		numeral	eighty	use	read	32 36 43 51	A1	5.3		вісімдесят#1		SUM-20	ULIF
+31	дев'яносто	дев'яносто	дев'яно́сто		numeral	ninety	use	read	32 36 43 51	A1	3.9		дев'яносто#1		VTS	ULIF
+31	сто	сто	сто		numeral	a hundred	use	read	32 36 43 51	A1	46.4		сто#1		SUM-20	ULIF
+31	двісті	двісті	дві́сті		numeral	two hundred	use	read	32 36 43 51	A1	11.9		двісті#1		VTS	ULIF
+31	п'ятсот	п'ятсот	п'ятсо́т		numeral	five hundred	use	read	32 36 43 52	A1	6.2		п'ятсот#1		VTS	ULIF
+31	тисяча	тисяча	ти́сяча		numeral	thousand	use	read	32 36 38 51	A1	480.6		тисяча#1		SUM-20	ULIF
+31	гривня	гривня	гри́вня		noun f	hryvnia (Ukrainian money)	use	read	32 36 81	A1	437.6		гривня#1	грошова одиниця України	ULIF	ULIF
+31	коштувати	коштувати	коштува́ти		verb impf	to cost	use	read	32 36 81	A1	59.5		коштувати#1		SUM-20	ULIF
+31	гроші	гроші	гро́ші		noun pl	money	use	read	33 36 81 84	A1	320.7		гроші#1		VTS	orthoepic dictionary
+31	дорогий	дорогий	дороги́й		adjective	expensive; dear	use	read	35 36 81 113	A1	57.8		дорогий#1		VTS	ULIF
+31	дешевий	дешевий	деше́вий		adjective	cheap	use	read	32 36 95	A2	19.1		дешевий#1		VTS	ULIF
+31	ціна	ціна	ціна́		noun f	price	understand	read	32	A1	342.7		ціна#1		SUM-20	ULIF
+31	копійка	копійка	копі́йка		noun f	kopiyka (1/100 of a hryvnia)	understand	read	32	A1	31.4		копійка#1		SUM-20	ULIF
+32	кілограм	кілограм	кілогра́м		noun m	kilogram	use	read	33 36 42 94	A1	23.6		кілограм#1		SUM-20	ULIF
+32	грам	грам	грам		noun m	gram	use	read	33 36 42 95	A2	12.3		грам#1		SUM-20	ULIF
+32	ринок	ринок	ри́нок		noun m	market	use	read	33 36 42 96	A2	326.8		ринок#1		SUM-20	ULIF
+32	показати	показати	показа́ти		verb pf	to show; Покажіть, будь ласка = Please show me	use	read	33 36 42 84	A1	185.8		показати#1		SUM-20	ULIF
+32	купувати	купувати	купува́ти		verb impf	to buy	use	read	33 36 42 94	A1	61.3		купувати#1		SUM-20	ULIF
+32	продавець	продавець	продаве́ць	продавчиня	noun m	shop assistant; seller	use	read	33 36 42 95	A1	20.3		продавець#1		SUM-20	ULIF
+32	свіжий	свіжий	сві́жий		adjective	fresh	use	read	33 36 53	A1	43.2		свіжий#1		SUM-20	ULIF
+32	пакет	пакет	паке́т		noun m	bag; packet	use	read	33 36 42 96	A2	71.4		пакет#1		SUM-20	ULIF
+32	мед	мед	мед		noun m	honey	use	read	33 36 41 52	A1	23.4		мед#1		SUM-20	ULIF
+32	весь	весь	весь	увесь, вся, все, всі	pronoun	all; whole; Це все = That's all	use	read	35 36 37 51	A2	1706.7		весь#1		SUM-20	ULIF
+32	покупець	покупець	покупе́ць	покупниця	noun m	customer; buyer	understand	read	33	A2	33.6		покупець#1		SUM-20	ULIF
+32	базар	базар	база́р		noun m	market	understand	read	33	A1	14.1		базар#2		SUM-20	ULIF
+32	половина	половина	полови́на		noun f	half	understand	read	33	B1	114.8		половина#1		SUM-20	ULIF
+32	продавати	продавати	продава́ти		verb impf	to sell	understand	read	33	A1	58.9		продавати#1		SUM-20	ULIF
+32	кошик	кошик	ко́шик		noun m	basket	understand	read	33	A2	14.0		кошик#1		SUM-20	ULIF
+33	супермаркет	супермаркет	суперма́ркет		noun m	supermarket	use	read	34 36 42 95	A1	14.2		супермаркет#1		SUM-20	ULIF
+33	пляшка	пляшка	пля́шка		noun f	bottle	use	read	34 36 42 94	A2	35.5		пляшка#1		SUM-20	ULIF
+33	яйце	яйце	яйце́		noun n	egg	use	read	34 36 53	A1	33.4		яйце#1		SUM-20	ULIF
+33	м'ясо	м'ясо	м'я́со		noun n	meat	use	read	34 36 52	A1	42.3		м'ясо#1		VTS	ULIF
+33	сир	сир	сир		noun m	cheese; curd cheese	use	read	34 36 53	A1	21.0		сир#1		SUM-20	ULIF
+33	масло	масло	ма́сло		noun n	butter	use	read	34 36 41 52	A1	20.0		масло#1		SUM-20	ULIF
+33	сметана	сметана	смета́на		noun f	sour cream	use	read	34 36 53	A1	5.9		сметана#3		SUM-20	ULIF
+33	ковбаса	ковбаса	ковбаса́		noun f	sausage	use	read	34 36 41 52	A1	9.2		ковбаса#2		SUM-20	ULIF
+33	літр	літр	літр		noun m	litre	use	read	35 36 42 95	A1	33.8		літр#1		SUM-20	ULIF
+33	чек	чек	чек		noun m	receipt	use	read	34 36 42 84	A2	5.1		чек#1	документ	ULIF	ULIF
+33	каса	каса	ка́са		noun f	cash desk; ticket office	understand	read	42	A1	16.4		каса#1		SUM-20	ULIF
+33	олія	олія	олі́я		noun f	vegetable oil	understand	read	34	A2	24.5		олія#1		SUM-20	ULIF
+33	решта	решта	ре́шта		noun f	change (money); the rest	understand	read	35	A2	81.8		решта#1		SUM-20	ULIF
+33	продукт	продукт	проду́кт		noun m	food product	understand	read	42	A1	129.5		продукт#1		SUM-20	ULIF
+33	молочний	молочний	моло́чний		adjective	milk; dairy	understand	read	34	A2	18.1		молочний#1		SUM-20	ULIF
+34	сніданок	сніданок	сніда́нок		noun m	breakfast	use	read	35 36 53	A1	15.5		сніданок#1		SUM-20	ULIF
+34	обід	обід	обі́д		noun m	lunch; dinner (midday meal)	use	read	35 36 53	A1	37.5		обід#2	споживання страви	ULIF	ULIF
+34	вечеря	вечеря	вече́ря		noun f	supper; evening meal	use	read	35 36 52	A1	21.7		вечеря#1		SUM-20	ULIF
+34	снідати	снідати	сні́дати		verb impf	to have breakfast	use	read	36 37 51 53	A1	3.6		снідати#1		SUM-20	ULIF
+34	обідати	обідати	обі́дати		verb impf	to have lunch	use	read	36 37 51	A1	6.1		обідати#1		SUM-20	ULIF
+34	вечеряти	вечеряти	вече́ряти		verb impf	to have supper	use	read	35 36 51	A1	4.5		вечеряти#1		SUM-20	ULIF
+34	готувати	готувати	готува́ти		verb impf	to cook; to prepare	use	read	36 37 54	A1	76.3		готувати#1		SUM-20	ULIF
+34	бутерброд	бутерброд	бутербро́д		noun m	open sandwich	use	read	35 36 41 52	A1	3.3		бутерброд#1		SUM-20	ULIF
+34	сіль	сіль	сіль		noun f	salt	use	read	35 36 53	A1	24.6		сіль#2		SUM-20	ULIF
+34	смачно	смачно	сма́чно		adverb	tasty; Смачно! = It tastes good!	use	read	35 36 41 52	A1	5.2		смачно#1		SUM-20	ULIF
+34	на	на	на		preposition	on; to; for (a meal)	use	read	36 37 40 41 43 45 77	A1	15293.6		на#1		SUM-20	ULIF
+34	страва	страва	стра́ва		noun f	dish (food)	understand	read	35	A1	29.8		страва#1		SUM-20	ULIF
+34	перець	перець	пе́рець		noun m	pepper	understand	read	35	A1	12.2		перець#1		SUM-20	ULIF
+34	йогурт	йогурт	йо́гурт		noun m	yoghurt	understand	read	35	A1	2.5		йогурт#1		VTS	ULIF
+34	сирник	сирник	си́рник		noun m	curd-cheese pancake	understand	read	35	A2	1.0		сирник#1		SUM-20	ULIF
+34	яєчня	яєчня	яє́чня		noun f	fried eggs	understand	read	35	A2	1.0		яєчня#1		SUM-20	ULIF
+35	меню	меню	меню́		noun n	menu	use	read	36 38 39 63	A1	7.9		меню#1		SUM-20	ULIF
+35	рахунок	рахунок	раху́нок		noun m	bill; account	use	read	36 38 39 63	A1	199.9		рахунок#2	документ із вказаною сумою грошей, які треба заплатити	ULIF	ULIF
+35	офіціант	офіціант	офіціа́нт	офіціантка	noun m	waiter; waitress	use	read	36 38 41 63	A1	5.2		офіціант#1		SUM-20	ULIF
+35	тарілка	тарілка	тарі́лка		noun f	plate	use	read	36 39 41 63	A1	11.9		тарілка#1		SUM-20	ULIF
+35	ложка	ложка	ло́жка		noun f	spoon	use	read	36 38 39 63	A1	18.9		ложка#1		SUM-20	ULIF
+35	виделка	виделка	виде́лка		noun f	fork	use	read	36 38 41 63	A1	2.8		виделка#1		SUM-20	ULIF
+35	ніж	ніж	ніж		noun m	knife	use	read	36 38 39 63	A1	417.0		ніж#1		SUM-20	ULIF
+35	склянка	склянка	скля́нка		noun f	glass	use	read	36 39 41 63	A1	17.5		склянка#1	посудина	ULIF	ULIF
+35	замовляти	замовляти	замовля́ти		verb impf	to order	use	read	36 38 41 63	A1	10.3		замовляти#1		VTS	ULIF
+35	голодний	голодний	голо́дний		adjective	hungry	use	read	36 37 53	A2	19.3		голодний#1		SUM-20	ULIF
+35	столик	столик	сто́лик		noun m	table in a café	understand	read	38	A2	16.5		столик#1		SUM-20	ULIF
+35	картка	картка	ка́ртка		noun f	card (bank card)	understand	read	37	A1	46.3		картка#1		VTS	ULIF
+35	готівка	готівка	готі́вка		noun f	cash	understand	read	39	A2	17.7		готівка#1		SUM-20	ULIF
+35	готовий	готовий	гото́вий		adjective	ready	understand	read	38	A1	212.2		готовий#1		SUM-20	ULIF
+35	кухар	кухар	ку́хар	кухарка	noun m	cook	understand	read	47	A1	7.4		кухар#2		SUM-20	ULIF
+37	квартира	квартира	кварти́ра		noun f	flat	use	read	38 43 49	A1	120.3		квартира#1		SUM-20	ULIF
+37	дім	дім	дім		noun m	house; home	use	read	38 40 49	A1	134.3		дім#1		VTS	ULIF
+37	будинок	будинок	буди́нок		noun m	building; house	use	read	38 43 49	A1	383.6		будинок#1		SUM-20	ULIF
+37	кімната	кімната	кімна́та		noun f	room	use	read	38 39 49	A1	114.1		кімната#1		SUM-20	ULIF
+37	кухня	кухня	ку́хня		noun f	kitchen	use	read	38 41 49	A1	41.6		кухня#1		SUM-20	ULIF
+37	спальня	спальня	спа́льня		noun f	bedroom	use	read	38 40 49	A1	9.9		спальня#1		SUM-20	ULIF
+37	вікно	вікно	вікно́		noun n	window	use	read	38 43 49	A1	125.3		вікно#2		SUM-20	ULIF
+37	двері	двері	две́рі		noun pl	door	use	read	38 49 79	A1	161.2		двері#1		VTS	ULIF
+37	гість	гість	гість	гостя	noun m	guest	use	read	38 47 67	A1	104.9		гість#1		SUM-20	ULIF
+37	сідати	сідати	сіда́ти		verb impf	to sit down; Сідайте! = Take a seat!	use	read	39 40 49	A1	37.3		сідати#1		SUM-20	ULIF
+37	вітальня	вітальня	віта́льня		noun f	living room	understand	read	38	A1	9.4		вітальня#1		SUM-20	ULIF
+37	ванна	ванна	ва́нна		noun f	bathroom; bath	understand	read	38	A1	12.7		ванна#2	кімната	ULIF	ULIF
+37	балкон	балкон	балко́н		noun m	balcony	understand	read	38	A2	13.6		балкон#1		SUM-20	ULIF
+37	приватний	приватний	прива́тний		adjective	private	understand	read	38	A2	146.6		приватний#1		SUM-20	ULIF
+37	ласкаво просимо	ласкаво просимо	ласка́во про́симо		phrase	welcome	understand	read	43	-	-				State Standard	ULIF
+38	стіл	стіл	стіл		noun m	table	use	read	42 46 49 87	A1	130.3		стіл#1	меблі	ULIF	ULIF
+38	стілець	стілець	стіле́ць		noun m	chair	use	read	39 49 80	A1	23.3		стілець#1		SUM-20	ULIF
+38	ліжко	ліжко	лі́жко		noun n	bed	use	read	39 49 87	A1	62.4		ліжко#1		SUM-20	ULIF
+38	шафа	шафа	ша́фа		noun f	wardrobe; cupboard	use	read	39 49 80	A1	14.3		шафа#1		SUM-20	ULIF
+38	диван	диван	дива́н		noun m	sofa	use	read	40 49 87	A1	9.1		диван#1		SUM-20	ULIF
+38	крісло	крісло	крі́сло		noun n	armchair	use	read	39 49 80	A1	34.0		крісло#1		SUM-20	ULIF
+38	лампа	лампа	ла́мпа		noun f	lamp	use	read	39 49 87	A1	12.2		лампа#1		SUM-20	ULIF
+38	річ	річ	річ		noun f	thing	use	read	39 40 69	A1	303.3		річ#2	предмет; явище дійсності, випадок, факт, подія; твір літератури, мистецтва; робота, справа	ULIF	ULIF
+38	телевізор	телевізор	телеві́зор		noun m	TV set	use	read	40 49 80	A1	21.6		телевізор#1		SUM-20	ULIF
+38	холодильник	холодильник	холоди́льник		noun m	fridge	use	read	39 49 87	A1	11.5		холодильник#1		SUM-20	ULIF
+38	килим	килим	ки́лим		noun m	carpet	understand	read	39	A1	12.0		килим#1		SUM-20	ULIF
+38	дзеркало	дзеркало	дзе́ркало		noun n	mirror	understand	read	39	A2	23.4		дзеркало#1		VTS	ULIF
+38	меблі	меблі	ме́блі		noun pl	furniture	understand	read	39	A1	17.8		меблі#1		SUM-20	ULIF
+38	картина	картина	карти́на		noun f	picture; painting	understand	read	39	A1	85.5		картина#1		VTS	ULIF
+38	плита	плита	плита́		noun f	cooker	understand	read	39	A2	14.7		плита#2		SUM-20	ULIF
+39	синій	синій	си́ній		adjective	blue	use	read	42 46 70 94	A1	31.6		синій#1		SUM-20	ULIF
+39	чашка	чашка	ча́шка		noun f	cup	use	read	41 46 49 63	A1	9.1		чашка#1		SUM-20	ULIF
+39	білий	білий	бі́лий		adjective	white	use	read	42 46 70	A1	166.0		білий#2		SUM-20	ULIF
+39	червоний	червоний	черво́ний		adjective	red	use	read	42 46 70	A1	152.3		червоний#1		SUM-20	ULIF
+39	жовтий	жовтий	жо́втий		adjective	yellow	use	read	42 46 70	A1	37.3		жовтий#1		VTS	ULIF
+39	зелений	зелений	зеле́ний		adjective	green	use	read	42 46 70 95	A1	94.8		зелений#1		VTS	ULIF
+39	колір	колір	ко́лір		noun m	colour	use	read	42 46 70	A1	68.4		колір#1		SUM-20	ULIF
+39	годинник	годинник	годи́нник		noun m	clock; watch	use	read	40 46 69	A1	28.9		годинник#1		SUM-20	ULIF
+39	ключ	ключ	ключ		noun m	key	use	read	40 46 69	A2	31.7		ключ#1	знаряддя; засіб для розуміння; найважливіший пункт; вимикач у телеграфному апараті; знак на початку нотного рядка; ряд однорідних предметів або живих істот, які рухаються один за одним, утворюючи кут	ULIF	ULIF
+39	рушник	рушник	рушни́к		noun m	towel	use	read	40 46 69	A1	11.5		рушник#1		SUM-20	ULIF
+39	домашній	домашній	дома́шній		adjective	home; home-made	understand	read	40	A1	62.5		домашній#1		VTS	ULIF
+39	ваза	ваза	ва́за		noun f	vase	understand	read	40	A1	3.2		ваза#2		SUM-20	ULIF
+39	подушка	подушка	поду́шка		noun f	pillow	understand	read	40	A2	13.8		подушка#1		SUM-20	ULIF
+39	ковдра	ковдра	ко́вдра		noun f	blanket	understand	read	40	A2	12.3		ковдра#1		SUM-20	ULIF
+39	свічка	свічка	сві́чка		noun f	candle	understand	read	40	A2	20.5		свічка#1		SUM-20	ULIF
+40	під	під	під		preposition	under	use	read	41 46 76	A2	1488.1		під#2		SUM-20	ULIF
+40	сад	сад	сад		noun m	garden; orchard	use	read	41 45 46 68	A1	39.6		сад#2		SUM-20	ULIF
+40	парк	парк	парк		noun m	park	use	read	43 46 57 75	A1	79.2		парк#1		SUM-20	ULIF
+40	підлога	підлога	підло́га		noun f	floor	use	read	41 46 49 87	A2	38.3		підлога#1		SUM-20	ULIF
+40	стіна	стіна	стіна́		noun f	wall	use	read	41 46 49 80	A1	115.9		стіна#2		SUM-20	ULIF
+40	лежати	лежати	лежа́ти		verb impf	to lie; to be lying	use	read	41 46 77	A1	106.8		лежати#1		SUM-20	ULIF
+40	стояти	стояти	стоя́ти		verb impf	to stand	use	read	41 46 76	A1	287.3		стояти#1		SUM-20	ULIF
+40	місце	місце	мі́сце		noun n	place; seat	use	read	41 46 77	A1	796.6		місце#1		SUM-20	ULIF
+40	поруч	поруч	по́руч		adverb	nearby; next to it	use	read	41 46 76	A2	78.6		поруч#2		SUM-20	ULIF
+40	над	над	над		preposition	above	understand	read	45	A2	389.0		над#1		SUM-20	ULIF
+40	куток	куток	куто́к		noun m	corner	understand	read	43	A2	21.6		куток#1		SUM-20	ULIF
+40	висіти	висіти	висі́ти		verb impf	to hang	understand	read	45	A2	22.9		висіти#1		SUM-20	ULIF
+40	іграшка	іграшка	і́грашка		noun f	toy	understand	read	42	A1	15.4		іграшка#1		VTS	ULIF
+40	далі	далі	да́лі		adverb	further; next	understand	read	45	A2	283.2		далі#1		VTS	ULIF
+41	полиця	полиця	поли́ця		noun f	shelf	use	read	42 46 49 87	A2	11.5		полиця#1		SUM-20	ULIF
+41	чайник	чайник	ча́йник		noun m	kettle; teapot	use	read	44 46 49 63	A2	3.5		чайник#1		SUM-20	ULIF
+41	каструля	каструля	кастру́ля		noun f	saucepan	use	read	44 46 49 63	A2	4.8		каструля#1		SUM-20	ULIF
+41	шукати	шукати	шука́ти		verb impf	to look for	use	read	44 46 54 61	A1	141.8		шукати#1		SUM-20	ULIF
+41	знайти	знайти	знайти́		verb pf	to find	use	read	44 46 54 61	A1	298.2		знайти#1		VTS	ULIF
+41	бачити	бачити	ба́чити		verb impf	to see	use	read	44 46 54 90	A1	439.6		бачити#1		SUM-20	ULIF
+41	біля	біля	бі́ля		preposition	near; beside	use	read	45 46 76	A1	308.8		біля#1		SUM-20	ULIF
+41	між	між	між		preposition	between	use	read	45 46 76	A2	496.3		між#1		SUM-20	ULIF
+41	коробка	коробка	коро́бка		noun f	box	use	read	42 46 69	A2	15.0		коробка#1		SUM-20	ULIF
+41	їдальня	їдальня	їда́льня		noun f	dining room; canteen	use	read	42 46 49 80	A1	13.7		їдальня#1		VTS	ULIF
+41	банка	банка	ба́нка		noun f	jar; tin	understand	read	42	A2	10.1		банка#2	посудина	ULIF	ULIF
+41	шухляда	шухляда	шухля́да		noun f	drawer	understand	read	45	-	4.9		шухляда#1		SUM-20	ULIF
+41	сковорідка	сковорідка	сковорі́дка		noun f	frying pan	understand	read	44	A2	1.9		сковорідка#1		VTS	ULIF
+41	коридор	коридор	коридо́р		noun m	corridor; hall	understand	read	43	A2	45.0		коридор#1		SUM-20	ULIF
+41	тумбочка	тумбочка	ту́мбочка		noun f	bedside table	understand	read	45	A2	1.8		тумбочка#1		SUM-20	ULIF
+42	цей	цей	цей	ця, це, ці	pronoun	this; these	use	read	43 46 48 98 99	A1	4158.9		цей#1		VTS	ULIF
+42	той	той	той	та, те, ті	pronoun	that; those	use	read	43 46 48 95	A1	2001.6		той#1		SUM-20	ULIF
+42	новий	новий	нови́й		adjective	new	use	read	45 46 63 80 97	A1	1121.8		новий#2		SUM-20	ULIF
+42	інший	інший	і́нший		pronoun	other; another	use	read	43 46 48 63	A2	1384.9		інший#1		VTS	ULIF
+42	такий	такий	таки́й	така, таке, такі	pronoun	such; like this	use	read	43 46 47 63	A1	2281.9		такий#1		SUM-20	ULIF
+42	зручний	зручний	зру́чний		adjective	comfortable; convenient	use	read	44 46 63	A2	20.8		зручний#1		VTS	ULIF
+42	важкий	важкий	важки́й		adjective	heavy; difficult	use	read	45 46 63	A2	121.1		важкий#1		SUM-20	ULIF
+42	легкий	легкий	легки́й		adjective	light; easy	use	read	44 46 63	A2	56.9		легкий#1		SUM-20	ULIF
+42	сучасний	сучасний	суча́сний		adjective	modern	use	read	45 46 63	A1	194.6		сучасний#1		SUM-20	ULIF
+42	поганий	поганий	пога́ний		adjective	bad	use	read	44 46 63	A1	60.2		поганий#1		SUM-20	ULIF
+42	м'який	м'який	м'яки́й		adjective	soft	understand	read	45	A2	28.3		м'який#1		VTS	ULIF
+42	простий	простий	прости́й		adjective	simple	understand	read	45	A2	86.5		простий#1		SUM-20	ULIF
+42	широкий	широкий	широ́кий		adjective	wide	understand	read	45	A2	99.3		широкий#2		SUM-20	ULIF
+42	вузький	вузький	вузьки́й		adjective	narrow	understand	read	45	A2	23.7		вузький#1		SUM-20	ULIF
+42	дерев'яний	дерев'яний	дерев'я́ний		adjective	wooden	understand	read	45	A2	32.9		дерев'яний#1		VTS	ULIF
+43	адреса	адреса	адре́са		noun f	address	use	read	44 46 49 87	A1	79.3		адреса#1	позначення місця мешкання або перебування	ULIF	ULIF
+43	вулиця	вулиця	ву́лиця		noun f	street	use	read	44 46 59 61	A1	287.3		вулиця#1		SUM-20	ULIF
+43	поверх	поверх	по́верх		noun m	floor; storey	use	read	44 46 49 87	A1	56.1		поверх#1		SUM-20	ULIF
+43	лист	лист	лист		noun m	letter (that you send)	use	read	44 46 59 62	A1	158.0		лист#1	письмове повідомлення; аркуш; одиничне до 'листя'	ULIF	ULIF
+43	центр	центр	центр		noun m	centre	use	read	44 46 57 65	A1	439.5		центр#2	середина; осередок; щось найголовніше; орган керівництва	ULIF	ULIF
+43	район	район	райо́н		noun m	district	use	read	44 46 59 75	A1	517.9		район#1		SUM-20	ULIF
+43	анкета	анкета	анке́та		noun f	form; questionnaire	use	read	44 46 58 65	A2	7.3		анкета#1		SUM-20	ULIF
+43	вік	вік	вік		noun m	age	use	read	44 46 59 71	A1	160.1		вік#1	тривалість життя; період, ступінь у рості, розвитку людини; надзвичайно довгий період	ULIF	ULIF
+43	конверт	конверт	конве́рт		noun m	envelope	use	read	45 46 59 62	A2	10.1		конверт#1		SUM-20	ULIF
+43	тихий	тихий	ти́хий		adjective	quiet	use	read	44 46 63	A2	32.1		тихий#2		SUM-20	ULIF
+43	стать	стать	стать		noun f	sex (on a form)	understand	read	58	A2	16.9		стать#1		SUM-20	ULIF
+43	чоловічий	чоловічий	чолові́чий		adjective	male; men's	understand	read	47	A1	36.5		чоловічий#1		SUM-20	ULIF
+43	жіночий	жіночий	жіно́чий		adjective	female; women's	understand	read	47	A1	60.7		жіночий#1		VTS	ULIF
+43	індекс	індекс	і́ндекс		noun m	postcode	understand	read	45	A2	30.6		індекс#1		VTS	ULIF
+43	корпус	корпус	ко́рпус		noun m	block (of a building)	understand	read	45	-	51.1		корпус#2	основа, облонка машини; окрема будівля; військове з'єднання; збірка текстів	ULIF	ULIF
+44	мити	мити	ми́ти		verb impf	to wash	use	read	45 46 49 96	A1	8.5		мити#1		SUM-20	ULIF
+44	посуд	посуд	по́суд		noun m	dishes; crockery	use	read	45 46 49 63	A1	14.2		посуд#1		SUM-20	ULIF
+44	прибирати	прибирати	прибира́ти		verb impf	to tidy up; to clean	use	read	45 46 53 66	A2	11.6		прибирати#1		SUM-20	ULIF
+44	прати	прати	пра́ти		verb impf	to do the laundry	use	read	45 46 51 66	A2	4.8		прати#1		SUM-20	ULIF
+44	чистий	чистий	чи́стий		adjective	clean	use	read	45 46 63	A2	74.2		чистий#1		SUM-20	ULIF
+44	брудний	брудний	брудни́й		adjective	dirty	use	read	45 46 63	A2	23.1		брудний#1		SUM-20	ULIF
+44	допомагати	допомагати	допомага́ти		verb impf	to help	use	read	45 46 54 61	A1	122.0		допомагати#1		VTS	ULIF
+44	потім	потім	по́тім		adverb	then; afterwards	use	read	46 47 53 76	A1	411.5		потім#1		SUM-20	ULIF
+44	спочатку	спочатку	споча́тку		adverb	first; at first	use	read	46 47 49 61	A1	118.8		спочатку#1		SUM-20	ULIF
+44	вже	вже	вже	уже	adverb	already	use	read	46 47 51 65	A1	1378.1		вже#1		SUM-20	ULIF
+44	прасувати	прасувати	прасува́ти		verb impf	to iron	understand	read	51	B1	0.8		прасувати#1	вигладжувати праскою	ULIF	ULIF
+44	сміття	сміття	сміття́		noun n	rubbish	understand	read	51	A2	32.8		сміття#1		SUM-20	ULIF
+44	пилосос	пилосос	пилосо́с		noun m	vacuum cleaner	understand	read	45	A2	1.3		пилосос#1		SUM-20	ULIF
+44	порядок	порядок	поря́док		noun m	order; tidiness	understand	read	51	A2	231.8		порядок#1		SUM-20	ULIF
+44	пральний	пральний	пра́льний		adjective	washing (machine)	understand	read	45	B1	3.9		пральний#1		SUM-20	ULIF
+45	дерево	дерево	де́рево		noun n	tree	use	read	46 47 68	A1	111.7		дерево#1		VTS	ULIF
+45	квітка	квітка	кві́тка	квіти	noun f	flower; квіти = flowers	use	read	46 47 68	A1	16.3		квітка#2		SUM-20	ULIF
+45	собака	собака	соба́ка		noun m/f	dog	use	read	46 47 91	A1	61.2		собака#1	тварина	ULIF	ULIF
+45	кішка	кішка	кі́шка		noun f	cat (female)	use	read	46 47 91	A2	8.4		кішка#1		SUM-20	ULIF
+45	тварина	тварина	твари́на		noun f	animal	use	read	46 47 91	A1	88.2		тварина#1	одна істота	ULIF	ULIF
+45	рослина	рослина	росли́на		noun f	plant	use	read	46 47 68	A2	36.9		рослина#1		SUM-20	ULIF
+45	трава	трава	трава́		noun f	grass	use	read	46 47 68	A2	43.2		трава#1		SUM-20	ULIF
+45	птах	птах	птах		noun m	bird	use	read	46 48 91	A1	34.6		птах#1		SUM-20	ULIF
+45	рости	рости	рости́		verb impf	to grow	use	read	46 47 68	A2	39.1		рости#1		SUM-20	ULIF
+45	сонце	сонце	со́нце		noun n	sun	use	read	46 48 68	A1	95.9		сонце#1	загальна назва; в астрономії Сонце	ULIF	ULIF
+45	кущ	кущ	кущ		noun m	bush	understand	read	47	B1	24.0		кущ#1		SUM-20	ULIF
+45	троянда	троянда	троя́нда		noun f	rose	understand	read	47	A2	11.5		троянда#1		SUM-20	ULIF
+45	город	город	горо́д		noun m	vegetable garden	understand	read	47	A2	30.5		город#3	ділянка землі, перев. при садибі, для вирощування овочів	ULIF	ULIF
+45	садити	садити	сади́ти		verb impf	to plant	understand	read	47	A2	5.6		садити#1		SUM-20	ULIF
+45	лавка	лавка	ла́вка		noun f	bench	understand	read	57	B1	11.6		лавка#1	для сидіння	ULIF	ULIF
+47	працювати	працювати	працюва́ти		verb impf	to work	use	read	50 60 73 80	A1	612.9		працювати#1		SUM-20	ULIF
+47	вчитися	вчитися	вчи́тися	учитися	verb impf	to study; to learn	use	read	48 58 97	A1	41.0		вчитися#1		SUM-20	ULIF
+47	офіс	офіс	о́фіс		noun m	office	use	read	50 54 73	A1	98.5		офіс#1		SUM-20	ULIF
+47	університет	університет	університе́т		noun m	university	use	read	48 58 80	A1	155.3		університет#1		SUM-20	ULIF
+47	урок	урок	уро́к		noun m	lesson	use	read	48 58 97	A1	34.6		урок#1		SUM-20	ULIF
+47	заняття	заняття	заняття́		noun n	class; activity	use	read	48 58 73	A1	38.0		заняття#2	урок, лекція в навчальних закладах і взагалі навчальна вправа	ULIF	ULIF
+47	курс	курс	курс		noun m	course; exchange rate	use	read	48 58 80	A1	159.1		курс#1		SUM-20	ULIF
+47	викладач	викладач	виклада́ч	викладачка	noun m	university teacher; course teacher	use	read	48 58 97	A1	32.8		викладач#1		SUM-20	ULIF
+47	компанія	компанія	компа́нія		noun f	company	use	read	50 60 73	A1	543.6		компанія#1	товариство, об'єднання	ULIF	ULIF
+47	директор	директор	дире́ктор	директорка	noun m	director; head	use	read	50 54 80	A1	228.7		директор#1	керівник	ULIF	ULIF
+47	інститут	інститут	інститу́т		noun m	institute	understand	read	50	A1	155.2		інститут#1		VTS	ULIF
+47	освіта	освіта	осві́та		noun f	education	understand	read	58	B1	211.2		освіта#1	сукупність знань; навчання; рівень знань	ULIF	ULIF
+47	завод	завод	заво́д		noun m	factory; plant	understand	read	50	A1	129.8		завод#2	промислове підприємство	ULIF	ULIF
+47	лекція	лекція	ле́кція		noun f	lecture	understand	read	48	A1	23.7		лекція#1		SUM-20	ULIF
+47	екзамен	екзамен	екза́мен		noun m	exam	understand	read	58	A1	5.1		екзамен#1		VTS	ULIF
+48	говорити	говорити	говори́ти		verb impf	to speak; to say	use	read	49 54 55 62 89	A1	438.1		говорити#1		SUM-20	ULIF
+48	сидіти	сидіти	сиді́ти		verb impf	to sit; to be sitting	use	read	49 55 76	A1	160.8		сидіти#1		SUM-20	ULIF
+48	вчити	вчити	вчи́ти	учити	verb impf	to learn; to teach	use	read	50 55 58 73	A1	24.7		вчити#1		SUM-20	ULIF
+48	погано	погано	пога́но		adverb	badly; bad	use	read	49 63 102	A1	41.9		погано#1		SUM-20	ULIF
+48	правильно	правильно	пра́вильно		adverb	correctly; right	use	read	49 62 89	A1	51.2		правильно#1		SUM-20	ULIF
+48	питання	питання	пита́ння		noun n	question	use	read	49 62 89	A1	880.8		питання#1		SUM-20	ULIF
+48	відповідь	відповідь	ві́дповідь		noun f	answer	use	read	49 62 89	A1	194.6		відповідь#1		SUM-20	ULIF
+48	важко	важко	ва́жко		adverb	difficult; it is hard	use	read	49 62 89	A1	109.6		важко#1		SUM-20	ULIF
+48	легко	легко	ле́гко		adverb	easily; it is easy	use	read	49 54 62	A2	63.8		легко#1		SUM-20	ULIF
+48	помилка	помилка	поми́лка		noun f	mistake	use	read	49 54 62	A2	73.0		помилка#1		SUM-20	ULIF
+48	правило	правило	пра́вило		noun n	rule	understand	read	54	A1	180.4		правило#1	норма, закон	ULIF	ULIF
+48	розмова	розмова	розмо́ва		noun f	conversation	understand	read	54	A2	153.1		розмова#1		SUM-20	ULIF
+48	розмовляти	розмовляти	розмовля́ти		verb impf	to talk	understand	read	54	A2	52.2		розмовляти#1		SUM-20	ULIF
+48	означати	означати	означа́ти		verb impf	to mean	understand	read	54	A1	114.9		означати#1		SUM-20	ULIF
+48	іноземний	іноземний	інозе́мний		adjective	foreign	understand	read	54	A1	110.5		іноземний#1		VTS	ULIF
+49	прокидатися	прокидатися	прокида́тися		verb impf	to wake up	use	read	50 55 60 72	A2	10.0		прокидатися#2		SUM-20	ULIF
+49	вмиватися	вмиватися	вмива́тися	умиватися	verb impf	to wash one's face and hands	use	read	50 55 60 72	A2	1.4		вмиватися#1		SUM-20	ULIF
+49	дивитися	дивитися	диви́тися		verb impf	to watch; to look	use	read	50 55 58 66	A1	216.8		дивитися#1		VTS	ULIF
+49	одягатися	одягатися	одяга́тися		verb impf	to get dressed	use	read	50 55 60 72	A1	5.0		одягатися#1		SUM-20	ULIF
+49	вставати	вставати	встава́ти		verb impf	to get up	use	read	50 55 60 72	A1	14.9		вставати#1		SUM-20	ULIF
+49	лягати	лягати	ляга́ти		verb impf	to lie down; to go to bed	use	read	50 55 60 78	A1	15.3		лягати#1		SUM-20	ULIF
+49	спати	спати	спа́ти		verb impf	to sleep	use	read	50 55 60 72	A1	81.9		спати#1		SUM-20	ULIF
+49	рано	рано	ра́но		adverb	early	use	read	50 55 59 84	A1	30.5		рано#1		SUM-20	ULIF
+49	пізно	пізно	пі́зно		adverb	late	use	read	50 55 61 70	A2	33.7		пізно#1		SUM-20	ULIF
+49	душ	душ	душ		noun m	shower	use	read	50 55 60 78	A1	6.1		душ#1		VTS	ULIF
+49	чистити	чистити	чи́стити		verb impf	to clean; to brush	understand	read	50	A2	6.8		чистити#1		SUM-20	ULIF
+49	будильник	будильник	буди́льник		noun m	alarm clock	understand	read	50	B1	1.9		будильник#1		SUM-20	ULIF
+49	поспішати	поспішати	поспіша́ти		verb impf	to hurry	understand	read	50	B1	31.1		поспішати#1		SUM-20	ULIF
+49	голитися	голитися	голи́тися		verb impf	to shave	understand	read	50	A2	1.1		голитися#1		SUM-20	ULIF
+49	збиратися	збиратися	збира́тися		verb impf	to get ready; to be going to	understand	read	50	A2	101.6		збиратися#1		VTS	ULIF
+50	понеділок	понеділок	понеді́лок		noun m	Monday	use	read	51 55 61 62 73	A1	70.4		понеділок#1		SUM-20	ULIF
+50	вівторок	вівторок	вівто́рок		noun m	Tuesday	use	read	51 55 56 70	A1	58.1		вівторок#1		SUM-20	ULIF
+50	середа	середа	середа́		noun f	Wednesday	use	read	51 55 59 73	A1	57.1		середа#2		SUM-20	ULIF
+50	четвер	четвер	четве́р		noun m	Thursday	use	read	51 55 62 70	A1	60.0		четвер#1		SUM-20	ULIF
+50	п'ятниця	п'ятниця	п'я́тниця		noun f	Friday	use	read	51 55 56 73	A1	67.5		п'ятниця#2		VTS	ULIF
+50	субота	субота	субо́та		noun f	Saturday	use	read	51 55 59 79	A1	61.2		субота#1		SUM-20	ULIF
+50	неділя	неділя	неді́ля		noun f	Sunday	use	read	51 55 61 70	A1	73.1		неділя#1		SUM-20	ULIF
+50	тиждень	тиждень	ти́ждень		noun m	week	use	read	53 55 62 73	A1	307.4		тиждень#1		SUM-20	ULIF
+50	сьогодні	сьогодні	сього́дні		adverb	today	use	read	51 55 56 68 79	A1	697.8		сьогодні#1		SUM-20	ULIF
+50	вчора	вчора	вчо́ра	учора	adverb	yesterday	use	read	53 55 59 70	A1	94.9		вчора#1		SUM-20	ULIF
+50	завтра	завтра	за́втра		adverb	tomorrow	use	read	51 55 60 61 71	A1	95.4		завтра#1		VTS	ULIF
+50	вихідний	вихідний	вихідни́й		noun m	day off	use	read	53 55 62 73	A1	55.1		вихідний#2	день	ULIF	ULIF
+50	коли	коли	коли́		adverb	when	use	read	51 55 56 79	A1	1349.2		коли#1		SUM-20	ULIF
+50	позавчора	позавчора	позавчо́ра		adverb	the day before yesterday	understand	read	51	A1	6.1		позавчора#1		VTS	ULIF
+50	післязавтра	післязавтра	післяза́втра		adverb	the day after tomorrow	understand	read	51	A1	3.3		післязавтра#1		SUM-20	ULIF
+51	котрий	котрий	котри́й	котра, котре, котрі	pronoun	which (in order); Котра година? = What time is it?	use	read	52 55 57 71	A1	192.7		котрий#1		SUM-20	ULIF
+51	година	година	годи́на		noun f	hour; o'clock	use	read	52 55 59 70	A1	269.2		година#1	одиниця часу	ULIF	ULIF
+51	перший	перший	пе́рший		ordinal	first	use	read	52 55 57 76	A1	1086.9		перший#1		SUM-20	ULIF
+51	другий	другий	дру́гий		ordinal	second	use	read	52 55 68 76	A1	590.4		другий#1		VTS	ULIF
+51	третій	третій	тре́тій		ordinal	third	use	read	52 55 57 71	A1	218.5		третій#1		SUM-20	ULIF
+51	четвертий	четвертий	четве́ртий		ordinal	fourth	use	read	52 55 68 76	A1	76.3		четвертий#1		SUM-20	ULIF
+51	п'ятий	п'ятий	п'я́тий		ordinal	fifth	use	read	52 55 57 71 88	A1	55.1		п'ятий#1		VTS	ULIF
+51	шостий	шостий	шо́стий		ordinal	sixth	use	read	52 55 68 76	A1	34.8		шостий#1		SUM-20	ULIF
+51	сьомий	сьомий	сьо́мий		ordinal	seventh	use	read	52 55 57 71	A1	26.1		сьомий#1		SUM-20	ULIF
+51	восьмий	восьмий	во́сьмий		ordinal	eighth	use	read	52 55 68 76	A1	22.8		восьмий#1		SUM-20	ULIF
+51	дев'ятий	дев'ятий	дев'я́тий		ordinal	ninth	use	read	52 55 57 71	A1	18.2		дев'ятий#1		VTS	ULIF
+51	десятий	десятий	деся́тий		ordinal	tenth	use	read	52 55 68 76	A1	18.9		десятий#1		VTS	ULIF
+51	одинадцятий	одинадцятий	одина́дцятий		ordinal	eleventh	use	read	52 55 57 84	A1	6.9		одинадцятий#1		SUM-20	ULIF
+51	дванадцятий	дванадцятий	двана́дцятий		ordinal	twelfth	use	read	52 55 68 96	A1	6.1		дванадцятий#1		VTS	ULIF
+52	хвилина	хвилина	хвили́на		noun f	minute	use	read	53 55 61 85	A1	208.9		хвилина#1		SUM-20	ULIF
+52	робочий	робочий	робо́чий		adjective	working	use	read	54 55 73	A2	141.8		робочий#1		SUM-20	ULIF
+52	перерва	перерва	пере́рва		noun f	break	use	read	54 55 60 73	A1	36.9		перерва#1		SUM-20	ULIF
+52	початок	початок	поча́ток		noun m	beginning; start	use	read	53 55 62 71	A1	395.7		початок#1	вихідний пункт; перший момент	ULIF	ULIF
+52	кінець	кінець	кіне́ць		noun m	end	use	read	53 55 59 70	A1	254.1		кінець#1		SUM-20	ULIF
+52	починатися	починатися	почина́тися		verb impf	to begin	use	read	53 55 61 71	A2	48.0		починатися#1		SUM-20	ULIF
+52	закінчуватися	закінчуватися	закі́нчуватися		verb impf	to end	use	read	53 55 62 70	A2	24.1		закінчуватися#1		VTS	ULIF
+52	о	о	о	об	preposition	at (a time)	use	read	53 55 56 88	A1	336.4		о#1		SUM-20	ULIF
+52	до	до	до		preposition	to; until; before	use	read	54 55 61 63 84	A1	7217.1		до#1		VTS	ULIF
+52	зайнятий	зайнятий	за́йнятий		adjective	busy	use	read	54 55 60 73	A2	21.0		зайнятий#1		VTS	ULIF
+52	обідній	обідній	обі́дній		adjective	lunch (break)	understand	read	54	A2	4.2		обідній#1		SUM-20	ULIF
+52	чверть	чверть	чверть		noun f	quarter	understand	read	56	B1	21.2		чверть#1		SUM-20	ULIF
+52	рівно	рівно	рі́вно		adverb	exactly	understand	read	57	B1	17.4		рівно#1		SUM-20	ULIF
+52	графік	графік	гра́фік		noun m	schedule	understand	read	54	-	30.9		графік#1	графічне зображення процесу; план	ULIF	ULIF
+52	тривати	тривати	трива́ти		verb impf	to last	understand	read	56	B1	197.3		тривати#1	відбуватися протягом певного відрізку часу; існувати; бути - про явища природи	ULIF	ULIF
+53	завжди	завжди	завжди́		adverb	always	use	read	55 56 59 70	A1	267.1		завжди#1		VTS	ULIF
+53	часто	часто	ча́сто		adverb	often	use	read	55 57 59 73	A1	160.5		часто#1		SUM-20	ULIF
+53	ніколи	ніколи	ніко́ли		adverb	never	use	read	55 56 57 70	A1	208.6		ніколи#2		SUM-20	ULIF
+53	іноді	іноді	і́ноді		adverb	sometimes	use	read	55 56 59 73	A1	62.1		іноді#1		VTS	ULIF
+53	щодня	щодня	щодня́		adverb	every day	use	read	55 57 62 70	A2	56.5		щодня#1		SUM-20	ULIF
+53	кожний	кожний	ко́жний	кожен	pronoun	every; each	use	read	54 55 58 73	A1	568.2		кожний#1		SUM-20	ULIF
+53	вранці	вранці	вра́нці	уранці, зранку	adverb	in the morning	use	read	55 56 59 70	A1	69.1		вранці#1		SUM-20	ULIF
+53	ввечері	ввечері	вве́чері	увечері	adverb	in the evening	use	read	55 57 61 71	A1	57.1		ввечері#1		SUM-20	ULIF
+53	вдень	вдень	вдень	удень	adverb	in the daytime	use	read	55 56 62 73	A1	95.0		вдень#1		SUM-20	ULIF
+53	вночі	вночі	вночі́	уночі	adverb	at night	use	read	55 57 59 70	A1	142.2		вночі#1		SUM-20	ULIF
+53	рідко	рідко	рі́дко		adverb	rarely	understand	read	56	A2	22.2		рідко#1		SUM-20	ULIF
+53	зазвичай	зазвичай	зазвича́й		adverb	usually	understand	read	56	A2	55.7		зазвичай#1		SUM-20	ULIF
+53	раз	раз	раз		noun m	time; once	understand	read	57	A1	714.3		раз#1		SUM-20	ULIF
+53	майже	майже	ма́йже		adverb	almost	understand	read	54	A2	362.6		майже#1		SUM-20	ULIF
+53	звичайний	звичайний	звича́йний		adjective	ordinary; usual	understand	read	63	A2	86.4		звичайний#1		VTS	ULIF
+54	могти	могти	могти́		verb impf	can; to be able to	use	read	55 56 57 70	A1	2090.7		могти#1		SUM-20	ULIF
+54	хотіти	хотіти	хоті́ти		verb impf	to want	use	read	55 56 58 87	A1	748.3		хотіти#1		SUM-20	ULIF
+54	вміти	вміти	вмі́ти	уміти	verb impf	to know how to	use	read	55 56 57 73	A2	52.7		вміти#1		SUM-20	ULIF
+54	відпочивати	відпочивати	відпочива́ти		verb impf	to rest	use	read	55 56 60 72	A1	21.7		відпочивати#1		SUM-20	ULIF
+54	час	час	час		noun m	time	use	read	55 56 57 70	A1	1904.3		час#1		SUM-20	ULIF
+54	щось	щось	щось		pronoun	something	use	read	55 56 58 73	A2	350.7				SUM-20	one syllable
+54	гаразд	гаразд	гара́зд		adverb	all right; OK	use	read	55 56 61 71	A2	40.6		гаразд#1		SUM-20	ULIF
+54	важливий	важливий	важли́вий		adjective	important	use	read	55 56 63 75	A1	215.5		важливий#1		SUM-20	ULIF
+54	допомогти	допомогти	допомогти́		verb pf	to help (once)	use	read	55 56 76 105	A1	182.7		допомогти#1		VTS	ULIF
+54	втомлений	втомлений	вто́млений		adjective	tired	use	read	55 58 67 92	A2	7.6		втомлений#1		SUM-20	ULIF
+54	мусити	мусити	му́сити		verb impf	must; to have to	understand	read	56	A2	114.8		мусити#1		SUM-20	ULIF
+54	повинен	повинний	пови́нен		predicative	must; should	understand	read	56	B1	391.2		повинен#1		SUM-20	ULIF
+54	шкода	шкода	шкода́		predicative	it's a pity	understand	read	58	A2	80.0		шкода#4		SUM-20	ULIF
+54	план	план	план		noun m	plan	understand	read	56	A1	235.7		план#1		SUM-20	ULIF
+54	ніщо	ніщо	ніщо́	нічого	pronoun	nothing	understand	read	56	A2	358.4				SUM-20	stress oracle
+56	хобі	хобі	хо́бі		noun n	hobby	use	read	57 66 82	A1	3.5		хобі#2		SUM-20	ULIF
+56	грати	грати	гра́ти		verb impf	to play	use	read	57 69 82	A1	100.5		грати#1		SUM-20	ULIF
+56	гітара	гітара	гіта́ра		noun f	guitar	use	read	58 66 82	A1	5.8		гітара#1		SUM-20	ULIF
+56	чому	чому	чому́		adverb	why	use	read	58 68 86	A1	273.1		чому#1		SUM-20	ULIF
+56	бо	бо	бо		conjunction	because	use	read	57 68 69 86	A1	656.0		бо#2		SUM-20	ULIF
+56	співати	співати	співа́ти		verb impf	to sing	use	read	58 66 108	A1	53.9		співати#1		SUM-20	ULIF
+56	танцювати	танцювати	танцюва́ти		verb impf	to dance	use	read	57 69 82	A1	19.4		танцювати#1		SUM-20	ULIF
+56	фотографувати	фотографувати	фотографува́ти		verb impf	to take photos	use	read	57 58 66	A1	5.5		фотографувати#1		SUM-20	ULIF
+56	вільний	вільний	ві́льний		adjective	free	use	read	60 72 102	A2	133.4		вільний#2		SUM-20	ULIF
+56	пісня	пісня	пі́сня		noun f	song	use	read	57 58 69	A1	122.2		пісня#2		SUM-20	ULIF
+56	подорожувати	подорожувати	подорожува́ти		verb impf	to travel	use	read	58 65 86	A1	11.7		подорожувати#1		SUM-20	ULIF
+56	піаніно	піаніно	піані́но		noun n	piano	understand	read	58	A1	2.2		піаніно#1		SUM-20	ULIF
+56	скрипка	скрипка	скри́пка		noun f	violin	understand	read	58	A2	7.8		скрипка#2		SUM-20	ULIF
+56	бандура	бандура	банду́ра		noun f	bandura (Ukrainian string instrument)	understand	read	58	A2	3.6		бандура#2		SUM-20	ULIF
+56	інструмент	інструмент	інструме́нт		noun m	instrument; tool	understand	read	58	A2	67.9		інструмент#1	окремий предмет	ULIF	ULIF
+56	колекціонувати	колекціонувати	колекціонува́ти		verb impf	to collect	understand	read	58	A2	1.1		колекціонувати#1		VTS	ULIF
+56	музикант	музикант	музика́нт	музикантка	noun m	musician	understand	read	60	A1	29.8		музикант#1		SUM-20	ULIF
+57	спорт	спорт	спорт		noun m	sport	use	read	60 64 78 101	A1	67.6		спорт#1		SUM-20	ULIF
+57	футбол	футбол	футбо́л		noun m	football	use	read	60 64 78 101	A1	50.1		футбол#1		SUM-20	ULIF
+57	стадіон	стадіон	стадіо́н		noun m	stadium	use	read	60 64 78 101	A1	36.5		стадіон#1		SUM-20	ULIF
+57	спортзал	спортзал	спортза́л		noun m	gym	use	read	60 64 78 101	A1	4.7		спортзал#1		SUM-20	ULIF
+57	басейн	басейн	басе́йн		noun m	swimming pool	use	read	60 78 101	A1	20.7		басейн#1		SUM-20	ULIF
+57	плавати	плавати	пла́вати		verb impf	to swim	use	read	60 78 101	A1	10.2		плавати#1		SUM-20	ULIF
+57	бігати	бігати	бі́гати		verb impf	to run	use	read	60 78 101	A1	20.1		бігати#1		SUM-20	ULIF
+57	м'яч	м'яч	м'яч		noun m	ball	use	read	60 78 101	A2	26.6		м'яч#1		VTS	ULIF
+57	команда	команда	кома́нда		noun f	team	use	read	60 78 101	A1	226.2		команда#1		SUM-20	ULIF
+57	велосипед	велосипед	велосипе́д		noun m	bicycle	use	read	60 78 101	A1	17.9		велосипед#1		SUM-20	ULIF
+57	теніс	теніс	те́ніс		noun m	tennis	use	read	60 78 101	A1	6.2		теніс#1		SUM-20	ULIF
+57	баскетбол	баскетбол	баскетбо́л		noun m	basketball	understand	read	60	A2	5.0		баскетбол#1		SUM-20	ULIF
+57	тренер	тренер	тре́нер	тренерка	noun m	coach; trainer	understand	read	60	A2	47.0		тренер#1		SUM-20	ULIF
+57	тренування	тренування	тренува́ння		noun n	training	understand	read	60	B1	20.3		тренування#1		SUM-20	ULIF
+57	спортсмен	спортсмен	спортсме́н	спортсменка	noun m	athlete	understand	read	60	A1	37.4		спортсмен#1		SUM-20	ULIF
+57	шахи	шахи	ша́хи		noun pl	chess	understand	read	60	A1	6.9		шахи#2		SUM-20	ULIF
+58	фільм	фільм	фільм		noun m	film	use	read	59 64 65 66 80	A1	148.2		фільм#1		SUM-20	ULIF
+58	мріяти	мріяти	мрі́яти		verb impf	to dream	use	read	59 64 67 102	B1	31.4		мріяти#1		SUM-20	ULIF
+58	мрія	мрія	мрі́я		noun f	dream	use	read	59 64 67 102	A2	48.0		мрія#2		SUM-20	ULIF
+58	про	про	про		preposition	about	use	read	59 64 68 114	A1	4758.2		про#1		SUM-20	ULIF
+58	відпустка	відпустка	відпу́стка		noun f	holiday from work; leave	use	read	59 64 65 86	A1	29.9		відпустка#1		SUM-20	ULIF
+58	відпочинок	відпочинок	відпочи́нок		noun m	rest; holiday	use	read	59 64 65 86	A2	52.7		відпочинок#1		SUM-20	ULIF
+58	серіал	серіал	серіа́л		noun m	TV series	use	read	60 64 65 80	A2	29.1		серіал#1		SUM-20	ULIF
+58	історія	історія	істо́рія		noun f	story; history	use	read	59 64 65 80	A1	342.0		історія#1		VTS	ULIF
+58	актор	актор	акто́р	акторка	noun m	actor; actress	use	read	60 64 65 80	A1	61.3		актор#1		SUM-20	ULIF
+58	цікаво	цікаво	ціка́во		adverb	interesting; it is interesting	use	read	59 64 67 102	A1	63.3		цікаво#1		SUM-20	ULIF
+58	нудний	нудний	нудни́й		adjective	boring	use	read	60 64 67 82	A2	6.1		нудний#1		SUM-20	ULIF
+58	письменник	письменник	письме́нник	письменниця	noun m	writer	understand	read	65	A1	90.6		письменник#1		SUM-20	ULIF
+58	роман	роман	рома́н		noun m	novel	understand	read	65	A2	58.8		роман#3	літературний твір; любовні стосунки	ULIF	ULIF
+58	вірш	вірш	вірш		noun m	poem	understand	read	65	-	54.1		вірш#1		SUM-20	ULIF
+58	герой	герой	геро́й	героїня	noun m	hero; heroine; main character	understand	read	65	A1	135.6		герой#1		SUM-20	ULIF
+58	поет	поет	пое́т	поетка	noun m	poet	understand	read	65	A1	67.9		поет#1		SUM-20	ULIF
+59	чекати	чекати	чека́ти		verb impf	to wait	use	read	62 64 67 106	A1	201.6		чекати#1		SUM-20	ULIF
+59	зустрічати	зустрічати	зустріча́ти		verb impf	to meet; to welcome	use	read	61 64 67 85	A2	28.0		зустрічати#1		VTS	ULIF
+59	чути	чути	чу́ти		verb impf	to hear	use	read	62 64 67 88	A1	162.1		чути#1		SUM-20	ULIF
+59	давно	давно	давно́		adverb	long ago; for a long time	use	read	60 64 65 79	A1	111.0		давно#1		SUM-20	ULIF
+59	довго	довго	до́вго		adverb	for a long time	use	read	60 64 68 79	A1	101.7		довго#1		VTS	ULIF
+59	скоро	скоро	ско́ро		adverb	soon	use	read	60 64 65 84	A1	50.8		скоро#1		SUM-20	ULIF
+59	кав'ярня	кав'ярня	кав'я́рня		noun f	coffee house	use	read	63 64 66 92	A2	10.3		кав'ярня#1		VTS	ULIF
+59	дзвонити	дзвонити	дзвони́ти		verb impf	to ring; to phone	use	read	62 64 72 81	A2	16.3		дзвонити#1		VTS	ULIF
+59	пам'ятати	пам'ятати	пам'ята́ти		verb impf	to remember	use	read	61 64 67 85	A2	97.5		пам'ятати#1		VTS	ULIF
+59	знову	знову	зно́ву		adverb	again	use	read	60 64 68 79	A1	328.5		знову#1		VTS	ULIF
+59	запізнюватися	запізнюватися	запі́знюватися		verb impf	to be late	use	read	60 64 65 84	A2	2.4		запізнюватися#1		VTS	ULIF
+59	хтось	хтось	хтось		pronoun	somebody	understand	read	61	A2	224.9				SUM-20	one syllable
+59	ніхто	ніхто	ніхто́		pronoun	nobody	understand	read	62	A2	281.9				SUM-20	stress oracle
+59	кохати	кохати	коха́ти		verb impf	to love (a partner)	understand	read	67	A2	15.7		кохати#1		SUM-20	ULIF
+59	коханий	коханий	коха́ний	кохана	noun m	beloved; darling	understand	read	67	A2	19.3		коханий#2	любий	ULIF	ULIF
+59	забувати	забувати	забува́ти		verb impf	to forget	understand	read	61	A2	37.7		забувати#1		VTS	ULIF
+60	місяць	місяць	мі́сяць		noun m	month; moon	use	read	61 64 65 84	A1	381.4		місяць#2	проміжок часу; супутник планети	ULIF	ULIF
+60	наступний	наступний	насту́пний		adjective	next	use	read	61 64 65 84	A1	299.0		наступний#1		SUM-20	ULIF
+60	планувати	планувати	планува́ти		verb impf	to plan	use	read	61 64 67 88	A1	168.7		планувати#1	складати план або проект	ULIF	ULIF
+60	можливо	можливо	можли́во		adverb	maybe; perhaps	use	read	61 64 65 101	A2	170.8		можливо#1		SUM-20	ULIF
+60	вечірка	вечірка	вечі́рка		noun f	party	use	read	61 64 98	A2	13.1		вечірка#1		SUM-20	ULIF
+60	концерт	концерт	конце́рт		noun m	concert	use	read	61 64 65 80	A1	67.6		концерт#1		SUM-20	ULIF
+60	прогулянка	прогулянка	прогу́лянка		noun f	walk	use	read	61 64 66 82	A2	16.1		прогулянка#1		SUM-20	ULIF
+60	пікнік	пікнік	пікні́к		noun m	picnic	use	read	61 64 66 82	A2	2.3		пікнік#2	прогулянка	ULIF	ULIF
+60	через	через	че́рез		preposition	in (after some time); through; because of	use	read	62 64 65 79	A1	1011.0		через#1		SUM-20	ULIF
+60	тоді	тоді	тоді́		adverb	then; at that time	use	read	62 64 68 84	A1	556.2		тоді#1		SUM-20	ULIF
+60	покупка	покупка	поку́пка		noun f	purchase; shopping	use	read	63 64 84	A2	17.1		покупка#1		SUM-20	ULIF
+60	мабуть	мабуть	мабу́ть		adverb	probably	understand	read	61	A2	133.4		мабуть#1		SUM-20	ULIF
+60	майбутній	майбутній	майбу́тній		adjective	future (adjective)	understand	read	61	A2	100.8		майбутній#1		SUM-20	ULIF
+60	ремонт	ремонт	ремо́нт		noun m	repair; renovation	understand	read	61	A2	101.0		ремонт#1		SUM-20	ULIF
+60	обіцяти	обіцяти	обіця́ти		verb impf	to promise	understand	read	61	B1	79.0		обіцяти#1		SUM-20	ULIF
+60	дача	дача	да́ча		noun f	summer house	understand	read	65	A2	12.3		дача#3	будинок	ULIF	ULIF
+60	якийсь	якийсь	яки́йсь	якась, якесь, якісь	pronoun	some; some kind of	understand	read	61	A2	446.1		якийсь#1		SUM-20	ULIF
+61	зустріч	зустріч	зу́стріч		noun f	meeting; До зустрічі! = See you!	use	read	62 64 71 81	A1	229.6		зустріч#1		VTS	ULIF
+61	зустрітися	зустрітися	зустрі́тися		verb pf	to meet (each other)	use	read	62 64 67 85	A2	57.7		зустрітися#1		VTS	ULIF
+61	запрошувати	запрошувати	запро́шувати		verb impf	to invite	use	read	63 64 98 110	A1	39.2		запрошувати#1		VTS	ULIF
+61	ідея	ідея	іде́я		noun f	idea	use	read	62 64 67 85	A1	165.8		ідея#2		VTS	ULIF
+61	задоволення	задоволення	задово́лення		noun n	pleasure; Із задоволенням! = With pleasure!	use	read	63 64 67 102	B1	47.8		задоволення#1		VTS	ULIF
+61	жаль	жаль	жаль		noun m	pity; На жаль… = Unfortunately…	use	read	63 64 67 82	A1	129.6		жаль#1	печаль	ULIF	ULIF
+61	згода	згода	зго́да		noun f	agreement; Згода! = Agreed!	use	read	62 64 67 85	B2	56.3		згода#2		VTS	ULIF
+61	за	за	за		preposition	for; behind; Дякую за… = Thank you for…	use	read	63 64 65 79	A1	6020.7		за#1		VTS	ULIF
+61	піти	піти	піти́		verb pf	to go; to set off	use	read	62 64 76 79	A1	362.6		піти#2		SUM-20	ULIF
+61	прийти	прийти	прийти́		verb pf	to come (on foot)	use	read	63 64 78 79	A2	240.8		прийти#1		SUM-20	ULIF
+61	хороший	хороший	хоро́ший		adjective	good	use	read	63 64 75 95	A2	75.1		хороший#1		SUM-20	ULIF
+61	домовитися	домовитися	домо́витися		verb pf	to agree; to arrange	understand	read	62	B1	57.8		домовитися#1		VTS	ULIF
+61	пропонувати	пропонувати	пропонува́ти		verb impf	to offer; to suggest	understand	read	62	A2	168.0		пропонувати#1		SUM-20	ULIF
+61	пропозиція	пропозиція	пропози́ція		noun f	offer; suggestion	understand	read	62	B1	247.0		пропозиція#1		SUM-20	ULIF
+61	побачення	побачення	поба́чення		noun n	date (with somebody)	understand	read	67	B1	14.8		побачення#1		SUM-20	ULIF
+61	точно	точно	то́чно		adverb	exactly; for sure	understand	read	62	A2	71.4		точно#1		SUM-20	ULIF
+62	написати	написати	написа́ти		verb pf	to write (and finish)	use	read	64 66 81	A1	227.8		написати#1		SUM-20	ULIF
+62	повідомлення	повідомлення	повідо́млення		noun n	message	use	read	64 66 81	A2	346.0		повідомлення#1		SUM-20	ULIF
+62	прочитати	прочитати	прочита́ти		verb pf	to read (and finish)	use	read	64 66 72 81	A1	42.6		прочитати#1		SUM-20	ULIF
+62	подзвонити	подзвонити	подзвони́ти		verb pf	to give a call	use	read	64 66 81	A2	14.6		подзвонити#1		SUM-20	ULIF
+62	відповісти	відповісти	відповісти́		verb pf	to answer (once)	use	read	64 66 72 81	A2	172.1		відповісти#1		SUM-20	ULIF
+62	надіслати	надіслати	надісла́ти		verb pf	to send	use	read	64 66 88	A2	29.2		надіслати#1		SUM-20	ULIF
+62	отримати	отримати	отри́мати		verb pf	to receive; to get	use	read	64 66 72 81	A1	542.5		отримати#1		SUM-20	ULIF
+62	інтернет	інтернет	інтерне́т		noun m	internet	use	read	64 66 88	A1	60.5		інтернет#1		SUM-20	ULIF
+62	комп'ютер	комп'ютер	комп'ю́тер		noun m	computer	use	read	64 66 72 81	A1	27.2		комп'ютер#1		VTS	ULIF
+62	новина	новина	новина́		noun f	news; piece of news	use	read	64 66 88	A1	93.5		новина#2		SUM-20	ULIF
+62	алло	алло	алло́		interjection	hello (on the phone)	use	read	64 66 72 81	A1	3.1		алло#1		SUM-20	ULIF
+62	електронний	електронний	електро́нний		adjective	electronic; e- (mail, ticket)	understand	read	72	A1	101.1		електронний#1		VTS	ULIF
+62	сайт	сайт	сайт		noun m	website	understand	read	65	A2	193.4		сайт#1		SUM-20	ULIF
+62	пароль	пароль	паро́ль		noun m	password	understand	read	65	A2	5.7		пароль#1		SUM-20	ULIF
+62	застосунок	застосунок	застосунок		noun m	app	understand	read	65	-	9.2	VERIFY: not in ULIF and no stress source; stress left open			SUM-20	none
+62	зв'язок	зв'язок	зв'язо́к		noun m	connection; phone signal	understand	read	65	B1	331.6		зв'язок#2	засіб спілкування; галузь; співвідношення; скріплення	ULIF	ULIF
+62	інформація	інформація	інформа́ція		noun f	information	understand	read	65	A1	496.1		інформація#1		VTS	ULIF
+63	лимон	лимон	лимо́н		noun m	lemon	use	read	64 66 72 104	A1	5.0		лимон#1		SUM-20	ULIF
+63	пиріг	пиріг	пирі́г		noun m	pie	use	read	64 66 72 92	A2	7.5		пиріг#2		SUM-20	ULIF
+63	варення	варення	варе́ння		noun n	jam (Ukrainian home-made preserve)	use	read	64 66 72 104	B1	3.8		варення#2	страва	ULIF	ULIF
+63	горіх	горіх	горі́х		noun m	nut	use	read	64 66 72 92	A1	12.2		горіх#1		SUM-20	ULIF
+63	вершки	вершок	вершки́		noun pl	cream	use	read	64 66 72 104	-	5.1		вершки#2		SUM-20	ULIF
+63	млинець	млинець	млине́ць		noun m	pancake	use	read	64 66 72 92	A2	3.7		млинець#2		SUM-20	ULIF
+63	ягода	ягода	я́года		noun f	berry	use	read	64 66 72 104	A2	12.0		ягода#1		SUM-20	ULIF
+63	приємний	приємний	приє́мний		adjective	pleasant; nice	use	read	64 65 75 80	A1	28.7		приємний#1		SUM-20	ULIF
+63	затишний	затишний	зати́шний		adjective	cosy	use	read	64 65 75 80	A2	9.3		затишний#1		VTS	ULIF
+63	свій	свій	свій	своя, своє, свої	pronoun	one's own	use	read	64 65 67 81	B1	2797.1		свій#1		SUM-20	ULIF
+63	поговорити	поговорити	поговори́ти		verb pf	to have a talk	use	read	64 65 89	A2	32.9		поговорити#1		SUM-20	ULIF
+63	джем	джем	джем		noun m	jam	understand	read	66	A2	1.4		джем#1		VTS	ULIF
+63	соус	соус	со́ус		noun m	sauce	understand	read	66	A1	6.2		соус#1		SUM-20	ULIF
+63	лід	лід	лід		noun m	ice	understand	read	65	A1	15.3		лід#1		SUM-20	ULIF
+63	начинка	начинка	на́чинка		noun f	filling	understand	read	66	-	3.9		начинка#1		SUM-20	ULIF
+63	м'ята	м'ята	м'я́та		noun f	mint	understand	read	65	-	2.7		м'ята#1		VTS	ULIF
+65	минулий	минулий	мину́лий		adjective	last; past	use	read	68 70 79	A2	291.6		минулий#1		SUM-20	ULIF
+65	ніч	ніч	ніч		noun f	night	use	read	68 70 78	A1	184.9		ніч#1		SUM-20	ULIF
+65	подорож	подорож	по́дорож		noun f	journey; trip	use	read	66 76 92	A1	39.1		подорож#1		SUM-20	ULIF
+65	екскурсія	екскурсія	екску́рсія		noun f	guided tour; excursion	use	read	66 76 92	A1	15.5		екскурсія#1		VTS	ULIF
+65	пляж	пляж	пляж		noun m	beach	use	read	66 76 91	A2	19.5		пляж#1		SUM-20	ULIF
+65	клуб	клуб	клуб		noun m	club	use	read	66 69 82	A1	114.6		клуб#3	організація	ULIF	ULIF
+65	недавно	недавно	неда́вно	нещодавно	adverb	recently	use	read	68 70 79	A2	30.3		недавно#1		SUM-20	ULIF
+65	раніше	раніше	рані́ше		adverb	earlier; before	use	read	68 73 78	A2	463.0		раніше#1		SUM-20	ULIF
+65	весело	весело	ве́село		adverb	fun; cheerfully	use	read	67 82 102	A1	18.2		весело#1		SUM-20	ULIF
+65	чудово	чудово	чудо́во		adverb	wonderfully; great	use	read	67 82 92	A1	31.4		чудово#1		SUM-20	ULIF
+65	сам	сам	сам	сама, саме, самі	pronoun	alone; by oneself	use	read	66 81 101	A2	815.8		сам#1		SUM-20	ULIF
+65	ніде	ніде	ніде́		adverb	nowhere	understand	read	76	B1	24.1		ніде#2		SUM-20	ULIF
+65	відрядження	відрядження	відря́дження		noun n	business trip	understand	read	73	B2	11.0		відрядження#1		SUM-20	ULIF
+65	дорога	дорога	доро́га		noun f	road; way	understand	read	86	A2	273.7		дорога#1		VTS	ULIF
+65	фестиваль	фестиваль	фестива́ль		noun m	festival	understand	read	67	A1	78.0		фестиваль#1		SUM-20	ULIF
+65	гурт	гурт	гурт		noun m	band; group	understand	read	66	A2	41.2		гурт#1	група	ULIF	ULIF
+66	розповідати	розповідати	розповіда́ти		verb impf	to tell (a story)	use	read	67 85 98	B1	156.8		розповідати#1		SUM-20	ULIF
+66	кататися	кататися	ката́тися		verb impf	to ride; to go for a ride	use	read	68 69 82	A1	5.2		кататися#1		SUM-20	ULIF
+66	купатися	купатися	купа́тися		verb impf	to bathe; to swim	use	read	67 78 101	A2	8.1		купатися#1		SUM-20	ULIF
+66	носити	носити	носи́ти		verb impf	to wear; to carry	use	read	68 94 95	A2	51.7		носити#1		SUM-20	ULIF
+66	виставка	виставка	ви́ставка		noun f	exhibition	use	read	67 75 90	A2	68.8		виставка#1		SUM-20	ULIF
+66	після	після	пі́сля		preposition	after	use	read	68 70 79	A2	1050.9		після#1		SUM-20	ULIF
+66	фотографія	фотографія	фотогра́фія		noun f	photograph	use	read	67 69 82	A1	44.4		фотографія#1		SUM-20	ULIF
+66	гра	гра	гра		noun f	game	use	read	68 69 82	A1	157.1		гра#1		SUM-20	ULIF
+66	проводити	проводити	прово́дити		verb impf	to spend (time)	use	read	67 78 102	A2	179.3		проводити#1		SUM-20	ULIF
+66	поїхати	поїхати	пої́хати		verb pf	to go; to leave (by transport)	use	read	68 79 89	A2	98.4		поїхати#1		SUM-20	ULIF
+66	танець	танець	тане́ць		noun m	dance	use	read	67 69 82	A1	29.0		танець#1		SUM-20	ULIF
+66	цирк	цирк	цирк		noun m	circus	understand	read	67	A1	8.1		цирк#1		SUM-20	ULIF
+66	зоопарк	зоопарк	зоопа́рк		noun m	zoo	understand	read	67	A2	11.2		зоопарк#1		VTS	ULIF
+66	раптом	раптом	ра́птом		adverb	suddenly	understand	read	71	A2	98.1		раптом#1		SUM-20	ULIF
+66	будувати	будувати	будува́ти		verb impf	to build	understand	read	67	A2	52.6		будувати#1		SUM-20	ULIF
+66	ліпити	ліпити	ліпи́ти		verb impf	to shape by hand (dumplings, a snowman)	understand	read	67	-	3.5		ліпити#1		SUM-20	ULIF
+66	малюнок	малюнок	малю́нок		noun m	drawing	understand	read	68	A1	23.0		малюнок#1	твір малярства	ULIF	ULIF
+67	сміятися	сміятися	смія́тися		verb impf	to laugh	use	read	69 82 102	A1	38.3		сміятися#1		SUM-20	ULIF
+67	усміхатися	усміхатися	усміха́тися	посміхатися	verb impf	to smile	use	read	69 82 102	B1	10.8		усміхатися#1		SUM-20	ULIF
+67	плакати	плакати	пла́кати		verb impf	to cry	use	read	69 82 102	A2	36.0		плакати#1		SUM-20	ULIF
+67	боятися	боятися	боя́тися		verb impf	to be afraid	use	read	69 82 92	A2	112.4		боятися#1		SUM-20	ULIF
+67	хвилюватися	хвилюватися	хвилюва́тися		verb impf	to worry	use	read	69 82 102	B1	17.4		хвилюватися#1		SUM-20	ULIF
+67	радіти	радіти	раді́ти		verb impf	to be glad	use	read	69 82 92	B1	19.8		радіти#1		SUM-20	ULIF
+67	щасливий	щасливий	щасли́вий		adjective	happy	use	read	69 82 102	A1	56.1		щасливий#1		SUM-20	ULIF
+67	сумно	сумно	су́мно		adverb	sad; it is sad	use	read	69 82 92	A2	16.0		сумно#1		SUM-20	ULIF
+67	смішний	смішний	смішни́й		adjective	funny	use	read	69 82 102	A2	10.6		смішний#1		SUM-20	ULIF
+67	жарт	жарт	жарт		noun m	joke	use	read	69 82 92	B1	25.9		жарт#1		VTS	ULIF
+67	настрій	настрій	на́стрій		noun m	mood	use	read	69 82 102	A2	61.4		настрій#1		SUM-20	ULIF
+67	сердитися	сердитися	се́рдитися		verb impf	to be angry	understand	read	68	B1	5.9		сердитися#1		SUM-20	ULIF
+67	сваритися	сваритися	свари́тися		verb impf	to quarrel	understand	read	68	B1	7.9		сваритися#1		SUM-20	ULIF
+67	почуття	почуття	почуття́		noun n	feeling	understand	read	68	B1	67.6		почуття#1		SUM-20	ULIF
+67	страшно	страшно	стра́шно		adverb	scary; it is scary	understand	read	71	A2	22.8		страшно#1		SUM-20	ULIF
+67	сподіватися	сподіватися	сподіва́тися		verb impf	to hope	understand	read	68	A2	122.5		сподіватися#1		SUM-20	ULIF
+68	погода	погода	пого́да		noun f	weather	use	read	69 74 94	A1	62.8		погода#1		SUM-20	ULIF
+68	сніг	сніг	сніг		noun m	snow; Іде сніг = It is snowing	use	read	69 74 94	A1	73.5		сніг#1		SUM-20	ULIF
+68	дощ	дощ	дощ		noun m	rain; Іде дощ = It is raining	use	read	69 74 94	A1	94.3		дощ#1		VTS	ULIF
+68	вітер	вітер	ві́тер		noun m	wind	use	read	69 74 94	A1	107.0		вітер#1		SUM-20	ULIF
+68	тепло	тепло	те́пло		adverb	warm; it is warm	use	read	69 74 94	A1	71.6		тепло#1		SUM-20	ULIF
+68	холодно	холодно	хо́лодно		adverb	cold; it is cold	use	read	69 74 94 102	A1	12.8		холодно#1		SUM-20	ULIF
+68	жарко	жарко	жа́рко		adverb	hot; it is hot	use	read	69 74 92	B2	2.0		жарко#1		VTS	ULIF
+68	сонячно	сонячно	со́нячно		adverb	sunny; it is sunny	use	read	69 74 94	A2	2.3		сонячно#1		SUM-20	ULIF
+68	хмара	хмара	хма́ра		noun f	cloud	use	read	69 70 92	A1	34.2		хмара#2		SUM-20	ULIF
+68	градус	градус	гра́дус		noun m	degree	use	read	69 70 94	A1	73.2		градус#1		SUM-20	ULIF
+68	сильний	сильний	си́льний		adjective	strong	use	read	69 75 95	A1	107.9		сильний#1		SUM-20	ULIF
+68	мороз	мороз	моро́з		noun m	frost	understand	read	70	A1	45.2		мороз#2		SUM-20	ULIF
+68	туман	туман	тума́н		noun m	fog	understand	read	69	A1	24.5		туман#1	атмосферне явище	ULIF	ULIF
+68	гроза	гроза	гроза́		noun f	thunderstorm	understand	read	70	A2	21.4		гроза#2		VTS	ULIF
+68	хмарно	хмарно	хма́рно		adverb	cloudy; it is cloudy	understand	read	69	A2	12.8		хмарно#1		SUM-20	ULIF
+68	мінус	мінус	мі́нус		noun m	minus	understand	read	70	A1	13.4		мінус#1		SUM-20	ULIF
+68	прогноз	прогноз	прогно́з		noun m	forecast	understand	read	69	A2	64.4		прогноз#1		SUM-20	ULIF
+69	тому що	тому що	тому́ що		phrase	because	use	read	70 74 75 94	-	-		тому що#1		State Standard	ULIF
+69	тому	тому	тому́		adverb	that is why	use	read	70 74 75 94	A1	936.0		тому#1		SUM-20	ULIF
+69	якщо	якщо	якщо́		conjunction	if	use	read	70 74 75 94	A1	957.9		якщо#1		SUM-20	ULIF
+69	забути	забути	забу́ти		verb pf	to forget (once)	use	read	72 74 88 104	A1	81.8		забути#1		VTS	ULIF
+69	залишитися	залишитися	залиши́тися		verb pf	to stay; to remain	use	read	72 74 85 99	A2	206.5		залишитися#1		VTS	ULIF
+69	парасолька	парасолька	парасо́лька	парасоля	noun f	umbrella	use	read	70 74 86 97	A2	4.5		парасолька#1		SUM-20	ULIF
+69	мокрий	мокрий	мо́крий		adjective	wet	use	read	70 74 94	A2	28.6		мокрий#1		SUM-20	ULIF
+69	проблема	проблема	пробле́ма		noun f	problem	use	read	72 74 88 104	A1	408.5		проблема#1		SUM-20	ULIF
+69	просто	просто	про́сто		adverb	simply; just	use	read	70 74 75 94	A2	406.9		просто#1		SUM-20	ULIF
+69	справді	справді	спра́вді		adverb	really	use	read	70 74 75 94	A2	150.3		справді#1		SUM-20	ULIF
+69	зрозуміло	зрозуміло	зрозумі́ло		adverb	clear; I see	use	read	70 74 89	A2	70.4		зрозуміло#1		VTS	ULIF
+69	причина	причина	причи́на		noun f	reason	understand	read	72	B1	235.3		причина#1		SUM-20	ULIF
+69	втомитися	втомитися	втоми́тися		verb pf	to get tired	understand	read	71	B1	9.6		втомитися#1		SUM-20	ULIF
+69	зламатися	зламатися	злама́тися		verb pf	to break down	understand	read	72	B1	4.1		зламатися#1		SUM-20	ULIF
+69	помилитися	помилитися	помили́тися		verb pf	to make a mistake	understand	read	72	B1	12.1		помилитися#2	зробити помилку	ULIF	ULIF
+69	пропустити	пропустити	пропусти́ти		verb pf	to miss (a lesson, a bus)	understand	read	72	B1	22.7		пропустити#1		SUM-20	ULIF
+70	весна	весна	весна́		noun f	spring	use	read	71 74 77 91	A1	46.2		весна#1		SUM-20	ULIF
+70	літо	літо	лі́то		noun n	summer	use	read	71 74 77 89	A1	49.6		літо#1		SUM-20	ULIF
+70	осінь	осінь	о́сінь		noun f	autumn	use	read	71 74 77 91	A1	30.3		осінь#1		SUM-20	ULIF
+70	зима	зима	зима́		noun f	winter	use	read	71 74 77 89	A1	44.5		зима#2		VTS	ULIF
+70	січень	січень	сі́чень		noun m	January	use	read	71 74 77 91	A1	265.9		січень#1		SUM-20	ULIF
+70	лютий	лютий	лю́тий		noun m	February	use	read	71 74 77 89	A1	259.8		лютий#2	місяць	ULIF	ULIF
+70	березень	березень	бе́резень		noun m	March	use	read	71 74 77 91	A1	290.5		березень#1		SUM-20	ULIF
+70	квітень	квітень	кві́тень		noun m	April	use	read	71 74 77 89	A1	266.3		квітень#1		SUM-20	ULIF
+70	травень	травень	тра́вень		noun m	May	use	read	71 74 77 91	A1	283.7		травень#1		SUM-20	ULIF
+70	червень	червень	че́рвень		noun m	June	use	read	71 74 77 89	A1	247.8		червень#2	шостий місяць	ULIF	ULIF
+70	липень	липень	ли́пень		noun m	July	use	read	71 74 77 91	A1	254.5		липень#1		SUM-20	ULIF
+70	серпень	серпень	се́рпень		noun m	August	use	read	71 74 77 89	A1	233.5		серпень#1		SUM-20	ULIF
+70	вересень	вересень	ве́ресень		noun m	September	use	read	71 74 77 91	A1	265.9		вересень#1		SUM-20	ULIF
+70	жовтень	жовтень	жо́втень		noun m	October	use	read	71 74 77 89	A1	267.0		жовтень#2		VTS	ULIF
+70	листопад	листопад	листопа́д		noun m	November	use	read	71 74 77 91	A1	231.5		листопад#1	листопад	ULIF	ULIF
+70	грудень	грудень	гру́день		noun m	December	use	read	71 74 77 89	A1	260.9		грудень#1		VTS	ULIF
+70	народитися	народитися	народи́тися		verb pf	to be born	use	read	71 74 98	A2	71.9		народитися#1		SUM-20	ULIF
+71	дата	дата	да́та		noun f	date	use	read	73 74 79	A1	75.3		дата#1		VTS	ULIF
+71	число	число	число́		noun n	number; day of the month	use	read	73 74 82	A1	215.7		число#1		SUM-20	ULIF
+71	народження	народження	наро́дження		noun n	birth; день народження = birthday	use	read	72 74 98 110	-	85.0		народження#1		SUM-20	ULIF
+71	тринадцятий	тринадцятий	трина́дцятий		ordinal	thirteenth	use	read	72 74 76 96	A1	3.0		тринадцятий#1		SUM-20	ULIF
+71	чотирнадцятий	чотирнадцятий	чотирна́дцятий		ordinal	fourteenth	use	read	72 74 76 96	A1	2.4		чотирнадцятий#1		SUM-20	ULIF
+71	п'ятнадцятий	п'ятнадцятий	п'ятна́дцятий		ordinal	fifteenth	use	read	72 74 76 96	A1	2.3		п'ятнадцятий#1		VTS	ULIF
+71	шістнадцятий	шістнадцятий	шістна́дцятий		ordinal	sixteenth	use	read	72 74 81 96	A1	1.8		шістнадцятий#1		SUM-20	ULIF
+71	сімнадцятий	сімнадцятий	сімна́дцятий		ordinal	seventeenth	use	read	72 74 76 96	A1	2.1		сімнадцятий#1		SUM-20	ULIF
+71	вісімнадцятий	вісімнадцятий	вісімна́дцятий		ordinal	eighteenth	use	read	72 74 81 96	A1	2.2		вісімнадцятий#1		SUM-20	ULIF
+71	дев'ятнадцятий	дев'ятнадцятий	дев'ятна́дцятий		ordinal	nineteenth	use	read	72 74 76 96	A1	2.1		дев'ятнадцятий#1		VTS	ULIF
+71	двадцятий	двадцятий	двадця́тий		ordinal	twentieth	use	read	72 74 81 96	A1	5.3		двадцятий#1		VTS	ULIF
+71	тридцятий	тридцятий	тридця́тий		ordinal	thirtieth	use	read	72 74 76 96	A1	2.5		тридцятий#1		SUM-20	ULIF
+71	документ	документ	докуме́нт		noun m	document	understand	read	76	A1	342.0		документ#1		VTS	ULIF
+71	підпис	підпис	пі́дпис		noun m	signature	understand	read	77	A1	42.6		підпис#1		SUM-20	ULIF
+71	область	область	о́бласть		noun f	region (oblast)	understand	read	75	A1	926.6		область#1		SUM-20	ULIF
+71	громадянин	громадянин	громадя́нин	громадянка	noun m	citizen	understand	read	75	A2	355.6		громадянин#1		VTS	ULIF
+72	нарешті	нарешті	наре́шті		adverb	at last; finally	use	read	73 74 78	A2	118.0		нарешті#1		SUM-20	ULIF
+72	зробити	зробити	зроби́ти		verb pf	to do; to make (and finish)	use	read	73 74 77 104	A1	537.0		зробити#1		VTS	ULIF
+72	купити	купити	купи́ти		verb pf	to buy (once)	use	read	73 74 94	A1	86.9		купити#1		SUM-20	ULIF
+72	приготувати	приготувати	приготува́ти		verb pf	to cook; to prepare (and finish)	use	read	73 74 78 102	A2	15.2		приготувати#1		SUM-20	ULIF
+72	з'їсти	з'їсти	з'ї́сти		verb pf	to eat up	use	read	73 74 92	A2	17.4		з'їсти#1		VTS	ULIF
+72	випити	випити	ви́пити		verb pf	to drink up	use	read	73 74 85 104	A2	30.5		випити#1		SUM-20	ULIF
+72	почати	почати	поча́ти		verb pf	to begin	use	read	73 74 77 104	A1	452.1		почати#1		SUM-20	ULIF
+72	вивчити	вивчити	ви́вчити		verb pf	to learn (and know)	use	read	73 74 80 97	A2	24.0		вивчити#1		SUM-20	ULIF
+72	помити	помити	поми́ти		verb pf	to wash (and finish)	use	read	73 74 78 102	A2	4.1		помити#1		SUM-20	ULIF
+72	подивитися	подивитися	подиви́тися		verb pf	to watch; to have a look	use	read	73 74 82	A1	101.2		подивитися#1		SUM-20	ULIF
+72	завдання	завдання	завда́ння		noun n	task; exercise	use	read	73 74 80 97	A1	209.5		завдання#1		VTS	ULIF
+72	намалювати	намалювати	намалюва́ти		verb pf	to draw (and finish)	understand	read	73	A1	9.6		намалювати#1		SUM-20	ULIF
+72	послухати	послухати	послу́хати		verb pf	to listen (for a while)	understand	read	73	A1	25.7		послухати#1	вислухати, сприйняти слухом	ULIF	ULIF
+72	список	список	спи́сок		noun m	list	understand	read	86	A2	134.7		список#1		SUM-20	ULIF
+72	результат	результат	результа́т		noun m	result	understand	read	73	A1	461.8		результат#1		SUM-20	ULIF
+72	встигнути	встигнути	всти́гнути		verb pf	to manage in time	understand	read	78	B1	12.3		встигнути#1		SUM-20	ULIF
+73	закінчити	закінчити	закінчи́ти		verb pf	to finish; to graduate from	use	read	74 75 80 97	A1	56.3		закінчити#1		VTS	ULIF
+73	вступити	вступити	вступи́ти		verb pf	to enter (a university)	use	read	74 75 80 97	B1	38.3		вступити#1		SUM-20	ULIF
+73	дитинство	дитинство	дити́нство		noun n	childhood	use	read	74 75 98	B1	39.4		дитинство#1		VTS	ULIF
+73	одружитися	одружитися	одружи́тися		verb pf	to get married	use	read	74 75 98	A2	17.2		одружитися#1		SUM-20	ULIF
+73	одружений	одружений	одру́жений		adjective	married	use	read	74 75 98	A1	7.9		одружений#1		SUM-20	ULIF
+73	переїхати	переїхати	переї́хати		verb pf	to move (to another place)	use	read	74 75 80	B1	22.8		переїхати#1		SUM-20	ULIF
+73	стати	стати	ста́ти		verb pf	to become	use	read	74 77 85 104	A1	956.1		стати#1		SUM-20	ULIF
+73	життя	життя	життя́		noun n	life	use	read	74 75 98	A1	681.7		життя#1		VTS	ULIF
+73	клас	клас	клас		noun m	class; classroom	use	read	74 75 80 97	A1	102.8		клас#1		SUM-20	ULIF
+73	предмет	предмет	предме́т		noun m	school subject; object	use	read	74 75 80 97	B1	97.6		предмет#1		SUM-20	ULIF
+73	математика	математика	матема́тика		noun f	mathematics	use	read	74 75 80 97	A1	13.0		математика#1		SUM-20	ULIF
+73	однокласник	однокласник	однокла́сник	однокласниця	noun m	classmate	understand	read	75	-	5.9		однокласник#1		SUM-20	ULIF
+73	оцінка	оцінка	оці́нка		noun f	mark; grade	understand	read	75	A2	127.7		оцінка#1		SUM-20	ULIF
+73	диплом	диплом	дипло́м		noun m	diploma; degree	understand	read	75	B1	15.4		диплом#1		VTS	ULIF
+73	факультет	факультет	факульте́т		noun m	faculty	understand	read	75	B1	23.3		факультет#1		SUM-20	ULIF
+73	біографія	біографія	біогра́фія		noun f	life story; biography	understand	read	75	B1	12.6		біографія#1		SUM-20	ULIF
+73	спогад	спогад	спо́гад		noun m	memory	understand	read	75	B1	38.1		спогад#1		SUM-20	ULIF
+75	площа	площа	пло́ща		noun f	square	use	read	76 79 90	A1	149.6		площа#1		SUM-20	ULIF
+75	проспект	проспект	проспе́кт		noun m	avenue	use	read	76 82 90	A1	24.1		проспект#1		SUM-20	ULIF
+75	лікарня	лікарня	ліка́рня		noun f	hospital	use	read	78 101 102	A1	196.6		лікарня#1		SUM-20	ULIF
+75	музей	музей	музе́й		noun m	museum	use	read	76 82 90	A1	106.9		музей#1		SUM-20	ULIF
+75	міст	міст	міст		noun m	bridge	use	read	76 79 90	A1	78.5		міст#1		SUM-20	ULIF
+75	відомий	відомий	відо́мий		adjective	famous; well-known	use	read	76 95 99	A1	199.2		відомий#1		SUM-20	ULIF
+75	головний	головний	головни́й		adjective	main	use	read	76 97 99	A1	402.0		головний#1		SUM-20	ULIF
+75	турист	турист	тури́ст	туристка	noun m	tourist	use	read	76 77 84	A1	41.2		турист#1		SUM-20	ULIF
+75	міський	міський	міськи́й		adjective	city (adjective); urban	use	read	76 81 90	A2	410.6		міський#1		SUM-20	ULIF
+75	будівля	будівля	буді́вля		noun f	building	use	read	76 79 90	B1	134.8		будівля#1		SUM-20	ULIF
+75	популярний	популярний	популя́рний		adjective	popular	use	read	76 92 99	A1	42.4		популярний#1		SUM-20	ULIF
+75	житель	житель	жи́тель	жителька	noun m	resident	understand	read	76	A2	186.7		житель#1		VTS	ULIF
+75	фонтан	фонтан	фонта́н		noun m	fountain	understand	read	76	B1	10.1		фонтан#2		SUM-20	ULIF
+75	галерея	галерея	галере́я		noun f	gallery	understand	read	76	A1	16.1		галерея#1		SUM-20	ULIF
+75	старовинний	старовинний	старови́нний		adjective	ancient; very old	understand	read	111	B2	15.3		старовинний#1		SUM-20	ULIF
+75	київський	київський	ки́ївський		adjective	Kyiv (adjective)	understand	read	76	-	266.8		київський#1		SUM-20	ULIF
+76	іти	іти	іти́	йти	verb impf	to go; to walk	use	read	77 83 86	A1	119.3		іти#1		VTS	ULIF
+76	прямо	прямо	пря́мо		adverb	straight on	use	read	77 83 106	A1	49.4		прямо#1		SUM-20	ULIF
+76	ліворуч	ліворуч	ліво́руч		adverb	left; on the left	use	read	77 83 106	A2	13.2		ліворуч#1		SUM-20	ULIF
+76	праворуч	праворуч	право́руч		adverb	right; on the right	use	read	77 83 106	A2	14.1		праворуч#1		SUM-20	ULIF
+76	далеко	далеко	дале́ко		adverb	far	use	read	77 79 106	A1	72.3		далеко#1		VTS	ULIF
+76	близько	близько	бли́зько		adverb	near; about	use	read	77 78 106	A1	361.5		близько#1		SUM-20	ULIF
+76	повернути	повернути	поверну́ти		verb pf	to turn; to give back	use	read	77 79 88	A2	105.8		повернути#1		SUM-20	ULIF
+76	навпроти	навпроти	навпро́ти		preposition	opposite	use	read	77 81 106	A2	16.6		навпроти#1		SUM-20	ULIF
+76	карта	карта	ка́рта		noun f	map	use	read	77 84 85	A1	60.3		карта#1		VTS	ULIF
+76	метр	метр	метр		noun m	metre	use	read	77 81 96	A1	95.2		метр#1	одиниця довжини; лінійка	ULIF	ULIF
+76	туди	туди	туди́		adverb	there (to that place)	use	read	77 78 82	A1	99.1		туди#1		SUM-20	ULIF
+76	ріг	ріг	ріг		noun m	corner (of a street); horn	understand	read	79	A2	37.4		ріг#2	матеріал; зовнішній кут чогось	ULIF	ULIF
+76	перехрестя	перехрестя	перехре́стя		noun n	crossroads	understand	read	79	A2	16.3		перехрестя#2		SUM-20	ULIF
+76	світлофор	світлофор	світлофо́р		noun m	traffic light	understand	read	79	A2	6.4		світлофор#1		SUM-20	ULIF
+76	заблукати	заблукати	заблука́ти		verb pf	to get lost	understand	read	77	B1	4.1		заблукати#1		SUM-20	ULIF
+76	кілометр	кілометр	кіломе́тр		noun m	kilometre	understand	read	81	A1	59.3		кілометр#1		SUM-20	ULIF
+76	пройти	пройти	пройти́		verb pf	to walk through; to pass	understand	read	77	B1	201.8		пройти#1		SUM-20	ULIF
+77	куди	куди	куди́		adverb	where to	use	read	78 83 106	A1	126.7		куди#1		SUM-20	ULIF
+77	їхати	їхати	ї́хати		verb impf	to go (by transport)	use	read	78 83 86 89	A1	120.9		їхати#1		VTS	ULIF
+77	класти	класти	кла́сти		verb impf	to put (lying)	use	read	78 83 85 98	A2	17.0		класти#1		SUM-20	ULIF
+77	ставити	ставити	ста́вити		verb impf	to put (standing)	use	read	78 83 85 104	A2	124.5		ставити#1		SUM-20	ULIF
+77	заходити	заходити	захо́дити		verb impf	to go in; to drop in	use	read	78 83 88	A2	42.7		заходити#1		VTS	ULIF
+77	виходити	виходити	вихо́дити		verb impf	to go out	use	read	78 83 86	A2	170.4		виходити#3		SUM-20	ULIF
+77	додому	додому	додо́му		adverb	home (to one's home)	use	read	80 83 87	A1	99.3		додому#1		VTS	ULIF
+77	повертатися	повертатися	поверта́тися		verb impf	to come back	use	read	78 83 88	A2	73.6		повертатися#1	обертатися; змінювати напрямок руху	ULIF	ULIF
+77	поїздка	поїздка	пої́здка		noun f	trip	use	read	78 83 84	A2	50.8		поїздка#1		SUM-20	ULIF
+77	влітку	влітку	влі́тку	улітку	adverb	in summer	use	read	79 83 91	A1	36.1		влітку#1		SUM-20	ULIF
+77	взимку	взимку	взи́мку	узимку	adverb	in winter	use	read	78 83 89	A1	16.8		взимку#1		SUM-20	ULIF
+77	восени	восени	восени́		adverb	in autumn	understand	read	78	A1	30.1		восени#1		SUM-20	ULIF
+77	навесні	навесні	навесні́		adverb	in spring	understand	read	79	A1	23.6		навесні#1		SUM-20	ULIF
+77	назад	назад	наза́д		adverb	back; backwards	understand	read	78	A1	74.1		назад#1		SUM-20	ULIF
+77	вперед	вперед	впере́д		adverb	forward	understand	read	79	A1	43.6		вперед#1		SUM-20	ULIF
+77	пора	пора	пора́		noun f	time; пора року = season	understand	read	78	A1	58.7		пора#2	час	ULIF	ULIF
+78	ходити	ходити	ходи́ти		verb impf	to go (often, on foot); to walk	use	read	79 83 86	A1	143.9		ходити#1		SUM-20	ULIF
+78	їздити	їздити	ї́здити		verb impf	to go (often, by transport)	use	read	79 83 88	A2	49.6		їздити#1		VTS	ULIF
+78	літати	літати	літа́ти		verb impf	to fly (often)	use	read	79 83 86	A1	20.1		літати#1		SUM-20	ULIF
+78	пішки	пішки	пі́шки		adverb	on foot	use	read	79 83 88	A1	12.0		пішки#2		SUM-20	ULIF
+78	швидкий	швидкий	швидки́й		adjective	fast	use	read	80 83 95 99	A1	74.4		швидкий#2		SUM-20	ULIF
+78	спортивний	спортивний	спорти́вний		adjective	sports; sporty	use	read	79 83 101	A1	63.6		спортивний#1		SUM-20	ULIF
+78	здоровий	здоровий	здоро́вий		adjective	healthy	use	read	79 83 101	A1	62.1		здоровий#1		VTS	ULIF
+78	повітря	повітря	пові́тря		noun n	air	use	read	79 83 91	A2	123.5		повітря#1		SUM-20	ULIF
+78	корисний	корисний	кори́сний		adjective	useful; healthy (food)	use	read	80 83 97 99	A2	48.0		корисний#1		SUM-20	ULIF
+78	сходи	сходи	схо́ди		noun pl	stairs	use	read	80 83 87 108	A2	27.8		сходи#2	східці	ULIF	ULIF
+78	ліфт	ліфт	ліфт		noun m	lift	use	read	80 83 87 108	A1	12.9		ліфт#1		SUM-20	ULIF
+78	самокат	самокат	самока́т		noun m	scooter	understand	read	79	-	1.4		самокат#1		SUM-20	ULIF
+78	затор	затор	зато́р		noun m	traffic jam	understand	read	79	B1	7.2		затор#1		VTS	ULIF
+78	звичка	звичка	зви́чка		noun f	habit	understand	read	79	B1	20.8		звичка#1		VTS	ULIF
+78	двічі	двічі	дві́чі		adverb	twice	understand	read	79	B1	46.2		двічі#1		VTS	ULIF
+78	повільний	повільний	пові́льний		adjective	slow	understand	read	95	A2	10.1		повільний#1		SUM-20	ULIF
+78	йога	йога	йо́га		noun f	yoga	understand	read	79	A2	3.0		йога#1		VTS	ULIF
+79	обережно	обережно	обере́жно		adverb	careful; carefully	use	read	80 83 106	A2	26.4		обережно#1		SUM-20	ULIF
+79	автобус	автобус	авто́бус		noun m	bus	use	read	80 83 85 106	A1	72.7		автобус#1		SUM-20	ULIF
+79	трамвай	трамвай	трамва́й		noun m	tram	use	read	80 83 85 106	A1	20.1		трамвай#1		SUM-20	ULIF
+79	тролейбус	тролейбус	троле́йбус		noun m	trolleybus	use	read	80 83 85 106	A1	18.4		тролейбус#1		SUM-20	ULIF
+79	таксі	таксі	таксі́		noun n	taxi	use	read	80 83 85 106	A1	16.8		таксі#1		SUM-20	ULIF
+79	зупинка	зупинка	зупи́нка		noun f	stop (bus, tram)	use	read	80 83 85 106	A1	38.7		зупинка#1		VTS	ULIF
+79	станція	станція	ста́нція		noun f	station (metro, train)	use	read	80 83 85 106	A1	115.5		станція#1		SUM-20	ULIF
+79	транспорт	транспорт	тра́нспорт		noun m	transport	use	read	80 83 84 106	A1	115.4		транспорт#1	засоби перевезення	ULIF	ULIF
+79	вийти	вийти	ви́йти		verb pf	to get off; to go out	use	read	80 83 86	A2	307.8		вийти#1		SUM-20	ULIF
+79	просити	просити	проси́ти		verb impf	to ask for; to request; Прошу! = Please!	use	read	81 83 92	A1	327.3		просити#1	звертатися з проханням, клопотати	ULIF	ULIF
+79	замовити	замовити	замо́вити		verb pf	to order; to book (once)	use	read	82 83 87	A1	27.6		замовити#1		VTS	ULIF
+79	зачинятися	зачинятися	зачиня́тися		verb impf	to be closing	understand	read	85	B1	2.1		зачинятися#1		VTS	ULIF
+79	вагон	вагон	ваго́н		noun m	carriage	understand	read	84	A2	42.1		вагон#1		SUM-20	ULIF
+79	громадський	громадський	грома́дський		adjective	public	understand	read	81	B1	225.7		громадський#1		VTS	ULIF
+79	маршрутка	маршрутка	маршру́тка		noun f	minibus on a fixed route	understand	read	85	A1	17.5		маршрутка#1		SUM-20	ULIF
+79	проїзд	проїзд	прої́зд		noun m	fare; travel (by city transport)	understand	read	88	A2	31.1		проїзд#2		SUM-20	ULIF
+79	оголошення	оголошення	оголо́шення		noun n	announcement; notice	understand	read	114	A2	42.7		оголошення#1		SUM-20	ULIF
+80	бібліотека	бібліотека	бібліоте́ка		noun f	library	use	read	81 83 97	A1	52.5		бібліотека#1		SUM-20	ULIF
+80	зал	зал	зал		noun m	hall	use	read	81 83 106	A2	59.1		зал#1		VTS	ULIF
+80	кабінет	кабінет	кабіне́т		noun m	office; study; consulting room	use	read	81 83 104	A2	170.5		кабінет#1		VTS	ULIF
+80	дошка	дошка	до́шка		noun f	board	use	read	81 83 97	A1	25.5		дошка#2		VTS	ULIF
+80	сторінка	сторінка	сторі́нка		noun f	page	use	read	81 83 97	A1	129.5		сторінка#1		SUM-20	ULIF
+80	автор	автор	а́втор	авторка	noun m	author	use	read	82 83 90	A2	201.6		автор#1		SUM-20	ULIF
+80	література	література	літерату́ра		noun f	literature	use	read	82 83 90	A1	109.9		література#1		SUM-20	ULIF
+80	дитячий	дитячий	дитя́чий		adjective	children's	use	read	81 83 95 99	A2	126.0		дитячий#1		VTS	ULIF
+80	останній	останній	оста́нній		adjective	last	use	read	81 83 95 99	A2	509.8		останній#1		SUM-20	ULIF
+80	брати	брати	бра́ти		verb impf	to take	use	read	81 83 85 104	A2	269.1		брати#1		SUM-20	ULIF
+80	двір	двір	двір		noun m	yard; courtyard	use	read	82 83 87 108	B2	61.4		двір#1	ділянка, господарство	ULIF	ULIF
+80	лабораторія	лабораторія	лаборато́рія		noun f	laboratory	understand	read	81	B1	29.0		лабораторія#1		SUM-20	ULIF
+80	аудиторія	аудиторія	аудито́рія	авдиторія	noun f	lecture room	understand	read	81	A1	25.8		аудиторія#1		SUM-20	ULIF
+80	читач	читач	чита́ч	читачка	noun m	reader	understand	read	81	B1	55.6		читач#1		SUM-20	ULIF
+80	національний	національний	націона́льний		adjective	national	understand	read	86	A1	564.1		національний#1		SUM-20	ULIF
+80	бібліотекар	бібліотекар	бібліоте́кар	бібліотекарка	noun m	librarian	understand	read	81	B1	2.7		бібліотекар#1		SUM-20	ULIF
+81	банк	банк	банк		noun m	bank	use	read	83 84 96 103	A1	324.8		банк#2		SUM-20	ULIF
+81	пошта	пошта	по́шта		noun f	post office; post; mail	use	read	82 83 88	A1	27.3		пошта#1		SUM-20	ULIF
+81	перукарня	перукарня	перука́рня		noun f	hairdresser's	use	read	82 83 106	B1	3.0		перукарня#1		SUM-20	ULIF
+81	обміняти	обміняти	обміня́ти		verb pf	to exchange	use	read	83 84 96	B2	6.7		обміняти#1		SUM-20	ULIF
+81	долар	долар	до́лар		noun m	dollar	use	read	83 84 96	A1	279.7		долар#1		VTS	ULIF
+81	євро	євро	є́вро		noun m/n	euro	use	read	83 84 97	A2	142.3		євро#1	грошова одиниця Європейського Союзу	ULIF	ULIF
+81	банкомат	банкомат	банкома́т		noun m	cash machine	use	read	83 84 95	A2	5.3		банкомат#1		VTS	ULIF
+81	посилка	посилка	поси́лка		noun f	parcel	use	read	82 83 88	B1	8.1		посилка#1		SUM-20	ULIF
+81	черга	черга	черга́		noun f	queue; turn	use	read	83 84 94 98	B1	170.4		черга#1		SUM-20	ULIF
+81	підписати	підписати	підписа́ти		verb pf	to sign	use	read	82 83 88	A2	119.2		підписати#1		SUM-20	ULIF
+81	відправити	відправити	відпра́вити		verb pf	to send off	use	read	82 83 88	B1	58.3		відправити#1		SUM-20	ULIF
+81	пункт	пункт	пункт		noun m	point; office (exchange point)	understand	read	84	B2	308.7		пункт#1		SUM-20	ULIF
+81	обмін	обмін	о́бмін		noun m	exchange	understand	read	84	B1	64.2		обмін#1		SUM-20	ULIF
+81	валюта	валюта	валю́та		noun f	foreign currency	understand	read	84	A2	69.1		валюта#1	грошові знаки	ULIF	ULIF
+81	перукар	перукар	перука́р	перукарка	noun m	hairdresser	understand	read	85	A2	2.6		перукар#1		SUM-20	ULIF
+81	стрижка	стрижка	стри́жка		noun f	haircut	understand	read	94	-	2.1		стрижка#1		SUM-20	ULIF
+81	клієнт	клієнт	кліє́нт	клієнтка	noun m	customer; client	understand	read	85	A1	63.1		клієнт#1		SUM-20	ULIF
+82	театр	театр	теа́тр		noun m	theatre	use	read	83 84 90	A1	102.2		театр#1		SUM-20	ULIF
+82	кінотеатр	кінотеатр	кінотеа́тр		noun m	cinema (building)	use	read	83 84 90	A1	21.8		кінотеатр#1		SUM-20	ULIF
+82	церква	церква	це́рква		noun f	church	use	read	83 84 90 106	A1	187.0		церква#1		SUM-20	ULIF
+82	вистава	вистава	виста́ва		noun f	play; performance	use	read	83 84 90	A1	44.8		вистава#1	спектакль	ULIF	ULIF
+82	опера	опера	о́пера		noun f	opera	use	read	83 84 90	A1	21.9		опера#1		SUM-20	ULIF
+82	афіша	афіша	афі́ша		noun f	poster	use	read	83 84 90	-	4.6		афіша#1		SUM-20	ULIF
+82	мистецтво	мистецтво	мисте́цтво		noun n	art	use	read	83 84 90	A1	113.0		мистецтво#1		SUM-20	ULIF
+82	художник	художник	худо́жник	художниця	noun m	artist; painter	use	read	83 85 90	A1	56.3		художник#1		SUM-20	ULIF
+82	співак	співак	співа́к	співачка	noun m	singer	use	read	83 84 90	A1	23.7		співак#2		SUM-20	ULIF
+82	сподобатися	сподобатися	сподо́батися		verb pf	to please; Мені сподобалося = I liked it	use	read	83 85 102	A2	31.7		сподобатися#1		SUM-20	ULIF
+82	культура	культура	культу́ра		noun f	culture	use	read	83 84 90	A1	228.9		культура#2		SUM-20	ULIF
+82	синагога	синагога	синаго́га		noun f	synagogue	understand	read	84	-	3.8		синагога#1		SUM-20	ULIF
+82	мечеть	мечеть	мече́ть		noun f	mosque	understand	read	84	-	5.5		мечеть#2	молитовний будинок	ULIF	ULIF
+82	собор	собор	собо́р		noun m	cathedral	understand	read	84	A2	38.2		собор#1		SUM-20	ULIF
+82	балет	балет	бале́т		noun m	ballet	understand	read	84	A1	8.5		балет#1		SUM-20	ULIF
+82	сцена	сцена	сце́на		noun f	stage; scene	understand	read	86	A2	68.3		сцена#1		SUM-20	ULIF
+84	квиток	квиток	квито́к		noun m	ticket	use	read	85 86 87	A1	53.7		квиток#1		SUM-20	ULIF
+84	вокзал	вокзал	вокза́л		noun m	railway station	use	read	85 86 87	A1	29.5		вокзал#2		SUM-20	ULIF
+84	автовокзал	автовокзал	автовокза́л		noun m	bus station	use	read	85 86 87	A1	3.1		автовокзал#1		VTS	ULIF
+84	розклад	розклад	ро́зклад		noun m	timetable	use	read	85 86 89	A1	15.3		розклад#1		SUM-20	ULIF
+84	поїзд	поїзд	по́їзд		noun m	train	use	read	85 86 90	A1	57.5		поїзд#1		SUM-20	ULIF
+84	платити	платити	плати́ти		verb impf	to pay	use	read	87 96 97	A1	69.2		платити#1		SUM-20	ULIF
+84	триста	триста	три́ста		numeral	three hundred	use	read	87 96 103	A1	8.4		триста#1		SUM-20	ULIF
+84	чотириста	чотириста	чоти́риста		numeral	four hundred	use	read	87 96 103	A1	4.1		чотириста#1		SUM-20	ULIF
+84	відправлятися	відправлятися	відправля́тися		verb impf	to depart	use	read	85 86 91	A2	6.6		відправлятися#1		SUM-20	ULIF
+84	приїжджати	приїжджати	приїжджа́ти		verb impf	to arrive (by transport)	use	read	86 88 89	A2	25.1		приїжджати#1		SUM-20	ULIF
+84	дорого	дорого	до́рого		adverb	expensive; at a high price	use	read	87 95 96	A2	9.6		дорого#1		VTS	ULIF
+84	потяг	потяг	по́тяг		noun m	train	understand	read	86	A2	42.6		потяг#2	поїзд	ULIF	ULIF
+84	платформа	платформа	платфо́рма		noun f	platform	understand	read	86	A2	49.0		платформа#1		SUM-20	ULIF
+84	колія	колія	ко́лія		noun f	track; platform track	understand	read	86	A2	17.7		колія#1		SUM-20	ULIF
+84	шістсот	шістсот	шістсо́т		numeral	six hundred	understand	read	85	A1	2.6		шістсот#1		SUM-20	ULIF
+84	купе	купе	купе́		noun n	compartment	understand	read	86	A2	4.7		купе#1		SUM-20	ULIF
+84	відправлення	відправлення	відпра́влення		noun n	departure	understand	read	85	B1	11.9		відправлення#1		SUM-20	ULIF
+85	пасажир	пасажир	пасажи́р	пасажирка	noun m	passenger	use	read	86 87 90	A1	81.7		пасажир#1		SUM-20	ULIF
+85	валіза	валіза	валі́за		noun f	suitcase	use	read	86 87 91	A1	9.6		валіза#1		SUM-20	ULIF
+85	багаж	багаж	бага́ж		noun m	luggage	use	read	86 87 92	-	6.2		багаж#1		SUM-20	ULIF
+85	сісти	сісти	сі́сти		verb pf	to sit down; to get on	use	read	86 87 89	A2	71.4		сісти#1		SUM-20	ULIF
+85	зупинятися	зупинятися	зупиня́тися		verb impf	to stop; to stay (at a hotel)	use	read	86 87 90	B1	21.2		зупинятися#1		VTS	ULIF
+85	познайомитися	познайомитися	познайо́митися		verb pf	to get to know	use	read	87 88 92	B1	25.8		познайомитися#1		SUM-20	ULIF
+85	поставити	поставити	поста́вити		verb pf	to put (once, standing)	use	read	88 98 104	A1	141.1		поставити#1	надати комусь або чомусь вертикального положення; призначити на роботу; надати повноважень	ULIF	ULIF
+85	відчинити	відчинити	відчини́ти		verb pf	to open (a door, a window)	use	read	88 98 99	A2	18.0		відчинити#1		SUM-20	ULIF
+85	зачинити	зачинити	зачини́ти		verb pf	to close (a door, a window)	use	read	88 98 104	A2	8.6		зачинити#1		VTS	ULIF
+85	попросити	попросити	попроси́ти		verb pf	to ask for (once)	use	read	88 98 99	A1	71.3		попросити#1		SUM-20	ULIF
+85	провідник	провідник	провідни́к	провідниця	noun m	train attendant	use	read	86 87 91	B1	16.8		провідник#1	супровідник; залізничник; керівник	ULIF	ULIF
+85	зупинити	зупинити	зупини́ти		verb pf	to stop (something)	understand	read	86	B1	72.0		зупинити#1		VTS	ULIF
+85	верхній	верхній	ве́рхній		adjective	upper	understand	read	97	B1	31.7		верхній#2		SUM-20	ULIF
+85	нижній	нижній	ни́жній		adjective	lower	understand	read	97	B1	28.5		нижній#1		SUM-20	ULIF
+85	постіль	постіль	пості́ль		noun f	bedding	understand	read	86	B1	7.3		постіль#1		SUM-20	ULIF
+85	запізнення	запізнення	запі́знення		noun n	delay	understand	read	86	-	4.8		запізнення#1		VTS	ULIF
+86	аеропорт	аеропорт	аеропо́рт		noun m	airport	use	read	87 89 93	A1	81.3		аеропорт#1		SUM-20	ULIF
+86	паспорт	паспорт	па́спорт		noun m	passport	use	read	87 90 93	A1	55.1		паспорт#1		SUM-20	ULIF
+86	кордон	кордон	кордо́н		noun m	border	use	read	87 91 93	A2	260.1		кордон#3		SUM-20	ULIF
+86	літак	літак	літа́к		noun m	plane	use	read	87 92 93	A1	155.7		літак#1		SUM-20	ULIF
+86	летіти	летіти	леті́ти		verb impf	to fly	use	read	87 88 89	A2	33.1		летіти#1		SUM-20	ULIF
+86	віза	віза	ві́за		noun f	visa	use	read	87 90 91	A2	22.4		віза#1		SUM-20	ULIF
+86	рейс	рейс	рейс		noun m	flight; scheduled trip	use	read	87 89 92	-	49.9		рейс#3	шлях транспорту	ULIF	ULIF
+86	реєстрація	реєстрація	реєстра́ція		noun f	check-in; registration	use	read	87 90 91	A2	69.2		реєстрація#1		SUM-20	ULIF
+86	контроль	контроль	контро́ль		noun m	control; check	use	read	87 89 92	-	173.0		контроль#1		SUM-20	ULIF
+86	митниця	митниця	ми́тниця		noun f	customs	use	read	87 90 91	-	23.1		митниця#3	установа	ULIF	ULIF
+86	мета	мета	мета́		noun f	purpose; goal	use	read	87 89 92	B1	261.7		мета#2		SUM-20	ULIF
+86	летовище	летовище	лето́вище		noun n	airport; airfield	understand	read	88	-	3.4		летовище#1		SUM-20	ULIF
+86	митний	митний	ми́тний		adjective	customs (adjective)	understand	read	88	-	62.8		митний#1		SUM-20	ULIF
+86	перетин	перетин	пере́тин		noun m	crossing	understand	read	88	-	20.1		перетин#1		SUM-20	ULIF
+86	прикордонник	прикордонник	прикордо́нник	прикордонниця	noun m	border guard	understand	read	88	-	34.1		прикордонник#1		SUM-20	ULIF
+86	посадка	посадка	поса́дка		noun f	boarding; landing	understand	read	88	B1	17.4		посадка#2	розміщення пасажирів; глибина занурення судна; ущільнення при висиханні	ULIF	ULIF
+86	затримка	затримка	затри́мка		noun f	hold-up; delay	understand	read	88	-	16.4		затримка#1		VTS	ULIF
+87	готель	готель	готе́ль		noun m	hotel	use	read	91 93 105 113	A1	60.2		готель#1		SUM-20	ULIF
+87	забронювати	забронювати	забронюва́ти		verb pf	to book	use	read	89 93 105	A2	1.9		забронювати#1		VTS	ULIF
+87	заповнити	заповнити	запо́внити		verb pf	to fill in	use	read	90 93 105	A2	12.2		заповнити#1		VTS	ULIF
+87	зупинитися	зупинитися	зупини́тися		verb pf	to stop; to stay (once)	use	read	91 92 93	A2	63.5		зупинитися#1		VTS	ULIF
+87	вид	вид	вид		noun m	view; kind	use	read	90 91 93	A2	143.9		вид#2	обличчя; вигляд, зовнішність - арх.; краєвид	ULIF	ULIF
+87	двомісний	двомісний	двомі́сний		adjective	for two people	use	read	89 92 93	A2	1.0		двомісний#1		VTS	ULIF
+87	одномісний	одномісний	одномі́сний		adjective	for one person	use	read	89 90 93	A2	-		одномісний#1		VTS	ULIF
+87	адміністратор	адміністратор	адміністра́тор	адміністраторка	noun m	receptionist; administrator	use	read	91 92 93	A2	9.6		адміністратор#1		SUM-20	ULIF
+87	залишити	залишити	залиши́ти		verb pf	to leave (something)	use	read	88 93 98 110	A2	118.1		залишити#1		VTS	ULIF
+87	світло	світло	сві́тло		noun n	light	use	read	88 93 108	A2	103.1		світло#1	промениста енергія	ULIF	ULIF
+87	вай-фай	вай-фай	вай-фай		noun m	Wi-Fi	use	read	88 93 110	A2	-	VERIFY: not in ULIF; stress left open			none	none
+87	бланк	бланк	бланк		noun m	form (sheet)	understand	read	88	B1	7.6		бланк#1		SUM-20	ULIF
+87	доба	доба	доба́		noun f	day and night; 24 hours	understand	read	88	A2	218.5		доба#1		VTS	ULIF
+87	дев'ятсот	дев'ятсот	дев'ятсо́т		numeral	nine hundred	understand	read	96	A1	2.3		дев'ятсот#1		VTS	ULIF
+87	сімсот	сімсот	сімсо́т		numeral	seven hundred	understand	read	96	A1	2.3		сімсот#1		SUM-20	ULIF
+87	вісімсот	вісімсот	вісімсо́т		numeral	eight hundred	understand	read	96	A1	1.9		вісімсот#1		SUM-20	ULIF
+88	змогти	змогти	змогти́		verb pf	to be able to; can (once)	use	read	89 93 96 110	A2	293.9		змогти#2	бути в змозі	ULIF	ULIF
+88	приїхати	приїхати	приї́хати		verb pf	to come; to arrive (once, by transport)	use	read	89 93 96	A2	113.7		приїхати#1		SUM-20	ULIF
+88	зрозуміти	зрозуміти	зрозумі́ти		verb pf	to understand (once)	use	read	89 93 96	A1	167.2		зрозуміти#1		VTS	ULIF
+88	повернутися	повернутися	поверну́тися		verb pf	to come back (once)	use	read	89 93 96	A2	206.9		повернутися#1		SUM-20	ULIF
+88	взяти	взяти	взя́ти	узяти	verb pf	to take (once)	use	read	89 93 98 110	A2	304.8		взяти#1		SUM-20	ULIF
+88	принести	принести	принести́		verb pf	to bring	use	read	89 93 98 110	A2	79.0		принести#1		SUM-20	ULIF
+88	розповісти	розповісти	розповісти́		verb pf	to tell (once)	use	read	89 93 98 110	A2	307.7		розповісти#1		SUM-20	ULIF
+88	почекати	почекати	почека́ти	зачекати	verb pf	to wait a little	use	read	89 93 98 110	A2	14.5		почекати#1		SUM-20	ULIF
+88	побачити	побачити	поба́чити		verb pf	to see (once)	use	read	89 93 98 110	A2	242.8		побачити#1		SUM-20	ULIF
+88	обов'язково	обов'язково	обов'язко́во		adverb	certainly; without fail	use	read	89 93 96 108	A2	59.7		обов'язково#1		VTS	ULIF
+88	пізніше	пізніше	пізні́ше		adverb	later	use	read	89 93 110	A2	112.3		пізніше#1		SUM-20	ULIF
+88	передати	передати	переда́ти		verb pf	to pass on; to hand over	understand	read	99	A2	148.7		передати#1		SUM-20	ULIF
+88	вирішити	вирішити	ви́рішити		verb pf	to decide	understand	read	99	A2	262.0		вирішити#1		SUM-20	ULIF
+88	дізнатися	дізнатися	дізна́тися		verb pf	to find out	understand	read	97	B1	83.1		дізнатися#1		VTS	ULIF
+88	одразу	одразу	одра́зу	відразу	adverb	at once	understand	read	101	A2	115.8		одразу#1		SUM-20	ULIF
+88	спробувати	спробувати	спро́бувати		verb pf	to try	understand	read	111	A2	88.8		спробувати#1		SUM-20	ULIF
+89	світ	світ	світ		noun m	world	use	read	90 93 108	A1	578.0		світ#1	всесвіт	ULIF	ULIF
+89	частина	частина	части́на		noun f	part	use	read	90 93 108	A1	574.9		частина#1		SUM-20	ULIF
+89	Європа	Європа	Євро́па		noun f	Europe	use	read	90 93 108	A1	274.1		європа#1		proper name	ULIF
+89	Азія	Азія	А́зія		noun f	Asia	use	read	90 93 108	A1	25.3		азія#1		proper name	ULIF
+89	Африка	Африка	А́фрика		noun f	Africa	use	read	90 93 108	A1	25.8		африка#1		proper name	ULIF
+89	Іспанія	Іспанія	Іспа́нія		noun f	Spain	use	read	90 93 108	-	49.1		іспанія#1		proper name	ULIF
+89	Італія	Італія	Іта́лія		noun f	Italy	use	read	90 93 108	-	73.7		італія#1		proper name	ULIF
+89	північ	північ	пі́вніч		noun f	north; midnight	use	read	90 93 108	A1	50.9		північ#1	частина світу	ULIF	ULIF
+89	південь	південь	пі́вдень		noun m	south; midday	use	read	90 93 108	A1	68.7		південь#1	частина світу	ULIF	ULIF
+89	захід	захід	за́хід		noun m	west	use	read	90 93 108	A2	478.7		захід#3	сторона світу	ULIF	ULIF
+89	схід	схід	схід		noun m	east	use	read	90 93 108	A1	135.4		схід#2	сторона світу; частина обрію; час появи небесного світила на горизонті; здатність тіста підніматися; проростання	ULIF	ULIF
+89	Австралія	Австралія	Австра́лія		noun f	Australia	understand	read	101	A1	24.9		австралія#1		proper name	ULIF
+89	Антарктида	Антарктида	Антаркти́да		noun f	Antarctica	understand	read	111	A1	2.5		антарктида#1		proper name	ULIF
+89	Туреччина	Туреччина	Туре́ччина		noun f	Turkey	understand	read	114	-	91.8		туреччина#1		proper name	ULIF
+89	Японія	Японія	Япо́нія		noun f	Japan	understand	read	94	-	41.9		японія#1		proper name	ULIF
+89	острів	острів	о́стрів		noun m	island	understand	read	91	A2	68.4		острів#2		SUM-20	ULIF
+89	океан	океан	океа́н		noun m	ocean	understand	read	96	A2	29.4		океан#1		SUM-20	ULIF
+90	замок	замок	за́мок		noun m	castle	use	read	91 93 105 113	A2	46.7		замок#2	будівля	ULIF	ULIF
+90	пам'ятник	пам'ятник	па́м'ятник		noun m	monument	use	read	91 93 106 110	A2	61.7		пам'ятник#2		VTS	ULIF
+90	палац	палац	пала́ц		noun m	palace	use	read	91 93 105 113	B1	47.5		палац#1		SUM-20	ULIF
+90	сувенір	сувенір	сувені́р		noun m	souvenir	use	read	91 93 105 113	A2	4.7		сувенір#1		SUM-20	ULIF
+90	відвідати	відвідати	відві́дати		verb pf	to visit	use	read	91 93 105 113	A2	58.4		відвідати#1		SUM-20	ULIF
+90	туристичний	туристичний	туристи́чний		adjective	tourist (adjective)	use	read	91 93 105 113	A2	31.5		туристичний#1		SUM-20	ULIF
+90	історичний	історичний	істори́чний		adjective	historic	use	read	91 93 105 113	A2	136.1		історичний#1		VTS	ULIF
+90	гід	гід	гід		noun m	guide	use	read	91 93 105 113	A2	3.1		гід#1		SUM-20	ULIF
+90	вежа	вежа	ве́жа		noun f	tower	use	read	91 93 106 110	B2	20.6		вежа#1		SUM-20	ULIF
+90	краєвид	краєвид	краєви́д		noun m	landscape; view	use	read	91 93 112	B1	8.9		краєвид#1		SUM-20	ULIF
+90	прекрасний	прекрасний	прекра́сний		adjective	beautiful; lovely	use	read	92 93 95	A2	40.7		прекрасний#1		SUM-20	ULIF
+90	пам'ятка	пам'ятка	па́м'ятка		noun f	place of interest; monument	understand	read	91	B1	39.4		пам'ятка#1		VTS	ULIF
+90	фортеця	фортеця	форте́ця		noun f	fortress	understand	read	91	B1	17.4		фортеця#1		SUM-20	ULIF
+90	оглянути	оглянути	огля́нути		verb pf	to look round; to examine	understand	read	91	B1	19.2		оглянути#1		SUM-20	ULIF
+90	легенда	легенда	леге́нда		noun f	legend	understand	read	94	A2	21.9		легенда#1	оповідання	ULIF	ULIF
+90	враження	враження	вра́ження		noun n	impression	understand	read	96	B1	58.2		враження#1	те, що залишається у свідомості від пережитого; . вплив чого-небудь на когось; думка, уявлення, що складається внаслідок знайомства, зіткнення з ким- або чим-небудь	ULIF	ULIF
+91	гора	гора	гора́		noun f	mountain	use	read	92 93 112	A1	98.3		гора#2		SUM-20	ULIF
+91	ліс	ліс	ліс		noun m	forest	use	read	92 93 112	A1	114.6		ліс#2		SUM-20	ULIF
+91	озеро	озеро	о́зеро		noun n	lake	use	read	92 93 112	A2	36.5		озеро#3		SUM-20	ULIF
+91	річка	річка	рі́чка		noun f	river	use	read	92 93 112	A1	81.4		річка#1		SUM-20	ULIF
+91	край	край	край		noun m	edge; land	use	read	92 93 112	B1	109.8		край#1	кінець; місцевість, країна; шматок - розм.	ULIF	ULIF
+91	природа	природа	приро́да		noun f	nature	use	read	92 93 112	A1	77.7		природа#1		SUM-20	ULIF
+91	берег	берег	бе́рег		noun m	shore; bank	use	read	92 93 112	A2	91.1		берег#3		SUM-20	ULIF
+91	поле	поле	по́ле		noun n	field	use	read	92 93 112	A2	141.6		поле#2		SUM-20	ULIF
+91	небо	небо	не́бо		noun n	sky	use	read	92 93 112	A1	97.7		небо#1		SUM-20	ULIF
+91	рюкзак	рюкзак	рюкза́к		noun m	backpack	use	read	93 94 98	A2	7.4		рюкзак#1		SUM-20	ULIF
+91	земля	земля	земля́		noun f	earth; ground; land	use	read	92 93 112	A1	391.9		земля#2	верхній шар земної кори; речовина; суша	ULIF	ULIF
+91	намет	намет	наме́т		noun m	tent	understand	read	96	B1	19.8		намет#1		SUM-20	ULIF
+91	багаття	багаття	бага́ття		noun n	campfire	understand	read	111	B2	8.1		багаття#1		SUM-20	ULIF
+91	стежка	стежка	сте́жка		noun f	path	understand	read	114	B1	19.4		стежка#1		SUM-20	ULIF
+91	глибокий	глибокий	глибо́кий		adjective	deep	understand	read	97	A2	62.1		глибокий#1		SUM-20	ULIF
+91	зірка	зірка	зі́рка		noun f	star	understand	read	111	A2	71.7		зірка#2		VTS	ULIF
+91	хвиля	хвиля	хви́ля		noun f	wave	understand	read	114	B1	83.9		хвиля#1	водяний вал	ULIF	ULIF
+92	листівка	листівка	листі́вка		noun f	postcard; greeting card	use	read	93 94 113	A1	16.4		листівка#3		SUM-20	ULIF
+92	вітання	вітання	віта́ння		noun n	greeting; congratulations	use	read	93 94 98 108	A2	9.3		вітання#1		SUM-20	ULIF
+92	гарно	гарно	га́рно		adverb	beautifully; nicely	use	read	93 94 102 113	A1	24.2		гарно#1		SUM-20	ULIF
+92	обіймати	обіймати	обійма́ти	обнімати	verb impf	to hug	use	read	93 94 102 113	B1	26.7		обіймати#1		SUM-20	ULIF
+92	сумувати	сумувати	сумува́ти		verb impf	to miss; to be sad	use	read	93 94 102 113	B1	10.0		сумувати#1		SUM-20	ULIF
+92	далекий	далекий	дале́кий		adjective	distant; far-away	use	read	93 95 97 112	A2	53.8		далекий#1		VTS	ULIF
+92	теплий	теплий	те́плий		adjective	warm	use	read	93 95 97 112	A1	58.1		теплий#1		SUM-20	ULIF
+92	місцевий	місцевий	місце́вий		adjective	local	use	read	93 94 106 112	A2	422.7		місцевий#1		SUM-20	ULIF
+92	найкращий	найкращий	найкра́щий		adjective	best	use	read	93 95 97 112	A1	117.3		найкращий#1		SUM-20	ULIF
+92	пригода	пригода	приго́да		noun f	adventure	use	read	93 94 105 113	B1	45.5		пригода#1		SUM-20	ULIF
+92	подякувати	подякувати	подя́кувати		verb pf	to thank (once)	use	read	93 94 96	A2	34.9		подякувати#1		SUM-20	ULIF
+92	цілувати	цілувати	цілува́ти		verb impf	to kiss	understand	read	94	A2	12.4		цілувати#1		SUM-20	ULIF
+92	надсилати	надсилати	надсила́ти		verb impf	to send (often)	understand	read	94	A2	15.6		надсилати#1		SUM-20	ULIF
+92	щиро	щиро	щи́ро		adverb	sincerely	understand	read	94	A2	34.1		щиро#1		SUM-20	ULIF
+92	незабаром	незабаром	незаба́ром		adverb	soon; before long	understand	read	96	B1	51.6		незабаром#1		SUM-20	ULIF
+92	мандрівник	мандрівник	мандрівни́к	мандрівниця	noun m	traveller	understand	read	94	B1	11.6		мандрівник#1		SUM-20	ULIF
+94	одяг	одяг	о́дяг		noun m	clothes	use	read	95 100 109	A1	69.4		одяг#1		SUM-20	ULIF
+94	сорочка	сорочка	соро́чка		noun f	shirt	use	read	95 100 109	A1	28.1		сорочка#1		SUM-20	ULIF
+94	сукня	сукня	су́кня		noun f	dress	use	read	95 100 109	A1	24.4		сукня#1		SUM-20	ULIF
+94	штани	штани	штани́		noun pl	trousers	use	read	95 100 109	A1	16.6		штани#1		SUM-20	ULIF
+94	светр	светр	светр		noun m	sweater	use	read	95 100 109	A1	4.3		светр#1		SUM-20	ULIF
+94	спідниця	спідниця	спідни́ця		noun f	skirt	use	read	95 100 109	A1	8.8		спідниця#1		SUM-20	ULIF
+94	футболка	футболка	футбо́лка		noun f	T-shirt	use	read	95 100 109	A1	10.1		футболка#1		SUM-20	ULIF
+94	взуття	взуття	взуття́		noun n	shoes; footwear	use	read	95 100 109	A1	17.8		взуття#1		SUM-20	ULIF
+94	шапка	шапка	ша́пка		noun f	winter hat; cap	use	read	95 100 109	A1	17.6		шапка#1		SUM-20	ULIF
+94	сірий	сірий	сі́рий		adjective	grey	use	read	95 99 100	A1	38.7		сірий#1		SUM-20	ULIF
+94	коричневий	коричневий	кори́чневий		adjective	brown	use	read	95 99 100	A1	5.8		коричневий#1		SUM-20	ULIF
+94	пальто	пальто	пальто́		noun n	coat	understand	read	95	A1	9.2		пальто#1		SUM-20	ULIF
+94	костюм	костюм	костю́м		noun m	suit; costume	understand	read	95	A1	29.2		костюм#1		SUM-20	ULIF
+94	вишиванка	вишиванка	вишива́нка		noun f	embroidered shirt	understand	read	95	A1	9.4		вишиванка#1		SUM-20	ULIF
+94	блакитний	блакитний	блаки́тний		adjective	light blue	understand	read	95	A1	21.7		блакитний#2		SUM-20	ULIF
+94	рожевий	рожевий	роже́вий		adjective	pink	understand	read	95	A2	15.4		рожевий#1		SUM-20	ULIF
+94	шарф	шарф	шарф		noun m	scarf	understand	read	95	A1	2.5		шарф#1		SUM-20	ULIF
+95	куртка	куртка	ку́ртка		noun f	jacket	use	read	99 100 109	A1	11.7		куртка#1		SUM-20	ULIF
+95	джинси	джинси	джи́нси		noun pl	jeans	use	read	99 100 109	A1	6.2		джинси#1		SUM-20	ULIF
+95	розмір	розмір	ро́змір		noun m	size	use	read	99 100 109	A1	169.0		розмір#1		SUM-20	ULIF
+95	вибрати	вибрати	ви́брати		verb pf	to choose	use	read	96 100 103	A2	35.3		вибрати#1		SUM-20	ULIF
+95	краще	краще	кра́ще		adverb	better	use	read	96 100 102	A2	143.6		краще#1		SUM-20	ULIF
+95	приміряти	приміряти	примі́ряти		verb pf	to try on	use	read	99 100 109	-	2.9		приміряти#1		SUM-20	ULIF
+95	личити	личити	ли́чити		verb impf	to suit (clothes)	use	read	99 100 109	-	4.3		личити#1		SUM-20	ULIF
+95	черевик	черевик	череви́к		noun m	shoe; boot	use	read	99 100 109	A2	13.7		черевик#1		SUM-20	ULIF
+95	кросівка	кросівка	кросі́вка		noun f	trainer; sports shoe	use	read	99 100 109	B1	3.5		кросівка#1		SUM-20	ULIF
+95	радити	радити	ра́дити		verb impf	to advise	use	read	96 100 103	B1	36.1		радити#1		SUM-20	ULIF
+95	модний	модний	мо́дний		adjective	fashionable	use	read	99 100 109	B1	12.7		модний#1		SUM-20	ULIF
+95	рекомендувати	рекомендувати	рекомендува́ти		verb impf/pf	to recommend	understand	read	96	A2	43.0		рекомендувати#1		SUM-20	ULIF
+95	якість	якість	я́кість		noun f	quality	understand	read	96	B1	131.1		якість#1		SUM-20	ULIF
+95	вибір	вибір	ви́бір		noun m	choice	understand	read	96	B1	83.4		вибір#1		SUM-20	ULIF
+95	шкіряний	шкіряний	шкіряни́й		adjective	leather	understand	read	99	B1	9.9		шкіряний#1		SUM-20	ULIF
+95	чобіт	чобіт	чо́біт		noun m	high boot	understand	read	99	A2	17.3		чобіт#1		SUM-20	ULIF
+96	мило	мило	ми́ло		noun n	soap	use	read	97 100 103	A2	11.5		мило#1		SUM-20	ULIF
+96	шампунь	шампунь	шампу́нь		noun m	shampoo	use	read	97 100 103	A2	1.5		шампунь#1		SUM-20	ULIF
+96	зубний	зубний	зубни́й		adjective	tooth; dental	use	read	97 100 103	A2	4.2		зубний#1		VTS	ULIF
+96	паста	паста	па́ста		noun f	paste; зубна паста = toothpaste	use	read	97 100 103	A1	5.0		паста#1		SUM-20	ULIF
+96	щітка	щітка	щі́тка		noun f	brush	use	read	97 100 103	A2	3.5		щітка#1		SUM-20	ULIF
+96	крем	крем	крем		noun m	cream (for skin, in cakes)	use	read	97 100 103	A2	6.1		крем#1		SUM-20	ULIF
+96	зуб	зуб	зуб		noun m	tooth	use	read	97 100 101	A1	44.9		зуб#1		VTS	ULIF
+96	знижка	знижка	зни́жка		noun f	discount	use	read	97 100 103	A2	17.1		знижка#1		VTS	ULIF
+96	акція	акція	а́кція		noun f	special offer	use	read	97 100 103	A2	191.1	VERIFY: ULIF glosses only "action"; the shop sense "special offer" needs a source	акція#2	дія	ULIF	ULIF
+96	безкоштовно	безкоштовно	безкошто́вно		adverb	free of charge	use	read	97 100 103	A2	21.3		безкоштовно#1		SUM-20	ULIF
+96	реклама	реклама	рекла́ма		noun f	advertisement	use	read	97 100 103	A2	42.7		реклама#2	об'ява, повідомлення	ULIF	ULIF
+96	засіб	засіб	за́сіб		noun m	means; product (for cleaning, for care)	understand	read	97	B1	246.4		засіб#1		VTS	ULIF
+96	гігієна	гігієна	гігіє́на		noun f	hygiene	understand	read	111	-	7.8		гігієна#1		SUM-20	ULIF
+96	цінник	цінник	цінни́к		noun m	price tag	understand	read	97	-	1.6		цінник#1		SUM-20	ULIF
+96	вивіска	вивіска	ви́віска		noun f	shop sign	understand	read	114	B2	6.4		вивіска#1		SUM-20	ULIF
+96	туалетний	туалетний	туале́тний		adjective	toilet (adjective)	understand	read	101	A2	3.1		туалетний#1		SUM-20	ULIF
+97	потрібний	потрібний	потрі́бний		adjective	needed; Мені потрібен… = I need…	use	read	98 100 102	B1	190.6		потрібний#1		SUM-20	ULIF
+97	сумка	сумка	су́мка		noun f	bag; handbag	use	read	98 100 105	A1	16.0		сумка#2		SUM-20	ULIF
+97	ножиці	ножиці	но́жиці		noun pl	scissors	use	read	98 100 105	A2	3.1		ножиці#1		SUM-20	ULIF
+97	папір	папір	папі́р		noun m	paper	use	read	98 100 105	A1	75.7		папір#1	матеріал	ULIF	ULIF
+97	блокнот	блокнот	блокно́т		noun m	notepad	use	read	98 100 105	A2	3.2		блокнот#1		SUM-20	ULIF
+97	гаманець	гаманець	гамане́ць		noun m	wallet; purse	use	read	98 100 105	A2	10.2		гаманець#1		SUM-20	ULIF
+97	ноутбук	ноутбук	ноутбу́к		noun m	laptop	use	read	98 100 105	A2	8.3		ноутбук#1		SUM-20	ULIF
+97	окуляри	окуляри	окуля́ри		noun pl	glasses	use	read	98 100 105	A1	16.8		окуляри#1		SUM-20	ULIF
+97	навушники	навушник	наву́шники		noun pl	headphones	use	read	98 100 105	-	4.7		навушник#1		VTS	ULIF
+97	клей	клей	клей		noun m	glue	use	read	98 100 105	B1	2.6		клей#1		SUM-20	ULIF
+97	штука	штука	шту́ка		noun f	piece; item	use	read	98 100 103	B1	23.3		штука#1	одиниця рахунку; шматок; непочатий сувій матерії; взагалі яка-небудь річ, явище, обставина; витівка - розм.	ULIF	ULIF
+97	канцелярський	канцелярський	канцеля́рський		adjective	stationery; office (adjective)	understand	read	98	-	1.9		канцелярський#1		VTS	ULIF
+97	тека	тека	те́ка		noun f	folder	understand	read	98	-	2.8		тека#1		SUM-20	ULIF
+97	лінійка	лінійка	ліні́йка		noun f	ruler; line	understand	read	98	A2	6.4		лінійка#2	риска; планка; стрій в одну шеренгу	ULIF	ULIF
+97	фарба	фарба	фа́рба		noun f	paint	understand	read	98	A2	18.2		фарба#1		SUM-20	ULIF
+97	батарейка	батарейка	батаре́йка		noun f	battery	understand	read	98	-	2.5		батарейка#1		SUM-20	ULIF
+97	пристрій	пристрій	при́стрій		noun m	device	understand	read	114	-	45.3		пристрій#1		SUM-20	ULIF
+98	подарунок	подарунок	подару́нок		noun m	present	use	read	99 100 108	A1	45.7		подарунок#1		SUM-20	ULIF
+98	для	для	для		preposition	for	use	read	99 100 101	A1	3235.9		для#1		VTS	ULIF
+98	від	від	від		preposition	from (somebody); against (medicine)	use	read	99 100 101 103	A1	2805.4		від#1		SUM-20	ULIF
+98	дарувати	дарувати	дарува́ти		verb impf/pf	to give as a present	use	read	99 100 108	A1	22.6		дарувати#1		VTS	ULIF
+98	подарувати	подарувати	подарува́ти		verb pf	to give as a present (once)	use	read	99 100 108	A1	34.2		подарувати#1		SUM-20	ULIF
+98	букет	букет	буке́т		noun m	bunch of flowers	use	read	99 100 108	A2	7.4		букет#1		SUM-20	ULIF
+98	сюрприз	сюрприз	сюрпри́з		noun m	surprise	use	read	99 100 108	A2	11.0		сюрприз#1		SUM-20	ULIF
+98	дорослий	дорослий	доро́слий		noun m	adult; grown-up	use	read	99 100 113	A2	58.8		дорослий#1		VTS	ULIF
+98	особливий	особливий	особли́вий		adjective	special	use	read	99 100 112	A2	131.1		особливий#1		SUM-20	ULIF
+98	прикраса	прикраса	прикра́са		noun f	decoration; piece of jewellery	use	read	99 100 109	B1	14.6		прикраса#1		SUM-20	ULIF
+98	думка	думка	ду́мка		noun f	thought; opinion	use	read	99 100 106	A2	426.6		думка#2		VTS	ULIF
+98	парфуми	парфум	парфу́ми		noun pl	perfume	understand	read	99	A2	4.2		парфуми#1		SUM-20	ULIF
+98	золотий	золотий	золоти́й		adjective	gold; golden	understand	read	99	A2	88.0		золотий#1		VTS	ULIF
+98	срібний	срібний	срі́бний		adjective	silver	understand	read	99	B1	26.4		срібний#1		SUM-20	ULIF
+98	лялька	лялька	ля́лька		noun f	doll	understand	read	111	A2	12.2		лялька#1		SUM-20	ULIF
+98	намисто	намисто	нами́сто		noun n	necklace	understand	read	99	A2	4.4		намисто#1		SUM-20	ULIF
+99	замалий	замалий	замали́й		adjective	too small	use	read	100 101 109	A2	1.8		замалий#1		VTS	ULIF
+99	завеликий	завеликий	завели́кий		adjective	too big	use	read	100 101 109	B1	2.3		завеликий#1		VTS	ULIF
+99	більший	більший	бі́льший		adjective	bigger	use	read	100 101 112	A2	145.2		більший#1	від: вели́кий	ULIF	ULIF
+99	менший	менший	ме́нший		adjective	smaller	use	read	100 101 112	A2	62.7		менший#1		SUM-20	ULIF
+99	середній	середній	сере́дній		adjective	middle; medium	use	read	100 101 112	A1	188.2		середній#1		SUM-20	ULIF
+99	занадто	занадто	зана́дто		adverb	too (much)	use	read	100 101 102	B1	39.8		занадто#1		VTS	ULIF
+99	підходити	підходити	підхо́дити		verb impf	to suit; to come up to	use	read	100 101 109	B1	41.8		підходити#1		SUM-20	ULIF
+99	порада	порада	пора́да		noun f	advice	use	read	100 101 106	A2	36.3		порада#1		SUM-20	ULIF
+99	замінити	замінити	заміни́ти		verb pf	to replace	use	read	100 101 103	B1	40.7		замінити#1		VTS	ULIF
+99	товар	товар	това́р		noun m	goods; item for sale	use	read	100 101 103	B1	137.1		товар#1	продукт для обміну	ULIF	ULIF
+99	кишеня	кишеня	кише́ня		noun f	pocket	use	read	100 101 109	A2	40.4		кишеня#1		SUM-20	ULIF
+99	гарантія	гарантія	гара́нтія		noun f	guarantee	understand	read	100	-	57.3		гарантія#1		SUM-20	ULIF
+99	консультант	консультант	консульта́нт	консультантка	noun m	adviser; shop consultant	understand	read	100	B2	8.0		консультант#1		SUM-20	ULIF
+99	рукав	рукав	рука́в		noun m	sleeve	understand	read	100	-	13.3		рукав#1		SUM-20	ULIF
+99	скарга	скарга	ска́рга		noun f	complaint	understand	read	100	B1	52.8		скарга#2		SUM-20	ULIF
+99	тісний	тісний	тісни́й		adjective	tight	understand	read	101	-	20.9		тісний#1		SUM-20	ULIF
+99	дірка	дірка	ді́рка		noun f	hole	understand	read	101	-	10.5		дірка#1		VTS	ULIF
+101	боліти	боліти	болі́ти		verb impf	to hurt	use	read	102 103 107	A1	20.3		боліти#1	спричиняти відчуття болю	ULIF	ULIF
+101	голова	голова	голова́		noun f	head	use	read	102 103 107	A1	1043.5		голова#1	частина тіла; орган мислення - перен.	ULIF	ULIF
+101	живіт	живіт	живі́т		noun m	stomach; belly	use	read	102 103 107	A1	20.7		живіт#1		VTS	ULIF
+101	рука	рука	рука́		noun f	hand; arm	use	read	102 103 107	A1	511.5		рука#1		SUM-20	ULIF
+101	нога	нога	нога́		noun f	leg; foot	use	read	102 103 107	A1	175.0		нога#1		SUM-20	ULIF
+101	спина	спина	спи́на		noun f	back	use	read	102 103 107	A1	55.0		спина#1		SUM-20	ULIF
+101	горло	горло	го́рло		noun n	throat	use	read	102 103 107	A1	19.1		горло#1		SUM-20	ULIF
+101	вухо	вухо	ву́хо		noun n	ear	use	read	102 103 107	A1	44.5		вухо#1		SUM-20	ULIF
+101	ніс	ніс	ніс		noun m	nose	use	read	102 103 107	A1	47.8		ніс#1		SUM-20	ULIF
+101	серце	серце	се́рце		noun n	heart	use	read	102 103 107	A1	155.3		серце#1		SUM-20	ULIF
+101	палець	палець	па́лець		noun m	finger; toe	use	read	102 103 107	A2	69.9		палець#1		SUM-20	ULIF
+101	тіло	тіло	ті́ло		noun n	body	understand	read	102	A1	171.8		тіло#1		SUM-20	ULIF
+101	рот	рот	рот		noun m	mouth	understand	read	102	A2	42.2		рот#1	частина тіла	ULIF	ULIF
+101	шия	шия	ши́я		noun f	neck	understand	read	102	A2	33.1		шия#2		SUM-20	ULIF
+101	коліно	коліно	колі́но		noun n	knee	understand	read	114	A2	38.6		коліно#1		SUM-20	ULIF
+101	плече	плече	плече́		noun n	shoulder	understand	read	111	A2	80.3		плече#1		SUM-20	ULIF
+101	язик	язик	язи́к		noun m	tongue	understand	read	114	A2	27.7		язик#1		SUM-20	ULIF
+102	почуватися	почуватися	почува́тися		verb impf	to feel	use	read	103 104 107	A2	29.6		почуватися#1		SUM-20	ULIF
+102	хворий	хворий	хво́рий		adjective	ill; sick	use	read	103 104 107	A1	101.2		хворий#1	нездоровий	ULIF	ULIF
+102	захворіти	захворіти	захворі́ти		verb pf	to fall ill	use	read	103 104 107	A2	21.4		захворіти#1		VTS	ULIF
+102	температура	температура	температу́ра		noun f	temperature	use	read	103 104 107	A1	126.5		температура#1		SUM-20	ULIF
+102	нежить	нежить	не́жить		noun m	runny nose	use	read	103 104 107	A2	2.0		нежить#1		SUM-20	ULIF
+102	здоров'я	здоров'я	здоро́в'я		noun n	health; Бажаю здоров'я! = I wish you good health!	use	read	103 107 109	A1	222.5		здоров'я#1		VTS	ULIF
+102	слабкий	слабкий	слабки́й		adjective	weak	use	read	103 107 112	B1	29.0		слабкий#1		SUM-20	ULIF
+102	впасти	впасти	впа́сти		verb pf	to fall	use	read	104 107 113	A2	84.0		впасти#1	від: па́дати	ULIF	ULIF
+102	сон	сон	сон		noun m	sleep; dream	use	read	103 104 107	A2	70.9		сон#1	сновидіння	ULIF	ULIF
+102	хвороба	хвороба	хворо́ба		noun f	illness	use	read	103 104 107	A2	92.2		хвороба#1		SUM-20	ULIF
+102	травма	травма	тра́вма		noun f	injury	use	read	103 104 107	B1	59.1		травма#1		SUM-20	ULIF
+102	застуда	застуда	засту́да		noun f	a cold	understand	read	111	A2	4.0		застуда#1		VTS	ULIF
+102	грип	грип	грип		noun m	flu	understand	read	114	A2	24.4		грип#1		VTS	ULIF
+102	алергія	алергія	алергі́я		noun f	allergy	understand	read	111	A1	3.8		алергія#1		SUM-20	ULIF
+102	самопочуття	самопочуття	самопочуття́		noun n	how one feels	understand	read	114	B2	6.0		самопочуття#1		SUM-20	ULIF
+102	стан	стан	стан		noun m	state; condition	understand	read	111	B1	409.9		стан#3	обставини, становище; ситуація; сукупність ознак, рис, що характеризують предмет, явище, людину; самопочуття; настрій; режим, розпорядок державного, суспільного життя, який встановлює влада	ULIF	ULIF
+103	аптека	аптека	апте́ка		noun f	pharmacy	use	read	104 105 107	A1	17.7		аптека#1		SUM-20	ULIF
+103	ліки	ліки	лі́ки		noun pl	medicine	use	read	104 105 107	A1	46.0		ліки#1		SUM-20	ULIF
+103	кашель	кашель	ка́шель		noun m	cough	use	read	104 105 107	A2	6.0		кашель#1		SUM-20	ULIF
+103	таблетка	таблетка	табле́тка		noun f	tablet; pill	use	read	104 105 107	A2	6.7		таблетка#1		SUM-20	ULIF
+103	приймати	приймати	прийма́ти		verb impf	to take (medicine); to receive	use	read	104 105 107	A1	118.2		приймати#1		SUM-20	ULIF
+103	проти	проти	про́ти		preposition	against	use	read	104 107 109	A2	526.2		проти#1		SUM-20	ULIF
+103	рецепт	рецепт	реце́пт		noun m	prescription; recipe	use	read	104 105 107	A1	21.8		рецепт#1		SUM-20	ULIF
+103	пластир	пластир	пла́стир		noun m	plaster	use	read	104 105 107	-	1.0		пластир#1		SUM-20	ULIF
+103	вітамін	вітамін	вітамі́н		noun m	vitamin	use	read	104 105 107	A2	13.5		вітамін#1		SUM-20	ULIF
+103	аптекар	аптекар	апте́кар	аптекарка	noun m	pharmacist	use	read	104 105 107	A2	1.5		аптекар#1		SUM-20	ULIF
+103	перед	перед	пе́ред		preposition	before; in front of	use	read	104 107 108	A2	439.1		перед#2		SUM-20	ULIF
+103	сироп	сироп	сиро́п		noun m	syrup	understand	read	104	A2	2.6		сироп#1		SUM-20	ULIF
+103	крапля	крапля	кра́пля		noun f	drop	understand	read	104	B1	14.0		крапля#2		SUM-20	ULIF
+103	термометр	термометр	термо́метр		noun m	thermometer	understand	read	111	-	6.6		термометр#1		SUM-20	ULIF
+103	бинт	бинт	бинт		noun m	bandage	understand	read	114	-	2.1		бинт#1		SUM-20	ULIF
+103	інструкція	інструкція	інстру́кція		noun f	instructions	understand	read	111	B1	17.9		інструкція#1		VTS	ULIF
+103	тричі	тричі	три́чі		adverb	three times	understand	read	114	B1	21.8		тричі#1		SUM-20	ULIF
+104	пацієнт	пацієнт	паціє́нт	пацієнтка	noun m	patient	use	read	105 106 107	A1	82.1		пацієнт#1		SUM-20	ULIF
+104	лікувати	лікувати	лікува́ти		verb impf	to treat	use	read	105 106 107	A2	17.3		лікувати#1		SUM-20	ULIF
+104	дихати	дихати	ди́хати		verb impf	to breathe	use	read	105 106 107	B1	21.8		дихати#1		VTS	ULIF
+104	медсестра	медсестра	медсестра́	медбрат	noun f	nurse	use	read	105 106 107	A1	10.7		медсестра#1		SUM-20	ULIF
+104	більше	більше	бі́льше		adverb	more	use	read	105 107 108	A1	871.5		більше#1		SUM-20	ULIF
+104	менше	менше	ме́нше		adverb	less	use	read	105 107 109	A1	204.0		менше#1		SUM-20	ULIF
+104	серйозно	серйозно	серйо́зно		adverb	seriously	use	read	105 107 108	A2	34.5		серйозно#1		SUM-20	ULIF
+104	спокійно	спокійно	спокі́йно		adverb	calmly; quietly	use	read	105 107 109	A2	51.9		спокійно#1		SUM-20	ULIF
+104	кров	кров	кров		noun f	blood	use	read	105 106 107	A2	109.6		кров#1		SUM-20	ULIF
+104	поліклініка	поліклініка	поліклі́ніка		noun f	outpatient clinic	use	read	105 106 107	A2	10.8		поліклініка#1		SUM-20	ULIF
+104	записатися	записатися	записа́тися		verb pf	to make an appointment; to sign up	use	read	105 107 108	B1	16.7		записатися#1		VTS	ULIF
+104	аналіз	аналіз	ана́ліз		noun m	test; analysis	understand	read	114	B1	99.6		аналіз#1		SUM-20	ULIF
+104	діагноз	діагноз	діа́гноз		noun m	diagnosis	understand	read	111	B1	19.9		діагноз#1		VTS	ULIF
+104	лікування	лікування	лікува́ння		noun n	treatment	understand	read	114	A2	78.6		лікування#1		SUM-20	ULIF
+104	глибоко	глибоко	глибо́ко		adverb	deeply	understand	read	111	B1	30.4		глибоко#1		SUM-20	ULIF
+104	тиск	тиск	тиск		noun m	pressure	understand	read	114	B1	82.6		тиск#1		SUM-20	ULIF
+105	допомога	допомога	допомо́га		noun f	help; швидка допомога = ambulance	use	read	106 107 108	A1	508.5		допомога#1	сприяння, підтримка	ULIF	ULIF
+105	поліція	поліція	полі́ція		noun f	police	use	read	106 107 108	A2	337.6		поліція#1		SUM-20	ULIF
+105	швидка	швидка	швидка́		noun f	ambulance	use	read	106 107 108	A2	12.6		швидка#1	швидка медична допомога	ULIF	ULIF
+105	загубити	загубити	загуби́ти		verb pf	to lose	use	read	106 107 108	A2	7.3		загубити#1		VTS	ULIF
+105	терміново	терміново	терміно́во		adverb	urgently	use	read	106 107 108	A2	17.4		терміново#1		SUM-20	ULIF
+105	пожежа	пожежа	поже́жа		noun f	fire (in a building)	use	read	106 107 108	A2	120.0		пожежа#2		SUM-20	ULIF
+105	аварія	аварія	ава́рія		noun f	accident; breakdown	use	read	106 107 108	B1	59.2		аварія#1		SUM-20	ULIF
+105	рятувати	рятувати	рятува́ти		verb impf	to save; Рятуйте! = Help!	use	read	106 107 108	B1	24.2		рятувати#1		SUM-20	ULIF
+105	викликати	викликати	виклика́ти		verb impf	to call (a doctor, a taxi)	use	read	106 107 108	A2	162.0		викликати#2		SUM-20	ULIF
+105	статися	статися	ста́тися		verb pf	to happen; Що сталося? = What happened?	use	read	106 107 108	A2	255.7		статися#1	траплятися	ULIF	ULIF
+105	тривога	тривога	триво́га		noun f	alarm; alert; anxiety	use	read	106 107 108	-	36.8		тривога#1		SUM-20	ULIF
+105	вкрасти	вкрасти	вкра́сти	украсти	verb pf	to steal	understand	read	114	-	17.9		вкрасти#1		SUM-20	ULIF
+105	поліцейський	поліцейський	поліце́йський	поліцейська	noun m	police officer	understand	read	114	A2	108.5	VERIFY: VESUM marks it as not recommended, but it is the word in Ukrainian law and PULS lists it at A2; "поліціянт" is the alternative	поліцейський#1		VTS	ULIF
+105	злодій	злодій	зло́дій	злодійка	noun m	thief	understand	read	114	-	19.3		злодій#1		VTS	ULIF
+105	укриття	укриття	укриття́		noun n	shelter	understand	read	114	-	22.3		укриття#1		SUM-20	ULIF
+105	служба	служба	слу́жба		noun f	service	understand	read	114	B1	381.2		служба#1		SUM-20	ULIF
+105	пожежник	пожежник	поже́жник	пожежниця	noun m	firefighter	understand	read	114	A2	9.1		пожежник#1		SUM-20	ULIF
+106	заборонено	заборонити	заборо́нено		predicative	it is forbidden	use	read	107 108 109	A2	73.9		заборонено#1		VTS	ULIF
+106	дозволено	дозволити	дозво́лено		predicative	it is allowed	use	read	107 108 109	A2	185.8		дозволити#1		VTS	ULIF
+106	кричати	кричати	крича́ти		verb impf	to shout	use	read	107 110 113	A2	45.5		кричати#1		SUM-20	ULIF
+106	заважати	заважати	заважа́ти		verb impf	to disturb	use	read	107 110 113	B2	35.1		заважати#1	перешкоджати	ULIF	ULIF
+106	мовчати	мовчати	мовча́ти		verb impf	to be silent	use	read	107 110 113	B1	49.6		мовчати#1		SUM-20	ULIF
+106	знак	знак	знак		noun m	sign	use	read	107 110 112	A2	88.7		знак#1	мітка, позначка, марка, літера, значок, сигнал	ULIF	ULIF
+106	вимкнути	вимкнути	ви́мкнути		verb pf	to switch off	use	read	107 110 113	B1	8.8		вимкнути#2	перервати роботу	ULIF	ULIF
+106	увімкнути	увімкнути	увімкну́ти	ввімкнути	verb pf	to switch on	use	read	107 110 113	B2	9.9		увімкнути#1		SUM-20	ULIF
+106	відчиняти	відчиняти	відчиня́ти		verb impf	to open (a door, a window)	use	read	107 110 113	B1	6.3		відчиняти#1		SUM-20	ULIF
+106	зачиняти	зачиняти	зачиня́ти		verb impf	to close (a door, a window)	use	read	107 110 113	B1	2.8		зачиняти#1		VTS	ULIF
+106	небезпечно	небезпечно	небезпе́чно		adverb	dangerous; it is dangerous	use	read	107 108 109	A2	12.2		небезпечно#1		SUM-20	ULIF
+106	торкатися	торкатися	торка́тися		verb impf	to touch	understand	read	107	-	15.9		торкатися#1		SUM-20	ULIF
+106	шуміти	шуміти	шумі́ти		verb impf	to make a noise	understand	read	107	-	6.3		шуміти#2	утворювати шум тощо	ULIF	ULIF
+106	смітити	смітити	сміти́ти		verb impf	to drop litter	understand	read	107	-	0.7		смітити#1		SUM-20	ULIF
+106	штраф	штраф	штраф		noun m	fine; penalty	understand	read	107	A2	58.6		штраф#1		SUM-20	ULIF
+106	паркувати	паркувати	паркува́ти		verb impf	to park	understand	read	114	-	0.8		паркувати#1		VTS	ULIF
+108	свято	свято	свя́то		noun n	holiday; celebration	use	read	109 110 111	A1	117.4		свято#1		SUM-20	ULIF
+108	Різдво	різдво	Різдво́		noun n	Christmas	use	read	109 110 111	A1	24.3		різдво#1		SUM-20	ULIF
+108	Великдень	великдень	Вели́кдень		noun m	Easter	use	read	109 110 111	A1	14.0		великдень#1		SUM-20	ULIF
+108	колядка	колядка	коля́дка		noun f	Christmas carol	use	read	109 110 111	A2	4.3		колядка#1		SUM-20	ULIF
+108	традиція	традиція	тради́ція		noun f	tradition	use	read	109 110 111	A1	74.5		традиція#1		SUM-20	ULIF
+108	святкувати	святкувати	святкува́ти		verb impf	to celebrate	use	read	109 110 111	A1	22.5		святкувати#1		SUM-20	ULIF
+108	незалежність	незалежність	незале́жність		noun f	independence	use	read	109 110 111	A2	109.5		незалежність#1		SUM-20	ULIF
+108	ялинка	ялинка	яли́нка		noun f	Christmas tree; fir tree	use	read	109 110 111	A2	17.9		ялинка#1		SUM-20	ULIF
+108	прикрашати	прикрашати	прикраша́ти		verb impf	to decorate	use	read	109 110 111	A2	8.4		прикрашати#1		SUM-20	ULIF
+108	прапор	прапор	пра́пор		noun m	flag	use	read	109 111 112	A1	65.2		прапор#1		SUM-20	ULIF
+108	писанка	писанка	пи́санка		noun f	painted Easter egg	use	read	109 110 111	A2	5.3		писанка#2		SUM-20	ULIF
+108	державний	державний	держа́вний		adjective	state (adjective)	understand	read	111	A2	852.8		державний#1		VTS	ULIF
+108	релігійний	релігійний	релігі́йний		adjective	religious	understand	read	111	B1	53.4		релігійний#1		SUM-20	ULIF
+108	звичай	звичай	зви́чай		noun m	custom	understand	read	111	B1	29.8		звичай#1		SUM-20	ULIF
+108	паска	паска	па́ска		noun f	Easter bread	understand	read	111	A2	2.3		паска#2	здобний хліб	ULIF	ULIF
+108	кутя	кутя	кутя́		noun f	kutia (Christmas wheat dish)	understand	read	111	B1	2.7		кутя#1		SUM-20	ULIF
+108	символ	символ	си́мвол		noun m	symbol	understand	read	111	A1	41.6		символ#1		SUM-20	ULIF
+109	вітати	вітати	віта́ти		verb impf	to congratulate; to greet; Вітаю! = Congratulations!	use	read	110 111 112	A1	41.3		вітати#1		SUM-20	ULIF
+109	бажати	бажати	бажа́ти		verb impf	to wish	use	read	110 111 112	A1	56.4		бажати#1		SUM-20	ULIF
+109	щастя	щастя	ща́стя		noun n	happiness; luck	use	read	110 111 112	A1	82.7		щастя#2		SUM-20	ULIF
+109	успіх	успіх	у́спіх		noun m	success	use	read	110 111 112	A2	98.8		успіх#1		SUM-20	ULIF
+109	весілля	весілля	весі́лля		noun n	wedding	use	read	110 111 112	A2	29.8		весілля#1	обряд одруження	ULIF	ULIF
+109	любов	любов	любо́в		noun f	love	use	read	110 111 113	A1	81.8		любов#2		SUM-20	ULIF
+109	мир	мир	мир		noun m	peace	use	read	110 111 112	B1	85.8		мир#2	відсутність ворожнечі, війни	ULIF	ULIF
+109	радість	радість	ра́дість		noun f	joy	use	read	110 111 113	A2	50.8		радість#1		SUM-20	ULIF
+109	наречений	наречений	нарече́ний	наречена	noun m	bridegroom; bride	use	read	110 111 114	B1	10.8		наречений#3	майбутній чоловік	ULIF	ULIF
+109	щастити	щастити	щасти́ти		verb impf	to be lucky; Щасти! = Good luck!	use	read	110 111 114	B1	6.8		щастити#1	ітися на щастя, на успіх кому-небудь; удаватися, везти	ULIF	ULIF
+109	привітати	привітати	привіта́ти		verb pf	to congratulate; to greet (once)	use	read	110 111 112	A2	31.7		привітати#1		SUM-20	ULIF
+109	кохання	кохання	коха́ння		noun n	love (between partners)	understand	read	111	A2	40.2		кохання#1		SUM-20	ULIF
+109	ювілей	ювілей	ювіле́й		noun m	anniversary	understand	read	111	B1	13.9		ювілей#1		SUM-20	ULIF
+109	тост	тост	тост		noun m	toast	understand	read	111	B1	2.8		тост#1		VTS	ULIF
+109	молодята	молодята	молодя́та		noun pl	newly-weds	understand	read	111	-	3.8		молодята#1		SUM-20	ULIF
+109	побажання	побажання	побажа́ння		noun n	wish (words)	understand	read	111	B1	11.9		побажання#1		SUM-20	ULIF
+110	запрошення	запрошення	запро́шення		noun n	invitation	use	read	111 112 113	A2	22.5		запрошення#1		VTS	ULIF
+110	запросити	запросити	запроси́ти		verb pf	to invite (once)	use	read	111 112 113	A1	51.1		запросити#1	просити прибути; пропонувати	ULIF	ULIF
+110	відбутися	відбутися	відбу́тися		verb pf	to take place	use	read	111 112 114	A2	376.5		відбутися#1	обмежитися чимось незначним; зазнати, перетерпіти менше ніж очікувалось; уникнути небажаного	ULIF	ULIF
+110	готуватися	готуватися	готува́тися		verb impf	to get ready; to prepare	use	read	111 112 113	A2	65.5		готуватися#1		SUM-20	ULIF
+110	святковий	святковий	святко́вий		adjective	festive	use	read	111 112 114	A2	27.5		святковий#1		SUM-20	ULIF
+110	подія	подія	поді́я		noun f	event	use	read	111 112 114	B1	284.4		подія#1		SUM-20	ULIF
+110	телефонувати	телефонувати	телефонува́ти		verb impf	to phone	use	read	111 112 113	A1	16.4		телефонувати#1		SUM-20	ULIF
+110	пригощати	пригощати	пригоща́ти		verb impf	to treat (to food)	use	read	111 112 114	B1	3.6		пригощати#1		SUM-20	ULIF
+110	організувати	організувати	організува́ти		verb pf	to organise	use	read	111 112 114	A2	62.0		організувати#1		SUM-20	ULIF
+110	шановний	шановний	шано́вний		adjective	dear; respected (in letters)	use	read	111 112 113	B1	204.1		шановний#1		SUM-20	ULIF
+110	веселитися	веселитися	весели́тися		verb impf	to have fun	use	read	111 112 114	-	2.9		веселитися#1		SUM-20	ULIF
+110	підтвердити	підтвердити	підтве́рдити		verb pf	to confirm	understand	read	111	-	110.0		підтвердити#1		SUM-20	ULIF
+110	відмовитися	відмовитися	відмо́витися		verb pf	to refuse; to decline	understand	read	111	B1	122.7		відмовитися#1		SUM-20	ULIF
+110	подяка	подяка	подя́ка		noun f	thanks (words)	understand	read	111	B2	17.8		подяка#1		SUM-20	ULIF
+110	кулька	кулька	ку́лька		noun f	balloon; small ball	understand	read	111	B1	8.0		кулька#1		SUM-20	ULIF
+110	урочистий	урочистий	урочи́стий		adjective	solemn; ceremonial	understand	read	111	-	25.3		урочистий#1		SUM-20	ULIF
+110	участь	участь	у́часть		noun f	participation	understand	read	111	B1	414.9		участь#1		SUM-20	ULIF
+112	мільйон	мільйон	мільйо́н		numeral	million	use	read	113 114 A2	A1	261.9		мільйон#1		SUM-20	ULIF
+112	пишатися	пишатися	пиша́тися		verb impf	to be proud	use	read	113 114 A2	B1	19.5		пишатися#1		SUM-20	ULIF
+112	батьківщина	батьківщина	батьківщи́на		noun f	homeland	use	read	113 114 A2	A2	91.5		батьківщина#3	країна, місце походження	ULIF	ULIF
+112	народ	народ	наро́д		noun m	people; nation	use	read	113 114 A2	A2	354.2		народ#1		SUM-20	ULIF
+112	багатий	багатий	бага́тий		adjective	rich	use	read	113 114 A2	A1	41.4		багатий#1		SUM-20	ULIF
+112	особливо	особливо	особли́во		adverb	especially	use	read	113 114 A2	A2	193.3		особливо#1		SUM-20	ULIF
+112	схожий	схожий	схо́жий		adjective	similar; alike	use	read	113 114 A2	A2	89.4		схожий#1	подібний	ULIF	ULIF
+112	різний	різний	рі́зний		adjective	different; various	use	read	113 114 A2	A1	395.9		різний#1		SUM-20	ULIF
+112	наприклад	наприклад	напри́клад		adverb	for example	use	read	113 114 A2	A1	219.2		наприклад#1		SUM-20	ULIF
+112	держава	держава	держа́ва		noun f	state; country	use	read	113 114 A2	A2	596.1		держава#2	апарат влади; країна; у назвах країн Держава: Держа́ва Бахре́йн	ULIF	ULIF
+112	кілька	кілька	кі́лька		numeral	several	use	read	113 114 A2	A2	468.8		кілька#2		SUM-20	ULIF
+112	населення	населення	насе́лення		noun n	population	understand	read	114 A2	B1	252.5		населення#1		SUM-20	ULIF
+112	територія	територія	терито́рія		noun f	territory	understand	read	114 A2	A1	534.5		територія#1		SUM-20	ULIF
+112	клімат	клімат	клі́мат		noun m	climate	understand	read	114 A2	B1	21.5		клімат#1		SUM-20	ULIF
+112	розташований	розташований	розташо́ваний		adjective	situated	understand	read	114 A2	A2	85.7		розташований#1		SUM-20	ULIF
+112	відрізнятися	відрізнятися	відрізня́тися		verb impf	to differ	understand	read	114 A2	B1	39.9		відрізнятися#1		SUM-20	ULIF
+112	вважати	вважати	вважа́ти		verb impf	to consider; to think	understand	read	114 A2	B1	441.8		вважати#1		SUM-20	ULIF
+113	розказати	розказати	розказа́ти		verb pf	to tell; Розкажи про себе = Tell me about yourself	use	read	114 A2	A1	35.5		розказати#1		SUM-20	ULIF
+113	справжній	справжній	спра́вжній		adjective	real; true	use	read	114 A2	B1	141.2		справжній#1		SUM-20	ULIF
+113	навіть	навіть	на́віть		particle	even	use	read	114 A2	A2	693.1		навіть#1		SUM-20	ULIF
+113	дружба	дружба	дру́жба		noun f	friendship	use	read	114 A2	B1	29.8		дружба#2	стосунки	ULIF	ULIF
+113	досвід	досвід	до́свід		noun m	experience	use	read	114 A2	B1	135.3		досвід#1		VTS	ULIF
+113	вірити	вірити	ві́рити		verb impf	to believe	use	read	114 A2	A2	106.9		вірити#1		SUM-20	ULIF
+113	змінитися	змінитися	зміни́тися		verb pf	to change	use	read	114 A2	B1	71.9		змінитися#1		VTS	ULIF
+113	підтримувати	підтримувати	підтри́мувати		verb impf	to support	use	read	114 A2	-	152.4		підтримувати#1		SUM-20	ULIF
+113	запитання	запитання	запита́ння		noun n	question	use	read	114 A2	A1	137.1		запитання#1		VTS	ULIF
+113	тепер	тепер	тепе́р		adverb	now; these days	use	read	114 A2	A1	469.9		тепер#1		SUM-20	ULIF
+113	себе	себе	себе́		pronoun	oneself	use	read	114 A2	A2	1041.5		себе#1		SUM-20	ULIF
+113	лише	лише	лише́		particle	only	understand	read	114 A2	A2	792.5		лише#2		SUM-20	ULIF
+113	отже	отже	о́тже		conjunction	so; therefore	understand	read	114 A2	A2	155.2		отже#1		SUM-20	ULIF
+113	ділитися	ділитися	діли́тися		verb impf	to share	understand	read	114 A2	-	26.2		ділитися#1		VTS	ULIF
+113	успішно	успішно	успі́шно		adverb	successfully	understand	read	114 A2	-	38.0		успішно#1		SUM-20	ULIF
+113	по-перше	по-перше	по-пе́рше		adverb	firstly	understand	read	114 A2	A2	46.2		по-перше#1		SUM-20	ULIF
