@@ -112,7 +112,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 
 <!-- BEGIN GENERATED: catalogue families. Edit docs/knowledge/catalogue.yaml, then run python -m scripts.docs.catalogue readme -->
 
-116 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
+117 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
 
 ### Document families
 
@@ -168,6 +168,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `research-history` | doc_family | current | `docs/research/history/**` | Research and review documents for the HIST seminar history design, including independent checks of design versions against their cited passages. |
 | `research-dataset-notes` | doc_family | current | `docs/research/*` | Research notes, evidence records and decisions behind the Ukrainian dataset and open-model-data work, including the Literary Poltava candidate audit. |
 | `research-atlas-session-reports` | evidence | historical | `docs/research/2026-06-12-*.md`, `docs/research/atlas/**`, `docs/research/lexicon/**` | Dated June 2026 Atlas and lexicon run reports and a calque candidate list. |
+| `research-ideas` | doc_family | draft | `docs/research/ideas-*/**` | Feature proposals from dated ideas rounds (one folder per round), usually a note per author with a runnable prototype beside it; proposals awaiting a decision, not accepted designs. |
 | `research-retrieval-bakeoff` | evidence | current | `docs/research/retrieval-bakeoff-9233/**` | Query sets, judging rubric and phase-1 results of the #9233 retrieval bake-off (exact FTS versus lemma-aware FTS versus embedder and reranker). |
 | `references-reading-notes` | doc_family | current | `docs/references/*` | Reading notes and research surveys - UNLP 2025-2026 findings and a March 2026 lexical resource survey. |
 | `research-registry` | registry | current | `docs/references/research-registry.yaml`, `docs/references/research-registry-pilot.md`, `docs/references/research-digests/**` | ADR-011 Project Research Registry of actionable findings with hashed digests, plus its pilot decision; separate from this catalogue. |

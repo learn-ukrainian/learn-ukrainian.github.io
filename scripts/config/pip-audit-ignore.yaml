@@ -10,4 +10,10 @@
 #
 # Unsuppressed Critical or High vulnerabilities will fail the blocking gate.
 
-vulnerabilities: []
+vulnerabilities:
+  - id: CVE-2026-137940  # GHSA-rr9w-vmjp-9cg9
+    package: pillow
+    version: 13.0.0
+    status: upstream-unpatched
+    reason: "ImageMath not used (git grep finds no use)."
+    review_by: "2027-01-05"
