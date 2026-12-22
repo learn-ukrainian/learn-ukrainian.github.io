@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="uk" data-trail-post>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="noindex" />
+  <title>Стіни Софії · Ваше ім’я та голоси тисячоліття · Прототип Learn Ukrainian</title>
+  <style>
+    /* Exact Learn Ukrainian Trail Post design tokens (site/src/trail-post/shell/tokens.css) */
+    [data-trail-post] {
+      color-scheme: light;
+      --lu-bg: #faf5e8;
+      --lu-surface: #fffdf6;
+      --lu-surface-muted: #f3e7d2;
+      --lu-text: #123b35;
+      --lu-text-muted: #465e57;
+      --lu-primary: #a1341c;
+      --lu-on-primary: #fffdf6;
+      --lu-ok: #13604f;
+      --lu-border: #616d61;
+      --tp-rule: #c9c3aa;
+      --tp-focus: #1146bf;
+      --tp-shadow: rgba(108, 72, 25, 0.12);
+      --tp-stamp-paper: #fff1cf;
+      --tp-stamp-ink: #472a23;
+      --tp-serif: Georgia, 'Times New Roman', serif;
+      --tp-sans: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    [data-trail-post][data-theme='dark'] {
+      color-scheme: dark;
+      --lu-bg: #10232b;
+      --lu-surface: #19333b;
+      --lu-surface-muted: #264550;
+      --lu-text: #fff2d6;
+      --lu-text-muted: #c0d4cd;
+      --lu-primary: #ffb886;
+      --lu-on-primary: #12222d;
+      --lu-ok: #a2e8c2;
+      --lu-border: #a3b8b2;
+      --tp-rule: #506364;
+      --tp-focus: #ffe343;
+      --tp-shadow: rgba(0, 0, 0, 0.35);
+      --tp-stamp-paper: #2f2a1f;
+      --tp-stamp-ink: #ffe8b8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--lu-bg);
+      color: var(--lu-text);
+      font: 1rem/1.6 var(--tp-sans);
+      overflow-x: hidden;
+    }
+    a { color: var(--lu-primary); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--tp-focus);
+      outline-offset: 2px;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+
+    /* Header */
+    .mast {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--lu-surface);
+      border-bottom: 1px solid var(--tp-rule);
+    }
+    .wrap {
+      max-width: 72rem;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+    .mast-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; min-height: 3.75rem; flex-wrap: wrap; padding-block: 0.4rem;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font: 700 1.05rem/1.2 var(--tp-serif);
+      text-decoration: none; color: var(--lu-text);
+    }
+    .brand-mark {
+      width: 1.5rem; height: 1.5rem; color: var(--lu-primary); flex-shrink: 0;
+    }
+    .mast-tools { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .tool-btn {
+      min-height: 44px; padding: 0.35rem 0.8rem;
+      border: 1px solid var(--lu-border); border-radius: 0.45rem;
+      background: var(--lu-surface); color: var(--lu-text);
+      font-size: 0.88rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .tool-btn[aria-pressed='true'] {
+      background: var(--lu-primary); color: var(--lu-on-primary); border-color: var(--lu-primary);
+    }
+    .proto-pill {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      padding: 0.2rem 0.55rem; border-radius: 999px;
+      background: var(--tp-stamp-paper); color: var(--tp-stamp-ink);
+      border: 1px solid var(--tp-rule);
+    }
+
+    /* Hero */
+    .entrance {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: clamp(1.25rem, 4vw, 3rem);
+      align-items: start;
+      padding-block: clamp(1.5rem, 4vw, 2.75rem);
+      border-bottom: 3px double var(--tp-rule);
+    }
+    h1 {
+      margin: 0;
+      font: 700 clamp(2.1rem, 5.2vw, 3.6rem)/1.06 var(--tp-serif);
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0.85rem 0 0;
+      font: 400 1.12rem/1.5 var(--tp-serif);
+      color: var(--lu-text);
+    }
+    .credit-box {
+      margin: 1rem 0 0;
+      padding: 0.85rem 1rem;
+      background: var(--lu-surface);
+      border: 1px solid var(--tp-rule);
+      border-left: 4px solid var(--lu-primary);
+      border-radius: 0.45rem;
+      font-size: 0.92rem;
+    }
+    .credit-box a { font-weight: 700; }
+    .search-card {
+      background: var(--lu-surface);
+      border: 1px solid var(--tp-rule);
+      border-radius: 0.65rem;
+      padding: clamp(1rem, 2.5vw, 1.4rem);
+      box-shadow: 0 2px 10px var(--tp-shadow);
+    }
+    .search-card label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+    .search-row { display: flex; gap: 0.55rem; }
+    .search-row input {
+      flex: 1; min-width: 0; min-height: 48px;
+      padding: 0.45rem 0.85rem;
+      font: 1.15rem var(--tp-serif);
+      color: var(--lu-text); background: var(--lu-bg);
+      border: 2px solid var(--lu-border); border-radius: 0.45rem;
+    }
+    .btn-primary {
+      min-height: 48px; padding: 0.5rem 1.2rem;
+      background: var(--lu-primary); color: var(--lu-on-primary);
+      border: 2px solid var(--lu-primary); border-radius: 0.45rem;
+      font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .btn-secondary {
+      min-height: 44px; padding: 0.4rem 0.95rem;
+      background: var(--lu-surface); color: var(--lu-text);
+      border: 1px solid var(--lu-border); border-radius: 0.45rem;
+      font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .btn-secondary:hover, .chip:hover { border-color: var(--lu-primary); color: var(--lu-primary); }
+    .privacy-note {
+      margin: 0.65rem 0 0; font-size: 0.88rem; color: var(--lu-text-muted);
+    }
+    .chip-list {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      list-style: none; padding: 0; margin: 0.85rem 0 0;
+    }
+    .chip {
+      min-height: 44px; padding: 0.3rem 0.85rem;
+      border: 1px solid var(--lu-border); border-radius: 999px;
+      background: var(--lu-surface); color: var(--lu-text);
+      font-size: 0.92rem; font-weight: 600;
+    }
+    .chip[aria-pressed='true'], .chip.active {
+      background: var(--lu-primary); color: var(--lu-on-primary); border-color: var(--lu-primary);
+    }
+
+    /* Mode Tabs */
+    .mode-bar {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      padding-block: 1.1rem 0.9rem;
+      border-bottom: 1px solid var(--tp-rule);
+    }
+    .mode-tab {
+      min-height: 46px; padding: 0.45rem 1.05rem;
+      border: 1px solid var(--lu-border); border-radius: 0.5rem;
+      background: var(--lu-surface); color: var(--lu-text);
+      font-weight: 700; font-size: 0.96rem;
+    }
+    .mode-tab[aria-selected='true'] {
+      background: var(--lu-primary); color: var(--lu-on-primary); border-color: var(--lu-primary);
+    }
+
+    /* Panels & Cards */
+    section.panel { padding-block: 1.5rem 2rem; }
+    h2 {
+      margin: 0 0 0.65rem;
+      font: 700 clamp(1.45rem, 3vw, 2.05rem)/1.2 var(--tp-serif);
+    }
+    h3 {
+      margin: 0 0 0.45rem;
+      font: 700 1.12rem/1.3 var(--tp-serif);
+    }
+    .result-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem;
+    }
+    .result-head h2 { margin: 0; }
+    .pager { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .pager button {
+      min-width: 44px; min-height: 44px;
+      border: 1px solid var(--lu-border); border-radius: 999px;
+      background: var(--lu-surface); font-size: 1.05rem; font-weight: 700;
+    }
+    .inscription-card {
+      background: var(--lu-surface);
+      border: 1px solid var(--tp-rule);
+      border-radius: 0.7rem;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      box-shadow: 0 2px 12px var(--tp-shadow);
+    }
+    .card-actions {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;
+      margin-bottom: 1.1rem;
+    }
+    .pair-hint {
+      margin: 0 0 1rem; padding: 0.7rem 0.95rem;
+      background: var(--lu-surface-muted); border-radius: 0.5rem;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
+      font-size: 0.94rem;
+    }
+    .layer-grid {
+      display: grid; gap: 0.85rem; margin-bottom: 1rem;
+    }
+    .layer {
+      padding: 0.85rem 1rem;
+      background: var(--lu-bg);
+      border: 1px solid var(--tp-rule);
+      border-radius: 0.5rem;
+    }
+    .layer-label {
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--lu-text-muted); margin: 0 0 0.25rem;
+    }
+    .reading-text {
+      margin: 0; font: 400 clamp(1.2rem, 2.6vw, 1.55rem)/1.4 var(--tp-serif);
+      overflow-wrap: anywhere;
+    }
+    .translation-text { margin: 0; font-size: 1.12rem; line-height: 1.5; }
+    .meta-dl {
+      display: flex; flex-wrap: wrap; gap: 0.8rem 2rem;
+      margin: 1rem 0; padding-block: 0.8rem;
+      border-block: 1px solid var(--tp-rule);
+    }
+    .meta-dl dt { font-size: 0.85rem; color: var(--lu-text-muted); }
+    .meta-dl dd { margin: 0; font: 700 1.15rem/1.3 var(--tp-serif); }
+
+    /* Living Language Bridge */
+    .bridge-box {
+      border-left: 5px solid var(--lu-ok);
+      background: var(--lu-surface-muted);
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 0.95rem 1.1rem;
+      margin: 1rem 0;
+    }
+    .bridge-pair {
+      margin: 0 0 0.4rem;
+      font: 700 clamp(1.35rem, 4vw, 1.95rem)/1.2 var(--tp-serif);
+      color: var(--lu-ok);
+    }
+    .atlas-row {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+      margin-top: 0.75rem;
+    }
+    .atlas-pill {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 0.25rem 0.75rem; border-radius: 999px;
+      border: 1px solid var(--lu-border); background: var(--lu-surface);
+      font-size: 0.9rem; font-weight: 600; text-decoration: none;
+    }
+
+    /* Media */
+    .pictures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 1rem; margin-top: 1.1rem;
+    }
+    figure { margin: 0; }
+    .pictures img {
+      display: block; width: 100%; max-height: 24rem;
+      object-fit: contain; background: var(--lu-surface-muted); border-radius: 0.45rem;
+    }
+    .pictures .dark-bg img { background: #0d1114; padding: 0.65rem; }
+    figcaption { margin-top: 0.35rem; font-size: 0.86rem; color: var(--lu-text-muted); }
+    .broken-img {
+      margin: 0; padding: 1.25rem; background: var(--lu-surface-muted);
+      border-radius: 0.45rem; font-size: 0.92rem;
+    }
+    details.commentary {
+      margin-top: 0.9rem; padding: 0.75rem 0.95rem;
+      background: var(--lu-bg); border: 1px solid var(--tp-rule); border-radius: 0.5rem;
+    }
+    details.commentary summary { font-weight: 700; min-height: 36px; display: flex; align-items: center; }
+
+    /* Curated Voices Grid */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+      gap: 0.85rem; margin-bottom: 1.25rem;
+    }
+    .voice-card {
+      text-align: start; width: 100%; min-height: 48px;
+      padding: 0.9rem 1rem;
+      background: var(--lu-surface); border: 1px solid var(--tp-rule);
+      border-radius: 0.55rem; display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .voice-card[aria-pressed='true'] {
+      border: 2px solid var(--lu-primary); background: var(--lu-surface-muted);
+    }
+    .voice-tag {
+      font-size: 0.78rem; font-weight: 700; color: var(--lu-primary); text-transform: uppercase;
+    }
+    .voice-title { font: 700 1.04rem/1.3 var(--tp-serif); }
+    .voice-desc { font-size: 0.88rem; color: var(--lu-text-muted); }
+
+    /* Explorer Controls */
+    .filter-block {
+      background: var(--lu-surface); border: 1px solid var(--tp-rule);
+      border-radius: 0.6rem; padding: 1rem; margin-bottom: 1rem;
+      display: grid; gap: 0.9rem;
+    }
+    .filter-group-label {
+      font-size: 0.84rem; font-weight: 700; color: var(--lu-text-muted);
+      margin: 0 0 0.4rem;
+    }
+    .explore-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+      gap: 0.9rem;
+    }
+    .mini-card {
+      background: var(--lu-surface); border: 1px solid var(--tp-rule);
+      border-radius: 0.55rem; padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .mini-meta { font-size: 0.84rem; color: var(--lu-text-muted); }
+
+    /* Notice / Outage States */
+    .notice-box {
+      background: var(--lu-surface);
+      border: 2px solid var(--lu-primary);
+      border-radius: 0.65rem;
+      padding: 1.25rem;
+      margin-block: 1rem;
+    }
+    .notice-muted {
+      background: var(--lu-surface-muted);
+      border: 1px solid var(--tp-rule);
+      border-radius: 0.6rem;
+      padding: 1.1rem;
+      margin-block: 1rem;
+    }
+    .p9-note {
+      margin: 0.75rem 0 0; padding: 0.75rem 0.95rem;
+      background: var(--tp-stamp-paper); color: var(--tp-stamp-ink);
+      border-radius: 0.45rem; font-size: 0.9rem;
+    }
+
+    /* Women & Offline Reference & Credits */
+    .band-section {
+      margin-top: 2.25rem; padding-top: 1.75rem;
+      border-top: 3px double var(--tp-rule);
+    }
+    .women-grid, .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+      gap: 0.85rem; margin-top: 1rem;
+    }
+    .women-item, .grammar-card {
+      background: var(--lu-surface); border: 1px solid var(--tp-rule);
+      border-radius: 0.55rem; padding: 0.9rem 1rem;
+    }
+    .women-item button {
+      width: 100%; min-height: 46px; display: flex; justify-content: space-between;
+      align-items: center; gap: 0.5rem; background: none; border: none; padding: 0;
+      text-align: start;
+    }
+    .women-item b { font: 700 1.12rem var(--tp-serif); color: var(--lu-primary); }
+    .women-snippet { margin: 0.5rem 0 0; font-size: 0.94rem; }
+    .ref-table {
+      width: 100%; border-collapse: collapse; margin-top: 0.75rem;
+      background: var(--lu-surface); border: 1px solid var(--tp-rule);
+      font-size: 0.94rem;
+    }
+    .ref-table th, .ref-table td {
+      padding: 0.55rem 0.7rem; text-align: start; border-bottom: 1px solid var(--tp-rule);
+    }
+    .ref-table th { background: var(--lu-surface-muted); font-weight: 700; }
+    .table-scroll { overflow-x: auto; }
+
+    footer.site-footer {
+      margin-top: 2.5rem; padding-block: 1.5rem 2.5rem;
+      border-top: 1px solid var(--tp-rule);
+      font-size: 0.9rem; color: var(--lu-text-muted);
+    }
+
+    @media (max-width: 760px) {
+      .mast { position: static; }
+      .entrance { grid-template-columns: minmax(0, 1fr); }
+      .search-row { flex-direction: column; }
+      .search-row button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-bar">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5">
+          <polygon points="32,6 58,32 32,58 6,32" />
+          <polygon points="32,18 46,32 32,46 18,32" fill="currentColor" />
+        </svg>
+        <span>Стіни Софії · Learn Ukrainian</span>
+      </a>
+      <div class="mast-tools">
+        <span class="proto-pill">Прототип · без збережених даних порталу</span>
+        <button id="sim-offline" class="tool-btn" type="button" aria-pressed="false">
+          Симулювати недоступність порталу
+        </button>
+        <button id="theme-toggle" class="tool-btn" type="button" aria-label="Перемкнути тему">
+          <span id="theme-label">Темна тема</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Hero + Name Search Entry -->
+    <div class="entrance">
+      <div>
+        <h1>Стіни Софії: ваше ім’я та голоси тисячоліття</h1>
+        <p class="lead">
+          Століттями люди залишали на тиньку Софії Київської імена, молитви, угоди й абетки.
+          Знайдіть своє ім’я на стіні, перегляньте обрані голоси або дослідіть написи за століттями й мовами.
+        </p>
+        <p class="credit-box">
+          Усі написи, фото, прориси й переклади завантажуються наживо з порталу
+          <a href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">«Написи Святої Софії» ↗</a>
+          (Національний заповідник «Софія Київська», Національний музей історії України та Гетеборзький університет).
+          Ми не зберігаємо копії їхньої бази — ця сторінка є дверима до порталу та нашого курсу української мови.
+        </p>
+      </div>
+
+      <div class="search-card">
+        <form id="name-form">
+          <label for="name-input">Введіть своє ім’я (українською або латиницею)</label>
+          <div class="search-row">
+            <input id="name-input" name="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Наприклад: Марко, Іван, Олена" value="Марко" required />
+            <button class="btn-primary" type="submit">Знайти</button>
+          </div>
+          <p class="privacy-note">
+            Ім’я, яке ви введете, передається напряму на портал «Написи Святої Софії»: саме він виконує пошук.
+            Посилання для поширення зберігає запит після <code>#</code> і не надсилається на наш сайт.
+          </p>
+        </form>
+        <ul class="chip-list" aria-label="Приклади імен">
+          <li><button type="button" class="chip" data-name="Марко">Марко</button></li>
+          <li><button type="button" class="chip" data-name="Іван">Іван</button></li>
+          <li><button type="button" class="chip" data-name="Олена">Олена</button></li>
+          <li><button type="button" class="chip" data-name="Борис">Борис</button></li>
+          <li><button type="button" class="chip" data-name="Володимир">Володимир</button></li>
+          <li><button type="button" class="chip" data-name="Анна">Анна</button></li>
+          <li><button type="button" class="chip" data-name="Роман">Роман</button></li>
+          <li><button type="button" class="chip" data-name="Василь">Василь</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-bar" role="tablist" aria-label="Режими сторінки">
+      <button id="tab-name" class="mode-tab" role="tab" aria-selected="true" aria-controls="panel-name" type="button">
+        1. Ваше ім’я на стіні
+      </button>
+      <button id="tab-voices" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-voices" type="button">
+        2. Обрані голоси (10 історій)
+      </button>
+      <button id="tab-explore" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-explore" type="button">
+        3. Століття, мови й жанри
+      </button>
+    </nav>
+
+    <p id="live-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <!-- PANEL 1: Name Search -->
+    <section id="panel-name" class="panel" role="tabpanel" aria-labelledby="tab-name">
+      <div id="name-wait" class="notice-muted" hidden>
+        <p><strong>Шукаємо на порталі «Написи Святої Софії»…</strong></p>
+        <p id="name-slow" hidden>Портал відповідає повільно. Зачекайте ще трохи або відкрийте пошук безпосередньо на <a href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">порталі ↗</a>.</p>
+      </div>
+
+      <div id="name-down" class="notice-box" hidden>
+        <h2>Портал «Написи Святої Софії» зараз не відповідає</h2>
+        <p>Ми не зберігаємо копії бази написів на нашому сайті, тому результати з’являться тут, щойно портал запрацює.</p>
+        <div class="card-actions">
+          <button id="name-retry" class="btn-primary" type="button">Спробувати ще раз</button>
+          <a class="btn-secondary" href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">Перейти на портал «Написи Святої Софії» ↗</a>
+          <a class="btn-secondary" href="#offline-bridge">Вивчати живі закінчення офлайн ↓</a>
+        </div>
+      </div>
+
+      <div id="name-missing" class="notice-muted" hidden>
+        <h2>Ми не знайшли імені «<span id="missing-typed"></span>»</h2>
+        <p>Ми шукаємо лише в тих написах, які дослідники вже прочитали й переклали. Тож це ім’я може бути на стінах собору, хоч у пошуку його немає.</p>
+        <div id="missing-alt-wrap" class="pair-hint" hidden></div>
+        <p><a href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">Перевірити самостійно на порталі «Написи Святої Софії» ↗</a></p>
+      </div>
+
+      <div id="name-found" hidden>
+        <div class="result-head">
+          <h2 id="name-heading"></h2>
+          <div class="pager">
+            <button id="btn-prev" type="button" aria-label="Попередній напис">←</button>
+            <span id="name-pos"></span>
+            <button id="btn-next" type="button" aria-label="Наступний напис">→</button>
+            <button id="btn-share" class="btn-secondary" type="button">Скопіювати посилання</button>
+          </div>
+        </div>
+        <div id="name-alt-wrap" class="pair-hint" hidden></div>
+        <div id="name-card-mount"></div>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <h3>Давні форми імен на стінах</h3>
+        <p class="privacy-note" style="margin-top:0;">Те саме ім’я в давніх написах часто мало церковну форму. Натисніть, щоб пошукати її на порталі:</p>
+        <ul class="chip-list" id="older-chips"></ul>
+      </div>
+    </section>
+
+    <!-- PANEL 2: Curated Voices (Integer Record IDs Only!) -->
+    <section id="panel-voices" class="panel" role="tabpanel" aria-labelledby="tab-voices" hidden>
+      <h2>Обрані голоси тисячоліття</h2>
+      <p class="privacy-note" style="margin-top:0;">
+        У нашому коді збережено лише 10 номерів записів і наші тематичні підписи. Текст, дата, фото, прорис і коментар кожного напису завантажуються наживо з порталу після вибору картки.
+      </p>
+      <div id="voices-grid" class="voices-grid"></div>
+      <div id="voice-wait" class="notice-muted" hidden>
+        <p><strong>Завантажуємо запис із порталу «Написи Святої Софії»…</strong></p>
+        <p id="voice-slow" hidden>Портал відповідає повільно. Зачекайте ще трохи.</p>
+      </div>
+      <div id="voice-down" class="notice-box" hidden>
+        <h3>Портал «Написи Святої Софії» зараз не відповідає</h3>
+        <p>Не вдалося завантажити цей запис наживо. Спробуйте ще раз або відкрийте його безпосередньо на порталі.</p>
+        <div class="card-actions">
+          <button id="voice-retry" class="btn-primary" type="button">Спробувати ще раз</button>
+          <a id="voice-portal-direct" class="btn-secondary" href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">Відкрити на порталі ↗</a>
+        </div>
+      </div>
+      <div id="voice-card-mount"></div>
+    </section>
+
+    <!-- PANEL 3: Century, Language & Genre Live Explorer -->
+    <section id="panel-explore" class="panel" role="tabpanel" aria-labelledby="tab-explore" hidden>
+      <h2>Стіни крізь століття, мови й жанри</h2>
+      <p class="privacy-note" style="margin-top:0;">
+        Живий запит до публічного REST API порталу (<code>/api/inscriptions/search/</code>). Кожен запис веде на свою сторінку на порталі «Написи Святої Софії».
+      </p>
+
+      <div class="filter-block">
+        <div>
+          <p class="filter-group-label">Мова напису на стіні</p>
+          <div id="lang-chips" class="chip-list" style="margin-top:0;"></div>
+        </div>
+        <div>
+          <p class="filter-group-label">Століття (за початком датування дослідників — дати на стінах є проміжками)</p>
+          <div id="century-chips" class="chip-list" style="margin-top:0;"></div>
+        </div>
+        <div>
+          <p class="filter-group-label">Жанр напису</p>
+          <div id="genre-chips" class="chip-list" style="margin-top:0;"></div>
+        </div>
+        <div class="p9-note" id="p9-language-note">
+          <strong>Історична довідка:</strong> у написах XI–XIII століть поєднуються книжна церковнослов’янська та жива <em>давньоруська мова</em> — мова Київської Русі (прикметник <em>руська</em> походить від Русі з центром у Києві, а не від сучасної Росії). У рубриці «Абетка» видно, як кияни вчилися писати кирилицею просто на тиньку — порівняйте з <a href="https://learn-ukrainian.github.io/a1/sounds-letters-and-hello/" target="_blank" rel="noopener noreferrer">уроком A1 про літери й звуки ↗</a>.
+        </div>
+      </div>
+
+      <div id="explore-wait" class="notice-muted" hidden>
+        <p><strong>Запитуємо добірку на порталі…</strong></p>
+        <p id="explore-slow" hidden>Портал відповідає повільно. Зачекайте ще трохи.</p>
+      </div>
+
+      <div id="explore-down" class="notice-box" hidden>
+        <h3>Портал «Написи Святої Софії» зараз не відповідає</h3>
+        <p>Живий огляд століть і мов недоступний без відповіді порталу.</p>
+        <div class="card-actions">
+          <button id="explore-retry" class="btn-primary" type="button">Спробувати ще раз</button>
+          <a class="btn-secondary" href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">Відкрити портал «Написи Святої Софії» ↗</a>
+        </div>
+      </div>
+
+      <div id="explore-results-wrap" hidden>
+        <div class="result-head">
+          <h3 id="explore-summary"></h3>
+          <div class="pager">
+            <button id="explore-prev" type="button" aria-label="Попередня сторінка">←</button>
+            <span id="explore-page"></span>
+            <button id="explore-next" type="button" aria-label="Наступна сторінка">→</button>
+          </div>
+        </div>
+        <div id="explore-list" class="explore-list"></div>
+      </div>
+
+      <div id="explore-detail-mount" style="margin-top:1.25rem;"></div>
+    </section>
+
+    <!-- Women on these walls (preserved & improved from PR #14240) -->
+    <section class="band-section" aria-labelledby="women-title">
+      <h2 id="women-title">Жінки на цих стінах</h2>
+      <p>
+        Їх мало: за нашим власним підрахунком за каталогом порталу в грудні 2026 року, жінок названо приблизно у трьох зі ста написів з іменами.
+        Перевірити повний каталог можна <a href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">у пошуку на порталі «Написи Святої Софії» ↗</a>.
+        Натисніть ім’я, щоб завантажити живий запис:
+      </p>
+      <div class="women-grid" id="women-grid"></div>
+    </section>
+
+    <!-- Always-available Offline / Learn Ukrainian Linguistic Bridge -->
+    <section id="offline-bridge" class="band-section" aria-labelledby="bridge-title">
+      <h2 id="bridge-title">Жива українська мова: від стін Софії до наших уроків</h2>
+      <p>
+        Цей розділ спирається лише на наші власні дані (перевірені за ВЕСУМ та УЛІФ) і працює навіть тоді, коли портал написів тимчасово недоступний або ви відкрили сторінку офлайн.
+      </p>
+
+      <div class="grammar-grid">
+        <article class="grammar-card">
+          <h3>Давальний відмінок: -ові / -еві</h3>
+          <p>
+            У київських написах XI–XIV століть після <em>рабу своєму</em> переважає закінчення <strong>-ови / -еви</strong>.
+            Сьогодні в українській мові це те саме живе закінчення <strong>-ові / -еві</strong>:
+            <strong>Марко́ві</strong>, <strong>Іва́нові</strong>, <strong>Петро́ві</strong>, <strong>Василе́ві</strong>, <strong>Фе́дорові</strong>, <strong>Бори́сові</strong>.
+          </p>
+          <p><a href="https://learn-ukrainian.github.io/a2/dative-nouns/" target="_blank" rel="noopener noreferrer">Урок A2: Давальний відмінок іменників ↗</a></p>
+        </article>
+
+        <article class="grammar-card">
+          <h3>Кличний відмінок: Го́споди, Іва́не, Оле́но</h3>
+          <p>
+            Сотні написів починаються зі звертання <strong>Го́споди</strong>. Кличний відмінок — жива норма української мови і через тисячу років:
+            <em>Марку́, Іва́не, Пе́тре, Оле́но, А́нно, грі́шнику</em>.
+          </p>
+          <p>
+            <a href="https://learn-ukrainian.github.io/a2/vocative-expanded/" target="_blank" rel="noopener noreferrer">Урок A2: Кличний відмінок ↗</a> ·
+            <a href="https://learn-ukrainian.github.io/b1/vocative-formal/" target="_blank" rel="noopener noreferrer">Урок B1 ↗</a>
+          </p>
+        </article>
+
+        <article class="grammar-card">
+          <h3>Читати історію та біографії</h3>
+          <p>
+            Ця сторінка відкриватиме урок історії <strong>«Стіни Софії говорять»</strong> (#14189, у підготовці).
+            Вже зараз можна прочитати нашу біографію тієї самої доби та потренувати слова в Атласі.
+          </p>
+          <p>
+            <a href="https://learn-ukrainian.github.io/bio/danylo-romanovych/" target="_blank" rel="noopener noreferrer">Данило Романович (XIII ст.) ↗</a> ·
+            <a href="https://learn-ukrainian.github.io/lexicon/" target="_blank" rel="noopener noreferrer">Атлас слів ↗</a> ·
+            <a href="https://learn-ukrainian.github.io/practice/" target="_blank" rel="noopener noreferrer">Практика ↗</a>
+          </p>
+        </article>
+      </div>
+
+      <div class="table-scroll" style="margin-top:1.1rem;">
+        <table class="ref-table">
+          <caption>Наші власні приклади відмінювання імен (наголоси й форми перевірено за УЛІФ і ВЕСУМ)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ім’я (називний)</th>
+              <th scope="col">Давальний (кому?)</th>
+              <th scope="col">Кличний (звертання)</th>
+              <th scope="col">Давня форма для пошуку</th>
+            </tr>
+          </thead>
+          <tbody id="ulif-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sources & Attribution -->
+    <section class="band-section" aria-labelledby="credits-title">
+      <h2 id="credits-title">Джерела та посилання на портал</h2>
+      <p>
+        Фото, прориси, прочитання, переклади й коментарі надходять наживо з порталу
+        <a href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">«Написи Святої Софії» ↗</a>
+        і належать його авторам. Прориси В’ячеслава Корнієнка мають ліцензію <strong>CC BY-NC</strong>.
+        Англійські переклади на порталі створено за допомогою штучного інтелекту (про це зазначено в документації порталу).
+        У себе ми жодних даних порталу не зберігаємо.
+      </p>
+      <p>
+        Дати визначили дослідники переважно за формою літер, тому це часові проміжки. Один напис може згадувати кількох людей, і не завжди його залишила названа особа. Згадки святих відфільтровуються автоматично, тому можливі неточності.
+      </p>
+      <p>
+        Як посилатися на портал:
+        <cite lang="en">Westin, J., Almevik, G., Bridge, T., Tomasini, M., Karimi, A., Green, A. &amp; Alfter, D. (2024). Saint Sophia’s Inscriptions. v.1.6, Gothenburg Research Infrastructure in Digital Humanities. <a href="https://saintsophia.dh.gu.se/" target="_blank" rel="noopener noreferrer">https://saintsophia.dh.gu.se/</a></cite>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    Прототип об’єднаної сторінки «Стіни Софії» · Learn Ukrainian · безкоштовний відкритий курс української мови.
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const PORTAL = 'https://saintsophia.dh.gu.se/';
+      const API = PORTAL + 'api/inscriptions/';
+      const SLOW_MS = 4000;
+      const TIMEOUT_MS = 20000;
+
+      // 100% OUR OWN DATA: zero portal text, dates, readings, translations, panels, or image URLs.
+      // Only integer record IDs (per operator decision 2026-12-22 12:33 UTC) + our own Ukrainian labels & lesson links.
+      const CURATED_VOICES = [
+        { id: 88,   tag: 'Право й угода',     title: 'Купівля землі на стіні собору', desc: 'Угода княгині перед священниками й свідками (урок #14189)', lesson: { label: 'Данило Романович (XIII ст.)', href: 'https://learn-ukrainian.github.io/bio/danylo-romanovych/' } },
+        { id: 1970, tag: 'Переписувач',       title: 'Молитва писати все добре',      desc: 'Прохання про вправну руку українською мовою',               lesson: { label: 'Слово «писати» в Атласі', href: 'https://learn-ukrainian.github.io/lexicon/%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B8/' } },
+        { id: 2318, tag: 'Жіночий голос',     title: 'Молитва Марії',                 desc: 'Коротке українське звернення на стіні храму',                lesson: { label: 'Кличний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/vocative-expanded/' } },
+        { id: 3226, tag: 'Повсякденне життя', title: 'Суперечка про межу',            desc: 'Жива розмовна українська XV століття',                       lesson: { label: 'Атлас слів', href: 'https://learn-ukrainian.github.io/lexicon/' } },
+        { id: 96,   tag: 'Живий давальний',   title: 'Молитва й підпис Войняти',      desc: 'Давальне закінчення на фресці святого Онуфрія',              lesson: { label: 'Давальний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/dative-nouns/' } },
+        { id: 1033, tag: 'Судова драма',      title: 'Справа Анни та Якова',          desc: 'Звернення в кличному відмінку про неправедний суд',          lesson: { label: 'Кличний відмінок (A2)', href: 'https://learn-ukrainian.github.io/a2/vocative-expanded/' } },
+        { id: 1387, tag: 'Багатомовний Київ', title: 'Вірменський мандрівник із Кафи', desc: 'Пам’ятний запис гостя з Криму в XVI столітті',              lesson: { label: 'Атлас слів', href: 'https://learn-ukrainian.github.io/lexicon/' } },
+        { id: 2781, tag: 'Слово про письмо',  title: '«Рука піде, а праця лишиться»', desc: 'Роздум про силу написаного слова на стіні',                  lesson: { label: 'Слово «рука» в Атласі', href: 'https://learn-ukrainian.github.io/lexicon/%D1%80%D1%83%D0%BA%D0%B0/' } },
+        { id: 53,   tag: 'Європейські гості', title: 'Запис 1643 року польською',     desc: 'Свідчення відкритого й багатомовного Києва XVII ст.',        lesson: { label: 'Іван Сірко (XVII ст.)', href: 'https://learn-ukrainian.github.io/bio/ivan-sirko/' } },
+        { id: 926,  tag: 'Датований запис',   title: 'Підпис Петра (XI століття)',    desc: 'Один із ранніх точно датованих підписів у соборі',           lesson: { label: 'Данило Романович (XIII ст.)', href: 'https://learn-ukrainian.github.io/bio/danylo-romanovych/' } },
+      ];
+
+      // Our own VESUM/ULIF-verified modern <-> older name equivalence table
+      const NAME_PAIRS = [
+        { modern: 'Іван',     older: 'Йоанн',   note: 'У перекладах порталу часто вжито давню форму «Йоанн»' },
+        { modern: 'Юрій',     older: 'Георгій', note: 'Давня церковна форма імені Юрій — Георгій' },
+        { modern: 'Степан',   older: 'Стефан',  note: 'Давня форма імені Степан — Стефан' },
+        { modern: 'Семен',    older: 'Симеон',  note: 'Давня форма імені Семен — Симеон' },
+        { modern: 'Федір',    older: 'Феодор',  note: 'Давня форма імені Федір — Феодор' },
+        { modern: 'Микола',   older: 'Миколай', note: 'Давня форма імені Микола — Миколай' },
+        { modern: 'Василь',   older: 'Василій', note: 'Давня форма імені Василь — Василій' },
+        { modern: 'Данило',   older: 'Даниїл',  note: 'Давня форма імені Данило — Даниїл' },
+        { modern: 'Ганна',    older: 'Анна',    note: 'У написах частіше трапляється форма «Анна»' },
+      ];
+
+      // Exact ULIF-verified paradigms (checked via query_ulif_records) for offline-capable Learn Ukrainian grammar table
+      const ULIF_NAMES_TABLE = [
+        { nom: 'Марко́',     dat: 'Марко́ві, Марку́',          voc: 'Марку́',     alt: '—' },
+        { nom: 'Іва́н',      dat: 'Іва́нові, Іва́ну',          voc: 'Іва́не',     alt: 'Йоанн / Іоанн' },
+        { nom: 'Петро́',     dat: 'Петро́ві, Петру́',          voc: 'Пе́тре',     alt: '—' },
+        { nom: 'Васи́ль',    dat: 'Василе́ві, Василю́',        voc: 'Васи́лю',    alt: 'Василій' },
+        { nom: 'Фе́дір',     dat: 'Фе́дорові, Фе́дору',        voc: 'Фе́доре',    alt: 'Феодор' },
+        { nom: 'Бори́с',     dat: 'Бори́сові, Бори́су',        voc: 'Бори́се',    alt: '—' },
+        { nom: 'Володи́мир', dat: 'Володи́мирові, Володи́миру', voc: 'Володи́мире', alt: '—' },
+        { nom: 'Рома́н',     dat: 'Рома́нові, Рома́ну',        voc: 'Рома́не',    alt: '—' },
+        { nom: 'Дани́ло',    dat: 'Дани́лові, Дани́лу',        voc: 'Дани́ло',    alt: 'Даниїл' },
+        { nom: 'Оле́на',     dat: 'Оле́ні',                   voc: 'Оле́но',     alt: '—' },
+        { nom: 'А́нна',      dat: 'А́нні',                    voc: 'А́нно',      alt: 'Ганна' },
+      ];
+
+      // Verified live HTTP-200 Learn Ukrainian Word Atlas links
+      const ATLAS_WORDS = [
+        { lemma: 'писа́ти',    slug: 'писати',    rx: /(?:^|[^\p{L}])писа[твлч]\p{L}*/iu },
+        { lemma: 'стіна́',     slug: 'стіна',     rx: /(?:^|[^\p{L}])стін[аиіуо]\p{L}*/iu },
+        { lemma: 'допомогти́', slug: 'допомогти', rx: /(?:^|[^\p{L}])(?:до)?помо[гж]\p{L}*/iu },
+        { lemma: 'ім’я́',      slug: 'ім-я',      rx: /(?:^|[^\p{L}])(?:ім[’']я|імен\p{L}*)/iu },
+        { lemma: 'рука́',      slug: 'рука',      rx: /(?:^|[^\p{L}])ру[кц][аиіуо]\p{L}*/iu },
+        { lemma: 'сло́во',     slug: 'слово',     rx: /(?:^|[^\p{L}])слов[оауі]\p{L}*/iu },
+        { lemma: 'син',       slug: 'син',       rx: /(?:^|[^\p{L}])син(?:[ауові]|ом)?(?![\p{L}])/iu },
+        { lemma: 'рік',       slug: 'рік',       rx: /(?:^|[^\p{L}])(?:рік|рок[уіа])\p{L}*/iu },
+        { lemma: 'день',      slug: 'день',      rx: /(?:^|[^\p{L}])(?:день|дн[яію])\p{L}*/iu },
+        { lemma: 'абе́тка',    slug: 'абетка',    rx: /(?:^|[^\p{L}])абетк\p{L}*/iu },
+        { lemma: 'лі́тера',    slug: 'літера',    rx: /(?:^|[^\p{L}])літер\p{L}*/iu },
+      ];
+
+      const EXPLORE_LANGS = [
+        { id: '',   label: 'Усі мови' },
+        { id: '5',  label: 'Українська' },
+        { id: '1',  label: 'Церковнослов’янська' },
+        { id: '4',  label: 'Польська' },
+        { id: '3',  label: 'Давньогрецька' },
+        { id: '2',  label: 'Латина' },
+        { id: '15', label: 'Вірменська' },
+        { id: '13', label: 'Змішана' },
+        { id: '16', label: 'Новогрецька' },
+      ];
+
+      const EXPLORE_CENTURIES = [
+        { id: '',          label: 'Усі століття', min: null, max: null },
+        { id: '11',        label: 'XI ст.',       min: 1000, max: 1099 },
+        { id: '12',        label: 'XII ст.',      min: 1100, max: 1199 },
+        { id: '13-14',     label: 'XIII–XIV ст.', min: 1200, max: 1399 },
+        { id: '15',        label: 'XV ст.',       min: 1400, max: 1499 },
+        { id: '16',        label: 'XVI ст.',      min: 1500, max: 1599 },
+        { id: '17',        label: 'XVII ст.',     min: 1600, max: 1699 },
+      ];
+
+      const EXPLORE_GENRES = [
+        { id: '',   label: 'Усі жанри' },
+        { id: '1',  label: 'Молитва' },
+        { id: '29', label: 'Пам’ятний запис' },
+        { id: '7',  label: 'Абетка' },
+        { id: '27', label: 'Підпис' },
+        { id: '31', label: 'Музичні ноти' },
+        { id: '16', label: 'Прокляття' },
+      ];
+
+      const WOMEN_NAMES = ['Олена', 'Марфа', 'Анна', 'Уляна'];
+
+      const LANG_TAGS = { chu: 'cu', ukr: 'uk', pol: 'pl', lat: 'la', grc: 'grc', deu: 'de', gre: 'el', mul: 'und' };
+      const HOLY_RX = /(?<!\p{L})(?:(?:св\.|свят\S*|апостол\S*|архангел\S*|пророк\S*|мученик\S*|saints?|st\.?|holy|martyrs?|apostles?|archangels?|prophets?)(?:\s+\S+\s+[{(]?(?:та|і|й|and)[})]?)?|день)\s*[{([]?\s*$/iu;
+
+      // State
+      let simulateOffline = false;
+      let activeMode = 'name';
+      let currentName = 'Марко';
+      let nameResults = [];
+      let nameIndex = 0;
+      let nameAbort = new AbortController();
+      let voiceAbort = new AbortController();
+      let exploreAbort = new AbortController();
+      let activeVoiceId = CURATED_VOICES[0].id;
+      let exploreState = { lang: '5', century: '', genre: '', offset: 0, limit: 6, count: 0 };
+      const memCache = new Map();
+
+      const $ = (id) => document.getElementById(id);
+
+      // Text & Name Matching helpers (incorporating PR #14240's tested matching rules)
+      function stripHtml(html) {
+        if (!html) return '';
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+      function oldLetters(value) {
+        return value.normalize('NFC').replace(/\ue026/g, 'Ѳ').replace(/\ue027/g, 'ѳ').replace(/\ue02f/g, 'ꙗ');
+      }
+      function tidyName(raw) {
+        const clean = raw
+          .normalize('NFD').replace(/\u0301/g, '').normalize('NFC')
+          .replace(/['ʼ`´]/g, '’').replace(/[^\p{L}’ -]/gu, '').trim().toLowerCase();
+        return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : '';
+      }
+      const isLatin = (name) => /\p{Script=Latin}/u.test(name);
+      function stems(name) {
+        if (isLatin(name)) return [name];
+        const stem = name.length > 3 ? name.replace(/[аеєиіїоуюяьй]$/, '') : name;
+        return [...new Set([stem, stem.replace(/і(?=[^аеєиіїоуюяьй]$)/, 'о')])];
+      }
+      const queryVariants = (name) => [...new Set(stems(name).flatMap((s) => [s, s.normalize('NFD')]))];
+
+      function matchesName(name, written) {
+        const text = (written || '').normalize('NFC');
+        const ending = isLatin(name) ? '' : '(?:[аяойьуюиії]|[оеє]м|[оеє]ю|[оеє]в[иі])?';
+        const rx = new RegExp(`(?<![\\p{L}’-])(?:${stems(name).join('|')})${ending}(?![\\p{L}’])`, 'gu');
+        return [...text.matchAll(rx)].some(({ index }) => !HOLY_RX.test(text.slice(0, index)));
+      }
+
+      function detectDative(rec, nameFilter) {
+        const wall = (rec.reading || '').replace(/[[\](){}<>?|/]/g, '')
+          .match(/раб\S*\s+(?:с?во[єеѥ]\S*|тво[єеѥ]\S*),?\s+([^\s.,]+)/i)?.[1] ?? '';
+        const modern = ((rec.translation || '').match(/рабу\s+(?:с?во|тво)\S+\s+(\p{Lu}\p{L}*[оеє]в[иі])(?!\p{L})/u)?.[1] ?? '').replace(/и$/, 'і');
+        if (!modern || wall.toLowerCase().replace(/^и|и$/g, 'і') !== modern.toLowerCase()) return null;
+        if (nameFilter && !isLatin(nameFilter) && !matchesName(nameFilter, modern)) return null;
+        return { wall, modern, suffix: '-' + modern.slice(-3) };
+      }
+
+      function detectVocative(rec) {
+        const text = (rec.translation || '').normalize('NFC');
+        if (/(?:^|[^\p{L}])Господи(?![\p{L}])/u.test(text)) {
+          return { form: 'Го́споди', note: 'Звертання «Го́споди» (від Госпо́дь) стоїть у кличному відмінку — сьомому відмінку української мови, живому до сьогодні.' };
+        }
+        if (/(?:^|[^\p{L}])грішниче(?![\p{L}])/iu.test(text)) {
+          return { form: 'грішниче → грі́шнику', note: 'Давній кличний відмінок із чергуванням к/ч; сьогодні в українській мові ми кажемо «грі́шнику» (і зберігаємо це чергування у «дру́же», «коза́че»).' };
+        }
+        return null;
+      }
+
+      function formatDates(first, last) {
+        if (first === null || first === undefined) return 'невідомо';
+        if (last === null || last === undefined || last < first || last > 2100) return `від ${first}`;
+        return first === last ? String(first) : `${first}–${last}`;
+      }
+
+      function pluralInscriptions(count) {
+        const form = new Intl.PluralRules('uk').select(count);
+        const word = form === 'one' ? 'напис' : form === 'few' ? 'написи' : 'написів';
+        return `${count} ${word}`;
+      }
+
+      function isUnsure(text) {
+        return /\(\?\)|\p{L}\s?\/\s?\p{L}/u.test(text || '');
+      }
+
+      function parseRecord(raw) {
+        const langUri = raw.language?.uniform_resource_identifier || '';
+        const iso = langUri.split('/').pop() || '';
+        const drawing = Array.isArray(raw.korniienko_image)
+          ? raw.korniienko_image.find((img) => img.type_of_image === 'Drawing')?.url
+          : undefined;
+        return {
+          id: raw.id,
+          title: raw.title || String(raw.id),
+          first: raw.min_year,
+          last: raw.max_year,
+          panel: raw.panel?.title || 'не вказано',
+          languageUk: raw.language?.text_ukr || raw.language?.text || 'не визначено',
+          languageTag: LANG_TAGS[iso] || 'und',
+          genres: (raw.genre || []).map((g) => g.text),
+          genresUk: (raw.genre || []).map((g) => g.text_ukr || g.text),
+          reading: oldLetters(stripHtml(raw.interpretative_edition) || stripHtml(raw.transcription)),
+          translation: stripHtml(raw.translation_ukr),
+          english: stripHtml(raw.translation_eng),
+          commentary: stripHtml(raw.comments_ukr),
+          photo: raw.inscription_iiif_url ? `${raw.inscription_iiif_url}900,/0/default.jpg` : '',
+          drawing,
+        };
+      }
+
+      async function portalFetchJson(url, signal) {
+        if (simulateOffline) throw new Error('Simulated offline');
+        if (memCache.has(url)) return memCache.get(url);
+        const res = await fetch(url, { signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        memCache.set(url, data);
+        return data;
+      }
+
+      async function queryPortalByName(name, signal) {
+        const variants = queryVariants(name);
+        const batches = await Promise.all(
+          variants.map((q) => portalFetchJson(`${API}search/?depth=1&limit=300&q=${encodeURIComponent(q)}`, signal))
+        );
+        const all = batches.flatMap((b) => (b.results || []).map(parseRecord));
+        const dedup = [...new Map(all.map((r) => [r.id, r])).values()];
+        const textOf = (r) => (isLatin(name) ? r.english : r.translation);
+        return dedup
+          .filter((r) => !r.genres.some((g) => g === 'Signature' || g === 'Theonym') && matchesName(name, textOf(r)))
+          .sort((a, b) => Number(!detectDative(a, name)) - Number(!detectDative(b, name)) || (a.first ?? 9999) - (b.first ?? 9999));
+      }
+
+      // Render one full live inscription card safely (DOM nodes only, no unsafe innerHTML with portal strings)
+      function renderInscriptionCard(mount, rec, options = {}) {
+        mount.replaceChildren();
+        const article = document.createElement('article');
+        article.className = 'inscription-card';
+
+        // Top actions: prominent portal link
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+        const portalLink = document.createElement('a');
+        portalLink.className = 'btn-primary';
+        portalLink.href = `${PORTAL}inscriptions/id/${rec.id}`;
+        portalLink.target = '_blank';
+        portalLink.rel = 'noopener noreferrer';
+        portalLink.textContent = `Подивитися запис № ${rec.title} на порталі «Написи Святої Софії» ↗`;
+        actions.appendChild(portalLink);
+
+        if (options.extraLesson) {
+          const lessonLink = document.createElement('a');
+          lessonLink.className = 'btn-secondary';
+          lessonLink.href = options.extraLesson.href;
+          lessonLink.target = '_blank';
+          lessonLink.rel = 'noopener noreferrer';
+          lessonLink.textContent = `${options.extraLesson.label} ↗`;
+          actions.appendChild(lessonLink);
+        }
+        article.appendChild(actions);
+
+        // Synchronized reading layers
+        const layers = document.createElement('div');
+        layers.className = 'layer-grid';
+
+        if (rec.reading) {
+          const l1 = document.createElement('div');
+          l1.className = 'layer';
+          const lbl = document.createElement('p');
+          lbl.className = 'layer-label';
+          lbl.textContent = 'На стіні (прочитання дослідників)';
+          const txt = document.createElement('p');
+          txt.className = 'reading-text';
+          txt.lang = rec.languageTag;
+          txt.textContent = rec.reading;
+          l1.append(lbl, txt);
+          layers.appendChild(l1);
+        }
+
+        if (rec.translation) {
+          const l2 = document.createElement('div');
+          l2.className = 'layer';
+          const lbl = document.createElement('p');
+          lbl.className = 'layer-label';
+          lbl.textContent = 'Переклад сучасною українською (з порталу)';
+          const txt = document.createElement('p');
+          txt.className = 'translation-text';
+          txt.textContent = rec.translation;
+          l2.append(lbl, txt);
+
+          if (rec.english) {
+            const enDetails = document.createElement('details');
+            enDetails.style.marginTop = '0.55rem';
+            const enSum = document.createElement('summary');
+            enSum.textContent = 'Показати англійський переклад порталу (перекладено ШІ)';
+            const enP = document.createElement('p');
+            enP.lang = 'en';
+            enP.style.margin = '0.45rem 0 0';
+            enP.textContent = rec.english;
+            enDetails.append(enSum, enP);
+            l2.appendChild(enDetails);
+          }
+          layers.appendChild(l2);
+        }
+        article.appendChild(layers);
+
+        // Metadata strip
+        const dl = document.createElement('dl');
+        dl.className = 'meta-dl';
+        const metaItems = [
+          ['Коли', formatDates(rec.first, rec.last)],
+          ['Ділянка стіни', rec.panel],
+          ['Мова', rec.languageUk],
+          ['Жанр', rec.genresUk.filter((g) => g && g !== 'N/A').join(', ') || 'не вказано'],
+        ];
+        for (const [k, v] of metaItems) {
+          const box = document.createElement('div');
+          const dt = document.createElement('dt'); dt.textContent = k;
+          const dd = document.createElement('dd'); dd.textContent = v;
+          box.append(dt, dd);
+          dl.appendChild(box);
+        }
+        article.appendChild(dl);
+
+        // Living Language Bridge: Dative
+        const dat = detectDative(rec, options.nameFilter || null);
+        if (dat) {
+          const aside = document.createElement('aside');
+          aside.className = 'bridge-box';
+          const pairP = document.createElement('p');
+          pairP.className = 'bridge-pair';
+          pairP.textContent = `${dat.wall} → ${dat.modern}`;
+          const exp = document.createElement('p');
+          exp.style.margin = '0';
+          exp.textContent = `Так писали на стіні, а так ми пишемо сьогодні. Це давальний відмінок (кому?), і його закінчення ${dat.suffix} живе в українській мові досі. `;
+          const a = document.createElement('a');
+          a.href = 'https://learn-ukrainian.github.io/a2/dative-nouns/';
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = 'Вивчити в уроці A2 ↗';
+          exp.appendChild(a);
+          aside.append(pairP, exp);
+          article.appendChild(aside);
+        }
+
+        // Living Language Bridge: Vocative
+        const voc = detectVocative(rec);
+        if (voc) {
+          const aside = document.createElement('aside');
+          aside.className = 'bridge-box';
+          const pairP = document.createElement('p');
+          pairP.className = 'bridge-pair';
+          pairP.textContent = `Кличний відмінок: ${voc.form}`;
+          const exp = document.createElement('p');
+          exp.style.margin = '0';
+          exp.textContent = voc.note + ' ';
+          const a = document.createElement('a');
+          a.href = 'https://learn-ukrainian.github.io/a2/vocative-expanded/';
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = 'Урок A2: Кличний відмінок ↗';
+          exp.appendChild(a);
+          aside.append(pairP, exp);
+          article.appendChild(aside);
+        }
+
+        // Alphabet lesson link if genre is Alphabet
+        if (rec.genres.includes('Alphabet') || rec.genres.includes('Abecedary')) {
+          const aside = document.createElement('aside');
+          aside.className = 'bridge-box';
+          const p = document.createElement('p');
+          p.style.margin = '0';
+          p.textContent = 'На стінах Софії збереглися сотні абеток — кияни вправлялися в письмі просто по тиньку. ';
+          const a = document.createElement('a');
+          a.href = 'https://learn-ukrainian.github.io/a1/sounds-letters-and-hello/';
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = 'Повторити літери в уроці A1 ↗';
+          p.appendChild(a);
+          aside.appendChild(p);
+          article.appendChild(aside);
+        }
+
+        // Word Atlas pills matched in translation
+        const matchedAtlas = ATLAS_WORDS.filter((w) => w.rx.test(rec.translation || ''));
+        if (matchedAtlas.length) {
+          const row = document.createElement('div');
+          row.className = 'atlas-row';
+          const lbl = document.createElement('span');
+          lbl.style.fontSize = '0.88rem';
+          lbl.style.fontWeight = '700';
+          lbl.textContent = 'Слова з напису в Атласі слів:';
+          row.appendChild(lbl);
+          for (const w of matchedAtlas.slice(0, 6)) {
+            const link = document.createElement('a');
+            link.className = 'atlas-pill';
+            link.href = `https://learn-ukrainian.github.io/lexicon/${encodeURIComponent(w.slug)}/`;
+            link.target = '_blank'; link.rel = 'noopener noreferrer';
+            link.textContent = `${w.lemma} ↗`;
+            row.appendChild(link);
+          }
+          article.appendChild(row);
+        }
+
+        // Scholarly uncertainty note
+        if (isUnsure(rec.translation)) {
+          const unsure = document.createElement('p');
+          unsure.className = 'p9-note';
+          unsure.textContent = 'Дослідники не певні остаточного прочитання цього запису (у перекладі позначено варіанти або знак питання).';
+          article.appendChild(unsure);
+        }
+
+        // Expandable scholarly commentary from portal
+        if (rec.commentary) {
+          const det = document.createElement('details');
+          det.className = 'commentary';
+          const sum = document.createElement('summary');
+          sum.textContent = 'Коментар дослідників (наживо з порталу)';
+          const p = document.createElement('p');
+          p.style.margin = '0.55rem 0 0';
+          p.textContent = rec.commentary;
+          det.append(sum, p);
+          article.appendChild(det);
+        }
+
+        // Live drawing + IIIF wall photograph
+        if (rec.drawing || rec.photo) {
+          const pics = document.createElement('div');
+          pics.className = 'pictures';
+          const addFigure = (url, captionText, altText, darkBg) => {
+            if (!url) return;
+            const fig = document.createElement('figure');
+            if (darkBg) fig.className = 'dark-bg';
+            const img = document.createElement('img');
+            img.alt = altText;
+            img.loading = 'lazy';
+            const broken = document.createElement('p');
+            broken.className = 'broken-img';
+            broken.hidden = true;
+            broken.textContent = 'Зображення з порталу не завантажилося.';
+            img.onerror = () => { img.hidden = true; broken.hidden = false; };
+            img.src = url;
+            const cap = document.createElement('figcaption');
+            cap.textContent = captionText;
+            fig.append(img, broken, cap);
+            pics.appendChild(fig);
+          };
+          addFigure(rec.drawing, 'Прорис В’ячеслава Корнієнка (CC BY-NC · портал «Написи Святої Софії»)', `Прорис напису № ${rec.title}`, true);
+          addFigure(rec.photo, 'Фото стіни собору (IIIF · портал «Написи Святої Софії»)', `Стіна Софії Київської з написом № ${rec.title}`, false);
+          article.appendChild(pics);
+        }
+
+        mount.appendChild(article);
+      }
+
+      // Render alternative modern <-> older name suggestion
+      function renderAltHint(container, searchedName) {
+        const pair = NAME_PAIRS.find(
+          (p) => p.modern.toLowerCase() === searchedName.toLowerCase() || p.older.toLowerCase() === searchedName.toLowerCase()
+        );
+        if (!pair) { container.hidden = true; container.replaceChildren(); return; }
+        const other = pair.modern.toLowerCase() === searchedName.toLowerCase() ? pair.older : pair.modern;
+        container.hidden = false;
+        container.replaceChildren();
+        const span = document.createElement('span');
+        span.textContent = pair.note + ':';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = `Шукати «${other}»`;
+        btn.addEventListener('click', () => triggerNameSearch(other));
+        container.append(span, btn);
+      }
+
+      // PANEL 1: Name search flow
+      function setNameView(stateName, statusMsg) {
+        for (const id of ['name-wait', 'name-down', 'name-missing', 'name-found']) {
+          $(id).hidden = id !== stateName;
+        }
+        $('live-status').textContent = statusMsg;
+      }
+
+      function showNameIndex(idx) {
+        nameIndex = (idx + nameResults.length) % nameResults.length;
+        $('name-pos').textContent = `${nameIndex + 1} / ${nameResults.length}`;
+        renderInscriptionCard($('name-card-mount'), nameResults[nameIndex], { nameFilter: currentName });
+        $('live-status').textContent = `${currentName}: напис ${nameIndex + 1} із ${nameResults.length}`;
+      }
+
+      async function runNameSearch(raw) {
+        const cleaned = tidyName(raw);
+        currentName = cleaned;
+        $('name-input').value = raw.trim();
+        nameAbort.abort();
+        const mine = (nameAbort = new AbortController());
+
+        if (cleaned.length < 2) {
+          $('missing-typed').textContent = raw.trim();
+          $('missing-alt-wrap').hidden = true;
+          return setNameView('name-missing', 'Введіть принаймні дві літери.');
+        }
+
+        $('name-slow').hidden = true;
+        setNameView('name-wait', 'Шукаємо на порталі…');
+        const slowTimer = setTimeout(() => {
+          $('name-slow').hidden = false;
+          $('live-status').textContent = 'Портал відповідає повільно.';
+        }, SLOW_MS);
+        const failTimer = setTimeout(() => mine.abort('timeout'), TIMEOUT_MS);
+
+        try {
+          const found = await queryPortalByName(cleaned, mine.signal);
+          if (mine !== nameAbort) return;
+          nameResults = found;
+          if (!found.length) {
+            $('missing-typed').textContent = cleaned;
+            renderAltHint($('missing-alt-wrap'), cleaned);
+            return setNameView('name-missing', `Не знайдено імені ${cleaned}.`);
+          }
+          $('name-heading').textContent = `${cleaned}: ${pluralInscriptions(found.length)}`;
+          const single = found.length === 1;
+          $('btn-prev').hidden = single;
+          $('btn-next').hidden = single;
+          $('name-pos').hidden = single;
+          renderAltHint($('name-alt-wrap'), cleaned);
+          setNameView('name-found', `${cleaned}: ${pluralInscriptions(found.length)}`);
+          showNameIndex(0);
+        } catch {
+          if (mine === nameAbort) setNameView('name-down', 'Портал написів Софії зараз не відповідає.');
+        } finally {
+          clearTimeout(slowTimer);
+          clearTimeout(failTimer);
+        }
+      }
+
+      function triggerNameSearch(name) {
+        switchMode('name', false);
+        const hash = `#name=${encodeURIComponent(name)}`;
+        if (location.hash === hash) void runNameSearch(name);
+        else location.hash = hash;
+      }
+
+      // PANEL 2: Curated Voices (fetch by integer ID live!)
+      function buildVoicesGrid() {
+        const grid = $('voices-grid');
+        grid.replaceChildren();
+        for (const v of CURATED_VOICES) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'voice-card';
+          btn.dataset.voiceId = String(v.id);
+          btn.setAttribute('aria-pressed', String(v.id === activeVoiceId));
+          const tag = document.createElement('span'); tag.className = 'voice-tag'; tag.textContent = v.tag;
+          const title = document.createElement('span'); title.className = 'voice-title'; title.textContent = v.title;
+          const desc = document.createElement('span'); desc.className = 'voice-desc'; desc.textContent = v.desc;
+          btn.append(tag, title, desc);
+          btn.addEventListener('click', () => loadCuratedVoice(v.id));
+          grid.appendChild(btn);
+        }
+      }
+
+      async function loadCuratedVoice(id) {
+        activeVoiceId = id;
+        for (const el of $('voices-grid').children) {
+          el.setAttribute('aria-pressed', String(Number(el.dataset.voiceId) === id));
+        }
+        const meta = CURATED_VOICES.find((v) => v.id === id);
+        voiceAbort.abort();
+        const mine = (voiceAbort = new AbortController());
+        $('voice-wait').hidden = false;
+        $('voice-slow').hidden = true;
+        $('voice-down').hidden = true;
+        $('voice-card-mount').replaceChildren();
+        $('voice-portal-direct').href = `${PORTAL}inscriptions/id/${id}`;
+
+        const slowTimer = setTimeout(() => { $('voice-slow').hidden = false; }, SLOW_MS);
+        const failTimer = setTimeout(() => mine.abort('timeout'), TIMEOUT_MS);
+        try {
+          const raw = await portalFetchJson(`${API}inscription/${id}/?depth=1`, mine.signal);
+          if (mine !== voiceAbort) return;
+          $('voice-wait').hidden = true;
+          renderInscriptionCard($('voice-card-mount'), parseRecord(raw), { extraLesson: meta?.lesson });
+          $('live-status').textContent = `Завантажено напис № ${raw.title || id}.`;
+        } catch {
+          if (mine === voiceAbort) {
+            $('voice-wait').hidden = true;
+            $('voice-down').hidden = false;
+            $('live-status').textContent = 'Портал написів Софії зараз не відповідає.';
+          }
+        } finally {
+          clearTimeout(slowTimer);
+          clearTimeout(failTimer);
+        }
+      }
+
+      // PANEL 3: Century, Language & Genre Explorer
+      function buildExploreChips() {
+        const makeRow = (elId, items, key) => {
+          const host = $(elId);
+          host.replaceChildren();
+          for (const item of items) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip';
+            btn.textContent = item.label;
+            btn.setAttribute('aria-pressed', String(exploreState[key] === item.id));
+            btn.addEventListener('click', () => {
+              exploreState[key] = item.id;
+              exploreState.offset = 0;
+              for (const sibling of host.children) sibling.setAttribute('aria-pressed', String(sibling === btn));
+              void loadExplorePage();
+            });
+            host.appendChild(btn);
+          }
+        };
+        makeRow('lang-chips', EXPLORE_LANGS, 'lang');
+        makeRow('century-chips', EXPLORE_CENTURIES, 'century');
+        makeRow('genre-chips', EXPLORE_GENRES, 'genre');
+      }
+
+      async function loadExplorePage() {
+        exploreAbort.abort();
+        const mine = (exploreAbort = new AbortController());
+        $('explore-wait').hidden = false;
+        $('explore-slow').hidden = true;
+        $('explore-down').hidden = true;
+        $('explore-results-wrap').hidden = true;
+        $('explore-detail-mount').replaceChildren();
+
+        const params = new URLSearchParams({ depth: '1', limit: String(exploreState.limit), offset: String(exploreState.offset) });
+        if (exploreState.lang) params.set('language', exploreState.lang);
+        if (exploreState.genre) params.set('genre', exploreState.genre);
+        const c = EXPLORE_CENTURIES.find((x) => x.id === exploreState.century);
+        if (c && c.min !== null) {
+          params.set('min_year__gte', String(c.min));
+          params.set('min_year__lte', String(c.max));
+        }
+
+        const slowTimer = setTimeout(() => { $('explore-slow').hidden = false; }, SLOW_MS);
+        const failTimer = setTimeout(() => mine.abort('timeout'), TIMEOUT_MS);
+        try {
+          const data = await portalFetchJson(`${API}search/?${params.toString()}`, mine.signal);
+          if (mine !== exploreAbort) return;
+          $('explore-wait').hidden = true;
+          $('explore-results-wrap').hidden = false;
+          exploreState.count = data.count || 0;
+          const records = (data.results || []).map(parseRecord);
+          $('explore-summary').textContent = `Знайдено на порталі: ${pluralInscriptions(exploreState.count)}`;
+          const pageNum = Math.floor(exploreState.offset / exploreState.limit) + 1;
+          const totalPages = Math.max(1, Math.ceil(exploreState.count / exploreState.limit));
+          $('explore-page').textContent = `${pageNum} / ${totalPages}`;
+          $('explore-prev').disabled = exploreState.offset <= 0;
+          $('explore-next').disabled = exploreState.offset + exploreState.limit >= exploreState.count;
+
+          const list = $('explore-list');
+          list.replaceChildren();
+          if (!records.length) {
+            const p = document.createElement('p');
+            p.textContent = 'За обраними фільтрами на порталі записів не знайдено. Спробуйте зняти одне з обмежень.';
+            list.appendChild(p);
+            return;
+          }
+          for (const rec of records) {
+            const card = document.createElement('article');
+            card.className = 'mini-card';
+            const meta = document.createElement('div');
+            meta.className = 'mini-meta';
+            meta.textContent = `№ ${rec.title} · ${formatDates(rec.first, rec.last)} · ${rec.languageUk}`;
+            const body = document.createElement('p');
+            body.style.margin = '0';
+            body.textContent = rec.translation || rec.reading || 'Без текстового перекладу (графіті або фрагмент)';
+            const row = document.createElement('div');
+            row.className = 'card-actions';
+            row.style.marginBottom = '0';
+            const openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'btn-secondary';
+            openBtn.textContent = 'Детальніше тут';
+            openBtn.addEventListener('click', () => {
+              renderInscriptionCard($('explore-detail-mount'), rec);
+              $('explore-detail-mount').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            const ext = document.createElement('a');
+            ext.className = 'btn-secondary';
+            ext.href = `${PORTAL}inscriptions/id/${rec.id}`;
+            ext.target = '_blank'; ext.rel = 'noopener noreferrer';
+            ext.textContent = 'На порталі ↗';
+            row.append(openBtn, ext);
+            card.append(meta, body, row);
+            list.appendChild(card);
+          }
+        } catch {
+          if (mine === exploreAbort) {
+            $('explore-wait').hidden = true;
+            $('explore-down').hidden = false;
+            $('live-status').textContent = 'Портал написів Софії зараз не відповідає.';
+          }
+        } finally {
+          clearTimeout(slowTimer);
+          clearTimeout(failTimer);
+        }
+      }
+
+      // Women section & Static offline-capable tables
+      function buildStaticSections() {
+        // Older name chips
+        const olderUl = $('older-chips');
+        olderUl.replaceChildren();
+        for (const p of NAME_PAIRS.slice(0, 6)) {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.textContent = `${p.older} (${p.modern})`;
+          btn.addEventListener('click', () => triggerNameSearch(p.older));
+          li.appendChild(btn);
+          olderUl.appendChild(li);
+        }
+
+        // Women cards (click to search live; lazy-load live snippets on scroll when online)
+        const wGrid = $('women-grid');
+        wGrid.replaceChildren();
+        for (const wName of WOMEN_NAMES) {
+          const box = document.createElement('div');
+          box.className = 'women-item';
+          box.dataset.wname = wName;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const b = document.createElement('b'); b.textContent = wName;
+          const span = document.createElement('span'); span.textContent = 'Шукати →';
+          btn.append(b, span);
+          btn.addEventListener('click', () => {
+            triggerNameSearch(wName);
+            $('panel-name').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          const p = document.createElement('p');
+          p.className = 'women-snippet';
+          box.append(btn, p);
+          wGrid.appendChild(box);
+        }
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(async ([entry], observer) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            for (const box of wGrid.children) {
+              if (simulateOffline) break;
+              try {
+                const list = await queryPortalByName(box.dataset.wname);
+                if (!list.length) continue;
+                const first = list[0];
+                box.querySelector('span').textContent = formatDates(first.first, first.last);
+                box.querySelector('p').textContent = first.translation || first.reading;
+              } catch { /* Silent fallback: button still opens live search or outage message. */ }
+            }
+          }).observe(wGrid);
+        }
+
+        // Offline-capable ULIF table
+        const tbody = $('ulif-table-body');
+        tbody.replaceChildren();
+        for (const row of ULIF_NAMES_TABLE) {
+          const tr = document.createElement('tr');
+          for (const cell of [row.nom, row.dat, row.voc, row.alt]) {
+            const td = document.createElement('td');
+            td.textContent = cell;
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+      }
+
+      // Mode switching
+      function switchMode(mode, updateHash = true) {
+        activeMode = mode;
+        for (const m of ['name', 'voices', 'explore']) {
+          $(`tab-${m}`).setAttribute('aria-selected', String(m === mode));
+          $(`panel-${m}`).hidden = m !== mode;
+        }
+        if (updateHash) {
+          if (mode === 'voices') location.hash = '#voices';
+          else if (mode === 'explore') location.hash = '#explore';
+          else location.hash = `#name=${encodeURIComponent(currentName || 'Марко')}`;
+        }
+        if (mode === 'voices' && !$('voice-card-mount').children.length) void loadCuratedVoice(activeVoiceId);
+        if (mode === 'explore' && !$('explore-list').children.length) void loadExplorePage();
+      }
+
+      function applyHash() {
+        const h = location.hash || '';
+        if (h === '#voices') {
+          switchMode('voices', false);
+        } else if (h === '#explore') {
+          switchMode('explore', false);
+        } else if (h.startsWith('#name=')) {
+          let decoded = 'Марко';
+          try { decoded = decodeURIComponent(h.slice(6)) || 'Марко'; } catch {}
+          switchMode('name', false);
+          void runNameSearch(decoded);
+        } else {
+          switchMode('name', false);
+          void runNameSearch('Марко');
+        }
+      }
+
+      // Events
+      $('name-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        triggerNameSearch($('name-input').value.trim());
+      });
+      document.querySelectorAll('.search-card [data-name]').forEach((btn) => {
+        btn.addEventListener('click', () => triggerNameSearch(btn.dataset.name));
+      });
+      $('btn-prev').addEventListener('click', () => showNameIndex(nameIndex - 1));
+      $('btn-next').addEventListener('click', () => showNameIndex(nameIndex + 1));
+      $('btn-share').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          $('btn-share').textContent = 'Посилання скопійовано';
+          setTimeout(() => { $('btn-share').textContent = 'Скопіювати посилання'; }, 2000);
+        } catch {
+          $('btn-share').textContent = location.hash || '#name=Марко';
+        }
+      });
+      $('name-retry').addEventListener('click', () => void runNameSearch(currentName || 'Марко'));
+      $('voice-retry').addEventListener('click', () => void loadCuratedVoice(activeVoiceId));
+      $('explore-retry').addEventListener('click', () => void loadExplorePage());
+      $('explore-prev').addEventListener('click', () => {
+        exploreState.offset = Math.max(0, exploreState.offset - exploreState.limit);
+        void loadExplorePage();
+      });
+      $('explore-next').addEventListener('click', () => {
+        exploreState.offset += exploreState.limit;
+        void loadExplorePage();
+      });
+
+      $('tab-name').addEventListener('click', () => switchMode('name', true));
+      $('tab-voices').addEventListener('click', () => switchMode('voices', true));
+      $('tab-explore').addEventListener('click', () => switchMode('explore', true));
+
+      // Simulate offline / portal outage toggle (for easy reviewer verification)
+      $('sim-offline').addEventListener('click', () => {
+        simulateOffline = !simulateOffline;
+        $('sim-offline').setAttribute('aria-pressed', String(simulateOffline));
+        $('sim-offline').textContent = simulateOffline ? 'Повернути живий портал' : 'Симулювати недоступність порталу';
+        if (activeMode === 'name') void runNameSearch(currentName || 'Марко');
+        else if (activeMode === 'voices') void loadCuratedVoice(activeVoiceId);
+        else void loadExplorePage();
+      });
+
+      // Theme toggle
+      const root = document.documentElement;
+      const setTheme = (t) => {
+        root.dataset.theme = t;
+        $('theme-label').textContent = t === 'dark' ? 'Світла тема' : 'Темна тема';
+      };
+      setTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      $('theme-toggle').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      window.addEventListener('hashchange', applyHash);
+
+      // Boot
+      buildVoicesGrid();
+      buildExploreChips();
+      buildStaticSections();
+      applyHash();
+    })();
+  </script>
+</body>
+</html>
