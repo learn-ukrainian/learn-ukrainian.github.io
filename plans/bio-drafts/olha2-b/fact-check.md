@@ -112,3 +112,14 @@ The standalone HTML was built from the fifth text and source guide. The expanded
 | `draft.md` | `a17bd5761b662589c0b4e7926da7a019b53214ca3fbc259e59329a3bca04b14e` |
 | `sources.md` | `2e6276d07c635feec5810ce75f9f80cd2dc555225323993e491f9b51003148df` |
 | `draft.html` | `136b5b0d5cb5761bfbac18faa70ec14b3228394996408880498175b5432be034` |
+
+## Page edition
+
+The reading-copy hashes above identify the earlier standalone version. The [page editor’s round](readers.md#whole-text-ukrainian-edit-for-the-page) led to changes in the wording of 10, 11, 16, 24, 27 and 32 and notes 18, 37 and 38. The resulting `draft.md` has SHA-256 `a7202a069cc4cea1a848648e7fd88f8b10b2df5b32d7f84b511f2db33429f4e0`. The source guide is unchanged.
+
+The four new page elements most likely to change a reading have these checks.
+
+- **Audience and dinner.** In [the account of the regency](http://litopys.org.ua/hrushrus/iur10803.htm), the family audience takes place without Olha’s entourage. At dinner the male envoys and merchants are with the emperor. Two court ladies sit with Olha, one attached to the empress and one to her daughter-in-law. The family audience, dinner and dessert are separate moments.
+- **Map.** The [Canadian Institute of Ukrainian Studies](https://www.encyclopediaofukraine.com/pages/K/O/Korosten.htm) identifies present-day Korosten on the Uzh with Iskorosten. The map locates the town, leaving the burial site unspecified. The Kyiv baptism is a possibility. The date of the audience follows Hrushevskyi.
+- **Words.** The ten entries use УЛІФ records 237718, 65845, 57303, 141370, 238824, 227602, 170933, 183744, 48599 and 257150 in page order. The monosyllable at 19 needs no accent. The conditional reading of the form at 23 is a plural noun. The [historical sense of dependent people](https://www.encyclopediaofukraine.com/pages/C/H/CheliadIT.htm) matters at 40. The page distinguishes УЛІФ, СУМ-20 mirror entries, ВТС and historical sources.
+- **Pictures.** The Commons file descriptions credit [Xsandriel](https://commons.wikimedia.org/wiki/File:Monument_to_Olga_of_Kyiv.jpg) under CC BY-SA 4.0 and [Oksana Makarenko](https://commons.wikimedia.org/wiki/File:Korosten_park-Olga.JPG) under CC BY-SA 3.0. The [reproduction of the audience](https://commons.wikimedia.org/wiki/File:Reception_by_Emperor_Constantine_Porphyrogenitus_of_Princess_Olga_and_her_entourage.jpg) carries CC BY-SA 4.0. The page credits Skylitzes as the chronicler, leaving the illustrator unnamed. Each image links to its file and licence.

@@ -1995,6 +1995,24 @@ function loadBaseMainBaseline(): Baseline | null {
 
 const seriesEntries = loadSeriesEntries();
 
+// A hidden life has no series position yet. Exercise the same rules without
+// giving the draft a place in navigation or inheriting published exceptions.
+describe('Olha before publication', () => {
+  const slug = 'olha-v2';
+  const raw = JSON.parse(readFileSync(join(ENTRIES_DIR, slug, 'entry.json'), 'utf8'));
+  const story = storySchema.parse(raw);
+  validateReferences(story);
+  const entry = { slug, person: raw.person, story, markdown: renderBiographyMarkdown(story, slug) };
+  it.each(ALL_CHECKS)('catches %s in the unlisted biography', (check) => {
+    assertRatchetClean(check, [entry], {
+      violations: [],
+      stressExemptions: [],
+      wikipediaReasons: [],
+      approxStopsReasons: [],
+    });
+  });
+});
+
 if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
   if (process.env.CI === 'true') {
     throw new Error('UPDATE_BIO_SERIES_BASELINE=1 is forbidden in CI');
