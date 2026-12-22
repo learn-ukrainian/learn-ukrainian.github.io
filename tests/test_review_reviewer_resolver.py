@@ -1123,7 +1123,7 @@ def test_ladders_put_the_rotation_group_first(risk):
         *CLAUDE_AGY_SEATS,
         *GROK_LADDER_SEATS,
     ]
-    neon_start = first_rung.index("gemini-4-neon-high")
+    neon_start = first_rung.index(OPUS) + 1 + len(CLAUDE_AGY_SEATS)
     neon_block = first_rung[neon_start : neon_start + len(_NEON_SEATS)]
     assert set(neon_block) == set(_NEON_SEATS)
     assert neon_block[0] == "gemini-4-neon-high"

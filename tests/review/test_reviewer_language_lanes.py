@@ -12,6 +12,7 @@ from lu_machinery.fleet.claude_account_lane import ClaudeAccount
 from lu_machinery.review.closeout_cli import main
 from lu_machinery.review.reviewer_resolver import (
     REVIEW_CANDIDATES,
+    REVIEW_LADDERS,
     ResolverInputs,
     ReviewerCandidate,
     evaluate_candidate,
@@ -104,7 +105,9 @@ def test_owned_path_classifies_ukrainian_content_without_changed_paths(tmp_path,
         item["family"] in {"openai", "anthropic", "google"} or item["status"] == "excluded" for item in payload["trace"]
     )
     xai = [item for item in payload["trace"] if item["family"] == "xai"]
-    assert [item["name"] for item in xai] == [grok_candidate.name]
+    # A release may keep the Grok seat only to read old verdicts, on no ladder.
+    ladder = REVIEW_LADDERS[payload["resolved_risk"]]
+    assert [item["name"] for item in xai] == [c.name for rung in ladder for c in rung if c.family == "xai"]
     assert all(
         item["status"] == "excluded" and "Ukrainian-content language-lanes exclusion" in item["reason"] for item in xai
     )
