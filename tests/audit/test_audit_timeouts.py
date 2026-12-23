@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import subprocess
 from unittest.mock import patch
 
@@ -55,43 +54,6 @@ def test_lint_opsec_leaks_timeouts() -> None:
         side_effect=subprocess.TimeoutExpired(["git"], lol.DEFAULT_GIT_TIMEOUT_SECONDS),
     ):
         assert lol.get_git_content("file.txt") is None
-
-
-# ---------------------------------------------------------------------------
-# 26. run_gemini_1x17_sweep.py
-# ---------------------------------------------------------------------------
-def test_run_gemini_1x17_sweep_timeouts() -> None:
-    from scripts.audit import run_gemini_1x17_sweep as rgs
-
-    calls: list[dict] = []
-
-    def fake_run(cmd, **kwargs):
-        calls.append({"cmd": cmd, **kwargs})
-        if "codexbar" in cmd[0]:
-            return _completed(
-                cmd,
-                returncode=0,
-                stdout=json.dumps({
-                    "id": "antigravity-quota-summary-gemini-5h",
-                    "window": {"usedPercent": 50.0, "resetsAt": "2026-08-24T18:00:00Z"},
-                }),
-            )
-        return _completed(cmd, returncode=0)
-
-    with patch("subprocess.run", side_effect=fake_run):
-        used, _mins = rgs._throttle_quota()
-        assert used == 50.0
-
-    assert len(calls) == 1
-    assert calls[0]["timeout"] == rgs.DEFAULT_CODEXBAR_TIMEOUT_SECONDS
-
-    with patch(
-        "subprocess.run",
-        side_effect=subprocess.TimeoutExpired(["codexbar"], rgs.DEFAULT_CODEXBAR_TIMEOUT_SECONDS),
-    ):
-        with pytest.raises(RuntimeError) as exc:
-            rgs._throttle_quota()
-        assert "codexbar timed out after 30.0s" in str(exc.value)
 
 
 @pytest.fixture(autouse=True)

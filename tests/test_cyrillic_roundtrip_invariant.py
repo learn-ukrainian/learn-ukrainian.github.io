@@ -150,18 +150,6 @@ INVENTORY = {
         "needle": "def _tokenize_ukrainian(",
         "notes": "Unordered lowercase token set for similarity scoring.",
     },
-    "build.exercise_verify.extract_prose_words": {
-        "coverage": "exempt",
-        "path": "scripts/build/exercise_verify.py",
-        "needle": "def extract_prose_words(",
-        "notes": "Lowercasing extractor with stress-folding side channel; use existing exercise-verifier tests instead.",
-    },
-    "build.exercise_verify.extract_plan_vocab": {
-        "coverage": "exempt",
-        "path": "scripts/build/exercise_verify.py",
-        "needle": "def extract_plan_vocab(",
-        "notes": "Lowercasing vocabulary extractor, not a reversible text pipeline.",
-    },
     "build.phases.wiki_compressor._tokenize": {
         "coverage": "exempt",
         "path": "scripts/build/phases/wiki_compressor.py",
