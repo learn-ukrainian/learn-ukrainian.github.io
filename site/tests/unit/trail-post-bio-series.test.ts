@@ -2873,3 +2873,21 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     }
   });
 });
+
+// A hidden biography is not in series.json, so the series checks above skip it.
+describe('Lev before publication', () => {
+  const slug = 'lev-danylovych';
+  const raw = JSON.parse(readFileSync(join(ENTRIES_DIR, slug, 'entry.json'), 'utf8'));
+  const story = storySchema.parse(raw);
+  validateReferences(story);
+  const entry = { slug, person: raw.person, story, markdown: renderBiographyMarkdown(story, slug) };
+
+  it.each(ALL_CHECKS)('catches %s in the unlisted biography', (check) => {
+    assertRatchetClean(check, [entry], {
+      violations: [],
+      stressExemptions: [],
+      wikipediaReasons: [],
+      approxStopsReasons: [],
+    });
+  });
+});
