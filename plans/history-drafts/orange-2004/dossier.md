@@ -56,3 +56,27 @@ The dossier above is the research return from gpt-6.2-sol with the plan permalin
 - I inspected the actual board reproduced on p. 13 of the museum guide. The upper left notice calls for funds, leaving delivery unknown. Its photograph is distinct from the state archive catalogue entries above. The lesson does not rely on the unopened scans, disputed UNIAN date, oral delivery of a chant, or uninspected congress minutes.
 - The [academy archive inventory](https://ekmair.ukma.edu.ua/bitstreams/cb189f14-dc94-494d-a012-d55b9c6e112c/download#page=6), cases 13 and 14, gives a one-leaf rota and a 300-leaf handwritten food ledger. The [student’s recollection](https://hromadske.radio/news/2024/11/21/20-richchia-pomaranchevoi-revoliutsii-spohady-ochevydtsiv-i-rozdumy-viktora-yushchenka) links a November visit to the square with observation at the December vote. Only her public actions enter the account.
 - Lvova’s report confirms both camps and night games. The [Kharkiv anniversary account](https://www.sq.com.ua/ukr/news/suspilstvo/23.11.2012/u_harkovi_vidznachiti_richnicyu_majdanu_prijshlo_tridcyat_osib) locates a return to the former campsite in 2012. Journalist Volodymyr Chystylin explains why the group returned to the precise spot where the tents had stood. The museum’s own notice places the Kyiv exhibition around the Independence Monument.
+
+## Second round of research, for the second edition
+
+Claude Opus 5.6, 23 December 2026. No Russian source and no Ukrainian Wikipedia page was used. One speech given in Russian is quoted from a Ukrainian newspaper.
+
+| Record | What it adds |
+| --- | --- |
+| [Ukrainska Pravda, 23 November 2004, night in the camp](https://www.pravda.com.ua/news/2004/11/23/3004507/) and [food, medicine, flu](https://www.pravda.com.ua/news/2004/11/23/3004546/) | Tents, benches, foam boards, painkillers, borscht and gloves, oranges from a supermarket |
+| [Dynamo and Roma, same day](https://www.pravda.com.ua/news/2004/11/23/3004562/) | The orange ball |
+| [Ukrainska Pravda, 24 November 2004, the commission](https://www.pravda.com.ua/news/2004/11/24/3004624/) and [the television strike](https://www.pravda.com.ua/news/2004/11/24/3004590/) | Who signed and who did not, the hall, the journalists |
+| [Detector Media, 25 November 2004](https://detector.media/withoutsection/article/21611/2004-11-25-veducha-surdoperekladu-ut-1-natalya-dmytruk-rozpovila-100-tysyachniy-audytorii-glukhykh-ukraintsiv-pro-falsyfikatsiyu-vyboriv/) and [«Журналістська революція – 2004», pp. 88–90](https://detector.media/php_uploads/files/books/revolution_2004.pdf#page=88) | Nataliia Dmytruk's words, her days on the square, her family, Hamburg |
+| [Hromadske Radio, 21 November 2024](https://hromadske.radio/news/2024/11/21/20-richchia-pomaranchevoi-revoliutsii-spohady-ochevydtsiv-i-rozdumy-viktora-yushchenka) | Seven more first-person accounts beside Oksana Nezhyvenko's |
+| [Hlavkom, 2024](https://glavcom.ua/publications/jak-mi-pridumali-pomaranchevu-revoljutsiju-jaskravi-spomini-polovikh-komandiriv-majdanu--1032741.html) | Filenko on the potatoes, Stetskiv on the flowers |
+| [Ukrainska Pravda, 2024](https://pravda.com.ua/articles/2024/11/20/7485364/) | The toy lion, the song, the wall |
+| [Yevhen Nyshchuk, «День», 30 December 2004](https://www.aratta-ukraine.com/text_ua.php?id=481) | Lost people, a wedding, guests from the other side, the two brothers |
+| [Olena Lvova, 26 November 2004](https://zn.ua/ukr/internal/ploscha_kontrastiv.html) | Kharkiv in more detail: cloth, lists, tents, the parallel count, Altunian and Kushnariov |
+| [Radio Svoboda, 10 December 2004](https://www.radiosvoboda.org/a/923975.html) | The tent in Donetsk |
+| [Ukrainska Pravda, 30 November 2004](https://www.pravda.com.ua/news/2004/11/30/3004838/) | The speech about oranges |
+| [Survey of the camp, 9 December 2004](https://www.pravda.com.ua/news/2004/12/09/3005165/) and [Roman Bezsmertnyi, 26 December](https://www.pravda.com.ua/news/2004/12/26/3005730/) | Boots, toothpaste, weddings, donations, the joke about the old man |
+| [Radio Svoboda, 2007](https://www.radiosvoboda.org/a/973001.html) | Nadiia, Skrypka's accordion, embraces after the judgment |
+| [29 November](https://www.pravda.com.ua/news/2004/11/29/3004811/) and [3 December 2004](https://www.pravda.com.ua/news/2004/12/03/3004986/) | The court day by day |
+| [Dioxin, 2009](https://www.radiosvoboda.org/a/1836380.html) and [the inquiry, October 2024](https://www.pravda.com.ua/news/2024/10/10/7479044/) | What is known about the poisoning and what is not |
+
+Every scene found, with its place or the reason for leaving it out, is in [scenes.md](scenes.md).

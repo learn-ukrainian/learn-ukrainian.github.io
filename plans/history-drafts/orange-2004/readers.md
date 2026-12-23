@@ -1,5 +1,7 @@
 # Друга позначка · Reading record
 
+> Everything down to "Second edition" concerns the first text by GPT-6.3 Astra, with its own note numbers. Its links lead to that edition.
+
 ## First reading
 
 The two readers received the same text in separate runs. Markdown SHA-256 `64a418ea07af803d3c80c50a72058f6ee99fd8f9b586be40fd77ab36fcea6478`. Standalone page SHA-256 `09ac5dc46f35732401172c1bf594234a73f81bb0985775568b6e544d40f4557f`.
@@ -58,7 +60,7 @@ The [dictionary register](sources.md#reading-the-words) distinguishes stress evi
 
 ## Held reading copy at 04175a325ce
 
-Open [the standalone page](render/draft.html) in a browser after downloading the render directory. Keep the three JPEGs beside the HTML. The map is inline. The record links need a connection. [The Markdown](render/lesson.md) is a byte-for-byte copy of the revised [lesson](draft.md). The [phone](render/390.webp) and [desktop](render/1440.webp) captures include every section.
+Open [the standalone page](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/draft.html) in a browser after downloading the render directory. Keep the three JPEGs beside the HTML. The map is inline. The record links need a connection. [The Markdown](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/lesson.md) is a byte-for-byte copy of the revised [lesson](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/draft.md). The [phone](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/390.webp) and [desktop](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/1440.webp) captures include every section.
 
 The reading pattern follows [Danylo Romanovych](../../../site/src/data/bio/entries/danylo-romanovych/entry.json). Here the connecting thread is a marked ballot. The four city links and nine dates return to the relevant passages. Links beside the dates lead to the records. The numbered notes sit beside the text on a wide screen and follow each passage on a phone. The highlighted vocabulary links lead to the three entries. All three closing questions start from linked words in the records.
 
@@ -103,7 +105,7 @@ The two native Claude readings of the earlier draft are now recorded in the [edi
 
 ## Revised reading copy after the two editorial readings
 
-[Open the page](render/draft.html) or read the [Markdown](render/lesson.md). The [phone](render/390.webp) and [desktop](render/1440.webp) captures show three city markers and a separate link to the Donetsk oblast passage. [SHA256SUMS](SHA256SUMS) identifies the current edition. Run `sha256sum -c SHA256SUMS` from this directory.
+[Open the page](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/draft.html) or read the [Markdown](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/lesson.md). The [phone](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/390.webp) and [desktop](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/1440.webp) captures show three city markers and a separate link to the Donetsk oblast passage. [SHA256SUMS](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/SHA256SUMS) identifies the current edition. Run `sha256sum -c SHA256SUMS` from this directory.
 
 The author reproduced both original PNG digests before rendering the revision. Chromium at 320, 390, 768 and 1440 px showed identical text, 25 notes, three decoded photographs, nine dates, three entries and three prompts. The 86 external links matched the 36 Markdown reference URLs. All internal targets resolved. There were no browser errors, horizontal overflows, overlapping prose and note columns or axe violations. The Markdown export matches the draft byte for byte.
 
@@ -111,3 +113,21 @@ The author reproduced both original PNG digests before rendering the revision. C
 | ---: | ---: | --- | --- |
 | 390 | 13,453 | lossless | `0bf3c16ce6fee471f7ef751c2133163c76ab194eba8f915728337a5557d7dbe7` |
 | 1440 | 9,577 | quality 95 | `7f1fafdf8029f355c0df3164e944347a94baf5ac8457e3e32a8aa57a658c27ee` |
+
+## Second edition
+
+The page was opened in Chromium at 390 and 1440 px from the single file, with nothing beside it.
+
+| Check | 390 px | 1440 px |
+| --- | --- | --- |
+| Horizontal overflow | 0 | 0 |
+| Pictures loaded and enlarged | 14 of 14 | 14 of 14 |
+| Word cards opened | 26 of 26 | 26 of 26 |
+| Passages where the map shows the right stop, inside the frame | 35 of 35 | 35 of 35 |
+| Stops opened from the list, and back to the story | 13 of 13 | 13 of 13 |
+| Script errors | 0 | 0 |
+| axe violations | 0 | 0 |
+
+The map was tested with movement on and with movement reduced. Full captures are in [render](render/): [phone, first half](render/capture-390-1.jpg), [phone, second half](render/capture-390-2.jpg), [desktop, first half](render/capture-1440-1.jpg), [desktop, second half](render/capture-1440-2.jpg). A capture shows the map only once, at its first stop. On the page it stays beside the text.
+
+Two faults were found by looking and repaired. On the map of Ukraine the pin of district 60 covered Donetsk. The accessible names of the map pins did not match what the eye sees.

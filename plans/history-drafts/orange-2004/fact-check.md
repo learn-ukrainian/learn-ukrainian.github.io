@@ -1,6 +1,8 @@
 # Друга позначка · Fact checks
 
-The reference numbers below are the notes in [the story](draft.md). [Record locators](sources.md) give the document sections, editions and limits. All rounds concern the lesson and its reading aids. The research leads in the dossier are separate.
+> Everything down to "Second edition" concerns the first text by GPT-6.3 Astra, with its own note numbers. Its links lead to that edition.
+
+The reference numbers below are the notes in [the story](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/draft.md). [Record locators](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/sources.md) give the document sections, editions and limits. All rounds concern the lesson and its reading aids. The research leads in the dossier are separate.
 
 ## Round 1 · Independent sentence check
 
@@ -76,7 +78,7 @@ The independent reader **gemini-4-neon-high** on AGY checked the whole round 3 t
 | Passage | Evidence and disposition |
 | --- | --- |
 | 1–4 | Both Donetsk precincts, not just the first, appear in note 79 of the observation report. The hypothetical recount makes no claim to recover the vote. The two returns, the museum’s guide, the preliminary count and the student’s account support the sequence. Retained. |
-| 5–7 | The encyclopedia prints the historian’s initials. Added the author record to [the register](sources.md). Retained the spelling from the Commons description and documented the variant in the camera comment. The archive describes the book and its 300 leaves. The catalogue, not an inspection of the manuscript, is the evidence. The inventory download redirects to the file. |
+| 5–7 | The encyclopedia prints the historian’s initials. Added the author record to [the register](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/sources.md). Retained the spelling from the Commons description and documented the variant in the camera comment. The archive describes the book and its 300 leaves. The catalogue, not an inspection of the manuscript, is the evidence. The inventory download redirects to the file. |
 | 8–9 | The report uses a singular firework. Changed the plural. Two text notices intervene between the appeal and the cartoons. Removed the distracting direction and kept the upper-left location, page and opening words. The archive credit is visible on the original. Added the guide’s attribution limit to the note. |
 | 10–12 | Specified the resolution the court cancelled instead of describing the totals as cancelled. The other resolution is explained in 13–15. The congress and the renaming are supported separately. The reviewer verified the projection but could not access the two GitHub records. The author retrieved both raw datasets and reproduced all 98 outline points and four markers with the formula in the register. |
 | 13–16 | The fifth request, the reasoning on Article 84, the violations, both annulments, the operative quotation and the commission’s later scheduling act match the court record and the report of 4 December. Retained. |
@@ -99,8 +101,33 @@ The formal reviewer found two problems with the first illustrated edition. F1 co
 
 **gemini-4-neon-high** checked the replacement passage and all the earlier changes against source extracts. The reader requested the encyclopedia record itself and the start of the election report section. I retrieved the author page and the archive item record with HTTP 200. I added the author heading, printed page 33 of the OSCE report, the inventory title page and the photograph’s camera comment to the evidence packet. Section XII.B explicitly identifies the voting day as 21 November. The title page identifies the academy’s scientific archive.
 
-A further independent **gemini-4-neon-high** check covered the entire [revised lesson](render/lesson.md), all 25 notes and their paragraphs, map, captions, nine dates, three terms and three prompts. The reader checked the revised ending, the new source material and the words of the closing quotation. No factual corrections remained. This reading used supplied extracts for the external records. The inventory and the video description support catalogue-level claims only.
+A further independent **gemini-4-neon-high** check covered the entire [revised lesson](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/lesson.md), all 25 notes and their paragraphs, map, captions, nine dates, three terms and three prompts. The reader checked the revised ending, the new source material and the words of the closing quotation. No factual corrections remained. This reading used supplied extracts for the external records. The inventory and the video description support catalogue-level claims only.
 
 ## Correction to the earlier readings
 
-The [two editorial readings](opus56-dispositions.md) supersede earlier support for the city attribution in notes 1, 3, 12 and 21. The observer report establishes the two incidents. [CEC resolution 154](https://docs.dtkt.ua/doc/v0154359-04) establishes that neither district included Donetsk city. The [revised map](render/draft.html#map) leaves the precincts unplotted. The earlier four-point checks established where the symbols were drawn. They could not establish where the incidents happened.
+The [two editorial readings](opus56-dispositions.md) supersede earlier support for the city attribution in notes 1, 3, 12 and 21. The observer report establishes the two incidents. [CEC resolution 154](https://docs.dtkt.ua/doc/v0154359-04) establishes that neither district included Donetsk city. The [revised map](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/527acdf06f51f7daa8bec44450b016ed3ceb4972/plans/history-drafts/orange-2004/render/draft.html#map) leaves the precincts unplotted. The earlier four-point checks established where the symbols were drawn. They could not establish where the incidents happened.
+
+## Second edition
+
+Claude Opus 5.6, 23 December 2026. This is the writer's own check of the new text, not an independent review. The independent Ukrainian and factual reading is still to come.
+
+| What | How | Result |
+| --- | --- | --- |
+| Quotations | Every passage in «» was compared by script with the saved text of its source, with quotation marks, apostrophes and spaces made equal. | All spoken and written quotations match. Two were outside the saved files and were compared on the live page: the congress resolution and the court order. |
+| Words read from photographs | «Чортків 2004», «Картографи за Ющенка», «Борисп…», «не стріляй!» | Read from the enlarged pictures. The last one is marked «здається». |
+| Translation | The speech about oranges | Compared with the Russian transcript in «Українська правда». The note says that it is a translation. |
+| Election figures | Notes 12, 20, 37 | CEC tables for the second round, the repeat vote and the regions. The Kharkiv parallel count is Lvova's report. |
+| Links | All external links of the draft were requested. | All answer except NOAA (403) and Natural Earth (406), which refuse automated requests. A person should click those two once. |
+| Two accounts that differ | Commission members who did not sign (note 12) | Both are given. |
+| Not confirmed | Two brothers on two sides of a shield | One witness, no second source, no footage. It stands as an open question. |
+| Not found | Who poisoned Viktor Yushchenko | The Prosecutor General confirmed dioxin in 2009. In October 2024 the inquiry was still open. |
+
+### Language
+
+| Facet | Tool | Result |
+| --- | --- | --- |
+| Forms | VESUM, all running text of the story, captions, cards and questions | Attested, apart from proper names. «жовто-гаряче» was wrong and is now «жовтогаряче» (Правопис 2019, § 40, 2.2г). |
+| Stress | ULIF, 23 cards of more than one syllable | All match. «Тур», «страйк» and «щит» have one syllable and no mark. |
+| Meaning | ULIF for «валянки», the СУМ-20 mirror for «намет» and «волевиявлення», ВТС for «трафарет», «тур», «присяга» | These cards agree with the dictionaries. The others are plain explanations for this text, not dictionary quotations. ВТС gives «дільниця» only as a general unit, so its card begins with «тут». |
+| Russianisms | Shadow check and UA-GEC over the same passages | Only suspicions on proper names and on ordinary words in other contexts. «Відмітитися» is the witness's own word and is in VESUM and in the СУМ-20 mirror. |
+| Mechanical check | `scripts/audit/check_lesson_text.py --files draft.md` | No errors, no warnings. |
