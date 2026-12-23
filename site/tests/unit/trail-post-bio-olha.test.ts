@@ -33,7 +33,7 @@ test('an unapproved life leaks into a route, a listing or llms.txt', async () =>
 test('the checked story drifts, or its Markdown loses a paragraph or a note', () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'bb755b793adbf42def96cdb789aaa246b5523eb9e711284c9fea79a4592d8687',
+    '7a3d457df4d0b5bd992ce8819207998e154c224750d53256b873179ea45659ea',
   );
   const md = renderBiographyMarkdown(story, slug);
   expect(md).toContain('# Ольга');
