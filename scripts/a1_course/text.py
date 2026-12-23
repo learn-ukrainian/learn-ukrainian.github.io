@@ -30,6 +30,7 @@ ORDER = re.compile(
     r"|[Rr]emember|[Cc]ompare|[Ff]ind|[Ww]rite|[Tt]race|[Ll]earn(?! Ukrainian\b)|[Tt]ake|[Oo]pen|[Gg]o|[Pp]oint|[Cc]opy|[Tt]ype|[Ii]magine"
     r"|[Tt]hink|[Cc]over|[Cc]ount|[Mm]atch|[Pp]ick|[Uu]se|[Pp]ut|[Mm]ake|[Dd]o|[Dd]on[’']t|[Ll]et[’']s)\b(?! you\b)[^.!?]*)"
 )
+TAUGHT_APOLOGY = re.compile(r"\bsorry,? (?:but )?I\b", re.I)
 # Units 1-6 explain in English and give directions in English; from unit 7 on, familiar directions are Ukrainian.
 ENGLISH_UNTIL_UNIT = 6
 DIRECTIONS = {"instruction", "title", "hint", "label"}
@@ -57,11 +58,14 @@ def text_faults(page: Page, unit: int) -> list[Fault]:
     faults = [
         Fault(page.lesson, line.place, reason) for line in page.lines for reason in _line_faults(line, unit, page.title)
     ]
+    # “Sorry, I don't understand” is the title of lesson 16; the shared scan takes it for the apology of a model.
+    english = [page.title, *page.meanings.values(), *(line.text for line in page.lines if line.key == "translationEn")]
+    taught = [phrase for phrase in english if TAUGHT_APOLOGY.search(phrase)]
     for line in page.lines:
-        surface = scan_surface_text(line.text, level="a1", include_language_policy=False)["findings"]
-        # “Sorry, I don't understand” is the title of lesson 16. An apology beside its Ukrainian is a translation too.
-        taught = line.text == page.title or line.key == "translationEn" or CYRILLIC.search(line.text)
-        surface = [f for f in surface if not (taught and f["message"] == "AI apology text")]
+        text = line.text
+        for phrase in taught:
+            text = text.replace(phrase, " ")
+        surface = scan_surface_text(text, level="a1", include_language_policy=False)["findings"]
         faults += [Fault(page.lesson, line.place, f"{f['message']}: “{f['text']}”") for f in surface]
         faults += [Fault(page.lesson, line.place, f.problem) for f in scan_text(line.text, Path("lesson.md")) if f.level == "error"]  # fmt: skip
     return list(dict.fromkeys(faults))

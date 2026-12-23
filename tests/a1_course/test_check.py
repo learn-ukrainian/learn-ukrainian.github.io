@@ -99,6 +99,7 @@ def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]
     assert run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS)) == (0, "0 fault(s) in 1 lesson(s)\n")
 
 
+SORRY = "Sorry, I don't understand"
 PAGE_FAULTS = [
     ({"title": "The alphabet"}, "title: is “The alphabet”, but the outline says “Hello!”"),
     ({"number": "Lesson 2"}, "number: the page must say “Lesson 1” first"),
@@ -115,6 +116,7 @@ PAGE_FAULTS = [
     ({"text": "<img alt='Кіт на столі'>"}, "only in Ukrainian: “Кіт на столі”"),
     ({"text": "<p>As an AI I like this.</p>"}, "AI persona disclaimer"),
     ({"text": "<p>Apologies, I misunderstood the request.</p>"}, "AI apology text"),
+    ({"title": SORRY, "text": f"<p>кіт is “cat”. {SORRY}. Sorry, I misunderstood.</p>"}, "AI apology text"),
     ({"text": "<p>Here is кавa.</p>"}, "Latin letters inside «кавa»"),
     ({"letters": ""}, "has letters not taught yet"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "key_word": "сир"}]})}, "does not have the letter"),
@@ -267,9 +269,20 @@ def test_the_word_list_gives_the_meaning(tmp_path: Path, capsys: pytest.CaptureF
     assert (code, "“cat” is “кіт” in the word list" in out) == (1, True), out
 
 
-def test_feedback_the_exercise_does_not_show_is_no_feedback(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """Defect class: `optionWhy` in a mode of FillIn that ignores it counts as feedback."""
-    item = {**PARTS["FillIn"]["items"][0], "explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]}
+@pytest.mark.parametrize(
+    "item",
+    [
+        {"explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]},
+        {"mode": "orthography", "optionWhy": []},
+        {"mode": "form-choice", "optionWhy": ["No: сір."]},
+        {"mode": "form-choice", "explanation": " "},
+    ],
+)
+def test_feedback_the_exercise_does_not_show_is_no_feedback(
+    item: dict, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: feedback that FillIn ignores in the mode of the item counts as feedback."""
+    item = {**PARTS["FillIn"]["items"][0], **item}
     code, out = run(tmp_path, capsys, lesson({**PARTS, "FillIn": {"englishOnly": True, "items": [item]}}))
     assert (code, "an answer has no feedback" in out) == (1, True), out
 

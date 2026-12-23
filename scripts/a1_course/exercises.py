@@ -84,7 +84,9 @@ def _fill_in(props: Props, _: dict[str, str]) -> Iterator[str]:
             yield f"{name}: the options must hold “{item['answer']}” once and nothing twice"
         if _heard(item) != (whole := _bare(item["answer"].join(parts))):
             yield f"{name}: with the answer it reads “{whole}”, but the recording says “{_heard(item)}”"
-        if not (item.get("explanation") or (choice and _explained(item.get("optionWhy"), options))):
+        # In a choice mode FillIn shows `optionWhy` as soon as it is there, even an empty one, and then no `explanation`.
+        own = choice and item.get("optionWhy") is not None
+        if not (_explained(item["optionWhy"], options) if own else str(item.get("explanation") or "").strip()):
             yield f"{name}: an answer has no feedback"
         yield from _silent(name, item.get("sound"))
 
