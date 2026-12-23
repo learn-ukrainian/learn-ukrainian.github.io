@@ -1,0 +1,50 @@
+{
+  "ERA.1": {
+    "day": "scenes/ERA.1-day.svg",
+    "night": "scenes/ERA.1-night.svg"
+  },
+  "ERA.2": {
+    "day": "scenes/ERA.2-day.svg",
+    "night": "scenes/ERA.2-night.svg"
+  },
+  "ERA.3": {
+    "day": "scenes/ERA.3-day.svg",
+    "night": "scenes/ERA.3-night.svg"
+  },
+  "ERA.4": {
+    "day": "scenes/ERA.4-day.svg",
+    "night": "scenes/ERA.4-night.svg"
+  },
+  "ERA.5": {
+    "day": "scenes/ERA.5-day.svg",
+    "night": "scenes/ERA.5-night.svg"
+  },
+  "ERA.6": {
+    "day": "scenes/ERA.6-day.svg",
+    "night": "scenes/ERA.6-night.svg"
+  },
+  "ERA.7": {
+    "day": "scenes/ERA.7-day.svg",
+    "night": "scenes/ERA.7-night.svg"
+  },
+  "ERA.8": {
+    "day": "scenes/ERA.8-day.svg",
+    "night": "scenes/ERA.8-night.svg"
+  },
+  "ERA.9": {
+    "day": "scenes/ERA.9-day.svg",
+    "night": "scenes/ERA.9-night.svg"
+  },
+  "ERA.10": {
+    "day": "scenes/ERA.10-day.svg",
+    "night": "scenes/ERA.10-night.svg"
+  },
+  "ERA.11": {
+    "day": "scenes/ERA.11-day.svg",
+    "night": "scenes/ERA.11-night.svg"
+  },
+  "ERA.12": {
+    "day": "scenes/ERA.12-day.svg",
+    "night": "scenes/ERA.12-night.svg"
+  }
+}
