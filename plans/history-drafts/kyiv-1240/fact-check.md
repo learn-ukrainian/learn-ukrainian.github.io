@@ -1,5 +1,7 @@
 # Kyiv, 1240 · Historical and language checks
 
+Rounds 1–3 checked the first text, commit 8fa7129b66, and use its numbers. The [second edition](#second-edition) has its own check at the end.
+
 Read alongside the [lesson](draft.md) and its [source register](sources.md). Each numbered row covers the prose or image description and the source note immediately following it. T and Q refer to the timeline and the questions in reading order. The scope includes the factual premises of questions, instructions and named myths. Interpretations and questions have no single answer to verify.
 
 ## Round 1 · Complete reading copy
@@ -107,5 +109,36 @@ Each of the seven written accents was checked in context with `verify_stress` an
 | фо́рма | форма | Singular nominative | 248826 | Attested |
 
 These checks cover the written forms and accents. An exploratory stress scan of unaccented prose also returned ambiguous readings and gaps, including surnames. This is not a pronunciation transcript. No stress has been supplied for those items.
+
+## Second edition
+
+Checked by the second editor, Claude Opus 5.6, against the source pages themselves. This is the author's own check. No independent reader has confirmed it yet.
+
+**Quotations.** Every phrase in Ukrainian quotation marks was searched for, by script, in the text of the page it is linked to. All words attributed to the chronicle, to Vortman, to Ivakin and to the legend were found, with case and square brackets. The remaining phrases in quotation marks are titles, names of the two myths and our own translation of the Latin heading on the woodcut.
+
+| Notes | Checked against | Result |
+| --- | --- | --- |
+| 3–6, 33–36 | Chronicle 394–399 | Sequence and names match. “Neither prince was in the city” is our conclusion: the chronicle puts Mykhailo elsewhere and Danylo in Hungary. |
+| 8 | Vortman 2021, Koziuba 121 | The two scholars disagree. Both are named. |
+| 10 | Vortman's interview | All three figures are his cautious estimates. The text says so. |
+| 11–12, 15 | Archaeology centre | The use of the two rooms is probable, not proven. The frozen swamp is the centre's statement and is not in the chronicle. |
+| 14 | Vortman 2021 and interview, margins of the edition | Both dates stand. The length of the siege is unknown. |
+| 16 | Own measurement | About 860 m in a straight line between the arch on Maidan and the foundations. |
+| 21–22 | Radzykevych in Krypiakevych, 1937 | The sentence on why people tell the story is our guess and is marked. |
+| 25 | Androshchuk 86, 88 | The dog is recorded in the north-east niche. The bones of the teenager are recorded at the same depth. That they sheltered together is Androshchuk's reading. Koziuba writes of one more person in the niche. |
+| 26, 29 | Androshchuk 85–88, Koziuba 121–122 | Who dug stays open. |
+| 28 | Androshchuk 87, fig. 47 | He calls the coin gold. Coins of this type were silver, so the text names no metal. |
+| 30–31 | Androshchuk 78–81 | Based on recollections. The museum page and Tricca connect kolt 17.190.679 with this find. |
+| 32 | Geochronometria 14, 257–260 | The date interval includes 1240 and cannot prove it. |
+| 37–38 | Museum of the Tithes church, National Museum, Koziuba 121 | The earlier count of the 2007 grave was 14 people, the later one 9 adults and 8 children. |
+| 40 | Chronicle 404–405 | The conversation is the chronicler's version. |
+| 41–42 | Carpine IV–V, X and return II, Ivakin 15 | The stay of the two servants is recorded, their conversations are only asked about. |
+| 45 | Ivakin 15, Vortman's interview | The two scholars weigh the line about two hundred houses differently. Both views are given. |
+
+**Language.** 1,764 written forms were looked up in VESUM. Not found: names of people and places, the archaeologists' term *колт* (ВТС and the СУМ-20 mirror have it), *теліга* (in the quotation, ВТС: dialect word for a cart), the Old East Slavic *дроугии*, *татарськая* and *наш-таки* in the quotations, and the compound *три-чотири*, whose parts are both attested. The 28 word cards carry stress from ULIF. *Де́брі*, *телі́га* and *лива́рна* come from the oracle's fallback, and ВТС confirms *телі́га*. ULIF allows two stresses in *руків’я*, and the card shows the first. For *поро́к* the stress is that of the modern headword.
+
+**Page.** Opened from one file at 1440 and 390 px. The map shows the right place for every paragraph, all 11 pictures load and enlarge, all 28 cards open inside the window, all 11 stops work, nothing runs over the edge, and the page asks for nothing from outside.
+
+**Links.** 47 addresses opened. The Metropolitan Museum and Natural Earth refuse automatic requests. The museum's record was read through its open data service.
 
 [spade]: https://slovnyk.me/dict/vts/%D0%B7%D0%B0%D1%81%D1%82%D1%83%D0%BF

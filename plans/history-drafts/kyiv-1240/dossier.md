@@ -75,6 +75,27 @@ Kyivan Rus’ was the medieval polity centred on Kyiv, distinct from modern Russ
 - **34.** The [map][map] keys the Liadski Gate as 20, Saint Sophia as 31 and the Church of the Tithes as 43. The drawing combines centuries. The [archaeology centre][gate] separates the buried oak roadway from the symbolic arch erected in 2001.
 - **35.** Coins, seals and everyday items of the fourteenth and fifteenth centuries show later use on the hill. They cannot establish uninterrupted occupation of any single house. [Museum, craft section][grounds]
 
+## Additions by the second editor
+
+- **36 · Eyewitness or model?** Vortman finds literary clichés from Josephus Flavius and George Hamartolos in the account. Koziuba holds that it rests on the words of a witness. [Vortman][vortman] · [Koziuba, p. 121][church]
+- **37 · Numbers.** Vortman's cautious estimates: 30,000–35,000 inhabitants, 3,000–4,000 able to bear arms, about 20,000 besiegers. [Interview, Radio Svoboda, 6 December 2020][svoboda]
+- **38 · The gate.** Two timber rooms, a tower, a ditch 16 m wide, a roadway of oak logs. The centre writes that engines came up after the swamp froze. The chronicle does not mention it. [Archaeology centre][gate]
+- **39 · The helmet of June 1834.** Long taken for a helmet of Rus', later dated by Mykhailo Horelik to the Mongol conquests. [Archaeology centre][gate]
+- **40 · The precedent of 1203.** Townspeople and foreign merchants sheltered in churches and monasteries. [Androshchuk, p. 84][a]
+- **41, 42 · The upper part of the shaft.** At 1.4–2.0 m: mould fragments, a partly burnt skeleton of a small mongrel in the north-east niche, bones of three adults and of a teenager of 13–15. Lower: a sword with a broken hilt, a helmet with leather and cloth, an axe, keys, a whole pot, a whole glass bracelet. The pairing of teenager and dog is Androshchuk's reading. [Androshchuk, pp. 85–88][a]
+- **43 · Engines against the church.** Koziuba rejects the idea: the doors would have been easier than walls 1–1.2 m thick. [Koziuba, p. 121][church]
+- **44 · The hoard of 1842.** Annenkov, the farmstead, the children, the dogs, Kyriakov, seven surviving kolty, the drawings made for Khvoika. [Androshchuk, pp. 78–81][hoard] · Kolt 17.190.679, [Tricca, Princeton][tricca]
+- **45 · The house of the artist.** Excavated in 1938. Fourteen small vessels with remains of paint, a bronze lamp, wooden bowls and spoons, about 600 g of amber. The radiocarbon interval includes 1240. [Pavlova, Kovaliukh and others, Geochronometria 14, 1996, pp. 257–260][painter]
+- **46 · Mykhailyk.** Folk legend printed in 1937. [Radzykevych, in Krypiakevych (ed.)][legend]
+- **47, 48 · Kolodiazhyn, Kremianets, Berestia, Volodymyr.** [Chronicle, pp. 397–399][west]
+- **49 · The cross.** The museum calls it the cross from behind the altar and shows it on the first floor. [Museum grounds][grounds]
+- **50 · Danylo and Batu.** [Chronicle, p. 405][boat]
+- **51 · Merchants.** [Ivakin, p. 15][ivakin-sources]
+- **52 · The letter.** Translated for Carpine word by word on 11 November 1246. [Carpine, § X][carpine]
+- **53 · Dmytro Yeikovych.** [Chronicle, p. 404][boat]
+- **55 · The envoys.** [Vortman, interview][svoboda]
+- **Dates of the wider world.** The edition's own notes give 9 April 1241 (Legnica), 11 April 1241 (the battle in Hungary), 11 December 1241 (Ögedei's death), spring 1242 (the withdrawal) and August 1246 (Güyük). [Chronicle, pp. 395–398][charge]
+
 [a]: https://old.nmiu.org/images/pdf/books/desyatynna_book.pdf#page=91
 [boat]: http://litopys.org.ua/litop/lit24.htm#r1250
 [camp]: http://litopys.org.ua/litop/lit23.htm#r1240
@@ -97,3 +118,8 @@ Kyivan Rus’ was the medieval polity centred on Kyiv, distinct from modern Russ
 [pre]: http://litopys.org.ua/litop/lit23.htm#r1237b
 [vortman]: https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=kyjiv_shturm_batyjem_1240&Z21ID=
 [west]: http://litopys.org.ua/litop/lit23.htm#r1240b1
+[hoard]: https://old.nmiu.org/images/pdf/books/desyatynna_book.pdf#page=85
+[legend]: http://litopys.org.ua/krypcult/krcult16.htm
+[painter]: https://delibra.bg.polsl.pl//Content/71843/BCPS-80728_1996_An-attempt-of-radioc.pdf
+[svoboda]: https://www.radiosvoboda.org/a/istorychna-svoboda-kyivska-rus-batyj/30986656.html
+[tricca]: https://medievalblackseaproject.princeton.edu/temple-pendant-with-two-birds-flanking-a-tree-of-life-front-and-geometric-foliage-motifs-back-simone-tricca

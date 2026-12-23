@@ -1,6 +1,6 @@
 # Kyiv, 1240 · A guide to the records
 
-The numbers below refer to the [reading copy](draft.md). Its quotations come from Leonid Makhnovets’s Ukrainian translation of the Galician–Volhynian Chronicle. The editor’s marginal dates, the chronicler’s words, archaeological observations and modern interpretations have different evidential weight.
+The second edition renumbered the notes. The table [at the end](#second-edition) gives the new places. The numbers in the first part refer to the first text, commit 8fa7129b66. Its quotations come from Leonid Makhnovets’s Ukrainian translation of the Galician–Volhynian Chronicle. The editor’s marginal dates, the chronicler’s words, archaeological observations and modern interpretations have different evidential weight.
 
 ## The written accounts
 
@@ -27,6 +27,41 @@ The identifiers belong to the Sources collection `wave1-galytsko-volynskyi`. The
 ## Reading the words
 
 The stress marks follow the Ukrainian Lingua-Information Fund paradigms listed in [the language check](fact-check.md). Where the short gloss was empty, the dictionary checks included the labelled СУМ-20 mirror. The [spade][spade], [vault][vault] and [belongings][goods] links open the corresponding entries in the *Great Explanatory Dictionary of Modern Ukrainian* (ВТС). The spade sense selects the first of two differently stressed headwords. The English transcription of Carpine is used for his itinerary alone. Rus’ here means Kyivan Rus’, distinct from modern Russia.
+
+## Second edition
+
+| First text | Second edition | | First text | Second edition |
+| --- | --- | --- | --- | --- |
+| 1–2 | 1 | | 14 | opening picture |
+| 3 | 3–4 | | 15–16 | 23–24 |
+| 4–5 | 5–6 | | 17 | 26–27 |
+| 6 | 7–8 | | 18–19 | 28–29 |
+| 7–8 | 16, 44 | | 20 | 37 |
+| 9 | 11 | | 21–22 | 39–40 |
+| 10 | 12–13 | | 23–24 | 41–42 |
+| 11–12 | 17, 19 | | 25–26 | 45–46 |
+| 13 | 20 | | 27 | left out |
+
+New records: 2, 10 and 14 [Vortman's interview][svoboda]. 15 [the helmet][gate]. 18 [the year 1203, Androshchuk p. 84][shaft]. 21–22 [the legend][legend]. 25 [the niche, Androshchuk p. 86][silk]. 30–31 [the hoard][hoard]. 32 [the painter's house][painter]. 33–36 [the road west][west]. 38 [the cross][grounds]. 40 [Danylo and Batu, p. 405][boat].
+
+### Pictures
+
+| File | What it is | Author and licence |
+| --- | --- | --- |
+| foundation.jpg | Outline of the church on the hill, 2016 | Svitlana Falilieieva, CC BY-SA 4.0, Wikimedia Commons |
+| baghdad.jpg | The capture of Baghdad, 14th century, Diez albums | unknown, public domain |
+| golden.jpg | The Golden Gate, 1651 | Abraham van Westerveld, public domain |
+| shaft.svg | Section of the hiding place, drawn for this lesson from Androshchuk, pp. 84–87 | own drawing |
+| coin.jpg | Grosso of Enrico Dandolo, the same type as the pendant in fig. 47 | Classical Numismatic Group, CC BY-SA 2.5 |
+| kolt.jpg | Kolt 17.190.679 | The Metropolitan Museum of Art, CC0 |
+| hungary.jpg | Woodcut from Thuróczy's chronicle, 1488 | unknown, public domain |
+| vydubychi.jpg | St Michael's church at Vydubychi, 2017 | R naumov, CC BY-SA 4.0 |
+| seal.jpg | Seal of Güyük, 1246 | public domain |
+| maidan.jpg | The arch of 2001, photographed in 2016 | Alina Vozna, CC BY-SA 4.0 |
+| ruins.jpg | The ruins of the church, lithograph of 1826 | unknown, public domain |
+| map-kyiv.svg, map-dnipro.svg, map-region.svg | Own maps | Streets and river © OpenStreetMap contributors (ODbL), countries Natural Earth |
+
+A miniature from Edinburgh often captioned “Mongols besieging a city” was rejected. The Arabic text on the page dates the siege it shows to the year 393 of the Hijra, about 1003. The museum's photographs of the finds are its property and are linked, never copied.
 
 [boat]: http://litopys.org.ua/litop/lit24.htm#r1250
 [camp]: http://litopys.org.ua/litop/lit23.htm#r1240
@@ -62,3 +97,7 @@ The stress marks follow the Ukrainian Lingua-Information Fund paradigms listed i
 [vault]: https://slovnyk.me/dict/vts/%D1%81%D0%BA%D0%BB%D0%B5%D0%BF%D1%96%D0%BD%D0%BD%D1%8F
 [vortman]: https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=kyjiv_shturm_batyjem_1240&Z21ID=
 [west]: http://litopys.org.ua/litop/lit23.htm#r1240b1
+[hoard]: https://old.nmiu.org/images/pdf/books/desyatynna_book.pdf#page=85
+[legend]: http://litopys.org.ua/krypcult/krcult16.htm
+[painter]: https://delibra.bg.polsl.pl//Content/71843/BCPS-80728_1996_An-attempt-of-radioc.pdf
+[svoboda]: https://www.radiosvoboda.org/a/istorychna-svoboda-kyivska-rus-batyj/30986656.html

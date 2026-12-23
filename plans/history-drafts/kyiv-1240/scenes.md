@@ -1,5 +1,7 @@
 # Kyiv, 1240 · Scene choices before drafting
 
+This is the first writer's list. The second editor's list below decides again on every scene that was left out, and adds the scenes found later.
+
 Numbers refer to the [source dossier](dossier.md). Open at the bottom of the chamber. Go back to the people deciding who will hold Kyiv, follow the fighting uphill, then descend the excavated steps. End with a traveller coming back to a city that could still welcome him.
 
 | Dossier | Scene | Choice | Reason |
@@ -41,3 +43,39 @@ Numbers refer to the [source dossier](dossier.md). Open at the bottom of the cha
 | 34 | A modern arch above older remains | Side story | Show what can mislead a viewer on the square. |
 | 30 | The exposed foundations, then the conserved footprint | Side story | Pair the photograph with the excavation plan. |
 | 31 | Museum staff clean the memorial cross | Side story | Show who cared for the sign and when. |
+
+## Second edition · every scene decided again
+
+Numbers from 36 on are the dossier's additions. A scene stays out only for a reason given here. In the text each one says where it comes from: a chronicle written down later, a find, or a guess.
+
+| Dossier | Scene | Now | Why |
+| --- | --- | --- | --- |
+| 2, 3 | Pereiaslav's bishop is killed, Chernihiv's is led away alive, Mstyslav Hlibovych comes to help and loses | Main line | Four sentences show what Kyiv already knew when the envoys came. |
+| 4 | Möngke looks at Kyiv from across the river and is struck by its beauty | Main line | The only moment in which an enemy looks at the city. Quoted. |
+| 5, 22 | Two princes quarrel over Kyiv, and neither is there when it is surrounded. Danylo has not even heard | Main line | It explains why the townspeople and one official stand alone. |
+| 8 | Tovrul, the captured Mongol | Main line | The one attacker with a name and a voice. The list of commanders itself stays out. |
+| 36 | Was the storyteller there? Two scholars disagree | Main line | Vortman hears literary models, Koziuba an eyewitness. The reader learns to ask. |
+| 37 | How many people could hold a weapon | Main line | Marked as one historian's cautious estimate. |
+| 9, 38 | The guard rooms, the tower and the frozen swamp at the gate | Main line | The rooms are a find. The frozen swamp is the archaeologists' guess and is called that. |
+| 39 | A helmet found in the rampart in 1834 changes its owner | Side story | One object, two readings. A short lesson in how finds are read. |
+| 40 | People had sheltered in churches in 1203 as well | Main line | Answers the reader's question: why run to a church? |
+| 41 | A small dog and a teenager in the niche | Main line | The strongest human scene underground. Find and guess are separated in the text. |
+| 42 | A broken sword, a helmet, a pot and a glass bracelet that survived whole | Main line | The contrast needs no comment. |
+| 43 | Did engines break the church? Koziuba's argument about the doors | Main line | The third explanation beside weight and fire. |
+| 44 | The hoard of 1842: gold on village dogs | Side story | What happened to things after people. Told from recollections, and the note says so. |
+| 45 | The burnt house with fourteen small pots of paint | Side story | Another home in the same city, with a trade and no name. |
+| 46 | Mykhailyk carries off the Golden Gate | Side story | A named folk legend set against the chronicle: there the townspeople give up their defender. |
+| 47 | Kolodiazhyn trusts a promise, Kremianets is passed by | Main line | Two towns and one decision each. It returns in the questions. |
+| 13 | Dmytro advises Batu to hurry to Hungary | Main line | The chronicler supplies the motive, and the text leaves it to him. |
+| 24 | Mykhailo's granddaughter is killed at Sereda | Main line | Four sentences. The chronicle does not name her, and that is said. |
+| 22, 23 | Danylo sees fugitives, then finds his family by a river | Main line | Relief after loss. Their origin stays unknown. |
+| 48 | Berestia and Volodymyr after the army | Main line | Two sentences, without detail. |
+| 18, 49 | The great cross under the bones, now in the museum | Main line | It can be seen today. How it got there stays open. |
+| 50 | Danylo drinks “black milk” with Batu | Main line | Speech from the chronicle that shows what the road from Vydubychi led to. |
+| 51 | Merchants from Venice, Genoa, Pisa and Constantinople in Kyiv | Main line | Against the myth of the empty city. |
+| 52 | Güyük's seal on the letter Carpine carried | Picture | The answer to the Pope went home through Kyiv. |
+| 31 | Museum staff clean the memorial cross in 2014 | Left out | A good photograph, but the page now ends on the passage and a second cross would be confused with the one from the grave. |
+| 30 | The opening of the conserved foundations in 2015 | Left out | The opening picture shows them. The date adds nothing. |
+| 53 | Another Dmytro, Yeikovych, holds Kyiv for Yaroslav in 1245 | Left out | A second Dmytro in the same place would mislead. |
+| 54 | The cat, and the name Maksym, in popular accounts of the finds | Left out | No Ukrainian record found that supports them. |
+| 55 | The murdered envoys | Left out | Only the unreliable Life of Mykhailo has them. Vortman says so. |
