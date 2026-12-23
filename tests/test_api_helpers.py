@@ -8,7 +8,7 @@ Covers:
   4. state_compute.py — research detail, module detail, legacy compat, severity
   5. state_build.py — build status, ETA, track health, enrichment
   6. state_issues.py — issue collection, review analysis, patterns
-  7. dashboard_helpers.py — parse_slug, scan_track_cached, find_active_builds, dispatcher state
+  7. dashboard_helpers.py — parse_slug, scan_track_cached
 """
 
 import json
@@ -458,39 +458,6 @@ class TestScanTrackCached:
         _track_cache[_track_cache_key("test_track", ctx)] = (time.time(), cached_data)
         result = scan_track_cached("test_track", "test_path", [], ctx=ctx)
         assert result == cached_data
-
-
-# ==================== dashboard dispatcher state ====================
-
-
-def _dashboard_ctx(tmp_path):
-    from lu_machinery.api.monitor_context import fixture_context
-
-    return fixture_context(tmp_path)
-
-
-class TestReadDispatcherState:
-    """read_dispatcher_state reads JSON from disk."""
-
-    def test_valid_state(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import read_dispatcher_state
-
-        ctx = _dashboard_ctx(tmp_path)
-        ctx.roots.batch_state_dir.mkdir(parents=True, exist_ok=True)
-        (ctx.roots.batch_state_dir / "dispatcher_state.json").write_text(
-            '{"running": true, "queue": []}'
-        )
-        result = read_dispatcher_state(ctx)
-        assert result["running"] is True
-
-    def test_invalid_json(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import read_dispatcher_state
-
-        ctx = _dashboard_ctx(tmp_path)
-        ctx.roots.batch_state_dir.mkdir(parents=True, exist_ok=True)
-        (ctx.roots.batch_state_dir / "dispatcher_state.json").write_text("broken{{{")
-        result = read_dispatcher_state(ctx)
-        assert result == {}
 
 
 # ==================== YAML escape (from test_api_v4.py pattern) ====================

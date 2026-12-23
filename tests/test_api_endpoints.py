@@ -9,7 +9,7 @@ Validates:
   5. All routers are mounted (check app.routes)
   6. Extracted helpers: _read_yaml_file, _extract_word_count_from_status,
      _compute_track_stats, _extract_review_info, _get_orchestration_info,
-     _classify_module_queue, _default_research_info
+     _default_research_info
 """
 
 import importlib.metadata
@@ -383,49 +383,3 @@ class TestDashboardModuleDetail:
         assert result["status"] == {"overall": {"status": "pass"}}
         assert result["status_is_fresh"] is False
         assert result["status_stale_sources"] == ["meta"]
-
-
-class TestClassifyModuleQueue:
-    """_classify_module_queue routes modules to the right queue."""
-
-    def test_missing_status_no_md_returns_otaman(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        status_file = tmp_path / "status" / "test.json"
-        result = _classify_module_queue("a1", tmp_path, "test", 0, status_file)
-        assert result == "otaman"
-
-    def test_missing_status_with_md_returns_none(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        (tmp_path / "test.md").write_text("content")
-        status_file = tmp_path / "nonexistent.json"
-        result = _classify_module_queue("a1", tmp_path, "test", 0, status_file)
-        assert result is None
-
-    def test_content_complete_returns_hetman(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        sf = tmp_path / "status.json"
-        sf.write_text(json.dumps({"overall": {"status": "content-complete", "deferred_count": 0}}))
-        result = _classify_module_queue("a1", tmp_path, "test", 0, sf)
-        assert result == "hetman"
-
-    def test_pass_without_final_review_returns_final_review(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        sf = tmp_path / "status.json"
-        sf.write_text(json.dumps({"overall": {"status": "pass", "deferred_count": 0}}))
-        result = _classify_module_queue("a1", tmp_path, "test", 0, sf)
-        assert result == "final_review"
-
-    def test_pass_with_final_review_returns_none(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        sf = tmp_path / "status.json"
-        sf.write_text(json.dumps({"overall": {"status": "pass", "deferred_count": 0}}))
-        review_dir = tmp_path / "review"
-        review_dir.mkdir()
-        (review_dir / "test-final-review.md").write_text("ok")
-        result = _classify_module_queue("a1", tmp_path, "test", 0, sf)
-        assert result is None

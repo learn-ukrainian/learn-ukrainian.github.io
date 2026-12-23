@@ -1,8 +1,7 @@
 """Dashboard API router -- unified endpoints for the ukraine-ops dashboard suite.
 
 Mounted at /api/dashboard/ in main.py.
-Endpoints: overview, track detail, module deep-dive, pipeline status, activity config,
-and retired comms views.
+Endpoints: overview, track detail and module deep-dive.
 """
 
 import contextlib
@@ -34,14 +33,11 @@ from .dashboard_helpers import (
     compute_track_stats,
     default_research_info,
     extract_review_info,
-    find_active_builds,
     friction_counts,
     get_orchestration_info,
     load_manifest,
     present_module_count,
-    read_dispatcher_state,
     read_yaml_file,
-    scan_pipeline_queues,
     scan_track_cached,
     scan_track_summary_cached,
     stats_from_state_summary,
@@ -555,18 +551,6 @@ def overview(ctx: MonitorContext = Depends(get_ctx)):
     return payload
 
 
-@router.get("/track/{track_id}/summary")
-def track_summary(track_id: str, ctx: MonitorContext = Depends(get_ctx)):
-    """Lightweight per-module summary: slug, status, pipeline version, review badges only."""
-    manifest = load_manifest(ctx)
-    level_cfg = next((l for l in LEVELS if l["id"] == track_id), None)
-    if not level_cfg:
-        raise HTTPException(status_code=404, detail=f"Track {track_id} not found")
-
-    track_modules = _track_modules(manifest.get("levels", {}), track_id, ctx)
-    return scan_track_summary_cached(track_id, level_cfg["path"], track_modules, ctx=ctx)
-
-
 @router.get("/track/{track_id}")
 def track_detail(track_id: str, ctx: MonitorContext = Depends(get_ctx)):
     """Per-module detail for one track."""
@@ -660,111 +644,3 @@ def module_detail(track_id: str, slug: str, ctx: MonitorContext = Depends(get_ct
     result.update(orch_info)
 
     return result
-
-
-@router.get("/pipeline")
-def pipeline_status(ctx: MonitorContext = Depends(get_ctx)):
-    """Two-stage pipeline status: otaman queue, hetman queue, active builds."""
-    active_builds = find_active_builds(ctx)
-    otaman_queue, hetman_queue, final_review_queue = scan_pipeline_queues(ctx)
-    dispatcher_state = read_dispatcher_state(ctx)
-
-    return {
-        "active_builds": active_builds,
-        "otaman_queue": otaman_queue[:50],
-        "hetman_queue": hetman_queue[:50],
-        "final_review_queue": final_review_queue[:50],
-        "otaman_queue_total": len(otaman_queue),
-        "hetman_queue_total": len(hetman_queue),
-        "final_review_queue_total": len(final_review_queue),
-        "broker_messages": [],
-        "dispatcher_state": dispatcher_state,
-        "timestamp": datetime.now(UTC).isoformat(),
-    }
-
-
-@router.get("/activity-config")
-def activity_config(_ctx: MonitorContext = Depends(get_ctx)):
-    """Activity type reference: types, min items per level, forbidden types."""
-    types = []
-    for act_type in monitor_surface.VALID_ACTIVITY_TYPES:
-        complexity = monitor_surface.ACTIVITY_COMPLEXITY.get(act_type, {})
-        available_levels = list(complexity.keys()) if complexity else []
-        types.append(
-            {
-                "type": act_type,
-                "available_levels": available_levels,
-                "complexity": complexity,
-            }
-        )
-
-    levels = {}
-    for level_key, cfg in monitor_surface.LEVEL_CONFIG.items():
-        levels[level_key] = {
-            "target_words": cfg.get("target_words", 0),
-            "min_activities": cfg.get("min_activities", 0),
-            "min_items_per_activity": cfg.get("min_items_per_activity", 0),
-            "min_types_unique": cfg.get("min_types_unique", 0),
-            "priority_types": list(cfg.get("priority_types", set())),
-            "required_types": list(cfg.get("required_types", set())),
-            "forbidden_types": list(cfg.get("forbidden_types", set())),
-        }
-
-    restrictions = {}
-    for level_key, r in monitor_surface.ACTIVITY_RESTRICTIONS.items():
-        restrictions[level_key] = {
-            "forbidden": list(r.get("forbidden", [])),
-        }
-
-    return {
-        "types": types,
-        "levels": levels,
-        "restrictions": restrictions,
-    }
-
-
-# ==================== RETIRED COMMS VIEWS ====================
-
-_COMMS_RETIRED = "Dashboard messaging has been retired."
-
-
-@router.get("/comms")
-def comms_status():
-    """Return the retired communications dashboard status."""
-    return {
-        "watcher": {"running": False, "pid": None},
-        "stats": {},
-        "unread": {},
-        "tasks": [],
-        "stuck_tasks": [],
-        "recent_messages": [],
-        "delivery_stats": {},
-        "watcher_log_tail": [],
-        "timestamp": datetime.now(UTC).isoformat(),
-        "error": _COMMS_RETIRED,
-    }
-
-
-@router.get("/comms/message/{message_id}")
-def comms_message_detail(message_id: int):
-    """Return the retirement notice in the existing message-not-found response."""
-    raise HTTPException(status_code=404, detail=_COMMS_RETIRED)
-
-
-@router.get("/comms/conversation/{task_id}")
-def comms_conversation(task_id: str):
-    """Return the empty conversation envelope for the requested task."""
-    return {"task_id": task_id, "messages": [], "count": 0}
-
-
-@router.get("/comms/messages")
-def comms_messages(
-    limit: int = 50,
-    offset: int = 0,
-    from_llm: str | None = None,
-    to_llm: str | None = None,
-    task_id: str | None = None,
-    unread_only: bool = False,
-):
-    """Return the empty message page with the requested pagination values."""
-    return {"messages": [], "total": 0, "limit": limit, "offset": offset}
