@@ -44,4 +44,4 @@ The reader remembered the contrast between the named witnesses and the unnamed p
 
 ## Browser checks of the rich page
 
-Chromium, 23 December 2026, at 1440 and 390 px, opened as a file and again inside a sandboxed frame. No sideways scrolling, 18 of 18 pictures loaded and enlarged, no outside request, no console error, no axe violation. All 17 word links opened their cards. All 20 map stops opened theirs, and all 15 links from a stop to its story and back worked, by mouse. One stop was also opened from the keyboard.
+Chromium, 23 December 2026, at 1440 and 390 px, the one-file page, opened as a file and again inside a sandboxed frame. No sideways scrolling, 18 of 18 pictures loaded and enlarged, no outside request, no console error, no axe violation. All 17 word links opened their cards. All 20 map stops opened theirs, and all 15 links from a stop to its story and back worked, by mouse. One stop was also opened from the keyboard.

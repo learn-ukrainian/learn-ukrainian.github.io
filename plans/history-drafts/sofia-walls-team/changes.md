@@ -47,10 +47,10 @@ All of these were rewritten for this lesson. No block was pasted.
 
 ## Extras
 
-- **Pictures:** 18, all inside the page file. Nine are new: the Onuphrius fresco, the manuscript page, the tomb, the choir gallery, the photograph and drawing of the thief's curse, the photograph and drawing of inscription 2100, and the dove, which is a detail of a picture the lesson already had.
+- **Pictures:** 18. Nine are new: the Onuphrius fresco, the manuscript page, the tomb, the choir gallery, the photograph and drawing of the thief's curse, the photograph and drawing of inscription 2100, and the dove, which is a detail of a picture the lesson already had.
 - **Maps:** the cathedral map went from five inscriptions to 12 stops. A second map shows eight places outside the cathedral. Each stop opens a card and leads back to its place in the story.
 - **Ending:** four questions that ask the reader to look or to judge. None asks to recall a fact.
-- **The page:** one file. Nothing is loaded from outside, including the letters of the old alphabets, which now come from a font inside the page.
+- **The page:** nothing is loaded from the internet. The letters of the old alphabets now come from a font inside the page. For reading, the page is built as one file with the pictures inside. The repository keeps the same page as `render/draft.html` with the pictures beside it, because the secret scan takes packed picture data for service keys. The checksum of the one-file page is in the pull request.
 
 ## Smaller corrections to the base
 
