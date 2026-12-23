@@ -1,5 +1,6 @@
 // Compares an approved page with the lesson made from it. Nothing may be lost,
 // added or changed: words, stress marks, links, pictures and their descriptions.
+import type { Element } from 'happy-dom';
 import { navOf, parsePage } from './convert.ts';
 import { blocksOf, GO, picturesOf, type LessonData } from './lesson.ts';
 
@@ -51,6 +52,19 @@ function visible(value: unknown, key = ''): string[] {
   return Object.entries(value).flatMap(([name, item]) => visible(item, name));
 }
 
+/** Removes the controls and the repeated headings, so only the text of the lesson is left. */
+function strip(main: Element) {
+  const page = main.ownerDocument;
+  // One drawing may borrow a group from another. The reader sees it in both.
+  for (const use of Array.from(main.querySelectorAll('.geo use'))) {
+    use.replaceWith(page.getElementById(use.getAttribute('href')!.slice(1))!.cloneNode(true));
+  }
+  for (const control of Array.from(main.querySelectorAll(CONTROLS + ',' + HEADS))) {
+    // In some keys the name of the stop is itself the control.
+    if (!control.closest('.nm') && !control.querySelector('.nm')) control.remove();
+  }
+}
+
 export function compareWithApproved(source: string, data: LessonData) {
   // A borrowed opening picture is not on the approved page.
   const lesson = data.cover?.borrowed ? { ...data, cover: undefined } : data;
@@ -73,14 +87,7 @@ export function compareWithApproved(source: string, data: LessonData) {
       .slice(-2)
       .map((column) => column.textContent.trim()),
   );
-  // One drawing may borrow a group from another. The reader sees it in both.
-  for (const use of Array.from(main.querySelectorAll('use'))) {
-    use.replaceWith(page.getElementById(use.getAttribute('href')!.slice(1))!.cloneNode(true));
-  }
-  for (const control of Array.from(main.querySelectorAll(CONTROLS + ',' + HEADS))) {
-    // In some keys the name of the stop is itself the control.
-    if (!control.closest('.nm') && !control.querySelector('.nm')) control.remove();
-  }
+  strip(main);
   for (const link of Array.from(main.querySelectorAll('.nm a')))
     link.replaceWith(...link.childNodes);
   const { title, label, period, cover, sections } = lesson;
@@ -111,3 +118,34 @@ export function compareWithApproved(source: string, data: LessonData) {
 type Comparison = ReturnType<typeof compareWithApproved>;
 export const differs = (comparison: Comparison) =>
   Object.values(comparison).some(({ lost, added }) => lost.length || added.length);
+
+// What the page of the site adds around the lesson.
+const ADDED = [
+  '.start',
+  '.bookmark',
+  '.l-borrowed',
+  '.l-views',
+  '.l-card',
+  '.l-mark',
+  '.l-own',
+  '.l-dates .l-label',
+  '.l-note > b',
+  '.l-next',
+  '.l-back',
+  '.l-here',
+  'dialog',
+].join();
+
+/** The first place where the page of the site reads differently from the approved page. */
+export function firstDifference(source: string, rendered: string) {
+  const [approved, own] = [source, rendered].map((html) => parsePage(html).querySelector('main')!);
+  strip(approved);
+  // Some pages keep the map beside the whole story. The site shows it at the list of places.
+  approved.querySelector('ol.key')?.before(...approved.querySelectorAll('.rail svg.geo'));
+  for (const added of Array.from(own.querySelectorAll(ADDED))) added.remove();
+  const [before, after] = [approved, own].map((main) => tokens(decode(main.innerHTML)));
+  const at = before.findIndex((word, i) => word !== after[i]);
+  if (at < 0 && before.length === after.length) return;
+  const place = at < 0 ? before.length : at;
+  return [before, after].map((words) => words.slice(Math.max(0, place - 4), place + 6).join(' '));
+}

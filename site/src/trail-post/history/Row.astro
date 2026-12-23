@@ -1,0 +1,44 @@
+---
+import type { Picture, Row } from './lesson';
+
+interface Props { row: Row; wide?: boolean }
+const { row, wide = false } = Astro.props;
+const sizes = wide ? '(max-width: 760px) 92vw, 440px' : '(max-width: 760px) 92vw, 690px';
+const source = ({ file, width }: Picture) => ({
+  src: file + '.webp',
+  srcset: `${file}.webp ${Math.min(width, 760)}w, ${file}@2x.webp ${Math.min(width, 1600)}w`,
+});
+---
+<div class:list={['l-row', row.kind && 'l-' + row.kind, { 'l-bare': !row.body.length }]} id={row.id}
+  data-at={row.at?.stop} data-label={row.at?.label}>
+  {row.body.length > 0 && <div class="l-text">
+    {row.body.map(part => {
+      if (part.type === 'text') return <p set:html={part.html} />;
+      if (part.type === 'heading') return <h3>
+        {part.label && <span class="l-label" set:html={part.label} />}<Fragment set:html={part.html} />
+      </h3>;
+      if (part.type === 'list') return <ul>{part.items.map(item => <li set:html={item} />)}</ul>;
+      if (part.type === 'table') return <div class="l-table" tabindex="0" role="group" aria-label="Таблиця"><table>
+        <thead><tr>{part.head.map(cell => <th scope="col" set:html={cell} />)}</tr></thead>
+        <tbody>{part.rows.map(cells => <tr>{cells.map(cell => <td set:html={cell} />)}</tr>)}</tbody>
+      </table></div>;
+      return <div class:list={['l-pictures', { 'l-across': part.across }]}>{part.items.map(picture => {
+        const { alt, width, height, label, caption, fold } = picture;
+        const Holder = fold ? 'details' : 'figure';
+        return <Holder class:list={[{ 'l-tall': height > width * 1.2 }]}>
+          {fold && <summary set:html={fold} />}
+          <a class="l-photo" href={picture.file + '@2x.webp'}>
+            <img {...source(picture)} {...{ alt, width, height, sizes }} loading="lazy" decoding="async" />
+          </a>
+          {label && <strong class="l-label" set:html={label} />}
+          {caption && (fold ? <p set:html={caption} /> : <figcaption set:html={caption} />)}
+        </Holder>;
+      })}</div>;
+    })}
+  </div>}
+  {row.notes.length > 0 && <div class="l-notes">
+    {row.notes.map(note => <p class="l-note" id={note.id}>
+      {note.n && <b>{note.n}</b>} <Fragment set:html={note.html} />
+    </p>)}
+  </div>}
+</div>

@@ -1,0 +1,586 @@
+/* The body of a history lesson. The cover and the dialogs use the reader's styles. */
+[data-trail-post] .l-cover {
+  & h1 {
+    --title-size: clamp(2.7rem, 5.6vw, 4.9rem);
+    max-width: 9em;
+    margin-bottom: 1.1rem;
+    line-height: 1.02;
+  }
+  & .l-period {
+    font: 1.2rem/1.45 var(--serif);
+    color: var(--soft);
+    margin-bottom: 1.8rem;
+  }
+  & .l-plain {
+    grid-template-columns: 1fr;
+  }
+  & .l-wide {
+    padding-left: 2rem;
+  }
+  & .l-wide .plate img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 26rem;
+    border-radius: 0.7rem;
+    box-shadow: 0 0.6rem 1rem var(--tp-shadow);
+  }
+  & .l-wide figcaption {
+    margin-top: 0.7rem;
+  }
+}
+[data-trail-post] .lesson {
+  --gap: clamp(2rem, 5vw, 4.5rem);
+  padding-top: 1rem;
+  font: 1.25rem/1.6 var(--serif);
+
+  & p {
+    max-width: none;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  & .l-part {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  & h2 {
+    display: flex;
+    gap: 0.45em;
+    font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+    letter-spacing: -0.024em;
+    line-height: 1.12;
+    margin-bottom: 1.9rem;
+  }
+  & h2 svg {
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+    margin-top: 0.17em;
+  }
+  & h3 {
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    margin-bottom: 1rem;
+  }
+  & .l-label {
+    display: block;
+    color: var(--period);
+    font: 700 0.85rem/1.5 var(--sans);
+  }
+
+  /* A step of the story, with its sources beside it. */
+  & .l-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    gap: 0.9rem var(--gap);
+    align-items: start;
+  }
+  & .l-row + .l-row,
+  & .l-map + .l-row,
+  & .l-beside + .l-row,
+  & .l-aside + .l-row,
+  & .l-words + .l-row {
+    margin-top: 2.1rem;
+  }
+  & .l-text > * + * {
+    margin-top: 1rem;
+  }
+  & .l-lead .l-text > p {
+    font-size: 1.18em;
+    line-height: 1.45;
+  }
+  & .l-myth .l-text {
+    padding: 1.3rem 1.6rem;
+    background: var(--muted);
+    border-left: 5px solid var(--metal);
+  }
+  & .l-myth strong {
+    display: block;
+    color: var(--primary);
+    font-size: 1.15em;
+    line-height: 1.25;
+    margin-bottom: 0.3em;
+  }
+  & .l-notes {
+    display: grid;
+    gap: 0.9rem;
+  }
+  & .l-note {
+    padding-left: 1rem;
+    border-left: 1px solid var(--metal);
+    color: var(--soft);
+    font: 0.94rem/1.55 var(--sans);
+  }
+  & .l-note b {
+    color: var(--text);
+    margin-right: 0.3em;
+  }
+  & .l-bare .l-notes {
+    grid-column: 1;
+  }
+  & ul {
+    margin: 0;
+    padding-left: 1.15em;
+  }
+  & .l-text li + li {
+    margin-top: 0.7em;
+  }
+  & .l-text:has(> ul) {
+    grid-column: 1 / -1;
+  }
+
+  /* Pictures */
+  & .l-pictures {
+    display: grid;
+    gap: 1rem;
+  }
+  & .l-across {
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  }
+  & figure {
+    margin: 0;
+  }
+  & .l-tall {
+    max-width: 440px;
+  }
+  & .l-photo {
+    display: block;
+    padding: 0.4rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    cursor: zoom-in;
+  }
+  & .l-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.25rem;
+  }
+  & figcaption,
+  & details p {
+    margin-top: 0.5rem;
+    color: var(--soft);
+    font: 0.94rem/1.5 var(--sans);
+  }
+  & summary {
+    padding: 0.6rem 0;
+    width: fit-content;
+    color: var(--primary);
+    font: 700 1rem/1.4 var(--sans);
+  }
+  & .l-beside {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+  & .l-beside .l-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A side story */
+  & .l-aside {
+    margin: 2.8rem 0;
+    padding: 1.8rem clamp(1.2rem, 3vw, 2rem) 2rem;
+    background: var(--muted);
+    border-top: 4px solid var(--metal);
+    border-radius: 0 0 0.6rem 0.6rem;
+  }
+  & .l-aside:last-child {
+    margin-bottom: 0;
+  }
+  & .l-aside .l-label,
+  & .l-aside .l-note,
+  & .l-myth .l-note {
+    color: var(--text);
+  }
+  & .l-table {
+    overflow-x: auto;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 1rem/1.45 var(--sans);
+  }
+  & :is(td, th) {
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+    overflow-wrap: normal;
+  }
+
+  /* A map or a plan. The drawing keeps its own light paper in the dark theme. */
+  & .l-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2.4rem;
+    align-items: start;
+  }
+  & .l-board {
+    position: sticky;
+    top: calc(var(--nav) + 1rem);
+  }
+  & .l-map:has(.l-drawings > svg + svg) .l-board {
+    position: static;
+  }
+  & .l-drawings {
+    display: grid;
+    gap: 1rem;
+  }
+  & .l-drawings > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - var(--nav) - 13rem);
+    min-height: 18rem;
+    background: #fffdf6;
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+  }
+  & .l-map:has(.l-drawings > svg + svg) .l-drawings > svg {
+    max-height: none;
+  }
+  & .l-drawings [hidden] {
+    display: none;
+  }
+  & .l-drawings [tabindex] {
+    cursor: pointer;
+  }
+  & .l-drawings :focus-visible {
+    outline: 3px solid #1146bf;
+    outline-offset: 2px;
+  }
+  & .l-drawings .stop.on :is(circle, rect + rect, .pin) {
+    fill: #123b35;
+    stroke: #e86b0f;
+    stroke-width: 4;
+  }
+  & .l-views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  & .l-views button {
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.45rem;
+    font: 700 0.94rem/1.2 var(--sans);
+  }
+  & .l-views [aria-pressed='true'] {
+    background: var(--text);
+    color: var(--bg);
+  }
+  & .l-legend {
+    list-style: none;
+    padding: 0.7rem 0 0;
+    font: 0.94rem/1.5 var(--sans);
+    color: var(--soft);
+  }
+  & .l-legend svg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.6rem;
+    background: #fffdf6;
+    padding: 0.15rem;
+    box-sizing: content-box;
+  }
+  & .l-card {
+    min-height: 7rem;
+    margin-top: 0.8rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface);
+    border-left: 5px solid var(--metal);
+    font-size: 1.12rem;
+    line-height: 1.45;
+  }
+  & .l-card > p {
+    color: var(--soft);
+    font: 0.94rem/1.45 var(--sans);
+  }
+  & .l-card > strong {
+    display: block;
+  }
+  & .l-map small,
+  & .l-about {
+    display: block;
+  }
+  & .l-map small {
+    color: var(--soft);
+    font: 0.94rem/1.45 var(--sans);
+  }
+  & .l-stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 1.14rem;
+    line-height: 1.45;
+  }
+  & .l-stops li {
+    position: relative;
+    padding: 0.65rem 0.6rem 0.65rem 2.9rem;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+  }
+  & .l-stops li.on {
+    background: color-mix(in srgb, var(--metal) 22%, transparent);
+  }
+  & .l-mark {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.75rem;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--lu-on-primary);
+    font: 700 0.92rem/1.7rem var(--sans);
+    text-align: center;
+  }
+  & .l-square {
+    border-radius: 0.15rem;
+  }
+
+  /* Dates, words, questions */
+  & .l-dates {
+    list-style: none;
+    margin: 0 0 0 0.5rem;
+    padding: 0;
+    border-left: 1px solid var(--metal);
+    font-size: 1.16rem;
+  }
+  & .l-dates > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 0.3rem 1.5rem;
+    padding: 0.65rem 0 0.65rem 1.7rem;
+  }
+  & .l-dates.l-world > li {
+    grid-template-columns: 10.5rem 1fr 1fr;
+  }
+  & .l-dates > li::before {
+    content: '';
+    position: absolute;
+    left: -5.5px;
+    top: 1.3rem;
+    width: 10px;
+    height: 10px;
+    background: var(--metal);
+    transform: rotate(45deg);
+  }
+  & .l-dates strong {
+    color: var(--period);
+  }
+  & .l-words {
+    margin: 0;
+    font-size: 1.14rem;
+  }
+  & .l-words > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0.2rem 1rem;
+    padding: 0.5rem 0;
+  }
+  & .l-words :is(dt, dd) {
+    margin: 0;
+  }
+  & .l-words dt {
+    font:
+      700 1.08rem/1.7 'Noto Sans',
+      var(--sans);
+  }
+  & .l-words > div:target {
+    background: color-mix(in srgb, var(--metal) 22%, transparent);
+  }
+  & .l-questions {
+    list-style: none;
+    padding: 0;
+  }
+  & .l-questions li {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 0.6rem var(--gap);
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  & .l-source {
+    font: 0.94rem/1.6 var(--sans);
+  }
+  & .l-next {
+    padding: 2.5rem 0 0;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 700;
+  }
+
+  /* A place that a link leads to. It takes the focus but is not a control. */
+  & [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  /* Marks inside the text */
+  & .word {
+    color: inherit;
+    text-decoration: underline dotted var(--primary) 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  & .word:hover {
+    color: var(--primary);
+  }
+  & .nb {
+    white-space: nowrap;
+  }
+  & .quote {
+    font-style: italic;
+  }
+}
+[data-trail-post] :is(.old, .glag) {
+  font-family: Davnia, var(--serif);
+  font-size: 1.12em;
+}
+[data-trail-post] .glag {
+  font-size: 1.3em;
+  line-height: 0;
+  vertical-align: -0.13em;
+}
+[data-trail-post] .l-go {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.45rem;
+  background: var(--primary);
+  color: var(--lu-on-primary);
+  font: 700 1rem var(--sans);
+  text-decoration: none;
+}
+[data-trail-post] :is(.l-back, .l-here) {
+  position: fixed;
+  bottom: 1rem;
+  z-index: 4;
+  max-width: calc(50vw - 1.5rem);
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 0.45rem;
+  box-shadow: 0 0.2rem 0.9rem var(--tp-shadow);
+  font: 700 0.98rem/1.4 var(--sans);
+  text-decoration: none;
+}
+[data-trail-post] .l-back {
+  right: 1rem;
+  background: var(--primary);
+  color: var(--lu-on-primary);
+}
+[data-trail-post] .l-here {
+  left: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+[data-trail-post] .l-zoom {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 3.6rem 1rem 1rem;
+  border: 0;
+  background: #10211ef2;
+
+  & > button {
+    position: fixed;
+    right: 0.8rem;
+    top: 0.5rem;
+    width: 44px;
+    height: 44px;
+    color: #fff;
+    font-size: 1.7rem;
+  }
+  & > div {
+    height: 100%;
+    overflow: auto;
+  }
+  & img {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+    height: auto;
+    width: 1400px;
+    background: #fffdf6;
+    cursor: zoom-in;
+  }
+  &.l-up img {
+    width: auto;
+    max-height: 100%;
+  }
+  &.l-big img {
+    width: max(1800px, 170%);
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+  }
+  &.l-up.l-big img {
+    width: min(900px, 170%);
+  }
+}
+@media (min-width: 761px) {
+  /* On a wide screen the headings of the two columns stand only at the top. */
+  [data-trail-post] .lesson .l-dates > li:not(:first-child) .l-label {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  [data-trail-post] .l-cover {
+    & h1 {
+      --title-size: clamp(2.3rem, 11.5vw, 3.6rem);
+      margin-bottom: 0.8rem;
+    }
+    & .l-period {
+      font-size: 1.08rem;
+      margin-inline: auto;
+    }
+    & .l-wide {
+      padding: 1.2rem 0 0;
+    }
+  }
+  [data-trail-post] .lesson {
+    font-size: 1.15rem;
+
+    & .l-part {
+      padding: 2.1rem 0;
+    }
+    & h2 {
+      margin-bottom: 1.4rem;
+    }
+    & :is(.l-row, .l-beside, .l-aside .l-row, .l-map, .l-questions li, .l-words > div) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .l-map {
+      gap: 1.2rem;
+    }
+    & .l-board {
+      position: static;
+    }
+    & .l-drawings > svg {
+      max-height: none;
+      min-height: 0;
+    }
+    & .l-dates > li,
+    & .l-dates.l-world > li {
+      grid-template-columns: minmax(0, 1fr);
+      padding-left: 1.2rem;
+    }
+    & :is(.l-stops, .l-words, .l-dates, .l-card) {
+      font-size: 1.08rem;
+    }
+  }
+}
+@media print {
+  [data-trail-post] :is(.l-back, .l-here, .l-card, .l-views) {
+    display: none;
+  }
+}

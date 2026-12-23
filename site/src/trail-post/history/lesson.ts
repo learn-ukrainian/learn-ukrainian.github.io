@@ -153,9 +153,14 @@ export const lessonSchema = z
     // The year the story begins, negative before our era. It orders the section.
     year: z.int(),
     era: tone,
+    // For lists: the time alone and the main places. The period holds both and more.
+    when: plain.optional(),
+    place: z.array(plain).nonempty().optional(),
     title: plain,
     label: plain.optional(),
     period: plain,
+    // The lesson brings a font, letters.woff2, for historic letters.
+    letters: z.literal(true).optional(),
     // The opening picture of the approved page. A page without one may borrow a picture
     // from the lesson; the editor names it with --cover.
     cover: picture.extend({ borrowed: z.literal(true).optional() }).optional(),

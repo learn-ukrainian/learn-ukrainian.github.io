@@ -11,12 +11,14 @@ function setMap(open: boolean) {
   byId('panel').hidden = !open;
 }
 
-function initDialogs() {
-  const show = (dialog: HTMLDialogElement) => {
-    dialog.showModal();
-    dialog.scrollTop = 0;
-    dialog.querySelector('button')!.focus({ preventScroll: true });
-  };
+export function openDialog(dialog: HTMLDialogElement) {
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.querySelector('button')!.focus({ preventScroll: true });
+}
+
+/** The first button of a dialog closes it, and so does a click beside it. */
+export function closeButtons() {
   for (const dialog of document.querySelectorAll('dialog')) {
     dialog.querySelector('button')!.onclick = () => dialog.close();
     dialog.onclick = (event) => {
@@ -31,7 +33,11 @@ function initDialogs() {
         dialog.close();
     };
   }
-  byId('contents').onclick = () => show(select<HTMLDialogElement>('#index'));
+}
+
+function initDialogs() {
+  closeButtons();
+  byId('contents').onclick = () => openDialog(select<HTMLDialogElement>('#index'));
   const dictionary = select<HTMLDialogElement>('#dictionary');
   const glossary: Story['glossary'] = JSON.parse(dictionary.dataset.words!);
   for (const button of document.querySelectorAll<HTMLElement>('.word')) {
@@ -40,7 +46,7 @@ function initDialogs() {
       dictionary.querySelector('b')!.textContent = entry.word;
       dictionary.querySelector('p')!.textContent = entry.meaning;
       dictionary.querySelector('small')!.textContent = entry.source;
-      show(dictionary);
+      openDialog(dictionary);
     };
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.fn')) {
@@ -60,12 +66,12 @@ function initDialogs() {
         const evidence = byId(link.hash.slice(1)).querySelector('span')!;
         excerpt.replaceChildren(evidence.cloneNode(true));
       }
-      show(proof);
+      openDialog(proof);
     };
   }
 }
 
-function initBookmarks(chapters: HTMLElement[]) {
+export function initBookmarks(chapters: HTMLElement[]) {
   const key = 'lu-trail:v1:' + location.pathname;
   const checkbox = select<HTMLInputElement>('#remember');
   const resume = select<HTMLAnchorElement>('#resume');

@@ -1,13 +1,14 @@
 // Brings an approved lesson folder into the site. README.md shows the steps.
 //   node src/trail-post/history/import.ts <folder> --slug sofia --year 1018 --era pine [--cover onuph]
-// A second run keeps what was set by hand: year, era, cover, announcement and `published`.
+// A second run keeps what was set by hand: year, era, when, place, cover, announcement
+// and `published`.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { z } from 'astro/zod';
-import { convertPage, parsePage } from './convert.ts';
+import { convertPage, fontOf, parsePage } from './convert.ts';
 import { lessonSchema, picturesOf, validateLesson, type LessonData } from './lesson.ts';
 import { compareWithApproved, differs } from './proof.ts';
 
@@ -67,6 +68,8 @@ const result = lessonSchema.safeParse({
   },
   year: values.year ? Number(values.year) : before.year,
   era: values.era ?? before.era,
+  when: before.when,
+  place: before.place,
   ...converted,
   cover,
   whats_new: before.whats_new,
@@ -80,6 +83,8 @@ if (differs(comparison))
 
 // Prepare every file first. A wrong picture then leaves the lesson on disk as it was.
 const files: [string, string | Buffer][] = [[file, JSON.stringify(lesson, null, 2) + '\n']];
+const font = fontOf(source);
+if (font) files.push([join(target, 'letters.woff2'), font]);
 const extension = new Map(
   [...source.matchAll(/<img\b[^>]*\ssrc="([^"]+)\.(\w+)"/g)].map(([, name, ext]) => [name, ext]),
 );
