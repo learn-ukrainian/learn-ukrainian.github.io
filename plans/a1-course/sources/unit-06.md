@@ -8,7 +8,7 @@ Use these notes to write unit 6. Each lesson has the same six parts: how Ukraini
 - **Method.** Part 1 describes what a book or teacher does. No exercise is copied. The picture ideas are ours unless the row says that the book has the picture. The podcast rows rest on the public episode pages and on earlier research notes about the podcast, and «Добра форма» was read in the library copy.
 - **Sentences.** The last column shows what each sentence rests on. "Word for word" means that the source has this sentence (a capital letter or a full stop may differ). In all other rows the sentence is ours, built on the pattern named there. "GRAC" is the General Regionally Annotated Corpus of Ukrainian (ГРАК). "Standard" is the State Standard 2024. "ULP" is Ukrainian Lessons Podcast, "FMU" is 5 Minute Ukrainian and "UL" is a page on the same site, all by Anna Ohoiko.
 - **Stress.** In the sentences, dialogues and word lists every word of two or more syllables carries its stress mark.
-- **Words.** The word lists come from the draft A1 course word list. "Use" means the learner says the word. "Understand" means the learner only recognises it. "Level" is the level in the PULS vocabulary list, and "-" means that PULS does not have the word. PULS lists paired forms as one entry, for example «вчити, учити» or «повинний, повинен», so search for the pair. Where a second word in brackets has another level, the row says so.
+- **Words.** The word lists come from the draft A1 course word list. "Use" means the learner says the word. "Understand" means the learner only recognises it. "Level" is the level in the PULS vocabulary list, and "-" means that a search on the PULS site did not find the word. Check the site itself, because the copy of PULS in our tools misses some words. PULS lists paired forms as one entry, for example «вчити, учити» or «повинний, повинен», so search for the pair. Where a second word in brackets has another level, the row says so.
 - **Meaning.** The column "Meaning from" names the dictionary: ULIF (Словники України) where it gives a short meaning, then СУМ-20, then ВТС (Великий тлумачний словник). "СУМ-20 (copy)" means the unofficial copy of СУМ-20 on slovnyk.me, which was not compared with the official edition. ВТС was also read on slovnyk.me.
 - **Size.** Dialogues have four to six lines, as the State Standard sets for A1. The outline gives the main text of unit 6 a length of 40 to 70 words.
 - **Recordings.** They are free to hear but are © Ukrainian Lessons, so link to them and do not copy them. Lengths come from the public podcast feed. Nobody has listened to them for these notes, so listen before you choose a passage. Many of them use grammar the learner does not have yet.
@@ -95,7 +95,7 @@ Patterns: «Добра форма» 21.2 (a talk about a job) and ULP 1-37 (stud
 
 ### 4. What English speakers get wrong
 
-- They look for "am working" and say *я є працюю*. **Teacher:** "Ukrainian has one present. *Я працюю* is both *I work* and *I am working*. Nothing goes in between."
+- They look for "am working" and say *я є працюю*. **Teacher:** "Ukrainian has one present. *Я працюю* is both *I work* and *I am working*. There is no extra word for *am*."
 - They keep *-ва-* and say *я працюваю*. **Teacher:** "Take *працювати*, drop *-вати*, add *-ю*: *працюю*. Then it goes like *читаю*."
 - They use one verb for every "study". **Teacher:** "*Вчуся* tells where: *вчуся в університеті*. *Вивчаю* tells what: *вивчаю українську мову*."
 
@@ -193,7 +193,7 @@ Patterns: UL phrasebook "Language" (understanding, asking for a word) and ULP 1-
 
 ### 4. What English speakers get wrong
 
-- They say *я говорю українська* or *український*. **Teacher:** "After *говорю* the language always ends in *-ою*: *українською, англійською*. Learn it as one phrase."
+- They say *я говорю українська* or *український*. **Teacher:** "After *говорю* say *українською* or *англійською*. Learn each one as a phrase." These are the two expressions practised here, not a rule for every language. *Говорити по-українськи* is also right (ВЕСУМ, GRAC), and Антоненко-Давидович, «Як ми говоримо», p. 72, allows both *англійською мовою* and *по-англійському*. *Іврит* gives *говорити івритом* (ВЕСУМ, GRAC). Do not mark these forms wrong.
 - They give *говорити* the endings of *читати*: *говорєш*. **Teacher:** "*Читати* has *е*, *говорити* has *и*: *читаєш*, but *говориш*. For *they* it is *-ять*: *говорять*."
 - They say *я сидю*. **Teacher:** "Only *я* changes the sound: *я сиджу*. After that it is easy: *сидиш, сидить*."
 - They write languages with a capital letter. **Teacher:** "In Ukrainian *українська* and *англійська* start with a small letter."
@@ -582,15 +582,15 @@ Patterns: Пономарова, p. 85 (*О котрій годині …?*), «�
 | обі́дній | adjective | lunch (break) | understand | A2 | СУМ-20 (copy) |
 | чверть | noun f | quarter | understand | B1 | СУМ-20 (copy) |
 | рі́вно | adverb | exactly | understand | B1 | СУМ-20 (copy) |
-| гра́фік | noun m | schedule | understand | - | ULIF |
+| гра́фік | noun m | schedule | understand | B2 (PULS gives no definition) | ULIF |
 | трива́ти | verb impf | to last | understand | B1 | ULIF |
 | секу́нда | noun f | second | understand | A1 | СУМ-20 (copy) |
 
-**Watch:** *початок* and *кінець* are easiest on a timetable: поча́ток о дев'я́тій, кіне́ць о шо́стій. *До* + hour is a ready phrase. До ве́чора! and По телефо́ну are ready phrases too.
+**Watch:** *початок* and *кінець* are easiest on a timetable: поча́ток о дев'я́тій, кіне́ць о шо́стій. *До* + hour is a ready phrase. До ве́чора! and По телефо́ну are ready phrases too. PULS lists *графік* as an inanimate noun at B2 (https://puls.peremova.org/lexemes/27984) but gives no definition, so the level belongs to the word and is not proved for the meaning "schedule".
 
 ### 4. What English speakers get wrong
 
-- They say *в дев'ять* for "at nine". **Teacher:** "*At* with a clock is *о*, and the hour ends in *-ій*: *о дев'ятій*. Before *одинадцятій* say *об*."
+- They say *в дев'ять* for "at nine". **Teacher:** "For *at nine* say *о дев'ятій*: first *о*, then the hour in *-ій*. Before *одинадцятій* say *об*." This is not a rule for every clock time: *о пів на третю* is also right, and so is *у десять по сьомій* (Авраменко, 11 клас, 2019, p. 41).
 - They hear "half three" in *пів на третю* and come at 3:30. **Teacher:** "Ukrainian looks ahead: half of the *third* hour. *Пів на третю* is 2:30."
 - They use ordinals for the minutes too. **Teacher:** "The hour is *which?*, the minutes are *how many?*: *сьома п'ятнадцять*."
 - A woman says *я зайнятий*. **Teacher:** "A man says *зайнятий*, a woman says *зайнята*."
@@ -604,7 +604,7 @@ Patterns: Пономарова, p. 85 (*О котрій годині …?*), «�
 
 ### 6. A fact of Ukrainian life
 
-Ukrainian law gives every worker a break to rest and eat. It is no longer than two hours and, as a rule, starts four hours after work begins. Source: Наровлянський, «Правознавство», 11 клас, 2019, p. 207.
+Ukrainian law gives workers a break to rest and eat. It is no longer than two hours and, as a rule, starts four hours after work begins. Some people cannot leave their post, for example guards and firefighters. They must be able to eat at work instead. Source: Наровлянський, «Правознавство», 11 клас, 2019, p. 207.
 
 ## Lesson 53. Always, often, never
 
@@ -692,7 +692,7 @@ Patterns: UL "Adverbs of Frequency" (how often) and FMU 1-58 (a usual day).
 
 - They leave out *не* after *ніколи*: *я ніколи снідаю*. **Teacher:** "Ukrainian says *no* twice: *Я ніколи не снідаю.* The *не* must stay."
 - They say *в ранок* or *у вечір* for "in the morning". **Teacher:** "Each part of the day has its own single word: *вранці, вдень, ввечері, вночі*."
-- They look for a separate word for "every" in "every day". **Teacher:** "*Щодня* is one word and never changes."
+- They do not see "every" inside *щодня* and add another word for it. **Teacher:** "*Щодня* is one word and never changes. *Every* is already inside." *Кожного дня* is also right (GRAC), so do not mark it wrong.
 - They worry about the order. **Teacher:** "Put the word before the verb and you are safe: *часто читаю, рідко готую*."
 
 ### 5. Free recordings
@@ -787,9 +787,9 @@ Patterns: the Standard (*не може говорити*) and «Добра фо�
 
 ### 4. What English speakers get wrong
 
-- They look for "to". **Teacher:** "The *to* is already inside: *-ти*. *Хочу говорити*: two verbs, nothing between them."
+- They look for "to". **Teacher:** "The *to* is already inside: *-ти*. *Хочу говорити*: there is no extra word for *to*."
 - They say *я треба працювати*. **Teacher:** "The need comes to me: *мені треба*. The same *мені* as in *мені подобається*."
-- They use *можу* for every "can". **Teacher:** "*Вмію* means I have learnt how. *Можу* means it is possible now. *Я вмію готувати, але зараз не можу.*"
+- They use *можу* for every "can". **Teacher:** "*Вмію* means I have learnt how. *Можу* means it is possible now. *Я вмію готувати, але зараз не можу.*" *Можу* can also be used for a skill (СУМ-20 copy, *могти*, sense 1: «Бути здатним; уміти»), so do not mark it wrong there.
 - They say *він хочить*. **Teacher:** "*Хотіти* goes like *читати*, with *е*: *хочу, хочеш, хоче … хочуть*."
 
 ### 5. Free recordings
@@ -867,7 +867,7 @@ None. All words come from lessons 47–54. Check these forms once more: прац
 
 - In a long story they start every sentence with *я*. **Teacher:** "The ending already says *I*. Say *я* once, then go on: *Встаю о сьомій, снідаю, працюю.*"
 - They list actions with *і … і … і*. **Teacher:** "Use *спочатку, потім, а ввечері*. Then it is a story."
-- They mix the hour and the day: *о середу, у сьомій*. **Teacher:** "Day with *у*, hour with *о*: *у середу о сьомій*."
+- They mix the hour and the day: *о середу, у сьомій*. **Teacher:** "Day with *у* or *в*, hour with *о* or *об*: *у середу о сьомій*."
 
 ### 5. Free recordings
 
