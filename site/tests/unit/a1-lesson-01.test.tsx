@@ -1,0 +1,182 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import ClipPlayer from '@site/src/components/ClipPlayer';
+import Handwriting from '@site/src/components/Handwriting';
+import { layoutHandwriting } from '@site/src/components/handwriting';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import { QuizQuestion } from '@site/src/components/Quiz';
+import TypeWords, { typingReply } from '@site/src/components/TypeWords';
+import { UnjumbleQuestion } from '@site/src/components/Unjumble';
+import * as lesson from '@site/src/data/a1/lessons/lesson-01/lesson';
+
+const { clips, ear, exercises, handwriting, keyboard, letters, reading, words } = lesson;
+const source = (path: string) => readFileSync(resolve(__dirname, '../../src', path), 'utf8');
+const page = source('pages/preview/a1-lesson-01.astro');
+
+const strings = (value: unknown): string[] =>
+  typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
+const untaught = (value: unknown, step = 3) => {
+  const taught = new Set<string>(letters.filter((letter) => letter.step <= step).map((letter) => letter.lower));
+  return strings(value).filter((text) => [...text.toLowerCase()].some((char) => /\p{Script=Cyrillic}/u.test(char) && !taught.has(char)));
+};
+const questions = [
+  ...exercises.listen, ...exercises.readTwo, ...exercises.readAll, ...exercises.pictures, ...exercises.check, ...exercises.longListen,
+];
+const builds = [...exercises.buildWords, ...exercises.buildSentences, ...exercises.moreWords];
+const plain = (text: string) => text.replace(/\u0301/g, '').toLowerCase();
+
+beforeEach(() => { document.documentElement.dataset.chromeLocale = 'en'; });
+afterEach(cleanup);
+
+describe('A1 lesson 1: what the learner reads and hears', () => {
+  test('defect class: a string for reading uses a letter that is not taught yet', () => {
+    const { ear: listening, ...forReading } = lesson;
+    expect(letters.map((letter) => letter.lower).sort()).toEqual([...'амтоук'].sort());
+    expect(untaught(listening).length).toBeGreaterThan(0); // the check does see other letters
+    expect(untaught(forReading)).toEqual([]);
+    expect(untaught([reading.mum, handwriting.one, exercises.find[0]], 1)).toEqual([]);
+    expect(untaught([reading.dad, reading.first, handwriting.two, exercises.find[1], exercises.readTwo, exercises.buildWords], 2)).toEqual([]);
+    // The page and the drawings hold no Ukrainian of their own, so nothing escapes the check above.
+    expect(page + source('data/a1/lessons/lesson-01/pictures.ts')).not.toMatch(/\p{Script=Cyrillic}/u);
+  });
+
+  test('defect class: a listening phrase is shown without its listening mark', () => {
+    for (const line of page.split('\n').filter((text) => /\bear\.(greeting|phrases\[)/.test(text))) expect(line).toContain('data-ear');
+    for (const list of ['ear.talk}', 'ear.phrases.map']) {
+      for (const [index] of [...page.matchAll(new RegExp(list.replace('.', '\\.'), 'g'))].map((match) => [match.index])) {
+        expect(page.slice(page.lastIndexOf('data-ear', index), index).split('\n').length).toBeLessThanOrEqual(3);
+      }
+    }
+  });
+
+  test('defect class: a word is met once and never comes back', () => {
+    const used = strings([exercises, reading.places, reading.neighbour, handwriting]).map(plain);
+    for (const { uk } of words) {
+      const returns = used.filter((text) => text.split(/[^а-я]+/u).includes(plain(uk))).length;
+      expect(returns, uk).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  test('defect class: a play button without a usable recording', () => {
+    for (const [name, clip] of Object.entries(clips)) {
+      expect(['www.buzzsprout.com', 'e786f826.delivery.rocketcdn.me'], name).toContain(new URL(clip.audioUrl).hostname);
+      expect(clip.sourceUrl, name).toMatch(/^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/);
+      const { getByRole, unmount } = render(<ClipPlayer {...clip} label={name} isUkrainian={false} />);
+      expect(getByRole('button', { name: `Play clip: ${name}` })).toBeEnabled();
+      unmount();
+    }
+    expect(words.filter((word) => !word.clip).map((word) => word.uk)).toEqual(['мак']);
+    expect(ear.talk.every((line) => line.audioStart! < line.audioEnd!)).toBe(true);
+  });
+
+  test('defect class: the preview is indexed, or its minutes leave the planned 40 to 60', () => {
+    expect(page).toContain('<meta slot="head" name="robots" content="noindex, nofollow" />');
+    const times = [...page.matchAll(/'[^']+', (\d+)\]/g)].map((match) => Number(match[1]));
+    expect(times).toHaveLength(9);
+    const total = times.reduce((sum, time) => sum + time, 0);
+    expect(total).toBeGreaterThanOrEqual(40);
+    expect(total).toBeLessThanOrEqual(60);
+  });
+});
+
+describe('A1 lesson 1: every exercise takes the right answer and explains a wrong one', () => {
+  test.each(questions.map((item, index) => [`${index + 1}. ${item.question}`, item] as const))('defect class: wrong key or no reason, question %s', (_name, item) => {
+    const correctIndex = item.options.findIndex((option) => option.correct);
+    expect(item.options.filter((option) => option.correct)).toHaveLength(1);
+    item.options.forEach((option, index) => {
+      const { container, unmount } = render(
+        <QuizQuestion question={item.question} options={item.options.map(({ text }) => text)} correctIndex={correctIndex} optionWhy={item.optionWhy} optionMedia={item.option_media} image={item.image} />,
+      );
+      const choices = within(container.querySelector('[data-activity="quiz-options"]') as HTMLElement).getAllByRole('button').filter((button) => !button.getAttribute('aria-label'));
+      const label = item.option_media ? `Clip ${index + 1}` : option.text;
+      fireEvent.click(choices.find((button) => button.textContent === label)!);
+      const feedback = container.querySelector('[data-activity="quiz-feedback"]')!;
+      const reason = feedback.querySelector('[data-activity="quiz-option-why"]')!.textContent!;
+      // Clip choices are renumbered after mixing, so there the shown reason tells which clip it was.
+      if (item.option_media) expect(item.optionWhy).toContain(reason);
+      else expect(reason).toBe(item.optionWhy[index]);
+      expect(feedback).toHaveAttribute('data-correct', String(reason === item.optionWhy[correctIndex]));
+      unmount();
+    });
+  });
+
+  test.each(builds)('defect class: tiles cannot build the answer, $answer', (item) => {
+    const solve = (parts: string[]) => {
+      const { container, unmount } = render(<UnjumbleQuestion {...item} />);
+      for (const part of parts) {
+        const bank = container.querySelector('[data-activity="word-bank"]') as HTMLElement;
+        fireEvent.click(within(bank).getAllByRole('button').find((tile) => tile.textContent === part)!);
+      }
+      fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+      const result = container.querySelector('[data-activity="feedback"]')!.getAttribute('data-correct');
+      unmount();
+      return result;
+    };
+    const sentence = item.answer.includes(' ');
+    const right = sentence ? item.answer.split(' ') : [...item.answer.replace(/\u0301/g, '')];
+    expect(solve(right)).toBe('true');
+    expect(solve([right[right.length - 1], ...right.slice(0, -1)])).toBe('false');
+  });
+
+  test.each([...exercises.find, exercises.moreMarks])('defect class: hunt does not have the promised matches, $text', ({ text, correctWords }) => {
+    const { container } = render(<MarkTheWordsActivity text={text} correctWords={correctWords} />);
+    const marks = screen.getAllByRole('button').filter((mark) => mark.getAttribute('aria-pressed') !== null);
+    const right = marks.filter((mark) => mark.textContent!.toLowerCase() === correctWords[0]);
+    expect(right).toHaveLength(3);
+    fireEvent.click(marks.find((mark) => !right.includes(mark))!);
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+    expect(container).toHaveTextContent('1 incorrect');
+    fireEvent.click(screen.getByRole('button', { name: 'Try Again' }));
+    right.forEach((mark) => fireEvent.click(mark));
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+    expect(container).toHaveTextContent('You found all the correct words');
+  });
+
+  test('defect class: the page keyboard cannot type an answer, or a wrong answer passes', () => {
+    render(<TypeWords items={exercises.type} rows={keyboard} />);
+    const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+    exercises.type.forEach((item, index) => {
+      press('м');
+      press('м');
+      press('Check');
+      expect(screen.getByRole('status')).toHaveTextContent(/Look at letter|extra/);
+      press('Delete');
+      press('Delete');
+      for (const char of item.answers[0]) press(char === ' ' ? 'Space' : char);
+      press('Check');
+      expect(screen.getByRole('status')).toHaveTextContent('Right!');
+      if (index < exercises.type.length - 1) press('Next');
+    });
+    press('Start again');
+    expect(screen.getByRole('textbox', { name: 'mum' })).toHaveValue('');
+  });
+
+  test('defect class: typing help names the wrong place', () => {
+    expect(typingReply('Мама тут.', ['мама тут', 'мама там'])).toBe('');
+    expect(typingReply('мама там', ['мама тут', 'мама там'])).toBe('');
+    expect(typingReply('мамо', ['мама'])).toBe('Not yet. Look at letter 4.');
+    expect(typingReply('татотам', ['тато там'])).toContain('space');
+    expect(typingReply('тато ту', ['тато там'])).toBe('Not yet. Look at letter 6.');
+    expect(typingReply('мам', ['мама'])).toContain('missing');
+    expect(typingReply('мамаа', ['мама'])).toContain('extra');
+    expect(typingReply('mama', ['мама'])).toContain('English letters');
+  });
+
+  test('defect class: a word has a gap in its handwriting, or tracing leaves no ink', () => {
+    for (const text of ['мама', 'тато', 'тут', 'там', 'так', 'мак']) {
+      expect(layoutHandwriting(text).strokes.length).toBeGreaterThanOrEqual(text.length);
+    }
+    expect(() => layoutHandwriting('привіт')).toThrow('No handwriting');
+    render(<Handwriting lines={['мама']} />);
+    const pad = screen.getByRole('img', { name: 'Joined handwriting to trace: мама' });
+    const clear = screen.getByRole('button', { name: 'Clear мама' });
+    expect(clear).toBeDisabled();
+    fireEvent.pointerDown(pad, { pointerId: 1, isPrimary: true, button: 0, clientX: 5, clientY: 5 });
+    fireEvent.pointerMove(pad, { pointerId: 1, clientX: 20, clientY: 9 });
+    expect(pad.lastElementChild!.children).toHaveLength(1);
+    fireEvent.click(clear);
+    expect(pad.lastElementChild!.children).toHaveLength(0);
+  });
+});

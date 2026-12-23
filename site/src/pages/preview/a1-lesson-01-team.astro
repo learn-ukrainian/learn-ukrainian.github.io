@@ -1,0 +1,271 @@
+---
+import ClipPlayer from '../../components/ClipPlayer';
+import DialogueBox from '../../components/DialogueBox';
+import Handwriting from '../../components/Handwriting';
+import { MarkTheWordsActivity } from '../../components/MarkTheWords';
+import Quiz from '../../components/Quiz';
+import TypeWords from '../../components/TypeWords';
+import Unjumble from '../../components/Unjumble';
+import YouTubeVideo from '../../components/YouTubeVideo';
+import { ear, exercises, handwriting, keyboard, letters, reading, words, type Clip } from '../../data/a1/lessons/lesson-01-team/lesson';
+import { park } from '../../data/a1/lessons/lesson-01-team/pictures';
+import CourseLayout from '../../layouts/CourseLayout.astro';
+
+const play = ({ audioUrl, audioStart, audioEnd, sourceEpisode, sourceUrl }: Clip) => ({ audioUrl, audioStart, audioEnd, sourceEpisode, sourceUrl });
+const word = (en: string) => words.find((item) => item.en === en)!;
+const steps = [
+  ['hello', 'Say hello', 8], ['letters-1', 'Your first word', 6], ['letters-2', 'Dad is there', 8],
+  ['letters-3', 'Here or there?', 8], ['here-there', 'At the gate', 7], ['write', 'Write and type', 6],
+  ['words', 'Dictionary', 2], ['check', 'Check yourself', 3], ['you', 'Your turn', 4],
+] as const;
+const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
+---
+
+<CourseLayout title="Hello!" description="Ukrainian lesson 1, unlisted preview" currentPath="/preview/a1-lesson-01-team/" showHero={false}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+
+  <article class="a1-lesson">
+    <header>
+      <p class="muted">Lesson 1 · about {minutes} minutes</p>
+      <h1>Hello!</h1>
+      <p>A friend waves at you in the park. Say hi and ask how they’re doing.</p>
+      <nav aria-label="Steps of this lesson"><ol>{steps.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}</ol></nav>
+    </header>
+
+    <section id="hello">
+      <h2>1. Say hello</h2>
+      <p>Press <strong>Play dialogue</strong>. Listen for the word you both say.</p>
+      <div data-ear>
+        <p class="ear">👂 By ear · Anna Ohoiko plays both parts.</p>
+        <DialogueBox client:load exchanges={ear.talk} title="In the park" isUkrainian={false} />
+      </div>
+      <img class="scene" src={park} alt="Two friends wave to each other in a park." width="640" height="300" />
+      <p>Did you catch both greetings? That’s a friendly “Hi!” Try it when you meet someone you know.</p>
+      <h3>Listen and repeat slowly</h3>
+      <div class="cards" data-ear>
+        {ear.phrases.map(({ en, slow }) => (
+          <div class="card">
+            <ClipPlayer client:load {...play(slow)} label={en} isUkrainian={false} hideCredit />
+            <p>{en}</p>
+          </div>
+        ))}
+      </div>
+      <p>Now play the conversation again and match Anna’s pace.</p>
+      <Quiz client:load isUkrainian={false} questions={exercises.listen} instruction="Listen and choose. For the last two, play the clips before you pick one." />
+      <div class="talk">
+        <h3>Take one part</h3>
+        <p>Go back to <a href="#hello">the park</a>. Say hi. Play the first “Friend” line. Ask how they are, then play their reply.</p>
+        <p>Switch parts. Play the lines marked “You” and answer both times. Then try the whole conversation from memory.</p>
+      </div>
+    </section>
+
+    {[
+      { step: 1, id: 'letters-1', title: '2. Your first word', syllables: reading.mum, shown: ['mum'], pads: handwriting.one, find: exercises.find[0] },
+      { step: 2, id: 'letters-2', title: '3. Dad is there', syllables: reading.dad, shown: ['dad', 'there'], pads: handwriting.two, find: exercises.find[1] },
+      { step: 3, id: 'letters-3', title: '4. Here or there?', syllables: reading.uk, shown: ['here', 'yes', 'poppy'], pads: handwriting.three, find: exercises.find[2] },
+    ].map(({ step, id, title, syllables, shown, pads, find }) => (
+      <section id={id}>
+        <h2>{title}</h2>
+        {step === 1 && <p>Have a pen and paper handy. You can write your first Ukrainian word with just two Cyrillic letters.</p>}
+        <div class="talk">
+          <ClipPlayer client:load {...play(word(shown[0]).clip!)} label={shown[0]} isUkrainian={false} hideCredit />
+          {step === 1 && <p>Listen to “mum”. Can you hear the same syllable twice?</p>}
+          {step === 2 && <p>Listen to “dad”. Do the two halves end the same way this time?</p>}
+          {step === 3 && <p>Listen to “here”. The sound in the middle belongs to the first letter below.</p>}
+        </div>
+        {step === 1 && <p>Play each video and echo the sound. Find the capital and the small letter above it.</p>}
+        <div class="pair">
+          {letters.filter((letter) => letter.step === step).map(({ upper, lower, cue, video }) => (
+            <div class="letter">
+              <p class="big" lang="uk">{upper} {lower}</p>
+              <p>{cue}</p>
+              <YouTubeVideo client:visible id={video} label={`Anna Ohoiko says ${upper}`} />
+            </div>
+          ))}
+        </div>
+        <h3>Find it</h3>
+        <div class="box">
+          <MarkTheWordsActivity client:load text={find.text} correctWords={find.correctWords} instruction={`Tap the letter for ${find.sound}, big and small. There are three.`} />
+        </div>
+        <h3>Read</h3>
+        {step === 1 && <p>Join the first two sounds. Say that syllable twice and you have the whole word.</p>}
+        {step === 2 && <p>Read the two halves of “dad” together. For “there”, take the first half and add the first sound of the Ukrainian word for “mum”.</p>}
+        {step === 3 && <p>Read two boxes at a time. What letter finishes each word?</p>}
+        <p class="syllables" lang="uk">{syllables.map((part) => <span>{part}</span>)}</p>
+        <div class="cards">
+          {shown.map((en) => {
+            const { uk, clip, image } = word(en);
+            return (
+              <div class="card">
+                {image && <img src={image} alt="" width="90" height="100" />}
+                {clip ? <ClipPlayer client:load {...play(clip)} text={uk} label={en} isUkrainian={false} /> : <p class="word" lang="uk">{uk}</p>}
+                <p>{en}</p>
+              </div>
+            );
+          })}
+        </div>
+        {step === 1 && <p class="tip">The little mark above the first vowel shows the stronger beat. Leave it off when you write.</p>}
+        {step === 2 && (
+          <Fragment>
+            <h3>Your first sentences</h3>
+            <img class="scene" src={reading.first.image} alt="A person marked “you” at the front. Dad is far away, by the house." width="640" height="300" />
+            <p class="sentences" lang="uk">{reading.first.lines[0]}</p>
+            <p>“Dad is there.” In these sentences you can put the person and the place together. No extra word for “is”. What if Mum were there instead?</p>
+            <p class="sentences" lang="uk">{reading.first.lines[1]}</p>
+            <Unjumble client:load isUkrainian={false} items={exercises.buildWords} instruction="Put the letters in order." />
+          </Fragment>
+        )}
+        {step === 3 && <p>Point to your seat as you say “here”. Point across the room for “there”. Can you still remember that word from step 3?</p>}
+        {step === 1 && <p>Watch how the letters join. Trace them here or follow along on paper.</p>}
+        {step === 2 && <p class="tip">Watch the small <b lang="uk">{reading.handwrittenT}</b> in “dad”. In this handwriting it has three legs.</p>}
+        <Handwriting client:load lines={pads} instruction="Trace each line. Cover the words, write them on paper and compare." />
+        {step === 2 && <Quiz client:load isUkrainian={false} questions={exercises.readTwo} instruction="Look or listen, then choose the word." />}
+        {step === 3 && <Quiz client:load isUkrainian={false} questions={exercises.readAll} instruction="Look or listen, then choose." />}
+      </section>
+    ))}
+
+    <section id="here-there">
+      <h2>5. At the gate</h2>
+      <p>Find “you” in each picture. Read the captions and point to each person or flower as you go.</p>
+      <div class="pair">
+        {reading.places.map(({ line, image, alt }) => (
+          <figure>
+            <img class="scene" src={image} alt={alt} width="640" height="300" />
+            <figcaption class="sentences" lang="uk">{line}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <h3>Ask and answer</h3>
+      <p>Read the first caption again. This time ask “Is Mum here? Is Dad there?” Keep the same word order. Lift your voice on the last word.</p>
+      <p>Now Mum and Dad have swapped places. A neighbour stops at the gate. Try answering each question before you read the reply.</p>
+      <img class="scene" src={reading.neighbour.image} alt="Dad is next to you. Mum is by the house." width="640" height="300" />
+      <DialogueBox client:load exchanges={reading.neighbour.talk} title="At the gate" isUkrainian={false} />
+      <Quiz client:load isUkrainian={false} questions={exercises.pictures} instruction="Choose what you’d say in each situation." />
+      <Unjumble client:load isUkrainian={false} items={exercises.buildSentences} instruction="Build each line. Read the last two sentences together." />
+    </section>
+
+    <section id="write">
+      <h2>6. Write and type</h2>
+      <Handwriting client:load lines={handwriting.sentences} instruction="Trace both sentences. Then swap Mum and Dad on paper to match the scene at the gate." />
+      <TypeWords client:load items={exercises.type} rows={keyboard} instruction="Use the six letter keys below. For a sentence, put a space between the words. You can leave out capitals and punctuation." />
+    </section>
+
+    <section id="words">
+      <h2>7. Dictionary</h2>
+      <p>Cover the meanings and read the words. Then cover the words and try writing one from memory.</p>
+      <h3>Reading</h3>
+      <ul class="dictionary">
+        {words.map(({ uk, en, clip }) => (
+          <li>
+            {clip ? <ClipPlayer client:visible {...play(clip)} text={uk} label={en} isUkrainian={false} hideCredit /> : <span class="word" lang="uk">{uk}</span>}
+            <span>{en}</span>
+          </li>
+        ))}
+      </ul>
+      <h3>👂 By ear · listen and repeat</h3>
+      <ul class="dictionary" data-ear>
+        {ear.phrases.map(({ uk, en, clip }) => (
+          <li><ClipPlayer client:visible {...play(clip)} text={uk} label={en} isUkrainian={false} hideCredit /><span>{en}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="check">
+      <h2>8. Check yourself</h2>
+      <Quiz client:load isUkrainian={false} questions={exercises.check} instruction="Try all five from memory." />
+      <p>Where would you like another go?</p>
+      <ul>
+        <li><a href="#hello">greet a friend and ask how they are</a></li>
+        <li><a href="#letters-1">read the six letters</a></li>
+        <li><a href="#here-there">say who is here and who is there</a></li>
+        <li><a href="#write">write and type the words</a></li>
+      </ul>
+    </section>
+
+    <section id="you">
+      <h2>9. Your turn</h2>
+      <p>Look around you. Point to something you can touch and say “here” in Ukrainian. Pick something across the room for “there”.</p>
+      <p>Sketch the two places. Add Mum, Dad or a poppy to each. You can use a family you know or draw two flowers.</p>
+      <TypeWords client:load items={exercises.aboutYou} rows={keyboard} instruction="Give each part of your sketch a two-word caption. Start with the person or flower." />
+      <div class="talk">
+        <h3>Who would you like to hear from today?</h3>
+        <p>Picture that friend. Greet them and ask how they are in Ukrainian. Leave a moment for their reply.</p>
+        <p>Try it the other way round. Imagine they greet you first. Say hi back, then answer their question. Check against <a href="#hello">the conversation in the park</a>.</p>
+      </div>
+    </section>
+
+    <section id="more">
+      <h2>More practice for tomorrow</h2>
+      <p>Before you play anything, try both parts of the conversation.</p>
+      <Quiz client:load isUkrainian={false} questions={exercises.listenAgain} instruction="Listen to the opening line and choose your reply." />
+      <div class="box"><MarkTheWordsActivity client:load {...exercises.moreMarks} instruction="Tap every word that means “there”." /></div>
+      <Unjumble client:load isUkrainian={false} items={exercises.moreWords} instruction="Put the letters in order." />
+    </section>
+
+    <section id="credits">
+      <h2>Voice and videos</h2>
+      <p>Anna Ohoiko’s recordings come from <a href="https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/">14 Basic Ukrainian Phrases</a>, <a href="https://www.ukrainianlessons.com/vocabulary-family/">Family Vocabulary</a> and her <a href="https://www.ukrainianlessons.com/ph-essential/">phrasebook</a>. On the site, the recordings and videos stream over the internet.</p>
+    </section>
+
+    <details class="teacher">
+      <summary>For a teacher</summary>
+      <ol>
+        <li>Step 1 (8 min). Play the conversation. Take one part with the learner, then switch. In a class, work in pairs.</li>
+        <li>Steps 2–4 (22 min). Listen, find the letters, read and write. Dictate “mum”, “dad” and “there” in Ukrainian after step 3. Add “here” and “yes” after step 4.</li>
+        <li>Step 5 (7 min). Use the first picture and the one at the gate. Ask <span lang="uk">{reading.neighbour.talk[0].text}</span> and <span lang="uk">{reading.neighbour.talk[2].text}</span> for each. The answers change.</li>
+        <li>Step 6 (6 min). Swap the people in writing, then type the six answers.</li>
+        <li>Steps 7–8 (5 min). Cover one column of the dictionary. Recall the words, then do the check.</li>
+        <li>Step 9 (4 min). Trade sketches and ask about them. Finish with the greeting from memory.</li>
+      </ol>
+    </details>
+  </article>
+</CourseLayout>
+
+<style is:global>
+  .a1-lesson { max-width: 780px; margin: 0 auto; padding: 0.5rem 0 3rem; font-size: 1.08rem; line-height: 1.6; }
+  .a1-lesson > section { margin-top: 3rem; scroll-margin-top: 5rem; }
+  .a1-lesson :is(h1, h2, h3) { line-height: 1.2; }
+  .a1-lesson h1 { margin: 0 0 0.75rem; font-size: clamp(2.2rem, 7vw, 3rem); }
+  .a1-lesson h2 { margin: 0 0 1rem; padding-bottom: 0.4rem; border-bottom: 3px solid var(--lu-yellow); font-size: 1.7rem; }
+  .a1-lesson h3 { margin: 1.75rem 0 0.6rem; font-size: 1.25rem; }
+  .a1-lesson .muted { margin: 0; color: var(--lu-text-muted); }
+  .a1-lesson nav ol { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; padding-left: 1.4rem; }
+  .a1-lesson nav a, .a1-lesson #check li a { display: inline-block; padding: 0.35rem 0; }
+  .a1-lesson .big { margin: 0.2rem 0; font-size: 2.6rem; font-weight: 700; line-height: 1.2; white-space: pre-wrap; }
+  .a1-lesson .scene { display: block; width: 100%; max-width: 34rem; height: auto; margin: 0.75rem 0; }
+  .a1-lesson figure { margin: 0; }
+  .a1-lesson .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 1.5rem; }
+  .a1-lesson .letter p { margin: 0; }
+  /* Space is kept while a thumbnail loads, and its black bars are cut off. */
+  .a1-lesson .letter button img { aspect-ratio: 16 / 9; object-fit: cover; background: var(--lu-surface-muted); }
+  .a1-lesson .cards { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
+  .a1-lesson .card { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; flex: 1 1 13rem; padding: 0.9rem; background: var(--lu-surface); border: 1px solid var(--lu-border); border-radius: 12px; }
+  .a1-lesson .card p { margin: 0; }
+  .a1-lesson .syllables { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 1.7rem; font-weight: 600; }
+  .a1-lesson .syllables span { padding: 0.1rem 0.8rem; background: var(--lu-surface-muted); border: 1px solid var(--lu-border); border-radius: 8px; }
+  .a1-lesson .sentences { margin: 0.4rem 0 0.8rem; font-size: 1.7rem; font-weight: 600; }
+  .a1-lesson .word, .a1-lesson [class*='clipText'] { font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
+  .a1-lesson [class*='dialogueText'] { font-size: 1.45rem; }
+  .a1-lesson .tip { padding: 0.7rem 1rem; background: var(--lu-surface-muted); border-left: 4px solid var(--lu-yellow); border-radius: 6px; }
+  .a1-lesson .ear { margin: 0.5rem 0 0; font-weight: 700; color: var(--lu-blue); }
+  .a1-lesson .box { padding: 1rem 1.25rem; margin: 1rem 0; border: 2px solid var(--lu-border); border-radius: 12px; background: var(--lu-surface); }
+  .a1-lesson .talk { padding: 1rem 1.25rem; border: 2px solid var(--lu-blue); border-radius: 12px; }
+  .a1-lesson .talk h3 { margin-top: 0; }
+  .a1-lesson .dictionary { padding: 0; list-style: none; }
+  .a1-lesson .dictionary li { display: grid; grid-template-columns: minmax(11rem, 16rem) 1fr; gap: 1rem; align-items: center; margin: 0; padding: 0.4rem 0; border-top: 1px solid var(--lu-border); }
+  .a1-lesson .dictionary .word { padding-left: 3.1rem; }
+  .a1-lesson .teacher { margin-top: 3rem; padding: 0.5rem 1.25rem; border: 1px dashed var(--lu-border); border-radius: 10px; }
+  .a1-lesson .teacher summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+  .a1-lesson [class*='quizQuestion'], .a1-lesson [class*='unjumbleQuestion'] { margin: 0; padding: 0 0 1rem; }
+  .a1-lesson [class*='activityContent'] { gap: 1rem; }
+  /* A beginner reads new letters here: bigger print and finger-sized buttons than the site default. */
+  .a1-lesson [class*='instruction'], .a1-lesson [class*='questionText'] { font-size: 1.05rem; font-style: normal; color: var(--lu-text); }
+  .a1-lesson [class*='feedback'] { display: block; font-size: 1rem; }
+  .a1-lesson [class*='activityContent'] button, .a1-lesson .box button { min-height: 44px; min-width: 44px; font-size: 1.05rem; }
+  .a1-lesson [class*='markableWord'] { display: inline-grid; place-items: center; min-height: 44px; min-width: 44px; }
+  .a1-lesson [class*='PlayBtn'], .a1-lesson [class*='PlayAllBtn'] { min-width: 44px; min-height: 44px; }
+  /* The same three clips are credited in the cards above and at the end of the page. */
+  .a1-lesson [class*='mediaChoice'] [class*='clipCredit'] { display: none; }
+  .a1-lesson [class*='dialogueContainer'] { padding: 1rem; border-radius: 12px; }
+  .a1-lesson [class*='activityContent'] button:lang(uk), .a1-lesson [class*='markWordsText'] { font-size: 1.4rem; }
+</style>

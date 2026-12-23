@@ -7,7 +7,7 @@ import {
   useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
-import { shuffleNotCorrect } from './utils';
+import { shuffleNotCorrect, ukrainianLang } from './utils';
 import { stripStress } from './graphemes';
 
 /** Letter-tile word builders (answer has no spaces) vs sentence builders. */
@@ -221,6 +221,7 @@ export function UnjumbleQuestion({
             <button
               key={word.id}
               className={styles.wordTile}
+              lang={ukrainianLang(word.text)}
               style={{
                 backgroundColor: word.color,
                 color: 'white',
@@ -252,6 +253,7 @@ export function UnjumbleQuestion({
           <button
             key={word.id}
             className={styles.wordTile}
+            lang={ukrainianLang(word.text)}
             style={{
               backgroundColor: word.color,
               color: 'white',

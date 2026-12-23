@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import styles from './Activities.module.css';
-import { parseMarkdown, useShuffledChoices } from './utils';
+import { parseMarkdown, ukrainianLang, useShuffledChoices } from './utils';
 import ActivityHelp from './ActivityHelp';
 import ClipPlayer, { ClipCredit, getSharedClipCredit } from './ClipPlayer';
 import YouTubeVideo from './YouTubeVideo';
@@ -63,6 +63,7 @@ interface QuizQuestionProps {
   host?: QuizQuestionItem['host'];
   optionMedia?: (ChoiceMedia | null)[];
   hideAudioCredit?: boolean;
+  image?: QuizQuestionItem['image'];
 }
 
 function isAudioHost(host: NonNullable<QuizQuestionItem['host']>) {
@@ -71,7 +72,7 @@ function isAudioHost(host: NonNullable<QuizQuestionItem['host']>) {
 }
 
 export function QuizQuestion({
-  question, options, correctIndex, explanation, optionWhy, isUkrainian, host, optionMedia, hideAudioCredit,
+  question, options, correctIndex, explanation, optionWhy, isUkrainian, host, optionMedia, hideAudioCredit, image,
 }: QuizQuestionProps) {
   // Fresh random order after hydration, tracking original indices
   const indexedOptions = useMemo(
@@ -109,6 +110,7 @@ export function QuizQuestion({
   return (
     <div className={styles.quizQuestion} data-activity="quiz-question">
       <p className={styles.questionText}>{parseMarkdown(question)}</p>
+      {image && <img src={image.src} alt={image.alt} className={styles.questionImage} />}
       {host && hostUrl && (audioHost || videoHost) && (
         <div data-activity="listening-host">
           {audioHost
@@ -135,6 +137,7 @@ export function QuizQuestion({
                 } ${selected === index ? styles.selected : ''}`}
               onClick={() => handleSelect(index)}
               disabled={showResult}
+              lang={ukrainianLang(label)}
             >
               {media?.kind === 'image' && (
                 <img src={media.src} alt={media.alt === item.opt ? '' : media.alt} loading="lazy" className={styles.choiceImage} />
@@ -176,7 +179,9 @@ export function QuizQuestion({
           data-correct={isCorrect ? 'true' : 'false'}
           {...(optionWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
         >
-          {isCorrect ? correctLabel : `${incorrectLabel} ${labels[correctShuffledIndex] ?? options[correctIndex]}`}
+          {isCorrect ? correctLabel : (
+            <>{incorrectLabel} <span lang={ukrainianLang(options[correctIndex])}>{labels[correctShuffledIndex] ?? options[correctIndex]}</span></>
+          )}
           {optionWhy ? (
             <>
               {chosenWhy && (
@@ -196,6 +201,11 @@ export function QuizQuestion({
 }
 
 interface QuizQuestionItem {
+  /**
+   * @schemaDescription Optional picture shown under the question; alt describes it without giving the answer.
+   * @ukrainianText false
+   */
+  image?: { src: string; alt: string };
   /** @schemaDescription Locked media host with optional audio bounds in seconds and a linked source credit. */
   host?: {
     kind: string;
@@ -306,6 +316,7 @@ export default function Quiz({ questions, instruction, children, isUkrainian: ba
               optionWhy={item.optionWhy}
               host={item.host}
               optionMedia={item.option_media}
+              image={item.image}
               isUkrainian={isUkrainian}
               hideAudioCredit={Boolean(sharedCredit)}
             />

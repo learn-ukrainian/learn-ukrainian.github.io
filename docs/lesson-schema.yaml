@@ -2,7 +2,7 @@ schema_version: "1.0"
 generator_version: "1.0.0"
 generated_from:
   components_dir: site/src/components/{*.tsx, *.astro}
-  components_sha256: 9f1d9424587bf7181fd2470bd2accdc88abeaf79a26e05edb822fe7c5fc42e4f
+  components_sha256: 7a3658c390278260431228735de1152ff735bd8ac367d24022dd76163b2a8ab8
   config_tables_sha256: 630f93d171d2daa5a6b90fc452350fe1915a503db02207c72716ad38e570bad1
   lesson_contract_sha256: aa26f331d9277420224d39028ebaa1ebee39b7590a62d53764366a88afdf067b
 components:
@@ -1138,6 +1138,29 @@ components:
     nested_types: {}
     example:
       groups: {}
+      instruction: Приклад
+    deprecated: false
+    deprecation_reason: null
+  Handwriting:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: lines
+        type: string[]
+        description: Letters, words or sentences shown in joined handwriting, one tracing pad each.
+        ukrainian_text: 'true'
+      optional:
+      - name: instruction
+        type: string
+        description: Instruction shown to the learner above the pads.
+        ukrainian_text: 'false'
+    nested_types: {}
+    example:
+      lines:
+      - Приклад
       instruction: Приклад
     deprecated: false
     deprecation_reason: null
@@ -2352,6 +2375,10 @@ components:
         default: false
     nested_types:
       QuizQuestionItem:
+      - name: image
+        type: '{ src: string; alt: string }'
+        description: Optional picture shown under the question; alt describes it without giving the answer.
+        ukrainian_text: 'false'
       - name: host
         type: '{ kind: string; url?: string; label?: string; audioStart?: number; audioEnd?: number; credit?: AudioCredit; }'
         description: Locked media host with optional audio bounds in seconds and a linked source credit.
@@ -3074,6 +3101,48 @@ components:
     example:
       items:
       - <TrueFalseItem>
+      instruction: Приклад
+    deprecated: false
+    deprecation_reason: null
+  TypeWords:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: items
+        type: TypeWordsItem[]
+        description: Words or sentences to type, shown one at a time.
+        ukrainian_text: 'true'
+      - name: rows
+        type: string[][]
+        description: Rows of the on-page keyboard, holding only letters already taught.
+        ukrainian_text: 'true'
+      optional:
+      - name: instruction
+        type: string
+        description: Instruction shown to the learner above the exercise.
+        ukrainian_text: 'false'
+    nested_types:
+      TypeWordsItem:
+      - name: prompt
+        type: string
+        description: What to type, given in English.
+        ukrainian_text: 'false'
+      - name: answers
+        type: string[]
+        description: Every answer that counts as right; the first one is shown on request.
+        ukrainian_text: 'true'
+      - name: image
+        type: '{ src: string; alt: string }'
+        description: Optional picture beside the prompt.
+        ukrainian_text: 'false'
+    example:
+      items:
+      - <TypeWordsItem>
+      rows:
+      - - Приклад
       instruction: Приклад
     deprecated: false
     deprecation_reason: null
