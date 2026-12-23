@@ -61,7 +61,7 @@ function initMap(map: HTMLElement) {
     const link = item.querySelector<HTMLAnchorElement>('strong a');
     const title = document.createElement('strong');
     title.textContent = mark + '. ' + item.querySelector('strong')!.textContent;
-    const parts = all('small, .l-about', item).map((el) => el.cloneNode(true));
+    const parts = all(':scope > small, :scope > .l-about', item).map((el) => el.cloneNode(true));
     const go = document.createElement('a');
     if (link) go.href = link.hash;
     go.textContent = item.querySelector('.l-own')?.textContent ?? GO;
@@ -111,6 +111,9 @@ function initWords() {
 function initPictures() {
   const zoom = byId<HTMLDialogElement>('zoom');
   const large = zoom.querySelector('img')!;
+  const closer = zoom.querySelector<HTMLElement>('.l-closer')!;
+  const enlarge = (on: boolean) =>
+    closer.setAttribute('aria-pressed', String(zoom.classList.toggle('l-big', on)));
   for (const link of all<HTMLAnchorElement>('.l-photo')) {
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -120,11 +123,12 @@ function initPictures() {
       large.alt = image.alt;
       large.width = image.width;
       zoom.classList.toggle('l-up', image.naturalHeight > image.naturalWidth);
-      zoom.classList.remove('l-big');
+      enlarge(false);
       openDialog(zoom);
     });
   }
-  large.addEventListener('click', () => zoom.classList.toggle('l-big'));
+  for (const control of [large, closer])
+    control.addEventListener('click', () => enlarge(!zoom.classList.contains('l-big')));
 }
 
 export function initLesson() {
@@ -134,7 +138,7 @@ export function initLesson() {
   initPictures();
   const maps = all('.l-map').map((map) => ({ map, pick: initMap(map) }));
   const back = byId('back');
-  const here = byId<HTMLAnchorElement>('here');
+  const here = byId('here');
   let origin: HTMLElement | undefined;
 
   document.addEventListener('click', (event) => {
@@ -168,7 +172,7 @@ export function initLesson() {
     byId('progress').style.width = Math.max(0, Math.min(1, progress)) * 100 + '%';
     if (top <= y && bottom >= y) remember(parts.findLast(above) ?? parts[0]);
 
-    // While the story moves from place to place, a small link says where it is now.
+    // While the story moves from place to place, a small button says where it is now.
     const step = steps.findLast(above);
     const place =
       step && maps.find(({ map }) => map.querySelector(`li[data-stop="${step.dataset.at}"]`));
@@ -176,8 +180,7 @@ export function initLesson() {
     if (!place || here.hidden) return;
     const name = place.map.querySelector(`li[data-stop="${step.dataset.at}"] strong`)!.textContent;
     here.textContent = 'На карті: ' + (step.dataset.label ?? name);
-    here.onclick = (event) => {
-      event.preventDefault();
+    here.onclick = () => {
       place.pick(step.dataset.at!);
       goTo(place.map);
     };

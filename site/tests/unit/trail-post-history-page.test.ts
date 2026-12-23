@@ -54,6 +54,9 @@ describe('page of a history lesson', () => {
     const html = await container.renderToString(HistoryLesson, { props: { lesson } });
     expect(firstDifference(page, html)).toBeUndefined();
     for (const file of filesFor(lesson)) expect(html).toContain(file);
+    // A wide screen shows the headings of the first row only, so that row has both.
+    const first = html.slice(html.indexOf('>1018<'), html.indexOf('>1019<'));
+    for (const head of ['Тут', 'У світі']) expect(first).toContain('>' + head + '</b>');
     // The comparison itself must see a changed stress mark and a moved sentence.
     expect(firstDifference(page, html.replace('на́пис', 'напис'))).toBeDefined();
     const moved = page.replace('слова на стіні', 'на стіні слова');

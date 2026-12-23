@@ -38,7 +38,7 @@ const source = ({ file, width }: Picture) => ({
   </div>}
   {row.notes.length > 0 && <div class="l-notes">
     {row.notes.map(note => <p class="l-note" id={note.id}>
-      {note.n && <b>{note.n}</b>} <Fragment set:html={note.html} />
+      {note.n && <b class="l-n">{note.n}</b>} <Fragment set:html={note.html} />
     </p>)}
   </div>}
 </div>

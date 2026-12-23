@@ -129,7 +129,7 @@ const ADDED = [
   '.l-mark',
   '.l-own',
   '.l-dates .l-label',
-  '.l-note > b',
+  '.l-note > .l-n',
   '.l-next',
   '.l-back',
   '.l-here',

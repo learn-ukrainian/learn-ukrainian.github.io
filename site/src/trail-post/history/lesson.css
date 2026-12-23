@@ -111,7 +111,7 @@
     color: var(--soft);
     font: 0.94rem/1.55 var(--sans);
   }
-  & .l-note b {
+  & .l-note > .l-n {
     color: var(--text);
     margin-right: 0.3em;
   }
@@ -500,6 +500,18 @@
     color: #fff;
     font-size: 1.7rem;
   }
+  & > .l-closer {
+    right: 4.4rem;
+    width: auto;
+    padding: 0 0.9rem;
+    border: 1px solid #fff;
+    border-radius: 0.45rem;
+    font: 700 1rem var(--sans);
+  }
+  & > .l-closer[aria-pressed='true'] {
+    background: #fff;
+    color: #10211e;
+  }
   & > div {
     height: 100%;
     overflow: auto;
@@ -534,6 +546,10 @@
   }
 }
 @media (max-width: 760px) {
+  /* A heading without a text is only for the top of the wide table. */
+  [data-trail-post] .lesson .l-dates .l-label:last-child {
+    display: none;
+  }
   [data-trail-post] .l-cover {
     & h1 {
       --title-size: clamp(2.3rem, 11.5vw, 3.6rem);
