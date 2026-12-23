@@ -4,7 +4,7 @@ This is an editorial record for [the Ukrainian draft](draft.md). The [source key
 
 ## Second edit
 
-Draft SHA-256 `2a4e328459ce4a132be601c360233f69092dde05ed4b160bfd01b923661fc563`. This is the second editor's own check (Claude Opus 5.6). It is not an independent review. The independent Ukrainian review is ordered separately.
+Draft SHA-256 `64eda721cbfd3ccd405a2d862a3486c671d12d710f4672df2c2d9798501459c6`. This is the second editor's own check (Claude Opus 5.6). It is not an independent review. The independent Ukrainian review came afterwards. Its findings are answered at the end of [changes.md](changes.md), and the checksum is that of the text after the answers.
 
 | What | Result |
 | --- | --- |
@@ -20,7 +20,7 @@ Draft SHA-256 `2a4e328459ce4a132be601c360233f69092dde05ed4b160bfd01b923661fc563`
 ### Where the evidence is thin
 
 - Whether the living room of the 1984 house was upstairs. The lesson gives both readings.
-- Whether the skull pit records a feast, and whether the dark rows in the painting are the older settlement on the plan. The first is the excavators' suggestion. The second is our comparison of two pictures.
+- Whether the skull pit records a feast, and whether the dark rows in the painting are the older settlement on the plan. The first is the excavators' suggestion. The second is our comparison of two pictures, and notes 12 and 51 now say so.
 - Where Zinkovskyi burnt his model in 1976. The source names two places for his tests of the 1970s.
 
 The four rounds below checked Astra's first version. Their passage numbers belong to that version and its source list, both at commit `2d0a71ded95`.

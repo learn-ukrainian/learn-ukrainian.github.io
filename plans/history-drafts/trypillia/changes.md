@@ -2,7 +2,7 @@
 
 Base: GPT-6.3 Astra's text in this folder at commit `2d0a71ded95` (PR 14224). Second editor: Claude Opus 5.6. The list of scenes that guided the edit is in [scenes.md](scenes.md).
 
-The story now has about 1,980 words: about 1,690 in the main line and 290 in three side stories. Source notes, map, timeline, word cards and questions are not counted.
+The story now has about 2,000 words: about 1,715 in the main line and 290 in three side stories. Source notes, map, timeline, word cards and questions are not counted.
 
 ## What stayed from Astra
 
@@ -51,3 +51,30 @@ The notes under the scenes say which is which where a reader could confuse them:
 - 12 map stops, 29 word cards, 12 pictures, a timeline of ten rows beside the world of that time, two myths, four open questions, five places to visit, four closing prompts.
 - The map follows in two ways. Beside the story a narrow strip names the place of the scene and marks it on a small map. In the map section the large map moves to each stop as the reader scrolls. Links lead from a stop to its scene and back.
 - Nothing is loaded from the internet. For reading, the page is built as one file with the pictures inside. The repository keeps the same page as `render/draft.html` with the pictures beside it. The checksum of the one-file page is in the pull request.
+
+## Answers to the review
+
+The independent review of commit `87395a3cbe7` asked for changes. Each finding was checked against its source before the text was touched. The numbers below are the note numbers of the draft. The review counts paragraphs without the pictures, so its paragraph 12 stands above note 15, its 22 above 28, its 23 above 29, its 24 above 30 and its 35 above 43.
+
+| Finding | Answer |
+| --- | --- |
+| Notes 12 and 51 state our reading of the painting as a fact | **Fixed.** Both now say «на нашу думку». The page of the painting on Wikimedia Commons does not explain the dark rows. Vol. 1, pp. 94–95, adds a reason for care: some houses of the older plan may have stood on while the newer plan was already in use. The alt text of the painting also called the rows remains. It now says «плям». |
+| The strip beside note 29 puts Zinkovskyi's fire in Bilhorod-Dnistrovskyi | **Fixed** as proposed. The Nebelivka article, note 5 on pp. 80–81, names Oleksandrivka and Bilhorod-Dnistrovskyi for the 1970s. |
+| «З» before a single sibilant, five places | **Fixed** in all five (*Правопис* 2019, § 25, part 2). A search of the draft and the page for «з» before з, с, ц, ж, ч, ш, щ finds no other case. |
+| Map stop 1 leads to the wrong paragraph | **Fixed** with an anchor on the first paragraph instead of `#top`, which is the page header and does not exist in the draft. |
+| Paragraph 24 does not say which house burnt | **Fixed.** The article, p. 64, says it was the house of two storeys. We wrote «згорить лише двоповерхова», which is shorter than the proposal. |
+| «Ще одна діорама» at the museum in Maidanetske | **Fixed** as proposed. In the book, pp. 41–42, the first diorama is the one in Cherkasy, which the lesson does not mention. |
+| Paragraph 22 has no link to the text before the steamboat | **Fixed in other words**: «Після Хвойки з його «будинками мертвих» запанувала інша думка». The proposed form «Хвойчиних» is not in VESUM. The order of the two ideas is that of the book, p. 197. |
+| Paragraph 35 starts abruptly | **Fixed in other words**: «Хоч би скільки людей тут жило, їм треба було якось ладнати між собою. Можливо, слід цього зберегла яма за однією з хат.» The proposed question takes thousands of people for granted, one paragraph after a model with few permanent residents. Vol. 1, p. 92, connects the feast with life in a large group. The verb is used as in СУМ-20, sense 1. |
+| Note 25 repeats «такі речі» | **Fixed in other words**: «Для чого служила така посудина». In the proposal «вони» can also mean the archaeologists. |
+
+No finding was refused. Four proposed wordings and one proposed link were replaced, for the reasons above.
+
+### The same mistakes elsewhere
+
+- **Strip.** Six more labels did not fit their paragraph. Note 10 shows a building dug in 2016 and had the years 1971–1974. Note 25 shows a stamp and had the 1890s. Notes 34–36 shared «від 2007», though one tells of 2011 and one is an imagined example. Note 49 shows a computer model and had the museum in Talne.
+- **Strip while scrolling.** On a wide screen the strip changed to the next label too early, so the paragraph on Vilkhovets stood under «Майданецьке». It now changes later. One number in the script is different.
+- **Map stops.** Stops 2, 3, 6, 9 and 10 also led to the start of a section. Each now leads to its own paragraph.
+- **Estimate told as a fact.** The timeline said that most people lived in Maidanetske about 3750 BCE. This comes from a calculation (vol. 2, p. 351), and the row now says «за розрахунком».
+
+Checked in Chromium at 390 and 1440 px after the changes: 12 of 12 pictures load, no sideways scroll, 10 of 10 links from the map open the right paragraph and lead back, every visible label belongs to the paragraph at the top, no script error, no outside request.

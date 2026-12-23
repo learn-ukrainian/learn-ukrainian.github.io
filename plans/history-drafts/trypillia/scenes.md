@@ -11,7 +11,7 @@ Status words used below and in the lesson: **measured** (a device, a date, a fin
 | No. | Scene | People | Status | Source | Place in the lesson |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The plan does not fit on the table and is laid on the floor of the abbot's house at Vydubychi, autumn 1974 | Dudkin, Videiko and colleagues | measured | A | Opening, kept from Astra's text |
-| 2 | One painted evening: smoke, a herd on the road, houses on fire, dark remains of older rows outside the ring | the artist Susanne Beyer | rebuilt | BE | Opening picture, and again in the last lines |
+| 2 | One painted evening: smoke, a herd on the road, houses on fire, dark rows outside the ring, in our reading older houses | the artist Susanne Beyer | rebuilt | BE | Opening picture, and again in the last lines |
 | 3 | A military topographer doubts his own reading of a photograph, climbs a hill near Vilkhovets and sees the settlement in fresh ploughland, 1964 | Kostiantyn Shyshkin | measured | A2 | «Світлі смуги» |
 | 4 | Archaeologists do not believe him. Letters go back and forth for years | Shyshkin, Shmahlii | testimony of colleagues | A2 | «Світлі смуги» |
 | 5 | Autumn 1971: the Kyiv team drives out without knowing that a colleague from Moscow has already walked the field and could neither prove nor refute anything | Shtihlits | testimony of colleagues | A2 | «Світлі смуги» |
