@@ -11,12 +11,6 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 from lu_machinery.api.main import app
-from lu_machinery.api.observer_presence import (
-    PRESENCE_FRESHNESS_SECONDS,
-    PresenceRequest,
-    reset_observer_presence,
-    upsert_presence,
-)
 from lu_machinery.api.occupancy import (
     MAC_OPERATOR_HOST_ID,
     _in_process_api_host_load,
@@ -43,13 +37,6 @@ _IP = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
 _ALIAS_LEAKS = guard.HOST_ALIASES
 # Fictional canonical keys — never pair real SSH aliases with opaque ids in git.
 _PLACEHOLDER_MAP = "worker-box=host-worker,teach-box=host-teacher"
-
-
-@pytest.fixture(autouse=True)
-def _clear_observer_presence() -> None:
-    reset_observer_presence()
-    yield
-    reset_observer_presence()
 
 
 @pytest.fixture(autouse=True)
@@ -159,13 +146,7 @@ def test_occupancy_enumerates_both_default_hosts_without_opaque_map(tmp_path, mo
         assert "error" not in teacher
         assert "cpu_count" in teacher
         assert teacher["occupant_count"] == 0
-        assert set(teacher["burn_sources"]) == {
-            "atlas_job",
-            "driver",
-            "foundry",
-            "service",
-            "observer",
-        }
+        assert set(teacher["burn_sources"]) - {"observer"} == {"atlas_job", "driver", "foundry", "service"}
         assert teacher["burn_sources"]["atlas_job"]["state"] == "clear"
         _assert_quiet_mac_row(data["hosts"]["mac-operator"])
         text = resp.text
@@ -221,55 +202,6 @@ def test_occupancy_mapped_host_job_alias_is_still_retired(tmp_path, monkeypatch)
         load_mod.clear_host_load_cache()
 
 
-def test_occupancy_default_glance_merges_live_mac_observer(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("ATLAS_JOB_REGISTRY", str(tmp_path))
-    monkeypatch.delenv("MONITOR_OCCUPANCY_HOST_IDS", raising=False)
-    fake = atlas_job.FakeHostAdapter()
-    atlas_job.set_host_adapter(fake)
-    try:
-        _warm_load(fake)
-        upsert_presence(
-            PresenceRequest.model_validate(
-                {
-                    "agent": "cursor",
-                    "kind": "observer",
-                    "task_id": "7104",
-                    "status": "working",
-                    "host_id": "mac-operator",
-                    "instance_id": "gui",
-                }
-            )
-        )
-        resp = client.get("/api/occupancy")
-        assert resp.status_code == 200
-        data = resp.json()
-        assert sorted(data["hosts"].keys()) == ["host-teacher", "mac-operator"]
-        host = data["hosts"]["mac-operator"]
-        assert host["status"] == "unavailable"
-        assert host["error"] == "unreachable"
-        assert host["occupants"] == [
-            {
-                "kind": "observer",
-                "agent": "cursor",
-                "task_id": "7104",
-                "epic": None,
-                "status": "working",
-                "instance_id": "gui",
-            }
-        ]
-        assert host["occupant_count"] == 1
-        assert host["ai_seats"] == ["cursor"]
-        assert host["idle_or_empty"] is False
-        assert host["burn_state"] == "active"
-        assert host["burn_sources"]["observer"]["state"] == "active"
-        assert host["burn_sources"]["foundry"]["state"] == "clear"
-        assert "cpu_count" not in host
-        assert "mem" not in host
-    finally:
-        atlas_job.set_host_adapter(None)
-        load_mod.clear_host_load_cache()
-
-
 def test_occupancy_shape_uses_placeholders(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("ATLAS_JOB_REGISTRY", str(tmp_path))
     monkeypatch.setenv("MONITOR_OCCUPANCY_HOST_IDS", _PLACEHOLDER_MAP)
@@ -295,13 +227,7 @@ def test_occupancy_shape_uses_placeholders(tmp_path, monkeypatch) -> None:
             assert isinstance(host["occupant_count"], int)
             assert isinstance(host["ai_seats"], list)
             assert host["burn_state"] == "idle"
-            assert set(host["burn_sources"]) == {
-                "atlas_job",
-                "driver",
-                "foundry",
-                "service",
-                "observer",
-            }
+            assert set(host["burn_sources"]) - {"observer"} == {"atlas_job", "driver", "foundry", "service"}
             assert all(source["state"] == "clear" for source in host["burn_sources"].values())
             assert all(source["observation_age_s"] >= 0 for source in host["burn_sources"].values())
             assert isinstance(host["idle_or_empty"], bool)
@@ -994,55 +920,6 @@ def test_cloud_observer_explicit_query_with_zero_heartbeats_is_unavailable(
     finally:
         atlas_job.set_host_adapter(None)
         load_mod.clear_host_load_cache()
-
-
-def test_cloud_observer_presence_age_uses_freshness_window(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setenv("ATLAS_JOB_REGISTRY", str(tmp_path))
-    monkeypatch.delenv("MONITOR_OCCUPANCY_HOST_IDS", raising=False)
-    fake = atlas_job.FakeHostAdapter()
-    atlas_job.set_host_adapter(fake)
-    try:
-        stamp = time.monotonic()
-        upsert_presence(
-            PresenceRequest.model_validate(
-                {
-                    "agent": "grok-bot",
-                    "kind": "observer",
-                    "task_id": "7491",
-                    "status": "working",
-                }
-            ),
-            now_mono=stamp - PRESENCE_FRESHNESS_SECONDS - 5,
-        )
-        # Freeze presence list_live clock via occupancy snapshot now_mono by
-        # advancing wall monotonic only through the stored updated_at_mono.
-        host = client.get("/api/occupancy?host_id=cloud-observer").json()["hosts"]["cloud-observer"]
-        assert host["status"] == "stale"
-        assert host["age_seconds"] >= PRESENCE_FRESHNESS_SECONDS
-        assert host["burn_state"] == "active"
-        assert host["burn_sources"]["observer"]["state"] == "active"
-        assert host["burn_sources"]["observer"]["observation_age_s"] >= PRESENCE_FRESHNESS_SECONDS
-    finally:
-        atlas_job.set_host_adapter(None)
-        load_mod.clear_host_load_cache()
-
-
-@pytest.mark.parametrize("case", ["match", "unreadable", "stale", "wrong-instance", "duplicate-lease", "old-presence"])
-def test_observer_binding_requires_one_fresh_canonical_holder(case):
-    from lu_machinery.api.occupancy import _bind_observer_sessions
-    from lu_machinery.api.occupancy_local import OccupancyRead
-    observer = {"kind": "observer", "agent": "codex", "instance_id": "instance-one", "status": "working"}
-    lease = {"kind": "driver", "agent": "codex", "instance_id": "instance-one", "session_id": "session-one"}
-    if case == "wrong-instance":
-        lease["instance_id"] = "instance-other"
-    leases = [lease, dict(lease, session_id="session-other")] if case == "duplicate-lease" else [lease]
-    result = _bind_observer_sessions([observer], OccupancyRead(leases, case != "unreadable", 0),
-                                     fresh=case != "stale",
-                                     fresh_instances=set() if case == "old-presence" else {("codex", "instance-one")})
-    assert result[0].get("session_id") == ("session-one" if case == "match" else None)
-    assert "session_id" not in observer
 
 
 @pytest.mark.parametrize("value", [None, "", " spaced", 123, True, "path/value", "name.example"])

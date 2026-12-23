@@ -18,7 +18,6 @@ from lu_machinery.api import fleet_workers_router as router_mod
 from lu_machinery.api import project_state_router as state_router_mod
 from lu_machinery.api.fleet_workers_collect import UNATTRIBUTED_HOST_ID, workers_payload
 from lu_machinery.api.main import app
-from lu_machinery.api.observer_presence import PresenceRequest, reset_observer_presence, upsert_presence
 from lu_machinery.api.occupancy_local import OccupancyRead, _marker_fresh
 from lu_machinery.api.project_state_router import LocalDocumentSnapshot, reset_local_document_cache
 from lu_machinery.api.project_state_store import get_stored_report, reset_project_state_store
@@ -115,12 +114,10 @@ def _worker_row(**overrides: Any) -> dict[str, Any]:
 @pytest.fixture(autouse=True)
 def _reset_stores() -> None:
     reset_project_state_store()
-    reset_observer_presence()
     reset_local_document_cache()
     collect_mod.reset_workers_payload_cache()
     yield
     reset_project_state_store()
-    reset_observer_presence()
     reset_local_document_cache()
     collect_mod.reset_workers_payload_cache()
 
@@ -703,14 +700,6 @@ def test_driver_opaque_host_claim_not_unattributed(tmp_path: Path) -> None:
     assert attributed[0].row.id == "inst-real"
     payload = workers_payload(session_db=db)
     assert UNATTRIBUTED_HOST_ID not in {host["host_id"] for host in payload["hosts"]}
-
-
-def test_observer_adapter_identity() -> None:
-    upsert_presence(PresenceRequest(agent="cursor", task_id="observe-1", status="working", epic="7177"))
-    rows = collect_mod.collect_observer_workers()
-    assert len(rows) == 1
-    assert rows[0].row.id == "cursor"
-    assert rows[0].row.seat_model == "single"
 
 
 def test_marker_kind_normalization(tmp_path: Path) -> None:

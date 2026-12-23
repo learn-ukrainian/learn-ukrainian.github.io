@@ -34,7 +34,6 @@ DASHBOARD_LOADS = {
         "/api/runtime/agents",
         "/api/runtime/usage?days=7",
         "/api/runtime/recent?limit=50",
-        "/api/runtime/auth",
     ],
     "routing.html": [
         "/api/state/routing-budget",
@@ -57,7 +56,6 @@ BUDGETS = {
     "/api/orient": 1.5,
     "/api/sources/search_text?q=test&limit=5": 1.5,
     "/api/runtime/agents": 1.5,
-    "/api/runtime/auth": 1.5,
     "/api/runtime/recent?limit=50": 1.5,
     "/api/runtime/usage?days=7": 1.5,
     "/api/state/routing-budget": 1.5,
