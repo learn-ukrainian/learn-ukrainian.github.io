@@ -108,3 +108,13 @@ In note 26 the numeral of the day is written with the Cyrillic letter ѕ (6). Th
 - **Kelembet.** His article was not available. His view is known only from Zharkykh, who argues against him, and the page says so.
 - **Order of events.** Whether Mykhailo went to Hungary before or after the battle of Yaroslav, and whether he or Danylo went to Batu first, is open. The page leaves both open.
 - **Pictures.** No free picture of St Sophia in Kyiv or of King Béla was found in good enough quality. St Sophia in Novgorod is shown in a photograph from about 1900.
+
+## The second Ukrainian review: finding by finding
+
+One finding was blocking and two were remarks. The source notes carry all three, and none was refused. The notes themselves did not change.
+
+| Place | Finding | What changed |
+| --- | --- | --- |
+| 31 | «заперечує, що в літописі все на місці» says the opposite of Kelembet's view | «заперечує: у літописі все на місці». Note 31 quotes his view as «цілком правильним». |
+| 78 | The boyars offer to take the penance, not the sin | «узяти покуту на себе». Note 78 has «вси за тя приимемъ опитимью». |
+| 32 | The peace was made with Volodymyr too | «з Володимиром і Данилом», and «військо спокійно відійшло до Києва». Note 32 names both princes and has them come to Kyiv «з миром». |
