@@ -29,7 +29,7 @@ Use these notes to write unit 7. Each lesson has the same six parts: how Ukraini
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Большакова, «Українська мова», 2 клас, 2019, part 2, pp. 56–57 | A story comes first: a girl has no hobby and tries what each friend does. Then hobby names are matched with actions. Then the class asks whether everybody needs a hobby. | Say what a person with this hobby does | One child, four attempts |
+| Большакова, «Українська мова», 2 клас, 2019, part 2, pp. 56–57 | The class first discusses whether everybody needs a hobby. Then comes a story: a girl has no hobby and tries what her friends do. After the story, hobby names are matched with actions. | Pair each hobby with its action | One child, four attempts |
 | Вашуленко, «Українська мова», 2 клас, 2019, part 1, pp. 133–134 | Pictures of children, one free-time activity each. The pupil names the activity, then writes a sentence for each picture. | Write what each child likes to do | Children, each busy with one thing |
 | Вашуленко, the same book, p. 42 | *Грати* and *гратися* side by side: a game or an instrument against play in general. A short talk shows the choice. | Choose the right verb | A guitar and a toy |
 | Большакова, the same course, part 1, p. 56 | Say what the children in the picture love doing, write what you love, add a reason | Write your own sentence with a reason | A child and a thought bubble |
@@ -134,9 +134,9 @@ The *бандура* is a Ukrainian string instrument. The player plucks the str
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Большакова, «Українська мова», 2 клас, 2019, part 1, p. 94 | A short text about a school and its stadium. The sport comes with its place and with the friends who play. | Find who plays what, and where | A stadium beside a school |
-| Вашуленко, «Українська мова», 2 клас, 2019, part 1, pp. 133–134 | Pictures with sports among other hobbies: swimming, gymnastics, basketball, running | Say what each child likes | Four children, four sports |
-| Заболотний, «Українська мова», 5 клас, 2023, p. 107 [104] | An announcement about a sports event is read first. The names of the sports are taken out of it. | Read the announcement aloud | A poster on a school door |
+| Большакова, «Українська мова», 2 клас, 2019, part 1, p. 94 | A grammar page about the forms of *школа*. Its text has a boy, Артем, who plays football with his friends at the stadium beside the school. | On the page: put *школа* into the right form in five gaps. Our adaptation: ask who plays what, where and with whom. | A stadium beside a school |
+| Вашуленко, «Українська мова», 2 клас, 2019, part 1, pp. 133–134 | Four children, each with one sport: swimming, gymnastics, basketball, hurdles | Say what each child likes | Four children, four sports |
+| Заболотний, «Українська мова», 5 клас, 2023, p. 107 [104] | A pronunciation page. An announcement of school Olympic games lists the sports. The class looks for the names in which one consonant changes under the influence of the next. | Read the announcement aloud and say the names of the sports correctly | A poster on a school door |
 | Кравцова, «Українська мова», 4 клас, 2021, part 1, p. 73 | An advertisement praises football. The class says whether it is an advertisement and why. | Think how to interest children in sport | A poster with a ball |
 | Anna Ohoiko, FMU 1-25 and FMU 1-26 | One episode gives the names of the sports, the next one uses them in a talk | Say which sport you like and which you play | Icons of sports |
 
@@ -202,7 +202,7 @@ Patterns: FMU 1-25 and FMU 1-26 (sports), ULP 1-28 (*грати у теніс*),
 | велосипе́д | noun m | bicycle | use | A1 | СУМ-20 |
 | те́ніс | noun m | tennis | use | A1 | СУМ-20 |
 | баскетбо́л | noun m | basketball | understand | A2 | СУМ-20 |
-| тре́нер, тре́нерка | noun m | coach; trainer | understand | A2 | СУМ-20 |
+| тре́нер, тре́нерка | noun m | coach; trainer | understand | A2 | СУМ-20 (*тренер*) |
 | тренува́ння | noun n | training | understand | B1 | СУМ-20 |
 | спортсме́н, спортсме́нка | noun m | athlete | understand | A1 | СУМ-20 |
 | ша́хи | noun, plural only | chess | understand | A1 | СУМ-20 |
@@ -239,11 +239,11 @@ Patterns: FMU 1-25 and FMU 1-26 (sports), ULP 1-28 (*грати у теніс*),
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Захарійчук, «Буквар», 1 клас, 2025, part 2, p. 49 [47] | A short text about a girl who dreams of her future work. The question to the reader comes straight after: what do you dream about? | Answer the question about yourself | A child who paints |
+| Захарійчук, «Буквар», 1 клас, 2025, part 2, p. 49 [47] | A short text about a girl who dreams of becoming an artist and making cartoons. The first questions are about a letter and about the girl. Then: what do you dream about? | Answer the question about yourself | A child who paints |
 | Авраменко, «Українська література», 6 клас, 2023, p. 43 | Pupils first fill in a questionnaire about their own dream: its colour, its sound, its taste, and the dream itself. Only then do they read a poem about dreams. | Fill in the questionnaire and share it | A page with four empty lines |
-| Савченко, «Українська мова та читання», 4 клас, 2021, part 2, p. 55 | Kinds of films, then which ones you like, then who the main hero is. A poster closes the page. | Tell about one film in three steps | A film poster |
-| Вашуленко, «Українська мова», 2 клас, 2019, part 1, p. 136 | Why people go to the cinema, then your own film | Tell a friend about a film | Two friends and a screen |
-| Oleksandra Wallo, «Добра форма», 2022, chapter 8.2 | The small words come one by one: *в* with days and places, then *на*, then *про*. The form after them stays the same. | Say what each book is about | A shelf of books |
+| Савченко, «Українська мова та читання», 4 клас, 2021, part 2, p. 55 | Kinds of films, then which ones you like, then who the main hero is. A poster closes the page. | Say which films you like and who their main heroes are | A film poster |
+| Вашуленко, «Українська мова», 2 клас, 2019, part 1, p. 136 | Why people go to the cinema, then your own film | Tell about a visit to the cinema and the film, then write four sentences | Two friends and a screen |
+| Oleksandra Wallo, «Добра форма», 2022, chapter 8.2 | The small words come one by one: *в* with days and places, then *на*, then *про*. After each of them the noun is in the accusative. The ending depends on the noun. | Say what each book is about | A shelf of books |
 
 **For the lesson:** begin with one film poster and *Про що цей фільм?* Then move from the film to the person: *Про що ти мрієш?* The new form is the one the learner knows from *каву* and *книжку*.
 
@@ -314,8 +314,8 @@ Patterns: ULP 1-33 (what a book is about), «Добра форма» 8.2, Standa
 **Watch**
 
 - *Історія* is both a story and history. *Цікава історія* is a story; *історія України* is history.
-- *Відпустка* is leave from work. *Канікули* is for school and university.
-- *Мрія* is a wish. The dream you see at night is another word, *сон*, which the course has not taught.
+- *Відпустка* here is leave from work; it can also be leave from study. *Канікули* is for school and university.
+- *Мрія* here is a wish; it can also be a thing you imagine. The dream you see at night is another word, *сон*, which the course has not taught.
 
 ### 4. What English speakers get wrong
 
@@ -333,7 +333,7 @@ Patterns: ULP 1-33 (what a book is about), «Добра форма» 8.2, Standa
 
 ### 6. A fact of Ukrainian life
 
-«Тіні забутих предків» is a landmark of Ukrainian cinema. The director was Сергій Параджанов. It was first shown on 4 September 1965 in the Kyiv cinema «Україна», and the hall was full. Source: Хлібовська, «Історія України», 11 клас, 2024, p. 117.
+«Тіні забутих предків» is a landmark of Ukrainian cinema. The director was Сергій Параджанов. The Kyiv premiere was on 4 September 1965 in the cinema «Україна», and the hall was full. Do not call it the first showing: in March 1965 the film was already in the programme of the festival in Mar del Plata, Argentina. Sources: for Kyiv, Хлібовська, «Історія України», 11 клас, 2024, p. 117; for the festival, its archive, 8th edition, 16–26 March 1965, https://www.mardelplatafilmfest.com/39/en/edicion/8.
 
 ## Lesson 59. I'm waiting for my brother
 
@@ -345,9 +345,9 @@ Patterns: ULP 1-33 (what a book is about), «Добра форма» 8.2, Standa
 | --- | --- | --- | --- |
 | Oleksandra Wallo, «Добра форма», 2022, chapter 8.1 | A question about a thing and a question about a person stand side by side. The thing keeps its form and the man changes. Women's names come after that. | Ask about one thing and one person | Borscht and a friend |
 | Oleksandra Wallo, «Добра форма», 2022, chapter 13.1 | *Мене, тебе, вас, нас* start from a phrase the learner knows, *Мене звати…* | Answer with the right small word | Two people who meet |
-| Пономарьова, «Українська мова», 4 клас, 2021, part 1, p. 90 | A table of pairs: *я – мене, ти – тебе, ми – нас, ви – вас*. A short invitation then uses them. | Put the right small word into a text | A card for a friend |
+| Пономарьова, «Українська мова», 4 клас, 2021, part 1, p. 90 | A table of *я, ти, ми, ви* in all the cases. This lesson needs only *я – мене, ти – тебе, ми – нас, ви – вас*. A short invitation then uses *тебе* and *зі мною*. | Put the right small word into a text | A card for a friend |
 | Літвінова, «Українська мова», 6 клас, 2023, p. 122 | The pupil makes the accusative of each noun and then decides whether it names a living being or a thing | Mark each noun: who or what? | Two boxes |
-| Авраменко, «Українська мова», 6 клас, 2023, p. 184 | The same sentence stands twice: with the noun repeated, and with a small word in its place. The swans wait *на лебедят*, then *на них*. | Choose the right small word | Swans on a lake |
+| Авраменко, «Українська мова», 6 клас, 2023, p. 184 | Two columns. In the first the noun is repeated: the swans wait *на лебедят*. In the second the pupil chooses between *на їх* and *на них* (right: *на них*). The page is about the extra *н* after a preposition. | Choose the right small word | Swans on a lake |
 | Anna Ohoiko, ULP 1-33 | Men and women in two columns, with the endings compared | Say who you see | A family photo |
 
 **For the lesson:** one person at a café table, and three who are expected: a brother, a friend, a sister. *Кого?* is the question. Learn *мене, тебе, нас, вас* as phrases: *чекаю на тебе, чую вас*.
@@ -421,13 +421,13 @@ Patterns: FMU 1-37 (a late guest), ULP 1-24 (*Бачиш мене?*), «Добр
 
 - *Чекати* also stands without *на*: *Кого ти чекаєш?* Both are used. The outline teaches *чекати на*, so keep to it.
 - *Ніхто* needs *не* as well: *Ніхто не чує.*
-- *Зустрічати* is to go and meet somebody who arrives. For "to meet up" the learner gets *зустрітися* in lesson 61.
-- ULIF gives no entry for *хтось* and *ніхто* in our word list. The meaning of both is from СУМ-20.
+- *Зустрічати* here is to go and meet somebody who arrives; it can also be to come across somebody. For "to meet up" the learner gets *зустрітися* in lesson 61.
+- Our copy of ULIF has a page for *хтось* and for *ніхто*, but no readable headword or meaning on it. The meaning of both is from СУМ-20.
 
 ### 4. What English speakers get wrong
 
 - They say *чекати для брата*, after "wait for". **Teacher:** "The Ukrainian word here is *на*: *чекаю на брата, чекаю на тебе*."
-- They leave the man unchanged: *я бачу брат*. **Teacher:** "Things stay, men change: *я бачу дім*, but *я бачу брата*. For a woman it is the ending from *каву*: *я бачу сестру*."
+- They leave the man unchanged: *я бачу брат*. **Teacher:** "A masculine word for a thing stays, a word for a man changes: *я бачу дім*, but *я бачу брата*. For a woman it is the ending from *каву*: *я бачу сестру*."
 - They keep *я* and *ти*: *ти чуєш я?* **Teacher:** "English does it too: not *I*, but *me*. *Ти чуєш мене?*"
 
 ### 5. Free recordings
@@ -440,7 +440,7 @@ Patterns: FMU 1-37 (a late guest), ULP 1-24 (*Бачиш мене?*), «Добр
 
 ### 6. A fact of Ukrainian life
 
-Important guests are met with *хліб-сіль*: a round loaf and salt on an embroidered *рушник*. It is a sign of great respect. The custom is alive today, at weddings and at official visits. Source: uk.wikipedia.org, «Хліб-сіль».
+Important guests are met with *хліб-сіль*: a round loaf and salt on an embroidered *рушник*. It is a sign of great respect. The custom has come down to our time. The source names solemn ceremonies, and weddings, where the mother met the young couple with it. Source: uk.wikipedia.org, «Хліб-сіль».
 
 ## Lesson 60. What will you do tomorrow?
 
@@ -450,7 +450,7 @@ Important guests are met with *хліб-сіль*: a round loaf and salt on an e
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Захарійчук, «Українська мова», 4 клас, 2021, part 1, p. 106 | Pictures first: what somebody did, does and will do. The names of the times come after that. | Put each picture under its question | Three pictures of one person |
+| Захарійчук, «Українська мова», 4 клас, 2021, part 1, p. 106 | Pictures first: what somebody did, does and will do. The names of the times come after that. | Make a sentence for each picture by answering its question | Three pictures of one person |
 | Кравцова, «Українська мова», 4 клас, 2021, part 1, p. 109 | One verb with *буду, будеш, буде*. The pupil finds out alone that only the helper changes. | Say what changes and what stays | A row of blocks, only the first one changes |
 | Вашуленко, «Українська мова», 2 клас, 2019, part 1, p. 83 | The pupil picks one day of the week and plans it | Write a plan for one day | A diary page |
 | Большакова, «Українська мова», 2 клас, 2019, part 2, pp. 68–69 | A comic: a boy is hurried to a different lesson on each day of the week. Sunday is left open. | Continue the story, then write what you do on each day | Seven boxes, the last one empty |
@@ -529,7 +529,7 @@ Patterns: ULP 1-28 and FMU 1-59 (weekend plans), ULP 2-57 (a week), «Добра
 
 - *Ма́бу́ть* has two correct stresses, *ма́буть* and *мабу́ть*.
 - *Місяць* is both a month and the moon. Here it is a month: *через місяць*.
-- *Через* has three meanings. Here teach only "in, after some time".
+- *Через* has many meanings, and the list gives three. Here teach only "in, after some time".
 - *Покупка* is usually plural in *робити покупки*.
 
 ### 4. What English speakers get wrong
@@ -548,7 +548,7 @@ Patterns: ULP 1-28 and FMU 1-59 (weekend plans), ULP 2-57 (a week), «Добра
 
 ### 6. A fact of Ukrainian life
 
-By law the yearly leave in Ukraine is at least 24 calendar days, and at least 31 for workers under 18. Source: Наровлянський, «Правознавство», 11 клас, 2019, p. 209.
+By law the basic yearly leave in Ukraine is at least 24 calendar days, and 31 for workers under 18. During martial law an employer may limit the leave to 24 days, but workers under 18 keep their 31. Sources: for the numbers, Наровлянський, «Правознавство», 11 клас, 2019, p. 209; for the numbers and martial law, the explanation of the Ministry of Justice, https://www.kmu.gov.ua/news/miniust-roziasniuie-pravo-na-vidpustku-ta-harantii-ioho-realizatsii.
 
 ## Lesson 61. Let's meet on Monday
 
@@ -558,7 +558,7 @@ By law the yearly leave in Ukraine is at least 24 calendar days, and at least 31
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Голуб, «Українська мова», 5 клас, 2022, pp. 201–204 | An invitation has parts: whom, to what, when, where. Call the person by name and give no orders. Then come answers. Yes: name, thanks, agreement. No: name, thanks, a soft refusal, a reason. | Accept one invitation and refuse another | Two answers to one card |
+| Голуб, «Українська мова», 5 клас, 2022, pp. 201–204 | An invitation has parts: whom, to what, when, where. Call the person by name and give no orders. Then come answers. Yes: name, thanks, agreement. No: name, thanks, a refusal, a reason. | Act out an invitation and the answer to it | Two answers to one card |
 | Большакова, «Українська мова», 2 клас, 2019, part 2, p. 69 | A written invitation is taken apart: name, event, time and place, signature | Write an invitation | A card with four empty lines |
 | Пономарьова, «Українська мова», 4 клас, 2021, part 1, p. 90 | A two-line invitation with *Запрошую тебе* and *зі мною* | Pick out the small words and name their first form | A card for a friend |
 | Anna Ohoiko, FMU 1-36 | First ask whether the person is free, then invite, then fix the time | Act out both answers | Two phones |
@@ -636,7 +636,7 @@ Patterns: FMU 1-36 and ULP 1-34 (inviting), ULP 2-58 (a party), Голуб 5, pp
 - *Піти, прийти* and *зустрітися* appear only after *хочу, можу, пропоную*. Their forms *піду, прийду, зустрінемося* are not taught yet.
 - *Іти* and *йти* are one verb: *я йду, він іде*.
 - *Домо́вилися!* ("Agreed!") is what people really say, but it is a past form. *Згода!* does the same work here.
-- *Поба́чення* is a date. The learner knows the same word from *До побачення!*
+- *Поба́чення* here is a date; it can also be any arranged meeting. The learner knows the same word from *До побачення!*
 
 ### 4. What English speakers get wrong
 
@@ -670,7 +670,7 @@ Patterns: FMU 1-36 and ULP 1-34 (inviting), ULP 2-58 (a party), Голуб 5, pp
 | Oleksandra Wallo, «Добра форма», 2022, chapters 29.1 and 29.2 | The *читай* type and the *пиши* type come in two separate steps. *Ви* adds *-те* or *-іть*. | Say it to a friend, then to a teacher | Two people, one young and one older |
 | Голуб, «Українська мова», 5 клас, 2022, p. 212 | What a text message is and where its name comes from, then a list of what it can do, each with a sample message | Add to the list | A small screen |
 | Глазова, «Українська мова», 11 клас, 2019, pp. 151–152 | Two phone talks are read first. Rules follow: be polite, be brief, say thank you. The one who called ends the talk. | Say which rules you follow and which you forget | Two people on the phone |
-| Савченко, «Українська мова та читання», 4 клас, 2021, part 2, p. 82 | An e-mail, then rules for safety: never give anybody your password | Say what is safe to write | A lock on a screen |
+| Савченко, «Українська мова та читання», 4 клас, 2021, part 2, p. 82 | What an e-mail is, then rules for safety: never give an outsider your password | Discuss the good and the bad sides of e-mail | A lock on a screen |
 
 **For the lesson:** a chat on a screen with short lines. First the learner reads the requests, then writes one. Teach pairs: *напиши – напишіть, скажи – скажіть, прочитай – прочитайте*.
 
@@ -740,8 +740,8 @@ Patterns: ULP 1-24 (a phone call), ULP 1-19 (*скажи мені*), «Добр�
 
 **Watch**
 
-- *Застосунок* is the word for an app on a phone. ULIF has no entry for it. The meaning and the stress are from СУМ-20.
-- *Повідомлення* looks the same for one message and for many.
+- *Застосунок* is an app, on a phone or on the web. ULIF has no entry for it. The meaning and the stress are from СУМ-20.
+- *Повідомлення* looks the same for one message and for many in the dictionary form. Other forms differ: *повідо́млень* is only "of messages".
 - *Новина* is one piece of news, *новини* is the news.
 - *Алло!* is only for the phone. At the door or in the street say *Добрий день!* or *Перепрошую!*
 
@@ -762,7 +762,7 @@ Patterns: ULP 1-24 (a phone call), ULP 1-19 (*скажи мені*), «Добр�
 
 ### 6. A fact of Ukrainian life
 
-Many Ukrainians carry their documents in a phone. The state *застосунок* «Дія» started in February 2020. It holds a passport and a driving licence, and in 2026 it had 24 million users. The name is short for *Держава і я*, "the state and I". Source: uk.wikipedia.org, «Дія (сервіс)».
+Many Ukrainians carry their documents in a phone. The state *застосунок* «Дія» was presented in February 2020, after a test version in December 2019. It holds a passport and a driving licence, and in 2026 it had 24 million users. The name is short for *Держава і я*, "the state and I". Source: uk.wikipedia.org, «Дія (сервіс)».
 
 ## Lesson 63. With lemon, with a friend
 
@@ -772,11 +772,11 @@ Many Ukrainians carry their documents in a phone. The state *застосуно�
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Oleksandra Wallo, «Добра форма», 2022, chapter 9.1 | Two things are named one by one, and then together: water, a lemon, water with lemon. More pairs of food follow, and the endings come last. | Join two pictures into one phrase | A glass, a lemon, a glass with lemon |
+| Oleksandra Wallo, «Добра форма», 2022, chapter 9.1 | Two things are named one by one, and then together: water, a lemon, water with lemon. More pairs of food follow, and the fourth task points to the endings. | Join two pictures into one phrase | A glass, a lemon, a glass with lemon |
 | Oleksandra Wallo, «Добра форма», 2022, chapter 14.1 | *Зі мною* and *з тобою* stand in two short lines, an invitation to a film and a wish to talk. *З нами* comes later. | Invite somebody to come with you | Three friends at a door |
-| Захарійчук, «Буквар», 1 клас, 2025, part 1, p. 61 [59] | A rhyme about *вареники* with cherries, read aloud long before any rule | Say which foods do not go into *вареники* | A plate of varenyky |
+| Захарійчук, «Буквар», 1 клас, 2025, part 1, p. 61 [59] | A rhyme about *вареники* with cherries, printed in syllables. The pupil finds the letter *в* in it, then talks about the dish. | Say which foods do not go into *вареники* | A plate of varenyky |
 | Большакова, «Українська мова», 2 клас, 2019, part 1, p. 89 | A family cooks Sunday dinner. Each dish is named after what it is made of: potatoes, curd cheese, lemons. The point of the page is word families. | Find the words with the same root | A family in the kitchen |
-| Пономарьова, «Українська мова», 4 клас, 2021, part 1, p. 56 | The endings *-ом* and *-ем* as a spelling point, with everyday words | Write the word with the right ending | Two columns |
+| Пономарьова, «Українська мова», 4 клас, 2021, part 1, p. 56 | The endings *-ом*, *-ем* and *-єм* in a table of everyday words. The pupil works out the rule and then checks it. | Write the word with the right ending | Three columns |
 | Anna Ohoiko, ULP 2-61 | A holiday dinner with many fillings: *із сиром, з картоплею*. The endings come after the scene. | Name three dishes with their fillings | A Christmas table |
 
 **For the lesson:** start with food, because *каву з молоком* is known from lesson 27. Then move to people: *з другом, з мамою, зі мною*. Teach ready phrases, no table.
@@ -831,9 +831,9 @@ Patterns: «Добра форма» 9.1 and 14.1, ULP 2-61 (fillings), FMU 1-37 
 | --- | --- | --- | --- | --- | --- |
 | лимо́н | noun m | lemon | use | A1 | СУМ-20 |
 | пирі́г | noun m | pie | use | A2 | СУМ-20 |
-| варе́ння | noun n | jam (Ukrainian home-made preserve) | use | B1 | ULIF |
+| варе́ння | noun n | jam: fruit or berries boiled with sugar | use | B1 | СУМ-20 |
 | горі́х | noun m | nut | use | A1 | СУМ-20 |
-| вершки́ | noun, plural only | cream | use | – | СУМ-20 |
+| вершки́ | noun, usually plural | cream | use | – | СУМ-20 |
 | млине́ць | noun m | pancake | use | A2 | СУМ-20 |
 | я́года | noun f | berry | use | A2 | СУМ-20 |
 | приє́мний | adjective | pleasant; nice | use | A1 | СУМ-20 |
@@ -849,8 +849,8 @@ Patterns: «Добра форма» 9.1 and 14.1, ULP 2-61 (fillings), FMU 1-37 
 **Watch**
 
 - *З, із* and *зі* are one word. *Зі мною* is fixed. *Із* helps where consonants meet: *із сиром, із задоволенням*.
-- *Варення* is home-made, with whole berries or pieces of fruit. *Джем* is thicker and even.
-- *Вершки* has no singular in this meaning.
+- *Варення* is a dessert of fruit or berries, more rarely vegetables, boiled with sugar or honey (СУМ-20). ULIF says only "a dish". "Home-made" is not part of the meaning. *Джем* is a thick *варення*, like jelly (ВТС).
+- *Вершки* is usually plural. The singular *вершо́к* exists in the same meaning but is rarer (ULIF, СУМ-20). Teach only *вершки*.
 - *Лід* changes its vowel: *вода́ з льо́дом*. Only to understand.
 
 ### 4. What English speakers get wrong
@@ -869,7 +869,9 @@ Patterns: «Добра форма» 9.1 and 14.1, ULP 2-61 (fillings), FMU 1-37 
 
 ### 6. A fact of Ukrainian life
 
-*Київське сухе варення* is an old Kyiv sweet: fruit boiled with sugar, dried in the sun and rolled in sugar. Written records of it go back to the 14th century. In the 19th century the Балабуха family made it famous, and their building still stands in Kyiv, at вулиця Петра Сагайдачного, 27б. Source: Паславська, «Унікальні українські речі, що подолали час», 2024, pp. 75–77.
+*Київське сухе варення* is an old Kyiv sweet: fruit boiled with sugar, dried in the sun and rolled in sugar. In the 19th century the Балабуха family made it famous. Part of their estate still stands in Kyiv, at вулиця Петра Сагайдачного, 27 and 27б. Sources: Паславська, «Унікальні українські речі, що подолали час», 2024, pp. 75–77; Антоніна Ферчук, a study for the Museum of Intellectual Property in Kyiv, pp. 2–3, https://ukrpatent.org/atachs/kyiv-jam-092019-1.pdf.
+
+**The date 1386 is a story, not a proven fact.** The sweet is said to have been ordered from Kyiv for the wedding of Ягайло and Ядвіга in 1386. Паславська gives this as a fact and writes of records from the 14th century, but names none. Ферчук gives it only as the words of a later historian, Микола Закревський. We found no document of the 14th century. If the lesson uses the story, write "people say".
 
 ## Lesson 64. Review: a free evening
 
@@ -880,8 +882,8 @@ No new words. The learner uses lessons 56–63 in one long scene.
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
 | Большакова, «Українська мова», 2 клас, 2019, part 2, pp. 68–69 | A comic about a boy with a lesson on each day, then an invitation to write | Say what happens on the open day, then invite somebody | A full week with one empty box |
-| Жаркова, «Я досліджую світ», 1 клас, 2024, part 1, p. 52 [49] | Free time is a part of the day plan. The class makes a photo show about it. | Bring a photo and tell about your free time | A wall of photos |
-| Авраменко, «Українська мова», 6 клас, 2023, p. 8 | Situations are given, and pairs act out a talk for each one | Draw a card and act it out | Cards with situations |
+| Жаркова, «Я досліджую світ», 1 клас, 2024, part 1, p. 52 [49] | Free time is a part of the day plan. The class makes a photo show about it. | Make a class photo show about free time. Tell about one day off with your family. | A wall of photos |
+| Авраменко, «Українська мова», 6 клас, 2023, p. 8 | Situations are given. First groups, then pairs make up a talk for one of them. | Make up a talk for one situation and act it out | Cards with situations |
 | Anna Ohoiko, ULP 1-28 and FMU 1-59 | Two friends compare their weekends | Ask about a weekend, answer, invite | Two diaries |
 
 **For the lesson:** one scene in five steps: ask, invite, write, wait, order. Then each learner writes a short message about a free evening.
@@ -943,12 +945,12 @@ None. All words come from lessons 1–63. Check these forms once more: *на г�
 | Title | Address | Licence | Length |
 | --- | --- | --- | --- |
 | FMU 1-59: weekend plans | https://www.ukrainianlessons.com/fmu59/ | © Ukrainian Lessons, free to hear | 6:23 |
-| ULP 2-60: a review episode, "My week" | https://www.ukrainianlessons.com/episode60/ | © Ukrainian Lessons, free to hear | 23:06 |
+| ULP 2-60: a review episode, «Мій розклад» ("My schedule") | https://www.ukrainianlessons.com/episode60/ | © Ukrainian Lessons, free to hear | 23:06 |
 | PodorozhiUA 8.3: what one person does at each hour | https://podorozhiua.com/8-3/ | CC BY-NC-ND 4.0 | 0:46 |
 
 ### 6. A fact of Ukrainian life
 
-Long before cafés, young people in the villages met at *вечорниці*. These were evenings of songs, dances, stories and flirting, from late autumn to February. The most important one was on St Andrew's night, *Андріївські вечорниці*. Source: ULP 4-139, «Андріївські вечорниці».
+In the past young people, mostly in the villages, met at *вечорниці*. These were evenings of songs, dances, stories and flirting, from late autumn to February. Anna Ohoiko calls *Андріївські вечорниці*, on St Andrew's night, the main party of the year. Source: ULP 4-139, «Андріївські вечорниці».
 
 ## Doubtful points
 
@@ -956,14 +958,15 @@ Long before cafés, young people in the villages met at *вечорниці*. Th
 - **Ма́буть, мабу́ть.** Both stresses are correct. Choose one for the recordings.
 - **Тре́нерка.** ВЕСУМ has the word. No dictionary I searched gives its stress, so the mark follows *тре́нер*. <!-- VERIFY -->
 - **Вірші́.** ULIF gives the plural only with the stress at the end.
-- **Хтось, ніхто́, застосу́нок** have no ULIF entry in the course word list. Their meaning, and the stress of *застосу́нок*, are from СУМ-20.
-- **На ко́го, на те́бе, у ме́не.** After a preposition the stress moves back: *чу́ю тебе́*, but *чека́ю на те́бе*. ULIF prints *до ме́не* and *до те́бе* in its tables. The stress tool gives only the form without a preposition.
+- **Хтось, ніхто́.** Our copy of ULIF has a page for each word, but no readable headword, stress or meaning on it. The meaning of both, and the stress of *ніхто́*, are from СУМ-20.
+- **Застосу́нок** has no entry in our copy of ULIF. Its meaning and stress are from СУМ-20.
+- **На ко́го, на те́бе, у ме́не.** In these forms the stress moves back after a preposition: *чу́ю тебе́*, but *чека́ю на те́бе*. ULIF prints *до ме́не* and *до те́бе* in its tables. Other forms keep their stress: ULIF has *на мені́*. The stress tool gives only the form without a preposition.
 - **Чекати.** Both *чекати на брата* and *чекати брата* are in use. The notes teach the first, as the outline does.
 
 ## How this was checked
 
-- **Method notes.** The cited pages of the school books and most of the cited chapters of «Добра форма» were read again after drafting, and the notes were corrected to match them. The podcast rows rest on lesson notes, not on listening.
-- **Forms.** Every Ukrainian word form in this file went through `verify_words` (ВЕСУМ). The only misses are four surnames of authors, the abbreviation ЯДС, the letter к and the ending -іть.
+- **Method notes.** After the first review all the cited pages of the school books and all the cited chapters of «Добра форма» were compared with the notes again, and the notes were corrected to match them. The podcast rows rest on lesson notes, not on listening.
+- **Forms.** Every Ukrainian word form in this file went through `verify_words` (ВЕСУМ). The only misses are five surnames of authors, the abbreviation ЯДС, the letters к and н, and the bare endings -ом, -ем, -єм, -те and -іть.
 - **Stress in sentences and dialogues.** Every word of two or more syllables was marked from `verify_stresses`, which reads ULIF first. Where the tool gave two readings, the choice was made by meaning and case, for example *робо́ту* from *робота*, not *ро́боту* from *робот*. For 46 forms the answer came from the tool's second source and not from ULIF.
 - **Stress in the word tables.** It is taken from the course word list. The feminine forms (*музика́нтка, акто́рка*) were marked with the same tool.
 - **Words of the lessons.** Every word in the sentences and dialogues was compared with the course word list. No word comes from a later lesson, except names of people and places.
@@ -978,4 +981,4 @@ Long before cafés, young people in the villages met at *вечорниці*. Th
 2. **Commands and perfective verbs.** Lesson 61 has *піти, прийти, зустрітися* and lesson 62 has *написати, прочитати*, but their future forms (*піду, напишу*) are not in unit 7. May the writer keep them to the dictionary form and the command, as these notes do?
 3. ***Домовилися!*** is the usual way to say "Agreed!", but it is a past form and the past starts in lesson 65. May it appear in lesson 61 as a ready phrase to understand?
 4. ***Займатися спортом*** is the ordinary phrase for doing sport, and *займатися* is not in the word list. Should it be added in a later unit?
-5. **Leave.** The number of leave days in lesson 60 is from a 2019 textbook. I could not open the text of the law. Please check it before it goes on a page.
+5. **Leave.** The number of leave days in lesson 60 is from a 2019 textbook and from an explanation of the Ministry of Justice. I could not open the text of the law. The rule for martial law can change, so please check it before it goes on a page.
