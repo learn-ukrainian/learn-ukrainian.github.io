@@ -1,0 +1,23 @@
+---
+// The drawing of an era by day and by night. The hidden one of the two is not loaded.
+import { eras, type Era } from './eras';
+
+interface Props {
+  era: Era;
+}
+const { era } = Astro.props;
+const files = import.meta.glob<string>('../art/eras/*.svg', {
+  query: '?url&no-inline',
+  import: 'default',
+  eager: true,
+});
+const url = (time: 'day' | 'night') => {
+  const file = '../art/eras/ERA.' + (eras.indexOf(era) + 1) + '-' + time + '.svg';
+  if (!files[file]) throw new Error('Missing drawing: ' + file);
+  return files[file];
+};
+---
+<span class="scene" data-quiet={era.quiet}>
+  <img class="day" src={url('day')} alt="" width="600" height="400" loading="lazy" />
+  <img class="night" src={url('night')} alt="" width="600" height="400" loading="lazy" />
+</span>

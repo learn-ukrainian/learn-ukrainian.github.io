@@ -108,13 +108,13 @@ export function buildTrailPostMenuDestinations(currentPath = '/'): TrailPostNavD
     };
   });
 
-  const otherCoreItems: TrailPostNavDestination[] = PUBLIC_CORE_TRACK_IDS
-    .filter((id) => id !== 'a1' && id !== 'a1-v1')
-    .map((id) => ({
-      href: `/${id}/`,
-      uk: id.toUpperCase(),
-      active: isDestinationActive(`/${id}/`, canonical),
-    }));
+  const otherCoreItems: TrailPostNavDestination[] = PUBLIC_CORE_TRACK_IDS.filter(
+    (id) => id !== 'a1' && id !== 'a1-v1',
+  ).map((id) => ({
+    href: `/${id}/`,
+    uk: id.toUpperCase(),
+    active: isDestinationActive(`/${id}/`, canonical),
+  }));
 
   return [
     {
@@ -144,16 +144,14 @@ export function buildTrailPostMenuDestinations(currentPath = '/'): TrailPostNavD
       en: TRAIL_POST_STRINGS.atlas.en,
       active: isDestinationActive('/lexicon/', canonical),
     },
-    ...(isPublicTrack('bio')
-      ? [
-          {
-            href: '/bio/',
-            uk: CHROME_STRINGS.uk['level.bio.name'],
-            en: CHROME_STRINGS.en['level.bio.name'],
-            active: isDestinationActive('/bio/', canonical),
-          },
-        ]
-      : []),
+    ...(['hist', 'bio'] as const)
+      .filter((id) => isPublicTrack(id))
+      .map((id) => ({
+        href: '/' + id + '/',
+        uk: CHROME_STRINGS.uk[`level.${id}.name`],
+        en: CHROME_STRINGS.en[`level.${id}.name`],
+        active: isDestinationActive('/' + id + '/', canonical),
+      })),
     {
       href: '/search/',
       uk: TRAIL_POST_STRINGS.search.uk,

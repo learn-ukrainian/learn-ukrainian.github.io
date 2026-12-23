@@ -1,0 +1,527 @@
+/* The entrance of the biographies and of history, and the page of one era. */
+.way {
+  --line: light-dark(#c9a15a, #7d6a45);
+}
+.way ul,
+.way ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.way :is(small, .when, .gist, figcaption, .foot, .finder li span) {
+  color: var(--soft);
+}
+
+/* Day and night drawings. The hidden one is never loaded. */
+.scene {
+  display: block;
+}
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
+}
+:root[data-theme='dark'] .scene .day,
+:root:not([data-theme='dark']) .scene .night {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .scene .day {
+    display: none;
+  }
+  :root:not([data-theme]) .scene .night {
+    display: block;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 35%);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.4rem, 3vw, 2.6rem);
+}
+.hail {
+  container-type: inline-size;
+}
+.way h1 {
+  font-size: min(clamp(2.6rem, 5.4vw, 4.6rem), 15cqi);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.way .lead {
+  font: 1.35rem/1.4 var(--serif);
+  margin: 0.7rem 0 1.4rem;
+  max-width: 40ch;
+}
+.cover {
+  margin: 0;
+}
+.hero:not(.quiet) .scene img {
+  border-radius: 50% 50% 0.55rem 0.55rem / 14% 14% 0.55rem 0.55rem;
+}
+.cover figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+.cover figcaption a,
+.foot a {
+  color: inherit;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  max-width: 36rem;
+  padding: 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--primary);
+  border-radius: 0.6rem;
+}
+.start img {
+  flex: none;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+.start > span {
+  display: grid;
+  gap: 0.2rem;
+}
+.start small {
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.start b {
+  font: 700 1.55rem/1.2 var(--serif);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.start:hover b,
+.story a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The picture stands beside the title on a wide page and below the search on a phone. */
+.entrance-top {
+  grid-template-areas: 'hail cover' 'finder finder';
+  padding-bottom: 0;
+}
+.entrance-top .hail {
+  grid-area: hail;
+}
+.entrance-top .cover {
+  grid-area: cover;
+}
+.entrance-top .finder {
+  grid-area: finder;
+}
+
+/* Find by name, place or year. */
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.8rem;
+  padding: 1.2rem clamp(1rem, 2.4vw, 1.8rem);
+  background: var(--muted);
+  border-radius: 0.7rem;
+}
+.finder :is(label, details, .none) {
+  grid-column: 1 / -1;
+}
+.finder label {
+  font: 700 1.2rem var(--serif);
+  margin-bottom: 0.5rem;
+}
+.finder input {
+  font: inherit;
+  font-size: 1.1rem;
+  color: inherit;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.4rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.finder .places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  max-width: none;
+  margin: 0;
+}
+.finder .places button {
+  min-height: 44px;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.finder summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 700;
+}
+.finder summary::before {
+  content: '▸';
+  color: var(--primary);
+}
+.finder details[open] > summary::before {
+  content: '▾';
+}
+.finder summary span {
+  font-weight: 400;
+}
+.finder .found summary {
+  display: none;
+}
+.finder .groups {
+  columns: 19rem;
+  column-gap: 2.5rem;
+  padding-top: 0.6rem;
+}
+.finder h3 {
+  font-size: 1.15rem;
+  color: var(--primary);
+  break-after: avoid;
+  margin: 0;
+}
+.finder section {
+  margin-bottom: 0.9rem;
+}
+.finder li {
+  break-inside: avoid;
+  padding-block: 0.28rem;
+  line-height: 1.4;
+}
+.finder li a {
+  color: var(--text);
+}
+.finder li small {
+  color: var(--primary);
+}
+.finder li span {
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.finder .none:not(:empty) {
+  margin: 0.6rem 0 0;
+}
+
+/* The twelve eras at a glance. */
+.rail {
+  margin-block: 1.8rem 0.5rem;
+}
+.rail ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  row-gap: 0.8rem;
+}
+.rail li {
+  position: relative;
+  padding-top: 1.1rem;
+}
+.rail li::before {
+  content: '';
+  position: absolute;
+  inset: 0.42rem 0 auto;
+  border-top: 2px solid var(--line);
+}
+.rail li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  background: var(--primary);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+}
+.rail .empty::after {
+  background: var(--bg);
+  border: 2px solid var(--line);
+}
+.rail a {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 44px;
+  padding-right: 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.rail small {
+  font-size: 0.82rem;
+}
+.rail b {
+  font: 700 1.04rem/1.25 var(--serif);
+}
+.rail i {
+  font-style: normal;
+  font-size: 0.86rem;
+  color: var(--primary);
+}
+.rail a:hover b {
+  text-decoration: underline;
+}
+
+.era {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.8rem);
+  align-items: start;
+  padding-block: 2.2rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--nav);
+}
+.era.quiet {
+  border-top: 3px double var(--rule);
+}
+.era.brief {
+  grid-template-columns: minmax(0, 16%) minmax(0, 1fr);
+  padding-block: 1.5rem;
+}
+.years {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+  color: var(--metal);
+}
+:root[data-theme='light'] .years {
+  color: #8a5412;
+}
+.years svg {
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  color: var(--tp-stamp-ink);
+  background: var(--tp-stamp-paper);
+  border-radius: 50%;
+}
+.era h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+}
+.era h2 a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+.gist {
+  margin: 0.35rem 0 0;
+}
+.stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+  gap: 0.4rem 2rem;
+}
+.era .stories {
+  margin-top: 1.1rem;
+}
+.story {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding-block: 0.6rem;
+}
+.story img {
+  flex: none;
+  object-fit: cover;
+  border-radius: 0.35rem;
+  background: var(--muted);
+}
+.story > div {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.story a {
+  font: 700 1.22rem/1.25 var(--serif);
+  color: var(--text);
+  text-decoration-thickness: 1px;
+}
+.story .when {
+  font-size: 0.88rem;
+}
+.story .what {
+  font-size: 0.97rem;
+  line-height: 1.45;
+}
+.all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  font-weight: 700;
+}
+.beside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  max-width: none;
+  margin: 1rem 0 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* Many people of one stage: small portraits, name and years. */
+.stage .dense .stories {
+  grid-template-columns: repeat(auto-fill, minmax(min(14.5rem, 100%), 1fr));
+  gap: 0 1.5rem;
+}
+.dense .story {
+  gap: 0.75rem;
+  padding-block: 0.4rem;
+}
+.dense .story img {
+  width: 48px;
+  height: 60px;
+}
+.dense .story a {
+  font-size: 1.06rem;
+}
+
+/* One era. */
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+}
+.stages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.stage {
+  padding-block: 1.8rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--nav);
+}
+.stage h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  margin-bottom: 0.9rem;
+}
+.stage h3 {
+  font: 700 0.95rem var(--sans);
+  color: var(--soft);
+  margin-bottom: 0.3rem;
+}
+.stage .people .stories {
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+}
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+.onward a {
+  display: grid;
+  gap: 0.15rem;
+}
+.onward b {
+  font: 700 1.3rem var(--serif);
+}
+.onward [rel='next'] {
+  margin-left: auto;
+  text-align: right;
+}
+.foot {
+  max-width: none;
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+}
+.foot a {
+  margin-right: 0.8rem;
+}
+
+@media (width > 1180px) {
+  [data-trail-post][data-section='/hist/'] .wrap {
+    width: calc(100% - 7rem);
+  }
+}
+@media (width > 900px) {
+  .stage.both {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 2.8rem;
+  }
+  .stage.both.crowd {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .stage.both h2 {
+    grid-column: 1 / -1;
+  }
+}
+@media (width <= 900px) {
+  .rail ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (width <= 700px) {
+  .hero,
+  .era,
+  .era.brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .era {
+    gap: 0.9rem;
+    padding-block: 1.6rem;
+  }
+  /* Two columns, or one when the reader asks for large text. */
+  .rail ol {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr));
+  }
+  .entrance-top {
+    grid-template-areas: 'hail' 'finder' 'cover';
+  }
+  .finder {
+    display: block;
+  }
+  .stage .dense .stories {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr));
+    gap: 0.2rem 1rem;
+  }
+  .dense .story img {
+    display: none;
+  }
+  .start img {
+    width: 84px;
+    height: 84px;
+  }
+  .way .lead {
+    font-size: 1.18rem;
+    margin-bottom: 1rem;
+  }
+  .start b {
+    font-size: 1.35rem;
+  }
+  /* A long era shows three stories here and leads to the rest. */
+  .some li:nth-child(n + 4) {
+    display: none;
+  }
+  .era.brief .scene {
+    display: none;
+  }
+}
+@media print {
+  .finder,
+  .rail {
+    display: none;
+  }
+}

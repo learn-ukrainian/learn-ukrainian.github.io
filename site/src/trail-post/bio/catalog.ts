@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { z } from 'astro/zod';
 import { retired } from '../../data/bio/retired.mjs';
 import { publication, text } from '../publication';
-import { storySchema, tone, validateReferences, type Period } from '../shell/story';
+import { eras } from '../entrance/eras';
+import { storySchema, validateReferences } from '../shell/story';
 
 const root = join(process.cwd(), 'src/data/bio');
 const entry = storySchema.extend({
@@ -78,63 +79,62 @@ export function readPicture(slug: string, filename: string) {
   return readFileSync(join(root, 'entries', slug, filename));
 }
 
-const dates = z.array(
-  z.object({
-    n: z.int().positive(),
-    years: z.string().trim().min(1),
-    source: z.url({ protocol: /^https$/ }),
-    checked: z.literal(true),
-    period: z.string().trim().min(1),
-    tone,
-  }),
-);
+const scheduleSchema = z.strictObject({
+  dates: z.array(
+    z.strictObject({
+      n: personId,
+      years: z.string().trim().min(1),
+      stage: z.string().min(1),
+      source: z.url({ protocol: /^https$/ }),
+      checked: z.literal(true),
+    }),
+  ),
+});
 
-function firstYear(years: string) {
-  const year = years.match(/\d{3,4}/);
-  if (year) return Number(year[0]);
+/** First and last year of a label such as "бл. 1201–1264", "?–972" or "нар. 1930". */
+export function yearsOf(label: string): { from: number; to: number } {
+  const years = (label.match(/\d{3,4}/g) ?? []).map(Number);
   // The only century-only interval starts in 1601. Keep the label approximate.
-  if (years.includes('1-й пол. XVII ст.')) return 1601;
-  return Infinity;
+  if (!years.length && label.includes('1-й пол. XVII ст.')) return { from: 1601, to: 1650 };
+  if (!years.length) throw new Error('No year in: ' + label);
+  return {
+    from: Math.min(...years),
+    to: label.startsWith('нар.') ? 9999 : Math.max(...years),
+  };
 }
 
-export function buildTimeline(
+/** Every person has checked years and a place in time before a life is published. */
+export function placeInTime<T extends Pick<Biography, 'person'>>(
   people: { n: number; name: string }[],
   schedule: unknown,
-  entries: Pick<Biography, 'person' | 'slug'>[],
-): Period[] {
-  const { published } = z.object({ published: z.boolean() }).parse(schedule);
-  if (!published) return [];
-  const checked = z.object({ dates }).parse(schedule).dates;
-  const byId = new Map(checked.map((row) => [row.n, row]));
+  entries: T[],
+) {
+  const { dates } = scheduleSchema.parse(schedule);
+  const byId = new Map(dates.map((row) => [row.n, row]));
   if (
-    byId.size !== checked.length ||
+    byId.size !== dates.length ||
     byId.size !== people.length ||
-    new Set(people.map((person) => person.n)).size !== people.length
+    people.some((person) => !byId.has(person.n))
   ) {
     throw new Error('Timeline must cover each person exactly once');
   }
-  const links = new Map(entries.map(({ person, slug }) => [person, '/bio/' + slug + '/']));
-  const periods = new Map<string, Period>();
-  for (const { n, name } of people) {
-    const date = byId.get(n);
-    if (!date) throw new Error('Missing checked dates for ' + n);
-    const group = periods.get(date.period) ?? { label: date.period, tone: date.tone, rows: [] };
-    if (group.tone !== date.tone) throw new Error('Conflicting period colours');
-    group.rows.push({ name, years: date.years, source: date.source, href: links.get(n) });
-    periods.set(date.period, group);
+  const stages = new Set(eras.flatMap((era) => era.stages.map((stage) => stage.id)));
+  for (const { n, stage, years } of dates) {
+    if (!stages.has(stage)) throw new Error('Unknown stage of person ' + n + ': ' + stage);
+    yearsOf(years);
   }
-  for (const { rows } of periods.values()) {
-    rows.sort((a, b) => firstYear(a.years) - firstYear(b.years));
-  }
-  return [...periods.values()];
+  return entries.map((entry) => {
+    const row = byId.get(entry.person);
+    if (!row) throw new Error('Unlisted person');
+    return { entry, years: row.years, stage: row.stage, ...yearsOf(row.years) };
+  });
 }
 
+/** The published lives in series order, and the same lives with their years and stage. */
 export function catalog() {
   const entries = loadPublished();
   const people = z
-    .array(z.object({ n: z.int().positive(), name: z.string().min(1) }))
+    .array(z.object({ n: personId, name: z.string().min(1) }))
     .parse(read(join(root, 'people.json')));
-  if (entries.some((e) => !people.some((p) => p.n === e.person)))
-    throw new Error('Unlisted person');
-  return { entries, periods: buildTimeline(people, read(join(root, 'timeline.json')), entries) };
+  return { entries, lives: placeInTime(people, read(join(root, 'timeline.json')), entries) };
 }

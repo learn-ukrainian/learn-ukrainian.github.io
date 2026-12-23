@@ -8,7 +8,13 @@ import sharp from 'sharp';
 import { Window } from 'happy-dom';
 import { afterAll, expect, test } from 'vitest';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { buildTimeline, catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
+import {
+  catalog,
+  imagesFor,
+  loadPublished,
+  placeInTime,
+  yearsOf,
+} from '../../src/trail-post/bio/catalog';
 import { retired } from '../../src/data/bio/retired.mjs';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
@@ -182,61 +188,39 @@ test('catalog names exclude Latin transcriptions even outside the timeline', () 
   expect(people.filter(({ name }) => /\p{Script=Latin}/u.test(name))).toEqual([]);
 });
 
-test('the checked timeline keeps every person and source exactly once in chronological order', () => {
-  const groups = buildTimeline(people, { ...schedule, published: true }, []);
-  expect(groups).toHaveLength(6);
-  expect(groups.flatMap(({ rows }) => rows)).toHaveLength(395);
-  const names = new Map(people.map(({ n, name }) => [n, name]));
-  for (const { label, rows } of groups) {
-    const expected = schedule.dates
-      .filter(({ period }) => period === label)
-      .map(({ n, years, source }) => {
-        // Use the earliest full year, ignoring ordinal numbers in qualifiers.
-        const candidates = years
-          .split(/\D+/)
-          .map(Number)
-          .filter((year) => year >= 100);
-        const start = n === 27 ? 1601 : Math.min(...candidates);
-        expect(Number.isFinite(start)).toBe(true);
-        return { name: names.get(n), years, source, start };
-      })
-      .sort((a, b) => a.start - b.start);
-    expect(rows).toEqual(expected.map(({ name, years, source }) => ({ name, years, source })));
+test('every person in the plan has checked years and a place in time (defect class: person_without_stage_or_years)', () => {
+  const everyone = people.map(({ n }) => ({ person: n }));
+  const placed = placeInTime(people, schedule, everyone);
+  expect(placed.map(({ entry }) => entry.person)).toEqual(people.map(({ n }) => n));
+  for (const { from, to, years } of placed) {
+    expect(from, years).toBeGreaterThan(800);
+    expect(to, years).toBeGreaterThanOrEqual(from);
   }
 });
 
-test('unverified dates, partial lists and duplicate IDs cannot reach the people timeline', () => {
-  const entries = [
-    { person: 10, slug: 'one' },
-    { person: 417, slug: 'last' },
-  ];
-  const dates = people
-    .map(({ n }) => ({
-      n,
-      years: 'fixture ' + (1000 + n),
-      source: 'https://example.org/' + n,
-      checked: true,
-      period: n < 100 ? 'A' : 'B',
-      tone: n < 100 ? 'pine' : 'indigo',
-    }))
-    .reverse();
-  const timeline = (input: unknown[]) =>
-    buildTimeline(people, { published: true, dates: input }, entries);
-  expect(people).toHaveLength(395);
-  expect(buildTimeline(people, { published: false, dates }, entries)).toEqual([]);
-  expect(catalog().periods.length > 0).toBe(schedule.published);
-  expect(() => timeline(dates.slice(1))).toThrow(/exactly once/);
-  expect(() => timeline([dates[1], ...dates.slice(1)])).toThrow(/exactly once/);
-  for (const invalid of [{ checked: false }, { years: '' }, { source: 'no source' }]) {
-    expect(() => timeline([{ ...dates[0], ...invalid }, ...dates.slice(1)])).toThrow();
-  }
-  const groups = timeline(dates);
-  expect(groups.map((g) => g.tone)).toEqual(['pine', 'indigo']);
-  const rows = groups.flatMap((g) => g.rows);
-  expect(rows.map((r) => [r.name, r.years, r.source])).toEqual(
-    people.map(({ n, name }) => [name, 'fixture ' + (1000 + n), 'https://example.org/' + n]),
-  );
-  expect(rows.flatMap((r) => (r.href ? [r.href] : []))).toEqual(['/bio/one/', '/bio/last/']);
+test('year labels give the years a reader can search by (defect class: approximate_or_living_dates_misread)', () => {
+  expect(yearsOf('бл. 1201–1264')).toEqual({ from: 1201, to: 1264 });
+  expect(yearsOf('?–972')).toEqual({ from: 972, to: 972 });
+  expect(yearsOf('нар. 1930')).toEqual({ from: 1930, to: 9999 });
+  expect(() => yearsOf('невідомо')).toThrow(/No year/);
+});
+
+test('unverified dates, partial lists, duplicate IDs and unknown stages stop the build (defect class: unchecked_date_or_missing_person_published)', () => {
+  const { dates } = schedule;
+  const place = (rows: unknown[]) => placeInTime(people, { dates: rows }, [{ person: 10 }]);
+  expect(place(dates)).toEqual([
+    { entry: { person: 10 }, years: 'бл. 1201–1264', stage: 'danylo', from: 1201, to: 1264 },
+  ]);
+  expect(() => place(dates.slice(1))).toThrow(/exactly once/);
+  expect(() => place([dates[1], ...dates.slice(1)])).toThrow(/exactly once/);
+  for (const invalid of [
+    { checked: false },
+    { years: '' },
+    { years: 'невідомо' },
+    { source: 'no source' },
+    { stage: 'no-such-stage' },
+  ])
+    expect(() => place([{ ...dates[0], ...invalid }, ...dates.slice(1)])).toThrow();
 });
 
 test('published readers always lead to the next published title and route in series order', () => {
