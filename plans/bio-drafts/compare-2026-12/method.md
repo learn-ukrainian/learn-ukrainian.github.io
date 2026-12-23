@@ -83,11 +83,15 @@ Notes that the writers left for editors at the head of a draft are not on the pa
 
 ## What is missing
 
+This list names blocks of the page. A version without a block may still touch on its subject elsewhere: the
+story of sofia-2, for example, says what can be seen in the cathedral today and what is unknown.
+
 - No picture is missing in any version.
 - sofia-1 and sofia-4: «преставитися» is in the word list but occurs in the story only inside a linked
   quotation, so it is not marked. sofia-2 and sofia-3: «послух» is in the word list but not in the
   story.
-- olha-2 has no "meanwhile in the world", "where to go" or "recordings". The other three lives have them.
+- olha-2 has no "meanwhile in the world" and no "recordings". Under "what remains today" it has one short
+  paragraph on the river bank at Korosten, where the other three lives have a longer "where to go" part.
 - sofia-2 has no "then and now", "what is not known" or "where to go".
 - sofia-3 has no "then and now".
 - sofia-2 and sofia-3 have no separate section on claims: one myth stands in the section on words.
