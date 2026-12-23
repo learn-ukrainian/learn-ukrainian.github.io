@@ -28,8 +28,8 @@ Run these from `site/`.
 
 A lesson starts with `"published": false`. It is then on no page, in no list and in no search. To
 publish it, on the order of the editor in charge, set `published` to `true` and add `whats_new`.
-A second import keeps both, and the year, the colour and a cover set with `--cover`. An opening picture
-on the approved page always comes from the page.
+A second import keeps both, and the year, the colour and a cover named with `--cover`. An opening
+picture on the approved page always comes from the page, and then `--cover` is refused.
 
 ## Shape of `lesson.json`
 

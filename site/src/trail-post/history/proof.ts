@@ -51,7 +51,9 @@ function visible(value: unknown, key = ''): string[] {
   return Object.entries(value).flatMap(([name, item]) => visible(item, name));
 }
 
-export function compareWithApproved(source: string, lesson: LessonData) {
+export function compareWithApproved(source: string, data: LessonData) {
+  // A borrowed opening picture is not on the approved page.
+  const lesson = data.cover?.borrowed ? { ...data, cover: undefined } : data;
   const page = parsePage(source);
   const main = page.querySelector('main')!;
   const pictures = Array.from(main.querySelectorAll('img')).map((img) =>

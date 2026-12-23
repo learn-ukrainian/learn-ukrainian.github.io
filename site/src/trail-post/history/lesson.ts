@@ -156,8 +156,9 @@ export const lessonSchema = z
     title: plain,
     label: plain.optional(),
     period: plain,
-    // The opening picture. It may be one that also stands in the lesson.
-    cover: picture.optional(),
+    // The opening picture of the approved page. A page without one may borrow a picture
+    // from the lesson; the editor names it with --cover.
+    cover: picture.extend({ borrowed: z.literal(true).optional() }).optional(),
     nav: z.array(z.object({ to: id, label: plain })).default([]),
     sections: z
       .array(z.object({ id, title: plain.optional(), blocks: z.array(block).nonempty() }))

@@ -132,7 +132,11 @@ describe('a second import of the same lesson', () => {
 
       run('--year=-3900', '--era=pine', '--cover=wall');
       const lesson = JSON.parse(readFileSync(saved, 'utf8'));
-      expect(lesson).toMatchObject({ year: -3900, published: false, cover: { file: 'wall' } });
+      expect(lesson).toMatchObject({
+        year: -3900,
+        published: false,
+        cover: { file: 'wall', borrowed: true },
+      });
       lesson.cover.caption = 'Стіна';
       writeFileSync(saved, JSON.stringify(lesson));
       run();
@@ -155,6 +159,12 @@ describe('a second import of the same lesson', () => {
         file: 'wall',
         alt: 'Б',
       });
+
+      // It goes when the page drops it, even if the same picture stays in the lesson.
+      approve(page);
+      run();
+      expect(JSON.parse(readFileSync(saved, 'utf8')).cover).toBeUndefined();
+      run('--cover=wall');
       approve(page.replaceAll('wall.jpg', 'a.jpg'));
       expect(() => run()).toThrow(/No such picture in the lesson: wall/);
     } finally {
