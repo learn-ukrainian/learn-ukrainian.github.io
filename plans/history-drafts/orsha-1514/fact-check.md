@@ -122,3 +122,59 @@ The four ULIF short glosses were empty, so the sense checks used the explicitly 
 ## Link and layout checks
 
 Of nine spans set in guillemets, eight matched the linked texts exactly, including both journal names. The ninth, *Dambrovono*, was checked visually in col. 254. The reading copy has 29 numbered notes, including 22 for the narrative and its images. The map, chronology, word list and questions also use inline links. All 30 named reference targets in the reading copy returned HTTP 200. A Markdown render produced two linked images with alt text, three rows of territorial changes and four closing questions. This checks the reading copy only. Some background links in the dossier, including links to journal, archive and repository copies, rejected automated retrieval or required indexed copies. They are distinct from the 30 lesson targets.
+
+## Second edition
+
+Checked by the second editor, Claude Opus 5.6, on the text of this branch. The rounds above belong to the first text. No independent reader has checked the second edition yet.
+
+### Quotations
+
+Every quotation from a letter, a book or an article was compared with the saved text of its source, letter by letter. All agree. Omissions carry […]. Two were read by eye, because the source is a picture or breaks words with hyphens: the Latin headings and phrases of folio 144, and the letter of 1561 in Ulianovskyi, p. 54. The plaque in Vilnius was read from the photograph.
+
+One quotation starts in the middle of a sentence. Note 18 shows how the sentence begins in the translation.
+
+### What the notes rest on
+
+| Notes | Evidence | Limit |
+| --- | --- | --- |
+| 1–2, 15, 42, 47 | The painting, seen in the large reproduction. Museum record for the letter S and the three figures of the hetman | The picture proves what was painted. |
+| 3, 44–46 | Manuscript folio 144 and the archive's calendar. Date 22 December, toll freedom for three years, work on the bridge, guns | Why the king denied a bridge to the Pope is our guess, and note 46 says so. |
+| 4–9 | Cherkas, Hutsul, Voronchuk, Ulianovskyi, Piso, the king's letter of 25 September | Smolensk fell on 30 or 31 July. Both dates are in note 4. |
+| 10–12 | Piso | The wagons are his estimate. The death of the servant is hearsay. |
+| 13–17 | Hutsul, Piso, Ulianovskyi, Rusyna, Herberstein | Horsemen swam (Piso) or used a ford (Herberstein). Cheliadnin's answer is retold and doubted. |
+| 18–23 | Piso, Halushka and Vortman, Hutsul, Zatyliuk, Herberstein | Withdrawal or trap stays open. The high aim is only in the German text. |
+| 24–28 | Royal letters, Piso, four historians | See the numbers below. |
+| 29–34 | Herberstein, Grala, Ulianovskyi, royal letters of 12 and 13 September | The feast is known only from Herberstein. |
+| 35–38 | Piso, Ulianovskyi, p. 52 | The scene in Rome is our imagination, and note 37 says so. |
+| 39 | Sanudo, col. 385, Čiurinskas, p. 321 | The names of the two men are not in the entry. |
+| 40–41 | Niedźwiedź, Hutsul | Date 1525–1535 or the 1540s. The patron is unknown. |
+| 43 | The king's letter of 18 September | |
+| 48–53 | Map data, myths, dictionaries | The crossing on the map is approximate. |
+
+### Numbers and who gives them
+
+| | Muscovite army | Allied army | Muscovite dead | Allied dead |
+| --- | --- | --- | --- | --- |
+| The king | over 80,000 | | over 30,000 | |
+| Piso | | | about 40,000 | a little over 400 |
+| Halushka and Vortman | 15,000–30,000 | 15,000–30,000 | | |
+| Hutsul | 18,000–20,000 | up to 16,000 | | about 500 |
+| Zatyliuk | 10,000–12,000 | 10,000–12,000 | | |
+| Mytsyk | | | | 4,000 |
+| Guagnini, quoted by Ulianovskyi | | | | 300 |
+
+### Language
+
+Forms were looked up in VESUM, stresses in ULIF. Meanings came from ULIF, then СУМ-20, then ВТС.
+
+- All 26 card words have their stress from ULIF. *Русин* may be stressed on either syllable. The card shows *руси́н*. *Брід, пліт, спис* have one syllable.
+- *Спові́дник*: the dictionaries give the priest who hears confession and the person who confesses. Piso means a confessor of the faith, set against a martyr. The card says “тут:”.
+- *Зало́га* as a garrison is sense 1 in ВТС. *Схизма́тик* is in ВТС. The card adds that the word is insulting.
+- *Клятва* is missing in VESUM. ULIF has *кля́тва*, and СУМ-20 explains it as *присяга*. The word stands inside a quotation from Hutsul.
+- *Хащів* stands inside a quotation from the translation.
+- The screen for Russianisms gave no confirmed case. It flagged names, *клятву* and *хащів*.
+- *Русь* and *руський* are not used for Moscow. The text speaks of *московити* and *Московська держава*.
+
+### Page
+
+Checked in Chrome at 390 × 844 and 1440 × 900. At both widths all 48 rows call the stop they name, all 12 stops open from the list, all 26 cards open inside the screen, all 13 pictures load and enlarge, all 53 notes open. No names overlap on the maps, nothing sticks out, no errors, no requests to other sites. All 37 outside links answered.

@@ -72,3 +72,37 @@ The four links in the reading copy show the words in the story. ULIF supplies th
 [museum]: https://nmiu.org/events/online/460
 [mem]: https://www.istpravda.com.ua/short/2014/09/5/144528/
 [oa]: https://www.oa.edu.ua/ua/info/news/2020/08-09-01
+
+## Second edition
+
+The numbers above belong to the first text (first commit of this branch). The second edition numbers its notes 1–53, and each note carries its own link. These are the sources it adds or uses more fully.
+
+| Source | Used for | How it counts |
+| --- | --- | --- |
+| [Letters of September 1514, translated by Mykola Zharkykh](https://www.m-zharkikh.name/uk/History/Monographs/SmolenskWar1512-14/Sources/Sep1514.html) | Piso and the king: 5, 8–15, 18–19, 23–25, 28, 33, 35–37, 39, 43 | Voices of the winning side, written within three weeks. All quotations follow this translation. |
+| [Volodymyr Hutsul, on the battle](https://localhistory.org.ua/texts/statti/bitva-velika-i-krivava-z-moskovitom/) and [on the painting](https://localhistory.org.ua/rubrics/painting/bitva-pid-orsheiu-sim-faktiv-pro-kartinu-na-iakii-zobrazhena-velika-peremoga-nad-moskovitami/) | 4–5, 7–8, 13, 20–21, 23, 26, 29, 40–42, 49 | A historian of arms and armour. He gives lower numbers and the left bank. |
+| [Vasyl Ulianovskyi, *Князь Василь-Костянтин Острозький*](https://heritage.oa.edu.ua/assets/files/ulyanovskyi_KIO.pdf), pp. 47–54, 139 | 3, 6, 14, 26, 32, 34, 38, 50 | A monograph with archival references. |
+| [Olena Rusyna on the *Сказання*](https://www.istvolyn.info/storage/uploads/sGVtJsOmF7sFfKaCTROFFelEmLht9DduDxUVqmCs.pdf) and [the text in Valerii Shevchuk's rendering](http://litopys.org.ua/suspil/sus03.htm) | 16, 50 | A tale made to praise. It shows how the battle was remembered. |
+| [Herberstein, Latin and German side by side](https://leibniz-ios.de/fileadmin/mediamanager/010_publikationen/02_dokumente/Herberstein_gesamt.pdf#page=63), pp. 65–68 | 15, 17, 21–23, 29–30, 32 | A diplomat who heard about the battle later. The visit to the prisoners is his own experience. |
+| [Crown Register, folio 143 verso](http://agadd2.home.net.pl/metrykalia/MK/0028/PL_1_4_1-028_0289.html) and [folio 144](http://agadd2.home.net.pl/metrykalia/MK/0028/PL_1_4_1-028_0290.html) | 3, 44–45 | The originals. The archive's calendar supplies the date and the summary. |
+| [Hieronim Grala on the prisoners](https://tlnkapr.wilanow-palac.pl/pasaz-wiedzy/zakladnicy-racji-stanu-rzecz-o-zakladnikach-spod-orszy) | 31 | A historian's summary. |
+| [Jakub Niedźwiedź on the battle in maps and prints](https://rcin.org.pl/Content/240663/WA303_277012_A512-67-2023_OiR-Niedzwiedz.pdf#page=10) | 40–41 | The woodcut and a later date for the panel. |
+| School and university textbooks in Ukrainian: Kalinichenko and Olianych 2025, Ladychenko 2025, Shchupak 2024, Khlibovska 2024 | 7 and the timeline | Printed page numbers. |
+
+Left aside on purpose: Ukrainian Wikipedia, Russian-language works and СУМ-11.
+
+### Pictures
+
+| File | What | Author and licence |
+| --- | --- | --- |
+| `painting`, `crossing`, `shirt`, `guns`, `river` | *Battle of Orsha*, whole and four details, [National Museum in Warsaw](https://cyfrowe.mnw.pl/pl/zbiory/454411), from the [large reproduction](https://commons.wikimedia.org/wiki/File:Autor_nieznany_(malarz_z_kręgu_Lukasa_Cranacha_Starszego),_Bitwa_pod_Orszą.jpg) | Unknown painter, 16th century, public domain |
+| `vasyl` | [Vasilii III](https://commons.wikimedia.org/wiki/File:Vasili_III_of_Russia.jpg) | André Thevet, 1584, public domain |
+| `king` | [Sigismund I](https://commons.wikimedia.org/wiki/File:Kulmbach_Sigismund_I_the_Old.jpg) | Hans von Kulmbach, about 1511–1518, public domain |
+| `page` | [Piso's printed letter, image 9](https://cbdu.ijppan.pl/id/eprint/10/1/Z1.pdf#page=9) | 1514, public domain |
+| `woodcut` | Woodcut from Krzycki's book, from [Niedźwiedź](https://rcin.org.pl/Content/240663/WA303_277012_A512-67-2023_OiR-Niedzwiedz.pdf#page=10) | Kraków 1515, public domain |
+| `folio` | [Crown Register, folio 144](http://agadd2.home.net.pl/metrykalia/MK/0028/PL_1_4_1-028_0290.html) | 1514, public domain |
+| `sign` | [Plaque on the Trinity church in Vilnius](https://commons.wikimedia.org/wiki/File:Commemorative_sign_at_the_Temple_of_the_Trinity_in_Vilnius.jpg) | Pavlo Ostrovskyi, 2022, CC BY-SA 4.0 |
+| `ostroh` | [Castle in Ostroh](https://commons.wikimedia.org/wiki/File:Ostroh_Castle_03.jpg) | Dmytro Petishkin, 2014, CC BY 4.0 |
+| `dnipro` | [The Dnipro near Orsha](https://commons.wikimedia.org/?curid=187363025) | Globustut, 2005, CC BY 4.0 |
+
+The four maps are our own drawings. Rivers around Orsha come from OpenStreetMap contributors (ODbL), coasts and the other rivers from Natural Earth (public domain).
