@@ -27,7 +27,7 @@ Every scene in §3 of the [pack](https://github.com/learn-ukrainian/learn-ukrain
 ## What came in
 
 - **Boniak and the wolves (53).** It follows his raid on the monastery. The reader meets the enemy once more, this time as a man alone in the dark before a battle.
-- **Strangers in the monastery (10).** Not a scene but a human detail: Armenians, Greeks, Syrians and even Polovtsi lived there (T022). It stands before the raid, so the reader knows that Polovtsi were not only attackers. The encyclopedia gives no date, and the note says so.
+- **Strangers in the monastery (10).** Not a scene but a human detail: Armenians, Greeks, Syrians and even Polovtsi lived there (T022). It stands before the raid, so the reader knows that Polovtsi were not only attackers. The encyclopedia gives no date, and the text and the note both say so.
 
 ## What stays out
 
