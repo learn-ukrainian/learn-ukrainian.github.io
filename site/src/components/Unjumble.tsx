@@ -348,11 +348,18 @@ interface UnjumbleProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
+   * @ukrainianText false
+   */
+  englishOnly?: boolean;
 }
 
-export default function Unjumble({ items, instruction, children, isUkrainian: bakedIsUkrainian }: UnjumbleProps) {
-  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const locale = useChromeLocale();
+export default function Unjumble({ items, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false }: UnjumbleProps) {
+  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const siteLocale = useChromeLocale();
+  const isUkrainian = followsUkrainian && !englishOnly;
+  const locale = englishOnly ? 'en' : siteLocale;
   const wordMode = Boolean(items?.length) && items!.every((item) => isWordUnjumbleAnswer(item.answer));
   const headerLabel = wordMode
     ? (isUkrainian ? 'Складіть слово' : 'Build the Word')

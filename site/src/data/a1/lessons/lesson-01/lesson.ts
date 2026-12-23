@@ -19,31 +19,25 @@ export const letters = [
 /** The six keys in the order they have on a Ukrainian keyboard. */
 export const keyboard = [['у', 'к'], ['а', 'о'], ['м', 'т']];
 
-/* Recordings: Anna Ohoiko, public files played from her own hosts, never copied here. */
-export interface Clip { audioUrl: string; audioStart?: number; audioEnd?: number; sourceEpisode: string; sourceUrl: string }
-const lessons = 'https://www.ukrainianlessons.com/';
-const greetings = (audioStart: number, audioEnd: number): Clip => ({
-  audioUrl: 'https://www.buzzsprout.com/1370836/episodes/5566339-ulp-1-01-informal-greetings-in-ukrainian-podcast.mp3',
-  audioStart, audioEnd, sourceEpisode: 'Anna Ohoiko, ULP 1-01', sourceUrl: `${lessons}episode1/`,
+/* Recordings: free ones from the Shtooka Project, stored with the page. A clip is always one whole recording, never joined. */
+export interface Clip { audioUrl: string; sourceEpisode: string; sourceUrl: string }
+export const licence = { name: 'CC BY 3.0 US', url: 'https://creativecommons.org/licenses/by/3.0/us/' };
+const recording = (voice: string) => (file: string, original: string): Clip => ({
+  audioUrl: `/audio/a1/lesson-01/${file}.mp3`,
+  sourceEpisode: `${voice}, Shtooka, ${licence.name}`,
+  sourceUrl: `https://commons.wikimedia.org/wiki/File:Uk-${encodeURIComponent(original)}.ogg`,
 });
-const family = (audioStart: number, audioEnd: number): Clip => ({
-  audioUrl: 'https://www.buzzsprout.com/1370836/episodes/5566324-ulp-1-06-talking-about-family-in-ukrainian-i-have.mp3',
-  audioStart, audioEnd, sourceEpisode: 'Anna Ohoiko, ULP 1-06', sourceUrl: `${lessons}episode6/`,
-});
-const phrasebook = (file: string, page: string): Clip => ({
-  audioUrl: `https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/${file}.mp3`,
-  sourceEpisode: 'Anna Ohoiko, Ukrainian phrasebook', sourceUrl: `${lessons}${page}/`,
-});
+const halia = recording('Halia Raptova');
+const svitlana = recording('Svitlana Churak');
 
 export const clips = {
-  hi: phrasebook('2_pryvit', 'ph-essential'), howAreYou: greetings(342.48, 343.62), fine: greetings(440.44, 441.28),
-  wholeTalk: greetings(247.2, 254.86),
-  mum: family(292.78, 293.52), dad: family(303.5, 304.12),
-  asks: family(180.8, 181.84), tells: family(204.5, 205.62),
-  yes: phrasebook('5_tak', 'ph-essential'), here: phrasebook('21_tut', 'ph-needs'), there: phrasebook('22_tam', 'ph-needs'),
+  hi: halia('hi', 'привіт'), howAreYou: svitlana('how-are-you', 'як_справи'), fine: halia('fine', 'добре'),
+  allFine: svitlana('all-fine', 'у_мене_все_добре'),
+  mum: halia('mum', 'мама'), dad: halia('dad', 'тато'), poppy: halia('poppy', 'мак'),
+  yes: halia('yes', 'так'), here: halia('here', 'тут'), there: halia('there', 'там'),
 };
 const heard = (clip: Clip, label: string) => ({
-  kind: 'audio', url: clip.audioUrl, label, audioStart: clip.audioStart, audioEnd: clip.audioEnd,
+  kind: 'audio', url: clip.audioUrl, label,
   credit: { text: clip.sourceEpisode, url: clip.sourceUrl },
 });
 
@@ -54,22 +48,14 @@ export const ear = {
     { uk: 'Як спра́ви?', en: 'How are you?', clip: clips.howAreYou },
     { uk: 'До́бре.', en: 'Fine. / Good.', clip: clips.fine },
   ],
+  /** Our own exchange. Each turn is one whole recording, and each friend keeps one voice. */
   talk: [
-    { speaker: 'Anna', text: 'Приві́т!', translationEn: 'Hi!', ...greetings(247.2, 247.84) },
-    { speaker: 'Inna', text: 'Приві́т!', translationEn: 'Hi!', ...greetings(247.88, 248.46) },
-    { speaker: 'Anna', text: 'Як спра́ви?', translationEn: 'How are you?', ...greetings(248.72, 249.48) },
-    { speaker: 'Inna', text: 'Чудо́во! Ра́да тебе́ ба́чити.', translationEn: 'Great! I’m glad to see you.', ...greetings(249.52, 251.42) },
-    { speaker: 'Anna', text: 'Я теж.', translationEn: 'Me too.', ...greetings(251.5, 252.46) },
-    { speaker: 'Inna', text: 'А у те́бе як спра́ви?', translationEn: 'And how are you?', ...greetings(252.48, 253.66) },
-    { speaker: 'Anna', text: 'До́бре.', translationEn: 'Fine.', ...greetings(253.96, 254.88) },
-  ].map(({ audioUrl, audioStart, audioEnd, sourceEpisode, sourceUrl, ...line }) => ({
-    ...line, audioUrl, audioStart, audioEnd, audioEpisode: sourceEpisode, audioSourceUrl: sourceUrl,
+    { speaker: 'Halia', text: 'Приві́т!', translationEn: 'Hi!', clip: clips.hi },
+    { speaker: 'Svitlana', text: 'Як спра́ви?', translationEn: 'How are you?', clip: clips.howAreYou },
+    { speaker: 'Halia', text: 'До́бре.', translationEn: 'Fine.', clip: clips.fine },
+  ].map(({ clip, ...line }) => ({
+    ...line, audioUrl: clip.audioUrl, audioEpisode: clip.sourceEpisode, audioSourceUrl: clip.sourceUrl,
   })),
-  /** The same words as a question and as a statement. */
-  voice: [
-    { uk: 'У те́бе є?', en: 'Do you have it?', clip: clips.asks },
-    { uk: 'У те́бе є.', en: 'You have it.', clip: clips.tells },
-  ],
 };
 
 export const words = [
@@ -78,7 +64,7 @@ export const words = [
   { uk: 'тут', en: 'here', clip: clips.here },
   { uk: 'там', en: 'there', clip: clips.there },
   { uk: 'так', en: 'yes', clip: clips.yes },
-  { uk: 'мак', en: 'poppy', image: closeUp('poppy') },
+  { uk: 'мак', en: 'poppy', clip: clips.poppy, image: closeUp('poppy') },
 ];
 
 /** Syllables first, then the words they build. */
@@ -110,8 +96,8 @@ const ask = (question: string, options: Option[], extra: Extra = {}) => ({
   question, options: options.map(([text, correct]) => ({ text, correct })), optionWhy: options.map(([, , why]) => why), ...extra,
 });
 const choiceClip = (clip: Clip) => {
-  const { url, credit, audioStart, audioEnd } = heard(clip, '');
-  return { kind: 'audio' as const, src: url, credit, audioStart, audioEnd };
+  const { url, credit } = heard(clip, '');
+  return { kind: 'audio' as const, src: url, credit };
 };
 const greetingClips = [clips.hi, clips.fine, clips.howAreYou].map(choiceClip);
 
@@ -204,7 +190,11 @@ export const exercises = {
     ask('Which one is a question?', [['Ма́ма там?', true, 'The question mark shows it. Your voice goes up.'], ['Ма́ма там.', false, 'This one tells you where mum is.'], ['Так, ма́ма там.', false, 'This one is an answer.']]),
   ],
   longListen: [
-    ask('Listen to the talk from the park once more, without the text. How many times do you hear “How are you?”', [['once', false, 'Listen again. The other friend asks too.'], ['twice', true, 'Anna asks first. Then Inna asks her back.'], ['three times', false, 'There are only two questions.']], { host: heard(clips.wholeTalk, 'the whole talk') }),
+    ask('Svitlana can also say how things are, in a longer sentence. Which phrase from today do you hear at the end?', [
+      ['Hi!', false, '“Hi!” starts a talk. This sentence is an answer.'],
+      ['Fine.', true, 'The last word is “fine”. The whole sentence means “Everything is fine with me.”'],
+      ['How are you?', false, '“How are you?” asks. This sentence tells you something.'],
+    ], { host: heard(clips.allFine, 'the longer sentence') }),
   ],
   moreMarks: { text: 'так там тут мак там так там', correctWords: ['там'] },
   moreWords: [

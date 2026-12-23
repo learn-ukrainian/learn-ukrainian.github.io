@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -6,9 +6,9 @@ import ClipPlayer from '@site/src/components/ClipPlayer';
 import Handwriting from '@site/src/components/Handwriting';
 import { layoutHandwriting } from '@site/src/components/handwriting';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
-import { QuizQuestion } from '@site/src/components/Quiz';
+import Quiz, { QuizQuestion } from '@site/src/components/Quiz';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
-import { UnjumbleQuestion } from '@site/src/components/Unjumble';
+import Unjumble, { UnjumbleQuestion } from '@site/src/components/Unjumble';
 import * as lesson from '@site/src/data/a1/lessons/lesson-01/lesson';
 
 const { clips, ear, exercises, handwriting, keyboard, letters, reading, words } = lesson;
@@ -44,8 +44,8 @@ describe('A1 lesson 1: what the learner reads and hears', () => {
 
   test('defect class: untaught words are shown without a visible listening mark', () => {
     const body = page.slice(page.indexOf('<article'));
-    const uses = [...body.matchAll(/\bear\.(talk|phrases|voice)/g)];
-    expect(uses.length).toBeGreaterThanOrEqual(6);
+    const uses = [...body.matchAll(/\bear\.(talk|phrases)/g)];
+    expect(uses.length).toBeGreaterThanOrEqual(5);
     for (const { index } of uses) {
       expect(body.slice(0, index).split('\n').slice(-4).join('\n'), body.slice(index, index + 40)).toContain('👂');
     }
@@ -56,15 +56,11 @@ describe('A1 lesson 1: what the learner reads and hears', () => {
     expect(page).not.toMatch(/YouTubeVideo|img\.youtube/); // the thumbnails and slides carry untaught words
   });
 
-  test('defect class: a line of the talk is played with the voice of the other friend', () => {
-    // The order of speakers and words in the publisher's transcript of ULP 1-01.
-    expect(ear.talk.map(({ speaker, text }) => `${speaker}: ${text.replace(/\u0301/g, '')}`)).toEqual([
-      'Anna: Привіт!', 'Inna: Привіт!', 'Anna: Як справи?', 'Inna: Чудово! Рада тебе бачити.',
-      'Anna: Я теж.', 'Inna: А у тебе як справи?', 'Anna: Добре.',
-    ]);
-    // One clip a turn, in the order of the recording, none reaching into the next voice.
-    ear.talk.slice(1).forEach((line, index) => expect(line.audioStart!).toBeGreaterThan(ear.talk[index].audioEnd!));
-    expect(ear.talk[0].audioStart).toBe(clips.wholeTalk.audioStart);
+  test('defect class: a line of the talk is played with the voice of the other friend, or is taken from a publisher', () => {
+    expect(ear.talk.map(({ text }) => text)).toEqual([ear.phrases[0].uk, ear.phrases[1].uk, ear.phrases[2].uk]);
+    for (const { speaker, audioEpisode } of ear.talk) expect(audioEpisode).toMatch(new RegExp(`^${speaker} `));
+    // No line of the podcast talk that the first version showed.
+    expect(strings(lesson).map(plain).filter((text) => /чудово|рада тебе|я теж|а у тебе/.test(text))).toEqual([]);
   });
 
   test('defect class: a picture clue is taught as the meaning of here or there', () => {
@@ -79,16 +75,22 @@ describe('A1 lesson 1: what the learner reads and hears', () => {
     }
   });
 
-  test('defect class: a play button without a usable recording', () => {
+  test('defect class: a sound needs another host, is missing, is joined from pieces or has no licence credit', () => {
+    const files = readdirSync(resolve(__dirname, '../../public/audio/a1/lesson-01')).sort();
+    expect(Object.values(clips).map(({ audioUrl }) => audioUrl.split('/').pop()).sort()).toEqual(files);
     for (const [name, clip] of Object.entries(clips)) {
-      expect(['www.buzzsprout.com', 'e786f826.delivery.rocketcdn.me'], name).toContain(new URL(clip.audioUrl).hostname);
-      expect(clip.sourceUrl, name).toMatch(/^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/);
+      expect(clip.audioUrl, name).toMatch(/^\/audio\/a1\/lesson-01\/[a-z-]+\.mp3$/);
+      expect(clip, name).not.toHaveProperty('audioStart'); // a clip is always one whole recording
+      expect(clip.sourceUrl, name).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:Uk-/);
+      expect(clip.sourceEpisode, name).toContain('CC BY 3.0 US');
       const { getByRole, unmount } = render(<ClipPlayer {...clip} label={name} isUkrainian={false} />);
       expect(getByRole('button', { name: `Play clip: ${name}` })).toBeEnabled();
       unmount();
     }
-    expect(words.filter((word) => !word.clip).map((word) => word.uk)).toEqual(['мак']);
-    expect(ear.talk.every((line) => line.audioStart! < line.audioEnd!)).toBe(true);
+    expect(words.every(({ clip }) => clip)).toBe(true);
+    const links = strings(lesson).filter((text) => /^https?:/.test(text)).map((text) => new URL(text).hostname);
+    expect([...new Set(links)].sort()).toEqual(['commons.wikimedia.org', 'creativecommons.org']);
+    expect(page + source('data/a1/lessons/lesson-01/lesson.ts')).not.toMatch(/buzzsprout|rocketcdn/);
   });
 
   test('defect class: the preview is indexed, or its minutes leave the planned 40 to 60', () => {
@@ -98,6 +100,45 @@ describe('A1 lesson 1: what the learner reads and hears', () => {
     const total = times.reduce((sum, time) => sum + time, 0);
     expect(total).toBeGreaterThanOrEqual(40);
     expect(total).toBeLessThanOrEqual(60);
+  });
+});
+
+describe('A1 lesson 1: directions, help and feedback for a beginner', () => {
+  const cyrillic = (root: Element) => [root.textContent!, ...[...root.querySelectorAll('[aria-label], [title], [placeholder]')]
+    .flatMap((node) => ['aria-label', 'title', 'placeholder'].map((name) => node.getAttribute(name) ?? ''))]
+    .filter((text) => /\p{Script=Cyrillic}/u.test(text));
+
+  test('defect class: with a Ukrainian site the quiz directions, help or feedback turn Ukrainian', () => {
+    document.documentElement.dataset.chromeLocale = 'uk';
+    const item = exercises.listen[0]; // all its own text is English, so any Cyrillic is a control
+    const site = render(<Quiz questions={[item]} instruction="Listen and choose." />);
+    expect(cyrillic(site.container)).not.toEqual([]); // the check does see a Ukrainian control
+    site.unmount();
+    for (const { text } of item.options) {
+      const { container, unmount } = render(<Quiz englishOnly questions={[item]} instruction="Listen and choose." />);
+      expect(cyrillic(container)).toEqual([]);
+      fireEvent.click(screen.getByRole('button', { name: text }));
+      expect(container.querySelector('[data-activity="quiz-feedback"]')).not.toBeNull();
+      expect(cyrillic(container)).toEqual([]);
+      unmount();
+    }
+  });
+
+  test('defect class: with a Ukrainian site the building exercise turns Ukrainian', () => {
+    document.documentElement.dataset.chromeLocale = 'uk';
+    const item = { words: 'here. / is / Mum', answer: 'Mum is here.', hint: 'a stand-in without Ukrainian' };
+    const { container } = render(<Unjumble englishOnly items={[item]} instruction="Build the sentence." />);
+    const tiles = () => within(container.querySelector('[data-activity="word-bank"]') as HTMLElement).getAllByRole('button');
+    for (const part of ['is', 'Mum', 'here.']) fireEvent.click(tiles().find((tile) => tile.textContent === part)!);
+    fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+    expect(container.querySelector('[data-activity="feedback"]')).toHaveAttribute('data-correct', 'false');
+    expect(cyrillic(container)).toEqual([]);
+  });
+
+  test('defect class: an activity on the page is left to follow the site language', () => {
+    const tags = [...page.matchAll(/<(Quiz|Unjumble|ClipPlayer|DialogueBox)\b[^\n]*?\/>/g)];
+    expect(tags.length).toBe([...page.matchAll(/<(Quiz|Unjumble|ClipPlayer|DialogueBox)\b/g)].length);
+    for (const [tag, name] of tags) expect(tag).toContain(name === 'Quiz' || name === 'Unjumble' ? ' englishOnly ' : 'isUkrainian={false}');
   });
 });
 
@@ -190,6 +231,22 @@ describe('A1 lesson 1: every exercise takes the right answer and explains a wron
   test('defect class: a mark inside a word passes, or a full stop at the end fails', () => {
     for (const typed of ['м.а?!ма', 'ма,ма', '.мама', 'тато. там']) expect(typingReply(typed, ['мама', 'тато там']), typed).toContain('mark inside');
     for (const typed of ['мама', 'Мама.', 'мама ', 'Тато там.', 'тато там!']) expect(typingReply(typed, ['мама', 'тато там']), typed).toBe('');
+  });
+
+  test('defect class: a question mark passes where the learner tells something', () => {
+    for (const { answers } of [...exercises.type, ...exercises.aboutYou]) {
+      for (const answer of answers) {
+        for (const end of ['', '.', ' .']) expect(typingReply(answer + end, answers), answer + end).toBe('');
+        for (const end of ['?', ' ?', '?.', '?!']) expect(typingReply(answer + end, answers), answer + end).toContain('here you are telling');
+      }
+    }
+    expect(typingReply('мама тут?', ['мама тут?'])).toBe('');
+    expect(typingReply('мама тут', ['мама тут?'])).toContain('end with a question mark');
+    render(<TypeWords items={[exercises.type.at(-1)!]} rows={keyboard} />);
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Тато там?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(screen.getByRole('status')).toHaveTextContent('here you are telling');
+    expect(screen.getByRole('status')).not.toHaveTextContent('Right!');
   });
 
   test('defect class: a right one-word answer is called a spelling mistake', () => {
