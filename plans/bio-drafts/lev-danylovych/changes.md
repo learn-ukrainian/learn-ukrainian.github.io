@@ -25,7 +25,7 @@ Words left out inside a spoken line are named in the note.
 | I | The reckoning of Lev's age in 1241, eleven to sixteen | the reader sees a boy, not a date |
 | IV | The family council before Burondai's first campaign | the fear is there before the order to destroy the walls |
 | IV | Danylo flees to Hungary, where he once left his son | ties the chapter to the opening |
-| VI | The western author who knew one thing about Rus: it pays the Tatars and its prince is Lev | a short outside voice in a dispute of historians |
+| VI | An old Latin book about the East that says one thing about Rus: it pays the Tatars and its prince is Lev | a short outside voice in a dispute of historians |
 | VII | Voitovych's guess that the rebuilt walls stopped Telebuha | answers a question the reader asks |
 | VIII | Volodymyr's own reason, «за гордість брата свойого» | the quarrel had no cause before |
 | VIII | «А чи багато ти єсь над ним свіч поставив?» | see below |
@@ -49,8 +49,29 @@ Words left out inside a spoken line are named in the note.
 
 ## Language
 
-All word forms went through VESUM. It lacks only names, words inside quotations from the chronicle, and the old spelling in a picture caption. Stress marks are from ULIF; «заграва» and «небіж» have two correct stresses and show both. The source of each meaning is on its card. The check for calques gave no finding that fits the context.
+All word forms went through VESUM. It lacks only names, words inside quotations from the chronicle, and the old spelling in a picture caption. Stress marks are from ULIF; «заграва» and «небіж» have two correct stresses and show both forms, separated by a comma. The source of each meaning is on its card. The check for calques gave no finding that fits the context.
 
 ## Pictures
 
 The cover is the portrait by Luka Dolynskyi, cropped below its Latin title. The page says that he painted it five centuries later. The manuscript picture shows the very lines that praise Lev; the text was compared with the old text online. The painting in Uzhhorod castle is not used, because the rights to it are unclear. The file «Lev Danylovych.jpg» on Commons is not used, because it comes from a Russian site.
+
+## After the first review
+
+**Accepted**
+
+- **Who says what.** The notes and the source sections now name the scholar whose view is retold: Isaievych (Lviv) and Zymorovych (the siege machines) through Voitovych, and Voitovych (death in 1301) through Yureiko. Hrushevskyi's sentence about 1301 is quoted with its beginning, so «її» is clear. The same check of the whole page also named Dombrovskyi (birth), the chronicle (paragraph 5) and the treaty of 1271.
+- **Bare references.** The Encyclopedia of Ukraine is now in the note to paragraph 65. Eight other references that said nothing (paragraphs 31, 52, 102 and five in the source sections) now say what the source states.
+- **Map.** Three more stops: Dorohychyn (22 and 57) and Opava (98). Every pin on the map is now used. The map has 15 stops. The first brief asked for 8 to 12, and the review showed what the reader loses without these three.
+- **Spoken lines.** Paragraphs 25, 34 and 49 say in the text that the words come from the chronicle. For all other lines, «Як читати посилання» now says it once. Paragraph 50 no longer contradicts paragraph 49: the chronicle gives the invitation, but not the talk that followed.
+- **Pace.** Paragraph 29 ends with the loss of Bakota, and paragraph 30 begins with Kuremsa's coming, so one leads to the other. Both facts are in the chronicle (pp. 413 and 416). Paragraph 82 is one sentence of the story instead of a word lesson. Paragraph 13 lost one «не знає ніхто» and one «Войтович».
+- **Cards.** «Навтьоки» is explained with an adverbial form, and the two stresses of «заграва» and «небіж» stand as two words.
+
+**Corrected beyond the review**
+
+- «Один західний автор» (paragraph 65) had no source. Voitovych (p. 84) names only a book, «Flos historiarum Terrae Orientis». The text now says «один давній латинський твір про Схід».
+
+**Not taken as proposed**
+
+- «Думка Ісаєвича в переказі Войтовича» alone would hide half of it. On p. 279 Voitovych himself calls this guess the most balanced one. The notes quote that, and add that he argues for Lev.
+- «Так, за літописом, покликав він кума» repeats «кума» within one line. The cue is «такі слова записав літописець».
+- The other «ми не знаємо» and «Войтович» stay. Each marks a real gap in the sources, or a view that is his alone.
