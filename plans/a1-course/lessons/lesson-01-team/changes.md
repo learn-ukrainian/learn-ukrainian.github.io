@@ -2,7 +2,16 @@
 
 The first version by Claude Opus 5.6 is preserved at [#14267](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14267), commit `6516d2af7040752381c49c85413fc457018d0f47`. The two previews share its components. GPT-6.3 Astra edited the second lesson.
 
-## What stayed
+## After the first reviews
+
+The comparison below describes the [initial team edit](https://github.com/learn-ukrainian/learn-ukrainian.github.io/commit/35b99717817f2eb9fb6cc506aefffba8a23316e1). The nine steps, 52-minute estimate, vocabulary and exercises stay in place. These changes supersede the earlier media notes.
+
+- Anna Ohoiko models “You”. Halia Raptova answers as “Friend” with [the greeting](https://commons.wikimedia.org/wiki/File:Uk-привіт.ogg) and [the reply](https://commons.wikimedia.org/wiki/File:Uk-добре.ogg). This is a practice exchange assembled from four separate clips. A refusal to an automated request did not establish that the podcast was unavailable to learners.
+- Six individual sounds from Marta Jenkala’s [Read Ukrainian! 1.2](https://www.ukrainianlanguage.uk/read/unit01/page1-2.htm) replace the videos. The numbered print guides draw on [the earlier preview](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14116). Each pair leads to joined writing and an independent copy.
+- In step 5 the two places depend on who is speaking. The statement and question combine Raptova’s [first word](https://commons.wikimedia.org/wiki/File:Uk-мама.ogg) and [second word](https://commons.wikimedia.org/wiki/File:Uk-тут.ogg). We trimmed silence, adjusted levels and shaped the pitch of the second word with Praat to illustrate a fall and a rise. These are edited demonstrations. A listener still needs to check the cuts and the intonation.
+- Shtooka Project recordings by Halia Raptova and Nicolas Vion, [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/). The lesson uses MP3 copies. For the question pattern see Marynenko (2021), p. 29, Sources record `uni-ukrmova-punctuation-marynenko-2021_s0048` and Правопис 2019 § 156. The СУМ-20 mirror gives “у цьому місці” for тут and “у тому місці” for там.
+
+## What stayed in the initial edit
 
 Both versions teach the same six letters in the same three pairs, six reading words and three spoken phrases. All six letter videos, the drawing library, all nine tile answers and the six core typing prompts remain. Both have 19 exercise blocks. The estimate moved from 55 to 52 minutes.
 

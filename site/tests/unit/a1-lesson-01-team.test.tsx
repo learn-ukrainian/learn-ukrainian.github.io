@@ -47,10 +47,11 @@ describe('A1 lesson 1 team: what the learner reads and hears', () => {
   test('defect class: a listening phrase is shown without its listening mark', () => {
     const opening = page.slice(page.indexOf('<section id="hello">'), page.indexOf('</section>'));
     const dictionary = page.slice(page.indexOf('<section id="words">'), page.indexOf('<section id="check">'));
-    expect(opening).toMatch(/<div data-ear>[^]*?exchanges=\{ear\.talk\}[^]*?<\/div>/);
+    expect(page.slice(page.indexOf('<header>'), page.indexOf('</header>'))).not.toMatch(/letters|\{upper\}|\{lower\}/);
+    expect(opening).toMatch(/<div data-ear>\s*<p[^>]*>👂 By ear[^]*?exchanges=\{ear\.talk\}[^]*?<\/div>/);
     expect(opening).toContain('ear.phrases.map(({ en, slow })');
     expect(opening).not.toMatch(/\buk\b/);
-    expect(dictionary).toMatch(/<ul [^>]*data-ear>[^]*?ear\.phrases\.map[^]*?text=\{uk\}[^]*?<\/ul>/);
+    expect(dictionary).toMatch(/<h3>👂 By ear[^<]*<\/h3>\s*<ul [^>]*data-ear>[^]*?ear\.phrases\.map[^]*?text=\{uk\}[^]*?<span>\{en\}<\/span>[^]*?<\/ul>/);
     expect(page.match(/\bear\.phrases\b/g)).toHaveLength(2);
   });
 
@@ -64,15 +65,67 @@ describe('A1 lesson 1 team: what the learner reads and hears', () => {
 
   test('defect class: a play button without a usable recording', () => {
     for (const [name, clip] of Object.entries(clips)) {
-      expect(new URL(clip.audioUrl).hostname, name).toBe('e786f826.delivery.rocketcdn.me');
-      expect(clip.sourceUrl, name).toMatch(/^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/);
+      const friend = name === 'friendHi' || name === 'friendFine';
+      if (friend) {
+        expect(clip.audioUrl).toMatch(/\/friend-(hi|fine)\.mp3$/);
+        expect(clip.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:Uk-.+\.ogg$/);
+      } else {
+        expect(new URL(clip.audioUrl).hostname, name).toBe('e786f826.delivery.rocketcdn.me');
+        expect(clip.sourceUrl, name).toMatch(/^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/);
+      }
       const { getByRole, unmount } = render(<ClipPlayer {...clip} label={name} isUkrainian={false} />);
       expect(getByRole('button', { name: `Play clip: ${name}` })).toBeEnabled();
       unmount();
     }
     expect(words.filter((word) => !word.clip).map((word) => word.uk)).toEqual(['мак']);
     expect(ear.talk.map(({ text }) => text)).toEqual(['Hi!', 'Hi!', 'How are you?', 'Fine.']);
-    expect(ear.talk.every((line) => line.audioStart! < line.audioEnd!)).toBe(true);
+    for (const clip of [clips.hi, clips.howAreYou, clips.fine, ...ear.phrases.map(({ slow }) => slow)]) {
+      expect(clip.audioStart!).toBeLessThan(clip.audioEnd!);
+    }
+  });
+
+  test('defect class: the same voice plays both friends or a reply replays the greeting', () => {
+    expect(ear.talk.map(({ speaker, audioUrl }) => [speaker, audioUrl.split('/').pop()])).toEqual([
+      ['You', '1-pryvit.mp3'], ['Friend', 'friend-hi.mp3'],
+      ['You', '5-yak-spravy.mp3'], ['Friend', 'friend-fine.mp3'],
+    ]);
+  });
+
+  test('defect class: the first sound opens a video with untaught print or models a different letter', () => {
+    expect(page).not.toContain('YouTubeVideo');
+    expect(letters.map(({ lower, clip }) => [lower, clip.audioUrl.split('/').pop()])).toEqual([
+      ['м', 'slet17-m.mp3'], ['а', 'slet01-a.mp3'], ['т', 'slet23-t.mp3'],
+      ['о', 'slet19-o.mp3'], ['у', 'slet24-u.mp3'], ['к', 'slet15-k.mp3'],
+    ]);
+  });
+
+  test('defect class: a case has no print strokes before joined writing and independent copying', () => {
+    expect(letters.map(({ print }) => print.map((strokes) => strokes.length))).toEqual([
+      [3, 3], [3, 2], [2, 2], [1, 1], [2, 2], [3, 3],
+    ]);
+    expect(page).toMatch(/print\.map[^]*?\{i \+ 1\}[^]*?<Handwriting[^>]*copy a word on paper without tracing/);
+  });
+
+  test('defect class: a drawing becomes a fixed distance rule for here and there', () => {
+    const feedback = exercises.check[2].optionWhy;
+    expect(feedback).toContainEqual(expect.stringContaining('тут means here, in this place'));
+    expect(feedback).toContainEqual(expect.stringContaining('там means there, in that place'));
+    expect(page).toContain('In these sentences about where someone is now');
+  });
+
+  test('defect class: the question and statement share one recording or are modelled after practice', () => {
+    expect(reading.pitch.map(({ text }) => text)).toEqual(['Ма́ма тут.', 'Ма́ма тут?']);
+    expect(reading.pitch[0].audioUrl).toMatch(/mum-here-statement.*\.mp3/);
+    expect(reading.pitch[1].audioUrl).toMatch(/mum-here-question.*\.mp3/);
+    expect(page).toMatch(/reading\.pitch\.map[^]*?<ClipPlayer[^>]*audioUrl=\{audioUrl\}[^]*?Try both/);
+  });
+
+  test('defect class: a bare place word seems to answer a caption prompt', () => {
+    expect(page).toMatch(/items=\{exercises\.aboutYou\}[^>]*instruction="[^"]*two-word sentence/);
+    for (const item of exercises.aboutYou) {
+      expect(item.prompt).toContain('Type a sentence');
+      expect(item.answers.every((answer) => answer.split(' ').length === 2)).toBe(true);
+    }
   });
 
   test('defect class: the preview is indexed, or its minutes leave the planned 40 to 60', () => {
@@ -128,11 +181,12 @@ describe('A1 lesson 1 team: every exercise takes the right answer and explains a
   test.each([...exercises.find, exercises.moreMarks])('defect class: hunt does not have the promised matches, $text', ({ text, correctWords }) => {
     const { container } = render(<MarkTheWordsActivity text={text} correctWords={correctWords} />);
     const marks = screen.getAllByRole('button').filter((mark) => mark.getAttribute('aria-pressed') !== null);
-    const right = marks.filter((mark) => mark.textContent!.toLowerCase() === correctWords[0]);
+    const right = marks.filter((mark) => correctWords.includes(mark.textContent!));
     expect(right).toHaveLength(3);
     fireEvent.click(marks.find((mark) => !right.includes(mark))!);
     fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
     expect(container).toHaveTextContent('1 incorrect');
+    expect(container).toHaveTextContent(correctWords.join(', '));
     fireEvent.click(screen.getByRole('button', { name: 'Try Again' }));
     right.forEach((mark) => fireEvent.click(mark));
     fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));

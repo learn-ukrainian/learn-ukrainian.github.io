@@ -7,18 +7,58 @@ import { closeUp, scene } from './pictures';
  * Text inside `ear` is only for listening. Everything else is for reading and may use
  * only the six letters in `letters`; site/tests/unit/a1-lesson-01-team.test.tsx checks both.
  */
+// The page permits same-origin media. Even the shortest sounds need real URLs for ClipPlayer.
+const recordings = import.meta.glob<string>('./*.mp3', { eager: true, query: '?url&no-inline', import: 'default' });
+// Vite retains its transform flag in dev. The player accepts only plain local file paths.
+const audio = (name: string) => recordings[`./${name}.mp3`].replace(/\?no-inline$/, '');
+
+// Number position, then arrow position and angle in the same coordinates as the pen path.
+// Adapted from the print guides in #14116. Start each pair with the capital.
+type Stroke = [path: string, numberX: number, numberY: number, arrowX: number, arrowY: number, degrees: number];
+const print = {
+  m: [
+    [['M12 12 V62', 3, 10, 12, 39, 90], ['M12 12 L32 44 L52 12', 25, 10, 24, 31, 58], ['M52 12 V62', 61, 10, 52, 39, 90]],
+    [['M12 28 V62', 7, 15, 12, 48, 90], ['M12 28 L32 52 L52 28', 24, 15, 23, 41, 50], ['M52 28 V62', 52, 15, 52, 48, 90]],
+  ],
+  a: [
+    [['M32 12 L10 62', 20, 10, 21, 36, 114], ['M32 12 L54 62', 44, 10, 43, 36, 66], ['M19 43 H45', 6, 44, 32, 43, 0]],
+    [['M46 35 C39 24 17 26 15 46 S36 66 46 53', 27, 15, 22, 32, 144], ['M46 28 V62', 48, 15, 46, 48, 90]],
+  ],
+  t: [
+    [['M10 12 H54', 1, 12, 24, 12, 0], ['M32 12 V62', 44, 26, 32, 40, 90]],
+    [['M12 29 H52', 10, 15, 22, 29, 0], ['M32 29 V62', 33, 15, 32, 48, 90]],
+  ],
+  o: [
+    [['M32 12 A21 25 0 1 0 32 62 A21 25 0 1 0 32 12', 32, 24, 13, 26, 117]],
+    [['M32 28 A16 17 0 1 0 32 62 A16 17 0 1 0 32 28', 32, 15, 18, 37, 120]],
+  ],
+  u: [
+    [['M10 12 L32 45', 1, 10, 21, 28, 56], ['M54 12 L26 55 Q21 64 11 61', 63, 10, 43, 29, 123]],
+    [['M13 28 L32 63', 13, 15, 21, 43, 62], ['M51 28 L25 77 Q22 82 15 81', 51, 15, 43, 43, 118]],
+  ],
+  k: [
+    [['M13 12 V62', 3, 10, 13, 36, 90], ['M52 12 L13 40', 62, 10, 35, 24, 144], ['M29 29 L54 62', 54, 35, 46, 52, 53]],
+    [['M16 28 V62', 14, 15, 16, 48, 90], ['M47 28 L16 46', 48, 15, 35, 35, 150], ['M25 41 L49 62', 51, 45, 37, 52, 41]],
+  ],
+} satisfies Record<string, [Stroke[], Stroke[]]>;
+
+const sound = (id: string): Clip => ({
+  audioUrl: audio(`slet${id}`),
+  sourceEpisode: 'Marta Jenkala, Read Ukrainian! 1.2',
+  sourceUrl: 'https://www.ukrainianlanguage.uk/read/unit01/page1-2.htm',
+});
 export const letters = [
-  { upper: 'М', lower: 'м', cue: 'm in “map”', video: 'Ez95H4ibuJo', step: 1 },
-  { upper: 'А', lower: 'а', cue: 'a in “father”', video: 'hvB3VpcR3ZE', step: 1 },
-  { upper: 'Т', lower: 'т', cue: 't in “stop”', video: 'm-jcLR_gK0k', step: 2 },
-  { upper: 'О', lower: 'о', cue: 'o in “more”', video: 'gJFxRIPRZbI', step: 2 },
-  { upper: 'У', lower: 'у', cue: 'oo in “food”', video: 'VB1O6PmtYRU', step: 3 },
-  { upper: 'К', lower: 'к', cue: 'k in “sky”', video: 'J7sGEI4-xJo', step: 3 },
+  { upper: 'М', lower: 'м', cue: 'm in “map”', clip: sound('17-m'), print: print.m, step: 1 },
+  { upper: 'А', lower: 'а', cue: 'a in “father”', clip: sound('01-a'), print: print.a, step: 1 },
+  { upper: 'Т', lower: 'т', cue: 't in “stop”', clip: sound('23-t'), print: print.t, step: 2 },
+  { upper: 'О', lower: 'о', cue: 'o in “more”', clip: sound('19-o'), print: print.o, step: 2 },
+  { upper: 'У', lower: 'у', cue: 'oo in “food”', clip: sound('24-u'), print: print.u, step: 3 },
+  { upper: 'К', lower: 'к', cue: 'k in “sky”', clip: sound('15-k'), print: print.k, step: 3 },
 ] as const;
 /** The six keys in the order they have on a Ukrainian keyboard. */
 export const keyboard = [['у', 'к'], ['а', 'о'], ['м', 'т']];
 
-/* Recordings: Anna Ohoiko, public files played from her own hosts, never copied here. */
+/* Anna’s word and phrase recordings stream from her site. */
 export interface Clip { audioUrl: string; audioStart?: number; audioEnd?: number; sourceEpisode: string; sourceUrl: string }
 const lessons = 'https://www.ukrainianlessons.com/';
 const uploads = 'https://e786f826.delivery.rocketcdn.me/wp-content/uploads/';
@@ -35,7 +75,16 @@ const phrasebook = (file: string, page: string): Clip => ({
   sourceEpisode: 'Anna Ohoiko, Ukrainian phrasebook', sourceUrl: `${lessons}${page}/`,
 });
 
+const friend = (take: string, word: string): Clip => {
+  const file = `Uk-${encodeURIComponent(word)}.ogg`;
+  return {
+    audioUrl: audio(`friend-${take}`),
+    sourceEpisode: 'Halia Raptova, Shtooka', sourceUrl: `https://commons.wikimedia.org/wiki/File:${file}`,
+  };
+};
+
 export const clips = {
+  friendHi: friend('hi', 'привіт'), friendFine: friend('fine', 'добре'),
   hi: basic('1-pryvit', 0.18, 1.36), howAreYou: basic('5-yak-spravy', 0.42, 1.86),
   // Only the final word of the answer. The second takes on these tracks are slower.
   fine: basic('6-duzhe-dobre', 1.00, 1.95),
@@ -59,9 +108,9 @@ export const ear = {
   // English cues only. Each turn plays a single, continuous recording.
   talk: [
     { speaker: 'You', text: 'Hi!', ...clips.hi },
-    { speaker: 'Friend', text: 'Hi!', ...clips.hi },
+    { speaker: 'Friend', text: 'Hi!', ...clips.friendHi },
     { speaker: 'You', text: 'How are you?', ...clips.howAreYou },
-    { speaker: 'Friend', text: 'Fine.', ...clips.fine },
+    { speaker: 'Friend', text: 'Fine.', ...clips.friendFine },
   ].map(({ audioUrl, audioStart, audioEnd, sourceEpisode, sourceUrl, ...line }) => ({
     ...line, audioUrl, audioStart, audioEnd, audioEpisode: sourceEpisode, audioSourceUrl: sourceUrl,
   })),
@@ -83,6 +132,10 @@ export const reading = {
   uk: ['ту', 'тут', 'та', 'так', 'ма', 'мак'],
   handwrittenT: 'т',
   first: { lines: ['Та́то там.', 'Ма́ма там.'], image: scene({ there: 'dad' }) },
+  pitch: [
+    { text: 'Ма́ма тут.', label: 'Mum is here.', audioUrl: audio('mum-here-statement') },
+    { text: 'Ма́ма тут?', label: 'Is Mum here?', audioUrl: audio('mum-here-question') },
+  ],
   places: [
     { line: 'Ма́ма тут. Та́то там.', image: scene({ here: 'mum', there: 'dad' }), alt: 'Mum is next to you. Dad is far away, by the house.' },
     { line: 'Мак тут. Ма́ма там.', image: scene({ here: 'poppy', there: 'mum' }), alt: 'A poppy is next to you. Mum is far away, by the house.' },
@@ -115,27 +168,27 @@ const HOW = '“How are you?” is the longer line. Listen for two words.';
 const FINE = '“Fine” is the one-word reply at the end.';
 const MUM = 'ма́ма means mum. Both halves sound the same.';
 const DAD = 'та́то means dad. Listen for the final о.';
-const HERE = 'тут means here. It starts and ends with т.';
-const THERE = 'там means there. Listen for м at the end.';
+const HERE = 'тут means here, in this place. It starts and ends with т.';
+const THERE = 'там means there, in that place. Listen for м at the end.';
 const YES = 'так means yes. It ends in к.';
 const POPPY = 'мак is the red flower. It starts with м.';
 
 export const exercises = {
   listen: [
     ask('Which line do you hear?', [['Hi!', false, HI], ['How are you?', true, HOW], ['Fine.', false, FINE]], { host: heard(clips.howAreYou, 'first line to recognise') }),
-    ask('What does your friend tell you?', [['Hi!', false, HI], ['How are you?', false, HOW], ['Fine.', true, FINE]], { host: heard(clips.fine, 'second line to recognise') }),
+    ask('What does the reply mean?', [['Hi!', false, HI], ['How are you?', false, HOW], ['Fine.', true, FINE]], { host: heard(clips.fine, 'second line to recognise') }),
     ask('You see a friend in the park. Which clip says hi?', [
       ['Clip 1', true, HI], ['Clip 2', false, FINE], ['Clip 3', false, HOW],
     ], { option_media: greetingClips }),
-    ask('Listen to your friend. Which clip answers the question?', [
+    ask('Listen. Which clip answers the question?', [
       ['Clip 1', false, '“Hi!” takes you back to the start.'], ['Clip 2', true, '“Fine” tells your friend how you are.'],
       ['Clip 3', false, 'That repeats the question.'],
-    ], { host: heard(clips.howAreYou, 'your friend'), option_media: greetingClips }),
+    ], { host: heard(clips.howAreYou, 'the question'), option_media: greetingClips }),
   ],
   find: [
-    { text: 'М А а М м А', correctWords: ['а'], sound: 'a in “father”' },
-    { text: 'т О м Т а о т', correctWords: ['т'], sound: 't in “stop”' },
-    { text: 'К у о У а к у', correctWords: ['у'], sound: 'oo in “food”' },
+    { text: 'М А а М м А', correctWords: ['А', 'а'], sound: 'a in “father”' },
+    { text: 'т О м Т а о т', correctWords: ['Т', 'т'], sound: 't in “stop”' },
+    { text: 'К у о У а к у', correctWords: ['У', 'у'], sound: 'oo in “food”' },
   ],
   readTwo: [
     ask('Who is this?', [['ма́ма', true, MUM], ['та́то', false, DAD]], { image: { src: closeUp('mum'), alt: 'Mum' } }),
@@ -161,11 +214,11 @@ export const exercises = {
     ], { image: { src: handwritingImage('тут'), alt: 'A handwritten word of three letters. The middle letter goes below the line.' } }),
   ],
   pictures: [
-    ask('Which sentence fits the picture?', [['Ма́ма тут.', true, 'Mum is beside you, so use тут.'], ['Ма́ма там.', false, 'там would put Mum over by the house.'], ['Та́то тут.', false, 'The place fits, but та́то means dad.']],
+    ask('Which sentence fits the picture?', [['Ма́ма тут.', true, 'Mum is here with you in this picture.'], ['Ма́ма там.', false, 'там means there. In this picture that’s the house.'], ['Та́то тут.', false, 'The place fits, but та́то means dad.']],
       { image: { src: scene({ here: 'mum' }), alt: 'Mum is next to you.' } }),
-    ask('Where is Dad?', [['Та́то тут.', false, 'тут puts Dad beside you. That’s where Mum is.'], ['Та́то там.', true, 'Dad is over by the house. That’s там.'], ['Ма́ма тут.', false, 'True, but this tells us about Mum.']],
+    ask('Where is Dad?', [['Та́то тут.', false, 'тут means here. In this picture Mum is here.'], ['Та́то там.', true, 'Dad is there, by the house.'], ['Ма́ма тут.', false, 'True, but this tells us about Mum.']],
       { image: { src: scene({ here: 'mum', there: 'dad' }), alt: 'Mum is beside you. Dad is by the house.' } }),
-    ask('A friend asks **Мак тут?** What do you tell them?', [['Мак там.', true, 'Point to the poppy by the house as you say там.'], ['Мак тут.', false, 'тут would put the poppy beside you.'], ['Ма́ма там.', false, 'Look at the first word. The question is about the flower.']],
+    ask('A friend asks **Мак тут?** What do you tell them?', [['Мак там.', true, 'Point to the poppy by the house as you say там.'], ['Мак тут.', false, 'тут means here. Look for the flower by the house.'], ['Ма́ма там.', false, 'Look at the first word. The question is about the flower.']],
       { image: { src: scene({ there: 'poppy' }), alt: 'A poppy is by the house.' } }),
     ask('Ask a friend “Is Dad over there?”', [['Та́то там?', true, 'The question mark turns “Dad is there” into “Is Dad there?”'], ['Та́то тут?', false, 'This asks if Dad is here with you.'], ['Так, та́то там.', false, 'This is the reply. Так means yes.']]),
   ],
@@ -195,7 +248,7 @@ export const exercises = {
     ask('**Та́то там.** What does it mean?', [['Dad is there.', true, 'та́то is dad and там puts him over there.'], ['Dad is here.', false, '“Here” is тут.'], ['Is Dad there?', false, 'A question ends with a question mark.']]),
     ask('A friend asks **Ма́ма там?** She is. How do you answer?', [
       ['Так, ма́ма там.', true, 'Так confirms it. Mum is over there.'],
-      ['Ма́ма тут.', false, 'This puts Mum here beside you. For “there”, use там.'],
+      ['Ма́ма тут.', false, 'This says Mum is here. For “there”, use там.'],
       ['Ма́ма там?', false, 'That repeats the question. Start your answer with так.'],
     ]),
   ],
