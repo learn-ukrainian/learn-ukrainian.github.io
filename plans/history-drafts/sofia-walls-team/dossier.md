@@ -1,6 +1,6 @@
 # Saint Sophia’s walls · E02 source dossier · #14189
 
-Research by GPT-6.2 Sol, checked and edited by GPT-6.3 Astra. Extended by Claude Opus 5.6 for the team version.
+Research by GPT-6.2 Sol, checked and edited by GPT-6.3 Astra. Extended by Claude Opus 5.6 for the team version and again for the rich version.
 
 The land purchase is the strongest anchor. Its first line gives **30 January**, its witness list connects the transaction with Saint Sophia’s clergy, and its reading of the buyer’s title leaves the year open. The photograph, drawing, and newer image show the same patch of plaster. Petro’s signature, Petro’s death notice, and Aleks’s appeal give the author three distinct reasons someone might leave words on a cathedral wall. [Purchase record][r88] · [Signature][r926] · [Death notice][r899] · [Aleks][r2781]
 
@@ -100,6 +100,29 @@ These records were not in the first dossier. All chronicle quotations are from t
 | Church Slavonic was a language of church and books. | [Hryhorii Pivtorak][pivt]: it became «мовою православної церкви, освіти і культури». For the East Slavs it «була хоч і зрозуміла, проте все ж таки не рідна». Chunk `ffcfbeb9_c0124`. | Pivtorak treats the written language of law and chronicles as a second one. The label for record 88 is the catalogue's. |
 | Sviatopolk invited Vasylko, who was seized at his court. | [Chronicle, 1097][l12], chunks `45f18a4c_c0777`, `_c0778` and `_c0781`. | Davyd Ihorovych urged both the seizure and the blinding. Sviatopolk at first wanted to let Vasylko go. |
 | Researchers date the marble sarcophagus differently. | [Reserve audio guide][tomb]. | Three versions are reported without a decision. |
+
+## Added for the rich version
+
+Records read again on 23 December 2026. Dates are the catalogue's. Heights are above the modern floor.
+
+| Finding | Evidence | Limit |
+| --- | --- | --- |
+| The deed runs over a dove, a palm and a prayer. | Commentary to [88][r88]; records [64](https://saintsophia.dh.gu.se/inscriptions/inscription/64/), [1873](https://saintsophia.dh.gu.se/inscriptions/inscription/1873/), [96](https://saintsophia.dh.gu.se/inscriptions/inscription/96/). | That the name «Іван» crosses the dove is our observation from the colour photograph. |
+| «Прийшов князь Святополк.» 1093. | [85](https://saintsophia.dh.gu.se/inscriptions/inscription/85/), surface 115-11, 200 cm. | The link to his accession is the catalogue's. |
+| «Місяця травня у 26-те утонув князь ...» 1025–1125. | [477](https://saintsophia.dh.gu.se/inscriptions/inscription/477/), surface 110-30, 190 cm. | The day is restored, the name is lost. Rostyslav is Vysotskyi's conclusion. |
+| Rostyslav drowned on 26 May 1093. His mother wept for him. | [Chronicle, 1093][l11]. [The Tale of Ihor's Campaign](http://izbornyk.org.ua/slovo67/sl02.htm): «Плаче мати Ростиславова по юнаку князю Ростиславу». | The skull with an arrowhead, found in 1961, is his only by Makhnovets's judgement (note 10 to 1093). |
+| Anna may have been a Polovtsian. | Makhnovets, note 9 to [1097][l12]: «за здогадами, половчанка». | A guess, and called one in the lesson. |
+| The princess stands in the Radziwiłł Chronicle without a name. | [Picture of 1097](https://commons.wikimedia.org/wiki/File:Radzivill_chronicle_282.jpg), lines 2–3 below it. | Our reading, checked against [Yaremenko's translation](http://izbornyk.org.ua/pvlyar/yar10.htm). |
+| **New scene.** «Купріяне, гарненький же ти, якщо даремно доводиться розпалюватися мені?» 1085–1200. | [3487](https://saintsophia.dh.gu.se/inscriptions/inscription/3487/), surface 114-27, 165.5 cm. [Korniienko's essay][alexphoto]: scratched with a needle in three lines. | Olena as the writer is his guess from the lost fresco of Saint Olena. |
+| **New scene.** «Володимирова. Тут була скорботна Андрієва сноха, Олегова сестра, та Ігорева, та Всеволодова на свято...» 1169–1179. | [2100](https://saintsophia.dh.gu.se/inscriptions/inscription/2100/), surface 205-06, 175 cm. Vysotskyi's identification, accepted by Korniienko: the wife of Volodymyr Andriiovych of Dorohobuzh, a daughter of Sviatoslav Olhovych. | Vysotskyi ties it to her husband's funeral. The chronicle says that she was not let through to Kyiv. |
+| The same widow in the chronicle. Her husband died on 28 January 1170, and Volodymyr Mstyslavych broke his oath and drove her out. | [Chronicle, 1170](http://izbornyk.org.ua/litop/lit19.htm). Note 7: Mariia was a daughter of Sviatoslav Olhovych «за даними графіті Софії київської». | The commentary to 2100 dates the funeral to 1169. |
+| Yaroslav's tomb held two skeletons in 1939 and one in 2009. | [Audio guide, stop 9][tomb]. The weight there is six tonnes. | Inhihierd is an assumption of the researchers. |
+| «В літо 6562-ге, місяця лютого 20-го успіння царя нашого у неділю.» | [Audio guide, stop 8](https://sofiia-kyivska.ua/audioguide/ukr/8/). | The wall does not name him. |
+| «приставився раб Божий Захарія», February 1285. | [1074](https://saintsophia.dh.gu.se/inscriptions/inscription/1074/), surface 112-11, 165 cm. | The day, 17, is restored. |
+| «З Анною, грішниче Яків, ти розлучився у суді брехливо. Збав мене, Господи, від мук.» 1125–1215. | [1033](https://saintsophia.dh.gu.se/inscriptions/inscription/1033/), surface 208-02, 127 cm. The two «ах»: [2199](https://saintsophia.dh.gu.se/inscriptions/inscription/2199/), [2200](https://saintsophia.dh.gu.se/inscriptions/inscription/2200/). | The last words are mostly restored. The writer as a false witness is Korniienko's guess. |
+| «Кузьма-злодій, ти вкрав м’ясо. Бодай тобі ноги сплутало. Амінь.» 1175–1200. | [281](https://saintsophia.dh.gu.se/inscriptions/inscription/281/), surface 120-19, 88 cm. | The Kuzma of [368](https://saintsophia.dh.gu.se/inscriptions/inscription/368/) (1085–1150) may be another man. |
+| Foma, his dog and the caption he crossed out. | [Korniienko's essay][alexphoto]. | His reconstruction from the way the lines overlap. No place in the cathedral is given. |
+| Voices from far away: Luka of Bilhorod, Hostiata of Polotsk, Dedyltse of Tmutorokan, Khachatur of Kaffa. | [67](https://saintsophia.dh.gu.se/inscriptions/inscription/67/), [328](https://saintsophia.dh.gu.se/inscriptions/inscription/328/), [117](https://saintsophia.dh.gu.se/inscriptions/inscription/117/), [1387][r1387]. | Told only on the roads map. |
 
 [l11]: http://izbornyk.org.ua/litop/lit11.htm
 [l12]: http://izbornyk.org.ua/litop/lit12.htm

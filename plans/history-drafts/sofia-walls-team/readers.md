@@ -1,4 +1,6 @@
-# Editor and reader · Saint Sophia, team version
+# Editor and reader · Saint Sophia
+
+**These reports are about the base text, before the merge.** Nobody but the author has read the rich version yet. Its Ukrainian review is ordered separately. What the readers praised was kept: the named witnesses against the unnamed princess, the line-break exercise, Anna's losses in one spring, and Aleks at the end. One of their findings is now solved better: the old alphabets have their own font inside the page, so they no longer depend on the reader's fonts.
 
 Both seats are gemini-4-neon-high, independent of both authors and not told who wrote the text. Astra's reader reports on the first version stay with PR 14231.
 
@@ -40,6 +42,6 @@ The reader remembered the contrast between the named witnesses and the unnamed p
 | Optional: a different last sentence for the duck section. | Declined. Astra's line keeps its voice and returns to the opening question. |
 | Optional: «До речі» in the myth. | Declined. It would make the point about the word *руська* sound like an aside. |
 
-## Browser checks of the final page
+## Browser checks of the rich page
 
-Chromium at 1440 and 390 px: no horizontal overflow, 9 of 9 images loaded, no broken anchors, no console errors, no axe violations. Repeated after the formal review with the same result. All 30 distinct links opened on 22 December 2026.
+Chromium, 23 December 2026, at 1440 and 390 px, opened as a file and again inside a sandboxed frame. No sideways scrolling, 18 of 18 pictures loaded and enlarged, no outside request, no console error, no axe violation. All 17 word links opened their cards. All 20 map stops opened theirs, and all 15 links from a stop to its story and back worked, by mouse. One stop was also opened from the keyboard.

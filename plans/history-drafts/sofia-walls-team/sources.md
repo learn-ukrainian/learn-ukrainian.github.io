@@ -1,41 +1,82 @@
 # Reading the evidence · Saint Sophia, Kyiv
 
-Note numbers refer to the source notes in [the lesson](draft.md). The record number in a URL differs from the number in Korniienko's printed corpus.
+Note numbers refer to the source notes in [the lesson](draft.md). The record number in a URL differs from the number in Korniienko's printed corpus. In the catalogue, the Ukrainian translation and the commentary are fields of the same record.
+
+## Inscriptions
+
+| Notes | Record, surface, print | What it supports |
+| --- | --- | --- |
+| 1, 2, 5–12, 20, 55, 61, 62 | [88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/), 118-02. Part VIII, 2018, no. 25, plates 224–225 | The sale, the witnesses, the words in braces, the two possible buyers, the date range, the reason for writing on the wall, the language label |
+| 5, 54 | [64](https://saintsophia.dh.gu.se/inscriptions/inscription/64/), [1873](https://saintsophia.dh.gu.se/inscriptions/inscription/1873/), [96](https://saintsophia.dh.gu.se/inscriptions/inscription/96/), all 118-02 | The dove, the palm and the prayer that the deed damaged |
+| 14, 21, 22, 27 | [85](https://saintsophia.dh.gu.se/inscriptions/inscription/85/) and [84](https://saintsophia.dh.gu.se/inscriptions/inscription/84/), 115-11. Part VIII, 2018, plate 57 for 84 | Sviatopolk's arrival, the peace at Zhelian, one hand for both, the competing dates |
+| 17 | [477](https://saintsophia.dh.gu.se/inscriptions/inscription/477/), 110-30 | The drowned prince: no name, the day restored by the editors, Vysotskyi's conclusion |
+| 28 | [3487](https://saintsophia.dh.gu.se/inscriptions/inscription/3487/), 114-27 | The complaint to Kyprian |
+| 33, 34 | [899](https://saintsophia.dh.gu.se/inscriptions/inscription/899/), 112-30. Part III, 2011, no. 49, plate 155 | The death of the second Petro in 1221 |
+| 36 | [1074](https://saintsophia.dh.gu.se/inscriptions/inscription/1074/), 112-11 | Zakhariia's death in February 1285 |
+| 38–40, 62 | [1033](https://saintsophia.dh.gu.se/inscriptions/inscription/1033/), [2199](https://saintsophia.dh.gu.se/inscriptions/inscription/2199/), [2200](https://saintsophia.dh.gu.se/inscriptions/inscription/2200/), 208-02 | Yakiv's divorce, the guess about a false witness, the two later «ах», the northern «ц» |
+| 41–43 | [281](https://saintsophia.dh.gu.se/inscriptions/inscription/281/), 120-19, 2017, no. 210, plate 72, and [368](https://saintsophia.dh.gu.se/inscriptions/inscription/368/), 118-02 | Kuzma the thief, and the question to Andronyk that names a Kuzma |
+| 44–46 | [926](https://saintsophia.dh.gu.se/inscriptions/inscription/926/), 208-23. Part X.2, 2020, no. 288 | Petro's three lines, the duck, the reading of the year |
+| 49–51, 53, «сноха» | [2100](https://saintsophia.dh.gu.se/inscriptions/inscription/2100/), 205-06. 2020, no. 307, plate 159 | The grieving princess, the five men, Vysotskyi's identification |
+| 55–58 | [2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/), 205-03. Part X.1, 2020, no. 320, plate 140 | Aleks's appeal in the Ukrainian translation |
+| Roads map | [67](https://saintsophia.dh.gu.se/inscriptions/inscription/67/), [89](https://saintsophia.dh.gu.se/inscriptions/inscription/89/), [328](https://saintsophia.dh.gu.se/inscriptions/inscription/328/), [117](https://saintsophia.dh.gu.se/inscriptions/inscription/117/), [1387](https://saintsophia.dh.gu.se/inscriptions/inscription/1387/) | Luka and Bezui, Hostiata, Dedyltse, Khachatur |
+
+## Chronicles and scholarship
 
 | Notes | Source | What it supports |
 | --- | --- | --- |
-| 1–9, 12–14, 28–29, 34 | Record [88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/), surface 118-02. Korniienko, part VIII, 2018, no. 25, plates 224–225 | The sale, the witnesses, the supplied words in braces, the two identifications of the buyer, the date range and the reason for writing on the wall |
-| 15–17, 27 | Record [926](https://saintsophia.dh.gu.se/inscriptions/inscription/926/), surface 208-23. Part X.2, 2020, no. 288 | Petro's three lines, the duck by the same hand and the reading of the year |
-| 18–20, 23 | Record [84](https://saintsophia.dh.gu.se/inscriptions/inscription/84/), surface 115-11. Part VIII, no. 5, plate LVII | The peace at Zhelian, the three princes and the competing dates |
-| 25–27, «подьяк» | Record [899](https://saintsophia.dh.gu.se/inscriptions/inscription/899/), surface 112-30. Part III, 2011, no. 49, plate CLV | The death of the second Petro in 1221. The [commentary, p. 344](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&IMAGE_FILE_DOWNLOAD=0&Image_file_name=book%2F0015191.pdf&P21DBN=ELIB#page=344) calls him one of the clerics of Saint Sophia |
-| «подьяк» | [Glossary of church ranks, p. 795](https://history.org.ua/LiberUA/978-966-8256-91-2/978-966-8256-91-2.pdf#page=795) | «іподиякон (піддиякон)» among the lower ranks, listed below «диякон» |
-| 29–32 | Record [2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/), surface 205-03. Part X.1, 2020, no. 320, plates CXL–CXLI | Aleks's appeal in the Ukrainian translation |
-| 10–12, 21–22, 24 | The Rus' Chronicle, translated by Leonid Makhnovets. [1037 and 1054](http://izbornyk.org.ua/litop/lit08.htm) · [1093](http://izbornyk.org.ua/litop/lit11.htm) · [1097](http://izbornyk.org.ua/litop/lit12.htm) · [1111](http://izbornyk.org.ua/litop/lit13.htm) · [1179](http://izbornyk.org.ua/litop/lit20.htm) | The two widows, the burials in Saint Sophia, the princess's mission and Yaroslav's funeral |
-| 10, 21 | [Tale of Bygone Years, translated by Vasyl Yaremenko](http://izbornyk.org.ua/pvlyar/yar.htm) | The Old East Slavic text of 1111, «княгыни Всеволожая», the same entry in translation without a name, and the 1097 passage |
-| 13–14, 20 | [Serhii Vysotskyi on writing in Kyivan Rus'](http://izbornyk.org.ua/istkult/ikult04.htm) | The price and the tithe, the guess about Boian and Zhelian near Kyiv |
-| 10 | [Nataliia Polonska-Vasylenko, History of Ukraine, vol. 1, p. 145](https://spadok.org.ua/books/natalia-polonska-istoriya-tom1.pdf#page=148) | The princess's name as Hanna |
-| 25, places | National Conservation Area Saint Sophia of Kyiv. [Sarcophagus](https://sofiia-kyivska.ua/audioguide/ukr/9/) · [St Cyril's Church](https://sofiia-kyivska.ua/mus/4/) | The datings of the sarcophagus, its location and Mariia's burial |
-| 35 | Language field of 88 | The catalogue's label, Church Slavonic |
-| 35 | [Hryhorii Pivtorak on the languages of Kyivan Rus'](http://izbornyk.org.ua/pivtorak/pivt10.htm) | Church Slavonic was the language of the church, education and culture, understood by the East Slavs but not native to them |
-| 35 | [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-23350) | There was no uniform Old East Slavic language, and dialects differed |
+| 13–16, 19, 20, 23, 26, 30, 35, 52, 53 | The Rus' Chronicle, translated by Leonid Makhnovets: [1054](http://izbornyk.org.ua/litop/lit08.htm) · [1093](http://izbornyk.org.ua/litop/lit11.htm) · [1097](http://izbornyk.org.ua/litop/lit12.htm) · [1111](http://izbornyk.org.ua/litop/lit13.htm) · [1170](http://izbornyk.org.ua/litop/lit19.htm) · [1179](http://izbornyk.org.ua/litop/lit20.htm) · [1240](http://izbornyk.org.ua/litop/lit23.htm) | The two widows, the battle at the Stuhna, the princess's mission, Yaroslav's funeral, the widow driven out in 1170, the siege. From his notes: the skull, Anna as «половчанка», Mariia as a daughter of Sviatoslav Olhovych |
+| 13, 25 | Tale of Bygone Years, text and translation by Vasyl Yaremenko: [1111](http://izbornyk.org.ua/pvlyar/yar11.htm) · [1097](http://izbornyk.org.ua/pvlyar/yar10.htm) | «княгыни Всеволожая» in the Old East Slavic text, and both passages in translation without her name |
+| 18, 51 | [The Tale of Ihor's Campaign, rhythmic translation by Makhnovets](http://izbornyk.org.ua/slovo67/sl02.htm) | Rostyslav's mother weeps. Ihor is a son of Sviatoslav, and Vsevolod is his brother |
+| 24, 25 | [Radziwiłł Chronicle, the picture of 1097](https://commons.wikimedia.org/wiki/File:Radzivill_chronicle_282.jpg) · [facsimile record](https://resource.history.org.ua/item/0014255) | The scene, and the lines under it in our reading |
+| 10, 11, 22 | [Serhii Vysotskyi on writing in Kyivan Rus'](http://izbornyk.org.ua/istkult/ikult04.htm) | The price and the tithe, the guess about Boian, Zhelian near Kyiv |
+| 28, 38, 42, 43, 47, 48, 62 | [Viacheslav Korniienko, «Людські долі на стінах Святої Софії»](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/) | Olena and the needle, Abraham's sacrifice, the bird snare, Foma and his dog, the speech of Polissia |
+| 4 | [Rostyslav Zabashta on Saint Onuphrius, 2019, pp. 14, 19](https://www.sm.etnolog.org.ua/zmist/2019/2/14.pdf) | The saint and his fresco in the cathedral |
+| 13 | [Nataliia Polonska-Vasylenko, History of Ukraine, vol. 1, p. 145](https://spadok.org.ua/books/natalia-polonska-istoriya-tom1.pdf#page=148) | The princess's name as Hanna |
+| 29, 31, 32, 59, places | National Conservation Area Saint Sophia of Kyiv: [audio guide 8](https://sofiia-kyivska.ua/audioguide/ukr/8/) · [audio guide 9](https://sofiia-kyivska.ua/audioguide/ukr/9/) · [St Cyril's Church](https://sofiia-kyivska.ua/mus/4/) | The death notice of the «цар», the tomb, its weight and datings, the two skeletons, Mariia's burial |
+| «подьяк» | [Korniienko, part III, p. 344](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&IMAGE_FILE_DOWNLOAD=0&Image_file_name=book%2F0015191.pdf&P21DBN=ELIB#page=344) · [Glossary of church ranks, p. 795](https://history.org.ua/LiberUA/978-966-8256-91-2/978-966-8256-91-2.pdf#page=795) | Petro was a cleric of the cathedral. The rank of «іподиякон» stands below «диякон» |
+| 62 | [Hryhorii Pivtorak](http://izbornyk.org.ua/pivtorak/pivt10.htm) · [Encyclopedia of Modern Ukraine](https://esu.com.ua/article-23350) | Church Slavonic was understood but not native. Old East Slavic was not uniform |
+
+## Our own readings and calculations
+
+The lesson marks each of these as ours.
+
+- The 18 possible dates for Anna's purchase, 30 January 1094 to 30 January 1111 (note 20).
+- The letters under the Radziwiłł picture: «всеволожю», «кнгню», «митрополита николу» (note 25). The translation beside them is Yaremenko's.
+- The description of the Onuphrius fresco from the photograph (note 4).
+- The dove, and the name «Іван» that runs through it, seen on the colour photograph (note 55). The catalogue says that the deed damaged the dove. It does not say which word crosses it.
+- «Подьяк» as «іподиякон».
 
 ## Limits
 
-- The accounts of Vysotskyi's dates come from Korniienko's Ukrainian commentary. No Russian-language publication listed in the catalogue was used as a source.
+- Vysotskyi's dates and identifications come from Korniienko's Ukrainian commentary and from Vysotskyi's Ukrainian chapter. No Russian-language publication was used.
+- The chronicle never names the widow of Vsevolod Yaroslavych, nor the widow of 1170. Anna and Mariia are names given by the translator and by historians.
+- Vysotskyi ties inscription 2100 to the funeral of 1170. The chronicle says that the widow was not let through to Kyiv. The lesson shows both, and Korniienko's way out: another visit.
+- Korniienko's essay puts inscriptions 281 and 368 at about the same time. The catalogue's dates are at least 25 years apart. Note 43 says so.
+- The essay does not say where in the cathedral Foma's dog is, so the map has no stop for it.
+- The tomb's position on the map is approximate, from the description in the audio guide. All other stops use the catalogue's coordinates, moved apart slightly where the marks would overlap.
 - The chronicle links use `http://`. On 22 December 2026 the `https://` address redirected in a loop.
-- The chronicle never names the widow of Vsevolod Yaroslavych. Anna is the name given by Makhnovets and by historians.
-- No position is given for the land, because the inscription gives none. Zhelian, named in record 84, lies outside the cathedral plan.
 
-- No source we found equates «подьяк» in record 899 with «іподиякон». The lesson marks that reading as ours. The catalogue's English translation has "deacon", a higher rank.
+## Pictures
 
-## Images and map
+| Picture | Author and licence | What we did |
+| --- | --- | --- |
+| `onuph.jpg` | Google Art Project, [public domain](https://commons.wikimedia.org/wiki/File:St._Onuphrius_-_Google_Art_Project.jpg) | Scaled |
+| `r282.jpg` | Radziwiłł Chronicle, 15th century, [public domain](https://commons.wikimedia.org/wiki/File:Radzivill_chronicle_282.jpg) | Cropped to the picture and the lines below it, scaled |
+| `tomb.jpg` | Stas-Adolf, 2019, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Yaroslav_the_Wise.jpg) | Scaled |
+| `khory.jpg` | Iryna Buchnieva, 2024, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Хори_%28податі%29_собору.jpg) | Scaled |
+| `i88p`, `i88d`, `i84p`, `i899p`, `i899d`, `i281p`, `i281d`, `i2100p`, `i2100d`, `i2781p` | Viacheslav Korniienko, 2011–2020, CC BY-NC in the catalogue | Scaled. `i88p` and `i88d` are turned 90 degrees clockwise |
+| `i926`, `i88now` | The reserve and the University of Gothenburg, 2024–2025. **The catalogue states no licence for these photographs**, and notes 44 and 54 say so | Details, scaled |
+| `i926m`, `dove` | Our edits of the two photographs above | `i926m`: grey, more contrast, two outlines. `dove`: a crop |
+| `map.svg` | Drawn from the catalogue's panel geometry | Gaps mean missing data, not doors. The scale bar is approximate |
+| `roads.svg` | Land and rivers: Natural Earth, public domain. Places: © OpenStreetMap contributors | The coastline and rivers are modern |
 
-Korniienko's six plates are CC BY-NC in the catalogue. The purchase photograph and drawing are turned 90 degrees clockwise. All images are scaled, none is cropped. The duck and the colour view are details from the catalogue's image service, documented in 2024–2025 by the reserve and the University of Gothenburg. The second view of the duck is our edit of the same detail: grey, higher contrast, two outlines added. The catalogue's plate licence covers the plates only.
-
-The map draws the wall segments from the catalogue's panel geometry with north up. Gaps mean missing data, not doors. The scale bar is approximate.
+The page file also carries a small part of the FreeSerif font for the old Cyrillic and Glagolitic letters. FreeSerif is free software under GPL 3 with the exception that allows embedding in documents.
 
 ## Dictionaries
 
-The wording for graffiti follows [Viacheslav Korniienko in Локальна історія](https://localhistory.org.ua/texts/statti/liudski-doli-na-stinakh-sviatoyi-sofiyi/).
-
-ULIF entries 181433 (по́слух, witness), 185071 (преставитися), 234536 (тиньк), 253004 (хори, plural only) and 55246 (графі́ті). ULIF has no gloss for the gallery sense of хори, so the lesson cites ВТС for it by name.
+- **Forms:** VESUM.
+- **Stress and short meaning:** ULIF, «Словники України». It has no gloss for the gallery sense of хори.
+- **Longer meanings:** СУМ-20 through the mirror at slovnyk.me, which is not the official site. The word cards link to that mirror.
+- **ВТС**, named in the card: гривня, десятина, хори.
+- **«Сноха»:** VESUM, ULIF and ВТС have no entry. The card gives the word in quotation marks and without stress, as the catalogue's translation has it. Its meaning follows from the record: the princess was married to Andrii's son.
+- **Графіті:** Korniienko's own wording.
