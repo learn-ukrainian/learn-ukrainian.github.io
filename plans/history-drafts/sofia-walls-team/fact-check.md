@@ -1,6 +1,6 @@
 # Fact check · Saint Sophia, rich version
 
-**Who checked.** The author of this version, Claude Opus 5.6, on 23 December 2026. This is not an independent review. The Ukrainian review of record is ordered separately, on the exact commit.
+**Who checked.** The author of this version, Claude Opus 5.6, on 23 December 2026. Rows changed after the first Ukrainian review were checked again the same day. Note numbers are those of the present text. This is not an independent review. The Ukrainian review of record is ordered separately, on the exact commit.
 
 **What stays from before.** An independent checker (gemini-4-neon-high) read every sentence of the base text in three rounds, and a formal review followed. Their ledgers are in [the fact check at the base commit](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/2a61545575a/plans/history-drafts/sofia-walls-team/fact-check.md). They cover only sentences that came over from the base unchanged.
 
@@ -26,7 +26,7 @@
 | 10–11 | Seventy and seven hundred hryvnias. Vysotskyi's reading. Boian. | Record 88. Vysotskyi's chapter | Hedged |
 | Дві вдови, 12–13 | Two Vsevolods. The chronicle does not name the widow either. | Commentary to 88. Chronicle, 1111 and 1179. Yaremenko, 1111 | Hedged. The brackets of the translator are shown |
 | Шість тижнів, 14–16 | Vsevolod's death, Sviatopolk's arrival, the battle, Rostyslav's death and burial | Chronicle, 1093. Record 85 | Same |
-| 17 | The drowned prince: day restored, no name | Record 477 | Hedged, as Vysotskyi's conclusion |
+| 17 | The drowned prince: day restored, no name. Nobody contradicted Vysotskyi | Record 477 and its commentary | Hedged, as Vysotskyi's conclusion. The commentary says that other scholars did not dispute it |
 | 18 | Rostyslav's mother in the «Слово» | Makhnovets's translation | Same |
 | 19 | The skull of 1961. Anna perhaps a Polovtsian | Makhnovets, note 10 to 1093 and note 9 to 1097 | Hedged. Both named as his notes |
 | 20 | 18 possible dates | Our count | Conditional on the buyer being Anna |
@@ -34,23 +34,22 @@
 | 24–25 | The picture, and the letters under it | The manuscript page. Yaremenko, 1097 | Same. The reading is marked as ours |
 | 26 | Volodymyr's tears, his words, the princess's return | Chronicle, 1097 | Same |
 | 27 | Why the peace on the wall may be another one | Commentary to 84 | Hedged |
-| «Гарненький же ти», 28 | The words, the needle, Olena | Record 3487. Korniienko's essay | Hedged. «Це лише здогад» |
-| Князеві — мармур, 29–30 | Six tonnes, three datings. Vsevolod brings the body | Audio guide 9. Chronicle, 1054 | Same |
-| 31 | The «цар» without a name | Audio guide 8 | Same |
-| 32 | Two skeletons in 1939, one in 2009, perhaps Inhihierd | Audio guide 9 | Hedged |
-| 33–34 | Petro, 1221 | Record 899, photograph and drawing | Same |
-| Після облоги, 35–36 | The Tithe Church falls. Zakhariia, 1285 | Chronicle, 1240. Record 1074 | Same. The restored day is only in the note |
-| Суд над Яковом, 37–40 | The accusation, the guess about a witness, two other hands | Records 1033, 2199, 2200. The essay | Hedged |
-| Хто вкрав м’ясо?, 41–43 | The curse, the snare, perhaps the same Kuzma | Records 281 and 368. The essay | Hedged. Note 43 shows that the dates and the essay disagree |
-| Качка на фресці, 44–46 | One hand for the duck and the letters. The number in two alphabets | Commentary to 926 | Hedged |
-| Фома і його пес, 47–48 | The order of events on the plaster | The essay | Same, named as Korniienko's reconstruction |
-| П’ятеро чоловіків, 49–51 | Five men, no name, who she was | Record 2100. The «Слово» | Same, named as Vysotskyi's identification |
-| 52–53 | The broken oath, Vyshhorod, the closed road to Kyiv, the name Mariia | Chronicle, 1170, and note 7 | Same. The clash with Vysotskyi's link to the funeral is told |
-| Що лишається від руки, 54–58 | The wall in colour, the dove, Aleks | Surface 118-02. Records 88, 64, 2781 | Same. What we saw on the photograph is marked as ours |
-| Карта написів, 59 | 12 places | The catalogue's surfaces | Same. The tomb is marked as approximate |
-| Дороги до Софії, 60 | Eight places and who came from them | Records 67, 89, 328, 117, 1387. Chronicle, 1093, 1097, 1170 | Same. The missing Zhelian is explained |
+| Князеві — мармур, 28–29 | Six tonnes, three datings. Vsevolod brings the body | Audio guide 9. Chronicle, 1054 | Same |
+| 30 | The «цар» without a name | Audio guide 8 | Same |
+| 31 | Two skeletons in 1939, one in 2009, perhaps Inhihierd | Audio guide 9 | Hedged |
+| 32–33 | Petro, 1221 | Record 899, photograph and drawing | Same |
+| Після облоги, 34–35 | The Tithe Church falls. Zakhariia, 1285 | Chronicle, 1240. Record 1074 | Same. The restored day is only in the note |
+| Суд над Яковом, 36–39 | The accusation, the guess about a witness, two other hands | Records 1033, 2199, 2200. The essay | Hedged |
+| Хто вкрав м’ясо?, 40–42 | The curse, the snare, perhaps the same Kuzma | Records 281 and 368. The essay | Hedged. Note 42 shows that the dates and the essay disagree |
+| Качка на фресці, 43–45 | One hand for the duck and the letters. The number in two alphabets | Commentary to 926 | Hedged |
+| Фома і його пес, 46–47 | The order of events on the plaster | The essay | Same, named as Korniienko's reconstruction |
+| П’ятеро чоловіків, 48–50 | Five men, no name, who she was | Record 2100. The «Слово» | Same, named as Vysotskyi's identification |
+| 51–52 | The broken oath, Vyshhorod, the closed road to Kyiv, the name Mariia | Chronicle, 1170, and note 7 | Same. The clash with Vysotskyi's link to the funeral is told |
+| Що лишається від руки, 53–57 | The wall in colour, the dove, Aleks | Surface 118-02. Records 88, 64, 2781 | Same. What we saw on the photograph is marked as ours |
+| Карта написів, 58 | 12 places. Kyprian: the words, the needle, Olena | The catalogue's surfaces. Record 3487. Korniienko's essay | Same. The tomb is marked as approximate, Olena as Korniienko's guess |
+| Дороги до Софії, 59 | Eight places and who came from them | Records 67, 89, 328, 117, 1387. Chronicle, 1093, 1097, 1170 | Same. The missing Zhelian is explained |
 | Стрічка часу | 12 dates | The same sources, linked in each row | Same |
-| Слова й міф, 61–62 | 18 word cards. Not everybody spoke as the walls were written | ULIF, СУМ-20, ВТС. Pivtorak, the encyclopedia, record 1033, the essay | Same |
+| Слова й міф, 60–61 | 18 word cards. Not everybody spoke as the walls were written | ULIF, СУМ-20, ВТС. Pivtorak, the encyclopedia, record 1033, the essay | Same |
 | Куди піти сьогодні | The tomb, St Cyril's Church, the open catalogue | The reserve's pages. Surface 118-02 | Same |
 
 ## Corrected during this check
