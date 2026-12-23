@@ -4,12 +4,12 @@ Use these notes to write unit 5. Each lesson has the same six parts: how Ukraini
 
 **How to read the notes**
 
-- **Pages.** School books are cited by the page of the PDF. The printed page follows in square brackets where it differs.
-- **Method.** Part 1 describes what a book or teacher does. No exercise is copied. For the podcasts and «Добра форма» the "typical task" is our suggestion, because they were read as text. The picture ideas are suggestions too.
+- **Pages.** School books are cited by the page of the PDF. The printed page follows in square brackets where it differs. A book by several authors is cited by the first one. Where the book says who wrote the section, that author is named too.
+- **Method.** Part 1 describes what a book or teacher does. No exercise is copied. For the podcasts, the Ukrainian Lessons page and «Добра форма» the "typical task" is our suggestion, because they were read as text. The picture ideas are suggestions too.
 - **Sentences.** The last column shows what each sentence rests on. "GRAC" means that the pattern was found in the General Regionally Annotated Corpus of Ukrainian (ГРАК). The sentence itself is ours, built on that pattern. A short pattern supports the phrase, not the whole sentence. Where GRAC has fewer than five examples, the number is given. A pattern in another case is printed as GRAC shows it. "ULP" is Ukrainian Lessons Podcast and "FMU" is 5 Minute Ukrainian, both by Anna Ohoiko.
-- **Stress.** In the sentences, dialogues and word lists every word of two or more syllables carries its stress mark. The source is ULIF (Словники України). Some adjective and pronoun forms come from the stress tool's second source, a word-stress list, because ULIF gave no row for the form.
+- **Stress.** In the sentences, dialogues and word lists every word of two or more syllables carries its stress mark. The source is ULIF (Словники України). For about 70 of some 370 stressed forms (nouns, verbs, adverbs, adjectives and pronouns) the stress tool answered from its second source, a word-stress list. The ULIF tables give the same stress for these forms. The exceptions are *вона́, вони́* and *її́*: our copy of ULIF has no table for them.
 - **Words.** The word lists come from the A1 course word list. "Use" means the learner says the word. "Understand" means the learner only recognises it. "Level" is the level in the PULS vocabulary list.
-- **Meaning.** The column "Meaning from" names the dictionary: ULIF where it gives a short meaning, then СУМ-20, then ВТС (Великий тлумачний словник).
+- **Meaning.** The column "Meaning from" names the dictionary: ULIF where it gives a short meaning, then СУМ-20, then ВТС (Великий тлумачний словник). "СУМ-20 copy" is the copy of СУМ-20 on slovnyk.me. It has not been checked against the official edition, so it is not official confirmation. "СУМ-20" alone is the official online edition. ВТС was read on slovnyk.me too. For *індекс* the source is a school book, because these dictionaries do not give the postal meaning.
 - **Size.** The dialogues have four to six lines, as the State Standard sets for A1. The outline gives the main text of unit 5 a length of 40 to 70 words.
 - **Recordings.** Ukrainian Lessons recordings are free to hear but are © Ukrainian Lessons, so link to them and do not copy them. Lengths come from the podcast feed. Nobody has listened to them for these notes, so listen before you choose a passage.
 
@@ -29,7 +29,7 @@ Use these notes to write unit 5. Each lesson has the same six parts: how Ukraini
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
 | Жаркова, «Я досліджую світ», 1 клас, 2024, part 1, pp. 37–38 [34–35] | A question about the child's own visits comes first. Then the class makes the rules for a guest from pictures. The next page gives the rules for a host. | Act out the scenes in the pictures | A door opens and a guest stands there |
-| Жаркова, «Я досліджую світ», 3 клас, 2020, part 1, p. 28 | The child sorts places into private (flat, house, yard) and public (street, park) | Say which places are private | A plan with a home and a street |
+| Жаркова, «Я досліджую світ», 3 клас, 2020, part 1, p. 28 | The book names private places (flat, house, yard) and public ones (street, playground, park, school), with rules for both | Make a list of rules for public places from the pictures | A plan with a home and a street |
 | Anna Ohoiko, FMU 1-42 | Kinds of home first, then the rooms one by one, each with its place phrase | Name the rooms in your home | A flat seen from above |
 | Anna Ohoiko, ULP 2-45 | Six questions before listening, then one person describes a home | Listen for the rooms, then describe your own home | A walk through a flat |
 
@@ -81,20 +81,20 @@ Patterns: Жаркова, 1 клас, part 1, pp. 37–38 (host and guest); FMU 
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| кварти́ра | noun f | flat | use | A1 | СУМ-20 |
+| кварти́ра | noun f | flat | use | A1 | СУМ-20 copy |
 | дім | noun m | house; home | use | A1 | ВТС |
-| буди́нок | noun m | building; house | use | A1 | СУМ-20 |
-| кімна́та | noun f | room | use | A1 | СУМ-20 |
-| ку́хня | noun f | kitchen | use | A1 | СУМ-20 |
-| спа́льня | noun f | bedroom | use | A1 | СУМ-20 |
-| вікно́ | noun n | window | use | A1 | СУМ-20 |
+| буди́нок | noun m | building; house | use | A1 | СУМ-20 copy |
+| кімна́та | noun f | room | use | A1 | СУМ-20 copy |
+| ку́хня | noun f | kitchen | use | A1 | СУМ-20 copy |
+| спа́льня | noun f | bedroom | use | A1 | СУМ-20 copy |
+| вікно́ | noun n | window | use | A1 | СУМ-20 copy |
 | две́рі | noun pl | door | use | A1 | ВТС |
-| гість, plural го́сті | noun m | guest | use | A1 | СУМ-20 |
-| сіда́ти | verb impf | to sit down; Сіда́йте! = Take a seat! | use | A1 | СУМ-20 |
-| віта́льня | noun f | living room | understand | A1 | СУМ-20 |
+| гість, plural го́сті | noun m | guest | use | A1 | СУМ-20 copy |
+| сіда́ти | verb impf | to sit down; Сіда́йте! = Take a seat! | use | A1 | СУМ-20 copy |
+| віта́льня | noun f | living room | understand | A1 | СУМ-20 copy |
 | ва́нна | noun f | bathroom; bath | understand | A1 | ULIF |
-| балко́н | noun m | balcony | understand | A2 | СУМ-20 |
-| прива́тний | adjective | private | understand | A2 | СУМ-20 |
+| балко́н | noun m | balcony | understand | A2 | СУМ-20 copy |
+| прива́тний | adjective | private | understand | A2 | СУМ-20 copy |
 | ласка́во про́симо | phrase | welcome | understand | — | State Standard |
 
 **Watch**
@@ -130,11 +130,11 @@ Ukrainians describe a flat by the number of rooms, and the kitchen is not counte
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Захарійчук, «Українська мова», 4 клас, 2021, part 1, p. 23 | The child goes back from many to one (*столи → стіл, ножі → ніж*) and sees that the root changes | Find the words whose root changes | Two columns, one and many |
-| Большакова, «Українська мова», 2 клас, 2019, part 2, p. 18 | One thing first, then a gnome's magic wand turns it into many | Say what the wand has made | A gnome with a wand and a growing pile of things |
+| Захарійчук, «Українська мова та читання», 4 клас, 2021, part 1, p. 23 | The child goes back from many to one (*столи → стіл, ножі → ніж*) and sees that the root changes | Write the missing word of the pair and mark the root | Two columns, one and many |
+| Большакова, «Українська мова та читання», 2 клас, 2019, part 2, p. 18 | Words for one thing and words for many, then a gnome's magic wand turns one thing into many | Find the things the wand has not changed yet and write the pairs | A gnome with a wand and a growing pile of things |
 | Anna Ohoiko, ULP 2-42 | A question before listening, then a student describes a dormitory room by counting the furniture. The plural is sorted by the last sound. The vowel change comes after that. | Count the furniture in your room | A dormitory room |
-| Anna Ohoiko, FMU 1-46 | One cat, then two cats, then words that change (*річ → речі*). The advice is to notice, not to memorise. | Say one, then two | A cat, then two cats |
-| О. Wallo, «Добра форма», 2022, chapter 2.3 | The learner compares captions for one thing and for many, then listens to sentences | Hear a sentence and choose one or many | Pairs of pictures |
+| Anna Ohoiko, FMU 1-46 | The plural endings by the last sound, then the dropped vowel (*перець → перці*), then the changed vowel (*кіт → коти, річ → речі*). The advice is to notice, not to memorise. | Say one, then two | A cat, then two cats |
+| O. Wallo, «Добра форма», 2022, chapter 2.3 | The learner compares captions for one thing and for many, then listens to sentences | Hear a sentence and choose one or many | Pairs of pictures |
 
 **For the lesson:** count real things and say both words of the pair aloud. Keep the list short: *стіл, ніж, стілець, річ, кіт, гість*. The learner notices the change and gets no table of rules.
 
@@ -187,20 +187,20 @@ Patterns: ULP 2-42 (counting furniture); lessons 31–32 (prices).
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
 | стіл | noun m | table | use | A1 | ULIF |
-| стіле́ць | noun m | chair | use | A1 | СУМ-20 |
-| лі́жко | noun n | bed | use | A1 | СУМ-20 |
-| ша́фа | noun f | wardrobe; cupboard | use | A1 | СУМ-20 |
-| дива́н | noun m | sofa | use | A1 | СУМ-20 |
-| крі́сло | noun n | armchair | use | A1 | СУМ-20 |
-| ла́мпа | noun f | lamp | use | A1 | СУМ-20 |
+| стіле́ць | noun m | chair | use | A1 | СУМ-20 copy |
+| лі́жко | noun n | bed | use | A1 | СУМ-20 copy |
+| ша́фа | noun f | wardrobe; cupboard | use | A1 | СУМ-20 copy |
+| дива́н | noun m | sofa | use | A1 | ВТС, entry III |
+| крі́сло | noun n | armchair | use | A1 | СУМ-20 copy |
+| ла́мпа | noun f | lamp | use | A1 | СУМ-20 copy |
 | річ | noun f | thing | use | A1 | ULIF |
-| телеві́зор | noun m | TV set | use | A1 | СУМ-20 |
-| холоди́льник | noun m | fridge | use | A1 | СУМ-20 |
-| ки́лим | noun m | carpet | understand | A1 | СУМ-20 |
+| телеві́зор | noun m | TV set | use | A1 | СУМ-20 copy |
+| холоди́льник | noun m | fridge | use | A1 | СУМ-20 copy |
+| ки́лим | noun m | carpet | understand | A1 | СУМ-20 copy |
 | дзе́ркало | noun n | mirror | understand | A2 | ВТС |
-| ме́блі | noun pl | furniture | understand | A1 | СУМ-20 |
+| ме́блі | noun pl | furniture | understand | A1 | СУМ-20 copy |
 | карти́на | noun f | picture; painting | understand | A1 | ВТС |
-| плита́ | noun f | cooker | understand | A2 | СУМ-20 |
+| плита́ | noun f | cooker | understand | A2 | СУМ-20 copy |
 
 **Watch**
 
@@ -219,7 +219,7 @@ Patterns: ULP 2-42 (counting furniture); lessons 31–32 (prices).
 | --- | --- | --- | --- |
 | ULP 2-42: my room, plural of nouns | https://www.ukrainianlessons.com/episode42/ | © Ukrainian Lessons, free to hear | 20:00 |
 | FMU 1-46: one and many | https://www.ukrainianlessons.com/fmu46/ | © Ukrainian Lessons, free to hear | 7:56 |
-| FMU 1-44: things in the home | https://www.ukrainianlessons.com/fmu44/ | © Ukrainian Lessons, free to hear | 4:48 |
+| FMU 1-44: cleaning things and other things for the home | https://www.ukrainianlessons.com/fmu44/ | © Ukrainian Lessons, free to hear | 4:48 |
 | «Добра форма», chapter 2.3: one and many | https://opentext.ku.edu/dobraforma/chapter/2-3/ | CC BY-NC 4.0 | not known |
 
 ### 6. A fact of Ukrainian life
@@ -234,11 +234,11 @@ Carpets are an old craft in Ukraine. A school book names Решетилівка 
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Anna Ohoiko, ULP 1-25 | The colours, then one colour with three things of different gender (house, cup, coat), then *колір → кольори* | Say the colour of things around you | The same green on three things |
-| Захарійчук, «Українська мова», 4 клас, 2021, part 1, p. 71 | The four endings *-ій, -я, -є, -і* side by side, then pairs with a thing | Put the right thing beside the word | Four doors, one for each ending |
-| Кравцова, «Українська мова», 4 клас, 2021, part 1, p. 68 | Small steps with one example for each gender, among them *синій* and *сусідній* | Follow the steps and choose the ending | A blue blanket, a garden bed and a tree |
-| Вашуленко, «Українська мова», 2 клас, 2019, part 1, p. 70 | The questions *який? яка? яке? які?* lead to the endings | Ask the question about each word | Four question cards |
-| О. Wallo, «Добра форма», 2022, chapters 16.1–16.2 | Hard endings first, then *домашній* and *синій*, then the plural in *-і* for both | Match the word and the thing | Pairs of cards |
+| Anna Ohoiko, ULP 1-25 | *Колір → кольори*, then the colours and one colour with three things of different gender (house, cup, coat) | Say the colour of things around you | The same green on three things |
+| Захарійчук, «Українська мова та читання», 4 клас, 2021, part 1, p. 71 | The four endings *-ій, -я, -є, -і* side by side, then the cases of *синій* by a table, then phrases with a thing | Name the case, number and gender of each phrase | Four doors, one for each ending |
+| Кравцова, «Українська мова та читання», 4 клас, 2021, part 1, p. 68 | A table of cases with one example for each gender, among them *синій* and *сусідня*, then questions in small steps | Say which endings the words have in the table | A blue blanket, a garden bed and a tree |
+| Вашуленко, «Українська мова та читання», 2 клас, 2019, part 1, p. 70 | Adjectives are introduced as words that name a feature and answer *який? яка? яке? які?* The page does not teach the endings. | Copy the adjectives from a poem and say which question each one answers | Four question cards |
+| O. Wallo, «Добра форма», 2022, chapters 16.1–16.2 | Hard endings first, then *домашній* and *синій*, then the plural in *-і* for both | Match the word and the thing | Pairs of cards |
 
 **For the lesson:** start with a towel, a cup and an armchair of the same blue: *синій рушник, синя чашка, синє крісло*. Then make many: *сині*. The hard words (*білий, червоний*) have the same *-і* in the plural, so the plural is the easy part.
 
@@ -291,21 +291,21 @@ Patterns: ULP 1-25 (colours); lesson 19 (*чий? чия?*).
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| си́ній | adjective | blue; dark blue | use | A1 | СУМ-20 |
-| ча́шка | noun f | cup | use | A1 | СУМ-20 |
-| бі́лий | adjective | white | use | A1 | СУМ-20 |
-| черво́ний | adjective | red | use | A1 | СУМ-20 |
+| си́ній | adjective | blue; dark blue | use | A1 | СУМ-20 copy |
+| ча́шка | noun f | cup | use | A1 | СУМ-20 copy |
+| бі́лий | adjective | white | use | A1 | СУМ-20 copy |
+| черво́ний | adjective | red | use | A1 | СУМ-20 copy |
 | жо́втий | adjective | yellow | use | A1 | ВТС |
 | зеле́ний | adjective | green | use | A1 | ВТС |
-| ко́лір | noun m | colour | use | A1 | СУМ-20 |
-| годи́нник | noun m | clock; watch | use | A1 | СУМ-20 |
+| ко́лір | noun m | colour | use | A1 | СУМ-20 copy |
+| годи́нник | noun m | clock; watch | use | A1 | СУМ-20 copy |
 | ключ | noun m | key | use | A2 | ULIF |
-| рушни́к | noun m | towel | use | A1 | СУМ-20 |
+| рушни́к | noun m | towel | use | A1 | СУМ-20 copy |
 | дома́шній | adjective | home; home-made | understand | A1 | ВТС |
-| ва́за | noun f | vase | understand | A1 | СУМ-20 |
-| поду́шка | noun f | pillow | understand | A2 | СУМ-20 |
-| ко́вдра | noun f | blanket | understand | A2 | СУМ-20 |
-| сві́чка | noun f | candle | understand | A2 | СУМ-20 |
+| ва́за | noun f | vase | understand | A1 | СУМ-20 copy |
+| поду́шка | noun f | pillow | understand | A2 | СУМ-20 copy |
+| ко́вдра | noun f | blanket | understand | A2 | СУМ-20 copy |
+| сві́чка | noun f | candle | understand | A2 | СУМ-20 copy |
 
 **Watch**
 
@@ -339,11 +339,11 @@ The flag of Ukraine has the two colours of this lesson, *синій* and *жов
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Большакова, «Українська мова», 2 клас, 2019, part 2, p. 65 | A kitten in different places. The child tells where it is with small words (*в, у, на, під, між, над, за, біля, перед*), then writes it. | Write where the kitten is | One kitten, many places |
-| Большакова, «Українська мова», 2 клас, 2019, part 2, p. 84 | One sentence about a ginger cat on a sofa, then a question to each word. *Де?* gives the place. | Ask a question to each word | A cat asleep on a sofa |
-| О. Wallo, «Добра форма», 2022, chapters 4.1, 4.2 and 4.4 | Picture captions, then *в* and *на* on one envelope: money in it, an address on it. Then the endings, with *-у* after *-к*. *У саду* is to be memorised. | Choose *в* or *на* for a picture | An envelope with money and an address |
+| Большакова, «Українська мова та читання», 2 клас, 2019, part 2, p. 65 | A kitten in different places. The child tells where it is with small words (*в, у, на, під, між, над, за, біля, перед*), then writes it. | Write where the kitten is | One kitten, many places |
+| Большакова, «Українська мова та читання», 2 клас, 2019, part 2, p. 84 | One sentence about a ginger cat on a sofa, then a question to each word. *Де?* gives the place. | Ask a question to each word | A cat asleep on a sofa |
+| O. Wallo, «Добра форма», 2022, chapters 4.1, 4.2 and 4.4 | Picture captions, then *в* and *на* on one envelope: money in it, an address on it. Then the endings, with *-у* after *-к*. *У саду* is to be memorised. | Choose *в* or *на* for a picture | An envelope with money and an address |
 | Anna Ohoiko, ULP 2-66 | The endings by gender, then the words that take *-у* | Say where people are | A town with labels |
-| Понамарьова, «Українська мова», 4 клас, 2021, part 1, p. 46 | The endings of masculine words in this case, side by side | Sort words by ending | Two baskets for two endings |
+| Пономарьова, «Українська мова та читання», 4 клас, 2021, part 1, p. 46 | One rule compares the endings of masculine words in the dative and the locative. Only the locative also has *-і* (*-ї*). | Put the word in brackets into the right form in a proverb | Two baskets for two endings |
 
 **For the lesson:** hide a phone or a toy and ask *Де?* Answer with *на* or *в*. Give two endings only: *-і* (*на столі, на дивані, у селі*) and *-у* (*у саду, у парку, у будинку*).
 
@@ -396,18 +396,18 @@ Patterns: Большакова, 2 клас, part 2, p. 65 (where is the kitten);
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| під | preposition | under | use | A2 | СУМ-20 |
-| сад | noun m | garden; orchard | use | A1 | СУМ-20 |
-| парк | noun m | park | use | A1 | СУМ-20 |
-| підло́га | noun f | floor | use | A2 | СУМ-20 |
-| стіна́ | noun f | wall | use | A1 | СУМ-20 |
-| лежа́ти | verb impf | to lie; to be lying | use | A1 | СУМ-20 |
-| стоя́ти | verb impf | to stand | use | A1 | СУМ-20 |
-| мі́сце | noun n | place; seat | use | A1 | СУМ-20 |
-| по́руч | adverb | nearby; next to it | use | A2 | СУМ-20 |
-| над | preposition | above | understand | A2 | СУМ-20 |
-| куто́к | noun m | corner | understand | A2 | СУМ-20 |
-| ви́сіти | verb impf | to hang | understand | A2 | СУМ-20 |
+| під | preposition | under | use | A2 | СУМ-20 copy |
+| сад | noun m | garden; orchard | use | A1 | СУМ-20 copy |
+| парк | noun m | park | use | A1 | СУМ-20 copy |
+| підло́га | noun f | floor | use | A2 | СУМ-20 copy |
+| стіна́ | noun f | wall | use | A1 | СУМ-20 copy |
+| лежа́ти | verb impf | to lie; to be lying | use | A1 | СУМ-20 copy |
+| стоя́ти | verb impf | to stand | use | A1 | СУМ-20 copy |
+| мі́сце | noun n | place; seat | use | A1 | СУМ-20 copy |
+| по́руч | adverb | nearby; next to it | use | A2 | СУМ-20 copy |
+| над | preposition | above | understand | A2 | СУМ-20 copy |
+| куто́к | noun m | corner | understand | A2 | СУМ-20 copy |
+| ви́сіти | verb impf | to hang | understand | A2 | СУМ-20 copy |
 | і́грашка | noun f | toy | understand | A1 | ВТС |
 | да́лі | adverb | further; next | understand | A2 | ВТС |
 
@@ -436,7 +436,7 @@ Patterns: Большакова, 2 клас, part 2, p. 65 (where is the kitten);
 
 ### 6. A fact of Ukrainian life
 
-Олександрія, in the city of Біла Церква near Kyiv, is one of the largest and most beautiful parks in Ukraine. The poet Taras Shevchenko visited it. Another famous old park is Софіївка in the Cherkasy region. Source: Комаровська, «Мистецтво», 8 клас, 2025, p. 198.
+Олександрія, in the city of Біла Церква in the Kyiv region, is one of the largest and most beautiful parks in Ukraine. The poet Taras Shevchenko visited it. Another famous old park is Софіївка in the Cherkasy region. Source: Комаровська, «Мистецтво», 8 клас, 2025, p. 198.
 
 ## Lesson 41. On the kitchen shelf
 
@@ -446,8 +446,8 @@ Patterns: Большакова, 2 клас, part 2, p. 65 (where is the kitten);
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| О. Wallo, «Добра форма», 2022, chapter 4.3 | Feminine words with a place for each, then the words that change a sound before *-і* | Say where people are | A pharmacy, a library and a bus stop |
-| Кравцова, «Українська мова», 4 клас, 2021, part 1, p. 50 | Pairs of forms (*книжка — на книжці*), so that the child sees the new sound | Write the second word of the pair | Two cards joined by an arrow |
+| O. Wallo, «Добра форма», 2022, chapter 4.3 | Feminine words with a place for each, then the words that change a sound before *-і* | Say where people are | A pharmacy, a library and a bus stop |
+| Кравцова, «Українська мова та читання», 4 клас, 2021, part 1, p. 50 | Pairs of forms (*книжка — на книжці*), then a table of cases, so that the child finds where the sound changes | Write the letters that change in pairs | Two cards joined by an arrow |
 | Anna Ohoiko, FMU 1-42 | Every room comes with its place: *у квартирі, на кухні, у спальні* | Say where you eat, sleep and cook | Rooms with people in them |
 | Anna Ohoiko, ULP 2-45 | Six questions before listening. The speaker says what is on the table and what is on the shelf. | Listen and put the things in their places | A desk and a bookshelf |
 
@@ -501,21 +501,21 @@ Patterns: FMU 1-42 (rooms and places); lesson 40, dialogue 1.
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| поли́ця | noun f | shelf | use | A2 | СУМ-20 |
-| ча́йник | noun m | kettle; teapot | use | A2 | СУМ-20 |
-| кастру́ля | noun f | saucepan | use | A2 | СУМ-20 |
-| шука́ти | verb impf | to look for | use | A1 | СУМ-20 |
-| знайти́ | verb pf | to find | use | A1 | ВТС |
-| ба́чити | verb impf | to see | use | A1 | СУМ-20 |
-| бі́ля | preposition | near; beside | use | A1 | СУМ-20 |
-| між | preposition | between | use | A2 | СУМ-20 |
-| коро́бка | noun f | box | use | A2 | СУМ-20 |
+| поли́ця | noun f | shelf | use | A2 | СУМ-20 copy |
+| ча́йник | noun m | kettle; teapot | use | A2 | СУМ-20 copy |
+| кастру́ля | noun f | saucepan | use | A2 | СУМ-20 copy |
+| шука́ти | verb impf | to look for | use | A1 | СУМ-20 copy |
+| знайти́ | verb pf | to find | use | A1 | ВТС, under *знаходити* |
+| ба́чити | verb impf | to see | use | A1 | СУМ-20 copy |
+| бі́ля | preposition | near; beside | use | A1 | СУМ-20 copy |
+| між | preposition | between | use | A2 | СУМ-20 copy |
+| коро́бка | noun f | box | use | A2 | СУМ-20 copy |
 | їда́льня | noun f | dining room; canteen | use | A1 | ВТС |
 | ба́нка | noun f | jar; tin | understand | A2 | ULIF |
-| шухля́да | noun f | drawer | understand | — | СУМ-20 |
-| сковорі́дка | noun f | frying pan | understand | A2 | ВТС |
-| коридо́р | noun m | corridor; hall | understand | A2 | СУМ-20 |
-| ту́мбочка | noun f | bedside table | understand | A2 | СУМ-20 |
+| шухля́да | noun f | drawer | understand | — | СУМ-20 copy |
+| сковорі́дка | noun f | frying pan | understand | A2 | СУМ-20 copy |
+| коридо́р | noun m | corridor; hall | understand | A2 | СУМ-20 copy |
+| ту́мбочка | noun f | bedside table | understand | A2 | СУМ-20 copy |
 
 **Watch**
 
@@ -538,7 +538,7 @@ Patterns: FMU 1-42 (rooms and places); lesson 40, dialogue 1.
 | --- | --- | --- | --- |
 | FMU 1-42: rooms and their places | https://www.ukrainianlessons.com/fmu42/ | © Ukrainian Lessons, free to hear | 4:57 |
 | ULP 2-45: what is where in a room | https://www.ukrainianlessons.com/episode45/ | © Ukrainian Lessons, free to hear | 22:23 |
-| FMU 1-44: things in the home | https://www.ukrainianlessons.com/fmu44/ | © Ukrainian Lessons, free to hear | 4:48 |
+| FMU 1-44: cleaning things and other things for the home | https://www.ukrainianlessons.com/fmu44/ | © Ukrainian Lessons, free to hear | 4:48 |
 | «Добра форма», chapter 4.3: feminine words | https://opentext.ku.edu/dobraforma/chapter/4-3/ | CC BY-NC 4.0 | not known |
 
 ### 6. A fact of Ukrainian life
@@ -554,8 +554,8 @@ Bread has a place of honour in Ukraine. A school book says that Ukrainians have 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
 | Ukrainian Lessons, page «ЦЕЙ and ТОЙ», 2024 | Near is *цей*, further away is *той*. Then the forms, which work like adjectives. | Point at two things and compare them | Two trees, one near and one far |
-| Авраменко, «Українська мова», 6 клас, 2023, p. 176 | The section on pointing words as a group of pronouns. The table of cases comes later, on p. 187. | Find the words that point | An arrow to one thing among many |
-| Літвінова, «Українська мова», 6 клас, 2023, p. 272 | These words single out one thing from others like it | Choose one from a row and say which | A row of the same things |
+| Авраменко, Тищенко, «Українська мова», 6 клас, 2023, p. 176 (section by Тищенко) | A table of the groups of pronouns by meaning. The pointing words are one group. Their table of cases comes later, on p. 187. | Name the group of each pronoun | An arrow to one thing among many |
+| Літвінова, «Українська мова», 6 клас, 2023, p. 272 | These words single out one thing from others like it | The page has no task for these words. Our suggestion: choose one from a row and say which | A row of the same things |
 | Anna Ohoiko, ULP 1-31 | A dialogue in a shoe shop, with *ці туфлі* | Choose one of two pairs | A shop shelf |
 
 **For the lesson:** two chairs, one near and one far. The learner touches one and points at the other: *Цей новий, а той старий.* Then a shop, where the learner must choose.
@@ -608,19 +608,19 @@ Patterns: ULP 1-31 (choosing in a shop); lessons 31–32 (prices).
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
 | цей, ця, це, ці | pronoun | this; these | use | A1 | ВТС |
-| той, та, те, ті | pronoun | that; those | use | A1 | СУМ-20 |
-| нови́й | adjective | new | use | A1 | СУМ-20 |
+| той, та, те, ті | pronoun | that; those | use | A1 | СУМ-20 copy |
+| нови́й | adjective | new | use | A1 | СУМ-20 copy |
 | і́нший | pronoun | other; another | use | A2 | ВТС |
-| таки́й, така́, таке́, такі́ | pronoun | such; like this | use | A1 | СУМ-20 |
+| таки́й, така́, таке́, такі́ | pronoun | such; like this | use | A1 | СУМ-20 copy |
 | зру́чний | adjective | comfortable; convenient | use | A2 | ВТС |
-| важки́й | adjective | heavy; difficult | use | A2 | СУМ-20 |
-| легки́й | adjective | light; easy | use | A2 | СУМ-20 |
-| суча́сний | adjective | modern | use | A1 | СУМ-20 |
-| пога́ний | adjective | bad | use | A1 | СУМ-20 |
-| м'яки́й | adjective | soft | understand | A2 | ВТС |
-| про́стий | adjective | simple | understand | A2 | СУМ-20 |
-| широ́кий | adjective | wide | understand | A2 | СУМ-20 |
-| вузьки́й | adjective | narrow | understand | A2 | СУМ-20 |
+| важки́й | adjective | heavy; difficult | use | A2 | СУМ-20 copy |
+| легки́й | adjective | light; easy | use | A2 | СУМ-20 copy |
+| суча́сний | adjective | modern | use | A1 | СУМ-20 copy |
+| пога́ний | adjective | bad | use | A1 | СУМ-20 copy |
+| м'яки́й | adjective | soft | understand | A2 | СУМ-20 copy |
+| про́стий | adjective | simple | understand | A2 | СУМ-20 copy |
+| широ́кий | adjective | wide | understand | A2 | СУМ-20 copy |
+| вузьки́й | adjective | narrow | understand | A2 | СУМ-20 copy |
 | дерев'я́ний | adjective | wooden | understand | A2 | ВТС |
 
 **Watch**
@@ -644,7 +644,7 @@ Patterns: ULP 1-31 (choosing in a shop); lessons 31–32 (prices).
 
 ### 6. A fact of Ukrainian life
 
-Old village houses were built from what was near. In the steppe there was little wood, so people built clay houses, called *мазанки*. In the forest regions they built with logs. Architects use the clay method again today. Source: «Унікальні українські речі», p. 39.
+Two hundred years ago Ukrainians built houses from what was at hand: clay, straw and reeds. These clay houses are called *мазанки*. They were common in the steppe, where there was little wood. In the forest regions log houses were more common. Architects still use the clay method today. Source: Паславська, «Унікальні українські речі, що подолали час», 2024, pp. 39–40 [38–39].
 
 ## Lesson 43. My address
 
@@ -654,9 +654,9 @@ Old village houses were built from what was near. In the steppe there was little
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Большакова, «Українська мова», 2 клас, 2019, part 2, p. 33 | Street names with a capital letter, then the child's own address by a plan from country to flat, then the warning that an address is personal data | Say your address by the plan | A map that zooms in to one door |
-| Авраменко, «Українська мова», 7 клас, 2024, p. 171 [168] | What does the post need, and what does a pizza courier need? Then the envelope: sender on the left, receiver on the right, each line in its order. | Read a filled-in postal form | An envelope with two empty places |
-| Воронцова, «Інформатика», 4 клас, 2021, p. 144 | The steps of an emergency call. The address has the street, the building, the flat and the floor. | Follow the steps in order | A phone and a house |
+| Большакова, «Українська мова та читання», 2 клас, 2019, part 2, p. 33 | Street names with a capital letter, then the child's own address by a plan from country to flat, then the warning that an address is personal data | Write your address by the plan | A map that zooms in to one door |
+| Авраменко, Тищенко, «Українська мова», 7 клас, 2024, p. 171 [168] (section by Тищенко) | What does the post need, and what does a pizza courier need? Then the envelope: sender on the left, receiver on the right, each line in its order. | Read a filled-in postal form | An envelope with two empty places |
+| Воронцова, «Інформатика», 4 клас, 2021, p. 144 | The steps of an emergency call. The address has the street, the building, the flat and the floor. | Write the steps of a boy's way to school after the model | A phone and a house |
 | Anna Ohoiko, ULP 3-102 | A clinic asks for the address on the phone. The caller gives the street, the number and the flat. | Give an address when somebody asks | A phone call |
 
 **For the lesson:** build an address from big to small: *Україна, Львів, вулиця Франка, будинок 5, квартира 8*. Then fill in a form. On an envelope the order is different: the street comes first, then the city and the postcode. Tell the learner to use an invented address.
@@ -668,7 +668,7 @@ Old village houses were built from what was near. In the steppe there was little
 | 1 | Я живу́ на ву́лиці Франка́. | GRAC *живу на вулиці* |
 | 2 | Яка́ ва́ша адре́са? | GRAC *яка ваша адреса* |
 | 3 | Де ти живе́ш? | GRAC *де ти живеш* |
-| 4 | Ву́лиця Франка́, буди́нок п'ять, кварти́ра ві́сім. | GRAC *вулиці Франка*; Авраменко, 7 клас, p. 171 (order) |
+| 4 | Ву́лиця Франка́, буди́нок п'ять, кварти́ра ві́сім. | GRAC *вулиці Франка*; Авраменко, Тищенко, 7 клас, p. 171 [168] (order) |
 | 5 | Яки́й по́верх? | GRAC *який поверх* |
 | 6 | На́ша ву́лиця ти́ха. | GRAC *тиха вулиця* |
 | 7 | Ми живемо́ в це́нтрі. | GRAC *живемо в центрі* |
@@ -711,25 +711,25 @@ Patterns: Большакова, 2 клас, part 2, p. 33 (address by a plan); U
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
 | адре́са | noun f | address | use | A1 | ULIF |
-| ву́лиця | noun f | street | use | A1 | СУМ-20 |
-| по́верх | noun m | floor; storey | use | A1 | СУМ-20 |
+| ву́лиця | noun f | street | use | A1 | СУМ-20 copy |
+| по́верх | noun m | floor; storey | use | A1 | СУМ-20 copy |
 | лист | noun m | letter (that you send) | use | A1 | ULIF |
 | центр | noun m | centre | use | A1 | ULIF |
-| райо́н | noun m | district | use | A1 | СУМ-20 |
+| райо́н | noun m | district | use | A1 | СУМ-20 copy |
 | анке́та | noun f | form; questionnaire | use | A2 | СУМ-20 |
 | вік | noun m | age | use | A1 | ULIF |
-| конве́рт | noun m | envelope | use | A2 | СУМ-20 |
-| ти́хий | adjective | quiet | use | A2 | СУМ-20 |
-| стать | noun f | sex (on a form) | understand | A2 | СУМ-20 |
-| чолові́чий | adjective | male; men's | understand | A1 | СУМ-20 |
+| конве́рт | noun m | envelope | use | A2 | СУМ-20 copy |
+| ти́хий | adjective | quiet | use | A2 | СУМ-20 copy |
+| стать | noun f | sex (on a form) | understand | A2 | СУМ-20 copy |
+| чолові́чий | adjective | male; men's | understand | A1 | СУМ-20 copy |
 | жіно́чий | adjective | female; women's | understand | A1 | ВТС |
-| і́ндекс | noun m | postcode | understand | A2 | ВТС |
+| і́ндекс | noun m | postcode | understand | A2 | Авраменко, Тищенко, 7 клас, p. 171 [168] |
 | ко́рпус | noun m | block (of a building) | understand | — | ULIF |
 
 **Watch**
 
 - **Франка́**: ULIF gives this stress for the Ukrainian surname *Франко́*. The automatic stress tool shows *Фра́нка*, which belongs to another name. Check any computer voice here.
-- **адре́са** is the place. *А́дрес* is a written greeting, for example for a jubilee, as Авраменко explains on the same page.
+- **адре́са** is the place. *А́дрес* is a written greeting, for example for a jubilee, as Тищенко explains in the Grade 7 book, p. 171 [168].
 - **по́верх**: the answer on a form is a number. *First, second, third* come in lesson 51.
 - **ко́рпус** has no level in PULS. Show it only on the form.
 - *Номер телефону* and *двадцять років* are ready phrases.
@@ -750,7 +750,7 @@ Patterns: Большакова, 2 клас, part 2, p. 33 (address by a plan); U
 
 ### 6. A fact of Ukrainian life
 
-Kharkiv had a kind of postcode very early. In 1932 a system for marking letters was created there. It first used the numbers 1 to 10, later a number, a letter and a number. It was dropped when the Second World War began. In a school book today the postcode for a Kyiv address is 01001. Sources: Літвінова, «Українська мова», 6 клас, 2023, p. 106; Авраменко, «Українська мова», 7 клас, 2024, p. 171 [168].
+Kharkiv had a kind of postcode very early. In 1932 a system for marking letters was created there. It first used the numbers 1 to 10, later a number, a letter and a number. It was dropped when the Second World War began. In a school book today the postcode for a Kyiv address is 01001. Sources: Літвінова, «Українська мова», 6 клас, 2023, p. 106; Авраменко, Тищенко, «Українська мова», 7 клас, 2024, p. 171 [168].
 
 ## Lesson 44. Saturday at home
 
@@ -760,8 +760,8 @@ Kharkiv had a kind of postcode very early. In 1932 a system for marking letters 
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Морзе, «Я досліджую світ», 2 клас, 2019, pp. 103–104 | Who does what at home, with a proverb about keeping things clean. The next page shows how machines save time. | Tell who does what in your family | A family with a bucket and a broom |
-| Захарійчук, «Буквар», 1 клас, 2025, part 2, p. 53 [51] | A short text: a boy is alone at home and does the housework himself, one action after another | Retell what the boy does | A boy at the sink |
+| Морзе, «Я досліджую світ», 2 клас, 2019, part 2, pp. 103–104 | Who does what at home, with a saying about keeping things clean. The next page asks how machines save time. | Say what the children in the pictures do and what your own duties are | A family with a bucket and a broom |
+| Захарійчук, «Українська мова. Буквар», 1 клас, 2025, part 2, p. 53 [51] | A short text after Лариса Ніцой: a boy comes home after a long time away. His father has told him to live one day on his own. In the morning the boy makes his bed, puts a cup on the table and washes the dishes himself, and his father looks on and smiles. | Say if you agree with the father and if you try to do things yourself | A boy at the sink |
 | Авраменко, «Українська мова», 5 клас, 2022, p. 117 | The child reads two versions aloud and says which one is easier. The table of rules for *у — в* and *і — й* comes after that. | Read aloud and choose | Two speech bubbles |
 | Anna Ohoiko, ULP 6-213 | The idea of a melodious language, with pairs such as *він був у Києві* and *вона була в Одесі*, then a table of rules | Read the pairs aloud | A string of beads, vowel and consonant |
 | Anna Ohoiko, FMU 1-45 | Cleaning, one action after another, with *спочатку* | Say what you do first | A list on the fridge |
@@ -816,21 +816,21 @@ Patterns: FMU 1-45 (cleaning); ULP 6-213 (*у — в*).
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| ми́ти | verb impf | to wash | use | A1 | СУМ-20 |
-| по́суд | noun m | dishes; crockery | use | A1 | СУМ-20 |
-| прибира́ти | verb impf | to tidy up; to clean | use | A2 | СУМ-20 |
-| пра́ти | verb impf | to do the laundry | use | A2 | СУМ-20 |
-| чи́стий | adjective | clean | use | A2 | СУМ-20 |
-| брудни́й | adjective | dirty | use | A2 | СУМ-20 |
+| ми́ти | verb impf | to wash | use | A1 | СУМ-20 copy |
+| по́суд | noun m | dishes; crockery | use | A1 | СУМ-20 copy |
+| прибира́ти | verb impf | to tidy up; to clean | use | A2 | СУМ-20 copy |
+| пра́ти | verb impf | to do the laundry | use | A2 | СУМ-20 copy |
+| чи́стий | adjective | clean | use | A2 | СУМ-20 copy |
+| брудни́й | adjective | dirty | use | A2 | СУМ-20 copy |
 | допомага́ти | verb impf | to help | use | A1 | ВТС |
-| по́тім | adverb | then; afterwards | use | A1 | СУМ-20 |
-| споча́тку | adverb | first; at first | use | A1 | СУМ-20 |
-| вже, уже́ | adverb | already | use | A1 | СУМ-20 |
+| по́тім | adverb | then; afterwards | use | A1 | СУМ-20 copy |
+| споча́тку | adverb | first; at first | use | A1 | СУМ-20 copy |
+| вже, уже́ | adverb | already | use | A1 | СУМ-20 copy, under *уже* |
 | прасува́ти | verb impf | to iron | understand | B1 | ULIF |
-| смі́ття | noun n | rubbish | understand | A2 | СУМ-20 |
-| пилосо́с | noun m | vacuum cleaner | understand | A2 | СУМ-20 |
-| поря́док | noun m | order; tidiness | understand | A2 | СУМ-20 |
-| пра́льний | adjective | washing (machine) | understand | B1 | СУМ-20 |
+| смі́ття | noun n | rubbish | understand | A2 | СУМ-20 copy |
+| пилосо́с | noun m | vacuum cleaner | understand | A2 | СУМ-20 copy |
+| поря́док | noun m | order; tidiness | understand | A2 | СУМ-20 copy |
+| пра́льний | adjective | washing (machine) | understand | B1 | СУМ-20 copy |
 
 **Watch**
 
@@ -853,7 +853,7 @@ Patterns: FMU 1-45 (cleaning); ULP 6-213 (*у — в*).
 | Title | Address | Licence | Length |
 | --- | --- | --- | --- |
 | FMU 1-45: cleaning the home | https://www.ukrainianlessons.com/fmu45/ | © Ukrainian Lessons, free to hear | 6:54 |
-| FMU 1-44: things in the home and cleaning | https://www.ukrainianlessons.com/fmu44/ | © Ukrainian Lessons, free to hear | 4:48 |
+| FMU 1-44: cleaning things and other things for the home | https://www.ukrainianlessons.com/fmu44/ | © Ukrainian Lessons, free to hear | 4:48 |
 | ULP 6-213: the melody of Ukrainian, for the teacher: too hard for this level | https://www.ukrainianlessons.com/episode213/ | © Ukrainian Lessons, free to hear | 27:39 |
 
 ### 6. A fact of Ukrainian life
@@ -868,11 +868,11 @@ Ukrainians have a name for a very big clean: *генеральне прибир�
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Жаркова, «Я досліджую світ», 1 клас, 2024, part 2, p. 9 [6] | A tree, a bush and a herb with one plant for each: picture, name, then one difference | Say if the plant is a tree or a bush | A birch, a guelder rose and a nettle |
-| Жаркова, «Я досліджую світ», 1 клас, 2024, part 2, pp. 35–36 [32–33] | Pets and how to look after them, then the child's own pet | Show a photo of your pet and talk about it | A photo of a pet |
-| Большакова, «Українська мова», 2 клас, 2019, part 2, p. 28 | Pets and their names | Tell about a pet in order | A dog and a cat with name tags |
+| Жаркова, «Я досліджую світ», 1 клас, 2024, part 2, p. 9 [6] | A tree, a bush and a herb with one plant for each: picture, name, then one difference | Say how the plants differ and what they have in common | A birch, a guelder rose and a nettle |
+| Жаркова, «Я досліджую світ», 1 клас, 2024, part 2, pp. 35–36 [32–33] | Pets and how to look after them, then the child's own pet | Take a photo of your pet and show it to the class | A photo of a pet |
+| Большакова, «Українська мова та читання», 2 клас, 2019, part 2, p. 28 | Children's pets are described, and each name has a capital letter | Find whose pet it is, then write the animal and its name | A dog and a cat with name tags |
 | Anna Ohoiko, FMU 1-47 | *Сад* and *город* side by side, then what grows there: *ростуть* | Say what grows in your garden | A garden plan with trees and a vegetable bed |
-| Anna Ohoiko, ULP 2-44 | Two friends talk about a puppy and a cat, then the plural | Tell about your pet | A puppy and a kitten |
+| Anna Ohoiko, ULP 2-44 | The names of pets with their plurals, then two friends talk about a puppy and a cat, then the plural of the young animals (*кошеня → кошенята*) | Tell about your pet | A puppy and a kitten |
 
 **For the lesson:** show a photo of a garden with a dog in it. First ask *Що це?*, then *Де?*, so that lessons 40 and 41 come back. Then the learner shows a pet or a garden of their own.
 
@@ -927,20 +927,20 @@ Patterns: ULP 2-44 (pets); FMU 1-47 (garden).
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
 | де́рево | noun n | tree | use | A1 | ВТС |
-| кві́тка, plural кві́ти | noun f | flower; кві́ти = flowers | use | A1 | СУМ-20 |
+| кві́тка, plural кві́ти | noun f | flower; кві́ти = flowers | use | A1 | СУМ-20 copy |
 | соба́ка | noun m/f | dog | use | A1 | ULIF |
-| кі́шка | noun f | cat; female cat | use | A2 | СУМ-20 |
+| кі́шка | noun f | cat; female cat | use | A2 | СУМ-20 copy |
 | твари́на | noun f | animal | use | A1 | ULIF |
-| росли́на | noun f | plant | use | A2 | СУМ-20 |
-| трава́ | noun f | grass | use | A2 | СУМ-20 |
-| птах | noun m | bird | use | A1 | СУМ-20 |
-| рости́ | verb impf | to grow | use | A2 | СУМ-20 |
+| росли́на | noun f | plant | use | A2 | СУМ-20 copy |
+| трава́ | noun f | grass | use | A2 | СУМ-20 copy |
+| птах | noun m | bird | use | A1 | СУМ-20 copy |
+| рости́ | verb impf | to grow | use | A2 | СУМ-20 copy |
 | со́нце | noun n | sun | use | A1 | ULIF |
 | двір | noun m | yard; courtyard | use | B2 | ULIF |
-| кущ | noun m | bush | understand | B1 | СУМ-20 |
-| троя́нда | noun f | rose | understand | A2 | СУМ-20 |
+| кущ | noun m | bush | understand | B1 | СУМ-20 copy |
+| троя́нда | noun f | rose | understand | A2 | СУМ-20 copy |
 | горо́д | noun m | vegetable garden | understand | A2 | ULIF |
-| сади́ти | verb impf | to plant | understand | A2 | СУМ-20 |
+| сади́ти | verb impf | to plant | understand | A2 | СУМ-20 copy |
 | ла́вка | noun f | bench | understand | B1 | ULIF |
 
 **Watch**
@@ -976,10 +976,10 @@ Plants by the house have a meaning in Ukraine. The oak stands for strength, and 
 
 | Source | Order of steps | Typical task | Picture idea |
 | --- | --- | --- | --- |
-| Жаркова, «Я досліджую світ», 4 клас, 2021, part 1, pp. 31–32 | Rules for a guest, then rules for a host, with a tale about a fox and a crane and a proverb about visiting and welcoming | Act out a good visit | A fox and a crane at a table |
+| Жаркова, «Я досліджую світ», 4 клас, 2021, part 1, pp. 31–32 | Rules for a guest, then rules for a host, with a tale about a fox and a crane and a proverb about visiting and welcoming | Say which rules the fox and the crane broke | A fox and a crane at a table |
 | Anna Ohoiko, ULP 2-45 | Six questions before listening, then the whole home in one talk | Answer the questions, then give your own talk | A house with open rooms |
 | Anna Ohoiko, ULP 2-58 | Two questions before listening, then a phone call: one friend invites, the other asks when to come and what to bring | Invite a friend by phone | A phone and a door |
-| Большакова, «Українська мова», 2 клас, 2019, part 2, p. 28 | The words that put a story in order, such as *спочатку, потім, далі* | Tell the visit in order | Three numbered pictures |
+| Большакова, «Українська мова та читання», 2 клас, 2019, part 2, p. 28 | The words that put a story in order, such as *спочатку, потім, далі* | Tell a story from the pictures and the scheme | Three numbered pictures |
 
 **For the lesson:** one visit from the door to the garden. The learner is the host, shows the rooms, uses *цей* or *той* once, says where one thing is, and gives the address.
 
