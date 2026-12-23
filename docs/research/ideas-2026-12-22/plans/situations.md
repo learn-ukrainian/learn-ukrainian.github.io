@@ -1,131 +1,107 @@
 # Plan: Situations, Two lives, Dojo to lab
 
-Proposal: PR #14246, which holds three separate ideas. Status: plan for council review, then the operator's
-decision.
+Proposal: PR #14246, which holds three separate ideas. Approved to be built on 2026-12-23; corrected that day for the
+new A1+ course.
 
-**Recommendation: build Situations now, in Practice only. Build Dojo to lab as one small KubeDojo PR. Do not
-start Two lives yet.**
+**Result: none of the three conversations fits A1+ as written. With the wording below, all three do: «Кава» from
+lesson 35, «Лікар» from lesson 54, «Де зупинка?» from lesson 87.** Dojo to lab stays one small KubeDojo PR. Two lives
+waits.
 
-## 1. What the user gets
+## 1. What the learner gets
 
-### Situations
-
-The learner opens **«Ситуації»** in Practice and chooses **«Лікар»**. A picture shows a week with work bags on
-Monday and Thursday. The receptionist asks:
+**Situations.** The learner sees a picture of a week with work bags on Monday and Thursday. The receptionist asks:
 
 > — Добрий день! У понеділок о дев’ятій можна?
 
-The learner taps one of two full replies:
+The learner taps one of two full replies, «У середу можна?» or «У четвер можна?». Thursday clashes with the picture, so
+«У четвер я працюю.» appears and the learner tries again. Wednesday moves the conversation on.
 
-> — Добрий день! Я працюю. У середу можна?
->
-> — Добрий день! Я працюю. У четвер можна?
+There is no English inside a situation: not in the text, the buttons, the picture descriptions or the messages for
+screen readers.
 
-Thursday clashes with the picture, so the reminder **«У четвер я працюю.»** appears and the learner tries
-again. Wednesday moves the conversation on: **«У середу о другій є час.»** It ends with **«Записано. До
-побачення!»**
+**Dojo to lab.** After a missed question in KubeDojo's Daily Dojo, **Try it in a terminal** opens the exact step of the
+lesson exercise.
 
-**There is no English inside a situation** (operator decision). This covers text, buttons, picture
-descriptions and messages for screen readers.
+**Two lives.** Two biographies side by side at an event both people lived through. It waits until at least 12 published
+biographies give six supported pairs.
 
-### Dojo to lab
+## 2. What fits A1+, and what to change
 
-KubeDojo's Daily Dojo is in English. After missing a question about copying and moving files, the learner sees
-**Try it in a terminal**, which opens the exact step of the lesson exercise.
+Every word form of all six versions was checked, by the script described in
+[the first plan](first-true-line.md#3-how-to-repeat-the-check).
 
-### Two lives
+| Conversation | As written | What blocks it | Change | Then fits from |
+| --- | --- | --- | --- | ---: |
+| Кава | never | «карткою», «готівкою», «із собою»: this case is not taught. «Маленьку каву», «велику каву» come only at 90 | Order milk or no milk; name size and payment in the dictionary form, as the lesson 35 notes do for payment | **35** |
+| Лікар | never | «Записано» only | «Гаразд.» | **54** |
+| Де зупинка? | never | «направо», «наліво», «дістатися» are not in the list; «до готелю», «біля вокзалу», «автобуса» need a case that is not taught | «праворуч», «ліворуч»; «Де готель?»; answer the second question with a side | **87** |
 
-Two biographies side by side at an event both people lived through. This comes later.
+**New wording**
 
-## 2. Smallest first version
+| Кава (35) | Лікар (54) | Де зупинка? (87) |
+| --- | --- | --- |
+| — Добрий день! Що ви п’єте? | — Добрий день! У понеділок о дев’ятій можна? | — Добрий день! Де готель? |
+| — Каву з молоком, будь ласка. / Каву без молока, будь ласка. | — Добрий день! Я працюю. У середу можна? / У четвер можна? | — Добрий день! Ідіть прямо, потім ліворуч. / … потім праворуч. |
+| — Велика чи маленька? | — У середу о другій є час. | — А де зупинка? |
+| — Маленька, будь ласка. / Велика, будь ласка. | — У середу о першій. Дякую! / У середу о другій. Дякую! | — Ліворуч. / Праворуч. |
+| — Картка чи готівка? | — Гаразд. До побачення! | — Дякую! До побачення! |
+| — Картка. / Готівка. | | |
+| — Ось, будь ласка. До побачення! | | |
 
-- **Three conversations:** clinic, directions and coffee, each with two versions. Astra has already written
-  them and checked all 50 word forms.
-- **Its own page,** `/practice/situations/`, opened from a card in Practice.
-- **Required lessons shown as links** before the conversation starts. The proposal has learners tick off
-  finished lessons. Three conversations do not need that.
-- **A speaker button on each line,** using the device's Ukrainian voice. If the device has none, the button is
-  hidden. The text is always visible, so nobody is blocked.
+The reminders after a wrong reply follow the same pattern: «Так, праворуч.», «Ні, ліворуч вокзал.»
 
-**Later:** conversations inside lessons, lesson tick lists, recorded voices, more A1 topics, B1 and B2.
+- **«Де зупинка?» can open earlier.** «Готель» (87) and «вокзал» (84) hold it back. With two places taught before lesson
+  79, it opens at 79, where «зупинка» is taught.
+- «Картка» and «готівка» are words to understand in A1+, not to use. Tapping a reply asks for understanding only.
+- The new wording is mine. Astra wrote the original and should edit it; Neon reviews it.
 
-The proposal's first lesson embed is in `checkpoint-time-nature`, an accepted A1 module. It is frozen, so
-embedding should start with the new A1 edition instead.
+## 3. What must change before building
 
-**Two lives waits** until at least 12 published biographies give six supported pairs. Eight are published now,
-and the proposal found no shared exact year between them.
-
-## 3. Data it reads
-
-| Part | Data |
-| --- | --- |
-| Situations | Three YAML files from the proposal; six new pictures; progress in the learner's browser |
-| Dojo to lab | `src/data/daily/ztt-module-0.3.ts` and headings on the published lesson page |
-| Two lives, later | `site/src/data/bio/entries/*/entry.json` |
+1. **Take the new wording** and tie each conversation to an A1+ lesson number, not to modules of the old course.
+2. **No device voice.** The earlier plan offered the browser's voice. A1+ shows a play button only when there is a
+   recording, and does not record outside speakers. The first version has text and pictures. Sound comes with the
+   approved A1+ audio: scene, dialogue, key phrases.
+3. **Pictures: Astra makes them, as WebP,** the format the site already uses in `site/public/images/`. Astra keeps the
+   prompt and teaching notes beside the data file. Three conversations in two versions make six pictures. Coffee now
+   shows milk or no milk instead of a cup to take away.
+4. **Not in the exam track.** The card moves from `CoursesTrack.tsx`, which is "Courses & Exams", to
+   `VocabularyTrack.tsx`. A test fails if a situation appears beside the ЗНО / НМТ decks.
+5. **The title «Ситуації» is not an A1+ word.** Add it to the course as a page title, or let the picture and the title
+   of the conversation lead.
+6. **Page and buttons say «ви»,** as the conversations already do.
 
 ## 4. Work slices
 
 | PR | Files | Builder | Reviewer |
 | --- | --- | --- | --- |
-| 1. Conversations and checker | `site/src/data/situations/{clinic,route,coffee}.yaml`, `site/src/lib/situations.ts` (format and checks), one unit test | Opus 5.6 for code; Ukrainian text by Astra, unchanged | Neon |
-| 2. Pictures | Six images in `site/public/images/situations/` | Astra (art) | Neon |
-| 3. Player and page | `site/src/components/practice/SituationPlayer.tsx`, `site/src/pages/practice/situations.astro`, one card in `site/src/components/practice/CoursesTrack.tsx`, unit and browser tests | Opus 5.6 | Neon |
+| 1. Conversations and checker | `site/src/data/situations/{clinic,route,coffee}.yaml`, `site/src/lib/situations.ts`, one unit test | Opus 5.6 for code, Astra for Ukrainian | Neon |
+| 2. Pictures | Six WebP images in `site/public/images/situations/` | Astra | Neon |
+| 3. Player and page | `site/src/components/practice/SituationPlayer.tsx`, `site/src/pages/practice/situations.astro`, one card in `VocabularyTrack.tsx`, tests | Opus 5.6 | Neon |
 | 4. Dojo to lab (kube-dojo) | `src/data/daily/types.ts`, `src/data/daily/ztt-module-0.3.ts`, `src/scripts/daily-player.ts`, `tests/daily-e2e.mjs` | Opus 5.6 | Neon |
-| Later. Lesson embed | `scripts/pipeline/config_tables.py`, `scripts/generate_mdx/core.py` | Opus 5.6 | Neon |
+| Later. In lessons | One conversation at the end of its A1+ lesson | Opus 5.6 | Neon |
 
-The player gets its own component because `LexiconPractice.tsx` already has 6,677 lines. In PR 4 the author
-writes one link by hand in the pack. The proposal's skill matching is worth building only if the link proves
-useful.
+PRs 1 to 3 take about 9 worker-hours, PR 4 about 2, without reviews. Accepted lessons of the old course stay unchanged.
 
 ## 5. Acceptance tests
 
-**PR 1:** the build fails on a missing next step, an ending nobody can reach, a loop other than "try again", a
-word form not in the required lessons, or any Latin letter in text the learner sees or hears.
+- **PR 1:** the build fails on a missing next step, an ending nobody can reach, a loop other than "try again", or Latin
+  letters in the text. `a1_line_fit.py` gives a lesson no later than the one the conversation is tied to.
+- **PR 2:** a reviewer who sees only the picture and the question can pick the right reply.
+- **PR 3:** the tapped reply's ID is compared with the script; no model takes part. A test plays every path of all six
+  versions. A wrong reply keeps the picture and allows another try. No English anywhere, screen reader labels included.
+  No play button without a recording. It works at 390 and 1,366 pixels, and with storage blocked.
+- **PR 4:** the link appears only after a miss, never during an open closed-book review, and changes no score.
 
-**PR 2:** each picture shows exactly the days, places or items in its teaching notes. A reviewer who sees only
-the picture and the question can pick the right reply.
+## 6. Points from the council reader
 
-**PR 3**
-- **Answers are checked by rule:** the tapped reply's ID is compared with the script. No model takes part.
-- A test plays every path through all six versions to the end.
-- A wrong reply keeps the picture, shows the reminder and allows another try. The score counts only first
-  attempts.
-- A test reads the whole player, including labels for screen readers, and fails on any English, even when the
-  site is set to English.
-- Leaving and coming back resumes at the same turn. With storage blocked, the conversation still works.
-- At 390 and 1,366 pixels wide, picture, question and replies fit without sideways scrolling, and buttons are
-  at least 44 pixels high.
-- With no Ukrainian voice, no dead speaker button appears.
+| Point | Settled |
+| --- | --- |
+| Say who makes the pictures and in which format | Astra, six WebP images; see section 3. |
+| Keep A1 dialogues out of the exam track | The card is in the vocabulary track, and a test keeps it there. |
 
-**PR 4:** the link appears only after a miss and never while a closed-book review is still open. It opens an
-existing heading. Following it changes no score or review date. Checked on phone and desktop.
+## 7. Risks and decisions
 
-## 6. Effort
-
-| Work | Worker-hours | Pool |
-| --- | ---: | --- |
-| PR 1 | 2 | Claude b |
-| PR 2 | 3 | Codex (Astra) |
-| PR 3 | 4 | Claude b |
-| Reviews | 1 to 2 | Gemini (Neon) |
-| PR 4 | 2 | Claude b |
-
-Situations alone (PRs 1 to 3) is about 9 worker-hours before reviews.
-
-## 7. Dependencies, risks and decisions
-
-- **The picture carries the meaning.** If it is unclear, the exercise is unfair. That is why PR 2 is tested
-  before the player is finished.
-- **Device voices differ in quality.** Recordings are better but need speakers. Text on screen keeps the first
-  version usable either way.
-- **Tapping a reply is not speaking.** We should promise practice in understanding and choosing, no more.
-- **Daily Dojo has no visitor statistics by design.** Only a trial with learners can show whether PR 4 helps.
-
-**Operator decides:** the first voice (I recommend the device's own); first publication of the page; later, any
-lesson embed.
-
-## 8. Proposed slot
-
-Situations comes third of the four ideas, after A1 has its workers, because it needs Astra's time for the
-pictures and A1 content needs Astra too. Dojo to lab can go into the KubeDojo lane whenever a worker is free.
-Two lives waits for more biographies.
+- **The picture carries the meaning.** If it is unclear, the exercise is unfair. So PR 2 is tested before the player is
+  finished.
+- **Tapping a reply is not speaking.** We promise practice in understanding and choosing, no more.
+- **Operator decides:** first publication of the page; later, conversations inside lessons.

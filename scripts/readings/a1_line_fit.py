@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Find the first A1+ lesson after which a learner has met every word and every ending of a text.
+
+    .venv/bin/python scripts/readings/a1_line_fit.py --words plans/a1-course/words.tsv \\
+        --vesum data/vesum.db docs/research/ideas-2026-12-22/plans/a1-texts.yaml
+
+Read-only. Prints one Markdown table per group of texts; --forms adds the lesson of every word form. Exit 0: every text was measured (a text that never fits is a
+result, not an error). Exit 1: a form is not in VESUM, or a form has several readings that would change
+the result and the texts file does not say which one is meant. The script never guesses a reading.
+
+A word counts from the later of three lessons: its letters, its dictionary word, its ending. A phrase that
+the course teaches whole («будь ласка») counts from the lesson of the phrase. Endings come from ENDINGS
+below, not from the word list, so read ENDINGS again when the outline changes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import sqlite3
+import sys
+from pathlib import Path
+from typing import NamedTuple
+
+import yaml
+
+NEVER = 999
+MOST = 8  # untaught forms named in the table
+LETTERS = ("маотук", "ніесцл", "привхд", "бзгйяь", "юєїчшж", "щфґ")  # new letters of lessons 1-6
+VOWELS = "аеиіоуєїюяйь"
+WORD = re.compile(r"[а-яіїєґ]+(?:['-][а-яіїєґ]+)*", re.I)
+CLEAN = str.maketrans({"’": "'", "ʼ": "'", "\u0301": None})
+
+# Lesson of each ending. Units 1-8: source packs unit-01 to unit-08. Units 9-14 have no pack yet, so those
+# lessons (marked *) are read off the example sentence of the lesson in lessons.tsv. A form that is not
+# here is taught only in ready phrases: most genitives and instrumentals, noun datives, plural oblique
+# cases, participles, «читатиму», «ходімо».
+ENDINGS = {
+    "infinitive": 16, "present -є, -ють": 24, "present -ить, -ять": 48, "present могти, хотіти": 54,
+    "present with -ся": 49, "command": 62, "past бути": 65, "past": 66, "past with -ся": 67, "past, finished": 72,
+    "future бути": 60, "future, finished": 88,  # *88 Я зможу приїхати
+    "plural": 30, "plural, root changes": 38, "calling form": 25, "object": 29, "object, person": 59,
+    "place -і, -у": 40, "place, feminine": 41, "place, consonant changes": 80,  # *80 у новій бібліотеці
+    "мене, тебе, нас, вас": 59, "мені, тобі, нам, вам": 21,
+    "adjective": 22, "adjective plural": 39, "adjective calling form": 25,
+    "adjective object, feminine": 90, "adjective place": 80,  # *90 гарну церкву, *80 в новій бібліотеці
+    "hour": 52, "from a country": 11, "to a city": 84, "for a person": 98,  # *84 до Львова, *98 для Олени
+}  # fmt: skip
+EARLY = {("любити", "present -ить, -ять"): 28, ("їсти", "present -ить, -ять"): 29}  # taught before their group
+# Ready phrases of the source packs that the word list does not print.
+PHRASES = {"у мене": 20, "у тебе": 20, "у нього": 20, "у неї": 20, "йому": 21, "їй": 21,
+           "його звати": 10, "її звати": 10, "з молоком": 27, "без молока": 27, "без цукру": 27, "зі мною": 63, "з тобою": 63}  # fmt: skip
+CLASSES = {"noun": "noun", "verb": "verb", "adjective": "adj", "ordinal": "adj", "numeral": "numr adj adv", "pronoun": "noun adj part",
+           "adverb": "adv", "preposition": "prep", "conjunction": "conj", "particle": "part", "interjection": "intj part",
+           "predicative": "noninfl adv", "pos": "adj"}  # fmt: skip
+
+
+class Reading(NamedTuple):
+    lesson: int
+    lemma: str
+    tags: str
+    why: str
+
+
+def clean(text: str) -> str:
+    return text.translate(CLEAN)
+
+
+def tokens(text: str) -> list[str]:
+    return WORD.findall(clean(text))
+
+
+def letters_lesson(form: str) -> int:
+    return max((n for n, new in enumerate(LETTERS, 1) if set(form.lower()) & set(new)), default=1)
+
+
+class Course:
+    """What the word list teaches: dictionary words, exact forms and whole phrases, each with its lesson."""
+
+    def __init__(self, words_tsv: Path, vesum: Path) -> None:
+        self.db = sqlite3.connect(f"file:{vesum.resolve()}?mode=ro&immutable=1", uri=True)
+        self.lemmas: dict[tuple[str, str], int] = {}
+        self.forms: dict[str, int] = {}
+        self.phrases = {tuple(p.split()): n for p, n in PHRASES.items()}
+        with words_tsv.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE):
+                self._add(row)
+
+    def _add(self, row: dict[str, str]) -> None:
+        lesson, kinds = int(row["lesson"]), CLASSES.get(row["pos"].split()[0], "").split()
+        also = [w for w in clean(row["also"]).lower().split(", ") if w]
+        shown = [clean(w).lower() for w in (row["word"], row["lemma"].split("#")[0])]
+        for word in {*shown, *also}:
+            for kind in kinds:
+                self._keep(self.lemmas, (word, kind), lesson)
+        for form in [shown[0], *also]:
+            self._keep(self.forms, form, lesson)
+        texts = [row["word"], *re.findall(r"[А-Яа-яІіЇїЄєҐґ’' ]{2,}", row["english"])]
+        for text in texts if row["pos"] == "phrase" else texts[1:]:
+            if phrase := tuple(w.lower() for w in tokens(text)):
+                self._keep(self.phrases, phrase, lesson)
+
+    @staticmethod
+    def _keep(table: dict, key: object, lesson: int) -> None:
+        table[key] = min(lesson, table.get(key, NEVER))
+
+    def readings(self, form: str, before: str) -> list[Reading]:
+        """Every VESUM reading of a form, with the lesson from which the learner knows it."""
+        low, out = form.lower(), set()
+        for spelling in {form, low}:
+            for lemma, tags in self.db.execute("select lemma, tags from forms where word_form = ?", (spelling,)):
+                name = "prop" in tags.split(":")
+                if name and spelling == low:
+                    continue
+                word = self.lemmas.get(
+                    (clean(lemma).lower(), tags.split(":")[0]), letters_lesson(form) if name else NEVER
+                )
+                ending = self.ending(low, lemma, tags, before)
+                lesson = ENDINGS.get(ending, NEVER) if ending else 1
+                lesson = EARLY.get((lemma, ending), lesson)
+                if low in self.forms and ending in ("plural", "plural, root changes", "adjective plural", "adjective"):
+                    lesson = min(lesson, self.forms[low])  # the list prints this very form (друзі, сині, моя)
+                why = "word is not in the list" if word == NEVER else (ending or "word") if lesson >= word else "word"
+                out.add(Reading(max(word, lesson, letters_lesson(form)), lemma, tags, why))
+        return sorted(self._usual(out))
+
+    @staticmethod
+    def _usual(found: set[Reading]) -> set[Reading]:
+        """Drop readings that cannot be meant here: rare ones, a calling form that looks like the plain
+        form, and an untaught particle or interjection beside a taught reading of the same word."""
+        found = {r for r in found if not {"arch", "rare", "vulg", "slang", "short"} & set(r.tags.split(":"))} or found
+        plain = {(r.lemma, "p" in r.tags.split(":")) for r in found if "v_naz" in r.tags}
+        taught = {r.lemma for r in found if r.lesson < NEVER}
+        return {
+            r
+            for r in found
+            if not ("v_kly" in r.tags and (r.lemma, "p" in r.tags.split(":")) in plain)
+            and not (r.lesson == NEVER and r.lemma in taught and r.tags.split(":")[0] in ("part", "intj"))
+        }
+
+    def ending(self, form: str, lemma: str, tags: str, before: str) -> str:
+        """Name of the ending in ENDINGS; '' when the dictionary form itself is meant."""
+        t = set(tags.split(":"))
+        kind, case = tags.split(":")[0], next((x for x in t if x.startswith("v_")), "")
+        if kind == "verb":
+            return self._verb(lemma, t)
+        if kind == "noun":
+            return self._pronoun(lemma, case, t) if "pron" in t else self._noun(form, lemma, case, t, before)
+        if kind == "adj" and "nv" not in t:
+            return "hour" if "numr" in t and case == "v_mis" and before in ("о", "об") else self._adjective(case, t)
+        if kind == "numr" and case not in ("v_naz", "v_zna"):
+            return "numeral in another case"
+        return "gerund" if kind == "advp" else ""
+
+    def _verb(self, lemma: str, t: set[str]) -> str:
+        if "inf" in t:
+            return "infinitive"
+        if "impr" in t:
+            return "command" if "2" in t else "«ходімо», «ходім»"
+        if "past" in t:
+            return (
+                "past бути"
+                if lemma == "бути"
+                else "past, finished"
+                if "perf" in t
+                else "past with -ся"
+                if "rev" in t
+                else "past"
+            )
+        if "futr" in t:
+            return "future бути" if lemma == "бути" else "future, finished" if "perf" in t else "future «читатиму»"
+        if "pres" not in t:
+            return "form in -но, -то"
+        if lemma == "бути":
+            return ""
+        if "rev" in t:
+            return "present with -ся"
+        if lemma in ("могти", "хотіти"):
+            return "present могти, хотіти"
+        third = self.db.execute(
+            "select word_form from forms where lemma = ? and tags like '%:pres:s:3%'", (lemma,)
+        ).fetchall()
+        return "present -ить, -ять" if any(f.endswith("ть") for (f,) in third) else "present -є, -ють"
+
+    @staticmethod
+    def _pronoun(lemma: str, case: str, t: set[str]) -> str:
+        if case == "v_naz" or (case == "v_zna" and "inanim" in t):
+            return ""
+        if t & {"1", "2"} and case in ("v_zna", "v_dav"):
+            return "мене, тебе, нас, вас" if case == "v_zna" else "мені, тобі, нам, вам"
+        return f"pronoun «{lemma}» in another case"
+
+    @staticmethod
+    def _noun(form: str, lemma: str, case: str, t: set[str], before: str) -> str:
+        stem = lemma.lower().rstrip(VOWELS)
+        plural = "" if "ns" in t else "plural" if form.startswith(stem) else "plural, root changes"
+        person = "anim" in t
+        if "p" in t:
+            return plural if case in ("v_naz", "v_kly") or (case == "v_zna" and not person) else f"plural noun, {case}"
+        if case == "v_zna":
+            return "object, person" if person and "m" in t else "object"
+        if case == "v_mis":
+            if not form.startswith(stem):
+                return "place, consonant changes"
+            return "place, feminine" if "f" in t else "place -і, -у"
+        if case == "v_rod":
+            if "geo" in t and before in ("з", "із", "зі"):
+                return "from a country"
+            if "geo" in t and before == "до":
+                return "to a city"
+            if person and before == "для":
+                return "for a person"
+        return {"v_naz": "", "v_kly": "calling form"}.get(case, f"noun, {case}")
+
+    @staticmethod
+    def _adjective(case: str, t: set[str]) -> str:
+        own = bool(t & {"pron", "numr"})  # мій, цей, перший: the list has their forms
+        if "p" in t:
+            return "adjective plural" if case in ("v_naz", "v_kly") or "rinanim" in t else f"plural adjective, {case}"
+        if case == "v_naz" or (case == "v_zna" and ("n" in t or "rinanim" in t)):
+            return "" if own else "adjective"
+        return {"v_kly": "adjective calling form", "v_mis": "adjective place"}.get(
+            case, "adjective object, feminine" if case == "v_zna" and "f" in t else f"adjective, {case}"
+        )
+
+    def in_phrase(self, words: list[str]) -> list[tuple[int, str]]:
+        """For each word, the earliest whole phrase around it that the course teaches: (lesson, phrase)."""
+        low, out = [w.lower() for w in words], [(NEVER, "")] * len(words)
+        for start in range(len(low)):
+            for end in range(start + 1, len(low) + 1):
+                if lesson := self.phrases.get(tuple(low[start:end])):
+                    for i in range(start, end):
+                        out[i] = min(out[i], (lesson, " ".join(low[start:end])))
+        return out
+
+
+class Word(NamedTuple):
+    form: str
+    options: list[Reading]
+
+
+def measure(course: Course, text: str, read: dict[str, str]) -> list[Word]:
+    """All readings of each word that the texts file leaves open."""
+    words, out = tokens(text), []
+    for i, ((lesson, phrase), form) in enumerate(zip(course.in_phrase(words), words, strict=True)):
+        options = course.readings(form, words[i - 1].lower() if i else "")
+        lemma, _, tag = read.get(form.lower(), "").partition("|")
+        if lemma == "absent" and not options:
+            options = [Reading(NEVER, form, "", "not in VESUM")]
+        elif lemma:
+            options = [r for r in options if clean(r.lemma) == clean(lemma) and tag in r.tags]
+        phrase_lesson = max(lesson, letters_lesson(form))
+        if lesson < NEVER and phrase_lesson <= min((r.lesson for r in options), default=NEVER):
+            options = [Reading(phrase_lesson, phrase, "phrase", "ready phrase")]
+        out.append(Word(form, options))
+    return out
+
+
+def summary(words: list[Word], grammar: dict | None = None) -> tuple[int, str, list[str]]:
+    """(lesson, what decides it, problems). A problem is an unknown form or an open reading that matters."""
+    problems = [f"{w.form}: not in VESUM, or not with the reading named" for w in words if not w.options]
+    known = {w.form.lower(): w for w in words if w.options}
+    first = {form: min(w.options) for form, w in known.items()}
+    lesson = max((r.lesson for r in first.values()), default=1)
+    for form, w in known.items():
+        if max(r.lesson for r in w.options) > lesson:
+            readings = sorted({f"{r.lemma}|{r.tags} = {r.lesson}" for r in w.options})
+            problems.append(f"{form}: say which reading is meant: " + "; ".join(readings))
+    last = [f"{form} ({r.why})" for form, r in first.items() if r.lesson == lesson]
+    if lesson == NEVER:
+        shown = "; ".join(last[:MOST]) + ("; …" if len(last) > MOST else "")
+        return lesson, f"not taught, {len(last)} of {len(first)} forms: {shown}", problems
+    if grammar and (needed := grammar["lesson"] or NEVER) > lesson:
+        return needed, grammar["why"], problems
+    return lesson, "; ".join(last), problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(
+        "texts", type=Path, help="YAML: groups of texts, each with id, text, and optionally read and grammar"
+    )
+    parser.add_argument(
+        "--words", type=Path, default=Path("plans/a1-course/words.tsv"), help="word list of the A1+ course"
+    )
+    parser.add_argument("--vesum", type=Path, default=Path("data/vesum.db"), help="VESUM database")
+    parser.add_argument("--forms", action="store_true", help="also list every word form with its lesson")
+    args = parser.parse_args(argv)
+    for path in (args.texts, args.words, args.vesum):
+        if not path.is_file():
+            parser.error(f"no such file: {path}")
+    data = yaml.safe_load(args.texts.read_text(encoding="utf-8"))
+    course, failed = Course(args.words, args.vesum), False
+    for group, items in data["groups"].items():
+        print(f"\n## {group}\n\n| Text | First lesson | What decides it |\n| --- | --- | --- |")
+        for item in items:
+            words = measure(course, item["text"], {**data.get("read", {}), **item.get("read", {})})
+            lesson, why, problems = summary(words, item.get("grammar"))
+            shown = "unclear" if problems else "never" if lesson == NEVER else lesson
+            print(f"| {item['id']} | {shown} | {why} |")
+            if args.forms:
+                forms = {w.form.lower(): min(w.options).lesson for w in words if w.options}
+                listed = sorted(forms.items(), key=lambda pair: (pair[1], pair[0]))
+                print(f"| … | | {', '.join(f'{f} {"never" if n == NEVER else n}' for f, n in listed)} |")
+            for problem in problems:
+                failed = True
+                print(f"{item['id']}: {problem}", file=sys.stderr)
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

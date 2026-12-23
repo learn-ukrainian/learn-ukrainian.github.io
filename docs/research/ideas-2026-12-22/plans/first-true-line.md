@@ -1,113 +1,137 @@
 # Plan: The first true line
 
-Proposal: PR #14243. Status: plan for council review, then the operator's decision.
+Proposal: PR #14243. **First of the four ideas.** Approved to be built on 2026-12-23 and corrected that day for the
+new A1+ course (114 lessons in 14 units, word list in PR #14263).
 
-**Recommendation: build one page of approved lines first. Leave biographies and lessons unchanged until the
-page works.** The proposal wanted to start on biography pages. Those pages are accepted and frozen, and only
-three of the eight published people (Franko, Skovoroda, Stus) have a line in the chosen set.
+**Result: 27 real lines fit A1+, at least one in every unit, from lesson 4 on.** Of the 17 A1 lines in the proposal,
+12 fit and 5 do not. 15 lines are new. All 27 still need a Ukrainian review and a person's approval.
 
-## 1. What the user gets
+## 1. What the learner gets
 
-A page called **«Що я вже можу читати?»** The learner chooses a level and sees real lines by Ukrainian
-writers, with nothing simplified:
+At the end of an A1+ lesson, after the last exercise, one real line by a Ukrainian writer:
 
 > **А Дніпро — це наш батько.**
 > Богдан Лепкий · «З-під Полтави до Бендер»
->
-> *Ти знаєш тут кожне слово.*
 
-Tapping a word shows its stress, its dictionary form and a Word Atlas link if that page exists. At A1,
-**«Перевір себе»** reveals a short English version. From A2 there is no English. Nothing is graded.
+Nothing is simplified and nothing is graded. Every word and every ending has been taught, so the line needs no
+translation. A lesson without a good line shows none.
 
-## 2. Smallest first version
+## 2. Which lines fit, and from which lesson
 
-- The page, with the lines that pass every check below. That is at most 29 of the 30: Skovoroda's line waits
-  until we can name its translator.
-- Lines are grouped by **level**, not by lesson.
-- The chosen level is stored in the browser. No account is needed.
+"Lesson" is the first lesson after which every word **form** is taught, not only the dictionary word.
 
-**Why level and not lesson.** The proposal's lesson numbers follow the new A1 edition. That edition has 55
-positions and no built lessons (`site/src/data/arc-a1.json`). Visitors use the older course at `/a1-v1/`. I
-looked for each word of the 17 A1 lines anywhere in that course:
+**From the proposal: 12 fit**
 
-| Result | Lines |
-| --- | ---: |
-| Every word form appears | 9 |
-| At least one form is missing | 8 |
+| Lesson | Line | Writer |
+| ---: | --- | --- |
+| 4 | І я — це ти. | Вінграновський |
+| 19 | А Дніпро — це наш батько. | Лепкий |
+| 20 | Як мало треба, як багато можна... | Плужник |
+| 56 | Наша пісня ще живе! | Франко |
+| 60 | Мабуть, мій дім не тут. | Антонич |
+| 65 | Чудова українська ніч. | Підмогильний |
+| 65 | І були три брати. | Нестор, переклад Яременка |
+| 70 | Я люблю осінь. | Кобилянська |
+| 91 | Земля — мати, вона нас любить... | Грінченко |
+| 91 | І буде правда на землі. | Шевченко |
+| 94 | Моє старе пальто, скажи про все. | Стус |
+| 109 | Щастя, а де ти живеш? | Сковорода (waits until we can name the translator) |
 
-Missing forms include «мабуть», «вперше», «щастя» and «пам'ятаю». For those eight lines, «Ти знаєш тут кожне
-слово» would be untrue today. They move to the first level where the claim holds, or wait for the new A1.
+**From the proposal: 5 never fit**
 
-**Later:** lines on biography pages, one line at the end of each new A1 lesson, lines beside history lessons,
-lesson numbers, a button that sends words to Practice, more than 30 lines.
+| Line | Not in the A1+ word list |
+| --- | --- |
+| Я вперше в житті люблю. (Костенко) | вперше |
+| Ціле море у небі і ціле небо у морі. (Коцюбинський) | цілий |
+| Щасливий, хто сни має милі! (Леся Українка) | милий |
+| Я Ваші очі пам'ятаю, / Як музику, як спів. (Тичина) | спів; «як» in the sense "like" |
+| Сиджу і слухаю, як народжується вітер. (Тютюнник) | народжуватися |
 
-## 3. Data it reads
+They move to A2. For each of them except Tychyna's, one more word in the list would be enough. That is an option for the
+owner of the word list, not a request.
 
-| Data | Where | When |
-| --- | --- | --- |
-| Literary passages | `literary_texts` in `data/sources.db` | When lines are checked |
-| Word forms and stress | `data/vesum.db`; ULIF tables in `data/sources.db` | When lines are checked |
-| What the published course teaches | `curriculum/l2-uk-en/<level>/`, `curriculum.yaml` | When lines are checked |
-| Approved lines | New file `site/src/data/first-lines.json` | When the site is built |
+**New: 15 lines, at least one for each unit**
 
-The databases are not in Git, so CI cannot repeat the source check. The worker runs it where the databases
-are and puts the result in the PR. CI checks the approved file itself.
+| Unit | Lesson | Line | Who speaks, and when | Source and passage in `literary_texts` |
+| ---: | ---: | --- | --- | --- |
+| 1 | 4 | Де вона — там і я. | The narrator, charmed for one day by a woman on an island | Коцюбинський, «На острові», `3c9273a1_c0014` |
+| 2 | 11 | А звідки ти? | A boy asks somebody hidden in his mitten | Калинець, «Пан Ніхто», `3c7eba96_c0001` |
+| 3 | 25 | Моя бабусю, старша моя мамо! | The poet to a grandmother who has died | Костенко, «Старесенька, іде по тій дорозі...», `c71bb22b_c0000` |
+| 4 | 29 | Як я люблю музику! | A comic priest's wife begs her husband for piano lessons | Нечуй-Левицький, «Старосвітські батюшки та матушки», `27d4d02a_c0274` |
+| 4 | 34 | на сніданок, на обід і на вечерю | Prince Ihor, escaping from captivity, hunts geese and swans | «Слово о полку Ігоревім», переклад Махновця, `b83a6c11_c0021` |
+| 5 | 45 | Росте Антонич, і росте трава, | The poet about himself in spring | Антонич, «Весна», `151da3c2_c0010` |
+| 6 | 49 | Мати спить і дитина маленька. | The narrator sees a mother asleep by her son's cradle | Леся Українка, «В дитячому крузі», `87a36224_c0000` |
+| 7 | 62 | Іду, іду, чекай мене в саду! | A marble woman, come alive, calls to the sculptor she loves | Костенко, «Сніг у Флоренції», `c9a893a3_c0015` |
+| 8 | 70 | Мамо, іде вже зима | A child to its mother | Леся Українка, «В дитячому крузі», `87a36224_c0002` |
+| 9 | 80 | Рідна мова в рідній школі! | The poet calls for schools in Ukrainian | Олесь, «Рідна мова в рідній школі!..», `ce839e1b_c0000` |
+| 10 | 86 | Швидко, швидко летить поїзд! | The narrator; Sofiia is travelling by train | Леся Українка, «Жаль», `a4958532_c0029` |
+| 11 | 98 | Дніпро — дорога срібна. | The narrator; a Greek sails up the Dnipro | Костенко, «Скіфська одіссея», `84931586_c0015` |
+| 12 | 102 | Фортеця спить, і сни її сумні. | Khmelnytsky at night in an old fortress, after the defeat | Костенко, «Берестечко», `e2fabdd6_c0057` |
+| 13 | 109 | Але любов — це робота! | The poet to children living in the Kharkiv metro during the war | Жадан, «Метро», `356fb0cd_c0000` |
+| 14 | 112 | Вибрати не можна тільки Батьківщину. | A mother to her small son | Симоненко, «Лебеді материнства», `14ae3f8d_c0000` |
 
-## 4. Work slices
+No unit is empty. The verse lines of lessons 34, 45, 49 and 70 are each cut from a longer sentence. Units 1 to 8 rest on
+written lesson notes. Units 9 to 14 rest on the outline only, so their lesson numbers can still move.
 
-| PR | Content | Files | Builder | Reviewer |
-| --- | --- | --- | --- | --- |
-| 1. Lines and checker | The approved lines, and a script that checks source, forms, stress and level | `scripts/readings/check_first_lines.py`, `site/src/data/first-lines.json`, `tests/test_first_lines.py` | Opus 5.6, from `find_lines.py` in the proposal | Neon |
-| 2. The page | `/readings/first-lines/` in the Trail Post design, linked from `/readings/` | `site/src/pages/readings/first-lines.astro`, `site/src/pages/readings/index.astro`, one unit test, one browser test | Opus 5.6 | Neon |
-| Later A. Biographies | A block of 3 to 5 lines per person | `site/src/trail-post/shell/StoryReader.astro`, `story.ts` | Opus 5.6 | Neon |
-| Later B. New A1 lessons | One line after the last exercise | `scripts/build/fresh/assemble.py` and its contract | Opus 5.6 | Neon |
+**Look at these first in the review:** «там і я» uses «і» in the sense "too", while the course teaches "and". «Чекай
+мене» is correct, but the course teaches «чекати на». Kostenko has four of the 15 new lines and Lesia Ukrainka three.
 
-Astra writes the short Ukrainian page text before PR 2, and Neon reviews it. Neon also repeats the question
-"who is speaking here?" for each line. A person then approves the list.
+**Left out because of the context,** although every word is known: «А ти — це ти.» (a character excuses a betrayal),
+«Так не можна жити!» (a call to war), «Прокидається в місті базар» (a nightmare), «Гуляють хмари, сонце спить.» (a
+massacre).
 
-## 5. Acceptance tests
+## 3. How to repeat the check
 
-**PR 1**
-- Each line matches its source passage exactly, apart from added stress marks.
-- Every form is in VESUM. Stress comes from ULIF, or the entry states a reason.
-- Every form in a line for level L appears in the published course up to the end of L. From B1, at most one
-  word may be new, and it is marked.
-- The test fails if a word is changed, an author or approval is missing, or a level is set too low.
-- Every entry records who approved it and when.
+```bash
+.venv/bin/python scripts/readings/a1_line_fit.py --words plans/a1-course/words.tsv \
+    --vesum data/vesum.db docs/research/ideas-2026-12-22/plans/a1-texts.yaml
+```
 
-**PR 2**
-- Choosing A1 shows only A1 lines. Choosing A2 adds A2 lines.
-- No English text appears on a line from A2 up.
-- The page never shows the surrounding source passage.
-- Everything works at 390 and 1,366 pixels wide, by touch and by keyboard, without sideways scrolling.
-- With storage blocked, the page still works and simply forgets the level.
+`--forms` lists every word form with its lesson. Until PR #14263 lands, `--words` must point to a copy of its list.
+The script never guesses: when a form has two meanings and the choice matters, it stops until
+[`a1-texts.yaml`](a1-texts.yaml) names one. Its table of endings was read from the lesson notes by hand. Read it again
+when the outline changes.
 
-There is no answer checking, because nothing is graded. No model runs on the page.
+## 4. What must change before building
 
-## 6. Effort
+1. **Lessons, not levels.** The earlier plan grouped lines by level, because it measured the A1 course that is online
+   now. The lines now belong to A1+ lessons.
+2. **Lines in lessons first, the page second.** A page «Що я вже можу читати?» needs learners who have unlocked some
+   lines, and its own title is readable only from lesson 54.
+3. **No hidden translation.** «Перевір себе» goes. A1+ hides nothing from the learner, and not every learner reads
+   English.
+4. **The caption «Ви знаєте тут кожне слово.» starts at lesson 53,** where «кожний» is taught. Before that, the line
+   stands alone.
+5. **A play button appears only when a recording exists.**
 
-| Work | Worker-hours | Pool |
-| --- | ---: | --- |
-| PR 1 | 3 | Claude b |
-| PR 2 | 3 | Claude b |
-| Page text | under 1 | Codex (Astra) |
-| Reviews | 1 | Gemini (Neon) |
+## 5. Work slices
 
-One person also has to read about 30 lines with their context.
+| PR | Content | Files | Builder |
+| --- | --- | --- | --- |
+| 1. Approved lines | The lines that pass review, with source, stress, lesson, speaker and approval; a CI check that no line comes before its lesson | `site/src/data/first-lines.json`, `scripts/readings/a1_line_fit.py`, a test | Opus 5.6 |
+| 2. The line in a lesson | One line after the last exercise, for lessons that have one | `scripts/build/fresh/assemble.py` and its contract | Opus 5.6 |
+| Later. The page | All unlocked lines in one place | `/readings/first-lines/` | Opus 5.6 |
+| Later. A2 to C2, biographies | Needs a word list for those courses, or approval to change a biography | open | open |
 
-## 7. Dependencies, risks and decisions
+PRs 1 and 2 take about 6 worker-hours without reviews. PR 2 waits for the first built A1+ lessons.
 
-- **A line can be right in language and wrong in context.** The proposal replaced seven lines for this reason.
-  Hence the second reader and the human approval; nothing is published automatically.
-- **My course check is only a first filter.** It looks for word forms anywhere in the module files, not for
-  whether they were taught. PR 1 must do better, and must cover A2 to C2, which I did not check.
-- **The readings section is being rebuilt (#14078).** Its owner must agree to the address. That issue leaves
-  graded readings for later, so this page must stay a separate, small list.
+**Tests:** each line matches its passage exactly, apart from stress marks. Every form is in VESUM, and stress comes
+from ULIF. The build fails if a word changes, if an author or an approval is missing, or if a line stands before its
+lesson. The surrounding passage is never shown. It works at 390 and 1,366 pixels.
 
-**Operator decides:** who approves the lines; first publication of the page; later, any block on accepted
-biographies.
+The databases are not in Git, so CI cannot repeat the source check. The builder runs it and puts the result in the PR.
 
-## 8. Proposed slot
+## 6. Points from the council reader
 
-First of the four ideas, once biographies, history, A1 and KubeDojo have their workers. It supports two of
-those priorities: it leads readers to our writers and gives the new A1 lessons a ready ending.
+| Point | Settled |
+| --- | --- |
+| Run the taught-word check on the live A1 to C2 courses first | Replaced. The lines go into A1+, so they are checked against A1+. Lines for A2 and up wait for a word list of that course. |
+| Set a minimum number of lines | At least one approved line in each of the 14 units before the page opens. The 27 candidates cover all 14. |
+| One form of address | «Ви» in our own page text, as Practice already does. Quoted lines stay as written. |
+
+## 7. Decisions and risks
+
+- **A person approves each line.** A line can be right in language and wrong in context, so the reader opens the
+  passage, not only the line.
+- **The word list is a draft.** Run the check again after every change to it.
+- **Operator decides:** who approves the lines, and later the first publication of the page.

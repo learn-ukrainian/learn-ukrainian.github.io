@@ -1,6 +1,9 @@
 # Plan: Text X-Ray
 
-Proposal: PR #14247. Status: plan for council review, then the operator's decision.
+Proposal: PR #14247. Approved to be built on 2026-12-23 and corrected that day for the new A1+ course.
+
+**Result for A1+: no use. None of the six passages can be done after any A1+ lesson.** Even with the easiest reading of
+every word, 9 to 25 word forms of each passage are never taught. The exercise starts at A2.
 
 **Recommendation: ship the find-and-fix exercise first, and the "check my own text" screen second.** The
 proposal builds both together. The exercise uses a fixed set of passages, so every answer can be reviewed
@@ -9,10 +12,10 @@ needs files that are not online.
 
 ## 1. What the user gets
 
-**First: «Знайди помилки».** The learner reads a real passage that a Ukrainian wrote and an editor corrected.
+**First: «Знайдіть помилки».** The learner reads a real passage that somebody wrote and an editor corrected.
 They tap a word that looks wrong and type a better one:
 
-> …входила у топ-20 обсерваторій **світі**…
+> …обсерваторій **світі** з дослідження астероїдів…
 
 They type «світу» and see **«Правильно!»** with a short reason. If their answer differs from the editor's, they
 see **«Наш варіант: світу»** and the reason. If they tap a word the editor left alone, they see **«Тут редактор
@@ -23,9 +26,35 @@ suggestion, for example «міроприємство» → «захід». The t
 
 ## 2. Smallest first version
 
-- **12 passages** at A2, B1 and B2–C1: the prototype's six and six more, each reviewed in full.
+- **12 passages** at A2, B1 and B2–C1: the prototype's six, corrected as below, and six more. Each is
+  reviewed in full.
 - One page, `/practice/find-and-fix/`, opened from a card beside «Культура мовлення» in Practice.
 - Links that open one passage.
+
+### The six passages against A1+
+
+| Passage | Forms never taught in A1+ |
+| --- | ---: |
+| A2, travel | 9 of 20 |
+| A2, observatory | 15 of 37 |
+| B1, office | 21 of 46 |
+| B1, attitude | 25 of 44 |
+| B2–C1, community | 25 of 37 |
+| B2–C1, technology | 18 of 38 |
+
+The check is the one in [the first plan](first-true-line.md#3-how-to-repeat-the-check). The travel passage comes
+closest, but its correction («іншими містами») needs a case that A1+ does not teach. "A2" is the proposal's label. A2
+has no word list yet, so nobody has measured it. Measure the A2 passages when that list exists.
+
+### What must change before building
+
+1. **Two facts about the A2 passages.** UA-GEC marks the author of the travel passage as not a native speaker, so the
+   page must not say that a Ukrainian wrote every passage. The observatory passage says «входила у топ-20». After a
+   vowel the rule asks for «в» here (Правопис 2019, § 23), and the editor did not change it. Replace that passage, or
+   accept «в» as a further correction.
+2. **«Ви» on the page:** «Знайдіть помилки», as in Practice today.
+3. **Both data sets exist.** `data/ua-gec/` and `data/vesum.db` are both in the project's main data folder, checked on
+   2026-12-23. PR 1 is built where that folder is.
 
 **Second version:** the paste screen, with calques and protected Ukrainian words only. It uses the 11 rules and
 5 protected words already in the prototype, and more only as each is reviewed.
@@ -105,14 +134,19 @@ PR 1 takes longest because every passage is checked one by one.
   the editor changed, and never claims that the rest is perfect.
 - **A false alarm teaches a learner to avoid good Ukrainian.** This is the main risk of the paste screen and
   the reason it comes second, behind a numeric gate.
-- **PR 1 needs `data/ua-gec/` and `data/vesum.db`.** Neither was in the data folder I could read, so the
-  coordinator must place the task where both exist.
 - **The proposal's council question about where stress files live** can wait until stress and levels are wanted.
 
 **Operator decides:** first publication of each of the two pages. Hosting for word files is a later decision
 and may involve cost.
 
-## 8. Proposed slot
+## 8. Points from the council reader
 
-Last of the four ideas. It needs the most careful Ukrainian review, and biographies and history need the same
-reviewers first. It can move up if Gemini capacity is idle, since Neon builds it.
+| Point | Settled |
+| --- | --- |
+| Name the machine that holds both data files | Settled: the project's main data folder has both. |
+| Keep the paste screen behind its precision gates | Kept, with the numbers in section 5. If either gate fails, the screen does not ship. |
+| «входила у топ-20» breaks the у/в rule, and «топ-20» is not in VESUM | The rule applies; see section 2. The quotation is gone from the example. VESUM has «топ», and «топ-20» is that word with a number. |
+
+## 9. Slot
+
+Last of the four. It does nothing for A1 and needs the most careful Ukrainian review.

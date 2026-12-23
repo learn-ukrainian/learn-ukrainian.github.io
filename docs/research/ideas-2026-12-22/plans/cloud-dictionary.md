@@ -1,6 +1,9 @@
 # Plan: Ukrainian cloud dictionary
 
-Proposal: PR #14245. Status: plan for council review, then the operator's decision.
+Proposal: PR #14245. Approved to be built on 2026-12-23 and corrected that day for the new A1+ course.
+
+**Result for A1+: no use.** Of the 24 terms, only «застосунок» is a word of the course (lesson 62). The dictionary is for
+engineers who already read Ukrainian. It belongs to KubeDojo and should not appear in A1+.
 
 **Recommendation: put the 24 finished terms on KubeDojo's existing Ukrainian glossary page, and correct the
 old table in the same PR.** Do this before adding terms or contacting the CNCF team.
@@ -11,7 +14,7 @@ A Ukrainian engineer opens `/uk/glossary/` on KubeDojo and types "node", «ву�
 
 - the term with its stress, **ву́зол**, and a one-sentence definition: «Один комп’ютер у кластері, фізичний або
   віртуальний.»
-- the label **«Сайти розходяться»** when KubeDojo and Kubernetes prefer different words
+- the label **«Сайти розходяться в термінах»** when KubeDojo and Kubernetes prefer different words
 - why we advise this word
 - all case forms, each copied with one tap and without the stress mark
 - real sentences, each linked to its page
@@ -88,15 +91,25 @@ There are no graded answers, and no model runs on the page.
 
 - **Our advice may be wrong or unwelcome.** Each term shows its reason. Once the CNCF team publishes a term,
   theirs comes first.
-- **«Площина управління» goes against the Kubernetes site,** which prefers «панель управління». The council
-  should look at this term first.
+- **The term for "control plane" changes to «площина керування».** The proposal had «площина управління», and the
+  Kubernetes site prefers «панель управління». ULIF lists «керування» and «управління» as synonyms, so this is a choice
+  of term, not the repair of an error. The entry says so and keeps the other variants searchable. It needs a new reason
+  and new examples before PR 1. Astra edits it and Neon confirms it.
 - **Definitions based on СУМ-20 use a mirror copy.** The reviewer checks them against the official edition.
 - **Counts go out of date.** The page shows their date; rebuilding is a manual step at first.
 
 **Operator decides:** permission to change the published glossary page; later, whether we contact the CNCF
 team, and the exact text.
 
-## 8. Proposed slot
+## 8. Points from the council reader
 
-Second of the four ideas. It belongs to the KubeDojo lane and can start when that lane has a free Opus worker.
-It does not delay biographies, history or A1.
+| Point | Settled |
+| --- | --- |
+| «площина управління» → «площина керування» | Accepted, as a choice of term; see section 7. |
+| «Сайти розходяться» needs «в термінах» | Accepted. |
+| One form of address | «Ви» wherever the page speaks to the reader. |
+| Build this idea first | Not followed. The real lines come first, because they improve A1. |
+
+## 9. Slot
+
+Third of the four. It belongs to the KubeDojo lane, so it can run beside the others when that lane has a free worker.
