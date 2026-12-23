@@ -65,7 +65,7 @@ Module review keeps the content of all 9 current dimensions but splits them: 2 g
 | Gate | Check | Source |
 |---|---|---|
 | **Structural integrity** | word count ≥ `word_target`; required sections present; no meta-narration ("Content notes:"); markdown clean; no dangling sentences | extend `scripts/audit_module.py` / config.py `AUDIT_THRESHOLDS` |
-| **Plan-adherence quantitative** | required `vocabulary_hints` present in prose; `activity_obligations` count matches markers; section word budgets within ±10% | extend `plan_validator.py` / `audit_module.py` |
+| **Plan-adherence quantitative** | required `vocabulary_hints` present in prose; `activity_obligations` count matches markers; section word budgets within ±10% | extend `audit_module.py` |
 
 ### 4b. LLM dimensions (7, subjective)
 
