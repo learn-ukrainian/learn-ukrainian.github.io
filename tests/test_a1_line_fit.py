@@ -9,7 +9,18 @@ from pathlib import Path
 
 import pytest
 
-from scripts.readings.a1_line_fit import NEVER, Course, main, measure, misplaced, summary
+from scripts.readings.a1_line_fit import (
+    NEVER,
+    Course,
+    Reading,
+    Word,
+    cut_in,
+    main,
+    measure,
+    misplaced,
+    misquoted,
+    summary,
+)
 
 LINES = json.loads((Path(__file__).parents[1] / "site/src/data/readings/first-lines.json").read_text("utf-8"))["lines"]
 
@@ -161,6 +172,7 @@ def test_every_line_of_the_course_is_complete():
             assert line[field], (line["id"], field)
         assert line["year"] or line["yearBasis"] is None, line["id"]
         assert line["cut"] in (None, "start", "end") and line["construction"]["needs"], line["id"]
+        assert (line["cut"] == "end") == (line["text"][-1] not in ".!?…"), line["id"]
         assert re.fullmatch(r"[^.!?]{10,90}\.", line["scene"]), f"{line['id']}: one short sentence"
     lessons = [line["lesson"] for line in LINES]
     assert lessons == sorted(set(lessons)) and len({line["id"] for line in LINES}) == len(LINES)
@@ -168,19 +180,76 @@ def test_every_line_of_the_course_is_complete():
 
 @pytest.mark.parametrize("line", LINES, ids=lambda line: line["id"])
 def test_line_stands_after_its_lesson_and_its_stress_marks_are_whole(line):
-    """Defect: a line shown too early, a text that differs from its marked copy, a word or homograph without its mark."""
+    """Defect: a line shown too early, a text that differs from its marked copy, a word or homograph without its
+    mark, or one word with two marks, as dictionaries print a word that allows both («ма́бу́ть»)."""
     assert misplaced(line, line["wordsFrom"]) == []
     assert line["stressed"].replace("\u0301", "") == line["text"]
-    marked = re.findall(r"[а-яіїєґ'\u0301]+", line["stressed"], re.I)
+    marked = re.findall(r"[а-яіїєґ'’ʼ\u0301]+", line["stressed"], re.I)
     bare = [w for w in marked if len(re.findall("[аеиіоуєїюя]", w, re.I)) > 1 and "\u0301" not in w]
     assert bare == []
+    assert [w for w in marked if w.count("\u0301") > 1] == []
     assert set(line["homographs"]) <= {w.replace("\u0301", "").lower() for w in marked if "\u0301" in w}
+
+
+def test_one_form_read_in_two_ways_counts_with_the_later_lesson():
+    """Defect: the second «першій» of a text hides the first, so a line passes 28 lessons too early."""
+    place, hour = (Reading(n, "перший", "adj:f:v_mis:numr", why) for n, why in ((80, "adjective place"), (52, "hour")))
+    assert summary([Word("Першій", [place]), Word("першій", [hour])])[:2] == (80, "першій (adjective place)")
+
+
+@pytest.mark.parametrize(
+    ("text", "before", "cut"),
+    [
+        ("Вибрати не можна.", "Можеш вибирати друзів,\n\n", "start"),
+        ("Мати спить.", "У тихім куточку\n\n", "start"),
+        ("Росте трава,", "ВЕСНА\n\n", "end"),
+        ("росте трава,", "Росте Антонич, і ", "both"),
+        ("Я тут.", "", None),
+        ("Я тут.", "Ти де?\n\n— ", None),
+        ("Я тут.", "(змахнувши крилами плаща)\n\n", None),
+        ("Мамо, іде зима!", 'вкриє.\n\n* * *\n\n"', None),
+    ],
+)
+def test_cut_is_found_in_the_passage(text, before, cut):
+    """Defect: half a sentence shown as a whole one, or a whole line of a play or a poem marked as cut."""
+    assert cut_in(text, before) == cut
+
+
+def sources_with(path: Path, *passages: tuple[str, str]) -> sqlite3.Connection:
+    db = sqlite3.connect(path)
+    db.execute("create table literary_texts (chunk_id text, text text)")
+    db.executemany("insert into literary_texts values (?, ?)", passages)
+    db.commit()
+    return db
+
+
+def test_line_is_compared_with_its_passage(tmp_path):
+    """Defect: a changed word, or a sentence that begins at the end of the passage before."""
+    db = sources_with(
+        tmp_path / "s.db", ("x_c0009", "Вона знає,"), ("x_c0010", "де п’ють каву. Ні."), ("y_c0000", "Ні.")
+    )
+    line = {"text": "де п'ють каву.", "source": "x_c0010", "cut": "start"}
+    assert misquoted(line, db) == []
+    assert misquoted({**line, "cut": None}, db) == ["cut is None, in the passage start"]
+    assert misquoted({**line, "text": "де п'ють чай."}, db) == ["not word for word in x_c0010"]
+    assert misquoted({"text": "Ні.", "source": "y_c0000", "cut": None}, db) == []
+    db.close()
 
 
 def test_command_fails_on_a_form_vesum_does_not_have(paths, tmp_path, capsys):
     """Defect: a misspelt word passes unseen. «absent» in the texts file is the only way to allow one."""
     texts = tmp_path / "texts.yaml"
-    args = [str(texts), "--words", str(paths[0]), "--vesum", str(paths[1]), "--forms"]
+    sources_with(tmp_path / "s.db").close()
+    args = [
+        str(texts),
+        "--words",
+        str(paths[0]),
+        "--vesum",
+        str(paths[1]),
+        "--sources",
+        str(tmp_path / "s.db"),
+        "--forms",
+    ]
     texts.write_text("groups:\n  A:\n    - {id: one, text: Кава шкла}\n", encoding="utf-8")
     assert main(args) == 1
     shown = capsys.readouterr()
@@ -190,11 +259,15 @@ def test_command_fails_on_a_form_vesum_does_not_have(paths, tmp_path, capsys):
     assert "| one | never | not taught, 1 of 2 forms: шкла (not in VESUM) | not judged |" in capsys.readouterr().out
 
 
-def test_command_fails_on_a_line_whose_recorded_lesson_is_old(paths, tmp_path):
-    """Defect: the word list changes and the lines of the course keep their old lessons unseen."""
-    lines, args = tmp_path / "lines.json", ["--words", str(paths[0]), "--vesum", str(paths[1])]
-    line = {"id": "one", "text": "Кава", "lesson": 30, "wordsFrom": 27, "construction": {"lesson": 1, "needs": "x"}}
+def test_command_fails_on_a_line_with_an_old_lesson_or_an_unmarked_cut(paths, tmp_path):
+    """Defect: the word list changes and the lines keep their old lessons unseen, or a cut line passes as whole."""
+    lines, sources = tmp_path / "lines.json", tmp_path / "s.db"
+    sources_with(sources, ("x_c0000", "Кава.")).close()
+    args = ["--words", str(paths[0]), "--vesum", str(paths[1]), "--sources", str(sources)]
+    line = {"id": "one", "text": "Кава.", "cut": None, "source": "x_c0000", "lesson": 30, "wordsFrom": 27}
+    line["construction"] = {"lesson": 1, "needs": "x"}
     lines.write_text(json.dumps({"lines": [line]}), encoding="utf-8")
     assert main([str(lines), *args]) == 0
-    lines.write_text(json.dumps({"lines": [{**line, "wordsFrom": 26}]}), encoding="utf-8")
-    assert main([str(lines), *args]) == 1
+    for wrong in ({"wordsFrom": 26}, {"cut": "start"}):
+        lines.write_text(json.dumps({"lines": [{**line, **wrong}]}), encoding="utf-8")
+        assert main([str(lines), *args]) == 1

@@ -4,7 +4,8 @@ Proposal: PR #14243. **First of the four ideas.** Approved to be built on 2026-1
 new A1+ course (114 lessons in 14 units, word list in PR #14263), and after advice from GPT 6.3 Astra and Gemini 4 Neon.
 
 **Result: 26 real lines, from lesson 4 to lesson 112.** 23 of the 27 lines measured before stay and four go. Three
-are new. The lines still need a Ukrainian review and a person's approval. Until then nothing is shown.
+are new. The first Ukrainian review asked for changes; section 2a answers each finding. The lines still need its
+next round and a person's approval. Until then nothing is shown.
 
 ## 1. What the learner gets
 
@@ -26,11 +27,11 @@ none.** Units are not a list to fill.
 | ---: | --- | --- | ---: | --- | --- | --- |
 | 4 | Я тут. | Ліна Костенко | new | add, 4 | no line in unit 1 | A whole answer in plain speech, from the scene of lesson 62. **Overrules Neon.** |
 | 11 | А звідки ти? | Ігор Калинець | 11 | keep | keep | Lesson 11 teaches this question. |
-| 17 | Де вона — там і я. | Михайло Коцюбинський | 4 | teach the construction first | late A1+ or A2 | Moved. The notes of lesson 3 have «Там, де Іван.» and lesson 10 has «теж», so only «і» needs a note. **Earlier than Neon asks.** |
+| 17 | Де вона — там і я. | Михайло Коцюбинський | 4 | teach the construction first | late A1+ or A2 | Moved. The notes of lesson 3 have «Там, де Іван.» and lesson 10 has «теж», so only «і» needs a note: "I am there too". **Earlier than Neon asks.** |
 | 19 | А Дніпро — це наш батько. | Богдан Лепкий | 19 | keep | keep | The situation shows the river. |
-| 25 | Моя бабусю, старша моя мамо! | Ліна Костенко | 25 | explain | keep | A note says that both names are for one person. |
+| 25 | Моя бабусю, старша моя мамо! | Ліна Костенко | 25 | explain | keep | A note says that «старша мама» is the poet's own name for her grandmother. |
 | 26 | Моє село, ти ще спокійне? | Богдан-Ігор Антонич | new | – | add, 25 | Lesson 25 has a line already, so it stands at 26. |
-| 36 | Разом всі їдять і п'ють. | Олександр Олесь | new | – | add, 32 | Its words fit from 32. It stands at 36, the review lesson about lunch with friends. |
+| 36 | […] Разом всі їдять і п'ють. | Олександр Олесь | new | – | add, 32 | Its words fit from 32. It stands at 36, the review lesson about lunch with friends. Marked as cut. |
 | 45 | Росте Антонич, і росте трава, […] | Богдан-Ігор Антонич | 45 | keep | mark the cut | Marked as an excerpt; a note says who Antonych is. |
 | 49 | […] Мати спить і дитина маленька. | Леся Українка | 49 | show both asleep | correct the title | The title is «Місячна легенда». The situation says that both are asleep. |
 | 56 | Наша пісня ще живе! | Іван Франко | 56 | keep | keep | A note: people still sing it. |
@@ -42,14 +43,14 @@ none.** Units are not a list to fill.
 | 74 | Мамо, іде вже зима, […] | Леся Українка | 70 | keep the comma | mark the cut | Marked, with its comma. Moved: 70 has a line already. |
 | 80 | Рідна мова в рідній школі! | Олександр Олесь | 80 | keep | keep | No year: we found no source for one. |
 | 86 | Швидко, швидко летить поїзд! | Леся Українка | 86 | keep | keep | A note: «летить» is "goes very fast". |
-| 91 | Земля — мати, вона нас любить... | Борис Грінченко | 91 | keep | keep | A note: the soil, not the planet. |
+| 91 | Земля — мати, вона нас любить... | Борис Грінченко | 91 | keep | keep | A note: the land that people farm, not the planet. |
 | 93 | І буде правда на землі. | Тарас Шевченко | 91 | explain «правда» | explain «правда», name the poem | Both done. Moved: 91 has a line already. |
 | 94 | Моє старе пальто, скажи про все. | Василь Стус | 94 | explain | keep | The situation names the ten hard years. |
 | 98 | Дніпро — дорога срібна. | Ліна Костенко | 98 | keep | stress on доро́га | The stress of a homograph always shows. |
 | 102 | Фортеця спить, і сни її сумні. | Ліна Костенко | 102 | keep | keep | The situation names the lost battle. |
-| 109 | Щастя, а де ти живеш? | Григорій Сковорода | 109 | keep, name Shevchuk | wait for the translator | Valerii Shevchuk, by the imprint of the 1994 edition of Skovoroda. |
-| 111 | Але любов — це робота! | Сергій Жадан | 109 | show the war | keep | The situation names the metro and the bombs. Moved: 109 has a line already. |
-| 112 | Вибрати не можна тільки Батьківщину. | Василь Симоненко | 112 | explain «тільки» | keep | A note explains «тільки»; the situation names what he can choose. |
+| 109 | Щастя, а де ти живеш? | Григорій Сковорода | 109 | keep, name Shevchuk | wait for the translator | Valerii Shevchuk, by the imprint of the 1994 edition of Skovoroda. The title is the book and the number of the song. |
+| 111 | […] Але любов — це робота! | Сергій Жадан | 109 | show the war | keep | The situation names the metro and the bombs. Marked as cut. Moved: 109 has a line already. |
+| 112 | […] Вибрати не можна тільки Батьківщину. | Василь Симоненко | 112 | explain «тільки» | keep | A note explains «не можна тільки» as a whole; the situation names what he can choose. Marked as cut. |
 
 **Left out**
 
@@ -73,12 +74,32 @@ betrayal), «Так не можна жити!» (a call to war), «Прокид�
 Kostenko, who has five of the 26 lines; and the lessons from 70 on. Units 9 to 14 have no lesson notes yet, so those
 numbers can still move.
 
+## 2a. The first Ukrainian review, and the answers
+
+Gemini 4 Neon, 2026-12-23, on commit `cd2d6f117f4`: changes requested. Each finding was checked against the passage, ULIF
+and VESUM. For each one, all 26 lines were searched for the same fault. A year could be compared only where Sources or an edition
+names one.
+
+| Finding | Answer | The same fault in other lines |
+| --- | --- | --- |
+| P1. The lines of 36 and 112 are cut after a comma, and the entry does not say so | Fixed: `cut` is `start` | One more: 111. In the passage no stop stands before «Але». The script now finds such cuts. |
+| P1. Stus: 1972 is not the year of printing | Fixed: `written`. Two online lists place the poem in «Час творчості», his prison book of 1972. | One more: «Місячна легенда» had 1892 as printed. It is dated 4 August 1891 and was printed in 1893. Now 1893. |
+| P2. «Мабуть» has two stress marks | Fixed: мабу́ть. ULIF allows both and gives this one for teaching; the verse needs it too. | None. A test now refuses two marks on one word. |
+| P2. The note on «тільки» lets a learner read "cannot choose only" | Fixed in our own words: «не можна тільки» is "the only thing that you cannot choose is your homeland" | Three notes made clearer: 17 («і»), 25 («старша мама»), 91 («земля») |
+| P2. The title of Skovoroda's poem is not complete | Fixed: «Сад божественних пісень (пісня 21)». Chyzhevskyi quotes the same poem as song 21. | None |
+| P3. «Мати спить…»: 1892 written, or 1893 printed | Half right: 1893 printed, but written in 1891 | See Stus |
+| P3. "Follows a woman all day" reads badly | Fixed. In the story both say that they are in love, and he stays near her. | None |
+| P3. The script keeps one reading of a form that stands twice | Fixed, with a test | – |
+| P3. The test misses the typographic apostrophe and accepts two marks | Fixed | – |
+
+No finding was refused.
+
 ## 3. The data, and how to repeat the check
 
 All lines live in one file, [`first-lines.json`](../../../../site/src/data/readings/first-lines.json). The card, the
 shelf and the check read it. Each line has its exact text, author, work, year and translator, the passage in Sources, the
 situation, a note where a word means something else, the construction it needs, and its stress. A line cut from a longer
-sentence is marked «[…]».
+sentence is marked «[…]»: the script opens the passage and reports a changed word or a cut that is not marked.
 
 ```bash
 .venv/bin/python scripts/readings/a1_line_fit.py --words plans/a1-course/words.tsv \
@@ -104,8 +125,10 @@ The table of endings in the script was read from the lesson notes by hand. Read 
 - «Мати спить і дитина маленька.» is from «Місячна легенда», not «В дитячому крузі».
 - Yaremenko is Vasyl Yaremenko. Skovoroda's translator is Valerii Shevchuk.
 - The year is when the work was written or first printed; `yearBasis` says which.
-- **Not certain:** Hrinchenko (1902, or 1901), «Мамо, іде вже зима» (printed 1890; one autograph says 1891), Symonenko (1962,
-  from one source), and Kostenko's «Старесенька» (1989 is the earliest printing found). Oles has no year.
+- Lesia Ukrainka's years follow the notes of the complete academic edition (Lutsk, 2021, volumes 5 and 6): «Місячна
+  легенда» printed 1893, «Мамо, іде вже зима» printed in «Дзвінок» 1890, no. 22, «Жаль» written about 1890.
+- **Not certain:** Hrinchenko (1902, or 1901), Kobylianska (1912, or 1911), Symonenko (1962, from one source), and Kostenko's
+  «Старесенька» (1989 is the earliest printing found). «Рідна мова в рідній школі!» by Oles has no year.
 
 ## 5. Work slices
 
@@ -121,8 +144,8 @@ PR 3 waits for the first built A1+ lessons.
 **Tests:** every field of a line is there; the stressed text is the same text; no line stands before its words or its
 construction. The page works at 390 and 1,440 pixels and with the keyboard, and the lines can be read without JavaScript.
 
-CI has neither the dictionaries nor the word list. So the builder compares each line with its passage, runs the check, and
-puts the result in the PR.
+CI has neither the dictionaries, the passages nor the word list. So the builder runs the check, which also compares each
+line with its passage, and puts the result in the PR.
 
 ## 6. Decisions and risks
 

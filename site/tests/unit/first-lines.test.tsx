@@ -39,7 +39,7 @@ describe('the card of one line', () => {
 
   it('names the author, the work and the translator, and leaves out an unknown year', () => {
     const translated = card('shchastia').querySelector('figcaption')!.textContent;
-    expect(translated).toContain('Григорій Сковорода · «Щастя, а де ти живеш» · XVIII століття');
+    expect(translated).toContain('Григорій Сковорода · «Сад божественних пісень (пісня 21)» · XVIII століття');
     expect(translated).toContain('Валерій Шевчук');
     expect(card('ridna-mova').querySelector('figcaption')!.textContent).toMatch(/»$/);
   });
@@ -47,7 +47,7 @@ describe('the card of one line', () => {
   it('keeps the situation closed until the learner opens it', () => {
     const about = card('de-vona').querySelector('details')!;
     expect(about.hasAttribute('open')).toBe(false);
-    expect(about.textContent).toContain('follows a woman');
+    expect(about.textContent).toContain('he stays near her');
     expect(about.textContent).toContain('«і»');
   });
 

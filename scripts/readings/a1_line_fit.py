@@ -7,7 +7,8 @@
 Read-only. Prints one Markdown table per group of texts; --forms adds the lesson of every word form.
 Exit 0: every text was measured (a text that never fits is a result, not an error). Exit 1: a form is not
 in VESUM; a form has several readings that would change the result and the file does not say which one is
-meant; or a line of first-lines.json stands before its lesson. The script never guesses a reading.
+meant; or a line of first-lines.json stands before its lesson, differs from its passage in Sources, or is
+cut there and does not say so. The script never guesses a reading.
 
 A word counts from the later of three lessons: its letters, its dictionary word, its ending. A phrase that
 the course teaches whole («будь ласка») counts from the lesson of the phrase. Endings come from ENDINGS
@@ -25,7 +26,7 @@ import csv
 import re
 import sys
 from pathlib import Path
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 import yaml
 from lu_machinery.lib.readonly_sqlite import open_readonly
@@ -37,6 +38,7 @@ LETTERS = ("маотук", "ніесцл", "привхд", "бзгйяь", "ює
 VOWELS = "аеиіоуєїюяйь"
 WORD = re.compile(r"[а-яіїєґ]+(?:['-][а-яіїєґ]+)*", re.I)
 START = re.compile(r"(?:^|[.!?…:/\n])[^\w]*$")
+STOPS = ".!?…"
 CLEAN = str.maketrans({"’": "'", "ʼ": "'", "\u0301": None})
 
 # Lesson of each ending. Units 1-8: source packs unit-01 to unit-08. Units 9-14 have no pack yet, so those
@@ -275,13 +277,16 @@ def measure(course: Course, text: str, read: dict[str, str], explained: str = ""
 def summary(words: list[Word]) -> tuple[int, str, list[str]]:
     """(lesson, what decides it, problems). A problem is an unknown form or an open reading that matters."""
     problems = [f"{w.form}: not in VESUM, or not with the reading named" for w in words if not w.options]
-    known = {w.form.lower(): w for w in words if w.options}
-    first = {form: min(w.options) for form, w in known.items()}
+    known = [w for w in words if w.options]
+    first: dict[str, Reading] = {}
+    for w in known:  # a form can stand twice and be read in two ways: the later lesson counts
+        first[w.form.lower()] = max(min(w.options), first.get(w.form.lower(), min(w.options)))
     lesson = max((r.lesson for r in first.values()), default=1)
-    for form, w in known.items():
+    for w in known:
         if max(r.lesson for r in w.options) > lesson:
             readings = sorted({f"{r.lemma}|{r.tags} = {r.lesson}" for r in w.options})
-            problems.append(f"{form}: say which reading is meant: " + "; ".join(readings))
+            problems.append(f"{w.form.lower()}: say which reading is meant: " + "; ".join(readings))
+    problems = list(dict.fromkeys(problems))
     last = [f"{form} ({r.why})" for form, r in first.items() if r.lesson == lesson]
     if lesson == NEVER:
         shown = "; ".join(last[:MOST]) + ("; …" if len(last) > MOST else "")
@@ -296,6 +301,33 @@ def misplaced(line: dict, words: int) -> list[str]:
     return found + ([f"stands at lesson {line['lesson']}, fits from {needed}"] if line["lesson"] < needed else [])
 
 
+def cut_in(text: str, before: str) -> str | None:
+    """Where the sentence of the passage goes on outside the text: "start", "end", "both" or None. It begins
+    fresh after a full stop, a colon, a stage direction in brackets, or a heading without small letters."""
+    before = before.rstrip(' \r\n\t«"„“—–-')
+    heading = before.rsplit("\n", 1)[-1]
+    start = bool(before) and before[-1] not in STOPS + ":)" and heading != heading.upper()
+    end = text.rstrip('»"”“')[-1] not in STOPS
+    return "both" if start and end else "start" if start else "end" if end else None
+
+
+def misquoted(line: dict, sources: Any) -> list[str]:
+    """Problems of a line beside its passage: it is not there word for word, or a cut is not marked."""
+
+    def passage(chunk: str) -> str:
+        row = sources.execute("select text from literary_texts where chunk_id = ?", (chunk,)).fetchone()
+        return clean(row[0]) if row else ""
+
+    before, found, _ = passage(line["source"]).partition(clean(line["text"]))
+    if not found:
+        return [f"not word for word in {line['source']}"]
+    if not before.strip():  # the line opens its passage: its sentence may begin in the one before
+        work, number = line["source"].rsplit("_c", 1)
+        before = passage(f"{work}_c{int(number) - 1:0{len(number)}}") if int(number) else ""
+    cut = cut_in(line["text"], before)
+    return [f"cut is {line['cut']}, in the passage {cut}"] if cut != line["cut"] else []
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
@@ -305,17 +337,19 @@ def main(argv: list[str] | None = None) -> int:
         "--words", type=Path, default=Path("plans/a1-course/words.tsv"), help="word list of the A1+ course"
     )
     parser.add_argument("--vesum", type=Path, help="VESUM database (default: the project copy)")
+    parser.add_argument("--sources", type=Path, help="Sources database with the passages (default: the project copy)")
     parser.add_argument("--forms", action="store_true", help="also list every word form with its lesson")
     args = parser.parse_args(argv)
-    if not args.vesum:
-        store = resolve_store("vesum")
-        if isinstance(store, StoreRefusal):
-            parser.error("VESUM is not available here; name a copy with --vesum")
-        args.vesum = store.path
-    for path in (*args.texts, args.words, args.vesum):
+    for name in ("vesum", "sources"):
+        if not getattr(args, name):
+            store = resolve_store(name)
+            if isinstance(store, StoreRefusal):
+                parser.error(f"the store {name} is not available here; name a copy with --{name}")
+            setattr(args, name, store.path)
+    for path in (*args.texts, args.words, args.vesum, args.sources):
         if not path.is_file():
             parser.error(f"no such file: {path}")
-    course, failed = Course(args.words, args.vesum), False
+    course, sources, failed = Course(args.words, args.vesum), open_readonly(args.sources), False
     for path in args.texts:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))  # JSON is YAML too
         for group, items in (data.get("groups") or {path.name: data["lines"]}).items():
@@ -327,7 +361,7 @@ def main(argv: list[str] | None = None) -> int:
                 words = measure(course, item["text"], read, (item.get("sense") or {}).get("word", ""))
                 lesson, why, problems = summary(words)
                 if "lines" in data:
-                    problems += misplaced(item, lesson)
+                    problems += misplaced(item, lesson) + misquoted(item, sources)
                 shown = "unclear" if problems else "never" if lesson == NEVER else lesson
                 judged = item.get("construction", {"lesson": "not judged"})["lesson"] or "never"
                 print(f"| {item['id']} | {shown} | {why} | {judged} |")
