@@ -458,7 +458,6 @@ class TestApiEndpoints:
         "/api/comms/stats",
         "/api/comms/zombies",
         "/api/dashboard/overview",
-        "/api/state/review-coverage",
         "/api/state/routing-budget",
         "/api/state/summary",
     }

@@ -1,9 +1,4 @@
-"""Tests for P0 follow-up endpoints from #1313 feedback batch.
-
-Covers:
-    /api/state/range/{track}            Codex-4 — compact range table
-    /api/worktrees                       Codex-5 — worktree registry
-"""
+"""Tests for the worktree registry, ``/api/worktrees`` (#1313)."""
 
 from __future__ import annotations
 
@@ -14,114 +9,9 @@ import lu_machinery.api.worktrees_router as worktrees_router
 import pytest
 from fastapi.testclient import TestClient
 
-import scripts.project_api.state_router as state_router
-
 pytestmark = pytest.mark.reads_content
 
 client = TestClient(api_main.app, raise_server_exceptions=False)
-
-
-# ---------------------------------------------------------------------
-# /api/state/range/{track}
-# ---------------------------------------------------------------------
-
-
-def test_range_status_slices_and_flattens(monkeypatch):
-    """Range endpoint returns compact per-module rows with phase + score."""
-    fake_levels = [{"id": "a1", "path": "l2-uk-en/a1"}]
-    monkeypatch.setattr(state_router, "LEVELS", fake_levels)
-
-    def fake_pipeline(track_id, level_cfg, **_kw):
-        return {
-            "track": track_id,
-            "modules": [
-                {
-                    "num": 1, "slug": "one",
-                    "phases": {
-                        "write": {"status": "complete", "executor": {"agent": "gemini"}},
-                        "review": {"status": "in_progress", "executor": {"agent": "claude"}},
-                    },
-                    "audit": "pass", "review": {"score": 9.4},
-                    "words": 1300, "word_target": 1200, "blocker": None,
-                    "pipeline_version": "v6", "needs_rebuild": False,
-                },
-                {
-                    "num": 2, "slug": "two",
-                    "phases": {
-                        "write": {"status": "complete", "executor": {"agent": "gemini"}},
-                    },
-                    "audit": "fail", "review": {"score": None},
-                    "words": 800, "word_target": 1200,
-                    # No upstream ``blocker`` key — derived from audit status.
-                    "pipeline_version": "v6", "needs_rebuild": False,
-                },
-                {
-                    "num": 3, "slug": "three",
-                    "phases": {},
-                    "audit": None, "review": {},
-                    "blocker": None, "pipeline_version": "unbuilt", "needs_rebuild": True,
-                },
-            ],
-        }
-
-    monkeypatch.setattr(state_router, "compute_pipeline_track", fake_pipeline)
-
-    resp = client.get("/api/state/range/a1?start=1&end=2")
-    assert resp.status_code == 200
-    body = resp.json()
-    assert body["count"] == 2
-    rows = body["modules"]
-    # Module 1: current phase = in_progress review
-    assert rows[0]["slug"] == "one"
-    assert rows[0]["phase"] == "review"
-    assert rows[0]["worker"] == "claude"
-    assert rows[0]["review_score"] == 9.4
-    # Module 2: current phase = last complete (write), audit fail, blocker set
-    assert rows[1]["slug"] == "two"
-    assert rows[1]["phase"] == "write"
-    # Blocker is DERIVED from audit=fail now (see derivation block).
-    assert rows[1]["blocker"] == "audit_fail"
-
-
-def test_range_status_emits_blocker_from_failed_phase_and_audit(monkeypatch):
-    """Codex BLOCKER on #1312 pre-merge: the doc promised `blocker`
-    would identify blocked modules, but the old code only read a
-    never-set key. Derive it from failed phases + audit status +
-    blocking_issues so the compact dashboard actually answers the
-    question.
-    """
-    fake_levels = [{"id": "a1", "path": "l2-uk-en/a1"}]
-    monkeypatch.setattr(state_router, "LEVELS", fake_levels)
-    modules = [
-        # 1: write phase failed — blocker = failed:write
-        {"num": 1, "slug": "a",
-         "phases": {"write": {"status": "failed"}},
-         "audit": None, "review": {}},
-        # 2: audit returned "fail" — blocker = audit_fail
-        {"num": 2, "slug": "b",
-         "phases": {"write": {"status": "complete"}},
-         "audit": "fail", "review": {"score": 6.0}},
-        # 3: blocking_issues carries a specific gate — blocker = gate:lesson
-        {"num": 3, "slug": "c",
-         "phases": {"write": {"status": "complete"}},
-         "audit": None, "review": {},
-         "blocking_issues": [{"gate": "lesson", "message": "short"}]},
-        # 4: nothing wrong — blocker = null
-        {"num": 4, "slug": "d",
-         "phases": {"write": {"status": "complete"}},
-         "audit": "pass", "review": {"score": 9.3}},
-    ]
-    monkeypatch.setattr(
-        state_router, "compute_pipeline_track",
-        lambda *_a, **_kw: {"modules": modules},
-    )
-
-    rows = client.get("/api/state/range/a1").json()["modules"]
-    by_num = {r["num"]: r for r in rows}
-    assert by_num[1]["blocker"] == "failed:write"
-    assert by_num[2]["blocker"] == "audit_fail"
-    assert by_num[3]["blocker"] == "gate:lesson"
-    assert by_num[4]["blocker"] is None
 
 
 # ---------------------------------------------------------------------

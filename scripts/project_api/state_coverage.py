@@ -1,8 +1,6 @@
-"""Coverage and summary computations for the state API.
+"""The full project snapshot behind ``/api/state/summary``.
 
-These functions compute summary, pipeline track, research coverage,
-and review coverage data. The functions are synchronous. Sync routes call them
-on FastAPI's threadpool. Async cache routes pass them to
+``compute_summary`` is synchronous. The route passes it to
 ``cache_get_or_compute_async``, which runs a miss on a worker and serves a
 warm hit on the event loop.
 """
@@ -20,26 +18,19 @@ from lu_machinery.path_safety import trusted_join
 from .config import LEVELS, SEMINAR_TRACK_IDS
 from .curriculum_state import (
     PROFILE_MAP,
-    V6_PHASE_LABELS,
     build_content_file_index,
-    detect_pipeline_version,
     find_content_file,
     get_audit_status,
     get_plan_slugs,
-    get_research_score,
-    get_word_target_from_plan,
     is_content_done,
     load_curriculum,
     load_module_state,
     parse_phase_status_from_state,
 )
-from .curriculum_state import V6_PHASE_ORDER as V6_PHASES
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lu_machinery.research.research_quality import find_research_path
-
-from .review_parsing import count_review_issues, extract_plan_verdict, extract_review_score, extract_review_verdict
 
 
 def compute_summary(
@@ -224,171 +215,3 @@ def _published_mdx_path(track_id: str, slug: str, *, project_root: Path | None =
     if project_root is None:
         project_root = config.PROJECT_ROOT
     return project_root / "site" / "src" / "content" / "docs" / track_id / f"{slug}.mdx"
-
-
-def compute_pipeline_track(
-    track_id: str,
-    level_cfg: dict,
-    *,
-    curriculum_root: Path | None = None,
-    project_root: Path | None = None,
-    plans_root: Path | None = None,
-) -> dict:
-    """Sync computation for pipeline/{track}."""
-    if curriculum_root is None:
-        curriculum_root = config.CURRICULUM_ROOT
-    if project_root is None:
-        project_root = config.PROJECT_ROOT
-    plan_slugs = get_plan_slugs(track_id, curriculum_root=curriculum_root, plans_root=plans_root)
-    track_dir = curriculum_root / level_cfg["path"]
-    modules = []
-    content_index = build_content_file_index(track_dir)
-
-    for num, slug in plan_slugs:
-        # trusted_join: slug from repo plan config, per-module scan hot loop (#4931 perf).
-        orch_dir = trusted_join(track_dir / "orchestration", slug)
-        version = detect_pipeline_version(orch_dir)
-        state = load_module_state(track_id, slug, orch_dir)
-
-        audit = get_audit_status(track_dir, slug, content_index=content_index)
-        research_score = get_research_score(track_dir, slug, track_id)
-        research_path = find_research_path(track_dir, slug)
-        content_path = find_content_file(track_dir, slug, content_index=content_index)
-
-        word_count = audit.get("word_count", 0)
-        word_target = audit.get("word_target", 0)
-        if word_target == 0:
-            word_target = get_word_target_from_plan(
-                track_id, slug, plans_root=plans_root, curriculum_root=curriculum_root
-            )
-
-        phases = {name: parse_phase_status_from_state(state, name) for name in V6_PHASES}
-
-        modules.append(
-            {
-                "num": num,
-                "slug": slug,
-                "pipeline_version": version,
-                "needs_rebuild": version != "v6",
-                "phases": phases,
-                "audit": audit["status"],
-                "word_count": word_count,
-                "words": word_count,
-                "word_target": word_target,
-                "research_score": research_score,
-                "generated_md": bool(content_path),
-                "published_mdx": _published_mdx_path(track_id, slug, project_root=project_root).exists(),
-                "dossier": {
-                    "exists": research_path is not None,
-                    "source": _research_source(research_path),
-                },
-                "prompt_review": (track_dir / "audit" / f"{slug}-prompt-review.md").exists(),
-                "content_review": (track_dir / "audit" / f"{slug}-content-review.md").exists(),
-            }
-        )
-
-    return {
-        "track": track_id,
-        "generated_at": datetime.now(UTC).isoformat(),
-        "total": len(modules),
-        "profile": PROFILE_MAP.get(track_id, "core"),
-        "is_seminar": track_id in SEMINAR_TRACK_IDS,
-        "phase_order": V6_PHASES,
-        "phase_labels": {name: V6_PHASE_LABELS.get(name, name) for name in V6_PHASES},
-        "modules": modules,
-    }
-
-
-def _research_source(research_path: Path | None) -> str | None:
-    if research_path is None:
-        return None
-    parts = research_path.parts
-    if "docs" in parts and "research" in parts:
-        return "docs/research"
-    return "curriculum/research"
-
-
-def compute_review_coverage(
-    *,
-    curriculum_root: Path | None = None,
-    plans_root: Path | None = None,
-) -> dict:
-    """Sync review coverage computation."""
-    if curriculum_root is None:
-        curriculum_root = config.CURRICULUM_ROOT
-    tracks_out = {}
-
-    for level_cfg in LEVELS:
-        track_id = level_cfg["id"]
-        plan_slugs = get_plan_slugs(track_id, curriculum_root=curriculum_root, plans_root=plans_root)
-        if not plan_slugs:
-            continue
-
-        track_dir = curriculum_root / level_cfg["path"]
-        stats = _compute_review_stats_for_track(track_dir, plan_slugs)
-        tracks_out[track_id] = stats
-
-    return {"generated_at": datetime.now(UTC).isoformat(), "tracks": tracks_out}
-
-
-def _compute_review_stats_for_track(track_dir, plan_slugs):
-    """Compute review statistics for a single track."""
-    review_dir = track_dir / "review"
-    audit_dir = track_dir / "audit"
-
-    total_built = has_review = has_final_review = pass_count = total_issues = 0
-    scores = []
-    plan_reviewed = plan_pass = plan_needs_fixes = plan_fail = 0
-
-    for num, slug in plan_slugs:
-        md_exists = any(
-            [
-                (track_dir / f"{slug}.md").exists(),
-                (track_dir / f"{num:02d}-{slug}.md").exists(),
-                (track_dir / f"{num}-{slug}.md").exists(),
-            ]
-        )
-        if md_exists:
-            total_built += 1
-
-        review_file = review_dir / f"{slug}-review.md"
-        if review_file.exists():
-            has_review += 1
-            text = review_file.read_text()
-            score = extract_review_score(text)
-            verdict = extract_review_verdict(text)
-            if score is not None:
-                scores.append(score)
-            if verdict == "PASS":
-                pass_count += 1
-            total_issues += count_review_issues(text)
-
-        if (review_dir / f"{slug}-final-review.md").exists():
-            has_final_review += 1
-
-        plan_review_file = audit_dir / f"{slug}-plan-review.md"
-        if plan_review_file.exists():
-            plan_reviewed += 1
-            try:
-                v = extract_plan_verdict(plan_review_file.read_text(errors="replace"))
-                if v == "PASS":
-                    plan_pass += 1
-                elif v == "NEEDS FIXES":
-                    plan_needs_fixes += 1
-                elif v == "FAIL":
-                    plan_fail += 1
-            except Exception:
-                pass
-
-    return {
-        "total_built": total_built,
-        "has_review": has_review,
-        "has_final_review": has_final_review,
-        "avg_score": round(sum(scores) / len(scores), 1) if scores else None,
-        "pass_rate": round(pass_count / has_review, 2) if has_review > 0 else None,
-        "total_issues_found": total_issues,
-        "plan_reviewed": plan_reviewed,
-        "plan_pass": plan_pass,
-        "plan_needs_fixes": plan_needs_fixes,
-        "plan_fail": plan_fail,
-    }

@@ -679,8 +679,8 @@ filesystem spelunking:
 
 | Question | Endpoint |
 |---|---|
-| What's module `{slug}` doing right now? | `GET /api/state/module/{track}/slug/{slug}` |
-| Per-module dashboard for N..M on {track} | `GET /api/state/range/{track}?start=N&end=M` |
+| What's module `{slug}` doing right now? | `GET /api/dashboard/module/{track}/{slug}` |
+| Every module of {track} | `GET /api/dashboard/track/{track}` |
 | Recent GH Pages deployments | `GET /api/site/deployments` |
 | Active worktrees | `GET /api/worktrees` |
 | Open issues grouped + supersede metadata | `GET /api/issues/map` |

@@ -85,29 +85,6 @@ class TestStateSummaryEndpoint:
         assert data["tracks"]["hist"]["is_seminar"] is True
 
 
-class TestBuildStatusEndpoint:
-    """GET /api/state/build-status/{track} build counts."""
-
-    def test_per_track_counts_failed_audit_before_running_phase(self, tmp_path, monkeypatch):
-        from scripts.project_api import state_build
-
-        monkeypatch.setattr(state_build, "get_plan_slugs", lambda _track_id, *args, **kwargs: [(1, "failed-module")])
-        monkeypatch.setattr(state_build, "detect_pipeline_version", lambda _orch_dir: "v6")
-        monkeypatch.setattr(
-            state_build,
-            "scan_module_phases",
-            lambda _orch_dir, _version: ("write", "audit(FAIL)", "2026-06-07T00:00:00Z", "failed"),
-        )
-
-        result = state_build.compute_build_status_track(
-            "folk", {"path": "folk"}, curriculum_root=tmp_path
-        )
-
-        assert result["failed"] == 1
-        assert result["building"] == 0
-        assert result["queued"] == 0
-
-
 class TestDashboardOverviewEndpoint:
     """GET /api/dashboard/overview returns tracks."""
 

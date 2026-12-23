@@ -2,19 +2,14 @@
 Tests for decomposed API helper modules.
 
 Covers:
-  1. review_parsing.py — score/verdict/issue extraction
-  2. state_helpers.py — pipeline detection, state readers, cache, audit, research
-  3. state_coverage.py — summary, pipeline track, research/review coverage
-  4. state_compute.py — research detail, module detail, legacy compat, severity
-  5. state_build.py — build status, ETA, track health, enrichment
-  6. state_issues.py — issue collection, review analysis, patterns
-  7. dashboard_helpers.py — parse_slug, scan_track_cached
+  1. review_parsing.py: score and verdict extraction
+  2. curriculum_state.py: content lookup, pipeline detection, audit status, module order
+  3. dashboard_helpers.py: scan_track_cached
 """
 
 import json
 import os
 import time
-from unittest.mock import patch
 
 import pytest
 
@@ -66,17 +61,7 @@ class TestExtractPlanVerdict:
         assert extract_plan_verdict("no verdict") is None
 
 
-class TestCountReviewIssues:
-    """count_review_issues counts issue headers."""
-
-    def test_counts_issues(self):
-        from scripts.project_api.review_parsing import count_review_issues
-
-        text = "# Issue #1\ntext\n## Issue #2\ntext\n### Issue 3\ntext"
-        assert count_review_issues(text) == 3
-
-
-# ==================== state_helpers ====================
+# ==================== curriculum_state ====================
 
 
 def test_content_index_preserves_lookup_precedence_and_naming_variants(tmp_path):
@@ -122,7 +107,7 @@ def test_content_index_preserves_lookup_precedence_and_naming_variants(tmp_path)
 
 
 class TestDetectPipelineVersionHelpers:
-    """detect_pipeline_version from state_helpers."""
+    """detect_pipeline_version from curriculum_state."""
 
     def test_v5_from_state_json(self, tmp_path):
         from scripts.project_api.curriculum_state import detect_pipeline_version
@@ -146,37 +131,6 @@ class TestDetectPipelineVersionHelpers:
 
         (tmp_path / "state.json").write_text("not json{{{")
         assert detect_pipeline_version(tmp_path) == "unbuilt"
-
-
-class TestReadStateFiles:
-    """read_v3_state and read_v2_state."""
-
-    def test_read_v3_state_valid(self, tmp_path):
-        from scripts.project_api.curriculum_state import read_v3_state
-
-        data = {"phases": {"v3-A": {"status": "complete"}}}
-        (tmp_path / "state-v3.json").write_text(json.dumps(data))
-        assert read_v3_state(tmp_path) == data
-
-
-class TestParsePhaseStatus:
-    """Phase status parsing functions."""
-
-    def test_v5_complete(self):
-        from scripts.project_api.curriculum_state import parse_v5_phase_status
-
-        v5 = {"phases": {"sandbox": {"status": "complete", "ts": "2026-02-01"}}}
-        result = parse_v5_phase_status(v5, "sandbox")
-        assert result["status"] == "complete"
-
-    def test_v3_with_mode_and_attempts(self):
-        from scripts.project_api.curriculum_state import parse_v3_phase_status
-
-        v3 = {"phases": {"v3-A": {"status": "complete", "mode": "gemini", "ts": "t1", "attempts": 2}}}
-        result = parse_v3_phase_status(v3, "v3-A")
-        assert result["status"] == "complete"
-        assert result["mode"] == "gemini"
-        assert result["attempts"] == 2
 
 
 class TestGetAuditStatus:
@@ -228,219 +182,6 @@ class TestGetAuditStatus:
         assert result["status"] == "error"
 
 
-class TestGetWordTargetFromPlan:
-    """get_word_target_from_plan reads plan YAML."""
-
-    def test_reads_target(self, tmp_path):
-        from scripts.project_api.curriculum_state import get_word_target_from_plan
-
-        plan_dir = tmp_path / "a1"
-        plan_dir.mkdir()
-        (plan_dir / "test.yaml").write_text("word_target: 1200\ntitle: Test")
-        assert get_word_target_from_plan("a1", "test", plans_root=tmp_path) == 1200
-
-
-class TestGetFinalReviewInfo:
-    """get_final_review_info parses final review files."""
-
-    def test_review_with_verdict_and_issues(self, tmp_path):
-        from scripts.project_api.curriculum_state import get_final_review_info
-
-        review_dir = tmp_path / "review"
-        review_dir.mkdir()
-        text = (
-            "===VERDICT=== APPROVE ===END_VERDICT===\n"
-            "**ISSUE 1 — Grammar problem**\n"
-            "**ISSUE 2 — Missing section**\n"
-        )
-        (review_dir / "test-final-review.md").write_text(text)
-        result = get_final_review_info(tmp_path, "test", curriculum_root=tmp_path.parent)
-        assert result is not None
-        assert result["verdict"] == "APPROVE"
-        assert result["issue_count"] == 2
-        assert len(result["issues"]) == 2
-
-    def test_review_no_verdict(self, tmp_path):
-        from scripts.project_api.curriculum_state import get_final_review_info
-
-        review_dir = tmp_path / "review"
-        review_dir.mkdir()
-        (review_dir / "test-final-review.md").write_text("Some review without verdict")
-        result = get_final_review_info(tmp_path, "test", curriculum_root=tmp_path.parent)
-        assert result is not None
-        assert result["verdict"] is None
-
-
-# ==================== state_coverage ====================
-
-
-class TestComputePipelineTrack:
-    """compute_pipeline_track exposes canonical v6 phase shape."""
-
-    def test_v6_phase_order_and_labels(self):
-        from scripts.build.phase_constants import PHASE_LABELS, PHASES
-        from scripts.project_api.state_coverage import compute_pipeline_track
-
-        level_cfg = {"id": "a1", "path": "l2-uk-en/a1"}
-        plan_slugs = [(1, "test-slug")]
-        state = {
-            "mode": "v6",
-            "phases": {
-                "check": {"status": "complete"},
-                "review": {"status": "running"},
-            },
-        }
-
-        with (
-            patch("scripts.project_api.state_coverage.get_plan_slugs", return_value=plan_slugs),
-            patch("scripts.project_api.state_coverage.detect_pipeline_version", return_value="v6"),
-            patch("scripts.project_api.state_coverage.load_module_state", return_value=state),
-            patch(
-                "scripts.project_api.state_coverage.get_audit_status",
-                return_value={"status": "pass", "word_count": 1234, "word_target": 1500},
-            ),
-            patch("scripts.project_api.state_coverage.get_research_score", return_value=8),
-        ):
-            result = compute_pipeline_track("a1", level_cfg)
-
-        module = result["modules"][0]
-        assert result["phase_order"] == PHASES
-        assert result["phase_labels"]["review"] == PHASE_LABELS["review"]
-        assert list(module["phases"]) == PHASES
-        assert module["phases"]["check"]["status"] == "complete"
-        assert module["phases"]["review"]["status"] == "running"
-        assert module["phases"]["audit"]["status"] == "pending"
-        assert module["needs_rebuild"] is False
-
-
-# ==================== state_compute ====================
-
-
-
-class TestGetPhasesForVersion:
-    """get_phases_for_version returns correct phase dict per version."""
-
-    def test_v5_phases(self, tmp_path):
-        from scripts.project_api.state_compute import get_phases_for_version
-
-        (tmp_path / "state.json").write_text(json.dumps({
-            "mode": "v5",
-            "phases": {"research": {"status": "complete"}, "content": {"status": "running"}},
-        }))
-        phases = get_phases_for_version(tmp_path, "v5")
-        assert phases["research"]["status"] == "complete"
-        assert phases["content"]["status"] == "running"
-
-
-# ==================== state_build ====================
-
-
-class TestScanModulePhases:
-    """scan_module_phases reads pipeline progress."""
-
-    def test_v6_uses_full_phase_order(self, tmp_path):
-        from scripts.project_api.state_build import scan_module_phases
-
-        (tmp_path / "state.json").write_text(json.dumps({
-            "mode": "v6",
-            "phases": {
-                "check": {"status": "complete", "ts": "t1"},
-                "review": {"status": "complete", "ts": "t2"},
-                "audit": {"status": "running", "ts": "t3"},
-            },
-        }))
-        furthest, running, _latest_ts, audit_status = scan_module_phases(tmp_path, "v6")
-        assert furthest == "review"
-        assert running == "audit"
-        assert audit_status == "running"
-
-    def test_v5_complete_phases(self, tmp_path):
-        from scripts.project_api.state_build import scan_module_phases
-
-        (tmp_path / "state.json").write_text(json.dumps({
-            "mode": "v5",
-            "phases": {
-                "research": {"status": "complete", "ts": "t1"},
-                "content": {"status": "complete", "ts": "t2"},
-                "validate": {"status": "complete", "ts": "t3"},
-            },
-        }))
-        furthest, running, _latest_ts, audit_status = scan_module_phases(tmp_path, "v5")
-        assert furthest == "validate"
-        assert running is None
-        assert audit_status == "complete"
-
-    def test_v3_phases(self, tmp_path):
-        from scripts.project_api.state_build import scan_module_phases
-
-        (tmp_path / "state-v3.json").write_text(json.dumps({
-            "phases": {
-                "v3-A": {"status": "complete"},
-                "v3-B": {"status": "failed"},
-            },
-        }))
-        furthest, running, _, _ = scan_module_phases(tmp_path, "v3")
-        assert furthest == "A"
-        assert running == "B(FAIL)"
-
-
-class TestCheckBuildPhase:
-    """_check_build_phase checks v3-B completion."""
-
-    def test_complete(self, tmp_path):
-        from scripts.project_api.state_build import _check_build_phase
-
-        (tmp_path / "state-v3.json").write_text(json.dumps({
-            "phases": {"v3-B": {"status": "complete", "ts": "2026-01-01"}},
-        }))
-        built, ts = _check_build_phase(tmp_path)
-        assert built == 1
-        assert ts == "2026-01-01"
-
-
-class TestCheckAuditHealth:
-    """_check_audit_health categorizes audit results."""
-
-    def test_fail(self):
-        from scripts.project_api.state_build import _check_audit_health
-
-        audit = {"status": "fail", "blocking_issues": [{"gate": "words"}]}
-        ap, af, att = _check_audit_health(audit, 1, "slug")
-        assert ap == 0
-        assert af == 1
-        assert att is not None
-        assert att["reason"] == "audit_fail"
-
-
-class TestCheckFinalReviewHealth:
-    """_check_final_review_health checks final review outcomes."""
-
-    def test_approved(self, tmp_path):
-        from scripts.project_api.state_build import _check_final_review_health
-
-        review_dir = tmp_path / "review"
-        review_dir.mkdir()
-        (review_dir / "test-final-review.md").write_text(
-            "===VERDICT=== APPROVE ===END_VERDICT==="
-        )
-        with patch("scripts.project_api.state_build.get_final_review_info") as mock_fri:
-            mock_fri.return_value = {"verdict": "APPROVE", "issue_count": 0, "issues": []}
-            r, a, att = _check_final_review_health(tmp_path, 1, "test")
-        assert r == 1
-        assert a == 1
-        assert att is None
-
-    def test_rejected(self, tmp_path):
-        from scripts.project_api.state_build import _check_final_review_health
-
-        with patch("scripts.project_api.state_build.get_final_review_info") as mock_fri:
-            mock_fri.return_value = {"verdict": "REJECT", "issue_count": 3, "issues": []}
-            r, a, att = _check_final_review_health(tmp_path, 1, "test")
-        assert r == 1
-        assert a == 0
-        assert att is not None
-
-
 # ==================== dashboard_helpers ====================
 
 
@@ -458,83 +199,6 @@ class TestScanTrackCached:
         _track_cache[_track_cache_key("test_track", ctx)] = (time.time(), cached_data)
         result = scan_track_cached("test_track", "test_path", [], ctx=ctx)
         assert result == cached_data
-
-
-# ==================== YAML escape (from test_api_v4.py pattern) ====================
-
-
-# ==================== v5 pipeline state handling (#814) ====================
-
-
-class TestCheckBuildPhaseV5:
-    """_check_build_phase handles v5 content phase."""
-
-    def test_v5_content_complete(self, tmp_path):
-        from scripts.project_api.state_build import _check_build_phase
-
-        (tmp_path / "state.json").write_text(json.dumps({
-            "mode": "v5",
-            "phases": {"content": {"status": "complete", "ts": "2026-03-01"}},
-        }))
-        built, ts = _check_build_phase(tmp_path)
-        assert built == 1
-        assert ts == "2026-03-01"
-
-
-class TestComputeFinalReviewsV5:
-    """compute_final_reviews detects v5 modules pending review."""
-
-    def test_v5_validate_complete_is_pending(self, tmp_path):
-        from scripts.project_api.state_issues import compute_final_reviews
-
-        track_dir = tmp_path / "curriculum" / "l2-uk-en" / "a1"
-        orch_dir = track_dir / "orchestration" / "test-slug"
-        orch_dir.mkdir(parents=True)
-        (track_dir / "review").mkdir(parents=True)
-        (orch_dir / "state.json").write_text(json.dumps({
-            "mode": "v5",
-            "phases": {"validate": {"status": "complete"}},
-        }))
-
-        plan_slugs = [(1, "test-slug")]
-        level_cfg = {"id": "a1", "path": "l2-uk-en/a1"}
-
-        with (
-            patch("scripts.project_api.state_issues.get_plan_slugs", return_value=plan_slugs),
-            patch("scripts.project_api.state_issues.get_final_review_info", return_value=None),
-        ):
-            result = compute_final_reviews("a1", level_cfg, curriculum_root=tmp_path / "curriculum")
-
-        assert result["pending_review"] == 1
-        assert result["pending_modules"][0]["slug"] == "test-slug"
-
-
-class TestComputeFinalReviewsV6:
-    """compute_final_reviews detects v6 modules pending review."""
-
-    def test_v6_audit_complete_is_pending(self, tmp_path):
-        from scripts.project_api.state_issues import compute_final_reviews
-
-        track_dir = tmp_path / "curriculum" / "l2-uk-en" / "a1"
-        orch_dir = track_dir / "orchestration" / "test-slug"
-        orch_dir.mkdir(parents=True)
-        (track_dir / "review").mkdir(parents=True)
-        (orch_dir / "state.json").write_text(json.dumps({
-            "mode": "v6",
-            "phases": {"audit": {"status": "complete"}},
-        }))
-
-        plan_slugs = [(1, "test-slug")]
-        level_cfg = {"id": "a1", "path": "l2-uk-en/a1"}
-
-        with (
-            patch("scripts.project_api.state_issues.get_plan_slugs", return_value=plan_slugs),
-            patch("scripts.project_api.state_issues.get_final_review_info", return_value=None),
-        ):
-            result = compute_final_reviews("a1", level_cfg, curriculum_root=tmp_path / "curriculum")
-
-        assert result["pending_review"] == 1
-        assert result["pending_modules"][0]["slug"] == "test-slug"
 
 
 class TestLoadCurriculum:
