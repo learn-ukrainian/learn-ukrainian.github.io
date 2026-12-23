@@ -2,7 +2,7 @@
   "about": "The lines a beginner of A1+ can read. One place for the lesson card, the shelf page and scripts/readings/a1_line_fit.py. How each line was judged: docs/research/ideas-2026-12-22/plans/first-true-line.md.",
   "fields": {
     "text": "exactly as in the source passage",
-    "cut": "start or end: the sentence goes on there",
+    "cut": "start or end: in the passage the sentence goes on there; the script compares",
     "year": "yearBasis says whether it was written or first published then; null: no source found",
     "scene": "who speaks, and when",
     "sense": "a familiar word that means something else here",
@@ -38,8 +38,8 @@
       "text": "Де вона — там і я.",
       "stressed": "Де вона́ — там і я.", "homographs": [],
       "author": "Михайло Коцюбинський", "work": "На острові", "translator": null, "year": "1912", "yearBasis": "written",
-      "scene": "On an island, a man in love follows a woman all day.",
-      "sense": {"word": "і", "here": "too, like «теж»"},
+      "scene": "On an island, two people fall in love, and he stays near her all day.",
+      "sense": {"word": "і", "here": "too, like «теж»: I am there too"},
       "construction": {"lesson": 10, "needs": "«Там, де Іван» (lesson 3) turned round, with «і» in the sense of «теж» (lesson 10)"},
       "wordsFrom": 4, "source": "3c9273a1_c0014", "read": {"де": "де|adv", "там": "там|adv", "і": "і|part"}, "recording": null
     },
@@ -59,7 +59,7 @@
       "stressed": "Моя́ бабу́сю, ста́рша моя́ ма́мо!", "homographs": ["старша"],
       "author": "Ліна Костенко", "work": "Старесенька, іде по тій дорозі...", "translator": null, "year": "1989", "yearBasis": "published",
       "scene": "The poet speaks to her grandmother, who has died.",
-      "sense": {"word": "старша мама", "here": "grandmother; both names are for one person"},
+      "sense": {"word": "старша мама", "here": "the poet's own name for her grandmother; both names are for one person"},
       "construction": {"lesson": 25, "needs": "one person called by two names; «моя» stands before or after"},
       "wordsFrom": 25, "source": "c71bb22b_c0000", "read": {"моя": "мій|v_kly", "бабусю": "бабуся|v_kly", "старша": "старший|v_kly"}, "recording": null
     },
@@ -74,7 +74,7 @@
       "wordsFrom": 25, "source": "151da3c2_c0011", "read": {"моє": "мій|v_kly", "село": "село|v_kly", "спокійне": "спокійний|v_naz"}, "recording": null
     },
     {
-      "id": "razom-yidiat", "lesson": 36, "cut": null,
+      "id": "razom-yidiat", "lesson": 36, "cut": "start",
       "text": "Разом всі їдять і п'ють.",
       "stressed": "Ра́зом всі їдя́ть і п'ють.", "homographs": [],
       "author": "Олександр Олесь", "work": "Княжа Україна", "translator": null, "year": "1920", "yearBasis": "written",
@@ -97,7 +97,7 @@
       "id": "maty-spyt", "lesson": 49, "cut": "start",
       "text": "Мати спить і дитина маленька.",
       "stressed": "Ма́ти спить і дити́на мале́нька.", "homographs": [],
-      "author": "Леся Українка", "work": "Місячна легенда", "translator": null, "year": "1892", "yearBasis": "published",
+      "author": "Леся Українка", "work": "Місячна легенда", "translator": null, "year": "1893", "yearBasis": "published",
       "scene": "A mother and her little child are both asleep in a small house.",
       "sense": null,
       "construction": {"lesson": 49, "needs": "one verb for two people: «спить» is not said again"},
@@ -116,7 +116,7 @@
     {
       "id": "mii-dim", "lesson": 60, "cut": null,
       "text": "Мабуть, мій дім не тут.",
-      "stressed": "Ма́бу́ть, мій дім не тут.", "homographs": [],
+      "stressed": "Мабу́ть, мій дім не тут.", "homographs": [],
       "author": "Богдан-Ігор Антонич", "work": "Дім за зорею", "translator": null, "year": "1936", "yearBasis": "written",
       "scene": "On a spring night the poet feels that his home is beyond the stars.",
       "sense": null,
@@ -199,7 +199,7 @@
       "stressed": "Земля́ — ма́ти, вона́ нас лю́бить...", "homographs": [],
       "author": "Борис Грінченко", "work": "Під тихими вербами", "translator": null, "year": "1902", "yearBasis": "published",
       "scene": "A farmer’s wife is falling asleep in the garden and thinking about the land.",
-      "sense": {"word": "земля", "here": "the soil, not the planet"},
+      "sense": {"word": "земля", "here": "the land that people farm, not the planet"},
       "construction": {"lesson": 11, "needs": "one thing is another, with no verb: «X — Y»"},
       "wordsFrom": 91, "source": "c2ba3eab_c0038", "read": {}, "recording": null
     },
@@ -217,7 +217,7 @@
       "id": "stare-palto", "lesson": 94, "cut": null,
       "text": "Моє старе пальто, скажи про все.",
       "stressed": "Моє́ старе́ пальто́, скажи́ про все.", "homographs": [],
-      "author": "Василь Стус", "work": "Моє перелицьоване пальто", "translator": null, "year": "1972", "yearBasis": "published",
+      "author": "Василь Стус", "work": "Моє перелицьоване пальто", "translator": null, "year": "1972", "yearBasis": "written",
       "scene": "The poet asks his old coat about the ten hard years they have lived together.",
       "sense": null,
       "construction": {"lesson": 62, "needs": "a thing called like a person, then a command"},
@@ -247,14 +247,14 @@
       "id": "shchastia", "lesson": 109, "cut": null,
       "text": "Щастя, а де ти живеш?",
       "stressed": "Ща́стя, а де ти живе́ш?", "homographs": [],
-      "author": "Григорій Сковорода", "work": "Щастя, а де ти живеш", "translator": "Валерій Шевчук", "year": "XVIII століття", "yearBasis": "written",
+      "author": "Григорій Сковорода", "work": "Сад божественних пісень (пісня 21)", "translator": "Валерій Шевчук", "year": "XVIII століття", "yearBasis": "written",
       "scene": "A man is looking for happiness and asks it where it lives.",
       "sense": null,
       "construction": {"lesson": 25, "needs": "a feeling called like a person; the calling form of «щастя» looks like the dictionary form"},
       "wordsFrom": 109, "source": "23f53bc3_c0000", "read": {"щастя": "щастя|n:v_kly"}, "recording": null
     },
     {
-      "id": "liubov-robota", "lesson": 111, "cut": null,
+      "id": "liubov-robota", "lesson": 111, "cut": "start",
       "text": "Але любов — це робота!",
       "stressed": "Але́ любо́в — це робо́та!", "homographs": ["робота"],
       "author": "Сергій Жадан", "work": "Метро", "translator": null, "year": "2022", "yearBasis": "published",
@@ -264,13 +264,13 @@
       "wordsFrom": 109, "source": "356fb0cd_c0000", "read": {"робота": "робота|v_naz"}, "recording": null
     },
     {
-      "id": "batkivshchyna", "lesson": 112, "cut": null,
+      "id": "batkivshchyna", "lesson": 112, "cut": "start",
       "text": "Вибрати не можна тільки Батьківщину.",
       "stressed": "Ви́брати не мо́жна ті́льки Батьківщи́ну.", "homographs": ["батьківщину"],
       "author": "Василь Симоненко", "work": "Лебеді материнства", "translator": null, "year": "1962", "yearBasis": "written",
       "scene": "A mother sings to her baby son: he can choose his friends and his wife.",
-      "sense": {"word": "тільки", "here": "the one thing that you cannot choose"},
-      "construction": {"lesson": 16, "needs": "«не можна» after its verb"},
+      "sense": {"word": "не можна тільки", "here": "the only thing that you cannot choose is your homeland"},
+      "construction": {"lesson": 16, "needs": "«не можна» after its verb, in the sense \"impossible\", not \"forbidden\""},
       "wordsFrom": 112, "source": "14ae3f8d_c0000", "read": {}, "recording": null
     }
   ]
