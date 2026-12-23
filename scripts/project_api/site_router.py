@@ -5,12 +5,6 @@ Mounted at /api/site in main.py.
 Endpoints:
     GET /api/site/deployments   Recent GitHub Pages deployments
 
-Boundary vs ``artifacts_router.py``: artifacts is about INTERNAL
-completeness (MDX on disk, audit pass, final review approved). Site is
-about what actually shipped: the recent GitHub Pages deployments.
-Codex flagged that mixing these muddies the contract; they stay in
-separate files.
-
 Nothing in this router is a hard dependency. If ``gh`` isn't available,
 the response degrades gracefully — it carries a string ``error`` rather
 than returning 500.

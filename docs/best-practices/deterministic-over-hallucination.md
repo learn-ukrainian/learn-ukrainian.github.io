@@ -71,7 +71,6 @@ A rule of thumb: **the moment you introduce a number, name, path, SHA, technical
 | "Stress falls on the second syllable" | `verify_stress` / `verify_stresses` (ULIF-first oracle); `query_sum20` for separate accented-headword evidence |
 | "This module uses verb X" | `grep -n "verb_lemma" curriculum/.../module.md` |
 | "Tests pass on this branch" | `.venv/bin/pytest tests/<file>.py -v` |
-| "The module is ship-ready" | `curl /api/artifacts/{track}/{slug}` |
 
 ## Why this matters here specifically
 
