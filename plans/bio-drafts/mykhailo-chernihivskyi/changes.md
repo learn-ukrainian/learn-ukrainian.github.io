@@ -6,8 +6,8 @@ First version: GPT-6.3 Astra (commit `4ec1027a0d99112dc16e277c24c70058f4da64a6`)
 
 | Measure | Result |
 | --- | ---: |
-| Astra's words kept, in order | 40 % of 2771 |
-| Astra's words as a share of the new story | 36 % of 3095 |
+| Astra's words kept, in order | 39 % of 2771 |
+| Astra's words as a share of the new story | 35 % of 3107 |
 | Paragraphs that stand unchanged | 0 of 68 |
 | Paragraphs | 80 in 7 parts (was 68 in 7) |
 
@@ -45,9 +45,11 @@ The pack numbers 127 claims. Some details here have no number, but stand on page
 | 4 | Stanylo and the common grave | Novgorod chronicle, 70 |
 | 5 | The day, the posadnyk, the plunder, Torzhok | Novgorod chronicle, 70 |
 | 8, 9, 12 | Seven men, both speeches, Yaroslav's Court | Novgorod chronicle, 64 |
+| 22 | Mykhailo leaves for Chernihiv | Novgorod chronicle, 68 |
 | 23 | «Все лЂто» (all summer) | Novgorod chronicle, 68 |
+| 26 | The day, 6 April, and the feast at the Pechersk monastery | Laurentian chronicle, columns 456–457 |
 | 28 | Danylo to Kotian | Makhnovets, 384 |
-| 32, 40 | The peace, and Mstyslav Hlibovych in the campaign of 1235 | Makhnovets, 391 |
+| 30, 32, 40 | Mstyslav Hlibovych in the campaign of 1235, and the peace | Makhnovets, 391 |
 | 37–39 | The speeches at Halych, the bishop, the fire in Volodymyr | Makhnovets, 393 |
 | 56 | The reproach about the oath | Makhnovets, 398 |
 | 58–60 | Kurylo and Rostyslav | Makhnovets, 399 |
@@ -76,8 +78,30 @@ The pack numbers 127 claims. Some details here have no number, but stand on page
 - The question who sent Petro to Lyon. It is now in «Де розходяться свідчення», not in the story.
 - The sons known only from late genealogies. They stand among the relatives, named as doubtful.
 
+## The first Ukrainian review: finding by finding
+
+Every finding was checked against the cited page and the dictionaries. None was refused. Two were settled in other words than the reviewer proposed.
+
+| Place | Finding | What changed |
+| --- | --- | --- |
+| «Звідки ми це знаємо» | «місто, яке Михайло двічі приймало»: two nominatives | «яке двічі приймало Михайла». |
+| 30 | «півтора перестріли» outside the quotation | «півтора перестрілу», on the word card too. The quotation in the note keeps the translator's form. |
+| 22, 23 | «відступитися» without a preposition | «Відступися від Волока», «Від того не відступлюся». СУМ-20 and ULIF give «від чого». |
+| Note 27 | It sent the reader to paragraph 48 for the sister | To paragraphs 45–47. |
+| Note 78 | The quotation was cut and its marks did not pair | «створи волю цесареву». The same note now also gives the words behind Fedir's fear in paragraph 78. |
+| Note 69 | The last clause of the translation had no Latin | «quia non liceret» added. |
+| Notes 68, 70 | The same gap, found when we looked for more | The Latin for the repeated refusal and for the knife is added. |
+| The year 1235 | It said Mykhailo took Kyiv alone | Mykhailo and Iziaslav took it, Iziaslav stayed, Mykhailo sat down in Halych. The proposed line named Mykhailo twice in a row, so ours is worded differently. |
+| 13 | It repeats the merchants from 12 | The repeat is gone. |
+| 60 | It repeats the uncles from 58–59 | The repeat is gone. |
+| 40 | Mstyslav Hlibovych is suddenly on Danylo's side in 1235 | He now joins Danylo in 30, where the chronicle has him, and makes the peace in 32 together with the people of Chernihiv. In 40 «його» could mean Danylo, so it now says «місто». |
+| Part III | The weakest part: it retells Part I, and the second Sophia is only two sentences | 21, 22 and 26 no longer retell the lot and the exile. 26 has the day, 6 April 1231, the two Sophias side by side, and the feast at the Pechersk monastery with its countless guests. |
+
+In note 26 the numeral of the day is written with the Cyrillic letter ѕ (6). The web copy of the chronicle has a Latin s there.
+
 ## What I am least sure of
 
+- **Mstyslav Hlibovych.** By the chronicle he comes to Danylo, and then makes peace with him together with the people of Chernihiv. It does not say why. Paragraph 32 repeats this without a guess, and a reader may stop there.
 - **Sereda.** The text follows the chronicle («у Воротславській землі») and Zharkykh, so the map shows Środa Śląska. The index to Makhnovets's translation says Sieradz. The page names both.
 - **«До зими».** Claim 31 in the pack says that Yaroslav held the envoys until winter. The chronicle says all summer. The page follows the chronicle.
 - **Our own translations.** The speeches from the Novgorod chronicle, from Carpini's Latin and from the Life are translated here. The original stands in each note, and these lines need a second reader first.
