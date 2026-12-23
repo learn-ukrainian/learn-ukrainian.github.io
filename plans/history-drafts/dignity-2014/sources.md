@@ -13,9 +13,10 @@ A report from that day records what its author could see. A recollection records
 | 19 | [Radio Svoboda, 25212453](https://www.radiosvoboda.org/a/25212453.html) | A resident of the next building says the bells woke her. |
 | 23, 25, 31 | [Serhii Proskurnia, 22 January 2014](https://www.radiosvoboda.org/a/25239093.html). [Recording 76](https://www.youtube.com/watch?v=CyFqqstK7e0). [«Кавказ»](https://www.t-shevchenko.name/uk/Kobzar/1845/Kavkaz.html). | The museum dates the filming 21 December, the «Астон» textbook (p. 280) 22 December. Both are in the note. |
 | 14 | [Ukrinform, 2820636](https://www.ukrinform.ua/rubric-society/2820636-postaljoni-angeli-ta-mediki-majdanu.html) | Anastasiia Makarenko on the library. |
+| 11 | [Stamp «Йолка»](https://commons.wikimedia.org/wiki/File:Stamp-8.jpg). [Radio Svoboda, 26732912](https://www.radiosvoboda.org/a/26732912.html), 9 December 2014. | The word is printed on the stamp. The report tells what became of the frame, the flags and the posters. |
 | 15 | [Yurii Rehlis in a collection of papers](https://www.aup.com.ua/ml/1_Korkodum.pdf). [Stamp](https://commons.wikimedia.org/wiki/File:Stamp-3.jpg). | The post after the winter. The price is read from the stamp. |
 | 20 | [«Тексти», metro announcement](https://texty.org.ua/fragments/50389/) | Exact words. Places them at night. The museum (1268) speaks of the morning. |
-| 29 | [«Тексти», the pianist Bohdan](https://texty.org.ua/articles/73213/) | Only his public playing and his words about it. The composer is Ralf Zurmühle, spelled «Зурмул» there. |
+| 29 | [«Тексти», the pianist Bohdan](https://texty.org.ua/articles/73213/) | Only his public playing and his words about it. The composer is Ralf Zurmühle, spelled «Зурмул» there. He played the piece from memory and wrote the notes down because Bohdan asked. |
 
 ## Reports, documents and studies
 

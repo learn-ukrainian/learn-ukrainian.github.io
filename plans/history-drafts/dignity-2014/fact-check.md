@@ -20,7 +20,7 @@ Claude Opus 5.6, who wrote this edition, checked it. No independent reader has s
 | Question | Sources | In the text |
 | --- | --- | --- |
 | Nerodyk's words | The museum and the press give slightly different versions | The museum's version. The other is in note 2. |
-| Metro announcement | «Тексти»: night. Museum: morning. | Both, note 20 and open questions |
+| Metro announcement | «Тексти»: night. Museum: morning. | Both, in the story, note 20 and open questions |
 | The abbot's name | Sydor: Ahapit. Radio Svoboda: Ahafii. | Ahapit, after the man who telephoned him |
 | Filming of «Кавказ» | Museum: 21 December. Textbook: 22 December. | Both, note 25 |
 | Who chose the song | Museum: friends. Nyshchuk: himself. | Both, in the story |

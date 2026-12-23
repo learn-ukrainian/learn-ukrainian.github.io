@@ -41,3 +41,41 @@ Astra's plain, quiet voice. The keys to the belfry, the two flags, the shield an
 3. **The metro announcement.** The words come from one publication, and the hour differs between night and morning.
 
 What was left out, and why, is in [scenes.md](scenes.md). The rules for writing about the living and the fallen are in [rules.md](rules.md).
+
+## Answers to the review
+
+By Claude Opus 5.6, 23 December 2026. The numbers are paragraphs and their notes. Each finding was checked at its source before anything was changed.
+
+### Corrected
+
+| Where | Now | Evidence and difference from the proposal |
+| --- | --- | --- |
+| 32 | Mykhailo Zhyznevskyi comes to the street, has his trade, his secret and his two days. His death is the last, plain sentence. | Museum 1796. It says he calmed "indignant people", so the text says «обурених людей», not the proposed «натовп». |
+| 33 | Yurii Verbytskyi carries tea first. Then the abduction and killing on 21 January, and the finding on the 22nd. | Museum 1779. The proposal put «напередодні» before the date it depends on, so both days are now in order. |
+| 2, Places | No adult is needed. The reader is told that some pages of the site show the wounded and the dead. | Rule 7 of [rules.md](rules.md). |
+| 11 | A note of its own under the paragraph. The caption has no number. | The name is printed on [a stamp of the Maidan post](https://commons.wikimedia.org/wiki/File:Stamp-8.jpg). |
+| 29 | The piece and its composer are named in the story. | «Тексти». The proposed «дізнавшись про це» is not in the source: the composer had already heard of Bohdan and wrote the notes down because he asked. |
+| 29, picture | The caption says that the sign is in Russian and that the words are a translation. | The sign itself. The Ukrainian words are those of the photographer's description. |
+| 20 | The story itself says that the sources disagree about the hour. | «Тексти»: night. Museum 1268: morning. |
+| 22 | The legend says "not once since", not "silent". The belfry is named with the cathedral. | Museum 1268. Ukrinform: the whole monastery was razed in the 1930s, and the cathedral was rebuilt with its belfry. The proposed «майже вісім століть» would stand beside «понад сім із половиною століть» in the same paragraph, so it was not used. |
+| 26, picture | The description says what is in the picture. | The picture. |
+| 51 | «Великий тлумачний словник сучасної української мови» | Title of the dictionary. |
+| 15, picture. 26. Question 4. | «уздовж яких». «ліхтарики та телефони й заспівали». «Якою справою заплатили б за неї ви?» | Clearer, and no «й» twice in a row. |
+
+### Kept
+
+| Where | Proposal | Why the text stays |
+| --- | --- | --- |
+| 6 | «пригощали» for «напували їх чаєм» | «Напувати» is right for people. ULIF explains the group «поїти, напувати» as «давати пити кому-небудь». The СУМ-20 mirror quotes I. Senchenko: «Мирослава напувала Лукерку Василівну чаєм». |
+| 44 | «в два» for «у два довгі ряди» | Правопис 2019, § 23, 1.5: «у» stands before «дв-» whatever comes before it. |
+| 17 | «в дзвони» for «бити у дзвони» | The same rule covers «зв-» and leaves its list of groups open. The ringer himself says «бити у дзвони», and his words are quoted two sentences later. |
+| 11, picture | Delete «Назва є і на марці пошти Майдану» | The sentence is true. The review looked at the stamp with Serhii Nihoian. Another stamp of the same post has the «Йолка» and its name. It lacked a source, and note 11 now gives it. |
+
+### The same kinds of mistake elsewhere
+
+- **A death told before the person.** The map card for Hrushevskoho Street announced two deaths while the reader was still at paragraph 28. It now says what the two men did there. Paragraph 35 mentions two dead in the Trade Unions Building without names. That sentence was not changed.
+- **A picture described wrongly.** All 14 were compared with their captions and descriptions. The visitors at Mezhyhiria are not behind the stern but along the bank. There are several flags over the barricade, not one. The poster of 22 November has a second line, so it is no longer "the whole demand".
+- **A claim without a source.** The caption of the stamp said that Serhii was drawn to resemble the young Shevchenko. Nothing records that. It now explains the inscription.
+- **A translated quotation.** The other quotations were already in Ukrainian where they were published.
+- **An adult beside the reader.** No other place.
+- **A sentence that needs its note.** Paragraphs 20 and 29 only.
