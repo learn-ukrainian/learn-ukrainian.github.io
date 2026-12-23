@@ -44,25 +44,13 @@ STATIC_FILES = (
 
 # Product modules whose import closure the startup preload warms.
 PRELOAD_MODULES = (
-    "scripts.project_api.state_build",
+    "scripts.project_api.state_coverage",
     "scripts.project_api.review_parsing",
-    "audit.config",
-    "audit.checks.activity_validation",
-    "yaml_activities",
-    "scripts.build.phase_constants",
     # Release modules the product routers import (machinery, not product code).
     "lu_machinery.research.research_quality",
-    "lu_machinery.research.research_markdown_utils",
 )
 
-OPTIONAL_PRELOAD_MODULES = (
-    "pymupdf",
-    # Not the deprecated `fitz` alias: its import calls pymupdf.message_warning,
-    # which writes to the stream captured when pymupdf was imported. A closed
-    # pytest capture stream then raises ValueError and aborts API startup.
-    "rag.poc_pair_page",
-    "rag.query",
-)
+OPTIONAL_PRELOAD_MODULES = ("rag.query",)
 
 # Same prefixes, tags and relative order as before the split.
 ROUTERS = (

@@ -7,8 +7,7 @@ import LevelLanding from '@site/src/components/LevelLanding';
 
 describe('LevelLanding module cards', () => {
   it('renders available modules as real links (role=link + href)', () => {
-    // Use a non-A1 level so LiveStatus is not mounted; the link contract is
-    // the same for every track that uses ModuleCard (#6712).
+    // The link contract is the same for every track that uses ModuleCard (#6712).
     render(
       <LevelLanding
         level="A2"

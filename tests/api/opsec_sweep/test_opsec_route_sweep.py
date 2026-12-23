@@ -799,7 +799,6 @@ def test_route_registry_matches_openapi_and_classifies_every_operation(
         route_contracts.contract_for_route("/api/session-streams/v1/health").response_schema_version
         == "session-streams.v3"
     )
-    assert route_contracts.contract_for_route("/api/state/preparation").response_schema_version == "authority.v2"
     assert route_contracts.contract_for_route("/api/orient").response_schema_version == "orient.v2"
     for record in records:
         if record.fixture == "skip":

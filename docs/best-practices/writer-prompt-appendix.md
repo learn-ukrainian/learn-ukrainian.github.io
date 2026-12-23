@@ -22,7 +22,6 @@ out of lesson scope.
 | `overrides/Sidebar.astro` | Sidebar override |
 | `Home.tsx` | Site landing page |
 | `LevelLanding.tsx` | Per-level overview page (e.g. `/a1/`) |
-| `LiveStatus.tsx` | Build-status indicator (admin-facing) |
 | `ActivityHelp.tsx` | UX helper rendered inside other activity components |
 | `ActivityPlaceholder.tsx` | Stub rendered when an activity id fails to resolve |
 | `utils.tsx` | Shared helpers (no JSX export) |

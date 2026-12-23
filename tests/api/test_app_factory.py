@@ -275,11 +275,6 @@ def test_step2_state_router_cluster_isolation(tmp_path: Path) -> None:
         assert first_summary.get("meta", {}).get("cache") == "miss"
         assert second_summary.get("meta", {}).get("cache") == "miss"
 
-        first_pipeline = first_client.get("/api/state/pipeline/a1").json()
-        second_pipeline = second_client.get("/api/state/pipeline/a1").json()
-        assert first_pipeline["modules"][0]["slug"] == "first-slug"
-        assert second_pipeline["modules"][0]["slug"] == "second-slug"
-
         first_summary_hit = first_client.get("/api/state/summary").json()
         assert first_summary_hit.get("meta", {}).get("cache") == "hit"
         assert first_summary_hit["tracks"]["a1"]["total"] == 1

@@ -61,11 +61,7 @@ BUDGETS = {
     "/api/runtime/recent?limit=50": 1.5,
     "/api/runtime/usage?days=7": 1.5,
     "/api/state/routing-budget": 1.5,
-    "/api/state/module/a1/1": 1.5,
-    "/api/state/pipeline/a1": 1.5,
-    "/api/state/review-coverage": 1.5,
     "/api/state/summary": 1.5,
-    "/api/state/track-health/a1": 1.5,
 }
 
 

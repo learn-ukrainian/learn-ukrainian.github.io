@@ -139,7 +139,6 @@ EXERCISED_READ_5XX_REASONS: dict[str, str] = {
     "GET /api/comms/channels/{name}/messages": "isolated fixture has no broker message store",
     "GET /api/comms/channels/{name}/threads/{thread_id}": "isolated fixture has no broker thread store",
     "GET /api/rules": "isolated fixture has no deployed rule files",
-    "GET /api/state/preparation/{track}/{slug}": "sparse isolated fixture omits the curriculum tree",
 }
 
 
