@@ -42,8 +42,8 @@ These were the newest heads on 23 December 2026. The page design came from `main
 | Notes | 85 | 43 | 59 | 85 | 36 | 26 | 26 | 36 |
 
 A word is an unbroken run of letters; the counts come from the finished pages. A question is one numbered
-task, which may contain several question marks. The cover picture repeats one of the pictures in the Sofia
-versions and is not counted again.
+task, which may contain several question marks. The cover of an Olha version is a photograph of its own and is
+counted. The cover of a Sofia version repeats one of its pictures and is not counted again.
 
 ## How the pages were built
 
@@ -87,8 +87,10 @@ Notes that the writers left for editors at the head of a draft are not on the pa
 - sofia-1 and sofia-4: «преставитися» is in the word list but occurs in the story only inside a linked
   quotation, so it is not marked. sofia-2 and sofia-3: «послух» is in the word list but not in the
   story.
+- olha-2 has no "meanwhile in the world", "where to go" or "recordings". The other three lives have them.
 - sofia-2 has no "then and now", "what is not known" or "where to go".
-- sofia-3 has no "then and now" and no separate section on claims.
+- sofia-3 has no "then and now".
+- sofia-2 and sofia-3 have no separate section on claims: one myth stands in the section on words.
 - sofia-1 and sofia-4 have no "where to go".
 - sofia-2 and sofia-3 have no list of picture credits; the credits are in the captions.
 - sofia-4 has 8 story paragraphs without a note, and sofia-3 has one.
