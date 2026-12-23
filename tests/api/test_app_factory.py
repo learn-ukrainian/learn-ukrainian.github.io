@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import subprocess
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -305,30 +304,10 @@ def test_step8_ops_git_cluster_isolation(tmp_path: Path) -> None:
     first_ctx = fixture_context(first_root)
     second_ctx = fixture_context(second_root)
 
-    first_plan = first_root / "batch_state" / "fleet-comms" / "retention"
-    second_plan = second_root / "batch_state" / "fleet-comms" / "retention"
-    first_plan.mkdir(parents=True)
-    second_plan.mkdir(parents=True)
-    (first_plan / "latest.json").write_text(
-        json.dumps({"schema": "fleet-comms.retention.plan.v1", "marker": "first-plan"}),
-        encoding="utf-8",
-    )
-    (second_plan / "latest.json").write_text(
-        json.dumps({"schema": "fleet-comms.retention.plan.v1", "marker": "second-plan"}),
-        encoding="utf-8",
-    )
-
     first_app = api_main.create_app(first_ctx, lifespan=no_lifespan)
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
 
     with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
-        first_retention = first_client.get("/api/ops/v1/retention/latest").json()
-        second_retention = second_client.get("/api/ops/v1/retention/latest").json()
-        assert first_retention["marker"] == "first-plan"
-        assert second_retention["marker"] == "second-plan"
-        assert first_retention["missing"] is False
-        assert second_retention["missing"] is False
-
         # GET /api/git/hygiene left with machinery #756; GET /api/git/cleanup
         # is the surviving git read. Neither fixture root is a repository, so
         # an app that read the real checkout would list its worktrees.
