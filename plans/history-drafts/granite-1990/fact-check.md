@@ -1,8 +1,35 @@
 # Fact check · Revolution on Granite
 
+## Second edition
+
+The checks here are the second editor's own. The independent Ukrainian review is ordered by the coordinator and belongs to the pull request.
+
+| Check | Result |
+| --- | --- |
+| Quotations | Every quoted passage and line of dialogue was compared by a script with the saved text of its source. All match after normalizing case, dashes, apostrophes and spacing. A quotation interrupted by the narrator was compared in its parts. Titles, words read from a photograph and the myths' headlines were checked by eye. |
+| Slips corrected inside quotations | «періжечки» in the typed recollection is printed as «пиріжечки». |
+| Demands | Read from the photograph of the placard. The six points of the sheet of 2 October and the encyclopedia's "autumn" are named in the note. |
+| Promises | Read from the full text of Resolution 402-XII. The words in quotation marks are the resolution's own. |
+| What came of it | Read in the acts and in the transcript of 23 October. The date of the 1994 election comes from OPORA. The content of the resolution of June 1991 was also checked against a retelling with a deputy's speech. |
+| Living people | Only their recorded words and public acts of 1990, with their role at that time. |
+| Myths | Each has a source that repeats it and the evidence against it. |
+
+### Disagreements the lesson shows
+
+- Forty people or at most fifty on the first morning.
+- Ten thousand or fifty thousand defenders on 6 October.
+- Ten or eleven tents at parliament.
+- Spring or autumn 1991 for the election.
+- The spelling of Roksoliana Shymchuk's surname.
+- An age limit of 25 in the law, 24 in one recollection.
+
+## First text
+
+The three rounds below concern Astra's page.
+
 Independent source checker in every round: **gemini-4-neon-high** via AGY. The checks concern the learner page. The [dossier](dossier.md) holds research leads. The [source register](sources.md) distinguishes the original records, catalogue descriptions, reproductions and recollections.
 
-## Round 1 · revise
+### Round 1 · revise
 
 Markdown SHA-256 `11553f4123ac54a4cbcdc604bfa89467c910482b2fc503f52a7a87542d1d1053`. Of 66 grouped units, the checker marked 46 supported, 10 imprecise, one contradicted and nine with access problems. Five of five direct quotations matched. Seven access cases had corroboration. The reverse of leaf 9 and the memorial account still needed direct evidence.
 
@@ -14,11 +41,11 @@ Markdown SHA-256 `11553f4123ac54a4cbcdc604bfa89467c910482b2fc503f52a7a87542d1d10
 | Paragraph 13 and note 13 | Protocol 1 records agreement on points, protocol 2 on the draft. The vote of 296 was procedural. The following vote of 314 adopted the resolution. The new note starts on p. 65 and drops an unrelated citation. |
 | Record access | Replaced inaccessible address, ballot and vote links with readable records. The archive exhibition and memorial reports were captured separately. The source register gives the limits of each. |
 
-## Round 2 · revise
+### Round 2 · revise
 
 Markdown SHA-256 `3379c6945683425ee6da1513e94d814a53c5a788e243874f8e1ec6e12cf626f4`. The expanded page received a fresh audit. Of **152 units**, 149 were supported and three needed more precise wording. No contradiction or unattested assertion remained. All **12 quotation occurrences** matched. The count includes repetitions in the questions.
 
-### Sentence coverage
+#### Sentence coverage
 
 P numbers follow the 23 prose paragraphs in reading order. S numbers count sentences within them. Each range covers every sentence in that paragraph. The table records the second reading, before the final edits below.
 
@@ -48,11 +75,11 @@ P numbers follow the 23 prose paragraphs in reading order. S numbers count sente
 
 The other **53 units** were the title, notes 1–25, photograph alternative text and caption, four map components, rows 1–5, chronology entries 1–8, glossary entries 1–5 and questions 1–3. The audit supported all of them. The map check covered title, description, relative positions with labels, and caption. It established that the second camp was present by 16 October. The two sources give different tent counts.
 
-### Access audit
+#### Access audit
 
 Of 32 source targets counted without page fragments, 24 were accessible to the checker or available through the supplied image or local tools. Five parliamentary law pages returned challenges. The checker used the linked reproductions and the parliamentary proceedings. The archive exhibition and Espreso resisted direct retrieval, so the checker used the captured excerpts. The official dictionary site was inaccessible. Three definitions were checked through the СУМ-20 mirror. These eight live-access limits remain distinct from the findings about the text.
 
-## Round 3 · pass on every changed line
+### Round 3 · pass on every changed line
 
 Final Markdown SHA-256 `497fca1845aeb47aeea713cafa2b131ae3aaf25fad4e7c97d36de5a8a6363111`. The checker verified both input hashes and examined every changed sentence against its record. All **12/12 changed lines** were supported. The other lines retain the second audit. The checker found no blocking residual.
 

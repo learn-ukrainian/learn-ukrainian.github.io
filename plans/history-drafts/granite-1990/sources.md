@@ -1,8 +1,44 @@
 # How to read the evidence
 
+## Second edition · records added
+
+The sections after this one were written for the first text. They still hold for every record the lesson keeps. The notes under the story name the source of each passage. This table says what kind of witness each new record is.
+
+| Record | What it is | Used for |
+| --- | --- | --- |
+| [Vakhtang Kipiani, «Новое время», no. 36, 2015](https://nv.ua/ukr/magazine/journal/n36_02102015/first-maidan-36-20004010.html) | A historian who was a participant prints the telegram and names its keeper | The telegram, the pegs, the mail, Honchar's granddaughter |
+| [Vakhtang Kipiani, Suspilne Kultura](https://suspilne.media/culture/182073-spogadi-kipiani-pro-revoluciu-na-graniti-goloduvanna-pogrozi-ta-peremoga/) | Recollection, about thirty years later | The slip of paper, the night of the alert, the end of the fast |
+| [Yurii Slisaruk, memory.org.ua](https://memory.org.ua/dodatkovi-statti/yuriy-slisaruk-uchasnik-studentskoyi-revolyuciyi-na-graniti/) | Recollection, spoken, typed with slips | The first morning, the pies, the dean, the cornflowers |
+| [Mykhailo Svystovych, «Сіль», 2013](https://web.archive.org/web/2014/http://soli.com.ua/2013/10/07/revolyutsiyu-na-hraniti-my-buly-tsynikamy-yaki-zahynuly-b-zarady-ideji-myhajlo-svystovych/) | Interview, archived copy | His mother, the factory, the parquet |
+| [Oles Donii, «Сіль», 2013](https://web.archive.org/web/2014/http://soli.com.ua/2013/10/14/oles-donij-revolyutsiyu-zadumaly-v-hurtozhytku-filosofskoho-fakultetu/) | Report of a lecture, archived copy | Who knew the plans and when |
+| [«Хмарочос»](https://hmarochos.kiev.ua/partner/rng/) | Popular history with quotations and references to the press of 1990 | Headbands, Honchar's statement, the school committee, Masol in 2000 |
+| [Encyclopedia of the History of Ukraine](https://www.history.org.ua/?termin=revoljutsija_na_graniti) | Article by Stanislav Kulchytskyi | Dates, counts, Honchar's diary, the number 239 |
+| [Kisly's guide](https://www.3rnatolin.eu/wp-content/uploads/3r-library/3R-WORKING-PAPER-Martin-Oleksandr-Kisly-Archival-guide-to-the-Revolution-on-Granite-Kiyv-2016.pdf), pp. 16–22 | Retelling of the bulletins of the People's Movement, an opposition publication | The veterans, 10 October, the streets, the second camp |
+| [Suspilne Lviv](https://suspilne.media/lviv/67758-ce-buli-nezabutni-casi-mi-dumali-so-mozemo-sos-zminiti-ucasnica-revolucii-na-graniti/) | Interview with a participant | The women from Lviv |
+| [Suspilne, chronicle](https://suspilne.media/67513-30-ta-ricnica-revolucii-na-graniti-hronika/) | Journalistic chronicle | The tickets, the criminal cases |
+| [Guide to Kyiv monuments](https://pamyatky.kiev.ua/streets/maydan-nezalezhnosti) · [history of the metro station](https://tykyiv.com/city/istoriia-stantsiyi-metro-maidan-nezalezhnosti/) | Local history | The monument, its granite and size, the names of the square |
+| Laws [2004-XII](https://zakon.rada.gov.ua/laws/show/2004-12#Text), [1431-XII](https://zakon.rada.gov.ua/laws/show/1431-12#Text), [1975-XII](https://zakon.rada.gov.ua/laws/show/1975-12#Text), [3623-XII](https://zakon.rada.gov.ua/laws/show/3623-12#Text), [1272-XII](https://zakon.rada.gov.ua/laws/show/1272-12#Text) | Acts, read in archived copies of the parliamentary site | The third column of the table |
+
+### Pictures
+
+| File | Author and licence | Note |
+| --- | --- | --- |
+| camp, steps | [Maidan Museum](https://www.maidanmuseum.org/uk/storinka/revolyuciya-na-graniti), CC BY 4.0 as the page states | The page names no photographer |
+| demands, p239, posters | Hunger strikers, public domain, Wikimedia Commons | Photographed at an exhibition in 2012 |
+| before | Thomas T. Hammond, University of Virginia, CC BY-SA 4.0 | Commons guesses 1975. The caption says "1970s" |
+| street | Star61, CC BY-SA 4.0 | 1980s |
+| hall | Волтарс, CC BY-SA 4.0 | 2010 |
+| red | Константинъ Буркут, CC BY-SA 4.0 | 2021 |
+| rally | М. Яковенко, В. Білецький, public domain | Early 1990s |
+| ballot | Verkhovna Rada of Ukraine, public domain | 1991 |
+
+Both maps are drawn for this lesson from OpenStreetMap (ODbL) and Natural Earth (public domain).
+
+## First text · how the records were read
+
 The lesson compares the [photographed placard][post] with the **enacted** [Resolution 402-XII][resolution]. Each numbered row follows the resolution. A request, a negotiating position and an enacted clause can differ. The 2 October sheet, the 15 October statement and the placard are distinct witnesses. All page numbers below refer to printed pagination unless marked PDF.
 
-## Independent checks on the Sol dossier
+### Independent checks on the Sol dossier
 
 | Record opened | Finding and editorial use |
 | --- | --- |
@@ -15,7 +51,7 @@ The lesson compares the [photographed placard][post] with the **enacted** [Resol
 | [Sitting 18][oct17], pp. 65–73 | The commission report names the students. The chair distinguishes **296** for voting on the draft as a whole from **314** for adoption. For wording use the final resolution, including its unnumbered last paragraph. |
 | [Sitting 19][oct23], pp. 6–7, and [Resolution 403-XII][resign] | The chair reads Masol’s application and announces **254** in favour. Clause 1 releases him on 23 October. The spoken draft and printed act use different verbs. Neither is silently substituted into a quotation. |
 
-## Other witnesses and points of disagreement
+### Other witnesses and points of disagreement
 
 - [Sitting 13][oct15], pp. 73–75, identifies the speaker as the Kyiv student union leader. The transcript renders the first vowel of his surname as **у**. [The Institute of National Memory][calendar], [the recording catalogue][video] and [sitting 18][oct17] establish his identity. The two speakers disagree about access to the broadcast. The lesson preserves both perspectives.
 - [The account of the march][march] records the invitation to enter the chamber. In a [2010 interview][interview], Ivashchyshyn explains why a parliamentary decision mattered to him and why the students wanted a visible concession. His hindsight cannot establish the motives of every negotiator.
@@ -25,11 +61,11 @@ The lesson compares the [photographed placard][post] with the **enacted** [Resol
 - [Act and resolution of 24 August 1991][act], [ballot prescribed by 1661-XII][ballot] and [parliament’s summary of the vote][vote]. The question on the ballot concerned the Act. The confidence vote envisaged in October 1990 had a different object.
 - The [parliamentary visitor notice][parliament], [district street history][street], [museum][museum] and [OpenStreetMap contributors][map] locate the two sites. The schematic indicates relative positions only. Map data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). [Suspilne Lviv][memorial] identifies him as the founder of Dzyga and dates the memorial and his death. The [Lviv report][remember] describes the memorial, its steel construction and the phone drawer. The connection to the camp telephone is the narrator’s own.
 
-## Where to find the legislation
+### Where to find the legislation
 
 The [Declaration][decllaw], [student demands resolution][resolutionlaw], [release from office][resignlaw], [independence resolution and Act][actlaw] and [ballot][ballotlaw] link to the parliamentary database. Where that site presented an access check, wording was checked against the linked reproductions on Дебет-Кредит and the LICA legal archive. These are copies of the acts. The verbatim record of debate serves a different purpose.
 
-## Quotation register
+### Quotation register
 
 | Passage in the lesson | Exact witness |
 | --- | --- |
@@ -46,7 +82,7 @@ The [Declaration][decllaw], [student demands resolution][resolutionlaw], [releas
 
 Whitespace across line breaks is normalized. Terminal punctuation follows the surrounding sentence. Institutional names and the factory name are labels. The names of the publications in source notes identify the records.
 
-## Vocabulary
+### Vocabulary
 
 The [Ukrainian Lingua-Information Fund][ulif] supplies the stressed headwords. VESUM supplies morphology. The short senses of *постанова* and *чинний* are from ULIF. For *відставка*, *референдум* and *націоналізація* the available [СУМ-20][sum] entries were mirror copies from slovnyk.me, with no official verification claimed. Legal examples come from the cited proceedings. See [the language checks](readers.md) for coverage and exceptions.
 
