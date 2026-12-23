@@ -17,10 +17,15 @@ The line through the lesson runs from a telegram to a square whose name did not 
 | Tents in two or three minutes, permission three hours later | city council | The permission came after the fact. Few readers know how close it was. |
 | Warm socks and a telephone | Oleh Kuzan | A revolution made of household things. |
 | Folding beds from the party secretary | Kyiv Polytechnic | The other side was made of people too. |
+| "We have brought you some pies" | Yurii Slisaruk and kind grandmothers | A line of comedy that only a hunger strike could write. |
+| Policemen at night | the patrol on duty, the students | They came to watch and stayed to talk. |
+| Expelled by telephone | Yurii Slisaruk, a deputy dean | What it could cost a student, in one short sentence. |
 | Hiding from the cameras, and from mother | Mykhailo Svystovych | The funniest line of the whole story, and it is a son's fear. |
 | Aubergines and a slip of paper | Vakhtang Kipiani and his mother | The demands reach the reader the way they reached him: from a mother who went to the square and wrote them down. |
 | Three veterans with flowers | veterans of the war, Kyivans | A clash everybody expected and that did not happen. The other side gets its dignity. |
 | Laughter in the hall | Ihor Yukhnovskyi, Oles Honchar | It turns the city. It also explains the number in the telegram. |
+| His granddaughter on the square | Oles Honchar | One line. She is not named in the source or in the lesson. |
+| Two hours at the television building | five deputies, several thousand Kyivans, Leonid Kravchuk | The street wins a broadcast at 21:27. It prepares the reader for the talk about a cable. |
 | "Where the broadcast goes, there are no people" | Oles Donii, Leonid Kravchuk | Astra's best scene, from the transcript. |
 | Fifteen to twenty minutes for a cable | the minister of communications | How the argument ended: somebody had to pull a wire. Astra's text stopped before it. |
 | Guards face down on the granite, the others behind Lenin | Vakhtang Kipiani | Fear and laughter in one night. |
@@ -41,12 +46,12 @@ The line through the lesson runs from a telegram to a square whose name did not 
 | A strike committee in the seventh form | One paragraph after the march |
 | Khreshchatyk blocked with folding beds, announced five minutes before | Map stop and one sentence |
 | Sleeping on the parquet of the occupied university | One paragraph, with the mine alert |
-| Pegs ordered at the Bilshovyk factory | One clause |
 | The Bulgarian students, and the mistake about a president and a prime minister | Open questions: why Masol |
 | Yakiv Zaiko, a deputy who fasted there in 1990 | One paragraph near the end: his life first, one plain sentence |
 | The institute of the meat and dairy industry signs for hungry people | One sentence, with the march |
 | Donii's plan to fill the detention cells | One sentence, first day |
-| A telegram "from Mongolian students to Syrian democrats" | One clause |
+| Telegrams "from Mongolian students to Syrian democrats" | One clause, with the post office |
+| A padded jacket made in North Korea | One sentence, with the cornflowers of 17 October |
 
 ## Myths
 
@@ -60,7 +65,7 @@ The line through the lesson runs from a telegram to a square whose name did not 
 | Scene | Why |
 | --- | --- |
 | How the students began and ended the fast, blood sugar, what the body feels on which day, fasting without water | Harm to a young reader. The lesson says that doctors checked them daily and that some went to hospital. |
-| Talk of self-immolation | The same. It is part of Honchar's diary entry, so the quotation is cut before it and the cut is marked. |
+| Talk of self-immolation | The same. It is part of Honchar's diary entry, so the lesson quotes one other sentence of that entry. |
 | The rosehip drink said to be poisoned | One person's memory, no analysis, an accusation against nobody and everybody. |
 | The deputy who wanted tanks, the doctor who said "let them not eat" | One memory of something read later, about a named person who cannot answer. |
 | Placards about dying for Ukraine | They were there. A lesson for young people does not need them as decoration. |
@@ -68,6 +73,9 @@ The line through the lesson runs from a telegram to a square whose name did not 
 | 380 thousand or 760 thousand roubles left over | The same person gives two sums in two interviews. |
 | The arrest of Oles Donii after the strike | Suspilne reports it without a date, and no document was found. Named in the text only as reported, with the promise that was broken. |
 | Politicians who were in the camp and later quarrelled | Later politics. The lesson does not list them. |
+| Two well-known poets who passed the students on the first morning and did not join | One memory, with rude words, about named people who can no longer answer. |
+| The banner from the footballers of Dynamo | A caption in one recollection, no second source. |
+| The sit-down on the road at the Bilshovyk factory; the pegs ordered there | The lesson already has one factory and one blocked street. |
 | What living participants do today, where they serve, where they are | Not our business, and in wartime it can harm them. It stays out even where a newspaper printed it. |
 | Portraits of living participants | The museum shows them with their names. We quote them and show the camp. |
 | The hunger strike of 1992 | Another story. |
