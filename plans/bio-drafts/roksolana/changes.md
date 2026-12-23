@@ -8,11 +8,11 @@ Paragraph numbers are those of the new [draft](draft.md).
 | Measure | Result |
 | --- | ---: |
 | Astra's parts kept, same titles, same order | 10 of 10 |
-| Astra's words kept, in order | 47.3 % |
-| Astra's words as a share of the new story | 47.7 % |
-| Paragraphs left untouched | 2 of 74 |
+| Astra's words kept, in order | 46.8 % |
+| Astra's words as a share of the new story | 47.0 % |
+| Paragraphs left untouched | 1 of 74 |
 | Paragraphs now | 95 (was 74) |
-| Words now | 2,596 (was 2,618) |
+| Words now | 2,607 (was 2,618) |
 
 This is a rewrite inside Astra's plan, not a light edit. The plan, the opening letter, the question in
 the first title, the plain short sentences and the habit of asking «чи знаємо ми це?» are Astra's.
@@ -69,6 +69,27 @@ another rumour. The [scene list](scenes.md) shows every choice.
 
 Luther and Copernicus: the pack gives only encyclopedia year pages for 1517 and 1543. Both events
 now rest on Ukrainian school textbooks (Ladychenko 2025, p. 72; Pryshliak 2019, pp. 6 and 133).
+
+## Answers to the first Ukrainian review
+
+Правопис is the 2019 edition. Page numbers of Busbecq and Yermolenko were read in the books themselves.
+
+| Finding | Answer | Evidence |
+| --- | --- | --- |
+| 65: «успадкує батькові» | Corrected in the text and the note: «успадкує батьків престол» | СУМ-20 (slovnyk.me copy): успадкувати «що» |
+| Card «аспр» credited to УМІФ | Label removed. The other 54 cards were checked: УМІФ has each word with this stress | УМІФ: not found |
+| «ХІХ» in Cyrillic letters | Latin «XIX» in 89 and 90, and Latin «I» in two quotations from Krymskyi (notes 16 and 29) | One form in the whole entry |
+| в / у, з / із | All eight places corrected, and five more of the same kind: 8, 32, 36, 68 and the card «намет» | Правопис § 23 (after a comma or dash), § 25 (before a single з, с, ц, ж, ч, ш) |
+| 77: why Bayezid needed forgiveness | One sentence added: he stood behind the revolt, and the sultan learned of it. The suspicion was more than a suspicion, so the text says so | Busbecq, pp. 180 and 185 |
+| 1533 or 1534 points to note 33 | Points to note 37. Four more dates were missing from their notes (1526, 1538–1539, 1553, 1566), and 1999: the source is now named | Yermolenko, pp. 275, 276, 55 |
+| Alt text of the Rohatyn photograph | «Напис на п’єдесталі пам’ятника» | The photograph |
+| Mihrimah wrote «разом із матір’ю» | «Як і мати, писала польському королеві» | Halenko, p. 115: her own letter, same embassy |
+| «невідомо» in 15, 16 and 17 | 16 now says «ми не знаємо» | — |
+| Bridge from Mehmed's mosque (50) to her own buildings | Refused. The mosque was not her foundation: the sultan built it, or both parents honoured their son with it. Paragraph 51 already joins her buildings with «Будувала Гюррем і в Єрусалимі» | Yermolenko, p. 11; Trevisano, p. 116 |
+| Future tense in 49 | Kept. «Через п’ять років він стане…» looks ahead from 1539, as «писатимуть» does in 63. No rule forbids it | — |
+
+Found on the way: note 87 cited Busbecq, p. 418. The words stand in the translators' note to p. 111.
+The line about the models that wrote the text is gone from the page.
 
 ## Least certain
 
