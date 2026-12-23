@@ -1,8 +1,8 @@
 {
   "schema": "source-tool-import-baseline.v1",
   "denominator": {
-    "cli_count": 367,
-    "probe_count": 734,
+    "cli_count": 364,
+    "probe_count": 728,
     "cli_paths": [
       "scripts/analytics/vocab_progression.py",
       "scripts/atlas/a1_selection.py",
@@ -28,7 +28,6 @@
       "scripts/atlas/word_card_parity.py",
       "scripts/audio/batch_synthesize_opus.py",
       "scripts/audio/generate_pronunciation.py",
-      "scripts/audit/a1_v1_method_one.py",
       "scripts/audit/aggregate_review_findings.py",
       "scripts/audit/alignment_audit.py",
       "scripts/audit/apply_source_inventory_promotion.py",
@@ -77,10 +76,8 @@
       "scripts/audit/curriculum_qg_harness.py",
       "scripts/audit/cursor_judge_calibration.py",
       "scripts/audit/decision_lineage.py",
-      "scripts/audit/errorcorrection_embed_scan.py",
       "scripts/audit/finalize_activity_quality.py",
       "scripts/audit/find_dead_code.py",
-      "scripts/audit/fix_level_schemas.py",
       "scripts/audit/flag_contested_calque_gold.py",
       "scripts/audit/generate_activity_quality_queue.py",
       "scripts/audit/generate_daily_pool.py",
@@ -372,7 +369,7 @@
       "scripts/wiki/sources_db.py",
       "scripts/wiki/ukrainian_wiki_corpus.py"
     ],
-    "cli_paths_sha256": "e5a2d5898bc2b88b16e70e024628b082c9d2d34089feac18c4262ac2bdb89b4b"
+    "cli_paths_sha256": "0080b768a59e405ea2c3c3d2d6b8342a2a69829126822e09798b73e9a09959bc"
   },
   "failures": [
     {
