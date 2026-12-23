@@ -21,7 +21,9 @@ from tests.audit.test_post_build_review import (
     _passing_semantic,
     _provider_raw,
     _provider_semantic,
+    _published_page_runner,
     _raw,
+    _reuse_vocabulary_candidates,
     _reviewer,
     check_each_schema_once,  # noqa: F401 - autouse fixture
 )
@@ -38,34 +40,6 @@ def malyshko_packet() -> dict:
 @pytest.fixture(scope="module")
 def a1_packet() -> dict:
     return pbr.prepare_review(f"a1/{pick_archive_only_slug()}", _reviewer())
-
-
-def _reuse_vocabulary_candidates(monkeypatch: pytest.MonkeyPatch, packet: dict) -> None:
-    """Reuse the real fixture's VESUM surface candidates for a rebuild of the same module.
-
-    They depend only on the target materials, which a policy-only rebuild does not
-    change; the fixtures above build them for real.
-    """
-    monkeypatch.setattr(
-        pbr,
-        "build_vocabulary_surface_candidates",
-        lambda *_args, **_kwargs: copy.deepcopy(packet["vocabulary_surface_candidates"]),
-    )
-
-
-def _runner_from_packet(packet: dict):
-    """Reuse the real fixture's audit results for tests about later review stages."""
-
-    def run(argv, **_kwargs):
-        script = Path(argv[1]).name
-        assert script in {"track_deterministic_audit.py", "module_size_policy_audit.py"}, script
-        stage = "track_audit" if script == "track_deterministic_audit.py" else "size_policy"
-        result = packet["deterministic"][stage]["result"]
-        if stage == "size_policy":
-            result = [result]
-        return subprocess.CompletedProcess(argv, 0, json.dumps(result), "")
-
-    return run
 
 
 def test_core_packet_inventories_claimable_learner_statements(a1_packet: dict) -> None:
@@ -231,7 +205,7 @@ def test_packet_bound_contract_finalizes_short_supplied_finding(
 
     monkeypatch.setattr(pbr, "evaluate_mechanical_track_policy", with_short_finding)
     _reuse_vocabulary_candidates(monkeypatch, malyshko_packet)
-    packet = pbr.prepare_review("bio/andrii-malyshko", _reviewer(), runner=_runner_from_packet(malyshko_packet))
+    packet = pbr.prepare_review("bio/andrii-malyshko", _reviewer(), runner=_published_page_runner(malyshko_packet))
     content_path = packet["target"]["files"]["content"]
     supplied_finding = next(
         finding for finding in packet["deterministic"]["policy_findings"] if finding["id"] == "short-learner-level-meta"
@@ -313,7 +287,7 @@ def test_semantic_pass_cannot_override_mechanical_high(bilash_packet: dict, monk
         lambda *args, **kwargs: copy.deepcopy(policy_findings),
     )
     _reuse_vocabulary_candidates(monkeypatch, bilash_packet)
-    packet = pbr.prepare_review("bio/oleksandr-bilash", _reviewer(), runner=_runner_from_packet(bilash_packet))
+    packet = pbr.prepare_review("bio/oleksandr-bilash", _reviewer(), runner=_published_page_runner(bilash_packet))
     result = pbr.finalize_review(packet, _raw(_passing_semantic(packet)))
 
     assert result["combined_disposition"]["status"] == "BLOCK"
@@ -443,7 +417,7 @@ def test_quality_dimension_reuses_supplied_deterministic_finding_id(
 
     monkeypatch.setattr(pbr, "evaluate_mechanical_track_policy", with_supplied_finding)
     _reuse_vocabulary_candidates(monkeypatch, malyshko_packet)
-    packet = pbr.prepare_review("bio/andrii-malyshko", _reviewer(), runner=_runner_from_packet(malyshko_packet))
+    packet = pbr.prepare_review("bio/andrii-malyshko", _reviewer(), runner=_published_page_runner(malyshko_packet))
     external = next(
         finding for finding in pbr._deterministic_findings(packet) if finding["id"] == "supplied-deterministic-finding"
     )
