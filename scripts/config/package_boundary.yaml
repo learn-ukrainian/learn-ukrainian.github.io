@@ -1,5 +1,8 @@
 schema: package-boundary.v1
 packages:
+  a1_course:
+    reason: Checks of the A1 lessons before anyone reads them (#14360).
+    role: product
   ai_agent_bridge:
     reason: operator classification
     role: machinery

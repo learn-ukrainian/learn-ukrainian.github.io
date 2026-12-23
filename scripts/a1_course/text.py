@@ -1,0 +1,58 @@
+"""What the text of an A1 lesson must not hold: production notes, descriptions of sounds, orders outside an exercise,
+and directions in Ukrainian before the learner can read them."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterator
+from pathlib import Path
+
+from scripts.a1_course.page import CYRILLIC, Fault, Line, Page
+from scripts.audit.check_lesson_text import scan_text
+from scripts.audit.content_surface_gates import scan_surface_text
+
+PRODUCTION_NOTE = re.compile(
+    r"\b\d+ min(?:ute)?s?\b|marks a recording|not counted|\bthis page\b|\bdraft\b|\bpreview\b|\bTODO\b|\bVERIFY\b"
+    r"|\bPR #?\d|#\d{3,}|\bcto-|\ba1l\d",
+    re.I,
+)
+SOUND_DESCRIPTION = re.compile(
+    r"sounds? like the (?![А-ЯІЇЄҐ]\b|\s)|sounds? like (?:an? |English|in )|pronounced (?:like|as)|as in (?:the )?English"
+    r"|\bas in “|close to the|\b(?:rolled|throat|vibration|lips|tongue|loch|hiss|breathy|softer than)\b",
+    re.I,
+)
+ORDER = re.compile(
+    r"(?:^|[.!?:—] )(?:(?:Now|Then|First|Next|Please|And|So),? )?"
+    r"((?:[Ll]isten|[Ww]atch|[Rr]ead|[Ll]ook|[Tt]ap|[Cc]lick|[Pp]ress|[Pp]lay|[Cc]hoose|[Rr]epeat|[Ss]ay|[Tt]ry|[Nn]otice"
+    r"|[Rr]emember|[Cc]ompare|[Ff]ind|[Ww]rite|[Tt]race|[Ll]earn(?! Ukrainian\b)|[Tt]ake|[Oo]pen|[Gg]o|[Pp]oint|[Cc]opy|[Tt]ype|[Ii]magine"
+    r"|[Tt]hink|[Cc]over|[Cc]ount|[Mm]atch|[Pp]ick|[Uu]se|[Pp]ut|[Mm]ake|[Dd]o|[Dd]on[’']t|[Ll]et[’']s)\b(?! you\b)[^.!?]*)"
+)
+# Units 1-6 explain in English and give directions in English; from unit 7 on, familiar directions are Ukrainian.
+ENGLISH_UNTIL_UNIT = 6
+DIRECTIONS = {"instruction", "title", "hint", "label"}
+
+
+def _described(line: Line) -> str:
+    return f"“{line.text[:90]}”"
+
+
+def _line_faults(line: Line, unit: int) -> Iterator[str]:
+    if found := PRODUCTION_NOTE.search(line.text):
+        yield f"a note about the making of the lesson, “{found[0]}”: {_described(line)}"
+    if found := SOUND_DESCRIPTION.search(line.text):
+        yield f"describes how something sounds, “{found[0]}”: {_described(line)}"
+    if line.kind in ("text", "heading") and not line.in_exercise and (found := ORDER.search(line.text)):
+        yield f"gives an order outside an exercise: “{found[1][:90]}”"
+    is_direction = line.kind in ("heading", "label") or line.key in DIRECTIONS
+    only_ukrainian = CYRILLIC.search(line.text) and not re.search("[A-Za-z]", line.text)
+    if unit <= ENGLISH_UNTIL_UNIT and is_direction and only_ukrainian:
+        yield f"a direction or heading only in Ukrainian: {_described(line)}"
+
+
+def text_faults(page: Page, unit: int) -> list[Fault]:
+    faults = [Fault(page.lesson, line.place, reason) for line in page.lines for reason in _line_faults(line, unit)]
+    for line in page.lines:
+        surface = scan_surface_text(line.text, level="a1", include_language_policy=False)["findings"]
+        faults += [Fault(page.lesson, line.place, f"{f['message']}: “{f['text']}”") for f in surface]
+        faults += [Fault(page.lesson, line.place, f.problem) for f in scan_text(line.text, Path("lesson.md")) if f.level == "error"]  # fmt: skip
+    return list(dict.fromkeys(faults))
