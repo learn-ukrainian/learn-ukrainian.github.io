@@ -62,7 +62,7 @@ In joined handwriting, т can look like an English *m*, и like *u*, п like *n*
 
 ### All 33 letters
 
-| Print | By hand | Name ▶ | Sounds like | Anna’s video |
+| Print | By hand | Name | Sounds like ▶ | Anna’s video |
 | :---: | :---: | --- | --- | :---: |
 | **А а** | *А а* | a | a in *father* | [▶](https://www.youtube.com/watch?v=hvB3VpcR3ZE) |
 | **Б б** | *Б б* | be | b in *bed* | [▶](https://www.youtube.com/watch?v=V1hxBE_JbGg) |
@@ -94,7 +94,7 @@ In joined handwriting, т can look like an English *m*, и like *u*, п like *n*
 | **Ч ч** | *Ч ч* | che | ch in *cheese* | [▶](https://www.youtube.com/watch?v=UsJkbdsY2RA) |
 | **Ш ш** | *Ш ш* | sha | sh in *shop* | [▶](https://www.youtube.com/watch?v=1D-6MIw3OXY) |
 | **Щ щ** | *Щ щ* | shcha | shch in *fresh cheese* | [▶](https://www.youtube.com/watch?v=QmBLieIuf6Q) |
-| **Ь ь** | *Ь ь* | м’яки́й знак (soft sign) | no sound of its own | [▶](https://www.youtube.com/watch?v=cJlal8XKBxo) |
+| **Ь ь** | *Ь ь* | м’яки́й знак (soft sign) | no sound of its own (you hear its name) | [▶](https://www.youtube.com/watch?v=cJlal8XKBxo) |
 | **Ю ю** | *Ю ю* | yu | u in *use* | [▶](https://www.youtube.com/watch?v=9JdIBYCTWGw) |
 | **Я я** | *Я я* | ya | ya in *yard* | [▶](https://www.youtube.com/watch?v=yhSAf41LX8I) |
 
@@ -360,4 +360,4 @@ When you introduce yourself, your name comes straight after **Мене́ зва�
 
 ## Voices
 
-Most of the words and all of Anna’s lines are spoken by Anna Ohoiko, a teacher of Ukrainian. They come from the free pages of [Ukrainian Lessons](https://www.ukrainianlessons.com/), and so do the letter videos. The other words are from the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)), read by Halia Raptova, Zhenia Muzyka and Svitlana Churak. The names of the letters are from Lingua Libre, read by Tohaomg ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) and Andriana ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). In the vowel table, А, У and І on their own are read by Halia Raptova, О by Tohaomg, and Е and И by Andriana.
+Most of the words and all of Anna’s lines are spoken by Anna Ohoiko, a teacher of Ukrainian. They come from the free pages of [Ukrainian Lessons](https://www.ukrainianlessons.com/), and so do the letter videos. The other words are from the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)), read by Halia Raptova, Zhenia Muzyka and Svitlana Churak. The sounds of the letters are from Lingua Libre, read by Tohaomg ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) and Andriana ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). In the vowel table, А, У and І on their own are read by Halia Raptova, О by Tohaomg, and Е and И by Andriana.
