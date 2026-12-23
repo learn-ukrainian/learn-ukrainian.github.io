@@ -1,26 +1,23 @@
 ---
 // The list of all stories of a section. Without JavaScript it is a plain list to open;
 // with JavaScript the field above it searches the same list.
-import { filedUnder, type Group, type Kind, type Story } from './stories';
+import { filedUnder, type Group, type Story } from './stories';
 
 interface Props {
-  kind: Kind;
   groups: Group[];
   places: string[];
 }
-const { kind, groups, places } = Astro.props;
-const life = kind === 'life';
+const { groups, places } = Astro.props;
 const count = groups.reduce((sum, group) => sum + group.stories.length, 0);
 // The part of a name that the letter stands for is set in bold.
 const parts = (story: Story) => {
-  if (!life) return ['', story.title, ''];
   const word = filedUnder(story);
   const at = story.title.lastIndexOf(word);
   return [story.title.slice(0, at), word, story.title.slice(at + word.length)];
 };
 ---
 <search class="finder">
-  <label class="only-js" for="find">{life ? 'Ім’я, місце або рік' : 'Подія, місце або рік'}</label>
+  <label class="only-js" for="find">Ім’я, місце або рік</label>
   <input class="only-js" id="find" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" />
   {places.length > 0 && (
     <p class="places only-js">
@@ -29,7 +26,7 @@ const parts = (story: Story) => {
   )}
   <p class="none" role="status"></p>
   <details>
-    <summary>{life ? 'Усі імена за абеткою' : 'Усі події за роками'} <span>{count}</span></summary>
+    <summary>Усі імена за абеткою <span>{count}</span></summary>
     <div class="groups">
       {groups.map((group) => (
         <section>
@@ -39,7 +36,7 @@ const parts = (story: Story) => {
               const [before, word, after] = parts(story);
               return (
                 <li data-from={story.from} data-to={story.to} data-places={story.places.join('|')}>
-                  <a href={story.href}>{before}{life ? <b>{word}</b> : word}{after}</a> <span>{story.years}</span>
+                  <a href={story.href}>{before}<b>{word}</b>{after}</a> <span>{story.years}</span>
                 </li>
               );
             })}

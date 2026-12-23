@@ -2,11 +2,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
-import { afterAll, expect, test, vi } from 'vitest';
+import { afterAll, expect, test } from 'vitest';
+import Entrance from '../../src/pages/bio/index.astro';
 import data from '../../src/data/history/eras.json';
-import { eraOf, eras, parseEras, stageOf } from '../../src/trail-post/entrance/eras';
+import { eraHref, eras, parseEras } from '../../src/trail-post/entrance/eras';
 import {
   byLetter,
+  hasStories,
   loadStories,
   pick,
   placesByFrequency,
@@ -18,7 +20,6 @@ const window = new Window();
 afterAll(() => window.happyDOM.abort());
 
 const story = (over: Partial<Story>): Story => ({
-  kind: 'life',
   slug: 'test',
   href: '/bio/test/',
   title: 'Test',
@@ -61,16 +62,6 @@ test('every era has its own drawing for day and night (defect class: missing_or_
   expect(new Set(drawings).size).toBe(24);
 });
 
-test('a year leads to its era, also at a border and before our era (defect class: lesson_filed_in_wrong_era)', () => {
-  expect(eraOf(-15000).id).toBe('before-rus');
-  expect(eraOf(1240).id).toBe('kingdom');
-  expect(eraOf(1933).id).toBe('terror-and-war');
-  expect(eraOf(2022).id).toBe('dignity');
-  for (const { from, id } of eras.flatMap((era) => era.stages)) {
-    if (from > -10000) expect(stageOf(from), id).toBe(id);
-  }
-});
-
 test('a few stories of a large era come from its whole length (defect class: preview_shows_only_the_first_stage)', () => {
   const era = eras.find(({ id }) => id === 'terror-and-war')!;
   const crowd = era.stages.flatMap(({ id }, s) =>
@@ -106,52 +97,18 @@ test('place buttons name only main places that several stories share (defect cla
   expect(sharedPlaces(stories, 6)).toEqual(['Львів']);
 });
 
-test('the entrances link every published story once in the list and nothing else (defect class: unfinished_or_missing_story_on_entrance)', async () => {
-  const container = await AstroContainer.create();
+test('the entrance links every published life once in the list and nothing else (defect class: unfinished_or_missing_story_on_entrance)', async () => {
   const stories = loadStories();
-  for (const [kind, path] of [
-    ['life', 'bio'],
-    ['event', 'hist'],
-  ] as const) {
-    const Page = (await import(`../../src/pages/${path}/index.astro`)).default;
-    window.document.documentElement.innerHTML = await container.renderToString(Page);
-    const { document } = window;
-    const links = (selector: string) =>
-      [...document.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
-    const own = stories.filter((s) => s.kind === kind).map((s) => s.href);
-    expect(links('.finder li a').sort()).toEqual(own.sort());
-    expect(document.querySelectorAll('section.era')).toHaveLength(12);
-    const known = new Set(stories.map((s) => s.href));
-    const used = new Set(
-      stories.map(
-        (s) =>
-          '/hist/era/' + eras.find((era) => era.stages.some((x) => x.id === s.stage))!.id + '/',
-      ),
-    );
-    for (const href of links(
-      'main .story a, main .beside a, main .all, main .era h2 a, main .start',
-    ))
-      expect(known.has(href) || used.has(href), href).toBe(true);
-  }
-});
-
-test('history without a published lesson offers no list, no start and no promise (defect class: empty_section_promises_stories)', async () => {
-  vi.resetModules();
-  vi.doMock('../../src/trail-post/history/catalog', () => ({
-    loadPublished: () => [],
-    readPicture: () => Buffer.alloc(0),
-  }));
-  try {
-    const Page = (await import('../../src/pages/hist/index.astro')).default;
-    const html = await (await AstroContainer.create()).renderToString(Page);
-    window.document.documentElement.innerHTML = html;
-    expect(window.document.querySelector('.start, .finder, .all, main .era .stories')).toBeNull();
-    expect(window.document.querySelectorAll('section.era')).toHaveLength(12);
-    expect(window.document.querySelector('main')!.textContent).not.toMatch(
-      /незабаром|скоро|0 подій/i,
-    );
-  } finally {
-    vi.doUnmock('../../src/trail-post/history/catalog');
-    vi.resetModules();
-  }
+  const html = await (await AstroContainer.create()).renderToString(Entrance);
+  window.document.documentElement.innerHTML = html;
+  const { document } = window;
+  const links = (selector: string) =>
+    [...document.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
+  const lives = stories.map(({ href }) => href);
+  expect(links('.finder li a').sort()).toEqual(lives.toSorted());
+  expect(document.querySelectorAll('section.era')).toHaveLength(12);
+  const known = new Set([...lives, ...hasStories(stories).map(eraHref)]);
+  const used = links('main .story a, main .all, main .era h2 a, main .start');
+  expect(used.filter((href) => !known.has(href))).toEqual([]);
+  expect(new Set(used)).toEqual(known);
 });

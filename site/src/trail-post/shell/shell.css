@@ -59,14 +59,12 @@
   }
   /* Size display type against the text column, excluding adjacent artwork.
      Reserve at least 5.8em for a word even with larger browser text. */
-  .entrance > div,
   .intro,
   .chapter,
   .notes,
   .lead {
     container-type: inline-size;
   }
-  .entrance h1,
   .intro h1 {
     font-size: min(var(--title-size), 17cqi);
   }

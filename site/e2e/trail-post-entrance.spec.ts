@@ -1,10 +1,10 @@
-// The two entrances with 410 lives and 140 history stories, built outside the site.
+// The entrance with 410 lives, built outside the site.
 import { readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/hardened-browser.mjs';
-import { buildEntrances } from '../src/trail-post/entrance/build-fixture.mjs';
+import { buildEntrance } from '../src/trail-post/entrance/build-fixture.mjs';
 
 test.describe.configure({ mode: 'default' });
 
@@ -12,7 +12,7 @@ let root: string;
 const files = new Map<string, string>();
 test.beforeAll(async () => {
   test.setTimeout(120_000);
-  root = await buildEntrances();
+  root = await buildEntrance();
   const dist = join(root, 'dist');
   for (const file of readdirSync(dist, { recursive: true, encoding: 'utf8' }))
     if (/\.(?:html|css|js|webp|svg|woff2?)$/.test(file))
@@ -36,10 +36,6 @@ async function serve(page: Page, baseURL: string | undefined) {
   return seen;
 }
 
-const pages = [
-  { path: '/bio/', stories: 410 },
-  { path: '/hist/', stories: 140 },
-];
 for (const width of [390, 1440])
   for (const theme of ['light', 'dark'] as const)
     test(`hundreds of stories stay readable and light at ${width}px ${theme} (defect class: entrance_overflow_heavy_first_view_or_flat_list)`, async ({
@@ -48,22 +44,19 @@ for (const width of [390, 1440])
     }) => {
       const seen = await serve(page, baseURL);
       await page.setViewportSize({ width, height: 900 });
-      for (const { path, stories } of pages) {
-        seen.bytes = 0;
-        await page.goto(path + '?theme=' + theme, { waitUntil: 'networkidle' });
-        expect.soft(seen.bytes, path).toBeLessThan(300 * 1024);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-        await expect(page.locator('section.era')).toHaveCount(12);
-        await expect(page.locator('.finder li')).toHaveCount(stories);
-        for (const era of await page.locator('section.era').all())
-          expect(await era.locator('.story:visible').count()).toBeLessThanOrEqual(6);
-        const hidden = theme === 'dark' ? '.scene .day' : '.scene .night';
-        await expect(page.locator(hidden + ':visible')).toHaveCount(0);
-        const { violations } = await new AxeBuilder({ page }).analyze();
-        expect(
-          violations.filter(({ impact }) => impact === 'serious' || impact === 'critical'),
-        ).toEqual([]);
-      }
+      await page.goto('/bio/?theme=' + theme, { waitUntil: 'networkidle' });
+      expect.soft(seen.bytes).toBeLessThan(300 * 1024);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await expect(page.locator('section.era')).toHaveCount(12);
+      await expect(page.locator('.finder li')).toHaveCount(410);
+      for (const era of await page.locator('section.era').all())
+        expect(await era.locator('.story:visible').count()).toBeLessThanOrEqual(6);
+      const hidden = theme === 'dark' ? '.scene .day' : '.scene .night';
+      await expect(page.locator(hidden + ':visible')).toHaveCount(0);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(
+        violations.filter(({ impact }) => impact === 'serious' || impact === 'critical'),
+      ).toEqual([]);
     });
 
 test('a reader finds a story by name, place and year (defect class: story_not_found)', async ({
@@ -96,7 +89,7 @@ test('a reader finds a story by name, place and year (defect class: story_not_fo
   expect(await rows.count()).toBeGreaterThan(1);
 });
 
-test('the largest era shows all its people and events, stage by stage (defect class: story_lost_on_era_page)', async ({
+test('the largest era shows all its people, stage by stage (defect class: story_lost_on_era_page)', async ({
   page,
   baseURL,
 }) => {
@@ -107,12 +100,7 @@ test('the largest era shows all its people and events, stage by stage (defect cl
   const promised = Number((await era.locator('.all').textContent())!.match(/\d+/)![0]);
   await era.locator('.all').click();
   await expect(page).toHaveURL(/\/hist\/era\/resistance\/$/);
-  await expect(page.locator('.people .story')).toHaveCount(promised);
-  const stage = page.locator('section.stage.both').first();
-  const [events, people] = await Promise.all(
-    ['.events', '.people'].map((side) => stage.locator(side).boundingBox()),
-  );
-  expect(people!.x).toBeGreaterThan(events!.x + events!.width - 1);
+  await expect(page.locator('.stage .story')).toHaveCount(promised);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.locator('.onward a[rel=next]').click();

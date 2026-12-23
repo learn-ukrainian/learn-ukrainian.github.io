@@ -5,7 +5,12 @@ const entries = 'src/data/bio/entries';
 const lives = readdirSync(entries).filter(
   (slug) => JSON.parse(readFileSync(`${entries}/${slug}/entry.json`, 'utf8')).published,
 );
-const pages = ['/bio/', '/hist/', ...lives.map((slug) => `/bio/${slug}/`), '/whats-new/'];
+const pages = [
+  '/bio/',
+  '/hist/era/kingdom/',
+  ...lives.map((slug) => `/bio/${slug}/`),
+  '/whats-new/',
+];
 // The A1 redesign is only served by the Trail Post preview build.
 const preview = process.env.TRAIL_POST_PREVIEW_URL?.replace(/\/+$/, '');
 if (preview || process.env.LU_TRAIL_POST === 'preview') {
