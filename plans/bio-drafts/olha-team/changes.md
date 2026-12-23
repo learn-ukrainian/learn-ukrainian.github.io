@@ -176,3 +176,24 @@ The review asked for changes in six places. Each was checked against the sources
 | Ihor's source note covers 8, which is not from the chronicle. Note 68 does not say that two lines were joined. | The note covers 5–7. Note 68 says it, as note 66 does. |
 
 The story has 2,435 words now. Paragraph numbers, map stops and dictionary are the same.
+
+## After the second review of the richer edition
+
+`gpt-6.2-sol` (task `cto-olha-rich-rv2-sol`) read the whole page and reported five findings. Each was checked against the cited pages first.
+
+| Finding | What changed, or why not |
+| --- | --- |
+| F1. Paragraph 56 puts the proposal before the baptism. | **Refused in the story.** The text says that Olha had asked «завчасу», beforehand, and her reply speaks of the baptism as done. The chronicle has the same order (Makhnovets, pp. 35–36): the emperor admires her, she asks him to baptise her himself, he does, and then he proposes. Note 56 now quotes the words «А по охрещенні призвав її цесар», so the order can be checked. |
+| F2. Paragraph 1 calls the guests the men who killed Ihor. | **Refused.** The chronicle itself does so. Olha tells the Derevlians to prepare the mead «коло города, де ото вбили ви мужа мойого» (Makhnovets, p. 33). Note 1 now quotes it. |
+| F2. Three sentences outside the story say more than the chronicle. | Fixed. Olha was brought to Ihor from Pskov, and her origin stays open. The chronicle does not say how Ihor was killed, but it does say where and why. «Перша християнка серед князів» is gone: the chronicle calls her the first from Rus' to enter heaven, which is praise and not a date. |
+| F3. Guesses told as facts, in 45, 48, 63 and twice about the fire. | Fixed in all five. In 45 the chronicler does not say whether life became easier. In 48 the talks are Hrushevskyi's view. In 63 both of his explanations stand: Otto's own idea, or something the envoys said. The researchers connect the fire with Olha's campaign. The wording is our own in 45, 48 and 63, close to the sources. |
+| F4. Notes 4 and 79 send several pages to one file. | Fixed. Every page now has the right link. All quotations from the chronicle in the 79 notes were then looked up in the four files, by script and the rest by eye: no other link is wrong. |
+| F5. Notes 8, 65 and 77 talk about how the page was made. | Fixed in all three. |
+
+The same kinds of mistake elsewhere:
+
+- The map card at 48 gave 957 as a plain date. It is Hrushevskyi's dating, as 50 and the list of years say, so the card says so too.
+- «З якою пропозицією Ольга приїхала до Костянтина?» took the talks for granted. The question is now «Із чим Ольга приїхала до Костянтина?»
+- The lines naming the models that wrote the text are gone from the page and from [sources.md](sources.md), and the section is called «Світлини й карта».
+
+The story has 2,457 words now. Paragraph numbers and dictionary are the same.

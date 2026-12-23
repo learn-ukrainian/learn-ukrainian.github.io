@@ -212,3 +212,16 @@ One build of a scratch copy with Olha switched on, opened in a browser at 1440 a
 - Leo the Deacon's «History» was not read. The page knows it through Makhnovets and Voitovych, and note 8 says so.
 - The German record of Adalbert is known through Hrushevskyi and Ohiienko.
 - No blind reader has read this edition.
+
+### After the second review
+
+Checked by the author (Claude Opus 5.6). [changes.md](changes.md#after-the-second-review-of-the-richer-edition) lists the answers.
+
+| Place | Source and check |
+| --- | --- |
+| 1, 56, notes | Chronicle, pp. 33 and 35–36, exact words. † |
+| 45 | Chronicle, p. 35: dues are set, and nothing is said of relief. Kotliar, p. 200, on the norms. |
+| 48, 63 | Hrushevskyi, vol. 1, chapter VIII: «очевидно, Ольга мала метою якісь переговори»; «чи з власної інїціативи, чи тому що посли на власну руку щось таке сказали». |
+| Fire | The 2004 report, read again in the PDF, p. 51 on the second burning and pp. 85–86: «Впевнені, що дану пожежу слід пов’язувати із спаленням у 946 р. Іскоростеня військами Ольги». |
+| Links to the chronicle | `lit01.htm` holds pp. 2–11, `lit02.htm` 12–24, `lit03.htm` 24–33, `lit04.htm` 34 and on. All locators compared with the page marks. |
+| New wording | Every word form is in ВЕСУМ except the name Диякон. No Russian shadow, no calque. |
