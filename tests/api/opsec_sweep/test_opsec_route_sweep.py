@@ -341,10 +341,14 @@ def isolated_fixture(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Isolate
     # git-unavailable; core_router's
     # existing except around primary_checkout_dirty_status already
     # degrades that collector.
+    # A coming machinery release drops GET /api/issues/map together with
+    # ``_run_gh`` (machinery #3334), hence ``raising=False``. Delete this stub
+    # once that release is adopted.
     monkeypatch.setattr(
         issues_router,
         "_run_gh",
         lambda *_args, **_kwargs: (127, "", "fixture gh unavailable"),
+        raising=False,
     )
     # GET /api/ops/v1/alerts reads the host's loopback Alertmanager. The sweep
     # never opens a socket, so the seam returns the route's own unreachable
