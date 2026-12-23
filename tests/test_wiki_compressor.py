@@ -1,4 +1,4 @@
-"""Tests for contract generation and wiki compression."""
+"""Tests for the wiki packet and its compression into section excerpts."""
 
 from __future__ import annotations
 
@@ -15,7 +15,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 from build.linear_pipeline import _build_wiki_packet
-from build.phases.plan_contract import build_contract
 from build.phases.wiki_compressor import compress_wiki_packet
 
 
@@ -26,7 +25,8 @@ from build.phases.wiki_compressor import compress_wiki_packet
         ("b1", "verb-formation-suffixes"),
     ],
 )
-def test_real_plan_and_wiki_pairs_produce_contract(level: str, slug: str) -> None:
+def test_real_plan_and_wiki_pairs_produce_excerpts(level: str, slug: str) -> None:
+    """Defect class: a published wiki article no longer reaches the writer's excerpts."""
     plan_path = PROJECT_ROOT / "curriculum" / "l2-uk-en" / "plans" / level / f"{slug}.yaml"
     if plan_path.is_file():
         plan_text = plan_path.read_text(encoding="utf-8")
@@ -38,33 +38,10 @@ def test_real_plan_and_wiki_pairs_produce_contract(level: str, slug: str) -> Non
             timeout=30,
         )
     plan = yaml.safe_load(plan_text)
-    plan.pop("word_target", None)
-    for section in plan["content_outline"]:
-        if isinstance(section, dict):
-            section.pop("words", None)
-    packet = _build_wiki_packet(level, slug)
+    compression = compress_wiki_packet(plan, _build_wiki_packet(level, slug))
 
-    contract, excerpts = build_contract(
-        plan,
-        packet,
-        level=level,
-        slug=slug,
-        module_num=int(plan["sequence"]),
-    )
-
-    assert contract["module"]["slug"] == slug
-    assert contract["teaching_beats"]["section_order"]
-    assert "dialogue_acts" in contract  # may be [] for phonetics/skills modules
-    assert contract["activity_obligations"]
-    assert "section_word_budgets" not in contract
-    assert "word_target" not in contract["module"]
-    assert excerpts["sections"]
-    assert excerpts["factual_anchors"]
-
-    first_section = contract["teaching_beats"]["sections"][0]
-    assert first_section["factual_anchors"]
-    assert first_section["teaching_beats"]
-    assert "word_budget" not in first_section
+    assert any(compression["section_excerpts"].values())
+    assert compression["factual_anchors"]
 
 
 # #1282 — scenario-aware excerpt selection.
@@ -233,52 +210,3 @@ def test_wiki_compressor_generic_article_wins_for_non_scenario_section() -> None
         item["source_path"] == "pedagogy/a1/at-the-cafe.md"
         for item in grammar_picks
     )
-
-
-def test_build_contract_filters_colors_required_terms_to_learner_targets() -> None:
-    plan_path = PROJECT_ROOT / "curriculum" / "l2-uk-en" / "plans" / "a1" / "colors.yaml"
-    if plan_path.is_file():
-        plan_text = plan_path.read_text(encoding="utf-8")
-    else:
-        plan_text = subprocess.check_output(
-            ["git", "show", "HEAD:curriculum/l2-uk-en/plans/a1/colors.yaml"],
-            text=True,
-            encoding="utf-8",
-            timeout=30,
-        )
-    plan = yaml.safe_load(plan_text)
-    # Required terms come from the plan. An empty packet avoids the retired
-    # wiki/pedagogy/a1/colors.md article.
-    packet = ""
-
-    contract, _ = build_contract(
-        plan,
-        packet,
-        level="a1",
-        slug="colors",
-        module_num=int(plan["sequence"]),
-    )
-
-    sections = contract["teaching_beats"]["sections"]
-    colors_section = next(section for section in sections if section["name"] == "Кольори")
-    required_terms = set(colors_section["required_terms"])
-
-    banned_terms = {"для", "мові", "активно", "вчимо", "пару", "такий", "поділених", "типами"}
-    learner_targets = {
-        "червоний",
-        "жовтий",
-        "зелений",
-        "синій",
-        "чорний",
-        "білий",
-        "сірий",
-        "блакитний",
-        "коричневий",
-        "рожевий",
-        "помаранчевий",
-        "фіолетовий",
-        "колір",
-    }
-
-    assert required_terms.isdisjoint(banned_terms)
-    assert required_terms <= learner_targets

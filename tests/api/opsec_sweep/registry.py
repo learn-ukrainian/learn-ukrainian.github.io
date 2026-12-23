@@ -110,12 +110,7 @@ def load_route_snapshot(path: Path | None = None) -> FrozenDenominator:
 # silently bless a server error: an exercised 5xx needs a route-specific
 # record reason and explicit expected status.
 DOCUMENTED_EXERCISE_STATUSES = frozenset({200, 400, 401, 403, 404, 409, 410, 422, 500, 503})
-FIXTURE_EMPTY_ROUTE_KEYS = frozenset(
-    {
-        "GET /api/sources/search_literary",
-        "GET /api/sources/search_text",
-    }
-)
+FIXTURE_EMPTY_ROUTE_KEYS = frozenset({"GET /api/sources/search_text"})
 
 
 @dataclass(frozen=True)
@@ -144,7 +139,6 @@ EXERCISED_READ_5XX_REASONS: dict[str, str] = {
     "GET /api/comms/channels/{name}/messages": "isolated fixture has no broker message store",
     "GET /api/comms/channels/{name}/threads/{thread_id}": "isolated fixture has no broker thread store",
     "GET /api/rules": "isolated fixture has no deployed rule files",
-    "GET /api/state/preparation/{track}/{slug}": "sparse isolated fixture omits the curriculum tree",
 }
 
 
@@ -631,7 +625,7 @@ def _query_for(path_template: str) -> dict[str, Any]:
         return {"lean": "true", "sections": "health"}
     if path_template == "/api/knowledge/find":
         return {"q": "opsec synthetic", "limit": "1"}
-    if path_template in {"/api/sources/search_text", "/api/sources/search_literary"}:
+    if path_template == "/api/sources/search_text":
         return {"q": "opsec synthetic", "limit": "1"}
     if path_template == "/api/comms/inbox":
         return {"agent": "codex", "limit": "1"}

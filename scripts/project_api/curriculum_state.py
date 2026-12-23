@@ -1,16 +1,6 @@
 """Curriculum readers for the product half of the Monitor API.
 
-Pipeline state detection, audit status parsing, research scoring, review analysis,
-and sync computation functions used by state endpoints.
-
-Pipeline version note (#1186, 2026-04-11):
-    This module used to import PHASES/PHASE_LABELS from the retired
-    ``pipeline_v5`` module. The current pipeline is v6 at
-    ``scripts/build/v6_build.py``, which now exports the canonical
-    phase list as public symbols. V5 constants are kept for backwards
-    compatibility when reading old state files (``V5_PHASE_ORDER`` /
-    ``parse_v5_phase_status``) but new code should use
-    ``V6_PHASE_ORDER``.
+Module order, pipeline state, content files and audit status, read from files.
 
 The process-wide TTL cache these readers used to share a module with stays in
 the machinery ``lu_machinery.api.state_helpers`` (Monitor split, C-4687).
@@ -36,7 +26,6 @@ from .config import LEVELS, SEMINAR_TRACK_IDS
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lu_machinery.ops.product_entry import load_configured_module
-from lu_machinery.research.research_quality import assess_research_compat, find_research_path
 
 _YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 _content_file_index_cache: dict[Path, tuple[float, dict[str, Path]]] = {}
@@ -53,9 +42,8 @@ def safe_join_or_none(base: Path, *parts: str | Path) -> Path | None:
 # ==================== PRODUCT DATA AND ENTRY POINT ====================
 #
 # The product routes reach the curriculum through one product wrapper, named
-# by data, and read the v6 phase list from product data (machinery move
-# step 4, slice S2, #12504). The same data file names the Monitor's product
-# entry, which the machinery loader reads (C-4687).
+# by data (machinery move step 4, slice S2, #12504). The same data file names
+# the Monitor's product entry, which the machinery loader reads (C-4687).
 
 _PRODUCT_DATA_DIR = Path(__file__).resolve().parents[1] / "curriculum"
 _PRODUCT_DATA_MAX_BYTES = 64 * 1024
@@ -96,21 +84,6 @@ def _read_product_data(name: str, schema: str, fields: frozenset[str]) -> dict[s
     return document
 
 
-def load_phase_labels() -> tuple[list[str], dict[str, str]]:
-    """The v6 phase order and labels from ``scripts/curriculum/phase_labels.v1.json``."""
-    document = _read_product_data(
-        "phase_labels.v1.json",
-        "learn-ukrainian.monitor-phase-labels",
-        frozenset({"phases", "phase_labels"}),
-    )
-    phases, labels = document["phases"], document["phase_labels"]
-    if not (isinstance(phases, list) and phases and all(isinstance(phase, str) for phase in phases)):
-        raise ValueError("phase_labels.v1.json: phases must be a non-empty list of strings")
-    if not (isinstance(labels, dict) and all(isinstance(label, str) for label in labels.values())):
-        raise ValueError("phase_labels.v1.json: phase_labels must map phase ids to strings")
-    return phases, labels
-
-
 def _load_monitor_surface() -> ModuleType:
     """Import the product wrapper named by ``scripts/curriculum/monitor_paths.v1.json``."""
     document = _read_product_data(
@@ -128,97 +101,12 @@ def _load_monitor_surface() -> ModuleType:
 # Monitor from starting, as a failed product import did before.
 monitor_surface = _load_monitor_surface()
 
-# Canonical phase list for the CURRENT pipeline (v6), from the product data
-# file that ``scripts/build/phase_constants.py`` also loads. If the file is
-# absent or malformed (e.g. a partial test tree), we fall back to a frozen
-# snapshot rather than an empty list — an empty phase list silently breaks
-# coverage endpoints.
-try:
-    _V6_PHASES, _V6_PHASE_LABELS = load_phase_labels()
-except (OSError, ValueError):
-    _V6_PHASES = [
-        "check",
-        "research",
-        "skeleton",
-        "pre-verify",
-        "write",
-        "exercises",
-        "activities",
-        "repair",
-        "verify-exercises",
-        "annotate",
-        "vocab",
-        "enrich",
-        "verify",
-        "review",
-        "stress",
-        "publish",
-        "audit",
-    ]
-    _V6_PHASE_LABELS = {}
-
-# Legacy v5 phase list — frozen snapshot. DO NOT use for new work;
-# only for reading state files from builds completed before v6
-# landed. We keep the list inline instead of importing from
-# ``pipeline_v5`` so this module has one less dependency on the
-# retired pipeline module.
-_V5_PHASES = ["research", "discover", "content", "validate", "activities", "review", "mdx"]
-_V5_PHASE_LABELS: dict[str, str] = {}
-
-# Back-compat aliases for callers that still read these names. New
-# code should prefer ``_V6_PHASES`` / ``_V6_PHASE_LABELS`` (or the
-# public ``V6_PHASE_ORDER`` below).
-_PIPELINE_PHASES = _V6_PHASES
-_PIPELINE_PHASE_LABELS = _V6_PHASE_LABELS
-
 
 # ==================== CONSTANTS ====================
-
-_EMPTY_YAML_VALUES = {"", "[]", "null", "Null", "NULL", "~"}
 
 # Track -> profile mapping. Keep this derived from config so newly added
 # seminar tracks do not silently render as core in state summaries.
 PROFILE_MAP = {cfg["id"]: ("seminar" if cfg["id"] in SEMINAR_TRACK_IDS else "core") for cfg in LEVELS}
-
-
-def plan_has_revision_log(plan_path: Path) -> bool:
-    """Return true when a plan has a non-empty top-level plan_fixes list."""
-    try:
-        lines = plan_path.read_text(encoding="utf-8").splitlines()
-    except OSError:
-        return False
-
-    for index, line in enumerate(lines):
-        if not line.startswith("plan_fixes:"):
-            continue
-
-        value = line.partition(":")[2].strip()
-        if " #" in value:
-            value = value.split(" #", 1)[0].strip()
-        if value.startswith("#"):
-            value = ""
-        if value not in _EMPTY_YAML_VALUES:
-            return True
-
-        for child in lines[index + 1 :]:
-            stripped = child.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            if stripped.startswith("-"):
-                return True
-            if not child.startswith((" ", "\t")):
-                return False
-        return False
-
-    return False
-
-
-# Legacy phase orders kept for parsing historical state files only.
-# Prefer ``V6_PHASE_ORDER`` for any new code.
-V5_PHASE_ORDER = _V5_PHASES
-V6_PHASE_ORDER = _V6_PHASES
-V6_PHASE_LABELS = _V6_PHASE_LABELS
-
 
 
 # ==================== CURRICULUM LOADING ====================
@@ -379,20 +267,6 @@ def detect_pipeline_version(orch_dir: Path) -> str:
 # ==================== BACKWARD-COMPAT STATE READERS ====================
 
 
-def read_v3_state(orch_dir: Path) -> dict:
-    """Read state-v3.json, return {} if missing or invalid."""
-    try:
-        state_file = safe_join(orch_dir, "state-v3.json")
-    except ValueError:
-        return {}
-    if not state_file.exists():
-        return {}
-    try:
-        return json.loads(state_file.read_text()) or {}
-    except Exception:
-        return {}
-
-
 def read_v2_state(orch_dir: Path) -> dict:
     """Read state.json (v2 pipeline), return {} if missing or invalid."""
     try:
@@ -411,38 +285,6 @@ def read_v2_state(orch_dir: Path) -> dict:
 # ==================== PHASE STATUS PARSING ====================
 
 
-def parse_v5_phase_status(v5_state: dict, phase_name: str) -> dict:
-    """Extract status info for a v5 phase. V5 uses plain keys (no prefix)."""
-    phase = v5_state.get("phases", {}).get(phase_name, {})
-    if not phase:
-        return {"status": "pending"}
-    result = {"status": phase.get("status", "pending"), "ts": phase.get("ts")}
-    # Executor provenance (new structured format)
-    if phase.get("executor"):
-        result["executor"] = phase["executor"]
-    # Backward compat: migrate legacy ad-hoc agent/model to executor
-    elif phase.get("agent") or phase.get("model"):
-        result["executor"] = {
-            "type": "llm",
-            "agent": phase.get("agent", "unknown"),
-            "model": phase.get("model", "unknown"),
-        }
-    return result
-
-
-def parse_v3_phase_status(v3_state: dict, phase_key: str) -> dict:
-    """Extract status info for a v3 phase key (e.g. 'v3-A')."""
-    phase = v3_state.get("phases", {}).get(phase_key, {})
-    if not phase:
-        return {"status": "pending"}
-    return {
-        "status": phase.get("status", "pending"),
-        "mode": phase.get("mode"),
-        "ts": phase.get("ts"),
-        "attempts": phase.get("attempts"),
-    }
-
-
 def parse_phase_status_from_state(state: dict, phase_name: str) -> dict:
     """Extract status info for a phase from unified v5 state."""
     phase = state.get("phases", {}).get(phase_name, {})
@@ -459,11 +301,6 @@ def parse_phase_status_from_state(state: dict, phase_name: str) -> dict:
 
 
 # ==================== RESEARCH & CONTENT HELPERS ====================
-
-
-def has_research_file(track_dir: Path, slug: str) -> bool:
-    """Return True if a research file exists for this module (V5 or V6 format)."""
-    return find_research_path(track_dir, slug) is not None
 
 
 def is_content_done(state: dict) -> bool:
@@ -600,90 +437,3 @@ def get_audit_status(
         }
     except Exception:
         return {"status": "error", "word_count": 0, "word_target": 0, "blocking_issues": []}
-
-
-# ==================== RESEARCH SCORING ====================
-
-
-def get_research_score(track_dir: Path, slug: str, track_id: str) -> int | None:
-    """Get research quality score for a module (0-10 or None)."""
-    rp = find_research_path(track_dir, slug)
-    if not rp:
-        return None
-    result = assess_research_compat(rp, track_id, None)
-    if result and result.get("score") is not None:
-        return cast("int | None", result["score"])
-    return None
-
-
-def get_word_target_from_plan(
-    track_id: str,
-    slug: str,
-    *,
-    plans_root: Path | None = None,
-    curriculum_root: Path | None = None,
-) -> int:
-    """Try to read word_target from the individual plan YAML file."""
-    if plans_root is None:
-        plans_root = curriculum_root / "plans" if curriculum_root is not None else config.CURRICULUM_ROOT / "plans"
-    try:
-        plan_file = safe_join(plans_root, track_id, f"{slug}.yaml")
-    except ValueError:
-        return 0
-    if not plan_file.exists():
-        return 0
-    try:
-        data = yaml.load(plan_file.read_text(), Loader=_YAML_LOADER) or {}
-        return cast("int", data.get("word_target", 0))
-    except Exception:
-        return 0
-
-
-# ==================== REVIEW HELPERS ====================
-
-
-def get_final_review_info(
-    track_dir: Path,
-    slug: str,
-    *,
-    curriculum_root: Path | None = None,
-) -> dict | None:
-    """Parse final review file for verdict and issue count."""
-    try:
-        review_file = safe_join(track_dir, "review", f"{slug}-final-review.md")
-    except ValueError:
-        return None
-    if not review_file.exists():
-        return None
-    if curriculum_root is None:
-        curriculum_root = track_dir.parent
-    try:
-        text = review_file.read_text()
-        verdict = None
-        verdict_match = re.search(r"===VERDICT===\s*(\w+)\s*===END_VERDICT===", text)
-        if verdict_match:
-            verdict = verdict_match.group(1).strip()
-
-        issue_count = len(re.findall(r"\*\*ISSUE\s+\d+", text, re.IGNORECASE))
-
-        issues = []
-        for m in re.finditer(
-            r"\*\*ISSUE\s+(\d+)\s*[—–-]\s*([^*]+)\*\*",
-            text,
-            re.IGNORECASE,
-        ):
-            issues.append(
-                {
-                    "num": int(m.group(1)),
-                    "summary": m.group(2).strip()[:120],
-                }
-            )
-
-        return {
-            "verdict": verdict,
-            "issue_count": issue_count,
-            "issues": issues,
-            "file": str(review_file.relative_to(curriculum_root)),
-        }
-    except Exception:
-        return None

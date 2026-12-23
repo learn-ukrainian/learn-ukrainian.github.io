@@ -124,7 +124,6 @@ entries:
       - {topic: what is in sources.db, path: docs/corpus-inventory.md}
     query:
       - {surface: mcp, how: "sources MCP collection_stats (live table counts)"}
-      - {surface: api, how: "GET /api/sources/stats"}
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/corpus-inventory.md"}
     content_searchable: true
 
@@ -1674,7 +1673,7 @@ entries:
     owner: curriculum-upgrade
     query:
       - {surface: cli, how: ".venv/bin/python -m scripts.build.fresh.cli --help"}
-      - {surface: api, how: "GET /api/state/module/{track}/slug/{slug}"}
+      - {surface: api, how: "GET /api/dashboard/module/{track}/{slug}"}
       - {surface: git_grep, how: "git grep -n -F '<word>' -- curriculum/l2-uk-en/evidence/a1"}
     content_searchable: true
 
@@ -1692,7 +1691,7 @@ entries:
       - {topic: what is in sources.db, path: docs/corpus-inventory.md}
     query:
       - {surface: mcp, how: "sources MCP search_sources / search_text / search_literary / query_sum20 / search_esum"}
-      - {surface: api, how: "GET /api/sources/search_text?q=<term>; GET /api/sources/stats"}
+      - {surface: api, how: "GET /api/sources/search_text?q=<term>"}
       - {surface: sqlite, how: "read-only SQL on data/sources.db (table list via sources MCP collection_stats)"}
     content_searchable: true
 

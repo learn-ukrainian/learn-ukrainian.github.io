@@ -731,7 +731,7 @@ def _split_sentences(text: str) -> list[str]:
     :func:`audit.cleaners.split_sentences` (vendored ``tokenize_uk``,
     #1318) so Ukrainian abbreviations (м., вул., проф., р., с., тис.,
     обл., …) and guillemet boundaries (») are handled identically
-    across content_gaming, language_salad, and
+    across content_gaming and
     ``extract_ukrainian_sentences``.
 
     The >10-word filter is specific to cross-module plagiarism

@@ -32,8 +32,8 @@ The script fetches `/api/rules`. Cursor already has `AGENTS.md` + `CLAUDE.md` as
 | Fleet inbox | `/api/comms/inbox?agent=cursor` |
 | Dispatches | `/api/delegate/active` |
 | Track state | `/api/state/summary` |
-| Track health | `/api/state/track-health/{track}` |
-| One module | `/api/state/module/{track}/slug/{slug}` |
+| One track | `/api/dashboard/track/{track}` |
+| One module | `/api/dashboard/module/{track}/{slug}` |
 | Open PRs | `gh pr list` |
 | Usage limits | `/api/runtime/agents` |
 | After commit | `/api/orient?fresh=true` |

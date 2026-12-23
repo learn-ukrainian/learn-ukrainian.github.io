@@ -140,14 +140,10 @@ mounted ahead of the machinery routers; the static catch-all stays last:
 - Agent communication (machinery, `lu_machinery/api/`): `comms_router.py`, with legacy
   broker routes marked deprecated and channel routes as the current surface.
 - Operational dashboards: `runtime_router.py`, `delegate_router.py` and
-  `telemetry_router.py` (machinery); `admin_router.py`, `build_events_router.py`,
-  `cost_router.py` and `module_builds.py` (product).
-- Content tooling (product): `wiki_router.py`, `images_router.py`,
-  `sources_router.py`, `consultation_router.py`, `artifacts_router.py`.
+  `telemetry_router.py` (machinery); `module_builds.py` (product).
+- Content tooling (product): `sources_router.py`, `artifacts_router.py`.
 - Agent bootstrap: `rules_router.py`, `session_router.py`, `/api/orient`, and
   `/api/state/manifest`.
-- Older compatibility endpoints: `agent_router.py`,
-  `reviewer_ghosts_router.py`.
 
 The full route and playground consumer inventory lives in
 `docs/api-endpoint-consumer-map-2026-05-06.md`.

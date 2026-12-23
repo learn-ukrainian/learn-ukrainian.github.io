@@ -341,10 +341,14 @@ def isolated_fixture(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Isolate
     # git-unavailable; core_router's
     # existing except around primary_checkout_dirty_status already
     # degrades that collector.
+    # A coming machinery release drops GET /api/issues/map together with
+    # ``_run_gh`` (machinery #3334), hence ``raising=False``. Delete this stub
+    # once that release is adopted.
     monkeypatch.setattr(
         issues_router,
         "_run_gh",
         lambda *_args, **_kwargs: (127, "", "fixture gh unavailable"),
+        raising=False,
     )
     # GET /api/ops/v1/alerts reads the host's loopback Alertmanager. The sweep
     # never opens a socket, so the seam returns the route's own unreachable
@@ -388,8 +392,6 @@ def isolated_fixture(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Isolate
     monkeypatch.setattr(epics_router.audit, "read_cache", lambda max_age_s: None)
     monkeypatch.setattr(epics_router.audit, "schedule_refresh", lambda force=False: dict(_idle_refresh))
     monkeypatch.setattr(epics_router.audit, "read_refresh_state", lambda: dict(_idle_refresh))
-    # NOTE (#7269 step 12c): collect_adr_governance now short-circuits on a
-    # fixture context (ctx.root is not None), so the sweep no longer stubs it.
     # GET /api/knowledge/find reads Git's index of the live repository root;
     # the fixture root has none, so the route takes its typed-503 path.
     monkeypatch.setattr(docs_catalogue, "git", _fixture_catalogue_git)
@@ -787,10 +789,7 @@ def test_route_registry_matches_openapi_and_classifies_every_operation(
     _assert_filtered_walk_still_fails_the_denominator(monkeypatch)
     assert {record.classification for record in records} >= {"read", "mutation", "stream"}
     by_key = {record.key: record for record in records}
-    assert {
-        "GET /api/sources/search_literary",
-        "GET /api/sources/search_text",
-    } == registry.FIXTURE_EMPTY_ROUTE_KEYS
+    assert {"GET /api/sources/search_text"} == registry.FIXTURE_EMPTY_ROUTE_KEYS
     for key in registry.FIXTURE_EMPTY_ROUTE_KEYS:
         assert by_key[key].fixture == "isolated"
         assert by_key[key].expected_statuses == (200,)
@@ -799,10 +798,9 @@ def test_route_registry_matches_openapi_and_classifies_every_operation(
     assert find_record.expected_detail == {"code": "CalledProcessError", "message": "request rejected"}
     assert find_record.reason
     assert (
-        route_contracts.contract_for_route("/api/session-streams/v1/health").response_schema_version
+        route_contracts.contract_for_route("/api/session-streams/v1/status/{stream_id}").response_schema_version
         == "session-streams.v3"
     )
-    assert route_contracts.contract_for_route("/api/state/preparation").response_schema_version == "authority.v2"
     assert route_contracts.contract_for_route("/api/orient").response_schema_version == "orient.v2"
     for record in records:
         if record.fixture == "skip":
@@ -925,12 +923,12 @@ def test_every_mutation_has_a_recipe_or_a_cited_skip() -> None:
 
 
 def test_registry_refuses_a_mutation_without_a_recipe(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delitem(mutation_recipes.RECIPES, "POST /api/batch/dispatcher/scan")
-    with pytest.raises(AssertionError, match="no disposable-store recipe: POST /api/batch/dispatcher/scan"):
+    monkeypatch.delitem(mutation_recipes.RECIPES, "POST /api/telemetry/module-builds")
+    with pytest.raises(AssertionError, match="no disposable-store recipe: POST /api/telemetry/module-builds"):
         registry.build_registry(api_main.app)
 
 
-def _skip_dispatcher_scan(
+def _skip_module_builds(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
     *,
@@ -940,12 +938,12 @@ def _skip_dispatcher_scan(
     tracking = tmp_path / "tracking_issues.toml"
     tracking.write_text(f'checked_on = "{checked_on.isoformat()}"\n[issues]\n8542 = "{state}"\n', encoding="utf-8")
     monkeypatch.setattr(tracking_issues, "TRACKING_ISSUES_PATH", tracking)
-    monkeypatch.delitem(mutation_recipes.RECIPES, "POST /api/batch/dispatcher/scan")
+    monkeypatch.delitem(mutation_recipes.RECIPES, "POST /api/telemetry/module-builds")
     monkeypatch.setitem(
         registry.MUTATION_SKIPS,
-        "POST /api/batch/dispatcher/scan",
+        "POST /api/telemetry/module-builds",
         registry.MutationSkip(
-            owner="monitor-batch",
+            owner="monitor-telemetry",
             reason="synthetic skip for the closed-issue forcing function",
             expiry=(date.today() + timedelta(days=7)).isoformat(),
             issue=8542,
@@ -954,14 +952,14 @@ def _skip_dispatcher_scan(
 
 
 def test_registry_accepts_a_skip_citing_an_open_issue(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    _skip_dispatcher_scan(monkeypatch, tmp_path, state="open", checked_on=date.today())
+    _skip_module_builds(monkeypatch, tmp_path, state="open", checked_on=date.today())
     records = {record.key: record for record in registry.build_registry(api_main.app)}
-    assert records["POST /api/batch/dispatcher/scan"].fixture == "skip"
-    assert records["POST /api/batch/dispatcher/scan"].as_dict()["skip"]["issue"] == 8542
+    assert records["POST /api/telemetry/module-builds"].fixture == "skip"
+    assert records["POST /api/telemetry/module-builds"].as_dict()["skip"]["issue"] == 8542
 
 
 def test_registry_fails_a_skip_citing_a_closed_issue(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    _skip_dispatcher_scan(monkeypatch, tmp_path, state="closed", checked_on=date.today())
+    _skip_module_builds(monkeypatch, tmp_path, state="closed", checked_on=date.today())
     with pytest.raises(AssertionError, match="cites closed issue #8542"):
         registry.build_registry(api_main.app)
 
@@ -969,7 +967,7 @@ def test_registry_fails_a_skip_citing_a_closed_issue(monkeypatch: pytest.MonkeyP
 def test_registry_fails_a_skip_renewed_without_refreshing_issue_states(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    _skip_dispatcher_scan(monkeypatch, tmp_path, state="open", checked_on=date.today() - timedelta(days=40))
+    _skip_module_builds(monkeypatch, tmp_path, state="open", checked_on=date.today() - timedelta(days=40))
     with pytest.raises(AssertionError, match="refresh_opsec_tracking_issues"):
         registry.build_registry(api_main.app)
 
@@ -1358,7 +1356,7 @@ def test_only_retiring_routes_may_leave_the_app_before_their_recipes(
 ) -> None:
     """Defect class: the sweep refuses a release that removed a retiring route, or accepts any other stale recipe."""
     retiring = mutation_recipes.RETIRING_ROUTE_KEYS
-    other = "POST /api/observer/presence"
+    other = "POST /api/telemetry/module-builds"
     assert retiring < set(mutation_recipes.RECIPES) and other not in retiring
     snapshot = tmp_path / "route_snapshot.json"
     monkeypatch.setattr(registry, "ROUTE_SNAPSHOT_PATH", snapshot)

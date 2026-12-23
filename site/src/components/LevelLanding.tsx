@@ -1,7 +1,6 @@
 import React from 'react';
 import type { ReactNode } from 'react';
 import styles from './LevelLanding.module.css';
-import LiveStatus from './LiveStatus';
 import ChromeText, { ChromeDual } from '../lib/i18n/ChromeText';
 import type { ChromeKey } from '../lib/i18n/chrome';
 
@@ -64,13 +63,10 @@ function ModuleCard({ mod, level, color }: { mod: ModuleItem; level: string; col
     ? {}
     : {};
 
-  // Status icons are visual only when the card is a real link — otherwise
-  // LiveStatus's role="img" aria-label can steal the accessible name (#6712).
+  // Status icons are visual only when the card is a real link (#6712).
   const status = (
     <div className={styles.moduleStatus} aria-hidden={isLinked || undefined}>
-      {levelKey === 'a1' && (moduleStatus === 'done' || moduleStatus === 'active')
-        ? <LiveStatus track={levelKey} num={mod.num} fallback={moduleStatus} />
-        : statusIcons[moduleStatus]}
+      {statusIcons[moduleStatus]}
     </div>
   );
 

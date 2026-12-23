@@ -679,13 +679,8 @@ filesystem spelunking:
 
 | Question | Endpoint |
 |---|---|
-| What's module `{slug}` doing right now? | `GET /api/state/module/{track}/slug/{slug}` |
-| Per-module dashboard for N..M on {track} | `GET /api/state/range/{track}?start=N&end=M` |
-| Which files would `--force` delete? | `GET /api/artifacts/{track}/{slug}/force-preview` |
-| Classified file manifest (source/generated/published/stale) | `GET /api/artifacts/{track}/{slug}/files` |
-| Main + style review + empty-findings flag | `GET /api/artifacts/{track}/{slug}/review-snapshot` |
-| state.json vs reality cross-check | `GET /api/artifacts/{track}/{slug}/drift` |
-| Ship-ready snapshot for one module | `GET /api/artifacts/{track}/{slug}` |
+| What's module `{slug}` doing right now? | `GET /api/dashboard/module/{track}/{slug}` |
+| Every module of {track} | `GET /api/dashboard/track/{track}` |
 | Recent GH Pages deployments | `GET /api/site/deployments` |
 | Active worktrees | `GET /api/worktrees` |
 | Open issues grouped + supersede metadata | `GET /api/issues/map` |

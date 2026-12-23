@@ -3,19 +3,17 @@ Tests for API endpoints and router mounting.
 
 Validates:
   1. GET /api/health — returns 200 with status/version/uptime
-  2. GET /api/config — returns levels and pipeline info
-  3. GET /api/state/summary — returns 200 with track data
-  4. GET /api/dashboard/overview — returns 200 with tracks
-  5. All routers are mounted (check app.routes)
-  6. Extracted helpers: _read_yaml_file, _extract_word_count_from_status,
+  2. GET /api/state/summary — returns 200 with track data
+  3. GET /api/dashboard/overview — returns 200 with tracks
+  4. All routers are mounted (check app.routes)
+  5. Extracted helpers: _read_yaml_file, _extract_word_count_from_status,
      _compute_track_stats, _extract_review_info, _get_orchestration_info,
-     _classify_module_queue, _default_research_info
+     _default_research_info
 """
 
 import importlib.metadata
 import json
 import os
-import subprocess
 from unittest.mock import patch
 
 import pytest
@@ -72,42 +70,6 @@ class TestHealthEndpoint:
         assert data["instance"]["host"] == "local"
 
 
-class TestConfigEndpoint:
-    """GET /api/config returns levels and pipeline info."""
-
-    def test_has_levels(self):
-        data = client.get("/api/config").json()
-        assert "levels" in data
-        assert isinstance(data["levels"], list)
-        assert len(data["levels"]) > 0
-
-
-class TestDispatcherScanEndpoint:
-    """POST /api/batch/dispatcher/scan uses the project venv and checks failures."""
-
-    def test_returns_200_on_success(self):
-        with patch(
-            "lu_machinery.api.main.subprocess.run",
-            return_value=subprocess.CompletedProcess(["scan"], 0),
-        ) as mock_run:
-            resp = client.post("/api/batch/dispatcher/scan")
-
-        assert resp.status_code == 200
-        assert resp.json() == {"status": "ok"}
-        cmd = mock_run.call_args.args[0]
-        assert cmd[0].endswith("/.venv/bin/python")
-
-    def test_returns_500_on_subprocess_failure(self):
-        with patch(
-            "lu_machinery.api.main.subprocess.run",
-            return_value=subprocess.CompletedProcess(["scan"], 1),
-        ):
-            resp = client.post("/api/batch/dispatcher/scan")
-
-        assert resp.status_code == 500
-        assert resp.json()["detail"] == "Dispatcher scan failed"
-
-
 class TestStateSummaryEndpoint:
     """GET /api/state/summary returns track data."""
 
@@ -121,29 +83,6 @@ class TestStateSummaryEndpoint:
         assert "published_mdx" in data["totals"]
         assert data["tracks"]["hist"]["profile"] == "seminar"
         assert data["tracks"]["hist"]["is_seminar"] is True
-
-
-class TestBuildStatusEndpoint:
-    """GET /api/state/build-status/{track} build counts."""
-
-    def test_per_track_counts_failed_audit_before_running_phase(self, tmp_path, monkeypatch):
-        from scripts.project_api import state_build
-
-        monkeypatch.setattr(state_build, "get_plan_slugs", lambda _track_id, *args, **kwargs: [(1, "failed-module")])
-        monkeypatch.setattr(state_build, "detect_pipeline_version", lambda _orch_dir: "v6")
-        monkeypatch.setattr(
-            state_build,
-            "scan_module_phases",
-            lambda _orch_dir, _version: ("write", "audit(FAIL)", "2026-06-07T00:00:00Z", "failed"),
-        )
-
-        result = state_build.compute_build_status_track(
-            "folk", {"path": "folk"}, curriculum_root=tmp_path
-        )
-
-        assert result["failed"] == 1
-        assert result["building"] == 0
-        assert result["queued"] == 0
 
 
 class TestDashboardOverviewEndpoint:
@@ -383,49 +322,3 @@ class TestDashboardModuleDetail:
         assert result["status"] == {"overall": {"status": "pass"}}
         assert result["status_is_fresh"] is False
         assert result["status_stale_sources"] == ["meta"]
-
-
-class TestClassifyModuleQueue:
-    """_classify_module_queue routes modules to the right queue."""
-
-    def test_missing_status_no_md_returns_otaman(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        status_file = tmp_path / "status" / "test.json"
-        result = _classify_module_queue("a1", tmp_path, "test", 0, status_file)
-        assert result == "otaman"
-
-    def test_missing_status_with_md_returns_none(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        (tmp_path / "test.md").write_text("content")
-        status_file = tmp_path / "nonexistent.json"
-        result = _classify_module_queue("a1", tmp_path, "test", 0, status_file)
-        assert result is None
-
-    def test_content_complete_returns_hetman(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        sf = tmp_path / "status.json"
-        sf.write_text(json.dumps({"overall": {"status": "content-complete", "deferred_count": 0}}))
-        result = _classify_module_queue("a1", tmp_path, "test", 0, sf)
-        assert result == "hetman"
-
-    def test_pass_without_final_review_returns_final_review(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        sf = tmp_path / "status.json"
-        sf.write_text(json.dumps({"overall": {"status": "pass", "deferred_count": 0}}))
-        result = _classify_module_queue("a1", tmp_path, "test", 0, sf)
-        assert result == "final_review"
-
-    def test_pass_with_final_review_returns_none(self, tmp_path):
-        from scripts.project_api.dashboard_helpers import classify_module_queue as _classify_module_queue
-
-        sf = tmp_path / "status.json"
-        sf.write_text(json.dumps({"overall": {"status": "pass", "deferred_count": 0}}))
-        review_dir = tmp_path / "review"
-        review_dir.mkdir()
-        (review_dir / "test-final-review.md").write_text("ok")
-        result = _classify_module_queue("a1", tmp_path, "test", 0, sf)
-        assert result is None

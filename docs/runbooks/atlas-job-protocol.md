@@ -107,20 +107,6 @@ Backup failure policy:
 
 `pulled` is true only after `pull()` actually ran successfully.
 
-## Monitor API
-
-Thin facade on the existing Monitor app (no new daemon):
-
-| Method | Path | Wraps / Description |
-| --- | --- | --- |
-| GET | `/api/atlas-jobs` | List journal entries |
-| GET | `/api/atlas-jobs/health` | Service health & restic block status |
-| GET | `/api/atlas-jobs/load[?host=x][&fresh=true]` | Non-blocking host load & resource telemetry |
-| GET | `/api/atlas-jobs/results[?host=x][&state=x][&limit=n][&cursor=c]` | Allowlisted result receipts (newest-first keyset pagination) |
-| POST | `/api/atlas-jobs/submit` | Validate + host check + submit |
-| GET | `/api/atlas-jobs/{id}` | Status reconcile against host systemd |
-| POST | `/api/atlas-jobs/{id}/close` | Close & seal fail-closed receipt |
-
 ## Commands
 
 Use the shared project interpreter (never bare `python`):

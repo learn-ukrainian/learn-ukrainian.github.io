@@ -28,10 +28,9 @@ ROUTES = {
     "/api/comms/health": ("lu_machinery.api.comms_router", {"db_exists": bool, "queue_depth": int}),
     "/api/fleet/health": ("lu_machinery.api.fleet_router", {"observer": str, "read_only": bool}),
     "/api/delegate/tasks": ("lu_machinery.api.delegate_router", {"tasks": list}),
-    "/api/session-streams/v1/health": ("lu_machinery.api.session_streams_router", {"ok": bool, "store": dict}),
     "/api/rules": ("lu_machinery.api.rules_router", {}),
-    "/api/atlas-jobs/health": ("scripts.project_api.atlas_jobs_router", {"ok": bool, "schema": str}),
-    "/api/sources/stats": ("scripts.project_api.sources_router", {"sources_db": dict}),
+    "/api/state/summary": ("scripts.project_api.state_router", {"tracks": dict, "totals": dict}),
+    "/api/dashboard/overview": ("scripts.project_api.dashboard_router", {"tracks": list, "totals": dict}),
 }
 
 # Machinery 752 unmounts this GET. The installed release still serves it, so the
@@ -139,7 +138,7 @@ def test_installed_monitor_does_not_drop_or_shadow_drill_routes(tmp_path: Path, 
                     log.seek(0)
                     pytest.fail(f"installed Monitor exited before readiness:\n{log.read()}")
                 try:
-                    with opener.open(f"http://127.0.0.1:{port}/api/session-streams/v1/health", timeout=1):
+                    with opener.open(f"http://127.0.0.1:{port}/api/fleet/health", timeout=1):
                         break
                 except (URLError, TimeoutError):
                     if time.monotonic() >= deadline:
@@ -172,8 +171,6 @@ def test_installed_monitor_does_not_drop_or_shadow_drill_routes(tmp_path: Path, 
                         continue
                     body = json.load(response)
                 assert isinstance(body, dict), path
-                if path in {"/api/session-streams/v1/health", "/api/atlas-jobs/health"}:
-                    assert body["ok"] is True, path
                 if path == "/api/fleet/health":
                     assert body["observer"] == "fleet-comms-v1"
                     assert body["read_only"] is True

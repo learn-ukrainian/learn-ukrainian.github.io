@@ -191,9 +191,9 @@ def test_contract_registry_composes_machinery_then_product_declarations(tmp_path
     else:
         pages = {page.file for page in route_contracts.all_page_contracts()}
         assert html_pages <= pages
-    preparation = route_contracts.contract_for_route("/api/state/preparation")
-    assert preparation is not None
-    assert preparation.pattern == "/api/state/preparation"
+    overview = route_contracts.contract_for_route("/api/dashboard/overview")
+    assert overview is not None
+    assert overview.pattern == "/api/dashboard"
 
 
 def test_no_machinery_api_module_imports_product_code() -> None:

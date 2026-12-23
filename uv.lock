@@ -1360,7 +1360,7 @@ requires-dist = [
     { name = "jinja2", specifier = ">=3.1" },
     { name = "jsonschema", specifier = ">=4.20" },
     { name = "learn-ukrainian-v4-runtime", directory = "packages/v4-runtime" },
-    { name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.144/lu_machinery-0.1.144-py3-none-any.whl" },
+    { name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.145/lu_machinery-0.1.145-py3-none-any.whl" },
     { name = "lxml", specifier = ">=6.1" },
     { name = "markdown-it-py", specifier = ">=4.2.0" },
     { name = "mcp", specifier = ">=2.2,<3" },
@@ -1374,7 +1374,7 @@ requires-dist = [
     { name = "pymorphy3-dicts-ru" },
     { name = "pymorphy3-dicts-uk" },
     { name = "pymupdf", specifier = ">=2.1" },
-    { name = "pypdf", specifier = ">=6.21.4" },
+    { name = "pypdf", specifier = ">=7.2" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-cov", specifier = ">=7.0" },
     { name = "pytest-rerunfailures", specifier = ">=16.7" },
@@ -1395,14 +1395,14 @@ requires-dist = [
 [package.metadata.requires-dev]
 atlas = [
     { name = "jsonschema", specifier = ">=4.20" },
-    { name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.144/lu_machinery-0.1.144-py3-none-any.whl" },
+    { name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.145/lu_machinery-0.1.145-py3-none-any.whl" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "regex", specifier = ">=2026.5.9" },
     { name = "requests", extras = ["use-chardet-on-py3"], specifier = ">=2.34.2" },
     { name = "ukrainian-word-stress", specifier = ">=2,<3" },
 ]
 audit = [
-    { name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.144/lu_machinery-0.1.144-py3-none-any.whl" },
+    { name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.145/lu_machinery-0.1.145-py3-none-any.whl" },
     { name = "pip-audit", specifier = "==2.10.1" },
 ]
 dev = [
@@ -1420,7 +1420,7 @@ dev = [
     { name = "wheel", specifier = ">=0.48.0" },
     { name = "yamllint", specifier = ">=1.38.0" },
 ]
-machinery = [{ name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.144/lu_machinery-0.1.144-py3-none-any.whl" }]
+machinery = [{ name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.145/lu_machinery-0.1.145-py3-none-any.whl" }]
 ml = [
     { name = "av", specifier = ">=18.1.0" },
     { name = "datasets", specifier = ">=5.0.1" },
@@ -1436,7 +1436,7 @@ ml = [
 ]
 pages = [
     { name = "jsonschema", specifier = ">=4.20" },
-    { name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.144/lu_machinery-0.1.144-py3-none-any.whl" },
+    { name = "lu-machinery", extras = ["api", "postgres", "pytest"], url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.145/lu_machinery-0.1.145-py3-none-any.whl" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "regex", specifier = ">=2026.5.9" },
 ]
@@ -1557,8 +1557,8 @@ wheels = [
 
 [[package]]
 name = "lu-machinery"
-version = "0.1.144"
-source = { url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.144/lu_machinery-0.1.144-py3-none-any.whl" }
+version = "0.1.145"
+source = { url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.145/lu_machinery-0.1.145-py3-none-any.whl" }
 dependencies = [
     { name = "fastapi" },
     { name = "filelock" },
@@ -1577,7 +1577,7 @@ dependencies = [
     { name = "starlette" },
 ]
 wheels = [
-    { url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.144/lu_machinery-0.1.144-py3-none-any.whl", hash = "sha256:62ed80fd69d40bfdf7d6540b747d9bdc7aa2927541bbe8aa54d61f794969237d" },
+    { url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.145/lu_machinery-0.1.145-py3-none-any.whl", hash = "sha256:8c7942302730b063f5e664f9013e3080b450cc2cbf8d4bec7fa5f3d89dde759a" },
 ]
 
 [package.optional-dependencies]
@@ -2752,11 +2752,11 @@ wheels = [
 
 [[package]]
 name = "pypdf"
-version = "6.21.4"
+version = "7.4.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/1e/e1/ec8f4d155c997c45917153a5521e60d6ee6389d68abdcbc8e44e564caffc/pypdf-6.21.4.tar.gz", hash = "sha256:c8817e3f888d47a087872ded69812c1ef30cacb871d6e053e0c00bbaf0bc2163", size = 7109255, upload-time = "2026-10-28T17:00:54.81Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5e/89/98266e12558e369c07befa926722c66d96b5316754a96e257229ba05a860/pypdf-7.4.0.tar.gz", hash = "sha256:dc7965d25055a11ede1fc1ea5c2a737505c46eb747f702f45b2c696eeaa524ec", size = 7294846, upload-time = "2026-12-14T15:14:10.134Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/4b/77e8ad4ac42c9d93600f40541a50e9feb3a61d2bbee2d76f659346072051/pypdf-6.21.4-py3-none-any.whl", hash = "sha256:33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c", size = 410430, upload-time = "2026-10-28T17:00:53.146Z" },
+    { url = "https://files.pythonhosted.org/packages/71/66/ee656e10e45e7b452921a1dacf4a76878c89885fea815f96b1b55e07ec1a/pypdf-7.4.0-py3-none-any.whl", hash = "sha256:3a424a03c8eb7fee05a7224b74db97f117b2fadb1627bfdee0cf5b27561492e9", size = 439721, upload-time = "2026-12-14T15:14:08.246Z" },
 ]
 
 [[package]]
