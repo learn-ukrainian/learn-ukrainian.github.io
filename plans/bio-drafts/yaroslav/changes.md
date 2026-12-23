@@ -6,12 +6,12 @@ First version: GPT-6.3 Astra (PR #14312, head `494e6e16a1063b59878e51454b694438a
 
 | Measure | Result |
 | --- | ---: |
-| Astra's words kept, in order | 90 % of 2924 |
-| Astra's words as a share of the new story | 82 % of 3229 |
-| Paragraphs that stand unchanged | 40 of 86 |
+| Astra's words kept, in order | 89 % of 2930 |
+| Astra's words as a share of the new story | 79 % of 3296 |
+| Paragraphs that stand unchanged | 39 of 86 |
 | Paragraphs | 86 in 8 parts (was 80) |
 
-The words are counted with a script that compares the two texts in order. Astra's opening in Novgorod, the part titles, the thread of boats and shores, and the last question stay as they were.
+The words are counted with a script that compares the two texts in order, after the first Ukrainian review. Astra's opening in Novgorod, the part titles, the thread of boats and shores, and the last question stay as they were.
 
 ## The three weak places
 
@@ -51,3 +51,21 @@ The words are counted with a script that compares the two texts in order. Astra'
 - The seal with Saint George. The only source is a newspaper article (140).
 - Remains «found» in New York. The story does not say it. The page lists it as a belief without an examination behind it (177).
 - Volyn on the Buh and Horodets are not on the map, because the pack has no coordinates for them.
+
+## After the first Ukrainian review
+
+The review read head `9746da22aea978716bdac8c7d926df355bc6446f` and asked for changes. Each finding was checked against the source pack and, where the pack was too short, against the page it cites.
+
+| Finding | What changed, or why not |
+| --- | --- |
+| F1. The siege and the cathedral (42, 43) | Fixed, but not with the proposed words. "Most historians" now stands only with the year of the battle. The proposal said that the chronicle itself gives 1036. Only one copy does. The other, the one Makhnovets translates, has the battle under 1034 (claim 79). The text names both years. In 43 the chronicler's mistake is now a guess: «мабуть». The same wrong year stood in «Де розходяться свідчення» and in the source line of the fourth question. Both are repaired. |
+| F2. The inscription (77) | Fixed. The paragraph itself says that we know the words from the press, in a modern translation. |
+| F3. Wrong paragraph numbers (note 74) | Fixed: 39, 79 and 80. All other references of this kind were checked. The note on the wives now also names 28. |
+| F4. Ilarion (open questions) | Fixed. The question first says that in 1055 a Greek, Yefrem, is already named as metropolitan. That line stands in the Novgorod chronicle, so the page names it. |
+| F5. The seam before Kotliar (17) | Fixed. The first sentence agrees with Halushka in 15. The name Sviatopolk is now Kotliar's argument against the chronicle. The proposed «спонукало» was not used, because the pack calls the name his proof and does not say what made him doubt. |
+| F5. Four paragraphs of historians (14–17) slow the story | Not changed. Each paragraph has one voice, and that is what keeps the saga, the chronicle and the guess apart. |
+| F6. «одне одного» | Fixed: «один одного», as in 26. The family on the wall in 46 is men and women, so «одне за одним» stays. |
+| F7. Part VI is the weakest | Fixed. It now opens with the envoys of 1043 who came home with nothing (claim 159, and Hrushevskyi's page for the bride already chosen). Two of the three questions in a row are gone. The third is Astra's and leads to the false letter. |
+| F7. Paragraph 67 goes back in time | Fixed. It now says «ще раніше». |
+| F7. The line about the portrait stands three times | Fixed. It is gone from the picture credits. It stays under the cover and in 46. |
+| F7. Questions in parts IV and VII (41, 48, 54, 76) | Not changed. They stand far apart, and each is answered at once. |
