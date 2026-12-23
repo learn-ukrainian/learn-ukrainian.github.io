@@ -18,9 +18,9 @@ from lu_machinery.api.monitor_context import MonitorContext, resolve_context
 from lu_machinery.api.product_contribution import OrientSection
 
 from . import state_router as state_api
-from . import wiki_router as wiki_api
 from .context import product_roots
 from .governance_summary import collect_governance_summary
+from .wiki_summary import collect_wiki_coverage
 
 GOVERNANCE_FALLBACK = {
     "decisions_total": 0,
@@ -38,52 +38,8 @@ async def collect_pipeline_orient_data(ctx: MonitorContext | None = None) -> dic
 
 
 def collect_wiki_orient_data(ctx: MonitorContext | None = None) -> dict:
-    """Per-track compiled article counts.
-
-    The previous implementation called ``_resolve_article`` inside the per-slug
-    loop (~22 tracks × ~80 slugs = ~1776 calls). Each ``_resolve_article``
-    rebuilds the full slug→candidates index from a wiki-tree scan, so the
-    1776 calls × ~4 ms = ~7 s consistently exceeded the 5 s
-    ``ORIENT_SECTION_HARD_TIMEOUT_S`` cap and the section returned
-    ``error: section_timeout_5.0s`` on every cold cache miss.
-
-    Fix: build the candidates index once (~6 ms) and resolve in pure dict
-    lookups + Path.exists() checks. Same answer, ~50× faster.
-    """
-    resolved_ctx = resolve_context(ctx)
-    wiki_api.wiki_state.get_status_summary()
-
-    candidates = wiki_api._list_article_candidates(resolved_ctx)  # one context-scoped full-tree scan
-    wiki_dir = wiki_api._wiki_dir(resolved_ctx)
-
-    by_track: dict[str, dict[str, Any]] = {}
-    known_tracks = wiki_api._known_tracks(ctx=resolved_ctx)
-    for track in known_tracks:
-        slugs = wiki_api._track_slugs(track)
-        if not slugs:
-            continue
-        compiled = 0
-        for slug in slugs:
-            slug_cands = candidates.get(slug)
-            if not slug_cands:
-                continue
-            # Mirror _resolve_article: prefer domain-matching candidates,
-            # fall back to any candidate. Take the lexicographically-first
-            # path within the chosen group, then check it actually exists.
-            domain_matches = [c for c in slug_cands if wiki_api._matches_track_domain(track, c["path"])]
-            chosen = sorted(
-                domain_matches or slug_cands,
-                key=lambda item: item["path"],
-            )[0]
-            if (wiki_dir / chosen["path"]).exists():
-                compiled += 1
-        total = len(slugs)
-        by_track[track] = {
-            "compiled": compiled,
-            "total": total,
-            "pct": round(compiled / total * 100, 1) if total else 0,
-        }
-    return {"by_track": by_track}
+    """Per-track compiled article counts."""
+    return {"by_track": collect_wiki_coverage(resolve_context(ctx))}
 
 
 def collect_governance_orient_data(ctx: MonitorContext | None = None) -> dict[str, int]:
