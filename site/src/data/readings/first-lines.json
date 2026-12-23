@@ -38,8 +38,8 @@
       "text": "Де вона — там і я.",
       "stressed": "Де вона́ — там і я.", "homographs": [],
       "author": "Михайло Коцюбинський", "work": "На острові", "translator": null, "year": "1912", "yearBasis": "written",
-      "scene": "On an island, two people fall in love, and he stays near her all day.",
-      "sense": {"word": "і", "here": "too, like «теж»: I am there too"},
+      "scene": "On an island, a man stays near a stranger and reads her glances as replies.",
+      "sense": {"word": "і", "here": "too; the whole line means \"wherever she is, I am there too\""},
       "construction": {"lesson": 10, "needs": "«Там, де Іван» (lesson 3) turned round, with «і» in the sense of «теж» (lesson 10)"},
       "wordsFrom": 4, "source": "3c9273a1_c0014", "read": {"де": "де|adv", "там": "там|adv", "і": "і|part"}, "recording": null
     },
@@ -108,7 +108,7 @@
       "text": "Наша пісня ще живе!",
       "stressed": "На́ша пі́сня ще живе́!", "homographs": [],
       "author": "Іван Франко", "work": "Великі роковини", "translator": null, "year": "1898", "yearBasis": "published",
-      "scene": "After a hundred years of sleep, a Cossack hears people sing a Cossack song.",
+      "scene": "After a very long sleep, a Cossack hears people sing a Cossack song.",
       "sense": {"word": "живе", "here": "people still sing it"},
       "construction": {"lesson": 24, "needs": "a thing that acts like a person"},
       "wordsFrom": 56, "source": "1332af12_c0002", "read": {}, "recording": null
@@ -118,7 +118,7 @@
       "text": "Мабуть, мій дім не тут.",
       "stressed": "Мабу́ть, мій дім не тут.", "homographs": [],
       "author": "Богдан-Ігор Антонич", "work": "Дім за зорею", "translator": null, "year": "1936", "yearBasis": "written",
-      "scene": "On a spring night the poet feels that his home is beyond the stars.",
+      "scene": "On a spring night the poet thinks that his home may be beyond a star.",
       "sense": null,
       "construction": {"lesson": 2, "needs": "«не» before a place, with no verb"},
       "wordsFrom": 60, "source": "773d379b_c0000", "read": {}, "recording": null
@@ -158,7 +158,7 @@
       "text": "Я люблю осінь.",
       "stressed": "Я люблю́ о́сінь.", "homographs": [],
       "author": "Ольга Кобилянська", "work": "Через кладку", "translator": null, "year": "1912", "yearBasis": "published",
-      "scene": "A man is walking in a big city park in autumn.",
+      "scene": "A man writes about his autumn walk in a big city park.",
       "sense": null,
       "construction": {"lesson": 29, "needs": "«люблю» with a thing"},
       "wordsFrom": 70, "source": "ae614740_c0114", "read": {}, "recording": null
@@ -168,7 +168,7 @@
       "text": "Мамо, іде вже зима,",
       "stressed": "Ма́мо, іде́ вже зима́,", "homographs": [],
       "author": "Леся Українка", "work": "Мамо, іде вже зима...", "translator": null, "year": "1890", "yearBasis": "published",
-      "scene": "A child sees the first snow and speaks to his mother.",
+      "scene": "A child sees snow on the grass and speaks to his mother.",
       "sense": {"word": "іде", "here": "is coming"},
       "construction": {"lesson": 68, "needs": "«іде» about weather, as in «іде сніг»"},
       "wordsFrom": 70, "source": "87a36224_c0002", "read": {}, "recording": null
@@ -177,7 +177,7 @@
       "id": "ridna-mova", "lesson": 80, "cut": null,
       "text": "Рідна мова в рідній школі!",
       "stressed": "Рі́дна мо́ва в рі́дній шко́лі!", "homographs": [],
-      "author": "Олександр Олесь", "work": "Рідна мова в рідній школі!..", "translator": null, "year": null, "yearBasis": null,
+      "author": "Олександр Олесь", "work": "Рідна мова в рідній школі!..", "translator": null, "year": "1911", "yearBasis": "published",
       "scene": "The poet wants Ukrainian children to learn in Ukrainian.",
       "sense": null,
       "construction": {"lesson": 80, "needs": "one adjective in two forms: a thing and a place"},
@@ -229,8 +229,8 @@
       "stressed": "Дніпро́ — доро́га срі́бна.", "homographs": ["дорога"],
       "author": "Ліна Костенко", "work": "Скіфська одіссея", "translator": null, "year": "1987", "yearBasis": "published",
       "scene": "A Greek traveller is sailing along the Dnipro.",
-      "sense": null,
-      "construction": {"lesson": 12, "needs": "one thing is another, with no verb; the adjective stands last"},
+      "sense": {"word": "дорога срібна", "here": "a silver road, the same as «срібна дорога»"},
+      "construction": {"lesson": 98, "needs": "one thing is another, with no verb (lesson 11); the card explains the adjective after its noun"},
       "wordsFrom": 98, "source": "84931586_c0015", "read": {"дорога": "дорога|noun", "дніпро": "Дніпро|v_naz"}, "recording": null
     },
     {
@@ -238,9 +238,9 @@
       "text": "Фортеця спить, і сни її сумні.",
       "stressed": "Форте́ця спить, і сни її́ сумні́.", "homographs": [],
       "author": "Ліна Костенко", "work": "Берестечко", "translator": null, "year": "1999", "yearBasis": "published",
-      "scene": "After a lost battle, Hetman Khmelnytskyi cannot sleep in an old fortress.",
-      "sense": null,
-      "construction": {"lesson": 19, "needs": "«її» about a thing; no verb in the second half"},
+      "scene": "After a lost battle, Hetman Khmelnytskyi lies awake at night in a fortress.",
+      "sense": {"word": "її", "here": "its; these are the dreams of the fortress"},
+      "construction": {"lesson": 102, "needs": "the card explains «її» about a thing; lesson 19 teaches it about a person"},
       "wordsFrom": 102, "source": "e2fabdd6_c0057", "read": {"сни": "сон|v_naz", "її": "її|adj"}, "recording": null
     },
     {
@@ -248,7 +248,7 @@
       "text": "Щастя, а де ти живеш?",
       "stressed": "Ща́стя, а де ти живе́ш?", "homographs": [],
       "author": "Григорій Сковорода", "work": "Сад божественних пісень (пісня 21)", "translator": "Валерій Шевчук", "year": "XVIII століття", "yearBasis": "written",
-      "scene": "A man is looking for happiness and asks it where it lives.",
+      "scene": "The poet asks happiness where it lives, and then he asks the birds.",
       "sense": null,
       "construction": {"lesson": 25, "needs": "a feeling called like a person; the calling form of «щастя» looks like the dictionary form"},
       "wordsFrom": 109, "source": "23f53bc3_c0000", "read": {"щастя": "щастя|n:v_kly"}, "recording": null
@@ -258,7 +258,7 @@
       "text": "Але любов — це робота!",
       "stressed": "Але́ любо́в — це робо́та!", "homographs": ["робота"],
       "author": "Сергій Жадан", "work": "Метро", "translator": null, "year": "2022", "yearBasis": "published",
-      "scene": "The poet sings to children who hide from Russian bombs in the Kharkiv metro.",
+      "scene": "The poet speaks to children who hide from Russian attacks in the Kharkiv metro.",
       "sense": null,
       "construction": {"lesson": 6, "needs": "one thing is another: «X — це Y»"},
       "wordsFrom": 109, "source": "356fb0cd_c0000", "read": {"робота": "робота|v_naz"}, "recording": null
@@ -270,7 +270,7 @@
       "author": "Василь Симоненко", "work": "Лебеді материнства", "translator": null, "year": "1962", "yearBasis": "written",
       "scene": "A mother sings to her baby son: he can choose his friends and his wife.",
       "sense": {"word": "не можна тільки", "here": "the only thing that you cannot choose is your homeland"},
-      "construction": {"lesson": 16, "needs": "«не можна» after its verb, in the sense \"impossible\", not \"forbidden\""},
+      "construction": {"lesson": 112, "needs": "the card explains that choosing is impossible and that «тільки» applies to the homeland; lesson 16 teaches «не можна» only as \"not allowed\""},
       "wordsFrom": 112, "source": "14ae3f8d_c0000", "read": {}, "recording": null
     }
   ]

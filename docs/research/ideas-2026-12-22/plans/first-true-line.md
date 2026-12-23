@@ -4,7 +4,7 @@ Proposal: PR #14243. **First of the four ideas.** Approved to be built on 2026-1
 new A1+ course (114 lessons in 14 units, word list in PR #14263), and after advice from GPT 6.3 Astra and Gemini 4 Neon.
 
 **Result: 26 real lines, from lesson 4 to lesson 112.** 23 of the 27 lines measured before stay and four go. Three
-are new. The first Ukrainian review asked for changes; section 2a answers each finding. The lines still need its
+are new. Two Ukrainian reviews asked for changes; sections 2a and 2b answer each finding. The lines still need the
 next round and a person's approval. Until then nothing is shown.
 
 ## 1. What the learner gets
@@ -27,7 +27,7 @@ none.** Units are not a list to fill.
 | ---: | --- | --- | ---: | --- | --- | --- |
 | 4 | Я тут. | Ліна Костенко | new | add, 4 | no line in unit 1 | A whole answer in plain speech, from the scene of lesson 62. **Overrules Neon.** |
 | 11 | А звідки ти? | Ігор Калинець | 11 | keep | keep | Lesson 11 teaches this question. |
-| 17 | Де вона — там і я. | Михайло Коцюбинський | 4 | teach the construction first | late A1+ or A2 | Moved. The notes of lesson 3 have «Там, де Іван.» and lesson 10 has «теж», so only «і» needs a note: "I am there too". **Earlier than Neon asks.** |
+| 17 | Де вона — там і я. | Михайло Коцюбинський | 4 | teach the construction first | late A1+ or A2 | Moved. The notes of lesson 3 have «Там, де Іван.» and lesson 10 has «теж», so only «і» needs a note. The note also gives the whole line in English. **Earlier than Neon asks.** |
 | 19 | А Дніпро — це наш батько. | Богдан Лепкий | 19 | keep | keep | The situation shows the river. |
 | 25 | Моя бабусю, старша моя мамо! | Ліна Костенко | 25 | explain | keep | A note says that «старша мама» is the poet's own name for her grandmother. |
 | 26 | Моє село, ти ще спокійне? | Богдан-Ігор Антонич | new | – | add, 25 | Lesson 25 has a line already, so it stands at 26. |
@@ -41,13 +41,13 @@ none.** Units are not a list to fill.
 | 66 | Чудова українська ніч. | Валер’ян Підмогильний | 65 | keep | keep | Moved by one lesson: 65 has a line already. |
 | 70 | Я люблю осінь. | Ольга Кобилянська | 70 | keep | keep | Everyday Ukrainian. |
 | 74 | Мамо, іде вже зима, […] | Леся Українка | 70 | keep the comma | mark the cut | Marked, with its comma. Moved: 70 has a line already. |
-| 80 | Рідна мова в рідній школі! | Олександр Олесь | 80 | keep | keep | No year: we found no source for one. |
+| 80 | Рідна мова в рідній школі! | Олександр Олесь | 80 | keep | keep | 1911, the year of the book it was printed in. |
 | 86 | Швидко, швидко летить поїзд! | Леся Українка | 86 | keep | keep | A note: «летить» is "goes very fast". |
 | 91 | Земля — мати, вона нас любить... | Борис Грінченко | 91 | keep | keep | A note: the land that people farm, not the planet. |
 | 93 | І буде правда на землі. | Тарас Шевченко | 91 | explain «правда» | explain «правда», name the poem | Both done. Moved: 91 has a line already. |
 | 94 | Моє старе пальто, скажи про все. | Василь Стус | 94 | explain | keep | The situation names the ten hard years. |
-| 98 | Дніпро — дорога срібна. | Ліна Костенко | 98 | keep | stress on доро́га | The stress of a homograph always shows. |
-| 102 | Фортеця спить, і сни її сумні. | Ліна Костенко | 102 | keep | keep | The situation names the lost battle. |
+| 98 | Дніпро — дорога срібна. | Ліна Костенко | 98 | keep | stress on доро́га | The stress of a homograph always shows. A note: «дорога срібна» is «срібна дорога». |
+| 102 | Фортеця спить, і сни її сумні. | Ліна Костенко | 102 | keep | keep | The situation names the lost battle. A note: «її» is the fortress. |
 | 109 | Щастя, а де ти живеш? | Григорій Сковорода | 109 | keep, name Shevchuk | wait for the translator | Valerii Shevchuk, by the imprint of the 1994 edition of Skovoroda. The title is the book and the number of the song. |
 | 111 | […] Але любов — це робота! | Сергій Жадан | 109 | show the war | keep | The situation names the metro and the bombs. Marked as cut. Moved: 109 has a line already. |
 | 112 | […] Вибрати не можна тільки Батьківщину. | Василь Симоненко | 112 | explain «тільки» | keep | A note explains «не можна тільки» as a whole; the situation names what he can choose. Marked as cut. |
@@ -94,6 +94,35 @@ names one.
 
 No finding was refused.
 
+## 2b. The second Ukrainian review, and the answers
+
+GPT 6.2 Sol, 2026-12-23, on commit `88092ad1dda`: changes requested, with three findings. Each was checked against the passage,
+the commentary of the edition or the lesson notes. For each one, all 26 lines were read again beside their passages.
+
+| Finding | Answer | The same fault in other lines |
+| --- | --- | --- |
+| P2. Lesson 17: the situation says that two people fall in love, but only he tells us so | Fixed. Her "yes" is only what he reads in her eyes. This corrects our answer in 2a. | Seven situations said more than their passage; see below |
+| P2. Lesson 17: the note explains only the second half | Fixed: the note gives the whole line | Two lines had no note where a beginner can go wrong. 98: «дорога срібна» can be read as "the road is silver". 102: «її» can be read as "her". |
+| P3. «Рідна мова в рідній школі!» has a date | Fixed: 1911, `published`. The edition of 1990 takes the poem from «Книжка третя», Kyiv, [1911]. Its notes put only the year of the book in brackets; under the poem there is no date. | None: it was the only line without a year |
+| P3. Lesson 112: lesson 16 does not teach «не можна» as "impossible" | Fixed: the card explains it, so the construction counts from 112. The notes of lesson 16 have only «Тут не можна курити!» | Two more, 98 and 102: the lessons named taught another use. Now the card explains it. |
+
+No finding was refused. No line moved.
+
+**Situations that said more than the passage**
+
+| Lesson | Before | Now |
+| ---: | --- | --- |
+| 56 | a hundred years of sleep | a very long sleep: the Cossack says «з вікового сну», with no number |
+| 60 | his home is beyond the stars | it may be beyond a star: «Мабуть, аж за зорею» |
+| 70 | he is walking in the park | he writes about his walk: the passage is his diary |
+| 74 | the first snow | snow on the grass: nothing says that it is the first |
+| 102 | cannot sleep in an old fortress | lies awake at night in a fortress: nothing says "old" |
+| 109 | a man is looking for happiness | the poet asks happiness, and then the birds: «Горлиці, скажіте!» |
+| 111 | sings; Russian bombs | speaks; Russian attacks: the passage has a burnt house and artillery fire |
+
+The situation of lesson 80 still says "Ukrainian". The poem says only "native language"; the author and his book leave no doubt
+which language is meant. No new unmarked cut and no word with two stress marks was found.
+
 ## 3. The data, and how to repeat the check
 
 All lines live in one file, [`first-lines.json`](../../../../site/src/data/readings/first-lines.json). The card, the
@@ -127,8 +156,9 @@ The table of endings in the script was read from the lesson notes by hand. Read 
 - The year is when the work was written or first printed; `yearBasis` says which.
 - Lesia Ukrainka's years follow the notes of the complete academic edition (Lutsk, 2021, volumes 5 and 6): «Місячна
   легенда» printed 1893, «Мамо, іде вже зима» printed in «Дзвінок» 1890, no. 22, «Жаль» written about 1890.
-- **Not certain:** Hrinchenko (1902, or 1901), Kobylianska (1912, or 1911), Symonenko (1962, from one source), and Kostenko's
-  «Старесенька» (1989 is the earliest printing found). «Рідна мова в рідній школі!» by Oles has no year.
+- «Рідна мова в рідній школі!»: 1911 is the year of the book. An earlier printing in a magazine was not looked for.
+- **Not certain:** Kobylianska (1912, or 1911) and Kostenko's «Старесенька» (1989 is the earliest printing found). For
+  Hrinchenko (1902) and Symonenko (1962) the second reviewer found support in further sources.
 
 ## 5. Work slices
 
