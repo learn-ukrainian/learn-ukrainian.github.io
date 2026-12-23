@@ -42,7 +42,7 @@ The stress marks follow the Ukrainian Lingua-Information Fund paradigms listed i
 | 11–12 | 17, 19 | | 25–26 | 45–46 |
 | 13 | 20 | | 27 | left out |
 
-New records: 2, 10 and 14 [Vortman's interview][svoboda]. 15 [the helmet][gate]. 18 [the year 1203, Androshchuk p. 84][shaft]. 21–22 [the legend][legend]. 25 [the niche, Androshchuk p. 86][silk]. 30–31 [the hoard][hoard]. 32 [the painter's house][painter]. 33–36 [the road west][west]. 38 [the cross][grounds]. 40 [Danylo and Batu, p. 405][boat].
+New records: 2, 10 and 14 [Vortman's interview][svoboda]. 15 [the helmet][gate]. 18 [the year 1203, Androshchuk p. 84][shaft]. 21–22 [the legend][legend]. 25 [the niche, Androshchuk p. 86][silk]. 30–31 [the hoard][hoard]. 32 [the painter's house][painter]. 33–36 [the road west][west]. 35 also [the edition’s index of places][index] and [the town’s own account][sroda]. 38 [the cross][grounds]. 40 [Danylo and Batu, p. 405][boat].
 
 ### Pictures
 
@@ -84,6 +84,7 @@ A miniature from Edinburgh often captioned “Mongols besieging a city” was re
 [grounds]: https://nmiu.org/territory
 [gvc]: http://litopys.org.ua/litop/lit23.htm#r1240b
 [hr]: http://litopys.org.ua/hrushrus/iur30104.htm
+[index]: http://litopys.org.ua/litop/lit33.htm
 [island]: http://litopys.org.ua/litop/lit23.htm#page398
 [ivakin-sources]: http://litopys.org.ua/ivakin/ivak02.htm#page15
 [kalka]: https://uinp.gov.ua/istorychnyy-kalendar/traven/31/1223-bytva-na-richci-kalka
@@ -100,4 +101,5 @@ A miniature from Edinburgh often captioned “Mongols besieging a city” was re
 [hoard]: https://old.nmiu.org/images/pdf/books/desyatynna_book.pdf#page=85
 [legend]: http://litopys.org.ua/krypcult/krcult16.htm
 [painter]: https://delibra.bg.polsl.pl//Content/71843/BCPS-80728_1996_An-attempt-of-radioc.pdf
+[sroda]: https://dodn.dolnyslask.pl/wp-content/uploads/DSNr21.pdf#page=29
 [svoboda]: https://www.radiosvoboda.org/a/istorychna-svoboda-kyivska-rus-batyj/30986656.html

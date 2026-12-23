@@ -128,8 +128,9 @@ Checked by the second editor, Claude Opus 5.6, against the source pages themselv
 | 25 | Androshchuk 86, 88 | The dog is recorded in the north-east niche. The bones of the teenager are recorded at the same depth. That they sheltered together is Androshchuk's reading. Koziuba writes of one more person in the niche. |
 | 26, 29 | Androshchuk 85–88, Koziuba 121–122 | Who dug stays open. |
 | 28 | Androshchuk 87, fig. 47 | He calls the coin gold. Coins of this type were silver, so the text names no metal. |
-| 30–31 | Androshchuk 78–81 | Based on recollections. The museum page and Tricca connect kolt 17.190.679 with this find. |
+| 30–31 | Androshchuk 78–81 | Based on recollections. He says that the kolty sold to Zvenyhorodskyi later reached the Metropolitan Museum. What survives of the boy’s drawings is copies. The museum page and Tricca connect kolt 17.190.679 with this find. |
 | 32 | Geochronometria 14, 257–260 | The date interval includes 1240 and cannot prove it. |
+| 35 | Chronicle 395, the edition’s index, *Dolnośląskie Ścieżki* 21 (2011), p. 29 | The chronicle puts Sereda in “the land of Vorotslav”, Wrocław. The Silesian teachers’ journal tells the event as the history of Środa Śląska. The index of the edition names Sieradz on the Warta. The note gives both and says “probably”. |
 | 37–38 | Museum of the Tithes church, National Museum, Koziuba 121 | The earlier count of the 2007 grave was 14 people, the later one 9 adults and 8 children. |
 | 40 | Chronicle 404–405 | The conversation is the chronicler's version. |
 | 41–42 | Carpine IV–V, X and return II, Ivakin 15 | The stay of the two servants is recorded, their conversations are only asked about. |
