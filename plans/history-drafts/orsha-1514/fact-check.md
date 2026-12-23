@@ -125,7 +125,7 @@ Of nine spans set in guillemets, eight matched the linked texts exactly, includi
 
 ## Second edition
 
-Checked by the second editor, Claude Opus 5.6, on the text of this branch. The rounds above belong to the first text. No independent reader has checked the second edition yet.
+Checked by the second editor, Claude Opus 5.6, on the text of this branch. The rounds above belong to the first text. The first independent review and the answers to it are at the end of [changes.md](changes.md).
 
 ### Quotations
 
@@ -138,7 +138,7 @@ One quotation starts in the middle of a sentence. Note 18 shows how the sentence
 | Notes | Evidence | Limit |
 | --- | --- | --- |
 | 1–2, 15, 42, 47 | The painting, seen in the large reproduction. Museum record for the letter S and the three figures of the hetman | The picture proves what was painted. |
-| 3, 44–46 | Manuscript folio 144 and the archive's calendar. Date 22 December, toll freedom for three years, work on the bridge, guns | Why the king denied a bridge to the Pope is our guess, and note 46 says so. |
+| 3, 44–46 | Manuscript folio 144 and the archive's calendar. Date 22 December, toll freedom for three years, work on the bridge, guns | Why the king denied a bridge to the Pope is our guess, and note 45 says so. |
 | 4–9 | Cherkas, Hutsul, Voronchuk, Ulianovskyi, Piso, the king's letter of 25 September | Smolensk fell on 30 or 31 July. Both dates are in note 4. |
 | 10–12 | Piso | The wagons are his estimate. The death of the servant is hearsay. |
 | 13–17 | Hutsul, Piso, Ulianovskyi, Rusyna, Herberstein | Horsemen swam (Piso) or used a ford (Herberstein). Cheliadnin's answer is retold and doubted. |
