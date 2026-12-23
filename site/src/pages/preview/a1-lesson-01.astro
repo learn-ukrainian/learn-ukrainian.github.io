@@ -6,17 +6,20 @@ import { MarkTheWordsActivity } from '../../components/MarkTheWords';
 import Quiz from '../../components/Quiz';
 import TypeWords from '../../components/TypeWords';
 import Unjumble from '../../components/Unjumble';
-import { ear, exercises, handwriting, keyboard, letters, reading, words, type Clip } from '../../data/a1/lessons/lesson-01/lesson';
+import { clips, ear, exercises, handwriting, keyboard, letters, licence, reading, words, type Clip } from '../../data/a1/lessons/lesson-01/lesson';
 import { park } from '../../data/a1/lessons/lesson-01/pictures';
 import CourseLayout from '../../layouts/CourseLayout.astro';
 
-const play = ({ audioUrl, audioStart, audioEnd, sourceEpisode, sourceUrl }: Clip) => ({ audioUrl, audioStart, audioEnd, sourceEpisode, sourceUrl });
 const word = (en: string) => words.find((item) => item.en === en)!;
 const steps = [
   ['hello', 'Say hello', 9], ['letters-1', 'Your first two letters', 7], ['letters-2', 'Two more letters', 8],
   ['letters-3', 'The last two letters', 8], ['here-there', 'Here and there', 8], ['write', 'Write and type', 6],
   ['you', 'About you', 3], ['words', 'Words of this lesson', 2], ['check', 'Check yourself', 4],
 ] as const;
+const spoken: [clip: Clip, en: string][] = [
+  [clips.hi, 'hi'], [clips.howAreYou, 'how are you'], [clips.fine, 'fine'], [clips.allFine, 'everything is fine with me'],
+  ...words.map(({ clip, en }): [Clip, string] => [clip, en]),
+];
 const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
 ---
 
@@ -33,27 +36,28 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
 
     <section id="hello">
       <h2>1. Say hello</h2>
-      <p>Two friends, Anna and Inna, meet in a park. Anna Ohoiko is a Ukrainian teacher. You will hear her through the whole lesson. Press play, listen and follow the English.</p>
+      <p>Two friends, Halia and Svitlana, meet in a park. Press play, listen and follow the English.</p>
       <p class="tip">The sign 👂 means: listen and repeat. You will read these words in later lessons.</p>
       <img class="scene" src={park} alt="Two friends wave to each other in a park." width="640" height="300" />
       <p class="ear">👂 Listen</p>
       <DialogueBox client:load exchanges={ear.talk} title="In the park" isUkrainian={false} />
-      <p>Today you need only three things from this talk: “Hi!”, “How are you?” and “Fine.” Here they are one by one. Play each one and repeat it after Anna two or three times.</p>
+      <p>Three phrases, and you have a whole talk: “Hi!”, “How are you?” and “Fine.” Here they are one by one. Play each one and repeat it two or three times.</p>
       <p class="ear">👂 Listen and repeat</p>
       <div class="cards">
         {ear.phrases.map(({ uk, en, clip }) => (
           <div class="card">
-            <ClipPlayer client:load {...play(clip)} text={uk} label={en} isUkrainian={false} />
+            <ClipPlayer client:load {...clip} text={uk} label={en} isUkrainian={false} />
             <p>{en}</p>
           </div>
         ))}
       </div>
       <p class="tip">Listen for the r in all three. It is a quick tap, like the r in Spanish or Italian.</p>
       <p>👂 <strong lang="uk">{ear.phrases[0].uk}</strong> (“Hi!”) is for friends, family and children. You will learn a greeting for other people later.</p>
-      <Quiz client:load questions={exercises.listen} instruction="Listen and choose." />
+      <Quiz client:load englishOnly questions={exercises.listen} instruction="Listen and choose." />
       <div class="talk">
         <h3>Talk to a friend</h3>
-        <p>Go back to the talk in the park. First you are Inna. Play Anna’s “Hi!” and say hi. Play her “How are you?” and say “Fine.” Then you are Anna. Say hi and ask “How are you?” Play Inna’s answer, then her question, and answer it.</p>
+        <p>Go back to the talk in the park. First you are Svitlana. Play Halia’s “Hi!”, say hi too and ask “How are you?” Then play Halia’s answer.</p>
+        <p>Now you are Halia. Say hi, play Svitlana’s question and answer “Fine.” Then say the whole talk without the buttons.</p>
       </div>
     </section>
 
@@ -64,7 +68,7 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
     ].map(({ step, id, title, syllables, shown, pads, find }) => (
       <section id={id}>
         <h2>{title}</h2>
-        {step === 1 && <p>Look at each letter. Then play the word, listen for the sound and repeat after Anna.</p>}
+        {step === 1 && <p>Look at each letter. Then play the word, listen for the sound and repeat.</p>}
         {step === 2 && <p>These two look like English letters too, and sound almost the same.</p>}
         {step === 3 && <p>Be careful with the first one. It looks like an English y, but it is always oo.</p>}
         <div class="pair">
@@ -73,14 +77,14 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
               <p class="big" lang="uk">{upper} {lower}</p>
               <p>{cue}</p>
               <div class="hear">
-                <ClipPlayer client:load {...play(word(en).clip!)} label={`the word for “${en}”`} isUkrainian={false} hideCredit />
+                <ClipPlayer client:load {...word(en).clip} label={`the word for “${en}”`} isUkrainian={false} hideCredit />
                 <p>It is {hear} in the word for “{en}”.</p>
               </div>
-              <a href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener noreferrer">Extra: Anna’s video of {upper}</a>
+              <a href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener noreferrer">Extra: a video about {upper}</a>
             </div>
           ))}
         </div>
-        {step === 1 && <p class="tip">Anna’s videos are extra 👂. They show words you will read in later lessons, so just listen.</p>}
+        {step === 1 && <p class="tip">The videos are extra 👂. The teacher Anna Ohoiko made them. They show words you will read in later lessons, so just listen.</p>}
         <Handwriting client:load print lines={pads.print} instruction="Big letter, then small. Press Watch, follow the numbers, then trace." />
         {step === 1 && <p class="tip">The small <b lang="uk">{letters[1].lower}</b> is simpler by hand than on the screen: a round part and a stick.</p>}
         <h3>Find it</h3>
@@ -96,7 +100,7 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
             return (
               <div class="card">
                 {image && <img src={image} alt="" width="90" height="100" />}
-                {clip ? <ClipPlayer client:load {...play(clip)} text={uk} label={en} isUkrainian={false} /> : <p class="word" lang="uk">{uk}</p>}
+                <ClipPlayer client:load {...clip} text={uk} label={en} isUkrainian={false} />
                 <p>{en}</p>
               </div>
             );
@@ -110,14 +114,14 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
             <p class="sentences" lang="uk">{reading.first.lines[1]}</p>
             <p>That means “Dad is there.” In a sentence like this, about now, Ukrainian usually leaves out “is”. Read one more:</p>
             <p class="sentences" lang="uk">{reading.first.lines[0]}</p>
-            <Unjumble client:load items={exercises.buildWords} instruction="Put the letters in order." />
+            <Unjumble client:load englishOnly items={exercises.buildWords} instruction="Put the letters in order." />
           </Fragment>
         )}
         {step === 1 && <p>Ukrainians join their letters when they write by hand.</p>}
         <Handwriting client:load lines={pads.joined} copy={pads.copy} instruction="Now the joined form. Watch each one, then trace it." />
         {step === 2 && <p class="tip">By hand, the small <b lang="uk">{reading.handwrittenT}</b> looks like an English m. Count its legs: three.</p>}
-        {step === 2 && <Quiz client:load questions={exercises.readTwo} instruction="Look or listen, then choose the word." />}
-        {step === 3 && <Quiz client:load questions={exercises.readAll} instruction="Look or listen, then choose." />}
+        {step === 2 && <Quiz client:load englishOnly questions={exercises.readTwo} instruction="Look or listen, then choose the word." />}
+        {step === 3 && <Quiz client:load englishOnly questions={exercises.readAll} instruction="Look or listen, then choose." />}
       </section>
     ))}
 
@@ -134,41 +138,32 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
       </div>
       <p class="tip">Ukrainian has no “a” and no “the”.</p>
       <h3>Ask and answer</h3>
-      <p>To ask “Is mum here?”, use the same words and let your voice go up at the end. First hear Anna do it with other words: she asks, then she tells.</p>
-      <p class="ear">👂 Listen and repeat</p>
-      <div class="cards">
-        {ear.voice.map(({ uk, en, clip }) => (
-          <div class="card">
-            <ClipPlayer client:load {...play(clip)} text={uk} label={en} isUkrainian={false} />
-            <p>{en}</p>
-          </div>
-        ))}
-      </div>
-      <p>Now you. Read aloud, up and then down:</p>
+      <p>To ask “Is mum here?”, use the same words. Only your voice changes. When you ask, it goes up at the end. When you tell, it goes down. Read aloud and follow the arrows:</p>
       <p class="sentences"><span lang="uk">{reading.voice.up}</span> ↗ &nbsp; <span lang="uk">{reading.voice.down}</span> ↘</p>
+      <p>In writing, a question ends with a question mark. That mark is the only difference.</p>
       <p>A neighbour comes to the gate and asks about your parents. Look at the picture. Read the neighbour’s lines, then your own.</p>
       <img class="scene" src={reading.neighbour.image} alt="Mum is next to you. Dad is far away, by the house." width="640" height="300" />
       <DialogueBox client:load exchanges={reading.neighbour.talk} title="At the gate" isUkrainian={false} />
-      <Quiz client:load questions={exercises.pictures} instruction="Look at the picture and choose." />
-      <Unjumble client:load items={exercises.buildSentences} instruction="Build the sentence. The capital letter comes first." />
+      <Quiz client:load englishOnly questions={exercises.pictures} instruction="Look at the picture and choose." />
+      <Unjumble client:load englishOnly items={exercises.buildSentences} instruction="Build the sentence. The capital letter comes first." />
     </section>
 
     <section id="write">
       <h2>6. Write and type</h2>
       <Handwriting client:load lines={handwriting.sentences} instruction="Trace both sentences. Then write them on paper from memory." />
-      <TypeWords client:load items={exercises.type} rows={keyboard} instruction="Type the Ukrainian word or sentence. Small letters are fine." />
+      <TypeWords client:load items={exercises.type} rows={keyboard} instruction="Type the Ukrainian word or sentence. Small letters are fine. You can leave out the full stop." />
     </section>
 
     <section id="you">
       <h2>7. About you</h2>
       <p>Think of your own mum and dad, or of a family you know. Are they here with you, or somewhere else?</p>
-      <TypeWords client:load items={exercises.aboutYou} rows={keyboard} instruction="Type a full sentence for each one: who, then here or there. Small letters are fine." />
+      <TypeWords client:load items={exercises.aboutYou} rows={keyboard} instruction="Type a full sentence for each one: who, then here or there. Small letters are fine. You can leave out the full stop." />
       <p>Read your two sentences to somebody. Then greet one real person today and ask how they are:</p>
       <p class="ear">👂 Listen and repeat</p>
       <div class="cards">
         {ear.phrases.slice(0, 2).map(({ uk, en, clip }) => (
           <div class="card">
-            <ClipPlayer client:load {...play(clip)} text={uk} label={en} isUkrainian={false} hideCredit />
+            <ClipPlayer client:load {...clip} text={uk} label={en} isUkrainian={false} hideCredit />
             <p>{en}</p>
           </div>
         ))}
@@ -181,7 +176,7 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
       <ul class="dictionary">
         {words.map(({ uk, en, clip }) => (
           <li>
-            {clip ? <ClipPlayer client:visible {...play(clip)} text={uk} label={en} isUkrainian={false} hideCredit /> : <span class="word" lang="uk">{uk}</span>}
+            <ClipPlayer client:visible {...clip} text={uk} label={en} isUkrainian={false} hideCredit />
             <span>{en}</span>
           </li>
         ))}
@@ -189,14 +184,14 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
       <h3>👂 You can say these</h3>
       <ul class="dictionary">
         {ear.phrases.map(({ uk, en, clip }) => (
-          <li><ClipPlayer client:visible {...play(clip)} text={uk} label={en} isUkrainian={false} hideCredit /><span>{en}</span></li>
+          <li><ClipPlayer client:visible {...clip} text={uk} label={en} isUkrainian={false} hideCredit /><span>{en}</span></li>
         ))}
       </ul>
     </section>
 
     <section id="check">
       <h2>9. Check yourself</h2>
-      <Quiz client:load questions={exercises.check} instruction="Five questions. No looking back!" />
+      <Quiz client:load englishOnly questions={exercises.check} instruction="Five questions. No looking back!" />
       <p>One of these still hard? Go back to it:</p>
       <ul>
         <li><a href="#hello">greet a friend and ask how they are</a></li>
@@ -209,14 +204,18 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
     <section id="more">
       <h2>More practice</h2>
       <p>Do these today, or come back tomorrow and see how much you remember.</p>
-      <Quiz client:load questions={exercises.longListen} instruction="A longer listen." />
+      <Quiz client:load englishOnly questions={exercises.longListen} instruction="A longer listen." />
       <div class="box"><MarkTheWordsActivity client:load {...exercises.moreMarks} instruction="Tap every word that means “there”." /></div>
-      <Unjumble client:load items={exercises.moreWords} instruction="Put the letters in order." />
+      <Unjumble client:load englishOnly items={exercises.moreWords} instruction="Put the letters in order." />
     </section>
 
     <section id="credits">
-      <h2>Voice and videos</h2>
-      <p>The voice in the recordings and videos is Anna Ohoiko’s. In the talk you also hear her friend Inna. They play from Anna’s own pages: <a href="https://www.ukrainianlessons.com/">Ukrainian Lessons</a>. The drawings and handwriting were made for this lesson.</p>
+      <h2>Voices and videos</h2>
+      <p>The voices are Halia Raptova’s and Svitlana Churak’s. Halia Raptova was recorded with Nicolas Vion. All the recordings are from the Shtooka Project, under the licence <a href={licence.url}>{licence.name}</a>. We cut the silence, made the noise in Svitlana Churak’s two quieter, and saved them as MP3. The talk in the park is ours, put together from three separate recordings.</p>
+      <ul class="sources">
+        {spoken.map(([{ sourceUrl, sourceEpisode }, en]) => <li><a href={sourceUrl}>“{en}”</a>: {sourceEpisode}</li>)}
+      </ul>
+      <p>The extra letter videos are <a href="https://www.ukrainianlessons.com/">Anna Ohoiko’s</a>. The drawings and handwriting were made for this lesson.</p>
     </section>
 
     <details class="teacher">
@@ -224,7 +223,7 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
       <ol>
         <li>Step 1 (9 min). Play the talk twice. The student repeats, then takes each part with you.</li>
         <li>Steps 2–4 (23 min). For each letter: listen, write in print, find, read, join. Dictate the words of the step at the end.</li>
-        <li>Step 5 (8 min). Ask with a photo or things in the room: <span lang="uk">{reading.neighbour.talk[0].text}</span> <span lang="uk">{reading.neighbour.talk[2].text}</span> The student answers in a full sentence.</li>
+        <li>Step 5 (8 min). Ask with a photo or things in the room: <span lang="uk">{reading.neighbour.talk[0].text}</span> <span lang="uk">{reading.neighbour.talk[2].text}</span> The student answers in a full sentence. There is no recording of these sentences, so let the student hear your voice go up and down.</li>
         <li>Step 6 (6 min). The student writes two sentences on paper and types the six answers.</li>
         <li>Steps 7–9 (9 min). The student tells you about their own family, reads the word list and does the check.</li>
         <li>Homework: “More practice”, and one line of each letter by hand.</li>
@@ -257,7 +256,7 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
   .a1-lesson .syllables { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 1.7rem; font-weight: 600; }
   .a1-lesson .syllables span { padding: 0.1rem 0.8rem; background: var(--lu-surface-muted); border: 1px solid var(--lu-border); border-radius: 8px; }
   .a1-lesson .sentences { margin: 0.4rem 0 0.8rem; font-size: 1.7rem; font-weight: 600; }
-  .a1-lesson .word, .a1-lesson [class*='clipText'] { font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
+  .a1-lesson [class*='clipText'] { font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
   .a1-lesson [class*='dialogueText'] { font-size: 1.45rem; }
   .a1-lesson .tip { padding: 0.7rem 1rem; background: var(--lu-surface-muted); border-left: 4px solid var(--lu-yellow); border-radius: 6px; }
   .a1-lesson .ear { margin: 0.5rem 0 0; font-weight: 700; color: var(--lu-blue); }
@@ -266,7 +265,8 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
   .a1-lesson .talk h3 { margin-top: 0; }
   .a1-lesson .dictionary { padding: 0; list-style: none; }
   .a1-lesson .dictionary li { display: grid; grid-template-columns: minmax(11rem, 16rem) 1fr; gap: 1rem; align-items: center; margin: 0; padding: 0.4rem 0; border-top: 1px solid var(--lu-border); }
-  .a1-lesson .dictionary .word { padding-left: 3.1rem; }
+  .a1-lesson .sources { padding-left: 1.2rem; }
+  .a1-lesson .sources a { display: inline-block; padding: 0.25rem 0; }
   .a1-lesson .teacher { margin-top: 3rem; padding: 0.5rem 1.25rem; border: 1px dashed var(--lu-border); border-radius: 10px; }
   .a1-lesson .teacher summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
   .a1-lesson [class*='quizQuestion'], .a1-lesson [class*='unjumbleQuestion'] { margin: 0; padding: 0 0 1rem; }

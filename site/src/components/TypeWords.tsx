@@ -43,6 +43,9 @@ export interface TypeWordsProps {
 const clean = (text: string) =>
   stripStress(text).toLowerCase().replace(/\s+/g, ' ').trim().replace(/ ?[.?!…]+$/, '');
 
+/** True when the text ends as a question. */
+const asks = (text: string) => /\?[\s.?!…]*$/.test(text);
+
 /** Names the first letter to look at, measured against the closest right answer. */
 export function typingReply(value: string, answers: string[]): string {
   const typed = clean(value);
@@ -54,7 +57,13 @@ export function typingReply(value: string, answers: string[]): string {
     return index < 0 ? answer.length : index;
   };
   const best = answers.map(clean).sort((a, b) => firstMiss(b) - firstMiss(a))[0];
-  if (best === typed) return '';
+  if (best === typed) {
+    const question = answers.some((answer) => clean(answer) === typed && asks(answer));
+    if (asks(value) === question) return '';
+    return question
+      ? 'The letters are right. You are asking here, so end with a question mark.'
+      : 'The letters are right. But a question mark asks, and here you are telling. Take it out. You can put a full stop.';
+  }
   if (answers.some((answer) => clean(answer).split(' ').slice(1).includes(typed))) {
     return 'That word is right. Now type the whole sentence.';
   }

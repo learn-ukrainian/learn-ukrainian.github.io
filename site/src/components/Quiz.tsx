@@ -261,11 +261,18 @@ interface QuizProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
+   * @ukrainianText false
+   */
+  englishOnly?: boolean;
 }
 
-export default function Quiz({ questions, instruction, children, isUkrainian: bakedIsUkrainian }: QuizProps) {
-  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const locale = useChromeLocale();
+export default function Quiz({ questions, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false }: QuizProps) {
+  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const siteLocale = useChromeLocale();
+  const isUkrainian = followsUkrainian && !englishOnly;
+  const locale = englishOnly ? 'en' : siteLocale;
 
   const headerLabel = isUkrainian ? 'Тест' : 'Quiz';
   const audioCredits = questions?.flatMap(({ host, option_media, options }) => [
