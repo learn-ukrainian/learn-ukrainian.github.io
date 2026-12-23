@@ -92,7 +92,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 `бути`, `стати` названо роль, це професія: `працюю вчителькою`,
 `став інженером`.
 
-## Частина 1: розпізнавання та функції
+## Частина 1: визначте функцію орудного відмінка
 
 Спочатку визначайте функцію. Це допомагає не змішувати різні моделі.
 
@@ -156,7 +156,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### Форма орудного
 
-<FillIn client:only='react' items={JSON.parse(`[{"sentence": "Я говорю з ___.", "answer": "братом", "options": ["брат", "братом", "брата"]}, {"sentence": "Ми сидимо над ___.", "answer": "морем", "options": ["море", "морем", "моря"]}, {"sentence": "Вона працює ___.", "answer": "вчителькою", "options": ["вчителька", "вчителькою", "вчительку"]}, {"sentence": "Діти пишуть ___.", "answer": "олівцями", "options": ["олівці", "олівцями", "олівців"]}, {"sentence": "Ми граємося з ___.", "answer": "дітьми", "options": ["діти", "дітьми", "дітей"]}, {"sentence": "Книга лежить під ___.", "answer": "цією великою лампою", "options": ["ця велика лампа", "цією великою лампою", "цим великим лампою"]}, {"sentence": "На роботу я їду ___.", "answer": "автобусом", "options": ["автобус", "автобусом", "автобуса"]}, {"sentence": "Я вечеряю з ___.", "answer": "моєю подругою", "options": ["моя подруга", "моєю подругою", "мою подругу"]}, {"sentence": "___ я п'ю чай.", "answer": "Перед обідом", "options": ["Перед обід", "Перед обідом", "Перед обіду"]}, {"sentence": "Ми працюємо ___.", "answer": "руками", "options": ["руки", "руками", "рук"]}]`)} instruction={"Оберіть правильну форму іменника або словосполучення."} isUkrainian={true} />
+<FillIn client:only='react' items={JSON.parse(`[{"sentence": "Я говорю з ___.", "answer": "братом", "options": ["брат", "братом", "брата"], "explanation": "З ким? З братом."}, {"sentence": "Ми сидимо над ___.", "answer": "морем", "options": ["море", "морем", "моря"], "explanation": "Де? Над морем."}, {"sentence": "Вона працює ___.", "answer": "вчителькою", "options": ["вчителька", "вчителькою", "вчительку"], "explanation": "Ким працює? Вчителькою."}, {"sentence": "Діти пишуть ___.", "answer": "олівцями", "options": ["олівці", "олівцями", "олівців"], "explanation": "Чим пишуть? Олівцями."}, {"sentence": "Ми граємося з ___.", "answer": "дітьми", "options": ["діти", "дітьми", "дітей"], "explanation": "З ким? З дітьми."}, {"sentence": "Книга лежить під ___.", "answer": "цією великою лампою", "options": ["ця велика лампа", "цією великою лампою", "цим великим лампою"], "explanation": "Усі слова узгоджуються в орудному відмінку."}, {"sentence": "На роботу я їду ___.", "answer": "автобусом", "options": ["автобус", "автобусом", "автобуса"], "explanation": "Чим їду? Автобусом."}, {"sentence": "Я вечеряю з ___.", "answer": "моєю подругою", "options": ["моя подруга", "моєю подругою", "мою подругу"], "explanation": "З ким? З моєю подругою."}, {"sentence": "___ я п'ю чай.", "answer": "Перед обідом", "options": ["Перед обід", "Перед обідом", "Перед обіду"], "explanation": "Перед чим? Перед обідом."}, {"sentence": "Ми працюємо ___.", "answer": "руками", "options": ["руки", "руками", "рук"], "explanation": "Чим працюємо? Руками."}]`)} instruction={"Оберіть правильну форму іменника або словосполучення."} isUkrainian={true} />
 
 ## Частина 3: прийменник чи без прийменника?
 
@@ -361,7 +361,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### Визначте функцію
 
-*(див. розділ, §Частина 1: розпізнавання та функції)*
+*(див. розділ, §Частина 1: визначте функцію орудного відмінка)*
 
 ### Форма орудного
 
@@ -381,10 +381,10 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 :::info[🎧 🔗 Зовнішні ресурси]
 
 **📝 Статті:**
-- 📄 [Dobra Forma 19-1: Instrumental Case of Adjectives](https://opentext.ku.edu/dobraforma/chapter/19-1/) — Adjective agreement support for phrases such as з моїм новим другом.
 - 📄 [Dobra Forma 9-1: Instrumental Case Intro](https://opentext.ku.edu/dobraforma/chapter/9-1/) — Structured review of core singular instrumental endings.
 - 📄 [Dobra Forma 9-2: Instrumental Case Other Endings](https://opentext.ku.edu/dobraforma/chapter/9-2/) — Additional singular endings and stem-change practice for self-review.
 - 📄 [Dobra Forma 9-3: Instrumental Case Plural Nouns](https://opentext.ku.edu/dobraforma/chapter/9-3/) — Plural instrumental noun practice, including forms such as руками and дітьми.
+- 📄 [Dobra Forma 19-1: Instrumental Case of Adjectives](https://opentext.ku.edu/dobraforma/chapter/19-1/) — Adjective agreement support for phrases such as з моїм новим другом.
 - 📄 [ULP: Instrumental Case](https://www.ukrainianlessons.com/instrumental-case/) — Overview for final self-review of instrumental forms and uses.
 :::
 
