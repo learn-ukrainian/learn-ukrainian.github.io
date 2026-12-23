@@ -1,6 +1,6 @@
 # Konotop, 1659 · fact check
 
-The first part belongs to the second edition of the [lesson](draft.md), with 62 numbered notes. It is the second editor's own check. The independent Ukrainian review comes after it and is not replaced by it. The second part keeps the record of Astra's first text, whose note numbers are different.
+The first part belongs to the second edition of the [lesson](draft.md), with 61 numbered notes. It is the second editor's own check. The independent Ukrainian review is separate, and the answers to it are at the end of [changes.md](changes.md). The second part keeps the record of Astra's first text, whose note numbers are different.
 
 ## Second edition
 
@@ -21,14 +21,14 @@ The first part belongs to the second edition of the [lesson](draft.md), with 62 
 | Жорно за три рублі | 13–15 | Pp. 452–455. That a hryvnia was ten kopecks makes the price about thirty times higher. This is our arithmetic. |
 | Дванадцять днів | 16–19 | P. 457. The date of the agreement is not given, only that people spoke of it on 17 June. |
 | Хто на кого чекав | 20–27 | 30,000–40,000 is Horobets's estimate. How long the oath was to hold is told differently. The report says white garments, Frolov says garments for the hetman and twelve colonels. |
-| За переправою | 28–34 | The two reconstructions are named with their authors. Both have the blow from behind. |
+| За переправою | 28–34 | Tynytsia: p. 460. The commanders at the crossing: pp. 460–461, which also name Prince Lvov. The two reconstructions are named with their authors. That Pozharskyi led the pursuit is in Horobets's encyclopedia entry, not on his p. 163, so note 33 has both. Both have the blow from behind. |
 | Вози | 35–39 | Letter and pp. 473–476. The night attack was on the night before 30 June. |
 | Три розповіді про одну смерть | 40–42 | The three stories stand in the order of their writers. That the spit is the youngest follows from Velychko's date. |
 | Ім'я капітана | 43–46 | The table keeps the group that each source counts. |
 | Чужі й свої полонені | 47–49 | Pp. 474–475, 478–480. |
 | Хто приїхав до Переяслава | 50–53 | Encyclopedia entries and p. 477. |
 | Кінь на монеті | 54–55 | Mytsyk's introduction and the bank's bulletin. |
-| Map, timeline, myth, legends, places | 56–62 | See [sources.md](sources.md) for the calendars and for what is approximate on the map. |
+| Map, timeline, myth, legends, places | 56–61 | See [sources.md](sources.md) for the calendars and for what is approximate on the map. The dam: the encyclopedia says that Vyhovskyi ordered it, Kochowski names Hulianytskyi with 5,000 Cossacks (p. 465). Bulvinskyi says of three authors who were not there, Kochowski among them, that other documents do not confirm some of what they tell (p. 464). The town's name: ESU has the Tatar horsemen and the year 1638. |
 
 ### Least certain
 
@@ -45,7 +45,7 @@ Astra left 49 forms open. They stand in running text without a printed stress, s
 
 ### The page
 
-Opened in Chrome at 390 and 1440 px. All 10 pictures load, nothing is wider than the window, all 25 word links open their card inside the window, all 13 stops show their pin, the map follows all 13 stops while the reader scrolls, no console message, no request to another server.
+Opened in Chrome at 390 and 1440 px. All 10 pictures load, nothing is wider than the window, all 25 word links open their card inside the window, all 13 stops show their pin, the map follows all 13 stops while the reader scrolls, no console message, no request to another server. Repeated after the review: the strip at the top names the place of the row right under it in all 58 rows before the map at 390 px and in 57 at 1440 px, where the last one already shares the window with the map and the strip is hidden. All 13 stops lead to a paragraph about their place.
 
 ## Record of the first text
 

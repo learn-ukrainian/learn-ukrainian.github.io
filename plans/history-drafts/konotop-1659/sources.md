@@ -12,12 +12,12 @@ No Russian work was used directly. Bulvinskyi and Horobets, both of the Institut
 
 ## People who wrote later
 
-4. **[*Літопис Самовидця*][sam]**, «Року 1659» · notes 12, 23, 29, 33, 40–41, 45, 57. A chronicler of the time. Where he stood in 1659 is not known. The sentence «хану домовлял» is read as "reproached the khan": see [the fact check](fact-check.md).
-5. **[Самійло Величко][vel]**, eighteenth century · notes 41, 57. The source of the spit.
+4. **[*Літопис Самовидця*][sam]**, «Року 1659» · notes 12, 23, 29, 33, 40–41, 45. A chronicler of the time. Where he stood in 1659 is not known. The sentence «хану домовлял» is read as "reproached the khan": see [the fact check](fact-check.md).
+5. **[Самійло Величко][vel]**, eighteenth century · note 41. The source of the spit.
 
 ## Historians
 
-- [Андрій Бульвінський, *Конотопська битва 1659 р. в контексті українсько-російських відносин за гетьманування І. Виговського*][bu], 2010, pp. 447–480. The backbone of the lesson: arrival and strength (448–450), assault (451–452), Borzna (452–453), Liubavskyi and Frolov (454), the tsar's order on captives (455), battery (456), hunger (457), oath and garments (458–459), camp at Tynytsia and the crossing (460–465), losses (466–470), withdrawal (473–474), Moscow (474–475, 479–480), the khan's message (476), the hetman's argument (477), raid and exchange (478–479).
+- [Андрій Бульвінський, *Конотопська битва 1659 р. в контексті українсько-російських відносин за гетьманування І. Виговського*][bu], 2010, pp. 447–480. The backbone of the lesson: arrival and strength (448–450), assault (451–452), Borzna (452–453), Liubavskyi and Frolov (454), the tsar's order on captives (455), battery (456), hunger (457), oath and garments (458–459), camp at Tynytsia and the crossing (460–465), losses (466–470), withdrawal (473–474), Moscow (474–475, 479–480), the khan's message (476), the hetman's argument (477), raid and exchange (478–479). On the bridge and the dam: Kochowski's version on p. 465, the warning about him on p. 464.
 - [Віктор Горобець, *Історія Криму в запитаннях та відповідях*][c162], Kyiv, 2015, pp. 161–164. The khan's march, the feigned retreat, the lower count of losses.
 - *Енциклопедія історії України*: [the battle][ei], [Bezpalyi][bez], [Mehmed IV Geray][khan], [Nemyrych][nem], [Tsytsiura][tsy], [Vyhovskyi][vyh], [the Pereiaslav Articles of 1659][per].
 - [Олег Корнієнко, *Конотопська битва 1659 р.: історія та сьогодення*][ko], 2013. The town and its people, the crossing, the mound.
@@ -52,7 +52,7 @@ No Russian work was used directly. Bulvinskyi and Horobets, both of the Institut
 | `coin.jpg` | National Bank of Ukraine, 2009, [public domain][p-coin] | Nothing |
 | `horse.jpg` | IgorTurzh, 2011, [free use with the author's name][p-horse] | Scaled |
 | `sabres.jpg` | SNCH, 2020, [CC BY-SA 4.0][p-sab] | Scaled |
-| `stone.jpg` | Kiyanka, 2018, [CC BY-SA 4.0][p-stone] | Scaled |
+| `stone.jpg` | Kiyanka, 2018, [CC BY-SA 4.0][p-stone] | Scaled. The side in the picture speaks of the victory. The inscription about the siege is on [another side][p-stone2], and the note quotes it from that photograph. |
 | `map.svg` | Our drawing. Coast and rivers of the large map: [Natural Earth][ne], public domain. Rivers and villages near Konotop: [OpenStreetMap contributors][osm], ODbL | The rivers have their modern course. Pusta Torhovytsia is placed seven kilometres east of the crossing, as Bulvinskyi (p. 463) and Horobets (p. 163) say. The place on the Seim is only a sign. |
 
 ## Dictionaries
@@ -127,5 +127,6 @@ These fingerprints identify the fetched HTML, PDF or JPEG. A change to a site’
 [p-horse]: <https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D1%83%D0%BB%D1%8C%D0%BF%D1%82%D1%83%D1%80%D0%B0_%D0%9A%D0%BE%D0%BD%D1%8F_%D0%BD%D0%B0_%D0%B2%D1%83%D0%BB_%D0%91%D1%80._%D0%A0%D0%B0%D0%B4%D1%87%D0%B5%D0%BD%D0%BA%D1%96%D0%B2_%D1%83_%D0%9A%D0%BE%D0%BD%D0%BE%D1%82%D0%BE%D0%BF%D1%96.jpg>
 [p-sab]: <https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BB%D0%B5_%D0%B1%D0%B8%D1%82%D0%B2%D0%B8_%D0%BC%D1%96%D0%B6_%D0%BA%D0%BE%D0%B7%D0%B0%D1%86%D1%8C%D0%BA%D0%B8%D0%BC%D0%B8_%D0%B2%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B0%D0%BC%D0%B8_%D0%BD%D0%B0_%D1%87%D0%BE%D0%BB%D1%96_%D0%92%D0%B8%D0%B3%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%BC_%D1%96_%D1%86%D0%B0%D1%80%D1%81%D1%8C%D0%BA%D0%BE%D1%8E_%D0%B0%D1%80%D0%BC%D1%96%D1%94%D1%8E_2.jpg>
 [p-stone]: <https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%BD%D0%B0%D0%BA_%D0%BD%D0%B0_%D1%87%D0%B5%D1%81%D1%82%D1%8C_%D0%B3%D0%B5%D1%80%D0%BE%D1%97%D1%87%D0%BD%D0%BE%D1%97_%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%B8_%D0%9A%D0%BE%D0%BD%D0%BE%D1%82%D0%BE%D0%BF%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D1%84%D0%BE%D1%80%D1%82%D0%B5%D1%86%D1%96_1695_%D1%80%D0%BE%D0%BA%D1%83%2C_%D0%9A%D0%BE%D0%BD%D0%BE%D1%82%D0%BE%D0%BF_01.jpg>
+[p-stone2]: <https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%BD%D0%B0%D0%BA_%D0%BD%D0%B0_%D1%87%D0%B5%D1%81%D1%82%D1%8C_%D0%B3%D0%B5%D1%80%D0%BE%D1%97%D1%87%D0%BD%D0%BE%D1%97_%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%B8_%D0%9A%D0%BE%D0%BD%D0%BE%D1%82%D0%BE%D0%BF%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D1%84%D0%BE%D1%80%D1%82%D0%B5%D1%86%D1%96_1695_%D1%80%D0%BE%D0%BA%D1%83%2C_%D0%9A%D0%BE%D0%BD%D0%BE%D1%82%D0%BE%D0%BF_02.jpg>
 [ne]: <https://www.naturalearthdata.com/>
 [osm]: <https://www.openstreetmap.org/copyright>
