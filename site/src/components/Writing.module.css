@@ -7,6 +7,10 @@
 .rule { stroke: #9bc3e6; stroke-width: 0.7; }
 .model { stroke: #8494a8; stroke-width: 3; }
 .ink { stroke: #bf360c; stroke-width: 3; }
+.number { fill: #0b5cad; font: 700 8px sans-serif; }
+.copy { margin-top: 1rem; }
+.copy p { margin: 0 0 0.5rem; }
+.copy b { font-size: 1.5rem; }
 .model, .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .watching path { stroke: #12305c; stroke-dasharray: 1; animation: write 0.8s linear var(--delay) both; }
 @keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

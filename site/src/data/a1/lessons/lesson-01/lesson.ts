@@ -6,14 +6,15 @@ import { closeUp, scene } from './pictures';
  * Lesson 1, “Hello!”. Every Ukrainian string on the page is in this file.
  * Text inside `ear` is only for listening. Everything else is for reading and may use
  * only the six letters in `letters`; site/tests/unit/a1-lesson-01.test.tsx checks both.
+ * “hear” says where the sound is in a recorded word. The videos are extra: they show untaught words.
  */
 export const letters = [
-  { upper: 'М', lower: 'м', cue: 'm in “map”', video: 'Ez95H4ibuJo', step: 1 },
-  { upper: 'А', lower: 'а', cue: 'a in “father”', video: 'hvB3VpcR3ZE', step: 1 },
-  { upper: 'Т', lower: 'т', cue: 't in “stop”', video: 'm-jcLR_gK0k', step: 2 },
-  { upper: 'О', lower: 'о', cue: 'o in “more”, but shorter', video: 'gJFxRIPRZbI', step: 2 },
-  { upper: 'У', lower: 'у', cue: 'oo in “food”', video: 'VB1O6PmtYRU', step: 3 },
-  { upper: 'К', lower: 'к', cue: 'k in “sky”', video: 'J7sGEI4-xJo', step: 3 },
+  { upper: 'М', lower: 'м', cue: 'm in “map”', word: 'mum', hear: 'the first sound', video: 'Ez95H4ibuJo', step: 1 },
+  { upper: 'А', lower: 'а', cue: 'a in “father”', word: 'mum', hear: 'the last sound', video: 'hvB3VpcR3ZE', step: 1 },
+  { upper: 'Т', lower: 'т', cue: 't in “stop”', word: 'dad', hear: 'the first sound', video: 'm-jcLR_gK0k', step: 2 },
+  { upper: 'О', lower: 'о', cue: 'o in “more”, but shorter', word: 'dad', hear: 'the last sound', video: 'gJFxRIPRZbI', step: 2 },
+  { upper: 'У', lower: 'у', cue: 'oo in “food”', word: 'here', hear: 'the middle sound', video: 'VB1O6PmtYRU', step: 3 },
+  { upper: 'К', lower: 'к', cue: 'k in “sky”', word: 'yes', hear: 'the last sound', video: 'J7sGEI4-xJo', step: 3 },
 ] as const;
 /** The six keys in the order they have on a Ukrainian keyboard. */
 export const keyboard = [['у', 'к'], ['а', 'о'], ['м', 'т']];
@@ -35,9 +36,10 @@ const phrasebook = (file: string, page: string): Clip => ({
 });
 
 export const clips = {
-  hi: phrasebook('2_pryvit', 'ph-essential'), howAreYou: greetings(342.48, 343.62), fine: greetings(440.44, 441.2),
+  hi: phrasebook('2_pryvit', 'ph-essential'), howAreYou: greetings(342.48, 343.62), fine: greetings(440.44, 441.28),
   wholeTalk: greetings(247.2, 254.86),
   mum: family(292.78, 293.52), dad: family(303.5, 304.12),
+  asks: family(180.8, 181.84), tells: family(204.5, 205.62),
   yes: phrasebook('5_tak', 'ph-essential'), here: phrasebook('21_tut', 'ph-needs'), there: phrasebook('22_tam', 'ph-needs'),
 };
 const heard = (clip: Clip, label: string) => ({
@@ -47,19 +49,27 @@ const heard = (clip: Clip, label: string) => ({
 
 /** For listening only: these words use letters from later lessons. */
 export const ear = {
-  greeting: 'Приві́т!',
   phrases: [
     { uk: 'Приві́т!', en: 'Hi!', clip: clips.hi },
     { uk: 'Як спра́ви?', en: 'How are you?', clip: clips.howAreYou },
     { uk: 'До́бре.', en: 'Fine. / Good.', clip: clips.fine },
   ],
   talk: [
-    { speaker: 'First friend', text: 'Приві́т!', translationEn: 'Hi!', ...greetings(247.2, 247.82) },
-    { speaker: 'Second friend', text: 'Приві́т! Як спра́ви?', translationEn: 'Hi! How are you?', ...greetings(247.84, 249.5) },
-    { speaker: 'First friend', text: 'До́бре.', translationEn: 'Fine.', ...greetings(254.06, 254.86) },
+    { speaker: 'Anna', text: 'Приві́т!', translationEn: 'Hi!', ...greetings(247.2, 247.84) },
+    { speaker: 'Inna', text: 'Приві́т!', translationEn: 'Hi!', ...greetings(247.88, 248.46) },
+    { speaker: 'Anna', text: 'Як спра́ви?', translationEn: 'How are you?', ...greetings(248.72, 249.48) },
+    { speaker: 'Inna', text: 'Чудо́во! Ра́да тебе́ ба́чити.', translationEn: 'Great! I’m glad to see you.', ...greetings(249.52, 251.42) },
+    { speaker: 'Anna', text: 'Я теж.', translationEn: 'Me too.', ...greetings(251.5, 252.46) },
+    { speaker: 'Inna', text: 'А у те́бе як спра́ви?', translationEn: 'And how are you?', ...greetings(252.48, 253.66) },
+    { speaker: 'Anna', text: 'До́бре.', translationEn: 'Fine.', ...greetings(253.96, 254.88) },
   ].map(({ audioUrl, audioStart, audioEnd, sourceEpisode, sourceUrl, ...line }) => ({
     ...line, audioUrl, audioStart, audioEnd, audioEpisode: sourceEpisode, audioSourceUrl: sourceUrl,
   })),
+  /** The same words as a question and as a statement. */
+  voice: [
+    { uk: 'У те́бе є?', en: 'Do you have it?', clip: clips.asks },
+    { uk: 'У те́бе є.', en: 'You have it.', clip: clips.tells },
+  ],
 };
 
 export const words = [
@@ -82,6 +92,7 @@ export const reading = {
     { line: 'Ма́ма тут. Та́то там.', image: scene({ here: 'mum', there: 'dad' }), alt: 'Mum is next to you. Dad is far away, by the house.' },
     { line: 'Мак тут. Ма́ма там.', image: scene({ here: 'poppy', there: 'mum' }), alt: 'A poppy is next to you. Mum is far away, by the house.' },
   ],
+  voice: { up: 'Ма́ма тут?', down: 'Ма́ма тут.' },
   neighbour: {
     image: scene({ here: 'mum', there: 'dad' }),
     talk: [
@@ -110,8 +121,8 @@ const HOW = '“How are you?” is a question. The voice asks something.';
 const FINE = '“Fine.” is the answer to “How are you?”';
 const MUM = 'ма́ма has two м.';
 const DAD = 'та́то has two т and ends in о.';
-const HERE = 'тут is next to you.';
-const THERE = 'там is far from you.';
+const HERE = 'тут means here, in this place.';
+const THERE = 'там means there, in that place.';
 const YES = 'так means yes.';
 const POPPY = 'мак is the red flower.';
 
@@ -129,9 +140,9 @@ export const exercises = {
     ], { option_media: greetingClips }),
   ],
   find: [
-    { text: 'М А а М м А', correctWords: ['а'], sound: 'a in “father”' },
-    { text: 'т О м Т а о т', correctWords: ['т'], sound: 't in “stop”' },
-    { text: 'К у о У а к у', correctWords: ['у'], sound: 'oo in “food”' },
+    { text: 'М А а М м А', correctWords: ['А', 'а'], sound: 'a in “father”' },
+    { text: 'т О м Т а о т', correctWords: ['Т', 'т'], sound: 't in “stop”' },
+    { text: 'К у о У а к у', correctWords: ['У', 'у'], sound: 'oo in “food”' },
   ],
   readTwo: [
     ask('Who is this?', [['ма́ма', true, MUM], ['та́то', false, DAD]], { image: { src: closeUp('mum'), alt: 'Mum' } }),
@@ -157,13 +168,13 @@ export const exercises = {
     ], { image: { src: handwritingImage('тут'), alt: 'A handwritten word of three letters. The middle letter goes below the line.' } }),
   ],
   pictures: [
-    ask('Which sentence fits the picture?', [['Ма́ма тут.', true, 'She is next to you.'], ['Ма́ма там.', false, 'там is for far away. She is next to you.'], ['Та́то тут.', false, 'та́то is dad.']],
+    ask('Which sentence fits the picture?', [['Ма́ма тут.', true, 'She is here, in the same place as you.'], ['Ма́ма там.', false, 'там means there, in that place. She is in the same place as you.'], ['Та́то тут.', false, 'та́то is dad.']],
       { image: { src: scene({ here: 'mum' }), alt: 'Mum is next to you.' } }),
-    ask('Which sentence fits the picture?', [['Та́то тут.', false, 'тут is for next to you. He is far away.'], ['Та́то там.', true, 'He is far away, by the house.'], ['Ма́ма там.', false, 'ма́ма is mum.']],
+    ask('Which sentence fits the picture?', [['Та́то тут.', false, 'тут means here, in this place. He is in another place, by the house.'], ['Та́то там.', true, 'He is there, by the house.'], ['Ма́ма там.', false, 'ма́ма is mum.']],
       { image: { src: scene({ there: 'dad' }), alt: 'Dad is far away, by the house.' } }),
-    ask('Which sentence fits the picture?', [['Мак там.', true, 'The poppy is far away.'], ['Мак тут.', false, 'тут is for next to you.'], ['Ма́ма там.', false, 'Look at the last letter: мак ends in к.']],
+    ask('Which sentence fits the picture?', [['Мак там.', true, 'The poppy is there, by the house.'], ['Мак тут.', false, 'тут means here, in this place. The poppy is by the house.'], ['Ма́ма там.', false, 'Look at the last letter: мак ends in к.']],
       { image: { src: scene({ there: 'poppy' }), alt: 'A poppy is far away, by the house.' } }),
-    ask('Somebody asks you: **Та́то тут?** Look at the picture and answer.', [['Так, та́то тут.', true, 'Yes, he is next to you.'], ['Та́то там.', false, 'He is next to you, not far away.'], ['Так, ма́ма тут.', false, 'The question is about dad.']],
+    ask('Somebody asks you: **Та́то тут?** Look at the picture and answer.', [['Так, та́то тут.', true, 'Yes, he is here, in the same place as you.'], ['Та́то там.', false, 'там means there, in that place. He is in the same place as you.'], ['Так, ма́ма тут.', false, 'The question is about dad.']],
       { image: { src: scene({ here: 'dad' }), alt: 'Dad is next to you.' } }),
   ],
   buildSentences: [
@@ -193,7 +204,7 @@ export const exercises = {
     ask('Which one is a question?', [['Ма́ма там?', true, 'The question mark shows it. Your voice goes up.'], ['Ма́ма там.', false, 'This one tells you where mum is.'], ['Так, ма́ма там.', false, 'This one is an answer.']]),
   ],
   longListen: [
-    ask('Here is the whole talk from the park. How many times do you hear “How are you?”', [['once', false, 'Listen again. The other friend asks too.'], ['twice', true, 'Each friend asks once. Between the questions they say they are happy to meet.'], ['three times', false, 'There are only two questions.']], { host: heard(clips.wholeTalk, 'the whole talk') }),
+    ask('Listen to the talk from the park once more, without the text. How many times do you hear “How are you?”', [['once', false, 'Listen again. The other friend asks too.'], ['twice', true, 'Anna asks first. Then Inna asks her back.'], ['three times', false, 'There are only two questions.']], { host: heard(clips.wholeTalk, 'the whole talk') }),
   ],
   moreMarks: { text: 'так там тут мак там так там', correctWords: ['там'] },
   moreWords: [
@@ -205,8 +216,8 @@ export const exercises = {
 };
 
 export const handwriting = {
-  one: ['М м', 'А а', 'мама'],
-  two: ['Т т', 'О о', 'тато'],
-  three: ['У у', 'К к', 'тут', 'так'],
+  one: { print: ['М м', 'А а'], joined: ['М м', 'А а', 'мама'], copy: 'мама' },
+  two: { print: ['Т т', 'О о'], joined: ['Т т', 'О о', 'тато'], copy: 'тато' },
+  three: { print: ['У у', 'К к'], joined: ['У у', 'К к', 'тут', 'так'], copy: 'так' },
   sentences: ['Мама тут.', 'Тато там.'],
 };

@@ -42,13 +42,33 @@ describe('A1 lesson 1: what the learner reads and hears', () => {
     expect(page + source('data/a1/lessons/lesson-01/pictures.ts')).not.toMatch(/\p{Script=Cyrillic}/u);
   });
 
-  test('defect class: a listening phrase is shown without its listening mark', () => {
-    for (const line of page.split('\n').filter((text) => /\bear\.(greeting|phrases\[)/.test(text))) expect(line).toContain('data-ear');
-    for (const list of ['ear.talk}', 'ear.phrases.map']) {
-      for (const [index] of [...page.matchAll(new RegExp(list.replace('.', '\\.'), 'g'))].map((match) => [match.index])) {
-        expect(page.slice(page.lastIndexOf('data-ear', index), index).split('\n').length).toBeLessThanOrEqual(3);
-      }
+  test('defect class: untaught words are shown without a visible listening mark', () => {
+    const body = page.slice(page.indexOf('<article'));
+    const uses = [...body.matchAll(/\bear\.(talk|phrases|voice)/g)];
+    expect(uses.length).toBeGreaterThanOrEqual(6);
+    for (const { index } of uses) {
+      expect(body.slice(0, index).split('\n').slice(-4).join('\n'), body.slice(index, index + 40)).toContain('👂');
     }
+  });
+
+  test('defect class: the header or a video still shows letters that are not taught yet', () => {
+    expect(page.slice(page.indexOf('<header>'), page.indexOf('</header>'))).not.toMatch(/lang="uk"|letters\.map|upper|lower/);
+    expect(page).not.toMatch(/YouTubeVideo|img\.youtube/); // the thumbnails and slides carry untaught words
+  });
+
+  test('defect class: a line of the talk is played with the voice of the other friend', () => {
+    // The order of speakers and words in the publisher's transcript of ULP 1-01.
+    expect(ear.talk.map(({ speaker, text }) => `${speaker}: ${text.replace(/\u0301/g, '')}`)).toEqual([
+      'Anna: Привіт!', 'Inna: Привіт!', 'Anna: Як справи?', 'Inna: Чудово! Рада тебе бачити.',
+      'Anna: Я теж.', 'Inna: А у тебе як справи?', 'Anna: Добре.',
+    ]);
+    // One clip a turn, in the order of the recording, none reaching into the next voice.
+    ear.talk.slice(1).forEach((line, index) => expect(line.audioStart!).toBeGreaterThan(ear.talk[index].audioEnd!));
+    expect(ear.talk[0].audioStart).toBe(clips.wholeTalk.audioStart);
+  });
+
+  test('defect class: a picture clue is taught as the meaning of here or there', () => {
+    expect(strings(exercises).filter((text) => /(тут|там) is (for )?(next|far)/.test(text))).toEqual([]);
   });
 
   test('defect class: a word is met once and never comes back', () => {
@@ -120,18 +140,21 @@ describe('A1 lesson 1: every exercise takes the right answer and explains a wron
     expect(solve([right[right.length - 1], ...right.slice(0, -1)])).toBe('false');
   });
 
-  test.each([...exercises.find, exercises.moreMarks])('defect class: hunt does not have the promised matches, $text', ({ text, correctWords }) => {
-    const { container } = render(<MarkTheWordsActivity text={text} correctWords={correctWords} />);
+  test.each([...exercises.find, exercises.moreMarks])('defect class: hunt does not have the promised matches, or calls letters words, $text', ({ text, correctWords }) => {
+    const letterHunt = correctWords.length === 2;
+    const unit = letterHunt ? 'letters' : 'words';
+    const { container } = render(<MarkTheWordsActivity text={text} correctWords={correctWords} unit={letterHunt ? 'letters' : undefined} />);
     const marks = screen.getAllByRole('button').filter((mark) => mark.getAttribute('aria-pressed') !== null);
-    const right = marks.filter((mark) => mark.textContent!.toLowerCase() === correctWords[0]);
+    const right = marks.filter((mark) => correctWords.includes(mark.textContent!));
     expect(right).toHaveLength(3);
     fireEvent.click(marks.find((mark) => !right.includes(mark))!);
     fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
     expect(container).toHaveTextContent('1 incorrect');
+    expect(container).toHaveTextContent(`Correct ${unit}: ${correctWords.join(', ')}`);
     fireEvent.click(screen.getByRole('button', { name: 'Try Again' }));
     right.forEach((mark) => fireEvent.click(mark));
     fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
-    expect(container).toHaveTextContent('You found all the correct words');
+    expect(container).toHaveTextContent(`You found all the correct ${unit}`);
   });
 
   test('defect class: the page keyboard cannot type an answer, or a wrong answer passes', () => {
@@ -164,11 +187,55 @@ describe('A1 lesson 1: every exercise takes the right answer and explains a wron
     expect(typingReply('mama', ['мама'])).toContain('English letters');
   });
 
-  test('defect class: a word has a gap in its handwriting, or tracing leaves no ink', () => {
-    for (const text of ['мама', 'тато', 'тут', 'там', 'так', 'мак']) {
-      expect(layoutHandwriting(text).strokes.length).toBeGreaterThanOrEqual(text.length);
+  test('defect class: a mark inside a word passes, or a full stop at the end fails', () => {
+    for (const typed of ['м.а?!ма', 'ма,ма', '.мама', 'тато. там']) expect(typingReply(typed, ['мама', 'тато там']), typed).toContain('mark inside');
+    for (const typed of ['мама', 'Мама.', 'мама ', 'Тато там.', 'тато там!']) expect(typingReply(typed, ['мама', 'тато там']), typed).toBe('');
+  });
+
+  test('defect class: a right one-word answer is called a spelling mistake', () => {
+    for (const { answers } of exercises.aboutYou) {
+      for (const typed of ['тут', 'Там.']) expect(typingReply(typed, answers)).toBe('That word is right. Now type the whole sentence.');
     }
+    expect(page).toContain('Type a full sentence for each one');
+  });
+
+  test('defect class: a joined word has a gap between two letters', () => {
+    const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
+    for (const text of ['мама', 'тато', 'тут', 'там', 'так', 'мак', 'Мама', 'Тато', 'Мак']) {
+      let ends: number[][] = [];
+      [...text].forEach((_, index) => {
+        const before = layoutHandwriting(text.slice(0, index)).strokes.length;
+        const letter = layoutHandwriting(text.slice(0, index + 1)).strokes.slice(before);
+        const [startX, startY] = numbers(letter[0].d);
+        if (index) {
+          const gap = Math.min(...ends.map(([x, y]) => Math.hypot(x - startX - letter[0].x, y - startY)));
+          expect(gap, `${text}, letter ${index + 1}`).toBeLessThan(1);
+        }
+        ends = letter.map(({ d, x }) => [numbers(d).at(-2)! + x, numbers(d).at(-1)!]);
+      });
+    }
+    // The bowls of а and о have to touch the joining line, not start beside it.
+    for (const letter of 'ао') expect(layoutHandwriting(letter).strokes[0].d).toMatch(/^M0 53 /);
     expect(() => layoutHandwriting('привіт')).toThrow('No handwriting');
+  });
+
+  test('defect class: a letter is joined before its print is shown, or a word is only traced', () => {
+    for (const { upper, lower } of letters) {
+      const { strokes } = layoutHandwriting(`${upper} ${lower}`, true);
+      expect(strokes.map(({ number }) => number!.text).filter((text) => text === '1')).toHaveLength(2);
+    }
+    expect(page.indexOf('lines={pads.print}')).toBeGreaterThan(0);
+    expect(page.indexOf('lines={pads.print}')).toBeLessThan(page.indexOf('lines={pads.joined}'));
+    const steps = [handwriting.one, handwriting.two, handwriting.three];
+    expect(steps.flatMap(({ print }) => print)).toEqual(letters.map(({ upper, lower }) => `${upper} ${lower}`));
+    render(<Handwriting lines={handwriting.one.joined} copy={handwriting.one.copy} />);
+    const line = screen.getByRole('img', { name: 'Empty line for мама' });
+    const drawn = line.querySelectorAll('path').length;
+    fireEvent.click(screen.getByRole('button', { name: 'Compare with мама' }));
+    expect(line.querySelectorAll('path').length).toBeGreaterThan(drawn);
+  });
+
+  test('defect class: tracing leaves no ink', () => {
     render(<Handwriting lines={['мама']} />);
     const pad = screen.getByRole('img', { name: 'Joined handwriting to trace: мама' });
     const clear = screen.getByRole('button', { name: 'Clear мама' });

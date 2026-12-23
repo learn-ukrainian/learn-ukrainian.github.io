@@ -2,7 +2,7 @@ schema_version: "1.0"
 generator_version: "1.0.0"
 generated_from:
   components_dir: site/src/components/{*.tsx, *.astro}
-  components_sha256: 7a3658c390278260431228735de1152ff735bd8ac367d24022dd76163b2a8ab8
+  components_sha256: 6c3d302e0ee921fb0c2d81f25f946767607c03cfae9d34a2c6d1e9a6a25aa596
   config_tables_sha256: 630f93d171d2daa5a6b90fc452350fe1915a503db02207c72716ad38e570bad1
   lesson_contract_sha256: aa26f331d9277420224d39028ebaa1ebee39b7590a62d53764366a88afdf067b
 components:
@@ -1157,6 +1157,14 @@ components:
         type: string
         description: Instruction shown to the learner above the pads.
         ukrainian_text: 'false'
+      - name: print
+        type: boolean
+        description: Shows printed letters with numbered strokes instead of joined handwriting.
+        ukrainian_text: 'false'
+      - name: copy
+        type: string
+        description: One word to write on an empty line, without a model to trace.
+        ukrainian_text: 'true'
     nested_types: {}
     example:
       lines:

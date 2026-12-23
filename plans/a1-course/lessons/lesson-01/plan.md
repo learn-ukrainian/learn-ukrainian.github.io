@@ -1,6 +1,6 @@
 # A1+ lesson 1: "Hello!"
 
-First version. Page: `/preview/a1-lesson-01/` (unlisted, not indexed). Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
+First version, corrected after two reviews. Page: `/preview/a1-lesson-01/` (unlisted, not indexed). Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
 Afterwards the learner can greet a friend, ask how they are and answer, and read, write and type six letters, six words and short sentences.
 
 ## Steps: 55 minutes
@@ -8,21 +8,24 @@ Afterwards the learner can greet a friend, ask how they are and answer, and read
 | Step | Min | What it teaches | What the learner does |
 | --- | ---: | --- | --- |
 | 1 Say hello | 9 | Привіт! Як справи? Добре. By ear only | hears a talk, repeats, chooses, takes one part |
-| 2 First two letters | 7 | М А, syllables, мама, the stress mark | hears, finds, reads, traces, writes on paper |
+| 2 First two letters | 7 | М А, syllables, мама, the stress mark | hears, writes in print, finds, reads, traces the joined form, copies a word without help |
 | 3 Two more letters | 8 | Т О, тато, там; "Тато там." without "is" | the same, builds words, reads handwriting |
 | 4 Last two letters | 8 | У К, тут, так, мак; У is not an English y | the same, tells six words apart |
-| 5 Here and there | 8 | sentences, a question by voice, an answer with Так | reads pictures and a talk, chooses, builds sentences |
+| 5 Here and there | 8 | тут "in this place", там "in that place"; sentences, a question by voice (heard first), an answer with Так | reads pictures and a talk, chooses, builds sentences |
 | 6 Write and type | 6 | two handwritten sentences, the six keys | traces, writes from memory, types |
 | 7 About you | 3 | the same sentences about the learner's own family | types, says them, greets a real person |
 | 8 Words | 2 | lesson dictionary | reads, listens |
 | 9 Check yourself | 4 | five questions, links back to each step | answers without looking back |
 
-"More practice" is outside the 55 minutes: a longer listen, a word hunt, four words to build. The teacher part is the only folded part.
+The 55 minutes are an estimate. No learner has been timed yet.
+"More practice" is outside them: a longer listen, a word hunt, four words to build. The teacher part is the only folded part.
 
 ## Letters
 
 М А, then Т О, then У К: exactly the letters of the six words for reading. A new step uses only letters taught so far.
-Everything else in Ukrainian is under the sign 👂 "listen and repeat". `site/tests/unit/a1-lesson-01.test.tsx` checks both.
+Each letter comes first in print, capital and small with numbered strokes, then joined, then in a word copied without a model.
+The stroke order is one common order; no source prescribes it here.
+Everything else in Ukrainian is under the visible sign 👂 "listen and repeat". `site/tests/unit/a1-lesson-01.test.tsx` checks both.
 
 ## Words and where they return
 
@@ -46,22 +49,29 @@ Greets and answers a greeting; asks and answers a simple question; confirms with
 
 - Forms: all 15 forms checked are in VESUM (мама, тато, тут, там, так, мак, привіт, як, справи, справа, добре and others). Stress: ULIF for справи and добре, stress check for мама, тато, привіт.
 - Comma in "Так, мама тут.": Правопис 2019, § 158, I.10.
-- The greeting talk: Anna Ohoiko, ULP 1-01. The page uses three of its lines, each whole. In the recording Anna says both "Як справи?" and "Добре", so lines 2 and 3 have one voice. The full talk is in "More practice".
+- The greeting talk: Anna Ohoiko, ULP 1-01, all seven turns as recorded. Speakers and words follow the publisher's lesson notes. The learner needs three of the phrases; the rest is only heard, with English beside it.
+- Stress in the talk: чудо́во, тебе́, ба́чити from ULIF; ра́да from the stress check; у те́бе (after a preposition) from Авраменко, grade 6, § 102.
+- Meaning of тут and там: СУМ-20 (mirror copy), "у цьому місці" and "у тому місці, у тих місцях"; ULIF has no short meaning for them.
 - Russianism check of the three phrases: nothing against them in Антоненко-Давидович (index and book text).
 - Sentences with тут and там are our own, two or three words each.
-- Letter videos: Anna Ohoiko, one per letter. Drawings and joined handwriting are made for this lesson.
+- Letter sounds: heard in the recorded words мама, тато, тут, так. Anna Ohoiko's letter videos are optional links, because their slides show untaught words. Drawings and joined handwriting are made for this lesson.
 - Word list: the A1 word list for lesson 1. Shape: the A1 course outline and research notes. No course's sentence, exercise or order is copied.
 
 ## Sound
 
 Every recording is Anna Ohoiko's public one, played from her own hosts with a link to its page.
 
-| Recording | Source | Proof on 2026-12-23 |
-| --- | --- | --- |
-| Привіт!, тут, там, так | her phrasebook | plays in a browser |
-| the talk, Як справи?, Добре., мама, тато | podcast ULP 1-01 and 1-06 | **not proven**: the podcast host answered 403 to our test browser |
+| Recording | Source |
+| --- | --- |
+| Привіт!, тут, там, так | her phrasebook |
+| the talk, Як справи?, Добре. | podcast ULP 1-01 |
+| мама, тато; "У тебе є?" and "У тебе є." | podcast ULP 1-06 |
 
-Clip edges were set by silence and speech recognition. Nobody has listened to them yet.
+Checked on 2026-12-23: in Chrome with an ordinary desktop user agent every clip plays and stops at its edge.
+The podcast host refuses automated browsers, so a test needs such a user agent.
+Speech recognition finds the expected words, and the edges lie in the pauses between them.
+In "У тебе є?" the voice rises at the end (from about 174 to 400 Hz); in "У тебе є." it falls (from about 240 to 170 Hz).
+**No person has listened to the clips for this lesson yet.**
 
 **Missing audio**, so there is no play button:
 
@@ -69,9 +79,10 @@ Clip edges were set by silence and speech recognition. Nobody has listened to th
 - Тато там. Мама там. Мама тут. Тато там. Мак тут. Мама там.
 - Мама тут? Так, мама тут. Тато тут? Тато там.
 - the syllables ма, ам, та, то, ат, от, ту, ут, ка, ак
-- one unbroken recording of only "Привіт! Як справи? Добре." with two voices
+- the six letter sounds on their own
 
 ## Open
 
-- A person must listen to every clip in an ordinary browser. If the podcast clips fail there too, мама, тато and the talk need another source.
+- A person must listen to every clip once in an ordinary browser.
+- A real beginner should be timed.
 - Independent Ukrainian review and a second editor's version follow.
