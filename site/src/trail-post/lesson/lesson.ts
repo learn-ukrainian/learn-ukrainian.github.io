@@ -27,7 +27,10 @@ import type { A1OrnamentId } from '../art/motifs';
 export type Prose = string;
 
 /** A drawing that stands in the page. Its colours come from `--art-*` in art.css, so it also has a night. */
-export interface LessonScene { svg: string; width: number; height: number; alt: string }
+export interface DrawnScene { svg: string; width: number; height: number; alt: string }
+/** A print of 600 × 400 from art/scenes: one file for day, one for night. The browser loads only the one it shows. */
+export interface PrintScene { day: { src: string; alt: string }; night: { src: string; alt: string } }
+export type LessonScene = DrawnScene | PrintScene;
 export interface LessonPicture { src: string; alt: string; caption?: Prose }
 export interface LessonWord extends ItemSound {
   en: string;
@@ -74,6 +77,8 @@ export interface LessonPart { id: string; title: string; blocks: LessonBlock[]; 
 export interface Lesson {
   number: number;
   title: string;
+  /** What the lesson teaches, under the title. */
+  subtitle?: string;
   description: string;
   cover: { scene: LessonScene; lead: Prose; text: Prose[] };
   parts: LessonPart[];

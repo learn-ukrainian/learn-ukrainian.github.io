@@ -6,8 +6,8 @@ import Prose from './Prose.astro';
 import Scene from './Scene.astro';
 import type { Lesson, LessonBlock } from './lesson';
 
-interface Props { block: LessonBlock; sounds: Lesson['sounds']; number?: number; level: 'h3' | 'h4' }
-const { block, sounds, number, level } = Astro.props;
+interface Props { block: LessonBlock; sounds: Lesson['sounds']; number?: number }
+const { block, sounds, number } = Astro.props;
 ---
 {'p' in block && <p><Prose text={block.p} sounds={sounds} /></p>}
 {'heading' in block && <h3>{block.heading}</h3>}
@@ -32,4 +32,4 @@ const { block, sounds, number, level } = Astro.props;
     <ul>{words.map(({ url, text, en }) => <li><SayWord url={url} text={text} /> <span>{en}</span></li>)}</ul>
   </div>
 ))}</div>}
-{'exercise' in block && <LessonExercise exercise={block.exercise} number={number!} level={level} />}
+{'exercise' in block && <LessonExercise exercise={block.exercise} number={number!} />}

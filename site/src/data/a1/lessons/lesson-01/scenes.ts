@@ -1,23 +1,47 @@
 /**
- * The two drawn scenes of lesson 1: the street on the cover and the first meeting.
- * They stand in the page as SVG, take their colours from `--art-*` in trail-post/lesson/lesson.css
- * (one drawing for day and night) and reuse the design's lozenge from the page's ornament sprite.
+ * The scenes of lesson 1. The street on the cover is drawn here: it stands in the page as SVG and takes its
+ * colours from `--art-*` in trail-post/lesson/art.css, so one drawing serves day and night. The other three are
+ * prints from trail-post/art/scenes, each with a day and a night file, unchanged from the artist.
+ *
+ * Source notes. All drawings are original work for Learn Ukrainian. The prints: GPT-6.3 Astra in OpenAI Codex,
+ * “Trail Post A1 group prints”, revision 1, 14 December 2026. Museum records gave the object, place and technique;
+ * no museum photograph was copied or traced. The page's credits name the objects.
  */
-import type { LessonScene } from '../../../../trail-post/lesson/lesson';
+import birdsDay from '../../../../trail-post/art/scenes/bird-whistles-day.svg?url';
+import birdsNight from '../../../../trail-post/art/scenes/bird-whistles-night.svg?url';
+import shelfDay from '../../../../trail-post/art/scenes/ram-and-schoolbooks-day.svg?url';
+import shelfNight from '../../../../trail-post/art/scenes/ram-and-schoolbooks-night.svg?url';
+import readerDay from '../../../../trail-post/art/scenes/reader-and-cat-day.svg?url';
+import readerNight from '../../../../trail-post/art/scenes/reader-and-cat-night.svg?url';
+import type { DrawnScene, PrintScene } from '../../../../trail-post/lesson/lesson';
 
 const c = (name: string) => `var(--art-${name})`;
 const at = (x: number, y: number, body: string, scale = 1, flip = false) =>
   `<g transform="translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})">${body}</g>`;
 const each = (count: number, draw: (index: number) => string) => Array.from({ length: count }, (_, index) => draw(index)).join('');
-const ink = (width = 2) => `stroke="${c('line')}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"`;
+const ink = (width = 2) => `stroke="${c('ink')}" stroke-width="${width * 1.3}" stroke-linejoin="round" stroke-linecap="round"`;
 
+/** The sun of the prints; at night their crescent. */
 const sun = (x: number, y: number, r: number) =>
-  `<g fill="${c('glow')}"><circle cx="${x}" cy="${y}" r="${r}"/><g class="art-day">${each(30, (i) => `<path transform="rotate(${i * 12} ${x} ${y})" d="M${x} ${y - r - 7}l-3 ${i % 2 ? -10 : -18}h6z"/>`)}</g></g>`;
+  `<g fill="${c('glow')}"><g class="art-day"><circle cx="${x}" cy="${y}" r="${r}"/>${each(16, (i) => `<path transform="rotate(${i * 22.5} ${x} ${y})" d="M${x - 3.5} ${y - r - 8}L${x - 1} ${y - r - 19}L${x + 3.5} ${y - r - 8}Z"/>`)}</g>`
+  + `<path class="art-night" d="M${x + r * 0.3} ${y - r}A${r} ${r} 0 1 0 ${x + r} ${y + r * 0.35}A${r * 0.86} ${r * 0.86} 0 0 1 ${x + r * 0.3} ${y - r}Z"/></g>`;
+const cloud = (x: number, y: number, scale: number) =>
+  at(x, y, `<path d="M0 0Q18 -4 34 -14Q46 -30 64 -20Q82 -40 104 -22Q116 -10 146 -8L176 0Z" fill="${c('cloud')}"/>`, scale);
 const stars = (places: [number, number, number][]) =>
   `<g class="art-night" fill="${c('star')}">${places.map(([x, y, r]) => `<path d="M${x} ${y - r}Q${x + 1} ${y - 1} ${x + r} ${y}Q${x + 1} ${y + 1} ${x} ${y + r}Q${x - 1} ${y + 1} ${x - r} ${y}Q${x - 1} ${y - 1} ${x} ${y - r}Z"/>`).join('')}</g>`;
-/** The border of the design's other scenes: lozenges between two gold lines. */
+/** A cherry branch in blossom that reaches into the corner, as on the print of the two birds. */
+const leaf = (x: number, y: number, turn: number, scale: number, fill = 'hill') =>
+  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"><path d="M0 0Q10 -28 51 -23Q32 6 0 0Z" fill="${c(fill)}"/><path d="M3 -1Q22 -9 42 -20" fill="none" stroke="${c(fill === 'hill' ? 'sky' : 'far')}" stroke-width="2"/></g>`;
+const blossom = (x: number, y: number, scale: number) =>
+  at(x, y, `${each(7, (i) => `<path transform="rotate(${i * 51.4})" d="M0 0C-13 -8 -10 -23 -2 -20L0 -17L2 -20C10 -23 13 -8 0 0Z" fill="${c('milk')}"/>`)}<circle r="5" fill="${c('gold')}" ${ink(1)}/><circle r="1.800" fill="${c('ink')}"/>`, scale);
+const branch = `<path d="M-6 74Q34 40 78 34T158 2" fill="none" stroke="${c('brown')}" stroke-width="8" stroke-linecap="round"/>`
+  + leaf(16, 56, 52, 0.8, 'deep') + leaf(52, 40, 74, 0.86) + leaf(70, 34, -52, 0.8, 'deep') + leaf(96, 30, 44, 0.9, 'deep') + leaf(122, 20, 12, 1) + leaf(24, 50, -66, 0.9) + leaf(140, 10, 62, 0.74)
+  + blossom(34, 46, 1.05) + blossom(88, 30, 0.86) + blossom(132, 14, 0.72) + blossom(8, 74, 0.64);
+
+/** The border of the prints: lozenges and dots between two gold lines. */
 const border = (width: number, y: number) =>
-  `<rect y="${y}" width="${width}" height="46" fill="${c('line')}"/>${each(Math.ceil(width / 40) + 1, (i) => `<use href="#tp-m-lozenge" x="${i * 40 - 16.5}" y="${y + 6.5}" width="33" height="33"/>`)}<path d="M0 ${y + 1.5}H${width}M0 ${y + 43}H${width}" stroke="${c('gold')}" stroke-width="3"/>`;
+  `<path d="M0 ${y}H${width}V${y + 40}H0Z" fill="${c('line')}"/><path d="M0 ${y + 2}H${width}M0 ${y + 32}H${width}" stroke="${c('gold')}" stroke-width="2.4"/>`
+  + each(Math.ceil(width / 40), (i) => at(20 + i * 40, y + 17, `<path d="M0 -10L14 0L0 10L-14 0Z" fill="${c('red')}"/><path d="M0 -7.500L10.500 0L0 7.500L-10.500 0Z" fill="${c('gold')}"/><path d="M0 -4.500L6 0L0 4.500L-6 0Z" fill="${c('line')}"/><circle r="1.900" fill="${c('milk')}"/><circle cx="20" r="2.400" fill="${c('milk')}"/>`));
 
 /** A pear-shaped dome of a Kyiv church, standing on y = 0. */
 const dome = (w: number) =>
@@ -71,18 +95,19 @@ const andrii = person({ coat: c('green'), accent: c('gold'), hair: '#33241c' });
 const metro = `<path d="M0 0V-74" ${ink(8)}/><path d="M0 0V-74" stroke="${c('stone')}" stroke-width="4.500"/><rect x="-11" y="-80" width="22" height="11" fill="${c('stone')}" ${ink(1.5)}/>`
   + `<path d="M-23 -82L-11 -118L0 -96L11 -118L23 -82H12L8.500 -96L0 -80L-8.500 -96L-12 -82Z" fill="${c('metro')}" ${ink(1.8)}/>`;
 
-export const street: LessonScene = {
+export const street: DrawnScene = {
   width: 600,
   height: 400,
   alt: 'A street in Kyiv with a restaurant, a café and a metro sign. Two people wave to each other.',
   svg: [
-    `<rect width="600" height="400" fill="${c('sky')}"/>`, stars([[250, 40, 7], [330, 66, 4], [404, 34, 5], [548, 60, 6], [222, 96, 4], [356, 24, 3], [470, 26, 3]]), sun(452, 88, 46),
-    `<path d="M170 268Q236 198 318 214Q392 200 460 262V340H170Z" fill="${c('far')}"/>`, at(310, 218, church, 0.98),
-    `<path d="M170 292Q250 250 330 272Q400 254 470 290V340H170Z" fill="${c('hill')}"/>`,
+    `<rect width="600" height="400" fill="${c('sky')}"/>`, stars([[250, 60, 7], [338, 52, 5], [390, 24, 6], [548, 60, 7], [222, 116, 5], [290, 26, 4], [520, 28, 4], [396, 132, 5]]), sun(446, 82, 36),
+    cloud(212, 92, 0.72), cloud(470, 124, 0.86),
+    `<path d="M190 252L232 214L262 230L300 206L352 226L396 198L450 236V340H190Z" fill="${c('far')}"/>`, at(310, 218, church, 0.98),
+    `<path d="M170 284Q250 250 330 268Q400 252 470 280V340H170Z" fill="${c('hill')}"/><path d="M170 312Q262 276 340 300Q404 284 470 306V340H170Z" fill="${c('deep')}"/>`,
     at(232, 338, chestnut(candles), 0.92), at(404, 338, chestnut(candles), 0.7),
     // The restaurant
     `<rect x="-6" y="106" width="206" height="232" fill="${c('wall')}" ${ink(2.2)}/><path d="M-6 98H208V110H-6Z" fill="${c('roof')}" ${ink(2)}/>`, each(17, (i) => `<rect x="${i * 12.6}" y="112" width="6" height="6" fill="${c('roof')}"/>`),
-    window(20, 132), window(82, 132), window(144, 132), board(12, 192, 176, 'РЕСТОРАН', c('green'), 21), awning(6, 229, 11, c('red')),
+    branch, window(20, 132), window(82, 132), window(144, 132), board(12, 192, 176, 'РЕСТОРАН', c('green'), 21), awning(6, 229, 11, c('red')),
     `<rect x="78" y="258" width="44" height="80" fill="${c('bark')}" ${ink(2)}/><path d="M85 300V274Q100 260 115 274V300Z" fill="${c('window')}" ${ink(1.5)}/><circle cx="116" cy="312" r="2.600" fill="${c('gold')}"/>`,
     `<rect x="16" y="262" width="48" height="50" fill="${c('window')}" ${ink(2)}/><rect x="136" y="262" width="48" height="50" fill="${c('window')}" ${ink(2)}/><path d="M40 262V312M160 262V312" stroke="${c('milk')}" stroke-width="2"/>`, flowers(20, 318, 5), flowers(140, 318, 5),
     // The café next door
@@ -91,25 +116,24 @@ export const street: LessonScene = {
     `<rect x="446" y="260" width="74" height="54" fill="${c('window')}" ${ink(2)}/><path d="M466 276H494V288Q494 303 480 303T466 288Z" fill="${c('milk')}" ${ink(1.6)}/><path d="M494 279q9 0 8 6t-10 6M474 271q-4 -4 0 -8M486 271q-4 -4 0 -8" fill="none" ${ink(1.8)}/>`, flowers(450, 320, 8),
     `<rect x="538" y="258" width="42" height="80" fill="${c('bark')}" ${ink(2)}/><rect x="545" y="266" width="28" height="36" fill="${c('window')}" ${ink(1.5)}/><circle cx="545" cy="314" r="2.600" fill="${c('gold')}"/>`,
     // The pavement, the metro sign and the two people
-    `<path d="M0 336H600V358H0Z" fill="${c('ground')}"/><path d="M0 336H600" ${ink(2)}/><path d="M30 348h26M90 344h18M150 350h30M392 349h24M470 345h20M540 350h28" stroke="${c('line')}" stroke-width="1.600" opacity=".35"/>`,
+    `<path d="M0 336H600V362H0Z" fill="${c('ground')}"/><path d="M0 336H600" ${ink(2)}/><path d="M30 348h26M90 344h18M150 350h30M392 349h24M470 345h20M540 350h28" stroke="${c('line')}" stroke-width="1.600" opacity=".35"/>`,
     at(403, 340, metro, 1.02), at(252, 352, olena, 1.06), at(352, 353, andrii, 1.08, true),
-    border(600, 354),
+    border(600, 360),
   ].join(''),
 };
 
-const bench = `<path d="M8 0V-34M112 0V-34M2 -52V-20M118 -52V-20" ${ink(5)}/><path d="M-4 -22H124M-4 -29H124M-4 -46H124M-4 -56H124" ${ink(7)}/><path d="M-4 -22H124M-4 -29H124M-4 -46H124M-4 -56H124" stroke="${c('gold')}" stroke-width="4" stroke-linecap="round"/>`;
-const lamp = `<path d="M0 0V-128" ${ink(5)}/><path d="M-9 -150H9L6 -130H-6Z" fill="${c('glow')}" ${ink(2)}/><path d="M-12 -150L0 -160L12 -150Z" fill="${c('line')}"/><path d="M-9 0H9" ${ink(6)}/>`;
-
-export const meeting: LessonScene = {
-  width: 640,
-  height: 330,
-  alt: 'Two people wave to each other in a park.',
-  svg: [
-    `<rect width="640" height="330" fill="${c('sky')}"/>`, stars([[214, 34, 6], [250, 62, 4], [388, 30, 5], [470, 74, 4], [90, 26, 4], [560, 24, 5]]), sun(322, 92, 40),
-    `<path d="M0 190Q120 130 262 172Q420 128 640 184V300H0Z" fill="${c('far')}"/>`, at(476, 158, church, 0.62),
-    `<path d="M0 214Q170 178 330 206Q500 180 640 214V300H0Z" fill="${c('hill')}"/><path d="M0 252Q320 232 640 252V300H0Z" fill="${c('ground')}"/><path d="M0 252Q320 232 640 252" fill="none" ${ink(2)}/>`,
-    at(58, 262, chestnut(candles), 1.65), at(604, 262, chestnut(candles), 1.5), at(150, 256, chestnut(candles), 0.95), at(474, 262, bench, 0.86), at(462, 262, lamp, 0.95),
-    at(238, 284, olena, 1.62), at(398, 285, andrii, 1.66, true),
-    border(640, 284),
-  ].join(''),
+/** Two clay bird whistles, one calls and the other answers. After Yurii Iliuk, Kosiv, 1995 · Ivan Honchar Museum KN-7716. */
+export const birds: PrintScene = {
+  day: { src: birdsDay, alt: 'Two flowered clay bird whistles face each other on a cherry branch in the sun. One of them is calling.' },
+  night: { src: birdsNight, alt: 'Two flowered clay bird whistles face each other on a cherry branch under a crescent moon. One of them has closed its eye.' },
+};
+/** A ram-shaped planter and schoolbooks. After a vessel from Pistyn, first half of the 20th century · KN-2441. */
+export const shelf: PrintScene = {
+  day: { src: shelfDay, alt: 'A flowered ceramic ram holds three red tulips beside a stack of books and two blue notebooks.' },
+  night: { src: shelfNight, alt: 'Moonlight falls on two blue notebooks, a stack of books and a flowered ceramic ram with three red tulips.' },
+};
+/** A reader and a ginger cat. The sleeve follows a shirt from Berezna, early 20th century · KN-12496. */
+export const reader: PrintScene = {
+  day: { src: readerDay, alt: 'A woman in an embroidered shirt reads a green book. A ginger cat rests a paw on the cover and peers over it.' },
+  night: { src: readerNight, alt: 'A woman in an embroidered shirt reads a blue book at night. The ginger cat has fallen asleep with a paw on the cover.' },
 };

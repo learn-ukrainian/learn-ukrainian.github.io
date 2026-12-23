@@ -1,4 +1,6 @@
-# A1 lesson 1: the alphabet and the vowels
+# A1 lesson 1: Hello!
+
+The title is the one in `plans/a1-course/lessons.tsv`. “The alphabet and the vowels” stands under it.
 
 Page: `/preview/a1-lesson-01/` (unlisted, not indexed). Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
 Design: Trail Post. The page is the template every A1 lesson uses, `site/src/trail-post/lesson/`; `site/src/trail-post/shell/design.md` says how to add a lesson.
@@ -13,6 +15,17 @@ Afterwards the learner has met all 33 letters, hears the six vowels and the stre
 4. Hello, and your name; exercises 14 to 17
 5. Words; exercise 18
 6. A short check: exercise 19
+
+## Pictures
+
+| Place | Drawing | Why there | Source |
+| --- | --- | --- | --- |
+| Cover | A street with РЕСТОРАН, КАВА and the metro М; two people wave | The signs come back in part 2 and exercise 1 | Drawn for this lesson |
+| 2 The alphabet | `ram-and-schoolbooks`, a ram planter with books and notebooks | The start of reading and writing | [Vessel “Ram”, KN-2441, Pistyn](https://honchar.org.ua/collections/detail/2977) |
+| 4 Meeting someone | `bird-whistles`, one bird whistle calls and the other answers | A greeting and its reply | [Toy whistle “Bird” by Yurii Iliuk, KN-7716, Kosiv, 1995](https://honchar.org.ua/collections/detail/1121) |
+| 5 Words from this lesson | `reader-and-cat`, a reader and a ginger cat | Reading the words again, with the cat among them | [Woman’s shirt, KN-12496, Berezna](https://honchar.org.ua/collections/detail/3275) |
+
+These three are prints by GPT-6.3 Astra (OpenAI Codex, 14 December 2026) in `site/src/trail-post/art/scenes/`, used unchanged. They are original drawings after objects in the Ivan Honchar Museum; no museum photograph was copied or traced. Our drawings are CC BY-SA 4.0, as the rest of the content. Parts 1, 3 and 6 have none: part 1 follows the cover, part 3 has its own word pictures, part 6 is one exercise.
 
 ## Exercises
 

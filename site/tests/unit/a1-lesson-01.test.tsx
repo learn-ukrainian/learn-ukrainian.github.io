@@ -108,6 +108,18 @@ describe('A1 lesson 1: what the learner reads', () => {
     for (const { caption } of photos) expect(caption).toMatch(/\[Photo: .+\]\(https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
   });
 
+  test('defect class: a print has no night, says nothing to a screen reader or hides the object it follows', () => {
+    const prints = blocks.flatMap((block) => ('scene' in block && 'day' in block.scene ? [block.scene] : []));
+    const museumRecords = ['2977', '1121', '3275']; // the ram, the whistle and the shirt, in the order of the page
+    expect(prints).toHaveLength(museumRecords.length);
+    for (const [index, { day, night }] of prints.entries()) {
+      expect(night.src).toBe(day.src.replace('-day', '-night'));
+      expect(night.alt).not.toBe(day.alt);
+      expect(Math.min(day.alt.length, night.alt.length)).toBeGreaterThan(40);
+      expect(lesson.credits.text.join(' ')).toContain(`(https://honchar.org.ua/collections/detail/${museumRecords[index]})`);
+    }
+  });
+
   test('defect class: a stress mark is missing or doubled in a word of two or more syllables', () => {
     for (const { uk } of Object.values(recordings)) {
       for (const word of uk.match(/[\p{Script=Cyrillic}\u0301’]+/gu)!) {

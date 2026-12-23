@@ -23,6 +23,7 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
         <div class="intro">
           <p class="kicker">Lesson {lesson.number}</p>
           <h1>{lesson.title}</h1>
+          {lesson.subtitle && <p class="subtitle">{lesson.subtitle}</p>}
           <p class="lead"><Prose text={cover.lead} sounds={sounds} /></p>
           {cover.text.map((text) => <p><Prose text={text} sounds={sounds} /></p>)}
         </div>
@@ -45,7 +46,7 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
           <section id={id}>
             <div class="part" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 64 64"><use href={symbol(mark)} /></svg></span></div>
             <h2><span>{index + 1}.</span> {title}</h2>
-            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} number={numbers.get(block)} level={blocks.some((other) => 'heading' in other) ? 'h4' : 'h3'} />)}
+            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} number={numbers.get(block)} />)}
           </section>
         ))}
         <footer class="credits">

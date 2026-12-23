@@ -5,15 +5,16 @@ import type { TypeWordsItem } from '../../../../components/TypeWords';
 import type { Lesson } from '../../../../trail-post/lesson/lesson';
 import metroSign from './metro-sign.webp?url&no-inline';
 import { sign, thing } from './pictures';
-import { meeting, street } from './scenes';
+import { birds, reader, shelf, street } from './scenes';
 
 /**
- * Lesson 1, “The alphabet and the vowels”. Every Ukrainian string of the page is in this file.
+ * Lesson 1, “Hello!”: the alphabet and the vowels. Every Ukrainian string of the page is in this file.
  * The page is trail-post/lesson/LessonPage.astro. A word reaches it through `recordings`, so no word can appear without its sound;
  * site/tests/unit/a1-lesson-01.test.tsx checks that.
  */
 const anna = 'https://www.ukrainianlessons.com/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
+const honchar = 'https://honchar.org.ua/collections/detail/';
 type Voice = 'anna' | 'halia' | 'zhenia' | 'svitlana' | 'tohaomg' | 'andriana';
 interface Recording { uk: string; en: string; voice: Voice; source: string }
 const by = (voice: Voice, base: string) => (uk: string, en: string, source: string): Recording =>
@@ -275,7 +276,8 @@ const credits = (...voices: Voice[]) =>
 /* ---------- The lesson, in the order of the page ---------- */
 export const lesson: Lesson = {
   number: 1,
-  title: 'The alphabet and the vowels',
+  title: 'Hello!',
+  subtitle: 'The alphabet and the vowels',
   description: 'Ukrainian letters, vowels and word stress, with a first conversation.',
   sounds: Object.fromEntries((Object.keys(recordings) as Key[]).map((key) => [key, sound(key)])),
   cover: {
@@ -299,6 +301,7 @@ export const lesson: Lesson = {
       id: 'alphabet',
       title: 'The alphabet',
       blocks: [
+        { scene: shelf },
         { p: 'The Ukrainian alphabet, {abetka}, has 33 Cyrillic letters. In the next lessons we’ll get to know them a few at a time.' },
         { heading: 'Seven familiar shapes' },
         { letters: ['А', 'Е', 'І', 'К', 'М', 'О', 'Т'] },
@@ -362,7 +365,7 @@ export const lesson: Lesson = {
       id: 'hello',
       title: 'Meeting someone',
       blocks: [
-        { scene: meeting },
+        { scene: birds },
         { p: '{pryvit} is an informal “hi” for friends, family and children. {dobryi-den} is a polite daytime greeting. It works just as well with a stranger as with the pharmacist you see every week.' },
         { p: 'Your name goes straight after {mene-zvaty}' },
         { list: cards('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno') },
@@ -378,6 +381,7 @@ export const lesson: Lesson = {
       id: 'words',
       title: 'Words from this lesson',
       blocks: [
+        { scene: reader },
         { heading: 'Ten to start with' },
         { list: words.first, columns: 2 },
         { heading: 'More words you’ve met' },
@@ -394,11 +398,12 @@ export const lesson: Lesson = {
     },
   ],
   credits: {
-    title: 'Voices',
+    title: 'Voices and pictures',
     text: [
       `Anna Ohoiko’s recordings come from [Ukrainian Lessons](${anna}), as do her [letter videos](${anna}ukrainian-alphabet/).`,
       `Halia Raptova, Zhenia Muzyka, Svitlana Churak and Nicolas Vion recorded these words and phrases for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)) — ${credits('halia', 'zhenia', 'svitlana').join(', ')}.`,
       `Lingua Libre recordings include ${credits('tohaomg').join(', ')}, read by Tohaomg (adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), and ${credits('andriana').join(' and ')}, read by Andriana ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Learn Ukrainian provided the illustrations and handwriting.`,
+      `The birds follow [a toy whistle](${honchar}1121) by Yurii Iliuk from Kosiv, the ram [a vessel](${honchar}2977) from Pistyn, and the reader’s sleeve [a shirt](${honchar}3275) from Berezna. All three objects are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).`,
     ],
   },
 };

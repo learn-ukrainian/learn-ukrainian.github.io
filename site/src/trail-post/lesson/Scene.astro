@@ -1,6 +1,10 @@
 ---
 import type { LessonScene } from './lesson';
 interface Props { scene: LessonScene }
-const { svg, width, height, alt } = Astro.props.scene;
+const { scene } = Astro.props;
 ---
-<figure class="scene"><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt} set:html={svg} /></figure>
+<figure class="scene">
+  {'svg' in scene
+    ? <svg viewBox={`0 0 ${scene.width} ${scene.height}`} role="img" aria-label={scene.alt} set:html={scene.svg} />
+    : (['day', 'night'] as const).map((time) => <img class={`art-${time}`} {...scene[time]} width="600" height="400" loading="lazy" />)}
+</figure>

@@ -80,10 +80,15 @@ type lists the blocks and exercises there are; the page numbers the exercises.
 - Text is plain, with four marks: `{key}` is a word that plays its recording,
   `**і**` is Ukrainian print, `*m*` is an English letter or word spoken about,
   `[text](https://…)` is a link. A key without a recording stops the build.
-- Give the cover one scene. A scene is an inline drawing whose colours come
-  from the `--art-*` names in `lesson/art.css`, so one drawing serves day and
-  night. Other pictures carry an alt text, and a photo a caption with its
+- Give the cover one scene, and a part a scene where it helps the lesson, two
+  to four in all. A scene is a print from `art/scenes` with a day and a night
+  file, or an inline drawing whose colours come from the `--art-*` names in
+  `lesson/art.css`. Outlines are warm brown, in the colours of the prints.
+- Name the object behind a print in the credits, with a link to its museum
+  record. Other pictures carry an alt text, and a photo a caption with its
   author, licence and link.
+- `title` is the one in `plans/a1-course/lessons.tsv`. `subtitle` may say what
+  the lesson teaches. Every exercise has an h3.
 - Each part gets the next ornament of the register, on its stamp and on the
   trail. The trail stands beside the text on a wide screen. On a phone it is
   one line at the top that opens to the list, like the map of a life.

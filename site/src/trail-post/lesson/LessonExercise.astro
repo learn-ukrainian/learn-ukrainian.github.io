@@ -16,14 +16,13 @@ import TypeWords from '../../components/TypeWords';
 import WatchAndRepeat from '../../components/WatchAndRepeat';
 import type { LessonExercise } from './lesson';
 
-/** `level` keeps the outline whole: an exercise under a subheading is an h4, one straight under its part an h3. */
-interface Props { exercise: LessonExercise; number: number; level: 'h3' | 'h4' }
-const { exercise: task, number, level: Heading } = Astro.props;
+interface Props { exercise: LessonExercise; number: number }
+const { exercise: task, number } = Astro.props;
 /** Everything but the page's own fields goes to the exercise. */
 const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T) => props;
 ---
 <div class="exercise" data-exercise={number}>
-  <Heading class="name"><span>Exercise {number}.</span> {task.name}</Heading>
+  <h3 class="name"><span>Exercise {number}.</span> {task.name}</h3>
   {task.kind === 'quiz' && <Quiz client:visible englishOnly {...own(task)} />}
   {task.kind === 'find' && <>
     <p class="task">{task.instruction}</p>
