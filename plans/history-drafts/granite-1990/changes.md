@@ -39,5 +39,36 @@ Astra's exact dialogue in the chamber, «Там, де йде трансляці�
 ## Three places to look at first
 
 1. **The opening and closing telegram.** Its text and the address come from one publication, by Vakhtang Kipiani. The lesson does not claim that it was the first use of the name.
-2. **The night of the bomb alert.** Kipiani says "it seems, the 15th". Svystovych's night at the university may or may not be the same one. The note says so.
+2. **The night of the bomb alert.** Kipiani says "it seems, the 15th". Svystovych also tells of a search for explosives, after which he slept at the university. Whether it was the same alert is unknown. The note says so.
 3. **Oles Donii's arrest and the criminal cases.** Two Ukrainian publications report them. We found no document and no date, so the lesson has them among the open questions.
+
+## Answers to the first Ukrainian review
+
+Review `cto-h-granite-1990-rv1`, head 65a23a8a94f. Each finding was checked against the source before any edit. `draft.md`, `render/lesson.md` and `render/draft.html` carry the same words.
+
+| Finding | Answer | Evidence |
+| --- | --- | --- |
+| Paragraph 26, «двоє активісток» | **Fixed:** «дві активістки створили». | Collective numerals do not go with feminine nouns: Avramenko, grade 11, 2019, p. 35; Litvinova, grade 6, 2023, p. 226. The source itself has «ще дві активістки» («Хмарочос»). |
+| Caption of the steps, «в формі» | **Fixed:** «у формі». | Правопис 2019, § 23, 1.5. |
+| Question 2, three mothers | **Fixed:** «двох мам». | Only the mothers of Svystovych and Kipiani know or do not know something in the story. |
+| Paragraph 29, two nights joined | **Proposed text refused, passage repaired another way.** The proposal says the night at the university may have been another night than the search. Svystovych says it followed a search: «коли міліція закінчила перевірку, було вже темно», and then «ми пішли ночувати до захопленого нашими Червоного корпусу». Our own note was wrong to say that he gives only the day of his fast. The text now has «Свистович після такої перевірки пішов спати». Note 29 says what he tells and what stays unknown: whether it was the alert Kipiani describes. | [Svystovych, «Сіль», 2013](https://web.archive.org/web/2014/http://soli.com.ua/2013/10/07/revolyutsiyu-na-hraniti-my-buly-tsynikamy-yaki-zahynuly-b-zarady-ideji-myhajlo-svystovych/) |
+| Caption of the Red Building, «про це» | **Fixed:** «про захоплення корпусу». | «Сіль» on Donii's lecture: «щодо захоплення Червоного корпусу організатори повідомили лише за півгодини до початку акції». |
+| Map stop 2, «2–18 жовтня» | **Fixed, shorter than proposed:** «2–17 жовтня», the dates under the title. The proposed bracket about the 18th would bring in a date that the story never explains. | The bulletin of 18 October says the main camp would be taken down by that evening: Kisly, p. 24. |
+| Map stop 7, name of the monument | **Fixed:** the stop is «Пам’ятник Леніну», as in the story. The other name stands in the text of the stop, not in brackets, with its source in note 42. | «Пам’ятки Києва»: «Пам'ятник Жовтневій революції демонтовано 12 вересня 1991». |
+| Open question 4, «Обіцяли не карати» | **Fixed, but not with «Влада обіцяла».** The source does not say who promised. The text now gives the promise to the publication that reports it. | [Suspilne](https://suspilne.media/67513-30-ta-ricnica-revolucii-na-graniti-hronika/): «Попри обіцянку не привертати до кримінальної відповідальності учасників протестів, було порушено кримінальні справи». |
+
+### The same kinds of mistake elsewhere
+
+- **More than the source says.** «Шукали довго» in paragraph 29: Kipiani says only that nothing was found and that they went back «через певний час». Now «Табір перевірили й вибухівки не знайшли».
+- **A date on the map without a source.** Stop 3 had «Кінець вересня» for the tickets. Suspilne speaks only of students who were travelling to arrive on 2 October. Now «Перед 2 жовтня».
+- **Euphony, Правопис § 25.** «із» before a single hissing consonant in three places: «стела із числом 50», «полотно із чорним написом», «Слова із цієї заяви». «Нам дзвонили з Чехії» stays, because it is a quotation. A search for other breaches of § 23 found none.
+- **Collective numerals.** The other uses go with masculine nouns or with «людей» and are right.
+
+### Seen, and left for the coordinator
+
+- Kisly's guide has two leads on the criminal cases that the lesson does not use. The bulletin of 18 October says the university's academic council promised to open no case against the activists. The bulletin of 22 October says the council of the People's Movement discussed, on 20 October, cases opened over the occupied university and the Polytechnic. They may narrow down open question 4.
+- Svystovych also says that Honchar burned his party card on the square. He does not say that he saw it. The myth box names only the museum's page.
+
+### Page
+
+The one-file page was rebuilt and opened at 390 and 1440 px. No sideways scrolling, 11 of 11 pictures load and enlarge, the map shows the right stop for every passage, 30 word cards, 13 stops with their links and 47 notes work, no script errors, no network requests. The changed places were also read by eye. All new word forms are in VESUM.
