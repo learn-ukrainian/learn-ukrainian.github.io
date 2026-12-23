@@ -57,3 +57,21 @@ The pack numbers 149 claims. Some details here have no number, but stand on page
 - Pictures from the pack that are not on the page: the wall inscriptions of St Panteleimon's (no link to Roman), the engraving of 1657, the view of the Vistula (the ferry shows the crossing better).
 - The plaque is a modern work and Ukraine has no full freedom of panorama. The licence on Commons covers the photograph. The pack names this risk too.
 - Of Astra's six questions, two stay as conversations: «отче» and the bees. The departure from Novgorod, the trick of the Galicians, the death at Zawichost and the princess in brackets are told in the story instead (13, 20–21, 79–81, 99). Two conversations are new: a given word, and the children at the gate.
+
+## After the first Ukrainian review
+
+The review was of head `f640555d780`. I checked each finding against the source pack, the cited pages and the dictionaries.
+
+| Finding | What changed, or why not |
+| --- | --- |
+| P1. Notes 5, 16 and 82 show raw source codes | Fixed. All three are links now. The page has no other code of this kind, and a test keeps it so. I also removed doubled brackets around one source in «До рідних і близьких». |
+| P2. «Татіщев» | Fixed to «Татищев» in both places on the page and in `fact-check.md` (Правопис 2019, § 144). The title of the encyclopedia article keeps its own spelling. |
+| P2. Card «митрополит» | Fixed: «Найвищий єпископ, голова церкви на Русі». СУМ-20 calls it the highest rank of Orthodox bishops. |
+| P2. The two winters in 65–69 | Fixed, but not with the proposed words. 65 names January 1203, as the chronicles do. 69 says «За Махновцем, наступної зими». Without the name it would be wrong: Hrushevskyi leaves this campaign between 1203 and 1204, and 70 says so. Note 69 gives the date and the page. |
+| P2. Stress note on «євшан-зілля» | Fixed. The exception is gone. «Словники України» has the stress of this word and of the other cards. |
+| P3. Latin «a» in note 70 | Fixed. The letter came from the cited web page. There is no other one, and the test looks for it. |
+| P3. 55, «розповів, як було» | Fixed with the proposed words. |
+| P3. 77, «на Лешка війною» | Fixed as «пішов походом у Польщу». Hrushevskyi says «пішов походом на Польщу»; «у» leaves the way to Saxony open. |
+| P3. 27, «Мешка варто запам’ятати» | Cut. 42 reminds the reader who he is. |
+| P3. The other asides of the narrator | Kept in 38, 67 and 71. Each one brings back a fact that the paragraph needs: whose chronicler speaks, the town of Torchesk, the day at Vydubychi. |
+| P3. Weakest part, 73–75 | Repaired. The step back to the start of the chronicle is gone. 73 ends with how short this order was. 74 sets the friendly chronicler against Kadłubek, who disliked Roman and still admitted his power. 75 asks what Roman had no time to do. The three paragraphs stay separate, because each has its own source note. |

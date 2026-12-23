@@ -35,6 +35,11 @@ test('unpublished Roman Mstyslavych cannot leak through the series, page, export
 
 test('the page and Markdown keep the checked draft and pair every paragraph with its own note', async () => {
   validateReferences(story);
+  // A source code left unexpanded, or a Latin letter posing as a Ukrainian word, reaches the reader.
+  for (const text of [JSON.stringify({ ...raw, maps: [] }).replace(/<[^>]*>/g, ''), draft]) {
+    expect(text).not.toMatch(/\{[A-Z]+\d*:\d+\}/);
+    expect(text).not.toMatch(/[а-яіїєґ][,;]? [aceiopxy] [а-яіїєґ]/);
+  }
   const container = await AstroContainer.create();
   const html = await container.renderToString(PersonPage, { props: { story } });
   const doc = window.document;
