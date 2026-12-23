@@ -68,7 +68,7 @@
   }
   .entrance h1,
   .intro h1 {
-    font-size: min(var(--title-size), 17cqi);
+    font-size: min(var(--title-size), 16cqi);
   }
   .tp-svgdef {
     position: absolute;
