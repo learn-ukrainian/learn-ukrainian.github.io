@@ -20,7 +20,7 @@ from lu_machinery.api.product_contribution import OrientSection
 from . import state_router as state_api
 from . import wiki_router as wiki_api
 from .context import product_roots
-from .governance_router import collect_governance_summary
+from .governance_summary import collect_governance_summary
 
 GOVERNANCE_FALLBACK = {
     "decisions_total": 0,

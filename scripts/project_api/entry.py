@@ -18,18 +18,14 @@ from lu_machinery.api.monitor_context import MonitorContext
 from lu_machinery.api.product_contribution import ProductContribution, RouterMount
 
 from . import (
-    agent_router,
     artifacts_router,
     atlas_jobs_router,
     batch_progress,
     batch_router,
     core_router,
     dashboard_router,
-    decisions_router,
-    governance_router,
     module_builds,
     orient,
-    reviewer_ghosts_router,
     route_contracts,
     site_router,
     sources_router,
@@ -72,17 +68,11 @@ OPTIONAL_PRELOAD_MODULES = (
 
 # Same prefixes, tags and relative order as before the split.
 ROUTERS = (
-    RouterMount(agent_router.router, "/api/agent", ("agent",)),
     RouterMount(artifacts_router.router, "/api/artifacts", ("artifacts",)),
     RouterMount(atlas_jobs_router.router, "/api/atlas-jobs", ("atlas-jobs",)),
     RouterMount(batch_progress.router, "/api/comms"),
     RouterMount(dashboard_router.router, "/api/dashboard"),
-    RouterMount(decisions_router.router, "/api/decisions", ("decisions",)),
-    RouterMount(governance_router.router, "/api/state/governance", ("governance",)),
     RouterMount(sources_router.router, "/api/sources", ("sources",)),
-    # GH #1529 P3 — reviewer-ghost telemetry nested under /api/state so clients
-    # can discover it alongside the other state-query endpoints.
-    RouterMount(reviewer_ghosts_router.router, "/api/state/reviewer-ghosts", ("reviewer-ghosts",)),
     RouterMount(site_router.router, "/api/site", ("site",)),
     RouterMount(state_router.router, "/api/state"),
     RouterMount(module_builds.router),

@@ -22,8 +22,7 @@ for the operator and for agents.
   occupancy, rules, session, orient composition, static delivery and the
   contract registry. It never imports product code.
 - **Product** — `scripts/project_api/`: curriculum state (`/api/state/*`
-  except `routing-budget` and `manifest`), dashboard,
-  artifacts, consultation, cost, decisions, governance, build events, images,
+  except `routing-budget` and `manifest`), dashboard, artifacts,
   sources, site, wiki, batch, atlas jobs, `/api/comms/batch-progress*`,
   `/api/telemetry/module-builds*`, `/api/config` and `/images/*`.
 - **The one product entry** — `scripts/curriculum/monitor_paths.v1.json` names
@@ -1352,64 +1351,6 @@ curl -s http://localhost:8765/api/state/preparation/c1/<slug>
 
 ---
 
-## Decision Journal — `/api/decisions/`
-
-Exposes the decision journal (`docs/decisions/decisions.yaml`) — architectural and design decisions with expiry tracking.
-
-### `GET /api/decisions[?status=active]`
-
-All decisions, optionally filtered by status (`active`, `superseded`, `expired`, `archived`).
-
-```bash
-curl -s http://localhost:8765/api/decisions | python3 -m json.tool
-curl -s "http://localhost:8765/api/decisions?status=active" | python3 -m json.tool
-```
-
-### `GET /api/decisions/stale`
-
-Active decisions past their expiry date — need re-evaluation. Uses same staleness logic as `scripts/audit/check_decisions.py`.
-
-```bash
-curl -s http://localhost:8765/api/decisions/stale | python3 -m json.tool
-```
-
-### `GET /api/decisions/budget`
-
-Budget status: active count vs max (50), warning threshold (40).
-
-```bash
-curl -s http://localhost:8765/api/decisions/budget | python3 -m json.tool
-```
-
-Response:
-```json
-{
-  "active_count": 5,
-  "total_count": 5,
-  "budget_max": 50,
-  "budget_warn": 40,
-  "status": "ok"
-}
-```
-
-### `GET /api/decisions/scope/{scope}`
-
-Filter by scope: `pipeline`, `content`, `architecture`, `tooling`, `pedagogy`.
-
-```bash
-curl -s http://localhost:8765/api/decisions/scope/pipeline | python3 -m json.tool
-```
-
-### `GET /api/decisions/{dec_id}`
-
-Single decision by ID (e.g., `dec-001`). Includes `is_stale` boolean.
-
-```bash
-curl -s http://localhost:8765/api/decisions/dec-001 | python3 -m json.tool
-```
-
----
-
 ## Wiki Compilation — `/api/wiki/`
 
 Read-only observability for compiled wiki articles, quality gate results, build logs, and source inventory.
@@ -2651,6 +2592,10 @@ The following legacy endpoints and route aliases have been completely retired an
 | `/api/consultation/*` | none | 404 Not Found | Removed in the 2026-11-12 product page trim; queue and history were empty and nothing writes them |
 | `/api/images/*` | `GET /api/sources/browse_images` | 404 Not Found | Removed in the 2026-11-12 product page trim; no textbook image index exists |
 | `/api/admin/*` | `GET /api/health` | 404 Not Found | Removed in the 2026-11-12 product page trim, including the backup DELETE endpoint |
+| `/api/agent/*` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `/api/decisions/*` | `docs/decisions/decisions.yaml` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/state/governance` | `GET /api/orient?sections=governance` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/state/reviewer-ghosts/{track}` | none | 404 Not Found | Removed in machinery#3334; the curriculum has no ghost-review file |
 
 
 ---
@@ -3090,27 +3035,6 @@ Serve a documentation artifact or list a subdirectory.
 - `.html`, `.md`, `.txt`
 - `.png`, `.jpg`, `.jpeg`, `.svg`, `.webp`
 - `.pdf`
-
----
-
-## Local Agent Deterministic State — `/api/agent/`
-
-Read-only deterministic endpoints for agent coordination and deep debugging. Used to avoid repeated shell polling (e.g., `rg`, `ps`, `git status`).
-
-### `GET /api/agent/module/{level}/{slug}`
-Returns current phase/status, audit status, and key paths for a given module.
-
-### `GET /api/agent/orchestration/{level}/{slug}`
-Returns latest prompt files, review rounds, recent dispatch logs, and whether `needs_human_review` is set.
-
-### `GET /api/agent/prompt-summary/{level}/{slug}`
-Returns prompt manifest metrics (prompt chars, component sizes) from rewrite-block prompt manifests.
-
-### `GET /api/agent/runtime`
-Returns active local build/reviewer/writer processes relevant to the repo in a deterministic shape (`pid`, `state`, `command`).
-
-### `GET /api/agent/worktree`
-Returns git status, distinguishing source-code changes from generated artifact churn (e.g., orchestration, status jsons, audit files).
 
 ---
 
