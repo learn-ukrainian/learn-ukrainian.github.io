@@ -55,7 +55,6 @@ OPTIONAL_PRELOAD_MODULES = ("rag.query",)
 # Same prefixes, tags and relative order as before the split.
 ROUTERS = (
     RouterMount(artifacts_router.router, "/api/artifacts", ("artifacts",)),
-    RouterMount(atlas_jobs_router.router, "/api/atlas-jobs", ("atlas-jobs",)),
     RouterMount(dashboard_router.router, "/api/dashboard"),
     RouterMount(sources_router.router, "/api/sources", ("sources",)),
     RouterMount(site_router.router, "/api/site", ("site",)),

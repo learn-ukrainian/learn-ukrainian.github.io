@@ -20,6 +20,8 @@ from lu_machinery.api.monitor_context import fixture_context, production_context
 from lu_machinery.api.opsec_sanitize import REDACTED_ABSOLUTE_PATH, opsec_path_sanitizer_middleware
 from lu_machinery.api.resilience import resilience_middleware
 from lu_machinery.session_streams import inventory as stream_inventory
+from lu_machinery.session_streams.model import LeaseHolder
+from lu_machinery.session_streams.store import SessionStreamStore
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from scripts.project_api.context import product_roots, sources_db
@@ -135,8 +137,13 @@ def test_step1_session_streams_cluster_isolation(tmp_path: Path) -> None:
     # Set up first isolated instance
     first_root = tmp_path / "first"
     first_ctx = fixture_context(first_root)
-    first_conn = first_ctx.stores.session_streams_database.connect()
-    first_conn.close()
+    stream_id = "epic:999999"  # synthetic
+    SessionStreamStore(first_ctx.stores.session_streams_database).open_session(
+        stream_id=stream_id,
+        holder=LeaseHolder(agent="codex", harness="test", instance_id="first", process_id=1, task_id="first"),
+        lineage_id="first",
+        ttl_seconds=600,
+    )
 
     (first_root / "docs" / "session-state").mkdir(parents=True)
     (first_root / "docs" / "session-state" / "current.md").write_text(
@@ -188,11 +195,12 @@ def test_step1_session_streams_cluster_isolation(tmp_path: Path) -> None:
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
 
     with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
-        # Session streams health
-        first_health = first_client.get("/api/session-streams/v1/health").json()
-        assert first_health["ok"] is True
-        assert first_health["store"]["reachable"] is True
-        assert "path" not in first_health["repo"]
+        # Only the first instance's store knows the session.
+        status_path = f"/api/session-streams/v1/status/{stream_id}"
+        first_status = first_client.get(status_path)
+        assert first_status.status_code == 200
+        assert first_status.json()["stream_id"] == stream_id
+        assert second_client.get(status_path).status_code == 404
 
         # Session current endpoint isolation
         first_session = first_client.get("/api/session/current")

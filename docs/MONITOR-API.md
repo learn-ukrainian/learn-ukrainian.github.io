@@ -659,7 +659,7 @@ errors.
 
 ### `GET /api/occupancy[?host_id=x][&fresh=true]`
 
-Opaque host occupancy for drivers. Reuses the atlas-jobs load cache (no second probe board). The default payload always enumerates opaque hosts `host-teacher` and observer-only `mac-operator` (plus any additional mapped hosts). Ghost `host-job` is not a default glance row and is not queryable unless mapped via `MONITOR_OCCUPANCY_HOST_IDS`. When the map is empty, the Linux API process fills `host-teacher` in-process (local load + seats) instead of `unavailable/unreachable`. The Mac row stays visible when the observer store is empty or Monitor just restarted; with no live observer or load it is `status: "unavailable"` and is never rendered idle by omission. Live observer heartbeats still merge into that row. Host mappings are configured via `MONITOR_OCCUPANCY_HOST_IDS` (`canonical=opaque-id,...`). Unmapped remote hosts return `status: "unavailable"` with `idle_or_empty: false` — unreachable burn is unknown, not proven idle. Canonical aliases are never used as JSON keys.
+Opaque host occupancy for drivers. Reads one shared in-process host-load cache. The default payload always enumerates opaque hosts `host-teacher` and observer-only `mac-operator` (plus any additional mapped hosts). Ghost `host-job` is not a default glance row and is not queryable unless mapped via `MONITOR_OCCUPANCY_HOST_IDS`. When the map is empty, the Linux API process fills `host-teacher` in-process (local load + seats) instead of `unavailable/unreachable`. The Mac row stays visible when the observer store is empty or Monitor just restarted; with no live observer or load it is `status: "unavailable"` and is never rendered idle by omission. Live observer heartbeats still merge into that row. Host mappings are configured via `MONITOR_OCCUPANCY_HOST_IDS` (`canonical=opaque-id,...`). Unmapped remote hosts return `status: "unavailable"` with `idle_or_empty: false` — unreachable burn is unknown, not proven idle. Canonical aliases are never used as JSON keys.
 
 The Hosts panel of the machinery orient page (served by machinery at `/machinery`) displays each host's observation status, source age
 at lookup, occupancy, and error. Null or missing source age displays as unknown.
@@ -2133,6 +2133,7 @@ The following legacy endpoints and route aliases have been completely retired an
 | `GET /api/state/pipeline/{track}`, `/build-status/{track}`, `/range/{track}`, `/research/{track}`, `/track-health/{track}` | `GET /api/dashboard/track/{track_id}` | 404 Not Found | Removed in machinery#3334; nothing reads them |
 | `GET /api/state/module/{track}/{num}`, `/module/{track}/slug/{slug}` | `GET /api/dashboard/module/{track_id}/{slug}` | 404 Not Found | Removed in machinery#3334; nothing reads them |
 | `GET /api/state/build-stats*`, `/final-reviews/{track}`, `/llm-qg/{track}`, `/module-range/{track}`, `/review-coverage`, `/scores/{track}*` | none | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `/api/atlas-jobs*` | `.venv/bin/python -m scripts.lexicon.runner.atlas_job` (`submit`, `status`, `close`, `list`); host load: `GET /api/occupancy` | 404 Not Found | Removed in machinery#3334; nothing reads them |
 
 
 ---
@@ -2498,105 +2499,3 @@ a shared 0.1-second observation interval. It never collects arguments, paths, en
 Malformed command names become `unknown`. Reads never trigger collection or create files.
 Missing state returns an empty list; unreadable state returns `error: "load_samples_unavailable"`.
 See [High-load attribution](https://github.com/agentic-machinery/machinery/blob/main/docs/runbooks/test-slots.md#high-load-attribution) for configuration and limits.
-
----
-
-## Atlas VPS Job Protocol — `/api/atlas-jobs`
-
-Lightweight Monitor facade for the Atlas VPS job execution protocol.
-Wraps `scripts.lexicon.runner.atlas_job` with zero new daemons or external message buses.
-Runbook: [`docs/runbooks/atlas-job-protocol.md`](runbooks/atlas-job-protocol.md).
-
-### `GET /api/atlas-jobs`
-Returns all local journal rows in `batch_state/atlas-jobs/*.json`.
-
-```bash
-curl -s http://localhost:8765/api/atlas-jobs | python3 -m json.tool
-```
-
-### `GET /api/atlas-jobs/health`
-Health check reporting schema version (`atlas-job.v1`), whether the restic sink is blocked (`.restic-sink-blocked`), and the registry directory path.
-
-### `GET /api/atlas-jobs/load[?host=x][&fresh=true]`
-Non-blocking host capacity, system load, memory, disk, and active `atlas-job-*` unit telemetry across canonical hosts (`atlas-runner`, `hramatka`).
-
-- **Cache-Control**: `no-store`. Always returns HTTP 200.
-- **Freshness**: In-process stale-while-revalidate cache (fresh ≤30s, stale ≤300s). Never probes SSH synchronously on the request path.
-- **Query params**:
-  - `host`: Filter to canonical host (`atlas-runner` or `hramatka`). `vps` is normalized to `hramatka`.
-  - `fresh`: When `true`, triggers a non-blocking background probe while immediately returning cached/LKG metrics.
-- **Privacy & Safety**: Never emits IP addresses, raw paths, PIDs, user names, ports, unit logs, or SSH errors. Dead hosts return `{"status": "unavailable", "error": "unreachable"}` without blocking sibling hosts.
-
-Sample response:
-```json
-{
-  "schema": "atlas-jobs-load.v1",
-  "observed_at": "2026-08-17T12:00:00Z",
-  "hosts": {
-    "atlas-runner": {
-      "status": "fresh",
-      "observed_at": "2026-08-17T12:00:00Z",
-      "age_seconds": 1.5,
-      "cpu_count": 4,
-      "loadavg": [0.15, 0.22, 0.18],
-      "mem": {
-        "available_bytes": 8589934592,
-        "total_bytes": 17179869184,
-        "pct": 50.0
-      },
-      "disk": {
-        "available_bytes": 53687091200,
-        "total_bytes": 107374182400,
-        "pct": 50.0
-      },
-      "job_unit": {
-        "active_count": 0,
-        "job_id": null,
-        "state": null
-      }
-    },
-    "hramatka": {
-      "status": "fresh",
-      "observed_at": "2026-08-17T12:00:00Z",
-      "age_seconds": 2.0,
-      "cpu_count": 8,
-      "loadavg": [0.35, 0.40, 0.38],
-      "mem": {
-        "available_bytes": 17179869184,
-        "total_bytes": 34359738368,
-        "pct": 50.0
-      },
-      "disk": {
-        "available_bytes": 107374182400,
-        "total_bytes": 214748364800,
-        "pct": 50.0
-      },
-      "job_unit": {
-        "active_count": 0,
-        "job_id": null,
-        "state": null
-      }
-    }
-  }
-}
-```
-
-### `GET /api/atlas-jobs/results[?host=x][&state=x][&limit=50][&cursor=x]`
-Allowlisted summary of sealed job result receipts (`batch_state/atlas-jobs/*.result.json`).
-Zero SSH, zero journal reconcile.
-
-- **Ordering**: Newest-first sorted by `(closed_at, id)`.
-- **Pagination**: Keyset cursor pagination (`limit` default 50, max 200; `next_cursor` provided when more items exist).
-- **Allowlist**: Every result row contains strictly: `id`, `host`, `kind`, `state`, `closed_at`, `issue`, `denominator`, `delivery`, `pulled`, `targets`, `filled_translation`, `circuit_breaker_tripped`. Never dumps raw receipts.
-
-### `POST /api/atlas-jobs/submit`
-Validates a job plan and submits an `atlas-job-*` systemd service unit to the specified host.
-Body: `{"plan": {...}, "dry_run": false}`.
-
-### `GET /api/atlas-jobs/{job_id}`
-Retrieves job status and reconciles local journal state against host systemd truth.
-Query params: `host` (default `atlas-runner`), `audit` (default `false`).
-
-### `POST /api/atlas-jobs/{job_id}/close`
-Closes a completed or crashed job, captures exit status, pulls mirror artifacts, runs restic backup, and seals a fail-closed result receipt (`.result.json`).
-Body: `{"summary": {...}, "skip_pull": false, "skip_restic": false}`.

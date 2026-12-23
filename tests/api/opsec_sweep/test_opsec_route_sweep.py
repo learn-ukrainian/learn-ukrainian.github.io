@@ -388,8 +388,6 @@ def isolated_fixture(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Isolate
     monkeypatch.setattr(epics_router.audit, "read_cache", lambda max_age_s: None)
     monkeypatch.setattr(epics_router.audit, "schedule_refresh", lambda force=False: dict(_idle_refresh))
     monkeypatch.setattr(epics_router.audit, "read_refresh_state", lambda: dict(_idle_refresh))
-    # NOTE (#7269 step 12c): collect_adr_governance now short-circuits on a
-    # fixture context (ctx.root is not None), so the sweep no longer stubs it.
     # GET /api/knowledge/find reads Git's index of the live repository root;
     # the fixture root has none, so the route takes its typed-503 path.
     monkeypatch.setattr(docs_catalogue, "git", _fixture_catalogue_git)
@@ -796,7 +794,7 @@ def test_route_registry_matches_openapi_and_classifies_every_operation(
     assert find_record.expected_detail == {"code": "CalledProcessError", "message": "request rejected"}
     assert find_record.reason
     assert (
-        route_contracts.contract_for_route("/api/session-streams/v1/health").response_schema_version
+        route_contracts.contract_for_route("/api/session-streams/v1/status/{stream_id}").response_schema_version
         == "session-streams.v3"
     )
     assert route_contracts.contract_for_route("/api/orient").response_schema_version == "orient.v2"
@@ -1354,7 +1352,7 @@ def test_only_retiring_routes_may_leave_the_app_before_their_recipes(
 ) -> None:
     """Defect class: the sweep refuses a release that removed a retiring route, or accepts any other stale recipe."""
     retiring = mutation_recipes.RETIRING_ROUTE_KEYS
-    other = "POST /api/observer/presence"
+    other = "POST /api/telemetry/module-builds"
     assert retiring < set(mutation_recipes.RECIPES) and other not in retiring
     snapshot = tmp_path / "route_snapshot.json"
     monkeypatch.setattr(registry, "ROUTE_SNAPSHOT_PATH", snapshot)
