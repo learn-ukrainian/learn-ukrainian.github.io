@@ -1,5 +1,11 @@
 // Guards the import of history lessons: a lost word, stress mark, link or picture,
 // and a link or map stop that leads nowhere, must stop the import.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { convertPage } from '../../src/trail-post/history/convert';
 import { lessonSchema, validateLesson } from '../../src/trail-post/history/lesson';
@@ -19,6 +25,8 @@ const page = `<!doctype html><html lang="uk"><head><style>
 <section id="words"><h2>Слова</h2><dl><dt id="w1">на́пис</dt><dd>слова на стіні</dd></dl></section>
 </main><script>var a='x';</script></body></html>`;
 
+const OPENING =
+  '<figure><img src="a.jpg" width="9" height="9" alt="А"><figcaption><a href="#gone">А</a></figcaption></figure><section id="s1">';
 const lessonFrom = (html: string) =>
   lessonSchema.parse({
     published: false,
@@ -59,6 +67,8 @@ describe('import of a history lesson', () => {
     ['a source link', 'b=2', 'b=3', 'links'],
     ['a picture description', 'Стіна з літерами', 'Стіна', 'pictures'],
     ['the target of a stop', 'href="#p1"', 'href="#s1"', 'links'],
+    ['the words of a link on the map', 'До розповіді', 'До місць', 'links'],
+    ['the list of contents', '<a href="#map">', '<a href="#words">', 'contents'],
   ] as const)('sees a change of %s', (_, from, to, field) => {
     expect(page).toContain(from);
     const comparison = compareWithApproved(page, lessonFrom(page.replace(from, to)));
@@ -68,6 +78,9 @@ describe('import of a history lesson', () => {
 
   it.each([
     ['an unknown part', '<dl>', '<video></video><dl>', /Unknown part/],
+    ['a film in a picture frame', '<figcaption>', '<video></video><figcaption>', /Unknown part/],
+    ['a dead link under the opening picture', '<section id="s1">', OPENING, /target: gone/],
+    ['a loaded image in a drawing', '<circle class="dot" r="2"/>', '<image/>', /one plain SVG/],
     ['a dead link', 'href="#w1"', 'href="#w9"', /Missing link target: w9/],
     ['an undrawn stop', 'class="stop" data-stop="1"', 'class="stop" data-stop="2"', /Stop not/],
     ['a repeated id', 'id="p1"', 'id="s1"', /Duplicate id: s1/],
@@ -76,4 +89,52 @@ describe('import of a history lesson', () => {
     expect(page).toContain(from);
     expect(() => validateLesson(lessonFrom(page.replace(from, to)))).toThrow(message);
   });
+});
+
+describe('a second import of the same lesson', () => {
+  it('keeps what was set by hand and changes nothing when a picture is not the approved one', async () => {
+    const folder = mkdtempSync(join(tmpdir(), 'history-import-'));
+    try {
+      const render = join(folder, 'draft/render');
+      const saved = join(folder, 'out/wall/lesson.json');
+      mkdirSync(render, { recursive: true });
+      const wall = await sharp({
+        create: { width: 90, height: 60, channels: 3, background: '#888' },
+      })
+        .jpeg()
+        .toBuffer();
+      const files = { 'draft.html': Buffer.from(page), 'wall.jpg': wall };
+      const sum = (data: Buffer) => createHash('sha256').update(data).digest('hex');
+      const sums = Object.entries(files).map(([name, data]) => sum(data) + '  ' + name);
+      writeFileSync(join(render, 'SHA256SUMS'), sums.join('\n') + '\n');
+      for (const [name, data] of Object.entries(files)) writeFileSync(join(render, name), data);
+      const run = (...options: string[]) =>
+        execFileSync(
+          process.execPath,
+          [
+            'src/trail-post/history/import.ts',
+            join(folder, 'draft'),
+            '--slug=wall',
+            '--out=' + join(folder, 'out'),
+            ...options,
+          ],
+          { stdio: 'pipe', timeout: 30_000 },
+        );
+
+      run('--year=-3900', '--era=pine', '--cover=wall');
+      const lesson = JSON.parse(readFileSync(saved, 'utf8'));
+      expect(lesson).toMatchObject({ year: -3900, published: false, cover: { file: 'wall' } });
+      lesson.cover.caption = 'Стіна';
+      writeFileSync(saved, JSON.stringify(lesson));
+      run();
+      expect(JSON.parse(readFileSync(saved, 'utf8'))).toEqual(lesson);
+
+      writeFileSync(join(render, 'wall.jpg'), 'another picture');
+      const before = readFileSync(saved, 'utf8');
+      expect(() => run('--year=5')).toThrow(/Not the approved file: wall.jpg/);
+      expect(readFileSync(saved, 'utf8')).toBe(before);
+    } finally {
+      rmSync(folder, { recursive: true });
+    }
+  }, 60_000);
 });

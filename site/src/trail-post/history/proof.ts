@@ -1,7 +1,7 @@
 // Compares an approved page with the lesson made from it. Nothing may be lost,
 // added or changed: words, stress marks, links, pictures and their descriptions.
-import { parsePage } from './convert.ts';
-import { blocksOf, picturesOf, type LessonData } from './lesson.ts';
+import { navOf, parsePage } from './convert.ts';
+import { blocksOf, GO, picturesOf, type LessonData } from './lesson.ts';
 
 // Controls of the one-file page. The site has its own.
 const CONTROLS = [
@@ -43,7 +43,7 @@ function difference(before: string[], after: string[]) {
 }
 
 // Fields that name things for the program. The reader never sees them as text.
-const SILENT = new Set('type id kind file to mark at n alt views heads'.split(' '));
+const SILENT = new Set('type id kind file to go mark at n alt views heads'.split(' '));
 function visible(value: unknown, key = ''): string[] {
   if (SILENT.has(key)) return [];
   if (typeof value === 'string') return [value];
@@ -62,9 +62,9 @@ export function compareWithApproved(source: string, lesson: LessonData) {
       img.getAttribute('alt'),
     ].join(' | '),
   );
-  // The site draws its own link from a stop to the story, so targets are compared here.
-  const jumps = Array.from(main.querySelectorAll('.key a.jump')).map((a) =>
-    a.getAttribute('href')!,
+  // A stop links to the story from its name or from a link of its own.
+  const jumps = Array.from(main.querySelectorAll('.key a.jump')).map(
+    (a) => (a.closest('.nm') ? GO : a.textContent.trim()) + ' → ' + a.getAttribute('href'),
   );
   const heads = Array.from(main.querySelectorAll('.tlh, .tl-head, .yr.top')).flatMap((el) =>
     Array.from(el.children)
@@ -86,9 +86,13 @@ export function compareWithApproved(source: string, lesson: LessonData) {
   const blocks = blocksOf(lesson);
   const kept = blocks.flatMap((b) => (b.type === 'dates' ? (b.heads ?? []) : []));
   const targets = blocks.flatMap((b) =>
-    b.type === 'map' ? b.stops.flatMap((stop) => (stop.to ? ['#' + stop.to] : [])) : [],
+    b.type === 'map'
+      ? b.stops.flatMap((stop) => (stop.to ? [(stop.go ?? GO) + ' → #' + stop.to] : []))
+      : [],
   );
+  const contents = (nav: LessonData['nav']) => nav.map(({ to, label }) => label + ' → #' + to);
   return {
+    contents: difference(contents(navOf(page)), contents(lesson.nav)),
     words: difference(
       tokens(decode(main.innerHTML)),
       own.flatMap((text) => tokens(decode(text))),

@@ -50,6 +50,9 @@ const converted = convertPage(source);
 const chosen = values.cover && picturesOf(converted).find((p) => p.file === values.cover);
 if (values.cover && !chosen) throw new Error('No such picture: ' + values.cover);
 
+// A cover chosen by hand stays. One that came from the page is refreshed with it.
+const keepCover = before.cover && before.cover.file !== converted.cover?.file;
+
 const result = lessonSchema.safeParse({
   published: before.published ?? false,
   approved: {
@@ -59,7 +62,7 @@ const result = lessonSchema.safeParse({
   year: values.year ? Number(values.year) : before.year,
   era: values.era ?? before.era,
   ...converted,
-  cover: converted.cover ?? (chosen || before.cover),
+  cover: chosen || (keepCover ? before.cover : converted.cover),
   whats_new: before.whats_new,
 });
 if (!result.success) throw new Error(z.prettifyError(result.error));
@@ -69,8 +72,8 @@ const comparison = compareWithApproved(source, { ...lesson, cover: converted.cov
 if (differs(comparison))
   throw new Error('The lesson differs from the approved page: ' + JSON.stringify(comparison));
 
-mkdirSync(target, { recursive: true });
-writeFileSync(file, JSON.stringify(lesson, null, 2) + '\n');
+// Prepare every file first. A wrong picture then leaves the lesson on disk as it was.
+const files: [string, string | Buffer][] = [[file, JSON.stringify(lesson, null, 2) + '\n']];
 const extension = new Map(
   [...source.matchAll(/<img\b[^>]*\ssrc="([^"]+)\.(\w+)"/g)].map(([, name, ext]) => [name, ext]),
 );
@@ -80,13 +83,12 @@ for (const name of new Set(picturesOf(lesson).map((p) => p.file))) {
     ['.webp', 760],
     ['@2x.webp', 1600],
   ] as const) {
-    await image
-      .clone()
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 82 })
-      .toFile(join(target, name + suffix));
+    const resized = image.clone().resize({ width, withoutEnlargement: true });
+    files.push([join(target, name + suffix), await resized.webp({ quality: 82 }).toBuffer()]);
   }
 }
+mkdirSync(target, { recursive: true });
+for (const [path, data] of files) writeFileSync(path, data);
 console.log('Imported ' + file + '. Words, links and pictures equal the approved page.');
 
 // Sentences that the old page kept in its script do not come along. Name them.

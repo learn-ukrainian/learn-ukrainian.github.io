@@ -34,10 +34,19 @@ const html = plain.superRefine((value, ctx) => {
   const bad = badMarkup(value);
   if (bad) ctx.addIssue({ code: 'custom', message: 'Markup not allowed in a lesson: ' + bad });
 });
+// One <svg> with shapes and lettering. Nothing that loads, runs or links.
+const SHAPES = new Set(
+  (
+    'svg g path circle rect line polyline polygon ellipse text tspan textPath title desc defs ' +
+    'marker clipPath mask pattern linearGradient radialGradient stop'
+  ).split(' '),
+);
 const drawing = plain.refine(
   (svg) =>
     /^<svg [\s\S]*<\/svg>$/.test(svg) &&
-    !/<(?:script|style|image|foreignObject|a)\b|\s(?:on\w+|style|(?:xlink:)?href)=/i.test(svg),
+    svg.split('<svg').length === 2 &&
+    [...svg.matchAll(/<\/?([^\s/>]*)/g)].every(([, name]) => SHAPES.has(name)) &&
+    !/\s(?:on\w+|style|(?:xlink:)?href)=/i.test(svg),
   'Expected one plain SVG drawing',
 );
 
@@ -103,6 +112,8 @@ const map = z.object({
         place: html.optional(),
         html: html.optional(),
         to: id.optional(),
+        // The words of the link, when they are not the usual ones.
+        go: plain.optional(),
       }),
     )
     .nonempty(),
@@ -158,6 +169,7 @@ export const lessonSchema = z
     message: 'A published lesson needs its announcement',
   });
 
+export const GO = 'До розповіді';
 export type LessonData = z.infer<typeof lessonSchema>;
 export type Block = LessonData['sections'][number]['blocks'][number];
 export type Row = z.infer<typeof row>;
@@ -205,7 +217,7 @@ export function validateLesson(lesson: LessonData) {
   for (const taken of ids) if (RESERVED.has(taken)) throw new Error('Reserved id: ' + taken);
 
   const wordIds = new Set(words.map((w) => w.id));
-  for (const [, attributes, target] of strings(lesson.sections)
+  for (const [, attributes, target] of strings([lesson.cover, lesson.sections])
     .join('\n')
     .matchAll(/<a\b([^>]*?)href="#([^"]+)"/g)) {
     if (!known.has(target)) throw new Error('Missing link target: ' + target);

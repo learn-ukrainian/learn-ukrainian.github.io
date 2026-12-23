@@ -14,18 +14,17 @@ Run these from `site/`.
 
    ```bash
    node src/trail-post/history/import.ts ../plans/history-drafts/<name> \
-     --slug <slug> --year 1018 --era pine
+     --slug <slug> --year=1018 --era pine
    ```
 
-   If the page has no opening picture, name one from the lesson with `--cover <file>`.
+   Write a year before our era as `--year=-3900`. If the page has no opening picture, name one from the lesson with `--cover <file>`.
 
 3. The import stops, and says where, when a word, stress mark, link or picture would change, when
    the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a
    new part. Never edit the text to make it pass.
 4. The import may end with a list of sentences that the old page kept only in its script. They are
    not on the site. Show the list to the author.
-5. Land `lesson.json`, the pictures and the approved `render/draft.html` together. The tests compare
-   the two again on every run.
+5. Land `lesson.json`, the pictures and the approved `render/draft.html` together.
 
 A lesson starts with `"published": false`. It is then on no page, in no list and in no search. To
 publish it, on the order of the editor in charge, set `published` to `true` and add `whats_new`.

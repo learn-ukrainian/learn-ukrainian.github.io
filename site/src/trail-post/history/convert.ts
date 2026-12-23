@@ -1,7 +1,7 @@
 // Turns an approved lesson page (render/draft.html) into lesson data. It stops at
 // anything it does not know. It never drops a word silently.
-import { Window, type Element, type HTMLElement } from 'happy-dom';
-import type { Block, LessonData, Picture, Row } from './lesson.ts';
+import { Window, type Document, type Element, type HTMLElement } from 'happy-dom';
+import { GO, type Block, type LessonData, type Picture, type Row } from './lesson.ts';
 
 type Part = Row['body'][number];
 
@@ -68,6 +68,15 @@ function picture(el: Element): Picture {
   };
 }
 
+// A picture stands in its frame with its caption. Anything else in there is unknown.
+const FRAME = 'figure, .shot, details, button.photo, img, figcaption, .cap, summary, p';
+function checkFrame(frame: Element) {
+  for (const el of [frame, ...Array.from(frame.querySelectorAll('*'))]) {
+    if (!el.matches(FRAME) && !el.parentElement!.closest('figcaption, .cap, summary, p'))
+      throw unknown(el);
+  }
+}
+
 const isNote = (el: Element) => el.matches('aside, details.note, p.src');
 function note(el: Element): Row['notes'][number] {
   const ref = el.querySelector('.ref') ?? el.querySelector(':scope > summary');
@@ -85,6 +94,7 @@ function read(el: HTMLElement, body: Part[], notes: Row['notes']) {
   if (isNote(el)) notes.push(note(el));
   else if (el.matches('div:not(.shot)')) for (const child of kids(el)) read(child, body, notes);
   else if (el.querySelector('img')) {
+    checkFrame(el);
     const items = Array.from(el.querySelectorAll('img')).map(picture);
     if (last?.type === 'pictures') last.items.push(...items);
     else body.push({ type: 'pictures', items: items as [Picture] });
@@ -285,6 +295,7 @@ function map(
       // Some pages put the sources, not the place, into the small line.
       const after = Boolean(small && small.previousElementSibling === text);
       const to = jump?.getAttribute('href')?.slice(1);
+      const go = jump && !jump.closest('.nm') ? textOf(jump) : GO;
       return {
         mark: li.dataset.stop!,
         ...(mark && has(mark, 'sq') ? { square: true as const } : {}),
@@ -294,6 +305,7 @@ function map(
           ? { html: inline(text) + (after ? '<br><small>' + inline(small!) + '</small>' : '') }
           : {}),
         ...(to ? { to } : {}),
+        ...(go !== GO ? { go } : {}),
       };
     }) as [never],
   };
@@ -316,6 +328,17 @@ function dates(el: Element): Block {
       return { date: textOf(date), ...(h ? { here: h } : {}), ...(w ? { world: w } : {}) };
     }) as [never],
   };
+}
+
+/** The short list of contents in the head of the page. */
+export function navOf(page: Document): LessonData['nav'] {
+  return Array.from(page.querySelectorAll('header nav a')).map((a) => {
+    const target = page.getElementById(a.getAttribute('href')!.slice(1));
+    if (!target) throw unknown(a);
+    // A link to the whole story opens its first section.
+    const first = target.matches('div') ? target.querySelector('section') : null;
+    return { to: (first ?? target).id, label: textOf(a) };
+  });
 }
 
 export function convertPage(source: string) {
@@ -399,9 +422,14 @@ export function convertPage(source: string) {
     for (const child of kids(el)) {
       if (child.matches('.cover')) {
         const figure = child.querySelector('figure');
-        if (figure) cover = picture(figure);
-      } else if (child.matches('figure') && !sections.length) cover = picture(child);
-      else if (child.matches('.story, .tour, .tale, .text, .two')) walk(child);
+        if (figure) {
+          checkFrame(figure);
+          cover = picture(figure);
+        }
+      } else if (child.matches('figure') && !sections.length) {
+        checkFrame(child);
+        cover = picture(child);
+      } else if (child.matches('.story, .tour, .tale, .text, .two')) walk(child);
       else if (child.matches('section')) {
         const title = textOf(child.querySelector(':scope > h2'));
         sections.push({
@@ -421,12 +449,7 @@ export function convertPage(source: string) {
     ...(label ? { label } : {}),
     period: textOf(main.querySelector('.cover .period')),
     ...(cover ? { cover } : {}),
-    nav: Array.from(page.querySelectorAll('header nav a')).map((a) => {
-      const target = page.getElementById(a.getAttribute('href')!.slice(1))!;
-      // A link to the whole story opens its first section.
-      const to = target.matches('div') ? target.querySelector('section') : null;
-      return { to: (to ?? target).id, label: textOf(a) };
-    }),
+    nav: navOf(page),
     sections: sections as LessonData['sections'],
   };
 }
