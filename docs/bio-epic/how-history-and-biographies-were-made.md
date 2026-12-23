@@ -199,6 +199,12 @@ the shared template.
   like any other finding. A finding that repeats across pages goes into the writer brief
   and, where it can be checked mechanically, into the series check.
 
+## How One History Lesson Comes to the Site
+
+The history lessons use the same design as the biographies. An approved lesson page is imported
+into data; the import stops if a word, stress mark, link or picture would change. The steps and the
+shape of the data are in [`site/src/trail-post/history/README.md`](../../site/src/trail-post/history/README.md).
+
 ## Verification Notes
 
 - Every commit SHA above can be verified on `main` with `git cat-file -e <sha>` and
