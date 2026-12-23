@@ -56,8 +56,8 @@ const asks = (text: string) => /\?[\s.?!…]*$/.test(text);
 export function typingReply(value: string, answers: string[]): string {
   const typed = clean(value);
   if (!typed) return 'Type your answer first.';
-  if (/[a-z]/.test(typed)) return 'Those are English letters. Use the keys on this page.';
-  if (/[.,:;?!…]/.test(typed)) return 'Take out the mark inside. A mark goes only at the end of a sentence.';
+  if (/[a-z]/.test(typed)) return 'Those are English letters. The Ukrainian keys are below.';
+  if (/[.,:;?!…]/.test(typed)) return 'There’s a punctuation mark inside your answer.';
   const firstMiss = (answer: string) => {
     const index = [...answer].findIndex((char, i) => char !== typed[i]);
     return index < 0 ? answer.length : index;
@@ -68,14 +68,14 @@ export function typingReply(value: string, answers: string[]): string {
     if (asks(value) === question) return '';
     return question
       ? 'The letters are right. You are asking here, so end with a question mark.'
-      : 'The letters are right. But a question mark asks, and here you are telling. Take it out. You can put a full stop.';
+      : 'The spelling is right, but here you are telling someone something. Leave off the question mark.';
   }
   if (answers.some((answer) => clean(answer).split(' ').slice(1).includes(typed))) {
     return 'That word is right. Now type the whole sentence.';
   }
   const miss = firstMiss(best);
-  if (miss >= best.length) return 'Almost. There is something extra at the end.';
-  if (miss >= typed.length) return 'Good so far. Something is missing at the end.';
+  if (miss >= best.length) return 'There’s something extra at the end.';
+  if (miss >= typed.length) return 'Something is missing at the end.';
   return best[miss] === ' '
     ? 'Almost. Put a space between the two words.'
     : `Not yet. Look at letter ${[...best.slice(0, miss)].filter((char) => char !== ' ').length + 1}.`;

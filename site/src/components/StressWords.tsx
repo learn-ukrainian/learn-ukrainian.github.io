@@ -43,7 +43,7 @@ export default function StressWords({ sounds, instruction }: StressWordsProps) {
     <div className={styles.activityContainer} data-activity="stress-words">
       <div className={styles.activityHeader}>
         <span className={styles.activityIcon}>🎵</span>
-        <span>Find the strong vowel</span>
+        <span>Stressed vowels</span>
       </div>
       {instruction && <p className={styles.instruction}><strong>{instruction}</strong></p>}
       <p>{index + 1} / {sounds.length}</p>
@@ -52,7 +52,7 @@ export default function StressWords({ sounds, instruction }: StressWordsProps) {
       {answered && (
         <>
           <div role="status" data-activity="stress-feedback" className={`${styles.feedback} ${right ? styles.feedbackCorrect : styles.feedbackIncorrect}`} data-correct={right}>
-            {right ? '✓ Correct!' : '✗ Not this one.'} The {place} vowel is strong.
+            {right ? '✓ Correct!' : '✗ Not quite.'} The {place} vowel is stressed.
             <AnswerSound sounds={sound} />
           </div>
           <button type="button" className={styles.submitButton} onClick={() => { setIndex(last ? 0 : index + 1); setPicked(null); }}>

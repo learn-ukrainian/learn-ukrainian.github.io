@@ -108,13 +108,13 @@ export default function Handwriting({ lines, instruction, print, copy }: Handwri
     <div className={activity.activityContainer} data-activity="handwriting">
       <div className={activity.activityHeader}>
         <span className={activity.activityIcon}>✏️</span>
-        <span>{print ? 'Write the printed letters' : 'Write by hand'}</span>
+        <span>{print ? 'Write the printed letters' : 'Joined handwriting'}</span>
       </div>
       {instruction && <p className={activity.instruction}><strong>{instruction}</strong></p>}
       <div className={styles.pads}>{lines.map((text) => <Pad key={text} text={text} print={print} />)}</div>
       {copy && (
         <div className={styles.copy}>
-          <p>Now without help. Copy this word by hand: <b lang="uk">{copy}</b></p>
+          <p>Word to copy — <b lang="uk">{copy}</b></p>
           <Pad text={copy} copy />
         </div>
       )}

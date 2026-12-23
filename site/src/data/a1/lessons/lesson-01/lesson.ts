@@ -51,7 +51,7 @@ export const recordings = {
   futbol: ohoiko('футбо́л', 'football', 'ph-education/'),
   shkola: ohoiko('шко́ла', 'school', 'ph-places/'),
   borshch: ohoiko('борщ', 'borshch', 'ukrainian-national-symbols/'),
-  'ya-tut': ohoiko('Я тут', 'I am here', 'support-ukrainian-military/'),
+  'ya-tut': ohoiko('Я тут', 'I’m here', 'support-ukrainian-military/'),
   pryvit: ohoiko('Приві́т!', 'Hi!', 'ph-essential/'),
   'dobryi-den': ohoiko('До́брий день!', 'Hello! Good afternoon!', 'ph-essential/'),
   'yak-vas-zvaty': ohoiko('Як вас зва́ти?', 'What is your name?', 'ph-essential/'),
@@ -64,7 +64,7 @@ export const recordings = {
   sup: halia('суп', 'soup', 'суп.ogg'),
   kava: halia('ка́ва', 'coffee', 'кава.ogg'),
   moloko: halia('молоко́', 'milk', 'молоко.ogg'),
-  metro: halia('метро́', 'underground', 'метро.ogg'),
+  metro: halia('метро́', 'the underground', 'метро.ogg'),
   teatr: halia('теа́тр', 'theatre', 'театр.ogg'),
   abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
   gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
@@ -85,12 +85,12 @@ export const recordings = {
   kyiv: zhenia('Ки́їв', 'Kyiv', 'Київ.ogg'),
   'you-dobryi-den': svitlana('До́брий день!', 'Hello! (your line)', 'добрий_день.ogg'),
   'you-duzhe-pryiemno': svitlana('Ду́же приє́мно!', 'Nice to meet you! (your line)', 'дуже_приємно.ogg'),
-  'vowel-a': halia('а', 'the vowel A', 'а.ogg'),
-  'vowel-u': halia('у', 'the vowel U', 'у.ogg'),
-  'vowel-i': halia('і', 'the vowel I', 'і.ogg'),
-  'vowel-o': tohaomg('о', 'the vowel O', 'О.wav'),
-  'vowel-e': andriana('е', 'the vowel E', 'е.wav'),
-  'vowel-y': andriana('и', 'the vowel Y', 'и.wav'),
+  'vowel-a': halia('а', 'the vowel highlighted in Andrii', 'а.ogg'),
+  'vowel-u': halia('у', 'the vowel highlighted in Ukraine', 'у.ogg'),
+  'vowel-i': halia('і', 'the vowel highlighted in Ivan', 'і.ogg'),
+  'vowel-o': tohaomg('о', 'the vowel highlighted in Olha', 'О.wav'),
+  'vowel-e': andriana('е', 'the vowel highlighted in Olena', 'е.wav'),
+  'vowel-y': andriana('и', 'the vowel highlighted in Iryna', 'и.wav'),
 } satisfies Record<string, Recording>;
 export type Key = keyof typeof recordings;
 
@@ -168,17 +168,17 @@ const ask = (question: string, options: Option[], sounds: ItemSound[], extra: Ex
 });
 const hear = (key: Key, label: string): Extra => ({ host: { kind: 'audio', url: url(key), label } });
 const readSign = (kind: Parameters<typeof sign>[0], word: string, key: Key, options: Option[]) =>
-  ask('What does the sign say?', options, said(key), { image: { src: sign(kind, word, true), alt: `A sign with the word ${word}` } });
+  ask('What does the sign say?', options, said(key), { image: { src: sign(kind, word, true), alt: `A sign reading ${word}` } });
 const byHand = (word: string, key: Key, others: [Key, string][], alt: string, why: string) =>
-  ask('Which word is it?', [[recordings[key].uk, true, why], ...others.map(([other, reason]): Option => [recordings[other].uk, false, reason])],
+  ask('Which word is written here?', [[recordings[key].uk, true, why], ...others.map(([other, reason]): Option => [recordings[other].uk, false, reason])],
     said(key, ...others.map(([other]) => other)), { image: { src: handwritingImage(word), alt } });
 const firstVowel = (key: Key, answer: string, others: string[], n: number) =>
-  ask('Which vowel comes first?', [answer, ...others].map((vowel): Option =>
-    [vowel, vowel === answer, vowel === answer ? `${recordings[key].uk} begins with ${answer}.` : `${vowel} is not the first vowel here.`]), said(key), hear(key, `name ${n}`));
+  ask('Which vowel starts this name?', [answer, ...others].map((vowel): Option =>
+    [vowel, vowel === answer, vowel === answer ? `${recordings[key].uk} begins with ${answer}.` : `${vowel} isn’t the first vowel here.`]), said(key), hear(key, `name ${n}`));
 const pictured = (key: Key, answer: Parameters<typeof thing>[0], others: Parameters<typeof thing>[0][], n: number) => {
   const names = { juice: 'sik', cheese: 'syr', soup: 'sup', cat: 'kit', whale: 'kyt' } as const;
   const all = [answer, ...others];
-  return ask('Which picture is it?', all.map((name): Option => [name, name === answer, `“${name}” is ${recordings[names[name]].uk}.`]), said(key), {
+  return ask('Which picture matches the word?', all.map((name): Option => [name, name === answer, `“${name}” is ${recordings[names[name]].uk}.`]), said(key), {
     ...hear(key, `word ${n}`), option_media: all.map((name) => ({ kind: 'image', src: thing(name), alt: name })),
   });
 };
@@ -188,19 +188,19 @@ const situation = (question: string, options: [Key, boolean, string][]) =>
 const gap = (sentence: string, answer: 'і' | 'и', key: Key): FillInQuestionProps => ({
   sentence, answer, options: ['і', 'и'], mode: 'orthography', sound: sound(key), explanation: `${recordings[key].uk}: ${recordings[key].en}`,
 });
-const HI = 'Приві́т! is for friends, family and children.';
-const HELLO = 'До́брий день! is polite and fits people you don’t know well.';
-const NAME = 'Мене́ зва́ти … is how you give your own name.';
-const NICE = 'Ду́же приє́мно! comes after you’ve heard a name.';
-const QUESTION = 'Як вас зва́ти? asks for a name.';
+const HI = 'Приві́т! is a casual “hi” for friends and family.';
+const HELLO = 'До́брий день! is a polite daytime greeting.';
+const NAME = 'Your name goes after Мене́ зва́ти …';
+const NICE = 'Ду́же приє́мно! means “Nice to meet you!”';
+const QUESTION = 'Як вас зва́ти? asks the other person’s name.';
 
 export const exercises = {
   signs: [
-    readSign('taxi', 'ТАКСІ', 'taksi', [['a taxi', true, 'ТАКСІ is a taxi.'], ['a tax office', false, 'It starts the same way, but look at the end of the word.'], ['a tattoo', false, 'Look at the letters after ТА.']]),
-    readSign('metro', 'МЕТРО', 'metro', [['an underground train', true, 'МЕТРО is the underground.'], ['a market', false, 'Look at the letters after М.'], ['a parking meter', false, 'Close! But this one takes you across the city.']]),
-    readSign('theatre', 'ТЕАТР', 'teatr', [['a theatre', true, 'ТЕАТР is a theatre.'], ['a tea room', false, 'It starts the same way, but look at the end of the word.'], ['a tyre shop', false, 'Look at the middle of the word.']]),
-    readSign('restaurant', 'РЕСТОРАН', 'restoran', [['a restaurant', true, 'РЕСТОРАН is a restaurant.'], ['a rest room', false, 'It is longer than that. Think of dinner.'], ['a post office', false, 'It only looks as if it starts with an English P.']]),
-    readSign('cafe', 'КАВА', 'kava', [['coffee', true, 'КАВА is coffee.'], ['a cave', false, 'It looks like one. But this sign hangs on a café.'], ['cake', false, 'Something to drink with your cake.']]),
+    readSign('taxi', 'ТАКСІ', 'taksi', [['a taxi', true, 'ТАКСІ means “taxi”.'], ['a tax office', false, 'This sign is for a ride across town.'], ['a tattoo', false, 'The three letters after ТА complete the word for “taxi”.']]),
+    readSign('metro', 'МЕТРО', 'metro', [['an underground train', true, 'МЕТРО is the city’s underground railway.'], ['a market', false, 'Here М starts the five-letter word for “metro”.'], ['a parking meter', false, 'The P shape before the final O is the clue to “metro”.']]),
+    readSign('theatre', 'ТЕАТР', 'teatr', [['a theatre', true, 'ТЕАТР means “theatre”.'], ['a tea room', false, 'The first three letters are only part of “theatre”.'], ['a tyre shop', false, 'This is the word for “theatre” you heard earlier.']]),
+    readSign('restaurant', 'РЕСТОРАН', 'restoran', [['a restaurant', true, 'РЕСТОРАН means “restaurant”.'], ['a rest room', false, 'This is a place to eat.'], ['a post office', false, 'This is the restaurant sign with the P shape.']]),
+    readSign('cafe', 'КАВА', 'kava', [['coffee', true, 'КАВА means “coffee”.'], ['a cave', false, 'This is the word on the café sign.'], ['cake', false, 'The sign names a drink.']]),
   ],
   find: ([
     ['В', 'Б В З в Ь В ф', 'vona'], ['Н', 'Н К н П и Н м', 'ni'], ['Р', 'Я Р п р Ф Р ь', 'restoran'], ['У', 'У Ч у Х й У ц', 'tut'],
@@ -208,19 +208,19 @@ export const exercises = {
     text: row, correctWords: [letter, letter.toLowerCase()], sound: sound(key), instruction: `${letter} ${letter.toLowerCase()}`,
   })),
   handLetters: ([
-    ['т', ['м', 'п'], 'tato', 'A handwritten letter with three legs', 'Three legs by hand: that is т.', ['By hand, м starts with a small hook on the line.', 'By hand, п has two legs.']],
-    ['и', ['у', 'н'], 'syn', 'A handwritten letter that is open at the top', 'It is open at the top and stays on the line: и.', ['By hand, у goes below the line.', 'By hand, н has a bar in the middle.']],
-    ['п', ['л', 'н'], 'pryvit', 'A handwritten letter with an arch', 'An arch with two legs: that is п.', ['By hand, л has a sharp top.', 'By hand, н has a bar in the middle.']],
-    ['д', ['у', 'б'], 'de', 'A handwritten letter with a round part and a loop below the line', 'A round part and a loop below the line: д.', ['By hand, у is open at the top.', 'By hand, б has its tail at the top.']],
-    ['г', ['з', 'ч'], 'hotel', 'A small wavy handwritten letter that stays on the line', 'A small wave on the line: г.', ['By hand, з goes below the line.', 'By hand, ч has a straight back.']],
+    ['т', ['м', 'п'], 'tato', 'A letter with two rounded arches', 'The two arches belong to т.', ['Handwritten м has two sharp peaks.', 'Handwritten п has just one arch.']],
+    ['и', ['у', 'н'], 'syn', 'A letter open at the top and rounded below', 'The curve of и rests on the line.', ['The loop of у dips below the line.', 'A bar joins the two sides of н.']],
+    ['п', ['л', 'н'], 'pryvit', 'A letter with one rounded arch', 'The single arch belongs to п.', ['Handwritten л has a pointed top.', 'A bar joins the two sides of н.']],
+    ['д', ['у', 'б'], 'de', 'An oval with a loop below the line', 'The oval and loop belong to д.', ['Handwritten у is open at the top.', 'The tail of б goes upwards.']],
+    ['г', ['з', 'ч'], 'hotel', 'A small wave resting on the line', 'The little wave is г.', ['The loop of з goes below the line.', 'Handwritten ч has a straight back.']],
   ] as [string, string[], Key, string, string, string[]][]).map(([answer, distractors, key, alt, why, whyNot]) => ({
     emoji: handwritingImage(answer), alt, answer, distractors, optionWhy: [why, ...whyNot], sound: sound(key),
   })),
   handWords: [
-    byHand('мама', 'mama', [['tato', 'та́то has о at the end.'], ['tak', 'так has only three letters.']], 'A handwritten word of four letters, the same two twice', 'The same two letters, twice.'),
-    byHand('тато', 'tato', [['mama', 'By hand, т has three legs. Here the first letter has two sharp tops.'], ['tut', 'тут has only three letters.']], 'A handwritten word of four letters that ends in a round letter', 'It ends in a round о.'),
-    byHand('тут', 'tut', [['tak', 'In так no letter goes below the line.'], ['kit', 'In кіт the middle letter has a dot.']], 'A handwritten word of three letters. The middle letter goes below the line', 'The у in the middle goes below the line.'),
-    byHand('так', 'tak', [['tato', 'та́то has four letters.'], ['tut', 'In тут the middle letter goes below the line.']], 'A handwritten word of three letters. No letter goes below the line', 'Three letters, and к at the end.'),
+    byHand('мама', 'mama', [['tato', 'та́то ends in о.'], ['tak', 'так has only three letters.']], 'Four letters in two identical pairs', 'The same pair of letters appears twice.'),
+    byHand('тато', 'tato', [['mama', 'The first letter has the two rounded arches of т.'], ['tut', 'тут has only three letters.']], 'Four letters ending in a circle', 'The word ends in о.'),
+    byHand('тут', 'tut', [['tak', 'All three letters of так stay on the line.'], ['kit', 'The middle letter of кіт has a dot.']], 'Three letters with a loop below the middle one', 'The loop below the line belongs to у.'),
+    byHand('так', 'tak', [['tato', 'та́то has four letters.'], ['tut', 'The middle letter of тут dips below the line.']], 'Three letters, all on the line', 'The third letter is к.'),
   ],
   write: { letters: ['А а', 'М м', 'Т т', 'О о', 'У у', 'К к', 'мама', 'тато', 'так'], copy: 'так', sounds: cards('mama', 'tato', 'tak') },
   watchVowels: vowels.map(({ letter }) => ({ video: `https://www.youtube.com/watch?v=${videoOf(letter)}`, letter: `${letter} ${letter.toLowerCase()}` })),
@@ -248,10 +248,10 @@ export const exercises = {
     sounds: byText('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno'),
   },
   situations: [
-    situation('A good friend is at the door.', [['pryvit', true, HI], ['dobryi-den', false, HELLO], ['mene-zvaty', false, NAME]]),
-    situation('The pharmacist looks up as you come in.', [['dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
-    situation(`Somebody asks: **${recordings['yak-vas-zvaty'].uk}**`, [['mene-zvaty', true, NAME], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
-    situation('Somebody has just told you their name.', [['duzhe-pryiemno', true, NICE], ['yak-vas-zvaty', false, QUESTION], ['pryvit', false, HI]]),
+    situation('You greet a close friend at the door.', [['pryvit', true, HI], ['dobryi-den', false, HELLO], ['mene-zvaty', false, NAME]]),
+    situation('It’s noon. You walk into a pharmacy.', [['dobryi-den', true, HELLO], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
+    situation(`Someone asks you **${recordings['yak-vas-zvaty'].uk}**`, [['mene-zvaty', true, NAME], ['pryvit', false, HI], ['duzhe-pryiemno', false, NICE]]),
+    situation('Someone has just told you their name.', [['duzhe-pryiemno', true, NICE], ['yak-vas-zvaty', false, QUESTION], ['pryvit', false, HI]]),
   ],
   talk: ([
     ['Anna', 'dobryi-den'], ['You', 'you-dobryi-den'], ['Anna', 'yak-vas-zvaty'], ['You', 'mene-zvaty'], ['Anna', 'duzhe-pryiemno'], ['You', 'you-duzhe-pryiemno'],
@@ -261,7 +261,7 @@ export const exercises = {
   order: {
     items: (['mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'yak-vas-zvaty'] as const).map((key) => recordings[key].uk),
     correct_order: [1, 3, 0, 2],
-    explanation: 'First the greeting, then the question, the name and “Nice to meet you!”',
+    explanation: 'The greeting comes first, then the question, the name and “Nice to meet you!”',
     sounds: byText('mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'yak-vas-zvaty'),
   },
   sort: (() => {
@@ -274,11 +274,11 @@ export const exercises = {
     };
   })(),
   check: [
-    ask('Which word means “cat”?', [['кіт', true, 'кіт has і in the middle.'], ['кит', false, 'кит is a whale.'], ['сік', false, 'сік is juice.']], said('kit', 'kyt', 'sik')),
-    ask('Which vowel is missing in **с_р**?', [['и', true, 'сир is cheese.'], ['і', false, 'With і you’d hear the vowel of сік.'], ['у', false, 'With у you’d hear the vowel of суп.']], said('syr'), hear('syr', 'question 2')),
-    ask('Which vowel is strong in **вода**?', [['the first', false, 'ма́ма is strong at the start. This word is not.'], ['the second', true, 'вода́ is strong at the end.']], said('voda'), hear('voda', 'question 3')),
-    ask('Which word is it?', [['та́то', true, 'It ends in a round о.'], ['ма́ма', false, 'By hand, т has three legs.'], ['так', false, 'так has only three letters.']], said('tato', 'mama', 'tak'), { image: { src: handwritingImage('тато'), alt: 'A handwritten word of four letters that ends in a round letter' } }),
-    ask('What do you answer?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, HI], ['Так.', false, 'так means “yes”, and this question asks for a name.']], said('mene-zvaty', 'pryvit', 'tak'), hear('yak-vas-zvaty', 'question 5')),
+    ask('Which word means “cat”?', [['кіт', true, 'кіт has і in the middle.'], ['кит', false, 'кит means “whale”.'], ['сік', false, 'сік means “juice”.']], said('kit', 'kyt', 'sik')),
+    ask('Which vowel is missing in **с_р**?', [['и', true, 'сир means “cheese”.'], ['і', false, 'The vowel і appears in сік, “juice”.'], ['у', false, 'The vowel у appears in суп, “soup”.']], said('syr'), hear('syr', 'question 2')),
+    ask('Which vowel carries the stress in **вода**?', [['the first', false, 'The first vowel carries the stress in ма́ма. Here it’s the second.'], ['the second', true, 'In вода́ the second vowel has the stress mark.']], said('voda'), hear('voda', 'question 3')),
+    ask('Which word is written here?', [['та́то', true, 'The word ends in о.'], ['ма́ма', false, 'The first letter has the two arches of т.'], ['так', false, 'так has only three letters.']], said('tato', 'mama', 'tak'), { image: { src: handwritingImage('тато'), alt: 'Four letters ending in a circle' } }),
+    ask('How would you reply?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, HI], ['Так.', false, 'так means “yes”. The question asks for your name.']], said('mene-zvaty', 'pryvit', 'tak'), hear('yak-vas-zvaty', 'question 5')),
   ],
 };
 /** The 13 letters of the typing exercise, in the order of a Ukrainian keyboard. */
