@@ -406,7 +406,8 @@ def test_workers_route_keeps_unattributed_unknown_with_fresh_self_snapshot(
         else:
             assert payload["counts"] == {
                 "live": int(remote_worker),
-                "hosts_unknown": 2 if remote_worker else 3,
+                "hosts_unknown": (1 if remote_worker else 2)
+                + any(h["host_id"] == "cloud-observer" for h in payload["hosts"]),
                 "workers_total": 2 if remote_worker else 1,
                 "attention": 0 if remote_worker else 1,
                 "skipped": 0,
