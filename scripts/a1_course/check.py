@@ -15,11 +15,14 @@ from types import ModuleType
 
 from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
+from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
+from scripts.a1_course.sound import listen, sound_doubts, sound_faults
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
 
 ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT / "site"
 PAGE = re.compile(r"a1-lesson-(\d+)")
 RECEIPT = "lesson-{:02d}/receipt.json"
 
@@ -35,7 +38,7 @@ def find_lessons(dist: Path, data: Path) -> dict[int, list[Path]]:
 
 
 def check_lesson(
-    number: int, pages: list[Path], course: ModuleType, receipts: Path, write: bool = False
+    number: int, pages: list[Path], course: ModuleType, dist: Path, data: Path, receipts: Path, write: bool = False
 ) -> list[Fault]:
     row = next((row for row in course.table("lessons.tsv") if row["lesson"] == number), None)
     if row is None:
@@ -47,17 +50,22 @@ def check_lesson(
     if write:
         if receipt.get("ukrainian", {}).get("sha256") != digest(page):
             receipt["ukrainian"] = ask_dictionaries(page)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            text = json.dumps(receipt, ensure_ascii=False, indent=1)
-            text = re.sub(r"\{[^{}]*\}", lambda row: re.sub(r"\s*\n\s*", " ", row[0]), text)  # one line for each word
-            path.write_text(text + "\n", encoding="utf-8")
-        for doubt in doubts(page, receipt["ukrainian"], table):
+        lesson_data = data / f"lesson-{number:02d}/lesson.ts"
+        receipt["sound"] = listen(page, dist, lesson_data, SITE, receipt.get("sound", {}))
+        receipt["links"] = ask_links(page, receipt.get("links", {}))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(receipt, ensure_ascii=False, indent=1)
+        text = re.sub(r"\{[^{}]*\}", lambda row: re.sub(r"\s*\n\s*", " ", row[0]), text)  # one line for each word
+        path.write_text(text + "\n", encoding="utf-8")
+        for doubt in [*doubts(page, receipt["ukrainian"], table), *sound_doubts(receipt["sound"])]:
             print(f"lesson {number}: for a person: {doubt}")
     return [
         *course_faults(page, row, table, course.LETTERS),
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
+        *sound_faults(page, dist, receipt.get("sound", {})),
+        *link_faults(page, receipt.get("links", {})),
     ]
 
 
@@ -70,7 +78,8 @@ def main(argv: list[str] | None = None) -> int:
         "  .venv/bin/python -m scripts.a1_course.check 1 2 --dist site/dist\n"
         "  .venv/bin/python -m scripts.a1_course.check 1 --receipts\n"
         "Outputs: one line for each fault on stdout (lesson, place, reason). With --receipts it also asks the\n"
-        "local dictionaries about new or changed Ukrainian and writes lesson-NN/receipt.json in plans/a1-course/lessons.\n"
+        "local dictionaries about new or changed Ukrainian, measures and listens to new recordings on this machine and\n"
+        "opens every link; it writes lesson-NN/receipt.json in plans/a1-course/lessons.\n"
         "Exit codes: 0 no fault, 1 at least one fault, 2 wrong use or no built site.\n"
         "Related: plans/a1-course/README.md, issue #14360",
     )
@@ -78,7 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dist", type=Path, default=ROOT / "site/dist", help="the built site (default: site/dist)")
     parser.add_argument("--data", type=Path, default=ROOT / "site/src/data/a1/lessons", help=argparse.SUPPRESS)
     parser.add_argument(
-        "--receipts", action="store_true", help="renew missing and old receipts (needs the dictionaries)"
+        "--receipts",
+        action="store_true",
+        help="renew missing and old receipts (needs the dictionaries, the network and time)",
     )
     parser.add_argument("--receipt-dir", type=Path, default=COURSE / "lessons", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
@@ -94,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
     faults = [
         fault
         for number, pages in chosen.items()
-        for fault in check_lesson(number, pages, course, args.receipt_dir, args.receipts)
+        for fault in check_lesson(number, pages, course, args.dist, args.data, args.receipt_dir, args.receipts)
     ]
     for fault in faults:
         print(fault)
