@@ -78,6 +78,7 @@ lesson_schema_drift() {
   .venv/bin/python scripts/build/generate_lesson_schema.py && git diff --exit-code docs/lesson-schema.yaml
 }
 check "Lesson schema drift" lesson_schema_drift
+check "Lesson text" .venv/bin/python scripts/audit/check_lesson_text.py --changed-vs-base origin/main
 check "MDX source parity" .venv/bin/python scripts/audit/check_mdx_source_parity.py --changed-vs-base origin/main
 check "MDX forward parity" .venv/bin/python scripts/audit/check_mdx_forward_parity.py --changed-vs-base origin/main
 check "Teacher cloze content" .venv/bin/python scripts/audit/check_teacher_cloze_content.py
