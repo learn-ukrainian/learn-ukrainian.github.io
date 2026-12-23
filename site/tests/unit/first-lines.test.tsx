@@ -41,14 +41,22 @@ describe('the card of one line', () => {
     const translated = card('shchastia').querySelector('figcaption')!.textContent;
     expect(translated).toContain('Григорій Сковорода · «Сад божественних пісень (пісня 21)» · XVIII століття');
     expect(translated).toContain('Валерій Шевчук');
-    expect(card('ridna-mova').querySelector('figcaption')!.textContent).toMatch(/»$/);
+    const line = firstLines.find(({ id }) => id === 'ridna-mova') as FirstLineRecord;
+    const { year } = line;
+    expect(card('ridna-mova').querySelector('figcaption')!.textContent).toMatch(/» · 1911$/);
+    line.year = null;
+    try {
+      expect(card('ridna-mova').querySelector('figcaption')!.textContent).toMatch(/»$/);
+    } finally {
+      line.year = year;
+    }
   });
 
   it('keeps the situation closed until the learner opens it', () => {
     const about = card('de-vona').querySelector('details')!;
     expect(about.hasAttribute('open')).toBe(false);
-    expect(about.textContent).toContain('he stays near her');
-    expect(about.textContent).toContain('«і»');
+    expect(about.textContent).toContain('reads her glances as replies');
+    expect(about.textContent).toContain('«і»: too; the whole line means "wherever she is, I am there too".');
   });
 
   it('shows a play button only for a real recording', () => {
