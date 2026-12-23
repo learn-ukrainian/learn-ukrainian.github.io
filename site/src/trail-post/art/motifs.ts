@@ -138,6 +138,7 @@ export function buildOrnamentSpriteMarkup(ids: readonly A1OrnamentId[]): string 
   const symbols = unique
     .map((id) => {
       const viewBox = /viewBox="([^"]+)"/.exec(markFile(id))?.[1];
+      if (!viewBox) throw new TrailPostMotifError(`The drawing of the mark ${id} has no viewBox.`);
       return `<symbol id="${getOrnamentSymbolId(id)}" viewBox="${viewBox}">${getOrnamentInnerMarkup(id)}</symbol>`;
     })
     .join('');

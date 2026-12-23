@@ -28,8 +28,8 @@ museum photograph is copied or traced. Never present a drawing as evidence.
 
 `art/register.json` lists them all: subject, English description, museum object,
 place, source link and licence. `marks` are small signs, `scenes` have one
-drawing for day and one for night, and `studies` are kept with their record but
-never shown (the Crimean Tatar Örnek flower).
+drawing for day, one for night and a note where they fit, and `studies` are kept
+with their record but never shown (the Crimean Tatar Örnek flower).
 
 - A mark: name it in the `marks` of TrailPostShell, then use `<Band mark="oak" beat={5} />`
   or `<use href="#tp-m-oak" />`.
@@ -38,7 +38,8 @@ never shown (the Crimean Tatar Örnek flower).
   first view. An empty `alt` is right when the text beside it says the same.
 
 A page carries only the marks it names and loads only the scene it shows. For a
-new drawing, add the SVG and its entry. `tests/unit/trail-post-art.test.ts` fails
+new drawing, add the SVG and its entry: a mark in `art/`, the two files of a scene
+in `art/scenes/`. `tests/unit/trail-post-art.test.ts` fails
 for a drawing without a full entry, a scene without its night, and an SVG with a
 script or an outside address.
 

@@ -687,7 +687,8 @@
           "url": "https://honchar.org.ua/collections/detail/1695"
         }
       ],
-      "licence": "CC BY-SA 4.0"
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of A1."
     },
     "songbook": {
       "subject": "Open songbook",
@@ -706,7 +707,178 @@
           "url": "https://museum.kh.ua/kolektsiia/tk-4041/"
         }
       ],
-      "licence": "CC BY-SA 4.0"
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of the biographies."
+    },
+    "cloth-end": {
+      "subject": "Embroidered towel with birds and a flowering tree",
+      "day": {
+        "file": "scenes/cloth-end-day.svg",
+        "description": "The fringed end of a towel hangs on a green wall. Two red stitched birds stand beside a flowering tree in a pot."
+      },
+      "night": {
+        "file": "scenes/cloth-end-night.svg",
+        "description": "The same embroidered towel hangs on a dark blue wall."
+      },
+      "sources": [
+        {
+          "object": "Embroidered towels with paired birds and a flowering tree, article in Demiurge, fig. 2",
+          "place": "Poltava region",
+          "url": "https://demiurge.knukim.edu.ua/article/download/300936/293331#page=7"
+        },
+        {
+          "object": "Embroidered towel, early 20th century, Sumtsov Kharkiv Historical Museum, Tk-106",
+          "place": "Sloboda Ukraine, Kharkiv Governorate",
+          "url": "https://museum.kh.ua/kolektsiia/tk-106/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of A2."
+    },
+    "painted-window": {
+      "subject": "Painted bird among flowers",
+      "day": {
+        "file": "scenes/painted-window-day.svg",
+        "description": "A blue and pink bird with a long tail sits among red and blue flowers on a cream ground."
+      },
+      "night": {
+        "file": "scenes/painted-window-night.svg",
+        "description": "A pale blue bird with a long tail sits among bright flowers on a black ground."
+      },
+      "sources": [
+        {
+          "object": "Petrykivka painting, UNESCO nomination file, p. 2",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://ich.unesco.org/doc/src/18937-EN.pdf#page=2"
+        },
+        {
+          "object": "Copies of house paintings by Yevheniia Evenbakh, 1913",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://petrykivka.org/exhibitions/evenbakh-petrykivka-1913/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of B1."
+    },
+    "pin-table": {
+      "subject": "Pin-written eggs and a dish of wax",
+      "day": {
+        "file": "scenes/pin-table-day.svg",
+        "description": "A red and a green decorated egg lie on paper beside a dish of yellow wax with a pin in it."
+      },
+      "night": {
+        "file": "scenes/pin-table-night.svg",
+        "description": "The red and the green egg and the dish of wax lie on a dark red cloth in a blue room."
+      },
+      "sources": [
+        {
+          "object": "Pin-written decorated egg, 1928, in Halyna Ivashkiv’s study, pp. 76–77",
+          "place": "Lukavytsia, Lemko region",
+          "url": "https://mist.mari.kyiv.ua/article/download/337898/327611#page=4"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of B2."
+    },
+    "carved-box": {
+      "subject": "Carved round box",
+      "day": {
+        "file": "scenes/carved-box-day.svg",
+        "description": "A round wooden box with carved yellow squares stands on a green table. Two carved tiles lie beside it."
+      },
+      "night": {
+        "file": "scenes/carved-box-night.svg",
+        "description": "The same carved box and its two tiles stand on a dark blue table."
+      },
+      "sources": [
+        {
+          "object": "Carved small barrel by Mykola Shkribliak, Ivano-Frankivsk Museum of Local History",
+          "place": "Hutsul region",
+          "url": "https://museum.mincult.gov.ua/en/collections/baryltse"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of C1."
+    },
+    "register": {
+      "subject": "Open record book",
+      "day": {
+        "file": "scenes/register-day.svg",
+        "description": "An open book with a stepped red diamond on the right page and a pencil beside it, on a green table."
+      },
+      "night": {
+        "file": "scenes/register-night.svg",
+        "description": "The same open book with its stepped diamond lies on a dark blue table."
+      },
+      "sources": [
+        {
+          "object": "Counted embroidery, History of Decorative Art of Ukraine, pp. 20–21",
+          "place": "Polissia",
+          "url": "https://www.etnolog.org.ua/pdf/stories/monografiji/2009/ist.dek.myst.pdf#page=20"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of history, on the overview only. Quiet pages carry no drawing."
+    },
+    "leafbook": {
+      "subject": "Open book with a leaf bookplate",
+      "day": {
+        "file": "scenes/leafbook-day.svg",
+        "description": "An open book with a pink four-lobed leaf in a diamond on the right page and a pencil beside it, on a green table."
+      },
+      "night": {
+        "file": "scenes/leafbook-night.svg",
+        "description": "The same open book with its pink leaf lies on a dark blue table."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg with pink four-lobed leaves, 1907, EP 60247, in Halyna Ivashkiv’s study, p. 1281",
+          "place": "Volyn",
+          "url": "https://nz.lviv.ua/archiv/2024-5/24.pdf"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of literature."
+    },
+    "kitchen": {
+      "subject": "Jug and decorated eggs by a tiled stove",
+      "day": {
+        "file": "scenes/kitchen-day.svg",
+        "description": "A painted jug and three decorated eggs stand on a table before cream stove tiles with stars, leaves and acorns."
+      },
+      "night": {
+        "file": "scenes/kitchen-night.svg",
+        "description": "The same jug and eggs stand before dark green stove tiles."
+      },
+      "sources": [
+        {
+          "object": "Stove tile by Oleksa Bakhmatiuk, second half of the 19th century, Sheptytsky National Museum in Lviv",
+          "place": "Kosiv",
+          "url": "https://museum.mincult.gov.ua/collections/kakhlya-15888"
+        },
+        {
+          "object": "Pin-written decorated egg, 1913, in Halyna Ivashkiv’s study, pp. 75–77",
+          "place": "Bitlia, Boiko region",
+          "url": "https://mist.mari.kyiv.ua/article/download/337898/327611#page=4"
+        },
+        {
+          "object": "Decorated egg by L. I. Ostapchenko, 1995, after a catalogue of Poltava patterns, Central Ukrainian Regional Museum",
+          "place": "Onufriivka, Kirovohrad region; pattern from the Poltava region",
+          "url": "https://museum.mincult.gov.ua/collections/pysanka-148208"
+        },
+        {
+          "object": "Decorated egg “Windmills”, 1960s, Ivan Honchar Museum, NDF-2714, record 1083",
+          "place": "Novyi Dorohyn, Zhytomyr region",
+          "url": "https://honchar.org.ua/collections/detail/1083"
+        },
+        {
+          "object": "“Hutsul” kilim, 1970s, Volyn Regional Museum",
+          "place": "Place of making not recorded",
+          "url": "https://museum.mincult.gov.ua/collections/kylym-34518"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of folk culture."
     }
   },
   "studies": {
