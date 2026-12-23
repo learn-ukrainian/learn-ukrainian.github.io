@@ -1,7 +1,7 @@
 # Plan: Situations, Two lives, Dojo to lab
 
-Proposal: PR #14246, which holds three separate ideas. Approved to be built on 2026-12-23; corrected that day for the
-new A1+ course.
+Proposal: PR #14246, which holds three separate ideas. Approved to be built on 2026-12-23. Corrected that day for the
+new A1+ course, and again after advice from GPT 6.3 Astra and Gemini 4 Neon.
 
 **Result: none of the three conversations fits A1+ as written. With the wording below, all three do: «Кава» from
 lesson 35, «Лікар» from lesson 54, «Де зупинка?» from lesson 87.** Dojo to lab stays one small KubeDojo PR. Two lives
@@ -9,12 +9,12 @@ waits.
 
 ## 1. What the learner gets
 
-**Situations.** The learner sees a picture of a week with work bags on Monday and Thursday. The receptionist asks:
+**Situations.** The learner sees a picture of a week with work bags on Monday and Thursday. The receptionist says:
 
-> — Добрий день! У понеділок о дев’ятій можна?
+> — Добрий день! У понеділок о дев’ятій є час. Можете?
 
-The learner taps one of two full replies, «У середу можна?» or «У четвер можна?». Thursday clashes with the picture, so
-«У четвер я працюю.» appears and the learner tries again. Wednesday moves the conversation on.
+The learner taps one of two full replies, «А в середу можна?» or «А в четвер можна?». Thursday clashes with the picture,
+so «У четвер я працюю.» appears and the learner tries again. Wednesday moves the conversation on.
 
 There is no English inside a situation: not in the text, the buttons, the picture descriptions or the messages for
 screen readers.
@@ -32,28 +32,42 @@ Every word form of all six versions was checked, by the script described in
 
 | Conversation | As written | What blocks it | Change | Then fits from |
 | --- | --- | --- | --- | ---: |
-| Кава | never | «карткою», «готівкою», «із собою»: this case is not taught. «Маленьку каву», «велику каву» come only at 90 | Order milk or no milk; name size and payment in the dictionary form, as the lesson 35 notes do for payment | **35** |
-| Лікар | never | «Записано» only | «Гаразд.» | **54** |
-| Де зупинка? | never | «направо», «наліво», «дістатися» are not in the list; «до готелю», «біля вокзалу», «автобуса» need a case that is not taught | «праворуч», «ліворуч»; «Де готель?»; answer the second question with a side | **87** |
+| Кава | never | «карткою», «готівкою», «із собою»: this case is not taught. «Маленьку каву», «велику каву» come only at 90 | The customer orders first; milk or no milk; «Картка чи готівка?», as in the lesson 35 notes; no question about size | **35** |
+| Лікар | never | «Записано» only | «Гаразд.»; the receptionist offers a time and the caller repeats it | **54** |
+| Де зупинка? | never | «направо», «наліво», «дістатися» are not in the list; «до готелю», «біля вокзалу», «автобуса» need a case that is not taught | «праворуч», «ліворуч»; «Вибачте, де тут готель?»; answer the second question with a side | **87** |
 
 **New wording**
 
 | Кава (35) | Лікар (54) | Де зупинка? (87) |
 | --- | --- | --- |
-| — Добрий день! Що ви п’єте? | — Добрий день! У понеділок о дев’ятій можна? | — Добрий день! Де готель? |
-| — Каву з молоком, будь ласка. / Каву без молока, будь ласка. | — Добрий день! Я працюю. У середу можна? / У четвер можна? | — Добрий день! Ідіть прямо, потім ліворуч. / … потім праворуч. |
-| — Велика чи маленька? | — У середу о другій є час. | — А де зупинка? |
-| — Маленька, будь ласка. / Велика, будь ласка. | — У середу о першій. Дякую! / У середу о другій. Дякую! | — Ліворуч. / Праворуч. |
+| — Добрий день! | — Добрий день! У понеділок о дев’ятій є час. Можете? | — Добрий день! Вибачте, де тут готель? |
+| — Добрий день! Каву, будь ласка. | — Добрий день! У понеділок я працюю. А в середу можна? / А в четвер можна? | — Добрий день! Ідіть прямо, потім ліворуч. / … потім праворуч. |
+| — З молоком чи без молока? | — Можна. У середу о другій. | — А де зупинка? |
+| — З молоком, будь ласка. / Без молока, будь ласка. | — Так, у середу о другій. Дякую! / Так, у середу о першій. Дякую! | — Ліворуч. / Праворуч. |
 | — Картка чи готівка? | — Гаразд. До побачення! | — Дякую! До побачення! |
 | — Картка. / Готівка. | | |
-| — Ось, будь ласка. До побачення! | | |
+| — Ось, будь ласка. | | |
+| — Дякую! До побачення! | | |
 
-The reminders after a wrong reply follow the same pattern: «Так, праворуч.», «Ні, ліворуч вокзал.»
+The Thursday version of «Лікар» mirrors this one, with «о першій».
+
+**After a wrong reply** the learner sees a short reminder and tries again: «О другій.» for the wrong time, «Ні, ліворуч —
+вокзал.» or «Ні, праворуч — готель.» for the wrong side. The page shows it beside the map, outside the speech bubbles: a
+stranger who asks the way does not correct the answer.
+
+**Where the advisers differ**
+
+| Point | Astra | Neon | Decision |
+| --- | --- | --- | --- |
+| Size of the cup | wait for 90 | «Велику чи маленьку?» as a phrase at 35 | Wait for 90. The adjective form is taught there. |
+| Payment | «Картка чи готівка?», to understand only | «Карткою чи готівкою?» | «Картка чи готівка?». The lesson 35 notes teach it. |
+| «Лікар», the ending | «Гаразд. До побачення!» | «Добре, чекаємо на вас!» (59) | «Гаразд.» Then it opens at 54. |
 
 - **«Де зупинка?» can open earlier.** «Готель» (87) and «вокзал» (84) hold it back. With two places taught before lesson
   79, it opens at 79, where «зупинка» is taught.
 - «Картка» and «готівка» are words to understand in A1+, not to use. Tapping a reply asks for understanding only.
-- The new wording is mine. Astra wrote the original and should edit it; Neon reviews it.
+- The map must show the crossing and the way the learner faces.
+- The wording follows the advice, but nobody has reviewed the result yet.
 
 ## 3. What must change before building
 

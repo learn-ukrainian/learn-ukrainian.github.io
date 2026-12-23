@@ -1,137 +1,133 @@
 # Plan: The first true line
 
-Proposal: PR #14243. **First of the four ideas.** Approved to be built on 2026-12-23 and corrected that day for the
-new A1+ course (114 lessons in 14 units, word list in PR #14263).
+Proposal: PR #14243. **First of the four ideas.** Approved to be built on 2026-12-23. Corrected that day twice: for the
+new A1+ course (114 lessons in 14 units, word list in PR #14263), and after advice from GPT 6.3 Astra and Gemini 4 Neon.
 
-**Result: 27 real lines fit A1+, at least one in every unit, from lesson 4 on.** Of the 17 A1 lines in the proposal,
-12 fit and 5 do not. 15 lines are new. All 27 still need a Ukrainian review and a person's approval.
+**Result: 26 real lines, from lesson 4 to lesson 112.** 23 of the 27 lines measured before stay and four go. Three
+are new. The lines still need a Ukrainian review and a person's approval. Until then nothing is shown.
 
 ## 1. What the learner gets
 
-At the end of an A1+ lesson, after the last exercise, one real line by a Ukrainian writer:
+After a lesson that has earned it, one real line by a Ukrainian writer:
 
 > **А Дніпро — це наш батько.**
-> Богдан Лепкий · «З-під Полтави до Бендер»
+> Богдан Лепкий · «З-під Полтави до Бендер» · 1955
 
-Nothing is simplified and nothing is graded. Every word and every ending has been taught, so the line needs no
-translation. A lesson without a good line shows none.
+They can open one short sentence about who speaks and when, and turn on the stress marks. There is no quiz and no
+score. We do not promise that they know every word, because a familiar word can mean something else in a line. Where it does, a
+note says so. All lines also stand on one shelf, in the order of the lessons.
 
-## 2. Which lines fit, and from which lesson
+## 2. The lines, and what the advisers said
 
-"Lesson" is the first lesson after which every word **form** is taught, not only the dictionary word.
+One line for a lesson at most. A second line for the same lesson moves to a later one. **A unit without a good line gets
+none.** Units are not a list to fill.
 
-**From the proposal: 12 fit**
+| Lesson | Line | Writer | Before | Astra | Neon | Decision |
+| ---: | --- | --- | ---: | --- | --- | --- |
+| 4 | Я тут. | Ліна Костенко | new | add, 4 | no line in unit 1 | A whole answer in plain speech, from the scene of lesson 62. **Overrules Neon.** |
+| 11 | А звідки ти? | Ігор Калинець | 11 | keep | keep | Lesson 11 teaches this question. |
+| 17 | Де вона — там і я. | Михайло Коцюбинський | 4 | teach the construction first | late A1+ or A2 | Moved. The notes of lesson 3 have «Там, де Іван.» and lesson 10 has «теж», so only «і» needs a note. **Earlier than Neon asks.** |
+| 19 | А Дніпро — це наш батько. | Богдан Лепкий | 19 | keep | keep | The situation shows the river. |
+| 25 | Моя бабусю, старша моя мамо! | Ліна Костенко | 25 | explain | keep | A note says that both names are for one person. |
+| 26 | Моє село, ти ще спокійне? | Богдан-Ігор Антонич | new | – | add, 25 | Lesson 25 has a line already, so it stands at 26. |
+| 36 | Разом всі їдять і п'ють. | Олександр Олесь | new | – | add, 32 | Its words fit from 32. It stands at 36, the review lesson about lunch with friends. |
+| 45 | Росте Антонич, і росте трава, […] | Богдан-Ігор Антонич | 45 | keep | mark the cut | Marked as an excerpt; a note says who Antonych is. |
+| 49 | […] Мати спить і дитина маленька. | Леся Українка | 49 | show both asleep | correct the title | The title is «Місячна легенда». The situation says that both are asleep. |
+| 56 | Наша пісня ще живе! | Іван Франко | 56 | keep | keep | A note: people still sing it. |
+| 60 | Мабуть, мій дім не тут. | Богдан-Ігор Антонич | 60 | keep | keep | The situation gives the night and the stars. |
+| 62 | Іду, іду, чекай мене в саду! | Ліна Костенко | 62 | explain | keep, with a note | «Чекай мене» and «чекай на мене» are both correct; the note says so. |
+| 65 | І були три брати. | Нестор Літописець | 65 | keep | keep | A note: «були» is "there were" here. |
+| 66 | Чудова українська ніч. | Валер’ян Підмогильний | 65 | keep | keep | Moved by one lesson: 65 has a line already. |
+| 70 | Я люблю осінь. | Ольга Кобилянська | 70 | keep | keep | Everyday Ukrainian. |
+| 74 | Мамо, іде вже зима, […] | Леся Українка | 70 | keep the comma | mark the cut | Marked, with its comma. Moved: 70 has a line already. |
+| 80 | Рідна мова в рідній школі! | Олександр Олесь | 80 | keep | keep | No year: we found no source for one. |
+| 86 | Швидко, швидко летить поїзд! | Леся Українка | 86 | keep | keep | A note: «летить» is "goes very fast". |
+| 91 | Земля — мати, вона нас любить... | Борис Грінченко | 91 | keep | keep | A note: the soil, not the planet. |
+| 93 | І буде правда на землі. | Тарас Шевченко | 91 | explain «правда» | explain «правда», name the poem | Both done. Moved: 91 has a line already. |
+| 94 | Моє старе пальто, скажи про все. | Василь Стус | 94 | explain | keep | The situation names the ten hard years. |
+| 98 | Дніпро — дорога срібна. | Ліна Костенко | 98 | keep | stress on доро́га | The stress of a homograph always shows. |
+| 102 | Фортеця спить, і сни її сумні. | Ліна Костенко | 102 | keep | keep | The situation names the lost battle. |
+| 109 | Щастя, а де ти живеш? | Григорій Сковорода | 109 | keep, name Shevchuk | wait for the translator | Valerii Shevchuk, by the imprint of the 1994 edition of Skovoroda. |
+| 111 | Але любов — це робота! | Сергій Жадан | 109 | show the war | keep | The situation names the metro and the bombs. Moved: 109 has a line already. |
+| 112 | Вибрати не можна тільки Батьківщину. | Василь Симоненко | 112 | explain «тільки» | keep | A note explains «тільки»; the situation names what he can choose. |
 
-| Lesson | Line | Writer |
-| ---: | --- | --- |
-| 4 | І я — це ти. | Вінграновський |
-| 19 | А Дніпро — це наш батько. | Лепкий |
-| 20 | Як мало треба, як багато можна... | Плужник |
-| 56 | Наша пісня ще живе! | Франко |
-| 60 | Мабуть, мій дім не тут. | Антонич |
-| 65 | Чудова українська ніч. | Підмогильний |
-| 65 | І були три брати. | Нестор, переклад Яременка |
-| 70 | Я люблю осінь. | Кобилянська |
-| 91 | Земля — мати, вона нас любить... | Грінченко |
-| 91 | І буде правда на землі. | Шевченко |
-| 94 | Моє старе пальто, скажи про все. | Стус |
-| 109 | Щастя, а де ти живеш? | Сковорода (waits until we can name the translator) |
+**Left out**
 
-**From the proposal: 5 never fit**
+| Line | Before | Astra | Neon | Decision |
+| --- | ---: | --- | --- | --- |
+| І я — це ти. (Вінграновський) | 4 | drop | drop | Says nothing without the poem. |
+| на сніданок, на обід і на вечерю («Слово о полку Ігоревім») | 34 | drop | drop | Not a sentence. |
+| Як мало треба, як багато можна... (Плужник) | 20 | drop | later | A1+ never teaches «як» in an exclamation, or «треба» and «можна» without an action. |
+| Як я люблю музику! (Нечуй-Левицький) | 29 | explain «як» | drop | A1+ teaches only «Як шкода!» and «Яка чорна хмара!». In the book she lies. **Overrules Astra.** |
+| А хто? (Калинець) | new | add, 3 | – | A scrap, from the same story as the line of lesson 11. **Overrules Astra.** |
 
-| Line | Not in the A1+ word list |
-| --- | --- |
-| Я вперше в житті люблю. (Костенко) | вперше |
-| Ціле море у небі і ціле небо у морі. (Коцюбинський) | цілий |
-| Щасливий, хто сни має милі! (Леся Українка) | милий |
-| Я Ваші очі пам'ятаю, / Як музику, як спів. (Тичина) | спів; «як» in the sense "like" |
-| Сиджу і слухаю, як народжується вітер. (Тютюнник) | народжуватися |
+Five lines of the proposal wait for A2, and both advisers agree: «Я вперше в житті люблю.», «Ціле море у небі і ціле небо
+у морі.», «Щасливий, хто сни має милі!», «Я Ваші очі пам'ятаю, / Як музику, як спів.» and «Сиджу і слухаю, як народжується
+вітер.» The reasons are in [`a1-texts.yaml`](a1-texts.yaml).
 
-They move to A2. For each of them except Tychyna's, one more word in the list would be enough. That is an option for the
-owner of the word list, not a request.
+**Left out earlier because of the context,** although every word is known: «А ти — це ти.» (a character excuses a
+betrayal), «Так не можна жити!» (a call to war), «Прокидається в місті базар» (a nightmare), «Гуляють хмари, сонце
+спить.» (a massacre).
 
-**New: 15 lines, at least one for each unit**
+**Look at these first in the review:** the notes for «Де вона — там і я.» and «Вибрати не можна тільки Батьківщину.»;
+Kostenko, who has five of the 26 lines; and the lessons from 70 on. Units 9 to 14 have no lesson notes yet, so those
+numbers can still move.
 
-| Unit | Lesson | Line | Who speaks, and when | Source and passage in `literary_texts` |
-| ---: | ---: | --- | --- | --- |
-| 1 | 4 | Де вона — там і я. | The narrator, charmed for one day by a woman on an island | Коцюбинський, «На острові», `3c9273a1_c0014` |
-| 2 | 11 | А звідки ти? | A boy asks somebody hidden in his mitten | Калинець, «Пан Ніхто», `3c7eba96_c0001` |
-| 3 | 25 | Моя бабусю, старша моя мамо! | The poet to a grandmother who has died | Костенко, «Старесенька, іде по тій дорозі...», `c71bb22b_c0000` |
-| 4 | 29 | Як я люблю музику! | A comic priest's wife begs her husband for piano lessons | Нечуй-Левицький, «Старосвітські батюшки та матушки», `27d4d02a_c0274` |
-| 4 | 34 | на сніданок, на обід і на вечерю | Prince Ihor, escaping from captivity, hunts geese and swans | «Слово о полку Ігоревім», переклад Махновця, `b83a6c11_c0021` |
-| 5 | 45 | Росте Антонич, і росте трава, | The poet about himself in spring | Антонич, «Весна», `151da3c2_c0010` |
-| 6 | 49 | Мати спить і дитина маленька. | The narrator sees a mother asleep by her son's cradle | Леся Українка, «В дитячому крузі», `87a36224_c0000` |
-| 7 | 62 | Іду, іду, чекай мене в саду! | A marble woman, come alive, calls to the sculptor she loves | Костенко, «Сніг у Флоренції», `c9a893a3_c0015` |
-| 8 | 70 | Мамо, іде вже зима | A child to its mother | Леся Українка, «В дитячому крузі», `87a36224_c0002` |
-| 9 | 80 | Рідна мова в рідній школі! | The poet calls for schools in Ukrainian | Олесь, «Рідна мова в рідній школі!..», `ce839e1b_c0000` |
-| 10 | 86 | Швидко, швидко летить поїзд! | The narrator; Sofiia is travelling by train | Леся Українка, «Жаль», `a4958532_c0029` |
-| 11 | 98 | Дніпро — дорога срібна. | The narrator; a Greek sails up the Dnipro | Костенко, «Скіфська одіссея», `84931586_c0015` |
-| 12 | 102 | Фортеця спить, і сни її сумні. | Khmelnytsky at night in an old fortress, after the defeat | Костенко, «Берестечко», `e2fabdd6_c0057` |
-| 13 | 109 | Але любов — це робота! | The poet to children living in the Kharkiv metro during the war | Жадан, «Метро», `356fb0cd_c0000` |
-| 14 | 112 | Вибрати не можна тільки Батьківщину. | A mother to her small son | Симоненко, «Лебеді материнства», `14ae3f8d_c0000` |
+## 3. The data, and how to repeat the check
 
-No unit is empty. The verse lines of lessons 34, 45, 49 and 70 are each cut from a longer sentence. Units 1 to 8 rest on
-written lesson notes. Units 9 to 14 rest on the outline only, so their lesson numbers can still move.
-
-**Look at these first in the review:** «там і я» uses «і» in the sense "too", while the course teaches "and". «Чекай
-мене» is correct, but the course teaches «чекати на». Kostenko has four of the 15 new lines and Lesia Ukrainka three.
-
-**Left out because of the context,** although every word is known: «А ти — це ти.» (a character excuses a betrayal),
-«Так не можна жити!» (a call to war), «Прокидається в місті базар» (a nightmare), «Гуляють хмари, сонце спить.» (a
-massacre).
-
-## 3. How to repeat the check
+All lines live in one file, [`first-lines.json`](../../../../site/src/data/readings/first-lines.json). The card, the
+shelf and the check read it. Each line has its exact text, author, work, year and translator, the passage in Sources, the
+situation, a note where a word means something else, the construction it needs, and its stress. A line cut from a longer
+sentence is marked «[…]».
 
 ```bash
 .venv/bin/python scripts/readings/a1_line_fit.py --words plans/a1-course/words.tsv \
-    docs/research/ideas-2026-12-22/plans/a1-texts.yaml
+    site/src/data/readings/first-lines.json docs/research/ideas-2026-12-22/plans/a1-texts.yaml
 ```
 
-`--forms` lists every word form with its lesson. Until PR #14263 lands, `--words` must point to a copy of its list.
-The script never guesses: when a form has two meanings and the choice matters, it stops until
-[`a1-texts.yaml`](a1-texts.yaml) names one. Its table of endings was read from the lesson notes by hand. Read it again
-when the outline changes.
+Until PR #14263 lands, `--words` must point to a copy of its list. `--forms` lists every word form with its lesson.
 
-## 4. What must change before building
+The first check had three faults, and the advisers found them:
 
-1. **Lessons, not levels.** The earlier plan grouped lines by level, because it measured the A1 course that is online
-   now. The lines now belong to A1+ lessons.
-2. **Lines in lessons first, the page second.** A page «Що я вже можу читати?» needs learners who have unlocked some
-   lines, and its own title is readable only from lesson 54.
-3. **No hidden translation.** «Перевір себе» goes. A1+ hides nothing from the learner, and not every learner reads
-   English.
-4. **The caption «Ви знаєте тут кожне слово.» starts at lesson 53,** where «кожний» is taught. Before that, the line
-   stands alone.
-5. **A play button appears only when a recording exists.**
+| Fault | Now |
+| --- | --- |
+| A capital at the start of a sentence was read as a name: «Іду» as «Іда», «Земля» as the planet | A name is considered there only if the file asks for it. |
+| Untaught particles and calling forms were dropped in silence | They are reported, and the file must say which reading is meant. |
+| Words and endings looked like the whole answer | A person records the construction and its lesson. The table shows it beside the words, and a line must stand after both. |
+
+**The check never justifies unnatural Ukrainian.** A text that comes too early moves to a later lesson. Nobody bends it.
+
+The table of endings in the script was read from the lesson notes by hand. Read it again when the outline changes.
+
+## 4. Years and titles
+
+- «Мати спить і дитина маленька.» is from «Місячна легенда», not «В дитячому крузі».
+- Yaremenko is Vasyl Yaremenko. Skovoroda's translator is Valerii Shevchuk.
+- The year is when the work was written or first printed; `yearBasis` says which.
+- **Not certain:** Hrinchenko (1902, or 1901), «Мамо, іде вже зима» (printed 1890; one autograph says 1891), Symonenko (1962,
+  from one source), and Kostenko's «Старесенька» (1989 is the earliest printing found). Oles has no year.
 
 ## 5. Work slices
 
-| PR | Content | Files | Builder |
-| --- | --- | --- | --- |
-| 1. Approved lines | The lines that pass review, with source, stress, lesson, speaker and approval; a CI check that no line comes before its lesson | `site/src/data/first-lines.json`, `scripts/readings/a1_line_fit.py`, a test | Opus 5.6 |
-| 2. The line in a lesson | One line after the last exercise, for lessons that have one | `scripts/build/fresh/assemble.py` and its contract | Opus 5.6 |
-| Later. The page | All unlocked lines in one place | `/readings/first-lines/` | Opus 5.6 |
-| Later. A2 to C2, biographies | Needs a word list for those courses, or approval to change a biography | open | open |
+| PR | Content | Files |
+| --- | --- | --- |
+| 1. The lines (this PR) | Decisions, data, the repaired check | `site/src/data/readings/first-lines.json`, `scripts/readings/a1_line_fit.py`, its test |
+| 2. The card and the shelf | Hidden: not listed, not linked, not in the sitemap | `site/src/components/readings/`, `site/src/pages/readings/` |
+| 3. The card in a lesson | One card after the last exercise, for lessons that have a line | `scripts/build/fresh/assemble.py` and its contract |
+| Later. A2 to C2, biographies | Needs a word list for those courses, or approval to change a biography | open |
 
-PRs 1 and 2 take about 6 worker-hours without reviews. PR 2 waits for the first built A1+ lessons.
+PR 3 waits for the first built A1+ lessons.
 
-**Tests:** each line matches its passage exactly, apart from stress marks. Every form is in VESUM, and stress comes
-from ULIF. The build fails if a word changes, if an author or an approval is missing, or if a line stands before its
-lesson. The surrounding passage is never shown. It works at 390 and 1,366 pixels.
+**Tests:** every field of a line is there; the stressed text is the same text; no line stands before its words or its
+construction. The page works at 390 and 1,440 pixels and with the keyboard, and the lines can be read without JavaScript.
 
-The databases are not in Git, so CI cannot repeat the source check. The builder runs it and puts the result in the PR.
+CI has neither the dictionaries nor the word list. So the builder compares each line with its passage, runs the check, and
+puts the result in the PR.
 
-## 6. Points from the council reader
-
-| Point | Settled |
-| --- | --- |
-| Run the taught-word check on the live A1 to C2 courses first | Replaced. The lines go into A1+, so they are checked against A1+. Lines for A2 and up wait for a word list of that course. |
-| Set a minimum number of lines | At least one approved line in each of the 14 units before the page opens. The 27 candidates cover all 14. |
-| One form of address | «Ви» in our own page text, as Practice already does. Quoted lines stay as written. |
-
-## 7. Decisions and risks
+## 6. Decisions and risks
 
 - **A person approves each line.** A line can be right in language and wrong in context, so the reader opens the
   passage, not only the line.
+- **A play button appears only when a real recording exists.** None does yet.
 - **The word list is a draft.** Run the check again after every change to it.
-- **Operator decides:** who approves the lines, and later the first publication of the page.
+- **Operator decides:** who approves the lines, and when the page is shown for the first time.

@@ -2,16 +2,22 @@
 
 from __future__ import annotations
 
+import json
+import re
 import sqlite3
 from pathlib import Path
 
 import pytest
 
-from scripts.readings.a1_line_fit import NEVER, Course, main, measure, summary
+from scripts.readings.a1_line_fit import NEVER, Course, main, measure, misplaced, summary
+
+LINES = json.loads((Path(__file__).parents[1] / "site/src/data/readings/first-lines.json").read_text("utf-8"))["lines"]
 
 WORDS = """lesson word lemma also pos english
 1 так так _ particle yes
 2 а а _ conjunction and
+2 село село _ noun_n village
+4 і і _ conjunction and
 5 школа школа _ noun_f school
 8 твій твій твоя pronoun your
 18 брат брат _ noun_m brother
@@ -19,6 +25,7 @@ WORDS = """lesson word lemma also pos english
 27 кава кава _ noun_f coffee
 2 будь_ласка будь_ласка _ phrase please
 51 перший перший _ ordinal first
+61 іти іти _ verb_impf to_go
 62 море море _ noun_n sea
 62 щока щока _ noun_f cheek
 """
@@ -47,6 +54,14 @@ FORMS = """так так part
 ласка ласка noun:inanim:f:v_naz
 першій перший adj:f:v_mis:numr
 небо небо noun:inanim:n:v_naz
+Іду Іда noun:anim:f:v_zna:prop
+іду іти verb:imperf:pres:s:1
+іде іти verb:imperf:pres:s:3
+і і conj:coord
+і і part
+село село noun:inanim:n:v_naz
+село село noun:inanim:n:v_kly
+міроприємство міроприємство noun:inanim:n:v_naz:bad
 """
 
 
@@ -63,8 +78,12 @@ def paths(tmp_path: Path) -> tuple[Path, Path]:
     return words, vesum
 
 
-def lesson(paths: tuple[Path, Path], text: str, read: dict[str, str] | None = None, grammar: dict | None = None) -> int:
-    return summary(measure(Course(*paths), text, read or {}), grammar)[0]
+def lesson(paths: tuple[Path, Path], text: str, read: dict[str, str] | None = None, explained: str = "") -> int:
+    return summary(measure(Course(*paths), text, read or {}, explained))[0]
+
+
+def problems(paths: tuple[Path, Path], text: str) -> list[str]:
+    return summary(measure(Course(*paths), text, {}))[2]
 
 
 @pytest.mark.parametrize(
@@ -94,17 +113,68 @@ def test_hour_uses_its_own_lesson_only_after_the_preposition(paths):
 
 def test_open_reading_is_reported_and_a_named_one_is_used(paths):
     """Defect: guessing between «брати» (brothers) and «брати» (to take)."""
-    _, _, problems = summary(measure(Course(*paths), "брати", {}))
-    assert len(problems) == 1 and "say which reading is meant" in problems[0]
+    assert len(found := problems(paths, "брати")) == 1 and "say which reading is meant" in found[0]
     assert lesson(paths, "брати", {"брати": "брат|noun"}) == 30
     assert lesson(paths, "брати", {"брати": "брати|verb"}) == NEVER
 
 
-def test_grammar_note_can_only_delay_a_text(paths):
-    """Defect: a hand-written note that makes a text look easier than its words are."""
-    assert lesson(paths, "школу", grammar={"lesson": 10, "why": "early"}) == 29
-    assert lesson(paths, "школу", grammar={"lesson": 60, "why": "late"}) == 60
-    assert lesson(paths, "школу", grammar={"lesson": None, "why": "never"}) == NEVER
+@pytest.mark.parametrize("text", ["Іду", "Кава. Іду", "Кава, / Іду", "— Іду"])
+def test_capital_that_opens_a_sentence_is_not_a_name(paths, text):
+    """Defect: «Іду» (I am going) read as the name «Іда», 32 lessons too early."""
+    assert lesson(paths, text) == 61
+
+
+def test_capital_inside_a_sentence_may_be_a_name(paths):
+    """Defect: dropping the name everywhere, so that a real name is judged as another word."""
+    assert lesson(paths, "Кава, Іду") == 29
+
+
+@pytest.mark.parametrize(("form", "reading"), [("і", "і|part"), ("село", "село|v_kly")])
+def test_untaught_particle_and_calling_form_are_not_dropped(paths, form, reading):
+    """Defect: «і» ("too") passes as «і» ("and"), and a village that is called passes as a village that is named."""
+    assert "say which reading is meant" in problems(paths, form)[0]
+    assert lesson(paths, form, {form: reading}) == {"і": NEVER, "село": 25}[form]
+
+
+def test_other_sense_counts_as_known_only_when_it_is_explained(paths):
+    """Defect: a sense the course never teaches is hidden, or a line that explains it can never be used."""
+    assert lesson(paths, "і", {"і": "і|part"}, explained="і") == 4
+
+
+def test_form_that_vesum_marks_as_an_error_is_unknown(paths):
+    """Defect: a Russianism passes because VESUM lists it, marked as bad."""
+    assert "not in VESUM" in problems(paths, "міроприємство")[0]
+
+
+def test_line_before_its_words_or_its_construction_is_reported():
+    """Defect: a line moved to an earlier lesson, or left in place after the word list changed."""
+    line = {"lesson": 40, "wordsFrom": 29, "construction": {"lesson": 35, "needs": "x"}}
+    assert misplaced(line, 29) == []
+    assert misplaced({**line, "lesson": 34}, 29) == ["stands at lesson 34, fits from 35"]
+    assert misplaced(line, 41) == ["wordsFrom is 29, measured 41", "stands at lesson 40, fits from 41"]
+
+
+def test_every_line_of_the_course_is_complete():
+    """Defect: a line without its author, situation or source, or two lines after one lesson."""
+    for line in LINES:
+        for field in ("id", "text", "author", "work", "scene", "source"):
+            assert line[field], (line["id"], field)
+        assert line["year"] or line["yearBasis"] is None, line["id"]
+        assert line["cut"] in (None, "start", "end") and line["construction"]["needs"], line["id"]
+        assert re.fullmatch(r"[^.!?]{10,90}\.", line["scene"]), f"{line['id']}: one short sentence"
+    lessons = [line["lesson"] for line in LINES]
+    assert lessons == sorted(set(lessons)) and len({line["id"] for line in LINES}) == len(LINES)
+
+
+@pytest.mark.parametrize("line", LINES, ids=lambda line: line["id"])
+def test_line_stands_after_its_lesson_and_its_stress_marks_are_whole(line):
+    """Defect: a line shown too early, a text that differs from its marked copy, a word or homograph without its mark."""
+    assert misplaced(line, line["wordsFrom"]) == []
+    assert line["stressed"].replace("\u0301", "") == line["text"]
+    marked = re.findall(r"[а-яіїєґ'\u0301]+", line["stressed"], re.I)
+    bare = [w for w in marked if len(re.findall("[аеиіоуєїюя]", w, re.I)) > 1 and "\u0301" not in w]
+    assert bare == []
+    assert set(line["homographs"]) <= {w.replace("\u0301", "").lower() for w in marked if "\u0301" in w}
 
 
 def test_command_fails_on_a_form_vesum_does_not_have(paths, tmp_path, capsys):
@@ -117,4 +187,14 @@ def test_command_fails_on_a_form_vesum_does_not_have(paths, tmp_path, capsys):
     assert "шкла: not in VESUM" in shown.err and "| one | unclear |" in shown.out  # no lesson that looks final
     texts.write_text("read: {шкла: absent}\ngroups:\n  A:\n    - {id: one, text: Кава шкла}\n", encoding="utf-8")
     assert main(args) == 0
-    assert "| one | never | not taught, 1 of 2 forms: шкла (not in VESUM) |" in capsys.readouterr().out
+    assert "| one | never | not taught, 1 of 2 forms: шкла (not in VESUM) | not judged |" in capsys.readouterr().out
+
+
+def test_command_fails_on_a_line_whose_recorded_lesson_is_old(paths, tmp_path):
+    """Defect: the word list changes and the lines of the course keep their old lessons unseen."""
+    lines, args = tmp_path / "lines.json", ["--words", str(paths[0]), "--vesum", str(paths[1])]
+    line = {"id": "one", "text": "Кава", "lesson": 30, "wordsFrom": 27, "construction": {"lesson": 1, "needs": "x"}}
+    lines.write_text(json.dumps({"lines": [line]}), encoding="utf-8")
+    assert main([str(lines), *args]) == 0
+    lines.write_text(json.dumps({"lines": [{**line, "wordsFrom": 26}]}), encoding="utf-8")
+    assert main([str(lines), *args]) == 1

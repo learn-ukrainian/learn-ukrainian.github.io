@@ -2,16 +2,20 @@
 """Find the first A1+ lesson after which a learner has met every word and every ending of a text.
 
     .venv/bin/python scripts/readings/a1_line_fit.py --words plans/a1-course/words.tsv \\
-        docs/research/ideas-2026-12-22/plans/a1-texts.yaml
+        site/src/data/readings/first-lines.json docs/research/ideas-2026-12-22/plans/a1-texts.yaml
 
 Read-only. Prints one Markdown table per group of texts; --forms adds the lesson of every word form.
 Exit 0: every text was measured (a text that never fits is a result, not an error). Exit 1: a form is not
-in VESUM, or a form has several readings that would change the result and the texts file does not say which
-one is meant. The script never guesses a reading.
+in VESUM; a form has several readings that would change the result and the file does not say which one is
+meant; or a line of first-lines.json stands before its lesson. The script never guesses a reading.
 
 A word counts from the later of three lessons: its letters, its dictionary word, its ending. A phrase that
 the course teaches whole («будь ласка») counts from the lesson of the phrase. Endings come from ENDINGS
 below, not from the word list, so read ENDINGS again when the outline changes.
+
+The script knows words and endings only. Whether the learner also knows the construction is a person's
+judgement, recorded as "construction" and shown in its own column. A text that fits is not yet a good text,
+and one that comes too early is moved to a later lesson: never bend natural Ukrainian to make it fit.
 """
 
 from __future__ import annotations
@@ -32,6 +36,7 @@ MOST = 8  # untaught forms named in the table
 LETTERS = ("маотук", "ніесцл", "привхд", "бзгйяь", "юєїчшж", "щфґ")  # new letters of lessons 1-6
 VOWELS = "аеиіоуєїюяйь"
 WORD = re.compile(r"[а-яіїєґ]+(?:['-][а-яіїєґ]+)*", re.I)
+START = re.compile(r"(?:^|[.!?…:/\n])[^\w]*$")
 CLEAN = str.maketrans({"’": "'", "ʼ": "'", "\u0301": None})
 
 # Lesson of each ending. Units 1-8: source packs unit-01 to unit-08. Units 9-14 have no pack yet, so those
@@ -53,6 +58,7 @@ EARLY = {("любити", "present -ить, -ять"): 28, ("їсти", "present
 # Ready phrases of the source packs that the word list does not print.
 PHRASES = {"у мене": 20, "у тебе": 20, "у нього": 20, "у неї": 20, "йому": 21, "їй": 21,
            "його звати": 10, "її звати": 10, "з молоком": 27, "без молока": 27, "без цукру": 27, "зі мною": 63, "з тобою": 63}  # fmt: skip
+ALSO = {"чи": "conj"}  # one row of the word list teaches both words: the question particle and "or"
 CLASSES = {"noun": "noun", "verb": "verb", "adjective": "adj", "ordinal": "adj", "numeral": "numr adj adv", "pronoun": "noun adj part",
            "adverb": "adv", "preposition": "prep", "conjunction": "conj", "particle": "part", "interjection": "intj part",
            "predicative": "noninfl adv", "pos": "adj"}  # fmt: skip
@@ -73,6 +79,12 @@ def tokens(text: str) -> list[str]:
     return WORD.findall(clean(text))
 
 
+def sentence_starts(text: str) -> list[bool]:
+    """For each word: does it open a sentence or a verse line, so that its capital letter means nothing?"""
+    text = clean(text)
+    return [bool(START.search(text[: word.start()])) for word in WORD.finditer(text)]
+
+
 def letters_lesson(form: str) -> int:
     return max((n for n, new in enumerate(LETTERS, 1) if set(form.lower()) & set(new)), default=1)
 
@@ -90,7 +102,8 @@ class Course:
                 self._add(row)
 
     def _add(self, row: dict[str, str]) -> None:
-        lesson, kinds = int(row["lesson"]), CLASSES.get(row["pos"].split()[0], "").split()
+        lesson = int(row["lesson"])
+        kinds = f"{CLASSES.get(row['pos'].split()[0], '')} {ALSO.get(row['word'], '')}".split()
         also = [w for w in clean(row["also"]).lower().split(", ") if w]
         shown = [clean(w).lower() for w in (row["word"], row["lemma"].split("#")[0])]
         for word in {*shown, *also}:
@@ -113,7 +126,7 @@ class Course:
         for spelling in {form, low}:
             for lemma, tags in self.db.execute("select lemma, tags from forms where word_form = ?", (spelling,)):
                 name = "prop" in tags.split(":")
-                if name and spelling == low:
+                if (name and spelling == low) or "bad" in tags.split(":"):  # bad: VESUM lists it as an error
                     continue
                 word = self.lemmas.get(
                     (clean(lemma).lower(), tags.split(":")[0]), letters_lesson(form) if name else NEVER
@@ -125,21 +138,16 @@ class Course:
                     lesson = min(lesson, self.forms[low])  # the list prints this very form (друзі, сині, моя)
                 why = "word is not in the list" if word == NEVER else (ending or "word") if lesson >= word else "word"
                 out.add(Reading(max(word, lesson, letters_lesson(form)), lemma, tags, why))
-        return sorted(self._usual(out))
+        return sorted(out)
 
     @staticmethod
-    def _usual(found: set[Reading]) -> set[Reading]:
-        """Drop readings that cannot be meant here: rare ones, a calling form that looks like the plain
-        form, and an untaught particle or interjection beside a taught reading of the same word."""
-        found = {r for r in found if not {"arch", "rare", "vulg", "slang", "short"} & set(r.tags.split(":"))} or found
-        plain = {(r.lemma, "p" in r.tags.split(":")) for r in found if "v_naz" in r.tags}
-        taught = {r.lemma for r in found if r.lesson < NEVER}
-        return {
-            r
-            for r in found
-            if not ("v_kly" in r.tags and (r.lemma, "p" in r.tags.split(":")) in plain)
-            and not (r.lesson == NEVER and r.lemma in taught and r.tags.split(":")[0] in ("part", "intj"))
-        }
+    def usual(found: list[Reading], starts: bool) -> list[Reading]:
+        """The readings left open when the texts file names none. Drops rare ones, and a name («Іда») where the
+        capital letter only opens a sentence («Іду»). An untaught particle or a calling form that looks like the
+        plain form stays: if it would change the result, the texts file must say which reading is meant."""
+        found = [r for r in found if not {"arch", "rare", "vulg", "slang", "short"} & set(r.tags.split(":"))] or found
+        common = [r for r in found if "prop" not in r.tags.split(":")]
+        return common if starts and common else found
 
     def ending(self, form: str, lemma: str, tags: str, before: str) -> str:
         """Name of the ending in ENDINGS; '' when the dictionary form itself is meant."""
@@ -242,9 +250,10 @@ class Word(NamedTuple):
     options: list[Reading]
 
 
-def measure(course: Course, text: str, read: dict[str, str]) -> list[Word]:
-    """All readings of each word that the texts file leaves open."""
-    words, out = tokens(text), []
+def measure(course: Course, text: str, read: dict[str, str], explained: str = "") -> list[Word]:
+    """All readings of each word that the texts file leaves open. A word whose other sense is explained beside
+    the line («і» = "too") counts from the lesson of the spelling the learner knows."""
+    words, starts, out = tokens(text), sentence_starts(text), []
     for i, ((lesson, phrase), form) in enumerate(zip(course.in_phrase(words), words, strict=True)):
         options = course.readings(form, words[i - 1].lower() if i else "")
         lemma, _, tag = read.get(form.lower(), "").partition("|")
@@ -252,6 +261,10 @@ def measure(course: Course, text: str, read: dict[str, str]) -> list[Word]:
             options = [Reading(NEVER, form, "", "not in VESUM")]
         elif lemma:
             options = [r for r in options if clean(r.lemma) == clean(lemma) and tag in r.tags]
+        options = course.usual(options, starts[i] and not lemma)
+        if options and form.lower() == explained and min(options).lesson == NEVER:
+            known = min(course.readings(form, ""))
+            options = [Reading(known.lesson, known.lemma, options[0].tags, "word, other sense explained")]
         phrase_lesson = max(lesson, letters_lesson(form))
         if lesson < NEVER and phrase_lesson <= min((r.lesson for r in options), default=NEVER):
             options = [Reading(phrase_lesson, phrase, "phrase", "ready phrase")]
@@ -259,7 +272,7 @@ def measure(course: Course, text: str, read: dict[str, str]) -> list[Word]:
     return out
 
 
-def summary(words: list[Word], grammar: dict | None = None) -> tuple[int, str, list[str]]:
+def summary(words: list[Word]) -> tuple[int, str, list[str]]:
     """(lesson, what decides it, problems). A problem is an unknown form or an open reading that matters."""
     problems = [f"{w.form}: not in VESUM, or not with the reading named" for w in words if not w.options]
     known = {w.form.lower(): w for w in words if w.options}
@@ -273,15 +286,20 @@ def summary(words: list[Word], grammar: dict | None = None) -> tuple[int, str, l
     if lesson == NEVER:
         shown = "; ".join(last[:MOST]) + ("; …" if len(last) > MOST else "")
         return lesson, f"not taught, {len(last)} of {len(first)} forms: {shown}", problems
-    if grammar and (needed := grammar["lesson"] or NEVER) > lesson:
-        return needed, grammar["why"], problems
     return lesson, "; ".join(last), problems
+
+
+def misplaced(line: dict, words: int) -> list[str]:
+    """Problems of a line that has a place in the course: its recorded word lesson is old, or it stands too early."""
+    needed = max(words, line["construction"]["lesson"])
+    found = [f"wordsFrom is {line['wordsFrom']}, measured {words}"] if line["wordsFrom"] != words else []
+    return found + ([f"stands at lesson {line['lesson']}, fits from {needed}"] if line["lesson"] < needed else [])
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
-        "texts", type=Path, help="YAML: groups of texts, each with id, text, and optionally read and grammar"
+        "texts", type=Path, nargs="+", help="groups of texts (YAML), or the lines of the course (first-lines.json)"
     )
     parser.add_argument(
         "--words", type=Path, default=Path("plans/a1-course/words.tsv"), help="word list of the A1+ course"
@@ -294,25 +312,32 @@ def main(argv: list[str] | None = None) -> int:
         if isinstance(store, StoreRefusal):
             parser.error("VESUM is not available here; name a copy with --vesum")
         args.vesum = store.path
-    for path in (args.texts, args.words, args.vesum):
+    for path in (*args.texts, args.words, args.vesum):
         if not path.is_file():
             parser.error(f"no such file: {path}")
-    data = yaml.safe_load(args.texts.read_text(encoding="utf-8"))
     course, failed = Course(args.words, args.vesum), False
-    for group, items in data["groups"].items():
-        print(f"\n## {group}\n\n| Text | First lesson | What decides it |\n| --- | --- | --- |")
-        for item in items:
-            words = measure(course, item["text"], {**data.get("read", {}), **item.get("read", {})})
-            lesson, why, problems = summary(words, item.get("grammar"))
-            shown = "unclear" if problems else "never" if lesson == NEVER else lesson
-            print(f"| {item['id']} | {shown} | {why} |")
-            if args.forms:
-                forms = {w.form.lower(): min(w.options).lesson for w in words if w.options}
-                listed = sorted(forms.items(), key=lambda pair: (pair[1], pair[0]))
-                print(f"| … | | {', '.join(f'{f} {"never" if n == NEVER else n}' for f, n in listed)} |")
-            for problem in problems:
-                failed = True
-                print(f"{item['id']}: {problem}", file=sys.stderr)
+    for path in args.texts:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))  # JSON is YAML too
+        for group, items in (data.get("groups") or {path.name: data["lines"]}).items():
+            print(
+                f"\n## {group}\n\n| Text | Words from | What decides it | Construction from |\n| --- | --- | --- | --- |"
+            )
+            for item in items:
+                read = {**data.get("read", {}), **item.get("read", {})}
+                words = measure(course, item["text"], read, (item.get("sense") or {}).get("word", ""))
+                lesson, why, problems = summary(words)
+                if "lines" in data:
+                    problems += misplaced(item, lesson)
+                shown = "unclear" if problems else "never" if lesson == NEVER else lesson
+                judged = item.get("construction", {"lesson": "not judged"})["lesson"] or "never"
+                print(f"| {item['id']} | {shown} | {why} | {judged} |")
+                if args.forms:
+                    forms = {w.form.lower(): min(w.options).lesson for w in words if w.options}
+                    listed = sorted(forms.items(), key=lambda pair: (pair[1], pair[0]))
+                    print(f"| … | | {', '.join(f'{f} {"never" if n == NEVER else n}' for f, n in listed)} | |")
+                for problem in problems:
+                    failed = True
+                    print(f"{item['id']}: {problem}", file=sys.stderr)
     return int(failed)
 
 
