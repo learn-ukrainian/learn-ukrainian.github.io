@@ -110,12 +110,7 @@ def load_route_snapshot(path: Path | None = None) -> FrozenDenominator:
 # silently bless a server error: an exercised 5xx needs a route-specific
 # record reason and explicit expected status.
 DOCUMENTED_EXERCISE_STATUSES = frozenset({200, 400, 401, 403, 404, 409, 410, 422, 500, 503})
-FIXTURE_EMPTY_ROUTE_KEYS = frozenset(
-    {
-        "GET /api/sources/search_literary",
-        "GET /api/sources/search_text",
-    }
-)
+FIXTURE_EMPTY_ROUTE_KEYS = frozenset({"GET /api/sources/search_text"})
 
 
 @dataclass(frozen=True)
@@ -631,7 +626,7 @@ def _query_for(path_template: str) -> dict[str, Any]:
         return {"lean": "true", "sections": "health"}
     if path_template == "/api/knowledge/find":
         return {"q": "opsec synthetic", "limit": "1"}
-    if path_template in {"/api/sources/search_text", "/api/sources/search_literary"}:
+    if path_template == "/api/sources/search_text":
         return {"q": "opsec synthetic", "limit": "1"}
     if path_template == "/api/comms/inbox":
         return {"agent": "codex", "limit": "1"}

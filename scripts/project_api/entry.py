@@ -22,7 +22,6 @@ from . import (
     atlas_jobs_router,
     batch_progress,
     batch_router,
-    core_router,
     dashboard_router,
     module_builds,
     orient,
@@ -69,14 +68,12 @@ OPTIONAL_PRELOAD_MODULES = (
 ROUTERS = (
     RouterMount(artifacts_router.router, "/api/artifacts", ("artifacts",)),
     RouterMount(atlas_jobs_router.router, "/api/atlas-jobs", ("atlas-jobs",)),
-    RouterMount(batch_progress.router, "/api/comms"),
     RouterMount(dashboard_router.router, "/api/dashboard"),
     RouterMount(sources_router.router, "/api/sources", ("sources",)),
     RouterMount(site_router.router, "/api/site", ("site",)),
     RouterMount(state_router.router, "/api/state"),
     RouterMount(module_builds.router),
     RouterMount(batch_router.router),
-    RouterMount(core_router.router),
 )
 
 

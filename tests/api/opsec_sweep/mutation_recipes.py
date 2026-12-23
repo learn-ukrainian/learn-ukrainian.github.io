@@ -13,7 +13,6 @@ from the fixture context or the fixture root.
 from __future__ import annotations
 
 import sqlite3
-import subprocess
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -24,7 +23,6 @@ from lu_machinery.api import project_state_router
 from lu_machinery.session_streams.model import LeaseHolder
 
 from scripts.lexicon.runner import atlas_job
-from scripts.project_api import batch_router
 
 ATLAS_JOB_ID = "opsec-atlas-job"
 ATLAS_CLOSE_JOB_ID = "opsec-atlas-close"
@@ -191,33 +189,6 @@ def _verify_atlas_close(env: MutationEnv, response: Any) -> None:
     assert atlas_job.result_path(ATLAS_CLOSE_JOB_ID).is_file()
     row = atlas_job.load_registry(ATLAS_CLOSE_JOB_ID)
     assert row is not None and row["state"] == "succeeded"
-
-
-# ── Batch dispatcher ─────────────────────────────────────────────
-
-
-def _setup_dispatcher_scan(env: MutationEnv) -> None:
-    interpreter = env.root / ".venv" / "bin" / "python"
-    interpreter.parent.mkdir(parents=True, exist_ok=True)
-    interpreter.write_text("", encoding="utf-8")
-    env.monkeypatch.setattr(batch_router, "project_interpreter", lambda _root: interpreter)
-    calls: list[tuple[list[str], Path]] = []
-
-    def fixture_scan(cmd: list[str], cwd: Path) -> Any:
-        calls.append((list(cmd), Path(cwd)))
-        return subprocess.CompletedProcess(args=cmd, returncode=0)
-
-    env.monkeypatch.setattr(batch_router, "_run_dispatcher_scan", fixture_scan)
-    env.scratch["dispatcher_calls"] = calls
-
-
-def _verify_dispatcher_scan(env: MutationEnv, response: Any) -> None:
-    del response
-    calls = env.scratch["dispatcher_calls"]
-    assert len(calls) == 1
-    cmd, cwd = calls[0]
-    assert cwd == env.root
-    assert all(Path(part).is_relative_to(env.root) for part in cmd[:2])
 
 
 # ── Epic leases (loopback-only mutations) ────────────────────────
@@ -389,13 +360,6 @@ RECIPES: dict[str, MutationRecipe] = {
         },
         setup=_setup_atlas_close,
         verify=_verify_atlas_close,
-    ),
-    "POST /api/batch/dispatcher/scan": MutationRecipe(
-        store="fixture live_repo_root dispatcher (subprocess seam replaced)",
-        expected_statuses=(200,),
-        reason="the dispatcher subprocess seam records its fixture-rooted argv instead of spawning",
-        setup=_setup_dispatcher_scan,
-        verify=_verify_dispatcher_scan,
     ),
     "POST /api/comms/acknowledge/{message_id}": MutationRecipe(
         store="none (retired)",
