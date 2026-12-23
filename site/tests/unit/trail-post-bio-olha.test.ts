@@ -33,7 +33,7 @@ test('an unapproved life leaks into a route, a listing or llms.txt', async () =>
 test('the checked story drifts, or its Markdown loses a paragraph or a note', () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'f19d6b7441e03e45a81f9fe23971ca7a30274c5de6c0aa098ca0bf87883620ab',
+    'bb755b793adbf42def96cdb789aaa246b5523eb9e711284c9fea79a4592d8687',
   );
   const md = renderBiographyMarkdown(story, slug);
   expect(md).toContain('# Ольга');
@@ -62,11 +62,13 @@ test('chronicle speech or a legend is presented as established fact', () => {
   expect(story.visit.join('')).toContain('Легенда каже, що тут купалася княгиня.');
 });
 
-test('a quotation keeps an old spelling although the page says it was modernised', () => {
+test('a quotation keeps an old spelling, or loses a word of its author, against the rule on the page', () => {
   const page = JSON.stringify(original);
-  expect(page).toContain('осучаснено правопис і закінчення, слова авторів збережено');
+  // The source list and the exercises must state the same rule.
+  expect(page.split('осучаснено правопис і закінчення, слова авторів збережено')).toHaveLength(3);
+  expect(page).toContain('жадним словом не згадують');
   const old =
-    /Київі|(?:щен|тан|чін)нє|иньш|ріжн|леґенд|льоґ|фіґур|візантий|була ся|мусіл|жадним|(?:цареви|послови|чести|Повісти|анали)(?![а-яіїєґ])/;
+    /Київі|(?:щен|тан|чін)нє|иньш|ріжн|леґенд|льоґ|фіґур|візантий|була ся|мусіл|кожд|львів|жодним словом|(?:цареви|послови|чести|Повісти|анали)(?![а-яіїєґ])/;
   expect(page.match(old)?.[0]).toBeUndefined();
 });
 
@@ -116,6 +118,8 @@ test('a picture loses its author, licence or double-density file', async () => {
     ['Рукопис XII століття', 'CC BY-SA 4.0'],
     ['Микола Голяка (2014)', 'CC BY-SA 4.0'],
   ];
+  const note = story.sources.find((source) => source.id === 'credit')!.body.join('');
+  expect(note).toContain('Обкладинка — фрагмент світлини пам’ятника Ользі');
   for (const [i, picture] of pictures.entries()) {
     expect(picture.credit).toContain('https://commons.wikimedia.org/wiki/File:');
     for (const part of credits[i]) expect(picture.credit).toContain(part);
