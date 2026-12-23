@@ -9,28 +9,29 @@ The comparison below describes the [initial team edit](https://github.com/learn-
 - Six printed letter pairs show the order of the strokes before joined writing, using the [shared controls](https://github.com/learn-ukrainian/learn-ukrainian.github.io/commit/daf22e6a1ae291ef5fbf7c936cd7fb870af326e5). A blank line lets the learner copy a word before checking it against the model.
 - In step 5 the two places depend on who is speaking. For the question pattern see Marynenko (2021), p. 29, Sources record `uni-ukrmova-punctuation-marynenko-2021_s0048` and Правопис 2019 § 156. The СУМ-20 mirror gives “у цьому місці” for тут and “у тому місці” for там.
 
-## Anna’s voice only
+## Voices and videos
 
-The owner asked for Anna Ohoiko’s public recordings and no others. Every play button now streams from her own site. The order, the words and the 52 minutes are the same. Times are seconds in the source file. Speech recognition heard the right word in every cut. Nobody has listened yet.
+The six letter sounds from ukrainianlanguage.uk and the two sentences glued from separate words are gone. Anna Ohoiko’s own video for each letter plays on the page. The order, the words and the 52 minutes are the same. Times are seconds in the source file. Nobody has listened to the clips yet.
 
-| Clip | Where it plays | Before | Now |
+| Clip | Where it plays | Voice and source | Change |
 | --- | --- | --- | --- |
-| Приві́т!, you | Park, choices, dictionary | Anna, [14 phrases](https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/) 0.18–1.36 | Same |
-| Приві́т!, friend | Park | Shtooka | Anna, [Greetings](https://www.ukrainianlessons.com/greetings/), whole file (1.19 s) |
-| Як спра́ви? | Park, choices, dictionary | Anna, 14 phrases 0.42–1.86 | Same |
-| До́бре, friend | Park | Shtooka | Anna, 14 phrases, last word of “Ду́же до́бре” 1.00–1.95 |
-| До́бре | Choices, dictionary | Anna, the same cut | Same |
-| Three slow takes | Listen and repeat | Anna, 14 phrases 2.20–3.95, 2.50–5.18, 4.46–6.05 | Same |
-| Приві́т!, new take | Tomorrow | Anna, [essentials](https://www.ukrainianlessons.com/ph-essential/), whole file | Same |
-| ма́ма, та́то | Steps 2, 3, 7 | Anna, [Family Vocabulary](https://www.ukrainianlessons.com/vocabulary-family/), whole files | Same |
-| так | Steps 4, 7 | Anna, essentials, whole file | Same |
-| тут, там | Steps 3, 4, 7 | Anna, [needs](https://www.ukrainianlessons.com/ph-needs/), whole files | Same |
-| Sounds of М А Т О У К | Steps 2–4 | Marta Jenkala, ukrainianlanguage.uk | No button. A link opens Anna’s video for the letter |
-| Ма́ма тут. Ма́ма тут? | Step 5 | Two Shtooka words joined, pitch edited | No sound |
+| Приві́т! | Park (you), choices, dictionary | Anna, [14 phrases](https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/) 0.18–1.36 | None |
+| Приві́т! | Park (friend) | Halia Raptova, [Shtooka](https://commons.wikimedia.org/wiki/File:Uk-привіт.ogg) | None |
+| Як спра́ви? | Park (you), choices, dictionary | Anna, 14 phrases 0.42–1.86 | None |
+| До́бре | Park (friend) | Halia Raptova, [Shtooka](https://commons.wikimedia.org/wiki/File:Uk-добре.ogg) | None |
+| До́бре | Choices, dictionary | Anna, 14 phrases, last word of “Ду́же до́бре” 1.00–1.95 | None |
+| Three slow takes | Listen and repeat | Anna, 14 phrases 2.20–3.95, 2.50–5.18, 4.46–6.05 | None |
+| Приві́т!, new take | Tomorrow | Anna, [essentials](https://www.ukrainianlessons.com/ph-essential/), whole file | None |
+| ма́ма, та́то | Steps 2, 3, 7 | Anna, [Family Vocabulary](https://www.ukrainianlessons.com/vocabulary-family/), whole files | None |
+| так | Steps 4, 7 | Anna, essentials, whole file | None |
+| тут, там | Steps 3, 4, 7 | Anna, [needs](https://www.ukrainianlessons.com/ph-needs/), whole files | None |
+| Letters М А Т О У К | Steps 2–4 | Anna, one [alphabet video](https://www.ukrainianlessons.com/ukrainian-alphabet/) each, whole video | New, instead of six Jenkala sounds |
+| Sounds а, о, у | Steps 2–4, above the video | Halia Raptova, Shtooka [а](https://commons.wikimedia.org/wiki/File:Uk-а.ogg), [о](https://commons.wikimedia.org/wiki/File:Uk-о.ogg), [у](https://commons.wikimedia.org/wiki/File:Uk-у.ogg) | New, instead of three Jenkala sounds |
+| Ма́ма тут. Ма́ма тут? | Step 5 | None | Button removed. Two words had been joined and their pitch edited |
 
-- **Letters.** Anna’s only public recordings of single sounds we found are her [alphabet videos](https://www.ukrainianlessons.com/ukrainian-alphabet/). They show words such as “carrot” and “Mexico” in Ukrainian from the first picture, so they open on YouTube instead of sitting on the page.
+- **Letters.** Anna has a video for all six. Each one also shows words the learner cannot read yet, so step 2 says to leave those for later. м, т and к have no short extra: Shtooka has none on Commons.
 - **Real talk.** Her podcast [ULP 1-36](https://www.ukrainianlessons.com/episode36/) opens an interview with the same four lines in two voices, 129.98–133.78. [ULP 1-01](https://www.ukrainianlessons.com/episode1/) has them inside a longer chat, 247.0–254.7. The podcast host refused to play in Chrome on our test machine, so step 1 links to the 1-36 page and has no button for it.
-- **Not found.** We searched the 1,288 files in the [sound index](../../../a1-sound-index.json), her greetings page and the 480 stored transcripts of her videos. None has мак alone, “Ма́ма тут” or “Та́то там”.
+- **Not found from Anna.** We searched the 1,288 files in the [sound index](../../../a1-sound-index.json), her greetings page and the 480 stored transcripts of her videos. None has мак alone, “Ма́ма тут” or “Та́то там”.
 
 ## What stayed in the initial edit
 

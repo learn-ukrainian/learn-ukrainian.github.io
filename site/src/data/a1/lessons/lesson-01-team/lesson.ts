@@ -7,20 +7,28 @@ import { closeUp, scene } from './pictures';
  * Text inside `ear` is only for listening. Everything else is for reading and may use
  * only the six letters in `letters`; site/tests/unit/a1-lesson-01-team.test.tsx checks both.
  */
-/** Anna’s own video about each letter. It opens on YouTube, because it also shows words from later lessons. */
-const video = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-export const letters = [
-  { upper: 'М', lower: 'м', cue: 'm in “map”', video: video('Ez95H4ibuJo'), step: 1 },
-  { upper: 'А', lower: 'а', cue: 'a in “father”', video: video('hvB3VpcR3ZE'), step: 1 },
-  { upper: 'Т', lower: 'т', cue: 't in “stop”', video: video('m-jcLR_gK0k'), step: 2 },
-  { upper: 'О', lower: 'о', cue: 'o in “more”', video: video('gJFxRIPRZbI'), step: 2 },
-  { upper: 'У', lower: 'у', cue: 'oo in “food”', video: video('VB1O6PmtYRU'), step: 3 },
-  { upper: 'К', lower: 'к', cue: 'k in “sky”', video: video('J7sGEI4-xJo'), step: 3 },
-] as const;
+// The page permits same-origin media. Even the shortest sounds need real URLs for ClipPlayer.
+const recordings = import.meta.glob<string>('./*.mp3', { eager: true, query: '?url&no-inline', import: 'default' });
+// Vite retains its transform flag in dev. The player accepts only plain local file paths.
+const halia = (name: string, word: string): Clip => ({
+  audioUrl: recordings[`./${name}.mp3`].replace(/\?no-inline$/, ''),
+  sourceEpisode: 'Halia Raptova, Shtooka', sourceUrl: `https://commons.wikimedia.org/wiki/File:Uk-${encodeURIComponent(word)}.ogg`,
+});
+
+/** `video` is Anna’s own YouTube video about the letter. `clip` is a short extra where Halia recorded the sound alone. */
+interface Letter { upper: string; lower: string; cue: string; video: string; clip?: Clip; step: number }
+export const letters: Letter[] = [
+  { upper: 'М', lower: 'м', cue: 'm in “map”', video: 'Ez95H4ibuJo', step: 1 },
+  { upper: 'А', lower: 'а', cue: 'a in “father”', video: 'hvB3VpcR3ZE', clip: halia('halia-a', 'а'), step: 1 },
+  { upper: 'Т', lower: 'т', cue: 't in “stop”', video: 'm-jcLR_gK0k', step: 2 },
+  { upper: 'О', lower: 'о', cue: 'o in “more”', video: 'gJFxRIPRZbI', clip: halia('halia-o', 'о'), step: 2 },
+  { upper: 'У', lower: 'у', cue: 'oo in “food”', video: 'VB1O6PmtYRU', clip: halia('halia-u', 'у'), step: 3 },
+  { upper: 'К', lower: 'к', cue: 'k in “sky”', video: 'J7sGEI4-xJo', step: 3 },
+];
 /** The six keys in the order they have on a Ukrainian keyboard. */
 export const keyboard = [['у', 'к'], ['а', 'о'], ['м', 'т']];
 
-/* Every recording is Anna’s and streams from her own site. */
+/* Anna’s word and phrase recordings stream from her site. */
 export interface Clip { audioUrl: string; audioStart?: number; audioEnd?: number; sourceEpisode: string; sourceUrl: string }
 const lessons = 'https://www.ukrainianlessons.com/';
 const uploads = 'https://e786f826.delivery.rocketcdn.me/wp-content/uploads/';
@@ -38,10 +46,7 @@ const phrasebook = (file: string, page: string): Clip => ({
 });
 
 export const clips = {
-  friendHi: {
-    audioUrl: `${uploads}2019/09/5.-pryvit.mp3`,
-    sourceEpisode: 'Anna Ohoiko, Greetings in Ukrainian', sourceUrl: `${lessons}greetings/`,
-  },
+  friendHi: halia('friend-hi', 'привіт'), friendFine: halia('friend-fine', 'добре'),
   hi: basic('1-pryvit', 0.18, 1.36), howAreYou: basic('5-yak-spravy', 0.42, 1.86),
   // Only the final word of the answer. The second takes on these tracks are slower.
   fine: basic('6-duzhe-dobre', 1.00, 1.95),
@@ -67,7 +72,7 @@ export const ear = {
     { speaker: 'You', text: 'Hi!', ...clips.hi },
     { speaker: 'Friend', text: 'Hi!', ...clips.friendHi },
     { speaker: 'You', text: 'How are you?', ...clips.howAreYou },
-    { speaker: 'Friend', text: 'Fine.', ...clips.fine },
+    { speaker: 'Friend', text: 'Fine.', ...clips.friendFine },
   ].map(({ audioUrl, audioStart, audioEnd, sourceEpisode, sourceUrl, ...line }) => ({
     ...line, audioUrl, audioStart, audioEnd, audioEpisode: sourceEpisode, audioSourceUrl: sourceUrl,
   })),
