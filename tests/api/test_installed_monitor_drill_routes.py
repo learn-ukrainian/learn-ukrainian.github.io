@@ -29,7 +29,7 @@ ROUTES = {
     "/api/fleet/health": ("lu_machinery.api.fleet_router", {"observer": str, "read_only": bool}),
     "/api/delegate/tasks": ("lu_machinery.api.delegate_router", {"tasks": list}),
     "/api/rules": ("lu_machinery.api.rules_router", {}),
-    "/api/atlas-jobs/health": ("scripts.project_api.atlas_jobs_router", {"ok": bool, "schema": str}),
+    "/api/state/summary": ("scripts.project_api.state_router", {"tracks": dict, "totals": dict}),
     "/api/dashboard/overview": ("scripts.project_api.dashboard_router", {"tracks": list, "totals": dict}),
 }
 
@@ -171,8 +171,6 @@ def test_installed_monitor_does_not_drop_or_shadow_drill_routes(tmp_path: Path, 
                         continue
                     body = json.load(response)
                 assert isinstance(body, dict), path
-                if path == "/api/atlas-jobs/health":
-                    assert body["ok"] is True, path
                 if path == "/api/fleet/health":
                     assert body["observer"] == "fleet-comms-v1"
                     assert body["read_only"] is True

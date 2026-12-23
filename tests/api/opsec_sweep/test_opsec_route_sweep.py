@@ -388,8 +388,6 @@ def isolated_fixture(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Isolate
     monkeypatch.setattr(epics_router.audit, "read_cache", lambda max_age_s: None)
     monkeypatch.setattr(epics_router.audit, "schedule_refresh", lambda force=False: dict(_idle_refresh))
     monkeypatch.setattr(epics_router.audit, "read_refresh_state", lambda: dict(_idle_refresh))
-    # NOTE (#7269 step 12c): collect_adr_governance now short-circuits on a
-    # fixture context (ctx.root is not None), so the sweep no longer stubs it.
     # GET /api/knowledge/find reads Git's index of the live repository root;
     # the fixture root has none, so the route takes its typed-503 path.
     monkeypatch.setattr(docs_catalogue, "git", _fixture_catalogue_git)
