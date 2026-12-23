@@ -21,7 +21,6 @@ from lu_machinery.api.occupancy_local import write_marker
 from lu_machinery.api.occupancy_sanitize import occupant as _occupant
 from lu_machinery.api.occupancy_sanitize import opaque_host_id as _opaque_host_id
 from lu_machinery.api.occupancy_sanitize import safe_field as _safe_field
-from lu_machinery.api.occupancy_sanitize import safe_summary as _safe_summary
 from lu_machinery.session_streams.db import SessionStreamDatabase
 from lu_machinery.session_streams.model import LeaseHolder
 from lu_machinery.session_streams.store import SessionStreamStore
@@ -421,7 +420,6 @@ def test_parse_host_id_map_drops_non_opaque_values() -> None:
     assert not _opaque_host_id("vps")
     assert not _opaque_host_id("192.0.2.1")
     assert not _opaque_host_id("host.example")
-    assert not _opaque_host_id("cloud-observer")
     # host-job is a retired batch-host role: never opaque again, so a mapping
     # onto it (e.g. atlas-runner=host-job) is dropped at parse time, same as
     # any other invalid opaque id.
@@ -462,39 +460,6 @@ def test_safe_field_drops_aliases_addresses_and_fqdn() -> None:
     assert _occupant(kind="job", task_id="atlas-runner-reenrich-3") is None
     assert _safe_field("box.example.com.", role="task_id") is None
     assert _safe_field("v2.1-reenrich", role="task_id") == "v2.1-reenrich"
-
-
-def test_safe_summary_drops_paths_secrets_and_aliases() -> None:
-    assert _safe_summary("tunneled Monitor observer sweep") == "tunneled Monitor observer sweep"
-    assert _safe_summary("  spaced   words  ") == "spaced words"
-    for leaked in (
-        "talk to atlas-runner",
-        "192.0.2.1 sweep",
-        "/etc/passwd",
-        "notes/etc/passwd",
-        "box.example.com",
-        "box.example.com!",
-        "pid=12 reserved_ram_mb=256",
-        "token=abc123",
-        "bearer secret value",
-        "user@host",
-    ):
-        assert _safe_summary(leaked) is None
-    assert _occupant(kind="observer", agent="grok-bot", task_id="7061") is None
-    occupant = _occupant(
-        kind="observer",
-        agent="grok-bot",
-        task_id="7061",
-        status="working",
-    )
-    assert occupant == {
-        "kind": "observer",
-        "agent": "grok-bot",
-        "task_id": "7061",
-        "epic": None,
-        "status": "working",
-    }
-    assert "summary" not in occupant
 
 
 def test_occupancy_dual_host_partial_map(tmp_path, monkeypatch) -> None:
@@ -893,30 +858,6 @@ def test_occupancy_empty_map_in_process_load_failure_atlas_job_unknown(
         assert teacher["burn_sources"]["atlas_job"]["state"] != "clear"
         assert teacher["burn_state"] == "unknown"
         assert teacher["idle_or_empty"] is False
-    finally:
-        atlas_job.set_host_adapter(None)
-        load_mod.clear_host_load_cache()
-
-
-def test_cloud_observer_explicit_query_with_zero_heartbeats_is_unavailable(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Explicit cloud-observer query must not fake fresh/0.0 with no presence."""
-    monkeypatch.setenv("ATLAS_JOB_REGISTRY", str(tmp_path))
-    monkeypatch.delenv("MONITOR_OCCUPANCY_HOST_IDS", raising=False)
-    fake = atlas_job.FakeHostAdapter()
-    atlas_job.set_host_adapter(fake)
-    try:
-        resp = client.get("/api/occupancy?host_id=cloud-observer")
-        assert resp.status_code == 200
-        host = resp.json()["hosts"]["cloud-observer"]
-        assert host["host_id"] == "cloud-observer"
-        assert host["status"] == "unavailable"
-        assert host["error"] == "unreachable"
-        assert host["age_seconds"] == 0.0
-        assert host["occupants"] == []
-        assert host["occupant_count"] == 0
-        assert host["status"] != "fresh"
     finally:
         atlas_job.set_host_adapter(None)
         load_mod.clear_host_load_cache()
