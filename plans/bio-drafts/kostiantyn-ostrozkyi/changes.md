@@ -11,7 +11,7 @@ and the dry, questioning voice.
 | Measure | First edition | Second edition |
 | --- | ---: | ---: |
 | Paragraphs | 94 | 81 |
-| Words | 3,109 | 3,304 |
+| Words | 3,109 | 3,309 |
 | Astra's words kept, in order | | 80 % |
 | Paragraphs with no word changed | | 14 |
 
