@@ -57,7 +57,7 @@ const steps = [
 
       <h3>A restaurant in Kyiv</h3>
       <p class="letters" lang="uk">{text.other.map((letter) => <span>{letter}</span>)}</p>
-      <p>These six shapes can be misleading. The sign <b lang="uk">{text.door.sign}</b> seems to start with an English P. It’s a word you’ve already heard — <SayWord {...text.door.word} />, “restaurant”. On the sign for the metro, Kyiv’s underground railway, the same shape comes just before the final O. At the café next door, <SayWord {...text.cafe.word} /> means “coffee”.</p>
+      <p>These six shapes can be misleading. The sign <b lang="uk">{text.door.sign}</b> seems to start with an English P. It’s a word you’ve already heard — <SayWord {...text.door.word} />, “restaurant”. In <SayWord {...text.metro} /> (“metro”, Kyiv’s underground railway), the same shape comes just before the final O. At the café next door, <SayWord {...text.cafe.word} /> means “coffee”.</p>
       <div class="pair">
         <img class="scene" src={text.door.image} alt={`A restaurant sign reading ${text.door.sign}`} width="400" height="240" />
         <img class="scene" src={text.cafe.image} alt={`A café sign reading ${text.cafe.sign}`} width="400" height="240" />
@@ -65,11 +65,11 @@ const steps = [
       <ul class="cards">{text.otherWords.map((word) => <li><SayWord {...word} /> {word.en}</li>)}</ul>
 
       <h3>Joined handwriting</h3>
-      <p>Some letters change shape in joined handwriting. These four may remind you of the English letters <i>m</i>, <i>u</i>, <i>n</i> and <i>g</i>, in that order.</p>
+      <p>Some letters change shape in joined handwriting. The first four may remind you of the English letters <i>m</i>, <i>u</i>, <i>n</i> and <i>g</i>, in that order, and the fifth is a little wave.</p>
       <ul class="hands">{text.byHand.map(({ letter, image }) => <li><b lang="uk">{letter}</b><img src={image} alt={`${letter} by hand`} height="80" /></li>)}</ul>
 
       <h3>All 33 letters</h3>
-      <p>Each card shows one letter in print and by hand, along with a word or name. On the “hotel” card, the handwritten lowercase letter is a little wave. Blue borders mark the ten vowel letters. If you’re curious, Anna Ohoiko teaches each letter in a short video.</p>
+      <p>Each card shows one letter in print and by hand, along with a word or name. Blue borders mark the ten vowel letters. If you’re curious, Anna Ohoiko teaches each letter in a short video.</p>
       <LetterGrid client:visible letters={alphabet} />
 
       <h3>Exercises</h3>
@@ -93,7 +93,7 @@ const steps = [
 
     <section id="vowels">
       <h2>3. The vowels</h2>
-      <p>Ukrainian has ten vowel letters and six vowel sounds. These names use all six. In Andrii, <b lang="uk">{vowels[0].letter}</b> is the first vowel. In Ivan, <b lang="uk">{vowels[0].letter}</b> is the second.</p>
+      <p>Ukrainian has ten vowel letters and six vowel sounds. These six names introduce all six.</p>
       <ul class="cards">{text.names.map((name) => <li><SayWord {...name} /> {name.en}</li>)}</ul>
       <p>The first four names begin with the vowel shown in blue. In the last two it’s the middle vowel — <b lang="uk">{text.rare.e}</b> in Olena and <b lang="uk">{text.rare.y}</b> in Iryna. Very few Ukrainian words begin with <b lang="uk">{text.rare.y}</b>.</p>
 
@@ -243,7 +243,7 @@ const steps = [
   article.a1-lesson [class*='activityContent'] { gap: 1rem; }
   article.a1-lesson [class*='instruction'], article.a1-lesson [class*='questionText'] { font-size: 1.05rem; font-style: normal; color: var(--lu-text); }
   article.a1-lesson [class*='feedback'] { display: block; font-size: 1rem; }
-  article.a1-lesson [class*='explanation'], article.a1-lesson [data-activity='quiz-option-why'] { opacity: 1; font-style: normal; }
+  article.a1-lesson [class*='explanation'], article.a1-lesson [class*='warNote'], article.a1-lesson [data-activity='quiz-option-why'] { opacity: 1; font-style: normal; }
   article.a1-lesson [class*='activityContainer'] button, article.a1-lesson .box button { min-height: 44px; min-width: 44px; font-size: 1.05rem; }
   article.a1-lesson [class*='markableWord'] { display: inline-grid; place-items: center; min-height: 44px; min-width: 44px; }
   article.a1-lesson [class*='PlayBtn'], article.a1-lesson [class*='PlayAllBtn'] { min-width: 44px; min-height: 44px; }
