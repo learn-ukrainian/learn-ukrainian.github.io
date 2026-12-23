@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { stripStress } from './graphemes';
+import { ukrainianLang } from './utils';
 
 export interface MarkTheWordsActivityProps {
   /**
@@ -136,7 +137,7 @@ export function MarkTheWordsActivity({
           <strong>{instruction}</strong>
         </p>
       )}
-      <p className={styles.markWordsText}>
+      <p className={styles.markWordsText} lang={ukrainianLang(text)}>
         {tokens.map((token, idx) => {
           const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
 
