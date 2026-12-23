@@ -8,8 +8,8 @@ Use these notes to write unit 6. Each lesson has the same six parts: how Ukraini
 - **Method.** Part 1 describes what a book or teacher does. No exercise is copied. The picture ideas are ours unless the row says that the book has the picture. The podcast rows rest on the public episode pages and on earlier research notes about the podcast, and «Добра форма» was read in the library copy.
 - **Sentences.** The last column shows what each sentence rests on. "Word for word" means that the source has this sentence (a capital letter or a full stop may differ). In all other rows the sentence is ours, built on the pattern named there. "GRAC" is the General Regionally Annotated Corpus of Ukrainian (ГРАК). "Standard" is the State Standard 2024. "ULP" is Ukrainian Lessons Podcast, "FMU" is 5 Minute Ukrainian and "UL" is a page on the same site, all by Anna Ohoiko.
 - **Stress.** In the sentences, dialogues and word lists every word of two or more syllables carries its stress mark.
-- **Words.** The word lists come from the draft A1 course word list. "Use" means the learner says the word. "Understand" means the learner only recognises it. "Level" is the level in the PULS vocabulary list.
-- **Meaning.** The column "Meaning from" names the dictionary: ULIF (Словники України) where it gives a short meaning, then СУМ-20, then ВТС (Великий тлумачний словник).
+- **Words.** The word lists come from the draft A1 course word list. "Use" means the learner says the word. "Understand" means the learner only recognises it. "Level" is the level in the PULS vocabulary list, and "-" means that PULS does not have the word. PULS lists paired forms as one entry, for example «вчити, учити» or «повинний, повинен», so search for the pair. Where a second word in brackets has another level, the row says so.
+- **Meaning.** The column "Meaning from" names the dictionary: ULIF (Словники України) where it gives a short meaning, then СУМ-20, then ВТС (Великий тлумачний словник). "СУМ-20 (copy)" means the unofficial copy of СУМ-20 on slovnyk.me, which was not compared with the official edition. ВТС was also read on slovnyk.me.
 - **Size.** Dialogues have four to six lines, as the State Standard sets for A1. The outline gives the main text of unit 6 a length of 40 to 70 words.
 - **Recordings.** They are free to hear but are © Ukrainian Lessons, so link to them and do not copy them. Lengths come from the public podcast feed. Nobody has listened to them for these notes, so listen before you choose a passage. Many of them use grammar the learner does not have yet.
 
@@ -76,22 +76,22 @@ Patterns: «Добра форма» 21.2 (a talk about a job) and ULP 1-37 (stud
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| працюва́ти | verb impf | to work | use | A1 | СУМ-20 |
-| вчи́тися (учи́тися) | verb impf | to study; to learn | use | A1 | СУМ-20 |
-| о́фіс | noun m | office | use | A1 | СУМ-20 |
-| уро́к | noun m | lesson | use | A1 | СУМ-20 |
-| заняття́ | noun n | class; activity | use | A1 | ULIF |
-| курс | noun m | course; at a bank: exchange rate | use | A1 | СУМ-20 |
-| виклада́ч (виклада́чка) | noun m | university teacher; course teacher | use | A1 | СУМ-20 |
+| працюва́ти | verb impf | to work | use | A1 | СУМ-20 (copy) |
+| вчи́тися (учи́тися) | verb impf | to study; to learn | use | A1 | СУМ-20 (copy) |
+| о́фіс | noun m | office | use | A1 | СУМ-20 (copy) |
+| уро́к | noun m | lesson | use | A1 | СУМ-20 (copy) |
+| заняття́ | noun n | class; lesson | use | A1 | ULIF |
+| курс | noun m | course; at a bank: exchange rate | use | A1 | СУМ-20 (copy) |
+| виклада́ч (виклада́чка) | noun m | university teacher; course teacher | use | A1 | СУМ-20 (copy) |
 | компа́нія | noun f | company | use | A1 | ULIF |
 | дире́ктор (дире́кторка) | noun m | director; head | use | A1 | ULIF |
 | інститу́т | noun m | institute | understand | A1 | ВТС |
 | осві́та | noun f | education | understand | B1 | ULIF |
 | заво́д | noun m | factory; plant | understand | A1 | ULIF |
-| ле́кція | noun f | lecture | understand | A1 | СУМ-20 |
-| екза́мен (і́спит) | noun m | exam | understand | A1 | ВТС |
+| ле́кція | noun f | lecture | understand | A1 | СУМ-20 (copy) |
+| екза́мен (і́спит) | noun m | exam | understand | A1 (і́спит B1) | ВТС |
 
-**Watch:** teach the pairs together: виклада́ч – виклада́чка, дире́ктор – дире́кторка. *Урок* is one lesson, *заняття* is any class and looks the same in the singular and the plural, *курс* is the whole course. *Курс* is also the exchange rate at a bank.
+**Watch:** teach the pairs together: виклада́ч – виклада́чка, дире́ктор – дире́кторка. *Урок* is one lesson, *заняття́* is any class and looks the same in the singular and the plural (with the stress on *-ня-*, *заня́ття* is another word: an activity, an occupation; ULIF), *курс* is the whole course. *Курс* is also the exchange rate at a bank.
 
 ### 4. What English speakers get wrong
 
@@ -172,21 +172,21 @@ Patterns: UL phrasebook "Language" (understanding, asking for a word) and ULP 1-
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| говори́ти | verb impf | to speak; to say | use | A1 | СУМ-20 |
-| сиді́ти | verb impf | to sit; to be sitting | use | A1 | СУМ-20 |
-| вчи́ти (учи́ти) | verb impf | to learn; to teach | use | A1 | СУМ-20 |
-| пога́но | adverb | badly; bad | use | A1 | СУМ-20 |
-| пра́вильно | adverb | correctly; right | use | A1 | СУМ-20 |
-| пита́ння | noun n | question | use | A1 | СУМ-20 |
-| ві́дповідь | noun f | answer | use | A1 | СУМ-20 |
-| ва́жко | adverb | difficult; it is hard | use | A1 | СУМ-20 |
-| ле́гко | adverb | easily; it is easy | use | A2 | СУМ-20 |
-| по́милка | noun f | mistake | use | A2 | СУМ-20 |
-| пра́вда | noun f | truth; Правда? = Really? | use | A1 | СУМ-20 |
+| говори́ти | verb impf | to speak; to say | use | A1 | СУМ-20 (copy) |
+| сиді́ти | verb impf | to sit; to be sitting | use | A1 | СУМ-20 (copy) |
+| вчи́ти (учи́ти) | verb impf | to learn; to teach | use | A1 | СУМ-20 (copy) |
+| пога́но | adverb | badly; bad | use | A1 | СУМ-20 (copy) |
+| пра́вильно | adverb | correctly; right | use | A1 | СУМ-20 (copy) |
+| пита́ння | noun n | question | use | A1 | СУМ-20 (copy) |
+| ві́дповідь | noun f | answer | use | A1 | СУМ-20 (copy) |
+| ва́жко | adverb | difficult; it is hard | use | A1 | СУМ-20 (copy) |
+| ле́гко | adverb | easily; it is easy | use | A2 | СУМ-20 (copy) |
+| по́милка | noun f | mistake | use | A2 | СУМ-20 (copy) |
+| пра́вда | noun f | truth; Правда? = Really? | use | A1 | СУМ-20 (copy) |
 | пра́вило | noun n | rule | understand | A1 | ULIF |
-| розмо́ва | noun f | conversation | understand | A2 | СУМ-20 |
-| розмовля́ти | verb impf | to talk | understand | A2 | СУМ-20 |
-| означа́ти | verb impf | to mean | understand | A1 | СУМ-20 |
+| розмо́ва | noun f | conversation | understand | A2 | СУМ-20 (copy) |
+| розмовля́ти | verb impf | to talk | understand | A2 | СУМ-20 (copy) |
+| означа́ти | verb impf | to mean | understand | A1 | СУМ-20 (copy) |
 | інозе́мний | adjective | foreign | understand | A1 | ВТС |
 
 **Watch:** the State Standard allows both по́милка and *поми́лка*. Teach по́милка. *Вчити* takes a thing here (вчу англі́йську). "To teach somebody" needs the accusative of people and waits.
@@ -272,19 +272,19 @@ Patterns: FMU 1-58 (a day in order), «Добра форма» 23.2 (*Що ти 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
 | прокида́тися | verb impf | to wake up | use | A2 | СУМ-20 |
-| вмива́тися (умива́тися) | verb impf | to wash one's face and hands | use | A2 | СУМ-20 |
+| вмива́тися (умива́тися) | verb impf | to wash one's face and hands | use | A2 | СУМ-20 (copy) |
 | диви́тися | verb impf | to watch; to look | use | A1 | ВТС |
-| одяга́тися | verb impf | to get dressed | use | A1 | СУМ-20 |
-| встава́ти | verb impf | to get up | use | A1 | СУМ-20 |
-| ляга́ти | verb impf | to lie down; to go to bed | use | A1 | СУМ-20 |
-| спа́ти | verb impf | to sleep | use | A1 | СУМ-20 |
-| ра́но | adverb | early | use | A1 | СУМ-20 |
-| пі́зно | adverb | late | use | A2 | СУМ-20 |
+| одяга́тися | verb impf | to get dressed | use | A1 | СУМ-20 (copy) |
+| встава́ти | verb impf | to get up | use | A1 | СУМ-20 (copy) |
+| ляга́ти | verb impf | to lie down; to go to bed | use | A1 | СУМ-20 (copy) |
+| спа́ти | verb impf | to sleep | use | A1 | СУМ-20 (copy) |
+| ра́но | adverb | early | use | A1 | СУМ-20 (copy) |
+| пі́зно | adverb | late | use | A2 | СУМ-20 (copy) |
 | душ | noun m | shower | use | A1 | ВТС |
-| чи́стити | verb impf | to clean; to brush | understand | A2 | СУМ-20 |
-| буди́льник | noun m | alarm clock | understand | B1 | СУМ-20 |
-| поспіша́ти | verb impf | to hurry | understand | B1 | СУМ-20 |
-| голи́тися | verb impf | to shave | understand | A2 | СУМ-20 |
+| чи́стити | verb impf | to clean; to brush | understand | A2 | СУМ-20 (copy) |
+| буди́льник | noun m | alarm clock | understand | B1 | СУМ-20 (copy) |
+| поспіша́ти | verb impf | to hurry | understand | B1 | СУМ-20 (copy) |
+| голи́тися | verb impf | to shave | understand | A2 | СУМ-20 (copy) |
 | збира́тися | verb impf | to get ready; to be going to | understand | A2 | ВТС |
 
 **Watch:** three words here have no partner yet.
@@ -373,21 +373,21 @@ Patterns: Листопад, p. 30 (today and yesterday), «Добра форма
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| понеді́лок | noun m | Monday | use | A1 | СУМ-20 |
-| вівто́рок | noun m | Tuesday | use | A1 | СУМ-20 |
-| середа́ | noun f | Wednesday | use | A1 | СУМ-20 |
-| четве́р | noun m | Thursday | use | A1 | СУМ-20 |
-| п'я́тниця | noun f | Friday | use | A1 | ВТС |
-| субо́та | noun f | Saturday | use | A1 | СУМ-20 |
-| неді́ля | noun f | Sunday | use | A1 | СУМ-20 |
-| ти́ждень | noun m | week | use | A1 | СУМ-20 |
-| сього́дні | adverb | today | use | A1 | СУМ-20 |
-| вчо́ра (учо́ра) | adverb | yesterday | use | A1 | СУМ-20 |
+| понеді́лок | noun m | Monday | use | A1 | СУМ-20 (copy) |
+| вівто́рок | noun m | Tuesday | use | A1 | СУМ-20 (copy) |
+| середа́ | noun f | Wednesday | use | A1 | СУМ-20 (copy) |
+| четве́р | noun m | Thursday | use | A1 | СУМ-20 (copy) |
+| п'я́тниця | noun f | Friday | use | A1 | СУМ-20 (copy) |
+| субо́та | noun f | Saturday | use | A1 | СУМ-20 (copy) |
+| неді́ля | noun f | Sunday | use | A1 | СУМ-20 (copy) |
+| ти́ждень | noun m | week | use | A1 | СУМ-20 (copy) |
+| сього́дні | adverb | today | use | A1 | СУМ-20 (copy) |
+| вчо́ра (учо́ра) | adverb | yesterday | use | A1 | СУМ-20 (copy) |
 | за́втра | adverb | tomorrow | use | A1 | ВТС |
 | вихідни́й | noun m | day off | use | A1 | ULIF |
-| коли́ | adverb | when | use | A1 | СУМ-20 |
-| позавчо́ра | adverb | the day before yesterday | understand | A1 | ВТС |
-| післяза́втра | adverb | the day after tomorrow | understand | A1 | СУМ-20 |
+| коли́ | adverb | when | use | A1 | СУМ-20 (copy) |
+| позавчо́ра | adverb | the day before yesterday | understand | A1 | СУМ-20 (copy) |
+| післяза́втра | adverb | the day after tomorrow | understand | A1 | СУМ-20 (copy) |
 
 **Watch:** *зустріч* comes in lesson 61, so До зу́стрічі! is a ready phrase here. *Вчора* needs no verb yet: use it in the row вчо́ра – сього́дні – за́втра. *Вихідний* is a day off, *вихід* from lesson 7 is an exit.
 
@@ -468,19 +468,19 @@ Patterns: the Standard and Захарійчук, p. 85 (asking the time), GRAC (
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| котри́й (котра́, котре́, котрі́) | pronoun | which (in order); Котра година? = What time is it? | use | A1 | СУМ-20 |
+| котри́й (котра́, котре́, котрі́) | pronoun | which (in order); Котра година? = What time is it? | use | A1 | СУМ-20 (copy) |
 | годи́на | noun f | hour; o'clock | use | A1 | ULIF |
-| пе́рший | ordinal | first | use | A1 | СУМ-20 |
+| пе́рший | ordinal | first | use | A1 | СУМ-20 (copy) |
 | дру́гий | ordinal | second | use | A1 | ВТС |
-| тре́тій | ordinal | third | use | A1 | СУМ-20 |
-| четве́ртий | ordinal | fourth | use | A1 | СУМ-20 |
-| п'я́тий | ordinal | fifth | use | A1 | ВТС |
-| шо́стий | ordinal | sixth | use | A1 | СУМ-20 |
-| сьо́мий | ordinal | seventh | use | A1 | СУМ-20 |
-| во́сьмий | ordinal | eighth | use | A1 | СУМ-20 |
+| тре́тій | ordinal | third | use | A1 | СУМ-20 (copy) |
+| четве́ртий | ordinal | fourth | use | A1 | СУМ-20 (copy) |
+| п'я́тий | ordinal | fifth | use | A1 | СУМ-20 (copy) |
+| шо́стий | ordinal | sixth | use | A1 | СУМ-20 (copy) |
+| сьо́мий | ordinal | seventh | use | A1 | СУМ-20 (copy) |
+| во́сьмий | ordinal | eighth | use | A1 | СУМ-20 (copy) |
 | дев'я́тий | ordinal | ninth | use | A1 | ВТС |
 | деся́тий | ordinal | tenth | use | A1 | ВТС |
-| одина́дцятий | ordinal | eleventh | use | A1 | СУМ-20 |
+| одина́дцятий | ordinal | eleventh | use | A1 | СУМ-20 (copy) |
 | двана́дцятий | ordinal | twelfth | use | A1 | ВТС |
 
 **Watch:** with *година* the learner needs only the form in *-а*: пе́рша, дру́га, тре́тя, четве́рта, п'я́та, шо́ста, сьо́ма, во́сьма, дев'я́та, деся́та, одина́дцята, двана́дцята. *Третя* has *-я*, like *синя*.
@@ -499,7 +499,7 @@ Patterns: the Standard and Захарійчук, p. 85 (asking the time), GRAC (
 | ULP 2-67: telling the time and agreeing to meet | https://www.ukrainianlessons.com/episode67/ | © Ukrainian Lessons, free to hear | 22:42 |
 | ULP 1-35: question words | https://www.ukrainianlessons.com/episode35/ | © Ukrainian Lessons, free to hear | 15:38 |
 
-For episode 2-67, choose the passage with care: the friends talk about a film with a Russian title.
+For episode 2-67, choose the passage with care: the friends talk about a film on Chornobyl called «Російський дятел» ("The Russian Woodpecker").
 
 ### 6. A fact of Ukrainian life
 
@@ -568,23 +568,23 @@ Patterns: Пономарова, p. 85 (*О котрій годині …?*), «�
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| хвили́на | noun f | minute | use | A1 | СУМ-20 |
-| робо́чий | adjective | working | use | A2 | СУМ-20 |
-| пере́рва | noun f | break | use | A1 | СУМ-20 |
+| хвили́на | noun f | minute | use | A1 | СУМ-20 (copy) |
+| робо́чий | adjective | working | use | A2 | СУМ-20 (copy) |
+| пере́рва | noun f | break | use | A1 | СУМ-20 (copy) |
 | поча́ток | noun m | beginning; start | use | A1 | ULIF |
-| кіне́ць | noun m | end | use | A1 | СУМ-20 |
-| почина́тися | verb impf | to begin | use | A2 | СУМ-20 |
+| кіне́ць | noun m | end | use | A1 | СУМ-20 (copy) |
+| почина́тися | verb impf | to begin | use | A2 | СУМ-20 (copy) |
 | закі́нчуватися | verb impf | to end | use | A2 | ВТС |
-| о (об) | preposition | at (a time) | use | A1 | СУМ-20 |
+| о (об) | preposition | at (a time) | use | A1 | СУМ-20 (copy) |
 | до | preposition | to; until; before | use | A1 | ВТС |
 | за́йнятий | adjective | busy | use | A2 | ВТС |
-| пів | numeral | half; о пів на третю = at half past two | use | - | СУМ-20 |
-| обі́дній | adjective | lunch (break) | understand | A2 | СУМ-20 |
-| чверть | noun f | quarter | understand | B1 | СУМ-20 |
-| рі́вно | adverb | exactly | understand | B1 | СУМ-20 |
+| пів | numeral | half; о пів на третю = at half past two | use | - | СУМ-20 (copy) |
+| обі́дній | adjective | lunch (break) | understand | A2 | СУМ-20 (copy) |
+| чверть | noun f | quarter | understand | B1 | СУМ-20 (copy) |
+| рі́вно | adverb | exactly | understand | B1 | СУМ-20 (copy) |
 | гра́фік | noun m | schedule | understand | - | ULIF |
 | трива́ти | verb impf | to last | understand | B1 | ULIF |
-| секу́нда | noun f | second | understand | A1 | СУМ-20 |
+| секу́нда | noun f | second | understand | A1 | СУМ-20 (copy) |
 
 **Watch:** *початок* and *кінець* are easiest on a timetable: поча́ток о дев'я́тій, кіне́ць о шо́стій. *До* + hour is a ready phrase. До ве́чора! and По телефо́ну are ready phrases too.
 
@@ -671,19 +671,19 @@ Patterns: UL "Adverbs of Frequency" (how often) and FMU 1-58 (a usual day).
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
 | за́вжди | adverb | always | use | A1 | ВТС |
-| ча́сто | adverb | often | use | A1 | СУМ-20 |
-| ніко́ли | adverb | never | use | A1 | СУМ-20 |
+| ча́сто | adverb | often | use | A1 | СУМ-20 (copy) |
+| ніко́ли | adverb | never | use | A1 | СУМ-20 (copy) |
 | і́ноді | adverb | sometimes | use | A1 | ВТС |
-| щодня́ | adverb | every day | use | A2 | СУМ-20 |
-| ко́жний (ко́жен) | pronoun | every; each | use | A1 | СУМ-20 |
-| вра́нці (ура́нці, зра́нку) | adverb | in the morning | use | A1 | СУМ-20 |
-| вве́чері (уве́чері) | adverb | in the evening | use | A1 | СУМ-20 |
-| вдень (уде́нь) | adverb | in the daytime | use | A1 | СУМ-20 |
-| вночі́ (уночі́) | adverb | at night | use | A1 | СУМ-20 |
-| рі́дко | adverb | rarely | understand | A2 | СУМ-20 |
-| зазвича́й | adverb | usually | understand | A2 | СУМ-20 |
-| раз | noun m | time (one time, five times) | understand | A1 | СУМ-20 |
-| ма́йже | adverb | almost | understand | A2 | СУМ-20 |
+| щодня́ | adverb | every day | use | A2 | СУМ-20 (copy) |
+| ко́жний (ко́жен) | pronoun | every; each | use | A1 | СУМ-20 (copy) |
+| вра́нці (ура́нці, зра́нку) | adverb | in the morning | use | A1 (зра́нку A2) | СУМ-20 (copy) |
+| вве́чері (уве́чері) | adverb | in the evening | use | A1 | СУМ-20 (copy) |
+| вдень (уде́нь) | adverb | in the daytime | use | A1 | СУМ-20 (copy) |
+| вночі́ (уночі́) | adverb | at night | use | A1 | СУМ-20 (copy) |
+| рі́дко | adverb | rarely | understand | A2 | СУМ-20 (copy) |
+| зазвича́й | adverb | usually | understand | A2 | СУМ-20 (copy) |
+| раз | noun m | time (one time, five times) | understand | A1 | СУМ-20 (copy) |
+| ма́йже | adverb | almost | understand | A2 | СУМ-20 (copy) |
 | звича́йний | adjective | ordinary; usual | understand | A2 | ВТС |
 
 **Watch:** the State Standard allows both за́вжди and *завжди́*. Teach за́вжди and accept the other. *Вранці, вдень, ввечері, вночі* are single words. After a consonant, or at the start of a sentence before a consonant, *уранці* and *увечері* are also right.
@@ -767,23 +767,23 @@ Patterns: the Standard (*не може говорити*) and «Добра фо�
 
 | Word | Kind | Meaning | Status | Level | Meaning from |
 | --- | --- | --- | --- | --- | --- |
-| могти́ | verb impf | can; to be able to | use | A1 | СУМ-20 |
-| хоті́ти | verb impf | to want | use | A1 | СУМ-20 |
-| вмі́ти (умі́ти) | verb impf | to know how to | use | A2 | СУМ-20 |
-| відпочива́ти | verb impf | to rest | use | A1 | СУМ-20 |
-| час | noun m | time | use | A1 | СУМ-20 |
-| щось | pronoun | something | use | A2 | СУМ-20 |
-| гара́зд | adverb | all right; OK | use | A2 | СУМ-20 |
-| важли́вий | adjective | important | use | A1 | СУМ-20 |
+| могти́ | verb impf | can; to be able to | use | A1 | СУМ-20 (copy) |
+| хоті́ти | verb impf | to want | use | A1 | СУМ-20 (copy) |
+| вмі́ти (умі́ти) | verb impf | to know how to | use | A2 | СУМ-20 (copy) |
+| відпочива́ти | verb impf | to rest | use | A1 | СУМ-20 (copy) |
+| час | noun m | time | use | A1 | СУМ-20 (copy) |
+| щось | pronoun | something | use | A2 | СУМ-20 (copy) |
+| гара́зд | adverb | all right; OK | use | A2 | СУМ-20 (copy) |
+| важли́вий | adjective | important | use | A1 | СУМ-20 (copy) |
 | допомогти́ | verb pf | to help; Допоможіть! = Help! | use | A1 | ВТС |
-| вто́млений | adjective | tired | use | A2 | СУМ-20 |
-| му́сити | verb impf | must; to have to | understand | A2 | СУМ-20 |
-| пови́нен | predicative | must; should | understand | B1 | СУМ-20 |
-| шкода́ | predicative | it's a pity | understand | A2 | СУМ-20 |
-| план | noun m | plan | understand | A1 | СУМ-20 |
-| ніщо́ (нічо́го) | pronoun | nothing | understand | A2 | СУМ-20 |
+| вто́млений | adjective | tired | use | A2 | СУМ-20 (copy) |
+| му́сити | verb impf | must; to have to | understand | A2 | СУМ-20 (copy) |
+| пови́нен | predicative | must; should | understand | B1 | СУМ-20 (copy) |
+| шкода́ | predicative | it's a pity | understand | A2 | СУМ-20 (copy) |
+| план | noun m | plan | understand | A1 | СУМ-20 (copy) |
+| ніщо́ (нічо́го) | pronoun | nothing | understand | A2 | СУМ-20 (copy) |
 
-**Watch:** *допомогти* is perfective, so teach only Я мо́жу допомогти́ and Допоможі́ть! here. *Втомлений* has a feminine form, вто́млена. *Повинен* changes too: він пови́нен, вона́ пови́нна. *Шкода* with the stress at the end means "it's a pity".
+**Watch:** *допомогти* is perfective, so teach only Я мо́жу допомогти́ and Допоможі́ть! here. *Втомлений* has a feminine form, вто́млена. *Повинен* changes too: він пови́нен, вона́ пови́нна. *Шкода* "it's a pity" has two correct stresses, шкода́ and *шко́да* (ULIF). Teach шкода́. The noun *шко́да* means "damage".
 
 ### 4. What English speakers get wrong
 
@@ -882,8 +882,9 @@ Two short sayings about time fit the end of the unit. *На все свій ча
 
 ## What to check before you use this
 
-- **Doubtful words.** *Душ* and *чистити* have no partner word yet (lesson 49). По́милка and за́вжди have a second correct stress.
+- **Doubtful words.** *Душ* and *чистити* have no partner word yet (lesson 49). По́милка, за́вжди and шкода́ have a second correct stress.
 - **Stress that is easy to get wrong.** It is сні́даю, but сніда́нок. *Мене* and *тебе* move the stress after a preposition: у ме́не, в те́бе (ULIF). In *я нічого не роблю* say нічо́го; the form with the stress on *ні-* means "there is nothing to …" (Літвінова, 6 клас, 2023, p. 269).
+- **Dictionary copies.** 91 of the 121 meanings rest on the slovnyk.me copy of СУМ-20 and 18 on ВТС. Only *прокидатися* was read in the official СУМ-20. Do not cite a copy as the official dictionary. For *вчитися, вчити, вмиватися, вставати, вміти* and *втомлений* the copy only points to the form with *у-* (*учитися, учити, умиватися, уставати, уміти, утомлений*), and the meaning stands there. In ВТС *допомогти* stands under *допомагати*.
 - **Ready phrases.** The genitive in *сьома ранку, друга година дня, до дев'ятої, до вечора* is not taught yet. Give no rule.
 - **Recordings.** Nobody has listened to them, and no time marks inside an episode are given.
 - **Podcast method.** The rows rest on the public episode pages, titles and earlier research notes, not on listening.
