@@ -49,7 +49,7 @@ when, and the ending stay as they were.
 | Звідки ми це знаємо | Astra's two paragraphs kept, and two added on the two Olhas of the chronicle and on the burnt layer. | both |
 | Що залишилося невідомим | Seven open points instead of three. | both |
 | Where the evidence disagrees | Astra's section kept in shorter form, with two more disputes. | first version |
-| Pictures | The opening portrait and the siege come from a 15th-century miniature. Astra's palace miniature and river photograph stay. The photograph of the modern statue is gone. | both |
+| Pictures | Astra's cover, palace miniature and river photograph stay. The siege of Iskorosten, from a 15th-century miniature, is added. | both |
 | Після розповіді | Astra's three open questions, word for word, in the card layout of the series. | first version |
 | Visits, recordings | Two places and two recordings. | version 1 |
 
@@ -68,3 +68,16 @@ Paragraph numbers are the new ones. Where a number moved, the old one follows in
 | F6. The golden plate between baptism and name | It closes «Коли можна було сісти», 45 (47). The unexplained tribute is gone, with its quotation in the note. |
 | F7. Dictionary links | «Данина» opens at 4 and «літопис» at 6, where the reader first meets them. All 19 words were checked. |
 | F8. Notes | The digital texts of Hrushevskyi print «Ольга» and «прикрашенай». Notes 18 and 45 mark both corrections in brackets and say so. Note 26 quotes the silver. † added to note 4 and to Ihor, and for the same reason to note 46 and the year 944. |
+
+## The cover
+
+The owner chose one cover for every version of Olha: the photograph of the white statue on Mykhailivska Square, as in the first version.
+
+| Item | Change |
+| --- | --- |
+| Cover | Both files, the alternative text, caption and credit come from `olha-v2` unchanged. They replace the portrait cut from the siege miniature. |
+| Licence | [The Commons record](https://commons.wikimedia.org/wiki/File:Monument_to_Olga_of_Kyiv.jpg), read on 23 December 2026: photograph and upload by Xsandriel, own work, 5 July 2025, CC BY-SA 4.0. The credit says that the picture is a detail. |
+| Siege miniature | It stays in «Що залишилося сьогодні». It is the only picture of the siege on the page. |
+| Source section | The sentence about the cut portrait is gone. |
+
+The story, the maps and the notes are the same.
