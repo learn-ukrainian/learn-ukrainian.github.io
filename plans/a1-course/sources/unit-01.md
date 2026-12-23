@@ -5,8 +5,8 @@ For the writer of lessons 1–9 of the A1+ course. Sentences, words and facts we
 ## How to read this file
 
 - **Order and content** follow the accepted course outline of 22 December 2026 and its word list.
-- **Attested** sentences stand word for word in the source named; a capital letter or the end mark may differ, and some open a longer sentence. **Built** sentences change only a name or a taught word in the pattern named. “ГРАК” = these words stand together in the ГРАК corpus.
-- After ·, a note says when the line is used. A short line without its situation can mislead, so keep the situation.
+- **Attested** sentences stand word for word in the source named; a capital letter or the end mark may differ, and some are part of a longer sentence. A line put together from a choice with slashes (“кафе / ресторан?”) is Built, not Attested. **Built** sentences change only a name or a taught word in the pattern named. “ГРАК” = these words stand together in the ГРАК corpus.
+- After ·, a note says when the line is used. In the Attested lists the note follows the source; after **Suggested** the setting is mine and the source does not give it. In the Built lists and the dialogues every setting is mine. A short line without its situation can mislead, so keep the situation.
 - 👂 = heard and said, not read yet. (u) = understand only.
 - A sentence uses only letters and words taught up to that lesson. Exceptions carry 👂 or (u).
 - Stress marks help the writer. Е and и without stress sound close to each other; spelling does not change.
@@ -30,7 +30,6 @@ For the writer of lessons 1–9 of the A1+ course. Sentences, words and facts we
 | PON4 | Пономарова. Українська мова та читання. 4 клас, part 1. 2021 |
 | MEL5 | Мелещенко та ін. Етика. 5 клас. 2022 |
 | LIT6 | Літвінова та ін. Українська мова. 6 клас. 2023 |
-| AVR7 | Авраменко О. Українська література. 7 клас. 2024 |
 | VOR4 | Воронцова Т. та ін. Інформатика. 4 клас. 2021 |
 | FR-1, FR-2 | Франко І. «Борис Граб»; «Гриць і панич» |
 | PodorozhiUA | Nedashkivska A., Sivachenko O. Подорожі UA. CC BY-NC-ND 4.0. Read: meetings [1.1](https://podorozhiua.com/1-0/1-1m/), [1.3](https://podorozhiua.com/1-0/1-3m/), [1.5](https://podorozhiua.com/1-0/1-5m/) and the audio scripts of trip 1 |
@@ -63,7 +62,7 @@ Letters М А Т О У К. By ear: Приві́т! Як спра́ви?
 
 **Attested**
 
-- О, так! [DF 5.1] · a glad “oh yes”
+- О, так! [DF 5.1] · Suggested: a glad “oh yes”
 - Приві́т! 👂 [ZHA1 p. 22]
 - Приві́т, ма́мо! 👂 [LIT6 p. 185]
 - Як спра́ви? 👂 [PON4 p. 65]
@@ -86,7 +85,7 @@ Letters М А Т О У К. By ear: Приві́т! Як спра́ви?
 - Ма́мо, тут мак. [on DF 3.1]
 - Та́ту, ма́ма там. [on DF 3.1]
 - Приві́т, та́ту! 👂 [on LIT6 p. 185]
-- Як ма́ма? 👂 [on AVR7 p. 91] · “How is your mum?”, to a friend
+- Як ма́ма? 👂 [ГРАК: «А як мама? – Вона здорова»] · “How is your mum?”, to a friend
 
 **Dialogue 1: Where is dad?** [built on DF 3.1; DF 1.3]
 
@@ -95,7 +94,7 @@ Letters М А Т О У К. By ear: Приві́т! Як спра́ви?
 — Та́то там?  
 — Так, та́то там.  
 
-**Dialogue 2: Two friends (by ear)** [built on PON4 p. 65; AVR7 p. 91]
+**Dialogue 2: Two friends (by ear)** [built on PON4 p. 65; ГРАК]
 
 — Приві́т!  
 — Приві́т! Як спра́ви?  
@@ -157,9 +156,9 @@ Letters Н І Е С Ц Л. Hard and soft н, л, ц; hard consonants before е; 
 
 **Attested**
 
-- О, ні! [BOL p. 81]
+- О, ні! [BOL p. 81] · dismay: a boy thinks it when he sees one more book of instructions
 - Дя́кую! 👂 [BOL p. 52]
-- Будь ла́ска! 👂 [SAV4 p. 132] · here “please!”; it also answers Дя́кую!
+- Будь ла́ска! 👂 [SAV4 p. 132] · here “please!”, in a call for help; the same words also answer Дя́кую!
 
 **Built**
 
@@ -219,7 +218,7 @@ Doubtful or worth care: only дя́кую means “thank you”. The stress tool
 
 ### 4. Typical mistakes and one-line explanations
 
-- **Reading Н as H and С as K.** Say: “Н is always *n*, С is always *s*.” Practise on сік and Ні́на.
+- **Reading Н as H and С as K.** Say: “Н is *n*, hard or soft, never *h*. С is *s*, hard or soft, never *k*.” Practise on сік and Ні́на.
 - **Looking for “is” and “a”.** Це already means “this is”, and there is no word for “a”: Це сік.
 - **Mixing ні and не.** Ні answers the question; не stands before the word you deny: Ні, це не сік.
 - **One and the same н everywhere.** Before і the consonant is soft (ні), before е it is hard (не). Let the learner hear the pair; do not describe the tongue.
@@ -255,16 +254,15 @@ Letters П Р И В Х Д. Questions хто and де; syllables. By ear: Як т
 - Хто це? [ZAH1 p. 80]
 - Це Ві́ра. [DF 12.3]
 - Це Павло́. [DF 28.3]
-- А це хто? [DF 7.3]
-- Хто він? [STD L423]
+- А це хто? [DF 7.3] · Suggested: pointing at the next person
 - Хто вона́? [DF 1.1]
-- А ти хто? [ZAH1 p. 65] · blunt, said to a child or in a game; to ask a name say Як тебе́ зва́ти?
+- А ти хто? [ZAH1 p. 65] · in a story a dog says who he is, then asks a cat. Suggested: only in a game or to a child, it is blunt; to ask a name say Як тебе́ зва́ти?
 - Де він? [DF 1.1]
 - Де вона́? [DF 1.1]
 - Він тут. [DF 1.3]
 - Вона́ тут. [DF 1.3]
 - Ти де? [MEL5 p. 128] · on the phone
-- Приві́т, ти де? [DF 11.1]
+- Приві́т, ти де? [DF 11.1] · Suggested: a phone call or a message
 - Приві́т, Окса́но! [DF 28.1]
 - Приві́т, Анто́не! [DF 29.3]
 - Хто там? [SAV4 p. 127] · behind a closed door
@@ -274,6 +272,7 @@ Letters П Р И В Х Д. Questions хто and де; syllables. By ear: Як т
 
 **Built**
 
+- Хто він? [on STD L423: «хто він / вона?»]
 - Іва́н тут, а Ві́ра там. [on DF 1.3]
 - Ні, це не він. [on STD L455–477]
 - Оди́н сік, будь ла́ска. 👂 [on STD L272–273] · ordering
@@ -355,20 +354,20 @@ Letters Б З Г Й Я Ь. The soft sign; voiced and voiceless sounds. By ear: �
 - Я Дани́ло. [DF 1.1]
 - Я Марі́я. [DF 3.1]
 - Це Марі́я і Андрі́й. [DF 9.2]
-- Це я! [DF 29.3]
-- Не я! [BOL p. 18]
-- А де я? [ZAH2 p. 78]
-- Я тут. [SAM-1]
-- Це друг. [STD L356]
-- Як ти? [AVR7 p. 91] · to a friend: “How are you?”
-- Так, будь ла́ска. [DF 9.2] · accepting an offer
-- Як вас зва́ти? (u) [MEL5 p. 189] · to a stranger or an older person
+- Це я! [DF 29.3] · Suggested: at the door or finding yourself in a photo
+- Не я! [BOL p. 18] · “Who will do the work?” “Not me!”
+- А де я? [ZAH2 p. 78] · a boy who is lost in a strange place
+- Я тут. [SAM-1] · calling back to somebody who is looking for you
+- Це друг. [STD L356] · describing a person
+- Так, будь ла́ска. [DF 9.2] · Suggested: accepting an offer
+- Як вас зва́ти? (u) [MEL5 p. 189] · two men meet and do not know each other; the ви form
 - А вас? (u) [MEL5 p. 189] · “And your name?”, after your own name
 - До поба́чення! 👂 [BOL p. 6]
 
 **Built**
 
 - Мене́ зва́ти Оле́на. [on DF 5.3]
+- Як ти? [ГРАК: «Привіт Як ти? Норм, ти як»] · to a friend: “How are you?”
 - До́бре. А ти? [on DF 7.3] · answers Як ти?
 - Де магази́н? [on DF 1.1]
 - Магази́н там. [on DF 2.2]
@@ -411,7 +410,7 @@ By ear only 👂: дя́кую, поба́чення.
 | звук | sound | understand | ULIF | ULIF |
 | лі́тера | letter (of the alphabet) | understand | СУМ-20 | ULIF |
 
-Doubtful or worth care: до́брий also means “kind”; in До́брий день it is only a greeting. **False friends:** магази́н is a shop, never a magazine; лі́тера is a letter of the alphabet, not a litre and not a letter you post. Звук and лі́тера are A2 in PULS: classroom words, to understand only.
+Doubtful or worth care: до́брий also means “kind”; in До́брий день it is only a greeting. **False friends:** магази́н in this course is a shop; the magazine you read is журна́л (lesson 5). A second noun магази́н names a device, for example the magazine of a gun (ULIF, two entries; СУМ-20 copy, sense 3), so do not write “never a magazine”. Лі́тера is a letter of the alphabet, not a litre and not a letter you post. Звук and лі́тера are A2 in PULS: classroom words, to understand only.
 
 ### 4. Typical mistakes and one-line explanations
 
@@ -457,9 +456,9 @@ Letters Ю Є Ї Ч Ш Ж. Ready phrase, now read: Повторі́ть, буд�
 - Ні, дя́кую. [ZAH2 p. 75] · refusing an offer
 - Я живу́ в Ки́єві. [VOR4 p. 30]
 - Я живу́ в Берлі́ні. [DF 4.1]
-- Я в шко́лі. [ZAH1 p. 18] · on the phone
+- Я в шко́лі. [ZAH1 p. 18] · the heading over two poems about a lesson and a break. Suggested: on the phone
 - Це Ю́рій. [DF 28.3]
-- Повторі́ть, будь ла́ска. [STD L4586] · you did not hear; said with ви
+- Повторі́ть, будь ла́ска. [STD L4586] · in the source an example of addressing a person by name; the ви form. Suggested: you did not hear
 - До поба́чення! [BOL p. 6]
 - Де ти живе́ш? (u) [FR-1]
 - Ти живе́ш у Льво́ві? (u) [DF 21.3]
@@ -509,13 +508,13 @@ Understand only (u): живе́ш. The learner takes the part that answers.
 | ї́жа | food | understand | ВТС | ULIF |
 | журна́л | magazine | understand | ВТС | ULIF |
 
-Doubtful or worth care: чолові́к is both “man” and “husband”; teach “man” here. **False friend:** журна́л is a magazine, not a journal; магази́н (lesson 4) is the shop. Повторі́ть goes with ви.
+Doubtful or worth care: чолові́к is both “man” and “husband”; teach “man” here. **False friend:** in this lesson журна́л is the magazine you read; магази́н (lesson 4) is the shop. “Journal” is not a mistake elsewhere: журна́л is also a scholarly journal (Український журнал лісівництва та деревинознавства = Ukrainian Journal of Forest and Wood Science, ISSN 2664-4452) and a book for regular records (ВТС, sense 2). Do not mark “journal” wrong. Повторі́ть goes with ви.
 
 ### 4. Typical mistakes and one-line explanations
 
 - **Adding “I” to thanks.** Дя́кую already means “I thank you”. One word is enough.
 - **Leaving the city as it is after “in”.** Say Київ, but я живу́ в Ки́єві. Take it as a ready phrase now; the rule comes later. У Льво́ві has у, not в: it is easier to say before Льв.
-- **Mixing Є with Е and Ї with І.** Say: “Є and Ї begin with a *y* sound.” Practise on Украї́на.
+- **Mixing Є with Е and Ї with І.** Say: “Ї is always *yi*. Є is *ye* at the start of a word, after a vowel and after an apostrophe (lesson 6). After a soft consonant Є is only *e*.” Let the learner hear Украї́на for Ї, кує́ [куйе] for the first Є and си́нє [син′е] for the second (primer, part 2, pp. 36, 48). Кує́ and си́нє are for the sound only, not words to learn.
 - **Mixing Ж and Ш.** Ж is the sound in *measure*, Ш is *sh*. Read жі́нка and шко́ла.
 
 ### 5. Free recordings
@@ -549,14 +548,14 @@ Letters Щ Ф Ґ, the apostrophe, дж and дз; alphabet order. Ready phrase, n
 **Attested**
 
 - Що це? [ZAH1 p. 19]
-- А борщ? [DF 9.3] · asking about the rest of an order
-- А тут що? [ZAH2 p. 87] · pointing
+- А борщ? [DF 9.3] · Suggested: asking about the rest of an order
+- А тут що? [ZAH2 p. 87] · finding one more thing: a hedgehog mother washes a muddy child and sees a burr
 - Приві́т, Софі́є! [DF 28.1]
 - Ще ні. [ZAH2 p. 96] · “Not yet”, answers “already?”
 - Ти ще тут? [FR-2] · surprised that somebody has not left
-- Що не так? [ZAH2 p. 105] · “What is wrong?”
-- Добра́ніч! [STD L459] · before sleep, not on arriving
-- Добра́ніч, ма́мо! [SAM-2]
+- Що не так? [ZAH2 p. 105] · spotting a mismatch: the picture does not agree with the rhyme; “What is wrong here?”
+- Добра́ніч! [STD L459] · a farewell; before sleep, as in the next line, not on arriving
+- Добра́ніч, ма́мо! [SAM-2] · a daughter sends her mother off to sleep
 
 **Built**
 
@@ -651,21 +650,21 @@ Signs; the voice in a statement, a question and an exclamation; international wo
 - Відчи́нено. [STD L313–317]
 - Зачи́нено. [STD L313–317]
 - Магази́н відчи́нено. [ZAB8 p. 111]
-- Де рестора́н? [STD L272–273]
-- Де кафе́? [STD L272–273]
 - Ува́га! (u) [STD L313–317]
 - Не кури́ти! (u) [STD L313–317]
 - Не пали́ти! (u) [STD L313–317]
 
 **Built**
 
-- Де метро́? [on STD L272–273]
+- Де рестора́н? [on STD L273–274: «Де їдальня / кафе / ресторан?»]
+- Де кафе́? [on STD L273–274]
+- Де метро́? [on STD L273–274]
 - Кафе́ зачи́нено. [on ZAB8 p. 111]
 - Рестора́н зачи́нено? [on ZAB8 p. 111; ГРАК]
 - Так, зачи́нено. [on ZAB8 p. 111]
 - Ще зачи́нено. [ГРАК] · you came too early
 - Відчи́нено? [on STD L313–317] · at the door
-- Де вхід? [on STD L272–273]
+- Де вхід? [on STD L273–274]
 - Вхід тут. [on DF 1.3]
 - Ви́хід там. [on DF 1.3; ГРАК]
 - Це не вхід, це ви́хід. [on STD L455–477]
@@ -674,7 +673,7 @@ Signs; the voice in a statement, a question and an exclamation; international wo
 - Туале́т там. [on DF 2.2]
 - Це рестора́н, а це кафе́. [on DF 12.3]
 
-**Dialogue 1: In the street** [built on STD L272–273; DF 1.1]
+**Dialogue 1: In the street** [built on STD L273–274; DF 1.1]
 
 — До́брий день! Де метро́?  
 — Метро́ там.  
@@ -818,7 +817,7 @@ Doubtful or worth care: вели́кий and га́рний are given in the for
 
 ### 6. A fact of Ukrainian life
 
-Once a year Ukrainians write the same text by ear at the same time: the Radio Dictation of National Unity, on the Day of Ukrainian Writing and Language. Sources: Savchenko, grade 3, part 2, 2020, p. 28 (gives the old date, 9 November); ULP 6-205, lesson notes (gives the present date, 27 October).
+Once a year Ukrainians write the same text by ear at the same time: the Radio Dictation of National Unity, held to mark the Day of Ukrainian Writing and Language. **Keep the two dates apart.** The Day is 27 October (until 2023 it was 9 November): Decree of the President 455/2023, item 1, <https://www.president.gov.ua/documents/4552023-47641>. The dictation is near that date but not always on it: in 2024 it was on 25 October (the organiser’s notice, <https://suspilne.media/culture/863665-radiodiktant-nacionalnoi-ednosti-2024-translacia-onlajn-25-zovtna-1100-video/>). Savchenko, grade 3, part 2, 2020, p. 28 has the old date and says that people write the dictation on the Day itself; do not copy that. For any year, take the date from the organiser.
 
 ## Lesson 9. Review: my first conversation
 
@@ -859,7 +858,7 @@ No new words, letters or grammar.
 - Де мій телефо́н? [on DF 3.3]
 - Ду́же дя́кую! До поба́чення! [on STD L455–477]
 
-**Dialogue 1: First conversation** [built on DF 7.1; AVR7 p. 91; DF 21.3]
+**Dialogue 1: First conversation** [built on DF 7.1; ГРАК; DF 21.3]
 
 — Приві́т! Мене́ зва́ти Марі́я. А як тебе́ зва́ти?  
 — Андрі́й.  
@@ -915,14 +914,14 @@ Checks ran on 2026-12-23 against the finished text.
 
 | Check | Result |
 | --- | --- |
-| Sentences and dialogues | 198 sentences (19 to 25 a lesson) and 18 dialogues. 84 sentences are attested, 114 are built on a named pattern |
-| Attested sentences | Each one was found word for word in the text of its source; the Dobra Forma lines were read in the first round only, because the site now refuses automated reading |
+| Sentences and dialogues | 198 sentences (19 to 25 a lesson) and 18 dialogues. 80 sentences are attested, 118 are built on a named pattern |
+| Attested sentences | The 50 lines from books and the State Standard were found word for word in their source and read again in context. The 30 Dobra Forma lines were read in the first round only, because the site now refuses automated reading, so a setting given for them is marked Suggested. Four lines moved to Built: Хто він?, Де кафе́? and Де рестора́н? come from choices with slashes, and Як ти? means “Like you?” in the story that was cited for it |
 | Sold material | Every sentence was compared with the notes and books that are sold. What still coincides are everyday formulas (Мене́ зва́ти…, Я живу́ в Ки́єві, Сік, будь ла́ска); each has the open source named beside it |
 | Letters and words | Each sentence uses only letters and words of its lesson or earlier ones, or carries 👂 or (u) |
-| Forms in ВЕСУМ (`verify_words`) | All 125 different forms in sentences and dialogues are there. In the rest of the file only three surnames of authors, syllables and sound signs are missing |
+| Forms in ВЕСУМ (`verify_words`) | All 125 different forms in sentences and dialogues are there. In the rest of the file only three surnames of authors, syllables, sound signs, one word in the title of the forestry journal (деревинознавства) and the chat word “норм” in a ГРАК quotation are missing |
 | Stress (Sources stress check) | Every marked form is confirmed. Six forms have a second reading and were chosen by meaning: до́брий, дя́кую, Ки́їв, мене́, Павло́, Софі́є. ULIF allows both алфа́віт and алфаві́т; the word list decides for алфа́віт |
-| Built phrases in the ГРАК corpus | In the first round 96 of 103 word sequences occurred. The seven without proof are gone. New ones looked up and found: ще зачинено, ресторан зачинено, вихід там, він ще маленький, ще борщу, живу у Львові, один сік. A corpus hit shows that the words stand together, not that the sense is the same |
-| Addresses | All pages and audio files opened. The 33 letter videos and the two lesson videos are public |
+| Built phrases in the ГРАК corpus | In the first round 96 of 103 word sequences occurred. The seven without proof are gone. New ones looked up and found: ще зачинено, ресторан зачинено, вихід там, він ще маленький, ще борщу, живу у Львові, один сік, хто він, де кафе, де ресторан, як мама, привіт як ти. For the last two the sense “how is / how are” was read in the lines found. A corpus hit shows that the words stand together, not that the sense is the same |
+| Addresses | All pages and audio files opened, except the two added in lesson 8 (Open points, 4). The 33 letter videos and the two lesson videos are public |
 
 ## Open points
 
@@ -931,6 +930,6 @@ Checks ran on 2026-12-23 against the finished text.
 1. **Dobra Forma recordings** (lessons 5 and 9) are CC BY-NC 4.0, but the decision does not name them. Until it does, link to the page only.
 2. **Nobody has listened to the clips.** Times for Ukrainian Lessons come from speech recognition. The words of PodorozhiUA come from its own scripts.
 3. **No free recording was found** of вхід and ви́хід in a conversation at this level, so none is listed.
-4. **Not opened:** the primer’s copybooks and QR audio; pictures in the textbooks (only their text was read, so picture ideas are partly mine); the free course of the Open University, which refuses automated reading.
+4. **Not opened:** the primer’s copybooks and QR audio; pictures in the textbooks (only their text was read, so picture ideas are partly mine); the free course of the Open University, which refuses automated reading. The decree and the organiser’s notice in lesson 8 refuse it too: their dates were read in search extracts of those sites.
 5. **Explanations in part 4** without a source in brackets are my own wording of common beginner mistakes, not findings from a study.
 6. **Words used before their lesson:** вас, живе́ш, борщу́, вели́ке and га́рне appear only as (u) or inside a ready phrase. Тебе́ is by ear in lesson 3 and is explained in lesson 10.
