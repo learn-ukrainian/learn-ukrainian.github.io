@@ -68,3 +68,25 @@ For visual checks run `node src/trail-post/bio/build-fixture.mjs` from site.
 It prints an isolated output directory with Danylo and the complete timeline.
 Browser tests use synthetic readers in a separate fixture. Never deploy either
 directory. The regular site build has no draft mode.
+
+## Adding an A1 lesson
+
+A lesson of the new A1 course is data. Put `lesson.ts` in a new folder under
+`site/src/data/a1/lessons` and export `lesson` with the type `Lesson` from
+`site/src/trail-post/lesson/lesson.ts`. The page `/preview/a1-lesson-NN/`
+appears by itself, hidden from search engines. No page code is needed. The
+type lists the blocks and exercises there are; the page numbers the exercises.
+
+- Text is plain, with four marks: `{key}` is a word that plays its recording,
+  `**і**` is Ukrainian print, `*m*` is an English letter or word spoken about,
+  `[text](https://…)` is a link. A key without a recording stops the build.
+- Give the cover one scene. A scene is an inline drawing whose colours come
+  from the `--art-*` names in `lesson/art.css`, so one drawing serves day and
+  night. Other pictures carry an alt text, and a photo a caption with its
+  author, licence and link.
+- Each part gets the next ornament of the register, on its stamp and on the
+  trail. The trail stands beside the text on a wide screen. On a phone it is
+  one line at the top that opens to the list, like the map of a life.
+- Colours, type and cards of the exercises live in `lesson/lesson.css` under
+  `.tp-lesson`. The same exercises on the site's other pages stay as they are.
+  Blue belongs to the vowels, because the text of lesson 1 says so.

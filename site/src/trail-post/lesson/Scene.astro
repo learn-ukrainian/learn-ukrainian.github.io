@@ -1,0 +1,6 @@
+---
+import type { LessonScene } from './lesson';
+interface Props { scene: LessonScene }
+const { svg, width, height, alt } = Astro.props.scene;
+---
+<figure class="scene"><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt} set:html={svg} /></figure>

@@ -17,7 +17,9 @@ import Quiz, { QuizQuestion } from '@site/src/components/Quiz';
 import StressWords from '@site/src/components/StressWords';
 import TypeWords, { typingReply } from '@site/src/components/TypeWords';
 import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
-import * as lesson from '@site/src/data/a1/lessons/lesson-01/lesson';
+import * as data from '@site/src/data/a1/lessons/lesson-01/lesson';
+import { numberExercises, parseProse, type LessonBlock } from '@site/src/trail-post/lesson/lesson';
+import { initTrail } from '@site/src/trail-post/lesson/trail';
 
 const play = vi.hoisted(() => vi.fn((_clip: { url: string }) => ({ ok: true, token: 1 })));
 vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
@@ -25,20 +27,22 @@ vi.mock('@site/src/lib/audio/clip-playback', async (original) => ({
   getPageClipPlayer: () => ({ play, stop: () => {}, stopToken: () => {}, pause: () => {}, subscribe: () => () => {} }),
 }));
 
-const { alphabet, exercises, keyboard, recordings, vowels } = lesson;
+const { alphabet, exercises, keyboard, lesson, recordings } = data;
 const source = (path: string) => readFileSync(resolve(__dirname, '../../src', path), 'utf8');
-const page = source('pages/preview/a1-lesson-01.astro');
-const body = page.slice(page.indexOf('<CourseLayout'), page.indexOf('</CourseLayout>'));
+const template = ['LessonPage', 'LessonBlock', 'LessonExercise', 'Prose', 'Scene'].map((name) => source(`trail-post/lesson/${name}.astro`)).join('\n');
 const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
+/** A drawing counts with the words that stand in it, such as the signs of the street. */
+const drawn = (text: string) => (/^<\w/.test(text) ? text.replace(/<[^>]*>/g, ' ') : text);
 const plain = (text: string) => text.replace(/\u0301/g, '').toLowerCase();
 const played = () => play.mock.calls.map(([clip]) => clip.url.split('/').pop());
+const blocks = lesson.parts.flatMap((part) => part.blocks);
+const prose = [lesson.cover.lead, ...lesson.cover.text, ...blocks.flatMap((block) => ('p' in block ? [block.p] : []))];
 
-/** What a learner can read: the text, headings, labels and directions of the page, and every string of the lesson data. */
+/** What a learner can read: every string of the lesson data and the few words of the page itself. */
 const learnerText = [
-  ...body.replace(/\{[^{}]*\}/g, ' ').split(/<[^>]*>/), ...[...body.matchAll(/(?:instruction|title|description|alt|aria-label)="([^"]*)"/g)].map((match) => match[1]),
-  ...[...page.matchAll(/\['[a-z]+', '([^']+)'\]/g)].map((match) => match[1]),
-  ...strings(lesson).filter((text) => !/^(https?:|data:|\/audio\/)/.test(text)),
+  ...template.replace(/^---[\s\S]*?^---/gm, '').split(/<[^>]*>|\{[^{}]*\}/),
+  ...strings(data).filter((text) => !/^(https?:|data:|\/)/.test(text)).map(drawn),
 ].map((text) => text.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
 const PRODUCTION_NOTE = /\b\d+ minutes?\b|marks a recording|not counted|\bthis page\b|\bdraft\b|\bpreview\b|\bTODO\b|\bPR #?\d|#\d{3,}|\bcto-|\ba1l\d/i;
@@ -64,8 +68,8 @@ describe('A1 lesson 1: what the learner reads', () => {
   });
 
   test('defect class: the text gives the reader orders outside an exercise', () => {
-    // An exercise runs from its h4 heading to the next heading or the end of the section.
-    const text = body.slice(0, body.indexOf('<footer')).replace(/<h4>[\s\S]*?(?=<h[2-4]|<\/section>)/g, '').replace(/\{[^{}]*\}/g, ' X ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+    const outside = (block: LessonBlock) => ('exercise' in block ? [] : 'p' in block ? [block.p] : 'heading' in block ? [block.heading] : 'pictures' in block ? block.pictures.map(({ caption = '' }) => caption) : []);
+    const text = [...lesson.cover.text, ...blocks.flatMap(outside)].join(' ').replace(/\{[^{}]*\}/g, ' X ').replace(/\s+/g, ' ');
     const order = /(?:^|[.!?:] )(Listen|Watch|Read|Look|Tap|Click|Press|Play|Choose|Repeat|Say|Try|Notice|Remember|Compare|Find|Write|Trace|Learn|Don’t|Let’s)\b/;
     expect('It is short. Listen to it.').toMatch(order);
     expect(text.length).toBeGreaterThan(2500);
@@ -73,12 +77,12 @@ describe('A1 lesson 1: what the learner reads', () => {
   });
 
   test('defect class: a Ukrainian word has no recording', () => {
-    // The page and the drawings hold no Ukrainian of their own, so every word is in the lesson data.
-    expect(page).not.toMatch(/\p{Script=Cyrillic}/u);
+    // The template holds no Ukrainian of its own, so every word is in the lesson data.
+    expect(template).not.toMatch(/\p{Script=Cyrillic}/u);
     const heard = new Set(Object.values(recordings).flatMap(({ uk }) => plain(uk).match(/[\p{Script=Cyrillic}’]+/gu)!));
     const { find: _rows, build, gaps, check, ...rest } = exercises;
-    const shown = [...strings({ ...lesson, exercises: rest, credits: null, keyboard: null }), ...strings(build.map(({ scrambled: _tiles, ...item }) => item)),
-      ...strings(gaps.map(({ sentence: _gap, ...item }) => item)), ...strings(check).map((text) => text.replace(/\*\*с_р\*\*/, ''))].filter((text) => !text.startsWith('data:'));
+    const shown = [...strings({ ...data, exercises: rest, keyboard: null, lesson: blocks.filter((block) => !('exercise' in block)) }), ...strings(lesson.cover), ...strings(build.map(({ scrambled: _tiles, ...item }) => item)),
+      ...strings(gaps.map(({ sentence: _gap, ...item }) => item)), ...strings(check).map((text) => text.replace(/\*\*с_р\*\*/, ''))].filter((text) => !text.startsWith('data:')).map(drawn);
     const words = [...new Set(shown.flatMap((text) => plain(text).match(/[\p{Script=Cyrillic}’]{2,}/gu) ?? []))];
     expect(words.length).toBeGreaterThan(50);
     expect(words.filter((word) => !heard.has(word) && word !== 'та')).toEqual([]); // “ТА” is the start of a sign in one hint
@@ -87,14 +91,21 @@ describe('A1 lesson 1: what the learner reads', () => {
   test('defect class: a recording is missing, unused, from another host or without a source', () => {
     const files = readdirSync(resolve(__dirname, '../../public/audio/a1/lesson-01')).sort();
     expect(Object.keys(recordings).map((key) => `${key}.mp3`).sort()).toEqual(files);
-    const used = new Set(strings([lesson.text, lesson.phrase, lesson.words, vowels, alphabet, exercises]).filter((text) => text.startsWith('/audio/')));
+    const used = new Set([...strings(blocks), ...prose.flatMap((text) => parseProse(text, lesson.sounds)).flatMap(strings)].filter((text) => text.startsWith('/audio/')));
     expect(files.filter((file) => !used.has(`/audio/a1/lesson-01/${file}`))).toEqual([]);
     for (const [key, { source: from, voice }] of Object.entries(recordings)) {
       expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
     }
-    for (const voice of new Set(Object.values(recordings).map((item) => item.voice)).values()) {
-      expect(voice === 'anna' ? body.includes('Anna Ohoiko') : body.includes(`'${voice}'`), voice).toBe(true);
+    const credits = lesson.credits.text.join(' ');
+    const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', svitlana: 'Svitlana Churak', tohaomg: 'Tohaomg', andriana: 'Andriana' };
+    for (const { voice, source: from } of Object.values(recordings)) {
+      expect(credits, voice).toContain(names[voice]);
+      if (voice !== 'anna') expect(credits, from).toContain(encodeURI(from));
     }
+    // A photo needs its author and a link to its page; the drawings are our own.
+    const photos = blocks.flatMap((block) => ('pictures' in block ? block.pictures : [])).filter(({ src }) => !src.startsWith('data:'));
+    expect(photos).toHaveLength(1);
+    for (const { caption } of photos) expect(caption).toMatch(/\[Photo: .+\]\(https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
   });
 
   test('defect class: a stress mark is missing or doubled in a word of two or more syllables', () => {
@@ -107,9 +118,10 @@ describe('A1 lesson 1: what the learner reads', () => {
   });
 
   test('defect class: the page is indexed, or an exercise follows the site language', () => {
-    expect(page).toContain('<meta slot="head" name="robots" content="noindex, nofollow" />');
-    const tags = [...body.matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|Anagram|Order|DialogueBox)\b[^>]*?\/>/g)];
-    expect(tags.length).toBe(14);
+    expect(source('trail-post/lesson/LessonPage.astro')).toMatch(/<TrailPostA1Frame [^>]*isCourse/);
+    expect(source('trail-post/frame/TrailPostA1Frame.astro')).toContain('<meta name="robots" content="noindex, nofollow" />');
+    const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|Anagram|Order|DialogueBox)\b[^>]*?\/>/g)];
+    expect(tags.length).toBe(9);
     for (const [tag, name] of tags) expect(tag).toContain(/Quiz|FillIn|GroupSort/.test(name) ? ' englishOnly ' : 'isUkrainian={false}');
   });
 });
@@ -343,5 +355,70 @@ describe('A1 lesson 1: handwriting', () => {
     const drawn = line.querySelectorAll('path').length;
     fireEvent.click(screen.getByRole('button', { name: 'Compare with так' }));
     expect(line.querySelectorAll('path').length).toBeGreaterThan(drawn);
+  });
+});
+
+describe('A1 lesson page: one template for every lesson', () => {
+  test('defect class: a kind of exercise or block is allowed in the data but the page shows nothing for it', () => {
+    const types = source('trail-post/lesson/lesson.ts');
+    const kinds = [...types.matchAll(/\| Task<'([a-z-]+)'/g)].map((match) => match[1]);
+    expect(kinds).toHaveLength(14);
+    for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
+    const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
+    expect(fields).toHaveLength(12);
+    for (const field of fields) expect(source('trail-post/lesson/LessonBlock.astro')).toContain(`{'${field}' in block && <`);
+  });
+
+  test('defect class: the page is written for lesson 1 only', () => {
+    const page = source('pages/preview/a1-lesson-[number].astro');
+    expect(page).toContain("import.meta.glob<{ lesson: Lesson }>('../../data/a1/lessons/*/lesson.ts'");
+    expect(page + template).not.toMatch(/lessons\/lesson-\d|recordings|Lesson 1\b/);
+  });
+
+  test('defect class: a link of the trail leads nowhere, or the exercises are misnumbered', () => {
+    const ids = lesson.parts.map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const tasks = blocks.filter((block) => 'exercise' in block);
+    expect(tasks.map((block) => numberExercises(lesson).get(block))).toEqual(Array.from({ length: 19 }, (_, index) => index + 1));
+  });
+
+  test('defect class: a mark in the text is shown raw, or a word names a recording that does not exist', () => {
+    const sound = { url: '/audio/kit.mp3', text: 'кіт' };
+    expect(parseProse('So {kit}, **і** or *m*: [a (b)](https://example.org/A_(b).jpg).', { kit: sound })).toEqual([
+      { type: 'text', text: 'So ' }, { type: 'sound', sound }, { type: 'text', text: ', ' }, { type: 'uk', text: 'і' }, { type: 'text', text: ' or ' },
+      { type: 'em', text: 'm' }, { type: 'text', text: ': ' }, { type: 'link', text: 'a (b)', href: 'https://example.org/A_(b).jpg' }, { type: 'text', text: '.' },
+    ]);
+    expect(() => parseProse('{dog}', { kit: sound })).toThrow('{dog}');
+    for (const text of [...prose, ...lesson.credits.text]) {
+      for (const token of parseProse(text, lesson.sounds)) if (token.type === 'text') expect(token.text).not.toMatch(/[{}*[\]]/);
+    }
+  });
+
+  test('defect class: the trail marks the wrong part, or its list cannot be closed', () => {
+    const { container } = render(<>
+      <nav data-trail><button type="button" aria-expanded="false"><b /><span /></button><ol><li><a href="#one">One</a></li><li><a href="#two">Two</a></li></ol></nav>
+      <section id="one" /><section id="two" />
+    </>);
+    const top = (id: string, value: number) => vi.spyOn(document.getElementById(id)!, 'getBoundingClientRect').mockReturnValue({ top: value } as DOMRect);
+    top('one', 10);
+    top('two', 5000);
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(9000);
+    initTrail(container);
+    const button = screen.getByRole('button');
+    const here = () => container.querySelector('a[aria-current="location"]')?.textContent;
+    expect([here(), button.textContent]).toEqual(['One', 'One1 / 2']);
+    top('one', -4000);
+    top('two', 20);
+    fireEvent.scroll(window);
+    expect([here(), button.textContent]).toEqual(['Two', 'Two2 / 2']);
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.keyDown(screen.getByRole('link', { name: 'One' }), { key: 'Escape' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button).toHaveFocus();
+    fireEvent.click(button);
+    fireEvent.click(document.body);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    vi.restoreAllMocks();
   });
 });

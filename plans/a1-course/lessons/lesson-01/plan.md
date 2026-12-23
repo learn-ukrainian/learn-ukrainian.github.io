@@ -1,6 +1,7 @@
 # A1 lesson 1: the alphabet and the vowels
 
 Page: `/preview/a1-lesson-01/` (unlisted, not indexed). Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
+Design: Trail Post. The page is the template every A1 lesson uses, `site/src/trail-post/lesson/`; `site/src/trail-post/shell/design.md` says how to add a lesson.
 Text: `plans/a1-course/lessons/lesson-01-text/lesson.md` at 59c53cd132 (PR #14336), with the changes below.
 Afterwards the learner has met all 33 letters, hears the six vowels and the stress of a word, and can say hello and give a name.
 
@@ -76,6 +77,13 @@ All other forms and stress marks are those of the reviewed text.
 Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
 In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
 Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.
+
+## Art
+
+- Cover: a street in Kyiv with the signs РЕСТОРАН, КАВА and the metro М, and two people who greet each other. Part 4: the same two in a park. Both are drawn for this lesson and have a day and a night (`scenes.ts`).
+- Signs, food and animals: drawn for this lesson (`pictures.ts`).
+- One photo, the metro sign: [Kiev metro - metro sign.jpg](https://commons.wikimedia.org/wiki/File:Kiev_metro_-_metro_sign.jpg), Roland Geider, public domain, cropped.
+- The ornaments come from the register of the design.
 
 ## Open
 
