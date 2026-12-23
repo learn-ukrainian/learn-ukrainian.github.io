@@ -8,6 +8,8 @@ const LESSONS = ['', 'preview/', 'a1/'].flatMap((folder) =>
   (existsSync(`dist/${folder}`) ? readdirSync(`dist/${folder}`) : []).filter((name) => /^a1-lesson-\d+$/.test(name)).map((name) => `/${folder}${name}/`));
 
 for (const lesson of LESSONS) {
+  // Defect class: a cut, covered, unreadable or lost part of the page, a cover without a picture, a label that is not
+  // English, or an error, on a phone or on a wide screen, by day or by night.
   for (const width of [390, 1440]) {
     test(`${lesson} at ${width} px looks right by day and by night`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -20,6 +22,8 @@ for (const lesson of LESSONS) {
       expect(faults).toEqual([]);
     });
   }
+  // Defect class: an exercise that nobody can finish, that calls a right answer wrong or a wrong one right, that gives
+  // no reason, or whose recording does not play; and a page that breaks once the answers are shown.
   for (const [answers, width] of [['right', 1440], ['wrong', 390]] as const) {
     test(`${lesson} answers a learner who is ${answers}`, async ({ page }) => {
       test.setTimeout(120_000);
@@ -30,6 +34,7 @@ for (const lesson of LESSONS) {
       expect(faults).toEqual([]);
     });
   }
+  // Defect class: a label that follows the language of the site, although the lesson is written for English speakers.
   test(`${lesson} stays in English when the site is in Ukrainian`, async ({ page, context }) => {
     await openLesson(page, lesson);
     const english = await wordsOf(page);
@@ -83,6 +88,8 @@ const PLANTED: [name: string, plant: (page: string) => string, fault: string | n
   ['a script that breaks', add('<script>throw new Error("broken")</script>'), 'the page throws “broken”'],
   ['an error in the console', add('<script>console.error("no key")</script>'), 'the console says “no key”'],
   ['labels in Ukrainian', add('<p id="label">Quiz</p><script>if (localStorage["lu-chrome-locale"] === "uk") label.textContent = "Тест"</script>'), 'another language'],
+  ['a label that is always in Ukrainian', swap('<div data-activity="quiz-question">', '<p>Оберіть</p><div data-activity="quiz-question">'), '“Оберіть” is not in the data of the exercise'],
+  ['an answer without a mark', swap("data-correct=", "data-other="), 'not marked as right or wrong'],
   ['a word that does not play', swap(`onclick = () => say('${SOUND}')`, 'onclick = null'), `Listen: the recording ${SOUND} does not play`],
   ['an answer without a sound', swap(`    say('${SOUND}');\n`, ''), `right: the recording ${SOUND} does not play`],
   ['a right answer called wrong', swap("=== 'кіт'", "!== 'кіт'"), 'a right answer is called wrong'],
