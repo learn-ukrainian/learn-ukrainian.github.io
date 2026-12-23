@@ -1,88 +1,84 @@
-# A1+ lesson 1: "Hello!"
+# A1 lesson 1: the alphabet and the vowels
 
-First version, corrected after three reviews. Page: `/preview/a1-lesson-01/` (unlisted, not indexed). Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
-Afterwards the learner can greet a friend, ask how they are and answer, and read, write and type six letters, six words and short sentences.
+Page: `/preview/a1-lesson-01/` (unlisted, not indexed). Content: `site/src/data/a1/lessons/lesson-01/lesson.ts`.
+Text: `plans/a1-course/lessons/lesson-01-text/lesson.md` at 59c53cd132 (PR #14336), with the changes below.
+Afterwards the learner has met all 33 letters, hears the six vowels and the stress of a word, and can say hello and give a name.
 
-## Steps: 55 minutes
+## Order
 
-| Step | Min | What it teaches | What the learner does |
-| --- | ---: | --- | --- |
-| 1 Say hello | 9 | Привіт! Як справи? Добре. By ear only | hears a three-turn talk, repeats, chooses, takes both parts |
-| 2 First two letters | 7 | М А, syllables, мама, the stress mark | hears, writes in print, finds, reads, traces the joined form, copies a word without help |
-| 3 Two more letters | 8 | Т О, тато, там; "Тато там." without "is" | the same, builds words, reads handwriting |
-| 4 Last two letters | 8 | У К, тут, так, мак; У is not an English y | the same, tells six words apart |
-| 5 Here and there | 8 | тут "in this place", там "in that place"; sentences, a question by voice (words and arrows), an answer with Так | reads pictures and a talk, chooses, builds sentences |
-| 6 Write and type | 6 | two handwritten sentences, the six keys | traces, writes from memory, types |
-| 7 About you | 3 | the same sentences about the learner's own family | types, says them, greets a real person |
-| 8 Words | 2 | lesson dictionary | reads, listens |
-| 9 Check yourself | 4 | five questions, links back to each step | answers without looking back |
+1. A few things about Ukrainian
+2. The alphabet: letters that look familiar, letters that only look familiar, joined handwriting, 33 cards; exercises 1 to 5
+3. The vowels: names, each vowel alone and in words, words that differ by one vowel, stress; exercises 6 to 13
+4. Hello, and your name; exercises 14 to 17
+5. Words; exercise 18
+6. A short check: exercise 19
 
-The 55 minutes are an estimate. No learner has been timed yet.
-"More practice" is outside them: a longer listen, a word hunt, four words to build. The teacher part is the only folded part.
+## Exercises
 
-## Letters
+| Exercise | Type | Practises | Items |
+| --- | --- | --- | ---: |
+| 1 Signs | Quiz | recognising a whole word on a sign | 5 |
+| 2 Find the letter | MarkTheWords | the shapes В, Н, Р, У, capital and small | 4 |
+| 3 Handwritten letters | ImageToLetter | т, и, п, д, г by hand and in print | 5 |
+| 4 Handwritten words | Quiz | reading мама, тато, тут, так by hand | 4 |
+| 5 Write | Handwriting | tracing six letters and three words, one copy without help | 10 |
+| 6 Six vowels with Anna | WatchAndRepeat | saying each vowel after a teacher | 6 |
+| 7 The first vowel | Quiz | hearing the first vowel of a name | 5 |
+| 8 The missing vowel | FillIn | і and и by ear | 6 |
+| 9 Listen and look | Quiz | сік, сир, суп and кіт, кит by ear | 5 |
+| 10 Syllables | CountSyllables | a word has as many syllables as vowels | 5 |
+| 11 The strong vowel | PracticeStress | hearing the stress | 6 |
+| 12 Build the word | Anagram | word and spelling | 5 |
+| 13 Type the word | TypeWords | spelling by ear on Ukrainian keys | 6 |
+| 14 Five phrases | MatchUp | what each phrase means | 5 |
+| 15 What do you say? | Quiz | the right phrase for a situation | 4 |
+| 16 Put the talk in order | Order | the course of a first meeting | 4 |
+| 17 Talk with Anna | DialogueBox | saying one's own lines | 6 |
+| 18 Family, food, places | GroupSort | the meaning of twelve words | 12 |
+| 19 Five questions | Quiz | a look back at the whole lesson | 5 |
 
-М А, then Т О, then У К: exactly the letters of the six words for reading. A new step uses only letters taught so far.
-Each letter comes first in print, capital and small with numbered strokes, then joined, then in a word copied without a model.
-The stroke order is one common order; no source prescribes it here.
-Everything else in Ukrainian is under the visible sign 👂 "listen and repeat". `site/tests/unit/a1-lesson-01.test.tsx` checks both.
-Directions, help and feedback stay English even when the site language is Ukrainian (`englishOnly` on the quiz and the building exercise).
-Typing accepts a statement with or without a full stop. A question mark there gets its own hint.
+Nineteen exercises, fourteen types, 108 items. All types are the site's own.
+`StressWords` is a small host, not a new type: `PracticeStress` shows one word and waits for a parent that knows the next one.
+No exercise asks which consonant makes which sound. Letters of later lessons are only recognised by shape, or stand inside a whole word that is heard.
+Every answer gets a reason or a result, and the recording. A wrong answer can be tried again or shows the right one.
 
-## Words and where they return
+## Changes to the text
 
-| Word | First met | Comes back in |
-| --- | --- | --- |
-| ма́ма, mum | 2 | 3, 5, 6, 7, 8, more |
-| та́то, dad | 3 | 5, 6, 7, 8, 9 |
-| там, there | 3 | 4, 5, 6, 7, 8, 9, more |
-| тут, here | 4 | 5, 6, 7, 8, 9, more |
-| так, yes | 4 | 5, 6, 8, 9, more |
-| мак, poppy | 4 | 5, 6, 8, 9, more |
-| 👂 Приві́т! | 1 | 1 (choices, talk), 7, 8, 9 |
-| 👂 Як спра́ви? | 1 | 1 (choices, talk), 7, 8, 9, more |
-| 👂 До́бре. | 1 | 1 (choices, talk), 8, 9, more |
+- Left out: the column with English sound comparisons, the names of the consonants with their hints, "Twenty new letters", the minutes and the note about the play sign.
+- Each letter now has a card: print, handwriting, one recorded word or name, and Anna Ohoiko's video, which opens inside the card.
+- The six vowels are heard alone, then in three words each. сік, сир, суп and кіт, кит are compared by ear, with pictures.
+- "Ukrainian has no articles", with one example.
+- Added: "A word has as many syllables as it has vowels", because exercise 10 needs it.
+- Added words, one for each letter that had none: банк, готель, ґудзик, екзамен, євро, журнал, зоопарк, Київ, лимон, меню, футбол, центр, чай, школа, борщ. They stand on the cards only and are not in the word list.
+- Outside the exercises nothing tells the reader what to do. Credits are at the end.
 
-## State Standard 2024, A1
+`site/tests/unit/a1-lesson-01.test.tsx` fails when a production note, a description of a sound or an order outside an exercise comes back.
 
-Greets and answers a greeting; asks and answers a simple question; confirms with так; says where somebody is (тут, там); follows a short dialogue on a familiar topic; knows printed and handwritten letters, capital and small; tells a statement from a question by voice and by the question mark; copies words.
+## Language checks
 
-## Sources
-
-- Forms: all 14 forms checked are in VESUM (мама, тато, тут, там, так, мак, привіт, як, справи, справа, добре, у, мене, все). Stress: ULIF for мама, тато, привіт, справи and добре.
-- Comma in "Так, мама тут.": Правопис 2019, § 158, I.10.
-- The greeting talk is our own: Привіт! Як справи? Добре. Three common phrases, each a whole recording. No publisher's dialogue is shown or played.
-- Meaning of тут and там: СУМ-20 (mirror copy), "у цьому місці" and "у тому місці, у тих місцях"; ULIF has no short meaning for them.
-- Russianism check of the three phrases: nothing against them in Антоненко-Давидович (index and book text).
-- Sentences with тут and там are our own, two or three words each.
-- Letter sounds: heard in the recorded words мама, тато, тут, так. Anna Ohoiko's letter videos are optional links, because their slides show untaught words. Drawings and joined handwriting are made for this lesson.
-- Word list: the A1 word list for lesson 1. Shape: the A1 course outline and research notes. No course's sentence, exercise or order is copied.
+Forms of the added words: VESUM, all found. Stress: ULIF for every added word of two or more syllables.
+All other forms and stress marks are those of the reviewed text.
 
 ## Sound
 
-Ten recordings from the Shtooka Project on Wikimedia Commons, all CC BY 3.0 US, stored with the page in `site/public/audio/a1/lesson-01/`.
-Nothing plays from another host. Each clip is one whole recording, never joined from pieces.
+67 recordings in `site/public/audio/a1/lesson-01/`; each word, phrase and exercise item has one. No synthetic voice, nothing from a paid page.
 
-| File | Recording | Authors named on Commons |
-| --- | --- | --- |
-| hi, fine, mum, dad, here, there, yes, poppy | Привіт, Добре, мама, тато, тут, там, так, мак | Halia Raptova, Nicolas Vion |
-| how-are-you, all-fine | Як справи? У мене все добре. | Association Shtooka, Svitlana Churak |
+| Voice | Recordings | Licence or source |
+| --- | ---: | --- |
+| Anna Ohoiko | 33 | free pages of ukrainianlessons.com |
+| Halia Raptova, Shtooka | 21 | CC BY 3.0 US |
+| Zhenia Muzyka, Shtooka | 8 | CC BY 3.0 US |
+| Svitlana Churak, Shtooka | 2 | CC BY 3.0 US |
+| Tohaomg, Lingua Libre | 1 (the vowel О) | CC BY-SA 4.0 |
+| Andriana, Lingua Libre | 2 (the vowels Е, И) | CC0 |
 
-Changes: silence cut, noise lowered in the second voice's two files, saved as MP3. The page says so and links every original.
-In the talk Halia is always the first voice and Svitlana the second.
-Speech recognition (faster-whisper small, 2026-12-23) writes the expected words for nine files. For "тато" it writes "тату" without help and "тато" when given the lesson's word list.
-The sound itself fits о: the first formant of the last vowel is about 375 Hz, against about 360 in the same speaker's "добре" and 295 in "тут".
-**No person has listened to the clips for this lesson yet.**
-
-**Missing audio**, so there is no play button:
-
-- Тато там. Мама там. Мама тут. Мак тут. Мак там.
-- Мама тут? Так, мама тут. Тато тут? The page shows the voice with arrows.
-- the syllables ма, ам, та, то, ат, от, ту, ут, ка, ак
-- the six letter sounds on their own
+Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
+In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
+Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.
 
 ## Open
 
-- A person must listen to every clip once, "тато" first.
-- A real beginner should be timed.
-- Independent Ukrainian review and a second editor's version follow.
+- No person has listened to all 67 files in this page yet.
+- The videos load from YouTube's privacy address. That they play could not be proven on the build machine, because YouTube asks it to sign in.
+- The vowels alone come from three voices.
+- The handwriting is drawn for this lesson. A teacher should look at the letters outside exercise 5.

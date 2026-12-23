@@ -2,9 +2,15 @@ import React, { useRef, useState } from 'react';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { stripStress } from './graphemes';
+import { AnswerSound, type ItemSound } from './SayWord';
 import { ukrainianLang } from './utils';
 
 export interface MarkTheWordsActivityProps {
+  /**
+   * @schemaDescription Recording heard after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
   /**
    * @schemaDescription Text passage shown to the learner.
    * @ukrainianText true
@@ -41,6 +47,7 @@ export function MarkTheWordsActivity({
   correctWords,
   instruction,
   unit = 'words',
+  sound,
   isUkrainian,
   onComplete,
   disabled = false,
@@ -213,6 +220,7 @@ export function MarkTheWordsActivity({
                 </span>
               </>
             )}
+            <AnswerSound sounds={sound} />
           </div>
           <div className={styles.buttonRow}>
             <button className={styles.resetButton} onClick={handleReset} disabled={disabled}>

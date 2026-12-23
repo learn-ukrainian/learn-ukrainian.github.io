@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import activity from './Activities.module.css';
-import { HANDWRITING_HEIGHT, layoutHandwriting } from './handwriting';
+import { HANDWRITING_HEIGHT, layoutHandwriting } from './letterStrokes';
 import styles from './Writing.module.css';
 
 function Pad({ text, print = false, copy = false }: { text: string; print?: boolean; copy?: boolean }) {

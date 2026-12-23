@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import KitMatchUp from '../../../packages/activity-kit/src/components/MatchUp';
 import { isA1ActivityPage, useActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import ActivityHelp from './ActivityHelp';
+import { playSound } from './SayWord';
 
 export interface MatchPair {
   /**
@@ -29,6 +30,16 @@ export interface MatchPair {
 }
 
 export interface MatchUpProps {
+  /**
+   * @schemaDescription Recordings by left item; a left tile plays when it is tapped.
+   * @ukrainianText false
+   */
+  sounds?: Record<string, string>;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
+   * @ukrainianText false
+   */
+  englishOnly?: boolean;
   /**
    * @schemaDescription Pairs value consumed by this component.
    * @ukrainianText true
@@ -57,10 +68,21 @@ export interface MatchUpProps {
 }
 
 /** Follow site chrome locale toggle; ignore bake-time isUkrainian={false}. */
-export default function MatchUp(props: MatchUpProps) {
-  const isUkrainian = useActivityIsUkrainian(props.isUkrainian);
-  const localizedChrome = isA1ActivityPage()
+export default function MatchUp({ sounds, englishOnly = false, ...props }: MatchUpProps) {
+  const isUkrainian = useActivityIsUkrainian(props.isUkrainian) && !englishOnly;
+  const localizedChrome = englishOnly || isA1ActivityPage()
     ? { help: <ActivityHelp activityType="match-up" isUkrainian={isUkrainian} /> }
     : undefined;
-  return <KitMatchUp {...props} isUkrainian={isUkrainian} localizedChrome={localizedChrome} />;
+  const board = <KitMatchUp {...props} isUkrainian={isUkrainian} localizedChrome={localizedChrome} />;
+  if (!sounds) return board;
+  return (
+    <div
+      onClickCapture={(event) => {
+        const tile = (event.target as HTMLElement).closest<HTMLElement>('[data-activity="match-left-tile"]');
+        if (tile) playSound(sounds[props.pairs[Number(tile.dataset.originalIndex)].left]);
+      }}
+    >
+      {board}
+    </div>
+  );
 }

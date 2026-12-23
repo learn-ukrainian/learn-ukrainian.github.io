@@ -7,7 +7,7 @@ import {
   useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
-import { shuffleNotCorrect, ukrainianLang } from './utils';
+import { shuffleNotCorrect } from './utils';
 import { stripStress } from './graphemes';
 
 /** Letter-tile word builders (answer has no spaces) vs sentence builders. */
@@ -221,7 +221,6 @@ export function UnjumbleQuestion({
             <button
               key={word.id}
               className={styles.wordTile}
-              lang={ukrainianLang(word.text)}
               style={{
                 backgroundColor: word.color,
                 color: 'white',
@@ -253,7 +252,6 @@ export function UnjumbleQuestion({
           <button
             key={word.id}
             className={styles.wordTile}
-            lang={ukrainianLang(word.text)}
             style={{
               backgroundColor: word.color,
               color: 'white',
@@ -348,18 +346,11 @@ interface UnjumbleProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
-  /**
-   * @schemaDescription Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
-   * @ukrainianText false
-   */
-  englishOnly?: boolean;
 }
 
-export default function Unjumble({ items, instruction, children, isUkrainian: bakedIsUkrainian, englishOnly = false }: UnjumbleProps) {
-  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const siteLocale = useChromeLocale();
-  const isUkrainian = followsUkrainian && !englishOnly;
-  const locale = englishOnly ? 'en' : siteLocale;
+export default function Unjumble({ items, instruction, children, isUkrainian: bakedIsUkrainian }: UnjumbleProps) {
+  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const locale = useChromeLocale();
   const wordMode = Boolean(items?.length) && items!.every((item) => isWordUnjumbleAnswer(item.answer));
   const headerLabel = wordMode
     ? (isUkrainian ? 'Складіть слово' : 'Build the Word')

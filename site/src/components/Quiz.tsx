@@ -4,6 +4,7 @@ import { parseMarkdown, ukrainianLang, useShuffledChoices } from './utils';
 import ActivityHelp from './ActivityHelp';
 import ClipPlayer, { ClipCredit, getSharedClipCredit } from './ClipPlayer';
 import YouTubeVideo from './YouTubeVideo';
+import { AnswerSound, type ItemSound } from './SayWord';
 import { LOCAL_AUDIO_RE, isPlayableAudioUrl, isSafeExternalUrl } from '../lib/audio/clip-playback';
 import {
   chromeFacingBilingual,
@@ -15,8 +16,9 @@ export interface ChoiceImage {
   kind: 'image';
   src: string;
   alt: string;
-  credit: string;
-  credit_url: string;
+  /** Left out for a drawing made for the page itself. */
+  credit?: string;
+  credit_url?: string;
 }
 
 type AudioCredit = { text: string; url: string };
@@ -64,6 +66,7 @@ interface QuizQuestionProps {
   optionMedia?: (ChoiceMedia | null)[];
   hideAudioCredit?: boolean;
   image?: QuizQuestionItem['image'];
+  sounds?: ItemSound[];
 }
 
 function isAudioHost(host: NonNullable<QuizQuestionItem['host']>) {
@@ -72,7 +75,7 @@ function isAudioHost(host: NonNullable<QuizQuestionItem['host']>) {
 }
 
 export function QuizQuestion({
-  question, options, correctIndex, explanation, optionWhy, isUkrainian, host, optionMedia, hideAudioCredit, image,
+  question, options, correctIndex, explanation, optionWhy, isUkrainian, host, optionMedia, hideAudioCredit, image, sounds,
 }: QuizQuestionProps) {
   // Fresh random order after hydration, tracking original indices
   const indexedOptions = useMemo(
@@ -165,7 +168,7 @@ export function QuizQuestion({
             return (
               <div key={index} className={styles.mediaChoice}>
                 {choice}
-                <small><a href={media.credit_url}>{media.credit}</a></small>
+                {media.credit && <small><a href={media.credit_url}>{media.credit}</a></small>}
               </div>
             );
           }
@@ -194,6 +197,7 @@ export function QuizQuestion({
           ) : (
             explanation && <p className={styles.explanation}>{explanation}</p>
           )}
+          <AnswerSound sounds={sounds} />
         </div>
       )}
     </div>
@@ -201,6 +205,11 @@ export function QuizQuestion({
 }
 
 interface QuizQuestionItem {
+  /**
+   * @schemaDescription Recordings shown with the feedback; the first one plays at once.
+   * @ukrainianText true
+   */
+  sounds?: ItemSound[];
   /**
    * @schemaDescription Optional picture shown under the question; alt describes it without giving the answer.
    * @ukrainianText false
@@ -324,6 +333,7 @@ export default function Quiz({ questions, instruction, children, isUkrainian: ba
               host={item.host}
               optionMedia={item.option_media}
               image={item.image}
+              sounds={item.sounds}
               isUkrainian={isUkrainian}
               hideAudioCredit={Boolean(sharedCredit)}
             />

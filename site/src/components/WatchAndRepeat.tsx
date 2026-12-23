@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
+import YouTubeVideo from './YouTubeVideo';
 
 interface WatchAndRepeatItem {
   /**
@@ -38,6 +39,11 @@ interface WatchAndRepeatItem {
 
 interface WatchAndRepeatProps {
   /**
+   * @schemaDescription Asks YouTube for nothing until a video is started; then plays it from the privacy address.
+   * @ukrainianText false
+   */
+  onClickOnly?: boolean;
+  /**
    * @schemaDescription Array of activity items rendered by the component.
    * @ukrainianText true
    */
@@ -69,6 +75,7 @@ export default function WatchAndRepeat({
   title,
   instruction,
   isUkrainian: bakedIsUkrainian,
+  onClickOnly = false,
 }: WatchAndRepeatProps) {
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -131,7 +138,9 @@ export default function WatchAndRepeat({
           <div className={directStyles.warWordDisplay}>{item.word}</div>
         )}
 
-        {videoId ? (
+        {videoId && onClickOnly ? (
+          <YouTubeVideo key={videoId} id={videoId} label={`the letter ${item.letter}`} onClickOnly />
+        ) : videoId ? (
           playing ? (
             <div className={directStyles.warVideoWrapper} data-activity="war-video">
               <iframe

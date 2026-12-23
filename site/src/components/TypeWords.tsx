@@ -1,9 +1,15 @@
 import { useId, useRef, useState } from 'react';
 import activity from './Activities.module.css';
 import { stripStress } from './graphemes';
+import SayWord, { AnswerSound, playSound, type ItemSound } from './SayWord';
 import styles from './Writing.module.css';
 
 export interface TypeWordsItem {
+  /**
+   * @schemaDescription Recording to listen to before answering; it plays again after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
   /**
    * @schemaDescription What to type, given in English.
    * @ukrainianText false
@@ -96,6 +102,7 @@ export default function TypeWords({ items, rows, instruction }: TypeWordsProps) 
     const problem = typingReply(value, item.answers);
     setRight(!problem);
     setReply(problem || 'Right!');
+    if (problem) playSound(item.sound?.url);
   };
   const go = (next: number) => {
     setIndex(next);
@@ -118,6 +125,7 @@ export default function TypeWords({ items, rows, instruction }: TypeWordsProps) 
           {item.image && <img src={item.image.src} alt={item.image.alt} />}
           <span id={promptId}>{item.prompt}</span>
         </label>
+        {item.sound && <SayWord key={item.sound.url} url={item.sound.url} label="the word" />}
         <input
           ref={field}
           className={styles.field}
@@ -145,6 +153,7 @@ export default function TypeWords({ items, rows, instruction }: TypeWordsProps) 
         <p role="status" className={`${styles.reply} ${right ? styles.right : styles.wrong}`} data-correct={reply ? right : undefined}>
           {reply}
         </p>
+        {right && <AnswerSound sounds={item.sound} />}
         <div className={styles.tools}>
           {!(right && last) && <button type="submit" className={styles.main}>{right ? 'Next' : 'Check'}</button>}
           {!right && reply && (

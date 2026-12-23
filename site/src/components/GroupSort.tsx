@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import styles from './Activities.module.css';
 import { shuffle } from './utils';
 import ActivityHelp from './ActivityHelp';
+import { playSound } from './SayWord';
 import { pickChipColor } from './chipColors';
 import {
   chromeFacingBilingual,
@@ -26,6 +27,16 @@ function entryWhy(entry: GroupSortEntry): string | undefined {
 
 interface GroupSortProps {
   /**
+   * @schemaDescription Recordings by word; a tile plays its word when it is tapped.
+   * @ukrainianText false
+   */
+  sounds?: Record<string, string>;
+  /**
+   * @schemaDescription Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
+   * @ukrainianText false
+   */
+  englishOnly?: boolean;
+  /**
    * @schemaDescription Groups value consumed by this component.
    * @ukrainianText true
    */
@@ -42,9 +53,11 @@ interface GroupSortProps {
   isUkrainian?: boolean;
 }
 
-export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian }: GroupSortProps) {
-  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const locale = useChromeLocale();
+export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkrainian, sounds, englishOnly = false }: GroupSortProps) {
+  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const siteLocale = useChromeLocale();
+  const isUkrainian = followsUkrainian && !englishOnly;
+  const locale = englishOnly ? 'en' : siteLocale;
   const groupNames = Object.keys(groups);
 
   // Flatten and shuffle all items with colors
@@ -202,6 +215,7 @@ export default function GroupSort({ groups, instruction, isUkrainian: bakedIsUkr
   };
 
   const handleTileSelect = (itemId: string) => {
+    playSound(sounds?.[allItems.find((item) => item.id === itemId)?.word ?? '']);
     if (showResult) return;
     setSelectedItemId((prev) => (prev === itemId ? null : itemId));
   };
