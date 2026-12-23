@@ -86,7 +86,7 @@ Letters М А Т О У К. By ear: Приві́т! Як спра́ви?
 - Ма́мо, тут мак. [on DF 3.1]
 - Та́ту, ма́ма там. [on DF 3.1]
 - Приві́т, та́ту! 👂 [on LIT6 p. 185]
-- Як ма́ма? 👂 [on AVR7 p. 94] · “How is your mum?”, to a friend
+- Як ма́ма? 👂 [on AVR7 p. 91] · “How is your mum?”, to a friend
 
 **Dialogue 1: Where is dad?** [built on DF 3.1; DF 1.3]
 
@@ -95,7 +95,7 @@ Letters М А Т О У К. By ear: Приві́т! Як спра́ви?
 — Та́то там?  
 — Так, та́то там.  
 
-**Dialogue 2: Two friends (by ear)** [built on PON4 p. 65; AVR7 p. 94]
+**Dialogue 2: Two friends (by ear)** [built on PON4 p. 65; AVR7 p. 91]
 
 — Приві́т!  
 — Приві́т! Як спра́ви?  
@@ -360,7 +360,7 @@ Letters Б З Г Й Я Ь. The soft sign; voiced and voiceless sounds. By ear: �
 - А де я? [ZAH2 p. 78]
 - Я тут. [SAM-1]
 - Це друг. [STD L356]
-- Як ти? [AVR7 p. 94] · to a friend: “How are you?”
+- Як ти? [AVR7 p. 91] · to a friend: “How are you?”
 - Так, будь ла́ска. [DF 9.2] · accepting an offer
 - Як вас зва́ти? (u) [MEL5 p. 189] · to a stranger or an older person
 - А вас? (u) [MEL5 p. 189] · “And your name?”, after your own name
@@ -859,7 +859,7 @@ No new words, letters or grammar.
 - Де мій телефо́н? [on DF 3.3]
 - Ду́же дя́кую! До поба́чення! [on STD L455–477]
 
-**Dialogue 1: First conversation** [built on DF 7.1; AVR7 p. 94; DF 21.3]
+**Dialogue 1: First conversation** [built on DF 7.1; AVR7 p. 91; DF 21.3]
 
 — Приві́т! Мене́ зва́ти Марі́я. А як тебе́ зва́ти?  
 — Андрі́й.  
