@@ -11,8 +11,8 @@ and the dry, questioning voice.
 | Measure | First edition | Second edition |
 | --- | ---: | ---: |
 | Paragraphs | 94 | 81 |
-| Words | 3,109 | 3,417 |
-| Astra's words kept, in order | | 79 % |
+| Words | 3,109 | 3,423 |
+| Astra's words kept, in order | | 78 % |
 | Paragraphs with no word changed | | 11 |
 
 ## What changed everywhere
@@ -93,3 +93,9 @@ The corrected pack, and the same kinds of mistake elsewhere:
 
 The reviewer's notes on length and rhythm are left as they are: they name no error, and this round only settles findings.
 The lines about the models that wrote the text are gone from the page.
+
+The review of `7ec6e84bd1` had one finding.
+
+| Finding | Answer |
+| --- | --- |
+| «До них обох гетьман біг» sends him to two churches in Vilnius that were not built yet (44) | Corrected, in other words than proposed. The sentence now only says that the tale names the Trinity and Saint Nicholas where it tells of the prayer before the crossing (Ulianovskyi, p. 47). The run stays in 37, in the words of the tale. No other sentence in the 81 paragraphs has a pronoun that points at the wrong place. |
