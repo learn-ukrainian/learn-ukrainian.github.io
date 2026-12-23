@@ -332,8 +332,6 @@ def _verify_module_build(env: MutationEnv, response: Any) -> None:
     assert _telemetry_rows(env, "module_builds.db", "module_build_participants") == 1
 
 
-_RETIRED = "retired legacy write; the 410 tombstone is the route's only response"
-
 RECIPES: dict[str, MutationRecipe] = {
     "POST /api/atlas-jobs/submit": MutationRecipe(
         store="fixture batch_state/atlas-jobs registry (ATLAS_JOB_REGISTRY)",
@@ -360,22 +358,6 @@ RECIPES: dict[str, MutationRecipe] = {
         },
         setup=_setup_atlas_close,
         verify=_verify_atlas_close,
-    ),
-    "POST /api/comms/acknowledge/{message_id}": MutationRecipe(
-        store="none (retired)",
-        expected_statuses=(410,),
-        reason=_RETIRED,
-    ),
-    "POST /api/comms/channels/{name}/post": MutationRecipe(
-        store="none (retired)",
-        expected_statuses=(410,),
-        reason=_RETIRED,
-        body_factory=lambda: {"body": "opsec synthetic channel post"},
-    ),
-    "POST /api/comms/cleanup": MutationRecipe(
-        store="none (retired)",
-        expected_statuses=(410,),
-        reason=_RETIRED,
     ),
     "POST /api/epics/v1/{stream_id}/claim": MutationRecipe(
         store="fixture epics session-stream DB (ctx.stores.epics_store)",
@@ -462,18 +444,12 @@ RECIPES: dict[str, MutationRecipe] = {
     ),
 }
 
-# The 410 tombstones a coming lu-machinery release removes (machinery #3062).
-# Only these recipes may name a route the app no longer serves, so the sweep
-# passes on the release before the removal and on the one after it. While a
-# route is served, its recipe still runs. Once the removal is adopted, delete
-# this set together with the three recipes.
-RETIRING_ROUTE_KEYS = frozenset(
-    {
-        "POST /api/comms/acknowledge/{message_id}",
-        "POST /api/comms/channels/{name}/post",
-        "POST /api/comms/cleanup",
-    }
-)
+# Routes a coming lu-machinery release removes (machinery #3334). Only these
+# recipes may name a route the app no longer serves, so the sweep passes on the
+# release before the removal and on the one after it. While a route is served,
+# its recipe still runs. Once the removal is adopted, empty this set and delete
+# its recipes.
+RETIRING_ROUTE_KEYS = frozenset({"POST /api/observer/presence"})
 
 
 # Expected refusals exercised alongside a route's primary recipe. Each runs
