@@ -1,0 +1,56 @@
+# History lessons on the site
+
+One lesson is one folder, `src/data/history/lessons/<slug>/`: `lesson.json` and its pictures.
+A new lesson needs no page code.
+
+## Bring in the next lesson
+
+Run these from `site/`.
+
+1. Take the approved folder `plans/history-drafts/<name>`. The reviewed page is
+   `render/draft.html`; `render/SHA256SUMS` lists the approved files.
+2. Import it. `--year` is the year the story begins (negative before our era) and orders the
+   section. `--era` is a colour: `ochre`, `pine`, `indigo`, `madder` or `quiet`.
+
+   ```bash
+   node src/trail-post/history/import.ts ../plans/history-drafts/<name> \
+     --slug <slug> --year 1018 --era pine
+   ```
+
+   If the page has no opening picture, name one from the lesson with `--cover <file>`.
+
+3. The import stops, and says where, when a word, stress mark, link or picture would change, when
+   the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a
+   new part. Never edit the text to make it pass.
+4. The import may end with a list of sentences that the old page kept only in its script. They are
+   not on the site. Show the list to the author.
+5. Land `lesson.json`, the pictures and the approved `render/draft.html` together. The tests compare
+   the two again on every run.
+
+A lesson starts with `"published": false`. It is then on no page, in no list and in no search. To
+publish it, on the order of the editor in charge, set `published` to `true` and add `whats_new`.
+A second import keeps both, and the year, colour and cover.
+
+## Shape of `lesson.json`
+
+`lesson.ts` holds the exact shape and checks it. In short:
+
+| Part                                               | What it is                                          |
+| -------------------------------------------------- | --------------------------------------------------- |
+| `approved`                                         | The approved page and its SHA-256                   |
+| `year`, `era`, `title`, `label`, `period`, `cover` | The head of the lesson and its place in the section |
+| `nav`                                              | The short list of contents                          |
+| `sections[].blocks[]`                              | The lesson itself, in reading order                 |
+
+| Block       | What it is                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `row`       | A step of the story: text, headings, pictures, lists or a table, with its source notes. `kind: "myth"` marks a myth with its evidence. `at` ties the step to a stop on the map |
+| `beside`    | One picture next to several rows, such as a photograph and its drawing                                                                                                         |
+| `aside`     | A side story                                                                                                                                                                   |
+| `map`       | A map or a plan of a building: drawings, close-up views, a legend and the list of stops                                                                                        |
+| `dates`     | Events here and in the world, side by side                                                                                                                                     |
+| `words`     | The dictionary                                                                                                                                                                 |
+| `questions` | Questions to think about                                                                                                                                                       |
+
+Text is HTML with links, emphasis and historic letters only. Drawings are plain SVG with their own
+colours. A `fold` on a picture hides it behind a question until the reader opens it.
