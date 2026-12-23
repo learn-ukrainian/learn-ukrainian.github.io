@@ -453,7 +453,6 @@ class TestApiEndpoints:
     # All endpoints referenced in dashboard HTML files
     EXPECTED_ENDPOINTS: ClassVar[set[str]] = {
         "/api/artifacts/html",
-        "/api/comms/batch-progress",
         "/api/comms/health",
         "/api/comms/messages",
         "/api/comms/stats",

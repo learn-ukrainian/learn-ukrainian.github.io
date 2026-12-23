@@ -31,7 +31,7 @@ ROUTES = {
     "/api/session-streams/v1/health": ("lu_machinery.api.session_streams_router", {"ok": bool, "store": dict}),
     "/api/rules": ("lu_machinery.api.rules_router", {}),
     "/api/atlas-jobs/health": ("scripts.project_api.atlas_jobs_router", {"ok": bool, "schema": str}),
-    "/api/sources/stats": ("scripts.project_api.sources_router", {"sources_db": dict}),
+    "/api/dashboard/overview": ("scripts.project_api.dashboard_router", {"tracks": list, "totals": dict}),
 }
 
 # Machinery 752 unmounts this GET. The installed release still serves it, so the

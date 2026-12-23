@@ -1,8 +1,7 @@
 """Module scanning and track aggregation helpers for the dashboard API router.
 
-Contains functions for scanning tracks, building module info, computing
-track stats, finding active builds, classifying pipeline queues, and reading
-the batch dispatcher state.
+Contains functions for scanning tracks, building module info and computing
+track stats.
 """
 
 import contextlib

@@ -14,7 +14,7 @@ from lu_machinery.api.monitor_context import fixture_context
 import scripts.project_api.batch_progress as product_batch_progress
 
 
-def test_operations_batch_snapshot_reuses_uncached_read_models(
+def test_operations_batch_snapshot_reads_logs_and_processes(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -49,14 +49,6 @@ def test_operations_batch_snapshot_reuses_uncached_read_models(
             "throughput_per_hour": 0,
             "last_created": {"slug": "private-slug"},
         },
-    )
-    # The comms router keeps no cache since lu-machinery 0.1.31 (machinery
-    # #743); the batch progress module's own cache_set binding is the write
-    # this snapshot must not reach.
-    monkeypatch.setattr(
-        product_batch_progress,
-        "cache_set",
-        lambda *_args, **_kwargs: pytest.fail("operations snapshot must not write cache state"),
     )
 
     snapshot = product_batch_progress.fleet_batch_snapshot(ctx)

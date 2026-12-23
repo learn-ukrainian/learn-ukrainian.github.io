@@ -349,24 +349,25 @@ def _seed_sources_db(path: Path, *, rows: int) -> None:
     connection.close()
 
 
-def _write_textbook_png(root: Path, *, grade: str, name: str) -> None:
-    directory = root / "data" / "textbook_images" / grade
-    directory.mkdir(parents=True, exist_ok=True)
-    (directory / name).write_bytes(b"\x89PNG" + b"\x00" * 8)
+def test_step10_sources_router_cluster_isolation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a text search in one app reads the sources database of another app."""
+    from rag import query
 
-
-def test_step10_sources_router_cluster_isolation(tmp_path: Path) -> None:
     @asynccontextmanager
     async def no_lifespan(_app):
         yield
 
+    def count_rows(_query: str, **_filters: object) -> list[dict[str, int]]:
+        connection = query.sources_db._get_conn()
+        return [{"rows": connection.execute("SELECT COUNT(*) FROM textbooks").fetchone()[0]}]
+
+    monkeypatch.setattr(query, "search_text", count_rows)
     first_root = tmp_path / "first"
     second_root = tmp_path / "second"
+    first_root.mkdir()  # the release refuses a product root that does not exist
+    second_root.mkdir()
     first_ctx = fixture_context(first_root)
     second_ctx = fixture_context(second_root)
-
-    _write_textbook_png(first_root, grade="grade-01", name="first.png")
-    _write_textbook_png(second_root, grade="grade-02", name="second.png")
     _seed_sources_db(product_roots(first_ctx).sources_db_path, rows=3)
     _seed_sources_db(product_roots(second_ctx).sources_db_path, rows=7)
 
@@ -374,24 +375,10 @@ def test_step10_sources_router_cluster_isolation(tmp_path: Path) -> None:
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
 
     with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
-        first_browse = first_client.get("/api/sources/browse_images").json()
-        second_browse = second_client.get("/api/sources/browse_images").json()
-        assert first_browse["total"] == 1
-        assert first_browse["images"][0]["name"] == "first.png"
-        assert first_browse["images"][0]["grade"] == "grade-01"
-        assert second_browse["total"] == 1
-        assert second_browse["images"][0]["name"] == "second.png"
-        assert second_browse["images"][0]["grade"] == "grade-02"
-        assert first_browse["images"][0]["name"] not in {image["name"] for image in second_browse["images"]}
-
-        first_stats = first_client.get("/api/sources/stats").json()
-        second_stats = second_client.get("/api/sources/stats").json()
-        assert first_stats["sources_db"]["status"] == "ok"
-        assert second_stats["sources_db"]["status"] == "ok"
-        assert first_stats["sources_db"]["points_count"] == 3
-        assert second_stats["sources_db"]["points_count"] == 7
-        assert first_stats["sources_db"]["tables"]["textbooks"] == 3
-        assert second_stats["sources_db"]["tables"]["textbooks"] == 7
+        url = "/api/sources/search_text?q=chunk"
+        assert first_client.get(url).json() == [{"rows": 3}]
+        assert second_client.get(url).json() == [{"rows": 7}]
+        assert first_client.get(url).json() == [{"rows": 3}]
 
         assert first_client.get("/api/rag/stats").status_code == 404
 
@@ -519,23 +506,11 @@ def test_step13_core_router_isolation(tmp_path: Path) -> None:
     (second_root / "dashboards").mkdir(parents=True, exist_ok=True)
     (second_root / "dashboards" / "index.html").write_text("<html>Second Dashboard</html>\n", encoding="utf-8")
 
-    # Set up dispatcher state
-    (first_root / "batch_state").mkdir(parents=True, exist_ok=True)
-    (first_root / "batch_state" / "dispatcher_state.json").write_text(
-        json.dumps({"tracks": {"first_track": {"status": "active"}}}),
-        encoding="utf-8",
-    )
-    (second_root / "batch_state").mkdir(parents=True, exist_ok=True)
-    (second_root / "batch_state" / "dispatcher_state.json").write_text(
-        json.dumps({"tracks": {"second_track": {"status": "active"}}}),
-        encoding="utf-8",
-    )
-
-    # Set up dispatcher logs
-    (first_root / "logs").mkdir(parents=True, exist_ok=True)
-    (first_root / "logs" / "dispatcher.log").write_text("First dispatcher log line\n", encoding="utf-8")
-    (second_root / "logs").mkdir(parents=True, exist_ok=True)
-    (second_root / "logs" / "dispatcher.log").write_text("Second dispatcher log line\n", encoding="utf-8")
+    # A module build that is running in each checkout
+    for root, slug in ((first_root, "first-module"), (second_root, "second-module")):
+        build = root / "curriculum" / "l2-uk-en" / "a1" / "orchestration" / slug
+        build.mkdir(parents=True, exist_ok=True)
+        (build / "state.json").write_text("{}", encoding="utf-8")
 
     first_app = api_main.create_app(first_ctx, lifespan=no_lifespan)
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
@@ -550,17 +525,9 @@ def test_step13_core_router_isolation(tmp_path: Path) -> None:
         assert "Second Dashboard" in second_static.text
         assert "First Dashboard" not in second_static.text
 
-        # Batch dispatcher state isolation
-        assert "first_track" in first_client.get("/api/batch/dispatcher").json()["tracks"]
-        assert "second_track" not in first_client.get("/api/batch/dispatcher").json()["tracks"]
-        assert "second_track" in second_client.get("/api/batch/dispatcher").json()["tracks"]
-        assert "first_track" not in second_client.get("/api/batch/dispatcher").json()["tracks"]
-
-        # Batch logs isolation
-        assert "First dispatcher log line" in first_client.get("/api/batch/dispatcher/logs").json()["lines"]
-        assert "Second dispatcher log line" not in first_client.get("/api/batch/dispatcher/logs").json()["lines"]
-        assert "Second dispatcher log line" in second_client.get("/api/batch/dispatcher/logs").json()["lines"]
-        assert "First dispatcher log line" not in second_client.get("/api/batch/dispatcher/logs").json()["lines"]
+        # Active build isolation
+        assert [build["slug"] for build in first_client.get("/api/batch/active").json()] == ["first-module"]
+        assert [build["slug"] for build in second_client.get("/api/batch/active").json()] == ["second-module"]
 
 
 def _prometheus_samples(body: str) -> list[tuple[str, dict[str, str], float]]:

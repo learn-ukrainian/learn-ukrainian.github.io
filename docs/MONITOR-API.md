@@ -23,8 +23,7 @@ for the operator and for agents.
   contract registry. It never imports product code.
 - **Product** — `scripts/project_api/`: curriculum state (`/api/state/*`
   except `routing-budget` and `manifest`), dashboard, artifacts,
-  sources, site, batch, atlas jobs, `/api/comms/batch-progress*`,
-  `/api/telemetry/module-builds*`, `/api/config` and `/images/*`.
+  sources, site, batch, atlas jobs and `/api/telemetry/module-builds*`.
 - **The one product entry** — `scripts/curriculum/monitor_paths.v1.json` names
   `product_api` (`scripts.project_api.entry`). `lu_machinery/api/product_contribution.py`
   imports it through `lu_machinery.ops.product_entry.load_configured_module(name,
@@ -70,7 +69,6 @@ Versioning is intentional and multi-layer. Do not collapse them into one number.
 Set on the FastAPI app (`lu_machinery/api/main.py`). Exposed identically by:
 
 - `GET /api/health` → `version`
-- `GET /api/config` → `api_version`
 - `GET /openapi.json` → `info.version` (title **Ops API**)
 
 Bump only with a deliberate product/compat decision, not on every route tweak.
@@ -642,10 +640,6 @@ LU_MONITOR_HOST_ID="<opaque id>" \
   --lineage-id example-lineage
 ```
 
-### `GET /api/config`
-
-Returns level configuration and API version.
-
 ### Error Responses
 
 All endpoints return errors in consistent JSON format:
@@ -1206,9 +1200,6 @@ Attribution: a row is `ok` only on positive proof that it measured the bound acc
 ```bash
 # What's building right now (active orchestration dirs, < 15 min old)
 curl -s http://localhost:8765/api/batch/active
-
-# Dispatcher state (batch queue)
-curl -s http://localhost:8765/api/batch/dispatcher
 ```
 
 ### Audit & quality (existing dashboard router)
@@ -1227,16 +1218,13 @@ curl -s http://localhost:8765/api/dashboard/module/a1/my-world-objects
 
 ## Sources & Search Endpoints — `/api/sources/`
 
-Public Monitor endpoints for SQLite FTS5 source corpora, textbook chunks, literary texts, and on-disk textbook image browse.
+Public Monitor endpoint for textbook text search. For literary texts, dictionaries and table counts use the `sources` MCP server.
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | `/api/sources/stats` | SQLite source database status, point counts, and table list |
 | GET | `/api/sources/search_text?q=...[&grade=...][&subject=...][&trust_tier=...][&limit=5]` | Search Ukrainian school textbook chunks (Grades 1–11) |
-| GET | `/api/sources/search_literary?q=...[&work=...][&genre=...][&period=...][&limit=5]` | Search literary and primary texts |
-| GET | `/api/sources/browse_images[?grade=...][&sort=size|name|grade][&page=0][&per_page=100]` | Browse textbook images on disk with pagination |
 
-`GET /api/sources/search_images` was removed in #8524. The vector image index behind it is retired. Nothing in the API logs for the previous 30 days called it, and on-disk browse stays at `/api/sources/browse_images`.
+`GET /api/sources/search_images` was removed in #8524. The vector image index behind it is retired. Nothing in the API logs for the previous 30 days called it.
 
 ### Retired Legacy Alias — `/api/rag/*` (HTTP 404)
 
@@ -1247,33 +1235,6 @@ Public Monitor endpoints for SQLite FTS5 source corpora, textbook chunks, litera
 - **Public Monitor (`127.0.0.1:8765`)**: Exposes pipeline dashboards, cold-start orient, state queries, comms, build events, and local sources (`/api/sources/*`).
 - **Private Teacher (`127.0.0.1:8443` / `127.0.0.1:8788`)**: Hramatka lesson support, linguistics verification, and teacher dashboard services (`/api/hramatka/*`) run from `./services.sh` in the private repository and are **not** mounted on the public Monitor process.
 - **Health probes**: Public Monitor's health probe is `GET /api/health`. Kubernetes-style `/api/readyz` or `/readyz` probes are not mounted (return 404).
-
----
-
-## Agent Comms Endpoints — `/api/comms/`
-
-Batch progress tracking. The agent inbox is described under Cold-Start Consolidation below. The message, conversation, zombie, stats, health and active-process routes were removed in lu-machinery 0.1.31 (machinery #756).
-
-### `GET /api/comms/batch-progress`
-
-Track-level batch progress for overnight/background builds. Shows health status per track.
-
-```bash
-curl -s http://localhost:8765/api/comms/batch-progress | python3 -m json.tool
-```
-
-Returns per-track:
-- `health` — `"healthy"` | `"stalled"` | `"dead"` | `"complete"` | `"unknown"`
-- `research_done` / `total_expected` / `remaining`
-- `throughput_per_hour` — files created in last 30 min, annualized
-- `log` — preseed log info (passed/failed counts, last line, age)
-- `process` — running PID info (if active)
-
-Health logic: `complete` (log says BATCH COMPLETE) > `healthy` (process running + recent files) > `stalled` (process running but no recent files) > `dead` (no process, stale log).
-
-### `GET /api/comms/batch-progress/{track}`
-
-Detailed progress for one track. Includes a timeline of the 20 most recent research files.
 
 ---
 
@@ -2479,7 +2440,7 @@ The following legacy endpoints and route aliases have been completely retired an
 | `GET /api/analytics/cost/*` | `LU_PRODUCT_ROOT="$PWD" .venv/bin/python -m lu_machinery.telemetry.cost_report` | 404 Not Found | Removed in the 2026-11-12 product page trim; every cost window was empty |
 | `/api/build/events/*` | none | 404 Not Found | Removed in the 2026-11-12 product page trim; no dispatch metadata files exist to read |
 | `/api/consultation/*` | none | 404 Not Found | Removed in the 2026-11-12 product page trim; queue and history were empty and nothing writes them |
-| `/api/images/*` | `GET /api/sources/browse_images` | 404 Not Found | Removed in the 2026-11-12 product page trim; no textbook image index exists |
+| `/api/images/*` | none | 404 Not Found | Removed in the 2026-11-12 product page trim; no textbook image index exists |
 | `/api/admin/*` | `GET /api/health` | 404 Not Found | Removed in the 2026-11-12 product page trim, including the backup DELETE endpoint |
 | `/api/agent/*` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `/api/decisions/*` | `docs/decisions/decisions.yaml` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
@@ -2490,6 +2451,13 @@ The following legacy endpoints and route aliases have been completely retired an
 | `GET /api/dashboard/comms*` | `GET /api/comms/messages` | 404 Not Found | Removed in machinery#3334; the addresses only returned a retirement notice |
 | `GET /api/dashboard/pipeline` | `GET /api/state/summary` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/dashboard/track/{track_id}/summary` | `GET /api/dashboard/track/{track_id}` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `/api/batch/checkpoints`, `/api/batch/dispatcher*`, `/api/batch/failures`, `/api/batch/usage` | `GET /api/batch/active` (running module builds) | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/comms/batch-progress*` | `GET /api/fleet/operations` (batch section) | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/config` | `GET /api/health` (version) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/sources/browse_images` | none | 404 Not Found | Removed in machinery#3334; no textbook image index exists |
+| `GET /api/sources/search_literary` | `sources` MCP `search_literary` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/sources/stats` | `sources` MCP `collection_stats` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /images/{path}` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 
 
 ---

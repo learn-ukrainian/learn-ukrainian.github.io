@@ -3,11 +3,10 @@ Tests for API endpoints and router mounting.
 
 Validates:
   1. GET /api/health — returns 200 with status/version/uptime
-  2. GET /api/config — returns levels and pipeline info
-  3. GET /api/state/summary — returns 200 with track data
-  4. GET /api/dashboard/overview — returns 200 with tracks
-  5. All routers are mounted (check app.routes)
-  6. Extracted helpers: _read_yaml_file, _extract_word_count_from_status,
+  2. GET /api/state/summary — returns 200 with track data
+  3. GET /api/dashboard/overview — returns 200 with tracks
+  4. All routers are mounted (check app.routes)
+  5. Extracted helpers: _read_yaml_file, _extract_word_count_from_status,
      _compute_track_stats, _extract_review_info, _get_orchestration_info,
      _default_research_info
 """
@@ -15,7 +14,6 @@ Validates:
 import importlib.metadata
 import json
 import os
-import subprocess
 from unittest.mock import patch
 
 import pytest
@@ -70,42 +68,6 @@ class TestHealthEndpoint:
         monkeypatch.setenv("LU_MONITOR_HOST_ID", non_opaque_host_id)
         data = client.get("/api/health").json()
         assert data["instance"]["host"] == "local"
-
-
-class TestConfigEndpoint:
-    """GET /api/config returns levels and pipeline info."""
-
-    def test_has_levels(self):
-        data = client.get("/api/config").json()
-        assert "levels" in data
-        assert isinstance(data["levels"], list)
-        assert len(data["levels"]) > 0
-
-
-class TestDispatcherScanEndpoint:
-    """POST /api/batch/dispatcher/scan uses the project venv and checks failures."""
-
-    def test_returns_200_on_success(self):
-        with patch(
-            "lu_machinery.api.main.subprocess.run",
-            return_value=subprocess.CompletedProcess(["scan"], 0),
-        ) as mock_run:
-            resp = client.post("/api/batch/dispatcher/scan")
-
-        assert resp.status_code == 200
-        assert resp.json() == {"status": "ok"}
-        cmd = mock_run.call_args.args[0]
-        assert cmd[0].endswith("/.venv/bin/python")
-
-    def test_returns_500_on_subprocess_failure(self):
-        with patch(
-            "lu_machinery.api.main.subprocess.run",
-            return_value=subprocess.CompletedProcess(["scan"], 1),
-        ):
-            resp = client.post("/api/batch/dispatcher/scan")
-
-        assert resp.status_code == 500
-        assert resp.json()["detail"] == "Dispatcher scan failed"
 
 
 class TestStateSummaryEndpoint:

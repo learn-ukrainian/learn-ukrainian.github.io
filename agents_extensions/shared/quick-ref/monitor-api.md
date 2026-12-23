@@ -67,8 +67,7 @@ curl -s http://localhost:8765/api/state/review-coverage | python3 -m json.tool
 
 ```bash
 curl -s http://localhost:8765/api/state/build-status/a1    # Build progress for one track
-curl -s http://localhost:8765/api/dashboard/comms         # Broker messages + watcher
-curl -s http://localhost:8765/api/gold/inspect/{t}/{slug} # Deep module inspection
+curl -s http://localhost:8765/api/dashboard/module/{t}/{slug} # Deep module inspection
 ```
 
 ## Retired Endpoints (HTTP 404)
