@@ -10,6 +10,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from types import ModuleType
 
 from scripts.a1_course.course import course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
@@ -22,15 +23,15 @@ PAGE = re.compile(r"a1-lesson-(\d+)")
 
 def find_lessons(dist: Path, data: Path) -> dict[int, list[Path]]:
     """Each lesson number with its built pages; an empty list when a lesson has data but no page."""
-    found: dict[int, list[Path]] = {int(path.name[7:]): [] for path in data.glob("lesson-[0-9]*")}
+    folders = [re.fullmatch(r"lesson-(\d+)", path.name) for path in data.glob("lesson-*")]
+    found: dict[int, list[Path]] = {int(match[1]): [] for match in folders if match}
     for path in sorted(dist.glob("**/a1-lesson-*/index.html")):
         if match := PAGE.fullmatch(path.parent.name):
             found.setdefault(int(match[1]), []).append(path)
     return dict(sorted(found.items()))
 
 
-def check_lesson(number: int, pages: list[Path]) -> list[Fault]:
-    course = tables()
+def check_lesson(number: int, pages: list[Path], course: ModuleType) -> list[Fault]:
     row = next((row for row in course.table("lessons.tsv") if row["lesson"] == number), None)
     if row is None:
         return [Fault(number, "number", "the outline has no such lesson")]
@@ -67,7 +68,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"check: no lesson {', '.join(map(str, sorted(unknown)))} in {args.data}", file=sys.stderr)
         return 2
     chosen = {number: pages for number, pages in lessons.items() if not args.lesson or number in args.lesson}
-    faults = [fault for number, pages in chosen.items() for fault in check_lesson(number, pages)]
+    course = tables()
+    faults = [fault for number, pages in chosen.items() for fault in check_lesson(number, pages, course)]
     for fault in faults:
         print(fault)
     print(f"{len(faults)} fault(s) in {len(chosen)} lesson(s)")

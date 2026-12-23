@@ -155,7 +155,7 @@ def read_page(path: Path, lesson: int) -> Page:
             page.lines.append(Line(text, place, "heading" if tag.name in HEADINGS else "text", inside))
             if exercise and tag.name not in HEADINGS:
                 exercise.text.append(text)
-    for row in main.find_all("li"):
+    for row in main.select("#words li") + main.find_all("li"):  # the word list first: another list may say “at the end”
         word = row.find("button")
         if (
             word

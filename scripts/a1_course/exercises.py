@@ -13,6 +13,8 @@ from scripts.a1_course.page import ACUTE, Component, Exercise, Fault, Page, plai
 from scripts.a1_course.text import ENGLISH_UNTIL_UNIT
 
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
+GAP = re.compile(r"_{3,}|\[blank\]")  # as in FillIn.tsx
+WORD = re.compile(r"[\w'’ʼ\u0301-]+")  # as in MarkTheWords.tsx
 FEEDBACK = {"optionWhy", "why", "explanation"}
 # Without this property the buttons and the feedback follow the language of the site.
 IN_ENGLISH = {
@@ -37,6 +39,11 @@ def _twice(texts: list[str]) -> list[str]:
     return sorted({text for text in texts if texts.count(text) > 1})
 
 
+def _explained(reasons: list[Any] | None, options: list[Any]) -> bool:
+    """Each option has its own feedback."""
+    return len(reasons or []) == len(options) and all(str(reason or "").strip() for reason in reasons or [])
+
+
 def _silent(name: str, sound: Any) -> Iterator[str]:
     if not (sound.get("url") if isinstance(sound, dict) else sound):
         yield f"{name}: no recording plays after the answer"
@@ -51,8 +58,7 @@ def _quiz(props: Props, meanings: dict[str, str]) -> Iterator[str]:
             continue
         for text in _twice([option["text"] for option in options]):
             yield f"{name}: the option “{text}” stands there twice"
-        why = item.get("optionWhy") or []
-        if len(why) != len(options) or not all(str(reason).strip() for reason in why):
+        if not _explained(item.get("optionWhy"), options):
             yield f"{name}: an answer has no feedback"
         sounds = item.get("sounds") or []
         yield from _silent(name, sounds[0] if sounds else None)
@@ -69,21 +75,21 @@ def _quiz(props: Props, meanings: dict[str, str]) -> Iterator[str]:
 def _fill_in(props: Props, _: dict[str, str]) -> Iterator[str]:
     for item in props["items"]:
         name, options = f"“{item['sentence']}”", item.get("options") or []
-        if options.count(item["answer"]) != 1 or _twice(options):
+        if options and (options.count(item["answer"]) != 1 or _twice(options)):  # without options the learner types
             yield f"{name}: the options must hold “{item['answer']}” once and nothing twice"
-        if _heard(item) != (whole := _bare(item["sentence"].replace("___", item["answer"]))):
+        if _heard(item) != (whole := _bare(item["answer"].join(GAP.split(item["sentence"], maxsplit=1)))):
             yield f"{name}: with the answer it reads “{whole}”, but the recording says “{_heard(item)}”"
-        if not item.get("explanation"):
+        if not (item.get("explanation") or (options and _explained(item.get("optionWhy"), options))):
             yield f"{name}: an answer has no feedback"
+        yield from _silent(name, item.get("sound"))
 
 
 def _mark(props: Props, _: dict[str, str]) -> Iterator[str]:
-    marks, right = props["text"].split(), props["correctWords"]
-    bare = {_bare(word) for word in right}
-    if missing := [word for word in right if word not in marks]:
+    marks, right = {_bare(word) for word in WORD.findall(props["text"])}, props["correctWords"]
+    if not right:
+        yield f"“{props['text']}”: the key is empty"
+    if missing := [word for word in right if _bare(word) not in marks]:
         yield f"“{props['text']}”: the right answer “{missing[0]}” is not in the row"
-    if missed := [mark for mark in marks if _bare(mark) in bare and mark not in right]:
-        yield f"“{props['text']}”: “{missed[0]}” is also right, but the key does not have it"
     yield from _silent(f"“{props['text']}”", props.get("sound"))
 
 
@@ -92,7 +98,7 @@ def _image_to_letter(props: Props, _: dict[str, str]) -> Iterator[str]:
         name, options = f"picture of “{item['answer']}”", [item["answer"], *item["distractors"]]
         if _twice(options):
             yield f"{name}: the same letter is offered twice"
-        if len(item.get("optionWhy") or []) != len(options):
+        if not _explained(item.get("optionWhy"), options):
             yield f"{name}: an answer has no feedback"
         yield from _silent(name, item.get("sound"))
 
@@ -101,23 +107,29 @@ def _syllables(props: Props, _: dict[str, str]) -> Iterator[str]:
     for item in props["items"]:
         if (count := len(VOWEL.findall(item["word"]))) != item["correct"]:
             yield f"“{item['word']}”: {count} syllables, but the key says {item['correct']}"
+        if item["correct"] > props.get("maxCount", 6):
+            yield f"“{item['word']}”: there is no button {item['correct']}"
+        yield from _silent(f"“{item['word']}”", item.get("sound"))
         if _heard(item) != _bare(item["word"]):
             yield f"“{item['word']}”: the recording says “{_heard(item)}”"
 
 
 def _stress(props: Props, _: dict[str, str]) -> Iterator[str]:
     for sound in props["sounds"]:
-        if sound["text"].count(ACUTE) != 1 or len(VOWEL.findall(sound["text"])) < 2:
-            yield f"“{sound['text']}”: needs two or more syllables and exactly one stress"
+        text, stressed = sound["text"], re.findall(f"(.){ACUTE}", sound["text"])
+        if len(stressed) != 1 or not VOWEL.match(stressed[0]) or len(VOWEL.findall(text)) < 2:
+            yield f"“{text}”: needs two or more syllables and exactly one stress, on a vowel"
+        yield from _silent(f"“{text}”", sound)
 
 
 def _anagram(props: Props, _: dict[str, str]) -> Iterator[str]:
     for item in props["items"]:
-        tiles, answer = item["scrambled"].split(), plain(item["answer"])
+        tiles, answer = item["scrambled"].lower().split(), plain(item["answer"])
         if sorted(tiles) != sorted(answer):
             yield f"“{answer}”: the tiles {' '.join(tiles)} do not make the word"
         if "".join(tiles) == answer:
             yield f"“{answer}”: the tiles already stand in the right order"
+        yield from _silent(f"“{answer}”", item.get("sound"))
         if _heard(item) != _bare(answer):
             yield f"“{answer}”: the recording says “{_heard(item)}”"
 
@@ -157,6 +169,7 @@ def _group_sort(props: Props, _: dict[str, str]) -> Iterator[str]:
 def _type_words(props: Props, _: dict[str, str]) -> Iterator[str]:
     keys = {key for row in props["rows"] for key in row} | {" "}
     for item in props["items"]:
+        yield from _silent(f"“{item['answers'][0]}”", item.get("sound"))
         if _heard(item) not in [_bare(answer) for answer in item["answers"]]:
             yield f"“{item['answers'][0]}”: the recording says “{_heard(item)}”"
         if missing := sorted(set(_bare("".join(item["answers"]))) - keys):
@@ -171,12 +184,12 @@ def _dialogue(props: Props, _: dict[str, str]) -> Iterator[str]:
 
 def _watch(props: Props, _: dict[str, str]) -> Iterator[str]:
     for item in props["items"]:
-        if not re.search(r"[?&]v=[\w-]{11}$", item.get("video", "")):
+        if not re.search(r"(?:v=|/embed/|youtu\.be/)[\w-]{11}", item.get("video", "")):
             yield f"“{item.get('letter')}”: no video"
 
 
 def _handwriting(props: Props, _: dict[str, str]) -> Iterator[str]:
-    if props["copy"] not in props["lines"]:
+    if props.get("copy") and props["copy"] not in props["lines"]:
         yield f"“{props['copy']}” is to be copied without help, but it was not traced before"
 
 

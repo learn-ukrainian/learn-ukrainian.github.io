@@ -18,7 +18,10 @@ PRODUCTION_NOTE = re.compile(
 )
 SOUND_DESCRIPTION = re.compile(
     r"sounds? like the (?![А-ЯІЇЄҐ]\b|\s)|sounds? like (?:an? |English|in )|pronounced (?:like|as)|as in (?:the )?English"
-    r"|\bas in “|close to the|\b(?:rolled|throat|vibration|lips|tongue|loch|hiss|breathy|softer than)\b",
+    r"|\bas in “|close to the|\b(?:rolled|vibration|loch|hiss|breathy|softer than)\b"
+    # A throat is also a word of the lesson about health, so it counts only beside a sound.
+    r"|\b(?:sounds?|letters?|vowels?|air|round|voice)\b[^.!?]*\b(?:throat|lips|tongue|teeth)\b"
+    r"|\b(?:throat|lips|tongue|teeth)\b[^.!?]*\b(?:sounds?|letters?|vowels?|air|round|voice)\b",
     re.I,
 )
 ORDER = re.compile(
@@ -36,12 +39,13 @@ def _described(line: Line) -> str:
     return f"“{line.text[:90]}”"
 
 
-def _line_faults(line: Line, unit: int) -> Iterator[str]:
+def _line_faults(line: Line, unit: int, title: str) -> Iterator[str]:
     if found := PRODUCTION_NOTE.search(line.text):
         yield f"a note about the making of the lesson, “{found[0]}”: {_described(line)}"
     if found := SOUND_DESCRIPTION.search(line.text):
         yield f"describes how something sounds, “{found[0]}”: {_described(line)}"
-    if line.kind in ("text", "heading") and not line.in_exercise and (found := ORDER.search(line.text)):
+    may_order = line.in_exercise or line.text == title  # the outline has titles such as “Don't wait!”
+    if line.kind in ("text", "heading") and not may_order and (found := ORDER.search(line.text)):
         yield f"gives an order outside an exercise: “{found[1][:90]}”"
     is_direction = line.kind in ("heading", "label") or line.key in DIRECTIONS
     only_ukrainian = CYRILLIC.search(line.text) and not re.search("[A-Za-z]", line.text)
@@ -50,9 +54,13 @@ def _line_faults(line: Line, unit: int) -> Iterator[str]:
 
 
 def text_faults(page: Page, unit: int) -> list[Fault]:
-    faults = [Fault(page.lesson, line.place, reason) for line in page.lines for reason in _line_faults(line, unit)]
+    faults = [
+        Fault(page.lesson, line.place, reason) for line in page.lines for reason in _line_faults(line, unit, page.title)
+    ]
     for line in page.lines:
         surface = scan_surface_text(line.text, level="a1", include_language_policy=False)["findings"]
+        # “Sorry, I don't understand” is taught in lesson 16.
+        surface = [f for f in surface if f["message"] != "AI apology text"]
         faults += [Fault(page.lesson, line.place, f"{f['message']}: “{f['text']}”") for f in surface]
         faults += [Fault(page.lesson, line.place, f.problem) for f in scan_text(line.text, Path("lesson.md")) if f.level == "error"]  # fmt: skip
     return list(dict.fromkeys(faults))

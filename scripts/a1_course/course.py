@@ -31,6 +31,15 @@ def _cards(page: Page) -> list[dict]:
     return [card for part in page.components if part.name == "LetterGrid" for card in part.props["letters"]]
 
 
+def _by_ear(words: list[dict]) -> re.Pattern[str]:
+    """What the learner has heard before all its letters are taught. The English column has the forms the lesson uses:
+    “to thank; Дякую! = Thank you!”."""
+    heard = {_same(plain(text)) for word in words if word["first_met"] == "ear"
+             for text in (word["word"], word["also"], *WORD.findall(word["english"])) if text}  # fmt: skip
+    longest_first = sorted(map(re.escape, heard), key=len, reverse=True)
+    return re.compile(rf"(?<!\w)(?:{'|'.join(longest_first)})(?!\w)" if heard else "(?!)")
+
+
 def course_faults(page: Page, row: dict, words: list[dict], letter_groups: list[str]) -> list[Fault]:
     """``row`` is the lesson in lessons.tsv, ``words`` the rows of words.tsv."""
     faults = []
@@ -58,11 +67,10 @@ def course_faults(page: Page, row: dict, words: list[dict], letter_groups: list[
 
     if page.lesson <= len(letter_groups):
         met = {*"".join(letter_groups[: page.lesson]), *(card["lower"] for card in _cards(page)), "’", "'"}
-        by_ear = {w["word"].lower() for w in words if w["lesson"] <= page.lesson and w["first_met"] == "ear"}
+        by_ear = _by_ear([word for word in words if word["lesson"] <= page.lesson])
         for line in page.lines:
-            for word in WORD.findall(line.text):
-                new = sorted(set(plain(word)) - met)
-                if new and _same(plain(word)) not in by_ear:
+            for word in WORD.findall(by_ear.sub(" ", _same(plain(line.text)))):
+                if new := sorted(set(word) - met):
                     faults.append(
                         Fault(page.lesson, line.place, f"“{word}” has letters not taught yet: {' '.join(new)}")
                     )
