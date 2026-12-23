@@ -11,9 +11,9 @@ and the dry, questioning voice.
 | Measure | First edition | Second edition |
 | --- | ---: | ---: |
 | Paragraphs | 94 | 81 |
-| Words | 3,109 | 3,309 |
-| Astra's words kept, in order | | 80 % |
-| Paragraphs with no word changed | | 14 |
+| Words | 3,109 | 3,417 |
+| Astra's words kept, in order | | 79 % |
+| Paragraphs with no word changed | | 11 |
 
 ## What changed everywhere
 
@@ -58,8 +58,38 @@ stopped the story. The parents moved to the family tree. The date disputes are i
 
 ## The page
 
-- **Cover.** The rider from «Битва під Оршею», not the tomb that the first edition proposed. It is the only picture of him
-  that may have been made in his lifetime. The tomb ends the gallery, as it ends the story.
+- **Cover.** The rider from «Битва під Оршею», not the tomb that the first edition proposed. The Ostroh Academy encyclopedia
+  calls it the only picture made in his lifetime. Ulianovskyi says that a state portrait is also held to be from his lifetime. The tomb ends the gallery, as it ends the story.
 - **Two details of the painting** show the bridge on barrels and the horsemen in the river, both told in 36.
 - **Map.** Twelve stops on two maps. Vedrosha and Olshanytsia are marked as approximate.
 - **World events** come from section 4 of the source pack.
+
+## After the review
+
+The review of `1e596e7b35` had six findings. The source pack was also corrected after the life was written (`a0726338`),
+so every claim was compared with it again.
+
+| Finding | Answer |
+| --- | --- |
+| «Кіп’ятьма» on the word card | Corrected to «Копами». VESUM has no such form; ULIF gives «ко́пами». |
+| Day of the battle in 1527 (61, the accounts section) | Corrected, in other words than proposed. The title of the letter says 27 January, its retelling moves the attack to the next morning. The day is left open. |
+| «Якщо правий Казаков» (3, 48) | **Kept.** СУМ-20 (slovnyk.me copy) gives this meaning, «Який має рацію у чомусь», with examples from Nomys, Hryhorii Hryhorenko and Tychyna. Neither index of Antonenko-Davydovych has an entry against it. The error corpus only shows what an editor changed in single texts. |
+| The Trinity is missing (37) | Corrected, in other words than proposed. The proposal made «Богу» mean the Trinity and Saint Nicholas. The old text says that he ran to the church of the Trinity and to Saint Nicholas, and prayed to God. |
+| Cyrillic «І» in «Жигимонт I» (20) | Corrected, also in notes 56, 66 and 76, the questions and the fact check. |
+| The start of 52 repeats that he was Orthodox | Shortened to «Сам князь, теж православний». The proposal spoke of obstacles, but the sentence tells of an office that he did receive. |
+
+The corrected pack, and the same kinds of mistake elsewhere:
+
+| What | Where |
+| --- | --- |
+| A historian's reconstruction told as fact now carries his name | 5, 11, 12, 38, 65, 78 |
+| A hedge of the source is back | 18, 31, 58; notes 54, 61, 63 |
+| The oath gives Moscow's demands, not the prince's own words | 16, the witness section, the second question |
+| A Polish unit freed the captives before they joined the fight | 30 |
+| «Forty thousand people» was written in Rome in 1527, not later | 65 |
+| Words that the cited page does not have: a family story, a chase that rode past | 19 |
+| A quotation about another matter stood under the horse's name | note 58 |
+| «Most scholars» for the birth year, and 1436 as an equal date | 5, note 5, the list of unknowns |
+
+The reviewer's notes on length and rhythm are left as they are: they name no error, and this round only settles findings.
+The lines about the models that wrote the text are gone from the page.
