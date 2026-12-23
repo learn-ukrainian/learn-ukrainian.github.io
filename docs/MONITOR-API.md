@@ -1223,12 +1223,6 @@ curl -s http://localhost:8765/api/dashboard/track/hist
 curl -s http://localhost:8765/api/dashboard/module/a1/my-world-objects
 ```
 
-### Communications (old)
-```bash
-# Message broker status + recent messages (legacy)
-curl -s http://localhost:8765/api/dashboard/comms
-```
-
 ---
 
 ## Sources & Search Endpoints — `/api/sources/`
@@ -2492,6 +2486,10 @@ The following legacy endpoints and route aliases have been completely retired an
 | `GET /api/state/governance` | `GET /api/orient?sections=governance` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/state/reviewer-ghosts/{track}` | none | 404 Not Found | Removed in machinery#3334; the curriculum has no ghost-review file |
 | `/api/wiki/*` | `GET /api/orient?sections=wiki` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/dashboard/activity-config` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/dashboard/comms*` | `GET /api/comms/messages` | 404 Not Found | Removed in machinery#3334; the addresses only returned a retirement notice |
+| `GET /api/dashboard/pipeline` | `GET /api/state/summary` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/dashboard/track/{track_id}/summary` | `GET /api/dashboard/track/{track_id}` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 
 
 ---

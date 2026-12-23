@@ -562,28 +562,6 @@ def test_step13_core_router_isolation(tmp_path: Path) -> None:
         assert "Second dispatcher log line" in second_client.get("/api/batch/dispatcher/logs").json()["lines"]
         assert "First dispatcher log line" not in second_client.get("/api/batch/dispatcher/logs").json()["lines"]
 
-        status = first_client.get("/api/dashboard/comms")
-        assert status.status_code == 200
-        assert status.json()["error"] == "Dashboard messaging has been retired."
-        assert status.json()["recent_messages"] == []
-
-        page = first_client.get("/api/dashboard/comms/messages?limit=7&offset=2&unread_only=true")
-        assert page.status_code == 200
-        assert page.json() == {"messages": [], "total": 0, "limit": 7, "offset": 2}
-
-        conversation = first_client.get("/api/dashboard/comms/conversation/sample-task")
-        assert conversation.status_code == 200
-        assert conversation.json() == {"task_id": "sample-task", "messages": [], "count": 0}
-
-        message = first_client.get("/api/dashboard/comms/message/1")
-        assert message.status_code == 404
-        assert message.json()["detail"] == "Dashboard messaging has been retired."
-
-        pipeline = first_client.get("/api/dashboard/pipeline")
-        assert pipeline.status_code == 200
-        assert pipeline.json()["broker_messages"] == []
-        assert pipeline.json()["dispatcher_state"] == {"tracks": {"first_track": {"status": "active"}}}
-
 
 def _prometheus_samples(body: str) -> list[tuple[str, dict[str, str], float]]:
     """Parse Prometheus text exposition into name, labels, and value."""

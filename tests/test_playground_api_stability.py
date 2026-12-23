@@ -59,7 +59,6 @@ BUDGETS = {
     "/api/dashboard/module/a1/hello": 1.5,
     "/api/dashboard/overview": 1.5,
     "/api/dashboard/track/a1": 1.5,
-    "/api/dashboard/track/a1/summary": 1.5,
     "/api/delegate/tasks?limit=100": 1.5,
     "/api/orient": 1.5,
     "/api/sources/search_text?q=test&limit=5": 1.5,
