@@ -1,0 +1,65 @@
+# Kostiantyn Ostrozkyi: what the second editor changed
+
+First version: GPT-6.3 Astra (PR #14341, commit `8b4459d5d9`). Second editor and page builder: Claude Opus 5.6.
+Paragraph numbers are those of the second edition, in `draft.md` and on the page.
+
+## What stayed
+
+Astra's nine parts, their titles, their order, the opening with Herman, the last image of the hand under the head,
+and the dry, questioning voice.
+
+| Measure | First edition | Second edition |
+| --- | ---: | ---: |
+| Paragraphs | 94 | 81 |
+| Words | 3,109 | 3,304 |
+| Astra's words kept, in order | | 80 % |
+| Paragraphs with no word changed | | 14 |
+
+## What changed everywhere
+
+- **One thread.** Who is believed, and who is listened to? Herman warns and is not believed (1–3). The prince becomes
+  a prisoner whose own word is doubted (13). At Sokal he warns and is not listened to (48).
+- **A reader who knows nothing.** «Гетьман» is explained by the first sentence. Paragraph 4 says what «Литва» and
+  «русини» meant then, and that the prince was Orthodox. 20 says that one king ruled both Lithuania and Poland.
+- **Rhythm.** Short paragraphs that told one thing are joined. Long lists of names and dates went to the notes.
+- **Transitions.** Each part now starts from something the reader already met: the uncle who flees the other way (23),
+  the ferry before the crossing (35), the horse before the horses (58).
+- **Notes.** Each paragraph has its own note with the exact words, the author, the page and a link. † marks tales, praise
+  and invented speeches.
+
+## By part
+
+| Part | Changed | Why |
+| --- | --- | --- |
+| I. Кому повірити | Both versions of Herman's story stand side by side (2). His age is counted for the reader (5). The bridge and the feigned retreat are told step by step (11–12). The complaint «литва зрадила» is new (13). | The reader must see the trap here to recognise it at Orsha. The complaint was left out before, and it closes the part: now he is the prisoner. |
+| II. Дві обіцянки | The oath is quoted and put in plain words (16). The two judgements of it stand together (21). | The old wording needs help. The other promise (22) ends the part unchanged. |
+| III. Кому йти попереду | The quarrel at Vyshnivets keeps its two voices, and dawn cuts it short (28). The captives' revolt has its own paragraph (30). | The scene was there, but the numbers covered it. |
+| IV. Через Дніпро | Vedrosha and Orsha are compared in one place (38). The king receives the victor «з великою честию» (44). The letter to Ivan IV is new (45). | The comparison is the point of the battle. The letter shows how long Orsha was remembered. |
+| V. Почекати | Opochka is new and opens the part (46). The two accounts of where the hetman was stand together (50). | One man in a hurry to win glory prepares Sokal. |
+| VI. Червоний віск | The bishop's objection is new (52). Hashtovt's insult and Decius's defence face each other, with the dates that keep one from being the answer to the other (56–57). | The reader hears why his rank was a scandal. |
+| VII. Кому дісталися карети | See below. | |
+| VIII. Перший ліворуч | Zenkovych and Dovoinych, a man he ransomed and a man who accused him, share a paragraph (70). | Each alone would be praise or blame. |
+| IX. Правиця під головою | The doctor's two sentences, victories and debts, now follow each other (73). | He says both in one letter. |
+
+## The three weak places
+
+1. **Herman's warning (1–3).** The pack holds a real dispute, so the text does not choose. It names who says what and lets
+   the war council decide to fight. Herman's words are not quoted, because no source gives them.
+2. **The return from Olshanytsia (62–63).** The first edition said that the lords walked. The page that the pack cites
+   (Vyrskyi, p. 213) says that they rode or walked, so the text now says both. The killing of the prisoners follows at
+   once, in Decius's own words. Who gave the order is not known, and the note says so.
+3. **The widow's complaint (75–76).** It is her accusation, and it is told as hers. The king's order is a fact. Illia's
+   answer is not known. The fourth question after the story asks how to be fair to him.
+
+## Left out
+
+The Turiv Gospel, the years as border elder, the founding dates of churches, and the disputes about small dates. They
+stopped the story. The parents moved to the family tree. The date disputes are in the notes and in «Де розходяться свідчення».
+
+## The page
+
+- **Cover.** The rider from «Битва під Оршею», not the tomb that the first edition proposed. It is the only picture of him
+  that may have been made in his lifetime. The tomb ends the gallery, as it ends the story.
+- **Two details of the painting** show the bridge on barrels and the horsemen in the river, both told in 36.
+- **Map.** Twelve stops on two maps. Vedrosha and Olshanytsia are marked as approximate.
+- **World events** come from section 4 of the source pack.
