@@ -170,3 +170,45 @@ The repairs are listed in [changes.md](changes.md#after-the-first-review). These
 | Note 45 | `5739d24f_c0746` and litopys.org.ua print «прикрашенай таріль» and go on «подарований до тої церкви Ольгою». |
 | Note 26 | The 2004 report, p. 68: «срібні дротяні скроневі кільця», just before the sentence already quoted. |
 | New wording | Every changed word form was looked up in ВЕСУМ. The check for Russian shadow and for calques found nothing. |
+
+## Richer edition
+
+This section uses the numbers of the 79-paragraph text. The [table in changes.md](changes.md#where-the-old-paragraphs-are-now) connects them with the older ones. All checks here are the author's own (Claude Opus 5.6). An independent Ukrainian review has not been done yet.
+
+### New statements and their sources
+
+| Place | Statement | Source and check |
+| --- | --- | --- |
+| 5 | The men complain and call the prince to collect tribute. | Chronicle, p. 30, with note 3 of Makhnovets on the Novhorod version. † |
+| 8 | Ihor was tied to two bent trees. | Makhnovets, p. 30, note 4. The date of Leo's work, about 990, is from Voitovych (`6573f12d_c0226`). |
+| 11 | Young Ihor meets Olha at a river crossing. | Hrushevskyi, vol. 1, chapter VIII: several versions of the 16th century. The text calls it a later legend. |
+| 13–27 | The matchmakers' visit and the pit. | Chronicle, pp. 31–33. Every spoken line was compared with the translation of Makhnovets, letter by letter. † |
+| 30, 32 | Few warriors, five thousand dead, envoys who do not return. | Numbers and events from the chronicle, p. 33. The doubt is the narrator's, and note 32 says so. |
+| 33, 35 | The call to battle and the demand for birds. | Chronicle, p. 34, exact words. † |
+| 38 | Nothing is said of Mal after the courtship. | Chronicle, pp. 30–35, read for his name. Hrushevskyi: «Зникли старі „добрі“ князі». |
+| 64 | Adalbert left in 961, returned the next year, lost companions and barely escaped. | Hrushevskyi, vol. 1, chapter VIII. The words of the German record are from Ohiienko (`daf03296_c0030`). |
+| 66–68 | Mother and son on baptism. | Yaremenko's translation of 1990, exact words. Makhnovets, p. 37, stands in the notes. † |
+| 70 | His anger, her love and prayer. | Chronicle, pp. 37–38. † |
+| 74, 75, 77 | The Kyivans, Sviatoslav and Olha speak. | Chronicle, p. 39, exact words. In 77 the chronicler's own remark between the two sentences is left out, and note 77 gives the full passage. † |
+
+### Checks of the language
+
+- Every word form of the story, the dictionary and the open questions was looked up in ВЕСУМ. What it does not know are names and the old forms inside quotations.
+- The check for calques found none. Each suspicion of a Russian shadow was looked up, and none held.
+- The stress of all 27 dictionary words comes from УЛІФ, or from the stress check of Sources where УЛІФ does not list the word. Three words of one syllable carry no mark.
+- «Дістати одкоша» for a refused suitor is in the «Фразеологічний словник».
+
+### Checks of the page
+
+One build of a scratch copy with Olha switched on, opened in a browser at 1440 and 390 px.
+
+- At each of the 26 stops the map shows the right town and date. No label is cut off or lies over another.
+- All four pictures load. No text is cut off, no page overflow, no dead link inside the page, no repeated id.
+- The accessibility check (axe) found nothing at either width.
+- The only console message says that the visitor counter does not count on a local address.
+
+### Limits
+
+- Leo the Deacon's «History» was not read. The page knows it through Makhnovets and Voitovych, and note 8 says so.
+- The German record of Adalbert is known through Hrushevskyi and Ohiienko.
+- No blind reader has read this edition.

@@ -81,3 +81,83 @@ The owner chose one cover for every version of Olha: the photograph of the white
 | Source section | The sentence about the cut portrait is gone. |
 
 The story, the maps and the notes are the same.
+
+## Made richer with the best of version 4
+
+Version 4 (`olha-team2`, PR #14254, commit `383defb4`) told the life as a chain of scenes with people speaking.
+This edition keeps the story of version 3 and its question of what is true, and lets the reader meet those scenes inside it.
+The sections above use the numbers of the 59-paragraph text. This one uses the new numbers.
+
+| Measure | Before | Now |
+| --- | ---: | ---: |
+| Words in the story | 2,182 | 2,455 |
+| Reading time shown | 13 min | 15 min |
+| Paragraphs, in 8 parts | 59 | 79 |
+| Map stops | 22 | 26 |
+| Dictionary words | 19 | 27 |
+
+Most of the 20 extra paragraphs are single lines of speech.
+
+### What came in
+
+All of it stands in the main line. A side box would have broken the story, and each piece needs only a few sentences.
+
+| Scene | Where | How it serves the story |
+| --- | --- | --- |
+| The complaint of Ihor's men | 5 | It gives the reason for the second collection of tribute. |
+| Leo the Deacon on the two bent trees | 8 | A second voice on Ihor's death. The next sentence says that the chronicle knows nothing of the trees. |
+| The river legend of the first meeting | 11 | It is named as a later legend from books of the 16th century. It shows Olha answering a suitor before the envoys come, and 12 picks up from there. |
+| The matchmakers' visit as a conversation | 13–20 | The envoys and Olha speak in the words of the chronicle. |
+| The pit, dug while the envoys wait; the call of the Kyivans; the words at the pit | 21–27 | The reader knows about the pit before the envoys do. The scene is told once. |
+| Doubts about the tale of revenge | 30, 32 | Few warriors against five thousand dead, and envoys who twice do not return. |
+| The call of Svenald and Asmud; Olha's demand for the birds | 33, 35 | Direct speech in place of a summary. |
+| The fate of Prince Mal | 38 | The chronicle is silent. Hrushevskyi says only that the old princes vanished. |
+| Bishop Adalbert | 64 | It answers what came of the embassy to Otto. |
+| Olha and her son on baptism | 65–70 | Their conversation, his anger, her prayer. |
+| The reproach of the Kyivans; the son's wish; the mother's last words | 74, 75, 77 | Three voices close the last part. |
+| Dictionary | 4, 7, 12, 19, 32, 37, 74, 77 | куниця, єси, сват, річ, сага, старійшина, отчина, погребти: words the new passages need. |
+| Map | 7, 11, 39, 64 | Iskorosten in the autumn of 945, a river in the Pskov land, the excavations, Kyiv in 961–962. |
+
+«Що залишилося невідомим» has two new points: how Ihor died, and what became of Mal.
+
+### What stays from version 3
+
+The opening at the grave (1–3), the dig (39–43), the sleigh (46), the day at the court and the question when she may sit (48–55), the dish (59), the birds and the wandering tale (36, 42, 43) and the closing circle of the funeral feast (79). The three questions after the story are the same.
+
+### What was cut
+
+- Old 30 and 31 are one paragraph now, 45. The first only compared Olha's journey with Ihor's.
+- The summary of the matchmakers' visit, of the pit and of the talk with Sviatoslav gave way to the conversations.
+
+### What stayed out, and why
+
+| From version 4 | Reason |
+| --- | --- |
+| Its opening with the matchmakers | The graveside opening stays, and the scene now stands in its own place. |
+| Its pictures | Cover and siege are the same files. The other two show the same miniature and the same place as here. |
+| The longer talk with the emperor | 56 already tells it. A second telling would repeat the scene. |
+| The talk of voivode Pretych with the Pecheneh prince | It leads away from Olha at the moment when she comes out to the boats. |
+| The priest Hryhorii in her retinue | It raises a new question about the baptism and answers none. |
+| The Varangians, the stone hall, Vyshhorod before the war | They describe the setting and move nothing. |
+| Her tomb and later praise | The story ends on the feast she forbade. |
+| Its exercises | The three questions here ask for more. |
+| Words узвіз, терем, варяги, поганинка, намет, княжич | The text does not use them. |
+
+### Corrected on the way
+
+- Version 4 cited chapter VII of Hrushevskyi for the river legend. It stands in [chapter VIII](http://litopys.org.ua/hrushrus/iur10802.htm).
+- The conversation on baptism (66–68) follows Yaremenko's translation of 1990, which is easier to read aloud. Notes 66–68 give Makhnovets beside it.
+
+### Where the old paragraphs are now
+
+| Old | New | Old | New | Old | New |
+| --- | --- | --- | --- | --- | --- |
+| 1–4 | 1–4 | 14–23 | 28–37 | 49 | 63 |
+| 5, 6, 7 | 6, 7, 9 | 24–28 | 39–43 | 50 | 65–67 |
+| 8, 9 | 10, 12 | 29 | 44 | 51 | 68, 69 |
+| 10 | 13, 17 | 30, 31 | 45 | 52–55 | 71–74 |
+| 11 | 18–20 | 32, 33 | 46, 47 | 56 | 75, 76 |
+| 12 | 23 | 34–45 | 48–59 | 57, 58 | 77, 78 |
+| 13 | 24–27 | 46–48 | 60–62 | 59 | 79 |
+
+New: 5, 8, 11, 14–16, 21, 22, 38, 64, 70.
