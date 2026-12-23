@@ -555,6 +555,47 @@ def _mechanical_high_deterministic() -> dict:
     return deterministic
 
 
+def _published_page_runner(packet: dict):
+    """Replay a real packet's audits as if the module's page were on the site.
+
+    The old biography pages left the site in #14059, so every real packet now has
+    high "page is missing" findings. They block any verdict and would hide the
+    behavior a disposition test is about.
+    """
+
+    def run(argv, **_kwargs):
+        script = Path(argv[1]).name
+        assert script in {"track_deterministic_audit.py", "module_size_policy_audit.py"}, script
+        if script == "module_size_policy_audit.py":
+            result = [packet["deterministic"]["size_policy"]["result"]]
+        else:
+            result = copy.deepcopy(packet["deterministic"]["track_audit"]["result"])
+            result["findings"] = [
+                finding
+                for finding in result["findings"]
+                if not (
+                    finding["category"] in {"inventory", "mdx_index_parity"}
+                    and str(finding.get("file")).startswith("site/src/content/docs/")
+                )
+            ]
+        return subprocess.CompletedProcess(argv, 0, json.dumps(result), "")
+
+    return run
+
+
+def _reuse_vocabulary_candidates(monkeypatch: pytest.MonkeyPatch, packet: dict) -> None:
+    """Reuse the real fixture's VESUM surface candidates for a rebuild of the same module.
+
+    They depend only on the target materials, which a policy-only rebuild does not
+    change; the packet fixtures build them for real.
+    """
+    monkeypatch.setattr(
+        pbr,
+        "build_vocabulary_surface_candidates",
+        lambda *_args, **_kwargs: copy.deepcopy(packet["vocabulary_surface_candidates"]),
+    )
+
+
 def _artifact_snapshot() -> dict[str, tuple[int, int, str]]:
     paths: list[Path] = []
     bundle = ROOT / "curriculum" / "l2-uk-en" / "bio" / "oleksandr-bilash"
@@ -1043,8 +1084,11 @@ def test_historical_scored_result_does_not_reapply_current_calibration(
 
 def test_claim_only_owned_finding_preserves_perfect_dimension_vector(
     bilash_packet: dict,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    result = pbr.finalize_review(bilash_packet, _raw(_claim_owned_finding_semantic(bilash_packet)))
+    _reuse_vocabulary_candidates(monkeypatch, bilash_packet)
+    packet = pbr.prepare_review("bio/oleksandr-bilash", _reviewer(), runner=_published_page_runner(bilash_packet))
+    result = pbr.finalize_review(packet, _raw(_claim_owned_finding_semantic(packet)))
 
     assert result["semantic_response"]["contract_status"] == "valid"
     assert result["minimum_dimension_score"] == 10.0
