@@ -3,7 +3,6 @@
 Covers:
     /api/state/range/{track}            Codex-4 — compact range table
     /api/worktrees                       Codex-5 — worktree registry
-    /api/artifacts/{track}/{slug}/force-preview   Codex-9 — force dry-run
 """
 
 from __future__ import annotations
@@ -15,7 +14,6 @@ import lu_machinery.api.worktrees_router as worktrees_router
 import pytest
 from fastapi.testclient import TestClient
 
-import scripts.project_api.artifacts_router as artifacts_router
 import scripts.project_api.state_router as state_router
 
 pytestmark = pytest.mark.reads_content
@@ -234,85 +232,3 @@ def test_worktrees_missing_git_binary_degrades(monkeypatch, tmp_path):
     body = resp.json()
     assert body["worktrees"] == []
     assert body["error"] == "git worktree list failed"
-
-
-# ---------------------------------------------------------------------
-# /api/artifacts/{track}/{slug}/force-preview
-# ---------------------------------------------------------------------
-
-
-def _lay_out_module(tmp_path: Path):
-    """Create a synthetic checkout with every file --force would delete."""
-    proj = tmp_path
-    track_dir = proj / "curriculum" / "l2-uk-en" / "a1"
-    orch_dir = track_dir / "orchestration" / "hello"
-    for d in ("audit", "status", "research", "review", "activities", "vocabulary"):
-        (track_dir / d).mkdir(parents=True, exist_ok=True)
-    orch_dir.mkdir(parents=True, exist_ok=True)
-
-    (track_dir / "hello.md").write_text("content", encoding="utf-8")
-    (track_dir / "activities" / "hello.yaml").write_text("a", encoding="utf-8")
-    (track_dir / "vocabulary" / "hello.yaml").write_text("v", encoding="utf-8")
-    (track_dir / "review" / "hello-review-r1.md").write_text("r", encoding="utf-8")
-    (track_dir / "review" / "hello-review-r2.md").write_text("r", encoding="utf-8")
-    (track_dir / "audit" / "hello-audit.md").write_text("a", encoding="utf-8")
-    (track_dir / "status" / "hello.json").write_text("{}", encoding="utf-8")
-    (track_dir / "research" / "hello-knowledge-packet.md").write_text("k", encoding="utf-8")
-
-    # Orchestration: keep + delete files/dirs.
-    (orch_dir / "index.md").write_text("keep", encoding="utf-8")
-    (orch_dir / "friction.yaml").write_text("keep", encoding="utf-8")
-    (orch_dir / "state.json").write_text("{}", encoding="utf-8")
-    (orch_dir / "dispatch").mkdir()
-    (orch_dir / "dispatch" / "write.md").write_text("x", encoding="utf-8")
-
-    # Published MDX.
-    mdx_dir = proj / "site" / "src" / "content" / "docs" / "a1"
-    mdx_dir.mkdir(parents=True)
-    (mdx_dir / "hello.mdx").write_text("<p>", encoding="utf-8")
-
-    # Plan (must be PRESERVED).
-    plan = proj / "plans" / "a1" / "hello.yaml"
-    plan.parent.mkdir(parents=True)
-    plan.write_text("slug: hello", encoding="utf-8")
-
-    return proj
-
-
-def test_force_preview_enumerates_every_deletion_target(tmp_path, monkeypatch):
-    """force-preview must list exactly what v6_build --force would delete.
-
-    Pins the set of paths so an accidental change to
-    ``v6_build._clean_build_artifacts`` that drops a category will
-    make this test red.
-    """
-    proj = _lay_out_module(tmp_path)
-    fake_levels = [{"id": "a1", "path": "l2-uk-en/a1"}]
-    monkeypatch.setattr(artifacts_router, "LEVELS", fake_levels)
-
-    from lu_machinery.api.monitor_context import fixture_context
-
-    ctx = fixture_context(proj).with_roots(curriculum_root=proj / "curriculum")
-    monkeypatch.setattr(api_main.app.state, "ctx", ctx)
-
-    resp = client.get("/api/artifacts/a1/hello/force-preview")
-    assert resp.status_code == 200
-    body = resp.json()
-
-    categories = {t["category"] for t in body["would_remove"]}
-    # Every category represented exactly once (or more where applicable).
-    assert {"content", "activities", "vocabulary", "review", "audit",
-            "status", "research", "orchestration", "published"} <= categories
-
-    # Plan + kept orchestration files show up in `preserved`.
-    assert any(p.endswith("plans/a1/hello.yaml") for p in body["preserved"])
-    assert any(p.endswith("index.md") for p in body["preserved"])
-    assert any(p.endswith("friction.yaml") for p in body["preserved"])
-
-    # Kept files must NEVER appear in would_remove.
-    removed_paths = {t["path"] for t in body["would_remove"]}
-    for keep_basename in ("hello.yaml", "index.md", "friction.yaml"):
-        # kept plan file
-        assert not any(
-            p.endswith(f"plans/a1/{keep_basename}") for p in removed_paths
-        )

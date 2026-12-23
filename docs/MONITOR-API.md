@@ -2432,7 +2432,7 @@ The following legacy endpoints and route aliases have been completely retired an
 | Retired Route | Canonical Replacement | Status | Notes |
 |---|---|---|---|
 | `GET /api/blue/live-status` | `GET /api/state/build-status/{track}` | 404 Not Found | Retired in #7942 (#7945); callers migrated to `/api/state/build-status` |
-| `GET /api/blue/*` | `GET /api/state/*`, `GET /api/artifacts/*` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
+| `GET /api/blue/*` | `GET /api/state/summary` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
 | `GET /api/gold/*` | `GET /api/dashboard/module/{track}/{slug}`, `GET /api/state/*` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
 | `GET /api/rag/*` | `GET /api/sources/*` | 404 Not Found | Retired in #7942 (#7945); alias prefix unmounted, canonical endpoints are under `/api/sources/*` |
 | `GET /api/state/ready-to-build` | `GET /api/state/preparation/{track}/{slug}` | 404 Not Found | Retired in #7947; callers migrated to `/api/state/preparation` |
@@ -2458,49 +2458,12 @@ The following legacy endpoints and route aliases have been completely retired an
 | `GET /api/sources/search_literary` | `sources` MCP `search_literary` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/sources/stats` | `sources` MCP `collection_stats` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /images/{path}` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/artifacts/{track}/{slug}` and its `/drift`, `/files`, `/force-preview`, `/review-snapshot` | none | 404 Not Found | Removed in machinery#3334; nothing reads them |
 
 
 ---
 
-## Content-Delivery-to-Production — `/api/artifacts/*`, `/api/site/*` (#1309)
-
-Two routers with an **explicit boundary**:
-
-- `/api/artifacts/*` answers whether the internal artifact gates are
-  green — content exists, frontmatter present, word target met, audit
-  passes, final review recorded as PASS, plan not changed after build.
-  `artifact_gates_green` is that conjunction. It is not merged and not
-  published.
-- `/api/site/*` answers "is the public site actually up?" —
-  reachability, freshness, recent GH Pages deploys.
-
-Codex flagged in review that mixing these would muddy the contract;
-the split keeps each router's purpose obvious.
-
-### `GET /api/artifacts/{track}/{slug}`
-
-Per-module gate snapshot. Returns `artifact_gates_green` (bool — true iff every
-named gate is green) plus the individual gates so clients can surface
-exactly which check failed. The flag does not mean the module is merged
-or published.
-
-```json
-{
-  "track": "a1", "slug": "hello-who-are-you",
-  "gates": {
-    "content_exists":    true,
-    "frontmatter_valid": true,
-    "word_target_met":   true,
-    "audit_pass":        true,
-    "final_review_pass": true,
-    "plan_fresh":        true
-  },
-  "artifact_gates_green": true,
-  "audit": {"status": "pass", "word_count": 1230, "word_target": 1200, ...},
-  "review": {"score": 9.4, "verdict": "PASS"},
-  "final_review": {"exists": true, "verdict": "PASS", ...}
-}
-```
+## Public site deployments — `/api/site/*` (#1309)
 
 ### `GET /api/site/deployments[?limit=5]`
 
@@ -2636,28 +2599,6 @@ Worktree classification:
 - `disk_bytes` comes from portable `du -sk` output. If `du` cannot read
   a worktree, `disk_bytes` is `null` and the total ignores that entry.
 
-### Force-preview — `GET /api/artifacts/{track}/{slug}/force-preview`
-
-Exact list of files `v7_build.py {track} {slug} --worktree --force` would delete,
-classified by category. **Never** deletes anything.
-
-```json
-{
-  "track": "a1", "slug": "hello",
-  "count": 12, "total_bytes": 234567,
-  "would_remove": [
-    {"path": "curriculum/l2-uk-en/a1/hello.md", "category": "content",
-     "is_dir": false, "size_bytes": 8432, "reason": "module markdown"}
-  ],
-  "preserved": ["plans/a1/hello.yaml",
-                "curriculum/l2-uk-en/a1/orchestration/hello/index.md",
-                "curriculum/l2-uk-en/a1/orchestration/hello/friction.yaml"]
-}
-```
-
-Categories: `content` / `activities` / `vocabulary` / `review` /
-`audit` / `status` / `research` / `orchestration` / `published`.
-
 ### Slug-keyed module state — `GET /api/state/module/{track}/slug/{slug}`
 
 Slug-keyed compact alias of `/api/state/module/{track}/{num}`. Default
@@ -2676,28 +2617,6 @@ full payload.
   "retry_count": 0, "worker": "claude"
 }
 ```
-
-### Classified file manifest — `GET /api/artifacts/{track}/{slug}/files`
-
-Four buckets: `source_of_truth`, `generated`, `published`, `stale`.
-An artifact lands in `stale` when its mtime predates the plan YAML —
-source has moved on, rebuild recommended. Complements `force-preview`
-(destructive) with the read-only classification view.
-
-### Review snapshot — `GET /api/artifacts/{track}/{slug}/review-snapshot`
-
-Main review + style review + per-file `empty_findings_flag` (high
-score with zero findings — the reviewer-gaming pattern). Also an
-`any_empty_findings_flag` at the top level for batch filtering.
-
-### Drift check — `GET /api/artifacts/{track}/{slug}/drift`
-
-Cross-checks `state.json`, audit status, final-review verdict, content
-file on disk, published MDX on disk. Reports named `drift` kinds:
-`publish_mdx_missing`, `mdx_without_state`,
-`audit_passes_without_content`, `final_review_without_content`,
-`content_without_audit`, `state_unreadable`. Returns `in_sync: true`
-when everything agrees.
 
 ### Issues map — `GET /api/issues/map?limit=50`
 
