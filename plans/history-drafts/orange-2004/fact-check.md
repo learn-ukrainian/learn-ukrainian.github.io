@@ -113,7 +113,7 @@ Claude Opus 5.6, 23 December 2026. This is the writer's own check of the new tex
 
 | What | How | Result |
 | --- | --- | --- |
-| Quotations | Every passage in «» was compared by script with the saved text of its source, with quotation marks, apostrophes and spaces made equal. | All spoken and written quotations match. Two were outside the saved files and were compared on the live page: the congress resolution and the court order. |
+| Quotations | Every passage in «» was compared by script with the saved text of its source, with quotation marks, apostrophes, dashes and spaces made equal. | All spoken and written quotations match. Two were outside the saved files and were compared on the live page: the congress resolution and the court order. |
 | Words read from photographs | «Чортків 2004», «Картографи за Ющенка», «Борисп…», «не стріляй!» | Read from the enlarged pictures. The last one is marked «здається». |
 | Translation | The speech about oranges | Compared with the Russian transcript in «Українська правда». The note says that it is a translation. |
 | Election figures | Notes 12, 20, 37 | CEC tables for the second round, the repeat vote and the regions. The Kharkiv parallel count is Lvova's report. |
@@ -126,8 +126,23 @@ Claude Opus 5.6, 23 December 2026. This is the writer's own check of the new tex
 
 | Facet | Tool | Result |
 | --- | --- | --- |
-| Forms | VESUM, all running text of the story, captions, cards and questions | Attested, apart from proper names. «жовто-гаряче» was wrong and is now «жовтогаряче» (Правопис 2019, § 40, 2.2г). |
+| Forms | VESUM, all running text of the story, captions, cards and questions | Checked again after the review, 1,912 forms. Not in VESUM: proper names, the joined numeral «дві-три» (both parts are there) and «міліцейської», which ULIF has. The first version of this row missed «спецназу», which neither VESUM nor ULIF has. It is now «спецпідрозділу». «жовто-гаряче» was wrong and is now «жовтогаряче» (Правопис 2019, § 40, 2.2г). |
 | Stress | ULIF, 23 cards of more than one syllable | All match. «Тур», «страйк» and «щит» have one syllable and no mark. |
 | Meaning | ULIF for «валянки», the СУМ-20 mirror for «намет» and «волевиявлення», ВТС for «трафарет», «тур», «присяга» | These cards agree with the dictionaries. The others are plain explanations for this text, not dictionary quotations. ВТС gives «дільниця» only as a general unit, so its card begins with «тут». |
 | Russianisms | Shadow check and UA-GEC over the same passages | Only suspicions on proper names and on ordinary words in other contexts. «Відмітитися» is the witness's own word and is in VESUM and in the СУМ-20 mirror. |
 | Mechanical check | `scripts/audit/check_lesson_text.py --files draft.md` | No errors, no warnings. |
+
+## After the review
+
+23 December 2026, Claude Opus 5.6. The writer's check of the answers. The findings and the answers are in [changes.md](changes.md#answers-to-the-review).
+
+| What | Source opened | Result |
+| --- | --- | --- |
+| The order of 25 November (note 15) | «Журналістська революція – 2004», pp. 88–89 | The strike and the first changed news at nine in the evening belong to the same day as the broadcast. The talk with the chief editor is «на наступний день». |
+| The signed words (note 14) | «Детектор медіа», 25 November 2004, and the Washington Post, 29 April 2005 | The Ukrainian wording is exact. The English one differs. |
+| Medicine (note 6) | «Українська правда», 23 November 2004 | «протиопікові медикаменти». |
+| Drugs (note 28) | «Українська правда», 30 November 2004 | The word is in the headline and the summary. It is not in the transcript of the speech. |
+| Food book | Inventory of fond 26 | Case 14 is on p. 6. |
+| Dnipro in 2004 | Radio Svoboda, 10 December 2004 | The report of the day says «з Дніпропетровська». |
+| All 14 picture descriptions | The pictures themselves | Two were wrong: the cat and the barricade. |
+| Page and draft | Script: every word of the story, notes and captions, all 14 picture descriptions, all links | The same. |

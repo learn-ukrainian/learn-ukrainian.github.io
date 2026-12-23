@@ -130,4 +130,6 @@ The page was opened in Chromium at 390 and 1440 px from the single file, with no
 
 The map was tested with movement on and with movement reduced. Full captures are in [render](render/): [phone, first half](render/capture-390-1.jpg), [phone, second half](render/capture-390-2.jpg), [desktop, first half](render/capture-1440-1.jpg), [desktop, second half](render/capture-1440-2.jpg). A capture shows the map only once, at its first stop. On the page it stays beside the text.
 
+After the review of 23 December 2026 the page was packed and opened again at both widths. All the checks in the table were repeated and gave the same results. The captures are new.
+
 Two faults were found by looking and repaired. On the map of Ukraine the pin of district 60 covered Donetsk. The accessible names of the map pins did not match what the eye sees.

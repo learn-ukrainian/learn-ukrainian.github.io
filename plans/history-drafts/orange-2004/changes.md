@@ -37,8 +37,32 @@ Astra's opening, almost word for word: the second mark, the observers, the ballo
 
 ## Three places to look at first
 
-1. **Nataliia Dmytruk's words.** They are given after «Детектор медіа» of 25 November 2004. No recording with a sign-by-sign translation was found, and other publications give slightly different wording.
+1. **Nataliia Dmytruk's words.** They are given after «Детектор медіа» of 25 November 2004. No recording with a sign-by-sign translation was found. [The Washington Post](https://web.archive.org/web/20130116130249/http://www.washingtonpost.com/wp-dyn/content/article/2005/04/28/AR2005042801696.html) gave a different English wording in 2005. Note 14 now says both things.
 2. **«Місто яйцеметальників» as Ivano-Frankivsk.** The wall does not say so. The note offers it as a likely reading, with the egg of September 2004 as the reason.
 3. **The oranges speech.** It was given in Russian and is translated here. The word "drugs" stands in the newspaper's headline and summary. The speaker said «наколотые».
 
 What was left out, and why, is in [scenes.md](scenes.md).
+
+## Answers to the review
+
+Review of 23 December 2026 at b727c855. Each finding was checked against its source before anything was changed. Paragraph numbers are the row names in the draft.
+
+| Finding | Answer | Evidence |
+| --- | --- | --- |
+| «спецназу» (p19) | **Corrected:** «до спецпідрозділу». The word is not quite "unattested": ВТС has it as colloquial. | Not in VESUM, not in ULIF. ULIF and VESUM have «спецпідрозділ», and r2u offers it first. |
+| «ліки від опіків» (p5) | **Corrected:** «ліки проти опіків». | Антоненко-Давидович, «Як ми говоримо», p. 116: «коли йдеться про ліки, треба ставити прийменник проти». The source has «протиопікові медикаменти». |
+| The fire picture tells of the vote too early (p22) | **Corrected.** It now stands in p26a, after the note. Inside the paragraph it would have cut the joke in two. | The repeat vote is ordered in p25. |
+| «Того ж вечора» points to the wrong day (p12) | **Corrected.** Strike, evening news, then «Наступного дня Наталія спитала…». The name replaces «вона», because the sentence before it is now about the news. | «Журналістська революція – 2004», pp. 88–89: «у той же день», «на наступний день». |
+| Dash in the signed words (p11) | **Corrected,** and the same in the title of the book in notes 13 and 15. It is one sign in two lengths, so no word of the quotation changed. | Правопис 2019, § 161. |
+| Note 14 is silent about other wordings | **Corrected in other words.** The note says that this is a translation and links a different one. The proposed «в інших публікаціях» named no publication. | The Washington Post, 29 April 2005. |
+| Link to case 14 | **Corrected:** page 6, here and in the source register. | The inventory itself. |
+| The cat | **Corrected in other words:** «кота з темною мордочкою й блакитними очима». The picture's page names no breed, so neither does the lesson. | The picture and its Commons page. |
+| The barricade | **Half accepted.** «Бетонних» is gone, it was a guess. «Пінопластових плит» is a guess too, so the text says «білих брил». «На брилі» stays. | The full-size picture shows white, crumbling blocks. Its Commons page names no material. |
+| A sign before «Тобто з наркотиком» (p21) | **Corrected.** The sentence read as her words. Now the newspaper says it: «Українська правда» пояснила в заголовку: апельсини «наколоті наркотиками». | The headline of 30 November 2004. The transcript has only «наколотые». |
+| «міліцейської» → «міліційної» (p19) | **Refused.** ULIF has «міліце́йський», so it is a normal form. A gap in VESUM alone is no error. It is also the word of the source. | ULIF. The СУМ-20 copy on slovnyk.me quotes Муратов, Іван Ле and Григорій Тютюнник. ЕСУМ under «міліція». UNIAN: «курсанти міліцейської академії». |
+| p18 jumps to 10 December | **Refused.** The chapter goes from town to town, not from day to day, and each date is written out. The passage says nothing about the court or the new vote. | The draft. |
+| Tomenko's words belong in p29 | **Refused.** They close the passage on how the conflict was settled by talk. In p29 they would part the oath from the election of 2010. «Через двадцять років» tells the reader when they were said. | The interview: he speaks of how a clash was avoided. |
+| Dnipro without its name of 2004 (p27) | **Corrected:** «у Дніпрі, який тоді називався Дніпропетровськ», as p17 does for Siverskodonetsk. | Radio Svoboda, 10 December 2004. |
+| Two dates for one Nyshchuk link | **Both dates are right, the dossier was not.** The page holds two texts: an interview posted on 21 November 2006 and «День» of 30 December 2004. The dossier gave the taxi drivers to the interview. They are in «День». The lesson's own notes were right. | The page itself. |
+
+The same kinds of mistake were looked for in the whole lesson: every word form against VESUM, all 14 picture descriptions against the pictures, all captions for news that comes too early, all short dashes, all names of towns that have changed. What was found is in the table.
