@@ -7,7 +7,7 @@
 **Як читати.** Кожне твердження має номер і позначку:
 
 - **факт** — є документ, свідчення сучасника, на яке прямо вказано, або згода дослідників. Якщо написано «посол пише», фактом є те, що він так написав;
-- **легенда** — переказ, чутка чи пізніший вимір, якого нема чим перевірити;
+- **легенда** — переказ, чутка чи пізніша вигадка, яких нема чим перевірити;
 - **суперечка** — джерела розходяться, усі сторони названо;
 - **здогад** — висновок історика без прямого свідчення.
 
@@ -20,14 +20,14 @@
 | Джерело | Що це за свідок |
 | --- | --- |
 | П’єтро Браґадіно (1526), Антоніо Барбаріґо (1558). [*Relazioni degli ambasciatori veneti al Senato*, серія 3, т. 3](https://archive.org/details/s3relazionidegli03albuoft), вид. Еудженіо Альбері, Флоренція, 1855, с. 101–103, 148 | Венеційські посли, сучасники. Знали двір із розмов, у гаремі не бували. Звіт Браґадіно зберігся в короткому викладі |
-| Даніелло Лудовізі (1534), Бернардо Наваджеро (1553), Доменіко Тревізано (1554), анонім про похід 1553 року. [Той самий ряд, т. 1](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1), Флоренція, 1840, с. 28–29, 74–78, 115–117, 256, 391–392 | Венеційські посли, сучасники. Наваджеро — найдокладніший. Сцени в гаремі переказує з чужих слів |
+| Даніелло Лудовізі (1534), Бернардо Наваджеро (1553), Доменіко Тревізано (1554), анонім про похід 1553 року. [Той самий ряд, т. 1](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1), Флоренція, 1840, с. 29, 74–78, 115–117, 256, 391–392 | Венеційські посли, сучасники. Наваджеро — найдокладніший. Сцени в гаремі переказує з чужих слів |
 | Михалон Литвин, [*De moribus Tartarorum, Lituanorum et Moschorum*](https://archive.org/details/lasickis-mykolas-1615), написано близько 1550, Базель, 1615, с. 11–12 | Сучасник, підданий Литви. Єдиний знайдений ранній голос із рідного боку кордону. Памфлет із мораллю, не хроніка |
-| Ож’є Ґіслен де Бусбек, [*The Life and Letters*](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm), пер. Форстера і Деніелла, т. 1, Лондон, 1881, с. 111–119, 140, 159–160, 178–189, 229, 418 | Посол імператора в Стамбулі. Прибув 20 січня, вже після страти Мустафи (с. 111). Добрий спостерігач, але багато чуток і ворожість до неї |
+| Ож’є Ґіслен де Бусбек, [*The Life and Letters*](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm), пер. Форстера і Деніелла, т. 1, Лондон, 1881, с. 111–119, 140, 159–160, 178–189, 229 | Посол імператора в Стамбулі. Прибув 20 січня, вже після страти Мустафи (с. 111). Добрий спостерігач, але багато чуток і ворожість до неї |
 | Гюррем-султан, Міхрімах-султан, Сулейман. Листи у статті: Неджат Учтум, [«Hürrem ve Mihrümah Sultanların Polonya Kıralı II. Zigsmund’a Yazdıkları Mektuplar»](https://belleten.gov.tr/tam-metin/1639/tur), *Belleten*, т. 44, № 176, 1980, с. 697–716 | Її власний голос, хоч офіційні листи складала канцелярія. Найцінніше свідчення. Стаття — турецьке архівне дослідження |
-| Галина Єрмоленко (ред.), [*Roxolana in European Literature, History and Culture*](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf), Ashgate, 2010, с. 1–18, 23–25, 45–55, 271–276 | Головне сучасне дослідження. Вступ і розділ 1 — Єрмоленко, додаток 2 — Єрмоленко й Галенко |
+| Галина Єрмоленко (ред.), [*Roxolana in European Literature, History and Culture*](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf), Ashgate, 2010, с. 1–18, 23–25, 28, 32, 45–55, 271–276 | Головне сучасне дослідження. Вступ і розділ 1 — Єрмоленко, додаток 2 — Єрмоленко й Галенко |
 | Олександр Галенко, [«How a Turkish Empress Became a Champion of Ukraine»](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=126), розділ 5 тієї самої книжки, с. 109–123 | Український історик, дослідник Османської держави. Найсуворіша критика українського міфу |
 | Агатангел Кримський, [«Історія Туреччини»](https://archive.org/details/KrymskyIstoriiaTurechchyny), Київ, Українська академія наук, 1924, с. 134, 182–196 | Класик українського сходознавства. Знає джерела, але судить гостро й по-старому |
-| Джахіт Баладжі, [«Hürrem Sultan»](https://islamansiklopedisi.org.tr/hurrem-sultan), *TDV İslâm Ansiklopedisi*, т. 18, Стамбул, 1998, с. 498–500 | Турецька довідкова стаття з посиланнями на палацовий архів |
+| Джахіт Балтаджі, [«Hürrem Sultan»](https://islamansiklopedisi.org.tr/hurrem-sultan), *TDV İslâm Ansiklopedisi*, т. 18, Стамбул, 1998, с. 498–500 | Турецька довідкова стаття з посиланнями на палацовий архів |
 | Дмитро Наливайко, [«Очима Заходу»](http://litopys.org.ua/ochyma/ochrus3.htm), Київ, «Основи», 1998, розділ 3 | Український літературознавець. Добрий для європейського образу, не для біографії |
 | Євген Луняк, [«Українки-султанші в Оттоманській Порті»](https://web.archive.org/web/20260223143406/https://shron1.chtyvo.org.ua/Luniak_Yevhen/Ukrainky-sultanshi_v_Ottomanskii_Porti_za_svidchenniamy_frantsuzkykh_avtoriv_KhVIKhVIII_st.pdf), с. 278–281 | Український історик про французькі тексти XVI–XVIII століть |
 | Фергад Туранли, [«Sultana Haseki Hiurrem»](https://doi.org/10.24919/2519-058X.24.264752), *Східноєвропейський історичний вісник*, № 24, 2022 | Український тюрколог. Використано лише анотацію |
@@ -59,7 +59,7 @@
 
 **3. Факт.** Те саме походження повторили ще троє венеційців: Лудовізі (1534), Наваджеро (1553) і Тревізано (1554).
 
-- «Gli altri sono ancora nel serraglio, nati d' un'altra madre di Russia» — [Альбері, т. 1, с. 28–29](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
+- «Gli altri sono ancora nel serraglio, nati d' un'altra madre di Russia» — [Альбері, т. 1, с. 29](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 - «di nazione russa, tanto amata da sua maestà» — [Альбері, т. 1, с. 74](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 - «Gli altri quattro sono nati dalla presente Sultana, ch'è di Russia» — [Альбері, т. 1, с. 115](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 
@@ -71,7 +71,7 @@
 
 - «Роксоланин син і майбутній престолонаступник Селім II не був перваком у султана Сулеймана І» — [Кримський 1924, с. 183](https://archive.org/details/KrymskyIstoriiaTurechchyny)
 
-**6. Суперечка.** Рогатин. Найдавніше знайдене тут свідчення дав Самуель Твардовський, учасник польського посольства 1621–1622 років, понад шістдесят років після її смерті. За ним це повторюють Ржевуський, Гаммер, Драгоманов, Кримський. Прижиттєвого джерела з назвою міста не знайдено.
+**6. Суперечка.** Рогатин. Найдавніше знайдене тут свідчення дав Самуель Твардовський, учасник польського посольства 1621–1622 років, понад шістдесят років після її смерті. Пізніше Рогатин назвав Ржевуський (за Кримським, зі своїх джерел), розголосив Гаммер, а за Гаммером пішли Антонович і Драгоманов. Кримський теж називає Рогатин. Прижиттєвого джерела з назвою міста не знайдено.
 
 - «confirmed that Roxolana was born in the Ruthenian town of Rohatyn, not far from Lviv, as he was told at the Ottoman court» — [Єрмоленко 2010, с. 46](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=63)
 - «з невеличкого міста Рогатина» — [Кримський 1924, с. 184](https://archive.org/details/KrymskyIstoriiaTurechchyny)
@@ -85,7 +85,7 @@
 
 - «Roxolana was a daughter of a humble Orthodox priest (podły pop) from the Ukrainian town of Rohatyn» — [Галенко 2010, с. 114](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=131)
 - «Була вона родом українська попівна» — [Кримський 1924, с. 184](https://archive.org/details/KrymskyIstoriiaTurechchyny)
-- «fakir bir Katolik papazının kızı» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «fakir bir Katolik papazının kızı» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **9. Легенда.** Анастасія (Настя) Лісовська. Володимир Грабовецький уважав це ім’я письменницьким домислом XIX століття і не знайшов такого прізвища серед дрібної української шляхти.
 
@@ -97,10 +97,10 @@
 - «née Nastia Lisovska» — [Енциклопедія українознавства, «Roksoliana», вебсторінка](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CO%5CRoksoliana.htm)
 - «татари захопили в полон молоду дівчину, попівну Анастасію Лисовську з Рогатина» — [Наливайко 1998, розд. 3](http://litopys.org.ua/ochyma/ochrus3.htm)
 
-**11. Здогад.** Олександра. Кримський подає хресне ім’я обережно, зі словом «мабуть». Баладжі називає її Александрою Лісовською як певність.
+**11. Здогад.** Олександра. Кримський подає хресне ім’я обережно, зі словом «мабуть». Балтаджі називає її Александрою Лісовською як певність.
 
 - «і звалася по хрещеному мабуть чи не Олександра» — [Кримський 1924, с. 184](https://archive.org/details/KrymskyIstoriiaTurechchyny)
-- «asıl adı Alexandra Lisowska’dır» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «asıl adı Alexandra Lisowska’dır» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **12. Суперечка.** Олександр Галенко вважає недоведеним навіть те, що рогатинська попівна Анастасія і Роксолана — одна особа. Ототожнив їх, за його словами, Вацлав Северин Ржевуський (1785–1831).
 
@@ -119,7 +119,7 @@
 **15. Факт.** Ім’я «Роксолана» пустив у світ Ож’є Ґіслен де Бусбек, посол імператора Фердинанда. Галенко пояснює, що посол писав латиною і взяв назву роксоланів у давнього географа Страбона.
 
 - «It was the Habsburg’s ambassador to the Porte, Ogier Ghiselin de Busbecq, who invented the name Roxolana» — [Галенко 2010, с. 272](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=289)
-- «it is to Busbecq that she owes the name by which she has become famous» — [Бусбек 1881, с. 418](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_418)
+- «it is to Busbecq that she owes the name by which she has become famous» — [Бусбек 1881, с. 111, прим. 111 перекладачів Форстера і Деніелла](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Footnote_111_111)
 
 **16. Факт.** «Роксоланія» в тодішній латині означала Русь-Україну, а «роксолана» — русинку-українку. Отже, це слово називає походження і не є її справжнім ім’ям.
 
@@ -128,7 +128,7 @@
 **17. Факт.** Гюррем (Хуррем) — ім’я, дане в гаремі. Воно означає «радісна», «та, що сміється». Турецька енциклопедія пояснює його усміхненим обличчям.
 
 - «Her playful temperament and great singing ability quickly won her the name of Hurrem» — [Єрмоленко 2010, с. 2](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19)
-- «Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **18. Здогад.** Тюрколог Ґібб виводив «Роксолану» з «Рус-Хуррем». Кримський відкинув це пояснення як натягнуте.
 
@@ -136,20 +136,20 @@
 
 **19. Факт.** В османських джерелах її звуть майже тільки Хасекі-султан. Свої листи до польського короля вона підписувала саме так.
 
-- «Osmanlı kaynaklarında ise hemen sadece Haseki Sultan olarak geçer» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «Osmanlı kaynaklarında ise hemen sadece Haseki Sultan olarak geçer» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 - «Elfakire el-Hakire Haseki Sultan» — [Учтум 1980, с. 697–716](https://belleten.gov.tr/tam-metin/1639/tur)
 
 ### Б. Полон і дорога
 
-**20. Здогад.** Викрадення між 1515 і 1520 роками, приблизно в п’ятнадцять літ. Це підрахунок істориків від часу появи в гаремі. Набіг, у якому її взяли, не встановлено.
+**20. Здогад.** Викрадення між 1515 і 1520 роками, приблизно в п’ятнадцять літ. Це оцінка Єрмоленко, підстав для неї в тексті не названо. Набіг, у якому її взяли, не встановлено.
 
 - «Sometime between 1515 and 1520, when she was around 15 years of age, she was abducted by the Crimean Tatars in one of their slave raids on Ukraine.» — [Єрмоленко 2010, с. 2](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19)
 
-**21. Суперечка.** Енциклопедія українознавства ставить полон на 1520 рік. Кримський же писав, що вона потрапила до Сулеймана ще до його сходження на престол того самого року. Турецька енциклопедія відносить полон до часів Селіма I, тобто до 1520 року, і дає їй тоді 14–17 літ.
+**21. Суперечка.** Енциклопедія українознавства ставить полон на 1520 рік. Кримський же писав, що вона потрапила до Сулеймана ще до його сходження на престол того самого року. Турецька енциклопедія відносить полон до часів Селіма I, тобто не пізніше 1520 року, а 14–17 літ дає їй тоді, коли її подарували ще царевичеві Сулейманові.
 
 - «She was captured by Crimean Tatars in 1520 and sold into slavery» — [Енциклопедія українознавства, «Roksoliana», вебсторінка](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CO%5CRoksoliana.htm)
 - «В харем до Сулеймана І Пишного дісталася Роксолана ще перед тим; як він запанував на султанському престолі (1520)» — [Кримський 1924, с. 186](https://archive.org/details/KrymskyIstoriiaTurechchyny)
-- «On dört-on yedi yaşlarında iken» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «On dört-on yedi yaşlarında iken Hafsa Sultan veya Makbul İbrâhim Paşa tarafından henüz şehzade olan Kanûnî Sultan Süleyman’a takdim edildi» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **22. Здогад.** Шлях її невідомий. Єрмоленко лише припускає, що він був таким самим, як у тисяч земляків.
 
@@ -172,15 +172,16 @@
 
 - «ex populo regio, non Moscovitico» — [Литвин 1615, с. 11](https://archive.org/details/lasickis-mykolas-1615)
 
-**27. Суперечка.** Скільки людей вивели з України, історики рахують по-різному. Дашкевич: близько 2,5 мільйона від XV до середини XVII століття. Барановський, за Галенком: мільйон за 1474–1694 роки. Іналджик: понад два мільйони за 150 років.
+**27. Суперечка.** Скільки людей вивели з України, історики рахують по-різному. До того ж цифри міряють різне. Дашкевич, за Єрмоленко: близько 2,5 мільйона українців від XV до середини XVII століття. Барановський, за Галенком: мільйон бранців з усієї Речі Посполитої за 1474–1694 роки. Іналджик, за Галенком: понад два мільйони невільників, вивезених через Кафу та інші порти за 150 років; згодом він зменшив свою оцінку.
 
 - «approximately 2.5 million Ukrainians were kidnapped and sold into slavery» — [Єрмоленко 2010, с. 45](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=62)
 - «with the total figure for the years 1474–1694 reaching one million» — [Галенко 2010, с. 111](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=128)
+- «more than two million slaves for the period of 150 years alone» — [Галенко 2010, с. 111](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=128)
 
 **28. Суперечка.** Хто привів її до Сулеймана. Легенда каже, що її купив Ібрагім-паша. Турецька енциклопедія називає двох можливих дарувальників: Ібрагіма або матір Сулеймана Хафсу.
 
 - «according to a legend, was purchased for the imperial harem by Ibrahim Pasha» — [Єрмоленко 2010, с. 2](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19)
-- «Hafsa Sultan veya Makbul İbrâhim Paşa tarafından» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «Hafsa Sultan veya Makbul İbrâhim Paşa tarafından» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **29. Факт.** Єрмоленко застерігає, що майже все відоме про цю жінку тримається на жменьці тогочасних переказів із других рук.
 
@@ -199,7 +200,7 @@
 
 **32. Факт.** Діти за турецькою енциклопедією: Мегмед (1521), Міхрімах (1522), далі Абдулла, Селім, Баязид і Джихангір. Абдулла помер малим 1526 року.
 
-- «Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526)» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526)» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **33. Факт.** Звичай «одна мати — один син» було порушено: вона народила султанові кількох синів.
 
@@ -209,6 +210,8 @@
 
 - «donna di nazion schiavona di Montenegro» — [Альбері, т. 3, с. 101](https://archive.org/details/s3relazionidegli03albuoft)
 - «una circassa, madre di Mustafà primogenito» — [Альбері, т. 1, с. 74](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
+- «la madre, che è Albanese» — [Альбері, т. 1, с. 29](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
+- «da una donna circassa» — [Альбері, т. 1, с. 115](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 - «a concubine, who came from the Crimea, if I remember rightly» — [Бусбек 1881, с. 111](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_111)
 
 **35. Легенда.** Наваджеро переказує сварку: Махідевран назвала Гюррем зрадницею і проданим м’ясом та подряпала їй обличчя. Це розповідь, яку посол почув, а не бачив.
@@ -220,16 +223,18 @@
 
 - «essendo carne venduta, ed avendo la faccia tutta guasta e quasi senza capelli» — [Альбері, т. 1, с. 75](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 
-**37. Факт.** Уже 1526 року Браґадіно пише, що султан більше не цікавиться матір’ю Мустафи, а живе з Гюррем.
+**37. Факт.** Уже 1526 року Браґадіно пише, що султан більше не цікавиться матір’ю Мустафи, а всю любов віддає Гюррем.
 
 - «il Signor non s' impaccia più con lei» — [Альбері, т. 3, с. 102](https://archive.org/details/s3relazionidegli03albuoft)
+- «alla quale vuol tutto il suo ben» — [Альбері, т. 3, с. 102](https://archive.org/details/s3relazionidegli03albuoft)
 
 **38. Факт.** Лудовізі 1534 року пише, що Мустафа з матір’ю вже в Магнесії (Манісі). Кримський подає її від’їзд як покару після сварки, Єрмоленко — як звичайний від’їзд матері з дорослим сином.
 
+- «Tiene egli il sangiaccato di Magnesia appresso Scio, e con lui si ritrova la madre, che è Albanese» — [Альбері, т. 1, с. 29](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 - «Hurrem’s long-time rival, Mahidevran, was out of the way in 1534, having followed her son Mustafa to the province of Manisa» — [Єрмоленко 2010, с. 7](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=24)
 - «Тоді Сулейман звелів одіслати її в Малу Азію, до її сина-Мустафи» — [Кримський 1924, с. 190](https://archive.org/details/KrymskyIstoriiaTurechchyny)
 
-**39. Факт.** Той самий звіт каже про вбрання з коштовностями на сто тисяч дукатів, які султан замовив для неї.
+**39. Факт.** Браґадіно у звіті 1526 року каже, що султан справив їй убрання з коштовностями на сто тисяч дукатів.
 
 - «le ha fatto vestimenti con gioie per ducati cento mila» — [Альбері, т. 3, с. 102](https://archive.org/details/s3relazionidegli03albuoft)
 
@@ -238,11 +243,11 @@
 - «doe donzele di Rossia bellissime» — [Галенко 2010, с. 112](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=129)
 - «si buttò col viso in terra piangendosi» — [Галенко 2010, с. 112](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=129)
 
-**41. Суперечка.** Смерть Хафси, матері султана. Єрмоленко: 1533. Учтум: 4 рамадана 940 року, тобто 19 березня 1534 року. Баладжі теж пише 1534.
+**41. Суперечка.** Смерть Хафси, матері султана. Єрмоленко: 1533. Учтум: 4 рамадана 940 року, тобто 19 березня 1534 року. Балтаджі теж пише 1534.
 
 - «after the death of Suleiman’s mother, valide sultan Hafsa, in 1533» — [Єрмоленко 2010, с. 6](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=23)
 - «Valide Hafsa Sultan’ın 4 Ramazan 940 (19 Mart 1534) tarihinde ölmesinden sonra» — [Учтум 1980, с. 697–716](https://belleten.gov.tr/tam-metin/1639/tur)
-- «1534’te ölünce» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «1534’te ölünce» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **42. Суперечка.** Рік шлюбу. Єрмоленко пише: 1533 або 1534. Лудовізі вже 1534 року повідомляє, що султан узяв її за дружину за їхнім звичаєм.
 
@@ -267,24 +272,25 @@
 - «Hurrem was awarded 5,000 ducats annually in legal dowry» — [Єрмоленко 2010, с. 6](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=23)
 - «2,000 aspers a day» — [Єрмоленко 2010, с. 6](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=23)
 
-**47. Факт.** Венеційці й Бусбек згодні, що після шлюбу султан не мав інших жінок.
+**47. Факт.** Бусбек пише, що після шлюбу султан був їй цілком вірний. Тревізано 1554 року переказує поголос: полюбивши її, султан більше не хотів знати іншої жінки.
 
 - «from the time he made her his lawful wife he has been perfectly faithful to her» — [Бусбек 1881, с. 160](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_160)
-- «non ha voluto dappoi conoscere altra donna» — [Альбері, т. 1, с. 115–116](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
+- «siccome è la fama, non ha voluto dappoi conoscere altra donna» — [Альбері, т. 1, с. 115–116](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 
-**48. Факт.** Наваджеро 1553 року: в османському домі ще не було жінки з більшою владою. Він же називає її приємною, скромною і знавчинею султанової вдачі.
+**48. Факт.** Наваджеро 1553 року: в османському домі ще не було жінки з більшою владою. Він же переказує, що про неї говорять: приємна, скромна й добре знає султанову вдачу.
 
 - «non fu mai nella casa ottomana alcuna donna che avesse maggiore autorità» — [Альбері, т. 1, с. 74](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
-- «è piacevole, modesta» — [Альбері, т. 1, с. 74](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
+- «Si dice che è piacevole, modesta, e che molto bene conosce la natura del Gran-Signore» — [Альбері, т. 1, с. 74–75](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 
 **49. Факт.** Антоніо Барбаріґо у звіті 1558 року, в минулому часі: вона була вільною володаркою життя цього государя.
 
-- «Era libera padrona della vita di questo Signore» — [Кримський 1924, с. 187](https://archive.org/details/KrymskyIstoriiaTurechchyny)
+- «era questa donna libera padrona della vita di questo Signore» — [Альбері, т. 3, с. 148](https://archive.org/details/s3relazionidegli03albuoft)
 
-**50. Суперечка.** Переселення гарему до Топкапи. Іналджик, за Єрмоленко: 1536 рік. Баладжі: після пожежі в Старому палаці в ніч на 25 січня 1541 року. Інші називають 1543 рік або кінець 1540-х.
+**50. Суперечка.** Переселення гарему до Топкапи. Іналджик, за Єрмоленко: 1536 рік. Балтаджі: після пожежі в Старому палаці вночі 25 січня 1541 року. Єрмоленко наводить і інші дати пожежі, після якої переїхали: 1543 рік або навіть кінець 1540-х.
 
 - «in 1536 Hurrem transferred the harem from the Old Palace» — [Єрмоленко 2010, с. 7](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=24)
-- «25 Ocak 1541 gecesi» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «25 Ocak 1541 gecesi» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «fire broke in the Old Palace in 1541, 1543, or even in the late 1540s» — [Єрмоленко 2010, с. 7](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=24)
 
 **51. Факт.** Коли сини роз’їхалися правити провінціями, вона, всупереч звичаєві, лишилася в столиці з молодшим, горбатим Джихангіром.
 
@@ -353,7 +359,7 @@
 
 **66. Факт.** Вона листувалася і з сестрою перського шаха Тахмаспа, а за дарунки шаха після спорудження Сулейманіє подякувала листом.
 
-- «Şah Tahmasb’ın kız kardeşiyle haberleştiği gibi» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «Şah Tahmasb’ın kız kardeşiyle haberleştiği gibi» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 ### Ґ. Влада, чутки, смерті
 
@@ -374,19 +380,21 @@
 - «To make the Sultan compliant, as Twardowski fantasizes» — [Кшивий 2013, вебсторінка](https://wilanow-palac.pl/en/knowledge/roxelana-ukrainian-femme-fatale-on-the-bosporus)
 - «an old Karaim woman» — [Кшивий 2013, вебсторінка](https://wilanow-palac.pl/en/knowledge/roxelana-ukrainian-femme-fatale-on-the-bosporus)
 
-**71. Суперечка.** Страта Ібрагіма-паші 15 березня 1536 року. Кримський схилявся до її провини, але зі словами «мабуть чи не». Баладжі: «вважають», що роль її була важлива. Єрмоленко: це здогади, багато ранніх джерел її не згадує.
+**71. Суперечка.** Страта Ібрагіма-паші 15 березня 1536 року. Кримський схилявся до її провини, але зі словами «мабуть чи не». Балтаджі: «вважають», що роль її була важлива. Єрмоленко: це здогади, багато ранніх джерел її не згадує.
 
 - «Мабуть чи не на Роксоланиній душі повинна цілим тягарем лежати й смерть везіра-мецената Ібрагіма (1536)» — [Кримський 1924, с. 188](https://archive.org/details/KrymskyIstoriiaTurechchyny)
 - «Hurrem’s role in the downfall of Ibrahim is a matter of conjecture.» — [Єрмоленко 2010, с. 9](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=26)
+- «Hürrem Sultan’ın önemli rol oynadığı sanılmaktadır» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 
 **72. Факт.** 1539 року її дочка Міхрімах вийшла за Рустема-пашу, родом із Боснії. 1544 року він став великим візиром.
 
 - «The 1539 marriage of her daughter Mihrimah to Rustem Pasha» — [Єрмоленко 2010, с. 10](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=27)
 - «великий везір Рустем-паша (1544-1561)» — [Кримський 1924, с. 191](https://archive.org/details/KrymskyIstoriiaTurechchyny)
 
-**73. Суперечка.** Смерть старшого сина Мегмеда. Єрмоленко й Баладжі: 1543 рік. Тревізано пише 1542 і каже, що царевич мав близько двадцяти літ.
+**73. Суперечка.** Смерть старшого сина Мегмеда. Єрмоленко й Балтаджі: 1543 рік. Тревізано пише 1542 і каже, що царевич мав близько двадцяти літ.
 
-- «Manisa’da ölümü üzerine (1543)» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «Manisa’da ölümü üzerine (1543)» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «death of her eldest son Mehmed in 1543» — [Єрмоленко 2010, с. 11](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=28)
 - «della sua età circa il ventesimo, mancò di questa vita» — [Альбері, т. 1, с. 116](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 
 **74. Факт.** Батьки вшанували Мегмеда мечеттю в столиці. За Тревізано, це було нове: синів султана ховали в Бурсі.
@@ -412,16 +420,17 @@
 - «threw Mustapha down, got the bowstring round his neck, and strangled him» — [Бусбек 1881, с. 118](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_118)
 - «Царевич не дававсь їм, пручався в їхніх руках» — [Кримський 1924, с. 193](https://archive.org/details/KrymskyIstoriiaTurechchyny)
 
-**79. Суперечка.** Де загинув Мустафа. Єрмоленко: намет у Алеппо, 6 жовтня 1553 року. Видавець венеційських звітів Альбері: Ереглі в Карамані, але з хибним 1552 роком. Бусбек: табір недалеко від Амасії.
+**79. Суперечка.** Де загинув Мустафа. Єрмоленко: намет у Алеппо, 6 жовтня 1553 року. Видавець венеційських звітів Альбері: Ереглі в Карамані, але з хибним 1552 роком і то 5, то 6 жовтня. Бусбек: табір недалеко від Амасії.
 
 - «to his military tent in Aleppo» — [Єрмоленко 2010, с. 12](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=29)
+- «morì strangolato ad Eregli nella Caramania» — [Альбері, т. 3, с. 101](https://archive.org/details/s3relazionidegli03albuoft)
 - «strozzato ad Eregli» — [Альбері, т. 3, с. 134](https://archive.org/details/s3relazionidegli03albuoft)
 - «went to his father’s camp, which lay at no great distance» — [Бусбек 1881, с. 116](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_116)
 
-**80. Суперечка.** Чи винна вона в смерті Мустафи. Кримський говорить про злочин. Баладжі: сумніву у великій ролі її, Міхрімах і Рустема немає. Єрмоленко: роль могли дуже перебільшити, бо оповіді тримаються на плітках.
+**80. Суперечка.** Чи винна вона в смерті Мустафи. Кримський говорить про злочин. Балтаджі: сумніву у великій ролі її, Міхрімах і Рустема немає. Єрмоленко: роль могли дуже перебільшити, бо оповіді тримаються на плітках.
 
 - «Роксоланине злочинство супроти Мустафи лягло як-найтяжчим немезидиним проклоном на османську державу» — [Кримський 1924, с. 194](https://archive.org/details/KrymskyIstoriiaTurechchyny)
-- «Hürrem Sultan’ın büyük rolünün bulunduğunda şüphe yoktur» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «Hürrem Sultan’ın büyük rolünün bulunduğunda şüphe yoktur» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 - «it is possible that the roles of Hurrem and Rustem in this affair had been greatly exaggerated» — [Єрмоленко 2010, с. 13](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=30)
 
 **81. Факт.** Навіть Бусбек, який багато писав про її інтриги, лишає питання відкритим: чи винен був Мустафа зі страху, чи вона, рятуючи дітей.
@@ -438,21 +447,22 @@
 - «Roxolana, not contented with removing Mustapha from her path, was compassing the death of the only son he had left» — [Бусбек 1881, с. 119](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_119)
 - «fece prendere il figliuolo del morto Mustafà, il quale era ivi con la madre del padre, e lo fece strangolare» — [Альбері, т. 1, с. 256](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
 
-**84. Суперечка.** Смерть Джихангіра. Тревізано й Баладжі: в Алеппо, де він був із батьком. Бусбек: у Стамбулі, від жаху після звістки про Мустафу. Є й версія про самогубство.
+**84. Суперечка.** Смерть Джихангіра. Тревізано й Балтаджі: в Алеппо, де він був із батьком. Бусбек: у Стамбулі, від жаху після звістки про Мустафу. Є й версія про самогубство.
 
 - «è mancato di questa vita l' anno passato nel mese di novembre nella città di Aleppo» — [Альбері, т. 1, с. 116–117](https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1)
+- «Şehzade Cihangir de Halep’te ölünce» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 - «The news of Mustapha’s death, when it arrived at Constantinople, overwhelmed the young prince with terror and dismay.» — [Бусбек 1881, с. 178](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_178)
 - «unable to cope with his beloved half-brother’s violent death» — [Єрмоленко 2010, с. 12](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=29)
 - «committed suicide» — [Єрмоленко 2010, с. 12](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=29)
 
-**85. Факт.** Рустема після смерті Мустафи усунули, а 1555 року повернули. Баладжі пише, що Гюррем листом просила не страчувати його.
+**85. Факт.** Рустема після смерті Мустафи усунули, а 1555 року повернули. Балтаджі пише, що Гюррем листом просила не страчувати його.
 
-- «Rüstem Paşa’nın öldürülmemesi ricasında bulunmuştu» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «Rüstem Paşa’nın öldürülmemesi ricasında bulunmuştu» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 - «until 1555, when he was reinstated as Grand Vizier» — [Єрмоленко 2010, с. 13](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=30)
 
-**86. Суперечка.** Наступного великого візира Ахмеда-пашу стратили. Баладжі приписує це її впливові. Бусбек наводить три різні пояснення, серед них і бажання повернути Рустема.
+**86. Суперечка.** Наступного великого візира Ахмеда-пашу стратили. Балтаджі приписує це її впливові. Бусбек наводить три різні пояснення, серед них і бажання повернути Рустема.
 
-- «yine Hürrem Sultan’ın tesiriyle Ahmed Paşa da katledildi» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «yine Hürrem Sultan’ın tesiriyle Ahmed Paşa da katledildi» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 - «Others, again, think that the wish to restore Roostem to his old position was the one and only reason for putting Achmet to death.» — [Бусбек 1881, с. 189](https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_189)
 
 **87. Легенда.** За Бусбеком, після заколоту самозванця «Мустафи» вона вблагала султана простити Баязида.
@@ -487,9 +497,10 @@
 - «established by Roxellana» — [Маром і Цадок 2023, с. 1](https://escholarship.org/uc/item/0cs6f5k5)
 - «dated 958AH/1552 CE» — [Маром і Цадок 2023, с. 1](https://escholarship.org/uc/item/0cs6f5k5)
 
-**94. Факт.** У грамоті її фундації було окреме розпорядження про догляд за невільниками в лікарні. Галенко не робить із цього висновку про допомогу саме українцям.
+**94. Факт.** У грамоті її фундації було окреме розпорядження про догляд за невільниками в лікарні. Галенко припускає, що воно може свідчити про її співчуття до невільників. Проте він застерігає: українці про такі подробиці здебільшого не знали, а приписувати їй велику роль у зовнішній політиці було б перебільшенням.
 
 - «stipulated special treatment of slaves in the hospital» — [Галенко 2010, с. 111](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=128)
+- «may testify to her empathy for the slaves. But, firstly, the Ukrainian public was, and still is, largely ignorant of such details.» — [Галенко 2010, с. 112](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=129)
 
 **95. Здогад.** За Кримським, гроші на її їдальню й мечеть зібрали з податку на християнських прочан біля Гробу Господнього. Проте фанатичкою він її не вважає.
 
@@ -514,9 +525,9 @@
 - «Edirne’de hastalığı artmış» — [Учтум 1980, с. 697–716](https://belleten.gov.tr/tam-metin/1639/tur)
 - «of some unknown disease» — [Єрмоленко 2010, с. 15](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=32)
 
-**100. Суперечка.** День смерті 1558 року. Баладжі й Туранли: 15 квітня (26 джумади II 965 року). Єрмоленко: 18 квітня. Учтум: кінець квітня. Енциклопедія українознавства додає, що інші джерела називають 1561 рік.
+**100. Суперечка.** День смерті 1558 року. Балтаджі й Туранли: 15 квітня (26 джумади II 965 року). Єрмоленко: 18 квітня. Учтум: кінець квітня. Енциклопедія українознавства додає, що інші джерела називають 1561 рік.
 
-- «26 Cemâziyelâhir 965’te (15 Nisan 1558) İstanbul’da öldü» — [Баладжі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
+- «26 Cemâziyelâhir 965’te (15 Nisan 1558) İstanbul’da öldü» — [Балтаджі 1998, с. 498–500](https://islamansiklopedisi.org.tr/hurrem-sultan)
 - «She died on April 18, 1558, around the age of 53» — [Єрмоленко 2010, с. 15](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=32)
 - «965 yılı Cemaziyelâhir ayında (1558 Nisan sonları)» — [Учтум 1980, с. 697–716](https://belleten.gov.tr/tam-metin/1639/tur)
 - «other sources cite 1561» — [Енциклопедія українознавства, «Roksoliana», вебсторінка](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CO%5CRoksoliana.htm)
@@ -532,10 +543,12 @@
 **103. Факт.** Після її смерті сини Селім і Баязид почали війну. Баязида розбили під Коньєю, він утік до Персії і був страчений. Єрмоленко подає вересень 1561 року, Роджерс і Ворд — 1560.
 
 - «after her death in the spring of 1558, the feud between the two brothers exacerbated» — [Єрмоленко 2010, с. 14](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=31)
+- «Rogers and Ward give the date of execution as 1560» — [Єрмоленко 2010, с. 14](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=31)
 
 **104. Факт.** Султаном 1566 року став її син Селім II. Кримський називає його виродком-алкоголіком. 1571 року він утратив флот при Лепанто.
 
 - «виродок-алкоголік і лютий деспот» — [Кримський 1924, с. 193](https://archive.org/details/KrymskyIstoriiaTurechchyny)
+- «Selim II lost the famous Battle of Lepanto (1571)» — [Єрмоленко 2010, с. 15](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=32)
 
 ### Е. Пам’ять і міфи
 
@@ -568,9 +581,14 @@
 
 - «a kind of revenge on the Turks» — [Єрмоленко 2010, с. 49](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=66)
 
-**112. Факт.** Європейська сцена підхопила історію одразу: 1560 року Ґ. Бунен написав «Султаншу», 1630 року Ж. Мере — «Сулеймана, або смерть Мустафи», далі були інші.
+**112. Суперечка.** Європейська сцена підхопила історію вже за кілька років після її смерті, але дати перших п’єс подають по-різному. «Султанша» Ґ. Бунена: Єрмоленко — 1561, Луняк — 1560. «Сулейман, або смерть Мустафи» Ж. Мере: Єрмоленко — 1635, видання 1639; Луняк — 1630, хоч у його списку літератури теж стоїть видання 1639 року. Далі були інші п’єси.
 
+- «Bounin’s La Soltane (1561)» — [Єрмоленко 2010, с. 28](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=45)
+- «Solyman ou la mort de Mustapha (1635)» — [Єрмоленко 2010, с. 32](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=49)
+- «вже в 1560 р. письменник Г. Бунен написав трагедію» — [Луняк, с. 278](https://web.archive.org/web/20260223143406/https://shron1.chtyvo.org.ua/Luniak_Yevhen/Ukrainky-sultanshi_v_Ottomanskii_Porti_za_svidchenniamy_frantsuzkykh_avtoriv_KhVIKhVIII_st.pdf)
 - «Роксолана вперше виступила в ролі літературного персонажу» — [Луняк, с. 278](https://web.archive.org/web/20260223143406/https://shron1.chtyvo.org.ua/Luniak_Yevhen/Ukrainky-sultanshi_v_Ottomanskii_Porti_za_svidchenniamy_frantsuzkykh_avtoriv_KhVIKhVIII_st.pdf)
+- «В 1630 р. роксоланівський сюжет доопрацював» — [Луняк, с. 278](https://web.archive.org/web/20260223143406/https://shron1.chtyvo.org.ua/Luniak_Yevhen/Ukrainky-sultanshi_v_Ottomanskii_Porti_za_svidchenniamy_frantsuzkykh_avtoriv_KhVIKhVIII_st.pdf)
+- «Chez Avgvstin Covrbé, 1639» — [Луняк, с. 281](https://web.archive.org/web/20260223143406/https://shron1.chtyvo.org.ua/Luniak_Yevhen/Ukrainky-sultanshi_v_Ottomanskii_Porti_za_svidchenniamy_frantsuzkykh_avtoriv_KhVIKhVIII_st.pdf)
 
 **113. Факт.** Пам’ятник у Рогатині відкрито 1999 року. Скульптор Роман Романович. Назва: «Роксолана повертається додому».
 
@@ -661,7 +679,7 @@
 
 | Хто | Як називають джерела | Що відомо |
 | --- | --- | --- |
-| Батько | «podły pop» у переказі Галенка; «католицький священник» у Баладжі; Гаврило Лісовський у хронології збірника Єрмоленко | не документовано: № 8, № 9 |
+| Батько | «podły pop» у переказі Галенка; «католицький священник» у Балтаджі; Гаврило Лісовський у хронології збірника Єрмоленко | не документовано: № 8, № 9 |
 | Мати | Лександра в тій самій хронології: [Єрмоленко 2010, с. 275](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=292) | не документовано |
 | Чоловік | Сулейман I, Кануні («Законодавець»), Пишний; поет Мугіббі | народився 6 листопада 1494 року в Трабзоні, помер 7 вересня 1566 року: [Єрмоленко 2010, с. 275](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=292), [Єрмоленко 2010, с. 276](https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=293) |
 | Мегмед | Mehmed, Mehemet, Mamet, Mahomet | 1521–1543: № 31, № 73 |
@@ -772,7 +790,7 @@
 
 Тридцять номерів обрано випадково з 117 і прочитано ще раз на сторінці джерела: 1, 3, 14, 15, 16, 18, 23, 24, 34, 48, 50, 52, 53, 55, 60, 63, 65, 74, 75, 77, 78, 80, 84, 88, 92, 93, 97, 103, 106, 107.
 
-Уривок знайдено в усіх тридцяти. У п’яти довелося виправити переказ, посилання чи доказ:
+Уривок знайдено в усіх тридцяти, але в № 15 сторінку було вказано хибно (див. нижче). У п’яти довелося виправити переказ, посилання чи доказ:
 
 - **№ 3.** Наваджеро було названо без уривка. Уривок додано.
 - **№ 14.** Роки 1505 чи 1506 приписано було «краєзнавцям». Стаття каже про вчених на конференціях у Рогатині.
@@ -788,3 +806,11 @@
 - **№ 27** (підрахунок бранців): уривок про мільйон.
 
 Сторінки 11 і 12 Литвина та сторінку 191 Кримського перевірено на знімках.
+
+Після рецензії твердження ще раз звірено з джерелами. Виправлено:
+
+- **чий це текст і де він стоїть:** № 3, № 15, № 38, № 39, № 49;
+- **що саме каже джерело:** № 6, № 20, № 21, № 27, № 37, № 47, № 48, № 50, № 79, № 94;
+- **позначку й дати п’єс:** № 112, було «факт», стало «суперечка»;
+- **додано уривок до названого джерела:** № 34, № 71, № 73, № 84, № 103, № 104;
+- **прізвище автора турецької статті:** Джахіт Балтаджі.
