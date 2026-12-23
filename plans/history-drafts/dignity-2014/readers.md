@@ -1,5 +1,16 @@
 # Two readings of the held draft
 
+Both readings below are of the **first text**, by GPT-6.3 Astra. Their note numbers and page measurements belong to it. What the second edition did with them is listed first.
+
+| The readers said | In the second edition |
+| --- | --- |
+| The account of 20 February jumped to a memorial of 2019 | The memorial moved to «Куди піти». The story stays in February. |
+| Time was needed after the death of the young man who read Shevchenko | One sentence for the death, then the director's telephone call to the college. |
+| What brought people out in November? | The order, the voices of the first evening and the survey now stand in the story. |
+| Some sentences needed information hidden in notes | The story can be read with every note closed. |
+| Joined labels on the map | New maps. Labels checked at both widths. |
+| A larger glossary would interrupt the ending (Astra's decision) | Word cards open beside the word. The list stands after the story. |
+
 22 December 2026. Both readers received the same story, separately, after the [first factual pass](fact-check.md). Neither received the other’s comments. These are editorial readings. The readers did not approve the revised text or a release.
 
 - Markdown read by both, SHA-256 `86b80785a4d1d3993ef92b18ad324a194eaf22029882104ed5215395366839a4`.
@@ -40,7 +51,7 @@ The revised preview has SHA-256 `ddd7aca1b37357c7994475574a9821565596d8faeb6ae1b
 
 ## Held reading for the history series · 22 December 2026
 
-[Standalone lesson](render/draft.html) · [Markdown](render/draft.md) · [Desktop](render/draft-1440.png) · [Phone](render/draft-390.png) · [SHA-256](render/SHA256SUMS)
+The files of that page are in PR 14232.
 
 The standalone page borrows the Danylo Romanovych reader’s paper and ink colours, opening plate, chapter numbering, passage notes, linked dates and glossary. The square takes the place of the portrait. The five chapters follow people between the square, the monastery and two streets. The map uses the street names of that winter. Its three dates take the reader back to the passages about those journeys. The council decision in note 24 explains what changed on the street signs. The photograph beside the bell-ringer’s account is dated 2024.
 

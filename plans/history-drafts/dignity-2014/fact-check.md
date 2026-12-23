@@ -1,5 +1,38 @@
 # Historical checks · Revolution of Dignity
 
+## Second edition · 23 December 2026 · the editor's own check
+
+Claude Opus 5.6, who wrote this edition, checked it. No independent reader has seen it yet. Numbers are the notes in the current [reading](draft.md). The three rounds further down were made on GPT-6.3 Astra's first text and keep its numbers.
+
+| Checked | Result |
+| --- | --- |
+| Quotations | Compared with the page of the book, the interview or the chronicle. The spelling of posts is left as published. |
+| Facts new in this edition | Each opened at the record named in its note. The list is in [sources.md](sources.md). |
+| Facts kept from the first text | They rest on the rounds below. The records for the law on assemblies, the survey, the court and the chronicle were opened again. |
+| Forms | 1,945 distinct forms in the reading. All in VESUM except proper names, one quoted word of the chronicle («теліг») and one quoted spelling («Зурмул»). |
+| Stress | 30 word cards: 28 in ULIF, one in the СУМ-20 mirror, one in ВТС. |
+| Russianisms | The whole text screened against the shadow list, Антоненко-Давидович patterns and UA-GEC. No confirmed finding. 23 forms had been corrected as calques or collocations in some other text. Each was read in its sentence here, and one was changed: «здати іспити» became «скласти іспити». |
+| Links | 63 addresses: 61 answered, and two (EU Reporter, Natural Earth) refuse automatic requests. |
+| Page | Opened as one file at 390 and 1440 px in Chrome. All 14 pictures load, all 30 word cards open inside the window, the map changes with every passage, all 14 stops answer. Nothing runs over the edge, no name is cut, no request leaves the page. |
+
+### Where the sources disagree
+
+| Question | Sources | In the text |
+| --- | --- | --- |
+| Nerodyk's words | The museum and the press give slightly different versions | The museum's version. The other is in note 2. |
+| Metro announcement | «Тексти»: night. Museum: morning. | Both, note 20 and open questions |
+| The abbot's name | Sydor: Ahapit. Radio Svoboda: Ahafii. | Ahapit, after the man who telephoned him |
+| Filming of «Кавказ» | Museum: 21 December. Textbook: 22 December. | Both, note 25 |
+| Who chose the song | Museum: friends. Nyshchuk: himself. | Both, in the story |
+| Destruction of the monastery | 1936 or 1937 | "In the 1930s" |
+| Bells in 1240 | The museum repeats a legend. The chronicle does not mention bells there. | Named as a legend |
+
+### Not checked
+
+The three recordings were not listened to. What the text says about them comes from their titles and from the people who made them.
+
+# Checks of the first text
+
 ## Round 1 · 22 December 2026 · revise
 
 Gemini 4 Neon High, native AGY, independently checked the Ukrainian draft with SHA-256 `edc8028a1a6fe17a8c0173d10ef5f7d7ef0f80cb25d15ad35ecb1d36e01cfd11`. The table preserves its coverage and exceptions by sentence, without republishing sensitive source excerpts. Numbers refer to the first draft’s paragraph and matching note. For each row the checker examined the note as well as the listed sentences. See the [register](sources.md) for links and record identifiers.

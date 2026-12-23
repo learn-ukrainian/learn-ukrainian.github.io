@@ -24,3 +24,13 @@ Research by GPT-6.2 Sol, read-only, 22 December 2026. Condensed and checked by G
 ## Author’s independent sample
 
 Checked the order’s opening verb against §1, the survey percentages and sample against its method paragraph, the two recording dates against museum 1822 and Sources 0503, and the election date against §2 and the session vote. Counted the contiguous personal entries in 890/2014 from the first award to the last, excluding the signature. The total is 99. Cross-checked the 48 with the district court’s account of the proceedings. For the image, inspected a separate dated frame of lamps and flowers. The readable illustration comes from the National Bank catalogue, p. 9. These additions and the 2015 bell-ringer interview are the author’s checks and supplements.
+
+## Added for the second edition
+
+By Claude Opus 5.6, 22 and 23 December 2026. Records and limits are in [sources.md](sources.md).
+
+- **An oral history of the square.** «Майдан від першої особи» (Institute of National Memory, 2015) gave the kitchen, the lemons, the escalators, the toothbrush, the barricade singer and the presenter's memory of the song.
+- **The bells of 1240.** The museum's calendar says the monastery last rang the alarm under Batu. The Galician-Volynian chronicle describes the noise of the siege and names no bells there. The present belfry was rebuilt in independent Ukraine.
+- **The Lach Gates.** The same chronicle puts Batu's rams at the gates where Serhii Nihoian stood guard.
+- **Papers.** Two Radio Svoboda reports follow the documents from the water to the internet.
+- **The world that winter.** Vilnius, Mandela, a landing on the Moon, the euro in Latvia, Rosetta, the relay in Sochi.
