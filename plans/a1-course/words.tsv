@@ -750,7 +750,7 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 61	піти	піти	піти́		verb pf	to go; to set off	use	read	62 64 76 79	A1	362.6		піти#2		SUM-20	ULIF
 61	прийти	прийти	прийти́		verb pf	to come (on foot)	use	read	63 64 78 79	A2	240.8		прийти#1		SUM-20	ULIF
 61	хороший	хороший	хоро́ший		adjective	good	use	read	63 64 75 95	A2	75.1		хороший#1		SUM-20	ULIF
-61	іти	іти	іти́	йти	verb impf	to go on foot (now, one way)	use	read	62 64 68 76 83	A1	119.3		іти#1		VTS	ULIF
+61	іти	іти	іти́	йти	verb impf	to go on foot (in a specific direction)	use	read	62 64 68 76 83	A1	119.3		іти#1		VTS	ULIF
 61	домовитися	домовитися	домо́витися		verb pf	to agree; to arrange	understand	read	62	B1	57.8		домовитися#1		VTS	ULIF
 61	пропонувати	пропонувати	пропонува́ти		verb impf	to offer; to suggest	understand	read	62	A2	168.0		пропонувати#1		SUM-20	ULIF
 61	пропозиція	пропозиція	пропози́ція		noun f	offer; suggestion	understand	read	62	B1	247.0		пропозиція#1		SUM-20	ULIF
@@ -975,9 +975,9 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 76	кілометр	кілометр	кіломе́тр		noun m	kilometre	understand	read	81	A1	59.3		кілометр#1		SUM-20	ULIF
 76	пройти	пройти	пройти́		verb pf	to walk through; to pass	understand	read	77	B1	201.8		пройти#1		SUM-20	ULIF
 77	куди	куди	куди́		adverb	where to	use	read	78 83 106	A1	126.7		куди#1		SUM-20	ULIF
-77	їхати	їхати	ї́хати		verb impf	to go by transport (now, one way)	use	read	78 83 86 89	A1	120.9		їхати#1		VTS	ULIF
+77	їхати	їхати	ї́хати		verb impf	to go by transport (in a specific direction)	use	read	78 83 86 89	A1	120.9		їхати#1		VTS	ULIF
 77	класти	класти	кла́сти		verb impf	to put; to place (класти ключ на стіл)	use	read	78 83 85 98	A2	17.0		класти#1		SUM-20	ULIF
-77	ставити	ставити	ста́вити		verb impf	to put upright; to set (ставити чашку на стіл)	use	read	78 83 85 104	A2	124.5		ставити#1		SUM-20	ULIF
+77	ставити	ставити	ста́вити		verb impf	to set, put in position (ставити чашку на стіл)	use	read	78 83 85 104	A2	124.5		ставити#1		SUM-20	ULIF
 77	заходити	заходити	захо́дити		verb impf	to go in; to drop in	use	read	78 83 88	A2	42.7		заходити#1		VTS	ULIF
 77	виходити	виходити	вихо́дити		verb impf	to go out	use	read	78 83 86	A2	170.4		виходити#3		SUM-20	ULIF
 77	додому	додому	додо́му		adverb	home (to one's home)	use	read	80 83 87	A1	99.3		додому#1		VTS	ULIF
@@ -990,9 +990,9 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 77	назад	назад	наза́д		adverb	back; backwards	understand	read	78	A1	74.1		назад#1		SUM-20	ULIF
 77	вперед	вперед	впере́д		adverb	forward	understand	read	79	A1	43.6		вперед#1		SUM-20	ULIF
 77	пора	пора	пора́		noun f	time; пора року = season	understand	read	78	A1	58.7		пора#2	час	ULIF	ULIF
-78	ходити	ходити	ходи́ти		verb impf	to go on foot (often, or in different directions); to walk	use	read	79 83 86	A1	143.9		ходити#1		SUM-20	ULIF
-78	їздити	їздити	ї́здити		verb impf	to go by transport (often, or in different directions)	use	read	79 83 88	A2	49.6		їздити#1		VTS	ULIF
-78	літати	літати	літа́ти		verb impf	to fly (often, or in different directions)	use	read	79 83 86	A1	20.1		літати#1		SUM-20	ULIF
+78	ходити	ходити	ходи́ти		verb impf	to go on foot (habitually or in different directions); to walk	use	read	79 83 86	A1	143.9		ходити#1		SUM-20	ULIF
+78	їздити	їздити	ї́здити		verb impf	to go by transport (habitually or in different directions)	use	read	79 83 88	A2	49.6		їздити#1		VTS	ULIF
+78	літати	літати	літа́ти		verb impf	to fly (habitually or in different directions); to be able to fly (Я не вмію літати)	use	read	79 83 86	A1	20.1		літати#1		SUM-20	ULIF
 78	пішки	пішки	пі́шки		adverb	on foot	use	read	79 83 88	A1	12.0		пішки#2		SUM-20	ULIF
 78	швидкий	швидкий	швидки́й		adjective	fast	use	read	80 83 95 99	A1	74.4		швидкий#2		SUM-20	ULIF
 78	спортивний	спортивний	спорти́вний		adjective	sports; sporty	use	read	79 83 101	A1	63.6		спортивний#1		SUM-20	ULIF
@@ -1094,7 +1094,7 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 85	сісти	сісти	сі́сти		verb pf	to sit down; to get on	use	read	86 87 89	A2	71.4		сісти#1		SUM-20	ULIF
 85	зупинятися	зупинятися	зупиня́тися		verb impf	to stop; to stay (at a hotel)	use	read	86 87 90	B1	21.2		зупинятися#1		VTS	ULIF
 85	познайомитися	познайомитися	познайо́митися		verb pf	to get to know	use	read	87 88 92	B1	25.8		познайомитися#1		SUM-20	ULIF
-85	поставити	поставити	поста́вити		verb pf	to put upright; to set	use	read	88 98 104	A1	141.1		поставити#1	надати комусь або чомусь вертикального положення; призначити на роботу; надати повноважень	ULIF	ULIF
+85	поставити	поставити	поста́вити		verb pf	to set, put in position	use	read	88 98 104	A1	141.1		поставити#1		SUM-20	ULIF
 85	відчинити	відчинити	відчини́ти		verb pf	to open (a door, a window)	use	read	88 98 99	A2	18.0		відчинити#1		SUM-20	ULIF
 85	зачинити	зачинити	зачини́ти		verb pf	to close (a door, a window)	use	read	88 98 104	A2	8.6		зачинити#1		VTS	ULIF
 85	попросити	попросити	попроси́ти		verb pf	to ask for	use	read	88 98 99	A1	71.3		попросити#1		SUM-20	ULIF
@@ -1108,7 +1108,7 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 86	паспорт	паспорт	па́спорт		noun m	passport	use	read	87 90 93	A1	55.1		паспорт#1		SUM-20	ULIF
 86	кордон	кордон	кордо́н		noun m	border	use	read	87 91 93	A2	260.1		кордон#3		SUM-20	ULIF
 86	літак	літак	літа́к		noun m	plane	use	read	87 92 93	A1	155.7		літак#1		SUM-20	ULIF
-86	летіти	летіти	леті́ти		verb impf	to fly (now, one way)	use	read	87 88 89	A2	33.1		летіти#1		SUM-20	ULIF
+86	летіти	летіти	леті́ти		verb impf	to fly (in a specific direction)	use	read	87 88 89	A2	33.1		летіти#1		SUM-20	ULIF
 86	віза	віза	ві́за		noun f	visa	use	read	87 90 91	A2	22.4		віза#1		SUM-20	ULIF
 86	рейс	рейс	рейс		noun m	flight; scheduled trip	use	read	87 89 92	-	49.9		рейс#3	шлях транспорту	ULIF	ULIF
 86	реєстрація	реєстрація	реєстра́ція		noun f	check-in; registration	use	read	87 90 91	A2	69.2		реєстрація#1		SUM-20	ULIF
@@ -1400,7 +1400,7 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 105	статися	статися	ста́тися		verb pf	to happen; Що сталося? = What happened?	use	read	106 107 108	A2	255.7		статися#1	траплятися	ULIF	ULIF
 105	тривога	тривога	триво́га		noun f	alarm; alert; anxiety	use	read	106 107 108	-	36.8		тривога#1		SUM-20	ULIF
 105	вкрасти	вкрасти	вкра́сти	украсти	verb pf	to steal	understand	read	114	-	17.9		вкрасти#1		SUM-20	ULIF
-105	поліціянт	поліціянт	поліція́нт	поліціянтка, поліцейський, поліцейська	noun m	police officer; поліцейський is the official title	understand	read	114	A2	3.3	VESUM marks поліцейський as bad; the law and PULS use it, so it is here to recognise	поліціянт#1		SUM-20	ULIF
+105	поліціянт	поліціянт	поліція́нт	поліціянтка, поліцейський, поліцейська	noun m	police officer (colloquial); the official forms are поліцейський, поліцейська	understand	read	114	A2	3.3	СУМ-20 marks поліціянт as colloquial; PULS A2 is the level of поліцейський, not of поліціянт; VESUM marks поліцейський as bad, but the law and PULS use it, so it is here to recognise; to speak, the learner uses поліція	поліціянт#1		SUM-20	ULIF
 105	злодій	злодій	зло́дій	злодійка	noun m	thief	understand	read	114	-	19.3		злодій#1		VTS	ULIF
 105	укриття	укриття	укриття́		noun n	shelter	understand	read	114	-	22.3		укриття#1		SUM-20	ULIF
 105	служба	служба	слу́жба		noun f	service	understand	read	114	B1	381.2		служба#1		SUM-20	ULIF

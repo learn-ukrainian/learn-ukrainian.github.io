@@ -1339,7 +1339,7 @@ No new words.
 - **піти́** — to go; to set off · verb pf · 62 64 76 79
 - **прийти́** — to come (on foot) · verb pf · 63 64 78 79
 - **хоро́ший** — good · adjective · 63 64 75 95
-- **іти́** (йти) — to go on foot (now, one way) · verb impf · 62 64 68 76 83
+- **іти́** (йти) — to go on foot (in a specific direction) · verb impf · 62 64 68 76 83
 
 **To understand**
 
@@ -1716,9 +1716,9 @@ No new words.
 **To use**
 
 - **куди́** — where to · adverb · 78 83 106
-- **ї́хати** — to go by transport (now, one way) · verb impf · 78 83 86 89
+- **ї́хати** — to go by transport (in a specific direction) · verb impf · 78 83 86 89
 - **кла́сти** — to put; to place (класти ключ на стіл) · verb impf · 78 83 85 98
-- **ста́вити** — to put upright; to set (ставити чашку на стіл) · verb impf · 78 83 85 104
+- **ста́вити** — to set, put in position (ставити чашку на стіл) · verb impf · 78 83 85 104
 - **захо́дити** — to go in; to drop in · verb impf · 78 83 88
 - **вихо́дити** — to go out · verb impf · 78 83 86
 - **додо́му** — home (to one's home) · adverb · 80 83 87
@@ -1741,9 +1741,9 @@ No new words.
 
 **To use**
 
-- **ходи́ти** — to go on foot (often, or in different directions); to walk · verb impf · 79 83 86
-- **ї́здити** — to go by transport (often, or in different directions) · verb impf · 79 83 88
-- **літа́ти** — to fly (often, or in different directions) · verb impf · 79 83 86
+- **ходи́ти** — to go on foot (habitually or in different directions); to walk · verb impf · 79 83 86
+- **ї́здити** — to go by transport (habitually or in different directions) · verb impf · 79 83 88
+- **літа́ти** — to fly (habitually or in different directions); to be able to fly (Я не вмію літати) · verb impf · 79 83 86
 - **пі́шки** — on foot · adverb · 79 83 88
 - **швидки́й** — fast · adjective · 80 83 95 99
 - **спорти́вний** — sports; sporty · adjective · 79 83 101
@@ -1911,7 +1911,7 @@ No new words.
 - **сі́сти** — to sit down; to get on · verb pf · 86 87 89
 - **зупиня́тися** — to stop; to stay (at a hotel) · verb impf · 86 87 90
 - **познайо́митися** — to get to know · verb pf · 87 88 92
-- **поста́вити** — to put upright; to set · verb pf · 88 98 104
+- **поста́вити** — to set, put in position · verb pf · 88 98 104
 - **відчини́ти** — to open (a door, a window) · verb pf · 88 98 99
 - **зачини́ти** — to close (a door, a window) · verb pf · 88 98 104
 - **попроси́ти** — to ask for · verb pf · 88 98 99
@@ -1935,7 +1935,7 @@ No new words.
 - **па́спорт** — passport · noun m · 87 90 93
 - **кордо́н** — border · noun m · 87 91 93
 - **літа́к** — plane · noun m · 87 92 93
-- **леті́ти** — to fly (now, one way) · verb impf · 87 88 89
+- **леті́ти** — to fly (in a specific direction) · verb impf · 87 88 89
 - **ві́за** — visa · noun f · 87 90 91
 - **рейс** — flight; scheduled trip · noun m · 87 89 92
 - **реєстра́ція** — check-in; registration · noun f · 87 90 91
@@ -2412,7 +2412,7 @@ No new words.
 **To understand**
 
 - **вкра́сти** (украсти) — to steal · verb pf · 114
-- **поліція́нт** (поліціянтка, поліцейський, поліцейська) — police officer; поліцейський is the official title · noun m · 114
+- **поліція́нт** (поліціянтка, поліцейський, поліцейська) — police officer (colloquial); the official forms are поліцейський, поліцейська · noun m · 114
 - **зло́дій** (злодійка) — thief · noun m · 114
 - **укриття́** — shelter · noun n · 114
 - **слу́жба** — service · noun f · 114

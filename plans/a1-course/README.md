@@ -42,7 +42,7 @@ one A1 textbook has 1,656.
 ## Sources
 
 - VESUM: every word and every second form. ULIF: stress, and the short meaning where it has one.
-- ULIF gives the short meaning of 141 words. The others were looked up in СУМ-20, then in ВТС, in that order;
+- ULIF gives the short meaning of 140 words. The others were looked up in СУМ-20, then in ВТС, in that order;
   `meaning_source` says which one has the word; the script does not compare the senses. When it is not ULIF,
   `ulif_entry` is cited for the stress only and `ulif_gloss` is empty.
 - The English was compared with two Ukrainian-English dictionaries.
@@ -61,5 +61,6 @@ one A1 textbook has 1,656.
 | --- | --- |
 | `вай-фай` | VESUM and PULS have it, but no source gives its stress, so none is marked. To read only. <!-- VERIFY --> |
 
-`поліціянт` stands in the list with `поліцейський` beside it: VESUM marks the second as bad, but the law and PULS
-use it, so the learner must recognise it.
+`поліціянт` is colloquial (СУМ-20). `поліцейський` and `поліцейська`, the official forms, stand beside it: VESUM marks
+them as bad, but the law and PULS use `поліцейський`, so the learner must recognise them. To speak, the learner uses
+`поліція`. The A2 of this row is the PULS level of `поліцейський`; PULS does not have `поліціянт`.
