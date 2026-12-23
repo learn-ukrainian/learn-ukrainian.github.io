@@ -188,6 +188,19 @@ function loadSeriesEntries(): LoadedBiography[] {
   });
 }
 
+function loadHiddenEntries(): LoadedBiography[] {
+  const listed = new Set(loadSeriesEntries().map((entry) => entry.slug));
+  return readdirSync(ENTRIES_DIR)
+    .sort(compareStrings)
+    .filter((slug) => !listed.has(slug))
+    .map((slug) => {
+      const raw = JSON.parse(readFileSync(join(ENTRIES_DIR, slug, 'entry.json'), 'utf8'));
+      const story = storySchema.parse(raw);
+      validateReferences(story);
+      return { slug, person: raw.person, story, markdown: renderBiographyMarkdown(story, slug) };
+    });
+}
+
 function stripTagsToPlainText(html: string): string {
   return decodeHtmlEntities(
     html
@@ -1995,23 +2008,6 @@ function loadBaseMainBaseline(): Baseline | null {
 
 const seriesEntries = loadSeriesEntries();
 
-describe('Sviatoslav before publication', () => {
-  const slug = 'sviatoslav';
-  const raw = JSON.parse(readFileSync(join(ENTRIES_DIR, slug, 'entry.json'), 'utf8'));
-  const story = storySchema.parse(raw);
-  validateReferences(story);
-  const entry = { slug, person: raw.person, story, markdown: renderBiographyMarkdown(story, slug) };
-
-  it.each(ALL_CHECKS)('catches %s in the unlisted biography', (check) => {
-    assertRatchetClean(check, [entry], {
-      violations: [],
-      stressExemptions: [],
-      wikipediaReasons: [],
-      approxStopsReasons: [],
-    });
-  });
-});
-
 if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
   if (process.env.CI === 'true') {
     throw new Error('UPDATE_BIO_SERIES_BASELINE=1 is forbidden in CI');
@@ -2202,6 +2198,13 @@ describe('biography series apparatus checks (site/src/data/bio/series.json)', ()
 
   it('caps story paragraphs per displayed reading minute across the series (defect class: bio_series_paragraph_rhythm)', () => {
     assertRatchetClean('paragraph-rhythm', seriesEntries, checkedInBaseline);
+  });
+
+  it('holds every hidden life outside the series to the same checks, with no exemption (defect class: bio_hidden_life_unchecked_before_publication)', () => {
+    const empty = { violations: [], stressExemptions: [], wikipediaReasons: [], approxStopsReasons: [] };
+    for (const entry of loadHiddenEntries()) {
+      for (const check of ALL_CHECKS) assertRatchetClean(check, [entry], empty);
+    }
   });
 });
 
@@ -2888,22 +2891,5 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
         findAddedBaselineViolations(baseMainBaseline.violations, checkedInBaseline.violations),
       ).toEqual([]);
     }
-  });
-});
-
-describe('Volodymyr before publication', () => {
-  const slug = 'volodymyr';
-  const raw = JSON.parse(readFileSync(join(ENTRIES_DIR, slug, 'entry.json'), 'utf8'));
-  const story = storySchema.parse(raw);
-  validateReferences(story);
-  const entry = { slug, person: raw.person, story, markdown: renderBiographyMarkdown(story, slug) };
-
-  it.each(ALL_CHECKS)('catches %s in the unlisted biography', (check) => {
-    assertRatchetClean(check, [entry], {
-      violations: [],
-      stressExemptions: [],
-      wikipediaReasons: [],
-      approxStopsReasons: [],
-    });
   });
 });
