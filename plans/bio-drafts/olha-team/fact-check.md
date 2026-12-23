@@ -173,14 +173,14 @@ The repairs are listed in [changes.md](changes.md#after-the-first-review). These
 
 ## Richer edition
 
-This section uses the numbers of the 79-paragraph text. The [table in changes.md](changes.md#where-the-old-paragraphs-are-now) connects them with the older ones. All checks here are the author's own (Claude Opus 5.6). An independent Ukrainian review has not been done yet.
+This section uses the numbers of the 79-paragraph text. The [table in changes.md](changes.md#where-the-old-paragraphs-are-now) connects them with the older ones. All checks here are the author's own (Claude Opus 5.6). The Ukrainian review came afterwards, and [changes.md](changes.md#after-the-review-of-the-richer-edition) answers it.
 
 ### New statements and their sources
 
 | Place | Statement | Source and check |
 | --- | --- | --- |
 | 5 | The men complain and call the prince to collect tribute. | Chronicle, p. 30, with note 3 of Makhnovets on the Novhorod version. † |
-| 8 | Ihor was tied to two bent trees. | Makhnovets, p. 30, note 4. The date of Leo's work, about 990, is from Voitovych (`6573f12d_c0226`). |
+| 8 | Ihor was tied to two bent trees. | Makhnovets, p. 30, note 4. Voitovych (`6573f12d_c0226`) tells the same and dates Leo's work to about 990. |
 | 11 | Young Ihor meets Olha at a river crossing. | Hrushevskyi, vol. 1, chapter VIII: several versions of the 16th century. The text calls it a later legend. |
 | 13–27 | The matchmakers' visit and the pit. | Chronicle, pp. 31–33. Every spoken line was compared with the translation of Makhnovets, letter by letter. † |
 | 30, 32 | Few warriors, five thousand dead, envoys who do not return. | Numbers and events from the chronicle, p. 33. The doubt is the narrator's, and note 32 says so. |
@@ -189,7 +189,7 @@ This section uses the numbers of the 79-paragraph text. The [table in changes.md
 | 64 | Adalbert left in 961, returned the next year, lost companions and barely escaped. | Hrushevskyi, vol. 1, chapter VIII. The words of the German record are from Ohiienko (`daf03296_c0030`). |
 | 66–68 | Mother and son on baptism. | Yaremenko's translation of 1990, exact words. Makhnovets, p. 37, stands in the notes. † |
 | 70 | His anger, her love and prayer. | Chronicle, pp. 37–38. † |
-| 74, 75, 77 | The Kyivans, Sviatoslav and Olha speak. | Chronicle, p. 39, exact words. In 77 the chronicler's own remark between the two sentences is left out, and note 77 gives the full passage. † |
+| 74, 75, 77 | The Kyivans, Sviatoslav and Olha speak. | Chronicle, p. 39, exact words. In 77 the chronicler's own remarks and the translator's brackets are left out, and note 77 gives the full passage. † |
 
 ### Checks of the language
 

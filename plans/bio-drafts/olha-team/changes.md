@@ -161,3 +161,18 @@ The opening at the grave (1–3), the dig (39–43), the sleigh (46), the day at
 | 13 | 24–27 | 46–48 | 60–62 | 59 | 79 |
 
 New: 5, 8, 11, 14–16, 21, 22, 38, 64, 70.
+
+## After the review of the richer edition
+
+The review asked for changes in six places. Each was checked against the sources before anything changed. Five were accepted, and one was accepted in part.
+
+| Finding | What changed, or why not |
+| --- | --- |
+| Paragraph 48 stands for 62 in two source notes (the year 959, the name Olena). | Fixed in both. All other references to paragraphs were checked too. The year 945 now points to 7 and 9, because its sources do not include Leo the Deacon. The parents point to 10, because the river legend in 11 is not from the chronicle. |
+| «Чи правда про зігнуті дерева, яку переказав…» is a broken sentence. | Two short sentences: Leo tells of the bent trees, and nobody can check whether it was so. |
+| The list of sources does not say that Leo the Deacon is known only through others. | Added at Voitovych. The page of Voitovych has the two bent trees as well as the date, so note 8 quotes him now. The same gap was closed at Hrushevskyi: the birds in the sagas and in the Armenian historian, and the suitors burned in the saga, also come through him. |
+| Paragraphs 8–12 stall. Remove 11 and its map stop. | **The pace: accepted.** The five paragraphs have 168 words instead of 194. Gone are a second mention of Ihor's death in 8, the order of names in the treaty in 9, and the place and century of the chronicle in 12, which stand in note 12 now. **The removal: refused.** The scene was chosen on purpose. It is the only place where Olha answers a suitor before the envoys come, and 12 starts from it with «інші свати». It is named as a later legend and has its source. |
+| The question that gives part VIII its title is missing in 77. | Added: «Куди ти хочеш іти од мене?» The translator's brackets stand in note 77. |
+| Ihor's source note covers 8, which is not from the chronicle. Note 68 does not say that two lines were joined. | The note covers 5–7. Note 68 says it, as note 66 does. |
+
+The story has 2,435 words now. Paragraph numbers, map stops and dictionary are the same.
