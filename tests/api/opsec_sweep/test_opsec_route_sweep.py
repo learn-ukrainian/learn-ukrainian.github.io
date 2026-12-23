@@ -796,7 +796,7 @@ def test_route_registry_matches_openapi_and_classifies_every_operation(
     assert find_record.expected_detail == {"code": "CalledProcessError", "message": "request rejected"}
     assert find_record.reason
     assert (
-        route_contracts.contract_for_route("/api/session-streams/v1/status/{stream_id}").response_schema_version
+        route_contracts.contract_for_route("/api/session-streams/v1/health").response_schema_version
         == "session-streams.v3"
     )
     assert route_contracts.contract_for_route("/api/orient").response_schema_version == "orient.v2"
@@ -1354,7 +1354,7 @@ def test_only_retiring_routes_may_leave_the_app_before_their_recipes(
 ) -> None:
     """Defect class: the sweep refuses a release that removed a retiring route, or accepts any other stale recipe."""
     retiring = mutation_recipes.RETIRING_ROUTE_KEYS
-    other = "POST /api/telemetry/module-builds"
+    other = "POST /api/observer/presence"
     assert retiring < set(mutation_recipes.RECIPES) and other not in retiring
     snapshot = tmp_path / "route_snapshot.json"
     monkeypatch.setattr(registry, "ROUTE_SNAPSHOT_PATH", snapshot)
