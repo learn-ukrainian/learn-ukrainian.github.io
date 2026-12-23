@@ -22,13 +22,20 @@ export function getStaticPaths() {
 
   <div class="first-lines">
     <h1><Both en="Lines by Ukrainian writers" uk="Рядки українських письменників" /></h1>
+    <p>
+      <Both
+        en="You can read each line after the lesson shown above it."
+        uk="Кожен рядок можна прочитати після вказаного уроку."
+      />
+    </p>
 
     {/* Without JavaScript the filter stays hidden and every line shows. */}
     <div class="first-lines-filter" data-filter hidden>
-      <label for="first-lines-lesson"><Both en="Up to lesson" uk="До уроку (включно)" /></label>
+      <label for="first-lines-lesson"><Both en="My last lesson" uk="Мій останній урок" /></label>
       <input id="first-lines-lesson" type="number" min="1" inputmode="numeric" autocomplete="off" />
       <span role="status">
-        <Both en="Lines:" uk="Рядків:" />
+        <span data-all><Both en="Lines:" uk="Рядків:" /></span>
+        <span data-known hidden><Both en="You can already read:" uk="Уже можна прочитати:" /></span>
         <span data-count>{firstLines.length}</span>
       </span>
     </div>
@@ -48,9 +55,11 @@ export function getStaticPaths() {
   const filter = document.querySelector<HTMLElement>('[data-filter]');
   const input = filter?.querySelector('input');
   const count = filter?.querySelector('[data-count]');
+  const all = filter?.querySelector<HTMLElement>('[data-all]');
+  const known = filter?.querySelector<HTMLElement>('[data-known]');
   const items = document.querySelectorAll<HTMLElement>('.first-lines-list > li');
 
-  if (filter && input && count) {
+  if (filter && input && count && all && known) {
     const apply = () => {
       const last = input.value ? Number(input.value) : Infinity;
       let shown = 0;
@@ -59,6 +68,8 @@ export function getStaticPaths() {
         if (!item.hidden) shown += 1;
       }
       count.textContent = String(shown);
+      known.hidden = !input.value;
+      all.hidden = !known.hidden;
     };
     input.addEventListener('input', apply);
     filter.hidden = false;

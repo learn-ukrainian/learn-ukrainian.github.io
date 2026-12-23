@@ -22,7 +22,8 @@ export function Both({ en, uk }: { en: string; uk: string }) {
 
 /**
  * One real line of a Ukrainian author, for the end of a lesson: <FirstLine id="liubliu-osin" />.
- * It needs no client script. The stress marks switch in CSS, and the situation opens with <details>.
+ * Who speaks and when shows at once; a word that means something else here has a note to open.
+ * It needs no client script. The stress marks switch in CSS, and the note opens with <details>.
  */
 export default function FirstLine({ id }: FirstLineProps) {
   const line = firstLine(id);
@@ -38,6 +39,28 @@ export default function FirstLine({ id }: FirstLineProps) {
         {plain !== line.stressed && <span className={styles.stressed}>{line.stressed}</span>}
         {after}
       </p>
+      <p className={styles.scene} lang="en">{line.scene}</p>
+      {line.recording && <audio className={styles.audio} controls preload="none" src={line.recording} />}
+      <div className={styles.tools}>
+        {plain !== line.stressed && (
+          <label className={styles.toggle}>
+            <input type="checkbox" autoComplete="off" />
+            <Both en="Stress marks" uk="Наголоси" />
+          </label>
+        )}
+        {line.sense && (
+          <details className={styles.note}>
+            <summary>
+              <span>
+                <Both en="Note:" uk="Примітка:" /> <span lang="uk">«{line.sense.word}»</span>
+              </span>
+            </summary>
+            <p lang="en">
+              Here <span lang="uk">«{line.sense.word}»</span>: {line.sense.here}.
+            </p>
+          </details>
+        )}
+      </div>
       <figcaption className={styles.source}>
         <span lang="uk">
           {line.author} · «{line.work}»{line.year && ` · ${line.year}`}
@@ -48,26 +71,6 @@ export default function FirstLine({ id }: FirstLineProps) {
           </span>
         )}
       </figcaption>
-      {line.recording && <audio className={styles.audio} controls preload="none" src={line.recording} />}
-      <div className={styles.tools}>
-        {plain !== line.stressed && (
-          <label className={styles.toggle}>
-            <input type="checkbox" autoComplete="off" />
-            <Both en="Stress marks" uk="Наголоси" />
-          </label>
-        )}
-        <details className={styles.about}>
-          <summary>
-            <Both en="About this line" uk="Про цей рядок" />
-          </summary>
-          <p lang="en">{line.scene}</p>
-          {line.sense && (
-            <p lang="en">
-              Here <span lang="uk">«{line.sense.word}»</span>: {line.sense.here}.
-            </p>
-          )}
-        </details>
-      </div>
     </figure>
   );
 }

@@ -52,11 +52,25 @@ describe('the card of one line', () => {
     }
   });
 
-  it('keeps the situation closed until the learner opens it', () => {
-    const about = card('de-vona').querySelector('details')!;
-    expect(about.hasAttribute('open')).toBe(false);
-    expect(about.textContent).toContain('reads her glances as replies');
-    expect(about.textContent).toContain('«і»: too; the whole line means "wherever she is, I am there too".');
+  it('a beginner would not know who speaks, or where the line is from, if either had to be opened', () => {
+    for (const { id, scene, author, work } of firstLines) {
+      const figure = card(id).querySelector('figure')!;
+      figure.querySelector('details')?.remove();
+      expect(figure.textContent, id).toContain(scene);
+      expect(figure.lastElementChild!.tagName, id).toBe('FIGCAPTION');
+      expect(figure.lastElementChild!.textContent, id).toContain(`${author} · «${work}»`);
+    }
+  });
+
+  it('a familiar word with another meaning would mislead without its note', () => {
+    for (const { id, sense } of firstLines) {
+      const note = card(id).querySelector('details');
+      expect(note !== null, id).toBe(sense !== null);
+      if (!note || !sense) continue;
+      expect(note.hasAttribute('open'), id).toBe(false);
+      expect(note.querySelector('summary')!.textContent, id).toContain(`«${sense.word}»`);
+      expect(note.querySelector('p')!.textContent, id).toBe(`Here «${sense.word}»: ${sense.here}.`);
+    }
   });
 
   it('shows a play button only for a real recording', () => {

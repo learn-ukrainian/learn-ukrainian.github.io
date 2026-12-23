@@ -1,6 +1,6 @@
 .card {
   margin: 0;
-  padding: 1.25rem 1.25rem 0.75rem;
+  padding: 1.25rem;
   border: 1px solid var(--lu-border);
   border-radius: 12px;
   background: var(--lu-surface);
@@ -30,9 +30,15 @@
   display: inline;
 }
 
+.card .scene {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
 .source {
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   color: var(--lu-text-muted);
+  font-size: 0.875rem;
 }
 
 .translator {
@@ -54,7 +60,7 @@
 }
 
 .toggle,
-.about summary {
+.note summary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -70,32 +76,32 @@
   accent-color: var(--lu-primary);
 }
 
-.about summary::before {
+.note summary::before {
   content: '+';
   width: 0.8em;
   font-weight: 700;
 }
 
-.about[open] summary::before {
+.note[open] summary::before {
   content: '–';
 }
 
-.about summary::-webkit-details-marker {
+.note summary::-webkit-details-marker {
   display: none;
 }
 
-.about[open] {
+.note[open] {
   flex-basis: 100%;
 }
 
 .toggle:focus-within,
-.about summary:focus-visible {
+.note summary:focus-visible {
   outline: 2px solid var(--lu-primary);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-.card .about p {
+.card .note p {
   margin: 0 0 0.5rem;
   font-size: 1rem;
 }

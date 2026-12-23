@@ -14,7 +14,7 @@ After a lesson that has earned it, one real line by a Ukrainian writer:
 > **А Дніпро — це наш батько.**
 > Богдан Лепкий · «З-під Полтави до Бендер» · 1955
 
-They can open one short sentence about who speaks and when, and turn on the stress marks. There is no quiz and no
+One short sentence below it says who speaks and when. They can turn on the stress marks. There is no quiz and no
 score. We do not promise that they know every word, because a familiar word can mean something else in a line. Where it does, a
 note says so. All lines also stand on one shelf, in the order of the lessons.
 
@@ -49,7 +49,7 @@ none.** Units are not a list to fill.
 | 98 | Дніпро — дорога срібна. | Ліна Костенко | 98 | keep | stress on доро́га | The stress of a homograph always shows. A note: «дорога срібна» is «срібна дорога». |
 | 102 | Фортеця спить, і сни її сумні. | Ліна Костенко | 102 | keep | keep | The situation names the lost battle. A note: «її» is the fortress. |
 | 109 | Щастя, а де ти живеш? | Григорій Сковорода | 109 | keep, name Shevchuk | wait for the translator | Valerii Shevchuk, by the imprint of the 1994 edition of Skovoroda. The title is the book and the number of the song. |
-| 111 | […] Але любов — це робота! | Сергій Жадан | 109 | show the war | keep | The situation names the metro and the bombs. Marked as cut. Moved: 109 has a line already. |
+| 111 | […] Але любов — це робота! | Сергій Жадан | 109 | show the war | keep | The situation names the metro and Russian attacks. Marked as cut. Moved: 109 has a line already. |
 | 112 | […] Вибрати не можна тільки Батьківщину. | Василь Симоненко | 112 | explain «тільки» | keep | A note explains «не можна тільки» as a whole; the situation names what he can choose. Marked as cut. |
 
 **Left out**
@@ -112,7 +112,7 @@ No finding was refused. No line moved.
 
 | Lesson | Before | Now |
 | ---: | --- | --- |
-| 56 | a hundred years of sleep | a very long sleep: the Cossack says «з вікового сну», with no number |
+| 56 | a hundred years of sleep | a very long sleep: the Cossack says «з вікового сну», and he explicitly says he slept a hundred years. |
 | 60 | his home is beyond the stars | it may be beyond a star: «Мабуть, аж за зорею» |
 | 70 | he is walking in the park | he writes about his walk: the passage is his diary |
 | 74 | the first snow | snow on the grass: nothing says that it is the first |
