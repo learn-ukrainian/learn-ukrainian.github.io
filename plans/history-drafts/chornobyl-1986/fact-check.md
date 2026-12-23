@@ -6,14 +6,14 @@ Claude Opus 5.6, who wrote this edition, checked it. No independent reader has s
 
 | Checked | Result |
 | --- | --- |
-| Quotations | Every passage in guillemets compared by script with the saved text of its source. All found except titles and headings. The KGB paper on the costumes was compared with the textbook, p. 215. The announcement was compared with the Ukrainian subtitles of the recording. The recording itself was not listened to. |
+| Quotations | Every passage in guillemets compared by script with the saved text of its source. All found except titles and headings. The KGB paper on the costumes was compared with the textbook, p. 215. The announcement was compared with the Ukrainian subtitles of the recording, and the subtitles with a machine transcript of the sound. |
 | Facts new in this edition | Each opened at the record named in its note. The list is in [sources.md](sources.md). |
 | Facts kept from the first text | They rest on the rounds below. The plant chronology, the profiles, the evacuation, the party letter and the commemoration of 2020 were opened again. |
 | Forms | All in VESUM except proper names, the abbreviations КГБ and ЦДКФФА, the title «Врємя», «сорок-останнього» (Anna Shynkarenko's joke), «організаційно-партійної» (both parts attested), «мілірентген», and «головотяпство», which is quoted from 1986 and stands in ULIF, entry 53740. |
 | Stress | 25 word cards and «дозиметр»: all match ULIF forms. |
 | Russianisms | The whole text screened with `check_text` (Russian shadow, 72 Антоненко-Давидович patterns, UA-GEC). The shadow signals are capitalised names, titles and «головотяпство». 29 forms had been corrected in some other text. Each was read in its sentence here. None is an error in this text. |
-| Links | 48 addresses. 44 answered. Kyiv City Administration, Suspilne, Natural Earth and Zenodo refuse automatic requests. |
-| Page | Opened as one file at 390 and 1440 px in Chrome. All 11 pictures load and enlarge, all 25 word cards open inside the window, all 12 stops answer, the map changes with the text. Nothing runs over the edge, no names overlap, no request leaves the page. |
+| Links | 50 addresses. 46 answered, the two added after the first review among them. Kyiv City Administration, Suspilne, Natural Earth and Zenodo refuse automatic requests. |
+| Page | Opened as one file at 390 and 1440 px in Chrome, and again after the first review. All 11 pictures load and enlarge, all 25 word cards open inside the window, all 12 stops answer, the map changes with the text. Nothing runs over the edge, no names overlap, no request leaves the page. |
 
 ### The 13 stress readings left open by the first text
 
@@ -21,7 +21,7 @@ None of them is printed, so none had to be guessed. The lesson marks stress only
 
 - Eight names: Перевозченко, Ходемчук, Шашенок, Кубланов, Набока and their case forms. Spelling follows the plant's profiles, the archive credit and «Історична правда». No stress is shown.
 - Юсов, Гейко, Укрінформ: no stress is shown.
-- корпуси, листі: the sense is clear from the sentence. For reading aloud: ко́рпуси or корпуси́ and листі́ need the ULIF homonym (entries 102427 and 109866) before a recording is made. <!-- VERIFY -->
+- корпуси, листі: settled. The text speaks of buildings and of the casings of a turbine, so ULIF entry 102427 applies: корпуси́, корпусі́в. The letter is ULIF entry 109866: листі́.
 
 ### Where the sources disagree
 
@@ -31,15 +31,16 @@ None of them is printed, so none had to be guessed. The lesson marks stress only
 | The fire commander's name | Institute: Кібенок. Ministry and museum: Кибенок. | Кібенок, the other in note 2 |
 | Order about «базіки» | ZMINA: 27 April. Institute: 29 April. | Both, note 25 |
 | When the wind turned to Kyiv | Institute: evening of 1 May. KGB readings: 07:00 on 1 May. Ukraїner: evening of 30 April. | Open question |
-| How many people marched | «Вечірній Київ»: over 120,000. The Institute: two thousand from each of ten districts. | Open question |
+| How many people marched | «Вечірній Київ», quoted by Ukraїner and the Institute: over 120,000. The Institute: two thousand from each of ten districts. | Open question |
 | Who insisted on the parade | Halyna Menzheres names Gorbachev from hearsay | Open question |
 | Early deaths | «Слово і діло»: 31. Institute: 30. | Both, in the count |
-| «Three days» | Not in the recording. The Institute and Anna Shynkarenko report it from other people. | First myth |
+| «Three days» | Not in the recording. The Institute writes that people were told so, and Anna Shynkarenko remembers it. Neither says that it was on the radio. | Open question |
+| How many people lived in Prypiat | The Institute: 44,500 taken out and 5,000 who stayed, together 49,500. The plant: 47,500 before the accident. | Both, note 19 |
 | Date of the Khreshchatyk photograph | The agency's catalogue: 1 May 1986. The street is almost empty. | Doubted in the caption |
 
 ### Not checked
 
-- The recording of the announcement was not heard, only its subtitles read.
+- Whether anything else was read out on the radio of Prypiat. The one recording was transcribed by a speech model (faster-whisper, small) from its first to its last second. No person has listened to it for this lesson.
 - Honchar's diary, the 1996 collection of documents and Shcherbak's book were read in the passages that the Institute and the historians print, not in the volumes.
 - Whether the museum in Kyiv is open to visitors now. The page tells the reader to ask.
 

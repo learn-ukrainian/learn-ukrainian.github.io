@@ -9,12 +9,12 @@ A document of the day shows what an office wrote and when. A recollection shows 
 | Notes | Record | Use and limits |
 | --- | --- | --- |
 | 1, 2, 7–9, 13, 16, 18, 19, 23, 26, 30, 34, 36, 37, 44, 45, timeline, count, myth 1, open questions | [Ukrainian Institute of National Memory, material for the anniversary][uinp] | The central collection: the director's report (document 1), the KGB report of 26 April, the evacuation, the five sentences of 28 April, the note of «Робітнича газета», Honchar's diary for 1 and 6 May, Shcherbak's book of 1987 (Bilokin), Drach's poem. Several items were translated from Russian by the Institute. |
-| 25, open questions | [Institute, what the authorities did not hide][plokhy] | Dates the order about «базіки» to 29 April. Two thousand people from each district for the parade. |
+| 25, open questions | [Institute, what the authorities did not hide][plokhy] | Dates the order about «базіки» to 29 April. Two thousand people from each district for the parade, beside the newspaper's 120,000. |
 | 25 | [ZMINA on declassified files][zmina] | The wording about «базіки» and the two daily reports, from a KGB paper of 27 April. |
 | 26, 27, 29 | [Sviatoslav Yusov and Oksana Bulhakova, 2021][questions] | The party letter of 30 April, cited to p. 89 of the 1996 collection, and Shcherbytskyi's remark. The second parade photograph is printed there with its credit. |
-| 28–30, open questions | [Tetiana Savchenko, Ukraїner, 2023][parade] | The approval at 18:00, the KGB readings of 1 May, the stand, the length of the march. The first photograph, archive number 0-241680. |
+| 28–30, open questions | [Tetiana Savchenko, Ukraїner, 2023][parade] | The approval at 18:00, the KGB readings of 1 May, the stand, the length of the march, the 120,000 people of «Вечірній Київ» of 2 May 1986. The first photograph, archive number 0-241680. It does not say who saw the morning readings before ten o'clock. |
 | 31 | «Історія України», grade 11, Nataliia Khlibovska and others, 2024, §35, p. 215. [Radio Svoboda on the same file][rskgb]. | The KGB paper of 8 May about the costumes. |
-| 16, myth 1 | [Recording of the announcement in Prypiat][announce], with Ukrainian subtitles | Read in Russian. The quotation follows the Ukrainian subtitles. One recording. It does not prove that nothing else was read out. |
+| 16, open questions | [Recording of the announcement in Prypiat][announce], with Ukrainian subtitles | Read in Russian. The quotation follows the Ukrainian subtitles. A machine transcript of the sound (2 min 34 s) agrees with them and has no "three days". One recording. It does not prove that nothing else was read out. |
 | 24 | [Radio Svoboda, broadcast of 29 April 1986][abroad] | The text of the broadcast. No evidence of who heard it. |
 
 ## The station
@@ -23,7 +23,7 @@ A document of the day shows what an office wrote and when. A recollection shows 
 | --- | --- | --- |
 | 4, 5, 13 | [Plant chronology][plant] | The test, the button, the explosions in the minute 01:23. The Institute has 01:25. |
 | 6, 44 | [Profiles of the workers][heroes] | Work, search and date of death of each of the three. |
-| 14 | [The plant on the town's anniversary][jubilee] | 47,500 people, average age 29, founded 4 February 1970. |
+| 14, 19 | [The plant on the town's anniversary][jubilee] | 47,500 people, average age 29, founded 4 February 1970. |
 | 44, 45 | [Commemoration, 26 April 2020][plaque] | Candles in windows, flowers at the wall. |
 | timeline, myth 2 | [Operation after the accident and shutdown][shut] | Restart of units 1–3 and the last shutdown, 15 December 2000, 13:17. |
 | 7, 46 | [Ministry of Internal Affairs, 28 April 2026][log] | The museum on the first crews and on the log. It spells the name Кибенок. |
@@ -32,7 +32,7 @@ A document of the day shows what an office wrote and when. A recollection shows 
 
 | Notes | Record | Use and limits |
 | --- | --- | --- |
-| 12, 15, 17, 19, myth 1 | [Anna Shynkarenko, Radio Svoboda, 2021][anna] | Her own actions and words. |
+| 12, 15, 17, 19 | [Anna Shynkarenko, Radio Svoboda, 2021][anna] | Her own actions and words. |
 | 10, 11, 14, 20, 35, 47 | [Suspilne Lviv, 2021][susp] | Nataliia Kutska, the guide who describes the fair, and Lesia Harasym on 6 May in Lviv. |
 | 32–34, 36, 38, open questions | [Halyna Menzheres, Radio Svoboda, 2016][shop] | A deputy head of the city on her own work. She gives few dates. What Gorbachev said she knows from others. 120,000 is her figure. |
 | 21, 22 | [Kyiv Post, 24 April 2026][persson], in English | Christer Persson on Forsmark and his calculation. |
@@ -52,6 +52,8 @@ A document of the day shows what an office wrote and when. A recollection shows 
 | 32 | [Kyiv City Administration, 2024](https://kyivcity.gov.ua/news/oleksandrivsku_klinichnu_likarnyu_dekolonizuvali_ta_pereymenovali_na_svyato-mikhaylivsku/) | Names of the hospital. |
 | Caption | [Kyiv Post on the museum building](https://www.kyivpost.com/uk/post/74664) | Built in 1910 for firefighters. |
 | Visit | [Museum in Slavutych][slavmus] | The Prypiat flat. |
+| Visit | [Suspilne Chernihiv, 26 April 2021][slavnight] | People come to the square every year on the night before 26 April, since 1989. |
+| Myth 1 | [Kyiv region tourism portal on the zone][region] | Chornobyl is about 12 km from the station. Both towns lay inside the 30-kilometre zone. |
 | Timeline | [NASA](https://www.nasa.gov/challenger-sts-51l-accident/), [ESA](https://www.esa.int/Science_Exploration/Space_Science/Giotto_overview), [UN treaty text](https://treaties.un.org/doc/Publication/UNTS/Volume%201439/volume-1439-A-24404-English.pdf) | The world of 1986. |
 
 ## Pictures
@@ -97,3 +99,5 @@ The four maps are our own drawings. Places are from [OpenStreetMap](https://www.
 [slovo]: https://www.slovoidilo.ua/2026/04/24/infografika/suspilstvo/kilkist-postrazhdalyx-vnaslidok-avariyi-chaes-40-rokiv-zmenshylasya-2-miljony
 [who]: https://www.who.int/news/item/05-09-2005-chernobyl-the-true-scale-of-the-accident
 [slavmus]: https://www.culture-slavutich.com.ua/zakladi-kulturi/muzej-mista-slavutica-i-cornobilskoi-aes
+[region]: https://kyivregiontours.gov.ua/chornobyl
+[slavnight]: https://suspilne.media/chernihiv/125728-opivnoci-u-centri-slavutica-vsanuvali-pamat-zagiblih-na-caes/

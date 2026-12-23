@@ -8,7 +8,7 @@
 
 Лікар швидкої допомоги Валентин Білокінь чергував тієї ночі в Прип’яті. О першій сорок йому подзвонив фельдшер: на станції пожежа, є люди з опіками. Ніч була тепла, квітнева. Лікар узяв сумку й поїхав у самому халаті. Біля воріт атомної станції варта спитала: «А чому без спецодягу?».
 
-> **1** · [Розповідь Валентина Білоконя](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes) у повісті Юрія Щербака «Чорнобиль», 1987 рік. Уривок надрукував Український інститут національної пам’яті. Це спогад, записаний після аварії.
+> **1** · [Розповідь Валентина Білоконя](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes) в повісті Юрія Щербака «Чорнобиль», 1987 рік. Уривок надрукував Український інститут національної пам’яті. Це спогад, записаний після аварії.
 
 «А я звідки знав, що спецодяг буде потрібний?» — відповів Білокінь. Уже за воротами він зустрів Віктора Кібенка, який привів пожежників із Прип’яті, і спитав про людей з опіками. Почув таке: «Обпечених нема. Але ситуація не зовсім зрозуміла. Щось моїх хлопців трохи нудить».
 
@@ -36,7 +36,7 @@
 
 > **6** · [Біографічні довідки станції](https://chnpp.gov.ua/ua/about/labour-glory/heroi-likvidatory): по одній про кожного з трьох. Про пошуки йдеться в довідці Перевозченка.
 
-Першим на пожежу прибув караул Володимира Правика, який охороняв саму станцію. За ним приїхали пожежники з міст Прип’яті й Чорнобиля. Двадцять восьмеро людей понад годину гасили дахи на висоті від дванадцяти до сімдесяти метрів. О шостій ранку пожежу на блоці ліквідували.
+Першим на пожежу прибув караул Володимира Правика, який охороняв саму станцію. За ним приїхали пожежники з міст Прип’яті й Чорнобиля. Двадцять вісім людей понад годину гасили дахи на висоті від дванадцяти до сімдесяти метрів. О шостій ранку пожежу на блоці ліквідували.
 
 > **7** · [Матеріали Національного музею «Чорнобиль»](https://mvs.gov.ua/news/pamiat-shho-govorit-cerez-reci-unikalni-eksponati-nacionalnogo-muzeiu-cornobil) про перші караули й роботу на дахах. Шосту ранку називає [повідомлення директора станції](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes), документ 1. Реактор горів і далі.
 
@@ -108,7 +108,7 @@
 
 О чотирнадцятій до під’їздів почали прибувати автобуси. За дві з половиною години з міста вивезли приблизно 44 500 людей. П’ять тисяч лишилися для невідкладних робіт. Родина Шинкаренків поїхала своєю машиною, її гараж стояв неподалік від станції Янів. Попереду тягнулася колона автобусів. «Нам казали на три дні, а виявилося, що на все життя».
 
-> **19** · Час і кількість — [довідка Інституту](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes). Дорога — [інтерв’ю Анни Шинкаренко](https://www.radiosvoboda.org/a/radioaktyvna-krasunya-shynkarenko-avariya-chaes-chornobyl/31222002.html).
+> **19** · Час і кількість — [довідка Інституту](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes). Разом це 49 500 людей, а [станція](https://chnpp.gov.ua/ua/uk/news/1802-yuvilej-shcho-ne-vidbuvsya) пише про 47 500 мешканців перед аварією. Чому числа різні, джерела не пояснюють. Дорога — [інтерв’ю Анни Шинкаренко](https://www.radiosvoboda.org/a/radioaktyvna-krasunya-shynkarenko-avariya-chaes-chornobyl/31222002.html).
 
 Наталія Куцька з чоловіком виїхали до її батьків ще в суботу. Тоді надвечір місто облетіла звістка: хто може, хай їде до родичів, а решту завтра вивозитимуть. Пізніше вони з дозволом зайшли до своєї квартири. Вікно на станцію весь цей час було відчинене, усе вкрив порох. Дозиметрист не дав нічого торкатися. Там і лишилися ноти, які Наталія збирала ще зі студентських років, і фортепіано, про яке вона так довго мріяла.
 
@@ -152,7 +152,7 @@
 
 > **28** · Рішення, час і числа за 1 травня — [Ukraїner, довідка КДБ](https://www.ukrainer.net/demonstratsiia-pislia-chaes/). Рівень 2020 року — [Укрінформ, дані ДСНС](https://www.ukrinform.ua/rubric-kyiv/3007727-dsns-radiacia-u-kievi-ta-oblasti-v-normi.html): 0,012 мілірентгена на годину, тобто 12 мікрорентгенів. Про вітер — розділ «Чого ми не знаємо».
 
-На [архівному знімку](https://www.ukrainer.net/wp-content/uploads/2023/04/0-23.jpg) три жінки у вінках. Одна високо підняла прапорець і квітучу гілку. На [іншому](https://www.ukrainer.net/wp-content/uploads/2023/04/12_Pershotravneva-demonstratsiia.-_Kyiany-z-ditmy_.-Kyiv-vul.-KHreshchatyk.-1-travnia-1986-roku-avtor-Kublanov-H.O.-DZHERELO_-TSDKFFA-UKRAYINY-IM.-H.-S.-PSHENYCHNOHO-768x512.jpg) двоє чоловіків несуть на плечах дітей. Що знали про небезпеку ці двоє? Зі світлини цього не прочитаєш. А от запитання киян записали ще напередодні.
+Відкрийте [архівний знімок](https://www.ukrainer.net/wp-content/uploads/2023/04/0-23.jpg): на ньому три жінки у вінках. Одна високо підняла прапорець і квітучу гілку. На [іншому](https://www.ukrainer.net/wp-content/uploads/2023/04/12_Pershotravneva-demonstratsiia.-_Kyiany-z-ditmy_.-Kyiv-vul.-KHreshchatyk.-1-travnia-1986-roku-avtor-Kublanov-H.O.-DZHERELO_-TSDKFFA-UKRAYINY-IM.-H.-S.-PSHENYCHNOHO-768x512.jpg) двоє чоловіків несуть на плечах дітей. Що знали про небезпеку ці двоє? Зі світлини цього не прочитаєш. А от запитання киян записали ще напередодні.
 
 > **29** · [Перше фото](https://www.ukrainer.net/demonstratsiia-pislia-chaes/) — ЦДКФФА України імені Г. С. Пшеничного, № 0-241680. [Друге](https://www.istpravda.com.ua/articles/60910e9d4fe3c/) — фотограф Г. О. Кубланов. На обох Хрещатик 1 травня 1986 року.
 
@@ -162,7 +162,7 @@
 
 ![Широка вулиця, ліворуч великий будинок, знак метро «М». Вантажівка їде вздовж тротуару й широким струменем миє дорогу.](kyiv-wash.jpg)
 
-> Київ, Хрещатик: вода змиває з дороги радіоактивний пил. Каталог датує знімок 1 травня 1986 року. Придивіться: чи бачите ви демонстрацію, прапори? Можливо, вантажівка виїхала в інший час, а може, дату записали неточно. Фото: [USFCRFC / IAEA Imagebank](https://commons.wikimedia.org/wiki/File:IAEA_02790014_(5613114630).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+> Київ, Хрещатик: вода змиває з дороги радіоактивний пил. Каталог датує знімок 1 травня 1986 року. Придивіться: чи бачите ви демонстрацію, прапори? Можливо, вулицю мили перед ходою чи вже після неї, а може, дату записали неточно. Фото: [USFCRFC / IAEA Imagebank](https://commons.wikimedia.org/wiki/File:IAEA_02790014_(5613114630).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 
 ### Костюми з репетицій
 
@@ -212,7 +212,7 @@
 
 > **38** · [Інтерв’ю Галини Менжерес](https://www.radiosvoboda.org/a/27677756.html). Число — з її слів.
 
-### Того самого дня в Ліоні
+### Фінал у Ліоні
 
 2 травня київське «Динамо» грало у французькому Ліоні фінал європейського Кубка кубків і перемогло мадридський «Атлетіко» 3:0. Додому команда не заїжджала з 27 квітня. Того дня після матчу в Києві тренер Валерій Лобановський «незвично голосно» сказав в автобусі, що в Чорнобилі щось трапилося. Коли нападник Вадим Євтушенко повернувся до Києва, жінок і дітей на вулицях майже не було.
 
@@ -232,7 +232,7 @@
 
 > **42** · Помости, читання Конституції, арешт — [Інна Чернявська-Набока](https://www.istpravda.com.ua/articles/2018/05/6/152411/). Гасла — там само й у [передачі Радіо Свобода](https://www.radiosvoboda.org/a/943855.html).
 
-Наприкінці посеред помосту стояли четверо жінок. Одна з них була на сьомому місяці вагітності, друга тримала на руках доньку. Забирати їх не хотіли. Наступного дня в київських газетах повідомили, що порядок порушувала «купка хуліганів».
+Наприкінці посеред помосту стояли чотири жінки. Одна з них була на сьомому місяці вагітності, друга тримала на руках доньку. Забирати їх не хотіли. Наступного дня в київських газетах повідомили, що порядок порушувала «купка хуліганів».
 
 > **43** · [Спогади Інни Чернявської-Набоки](https://www.istpravda.com.ua/articles/2018/05/6/152411/). Газети вона переказує з пам’яті.
 
@@ -293,12 +293,12 @@
 | 28 квітня | О 21:00 — [п’ять речень](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes) у вечірніх новинах. | У шведському [Форсмарку](https://www.kyivpost.com/post/74677) лунає сигнал тривоги. |
 | 29–30 квітня | Партійний лист збирає [запитання киян](https://www.istpravda.com.ua/articles/60910e9d4fe3c/). | У Польщі дітям [дають йод](https://zenodo.org/record/1253782/files/article.pdf). У Нью-Йорку українці [виходять на демонстрації](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes). |
 | 1 травня | [Демонстрація на Хрещатику](https://www.ukrainer.net/demonstratsiia-pislia-chaes/). | |
-| 2 травня | Вирішено вивезти людей із [тридцятикілометрової зони](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes). | «Динамо» перемагає [у Ліоні](https://fakty.com.ua/ua/sport/20210502-35-rokiv-peremogy-dynamo-v-kubku-kubkiv-na-tli-chornobylskoyi-tragediyi/). |
+| 2 травня | Вирішено вивезти людей із [тридцятикілометрової зони](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes). | «Динамо» перемагає [в Ліоні](https://fakty.com.ua/ua/sport/20210502-35-rokiv-peremogy-dynamo-v-kubku-kubkiv-na-tli-chornobylskoyi-tragediyi/). |
 | 14 травня | Михайло Горбачов уперше [говорить про аварію](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes) по телебаченню. | |
 | 26 вересня | За чотири дні перший блок [знову запрацює](https://chnpp.gov.ua/ua/about/history-of-the-chnpp-2/chnpp-shutdown). | У Відні укладають [конвенцію](https://treaties.un.org/doc/Publication/UNTS/Volume%201439/volume-1439-A-24404-English.pdf): про ядерну аварію держава має сповістити негайно. |
 | 26 квітня 1988 | [Демонстрація на роковини](https://www.istpravda.com.ua/articles/2018/05/6/152411/) в Києві. | |
 | 15 грудня 2000 | О 13:17 [зупинено останній реактор](https://chnpp.gov.ua/ua/about/history-of-the-chnpp-2/chnpp-shutdown) станції. | |
-| 24 травня 2026 | Росіяни б’ють по Києву й нищать [музей «Чорнобиль»](https://www.ukrinform.ua/rubric-society/4126798-blizko-40-eksponativ-muzeu-cornobil-bezpovorotno-vtraceni-cerez-rosijsku-ataku-mvs.html). | |
+| 24 травня 2026 | Росіяни б’ють по Києву й тяжко пошкоджують [музей «Чорнобиль»](https://www.ukrinform.ua/rubric-society/4126798-blizko-40-eksponativ-muzeu-cornobil-bezpovorotno-vtraceni-cerez-rosijsku-ataku-mvs.html). | |
 
 ## Скільки людей постраждало?
 
@@ -311,14 +311,15 @@
 
 ## Два міфи
 
-**«По радіо пообіцяли: на три дні».** Так часто переказують оголошення в Прип’яті. Послухайте [запис](https://commons.wikimedia.org/wiki/File:Pripyat_1986.ogg): евакуація там «тимчасова», а про три дні нема ні слова. Про три дні люди чули від інших. [Довідка Інституту](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes) пояснює, що так казали, аби брали менше речей. Анна Шинкаренко теж пам’ятає ці слова, але не говорить, що чула їх по радіо. Отже, обіцянка була. Тільки не в цьому записі.
+**«27 квітня вивезли Чорнобиль».** Того дня автобуси забирали людей із Прип’яті. Це місто працівників станції, за три кілометри від неї. Чорнобиль — інше місто, [приблизно за дванадцять кілометрів](https://kyivregiontours.gov.ua/chornobyl) від станції. Він теж опинився в тридцятикілометровій зоні, але рішення вивозити звідти людей [ухвалили](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes) лише 2 травня.
 
 **«Після аварії станцію відразу зупинили назавжди».** Перший і другий блоки [знову запрацювали](https://chnpp.gov.ua/ua/about/history-of-the-chnpp-2/chnpp-shutdown) восени 1986 року, третій — у грудні 1987-го. Останній реактор зупинили аж 15 грудня 2000 року.
 
 ## Чого ми не знаємо
 
-- **Коли вітер повернув на Київ?** [Довідка Інституту](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes) пише про вечір 1 травня. [Документ КДБ](https://www.ukrainer.net/demonstratsiia-pislia-chaes/) фіксує високі числа вже о сьомій ранку того дня, а Ukraїner говорить про вечір 30 квітня.
-- **Скільки людей було на Хрещатику?** «Вечірній Київ» писав про понад 120 тисяч. Проте райони мали привести лише [по дві тисячі](https://uinp.gov.ua/informaciyni-materialy/statti/shcho-pro-chornobyl-nepryhovuvala-radyanska-vlada) людей, а районів було десять. Числа не сходяться.
+- **Чи обіцяли по радіо, що люди повернуться за три дні?** У [записі](https://commons.wikimedia.org/wiki/File:Pripyat_1986.ogg), який зберігся, евакуація «тимчасова», а про три дні нема ні слова. Про них людям [казали](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes), щоб ті не брали багато речей. Чи оголошували по радіо ще щось, ми не знаємо.
+- **Коли вітер повернув на Київ?** [Довідка Інституту](https://uinp.gov.ua/informaciyni-materialy/zhurnalistam/informaciyni-materialy-do-rokovyn-avariyi-na-chornobylskiy-aes) пише про вечір 1 травня. [Документ КДБ](https://www.ukrainer.net/demonstratsiia-pislia-chaes/) фіксує високі числа вже о сьомій ранку того дня, а Ukraїner говорить про вечір 30 квітня. Чи бачили керівники республіки ранкові виміри до початку ходи о десятій, із цих джерел не видно.
+- **Скільки людей було на Хрещатику?** «Вечірній Київ» [писав](https://www.ukrainer.net/demonstratsiia-pislia-chaes/) про понад 120 тисяч. Проте райони мали привести лише [по дві тисячі](https://uinp.gov.ua/informaciyni-materialy/statti/shcho-pro-chornobyl-nepryhovuvala-radyanska-vlada) людей, а районів було десять. Числа не сходяться.
 - **Хто наполіг на демонстрації?** Галина Менжерес [переказувала](https://www.radiosvoboda.org/a/27677756.html), що скасувати її не дозволив Горбачов. Це слова з других рук: самої розмови вона не чула.
 - **Чи вцілів журнал пожежників?** У [повідомленні про врятовані речі](https://www.ukrinform.ua/rubric-society/4126798-blizko-40-eksponativ-muzeu-cornobil-bezpovorotno-vtraceni-cerez-rosijsku-ataku-mvs.html) його не названо.
 
@@ -355,10 +356,10 @@
 ## Куди піти
 
 - **Славутич, Музей міста Славутича і Чорнобильської АЕС**, проспект Незалежності, 7. Тут відтворили [прип’ятську квартиру](https://www.culture-slavutich.com.ua/zakladi-kulturi/muzej-mista-slavutica-i-cornobilskoi-aes), якою вона була перед аварією. Пошукайте в ній речі, які ви взяли б «на перший випадок».
-- **Славутич, Центральна площа.** Меморіал із портретами. Сюди люди приходять у ніч на 26 квітня.
+- **Славутич, Центральна площа.** Меморіал із портретами. Сюди люди щороку [приходять](https://suspilne.media/chernihiv/125728-opivnoci-u-centri-slavutica-vsanuvali-pamat-zagiblih-na-caes/) у ніч на 26 квітня.
 - **Київ, Хрещатик, 22.** Головпоштамт. Станьте біля сходів і знайдіть очима Майдан: тут стояли дерев’яні помости.
 - **Київ, провулок Хорива, 1.** Музей «Чорнобиль». Після удару 2026 року він пошкоджений, тож перед поїздкою дізнайтеся, чи приймає він відвідувачів.
-- **Не виходячи з дому.** [Фотоальбом станції](https://chnpp.gov.ua/ua/infotsentr/fotoalbom) і [книжка «Чорнобиль. Документи Оперативної групи ЦК КПУ»](http://resource.history.org.ua/item/0013084). Серед документів є важкі описи хвороб, краще читати разом із дорослим.
+- **Не виходячи з дому.** [Фотоальбом станції](https://chnpp.gov.ua/ua/infotsentr/fotoalbom) і [книжка «Чорнобиль. Документи Оперативної групи ЦК КПУ»](http://resource.history.org.ua/item/0013084). Серед документів є важкі описи хвороб: зважайте на це, перш ніж розгортати книжку.
 
 ## Після розповіді
 
