@@ -93,6 +93,11 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1-les
 | Text | no production notes, no descriptions of sounds, no orders outside an exercise, no Ukrainian directions in units 1-6 |
 | Course | title and number as in `lessons.tsv`; complete letter cards; only letters already met |
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
+| Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
+
+CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
+writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on
+the page changes, the receipt is old and the check fails until it is renewed.
 
 What the check needs: the lesson stands in `<main>` with its title as the `h1`; exercises have the heading
 "Exercise N. Name"; the lesson's word list is in `section id="words"`. A new exercise type needs a rule in

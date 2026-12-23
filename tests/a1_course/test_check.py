@@ -5,13 +5,16 @@ from __future__ import annotations
 import copy
 import html
 import json
+from collections.abc import Callable
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 
-from scripts.a1_course import check, course, text
+from scripts.a1_course import check, course, text, ukrainian
 from scripts.a1_course.exercises import RULES
-from scripts.a1_course.page import Line, Page
+from scripts.a1_course.page import ACUTE, Line, Page, plain, read_page
 
 SOUND = "/audio/a1/lesson-01/x.mp3"
 CARD = {"upper": "К", "lower": "к", "key_word": "ка́ва", "note": "coffee", "sound": SOUND, "video": "J7sGEI4-xJo",
@@ -81,15 +84,54 @@ ALL_LETTERS = island("LetterGrid", {"letters": [
 ]})  # fmt: skip
 
 
+ROW = {"lesson": 1, "unit": 1, "title": "Hello!", "kind": "lesson"}
+TAUGHT = "кіт кит сир вона́ та́то ка́ва вода́ я зва́ти до́брий день так ні ма́ма"
+TABLE = [
+    {"lesson": 1, "word": plain(word), "lemma": plain(word), "stressed": word, "also": "", "first_met": "read"}
+    for word in TAUGHT.split()
+]
+TABLE += [{**TABLE[0], "lesson": 0, "word": plain(word), "lemma": plain(word), "stressed": word}
+          for word in ("ба́чу", "дім", "сір", "Ки́їв", "молоко́", "алфа́ві́т", "вай-фай", "за́мок", "замо́к")]  # fmt: skip
+
+
+def facts(path: Path) -> dict:
+    """A receipt in which the dictionaries agree with every word of the page; the real ones are not in CI."""
+    page = read_page(path, 1)
+    said = [word.lower() for text, _ in ukrainian.phrases(page) for word in ukrainian.words(text)]
+    found = {
+        plain(word): {
+            "lemmas": ["я" if plain(word) == "мене" else plain(word)],
+            "stress": [other for other in said if other.count(ACUTE) == 1 and plain(other) == plain(word)],
+            "name": plain(word) == "роман",
+        }
+        for word in said
+    }
+    return {"sha256": ukrainian.digest(page), "words": found, "russianisms": []}
+
+
 def run(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], page: str | None, folder: str = "a1-lesson-01"
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    page: str | None,
+    folder: str = "a1-lesson-01",
+    change: Callable[[dict], object] = lambda _: None,
+    table: list[dict] = TABLE,
+    row: dict = ROW,
 ) -> tuple[int, str]:
     (tmp_path / "data/lesson-01").mkdir(parents=True)
     (tmp_path / "dist/preview" / folder).mkdir(parents=True)
     (tmp_path / "dist/index.html").write_text("", encoding="utf-8")
     if page is not None:
-        (tmp_path / "dist/preview" / folder / "index.html").write_text(page, encoding="utf-8")
-    code = check.main(["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data")])
+        path = tmp_path / "dist/preview" / folder / "index.html"
+        path.write_text(page, encoding="utf-8")
+        receipt = {"ukrainian": facts(path)}
+        change(receipt)
+        (tmp_path / "lesson-01").mkdir()
+        (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
+    course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
+    places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
+    with patch.object(check, "tables", lambda: course):
+        code = check.main(places)
     return code, capsys.readouterr().out
 
 
@@ -185,6 +227,7 @@ KEY_FAULTS = [
     ("TypeWords", "rows", [["н"]], "the keyboard has no і"),
     ("TypeWords", "items.0.answers", ["ні?"], "the keyboard has no ?"),
     ("DialogueBox", "exchanges.0.audioUrl", "", "needs a recording"),
+    ("DialogueBox", "exchanges.0.translationEn", "Sorry, I cannot help with that.", "AI refusal text"),
     ("WatchAndRepeat", "items.0.video", "https://example.org/", "no video"),
     ("Handwriting", "copy", "тато", "was not traced before"),
     *((name, place, "", "no recording") for name, place in [
@@ -227,7 +270,7 @@ def test_a_lesson_is_found_by_itself(
 @pytest.mark.parametrize(
     ("name", "changes"),
     [
-        ("MarkTheWordsActivity", {"text": "Я бачу дім.", "correctWords": ["дім"]}),
+        ("MarkTheWordsActivity", {"text": "Я ба́чу дім.", "correctWords": ["дім"]}),
         ("Handwriting", {"copy": None}),
         ("FillIn", {"items": [{**PARTS["FillIn"]["items"][0], "mode": "orthography", "sentence": "с[blank]р",
                                "explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]}]}),
@@ -292,3 +335,92 @@ def test_a_missing_build_or_lesson_is_an_error(tmp_path: Path) -> None:
     assert check.main(["--dist", str(tmp_path)]) == 2
     (tmp_path / "index.html").write_text("", encoding="utf-8")
     assert check.main(["7", "--dist", str(tmp_path), "--data", str(tmp_path)]) == 2
+
+
+def fact(word: str, **values: object) -> Callable[[dict], object]:
+    return lambda receipt: receipt["ukrainian"]["words"][word].update(values)
+
+
+CALQUE = {"form": "кушать", "place": "Talk"}
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        (lambda receipt: receipt.clear(), "receipt: the dictionary receipt is missing"),
+        (lambda receipt: receipt["ukrainian"].update(sha256="0"), "receipt: the dictionary receipt is old"),
+        (lambda receipt: receipt["ukrainian"]["russianisms"].append(CALQUE), "Talk: Russianism “кушать”"),
+        (fact("кит", lemmas=[]), "VESUM has no form “кит”"),
+        (fact("мене", stress=["ме́не"]), "the stress of “Мене́” is wrong: ме́не"),
+        (fact("мене", stress=[]), "no dictionary gives the stress of “Мене́”"),
+    ],
+)
+def test_what_the_dictionaries_say_is_used(
+    change: Callable[[dict], object], reason: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a wrong form, stress or Russianism, or Ukrainian no dictionary has seen, reaches the reader."""
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS), change=change)
+    assert (code, reason in out) == (1, True), out
+
+
+def entry(word: str, number: int = 1) -> dict:
+    return {**TABLE[0], "word": plain(word), "lemma": plain(word), "stressed": word, "lesson": number}
+
+
+SHOWN = "<ul><li><button>стіл</button> table</li></ul>"
+OTHER_STRESS = [{**row, "stressed": row["stressed"].replace("ка́ва", "кава́")} for row in TABLE]
+
+
+@pytest.mark.parametrize(
+    ("text", "table", "kind", "reason"),
+    [
+        ("<p>ка́ва́</p>", TABLE, "lesson", "“ка́ва́” has two stress marks"),
+        ("<p>молоко</p>", TABLE, "lesson", "“молоко” never has a stress mark in the lesson"),
+        ("<p>стіл</p>", TABLE, "lesson", "“стіл” is not in the word table, and the lesson does not present it as new"),
+        ("<p>стіл</p>", [*TABLE, entry("стіл", 38)], "lesson", "“стіл” comes in lesson 38"),
+        (SHOWN, TABLE, "review", "“стіл” is not in the word table"),
+        ("", [*TABLE, entry("мак")], "lesson", "“мак” is new in this lesson"),
+        ("", OTHER_STRESS, "lesson", "“ка́ва” is “кава́” in the table"),
+        (SHOWN, TABLE, "lesson", ""),
+        ("<p>рома́н</p>", TABLE, "lesson", "“роман” is not in the word table"),
+        ("<p>Рома́н</p>", TABLE, "lesson", ""),  # a man's name
+        ("<p>алфа́віт алфаві́т</p>", TABLE, "lesson", ""),  # both stresses are right
+        ("<p>за́мок замо́к</p>", TABLE, "lesson", ""),  # a castle and a lock
+        ("<p>вай-фай</p>", TABLE, "lesson", ""),  # no source has its stress
+        ("", [*TABLE, entry("з")], "lesson", ""),  # one letter is not looked for
+        ("<svg><text>кіт</text><text>кит</text></svg>", TABLE, "lesson", ""),  # two signs in a drawing
+    ],
+)
+def test_the_words_follow_the_word_table(
+    text: str, table: list[dict], kind: str, reason: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a lesson uses words the learner has not met, or leaves out its own."""
+    page = lesson(PARTS, letters=ALL_LETTERS, text=text)
+    code, out = run(tmp_path, capsys, page, table=table, row={**ROW, "kind": kind})
+    assert (code, reason in out) == (1 if reason else 0, True), out
+
+
+def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path) -> None:
+    """Defect class: a receipt that loses a second stress, or takes a common word for a name."""
+    path = tmp_path / "index.html"
+    path.write_text(lesson({}, text="<p>За́мок, Оле́на and кушать</p>"), encoding="utf-8")
+    page = read_page(path, 1)
+    vesum = {"замок": [{"lemma": "замок", "tags": "noun"}], "Олена": [{"lemma": "Олена", "tags": "noun:prop:fname"}]}
+    readings = [{"stressed_form": "За́мок"}, {"stressed_form": "замо́к"}]
+    problem = {"problems": [{"form": "кушать", "locations": [[1, 0, 6]]}]}
+    with (
+        patch("scripts.verification.vesum.verify_words", lambda _: vesum),
+        patch(
+            "scripts.verification.stress.verify_stresses",
+            lambda _: {"words": [{"input": "замок", "readings": readings}]},
+        ),
+        patch("scripts.verification.check_text.check_text", lambda **_: problem),
+    ):
+        receipt = ukrainian.ask_dictionaries(page)
+    assert receipt["words"]["замок"] == {"lemmas": ["замок"], "stress": ["за́мок", "замо́к"]}
+    assert receipt["words"]["олена"] == {"lemmas": ["Олена"], "stress": [], "name": True}
+    assert receipt["russianisms"] == [{"form": "кушать", "place": "Hello!"}]
+    assert ukrainian.doubts(page, receipt, []) == [
+        "no dictionary has the stress of “кушать”",
+        "“за́мок” can also be “замо́к”",
+    ]
