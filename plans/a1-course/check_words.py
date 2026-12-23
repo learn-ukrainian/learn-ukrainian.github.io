@@ -25,6 +25,8 @@ CATALOGUES = (453, 556)  # catalogue A (intentions) and catalogue B (topics)
 LETTERS = ["маотук", "ніесцл", "привхд", "бзгйяь", "юєїчшж", "щфґ'"]  # new letters of lessons 1-6
 # first and last unit: (new words a lesson, of them to use)
 BUDGET = {(1, 2): (10, 8), (3, 3): (12, 9), (4, 6): (15, 10), (7, 14): (16.5, 11)}
+# Standard forms that VESUM also reads as another, taught word (час, стіл); here only this reading counts.
+READINGS = {"часові": "часовий", "столові": "столовий"}
 ACUTE, WORD = "\u0301", re.compile(r"[А-Яа-яЄєІіЇїҐґ’'-]+")
 
 
@@ -63,7 +65,13 @@ class Sources:
     def puls(self, row: dict) -> str:
         return min((min(self.levels[f.lower()]) for f in forms(row) if f.lower() in self.levels), default="-")
 
-    def ulif(self, key: str) -> tuple[str, set[str]] | None:
+    def dictionary(self, slug: str, word: str) -> str:
+        """Text of a dictionary article on slovnyk.me: orthoepy (pronunciation) or newsum (СУМ-20)."""
+        sql = "SELECT text FROM slovnyk_me_entries WHERE dictionary_slug = ? AND normalized_word = ?"
+        return " ".join(text for (text,) in self.db.execute(sql, (slug, word.lower()))).lower()
+
+    def ulif(self, key: str) -> tuple[str, str, set[str]] | None:
+        """Meaning, stressed headword (with both marks when ULIF allows two stresses) and all its forms."""
         query, _, index = key.rpartition("#")
         entry = self.db.execute(
             "SELECT id, canonical_headword, sense_gloss FROM ulif_dictua_entries"
@@ -72,9 +80,23 @@ class Sources:
         ).fetchone()
         if not entry:
             return None
-        sql = "SELECT pedagogical_stressed_form FROM ulif_forms WHERE entry_id = ?"
-        stressed = {entry[1], *(form for (form,) in self.db.execute(sql, entry[:1]))}
-        return entry[2].strip("()"), {form.lower() for form in stressed}
+        sql = "SELECT form_stressed FROM ulif_forms WHERE entry_id = ?"
+        return entry[2].strip("()"), entry[1].lower(), {form.lower() for (form,) in self.db.execute(sql, entry[:1])}
+
+    def stress_error(self, row: dict, entry: tuple[str, str, set[str]] | None) -> str:
+        """Why the stress of a one-word row does not follow from its source; empty when it does."""
+        stressed, source = row["stressed"].lower(), row["stress_source"]
+        _, headword, forms = entry or ("", "", set())
+        own = headword.replace(ACUTE, "") == row["word"].lower()
+        if source == "ULIF" and (stressed != headword if own else stressed not in forms):
+            return f"ULIF gives {headword or 'nothing'}, not {stressed}"
+        slug = {"orthoepic dictionary": "orthoepy", "SUM-20": "newsum"}.get(source)
+        if slug:
+            marked = [x for x in re.findall(rf"[а-яєіїґ'{ACUTE}-]+", self.dictionary(slug, stressed.replace(ACUTE, "")))
+                      if ACUTE in x and x.replace(ACUTE, "") == row["word"].lower()]  # fmt: skip
+            if stressed not in marked[:1]:
+                return f"the {source} does not give {stressed} first"
+        return ""
 
 
 def check(words: list[dict], lessons: list[dict], exceptions: list[dict], src: Sources) -> list[str]:
@@ -83,9 +105,9 @@ def check(words: list[dict], lessons: list[dict], exceptions: list[dict], src: S
     by_lesson = collections.defaultdict(list)
     for row in words:
         by_lesson[row["lesson"]].append(row)
-    for word, count in collections.Counter(row["word"] for row in words).items():
+    for (word, pos), count in collections.Counter((row["word"], row["pos"]) for row in words).items():
         if count > 1:
-            errors.append(f"LIST {word}: listed {count} times")
+            errors.append(f"LIST {word} ({pos}): listed {count} times")
     if [row["lesson"] for row in lessons] != list(range(1, 115)):
         errors.append("LIST lessons.tsv must have lessons 1 to 114 in order")
 
@@ -110,7 +132,8 @@ def check(words: list[dict], lessons: list[dict], exceptions: list[dict], src: S
     for number in range(CATALOGUES[0], CATALOGUES[1] + 1):
         for token in WORD.findall(lines[number - 1]):
             form = token.replace("’", "'").strip("-'")
-            if not form or ({x.lower() for x in src.lemmas(form)} | {form.lower()}) & known:
+            reading = READINGS.get(form.lower())
+            if not form or ({reading} if reading else {x.lower() for x in src.lemmas(form)} | {form.lower()}) & known:
                 continue
             needed.add(form.lower())
             if form.lower() not in excused:
@@ -131,10 +154,11 @@ def check(words: list[dict], lessons: list[dict], exceptions: list[dict], src: S
         if len(later) < (1 if to_a2 or row["status"] == "understand" else 3):
             errors.append(f"AC-03 {name}: only {len(later)} later lessons")
         # AC-04: letters
-        if n <= len(LETTERS) and row["first_met"] == "read":
-            missing = set("".join(forms(row)).lower()) - taught[n - 1] - {" "}
-            if missing:
-                errors.append(f"AC-04 {name}: untaught letters {' '.join(sorted(missing))}; mark it 'ear'")
+        missing = set("".join(forms(row)).lower()) - taught[min(n, len(LETTERS)) - 1] - {" ", ",", "-"}
+        if n <= len(LETTERS) and row["first_met"] == "read" and missing:
+            errors.append(f"AC-04 {name}: untaught letters {' '.join(sorted(missing))}; mark it 'ear'")
+        if row["first_met"] == "ear" and not missing:
+            errors.append(f"AC-04 {name}: all its letters are taught; mark it 'read'")
         # AC-05: sources
         doubt = row["note"].startswith("VERIFY")
         parts = row["word"].split()
@@ -144,19 +168,23 @@ def check(words: list[dict], lessons: list[dict], exceptions: list[dict], src: S
         elif len(parts) == 1 and not lemmas[row["lemma"]] and not doubt:
             errors.append(f"AC-05 {name}: VESUM marks it as bad; add VERIFY")
         errors += [f"AC-05 {name}: VESUM has no form {f}" for f in [*parts, *forms(row)[1:]] if not src.lemmas(f)]
+        errors += [
+            f"AC-05 {name}: VESUM marks {f} as bad; add a note"
+            for f in forms(row)[1:]
+            if not row["note"] and not any(src.lemmas(f).values())
+        ]
         if row["puls"] != src.puls(row):
             errors.append(f"AC-05 {name}: PULS says {src.puls(row)}, the list says {row['puls']}")
         if row["stressed"].replace(ACUTE, "") != row["word"]:
             errors.append(f"AC-05 {name}: the stressed form is another word: {row['stressed']}")
         entry = src.ulif(row["ulif_entry"]) if row["ulif_entry"] else None
-        if row["ulif_entry"] and (not entry or entry[0] != row["ulif_gloss"]):
-            errors.append(f"AC-05 {name}: ULIF entry {row['ulif_entry']} does not match")
-        if (
-            row["stress_source"] == "ULIF"
-            and len(parts) == 1
-            and (not entry or row["stressed"].lower() not in entry[1])
-        ):
-            errors.append(f"AC-05 {name}: ULIF does not give the stress {row['stressed']}")
+        by_ulif = row["meaning_source"] == "ULIF"  # otherwise the entry is cited for the stress only
+        if (row["ulif_entry"] and not entry) or row["ulif_gloss"] != (entry[0] if entry and by_ulif else ""):
+            errors.append(f"AC-05 {name}: ULIF entry {row['ulif_entry']} does not match the meaning")
+        if by_ulif and len(parts) == 1 and not row["ulif_gloss"]:
+            errors.append(f"AC-05 {name}: ULIF gives no meaning; name the dictionary that does")
+        if len(parts) == 1 and (problem := src.stress_error(row, entry)):
+            errors.append(f"AC-05 {name}: {problem}")
         if not doubt and "none" in (row["stress_source"], row["meaning_source"]):
             errors.append(f"AC-05 {name}: no source for stress or meaning; add VERIFY")
         if not row["english"] or re.search("[ыэъё]", "".join(forms(row)).lower()):
@@ -193,18 +221,22 @@ def self_test(tables: tuple, src: Sources) -> int:
     """Each planted error must add an error of its own kind."""
     plants = {
         "AC-01": [(8, {"lesson": 9}), (8, {"lesson": 40}), (8, {"status": "understand"})],  # all words of lesson 8
-        "AC-02": [("аптека", None), ("вокзал", None)],
+        "AC-02": [("аптека", None), ("вокзал", None), ("столові прилади", None)],
         "AC-03": [("кава", {"returns": "28 29"}), ("кава", {"returns": "3 28 29"}), ("народ", {"returns": "113 114"})],
-        "AC-04": [("привіт", {"first_met": "read"})],
+        "AC-04": [("привіт", {"first_met": "read"}), ("мама", {"first_met": "ear"})],
         "AC-05": [
             ("кава", {"word": "кававка", "lemma": "кававка", "stressed": "кававка"}),
             ("кава", {"stressed": "кава́"}),
             ("кава", {"puls": "C1"}),
             ("кава", {"ulif_entry": "кава#2"}),
-            ("поліцейський", {"note": ""}),
-            ("застосунок", {"note": ""}),
+            ("відбутися", {"meaning_source": "ULIF"}),
+            ("дівчина", {"stressed": "дівчи́на"}),
+            ("дівчина", {"stressed": "дівчи́на", "stress_source": "ULIF"}),
+            ("застосунок", {"stressed": "засто́сунок"}),
+            ("поліціянт", {"note": ""}),
+            ("вай-фай", {"note": ""}),
         ],
-        "LIST": [("кава", {"word": "чай"})],
+        "LIST": [("кава", {"word": "чай", "pos": "noun m"}), ("мати", {"pos": "noun f"})],
     }
     base, missed = collections.Counter(check(*tables, src)), 0
     for kind, cases in plants.items():

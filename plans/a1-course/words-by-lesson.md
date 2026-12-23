@@ -1,6 +1,6 @@
 # The words of the A1+ course, lesson by lesson
 
-1480 words: 1039 to use, 441 to understand. The numbers after a word are the later lessons where it returns. 👂 means that the word is first met by ear, before its letters are taught.
+1505 words: 1053 to use, 452 to understand. The numbers after a word are the later lessons where it returns. 👂 means that the word is first met by ear, before its letters are taught.
 
 This page is written by `check_words.py --page` from `words.tsv`. Change the table, not the page.
 
@@ -37,7 +37,7 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **ні** — no · particle · 3 9 14 15 39
 - **а** — and; but (contrast) · conjunction · 3 9 18 19 24 29
 - **сік** — juice · noun m · 3 9 34
-- **кіт** — cat (male) · noun m · 3 9 20 40
+- **кіт** — cat; male cat · noun m · 3 9 20 40
 - **дя́кувати** 👂 — to thank; Дякую! = Thank you! · verb impf · 5 9 10 35
 - **будь ла́ска** 👂 — please; you're welcome · phrase · 3 9 16 27
 
@@ -57,7 +57,7 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **він** — he · pronoun · 4 9 16 19 22 44
 - **вона́** — she · pronoun · 4 9 12 14 19 23 28
 - **зва́ти** 👂 — to call; Мене звати… = My name is… · verb impf · 4 8 9 10 13 27
-- **ти** 👂 — you (one friend) · pronoun · 4 9 11 15 20 25
+- **ти** — you (one friend) · pronoun · 4 9 11 15 20 25
 - **оди́н** (одна, одне) — one · numeral · 4 9 13 38
 - **два** (дві) — two · numeral · 6 9 13 38 84
 - **три** — three · numeral · 4 9 13 30
@@ -75,7 +75,7 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **до́брий** — good; kind · adjective · 5 9 13 23 27
 - **день** — day · noun m · 5 9 10 110
 - **я** — I · pronoun · 5 8 9 11 13 28
-- **друг** (подруга) — friend · noun m · 5 9 14 113
+- **друг** (подруга, друзі) — friend; друзі = friends · noun m · 5 9 14 113
 - **і** (й) — and · conjunction · 5 9 12 49 66 90
 - **хліб** — bread · noun m · 5 9 30 41
 - **магази́н** — shop · noun m · 7 9 31
@@ -99,7 +99,7 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **шко́ла** — school · noun f · 8 9 12 73
 - **жі́нка** — woman · noun f · 6 9 10 25
 - **чолові́к** — man; husband · noun m · 6 9 10 25
-- **повтори́ти** 👂 — to repeat; Повторіть! = Say it again! · verb pf · 6 9 16 24
+- **повтори́ти** — to repeat; Повторіть! = Say it again! · verb pf · 6 9 16 24
 
 **To understand**
 
@@ -119,12 +119,12 @@ This page is written by `check_words.py --page` from `words.tsv`. Change the tab
 - **телефо́н** — phone · noun m · 7 9 13 62
 - **фо́то** — photo · noun n · 7 9 13 43
 - **ще** — still; more · adverb · 7 9 10 40
-- **добра́ніч** 👂 — good night · interjection · 8 9 10 27
+- **добра́ніч** — good night · interjection · 8 9 10 27
 
 **To understand**
 
 - **ґу́дзик** — button · noun m · 9
-- **алфаві́т** — alphabet · noun m · 8
+- **алфа́віт** — alphabet · noun m · 8
 
 ### 7. Read the signs
 
@@ -182,7 +182,7 @@ No new words.
 - **прі́звище** — surname · noun n · 11 17 25 35
 - **ра́нок** — morning · noun m · 11 17 21 34
 - **ве́чір** — evening · noun m · 13 17 21 34
-- **бува́й** 👂 — bye · interjection · 11 17 25 35
+- **бува́й** — bye · interjection · 11 17 25 35
 - **приє́мно** — pleasant; Дуже приємно! = Nice to meet you! · adverb · 13 17 25 35
 - **теж** — too; also · adverb · 11 17 18 39
 - **норма́льно** — fine; OK · adverb · 13 17 25 35
@@ -201,7 +201,7 @@ No new words.
 - **зві́дки** — where from · adverb · 12 17 48
 - **з** (із, зі) — from; with · preposition · 12 17 23 27 63
 - **краї́на** — country · noun f · 12 17 43 112
-- **назива́тися** — to be called (things and places) · verb impf · 12 17 48
+- **назива́тися** — to be called · verb impf · 12 17 48
 - **Кана́да** — Canada · noun f · 12 17 73 86
 - **По́льща** — Poland · noun f · 12 17 43
 - **Німе́ччина** — Germany · noun f · 12 17 48
@@ -229,7 +229,7 @@ No new words.
 
 **To understand**
 
-- **націона́льність** — nationality · noun f · 14
+- **націона́льність** — nationality; ethnic background · noun f · 14
 - **інозе́мець** (іноземка) — foreigner · noun m · 14
 
 ### 13. My phone number
@@ -246,7 +246,7 @@ No new words.
 - **ві́сім** — eight · numeral · 14 17 21 32
 - **де́в'ять** — nine · numeral · 14 17 20 33
 - **де́сять** — ten · numeral · 14 17 21 33 85
-- **но́мер** — number (phone, house, room) · noun m · 16 17 20 87
+- **но́мер** — number (phone, house); hotel room · noun m · 16 17 20 87
 - **скі́льки** — how much; how many · numeral · 14 17 21 31 32
 
 **To understand**
@@ -267,6 +267,7 @@ No new words.
 - **інжене́р** (інженерка) — engineer · noun m · 15 17 19 47
 - **програмі́ст** (програмістка) — programmer · noun m · 15 17 19 50
 - **воді́й** (водійка) — driver · noun m · 15 17 20 75
+- **університе́т** — university · noun m · 16 17 47 58 80
 
 **To understand**
 
@@ -308,6 +309,7 @@ No new words.
 - **слу́хати** — to listen · verb impf · 17 19 24 50
 - **тре́ба** — it is necessary; one must · predicative · 17 18 20 105
 - **зна́ти** — to know · verb impf · 17 18 21 40
+- **каза́ти** — to say; to tell · verb impf · 17 24 48 62
 
 **To understand**
 
@@ -335,12 +337,12 @@ No new words.
 - **бабу́ся** — grandmother · noun f · 19 37 59
 - **діду́сь** — grandfather · noun m · 19 29 44
 - **дружи́на** — wife · noun f · 19 37 59
-- **дити́на** — child · noun f · 19 24 29 71
+- **дити́на** (діти) — child; діти = children · noun f · 19 24 29 71
 
 **To understand**
 
 - **ма́ти** — mother · noun f · 23
-- **роди́на** — family with all relatives · noun f · 20
+- **роди́на** — family, including close relatives · noun f · 20
 
 ### 19. His son, her daughter
 
@@ -371,21 +373,23 @@ No new words.
 
 **To use**
 
-- **бу́ти** — to be; є = there is; Я маю, у мене є = I have · verb impf · 21 26 27 33 35 40 48
+- **бу́ти** — to be; є = there is; у мене є = I have · verb impf · 21 26 27 33 35 40 48
 - **нема́є** — there is no; not available · predicative · 21 26 35 48
 - **ста́рший** — older; elder · adjective · 21 26 29 44
 - **моло́дший** — younger · adjective · 21 26 37 44
 - **ті́льки** — only · particle · 21 26 27 48
 - **бага́то** — many; much · numeral · 21 26 32 104
-- **дівчи́на** — girl; young woman · noun f · 21 26 37 47
+- **ді́вчина** — girl; young woman · noun f · 21 26 37 47
 - **хло́пець** — boy; young man · noun m · 21 26 37 47
 - **маши́на** — car · noun f · 21 26 75
+- **ма́ти** — to have; Я маю = I have · verb impf · 21 26 27 37 54
+- **ма́ло** — little; few; not enough · adverb · 21 26 32 104
 
 **To understand**
 
 - **хло́пчик** — little boy · noun m · 22
 - **ді́вчинка** — little girl · noun f · 22
-- **тако́ж** — also · adverb · 22
+- **та́кож** — also · adverb · 22
 
 ### 21. How old are you?
 
@@ -418,7 +422,7 @@ No new words.
 **To use**
 
 - **воло́сся** — hair · noun n · 23 26 42
-- **о́ко** — eye · noun n · 23 26 42
+- **о́ко** (очі) — eye; очі = eyes · noun n · 23 26 42
 - **висо́кий** — tall; high · adjective · 23 26 42
 - **низьки́й** — short (person); low · adjective · 23 26 42
 - **чо́рний** — black · adjective · 23 26 30 45
@@ -445,7 +449,7 @@ No new words.
 - **спокі́йний** — calm · adjective · 24 26 67
 - **серйо́зний** — serious · adjective · 24 26 67
 - **ціка́вий** — interesting · adjective · 24 26 67
-- **люди́на** — person · noun f · 24 26 37 47
+- **люди́на** (люди) — person; люди = people · noun f · 24 26 37 47
 - **молоди́й** — young · adjective · 24 26 42
 - **стари́й** — old · adjective · 25 26 42 90 94
 
@@ -490,11 +494,12 @@ No new words.
 - **сюди́** — here (to this place) · adverb · 26 27 40 45
 - **вдо́ма** (удома) — at home · adverb · 26 27 40 53
 - **шви́дко** — quickly · adverb · 26 27 44
-- **звича́йно** — of course; usually · adverb · 26 27 28 48
+- **звича́йно** — of course; certainly · adverb · 26 27 28 48
 - **ти́хо** — quietly; quiet · adverb · 26 27 44
 
 **To understand**
 
+- **перепро́шувати** — to apologise; Перепрошую! = Excuse me! · verb impf · 35
 - **това́риш** (товаришка) — friend; companion · noun m · 37
 - **добри́день** — good day; hello · interjection · 27
 - **у́чень** (учениця) — pupil · noun m · 27
@@ -529,6 +534,7 @@ No new words.
 - **напі́й** — drink · noun m · 28
 - **кака́о** — cocoa · noun n · 28
 - **компо́т** — compote (drink made of boiled fruit) · noun m · 28
+- **дава́ти** — to give · verb impf · 32
 
 ### 28. I like it!
 
@@ -552,7 +558,7 @@ No new words.
 - **пе́чиво** — biscuits · noun n · 32
 - **десе́рт** — dessert · noun m · 34
 - **соло́ний** — salty · adjective · 29
-- **зо́всім** — quite; at all · adverb · 30
+- **зо́всім** — completely; зовсім не = not at all · adverb · 30
 - **смак** — taste · noun m · 31
 
 ### 29. What are we eating?
@@ -594,8 +600,8 @@ No new words.
 - **бана́н** — banana · noun m · 31 36 53
 - **цибу́ля** — onion · noun f · 31 36 41 52
 - **мо́рква** — carrot · noun f · 31 36 53
-- **фрукт** — fruit · noun m · 31 36 41 52
-- **о́воч** — vegetable · noun m · 31 36 53
+- **фрукт** (фрукти) — fruit · noun m · 31 36 41 52
+- **о́воч** (овочі) — vegetable · noun m · 31 36 53
 
 **To understand**
 
@@ -603,7 +609,7 @@ No new words.
 - **буря́к** — beetroot · noun m · 31
 - **виногра́д** — grapes · noun m · 31
 - **полуни́ця** — strawberry · noun f · 32
-- **ви́шня** — cherry · noun f · 34
+- **ви́шня** — sour cherry · noun f · 34
 
 ### 31. How much is it?
 
@@ -620,15 +626,17 @@ No new words.
 - **п'ятсо́т** — five hundred · numeral · 32 36 43 52
 - **ти́сяча** — thousand · numeral · 32 36 38 51
 - **гри́вня** — hryvnia (Ukrainian money) · noun f · 32 36 81
-- **коштува́ти** — to cost · verb impf · 32 36 81
+- **ко́штува́ти** — to cost · verb impf · 32 36 81
 - **гро́ші** — money · noun pl · 33 36 81 84
-- **дороги́й** — expensive; dear · adjective · 35 36 81 113
-- **деше́вий** — cheap · adjective · 32 36 95
+- **три́ста** — three hundred · numeral · 32 36 84 96
+- **чоти́риста** — four hundred · numeral · 33 36 84 103
+- **шістсо́т** — six hundred · numeral · 34 36 85 96
+- **дев'ятсо́т** — nine hundred · numeral · 35 36 84 87
+- **сімсо́т** — seven hundred · numeral · 32 36 87 97
+- **вісімсо́т** — eight hundred · numeral · 33 36 87 96
 
 **To understand**
 
-- **ціна́** — price · noun f · 32
-- **копі́йка** — kopiyka (1/100 of a hryvnia) · noun f · 32
 
 ### 32. At the market
 
@@ -636,6 +644,8 @@ No new words.
 
 **To use**
 
+- **дороги́й** — expensive; dear · adjective · 35 36 81 113
+- **деше́вий** — cheap · adjective · 33 36 95
 - **кілогра́м** — kilogram · noun m · 33 36 42 94
 - **грам** — gram · noun m · 33 36 42 95
 - **ри́нок** — market · noun m · 33 36 42 96
@@ -644,16 +654,16 @@ No new words.
 - **продаве́ць** (продавчиня) — shop assistant; seller · noun m · 33 36 42 95
 - **сві́жий** — fresh · adjective · 33 36 53
 - **паке́т** — bag; packet · noun m · 33 36 42 96
-- **мед** — honey · noun m · 33 36 41 52
 - **весь** (увесь, вся, все, всі) — all; whole; Це все = That's all · pronoun · 35 36 37 51
 
 **To understand**
 
+- **ціна́** — price · noun f · 33
+- **копі́йка** — kopiyka (1/100 of a hryvnia) · noun f · 33
 - **покупе́ць** (покупниця) — customer; buyer · noun m · 33
 - **база́р** — market · noun m · 33
 - **полови́на** — half · noun f · 33
 - **продава́ти** — to sell · verb impf · 33
-- **ко́шик** — basket · noun m · 33
 
 ### 33. At the supermarket
 
@@ -661,6 +671,7 @@ No new words.
 
 **To use**
 
+- **мед** — honey · noun m · 34 36 41 52
 - **суперма́ркет** — supermarket · noun m · 34 36 42 95
 - **пля́шка** — bottle · noun f · 34 36 42 94
 - **яйце́** — egg · noun n · 34 36 53
@@ -674,6 +685,7 @@ No new words.
 
 **To understand**
 
+- **ко́шик** — basket · noun m · 34
 - **ка́са** — cash desk; ticket office · noun f · 42
 - **олі́я** — vegetable oil · noun f · 34
 - **ре́шта** — change (money); the rest · noun f · 35
@@ -719,9 +731,10 @@ No new words.
 - **ло́жка** — spoon · noun f · 36 38 39 63
 - **виде́лка** — fork · noun f · 36 38 41 63
 - **ніж** — knife · noun m · 36 38 39 63
-- **скля́нка** — glass · noun f · 36 39 41 63
+- **скля́нка** — glass (to drink from) · noun f · 36 39 41 63
 - **замовля́ти** — to order · verb impf · 36 38 41 63
 - **голо́дний** — hungry · adjective · 36 37 53
+- **плати́ти** — to pay · verb impf · 36 81 84 96
 
 **To understand**
 
@@ -730,6 +743,7 @@ No new words.
 - **готі́вка** — cash · noun f · 39
 - **гото́вий** — ready · adjective · 38
 - **ку́хар** (кухарка) — cook · noun m · 47
+- **столо́ві при́лади** — cutlery · phrase · 38
 
 ### 36. Review: lunch with friends
 
@@ -793,7 +807,7 @@ No new words.
 
 **To use**
 
-- **си́ній** — blue · adjective · 42 46 70 94
+- **си́ній** — blue; dark blue · adjective · 42 46 70 94
 - **ча́шка** — cup · noun f · 41 46 49 63
 - **бі́лий** — white · adjective · 42 46 70
 - **черво́ний** — red · adjective · 42 46 70
@@ -832,7 +846,7 @@ No new words.
 
 - **над** — above · preposition · 45
 - **куто́к** — corner · noun m · 43
-- **висі́ти** — to hang · verb impf · 45
+- **ви́сіти** — to hang · verb impf · 45
 - **і́грашка** — toy · noun f · 42
 - **да́лі** — further; next · adverb · 45
 
@@ -881,7 +895,7 @@ No new words.
 **To understand**
 
 - **м'яки́й** — soft · adjective · 45
-- **прости́й** — simple · adjective · 45
+- **про́стий** — simple · adjective · 45
 - **широ́кий** — wide · adjective · 45
 - **вузьки́й** — narrow · adjective · 45
 - **дерев'я́ний** — wooden · adjective · 45
@@ -931,7 +945,7 @@ No new words.
 **To understand**
 
 - **прасува́ти** — to iron · verb impf · 51
-- **сміття́** — rubbish · noun n · 51
+- **смі́ття́** — rubbish · noun n · 51
 - **пилосо́с** — vacuum cleaner · noun m · 45
 - **поря́док** — order; tidiness · noun m · 51
 - **пра́льний** — washing (machine) · adjective · 45
@@ -945,13 +959,14 @@ No new words.
 - **де́рево** — tree · noun n · 46 47 68
 - **кві́тка** (квіти) — flower; квіти = flowers · noun f · 46 47 68
 - **соба́ка** — dog · noun m/f · 46 47 91
-- **кі́шка** — cat (female) · noun f · 46 47 91
+- **кі́шка** — cat; female cat · noun f · 46 47 91
 - **твари́на** — animal · noun f · 46 47 91
 - **росли́на** — plant · noun f · 46 47 68
 - **трава́** — grass · noun f · 46 47 68
 - **птах** — bird · noun m · 46 48 91
 - **рости́** — to grow · verb impf · 46 47 68
 - **со́нце** — sun · noun n · 46 48 68
+- **двір** — yard; courtyard · noun m · 46 59 82 108
 
 **To understand**
 
@@ -976,10 +991,9 @@ No new words.
 - **працюва́ти** — to work · verb impf · 50 60 73 80
 - **вчи́тися** (учитися) — to study; to learn · verb impf · 48 58 97
 - **о́фіс** — office · noun m · 50 54 73
-- **університе́т** — university · noun m · 48 58 80
 - **уро́к** — lesson · noun m · 48 58 97
 - **заняття́** — class; activity · noun n · 48 58 73
-- **курс** — course; exchange rate · noun m · 48 58 80
+- **курс** — course; at a bank: exchange rate · noun m · 48 58 81
 - **виклада́ч** (викладачка) — university teacher; course teacher · noun m · 48 58 97
 - **компа́нія** — company · noun f · 50 60 73
 - **дире́ктор** (директорка) — director; head · noun m · 50 54 80
@@ -990,7 +1004,7 @@ No new words.
 - **осві́та** — education · noun f · 58
 - **заво́д** — factory; plant · noun m · 50
 - **ле́кція** — lecture · noun f · 48
-- **екза́мен** — exam · noun m · 58
+- **екза́мен** (іспит) — exam · noun m · 58
 
 ### 48. We speak Ukrainian
 
@@ -1007,7 +1021,8 @@ No new words.
 - **ві́дповідь** — answer · noun f · 49 62 89
 - **ва́жко** — difficult; it is hard · adverb · 49 62 89
 - **ле́гко** — easily; it is easy · adverb · 49 54 62
-- **поми́лка** — mistake · noun f · 49 54 62
+- **по́милка** — mistake · noun f · 49 54 62
+- **пра́вда** — truth; Правда? = Really? · noun f · 55 67 69 113
 
 **To understand**
 
@@ -1107,6 +1122,7 @@ No new words.
 - **о** (об) — at (a time) · preposition · 53 55 56 88
 - **до** — to; until; before · preposition · 54 55 61 63 84
 - **за́йнятий** — busy · adjective · 54 55 60 73
+- **пів** — half; о пів на третю = at half past two · numeral · 55 59 88 96
 
 **To understand**
 
@@ -1115,6 +1131,7 @@ No new words.
 - **рі́вно** — exactly · adverb · 57
 - **гра́фік** — schedule · noun m · 54
 - **трива́ти** — to last · verb impf · 56
+- **секу́нда** — second · noun f · 57
 
 ### 53. Always, often, never
 
@@ -1122,7 +1139,7 @@ No new words.
 
 **To use**
 
-- **завжди́** — always · adverb · 55 56 59 70
+- **за́вжди** — always · adverb · 55 56 59 70
 - **ча́сто** — often · adverb · 55 57 59 73
 - **ніко́ли** — never · adverb · 55 56 57 70
 - **і́ноді** — sometimes · adverb · 55 56 59 73
@@ -1137,7 +1154,7 @@ No new words.
 
 - **рі́дко** — rarely · adverb · 56
 - **зазвича́й** — usually · adverb · 56
-- **раз** — time; once · noun m · 57
+- **раз** — time (one time, five times) · noun m · 57
 - **ма́йже** — almost · adverb · 54
 - **звича́йний** — ordinary; usual · adjective · 63
 
@@ -1155,7 +1172,7 @@ No new words.
 - **щось** — something · pronoun · 55 56 58 73
 - **гара́зд** — all right; OK · adverb · 55 56 61 71
 - **важли́вий** — important · adjective · 55 56 63 75
-- **допомогти́** — to help (once) · verb pf · 55 56 76 105
+- **допомогти́** — to help; Допоможіть! = Help! · verb pf · 55 56 76 105
 - **вто́млений** — tired · adjective · 55 58 67 92
 
 **To understand**
@@ -1232,8 +1249,8 @@ No new words.
 **To use**
 
 - **фільм** — film · noun m · 59 64 65 66 80
-- **мрі́яти** — to dream · verb impf · 59 64 67 102
-- **мрі́я** — dream · noun f · 59 64 67 102
+- **мрі́яти** — to dream (to wish) · verb impf · 59 64 67 102
+- **мрі́я** — dream (a wish) · noun f · 59 64 67 102
 - **про** — about · preposition · 59 64 68 114
 - **відпу́стка** — holiday from work; leave · noun f · 59 64 65 86
 - **відпочи́нок** — rest; holiday · noun m · 59 64 65 86
@@ -1250,6 +1267,7 @@ No new words.
 - **вірш** — poem · noun m · 65
 - **геро́й** (героїня) — hero; heroine; main character · noun m · 65
 - **пое́т** (поетка) — poet · noun m · 65
+- **кані́кули** — school holidays; vacation · noun pl · 73
 
 ### 59. I'm waiting for my brother
 
@@ -1293,11 +1311,11 @@ No new words.
 - **пікні́к** — picnic · noun m · 61 64 66 82
 - **че́рез** — in (after some time); through; because of · preposition · 62 64 65 79
 - **тоді́** — then; at that time · adverb · 62 64 68 84
-- **поку́пка** — purchase; shopping · noun f · 63 64 84
+- **поку́пка** — purchase; something bought · noun f · 63 64 84
 
 **To understand**
 
-- **мабу́ть** — probably · adverb · 61
+- **ма́бу́ть** — probably · adverb · 61
 - **майбу́тній** — future (adjective) · adjective · 61
 - **ремо́нт** — repair; renovation · noun m · 61
 - **обіця́ти** — to promise · verb impf · 61
@@ -1321,6 +1339,7 @@ No new words.
 - **піти́** — to go; to set off · verb pf · 62 64 76 79
 - **прийти́** — to come (on foot) · verb pf · 63 64 78 79
 - **хоро́ший** — good · adjective · 63 64 75 95
+- **іти́** (йти) — to go on foot (now, one way) · verb impf · 62 64 68 76 83
 
 **To understand**
 
@@ -1340,7 +1359,7 @@ No new words.
 - **повідо́млення** — message · noun n · 64 66 81
 - **прочита́ти** — to read (and finish) · verb pf · 64 66 72 81
 - **подзвони́ти** — to give a call · verb pf · 64 66 81
-- **відповісти́** — to answer (once) · verb pf · 64 66 72 81
+- **відповісти́** — to answer · verb pf · 64 66 72 81
 - **надісла́ти** — to send · verb pf · 64 66 88
 - **отри́мати** — to receive; to get · verb pf · 64 66 72 81
 - **інтерне́т** — internet · noun m · 64 66 88
@@ -1353,7 +1372,7 @@ No new words.
 - **електро́нний** — electronic; e- (mail, ticket) · adjective · 72
 - **сайт** — website · noun m · 65
 - **паро́ль** — password · noun m · 65
-- **застосунок** — app · noun m · 65 <!-- VERIFY -->
+- **застосу́нок** — app · noun m · 65
 - **зв'язо́к** — connection; phone signal · noun m · 65
 - **інформа́ція** — information · noun f · 65
 
@@ -1371,7 +1390,7 @@ No new words.
 - **млине́ць** — pancake · noun m · 64 66 72 92
 - **я́года** — berry · noun f · 64 66 72 104
 - **приє́мний** — pleasant; nice · adjective · 64 65 75 80
-- **зати́шний** — cosy · adjective · 64 65 75 80
+- **за́тишний** — cosy · adjective · 64 65 75 80
 - **свій** (своя, своє, свої) — one's own · pronoun · 64 65 67 81
 - **поговори́ти** — to have a talk · verb pf · 64 65 89
 
@@ -1431,7 +1450,7 @@ No new words.
 - **гра** — game · noun f · 68 69 82
 - **прово́дити** — to spend (time) · verb impf · 67 78 102
 - **пої́хати** — to go; to leave (by transport) · verb pf · 68 79 89
-- **тане́ць** — dance · noun m · 67 69 82
+- **та́нець** — dance · noun m · 67 69 82
 
 **To understand**
 
@@ -1480,7 +1499,7 @@ No new words.
 - **ві́тер** — wind · noun m · 69 74 94
 - **те́пло** — warm; it is warm · adverb · 69 74 94
 - **хо́лодно** — cold; it is cold · adverb · 69 74 94 102
-- **жа́рко** — hot; it is hot · adverb · 69 74 92
+- **спеко́тно** (жарко) — hot; it is hot · adverb · 69 74 92
 - **со́нячно** — sunny; it is sunny · adverb · 69 74 94
 - **хма́ра** — cloud · noun f · 69 70 92
 - **гра́дус** — degree · noun m · 69 70 94
@@ -1494,6 +1513,7 @@ No new words.
 - **хма́рно** — cloudy; it is cloudy · adverb · 69
 - **мі́нус** — minus · noun m · 70
 - **прогно́з** — forecast · noun m · 69
+- **плюс** — plus · noun m · 70
 
 ### 69. Why?
 
@@ -1504,7 +1524,7 @@ No new words.
 - **тому́ що** — because · phrase · 70 74 75 94
 - **тому́** — that is why · adverb · 70 74 75 94
 - **якщо́** — if · conjunction · 70 74 75 94
-- **забу́ти** — to forget (once) · verb pf · 72 74 88 104
+- **забу́ти** — to forget · verb pf · 72 74 88 104
 - **залиши́тися** — to stay; to remain · verb pf · 72 74 85 99
 - **парасо́лька** (парасоля) — umbrella · noun f · 70 74 86 97
 - **мо́крий** — wet · adjective · 70 74 94
@@ -1582,7 +1602,7 @@ No new words.
 
 - **наре́шті** — at last; finally · adverb · 73 74 78
 - **зроби́ти** — to do; to make (and finish) · verb pf · 73 74 77 104
-- **купи́ти** — to buy (once) · verb pf · 73 74 94
+- **купи́ти** — to buy · verb pf · 73 74 94
 - **приготува́ти** — to cook; to prepare (and finish) · verb pf · 73 74 78 102
 - **з'ї́сти** — to eat up · verb pf · 73 74 92
 - **ви́пити** — to drink up · verb pf · 73 74 85 104
@@ -1599,6 +1619,7 @@ No new words.
 - **спи́сок** — list · noun m · 86
 - **результа́т** — result · noun m · 73
 - **всти́гнути** — to manage in time · verb pf · 78
+- **почина́ти** — to begin (something) · verb impf · 73
 
 ### 73. My school years
 
@@ -1606,7 +1627,7 @@ No new words.
 
 **To use**
 
-- **закінчи́ти** — to finish; to graduate from · verb pf · 74 75 80 97
+- **закі́нчити** — to finish; to graduate from · verb pf · 74 75 80 97
 - **вступи́ти** — to enter (a university) · verb pf · 74 75 80 97
 - **дити́нство** — childhood · noun n · 74 75 98
 - **одружи́тися** — to get married · verb pf · 74 75 98
@@ -1626,6 +1647,7 @@ No new words.
 - **факульте́т** — faculty · noun m · 75
 - **біогра́фія** — life story; biography · noun f · 75
 - **спо́гад** — memory · noun m · 75
+- **закі́нчувати** — to finish (something) · verb impf · 75
 
 ### 74. Review: my weekend
 
@@ -1665,21 +1687,22 @@ No new words.
 
 **To use**
 
-- **іти́** (йти) — to go; to walk · verb impf · 77 83 86
 - **пря́мо** — straight on · adverb · 77 83 106
 - **ліво́руч** — left; on the left · adverb · 77 83 106
 - **право́руч** — right; on the right · adverb · 77 83 106
 - **дале́ко** — far · adverb · 77 79 106
-- **бли́зько** — near; about · adverb · 77 78 106
+- **бли́зько** — near; nearby · adverb · 77 78 106
 - **поверну́ти** — to turn; to give back · verb pf · 77 79 88
 - **навпро́ти** — opposite · preposition · 77 81 106
 - **ка́рта** — map · noun f · 77 84 85
 - **метр** — metre · noun m · 77 81 96
 - **туди́** — there (to that place) · adverb · 77 78 82
+- **лі́вий** — left · adjective · 77 83 101 106
+- **пра́вий** — right (not left) · adjective · 78 83 101 106
 
 **To understand**
 
-- **ріг** — corner (of a street); horn · noun m · 79
+- **ріг** — corner (of a street) · noun m · 79
 - **перехре́стя** — crossroads · noun n · 79
 - **світлофо́р** — traffic light · noun m · 79
 - **заблука́ти** — to get lost · verb pf · 77
@@ -1693,9 +1716,9 @@ No new words.
 **To use**
 
 - **куди́** — where to · adverb · 78 83 106
-- **ї́хати** — to go (by transport) · verb impf · 78 83 86 89
-- **кла́сти** — to put (lying) · verb impf · 78 83 85 98
-- **ста́вити** — to put (standing) · verb impf · 78 83 85 104
+- **ї́хати** — to go by transport (now, one way) · verb impf · 78 83 86 89
+- **кла́сти** — to put; to place (класти ключ на стіл) · verb impf · 78 83 85 98
+- **ста́вити** — to put upright; to set (ставити чашку на стіл) · verb impf · 78 83 85 104
 - **захо́дити** — to go in; to drop in · verb impf · 78 83 88
 - **вихо́дити** — to go out · verb impf · 78 83 86
 - **додо́му** — home (to one's home) · adverb · 80 83 87
@@ -1718,15 +1741,15 @@ No new words.
 
 **To use**
 
-- **ходи́ти** — to go (often, on foot); to walk · verb impf · 79 83 86
-- **ї́здити** — to go (often, by transport) · verb impf · 79 83 88
-- **літа́ти** — to fly (often) · verb impf · 79 83 86
+- **ходи́ти** — to go on foot (often, or in different directions); to walk · verb impf · 79 83 86
+- **ї́здити** — to go by transport (often, or in different directions) · verb impf · 79 83 88
+- **літа́ти** — to fly (often, or in different directions) · verb impf · 79 83 86
 - **пі́шки** — on foot · adverb · 79 83 88
 - **швидки́й** — fast · adjective · 80 83 95 99
 - **спорти́вний** — sports; sporty · adjective · 79 83 101
 - **здоро́вий** — healthy · adjective · 79 83 101
 - **пові́тря** — air · noun n · 79 83 91
-- **кори́сний** — useful; healthy (food) · adjective · 80 83 97 99
+- **ко́рисний** — useful; healthy (food) · adjective · 80 83 97 99
 - **схо́ди** — stairs · noun pl · 80 83 87 108
 - **ліфт** — lift · noun m · 80 83 87 108
 
@@ -1754,8 +1777,8 @@ No new words.
 - **ста́нція** — station (metro, train) · noun f · 80 83 85 106
 - **тра́нспорт** — transport · noun m · 80 83 84 106
 - **ви́йти** — to get off; to go out · verb pf · 80 83 86
-- **проси́ти** — to ask for; to request; Прошу! = Please! · verb impf · 81 83 92
-- **замо́вити** — to order; to book (once) · verb pf · 82 83 87
+- **проси́ти** — to ask for; to request; Прошу! = Please; Here you are; You're welcome · verb impf · 81 83 92
+- **замо́вити** — to order; to book · verb pf · 82 83 87
 
 **To understand**
 
@@ -1782,7 +1805,6 @@ No new words.
 - **дитя́чий** — children's · adjective · 81 83 95 99
 - **оста́нній** — last · adjective · 81 83 95 99
 - **бра́ти** — to take · verb impf · 81 83 85 104
-- **двір** — yard; courtyard · noun m · 82 83 87 108
 
 **To understand**
 
@@ -1806,7 +1828,7 @@ No new words.
 - **є́вро** — euro · noun m/n · 83 84 97
 - **банкома́т** — cash machine · noun m · 83 84 95
 - **поси́лка** — parcel · noun f · 82 83 88
-- **черга́** — queue; turn · noun f · 83 84 94 98
+- **че́рга** — queue; turn · noun f · 83 84 94 98
 - **підписа́ти** — to sign · verb pf · 82 83 88
 - **відпра́вити** — to send off · verb pf · 82 83 88
 
@@ -1814,7 +1836,7 @@ No new words.
 
 - **пункт** — point; office (exchange point) · noun m · 84
 - **о́бмін** — exchange · noun m · 84
-- **валю́та** — foreign currency · noun f · 84
+- **валю́та** — currency; foreign currency · noun f · 84
 - **перука́р** (перукарка) — hairdresser · noun m · 85
 - **стри́жка** — haircut · noun f · 94
 - **кліє́нт** (клієнтка) — customer; client · noun m · 85
@@ -1834,7 +1856,7 @@ No new words.
 - **мисте́цтво** — art · noun n · 83 84 90
 - **худо́жник** (художниця) — artist; painter · noun m · 83 85 90
 - **співа́к** (співачка) — singer · noun m · 83 84 90
-- **сподо́батися** — to please; Мені сподобалося = I liked it · verb pf · 83 85 102
+- **сподо́батися** — to be liked; Мені сподобалося = I liked it · verb pf · 83 85 102
 - **культу́ра** — culture · noun f · 83 84 90
 
 **To understand**
@@ -1862,21 +1884,20 @@ No new words.
 - **автовокза́л** — bus station · noun m · 85 86 87
 - **ро́зклад** — timetable · noun m · 85 86 89
 - **по́їзд** — train · noun m · 85 86 90
-- **плати́ти** — to pay · verb impf · 87 96 97
-- **три́ста** — three hundred · numeral · 87 96 103
-- **чоти́риста** — four hundred · numeral · 87 96 103
-- **відправля́тися** — to depart · verb impf · 85 86 91
 - **приїжджа́ти** — to arrive (by transport) · verb impf · 86 88 89
 - **до́рого** — expensive; at a high price · adverb · 87 95 96
+- **по́тяг** — train · noun m · 85 86 93
+- **платфо́рма** — platform · noun f · 85 86 93
+- **вируша́ти** — to set off; to depart · verb impf · 85 86 91
 
 **To understand**
 
-- **по́тяг** — train · noun m · 86
-- **платфо́рма** — platform · noun f · 86
 - **ко́лія** — track; platform track · noun f · 86
-- **шістсо́т** — six hundred · numeral · 85
 - **купе́** — compartment · noun n · 86
-- **відпра́влення** — departure · noun n · 85
+- **відпра́влення** — departure (on a timetable) · noun n · 85
+- **за́три́мка** — hold-up; delay · noun f · 86
+- **відхо́дити** — to depart (train, bus); to walk away · verb impf · 86
+- **переса́дка** — change (of train, of bus) · noun f · 86
 
 ### 85. On the train
 
@@ -1890,10 +1911,10 @@ No new words.
 - **сі́сти** — to sit down; to get on · verb pf · 86 87 89
 - **зупиня́тися** — to stop; to stay (at a hotel) · verb impf · 86 87 90
 - **познайо́митися** — to get to know · verb pf · 87 88 92
-- **поста́вити** — to put (once, standing) · verb pf · 88 98 104
+- **поста́вити** — to put upright; to set · verb pf · 88 98 104
 - **відчини́ти** — to open (a door, a window) · verb pf · 88 98 99
 - **зачини́ти** — to close (a door, a window) · verb pf · 88 98 104
-- **попроси́ти** — to ask for (once) · verb pf · 88 98 99
+- **попроси́ти** — to ask for · verb pf · 88 98 99
 - **провідни́к** (провідниця) — train attendant · noun m · 86 87 91
 
 **To understand**
@@ -1901,7 +1922,7 @@ No new words.
 - **зупини́ти** — to stop (something) · verb pf · 86
 - **ве́рхній** — upper · adjective · 97
 - **ни́жній** — lower · adjective · 97
-- **пості́ль** — bedding · noun f · 86
+- **по́стіль** — bedding · noun f · 86
 - **запі́знення** — delay · noun n · 86
 
 ### 86. At the airport
@@ -1914,7 +1935,7 @@ No new words.
 - **па́спорт** — passport · noun m · 87 90 93
 - **кордо́н** — border · noun m · 87 91 93
 - **літа́к** — plane · noun m · 87 92 93
-- **леті́ти** — to fly · verb impf · 87 88 89
+- **леті́ти** — to fly (now, one way) · verb impf · 87 88 89
 - **ві́за** — visa · noun f · 87 90 91
 - **рейс** — flight; scheduled trip · noun m · 87 89 92
 - **реєстра́ція** — check-in; registration · noun f · 87 90 91
@@ -1928,8 +1949,9 @@ No new words.
 - **ми́тний** — customs (adjective) · adjective · 88
 - **пере́тин** — crossing · noun m · 88
 - **прикордо́нник** (прикордонниця) — border guard · noun m · 88
-- **поса́дка** — boarding; landing · noun f · 88
-- **затри́мка** — hold-up; delay · noun f · 88
+- **поса́дка** — boarding · noun f · 88
+- **відкри́ти** — to open (a suitcase, a bottle, an account; for a door: відчинити) · verb pf · 87
+- **закри́ти** — to close (a suitcase, eyes, an account; for a door: зачинити) · verb pf · 87
 
 ### 87. At the hotel
 
@@ -1940,22 +1962,22 @@ No new words.
 - **готе́ль** — hotel · noun m · 91 93 105 113
 - **забронюва́ти** — to book · verb pf · 89 93 105
 - **запо́внити** — to fill in · verb pf · 90 93 105
-- **зупини́тися** — to stop; to stay (once) · verb pf · 91 92 93
-- **вид** — view; kind · noun m · 90 91 93
+- **зупини́тися** — to stop; to stay (at a hotel) · verb pf · 91 92 93
 - **двомі́сний** — for two people · adjective · 89 92 93
 - **одномі́сний** — for one person · adjective · 89 90 93
 - **адміністра́тор** (адміністраторка) — receptionist; administrator · noun m · 91 92 93
-- **залиши́ти** — to leave (something) · verb pf · 88 93 98 110
+- **зали́ши́ти** — to leave (something) · verb pf · 88 93 98 110
 - **сві́тло** — light · noun n · 88 93 108
-- **вай-фай** — Wi-Fi · noun m · 88 93 110 <!-- VERIFY -->
+- **краєви́д** — view; landscape · noun m · 90 91 93 112
+- **покла́сти** — to put; to place · verb pf · 88 93 98
 
 **To understand**
 
+- **вай-фай** — Wi-Fi · noun m · 88 <!-- VERIFY -->
 - **бланк** — form (sheet) · noun m · 88
 - **доба́** — day and night; 24 hours · noun f · 88
-- **дев'ятсо́т** — nine hundred · numeral · 96
-- **сімсо́т** — seven hundred · numeral · 96
-- **вісімсо́т** — eight hundred · numeral · 96
+- **комфо́ртний** — comfortable · adjective · 88
+- **по́слуга** — service · noun f · 88
 
 ### 88. I can come at five
 
@@ -1963,15 +1985,15 @@ No new words.
 
 **To use**
 
-- **змогти́** — to be able to; can (once) · verb pf · 89 93 96 110
-- **приї́хати** — to come; to arrive (once, by transport) · verb pf · 89 93 96
-- **зрозумі́ти** — to understand (once) · verb pf · 89 93 96
-- **поверну́тися** — to come back (once) · verb pf · 89 93 96
-- **взя́ти** (узяти) — to take (once) · verb pf · 89 93 98 110
+- **змогти́** — to be able to; can · verb pf · 89 93 96 110
+- **приї́хати** — to come; to arrive (by transport) · verb pf · 89 93 96
+- **зрозумі́ти** — to understand · verb pf · 89 93 96
+- **поверну́тися** — to come back · verb pf · 89 93 96
+- **взя́ти** (узяти) — to take · verb pf · 89 93 98 110
 - **принести́** — to bring · verb pf · 89 93 98 110
-- **розповісти́** — to tell (once) · verb pf · 89 93 98 110
+- **розпові́сти** — to tell · verb pf · 89 93 98 110
 - **почека́ти** (зачекати) — to wait a little · verb pf · 89 93 98 110
-- **поба́чити** — to see (once) · verb pf · 89 93 98 110
+- **поба́чити** — to see · verb pf · 89 93 98 110
 - **обов'язко́во** — certainly; without fail · adverb · 89 93 96 108
 - **пізні́ше** — later · adverb · 89 93 110
 
@@ -2025,7 +2047,6 @@ No new words.
 - **істори́чний** — historic · adjective · 91 93 105 113
 - **гід** — guide · noun m · 91 93 105 113
 - **ве́жа** — tower · noun f · 91 93 106 110
-- **краєви́д** — landscape; view · noun m · 91 93 112
 - **прекра́сний** — beautiful; lovely · adjective · 92 93 95
 
 **To understand**
@@ -2035,6 +2056,7 @@ No new words.
 - **огля́нути** — to look round; to examine · verb pf · 91
 - **леге́нда** — legend · noun f · 94
 - **вра́ження** — impression · noun n · 96
+- **архітекту́ра** — architecture · noun f · 92
 
 ### 91. Mountains and sea
 
@@ -2046,7 +2068,7 @@ No new words.
 - **ліс** — forest · noun m · 92 93 112
 - **о́зеро** — lake · noun n · 92 93 112
 - **рі́чка** — river · noun f · 92 93 112
-- **край** — edge; land · noun m · 92 93 112
+- **край** — land, region; edge · noun m · 92 93 112
 - **приро́да** — nature · noun f · 92 93 112
 - **бе́рег** — shore; bank · noun m · 92 93 112
 - **по́ле** — field · noun n · 92 93 112
@@ -2079,15 +2101,15 @@ No new words.
 - **місце́вий** — local · adjective · 93 94 106 112
 - **найкра́щий** — best · adjective · 93 95 97 112
 - **приго́да** — adventure · noun f · 93 94 105 113
-- **подя́кувати** — to thank (once) · verb pf · 93 94 96
+- **подя́кувати** — to thank · verb pf · 93 94 96
 
 **To understand**
 
 - **цілува́ти** — to kiss · verb impf · 94
-- **надсила́ти** — to send (often) · verb impf · 94
+- **надсила́ти** — to send · verb impf · 94
 - **щи́ро** — sincerely · adverb · 94
 - **незаба́ром** — soon; before long · adverb · 96
-- **мандрівни́к** (мандрівниця) — traveller · noun m · 94
+- **мандрі́вник** (мандрівниця) — traveller · noun m · 94
 
 ### 93. Review: a trip across Ukraine
 
@@ -2117,10 +2139,11 @@ No new words.
 
 - **пальто́** — coat · noun n · 95
 - **костю́м** — suit; costume · noun m · 95
-- **вишива́нка** — embroidered shirt · noun f · 95
+- **виши́ва́нка** — embroidered shirt · noun f · 95
 - **блаки́тний** — light blue · adjective · 95
 - **роже́вий** — pink · adjective · 95
 - **шарф** — scarf · noun m · 95
+- **шо́рти** — shorts · noun pl · 95
 
 ### 95. Which jacket?
 
@@ -2135,10 +2158,11 @@ No new words.
 - **кра́ще** — better · adverb · 96 100 102
 - **примі́ряти** — to try on · verb pf · 99 100 109
 - **ли́чити** — to suit (clothes) · verb impf · 99 100 109
-- **череви́к** — shoe; boot · noun m · 99 100 109
-- **кросі́вка** — trainer; sports shoe · noun f · 99 100 109
+- **череви́к** (черевики) — shoe; boot · noun m · 99 100 109
+- **кросі́вка** (кросівки) — trainer; sports shoe · noun f · 99 100 109
 - **ра́дити** — to advise · verb impf · 96 100 103
 - **мо́дний** — fashionable · adjective · 99 100 109
+- **ту́фля** (туфлі) — shoe (light, low); туфлі = shoes · noun f · 99 100 109
 
 **To understand**
 
@@ -2146,7 +2170,7 @@ No new words.
 - **я́кість** — quality · noun f · 96
 - **ви́бір** — choice · noun m · 96
 - **шкіряни́й** — leather · adjective · 99
-- **чо́біт** — high boot · noun m · 99
+- **чо́біт** (чоботи) — high boot · noun m · 99
 
 ### 96. Soap and toothpaste
 
@@ -2162,7 +2186,7 @@ No new words.
 - **крем** — cream (for skin, in cakes) · noun m · 97 100 103
 - **зуб** — tooth · noun m · 97 100 101
 - **зни́жка** — discount · noun f · 97 100 103
-- **а́кція** — special offer · noun f · 97 100 103 <!-- VERIFY -->
+- **а́кція** — special offer · noun f · 97 100 103
 - **безкошто́вно** — free of charge · adverb · 97 100 103
 - **рекла́ма** — advertisement · noun f · 97 100 103
 
@@ -2210,11 +2234,11 @@ No new words.
 - **подару́нок** — present · noun m · 99 100 108
 - **для** — for · preposition · 99 100 101
 - **від** — from (somebody); against (medicine) · preposition · 99 100 101 103
-- **дарува́ти** — to give as a present · verb impf/pf · 99 100 108
-- **подарува́ти** — to give as a present (once) · verb pf · 99 100 108
+- **дарува́ти** — to give as a present · verb impf · 99 100 108
+- **подарува́ти** — to give as a present · verb pf · 99 100 108
 - **буке́т** — bunch of flowers · noun m · 99 100 108
 - **сюрпри́з** — surprise · noun m · 99 100 108
-- **доро́слий** — adult; grown-up · noun m · 99 100 113
+- **доро́слий** — adult; дорослий = an adult · adjective · 99 100 113
 - **особли́вий** — special · adjective · 99 100 112
 - **прикра́са** — decoration; piece of jewellery · noun f · 99 100 109
 - **ду́мка** — thought; opinion · noun f · 99 100 106
@@ -2244,6 +2268,7 @@ No new words.
 - **заміни́ти** — to replace · verb pf · 100 101 103
 - **това́р** — goods; item for sale · noun m · 100 101 103
 - **кише́ня** — pocket · noun f · 100 101 109
+- **ніж** — than · conjunction · 100 104 108
 
 **To understand**
 
@@ -2298,10 +2323,10 @@ No new words.
 - **захворі́ти** — to fall ill · verb pf · 103 104 107
 - **температу́ра** — temperature · noun f · 103 104 107
 - **не́жить** — runny nose · noun m · 103 104 107
-- **здоро́в'я** — health; Бажаю здоров'я! = I wish you good health! · noun n · 103 107 109
+- **здоро́в'я** — health · noun n · 103 107 109
 - **слабки́й** — weak · adjective · 103 107 112
 - **впа́сти** — to fall · verb pf · 104 107 113
-- **сон** — sleep; dream · noun m · 103 104 107
+- **сон** — sleep; dream (while asleep) · noun m · 103 104 107
 - **хворо́ба** — illness · noun f · 103 104 107
 - **тра́вма** — injury · noun f · 103 104 107
 
@@ -2328,7 +2353,7 @@ No new words.
 - **реце́пт** — prescription; recipe · noun m · 104 105 107
 - **пла́стир** — plaster · noun m · 104 105 107
 - **вітамі́н** — vitamin · noun m · 104 105 107
-- **апте́кар** (аптекарка) — pharmacist · noun m · 104 105 107
+- **апте́кар** (аптекарка, фармацевт, фармацевтка) — pharmacist · noun m · 104 105 107
 - **пе́ред** — before; in front of · preposition · 104 107 108
 
 **To understand**
@@ -2363,7 +2388,7 @@ No new words.
 - **ана́ліз** — test; analysis · noun m · 114
 - **діа́гноз** — diagnosis · noun m · 111
 - **лікува́ння** — treatment · noun n · 114
-- **глибо́ко** — deeply · adverb · 111
+- **гли́боко** — deeply · adverb · 111
 - **тиск** — pressure · noun m · 114
 
 ### 105. Help!
@@ -2379,15 +2404,15 @@ No new words.
 - **терміно́во** — urgently · adverb · 106 107 108
 - **поже́жа** — fire (in a building) · noun f · 106 107 108
 - **ава́рія** — accident; breakdown · noun f · 106 107 108
-- **рятува́ти** — to save; Рятуйте! = Help! · verb impf · 106 107 108
-- **виклика́ти** — to call (a doctor, a taxi) · verb impf · 106 107 108
+- **рятува́ти** — to save; to rescue; Рятуйте! = Save me! · verb impf · 106 107 108
+- **ви́кликати** — to call (a doctor, a taxi); imperfective: виклика́ти · verb pf · 106 107 108
 - **ста́тися** — to happen; Що сталося? = What happened? · verb pf · 106 107 108
 - **триво́га** — alarm; alert; anxiety · noun f · 106 107 108
 
 **To understand**
 
 - **вкра́сти** (украсти) — to steal · verb pf · 114
-- **поліце́йський** (поліцейська) — police officer · noun m · 114 <!-- VERIFY -->
+- **поліція́нт** (поліціянтка, поліцейський, поліцейська) — police officer; поліцейський is the official title · noun m · 114
 - **зло́дій** (злодійка) — thief · noun m · 114
 - **укриття́** — shelter · noun n · 114
 - **слу́жба** — service · noun f · 114
@@ -2459,7 +2484,7 @@ No new words.
 **To use**
 
 - **віта́ти** — to congratulate; to greet; Вітаю! = Congratulations! · verb impf · 110 111 112
-- **бажа́ти** — to wish · verb impf · 110 111 112
+- **бажа́ти** — to wish; Бажаю здоров'я! = I wish you good health! · verb impf · 110 111 112
 - **ща́стя** — happiness; luck · noun n · 110 111 112
 - **у́спіх** — success · noun m · 110 111 112
 - **весі́лля** — wedding · noun n · 110 111 112
@@ -2468,12 +2493,12 @@ No new words.
 - **ра́дість** — joy · noun f · 110 111 113
 - **нарече́ний** (наречена) — bridegroom; bride · noun m · 110 111 114
 - **щасти́ти** — to be lucky; Щасти! = Good luck! · verb impf · 110 111 114
-- **привіта́ти** — to congratulate; to greet (once) · verb pf · 110 111 112
+- **привіта́ти** — to congratulate; to greet · verb pf · 110 111 112
 
 **To understand**
 
 - **коха́ння** — love (between partners) · noun n · 111
-- **ювіле́й** — anniversary · noun m · 111
+- **ювіле́й** — milestone anniversary (10, 50 years) · noun m · 111
 - **тост** — toast · noun m · 111
 - **молодя́та** — newly-weds · noun pl · 111
 - **побажа́ння** — wish (words) · noun n · 111
@@ -2485,7 +2510,7 @@ No new words.
 **To use**
 
 - **запро́шення** — invitation · noun n · 111 112 113
-- **запроси́ти** — to invite (once) · verb pf · 111 112 113
+- **запроси́ти** — to invite · verb pf · 111 112 113
 - **відбу́тися** — to take place · verb pf · 111 112 114
 - **готува́тися** — to get ready; to prepare · verb impf · 111 112 113
 - **святко́вий** — festive · adjective · 111 112 114
