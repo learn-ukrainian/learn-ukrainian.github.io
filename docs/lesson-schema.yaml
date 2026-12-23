@@ -2,7 +2,7 @@ schema_version: "1.0"
 generator_version: "1.0.0"
 generated_from:
   components_dir: site/src/components/{*.tsx, *.astro}
-  components_sha256: 5f5efb7617ef23b878e84cd35d190760e38acdbe2169f737390e71044c5202b8
+  components_sha256: 633f134fc385106fc8fc46b7080aab0923874786f63fd8946e0deda45da1dff2
   config_tables_sha256: 630f93d171d2daa5a6b90fc452350fe1915a503db02207c72716ad38e570bad1
   lesson_contract_sha256: aa26f331d9277420224d39028ebaa1ebee39b7590a62d53764366a88afdf067b
 components:
@@ -1539,14 +1539,6 @@ components:
         description: Pairs value consumed by this component.
         ukrainian_text: 'true'
       optional:
-      - name: sounds
-        type: Record<string, string>
-        description: Recordings by left item; a left tile plays when it is tapped.
-        ukrainian_text: 'false'
-      - name: englishOnly
-        type: boolean
-        description: Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
-        ukrainian_text: 'false'
       - name: instruction
         type: ReactNode
         description: Instruction shown to the learner above the activity.
@@ -1594,6 +1586,23 @@ components:
       pairs:
       - <MatchPair>
       instruction: <ReactNode>
+    deprecated: false
+    deprecation_reason: null
+  MatchUpAloud:
+    tab: lesson
+    level_scope: *id001
+    activity_type: null
+    placement: n/a
+    props:
+      required:
+      - name: sounds
+        type: Record<string, string>
+        description: Recordings by left item; a left tile plays when it is tapped.
+        ukrainian_text: 'false'
+      optional: []
+    nested_types: {}
+    example:
+      sounds: <Record<string, string>>
     deprecated: false
     deprecation_reason: null
   MechanicsPractice:

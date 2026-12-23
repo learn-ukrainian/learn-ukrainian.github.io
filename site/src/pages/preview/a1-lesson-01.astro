@@ -8,7 +8,7 @@ import Handwriting from '../../components/Handwriting';
 import ImageToLetter from '../../components/ImageToLetter';
 import LetterGrid from '../../components/LetterGrid';
 import { MarkTheWordsActivity } from '../../components/MarkTheWords';
-import MatchUp from '../../components/MatchUp';
+import MatchUpAloud from '../../components/MatchUpAloud';
 import Order from '../../components/Order';
 import Quiz from '../../components/Quiz';
 import SayWord from '../../components/SayWord';
@@ -149,7 +149,7 @@ const steps = [
 
       <h3>Exercises</h3>
       <h4>Exercise 14. Five phrases</h4>
-      <MatchUp client:visible englishOnly pairs={exercises.phrases.pairs} sounds={exercises.phrases.sounds} instruction="Tap a phrase to hear it, then tap its meaning." />
+      <MatchUpAloud client:visible pairs={exercises.phrases.pairs} sounds={exercises.phrases.sounds} instruction="Tap a phrase to hear it, then tap its meaning." />
       <h4>Exercise 15. What do you say?</h4>
       <Quiz client:visible englishOnly questions={exercises.situations} instruction="Choose what you’d say in each situation." />
       <h4>Exercise 16. Put the talk in order</h4>

@@ -11,7 +11,7 @@ import { handwritingImage, layoutHandwriting } from '@site/src/components/letter
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
-import MatchUp from '@site/src/components/MatchUp';
+import MatchUpAloud from '@site/src/components/MatchUpAloud';
 import Order from '@site/src/components/Order';
 import Quiz, { QuizQuestion } from '@site/src/components/Quiz';
 import StressWords from '@site/src/components/StressWords';
@@ -108,9 +108,9 @@ describe('A1 lesson 1: what the learner reads', () => {
 
   test('defect class: the page is indexed, or an exercise follows the site language', () => {
     expect(page).toContain('<meta slot="head" name="robots" content="noindex, nofollow" />');
-    const tags = [...body.matchAll(/<(Quiz|FillIn|MatchUp|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|Anagram|Order|DialogueBox)\b[^>]*?\/>/g)];
-    expect(tags.length).toBe(15);
-    for (const [tag, name] of tags) expect(tag).toContain(/Quiz|FillIn|MatchUp|GroupSort/.test(name) ? ' englishOnly ' : 'isUkrainian={false}');
+    const tags = [...body.matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|Anagram|Order|DialogueBox)\b[^>]*?\/>/g)];
+    expect(tags.length).toBe(14);
+    for (const [tag, name] of tags) expect(tag).toContain(/Quiz|FillIn|GroupSort/.test(name) ? ' englishOnly ' : 'isUkrainian={false}');
   });
 });
 
@@ -175,7 +175,7 @@ describe('A1 lesson 1: every exercise can be solved, explains a mistake and play
       <Quiz englishOnly questions={[item]} />
       <FillIn englishOnly items={[{ sentence: 'c___t', answer: 'a', options: ['a', 'o'], mode: 'orthography' }]} />
       <GroupSort englishOnly groups={{ One: ['a'], Two: ['b'] }} />
-      <MatchUp englishOnly pairs={[{ left: 'a', right: 'b' }, { left: 'c', right: 'd' }]} />
+      <MatchUpAloud sounds={{}} pairs={[{ left: 'a', right: 'b' }, { left: 'c', right: 'd' }]} />
     </>);
     screen.getAllByRole('button', { name: 'Activity help' }).forEach((help) => fireEvent.click(help));
     fireEvent.click(screen.getByRole('button', { name: 'a taxi' }));
@@ -260,7 +260,7 @@ describe('A1 lesson 1: every exercise can be solved, explains a mistake and play
     expect(order.correct_order.map((index) => order.items[index])).toEqual(
       (['dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno'] as const).map((key) => recordings[key].uk));
     const { container } = render(<>
-      <MatchUp englishOnly pairs={phrases.pairs} sounds={phrases.sounds} /><Order {...order} isUkrainian={false} /><GroupSort englishOnly {...sort} />
+      <MatchUpAloud pairs={phrases.pairs} sounds={phrases.sounds} /><Order {...order} isUkrainian={false} /><GroupSort englishOnly {...sort} />
     </>);
     const press = (text: string) => fireEvent.click(within(container).getAllByRole('button').filter((button) => button.textContent === text).at(-1)!);
     fireEvent.click(container.querySelector('[data-activity="match-left-tile"]')!);

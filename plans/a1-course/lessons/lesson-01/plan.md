@@ -38,7 +38,8 @@ Afterwards the learner has met all 33 letters, hears the six vowels and the stre
 | 19 Five questions | Quiz | a look back at the whole lesson | 5 |
 
 Nineteen exercises, fourteen types, 108 items. All types are the site's own.
-`StressWords` is a small host, not a new type: `PracticeStress` shows one word and waits for a parent that knows the next one.
+Two small wrappers are not new types. `StressWords` runs `PracticeStress` through a list, because that component shows one word and waits for a parent.
+`MatchUpAloud` adds sound and English labels to `MatchUp`, which itself must keep the settings of the shared activity kit.
 No exercise asks which consonant makes which sound. Letters of later lessons are only recognised by shape, or stand inside a whole word that is heard.
 Every answer gets a reason or a result, and the recording. A wrong answer can be tried again or shows the right one.
 
