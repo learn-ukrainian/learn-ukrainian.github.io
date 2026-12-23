@@ -10,6 +10,7 @@ Use these notes to write unit 4. Each lesson has the same six parts: how Ukraini
 - **Stress.** In the sentences, dialogues and word lists every word of two or more syllables carries its stress mark. The source is ULIF (Словники України).
 - **Words.** The word lists come from the A1 course word list. "Use" means the learner says the word. "Understand" means the learner only recognises it. "Level" is the level in the PULS vocabulary list.
 - **Meaning.** The column "Meaning from" names the dictionary: ULIF where it gives a short meaning, then СУМ-20 (read in the slovnyk.me copy), then ВТС (Великий тлумачний словник).
+- **Size.** The dialogues have four to six lines, as the State Standard sets for A1. The outline gives the main text of unit 4 a length of 40 to 70 words.
 - **Recordings.** Ukrainian Lessons recordings are free to hear but are © Ukrainian Lessons, so link to them and do not copy them. Lengths come from the podcast feed. Nobody has listened to them for these notes, so listen before you choose a passage.
 
 **One rule for the whole unit.** The A1 part of the State Standard lists the accusative without a preposition (4.2.3.2.1) and does not list the genitive. So *без цукру, кілограм яблук, пляшка води, п'ять гривень* are ready phrases here. Teach them whole and give no genitive table.
@@ -27,7 +28,7 @@ Use these notes to write unit 4. Each lesson has the same six parts: how Ukraini
 | О. Wallo, «Добра форма», 2022, chapter 7.2 | A dialogue about coffee comes first, and the forms after *без* are read out of it | Say how you take your coffee | Two cups, one with milk and one without |
 | Жаркова, «Я досліджую світ», 1 клас, 2024, part 1, p. 26 [23] | Polite words sorted by purpose (asking, saying goodbye), then which of them the child already knows, then use | Ask your neighbour politely for a ruler, then act out scenes from pictures | Children asking for something |
 
-**For the lesson:** dialogue first, then the polite request, then *-а → -у*. Only the feminine ending changes, so four drinks are enough: *каву, воду* change, *чай, молоко* do not.
+**For the lesson:** dialogue first, then the polite request, then swap the drink. Keep *каву* and *воду* as ready phrases. The learner orders now and learns the rule in lesson 29.
 
 ### 2. Sentences and dialogues
 
@@ -97,7 +98,7 @@ Patterns: ULP 1-11 and FMU 1-11 (ordering), Standard 4.3.1 (*Дайте, буд�
 
 ### 4. What English speakers get wrong
 
-- They say *кава, будь ласка* with the dictionary form. **Teacher:** "When you ask for something in *-а*, the *-а* becomes *-у*: *кава* but *каву*. *Чай* and *молоко* stay as they are."
+- They say *кава, будь ласка* with the dictionary form. **Teacher:** "When you order, say *каву* and *воду*. Learn the whole phrase now. You will see why in lesson 29."
 - They look for "a" or "some". **Teacher:** "Ukrainian has no word for *a* or *some* here. *Каву, будь ласка* is already complete."
 
 ### 5. Free recordings
@@ -126,7 +127,7 @@ Coffee has a long history in Ukraine. Documents mention that the hetmans Бог�
 | Anna Ohoiko, ULP 1-14 | The question *Тобі подобається…?* and its short answer, then *улюблений*, then *Я люблю* beside it | Ask and answer about favourites | A table of sweets |
 | Савченко, «Українська мова та читання», 4 клас, 2021, part 2, pp. 19 and 125 | A story first, then a choice of side with two openers, *Мені подобається…* and *Мені не подобається…* | Choose a side and give a reason | Two signs, one for each side |
 
-**For the lesson:** start with *Я люблю* because it works like the English. Bring *Мені подобається* as a whole phrase about the thing on the table.
+**For the lesson:** start with *Я люблю* because it works like the English. Bring *Мені подобається* as a whole phrase about the thing on the table. *Каву* is still a ready phrase here.
 
 ### 2. Sentences and dialogues
 
@@ -157,13 +158,15 @@ Coffee has a long history in Ukraine. Documents mention that the hetmans Бог�
 
 — Ти лю́биш шокола́д?\
 — Так, ду́же люблю́! А ти?\
-— А я не люблю́ шокола́д. Я люблю́ моро́зиво.
+— А я не люблю́ шокола́д. Я люблю́ моро́зиво.\
+— Я теж люблю́ моро́зиво!
 
 **Dialogue 2. Торт**
 
 — Тобі́ подо́бається торт?\
 — Так, мені́ ду́же подо́бається! Він смачни́й.\
-— Дя́кую! Це мій улю́блений торт.
+— Дя́кую! Це мій улю́блений торт.\
+— А мій улю́блений десе́рт — моро́зиво.
 
 Patterns: ULP 1-14 (*Тобі подобається…? Так, дуже подобається*), «Добра форма» 15.1, Standard, A1 list of intentions (*Мені подобається. Я не люблю*).
 
@@ -220,7 +223,7 @@ Patterns: ULP 1-14 (*Тобі подобається…? Так, дуже под
 | Кравцова, «Українська мова», 4 клас, 2021, part 1, p. 46 | Two sentences with the same noun, first as the thing acted on and then as the doer, then a table of endings | Say which of the two it is and how you know | One kitten in two scenes |
 | Anna Ohoiko, ULP 2-48 | *Їсти* and *пити* through all persons, then what one woman eats for lunch | Say what the woman eats, then what you eat | A tray with a lunch |
 
-**For the lesson:** give *я їм, ти їси* first and use them in a question and answer. Then add the other persons with the family from unit 3.
+**For the lesson:** give *я їм, ти їси* first and use them in a question and answer. Then add the other persons with the family from unit 3. Now explain the word the learner has been saying since lesson 27: *кава → каву*, *риба → рибу*, *каша → кашу*, *картопля → картоплю*. *Борщ, молоко, вареники* stay as they are.
 
 | | їсти | пити |
 | --- | --- | --- |
@@ -297,6 +300,7 @@ Patterns: ULP 2-48, Авраменко 2022, p. 49, FMU 1-15 (*рибу, піц�
 
 ### 4. What English speakers get wrong
 
+- They leave the food in the dictionary form: *Я їм риба*. **Teacher:** "What you eat or drink changes only if it ends in *-а* or *-я*: *-а* becomes *-у*, *-я* becomes *-ю*."
 - They guess *я їсть* or *я їю*. **Teacher:** "*Їсти* is one of the few irregular verbs. Learn it by heart: *я їм, ти їси, він їсть*."
 - They look for "am eating" and "eat". **Teacher:** "One form does both jobs: *Я їм рибу* is 'I eat fish' and 'I am eating fish'."
 - They say *картоплі* for "potatoes" as a dish. **Teacher:** "*Картопля* is singular in Ukrainian: *Я люблю картоплю*."
@@ -431,7 +435,7 @@ The town of Ніжин in the Chernihiv region is famous for its pickled cucumbe
 | Вашуленко, «Українська мова», 2 клас, 2019, part 1, p. 97 | A two-line talk between children: which form is right after 100? The answer comes through a model word, *вишня*. | Finish the talk with the right form | none |
 | Anna Ohoiko, ULP 1-09 | Numbers up to 100 first, then *Скільки коштує…?* at a real market | Write down the prices you hear | A market stall |
 
-**For the lesson:** tens, then hundreds, then prices. Put *гривня, гривні, гривень* on the price tags from the start.
+**For the lesson:** 60 to 100 first, then only 200, 500 and 1,000, then prices. The learner says these. The other hundreds are for listening and reading. Put *гривня, гривні, гривень* on the price tags from the start, and show *два* beside *дві*: *два кілограми* but *дві гривні*.
 
 | Number | Form |
 | --- | --- |
@@ -450,7 +454,7 @@ The town of Ніжин in the Chernihiv region is famous for its pickled cucumbe
 | 5 | Сто гри́вень, будь ла́ска. | GRAC *сто гривень* |
 | 6 | Це ко́штує дві́сті гри́вень. | GRAC *коштує двісті гривень*, 2 examples |
 | 7 | Торт ко́штує п'ятсо́т гри́вень. | GRAC *п'ятсот гривень* |
-| 8 | Пі́ца ко́штує три́ста гри́вень. | GRAC *триста гривень* |
+| 8 | Пі́ца ко́штує дві́сті два́дцять гри́вень. | GRAC *коштує двісті гривень*, 2 examples |
 | 9 | У мене́ є сто гри́вень. | GRAC *у мене є сто* |
 | 10 | У тебе́ є гро́ші? | GRAC *у тебе є гроші* |
 | 11 | Ось дві́сті гри́вень. | GRAC *ось двісті* |
@@ -458,17 +462,17 @@ The town of Ніжин in the Chernihiv region is famous for its pickled cucumbe
 | 13 | З вас дев'яно́сто гри́вень. | GRAC *з вас двадцять гривень*, 1 example; FMU 1-11 |
 | 14 | Це ко́штує ти́сячу гри́вень. | GRAC *коштує тисячу гривень* |
 | 15 | Це ти́сяча гри́вень. | GRAC *тисяча гривень* |
-| 16 | Скі́льки? Вісімсо́т? | GRAC *вісімсот гривень* |
+| 16 | Скі́льки? П'ятсо́т? | GRAC *п'ятсот гривень* |
 | 17 | Чоти́риста со́рок гри́вень. | GRAC *чотириста гривень* |
 | 18 | Це не сімдеся́т, а сімсо́т! | GRAC *сімсот гривень* |
 
 **Dialogue 1. Торт**
 
 — Скі́льки ко́штує торт?\
-— Чоти́риста гри́вень.\
-— Чоти́риста?\
+— П'ятсо́т гри́вень.\
+— П'ятсо́т?\
 — Так. Він ду́же вели́кий!\
-— До́бре. Ось чоти́риста гри́вень.
+— До́бре. Ось п'ятсо́т гри́вень.
 
 **Dialogue 2. Ка́ва й чай**
 
@@ -506,7 +510,8 @@ Patterns: Істер 2025, p. 43 (*Скільки коштує…?*), FMU 1-11 a
 ### 4. What English speakers get wrong
 
 - They say *п'ять гривні*. **Teacher:** "One is *гривня*, two to four *гривні*, from five on *гривень*. Prices are nearly always *гривень*."
-- They build the hundreds with one pattern. **Teacher:** "Learn them in three groups: *двісті*, then *триста, чотириста*, then *п'ятсот* to *дев'ятсот*."
+- They say *два гривні*. **Teacher:** "*Гривня* is a *вона* word, so it is *дві гривні*. With *кілограм*, a *він* word, it is *два кілограми*."
+- They get lost in the hundreds. **Teacher:** "Say *двісті*, *п'ятсот* and *тисяча*. When you hear another one, listen to the first part: *триста* has *три* in it, *сімсот* has *сім*."
 - They read every letter in *шістдесят*. **Teacher:** "In *шістдесят* and *п'ятдесят* the middle *т* is silent: you hear [шісдесят], [пйадесят]." (ULP 1-09)
 
 ### 5. Free recordings
@@ -567,9 +572,8 @@ The *гривня* has been the money of Ukraine since 1996. One hryvnia has 100
 — Со́рок гри́вень.\
 — Вони́ соло́дкі?\
 — Ду́же соло́дкі!\
-— Да́йте, будь ла́ска, два кілогра́ми.\
-— Це все?\
-— Так, це все. Дя́кую!
+— Да́йте, будь ла́ска, два кілогра́ми. Це все.\
+— Ось, будь ла́ска. Дя́кую!
 
 **Dialogue 2. Гру́ші**
 
@@ -634,7 +638,7 @@ Patterns: ULP 1-09 and FMU 1-49 (market talk), Standard, A1 list of intentions (
 | Листопад, «Математика», 1 клас, 2025, p. 70 [68] | Which drink is there most of, then the litre as the measure | Compare how much is in each bucket | Jars and bottles |
 | Anna Ohoiko, ULP 2-46 | *У вас є…?*, then the amount in grams, then *Це все?*, the bag, the total and the change | Do the whole purchase from question to change | A till |
 
-**For the lesson:** the learner fills a basket, one pack and one product at a time, then goes to the till. Teach pack and product as one phrase.
+**For the lesson:** the learner fills a basket, one pack and one product at a time, then goes to the till. Teach pack and product as one phrase. End with a short receipt: three products, three prices and the total. The learner finds the price of one product and the sum. The State Standard asks for this reading of a receipt at A1.
 
 | Pack or amount | Phrase |
 | --- | --- |
@@ -654,7 +658,7 @@ Patterns: ULP 1-09 and FMU 1-49 (market talk), Standard, A1 list of intentions (
 | 4 | Літр молока́, будь ла́ска. | GRAC *літр молока* |
 | 5 | Паке́т молока́, будь ла́ска. | GRAC *пакет молока* |
 | 6 | Дві́сті гра́мів си́ру, будь ла́ска. | GRAC *двісті грамів сиру* |
-| 7 | Три́ста гра́мів ковбаси́. | GRAC *триста грамів ковбаси*, 2 examples |
+| 7 | П'ятсо́т гра́мів ковбаси́. | GRAC *п'ятсот грамів* |
 | 8 | Кілогра́м м'я́са. | GRAC *кілограм м'яса* |
 | 9 | Кілогра́м цу́кру. | GRAC *кілограм цукру* |
 | 10 | Де у вас молоко́? | GRAC *де у вас* |
@@ -680,8 +684,8 @@ Patterns: ULP 1-09 and FMU 1-49 (market talk), Standard, A1 list of intentions (
 **Dialogue 2. Ка́са**
 
 — До́брий день! Паке́т, будь ла́ска.\
-— З вас три́ста гри́вень.\
-— Ось чоти́риста.\
+— З вас сто гри́вень.\
+— Ось дві́сті.\
 — Ва́ша ре́шта — сто гри́вень. Ось чек.\
 — Дя́кую! До поба́чення!
 
@@ -958,7 +962,7 @@ No new words. The learner uses lessons 27–35 in one long scene.
 | 6 | Що ти п'єш: чай чи ка́ву? | GRAC *чай чи каву* |
 | 7 | Мені́ подо́бається кафе́. | GRAC *подобається кафе* |
 | 8 | Скі́льки ко́штує обі́д? | GRAC *скільки коштує обід* |
-| 9 | Ра́зом три́ста п'ятдеся́т гри́вень. | GRAC *разом гривень*, 1 example |
+| 9 | Ра́зом дві́сті п'ятдеся́т гри́вень. | GRAC *разом гривень*, 1 example |
 | 10 | Наш обі́д ду́же смачни́й. | GRAC *смачний обід* |
 | 11 | Хліб сві́жий, а борщ гаря́чий. | GRAC *свіжий хліб* |
 | 12 | На десе́рт ми їмо́ моро́зиво. | GRAC *на десерт морозиво*, 2 examples |
@@ -1006,7 +1010,7 @@ On 1 July 2022 UNESCO put the culture of cooking Ukrainian borscht on its List o
 
 ## What to check before you use this
 
-- **Not read.** The accepted outline (v3), the owner requirements and the three research reports were not available when these notes were made. The lesson titles, order and words come from the A1 course word list. If the outline differs, the outline is right.
+- **Numbers in lesson 31.** The accepted outline teaches 60–100, then 200, 500 and 1,000. The word list marks all the hundreds as "use". The notes follow the outline, so the status of 300, 400, 600, 700, 800 and 900 in the word list needs a decision.
 - **Recordings.** Nobody has listened to them, and no time marks inside an episode are given.
 - **Podcast method.** The podcast rows rest on transcripts and lesson notes, not on listening.
 - **Corpus.** GRAC shows that a pattern is used. It does not show that the pattern suits a beginner. A pattern marked "1 example" is thinly attested.
