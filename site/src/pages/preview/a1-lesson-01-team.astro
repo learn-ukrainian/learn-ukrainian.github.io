@@ -72,34 +72,19 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
           {step === 2 && <p>Listen to “dad”. Do the two halves end the same way this time?</p>}
           {step === 3 && <p>Listen to “here”. The sound in the middle belongs to the first letter below.</p>}
         </div>
-        {step === 1 && <p>Play each sound and echo it. Print the capital, then the small letter. Follow the arrows in number order.</p>}
+        {step === 1 && <p>Play each sound and echo it. Find the capital and the small letter above it.</p>}
         <div class="pair">
-          {letters.filter((letter) => letter.step === step).map(({ upper, lower, cue, clip, print }) => (
+          {letters.filter((letter) => letter.step === step).map(({ upper, lower, cue, clip }) => (
             <div class="letter">
               <p class="big" lang="uk">{upper} {lower}</p>
               <ClipPlayer client:load {...play(clip)} text={cue} label={`Sound of ${upper}`} isUkrainian={false} hideCredit />
-              <div class="print">
-                {print.map((strokes, index) => (
-                  <svg viewBox="-8 0 84 90" role="img" aria-label={`Print ${index ? lower : upper} in ${strokes.length} ${strokes.length === 1 ? 'stroke' : 'strokes'}`}>
-                    <path d="M-6 12H74 M-6 62H74" stroke="currentColor" opacity=".3" />
-                    <path d="M-6 28H74" stroke="currentColor" stroke-dasharray="3 2" opacity=".3" />
-                    {strokes.map(([path]) => <path d={path} fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />)}
-                    {strokes.map(([, x, y, ax, ay, angle], i) => (
-                      <g fill="var(--lu-blue)">
-                        <circle cx={x} cy={y} r="7" />
-                        <text x={x} y={y + 3.8} text-anchor="middle" fill="var(--lu-surface)" font-size="11" font-weight="700">{i + 1}</text>
-                        <path transform={`translate(${ax} ${ay}) rotate(${angle})`} d="M7 0 L-5 -6 L-5 6 Z" />
-                      </g>
-                    ))}
-                  </svg>
-                ))}
-              </div>
             </div>
           ))}
         </div>
+        <Handwriting client:load print lines={pads.print} instruction="Press Watch. Follow the numbers and print the capital, then the small letter." />
         <h3>Find it</h3>
         <div class="box">
-          <MarkTheWordsActivity client:load text={find.text} correctWords={find.correctWords} instruction={`Tap the letter for ${find.sound}, big and small. There are three.`} />
+          <MarkTheWordsActivity client:load unit="letters" text={find.text} correctWords={find.correctWords} instruction={`Tap the letter for ${find.sound}, big and small. There are three.`} />
         </div>
         <h3>Read</h3>
         {step === 1 && <p>Join the first two sounds. Say that syllable twice and you have the whole word.</p>}
@@ -130,9 +115,8 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
           </Fragment>
         )}
         {step === 3 && <p>“Here” means in this place. “There” means in that place. Point to your seat and then across the room. Say both words.</p>}
-        {step === 1 && <p>Now watch how the letters join. Trace them here or follow along on paper.</p>}
         {step === 2 && <p class="tip">Watch the small <b lang="uk">{reading.handwrittenT}</b> in “dad”. In this handwriting it has three legs.</p>}
-        <Handwriting client:load lines={pads} instruction="Trace each line. Then copy a word on paper without tracing. Cover it, write it again and compare." />
+        <Handwriting client:load lines={pads.joined} copy={pads.copy} instruction="Watch how the letters join. Trace each line here or on paper. Then try the blank line and press Compare." />
         {step === 2 && <Quiz client:load isUkrainian={false} questions={exercises.readTwo} instruction="Look or listen, then choose the word." />}
         {step === 3 && <Quiz client:load isUkrainian={false} questions={exercises.readAll} instruction="Look or listen, then choose." />}
       </section>
@@ -261,8 +245,6 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
   .a1-lesson figure { margin: 0; }
   .a1-lesson .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 1.5rem; }
   .a1-lesson .letter p { margin: 0; }
-  .a1-lesson .print { display: flex; margin-top: 0.6rem; }
-  .a1-lesson .print svg { width: min(50%, 9rem); }
   .a1-lesson .letter [class*='clipText'] { font: inherit; }
   .a1-lesson .cards { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
   .a1-lesson .card { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; flex: 1 1 13rem; padding: 0.9rem; background: var(--lu-surface); border: 1px solid var(--lu-border); border-radius: 12px; }

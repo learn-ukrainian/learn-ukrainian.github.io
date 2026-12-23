@@ -21,6 +21,11 @@ export interface MarkTheWordsActivityProps {
    */
   instruction?: string;
   /**
+   * @schemaDescription What the learner marks, named in the feedback (words by default).
+   * @ukrainianText false
+   */
+  unit?: 'words' | 'letters';
+  /**
    * @schemaDescription UI language flag for Ukrainian labels and feedback.
    * @ukrainianText false
    */
@@ -35,6 +40,7 @@ export function MarkTheWordsActivity({
   text,
   correctWords,
   instruction,
+  unit = 'words',
   isUkrainian,
   onComplete,
   disabled = false,
@@ -122,13 +128,14 @@ export function MarkTheWordsActivity({
 
   const checkBtnLabel = isUkrainian ? 'Перевірити' : 'Check Answer';
   const retryBtnLabel = isUkrainian ? 'Спробувати знову' : 'Try Again';
+  const unitUk = unit === 'letters' ? 'літери' : 'слова';
   const successLabel = isUkrainian
-    ? '✓ Чудово! Ви знайшли всі правильні слова.'
-    : '✓ Perfect! You found all the correct words.';
+    ? `✓ Чудово! Ви знайшли всі правильні ${unitUk}.`
+    : `✓ Perfect! You found all the correct ${unit}.`;
   const correctPlural = isUkrainian ? 'правильно' : 'correct';
   const incorrectPlural = isUkrainian ? 'неправильно' : 'incorrect';
   const missedLabel = isUkrainian ? 'Пропущено' : 'Missed';
-  const correctWordsLabel = isUkrainian ? 'Правильні слова:' : 'Correct words:';
+  const correctWordsLabel = isUkrainian ? `Правильні ${unitUk}:` : `Correct ${unit}:`;
 
   return (
     <div>

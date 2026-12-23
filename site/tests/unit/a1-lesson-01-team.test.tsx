@@ -100,10 +100,18 @@ describe('A1 lesson 1 team: what the learner reads and hears', () => {
   });
 
   test('defect class: a case has no print strokes before joined writing and independent copying', () => {
-    expect(letters.map(({ print }) => print.map((strokes) => strokes.length))).toEqual([
-      [3, 3], [3, 2], [2, 2], [1, 1], [2, 2], [3, 3],
-    ]);
-    expect(page).toMatch(/print\.map[^]*?\{i \+ 1\}[^]*?<Handwriting[^>]*copy a word on paper without tracing/);
+    const steps = [handwriting.one, handwriting.two, handwriting.three];
+    expect(steps.flatMap(({ print }) => print)).toEqual(letters.map(({ upper, lower }) => `${upper} ${lower}`));
+    for (const { print, joined, copy } of steps) {
+      const { unmount } = render(<Handwriting print lines={print} />);
+      for (const pair of print) {
+        const pad = screen.getByRole('img', { name: `Printed letters to trace: ${pair}` });
+        expect(within(pad).getAllByText('1')).toHaveLength(2);
+      }
+      unmount();
+      expect(joined).toContain(copy);
+    }
+    expect(page).toMatch(/print lines=\{pads\.print\}[^]*?lines=\{pads\.joined\} copy=\{pads\.copy\}/);
   });
 
   test('defect class: a drawing becomes a fixed distance rule for here and there', () => {
@@ -179,18 +187,26 @@ describe('A1 lesson 1 team: every exercise takes the right answer and explains a
   });
 
   test.each([...exercises.find, exercises.moreMarks])('defect class: hunt does not have the promised matches, $text', ({ text, correctWords }) => {
-    const { container } = render(<MarkTheWordsActivity text={text} correctWords={correctWords} />);
+    const unit = text === exercises.moreMarks.text ? 'words' : 'letters';
+    const { container } = render(<MarkTheWordsActivity unit={unit} text={text} correctWords={correctWords} />);
     const marks = screen.getAllByRole('button').filter((mark) => mark.getAttribute('aria-pressed') !== null);
     const right = marks.filter((mark) => correctWords.includes(mark.textContent!));
     expect(right).toHaveLength(3);
     fireEvent.click(marks.find((mark) => !right.includes(mark))!);
     fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
     expect(container).toHaveTextContent('1 incorrect');
-    expect(container).toHaveTextContent(correctWords.join(', '));
+    expect(container).toHaveTextContent(`Correct ${unit}: ${correctWords.join(', ')}`);
     fireEvent.click(screen.getByRole('button', { name: 'Try Again' }));
     right.forEach((mark) => fireEvent.click(mark));
     fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
-    expect(container).toHaveTextContent('You found all the correct words');
+    expect(container).toHaveTextContent(`You found all the correct ${unit}`);
+  });
+
+  test('defect class: punctuation inside a word passes or a sentence ending fails', () => {
+    expect(typingReply('м.а?!ма', exercises.type[0].answers)).toContain('mark inside');
+    for (const end of ['', '.', '?', '!']) {
+      expect(typingReply(`мама тут${end}`, exercises.aboutYou[0].answers)).toBe('');
+    }
   });
 
   test('defect class: the page keyboard cannot type an answer, or a wrong answer passes', () => {
@@ -214,6 +230,7 @@ describe('A1 lesson 1 team: every exercise takes the right answer and explains a
 
   test('defect class: typing help names the wrong place', () => {
     for (const [index, item] of exercises.aboutYou.entries()) {
+      expect(typingReply(index ? 'там' : 'тут', item.answers)).toContain('whole sentence');
       for (const subject of ['мама', 'тато', 'мак']) {
         expect(typingReply(`${subject} ${index ? 'там' : 'тут'}`, item.answers)).toBe('');
         expect(typingReply(`${subject} ${index ? 'тут' : 'там'}`, item.answers)).not.toBe('');
@@ -229,7 +246,28 @@ describe('A1 lesson 1 team: every exercise takes the right answer and explains a
     expect(typingReply('mama', ['мама'])).toContain('English letters');
   });
 
-  test('defect class: a word has a gap in its handwriting, or tracing leaves no ink', () => {
+  test('defect class: a gap before a round letter breaks a family word', () => {
+    for (const word of ['мама', 'тато']) {
+      const { strokes } = layoutHandwriting(word);
+      for (const index of [1, 3]) {
+        const previous = strokes[index - 1];
+        const end = previous.d.match(/-?\d+/g)!.slice(-2).map(Number);
+        const start = strokes[index].d.match(/-?\d+/g)!.slice(0, 2).map(Number);
+        expect([previous.x + end[0], end[1]]).toEqual([strokes[index].x + start[0], start[1]]);
+      }
+    }
+  });
+
+  test('defect class: a blank copy line reveals the model before Compare', () => {
+    const { joined, copy } = handwriting.one;
+    render(<Handwriting lines={joined} copy={copy} />);
+    const pad = screen.getByRole('img', { name: `Empty line for ${copy}` });
+    expect(pad.querySelector('g path')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: `Compare with ${copy}` }));
+    expect(pad.querySelector('g path')).not.toBeNull();
+  });
+
+  test('defect class: tracing leaves no ink', () => {
     for (const text of ['мама', 'тато', 'тут', 'там', 'так', 'мак']) {
       expect(layoutHandwriting(text).strokes.length).toBeGreaterThanOrEqual(text.length);
     }

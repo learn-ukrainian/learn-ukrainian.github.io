@@ -39,20 +39,25 @@ export interface TypeWordsProps {
   instruction?: string;
 }
 
+/** Small letters, single spaces, and no mark at the end of the sentence. */
 const clean = (text: string) =>
-  stripStress(text).toLowerCase().replace(/[.,?!]/g, '').replace(/\s+/g, ' ').trim();
+  stripStress(text).toLowerCase().replace(/\s+/g, ' ').trim().replace(/ ?[.?!…]+$/, '');
 
 /** Names the first letter to look at, measured against the closest right answer. */
 export function typingReply(value: string, answers: string[]): string {
   const typed = clean(value);
   if (!typed) return 'Type your answer first.';
   if (/[a-z]/.test(typed)) return 'Those are English letters. Use the keys on this page.';
+  if (/[.,:;?!…]/.test(typed)) return 'Take out the mark inside. A mark goes only at the end of a sentence.';
   const firstMiss = (answer: string) => {
     const index = [...answer].findIndex((char, i) => char !== typed[i]);
     return index < 0 ? answer.length : index;
   };
   const best = answers.map(clean).sort((a, b) => firstMiss(b) - firstMiss(a))[0];
   if (best === typed) return '';
+  if (answers.some((answer) => clean(answer).split(' ').slice(1).includes(typed))) {
+    return 'That word is right. Now type the whole sentence.';
+  }
   const miss = firstMiss(best);
   if (miss >= best.length) return 'Almost. There is something extra at the end.';
   if (miss >= typed.length) return 'Good so far. Something is missing at the end.';

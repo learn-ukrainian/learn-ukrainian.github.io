@@ -12,48 +12,18 @@ const recordings = import.meta.glob<string>('./*.mp3', { eager: true, query: '?u
 // Vite retains its transform flag in dev. The player accepts only plain local file paths.
 const audio = (name: string) => recordings[`./${name}.mp3`].replace(/\?no-inline$/, '');
 
-// Number position, then arrow position and angle in the same coordinates as the pen path.
-// Adapted from the print guides in #14116. Start each pair with the capital.
-type Stroke = [path: string, numberX: number, numberY: number, arrowX: number, arrowY: number, degrees: number];
-const print = {
-  m: [
-    [['M12 12 V62', 3, 10, 12, 39, 90], ['M12 12 L32 44 L52 12', 25, 10, 24, 31, 58], ['M52 12 V62', 61, 10, 52, 39, 90]],
-    [['M12 28 V62', 7, 15, 12, 48, 90], ['M12 28 L32 52 L52 28', 24, 15, 23, 41, 50], ['M52 28 V62', 52, 15, 52, 48, 90]],
-  ],
-  a: [
-    [['M32 12 L10 62', 20, 10, 21, 36, 114], ['M32 12 L54 62', 44, 10, 43, 36, 66], ['M19 43 H45', 6, 44, 32, 43, 0]],
-    [['M46 35 C39 24 17 26 15 46 S36 66 46 53', 27, 15, 22, 32, 144], ['M46 28 V62', 48, 15, 46, 48, 90]],
-  ],
-  t: [
-    [['M10 12 H54', 1, 12, 24, 12, 0], ['M32 12 V62', 44, 26, 32, 40, 90]],
-    [['M12 29 H52', 10, 15, 22, 29, 0], ['M32 29 V62', 33, 15, 32, 48, 90]],
-  ],
-  o: [
-    [['M32 12 A21 25 0 1 0 32 62 A21 25 0 1 0 32 12', 32, 24, 13, 26, 117]],
-    [['M32 28 A16 17 0 1 0 32 62 A16 17 0 1 0 32 28', 32, 15, 18, 37, 120]],
-  ],
-  u: [
-    [['M10 12 L32 45', 1, 10, 21, 28, 56], ['M54 12 L26 55 Q21 64 11 61', 63, 10, 43, 29, 123]],
-    [['M13 28 L32 63', 13, 15, 21, 43, 62], ['M51 28 L25 77 Q22 82 15 81', 51, 15, 43, 43, 118]],
-  ],
-  k: [
-    [['M13 12 V62', 3, 10, 13, 36, 90], ['M52 12 L13 40', 62, 10, 35, 24, 144], ['M29 29 L54 62', 54, 35, 46, 52, 53]],
-    [['M16 28 V62', 14, 15, 16, 48, 90], ['M47 28 L16 46', 48, 15, 35, 35, 150], ['M25 41 L49 62', 51, 45, 37, 52, 41]],
-  ],
-} satisfies Record<string, [Stroke[], Stroke[]]>;
-
 const sound = (id: string): Clip => ({
   audioUrl: audio(`slet${id}`),
   sourceEpisode: 'Marta Jenkala, Read Ukrainian! 1.2',
   sourceUrl: 'https://www.ukrainianlanguage.uk/read/unit01/page1-2.htm',
 });
 export const letters = [
-  { upper: 'М', lower: 'м', cue: 'm in “map”', clip: sound('17-m'), print: print.m, step: 1 },
-  { upper: 'А', lower: 'а', cue: 'a in “father”', clip: sound('01-a'), print: print.a, step: 1 },
-  { upper: 'Т', lower: 'т', cue: 't in “stop”', clip: sound('23-t'), print: print.t, step: 2 },
-  { upper: 'О', lower: 'о', cue: 'o in “more”', clip: sound('19-o'), print: print.o, step: 2 },
-  { upper: 'У', lower: 'у', cue: 'oo in “food”', clip: sound('24-u'), print: print.u, step: 3 },
-  { upper: 'К', lower: 'к', cue: 'k in “sky”', clip: sound('15-k'), print: print.k, step: 3 },
+  { upper: 'М', lower: 'м', cue: 'm in “map”', clip: sound('17-m'), step: 1 },
+  { upper: 'А', lower: 'а', cue: 'a in “father”', clip: sound('01-a'), step: 1 },
+  { upper: 'Т', lower: 'т', cue: 't in “stop”', clip: sound('23-t'), step: 2 },
+  { upper: 'О', lower: 'о', cue: 'o in “more”', clip: sound('19-o'), step: 2 },
+  { upper: 'У', lower: 'у', cue: 'oo in “food”', clip: sound('24-u'), step: 3 },
+  { upper: 'К', lower: 'к', cue: 'k in “sky”', clip: sound('15-k'), step: 3 },
 ] as const;
 /** The six keys in the order they have on a Ukrainian keyboard. */
 export const keyboard = [['у', 'к'], ['а', 'о'], ['м', 'т']];
@@ -267,9 +237,14 @@ export const exercises = {
   ],
 };
 
+const practice = (step: number, copy: string, ...more: string[]) => {
+  const print = letters.filter((letter) => letter.step === step).map(({ upper, lower }) => `${upper} ${lower}`);
+  return { print, joined: [...print, copy, ...more], copy };
+};
+
 export const handwriting = {
-  one: ['М м', 'А а', 'мама'],
-  two: ['Т т', 'О о', 'тато', 'там'],
-  three: ['У у', 'К к', 'тут', 'так', 'мак'],
+  one: practice(1, 'мама'),
+  two: practice(2, 'тато', 'там'),
+  three: practice(3, 'тут', 'так', 'мак'),
   sentences: ['Мама тут.', 'Тато там.'],
 };

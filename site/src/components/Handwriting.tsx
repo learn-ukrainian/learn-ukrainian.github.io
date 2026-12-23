@@ -3,8 +3,9 @@ import activity from './Activities.module.css';
 import { HANDWRITING_HEIGHT, layoutHandwriting } from './handwriting';
 import styles from './Writing.module.css';
 
-function Pad({ text }: { text: string }) {
-  const { strokes, width } = layoutHandwriting(text);
+function Pad({ text, print = false, copy = false }: { text: string; print?: boolean; copy?: boolean }) {
+  const { strokes, width } = layoutHandwriting(text, print);
+  const [shown, setShown] = useState(!copy);
   const [ink, setInk] = useState<string[]>([]);
   const [watching, setWatching] = useState(0);
   const pen = useRef<number | null>(null);
@@ -23,7 +24,7 @@ function Pad({ text }: { text: string }) {
       <svg
         viewBox={`0 0 ${width} ${HANDWRITING_HEIGHT}`}
         role="img"
-        aria-label={`Joined handwriting to trace: ${text}`}
+        aria-label={copy ? `Empty line for ${text}` : `${print ? 'Printed letters' : 'Joined handwriting'} to trace: ${text}`}
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0) return;
           event.currentTarget.setPointerCapture?.(event.pointerId);
@@ -40,10 +41,10 @@ function Pad({ text }: { text: string }) {
         onPointerCancel={() => { pen.current = null; }}
       >
         <path className={styles.rule} d={`M0 60H${width}M0 36H${width}`} />
-        <g
+        {shown && <g
           key={watching}
           className={`${styles.model} ${watching ? styles.watching : ''}`}
-          transform="skewX(-14)"
+          transform={print ? undefined : 'skewX(-14)'}
         >
           {strokes.map(({ d, x }, index) => (
             <path
@@ -54,13 +55,22 @@ function Pad({ text }: { text: string }) {
               style={{ '--delay': `${index * 0.8}s` } as CSSProperties}
             />
           ))}
-        </g>
+        </g>}
+        {shown && strokes.map(({ number }) => number && (
+          <text key={`${number.x} ${number.y}`} className={styles.number} x={number.x} y={number.y}>{number.text}</text>
+        ))}
         <g className={styles.ink}>{ink.map((d, index) => <path key={index} d={d} />)}</g>
       </svg>
       <div className={styles.tools}>
-        <button type="button" onClick={() => setWatching((n) => n + 1)} aria-label={`Watch ${text} being written`}>
-          Watch
-        </button>
+        {copy ? (
+          <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)} aria-label={`Compare with ${text}`}>
+            Compare
+          </button>
+        ) : (
+          <button type="button" onClick={() => setWatching((n) => n + 1)} aria-label={`Watch ${text} being written`}>
+            Watch
+          </button>
+        )}
         <button type="button" disabled={!ink.length} onClick={() => setInk([])} aria-label={`Clear ${text}`}>
           Clear
         </button>
@@ -80,18 +90,34 @@ export interface HandwritingProps {
    * @ukrainianText false
    */
   instruction?: string;
+  /**
+   * @schemaDescription Shows printed letters with numbered strokes instead of joined handwriting.
+   * @ukrainianText false
+   */
+  print?: boolean;
+  /**
+   * @schemaDescription One word to write on an empty line, without a model to trace.
+   * @ukrainianText true
+   */
+  copy?: string;
 }
 
-/** Joined handwriting to watch, trace on the screen and copy on paper. */
-export default function Handwriting({ lines, instruction }: HandwritingProps) {
+/** Printed letters or joined handwriting to watch, trace on the screen and copy without help. */
+export default function Handwriting({ lines, instruction, print, copy }: HandwritingProps) {
   return (
     <div className={activity.activityContainer} data-activity="handwriting">
       <div className={activity.activityHeader}>
         <span className={activity.activityIcon}>✏️</span>
-        <span>Write by hand</span>
+        <span>{print ? 'Write the printed letters' : 'Write by hand'}</span>
       </div>
       {instruction && <p className={activity.instruction}><strong>{instruction}</strong></p>}
-      <div className={styles.pads}>{lines.map((text) => <Pad key={text} text={text} />)}</div>
+      <div className={styles.pads}>{lines.map((text) => <Pad key={text} text={text} print={print} />)}</div>
+      {copy && (
+        <div className={styles.copy}>
+          <p>Now without help. Copy this word by hand: <b lang="uk">{copy}</b></p>
+          <Pad text={copy} copy />
+        </div>
+      )}
     </div>
   );
 }
