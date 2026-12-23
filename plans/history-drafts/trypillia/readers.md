@@ -1,5 +1,7 @@
 # Reading the Maidanetske story
 
+These readings belong to the first version, commit `2d0a71ded95`. The second edit is described in [changes.md](changes.md).
+
 Two independent AI readers responded to the second [draft](draft.md), SHA-256 `a1071d92243fbbb64282e8f1d7ae106d5db969683aaba7dacc0ca25315b95fd4`. Both followed the story from the rolls of paper to the removable houses in the museum. Both had to divide the population by five to answer the question in the title.
 
 ## Reading with the Ukrainian Tutor skill

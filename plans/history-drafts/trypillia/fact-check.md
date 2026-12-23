@@ -2,6 +2,29 @@
 
 This is an editorial record for [the Ukrainian draft](draft.md). The [source key](sources.md) follows the numbers printed beside the text. Gemini 4 Neon High checked the factual sentences independently of the writer and the dossier researcher. These checks are distinct from the reader responses and from PR review.
 
+## Second edit
+
+Draft SHA-256 `2a4e328459ce4a132be601c360233f69092dde05ed4b160bfd01b923661fc563`. This is the second editor's own check (Claude Opus 5.6). It is not an independent review. The independent Ukrainian review is ordered separately.
+
+| What | Result |
+| --- | --- |
+| Quotations | Every quotation from a named speaker or book was compared with the saved text of its record. All match. The scan of the 2007 book misreads one letter in the sentence about the small pot, and the lesson prints the correct word. One quotation of Dudkin and Videiko is divided by the words that name them. |
+| Notes and links | 54 notes in order. Every reference key is used, and every word link opens a card. |
+| Printed pages of vol. 1 | A PDF page is the printed page plus 2. Three locators were one page off in a working copy and were corrected. |
+| Barley | Vol. 1, pp. 177–179, excludes it from the crops. The first text had it as a crop. Corrected. |
+| Varna | The Smithsonian article does not call the gold the oldest. The timeline speaks only of graves with gold ornaments. |
+| Word forms | About 1,780 forms were looked up in VESUM. The misses are proper names, abbreviations and compounds whose parts VESUM has. |
+| Stress | ULIF confirms every headword. *Радіовуглець* and two word pairs follow their parts. |
+| Page | At 390 and 1440 px: 12 of 12 pictures load, no sideways scroll, no overlap or cut text, 32 of 32 word links open a card inside the window, 12 of 12 stops answer, scrolling picks stops 1 to 12 in order, no map labels collide, no request leaves the page. |
+
+### Where the evidence is thin
+
+- Whether the living room of the 1984 house was upstairs. The lesson gives both readings.
+- Whether the skull pit records a feast, and whether the dark rows in the painting are the older settlement on the plan. The first is the excavators' suggestion. The second is our comparison of two pictures.
+- Where Zinkovskyi burnt his model in 1976. The source names two places for his tests of the 1970s.
+
+The four rounds below checked Astra's first version. Their passage numbers belong to that version and its source list, both at commit `2d0a71ded95`.
+
 ## Round 1
 
 Draft SHA-256 `6756c4268e3708231020c598fc9cd5ac29c9f55ac86dd3451c866a27dd712b80`. The checker inspected all 26 numbered passages, the headings, four images and their captions, three timeline entries, the table, three glossary items and three closing questions. It opened the 17 cited records A–Q and four image links, consulted the Sources book scans by chunk and checked the two long PDFs by page. It confirmed the quotations in 2 and 23, the archaeological name in 8 and the reserve name in 24. It requested corrections.

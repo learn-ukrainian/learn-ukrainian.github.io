@@ -1,40 +1,62 @@
-# Sources for the Maidanetske story
+# Sources for the Maidanetske lesson
 
-Numbers refer to the visible notes in [the draft](draft.md). The story uses an excavation record, photographs, survey results and model estimates for different purposes. The reconstruction of a single evening and the family in two houses are thought experiments. Neither supplies historical testimony.
+Numbers are the visible notes in [the draft](draft.md). Letters are its reference keys. The last column says what a record can carry and where it stops.
 
 ## Records beside the story
 
-| Notes | Record and locator | What it can establish |
+| Key | Notes | Record and locator | What it carries, and its limit |
+| --- | --- | --- | --- |
+| A | 1, 2, 4–9, 11, 29; map, timeline | [A · V. P. Dudkin and M. Yu. Videiko, archaeometric studies of the Trypillia civilisation](https://barbaricum.org/journal/2000/arheometrichni-doslidzhennya-tripilskoyi-civilizaciyi/): §1.1 the plan and the sums, §1.2 Shyshkin, §1.3 the magnetometer, §3.4 fires. | The surveyors' own account. They are witnesses to 1971–1974. For Shyshkin's work of 1964 they rely on his article of 1973. |
+| B | 1, 9, 34; map, places | [B · Kyiv Regional Archaeological Museum, Maidanetske](https://koam.com.ua/poselennya-majdanetske/). | Place, first study in 1927, Dudkin's plan, the new survey. Its count of 2,900 is rounded. |
+| C | 13–15, 17, 22–24, 26–29, 33, 36, 46–48, 50, 53; map, places | [C · N. B. Burdo and M. Yu. Videiko, Trypillia Culture, Folio, 2007](https://elib.nlu.org.ua/object.html?id=2468): pp. 35–36 Khvoika, 41–42 museums and the model, 54–56 code and bear, 116–120 the house of 1984, 128 the question of time, 129–130 the trench under the barrow, 131 Volodymyrivka, 197–198 fires, 323–324 the false text. | The diggers' own book. The joke, the sour cream and the clay bear are theirs. Two storeys, seven to ten residents and houses standing at one time are their readings. |
+| D | 24, 42, 54; map, timeline, card | [D · M. Yu. Videiko, Trypillia culture, Encyclopedia of the History of Ukraine](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIu&P21DBN=&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Trypilska_kra&Z21ID=). | Name, range, dates, the word *proto-city*. |
+| E | 24; timeline | [E · M. Strelnyk and L. Didukh, National Museum of the History of Ukraine](https://visnyk.nmiu.org/index.php/nv/article/download/606/558#page=7), pp. 14–15. | Khvoika's work near Trypillia, 1896–1897. |
+| F | 45 | [F · C. Makarewicz and others, Antiquity 96, 2022](https://doi.org/10.15184/aqy.2022.32), table 3, fig. 4. | Two groups of cattle in the bones. An agreement between herders is a hypothesis. For barley in its crop list see V177. |
+| G, X | 1, 34, 35, 39–41, 50; timeline | [G · From Ros to Prut, vol. 2, ch. 19](https://elibrary.kubg.edu.ua/id/eprint/53586/2/Trypillia_vol2_2025.pdf#page=353), p. 351, and [X · fig. 43](https://elibrary.kubg.edu.ua/id/eprint/53586/2/Trypillia_vol2_2025.pdf#page=356), p. 354. | 2,932 buildings and three estimates of population with five people to a house. The numbers of houses are ours: population divided by five. |
+| H | 42 | [H · B. Gaydarska and others, Trypillia Megasites in Context](https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/trypillia-megasites-in-context-independent-urban-development-in-chalcolithic-eastern-europe/C33D85AF4EE4BA2D61AAB77D3E399E4D). | Three models for Nebelivka. They do not transfer to Maidanetske. |
+| I | 21; map, places | [I · Institute of Archaeology, Trypillia expedition, exhibition](https://iananu.org.ua/novini/vistavki/822-virtualna-vistavka-ekspeditsiya-tripilska-arkheologichna-ekspeditsiya-pam-yatki-doslidzhennya-lyudi). | The hand print, seven kilns at Talianky, the work days and full-size houses at Lehedzyne. |
+| J | 18, 19, 54; map, places | [J · Oleksandr Naumenko, interview, National Museum of the History of Ukraine, 30 October 2026](https://nmiu.org/posts/716). | The Sushkivka model and its find in 1916. The puppet theatre is his hypothesis. He rejects the national identification. |
+| K | 48 | [K · local notice on the museum director](https://viche.ck.ua/talnivshhina/krayeznavecz-iz-zvenygorodky-stav-pochesnym-zhytelem-talnogo/). | Vadym Mytsyk's first name. |
+| L | timeline | [L · J. Müller and others, 2025, abstract](https://elibrary.kubg.edu.ua/id/eprint/53586/). | Settlements over 100 hectares, about 4100–3600 BCE. |
+| N | 30–33; map, timeline | [N · S. Johnston, J. Chapman, B. Gaydarska, A. Diachenko, P. Voke, M. Nebbia and V. Litkevych, The Nebelivka experimental house construction and house-burning, 2014–2015](https://be-ja.org/index.php/journal/article/view/be-ja-9-1-2019-61-90): pp. 60 earlier tests, 62–64 plan and kindergarten, 75 the fire, 81–84 results. | Measurements from one fire in one house at two thirds of full size. Deliberate burning is the authors' conclusion. They leave room for accidents. |
+| R | 54; timeline | [R · Formation of Kyivan Rus’](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=2.+6.+1). | The ninth century as a later point. |
+| S | places | [S · history of the museum in Trypillia](https://koam.com.ua/pro-nas/istoriya-muzeyu/). | Khvoika's bust. |
+| V | 34 | [V · R. Ohlrau, Maidanets’ke, 2020](https://www.sidestone.com/openaccess/9789088908484.pdf#page=66), pp. 61–64, table 7. | 2,254 measured, 545 by calibration, 133 for losses in the east. |
+| W | 25 | [W · Museum Fund of Ukraine, double vessel](https://museum.mincult.gov.ua/collections/binoklevydna-posudyna). | Several hypotheses about use. |
+| V44, V45, V57, V92, V92b, V93, V177, V181, V222, V223 | 10, 12, 16, 20, 33, 37, 38, 43, 44 | [V44 · From Ros to Prut, vol. 1, 2025](https://elibrary.kubg.edu.ua/id/eprint/53483/2/Trypillia_vol1_2025.pdf#page=45): printed pp. 43 trench, 44 hearth, 53 and 57 figurine, 89 upper floor, 92 pit and feast, 94 older plan, 177–179 grain and table 3, 181 grain photographs, 222–223 skulls. A PDF page is the printed page plus 2. | Finds and dates. The rite and the feast are interpretations. The barley grain dates to 1980–1983 CE (78.5 %) and is not a crop of this settlement. |
+| plos | 10, 12; open question | [plos · R. Hofmann and others, Governing Tripolye, PLOS ONE, 2019](https://doi.org/10.1371/journal.pone.0222243), figs. 1, 4, 7. | Plan, magnetic image and trench drawing. |
+| dzvin | 4 | [dzvin · Dzvin, report from the Trypillia expedition](https://dzvin.media/news/anglijskyj-lord-u-poshukah-trypillya-pryyihav-na-cherkashhynu/). | Shyshkin's first name only. |
+
+## The world in the timeline
+
+| Row | Record | Used for |
 | --- | --- | --- |
-| 1–4 | [A · V. P. Dudkin and M. Yu. Videiko, section 1 on mapping settlements](https://www.myslenedrevo.com.ua/uk/Sci/Archeology/Archeometry/Applied/Trypillja/Archeometry.html). Paragraphs on the 1971 survey, autumn 1974 and the tonal contrast in fields. | Researchers’ account of the plan on the floor, anomalous areas and aerial observations. Note 2 quotes a contiguous clause describing the possible identification of dwellings. The measurements alone cannot establish simultaneous occupation. |
-| 1, 4, 9 | [B · Kyiv Regional Archaeological Museum, Maidanetske](https://koam.com.ua/poselennya-majdanetske/), settlement plan and the account of the renewed survey. | Cherkasy region, aerial photographs of 1964–66, early magnetic work, about 200 hectares, later revision to about 2,900 dwellings. The exhibit’s earlier population estimate is not used. |
-| 5–6, 14–17 | [F · C. A. Makarewicz, R. Hofmann, M. Y. Videiko and J. Müller, *Antiquity* 96 (2022)](https://doi.org/10.15184/aqy.2022.32), figs. 1–2 and 4, tables 1 and 3, discussion of grazing. | Regional setting, plan, crops and livestock. Bone collagen isotope ratios support different grazing strategies. Explanations involving cooperation between households are hypotheses. The malformed coordinates in the fig. 1 caption are omitted. |
-| 7 | [E · M. Strelnyk and L. Didukh, National Museum of the History of Ukraine](https://visnyk.nmiu.org/index.php/nv/article/download/606/558#page=7), printed pp. 14–15, figs. 6–7. | The museum collection includes Khvoika’s signed drawing and excavation plan. The 1895–96 Trypillia finds in Kyiv and the 1896–97 work near the villages belong to distinct stages. |
-| 7–8, timeline, 13, 23 | [D · M. Yu. Videiko, *Encyclopedia of the History of Ukraine*, Trypillia culture](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIu&P21DBN=&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Trypilska_kra&Z21ID=), opening, distribution, settlements. [R · Formation of Kyivan Rus’](https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=2.+6.+1), the ninth-century account of Kyiv. | Archaeological naming, the three modern countries, one published chronological range, use of the term *proto-city* and a later historical reference point. Neither a name nor a shared territory establishes national identity. |
-| 9 | [V · René Ohlrau, *Maidanets’ke*, 2020, pp. 61–64, table 7](https://www.sidestone.com/openaccess/9789088908484.pdf#page=66). | The survey covered 1,758 + 496 building traces. Calibration of earlier measurements adds an estimated 461 + 84 buildings. Density on the slope supplies an estimate of 103 + 30 lost to erosion. Together these give 2,254 + 545 + 133 = 2,932. |
-| Timeline, 9–12, 26 | [L · J. Müller and colleagues, 2025, repository abstract](https://elibrary.kubg.edu.ua/id/eprint/53586/). [G · *From Ros to Prut*, vol. 2, ch. 19](https://elibrary.kubg.edu.ua/id/eprint/53586/2/Trypillia_vol2_2025.pdf#page=353), printed p. 351 and [X · fig. 43 on p. 354](https://elibrary.kubg.edu.ua/id/eprint/53586/2/Trypillia_vol2_2025.pdf#page=356), PDF pp. 353 and 356. | The regional interval differs from the lifespan of any individual site. The three population estimates hold five people per household constant. Each estimate uses a different duration for a dwelling. Dividing the rounded populations by five gives about 716, 1,440 and 2,150 houses. Ratios of these counts to the full plan describe this model only. |
-| 8, 13 | [H · B. Gaydarska and colleagues, *Trypillia Megasites in Context*](https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/trypillia-megasites-in-context-independent-urban-development-in-chalcolithic-eastern-europe/C33D85AF4EE4BA2D61AAB77D3E399E4D), fig. 2, Nebelivka models and conclusions. | Comparative regional map and three interpretations of occupation at Nebelivka. The seasonal models cannot simply be transferred to Maidanetske. |
-| 18–19, 24 | [I · Institute of Archaeology, National Academy of Sciences of Ukraine, Trypillia expedition exhibition](https://iananu.org.ua/novini/vistavki/822-virtualna-vistavka-ekspeditsiya-tripilska-arkheologichna-ekspeditsiya-pam-yatki-doslidzhennya-lyudi), archaeological features, kilns, experimental archaeology and reserve. | Seven kilns at Talianky by the exhibition date. The reserve tests alternative building designs. A modern replica cannot be used as evidence for one exclusive design. |
-| 20–21, 23 | [J · Yuliia Zaiets interviews Oleksandr Naumenko, National Museum of the History of Ukraine, 30 October 2026](https://nmiu.org/posts/716), images 05 and 07 and intervening discussion. | The caption records Volodymyrivka, excavator Tetiana Passek and 1940. The words in note 23 reproduce a misconception the speaker explicitly criticizes. |
-| 21 | [W · Museum Fund of Ukraine, double vessel](https://museum.mincult.gov.ua/collections/binoklevydna-posudyna), description and interpretations. | This is a comparison object. The catalogue explains the name and describes several hypotheses about use. The find in the photograph is documented separately by J. |
-| 22, 24–26 | [C · N. B. Burdo and M. Yu. Videiko, *Trypillia Culture*, Folio, 2007, National Library of Ukraine record 2468](https://elib.nlu.org.ua/object.html?id=2468), pp. 41–42 and 323–324. [K · Local record of the museum director](https://viche.ck.ua/talnivshhina/krayeznavecz-iz-zvenygorodky-stav-pochesnym-zhytelem-talnogo/). | The model, its makers and material, and the difference between designs on objects and their published arrangement. Sources corpus records and scan pagination appear in [the dossier](dossier.md). |
-
-## Additional context
-
-- [S · Museum history](https://koam.com.ua/pro-nas/istoriya-muzeyu/) records Khvoika’s bronze bust beside the museum in Trypillia. This memorial commemorates the archaeologist.
-- [T · Isotopes](https://esu.com.ua/article-13850) and [U · Magnetic field](https://esu.com.ua/article-60243), *Encyclopedia of Modern Ukraine*, clarify the technical terms in notes 15 and 4.
+| 4600–4200 BCE | [varna · Smithsonian, Varna](https://www.smithsonianmag.com/travel/varna-bulgaria-gold-graves-social-hierarchy-prehistoric-archaelogy-smithsonian-journeys-travel-quarterly-180958733/) | Graves with gold ornaments. The record does not call the gold the oldest, so the lesson does not either. |
+| 4100–3200 BCE | [writing · British Museum, beer for the workers](https://artsandculture.google.com/asset/the-first-writing-counting-beer-for-the-workers/fgF9ioy89DC2Uw) | Writing appears in Mesopotamia about 3200 BCE. |
+| 2750 BCE | [stone · English Heritage, Stonehenge](https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/) | The great stones, about 2500 BCE. |
+| 2550 BCE | [giza · Harvard, Giza Project](https://giza.fas.harvard.edu/gizaintro/) | Khufu's pyramid. |
 
 ## Image records
 
-The preview embeds the four original files, without cropping or recolouring. A reader can compare each image with the institutional record above.
+Pictures are reduced in size. Crops are named. None is recoloured.
 
-| Note | Image | Credit and scope |
-| --- | --- | --- |
-| 5 | [Regional map, fig. 1](https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20220728064801625-0124:S0003598X22000321:S0003598X22000321_fig1.png?pub-status=live) | J. Müller after Müller et al. 2016, in [Makarewicz et al. 2022](https://doi.org/10.15184/aqy.2022.32), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
-| 6 | [Maidanetske plan, fig. 2](https://static.cambridge.org/binary/version/id/urn:cambridge.org:id:binary:20220728064801625-0124:S0003598X22000321:S0003598X22000321_fig2.png?pub-status=live) | Same figure credit and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The plan combines burned and unburned houses. |
-| 19 | [Kiln B, kILN.jpg](https://iananu.org.ua/images/kILN.jpg) | Institute of Archaeology, Trypillia expedition exhibition, kiln section. The exhibition credits several archives and mentions kilns at four sites. The plate labels Kiln B and shows channels and stone slabs. Its findspot remains unspecified. |
-| 21 | [Double vessel, 07.jpg](https://nmiu.org/strapi/uploads/07_bc234bd8b0.jpg) | National Museum of the History of Ukraine, image 07 of the Naumenko interview. No individual photographer or separate licence is inferred for either institutional photo. |
+| Note | File | Author and licence | Change |
+| --- | --- | --- | --- |
+| 3 | vechir.jpg | [beyer · Susanne Beyer, Kiel University](https://commons.wikimedia.org/wiki/File:Maidanetske_-_Cover_Ohlrau_Dissertation_by_Susanne_Beyer.jpg), CC BY 4.0 | cropped |
+| 10 | mahnit.jpg | PLOS ONE 2019, fig. 4, CC BY 4.0 | cropped |
+| 10 | rozkop.jpg | *From Ros to Prut*, vol. 1, p. 43, CC BY 4.0 | none |
+| 10 | rysunok.jpg | PLOS ONE 2019, fig. 7, CC BY 4.0 | none |
+| 12 | plan.jpg | PLOS ONE 2019, fig. 1, CC BY 4.0 | none |
+| 16 | vohnyshche.jpg | vol. 1, p. 44, CC BY 4.0 | none |
+| 20 | stupnia.jpg | vol. 1, p. 57, CC BY 4.0 | cropped |
+| 25 | marka.jpg | [stamp · postage stamp of Ukraine, 2015](https://commons.wikimedia.org/wiki/File:Stamps_of_Ukraine,_2015-37.jpg), public domain | none |
+| 38 | zerno.jpg | T. Reiser, vol. 1, p. 181, CC BY 4.0 | cropped |
+| 44 | yama.jpg, cherepy.jpg | UFG Kiel and M. Videiko, vol. 1, p. 223, CC BY 4.0 | none |
+| 49 | model.jpg | [model · René Ohlrau, computer model](https://commons.wikimedia.org/wiki/File:Maidanetske_3D_model_long.jpg), CC BY 3.0 | none |
+| 52 | map.svg | our drawing on [ne · Natural Earth](https://www.naturalearthdata.com/), public domain; positions © [osm · OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | |
+
+Not used, because no free licence was found or the licence forbids changes: the plate of Kiln B, the museum's photograph of the Volodymyrivka vessel, the figures of the Nebelivka article (CC BY-NC-ND).
 
 ## Words
 
-[ULIF](https://lcorp.ulif.org.ua/dictua) supplies the accents on four headwords and the plural of the first. The contextual senses follow the pottery and field records and the **SUM-20 mirror** entries for [a roll of paper](https://slovnyk.me/dict/newsum/сувій), [humus](https://slovnyk.me/dict/newsum/перегній), [a pasture](https://slovnyk.me/dict/newsum/пасовище) and [a ceramic kiln](https://slovnyk.me/dict/newsum/горно). These are mirror copies, with no claim of official online verification. The vocabulary list is for readers of this story and assigns no CEFR band to individual words.
+[ULIF](https://lcorp.ulif.org.ua/dictua) gives the stress of the headwords. Three follow their parts: *радіовугле́ць* from *вугле́ць*, *пшени́ця-двозерня́нка* and *трипі́льська культу́ра* word by word. Meanings follow ULIF, then SUM-20 in its mirror copy, then VTS for *ігумен*, *долівка* and *двозернянка*. Each card links its record.
