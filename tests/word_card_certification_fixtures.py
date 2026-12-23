@@ -8,7 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from lu_machinery.review.reviewer_resolver import REVIEW_CANDIDATES
+from lu_machinery.review.model_catalog import load_model_catalog
 
 from scripts.atlas import word_card_certification as cert
 from scripts.atlas import word_card_golden_set as gold
@@ -476,12 +476,12 @@ def native_inspection(root, monkeypatch, rows, frozen, selection_sha256, input_s
 
 # Two automated review seats from two families outside the fixture's author family (openai). The certifier
 # proves only the AGY reader for google; the second family is a test stand-in for a not-yet-proven reader.
-# The anthropic seat is the release's Claude authority reviewer, whichever Claude model it names (#14203).
+# The anthropic seat replays through AGY, so it names a Claude model the installed catalog gives an AGY wire ID.
+# The release's Claude authority reviewer need not have one: AGY does not serve every Claude model.
 _CLAUDE_REVIEWER = next(
-    candidate.concrete_model
-    for candidate in REVIEW_CANDIDATES.values()
-    if candidate.family == "anthropic" and candidate.quality_tier == "frontier_authority"
-    and candidate.transport == "native_claude"
+    model
+    for model, spec in load_model_catalog()["models"].items()
+    if spec["family"] == "anthropic" and spec.get("routing_wire_ids", {}).get("agy")
 )
 SEATS = (("engine-seat-google", "gemini-4-neon-high"), ("engine-seat-anthropic", _CLAUDE_REVIEWER))
 
