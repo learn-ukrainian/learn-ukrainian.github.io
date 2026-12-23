@@ -77,6 +77,11 @@ test('stops, years, cross-references and dictionary words lead to the right plac
     expect(map.querySelector('[data-place="' + stop.pin + '"] text')?.textContent).toBe(stop.town);
   }
   for (const event of story.years) {
+    // A date that the story does not tell has no link.
+    if (event.paragraph === undefined) {
+      expect(event.link).toBeUndefined();
+      continue;
+    }
     const chapter = story.chapters.find((c) => c.paragraphs.some((p) => p.n === event.paragraph));
     expect(event.link).toBe(chapter?.title + ' ↗');
   }

@@ -6,9 +6,9 @@ Read for the aim of #14271: a rich experience for the student. The list goes thr
 
 | Who | What happened | Source | Paragraph |
 | --- | --- | --- | --- |
-| Volodymyr and the envoys on the Volga | His kinsmen want him to drive out Vasylko, already blinded, and his brother. He will not break his oath. He sends the envoys off, opens the Psalter at random, and out of those lines grows the «Поучення». | Т-077; p. 454 | 86 |
-| Tuhorkan and Sviatopolk | Sviatopolk helps to beat his own father-in-law, finds him dead the next day and buries him «яко тестя свого і яко ворога». Later Volodymyr marries his son to the dead khan's granddaughter. | Т-056; pp. 140–141, 178 | 36 |
-| Yaroslav Sviatopolkovych | On a Sunday morning, one of three riders, he quarrels with Volodymyr's son under the walls: «То є город мій». Two men wait for him in the gully on his way back. He dies alone among a great army. | Т-131; p. 180 | 67 |
+| Volodymyr and the envoys on the Volga | His kinsmen want him to drive out Vasylko, already blinded, and his brother. He will not break his oath. He sends the envoys off, opens the Psalter at random, and out of those lines grows the «Поучення». | Т-077; p. 454 | 83 |
+| Tuhorkan and Sviatopolk | Sviatopolk helps to beat his own father-in-law, finds him dead the next day and buries him «яко тестя свого і яко ворога». Later Volodymyr marries his son to the dead khan's granddaughter. | Т-056; pp. 140–141, 178 | 36, 50 |
+| Yaroslav Sviatopolkovych | On a Sunday morning, one of three riders, he quarrels with Volodymyr's son under the walls: «То є город мій». Two men wait for him in the gully on his way back. He dies alone among a great army. | Т-131; p. 180 | 65 |
 
 Why these three: each one finishes something that the story had already begun. The first shows an oath he kept, next to the oath he broke. The second shows enemies who are also family. The third tells what became of the man who would have had Kyiv under the agreement of Liubech.
 
@@ -25,15 +25,15 @@ Why these three: each one finishes something that the story had already begun. T
 | Itlar, Kitan and the boy Sviatoslav | The hostage son, the warm house, the hole in the ceiling | Т-051–054; pp. 137–138 | 31–34 |
 | Iziaslav at Murom | «Іди у волость отця свойого» | Т-058, 059; p. 144 | 37 |
 | Vasylko, and the stepmother | The blinding, the tears, and the woman who stops a war | Т-072–074; pp. 150–151 | 42–43 |
-| Volodymyr and the ploughman's horse | The question nobody could answer | Т-082, 089; pp. 157–158, 166 | 47–48, 55 |
-| Belduz | The ransom refused | Т-084; p. 159 | 49 |
-| The people of Sharukan | Priests sing, the townspeople bring fish and wine | Т-090–092; p. 166 | 56 |
-| Yefymiia | A daughter sent home, and a son not recognised | Т-200, 201; p. 170 | 60 |
-| The people of Kyiv | Two embassies and a pogrom between them | Т-104–109; pp. 171–172 | 61–64 |
-| The zakup | A man who goes to look for money or for justice | Т-194–197; «Руська Правда» | 71–74 |
-| The crowd at Vyshhorod | Silver thrown to clear the way, and the lot he lost | Т-118–121; pp. 174–175 | 75–77 |
-| Stavr | The boyar in prison, and the wife in a man's clothes (bylyna) | Т-132, 188; Chyzhevskyi, p. 126 | 82 |
-| The old man on the sleigh | Do not laugh. The aurochs, the boar, the «лютий звір» | Т-139, 140, 153–155; pp. 454, 461 | 85, 91 |
+| Volodymyr and the ploughman's horse | The question nobody could answer | Т-082, 089; pp. 157–158, 166 | 46–47, 54 |
+| Belduz | The ransom refused | Т-084; p. 159 | 48 |
+| The people of Sharukan | Priests sing, the townspeople bring fish and wine | Т-090–092; p. 166 | 55 |
+| Yefymiia | A daughter sent home, and a son not recognised | Т-200, 201; p. 170 | 58 |
+| The people of Kyiv | Two embassies and a pogrom between them | Т-104–109; pp. 171–172 | 59–62 |
+| The zakup | A man who goes to look for money or for justice | Т-194–197; «Руська Правда» | 69–71 |
+| The crowd at Vyshhorod | Silver thrown to clear the way, and the lot he lost | Т-118–121; pp. 174–175 | 72–74 |
+| Stavr | The boyar in prison, and the wife in a man's clothes (bylyna) | Т-132, 188; Chyzhevskyi, p. 126 | 79 |
+| The old man on the sleigh | Do not laugh. The aurochs, the boar, the «лютий звір» | Т-139, 140, 153–155; pp. 454, 461 | 82, 87 |
 
 ## Left out
 

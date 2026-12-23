@@ -2,6 +2,8 @@
 
 First version: GPT-6.3 Astra (PR #14323, head `7185c85144e24842ac07c4b1092b6d13b20fae49`). Second editor and page: Claude Opus 5.6.
 
+The tables down to «Left out on purpose» describe the page as the first reviewer read it, with its numbers (98 paragraphs). The [last section](#after-the-first-ukrainian-review) says what changed since, and how the numbers moved.
+
 ## Share of the first version kept
 
 | Measure | Result |
@@ -66,7 +68,7 @@ Three scenes (36, 67, 86) came in after the page was first finished. [scenes.md]
 
 - 98 source notes, one for each paragraph, with links and exact quotations. **†** marks what only the chronicle or the prince tells, **‡** a legend.
 - Four maps drawn on real coastlines and rivers, with 12 stops. Five stops are marked as approximate. Modern reservoirs are left out.
-- 55 word cards with stress. The stress of all but one comes from the dictionaries of the Ukrainian Lingua-Information Fund. «Грамотка» is only in ВТС. «Куна» has the stress куна́, as ВТС gives it for the money of Rus'.
+- 55 word cards with stress. The stress of all but one comes from the dictionaries of the Ukrainian Lingua-Information Fund. «Грамотка» is only in ВТС. (The stress of «куна» was wrong here, see the last section.)
 - «Що про нього розповідають»: nine popular beliefs next to what the sources say.
 - 22 dates, seven events elsewhere in the world, the relatives, open questions, places to visit and a reading list.
 - Twelve pictures from Commons, the cover included. The cover is the bronze prince in Pryluky with a pen in his hand and lines of the «Поучення» on the scroll. Astra proposed the monument at Liubech. It shows the meeting and is now in the gallery.
@@ -80,3 +82,25 @@ Three scenes (36, 67, 86) came in after the page was first finished. [scenes.md]
 - The graffito called «Monomakh's signature». The pack found no proof that it is his.
 - Sharukan, Suhrov and the lake of Dolobsk on the map. Nobody knows where they were.
 - The fresco in the church at Oster, and Khortytsia among the places to visit: the city there is close to the front.
+
+## After the first Ukrainian review
+
+The review read head `71fd41e5743e4e7e29f52635c5aa31135eb77902` and asked for changes. The story now has 93 paragraphs and 3,878 words (was 98 and 4,026). 75 % of Astra's words are kept, and they make up 55 % of the story.
+
+Five paragraphs are gone, so the numbers moved: 47–56 are one lower, 58–73 two, 75–86 three, 88–94 four, 96–98 five. The numbers in this table are the reviewer's.
+
+| Finding | What changed, or why not |
+| --- | --- |
+| Card «куна́» | Fixed: «ку́на», with СУМ-20 as the source. ULIF has ку́на only for the money of Croatia. СУМ-20 gives the same stress for the money of Rus' and stands above ВТС, which gives куна́. The language note now names this card. |
+| 54: whose conclusion is it? | Fixed in other words: «Далі міркуємо вже самі: якщо в Кельні не помилилися, то сьомого травня померла не Гіта». The proposed «могла померти не Гіта» is weaker than the logic: if the day in Cologne is right, it was not her. The note now says «в останніх двох реченнях». |
+| 51: which January? | Fixed: «в січні наступного року». 66 had the same fault («Згодом»), it now says 1117. |
+| Source section «Одне речення» | Fixed. The same double brackets stood in two more places («Юр’єва божниця», «Московські царі»). |
+| «Церква з зеленим дахом» | Fixed by § 25 of the Правопис. The same rule was broken in nine more places: 4, 25, 29, 35, 45, 54, note 70, the picture of Oster and the witness notes. Quotations stay as printed. |
+| «один із дітей» | Changed to «хтось із дітей». |
+| 36: 19 June is the translator's correction | Added to the note and to the list of dates: the manuscripts have July. No other date in the story rests on such a correction. |
+| 36 breaks the story of Oleh and jumps 21 years | Fixed. It now starts from the siege in 35 («Поки князі стояли під Стародубом»). The marriage with Tuhorkan's granddaughter moved to 51, next to the other marriage with the Polovtsians. |
+| 46, 57, 87, 95 would not be missed | Cut. 46 and 95 went to «Роки» (1098, 1101, June 1124), 57 to the note on 56, 87 to the note on 85. 96 now tells of the death itself. |
+| VIII is weak: no scene, no words of the law, four paragraphs of doubt | 71 and 74 are one paragraph with one caveat. 72 quotes the law: «дати ѥмоу правьдоу». These words answer both the wrong done to the debtor («кривда») and the title of the part. The part ends on the beating that the same article allows. |
+| Too many questions from the narrator | 17 became 6. Left: 1, 13, 20, 47, 48, 50. Gone: 7, 39, 54, 57, 65, 68, 72, 74, 76, 80, 91. |
+| Many names in 52–54 | Not changed beyond 54. The three records of the princess can only be told with the people who left or read them, and 57 with its three more names is gone. |
+| The same disputes return in the beliefs, the sources and the questions | Not changed. These sections are read on their own, and each says it in a line or two. In the story itself two of the repeats are gone (74 and 87). |
