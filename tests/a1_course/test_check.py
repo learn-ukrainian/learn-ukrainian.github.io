@@ -114,6 +114,7 @@ PAGE_FAULTS = [
     ({"text": "<h2>Нові слова</h2>"}, "only in Ukrainian: “Нові слова”"),
     ({"text": "<img alt='Кіт на столі'>"}, "only in Ukrainian: “Кіт на столі”"),
     ({"text": "<p>As an AI I like this.</p>"}, "AI persona disclaimer"),
+    ({"text": "<p>Apologies, I misunderstood the request.</p>"}, "AI apology text"),
     ({"text": "<p>Here is кавa.</p>"}, "Latin letters inside «кавa»"),
     ({"letters": ""}, "has letters not taught yet"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "key_word": "сир"}]})}, "does not have the letter"),
@@ -150,6 +151,8 @@ KEY_FAULTS = [
     ("FillIn", "items.0.answer", "і", "but the recording says “сир”"),
     ("FillIn", "items.0.options", ["і", "у"], "must hold “и” once"),
     ("FillIn", "items.0.explanation", "", "no feedback"),
+    ("FillIn", "items.0.options", [], "must hold “и” once"),
+    ("FillIn", "items.0.sentence", "с[blank]р", "needs one gap"),
     ("MarkTheWordsActivity", "correctWords", ["В", "в", "Г"], "is not in the row"),
     ("MarkTheWordsActivity", "correctWords", [], "the key is empty"),
     ("MarkTheWordsActivity", "sound", None, "no recording"),
@@ -162,6 +165,7 @@ KEY_FAULTS = [
     ("CountSyllables", "maxCount", 1, "there is no button 2"),
     ("StressWords", "sounds.0.text", "вода", "exactly one stress"),
     ("StressWords", "sounds.0.text", "вод\u0301а", "on a vowel"),
+    ("StressWords", "sounds.0.text", "\u0301вода\u0301", "exactly one stress"),
     ("Anagram", "items.0.scrambled", "т и к", "do not make the word"),
     ("Anagram", "items.0.scrambled", "к і т", "already stand in the right order"),
     ("Anagram", "items.0.sound", said("кит"), "the recording says “кит”"),
@@ -169,7 +173,7 @@ KEY_FAULTS = [
     ("Order", "correct_order", [0, 1], "already stand in the right order"),
     ("Order", "explanation", "", "no feedback"),
     ("Order", "sounds", {}, "no recording"),
-    ("MatchUpAloud", "pairs.1.right", "yes", "two answers are right"),
+    ("MatchUpAloud", "pairs.1.left", "так", "two answers are right"),
     ("MatchUpAloud", "pairs.1.why", "", "no feedback"),
     ("MatchUpAloud", "sounds", {}, "no recording"),
     ("GroupSort", "groups.Drinks.0.text", "ма́ма", "in two groups"),
@@ -177,6 +181,7 @@ KEY_FAULTS = [
     ("GroupSort", "sounds", {}, "no recording"),
     ("TypeWords", "items.0.sound", said("так"), "the recording says “так”"),
     ("TypeWords", "rows", [["н"]], "the keyboard has no і"),
+    ("TypeWords", "items.0.answers", ["ні?"], "the keyboard has no ?"),
     ("DialogueBox", "exchanges.0.audioUrl", "", "needs a recording"),
     ("WatchAndRepeat", "items.0.video", "https://example.org/", "no video"),
     ("Handwriting", "copy", "тато", "was not traced before"),
@@ -222,15 +227,13 @@ def test_a_lesson_is_found_by_itself(
     [
         ("MarkTheWordsActivity", {"text": "Я бачу дім.", "correctWords": ["дім"]}),
         ("Handwriting", {"copy": None}),
-        (
-            "FillIn",
-            {"items": [{**PARTS["FillIn"]["items"][0], "explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]}]},
-        ),
-        ("FillIn", {"items": [{**PARTS["FillIn"]["items"][0], "sentence": "с[blank]р", "options": []}]}),
+        ("FillIn", {"items": [{**PARTS["FillIn"]["items"][0], "mode": "orthography", "sentence": "с[blank]р",
+                               "explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]}]}),
+        ("MatchUpAloud", {"pairs": [{**pair, "right": "a short word"} for pair in PARTS["MatchUpAloud"]["pairs"]]}),
         ("Anagram", {"items": [{"scrambled": "и ї в К", "answer": "Ки́їв", "sound": said("Ки́їв")}]}),
         ("WatchAndRepeat", {"items": [{"video": "https://youtu.be/hvB3VpcR3ZE?t=3", "letter": "А"}]}),
     ],
-)
+)  # fmt: skip
 def test_what_an_exercise_accepts_passes(
     name: str, changes: dict, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -262,6 +265,13 @@ def test_the_word_list_gives_the_meaning(tmp_path: Path, capsys: pytest.CaptureF
     places = "<ul><li><button>кіт</button> at the end</li></ul>"
     code, out = run(tmp_path, capsys, lesson(parts, letters=ALL_LETTERS, text=places))
     assert (code, "“cat” is “кіт” in the word list" in out) == (1, True), out
+
+
+def test_feedback_the_exercise_does_not_show_is_no_feedback(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: `optionWhy` in a mode of FillIn that ignores it counts as feedback."""
+    item = {**PARTS["FillIn"]["items"][0], "explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]}
+    code, out = run(tmp_path, capsys, lesson({**PARTS, "FillIn": {"englishOnly": True, "items": [item]}}))
+    assert (code, "an answer has no feedback" in out) == (1, True), out
 
 
 def test_a_missing_build_or_lesson_is_an_error(tmp_path: Path) -> None:

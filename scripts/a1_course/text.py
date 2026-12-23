@@ -59,8 +59,9 @@ def text_faults(page: Page, unit: int) -> list[Fault]:
     ]
     for line in page.lines:
         surface = scan_surface_text(line.text, level="a1", include_language_policy=False)["findings"]
-        # “Sorry, I don't understand” is taught in lesson 16.
-        surface = [f for f in surface if f["message"] != "AI apology text"]
+        # “Sorry, I don't understand” is the title of lesson 16. An apology beside its Ukrainian is a translation too.
+        taught = line.text == page.title or line.key == "translationEn" or CYRILLIC.search(line.text)
+        surface = [f for f in surface if not (taught and f["message"] == "AI apology text")]
         faults += [Fault(page.lesson, line.place, f"{f['message']}: “{f['text']}”") for f in surface]
         faults += [Fault(page.lesson, line.place, f.problem) for f in scan_text(line.text, Path("lesson.md")) if f.level == "error"]  # fmt: skip
     return list(dict.fromkeys(faults))

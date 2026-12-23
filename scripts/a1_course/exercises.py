@@ -13,7 +13,8 @@ from scripts.a1_course.page import ACUTE, Component, Exercise, Fault, Page, plai
 from scripts.a1_course.text import ENGLISH_UNTIL_UNIT
 
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
-GAP = re.compile(r"_{3,}|\[blank\]")  # as in FillIn.tsx
+# As in FillIn.tsx: with one of these modes the learner presses a choice and reads its own feedback.
+CHOICE_MODES, GAP, CHOICE_GAP = {"form-choice", "orthography"}, re.compile("_{3,}"), re.compile(r"_{3,}|\[blank\]")
 WORD = re.compile(r"[\w'’ʼ\u0301-]+")  # as in MarkTheWords.tsx
 FEEDBACK = {"optionWhy", "why", "explanation"}
 # Without this property the buttons and the feedback follow the language of the site.
@@ -75,11 +76,15 @@ def _quiz(props: Props, meanings: dict[str, str]) -> Iterator[str]:
 def _fill_in(props: Props, _: dict[str, str]) -> Iterator[str]:
     for item in props["items"]:
         name, options = f"“{item['sentence']}”", item.get("options") or []
-        if options and (options.count(item["answer"]) != 1 or _twice(options)):  # without options the learner types
+        choice = item.get("mode") in CHOICE_MODES
+        parts = (CHOICE_GAP if choice else GAP).split(item["sentence"])
+        if len(parts) != 2:
+            yield f"{name}: needs one gap"
+        if options.count(item["answer"]) != 1 or _twice(options):
             yield f"{name}: the options must hold “{item['answer']}” once and nothing twice"
-        if _heard(item) != (whole := _bare(item["answer"].join(GAP.split(item["sentence"], maxsplit=1)))):
+        if _heard(item) != (whole := _bare(item["answer"].join(parts))):
             yield f"{name}: with the answer it reads “{whole}”, but the recording says “{_heard(item)}”"
-        if not (item.get("explanation") or (options and _explained(item.get("optionWhy"), options))):
+        if not (item.get("explanation") or (choice and _explained(item.get("optionWhy"), options))):
             yield f"{name}: an answer has no feedback"
         yield from _silent(name, item.get("sound"))
 
@@ -117,7 +122,7 @@ def _syllables(props: Props, _: dict[str, str]) -> Iterator[str]:
 def _stress(props: Props, _: dict[str, str]) -> Iterator[str]:
     for sound in props["sounds"]:
         text, stressed = sound["text"], re.findall(f"(.){ACUTE}", sound["text"])
-        if len(stressed) != 1 or not VOWEL.match(stressed[0]) or len(VOWEL.findall(text)) < 2:
+        if text.count(ACUTE) != 1 or not VOWEL.match("".join(stressed)) or len(VOWEL.findall(text)) < 2:
             yield f"“{text}”: needs two or more syllables and exactly one stress, on a vowel"
         yield from _silent(f"“{text}”", sound)
 
@@ -147,9 +152,8 @@ def _order(props: Props, _: dict[str, str]) -> Iterator[str]:
 
 
 def _match(props: Props, _: dict[str, str]) -> Iterator[str]:
-    for side in ("left", "right"):
-        for text in _twice([pair[side] for pair in props["pairs"]]):
-            yield f"“{text}” stands there twice, so two answers are right"
+    for text in _twice([pair["left"] for pair in props["pairs"]]):  # two words may share an answer, such as “she”
+        yield f"“{text}” stands there twice, so two answers are right"
     for pair in props["pairs"]:
         if not pair.get("why"):
             yield f"“{pair['left']}”: no feedback"
@@ -172,7 +176,8 @@ def _type_words(props: Props, _: dict[str, str]) -> Iterator[str]:
         yield from _silent(f"“{item['answers'][0]}”", item.get("sound"))
         if _heard(item) not in [_bare(answer) for answer in item["answers"]]:
             yield f"“{item['answers'][0]}”: the recording says “{_heard(item)}”"
-        if missing := sorted(set(_bare("".join(item["answers"]))) - keys):
+        written = "".join(item["answers"])
+        if missing := sorted({*_bare(written), *("?" if "?" in written else "")} - keys):  # a question needs its mark
             yield f"“{item['answers'][0]}”: the keyboard has no {' '.join(missing)}"
 
 
