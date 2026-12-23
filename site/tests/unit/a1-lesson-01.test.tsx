@@ -63,6 +63,10 @@ describe('A1 lesson 1: what the learner reads and hears', () => {
     expect(strings(lesson).map(plain).filter((text) => /чудово|рада тебе|я теж|а у тебе/.test(text))).toEqual([]);
   });
 
+  test('defect class: the name of the voice beside a question gives the answer away', () => {
+    expect(page).toMatch(/\[data-activity='listening-host'\]\) \[class\*='clipCredit'\] \{ display: none; \}/);
+  });
+
   test('defect class: a picture clue is taught as the meaning of here or there', () => {
     expect(strings(exercises).filter((text) => /(тут|там) is (for )?(next|far)/.test(text))).toEqual([]);
   });
@@ -116,6 +120,8 @@ describe('A1 lesson 1: directions, help and feedback for a beginner', () => {
     site.unmount();
     for (const { text } of item.options) {
       const { container, unmount } = render(<Quiz englishOnly questions={[item]} instruction="Listen and choose." />);
+      fireEvent.click(screen.getByRole('button', { name: 'Activity help' }));
+      expect(container).toHaveTextContent('Select the correct answer');
       expect(cyrillic(container)).toEqual([]);
       fireEvent.click(screen.getByRole('button', { name: text }));
       expect(container.querySelector('[data-activity="quiz-feedback"]')).not.toBeNull();

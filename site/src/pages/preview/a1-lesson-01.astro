@@ -274,11 +274,12 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
   /* A beginner reads new letters here: bigger print and finger-sized buttons than the site default. */
   .a1-lesson [class*='instruction'], .a1-lesson [class*='questionText'] { font-size: 1.05rem; font-style: normal; color: var(--lu-text); }
   .a1-lesson [class*='feedback'] { display: block; font-size: 1rem; }
+  .a1-lesson [class*='explanation'] { opacity: 1; }
   .a1-lesson [class*='activityContent'] button, .a1-lesson .box button { min-height: 44px; min-width: 44px; font-size: 1.05rem; }
   .a1-lesson [class*='markableWord'] { display: inline-grid; place-items: center; min-height: 44px; min-width: 44px; }
   .a1-lesson [class*='PlayBtn'], .a1-lesson [class*='PlayAllBtn'] { min-width: 44px; min-height: 44px; }
-  /* The same three clips are credited in the cards above and at the end of the page. */
-  .a1-lesson [class*='mediaChoice'] [class*='clipCredit'] { display: none; }
+  /* These clips are credited in the cards above and at the end of the page. Beside a question the name of the voice would give the answer away. */
+  .a1-lesson :is([class*='mediaChoice'], [data-activity='listening-host']) [class*='clipCredit'] { display: none; }
   .a1-lesson [class*='dialogueContainer'] { padding: 1rem; border-radius: 12px; }
   .a1-lesson [class*='activityContent'] button:lang(uk), .a1-lesson [class*='markWordsText'] { font-size: 1.4rem; }
 </style>

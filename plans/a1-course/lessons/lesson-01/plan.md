@@ -49,7 +49,7 @@ Greets and answers a greeting; asks and answers a simple question; confirms with
 
 ## Sources
 
-- Forms: all 15 forms checked are in VESUM (мама, тато, тут, там, так, мак, привіт, як, справи, справа, добре and others). Stress: ULIF for справи and добре, stress check for мама, тато, привіт.
+- Forms: all 14 forms checked are in VESUM (мама, тато, тут, там, так, мак, привіт, як, справи, справа, добре, у, мене, все). Stress: ULIF for мама, тато, привіт, справи and добре.
 - Comma in "Так, мама тут.": Правопис 2019, § 158, I.10.
 - The greeting talk is our own: Привіт! Як справи? Добре. Three common phrases, each a whole recording. No publisher's dialogue is shown or played.
 - Meaning of тут and там: СУМ-20 (mirror copy), "у цьому місці" and "у тому місці, у тих місцях"; ULIF has no short meaning for them.
