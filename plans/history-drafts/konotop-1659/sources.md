@@ -1,34 +1,66 @@
 # Konotop, 1659 · guide to the sources
 
-The numbers refer to the margins of the [lesson](draft.md). Page numbers below are printed ones. The links into PDFs use the viewer’s page count. The [dossier](dossier.md) also preserves leads for scenes left out.
+The note numbers are those in the margins of the [lesson](draft.md), second edition. Page numbers are the printed ones. The links into PDFs use the viewer's page count. The [dossier](dossier.md) keeps leads for scenes that were left out.
 
-## Three voices and an archive record
+No Russian work was used directly. Bulvinskyi and Horobets, both of the Institute of History in Kyiv, quote Muscovite records of 1659. The lesson names those records through them. No encyclopedia written by volunteers and no dictionary of the Soviet period was used.
 
-1. **The hetman to Andrzej Potocki** · notes 1–2, 8, 11, 15–17, 19–20, 22, 28 and the timeline. [Юрій Мицик, *Листи гетьмана Виговського*][my], in *Конотопська битва 1659 року*, Kyiv, 1996, republished by Vox Populi on 21 July 2014. Scroll past the editor’s introduction to the letter dated 11 July in camp. Mytsyk identifies his own translation of a Polish copy. The copyist’s subscription says 1 July. These dates coincide if the copyist used the Julian calendar and the editor the Gregorian. The writer’s date for the crossing, 29 June old style, is a third piece of evidence. The German printing discussed in the introduction has a separate transmission history. All four excerpts from the letter follow Mytsyk’s Ukrainian text.
-2. **The chronicler** · notes 3, 6, 9, 12, 15, 20–21 and 27. [*Літопис Самовидця*, «Року 1659»][sam], ed. Я. І. Дзира, Kyiv, 1971, pp. 79–80. The Ukrainian Wikisource transcription preserves the sequence of the ditch, reciprocal pledges, attack from behind and the fates of the princes. The story paraphrases this passage. The narrator’s name alone cannot establish that he witnessed each episode.
-3. **News from the camp** · notes 2–3, 10, 16–18, 22–24, 27 and the timeline. [*Вістовий лист*][av], Bili Berehy near Putyvl, 23 July. Read the entries for 4, 8, 9, 10–11, 12 and 12–16 July in the Ukrainian edition transcribed on Wikisource. The publication note cites *Кур’єр Кривбасу*, 1995, no. 43/44, pp. 33–34, and AGAD, Radziwiłł archive, II, supplement 567, pp. 1–2. The editor questions the manuscript’s status as an original. The four short extracts keep the publication’s wording, including its place name. The report names a captain twice and leaves two servants unnamed.
-4. **Archival comparison** · note 10. [ЦДІАК України, ф. 2236, оп. 4, спр. 9][ar], 23 July 1659. The catalogue describes a four-leaf Polish copy concerning the victory and retreat. Only the description was checked. The identity of this copy with the manuscript used by the printed edition remains open.
+## People who were there
 
-## Why the arrows and the figures differ
+1. **The hetman to Andrzej Potocki** · notes 1–2, 20, 27, 31–32, 35–38, 40, 42, 54. [Юрій Мицик, *Листи гетьмана Виговського*][my], in *Конотопська битва 1659 року*, Kyiv, 1996, republished by Vox Populi in 2014. Mytsyk translated a Polish copy. The copyist's date is 1 July, the editor's heading says 11 July. All quotations from the letter follow his Ukrainian text. The writer dates the crossing to 29 June, a day later than other sources.
+2. **News from the camp** · notes 25, 37, 43–45. [*Вістовий лист*][av], Bili Berehy near Putyvl, 23 July new style, read in the Ukrainian edition on Wikisource (source: *Кур'єр Кривбасу*, 1995, no. 43/44; AGAD, Radziwiłł archive, II, supplement 567). A Polish nobleman in the hetman's army. He names the captain and leaves the servants unnamed. A [Polish copy in Kyiv][ar], ЦДІАК, ф. 2236, оп. 4, спр. 9, four leaves, is known here only from the catalogue.
+3. **Hulianytskyi's letter of 14 June, the people questioned in Putyvl on 17 June, Liubavskyi's letter of 6 June, the envoys from the Don, the interpreter Frolov, Trubetskoi's reports** · notes 8–10, 13–19, 22, 25, 29–30, 34, 41, 45, 53. All through [Bulvinskyi's study][bu], who quotes them with archive numbers. We have not seen the archive files. Liubavskyi's words are given in the study in their old wording. The Ukrainian rendering in the lesson is ours, and the notes say so.
 
-- [Віктор Горобець, *Конотопська битва 1659*][ei], *Енциклопедія історії України*, vol. 5, 2008, online revision 2025. Notes 2–3, 13, 29, 31 and the timeline use the revision for the opposing forces, dates, pursuit and dam narrative. It supplies no casualty total.
-- [Горобець, *Історія Криму в запитаннях та відповідях*][c162], Kyiv, 2015. Notes 9, 11–13, 26–27 and 31. Follow the khan’s departure on p. 162, the [route and marsh on p. 163][c163] and the [estimate on p. 164][c164]. About 5,000 combines dead and wounded. The diagram places the khan’s force to the east as described on p. 163. Its arrow across the river also draws on Bulvinskyi, p. 463, and the chronicler. [Іван Лисий’s map][map], reproduced by the [Український інститут національної пам’яті][ui], shows the relation of town, crossing and movements. The institute’s account also supplies political context for note 4.
-- [Андрій Бульвінський, *Конотопська битва 1659 р. в контексті українсько-російських відносин за гетьманування І. Виговського*][bu], 2010. Notes 5–9, 12, 14–16, 18, 20, 26–28 and 31. See pp. 448 and 451 for the encirclement and assault, [457–458][b457] for water, provisions, the plea for relief and the oath, [463–465][b463] for a different reconstruction of the crossing and a critique of the dam story, [467–470][b467] for the loss categories and the [author’s estimate][b470] of 10,000–15,000, [473–474][b473] for the wagons and [476][b476] for the khan’s message. Hulianytskyi’s letter and the khan’s message reach us through this study.
-- [Ганна Хлібовська, Марія Крижановська, Оксана Наумчук, *Історія України*, grade 8][h], Aston, 2025, pp. 154–155, PDF spread 78. Notes 2, 4, 25, 29 and the timeline. The phrase about 40,000 deaths occurs on the left page. [Ігор Щупак et al., *Історія України*, grade 8][s], Orion, 2025, pp. 150–151, PDF pp. 152–153. Notes 25 and 29. The upper bound of 30,000 concerns losses. [The next page][s1] follows the change of hetman. Both texts document what readers encounter at school. Neither supplies a roll of deaths.
-- [Conversation with Олексій Сокирко][rs], Радіо Свобода, 7 July 2019. Note 29 uses the historian’s explanation of the political division that survived the victory.
+## People who wrote later
 
-## Ground and commemoration
+4. **[*Літопис Самовидця*][sam]**, «Року 1659» · notes 12, 23, 29, 33, 40–41, 45, 57. A chronicler of the time. Where he stood in 1659 is not known. The sentence «хану домовлял» is read as "reproached the khan": see [the fact check](fact-check.md).
+5. **[Самійло Величко][vel]**, eighteenth century · notes 41, 57. The source of the spit.
 
-- [Г. М. Василенко, *Конотоп*][es], *Енциклопедія сучасної України*, 2014. Note 30 compares the horse legend with the name recorded in 1638. The legend itself gives no battle date.
-- [Олег Корнієнко, *Конотопська битва 1659 р.: історія та сьогодення*][ko], Сумський історичний, 7 July 2013. Notes 3, 12 and 31–33. Read the description of the crossing and the mound alongside conclusion 3. The account documents a cross and a local tradition. The graves remained unidentified in that study.
-- [Конотопська районна рада, commemoration report][mem], 5 July 2024. Note 33 follows the flowers to the cross, the sabres and the chapel. [*Вісник Національного банку України*][coin], August 2009, p. 46. Note 34 follows the description and images of both faces of the silver ten-hryvnia coin.
+## Historians
 
-## Reading aids
+- [Андрій Бульвінський, *Конотопська битва 1659 р. в контексті українсько-російських відносин за гетьманування І. Виговського*][bu], 2010, pp. 447–480. The backbone of the lesson: arrival and strength (448–450), assault (451–452), Borzna (452–453), Liubavskyi and Frolov (454), the tsar's order on captives (455), battery (456), hunger (457), oath and garments (458–459), camp at Tynytsia and the crossing (460–465), losses (466–470), withdrawal (473–474), Moscow (474–475, 479–480), the khan's message (476), the hetman's argument (477), raid and exchange (478–479).
+- [Віктор Горобець, *Історія Криму в запитаннях та відповідях*][c162], Kyiv, 2015, pp. 161–164. The khan's march, the feigned retreat, the lower count of losses.
+- *Енциклопедія історії України*: [the battle][ei], [Bezpalyi][bez], [Mehmed IV Geray][khan], [Nemyrych][nem], [Tsytsiura][tsy], [Vyhovskyi][vyh], [the Pereiaslav Articles of 1659][per].
+- [Олег Корнієнко, *Конотопська битва 1659 р.: історія та сьогодення*][ko], 2013. The town and its people, the crossing, the mound.
+- [Олексій Сокирко in conversation with Radio Svoboda][rs], 2019. Why the victory did not hold the hetman.
+- [Український інститут національної пам'яті][ui] and [Іван Лисий's map][map].
+- Two schoolbooks of 2025 for grade 8: [Хлібовська et al., pp. 154–155][h] and [Щупак et al., p. 151][s1]. They show what learners read. They are no evidence for the number of dead.
 
-The five links reproduce СУМ-20 entries on Slovnyk.me. The definitions in the lesson paraphrase the applicable senses. [посланець][wm] · [облога][wo] · [вилазка][wv] · [переправа][wp] · [обоз][wz]. The [checking record](fact-check.md) gives the stress evidence separately.
+## Places and memory
+
+[Енциклопедія сучасної України on Konotop][es] · [district council, 5 July 2024][mem] · [*Вісник Національного банку України*, August 2009, p. 46][coin].
+
+## The world in the same year
+
+| Event | Source | Calendar |
+| --- | --- | --- |
+| Assault on Copenhagen | [Lex, the Danish encyclopedia][w-cph], S. Olden-Jørgensen | Night of 10–11 February in Denmark, which used the old calendar until 1700. The lesson gives 21 February new style and names the Danish date. |
+| Huygens sends out *Systema Saturnium* | [His works, vol. 15][w-huy] | 28 July new style |
+| Zheng Chenggong before Nanjing | [Routledge chapter][w-nan]. Its opening is open to read, the rest is not. The date of 24 August comes from search results that agree. | New style |
+| Peace of the Pyrenees | [J. Black in *Europe, 1450 to 1789*][w-pyr] | 7 November new style |
+| Velázquez, *Infanta Margarita in a Blue Dress* | [Kunsthistorisches Museum, Vienna][w-vel] | The year only |
+
+## Pictures
+
+| File | Author and licence | What we did |
+| --- | --- | --- |
+| `vyhovskyi.jpg` | Drawing from Velychko's chronicle in Hrushevskyi's history, 1921, [public domain][p-vyh] | Cropped, scaled |
+| `plan.jpg` | ZomBear, [CC BY-SA 4.0][p-plan] | Part of the plan, scaled |
+| `yezuch.jpg` | Dmytro Petishkin, 2011, [CC BY 4.0][p-yez] | Scaled |
+| `karach.jpg` | AGAD, Warsaw, [public domain][p-karach] | Scaled |
+| `beauplan.jpg` | Beauplan's map, detail by Gzhegozh, [CC BY-SA 4.0][p-beau] | Nothing |
+| `yurii.jpg` | Unknown painter, [public domain][p-yur] | Scaled |
+| `coin.jpg` | National Bank of Ukraine, 2009, [public domain][p-coin] | Nothing |
+| `horse.jpg` | IgorTurzh, 2011, [free use with the author's name][p-horse] | Scaled |
+| `sabres.jpg` | SNCH, 2020, [CC BY-SA 4.0][p-sab] | Scaled |
+| `stone.jpg` | Kiyanka, 2018, [CC BY-SA 4.0][p-stone] | Scaled |
+| `map.svg` | Our drawing. Coast and rivers of the large map: [Natural Earth][ne], public domain. Rivers and villages near Konotop: [OpenStreetMap contributors][osm], ODbL | The rivers have their modern course. Pusta Torhovytsia is placed seven kilometres east of the crossing, as Bulvinskyi (p. 463) and Horobets (p. 163) say. The place on the Seim is only a sign. |
+
+## Dictionaries
+
+Stress and forms: ULIF and VESUM. Meanings: СУМ-20 on Slovnyk.me for послане́ць, ге́тьман, воєво́да, обло́га, ви́лазка, літопи́сець, поло́н, мурза́, прися́га, перепра́ва, морти́ра, обо́з, ви́куп, булава́. The Great Explanatory Dictionary (ВТС) on Slovnyk.me for ядро́, шля́хта, жо́рно, язи́к, старши́на, де́рвіш, уро́чище, драгу́н, челя́дник. Міща́ни in Konotop: [Корнієнко][ko]. The definitions in the lesson put the fitting sense into plain words.
 
 <details>
-<summary>Source copies consulted on 23 December 2026 · SHA-256</summary>
+<summary>Copies used for the first text, 23 December 2026 · SHA-256</summary>
 
 These fingerprints identify the fetched HTML, PDF or JPEG. A change to a site’s navigation may change its digest. Both Wikisource sections share one page.
 
@@ -58,32 +90,42 @@ These fingerprints identify the fetched HTML, PDF or JPEG. A change to a site’
 </details>
 
 [my]: <https://sites.google.com/vox-populi.com.ua/vox-populi-history/%D1%96%D1%81%D1%82%D0%BE%D1%80%D1%96%D1%8F/%D0%B2%D0%B8%D0%B7%D0%B2%D0%BE%D0%BB%D1%8C%D0%BD%D1%96-%D0%B7%D0%BC%D0%B0%D0%B3%D0%B0%D0%BD%D0%BD%D1%8F/%D0%BB%D0%B8%D1%81%D1%82%D0%B8-%D0%B3%D0%B5%D1%82%D1%8C%D0%BC%D0%B0%D0%BD%D0%B0-%D0%B2%D0%B8%D0%B3%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE-%D0%B0%D0%B2%D1%82%D0%BE%D1%80-%D0%BC%D0%B8%D1%86%D0%B8%D0%BA-%D1%8E%D1%80%D1%96%D0%B9>
-[sam]: <https://uk.wikisource.org/wiki/Конотопська_битва#Літопис_Самовидця_%5B1%5D>
 [av]: <https://uk.wikisource.org/wiki/Конотопська_битва#Вістовий_лист_(“авізи”)_про_перемогу_під_Конотопом>
 [ar]: <https://archium.cdiak.archives.gov.ua/files/831/>
-[ei]: <https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIu&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Konotopska_Bitva_1659&Z21ID=>
-[c162]: <https://history.org.ua/LiberUA/978-966-00-1451-0/978-966-00-1451-0.pdf#page=162>
-[c163]: <https://history.org.ua/LiberUA/978-966-00-1451-0/978-966-00-1451-0.pdf#page=163>
-[c164]: <https://history.org.ua/LiberUA/978-966-00-1451-0/978-966-00-1451-0.pdf#page=164>
-[map]: <https://uinp.gov.ua/storage/app/public/uploads/2019-07-08/20/FBA1562605277ZUw.jpeg>
-[ui]: <https://uinp.gov.ua/istorychnyy-kalendar/lypen/7/1659-bytva-pid-konotopom>
 [bu]: <https://history.org.ua/LiberUA/978-966-02-5552-4/26.pdf>
-[b457]: <https://history.org.ua/LiberUA/978-966-02-5552-4/26.pdf#page=11>
-[b463]: <https://history.org.ua/LiberUA/978-966-02-5552-4/26.pdf#page=17>
-[b467]: <https://history.org.ua/LiberUA/978-966-02-5552-4/26.pdf#page=21>
-[b470]: <https://history.org.ua/LiberUA/978-966-02-5552-4/26.pdf#page=24>
-[b473]: <https://history.org.ua/LiberUA/978-966-02-5552-4/26.pdf#page=27>
-[b476]: <https://history.org.ua/LiberUA/978-966-02-5552-4/26.pdf#page=30>
-[h]: <https://supershkola.com/uploads/public_files/2025-09/istoriia-ukrainy-khlibovska-8-klas.pdf#page=78>
-[s]: <https://znayshov.com/FR/47489/istor_ukr_8_Shupak_2025.pdf#page=152>
-[s1]: <https://znayshov.com/FR/47489/istor_ukr_8_Shupak_2025.pdf#page=153>
-[rs]: <https://www.radiosvoboda.org/a/30040671.html>
-[es]: <https://esu.com.ua/article-1453>
+[sam]: <https://uk.wikisource.org/wiki/Конотопська_битва#Літопис_Самовидця_%5B1%5D>
+[vel]: <https://uk.wikisource.org/wiki/Конотопська_битва#Літопис_Самійла_Величка_%5B8%5D>
+[c162]: <https://history.org.ua/LiberUA/978-966-00-1451-0/978-966-00-1451-0.pdf#page=162>
+[ei]: <https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIu&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Konotopska_Bitva_1659&Z21ID=>
+[bez]: <https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&Z21ID=&S21STR=Bezpalyj_I>
+[khan]: <https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&Z21ID=&S21STR=Megmed_G_Sofu>
+[nem]: <https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&Z21ID=&S21STR=Nemyrych_Y>
+[tsy]: <https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&Z21ID=&S21STR=Tsytsiura_T>
+[vyh]: <https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&Z21ID=&S21STR=Vyhovskyj_I>
+[per]: <https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&Z21ID=&S21STR=Pereiaslavski_statti_1659>
 [ko]: <https://history.sumy.ua/research/article/konotopskabytva1659ristoriiatasohodennia/>
+[rs]: <https://www.radiosvoboda.org/a/30040671.html>
+[ui]: <https://uinp.gov.ua/istorychnyy-kalendar/lypen/7/1659-bytva-pid-konotopom>
+[map]: <https://uinp.gov.ua/storage/app/public/uploads/2019-07-08/20/FBA1562605277ZUw.jpeg>
+[h]: <https://supershkola.com/uploads/public_files/2025-09/istoriia-ukrainy-khlibovska-8-klas.pdf#page=78>
+[s1]: <https://znayshov.com/FR/47489/istor_ukr_8_Shupak_2025.pdf#page=153>
+[es]: <https://esu.com.ua/article-1453>
 [mem]: <https://konotoprairada.gov.ua/2024/07/05/%D1%86%D0%B8%D0%BC%D0%B8-%D0%B4%D0%BD%D1%8F%D0%BC%D0%B8-%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0-%D0%B2%D1%96%D0%B4%D0%B7%D0%BD%D0%B0%D1%87%D0%B0%D1%94-365-%D1%83-%D1%80%D1%96%D1%87%D0%BD%D0%B8/>
 [coin]: <https://visnyk.bank.gov.ua/archive/2009/8.pdf#page=46>
-[wm]: <https://slovnyk.me/dict/newsum/%D0%BF%D0%BE%D1%81%D0%BB%D0%B0%D0%BD%D0%B5%D1%86%D1%8C>
-[wo]: <https://slovnyk.me/dict/newsum/%D0%BE%D0%B1%D0%BB%D0%BE%D0%B3%D0%B0>
-[wv]: <https://slovnyk.me/dict/newsum/%D0%B2%D0%B8%D0%BB%D0%B0%D0%B7%D0%BA%D0%B0>
-[wp]: <https://slovnyk.me/dict/newsum/%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D1%80%D0%B0%D0%B2%D0%B0>
-[wz]: <https://slovnyk.me/dict/newsum/%D0%BE%D0%B1%D0%BE%D0%B7>
+[w-cph]: <https://lex.dk/Stormen_p%C3%A5_K%C3%B8benhavn>
+[w-huy]: <https://www.dbnl.org/tekst/huyg003oeuv15_01/huyg003oeuv15_01_0019.php>
+[w-nan]: <https://www.taylorfrancis.com/books/9780203878781/chapters/10.4324/9780203878781-12>
+[w-pyr]: <https://www.encyclopedia.com/history/modern-europe/treaties-and-alliances/peace-pyrenees>
+[w-vel]: <https://www.khm.at/en/artworks/infanta-margarita-in-a-blue-dress-2027>
+[p-vyh]: <https://commons.wikimedia.org/wiki/File:%D0%86%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B0_%D1%96%D1%81%D1%82%D0%BE%D1%80%D1%96%D1%8F_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8_263.jpg>
+[p-plan]: <https://commons.wikimedia.org/wiki/File:Plan_of_Konotop%2C_late_XVII_-_early_XVIII_%28uk%29.svg>
+[p-yez]: <https://commons.wikimedia.org/wiki/File:Yezuch_01.jpg>
+[p-karach]: <https://commons.wikimedia.org/wiki/File:Karas_Bey_letter_to_Ivan_Vyhovsky.jpg>
+[p-beau]: <https://commons.wikimedia.org/wiki/File:Konotop_on_the_map_of_Beauplan.jpg>
+[p-yur]: <https://commons.wikimedia.org/wiki/File:Koza%C5%A1ki_general_Jurij_Hmelnicki.jpg>
+[p-coin]: <https://commons.wikimedia.org/wiki/File:Konotop_coin.jpg>
+[p-horse]: <https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D1%83%D0%BB%D1%8C%D0%BF%D1%82%D1%83%D1%80%D0%B0_%D0%9A%D0%BE%D0%BD%D1%8F_%D0%BD%D0%B0_%D0%B2%D1%83%D0%BB_%D0%91%D1%80._%D0%A0%D0%B0%D0%B4%D1%87%D0%B5%D0%BD%D0%BA%D1%96%D0%B2_%D1%83_%D0%9A%D0%BE%D0%BD%D0%BE%D1%82%D0%BE%D0%BF%D1%96.jpg>
+[p-sab]: <https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BB%D0%B5_%D0%B1%D0%B8%D1%82%D0%B2%D0%B8_%D0%BC%D1%96%D0%B6_%D0%BA%D0%BE%D0%B7%D0%B0%D1%86%D1%8C%D0%BA%D0%B8%D0%BC%D0%B8_%D0%B2%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B0%D0%BC%D0%B8_%D0%BD%D0%B0_%D1%87%D0%BE%D0%BB%D1%96_%D0%92%D0%B8%D0%B3%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%BC_%D1%96_%D1%86%D0%B0%D1%80%D1%81%D1%8C%D0%BA%D0%BE%D1%8E_%D0%B0%D1%80%D0%BC%D1%96%D1%94%D1%8E_2.jpg>
+[p-stone]: <https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%BD%D0%B0%D0%BA_%D0%BD%D0%B0_%D1%87%D0%B5%D1%81%D1%82%D1%8C_%D0%B3%D0%B5%D1%80%D0%BE%D1%97%D1%87%D0%BD%D0%BE%D1%97_%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%B8_%D0%9A%D0%BE%D0%BD%D0%BE%D1%82%D0%BE%D0%BF%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D1%84%D0%BE%D1%80%D1%82%D0%B5%D1%86%D1%96_1695_%D1%80%D0%BE%D0%BA%D1%83%2C_%D0%9A%D0%BE%D0%BD%D0%BE%D1%82%D0%BE%D0%BF_01.jpg>
+[ne]: <https://www.naturalearthdata.com/>
+[osm]: <https://www.openstreetmap.org/copyright>

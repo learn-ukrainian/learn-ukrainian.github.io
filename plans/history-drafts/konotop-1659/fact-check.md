@@ -1,8 +1,57 @@
 # Konotop, 1659 · fact check
 
+The first part belongs to the second edition of the [lesson](draft.md), with 62 numbered notes. It is the second editor's own check. The independent Ukrainian review comes after it and is not replaced by it. The second part keeps the record of Astra's first text, whose note numbers are different.
+
+## Second edition
+
+### How it was checked
+
+- Every sentence with a fact was written from the page named in its note. The figures were searched for once more by script in the saved text of the study: 514, 2,594, 386, 4,761, 66, 30, 25.5 thousand, 5 thousand, 400, 22 versts, 7 km and the rest are there in the meaning that the lesson gives them.
+- Every quotation in guillemets was compared by script with the saved sources, letters only. All agree, except the two that are not verbatim by design: Liubavskyi's words are our translation, and notes 13–14 say so. The schoolbook's «сорок тисяч загинуло» was read in the Sources record of p. 154.
+- All links answered on 23 December 2026. Slovnyk.me limits fast requests, so its pages were opened one by one.
+- `check_text` (VESUM, shadow, UA-GEC) ran over the story except one stretch where the service broke off. The less common forms of that stretch, «Чужі й свої полонені» to «Хто приїхав до Переяслава», were checked with `verify_words`. Forms not in VESUM: names, «Самовидець» as a name, the river Куколка. No Russianism was confirmed. «На виручку» in the sense of rescue is good Ukrainian by Антоненко-Давидович, p. 73. `check_lesson_text.py`: no errors, no warnings.
+
+### By section
+
+| Section | Notes | Evidence and limits |
+| --- | --- | --- |
+| Opening, «Хто з ким» | 1–4 | Letter, first sentence and the passage on the horse. The army at the crossing was beaten, the camp held out. |
+| «Сіли на смерть» | 5–10 | Pp. 448–452. Contemporary numbers for the army run from 30,000 to 200,000, Bulvinskyi's own count is about 70,000 and 7,000 Cossacks, Horobets gives 32,000–100,000. |
+| Куди поділася земля з рову | 11–12 | Chronicle and p. 457. No quantity is known. |
+| Жорно за три рублі | 13–15 | Pp. 452–455. That a hryvnia was ten kopecks makes the price about thirty times higher. This is our arithmetic. |
+| Дванадцять днів | 16–19 | P. 457. The date of the agreement is not given, only that people spoke of it on 17 June. |
+| Хто на кого чекав | 20–27 | 30,000–40,000 is Horobets's estimate. How long the oath was to hold is told differently. The report says white garments, Frolov says garments for the hetman and twelve colonels. |
+| За переправою | 28–34 | The two reconstructions are named with their authors. Both have the blow from behind. |
+| Вози | 35–39 | Letter and pp. 473–476. The night attack was on the night before 30 June. |
+| Три розповіді про одну смерть | 40–42 | The three stories stand in the order of their writers. That the spit is the youngest follows from Velychko's date. |
+| Ім'я капітана | 43–46 | The table keeps the group that each source counts. |
+| Чужі й свої полонені | 47–49 | Pp. 474–475, 478–480. |
+| Хто приїхав до Переяслава | 50–53 | Encyclopedia entries and p. 477. |
+| Кінь на монеті | 54–55 | Mytsyk's introduction and the bank's bulletin. |
+| Map, timeline, myth, legends, places | 56–62 | See [sources.md](sources.md) for the calendars and for what is approximate on the map. |
+
+### Least certain
+
+1. **Is the chained Sylka the colonel from the march on Borzna?** We think so. No source says it. The lesson says «мабуть».
+2. **How many died, and was the retreat a trick?** Unsettled among historians. The lesson gives the range with names and both reconstructions.
+3. **What did Pozharskyi do before the khan?** The chronicle has «хану домовлял». Hrinchenko's dictionary records «домовляти» with the dative as "to reproach", and so the lesson says «дорікав ханові». Another reading, "spoke to the end", would leave the reason for the execution open.
+4. **Pusta Torhovytsia on the map.** The distance and the direction are in two studies, the exact place is not.
+5. **The date of Karach-bey's letter.** Unknown to us. The caption gives none.
+6. **24 August at Nanjing.** Only from search results that agree with one another. The chapter itself could not be read.
+
+### Pronunciation
+
+Astra left 49 forms open. They stand in running text without a printed stress, so the lesson does not need them settled, and most of them are no longer in it. Only the 24 word cards print a stress. All 24 agree with `verify_stresses` on ULIF: послане́ць, ядро́, ге́тьман, воєво́да, шля́хта, обло́га, ви́лазка, літопи́сець, жо́рно, язи́к, поло́н, старши́на, міща́ни, де́рвіш, мурза́, прися́га, перепра́ва, уро́чище, драгу́н, морти́ра, обо́з, ви́куп, челя́дник, булава́. The card for старши́на, the officers as a body, names the other word, старшина́, a rank.
+
+### The page
+
+Opened in Chrome at 390 and 1440 px. All 10 pictures load, nothing is wider than the window, all 25 word links open their card inside the window, all 13 stops show their pin, the map follows all 13 stops while the reader scrolls, no console message, no request to another server.
+
+## Record of the first text
+
 The unit of review is the [Ukrainian draft](draft.md), including the margins, two maps, nine timeline entries, five word cards and the premises of the three questions. The numbers below correspond to its 34 source notes. See the [source guide](sources.md) for editions, page links and fingerprints. The [dossier](dossier.md) separates the author’s sample from the research supplied by GPT-6.2 Sol.
 
-## Round 1 · corrections requested
+### Round 1 · corrections requested
 
 Gemini 4 Neon High checked each sentence on 23 December 2026 against the source extracts and Ivan Lysyi’s map. The first draft had SHA-256 `f57667b05de18447a556ed5e49a089a0f6871e1530789f6c1f432be22702006e`. The table records the seven findings and how GPT-6.3 Astra revised the text.
 
@@ -18,7 +67,7 @@ Gemini 4 Neon High checked each sentence on 23 December 2026 against the source 
 
 The checker also requested more precise references for the princes’ names, the interrogation of people who left the town, the pledges and the diagram. The revision identifies Vyhovskyi’s account of the encounter, leaves the unnamed retainers’ jobs open, narrows the comparison to the two scholarly estimates and avoids assuming a burial. The second evidence packet added the bank page as an image, the textbook title and byline pages, and extracts with viewer page numbers. The lesson cites Bulvinskyi’s account on p. 457. Its underlying deposition and letter have not been independently collated.
 
-## Round 2 · revised text
+### Round 2 · revised text
 
 Gemini 4 Neon High rechecked all the sentences, captions, notes, questions and word cards on draft `118c805d7dfefba2466de363339144f7c1cbb3e5424a57e7f16342fe98bdd691`. All seven findings were resolved. The checker inspected the published map and the image of the coin page. The following is the author’s summary of the checks, including where the narrative draws an inference.
 
@@ -63,13 +112,13 @@ Gemini 4 Neon High rechecked all the sentences, captions, notes, questions and w
 
 **Questions.** Each begins with an exact extract, respectively from the letter, the 12 July entry and Khlibovska p. 154. The questions invite interpretation and a choice of map detail.
 
-## Round 3 · three lines and one page
+### Round 3 · three lines and one page
 
 The second check suggested three further refinements. The manuscript now links the prince’s title to the chronicle in note 2, uses the marshy tract of Horobets’s account in paragraph 13 and says “lost” in paragraph 23. The 12 July report leaves the precise fates of the Cossack officers open. No other line of the lesson changed. The author extracted PDF page 78 of Khlibovska et al. directly and verified that it contains printed pages 154–155 and the quoted words on the left.
 
 Gemini 4 Neon High compared the two drafts, confirmed the only changes were lines 19, 81 and 127 and verified all four items against the passages. The final draft has SHA-256 `1414dc37cdddd05ce8b475606f9fb5bfb05337fcda5ab50df8c8bfdaf7685b57`. No factual finding remains open. The studies’ archival footnotes and the uninspected Kyiv copy are outside this conclusion.
 
-## Checks by the author
+### Checks by the author
 
 **Quotations.** All 14 occurrences in guillemets, including three repeated in the questions, matched the cited texts after collapsing whitespace. The 11 distinct strings comprise four from Mytsyk’s translation, four from the news report, one from each schoolbook and the monument name from the district council. The spelling in the 8 July report stays in the quotation. It does not silently replace the place named in the letter.
 

@@ -1,6 +1,6 @@
 # Konotop, 1659 · research dossier
 
-GPT-6.2 Sol gathered these 29 scenes for [the lesson](draft.md). GPT-6.3 Astra edited the field notes, checked the sample below and added the 2010 study and a second edition of the letter. Scene numbers carry through to [the selection](scenes.md). The working label is E06. The [earlier table of contents](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/d339d2344a425c8bc287313c6725115eeb0446c0/plans/history-and-biographies-v2/eras.md#l5-11) placed Konotop at 5.11.
+GPT-6.2 Sol gathered these 29 scenes for [the lesson](draft.md). GPT-6.3 Astra edited the field notes, checked the sample below and added the 2010 study and a second edition of the letter. Claude Opus 5.6 added scenes 30–45. Scene numbers carry through to [the selection](scenes.md). The working label is E06. The [earlier table of contents](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/d339d2344a425c8bc287313c6725115eeb0446c0/plans/history-and-biographies-v2/eras.md#l5-11) placed Konotop at 5.11.
 
 ## Time and ground
 
@@ -69,6 +69,32 @@ Keep Konotop, the crossing near Sosnivka and the later crossings on the Seim dis
 28. **The sabres, a chapel and a village lesson — commemoration.** A 2013 report documents a remembrance service and a history lesson at the village museum in Shapovalivka. In 2024 the district council recorded flowers at the sabres on the way into the village and at the chapel in its centre. These reports document public memory. [*Голос України*, «Урок історії під Конотопом», 10 July 2013][lesson] · [District council, 5 July 2024][council]
 
 29. **A victory small enough to hold — commemoration.** The National Bank’s 2009 silver ten-hryvnia coin shows a mounted Vyhovskyi and stylized Konotop defences. Its other face includes a bandura. It makes a concrete closing object if the story returns to how the battle was remembered. [*Вісник НБУ*, August 2009, p. 46, official issue notice][coin]
+
+## Added for the second edition
+
+Claude Opus 5.6 read Bulvinskyi's study of 2010 as a whole (pp. 447–480), Horobets, pp. 161–164, the letter and the news report again, and six more entries of the *Енциклопедія історії України*. The labels are those above. The decisions are in [scenes.md](scenes.md).
+
+| No. | What the source says | Kind of evidence | Where |
+| --- | --- | --- | --- |
+| 30 | The assault of 29 April lasts five and a half hours. 514 dead, 2,594 wounded, 386 maimed. Trubetskoi reports 60,000 defenders who kept quiet, after captives had spoken of 4,000. | Muscovite records through Bulvinskyi, who calls the report a falsification | pp. 451–452 |
+| 31 | The Cossacks answer the call to surrender from the walls: «що де вони сіли на смерть». | The same | p. 451 |
+| 32 | Sydir Liubavskyi to his brother, 6 June: nobody like Hulianytskyi, no sign of the horde, supplies eaten, a hand mill for three roubles. | Private letter through Bulvinskyi | p. 454 |
+| 33 | Romodanovskyi marches on Borzna on 12 May with Cossacks of Bezpalyi, among them Colonel Sylka. The town is stormed and burned, women and children are taken. On 28 May the tsar lets soldiers keep captives. | The commanders' own reports | pp. 452–453, 455 |
+| 34 | 6 August, river Seim: 66 Muscovite soldiers for 30 people from Borzna. Most of the others were taken to Muscovite towns, where relatives looked for them. | Records through Bulvinskyi | p. 479 |
+| 35 | Terentii Frolov, interpreter of the embassy in Crimea, is taken along by the khan. He later describes the oath, garments for the hetman and twelve colonels, and the execution. | Statement in Moscow | pp. 454, 458–459, 470 |
+| 36 | Don Cossacks sent by Trubetskoi are in the hetman's camp during the battle and report his words before and after it. | Statement in Moscow | pp. 458, 462, 466 |
+| 37 | On 27 June both sides look for a captive who can talk. Trubetskoi admits that he did not know who stood across the river. | Report and *Samovydets* | pp. 460, 463 |
+| 38 | Colonel Mykola Bowman holds the ring of wagons. A German poem makes him the hero of Konotop. | Record and poem | p. 474 |
+| 39 | In Moscow the Swedish envoys may not leave their residence. In August a rampart is built. | Diary of a Swedish diplomat | pp. 474–475, 479–480 |
+| 40 | From 26 July 20,000 Tatars and 10,000 Cossacks raid Muscovite districts: about 25,500 captives, about 5,000 farmsteads burned. | Muscovite summary | pp. 478–479 |
+| 41 | Yurii Nemyrych studied in Leiden, Oxford, Cambridge and at the Sorbonne, was probably the author of the Hadiach idea and was killed near Nizhyn at the end of the summer. | Encyclopedia | EIU, Nemyrych |
+| 42–43 | Tymish Tsytsiura fights for Vyhovskyi at Konotop, turns against him in August, receives Trubetskoi in Pereiaslav, and is last recorded in 1671 as a prisoner in Tomsk. | Encyclopedia | EIU, Tsytsiura |
+| 44 | Vyhovskyi's envoys: the tsar did not take the Cossacks by the sabre, they swore of their own will. | Record of talks | p. 477 |
+| 45 | Mytsyk found the German printing of the letter in 1979. | Editor's introduction | [Mytsyk][my] |
+
+**Sylka, one man or two.** The letter to Potocki has a Cossack Sylka, defender of Zinkiv, captured in June and chained to a gun. Bulvinskyi, p. 452, has Colonel I. Sylka with Bezpalyi's Cossacks on the way to Borzna in May. Name and side agree. No source joins them, so the lesson says «мабуть» and the note calls it our assumption.
+
+**The letter of Karach-bey.** The picture on the page is a letter of this mirza to Vyhovskyi in the Warsaw archive. Its description gives no date that we could confirm. The lesson says what the description says and does not connect it to a day in June.
 
 ## Two readings at the crossing
 
