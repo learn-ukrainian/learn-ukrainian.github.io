@@ -1,0 +1,1626 @@
+{
+  "published": false,
+  "approved": {
+    "page": "plans/history-drafts/khreshchennia-988/render/draft.html",
+    "sha256": "c407990e8e5cb49df5acf32d34592cb33aead27c097e100d68fe7aec71647c89"
+  },
+  "year": 988,
+  "era": "ochre",
+  "when": "988",
+  "place": [
+    "Київ",
+    "Корсунь"
+  ],
+  "title": "Хрещення Русі 988 року",
+  "label": "Кияни біля ріки",
+  "period": "Київ, Корсунь і Чорне море · Київська Русь",
+  "cover": {
+    "file": "khreshchennia-kniazia",
+    "width": 960,
+    "height": 575,
+    "alt": "Володимир сидить у червоній купелі, єпископ стоїть поруч, священники тримають сувої",
+    "caption": "Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Крещение_Владимира_Святославича.jpg\">Суспільне надбання</a>",
+    "borrowed": true
+  },
+  "nav": [
+    {
+      "to": "map",
+      "label": "Карта"
+    },
+    {
+      "to": "dates",
+      "label": "Стрічка часу"
+    },
+    {
+      "to": "myths",
+      "label": "Міфи"
+    },
+    {
+      "to": "places",
+      "label": "Куди піти"
+    },
+    {
+      "to": "words",
+      "label": "Словник"
+    }
+  ],
+  "sections": [
+    {
+      "id": "s0",
+      "blocks": [
+        {
+          "type": "row",
+          "kind": "lead",
+          "body": [
+            {
+              "type": "text",
+              "html": "Хто тримав немовлят, коли хрестили Київ? Одні кияни стояли у воді по шию, інші по груди. Діти лишалися коло берега. А про найменших у цій сцені всього три слова — «інші немовлят держали». Кого ви собі уявили?"
+            }
+          ],
+          "notes": [
+            {
+              "id": "n1",
+              "n": "1",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис, хрещення киян під 988 роком</a> · Тут і далі читаємо <a href=\"http://litopys.org.ua/litop/lit.htm\">Повість минулих літ у перекладі Леоніда Махновця</a>."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "kind": "lead",
+          "body": [
+            {
+              "type": "text",
+              "html": "Про той день розповідає <a class=\"word\" href=\"#w-litopys\">літопис</a>, книга, у якій події записано рік за роком. Той, хто її укладав, на березі не стояв. Він працював на початку XII століття, більш як через сто років після хрещення. Тому біля кожної сцени питатимемо двічі. Що каже літописець? І чи знає про це ще хтось?"
+            }
+          ],
+          "notes": [
+            {
+              "id": "n2",
+              "n": "2",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=ELIB&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Povist_vremenykh&amp;Z21ID=\">Коли укладено Повість минулих літ</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "kind": "lead",
+          "body": [
+            {
+              "type": "text",
+              "html": "Літописець датує хрещення 988 роком. Русь у нього — це Київська Русь, держава зі столицею в Києві. Погляньте, скільки всього вмістилося в одному записі. <a class=\"word\" href=\"#w-obloha\">Облога</a> міста в Криму. Царівна, яку вмовляють плисти за море. Сліпий князь, який прозріває. Ідол, прив’язаний до кінського хвоста. Історик Микола Котляр вважає, що насправді все це тривало три роки. Спробуймо розплутати цей клубок."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n3",
+              "n": "3",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#r988\">Літопис, початок запису під 988 роком</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Korsunskii_Pohid&amp;Z21ID=\">Котляр про три роки в одній статті літопису</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "Рибалки з Корсуня",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "stop1",
+          "at": {
+            "stop": "1"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Задовго до облоги ми вже зустрічаємо на Дніпрі людей із Корсуня. Так на Русі називали Херсон, візантійське місто в Криму. Корсуняни ловлять рибу в <a class=\"word\" href=\"#w-hyrlo\">гирлі</a> Дніпра. А що, як туди припливуть руси? У договорі князя Ігоря з Візантією є відповідь — «хай не чинять їм ніякого зла»."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n4",
+              "n": "4",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit03.htm#page28\">Договір, умова про рибальство</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Korsunskii_Pohid&amp;Z21ID=\">Корсунь і Херсон — одне місто</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "id": "stop2",
+          "at": {
+            "stop": "2"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "944 року договір треба було скріпити <a class=\"word\" href=\"#w-prysiaha\">присягою</a>. Ігор з людьми піднявся на пагорб, де стояв <a class=\"word\" href=\"#w-perun\">Перун</a>. Там поклали зброю, щити й золото. А частину людей повели до церкви святого Іллі. Ті, хто присягав у церкві, теж були русами. Отже, християни жили в Києві більш як за сорок років до того, як Володимир покликав киян до ріки."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n5",
+              "n": "5",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit03.htm#page30\">Літопис, присяга в Києві</a> · Літопис подає договір <a href=\"http://litopys.org.ua/litop/lit03.htm#r945\">під 945 роком</a>, історики <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">датують його 944-м</a>."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "prysiaha",
+                  "width": 1200,
+                  "height": 674,
+                  "alt": "Ліворуч люди простягають руки до церкви, праворуч князь стоїть перед червоним ідолом на стовпі",
+                  "caption": "<strong>Дві присяги на одному малюнку.</strong> Ліворуч християни схилилися до церкви. Праворуч ідол на стовпі, а біля його ніг меч і щит. Між двома вірами кілька кроків. Художник працював у 1490-х роках, тож малював не з натури, а з літопису.<small>Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Присяга_Игоря_и_его_воинов-язычников_на_холме_перед_фигурой_Перуна,_христиан_у_церкви_святого_Илии.jpg\">Суспільне надбання</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Radzyvillivskyj_litopys\">Про рукопис</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Хрестилася й Ігорева вдова Ольга, бабуся князя Володимира. Її ще згадають, коли онук вагатиметься."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n6",
+              "n": "6",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Про хрещення Ольги</a> · <a href=\"http://litopys.org.ua/litop/lit05.htm#r987\">Літопис, розмова бояр із князем</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Син варяга",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "stop3",
+          "at": {
+            "stop": "3"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Володимир спершу обстоював старих богів. На пагорбі в Києві він поставив дерев’яного Перуна зі срібною головою та золотими вусами, а поруч інших <a class=\"word\" href=\"#w-idol\">ідолів</a>. Їм приносили жертви. Під 983 роком літописець розповідає, як старці й бояри кинули <a class=\"word\" href=\"#w-zhereb\">жереб</a>. На кого впаде, того заріжуть богам. Жереб упав на сина одного <a class=\"word\" href=\"#w-variah\">варяга</a>. Батько прийшов до Києва з Візантії й віри своєї не показував. Він був християнином."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n7",
+              "n": "7",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit05.htm#r980b\">Літопис, ідоли на пагорбі, 980 рік</a> · <a href=\"http://litopys.org.ua/litop/lit05.htm#r983\">Літопис, жереб, 983 рік</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "id": "stop4",
+          "at": {
+            "stop": "4"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Тепер довелося сказати вголос. Про ідолів він відповів посланцям: «Сьогодні є, а завтра вже згнило». Прийшов натовп зі зброєю, розніс двір і вимагав хлопця. Батько стояв із сином на <a class=\"word\" href=\"#w-siny\">сінях</a>, високій галереї на стовпах. «Якщо вони боги є, то нехай пошлють одного [з-між] себе бога і візьмуть сина мойого». Боги не прийшли. Прийшли люди, підрубали сіни й убили обох."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n8",
+              "n": "8",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit05.htm#r983\">Літопис, під 983 роком</a> · Слово в дужках додав перекладач."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "variah",
+                  "width": 1200,
+                  "height": 709,
+                  "alt": "Чоловіки із сокирами рубають стовпи будинку, з двох вікон угорі дивляться двоє людей",
+                  "caption": "<strong>Двоє у вікнах.</strong> Унизу вже рубають. Рядок над малюнком — це останні слова розповіді: ніхто не знає, де їх поклали. Знайдіть того, хто стоїть скраю ліворуч і сокири не тримає. Хто він? Літопис про нього мовчить.<small>Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Murder_of_Martirs_Theodor_the_Varyag_and_His_Son_Joann.jpg\">Суспільне надбання</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Radzyvillivskyj_litopys\">Про рукопис</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "«І не знає ж ніхто, де їх положили». Чи все було саме так? Літописець додає, що двір варяга стояв там, де потім звели Десятинну церкву. Археологи ж знайшли під нею язичницький цвинтар. Тому музей церкви називає цей зв’язок радше символічним. Сама жертва не така вже й неймовірна. Історик Андрій Галушка пише, що людські жертви входили до державного культу, який запроваджував Володимир."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n9",
+              "n": "9",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit05.htm#r983\">Літопис, під 983 роком</a> · <a href=\"https://www.mdch.kyiv.ua/node/732\">Музей історії Десятинної церкви</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка про реформу старої віри</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "На небі чи на землі?",
+      "blocks": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Як обирають віру для цілої країни? У літописі це схоже на виставу. До князя один по одному приходять посли, і кожен хвалить свою. Одні забороняють вино. «Русі веселість — пиття, — відповідає Володимир, — ми не можем без сього бути»."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n10",
+              "n": "10",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit05.htm#r986\">Літопис, під 986 роком</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "id": "stop5",
+          "at": {
+            "stop": "5"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Потім князеві люди їдуть подивитися, як моляться інші. У Царгороді, столиці Візантії, їх ведуть на службу. Удома вони не можуть дібрати слів: «чи ми на небі були, чи на землі». І тут бояри згадують Ольгу. Якби грецька віра була лиха, хіба прийняла б її жінка, «що була мудрішою за всіх людей»? То де ж хреститися, питає князь. «Де тобі вгодно»."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n11",
+              "n": "11",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit05.htm#r987\">Літопис, під 987 роком</a> · Царгород, він же Константинополь, — <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Konstantinopol\">нині Стамбул</a>."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "posly",
+                  "width": 1200,
+                  "height": 801,
+                  "alt": "Патріарх із хрестом серед церков, ліворуч стоїть імператор у короні, праворуч тісняться гості",
+                  "caption": "<strong>Гості праворуч.</strong> Посеред малюнка патріарх із хрестом, ліворуч імператор у короні. А посли з Русі тісняться скраю, ніби щойно ввійшли. Полічіть церковні бані над головами. Чи не від них гостям здалося, що вони на небі?<small>Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Патриарх_Николай_II_в_присутствии_императора_Василия_II_и_русских_послов_служит_в_храме_Св._Софии_в_Константинополе.jpg\">Суспільне надбання</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Radzyvillivskyj_litopys\">Про рукопис</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Гарна сцена. Та Галушка вважає її мандрівним сюжетом. Схожа оповідь є й про володаря дунайських болгар, за сто років до Володимира. Може, князь справді розпитував про чужі віри. Але поквапила його чужа війна."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n12",
+              "n": "12",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка про «вибір віри»</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Сестра двох імператорів",
+      "blocks": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "У 987 році проти візантійського імператора Василія II підняв <a class=\"word\" href=\"#w-zakolot\">заколот</a> воєначальник Варда Фока. Він сам назвався імператором. Його військо підійшло до Босфору, протоки біля самої столиці. Василій попросив допомоги в Києва. Володимир погодився, але зажадав руки імператорової сестри Анни. Василій теж поставив умову. Мають охреститися і князь, і його народ."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n13",
+              "n": "13",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка про заколот і угоду</a> · <a href=\"http://litopys.org.ua/hrushrus/iur10903.htm\">Грушевський про переговори</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Анна була <a class=\"word\" href=\"#w-bahr\">багрянородна</a>. Це означало, що на час її народження батько вже посідав престол. Таких царівен за чужинців, яких при дворі мали за варварів, зазвичай не видавали. Коли Анні було п’ять років, до Царгорода приїхав посол імператора Оттона I по наречену для його сина. «Це нечувана річ», — почув він. А на початку 988 року звістка про київське сватання дійшла аж до Франції. Тамтешній король саме шукав багрянородну для свого сина. Лист із проханням, мабуть, так і не відіслали."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n14",
+              "n": "14",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Anna_h\">Енциклопедія історії України про Анну</a> · <a href=\"https://archive.org/download/uizhur/1990_6_text.pdf\">Анджей Поппе, Український історичний журнал, 1990, № 6, с. 25–26</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "moneta",
+                  "width": 900,
+                  "height": 443,
+                  "alt": "Золота монета, на ній двоє імператорів тримають один хрест",
+                  "caption": "<strong>Брати Анни.</strong> На одній золотій монеті двоє правителів, Василій і Костянтин, тримають один хрест. Сестри, за яку вони дістали військо з Русі, на монеті немає.<small>Монета 977–1025 років, <a href=\"https://www.clevelandart.org/art/1968.62\">Музей мистецтв Клівленда</a>, CC0</small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "А як про це сказали самій Анні? Літописець дає їй відповісти братам. «Лучче б мені тут умерти». Брати вмовляють: «Ти ж бачиш, скільки зла наробили руси грекам?». Якщо сестра не поїде, руси прийдуть знову. «І ледве удвох присилували вони її». На кораблі Анна з плачем цілує рідних і вирушає через море."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n15",
+              "n": "15",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page63\">Літопис, розмова Анни з братами</a> · Цю розмову записано <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=ELIB&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Povist_vremenykh&amp;Z21ID=\">більш як через сто років</a>."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "braty",
+                  "width": 1200,
+                  "height": 802,
+                  "alt": "Троє людей у коронах, посередині жінка притискає руку до грудей",
+                  "caption": "<strong>Три корони.</strong> Царівна посередині, брати з обох боків. Подивіться на руки. Чиї просять, а чиї відповідають?<small>Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Василий_II_и_Константин_VIII_убеждают_Анну_выйти_за_Владимира.jpg\">Суспільне надбання</a>, скан CC BY-SA 4.0 · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Radzyvillivskyj_litopys\">Про рукопис</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Слова Анни знає тільки літописець. А от її шлюб відомий і чужинцям. Про нього пишуть візантійці, араб Ях’я Антіохійський, вірменин Асохік і німецький єпископ Тітмар."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n16",
+              "n": "16",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка, огляд джерел</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Шість тисяч",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "stop6",
+          "at": {
+            "stop": "6"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Військо з Русі прибуло. «Шість тисячів пішаків, узброєних списами й щитами», — пише Асохік, сучасник тих подій. Улітку 988 року вони допомогли розбити заколотників під Хрисополем, на другому березі Босфору."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n17",
+              "n": "17",
+              "html": "<a href=\"http://litopys.org.ua/hrushrus/iur10903.htm\">Асохік у викладі Грушевського</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка про битви</a> · Хрисополь — нині Ускюдар у Стамбулі."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "id": "stop7",
+          "at": {
+            "stop": "7"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "У квітні 989-го під Абідосом Варда Фока загинув. Василій утримав престол. А шість тисяч? За Асохіком, те саме військо років за десять воювало за імперію в Азії. Літопис під 988 роком про цих людей не згадує. Чи дочекалися когось із них удома?"
+            }
+          ],
+          "notes": [
+            {
+              "id": "n18",
+              "n": "18",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка про Абідос</a> · <a href=\"http://litopys.org.ua/hrushrus/iur10903.htm\">Грушевський про походи 999–1000 років</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Мовчать і візантійці, тільки про інше. Вони пишуть про військову допомогу, про шлюб, про здобутий Корсунь. Про хрещення Русі не пишуть. Можливо, вважали її християнською вже давно. Адже ще в IX столітті патріарх Фотій повідомляв, що руси прийняли єпископа."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n19",
+              "n": "19",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка про мовчання візантійських джерел</a> · <a href=\"https://www.m-hrushevsky.name/uk/History/1895/VyjimkyZZherel/12PatriarxFotij.html\">Окружне послання Фотія</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Земля, якої щоразу бракувало",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "stop8",
+          "at": {
+            "stop": "8"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Отже, князь допоміг імператорові. Чому ж він обложив імператорове місто? На думку Котляра, Василій переміг і сестри не віддав. Тоді Володимир вирішив узяти обіцяне силою. Є й майже протилежна здогадка. Може, місто стало на бік заколотників, і князь, навпаки, допомагав Василієві?"
+            }
+          ],
+          "notes": [
+            {
+              "id": "n20",
+              "n": "20",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Korsunskii_Pohid&amp;Z21ID=\">Версія Котляра</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка зіставляє пояснення</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Місто мало понад сорок веж і <a class=\"word\" href=\"#w-mur\">мури</a> завдовжки чотири з половиною кілометри. Усередині жило близько шести тисяч людей. «Якщо ви не здастеся, — буду стояти хоч три роки», — каже їм князь у літописі. Його вояки носять землю під стіну, щоб зробити <a class=\"word\" href=\"#w-nasyp\">насип</a>. По той бік люди теж носять землю. Ту саму. Вони підкопалися під мур і потай забирають її до міста. Ззовні досипають, а гора росте всередині."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n21",
+              "n": "21",
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khersones_Tavrijskyj\">Енциклопедія історії України про Херсон</a> · <a href=\"http://litopys.org.ua/litop/lit06.htm#r988\">Літопис, облога</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "obloha",
+                  "width": 798,
+                  "height": 496,
+                  "alt": "Воїни на стіні кидають каміння у вершників, попереду вершник із піднятим мечем",
+                  "caption": "<strong>Каміння в повітрі.</strong> Художник зупинив мить: каміння летить і ще нікого не влучило. На стіні тісно. Насипу й підкопу тут немає, їх доведеться домалювати вам.<small>Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Radzivil_Vladimir_campaign_on_Korsun.jpg\">Суспільне надбання</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Radzyvillivskyj_litopys\">Про рукопис</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Справу вирішила вода. Корсунянин Анастас випустив стрілу з написом: «За тобою, зі сходу, є колодязі, з яких іде вода по трубі». Володимир глянув на небо. «Якщо збудеться се — охрещусь». Труби перекопали. Люди знемогли від спраги й здалися."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n22",
+              "n": "22",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#r988\">Літопис про стрілу</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Анастас зрадив? А може, не він. В іншій легенді стрілу пускає варяг Жберн і пише про корабельників, які возять до міста харчі й воду. Грушевський вважав, що це дві версії одної оповіді. А от падіння Корсуня засвідчив сучасник, візантійський історик Лев Диякон. У квітні 989 року в небі стояли вогняні стовпи. Для Лева це був знак біди, і біда прийшла: Русь узяла Херсон."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n23",
+              "n": "23",
+              "html": "<a href=\"http://litopys.org.ua/hrushrus/iur10903.htm\">Грушевський про Жберна і про вогняні стовпи, примітки 8 і 9</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Де охрестився князь?",
+      "blocks": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "До взятого міста прибуває Анна. Корсуняни виходять до неї з поклоном. А князь, за літописом, саме осліп. Царівна переказує йому: «Якщо ти хочеш болісті сеї позбутися, то відразу охрестись». <a class=\"word\" href=\"#w-yepyskop\">Єпископ</a> кладе на нього руку, і Володимир прозріває. «Тепер узнав я бога істинного». Це розповідь про чудо, і віриш їй чи ні, а перевірити не можна."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n24",
+              "n": "24",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page63\">Літопис, хрещення князя</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "prybuttia",
+                  "width": 1200,
+                  "height": 788,
+                  "alt": "Царівна в короні стоїть у човні серед супутників, на березі її чекають містяни",
+                  "caption": "<strong>Берег уже близько.</strong> На царівну дивляться всі, хто на березі. А вона дивиться на них? Човнярі ще гребуть, і це остання мить, коли вона ще не в чужому місті.<small>Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Прибытие_царевны_Анны_в_Корсунь.jpg\">Суспільне надбання</a>, скан CC BY-SA 4.0 · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Radzyvillivskyj_litopys\">Про рукопис</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "id": "stop9",
+          "at": {
+            "stop": "9"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "А місце? Літописець показує його докладно. Церква святої Софії стоїть посеред Корсуня, там, де торгують. Поряд княжа палата, за вівтарем палата Анни. І раптом він береться сперечатися з тими, хто каже, що Володимир охрестився в Києві або у Василеві. Василів — це нинішній Васильків під Києвом. Якби літописець промовчав, ми б із його розповіді про суперечку й не дізналися."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n25",
+              "n": "25",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page63\">Літопис, хрещення князя</a> · <a href=\"http://litopys.org.ua/hrushrus/iur10903.htm\">Грушевський про Василів</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "khreshchennia-kniazia",
+                  "width": 960,
+                  "height": 575,
+                  "alt": "Володимир сидить у червоній купелі, єпископ стоїть поруч, священники тримають сувої",
+                  "caption": "<strong>Князь у купелі.</strong> Без корони, без плаща, самі плечі та розведені руки. Художник пішов за літописом: сувої, єпископ, храм із хрестом.<small>Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Крещение_Владимира_Святославича.jpg\">Суспільне надбання</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Radzyvillivskyj_litopys\">Про рукопис</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "А тепер прочитайте один рядок із <a class=\"word\" href=\"#w-zhytiie\">житія</a> Володимира. «На третій рік узяв Корсунь». На третій рік після чого? Після хрещення. Виходить, до Корсуня князь прийшов уже християнином. За підрахунком Грушевського, він охрестився 987 року або на початку 988-го, найімовірніше в Києві. Вадим Арістов вважає, що автор житія рахував інакше: князя охрестили 988-го, а людей 990-го."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n26",
+              "n": "26",
+              "html": "<a href=\"https://lib.chmnu.edu.ua/pdf/pidruchnuku/55/32.pdf#page=83\">Житіє, сторінка 83 у файлі</a> · <a href=\"http://litopys.org.ua/hrushrus/iur10903.htm\">Підрахунок Грушевського</a> · <a href=\"https://history.org.ua/LiberUA/ruthenica_2016_13/ruthenica_2016_13.pdf#page=80\">Арістов, с. 80–81</a> · Точно не відомі ні місце, ні день."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "Учора шанований",
+      "blocks": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "До Києва з Володимиром вирушають Анна, Анастас і священники. Корсунь князь повернув Візантії як <a class=\"word\" href=\"#w-vino\">віно</a>, плату за наречену. А собі взяв ікони, церковне <a class=\"word\" href=\"#w-nachynnia\">начиння</a> й чотирьох коней. Дехто думає, що вони мармурові, бурчить літописець. А вони мідні!"
+            }
+          ],
+          "notes": [
+            {
+              "id": "n27",
+              "n": "27",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page65\">Літопис, повернення до Києва</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "at": {
+            "stop": "3"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "У Києві одних ідолів порубали, других спалили. Перуна прив’язали коневі до хвоста й потягли з гори до ріки. Дванадцятеро мужів били його палицями. Дерево нічого не відчуває, пояснює літописець, то ганьбили біса. І раптом вигукує: «Учора шанований людьми, а сьогодні знеславлений!». Нехрещені кияни його оплакували."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n28",
+              "n": "28",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page65\">Літопис, під 988 роком</a> · <a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Плач за Перуном</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "id": "stop10",
+          "at": {
+            "stop": "10"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Перуна вкинули в Дніпро. Але князь приставив до нього людей. Де пристане до берега, хай відпихають, аж поки мине <a class=\"word\" href=\"#w-porohy\">пороги</a>. За порогами вітер викинув ідола на берег. Місце прозвали Перуновою <a class=\"word\" href=\"#w-rin\">рінню</a>, і за літописця його ще так називали."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n29",
+              "n": "29",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис, Перун за порогами</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "title": "Завтра на ріці",
+      "blocks": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "А тоді по місту пішли княжі посланці. Хто завтра не прийде на річку, чи багатий, чи вбогий, чи старець, чи раб, «то мені той противником буде». Відразу після погрози літописець пише, що люди йшли з радістю. І переказує, що вони говорили: «Якби се не добре було, князь і бояри сього б не прийняли»."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n30",
+              "n": "30",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис, під 988 роком</a> · Погроза й радість стоять у сусідніх реченнях."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Радість чи страх? У середині XI століття Іларіон Київський вихваляв Володимира за хрещення. І все ж визнав, що дехто хрестився «не з любові, то зі страху перед повелителем». Це сказав не ворог, а палкий прихильник князя."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n31",
+              "n": "31",
+              "html": "<a href=\"http://litopys.org.ua/oldukr2/oldukr52.htm\">Іларіон, Слово про Закон і Благодать, переклад Василя Яременка</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "id": "stop11",
+          "at": {
+            "stop": "11"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Настало завтра. Вода по шию, вода по груди. Діти коло берега. Священники з Корсуня і священники Анни читають молитви. Самої Анни, про чиї сльози ми вже знаємо, літописець тут не згадує. Чи стояла вона на березі?"
+            }
+          ],
+          "notes": [
+            {
+              "id": "n32",
+              "n": "32",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис, хрещення киян</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Anna_h\">Про Анну та її почет у церковному житті Русі</a> · Історики датують цей день по-різному, <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">від 988 до 990 року</a>."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "manasiia",
+                  "width": 1200,
+                  "height": 730,
+                  "alt": "Єпископ кладе руку на голову людини, що стоїть у воді, праворуч чекають інші",
+                  "caption": "<strong>Загадка з червоним підписом.</strong> «Хрещення русів», — каже напис на сторінці болгарської книжки XIV століття. Яке саме? Володимирове чи те давнє, про яке писав патріарх Фотій? Каталог не каже. У воді тільки одна людина, а решта чекають на березі. І ще хтось сидить угорі ліворуч, просто над потоком. Хто це, як ви гадаєте?<small>Хроніка Манасії, Ватиканська бібліотека, арк. 166 зв. <a href=\"https://commons.wikimedia.org/wiki/File:58-manasses-chronicle.jpg\">Суспільне надбання</a> · <a href=\"https://ima.princeton.edu/digital-image-collections/view/52990\">Запис у каталозі Принстона</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "А біля якої річки ми їх шукаємо? Літописець веде князя на Дніпро, а енциклопедія називає Почайну. Та вибирати не конче. Почайна була <a class=\"word\" href=\"#w-rukav\">рукавом</a> Дніпра й омивала Поділ, нижню частину міста. Згодом Дніпро поглинув саме цю ділянку. Показати пальцем, де люди ввійшли у воду, вже не вийде."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n33",
+              "n": "33",
+              "html": "<a href=\"https://esu.com.ua/article-881097\">Почайна в Енциклопедії сучасної України</a> · <a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Кого забрали з дому",
+      "blocks": [
+        {
+          "type": "row",
+          "at": {
+            "stop": "3"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "На пагорбі, де стояв Перун, князь поставив церкву святого Василія. І знову чути плач. У знатних людей Володимир забирав дітей і віддавав їх учитися з книжок. Матері оплакували їх, «як померлого». Літописець пояснює, що жінки ще не зміцніли у вірі. А як би пояснили вони самі?"
+            }
+          ],
+          "notes": [
+            {
+              "id": "n34",
+              "n": "34",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис, церква на пагорбі й плач матерів</a> · Материних слів літописець не наводить."
+            }
+          ]
+        },
+        {
+          "type": "aside",
+          "title": "Вози з медом",
+          "rows": [
+            {
+              "type": "row",
+              "body": [
+                {
+                  "type": "text",
+                  "html": "За літописом, минає вісім років. Той самий князь, який погрожував киянам, велить вантажити на вози хліб, м’ясо, рибу й мед у бочках. Вози їздять містом, і візники питають: «Де недужі чи старці, що не можуть ходити?». А на княжому дворі бенкетує <a class=\"word\" href=\"#w-druzhyna\">дружина</a>. Підпивши, воїни ремствують, що їм дали «їсти дерев’яними ложками, а не срібними». Князь велить викувати срібні. За срібло дружини не знайдеш, каже він, а з дружиною знайдеться і срібло."
+                }
+              ],
+              "notes": [
+                {
+                  "id": "n35",
+                  "n": "35",
+                  "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#r996\">Літопис, під 996 роком</a>"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "body": [
+                {
+                  "type": "text",
+                  "html": "Чи не занадто гарно? Послухаймо того, хто князя не любив. Тітмар, єпископ із Німеччини й сучасник Володимира, написав, що той був «надзвичайно розпусний і лютий». А трохи далі додав, що князь «пляму вчиненого гріха стер пильною щедрістю <a class=\"word\" href=\"#w-mylostynia\">милостині</a>». Про ложки в нього ні слова. А про щедрість є."
+                }
+              ],
+              "notes": [
+                {
+                  "id": "n36",
+                  "n": "36",
+                  "html": "<a href=\"https://www.m-hrushevsky.name/uk/History/1895/VyjimkyZZherel/30Tytmar.html\">Хроніка Тітмара в перекладі Михайла Грушевського</a>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "Чотири слова для Анни",
+      "blocks": [
+        {
+          "type": "row",
+          "at": {
+            "stop": "4"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "Пам’ятаєте чоловіка зі стрілою? Володимир збудував у Києві кам’яну церкву Богородиці й доручив її Анастасові. Служили там священники з Корсуня. У 996 році князь віддав церкві <a class=\"word\" href=\"#w-desiatyna\">десятину</a>, десяту частину свого майна й доходів від міст. Тому ми й кажемо «Десятинна»."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n37",
+              "n": "37",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#r991\">Літопис, під 991 роком</a> · <a href=\"http://litopys.org.ua/litop/lit06.htm#r996\">Літопис, під 996 роком</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "desiatynna",
+                  "width": 1200,
+                  "height": 654,
+                  "alt": "Князь і єпископ показують на церкву з банею",
+                  "caption": "<strong>Церква на малюнку.</strong> Не шукайте тут креслення. Справжнього зображення Десятинної церкви не збереглося, є понад двадцять реконструкцій, і всі різняться. Рядок під малюнком нагадує, що ікони для неї взято в Корсуні.<small>Радзивіллівський літопис. <a href=\"https://commons.wikimedia.org/wiki/File:Radzivill_chronicle_Church_of_the_Tithes.jpg\">Суспільне надбання</a> · <a href=\"https://emuseum.ua/church-of-the-tithe/\">Про реконструкції</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Минуло понад двадцять років, і Анастас з’являється востаннє. 1018 року польський князь Болеслав іде з Києва з награбованим. Стерегти його він поставив Анастаса, «бо той увійшов був йому в довір’я обманом». Чоловік, який у літописі відчинив князеві Корсунь, покинув Київ із чужим князем. Далі його слід губиться."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n38",
+              "n": "38",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit07.htm#r1018\">Літопис, під 1018 роком</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Anastas_K\">Енциклопедія історії України про Анастаса</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Анна на той час уже сім років лежала в Десятинній церкві. Про її смерть 1011 року літописець написав чотири слова. «<a class=\"word\" href=\"#w-prestavytysia\">Преставилася</a> цесариця Володимирова Анна». А ви якою її запам’ятали? Мені досі видно, як вона на кораблі цілує рідних."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n39",
+              "n": "39",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#r1011\">Літопис, під 1011 роком</a> · <a href=\"https://emuseum.ua/church-of-the-tithe/\">Про поховання князя й Анни</a> · <a href=\"http://litopys.org.ua/litop/lit06.htm#page63\">Прощання на кораблі</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "ochi",
+                  "width": 900,
+                  "height": 672,
+                  "alt": "Уламок фрески, на якому вціліли тільки великі очі",
+                  "caption": "<strong>Самі очі.</strong> Десятинна церква впала 1240 року. На цьому шматку стіни вціліла тільки верхня частина обличчя. Хто це, невідомо. Але він міг дивитися на тих самих людей, що й літописець.<small>Фреска, близько 996 року. <a href=\"https://commons.wikimedia.org/wiki/File:Очі_святого._Десятинна_церква.jpg\">Суспільне надбання</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "title": "Подивіться нижче",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "stop12",
+          "at": {
+            "stop": "12"
+          },
+          "body": [
+            {
+              "type": "text",
+              "html": "На Володимирській гірці в Києві стоїть бронзовий князь із хрестом. Пам’ятник відкрили 1853 року. Зазвичай усі дивляться вгору. А ви погляньте нижче, на <a class=\"word\" href=\"#w-barelief\">барельєф</a> на <a class=\"word\" href=\"#w-postament\">постаменті</a>."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n40",
+              "n": "40",
+              "html": "<a href=\"https://diaz.kyiv.ua/objects/pamyatnyk-svyatomu-volodymyru-najstarishyj-monument-kyyeva-ta-symvol-mista/\">Пам’ятник на Володимирській гірці</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "barelief",
+                  "width": 900,
+                  "height": 1200,
+                  "alt": "Бронзовий рельєф: єпископ здійняв руки, князь дивиться вгору, унизу біля води родини і жінка з немовлям",
+                  "caption": "<strong>Кияни, якими їх уявили в XIX столітті.</strong> Угорі єпископ здійняв руки. Князь підніс руку до чола. А тепер опустіть погляд до самої води.<small>«Хрещення народу руського», фото Геннадія Мойсенка, <a href=\"https://commons.wikimedia.org/wiki/File:KhRusi.jpg\">CC BY-SA 3.0</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "Посередині єпископ. Ліворуч дід із сином та онуком. А праворуч над водою схилилася жінка в хустці, і в неї на руках немовля. Знизу його підтримує дівчина з довгим волоссям. Ось вони, ті «інші». Творці пам’ятника мусили вирішити, які в них обличчя. Літописець обійшовся трьома словами."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n41",
+              "n": "41",
+              "html": "<a href=\"https://diaz.kyiv.ua/objects/pamyatnyk-svyatomu-volodymyru-najstarishyj-monument-kyyeva-ta-symvol-mista/\">Опис барельєфа в київському заповіднику</a> · <a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Три слова в літописі</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "А кого уявили ви, коли ми починали? І хто стоїть у воді тепер?"
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "title": "Карта розповіді",
+      "blocks": [
+        {
+          "type": "map",
+          "drawings": [
+            "<svg viewBox=\"0 0 800 1019\" role=\"group\" aria-label=\"Карта: Київ, Дніпро, Чорне море, Царгород\"><g><rect width=\"800\" height=\"1019\" fill=\"#cfe0dc\"/><path d=\"M436 464.6L444.1 468.8L435.8 467.7L417.7 463.8L409.6 460L407.6 455.9L406.4 450.2L410.9 456.2L414 458.8L436 464.6ZM106.5 1016.4L105.5 1020.9L107.799 1023L75.0149 1023L77 1019.5L83.9 1019.8L87.6 1018.3L92 1016.2L92.1 1013L102.8 1012.3L106.5 1016.4ZM63.9 932.3L57.2 934.3L49.9 927.9L57 925.4L60.3 927.2L62.6 929.4L63.9 932.3ZM49.3 966.4L47.1 969L45.4 973.5L44.5 979.8L41.1 980L39 978.7L38.3 976.3L38.2 973.2L36.7 973.4L35.5 976.7L34.4 978.2L31 978.5L27.2 976.4L27.4 972L26.6 966.9L26.9 965.1L37.3 964.7L40.3 968.5L44 966.3L45.5 963.9L49.9 962.4L49.3 966.4ZM10.2 917.7L2.7 920.4L-4 915.875L-4 910.66L-0.9 905.7L1.4 903.9L7 904.4L10.2 908.7L11 910.8L9.9 914.3L10.2 917.7ZM80.6 954.6L67.1 957L62.9 954.7L67.1 950L75 947.1L77.6 946.8L81 951.4L80.6 954.6ZM-4 -4L804 -4L804 1023L125.705 1023L124.7 1021.6L122.5 1019.2L124.2 1015.6L130.2 1009.5L135.9 1002L135.2 999.6L131 998.6L110.8 1001.8L103 1004.6L89 1005.9L88 1001.8L88.3 998.1L91.5 991.4L91.2 974.9L93 965.9L100.8 963.2L110.3 949.9L125.8 934.3L141.9 934.6L148.3 930.3L157.9 930L159.7 933.2L160.7 936.2L169.2 940.5L184 939.8L187.6 938.1L191.1 935.7L184.2 928L186.4 925.8L192.6 925.6L199.4 927.4L199.7 929.2L197.9 931.6L195.8 935.8L197.8 936.6L217 934.1L237.1 936.1L243.5 935L259.2 935.1L262.1 932.4L257.3 929.1L252.6 927.9L249.5 926.3L246.3 923.9L256.4 916.5L262 915L288.7 910.4L308.5 908.1L308.8 906.4L305.9 906.4L280.3 902.6L274.1 899.6L265.5 892.6L263.7 890.6L261.5 887.2L262.8 879.8L264.4 873.9L267.5 870.5L277.8 870L312.9 876L337.9 872.4L365.3 881.1L391.5 879.4L396.9 875.4L403.4 862.8L440.4 841.6L453.3 830.6L467.2 824.5L491 817.8L510.9 808.8L516.5 807.8L564.3 812.1L597.1 812.6L612.1 804.2L620.9 807L620.1 810L618.5 812.6L618.9 817.8L624.1 825.5L629.3 830.7L644.6 838.1L665.9 831.8L669.3 832.5L673.6 834.3L681.1 854.4L687 861.5L694.4 866.3L700.6 867.3L705.1 862.2L708.7 860.2L716.3 859.3L728.9 866.2L733.3 873.4L754.8 878.9L774.4 881.6L782.9 887.6L804 892.154L804 616.351L798.9 613.9L779.5 590.8L770.9 593.9L763.1 593.2L758.5 591.1L753.6 587.8L750.1 583.4L746.1 573.7L741.5 568.2L726.1 560.1L708.9 555.3L707.5 553.2L707 550.4L721.9 544.9L726 541.7L718.3 537.5L715.4 536.8L713 534.8L717.3 531.6L721.5 530.2L728.1 533.8L735.5 540.6L742 543.1L745 539.9L767.5 534.4L769 530L768.9 525L766.7 525.2L765.3 524.1L765.4 518.6L768.8 511.1L778.9 498.9L784.3 481.8L789.1 477.9L792.6 480.5L792.3 484.5L792.9 487.4L796 481.7L799 473.9L804 473.834L804 458.8L792.8 448.4L786.9 449.4L783.2 447.4L777 436.6L774.5 427.7L780.4 427.9L786.4 429.3L797.6 423.1L801.8 422.2L804 422.833L804 387.14L800.8 388.6L798.7 389.5L778.2 388.2L761.4 390L749.4 403.6L742.3 403.6L732.2 407.1L725.4 411.5L717.3 421L711.1 416.8L703.5 416.9L696 419.5L687 425.8L682 426.9L672.1 425.1L660.4 428.8L635.3 449.5L626.9 464.6L623.8 467.6L619.5 471.3L615 473.1L612.6 472.9L624.6 462.2L628.2 458.2L628.9 455.2L628.9 450.4L625.3 444.5L615.5 459.2L610 461.4L602.9 465.8L602.6 475.7L603.4 483L606.3 492.2L613.1 507.2L627.1 528.5L633.8 536.3L638.7 539.5L644.6 539.9L655.9 533.4L660.8 532.3L671.3 534.8L675.1 530.4L680.6 528L687.7 527.7L695.7 529.7L704.4 533L700.8 540.5L697.1 546.5L695.8 553.1L693.7 560.4L684.1 563.7L673.8 563.3L662.9 565.4L659 562.6L656.4 560L651.6 557.4L645.3 555.9L639.6 557.7L632.8 567.6L620.9 574.5L616.9 582.2L605.2 580.5L595.1 581.9L580.6 588.9L569.5 604.1L557.3 613.5L547.6 616.5L538.6 615.6L532.7 612.8L520.6 602.8L521.3 599.3L523 597.5L525.3 592.4L530.1 573.5L529.5 567.4L526.8 557.7L517.2 550.2L509.5 551.6L505.1 549.6L489.3 536.8L480.7 535.9L471.3 538.5L467.8 536.6L465.2 532.1L484 516.3L502.5 503.1L510.6 501.8L521.5 495.6L533.2 486.4L531.6 479.1L529.1 473.8L523.5 475.2L519.4 477L509.6 471.3L506 467L490.7 471.4L482.2 470.8L463.3 474.8L454.7 470.9L437.4 459.8L430.9 457.5L425.4 458L422.4 454.4L426.1 452.5L430.3 452.3L434.8 451L436.1 449L435.8 445.4L426.8 442.6L418.5 441.8L413.2 438.5L409.1 434.7L418.6 434.7L428.1 437.5L443 438.6L456.5 441.5L459.9 437.9L467.8 431.5L469.3 429.5L456.1 433.8L442.8 431.1L437.9 427.2L433.8 421.5L432.1 415L433.2 409L431.7 398L427.3 388.3L425.8 382.9L421.1 378.1L425.7 389L427.4 396.2L430.2 402.8L429.5 420.4L427.8 426.6L422.3 428.1L415.1 427.2L407.8 425.3L409.6 415.6L405.7 419L400.2 428.4L395.3 429.8L384.5 428.7L364.5 434.9L363.1 441.7L360.1 450.8L357.2 456.1L356.3 459.3L347.7 473L346.6 474.3L330.5 493.2L328.5 494.6L318 499L311.9 502.8L307.1 504.6L299.1 502.7L295.8 505.4L294.2 508.7L294.2 515.7L298.3 520.7L301.6 537.2L300.3 544.2L299.4 549.8L298.7 553.2L296.2 567.5L294.4 572.9L291.6 578.9L261.7 586L263.6 582.6L262.9 576.6L261.6 572L264.4 567.9L257.7 566.4L254.7 568.7L252.4 572.6L254.5 581.6L251.2 586.6L249.9 589.4L249.8 596L247.9 598.8L247.5 601.9L252.2 601.1L250.1 606.8L241.1 617.6L238 624.1L238.7 649.6L234.7 664.9L234.4 669.4L233 688.9L227.4 698L218.8 695L207.9 697.5L202.1 707.8L198.8 710.8L195.8 714.4L193.9 727.8L193.5 749.5L189.3 752.2L185.5 753L169.7 772L178.8 777.4L182.8 781.4L189.5 792.7L199 805.5L200.9 811.7L199.3 820.7L203 830.6L211.6 844.4L220.4 851.3L255.7 868.4L262.2 869.8L260.7 876.8L258.6 883L256.2 887.1L245.9 889.8L217.3 882.2L210.1 881.5L205 883L195.6 888.5L185.1 886.7L170.6 889.8L166.5 900.2L156.4 912.1L139.7 921.6L127.8 926.7L109.9 945L101.8 955.6L98.3 957.7L94.3 959.3L95.6 954.2L97.7 949.6L97.2 946L97.3 940.9L103.3 935.1L108.7 930.8L124.7 923.2L128.9 916.8L116.4 916.9L103.6 918.3L95.5 917.4L88.6 918L86.3 912.4L84.6 909L83 905.7L73.9 899.9L52.8 896.5L42.7 892.2L38.2 893L29.7 888.2L23.8 890.3L11.4 898.8L4.6 897.9L-2.6 892.8L-4 892.496Z\" fill=\"#f7efd9\" stroke=\"#8aa39a\" stroke-width=\"1.3\" fill-rule=\"evenodd\"/><path d=\"M347.5 17.2L347.9 19L348.8 20L348.9 21.4L347.8 26.6L347.4 32.9L347.4 35.2L347.7 39.6L347.5 43.2L346.2 51L345.2 56.2L345.4 61.9L345.9 66.8L346 69.5L347.9 74.5L347.9 75.1M402.3 130L404.1 131.9L404.7 134.6L405.5 138.2L404.9 142.2L403.4 147.3L403 150.6L404 152.5M505.5 212.2L503.8 210.4L502.5 208.9L496.4 204.3L481.7 197.1L478.2 195.8L474.3 194.1L470.6 192.8L464.9 190.3L460.7 187.4L457.7 185.1L442.8 177.8L438.8 175.5L434.7 172.6L430.9 170.9L428.7 170.6L428.6 170.6M586.5 259.7L584.7 257.5L584.1 256.9L581.7 255.1L581 254.5L580.5 253.6L580.1 252.5L578.7 251.4L576.5 251.1L575.5 250.7L572.4 247.7L571.6 247L568.8 246L567.2 244.5L564.3 240.9L562.5 239.9L559.4 239.4L558.4 239L557.3 238.1L555.7 237.9L548.7 233.2L547 230.8L545.6 229.8L544.6 229.6L542.6 229.6L541.6 229.3L539.2 226.9L538.1 226.3L535.9 226L532.8 225L525.7 220.4M525.9 411L527.6 410.6L529.6 409.1L530.4 407.2L531.2 405.2L532 403.2L532.5 400.9L533.9 397L535.6 394L541.2 387.6L542.8 384.8L545.1 381.6L547.8 378.7L549.6 376.6L550.9 374.4L552.1 371.5L552.8 369L553.1 366.4L553.4 364.2L553.2 361.9L553.1 359L553.4 356.3L556.4 354.8L562.2 355.4L564.9 355L571.7 352.7L579.2 351.2L587.3 347.3L590.8 347.6L595.9 349.7L601.9 350.9L605.8 351.1L611.6 352.8L615.5 352.7L618.4 351L620.5 348.4L621.4 344.8L621.5 340.3L621.3 336.4L621 333.1L620.5 330.1L619.1 327.2L618.1 324.6L618 323.4L618 323.3M352 -3.7L352.2 -2.6L353.3 -2.3L354 -1.8L354.8 1.5L355.5 2.5L354.8 3.4L355.2 6L353.5 7.7L351.7 9L351.6 10.4L350.5 12.3L350.3 14.7L349.2 15.5L348.1 15.6L347.6 16.6L347.5 17.2M402.3 130L400.3 129.2L397.9 128.9L395.5 129.5L390.3 132.6L388.7 132.9L387 132.6L384.2 130.5L383.2 130.1L380.5 129.8L378.8 129.2L377.3 128.2L374.6 125.2L371.5 120.1L370.3 118.9L366.4 117.2L361.6 113.8L360.4 112.2L358.4 107.9L357.2 106.7L356.6 104.4L355.5 101.7L354.2 99.5L353 98.6L352 97.3L351.8 91.6L351.4 90.3L349.2 87.2L348.8 86.3L348.6 85.2L348.4 82.7L348.7 81.1L348.5 80L347.4 79.7L347.1 78.7L347.7 76.9L347.9 75.8L347.9 75.1M428.7 170.6L424.9 169.9L423.6 168.7L422 166.1L421 164.8L419.9 163.7L419.1 163.2L418.2 162.9L415.8 162.7L414.7 162.2L412.3 159.8L409.5 158.2L408.8 157.6L406.9 154.7L406.2 153.9L404.8 153.3L404 152.5L403.7 152.2M525.7 220.4L515.6 214L513.5 213.4L507 212.9L505.5 212.2M618 323.4L618.6 319.4L618.7 318.1L618.7 316.8L618.3 314.3L618.6 312.1L619.3 310.9L619.9 309.6L619.9 308L619.4 306.9L616.4 303.7L615.2 300.9L615.5 299L616.5 298.3L617.7 298.1L618.7 298L620.9 298.9L622 298.8L622.5 297.6L621.8 296.2L621.4 294.9L621.6 293.5L622 292.7L623 291.3L623.4 289.8L623.2 288L622.9 287.2L622 285.3L621.1 283.7L620.4 282L620.1 279.7L620.2 277.6L619.9 275.8L618.7 275.1L618 274.4L617.4 273.3L617 270.5L616.7 269.6L616 268.9L614.7 268.4L613.2 267.2L611.3 267.4L609.1 266.6L604.4 266L601.6 266.7L599.8 266.5L598.2 265.6L595.1 263.2L587.2 260.2L586.5 259.7M473.3 426.6L475.6 425.2L478.8 424.1L482 423.6L494.1 417.3L495.9 417.9L497.5 418.1L498.9 417.6L503.3 414.8L504.2 414.5L505.9 414.5L508.1 415.6L509.6 416.4L511.1 416.8L512.8 416.6L514.3 416.1L516 415.1L517.5 413.8L518.1 413L518.5 412.1L519.1 411.4L519.9 410.8L521.6 410.3L525.2 410.9L525.9 411\" fill=\"none\" stroke=\"#7fa9a4\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M345.8 473.4L344.8 471.9L344 471.1L342.8 469.3L341.5 467.3L340.7 465.3L339 463L337.7 461.4L335.8 460.3L334.1 459.8L332.7 458.4L332.3 457L332.6 455.9L333.5 454.7M-3.9 200.6L-3.4 201.7L-2.8 202.5L-1.7 202.8L-0.7 203L0 203.7L0.2 204.6L1 205.2L2.4 206.5L6.8 208.5L7.5 208.9L8.1 209.6L8.6 210.5L9 212L9.3 213.3L10.1 214.1L11.1 214.8L11.9 215.6L12.2 216.6L13 218L14.9 218.5L16.9 218.3L18.2 217.6L20.1 218.4L20.9 219.4L21.1 220.5L21.4 221.3L22.2 222.7L23.1 223.3L26.5 222.9L27.5 223.1L30.6 225L31.1 226.5L30.7 228L31.1 229.7L32.5 232L33.3 232.7L34 231L34.1 230L34.6 228.6L36.4 226.9L38 226.8L37.4 228.5L36.9 230.8L36.6 233.2L36.8 234.8L38.2 233.2L39.6 233.2L42.8 234.8L41.5 236L38.2 236.9L37.6 238.4L38.3 240.7L39.8 240.2L42.8 237.2L44.2 237.4L44.4 236L44.3 234.9L44.5 233.6L45.6 233.5L47.1 234.1L48.9 234.1L48.9 232.5L50.7 232.8L50.7 234.2L50 235.3L50.6 236.3L51.9 237.3L53.3 238.1L54.3 238.4L55.8 238.6L56.8 239.1L58.5 240.8L60.2 241.8L61.2 243.4L60.8 244.2L60.5 245.6L61.2 246.7L61.5 247.7L61 248.9L61.7 250L63 250.4L65.6 250.6L66.5 253.2L67.2 253.7L68.1 252.8L68.6 251.2L70.2 250.1L71.1 250.9L71.8 252.3L72.8 253.1L74.1 254.7L74.3 256L77.1 257.4L78.1 257.5L79.1 257.3L80 256.7L80.8 254.9L81.5 254.3L83 255L83.8 254.4L84 253L85.2 252.1L86 253.8L85.9 255.5L85.4 257.9L86.1 260.1L87 261L88.2 261.6L89.2 261.5L90 260.4L89 259L88.6 258L88.4 257L88.4 255.8L90.2 255.5L90.9 256.7L90.9 259.2L91.1 261.7L93 262.9L96.4 262.2L97.4 262.3L99.6 263.5L101.6 264.2L103.2 264.3L104.7 263.7L106.1 262.2L107.2 262.6L110 261.9L111.1 262.5L112.7 263.9L113.1 264.6L114.1 267.1L114.9 268.3L115.7 269L116.6 269.4L118 269.5L118.9 268.9L118.1 265.9L118.6 264.6L119.7 264.9L120.2 265.9L122.8 265.9L124 265.5L122.8 263.6L121.8 262.9L119.6 262.3L118.5 261.7L119.6 259.7L120.9 260L123 261.6L123.9 262L125.5 261.6L125.8 260.1L124.5 258.3L124.5 256.8L125.9 257.3L126.2 258.3L126.4 259.8L127 260.7L128.7 259.2L128.4 256.9L129.3 255.6L130.5 255.8L130.7 258L131 259.8L131.8 261.1L132.9 261.6L134.4 261.4L135.2 260.6L135.8 259.6L136.7 258.6L137.9 258L139.2 258.1L141.4 258.6L142.2 259.5L143.4 259.2L145.3 259.7L147.8 260L148.8 259.4L149.5 258.2L151.8 257.9L153.8 259L155.1 259.1L156.2 258.6L156.6 256.7L155.6 256.3L155 254.7L156.2 254.5L158.5 254.9L159.6 255.9L160.9 256.2L162.3 254.2L163 253.7L165.3 254.5L166.9 256.1L168.1 258.4L169 261L170.2 266.8L170.8 267.7L173.2 267.7L175.4 266.4L176.7 266.6L176.9 268.9L178 269.5L185.4 269.5L187.3 270.4L191.1 273.2L192 274.2L193.9 277L195.6 279.4L198 280.4L203.3 281L204.5 281.6L205.4 282.7L205.8 284.3L204.6 287.8L205.5 288.5L206.8 288.5L209.5 286.7L210.9 288L211.1 289.7L211.7 290.7L212.7 291L214.1 290.7L215.4 290L216.3 289.2L217.3 288.5L220 288.2L221 288.3L221.6 289L221.7 290.7L221.3 292.5L220.7 293.3L219.8 293.9L218.9 295L218.5 296.2L218.6 297.5L219.3 298.2L220.5 298L221.4 296.9L222.1 295.6L222.8 294.5L224.2 294.3L225.1 295L225.7 296.2L225.6 297.5L224.6 298.6L226.3 302.1L227 302.8L228.2 303.7L229 302.8L229 301.3L229.4 299.4L230.4 298.8L231.6 298.8L232.7 299.2L234.3 300.4L235.8 301L237 301.3L237.1 303.1L236.3 303.8L235.1 303.5L233.1 305.8L232 306.8L231.3 307.6L231 308.6L231.6 309.9L232.9 309.5L235.9 306.8L237.1 306.4L237.8 307.3L240.1 306.7L241 307.4L242.3 309.5L244.3 311.2L246.2 310.9L247.8 312.4L248.8 314.6L248.8 316.7L250.6 318.2L257.7 320.3L259.9 322.2L259.9 324.6L257.7 329.9L257.4 331.9L257.7 336.8L258.1 339.1L258.6 340L258.4 341L258.2 342.1L258.4 344L259.7 346L260 346.9L260.1 348.8L260.3 350.3L260.8 351.5L261.7 352.6L264.3 354.2L264.9 355L265.3 356.3L264.1 358.6L263.7 361.3L265 362.6L267 363.9L268.5 366.4L267.9 367.4L267 368L264 366L263.5 367.7L264.3 369.6L268.4 376.5L269.4 379.4L268.4 379.9L267.3 382.4L265.4 383.5L264.4 384.8L263.4 386.4L262.9 387.7L263.8 387.9L264.6 388.5L266.1 390.1L266.5 389.4L267.5 388.1L268 386.7L269.4 387L270.2 385.8L269.9 384.8L269.4 383.9L269.9 382.4L271.3 382.8L271.8 383.6L272.7 382.4L273.5 382.8L274.3 383.7L275.2 384.2L276 384.8L276.2 385.9L278.2 387.1L280.7 389.7L281.3 392.9L281.2 394L280.2 393.6L280.5 394.9L280.7 396.1L278.9 397.2L277.9 397.5L276.2 397.1L276.6 398.6L277.4 400L278.4 401.2L279.4 401.9L280.9 402.1L282.2 401.4L283.3 400.5L284.4 400.1L285.9 400.5L286.5 401.5L286.7 403.1L286.7 405.2L287.5 407.4L287.9 408.4L287.9 409.5L287.9 411.2L288.3 411.9L288.1 413.5L288.9 414.8L290 415.2L290.7 414.2L291.9 414.8L292.7 413.4L293.5 411.6L294.1 410.7L295 410.2L295.1 411.3L295.3 412.4L296.9 412.4L297.9 413.6L298.8 416.7L299.4 418.1L299.9 419.9L299.4 421.6L298 424.3L299.1 424.2L300 424.6L300.6 425.3L301.6 424.8L302.9 425.2L303.4 425.8L304.4 428.3L303.6 428.7L302.8 429.3L302.1 430.2L301.6 431.3L304.4 432.5L307.2 430.7L307.7 431.8L309 432.5L310 432.8L311.2 434.4L311.8 436.7L312.7 437.8L315.3 438.9L315.7 439.9L317 439.5L317.8 439.9L318.9 441.9L318.4 442.6L321.1 444.8L322.1 446L322.7 445.4L324.6 445.5L325.4 446L326.2 446.4L327 445.4L328.1 445.3L328.8 444.6L329.6 444.2L331.5 444.8L332.3 445.6L332.6 446.9L332.8 448.4L333.2 449.1L334.3 450.6L334.6 452L334.7 453.4L334.3 454.4L333.5 454.7M345.8 473.4L347 474.8\" fill=\"none\" stroke=\"#7fa9a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6.2 669.2L8.9 669.6L21.4 668.7L28.3 671.2L35.9 671.8L38.3 672.4L40.5 673.7L42.5 675.2L44.6 676.5L47.2 676.8L48.6 676.5L51 675.4L52.3 675.2L54.9 675.3L56.2 675.2L57.3 674.6L58.4 674.3L59.8 673.8L61 673L61.9 672.1L63 671.4L67 671.2L69.4 670.2L70.8 667.9L72.9 665.6L74.6 664.6L77.4 661L77.9 659.9L78.4 658.9L85.5 653.7L85.9 652.4L87 650.8L89.2 648.4L91.2 647.3L95.9 646.1L100.6 644L118.5 641.4L120.4 640.7L121.6 640.5L123.3 639.6L126.7 639.5L128.8 638.8L134.3 635.5L141.2 634.8L142.8 633.8L147 636.5L153.2 637.7L154.5 638.4L156.9 637L158.4 635.9L167.3 637.4L168.3 637.1L169.5 636.4L170.5 635.6L171 634.8L174.6 632.3L176.9 631.5L181.9 631.6L184.3 631.1L185.5 630.4L187.6 628.7L196.1 626.5L198.1 625.3L199.6 623.4L202.8 615.7L203.4 615L205.8 613L206.5 612L206.4 610.8L206 609.1L205.5 607.5L203.9 606.7L202.5 606.2L201.2 605.4L200.4 604.6L200.9 603.7L201.3 602.9L201.2 600L201.6 599.2L202 597.2L201.8 596L198.7 592.5L197.7 591.9L196.2 591.7L195.1 591.2L194 590.1L193.2 588.6L192.7 587.1L193.1 586L192 584.9L190.9 584.8L189.9 584.2L189.3 582.8L189.1 581.4L190.2 579.9L191.7 577.9L192.9 575.6L192.7 574.1L193.5 572L193.8 569.4L193.6 567L192.7 565.4L194.5 561.4L194.8 560.1L195.2 559.1L196.8 556.5L197.2 555.2L196.5 553.1L196.4 548.6L196.6 547.2L200.4 538.8L201.1 537.2L201.7 533.5L202 532.3L202.9 531.3L203.9 530.6L205.1 530.1L206.3 529.9L207.5 530.2L210 531.2L211.4 530.5L211.9 528.8L212.5 528.2L213.9 528.1L215.7 529L216.8 530.6L216.5 532.3L218.3 536.8L219.4 538.9L220.7 539.8L221.7 540L223.8 541.2L229 542.6L233.9 545.1L241.7 546.9L243.9 546.6\" fill=\"none\" stroke=\"#7fa9a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M348 24.7L346.1 22.6L344.7 20.8M318.5 -3.7L319.7 -3.1L321.2 -3.1L322.6 -3.5M324.2 -3.7L323 -2.6L323.6 -1.4L324.9 -0.6L326.1 0.4L326.6 1.8L326.5 2.9L327.6 3.4L327.7 4.9L327.3 6L327.5 7L328.8 7.4L330.6 10.8L331.2 11.8L333.9 13.9L334.9 14.3L336.2 14.5L336.7 16L337.5 16.9L338.7 16.9L341.9 18.2L343.6 19.3L344.7 20.8\" fill=\"none\" stroke=\"#7fa9a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M454.2 -3.7L453.7 -3.9M451 -3.9L443.3 -1.3L442.1 -1.1L440.7 -0.7L438.7 1.4L437.5 2.1L437.8 3.6L436.9 4L434.4 3.4L433.4 3.6L431.3 4.5L430.4 4.7L429.5 4.3L428.7 3.4L428.1 2.3L427.4 1.5L424.7 -0.3L423.1 -1.7L422.1 -2.1L421.8 -3.4L421 -3.8M393.1 -3.9L393.4 -3L392.9 -1.6L391.9 -1.8L390.4 -1.7L390.1 -0.1L389.9 0.9L389.5 1.8L388.4 2.4L385.8 4.7L385.6 6.3L384.2 6.6L384.7 8.6L383.7 9.5L382.2 10.1L381.2 10.8L379.5 12.7L378.9 14L379.4 15.7L378.3 16.2L375.2 18.9L374.3 19.2L371.2 22.5L370.1 23.4L370.7 24.5L371.8 24.7L371.3 25.6L370.9 26.3L370.6 27.2L370.6 28.5L369.6 28L369 29L369.8 29.8L368.8 31.1L367.9 32.5L367.9 33.9L369.3 34.9L368.8 35.6L367.3 36.2L368 37.1L368.6 38.5L369.1 39.9L369.3 41L366.5 43.9L367.3 45.8L365.8 45.7L364.9 47.1L365.6 48.4L365.4 49.3L364.1 50.9L362.9 53.1L362.3 53.9L361.4 54.2L360.6 54.6L359.1 56.8L358.2 57.3L359.2 61.1L358.3 61.8L357.6 63L358.2 63.6L359.6 64L360.2 64.6L359.8 66.6L359.2 67.8L358.8 68.8L359.2 70L359 71.5L358.4 72L358.8 72.8L359.2 73.8L358.2 74.3L357.2 74.5L355 74.5L354.4 75.1L353.4 75.8L352.3 75.9L351.6 77L351.3 78.1L350.6 79.9L350.3 81.7L351.2 82.7L350.3 84.2L350.2 85.6L350.9 89.7\" fill=\"none\" stroke=\"#7fa9a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-0.9 283.7L-0.9 279.7L-1.1 278.4L-1.7 277.5L-1.7 276.3L-0.1 275L1 272.7L-0 272.2L-1.6 272.3L-2.6 272L-2.7 270.2L-1.7 268.1L0.6 264.7L1 262.9L2.4 261.5L6.2 260.7L13.4 258.1L15.9 257.8L17.6 257.9L19.3 258.3L20.9 259.1L22.4 260.3L24.3 262.7L25.1 263.5L25.1 264.6L26.4 265.8L27.9 265.8L30.7 265.3L34.9 266.8L36.9 268.1L38.7 268.6L40.5 268.7L41.6 268.3L43.7 269.3L50.9 268.3L52.9 268.9L53.9 269.4L55.1 269.5L56.8 270.3L58.3 271.8L61.4 276.1L63.2 277.2L65.6 277.1L67.7 276L69.3 275.8L71.3 277.2L72 277.6L74 277.9L75.2 278.6L76.3 279.8L77 280.3L79.1 281L81.1 282.3L86.7 287.3L88.1 287.8L90.9 287.5L92.2 287.8L94.8 289.4L96.1 289.9L98.6 290L100.7 290.9L101.8 291L102.7 290.7L104.7 289.7L105.7 289.4L108.5 289.3L109.5 289.1L116.9 287.4L121.5 285.2L122.8 285.2L124.2 286.3L125.4 285.5L126.1 286.8L127.2 287.1L129.7 286.6L130.7 287.1L132 288.8L135.1 291L135.7 293.1L137 291.8L138.2 292L138.5 293L139 293.9L141 294.7L140.3 296.1L139.2 296.2L140.8 297.7L141.9 298.1L142.6 297.5L143.7 298.2L143.9 299.1L143.3 299.9L143.6 302.6L144.6 304.3L146 305.5L147.6 306.4L146.4 307.6L146.6 308.6L148.3 308.2L149.1 309.3L149.6 310.5L150.4 310.1L151.1 310.9L150.7 312.4L150 313.1L151.3 314.1L150.6 316.2L151.2 317L152.6 317.8L153.6 319.1L153.7 322.2L154.3 323.2L155.6 323.7L156.1 324.5L154 325.7L154.7 326.3L155.6 327.6L156.2 328.9L156.7 330L157.8 330.8L158.3 332L158.5 333.5L157.1 334.4L157.7 336.3L159 338.6L162.9 343.7L164.5 345.3L166.3 346.1L166.8 347.9L167 349.5L168 350.2L168.6 352.6L169 353.8L169.6 354.4L170.6 354.9L172.5 355.1L173.4 355.4L174.3 355.9L175 356.6L175.4 357.4L174.6 358.5L174.2 360.4L175.3 361.3L174.8 364L175.6 364.5L176.4 365.2L177.9 368.6L178.6 369.9L180.7 370.5L181.7 371.3L183.7 371.9L184.3 372.6L185.5 374.7L185.4 375.8L186 376.9L187.5 378.8L188.2 381.2L188.7 382.4L187.9 383L188.6 384L191.1 385.3L190.8 386.6L191.6 387L193.9 389.4L195.6 390.5L196.3 391.2L196.4 392.4L197.8 392.7L199.2 393.6L200.5 394.2L201.6 393.6L202.1 395L204 397.4L204.8 398.9L206 402L206.2 403.5L205.7 404.8L206.7 405.5L206.6 407.5L207.3 408.4L207.1 410.7L208.1 413.1L210.5 417.2L210.4 418.8L213.7 425.5L214.3 427.8L214.5 429L214.5 430.2L214.1 431.1L213.5 432.2L213.2 433.4L213.7 434.8L213 435.8L212.9 439.1L213.7 441.2L214.5 442.2L214.5 444.8L214.1 446.2L213.3 446.6L213.7 447.8L212.9 448.5L212.2 451.5L211.2 452.1L211.3 454.4L211.3 455.5L210.4 457.5L209.7 458.2L208.5 458.7L207.7 459.6L207.9 461.1L207.1 461.7L206.5 462.8L207.6 464.5L208.3 465.6L207.8 468.3L207.5 470.4L205.9 475L205.3 475.7L205.7 476.8L204.9 479.8L205 481.9L206.5 486.1L206.7 487.6L207.3 488.8L207 490.1L207 491.4L207.6 492.5L206.7 493.8L206.6 496.7L207.5 499.2L208.6 501.2L209.1 502L209.6 510.5L209.5 511.8L209.9 512.9L209 513.3L207.1 513.3L206.3 513.6L205.3 514.3L204.4 515.2L203.6 516.2L206.9 517.9L208.3 519L209.2 520.8L209.6 521.5L209.7 524.5L210.1 525.4L212.5 528.2\" fill=\"none\" stroke=\"#7fa9a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M181.8 177.9L180.7 177.9L179.4 178.4L178.7 179.5L178.3 181.3L177.9 182.6L177.3 183.8L176 184.3L169 183M111.9 164.6L117.1 167.9L121.2 170.1L122.6 171.5L124.1 172.2L125.3 173.2L125.8 174.6L126.8 175.5L128.9 175.8L130.7 176.1L144 183.7L151.5 186.1L159.9 186.7L161.3 184.2L163.3 182.4L164.7 181.7L166.2 181.4L167.7 181.7L169 183M181.8 177.9L182.8 177L183.5 175.5L184 174L184.3 172.8L185.3 172.5L186.5 173.1L188.7 171.2L189.9 170.5L191 170.3L196.2 170.6L197.4 171.5L198 173.1L198.9 173.4L201.7 173.4L202.6 174L203.5 174.8L204.7 175L207.3 175L208.5 175.3L210.6 176.6L219.6 177.9L220.5 179.6L221.1 181.4L221.9 182.9L222.8 183.6L223.3 185.7L224 186.2L228.6 190.4L227.6 192.2L227.1 193.7L227 195.6L227.1 199.7L225.8 204L221.5 207.7L220.7 208.2L217.4 211.4L217.8 212.6L218.4 215.3L218.9 216.4L222.6 217.6L227.9 217.7L229.4 218.8L230.4 217.9L231.4 218.6L232.3 219.8L233.1 220.6L234.1 220.4L236.7 219.1L238.1 218.8L238.7 219.5L238.1 222.9L238.9 223.7L239.1 224.7L238.2 226.9L236.7 229.9L239 231.8L239.9 232.3L241.3 232.3L242.2 232.9L243.9 231.9L244.8 230.4L245.8 229.5L247.2 230.4L247.8 231.5L248.6 233.4L249.2 234.1L256.3 235.5L258.2 235.3L258 234.1L258.9 233.4L260.2 233.7L261.6 232.9L262.5 231.7L264.9 233.5L266.3 235.4L266.9 236L265.7 236.8L264.8 237.7L264.5 238.6L265.3 239.3L265.2 240.5L264.1 240.9L262.5 241.4L263 242.6L263.7 243.6L264.6 244.2L266.5 244.6L267.6 245.6L268 247L269.1 246.1L270.4 246L271.6 246.6L272.5 247.5L273 248.5L275.9 251.4L276.6 252.5L276.6 254.4L276.5 255.9L276.2 256.8L276.9 258L277.4 259.4L280.2 262.2L281 264.1L281.9 264.9L287.4 266L290.4 265.7L297.5 266.7L298.4 267L299.1 267.4L302.4 271L302.8 272L302.2 272.5L301.6 273.2L302.2 275.5L302.7 276.4L303.4 276.8L304.5 276.9L305.6 277.3L306.4 278L306.4 279.3L308.9 280.5L309.6 281L310.3 281.8L311.2 282.9L312.1 283.5L313 283.8L314.6 284L315.3 284.6L315.8 285.8L316.7 288.4L318.4 291.8L319.3 294L320.4 295.7L322.5 296.7L336.6 297.5L337.3 296.9L337.7 295.3L347.2 295L350.5 299.9L352 300.3L352.5 299.2L352.1 298.4L353.1 297.1L354.1 298.1L355 299.6L355.8 300.4L356.6 300.7L359 302.1L359.7 302.8L359.9 305.2L362.7 306.4L364.1 308L365.3 308.2L367.1 306.5L368.1 305.8L373.3 307L375.3 308.3L377 309.8L378 311.4L381.2 318.8L381.8 319.7L383.4 320.9L383.6 322.3L383.4 323.3L383.9 324.9L385.1 325.6L386.2 326.3L387 327.4L387.3 328.6L387.6 334.3L390.9 336L392.3 337.1L391.1 338.8L390.1 339.5L389.8 340.6L387.6 343.7L387 344.8L388.3 346.3L393.5 347.8L395.8 349.7L396.7 350.2L399.1 350.9L399.9 351.4L402 354.1L403.5 356.5L407.8 361.7L409.2 362.8L411.2 363.3L412.5 364.2L413.8 366L414.6 366.8L417.7 368.1L420 369.7L421.3 370.5L421.6 371.8L421.4 373.2L420.5 374.1\" fill=\"none\" stroke=\"#7fa9a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20.6 140.7L18.4 140L11 139.4L9.7 138.9L7.2 137.3L6.3 136.9L5.1 136.7L2.6 135.7L1.7 135.1L0.8 133L-0 132.2L-1.2 132L-2.2 131.2L-3.3 130.5L-3.7 128.5\" fill=\"none\" stroke=\"#7fa9a4\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M503.9 218.9L503.7 221.2L498.6 220.2L498 218.7L496.7 214.9L493 213.2L486.1 212.8L480.6 210.2L477.5 208L471.8 202.8L459.3 193.5L452.6 189.5L445.3 184.2L429.4 174.4L428.7 170.6L432.7 169.2L442 171.8L446.1 173.7L455.9 178.4L462.4 182.2L472.5 186.2L475.4 184.5L474.1 178.8L474.4 172.2L477.2 170.2L479.6 176.9L485.9 183.9L495 195.4L500.2 202.6L505.5 210L505.5 212.2L503.9 218.9L503.9 218.9ZM635.2 544.6L628 540.6L617 536L615.4 534.2L614.3 532.3L614.1 530.1L616.5 524.1L614.8 518.6L613.2 515.3L611.8 513.1L604.8 508.3L602 505.2L597.8 503.6L596.6 500L593.1 498.5L592.7 497.2L590.9 495.7L582.1 500.1L582.1 498.6L589.3 489.1L589.4 487.4L588.7 486.7L586.3 486L583.8 489.8L582.2 490.4L580 488.9L577.2 491.2L575.9 491.4L575.3 490.3L575.8 486.1L575.4 483.7L574.3 481.9L568.9 479.6L566.3 480.1L564.1 479.4L563.6 480.6L563.9 483.9L563.9 485.6L562.6 486.6L561.2 485.1L560.8 481.1L560.1 479.7L557.2 476.9L552.8 475.8L551.6 477.5L550.6 478.5L548.5 478.6L546.2 476.8L543 469.8L539.4 470.6L535.7 466.5L535.1 464.9L535.5 463.7L536.9 462.6L539.9 462.1L544 462.3L548.4 463.8L554.7 468.6L557.5 469.9L559.2 469.7L559 466.5L559.5 465.6L560.6 465.8L561.6 465.7L562.6 464.7L562.2 460.8L562.3 459.3L566.8 463.8L568.8 465.7L570.5 466.5L572.3 465.8L585 468.3L585.6 470.2L585.2 472.2L581.9 472.3L580.5 473.4L578.1 480L579 482L581.1 483.3L583.7 482.9L587.6 480.2L590.6 468.9L592.2 467.2L595.1 468L597.3 470.8L597.3 472.4L595.2 474.3L594.9 477.4L596.5 479L599.3 479.9L601 485.4L602.4 495.2L606.4 499.5L613.6 512.5L622.5 526.4L629.4 535.5L636.8 541.2L637.6 542.9L635.2 544.6L635.2 544.6ZM629.5 353.8L627.6 357.4L624.3 357.5L614.6 359.4L609.4 361.3L600.5 356.3L587.8 351.4L577.6 354.3L564.1 360.1L563.3 362.8L563.7 366.6L563.1 368.4L558.7 369.1L547.3 382.8L536.4 401.6L535.3 405.2L534.5 408.5L527 411.8L525.9 411L528 406.6L531.2 393.5L532.7 392.1L533.3 392.8L535.6 391.2L538.9 386.2L539.8 382.4L543.2 378.1L549 372L550.8 367.8L550.9 365.4L549.8 357.4L549.2 349.5L552 348.3L556.9 348.1L561.6 349.5L565.3 350L567.1 346.6L568.6 345.3L571.5 347.3L575.3 348.1L578.6 347.1L581.6 345L595.9 346.4L611.6 345.5L616.9 337.8L616.8 324.8L618 323.3L619.4 323.4L626 340.3L629.5 353.8L629.5 353.8Z\" fill=\"#cfe0dc\" stroke=\"#8aa39a\"/><path d=\"M348.2 88.7Q201 482 308.8 887.8\" fill=\"none\" stroke=\"#123b35\" stroke-width=\"3\" stroke-dasharray=\"2 9\" stroke-linecap=\"round\"/><path d=\"M257.1 887.0Q344 700 522.9 598.2M522.9 598.2Q374 364 348.2 88.7\" fill=\"none\" stroke=\"#a1341c\" stroke-width=\"3\" stroke-dasharray=\"11 7\"/><text x=\"564.7\" y=\"729.4\" font-size=\"25\" fill=\"#4f7a76\" text-anchor=\"middle\" font-style=\"italic\">Чорне море</text><text x=\"573.5\" y=\"543.3\" font-size=\"22\" fill=\"#465e57\" text-anchor=\"middle\">Крим</text><text x=\"535.3\" y=\"191.8\" font-size=\"20\" fill=\"#3f716c\" text-anchor=\"start\" font-style=\"italic\">Дніпро</text><text x=\"164.7\" y=\"207.1\" font-size=\"20\" fill=\"#465e57\" text-anchor=\"middle\" letter-spacing=\"3\">КИЇВСЬКА РУСЬ</text><text x=\"505.9\" y=\"949.7\" font-size=\"20\" fill=\"#465e57\" text-anchor=\"middle\" letter-spacing=\"3\">ВІЗАНТІЯ</text><text x=\"158.8\" y=\"761.5\" font-size=\"19\" fill=\"#465e57\" text-anchor=\"middle\">Болгарія</text><circle cx=\"348.2\" cy=\"88.7\" r=\"8\" fill=\"#123b35\"/><text x=\"364.2\" y=\"82.7\" font-size=\"25\" fill=\"#123b35\" text-anchor=\"start\" font-weight=\"bold\">Київ</text></g><g class=\"stop\" data-stop=\"1\" tabindex=\"0\" role=\"button\"><circle cx=\"420.6\" cy=\"435.1\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"420.6\" y=\"441.1\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">1</text><text x=\"400.6\" y=\"421.1\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"end\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Гирло Дніпра</text></g><g class=\"stop\" data-stop=\"5\" tabindex=\"0\" role=\"button\"><circle cx=\"257.1\" cy=\"887.0\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"257.1\" y=\"893.0\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">5</text><text x=\"235.10000000000002\" y=\"894.0\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"end\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Царгород</text></g><g class=\"stop\" data-stop=\"6\" tabindex=\"0\" role=\"button\"><path d=\"M260.6 885.8L308.8 887.8\" stroke=\"#a1341c\" stroke-width=\"2\"/><circle cx=\"308.8\" cy=\"887.8\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"308.8\" y=\"893.8\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">6</text><text x=\"330.8\" y=\"894.8\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"start\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Хрисополь</text></g><g class=\"stop\" data-stop=\"7\" tabindex=\"0\" role=\"button\"><circle cx=\"106.5\" cy=\"950.5\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"106.5\" y=\"956.5\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">7</text><text x=\"128.5\" y=\"958.5\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"start\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Абідос</text></g><g class=\"stop\" data-stop=\"8\" tabindex=\"0\" role=\"button\"><circle cx=\"522.9\" cy=\"598.2\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"522.9\" y=\"604.2\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">8</text><text x=\"544.9\" y=\"624.2\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"start\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Корсунь</text></g><g class=\"stop\" data-stop=\"9\" tabindex=\"0\" role=\"button\"><circle cx=\"336.5\" cy=\"113.5\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"336.5\" y=\"119.5\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">9</text><text x=\"314.5\" y=\"131.5\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"end\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Василів</text></g><g class=\"stop\" data-stop=\"10\" tabindex=\"0\" role=\"button\"><circle cx=\"617.6\" cy=\"296.2\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"617.6\" y=\"302.2\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">10</text><text x=\"617.6\" y=\"340.2\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Дніпрові пороги</text></g></svg>",
+            "<svg viewBox=\"0 0 800 799\" role=\"group\" aria-label=\"Карта: Київ біля Почайни\"><g><rect width=\"800\" height=\"799\" fill=\"#f7efd9\"/><path d=\"M804 775.203L801.9 773.5L797.8 770.4L793.1 766.7L786.4 761.5L783.3 759.3L774.2 751.4L766 745.1L741.4 726.2L734.2 720.8L723.9 713.6L722.6 712.3L721.7 710.9L718.7 708.7L711.9 704.2L705.1 699.8L701.9 698.4L695.2 693.8L689.4 689.6L675.4 681L668.5 676.7L665 674.6L657.6 670.2L651.2 666.2L638.6 658.5L626.2 650.9L616.4 644.8L605.9 638.4L602.9 636.6L594.6 631.1L585.7 626L576.2 620.7L562.3 612.3L551.2 605.1L543.3 599.8L537.7 596.2L530.3 591.5L525.6 588.4L520.9 585.4L516.8 582.5L508.4 577.2L502.8 573.5L495.3 568.4L492.1 566L487.4 561.5L476 551.4L462.4 539.3L448.4 527.1L444.8 524.2L441 520.9L437.3 517L434 511.8L431.4 507L426.7 498.4L422.9 492.1L420 485.8L415.7 474.2L415 471.6L412.3 461.2L408.2 445.2L407.2 440.2L405.6 432.1L404 424.9L403.2 420.8L401 405.9L400.3 400.6L396.2 376.1L392.8 351.2L392 349.7L391.3 348.2L391.2 346.7L391.9 345.6L388.2 317.5L389.3 317.3L389.9 317.9L390.9 318.3L392.1 318.2L392.8 317.7L393.3 316.9L393.2 315.3L392.7 314.5L391.9 314.1L390.9 314L389.8 314.5L389.2 315.4L388 315.7L384.6 290.5L383.5 280.8L382.2 270.4L381.2 264.3L379.5 253.7L378.8 248.9L378.1 244.7L377.5 239.1L377 235.3L377.1 233.8L377.6 232.6L378.9 231.4L381.8 228.2L383.8 225.5L386.2 222.7L387.2 221.3L389.3 218.8L391 216.5L392.1 215.2L392.6 213.8L446.4 148.8L447.3 148.1L448.8 146.7L451.3 144.1L455.5 139.2L462.7 130.7L466.9 125.3L474.3 116.3L484.7 103L494.9 89.7L505.9 74.7L514.4 63.3L516 62L517.4 61L518.9 60.3L520 59.2L526.1 48.1L527.8 45.8L529.2 43.9L532.3 39.7L537.9 32.1L541.4 27.4L545.3 21.9L548.6 16.6L552.2 10.8L555.9 5.1L560 -1.8L561.236 -4L689.663 -4L688.7 -2.8L677.9 10.1L673.9 15.1L668.5 20.2L661.8 26.4L652.3 36.8L642.1 46L638.5 49.9L636.2 53.8L635 57.1L633 59.9L630.5 62.7L626.7 66.4L622.4 70L618.1 72.7L614.4 75.8L605.1 84.1L602.4 87.1L600 90.2L597.7 93.3L588.6 108.2L584 115.4L580.9 119.2L577.3 124.6L575.6 127.6L572.5 132.2L569.4 138.5L567.1 144.9L565.6 147.8L562.6 154.3L558.2 161.2L554.1 167.2L548.6 175.6L544.7 180.5L541.9 183.8L539.8 186.9L538 190.2L536.1 194.9L532.7 204.2L530.7 209.3L528.7 212.9L525.3 219.1L521.8 223.2L517.4 227.8L514.6 231.3L511.4 236.1L510 239L509.7 241.7L509.6 244.6L509.5 247.9L509.3 251.9L508.5 256L506.8 259.8L505.9 261.7L504.8 263.8L504.2 266.4L503.8 269L503.6 271.7L503.4 276.4L503.9 280L504.4 284L505 289L505.2 293L505.1 296L505.1 303.6L505.1 310.2L505.2 315.9L505.4 320.6L505.7 328.2L505.9 334.6L506.2 338.5L506.9 343.7L507.5 347.8L508.2 352.9L509 358.8L509.7 363.6L510.6 367.2L511.2 371.6L511.8 374.6L512.9 379.3L514.1 386.8L515 392.2L517.6 403.7L521.1 413.6L526.1 427L531.8 443.8L536.3 454.6L540.1 463L547.4 475.6L552.3 484.6L556.1 491.3L559.2 497.3L561.4 501.9L563.5 505.3L567 508.9L569.7 511.8L572.4 513.9L574.3 514.9L579.3 518.1L587.1 528.1L592.8 534.9L598.4 540L599.1 541.2L600.1 543.1L603.2 545.9L606.6 548.2L607.6 549L609.4 550.5L611.7 552.8L615.8 556.2L617.1 556.4L620.1 557.3L626.2 559.8L630.7 561.5L638.1 564.5L645 567.7L648 569.2L653.5 571.7L662.4 575.4L671.2 579.1L676 581.5L680.5 583.8L684.8 585.5L687.6 586.6L691.3 588L696.8 589.9L699.1 592.6L700.4 594.7L701.7 596.1L703.1 597.2L705.8 598.3L708.4 598.4L710.8 598.1L712.2 597L713.1 595.8L714.1 593.1L716 590.1L716.8 589.1L719.3 587.7L720.3 587.5L721.5 586.8L722.8 586.2L724.3 585.6L725.8 585.4L730.6 585.7L732.7 585.8L733.5 585.3L734.4 584.8L735.9 583.4L737.3 580.5L739.3 578.2L741.4 576.9L742.9 576.8L744.3 577L746.8 578.2L749.6 579.8L752 581.5L758.2 586.3L758.9 586.7L760.2 589.4L762.8 592.2L765.4 596.2L767.1 599.5L769.6 605.2L771.2 608.9L772 611.6L772.2 613.4L772.3 615.1L772.1 616.1L770.9 617.9L770.1 618.9L770 620.1L770.8 624.8L772.4 631L774.1 634.4L777.5 638.4L780 640.6L782.6 642.4L785 644.1L787.6 645.6L789.9 647L792.3 648.7L795.4 650.7L800.1 654L804 655.8L804 516.6L800.6 512.6L797.1 509.1L794.5 506.3L792.5 503.5L791.9 502.9L788.9 499.1L787.9 497.5L787.1 495.8L786.9 494L786.3 489.4L785.8 486.4L787.2 484.3L792.9 479.7L795.9 475.7L798.9 471.6L803.7 466.7L804 362.478L802.8 360L802.1 359.1L801.3 358.1L799 355.7L795.2 351.4L794 348.5L793.1 346.4L791.9 341.4L791.7 338.9L791.1 334.5L791.8 329L795 324.6L796.8 323.3L797.8 322.8L799.9 321.7L802.2 320.6L804 320.086Z\" fill=\"#cfe0dc\" stroke=\"#8aa39a\" stroke-width=\"1.5\"/><path d=\"M392.6 213.2L391.7 211.5L389 206.9L387.6 205.2L386.8 204.5L385.4 204.1L384.1 204.3L382.9 205.3L382 206.3L381.4 206.9L379.3 207.3L375.8 207.2L372.7 206.1L371.5 197.8L369.9 186.6L367.3 166.5L366.8 162.5L366.9 158.7L367.5 154.9L368.7 148.2L368.5 146.3L368.1 142.9L365.1 122.9L365 121.8L364.5 120.9L363.5 119.7L361.5 117.6L358.7 114.4L348.1 103.9L325.1 77.7L322.5 75L321.8 74.2L318.7 71.1L313 64.2L312.3 63.2L311.2 61.9L276.4 32.9L271.5 28.7L264.8 22.9L257.9 17.2L257.1 16.5L244.4 5.9L234.8 -1.9L232.509 -4L347.502 -4L348 -2.2L349.7 5.1L350.9 6.8L352.5 8.1L353.9 10.1L355.2 12.2L356.5 15.5L357.3 19.8L358.1 22.5L359.3 24.5L361.3 26.2L363.7 27.4L368.9 29.5L372.2 31.7L373.7 33L377.3 36.8L379 39.2L387.5 48.6L395.3 57.1L401.8 64.2L406.4 69.6L409.9 73.5L412.5 75.8L413.7 76L414.9 75.5L419 72L422.9 67.7L425.3 65L427 63.2L428.6 61.6L431.3 58.6L433.9 55.4L435 53.8L436.2 51.8L437.4 49.5L438.1 48.6L445.5 39.6L451.2 35.3L471 52.8L475.6 56.9L474.4 58.2L439.2 98.3L432.3 100.6L429 101.9L427.1 104.8L423.5 108.8L416.3 117.2L416.6 118.6L417.8 124.4L418.4 126.9L418.5 130L418.4 133.3L418.3 138.3L419.3 142.7L421.1 145.4L422.8 147L424.6 148.5L425.7 148.8L427.1 148.3L428.5 148.1L430.4 148L433.1 148.2L444.9 148.9L446.4 148.8L392.6 213.2Z\" fill=\"#cfe0dc\" stroke=\"#8aa39a\" stroke-width=\"1.5\"/><text x=\"666.7\" y=\"661.3\" font-size=\"23\" fill=\"#3f716c\" text-anchor=\"middle\" font-style=\"italic\" transform=\"rotate(37 666.7 661.3)\">Дніпро сьогодні</text><text x=\"247.6\" y=\"239.4\" font-size=\"23\" fill=\"#465e57\" text-anchor=\"middle\" letter-spacing=\"4\">ПОДІЛ</text><text x=\"133.3\" y=\"649.3\" font-size=\"21\" fill=\"#465e57\" text-anchor=\"middle\" letter-spacing=\"3\">ВЕРХНЄ МІСТО</text><ellipse cx=\"415\" cy=\"255\" rx=\"32\" ry=\"108\" fill=\"#7fa9a4\" fill-opacity=\".28\" stroke=\"#3f716c\" stroke-width=\"2\" stroke-dasharray=\"7 6\" transform=\"rotate(-10 415 255)\"/></g><g class=\"stop\" data-stop=\"2\" tabindex=\"0\" role=\"button\"><circle cx=\"363.8\" cy=\"335.2\" r=\"24\" fill=\"none\" stroke=\"#a1341c\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/><circle cx=\"363.8\" cy=\"335.2\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"363.8\" y=\"341.2\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">2</text><text x=\"337.8\" y=\"342.2\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"end\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">≈ Церква святого Іллі</text></g><g class=\"stop\" data-stop=\"3\" tabindex=\"0\" role=\"button\"><circle cx=\"285.7\" cy=\"568.5\" r=\"24\" fill=\"none\" stroke=\"#a1341c\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/><circle cx=\"285.7\" cy=\"568.5\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"285.7\" y=\"574.5\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">3</text><text x=\"261.7\" y=\"592.5\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"end\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">≈ Пагорб Перуна</text></g><g class=\"stop\" data-stop=\"4\" tabindex=\"0\" role=\"button\"><circle cx=\"226.7\" cy=\"502.7\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"226.7\" y=\"508.7\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">4</text><text x=\"248.7\" y=\"492.7\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"start\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Десятинна церква</text></g><g class=\"stop\" data-stop=\"11\" tabindex=\"0\" role=\"button\"><circle cx=\"415\" cy=\"255\" r=\"24\" fill=\"none\" stroke=\"#a1341c\" stroke-width=\"2\" stroke-dasharray=\"4 5\"/><circle cx=\"415\" cy=\"255\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"415\" y=\"261\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">11</text><text x=\"443\" y=\"262\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"start\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">≈ Почайна</text></g><g class=\"stop\" data-stop=\"12\" tabindex=\"0\" role=\"button\"><circle cx=\"397.9\" cy=\"554.5\" r=\"16\" fill=\"#a1341c\" stroke=\"#fffdf6\" stroke-width=\"2.5\"/><text x=\"397.9\" y=\"560.5\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">12</text><text x=\"417.9\" y=\"586.5\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"start\" fill=\"#123b35\" stroke=\"#fffdf6\" stroke-width=\"5\" paint-order=\"stroke\" stroke-linejoin=\"round\">Володимирська гірка</text></g></svg>"
+          ],
+          "legend": [
+            {
+              "swatch": "<svg viewBox=\"0 0 46 10\" width=\"46\" height=\"10\" aria-hidden=\"true\"><path d=\"M2 5H44\" stroke=\"#a1341c\" stroke-width=\"3\" stroke-dasharray=\"9 5\"/></svg>",
+              "html": "шлях Анни до Корсуня, а потім до Києва"
+            },
+            {
+              "swatch": "<svg viewBox=\"0 0 46 10\" width=\"46\" height=\"10\" aria-hidden=\"true\"><path d=\"M3 5H44\" stroke=\"#123b35\" stroke-width=\"3\" stroke-dasharray=\"1 8\" stroke-linecap=\"round\"/></svg>",
+              "html": "військо з Русі на допомогу Василієві"
+            },
+            {
+              "html": "Лінії лише сполучають місця. Самих доріг літопис не описує."
+            }
+          ],
+          "stops": [
+            {
+              "mark": "1",
+              "name": "Гирло Дніпра",
+              "html": "Рибалки з Корсуня, яким договір 944 року обіцяє спокій.<br><small><a href=\"http://litopys.org.ua/litop/lit03.htm#page28\">Договір</a></small>",
+              "to": "stop1"
+            },
+            {
+              "mark": "2",
+              "name": "≈ Церква святого Іллі",
+              "html": "Тут за князя Ігоря присягали християни. Літопис ставить її над Ручаєм. Теперішня церква на Подолі молодша років на сімсот.<br><small><a href=\"http://litopys.org.ua/litop/lit03.htm#page30\">Літопис</a> · <a href=\"https://knmc.kyivcity.gov.ua/illinska-tserkva/\">Теперішня церква</a></small>",
+              "to": "stop2"
+            },
+            {
+              "mark": "3",
+              "name": "≈ Пагорб Перуна",
+              "html": "Спершу ідоли, потім церква святого Василія.<br><small><a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис</a></small>",
+              "to": "stop3"
+            },
+            {
+              "mark": "4",
+              "name": "Двір варяга й Десятинна церква",
+              "html": "За літописом, це те саме місце. Археологи знайшли під церквою язичницький цвинтар.<br><small><a href=\"http://litopys.org.ua/litop/lit05.htm#r983\">Літопис</a> · <a href=\"https://www.mdch.kyiv.ua/node/732\">Музей</a></small>",
+              "to": "stop4"
+            },
+            {
+              "mark": "5",
+              "name": "Царгород",
+              "html": "Столиця Візантії, місто Анни та її братів. Сюди ж, за літописом, їздили княжі посли.<br><small><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Konstantinopol\">Константинополь</a></small>",
+              "to": "stop5"
+            },
+            {
+              "mark": "6",
+              "name": "Хрисополь",
+              "html": "Літо 988 року. Вояки з Русі б’ються за Василія II.<br><small><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка</a></small>",
+              "to": "stop6"
+            },
+            {
+              "mark": "7",
+              "name": "Абідос",
+              "html": "Квітень 989 року. Гине Варда Фока.<br><small><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка</a></small>",
+              "to": "stop7"
+            },
+            {
+              "mark": "8",
+              "name": "Корсунь",
+              "html": "Облога, стріла, шлюб. А хрещення князя? Літопис каже «тут», житіє каже «раніше».<br><small><a href=\"http://litopys.org.ua/litop/lit06.htm#r988\">Літопис</a> · <a href=\"https://lib.chmnu.edu.ua/pdf/pidruchnuku/55/32.pdf#page=83\">Житіє</a></small>",
+              "to": "stop8"
+            },
+            {
+              "mark": "9",
+              "name": "Василів",
+              "html": "Нинішній Васильків. Дехто казав, що князь хрестився тут.<br><small><a href=\"http://litopys.org.ua/hrushrus/iur10903.htm\">Грушевський</a></small>",
+              "to": "stop9"
+            },
+            {
+              "mark": "10",
+              "name": "Дніпрові пороги",
+              "html": "Звідси Перуна вже не відпихали.<br><small><a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис</a></small>",
+              "to": "stop10"
+            },
+            {
+              "mark": "11",
+              "name": "≈ Почайна",
+              "html": "Рукав Дніпра біля Подолу. Десь у цих водах стояли кияни.<br><small><a href=\"https://esu.com.ua/article-881097\">Почайна</a></small>",
+              "to": "stop11"
+            },
+            {
+              "mark": "12",
+              "name": "Володимирська гірка",
+              "html": "Пам’ятник 1853 року з барельєфом.<br><small><a href=\"https://diaz.kyiv.ua/objects/pamyatnyk-svyatomu-volodymyru-najstarishyj-monument-kyyeva-ta-symvol-mista/\">Опис</a></small>",
+              "to": "stop12"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [],
+          "notes": [
+            {
+              "id": "nundefined",
+              "html": "Береги й річки сучасні: <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>, Київ © <a href=\"https://www.openstreetmap.org/copyright\">учасники OpenStreetMap</a>. Знаком ≈ позначено місця, відомі лише приблизно."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dates",
+      "title": "Стрічка часу",
+      "blocks": [
+        {
+          "type": "dates",
+          "heads": [
+            "Київська Русь",
+            "Світ довкола"
+          ],
+          "rows": [
+            {
+              "date": "867",
+              "here": "Якісь руси вже прийняли єпископа. <a href=\"https://www.m-hrushevsky.name/uk/History/1895/VyjimkyZZherel/12PatriarxFotij.html\">Фотій</a>",
+              "world": "Про це пише патріарх у Царгороді."
+            },
+            {
+              "date": "944",
+              "here": "У Києві присягають і Перунові, і в церкві. <a href=\"http://litopys.org.ua/litop/lit03.htm#page30\">Літопис</a>",
+              "world": "Візантія укладає договір з Ігорем."
+            },
+            {
+              "date": "963",
+              "world": "Народжується Анна. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Anna_h\">Енциклопедія</a>"
+            },
+            {
+              "date": "966",
+              "world": "Хреститься польський князь Мешко I. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка</a>"
+            },
+            {
+              "date": "968",
+              "world": "Оттонові I відмовляють у багрянородній нареченій. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Anna_h\">Енциклопедія</a>"
+            },
+            {
+              "date": "983",
+              "here": "Гинуть варяг-християнин і його син. <a href=\"http://litopys.org.ua/litop/lit05.htm#r983\">Літопис</a>"
+            },
+            {
+              "date": "987",
+              "here": "Київ погоджується допомогти Василієві II. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка</a>",
+              "world": "Варда Фока проголошує себе імператором."
+            },
+            {
+              "date": "988",
+              "here": "Під цим роком літопис ставить усе хрещення. <a href=\"http://litopys.org.ua/litop/lit06.htm#r988\">Літопис</a>",
+              "world": "Битва під Хрисополем. Про сватання до Анни знають і у Франції. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка</a>"
+            },
+            {
+              "date": "989",
+              "here": "Між квітнем і липнем здобуто Корсунь. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Korsunskii_Pohid&amp;Z21ID=\">Котляр</a>",
+              "world": "Варда Фока гине під Абідосом. У небі вогняні стовпи. <a href=\"http://litopys.org.ua/hrushrus/iur10903.htm\">Грушевський</a>"
+            },
+            {
+              "date": "990",
+              "here": "За Котляром, навесні Анна й Володимир прибувають до Києва. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Korsunskii_Pohid&amp;Z21ID=\">Котляр</a>"
+            },
+            {
+              "date": "996",
+              "here": "Десятинна церква одержує десятину. <a href=\"http://litopys.org.ua/litop/lit06.htm#r996\">Літопис</a>"
+            },
+            {
+              "date": "1011",
+              "here": "Помирає Анна. <a href=\"http://litopys.org.ua/litop/lit06.htm#r1011\">Літопис</a>"
+            },
+            {
+              "date": "1015",
+              "here": "Помирає Володимир. <a href=\"http://litopys.org.ua/litop/lit06.htm#r1015\">Літопис</a>"
+            },
+            {
+              "date": "1018",
+              "here": "Анастас залишає Київ. <a href=\"http://litopys.org.ua/litop/lit07.htm#r1018\">Літопис</a>",
+              "world": "Польський князь Болеслав вертається додому зі здобиччю."
+            },
+            {
+              "date": "1054",
+              "world": "Східна й західна церкви розходяться. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myths",
+      "title": "Три міфи",
+      "blocks": [
+        {
+          "type": "row",
+          "kind": "myth",
+          "body": [
+            {
+              "type": "heading",
+              "label": "Міф перший",
+              "html": "До Володимира в Києві не було християн."
+            },
+            {
+              "type": "text",
+              "html": "Тоді хто присягав у церкві святого Іллі за князя Ігоря? У самому договорі 944 року охрещені посли кажуть, що вже присягнули в церкві. Нехрещеним той самий договір велить покласти щити й оголені мечі."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n42",
+              "n": "42",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit03.htm#r945\">Посли й купці на початку договору</a> · <a href=\"http://litopys.org.ua/litop/lit03.htm#page29\">Кінець договору</a> · <a href=\"http://litopys.org.ua/litop/lit03.htm#page30\">Оповідь про присягу</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "kind": "myth",
+          "body": [
+            {
+              "type": "heading",
+              "label": "Міф другий",
+              "html": "Уся Русь охрестилася за один день."
+            },
+            {
+              "type": "text",
+              "html": "Простежте, куди літописець веде нас після ріки. Князь починає ставити церкви по містах і приводити людей до хрещення по містах і селах. Він лише починає. Галушка пише, що до 988 року християнська віра поширювалася Руссю вже понад сто років. А після? На північно-східних околицях проти неї повставали ще в 1020-х і 1070-х роках."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n43",
+              "n": "43",
+              "html": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис, хрещення по містах і селах</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка про поширення християнства</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "kind": "myth",
+          "body": [
+            {
+              "type": "heading",
+              "label": "Міф третій",
+              "html": "Крим — «первинна купіль» Росії."
+            },
+            {
+              "type": "text",
+              "html": "Так 2014 року, загарбавши півострів, казав Путін. Перевірмо. Хрестився київський князь, і людей він покликав до ріки в Києві. Корсунь тоді був візантійський, і князь повернув його Візантії. Москву вперше згадано аж 1147 року. Житіє взагалі ставить хрещення князя перед Корсунем. Та й святинею це місце зробили пізно. Ще в першій половині XIX століття мандрівники бачили тут «купи каміння» й жодного паломника. Собор над руїнами звели в 1861–1892 роках, за Російської імперії. Сьогодні давній Корсунь лежить у Севастополі, в українському Криму, який окупувала Росія."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n44",
+              "n": "44",
+              "html": "<a href=\"https://www.ukrinform.ua/rubric-crimea/2581194-ci-dijsno-krim-pervinna-kupil-ta-duhovne-dzerelo-rosii.html\">Історик Сергій Громенко про цей міф</a> · <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Moskva\">Перша згадка про Москву</a> · <a href=\"https://lib.chmnu.edu.ua/pdf/pidruchnuku/55/32.pdf#page=83\">Житіє</a> · <a href=\"https://esu.com.ua/article-27809\">Історія собору</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "title": "Чого ми досі не знаємо",
+      "blocks": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "list",
+              "items": [
+                "Де й котрого дня охрестився князь? Літопис і житіє розходяться. <a href=\"http://litopys.org.ua/litop/lit06.htm#page63\">Літопис</a> · <a href=\"https://lib.chmnu.edu.ua/pdf/pidruchnuku/55/32.pdf#page=83\">Житіє</a>",
+                "Навіщо він пішов на Корсунь, примусити Василія чи допомогти йому? <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка</a>",
+                "Якого року кияни ввійшли в ріку? Називають 988, 989 і 990. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Khreschennia_Rusi\">Галушка</a> · <a href=\"https://history.org.ua/LiberUA/ruthenica_2016_13/ruthenica_2016_13.pdf#page=80\">Арістов</a>",
+                "Чи була того дня на березі Анна? <a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис</a>",
+                "Що думали матері, у яких забрали дітей? <a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис</a>"
+              ]
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Де це побачити",
+      "blocks": [
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "<strong>Десятинна церква.</strong> На Старокиївській горі, біля Національного музею історії України, викладено обриси фундаментів. Обійдіть їх і порахуйте кроки: 41 метр завдовжки, 34 завширшки. Стіни домалюйте самі."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n45",
+              "n": "45",
+              "html": "<a href=\"https://emuseum.ua/church-of-the-tithe/\">План фундаментів</a> · <a href=\"https://guide.kyivcity.gov.ua/places/ohlyadovyy-maydanchyk-na-starokyyivskiy-hori\">Старокиївська гора</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "pictures",
+              "items": [
+                {
+                  "file": "fundamenty",
+                  "width": 1200,
+                  "height": 450,
+                  "alt": "Кам’яні обриси фундаментів на площі, позаду будівля музею",
+                  "caption": "<strong>Церква по коліно.</strong> Так сьогодні виглядає місце, де поховали Анну. За деревами видно музей історії України.<small>Фото Сарапулова, 2020, <a href=\"https://commons.wikimedia.org/wiki/File:Фундаменти_Десятинної_церкви_DSC_0628_stitch.jpg\">CC BY-SA 4.0</a></small>"
+                }
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "<strong>Володимирська гірка.</strong> Спершу обійдіть постамент і знайдіть грань із барельєфом, а вже потім дивіться на князя."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n46",
+              "n": "46",
+              "html": "<a href=\"https://diaz.kyiv.ua/objects/pamyatnyk-svyatomu-volodymyru-najstarishyj-monument-kyyeva-ta-symvol-mista/\">Пам’ятник святому Володимиру</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "<strong>Нижній пам’ятник.</strong> На березі біля Подолу стоїть колона 1802–1808 років, найстаріший пам’ятник Києва. Її поставили на честь Магдебурзького права, тобто права міста керувати собою. Є в неї й друга назва, нижній пам’ятник святому Володимирові. За переказом, тут хрестили княжих синів."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n47",
+              "n": "47",
+              "html": "<a href=\"https://diaz.kyiv.ua/objects/pamyatnyk-magdeburzkomu-pravu/\">Пам’ятник Магдебурзькому праву</a> · <a href=\"https://mincult.gov.ua/wp-content/uploads/2023/09/m._kyyiv_naczionalnogo_znachennya__1.pdf#page=26\">Роки в державному реєстрі, № 260035-Н</a>"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [
+            {
+              "type": "text",
+              "html": "<strong>Корсунь.</strong> Руїни Херсонеса лежать у Севастополі. Від 2014 року Крим під російською окупацією, тож поки що дивіться здалека, на світлинах в енциклопедії."
+            }
+          ],
+          "notes": [
+            {
+              "id": "n48",
+              "n": "48",
+              "html": "<a href=\"https://esu.com.ua/article-27809\">Володимирський собор у Херсонесі</a> · <a href=\"https://www.ukrinform.ua/amp/rubric-culture/4147122-hersones-tavrijskij-u-krimu-vnesli-do-spisku-vsesvitnoi-spadsini-unesko-pid-zagrozou.html\">Про стан пам’ятки</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": "Слова з розповіді",
+      "blocks": [
+        {
+          "type": "words",
+          "items": [
+            {
+              "id": "w-litopys",
+              "word": "літо́пис",
+              "meaning": "Книга, у якій події записано за роками."
+            },
+            {
+              "id": "w-obloha",
+              "word": "обло́га",
+              "meaning": "Військо оточує місто, щоб ним заволодіти."
+            },
+            {
+              "id": "w-hyrlo",
+              "word": "ги́рло",
+              "meaning": "Місце, де річка впадає в море."
+            },
+            {
+              "id": "w-prysiaha",
+              "word": "прися́га",
+              "meaning": "Урочиста обіцянка дотримати слова. У Києві 944 року одні присягали біля Перуна, інші в церкві."
+            },
+            {
+              "id": "w-perun",
+              "word": "Перу́н",
+              "meaning": "Бог дощу, блискавки й грому."
+            },
+            {
+              "id": "w-idol",
+              "word": "і́дол",
+              "meaning": "Статуя бога, якій моляться."
+            },
+            {
+              "id": "w-zhereb",
+              "word": "же́реб",
+              "meaning": "Спосіб вибрати навмання. На кого впаде, того й обрано."
+            },
+            {
+              "id": "w-variah",
+              "word": "варя́г",
+              "meaning": "Так на Русі називали вихідців зі Скандинавії, воїнів і купців."
+            },
+            {
+              "id": "w-siny",
+              "word": "сі́ни",
+              "meaning": "Тут галерея на стовпах. Пізніше так стали називати вхідну частину хати, де не живуть."
+            },
+            {
+              "id": "w-zakolot",
+              "word": "за́колот",
+              "meaning": "Збройний виступ проти влади."
+            },
+            {
+              "id": "w-bahr",
+              "word": "багряноро́дна",
+              "meaning": "Народжена в Багряній палаті палацу, коли батько вже був імператором."
+            },
+            {
+              "id": "w-mur",
+              "word": "мур",
+              "meaning": "Висока кам’яна стіна."
+            },
+            {
+              "id": "w-nasyp",
+              "word": "на́сип",
+              "meaning": "Підвищення, яке зробили з насипаної землі."
+            },
+            {
+              "id": "w-yepyskop",
+              "word": "єпи́скоп",
+              "meaning": "Священник найвищого сану."
+            },
+            {
+              "id": "w-zhytiie",
+              "word": "житіє́",
+              "meaning": "Розповідь про життя святого."
+            },
+            {
+              "id": "w-vino",
+              "word": "ві́но",
+              "meaning": "Плата за наречену. Володимир заплатив цілим містом."
+            },
+            {
+              "id": "w-nachynnia",
+              "word": "начи́ння",
+              "meaning": "Посуд і знаряддя. Церковне начиння потрібне для служби."
+            },
+            {
+              "id": "w-porohy",
+              "word": "поро́ги",
+              "meaning": "Кам’яні перепони поперек річки."
+            },
+            {
+              "id": "w-rin",
+              "word": "рінь",
+              "meaning": "Зернистий пісок і камінці. Так називають і берег, укритий ними."
+            },
+            {
+              "id": "w-rukav",
+              "word": "рука́в",
+              "meaning": "Тут не одяг, а відгалуження річки."
+            },
+            {
+              "id": "w-druzhyna",
+              "word": "дружи́на",
+              "meaning": "Тут не жінка князя, а його військо."
+            },
+            {
+              "id": "w-mylostynia",
+              "word": "ми́лостиня",
+              "meaning": "Те, що дають бідним."
+            },
+            {
+              "id": "w-desiatyna",
+              "word": "десяти́на",
+              "meaning": "Десята частина, яку віддають церкві."
+            },
+            {
+              "id": "w-prestavytysia",
+              "word": "преста́витися",
+              "meaning": "Старе урочисте слово, означає «померти»."
+            },
+            {
+              "id": "w-barelief",
+              "word": "барельє́ф",
+              "meaning": "Скульптура, що трохи виступає з плоскої стіни."
+            },
+            {
+              "id": "w-postament",
+              "word": "постаме́нт",
+              "meaning": "Висока підставка під пам’ятником."
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "body": [],
+          "notes": [
+            {
+              "id": "n49",
+              "n": "49",
+              "html": "Наголоси й значення: <a href=\"https://lcorp.ulif.org.ua/dictua/\">Словники України</a>, <a href=\"https://slovnyk.me/dict/newsum/літопис\">Словник української мови у 20 томах</a>, <a href=\"https://slovnyk.me/dict/vts/ідол\">Великий тлумачний словник</a> (ідол, жереб, заколот, сіни, єпископ, житіє, десятина)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "Після розповіді",
+      "blocks": [
+        {
+          "type": "questions",
+          "items": [
+            {
+              "html": "Розкажіть про день біля ріки від імені людини, яка тримала немовля. Що вона бачить? Чого боїться?",
+              "source": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Три слова в літописі</a>"
+            },
+            {
+              "html": "«Якби се не добре було, князь і бояри сього б не прийняли». Це радість, довіра чи обережність?",
+              "source": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page66\">Літопис</a> · <a href=\"http://litopys.org.ua/oldukr2/oldukr52.htm\">Іларіон</a>"
+            },
+            {
+              "html": "Погляньте ще раз на трьох людей у коронах. Що б ви сказали Анні, якби стояли поруч?",
+              "source": "<a href=\"http://litopys.org.ua/litop/lit06.htm#page63\">Прощання</a>"
+            },
+            {
+              "html": "Анастас урятував місто від довшої облоги чи зрадив його? Чи змінюється ваша відповідь після 1018 року?",
+              "source": "<a href=\"http://litopys.org.ua/litop/lit06.htm#r988\">Стріла</a> · <a href=\"http://litopys.org.ua/litop/lit07.htm#r1018\">Болеслав</a>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
