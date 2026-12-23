@@ -751,13 +751,13 @@ entries:
 
   - id: research-a1
     kind: doc_family
-    paths: [docs/research/a1/**]
-    purpose: Dated research notes for A1 lessons, such as the audio sources available for a lesson, written for the lesson author.
-    keywords: [A1 research, lesson audio sources, Anna Ohoiko, Yabluko, A1 lesson notes]
+    paths: [docs/research/a1/**, docs/research/a1-voices/**]
+    purpose: Dated research notes for A1 lessons, such as the audio sources available for a lesson and the listening test of synthetic voices, written for the lesson author.
+    keywords: [A1 research, lesson audio sources, synthetic voices, Anna Ohoiko, Yabluko, A1 lesson notes]
     lifecycle: active
     owner: curriculum-upgrade
     query:
-      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/a1"}
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/a1 docs/research/a1-voices"}
     content_searchable: true
 
   - id: research-history
