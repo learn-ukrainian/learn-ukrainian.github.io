@@ -116,9 +116,9 @@
 
 Пам’ятаєте два хрестики під грамотою про м’ясо? Тут коло хрестика є навіть ім’я, а хто вивів літери, так і не з’ясовано. Пру обережно припускав, що й хрестик, і літери вивела сама Анна. Вортман допускає, що підпис міг зробити й хтось із її руського почту.[^49]
 
-Двору Анна не покинула. Він переїздив із місця на місце, і здебільшого вона була при ньому. Щоправда, на північ і до Фландрії, як пояснює Пру, Філіпп їздив без неї.[^50]
+Двору Анна не покинула. Він переїздив із місця на місце, і здебільшого вона була при ньому. Щоправда, від другої половини 1065 до кінця 1066 року її підписів під королівськими грамотами немає. Пру пояснює це тим, що король був тоді на півночі й у Фландрії, а мати з ним не поїхала.[^50]
 
-А 1069 року в Ам’єні граф Рауль скріпив дар церкві. Чиї там руки, гадати не треба. У грамоті так і сказано: «моєю рукою й рукою дружини моєї Анни».[^51]
+А 1069 року в Ам’єні граф Рауль скріпив дар церкві. У грамоті сказано: «моєю рукою й рукою дружини моєї Анни». Отже, дар скріпили обоє. Та чи брала Анна перо в руки, з цих слів не видно.[^51]
 
 ## Що лишиться ченцям
 
@@ -261,7 +261,7 @@
 [^47]: Пру, с. XXIII. «Il nous faut rejeter le témoignage de la charte d’Élinand qui en 1059 donne dix ans à Philippe Ier.» Кларій у Луняка. «Balduinus vero, comes Flandrensis, regem parvulum, Philippum, aluit, et Franciam gubernavit.» Пру, с. 48. «quorum consilio meum regebatur palatium». Фліш, с. 19, прим. 4. «Regina enim nostra comiti Radulpho nupsit, quod factum rex noster quam maxime dolet. At custodes ipsius non aeque graviter ferunt.»
 [^48]: Національна бібліотека Франції. «avec la souscription de la reine Anne de Kiev». Вортман, ЕІУ. «транскрипція старофранц. словосполучення „Anna Reine“». Грушевський. «Ана ръина — очевидно regina». Пру, с. XXXII. «Son mariage même avec Raoul, comte de Valois ne lui fit pas perdre sa qualité de reine.»
 [^49]: Epistolae, лист 26135. «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone». Ворд, с. 424. «is much less polished and appears hesitant and unsteady». Національна бібліотека Франції. «avec la souscription de la reine Anne de Kiev». Вортман, ЕІУ. «напис зробила або сама А.Я., або хтось з руської частини її почту». Пру, с. CXXXIV. «Il semble que ce soit de sa main même qu’elle ait signé un diplôme de 1063».
-[^50]: Вортман, ЕІУ. «більшу частину часу вона перебувала при королівському дворі, який не мав постійної локації». Пру, с. CXXXIV. «sa mère ne l’accompagna pas». Анниних підписів під королівськими грамотами Пру не знаходить від другої половини 1065 року до кінця 1066-го.
+[^50]: Вортман, ЕІУ. «більшу частину часу вона перебувала при королівському дворі, який не мав постійної локації». Пру, с. CXXXIV. «sa mère ne l’accompagna pas». Про перерву в Анниних підписах — там само.
 [^51]: Фліш, с. 19, прим. 2. «Hec autem cartula mea manu atque uxoris mee Anne». Загалом Вортман налічив двадцять вісім документів, виданих від імені Анни або за її участю (ЕІУ).
 [^52]: Epistolae, лист 26135. «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone». Epistolae, лист 26135. «Quod si mei cocci carnem accipere voluerint in campis, si invenerint, accipiant et emant». Epistolae, лист 1194. «ut in vita mea eandem terram excolerem, plantarem et quanto melius possem aedificarem». Epistolae, лист 1194. «cum bobus et ceteris animalibus et pecoribus necnon etiam cum totis frugibus».
 [^53]: Epistolae, лист 1194. «cum bobus et ceteris animalibus et pecoribus necnon etiam cum totis frugibus». Пру, с. 105–106. «Amalricus reginae siniscalus». Epistolae, лист 1195. «Ego autem Anna, corde intelligens, mente pertractans tantam pulchritudinem tantumque decus».

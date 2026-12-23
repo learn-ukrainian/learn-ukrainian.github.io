@@ -610,14 +610,14 @@
         {
           "n": 50,
           "text": [
-            "Двору Анна не покинула. Він переїздив із місця на місце, і здебільшого вона була при ньому. Щоправда, на північ і до Фландрії, як пояснює Пру, Філіпп їздив без неї."
+            "Двору Анна не покинула. Він переїздив із місця на місце, і здебільшого вона була при ньому. Щоправда, від другої половини 1065 до кінця 1066 року її підписів під королівськими грамотами немає. Пру пояснює це тим, що король був тоді на півночі й у Фландрії, а мати з ним не поїхала."
           ],
-          "evidence": "<strong>50. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «більшу частину часу вона перебувала при королівському дворі, який не мав постійної локації». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n145/mode/1up\">Пру, с. CXXXIV</a>.</strong> «sa mère ne l’accompagna pas». Анниних підписів під королівськими грамотами Пру не знаходить від другої половини 1065 року до кінця 1066-го."
+          "evidence": "<strong>50. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «більшу частину часу вона перебувала при королівському дворі, який не мав постійної локації». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n145/mode/1up\">Пру, с. CXXXIV</a>.</strong> «sa mère ne l’accompagna pas». Про перерву в Анниних підписах — там само."
         },
         {
           "n": 51,
           "text": [
-            "А 1069 року в Ам’єні граф Рауль скріпив дар церкві. Чиї там руки, гадати не треба. У грамоті так і сказано: «моєю рукою й рукою дружини моєї Анни»."
+            "А 1069 року в Ам’єні граф Рауль скріпив дар церкві. У грамоті сказано: «моєю рукою й рукою дружини моєї Анни». Отже, дар скріпили обоє. Та чи брала Анна перо в руки, з цих слів не видно."
           ],
           "evidence": "<strong>51. <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 2</a>.</strong> «Hec autem cartula mea manu atque uxoris mee Anne». Загалом Вортман налічив двадцять вісім документів, виданих від імені Анни або за її участю (<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">ЕІУ</a>)."
         }
@@ -1290,7 +1290,7 @@
     {
       "paragraph": 51,
       "date": "1069",
-      "event": "В Ам’єні Рауль скріпив дар церкві своєю й Анниною рукою.",
+      "event": "В Ам’єні Рауль і Анна скріпили дар церкві.",
       "link": "Два слова кирилицею ↗"
     },
     {
