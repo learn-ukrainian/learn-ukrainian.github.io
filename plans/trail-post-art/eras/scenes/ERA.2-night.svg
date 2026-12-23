@@ -333,8 +333,11 @@
 <circle cx="6" cy="62" r="6" fill="#fff1cf" stroke="#ffb126" stroke-width="2"/>
 <circle cx="-16" cy="62" r="6" fill="#fff1cf" stroke="#ffb126" stroke-width="2"/>
 <path d="M21 9Q-28-52-108-15Q-110 25-2 22Z" fill="#176353" stroke="#101f32" stroke-width="4"/>
-<path d="M-106-14L-36-16Q-15-2-29 8Q-89 16-106-14M55 8Q107-44 106 18L106 77Q87 83 77 50L76 23Z" fill="#72c7d2" stroke="#101f32" stroke-width="3"/>
-<path d="M-48-18Q-21-26-9 5Q-10 23-37 12Q-22-6-48-18M74 20Q89-18 106 10L105 29Q89 15 74 31" fill="#c02341" stroke="#ffe69b" stroke-width="3"/>
+<path d="M-106-14L-36-16Q-15-2-29 8Q-89 16-106-14Z" fill="#72c7d2" stroke="#101f32" stroke-width="3"/>
+<path d="M-48-18Q-21-26-9 5Q-10 23-37 12Q-22-6-48-18Z" fill="#c02341" stroke="#ffe69b" stroke-width="3"/>
+<path d="M42 12Q58 13 70 3Q106-28 106 18V77Q87 83 77 50L76 25Q58 26 42 21Z" fill="#72c7d2" stroke="#101f32" stroke-width="3"/>
+<path d="M74 20Q89-18 106 10L105 29Q89 15 74 31Z" fill="#c02341" stroke="#ffe69b" stroke-width="3"/>
+<path d="M47 13Q43 17 47 21" fill="none" stroke="#ffe69b" stroke-width="3"/>
 <path d="M-97-9L-54-8M-85 0L-49-1M87 35L97 65M98 33L101 53" fill="none" stroke="#101f32" stroke-width="3"/>
 </g>
 </svg>

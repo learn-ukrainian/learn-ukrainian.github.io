@@ -5,7 +5,20 @@
   },
   "ERA.2": {
     "day": "scenes/ERA.2-day.svg",
-    "night": "scenes/ERA.2-night.svg"
+    "night": "scenes/ERA.2-night.svg",
+    "subject": "The enamel bird on a gold kolt",
+    "description": {
+      "day": "A gold pendant hangs above green banks. Its blue bird spreads two wings, one reaching back and one bending down from the breast.",
+      "night": "A crescent hangs beside the pendant. Gold catches the light where the pale wing meets the bird’s blue breast."
+    },
+    "sources": [
+      {
+        "object": "Gold kolt from the Kudriavska hoard, National Museum of the History of Ukraine",
+        "place": "Kyiv",
+        "url": "https://nmiu.org/en/events/online/447"
+      }
+    ],
+    "licence": "CC BY-SA 4.0"
   },
   "ERA.3": {
     "day": "scenes/ERA.3-day.svg",
@@ -21,11 +34,47 @@
   },
   "ERA.6": {
     "day": "scenes/ERA.6-day.svg",
-    "night": "scenes/ERA.6-night.svg"
+    "night": "scenes/ERA.6-night.svg",
+    "subject": "The Great Khan’s Mosque from the palace courtyard",
+    "description": {
+      "day": "A tiled roof shelters a row of pointed arches. On the right, stairs lead up to a gallery. Crescents crown both minarets and the roof.",
+      "night": "Moonlight falls on the stone arcade. Windows glow behind the stair, and one minaret rises beyond the tiled roof."
+    },
+    "sources": [
+      {
+        "object": "Great Khan’s Mosque, Bakhchysarai Palace, Great Ukrainian Encyclopedia",
+        "place": "Bakhchysarai, Crimea",
+        "url": "https://vue.gov.ua/%D0%91%D0%B0%D1%85%D1%87%D0%B8%D1%81%D0%B0%D1%80%D0%B0%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86"
+      },
+      {
+        "object": "The mosque from the courtyard, photograph by A. Savin",
+        "place": "Bakhchysarai, Crimea",
+        "url": "https://commons.wikimedia.org/wiki/File:Bakhchysarai_04-14_img14_Palace_Grand_Mosque.jpg"
+      }
+    ],
+    "licence": "CC BY-SA 4.0"
   },
   "ERA.7": {
     "day": "scenes/ERA.7-day.svg",
-    "night": "scenes/ERA.7-night.svg"
+    "night": "scenes/ERA.7-night.svg",
+    "subject": "A case on the platform at Lviv Central Railway Station",
+    "description": {
+      "day": "A strapped brown case stands on the raised platform. Steam trails back over the train beneath the glass roof.",
+      "night": "Two low lamps shine along the rails beside the case. Carriage windows glow beneath the dark ironwork."
+    },
+    "sources": [
+      {
+        "object": "The main train station platform, Urban Media Archive, ID 407",
+        "place": "Lviv",
+        "url": "https://uma.lvivcenter.org/en/photos/407"
+      },
+      {
+        "object": "Austrian State Railways class 106, works photograph reproduced in Die Lokomotive, 1904",
+        "place": "Photograph location unknown",
+        "url": "https://commons.wikimedia.org/wiki/File:KkStB_106_21.jpg"
+      }
+    ],
+    "licence": "CC BY-SA 4.0"
   },
   "ERA.8": {
     "day": "scenes/ERA.8-day.svg",

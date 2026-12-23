@@ -30,10 +30,10 @@ A bird in enamel lets a craftsperson and a wearer enter the story of princely Ky
 
 **Record.** The National Museum of the History of Ukraine describes the [Kudriavska hoard](https://nmiu.org/en/events/online/447) from Kyiv. Its gold temple pendant, or kolt, has a bird in profile with spread wings, five enamel colours and a suspension of plaques and chain. See the paragraph on the obverse and the museum’s dating of the jewellery reconstruction.
 
-**Drawing.** I enlarged the cells, cropped the suspension and gave the bird two companions in the sky. The river is an imagined setting. The date refers to the jewellery, and the museum’s suggestion about when it was hidden remains tentative.
+**Drawing.** In the museum’s [close view of the front](https://nmiu.org/strapi/uploads/kudryavskij_skarb_17_6033b4801c.jpg), a narrow band runs from the breast to the downward wing. I widened that join and edged it in gold so it reads at small sizes. I enlarged the cells, cropped the suspension and gave the bird two companions in the sky. The river is an imagined setting. The date refers to the jewellery, and the museum’s suggestion about when it was hidden remains tentative.
 
-- [Day](scenes/ERA.2-day.svg) — A gold pendant hangs above green banks. Its blue bird faces two birds in flight.
-- [Night](scenes/ERA.2-night.svg) — A crescent hangs beside the tilted pendant. The gold catches a stripe of light above dark leaves.
+- [Day](scenes/ERA.2-day.svg) — A gold pendant hangs above green banks. Its blue bird spreads two wings, one reaching back and one bending down from the breast.
+- [Night](scenes/ERA.2-night.svg) — A crescent hangs beside the pendant. Gold catches the light where the pale wing meets the bird’s blue breast.
 - **Licence** · Prints CC BY-SA 4.0. Museum copyright notice.
 
 ## ERA.3 · The double window
@@ -78,19 +78,19 @@ A creased boot among the reeds asks how anyone could cross the wet ground during
 - [Night](scenes/ERA.5-night.svg) — A pale moon rises behind the bank. The boot’s folded leather and stitched sole catch its light.
 - **Licence** · Prints CC BY-SA 4.0. No separate reuse licence verified for the reference material.
 
-## ERA.6 · The path between the trees
+## ERA.6 · Across the palace courtyard
 
-**The Hetmanate, the Khanate and the advance of empires** · Bakhchysarai, Crimea · 1740
+**The Hetmanate, the Khanate and the advance of empires** · Bakhchysarai, Crimea · founded 1532, rebuilt 1740
 
 The mosque places a centre of the Crimean Khanate in view before the forced movements and annexation in 6.14.
 
-**Record.** The Great Ukrainian Encyclopedia’s [Bakhchysarai Palace](https://vue.gov.ua/%D0%91%D0%B0%D1%85%D1%87%D0%B8%D1%81%D0%B0%D1%80%D0%B0%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86) entry dates the Great Khan’s Mosque to 1740 and describes the tiled roof and two minarets with balconies and conical caps. The Museum Fund of Ukraine lists the [Bakhchysarai reserve](https://museum.mincult.gov.ua/museums/bakhchysarayskyy-istoryko-kulturnyy-zapovidnyk).
+**Record.** The Great Ukrainian Encyclopedia dates the [Great Khan’s Mosque](https://vue.gov.ua/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0_%D1%85%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C) to 1532. Its [palace entry](https://vue.gov.ua/%D0%91%D0%B0%D1%85%D1%87%D0%B8%D1%81%D0%B0%D1%80%D0%B0%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86) dates the rebuilt mosque to 1740 and places the minarets on the north side and the open stone galleries on the east and west. [D. Sekyrynskyi’s account](https://uahistory.co/pidruchniki/majestic-cathedrals-of-ukraine-middle-ages-7-class-sekirinskii-2020/15.php) describes the rebuilding after Russian troops burned the palace in 1736. These accounts leave open how much of the earlier foundation survived. The Museum Fund of Ukraine lists the [Bakhchysarai reserve](https://museum.mincult.gov.ua/museums/bakhchysarayskyy-istoryko-kulturnyy-zapovidnyk).
 
-**Drawing.** I drew a compressed approach across a garden, spacing the trees, windows and door for the small print. The path, sightline and window lights are imagined. I left out painted decoration.
+**Drawing.** Look across the courtyard at the west gallery. In [A. Savin’s photograph](https://commons.wikimedia.org/wiki/File:Bakhchysarai_04-14_img14_Palace_Grand_Mosque.jpg), the near shaft meets the gallery roof. The far one rises behind the main roof. The exterior stair leads to the khan’s box. [Nataliia Babenko’s detail](https://commons.wikimedia.org/wiki/File:%D0%9C%D1%96%D0%BD%D0%B0%D1%80%D0%B5%D1%82%D0%B8_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D1%97_%D1%85%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%96.jpg) shows the balls and upward crescent on each spire. I enlarged the crescents, including the gold one on the roof in Savin’s view, and simplified the stair and arches. The photographs guide the sightline. They cannot date every detail to 1740.
 
-- [Day](scenes/ERA.6-day.svg) — A curved path leads to a low tiled roof between two slender minarets. Dark trees flank the entrance.
-- [Night](scenes/ERA.6-night.svg) — A crescent shows between the minarets. Light fills two rows of windows above the path.
-- **Licence** · Prints CC BY-SA 4.0. No separate reuse licence verified for the reference material.
+- [Day](scenes/ERA.6-day.svg) — A tiled roof shelters a row of pointed arches. On the right, stairs lead up to a gallery. Crescents crown both minarets and the roof.
+- [Night](scenes/ERA.6-night.svg) — Moonlight falls on the stone arcade. Windows glow behind the stair, and one minaret rises beyond the tiled roof.
+- **Licence** · Prints CC BY-SA 4.0. Savin’s photograph is offered under CC BY-SA 3.0 among other licences, Babenko’s under CC BY-SA 4.0.
 
 ## ERA.7 · Under the glass
 
@@ -100,11 +100,13 @@ A single case under an expanse of glass connects the age of industrial railways 
 
 **Record.** The Center for Urban History’s Lviv Interactive entry for [Lviv Central Railway Station](https://lia.lvivcenter.org/en/objects/railway-station/), ID 339, describes the early 20th-century building and the arched riveted steel trusses and reinforced glass over the platforms.
 
-**Drawing.** I isolated one span and drew a period steam train and case to different scales. This is a later railway setting for the era. It does not place the travellers of 1891 in a station built afterwards.
+The [Urban Media Archive’s platform view](https://uma.lvivcenter.org/en/photos/407) from 1904–1905 shows the tracks beside the raised platform under one span. A [works photograph of Austrian State Railways class 106](https://commons.wikimedia.org/wiki/File:KkStB_106_21.jpg), reproduced in *Die Lokomotive* in 1904, shows two small leading wheels ahead of two large coupled wheels on each side, linked domes above the boiler and lamps at two heights. Compare the buffer and low lamp on [Strasshof Railway Museum’s 30.33](https://eisenbahnmuseum-heizhaus.com/de/sammlung/kkstb-30-33), a different type. The section on signalling in [*Geschichte der Eisenbahnen der Oesterreichisch-Ungarischen Monarchie*, vol. III, pp. 89–91](https://libsysdigi.library.illinois.edu/oca/Books2008-06/geschichtedereis/geschichtedereis03aust/geschichtedereis03aust.pdf#page=106) describes paired front lanterns and their use as signals.
 
-- [Day](scenes/ERA.7-day.svg) — A brown case with two straps waits under the glass arches as white steam rolls across the roof.
-- [Night](scenes/ERA.7-night.svg) — A headlamp casts a beam above the case. Carriage windows glow beneath the dark ironwork.
-- **Licence** · Prints CC BY-SA 4.0. Center for Urban History copyright notice.
+**Drawing.** A traveller’s case stands on the platform. The rails, boiler, tender and coaches recede together. I kept the small upper lamp unlit and let the two low ones pick out the rails at night. The engine illustrates a type in service at the time. This scene imagines a departure from the new station, which opened after the journeys of 1891. I found no record placing this particular engine in Lviv.
+
+- [Day](scenes/ERA.7-day.svg) — A strapped brown case stands on the raised platform. Steam trails back over the train beneath the glass roof.
+- [Night](scenes/ERA.7-night.svg) — Two low lamps shine along the rails beside the case. Carriage windows glow beneath the dark ironwork.
+- **Licence** · Prints CC BY-SA 4.0. Center for Urban History copyright notice. The works photograph is marked public domain on Commons. The museum photograph and book are references only.
 
 ## ERA.8 · A winter sitting
 
