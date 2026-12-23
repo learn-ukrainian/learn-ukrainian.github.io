@@ -46,7 +46,7 @@ You show a photo and talk about the people in it.
 22. **What does he look like?** — Describe appearance. Match adjectives to masculine, feminine and neuter nouns.
 23. **What is she like?** — Describe personality with opposites and the word “very.”
 24. **What are they doing?** — Use all persons of “to read” in the present tense.
-25. **Calling someone by name** — Use the vocative with names, family terms and polite forms of address. Talk about a friend or neighbour.
+25. **Olena! Dad!** — Use the vocative with names, family terms and polite forms of address. Talk about a friend or neighbour.
 26. **Review: a family photo** — Describe a family photo.
 
 ## Unit 4. Food and drink (27–36)
@@ -159,7 +159,7 @@ You choose, compare and buy a present.
 95. **Which jacket?** — Ask which item, compare two choices, discuss sizes and give shopping advice.
 96. **Soap and toothpaste** — Ask for toiletries and read price tags, shop names and adverts.
 97. **What do you need?** — Ask what someone needs, matching the form of “need” to the noun. Shop for stationery.
-98. **A present for a friend** — Say who a gift is for and use indirect-object forms for the recipient.
+98. **A present for Olena** — Say who a gift is for and use indirect-object forms for the recipient.
 99. **It’s too small** — Explain why something does not fit, exchange it and give advice.
 100. **Review: a day of shopping** — Choose, compare and buy a present.
 
