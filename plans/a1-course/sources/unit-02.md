@@ -120,7 +120,8 @@ Ready forms: `мене, тебе, вас, його, її` only with `звати`
 - `бувай` is a form of `бувати` in the dictionaries. The course teaches it as "bye", as the Standard does (L459).
   It is strictly for a person you call `ти`. To anyone you call `ви` say `До побачення!`.
 - `Взаємно!` ("likewise") is heard in the recording below. It is only to understand. The learner answers `Дуже приємно!` with `Дуже приємно!`.
-- `нормально` is an everyday "fine, OK" as an answer. It does not mean "normally".
+- `нормально` is an everyday "fine, OK" as an answer. In an answer it does not mean "normally"; in other
+  sentences it can: СУМ-20 (mirror copy) has it as the adverb of `нормальний`, `буду жити нормально`.
 - `знайомий` is an adjective in ULIF, used here as a noun ("someone I know"). A woman is `знайома`.
 - `радий` is said by a man, `рада` by a woman. Lesson 10 gives it only to understand.
 - `його звати`, `її звати` are ready phrases here (decided). `його`, `її` as "his, her" come in lesson 19.
@@ -128,7 +129,7 @@ Ready forms: `мене, тебе, вас, його, її` only with `звати`
 ### 4. What English speakers get wrong
 
 - **They look for "is" and add `є`.** *Ukrainian needs no word for "is" here. `Мене звати Олена` says, word for word, "me they-call Olena".*
-- **They start with `я` and `звати`.** *Learn `Мене звати` as one piece. If you want to start with `я`, say only `Я Олена`.*
+- **They start with `я` and `звати`.** *Learn `Мене звати` as one piece. If you want to start with `я`, say `Я Олена`.*
 - **They say `ти` to everyone.** *Use `ти` with a friend, a relative or a child. Use `ви` with an adult you do not know and with more than one person. If you are not sure, say `ви`.*
 
 ### 5. Recordings
@@ -161,7 +162,7 @@ Standard: country (L483); `з, із, зі` (L593–594); questions with `зві�
 | *ПодорожіUA*, stations 3.2 and 3.4 | Country names with pictures; country and capital by ear; a video where a friend introduces a newcomer; the video again with pauses | Match a country with its stamp; say where the person is from | Postage stamps |
 | *Dobra Forma*, chapter 7.1 | A dialogue of two strangers; learners notice what changes after `з`; short answers | Answer who is from where | People from different countries |
 | *Ukrainian Lessons Podcast*, episode 4 | The talk of episode 3 goes on; `Звідки ти?` and `Звідки ви?` side by side; a ready list "I am from…" | Say your own country or city | The same two people, now friendlier |
-| О. Авраменко, *Українська мова*, class 5, 2022, p. 119 | A table: when `з`, when `із`, when `зі` | Choose the form | None. This is a school rule, not for A1 |
+| О. Авраменко, *Українська мова*, class 5, 2022, p. 119 | A table: when `з`, when `із`, when `зі` | Choose the form | None. This is a school rule. The Standard has the three forms at A1 (L593–594); this course gives them only inside ready phrases |
 | М. Вашуленко, С. Дубовик, *Українська мова та читання*, class 2, 2019, part 1, pp. 37, 52 | Names of people by country; countries as proper names with a capital letter | Sort words into groups | People of different countries |
 
 **Take from them:** six countries on a map, one question, one ready answer for each. Then the learner adds one country
@@ -230,8 +231,11 @@ after a consonant `із Канади, із Німеччини, із Києва`;
 
 **Doubtful or worth a note**
 
-- `з` or `із`: after a vowel or a pause and before one consonant write `з` (`Я з Києва`, `Марко з Києва`). Between two consonants write `із`
-  (`Він із Києва`, `Я теж із Канади`). `зі` stands before a hard cluster (`зі Львова`). Source: *Український правопис* 2019, § 25.
+- `з` or `із`, **only for the place names of this lesson**: after a vowel or a pause `з` (`Я з Києва`, `Марко з Києва`), after a consonant `із`
+  (`Він із Києва`, `Я теж із Канади`), but `з` before a vowel (`Він з Англії`). `зі Львова` is an example in the rule itself.
+- Do not use that cue for other names. Before a single `з, с, ц, ж, ч, ш` the form is `із` after any sound, a vowel too, and at the start of a sentence:
+  `Родина із семи душ`, `Із шовку…`; the Standard has `він із Сирії` (L593). The rule also notes that writers sometimes depart from it.
+  Source for both notes: *Український правопис* 2019, § 25, pp. 29–31.
 - `Америка` is the everyday word for the USA. ULIF explains it as the continents (North, South and Central America).
   In a form a learner will see `США`; it is not in the word list.
 - `Англія` is a part of Great Britain (so ULIF). A learner from Scotland or Wales needs `Велика Британія`; it is not in the list.
@@ -242,7 +246,7 @@ after a consonant `із Канади, із Німеччини, із Києва`;
 - **They leave the country as it is after `з`.** *After `з` the name changes its ending. Learn "from Canada" as one phrase: `з Канади`.*
 - **They put "from" at the end of the question.** *Ukrainian has one word for "where from", `звідки`, and it stands first.*
 - **They add "am".** *There is no "am" here: `Я з Канади`.*
-- **They worry about `з`, `із` and `зі`.** *All three mean "from". The form only makes the phrase easier to say. After a consonant you will see `із`: `Він із Канади`. Learn `зі Львова` whole.*
+- **They worry about `з`, `із` and `зі`.** *All three mean "from". The form only makes the phrase easier to say. In `Він із Канади` you see `із` because it stands between two consonants. Learn `зі Львова` whole.*
 
 ### 5. Recordings
 
@@ -669,11 +673,13 @@ No new ready forms. `велика`, `маленьке`, `гарне`, `укра�
 **Doubtful or worth a note**
 
 - A request asks for the object form: `Ручку, будь ласка`. It is not taught yet, so ask only for words that do not change: `зошит, олівець, словник`.
-- `чи` fits a question about what a thing is: `Чи це ручка?`. To a person, or about a place, the plain question is natural:
-  `Ви студентка?`, `Кафе тут?`. Do not put `чи` there.
+- `чи` can open a yes/no question about a thing, a person or a place. The Standard has `Чи студент відповідає? Чи це наш автобус?` at A1 (L733)
+  and `Чи ви прочитали цей текст? Чи тут зупинка автобуса?` at A2 (L1393–1394). The plain question is right too: `Це книга?` (L465),
+  `Ви прочитали цей текст?` (L1392). The models of this lesson, `Ви студентка?` and `Кафе тут?`, are plain; never mark the same question with `чи` as a mistake.
 - `книга` and `книжка` both mean "book". The Standard uses both at A1 (L465, L680). `книжка` is the everyday word.
 - `ручка` also means "handle" and "little hand" (ULIF has these as separate entries). Only the pen is taught.
 - `чи` does two jobs: it opens a yes/no question, and it joins two choices in a question. `або` joins two choices in a statement or a request.
+  This is how the lesson shares them out, not a rule: `чи` can also stand in a statement (`років десять чи дванадцять`, СУМ-20, mirror copy).
 - `воно` for a thing is new here. Neuter words the learner knows: `місто, море, село, метро, кафе, фото, ім'я, прізвище`.
   `ім'я` ends in -я but takes `моє`.
 - `впра́ва` in the ULIF sense "task" (`завдання`) is the one meant.
@@ -793,11 +799,12 @@ Ready forms: `вибачте, пробачте мені, скажіть, каж�
 - `сказати` and `казати` make a pair. The learner needs `Скажіть, будь ласка` first and may leave `казати` for understanding.
 - `Як це сказати українською?` is a ready phrase here (decided). `українською` by itself is explained in lesson 48.
 - `повільно` alone is not a request. Say what to do slowly: `Читайте повільно, будь ласка!`.
-- For smoking use `курити`, not `палити`: Б. Антоненко-Давидович (*Як ми говоримо*, p. 85) advises `курити`, and PULS has `курити` at A1, `палити` at B1.
+- For smoking this course uses `курити`: Б. Антоненко-Давидович (*Як ми говоримо*, p. 85 of the Sources copy) advises it, and PULS has `курити` at A1, `палити` at B1.
+  `палити` is not a mistake: the Standard has both at A1, `Не курити! Не палити!` (L475), and the same page of the book calls the two expressions parallel.
 
 ### 4. What English speakers get wrong
 
-- **They say `Вибачте, але…` for every "sorry".** *`Вибачте` gets attention and says sorry for a small thing. For a real apology say `Пробачте мені`.*
+- **They know only one "sorry".** *`Вибачте` gets attention and also apologises. `Пробачте мені` apologises too. Both are right in an apology (Standard, L461).*
 - **They add a person to "may I": `я можна`.** *`Можна` has no person. Ask `Можна запитати?` or just `Можна?`*
 - **They change `треба` like a verb.** *`Треба` never changes: `Треба читати`.*
 - **They forget `не` must stand before the verb.** *`Я не розумію`, `Я не знаю`: no helping word like "do".*
@@ -958,7 +965,7 @@ The name is `Марко́`: ULIF gives this stress for the first name. `Ма́р
 
 ## Results of the checks
 
-Run on 23 December 2026 with the Sources tools and a small script on this file, and again after the first review.
+Run on 23 December 2026 with the Sources tools and a small script on this file, and again after the first review. After the second review the rules for the writer were checked (last row).
 
 | Check | Result |
 | --- | --- |
@@ -973,5 +980,6 @@ Run on 23 December 2026 with the Sources tools and a small script on this file, 
 | `check_russian_shadow` | 213 forms. The only hits are 20 names of people and places, which this check does not judge |
 | `query_cefr_level` | The PULS column. "—" means PULS has no level for the word |
 | Antonenko-Davydovych | Asked about apologies, questions, "correct", names and learning a language. One finding for this unit: `вибачаюся` (lesson 16) |
+| Rules for the writer | Every note on the language that forbids a form or limits its use was compared with the source it names or with the dictionaries. Those that went further than the source now say what the source allows: `з, із` (lesson 11), `чи` and `або` (lesson 15), `курити` and `Вибачте` (lesson 16), `нормально` and `Я Олена` (lesson 10) |
 
-A model of another family reviewed the first version. Its findings are worked in; nobody has reviewed this version yet.
+A model of another family reviewed the first two versions. Its findings are worked in; nobody has reviewed this version yet.
