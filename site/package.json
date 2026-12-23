@@ -75,6 +75,7 @@
     "js-yaml": "^4.3.2",
     "vitest": "^5.1.2"
   },
+  "//overrides": "css-select: remove once svgo itself depends on css-select 7 or later. Version 6 pulls in domutils 3, which has six advisories (e.g. GHSA-42h4-gpjh-8xhf) fixed in 4.1.0, and does not work with domutils 4.",
   "overrides": {
     "yaml-language-server": "1.23.0",
     "esbuild": "0.28.2",
@@ -85,7 +86,8 @@
     "http-cache-semantics": ">=4.3.0",
     "katex": "0.18.2",
     "picomatch": "$picomatch",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0"
   },
   "allowScripts": {
     "better-sqlite3@13.2.0": false,
