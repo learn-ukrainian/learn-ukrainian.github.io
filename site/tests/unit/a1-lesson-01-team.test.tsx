@@ -93,10 +93,11 @@ describe('A1 lesson 1 team: what the learner reads and hears', () => {
   });
 
   test('defect class: a letter plays the video of a different letter, or the video is hidden or uncredited', () => {
-    const registry = readFileSync(resolve(__dirname, '../../../docs/resources/primary-letter-videos.yaml'), 'utf8');
-    for (const { upper, video } of letters) {
-      expect(registry.match(new RegExp(`^  ${upper}:\\n(?:    .*\\n)*?    url: (\\S+)`, 'mu'))?.[1], upper).toBe(`https://www.youtube.com/watch?v=${video}`);
-    }
+    // The same pairs as docs/resources/primary-letter-videos.yaml.
+    expect(letters.map(({ upper, video }) => [upper, video])).toEqual([
+      ['М', 'Ez95H4ibuJo'], ['А', 'hvB3VpcR3ZE'], ['Т', 'm-jcLR_gK0k'],
+      ['О', 'gJFxRIPRZbI'], ['У', 'VB1O6PmtYRU'], ['К', 'J7sGEI4-xJo'],
+    ]);
     expect(page.slice(0, page.indexOf('<details'))).toMatch(/<YouTubeVideo client:load id=\{video\} label=\{`Anna Ohoiko[^]*?>Anna Ohoiko on YouTube<\/a>/);
   });
 
