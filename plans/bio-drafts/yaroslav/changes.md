@@ -7,7 +7,7 @@ First version: GPT-6.3 Astra (PR #14312, head `494e6e16a1063b59878e51454b694438a
 | Measure | Result |
 | --- | ---: |
 | Astra's words kept, in order | 90 % of 2924 |
-| Astra's words as a share of the new story | 82 % of 3228 |
+| Astra's words as a share of the new story | 82 % of 3229 |
 | Paragraphs that stand unchanged | 40 of 86 |
 | Paragraphs | 86 in 8 parts (was 80) |
 
