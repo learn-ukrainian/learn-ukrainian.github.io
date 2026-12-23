@@ -7,9 +7,9 @@ First version: GPT-6.3 Astra (PR #14324, head `3e35d15ed27a81bbc12d608793cca1e18
 | Measure | Result |
 | --- | ---: |
 | Astra's words kept, in order | 90 % of 2875 |
-| Astra's words as a share of the new story | 84 % of 3087 |
-| Paragraphs that stand unchanged | 24 of 75 |
-| Paragraphs | 75 in 10 parts (was 72) |
+| Astra's words as a share of the new story | 82 % of 3151 |
+| Paragraphs that stand unchanged | 24 of 76 |
+| Paragraphs | 76 in 10 parts (was 72) |
 
 The words are counted with a script that compares the two texts in order. Astra's opening scene, all ten part titles, the thread of names and brackets, and the last request of Nestor stay as they were.
 
@@ -19,29 +19,30 @@ The words are counted with a script that compares the two texts in order. Astra'
 | --- | --- | --- |
 | The seventeen-year-old and 1056 (10–14) | The voice stays without a name. Paragraph 11 sets three readings side by side: the chronicle (no name), the Patericon (Nestor), Zhylenko (the name was added, and the memory belongs to Ioann). Paragraph 12 does the sum in front of the reader, 1073 minus 17, and ends with its condition: it works only if the youth and Nestor are one person. | The first version gave 1056 and the doubt about it in different places. A reader meets 1056 in encyclopedias and needs to see how it was made (T029–T035, T152). |
 | Who dug (45–50) | The digger is "the digger" throughout. The Patericon's name comes only in 48, with Hrushevskyi's view that it was added. Paragraph 50 asks one open question: would a pupil of Theodosius need to ask the elders about him? The note says that there is no sure answer. | The question comes from two texts in the pack (T005, T072). It lets the reader weigh the evidence and does not decide for them. |
-| Who listened to Yan (52–56) | The bracket is explained as the edition's rule, then the reader is invited to read the sentence without it. | This is Astra's best idea, kept and made plainer (T080). |
-| Sylvester: author or copyist (61–67) | One scholar per step: Chyzhevskyi, Makhnovets, Zhylenko, the Patericon, Hrushevskyi, Tolochko, Aristov, Plokhii. New paragraph 67 says what is certain: he wrote two Lives, and in the chronicle his name stands in brackets. | After seven paragraphs of dispute the reader needs one firm sentence. It goes no further than T045 and T080. |
-| The remains and the face (69–71) | The tomb is "honoured as Nestor's". The hand, the skull and the face belong to "the man in the tomb". The reconstruction is mentioned, but its picture is not on the page. | The identification is not proven (T119–T125), and the sculptor's rights are not cleared. |
-| Death (68) | Not known. Two encyclopedias, two dates. 27 October is his name day. | The other estimates (1113–1115, 1116–1121) stand in the note and under «Де розходяться свідчення» (T114–T118). |
+| Who listened to Yan (54–57) | The bracket is explained as the edition's rule, then the reader is invited to read the sentence without it. | This is Astra's best idea, kept and made plainer (T080). |
+| Sylvester: author or copyist (62–68) | One scholar per step: Chyzhevskyi, Makhnovets, Zhylenko, the Patericon, Hrushevskyi, Tolochko, Aristov, Plokhii. New paragraph 68 says what is certain: he wrote two Lives, and in the chronicle his name stands in brackets. | After seven paragraphs of dispute the reader needs one firm sentence. It goes no further than T045 and T080. |
+| The remains and the face (70–72) | The tomb is "honoured as Nestor's". The hand, the skull and the face belong to "the man in the tomb". The reconstruction is mentioned, but its picture is not on the page. | The identification is not proven (T119–T125), and the sculptor's rights are not cleared. |
+| Death (69) | Not known. Two encyclopedias, two dates. 27 October is his name day. | The other estimates (1113–1115, 1116–1121) stand in the note and under «Де розходяться свідчення» (T114–T118). |
 
 ## The story, by part
 
 | Part | Changed or added | Why |
 | --- | --- | --- |
 | I. Жінка, що сіла поруч | 1: she says that she is not from this town. 5–6: who Theodosius was, what a Life is, what the «Повість минулих літ» is and why we call Nestor a chronicler. | A reader who knows only the name must learn early that the third book is the disputed one. |
-| II. Сімнадцять літ | 10: whose rule the monks followed and where it was copied. 13: when Stefan was abbot. | Stefan's years are the only firm dates for Nestor's own life. |
+| II. Сімнадцять літ | 10: whose rule the monks followed and where it was copied, and the strangers who lived among them. 13: when Stefan was abbot. | Stefan's years are the only firm dates for Nestor's own life. |
 | III. Двоє в келії | 16: a sentence from the chronicle's praise of books. 19: the modesty of the Lives and the lack of facts about his schooling now follow each other. 21: the finding about his language in plain words. | The praise of books belongs next to a man who copies them day and night. |
 | IV. Кого покликали останнім | 22 and 25: who Borys, Hlib and Sviatopolk were. 29: a bridge to part V, the younger brothers who drove out the elder. | The first version expected the reader to know the story of 1015. |
 | V. Першим поминати Ізяслава | 30: who Jezebel was. Small cuts for rhythm. | Astra's strongest part. It needed little. |
 | VI. Кого вибрала братія | 41: Kraliuk's two readings are both his. 42: the unanimous choice and the expulsion stand together, and the reader learns about Klov. 43: Sviatoslav in both accounts. | The contradiction is in Nestor's own book and is more telling than a comment on it. |
 | VII. Чи не вбік копаємо | 45: Tuesday at dusk. The late evening is in the Patericon, not in the chronicle. 46: the two short lines at the cave («Ударили в било», «Я прокопав уже»). | The chronicle's own dialogue is better than a summary (the page that T061 and T063 cite). |
-| VIII. Ім’я у квадратних дужках | 51: the knot of June and July is untied in three short sentences. 53: "a few pages later" became "twenty pages later". | The raid is on p. 141 and the name on p. 161. |
-| IX. Два імені на одну книжку | 57–58: the second Sviatopolk is told apart from the first, and the pillar of fire of 1110 is added. 61: Sylvester, too, asks his readers for prayers. 67 is new. | The pillar answers the earlier one, and Sylvester's request prepares the last paragraph. |
-| X. Коли писали про нього | 68: why 27 October. 73: five and a half centuries, not «п’ять століть». | Krainia writes «близько 550 років». |
+| VIII. Ім’я у квадратних дужках | 51: the knot of June and July is untied in three short sentences. 53 is new: under the year 1097 Boniak howls at midnight and the wolves answer. 54: "a few pages later" became "twenty pages later". | The night scene is the best one the first version did not use ([scenes.md](scenes.md)). The raid is on p. 141 and the name on p. 161. |
+| IX. Два імені на одну книжку | 58–59: the second Sviatopolk is told apart from the first, and the pillar of fire of 1110 is added. 62: Sylvester, too, asks his readers for prayers. 68 is new. | The pillar answers the earlier one, and Sylvester's request prepares the last paragraph. |
+| X. Коли писали про нього | 69: why 27 October. 74: five and a half centuries, not «п’ять століть». | Krainia writes «близько 550 років». |
 
 ## Around the story
 
-- 75 source notes, one for each paragraph, with links and exact quotations. **†** marks what only the chronicle tells, **‡** what only Nestor himself tells.
+- 76 source notes, one for each paragraph, with links and exact quotations. **†** marks what only the chronicle tells, **‡** what only Nestor himself tells.
+- The full list of human scenes in the pack, with the place of each in the story, is in [scenes.md](scenes.md).
 - Three maps with 12 stops: Rus' and its neighbours, Kyiv and its surroundings, the monastery hill. Every pin is used. Four stops are marked as approximate, among them the unknown town, which has no pin.
 - 55 word cards. Astra had 44. The new ones are mostly church words that a modern reader does not know.
 - Ten pictures and a cover, all free. The cover is the painting by Kornylo Ustyianovych (1901). It is cropped and slightly lightened, and the credit says so. The caption says that no portrait from life exists.
