@@ -1,6 +1,51 @@
 # Fact check · Chornobyl 1986 · E10
 
-The unit of reference is the numbered source note in [the draft](draft.md). Its number covers the paragraph immediately above it. The [register](sources.md) identifies each publication, image and passage. The [dossier](dossier.md) came from gpt-6.2-sol. The author independently checked the sample recorded at its end. These are source checks for a reading draft. A second editor, reader review and publication decision remain separate.
+## Second edition · 23 December 2026 · the editor's own check
+
+Claude Opus 5.6, who wrote this edition, checked it. No independent reader has seen it yet. Numbers are the notes in the current [reading](draft.md). The two rounds further down were made on GPT-6.3 Astra's first text and keep its numbers.
+
+| Checked | Result |
+| --- | --- |
+| Quotations | Every passage in guillemets compared by script with the saved text of its source. All found except titles and headings. The KGB paper on the costumes was compared with the textbook, p. 215. The announcement was compared with the Ukrainian subtitles of the recording. The recording itself was not listened to. |
+| Facts new in this edition | Each opened at the record named in its note. The list is in [sources.md](sources.md). |
+| Facts kept from the first text | They rest on the rounds below. The plant chronology, the profiles, the evacuation, the party letter and the commemoration of 2020 were opened again. |
+| Forms | All in VESUM except proper names, the abbreviations КГБ and ЦДКФФА, the title «Врємя», «сорок-останнього» (Anna Shynkarenko's joke), «організаційно-партійної» (both parts attested), «мілірентген», and «головотяпство», which is quoted from 1986 and stands in ULIF, entry 53740. |
+| Stress | 25 word cards and «дозиметр»: all match ULIF forms. |
+| Russianisms | The whole text screened with `check_text` (Russian shadow, 72 Антоненко-Давидович patterns, UA-GEC). The shadow signals are capitalised names, titles and «головотяпство». 29 forms had been corrected in some other text. Each was read in its sentence here. None is an error in this text. |
+| Links | 48 addresses. 44 answered. Kyiv City Administration, Suspilne, Natural Earth and Zenodo refuse automatic requests. |
+| Page | Opened as one file at 390 and 1440 px in Chrome. All 11 pictures load and enlarge, all 25 word cards open inside the window, all 12 stops answer, the map changes with the text. Nothing runs over the edge, no names overlap, no request leaves the page. |
+
+### The 13 stress readings left open by the first text
+
+None of them is printed, so none had to be guessed. The lesson marks stress only on the word cards.
+
+- Eight names: Перевозченко, Ходемчук, Шашенок, Кубланов, Набока and their case forms. Spelling follows the plant's profiles, the archive credit and «Історична правда». No stress is shown.
+- Юсов, Гейко, Укрінформ: no stress is shown.
+- корпуси, листі: the sense is clear from the sentence. For reading aloud: ко́рпуси or корпуси́ and листі́ need the ULIF homonym (entries 102427 and 109866) before a recording is made. <!-- VERIFY -->
+
+### Where the sources disagree
+
+| Question | Sources | In the text |
+| --- | --- | --- |
+| Minute of the explosions | Plant: 01:23. Institute: 01:25. | Both, note 5 |
+| The fire commander's name | Institute: Кібенок. Ministry and museum: Кибенок. | Кібенок, the other in note 2 |
+| Order about «базіки» | ZMINA: 27 April. Institute: 29 April. | Both, note 25 |
+| When the wind turned to Kyiv | Institute: evening of 1 May. KGB readings: 07:00 on 1 May. Ukraїner: evening of 30 April. | Open question |
+| How many people marched | «Вечірній Київ»: over 120,000. The Institute: two thousand from each of ten districts. | Open question |
+| Who insisted on the parade | Halyna Menzheres names Gorbachev from hearsay | Open question |
+| Early deaths | «Слово і діло»: 31. Institute: 30. | Both, in the count |
+| «Three days» | Not in the recording. The Institute and Anna Shynkarenko report it from other people. | First myth |
+| Date of the Khreshchatyk photograph | The agency's catalogue: 1 May 1986. The street is almost empty. | Doubted in the caption |
+
+### Not checked
+
+- The recording of the announcement was not heard, only its subtitles read.
+- Honchar's diary, the 1996 collection of documents and Shcherbak's book were read in the passages that the Institute and the historians print, not in the volumes.
+- Whether the museum in Kyiv is open to visitors now. The page tells the reader to ask.
+
+# Checks of the first text
+
+The unit of reference is the numbered source note in Astra's draft, which is in this branch's first commit. Its number covers the paragraph immediately above it. The [dossier](dossier.md) came from gpt-6.2-sol. The author independently checked the sample recorded at its end.
 
 ## Round 1 · 23 December 2026
 
@@ -84,7 +129,7 @@ The ranges below retain the original sentence numbers. Each row includes the not
 
 **Result** · 13 of 13 findings resolved. Zero contradictions and zero unresolved factual findings. The checker also verified three details introduced in the changed lines, namely the positions of the stacks in the 1983 photograph, the flowering branch at the edge of the May Day photograph and the station workers bringing fresh flowers to the wall plaque at night. These details belong to items 7.1, 18.2 and 27.4. The checker found no further new factual claims.
 
-After this check the author added invisible editorial comments. The resulting [draft](draft.md) has SHA-256 `e1c1ea598c5b23c233492bc5a3a51e993141947ac3e31b36ab84326139800a20`. A comparison of the two Markdown renderings found identical reader text, link destinations, image URLs and image descriptions.
+After this check the author added invisible editorial comments. The resulting draft, in this branch's first commit, has SHA-256 `e1c1ea598c5b23c233492bc5a3a51e993141947ac3e31b36ab84326139800a20`. A comparison of the two Markdown renderings found identical reader text, link destinations, image URLs and image descriptions.
 
 ## Ukrainian checks on the revised reading text
 

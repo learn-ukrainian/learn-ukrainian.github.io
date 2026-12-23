@@ -78,3 +78,18 @@ The numbered dossier above came from Sol. I used the following checks to decide 
 - **31.** The ambulance doctor describes the call for burns and the question about protective clothing at the gate. The Institute prints this in its literary section as an excerpt from Yurii Shcherbak’s 1987 account. Treat it as mediated testimony.
 - **32.** The [plant’s memorial profiles](https://chnpp.gov.ua/ua/about/labour-glory/heroi-likvidatory) give the shift supervisor’s search for two colleagues. A [2020 account](https://chnpp.gov.ua/ua/infotsentr/novyny/5495-vshanuvannya-pam-yati-gerojiv-likvidatoriv-chornobilskoji-katastrofi) connects one of them to flowers brought to a particular wall. Avoid the inconsistent patronymic in the profile.
 - **33.** Compare the [1983 view](https://chnpp.gov.ua/ua/infotsentr/fotoalbom/category/4-istoriya), the [27 April 1986 overflight](https://chnpp.gov.ua/ua/infotsentr/fotoalbom/category/7-avariya-1986-roku) and [Ukrinform’s 2021 reporting](https://www.ukrinform.ua/rubric-society/3233759-caes-cerez-35-rokiv-ak-globalna-katastrofa-stala-povsakdennistu.html). These are different views. The reserve zoning map is unsuitable for reconstructing the 1986 perimeter.
+
+## Second editor's additions · 23 December 2026
+
+Found by Claude Opus 5.6 while editing. Numbers in brackets are the notes in the current [reading](draft.md), where each record is linked. Limits are in [sources.md](sources.md).
+
+- **26 April, the plant.** The doctor's later answer about fear [8]. The director's report with a reading of a thousand micro-roentgen per second and the word «нормальна» [9].
+- **26 April, Prypiat.** Nataliia Kutska: foam on the road, smoke over the unit, leaving on Saturday evening, sheet music and a piano left behind [10, 11, 20]. Anna Shynkarenko does not believe a warning [12].
+- **27 April.** A recording of the local announcement with Ukrainian subtitles survives [16]. This closes the gap named above. The words "three days" are not in it. Anna Shynkarenko's way home in a man's overall [17].
+- **The town.** 47,500 people, average age 29. The fair was to open on 1 May [14].
+- **28 April.** Forsmark and Christer Persson's fax [21, 22]. The full text of the five sentences [23].
+- **27–30 April, Kyiv.** Counting «базіки» [25]. Shcherbytskyi's question on a KGB paper [26]. Rehearsals outdoors and the costumes that were measured later [31].
+- **1 May.** Readings at seven in the morning [28], families on the stand, Honchar's diary [30].
+- **Early May.** The hospital yard, the cotton gowns, iodine, the man with the cow, the children of Kyiv [32–34, 36, 38]. A neighbour in Lviv taken as a liquidator on 6 May [35]. Dynamo in Lyon [39]. Drach's poem of 1988 [37].
+- **26 April 1988.** Inna Cherniavska-Naboka's full account [40–43].
+- **2026.** The museum reopened in April. A Russian strike on the night of 24 May destroyed about forty per cent of its exhibits [46].
