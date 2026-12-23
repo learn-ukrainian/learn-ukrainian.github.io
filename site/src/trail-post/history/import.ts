@@ -47,11 +47,14 @@ const target = join(values.out, values.slug!);
 const file = join(target, 'lesson.json');
 const before = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 const converted = convertPage(source);
-const chosen = values.cover && picturesOf(converted).find((p) => p.file === values.cover);
-if (values.cover && !chosen) throw new Error('No such picture: ' + values.cover);
 
-// A cover chosen by hand stays. One that came from the page is refreshed with it.
-const keepCover = before.cover && before.cover.file !== converted.cover?.file;
+// The opening picture of the page is approved text and always comes along. Only a page
+// without one takes a picture from the lesson: the one named now, or the one set before.
+const inLesson = (name: string) => picturesOf(converted).find((p) => p.file === name);
+if (values.cover && converted.cover) throw new Error('The page has its own opening picture');
+const wanted = converted.cover ? undefined : (values.cover ?? before.cover?.file);
+if (wanted && !inLesson(wanted)) throw new Error('No such picture in the lesson: ' + wanted);
+const cover = converted.cover ?? (values.cover ? inLesson(values.cover) : before.cover);
 
 const result = lessonSchema.safeParse({
   published: before.published ?? false,
@@ -62,13 +65,13 @@ const result = lessonSchema.safeParse({
   year: values.year ? Number(values.year) : before.year,
   era: values.era ?? before.era,
   ...converted,
-  cover: chosen || (keepCover ? before.cover : converted.cover),
+  cover,
   whats_new: before.whats_new,
 });
 if (!result.success) throw new Error(z.prettifyError(result.error));
 const lesson = result.data;
 validateLesson(lesson);
-const comparison = compareWithApproved(source, { ...lesson, cover: converted.cover });
+const comparison = compareWithApproved(source, wanted ? { ...lesson, cover: undefined } : lesson);
 if (differs(comparison))
   throw new Error('The lesson differs from the approved page: ' + JSON.stringify(comparison));
 
@@ -90,6 +93,7 @@ for (const name of new Set(picturesOf(lesson).map((p) => p.file))) {
 mkdirSync(target, { recursive: true });
 for (const [path, data] of files) writeFileSync(path, data);
 console.log('Imported ' + file + '. Words, links and pictures equal the approved page.');
+if (wanted) console.log('Set by hand, not on the page: the opening picture ' + wanted + '.');
 
 // Sentences that the old page kept in its script do not come along. Name them.
 const script = Array.from(parsePage(source).querySelectorAll('script'))

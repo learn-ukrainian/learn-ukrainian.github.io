@@ -69,10 +69,10 @@ function picture(el: Element): Picture {
 }
 
 // A picture stands in its frame with its caption. Anything else in there is unknown.
-const FRAME = 'figure, .shot, details, button.photo, img, figcaption, .cap, summary, p';
+const FRAME = 'figure, .shot, details, button.photo, img, figcaption, .cap, summary';
 function checkFrame(frame: Element) {
   for (const el of [frame, ...Array.from(frame.querySelectorAll('*'))]) {
-    if (!el.matches(FRAME) && !el.parentElement!.closest('figcaption, .cap, summary, p'))
+    if (!el.matches(FRAME) && !el.parentElement!.closest('figcaption, .cap, summary'))
       throw unknown(el);
   }
 }

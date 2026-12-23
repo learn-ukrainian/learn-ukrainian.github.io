@@ -79,6 +79,12 @@ describe('import of a history lesson', () => {
   it.each([
     ['an unknown part', '<dl>', '<video></video><dl>', /Unknown part/],
     ['a film in a picture frame', '<figcaption>', '<video></video><figcaption>', /Unknown part/],
+    [
+      'a film in a paragraph of a frame',
+      '<figcaption>',
+      '<p><video></video></p><figcaption>',
+      /Unknown/,
+    ],
     ['a dead link under the opening picture', '<section id="s1">', OPENING, /target: gone/],
     ['a loaded image in a drawing', '<circle class="dot" r="2"/>', '<image/>', /one plain SVG/],
     ['a dead link', 'href="#w1"', 'href="#w9"', /Missing link target: w9/],
@@ -103,11 +109,14 @@ describe('a second import of the same lesson', () => {
       })
         .jpeg()
         .toBuffer();
-      const files = { 'draft.html': Buffer.from(page), 'wall.jpg': wall };
       const sum = (data: Buffer) => createHash('sha256').update(data).digest('hex');
-      const sums = Object.entries(files).map(([name, data]) => sum(data) + '  ' + name);
-      writeFileSync(join(render, 'SHA256SUMS'), sums.join('\n') + '\n');
-      for (const [name, data] of Object.entries(files)) writeFileSync(join(render, name), data);
+      const approve = (html: string) => {
+        const files = { 'draft.html': Buffer.from(html), 'wall.jpg': wall, 'a.jpg': wall };
+        const sums = Object.entries(files).map(([name, data]) => sum(data) + '  ' + name);
+        writeFileSync(join(render, 'SHA256SUMS'), sums.join('\n') + '\n');
+        for (const [name, data] of Object.entries(files)) writeFileSync(join(render, name), data);
+      };
+      approve(page);
       const run = (...options: string[]) =>
         execFileSync(
           process.execPath,
@@ -133,6 +142,21 @@ describe('a second import of the same lesson', () => {
       const before = readFileSync(saved, 'utf8');
       expect(() => run('--year=5')).toThrow(/Not the approved file: wall.jpg/);
       expect(readFileSync(saved, 'utf8')).toBe(before);
+
+      // An opening picture that the author adds or replaces is approved text. It wins.
+      const opened = page.replace('<section id="s1">', OPENING.replace('#gone', '#s1'));
+      approve(opened);
+      run();
+      expect(JSON.parse(readFileSync(saved, 'utf8')).cover).toMatchObject({ file: 'a', alt: 'А' });
+      expect(() => run('--cover=wall')).toThrow(/its own opening picture/);
+      approve(opened.replace('src="a.jpg"', 'src="wall.jpg"').replace('alt="А"', 'alt="Б"'));
+      run();
+      expect(JSON.parse(readFileSync(saved, 'utf8')).cover).toMatchObject({
+        file: 'wall',
+        alt: 'Б',
+      });
+      approve(page.replaceAll('wall.jpg', 'a.jpg'));
+      expect(() => run()).toThrow(/No such picture in the lesson: wall/);
     } finally {
       rmSync(folder, { recursive: true });
     }
