@@ -84,7 +84,7 @@ massacre).
 
 ```bash
 .venv/bin/python scripts/readings/a1_line_fit.py --words plans/a1-course/words.tsv \
-    --vesum data/vesum.db docs/research/ideas-2026-12-22/plans/a1-texts.yaml
+    docs/research/ideas-2026-12-22/plans/a1-texts.yaml
 ```
 
 `--forms` lists every word form with its lesson. Until PR #14263 lands, `--words` must point to a copy of its list.

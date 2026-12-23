@@ -2,11 +2,12 @@
 """Find the first A1+ lesson after which a learner has met every word and every ending of a text.
 
     .venv/bin/python scripts/readings/a1_line_fit.py --words plans/a1-course/words.tsv \\
-        --vesum data/vesum.db docs/research/ideas-2026-12-22/plans/a1-texts.yaml
+        docs/research/ideas-2026-12-22/plans/a1-texts.yaml
 
-Read-only. Prints one Markdown table per group of texts; --forms adds the lesson of every word form. Exit 0: every text was measured (a text that never fits is a
-result, not an error). Exit 1: a form is not in VESUM, or a form has several readings that would change
-the result and the texts file does not say which one is meant. The script never guesses a reading.
+Read-only. Prints one Markdown table per group of texts; --forms adds the lesson of every word form.
+Exit 0: every text was measured (a text that never fits is a result, not an error). Exit 1: a form is not
+in VESUM, or a form has several readings that would change the result and the texts file does not say which
+one is meant. The script never guesses a reading.
 
 A word counts from the later of three lessons: its letters, its dictionary word, its ending. A phrase that
 the course teaches whole («будь ласка») counts from the lesson of the phrase. Endings come from ENDINGS
@@ -18,12 +19,13 @@ from __future__ import annotations
 import argparse
 import csv
 import re
-import sqlite3
 import sys
 from pathlib import Path
 from typing import NamedTuple
 
 import yaml
+from lu_machinery.lib.readonly_sqlite import open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 NEVER = 999
 MOST = 8  # untaught forms named in the table
@@ -79,7 +81,7 @@ class Course:
     """What the word list teaches: dictionary words, exact forms and whole phrases, each with its lesson."""
 
     def __init__(self, words_tsv: Path, vesum: Path) -> None:
-        self.db = sqlite3.connect(f"file:{vesum.resolve()}?mode=ro&immutable=1", uri=True)
+        self.db = open_readonly(vesum)
         self.lemmas: dict[tuple[str, str], int] = {}
         self.forms: dict[str, int] = {}
         self.phrases = {tuple(p.split()): n for p, n in PHRASES.items()}
@@ -284,9 +286,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--words", type=Path, default=Path("plans/a1-course/words.tsv"), help="word list of the A1+ course"
     )
-    parser.add_argument("--vesum", type=Path, default=Path("data/vesum.db"), help="VESUM database")
+    parser.add_argument("--vesum", type=Path, help="VESUM database (default: the project copy)")
     parser.add_argument("--forms", action="store_true", help="also list every word form with its lesson")
     args = parser.parse_args(argv)
+    if not args.vesum:
+        store = resolve_store("vesum")
+        if isinstance(store, StoreRefusal):
+            parser.error("VESUM is not available here; name a copy with --vesum")
+        args.vesum = store.path
     for path in (args.texts, args.words, args.vesum):
         if not path.is_file():
             parser.error(f"no such file: {path}")
