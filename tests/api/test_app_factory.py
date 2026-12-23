@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import sqlite3
 import subprocess
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -409,13 +408,7 @@ def test_step12d_site_wiki_worktrees_telemetry_isolation(tmp_path: Path) -> None
     first_ctx = fixture_context(first_root)
     second_ctx = fixture_context(second_root)
 
-    for root, ctx in ((first_root, first_ctx), (second_root, second_ctx)):
-        product_roots(ctx).sources_db_path.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(str(product_roots(ctx).sources_db_path)) as conn:
-            conn.execute("CREATE TABLE textbooks (id INTEGER PRIMARY KEY)")
-            count = 1 if root is first_root else 2
-            conn.executemany("INSERT INTO textbooks DEFAULT VALUES", [()] * count)
-            conn.commit()
+    for root in (first_root, second_root):
         subprocess.run(
             ["git", "init", "--quiet", "-b", "main"],
             cwd=root,
@@ -433,11 +426,6 @@ def test_step12d_site_wiki_worktrees_telemetry_isolation(tmp_path: Path) -> None
         TestClient(first_app, base_url="http://127.0.0.1", client=("127.0.0.1", 50000)) as first_client,
         TestClient(second_app) as second_client,
     ):
-        first_sources = first_client.get("/api/wiki/sources").json()
-        second_sources = second_client.get("/api/wiki/sources").json()
-        assert first_sources["total_entries"] == 1
-        assert second_sources["total_entries"] == 2
-
         first_timing = first_client.post(
             "/api/telemetry/tool-timings",
             json={

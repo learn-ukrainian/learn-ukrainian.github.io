@@ -73,9 +73,6 @@ BUDGETS = {
     "/api/state/review-coverage": 1.5,
     "/api/state/summary": 1.5,
     "/api/state/track-health/a1": 1.5,
-    "/api/wiki/build-log?limit=50": 1.5,
-    "/api/wiki/quality-gate/a1": 1.5,
-    "/api/wiki/status/a1": 1.5,
 }
 
 

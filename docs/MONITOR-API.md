@@ -23,7 +23,7 @@ for the operator and for agents.
   contract registry. It never imports product code.
 - **Product** — `scripts/project_api/`: curriculum state (`/api/state/*`
   except `routing-budget` and `manifest`), dashboard, artifacts,
-  sources, site, wiki, batch, atlas jobs, `/api/comms/batch-progress*`,
+  sources, site, batch, atlas jobs, `/api/comms/batch-progress*`,
   `/api/telemetry/module-builds*`, `/api/config` and `/images/*`.
 - **The one product entry** — `scripts/curriculum/monitor_paths.v1.json` names
   `product_api` (`scripts.project_api.entry`). `lu_machinery/api/product_contribution.py`
@@ -1351,111 +1351,6 @@ curl -s http://localhost:8765/api/state/preparation/c1/<slug>
 
 ---
 
-## Wiki Compilation — `/api/wiki/`
-
-Read-only observability for compiled wiki articles, quality gate results, build logs, and source inventory.
-
-### `GET /api/wiki/status/{track}`
-
-Per-module wiki status for one track: compile flag, words, timestamp, and source count.
-
-Response:
-```json
-[
-  {
-    "slug": "kyivan-rus",
-    "compiled": true,
-    "word_count": 1820,
-    "compiled_at": "2026-04-10T18:45:00+00:00",
-    "source_count": 7
-  }
-]
-```
-
-### `GET /api/wiki/article/{track}/{slug}`
-
-Single article metadata with a 500-character preview.
-
-Response:
-```json
-{
-  "track": "hist",
-  "slug": "kyivan-rus",
-  "compiled": true,
-  "path": "wiki/periods/kyivan-rus.md",
-  "word_count": 1820,
-  "preview": "# Kyivan Rus\\n\\nKyivan Rus was ...",
-  "source_count": 7,
-  "compiled_at": "2026-04-10T18:45:00+00:00"
-}
-```
-
-### `GET /api/wiki/quality-gate/{track}`
-
-Runs the wiki quality gate for one track only.
-
-Response:
-```json
-{
-  "hist": {
-    "periods/kyivan-rus.md": [
-      "SHORT (900w < 1500)"
-    ]
-  }
-}
-```
-
-### `GET /api/wiki/build-log[?track=x&limit=50]`
-
-Recent structured build events, optionally filtered to one track.
-
-Response:
-```json
-{
-  "events": [
-    {
-      "ts": "2026-04-10T18:45:00+00:00",
-      "track": "hist",
-      "slug": "kyivan-rus",
-      "event": "compile"
-    }
-  ]
-}
-```
-
-### `GET /api/wiki/sources`
-
-Row counts for the wiki `data/sources.db` tables and a total entry count.
-
-Response:
-```json
-{
-  "tables": [
-    {"name": "textbooks", "row_count": 12034},
-    {"name": "sum11", "row_count": 127001}
-  ],
-  "total_entries": 139035
-}
-```
-
-### `GET /api/wiki/sources/{track}/{slug}`
-
-Source availability for one module from its discovery file.
-
-Response:
-```json
-{
-  "keywords": ["Київська Русь", "князі"],
-  "literary_chunks": [],
-  "textbook_chunks": [
-    {"chunk_id": "abc123_c0001"}
-  ],
-  "literary_files": []
-}
-```
-
----
-
 ## Runtime Observability — `/api/runtime/`
 
 ### `GET /api/runtime/agents`
@@ -2596,6 +2491,7 @@ The following legacy endpoints and route aliases have been completely retired an
 | `/api/decisions/*` | `docs/decisions/decisions.yaml` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/state/governance` | `GET /api/orient?sections=governance` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 | `GET /api/state/reviewer-ghosts/{track}` | none | 404 Not Found | Removed in machinery#3334; the curriculum has no ghost-review file |
+| `/api/wiki/*` | `GET /api/orient?sections=wiki` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
 
 
 ---
@@ -2904,7 +2800,7 @@ Dashboard consolidation status:
   `/build-events.html`, `/cost.html`, `/consultation.html`,
   `/image-explorer.html`, `/wiki.html` and `/admin.html`; they now return 404.
   Their V7 pipeline, build-event, cost, consultation, image and wiki data was
-  empty or stale. The `/api/state/*` and `/api/wiki/*` routes stay for agents.
+  empty or stale. The `/api/state/*` routes stay for agents.
 - The redirect-only pages `/audit-dashboard.html`, `/track-health.html`,
   `/channels.html`, `/comms.html` and `/images.html` were removed earlier in
   the Monitor cull (C-4686, C-4687). The fleet view is served by machinery at

@@ -30,7 +30,6 @@ from . import (
     site_router,
     sources_router,
     state_router,
-    wiki_router,
 )
 
 # The product pages and assets the Monitor serves, by URL path. Only these are
@@ -76,7 +75,6 @@ ROUTERS = (
     RouterMount(site_router.router, "/api/site", ("site",)),
     RouterMount(state_router.router, "/api/state"),
     RouterMount(module_builds.router),
-    RouterMount(wiki_router.router, "/api/wiki", ("wiki",)),
     RouterMount(batch_router.router),
     RouterMount(core_router.router),
 )

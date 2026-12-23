@@ -74,18 +74,6 @@ ROUTE_CONTRACTS: tuple[RouteContract, ...] = (
         "keep",
     ),
     RouteContract(
-        "/api/wiki",
-        "prefix",
-        "http",
-        "Wiki compilation status, quality gates, build log, article preview, and source inventory.",
-        "Wiki progress state/DB, wiki markdown files, and data/sources.db.",
-        "Selected aggregate reads use short shared TTL cache; article detail reads file bodies on demand.",
-        ("agents", "/api/orient wiki section"),
-        "Complements /api/state published/wiki status signals.",
-        "low/medium",
-        "keep",
-    ),
-    RouteContract(
         "/images",
         "prefix",
         "http",
