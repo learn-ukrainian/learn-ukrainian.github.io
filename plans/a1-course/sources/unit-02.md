@@ -14,7 +14,7 @@ If a word moves in that list, the sentences here must follow.
 | `Std L…` | State Standard of Ukrainian as a foreign language, 2024: line of `docs/l2-uk-en/UKRAINIAN-STATE-STANDARD-2024.txt` |
 | `PUA 1.2` | *ПодорожіUA: Ukrainian for Beginners*, A. Nedashkivska and O. Sivachenko, University of Alberta, station 1.2, [podorozhiua.com](https://podorozhiua.com), CC BY-NC-ND 4.0 |
 | `DF 7.1` | *Dobra Forma*, University of Kansas, chapter 7.1, [opentext.ku.edu/dobraforma](https://opentext.ku.edu/dobraforma), CC BY-NC |
-| `ULP 3`, `FMU 14` | Ukrainian Lessons (Anna Ohoiko): *Ukrainian Lessons Podcast*, episode 3; *5 Minute Ukrainian*, episode 14 |
+| `ULP 3`, `FMU 14` | Ukrainian Lessons (Anna Ohoiko): *Ukrainian Lessons Podcast*, episode 3; *5 Minute Ukrainian*, episode 14. The recordings are free to hear, the lesson notes are **sold**. No sentence here is taken from the notes; everyday formulas such as `Як вас звати?` stand in them too, so each has an open source |
 | `outline` | Example sentence or phrase of the accepted course outline |
 | `← …` | Built for this course on the pattern of the source after the arrow. Not a quotation |
 
@@ -61,13 +61,13 @@ Ready forms: `мене, тебе, вас, його, її` only with `звати`
 
 | № | Sentence | Source |
 | --- | --- | --- |
-| 1 | Як вас звати? | outline; ULP 3 |
-| 2 | Як тебе звати? | outline, lesson 3; ULP 3 |
+| 1 | Як вас звати? | outline; Мелещенко, *Етика*, class 5, 2022, p. 189 |
+| 2 | Як тебе звати? | outline, lesson 3; Пономарова 4, part 1, p. 13 |
 | 3 | Мене звати Остап. | Std L675 |
-| 4 | Мене звати Олена. А вас? | ULP 3 |
+| 4 | Мене звати Ірина. А вас? | ← Std L456; Мелещенко 5, p. 189 |
 | 5 | Я Оксана. А ти? | PUA 1.2 |
 | 6 | Я Сашко, дуже приємно. | PUA 1.2 |
-| 7 | Дуже приємно! | PUA 1.2; ULP 3 |
+| 7 | Дуже приємно! | PUA 1.2 |
 | 8 | Його звати Андрій. | ← Std L356 |
 | 9 | Її звати Марія. | ← Std L356 |
 | 10 | Моє ім'я — Дмитро. | DF 1.3 |
@@ -76,13 +76,13 @@ Ready forms: `мене, тебе, вас, його, її` only with `звати`
 | 13 | Доброго ранку! | Std L458 |
 | 14 | Доброго дня! | Std L458 |
 | 15 | Добрий вечір! | Std L458 |
-| 16 | Бувай! | Std L459 |
+| 16 | Бувай! (only with `ти`) | Std L459 |
 | 17 | Як справи? — Нормально, дякую. | ← PUA 1.2 |
 | 18 | Хто це? — Це моя подруга. Її звати Наталя. | ← Std L356, L464 |
 | 19 | Це мій друг. Його звати Марко. | ← Std L356 |
 | 20 | Я теж Марія! | ← PUA 1.2 |
 | 21 | Це мій знайомий. Його звати Петро. | ← Std L356 |
-| 22 | Ви Олена? — Так. А ви? | ← ULP 3, question by voice |
+| 22 | Ви Олена? — Так. А ви? | ← Std L465, question by voice |
 
 **Dialogue A. At a friend's place** (`ти`; pattern PUA 1.2, Std L356)
 
@@ -92,7 +92,7 @@ Ready forms: `мене, тебе, вас, його, її` only with `звати`
 > — Добре, дякую. А хто це?<br>
 > — Це мій друг. Його звати Андрій.
 
-**Dialogue B. Evening course, at the desk** (`ви`; pattern ULP 3, FMU 14, DF 1.3)
+**Dialogue B. Evening course, at the desk** (`ви`; pattern Мелещенко 5, p. 189, DF 1.3)
 
 > — Добрий вечір! Як вас звати?<br>
 > — Добрий вечір! Мене звати Наталя.<br>
@@ -108,7 +108,7 @@ Ready forms: `мене, тебе, вас, його, її` only with `звати`
 | прі́звище |  | surname | use | A1 |
 | ра́нок |  | morning | use | A1 |
 | ве́чір |  | evening | use | A1 |
-| бува́й |  | bye | use | A1 |
+| бува́й |  | bye (informal, only with `ти`) | use | A1 |
 | приє́мно |  | pleasant; Дуже приємно! = Nice to meet you! | use | A1 |
 | теж |  | too; also | use | A1 |
 | норма́льно |  | fine; OK | use | A1 |
@@ -118,10 +118,12 @@ Ready forms: `мене, тебе, вас, його, її` only with `звати`
 **Doubtful or worth a note**
 
 - `бувай` is a form of `бувати` in the dictionaries. The course teaches it as "bye", as the Standard does (L459).
+  It is strictly for a person you call `ти`. To anyone you call `ви` say `До побачення!`.
+- `Взаємно!` ("likewise") is heard in the recording below. It is only to understand. The learner answers `Дуже приємно!` with `Дуже приємно!`.
+- `нормально` is an everyday "fine, OK" as an answer. It does not mean "normally".
 - `знайомий` is an adjective in ULIF, used here as a noun ("someone I know"). A woman is `знайома`.
 - `радий` is said by a man, `рада` by a woman. Lesson 10 gives it only to understand.
-- `його звати`, `її звати` are in the outline for lesson 10, but the word list has `його`, `її` ("his, her") in lesson 19.
-  Here they are part of a ready phrase.
+- `його звати`, `її звати` are ready phrases here (decided). `його`, `її` as "his, her" come in lesson 19.
 
 ### 4. What English speakers get wrong
 
@@ -167,30 +169,31 @@ of their own from a list where the form is already made.
 
 ### 2. Sentences and dialogues
 
-Ready forms: `з Канади, з Польщі, з Німеччини, з Америки, з України, з Англії, з Франції, із Києва, зі Львова`;
+Ready forms: `з Канади, з Польщі, з Німеччини, з Америки, з України, з Англії, з Франції, з Києва, зі Львова`;
+after a consonant `із Канади, із Німеччини, із Києва`;
 `в Канаді, в Україні`; `столиця України, столиця Канади`; `називається`.
 
 | № | Sentence | Source |
 | --- | --- | --- |
-| 1 | Звідки ти? | outline; ULP 4 |
-| 2 | Звідки ви? | ULP 4 |
+| 1 | Звідки ти? | outline |
+| 2 | Звідки ви? | ← DF 7.1 (`А звідки ви?`) |
 | 3 | Я з Канади. | outline; DF 7.1 |
-| 4 | А звідки ви? | DF 7.1; FMU 1 |
-| 5 | Я з України. А ти? | ← ULP 4 |
-| 6 | Вона з Польщі. | ← ULP 4 |
-| 7 | Він з Англії, а вона з Франції. | ← ULP 4 |
-| 8 | Мій друг з Німеччини. | ← ULP 4 |
-| 9 | Моя подруга з Америки. | ← ULP 4 |
-| 10 | Дженніфер з Канади. | PUA 3.4 |
-| 11 | Я теж з Канади! | ← PUA 3.4 |
-| 12 | Марко із Києва. | ← Std L351 |
-| 13 | Він зі Львова. | ← Std L593–594; Авраменко 5, p. 119 |
+| 4 | А звідки ви? | DF 7.1 |
+| 5 | Я з України. А ти? | ← DF 7.1 |
+| 6 | Вона з Польщі. | ← DF 7.1 |
+| 7 | Він з Англії, а вона з Франції. | ← DF 7.1 |
+| 8 | Мій друг із Німеччини. | ← DF 7.1; Правопис 2019, § 25 |
+| 9 | Моя подруга з Америки. | ← DF 7.1 |
+| 10 | Вона з Канади. | ← PUA 3.4 |
+| 11 | Я теж із Канади! | ← PUA 3.4; Правопис 2019, § 25 |
+| 12 | Він із Києва. | ← Std L351; Правопис 2019, § 25 |
+| 13 | Марко зі Львова. | ← Std L593–594; Авраменко 5, p. 119 |
 | 14 | Київ — столиця України. | ← PUA 3.2 |
 | 15 | Оттава — столиця Канади. | ← PUA 3.2 |
 | 16 | Як називається місто? | ← Std L456 |
 | 17 | Місто називається Львів. | ← Std L456 |
 | 18 | Я живу в Канаді. | ← lesson 5 of the outline |
-| 19 | Я з Німеччини, а живу в Україні. | ← ULP 4; lesson 5 of the outline |
+| 19 | Я з Німеччини, а живу в Україні. | ← DF 7.1; lesson 5 of the outline |
 | 20 | Хто з Польщі? — Я! | ← Std L734 |
 | 21 | Україна — дуже гарна країна. | ← DF 1.3 |
 
@@ -200,9 +203,9 @@ Ready forms: `з Канади, з Польщі, з Німеччини, з Аме
 > — Мене звати Емма.<br>
 > — Дуже приємно! А звідки ви?<br>
 > — Я з Канади. А ви?<br>
-> — Я з України, із Києва.
+> — Я з України, з Києва.
 
-**Dialogue B. Two people of the same age** (`ти`; pattern ULP 4)
+**Dialogue B. Two people of the same age** (`ти`; pattern DF 7.1)
 
 > — Звідки ти?<br>
 > — Я з Німеччини. А ти?<br>
@@ -227,6 +230,8 @@ Ready forms: `з Канади, з Польщі, з Німеччини, з Аме
 
 **Doubtful or worth a note**
 
+- `з` or `із`: after a vowel or a pause and before one consonant write `з` (`Я з Києва`, `Марко з Києва`). Between two consonants write `із`
+  (`Він із Києва`, `Я теж із Канади`). `зі` stands before a hard cluster (`зі Львова`). Source: *Український правопис* 2019, § 25.
 - `Америка` is the everyday word for the USA. ULIF explains it as the continents (North, South and Central America).
   In a form a learner will see `США`; it is not in the word list.
 - `Англія` is a part of Great Britain (so ULIF). A learner from Scotland or Wales needs `Велика Британія`; it is not in the list.
@@ -237,7 +242,7 @@ Ready forms: `з Канади, з Польщі, з Німеччини, з Аме
 - **They leave the country as it is after `з`.** *After `з` the name changes its ending. Learn "from Canada" as one phrase: `з Канади`.*
 - **They put "from" at the end of the question.** *Ukrainian has one word for "where from", `звідки`, and it stands first.*
 - **They add "am".** *There is no "am" here: `Я з Канади`.*
-- **They worry about `з`, `із` and `зі`.** *All three mean "from". The form only makes the phrase easier to say. Learn it with the city: `зі Львова`.*
+- **They worry about `з`, `із` and `зі`.** *All three mean "from". The form only makes the phrase easier to say. After a consonant you will see `із`: `Він із Канади`. Learn `зі Львова` whole.*
 
 ### 5. Recordings
 
@@ -283,12 +288,12 @@ Ready forms: `рідна мова`; `вивчаю українську мову`
 | 1 | Моя рідна мова — українська. | Std L466–467 |
 | 2 | Моя рідна мова — англійська. | outline |
 | 3 | Яка твоя рідна мова? | Std L464 |
-| 4 | Я українка. А ви? | ULP 3 |
+| 4 | Я українець. А ви? | ← DF 1.1, 7.1 |
 | 5 | Він українець. | DF 1.1 |
 | 6 | Вона теж українка. | ← DF 1.1 |
 | 7 | Андрій — українець, а Марія — українка. | ← DF 1.1 |
-| 8 | Я вивчаю українську мову. | FMU 1; ← Std L731 |
-| 9 | Я теж вивчаю українську мову. | ← FMU 1 |
+| 8 | Я вивчаю українську мову. | ← Std L731 |
+| 9 | Я теж вивчаю українську мову. | ← Std L731 |
 | 10 | Національність: українець. | ← DF 1.3, as in a form |
 | 11 | Я не українець, я з Канади. | ← DF 1.1, 7.1 |
 | 12 | Моя мама — українка, а тато з Америки. | ← DF 1.1 |
@@ -296,12 +301,12 @@ Ready forms: `рідна мова`; `вивчаю українську мову`
 | 14 | Це українська мова? — Так, українська. | ← Std L465, L470 |
 | 15 | Ні, це не українська мова, це англійська. | ← Std L470 |
 | 16 | Українська мова дуже гарна. | ← DF 16.1 |
-| 17 | Українська? Так, трохи. | ← ULP 21 |
+| 17 | Українська? Так, трохи. | ← Std L470; `трохи` as a one-word answer |
 | 18 | Яке це місто? — Це Львів. | ← DF 1.3 |
-| 19 | Мій друг — іноземець, він з Німеччини. | ← DF 1.1 |
+| 19 | Мій друг — іноземець, він із Німеччини. | ← DF 1.1 |
 | 20 | Яка вона? — Дуже гарна! | ← DF 1.1, 1.3 |
 
-**Dialogue A. Before class** (`ти`; pattern ULP 3, ULP 21, FMU 1)
+**Dialogue A. Before class** (`ти`; pattern DF 1.1, DF 7.1, Std L464–467, L731)
 
 > — Привіт! Ти українка?<br>
 > — Так, я українка. Моя рідна мова — українська. А ти?<br>
@@ -336,7 +341,7 @@ Ready forms: `рідна мова`; `вивчаю українську мову`
 
 **Doubtful or worth a note**
 
-- `трохи`: the learner has no verb for it yet (`розуміти` is lesson 16, `говорити` lesson 48). Until then it is a one-word answer.
+- `трохи`: the learner has no verb for it yet (`розуміти` is lesson 16, `говорити` lesson 48). Until then it is a one-word answer (decided).
 - `вивчаю українську мову` uses the object form, which is explained in lesson 29. Teach the phrase whole.
 - `національність` in a Ukrainian form asks about ethnic background. Citizenship is `громадянство`, which is not in the list.
 - `рідний` and `вивчати` are A2 in PULS. Both are needed: the Standard's A1 examples use them (L464, L731).
@@ -384,30 +389,30 @@ apostrophe in `дев'ять, п'ять` (L574), soft sign in `шість` (L575
 ### 2. Sentences and dialogues
 
 Ready form: `номер телефону`. Number words stand alone, with no noun after them, because the noun would need a new form.
-**Phone numbers:** never print one that may belong to a person. The examples here begin with `000` or have four digits.
+**Phone numbers:** never print one that may belong to a person. Every phone number here begins with `000` or has only four digits. `десять` (18) is a number in a queue or on a door, not a phone number.
 
 | № | Sentence | Source |
 | --- | --- | --- |
-| 1 | Який номер телефону? | ← ULP 19 |
-| 2 | Мій номер — сім, нуль, два. | ← outline; ULP 5 |
-| 3 | Це мій номер телефону. | ← ULP 5 |
+| 1 | Який номер телефону? | ← Std L275 |
+| 2 | Мій номер — сім, нуль, два, один. | ← outline |
+| 3 | Це мій номер телефону. | ← Std L470 |
 | 4 | Так, це мій номер. | ← Std L470 |
 | 5 | Ні, це не мій номер. | ← Std L470 |
 | 6 | Один, два, три, чотири, п'ять! | ← Вашуленко 2, part 1, p. 86 |
-| 7 | Шість, сім, вісім, дев'ять, десять! | ← ULP 5 |
+| 7 | Шість, сім, вісім, дев'ять, десять! | ← Вашуленко 2, part 1, p. 86 |
 | 8 | Скільки? — Сім. | ← Захарійчук 1, part 2, p. 105 |
 | 9 | Скільки тут? — Тут вісім. | ← Захарійчук 1, part 2, p. 105 |
 | 10 | Шість? — Ні, не шість, а сім. | ← Std L470 |
-| 11 | Ще один номер, будь ласка. | ← ULP 19 |
-| 12 | Повторіть, будь ласка! | outline, lesson 5; ULP 11 |
+| 11 | Ще один номер, будь ласка. | ← Std L272–273 |
+| 12 | Повторіть, будь ласка! | outline, lesson 5; Std L4586 |
 | 13 | Який це номер? — Дев'ять. | ← Std L275 |
-| 14 | Це мобільний? — Так, мобільний. | ← ULP 19 |
-| 15 | Нуль, нуль, нуль, один, два, три. | ← ULP 19, a number read in groups |
-| 16 | Як вас звати? А номер телефону? | ← FMU 14 |
+| 14 | Це мобільний? — Так, мобільний. | ← Std L465, L470 |
+| 15 | Нуль, нуль, нуль, один, два, три. | built here: the start of a number, read in groups |
+| 16 | Як вас звати? А номер телефону? | ← Std L275 |
 | 17 | Дуже дякую! | Std L460 |
 | 18 | Мій номер — десять. А який це номер? | ← Std L275 |
 
-**Dialogue A. At a desk** (`ви`; pattern FMU 14, ULP 19)
+**Dialogue A. At a desk** (`ви`; pattern Std L275, L4586)
 
 > — Який номер телефону?<br>
 > — Нуль, нуль, нуль, один, два, три, чотири.<br>
@@ -415,7 +420,7 @@ Ready form: `номер телефону`. Number words stand alone, with no nou
 > — Нуль, нуль, нуль, один, два, три, чотири.<br>
 > — Дуже дякую!
 
-**Dialogue B. One digit is wrong** (`ти`; pattern ULP 19)
+**Dialogue B. One digit is wrong** (`ти`; pattern Std L470)
 
 > — Це мій номер: сім, сім, вісім, два.<br>
 > — Сім, шість, вісім, два?<br>
@@ -498,16 +503,16 @@ Ready forms: `у школі`. The verb `працювати` is lesson 47, so do 
 | 3 | Моя мама лікарка. | ← PUA 4.4 (the text has `лікар`) |
 | 4 | Я студентка. | PUA 4.2 |
 | 5 | Він студент. | Std L356 |
-| 6 | Він програміст. | ULP 8 |
-| 7 | Ви лікар? — Ні, я інженер. | ← ULP 3, ULP 8 |
+| 6 | Він програміст. | ← Std L356 |
+| 7 | Ви лікар? — Ні, я інженер. | ← Std L465, L470 |
 | 8 | Це мій колега. Його звати Тарас. | ← Std L356, L487 |
-| 9 | Це моя колега. Вона інженерка. | ← Std L487; ULP 8 |
+| 9 | Це моя колега. Вона інженерка. | ← Std L487 |
 | 10 | Моя професія — вчитель. | DF 1.3 |
 | 11 | Хто він? — Він водій. | ← DF 1.1 |
-| 12 | Моя подруга — журналістка. | ← ULP 8 |
+| 12 | Моя подруга — журналістка. | ← DF 1.1 |
 | 13 | Де університет? | Std L464–465 |
 | 14 | Університет тут. | Std L467 |
-| 15 | Я теж програміст! | ← ULP 8 |
+| 15 | Я теж програміст! | ← Std L356 |
 | 16 | Він студент, а я вчитель. | ← PUA 4.4 |
 | 17 | У школі я вчителька. | ← Вашуленко 2, part 1, p. 50 |
 | 18 | Вона не студентка, вона вчителька. | ← Std L470 |
@@ -515,7 +520,7 @@ Ready forms: `у школі`. The verb `працювати` is lesson 47, so do 
 | 20 | Це моя робота, а це мій колега. | ← Std L487; PUA 2.2 |
 | 21 | Моя подруга — лікарка, вона українка. | ← DF 1.1 |
 
-**Dialogue A. At a party** (`ви`; pattern ULP 8, Std L487)
+**Dialogue A. At a party** (`ви`; pattern Std L356, L487)
 
 > — Добрий вечір! Мене звати Тарас. Я програміст. А ви?<br>
 > — Дуже приємно! Мене звати Ірина. Я лікарка.<br>
@@ -542,14 +547,15 @@ Ready forms: `у школі`. The verb `працювати` is lesson 47, so do 
 | коле́га |  | colleague | use | A1 |
 | інжене́р | інжене́рка | engineer | use | A1 |
 | програмі́ст | програмі́стка | programmer | use | A1 |
-| воді́й | воді́йка | driver | use | A1 |
+| воді́й | воді́йка (only to understand) | driver | use | A1 |
 | університе́т |  | university | use | A1 |
 | профе́сія |  | profession | understand | A1 |
 | журналі́ст | журналі́стка | journalist | understand | A1 |
 
 **Doubtful or worth a note**
 
-- `водійка`: ULIF has no entry. VESUM has the word, and a mirror copy of СУМ-20 gives `ВОДІ́ЙКА` with the label
+- **False friend:** `студент` is only a student of a university or college. A child at school is `учень`, `учениця` (lesson 25).
+- `водійка` is only to understand (decided); the learner uses `водій`. ULIF has no entry. VESUM has the word, and a mirror copy of СУМ-20 gives `ВОДІ́ЙКА` with the label
   "colloquial" (`розм.`). The stress is from that copy. <!-- VERIFY -->
 - `вчитель` and `учитель` are the same word. After a vowel `вчитель` is easier to say (`вона вчителька`), after a consonant
   `учитель` is. Accept both everywhere.
@@ -595,7 +601,7 @@ question with `чи` (L733).
 | *ПодорожіUA*, stations 1.4 and 2.2 | `Хто це? Що це?`; then things sorted by `він, вона, воно`, endings in three colours; later a video of a room | Put the word in its colour group | A student's room |
 | *Dobra Forma*, chapters 1.1–1.3 | One gender in each chapter; `воно` comes last, together with `одне` and `моє` | Hear `він тут`, `вона тут`, `воно тут` and choose the thing | Single things with a caption |
 | К. Пономарьова, Л. Гайова, *Українська мова та читання*, class 4, 2021, part 1, p. 35 | A table: `він, мій`; `вона, моя`; `воно, моє` | Put a test word before the noun | None needed |
-| О. Заболотний, В. Заболотний, *Українська мова*, class 5, 2023, pp. 167–168 | Questions with a question word; then questions with `чи` | Turn a statement into a question | None needed |
+| О. Заболотний, В. Заболотний, *Українська мова*, class 5, 2023, pp. 164–165 | What a statement, a question and a command are; words that can open a question, `чи` among them; the mark at the end | Say which kind each sentence is; read it aloud with the right voice (ex. 404–405) | None needed |
 | М. Захарійчук, *Українська мова. Буквар*, class 1, 2025, part 2, p. 111 | School things as one group of words | Name what is in the bag | An open school bag |
 
 **Take from them:** a bag with real things. Guess: `Чи це ручка?` Answer: yes, or no and the right word. Then ask where each thing is
@@ -613,7 +619,7 @@ No new ready forms. `велика`, `маленьке`, `гарне`, `укра�
 | 4 | Ні, це не зошит, це ручка. | Std L470–471 |
 | 5 | Що це? — Це олівець. | ← Std L464, L466 |
 | 6 | Чи це мій словник? | ← Std L733 |
-| 7 | Чи ви студентка? | ← Std L733 |
+| 7 | Ви студентка? | ← Std L465 |
 | 8 | Де мій зошит? — Він тут. | ← DF 1.3 |
 | 9 | Де моя ручка? — Вона там. | ← DF 1.3 |
 | 10 | Де моє фото? — Воно тут. | ← DF 1.3 |
@@ -624,8 +630,8 @@ No new ready forms. `велика`, `маленьке`, `гарне`, `укра�
 | 15 | Це дуже велика книжка. | ← DF 16.1 |
 | 16 | Моє фото маленьке, а книжка велика. | ← DF 16.1 |
 | 17 | Це ручка чи олівець? | ← Std L733 |
-| 18 | Ручка або олівець, будь ласка. | ← Std L474 |
-| 19 | Чи тут кафе? — Так, воно тут. | ← Std L733; DF 1.3 |
+| 18 | Зошит або олівець, будь ласка. | ← Std L474 |
+| 19 | Кафе тут? — Так, воно тут. | ← DF 1.3 |
 | 20 | Це не мій олівець. | ← Std L470 |
 | 21 | Це моя книга, а це мій зошит. | ← PUA 2.2 |
 
@@ -662,6 +668,9 @@ No new ready forms. `велика`, `маленьке`, `гарне`, `укра�
 
 **Doubtful or worth a note**
 
+- A request asks for the object form: `Ручку, будь ласка`. It is not taught yet, so ask only for words that do not change: `зошит, олівець, словник`.
+- `чи` fits a question about what a thing is: `Чи це ручка?`. To a person, or about a place, the plain question is natural:
+  `Ви студентка?`, `Кафе тут?`. Do not put `чи` there.
 - `книга` and `книжка` both mean "book". The Standard uses both at A1 (L465, L680). `книжка` is the everyday word.
 - `ручка` also means "handle" and "little hand" (ULIF has these as separate entries). Only the pen is taught.
 - `чи` does two jobs: it opens a yes/no question, and it joins two choices in a question. `або` joins two choices in a statement or a request.
@@ -713,34 +722,35 @@ Then the words of the course page itself: `Читайте`, `Слухайте`, 
 
 ### 2. Sentences and dialogues
 
-Ready forms: `вибачте, пробачте мені, скажіть, кажіть, читайте, слухайте`; `розумію, знаю, читаю, слухаю`. `мені` only in `Пробачте мені!`.
+Ready forms: `вибачте, пробачте мені, скажіть, кажіть, читайте, слухайте`; `розумію, знаю, читаю, слухаю`; `Як це сказати українською?`. `мені` only in `Пробачте мені!`.
 
 | № | Sentence | Source |
 | --- | --- | --- |
 | 1 | Вибачте, я не розумію. | outline |
 | 2 | Вибачте. Можна запитати? | Std L454–455 |
-| 3 | Скажіть, будь ласка, де метро? | ← ULP 17; Std L468 |
-| 4 | Скажіть, будь ласка, як вас звати? | ULP 38 |
-| 5 | Повторіть, будь ласка! | outline, lesson 5; ULP 11 |
+| 3 | Скажіть, будь ласка, де метро? | ← Std L273–274, L468 |
+| 4 | Скажіть, будь ласка, що це? | ← Std L464, L468 |
+| 5 | Повторіть, будь ласка! | outline, lesson 5; Std L4586 |
 | 6 | Пробачте мені! | Std L461 |
 | 7 | Читайте! | Std L265 |
 | 8 | Треба читати. | Std L265–266 |
 | 9 | Слухайте! | outline |
 | 10 | Вибачте, я не знаю. | ← outline |
 | 11 | Я знаю! Це словник. | ← Std L466 |
-| 12 | Я трохи розумію. | ← FMU 1; ULP 21 |
+| 12 | Я трохи розумію. | ← outline |
 | 13 | Читайте, будь ласка. Я слухаю. | ← Std L265; DF 21.1 |
 | 14 | Можна? — Так, будь ласка. | ← Std L454–455 |
 | 15 | Можна повторити? | ← Std L454–455 |
-| 16 | Повільно, будь ласка! | ← ULP 11 |
+| 16 | Читайте повільно, будь ласка! | ← Std L265 |
 | 17 | Кажіть, я слухаю. | ← DF 29.2 |
-| 18 | Треба слухати й повторити. | ← Std L265–266 |
-| 19 | Вибачте, де вихід? | ← ULP 17 |
+| 18 | Треба слухати й читати. | ← Std L265–266 |
+| 19 | Вибачте, де вихід? | ← Std L273–274, L454 |
 | 20 | Як читати це слово? | ← Std L265–266 |
-| 21 | Тут не можна палити! | ← Std L475; DF 26.2 |
+| 21 | Тут не можна курити! (`курити` from lesson 7, only to understand) | ← Std L475; DF 26.2 |
 | 22 | Я читаю і слухаю. | ← DF 21.1 |
+| 23 | Як це сказати українською? | built here; the words stand together in the ГРАК corpus |
 
-**Dialogue A. In the street** (`ви`; pattern FMU 1, ULP 17, Std L454–455)
+**Dialogue A. In the street** (`ви`; pattern Std L454–455, L468, L4586)
 
 > — Вибачте! Можна запитати?<br>
 > — Так, будь ласка.<br>
@@ -749,7 +759,7 @@ Ready forms: `вибачте, пробачте мені, скажіть, каж�
 > — Вибачте, я не розумію. Повторіть, будь ласка!<br>
 > — Метро там.
 
-**Dialogue B. In class** (`ви`; pattern Std L265–266, ULP 11)
+**Dialogue B. In class** (`ви`; pattern Std L265–266, L4586)
 
 > — Треба читати. Читайте, будь ласка!<br>
 > — Вибачте, я не розумію. Як читати це слово?<br>
@@ -779,9 +789,11 @@ Ready forms: `вибачте, пробачте мені, скажіть, каж�
 - `вибачити` and `пробачити` appear only as `Вибачте!` and `Пробачте мені!`.
 - **Do not teach `вибачаюся`.** Б. Антоненко-Давидович (*Як ми говоримо*, note on `вибачатися`, p. 73 of the Sources copy) says it means
   "I excuse myself". Two school books say the same: Захарійчук 4, part 1, p. 121, and Голуб 5, p. 206.
-- `Пробачте` takes `мені`, not `мене` (Заболотний 5, 2023, p. 161, for `вибачте мені`).
+- `Пробачте` takes `мені`, not `мене` (Заболотний 5, 2023, p. 158, for `вибачте мені`).
 - `сказати` and `казати` make a pair. The learner needs `Скажіть, будь ласка` first and may leave `казати` for understanding.
-- `Як це сказати українською?` is the most useful question here, but `українською` is lesson 48. See the open questions.
+- `Як це сказати українською?` is a ready phrase here (decided). `українською` by itself is explained in lesson 48.
+- `повільно` alone is not a request. Say what to do slowly: `Читайте повільно, будь ласка!`.
+- For smoking use `курити`, not `палити`: Б. Антоненко-Давидович (*Як ми говоримо*, p. 85) advises `курити`, and PULS has `курити` at A1, `палити` at B1.
 
 ### 4. What English speakers get wrong
 
@@ -833,22 +845,22 @@ Ready forms: only those of lessons 10–16.
 | № | Sentence | Source |
 | --- | --- | --- |
 | 1 | Вибачте, можна запитати? | ← Std L454–455 |
-| 2 | Скажіть, будь ласка, як вас звати? | ULP 38 |
+| 2 | Скажіть, будь ласка, звідки ви? | ← Std L468; DF 7.1 |
 | 3 | Мене звати Джон, а це мій друг Тарас. | ← Std L356, L456 |
 | 4 | Моє прізвище — Мельник. | ← DF 1.3 |
-| 5 | Я з Польщі, а живу в Україні. | ← ULP 4; lesson 5 of the outline |
+| 5 | Я з Польщі, а живу в Україні. | ← DF 7.1; lesson 5 of the outline |
 | 6 | Моя рідна мова — англійська. | outline, lesson 12 |
-| 7 | Я вивчаю українську мову і трохи розумію. | ← FMU 1 |
-| 8 | Він програміст, а вона лікарка. | ← ULP 8 |
+| 7 | Я вивчаю українську мову й трохи розумію. | ← Std L731 |
+| 8 | Він програміст, а вона лікарка. | ← Std L356 |
 | 9 | Це моя колега. Її звати Ірина. | ← Std L356, L487 |
 | 10 | Вона українка, зі Львова. | ← DF 1.1; Std L593–594 |
-| 11 | Чи ви студентка? — Ні, я вчителька. | ← Std L733, L470 |
-| 12 | Який номер телефону? | ← ULP 19 |
-| 13 | Повторіть, будь ласка, номер. | ← ULP 11, ULP 19 |
-| 14 | Чи це мій зошит? — Так, він тут. | ← Std L733; DF 1.3 |
+| 11 | Ви студентка? — Ні, я вчителька. | ← Std L465, L470 |
+| 12 | Який номер телефону? | ← Std L275 |
+| 13 | Повторіть, будь ласка, номер. | ← Std L4586 |
+| 14 | Де мій зошит? — Він тут. | ← DF 1.3 |
 | 15 | Вибачте, я не знаю. | ← outline, lesson 16 |
-| 16 | Я теж з Канади! Дуже приємно! | ← PUA 3.4 |
-| 17 | Звідки ти? Яка твоя рідна мова? | ← ULP 4; Std L464 |
+| 16 | Я теж із Канади! Дуже приємно! | ← PUA 3.4 |
+| 17 | Звідки ти? Яка твоя рідна мова? | outline; Std L464 |
 | 18 | Дуже дякую! До побачення! | Std L459, L460 |
 
 **Dialogue A. The first day of a course** (`ви`)
@@ -862,8 +874,8 @@ Ready forms: only those of lessons 10–16.
 
 **Dialogue B. In a café** (`ти`)
 
-> — Привіт! Чи це мій словник?<br>
-> — Ні, це мій. Я вивчаю українську мову.<br>
+> — Привіт! Це український словник?<br>
+> — Так, я вивчаю українську мову.<br>
 > — Я теж! Мене звати Анна. А тебе?<br>
 > — Джон. Дуже приємно! Ти студентка?<br>
 > — Так. А ти?<br>
@@ -872,7 +884,7 @@ Ready forms: only those of lessons 10–16.
 **A message for the review** (37 words; frame of DF 1.3 and PUA 4.4)
 
 > Привіт! Мене звати Емма. Я з Канади, а живу в Україні. Моя рідна мова — англійська.
-> Я вивчаю українську мову і трохи розумію. Я інженерка. Мій друг Тарас — програміст. Він українець.
+> Я вивчаю українську мову й трохи розумію. Я інженерка. Мій друг Тарас — програміст. Він українець.
 > А ти? Як тебе звати? Звідки ти?
 
 ### 3. New words
@@ -906,7 +918,8 @@ Source for the superstition: І. Васильків, В. Кравчук, І. Т�
 
 - **Ukrainian Lessons** (`ULP`, `FMU`, word files) is free to hear on the publisher's site. No open licence was found, so
   link to it and name the author. Do not copy the files.
-- **ПодорожіUA** is CC BY-NC-ND 4.0: free for a non-commercial course with credit, but not changed. Cutting a clip out of a file may count as a change.
+- **ПодорожіUA** is CC BY-NC-ND 4.0: free for a non-commercial course with credit, but not changed. **Decided:** it may be used in the publisher's own player,
+  whole and with credit. Do not cut a clip out of a file.
 - A script asked each address on 23 December 2026. All answered except the pages of ULP 38 and FMU 21, which refused the script (403).
   Open these two in a browser before use.
 
@@ -920,37 +933,45 @@ Source for the superstition: І. Васильків, В. Кравчук, І. Т�
 | After `з, із, зі` | Кана́ди, По́льщі, Німе́ччини, Аме́рики, Украї́ни, А́нглії, Фра́нції, Ки́єва, Льво́ва |
 | After `в` | Кана́ді, Украї́ні |
 | With `звати` | мене́, тебе́, вас, його́, її́ |
-| Greetings | до́брого, ра́нку, дня |
-| Things | мо́ву, украї́нську, телефо́ну, шко́лі |
+| Greetings | до́брого, ра́нку, дня, взає́мно |
+| Things | мо́ву, украї́нську, украї́нською, телефо́ну, шко́лі |
 | I … | живу́, вивча́ю, розумі́ю, зна́ю, чита́ю, слу́хаю |
 | Requests | ви́бачте, проба́чте, скажі́ть, кажі́ть, чита́йте, слу́хайте, повторі́ть |
 | Other | назива́ється, рі́дна, моя́, твоя́ |
 
-Both `Ма́рко` and `Марко́` are in ULIF; the course may choose. `Дженніфер` has no stress in the tools. <!-- VERIFY -->
+The name is `Марко́`: ULIF gives this stress for the first name. `Ма́рко` in the tools belongs to other words (the noun `ма́рко` and a form of `ма́рка`).
+`Дженніфер` stands only in the title of a recording; the tools give no stress for it.
 
-## Open questions
+## Decided on 23 December 2026
 
-1. **`його звати`, `її звати` in lesson 10.** The outline has them there, the word list has `його`, `її` in lesson 19. Kept here as a ready phrase. Is that right?
-2. **`Яка твоя рідна мова?` in lesson 12.** `твій` is new in lesson 19. Kept as one ready phrase, because it is the Standard's own question (L464).
-3. **`Як це сказати українською?` in lesson 16.** The learner needs it most here, but `українською` is planned for lesson 48. Proposal: give it as a ready phrase in lesson 16. It is not in the sentences above.
-4. **`трохи` in lesson 12** has no verb to stand with until `розуміти` (lesson 16). Proposal: keep it as a one-word answer, or move it to lesson 16.
-5. **ПодорожіUA recordings.** Their licence allows a non-commercial course, but not changes. May the course pages play or link them, or are they only for the writer's ear?
-6. **`водійка`** has no ULIF entry and is colloquial in the СУМ-20 copy. Proposal: to use `водій`, to understand `водійка`.
-7. **No free clip** was found for `Читайте`, `Слухайте`, `Я не розумію`. Lesson 16 needs them most.
+1. `його звати`, `її звати` are ready phrases from lesson 10.
+2. `Яка твоя рідна мова?` stays in lesson 12 as one ready phrase.
+3. `Як це сказати українською?` is a ready phrase in lesson 16.
+4. `трохи` stays in lesson 12 as a one-word answer.
+5. ПодорожіUA recordings may be used in the publisher's own player, whole and with credit.
+6. `водій` is to use, `водійка` only to understand.
+7. Where the sources allow two stresses, the word list decides.
+
+## Open question
+
+**No free clip** was found for `Читайте`, `Слухайте`, `Я не розумію`. Lesson 16 needs them most.
 
 ## Results of the checks
 
-Run on 23 December 2026 with the Sources tools and a small script on this file.
+Run on 23 December 2026 with the Sources tools and a small script on this file, and again after the first review.
 
 | Check | Result |
 | --- | --- |
-| Amount | 163 numbered sentences in 8 lessons (18 to 22 each), 16 dialogues, 74 new words with 18 second forms |
-| Forms, `verify_words` | All 229 word forms of the sentences and dialogues, and all 92 forms of the word tables, are in VESUM. None is there only as a non-standard form. In the rest of the file only authors' surnames, word endings and the label `розм.` are not found |
+| Amount | 164 numbered sentences in 8 lessons (18 to 23 each), 16 dialogues, 74 new words with 18 second forms |
+| Forms, `verify_words` | All word forms of the sentences and dialogues (194 different ones after the review), and all 92 forms of the word tables, are in VESUM. None is there only as a non-standard form. In the rest of the file only authors' surnames, word endings and the label `розм.` are not found |
 | ULIF | All 74 new words are found. The entries of `ви` and `воно` have no readable text. `водійка`, a second form, has no entry |
-| Stress, `verify_stresses` | 193 forms: 40 have one vowel, 144 have one clear reading, 9 are left. Eight of the nine have two readings or sources, and the one that fits the sentence was chosen (`добрий, дякую, його, робота, яка, велика, Київ, Марко`). `Дженніфер` has none |
+| Stress, `verify_stresses` | Every marked form agrees with ULIF or the stress tool, except `водійка` (see lesson 14). Eight have two readings or sources, and the one that fits the sentence was chosen (`добрий, дякую, його, робота, яка, велика, Київ, Марко`) |
+| Sold material | Every sentence was compared with the notes and books that are sold. What still coincides are everyday formulas (`Як вас звати?`, `Я з Канади`, `Моя рідна мова`); each has an open source beside it |
+| Printed pages | Every textbook page cited here was opened again. Two were file pages and are corrected (Заболотний 5: pp. 164–165 and 158) |
+| `з, із, зі` | Every phrase was compared with *Український правопис* 2019, § 25 |
 | Level of words | A script compared every word with lessons 1 to its own. No word comes too early, apart from names and the ready forms listed. Three planted later words were caught |
 | `check_russian_shadow` | 213 forms. The only hits are 20 names of people and places, which this check does not judge |
 | `query_cefr_level` | The PULS column. "—" means PULS has no level for the word |
 | Antonenko-Davydovych | Asked about apologies, questions, "correct", names and learning a language. One finding for this unit: `вибачаюся` (lesson 16) |
 
-A person or model who is not the author has not reviewed this file yet.
+A model of another family reviewed the first version. Its findings are worked in; nobody has reviewed this version yet.
