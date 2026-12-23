@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -65,14 +65,9 @@ describe('A1 lesson 1 team: what the learner reads and hears', () => {
 
   test('defect class: a play button without a usable recording', () => {
     for (const [name, clip] of Object.entries(clips)) {
-      const friend = name === 'friendHi' || name === 'friendFine';
-      if (friend) {
-        expect(clip.audioUrl).toMatch(/\/friend-(hi|fine)\.mp3$/);
-        expect(clip.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:Uk-.+\.ogg$/);
-      } else {
-        expect(new URL(clip.audioUrl).hostname, name).toBe('e786f826.delivery.rocketcdn.me');
-        expect(clip.sourceUrl, name).toMatch(/^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/);
-      }
+      expect(new URL(clip.audioUrl).hostname, name).toBe('e786f826.delivery.rocketcdn.me');
+      expect(clip.sourceEpisode, name).toMatch(/^Anna Ohoiko, /);
+      expect(clip.sourceUrl, name).toMatch(/^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/);
       const { getByRole, unmount } = render(<ClipPlayer {...clip} label={name} isUkrainian={false} />);
       expect(getByRole('button', { name: `Play clip: ${name}` })).toBeEnabled();
       unmount();
@@ -84,19 +79,26 @@ describe('A1 lesson 1 team: what the learner reads and hears', () => {
     }
   });
 
-  test('defect class: the same voice plays both friends or a reply replays the greeting', () => {
-    expect(ear.talk.map(({ speaker, audioUrl }) => [speaker, audioUrl.split('/').pop()])).toEqual([
-      ['You', '1-pryvit.mp3'], ['Friend', 'friend-hi.mp3'],
-      ['You', '5-yak-spravy.mp3'], ['Friend', 'friend-fine.mp3'],
-    ]);
+  test('defect class: another voice comes back into the lesson', () => {
+    expect(readdirSync(resolve(__dirname, '../../src/data/a1/lessons/lesson-01-team')).sort()).toEqual(['lesson.ts', 'pictures.ts']);
+    expect(page + source('data/a1/lessons/lesson-01-team/lesson.ts')).not.toMatch(/shtooka|raptova|wikimedia|ukrainianlanguage\.uk|jenkala/i);
   });
 
-  test('defect class: the first sound opens a video with untaught print or models a different letter', () => {
-    expect(page).not.toContain('YouTubeVideo');
-    expect(letters.map(({ lower, clip }) => [lower, clip.audioUrl.split('/').pop()])).toEqual([
-      ['м', 'slet17-m.mp3'], ['а', 'slet01-a.mp3'], ['т', 'slet23-t.mp3'],
-      ['о', 'slet19-o.mp3'], ['у', 'slet24-u.mp3'], ['к', 'slet15-k.mp3'],
+  test('defect class: a reply replays the greeting it answers, or tomorrow’s new recording was already heard', () => {
+    const [hi, hiBack] = ear.talk.map(({ audioUrl }) => audioUrl);
+    expect(ear.talk.map(({ speaker, audioUrl }) => [speaker, audioUrl.split('/').pop()])).toEqual([
+      ['You', '1-pryvit.mp3'], ['Friend', '5.-pryvit.mp3'],
+      ['You', '5-yak-spravy.mp3'], ['Friend', '6-duzhe-dobre.mp3'],
     ]);
+    expect([hi, hiBack]).not.toContain(clips.anotherHi.audioUrl);
+  });
+
+  test('defect class: a letter opens the video of a different letter, or a video puts untaught print on the page', () => {
+    const registry = readFileSync(resolve(__dirname, '../../../docs/resources/primary-letter-videos.yaml'), 'utf8');
+    for (const { upper, video } of letters) {
+      expect(registry.match(new RegExp(`^  ${upper}:\\n(?:    .*\\n)*?    url: (\\S+)`, 'mu'))?.[1], upper).toBe(video);
+    }
+    expect(page).not.toMatch(/YouTubeVideo|<iframe/);
   });
 
   test('defect class: a case has no print strokes before joined writing and independent copying', () => {
@@ -121,11 +123,10 @@ describe('A1 lesson 1 team: what the learner reads and hears', () => {
     expect(page).toContain('In these sentences about where someone is now');
   });
 
-  test('defect class: the question and statement share one recording or are modelled after practice', () => {
-    expect(reading.pitch.map(({ text }) => text)).toEqual(['Ма́ма тут.', 'Ма́ма тут?']);
-    expect(reading.pitch[0].audioUrl).toMatch(/mum-here-statement.*\.mp3/);
-    expect(reading.pitch[1].audioUrl).toMatch(/mum-here-question.*\.mp3/);
-    expect(page).toMatch(/reading\.pitch\.map[^]*?<ClipPlayer[^>]*audioUrl=\{audioUrl\}[^]*?Try both/);
+  test('defect class: the question and the statement differ in more than the mark', () => {
+    const [statement, question] = reading.pitch.map(({ text }) => text);
+    expect([statement, question]).toEqual(['Ма́ма тут.', 'Ма́ма тут?']);
+    expect(page).toMatch(/reading\.pitch\.map[^]*?Try both/);
   });
 
   test('defect class: a bare place word seems to answer a caption prompt', () => {

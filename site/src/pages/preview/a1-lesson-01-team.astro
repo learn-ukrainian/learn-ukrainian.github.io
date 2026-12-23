@@ -35,7 +35,7 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
       <h2>1. Say hello</h2>
       <p>Press <strong>Play dialogue</strong>. Listen for the word you both say.</p>
       <div data-ear>
-        <p class="ear">👂 By ear · Anna reads “You”. Halia reads “Friend”.</p>
+        <p class="ear">👂 By ear · Anna reads both parts.</p>
         <DialogueBox client:load exchanges={ear.talk} title="In the park" isUkrainian={false} />
       </div>
       <img class="scene" src={park} alt="Two friends wave to each other in a park." width="640" height="300" />
@@ -55,6 +55,7 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
         <h3>Take one part</h3>
         <p>Go back to <a href="#hello">the park</a>. Say hi. Play the first “Friend” line. Ask how they are, then play their reply.</p>
         <p>Switch parts. Play the lines marked “You” and answer both times. Then try the whole conversation from memory.</p>
+        <p>Want to hear two people do it? Anna and a student, Bohdana, start <a href={ear.realTalk} target="_blank" rel="noopener noreferrer">this podcast talk</a> with the same four lines, about two minutes in.</p>
       </div>
     </section>
 
@@ -72,12 +73,13 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
           {step === 2 && <p>Listen to “dad”. Do the two halves end the same way this time?</p>}
           {step === 3 && <p>Listen to “here”. The sound in the middle belongs to the first letter below.</p>}
         </div>
-        {step === 1 && <p>Play each sound and echo it. Find the capital and the small letter above it.</p>}
+        {step === 1 && <p>These two letters make the whole word. Anna has a short video about each one on YouTube. You’ll see longer words there too. Leave those for later.</p>}
         <div class="pair">
-          {letters.filter((letter) => letter.step === step).map(({ upper, lower, cue, clip }) => (
+          {letters.filter((letter) => letter.step === step).map(({ upper, lower, cue, video }) => (
             <div class="letter">
               <p class="big" lang="uk">{upper} {lower}</p>
-              <ClipPlayer client:load {...play(clip)} text={cue} label={`Sound of ${upper}`} isUkrainian={false} hideCredit />
+              <p>{cue}</p>
+              <p><a href={video} target="_blank" rel="noopener noreferrer">Anna’s video for <span lang="uk">{upper}</span></a></p>
             </div>
           ))}
         </div>
@@ -134,11 +136,11 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
         ))}
       </div>
       <h3>Ask and answer</h3>
-      <p>Listen to “here” in these two examples. We’ve changed its pitch so you can hear the difference.</p>
+      <p>These two lines have the same words. Only the mark at the end is different.</p>
       <div class="cards">
-        {reading.pitch.map(({ text, label, audioUrl }) => (
+        {reading.pitch.map(({ text, label }) => (
           <div class="card">
-            <ClipPlayer client:load audioUrl={audioUrl} text={text} label={label} isUkrainian={false} />
+            <p class="word" lang="uk">{text}</p>
             <p>{label}</p>
           </div>
         ))}
@@ -210,10 +212,9 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
     </section>
 
     <section id="credits">
-      <h2>Voices and sounds</h2>
-      <p>Anna Ohoiko’s recordings come from <a href="https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/">14 Basic Ukrainian Phrases</a>, <a href="https://www.ukrainianlessons.com/vocabulary-family/">Family Vocabulary</a> and her phrasebook pages on <a href="https://www.ukrainianlessons.com/ph-essential/">essentials</a> and <a href="https://www.ukrainianlessons.com/ph-needs/">needs</a>.</p>
-      <p>Halia Raptova reads the friend’s <a href={ear.talk[1].audioSourceUrl}>greeting</a> and <a href={ear.talk[3].audioSourceUrl}>reply</a>. The two pitch examples join her recordings of <a href="https://commons.wikimedia.org/wiki/File:Uk-%D0%BC%D0%B0%D0%BC%D0%B0.ogg">mum</a> and <a href="https://commons.wikimedia.org/wiki/File:Uk-%D1%82%D1%83%D1%82.ogg">here</a>, with the pitch of “here” adjusted. Halia Raptova and Nicolas Vion, Shtooka Project, <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</p>
-      <p>Letter sounds from Marta Jenkala’s <a href={letters[0].clip.sourceUrl}>Read Ukrainian! 1.2</a>. Streaming needs an internet connection.</p>
+      <h2>Anna’s recordings</h2>
+      <p>The voice in this lesson is Anna Ohoiko of <a href="https://www.ukrainianlessons.com/">Ukrainian Lessons</a>. The recordings play from her own pages: <a href="https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/">14 Basic Ukrainian Phrases</a>, <a href={ear.talk[1].audioSourceUrl}>Greetings in Ukrainian</a>, <a href="https://www.ukrainianlessons.com/vocabulary-family/">Family Vocabulary</a> and her phrasebook pages on <a href="https://www.ukrainianlessons.com/ph-essential/">essentials</a> and <a href="https://www.ukrainianlessons.com/ph-needs/">needs</a>. Her <a href="https://www.ukrainianlessons.com/ukrainian-alphabet/">alphabet page</a> has all the letter videos.</p>
+      <p>Each line in the park is a separate recording. You need an internet connection to hear them.</p>
     </section>
 
     <details class="teacher">
@@ -245,7 +246,7 @@ const minutes = steps.reduce((sum, [, , time]) => sum + time, 0);
   .a1-lesson figure { margin: 0; }
   .a1-lesson .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 1.5rem; }
   .a1-lesson .letter p { margin: 0; }
-  .a1-lesson .letter [class*='clipText'] { font: inherit; }
+  .a1-lesson .letter a { display: inline-block; padding: 0.35rem 0; }
   .a1-lesson .cards { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
   .a1-lesson .card { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; flex: 1 1 13rem; padding: 0.9rem; background: var(--lu-surface); border: 1px solid var(--lu-border); border-radius: 12px; }
   .a1-lesson .card p { margin: 0; }
