@@ -1,0 +1,101 @@
+.card {
+  margin: 0;
+  padding: 1.25rem 1.25rem 0.75rem;
+  border: 1px solid var(--lu-border);
+  border-radius: 12px;
+  background: var(--lu-surface);
+  color: var(--lu-text);
+}
+
+/* ".card" in front outranks the ".lu-content p" rules of course.css. */
+.card .line {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.cut {
+  color: var(--lu-text-muted);
+  font-weight: 400;
+}
+
+.stressed,
+.card:has(.toggle input:checked) .plain {
+  display: none;
+}
+
+.card:has(.toggle input:checked) .stressed {
+  display: inline;
+}
+
+.source {
+  margin-top: 0.5rem;
+  color: var(--lu-text-muted);
+}
+
+.translator {
+  display: block;
+}
+
+.audio {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.toggle,
+.about summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--lu-primary);
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--lu-primary);
+}
+
+.about summary::before {
+  content: '+';
+  width: 0.8em;
+  font-weight: 700;
+}
+
+.about[open] summary::before {
+  content: '–';
+}
+
+.about summary::-webkit-details-marker {
+  display: none;
+}
+
+.about[open] {
+  flex-basis: 100%;
+}
+
+.toggle:focus-within,
+.about summary:focus-visible {
+  outline: 2px solid var(--lu-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.card .about p {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}

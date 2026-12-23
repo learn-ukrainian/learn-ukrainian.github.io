@@ -1,0 +1,121 @@
+---
+/**
+ * /readings/first-lines/ — all real lines of the A1+ course, in the order of the lessons.
+ * Hidden until the lines are approved: not listed, not linked, and not built (see shelfPaths).
+ */
+import CourseLayout from '../../layouts/CourseLayout.astro';
+import FirstLine, { Both } from '../../components/readings/FirstLine';
+import { firstLines, shelfPaths } from '../../components/readings/first-lines';
+
+export function getStaticPaths() {
+  return shelfPaths(import.meta.env.DEV, process.env.LU_FIRST_LINES);
+}
+---
+
+<CourseLayout
+  title="Lines by Ukrainian writers"
+  description="Real lines by Ukrainian writers, in the order of the A1+ lessons."
+  currentPath="/readings/first-lines/"
+  showHero={false}
+>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+
+  <div class="first-lines">
+    <h1><Both en="Lines by Ukrainian writers" uk="Рядки українських письменників" /></h1>
+
+    {/* Without JavaScript the filter stays hidden and every line shows. */}
+    <div class="first-lines-filter" data-filter hidden>
+      <label for="first-lines-lesson"><Both en="Up to lesson" uk="До уроку (включно)" /></label>
+      <input id="first-lines-lesson" type="number" min="1" inputmode="numeric" autocomplete="off" />
+      <span role="status">
+        <Both en="Lines:" uk="Рядків:" />
+        <span data-count>{firstLines.length}</span>
+      </span>
+    </div>
+
+    <ol class="first-lines-list">
+      {firstLines.map((line) => (
+        <li data-lesson={line.lesson}>
+          <h2><Both en={`After lesson ${line.lesson}`} uk={`Після уроку ${line.lesson}`} /></h2>
+          <FirstLine id={line.id} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</CourseLayout>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-filter]');
+  const input = filter?.querySelector('input');
+  const count = filter?.querySelector('[data-count]');
+  const items = document.querySelectorAll<HTMLElement>('.first-lines-list > li');
+
+  if (filter && input && count) {
+    const apply = () => {
+      const last = input.value ? Number(input.value) : Infinity;
+      let shown = 0;
+      for (const item of items) {
+        item.hidden = Number(item.dataset.lesson) > last;
+        if (!item.hidden) shown += 1;
+      }
+      count.textContent = String(shown);
+    };
+    input.addEventListener('input', apply);
+    filter.hidden = false;
+    apply();
+  }
+</script>
+
+<style>
+  .first-lines {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-bottom: 2.5rem;
+  }
+
+  .first-lines h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .first-lines-filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .first-lines-filter input {
+    width: 6rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--lu-text-muted);
+    border-radius: 8px;
+    background: var(--lu-surface);
+    color: var(--lu-text);
+    font: inherit;
+  }
+
+  .first-lines-filter [role='status'] {
+    color: var(--lu-text-muted);
+  }
+
+  .first-lines-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .first-lines-list > li {
+    margin: 0 0 1.5rem;
+  }
+
+  .first-lines-list h2 {
+    margin: 0 0 0.5rem;
+    padding: 0;
+    border: 0;
+    color: var(--lu-text-muted);
+    font-size: 1rem;
+  }
+</style>
