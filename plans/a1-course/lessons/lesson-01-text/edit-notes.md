@@ -51,3 +51,7 @@ In a word with two or more vowels, one sounds stronger than the others. That’s
 **After**
 
 **Як вас зва́ти?** is the polite way to ask someone’s name. Once you’ve exchanged names, you can both say **Ду́же приє́мно!**
+
+## For the page builder
+
+The café sign in Section 2 adds one more place to play **ка́ва** ▶. It uses Halia Raptova’s [Uk-кава.ogg](https://upload.wikimedia.org/wikipedia/commons/5/58/Uk-%D0%BA%D0%B0%D0%B2%D0%B0.ogg) from the word list (0.20–1.01 seconds). The same clip stays in Exercises 3, 10 and 11 and in Section 6.

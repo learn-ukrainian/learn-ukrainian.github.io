@@ -4,6 +4,8 @@ About 55 minutes. ▶ marks a recording.
 
 **Приві́т!** ▶ Hi, and welcome.
 
+The little stroke above і is a stress mark. The second syllable sounds stronger.
+
 ## 1. A few things about Ukrainian
 
 Ukrainian is the state language of Ukraine. You may recognise a few words by ear before you can read them.
@@ -22,7 +24,7 @@ The Ukrainian alphabet, **абе́тка** ▶, has 33 Cyrillic letters.
 
 ### Seven familiar letters
 
-А, Е, І, К, М, О and Т look and sound much like English letters. А sounds like the *a* in *father*, Е like the *e* in *ten* and І like the *ee* in *see*. These four words use only those seven letters.
+А, Е, І, К, М, О and Т look and sound much like English letters. А sounds like the *a* in *father*, Е like the *e* in *ten*, І like the *ee* in *see* and О like the *o* in *more*. These four words use only those seven letters.
 
 | | | | |
 | --- | --- | --- | --- |
@@ -35,12 +37,14 @@ The Ukrainian alphabet, **абе́тка** ▶, has 33 Cyrillic letters.
 | :---: | :---: | --- | --- |
 | **В** | B | v in *very* | **вона́** ▶ she |
 | **Н** | H | n in *no* | **ні** ▶ no |
-| **Р** | P | r in Spanish *pero* | **рестора́н** ▶ restaurant |
+| **Р** | P | an *r* rolled with the tip of your tongue | **рестора́н** ▶ restaurant |
 | **С** | C | s in *sun* | **сто** ▶ a hundred |
 | **У** | Y | oo in *moon* | **тут** ▶ here |
 | **Х** | X | ch in Scottish *loch* | **хто** ▶ who |
 
 On a door in Kyiv, РЕСТОРАН might look like “pectopah”. But with Р for *r*, С for *s* and Н for *n*, the word starts to sound like *restaurant*.
+
+On a café sign, **ка́ва** ▶ means “coffee”.
 
 ### Twenty new letters
 
@@ -48,7 +52,7 @@ Many of the new shapes stand for familiar sounds. Б, Д, З, Л, П and Ф soun
 
 At the start of a word, Є, Ї, Ю and Я begin with the *y* sound in *yes*. The soft sign, Ь, has no sound of its own. It softens the consonant before it, as in **день** ▶, “day”.
 
-Less familiar sounds include the rolled Р, the Х of *loch* and Г, an *h* with a little vibration in your throat. We’ll hear И with the other vowels.
+Р is an *r* rolled with the tip of your tongue. Х sounds like the *ch* in *loch* and Г like an *h* with a little vibration in your throat. We’ll hear И with the other vowels.
 
 ### Names and handwriting
 
@@ -63,7 +67,7 @@ In joined handwriting, т can look like an English *m*, и like *u*, п like *n*
 | **А а** | *А а* | a | a in *father* | [▶](https://www.youtube.com/watch?v=hvB3VpcR3ZE) |
 | **Б б** | *Б б* | be | b in *bed* | [▶](https://www.youtube.com/watch?v=V1hxBE_JbGg) |
 | **В в** | *В в* | ve | v in *very* | [▶](https://www.youtube.com/watch?v=aFcvYfvQ2X4) |
-| **Г г** | *Г г* | he | h in *ahead*, with voice | [▶](https://www.youtube.com/watch?v=gVnclpSI0DU) |
+| **Г г** | *Г г* | he | h in *ahead*, with a little vibration in your throat | [▶](https://www.youtube.com/watch?v=gVnclpSI0DU) |
 | **Ґ ґ** | *Ґ ґ* | ge | g in *good* | [▶](https://www.youtube.com/watch?v=gNjHqjTW9WQ) |
 | **Д д** | *Д д* | de | d in *day* | [▶](https://www.youtube.com/watch?v=g4Bh-lqzd48) |
 | **Е е** | *Е е* | e | e in *ten* | [▶](https://www.youtube.com/watch?v=KFlsroBW0dk) |
@@ -80,7 +84,7 @@ In joined handwriting, т can look like an English *m*, и like *u*, п like *n*
 | **Н н** | *Н н* | en | n in *no* | [▶](https://www.youtube.com/watch?v=vNUfiKHPYaU) |
 | **О о** | *О о* | o | o in *more* | [▶](https://www.youtube.com/watch?v=gJFxRIPRZbI) |
 | **П п** | *П п* | pe | p in *spin* | [▶](https://www.youtube.com/watch?v=JksSjjxyW5Y) |
-| **Р р** | *Р р* | er | r in Spanish *pero* | [▶](https://www.youtube.com/watch?v=fMGsQ5KPQgg) |
+| **Р р** | *Р р* | er | an *r* rolled with the tip of your tongue | [▶](https://www.youtube.com/watch?v=fMGsQ5KPQgg) |
 | **С с** | *С с* | es | s in *sun* | [▶](https://www.youtube.com/watch?v=7UsFBgSL91E) |
 | **Т т** | *Т т* | te | t in *stop* | [▶](https://www.youtube.com/watch?v=m-jcLR_gK0k) |
 | **У у** | *У у* | u | oo in *moon* | [▶](https://www.youtube.com/watch?v=VB1O6PmtYRU) |
@@ -90,7 +94,7 @@ In joined handwriting, т can look like an English *m*, и like *u*, п like *n*
 | **Ч ч** | *Ч ч* | che | ch in *cheese* | [▶](https://www.youtube.com/watch?v=UsJkbdsY2RA) |
 | **Ш ш** | *Ш ш* | sha | sh in *shop* | [▶](https://www.youtube.com/watch?v=1D-6MIw3OXY) |
 | **Щ щ** | *Щ щ* | shcha | shch in *fresh cheese* | [▶](https://www.youtube.com/watch?v=QmBLieIuf6Q) |
-| **Ь ь** | *Ь ь* | soft sign | no sound of its own | [▶](https://www.youtube.com/watch?v=cJlal8XKBxo) |
+| **Ь ь** | *Ь ь* | м’яки́й знак (soft sign) | no sound of its own | [▶](https://www.youtube.com/watch?v=cJlal8XKBxo) |
 | **Ю ю** | *Ю ю* | yu | u in *use* | [▶](https://www.youtube.com/watch?v=9JdIBYCTWGw) |
 | **Я я** | *Я я* | ya | ya in *yard* | [▶](https://www.youtube.com/watch?v=yhSAf41LX8I) |
 
@@ -158,7 +162,7 @@ Here are all six in the names of five people and one country.
 | **А**ндрі́й ▶ | **О́**льга ▶ | **У**краї́на ▶ | **І**ва́н ▶ | Ол**е́**на ▶ | Ір**и́**на ▶ |
 | Andrii | Olha | Ukraine | Ivan | Olena | Iryna |
 
-The first four names start with the vowel in bold. Е comes in the middle of Olena and И in the middle of Iryna. Very few Ukrainian words begin with И.
+The first four words start with the vowel in bold. Е comes in the middle of Olena and И in the middle of Iryna. Very few Ukrainian words begin with И.
 
 | Vowel | On its own | In words | Anna’s video |
 | :---: | :---: | --- | :---: |
@@ -191,13 +195,13 @@ In a word with two or more vowels, one sounds stronger than the others. That’s
 | **ма́ма** ▶ | **апте́ка** ▶ | **вода́** ▶ |
 | at the start | in the middle | at the end |
 
-In dictionaries and textbooks, a small mark above a vowel shows the stress, as in **а́**. You’ll rarely see that mark on a sign or in a message.
+Dictionaries and textbooks mark stress the same way this lesson does, with a stroke above the vowel (**а́**). You’ll rarely see that mark on a sign or in a message.
 
-In **Молоко́** ▶, “milk”, you can hear all three О, even though the first two are shorter because they’re unstressed.
+In **молоко́** ▶, “milk”, you can hear all three О, even though the first two are shorter because they’re unstressed.
 
 ### Exercises
 
-**Exercise 6.** *Listen to the name and choose its first vowel.*
+**Exercise 6.** *Listen to the word and choose its first vowel.*
 
 1. ▶ А · О · І
 2. ▶ У · О · А
@@ -268,9 +272,9 @@ Keys: а · е · и · і · о · у · в · к · м · н · р · с · т
 
 ## 4. Hello, and your name
 
-**Приві́т!** is an informal hello for friends, family and children. **До́брий день!** is a polite daytime greeting for someone you’ve just met.
+**Приві́т!** is an informal hello for friends, family and children. **До́брий день!** is a polite daytime greeting for a stranger, a colleague or the pharmacist you see every week.
 
-When you introduce yourself, your name comes straight after **Мене́ зва́ти** and stays just as it is.
+When you introduce yourself, your name comes straight after **Мене́ зва́ти**.
 
 | | |
 | --- | --- |
