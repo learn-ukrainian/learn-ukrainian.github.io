@@ -15,7 +15,7 @@ if (preview || process.env.LU_TRAIL_POST === 'preview') {
 async function measureHeadings() {
   await document.fonts.ready;
   const titles = document.querySelectorAll<HTMLElement>(
-    'h1,h2,h3,[role=heading],.brand,.tp-logo,.story a,.rail b,.finder li a,main ul li a[href^="/bio/"],' +
+    'h1,h2,h3,[role=heading],.brand,.tp-logo,.way .story a,.rail b,.finder li a,main ul li a[href^="/bio/"],' +
       '.tp-hero-hint,.tp-hero-first,.tp-lesson-titles,.tp-lesson-subtitle,.admonition-title',
   );
   const words = new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' });
