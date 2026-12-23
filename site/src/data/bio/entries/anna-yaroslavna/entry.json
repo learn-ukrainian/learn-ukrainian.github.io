@@ -1,5 +1,11 @@
 {
-  "published": false,
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "Anna Yaroslavna",
+    "uk": "Під грамотою французького короля 1058 року стоять два хрестики. Чи не королева Анна, дочка Ярослава Мудрого, поставила один із них?",
+    "en": "Two small crosses stand at the foot of a French king’s charter from 1058. Was one of them drawn by Queen Anna, the daughter of Yaroslav the Wise?"
+  },
   "person": 5,
   "title": "Анна Ярославна",
   "role": "Королева Франції",
@@ -1480,11 +1486,10 @@
     },
     {
       "id": "credit",
-      "title": "Світлини, карта й автори",
+      "title": "Світлини й карта",
       "body": [
         "<p>Зображення зменшено, частину з них обрізано.</p>",
-        "<p>Береги й русла річок на карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Це сучасні обриси. Межі держав XI століття не показано.</p>",
-        "<p>Першу версію цієї розповіді написала модель GPT-6.3 Astra. Відредагувала й доповнила її модель Claude Opus 5.6.</p>"
+        "<p>Береги й русла річок на карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Це сучасні обриси. Межі держав XI століття не показано.</p>"
       ]
     }
   ],

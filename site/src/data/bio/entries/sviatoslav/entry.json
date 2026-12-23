@@ -1,5 +1,11 @@
 {
-  "published": false,
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "Sviatoslav Ihorovych",
+    "uk": "Малий Святослав кинув списа, і той упав коневі під ноги. А дорослі, за літописом, уже кликали воїнів у бій.",
+    "en": "Little Sviatoslav threw his spear, and it fell at the horse’s feet. Yet the grown men, the chronicle says, were already calling the warriors into battle."
+  },
   "person": 2,
   "title": "Святослав Ігорович",
   "role": "Київський князь",
@@ -1540,11 +1546,10 @@
     },
     {
       "id": "credit",
-      "title": "Світлини, карта й автори",
+      "title": "Світлини й карта",
       "body": [
         "<p>Зображення зменшено, від деяких узято частину. Прижиттєвого портрета Святослава немає. Мініатюри й пам’ятник показують, яким його уявляли згодом.</p>",
-        "<p>Береги й русла річок на карті — <a href=\"https://www.naturalearthdata.com/downloads/50m-physical-vectors/\">Natural Earth</a>. Це сучасні обриси, у X столітті вони були трохи інші.</p>",
-        "<p>Першу повну версію цієї розповіді написала модель GPT-6.3 Astra. Доповнила й відредагувала її модель Claude Opus 5.6.</p>"
+        "<p>Береги й русла річок на карті — <a href=\"https://www.naturalearthdata.com/downloads/50m-physical-vectors/\">Natural Earth</a>. Це сучасні обриси, у X столітті вони були трохи інші.</p>"
       ]
     }
   ],

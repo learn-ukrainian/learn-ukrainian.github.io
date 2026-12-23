@@ -1,5 +1,11 @@
 {
-  "published": false,
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "Nestor the Chronicler",
+    "uk": "Незнайома жінка сіла поруч із Нестором і розповіла про своє зцілення. Він записав цю історію в книжці про двох князів.",
+    "en": "A woman he did not know sat down beside Nestor and told him how she had been healed. He wrote her story down in his book about two princes."
+  },
   "person": 7,
   "title": "Нестор Літописець",
   "role": "Чернець, автор двох житій",
@@ -1501,11 +1507,10 @@
     },
     {
       "id": "credit",
-      "title": "Світлини, карта й автори",
+      "title": "Світлини й карта",
       "body": [
         "<p>Зображення зменшено, від деяких узято частину. Жодне з них не показує справжнього обличчя Нестора. Найдавніше з його ім’ям на кілька століть молодше за нього.</p>",
-        "<p>Береги й річки на першій карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Русла Дніпра й Десни біля Києва — <a href=\"https://www.openstreetmap.org/copyright\">© учасники OpenStreetMap</a>. Русла теперішні, ширина умовна. У XI столітті ріки текли трохи інакше.</p>",
-        "<p>Першу повну версію цієї розповіді написала модель GPT-6.3 Astra. Доповнила й відредагувала її модель Claude Opus 5.6.</p>"
+        "<p>Береги й річки на першій карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Русла Дніпра й Десни біля Києва — <a href=\"https://www.openstreetmap.org/copyright\">© учасники OpenStreetMap</a>. Русла теперішні, ширина умовна. У XI столітті ріки текли трохи інакше.</p>"
       ]
     }
   ],

@@ -12,7 +12,7 @@ file paths that will vanish.
 
 > Each life is written from real historical sources, never Russian ones. Readers from three
 > different AI families test it blind for clarity, a separate model checks every sentence
-> against its source, and a Ukrainian editor reads it last. A person approves it before it
+> against its source, and a Ukrainian editor reads it last. A life that passes this review
 > goes live.
 
 ## Timeline: 2025-11-28 to 2026-12-18
@@ -151,8 +151,12 @@ Every period below cites at least one commit that resolves on `main`.
    different family reviews it before merge.
 8. **Final review and publication.**
    New biographies and corrections to published lives both go through the rendered-page
-   review below. The owner gives the go-ahead for production. The CTO then publishes the
-   approved revision and checks the live page and its Markdown counterpart.
+   review below. Since 2026-12-23 a life that has passed it goes public without a further
+   approval: a small pull request sets `published`, adds the `whats_new` note and puts the
+   person into `series.json`. The CTO then publishes the merged revision, and the live page
+   and its Markdown counterpart are checked. Until then the shared test for hidden lives in
+   `trail-post-bio-series.test.ts` holds the page to every check of the series. A public
+   page names no model and says nothing about how it was made.
 
 ### Final rendered-page review
 
@@ -169,9 +173,8 @@ Every period below cites at least one commit that resolves on `main`.
    Sources to check the language and citations. The editor follows each note back to
    the story or exercise and looks for missing attributions and internal editing notes.
    If a capture cannot be viewed, the visual review stays open.
-5. After corrections, rebuild and repeat the review on the new revision. Give the
-   owner the captures and report for that exact revision. Wait for explicit approval
-   before production rollout.
+5. After corrections, rebuild and repeat the review on the new revision. A real fault
+   holds back that page only; the others go out.
 
 ### Independent reader review after publication
 

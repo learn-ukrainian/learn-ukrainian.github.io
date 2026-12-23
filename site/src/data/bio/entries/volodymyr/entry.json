@@ -1,5 +1,11 @@
 {
-  "published": false,
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "Volodymyr the Great",
+    "uk": "Два дні Володимир із військом проводжав єпископа Бруно, який ішов до печенігів. Про цю дорогу ми знаємо від самого Бруно.",
+    "en": "For two days, Volodymyr and his army escorted Bishop Bruno, who was on his way to the Pechenegs. We know about this journey from Bruno himself."
+  },
   "person": 3,
   "title": "Володимир Святославич",
   "role": "Київський князь",
@@ -1552,11 +1558,10 @@
     },
     {
       "id": "credit",
-      "title": "Світлини, карта й автори",
+      "title": "Світлини й карта",
       "body": [
         "<p>Зображення зменшено, частину з них обрізано.</p>",
-        "<p>Береги, озера й русла річок на карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Це сучасні обриси, за Володимира вони були трохи інші.</p>",
-        "<p>Першу версію цієї розповіді написала модель GPT-6.3 Astra. Відредагувала й доповнила її модель Claude Opus 5.6.</p>"
+        "<p>Береги, озера й русла річок на карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Це сучасні обриси, за Володимира вони були трохи інші.</p>"
       ]
     }
   ],
