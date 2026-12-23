@@ -42,11 +42,11 @@
 | Грушевський VII: [стор. 1](http://litopys.org.ua/hrushrus/iur70401.htm), [стор. 2](http://litopys.org.ua/hrushrus/iur70402.htm) | М. Грушевський, *Історія України-Руси*, т. VII (1909), розд. IV, с. 180–195 видання 1909 року; у мережі без номерів сторінок | Відділив правду від легенди. |
 | [Lepyavko 2019](https://wbc.poznan.pl//Content/487591/575219.pdf) | S. Lepyavko, стаття про грамоту Годунова, *Pamiętnik Biblioteki Kórnickiej*, 36, 2019, с. 63–69 | Походження, служба, лист до Москви. |
 | [Вирський 2016](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/) | Д. Вирський, *Війни українні*, Київ 2016 (архівна копія «Чтиво»; у PDF номер сторінки той самий) | Козлов 1589, шлюб із Ружинською. |
-| [Щербак 2009](https://ekmair.ukma.edu.ua/server/api/core/bitstreams/a77e1a51-5439-45a9-bf24-9dd517e7e358/content) | В. Щербак, «Становлення ідеї козацької автономії», *Наукові записки НаУКМА*, 91, 2009, с. 5–9 | Козацьке самоврядування. |
+| [Щербак 2009](https://ekmair.ukma.edu.ua/server/api/core/bitstreams/a77e1a51-5439-45a9-bf24-9dd517e7e358/content) | В. Щербак, «Становлення ідеї козацької автономії», *Наукові записки НаУКМА*, 91, 2009, с. 4–8 | Козацьке самоврядування. |
 | [Ярмошик](https://eprints.zu.edu.ua/21968/1/%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D1%80%D0%BC%D0%BE%D1%88%D0%B8%D0%BA_%D0%A7%D1%83%D0%B4%D0%BD%D1%96%D0%B2_-16.PDF) | І. Ярмошик, «Чуднівський регіон в історії козацьких рухів кінця XVI століття»; сторінки за PDF | Огляд істориків; сперечається з Леп’явком. |
 | [Кралюк 2016](https://eprints.oa.edu.ua/5712/1/62.pdf) | П. Кралюк, «Образ козацтва в поемі Симона Пекаліда», *Наукові записки НУ «Острозька академія». Філологічна*, 61, 2016, с. 156–160 | Як читати поему. |
 | [Леп’явко 1992](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Lepiavko_Serhii/S_Nalyvaiko_i_povstannia_15911596_pp_u_pamiati_suchasnykiv_i_naschadkiv/) | С. Леп’явко, «С. Наливайко і повстання 1591–1596 рр. у пам’яті сучасників і нащадків», УІЖ, 1992, № 2, с. 131–138 (архівна копія) | Народна пам’ять. |
-| ЕІУ: [Косинський](https://www.history.org.ua/?termin=Kosinskii_K), [повстання](https://www.history.org.ua/?termin=Kosinskogo_Povstannya), [Ружинські](https://www.history.org.ua/?termin=Ruzhynski_rid) | *Енциклопедія історії України*, статті С. Леп’явка та І. Тесленка | Короткі довідки. |
+| ЕІУ: [Косинський](https://history.org.ua/?termin=Kosinskii_K), [повстання](https://history.org.ua/?termin=Kosinskogo_Povstannya), [Ружинські](https://history.org.ua/?termin=Ruzhynski_rid) | *Енциклопедія історії України*, статті С. Леп’явка та І. Тесленка | Короткі довідки. |
 | [IEU](https://www.encyclopediaofukraine.com/pages%5CK%5CO%5CKosynskyKryshtof.htm) | *Internet Encyclopedia of Ukraine*, «Kosynsky, Kryshtof» | Довідка діаспори. |
 
 ### Legend
@@ -70,7 +70,7 @@
 
 **1. Факт.** Про його походження джерела кажуть одне: Підляшшя. Леп’явко додає, що там жили й інші Косинські.
   - «відомо тільки, що він родом з Підляшшя» — [Леп’явко 1994, № 4, с. 125](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6)
-  - «За походженням – шляхтич з Підляшшя.» — [ЕІУ, «Косинський»](https://www.history.org.ua/?termin=Kosinskii_K)
+  - «За походженням – шляхтич з Підляшшя.» — [ЕІУ, «Косинський»](https://history.org.ua/?termin=Kosinskii_K)
 
 **2. Здогад історика.** Вужче місце — дорогичинську землю, рід гербу Равич і спорідненість із Ленартом та Адамом Косинськими — Леп’явко припускає, а не доводить.
   - «Można z dość dużym prawdopodobieństwem przypuszczać, że Kosiński pochodził z ziemi drohickiej na Podlasiu.» — [Lepyavko 2019, с. 64](https://wbc.poznan.pl//Content/487591/575219.pdf#page=2)
@@ -80,7 +80,7 @@
   - «Костомаров замість Подляшья написав» — [Грушевський VII, розд. IV, стор. 1, прим. 7](http://litopys.org.ua/hrushrus/iur70401.htm)
 
 **4. Суперечка.** Рік народження невідомий. Тесленко пише 1545, але не каже, звідки; ЕІУ та IEU року не знають. Писати «народився 1545 року» як факт не можна.
-  - «р. н. невід. – п. у трав. 1593» — [ЕІУ, «Косинський»](https://www.history.org.ua/?termin=Kosinskii_K)
+  - «р. н. невід. – п. у трав. 1593» — [ЕІУ, «Косинський»](https://history.org.ua/?termin=Kosinskii_K)
   - «Криштофа Косинського (1545–1593)» — [Тесленко 2024, с. 111](https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=1)
 
 **5. Суперечка.** Народність і віра невідомі. Грушевський допускає, що він міг не бути ні українцем, ні православним; IEU називає його українським шляхтичем із Підляшшя.
@@ -111,7 +111,7 @@
   - «є підстави припускати, що це був саме Косинський» — [Леп’явко 1994, № 4, с. 125](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6)
 
 **12. Суперечка.** Ким він був 1586 року? ЕІУ каже: старшина на Запорожжі. IEU каже: гетьман. Лист Микошинського посади не називає, тож певніше перше.
-  - «Уперше згадується 1586 як козац. старшина на Запорожжі.» — [ЕІУ, «Косинський»](https://www.history.org.ua/?termin=Kosinskii_K)
+  - «Уперше згадується 1586 як козац. старшина на Запорожжі.» — [ЕІУ, «Косинський»](https://history.org.ua/?termin=Kosinskii_K)
   - «hetman of the Zaporozhian Cossacks (1586)» — [IEU](https://www.encyclopediaofukraine.com/pages%5CK%5CO%5CKosynskyKryshtof.htm)
 
 **13. Факт.** На мапі Великого князівства Литовського, яку видав Радзивілл 1613 року, є запис, що козаки з Косинським розорили Козлов (тепер Євпаторія). Текст мапи й переклад наводить Вирський.
@@ -121,11 +121,11 @@
   - «Ймовірно, що це був той самий напад на Козлов, який уславив як козацького ватажка Кшиштофа Косинського» — [Вирський 2016, с. 125, прим. 16](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/)
 
 **15. Факт.** У квітні 1590 року король нагадував козакам, що вже писав до них раніше через двох посланців, і один із них — Косинський. Леп’явко каже, що ця знахідка змінює наше знання про нього.
-  - «через посланців наших Загоровського і Косинського раніше ще до вас писали» — [Леп’явко 1994, № 4, с. 124](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=5)
+  - «через посланців наших Загоровського і Косинського раніше те до вас писали» — [Леп’явко 1994, № 4, с. 124](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=5)
 
 **16. Факт.** 1590 року він за дорученням короля збирав людей для оборони Поділля. Леп’явко говорить про три тисячі охочих.
   - «otrzymał od króla polecenie zwerbowania na Podolu trzech tysięcy ochotników» — [Lepyavko 2019, с. 64](https://wbc.poznan.pl//Content/487591/575219.pdf#page=2)
-  - «Навесні 1590 за дорученням польс. короля Сигізмунда ІІІ Ваза організував козаків для захисту Поділля від турків і татар» — [ЕІУ, «Косинський»](https://www.history.org.ua/?termin=Kosinskii_K)
+  - «Навесні 1590 за дорученням польс. короля Сигізмунда ІІІ Ваза організував козаків для захисту Поділля від турків і татар» — [ЕІУ, «Косинський»](https://history.org.ua/?termin=Kosinskii_K)
 
 **17. Факт.** За службу король дав йому Рокитну і Ольшаницю на Поросі. Земля була велика, але пуста.
   - «К. Косинському — Рокитну і Ольшаницю» — [Леп’явко 1994, № 4, с. 124](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=5)
@@ -153,11 +153,11 @@
   - «Історія, як бачимо, досить нагадує пізнїйшу історію з Хмельницьким.» — [Грушевський VII, розд. IV, стор. 1](http://litopys.org.ua/hrushrus/iur70401.htm)
 
 **23. Факт.** Дружина — Маруша, дочка князя Остафія Ружинського, козацького отамана, та Богдани Олізарівни-Волчківни. Так подає Тесленко в ЕІУ.
-  - «Михайла, Богдана, Кирика, Миколая, Ганну та Марушу (дружину гетьмана Війська Запорозького К.Косинського» — [ЕІУ, «Ружинські»](https://www.history.org.ua/?termin=Ruzhynski_rid)
+  - «Михайла, Богдана, Кирика, Миколая, Ганну та Марушу (дружину гетьмана Війська Запорозького К.Косинського» — [ЕІУ, «Ружинські»](https://history.org.ua/?termin=Ruzhynski_rid)
   - «на їх сестрі був одружений герой взяття Козлова-Євпаторії 1589 р. – Кшиштоф Косинський» — [Вирський 2016, с. 135](https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/)
 
 **24. Факт.** Отже, козацькі ватажки Михайло і Кирик Ружинські були його шваґрами. Їхній батько служив підвоєводою в того самого князя Острозького.
-  - «Пізніше був київ. підвоєводою кн. В.-К.Острозького (1575–81).» — [ЕІУ, «Ружинські»](https://www.history.org.ua/?termin=Ruzhynski_rid)
+  - «Пізніше був київ. підвоєводою кн. В.-К.Острозького (1575–81).» — [ЕІУ, «Ружинські»](https://history.org.ua/?termin=Ruzhynski_rid)
 
 
 ### Spring and summer 1591
@@ -201,7 +201,7 @@
   - «the[g]o liotrostwa zebrawszy się z 5.000, w Białłą Czerkiew wiechali» — [Острозький, 10.1591 (у Тесленка), с. 120](https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10)
 
 **34. Факт.** Місто мало свій рахунок із князем: 1589–1590 років білоцерківці вже повставали проти нього й програли.
-  - «Міщани вчинили збройний опір, але були розбиті.» — [ЕІУ, «Білоцерківське міське повстання»](https://www.history.org.ua/?termin=Bilotserkivske_miske_1589)
+  - «Міщани вчинили збройний опір, але були розбиті.» — [ЕІУ, «Білоцерківське міське повстання»](https://history.org.ua/?termin=Bilotserkivske_miske_1589)
 
 **35. Факт.** За тим самим листом Косинський велів усім білоцерківцям присягати йому, а відмовникам призначив смерть.
   - «białoczerkiewczom wszystkim szobie przysięgac kazał y naznaczeł dzięn przysięgi w przyszły piątek» — [Острозький, 10.1591 (у Тесленка), с. 120](https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10)
@@ -216,7 +216,7 @@
 
 **38. Факт.** Козацького старшого Яна Оришовського, що вмовляв спинитися, мало не розстріляли. ЕІУ називає його посередником.
   - «mało go nie rostrzeliąno, ze liedwie z Białły Czerkwie vciekł» — [Острозький, 10.1591 (у Тесленка), с. 121](https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=11)
-  - «виступав у ролі посередника між козаками і владою» — [ЕІУ, «Оришовський»](https://www.history.org.ua/?termin=Oryshovskyj_Y)
+  - «виступав у ролі посередника між козаками і владою» — [ЕІУ, «Оришовський»](https://history.org.ua/?termin=Oryshovskyj_Y)
 
 **39. Факт.** Королівські гроші таки приїхали з Претвичем, але пізно. Косинський роздавав їх разом із зібраним по містах чиншем.
   - «Запізніла королівська подачка вже не могла зупинити козацтво.» — [Леп’явко 1994, № 4, с. 127](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=8)
@@ -245,14 +245,14 @@
   - «оповедаючи на Криштофа Косиньского, который на сесь часъ гетманомъ козацкимъ се учинилъ» — [АЮЗР III/1, № XII, с. 31](https://archive.org/details/aruzr-3-1/page/31)
 
 **47. Здогад історика.** Що означала присяга? Леп’явко: юридично це міг бути вихід з-під королівської влади, а в козацькому суді на волості видно перші паростки нової влади.
-  - «юридично могло трактуватися як вихід тих, хто присягнув, з-під підданства короля» — [ЕІУ, «Косинського повстання»](https://www.history.org.ua/?termin=Kosinskogo_Povstannya)
+  - «юридично могло трактуватися як вихід тих, хто присягнув, з-під підданства короля» — [ЕІУ, «Косинського повстання»](https://history.org.ua/?termin=Kosinskogo_Povstannya)
   - «У встановленні козацької юрисдикції на волості проглядаються перші паростки нової козацької влади.» — [Леп’явко 1994, № 5, с. 117](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=2)
 
 
 ### Pereiaslav
 
 **48. Факт.** Слова самого Косинського: переяславці побили, повбивали й потопили близько п’ятисот козаків уві сні.
-  - «o Pięcz set człowieka we spiączki pobili, pomordowali ÿ potopili» — [Косинський 1592, знімок 2](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg)
+  - «o Pięcz set czlowieka we spiączki pobili, pomordowali ÿ potopili» — [Косинський 1592, знімок 2](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg)
 
 **49. Суперечка.** Хто кого скривдив у Переяславі? Косинський: переяславці вбили п’ятсот сонних. Острозький: козаки знищили місто й топили невинних. Леп’явко: побито й пограбовано кілька сотень козаків, а після зайняття міста вбито підстаросту й багато шляхти.
   - «Pereszław szyna me[g]o Alexandra wniwecz obrocieli, liud niewynny w Nieprze topieli» — [Острозький, 10.1591 (у Тесленка), с. 120](https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10)
@@ -268,7 +268,7 @@
 
 **52. Факт.** Косинський скаржиться, що переяславці зруйнували козацький шпиталь — Терехтемирівський монастир, потрощили образи й викопували мертвих із гробів.
   - «Manastÿr Terechtimirowskÿ Dom bozÿ Modlitewnÿ zburzÿli» — [Косинський 1592, знімок 2](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg)
-  - «Martwÿch z grobow wÿkopowali» — [Косинський 1592, знімок 2](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg)
+  - «Martwÿch, z grobow wÿkopowali» — [Косинський 1592, знімок 2](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg) (перше слово) і [знімок 3](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg) (решта)
 
 
 ### 1592: Trypillia, Moscow, the letter to the king
@@ -278,14 +278,14 @@
   - «очолював її Микола Язловецький — офіційний патрон козацтва» — [Леп’явко 1994, № 4, с. 128](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=9)
 
 **54. Факт.** 10 березня 1592 року Язловецький писав козакам до Трипілля: видайте «того лотра», не схочете ж усі терпіти за одного.
-  - «za iednego łotra wszysczy cierpiecz niezechczeczie» — [Listy 1868, № 12, с. 21](https://archive.org/details/listystanislawa00lubogoog/page/n32)
-  - «Dan w Chwastowie 10 dnia Marcza Roku Bożego 1592.» — [Listy 1868, № 12, с. 22](https://archive.org/details/listystanislawa00lubogoog/page/n33)
+  - «za iednego lotra wszysczy cierpiecz niezechczeczie» — [Listy 1868, № 12, с. 21](https://archive.org/details/listystanislawa00lubogoog/page/n32)
+  - «Dan w Chwastowie 10 dnia Marcza Roku Bozego 1592.» — [Listy 1868, № 12, с. 22](https://archive.org/details/listystanislawa00lubogoog/page/n33)
 
 **55. Факт.** Козаки Косинського не видали. Домовилися лише, що він не буде гетьманом.
   - «тільки позбавлять Косинського колишнього гетьманства, не видаючи його» — [Леп’явко 1994, № 4, с. 129](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=10)
 
 **56. Суперечка.** Чи був під Трипіллям бій? Косинський пише королю, що їх там добували гарматами «з усією Україною», а Бог дав перемогу. Леп’явко описує лише переговори й підхід комісарів.
-  - «Pan Bog… sprawiedliwemu dopomocz ÿ zwÿczięstwo otrzÿmacz dacz raczil» — [Косинський 1592, знімок 2](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg)
+  - «Pan bog… sprawiedliwemu dopomocz ÿ zwÿczięstwo otrzÿmacz dacz raczil» — [Косинський 1592, знімок 2](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg)
   - «реальних шансів провчити свавільців вони не мають» — [Леп’явко 1994, № 4, с. 129](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=10)
 
 **57. Факт.** Наприкінці 1591 року Косинський писав до московського царя. Відповідь Бориса Годунова від 3 (13) лютого 1592 року збереглася; з неї знаємо і зміст козацького листа.
@@ -298,7 +298,7 @@
 
 **59. Факт.** Грамота Годунова називає людей біля Косинського: Яковицький, Бистрицький, Сасько, Кизим, Осовський, Солмський, Федоров.
   - «Яковицького, Бистрицького, Саська, Кизима, Осовського, Солмського» — [Леп’явко 1994, № 5, с. 118](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=3)
-  - «Вперше згаданий 1592 в оточенні К.Косинського» — [ЕІУ, «Сасько»](https://www.history.org.ua/?termin=Sasko)
+  - «Вперше згаданий 1592 в оточенні К.Косинського» — [ЕІУ, «Сасько»](https://history.org.ua/?termin=Sasko)
 
 **60. Факт.** Того року козаки кілька разів заходили до Києва й забрали із замку гармати та порох. Так писав Острозький у жовтні 1592 року.
   - «Козаки низові по кількакрот на місто і на замок київський надходили» — [Леп’явко 1994, № 4, с. 129](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=10)
@@ -311,15 +311,15 @@
   - «zadne[go] Pana nienaÿduiącz w Postronnich Panstwach tak w krzesczyanstwie iako tesz ÿ Miedzÿ Besurmianskim narodem» — [Косинський 1592, знімок 1](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_01.jpg)
 
 **63. Факт.** У листі він просить короля не хилити вухо лише на один бік, а вислухати й козаків.
-  - «nie racz… na iedną stronę ucha swe[go] panskie[go]… naklaniacz» — [Косинський 1592, знімок 3](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg)
-  - «Drugie[go] ucha… naklonicz ku wÿsluchaniu nas» — [Косинський 1592, знімок 3](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg)
+  - «nie racz… na iednę stronę vcha swe[go] panskie[go]… naklaniacz» — [Косинський 1592, знімок 3](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg)
+  - «Drugie[go] vcha… naklonicz ku wÿsluchaniu nas» — [Косинський 1592, знімок 3](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg)
 
 **64. Факт.** Козаки називають себе рицарськими людьми, слугами короля, і не дають «аби кому» над собою верховодити.
-  - «lada komu nad sobą przewodzicz niedali» — [Косинський 1592, знімок 3](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg)
+  - «liada komu nad sobą przewodzicz niedali» — [Косинський 1592, знімок 3](https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg)
 
 **65. Здогад історика.** Щербак бачить у цьому листі думку про незалежність козацького війська від прикордонних старост і воєвод. Він же пише, що тон листів до короля вірнопідданий.
-  - «обґрунтовував ідею непідлеглості Війська Запорозького владі прикордонних старост і воєвод» — [Щербак 2009, с. 6](https://ekmair.ukma.edu.ua/server/api/core/bitstreams/a77e1a51-5439-45a9-bf24-9dd517e7e358/content#page=2)
-  - «проникнуті лояльністю до короля» — [Щербак 2009, с. 6](https://ekmair.ukma.edu.ua/server/api/core/bitstreams/a77e1a51-5439-45a9-bf24-9dd517e7e358/content#page=2)
+  - «обґрунтовував ідею непідлеглості Війська Запорозького владі прикордонних старост і воєвод» — [Щербак 2009, с. 5](https://ekmair.ukma.edu.ua/server/api/core/bitstreams/a77e1a51-5439-45a9-bf24-9dd517e7e358/content#page=2)
+  - «проникнуті лояльністю до короля» — [Щербак 2009, с. 5](https://ekmair.ukma.edu.ua/server/api/core/bitstreams/a77e1a51-5439-45a9-bf24-9dd517e7e358/content#page=2)
 
 **66. Факт.** Влітку 1592 року ходила чутка, що біскуп київський, Вишневецький і Ратомський наймають людей Косинського йти під Чернігів, на московські землі. Походу не було.
   - «Однак на цей раз виманити козацтво з волості не вдалося.» — [Леп’явко 1994, № 4, с. 131](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=12)
@@ -334,7 +334,7 @@
   - „16 січня король видав універсал про «посполите рушення» проти козаків“ — [Леп’явко 1994, № 5, с. 118](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=3)
 
 **69. Факт.** Станіслав Жолкевський 28 січня 1593 року писав, що князь про згоду не думає й збирає велику силу.
-  - «o iednaniu z niemi Książe Je° M. niemijsli, chcze ich armis perseąui» — [Listy 1868, № 14, с. 23](https://archive.org/details/listystanislawa00lubogoog/page/n34)
+  - «o iednaniu z niemi Ksiąze Je° M. niemijsli, chcze ich armis persequi» — [Listy 1868, № 14, с. 23](https://archive.org/details/listystanislawa00lubogoog/page/n34)
 
 **70. Суперечка.** Дата бою: 2 лютого 1593 року за новим календарем, 23 січня за старим. Це той самий день. Підручник Щупака дає тільки 23 січня, Хлібовська — лютий.
   - «2 лютого н. ст., 23 сїчня ст. ст.» — [Грушевський VII, розд. IV, стор. 1](http://litopys.org.ua/hrushrus/iur70401.htm)
@@ -355,7 +355,7 @@
   - «глибокі сніги поворот утікаючим ще сильно затруднили» — [Леп’явко 1994, № 5, с. 119](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4)
 
 **75. Суперечка.** Втрати козаків: Костя Чешинський, слуга Вишневецького, пише зі слів тих, хто бачив поле: «понад дві тисячі»; інші сучасники — до трьох. Грушевський вважає ці числа перебільшеними, Леп’явко загалом їм вірить.
-  - «zginęło więczy dwu tysioczą» — [Listy 1868, № 16, с. 26](https://archive.org/details/listystanislawa00lubogoog/page/n37)
+  - «zgineło więczy dwu tysioczą» — [Listy 1868, № 16, с. 26](https://archive.org/details/listystanislawa00lubogoog/page/n37)
   - «Втрати козаків становили, за різними джерелами, від двох до трьох тисяч чоловік» — [Леп’явко 1994, № 5, с. 119](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4)
   - «Се очевидно перебільшені оповідання» — [Грушевський VII, розд. IV, стор. 1](http://litopys.org.ua/hrushrus/iur70401.htm)
 
@@ -373,7 +373,7 @@
   - «розпочався бій, який продовжувався цілий тиждень» — [Калініченко, Олянич, 2025, с. 43](#textbooks)
 
 **79. Факт.** Посередником став князь Олександр Вишневецький. За словами його слуги, пожалів він передусім людей зі своїх староств.
-  - «użaliwszy sie ych a zwłaszcza ludzi Ukrainnych starostw swoych» — [Listy 1868, № 16, с. 26](https://archive.org/details/listystanislawa00lubogoog/page/n37)
+  - «uzałiwszy sie ych a zwłaszcza ludzi Ukrainnych starostw swoych» — [Listy 1868, № 16, с. 26](https://archive.org/details/listystanislawa00lubogoog/page/n37)
 
 **80. Суперечка.** Дата угоди. У виданні 1863 року — «Февраля десятого дня», у виданні 1868-го — «Fewralia 1 dnia», мабуть, пропущено нуль. Грушевський і Леп’явко беруть 10 лютого.
   - «мѣсяца Февраля десятого дня» — [АЮЗР III/1, № XIX, с. 56](https://archive.org/details/aruzr-3-1/page/56)
@@ -384,14 +384,14 @@
   - «на тое месте, надалей за недель чотыри наставить» — [АЮЗР III/1, № XIX, с. 54](https://archive.org/details/aruzr-3-1/page/54)
 
 **82. Факт.** Козаки мали стояти за порогами, видати втікачів, повернути гармати, коней і худобу. Гармати з Трипілля лишалися їм.
-  - «окромъ Трипольскихъ вернуть» — [АЮЗР III/1, № XIX, с. 55](https://archive.org/details/aruzr-3-1/page/55)
+  - «окромъ Триполскихъ вернуть» — [АЮЗР III/1, № XIX, с. 55](https://archive.org/details/aruzr-3-1/page/55)
 
 **83. Факт.** Підписали Косинський — польською, військовий писар Іван Кречкевич — руською; свідками були Претвич, Вишневецький, Боговитин, Гулевич і войський теребовлянський Ян Гульський.
   - «Krzisztoph Kosinski Ręką własną» — [Listy 1868, № 15, с. 25](https://archive.org/details/listystanislawa00lubogoog/page/n36)
-  - «Иванъ Кречкевичь писарь войсковый» — [АЮЗР III/1, № XIX, с. 56](https://archive.org/details/aruzr-3-1/page/56)
+  - «Иванъ Кречкевичъ писарь войсковый» — [АЮЗР III/1, № XIX, с. 56](https://archive.org/details/aruzr-3-1/page/56)
 
 **84. Суперечка.** Як він перепрошував? Чешинський: тричі впав до ніг воєводі, а також синам. Інше джерело: ішов пішки через табір і «хрестом впав». Пекалід: зійшов із коня і впав у сніг.
-  - «Kosinsky po tri krocz u nug u samego pana woiewody upad także u synów» — [Listy 1868, № 16, с. 26](https://archive.org/details/listystanislawa00lubogoog/page/n37)
+  - «Kosinsky po tri krocz u nug u samego pana woiewody upad takze u synow» — [Listy 1868, № 16, с. 26](https://archive.org/details/listystanislawa00lubogoog/page/n37)
   - «пішо через обоз к. й. м.» — [Леп’явко 1994, № 5, с. 120](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=5)
   - «Впав у снігу і звернувся з проханням» — [Пекалід 1600](http://litopys.org.ua/suspil/sus32.htm)
 
@@ -417,7 +417,7 @@
   - «у травні 1593 р. М. Гулевич випросив у Косинського сотню» — [Леп’явко 1994, № 5, с. 124](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=9)
 
 **90. Факт.** Вишневецький у листі від 23 травня 1593 року каже: Косинський прийшов під Черкаси з двома тисячами, стріляв з гармат по замку й місту, а його люди вийшли назустріч і вбили його в бою.
-  - «nie chcieliśmy czekać, alieśmij się podkali z nieprzijacieliem, tamże sam ten zdraica Kosiński zabit» — [Listy 1868, № 17, с. 27](https://archive.org/details/listystanislawa00lubogoog/page/n38)
+  - «nie chcielismy czekać, alieśmij się podkali z nieprzijacieliem, tamże sam ten zdraica Kosiński zabit» — [Listy 1868, № 17, с. 27](https://archive.org/details/listystanislawa00lubogoog/page/n38)
 
 **91. Суперечка.** Хроністи (Бєльський, Гейденштейн, Лубенський) оповідають інакше: він уїхав до міста, зупинився в корчмі, і там його вбили слуги Вишневецького. Леп’явко схиляється до цього.
   - «Косинського було вбито людьми Вишневецького, коли, не сподіваючись підступу» — [Леп’явко 1994, № 5, с. 121](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6)
@@ -438,7 +438,7 @@
   - «запросив Косинського до себе для ведення переговорів і по-зрадницькому вбив його» — [Калініченко, Олянич, 2025, с. 43](#textbooks)
 
 **96. Суперечка.** Вишневецький приписував Косинському змову з кримським ханом і присягу московському цареві: нібито віддав пограниччя «більше ніж на сто миль». Леп’явко: міняти короля козаки навряд чи збиралися. Грушевський: гарно, але сумнівно.
-  - «Kniaź wielki pisał się iuż Carem Zaporozkim , Czerkaskim i Nizowskim» — [Listy 1868, № 17, с. 27](https://archive.org/details/listystanislawa00lubogoog/page/n38)
+  - «Kniaź wielki pisał się iuż Carem Zaporozkim, Czerkaskim i Nizowskim» — [Listy 1868, № 17, с. 27](https://archive.org/details/listystanislawa00lubogoog/page/n38)
   - «За Косинського козаки навряд чи збирались міняти свого сюзерена.» — [Леп’явко 1994, № 5, с. 121](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6)
   - «Ґрандіозно все се виглядає, і дуже б інтересно було мати в Косинськім дїйсного репрезентанта таких ідей» — [Грушевський VII, розд. IV, стор. 2](http://litopys.org.ua/hrushrus/iur70402.htm)
 
@@ -461,7 +461,7 @@
   - «kazałem w Szalamaie Muzykom» — [Listy 1868, № 18, с. 29](https://archive.org/details/listystanislawa00lubogoog/page/n40)
 
 **101. Суперечка.** Коли помер Вишневецький? ЕІУ пише 1594. Але Верещинський 4 жовтня 1593 року вже називає його небіжчиком, а Януш Острозький — 22 вересня. Отже, він помер невдовзі після серпневої угоди.
-  - «Його син Олександр В. (п. 1594)» — [ЕІУ, «Вишневецькі»](https://www.history.org.ua/?termin=Vyshnevetski_rid)
+  - «Його син Олександр в. (п. 1594)» — [ЕІУ, «Вишневецькі»](https://history.org.ua/?termin=Vyshnevetski_rid)
   - «z nieboszczykiem J. Ks. Wisniowieckiem» — [Listy 1868, № 18, с. 28](https://archive.org/details/listystanislawa00lubogoog/page/n39)
   - «зараз по смерті небіжчика п. старости черкаського» — [Леп’явко 1994, № 5, с. 122](https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=7)
 
@@ -524,7 +524,7 @@
   - «w latach 1593–1595 wzięło udział w wojnie Świętej Ligi przeciwko Imperium Osmańskiemu» — [Lepyavko 2019, с. 68](https://wbc.poznan.pl//Content/487591/575219.pdf#page=6)
 
 **116. Факт.** Берестейський собор відбувся лише 1596 року, через три роки після смерті Косинського.
-  - «Brzeski odbył się dopiero w lat trzy później, w r. 1596» — [Listy 1868, примітка видавця, с. 34](https://archive.org/details/listystanislawa00lubogoog/page/n45)
+  - «Brzeski odbył się dopiero w lat trzy późniéj, w r. 1596» — [Listy 1868, примітка видавця, с. 34](https://archive.org/details/listystanislawa00lubogoog/page/n45)
 
 
 ## 3. Scenes worth telling
@@ -536,7 +536,7 @@
 5. **«За одного лотра».** Язловецький просить козаків видати гетьмана. Вони не видають. *53–56.*
 6. **«Прихиліть і друге вухо».** Лист із Канева. Єдине місце, де Косинський довго говорить сам: про вбитих сонними, про зруйнований шпиталь, про рицарську честь. *48, 52, 56, 61–65.*
 7. **Сніг під П’яткою.** Табір відчиняється, спершу щастить козакам, потім вдаряє кіннота Януша. *68–77.*
-8. **Пішки через табір.** Старий князь ([ЕІУ](https://www.history.org.ua/?termin=Ostrozkyj_V): народився 1526 або 1527 року) і гетьман у снігу. Три розповіді про один поклін. *79–87.*
+8. **Пішки через табір.** Старий князь ([ЕІУ](https://history.org.ua/?termin=Ostrozkyj_V): народився 1526 або 1527 року) і гетьман у снігу. Три розповіді про один поклін. *79–87.*
 9. **Дві смерті в Черкасах.** Одна — у бою, друга — в корчмі. Автор має показати обидві. *88–97.*
 10. **Псалом над Либіддю.** Уже без Косинського: ніч, козаки з шаблями, біскуп кличе музик. Поруч із ним — Кирик Ружинський, брат Косинської. *98–100, 102, 24.*
 11. **Хлопець, якому стискало серце.** Малий Грушевський читає, як гетьмана замурували. Дорослим він шукає правди. *106–109, 116.*
@@ -687,6 +687,8 @@
 - **78** — слова «один день» замінено тим, що справді каже Леп’явко.
 
 Під час роботи виправлено ще два місця: сторінку для дати 29 грудня (с. 32, а не 31) і правопис дати угоди у виданні 1868 року.
+
+Після рецензії всі уривки з Listy 1868, АЮЗР і листа 1592 року перечитано ще раз на знімках, а решту знову звірено з текстом сторінок. Виправлено літери або розділові знаки у твердженнях 15, 48, 52, 54, 56, 63, 64, 69, 75, 79, 82–84, 90, 96, 101 і 116, сторінки статті Щербака (65), номер знімка (52) та адреси статей ЕІУ.
 
 ### Weakest spots
 
