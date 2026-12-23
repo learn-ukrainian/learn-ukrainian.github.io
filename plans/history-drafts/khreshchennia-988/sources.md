@@ -21,7 +21,7 @@ Numbers refer to the notes in the [Ukrainian reading copy](draft.md). The [dossi
 | 19 | [Photios][photios] | Which Rus’ received a bishop in the 860s is still disputed. |
 | 3–4, 20 | [Kotliar on the expedition][prince] | One reconstruction. Its rival stands beside it in the text. |
 | 21 | [Zubar and Sorochan on Chersonesus][sea] | Size of the Byzantine city, not a count made during the siege. |
-| 26 | [Life of Volodymyr, PDF p. 83][praise], [Aristov, 2016, pp. 80–81][aristov] | The sequence is clear. The conversion into years is not. |
+| 26 | [Life of Volodymyr, PDF p. 83][praise], [Aristov, 2016, pp. 80–81][aristov] | The sequence is clear. The conversion into years is not. Aristov reconstructs how the author of the text counted. He does not offer 988 and 990 as his own dates. |
 | 31 | [Ilarion, translated by Vasyl Yaremenko][ilarion] | A sermon of praise. Fear is admitted, not counted. |
 | 33 | [Vortman on the Pochaina][po] | Explains why two river names do not mean two baptisms. |
 | 35–37, 39 | [Annals 991][church], [996][tenth], [1011][death], [1015][death15] | The count of four words applies to this translation. |
@@ -29,7 +29,7 @@ Numbers refer to the notes in the [Ukrainian reading copy](draft.md). The [dossi
 | 38 | [Annal 6526][boleslav], [Vortman on Anastas][anastas] | «Обманом» is the chronicler’s judgement. |
 | 40–41, 46 | [Kyiv reserve on the monument][mon] | The reserve names the woman with a child and the three generations. The girl in the water is described from the photograph. |
 | 44 | [Hromenko][claim], [Moscow in the encyclopedia][moskva], [the cathedral][cathedral] | A claim of 2014 tested against the medieval texts and the age of the shrine. |
-| 45, 47–48 | [eMuseum plan][plan], [Starokyivska Hill][hill], [Magdeburg Rights column][column], [state of Chersonesus][crimea] | Places as they are today. |
+| 45, 47–48 | [eMuseum plan][plan], [Starokyivska Hill][hill], [Magdeburg Rights column][column], [state register, no. 260035-Н, PDF p. 26][register], [state of Chersonesus][crimea] | Places as they are today. The Kyiv reserve says the column was built in 1802, the register gives 1802–1808. The lesson follows the register. |
 
 ## Pictures
 
@@ -55,7 +55,7 @@ All files were made smaller for the page. Nothing in them was changed.
 
 ## Maps
 
-Coasts and rivers are from [Natural Earth](https://www.naturalearthdata.com/) (public domain). The Kyiv shoreline is from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© contributors, ODbL). Both show today’s water, so the lake on the Dnipro and the wide river at Kyiv are modern. The Church of Saint Elijah, Perun’s hill and the Pochaina are marked ≈ because no source fixes them. Chrysopolis is moved to the right of Constantinople so that both numbers can be read. The lines connect places. They are not surveyed routes.
+Coasts and rivers are from [Natural Earth](https://www.naturalearthdata.com/) (public domain). The Kyiv shoreline is from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© contributors, ODbL). Both show today’s water, so the lake on the Dnipro and the wide river at Kyiv are modern. The Church of Saint Elijah, Perun’s hill and the Pochaina are marked ≈ because no source fixes them. The zone for the Pochaina lies in today’s river along Podil: Vortman writes that its lower part washed Podil and was later swallowed by the Dnipro. Chrysopolis is moved to the right of Constantinople so that both numbers can be read. The lines connect places. They are not surveyed routes.
 
 ## Words
 
@@ -101,3 +101,4 @@ Stress was checked for all 26 headwords. The stress tool confirms 23 of them; fo
 [moskva]: https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&I21DBN=EIU&P21DBN=EIU&S21CNR=20&S21COLORTERMS=0&S21FMT=eiu_all&S21P01=0&S21P02=0&S21P03=TRN%3D&S21REF=10&S21STN=1&S21STR=Moskva
 [claim]: https://www.ukrinform.ua/rubric-crimea/2581194-ci-dijsno-krim-pervinna-kupil-ta-duhovne-dzerelo-rosii.html
 [column]: https://diaz.kyiv.ua/objects/pamyatnyk-magdeburzkomu-pravu/
+[register]: https://mincult.gov.ua/wp-content/uploads/2023/09/m._kyyiv_naczionalnogo_znachennya__1.pdf#page=26

@@ -160,6 +160,7 @@ Checked by the second editor, Claude Opus 5.6, on 23 December 2026. The author c
 | 17–18 | Were the men in Asia the same six thousand? | Asoghik says so, as reported by Hrushevsky. The text names him. |
 | 19 | Why are Byzantine writers silent? | Unknown. The text says «можливо». |
 | 23 | Does Leo confirm the arrow? | No, only the capture. The text separates them. |
-| 26 | When and where was the prince baptised? | Open. Hrushevsky 987 or early 988, probably Kyiv. Aristov reads 988 for the prince and 990 for the people. |
+| 26 | When and where was the prince baptised? | Open. Hrushevsky 987 or early 988, probably Kyiv. In Aristov’s reading (pp. 80–81) the author of the Life counted 988 for the prince and 990 for the people. |
 | 32 | When did the people of Kyiv enter the river? | 988 in the chronicle, 989 or 990 in reconstructions. The note says so, and so does the list of open questions. |
+| 43 | Did the conversion end in 988? | No. Halushka calls 987–989 the last stage of a process of more than a hundred years, and also reports revolts against the new faith in the 1020s and 1070s, by then only on the north-eastern edges of Rus’. The text gives both. |
 | 44 | Is the answer to the Russian claim built on evidence? | Yes: who was baptised, where the people were called, whose city Korsun was, the order in the Life, the first mention of Moscow and the age of the shrine. |

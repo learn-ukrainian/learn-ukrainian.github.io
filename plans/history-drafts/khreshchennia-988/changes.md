@@ -2,7 +2,7 @@
 
 Base: [the first text](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/29ba66414685eccabd8c5736d131863a872301c3/plans/history-drafts/khreshchennia-988/draft.md) by GPT-6.3 Astra (PR 14350), with research by GPT-6.2 Sol. Second writer and page: Claude Opus 5.6.
 
-The first text had about 1,200 words of story, four word entries, a sketch map and no pictures. The lesson has 1,970 words of story, 12 map stops, 26 word cards, 13 pictures, three myths and a timeline with two columns. Notes, captions, map, timeline, words and questions are not counted as story.
+The first text had about 1,200 words of story, four word entries, a sketch map and no pictures. The lesson has about 1,930 words of story, 12 map stops, 26 word cards, 13 pictures, three myths and a timeline with two columns. Notes, captions, map, timeline, words and questions are not counted as story.
 
 ## What stayed
 
@@ -47,3 +47,22 @@ The full list of 50 scenes, with the reasons for those left out, is in [scenes.m
 1. **The stress of «багряноро́дна».** VESUM has the word, the stress tools do not. It follows «порфіроро́дний».
 2. **The Pochaina, Perun’s hill and Saint Elijah’s on the map.** They are approximate and marked ≈.
 3. **«Хрещення русів» in the Manasses Chronicle.** The catalogue does not say which baptism the painter meant. The caption leaves it open.
+
+## Answers to the review
+
+The review of 23 December 2026 read head `0194a0f9aca` and asked for changes. Every finding was checked against its source before anything was touched.
+
+| Finding | Answer |
+| --- | --- |
+| **Myth 2** contradicts itself | **Corrected, with other words.** The sentence did report Halushka correctly: he calls 987–989 the «завершальний етап» of a process of «більше 100 років». But after «Він лише починає» the reader met «завершило цю дорогу», and the myth got its day back. The text now shows both sides of 988: more than a hundred years before it, and revolts in the 1020s and 1070s after it. The proposed sentence was not used, because it drops the time before 988 and has no dates. |
+| **The Pochaina** lies on the far side of the river | **Corrected.** The old zone covered part of the island. It now lies in today’s river along Podil, where Vortman puts the lower Pochaina. A script tested 1,440 points of the zone: 1,418 are in water, the other 22 on the tip of the harbour quay. The number and the name moved with it in all copies of the map. |
+| **Paragraph 26**, «киян» | **Corrected, with other words.** «Людей» is right. But the proposed sentence still made 988 and 990 Aristov’s own dates. On pp. 80–81 he reconstructs «уявлення Якова Мніха», the author of the text. The sentence now says so. |
+| **The column**, 1802 | **Corrected.** The Kyiv reserve gives 1802, the state register 1802–1808. The lesson follows the register and links to it. |
+| **Caption 4** names the six thousand too early | **Corrected.** The caption now says «військо з Русі», which the reader knows from paragraph 13. |
+| **Paragraph 21**, «здастеся,—» | **Corrected.** The edition prints it without a space. Правопис 2019, § 161 and § 167, sets the dash with spaces. It was the only such place. |
+| **Paragraph 39** jumps back from 1018 to 1011 | **Corrected, with other words.** The proposed «Ще раніше, 1011 року, … поховали» repeats the year of the next sentence and dates the burial, which the source does not date. The text now ties the two people together: when Anastas left, Anna had lain in the church for seven years. |
+| **Paragraphs 35–38** zigzag | **Kept.** Each step names its year or its distance, and Anastas’s line needs 996 before 1018. The review proposes no change here beyond paragraph 39. |
+
+One more place of the same kind was found. The caption under the prince’s baptism told the news of the Life («княжа купіль була вже давно позаду») one paragraph before the text does. That sentence is gone.
+
+Also searched: all other captions for things told too early, all dashes, the years of buildings, у/в (Правопис 2019, § 23), and the other stops on both maps. Nothing else had to change. Two places have «з» where § 25 would first suggest «із» («Ігор з людьми», «Загадка з червоним»), and three have «й» after «я» or «ї». They stay: the note to § 25 allows an author’s preference, and § 24 itself prints «шелестіння й гомін».
