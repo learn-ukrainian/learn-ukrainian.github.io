@@ -442,6 +442,18 @@
       "of": 713,
       "text": "a63d17cc",
       "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 713,
+      "text": "529371a4",
+      "faults": []
     }
   ],
   "sentences": {
@@ -468,7 +480,7 @@
     "sections 14": "de1d634c 95698cf8 dfab8146 0bf39796 fb1b54c9 39d0054f c8a89b01 23fae386 1292d2c2 9c3db56f 44a3d0ab deb5ab6d 3b302a02 586d2ac9 a2d313a3 9cdfed26 83221c68 fc88f1e9 1a2f36cc 2ebb6a64 d97b9845 acb58586 868c0fa8 53fea419 e3ed975f f20ec5f7 1d570ffd d3bdeb25 1b8da446 98b5ac6c 4e0c4a7e 12e199f2 085c3026 14b2b404 f64b44db 96052739",
     "sections 15": "d1bc4696 387619a4 c74d89f1 6d4b163c a161a7ab d34d8251 91d37c29 893b97fe 6ca6b07d 8fc6eea9 ca26e5cd 9f2dbdd5 6d4b163c 4cd07f2e 33a4f7fb 5258ef97 463ca88e 3b5e57b2 db33c4e7 6d4b163c 538acc0d 91d37c29 1a05b719 e2a9720e ca46b7a5 bdf2f4ba d147d5bd d13d1160 6d4b163c b27e6732 91d37c29 48cd180b e988ed9f b9a1856e 08a89524 2bfc44e4 6d4b163c e0bf7bf0 91d37c29 c015985f cecb4061 dc653fa1",
     "sections 16": "34cf3f5a 28d5900e f5851dd7 6f77c15d 89fb666b 77a45faf 7c2e1a95 57b1a159 baa80079 20da3407 df97334d e9462a2a 4f2eef5c 885e828f 1287071d c884c42c 1a797a2d cb61765f c197d373",
-    "sections 17": "1a6f3651 51d78227 a485ba07 d3c201bb 9cea3fb7 0d1872ea 61120581 cb8401f3 b5d6a449 d209356e 018ed26f 242050b4 aa28dd26 a0f50880 cd60fdcc 391d5ce2 4954354a 089bed56 20890b1d 8281ca2c b5815052 c0d72afc 95dfbc35 0cf8ab1e 55df3b07 3860edf4 f86b8318 dae2d4a3 f1f749a7 c898c198 6deed507",
+    "sections 17": "9404d246 51d78227 a485ba07 d3c201bb 9cea3fb7 0d1872ea 61120581 cb8401f3 b5d6a449 d209356e 651c04bc 242050b4 aa28dd26 a0f50880 cd60fdcc 391d5ce2 4954354a 089bed56 20890b1d 8281ca2c b5815052 c0d72afc 95dfbc35 0cf8ab1e 55df3b07 3860edf4 f86b8318 dae2d4a3 f1f749a7 c898c198 6deed507",
     "sections 18": "358e34e5 ea374184 f4ed4e8f c1aea562 eb8e92dc 97597558 ec89cf64 0e7a6eae ada00ff5 82799e9e b5119244 c1513e41 85a2d1e0 61114cc4 07c8a39a d511b87d e50a00f0 e239a4a0",
     "whats_new": "9bdc8eb9 3c983d23 a3540d99 e8f7c19e"
   }

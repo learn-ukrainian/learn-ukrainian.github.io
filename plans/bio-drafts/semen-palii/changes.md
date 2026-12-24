@@ -45,7 +45,7 @@ GPT-6.3 Astra wrote the first text ([commit 45da108](https://github.com/learn-uk
 
 ## Language
 
-All word forms went through VESUM. It lacks only names and words inside old quotations. Stress marks of the word cards are from ULIF, except «оголо́ска», which is from ВТС. «Ніжинський» replaces the older «Ніженський» outside quotations. In our own sentences the town is «Трипілля»; «Триполя» is the spelling of the translation. Quotations keep the spelling of the printed source.
+All word forms went through VESUM. It lacks only names and words inside old quotations. Stress marks of the word cards are from ULIF, except «оголо́ска» and «шва́гер», which are from ВТС. «Ніжинський» replaces the older «Ніженський» outside quotations. In our own sentences the town is «Трипілля»; «Триполя» is the spelling of the translation. Quotations keep the spelling of the printed source.
 
 ## Pictures and map
 
