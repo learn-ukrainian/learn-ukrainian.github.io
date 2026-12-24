@@ -1,6 +1,6 @@
 # Plan: Ukrainian cloud dictionary
 
-Proposal: PR #14245. Approved to be built on 2026-12-23 and corrected that day for the new A1+ course.
+Proposal: [saved here](../cloud-dictionary/proposal.md) (PR #14245). Approved to be built on 2026-12-23 and corrected that day for the new A1+ course.
 
 **Result for A1+: no use.** Of the 24 terms, only «застосунок» is a word of the course (lesson 62). The dictionary is for
 engineers who already read Ukrainian. It belongs to KubeDojo and should not appear in A1+.
@@ -35,7 +35,7 @@ appears 3,723 times, and accepted pages are frozen); exercises; audio; links to 
 
 | Data | Where | When |
 | --- | --- | --- |
-| Definitions, reasons and variants | `terms.json` from the proposal | When the data file is built |
+| Definitions, reasons and variants | [`terms.json`](../cloud-dictionary/terms.json) from the proposal | When the data file is built |
 | Word forms and stress | `data/vesum.db` and ULIF in `data/sources.db`, in learn-ukrainian | When the data file is built |
 | Our own usage | KubeDojo, `src/content/docs/uk/` | When the data file is built |
 | Kubernetes usage | Public `kubernetes/website`, `content/uk/` (CC BY 4.0) | When the data file is built |

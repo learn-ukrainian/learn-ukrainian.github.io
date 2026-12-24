@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мовний рентген · Атлас слів і Практика</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="header-top">
+        <div class="brand">
+          <span class="eyebrow">Атлас слів · Спільний рушій</span>
+          <h1>Мовний рентген і тренажер редагування</h1>
+        </div>
+        <button id="theme-toggle" type="button" class="btn btn-sm" aria-label="Перемкнути тему">
+          Темна тема
+        </button>
+      </div>
+
+      <nav class="atlas-view-nav" role="tablist" aria-label="Екрани інструмента">
+        <button id="tab-xray" class="nav-tab" role="tab" aria-selected="true" data-screen="xray">
+          1. Перевірити текст <span id="badge-xray" class="tab-badge">0</span>
+        </button>
+        <button id="tab-exercise" class="nav-tab" role="tab" aria-selected="false" data-screen="exercise">
+          2. Знайти й виправити <span id="badge-exercise" class="tab-badge">6</span>
+        </button>
+        <button id="tab-atlas" class="nav-tab" role="tab" aria-selected="false" data-screen="atlas">
+          3. Картка Атласу
+        </button>
+        <button id="tab-practice" class="nav-tab" role="tab" aria-selected="false" data-screen="practice">
+          4. Практика <span id="badge-practice" class="tab-badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- SCREEN 1: CHECK MY OWN TEXT -->
+    <section id="screen-xray" class="screen active" aria-labelledby="tab-xray">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <h2>Перевірте власний текст</h2>
+            <p class="muted">
+              Уставте український текст або оберіть зразок. Усі перевірки працюють локально у браузері — текст нікуди не надсилається. Натисніть на будь-яке слово, щоб відкрити його картку в Атласі.
+            </p>
+            <div id="sample-buttons" class="pill-row" style="margin: 0.65rem 0;"></div>
+            <label for="xray-input" class="small muted" style="display:block; margin-bottom:0.3rem; font-weight:700;">
+              Ваш текст українською
+            </label>
+            <textarea id="xray-input" class="editor-input" lang="uk" spellcheck="false"></textarea>
+
+            <div class="pill-row" style="margin-top: 0.7rem;" role="group" aria-label="Шари перевірки">
+              <button type="button" class="chip" data-layer="stress" aria-pressed="true">Наголоси (ULIF)</button>
+              <button type="button" class="chip" data-layer="calques" aria-pressed="true">Кальки й пастки</button>
+              <button type="button" class="chip" data-layer="shield" aria-pressed="true">Щит спадщини</button>
+              <button type="button" class="chip" data-layer="cefr" aria-pressed="false">Рівні CEFR</button>
+            </div>
+
+            <div id="xray-stage" class="xray-stage" aria-live="polite"></div>
+
+            <div class="pill-row" style="margin-top: 0.75rem; justify-content: space-between;">
+              <button id="btn-fix-all" type="button" class="btn btn-sm">Виправити всі кальки</button>
+              <button id="btn-xray-to-practice" type="button" class="btn btn-primary">
+                Перенести слова в Практику →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="stats-row" id="xray-stats"></div>
+            <h3>Знайдені кальки й пастки</h3>
+            <div id="xray-findings"></div>
+          </div>
+          <div class="card">
+            <h3>Щит спадщини й омографи наголосу</h3>
+            <div id="xray-shield-homographs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CLASSIC EXERCISE (UA-GEC REAL ERRORS) -->
+    <section id="screen-exercise" class="screen" aria-labelledby="tab-exercise">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <h2>Знайдіть і виправте помилки в реальному тексті</h2>
+            <p class="muted" style="margin:0;">
+              Тексти взято без змін із корпусу UA-GEC (живі помилки реальних авторів, без вигаданої української). Відповіді перевіряє той самий рушій Атласу, VESUM і спільних правил.
+            </p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Хто обирає завдання">
+            <button id="role-solo" type="button" class="chip active" aria-pressed="true">Самостійно за рівнем</button>
+            <button id="role-teacher" type="button" class="chip" aria-pressed="false">Режим викладача</button>
+          </div>
+        </div>
+
+        <!-- Solo level picker -->
+        <div id="solo-picker" style="margin-top: 0.75rem;">
+          <div class="pill-row">
+            <span class="small muted" style="font-weight:800;">Рівень:</span>
+            <button type="button" class="chip active" data-solo-level="A2">A2</button>
+            <button type="button" class="chip" data-solo-level="B1">B1</button>
+            <button type="button" class="chip" data-solo-level="B2–C1">B2–C1</button>
+            <button id="btn-next-level-ex" type="button" class="btn btn-sm" style="margin-left:auto;">
+              Інший текст цього рівня
+            </button>
+          </div>
+        </div>
+
+        <!-- Teacher test picker -->
+        <div id="teacher-picker" class="teacher-box" style="display:none; margin-top:0.75rem;">
+          <h3 style="margin:0;">Підбір тесту для учнів (без реєстрації)</h3>
+          <p class="small muted" style="margin:0.2rem 0 0;">
+            Оберіть рівень, тип помилок і текст із UA-GEC — система створить пряме посилання на це завдання.
+          </p>
+          <div class="teacher-controls">
+            <label class="small" style="font-weight:700;">
+              Рівень
+              <select id="teacher-level" class="select-input" style="margin-top:0.25rem;">
+                <option value="all">Усі рівні</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2–C1">B2–C1</option>
+              </select>
+            </label>
+            <label class="small" style="font-weight:700;">
+              Фокус помилок
+              <select id="teacher-focus" class="select-input" style="margin-top:0.25rem;">
+                <option value="all">Усі типи помилок</option>
+                <option value="calque">Кальки й сполучуваність</option>
+                <option value="case">Відмінки й керування</option>
+                <option value="spelling">Правопис і милозвучність</option>
+              </select>
+            </label>
+            <label class="small" style="font-weight:700;">
+              Текст UA-GEC
+              <select id="teacher-test" class="select-input" style="margin-top:0.25rem;"></select>
+            </label>
+          </div>
+          <div class="share-link-row">
+            <code id="teacher-share-url" class="share-link-code"></code>
+            <button id="btn-copy-link" type="button" class="btn btn-sm btn-primary">Скопіювати посилання</button>
+            <button id="btn-preview-student" type="button" class="btn btn-sm">Відкрити як учень</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:0.85rem;">
+        <div class="card">
+          <div id="ex-header" class="pill-row" style="justify-content:space-between; margin-bottom:0.5rem;"></div>
+          <p class="small muted" style="margin:0 0 0.5rem;">
+            Крок 1: натисніть на слово з помилкою в тексті. Крок 2: напишіть правильний варіант і перевірте.
+          </p>
+          <div id="ex-stage" class="xray-stage"></div>
+
+          <div id="ex-fix-panel" class="fix-panel" style="display:none;"></div>
+          <div id="ex-feedback" aria-live="polite"></div>
+
+          <div id="ex-complete-actions" class="pill-row" style="margin-top:0.85rem; justify-content:space-between;">
+            <button id="btn-ex-reset" type="button" class="btn btn-sm">Почати текст знову</button>
+            <button id="btn-ex-to-practice" type="button" class="btn btn-pine">
+              Тренувати ці слова в Практиці →
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Перебіг вправи</h3>
+            <div id="ex-progress-list"></div>
+          </div>
+          <div class="card">
+            <h3>Джерело тексту</h3>
+            <div id="ex-provenance" class="small muted"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: WORD ATLAS CARD -->
+    <section id="screen-atlas" class="screen" aria-labelledby="tab-atlas">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Картка Атласу слів</h2>
+          <label for="atlas-search" class="small muted" style="display:block; margin-bottom:0.3rem; font-weight:700;">
+            Знайти серед завантажених карток Атласу
+          </label>
+          <input id="atlas-search" class="text-input" type="search" lang="uk" placeholder="Наприклад: відчиняти, ставлення, захід, замок, надіятися" />
+          <div id="atlas-quick-list" class="pill-row" style="margin-top:0.6rem;"></div>
+          <div id="atlas-card-view" style="margin-top:0.9rem;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Як Атлас пов’язаний із Рентгеном і Практикою</h3>
+          <p class="muted">
+            Атлас зберігає єдину картку слова: наголос за УЛІФ, форми за VESUM, перевірені застереження щодо кальок і тлумачення з українських академічних джерел. Рентген і вправа редагування не дублюють словник — вони відкривають цю саму картку.
+          </p>
+          <div id="atlas-related-rules"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: PRACTICE HUB DECK -->
+    <section id="screen-practice" class="screen" aria-labelledby="tab-practice">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Колода для Практики</h2>
+          <p class="muted" style="margin-top:0;">
+            Зберігається у браузері під реальним ключем <code>learn_ukrainian_custom_sets_v1</code> і запускає активні тренажери: спадщина, наголос і контекст.
+          </p>
+          <div id="practice-attestation" class="pill-row" style="margin-bottom:0.75rem;"></div>
+
+          <div class="mode-switch" role="group" aria-label="Режим тренування">
+            <button type="button" class="chip active" data-pmode="heritage">Кальки й відповідники</button>
+            <button type="button" class="chip" data-pmode="stress">Наголос (ULIF)</button>
+            <button type="button" class="chip" data-pmode="cloze">Речення з тексту</button>
+          </div>
+
+          <div id="practice-stage" style="margin-top:0.75rem;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Дані колоди (<code>CustomSet</code>)</h3>
+          <p class="small muted">
+            За правилом #6073 у колоду потрапляють лише слова, засвідчені в Атласі. Неперевірені форми відсіюються автоматично.
+          </p>
+          <div class="pill-row" style="margin-bottom:0.5rem;">
+            <button id="btn-save-ls" type="button" class="btn btn-sm btn-primary">Зберегти в localStorage</button>
+            <span id="ls-save-status" class="small muted"></span>
+          </div>
+          <details>
+            <summary class="small" style="cursor:pointer; font-weight:700;">Показати JSON колоди</summary>
+            <pre id="practice-json" class="json-box"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer id="provenance-footer" class="provenance-footer">
+      <span id="data-source-status">Завантаження реальних даних проєкту…</span>
+      <span>VESUM · УЛІФ · Атлас слів · Словник Грінченка (1907) · UA-GEC (CC BY 4.0)</span>
+    </footer>
+  </main>
+
+  <!-- file:// fallback only; HTTP mode fetches ./data/*.json directly -->
+  <script src="./data/offline-mirror.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

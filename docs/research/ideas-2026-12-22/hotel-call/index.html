@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>У готелі · Урок 6 · A2</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172f49;
+    --sub: #516476;
+    --sea: #006357;
+    --line: #c9d4db;
+    --paper: #fffefa;
+    --blue: #174e85;
+    font: 100%/1.45 system-ui, sans-serif;
+    color: var(--ink);
+    background: #edf2f4;
+  }
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  main { width: min(100% - 2rem, 61rem); margin: clamp(1rem, 7vh, 5rem) auto }
+  header, .row, .dates, .stepper, .mode, .question, .route { display: flex; align-items: center }
+  header, .row, .question, .route { justify-content: space-between; gap: .5rem; flex-wrap: wrap }
+  header { margin: 0 0 1.1rem }
+  .eyebrow, label, .route, .number { font-weight: 650; color: var(--sub) }
+  .eyebrow { font-size: .86rem; letter-spacing: .09em; text-transform: uppercase }
+  a { color: var(--blue); text-underline-offset: .24em; padding-block: .65rem }
+  h1, .answer { font-family: Georgia, 'Times New Roman', serif }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); margin: 0; line-height: 1.1; font-weight: 500; letter-spacing: -.03em }
+  .book { display: grid; grid-template-columns: 41% 1fr; border-radius: 1.1rem; background: var(--paper);
+    box-shadow: 0 1.1rem 2.8rem -1.6rem #193b5750, 0 2px 6px #193b5712; overflow: hidden }
+  .booking { background: #e1edf6; border-right: 1px dashed #9db5c4 }
+  .hotel { display: block; width: 100%; height: auto; background: #16395c }
+  form, .talk { padding: clamp(1rem, 3vw, 2rem) }
+  label, .number { font-size: .925rem }
+  button, select { font: inherit; color: inherit; cursor: pointer; min-height: 2.875rem;
+    border-radius: .65rem; background: var(--paper); border: 1px solid #8da6b6; padding: .5rem }
+  :focus-visible { outline: 3px solid #be5007; outline-offset: 3px }
+  :disabled { opacity: .48; cursor: default }
+  button:hover:enabled, select:hover { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue) }
+  .dates { margin: .4rem 0 1rem; gap: .4rem; flex-wrap: wrap }
+  .dates select { flex: 1 1 auto; min-width: 0; font-weight: 600 }
+  .dates #month { flex-grow: 3 }
+  .stepper { gap: .35rem }
+  .stepper button { width: 2.875rem; font-size: 1.35rem; line-height: 1; font-weight: 600 }
+  #nights { text-align: center; font-weight: 650 }
+  .route { color: var(--ink); margin: 1.2rem 0 .7rem; border-top: 1px solid #b1c6d3; padding-top: 1rem;
+    font-variant-numeric: tabular-nums; justify-content: center; gap: .6rem }
+  .route svg { width: 1.85rem; color: var(--blue) }
+  #another { width: 100%; color: var(--blue); font-weight: 650; background: none; border-color: transparent }
+  #another span { font-size: 1.22rem; margin-right: .25rem }
+  .mode { background: #e9eef1; padding: .22rem; border-radius: .85rem; gap: .2rem }
+  .mode button { flex: 1 1 auto; border-color: transparent; background: none; font-weight: 630 }
+  .mode [aria-pressed=true] { background: var(--ink); color: white }
+  #tip { font-size: .98rem; margin: 1rem 0 .35rem; color: var(--sub) }
+  article { padding: 1.15rem 0; border-bottom: 1px solid var(--line) }
+  h2 { font-size: 1.05rem; font-weight: 650; margin: 0 }
+  .number { color: var(--blue); background: #eaf1f7; border-radius: .42rem; padding: .2rem .55rem;
+    font-variant-numeric: tabular-nums }
+  .answer { font-size: clamp(1.48rem, 2.45vw, 1.95rem); margin: .3rem 0; line-height: 1.22; text-wrap: pretty }
+  strong { font-weight: 600; color: var(--sea) }
+  .note { color: var(--sub); font-size: .91rem; margin: .35rem 0 0 }
+  .show, #change { width: 100%; margin-top: .6rem; color: var(--sea); border: 1px solid var(--sea); font-weight: 600 }
+  .show:hover:enabled { color: white; background: var(--sea) }
+  #change { color: white; background: var(--sea); margin-top: 1.2rem }
+  article:last-of-type { padding-bottom: 0; border: 0 }
+  .row label { flex: 1 1 6rem }
+  @media (max-width: 51rem) {
+    main { max-width: 33rem; margin: .65rem auto 1rem }
+    header { margin-bottom: .7rem }
+    .book { grid-template-columns: 100% }
+    .booking { border-right: none; border-bottom: 1px dashed #9db5c4 }
+    .hotel { height: 5rem }
+    form { padding-block: .65rem .15rem }
+    .route { margin: .6rem 0 0; padding-top: .5rem }
+    .dates { margin-bottom: .75rem }
+    .talk { padding-block: .7rem 1rem }
+    article { padding: .65rem 0 }
+    #tip { margin: .65rem 0 .15rem }
+  }
+  @media (max-width: 24rem) {
+    main { width: calc(100% - 1rem) }
+    form, .talk { padding-inline: .75rem }
+    .mode button { font-size: .95rem }
+    .stepper { flex-grow: 1; justify-content: space-between }
+    .route { gap: .3rem }
+  }
+  @media (forced-colors: active) { .mode [aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -5px } }
+</style>
+<main>
+  <header>
+    <div><div class="eyebrow">Бронювання номера</div><h1>У готелі</h1></div>
+    <a href="https://learn-ukrainian.github.io/a2/genitive-dates-numbers/">A2 · Урок 6 ↗</a>
+  </header>
+  <div class="book">
+    <div class="booking">
+      <svg class="hotel" viewBox="0 0 400 164" aria-hidden="true">
+        <defs>
+          <pattern id="windows" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path fill="#fae2ad" d="M10 24V12a6 6 0 0 1 12 0v12z"/>
+            <path stroke="#265477" stroke-width="2" d="M16 5v20m-7-10h14m-15 10h16"/>
+          </pattern>
+          <path id="pine" d="M0 0l-11 27h5l-10 19h7l-12 22h42L9 46h7L6 27h5z"/>
+        </defs>
+        <circle cx="312" cy="40" r="23" fill="#ffd675"/>
+        <path fill="#346189" d="M-400 79l88-37 80 38 116-36L0 59l65 32 59-42 109 52 84-37 83 21 131-34 75 29 106-39 88 25v98H-400z"/>
+        <path fill="#234c6a" d="M-400 119l162-49 90 44L0 86l115 30 134-30 52 24 99-43 112 48 85-22 135 26 68-32v77H-400z"/>
+        <path stroke="#fee6a9" stroke-width="2" stroke-linecap="round" d="M34 32h6m-3-3v6m196-14h6m-3-3v6M83 47h3m281-20h3M125 23h2m147 31h2"/>
+        <path fill="#92bbcf" d="M99 81h202v79H99z"/>
+        <path fill="#b0ccdb" d="M158 67l42-35 42 35v95h-84z"/>
+        <path id="wing" fill="url(#windows)" d="M104 94h52v63h-52z"/>
+        <use href="#wing" transform="translate(400 0) scale(-1 1)"/>
+        <path fill="url(#windows)" d="M169 64h62v61h-62z"/>
+        <path fill="#0f2c46" d="M84 91l30-30h44v30zm158 0V61h44l30 30zm-97-23l55-46 55 46h-15l-40-33-40 33z"/>
+        <path fill="#e9b55c" d="M176 160v-18a24 24 0 0 1 48 0v18z"/>
+        <path fill="#133654" d="M181 160v-18a19 19 0 0 1 38 0v18z"/>
+        <path stroke="#edba62" stroke-width="2" d="M200 122v38m-19-18h38"/>
+        <g fill="#0c333a">
+          <use href="#pine" x="30" y="77"/><use href="#pine" x="74" y="98"/>
+          <use href="#pine" x="327" y="88"/><use href="#pine" x="379" y="72"/>
+          <use href="#pine" x="-54" y="58"/><use href="#pine" x="462" y="79"/>
+          <path d="M-400 97l246 30 92-21L0 121l181 39h38l181-42 54-3 93 23 253-41v67H-400z"/>
+        </g>
+      </svg>
+      <form aria-label="Ваші дати">
+        <label for="day">Дата приїзду</label>
+        <div class="dates">
+          <select id="day" aria-label="День"></select>
+          <select id="month" aria-label="Місяць"></select>
+          <select id="year" aria-label="Рік"><option>2026</option><option selected>2027</option><option>2028</option></select>
+        </div>
+        <div class="row">
+          <label for="nights">Скільки ночей?</label>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="На одну ніч менше">−</button>
+            <select id="nights"></select>
+            <button type="button" id="plus" aria-label="На одну ніч більше">+</button>
+          </div>
+        </div>
+        <output class="route" aria-live="polite">
+          <span id="from"></span>
+          <svg aria-hidden="true" viewBox="0 0 32 12"><path d="M1 6h29m-6-5 6 5-6 5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          <span id="until"></span>
+        </output>
+        <button type="button" id="another"><span aria-hidden="true">↻</span> Інший приклад</button>
+      </form>
+    </div>
+    <section class="talk" aria-label="Розмова">
+      <div class="mode">
+        <button id="model" aria-pressed="true">Приклад</button>
+        <button id="practice" aria-pressed="false">Спробуйте самі</button>
+      </div>
+      <p id="tip"></p>
+      <article tabindex="-1"><div class="question"><h2>З якого числа?</h2><span class="number"></span></div></article>
+      <article><div class="question"><h2>До якого числа?</h2><span class="number"></span></div></article>
+      <article><div class="question"><h2>Скільки ночей?</h2><span class="number"></span></div></article>
+      <button id="change" hidden></button>
+    </section>
+  </div>
+</main>
+<script>
+  // A2 lesson 6 (genitive-dates-numbers), hotel dialogue and date table.
+  // The preset tuples give month, day, nights (module.md lines 15–19, 84–85, 248–250).
+  const examples = [[3, 5, 5], [6, 3, 8], [7, 21, 3]];
+  const months = 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(' ');
+  // The columns are calendar date, date after the preposition, count with a feminine noun.
+  const forms = [
+    null,
+    ['перше', 'першого', 'одна'], ['друге', 'другого', 'дві'], ['третє', 'третього', 'три'],
+    ['четверте', 'четвертого', 'чотири'], ['п’яте', 'п’ятого', 'п’ять'], ['шосте', 'шостого', 'шість'],
+    ['сьоме', 'сьомого', 'сім'], ['восьме', 'восьмого', 'вісім'], ['дев’яте', 'дев’ятого', 'дев’ять'],
+    ['десяте', 'десятого', 'десять'], ['одинадцяте', 'одинадцятого', 'одинадцять'],
+    ['дванадцяте', 'дванадцятого', 'дванадцять'], ['тринадцяте', 'тринадцятого', 'тринадцять'],
+    ['чотирнадцяте', 'чотирнадцятого', 'чотирнадцять'], ['п’ятнадцяте', 'п’ятнадцятого', 'п’ятнадцять'],
+    ['шістнадцяте', 'шістнадцятого', 'шістнадцять'], ['сімнадцяте', 'сімнадцятого', 'сімнадцять'],
+    ['вісімнадцяте', 'вісімнадцятого', 'вісімнадцять'], ['дев’ятнадцяте', 'дев’ятнадцятого', 'дев’ятнадцять'],
+    ['двадцяте', 'двадцятого', 'двадцять'],
+  ];
+  for (let i = 1; i < 10; i++) forms.push(forms[i].map(word => 'двадцять ' + word));
+  forms.push(['тридцяте', 'тридцятого', 'тридцять'], ['тридцять перше', 'тридцять першого', 'тридцять одна']);
+
+  const $ = id => document.getElementById(id);
+  const day = $('day'), month = $('month'), year = $('year'), nights = $('nights');
+  const cards = [...document.querySelectorAll('article')];
+  let practicing = false;
+  let example = 0;
+  months.forEach((name, i) => month.add(new Option(name, i + 1)));
+  for (let n = 1; n <= 31; n++) nights.add(new Option(n, n));
+
+  function setDays(requested) {
+    const last = new Date(Date.UTC(+year.value, +month.value, 0)).getUTCDate();
+    day.replaceChildren(...Array.from({ length: last }, (_, i) => new Option(i + 1, i + 1)));
+    day.value = Math.min(requested, last);
+  }
+
+  function showExample() {
+    const [m, d, length] = examples[example];
+    month.value = m;
+    setDays(d);
+    nights.value = length;
+    render();
+  }
+
+  function dateText(date) {
+    return date.toISOString().slice(0, 10).split('-').reverse().join('.');
+  }
+
+  function dateAnswer(date, arrival) {
+    const [plain, after] = forms[date.getUTCDate()];
+    const name = months[date.getUTCMonth()];
+    // Pravopys 2019 §25. Only these six ordinals begin with a sibilant.
+    const from = [4, 6, 7, 14, 16, 17].includes(date.getUTCDate()) ? 'Із' : 'З';
+    return [dateText(date), (arrival ? from : 'До') + ' ', after, ' ' + name, plain + ' → ' + after];
+  }
+
+  function duration(n) {
+    const last = n % 10;
+    const noun = n >= 11 && n <= 14 ? 'ночей' : last === 1 ? 'ніч' : last >= 2 && last <= 4 ? 'ночі' : 'ночей';
+    const count = forms[n][2];
+    const cue = n >= 11 && n <= 14 ? '11–14 ночей' : '1 ніч · 2 ночі · 5 ночей';
+    return [n, count[0].toUpperCase() + count.slice(1) + ' ', noun, '', cue];
+  }
+
+  function render() {
+    const n = +nights.value;
+    const start = new Date(Date.UTC(+year.value, month.value - 1, +day.value));
+    const end = new Date(start);
+    end.setUTCDate(start.getUTCDate() + n);
+    $('from').textContent = dateText(start);
+    $('until').textContent = dateText(end);
+    $('minus').disabled = n === 1;
+    $('plus').disabled = n === 31;
+    $('change').hidden = true;
+    $('change').textContent = (n === 31 ? 'На одну ніч менше' : 'Ще одна ніч') + ' →';
+    // A month name in the picker would give away half the answer.
+    months.forEach((name, i) => {
+      month.options[i].text = practicing ? String(i + 1).padStart(2, '0') : name;
+    });
+    $('model').setAttribute('aria-pressed', !practicing);
+    $('practice').setAttribute('aria-pressed', practicing);
+    $('tip').textContent = practicing
+      ? 'Спочатку скажіть уголос. Потім відкрийте відповідь.'
+      : 'Змініть дату й порівняйте відповіді.';
+    const responses = [dateAnswer(start, true), dateAnswer(end, false), duration(n)];
+    cards.forEach((card, i) => {
+      const [cue, prefix, focus, suffix, note] = responses[i];
+      card.querySelector('.number').textContent = cue;
+      const answer = card.querySelector('.answer');
+      const mark = document.createElement('strong');
+      mark.textContent = focus;
+      answer.replaceChildren(prefix, mark, suffix + '.');
+      card.querySelector('.note').textContent = note;
+      card.querySelector('.show').hidden = !practicing;
+      card.querySelector('.solution').hidden = practicing;
+    });
+  }
+
+  cards.forEach((card, i) => {
+    const show = document.createElement('button');
+    show.className = 'show';
+    show.textContent = 'Показати відповідь';
+    show.setAttribute('aria-label', show.textContent + ' · ' + card.querySelector('h2').textContent);
+    const solution = document.createElement('div');
+    solution.id = 'solution-' + i;
+    solution.className = 'solution';
+    solution.tabIndex = -1;
+    solution.innerHTML = '<p class="answer"></p><p class="note"></p>';
+    show.setAttribute('aria-controls', solution.id);
+    show.onclick = () => {
+      solution.hidden = false;
+      show.hidden = true;
+      solution.focus({ preventScroll: true });
+      $('change').hidden = !cards.every(item => item.querySelector('.show').hidden);
+    };
+    card.append(show, solution);
+  });
+  $('model').onclick = () => { practicing = false; render() };
+  $('practice').onclick = () => { practicing = true; render() };
+  $('another').onclick = () => { example = (example + 1) % examples.length; showExample() };
+  $('change').onclick = () => {
+    nights.value = +nights.value === 31 ? 30 : +nights.value + 1;
+    render();
+    cards[0].focus();
+  };
+  $('minus').onclick = () => { nights.value--; render() };
+  $('plus').onclick = () => { nights.value++; render() };
+  month.onchange = year.onchange = () => { setDays(+day.value); render() };
+  day.onchange = nights.onchange = render;
+  showExample();
+</script>
+</html>
