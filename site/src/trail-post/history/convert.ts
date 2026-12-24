@@ -3,8 +3,6 @@
 import { Window, type Document, type Element, type HTMLElement } from 'happy-dom';
 import { GO, type Block, type LessonData, type Picture, type Row } from './lesson.ts';
 
-type Part = Row['body'][number];
-
 export function parsePage(html: string) {
   const window = new Window({
     settings: { disableJavaScriptEvaluation: true, disableCSSFileLoading: true },
@@ -89,10 +87,16 @@ function note(el: Element): Row['notes'][number] {
   };
 }
 
-function read(el: HTMLElement, body: Part[], notes: Row['notes']) {
+type Step = Pick<Row, 'body' | 'notes'>;
+
+/** Text that follows a source note starts the next step, so each note stays with its text. */
+function read(el: HTMLElement, steps: Step[]) {
+  if (steps.at(-1)!.notes.length && !isNote(el) && !el.matches('div:not(.shot)'))
+    steps.push({ body: [], notes: [] });
+  const { body, notes } = steps.at(-1)!;
   const last = body.at(-1);
   if (isNote(el)) notes.push(note(el));
-  else if (el.matches('div:not(.shot)')) for (const child of kids(el)) read(child, body, notes);
+  else if (el.matches('div:not(.shot)')) for (const child of kids(el)) read(child, steps);
   else if (el.querySelector('img')) {
     checkFrame(el);
     const items = Array.from(el.querySelectorAll('img')).map(picture);
@@ -119,24 +123,23 @@ function read(el: HTMLElement, body: Part[], notes: Row['notes']) {
   } else throw unknown(el);
 }
 
-function row(el: HTMLElement): Row {
-  const body: Part[] = [];
-  const notes: Row['notes'] = [];
-  read(el, body, notes);
+function row(el: HTMLElement): Row[] {
+  const steps: Step[] = [{ body: [], notes: [] }];
+  read(el, steps);
+  const [{ body }] = steps;
   if (has(el, 'trio', 'duo') && body[0]?.type === 'pictures') body[0].across = true;
   const stop = el.dataset.at ?? el.dataset.stop;
   const lead = has(el, 'lead') || has(el.parentElement!, 'lead');
-  return {
+  return steps.map((step, i) => ({
     type: 'row',
-    ...(el.id && !isNote(el) ? { id: el.id } : {}),
+    ...(i === 0 && el.id && !isNote(el) ? { id: el.id } : {}),
     ...(lead ? { kind: 'lead' as const } : has(el, 'myth') ? { kind: 'myth' as const } : {}),
     ...(stop ? { at: { stop, ...(el.dataset.lab ? { label: el.dataset.lab } : {}) } } : {}),
-    body,
-    notes,
-  };
+    ...step,
+  }));
 }
 const rows = (els: HTMLElement[]) =>
-  els.map(row).filter((r) => r.body.length || r.notes.length) as [Row];
+  els.flatMap(row).filter((r) => r.body.length || r.notes.length) as [Row];
 
 // ---- Drawings ----
 type Rule = { selector: string; style: [string, string][]; weight: number };
@@ -204,6 +207,18 @@ function drawing(svg: Element, css: Rule[]) {
     if (!mark) continue;
     place.setAttribute('data-stop', mark);
     place.classList.add('stop');
+  }
+  // The spoken name of a mark holds the words that stand on it, its number included.
+  for (const mark of Array.from(svg.querySelectorAll('g[aria-label]'))) {
+    const label = mark.getAttribute('aria-label')!;
+    const texts = Array.from(mark.querySelectorAll('text'));
+    for (const text of texts.slice(1)) text.before(' ');
+    const words = texts.map(textOf).filter(Boolean);
+    if (!words.length || label.includes(words.join(' '))) continue;
+    const rest = label.replace(/^\d+\. /, '');
+    const name = words[words.length - 1];
+    const spoken = rest.includes(name) ? rest : name + '. ' + rest;
+    mark.setAttribute('aria-label', spoken.replace(name, words.join(' ')));
   }
   const all = Array.from(svg.querySelectorAll('*'));
   const styles = new Map(all.map((el) => [el, new Map<string, string>()]));
@@ -341,6 +356,12 @@ export function navOf(page: Document): LessonData['nav'] {
   });
 }
 
+/** The font for historic letters that the page carries inside itself. */
+export function fontOf(source: string) {
+  const found = source.match(/font-family:Davnia;src:url\(data:font\/woff2;base64,([^)]+)\)/)?.[1];
+  return found && Buffer.from(found, 'base64');
+}
+
 export function convertPage(source: string) {
   const page = parsePage(source);
   const main = page.querySelector('main') as HTMLElement;
@@ -383,9 +404,11 @@ export function convertPage(source: string) {
         out.push(side(child));
       } else if (child.matches('.beside') && child.querySelector(':scope > .fig')) {
         const [figure, text] = kids(child);
+        const [first, ...more] = row(figure);
+        if (more.length) throw unknown(figure);
         out.push({
           type: 'beside',
-          picture: { ...row(figure), ...(child.id ? { id: child.id } : {}) },
+          picture: { ...first, ...(child.id ? { id: child.id } : {}) },
           rows: rows(kids(text)),
         });
       } else if (child.matches('.tl, .line') || (el.id === 'dates' && child.matches('ol'))) {
@@ -444,10 +467,12 @@ export function convertPage(source: string) {
   const heading = main.querySelector('.cover h1')!;
   for (const br of Array.from(heading.querySelectorAll('br'))) br.replaceWith(' ');
   const label = textOf(main.querySelector('.cover .label'));
+  const font = fontOf(source);
   return {
     title: textOf(heading),
     ...(label ? { label } : {}),
     period: textOf(main.querySelector('.cover .period')),
+    ...(font ? { letters: true as const } : {}),
     ...(cover ? { cover } : {}),
     nav: navOf(page),
     sections: sections as LessonData['sections'],

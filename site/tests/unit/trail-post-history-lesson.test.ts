@@ -7,34 +7,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { convertPage } from '../../src/trail-post/history/convert';
-import { lessonSchema, validateLesson } from '../../src/trail-post/history/lesson';
+import { validateLesson } from '../../src/trail-post/history/lesson';
 import { compareWithApproved, differs } from '../../src/trail-post/history/proof';
-
-const page = `<!doctype html><html lang="uk"><head><style>
-:root{--red:#a00} .geo .dot{fill:var(--red)} .geo .on{fill:#000} @media(max-width:9px){.geo .dot{fill:#fff}}
-</style></head><body><header><nav><a href="#s1">Початок</a><a href="#map">План</a></nav></header><main>
-<div class="cover"><h1>Стіна<br>з написом</h1><p class="label">Урок</p><p class="period">Київ · 1018</p></div>
-<section id="s1"><h2>Напис</h2>
-<div class="row" id="p1" data-at="1" data-lab="Стіна"><p>На стіні є <a class="word" href="#w1">на́пис</a> і&nbsp;дата.</p>
-<aside class="note" id="n1"><span class="ref">1</span> <a href="https://example.org/?a=1&amp;b=2">Джерело</a></aside></div>
-<figure class="fig"><button type="button" class="photo"><img src="wall.jpg" width="900" height="600" alt="Стіна з літерами"></button><figcaption>Світлина</figcaption></figure>
-</section>
-<section id="map"><h2>План</h2><div><svg class="geo" viewBox="0 0 9 9"><g class="stop" data-stop="1"><circle class="dot" r="2"/><text>Вівтар</text></g></svg>
-<ol class="key"><li data-stop="1"><span class="n">1</span><strong class="nm">Стіна</strong><span class="tx">Тут напис.</span><a class="jump" href="#p1">До розповіді</a></li></ol></div></section>
-<section id="words"><h2>Слова</h2><dl><dt id="w1">на́пис</dt><dd>слова на стіні</dd></dl></section>
-</main><script>var a='x';</script></body></html>`;
+import { lessonFrom, page } from '../helpers/history-lesson';
 
 const OPENING =
   '<figure><img src="a.jpg" width="9" height="9" alt="А"><figcaption><a href="#gone">А</a></figcaption></figure><section id="s1">';
-const lessonFrom = (html: string) =>
-  lessonSchema.parse({
-    published: false,
-    approved: { page: 'draft.html', sha256: '0'.repeat(64) },
-    year: 1018,
-    era: 'pine',
-    ...convertPage(html),
-  });
 
 describe('import of a history lesson', () => {
   it('keeps words, stress marks, no-break spaces, notes, links and pictures', () => {
@@ -59,6 +37,20 @@ describe('import of a history lesson', () => {
     if (map.type !== 'map') throw new Error('Expected a map');
     expect(map.drawings[0]).toContain('fill="#a00"');
     expect(map.stops).toEqual([{ mark: '1', name: 'Стіна', html: 'Тут напис.', to: 'p1' }]);
+  });
+
+  it('says the words on a mark of the drawing, its number included', () => {
+    const map = (label: string) =>
+      page.replace(
+        '<text>Вівтар</text>',
+        '<g aria-label="' + label + '"><text>10</text><text>Вівтар</text></g>',
+      );
+    const spoken = (label: string) =>
+      JSON.stringify(lessonFrom(map(label))).match(/aria-label=\\"([^"]*)\\"/)?.[1];
+    expect(spoken('Вівтар')).toBe('10 Вівтар');
+    expect(JSON.stringify(lessonFrom(map('Вівтар')))).toContain('10</text> <text');
+    expect(spoken('10. Вівтар')).toBe('10 Вівтар');
+    expect(spoken('Наблизити: Вівтар')).toBe('Наблизити: 10 Вівтар');
   });
 
   it.each([
@@ -137,6 +129,7 @@ describe('a second import of the same lesson', () => {
         published: false,
         cover: { file: 'wall', borrowed: true },
       });
+      Object.assign(lesson, { when: '1018', place: ['Київ'] });
       lesson.cover.caption = 'Стіна';
       writeFileSync(saved, JSON.stringify(lesson));
       run();
