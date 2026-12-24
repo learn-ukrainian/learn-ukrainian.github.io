@@ -19,10 +19,10 @@ The film is «Стіни Софії говорять», 90 seconds, for the hist
 Claude Opus 5.6 was director and artist: the idea, the story in 14 scenes, every drawing, the choice of sounds, two rounds of corrections. GPT-6.3 Astra was builder and editor: the renderer, all movement, the cut, the sound mix,
 the subtitles. Gemini 4 Neon checked the Ukrainian and the facts. Every sentence is taken word for word from the lesson, one of them cut at a comma.
 
-One scene file holds sentences, times, pictures, camera, light and sound for both formats. One command renders it:
+One scene file holds sentences, times, pictures, camera, light and sound for both formats. One command renders one format; `--help` lists the other options, such as single pictures and contact sheets:
 
 ```bash
-node site/scripts/videos-way-2/render.mjs --help
+node site/scripts/videos-way-2/render.mjs --format wide --out /tmp/film
 ```
 
 Each sentence has a `voice` field, empty for now. A real speaker can be added there; no machine voice is used.
