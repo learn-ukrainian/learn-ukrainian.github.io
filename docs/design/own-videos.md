@@ -29,7 +29,7 @@ Saint Sophia came before Orsha because its pictures are stronger: light that wri
 | Claude Opus 5.6 | 1 h 50 min, waiting included | 24.0 M (23.4 M) | 163,000 |
 | Gemini 4 Neon | 8 min | 1.5 M (1.4 M) | 55,000 |
 
-Two rounds with Astra: 10 faults, then none. Gemini found 8: 6 fixed, 2 matters of taste kept. The worst was a bird drawn after the deed, although it is older. The builder found 5, among them letters in the wrong rows.
+Two rounds with Astra: 10 faults, then none. Gemini found 8: 6 fixed, 2 matters of taste kept. The worst was a bird drawn after the deed, although it is older. The builder found 5, among them letters in the wrong rows. The first review of the script found 4 weak places in it, all repaired.
 
 ## The voice: three honest ways
 
