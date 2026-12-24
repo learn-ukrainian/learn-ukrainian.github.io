@@ -24,12 +24,12 @@ const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
 const window = new Window();
 afterAll(() => window.happyDOM.abort());
 
-test('unpublished Roman Mstyslavych cannot leak through the series, page, export or image routes', () => {
-  expect(raw.published).toBe(false);
+test('the published life of Roman Mstyslavych cannot drop out of the series, page, export or image routes', () => {
+  expect(raw.published).toBe(true);
   expect(people.find((p) => p.n === raw.person)?.name).toContain('Роман Мстиславич');
-  expect(series.order).not.toContain(raw.person);
+  expect(series.order).toContain(raw.person);
   for (const paths of [getStaticPaths(), markdownPaths(), imagePaths()]) {
-    expect(paths.map((p) => p.params.person)).not.toContain(slug);
+    expect(paths.map((p) => p.params.person)).toContain(slug);
   }
 });
 
