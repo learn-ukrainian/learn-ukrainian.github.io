@@ -178,7 +178,7 @@ export async function buildEntrances({ lives = 410, events = 140 } = {}) {
       era: 'pine',
       title: TITLES[i % TITLES.length] + ' · проба ' + (i + 1),
       period: year < 0 ? -year + ' рік до н. е.' : year + ' рік',
-      when: whens[year < 0 ? i % 2 : i % 3](year),
+      ...(i % 4 ? { when: whens[year < 0 ? i % 2 : i % 3](year) } : {}),
       cover: { ...picture, width: 360, height: 240 },
       sections: [
         {

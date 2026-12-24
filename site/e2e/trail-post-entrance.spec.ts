@@ -53,9 +53,10 @@ const pages = [
 const lessons = () =>
   readdirSync(join(root, 'src/data/history/lessons')).map((slug) => ({
     href: '/hist/' + slug + '/',
+    when: '',
     ...(JSON.parse(
       readFileSync(join(root, 'src/data/history/lessons', slug, 'lesson.json'), 'utf8'),
-    ) as { year: number; when: string }),
+    ) as { year: number; when?: string }),
   }));
 
 /** The drawings that do not belong to the theme. Vite puts a hash behind the name. */
@@ -146,14 +147,14 @@ test('a reader finds a lesson by each year its date names (defect class: year_of
   await serve(page, baseURL);
   await page.goto('/hist/');
   const all = lessons();
-  const ancient = all.find(({ year }) => year < 0)!;
+  const ancient = all.find(({ when }) => /^близько/.test(when))!;
   const span = all.find(({ when }) => /^\d+–\d+$/.test(when))!;
   const centuries = all.find(({ when }) => /^[IVX]+ століття$/.test(when))!;
   const last = span.when.split('–')[1];
   for (const [query, { href }] of [
     [String(-ancient.year), ancient],
     [String(ancient.year), ancient],
-    [-ancient.year + ' року до н. е.', all.find(({ when }) => /^близько/.test(when))!],
+    [-ancient.year + ' року до н. е.', ancient],
     [String(span.year), span],
     [last, span],
     [span.when, span],
@@ -164,6 +165,42 @@ test('a reader finds a lesson by each year its date names (defect class: year_of
   }
   await page.getByRole('searchbox').fill('-' + last);
   await expect(page.locator(`.finder li:visible a[href="${span.href}"]`)).toHaveCount(0);
+});
+
+test('every era leads to its page and names stories of the other section (defect class: era_without_its_links)', async ({
+  page,
+  baseURL,
+}) => {
+  await serve(page, baseURL);
+  const read = async (path: string) => {
+    await page.goto(path);
+    return page.locator('section.era').evaluateAll((all) =>
+      all.map((era) => {
+        const links = (selector: string) =>
+          [...era.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
+        return {
+          id: era.id,
+          name: links('h2 a'),
+          own: links('.story a'),
+          other: links('.beside a'),
+        };
+      }),
+    );
+  };
+  const [lives, events] = [await read('/bio/'), await read('/hist/')];
+  expect(lives).toHaveLength(12);
+  lives.forEach((life, i) => {
+    const page = '/hist/era/' + life.id + '/';
+    for (const [here, there, address] of [
+      [life, events[i], /^\/hist\/test-/],
+      [events[i], life, /^\/bio\//],
+    ] as const) {
+      expect(here.name).toEqual([page]);
+      const stories = here.other.filter((link) => address.test(link));
+      expect(stories.length, page).toBe(Math.min(there.own.length, 3));
+      expect(here.other.filter((link) => !address.test(link) && link !== page)).toEqual([]);
+    }
+  });
 });
 
 test('the largest era shows all its people and events, stage by stage (defect class: story_lost_on_era_page)', async ({

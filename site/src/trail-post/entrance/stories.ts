@@ -30,17 +30,26 @@ export function placesByFrequency(names: string[]): string[] {
   return [...count].sort((a, b) => b[1] - a[1]).map(([name]) => name);
 }
 
-/** The last year that the words of a date name: «2013–2014», «XI–XIII століття», «близько 3800 року до н. е.». */
-export function lastYear(year: number, when = ''): number {
-  if (/тому/.test(when)) return year; // «15 000 років тому» names no year.
-  const named = [...when.matchAll(/\d{3,}|[IVX]+/g)].map(({ 0: word, index }) => {
-    const before = /до\s+н/.test(when.slice(index));
-    if (/\d/.test(word)) return before ? -Number(word) : Number(word);
-    const century = [...word].reduce((sum, letter, i) => {
-      const [value, next] = [letter, word[i + 1]].map((x) => ({ I: 1, V: 5, X: 10 })[x] ?? 0);
-      return value < next ? sum - value : sum + value;
-    }, 0);
-    return before ? -100 * (century - 1) - 1 : 100 * century;
+const ROMAN: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+const roman = (numeral: string) =>
+  [...numeral].reduce((sum, letter, i) => {
+    const value = ROMAN[letter];
+    return value < (ROMAN[numeral[i + 1]] ?? 0) ? sum - value : sum + value;
+  }, 0);
+
+/** The last year that the words of a date name: «2013–2014», «XI–XIII століття», «80–40 роки до н. е.». */
+export function lastYear(year: number, date: string): number {
+  if (/тому/.test(date)) return year; // «15 000 років тому» names no year.
+  // A number below 100 can be a day. It is a year when «рік» or «до н. е.» follows.
+  const numbers = date.matchAll(
+    /[IVXLC]+|\d{3,}|(?<!\d)\d{1,2}(?=(\s*[–-]\s*\d+)?\s*(р[оі]к|до\s+н))/g,
+  );
+  const named = [...numbers].map(({ 0: number, index }) => {
+    const rest = date.slice(index);
+    const before = /до\s+н/.test(rest);
+    if (/\d/.test(number)) return before ? -Number(number) : Number(number);
+    const length = /^[IVXLC]+(\s*[–-]\s*[IVXLC]+)?\s*тис/.test(rest) ? 1000 : 100;
+    return before ? -length * (roman(number) - 1) - 1 : length * roman(number);
   });
   return Math.max(year, ...named);
 }
@@ -76,7 +85,7 @@ export function loadStories(): Story[] {
     title: lesson.title,
     years: lesson.when ?? lesson.period,
     from: lesson.year,
-    to: lastYear(lesson.year, lesson.when),
+    to: lastYear(lesson.year, lesson.when ?? lesson.period),
     stage: stageOf(lesson.year),
     places: [
       ...new Set([

@@ -90,7 +90,11 @@ test.each([
   [-700, 'VII–IV століття до н. е.', -301],
   [-50, '50 рік до н. е. – II століття', 200],
   [-13000, '15 000 років тому', -13000],
-  [1240, undefined, 1240],
+  [2013, 'Київ · 21 листопада 2013 — 22 лютого 2014 року', 2014],
+  [-80, '80–40 роки до н. е.', -40],
+  [-44, '15 березня 44 року до н. е.', -44],
+  [-4000, 'XL століття до н. е.', -3901],
+  [-4000, 'IV–III тисячоліття до н. е.', -2001],
 ])(
   'the lesson of %i, «%s», lasts until %i (defect class: last_year_of_a_lesson_not_found)',
   (year, when, last) => expect(lastYear(year, when)).toBe(last),
@@ -150,6 +154,16 @@ test('the entrances link every published story once in the list and nothing else
     const own = stories.filter((s) => s.kind === kind).map((s) => s.href);
     expect(links('.finder li a').sort()).toEqual(own.sort());
     expect(document.querySelectorAll('section.era')).toHaveLength(12);
+    for (const era of eras) {
+      const here = stories.filter((s) => era.stages.some(({ id }) => id === s.stage));
+      const mine = here.filter((s) => s.kind === kind).length;
+      const beside = here.length - mine;
+      const count = (part: string) => document.querySelectorAll(`#${era.id} ${part}`).length;
+      expect(links(`#${era.id} h2 a`)).toEqual(here.length ? ['/hist/era/' + era.id + '/'] : []);
+      expect(count('.story a'), era.id).toBe(Math.min(mine, 6));
+      expect(count('.all'), era.id).toBe(mine > 6 ? 1 : 0);
+      expect(count('.beside a'), era.id).toBe(Math.min(beside, 4));
+    }
     const known = new Set(stories.map((s) => s.href));
     const used = new Set(
       stories.map(

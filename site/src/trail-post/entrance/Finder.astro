@@ -93,9 +93,10 @@ const parts = (story: Story) => {
       let place = '';
       const fits = words.every((word) => {
         // «3800» also finds a year before our era, «-3800» only that one.
-        const [, minus, year] = word.match(/^([-−–]?)(\d{3,})$/) ?? [];
-        if (year)
-          return (minus ? [-year] : [Number(year), -year]).some((y) => from <= y && y <= to);
+        const [, minus, year] = word.match(/^([-−–]?)(\d+)$/) ?? [];
+        if (year && (minus ? [-year] : [Number(year), -year]).some((y) => from <= y && y <= to))
+          return true;
+        if (year?.length > 2) return false;
         if (title.includes(word) || years.includes(word) || era.includes(word)) return true;
         const match = places.find((name) => plain(name).includes(word));
         if (match) place = match;
