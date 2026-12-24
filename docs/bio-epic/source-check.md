@@ -64,8 +64,11 @@ fault and how it was settled, and a short fingerprint of every compared sentence
   its caption says beyond the words of its source, to which paragraph a line of the timeline leads, whole paragraphs or list items that
   changed their order, and whether something important is missing.
 
-Pages published by 16:00 UTC on 2026-12-24 need one whole reading, later pages two. The records of the earlier
-pages follow; until then `source:status` lists each of them as still to come.
+Pages published by 16:00 UTC on 2026-12-24 need one whole reading, later pages two. In the records of the pages from
+before the check, the first reading has no list of faults: `settled_in` is the pull request that settled them, and
+`named`, where it stands, counts them. Seven lives still wait for their record, because the model that read them had
+also written a part of them. A checker from another company reads them after 26 December 2026; until then
+`source:status` lists them as still to come.
 
 ## The order for the checker
 

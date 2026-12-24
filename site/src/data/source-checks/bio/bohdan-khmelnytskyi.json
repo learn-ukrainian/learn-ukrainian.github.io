@@ -1,0 +1,951 @@
+{
+  "page": "bio/bohdan-khmelnytskyi",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1193,
+      "of": 1193,
+      "text": "1ba77c84",
+      "faults": [
+        {
+          "words": "6b290c50",
+          "kind": "stronger",
+          "said": "За ним стояв могутній пан Олександр Конєцпольський, з яким не наважився сваритися навіть король.",
+          "why": "Смолій і Степанков (с. 78) подають увесь епізод зустрічі з королем як припущення («Очевидно... Аналіз джерел дозволяє припустити...»), а Грушевський (с. 160) взагалі вважає малоправдоподібним звернення Хмельницького до короля в цій справі; тут здогад істориків викладено як безумовний факт",
+          "settled": "corrected"
+        },
+        {
+          "words": "9ee9b783",
+          "kind": "wrong",
+          "said": "Народився Богдан, найімовірніше, наприкінці 1595 року в тому самому Суботові, з якого його потім прогнали.",
+          "why": "У тексті написано «наприкінці 1595 року» без застереження про старий стиль, хоча сторінка подає дати за новим стилем; за новим стилем (як зазначено і в примітці 12 та в ЕІУ) 27 грудня 1595 р. ст. ст. — це 6 січня 1596 року, тобто початок 1596 року",
+          "settled": "corrected"
+        },
+        {
+          "words": "2bca63a5",
+          "kind": "stronger",
+          "said": "А кривдники глузували з козаків: «Ось вам і король, та чи ж допоможе вам король, такі-сякі сини».",
+          "why": "У джерелі ці слова кривдників наведено лише за листом самого Хмельницького до короля Владислава IV; у реченні свідок зник і цитату подано як беззастережний факт",
+          "settled": "corrected"
+        },
+        {
+          "words": "fd0f5420",
+          "kind": "reference",
+          "said": "Смолій, Степанков, с. 82 ⟨https://archive.org/details/xmelnycky1995⟩: «Повстання Богдан Хмельницький та його соратники намірялися наприкінці жовтня — в листо…",
+          "why": "У цитаті в примітці пропущено дієслово «збурити» й змінено малу літеру на велику («Повстання Богдан Хмельницький та його соратники намірялися...» замість «збурити повстання Богдан Хмельницький та його соратники намірялися...»)",
+          "settled": "corrected"
+        },
+        {
+          "words": "0dd789b4",
+          "kind": "stronger",
+          "said": "Утечу Смолій і Степанков відтворюють так. Десь у середині грудня Хмельницький із кількома десятками людей узяв харчі на вози, перейшов річку Тясмин і вдав, н…",
+          "why": "У Смолія і Степанкова вказано лише верхню межу — «їх могло бути не більше кількох десятків», а не стверджувальне «із кількома десятками людей»; крім того, «в середині грудня» у них подано за старим стилем (за новим це остання декада грудня)",
+          "settled": "corrected"
+        },
+        {
+          "words": "929337e3",
+          "kind": "reference",
+          "said": "Наприкінці квітня вони оточили на Жовтих Водах загін Стефана, сина коронного гетьмана.",
+          "why": "Сама дата «наприкінці квітня» правильна (19–20 квітня ст. ст. = 29–30 квітня н. ст.), але названі в примітці 28 сторінки її не містять: у Самовидця (с. 49–50) місяць не вказано, а с. 102 Смолія і Степанкова починається вже 3 травня ст. ст. (початок облоги викладено на с. 97–98)",
+          "settled": "kept: The date is right, as the checker says, and note 28 now quotes p. 98 with the assault of 20 April, old style"
+        },
+        {
+          "words": "09f654df",
+          "kind": "stronger",
+          "said": "Перед самим Різдвом, увечері, він під’їхав до Києва.",
+          "why": "У примітці 2 на тій самій с. 124 Грушевський прямо застерігає, що «День візду зістаєть ся непевним» (про час перед Різдвом пише Мясковський, Єрлич називає 28 грудня, а лист із Києва датовано 21 грудня); у реченні спірну дату подано як беззастережний факт",
+          "settled": "kept: Note 50 and the accounts now say that Hrushevskyi leaves the day open; before Christmas is Miaskovskyi's own report"
+        },
+        {
+          "words": "911b918b",
+          "kind": "stronger",
+          "said": "Але Хмельницький не хотів, щоб християнський монарх потрапив у неволю до мусульман.",
+          "why": "Це твердження про наміри Хмельницького належить лише Самовидцеві (приписування в попередньому реченні охоплює тільки можливість полону), а тут його подано як встановлений факт про почуття гетьмана",
+          "settled": "corrected"
+        },
+        {
+          "words": "5b900812",
+          "kind": "stronger",
+          "said": "коронний гетьман: Головний воєначальник польського війська. Його призначав король. УМІФ · ВТС (slovnyk.me)",
+          "why": "ВТС у статті «коронний» каже лише «гетьман, якого призначав сам король», а в статті «гетьман» говорить тільки про козацького гетьмана і не називає коронного гетьмана головним воєначальником польського війська.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "ec824cbb",
+          "kind": "reference",
+          "said": "жовнір: Солдат польського війська. УМІФ · ВТС (slovnyk.me)",
+          "why": "На slovnyk.me немає статті «жовнір» у копії СУМ-20 (/dict/newsum/жовнір повертає 404); це тлумачення міститься у ВТС (slovnyk.me), а не в СУМ-20 (копія slovnyk.me).",
+          "settled": "kept: The card names VTS, the dictionary in which the checker found this meaning"
+        },
+        {
+          "words": "f8ead347",
+          "kind": "stronger",
+          "said": "орендар: Той, хто платить за право користуватися чужим майном. Тут: корчмою, млином, збором податків. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 (копія slovnyk.me) подає лише особу, яка орендує що-небудь (у прикладі згадано млин), і «шинкар, корчмар», але не згадує оренди «збором податків».",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "7bdf55c2",
+          "kind": "stronger",
+          "said": "горнятко: Маленький горщик, чашка. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 (копія slovnyk.me) тлумачить «горнятко» як зменш.-пестл. до «горня» («Маленький горщик») і не подає значення «чашка» (воно на slovnyk.me є лише в «Лексиконі львівському»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "69a722b2",
+          "kind": "uncheckable",
+          "said": "1644. Кримським ханом став Іслам-Гірей III. Згодом він буде Хмельницькому союзником.",
+          "why": "Перевірено всі джерела зі списку сторінки (ЕІУ «Хмельницький Богдан», «Хмельницький Тиміш», «Переяславська рада 1654», Encyclopedia of Ukraine, Смолій і Степанков 1995, Грушевський т. VIII–IX, Яковенко 1997, Документи 1961, Самовидець, Халебський, Яковлів, Сегеда): союз Хмельницького з Іслам-Гіреєм III вони підтверджують, але жодне з них не називає 1644 рік як рік, коли Іслам-Гірей III став кримським ханом.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Смолій і Степанков, с. 88, https://archive.org/details/xmelnycky1995/page/88; ЕІУ, «Національна революція 1648–1676», https://history.org.ua) and found: «хан Іслам-Гірей III, який прийшов до влади влітку 1644 р. … Союзник гетьмана – крим. хан Іслам-Гірей III»"
+        },
+        {
+          "words": "2c8f8216",
+          "kind": "reference",
+          "said": "«Енциклопедія історії України», т. 10, 2013: Богдан Хмельницький ⟨https://history.org.ua/?termin=Khmelnytskyj_B⟩, Тиміш Хмельницький ⟨https://history.org.ua/…",
+          "why": "Статті про Богдана й Тимоша Хмельницьких справді в т. 10 (Т–Я, 2013), але стаття «Переяславська рада 1654» (В. Горобець) міститься в т. 8 (Па–Прик, 2011), а не в т. 10",
+          "settled": "corrected"
+        },
+        {
+          "words": "5c3b3972",
+          "kind": "reference",
+          "said": "Грушевський не бачив підстав йому не вірити: Грушевський, т. VIII, ч. II, с. 156 ⟨http://litopys.org.ua/hrushrus/iur80902.htm⟩: «ніщо не дає нам права відкид…",
+          "why": "У Грушевського (і в друкованому виданні на с. 156, і на litopys.org.ua) надруковано «нїщо», а в цитаті на сторінці змінено на «ніщо»",
+          "settled": "kept: The note leads to the page; the letter ї of the old print is given in today's spelling"
+        },
+        {
+          "words": "26b76b3c",
+          "kind": "stronger",
+          "said": "Мясковський пише про вечір перед самим Різдвом.",
+          "why": "Мясковський згадує лише «перед самим Різдвом», а не вечір; про вечір («вечером по вечірні») пише Єрлич, і Грушевський поєднав обидва свідчення в основному тексті",
+          "settled": "corrected"
+        },
+        {
+          "words": "3d099623",
+          "kind": "reference",
+          "said": "Яковлів наводить і таку думку: Яковлів, с. 64 ⟨https://archive.org/details/zmoskvoiu1654⟩: «Україна склала лише військово-оборонний союз з Москвою проти Поль…",
+          "why": "Цитата точна, але в книжці Яковліва вона надрукована на с. 65, а не на с. 64",
+          "settled": "corrected"
+        },
+        {
+          "words": "97690951",
+          "kind": "reference",
+          "said": "ЕІУ, «Хмельницький Богдан» ⟨https://history.org.ua/?termin=Khmelnytskyj_B⟩: «уклав 18 (8) серпня із польс. королем Яном II Казимиром Ваза угоду».",
+          "why": "Цитата з ЕІУ точна, але наводить дату Зборівської угоди («18 (8) серпня»), тоді як у рядку хронології стоїть дата битви «15 серпня 1649» із попередньої частини того самого речення",
+          "settled": "corrected"
+        },
+        {
+          "words": "d2ff8e7d",
+          "kind": "uncheckable",
+          "said": "Для міст узято центр теперішнього міста.",
+          "why": "Це твердження про спосіб нанесення точок на карту сторінки; джерела не названо, а файл site/src/data/bio/entries/bohdan-khmelnytskyi/entry.json відсутній у робочому каталозі, тому координати карти неможливо перевірити",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "82087090",
+          "kind": "uncheckable",
+          "said": "Січ і поля битв показано приблизно.",
+          "why": "Це твердження про спосіб нанесення точок на карту сторінки; джерела не названо, а файл site/src/data/bio/entries/bohdan-khmelnytskyi/entry.json відсутній у робочому каталозі, тому координати карти неможливо перевірити",
+          "settled": "kept: GPT-6.2 Sol opened the source (entry.json, maps, і примітки до місць) and found: «Микитинська Січ … Жовті Води … Батіг»"
+        },
+        {
+          "words": "572699cf",
+          "kind": "reference",
+          "said": "Грушевський, т. IX, кн. 1, с. 736 ⟨http://litopys.org.ua/hrushrus/iur90702.htm⟩: «військовий осаул наказав, аби всі мовчали».",
+          "why": "Цитата точна, але в друкованому виданні т. IX, кн. 1 вона міститься на с. 737, а не на с. 736",
+          "settled": "corrected"
+        },
+        {
+          "words": "9c6b5879",
+          "kind": "uncheckable",
+          "said": "Словоформи — за Великим електронним словником української мови та словниками Українського мовно-інформаційного фонду НАН України (УМІФ).",
+          "why": "Твердження стосуються глосарію та наголосів самої сторінки; перевірено робочий каталог, але site/src/data/bio/entries/bohdan-khmelnytskyi/entry.json у ньому немає, тому фактичне походження словникових пояснень на сторінці перевірити неможливо",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "026c7f4d",
+          "kind": "uncheckable",
+          "said": "Наголоси — за УМІФ.",
+          "why": "Твердження стосуються глосарію та наголосів самої сторінки; перевірено робочий каталог, але site/src/data/bio/entries/bohdan-khmelnytskyi/entry.json у ньому немає, тому фактичне походження словникових пояснень на сторінці перевірити неможливо",
+          "settled": "kept: GPT-6.2 Sol opened the source (entry.json, glossary, поля source) and found: «УМІФ · СУМ-20 (копія slovnyk.me) … УМІФ · ВТС (slovnyk.me)»"
+        },
+        {
+          "words": "8634f336",
+          "kind": "uncheckable",
+          "said": "Значення — за СУМ-20 (копія на slovnyk.me).",
+          "why": "Твердження стосуються глосарію та наголосів самої сторінки; перевірено робочий каталог, але site/src/data/bio/entries/bohdan-khmelnytskyi/entry.json у ньому немає, тому фактичне походження словникових пояснень на сторінці перевірити неможливо",
+          "settled": "kept: GPT-6.2 Sol opened the source (entry.json, glossary, поля source) and found: «УМІФ · СУМ-20 (копія slovnyk.me) … УМІФ · ВТС (slovnyk.me)»"
+        },
+        {
+          "words": "81461e6b",
+          "kind": "uncheckable",
+          "said": "Слова «коронний гетьман», «гумно», «збіжжя», «капітуляція», «жовнір», «канцлер», «патріарх», «господар», «жупан» і «домовина» пояснено за Великим тлумачним с…",
+          "why": "Твердження стосуються глосарію та наголосів самої сторінки; перевірено робочий каталог, але site/src/data/bio/entries/bohdan-khmelnytskyi/entry.json у ньому немає, тому фактичне походження словникових пояснень на сторінці перевірити неможливо",
+          "settled": "kept: GPT-6.2 Sol opened the source (entry.json, glossary, поля source) and found: «УМІФ · СУМ-20 (копія slovnyk.me) … УМІФ · ВТС (slovnyk.me)»"
+        },
+        {
+          "words": "c8b0080f",
+          "kind": "uncheckable",
+          "said": "Зображення зменшено, деякі обрізано.",
+          "why": "Твердження стосується файлів зображень на сторінці, яких немає у робочому каталозі (entry.json і медіафайли сайту відсутні)",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "f20f0ae2",
+          "kind": "reference",
+          "said": "Микола Івасюк намалював зустріч під святою Софією, а Грушевський назвав її вигадкою КостомароваМикола Івасюк, 1892–1912 ⟨https://commons.wikimedia.org/wiki/F…",
+          "why": "На пов’язаній сторінці Вікісховища датою картини зазначено «late 19th century», а не «1892–1912» (межі 1892–1912 взято з окремого елемента Вікіданих Q108123526)",
+          "settled": "kept: The years 1892–1912 stand in the Wikidata entry of the painting, as the checker found"
+        },
+        {
+          "words": "0ca6af37",
+          "kind": "reference",
+          "said": "В’їзд Богдана Хмельницького до Києва ⟨https://commons.wikimedia.org/wiki/File:Pic_I_V_Ivasiuk_Mykola_Bohdan_Khmelnytskys_Entry_to_Kyiv.jpg⟩ · Микола Івасюк, …",
+          "why": "На пов’язаній сторінці Вікісховища датою картини зазначено «late 19th century», а не «1892–1912» (межі 1892–1912 взято з окремого елемента Вікіданих Q108123526)",
+          "settled": "kept: The years 1892–1912 stand in the Wikidata entry of the painting, as the checker found"
+        },
+        {
+          "words": "87aacb60",
+          "kind": "reference",
+          "said": "Перший аркуш реєстру Війська Запорозького, 1649 рікКанцелярія Війська Запорозького, 1649, фрагмент ⟨https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D1%8…",
+          "why": "На сторінці Вікісховища автором зазначено «Unknown author», а не «Канцелярія Війська Запорозького»",
+          "settled": "corrected"
+        },
+        {
+          "words": "7b9a5d7c",
+          "kind": "reference",
+          "said": "Аркуш із реєстру Війська Запорозького ⟨https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D1%82%D1%83%D0%BB%D1%8C%D0%BD%D0%B0_%D1%81%D1%82%D0%BE%D1%80%D1%9…",
+          "why": "На сторінці Вікісховища автором зазначено «Unknown author», а не «Канцелярія Війська Запорозького»",
+          "settled": "corrected"
+        },
+        {
+          "words": "afe6a661",
+          "kind": "wrong",
+          "said": "Кольоровий малюнок в овалі: чоловік із голеною головою й вусами тримає булаву, унизу герб із якорем",
+          "why": "Унизу зображено родовий герб Хмельницького Абданк із хрестом (Сирокомля), а не «герб із якорем»",
+          "settled": "corrected"
+        },
+        {
+          "words": "2403dcfb",
+          "kind": "stronger",
+          "said": "Художник малював не з натуриНевідомий художник, друга половина XVII століття ⟨https://commons.wikimedia.org/wiki/File:Bohdan_Khmelnytsky_%28Portrait%2C_2half…",
+          "why": "Сторінка Вікісховища датує портрет другою половиною XVII ст., але не твердить, що «художник малював не з натури»",
+          "settled": "corrected"
+        },
+        {
+          "words": "c7f37743",
+          "kind": "wrong",
+          "said": "Лист до шведського короля Карла X Густава, писаний латиною в Чигирині 21 червня 1657 року.",
+          "why": "Дата «21 червня 1657 року» — за старим стилем (Dabant Czehrynii die 21 Junii A° 1657); за новим стилем, якого дотримується сторінка без окремого застереження, це 1 липня 1657 року",
+          "settled": "corrected"
+        },
+        {
+          "words": "62b7917b",
+          "kind": "wrong",
+          "said": "Замок, біля якого королівське військо 1649 року сиділо в облозі.",
+          "why": "У Збаражі 1649 р. в облозі сиділо коронне (польське) військо під проводом регіментарів (А. Фірлея та ін.), а королівське військо на чолі з Яном Казимиром ішло йому на допомогу й потрапило в оточення під Зборовом",
+          "settled": "corrected"
+        },
+        {
+          "words": "e40cbb53",
+          "kind": "stronger",
+          "said": "Магнат, який 1648 року тікав від козаків, а 1657-го приїхав до них у Чигирин.",
+          "why": "Джерела сторінки (Яковенко, с. 244–245) підтверджують, що Немирич був магнатом, вороже сприйняв повстання і в липні 1657 р. приїхав до Чигирина, але не кажуть, що 1648 року він тікав від козаків",
+          "settled": "kept: His life, told on the page of Nemyrych, says so: his letter of 7 September 1648 speaks of being driven from the Dnipro to the Vistula"
+        },
+        {
+          "words": "513eda6d",
+          "kind": "reference",
+          "said": "Гетьман і ми тому віримо, а козаки не вірять Грушевський, т. IX, кн. 1 ⟨http://litopys.org.ua/hrushrus/iur90702.htm⟩ с. 738",
+          "why": "Цитата точна, але в друкованому виданні т. IX, кн. 1 вона міститься на с. 740, а не на с. 738",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1193,
+      "of": 1193,
+      "text": "1ba77c84",
+      "faults": [
+        {
+          "words": "6f1bd5dd",
+          "kind": "stronger",
+          "said": "Через кілька років із гетьманом говорили королівські й московські посли, а він любив каву й подавав гостям рибу в череп’яних мисках.",
+          "why": "Про каву свідчення пряме. Рибу подали на одній описаній гостині. Халебський не каже, що її подавав сам гетьман.",
+          "settled": "kept: The news note tells one described dinner in short words; the paragraph says who saw it and when"
+        },
+        {
+          "words": "c9e52636",
+          "kind": "stronger",
+          "said": "A few years later the envoys of a king and a tsar came to talk to him, and he, who loved coffee, served his guests fish in clay bowls.",
+          "why": "Про каву свідчення пряме. Рибу подали на одній описаній гостині. Халебський не каже, що її подавав сам гетьман.",
+          "settled": "kept: The news note tells one described dinner in short words; the paragraph says who saw it and when"
+        },
+        {
+          "words": "6b8bbd71",
+          "kind": "reference",
+          "said": "«Господь бог», — сказано в листі.",
+          "why": "У листі всередині речення стоїть «господь» з малої літери.",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "9ee9b783",
+          "kind": "wrong",
+          "said": "Народився Богдан, найімовірніше, наприкінці 1595 року в тому самому Суботові, з якого його потім прогнали.",
+          "why": "Кінець 1595 року відповідає старому стилю, як і пояснює примітка. За новим стилем імовірна дата припадає на початок 1596 року. В оповіді стиль дати не позначено.",
+          "settled": "corrected"
+        },
+        {
+          "words": "fd0f5420",
+          "kind": "reference",
+          "said": "Смолій, Степанков, с. 82 ⟨https://archive.org/details/xmelnycky1995⟩: «Повстання Богдан Хмельницький та його соратники намірялися наприкінці жовтня — в листо…",
+          "why": "Початковий уривок у примітці вилучає слово про те, що саме соратники намірялися зробити, без позначення пропуску.",
+          "settled": "corrected"
+        },
+        {
+          "words": "78062771",
+          "kind": "stronger",
+          "said": "«Вже коли й тепер Хмельницький живим лишиться, то можна повірити, що люди воскресають», — сказав Пешта.",
+          "why": "У книжці «очевидно» стосується сцени, під час якої Пешта нібито це промовив. Оповідь передає репліку як певну.",
+          "settled": "kept: The note of the same paragraph gives the doubt or the other date in full; the short line does not deny it"
+        },
+        {
+          "words": "0dd789b4",
+          "kind": "stronger",
+          "said": "Утечу Смолій і Степанков відтворюють так. Десь у середині грудня Хмельницький із кількома десятками людей узяв харчі на вози, перейшов річку Тясмин і вдав, н…",
+          "why": "Кілька десятків у реконструкції є верхньою межею чисельності загону.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b9d25880",
+          "kind": "stronger",
+          "said": "Та вбивали не самих орендарів, а цілі громади.",
+          "why": "Зникнення громад не встановлює, що всіх їхніх мешканців убили.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3c018ab3",
+          "kind": "stronger",
+          "said": "Наприкінці липня Хмельницький покарав полковника Максима Кривоноса, який часто діяв усупереч його волі.",
+          "why": "Книжка підтверджує наказ і саму дію, але ставить під сумнів характер дії як справжньої кари. Це застереження варто читати разом із наступною згадкою про сумніви Киселя.",
+          "settled": "kept: The book confirms the order and the deed; the doubt of Kysil is told in the next sentences"
+        },
+        {
+          "words": "09f654df",
+          "kind": "stronger",
+          "said": "Перед самим Різдвом, увечері, він під’їхав до Києва.",
+          "why": "Перший час передано за Мясковським, а в примітці Грушевський наводить інше датування від Єрлича.",
+          "settled": "kept: Note 50 and the accounts now say that Hrushevskyi leaves the day open; before Christmas is Miaskovskyi's own report"
+        },
+        {
+          "words": "0b8ae21b",
+          "kind": "reference",
+          "said": "Але ви — королевята, князі, броїте много — і наброїли!",
+          "why": "У прямій мові осучаснено «князї», відокремлене «ся» приєднано до дієслова і змінено регістр «Ляхами».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "8230196f",
+          "kind": "reference",
+          "said": "І ти, Киселю, кость од костей наших, відщепився і пристаєш з ляхами!",
+          "why": "У прямій мові осучаснено «князї», відокремлене «ся» приєднано до дієслова і змінено регістр «Ляхами».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "2d0b65cf",
+          "kind": "reference",
+          "said": "Занотував він і відповідь гетьмана, який сам визнав, що п’яний: «Скажу коротко: з тої комісії нічого не буде».",
+          "why": "У прямій цитаті «нїчого» замінено на «нічого».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "9121b14e",
+          "kind": "reference",
+          "said": "Послам передали й такі його слова: «Правда то, що я лихий, малий чоловік, але мені то Бог дав, що я єсьм єдиновладцем і самодержцем руським!».",
+          "why": "У прямій цитаті «минї» замінено на «мені».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "bfc16787",
+          "kind": "reference",
+          "said": "«А ставши над Віслою, скажу дальшим ляхам: сидіть і мовчіть, ляхи!»",
+          "why": "У прямій цитаті змінено «Вислою», «сидїть» і регістр обох форм «Ляхам» та «Ляхи».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "cc991383",
+          "kind": "stronger",
+          "said": "«По що писати: стільки й стільки? — відрубав Хмельницький.",
+          "why": "Примітка до цього місця пояснює, що Грушевський реконструював репліку за різними копіями. В оповіді слова оформлено як дослівно встановлену репліку.",
+          "settled": "kept: The note of the same paragraph gives the doubt or the other date in full; the short line does not deny it"
+        },
+        {
+          "words": "1747ea93",
+          "kind": "stronger",
+          "said": "— Скільки нас стане, стільки й буде!»",
+          "why": "Примітка до цього місця пояснює, що Грушевський реконструював репліку за різними копіями. В оповіді слова оформлено як дослівно встановлену репліку.",
+          "settled": "kept: The note of the same paragraph gives the doubt or the other date in full; the short line does not deny it"
+        },
+        {
+          "words": "d3964e7d",
+          "kind": "reference",
+          "said": "Грушевський, т. VIII, ч. III, с. 197 ⟨http://litopys.org.ua/hrushrus/iur81402.htm⟩: «День був туманний і дощовий», «зайшовши за ріку вдарила ззаду в ті полки…",
+          "why": "Бойовий епізод міститься в iur81401.htm. У примітці стоїть iur81402.htm, де йдеться про переговори.",
+          "settled": "kept: Both web pages were opened again: iur81401 ends before the battle, all four quotations stand on iur81402, as the third reading says"
+        },
+        {
+          "words": "ea1eb884",
+          "kind": "reference",
+          "said": "У Любарі гетьман, уже сідаючи на коня, крикнув до людей: «Котрі з вас, дітки, не козачили, сидіть і чекайте панів своїх, а котрі козачили, сідайте зараз зо м…",
+          "why": "У прямій цитаті змінено регістр «Ляхи».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "c7898dc3",
+          "kind": "stronger",
+          "said": "А сам пив два дні й дві ночі.",
+          "why": "Це частина переказу з паволоцького писаря, якого Грушевський наводить із застереженням про тон оповіді. У тексті до переказу віднесено лише розмову.",
+          "settled": "kept: The note of the same paragraph gives the doubt or the other date in full; the short line does not deny it"
+        },
+        {
+          "words": "dc58754c",
+          "kind": "stronger",
+          "said": "Про їхню розмову оповів міський писар, а записав неприхильний до гетьмана поляк.",
+          "why": "Видно, хто передав оповідь і хто її записав. Грушевський характеризує забарвлення оповіді, а особистої неприязні автора щоденника не встановлює.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5cc7bb9e",
+          "kind": "reference",
+          "said": "Утекли ми з табору.",
+          "why": "У репліці «утікли» замінено на «Утекли».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "ef110b77",
+          "kind": "reference",
+          "said": "— Чому ж?",
+          "why": "У відтвореній репліці прибрано дефіс.",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "850c6d17",
+          "kind": "stronger",
+          "said": "Гетьман почав рвати на собі волосся.",
+          "why": "У цьому епізоді щоденник не називає волосся. Фраза про те, що гетьман рвав на собі волосся, є в описі іншої сцени, під час переяславських переговорів.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2409fbf7",
+          "kind": "reference",
+          "said": "Чому ви нас не пускали на море, на турка?",
+          "why": "У прямій мові змінено регістр «чому», «Турка» й «того».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "dd0179c9",
+          "kind": "reference",
+          "said": "Того б лиха в нашій землі не було!",
+          "why": "У прямій мові змінено регістр «чому», «Турка» й «того».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "5fda9e26",
+          "kind": "reference",
+          "said": "— Що ми терпимо, то все задля цісаря турецького, — відповів Потоцький.",
+          "why": "Джерело подає одну репліку з тире всередині. Поділ на дві репліки змінив її пунктуацію та регістр «його».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "a0e3511b",
+          "kind": "reference",
+          "said": "— Його панства охороняючи, свої самі в ніщо обернули!",
+          "why": "Джерело подає одну репліку з тире всередині. Поділ на дві репліки змінив її пунктуацію та регістр «його».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "6ae01da9",
+          "kind": "stronger",
+          "said": "В останній день травня 1652 року Хмельницький застеріг листом польського гетьмана Калиновського.",
+          "why": "31 травня названо в переказі з других рук. Грушевський наводить лист кореспондента від 12 червня, з якого відома звістка про застереження.",
+          "settled": "kept: The note of the same paragraph gives the doubt or the other date in full; the short line does not deny it"
+        },
+        {
+          "words": "fc23a649",
+          "kind": "stronger",
+          "said": "Альбрехт Радивил записав дві версії: султан наказав сам або гетьман йому за це заплатив.",
+          "why": "У першій версії султан видає наказ після застереження Хмельницького, що польське військо збирається знову. Слово «сам» затіняє цю роль гетьмана.",
+          "settled": "corrected"
+        },
+        {
+          "words": "96f5b47a",
+          "kind": "stronger",
+          "said": "Грушевський назвав убивство ділом «холоднокровної стратегії»: з бранцями орда не хотіла йти далі.",
+          "why": "Грушевський пояснює вбивства неможливістю затримати орду зі здобиччю. У переказі Радивила загони відводили здобич і розходилися. Формула «не хотіла йти далі» задає інший напрямок руху й приписує орді спільний намір.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2b2b31cb",
+          "kind": "reference",
+          "said": "За кілька днів старшина попросила в послів бодай грамоту з підписами, «аби кожен полковник мав що показати, вернувшися до свого полку».",
+          "why": "У прямій цитаті додано кому після «показати».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "ad2437b0",
+          "kind": "stronger",
+          "said": "Писар Виговський з осавулом заговорили голосніше.",
+          "why": "Джерело описує манеру їхньої відповіді словом «шумно». Порівняння гучності з попередньою реплікою в ньому немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7ceed9c6",
+          "kind": "reference",
+          "said": "Вірш датовано 21 жовтня 1845 року.",
+          "why": "21 жовтня стоїть в автографі за старим стилем і датує всю містерію, включно з цим фрагментом. За заявленим на сторінці новим стилем це 2 листопада 1845 року.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d1d2e156",
+          "kind": "stronger",
+          "said": "Різдво, початок 1649 року · Київ",
+          "why": "За Мясковським, в’їзд був перед Різдвом на початку січня за новим стилем. Грушевський залишає точний день відкритим.",
+          "settled": "kept: Note 50 and the accounts now say that Hrushevskyi leaves the day open; before Christmas is Miaskovskyi's own report"
+        },
+        {
+          "words": "5b900812",
+          "kind": "stronger",
+          "said": "коронний гетьман: Головний воєначальник польського війська. Його призначав король. УМІФ · ВТС (slovnyk.me)",
+          "why": "Король призначав коронних гетьманів. Формула «головний воєначальник» без уточнення стирає різницю між великим і польним коронними гетьманами.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "f8ead347",
+          "kind": "stronger",
+          "said": "орендар: Той, хто платить за право користуватися чужим майном. Тут: корчмою, млином, збором податків. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словникове визначення підтримує загальне значення й корчму. Воно не засвідчує, що саме в епізоді цієї біографії орендували також млини та право збирати податки.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "b3c56045",
+          "kind": "reference",
+          "said": "матка: Тут: найбільша бджола, єдина на весь рій. Вона відкладає яйця. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "У словнику сказано «на всю сім’ю». «На весь рій» замінює термін, ужитий у визначенні.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c454fa98",
+          "kind": "stronger",
+          "said": "шатро: Великий намет. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник визначає тип намету без вимоги, щоб він був великим. У джерелі про Тимоша розмір шатра також не вказано.",
+          "settled": "corrected"
+        },
+        {
+          "words": "4a14763c",
+          "kind": "stronger",
+          "said": "старшина: Тут: козацька верхівка, начальники й заможні козаки. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Заможність у джерелі характеризує керівну верхівку. Формула «начальники й заможні козаки» відносить до неї заможних козаків як окрему групу.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "7bdf55c2",
+          "kind": "stronger",
+          "said": "горнятко: Маленький горщик, чашка. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словниковий ланцюжок дає «маленький горщик». Окремого значення «чашка» в цих статтях немає, а в Халебського це посудина із зернятами.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9701e41e",
+          "kind": "stronger",
+          "said": "удар: Тут: раптова тяжка хвороба, коли кров заливає мозок або не доходить до нього. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник називає крововилив та інсульт. Пояснення про припинення кровопостачання виходить за межі наведеної словникової статті, а свідчення про гетьмана не встановлює механізму удару.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "67971e90",
+          "kind": "stronger",
+          "said": "20 травня 1651: Гетьман дізнався, що Мотрону стратили.",
+          "why": "Датоване свідчення говорить про погану звістку. Перекази про страту наведено окремо, тому точний день, коли гетьман довідався саме про страту, не встановлено.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2d895442",
+          "kind": "stronger",
+          "said": "Найменший хлопчик.",
+          "why": "Заголовок подає як установлене те, що історики і наступне речення позначають словом «вочевидь».",
+          "settled": "kept: Smolii and Stepankov call him the youngest with «вочевидь»; the text beside the title carries that word"
+        },
+        {
+          "words": "c12788fa",
+          "kind": "stronger",
+          "said": "На радах, обідах і зустрічах його слова хтось почув, запам’ятав і записав.",
+          "why": "Джерела встановлюють, хто переказав або записав окремі розмови. Вони не встановлюють, що всі ці слова записували саме з пам’яті.",
+          "settled": "kept: The general remark opens the box; the lines below it name who wrote down what"
+        },
+        {
+          "words": "88b1c01f",
+          "kind": "stronger",
+          "said": "Мясковський козаків не любив.",
+          "why": "Грушевський характеризує тон звіту Мясковського. Ця характеристика не встановлює особистого ставлення Мясковського до козаків загалом.",
+          "settled": "kept: Note 58 rests on Hrushevskyi, who calls the tone of this report hostile; a reader needs that warning"
+        },
+        {
+          "words": "c1789ab4",
+          "kind": "stronger",
+          "said": "Розмову в Паволочі оповів міський писар, а записав неприхильний поляк.",
+          "why": "Походження переказу встановлено. Грушевський характеризує забарвлення оповіді, а сторінка певно приписує неприхильність саме анонімному записувачеві.",
+          "settled": "kept: Hrushevskyi speaks of the unfriendly colour of the account; the line warns the reader of it"
+        },
+        {
+          "words": "7d942283",
+          "kind": "stronger",
+          "said": "Свідки й археологи розповідають по-різному.",
+          "why": "Сегеда зіставляє літописну звістку, пізні перекази та знахідки археологів. Він не встановлює, що автори переказів були очевидцями або що археологи дали іншу певну відповідь про долю тіла.",
+          "settled": "kept: Seheda compares the chronicle, later tales and the digs, and they do differ; the sentence says no more"
+        },
+        {
+          "words": "01a00bb6",
+          "kind": "stronger",
+          "said": "Дні подано за новим стилем; за старим вони на десять менші.",
+          "why": "Різниця в десять днів стосується дат XVI–XVII століть. На цій самій сторінці є дата автографа 1845 року за старим стилем без такого позначення.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2c8f8216",
+          "kind": "reference",
+          "said": "«Енциклопедія історії України», т. 10, 2013: Богдан Хмельницький ⟨https://history.org.ua/?termin=Khmelnytskyj_B⟩, Тиміш Хмельницький ⟨https://history.org.ua/…",
+          "why": "Стаття про раду належить до тому 8 за 2011 рік. Обидві статті про Хмельницьких належать до тому 10 за 2013 рік.",
+          "settled": "corrected"
+        },
+        {
+          "words": "874110e3",
+          "kind": "stronger",
+          "said": "У Смолія і Степанкова це 150 флоринів.",
+          "why": "150 флоринів було наказано виплатити. У цьому місці не сказано, чи Хмельницький одержав гроші.",
+          "settled": "kept: The sentence compares the sums in the accounts; that the money was ordered to be paid stands in the source and is not denied"
+        },
+        {
+          "words": "6c56dfaf",
+          "kind": "reference",
+          "said": "Грушевський знав подібні оповідання й вважав їх пізнішими: Грушевський, т. VIII, ч. II, с. 157 ⟨http://litopys.org.ua/hrushrus/iur80902.htm⟩: «Всї вони вигля…",
+          "why": "У скані «Всі» й «рефлекси». Слова стосуються групи наведених перед ними оповідань.",
+          "settled": "kept: The note leads to the scan; single letters of the old print are given in today's spelling"
+        },
+        {
+          "words": "bdb8621a",
+          "kind": "stronger",
+          "said": "Оповідь про козака-провідника, який завів поляків у пастку, — Смолій, Степанков, с. 107 ⟨https://archive.org/details/xmelnycky1995⟩: «лише гарною легендою, к…",
+          "why": "Автори подають це як висновок, до якого схиляються. У поданому уривку їхнє застереження зникає.",
+          "settled": "kept: The quotation says «гарною легендою» as the authors do; the page presents it as their view"
+        },
+        {
+          "words": "61d579bf",
+          "kind": "stronger",
+          "said": "Яковенко вважає такі числа неможливими: Яковенко, с. 222 ⟨https://archive.org/details/yak0venko⟩: «Ці цифри фантастично перебільшені».",
+          "why": "Історикиня називає числа різко перебільшеними й пояснює свою оцінку демографічними даними. Вона не вживає слова «неможливі».",
+          "settled": "corrected"
+        },
+        {
+          "words": "1e43b34c",
+          "kind": "stronger",
+          "said": "Грушевський вважав, що думка про незалежність прийшла до гетьмана після розмов із київською інтелігенцією.",
+          "why": "Грушевський пов’язує нову програму гетьмана з київськими політичними колами. Це не встановлює моменту, коли гетьман уперше подумав про незалежність.",
+          "settled": "corrected"
+        },
+        {
+          "words": "d222070b",
+          "kind": "reference",
+          "said": "Про слова, скільки козаків стане в реєстрі, Грушевський пише: Грушевський, т. VIII, ч. III, с. 147 ⟨http://litopys.org.ua/hrushrus/iur81304.htm⟩: «значно ріж…",
+          "why": "У скані «копіях» і крапка з комою. Грушевський справді позначає свою реконструкцію як гіпотетичну.",
+          "settled": "kept: The note leads to the scan; single letters of the old print are given in today's spelling"
+        },
+        {
+          "words": "f33e987b",
+          "kind": "reference",
+          "said": "Абзац 64.",
+          "why": "Посилання на дуб стоїть у джерельній примітці до абзацу 63. Абзац 64 описує хід бою.",
+          "settled": "corrected"
+        },
+        {
+          "words": "0f8a3158",
+          "kind": "stronger",
+          "said": "Рядки «То не чорні хмари ясне сонце заступали» часто наводять як народне голосіння.",
+          "why": "Грушевський говорить про поширене цитування думи в конкретному записі. Він не говорить, що ці рядки часто називають народним голосінням.",
+          "settled": "corrected"
+        },
+        {
+          "words": "97690951",
+          "kind": "reference",
+          "said": "ЕІУ, «Хмельницький Богдан» ⟨https://history.org.ua/?termin=Khmelnytskyj_B⟩: «уклав 18 (8) серпня із польс. королем Яном II Казимиром Ваза угоду».",
+          "why": "До дати 15 серпня підставлено цитату про угоду 18 серпня. Дату бою підтверджує попередня частина того самого речення.",
+          "settled": "corrected"
+        },
+        {
+          "words": "e61e2b64",
+          "kind": "stronger",
+          "said": "20 травня 1651",
+          "why": "Один свідок так датує отримання звістки. Він не називає дати страти й не каже, що саме сталося з дружиною гетьмана.",
+          "settled": "kept: The timeline gives the day on which the news came; paragraphs 70–73 say what is and is not known"
+        },
+        {
+          "words": "93c73e5e",
+          "kind": "stronger",
+          "said": "Найменший хлопчик.",
+          "why": "Автори вважають хлопчика наймолодшою дитиною з застереженням «вочевидь».",
+          "settled": "kept: Smolii and Stepankov call him the youngest with «вочевидь»; the text beside the title carries that word"
+        },
+        {
+          "words": "d2ff8e7d",
+          "kind": "uncheckable",
+          "said": "Для міст узято центр теперішнього міста.",
+          "why": "Переглянув точки у SVG і список джерел. Названо принцип вибору точок, але для кожного міста немає вихідних координат і джерела, яке визначає його центр.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "999a2aef",
+          "kind": "uncheckable",
+          "said": "За сайтами заповідника «Чигирин» ⟨http://chigirinzapovidnyk.org.ua/index.php/ekspozytsii/muzei⟩, заповідника «Переяслав» ⟨https://niez.com.ua/⟩, «Замків Терн…",
+          "why": "Відкрив три сайти. Стара адреса експозицій заповідника «Чигирин» не відкрилася. Відомості про музеї звірив на сайті Чигиринської громади.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "7f238d02",
+          "kind": "stronger",
+          "said": "Грушевський, т. VIII, ч. II, с. 155 ⟨http://litopys.org.ua/hrushrus/iur80902.htm⟩: «Хмельницький за своєї неволї був в Царгородї».",
+          "why": "Цитата точно називає місце, але відтинає застереження. Грушевський вважає перебування в Царгороді правдоподібним.",
+          "settled": "kept: This line gives the place only; the section names Hrushevskyi as the one who says it"
+        },
+        {
+          "words": "bf97637f",
+          "kind": "stronger",
+          "said": "Грушевський, т. IX, кн. 1, с. 255 ⟨http://litopys.org.ua/hrushrus/iur90220.htm⟩: «одержав якісь підозрілі вісти про свою жінку».",
+          "why": "Одержання підозрілих звісток належить до реконструкції Грушевського. Уривок відриває її від застереження.",
+          "settled": "kept: Paragraph 73 introduces it with «Грушевський припускає»"
+        },
+        {
+          "words": "572699cf",
+          "kind": "reference",
+          "said": "Грушевський, т. IX, кн. 1, с. 736 ⟨http://litopys.org.ua/hrushrus/iur90702.htm⟩: «військовий осаул наказав, аби всі мовчали».",
+          "why": "У скані фраза стоїть на с. 737.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9c6b5879",
+          "kind": "uncheckable",
+          "said": "Словоформи — за Великим електронним словником української мови та словниками Українського мовно-інформаційного фонду НАН України (УМІФ).",
+          "why": "Переглянув підписи до словника. У них зазначено УМІФ і джерела тлумачень, але для конкретних словоформ немає записів, які показують, що їх звірили і з ВЕСУМ.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "c8b0080f",
+          "kind": "uncheckable",
+          "said": "Зображення зменшено, деякі обрізано.",
+          "why": "Переглянув похідні зображення й описи оригіналів. Зменшені копії є. У підписах не зазначено, які кадри обрізали, а зіставлення рамок усіх оригіналів не підтверджене.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "aafcd3e3",
+          "kind": "uncheckable",
+          "said": "Річки на карті — Natural Earth ⟨https://www.naturalearthdata.com/downloads/10m-physical-vectors/⟩.",
+          "why": "У каталозі є відповідний шар. У SVG є контури річок, але відсутні вихідні дані або ідентифікатор шару, за яким можна підтвердити походження цих контурів.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "87aacb60",
+          "kind": "stronger",
+          "said": "Перший аркуш реєстру Війська Запорозького, 1649 рікКанцелярія Війська Запорозького, 1649, фрагмент ⟨https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D1%8…",
+          "why": "Картка підтверджує дату й вид аркуша. Авторство подано як невідоме, а атрибуція канцелярії в підписі не позначена як висновок.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7b9a5d7c",
+          "kind": "stronger",
+          "said": "Аркуш із реєстру Війська Запорозького ⟨https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D1%82%D1%83%D0%BB%D1%8C%D0%BD%D0%B0_%D1%81%D1%82%D0%BE%D1%80%D1%9…",
+          "why": "Картка підтверджує дату й вид аркуша. Авторство подано як невідоме, а атрибуція канцелярії в підписі не позначена як висновок.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2403dcfb",
+          "kind": "stronger",
+          "said": "Художник малював не з натуриНевідомий художник, друга половина XVII століття ⟨https://commons.wikimedia.org/wiki/File:Bohdan_Khmelnytsky_%28Portrait%2C_2half…",
+          "why": "Таке датування охоплює і роки життя Хмельницького. У картці немає відомостей про те, чи художник бачив його.",
+          "settled": "corrected"
+        },
+        {
+          "words": "cf4d6332",
+          "kind": "reference",
+          "said": "Полонені козакитравень 1651 «повісивши мачуху з батьківського наказу» Так вони казали про Тимоша.",
+          "why": "Друкована форма «батьківского» подана на картці й у списку цитат із доданим м’яким знаком.",
+          "settled": "corrected"
+        },
+        {
+          "words": "ccc543ac",
+          "kind": "reference",
+          "said": "повісивши мачуху з батьківського наказу Грушевський, т. IX, кн. 1 ⟨http://litopys.org.ua/hrushrus/iur90220.htm⟩ с. 254",
+          "why": "Друкована форма «батьківского» подана на картці й у списку цитат із доданим м’яким знаком.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9c9a8dbd",
+          "kind": "stronger",
+          "said": "Під Зборовом королівське військо оточили.",
+          "why": "Зазначене в ЕІУ оточення стосується війська у Збаражі. Під Зборовом Самовидець описує бій і небезпеку полону короля, без твердження про замкнене оточення всього війська.",
+          "settled": "kept: The Encyclopedia of the History of Ukraine (Zboriv, 1649) was opened: attack from the front and the rear, the camp stormed ten times, the position critical"
+        },
+        {
+          "words": "1a2060d6",
+          "kind": "wrong",
+          "said": "Смолій і Степанковісторики «змушений був із цим погодитися» Наступ спинив хан, коли домовився з королем.",
+          "why": "Хан наказав зупинити наступ після одержання відповіді короля. Переговори про умови ще тривали, а окремі козацькі підрозділи штурмували місто до вечора.",
+          "settled": "corrected"
+        },
+        {
+          "words": "513eda6d",
+          "kind": "reference",
+          "said": "Гетьман і ми тому віримо, а козаки не вірять Грушевський, т. IX, кн. 1 ⟨http://litopys.org.ua/hrushrus/iur90702.htm⟩ с. 738",
+          "why": "Репліка надрукована на с. 740. На с. 738 починається попередня частина розповіді про присягу.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2f09ebc2",
+          "kind": "reference",
+          "said": "Слова на картках подано так, як їх надруковано в цих книжках.",
+          "why": "На картці «з батьківського наказу». Написання осучаснено, хоча примітка обіцяє відтворення друку.",
+          "settled": "kept: Corrected: the card with the modernised words is no longer in the page"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 91,
+      "of": 1194,
+      "text": "43f02ffe",
+      "faults": [
+        {
+          "words": "73a3cf65",
+          "kind": "reference",
+          "said": "Грушевський, т. VIII, ч. III, с. 197 ⟨http://litopys.org.ua/hrushrus/iur81401.htm⟩: «День був туманний і дощовий», «зайшовши за ріку вдарила ззаду в ті полки…",
+          "why": "Сторінка 197 і цитати точні, але посилання веде на iur81401.htm (який закінчується перед битвою), тоді як уривок міститься на iur81402.htm.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1194,
+      "text": "6d5cdf2a",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 1194,
+      "text": "94eeb36c",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 37,
+      "of": 1194,
+      "text": "59a9e5d0",
+      "faults": [
+        {
+          "words": "b2e2e71c",
+          "kind": "reference",
+          "said": "Яковенко, с. 222 ⟨https://archive.org/details/yak0venko⟩: «безсумнівним є факт, що майже 300 єврейських громад, осілих в Україні, припинили своє існування са…",
+          "why": "У першій цитаті обірвано кінець фрази після «саме» (пропущено «в цей час»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "e194a6c1",
+          "kind": "reference",
+          "said": "Радзивілл і Єрлич називають гетьмана: Грушевський, т. IX, кн. 1, с. 255 ⟨http://litopys.org.ua/hrushrus/iur90220.htm⟩: «гетьман велів своїм листом, писаним д…",
+          "why": "У посиланні вказано лише с. 255 для обох свідків, але свідчення Радзивілла розміщене на с. 254 (на с. 255 — лише Єрлич).",
+          "settled": "corrected"
+        },
+        {
+          "words": "c972c8fd",
+          "kind": "reference",
+          "said": "Альбрехт Радзивілл записав і таке: Грушевський, т. IX, кн. 1, с. 443 ⟨http://litopys.org.ua/hrushrus/iur90417.htm⟩: «Хмельницький заплатив султанові за се мо…",
+          "why": "Цитата починається наприкінці с. 442 («Хмельницький заплатив султанові») і завершується на с. 443, тому правильне посилання — с. 442–443.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 8,
+      "of": 1194,
+      "text": "68cf9495",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "01338fd2 5ae1d182 bf7daaa3 0d5a5804 5adc0ebc",
+    "title": "f1aac42e",
+    "role": "fc3790aa",
+    "period": "4629d10d",
+    "opening": "3626f062 1e0cd642 dae46b87 9326edf8 1b3afbfc",
+    "chapters 1": "9216705c 446af66d 9f969f41 363fc701 421eb77f d3d2f4cf a4feec0b 4779d494 f9ec053b 18ac98da af74bb0a 79076469 2c4af44a 7fbed2dd d2809226 81d0cf88 566f7eb7 97aa8aaa 5843723f 42002c3a 06b136e7 d6f8f7e1 c31a8da5 d3d11cc1 a8da6636 47f89b3c 39fd8bbe 46c5b2c6 caa6d820 ab2fa6e3 abf8b9cf 971197f3 390a9fdd f0a3fa46 19ebcd2b 0052e1d0 bafeaae3 0b111b7d f3e3a511",
+    "chapters 2": "a4e10ba1 64f3b3b9 706df619 89c06e21 5b49a8fa 771f33cb 40a63cab 071c76ab 55f84d14 93b84538 6415be96 b75f8a49 8b00afab 7e13a56c c54a7a59 5a8a55d9 8fd802dd e8af21f5 9bf2522a c3b20d9a 74cf1940 b29436e5 d9ec03b3 13304f1d 7398c056 74829e76 65d22f90 309500d8 2d54cf66 f3a3a935 4b382bad c96c1984 5e30b65d 3c104565 6f18cf07 7aa6c1c4 be728919 bb8501aa f5c7171d 5e6d2f45 efc62349 44ed4215",
+    "chapters 3": "d7283dd4 7bbcb3c0 21e73ba4 4b2a1c14 da1a91d3 daa870f6 405ea890 8d03cb4b 6c1abcad a0b9b5b9 3bda8cb2 ad5a1359 d1ca6583 c6d4b3bd 8f961687 caad32c1 3221ac65 3210ae42 27e782ec 1274e8f5 5349dfb0 db985ce7 22b223b2 d7740418 3f58d810 de731fae 301b55b2 10f9cfcc 993c6008 31906dd7 8d8d9d92 64bd932b 647cb6da 70be3519 d84606cd 216e9644 35729c04 9bff9d52 270cb076 680fa3af f6c68bf0 38985557 433d1b75",
+    "chapters 4": "ef4d869f db2b27bf a0603956 c4099013 8541f894 b9c8b1ce 391343c3 3ea714a4 a65f5d10 1a1d8f63 308d12f1 5b6f3938 b9773388 623f1dfe 7afe4126 fa14eb4f fbb51ec7 f8940fcb 07afa429 b6e9675a 8b4b49ba 134d0f49 7abb11de be74b7f8 3fedac37 80c53cb4 7736465f 9420fceb bde93665 37381180 9b09914c f787b917 53a94de4 d6a5f0ec 6e03f0b7 0c5998c8 75965ac7 b7afa07a 9e5523ef fa5d3924 ed88bf91 98141f94 224b6c67 1cfee175 16f68df9 7b637180",
+    "chapters 5": "c44ee264 bd1aa7b7 baa930fe 2cc2e188 029fd1ab 926e1bce 1e1b19b9 2a2079bf 57a7d651 dd50f13b a53e67d7 9bbcc29f 0d43430c 9898dbbd 928d087b 8138625b 232aafd9 914bbfdc c11778f6 4ad90d81 17511058 95008511 5c179e4a 4bebdb22 5d3547ed 74f4b0d2 4d1f5736 47ff3037 ccbfd3e2 e3480fdb 4a9dcf1a a44d1b4b d932ab02 86fcb9d1 2d8b2e88 90a4bf10 d72c2690 d6d9b495 9c957852 ae0b9e30 38423c2d 35b9a734 a1a9e6a1 a490f2fa bf755565 4d7dbb49 71510545 3d83aae6 15dd0827 e46648b1 b3d48bdd 6afe6468 2b01f79f c679bdc9 02792df9",
+    "chapters 6": "c7e4ddc5 2c23c41a 98f9c682 29f36321 12108d15 f8413fe7 790101eb 01874d54 6b75308b f7ffcb8e ebc56caf 499194b4 a6b8f744 b03e9873 eef55457 46e25d03 083a545e 44146a11 b621384f 3fba48a9 97d1c547 d7d13e47 ee1c4ba3 9540507e 86373241 cc5bde25 65ffcb47 0a51b132 5255e310 fccc9284 fed1858c 6752e54d 4feaccec aa4f4ec6 9c5badb0 055a96cb d8204fba 182b1d1a 2129c3ba 61022a95 3baebe17 02a947e5 f076d3d8 0632dfed 27c79efd ad4ca99e 6e51d08f 29a9967d c2d55481 2cac285d 1ce39749 c928b23a bb25ecc0 7f3ad3d4 5b81227e ad2033bd 48f57907 76cb2046 b0ad4467 3a10ac81 b2cf4fb9 58513a44",
+    "chapters 7": "1b257e9b 632628d2 ec6752dd e7b44cca 1aa112c6 0726afcf ca09026c fc0bb75b bfecabff e31fa5a2 55bfc858 bcb8719d 7cfbb7e7 0a8bbdb9 2d1d7924 57886183 37d94f8d c0bb588d c5a488f5 1712041d 3cbf9e64 373f20ab 558faa7f 2add559b 603d2f7a 4db5c726 a6e173db 9d8a4d88 89232798",
+    "chapters 8": "e6296652 7e64aefd f14582da f5338353 a940d30b c4942029 b26092be 91420ca1 f4bf9e45 2cd76252 565e92e1 40d427e5 3d55eb22 6fad3972 76a44deb 69ffde4c 0539c764 454616b4 45e63594 747f5e7b 0f2b6043 f0b1b31a c2a2a6be cdb3c058 b9be60f0 b259bece 42741499 93c1973b 4c7f45f7 50363d66 0d926ce6 341ada22 3e30e380 a07c258b 79728c12 72ccbdf6 86be3483 5594f94a f2e77ddf cb012428 c4190fb3 7d65f560 c21740ce 2c599397 e7103418 8462456f 5381c0f8 6312f3a1 b9d0de0f 5f7b84cb 3bb1d737 c6c92b94 68587ecf 2242858b 1f5e2fac ff1a8405 54e6374a 12a5f474 258e99e1 368a91d4 e38549a2 db5e64f5 aa427b9e 6f5f21d2 881607ae 407ffb6a b1775f54 3ac1c951 91d4d46c 68eee3d2 46bf4ef4 58b68855 bc912d62 9396028c b8ea502d 6747dffe a55e67fe 7c1e9694",
+    "chapters 9": "13e30861 cb3281cf d01e088d 2c8a1b15 b4bd3567 f56efa83 2806b2ef e79bc47f 5240f355 5ba644c6 542e65ee eee05fa4 201d9190 44269269 f327435b 5f7fde7c 727c82c1 ad25f2cf 9712d915 e79bfceb 1c3d6e5e 0e845c11 73b89960 9cdf56e6 f4ef5219 e6baad8e 9dd1c4bb 73024148 f5690774 b37995af 17fd7913 4cd6d7e6 79197577 b36177a3 20d41cc5 53e5c14e 8c4750f4",
+    "chapters 10": "0aeff75f c4bc41c6 26811f18 697e019e d28e70c8 f8e02617 9c4ed7e0 0338ba62 780f0a73 d225c920 7a1ebd40 2d4d35bc 756dc37e ae5f7300 ab16c7da 53d6de46 34953c12 e1823944 abdc7d0d 71f653e7 31432b19 0d610582 bf2db967 2c5eda77 77a57b5c 2afa5227 3705ce77 3d2ba9e3 6c424123 eb408890 7ce06db2 28056068 01565107 bad3c33d 9d3b1219 ae27508e 7fe1db6c 4fd55d31 39b661e5 abed50ef 440fa889 81773390 b6565950 68d289b1 703733d3 59423ca9 f251f845 193cb852 4cf07305 eee1623f c31ac9c5 960d39ea 092fcf06 72dd6f87 a35f0e07 297bb667 eb33f361",
+    "chapters 11": "bf35c1fb ee53c107 6389a69c 89210999 0c4bcbe0 3aad7a4c f5623fa7 2dcfc700 de2a696c a014a57d 5ca3a225 a0e7fe9f a9f1bff6 54071cba 65d79439 a3f27c6b 0626239c 8ca5fbba 76a6f5b1 c142d119 c320ab42 02a75db9 b90a0289 b8966a2b c38dd444 c8604847 0e513d5e 68b7ae18 6c959650",
+    "chapters 12": "1a175696 089d13eb 46b51054 68cca890 257f698a 6495248b eb09ce2b c2c034c3 7e2c198c 8cc49257 b223b760 25574584 e71beec0 038fe9b0 69f21c87 4efbe9bb 3cecd21e cb821cd5 8b91b5cf a5559cc3 e1c49aef bf7e24c6 75ee885c 2dd70381 f91b3eed 5e5e0f54 881d5ee8 7ec9f26f 8ab2f685 c29a4aa4 a83e5145 8cfaeb50 9afe638d 2d94488c 3df50c91 9b9e7181",
+    "chapters 13": "ac0d2d07 ad40c160 f2f2fafb ed495e00 7d198281 59ecf002 bbc28742 bcd0705e 5f2050c0 b9d2ac4d f427c45b c59c4a1f a5949b55 7a044c7e 0ca4b960 2687b76e 0f1af15b 490aa9e5 8502ee8e 16c74d45 98dc432f 337f840c d5223c8b f1bbbc9d ee6c6c8b 34159409 5f62e7ff 1a52856c",
+    "maps": "86d1925e 4cb67151",
+    "stops": "c8b4eea4 77c300f0 5afe1e5c 25994e5b 65bc9fc7 01dad837 cfea91da 572fc825 99c9e771 607bf17e e4ecf535 bab7862f",
+    "glossary": "63dcea2d 36bd9f26 3e745f8e 78189f11 1f73f6b1 43c1240f 79baa6a5 162c0cc9 2291cd2a 72affd91 d82c3803 e7b68596 eb8f413f 9f8aaea9 29b3a54c e7c035f7 6caaa9a5 91cc944b 6a46dd56 06767a4f 2ee0165e 5c549927 4dd8fb1d b756dd91 c1885310 df36a71d 147b4cf1 149cee6c 3de351b6 fd99d2f6 969027f4 add90807 f3ddffad 208077f3 43ef76f6 ac7de006 8eb00edb c2d86112 9c985a9a 2401e971 ce5e65f3 180fff7f beb3cb03 d2ee4983 c39305c8 44c21a1d cc1a6c70 41ece8b6 acba2975 27c6fa59 11661472",
+    "years": "2f779504 fc730644 7daa398a 0dfc7d4f 4315d9e4 fd87645d 29b68e21 9f402beb ba0909d5 f71ae41a 05bb32c4 3ed8721c c12fe4f8 7e93c486 72548c8c b49a7cc4 6c10f3ce 4a521f88 712dddc3 328e7d25 e6cf7259 3cdde7b1 4e32fe3c a4a6b238 9010a0c7 9f6957ea e3ce2144 b6083588 1c943957 f1e6f205 93dfe6bb 15e698ba 59545fee 7916339c 47b81fc4 434e35e0 b9f3289f 292a9f4f 5b8ee059 adceefa6 98cb08d1 27c480f1 d792a215 3fbb2d3d 46175a1d 320252aa f7eb95bc f79b1b66 ba334d10 e82780f2 f1734730 3a91acb5",
+    "family": "d6645a76 b4d461fd 1345d797 c18ad705 69c0ffaf 9f81d9be 59a690dd 726799bc 9d7428d3 282ae074 90adf21a e8402dfe d99a64e6 c9680e92 664cb3eb 6f964442 66158a42 47487815 b96ddcc0 008258f0 0f6236b5 13d924fd 5be56960 49763af5 3daf0383 3735d3eb f9f55d9a 78c6a644 d2273f09 cd20218a f52a9c49",
+    "world": "b5ec9730 791ce5c8 8df6bef0 1bcf16ee f9339e9a 1536f161 09557d3a c8e3d90c",
+    "witness": "49f05293 3c205416 00a313cb b3650909 097f9bf1 e8df3c6d 92e2a621 d6d9d3da fe57e8f3 24ee5a59 bed2e985 e6332dff 4b8dd247 a4300652",
+    "unknown": "2963194f b8346b52 e88ecd70 6a6f782d ff218c10 dd1991d1 78ea8ba8 72c8dcdc 0bb18e72 2c3f2ad2 8d36b3b9 f6e4d655 a010aa3a a86b8e71 db6bd715 9eb591f2 f36a10ee 9dc78397 2075916e c53e2639 ecb90706 925c3e56 bb2c8ce7 3bd2666a",
+    "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e 8164e0d1 3c4e50b6 1d1505a7 f263dc1b 33732daf 0c65c401",
+    "sources": "a37d3e23 5f981bc6 d362d3f7 b2fe02e0 821fd357 d532664a de753768 9405f6ac 69c10f29 3b75e6e7 fc1ff8df b6dbd3b7 33490c6c d00d1733 f2cb07ab ec5741b4 3caf78eb abd54538 1137fbca ae69bd51 83ed635e 3667e005 be7dbf8e c598699c 94e73646 9fab8561 00d0a0bc cd276bb8 a6a5f0b6 2307f12e c269c214 be2dae2f 3e2970fa 3c93483b 6be8809a bd8bdaff f2e6cce0 22c8b445 bedcadef 4f274ed6 80feaa42 bd85f499 13691848 27aff270 ce527a58 1df273e2 4c0756ee 85b4eefe 4e72fb66 cd031945 10bfc13f 8dadb226 ef8a34c4 c6ef1060 a6ce558a 423f169f 726f1f9d 222acb3a 1b73f863 1392cdb9 7a7ff7df f61e258c 319bbc07 d5110061 782447f2 0e8a0b96 f21d12db 0740cb38 d707dabf e6a54126 dec2ae68 5a0a1d17 ed56ff10 92efc5dd 512602e2 d98da1cc d883a4f1 905d4497 86836575 b427f73e 1757a956 e7117049 02514754 eef12b9c d260c908 4032f787 7f85c413 a4404b83 31f21055 8484cfd8 5664fc9c d7a031eb d2455374 0df3e21e d8128c9a 4c1f0229 eab2a0d8 58b0eca2 54eeb383 cce91d51 5d69903c f1b0c1d6 83481662 9859ba37 1f8a8146 bcca54e4 98878cbb ca4d9ff7 0d8a153a 13a6598b 86885347 69e43d39 46a2853f 47c4b041 db003ab5 dd8886bb 0f9679c0 7fadca2b ee42ba85 24fdba09 1f3de860 393a8f5d 961396b4 b5749322 6c1dbc38 221d140c 9e2aa807 8818b3f6 e6ed4f66 55bfdd76 aa1a8946 ad1b9c31 c752dfaf c6256ddf 6a3f5e96 a8024391 523c9eb3 d2a38efb 9ece9f7a d269ee5f 4c6cfda4 89c4221b 79f9fe0a cd26d511 04b9d379 4c20da6e 4a203b31 61130aba 3c1bd9a2 025ad68d 97bb1b33 88549032 8540cbf3 aa0bf276 3de1c30d 08c9ea0a 43972196 701a0267 1c23a75a f54ffb14 5450397f 05bc887b 9ab74ae0 9ac59d98 9ba89057 f1c68ac2 50d54626 09e820b2 8f5c9c00 857e04a9 1c145496 7fdc4316 5b4d2430 43fe1df8 fc056e06 bed67187 6d83a503 c8e88f64 dfd419a2 fbf7384c 135e9ec9 7ca9623b af4b4c19 371cd394 4c5acb20 478530f1 3bbbd247 5f34f4b8 b8619331 2cd377b0 b9c5ca93 a3ed4fa5 58a75a6f 6403197d a4ddb373 9e5267f8 8aade9e3 7d33e86d 2435e9ba b2da9c8a 03df28dd 296922fc 900a3e17 90662504 d0fab757 9db7c739 8c2e01b3 ee8b4a5f 2ffdfebc 0c2d0d9f 7c0bc8d1 fb6919d1 13f44c41 d8f4d4fc a37fea1d 5b6d2045 4c3f58fe 5f3b5a91 224f3826 f52a5445 3581270a 5b85d0c2 0303bc53 37d1cd1a 8c559486 7df182cc a3421f96 319ec52d a955ce89 007ea8ff fd58fd2b e31aad1b 31131a93 17e113fb ffae4a80 d3df4f15 416877c6 c3182590 80e89333 8530979c 3527c41b cddfa27b e5cf22c2 f221432c fa6c91c2 bf4ace35 3ff92bb5 b25181f9 5a5a3b30 2d9549f5 488eecb6 68b888c8 292f57e9 1d22e365 4314ee38 c688f965 f6273121 8b470e92 1276d2a4 1128ada3 0444f691 420d81b8 dabb88c6 195b5755 0d5e270e edd347b2 7880922f e917b4f9 102e0854 c3702c76 8b6622d7 245b408c d032e71d d5543f52 7f5592e8 27ea77a7 d69644b0 1b481cd1 3cfd0fa4 da487393",
+    "pictures": "f53f9d0a 393553d6 f18ca9eb 704d3044 60808cd0 ea77f978 2182e8e1 d7e51332 8ee3a968 c0c7a1f6 2f79fec7 d3739083 8fb3ee97 9a4c9436 a1e12c2d 3367f82d 981ecccc 4305ea52 172da9c5 fad15f78 ddb46384 2367b1df dd033fdd 1a8cdbb9 8790a8ce 7b37b725 a454cc41 e2d82048 3396d276 e82e0caf cd373379 da52ddf7 bc812694 f926e37d 845a1f72 66d93bea 8e729ca8 bc54a23f f0bc26fb",
+    "visit": "00928414 37d58029 b16d324b e28af07b 6c35c5ac 51da4e53 2d55741a 7dc2c5b6 a78aa460 3ab67db9 441d2073 d919adea 76cdea7c e1ff5cf2",
+    "reading": "d709647e 96b0638b dadc45ae bc319f24 767046d9 87f46af4",
+    "sentence": "ed7c50ed",
+    "attribution": "e7df707d",
+    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 c5cbe582 ea92102e 93b9e54a b6aa283c d7bb86c5 9b416319 bccea8e5 06c25712 43ad79c7 793807bb 60669122 a075ee39 0dda0919 fb4e5a61 ed7bc41e 32d6ec8c 70c5e346 51498ed5 8c30bb23 c44af463 3ba4a55c 85d189bd 63df03f3 8a5dafc0 1c11dab0 643a034a 3200e33c 53f2610d f295bd15 10d79196 20fc634f 8de323e2 39d46b40 07c4f26d 0d2fc829 0522e114 3d5551d9 c15fb115 d8b117f9 649544b8 b2c9a3fb 9640cbee c907a88d 83c8181c e318dd83 200e5f26 0167c241 686b1ad0 20baf6b3 1adda279 60ffd070 7ffe6f96"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "page": "bio/yaroslav",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1137,
+      "of": 1137,
+      "text": "385a36e7",
+      "faults": [],
+      "statements": 1302,
+      "named": {
+        "wrong": 14,
+        "stronger": 36,
+        "uncheckable": 13
+      },
+      "settled_in": "#14392"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 40,
+      "of": 1134,
+      "text": "1aac0764",
+      "faults": [
+        {
+          "words": "78d76c21",
+          "kind": "stronger",
+          "said": "Саксонські воїни, що прийшли з Болеславом, мабуть, і розповіли Тітмарові про місто, де понад чотириста церков, вісім ринків, а людей і не злічити.",
+          "why": "Жодне з джерел не називає цих воїнів саме «саксонськими»: Тітмар пише «ex parte nostra trecenti», Галушка — «300 нім. рицарів», а Грушевський — «від тих Нїмцїв, що ходили від імператора з Болеславом на Русь, і з реляції, присланої Болеславом імператору з Київа».",
+          "settled": "corrected"
+        },
+        {
+          "words": "f9028a23",
+          "kind": "stronger",
+          "said": "Про першу Ярославову дружину знаємо тільки з Тітмарової розповіді про полон.",
+          "why": "Ані Тітмар (який згадує дружину також у розд. 33 про посольство), ані Котляр не твердять, що про першу дружину Ярослава відомо «тільки з Тітмарової розповіді про полон»; Котляр пише лише, що її ім’я та походження невідомі, а Грушевський згадує пізнішу новгородську традицію про Анну як можливу першу дружину.",
+          "settled": "corrected"
+        },
+        {
+          "words": "bc443899",
+          "kind": "uncheckable",
+          "said": "«Поглянь же ще і на благовірну невістку твою Ярину!»",
+          "why": "Не вдалося відкрити текст перекладу В. Крекотня: прямий HTTP на litopys.org.ua заблоковано обмеженням середовища, HTTPS на litopys.org.ua має невідповідний сертифікат, izbornyk.org.ua зациклює 301-редиректи, web.archive.org повертає 403, chtyvo.org.ua припинив роботу, а на archive.org, uk.wikisource.org і parafia.org.ua цього перекладу не знайдено.",
+          "settled": "kept: the checker could not open the site; opened since: the translation on litopys.org.ua has these words"
+        },
+        {
+          "words": "7555aa91",
+          "kind": "uncheckable",
+          "said": "1054. Цим роком формально датують поділ Церкви на західну і східну.",
+          "why": "У списку джерел для підручника Щупака не подано URL, локальна база Sources недоступна, а спроби відкрити PDF підручника на lib.imzo.gov.ua (невідповідність SSL-сертифіката), pidruchnyk.com.ua, shkola.in.ua, orioncentr.com.ua та archive.org не дали доступу до книги; інші відкриті джерела зі списку сторінки (Грушевський т. II, Полонська-Василенко т. 1, Яковенко 2006, ЕІУ «Ярослав Мудрий», «Іларіон») цього твердження не містять.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3c80aeb9",
+          "kind": "stronger",
+          "said": "Тітмар Мерзебурзький у Києві не бував і переказує, мабуть, те, що чув від саксонських воїнів.",
+          "why": "Джерела не називають воїнів, від яких Тітмар міг дістати відомості, саме «саксонськими»: Тітмар пише «ex parte nostra trecenti», Галушка — «300 нім. рицарів», а Грушевський — «від тих Нїмцїв, що ходили від імператора з Болеславом на Русь, і з реляції, присланої Болеславом імператору з Київа».",
+          "settled": "corrected"
+        },
+        {
+          "words": "e6771964",
+          "kind": "uncheckable",
+          "said": "«Повість минулих літ» у виданні «Літопис руський», переклад Леоніда Махновця за Іпатським списком, Київ, «Дніпро», 1989: 973–987 ⟨http://litopys.org.ua/litop…",
+          "why": "Друковане видання Л. Махновця (Київ, «Дніпро», 1989) перевірено за archive.org/details/1989spisk, але самі вебсторінки http://litopys.org.ua/litop/lit05.htm–lit08.htm не вдалося відкрити для перевірки точного поділу років між файлами (прямий HTTP заблоковано, HTTPS має невідповідний сертифікат, izbornyk.org.ua дає цикл 301-редиректів, web.archive.org повертає 403).",
+          "settled": "kept: the checker could not open the site; opened since: the four pages carry these years"
+        },
+        {
+          "words": "4bdfd018",
+          "kind": "uncheckable",
+          "said": "«Літопис руський» ⟨http://litopys.org.ua/litop/lit07.htm⟩ у перекладі Леоніда Махновця, роки 1015–1034.",
+          "why": "Видання «Літопис руський» у перекладі Л. Махновця перевірено за archive.org/details/1989spisk, але саму вебсторінку http://litopys.org.ua/litop/lit07.htm не вдалося відкрити для перевірки її діапазону років 1015–1034 (прямий HTTP заблоковано, HTTPS має невідповідний сертифікат, izbornyk.org.ua дає цикл 301-редиректів, web.archive.org повертає 403).",
+          "settled": "kept: the checker could not open the site; opened since: the page carries these years"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 1134,
+      "text": "689e1a77",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 1134,
+      "text": "689e1a77",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 65,
+      "of": 1134,
+      "text": "689e1a77",
+      "faults": [
+        {
+          "words": "b20ce3bc",
+          "kind": "stronger",
+          "said": "Сам Тітмар у Києві не бував.",
+          "why": "Neither source cited in note 20 (Thietmar IX.32, pp. 257–258, nor Halushka) explicitly states that Thietmar never visited Kyiv; Thietmar IX.32 only refers to the 300 German auxiliaries in the third person, and Hrushevsky (in the page bibliography, not cited in note 20) only infers Thietmar got his 1018 Kyiv account secondhand from them and Boleslaw's embassy.",
+          "settled": "kept: Hrushevskyi says from whom Thietmar had it: from Germans who had gone to Rus with Bolesław"
+        },
+        {
+          "words": "c2df2641",
+          "kind": "stronger",
+          "said": "Як її звали, звідки вона була і що з нею сталося далі, невідомо.",
+          "why": "Kotliar states only that her name and origin are unknown («ім’я та походження першої дружини невідомі»), not that her subsequent fate is unknown; Thietmar IX.32 only notes her capture in Kyiv (and IX.33 mentions Boleslaw's offer to return her) without explicitly stating that her later fate is unknown.",
+          "settled": "corrected"
+        },
+        {
+          "words": "457fa4c9",
+          "kind": "stronger",
+          "said": "Тоді в Києві княжили вже Ярославові онуки.",
+          "why": "Neither source cited in exercise 5 (Makhnovets p. 81, Halushka) states that the chronicler attributed this thought to Svyatopolk specifically when Yaroslav's grandsons reigned: Halushka says «під контролем Ярослава Мудрого чи його нащадків», and Makhnovets's intro dates the PVL compilation as a whole to 1112–1119 (under grandson Volodymyr Monomakh) while noting it continued earlier 11th-c. compilations; also, unlike para 10, exercise 5 omits the explicit PVL compilation-date sentence before «Тоді».",
+          "settled": "kept: the chronicle was put together in 1112–1119 (Makhnovets, introduction), under grandsons of Yaroslav"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 1134,
+      "text": "e96cbfba",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "4ef412b6 b4a9205a 378465f0 f55d877d 22bff657",
+    "title": "8b201316",
+    "role": "96ebf3fc",
+    "period": "611432d5",
+    "opening": "db9c804b 9a5332fa 3dd65aa4 83ff38d2",
+    "chapters 1": "9216705c 64ffa16c b6bc5143 aa88b2b6 3f98f49f 37c96f35 1b6cebf2 53bd112d 1a4d22ff 8a43d33f 7f79cdca 678a7e9e 5cead726 c80a9dc1 6a92d099 b7c79019 93f2f292 a0790e89 4d91eba7 49c91dfb 7006ab19 ee3416c6 30ea9111 4ef56107 bfb0a4e3 55938629 4daf4078 2f4f8776 f1ab2d33 d2a63c86 a53ef162 7b89ddb9 9db5d819 e9f4ff9c a8e08222 6520cf3a 30f712c6 00618bf5 2146a6c0 f952f25d 7a2a87e1 f4f25091 93b78265 da729d94 aa964402 e712adee 25d194aa 0915a3f6 af2871a7 6ca32ea6 eb9d5236 00364989 8fdec331 434192a6 34148ee9 ca143a1e 0b0f734f a7fda958 ab47408a b00e7d76 f8da5fdc 50cf9def 9fa45269 9fabc6f5 5d18e9f2 bcd0db95 1febb305 c62f61b3 69a0c633 0b9fc025 eca082e3 7f1e200a 8131186d 3b0a27ab",
+    "chapters 2": "a4e10ba1 47401387 a48a0038 f37e0b95 20d8b05f e8b10cd6 f36a7b2a 8b52a21c 263f87ff 8bf2c8df fa41c881 f32dee34 4df5d059 a3ed1225 21812653 ccd8353d ca9c49a2 a04a0b9e 962a5e1c e94ee6dc e54128de 6849880c 295efcb0 25b4e3d0 0b405845 2263ee8d f121b502 094e49aa c33aff5b e6fbad8f 5a5073d9 4b3e3397 244920e1 a364068a 2f9ff891 c3e9b70f cd39cb2b 7a9cffdb e82a5d99 a3e9d693 2eac36c5 5106cac4 aa3ff45a 5cf3c4c7 544a90e3 aa609277 172bb8a9 d16f39d8 6e89dc3d 0d3db67b beaee4f0 1c5fef07 75ff3503 8ffe87f9 3ba80bae 8a3b3ac1 cf7e7134 836e33ca b79ca578 47f53d7c 6e086e9c bc521bf4 d707e244 acf40a44 a8b0583b 1134c099 c6a2de38 e15cea80 5e41aee6 358a7f5f 37975bdb fd50b449 05b352c8 64050d07 2b7dc9c1 2323e3c2 c0c0a5c4 26aecc96 369d8d9c b673e689 93e71923 9830a707 5c01b859 9de3338a 90dd93d5 e6228bd7 90eb64a6 30120a9f f90bd5ca e60fbf0c 16d3426c 618c31b0 d109216d e986c9f7 43ff024e e92c70ba a29bb9d2 9a882ab0 361d95a7 65453778 bdcf52e1 12deb0ad 860fd14e fe05a015 c77e0233 8eee1fe8",
+    "chapters 3": "d7283dd4 c9d57f2f 82bbe28e d49510ac 1df16548 02f891e7 76fd37ec 0c180891 192f0916 6568a083 cc003b45 6702810a 0cc66155 b6956ab5 fb422d50 eef83079 3ea6001f 70662dee cf67c5fe 741f009f e86b2078 7b407e8b 78e7c266 a5c842aa a33f6adb d3844260 279cf6dc daf0f9a2 8bc54261 938d7867 dc1c9468 01095e68 ce733bcd e3133369 390dadff a88b5a0e 56a9a985 9075e675 99512d2f 62d691c9 ecae0487 b5785fee 53c7776c 02e08a02 a7702832 61b6b636 2385d093 6786af4a 509331d9 a68de6c7 b9931d35 ef4d114e 283806ec 6f79a5ff d12e8d8f 41db73bd 6e33369e fde9806a bdcfb906 49912b05 7c3d8d1a 4be2498b 4ca28827 46dc7ddf 9832b614 b04456ba bb4b74c3 d21139f3 876f1fc1 45a1fb8f 9819ef19",
+    "chapters 4": "ef4d869f 6dccb017 cd79ddf8 517b43e3 f1046775 48a1dacf 6c3a9adf c9022d23 4778a461 e171ca94 d28635d7 64bb579b 146352b8 66826110 253c17d1 6bb323d2 d580ff45 a22990c7 83512a79 eeac9c8d 9327eaed 3ad5e943 d690b652 dbb88df8 72e304be 58e3d9b2 ea80c604 ade10949 13564bdd a12f25f2 db076d19 4ecf79d6 898b8117 eb017eba 55aa921c 1ab1088f dd1e2bf3 ecb294c3 c3696e5e 6550c154 d7a4e81d 4b9e1615 69873d17 c4487f89 328260f7 780ea769 5dcfa5a7 5c411018 cda46c6e e6fc40dd ed4973b4 7220251d 664a2ffd 971e4ec9 6df7065e 54e64191 94f7b9c2 a79f6f7d 2d6ea5ed a086a00d 7439d286 40d6b3bc 41429dbd d6061137 87b82c70 56f11b74 ff848141 0d6f9b1c 6329d2dd 5cc30fef 8549f565 555b4776 92f0e13f 0f762735 18d2772b 6bfa6031 1beca29a ef5e21f9 5d68690f 7d8c145f 3c40b930 252e3447 19631237 ecbfd97d 8dce6d0c 3c25d6c3 3604ee72 f8acb5f0 8740f9c3 035be672 f0a24053 c390407e 1e1b159f 9b916597 fb63106a 6c32e237 5c231846 bdc144e8 a1737d3b eb745a50 ff3a24cb 9f43d956 fb9f099e 243a3691",
+    "chapters 5": "c44ee264 4181e37a 664cab28 b6363bb7 972e93b1 b05562b2 dbd70bab 441b2d48 068d4e2e 84460bed 8ec342a8 24844293 4a2ad89a 8178724a 5ca401a0 e46c14ee 459cfe06 c5358307 29e80707 5fd5d189 42356b07 7dcfcb04 71f0755b 295613a1 43d52e58 c94d3571 3c29dc03 5c1b5c97 c889252a 6337e2f2 a545ba1d 66ba92b5 643fb730 f3c1e63c c93a6af9 09138705 0b01f4f1 95a454e0 f5c3eb55 b817539c 31902b2b 715e4e83 8abf1b4b 2cdebf75 f33e9656 ef13821c 2aeb9344 4d409c33 046e0bf4 a49276f5 25ca5299 98162082 ccbc929c 68fb14fb 8c269047 a8a7ccf6 3dc5cefd c4f47d0c 7e6e12a7 01369507 7b8ae75d 2ee12b01 f1c181b9 6b723c77 acb489b1 0cb339e3 c514df1b e0022f0c 55cc09e8 475d26bd 53b55e35 374687ce",
+    "chapters 6": "c7e4ddc5 74c6460e b2c4c945 0f0bf985 9219265a ac8616f8 682d6e14 28844619 1245a443 ead10408 d803bc1f d61d11c4 06126022 c355bd9b 648eb711 b7670a14 9ab74e78 1a63b0d1 3e4ff6d5 0ebf4ac1 43f87d25 6f45865e bda2ed16 a0fd9357 834f9603 1a78a85f",
+    "chapters 7": "1b257e9b 177c0ec2 aaabec75 6cc39932 eb2cf9a7 9ebe58cc 4f196fb6 c66181a0 cb1133e7 04c88aa3 692eba7b 1dd3279a a15eafe2 557c8198 ad8f6abb 7949eaa3 e796c13b d60cbebe af102920 3713f373 61f5eafa 61f45c76 d56c317d 0f9dd078 2cd9a604 7b64c396 4f0b07f9 1c589fe1 4030089a 818f1d0e ad8eed4a 8e1a1c21 9880f55d e02ab961 e0452bd8 e29463bb 6a407b4d fd0e13a2 be8660b1 4c57b931 ee215adf b8d2a2b1 e6472f40 21b76c40 481103eb 8667da65 e13ee9a5 4657ccea ae936d23 9a104270 c200ff7a 6d07d07f 896ad5e3 fce0c492 964a4e0c 86aa6bd0 d79875ce",
+    "chapters 8": "e6296652 409daeb8 881e296d 84bb78d3 665ec853 17b325ef e3e0cece 33187656 5996a599 b779e2c9 c408fff0 b1575da4 74591dbf d52c7229 00c8025b 49a5f2d0 511183fe 5a1349ec ffb4d1ef 5e74f1f8 fbec2d26 296d152e 71cf85ad 7639a544 c5d2946d cd7ce002 f5b95b1c fb64f75a a3915a8d 988de0d8 87dc6699 eb50b6f7 53d50f93",
+    "maps": "74a7b4d9 d3f86c44 70d19aa7",
+    "stops": "74e08061 b1c4d3ce cc050231 22c21fd9 66e8d7b8 4cb29ccc d588bee4 094d9a6a 05e0db27 b1ef354b b51fe818 406acf9b",
+    "glossary": "ff8af133 a37347ae 818a74ec 07bf25f2 3454ff13 03ff190c dad1cde5 c70cd64c ffd00930 36b605d1 2eb29cab 9c72c0b7 5e4cc73f 11a80d39 e7a9604d 47a96502 fd4b8f23 dda4690b a257616f eb5f0371 cea57fb4 bc8c0f26 f8e05bc6 5ff013cd 50962a22 95067b7e 2836aa8a 7f6e562c e9051a7d 137b3c9f b03b5771 4796542f b380f3bf 4f0bed99 01dace6e 31332d24 382bd844 19936c1f 5ab669e6 7cddb8c0 15ffa5d0 32181be2 b48149c9 6f473363 831ad091 1293ee13 b573c744 8bfd7c66 e07b7592 0ebad028 c151818d 08284ba6 646afdd9 1f1994b1 b940019e",
+    "years": "a5131f60 7a596f38 6ba07e0f 9b6252e9 aac2048d 240aac05 78076a93 846914e4 0b1966f6 4fd33e38 8e8153f6 873d5fe1 abacfcae eb8ae4ba e44fc1a1 2b395159 d1f8f9a5 88cd498b 2001f35e 3fbd50e1 bb6b2133 80a3e7df ffffd013 585b14e0 51e39540 88466902 2424abbb 63d7dfd8 cf63913e 94d84954 e682dbe9 cee534fc 7020dfcb ea3a214c c1644377 3bce1b6d 75b61443 dd4a8932 4bd3c614",
+    "family": "40800085 e41bd851 60e26a21 d86a0c05 9f9b8ce8 16f9ad03 7f7552e8 a0147130 b4897a73 1650f7c7 fb1e4305 390c153f de82f639 82d7e82e bdff1d48 e3d68157 e3820521 f7c0517a 9c259a4f a53dd220 c27d6108 6313a5f3 e393e56a fdcea82e 77d285d8 cfb5ef5e 9f56a00c dab7f5a8 9f7d710f 5dc34490 e3d2b020 540877ea b7e667af ceef1646",
+    "afterword": "ba4aba2d 523ae649 893fce22 4100319f 2a379697 c3249ec9 779cfabd 5d9bb30a c7b187ef d23f8f43 1858a3d4 941c8cc9 eb07e080 01127a02 84119f0c cb8939a6 8fee5cf3 6393625d f492a18d c078a35d 72dd198f 904fc4a1 3299244e 75c7efb5 7ac25899 2130f8b3 c61e03f8 ffd5ce3c be60de70 3422e41d da929a1b 215dc61e b4937f59 17ef8204 b1b54711 1d3deef2 b084a2db c009ecc1 3b3d114f 4e490e7c 1257503b",
+    "world": "931a956d 9a7a5dee 646fd0d7 f802a547 8b4e6126 50cc9fbd 310b5665 3561817a",
+    "witness": "986bf1be 473ff309 0b6e4e5f 0298ee09 65243c63 a337d72e ec95db8e f70e0bd4 801e942b fdccdef6 a66dadd9 b6a02e68",
+    "unknown": "786825f5 3c62cc94 b252f729 49a09768 28d6ba89 c6465fe1 bf45b926 25c3d0f8 2edee225 24e851b4 6a6bee7c 49264e78 8f376325 a47b5cae fa84e404 d15fd7f5 950b74c8 5a070cce b0f36804 899ae2c5 1acc80d5 fc8b6174 d680ab2b",
+    "sourceIntro": "25e1b8fa 7a7a4300 91e0f15f 3d33f154 27bc1ad0",
+    "sources": "cd782f83 e32f0ef7 a6984e15 a8d56e46 9b04bec1 74d2745e 7593ccca f29abc19 7d4a6b92 959c4d51 78bf0daa b138346e 805e0a35 6f670095 2957cb13 c13d5bba ca90b7f8 6e414017 fefa4d4a 4036e028 5953ca9b 960b8d0f c42f7cd4 33e291f3 d295a232 0ad489b0 d9da4b77 74349d24 0a344a67 1b414397 70b3568b d2f80c2b d94f9bcc faa57d87 68e5c313 ffde2a72 1f63cc35 0885e1b7 ecdfcce6 3e1508b4 5dcf9bf5 c46dca21 b05d429b 45388915 6de084bf 1bbf46ec f085aca8 a44d9a88 95f83e14 2eec889f 54b0c420 0c3da7f4 d97501c9 fe24e80d 9bd958eb ed3f107b db438277 6d0a6539 28cafb81 57679e06 d2bd100c 19d5be51 4321aea6 0e9cac62 748ad8ab b5749322 bc81e5b7 921a39ef b845f059 8d33d000 0c4449f3 83267bc5 ad8f84aa ea705957 0cc09e2a 4856f03c 49bff9f5 569d3442 9e9ef422 a10e78a9 9c94505c b470e4d0 a47017a2 1683f572 95df368b f38c42d8 a26cfc5b 8804222c ca8289a3 da8b866a ce97f7ad 6f2e9c7c 7136bfa7 d7547309 b6f8c69f 420c1fd3 81034625 acc7364b e9189311 a3d1ee42 69f411d4 f2292ea9 01b1e59c 10717658 8b49d08b 8543f996 1150ce10 a799d1af 3b1e73ee 00da68ba b25181f9 f7cab3d6 c51ede66 e370b3ca 78b43937 10509ccf c9bdbb24 922da42b 7b1bc3bc 1dcf03dd 86112714 73875fa5 356cbb0e 1711ba79 b63f9a2f 88c812c2 b8fed7fa ba05fc76 d0e2bdf1 d8387423 e80b0e8f 01f4b837 7e93319b 8ab3ad99 05f9f8fe ddbcc913 b5beb7c9 06337c6d e6e1c424 d7a2d593 ea5124de b7115490 db4ff431 87e988e7 1dc8343f ef02bd06 27d72afe 9855a025 7baf962e d3579696 c868c1e6 0e2c5967 e53fb1bd 3a461f53 3f898cad d729b188 fa2d0ee2 5d59eb50 9dffa904 df2298ee 2213f45f c85417b3 a12981fd 9f101c36 ba4b6cb7 2f412e58 9ea0c0fe 85653f1d 0229cec7 1b788eec 39317f01 2ffd80af 37a4870c 562210c8 373acd14 ad249881 0072de91 29443842 447b8671 3f274f75 e386a1ce a2a9fb21 afe8b268 69b81eef 96275790 d26ffc61 121c0fed 2e028292 c9b0b1cb e933eefd 12bb91ac f30885eb",
+    "pictures": "9bd98349 416e37ee 41b9593c d3448b85 0fb49262 c05963fb 39b9c5c0 424bfc12 dbbda8b3 ddb25f03 5dbf08eb 1691f5fe 0abce7ed 327253bd 135a3eed 8d011f89 35b68697 eba98a1f 0302f077 6a6af94f d8d2b3c0 c1ffe44e a2523959 da403834 77a24fe9 5307f0e1 8092a101 fe80f986 f533b919 11f648ae c67e57e4 84e531b8 31a8006f 364780c6 3a774956 daca1412 deb99529 e520ab6e 07b7614e f361ad5b d72f44e3 f8577ec2 afbf906e a33265f0 0ba3ba24 f1eb2a63 a22eb3bf 2fb26854 2973328e 366fb5be a375158f 21907627 7dc09ace 22230d78 991747fd 65546856",
+    "visit": "00928414 086a3e1c 128f023b bfa6eca5 18d839ec 0231fe58 fbe04e2a 8fb853f1 58c42a73 eb6390f3 bd7f1dae 2f448fa5 2dcacb95 d494bd27 b535a690 be4dfbb4 49f031fe",
+    "reading": "4d642291 25e0e45c ce3489f7 6f32b1e4 781a06d7 03bdf10b da6c9ab2 11088fba aeec84de 6b95d809 2600f92a 4f00b643 87dc4b09",
+    "sentence": "d14d17c7 2f586241",
+    "attribution": "1a29cdd7 2b83698c 8389dee3",
+    "exercises": "bac26e19 b6cada1d bdc1940b dde6a536 d7871c2d ee62b66b 6ff958ec db07e929 be8255eb b58bfb79 c3e96a21 92fc5260 247efa33 5ce20fd7 5406f494 1167f0c8 5c7ca7b2 f907201c 5d78f433 3d961256 33825769 dcbd3805 5848d67c a6c678fc 3f216da3 c3b1cc18 87f5aaab d2718f6f 1166b3d0 bb471bb6 2904d54e 3a31c84b f5536457 56b5d42e cacf5c51 a5a6873f a64e08d9 2e95f563 585c5fe8 25a82f77 0b30b3ea c7d5f963 553677b4 b9a9a8dc f60e6ad1 dadfb562 d3b41914 83f1d94e 17afb478 32c6e65c d346d56c ae25e5d2 4d5fb0ec e249adc5 5ad8b40a d41c9cfb 4fc5d843 f919ce0b 8effc0bf 3a30a39e 69018553 1d3e35aa ef54e577 815c93d8"
+  }
+}
