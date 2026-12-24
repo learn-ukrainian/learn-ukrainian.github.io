@@ -21,9 +21,7 @@ from scripts.story_checks.page import Page
 Ask = Callable[[str, dict[str, Any]], str]
 ROW = re.compile(r"^- \*\*(.+?)\*\* — (\w+)", re.M)
 FROM_A_PLACE = re.compile(r"[сцз]ьк\w{1,3}\Z")
-IN_A_TABLE = "is an inflected form of"  # the answer of query_ulif for «теліг», which stands under «теліга»
-# Every other answer of query_ulif means that it could not look.
-LOOKED = ("Authoritative miss", "Paradigm for", "Ambiguous ULIF spelling", "paradigm table")
+LOOKED = ("ok", "ambiguous", "not_found", "site_has_no_table")  # every other answer of ULIF: it could not look
 ACCEPT = "If a word or a stress is right, add it with its source to site/src/data/language-checks/accepted.json"
 
 
@@ -73,7 +71,7 @@ def _from_a_place(form: str, fact: dict[str, bool]) -> bool:
 def _answered(answer: str, asked: list[str], sign: str) -> set[str]:
     """The words whose row has the sign. VESUM answers each word; without a row it could not look."""
     rows = dict(ROW.findall(answer))
-    if missing := set(asked) - set(rows):
+    if missing := set(asked) - {word for word, status in rows.items() if status != "UNAVAILABLE"}:
         raise LookupUnavailable(f"no answer for “{min(missing)}”: {answer[:200]}")
     return {word for word, status in rows.items() if status == sign}
 
@@ -82,6 +80,14 @@ def _ulif_forms(reading: dict[str, Any]) -> set[str]:
     """A reading that several lists share names only one of them; the others stand below it."""
     own = {reading["stressed_form"].lower()} if reading["source"] == "ulif" else set()
     return own.union(*map(_ulif_forms, reading.get("supporting_readings", ())))
+
+
+def _printed(entry: dict[str, Any]) -> set[str]:
+    """The headword of an entry and the forms in its table. The server also lists the forms, but not for each entry."""
+    if entry["sections_state"] != "complete":
+        raise LookupUnavailable(f"ULIF could not read “{entry['canonical_headword']}”: {entry['sections_state']}")
+    rows = [row for table in entry["sections"].get("paradigm", ()) for row in table["rows"]]
+    return {entry["canonical_headword"], *(word for row in rows for cell in row for word in words(cell))}
 
 
 def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
@@ -94,8 +100,17 @@ def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
         found = [_answered(ask("verify_words", {"words": batch}), batch, "FOUND") for batch in batches]
         return {form.lower() for forms in found for form in forms}
 
+    def entries(asked: Iterable[str]) -> Iterable[tuple[str, dict[str, Any]]]:
+        """The entries of ULIF whose headword is spelt like a word, each with that word."""
+        for batch in _batches(asked, 40):
+            answer = json.loads(ask("query_ulif_records", {"words": batch, "detail": "compact"}))
+            for record in answer["records"]:
+                if answer["local_copy"]["complete"] is not True or record["status"] not in ("ok", "not_found"):
+                    raise LookupUnavailable(f"ULIF could not look up “{record['word']}”: {record['status']}")
+                yield from ((record["word"], entry) for entry in record["entries"])
+
     def stresses(forms: Iterable[str]) -> dict[str, set[str]]:
-        """What ULIF has, in its forms and in its entries. The server also answers from other lists; those do not count."""
+        """What ULIF has, in its entries and in their tables. The server also answers from other lists; those do not count."""
         forms = set(forms)
         found: dict[str, set[str]] = {form.lower(): set() for form in forms}
         for batch in _batches(forms, 200):
@@ -104,22 +119,20 @@ def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
                 raise LookupUnavailable("the local copy of ULIF is not complete")
             for row in answer["words"]:
                 found[row["input"].lower()].update(*map(_ulif_forms, row["readings"]))
-        for batch in _batches(forms, 40):
-            answer = json.loads(ask("query_ulif_records", {"words": batch, "detail": "compact"}))
-            for record in answer["records"]:
-                if answer["local_copy"]["complete"] is not True or record["status"] not in ("ok", "not_found"):
-                    raise LookupUnavailable(f"ULIF could not look up “{record['word']}”: {record['status']}")
-                for entry in record["entries"]:
-                    printed = {entry["canonical_headword"], *(form["form_stressed"] for form in entry["forms"])}
-                    same = {form.lower() for form in printed if form.replace(ACUTE, "") == record["word"]}
-                    found[record["word"].lower()].update(same)
+        for word, entry in entries(forms):
+            found[word.lower()].update(form.lower() for form in _printed(entry) if form.replace(ACUTE, "") == word)
+        for form in sorted(form for form in forms if not found[form.lower()]):
+            # «теліг» is no headword; it stands in the table of «теліга».
+            answer = json.loads(ask("query_ulif", {"word": form, "sections": ["paradigm"]}))
+            if answer["status"] not in LOOKED:
+                raise LookupUnavailable(f"ULIF could not look up “{form}”: {answer['status']}")
+            if owners := {row["entry_id"]: row["canonical_headword"] for row in answer.get("inflected_form_of", ())}:
+                heads = {head.replace(ACUTE, "") for head in owners.values()}
+                printed = {word.lower() for _, e in entries(heads) if e["entry_id"] in owners for word in _printed(e)}
+                found[form.lower()] = {word for word in printed if plain(word) == form.lower()}
+                if not found[form.lower()]:
+                    raise LookupUnavailable(f"ULIF has “{form}”, but not in the table of {', '.join(owners.values())}")
         return found
-
-    def in_a_table(form: str) -> bool:
-        answer = ask("query_ulif", {"word": form})
-        if not any(sign in answer for sign in LOOKED):
-            raise LookupUnavailable(answer)
-        return IN_A_TABLE in answer
 
     small = _small_words(page)
     left = set(small) - known(small)
@@ -127,7 +140,6 @@ def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
     pieces = known(piece for parts in compounds.values() for choice in parts for piece in choice)
     left -= {form for form, parts in compounds.items() if all(pieces & {*choice} for choice in parts)}
     in_ulif = {form for form, readings in stresses(left).items() if readings}
-    in_ulif |= {form for form in left - in_ulif if in_a_table(form)}
     wrong = {
         form
         for batch in _batches(left, 200)

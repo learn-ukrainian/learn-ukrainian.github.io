@@ -18,14 +18,34 @@ ULIF = {
     "замок": ["за́мок", "замо́к"],
     "алфавіт": ["алфа́ві́т"],
     "козак": ["коза́к"],
-    "теліг": ["телі́г"],
     "волока": ["во́лока"],
 }
 ULIF_RECORDS = {"порадня": ["пора́дня"], "черкеси": ["Черкеси́"], "очерет": ["очерет"], "волока": ["воло́ка"]}
-GUESSED = {"порадня": "пора́дня", "черкеси": "черке́си", "їхвав": "ї́хвав"}  # from a list that is not ULIF
+GUESSED = {
+    "порадня": "пора́дня",
+    "порадню": "пора́дню",
+    "черкеси": "черке́си",
+    "їхвав": "ї́хвав",
+}  # from a list that is not ULIF
 SHARED = {"бояри": "боя́ри"}  # ULIF and the other list agree, and the server names the other one
-ULIF_TABLES = {"порадню": "пора́дня"}
+ULIF_TABLES = {"порадню": ("пора́дня", "пора́дню"), "теліг": ("телі́га", "телі́г")}  # declined form, its entry
 MARKED_WRONG = {"заключний", "бразільський"}
+
+
+def _entry(headword: str, *forms: str, state: str = "complete") -> dict:
+    tables = [{"rows": [["відмінок", "однина"], ["місцевий", f"на/у {form}*"]]} for form in forms]
+    return {
+        "entry_id": 7,
+        "canonical_headword": headword,
+        "sections_state": state,
+        "sections": {"paradigm": tables},
+        "forms_state": "stale_source_snapshot",  # so for one entry in twenty of the real copy
+        "forms": [],
+    }
+
+
+def _record(word: str, *entries: dict) -> dict:
+    return {"word": word, "status": "ok" if entries else "not_found", "entries": list(entries)}
 
 
 def server(tool: str, arguments: dict) -> str:
@@ -58,18 +78,13 @@ def server(tool: str, arguments: dict) -> str:
         ]
         return json.dumps({"source": {"ulif": {"build": {"state": "complete"}}}, "words": rows})
     if tool == "query_ulif":
-        word = arguments["word"]
-        entry = f" '{word}' is an inflected form of: {ULIF_TABLES[word]} (entry 1)." if word in ULIF_TABLES else ""
-        return f"No ULIF entry found for: '{word}'. Authoritative miss.{entry}"
+        owner = ULIF_TABLES.get(arguments["word"])
+        owners = [{"entry_id": 7, "canonical_headword": owner[0]}] if owner else []
+        return json.dumps({"status": "not_found", "authoritative": True, "inflected_form_of": owners})
     if tool == "query_ulif_records":
-        records = [
-            {
-                "word": w,
-                "status": "ok" if w in ULIF_RECORDS else "not_found",
-                "entries": [{"canonical_headword": s, "forms": []} for s in ULIF_RECORDS.get(w, [])],
-            }
-            for w in arguments["words"]
-        ]
+        entries = {w: [_entry(head) for head in heads] for w, heads in ULIF_RECORDS.items()}
+        entries |= {head.replace(ACUTE, ""): [_entry(head, form)] for head, form in ULIF_TABLES.values()}
+        records = [_record(w, *entries.get(w, [])) for w in arguments["words"]]
         return json.dumps({"local_copy": {"complete": True}, "records": records})
     return json.dumps({"problems": []})
 
@@ -165,6 +180,8 @@ def test_word_that_no_dictionary_has_fails(
         ("а́лфавіт", False),
         ("пора́дня", True),
         ("порадня́", False),  # only the entry in ULIF has it
+        ("пора́дню", True),
+        ("порадню́", False),  # a declined form: only the table of its entry in ULIF has it
         ("черке́си", True),  # ULIF has only a name that is spelt like it
         ("очере́т", True),  # ULIF prints it without a mark
         ("боя́ри", True),
@@ -197,17 +214,32 @@ def test_misspelt_word_on_a_card_fails(
             "query_ulif_records",
             {"local_copy": {"complete": False}, "records": [{"word": "їхва", "status": "unavailable", "entries": []}]},
         ),
+        ("inspect_words", "- **їхва** — UNAVAILABLE (clean=0, marked=0)"),
         ("query_ulif", "Sources database not found."),
-        ("query_ulif", "ULIF local copy cannot decide 'їхва'. Treat as unknown, not a negative."),
+        ("query_ulif", {"status": "not_read", "reason": "article_unread"}),
+        (
+            "query_ulif_records",
+            {
+                "local_copy": {"complete": True},
+                "records": [_record("їхва", _entry("їхва", state="missing_table"))],
+            },
+        ),
     ],
 )
 def test_dictionary_that_cannot_look_leaves_no_receipt(tool: str, answer: dict | str, tmp_path: Path) -> None:
     """Defect class: an outage is written down as “the dictionary does not have this word”."""
-    write(tmp_path, life("Князь їхва."))
+    write(tmp_path, life("Князь їхва.", card="ї́хва"))
     said = answer if isinstance(answer, str) else json.dumps(answer)
     with patch.object(command.Sources, "call", lambda _, name, asked: said if name == tool else server(name, asked)):
         assert command.main(["bio/test", "--receipts"], tmp_path) == 2
     assert not (tmp_path / command.RECEIPTS / "bio/test.json").exists()
+
+
+def test_table_without_the_form_leaves_no_receipt(tmp_path: Path) -> None:
+    """Defect class: ULIF names the entry of a declined form, its table has not that form, and the stress goes unchecked."""
+    write(tmp_path, life(card="порадню́"))
+    with patch.dict(ULIF_TABLES, {"порадню": ("пора́дня", "пора́дні")}):
+        assert run(tmp_path, "bio/test", "--receipts") == 2
 
 
 def test_half_written_receipt_is_renewed(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
