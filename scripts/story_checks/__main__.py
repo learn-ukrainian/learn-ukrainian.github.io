@@ -52,7 +52,10 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     faults: list[Fault] = []
     for page in pages:
         path = root / RECEIPTS / f"{page.name}.json"
-        receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        try:
+            receipt = json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError, ValueError:  # ValueError: the last run was stopped while it wrote
+            receipt = None
         if args.receipts and (not receipt or receipt["sha256"] != page.digest()):
             try:
                 receipt = ask_dictionaries(page, ask)

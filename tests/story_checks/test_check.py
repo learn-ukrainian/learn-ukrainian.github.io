@@ -75,6 +75,7 @@ def check(root: Path, page: dict, capsys: pytest.CaptureFixture[str]) -> str:
         "Князь Ґжеґож їхав до міста Львів.",  # names
         "Він сказав: «поиди прочь» — князь „кназю“ їхав.",  # quotations
         'Він сказав: <q>їхал</q> <span class="say">їхал</span> князь.',  # quotations by tag
+        "Він сказав: «поиди<br>прочь» князь.",  # a verse in one quotation
         "— Ѣдучи на службу, помыслилъ есми.",  # old letters without quotation marks
         "Литовсько-польський князь-козак їхав.",  # compounds of known words
         'Князь їхав 25 km до <a href="https://example.org/abc">міста</a>.',
@@ -95,6 +96,8 @@ def test_right_text_raises_no_alarm(text: str, tmp_path: Path, capsys: pytest.Ca
         ("Він сказав заключний.", "VESUM marks “заключний” as wrong"),
         ("Він їхав до бразільський.", "VESUM marks “бразільський” as wrong"),  # not taken for a rare place name
         ("Князь їхва. Фото: Константинъ.", "no dictionary has “їхва”"),  # one old name does not hide the line
+        ('Князь їхва: <span class="old">«ѱхъ <span class="glag">ⱇⱁ</span>»</span>.', "no dictionary has “їхва”"),
+        ("Князь їхва до міста».", "no dictionary has “їхва”"),  # nor does a lost quotation mark
     ],
 )
 def test_word_that_no_dictionary_has_fails(
@@ -102,8 +105,9 @@ def test_word_that_no_dictionary_has_fails(
 ) -> None:
     """Defect class: a misspelt or Russian word reaches a public page."""
     out = check(tmp_path, life(text), capsys)
+    printed = json.dumps(text, ensure_ascii=False)
     line = next(
-        n for n, row in enumerate(json.dumps(life(text), ensure_ascii=False, indent=2).split("\n"), 1) if text in row
+        n for n, row in enumerate(json.dumps(life(text), ensure_ascii=False, indent=2).split("\n"), 1) if printed in row
     )
     assert f"site/src/data/bio/entries/test/entry.json:{line}: chapters 1.paragraphs 1.text: {fault}" in out
 
@@ -115,6 +119,23 @@ def test_stress_of_a_card(card: str, right: bool, tmp_path: Path, capsys: pytest
     """Defect class: a card teaches a stress that ULIF does not have. ULIF writes “алфа́ві́т” when both are right."""
     assert ACUTE in card
     assert (f"the stress of “{card}” is wrong" in check(tmp_path, life(card=card), capsys)) is not right
+
+
+@pytest.mark.parametrize(("card", "word"), [("напеса́ти", "напесати"), ("графф", "графф")])
+def test_misspelt_word_on_a_card_fails(
+    card: str, word: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a card teaches a word that no dictionary has, with or without a stress mark."""
+    assert f"glossary 1.word: no dictionary has “{word}”" in check(tmp_path, life(card=card), capsys)
+
+
+def test_half_written_receipt_is_renewed(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a run stopped while it wrote leaves a receipt that every later run stumbles over."""
+    check(tmp_path, life(), capsys)
+    (tmp_path / command.RECEIPTS / "bio/test.json").write_text('{"sha256": "0', encoding="utf-8")
+    assert run(tmp_path) == 1
+    assert "cannot be read" in capsys.readouterr().out
+    assert run(tmp_path, "--receipts") == 0
 
 
 def test_changed_text_needs_a_new_receipt(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

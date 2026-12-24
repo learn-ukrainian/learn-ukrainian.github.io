@@ -105,7 +105,7 @@ def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
 
 def page_faults(page: Page, receipt: dict[str, Any] | None, accepted: dict[str, dict[str, str]]) -> list[Fault]:
     if not receipt or receipt["sha256"] != page.digest():
-        state = "is old: the text changed after it" if receipt else "is missing"
+        state = "is old: the text changed after it" if receipt else "is missing or cannot be read"
         command = f".venv/bin/python -m scripts.story_checks {page.name} --receipts"
         return [Fault(page, "receipt", f"the dictionary receipt {state}; run {command}")]
     faults, places = [], _small_words(page)

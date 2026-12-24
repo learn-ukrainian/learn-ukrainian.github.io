@@ -1,7 +1,9 @@
 {
- "sha256": "4d6d90939d5a8dc4c3eb1f2eb37e845372f563bc4444a6caf1e032c65288d87e",
+ "sha256": "3a378ca596573530bb00491ac0e14b3b8a92bb0410853e23e2e5cf56cad1f6d4",
  "not in VESUM": {
-  "касог": { "ULIF": true, "marked wrong": false }
+  "касог": { "ULIF": true, "marked wrong": false },
+  "преставитися": { "ULIF": true, "marked wrong": true },
+  "тать": { "ULIF": false, "marked wrong": false }
  },
  "stress": {
   "глаголиця": [ "глаго́лиця" ],

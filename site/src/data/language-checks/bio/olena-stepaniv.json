@@ -1,8 +1,9 @@
 {
- "sha256": "86bc927d4442fb4148b3071701d93bc7907f300e4530779ecba71cbc6b78095a",
+ "sha256": "0d90fc75366f9aea21d9b7e5eac45b11cdc2e50ba8813c601c2ef3ff529b86b8",
  "not in VESUM": {
   "балевиків": { "ULIF": false, "marked wrong": false },
   "вип": { "ULIF": false, "marked wrong": false },
+  "заказ": { "ULIF": true, "marked wrong": true },
   "порадню": { "ULIF": true, "marked wrong": false },
   "порадня": { "ULIF": true, "marked wrong": false },
   "сх": { "ULIF": false, "marked wrong": false },

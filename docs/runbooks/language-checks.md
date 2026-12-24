@@ -20,7 +20,7 @@ text. Without `--receipts` the command does what CI does.
 | `no dictionary has “…”`, `VESUM marks “…” as wrong` | Correct the word. If it is quoted, put it in «…» |
 | `the stress of “…” is wrong` | Take the stress of ULIF |
 | Either, but the word is right | Add it to `site/src/data/language-checks/accepted.json`, with the source or the reason |
-| `the dictionary receipt is old` or `is missing` | Run the command above |
+| `the dictionary receipt is old` or `is missing or cannot be read` | Run the command above |
 | `look at: …` | Decide yourself. Most of these are right, so CI does not stop them |
 
 `accepted.json` holds for all pages. The reviewer reads each new line of it.
@@ -28,8 +28,9 @@ text. Without `--receipts` the command does what CI does.
 ## What it covers
 
 - Every word outside quotations that starts with a small letter: story, notes, cards, captions, questions, sources. It must be
-  in VESUM or ULIF. The parts of a compound are looked up one by one.
-- Every stress mark on a word card. A card without one is caught by `trail-post-bio-series.test.ts`.
+  in VESUM or ULIF. So must the word on a card. The parts of a compound are looked up one by one.
+- Every stress mark on a word card. A card without one is caught by
+  `trail-post-bio-series.test.ts` and `trail-post-history-series.test.ts`.
 - Hidden pages are checked when you name them, but CI asks for a receipt only when `published` is set.
 
 ## What it does not cover

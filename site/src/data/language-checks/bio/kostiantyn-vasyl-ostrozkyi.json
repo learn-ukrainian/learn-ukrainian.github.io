@@ -1,8 +1,9 @@
 {
- "sha256": "5ea5ac49989ae64bfe24837adcad4a90e9f263686003d9e8b4061d5cde9d99c9",
+ "sha256": "1cd31e22a8557c8d566bb952cb54a8d402e8f6983e5cecda6c6b140c147fed55",
  "not in VESUM": {
   "верблюдника": { "ULIF": false, "marked wrong": false },
   "делію": { "ULIF": false, "marked wrong": false },
+  "делія": { "ULIF": false, "marked wrong": false },
   "розд": { "ULIF": false, "marked wrong": false },
   "тарнівськими": { "ULIF": false, "marked wrong": false },
   "тарнівські": { "ULIF": false, "marked wrong": false }

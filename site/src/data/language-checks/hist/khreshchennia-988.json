@@ -1,7 +1,8 @@
 {
- "sha256": "c39d18744d95090fb491a50375b0c727327df912719a6ee65eb69064938bd33f",
+ "sha256": "5046b72c6d9e81a8381620f4a8f7f450075d72c76e60fc4a56f253a7853709f1",
  "not in VESUM": {
-  "зв": { "ULIF": false, "marked wrong": false }
+  "зв": { "ULIF": false, "marked wrong": false },
+  "преставитися": { "ULIF": true, "marked wrong": true }
  },
  "stress": {
   "багрянородна": [],

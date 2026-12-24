@@ -22,10 +22,10 @@ NOT_READ = {"file", "id", "to", "era", "approved", "published", "updated", "type
             "stop", "en", "en_title", "evidenceRefs"}  # fmt: skip
 JOINED = {"text", "sentence"}  # one paragraph in pieces, with a link between them
 QUOTE = " ◦ "
+EMPTY_TAG = re.compile(r"<(?:img|hr|wbr)\b[^<>]*>|<[^<>]*/>")
+INNERMOST = re.compile(r"<(\w+)\b[^<>]*>([^<]*)</\1>")
 QUOTED_TAG = re.compile(
-    r"<(q|blockquote)\b[^>]*>.*?</\1>"
-    r"|<(\w+)\b[^>]*\bclass=\"(?:[^\"]* )?(?:say|old|src-w|src-raw)(?: [^\"]*)?\"[^>]*>.*?</\2>",
-    re.S,
+    r"<(?:q|blockquote)\b|<\w+\b[^<>]*\bclass=\"(?:[^\"]* )?(?:say|old|src-w|src-raw)(?: [^\"]*)?\""
 )
 QUOTED = re.compile(r"«[^«»]*»|„[^„“”]*[“”]|“[^“”]*”")
 BREAK = re.compile(r"</?(?:p|li|ul|ol|h\d|div|summary|details|tr|td|th|figcaption|text|title|desc|br|small|button|span|footer)\b[^>]*>")  # fmt: skip
@@ -59,15 +59,23 @@ class Page:
         return next((n for n, row in rows if whole.search(" ".join(_own(row.replace('\\"', '"'))))), 0)
 
 
+def _without_tag(element: re.Match[str]) -> str:
+    if QUOTED_TAG.match(element[0]):
+        return QUOTE
+    return f"\n{element[2]}\n" if BREAK.match(element[0]) else element[2]
+
+
 def _own(text: str) -> Iterator[str]:
     """The lines of a text without its quotations. A line with several words in old letters is a quotation too."""
-    text = QUOTED_TAG.sub(QUOTE, unicodedata.normalize("NFC", text))
+    text = re.sub(r"<br\b[^<>]*>", "\n", unicodedata.normalize("NFC", text))
+    text = EMPTY_TAG.sub("", text)
+    # From the inside out, so that a tag inside a quotation does not end it.
+    while (shorter := INNERMOST.sub(_without_tag, text)) != text:
+        text = shorter
     text = html.unescape(re.sub(r"<[^>]*>", "", BREAK.sub("\n", text)))
     while (shorter := QUOTED.sub(QUOTE, text)) != text:
         text = shorter
     for line in text.split("\n"):
-        # A verse opens its quotation in one line and closes it in another.
-        line = re.sub(r"«.*|.*»", QUOTE, line)
         old = [word for word in line.split() if OLD_LETTER.search(word)]
         if len(old) > 1:
             continue
@@ -81,7 +89,6 @@ def _walk(value: Any, place: str, key: str, page: Page) -> None:
     if isinstance(value, dict):
         if isinstance(value.get("word"), str) and "meaning" in value:
             page.cards.append(Line(place, unicodedata.normalize("NFC", value["word"])))
-            value = {name: item for name, item in value.items() if name != "word"}
         for name, item in value.items():
             if name not in NOT_READ:
                 _walk(item, f"{place}.{name}" if place else name, name, page)

@@ -1,7 +1,8 @@
 {
- "sha256": "abf2eadbb21c3be1deaa88924baf7893fbccd5cf843369a5e22723991e467034",
+ "sha256": "4eb3df39b3bc414d90b6acbd577e49eff77fde5f1ae1832cc29a9c08539b9556",
  "not in VESUM": {
   "вип": { "ULIF": false, "marked wrong": false },
+  "затворник": { "ULIF": true, "marked wrong": true },
   "рождення": { "ULIF": false, "marked wrong": false },
   "розд": { "ULIF": false, "marked wrong": false },
   "ін": { "ULIF": false, "marked wrong": false }
