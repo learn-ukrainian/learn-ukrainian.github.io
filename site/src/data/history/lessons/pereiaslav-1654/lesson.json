@@ -2,7 +2,7 @@
   "published": true,
   "approved": {
     "page": "plans/history-drafts/pereiaslav-1654/render/draft.html",
-    "sha256": "2f9e779631fd5e2fd8315cd9f228283f9befefc089c42df02128c8f9ce8d7f17"
+    "sha256": "79106dc6783ec253698295ba6d5a833ec5bd8688cb0d6b6ce0a492252b10e6a3"
   },
   "year": 1654,
   "era": "pine",
@@ -918,7 +918,7 @@
           "type": "row",
           "id": "p39",
           "at": {
-            "stop": "1",
+            "stop": "8",
             "label": "Чигирин · 1654"
           },
           "body": [
