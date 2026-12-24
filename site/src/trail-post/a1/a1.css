@@ -10,7 +10,6 @@
 .a1 em {
   font-style: normal;
   font-weight: 400;
-  white-space: nowrap;
   color: var(--soft);
 }
 .a1 .tag {
@@ -76,14 +75,19 @@
   color: var(--primary);
 }
 
+/* Running text with a hanging number. In a flex row, a long title and its state broke each other's words. */
 .a1 .lessons li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  padding-block: 0.3rem;
+  padding: 0.3rem 0 0.3rem 2.6rem;
+  text-indent: -2.6rem;
+}
+.a1 .lessons li > * {
+  text-indent: 0;
+}
+.a1 .lessons li > :not(:last-child) {
+  margin-right: 0.4rem;
 }
 .a1 .lessons i {
-  flex: none;
+  display: inline-block;
   width: 1.9rem;
   font-style: normal;
   font-variant-numeric: tabular-nums;
