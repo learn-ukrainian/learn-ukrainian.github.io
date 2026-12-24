@@ -68,7 +68,7 @@ test('approved story, euphony corrections and source distinctions survive conver
   expect(paragraphs.map((p) => p.n)).toEqual(Array.from({ length: 92 }, (_, i) => i + 1));
   // The 92 paragraphs after approved euphony edits, rr-sirko-1 reader fixes, and Wikipedia removal.
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    '37a71239825737bff1eb927c163a5f537fcb07c212df43dc7a1fb755deaf5faa',
+    'd2290cac733cdbc35c8b9e3bf47ab458a73602919496abd73c88f9a3e12b0f86',
   );
   expect(prose[7]).toContain('воював разом із Богданом Хмельницьким');
   expect(prose[13]).toContain('в оповіді про похорон Сірка');
