@@ -24,8 +24,9 @@ Each release adds one row. A fault is counted once, even when the page repeats i
 
 **Named** is the checker's list. **Held** means that whoever corrected the page opened the source and
 agreed. These faults are corrected, except in the eight first lives: those are accepted texts, so their
-faults went to the CTO as a list. The last row takes its faults from `#14414`. Of the 448 faults
-named in the first three rows, 246 said more than the source, 102 were wrong and 100 were wrong references.
+faults went to the CTO as a list. The faults of the four lives of the first Cossack age come from `#14414`.
+Of the 448 faults named on the 23 sampled pages, 246 said more than the source, 102 were wrong and 100 were
+wrong references.
 
 ## What each step catches
 
@@ -97,4 +98,5 @@ kind of sample.
 - One of the 26, a page number on Roksolana's page, could not be opened. It is not counted.
 - The step where a fault began was found by comparing versions, partly by hand. Faults corrected on the way
   are not seen.
-- The last two rows were read by one model only, so by the rate above they still hold unnamed faults.
+- The eight first lives and the four lives of the first Cossack age were read by one model only, so by the
+  rate above they still hold unnamed faults.
