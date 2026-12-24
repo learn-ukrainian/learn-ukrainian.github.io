@@ -1366,6 +1366,9 @@ function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation
   return dedupeViolations(violations);
 }
 
+// A source code left unexpanded, or a Latin letter posing as a Ukrainian word.
+const STRAY_MARK_RE = /\{[A-Z]+\d*:\d+\}|(?<=[а-яіїєґ][,;]? )[aceiopxy](?= [а-яіїєґ])/g;
+
 function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Violation[] {
   const check = 'mixed-script-or-invisible-character';
   const { slug, story, markdown } = entry;
@@ -1420,10 +1423,7 @@ function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Viola
       violations.push({ slug, check, detail: `${location} | U+${codePoint}` });
     }
 
-    // A source code left unexpanded, or a Latin letter posing as a Ukrainian word.
-    for (const [found] of visible.matchAll(
-      /\{[A-Z]+\d*:\d+\}|(?<=[а-яіїєґ][,;]? )[aceiopxy](?= [а-яіїєґ])/g,
-    )) {
+    for (const [found] of visible.matchAll(STRAY_MARK_RE)) {
       violations.push({ slug, check, detail: `${location} | ${found}` });
     }
 
@@ -1637,7 +1637,7 @@ function detectChoppyNarrative(entry: LoadedBiography): Violation[] {
     : [];
 }
 
-// --- Check: every picture links to its Commons file page and to a free licence ---
+// --- Check: every picture links to its Commons file page and to the free licence it names ---
 const FREE_LICENCE_PATH_RE =
   /^\/(?:licenses\/by(?:-sa)?\/(?:[123]\.0|2\.5|4\.0)(?:\/[a-z]{2})?|publicdomain\/(?:mark|zero)\/1\.0)\/$/;
 
@@ -1661,19 +1661,32 @@ function creditAddressKind(href: string): 'file' | 'licence' | 'other' {
   return 'other';
 }
 
+/** The words that a credit must use for a licence address, e.g. /licenses/by-sa/2.0/fr/ → CC BY-SA 2.0 FR. */
+function licenceLabel(href: string): string {
+  const [, , name, version, country] = new URL(href).pathname.split('/');
+  if (name === 'mark') return 'суспільне надбання';
+  if (name === 'zero') return 'CC0';
+  return ['CC', name, version, country].filter(Boolean).join(' ').toUpperCase();
+}
+
 function detectPictureCreditAddresses(entry: LoadedBiography): Violation[] {
   const check = 'picture-credit-address';
   const { slug, story } = entry;
   const template = htmlParseWindow.document.createElement('template');
   return [story.opening, ...story.pictures].flatMap(({ file, credit }) => {
     template.innerHTML = credit;
-    const hrefs = [...template.content.querySelectorAll('a')].map(
-      (link) => link.getAttribute('href') ?? '',
-    );
+    const links = [...template.content.querySelectorAll('a')];
+    const hrefs = links.map((link) => link.getAttribute('href') ?? '');
     const outside = PICTURE_OUTSIDE_COMMONS[`${slug}/${file}`];
     const kinds = hrefs.map((href) => (href === outside ? 'file' : creditAddressKind(href)));
     const problems = hrefs.filter((_, i) => kinds[i] === 'other').map((href) => `wrong: ${href}`);
     if (!kinds.includes('file')) problems.push('no Commons file page');
+    for (const [i, link] of links.entries()) {
+      const label = link.textContent.replaceAll('\u00a0', ' ');
+      if (kinds[i] === 'licence' && label !== licenceLabel(hrefs[i])) {
+        problems.push(`${label} leads to ${hrefs[i]}`);
+      }
+    }
     // The first seven lives name some licences in words, without a link.
     if (!kinds.includes('licence') && !(slug in LEGACY_PARAGRAPHS_PER_MINUTE)) {
       problems.push('no free licence');
@@ -2224,6 +2237,32 @@ it('keeps every life of the series public (defect class: bio_listed_life_unpubli
   expect(loadPublished().map(({ person }) => person)).toEqual(order);
 });
 
+// The lives whose own tests ended when this one began, with their approved number of exercises.
+const APPROVED_EXERCISES: Readonly<Record<string, number>> = {
+  'olha-kyivska': 3,
+  sviatoslav: 4,
+  volodymyr: 3,
+  yaroslav: 4,
+  'anna-yaroslavna': 3,
+  monomakh: 4,
+  nestor: 4,
+  'roman-mstyslavych': 4,
+  'mykhailo-chernihivskyi': 4,
+  'lev-danylovych': 3,
+  'yurii-lvovych': 4,
+  'kostiantyn-ostrozkyi': 4,
+  roksolana: 3,
+};
+
+it('keeps the approved lives and all their exercises (defect class: bio_life_or_exercise_lost)', () => {
+  const kept = everyLife.flatMap(({ slug, story }) =>
+    slug in APPROVED_EXERCISES
+      ? [[slug, story.exercises?.join('').match(/<section\b/g)?.length] as const]
+      : [],
+  );
+  expect(Object.fromEntries(kept)).toEqual(APPROVED_EXERCISES);
+});
+
 it('keeps every life under its own person in the plan (defect class: bio_wrong_person_number)', () => {
   for (const { slug, person, story } of everyLife) {
     const name = people.find(({ n }) => n === person)?.name;
@@ -2239,6 +2278,7 @@ describe.each(laterLives)('the life at /bio/$slug/', ({ slug, story, markdown })
     const file = join('../plans/bio-drafts', DRAFT_FOLDERS[slug] ?? slug, 'draft.md');
     // A draft ends a line of verse with a backslash and writes a source link as [name](address).
     const draft = readFileSync(file, 'utf8').replace(/\\$/gm, '');
+    expect(draft.match(STRAY_MARK_RE)).toBeNull();
     const passages = draft.split(/\n{2,}/).flatMap((block) => {
       const found = block.match(/^([\s\S]+)\[\^(\d+)\]$/);
       return found ? [{ n: Number(found[2]), text: found[1] }] : [];
@@ -2623,15 +2663,19 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     ).toEqual(['{PVL:12}', 'i']);
   });
 
-  it('rejects a look-alike host, a wrong path, a licence that is not free and a missing link behind a picture (defect class: bio_series_picture_credit_address_synthetic)', () => {
+  it('rejects a look-alike host, a wrong path, a licence that is not free or not the one named, and a missing link behind a picture (defect class: bio_series_picture_credit_address_synthetic)', () => {
     const file = 'https://commons.wikimedia.org/wiki/File:Portrait.jpg';
     const licence = 'https://creativecommons.org/licenses/by-sa/4.0/';
     const problems = (...hrefs: string[]) => {
       const entry = makeCleanSyntheticEntry();
-      entry.story.opening.credit = hrefs.map((href) => `<a href="${href}">x</a>`).join(' · ');
+      entry.story.opening.credit = hrefs
+        .map((href) => `<a href="${href}">CC BY-SA 4.0</a>`)
+        .join(' · ');
       return detectPictureCreditAddresses(entry).map(({ detail }) => detail);
     };
     expect(problems(file, licence)).toEqual([]);
+    const other = 'https://creativecommons.org/licenses/by/4.0/';
+    expect(problems(file, other)).toEqual([`portrait | CC BY-SA 4.0 leads to ${other}`]);
     for (const wrong of [
       'https://commons.wikimedia.org.example.net/wiki/File:Portrait.jpg',
       'https://example.net/?u=https://commons.wikimedia.org/wiki/File:Portrait.jpg',
