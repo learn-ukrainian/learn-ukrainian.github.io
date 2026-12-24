@@ -1,0 +1,42 @@
+---
+/** The page with the lines of many lessons, in the order of the lessons. */
+import TrailPostShell from '../../trail-post/shell/TrailPostShell.astro';
+import { TRAIL_POST_STRINGS } from '../../trail-post/strings';
+import FirstLine from './FirstLine.astro';
+import type { FirstLine as Line } from './first-lines';
+
+interface Props {
+  lines: Line[];
+}
+const title = 'Lines from Ukrainian literature';
+---
+
+<TrailPostShell title={title} section={{ href: '/', name: TRAIL_POST_STRINGS.brand.uk }}>
+  <slot name="head" slot="head" />
+  <div class="wrap first-lines" lang="en">
+    <h1>{title}</h1>
+    <p>Some lessons end with a real line by a Ukrainian writer. Here are these lines, in the order of the lessons.</p>
+    <ol>
+      {Astro.props.lines.map(({ lesson }) => <li><FirstLine lesson={lesson} onShelf /></li>)}
+    </ol>
+  </div>
+</TrailPostShell>
+
+<style>
+  .first-lines {
+    max-width: 47.5rem;
+    padding-block: clamp(2rem, 6vw, 4rem);
+  }
+  h1 {
+    font-size: clamp(2.1rem, 6vw, 3.4rem);
+  }
+  h1 + p {
+    margin: 1rem 0 0;
+    font-size: 1.15rem;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

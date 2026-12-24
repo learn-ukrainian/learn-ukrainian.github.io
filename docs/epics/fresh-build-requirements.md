@@ -3,8 +3,8 @@
 > Sub-epic [#8397](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/8397), parent #7994.
 > Source: operator direction, 2026-09-21. Status: **accepted by the operator 2026-09-21** (requirements
 > R-01…R-34 and the defaults in §4, with Q7 and Q8 changed as recorded there; R-35 added by operator
-> ruling the same day). This file is the frozen input for the plan schema, the arcs, the plans and
-> the build prompts. A later change to a requirement is made here first, then downstream.
+> ruling the same day, R-36 by the decision of 2026-12-24). This file is the frozen input for the
+> plan schema, the arcs, the plans and the build prompts. A later change to a requirement is made here first, then downstream.
 
 ## 1. What changes and what does not
 
@@ -144,6 +144,26 @@ bands, decodable print, answer keys and the existing publication approvals.
   full-batch generator with no single-word entry point, and `scripts/atlas/fill_local.py --slug`
   only enriches articles that already exist. Admitting one new lemma, enriching it and exporting
   its shard on demand must be built (Atlas lane, #4387) before the build can trigger it.
+
+### Real lines
+
+- **R-36 A real line by a Ukrainian writer closes a lesson that has earned it** (decided 2026-12-24, every
+  level from A1 to C2). The card stands after the last part of the lesson. It finds its line by the number of the
+  lesson in the data file, so the author of a lesson does nothing. How a line gets into the file:
+  1. **Only a really good line.** A lesson without one gets none. Nobody fills a gap or bends a sentence.
+  2. **Taught.** Every word and ending was taught by that lesson; the script measures this
+     (`scripts/readings/a1_line_fit.py` for A1). A person judges the construction and records the lesson that
+     teaches it. A line that comes too early moves to a later lesson. A note says where a familiar word means
+     something else.
+  3. **Read in its place.** The person who proposes a line opens the passage, not only the line. A line that says
+     something else there is left out.
+  4. **Exact.** The text as printed, with every cut marked, and the writer, the work, the year and the translator.
+     Never a Russian writer, never Soviet propaganda.
+  5. **Two reviewers from different model families** check the Ukrainian, the passage, the scene and the notes.
+  6. **The operator reads the new lines once per level, on one page,** and accepts them. Only then may a learner
+     see them.
+
+  The example is A1: [the 26 accepted lines](../research/ideas-2026-12-22/plans/first-true-line.md).
 
 ### Scope and order
 

@@ -1240,7 +1240,7 @@ entries:
     kind: doc_family
     paths: [docs/bio-epic/**]
     purpose: 'BIO phase-2 sequence allocation and the phase-4 wiki rewrite queue with its rubric (epic #2309).'
-    keywords: [bio wiki queue, phase-4 rubric, bio allocation]
+    keywords: [bio wiki queue, phase-4 rubric, bio allocation, quality of lives and lessons, fault rate, statement check]
     lifecycle: active
     owner: seminars-bio
     query:

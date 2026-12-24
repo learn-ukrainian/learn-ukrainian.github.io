@@ -6,7 +6,7 @@ day for the new A1+ course, and again after advice from GPT 6.3 Astra and Gemini
 
 | Order | Plan | Fits A1+? | First version | Waits for |
 | ---: | --- | --- | --- | --- |
-| 1 | [The first true line](first-true-line.md) | **Yes: 26 lines, from lesson 4 on.** A unit without a good line gets none | The card and one shelf page, hidden | Review of the lines, a person's approval, the first built lessons |
+| 1 | [The first true line](first-true-line.md) | **Yes: 26 lines, from lesson 4 on.** A unit without a good line gets none | The card and one shelf page, hidden | The first built lessons. The 26 lines were accepted on 2026-12-24 |
 | 2 | [Situations, Two lives, Dojo to lab](situations.md) | **Yes, with new wording: from lessons 35, 54 and 87** | Three conversations in Practice: 3 PRs, about 9 worker-hours | Review of the new wording; six pictures |
 | 3 | [Ukrainian cloud dictionary](cloud-dictionary.md) | **No use for A1** | 24 terms on KubeDojo's glossary page: 2 PRs, about 6 worker-hours | Permission to change that page |
 | 4 | [Text X-Ray](text-xray.md) | **No use for A1;** starts at A2 | 12 passages in Practice: 2 PRs, about 7 worker-hours | A Ukrainian review of every passage |
@@ -25,9 +25,9 @@ belongs to KubeDojo and can run beside it. Text X-Ray stays last: it gives A1 no
 
 [`a1_line_fit.py`](../../../../scripts/readings/a1_line_fit.py) reads the lines, [`a1-texts.yaml`](a1-texts.yaml) and the
 A1+ word list. It gives the first lesson after which every word **form** is taught: its letters, its word and its ending. Run it
-again when the word list changes. The command is in [the first plan](first-true-line.md#3-how-to-repeat-the-check).
+again when the word list changes. The command is in [the first plan](first-true-line.md#3-the-data-and-how-to-repeat-the-check).
 
-- The word list (PR #14263, 1,505 words) is a draft, so every lesson number can move.
+- The word list (1,505 words) is a draft, so every lesson number can move.
 - Endings in units 9 to 14 come from the outline only. Those units have no lesson notes yet.
 - The script checks words and endings. A person judges the construction, and that judgement is recorded beside the
   result. **A text that comes too early waits for a later lesson. Nobody bends natural Ukrainian to make it fit.**
@@ -36,7 +36,7 @@ again when the word list changes. The command is in [the first plan](first-true-
 
 | # | Decision | Recommendation |
 | --- | --- | --- |
-| 1 | Who gives final approval to the literary lines? | The operator, or one person the operator names |
+| 1 | Who gives final approval to the literary lines? | **Decided 2026-12-24:** the operator, once per level. The 26 lines of A1+ are accepted |
 | 2 | May KubeDojo's published Ukrainian glossary page change? | Yes, in one reviewed PR |
 | 3 | May we write to the CNCF Ukrainian translators? | Yes, one comment, with the operator approving the text |
 | 4 | May new pages be published for the first time? | Decide per page, on a preview |

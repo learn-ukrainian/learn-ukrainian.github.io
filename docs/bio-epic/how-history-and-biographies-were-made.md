@@ -2,7 +2,7 @@
 
 This note answers how the history lessons and biographies were built from the repository's
 first commit on 2025-11-28 through 2026-12-18, and records the single-biography process as
-of 2026-12-19.
+of 2026-12-24.
 
 History came first; biographies came later. The legacy biography track and empty history plans
 are scheduled for removal under `#13929`, so this page cites Git commits rather than legacy
@@ -12,8 +12,9 @@ file paths that will vanish.
 
 > Each life is written from real historical sources, never Russian ones. Readers from three
 > different AI families test it blind for clarity, a separate model checks every sentence
-> against its source, and a Ukrainian editor reads it last. The finished page and its
-> Markdown file go through a final review, and a life that passes it goes live.
+> against its source, and a Ukrainian editor reads it last. Two models from different companies
+> compare the finished page with its sources once more. The page and its Markdown file go
+> through a final review, and a life that passes it goes live.
 
 ## Timeline: 2025-11-28 to 2026-12-18
 
@@ -119,11 +120,13 @@ Every period below cites at least one commit that resolves on `main`.
 
 ## How One Biography Is Made
 
-*Snapshot as of 2026-12-19.*
+*Snapshot as of 2026-12-24.*
 
 1. **Sources first.**
    Letters, memoirs, documents, and scholarly work for the person are collected before
-   writing starts. Russian-language sources are never used.
+   writing starts. Russian-language sources are never used. Page numbers, names and titles are
+   looked up in the opened source here, once; a mistake found later is corrected everywhere at
+   the same time.
 2. **Writing.**
    One model writes the life as a true story for adult readers (B2–C1), with source notes
    attached to the story's paragraphs naming their historical sources (in the published
@@ -139,8 +142,9 @@ Every period below cites at least one commit that resolves on `main`.
    schooling — and mark where they got lost, lost interest, or felt the text sounded
    translated, preachy, or cold. Vasyl Stus took four rounds.
 4. **Fact check after every rewrite.**
-   A model from another company checks each sentence against its cited source. The last
-   check focuses on newly added text.
+   A model from another company checks each sentence against its cited source. What is added
+   after the first text (sentences, captions, dates, map cards) is checked at once, with the
+   source open.
 5. **Ukrainian editor.**
    A final independent reader reads the whole text as a demanding Ukrainian editor.
 6. **The page.**
@@ -149,13 +153,26 @@ Every period below cites at least one commit that resolves on `main`.
 7. **Into the site, hidden.**
    The checked text goes into the site data word for word, with tests, and a model from a
    different family reviews it before merge.
-8. **Final review and publication.**
+8. **Every statement against its source.**
+   Before publication two models from different companies, neither seeing the other's list, open
+   each cited source and compare it with every statement of the finished page: story, notes,
+   cards, timeline, map and family tree. One model alone misses about a quarter of the faults; the
+   numbers, and the table that each release continues, are in
+   [How True Are the Published Lives and History Lessons?](quality-of-lives-and-lessons.md).
+   In the four lives published together on 2026-12-24 (Dashkevych, Vyshnevetskyi,
+   Kostiantyn-Vasyl Ostrozkyi, Kosynskyi) one model compared 1,241 statements and named 16 wrong
+   ones, 26 that said more than their source, and 34 with a wrong page number or a damaged
+   quotation. Typical faults were a fact credited to the wrong historian, a guess told as
+   a fact, and a date taken from a letter for the date of the event. The editor opens each
+   passage again before changing anything, because the checker also errs, and then corrects
+   every field that repeats the statement.
+9. **Final review and publication.**
    New biographies and corrections to published lives both go through the rendered-page
    review below, and repeat it on the corrected revision. Since 2026-12-23 a life that has
    passed it goes public without a further approval.
    - *First publication:* a small pull request sets `published`, adds the `whats_new` note
-     and puts the person into `series.json`. Until then the shared test for hidden lives in
-     `trail-post-bio-series.test.ts` holds the page to every check of the series.
+     and puts the person into `series.json`. The shared test `trail-post-bio-series.test.ts`
+     checks every life, hidden or public, so a new life brings no test file of its own.
    - *Correction of a public life:* its date in `whats_new` and its place in `series.json`
      stay as they are.
 
