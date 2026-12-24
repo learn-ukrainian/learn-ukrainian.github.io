@@ -253,7 +253,10 @@ select = [
     "SIM",   # flake8-simplify
     "RUF",   # Ruff-specific rules
     "PLC0415",  # import-outside-top-level (scripts/api and scripts/project_api only; advisory API import hygiene)
+    "ASYNC230",  # blocking open() in an async function (#13164: product routes stalled the event loop)
 ]
+# Rules of scripts/audit/bug_rule_ratchet.py: a `# noqa` for one of them is not unused.
+external = ["BLE001", "DTZ005", "PLW1510"]
 ignore = [
     # Legitimate project-specific ignores (Ukrainian codebase)
     "RUF001",  # ambiguous Unicode char in string — Ukrainian text is the product
