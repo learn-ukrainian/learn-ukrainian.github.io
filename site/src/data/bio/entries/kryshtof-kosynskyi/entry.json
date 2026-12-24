@@ -1,0 +1,1685 @@
+{
+  "published": false,
+  "person": 18,
+  "title": "Криштоф Косинський",
+  "role": "Козацький гетьман",
+  "period": "XVI століття",
+  "era": "madder",
+  "duration": "10 частин · ≈ 16 хв читання",
+  "opening": {
+    "file": "znak",
+    "width": 480,
+    "height": 571,
+    "alt": "Кам’яний рельєф: бородатий чоловік високо підняв булаву, у другій руці шабля, обабіч озброєні люди",
+    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%BD%D0%B0%D0%BA_0398.jpg\">Пам’ятний знак повстанню 1591 року в Білій Церкві</a>. Обличчя скульптор уявив, бо справжнього ми не знаємо",
+    "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%BD%D0%B0%D0%BA_0398.jpg\">Пам’ятний знак повстанню Косинського в Білій Церкві</a> · Світлина: Voky89, 2020 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+  },
+  "chapters": [
+    {
+      "number": "I",
+      "title": "У п’ятницю",
+      "paragraphs": [
+        {
+          "n": 1,
+          "text": [
+            "Восени 1591 року Криштоф Косинський зайняв Білу Церкву. ",
+            {
+              "word": 0,
+              "label": "Гармати"
+            },
+            " завів до замку, а в середу замкнувся з чотирма козаками на раду. На п’ятницю призначив ",
+            {
+              "word": 1,
+              "label": "присягу"
+            },
+            ". Хто не хоче втратити голови, має присягнути йому, Косинському."
+          ],
+          "evidence": "<strong>1.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «Koszinski, miawszy radę we srodę przesłą», «naznaczeł dzięn przysięgi w przyszły piątek, ktorzyby gardł zbyc nie chcieli»; <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=11\">Тесленко, с. 121</a>: «iedno ze czterema Kozaki zawarł». Лист князя Василя-Костянтина Острозького до сенаторів, жовтень 1591 року."
+        },
+        {
+          "n": 2,
+          "text": [
+            "Та Біла Церква вже присягала. Королеві. Місто послало до Косинського п’ятьох людей сказати, що вдруге воно не присягне «і під страхом смерті»."
+          ],
+          "evidence": "<strong>2.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «Gdy piąci człowieka od siebie do nie[g]o poszełali, y[z] przysięgac do gardła nie chcząm, bo iusz I[ego] K[rolewskiey] M[iłosci] przysięgali». Переклад коротких слів — <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=8\">Леп’явко, 1994, № 4, с. 127</a>: «присягати і під страхом смерті не хотіли». Леп’явко гадає, що п’ятеро були шляхтичами."
+        },
+        {
+          "n": 3,
+          "text": [
+            "«Тих п’ятьох перед собою зараз казав розстріляти», — читаємо в тогочасному листі. «Зараз» тут означає «одразу». А чи прозвучали постріли, у листі не сказано."
+          ],
+          "evidence": "<strong>3.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «thych piąci przed szobą zarasz kazał rostrzeliac». Переклад — <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=8\">Леп’явко, 1994, № 4, с. 127</a>. Лист говорить про наказ. Чи його виконали, інших звісток немає."
+        },
+        {
+          "n": 4,
+          "text": [
+            "Хто ж це писав? Князь Василь-Костянтин Острозький, київський ",
+            {
+              "word": 2,
+              "label": "воєвода"
+            },
+            ", один із найбагатших ",
+            {
+              "word": 3,
+              "label": "магнатів"
+            },
+            " на українських землях Речі Посполитої, польсько-литовської держави, і ворог Косинського. Сам він там не був. Про все розповів йому ",
+            {
+              "word": 4,
+              "label": "шпигун"
+            },
+            ", «чоловік дуже певний». Іншого свідка тієї п’ятниці ми не маємо."
+          ],
+          "evidence": "<strong>4.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «spieg z Biały Czerkwie, człowiek bardzo pewny»; <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=11\">Тесленко, с. 121</a>: підпис «Constanty x[iązę] Ostrowskie, woiewoda». <a href=\"https://history.org.ua/?termin=Ostrozkyj_V\">ЕІУ, «Острозький Василь-Костянтин»</a>: «Вважався одним із найбагатших магнатів укр. земель Речі Посполитої»."
+        },
+        {
+          "n": 5,
+          "text": [
+            "Місто й саме недавно бунтувало. За рік чи два до того воно здобуло ",
+            {
+              "word": 5,
+              "label": "самоврядування"
+            },
+            ", втратило його в суді й узялося за зброю. Міщан тоді розбили. Тепер, як порахував князь, до них увійшло п’ять тисяч козаків."
+          ],
+          "evidence": "<strong>5.</strong> <a href=\"https://history.org.ua/?termin=Bilotserkivske_miske_1589\">ЕІУ, «Білоцерківське міське повстання»</a>: «Міщани вчинили збройний опір, але були розбиті.» Події 1589–1590 років. <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «zebrawszy się z 5.000, w Białłą Czerkiew wiechali». Число назвав князь, коли просив допомоги."
+        },
+        {
+          "n": 6,
+          "text": [
+            "Умовляти Косинського взявся старий козацький ",
+            {
+              "word": 6,
+              "label": "ватажок"
+            },
+            " Ян Оришовський. За тим самим листом, мало не розстріляли і його. Ледве втік."
+          ],
+          "evidence": "<strong>6.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=11\">Тесленко, с. 121</a>: «mało go nie rostrzeliąno, ze liedwie z Białły Czerkwie vciekł». У рукописі прізвище записано «Bryszewski», видавець виправляє на «Oryszewski»."
+        },
+        {
+          "n": 7,
+          "text": [
+            "Звідки ж узявся чоловік, якому мало присягати ціле місто? І чого він не поділив із князями Острозькими?"
+          ],
+          "evidence": "<strong>7.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «białoczerkiewczom wszystkim szobie przysięgac kazał». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6\">Леп’явко, 1994, № 4, с. 125</a>: «ще не отриманий Косинським маєток прибрали до рук українські магнати»."
+        }
+      ]
+    },
+    {
+      "number": "II",
+      "title": "Від Криштофа",
+      "paragraphs": [
+        {
+          "n": 8,
+          "text": [
+            "За п’ять років до тієї середи, у травні 1586-го, з Низу, тобто з ",
+            {
+              "word": 7,
+              "label": "пониззя"
+            },
+            " Дніпра, до козаків прибігла ",
+            {
+              "word": 8,
+              "label": "сторожа"
+            },
+            ". Хан збирається переправлятися! У суботу почалася ",
+            {
+              "word": 9,
+              "label": "переправа"
+            },
+            ", і козаки били татар на воді."
+          ],
+          "evidence": "<strong>8.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n45\">«Listy», 1868, с. 34</a>, примітка видавця, лист Богдана Микошинського від 22 травня 1586 року: «ot Krysztofa z Nizu ot Tawani i ot gorodkow», «na wodie gromilismy ich»."
+        },
+        {
+          "n": 9,
+          "text": [
+            "Від кого прибігла сторожа, гетьман Микошинський написав одним іменем: «від Криштофа». Прізвища не додав. Історики гадають, що то був Косинський. Якщо так, це перша звістка про нього."
+          ],
+          "evidence": "<strong>9.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n45\">«Listy», 1868, с. 34</a>: «Bohdan Mikoszynskiy, Hetman Wojska Zaporozskoho». <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «приймаєть ся звичайно, що се Косинський, і се мабуть так». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6\">Леп’явко, 1994, № 4, с. 125</a>: «є підстави припускати, що це був саме Косинський»."
+        },
+        {
+          "n": 10,
+          "text": [
+            "Родом він був із Підляшшя, мабуть, із дрібної шляхти. Нині це переважно схід Польщі. Скільки йому було років, хто були його батьки, якої він був віри? Цього ми не знаємо."
+          ],
+          "evidence": "<strong>10.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6\">Леп’явко, 1994, № 4, с. 125</a>: «відомо тільки, що він родом з Підляшшя». <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=2\">Леп’явко, 2019, с. 64</a>: «należał do drobnej szlachty». <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «Народність і релїґія його не звісні». <a href=\"https://history.org.ua/?termin=Kosinskii_K\">ЕІУ, «Косинський»</a>: «р. н. невід.»."
+        },
+        {
+          "n": 11,
+          "text": [
+            "На мапі 1613 року є латинський запис: Косинський пограбував і спустошив Козлов, султанове місто в Криму. Тепер це Євпаторія. Коли таке сталося, мапа мовчить. Може, 1589 року. Тоді, за однією звісткою, козаки йшли на Козлов на вісімдесяти ",
+            {
+              "word": 10,
+              "label": "чайках"
+            },
+            "."
+          ],
+          "evidence": "<strong>11.</strong> <a href=\"https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/\">Вирський, с. 125</a>, прим. 16: «Kosinscio Kozlovum, Turcarum Imperatoris civitates, depraedati et depopulati sunt»; «Ймовірно, що це був той самий напад на Козлов, який уславив як козацького ватажка Кшиштофа Косинського». <a href=\"https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/\">Вирський, с. 126</a>, прим. 19: «козаки йшли на 80 чайках». У звістках 1589 року, які наводить Вирський, Косинського не названо."
+        },
+        {
+          "n": 12,
+          "text": [
+            "Навесні 1590 року про Косинського згадав сам король Сигізмунд III. Він уже посилав його з листом до козаків. Того ж року король доручив йому набрати на Поділлі три тисячі ",
+            {
+              "word": 11,
+              "label": "охочих"
+            },
+            " воювати з турками й татарами. Косинський набрав."
+          ],
+          "evidence": "<strong>12.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=5\">Леп’явко, 1994, № 4, с. 124</a>, лист від 25 квітня 1590 року: «через посланців наших Загоровського і Косинського раніше … до вас писали». <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=2\">Леп’явко, 2019, с. 64</a>: «otrzymał od króla polecenie zwerbowania na Podolu trzech tysięcy ochotników», «Kosiński sprawił się ze swoim zadaniem»."
+        },
+        {
+          "n": 13,
+          "text": [
+            "А війна не почалася. Набраним людям так і не заплатили."
+          ],
+          "evidence": "<strong>13.</strong> <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=3\">Леп’явко, 2019, с. 65</a>: «Wynagrodzenia ani rekompensaty nie otrzymali również zwerbowani przez Kosińskiego ochotnicy.»"
+        },
+        {
+          "n": 14,
+          "text": [
+            "Самому Косинському за службу призначили землю над Россю, села Рокитну й Ольшаницю. ",
+            {
+              "word": 12,
+              "label": "Маєток"
+            },
+            " був великий, хоч і пустий. У київському суді вже й оголосили, що нового пана введено у ",
+            {
+              "word": 13,
+              "label": "володіння"
+            },
+            "."
+          ],
+          "evidence": "<strong>14.</strong> <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «Косинському дано велику, але пусту маєтність Рокитну над р. Рокитною на Поросю, і зза неї й пішла біда.» <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=5\">Леп’явко, 1994, № 4, с. 124</a>: «К. Косинському — Рокитну і Ольшаницю», «введення цих осіб у володіння маєтностями, здійснена королівським дворянином у київському гродському суді»."
+        },
+        {
+          "n": 15,
+          "text": [
+            "Та землю забрали, перш ніж він її отримав. Забрали двоє князів. Один — Олександр Вишневецький, черкаський староста. Другий — Януш Острозький, волинський воєвода і син того самого Василя-Костянтина."
+          ],
+          "evidence": "<strong>15.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6\">Леп’явко, 1994, № 4, с. 125</a>: «ще не отриманий Косинським маєток прибрали до рук українські магнати». <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>, прим. 38: «про черкаського старосту (1580–1593) князя Олександра Вишневецького». <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=9\">Тесленко, с. 119</a>, прим. 51: «про волинського воєводу (1585–1593)» князя Януша Острозького."
+        },
+        {
+          "n": 16,
+          "text": [
+            "Згодом Януш запевняв, що землю куплено: спершу Вишневецький купив Рокитну в Косинського, а тоді він, Януш, — у Вишневецького. Другу купівлю засвідчено. А де папір, у якому Косинський погоджується на першу? Такого паперу немає."
+          ],
+          "evidence": "<strong>16.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6\">Леп’явко, 1994, № 4, с. 125</a>: «належного документа, де Косинський засвідчив би добровільність цього акту, не існує». Януш пояснював це 1599 року. <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>, прим. 11: «знаємо ті купна, хиба дав якесь відчіпне». Там само переказано думку Руликовського, що Косинський продав пустку, бо не міг її заселити."
+        },
+        {
+          "n": 17,
+          "text": [
+            "Отож 1591 року козаки чекали на свою ",
+            {
+              "word": 14,
+              "label": "платню"
+            },
+            ", а їхній ватажок мав іще й власну кривду. Що важило більше, історики сперечаються досі."
+          ],
+          "evidence": "<strong>17.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6\">Леп’явко, 1994, № 4, с. 125</a>: «Несплата грошей була головним приводом до повстання», «Його особисті мотиви можна розцінювати тільки як привід, невеликий поштовх». <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: повстання «було в початках своїх нїчим, як зачіпкою козацького ватажка»."
+        }
+      ]
+    },
+    {
+      "number": "III",
+      "title": "До осені",
+      "paragraphs": [
+        {
+          "n": 18,
+          "text": [
+            "20 травня 1591 року люди Косинського ночували в Прилуці під Вінницею. Ішли вони, як писав старий Острозький, «до Волох», у молдавський бік, і вели якогось «господарика», що хотів сісти там на престол."
+          ],
+          "evidence": "<strong>18.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=3\">Тесленко, с. 113</a>: «вони вже були на марші, і 20 травня ночували в містечку Прилука під Вінницею». Так Тесленко читає ушкоджений лист Миколая Язловецького. <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>, лист князя від 30 травня: «mayąnc przy sobie iakie[g]o hospodaryka, szly do Walach». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=7\">Леп’явко, 1994, № 4, с. 126</a>: «кілька тисяч чоловік під керівництвом Косинського хотіли йти в Молдавію». Тесленко застерігає, що в листі Язловецького Молдавії не названо (<a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=3\">Тесленко, с. 113</a>, прим. 11)."
+        },
+        {
+          "n": 19,
+          "text": [
+            {
+              "word": 15,
+              "label": "Навздогін"
+            },
+            " їм князь першим послав свого слугу, теж князя, Кирика Ружинського."
+          ],
+          "evidence": "<strong>19.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>: «Za nymy szedl naprod sluga moy Ruzynsky Kyryk». Видавець пояснює, що це князь Кирик Ружинський (<a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>, прим. 35)."
+        },
+        {
+          "n": 20,
+          "text": [
+            "Кирик гнався не за чужим. Дружина Косинського Маруша походила з Ружинських, і Кирик був її братом. Усі четверо братів Маруші бували козацькими отаманами чи гетьманами, а їхній батько служив у князя Острозького. Що думав Кирик, доганяючи чоловіка своєї сестри, ніхто не записав."
+          ],
+          "evidence": "<strong>20.</strong> <a href=\"https://history.org.ua/?termin=Ruzhynski_rid\">ЕІУ, «Ружинські»</a>: «Михайла, Богдана, Кирика, Миколая, Ганну та Марушу (дружину гетьмана Війська Запорозького К.Косинського», «Пізніше був київ. підвоєводою кн. В.-К.Острозького (1575–81).» Документа про шлюб енциклопедія не називає. <a href=\"https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/\">Вирський, с. 135</a>: «на їх сестрі був одружений герой взяття Козлова-Євпаторії 1589 р. – Кшиштоф Косинський»."
+        },
+        {
+          "n": 21,
+          "text": [
+            "В ",
+            {
+              "word": 16,
+              "label": "урочищі"
+            },
+            " Кобиля козаків перейняли. Князь рахував так: козаків три тисячі, панського війська близько десяти. Але при козаках було сімнадцять гармат."
+          ],
+          "evidence": "<strong>21.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>: «wzebrawszy sie ych trzy thysioncze», «bylo naszich o dzesienc thysienczy», «iakosz Kozaczy z ssobą myali szedmnasczie dzial»."
+        },
+        {
+          "n": 22,
+          "text": [
+            "І бою не було. Домовилися, що козаки чотири тижні постоять у Пикові й почекають звістки від короля. Їм пообіцяли ",
+            {
+              "word": 17,
+              "label": "сукно"
+            },
+            " й гроші."
+          ],
+          "evidence": "<strong>22.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>: «mayą w Pykowie zmeszkac 4 niedzili», «obeczuyąnc ym oth Krolia Ie[g]o M[iłosci] sukna y peniodzi». <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=5\">Тесленко, с. 115</a>: «шляхетське військо не наважилося вступити у відкритий бій». Так Тесленко пояснює, чому сторони домовилися."
+        },
+        {
+          "n": 23,
+          "text": [
+            "Чотири тижні минули. Минуло й літо. У серпні Косинський пише з Пикова товаришам:"
+          ],
+          "evidence": "<strong>23.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 13: «Dan z Pijkowa miesiąca augusta». Року в листі немає. 1591-й ставлять Грушевський, Леп’явко й Тесленко (<a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=4\">Тесленко, с. 114</a>, прим. 21)."
+        },
+        {
+          "n": 24,
+          "text": [
+            "— Нічого не чекайте, одразу прибувайте до нас. Скажіть слузі пана Претвича від імені війська, що більше чекати його не будуть. Мусимо самі про себе подбати. Мабуть, доведуть нас до зими, як і торік. На святого Яна мали нам дати, а тепер уже до осені йдеться."
+          ],
+          "evidence": "<strong>24.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 13: «WM. nieczekaiącz niczego, do nas zaraz bijwaicze. A mowczie słudze Pana Pretficowemu imjeniem woiskowęm, ze więceij Jego Mczij czekacz niebendą, musim o sobie przemyslacz», «Podobno w zimę nas prziwodzą tak iako tak rok ieszcze na Jana s. mieli nam dacz a teras iusz ku iesieni przisło». Переклад наш. Український переклад Грушевського — <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>."
+        },
+        {
+          "n": 25,
+          "text": [
+            "Під листом стоїть: «Криштоф Косинський і все ",
+            {
+              "word": 18,
+              "label": "рицарство"
+            },
+            "»."
+          ],
+          "evidence": "<strong>25.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 13: «Krzistow Kosinsky i wsitko Riczerstwo»."
+        },
+        {
+          "n": 26,
+          "text": [
+            "У жовтні старий князь розповів про Пиків інакше. Козаки вдерлися туди силоміць, убивали й палили. Про травневу угоду, про сукно й гроші в цьому листі ані слова."
+          ],
+          "evidence": "<strong>26.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «włomieli się gwałthęm w ząmek y miasta». Жовтневий лист — <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=8\">Тесленко, с. 118</a> і далі. <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=5\">Тесленко, с. 115</a>: «маєток низовики не захопили силою». Тесленко вірить травневому листові, а спустошення пояснює тим, що грошей не привезли."
+        },
+        {
+          "n": 27,
+          "text": [
+            "Пише князь і про Чуднів, місто його сина Януша. Козаки напали там на ",
+            {
+              "word": 19,
+              "label": "ярмарок"
+            },
+            " і вбили понад сто невинних людей. Чи було їх справді стільки, перевірити нема в кого. Але й промовчати про них не можна."
+          ],
+          "evidence": "<strong>27.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «w iarma[r]k na miasto Czudnow naiachawszy, liudzi niewinnych okrutnie na smierc przesz sto człowieka zabieli». Про вбитих на ярмарку маємо лише слово князя."
+        }
+      ]
+    },
+    {
+      "number": "IV",
+      "title": "Що було в скриньці",
+      "paragraphs": [
+        {
+          "n": 28,
+          "text": [
+            "Із Білої Церкви, пише князь, Косинський послав по присягу далі. Шістсот козаків рушили до Богуслава, і тамтешній ",
+            {
+              "word": 20,
+              "label": "підстароста"
+            },
+            " ледве втік. Потім вони мали йти до Корсуня."
+          ],
+          "evidence": "<strong>28.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «Do Bochusława posłał 600 człowieka», «podstarosci liedwo thesz vcziekł», «Thymze liudziem kazał isc do Corszunia dlia takowyze przysięgi»."
+        },
+        {
+          "n": 29,
+          "text": [
+            "А Черкаси й Канів? «Знать, уже присягли». Напевно князь не знає."
+          ],
+          "evidence": "<strong>29.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «Czyrkasczy y kaniewsczy snac iusz przysięgali». Слово «snac» означає здогад."
+        },
+        {
+          "n": 30,
+          "text": [
+            "Присягнути Косинському — це, може, вже й не слухатися короля. А він, за тим самим листом, повівся як володар: послав по містечках і селах збирати ",
+            {
+              "word": 21,
+              "label": "чинш"
+            },
+            " ",
+            {
+              "word": 22,
+              "label": "готівкою"
+            },
+            ". Послав і до Паволочі, маєтку Кирика Ружинського. Аж тепер привезли й королівські гроші, і Косинський роздавав козакам і їх."
+          ],
+          "evidence": "<strong>30.</strong> <a href=\"https://history.org.ua/?termin=Kosinskogo_Povstannya\">ЕІУ, «Косинського повстання»</a>: присяга «юридично могло трактуватися як вихід тих, хто присягнув, з-під підданства короля». <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=11\">Тесленко, с. 121</a>: «poszłał do wszystkich okolicznych miasteczek, do Pawołocz y do inszych, wybierac czynsz pięniądzmi gothowymi, takze y do sioł». Там само, прим. 75: Паволоч була «приватним маєтком князя Кирика Ружинського». Королівські гроші привіз Якуб Претвич."
+        },
+        {
+          "n": 31,
+          "text": [
+            "Старий князь просив сенаторів про поміч. Він уже не раз писав королеві, а той велів перетерпіти. І князь терпів, «затикаючи вуха від плачу вбогих людей». Тепер козаків щодня більшає, «і літа мої мені вже того не дозволять»."
+          ],
+          "evidence": "<strong>31.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «abym do czaszu skromnie tho znosieł», «zathykaiąc vszy od płaczu liudzi vbogich», «cierpliwie znosiełęm»; <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=11\">Тесленко, с. 121</a>: «y liatha moie iusz mi thesz do the[g]o nie dopusczą». Переклад наш."
+        },
+        {
+          "n": 32,
+          "text": [
+            "У січні 1592 року до луцького суду надійшла ",
+            {
+              "word": 23,
+              "label": "скарга"
+            },
+            " і від князя Януша. 29 грудня, виїжджаючи з Білої Церкви, Косинський удерся до ",
+            {
+              "word": 24,
+              "label": "комори"
+            },
+            " підстарости Дмитра Курцевича-Булиги й забрав ",
+            {
+              "word": 25,
+              "label": "скриньку"
+            },
+            ". У ній були ",
+            {
+              "word": 26,
+              "label": "коштовності"
+            },
+            ", гроші й папери."
+          ],
+          "evidence": "<strong>32.</strong> <a href=\"https://archive.org/details/aruzr-3-1/page/31\">АЮЗР, ч. III, т. 1, с. 31</a> — скаргу записано 9 січня 1592 року: «который на сесь часъ гетманомъ козацкимъ се учинилъ»; <a href=\"https://archive.org/details/aruzr-3-1/page/32\">АЮЗР, ч. III, т. 1, с. 32</a>: «месеца декабра двадцатъ-девятого дня», «шкатулу съ клейнотами, съ пенязми, зъ листами взялъ»."
+        },
+        {
+          "n": 33,
+          "text": [
+            "Які ж папери? Князівські ",
+            {
+              "word": 27,
+              "label": "привілеї"
+            },
+            " на Білу Церкву, на Богуслав. І «на Рокитную». На ту саму землю, що мала бути його."
+          ],
+          "evidence": "<strong>33.</strong> <a href=\"https://archive.org/details/aruzr-3-1/page/32\">АЮЗР, ч. III, т. 1, с. 32</a>: «на староство Белоцерковское и Богуславъ», «и на Рокитную». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=9\">Леп’явко, 1994, № 4, с. 128</a>: згадка про Рокитну «служить серйозною підставою для того, щоб пов’язувати дії Косинського з його особистими претензіями до Острозьких»."
+        },
+        {
+          "n": 34,
+          "text": [
+            "Чи знав Косинський, що лежить у скриньці? Скарга цього не каже. А про розбиту комору Булиги старий князь писав іще в жовтні. То Косинський приходив двічі чи котрийсь із князів наплутав? Невідомо."
+          ],
+          "evidence": "<strong>34.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>, жовтень 1591 року: «naprzod odbiwszy komore kniazia Bulhy». <a href=\"https://archive.org/details/aruzr-3-1/page/32\">АЮЗР, ч. III, т. 1, с. 32</a>: 29 грудня. Януш підозрював, що Косинського хтось намовив: «снать зъ направы чиее»."
+        }
+      ]
+    },
+    {
+      "number": "V",
+      "title": "Друге вухо",
+      "paragraphs": [
+        {
+          "n": 35,
+          "text": [
+            "Король послав шістьох комісарів дізнатися, звідки пішли ці кривди, і покарати винних. Серед шістьох був і Олександр Вишневецький, один із тих двох, хто забрав Рокитну. А очолив комісію Миколай Язловецький, старший над козаками від короля."
+          ],
+          "evidence": "<strong>35.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=9\">Леп’явко, 1994, № 4, с. 128</a>, королівський універсал від 16 січня 1592 року: «звідки такі кривди і морди початок свій взяли і від котрих людей», «Комісія мала досить поважний склад з шести осіб», «очолював її Микола Язловецький — офіційний патрон козацтва». <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 12: сам він підписався «starszij woiska Zaporoskiego»."
+        },
+        {
+          "n": 36,
+          "text": [
+            "Косинський засів у замку в Трипіллі. 10 березня Язловецький пише козакам із Фастова:"
+          ],
+          "evidence": "<strong>36.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 12: «Dan w Chwastowie 10 dnia Marcza Roku Bozego 1592.» <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=10\">Леп’явко, 1994, № 4, с. 129</a>: Косинський «облюбував собі нову резиденцію в Трипіллі, де, почувши про комісію, укріпився у замку»."
+        },
+        {
+          "n": 37,
+          "text": [
+            "— Розумію, що ви вчинили це через Косинського, зрадника короля. Розумію й те, що за одного ",
+            {
+              "word": 28,
+              "label": "лотра"
+            },
+            " всі терпіти не схочете. Іменем короля наказую: видайте його. А ні, то з Божою поміччю помщуся на вашій крові."
+          ],
+          "evidence": "<strong>37.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n32\">«Listy», 1868, с. 21</a>, № 12: «zesczie tho uczynili kwoli Koszinskiemu zdraijczij Króla Jego Mczi», «za iednego łotra wszysczy cierpiecz niezechczeczie», «rozkazuiącz tho wam imieniem Jego Krolewskieij Mczi Pana mego, abysczie tego lothra wydali»; <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>: «na krwi waszeij za pomoczą Bożą mscziłbijm się». Лист скорочено, переклад наш."
+        },
+        {
+          "n": 38,
+          "text": [
+            "Козаки його не видали."
+          ],
+          "evidence": "<strong>38.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=10\">Леп’явко, 1994, № 4, с. 129</a>: козаки «на пропозиції Язловецького не погодились»."
+        },
+        {
+          "n": 39,
+          "text": [
+            "Під Трипіллям комісари зрозуміли, що сил замало. Оголосили козаків поза законом, а потім таки домовилися: козаки поводитимуться сумирно й скинуть Косинського з гетьманства. Щоправда, за іншою розповіддю, розійшлися ні з чим."
+          ],
+          "evidence": "<strong>39.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=10\">Леп’явко, 1994, № 4, с. 129</a>: «реальних шансів провчити свавільців вони не мають», «тільки позбавлять Косинського колишнього гетьманства, не видаючи його». Постанова поза законом — 14 березня. <a href=\"https://history.org.ua/?termin=Kosinskogo_Povstannya\">ЕІУ, «Косинського повстання»</a>: «Переговори з комісарами завершилися безрезультатно.» Косинський пише королеві, що їх у Трипіллі здобували з гармат, гаківниць і рушниць, а Бог дав їм перемогу (<a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg\">Лист Косинського 1592 року, знімок 2</a>)."
+        },
+        {
+          "n": 40,
+          "text": [
+            "Минуло півроку. 15 вересня 1592 року в Каневі лист до короля підписує «Криштоф Косинський, гетьман Війська Запорозького, і всі молойці». Гетьман. У Пикові цього слова під листом іще не було."
+          ],
+          "evidence": "<strong>40.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «Krzÿsztoph Kosinskÿ Hetman woiska zaporoskie[go] ÿ wszÿsczÿ moloÿczÿ», «Dath Wkaniewie 15 Septembr[is] Anno 1592»."
+        },
+        {
+          "n": 41,
+          "text": [
+            "Починають козаки з докору. Вони вже писали, а відповіді немає й досі. Просять заслуженої платні. За короля ладні й померти, іншого пана в чужих землях не шукають. «А нам його було б легко знайти», — додають."
+          ],
+          "evidence": "<strong>41.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_01.jpg\">Лист Косинського 1592 року, знімок 1</a>: «zadne[go] Responsu od W. kro: mczi nasze[go] Mcziwe[go] Pana ÿ do te[go] czasu niemamÿ», «zadne[go] Pana nienaÿduiącz w Postronnich Panstwach», «Czo bÿ nąm łatwie naliescz». Переклад наш."
+        },
+        {
+          "n": 42,
+          "text": [
+            "Вони вже й шукали. Менш як за рік до того Косинський просився на службу до московського царя. Лист пропав, але вціліла відповідь Бориса Годунова, і з неї видно, що писали козаки: їх у Києві три тисячі. Одні хочуть до «царя християнського» в Угорську землю, інші — до шведського короля. Годунов обіцяв гроші й харч. Та на царську службу козаки не пішли."
+          ],
+          "evidence": "<strong>42.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=3\">Леп’явко, 1994, № 5, с. 118</a>: «а вас-то зараз у Києві козаків людей годних три тисячі». <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=4\">Леп’явко, 2019, с. 66</a>: Леп’явко датує лист «w listopadzie bądź grudniu 1591 roku»; <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=6\">Леп’явко, 2019, с. 68</a>: «Odpowiedź Borysa Godunowa była jednoznacznie pozytywna.», «Kozacy ukraińscy ostatecznie nie wstąpili na służbę do cara.» 1994 року він іще писав: «чи здійснилося це співробітництво, нам невідомо» (<a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=3\">Леп’явко, 1994, № 5, с. 118</a>)."
+        },
+        {
+          "n": 43,
+          "text": [
+            "Далі гетьман розповідає королеві про Переяслав. Коли київський воєвода, тобто старий Острозький, воював Білу Церкву, переяславці з його наказу напали на сонних козаків. «Близько п’ятисот чоловік уві сні побили, помордували й потопили», а добро їхнє розшарпали, «як вовки хижі»."
+          ],
+          "evidence": "<strong>43.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg\">Лист Косинського 1592 року, знімок 2</a>: «z własne[go] Roskazania Je[go] mczi Pana woiewodÿ kÿewskie[go] naonczas kiedÿ Biala czerkiew woiowal», «o Pięcz set czlowieka we spiączki pobili, pomordowali ÿ potopili», «iako wilczÿ Drapiezni miedzÿ się rozszarpali». Переклад наш."
+        },
+        {
+          "n": 44,
+          "text": [
+            "Зруйнували, пише він, і Терехтемирівський монастир, козацький ",
+            {
+              "word": 29,
+              "label": "шпиталь"
+            },
+            ". Образи потрощили, мертвих викопали з могил."
+          ],
+          "evidence": "<strong>44.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg\">Лист Косинського 1592 року, знімок 2</a>: «szpital nasz», «Manastÿr Terechtimirowskÿ Dom bozÿ Modlitewnÿ zburzÿli», «obrazÿ Polupali», «Martwÿch»; <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «z grobow wÿkopowali»."
+        },
+        {
+          "n": 45,
+          "text": [
+            "Острозький теж писав про Переяслав і теж про втоплених. Тільки в нього людей топили козаки. Можливо, правду кажуть обидва. Спершу переяславці побили козаків, а згодом козаки взяли місто, вбили підстаросту й багатьох ",
+            {
+              "word": 30,
+              "label": "шляхтичів"
+            },
+            "."
+          ],
+          "evidence": "<strong>45.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «liud niewynny w Nieprze topieli». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=9\">Леп’явко, 1994, № 4, с. 128</a>: «побили і пограбували декілька сот козаків», «Козаки вбили місцевого підстаросту і багато шляхти». Дві події розрізняє Леп’явко. Перша почалася «десь з 1589—1590 рр.»."
+        },
+        {
+          "n": 46,
+          "text": [
+            "Переяславцям присудили заплатити сто п’ятдесят тисяч кіп литовських грошей, а потім присуд скасували. Косинський пише, що короля ввели в оману. Тому й просить:"
+          ],
+          "evidence": "<strong>46.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=9\">Леп’явко, 1994, № 4, с. 128</a>: «штраф у 150 тисяч кіп литовських грошей»; комісія «начебто була затримана козаками у Василькові» й присудила під їхнім тиском. <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg\">Лист Косинського 1592 року, знімок 2</a>: «omÿlneÿ», тобто неправдивої, справи королеві подав теребовельський староста Якуб Претвич."
+        },
+        {
+          "n": 47,
+          "text": [
+            "— Не хиліть свого панського вуха на один бік, хоч би хто на теперішньому сеймі говорив про нас неприязно. Прихиліть і друге вухо, щоб вислухати нас, найменших підданих і слуг своїх."
+          ],
+          "evidence": "<strong>47.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «nie racz W. kro. Mcz. na iednę stronę vcha swe[go] panskie[go] ku wÿsluchaniu naklaniacz», «Racz tesz W. kro: mcz ÿ Drugie[go] vcha swe[go] Panskie[go] naklonicz ku wÿsluchaniu nas naimnieiszÿch Poddanÿch ÿ slug swÿch». Переклад наш."
+        },
+        {
+          "n": 48,
+          "text": [
+            "Себе вони звуть рицарськими людьми. «Аби кому» верховодити над собою не дали: ні воєводі з військом, ні переяславцям."
+          ],
+          "evidence": "<strong>48.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «liudzie Rÿczerzsczÿ sludzÿ», «liada komu nad sobą przewodzicz niedali». Далі названо воєводу «zwoiski» та переяславців."
+        },
+        {
+          "n": 49,
+          "text": [
+            "Решту королеві мають розповісти ",
+            {
+              "word": 31,
+              "label": "посланці"
+            },
+            ", а з ними «товариш наш старий» Ян Оришовський. Той самий, якого в Білій Церкві, за словами князя, мало не розстріляли. Помирилися? Чи князь перебільшив?"
+          ],
+          "evidence": "<strong>49.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «Pan Ian Orÿszewskÿ towarzÿsz nasz Starÿ». <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=11\">Тесленко, с. 121</a>: «mało go nie rostrzeliąno». Питання без відповіді: джерела не пояснюють, що сталося між двома листами."
+        }
+      ]
+    },
+    {
+      "number": "VI",
+      "title": "Сім бочок вина",
+      "paragraphs": [
+        {
+          "n": 50,
+          "text": [
+            "Тієї осені старий Острозький скаржився сеймові: козаки кілька разів приходили на Київ і забрали із замку найкращі гармати й порох. Королівське військо князеві не помогло. Гетьман Замойський, який колись виклопотав для Косинського два села, казав, що це приватна справа Острозького і його ж таки вина."
+          ],
+          "evidence": "<strong>50.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=10\">Леп’явко, 1994, № 4, с. 129</a>: «Козаки низові по кількакрот на місто і на замок київський надходили». <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «козацькі розрухи — се приватна справа Острозького і пішла з його вини»; там само, прим. 11: «dwie wsi, ktory był i. m. pan hetman (Замойский) ziednał u k. i. m. Kosinskiemu»."
+        },
+        {
+          "n": 51,
+          "text": [
+            "У січні 1593 року король усе-таки скликав проти козаків шляхту трьох воєводств, і вона збиралася в князевому місті Костянтинові. Князя пробували намовити на згоду. Відповідь була коротка: про згоду він не думає, хоче козаків «переслідувати зброєю»."
+          ],
+          "evidence": "<strong>51.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=3\">Леп’явко, 1994, № 5, с. 118</a>: «16 січня король видав універсал про «посполите рушення» проти козаків». Воєводства — Київське, Брацлавське й Волинське. <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n34\">«Listy», 1868, с. 23</a>, № 14, Станіслав Жолкевський, 28 січня 1593 року: «o iednaniu z niemi Książe Je° M. niemijsli, chcze ich armis perseąui». Костянтинів — маєток князя (<a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>, прим. 63)."
+        },
+        {
+          "n": 52,
+          "text": [
+            "Косинський стояв в Острополі. Довідавшись про ці збори, відійшов трохи на схід, до П’ятки. І там, і там він стояв на землі Острозьких."
+          ],
+          "evidence": "<strong>52.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4\">Леп’явко, 1994, № 5, с. 119</a>: «Косинський, який стояв у Острополі, дізнавшись про приготування противника, відійшов трохи на схід». <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «окопав ся під м. Пяткою, недалеко від Чуднова, в тихже Острозьких маєтностях»."
+        },
+        {
+          "n": 53,
+          "text": [
+            "Що робилося в П’ятці тієї зими, найбарвистіше розповів Симон Пекалід, придворний поет Острозьких. Його козаки п’ють, танцюють, співають жартівливих пісень і вчать коней тягти воза в заметах. Косинський під’їжджає четвіркою. Так бачив його поет, а не свідок."
+          ],
+          "evidence": "<strong>53.</strong> <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>, поема 1600 року: «одні танцювали, Інші стояли гуртом і співали пісні жартівливі», «Першим сюди на четвірці призвідник походу Косинський»."
+        },
+        {
+          "n": 54,
+          "text": [
+            "Аж ось надходить військо князя Януша. У поемі гетьман спалахує гнівом, хапає сокиру й розрубує сім бочок вина. ",
+            {
+              "word": 32,
+              "label": "Трунок"
+            },
+            " тече вулицею, брами зачиняють. І це не п’яна витівка. Він, як пояснює примітка до перекладу, заборонив козакам упиватися."
+          ],
+          "evidence": "<strong>54.</strong> <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>: «Сам же Косинський, розлютившись, гостру сокиру схопивши, Бочок аж сім розрубав з животворним вином, і потоком Вакхів блаженний напій скрізь по вулиці міста полився». Примітка 57 до перекладу: «К. Косинський заборонив війську впиватися і знищив трунок.»"
+        },
+        {
+          "n": 55,
+          "text": [
+            "А з першого козацького ряду, пише поет, хтось гукає до панського війська:"
+          ],
+          "evidence": "<strong>55.</strong> <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>: «Й хтось з козаків, що у першім ряду йшов, що можна й не можна Мовити, вголос кричав»."
+        },
+        {
+          "n": 56,
+          "text": [
+            "— Гей, юнаки, ви чого прибули сюди, виродки жирні? Звикли усі ви лише полювать на зайців боязливих!"
+          ],
+          "evidence": "<strong>56.</strong> <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>, переклад Володимира Маслюка. Слова вигадав поет."
+        },
+        {
+          "n": 57,
+          "text": [
+            "Тепер без поезії. 2 лютого 1593 року Косинський вивів козаків із міста в поле ",
+            {
+              "word": 33,
+              "label": "табором"
+            },
+            ", за зчепленими возами. Звідти вони вбили понад двісті коней. Ряди шляхти рідшали."
+          ],
+          "evidence": "<strong>57.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4\">Леп’явко, 1994, № 5, с. 119</a>: «передумавши оборонятись в місті, вийшов з нього табором», «вбили понад двісті коней противника». Дата за новим календарем — <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «2 лютого н. ст., 23 сїчня ст. ст.». Про вози — <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>: «Коні в вози запрягають і з’єднують», «Табором це козаки називають». Навіщо козаки вийшли з міста, історики пояснюють по-різному."
+        },
+        {
+          "n": 58,
+          "text": [
+            "І тоді вдарив Януш Острозький. Його ",
+            {
+              "word": 34,
+              "label": "кіннота"
+            },
+            " розколола табір, а таке в козацькій історії траплялося рідко. ",
+            {
+              "word": 35,
+              "label": "Вершників"
+            },
+            " було шістсот. У поета — тисяча."
+          ],
+          "evidence": "<strong>58.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4\">Леп’явко, 1994, № 5, с. 119</a>: «Острозькому вдалося розколоти табір противника». Там само — шістсот вершників. <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>: «Тисячу вершників вів крізь дощі, і вітри, і морози»."
+        },
+        {
+          "n": 59,
+          "text": [
+            "Козаки тікали, а глибокий сніг заважав їм. То вже була, за словами хроніста, не битва, а «забій і різь»."
+          ],
+          "evidence": "<strong>59.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4\">Леп’явко, 1994, № 5, с. 119</a>, переказ хроніста Лубенського: «не валка, але забій і різь наступили, а глибокі сніги поворот утікаючим ще сильно затруднили»."
+        },
+        {
+          "n": 60,
+          "text": [
+            "Скільки їх полягло? Костя Чешинський, ",
+            {
+              "word": 36,
+              "label": "війт"
+            },
+            " із Вишнівця, пише, що козаків — понад дві тисячі, а в князя не загинуло й десяти. Не загинуло й десяти? А двісті вбитих коней були без вершників?"
+          ],
+          "evidence": "<strong>60.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n37\">«Listy», 1868, с. 26</a>, № 16, 18 лютого 1593 року, зі слів слуг Вишневецького: «zgineło więczy dwu tysioczą», «niezgineło liudzi y dziesiontka człowieka». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4\">Леп’явко, 1994, № 5, с. 119</a>: «очевидно, загинуло і немало вершників». <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «Се очевидно перебільшені оповідання»."
+        },
+        {
+          "n": 61,
+          "text": [
+            "По бою, розповідає поет, на полі розклали вогні. «Всюди лежало багато убитих, і друг шукав друга», а син — батька."
+          ],
+          "evidence": "<strong>61.</strong> <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>: «Скрізь на полях незабаром розклали вогні димоносні, Щоб освітити», «Всюди лежало багато убитих, і друг шукав друга», «Батька розшукував син». Цю сцену знає лише поема."
+        }
+      ]
+    },
+    {
+      "number": "VII",
+      "title": "Пішки через обоз",
+      "paragraphs": [
+        {
+          "n": 62,
+          "text": [
+            "Козаки замкнулися в П’ятці, і їх обложили. Близько тижня тривали переговори. Мирити їх із князями покликали Олександра Вишневецького. Він, пише його війт, пожалів козаків, а надто людей зі своїх староств."
+          ],
+          "evidence": "<strong>62.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4\">Леп’явко, 1994, № 5, с. 119</a>: «Переговори тривали близько тижня». <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n37\">«Listy», 1868, с. 26</a>, № 16: «użaliwszy sie ych a zwłaszcza ludzi Ukrainnych starostw swoych». У поемі сім днів триває перемир’я, а потім козаки знову виходять до бою."
+        },
+        {
+          "n": 63,
+          "text": [
+            "Тоді Косинський вийшов перепрошувати. Про це маємо три оповіді, і всі від переможців. У Чешинського він тричі падає до ніг старому князеві, а ще й синам його. В іншому листі йде пішки через ",
+            {
+              "word": 37,
+              "label": "обоз"
+            },
+            " і падає хрестом."
+          ],
+          "evidence": "<strong>63.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n37\">«Listy», 1868, с. 26</a>, № 16: «Kosinsky po tri krocz u nug u samego pana woiewody upad takze u synow». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=5\">Леп’явко, 1994, № 5, с. 120</a>, лист з архіву Радзивіллів: «пішо через обоз … прийшовши, хрестом впавши, перепросив»."
+        },
+        {
+          "n": 64,
+          "text": [
+            "У поета він злазить із коня, падає в сніг і говорить. Розмову Пекалід вигадав, але звучить вона так:"
+          ],
+          "evidence": "<strong>64.</strong> <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>: «зійшовши з коня, самовільно Впав у снігу і звернувся з проханням». <a href=\"https://eprints.oa.edu.ua/5712/1/62.pdf#page=4\">Кралюк, с. 159</a>: Кралюк називає цю розмову уявною."
+        },
+        {
+          "n": 65,
+          "text": [
+            "— Я, що вчинив це, прибув, і на мене свій меч ви спрямуйте. Я — саме той, хто мечем сплюндрував ці міста…"
+          ],
+          "evidence": "<strong>65.</strong> <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>, слова Косинського в перекладі Володимира Маслюка. Їх вигадав поет."
+        },
+        {
+          "n": 66,
+          "text": [
+            "— Йди, щоб твоєї у П’ятці ноги не було, — відповідає князь."
+          ],
+          "evidence": "<strong>66.</strong> <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>, слова князя в перекладі Володимира Маслюка: «Йди, щоб твоєї у П’ятці ноги не було». Їх теж вигадав поет."
+        },
+        {
+          "n": 67,
+          "text": [
+            "А ось папір не вигаданий. 10 лютого Косинський сам підписав угоду, і перша ж умова була про нього: «пана Косинского за атамана не меть». Іншого отамана козаки мали настановити за чотири тижні."
+          ],
+          "evidence": "<strong>67.</strong> <a href=\"https://archive.org/details/aruzr-3-1/page/54\">АЮЗР, ч. III, т. 1, с. 54</a>: «пана Косинского за атамана не меть», «на тое месте, надалей за недель чотыри наставить»; <a href=\"https://archive.org/details/aruzr-3-1/page/56\">АЮЗР, ч. III, т. 1, с. 56</a>: «Февраля десятого дня». У виданні 1868 року надруковано «Fewralia 1 dnia» (<a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n36\">«Listy», 1868, с. 25</a>, № 15). Грушевський і Леп’явко беруть 10-те."
+        },
+        {
+          "n": 68,
+          "text": [
+            "Знову чотири тижні. У Пикові стільки чекали обіцяних грошей. Тепер стільки мали шукати заміну Косинському."
+          ],
+          "evidence": "<strong>68.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>: «mayą w Pykowie zmeszkac 4 niedzili». <a href=\"https://archive.org/details/aruzr-3-1/page/54\">АЮЗР, ч. III, т. 1, с. 54</a>: «за недель чотыри»."
+        },
+        {
+          "n": 69,
+          "text": [
+            "Козаки мали жити за дніпровськими порогами, видати втікачів і відпустити ",
+            {
+              "word": 38,
+              "label": "челядь"
+            },
+            ". Мали повернути ",
+            {
+              "word": 39,
+              "label": "хоругви"
+            },
+            ", коней і худобу. Гармати із замків теж, крім трипільських. А ще служити князям."
+          ],
+          "evidence": "<strong>69.</strong> <a href=\"https://archive.org/details/aruzr-3-1/page/55\">АЮЗР, ч. III, т. 1, с. 55</a>: «за пороги быть», «ихъ милости служить». <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n35\">«Listy», 1868, с. 24</a>, № 15: «strelb hdekolwek wziata na zamkach, w mestech i derżawach JM. oprócz Trypolskich wernuty». Стрільба тут — вогнепальна зброя."
+        },
+        {
+          "n": 70,
+          "text": [
+            "Присягали всі, і присяга кінчалася прокляттям на самих себе. Якщо присягаємо криво, скарай нас, Боже, «на душах і на тілах, у цьому й у прийдешньому віці»."
+          ],
+          "evidence": "<strong>70.</strong> <a href=\"https://archive.org/details/aruzr-3-1/page/56\">АЮЗР, ч. III, т. 1, с. 56</a>: «а если бысмы несправедливе присегали», «скарь насъ Пане Боже на душахъ и на телехъ, въ тымъ и въ пришлымъ веку». Переклад наш."
+        },
+        {
+          "n": 71,
+          "text": [
+            "Косинський підписався польською, військовий писар Іван Кречкевич — руською, тобто тогочасною українською книжною мовою. Серед панів, які приклали до угоди ",
+            {
+              "word": 40,
+              "label": "печатку"
+            },
+            ", був і Василь Гулевич. Запам’ятаймо його."
+          ],
+          "evidence": "<strong>71.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n36\">«Listy», 1868, с. 25</a>, № 15: «Kosiński Ręką własną». <a href=\"https://archive.org/details/aruzr-3-1/page/56\">АЮЗР, ч. III, т. 1, с. 56</a>: «Кречкевичъ писарь войсковый». Василь Гулевич — <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n36\">«Listy», 1868, с. 25</a>, № 15: «Wasilia Hulewicza Wojskoho Wołodimirskoho»."
+        },
+        {
+          "n": 72,
+          "text": [
+            "Чотири тижні минули. Гетьманом лишився Косинський."
+          ],
+          "evidence": "<strong>72.</strong> <a href=\"http://litopys.org.ua/hrushrus/iur70402.htm\">Грушевський, т. VII, розд. IV, стор. 2</a>: «Своєї обіцянки — скинути Косинського, козаки не сповнили». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=5\">Леп’явко, 1994, № 5, с. 120</a>: «Не був знятий з гетьманування і К. Косинський.»"
+        },
+        {
+          "n": 73,
+          "text": [
+            "На маєтки Василя Гулевича, за його скаргою, у квітні напав ",
+            {
+              "word": 41,
+              "label": "загін"
+            },
+            " його ж небожа. Була там і козацька ",
+            {
+              "word": 42,
+              "label": "сотня"
+            },
+            ". Полонений слуга розповів у луцькому суді, у кого його пан її випросив: «у пана Косиньского, гетмана козацкого»."
+          ],
+          "evidence": "<strong>73.</strong> <a href=\"https://archive.org/details/aruzr-3-1/page/58\">АЮЗР, ч. III, т. 1, с. 58</a>, скарга Василя Гулевича, записана 11 травня 1593 року: «месеца априля второго дня», «болшей двохъ сотъ чоловека»; сотник Дашко був «подданого князя Кирика Руженского». <a href=\"https://archive.org/details/aruzr-3-1/page/61\">АЮЗР, ч. III, т. 1, с. 61</a>, допит слуги: «упросилъ у пана Косиньского, гетмана козацкого»."
+        }
+      ]
+    },
+    {
+      "number": "VIII",
+      "title": "У Черкасах або під Черкасами",
+      "paragraphs": [
+        {
+          "n": 74,
+          "text": [
+            "Ще в березні запорожці попередили Вишневецького, що йде татарський загін. А вже у квітні князь відмовився їхати на сейм. Мусить, писав, рятувати бідну Україну «від свавільних і злих людей козаків»."
+          ],
+          "evidence": "<strong>74.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=5\">Леп’явко, 1994, № 5, с. 120</a>, повідомлення від 3 березня: «дрібніший татарський загін у 8 тис. чол.»; «для рятування бідної України від свавільних і злих людей козаків»."
+        },
+        {
+          "n": 75,
+          "text": [
+            "23 травня 1593 року він написав із Черкас, що зрадник Косинський прийшов під місто. З ним було понад дві тисячі козаків і гармати. Били по замку й місту, а вночі, як то в них заведено, хотіли йти на штурм із вогнем."
+          ],
+          "evidence": "<strong>75.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n37\">«Listy», 1868, с. 26</a>, № 17: «zebrawszy przez dwa tysiąca woiska kozackiego»; <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n38\">«Listy», 1868, с. 27</a>: «z dział strzeliali do zamku ij do miasta», «w nocij iako ich zwijczai do zamku ij do miasta z ogniem szturm uczijnić chcieli». Дата — <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n39\">«Listy», 1868, с. 28</a>: «Dan w Czerkasiech d. 23 Maij A. D. 1593.» Це дата листа. Дня бою князь не назвав."
+        },
+        {
+          "n": 76,
+          "text": [
+            "— Тому ми не хотіли чекати, а зійшлися з неприятелем. Там і самого того зрадника Косинського вбито."
+          ],
+          "evidence": "<strong>76.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n38\">«Listy», 1868, с. 27</a>, № 17: «Przeto nie chcielismy czekać, alieśmij się podkali z nieprzijacieliem, tamże sam ten zdraica Kosiński zabit». Переклад наш."
+        },
+        {
+          "n": 77,
+          "text": [
+            "Так розповів той, чиї люди вбили гетьмана. А троє ",
+            {
+              "word": 43,
+              "label": "хроністів"
+            },
+            " оповідають зовсім інше. Косинський сам в’їхав до Черкас, не чекаючи ",
+            {
+              "word": 44,
+              "label": "підступу"
+            },
+            ", і спинився в придорожній корчмі. Там його й убили люди Вишневецького."
+          ],
+          "evidence": "<strong>77.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6\">Леп’явко, 1994, № 5, с. 121</a>, переказ Бєльського, Гейденштейна й Лубенського: «не сподіваючись підступу, той в’їхав до міста і зупинився в придорожній корчмі», «З ним загинуло сорок чоловік його оточення». <a href=\"http://litopys.org.ua/hrushrus/iur70402.htm\">Грушевський, т. VII, розд. IV, стор. 2</a>: «зачав в корчмі гуляти і тут його пяного забили слуги кн. Вишневецького»."
+        },
+        {
+          "n": 78,
+          "text": [
+            "Бій чи корчма? Грушевський більше вірив князеві, але відчував у його листі якусь засідку. Леп’явко схиляється до корчми, але застерігає, що хроністи могли переписати це один в одного. Немає певності й про місяць. Найімовірніше, був травень."
+          ],
+          "evidence": "<strong>78.</strong> <a href=\"http://litopys.org.ua/hrushrus/iur70402.htm\">Грушевський, т. VII, розд. IV, стор. 2</a>: «мусїв бути там якийсь елємент підступу, засїдки або чогось такого». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6\">Леп’явко, 1994, № 5, с. 121</a>: «можливо, користуючись одним джерелом або навіть переписуючи один у одного». Травень — <a href=\"https://history.org.ua/?termin=Kosinskii_K\">ЕІУ, «Косинський»</a> і Леп’явко. <a href=\"https://eprints.zu.edu.ua/21968/1/%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D1%80%D0%BC%D0%BE%D1%88%D0%B8%D0%BA_%D0%A7%D1%83%D0%B4%D0%BD%D1%96%D0%B2_-16.PDF#page=8\">Ярмошик, с. 8 за файлом</a>: «у квітні 1593 р К. Косинський загинув»."
+        },
+        {
+          "n": 79,
+          "text": [
+            "А чому гетьман міг так спокійно в’їхати до міста? Може, вважав його своїм. Пам’ятаєте князеве «знать, уже присягли»? То було про Черкаси."
+          ],
+          "evidence": "<strong>79.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6\">Леп’явко, 1994, № 5, с. 121</a>: Косинський «продовжував вважати місто своєю територією». Думка Леп’явка. <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «Czyrkasczy y kaniewsczy snac iusz przysięgali»."
+        },
+        {
+          "n": 80,
+          "text": [
+            "Вишневецький приписав убитому ще й змову. Нібито той присягнув ханові воювати проти короля, а московському князеві віддав пограниччя «більше ніж на сто миль». Лист до Москви справді був. А про віддану землю каже тільки переможець."
+          ],
+          "evidence": "<strong>80.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n38\">«Listy», 1868, с. 27</a>, № 17: «Car Krimski swoie woiska miał z nim posłać», «wszistko pogranicze więceij nizli na sto mil». <a href=\"http://litopys.org.ua/hrushrus/iur70402.htm\">Грушевський, т. VII, розд. IV, стор. 2</a>: «чи не додав тут Вишневецький чогось, щоб збільшити вагу своєї побіди». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6\">Леп’явко, 1994, № 5, с. 121</a>: «За Косинського козаки навряд чи збирались міняти свого сюзерена.»"
+        },
+        {
+          "n": 81,
+          "text": [
+            "Наприкінці листа переможець просить війська. За порогами ще кілька тисяч козаків, і вони «захочуть мститися»."
+          ],
+          "evidence": "<strong>81.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n38\">«Listy», 1868, с. 27</a>, № 17: «którich Zaporohi przez kilka tysięcy jeszcze jest będą się chcieli mścić». Переклад наш."
+        }
+      ]
+    },
+    {
+      "number": "IX",
+      "title": "Опівночі над Либіддю",
+      "paragraphs": [
+        {
+          "n": 82,
+          "text": [
+            "Мститися чи судитися? У серпні Вишневецький мусив піти на угоду. Козаки вільно ходитимуть за пороги й назад. Їм повернуть човни, коней і борошно. А рідня Косинського й ще двох убитих може подати на князя до суду."
+          ],
+          "evidence": "<strong>82.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6\">Леп’явко, 1994, № 5, с. 121</a>: «родичі загиблих у травневій сутичці козаків-шляхтичів Косинського, Шалевського і Снятовського»; <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=7\">Леп’явко, 1994, № 5, с. 122</a>: «мають право судитися з Вишневецьким у звичному судовому порядку»."
+        },
+        {
+          "n": 83,
+          "text": [
+            "Чи скористалася цим Маруша, ми не знаємо. Та й відповідати скоро стало нікому. Уже 22 вересня про Вишневецького писали як про небіжчика."
+          ],
+          "evidence": "<strong>83.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=7\">Леп’явко, 1994, № 5, с. 122</a>, лист Януша Острозького від 22 вересня 1593 року: «зараз по смерті небіжчика п. старости черкаського». <a href=\"https://history.org.ua/?termin=Vyshnevetski_rid\">ЕІУ, «Вишневецькі»</a> подає 1594 рік: «Його син Олександр в. (п. 1594)»."
+        },
+        {
+          "n": 84,
+          "text": [
+            "Козаки послали до Києва двох людей по ",
+            {
+              "word": 45,
+              "label": "возного"
+            },
+            ", судового урядовця, щоб той записав їхні кривди. Замковий уряд узяв послів на муки. Одного закатували, другий ледве вижив. Так пише київський біскуп Йосиф Верещинський."
+          ],
+          "evidence": "<strong>84.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n39\">«Listy», 1868, с. 28</a>, № 18, 4 жовтня 1593 року: «iednego na męce umorzili a drugiego ledwie żywo zostawili», «dla przidania Woźnego»."
+        },
+        {
+          "n": 85,
+          "text": [
+            "І тоді на місто рушило близько чотирьох тисяч козаків. Шляхта, що саме з’їхалася на суд, роз’їхалася по домівках. Не схотіла, сміється біскуп, пити із замковим урядом того пива, якого він наварив."
+          ],
+          "evidence": "<strong>85.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n40\">«Listy», 1868, с. 29</a>, № 18: «iakosz ich byio około czterech tysięcij», «nie chcąc tego piwa pić z urzędem Zamkowijm iakiego nawarzili do domów swijch z Roczków roziechali się»."
+        },
+        {
+          "n": 86,
+          "text": [
+            "Назустріч козакам виїхали сам біскуп і Кирик Ружинський. Два роки тому Кирик гнався за чоловіком своєї сестри. Тепер їхав послом до козаків, а Косинського вже не було на світі."
+          ],
+          "evidence": "<strong>86.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n40\">«Listy», 1868, с. 29</a>, № 18: «deputowali mnie z J. M. Kniaziem Kirijkiem Rużynskim w legacyi do Kozaków». <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>: «Za nymy szedl naprod sluga moy Ruzynsky Kyryk». Що Кирик і Маруша — брат і сестра, відомо з <a href=\"https://history.org.ua/?termin=Ruzhynski_rid\">ЕІУ, «Ружинські»</a>."
+        },
+        {
+          "n": 87,
+          "text": [
+            "Чекали над Либіддю. Опівночі козаки помітили їх, узяли за київську ",
+            {
+              "word": 46,
+              "label": "варту"
+            },
+            " й мало не вдарили. Аж тут біскуп звелів своїм музикам заграти на духових. Залунав ",
+            {
+              "word": 47,
+              "label": "псалом"
+            },
+            ": «Співатиму Господеві, поки живу»."
+          ],
+          "evidence": "<strong>87.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n40\">«Listy», 1868, с. 29</a>, № 18: «na iednym uroczijsku nazwiskiem Lijbieda», «Kozacy o pułnocy», «mniemaiąc abychmy bijli strażą Kiiowska», «kazałem w Szalamaie Muzykom zagrać on Psalm Davidow Cantabo Domino in vita mea». Переклад латинських слів наш. Усе це знаємо від самого біскупа."
+        },
+        {
+          "n": 88,
+          "text": [
+            "Козаки впізнали його за музикою. Назавтра вони дякували Богові, що не вмочили зброї в невинну кров."
+          ],
+          "evidence": "<strong>88.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n40\">«Listy», 1868, с. 29</a>, № 18: «abij mie przez to Szalamayne hasło Kozacji poznali», «nazaiutrz gdij woijsko Zaporoskie przijpłijnęło Panu Bogu cześć y chwałę dali, ze sweij broni w naszeij krwi niewinneij przez swoię strasz niezamoczijli»."
+        },
+        {
+          "n": 89,
+          "text": [
+            "У Києві таки помирилися. За свої кривди козаки взяли, як надруковано в листі біскупа, дванадцять сотень злотих. В істориків — дванадцять тисяч. І пішли «без стріляння й без пролиття крові»."
+          ],
+          "evidence": "<strong>89.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n41\">«Listy», 1868, с. 30</a>, № 18: «na dwunaście set złotych», «bez strzelania ij bez rozlania krwie». <a href=\"http://litopys.org.ua/hrushrus/iur70402.htm\">Грушевський, т. VII, розд. IV, стор. 2</a>: «заплачено їм 12 тис. золотих». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=7\">Леп’явко, 1994, № 5, с. 122</a>: «12 тисяч злотих»."
+        },
+        {
+          "n": 90,
+          "text": [
+            "А що сталося з Білою Церквою, яка колись послала п’ятьох сказати «ні»? Ще в червні 1593-го король перелічив її провини. За скаргою Януша, міщани таки присягли козакам, разом із ними грабували Чуднів і П’ятку й везли ",
+            {
+              "word": 48,
+              "label": "здобич"
+            },
+            " додому."
+          ],
+          "evidence": "<strong>90.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=9\">Леп’явко, 1994, № 5, с. 124</a>, королівський лист від 6 червня 1593 року: «присягу їм віддавши, міста і замки Янушполе, П’яток, Чуднів». Скаржився Януш Острозький."
+        },
+        {
+          "n": 91,
+          "text": [
+            "Дехто пише, що повстання придушили. Але гетьман загинув, а домовлятися з козаками довелося й князеві, і Києву."
+          ],
+          "evidence": "<strong>91.</strong> Танцюра, «Історія України», 2014, с. 158: «Повстання було придушене.» <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=10\">Леп’явко, 1994, № 5, с. 125</a>: «немає ніяких підстав твердити про насильственне припинення козацького руху в 1593 р.»"
+        }
+      ]
+    },
+    {
+      "number": "X",
+      "title": "Як його звали",
+      "paragraphs": [
+        {
+          "n": 92,
+          "text": [
+            "Малий Михайло Грушевський знав про цю смерть зовсім інше. Оповідь, від якої йому «жалем і гнївом стискала серце», була така. Гетьмана Федора Косинського за оборону віри замурували в кам’яний стовп і заморили голодом. Козаки, рятуючи його, розбили поляків під П’яткою."
+          ],
+          "evidence": "<strong>92.</strong> <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «минї, малому хлопцеви, колись жалем і гнївом стискала серце». <a href=\"http://litopys.org.ua/istrus/rusiv2.htm\">«Історія Русів»</a>: «природного шляхтича Польського Федора Косинського», «замурувавши в одному кляшторі в стовп кам’яний, названий кліткою, заморили голодом»."
+        },
+        {
+          "n": 93,
+          "text": [
+            "Так розповідає «Історія Русів». А в літописі Грабянки Косинський іде на ляхів, «розгорівшися благочестивою ревністю», бо не хоче ",
+            {
+              "word": 49,
+              "label": "унії"
+            },
+            " православних із Римом."
+          ],
+          "evidence": "<strong>93.</strong> <a href=\"http://litopys.org.ua/istrus/rusiv2.htm\">«Історія Русів»</a>: «став першою жертвою Унії». <a href=\"http://litopys.org.ua/grab/hrab1.htm\">Літопис Грабянки</a>: «розгорівшися благочестивою ревністю, Косинський із запорожцями на ляхів рушив». Літопис Грабянки датовано 1710 роком."
+        },
+        {
+          "n": 94,
+          "text": [
+            "Гарно, та не сходиться. Унію уклали в Бересті 1596 року, через три роки після його смерті. І виступив проти неї не хто інший, як старий князь Острозький."
+          ],
+          "evidence": "<strong>94.</strong> <a href=\"https://history.org.ua/?termin=Ostrozkyj_V\">ЕІУ, «Острозький Василь-Костянтин»</a>: «рішуче виступив проти Берестейської церковної унії 1596». <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n45\">«Listy», 1868, с. 34</a>, примітка видавця: «Brzeski odbył się dopiero w lat trzy późniéj, w r. 1596»."
+        },
+        {
+          "n": 95,
+          "text": [
+            "Віра в цій війні нікого не розводить по два боки. Старий князь був оборонцем православ’я, а син його Януш став римо-католиком. Косинський воював з обома. Якої віри був він сам, не знає ніхто."
+          ],
+          "evidence": "<strong>95.</strong> <a href=\"https://history.org.ua/?termin=Ostrozkyj_V\">ЕІУ, «Острозький Василь-Костянтин»</a>: «протектором православ’я». <a href=\"https://history.org.ua/?termin=Ostrozkyj_Y\">ЕІУ, «Острозький Януш»</a>: «Прийняв римо-катол. віру (1579).» <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=2\">Леп’явко, 1994, № 4, с. 121</a>: «Для зав’язки повстання Косинського релігійний фактор не мав ніякого значення.» <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «Народність і релїґія його не звісні»."
+        },
+        {
+          "n": 96,
+          "text": [
+            "Виріс Грушевський, узявся до листів і судових паперів і показав, що не було ні стовпа, ні визволення. У легенді навіть ім’я чуже."
+          ],
+          "evidence": "<strong>96.</strong> <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: розділ IV тому VII «Історії України-Руси», 1909. «Федір» — <a href=\"http://litopys.org.ua/istrus/rusiv2.htm\">«Історія Русів»</a>. <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n44\">«Listy», 1868, с. 33</a>, примітка видавця: «Kosiński był przy życiu i sam w bitwie dowodził»."
+        },
+        {
+          "n": 97,
+          "text": [
+            "Своє справжнє ім’я він лишив нам сам. Під коротким листом із Пикова, де козаки ще чекають на гроші, а вже йдеться до осені, стоїть: «Криштоф Косинський і все рицарство»."
+          ],
+          "evidence": "<strong>97.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 13: «Krzistow Kosinsky i wsitko Riczerstwo»."
+        }
+      ]
+    }
+  ],
+  "maps": [
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--bg)\"></rect><path d=\"M205.3,8.8L201.5,4.4M181.4,-13.8L180.6,-11.8L183.5,-10.4L185.6,-6L188.8,-3.5L191.4,-2.8L192.3,-0.3L194.4,-0.1L198.2,1.4L200.1,2.6L201.5,4.4M249.9,-13L249.6,-12.3L248,-11.8L248.5,-9.5L244.4,-7.1L242.4,-4.9L241.7,-3.4L242.3,-1.5L237.3,2.2L235.3,2.6L231.4,7.3L232.1,8.6L233.3,8.8L231.9,11.7L231.9,13.2L230.8,12.6L230.1,12.9L230,13.7L230.9,14.7L228.8,17.8L228.8,19.4L230.5,20.6L230.5,21.3L228.1,22L229.6,24.6L230.5,27.5L227.1,30.9L228.1,33L226.3,33L225.7,33.5L225.2,34.5L226,36L225.8,37.1L222.8,41.5L220.2,43.3L218.5,45.7L217.4,46.3L218.5,50.7L216.7,52.9L219.7,54.7L219.8,55.8L218.1,59.6L218.5,61.9L217.6,64L218.5,65.4L216.2,66.2L213.6,66.2L212.3,67.5L209.9,68.2L208.1,74.5L209.1,75.8L209.1,76.5L208,77.5L207.9,79L208.7,83.9M9.7,187.4L7,188L6.1,189.3L4.5,194.5L2.9,195.1L-5.4,193.5M-12,192.7L-8.6,191.5L-6.9,192L-5.4,193.5M9.7,187.4L10.2,187.6L10.9,186.4L13,180.9L15.3,181.7L19.2,178.6L20.6,178.5L26.7,178.8L27.7,179.1L28.8,181.7L33.2,182.2L35.3,183.8L39.7,183.9L43.7,185.8L54.3,187.5L54.9,188L56,191.6L58.2,194.7L58.6,196.7L64.9,202.3L64.9,203L63.7,204.4L63.1,206.3L62.9,214.1L61.5,218.5L51.6,227.3L53.4,233.3L57.7,234.7L64,234.8L65.8,236.1L67,235.1L70.1,238.3L76,236.1L76.7,237.1L76,241.1L77,242.1L77.2,243.3L74.3,249.5L78.1,252.3L79.8,252.3L81.5,253.1L85.1,249L86.7,250.1L89.1,254.5L97.5,256.2L99.6,256L99.4,253.8L102.8,253.8L104.7,251.6L105.6,251.6L109.9,256.8L109.9,257.5L108.5,257.8L107.4,258.9L107.1,260L108.1,260.8L107.9,262.3L104.7,263.3L105.3,264.8L107.2,266.7L110.1,267.7L111.2,270L112.8,268.5L115.4,269.6L120.4,275.3L121.4,277.6L120.8,282.5L122.2,285L125.6,288.4L127,291.3L134,293L137.6,292.6L146.9,294.2L151.7,299L152.1,300.2L150.8,301.7L152,305.7M336.7,266.1L337.4,263.8L336.8,257.9L337.7,256.2L342.2,257.2L347.1,256.5L352.1,259.3L355.5,259.4L361.4,261.9L367.2,261.7L372,264.8M175.7,193.1L177.1,191.6L177.6,188.5L178.6,186.7L180.4,185.3L182.6,184.7L184.8,185L189.9,188.1L193.8,193.3L197.2,195.6L205.1,197.5L214.3,201.8L216.9,202.1L218,202.9L218.3,204L216.7,207.1L217.7,209.7L219.2,210.6L221.5,211.3L224,211.3L228.2,210.3L232.5,212.8L233.4,214.1L235.8,230.6L237.1,234.6L237.4,250.9L236.3,252.9L233.2,256.3L230.2,263.3L227.9,265.5L223.9,275.6L224,281.1L223.3,283.3L221.2,286.8L221,289.4L222.3,292.9L224.3,295.4L227,297.7L227.8,302.5L228.9,304.7M37.2,65.1L31.8,51.9L32.7,50.7L38.5,48.1L41.1,43.1L44.2,40.8L47.2,37.3L48.9,36.5L52.9,37.7L62.2,37.3L64.4,36.6L75.9,28.1L77.3,26.4L80.9,22.4L81.9,20.4L82.7,15.5L84.8,13.2L88.4,11.7L91.8,11.7L95.4,10.8L99.3,8.9L104.9,3.3L113.3,-1.2L119.6,-5.7L122.5,-6.3L130.9,-3.6L137.1,-5L143.6,-4.8L149.1,-6.8L156.8,-7L159.3,-6.3L164.2,-1.3L168.4,0.5L175.1,2.3L178.8,0.4L183,-3L185.6,-6M-0.6,301.9L3.4,305.8M339.8,33.7L338.5,31.1L339.3,27.9L338.7,27.1L334.6,27.9L327.8,27.8L325.3,28.3L319.4,30.3L318.7,31.6L319.7,35.6L319.7,39.3L321.1,42.6L321.5,45.5L326.2,57.5L327.3,59.2L331.4,62.4L332.1,64.4L333.1,65L334.9,64.9L340,63.8L340.7,63.5L342.6,60.4L343.4,60.3L350.9,62.1L353.3,61L354.8,61.2L357.1,63.1L357.9,71.3L357.5,73.6L356.6,75L355.3,76L353.8,76.2L350.5,75.2L348.2,76.5L344.7,79.4L342,83.5L342,87.9L343.1,91.2L342.7,93.7L345.4,104.3L348,106.8L348.9,110.4L349.8,111.4L350.5,111.4L351.4,110.1L352.8,109.7L354.5,109.9L357.9,112.6L359,112.5L360.5,112.1L363.8,109.5L365.1,111.4L369.7,112.1L372.9,113.8M372.7,146.8L371.6,148.2L369.7,155.6L368.8,156.1L367.2,155.8L364.2,157.1L359.9,157.8L358.6,159.1L355.9,165.5L356.9,171L358.4,173L359.1,175.6L359,176.3L357.7,177.1M345.8,6.1L343.1,4L339.7,3L327.9,10.2L322.8,9.6L320.5,8.8L320,9.5L320,11.3L320.8,15.4L317.1,19.5L315.4,20.2L312.1,20.2L309.8,22.4L302.7,25.3L299.7,25.4L297,24.7L295.3,23.9L293.8,21.2L290.4,20.3L288.5,19L285.7,19.2L282.8,17.1L280.7,17.3L277.3,19.9L273.3,21.4L272,23.2L268.9,24.7L266.5,26.7L263.5,24.1L261.4,23.9L259.6,24.5L258.4,26.3L256.4,26.6L253.3,30.8L252.8,31.9L253.2,33.2L257.8,37.4L257.1,39.6L251.3,46.2L250.2,49.1L249.2,57.2L250.5,62.8L250,67.2L251.4,74.6L250.8,80.2L253,83.4L261.5,89.5L266.3,101.9L270.5,105.2L271.9,107.2L274,109L274.7,113.1L272.6,116.8L271.4,122.7L269,126.8L269.4,129.4M27.4,44L23.7,42.3L20.2,42.6L18.7,41.8L17,38.9L17.9,34.7L17.6,33.4L12,29.2L9.1,28.2L10.6,22.6L10.3,20.5L7.4,16.4L5.7,14.7L1.3,12.1L0.5,10.7L0.4,9.3L2.7,5.1L1.9,2.8L2.2,1.2L3.1,-0.2L7,-1.3L8.1,-2.1L12,-7.2L17.1,-11.8M321.4,265.7L321.2,273.4L323.2,278.5L324.5,286L325.6,289L327.3,293.4L331.1,298.6L333.2,299.6L334,303L335.4,305.3M105,189.2L105.2,190.8L106.1,192.1L108,192.9L113.1,192.9L115.2,191.8L118.5,184.6L120,183.2L122.2,182.6L127.5,183.7L131.8,187.2L133.9,187.6L135.8,187.4L138.5,185L141,184.6L153.2,187.4L156.3,186.8L159.8,185.4L162.8,183.5L164.5,181.6L164.8,180.2L164,176.9L164.4,175L166.2,171.9L166.7,165.6L167.7,163.4L170,160.9L171.5,157.3L171.9,153.9L172.9,152.2L174.7,151.5L176.9,152.2L183.7,157.8L189.8,158.4L196.3,163.2L201.8,165.6L209.7,167.7L210.8,168.3L213.3,173.4L220,176L222.3,179.2L227.2,178.6L233.1,180.7L235.6,180.1L239,181L241,183.4L240.9,186.3L241.7,187.8L245.9,192.9L247.9,192.1L253.9,192.9L255.4,194L257.5,193.2L260.1,193.2L263.9,190.6L269.7,188.8L270.6,187.8L271.3,183.1L272.3,182.6L274.4,183.5L275.1,188.1L276.9,189.8L278.9,190.5L279.9,190.2L281.8,188L283.1,187.5L285.2,187.6L290,183.9L291.6,181.7L293.2,174.7M324.6,256.9L324.2,254.2L329.7,249.7L330.5,247.5L329.9,245.6L327.5,244.1L325.1,240.5L323.2,238.7L319.7,237.1L314.7,233.7L310,231.7L307.7,229.9L306.1,227.6L304.9,223L303.3,220.1L303.1,217.8L301.1,212.1L301.7,211L307.1,205.6L309.6,205.3L312,205.9L314.8,207.7L319.1,209.5L324.1,213L335.8,217.7L341.8,221.2L345.3,225.2L351.3,228.9L356.7,228.8L360.8,230.5L362,230.6L362.7,229.6M89.3,158.4L90.8,155.5L92.8,153.2L94.1,148.8L94.3,144.5L100.2,138.9L101.1,136.5L101.7,130.8L102.7,127.3L102.5,125.8L95.5,118L92.1,115.5L90.7,113.7L87.3,111.1L85.6,111.3L82,109.4L76.8,108.5L74.9,107.1L74.3,105.5L75,104.4L77.1,104.4L84.8,106.6L88.2,105.3L91.8,101.2L103.8,97.9L105.1,96.4L106.6,92.4L107.5,91.6L112.4,89.9L115,87.9L116.2,85.5L116.7,80.2L118,76.3L124.6,73L126.2,71.4L128.5,67.4L129.4,64L132.5,59.8L135.9,58.3L137.8,59L140.5,57.2L141.4,55.1L139.9,48.4L140.2,46.5L143.1,42.9L145.4,41.5L154.8,38.9L157.7,37.7L159.7,36L162.1,32.6L166.1,29.1L170.8,23.5L173.6,21.1L176.5,19.7L181.4,18.9L187.2,19.9M-13.8,155.5L-10.4,155.2L-6.4,153.3L-1.5,152.9L4.7,147.2L11.1,143.4L13.5,141L14.6,138.4L13.5,131.9L12,129.1L9.5,126.2L8.9,124.5L9.4,118L8.3,111.9L8.2,107.9L7.1,103.3L8,100.6L12.5,93.4L13,86.7L12.1,82.1L14.1,78.7L11.6,74.5L10.3,70.3L5.3,66.5L4.9,64.6L5,59.8L4,56.5L-3.2,49.3L-11.3,48M357.7,177.1L356.9,182.9L354.9,187.1L359.8,194.7L362.7,202.5L362.7,210.2M269.4,129.4L271.3,133.2M362.7,229.6L365.9,226.3L369.7,223.8M187.2,19.9L195.2,19.6L197.5,18.7L204.6,18.2\" fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.1\" stroke-linejoin=\"round\" opacity=\".75\"></path><path d=\"M204.7,0.2L205.3,2.3L206.3,3.4L206.3,5.1L205,12L204.7,30L202,45.1L203,60.4L205.2,66.9M269.3,131L271.3,133.2L273,140.6L270,155.1L271.2,157.4M362.7,210.3L343,202.1L334.4,196L316.9,187.3L307.4,181.2L302.9,179.1L300.2,178.8M213.8,-12.5L209.7,-9.1L209.5,-7.5L208.1,-5.2L207.7,-1.9L205.4,-1.5L204.7,0.2M269.3,131L266.9,129.9L264.1,129.7L261.2,130.4L255.1,134L253.2,134.4L251.2,134L247.9,131.5L241.6,130L239.9,128.8L236.6,125.3L233,119.3L231.5,117.9L227,115.9L221.4,111.9L217.6,105.1L216.2,103.7L214.2,97.8L212.7,95.2L210,92.7L209.8,86.1L206.3,79.9L205.8,75.8L206.2,73.2L204.3,72.1L205.2,66.9M300.3,178.8L295.9,177.9L294.3,176.6L292.5,173.5L289.9,170.6L288,169.7L283.8,168.8L281,166.1L277.7,164.2L273.8,159.1L270.9,157.1M-13.3,278.7L-12.4,278.1L-9.7,279.1L-7.8,281.1L-6.4,283.8L-3.2,295L-0.4,295L2.3,293.5L3.8,293.7L3.9,296.6L5.3,297.3L13.9,297.2L16.3,298.3L21.8,302.9\" fill=\"none\" stroke=\"var(--river)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><g data-place=\"0\"><circle class=\"halo\" cx=\"177.2\" cy=\"153.4\" r=\"11\"></circle><circle class=\"pin\" cx=\"177.2\" cy=\"153.4\" r=\"4.3\"></circle><text x=\"168.2\" y=\"165.4\" text-anchor=\"end\">Біла Церква</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"202.4\" cy=\"164.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"202.4\" cy=\"164.6\" r=\"4.3\"></circle><text x=\"204.4\" y=\"187.6\" text-anchor=\"middle\">Рокитна (Рокитне)</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"80.6\" cy=\"195.9\" r=\"11\"></circle><circle class=\"pin\" cx=\"80.6\" cy=\"195.9\" r=\"4.3\"></circle><text x=\"56.6\" y=\"219.9\" text-anchor=\"start\">Прилука (Стара Прилука)</text></g><g data-place=\"4\"><circle class=\"halo\" cx=\"51.9\" cy=\"178.0\" r=\"11\"></circle><circle class=\"pin\" cx=\"51.9\" cy=\"178.0\" r=\"4.3\"></circle><text x=\"51.9\" y=\"169.0\" text-anchor=\"middle\">Пиків</text></g><g data-place=\"5\"><circle class=\"halo\" cx=\"223.4\" cy=\"118.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"223.4\" cy=\"118.6\" r=\"4.3\"></circle><text x=\"214.4\" y=\"115.6\" text-anchor=\"end\">Трипілля</text></g><g data-place=\"6\"><circle class=\"halo\" cx=\"270.8\" cy=\"157.3\" r=\"11\"></circle><circle class=\"pin\" cx=\"270.8\" cy=\"157.3\" r=\"4.3\"></circle><text x=\"261.8\" y=\"162.3\" text-anchor=\"end\">Канів</text></g><g data-place=\"7\"><circle class=\"halo\" cx=\"269.6\" cy=\"124.0\" r=\"11\"></circle><circle class=\"pin\" cx=\"269.6\" cy=\"124.0\" r=\"4.3\"></circle><text x=\"278.6\" y=\"120.0\" text-anchor=\"start\">Переяслав</text></g><g data-place=\"8\"><circle class=\"halo\" cx=\"56.5\" cy=\"128.7\" r=\"11\"></circle><circle class=\"pin\" cx=\"56.5\" cy=\"128.7\" r=\"4.3\"></circle><text x=\"56.5\" y=\"118.7\" text-anchor=\"middle\">П’ятка</text></g><g data-place=\"9\"><circle class=\"halo\" cx=\"312.1\" cy=\"190.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"312.1\" cy=\"190.6\" r=\"4.3\"></circle><text x=\"303.1\" y=\"203.6\" text-anchor=\"end\">Черкаси</text></g><g data-place=\"10\"><circle class=\"halo\" cx=\"205.9\" cy=\"82.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"205.9\" cy=\"82.6\" r=\"4.3\"></circle><text x=\"214.9\" y=\"78.6\" text-anchor=\"start\">Київ</text></g></svg>",
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" fill-rule=\"evenodd\" d=\"M374,306L374,304L372.6,304.7L370.3,303.7L370,304L365.7,300.1L363.1,294.1L363.5,292.1L359.7,288L348,282.1L343.4,282.4L341.4,281.2L339.2,277.9L339.8,277.4L344.3,277.3L346.2,276.1L348,276L352.1,273.5L352.3,272.5L351.6,271.7L346.3,273.1L345.3,270L345.9,269.4L346.8,272L347.1,270.3L348.3,269.3L346.9,269.1L346.1,268.3L344.3,269.1L342.3,271.4L343.5,268.1L347.8,265.6L358,270.9L357.1,272L356.9,274.1L355.5,274.6L355.9,275.7L361.2,274.9L361.8,273.8L364,274.1L362.5,273L359.1,272.7L358.6,271.4L364.9,271.3L366,272.3L370.6,269.2L370.2,271L371.4,270.3L373.1,270.8L373.6,272L372.2,272.7L373,273.2L374,272.2L374,266.7L372.9,266.1L372.9,259.4L373.4,255.1L374,254.5L374,255.7L374,184L371.5,184.2L369.4,186.4L364.5,194.1L363.8,194.4L363.9,193.1L363.2,192.2L360.9,191.4L354.3,194.4L349.5,198L348.5,198.1L348.7,199.3L347.1,204.1L345.6,206.2L344.8,205.6L345.7,205.9L346.8,201.9L345.3,200.2L343.2,199.1L341.1,199.1L339.7,200.2L337.5,200.2L333.3,201.9L330.1,205.1L329.3,207.7L328.9,206.8L328.2,207.6L328.1,206.3L326.3,204.7L322.1,204.6L316.7,205.5L312.4,208L307.6,213.1L303,215.6L299.3,219.6L292.8,230.7L286.7,234.2L286.2,233.5L288.4,231.5L288.1,230.8L293.3,228.8L298.1,221.2L298.2,220L297.1,221.1L295.6,220.5L295.3,219.3L296.2,216.2L293.8,214.9L292.9,212.4L292.2,213.4L293.6,218.2L290.3,223.1L287.7,225.4L284.2,226.2L283.1,225.4L282.7,226.9L280.6,228.6L280.8,234L282.5,241.6L288.1,254.3L297.7,269.1L302.7,272.8L303.9,272.9L310.5,270.6L314.4,264.2L315.3,264.2L315.1,267L319.5,269.5L320.7,269.3L322.3,266.2L323.9,264.9L328.4,264.6L329.5,263.9L330.2,264.7L330,265.6L331.4,264.9L333.7,265.9L336.4,265.6L337.8,267.3L338.9,266.4L340,266.6L341,269L341,270.6L339.5,271L336.7,270.3L336.4,273.1L335,273.4L334.2,275.1L333.6,280.1L335.2,283L334.7,284.2L332.3,285.1L328.9,285.4L328.1,287L327.5,287.2L321.6,285.1L319.8,287.7L314.9,287.9L312.8,284.7L310.2,282.9L306.4,281.6L303.5,281.9L300.3,284.5L300,286.3L301.2,287.3L299.1,287.7L298.9,290.4L297.3,289.1L296.6,289.7L295.8,289.2L295.2,289.6L293.8,291.8L291.8,292.5L289.4,297.8L287.9,297.6L286.2,295.5L280.9,296.9L278.6,296.5L273.8,299.2L269,301L266,306L237.5,306L237.2,305L238.3,302.5L237.2,298.2L238.7,295L240.3,293.9L240.7,292.1L240.2,288.2L238.8,282.9L237.9,281.7L233.2,278.1L228.7,279.8L228,278.6L225.8,277.8L222.6,274.1L216.6,270L211,269.6L208.8,271.7L206.4,271.7L203.8,270.6L202.7,267.3L204.2,264.8L208.1,261.7L210.2,261.2L211.9,259.5L214.3,259.6L214.2,258L215.6,256.3L225.9,250.7L225.3,249.4L225.6,248.6L227.7,250.3L228.8,250.1L236.1,245.1L237.7,245.7L240.7,243.8L242,244.9L243.1,244.8L243.1,242.1L245.9,241.4L242.7,240L240.7,240.3L241.6,238.9L241.1,238.5L241.5,237.1L240.9,234.5L241.6,233.4L239.9,230.2L237.7,231.9L238.6,233.6L236.9,233.9L236.5,234.5L237.2,235.6L234.1,235.2L231.9,232.7L231,232.6L230.4,233.6L229.7,233.2L230.5,231.4L227.2,231.5L227.8,226.8L225.8,230.3L224.1,231.1L220.8,229.5L221.1,230.9L220.6,231.6L216.6,232.2L212.2,231.2L206.3,232.7L204.8,233.9L203.4,234.1L195.4,231.5L194.7,229.1L195.6,227.7L193.8,228.3L191,227.5L188.3,224.7L187.3,225.1L182.9,222L182.7,224L179.5,223.4L178.9,222.1L180,220.9L185.6,220.5L187.7,218.6L188.7,218.3L188.5,217.7L186.9,215.6L183.7,215.2L178.3,213.1L177,213.3L176.3,214.1L176.2,216.5L175.5,214.4L170.3,208.7L172.7,210.8L178.5,210.4L182.1,212.1L187.8,212.7L190.4,212.4L194.1,213.3L197.3,214.8L200,214.1L200.9,213.1L200.3,212.2L201.2,210.9L204.2,208.5L206.3,207.9L208.2,205.6L200.3,209.6L197.9,210L194.9,207.7L191.5,210.1L190.6,207.7L187.4,206.6L184.7,200.2L184.5,198.1L186.9,192.4L186.5,191.2L184.5,190.5L185.9,187.8L182.7,187.5L182.2,186.9L183.2,183.6L182.7,182.3L181.5,181.6L181,178.9L178.6,177.5L178.1,175.4L177.6,177.3L180.2,178.6L180.5,182.1L182.5,183.6L181.2,187.8L184.9,188.3L183.3,191L184.2,192L185.6,191.4L184.8,195.2L183.3,196L182.2,197.8L182.2,199.1L183.6,201.2L183.6,205L183.1,205.9L180.5,206.9L175.8,205.4L173.2,205.9L172.6,207.2L169.8,206.7L169.7,204.9L173.9,197.5L173.5,196.8L172.8,198.5L170.3,200.9L168,198.1L168.5,200.4L170.2,202.1L167.2,206.6L164.6,208L158.7,206.7L153,208L148.9,210.3L146.4,210.4L145.2,212.3L146.6,215.7L145.7,218.2L143.8,220.6L141.7,220.8L142.9,222L142.7,223L137.4,231.2L136.5,233.9L132.4,238L128.7,243.1L124.6,246.8L124.2,243.3L123.2,247.1L122,247.2L119.7,245.5L119,245.9L118.4,249.2L117.5,247.1L117.7,251.6L116.3,249.6L115.8,250.2L113.4,250.9L113.4,252.6L114.8,253.3L115.3,254.3L113.7,255.3L113,255L113,256L111.1,257L110.8,254.4L109.4,253L109.8,248.8L108.1,246.5L107.8,246.8L108.4,248.4L107.5,250.2L107.9,252.3L106.8,253.2L106.3,259.8L108.3,260.5L110.2,259.1L106.9,263.8L108,265.6L108.5,264L109.1,263.9L109.2,265.2L110.1,264.9L110.4,265.9L111.1,263.9L111.6,264.5L111.9,266.3L111.6,267L110.9,266.9L111.7,268.4L111.9,271.6L111,275.8L109.7,276.8L107.5,276.8L108.9,279.4L110,279.5L108.8,281.8L107.7,292.2L106.8,293.5L107.3,294.4L105.4,296.5L104.7,296.1L93.1,297.9L88.5,300.7L86.7,303L85.8,300.2L89.9,298.7L91.3,297.3L91.5,296.2L89.9,293.8L90.1,295.5L88.7,295.9L88.3,295.2L88.1,291.3L88.4,290.3L90,289.7L90.1,288.5L88.2,287.3L86.1,287L85.3,288.2L83.9,288.6L82.7,289.8L82.1,291.4L82.5,293.8L85.1,296.2L84.2,296.8L84.9,299.2L82.6,299.7L80.3,301.1L79.6,302.8L80.3,302.6L80.1,303.2L79.4,304.2L79.7,305.2L82.3,304.4L83.7,302.6L83.3,301.6L86.1,302.8L86,304.7L84.6,305.7L85.8,303.9L85.8,303.1L85.1,302.6L85.3,303.5L83.9,303.3L81.3,306L-14,306L-14,-14L374,-14ZM117.3,253.3L124.2,247.3L116.9,254.5L111,258.2ZM219.6,235.8L221.5,236L221.9,236.6L221.3,237.3L207.3,234.9L212.8,235.6L216.1,235.1L217.1,236L219.3,235.2ZM184.7,227.7L189,228.8L191.5,230.3L177.9,226.9L172.7,224.8L170.7,222.3L170.1,219.3L170.7,219.6L171.8,223.2L173.9,225Z\"></path><path d=\"M136.9,-12.9L136.9,-7.5L135.6,-0.5L136.1,6.6L137.2,9.6M168,39.2L169,40.2L169.8,43.7L168.3,50.4L168.9,51.4M226.5,84.2L221.3,79.8L203.5,72.1L199.3,69.3L186.3,62.4L182.9,61.3M272.3,110.6L268.5,106.3L266.1,105.6L263.9,103.6L262.3,103L259.7,100.1L254.7,98.4L250.9,95.8L249.7,94.3L246.9,93.7L245.6,92.4L241.9,91.3L237.9,88.8M238,196.6L240.1,195.5L243.5,186.8L252.2,175.5L253.2,172.4L253.6,165.2L255.3,164.3L260.1,164.5L268.2,162.3L273.1,160L277.7,161.4L288.8,163.2L291.6,160.7L292.1,158.6L291.9,152L290.2,146.4M168,39.2L165.5,38.6L161.2,40.6L159.3,40.6L157.7,39.4L153.8,38.2L149.8,33.2L144.9,30.4L140.7,22.7L139.5,21.5L139.4,18.4L137.7,15.6L137.6,12.5L136.7,12L137.2,9.6M182.9,61.3L180.8,60.9L177.9,57.6L175,56.7L168.7,51.3M237.9,88.8L232.2,85.2L226.5,84.2M290.2,146.5L290.3,140.9L291.3,137.8L288.5,133.5L289.4,132.3L292.7,132.3L292.2,130L293.3,127.5L291.6,123.1L291.3,119.7L290,118.6L289.5,116.2L287.5,114.8L282.5,114.1L279.9,114.4L277.2,112.6L272.3,110.6M208.2,205.6L213.2,203.9L220,200.2L221.9,200.7L226.2,198.6L230.6,199.9L232.4,199L234.6,196.5L238,196.6M135.9,232.9L131.4,225.9L128.5,224.1L129,222M-13.8,107.6L-12.7,108L-12.2,106.6L-11.4,106.7L-11.6,110.2L-10,111.7L-9,111L-9.9,108.4L-8.9,108.3L-8.4,111.8L-7.3,112.4L-4.8,112.1L-1.5,113.2L0.1,112L2.3,111.8L3.8,113L5.1,115.4L6.8,116.1L7.4,115.8L7.2,113.4L8.5,114.1L10.3,113.9L7.1,111.2L7.7,110.6L10.7,112L11.3,110.9L10.6,109L11.3,109.3L11.7,110.7L12.4,111.2L12.9,108.7L14,108.4L14.3,110.7L15.3,111.7L18.2,109.7L20.1,110L20.8,110.7L24.1,110.7L24.9,109.6L28.2,110.2L28.7,109L27.8,107.8L31.2,108.7L32.3,107.3L34.6,108.6L36.8,115.1L40.1,114.5L40.2,115.8L40.9,116.1L45,116.1L46.2,116.6L48.8,118.7L50.9,121.7L55.9,122.9L56.6,124.4L55.9,126.4L56.4,126.7L59.3,125.7L59.6,127.5L60.6,128.2L63.1,126.8L65.2,126.7L65.7,128L64.1,130.4L64.3,132.2L67,130.1L67.9,131.1L67.3,132.5L69.3,135.3L70.6,132.5L74.3,134L74.2,135.4L73.2,135.2L71.1,137.6L71.3,138.8L74,136.9L75,137.6L76,137L78.5,139.6L79.5,139.4L80.4,140.3L81,142.7L82,143.5L86,144.7L87.3,145.8L85.9,151.3L86.2,157.3L87.8,162.5L90.3,165.2L89.4,168L92.2,170.9L90.8,171.9L89.6,170.8L89.3,171.7L92.6,178.4L89,183.2L90.8,184.5L91.9,182.6L93,182.7L92.9,180.1L94,180.8L94.5,180.2L96.4,181.2L96.5,182.2L99,184.3L99.4,186.1L99.4,186.8L98.8,186.6L99,188.1L96.5,188.6L97.2,190.3L99.2,191.4L101.2,190.3L102,190.5L103.7,198.8L105.4,198.8L106.9,196.2L107.3,197.4L108.4,197.5L109.9,201.7L108.9,204.3L111.6,204.8L112.5,206.6L110.9,208.4L112.5,209L114.1,208L114.7,209L115.6,209L117.2,212.1L119,213.5L120.1,213.3L120.4,214.9L122.5,216.9L123.4,216.5L124.9,217.1L126.8,215.9L127.9,216.2L129.6,220.4L129,222M135.9,232.9L136.6,233.7M54.5,305.9L52.6,303.5L49.9,302.1L49.2,299.2L47.6,298.5L47.2,296.9L49.3,293.4L49.8,289.7L49.2,287.3L51.7,281.2L51.4,276.4L53.9,270.5L54.5,267.6L56.9,266.2L59.5,266.9L60.1,265.6L61.2,265.1L62.9,266.6L63.7,270.3L65.1,272L72.6,275.2L78.2,276.1\" fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><g><circle class=\"pin\" cx=\"123.6\" cy=\"49.6\" r=\"3\" opacity=\".6\"></circle><text x=\"115.6\" y=\"53.6\" text-anchor=\"end\">Біла Церква</text></g><g><circle class=\"pin\" cx=\"137.4\" cy=\"16.8\" r=\"3\" opacity=\".6\"></circle><text x=\"145.4\" y=\"16.8\" text-anchor=\"start\">Київ</text></g><g><circle class=\"pin\" cx=\"188.6\" cy=\"66.8\" r=\"3\" opacity=\".6\"></circle><text x=\"196.6\" y=\"70.8\" text-anchor=\"start\">Черкаси</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"232.3\" cy=\"277.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"232.3\" cy=\"277.6\" r=\"4.3\"></circle><text x=\"223.3\" y=\"282.6\" text-anchor=\"end\">Козлов (Євпаторія)</text></g><text class=\"land\" x=\"160.0\" y=\"251.8\" text-anchor=\"middle\">ЧОРНЕ МОРЕ</text></svg>"
+  ],
+  "stops": [
+    {
+      "paragraph": 1,
+      "pin": 0,
+      "town": "Біла Церква",
+      "date": "Осінь 1591",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 11,
+      "pin": 1,
+      "town": "Козлов (Євпаторія)",
+      "date": "Можливо, 1589",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 14,
+      "pin": 2,
+      "town": "Рокитна (Рокитне)",
+      "date": "1590",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 18,
+      "pin": 3,
+      "town": "Прилука (Стара Прилука)",
+      "date": "20 травня 1591",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 22,
+      "pin": 4,
+      "town": "Пиків",
+      "date": "Літо 1591",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 28,
+      "pin": 0,
+      "town": "Біла Церква",
+      "date": "Осінь і грудень 1591",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 36,
+      "pin": 5,
+      "town": "Трипілля",
+      "date": "Березень 1592",
+      "map": 0,
+      "approx": true
+    },
+    {
+      "paragraph": 40,
+      "pin": 6,
+      "town": "Канів",
+      "date": "15 вересня 1592",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 43,
+      "pin": 7,
+      "town": "Переяслав",
+      "date": "Близько 1589–1590",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 52,
+      "pin": 8,
+      "town": "П’ятка",
+      "date": "Лютий 1593",
+      "map": 0,
+      "approx": true
+    },
+    {
+      "paragraph": 75,
+      "pin": 9,
+      "town": "Черкаси",
+      "date": "Весна 1593",
+      "map": 0,
+      "approx": true
+    },
+    {
+      "paragraph": 84,
+      "pin": 10,
+      "town": "Київ",
+      "date": "Осінь 1593",
+      "map": 0,
+      "approx": false
+    }
+  ],
+  "glossary": [
+    {
+      "word": "гарма́та",
+      "meaning": "Велика вогнепальна зброя з довгим стволом.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "прися́га",
+      "meaning": "Урочиста обіцянка бути вірним або виконати обов’язок.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "воєво́да",
+      "meaning": "Тут: урядовець, що стояв на чолі воєводства, великої області держави.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "магна́т",
+      "meaning": "Великий феодал, власник багатьох земель.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "шпигу́н",
+      "meaning": "Людина, яка таємно збирає для когось відомості.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "самоврядува́ння",
+      "meaning": "Право громади самій вирішувати свої справи.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ватажо́к",
+      "meaning": "Той, хто веде за собою загін або гурт людей.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пони́ззя",
+      "meaning": "Місцевість у нижній течії річки.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "сторо́жа",
+      "meaning": "Варта, люди, які стережуть.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "перепра́ва",
+      "meaning": "Перехід або переїзд через річку.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ча́йка",
+      "meaning": "Тут: бойовий човен запорізьких козаків.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "охо́чий",
+      "meaning": "Той, хто сам хоче щось робити. Тут — доброволець у війську.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "має́ток",
+      "meaning": "Земля пана з усім, що на ній є.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "володі́ння",
+      "meaning": "Тут: право розпоряджатися землею як своєю.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "платня́",
+      "meaning": "Гроші за працю або службу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "навздогі́н",
+      "meaning": "Услід за тим, хто відходить або тікає.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "уро́чище",
+      "meaning": "Місцина, що чимось відрізняється від землі навколо, наприклад ліс серед поля.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "сукно́",
+      "meaning": "Цупка вовняна тканина.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ри́царство",
+      "meaning": "Рицарі, усі разом. Так козаки називали самих себе.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "я́рмарок",
+      "meaning": "Великий торг, на який з’їжджаються у визначений час.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "підста́роста",
+      "meaning": "Помічник і заступник старости, королівського урядовця.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "чинш",
+      "meaning": "Плата за користування землею.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "готі́вка",
+      "meaning": "Гроші, які віддають просто в руки.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ска́рга",
+      "meaning": "Тут: заява до суду про кривду.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "комо́ра",
+      "meaning": "Приміщення, де тримають припаси й речі.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "скри́нька",
+      "meaning": "Невелика скриня або коробка з накривкою.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "кошто́вність",
+      "meaning": "Дорога річ, наприклад із золота чи самоцвітів.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "привіле́й",
+      "meaning": "Тут: грамота, якою король дає комусь право або землю.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "лотр",
+      "meaning": "Лайливе: негідник, розбійник.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "шпита́ль",
+      "meaning": "Лікарня, найчастіше військова.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "шля́хтич",
+      "meaning": "Людина зі шляхти, панівного стану в давній Польщі, Литві й Україні.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "послане́ць",
+      "meaning": "Людина, яку послали з дорученням.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "тру́нок",
+      "meaning": "Хмільний напій.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "та́бір",
+      "meaning": "Тут: козацьке військо й місце, де воно стоїть, оточене возами.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "кінно́та",
+      "meaning": "Військо на конях.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ве́ршник",
+      "meaning": "Людина, яка їде верхи на коні.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "війт",
+      "meaning": "Голова міської або сільської управи.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "обо́з",
+      "meaning": "Вози, що їдуть із військом. Тут — місце, де військо стоїть із возами.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "че́лядь",
+      "meaning": "Слуги й залежні люди в панському господарстві.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "хоругва́",
+      "meaning": "Військовий прапор.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "печа́тка",
+      "meaning": "Відтиск на папері або воску, який засвідчує документ.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "загі́н",
+      "meaning": "Військова група людей.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "со́тня",
+      "meaning": "Підрозділ козацького війська.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "хроні́ст",
+      "meaning": "Автор хроніки, запису подій рік за роком.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пі́дступ",
+      "meaning": "Прихований лихий намір, хитрощі проти когось.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "во́зний",
+      "meaning": "Судовий урядовець у давній Україні, Польщі й Литві.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ва́рта",
+      "meaning": "Люди, які щось охороняють.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "псало́м",
+      "meaning": "Релігійна пісня з Біблії.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "здо́бич",
+      "meaning": "Те, що захопили в бою або пограбували.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "у́нія",
+      "meaning": "Тут: об’єднання православної церкви з римо-католицькою.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    }
+  ],
+  "years": [
+    {
+      "paragraph": 8,
+      "date": "22 травня 1586",
+      "event": "Гетьман Микошинський написав про сторожу «від Криштофа». Можливо, це перша звістка про Косинського.",
+      "link": "Від Криштофа ↗"
+    },
+    {
+      "paragraph": 11,
+      "date": "1589?",
+      "event": "Мапа 1613 року каже, що Косинський спустошив Козлов. Року на ній немає.",
+      "link": "Від Криштофа ↗"
+    },
+    {
+      "paragraph": 14,
+      "date": "1590",
+      "event": "Косинський набрав для короля три тисячі охочих. За службу йому призначили Рокитну й Ольшаницю.",
+      "link": "Від Криштофа ↗"
+    },
+    {
+      "paragraph": 18,
+      "date": "20 травня 1591",
+      "event": "Козаки Косинського ночували в Прилуці.",
+      "link": "До осені ↗"
+    },
+    {
+      "paragraph": 22,
+      "date": "Кінець травня 1591",
+      "event": "В урочищі Кобиля козаки й панське військо домовилися замість битися.",
+      "link": "До осені ↗"
+    },
+    {
+      "paragraph": 23,
+      "date": "Серпень 1591",
+      "event": "Лист із Пикова: «Мусимо самі про себе подбати».",
+      "link": "До осені ↗"
+    },
+    {
+      "paragraph": 1,
+      "date": "Осінь 1591",
+      "event": "Косинський зайняв Білу Церкву й наказав їй присягати.",
+      "link": "У п’ятницю ↗"
+    },
+    {
+      "paragraph": 32,
+      "date": "29 грудня 1591",
+      "event": "За скаргою князя Януша, Косинський забрав скриньку з паперами на Рокитну.",
+      "link": "Що було в скриньці ↗"
+    },
+    {
+      "paragraph": 36,
+      "date": "10 березня 1592",
+      "event": "Язловецький вимагав, щоб козаки видали Косинського.",
+      "link": "Друге вухо ↗"
+    },
+    {
+      "paragraph": 40,
+      "date": "15 вересня 1592",
+      "event": "Гетьман Косинський написав королеві з Канева.",
+      "link": "Друге вухо ↗"
+    },
+    {
+      "paragraph": 57,
+      "date": "2 лютого 1593",
+      "event": "Князь Януш розбив козацький табір під П’яткою.",
+      "link": "Сім бочок вина ↗"
+    },
+    {
+      "paragraph": 67,
+      "date": "10 лютого 1593",
+      "event": "Косинський підписав угоду, за якою мав перестати бути отаманом.",
+      "link": "Пішки через обоз ↗"
+    },
+    {
+      "paragraph": 73,
+      "date": "2 квітня 1593",
+      "event": "За скаргою Василя Гулевича, на його маєтки рушив загін із козацькою сотнею.",
+      "link": "Пішки через обоз ↗"
+    },
+    {
+      "paragraph": 75,
+      "date": "Весна 1593, до 23 травня",
+      "event": "Косинського вбили в Черкасах або під ними.",
+      "link": "У Черкасах або під Черкасами ↗"
+    },
+    {
+      "paragraph": 82,
+      "date": "Серпень 1593",
+      "event": "Вишневецький погодився пускати козаків за пороги й назад.",
+      "link": "Опівночі над Либіддю ↗"
+    },
+    {
+      "paragraph": 85,
+      "date": "Осінь 1593",
+      "event": "Козаки рушили на Київ і взяли гроші за свої кривди.",
+      "link": "Опівночі над Либіддю ↗"
+    }
+  ],
+  "family": {
+    "list": [
+      "<strong>Батьки Криштофа.</strong> Їхніх імен не знаємо.",
+      "<strong>Маруша Ружинська, дружина.</strong> Княжна з роду Ружинських. Що з нею було після смерті чоловіка, не знаємо.",
+      "<strong>Остафій Ружинський, батько Маруші.</strong> Князь, козацький отаман, а ще київський підвоєвода князя Острозького. Помер 1587 року.",
+      "<strong>Богдана Олізарівна-Волчківна, мати Маруші.</strong> Мала шістьох дітей.",
+      "<strong>Михайло, Богдан, Кирик і Миколай Ружинські, брати Маруші.</strong> Усі четверо бували козацькими отаманами чи гетьманами. Богдан помер 1576 року, Миколай — 1592-го, Михайло — після 1592-го, а Кирик — 1599-го.",
+      "<strong>Ганна Ружинська, сестра Маруші.</strong>",
+      "<strong>Ленарт і Адам Косинські.</strong> Можливо, близькі родичі Криштофа. Так гадає історик Сергій Леп’явко.",
+      "<strong>Діти.</strong> Чи були вони в Криштофа й Маруші, невідомо."
+    ]
+  },
+  "world": [
+    "<strong>1591.</strong> Кримський хан Газі II Гірей пішов великим походом на Москву. Борис Годунов його відбив.",
+    "<strong>Початок 1590-х.</strong> Помер шведський король. Його син Сигізмунд III, король Польщі, став королем і в Швеції.",
+    "<strong>1593–1595.</strong> Уже без Косинського козаки воювали проти Османської імперії на боці Священної ліги.",
+    "<strong>1596.</strong> У Бересті уклали церковну унію. Князь Василь-Костянтин Острозький виступив проти неї.",
+    "<strong>1600.</strong> У Кракові вийшла латинська поема Симона Пекаліда про війну під П’яткою.",
+    "<strong>1613.</strong> На мапі з’явився латинський запис про Косинського й Козлов."
+  ],
+  "witness": [
+    "<p>Голос самого Косинського чути у двох листах: у короткому з Пикова і в довгому до короля. В обох ідеться про обіцяні гроші. Про п’ятьох білоцерківців там немає ні слова.</p>",
+    "<p>Решту розповіли інші. Старий князь Острозький кличе на поміч і згущує барви. Вишневецький виправдовується, бо гетьмана вбили його люди. Війт Чешинський служить Вишневецькому, поет Пекалід — Острозьким. Біскуп Верещинський мирив обидві сторони й не забув похвалити своїх музик.</p>",
+    "<p>Чи змовлялися вони? Навряд. Кожен бачив свій шматок. Тому найцікавіше там, де вони розповідають про те саме, а виходить різне.</p>",
+    "<p>Легенда прийшла пізніше. У ній Косинський уже мученик за віру. Про нього самого вона каже мало, зате багато про тих, хто її розповідав.</p>"
+  ],
+  "unknown": "<ul>\n<li><strong>Народження.</strong> Ні року, ні точного місця, ні імен батьків ми не знаємо.</li>\n<li><strong>Мова й віра.</strong> Як говорили в нього вдома і до якої церкви він ходив?</li>\n<li><strong>Козацтво.</strong> Як шляхтич із Підляшшя потрапив до козаків і коли став гетьманом?</li>\n<li><strong>Козлов.</strong> Чи ходив він на це місто 1589 року, чи колись інакше?</li>\n<li><strong>Рокитна.</strong> Чи продав він свою землю, чи її просто забрали?</li>\n<li><strong>Біла Церква.</strong> Чи виконали наказ розстріляти п’ятьох посланців міста?</li>\n<li><strong>Скринька.</strong> Коли розбили комору Булиги, у жовтні чи 29 грудня? Чи, може, двічі?</li>\n<li><strong>П’ятка.</strong> Чому козаки вийшли з міста в поле?</li>\n<li><strong>Цар і хан.</strong> Чи справді Косинський обіцяв їм те, що приписав йому Вишневецький?</li>\n<li><strong>Смерть і могила.</strong> Якого дня, де саме й від чиєї руки він загинув? Де його поховали? <a href=\"#accounts\">Свідки розповідають по-різному</a>.</li>\n<li><strong>Маруша.</strong> Як вона жила далі?</li>\n</ul>",
+  "sourceIntro": "<strong>Як читати посилання.</strong> Номер біля абзацу веде до примітки. Натисніть на назву праці в примітці, щоб відкрити саме джерело. Репліки з тире взято з листів і з поеми. Листи писали польською, і їхні слова ми переклали й подекуди скоротили. Репліки під П’яткою вигадав поет Симон Пекалід, а з латини їх переклав Володимир Маслюк. У примітках збережено давній правопис. ЕІУ — це «Енциклопедія історії України», АЮЗР — київське видання давніх актів, «Listy» — краківське видання листів Станіслава Жолкевського та його сучасників.",
+  "sources": [
+    {
+      "id": "ev0",
+      "title": "Джерела",
+      "body": [
+        "<ul>\n<li>Криштоф Косинський, <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_01.jpg\">лист до короля Сигізмунда III</a>, Канів, 15 вересня 1592 року, польською. Державний архів Швеції.</li>\n<li>Ігор Тесленко, <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf\">«У переддень першого повстання (Два джерела про активність козаків навесні — влітку 1591 року)»</a>, 2024. Тут надруковано два листи князя Василя-Костянтина Острозького.</li>\n<li><a href=\"https://archive.org/details/listystanislawa00lubogoog\">«Listy Stanisława Żółkiewskiego 1584–1620»</a>, Краків, 1868. Листи Микошинського, Косинського, Язловецького, Жолкевського, Чешинського, Вишневецького, Верещинського та угода під П’яткою.</li>\n<li><a href=\"https://archive.org/details/aruzr-3-1\">АЮЗР, ч. III, т. 1</a>, Київ, 1863. Скарга Януша Острозького, угода під П’яткою, скарга Василя Гулевича й допит полоненого. Видано за російської імперської влади; ми беремо з нього лише самі документи.</li>\n<li>Симон Пекалід, <a href=\"http://litopys.org.ua/suspil/sus32.htm\">«Про Острозьку війну під П’яткою»</a>, 1600, переклад Володимира Маслюка.</li>\n<li>Сергій Леп’явко, «Повстання К. Косинського (1591–1593 рр.)», «Український історичний журнал», 1994: <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704\">№ 4</a>, <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742\">№ 5</a>.</li>\n<li>Сергій Леп’явко, <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf\">стаття про грамоту Бориса Годунова</a>, «Pamiętnik Biblioteki Kórnickiej», 36, 2019, польською.</li>\n<li>Михайло Грушевський, «Історія України-Руси», т. VII, 1909, розд. IV: <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">стор. 1</a>, <a href=\"http://litopys.org.ua/hrushrus/iur70402.htm\">стор. 2</a>.</li>\n<li>Дмитро Вирський, <a href=\"https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/\">«Війни українні»</a>, Київ, 2016.</li>\n<li>Петро Кралюк, <a href=\"https://eprints.oa.edu.ua/5712/1/62.pdf\">«Образ козацтва в поемі Симона Пекаліда»</a>, 2016.</li>\n<li>Іван Ярмошик, <a href=\"https://eprints.zu.edu.ua/21968/1/%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D1%80%D0%BC%D0%BE%D1%88%D0%B8%D0%BA_%D0%A7%D1%83%D0%B4%D0%BD%D1%96%D0%B2_-16.PDF\">«Чуднівський регіон в історії козацьких рухів кінця XVI століття»</a>.</li>\n<li>«Енциклопедія історії України»: <a href=\"https://history.org.ua/?termin=Kosinskii_K\">Косинський</a>, <a href=\"https://history.org.ua/?termin=Kosinskogo_Povstannya\">повстання</a>, <a href=\"https://history.org.ua/?termin=Ruzhynski_rid\">Ружинські</a>, <a href=\"https://history.org.ua/?termin=Ostrozkyj_V\">Василь-Костянтин Острозький</a>, <a href=\"https://history.org.ua/?termin=Ostrozkyj_Y\">Януш Острозький</a>, <a href=\"https://history.org.ua/?termin=Vyshnevetski_rid\">Вишневецькі</a>, <a href=\"https://history.org.ua/?termin=Bilotserkivske_miske_1589\">Білоцерківське міське повстання</a>.</li>\n<li>Легенди: <a href=\"http://litopys.org.ua/grab/hrab1.htm\">літопис Грабянки</a>, 1710, і <a href=\"http://litopys.org.ua/istrus/rusiv2.htm\">«Історія Русів»</a>. Це приклади того, як Косинського пам’ятали, а не свідчення про його життя.</li>\n<li>О. Танцюра, «Історія України», 2014, — підручник.</li>\n</ul>"
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Де розходяться свідчення",
+      "body": [
+        "<p><strong>Коли почалося повстання.</strong> Тесленко веде лік від літа, від Пикова — <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=4\">Тесленко, с. 114</a>: «Власне з цих дій повстання і почалося». Леп’явко починає з осені — <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=4\">Леп’явко, 2019, с. 66</a>: «od jesieni 1591 roku rozpoczynają się wydarzenia». Абзаци 21–1.</p>",
+        "<p><strong>Чи продав Косинський Рокитну.</strong> Януш Острозький пояснював, що землю куплено. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=6\">Леп’явко, 1994, № 4, с. 125</a>: «належного документа, де Косинський засвідчив би добровільність цього акту, не існує». Грушевський гадав, що Косинському могли щось заплатити, аби відчепився, — <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>, прим. 11: «дав якесь відчіпне». Абзац 16.</p>",
+        "<p><strong>Чи загинули п’ятеро білоцерківців.</strong> Про наказ пише лише князь Острозький зі слів шпигуна — <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «thych piąci przed szobą zarasz kazał rostrzeliac». Що було після наказу, він не каже. Абзац 3.</p>",
+        "<p><strong>Коли розбито комору Булиги.</strong> Старий князь пише про це в жовтні 1591 року — <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «naprzod odbiwszy komore kniazia Bulhy». Януш у скарзі до суду називає інший день — <a href=\"https://archive.org/details/aruzr-3-1/page/32\">АЮЗР, ч. III, т. 1, с. 32</a>: «месеца декабра двадцатъ-девятого дня». Абзаци 32–34.</p>",
+        "<p><strong>Чим скінчилося під Трипіллям.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=10\">Леп’явко, 1994, № 4, с. 129</a>: козаки обіцяли, що «позбавлять Косинського колишнього гетьманства, не видаючи його». <a href=\"https://history.org.ua/?termin=Kosinskogo_Povstannya\">ЕІУ, «Косинського повстання»</a>: «Переговори з комісарами завершилися безрезультатно.» Абзац 39.</p>",
+        "<p><strong>Скільки полягло під П’яткою.</strong> Чешинський подає розповідь переможців — <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n37\">«Listy», 1868, с. 26</a>, № 16: «zgineło więczy dwu tysioczą», «niezgineło liudzi y dziesiontka człowieka». Грушевський їй не вірить — <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «Се очевидно перебільшені оповідання». Абзац 60.</p>",
+        "<p><strong>Коли підписано угоду.</strong> <a href=\"https://archive.org/details/aruzr-3-1/page/56\">АЮЗР, ч. III, т. 1, с. 56</a>: «Февраля десятого дня». У краківському виданні стоїть перше лютого — <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n36\">«Listy», 1868, с. 25</a>: «Fewralia 1 dnia». Бій був 2 лютого, тож історики беруть десяте. Абзац 67.</p>",
+        "<p><strong>Бій чи корчма.</strong> Вишневецький — <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n38\">«Listy», 1868, с. 27</a>, № 17: «alieśmij się podkali z nieprzijacieliem, tamże sam ten zdraica Kosiński zabit». Хроністи в переказі Леп’явка — <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6\">Леп’явко, 1994, № 5, с. 121</a>: «не сподіваючись підступу, той в’їхав до міста і зупинився в придорожній корчмі». Грушевський більше вірив листові, Леп’явко схиляється до корчми. Абзаци 75–78.</p>",
+        "<p><strong>Травень чи квітень.</strong> <a href=\"https://history.org.ua/?termin=Kosinskii_K\">ЕІУ, «Косинський»</a>: «п. у трав. 1593». <a href=\"https://eprints.zu.edu.ua/21968/1/%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D1%80%D0%BC%D0%BE%D1%88%D0%B8%D0%BA_%D0%A7%D1%83%D0%B4%D0%BD%D1%96%D0%B2_-16.PDF#page=8\">Ярмошик, с. 8 за файлом</a>: «у квітні 1593 р К. Косинський загинув». 23 травня — це дата листа Вишневецького, а не дня бою. Абзац 78.</p>",
+        "<p><strong>Скільки заплатив Київ.</strong> У листі біскупа — <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n41\">«Listy», 1868, с. 30</a>, № 18: «na dwunaście set złotych». <a href=\"http://litopys.org.ua/hrushrus/iur70402.htm\">Грушевський, т. VII, розд. IV, стор. 2</a>: «заплачено їм 12 тис. золотих». <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=7\">Леп’явко, 1994, № 5, с. 122</a>: «12 тисяч злотих». Абзац 89.</p>"
+      ]
+    },
+    {
+      "id": "ev1",
+      "title": "Абзаци оповіді",
+      "body": []
+    },
+    {
+      "id": "ev2",
+      "title": "До хронології",
+      "body": [
+        "<table>\n<thead>\n<tr>\n<th>Рік</th>\n<th>Джерело</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>22 травня 1586</td>\n<td><a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n45\">«Listy», 1868, с. 34</a>: «ot Krysztofa z Nizu ot Tawani i ot gorodkow». <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «приймаєть ся звичайно, що се Косинський, і се мабуть так». Абзац 8.</td>\n</tr>\n<tr>\n<td>1589?</td>\n<td><a href=\"https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/\">Вирський, с. 125</a>, прим. 16: «Kosinscio Kozlovum, Turcarum Imperatoris civitates, depraedati et depopulati sunt». 1589 рік пов’язує з цим записом Вирський. Абзац 11.</td>\n</tr>\n<tr>\n<td>1590</td>\n<td><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21388/20286/39704#page=5\">Леп’явко, 1994, № 4, с. 124</a>: «К. Косинському — Рокитну і Ольшаницю». <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=2\">Леп’явко, 2019, с. 64</a>: «zwerbowania na Podolu trzech tysięcy ochotników». Абзац 14.</td>\n</tr>\n<tr>\n<td>20 травня 1591</td>\n<td><a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=3\">Тесленко, с. 113</a>: «20 травня ночували в містечку Прилука під Вінницею». Абзац 18.</td>\n</tr>\n<tr>\n<td>Кінець травня 1591</td>\n<td><a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=6\">Тесленко, с. 116</a>, лист князя від 30 травня: «mayą w Pykowie zmeszkac 4 niedzili». Абзац 22.</td>\n</tr>\n<tr>\n<td>Серпень 1591</td>\n<td><a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 13: «Dan z Pijkowa miesiąca augusta». Рік установили історики. Абзац 23.</td>\n</tr>\n<tr>\n<td>Осінь 1591</td>\n<td><a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>, жовтневий лист князя: «naznaczeł dzięn przysięgi w przyszły piątek». Абзац 1.</td>\n</tr>\n<tr>\n<td>29 грудня 1591</td>\n<td><a href=\"https://archive.org/details/aruzr-3-1/page/32\">АЮЗР, ч. III, т. 1, с. 32</a>: «месеца декабра двадцатъ-девятого дня». Абзац 32.</td>\n</tr>\n<tr>\n<td>10 березня 1592</td>\n<td><a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 12: «Dan w Chwastowie 10 dnia Marcza Roku Bozego 1592». Абзац 36.</td>\n</tr>\n<tr>\n<td>15 вересня 1592</td>\n<td><a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «Dath Wkaniewie 15 Septembr[is] Anno 1592». Абзац 40.</td>\n</tr>\n<tr>\n<td>2 лютого 1593</td>\n<td><a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «2 лютого н. ст., 23 сїчня ст. ст.». Абзац 57.</td>\n</tr>\n<tr>\n<td>10 лютого 1593</td>\n<td><a href=\"https://archive.org/details/aruzr-3-1/page/56\">АЮЗР, ч. III, т. 1, с. 56</a>: «Февраля десятого дня». У виданні 1868 року стоїть перше число (<a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n36\">«Listy», 1868, с. 25</a>: «Fewralia 1 dnia»). Абзац 67.</td>\n</tr>\n<tr>\n<td>2 квітня 1593</td>\n<td><a href=\"https://archive.org/details/aruzr-3-1/page/58\">АЮЗР, ч. III, т. 1, с. 58</a>: «месеца априля второго дня». Абзац 73.</td>\n</tr>\n<tr>\n<td>Весна 1593, до 23 травня</td>\n<td><a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n39\">«Listy», 1868, с. 28</a>, № 17: «Dan w Czerkasiech d. 23 Maij A. D. 1593». <a href=\"https://history.org.ua/?termin=Kosinskii_K\">ЕІУ, «Косинський»</a>: «п. у трав. 1593». <a href=\"https://eprints.zu.edu.ua/21968/1/%D0%86%D0%B2%D0%B0%D0%BD_%D0%AF%D1%80%D0%BC%D0%BE%D1%88%D0%B8%D0%BA_%D0%A7%D1%83%D0%B4%D0%BD%D1%96%D0%B2_-16.PDF#page=8\">Ярмошик, с. 8 за файлом</a>: «у квітні 1593 р». Абзац 75.</td>\n</tr>\n<tr>\n<td>Серпень 1593</td>\n<td><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6\">Леп’явко, 1994, № 5, с. 121</a>, угода від серпня 1593 року: «родичі загиблих у травневій сутичці». Абзац 82.</td>\n</tr>\n<tr>\n<td>Осінь 1593</td>\n<td><a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n40\">«Listy», 1868, с. 29</a>, № 18, лист біскупа від 4 жовтня 1593 року: «iakosz ich byio około czterech tysięcij». Абзац 85.</td>\n</tr>\n</tbody>\n</table>"
+      ]
+    },
+    {
+      "id": "ev3",
+      "title": "До родинного дерева",
+      "body": [
+        "<p><strong>Батьки й походження.</strong> <a href=\"https://history.org.ua/?termin=Kosinskii_K\">ЕІУ, «Косинський»</a>: «р. н. невід.», «шляхтич з Підляшшя». Імен батьків джерела не подають.</p>",
+        "<p><strong>Родина Маруші.</strong> <a href=\"https://history.org.ua/?termin=Ruzhynski_rid\">ЕІУ, «Ружинські»</a>: «У шлюбі з Богданою Олізарівною-Волчківною», «Михайла, Богдана, Кирика, Миколая, Ганну та Марушу (дружину гетьмана Війська Запорозького К.Косинського». Документа про шлюб енциклопедія не називає.</p>",
+        "<p><strong>Остафій Ружинський.</strong> <a href=\"https://history.org.ua/?termin=Ruzhynski_rid\">ЕІУ, «Ружинські»</a>: «Остафій Іванович Р. (п. 1587)», «Пізніше був київ. підвоєводою кн. В.-К.Острозького (1575–81)», «Кошовий отаман Війська Запорозького (1581–83)».</p>",
+        "<p><strong>Брати Маруші.</strong> <a href=\"https://history.org.ua/?termin=Ruzhynski_rid\">ЕІУ, «Ружинські»</a>: «Михайло Остафійович (п. після 1592) – гетьман», «Остафійович (п. 1576) – гетьман», «Миколай Остафійович (п. 1592) – кошовий отаман», «Кирик Остафійович (п. 1599) – кошовий отаман».</p>",
+        "<p><strong>Ленарт і Адам Косинські.</strong> <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=2\">Леп’явко, 2019, с. 64</a>: «Krzysztof był prawdopodobnie ich bliskim krewnym».</p>"
+      ]
+    },
+    {
+      "id": "ev4",
+      "title": "До подій у світі",
+      "body": [
+        "<p><strong>1591.</strong> <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=5\">Леп’явко, 2019, с. 67</a>: «Latem 1591 roku Borysowi Godunowi udało się odeprzeć wielki pochód na Moskwę chana Gazi II Gireja».</p>",
+        "<p><strong>Швеція.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=3\">Леп’явко, 1994, № 5, с. 118</a>: «Новим королем Швеції став його син, польський король Сигізмунд III Ваза, тобто відбулася персональна унія Речі Посполитої і Швеції». Року Леп’явко тут не називає.</p>",
+        "<p><strong>1593–1595.</strong> <a href=\"https://wbc.poznan.pl//Content/487591/575219.pdf#page=6\">Леп’явко, 2019, с. 68</a>: «w latach 1593–1595 wzięło udział w wojnie Świętej Ligi przeciwko Imperium Osmańskiemu».</p>",
+        "<p><strong>1596.</strong> <a href=\"https://history.org.ua/?termin=Ostrozkyj_V\">ЕІУ, «Острозький Василь-Костянтин»</a>: «рішуче виступив проти Берестейської церковної унії 1596».</p>",
+        "<p><strong>1600.</strong> Поема «Про Острозьку війну під П’яткою» — <a href=\"http://litopys.org.ua/suspil/sus32.htm\">Пекалід</a>, переклад Володимира Маслюка. <a href=\"https://eprints.oa.edu.ua/5712/1/62.pdf#page=1\">Кралюк, с. 156</a>: стаття про козаків у цій поемі.</p>",
+        "<p><strong>1613.</strong> <a href=\"https://web.archive.org/web/2025/https://chtyvo.org.ua/authors/Vyrskyi_Dmytro/Viiny_ukrainni_khroniky_tatarskoho_prykordonnia_Ukrainy_KhVI__seredyna_XVII_st/\">Вирський, с. 125</a>, прим. 16: латинський запис «Kosinscio Kozlovum, Turcarum Imperatoris civitates, depraedati et depopulati sunt».</p>"
+      ]
+    },
+    {
+      "id": "ev5",
+      "title": "До місць",
+      "body": [
+        "<p><strong>Біла Церква.</strong> Адреса, вихідний день і зал <a href=\"https://bkm.in.ua/ekspozitsiji/polsko-litovska-doba\">«Польсько-литовська доба»</a> — сайт <a href=\"https://bkm.in.ua/\">Білоцерківського краєзнавчого музею</a>. Присяга — <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «białoczerkiewczom wszystkim szobie przysięgac kazał».</p>",
+        "<p><strong>Острог.</strong> Адреса й вихідний день — сайт <a href=\"https://ostrohcastle.com.ua/\">Острозького замку</a>.</p>",
+        "<p><strong>Переяслав.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_02.jpg\">Лист Косинського 1592 року, знімок 2</a>: «o Pięcz set czlowieka we spiączki pobili, pomordowali ÿ potopili».</p>",
+        "<p><strong>Канів.</strong> <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «Dath Wkaniewie 15 Septembr[is] Anno 1592».</p>",
+        "<p><strong>П’ятка.</strong> <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «окопав ся під м. Пяткою, недалеко від Чуднова».</p>",
+        "<p><strong>Старі й теперішні назви.</strong> Прилука — тепер Стара Прилука; так місце ночівлі визначив Тесленко (<a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=3\">Тесленко, с. 113</a>: «в містечку Прилука під Вінницею»). Козлов — тепер Євпаторія. Рокитна — тепер Рокитне.</p>"
+      ]
+    },
+    {
+      "id": "ev6",
+      "title": "До свідчень і нерозв’язаних питань",
+      "body": [
+        "<p><strong>Голос Косинського.</strong> <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n33\">«Listy», 1868, с. 22</a>, № 13: «musim o sobie przemyslacz». <a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «Racz tesz W. kro: mcz ÿ Drugie[go] vcha swe[go] Panskie[go] naklonicz».</p>",
+        "<p><strong>Голоси супротивників.</strong> <a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=10\">Тесленко, с. 120</a>: «o ratunek I[ego] K[rolewską] M[iłosc] prosząc». <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n38\">«Listy», 1868, с. 27</a>, № 17: Вишневецький називає гетьмана «zdraica Kosiński». <a href=\"https://archive.org/details/listystanislawa00lubogoog/page/n37\">«Listy», 1868, с. 26</a>, № 16: Чешинський пише зі слів слуг Вишневецького.</p>",
+        "<p><strong>Поет.</strong> <a href=\"https://eprints.oa.edu.ua/5712/1/62.pdf#page=4\">Кралюк, с. 159</a>: Кралюк називає розмову під П’яткою уявною.</p>",
+        "<p><strong>Легенда.</strong> <a href=\"http://litopys.org.ua/istrus/rusiv2.htm\">«Історія Русів»</a>: «став першою жертвою Унії». <a href=\"http://litopys.org.ua/hrushrus/iur70401.htm\">Грушевський, т. VII, розд. IV, стор. 1</a>: «минї, малому хлопцеви, колись жалем і гнївом стискала серце».</p>",
+        "<p><strong>Чому козаки вийшли з П’ятки.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=4\">Леп’явко, 1994, № 5, с. 119</a>: «передумавши оборонятись в місті, вийшов з нього табором».</p>",
+        "<p><strong>Чи хотів Косинський змінити короля.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/21407/20305/39742#page=6\">Леп’явко, 1994, № 5, с. 121</a>: «За Косинського козаки навряд чи збирались міняти свого сюзерена.» <a href=\"http://litopys.org.ua/hrushrus/iur70402.htm\">Грушевський, т. VII, розд. IV, стор. 2</a>: «чи не додав тут Вишневецький чогось, щоб збільшити вагу своєї побіди».</p>"
+      ]
+    },
+    {
+      "id": "ev7",
+      "title": "Одне речення",
+      "body": [
+        "<p><a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист Косинського 1592 року, знімок 3</a>: «Racz tesz W. kro: mcz ÿ Drugie[go] vcha swe[go] Panskie[go] naklonicz ku wÿsluchaniu nas». Переклад наш. Абзац 47.</p>"
+      ]
+    },
+    {
+      "id": "ev8",
+      "title": "Мовні джерела",
+      "body": [
+        "<p>Словоформи — за Великим електронним словником української мови та словниками Українського мовно-інформаційного фонду НАН України (УМІФ). Наголоси — за УМІФ.</p>",
+        "<p>Значення — за СУМ-20 (копія на slovnyk.me). Слова «сторожа», «загін», «підступ» і «хоругва» пояснено за УМІФ, слово «здобич» — за Великим тлумачним словником сучасної української мови (ВТС). Позначка «Тут» показує значення саме в цій розповіді.</p>"
+      ]
+    },
+    {
+      "id": "credit",
+      "title": "Світлини й карта",
+      "body": [
+        "<p>Зображення зменшено, деякі обрізано.</p>",
+        "<p>Річки й береги на карті — <a href=\"https://www.naturalearthdata.com/downloads/10m-physical-vectors/\">Natural Earth</a>. Вони сучасні. За життя Косинського водосховищ на Дніпрі не було.</p>"
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "kostiantyniv",
+      "width": 720,
+      "height": 360,
+      "alt": "Мур і вежа старого замку та біла церква над широкою водою",
+      "caption": "Замок Острозьких у Старокостянтинові. Узимку 1593 року в цьому місті збиралася шляхта проти Косинського<small><a href=\"https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BC%D0%BE%D0%BA_%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B7%D1%8C%D0%BA%D0%B8%D1%85_%28%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%BA%D0%BE%D1%81%D1%82%D1%8F%D0%BD%D1%82%D0%B8%D0%BD%D1%96%D0%B2%29_P1580739.jpg\">Світлина: Posterrr, 2019</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BC%D0%BE%D0%BA_%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B7%D1%8C%D0%BA%D0%B8%D1%85_%28%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%BA%D0%BE%D1%81%D1%82%D1%8F%D0%BD%D1%82%D0%B8%D0%BD%D1%96%D0%B2%29_P1580739.jpg\">Замок Острозьких у Старокостянтинові</a> · Світлина: Posterrr, 2019 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+    },
+    {
+      "file": "lyst-1592",
+      "width": 512,
+      "height": 320,
+      "alt": "Рядки польського рукопису коричневим чорнилом на плямистому папері",
+      "caption": "Лист козаків до короля, 1592 рік. Саме в цих рядках вони просять прихилити й друге вухо<small><a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Військо Запорозьке, 1592, фрагмент. Державний архів Швеції</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Лист козаків до короля</a> · Військо Запорозьке, 1592, фрагмент. Державний архів Швеції · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "pidpys",
+      "width": 512,
+      "height": 320,
+      "alt": "Два рядки підпису чорнилом на сірому папері",
+      "caption": "Підпис під тим самим листом: «Криштоф Косинський, гетьман Війська Запорозького, і всі молойці»<small><a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Військо Запорозьке, 1592, фрагмент. Державний архів Швеції</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Kryshtof_Kosynsky_letter_03.jpg\">Підпис Косинського</a> · Військо Запорозьке, 1592, фрагмент. Державний архів Швеції · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "vasyl-kostiantyn",
+      "width": 232,
+      "height": 261,
+      "alt": "Портрет старого чоловіка з високим чолом і довгою сивою бородою",
+      "caption": "Князь Василь-Костянтин Острозький. Портрет намальовано в XVII столітті<small><a href=\"https://commons.wikimedia.org/wiki/File:Konstanty_Wasyl_Ostrogski.PNG\">Невідомий маляр, XVII століття</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Konstanty_Wasyl_Ostrogski.PNG\">Князь Василь-Костянтин Острозький</a> · Невідомий маляр, XVII століття · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "yanush",
+      "width": 236,
+      "height": 328,
+      "alt": "Овальний портрет вусатого чоловіка в червоному вбранні й плащі з горностаєвим коміром",
+      "caption": "Князь Януш Острозький, його син. Під П’яткою він розколов козацький табір<small><a href=\"https://commons.wikimedia.org/wiki/File:Janusz_Ostrogski.PNG\">Невідомий маляр, XVII століття</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Janusz_Ostrogski.PNG\">Князь Януш Острозький</a> · Невідомий маляр, XVII століття · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "lyst-1591",
+      "width": 466,
+      "height": 280,
+      "alt": "Верх пожовклого аркуша, списаного швидким письмом",
+      "caption": "Лист старого князя від 30 травня 1591 року, писаний його рукою. У ньому він розповідає, як домовилися з козаками<small><a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=7\">Василь-Костянтин Острозький, 1591, фрагмент. Зі статті Ігоря Тесленка, 2024</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></small>",
+      "credit": "<a href=\"https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=7\">Лист князя Острозького від 30 травня 1591 року</a> · Василь-Костянтин Острозький, 1591, фрагмент. Зі статті Ігоря Тесленка, 2024 · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
+    },
+    {
+      "file": "zamoiskyi",
+      "width": 300,
+      "height": 388,
+      "alt": "Гравюра: чоловік у латах із короткою бородою, в руці жезл, довкола латинський напис",
+      "caption": "Гетьман Ян Замойський. Він виклопотав для Косинського землю, а князеві на козаків не допоміг<small><a href=\"https://commons.wikimedia.org/wiki/File:Johannes_Zamoyski.jpg\">Домінік Кустос, близько 1600–1604</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Johannes_Zamoyski.jpg\">Ян Замойський</a> · Домінік Кустос, близько 1600–1604 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "marka",
+      "width": 477,
+      "height": 336,
+      "alt": "Поштова марка: суворе обличчя чоловіка з козацьким чубом і вусами, напис «Криштоф Косинський»",
+      "caption": "Поштова марка 2010 року. Обличчя на ній уявне<small><a href=\"https://commons.wikimedia.org/wiki/File:UA050-10.jpg\">Укрпошта, 2010</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:UA050-10.jpg\">Поштова марка «Криштоф Косинський»</a> · Укрпошта, 2010 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "lybid",
+      "width": 512,
+      "height": 320,
+      "alt": "Вузька річка в кам’яних берегах між осінніми кущами, позаду міст",
+      "caption": "Річка Либідь у Києві тепер. Десь над нею біскуп чекав на козаків<small><a href=\"https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D1%87%D0%BA%D0%B0_%D0%9B%D0%B8%D0%B1%D1%96%D0%B4%D1%8C_-_panoramio_%282%29.jpg\">Світлина: EugeneLoza</a> · <a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D1%87%D0%BA%D0%B0_%D0%9B%D0%B8%D0%B1%D1%96%D0%B4%D1%8C_-_panoramio_%282%29.jpg\">Річка Либідь</a> · Світлина: EugeneLoza · <a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a>"
+    }
+  ],
+  "visit": [
+    "<h3>Куди можна поїхати</h3>",
+    "<ul>\n<li><strong>Біла Церква.</strong> На Замковій горі стоїть <a href=\"https://bkm.in.ua/\">краєзнавчий музей</a>, Соборна площа, 4. У ньому є зал <a href=\"https://bkm.in.ua/ekspozitsiji/polsko-litovska-doba\">польсько-литовської доби</a>. Вихідний — середа. У місті є й пам’ятний знак повстанню.</li>\n<li><strong>Острог.</strong> <a href=\"https://ostrohcastle.com.ua/\">Замок князів Острозьких</a>, Академічна вулиця, 5. Вихідний — понеділок.</li>\n<li><strong>Переяслав.</strong> <a href=\"https://niez.com.ua/\">Історико-етнографічний заповідник</a> у місті, про яке Косинський і князь розповідали по-різному.</li>\n<li><strong>Канів.</strong> Звідси козаки писали королеві про друге вухо. Тепер сюди їдуть до <a href=\"https://shevchenko-museum.com.ua/\">Шевченківського заповідника</a>.</li>\n<li><strong>П’ятка.</strong> Село в Житомирській області. Де саме було поле бою, невідомо.</li>\n<li><strong>Запоріжжя.</strong> <a href=\"https://ostriv.org/\">Заповідник «Хортиця»</a> розповідає про козаків, що жили за порогами.</li>\n</ul>",
+    "<p>Години роботи перевірте перед поїздкою.</p>"
+  ],
+  "sentence": [
+    "«Прихиліть і друге вухо, щоб вислухати нас»."
+  ],
+  "attribution": "Криштоф Косинський і козаки до короля Сигізмунда III, Канів, 15 вересня 1592 року.",
+  "exercises": [
+    "<p class=\"lede\">Розповідь закінчилася. До якої суперечки ви хотіли б повернутися? Можна почати з будь-якої. Правильних відповідей тут немає, писати нічого не треба.</p>",
+    "<nav aria-label=\"Три розмови\"><ol>\n<li><a href=\"#pykiv\"><b>Що було в Пикові?</b><span>Три листи одного року</span></a></li>\n<li><a href=\"#dva-pereiaslavy\"><b>Хто кого топив?</b><span>Дві скарги</span></a></li>\n<li><a href=\"#try-smerti\"><b>Як загинув гетьман?</b><span>Три оповіді</span></a></li>\n</ol></nav>",
+    "<section aria-labelledby=\"h-pykiv\" id=\"pykiv\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Три листи одного року</p>\n<h2 id=\"h-pykiv\">Що було в Пикові?</h2>\n<p>Навесні 1591 року козаки й князівське військо домовилися без бою. А далі кожен писав про Пиків своє.</p>\n<div class=\"sheet\">\n<div aria-label=\"Три листи одного року\" class=\"cards\" data-pick=\"a\" role=\"group\"><div class=\"cell\"><button aria-controls=\"a-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Князь Острозький<span class=\"when\">30 травня 1591</span></span><span class=\"say\">«Мають у Пикові постояти чотири тижні»</span></button><div class=\"note\" id=\"a-n0\"><p>Так князь переказав угоду, щойно її уклали. Козакам пообіцяли сукно й гроші.</p></div></div><div class=\"cell\"><button aria-controls=\"a-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Косинський<span class=\"when\">серпень 1591</span></span><span class=\"say\">«Мусимо самі про себе подбати»</span></button><div class=\"note\" id=\"a-n1\"><p>Чотири тижні давно минули, а обіцяного козаки не дочекалися.</p></div></div><div class=\"cell\"><button aria-controls=\"a-n2\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Князь Острозький<span class=\"when\">жовтень 1591</span></span><span class=\"say\">«Силоміць удерлися до замку й міста»</span></button><div class=\"note\" id=\"a-n2\"><p>Про травневу угоду тут уже ні слова.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"a-after\"><p>Місто те саме. Навесні князь пише про угоду, восени — про напад. Між ними лежить лист козаків, які чекають на гроші.</p></div>\n</div>\n<p class=\"coda\">Якби до вас дійшов тільки жовтневий лист, що ви подумали б про козаків?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>mayą w Pykowie zmeszkac 4 niedzili</q> <span class=\"src-w\">Лист князя Острозького, видав Ігор Тесленко</span><span class=\"src-id\">с. 116</span></li><li><q>musim o sobie przemyslacz</q> <span class=\"src-w\">«Listy», Краків, 1868</span><span class=\"src-id\">с. 22</span></li><li><q>włomieli się gwałthęm w ząmek y miasta</q> <span class=\"src-w\">Лист князя Острозького, видав Ігор Тесленко</span><span class=\"src-id\">с. 120</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-dva-pereiaslavy\" id=\"dva-pereiaslavy\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Дві скарги</p>\n<h2 id=\"h-dva-pereiaslavy\">Хто кого топив?</h2>\n<p>У Переяславі людей топили. Про це пишуть обидва вороги.</p>\n<div class=\"sheet\">\n<div aria-label=\"Дві скарги\" class=\"cards\" data-pick=\"b\" role=\"group\"><div class=\"cell\"><button aria-controls=\"b-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Косинський<span class=\"when\">1592</span></span><span class=\"say\">«Близько п’ятисот чоловік уві сні побили, помордували й потопили»</span></button><div class=\"note\" id=\"b-n0\"><p>Це про козаків, яких побили переяславці.</p></div></div><div class=\"cell\"><button aria-controls=\"b-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Князь Острозький<span class=\"when\">1591</span></span><span class=\"say\">«Людей невинних у Дніпрі топили»</span></button><div class=\"note\" id=\"b-n1\"><p>Це про переяславців, яких топили козаки.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"b-after\"><p>Можливо, правду кажуть обидва. Леп’явко думає, що спершу переяславці напали на козаків, а потім козаки взяли місто.</p></div>\n</div>\n<p class=\"coda\">Обидва писали листи, щоб дістати поміч. Про що кожен із них промовчав?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>o Pięcz set czlowieka we spiączki pobili, pomordowali ÿ potopili</q> <span class=\"src-w\">Лист Косинського до короля</span><span class=\"src-id\">знімок 2</span></li><li><q>liud niewynny w Nieprze topieli</q> <span class=\"src-w\">Лист князя Острозького, видав Ігор Тесленко</span><span class=\"src-id\">с. 120</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-try-smerti\" id=\"try-smerti\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Три оповіді</p>\n<h2 id=\"h-try-smerti\">Як загинув гетьман?</h2>\n<p>Одну оповідь записав переможець, другу — хроністи, третю — невідомий автор «Історії Русів».</p>\n<div class=\"sheet\">\n<div aria-label=\"Три оповіді\" class=\"cards\" data-pick=\"c\" role=\"group\"><div class=\"cell\"><button aria-controls=\"c-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Олександр Вишневецький<span class=\"when\">23 травня 1593</span></span><span class=\"say\">«Зійшлися з неприятелем. Там і самого того зрадника Косинського вбито»</span></button><div class=\"note\" id=\"c-n0\"><p>Він пише за свіжими слідами. Та вбили гетьмана його ж люди.</p></div></div><div class=\"cell\"><button aria-controls=\"c-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Хроністи<span class=\"when\">у переказі Сергія Леп’явка</span></span><span class=\"say\">«Не сподіваючись підступу, той в’їхав до міста і зупинився в придорожній корчмі»</span></button><div class=\"note\" id=\"c-n1\"><p>Троє хроністів розповідають подібне. Може, вони переписували один в одного.</p></div></div><div class=\"cell\"><button aria-controls=\"c-n2\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">«Історія Русів»<span class=\"when\">значно пізніше</span></span><span class=\"say\">«Замурувавши в одному кляшторі в стовп кам’яний, названий кліткою, заморили голодом»</span></button><div class=\"note\" id=\"c-n2\"><p>Грушевський показав, що це легенда. Кляштор — це монастир.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"c-after\"><p>Дві перші оповіді сперечаються про те, чи був бій. Третя розповідає вже про мученика.</p></div>\n</div>\n<p class=\"coda\">Яку з цих трьох оповідей легше запам’ятати? А якій легше повірити?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>alieśmij się podkali z nieprzijacieliem, tamże sam ten zdraica Kosiński zabit</q> <span class=\"src-w\">«Listy», Краків, 1868</span><span class=\"src-id\">с. 27</span></li><li><q>не сподіваючись підступу, той в’їхав до міста і зупинився в придорожній корчмі</q> <span class=\"src-w\">Сергій Леп’явко, «Повстання К. Косинського», № 5, 1994</span><span class=\"src-id\">с. 121</span></li><li><q>замурувавши в одному кляшторі в стовп кам’яний, названий кліткою, заморили голодом</q> <span class=\"src-w\">«Історія Русів»</span><span class=\"src-id\">розділ про Косинського</span></li></ul></details>\n</section>",
+    "<footer><p>Джерела — у списку «Звідки ці слова». Листи переклали ми. Ваш вибір ніде не зберігається.</p></footer>"
+  ]
+}
