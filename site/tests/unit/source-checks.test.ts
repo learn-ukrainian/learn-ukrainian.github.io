@@ -101,7 +101,7 @@ describe('the record', () => {
     expect(waits(page, undefined)).toBe(false);
     const old = { ...page, whats_new: { published: '2026-12-24T06:00:00Z' } };
     expect([waits(old, undefined), waits(old, compared)]).toEqual([true, false]);
-    expect(waits({ ...page, whats_new: { published: '2026-12-24T08:00:00Z' } }, undefined)).toBe(
+    expect(waits({ ...page, whats_new: { published: '2026-12-24T12:00:01Z' } }, undefined)).toBe(
       false,
     );
     expect(problems('bio/x', page, check(undefined, sol)).join()).toContain('two models');
@@ -373,8 +373,8 @@ describe('the record', () => {
     const at = (published: string) =>
       problems('bio/x', { ...page, whats_new: { published } }, once).length;
     // The words of this announcement are not on the page: only the number of readers differs.
-    expect(at('2026-12-24T09:00:00+02:00')).toBe(0);
-    expect(at('2026-12-24T06:30:00-01:00')).toBe(1);
+    expect(at('2026-12-24T14:00:00+02:00')).toBe(0);
+    expect(at('2026-12-24T11:30:00-01:00')).toBe(1);
   });
 
   it('settles each fault on its own', () => {

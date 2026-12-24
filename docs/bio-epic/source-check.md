@@ -64,8 +64,8 @@ fault and how it was settled, and a short fingerprint of every compared sentence
   its caption says beyond the words of its source, to which paragraph a line of the timeline leads, whole paragraphs or list items that
   changed their order, and whether something important is missing.
 
-The 35 pages that were public by the morning of 2026-12-24 need one whole reading, later pages two. The records
-of those 35 follow; until then `source:status` lists each of them as missing.
+Pages published by 12:00 UTC on 2026-12-24 need one whole reading, later pages two. The records of the earlier
+pages follow; until then `source:status` lists each of them as missing.
 
 ## The order for the checker
 

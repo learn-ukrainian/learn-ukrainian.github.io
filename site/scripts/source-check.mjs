@@ -16,7 +16,7 @@ const KINDS = {
 };
 const FAULTS = ['wrong', 'stronger', 'reference', 'uncheckable'];
 // Pages that were public by this time were read whole by one model, later ones by two.
-const ONE_CHECKER_UNTIL = '2026-12-24T07:00:00Z';
+const ONE_CHECKER_UNTIL = '2026-12-24T12:00:00Z';
 const VERDICTS = ['ok', 'none', ...FAULTS];
 
 // ---------------------------------------------------------------- what a reader reads
