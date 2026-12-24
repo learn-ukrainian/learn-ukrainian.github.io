@@ -1,5 +1,15 @@
 [
   {
+    "id": "collection-hist",
+    "kind": "collection",
+    "href": "/hist/",
+    "uk_title": "Історія України",
+    "published": "2026-12-24T07:00:00Z",
+    "en_title": "History of Ukraine",
+    "uk": "Відкриваємо десять розповідей з історії України: від Трипілля до Революції гідності. Простежте події на карті й зазирніть до джерел.",
+    "en": "Ten stories from the history of Ukraine, from Trypillia to the Revolution of Dignity. Follow the events on the map and explore the sources."
+  },
+  {
     "id": "collection-bio",
     "kind": "collection",
     "href": "/bio/",

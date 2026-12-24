@@ -103,7 +103,7 @@ describe('public A1 edition entry points', () => {
     for (const id of ['hist', 'bio']) {
       const metaEl = seminarRows.get(id);
       expect(metaEl, id).toBeDefined();
-      const status = id === 'bio' ? 'status.available' : 'status.inPreparation';
+      const status = 'status.available';
       expect(metaEl!.querySelector('[data-loc="en"]')?.textContent).toBe(CHROME_STRINGS.en[status]);
       expect(metaEl!.querySelector('[data-loc="uk"]')?.textContent).toBe(CHROME_STRINGS.uk[status]);
       expect(metaEl!.textContent, id).not.toMatch(/\d|modules|модулів|Preview|Анонс/i);

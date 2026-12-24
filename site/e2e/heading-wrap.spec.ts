@@ -5,7 +5,12 @@ const entries = 'src/data/bio/entries';
 const lives = readdirSync(entries).filter(
   (slug) => JSON.parse(readFileSync(`${entries}/${slug}/entry.json`, 'utf8')).published,
 );
-const pages = ['/bio/', ...lives.map((slug) => `/bio/${slug}/`), '/whats-new/'];
+const pages = [
+  '/bio/',
+  '/hist/era/kingdom/',
+  ...lives.map((slug) => `/bio/${slug}/`),
+  '/whats-new/',
+];
 // The A1 redesign is only served by the Trail Post preview build.
 const preview = process.env.TRAIL_POST_PREVIEW_URL?.replace(/\/+$/, '');
 if (preview || process.env.LU_TRAIL_POST === 'preview') {
@@ -15,7 +20,7 @@ if (preview || process.env.LU_TRAIL_POST === 'preview') {
 async function measureHeadings() {
   await document.fonts.ready;
   const titles = document.querySelectorAll<HTMLElement>(
-    'h1,h2,h3,[role=heading],.brand,.tp-logo,.periods li div,main ul li a[href^="/bio/"],' +
+    'h1,h2,h3,[role=heading],.brand,.tp-logo,.way .story a,.rail b,.finder li a,main ul li a[href^="/bio/"],' +
       '.tp-hero-hint,.tp-hero-first,.tp-lesson-titles,.tp-lesson-subtitle,.admonition-title',
   );
   const words = new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' });

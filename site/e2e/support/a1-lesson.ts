@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
+import { axeViolations } from './axe';
 
 /**
  * What a browser can see wrong with a lesson of the A1 course (#14360). Every function returns the faults
@@ -100,23 +101,43 @@ export async function lookAt(page: Page): Promise<string[]> {
 
 /** The same policy as ui-policy-axe.spec.ts: nothing serious or critical. */
 export async function accessibility(page: Page): Promise<string[]> {
-  const { violations } = await new AxeBuilder({ page }).include('main').analyze();
-  return violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')
+  return (await axeViolations(page, new AxeBuilder({ page }).include('main'))).filter(({ impact }) => impact === 'serious' || impact === 'critical')
     .map(({ id, help, nodes }) => `accessibility: ${id}, ${help}: ${nodes.map(({ target }) => target.join(' ')).slice(0, 3).join('; ')}`);
 }
 
-/** Every word of the lesson, in one order, so that two visits can be compared although answers are shuffled. */
-export const wordsOf = async (page: Page) => (await page.locator('main').innerText()).split(/\s+/).sort().join(' ');
+/**
+ * Every word of the lesson, in one order, so that two visits can be compared although answers are shuffled. Without the
+ * button that names the part on the screen: it changes as the reader scrolls.
+ */
+export const wordsOf = (page: Page) => page.locator('main').evaluate((main: HTMLElement) => {
+  const place = main.querySelector<HTMLElement>('[data-trail] button');
+  if (place) place.style.display = 'none';
+  const words = main.innerText.split(/\s+/).sort().join(' ');
+  place?.style.removeProperty('display');
+  return words;
+});
 
-/** Presses every word button outside the exercises and waits for its recording. */
+/** Presses every word button outside the exercises and waits for its recording. In the page, because there are many. */
 export async function listen(page: Page): Promise<string[]> {
-  const task = new Task(page.locator('main'), {}, false);
-  for (const button of await page.locator('main button[data-say]').all()) {
-    if (await button.evaluate((item) => Boolean(item.closest('astro-island')) || !item.checkVisibility())) continue;
-    await button.click();
-    await task.heard((await button.getAttribute('data-say'))!);
-  }
-  return task.faults;
+  return page.evaluate(async () => {
+    const faults: string[] = [];
+    const heard: { url: string; ok: boolean }[] = (window as any).heard;
+    for (const button of document.querySelectorAll<HTMLElement>('main button[data-say]')) {
+      if (button.closest('astro-island') || !button.checkVisibility()) continue;
+      button.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const { left, top, width, height } = button.getBoundingClientRect();
+      const name = (button.textContent || button.getAttribute('aria-label') || '').trim();
+      if (!button.contains(document.elementFromPoint(left + width / 2, top + height / 2))) faults.push(`“${name}” cannot be pressed`);
+      heard.length = 0;
+      button.click();
+      const until = performance.now() + 3000;
+      const plays = () => heard.some((item) => item.url === button.dataset.say && item.ok);
+      while (!plays() && performance.now() < until) await new Promise((next) => setTimeout(next, 5));
+      if (!plays()) faults.push(`the recording ${button.dataset.say} does not play`);
+    }
+    heard.length = 0;
+    return faults;
+  });
 }
 
 /** One exercise in the hands of a learner who always answers right, or who first answers wrong. */

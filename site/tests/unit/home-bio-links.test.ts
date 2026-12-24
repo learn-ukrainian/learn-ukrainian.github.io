@@ -93,7 +93,7 @@ test('main page biographies block tracks the published catalog dynamically witho
 
   vi.resetModules();
   vi.doMock('../../src/trail-post/bio/catalog', () => ({
-    catalog: () => ({ entries: sampleEntries, periods: [] }),
+    catalog: () => ({ entries: sampleEntries }),
   }));
   try {
     const { default: MockedHome } = await import('../../src/pages/index.astro');
@@ -113,7 +113,7 @@ test('main page biographies block tracks the published catalog dynamically witho
   }
 
   vi.doMock('../../src/trail-post/bio/catalog', () => ({
-    catalog: () => ({ entries: [], periods: [] }),
+    catalog: () => ({ entries: [] }),
   }));
   try {
     const { default: EmptyBioHome } = await import('../../src/pages/index.astro');

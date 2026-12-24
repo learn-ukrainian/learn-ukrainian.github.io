@@ -8,6 +8,7 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { retired as retiredBiographies } from './src/data/bio/retired.mjs';
+import { retired as retiredHistory } from './src/data/history/retired.mjs';
 import remarkDirective from 'remark-directive';
 import remarkGfm from 'remark-gfm';
 import {
@@ -50,6 +51,7 @@ if (Object.hasOwn(hiddenTrackRedirects, '/folk')) {
 }
 const redirects = {
   ...Object.fromEntries(retiredBiographies.map((slug) => [`/bio/${slug}`, '/bio/'])),
+  ...Object.fromEntries(retiredHistory.map((slug) => [`/hist/${slug}`, '/hist/'])),
   ...Object.fromEntries(legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, '/readings/'])),
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',

@@ -154,6 +154,8 @@ export const lessonSchema = z
     approved: z.object({ page: plain, sha256: z.string().regex(/^[0-9a-f]{64}$/) }),
     // The year the story begins, negative before our era. It orders the section.
     year: z.int(),
+    // The last year, when the story takes more than one.
+    until: z.int().optional(),
     era: tone,
     // For lists: the time alone and the main places. The period holds both and more.
     when: plain.optional(),
@@ -175,7 +177,30 @@ export const lessonSchema = z
   .refine((lesson) => !lesson.published || lesson.whats_new, {
     path: ['whats_new'],
     message: 'A published lesson needs its announcement',
-  });
+  })
+  .refine(
+    ({ year, until, when }) => {
+      if (until !== undefined) {
+        if (until <= year || !when) return until > year;
+        // A day or a century may stand in `when`, but «80–40» is two years. A year there must be
+        // the first or the last, and a time that begins before our era says so.
+        const time = when.replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+        const named = /^\d+–\d+(\sдо\sн\.\sе\.)?$/.test(time) ? /\d+/g : /\d{3,}/g;
+        const ends = [year, until].map(Math.abs);
+        return (
+          /до\sн\.\sе\./.test(time) === year < 0 &&
+          (time.match(named) ?? []).every((number) => ends.includes(Number(number)))
+        );
+      }
+      const one = when?.match(/^(?:близько\s)?(\d[\d\s]*?)(?:\s(?:рік|року))?(\sдо\sн\.\sе\.)?$/);
+      return !when || (one && Number(one[1].replace(/\s/g, '')) * (one[2] ? -1 : 1) === year);
+    },
+    {
+      path: ['until'],
+      message:
+        '`when` names `year` alone, or the lesson has its last year here, a later one, and names no other',
+    },
+  );
 
 export const GO = 'До розповіді';
 export type LessonData = z.infer<typeof lessonSchema>;

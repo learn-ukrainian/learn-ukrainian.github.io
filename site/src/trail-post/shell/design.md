@@ -1,17 +1,16 @@
 # Trail Post for lives and history
 
-The entrance is a book spread. The current section is the masthead link and
-the site menu crosses sections. The two songbook drawings and the rose adapt
+Both entrances are described in ../entrance/README.md. The current section is the masthead link and the site menu crosses sections. The
+two songbook drawings and the rose adapt
 [shirt Tk-4041, Sumtsov Kharkiv Historical Museum](https://museum.kh.ua/kolektsiia/tk-4041/).
 The book is an imagined setting. Its day and night scenes keep the original
 3:2 proportions. The bands use the Trail Post stamp paper, spacing and beats
 with marks from the shared art register. The A1 preview keeps its own frame.
 The unit test compares shared colour and type tokens in both themes.
 
-Use TrailPostShell with a section name and URL. Timeline accepts labelled
-periods. Colour accompanies the printed period and never substitutes for it.
-Use ochre, pine, indigo or madder to distinguish neighbouring periods. Use
-quiet for sensitive material. It removes ornamental bands and retains evidence.
+Use TrailPostShell with a section name and URL. Colour accompanies the printed
+period of a life and never substitutes for it. Use quiet for sensitive
+material. It removes ornamental bands and retains evidence.
 In StoryReader the recurring mark joins chapters, the dated rail returns to a
 paragraph, and the map highlights its place. On phones the map folds into a
 place label. A list under the years gives the same stops without the drawing.
@@ -68,10 +67,10 @@ direction after filtering. Leave headings and links to the reader template.
 
 Start with published set to false. Only after editorial approval and a
 Ukrainian reader's sign-off change that entry's flag to true. The same list
-drives links, pages and picture endpoints. The separate timeline.json switch
-requires every person to have one checked row with n, years, an HTTPS source,
-period and tone. Preserve uncertainty in the years label. Unfinished lives get
-a source link only. Changes under site/src/data require manual Pages certification.
+drives links, pages and picture endpoints. timeline.json has one checked row
+for every person with n, years, an HTTPS source and the stage of an era.
+Preserve uncertainty in the years label. Unfinished lives are not shown.
+Changes under site/src/data require manual Pages certification.
 
 Before publishing a life, add `whats_new` to its entry. Set `published` inside
 that object to the editorial release instant with seconds and a UTC offset.
@@ -89,6 +88,6 @@ to a life, use its `person` number in place of `href` and explain the earlier
 claim and the corrected reading with a source in the linked work.
 
 For visual checks run `node src/trail-post/bio/build-fixture.mjs` from site.
-It prints an isolated output directory with Danylo and the complete timeline.
-Browser tests use synthetic readers in a separate fixture. Never deploy either
+It prints an isolated output directory with every life of the repository, drafts
+included. Browser tests use synthetic readers in a separate fixture. Never deploy either
 directory. The regular site build has no draft mode.
