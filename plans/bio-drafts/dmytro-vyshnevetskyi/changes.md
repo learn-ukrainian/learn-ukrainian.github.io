@@ -60,3 +60,20 @@ I opened the pages that the pack cites and used their exact words where a person
 - The Turks who eat his heart. The offer of the sultan to change sides as an event: the French letters do not have it, so it stays in the song (119, 120).
 - The fine speech of the Moldavian envoys from a late book.
 - The brother who wants Moldavia in 1565. Nobody knows which brother it was.
+
+## Every statement against its source, 24 December 2026
+
+Gemini compared each statement of the page with its cited source. Claude Opus 5.6 opened every passage it questioned and decided.
+
+| Place | Decision | Reason |
+| --- | --- | --- |
+| 22, year 1556 | June is the month of the report; Lemercier-Quelquejay also dates the attack on Ochakiv to June | Hrushevskyi, p. 127; Lemercier-Quelquejay, p. 266 |
+| 27 | The prisoners came with Prince Zhyzhemskyi, not with the otaman | Serhiichuk, pp. 88–89 |
+| 48, 49, 50, 52 | Two hundred janissaries were a part of the garrison; the Nogai famine belongs to the winter and spring; the order of 10 September and the call-up of May 1560 are named | Lemercier-Quelquejay, pp. 270–278 |
+| 60, 64 | Serhiichuk is named for the numbers he gives without a source | Serhiichuk, pp. 117–118, 120 |
+| 70 | He drove the elected ruler away from Suceava; Despot sat inside | Charrière, p. 734 |
+| 78, «Коли він загинув» | Hrushevskyi names no day; only the Encyclopedia of Ukraine gives 29 October | Hrushevskyi, p. 136 |
+| «Де стояв замок», the cousin, Monastyrskyi island, «під прапорами» | What the cited pages say | Sokulskyi, pp. 224–225; Vynar, № 10–12; Kovbasa, pp. 61–62 |
+| 89 and page numbers in the source sections | Corrected | Hrushevskyi, p. 112, and the cited pages |
+
+Remarks about how the page was made are gone from the page.

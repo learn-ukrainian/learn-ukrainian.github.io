@@ -53,3 +53,23 @@ All word forms went through VESUM. It lacks only names, words inside quotations 
 ## Pictures
 
 The cover is the relief in Bila Tserkva, cropped above its Soviet inscription. The caption says that the face is imagined. There is no portrait from his lifetime, and the stamp of 2010 is called imagined too. Two pictures show the letter of 1592 itself: the lines about the other ear, and the signature. Every picture is in the public domain or under CC BY / CC BY-SA, with its credit under it and in the sources.
+
+## Every statement against its source, 24 December 2026
+
+Gemini compared each statement of the page with its cited source. Claude Opus 5.6 opened every passage it questioned and decided.
+
+| Place | Decision | Reason |
+| --- | --- | --- |
+| Textbook | Authors V. Tantsiura, S. Kulish and O. Peresada | Title page |
+| 1 | He took all firearms into the castle, not only the cannon | Teslenko, p. 120 |
+| 18 | «До Волох» may mean Moldavia or Wallachia | Teslenko, pp. 112–113, 116 |
+| 23 | In August the summer was passing, not past | «Listy», p. 22 |
+| 30 | The prince says that Kosynskyi undertook to pay, not that he paid | Teslenko, p. 121 |
+| 39, accounts | The other voice is Kosynskyi's own letter. The «other account» was a short entry by the same historian | Letter of 1592, picture 2; Lepiavko 1994 and the encyclopedia |
+| 77 | He rode ahead of his army with several hundred Cossacks, not alone | Hrushevskyi, VII, IV, p. 2 |
+| 80 | The sentence speaks of the borderland «already given away» | «Listy», p. 27 |
+| 96, exercise on his death | Historians had read the letters before Hrushevskyi | «Listy», 1868, pp. 33–34; Hrushevskyi, VII, IV, p. 1 |
+| Exercise «Що було в Пикові?» | The army was the nobles', not only the prince's | Teslenko, pp. 115–116 |
+| 15, 37, 51, 75, 85, brothers of Marusia, account of the beginning | Page numbers and faults in quotations corrected | The cited pages |
+
+Remarks about how the page was made are gone from the page.

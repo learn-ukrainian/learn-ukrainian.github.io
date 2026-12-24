@@ -54,4 +54,23 @@ A script compares the two texts in order and counts runs of three words or more.
 | World events | Seven, each with a reference that is not Wikipedia |
 | «Після розповіді» | Four questions, each with two voices |
 
-Hidden: `published` is `false`, and the life is not in `series.json`.
+Published with the corrections below: `published` is `true`, and the life is in `series.json`.
+
+## Every statement against its source, 24 December 2026
+
+Gemini compared each statement of the page with its cited source. Claude Opus 5.6 opened every passage it questioned and decided.
+
+| Place | Decision | Reason |
+| --- | --- | --- |
+| 7, accounts | The chronicler also gives 1527 | Ostroh chronicle, p. 126 |
+| 17, year 1569 | He swore loyalty to the Crown when Volhynia and the Kyiv land were joined to it | Kempa, p. 196; Encyclopedia, part 2, p. 297 |
+| 25, exercise on the will | The money was also for the monastery near Lutsk | The will, p. 110 |
+| 40, legend of the Bible | The legend speaks of the manuscript from Moscow | Encyclopedia, part 1, p. 43 |
+| 51, 75 | The note on the brother now names Bilchynskyi; an unsupported remark on the mural is gone | Teslenko, «Хто є хто», p. 122; Bondarchuk, p. 52 |
+| 67 | Whether he stood behind Nalyvaiko's attacks is a dispute, not a settled matter | Tymoshenko, p. 105 and note 1 |
+| 72, exercise on Nykyfor | The chronicle speaks of a promise, and the letter is by three bishops and three royal envoys | Tymoshenko, p. 120 |
+| 81 | The complaint was against another servant of the prince | Teslenko, p. 382 |
+| Son Kostiantyn, portrait, face | Death in 1588; coins, not jewels; the engraving of 1578 | Kempa, pp. 637, 764; Bendiuk, p. 51 |
+| 26, 29, 46, 63 and the source sections | Page numbers corrected | The cited pages |
+
+Remarks about how the page was made are gone from the page.

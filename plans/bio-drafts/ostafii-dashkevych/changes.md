@@ -74,3 +74,20 @@ flight of Prince Ostrozkyi, the thirty apiaries, and the numbers of 1518. They n
 - **Map.** Twelve stops on two maps, four of them approximate. Modern reservoirs on the Dnipro are left out.
 - **Questions.** Three talks replace the six questions of the first edition: the demand to hand him over, the end of the siege,
   the judgement of the starosta.
+
+## Every statement against its source, 24 December 2026
+
+Gemini compared each statement of the page with its cited source. Claude Opus 5.6 opened every passage it questioned and decided.
+
+| Place | Decision | Reason |
+| --- | --- | --- |
+| 12, 29, 33, 55, 68, 73, 75, 80, 86, 87, 97, 104, card «утік» | Page numbers, missing sources and small faults in quotations corrected | The passages were opened again |
+| 25 | Hashtovt is no longer called chancellor in 1517 | Cherkas 2002, p. 57: one of the most influential magnates |
+| 42 | The warning to the king now stands before the pressure on the envoys | Cherkas 2006, pp. 142–143, 148 |
+| 43 | The comparison with the hostage of 1521 is gone; the historians' reason stands instead | Cherkas 2002, p. 60 |
+| 55 | The seven hundred prisoners belong to Bielski, not to the author of the frost scene | Bielski, p. 1040 |
+| 106, exercise «Пан староста» | The two opinions have their right owners: Hrushevskyi saw both the hard hand and the purpose of the money, and Cherkas agrees | Cherkas 2002, pp. 56–57; Hrushevskyi, VII, II.4 |
+| Open question on captivity, visit to Cherkasy | What Hrushevskyi and Kushtan really say | Hrushevskyi, VII, note 3; Kushtan, p. 141 |
+| 79, 81 | Kept. The checker took «Остафъю» and «pieniędy» for misprints, but both stand in the printed books | Scans of the two pages |
+
+Remarks about how the page was made are gone from the page.
