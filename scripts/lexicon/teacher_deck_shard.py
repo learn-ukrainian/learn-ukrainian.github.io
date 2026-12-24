@@ -1426,8 +1426,9 @@ def _ulif_flashcard_stress(
     matches = ulif_stress_readings(bare, supplied=set(), lemma=None, vesum=analyses)
     if len(matches) != 1 or any(analysis not in matches[0]["vesum_analyses"] for analysis in analyses):
         return None
+    source = "ULIF" if matches[0]["source"] == "ulif" else "СУМ-20"  # a correction is not to be quoted as ULIF
     return _stress_payload(
-        {"lemma": bare, "enrichment": {"stress": {"form": matches[0]["stressed_form"], "source": "ULIF"}}},
+        {"lemma": bare, "enrichment": {"stress": {"form": matches[0]["stressed_form"], "source": source}}},
         verifier=verifier,
     )
 

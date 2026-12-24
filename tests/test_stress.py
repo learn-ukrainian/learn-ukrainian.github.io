@@ -3,15 +3,22 @@ for ULIF here; VESUM is given with each case."""
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 
-from scripts.verification import stress
+from scripts.lexicon import teacher_deck_shard
+from scripts.verification import stress, ulif_stress
+
+
+def _analysis(row: str) -> dict[str, str]:
+    lemma, tags = row.split()
+    return {"lemma": lemma, "tags": tags, "pos": tags.split(":")[0]}
 
 
 def _stressed(monkeypatch: pytest.MonkeyPatch, form: str, *analyses: str, lemma: str | None = None) -> list[str]:
     """All readings of ``form``; an analysis is «lemma tags»."""
-    rows = [dict(zip(("lemma", "tags"), a.split(), strict=True)) for a in analyses]
-    rows = [{**row, "pos": row["tags"].split(":")[0]} for row in rows]
+    rows = [_analysis(a) for a in analyses]
     monkeypatch.setattr(stress, "_vesum_lookup", lambda word: rows if word == form.lower() else [])
     result = stress.verify_stress(form, lemma=lemma)
     assert result["status"] == "ok", result
@@ -24,7 +31,8 @@ def _stressed(monkeypatch: pytest.MonkeyPatch, form: str, *analyses: str, lemma:
         ("висува́ється", ["висуватися verb:rev:imperf:pres:s:3"]),
         ("Засува́ється", ["засуватися verb:rev:imperf:pres:s:3"]),
         ("зава́литься", ["завалитися verb:rev:perf:inf:short", "завалитися verb:rev:perf:futr:s:3"]),
-        ("зачи́няться", ["зачинитися verb:rev:perf:futr:p:3", "зачинятися verb:rev:imperf:inf:short"]),
+        ("зачи́няться", ["зачинитися verb:rev:perf:futr:p:3"]),
+        ("у́чать", ["учити verb:imperf:pres:p:3"]),
         ("те́рпиться", ["терпітися verb:rev:imperf:pres:s:3"]),
         ("ко́тять", ["котити verb:imperf:pres:p:3"]),
     ],
@@ -43,6 +51,9 @@ def test_wrong_ulif_present_is_corrected(right: str, analyses: list[str], monkey
         ("псую́ся", "псуватися verb:rev:imperf:pres:s:1"),
         ("псуємо́ся", "псуватися verb:rev:imperf:pres:p:1"),
         ("ви́користалася", "використатися verb:rev:perf:past:f"),
+        ("повзува́ймося", "повзуватися verb:rev:perf:impr:p:1"),
+        ("вкоро́чуючись", "вкорочуючись advp:rev:imperf"),
+        ("збо́втавшись", "збовтавшись advp:rev:perf"),
     ],
 )
 def test_correction_reaches_the_other_forms(right: str, analysis: str, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -63,6 +74,31 @@ def test_correction_stays_within_its_forms(
 ) -> None:
     """Defect: a correction spreads to a form of the verb, or to another verb, whose stress was right."""
     assert _stressed(monkeypatch, right.replace("\u0301", ""), analysis, lemma=lemma) == [right]
+
+
+def test_short_infinitive_of_another_verb_keeps_its_reading(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect: зачи́няться (зачинитися) also stands for зачиня́ться (зачинятися), and one reading passes as the only."""
+    rows = [_analysis("зачинитися verb:rev:perf:futr:p:3"), _analysis("зачинятися verb:rev:imperf:inf:short")]
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda word: rows)
+    result = stress.verify_stress("зачиняться")
+    assert result["status"] == "ambiguous"
+    assert {m["stressed_form"] for m in result["matches"]} == {"зачи́няться", "зачиня́ться"}
+
+
+def test_form_that_ulif_has_right_is_not_called_corrected(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect: the checker says that ULIF has another stress where ULIF has the same one (гною́)."""
+    monkeypatch.setattr(stress, "_vesum_lookup", lambda word: [_analysis("гноїти verb:imperf:pres:s:1")])
+    assert "override" not in {match["source"] for match in stress.verify_stress("гною")["matches"]}
+
+
+def test_teacher_deck_does_not_quote_a_correction_as_ulif(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect: the teacher deck names ULIF as the source of a stress that corrects ULIF."""
+    row = _analysis("висуватися verb:rev:imperf:pres:s:3")
+    monkeypatch.setattr(ulif_stress, "ulif_stress_rows", lambda form: [])
+    analyzer = SimpleNamespace(analyses=lambda form: [row])
+    monkeypatch.setattr(teacher_deck_shard, "_stress_payload", lambda entry, verifier: entry["enrichment"]["stress"])
+    payload = teacher_deck_shard._ulif_flashcard_stress("висувається", analyzer, None)
+    assert payload == {"form": "висува́ється", "source": "СУМ-20"}
 
 
 def test_corrected_reading_says_so(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -208,13 +208,14 @@ def _corrected_vowel(form: str, analysis: dict, entry: dict[str, Any]) -> int | 
     ending = model.removesuffix("ся")[vowel + 1 :]
     if entry.get("every_form"):
         covered = True
-    elif ending.startswith("є"):  # висува́єшся: also висува́юся, висува́йся, висува́ючись
-        covered = bool(person) or ":impr:" in tags or analysis.get("pos") == "advp"
+    elif ending.startswith(("є", "ю")):  # висува́єшся, висува́ються: also висува́юся, висува́йся, висува́ючись
+        covered = bool(person) or ":impr:" in tags or bool(re.search(r"ючи(сь)?$", form))
     elif _count_vowels(ending):  # зава́лишся, but завалю́ся
         covered = person not in ("", "s:1")
-    else:  # псує́шся, псуємо́ся: the last vowel in every person
+    else:  # псує́шся, псуємо́ся: the last vowel in every person; ULIF has верчу́ right beside its wrong ве́ртить
         plain = form[:-2] if model.endswith("ся") else form
-        return max(i for i, ch in enumerate(plain) if ch in _UKRAINIAN_VOWELS) if person else None
+        covered = bool(person) and (person != "s:1" or model[vowel] in "єю")
+        return max(i for i, ch in enumerate(plain) if ch in _UKRAINIAN_VOWELS) if covered else None
     return vowel if covered and form[: vowel + 1].casefold() == model[: vowel + 1] else None
 
 
@@ -227,9 +228,11 @@ def _verb_override_readings(form: str, analyses: list[dict], *, override_data: d
     grouped: dict[int, dict[str, Any]] = {}
     for analysis in analyses:
         lemma = analysis.get("lemma", "")
-        if analysis.get("pos") == "advp":  # VESUM gives an adverbial participle as its own lemma
-            lemma = re.sub(r"ючи(сь)?$", lambda m: "тися" if m[1] else "ти", lemma)
         entry = verbs.get(lemma)
+        if analysis.get("pos") == "advp":  # VESUM gives an adverbial participle as its own lemma
+            infinitive = re.sub(r"уючи(?=(сь)?$)", "увати", lemma)  # вкорочуючись
+            infinitive = re.sub(r"(ючи|вши)(?=(сь)?$)", "ти", infinitive)  # висуваючись, збовтавшись
+            entry = verbs.get(re.sub(r"сь$", "ся", infinitive))
         vowel = _corrected_vowel(straight, analysis, entry) if entry else None
         if vowel is None:
             continue
@@ -243,11 +246,11 @@ def _verb_override_readings(form: str, analyses: list[dict], *, override_data: d
         match["evidence"].append({"dictionary": "СУМ-20", "corrects": "ULIF", kind: entry[kind]})
         match["vesum_analyses"].append(analysis)
     if len(grouped) == 1:
-        # «завалиться» is also a short infinitive. No source has its stress; the trie would give it the wrong
-        # mark of the ULIF table again.
+        # «завалиться» is also a short infinitive of the same verb. It takes the reading of the person, as it does for
+        # the verbs that ULIF has right (хва́литься). The short infinitive of another verb keeps its own reading.
         match = next(iter(grouped.values()))
-        short = [a for a in analyses if ":inf:short" in a.get("tags", "") and a not in match["vesum_analyses"]]
-        match["vesum_analyses"] += short
+        own = {a["lemma"] for a in match["vesum_analyses"]}
+        match["vesum_analyses"] += [a for a in analyses if ":inf:short" in a.get("tags", "") and a["lemma"] in own]
     for match in grouped.values():
         _attach_vesum(match, match["vesum_analyses"])
     return list(grouped.values())
