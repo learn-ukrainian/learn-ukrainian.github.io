@@ -24,6 +24,9 @@ Run these from `site/`.
    Write a year before our era as `--year=-3800`. If the page has no opening picture, name one from the lesson with `--cover <file>`. Then add its credit to
    `cover.caption` in `lesson.json`, in the words of the note under that picture.
 
+   An import copies the approved page and knows nothing of later corrections. When you import a corrected lesson again,
+   make every change of `tests/unit/history-corrections/<slug>.json` in the new `lesson.json` too.
+
    For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
    (`["Київ"]`), to `lesson.json`. The first place stands in the lists; regions and
    other names that a reader may look for follow it. When `when` is more than the one year of `year`
