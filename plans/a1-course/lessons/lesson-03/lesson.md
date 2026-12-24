@@ -43,7 +43,7 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
 
 **Р р**
 
-- **Capital.** The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke starts on the left, just below the top line. It curves over the line, comes down on the right and turns in a little to the left. It stops above the middle line, short of the first stroke.
+- **Capital.** The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke starts on the left, between the middle line and the top line. It rises to the top line, curves over to the right, comes down and turns in a little to the left. It stops above the middle line, short of the first stroke.
 - **Small letter.** The pen starts at the middle line and goes straight down, well below the writing line. It goes back up the same stroke and over into a round arch at the middle line, comes down to the writing line and turns out to the right.
 - **Join.** In *три*, the last stroke of *р* runs up to the middle line, where *и* begins.
 - **A common mistake.** Closing the arch of *р* gives it its printed shape. By hand it stays open at the bottom.
@@ -57,7 +57,7 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
 
 **В в**
 
-- **Capital.** The first stroke is the same as in *Р*. The second starts on the left, just below the top line. It goes over the line and makes two curves on the right, one below the other. The lower curve turns back to the left on the writing line and ends in a small hook.
+- **Capital.** The first stroke is the same as in *Р*. The second starts on the left, between the middle line and the top line. It rises to the top line and makes two curves on the right, one below the other. The lower curve turns back to the left on the writing line and ends in a small hook.
 - **Small letter.** The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right, goes back up to the middle line and curves to the left to close a small oval.
 - **Join.** A small curl at the middle line joins *в* to the next letter, as in *він*.
 - **A common mistake.** If the oval stays open, *в* looks like a tall English e.

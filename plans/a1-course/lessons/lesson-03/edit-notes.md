@@ -31,7 +31,7 @@ The lesson was compared again with the copybook and with the reviews of lessons 
 | Before | After | Why |
 | --- | --- | --- |
 | The bar of capital П ran “along the top line”. | It starts with a small curve on the left and runs to the right. | So the copybook draws it. |
-| Capital И and the second stroke of capital В had no exact starting point. | On the left, just below the top line. | The pen needs a place to start. |
+| Capital И and the second stroke of capital В had no exact starting point. | И starts on the left, just below the top line, and В between the middle line and the top line. | The pen needs a place to start. |
 | Two or three play signs in a row after one sentence | One play sign | One line, one sound. |
 | Exercises 13 and 16: Мене́ зва́ти … stood among the choices without a sound. | All three choices can be heard. | The learner can’t read з yet. |
 | Exercise 15: the answers had a stress mark. | Heard with the mark, typed without it | The exercise asks for the word without the mark. |
@@ -42,7 +42,7 @@ Gemini 4 Neon read the lesson as a teacher and checked the Ukrainian. It was a p
 
 | Finding | Repair |
 | --- | --- |
-| Capital Р: the second stroke had no starting height and never turned back. | It starts just below the top line and turns in a little to the left. It stops above the middle line, as in the copybook; the reader had proposed “around the middle line”. |
+| Capital Р: the second stroke had no starting height and never turned back. | It starts between the middle line and the top line and turns in a little to the left. It stops above the middle line, as in the copybook; the reader had proposed “around the middle line”. |
 | Small р went from its lowest point straight into the arch. | The pen goes back up the same stroke first. Small п says it the same way. |
 | В and в did not say that their last curve turns to the left. | Both do. |
 | “Тут!” is no answer to a message that asks where you are. At home a Ukrainian would write Вдома, which the learner doesn’t know yet. | Vira is late, and Olena asks Ти де? Vira’s answer is the knock. Exercise 13, question 2, has the same situation. |
