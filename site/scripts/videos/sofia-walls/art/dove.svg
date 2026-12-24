@@ -104,11 +104,6 @@
   <path clip-path="url(#d-trim)" fill="#c7532c" d="M1323 111L1346 167L1405 206L1357 236L1317 180L1302 129ZM1444 181L1476 232L1528 263L1478 300L1445 248L1422 185ZM1478 270L1526 323L1599 347L1567 377L1519 348L1446 269ZM1470 386L1532 439L1596 465L1548 490L1498 440L1441 383ZM1398 463L1449 518L1490 554L1437 555L1402 504L1370 456Z"/>
   <path fill="#fff1ba" d="M1009 564Q1061 554 1084 578Q1043 586 1009 564M940 645Q943 598 986 584Q983 630 940 645M869 685Q823 682 808 646Q854 647 869 685Z"/>
   <path fill="#72baa0" d="M798 618Q794 574 827 549Q834 597 798 618M859 654Q903 641 922 683Q878 700 859 654Z"/>
-  <g transform="translate(916 538) rotate(15)">
-    <circle r="116" fill="#173746"/>
-    <circle r="106" fill="none" stroke="#fdd789" stroke-width="4" stroke-dasharray="2 13.86"/>
-    <use href="#d-rose"/>
-  </g>
   <use href="#d-spark" transform="translate(794 598) scale(.67)"/>
   <use href="#d-spark" transform="translate(1033 610) scale(.73)"/>
   <use href="#d-spark" transform="translate(1110 558) scale(.55)"/>
@@ -122,13 +117,18 @@
   <path fill="#ffc14a" d="M1047 886L1030 759L982 902L964 790L896 895L917 770L811 845L855 746L762 812L783 723L721 772Q769 569 829 527L1010 533Q1117 642 1047 886Z"/>
   <path fill="url(#d-indigo)" d="M1037 795L1016 724L980 826L960 740L916 825L921 734L842 802L866 708L796 765L809 685L744 724Q739 572 817 487C925 375 1128 572 1037 795Z"/>
   <path fill="#499184" d="M770 629Q746 506 853 460C975 418 1086 597 1037 720Q1043 590 959 531Q840 459 770 629Z"/>
-  <g transform="translate(905 574) rotate(-23)">
-    <circle r="111" fill="#163847"/>
-    <circle r="103" fill="none" stroke="#ffe5a0" stroke-width="4" stroke-dasharray="2 13.41"/>
-    <use href="#d-rose" transform="scale(.95)"/>
-  </g>
   <path fill="#75ba99" d="M827 701Q863 665 905 692Q867 722 827 701M936 694Q983 710 988 763Q936 749 936 694M1004 659Q1040 665 1025 697Z"/>
   <use href="#d-spark" transform="translate(790 643) scale(.66)"/>
   <use href="#d-spark" transform="translate(923 706) scale(.73)"/>
+</g>
+<!-- The shoulder rolls at the joint. Only the flight feathers turn edge-on. -->
+<g id="shoulder">
+  <g transform="translate(910 555)">
+    <path fill="url(#d-indigo)" stroke="#ffca59" stroke-width="5" d="M-112 65C-163-46-50-147 47-128Q116-115 158-61L125-57Q166-25 168 19L130 10Q155 64 132 95L102 67Q98 111 64 133L54 109Q-53 169-112 65Z"/>
+    <path fill="#59a993" d="M-114-32Q-75-146 46-119Q-67-116-114-32M92-70L135-63L115-81ZM113-25L149 2L134-24ZM112 22L128 71L131 49ZM85 79L71 111L88 96Z"/>
+    <circle r="111" fill="#173746"/>
+    <circle r="105" fill="none" stroke="#fdd789" stroke-width="4" stroke-dasharray="2 13.71"/>
+    <use href="#d-rose"/>
+  </g>
 </g>
 </svg>

@@ -47,17 +47,7 @@
 <g id="tree"><g data-include="art/wall.svg#trunk"/></g>
 <g id="reader" opacity="0"><g data-include="art/reader.svg"/></g>
 <g id="bird" opacity="0"><g id="bird-body"><g data-include="art/dove.svg"/></g></g>
-<g id="cover" opacity="0">
-  <path fill="#143c4c" d="M-3200-3000H2700Q2900-700 2300 700T500 2600L-3200 3000Z"/>
-  <path fill="none" stroke="#ffca59" stroke-width="26" d="M2700-3000Q2900-700 2300 700T500 2600"/>
-  <g fill="none" stroke-linecap="round">
-    <path stroke="#fff2d6" stroke-width="7" opacity=".7" d="M2620-3000Q2810-720 2230 660T440 2540"/>
-    <path stroke="#2f7f80" stroke-width="120" opacity=".55" d="M2360-3000Q2520-820 1980 520T240 2300"/>
-    <path stroke="#0c2536" stroke-width="70" opacity=".8" d="M2130-3000Q2280-900 1770 400T80 2120"/>
-    <path stroke="#ffca59" stroke-width="9" opacity=".8" d="M2010-3000Q2150-940 1660 330T0 2030"/>
-    <path stroke="#2f7f80" stroke-width="150" opacity=".35" d="M1700-3000Q1820-1020 1350 200T-240 1840"/>
-  </g>
-</g>
+<g id="cover" opacity="0"><g data-include="art/feather.svg"/></g>
 <rect id="night-left" x="-2200" y="-930" width="3520" height="2780" fill="url(#s-left)" opacity=".69"/>
 <rect id="night-right" x="1284" y="-930" width="3520" height="2780" fill="url(#s-right)" opacity=".69"/>
 <g id="candle"><g data-include="art/candle.svg"/></g>

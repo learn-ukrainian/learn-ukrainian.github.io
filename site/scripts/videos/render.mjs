@@ -6,7 +6,7 @@
 //   node site/scripts/videos/render.mjs site/scripts/videos/sofia-walls --check                    text and pace only
 //
 // Needs Chrome and ffmpeg. docs/design/own-videos.md describes the scene file. Films are never committed.
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -65,12 +65,12 @@ export function faults(film, lesson) {
       const at = `${shot.id}, "${line.say}"`;
       if (line.for < need) found.push(`${at}: seen for ${line.for} s, a learner needs ${need.toFixed(1)} s`);
       if (line.at < 0 || line.at + line.for > shot.seconds + 0.001) found.push(`${at}: is seen outside its shot`);
-      if (!line.notInLesson && !passages.some((p) => p.includes(plain(line.say)))) found.push(`${at}: the lesson does not say this`);
+      if (!passages.some((p) => p.includes(plain(line.say)))) found.push(`${at}: the lesson does not say this`);
     }
     start += shot.seconds;
   }
   for (const format of Object.keys(SIZES)) {
-    const lines = timedLines(film).filter((line) => (!line.only || line.only === format) && !line.together);
+    const lines = timedLines(film).filter((line) => !line.only || line.only === format);
     lines.slice(1).forEach((line, i) => {
       if (line.from < lines[i].to - 0.001) found.push(`${format}: "${line.say}" starts before "${lines[i].say}" has gone`);
     });
@@ -88,8 +88,17 @@ const clock = (s) => {
 };
 
 export function subtitles(film) {
-  const lines = timedLines(film).filter((line) => line.only !== 'tall' && line.style !== 'address');
+  const lines = timedLines(film).filter((line) => line.only !== 'tall');
   return `WEBVTT\n\n${lines.map((line, i) => `${i + 1}\n${clock(line.from)} --> ${clock(line.to)}\n${plain(line.say)}\n`).join('\n')}`;
+}
+
+/** Whose drawings and recordings the film uses. */
+const credits = (film) => [...(film.credits ?? []), ...new Set((film.sound ?? []).filter((s) => s.file).map((s) => `${s.source} (${s.licence})`))];
+
+/** What the film says and its credits, for people who read instead of watching. */
+export function transcript(film) {
+  const lines = timedLines(film).filter((line) => line.only !== 'tall');
+  return `${[[film.title], lines.map((line) => plain(line.say)), credits(film)].map((part) => part.join('\n')).join('\n\n').trim()}\n`;
 }
 
 function run(command, args, feed) {
@@ -152,7 +161,7 @@ async function takeFrames(browser, dir, film, format, pages, [from, to]) {
   return folder;
 }
 
-async function mixSound(dir, film, file) {
+export async function mixSound(dir, film, file) {
   const length = filmLength(film);
   const inputs = [];
   const parts = [];
@@ -170,8 +179,16 @@ async function mixSound(dir, film, file) {
   });
   if (!parts.length) return false;
   const names = parts.map((_, i) => `[s${i}]`).join('');
-  const mix = `${names}amix=inputs=${parts.length}:normalize=0:duration=longest,apad,atrim=0:${length},alimiter=limit=0.8[out]`;
-  await run('ffmpeg', ['-v', 'error', '-y', ...inputs, '-filter_complex', `${parts.join(';')};${mix}`, '-map', '[out]', '-ar', '48000', file]);
+  const mix = `${names}amix=inputs=${parts.length}:normalize=0:duration=longest,apad,atrim=0:${length}[out]`;
+  const raw = `${file}.raw.wav`;
+  await run('ffmpeg', ['-v', 'error', '-y', ...inputs, '-filter_complex', `${parts.join(';')};${mix}`, '-map', '[out]', '-ar', '48000', '-c:a', 'pcm_f32le', raw]);
+  // Measure once, then bring every film to the same loudness: -20 LUFS, quiet beside other films but clear on a phone.
+  const goal = 'loudnorm=I=-20:LRA=11:TP=-1.5';
+  const heard = spawnSync('ffmpeg', ['-hide_banner', '-i', raw, '-af', `${goal}:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+  const is = JSON.parse(heard.slice(heard.lastIndexOf('{'), heard.lastIndexOf('}') + 1));
+  const known = `measured_I=${is.input_i}:measured_LRA=${is.input_lra}:measured_TP=${is.input_tp}:measured_thresh=${is.input_thresh}:offset=${is.target_offset}`;
+  await run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-af', `${goal}:${known}`, '-ar', '48000', file]);
+  await rm(raw);
   return true;
 }
 
@@ -181,7 +198,7 @@ async function encode(film, folder, sound, file, [from, to]) {
     ...(sound ? ['-ss', from, '-t', to - from, '-i', sound] : []),
     ...['-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', film.crf ?? 23, '-maxrate', '5M', '-bufsize', '10M'],
     ...['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'],
-    ...['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-metadata', `title=${film.title}`, file],
+    ...['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-metadata', `title=${film.title}`, '-metadata', `comment=${credits(film).join(' · ')}`, file],
   ].map(String));
 }
 
@@ -281,6 +298,7 @@ async function main() {
       return;
     }
     await writeFile(path.join(out, `${film.id}.uk.vtt`), subtitles(film));
+    await writeFile(path.join(out, `${film.id}.uk.txt`), transcript(film));
     const track = path.join(film.work, 'sound.wav');
     const sound = (await mixSound(dir, film, track)) && track;
     for (const format of formats) {
