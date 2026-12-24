@@ -76,7 +76,8 @@ test.describe('test build with every lesson published', () => {
                 failed.push(image.src + ' is hidden');
                 continue;
               }
-              image.scrollIntoView({ block: 'nearest' });
+              // Chrome's own call, as in Playwright: the page must be scanned at the same place.
+              (image as unknown as { scrollIntoViewIfNeeded(): void }).scrollIntoViewIfNeeded();
               await image.decode().catch(() => failed.push(image.src + ' cannot be read'));
             }
             return failed;

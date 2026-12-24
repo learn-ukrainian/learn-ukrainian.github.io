@@ -118,8 +118,9 @@ we add (#13671). Before you write one:
 - **What a single page can get wrong**, such as its pictures, width or contrast: test every page,
   but load it once and go through width, language and theme with the page's own switches. Opening
   a page with a stored choice is another path; test it on one page of each kind.
-- Scan with `axeViolations` from `site/e2e/support/axe.ts`: the same findings in less than half
-  the time.
+- Scan with `axeViolations` from `site/e2e/support/axe.ts`: the same findings, about twice as fast
+  on a page without frames. It sets the options of the scan itself, so tell the builder only what
+  to include or exclude.
 - Move the page clock (`page.clock`) instead of waiting, and build a fixture once per worker, not
   once per test.
 - When you make a test cheaper, break the page and see the new test fail where the old one did.
