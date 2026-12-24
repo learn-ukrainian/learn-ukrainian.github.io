@@ -35,7 +35,8 @@ text. Without `--receipts` the command does what CI does.
 ## What it does not cover
 
 - Words with a capital letter, so also a misspelt first word of a sentence, and the spelling of names.
-- Quotations («…», `<q>`, `<blockquote>`, the cards of the questions) and lines with old letters such as ѣ or ъ.
+- Quotations («…», `<q>`, `<blockquote>`, the cards of the questions) and lines with two or more words in old
+  letters such as ѣ or ъ.
 - A wrong word that exists: «кіт» for «кит», a wrong case, a paronym.
 - A stress that ULIF does not have. The command lists it.
 - Russianisms. The lists of Antonenko-Davydovych and UA-GEC gave 53 firm findings on the first 35 pages, nearly all of them in

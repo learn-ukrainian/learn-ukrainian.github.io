@@ -92,6 +92,7 @@ def test_right_text_raises_no_alarm(text: str, tmp_path: Path, capsys: pytest.Ca
         ("Князь їхва до міста.", "no dictionary has “їхва”"),
         ("Він сказав князь-їхва.", "no dictionary has “князь-їхва”"),
         ("Він сказав заключний.", "VESUM marks “заключний” as wrong"),
+        ("Князь їхва. Фото: Константинъ.", "no dictionary has “їхва”"),  # one old name does not hide the line
     ],
 )
 def test_word_that_no_dictionary_has_fails(

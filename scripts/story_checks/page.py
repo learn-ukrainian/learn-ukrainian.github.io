@@ -60,7 +60,7 @@ class Page:
 
 
 def _own(text: str) -> Iterator[str]:
-    """The lines of a text without its quotations. A line in old letters is a quotation too."""
+    """The lines of a text without its quotations. A line with several words in old letters is a quotation too."""
     text = QUOTED_TAG.sub(QUOTE, unicodedata.normalize("NFC", text))
     text = html.unescape(re.sub(r"<[^>]*>", "", BREAK.sub("\n", text)))
     while (shorter := QUOTED.sub(QUOTE, text)) != text:
@@ -68,7 +68,12 @@ def _own(text: str) -> Iterator[str]:
     for line in text.split("\n"):
         # A verse opens its quotation in one line and closes it in another.
         line = re.sub(r"«.*|.*»", QUOTE, line)
-        if not OLD_LETTER.search(line) and (line := " ".join(FOREIGN.sub(" ", line).split())).strip("◦ ,.;:—–"):
+        old = [word for word in line.split() if OLD_LETTER.search(word)]
+        if len(old) > 1:
+            continue
+        # One old word is a name, such as «Константинъ» in a credit: the rest of the line is ours.
+        line = " ".join(word for word in FOREIGN.sub(" ", line).split() if word not in old)
+        if line.strip("◦ ,.;:—–"):
             yield line
 
 
