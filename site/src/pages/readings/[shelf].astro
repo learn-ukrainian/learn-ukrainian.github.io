@@ -1,0 +1,11 @@
+---
+/** /readings/first-lines/: the shelf of real lines. The page does not exist until a lesson with a line is public. */
+import FirstLineShelf from '../../components/readings/FirstLineShelf.astro';
+import { publicLines } from '../../components/readings/first-lines';
+
+export function getStaticPaths() {
+  return publicLines().length ? [{ params: { shelf: 'first-lines' } }] : [];
+}
+---
+
+<FirstLineShelf lines={publicLines()} />

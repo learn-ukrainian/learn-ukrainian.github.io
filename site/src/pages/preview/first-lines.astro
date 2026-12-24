@@ -1,0 +1,9 @@
+---
+/** Hidden test page with all lines, also those of lessons that are not public yet. Not linked and not in the sitemap. */
+import FirstLineShelf from '../../components/readings/FirstLineShelf.astro';
+import { lines } from '../../components/readings/first-lines';
+---
+
+<FirstLineShelf lines={lines}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+</FirstLineShelf>
