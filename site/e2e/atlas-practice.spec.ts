@@ -1280,7 +1280,8 @@ async function observedAudioVoices(page: Page) {
 /** Passes the ten seconds the player waits for a voice. D01 sits them out in real time. */
 async function expectAudioExpired(page: Page) {
   await page.clock.fastForward(10_000);
-  await expect(page.locator('[data-pronunciation-lemma] [role="status"]')).toHaveText('Audio did not start. Try again.');
+  // The page clock runs on afterwards, so a longer timeout here would accept a player that waits too long.
+  await expect(page.locator('[data-pronunciation-lemma] [role="status"]')).toHaveText('Audio did not start. Try again.', { timeout: 2000 });
 }
 
 async function assertNativeFallback(page: Page) {
