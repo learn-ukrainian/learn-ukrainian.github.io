@@ -2,7 +2,7 @@
   "published": false,
   "approved": {
     "page": "plans/history-drafts/baturyn-1708/render/draft.html",
-    "sha256": "1cdaec1b35296559c5a624384e0e990e6aa8962e14a332b7983552a7668995ba"
+    "sha256": "d182bf212d93c3a75dab71325ed6b5dde0e9af25b2b05cbdb47ffa49040246d3"
   },
   "year": 1708,
   "era": "quiet",
@@ -947,7 +947,7 @@
             {
               "id": "n39",
               "n": "39",
-              "html": "<a href=\"https://commons.wikimedia.org/wiki/File:GoncharivkaPalace.jpg\">Палац Мазепи на Гончарівці, малюнок Фрідріха Берхгольца, 1744 рік</a> · Суспільне надбання. Після пожежі минуло тридцять шість років, і палац стояв руїною. Що його зроблено олівцем, пише <a href=\"https://www.museum-ukraine.info/?p=17420\">Володимир Мезенцев</a>. Малюнок зберігає <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=29\">Національний музей Швеції</a>."
+              "html": "<a href=\"https://commons.wikimedia.org/wiki/File:GoncharivkaPalace.jpg\">Палац Мазепи на Гончарівці, малюнок Фрідріха Берхгольца, 1744 рік</a> · Суспільне надбання. Після пожежі минуло тридцять шість років, і палац стояв руїною. Що його зроблено олівцем, пишуть <a href=\"https://www.museum-ukraine.info/?p=17420\">Зенон Когут, Володимир Мезенцев і Юрій Ситий</a>. Малюнок зберігає <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=29\">Національний музей Швеції</a>."
             }
           ]
         },
@@ -1496,7 +1496,7 @@
               "mark": "5",
               "name": "Сейм",
               "place": "31 жовтня і 2 листопада",
-              "html": "Спершу через річку перемовляються, потім по слабкому льоду тікають. <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=20\">Донесення, с. 19–20</a> · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">Літописи, с. 79–80</a>",
+              "html": "Спершу через річку перемовляються, потім по слабкому льоду тікають. <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=20\">Донесення, с. 19–20</a> · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">Лизогубівський літопис, с. 79</a> · День штурму: <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=80\">Чернігівський літопис, с. 80</a>",
               "to": "p17"
             },
             {
