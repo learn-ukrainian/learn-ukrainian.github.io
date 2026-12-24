@@ -1,5 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from './support/hardened-browser.mjs';
+import type { Page } from '@playwright/test';
+import { axeViolations } from './support/axe';
 
 // The accepted public denominator. These are real routes, never fixture replacements.
 const entries = [
@@ -15,37 +17,78 @@ const withheldDescriptions = new Map([
   ['абат', 'Глава католицького чоловічого монастиря'],
 ]);
 
+/** What axe calls serious or critical on the page as it is now. */
+async function seriousFaults(page: Page) {
+  // Cards and tabs fade when the theme or the tab changes; halfway their colours belong to neither state.
+  // Ending one fade can start the next one in the elements inside, so this repeats until none is left.
+  await expect.poll(() => page.evaluate(() => {
+    const fades = document.getAnimations().filter((animation) => animation instanceof CSSTransition);
+    for (const fade of fades) fade.finish();
+    return fades.length;
+  })).toBe(0);
+  return (await axeViolations(page, new AxeBuilder({ page }))).filter(({ impact }) => ['serious', 'critical'].includes(impact ?? ''));
+}
+
+/** Presses one of the two switches in the header, as a reader does; on a phone they may sit in a menu. */
+async function press(page: Page, button: '#lu-locale-toggle' | '#lu-theme-toggle') {
+  await page.locator(button).first().evaluate((element: HTMLElement) => element.click());
+}
+
+// One page load per word: loading it, with the link catalogue of the whole dictionary, takes far longer than all
+// checks (#13671). The reader's own switches lead through the eight combinations of width, language and theme.
 test.describe('thin entry', () => {
   for (const [slug, tier] of entries) {
-    for (const width of [1280, 390]) {
-      for (const locale of ['en', 'uk'] as const) {
-        for (const theme of ['light', 'dark'] as const) {
-          test(`${slug} ${tier} ${width}px ${locale} ${theme}`, async ({ page }, testInfo) => {
-            const route = `/lexicon/${encodeURIComponent(slug)}/`;
-            const pageErrors: string[] = [];
-            const failedResponses: string[] = [];
-            page.on('pageerror', (error) => pageErrors.push(error.message));
-            page.on('response', (response) => {
-              if (response.status() < 400) return;
-              const request = response.request();
-              const shellDocument = response.status() === 404 && request.isNavigationRequest() &&
-                request.frame() === page.mainFrame() && new URL(response.url()).pathname === route;
-              if (!shellDocument) failedResponses.push(`${response.status()} ${response.url()}`);
-            });
+    test(`${slug} ${tier} in both widths, languages and themes`, async ({ page }, testInfo) => {
+      test.setTimeout(120_000);
+      const route = `/lexicon/${encodeURIComponent(slug)}/`;
+      const pageErrors: string[] = [];
+      const failedResponses: string[] = [];
+      page.on('pageerror', (error) => pageErrors.push(error.message));
+      page.on('response', (response) => {
+        if (response.status() < 400) return;
+        const request = response.request();
+        const shellDocument = response.status() === 404 && request.isNavigationRequest() &&
+          request.frame() === page.mainFrame() && new URL(response.url()).pathname === route;
+        if (!shellDocument) failedResponses.push(`${response.status()} ${response.url()}`);
+      });
+      await page.addInitScript(() => {
+        localStorage.setItem('lu-chrome-locale', localStorage.getItem('lu-chrome-locale') ?? 'en');
+        localStorage.setItem('lu-theme', localStorage.getItem('lu-theme') ?? 'light');
+      });
+      const response = await page.goto(route);
+      expect(response, `actual reference unavailable: ${slug}`).not.toBeNull();
+      expect([200, 404]).toContain(response!.status());
+      if (response!.status() === 200) {
+        expect(await response!.text()).toMatch(/\bdata-word-atlas(?:[=\s>])/);
+      } else {
+        const host = page.locator('[data-atlas-client-article]');
+        await expect(host).toBeVisible();
+        const second = host.getByRole('tab').nth(1);
+        if (tier === 'heteronym') {
+          await second.click();
+          await expect(second).toHaveAttribute('aria-selected', 'true');
+        }
+        // The links between words come with the catalogue; without it their checks below would see none.
+        await expect(host).toHaveAttribute('data-atlas-link-catalog', 'ready', { timeout: 30_000 });
+        if (tier === 'heteronym') {
+          await expect(second, 'the links that arrive late keep the tab the reader chose').toHaveAttribute('aria-selected', 'true');
+          await host.getByRole('tab').first().click();
+          await page.mouse.move(0, 0);
+        }
+      }
+      const article = page.locator('[data-word-atlas]');
+      const atlasButton = article.locator('a.atlas-button');
+      const html = page.locator('html');
+      let shown = { locale: 'en', theme: 'light' };
+      for (const width of [1280, 390]) {
+        for (const locale of ['en', 'uk'] as const) {
+          for (const theme of ['light', 'dark'] as const) await test.step(`${width}px ${locale} ${theme}`, async () => {
             await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
-            await page.addInitScript(({ locale, theme }) => {
-              localStorage.setItem('lu-chrome-locale', locale);
-              localStorage.setItem('lu-theme', theme);
-            }, { locale, theme });
-            const response = await page.goto(route);
-            expect(response, `actual reference unavailable: ${slug}`).not.toBeNull();
-            expect([200, 404]).toContain(response!.status());
-            if (response!.status() === 200) {
-              expect(await response!.text()).toMatch(/\bdata-word-atlas(?:[=\s>])/);
-            } else {
-              await expect(page.locator('[data-atlas-client-article]')).toBeVisible();
-            }
-            const article = page.locator('[data-word-atlas]');
+            if (shown.locale !== locale) await press(page, '#lu-locale-toggle');
+            if (shown.theme !== theme) await press(page, '#lu-theme-toggle');
+            shown = { locale, theme };
+            await expect(html).toHaveAttribute('data-chrome-locale', locale);
+            await expect(html).toHaveAttribute('data-theme', theme);
             await expect(article).toBeVisible();
             await expect(page.locator('[data-word-atlas-state]')).toHaveCount(0);
             if (tier === 'heteronym') {
@@ -54,8 +97,6 @@ test.describe('thin entry', () => {
               await expect(article.locator('h1')).toHaveCount(1);
             }
             await expect(article.locator('h1:visible')).toHaveCount(1);
-            await expect(page.locator('html')).toHaveAttribute('data-chrome-locale', locale);
-            await page.evaluate((theme) => document.documentElement.setAttribute('data-theme', theme), theme);
             const note = article.locator('.atlas-enrichment-note');
             const withheld = withheldDescriptions.get(slug);
             if (withheld) {
@@ -100,6 +141,7 @@ test.describe('thin entry', () => {
             if (tier === 'heteronym') {
               const tabs = article.getByRole('tab');
               expect(await tabs.count()).toBeGreaterThan(1);
+              const scanned = new Set<number>();
               const assertSelectedTab = async (index: number) => {
                 const selected = tabs.nth(index);
                 await expect(selected).toHaveAttribute('aria-selected', 'true');
@@ -138,15 +180,11 @@ test.describe('thin entry', () => {
                   });
                 });
                 expect(contrast.length).toBeGreaterThan(0);
-                await testInfo.attach(`tab-${index}-contrast`, {
-                  body: JSON.stringify(contrast, null, 2), contentType: 'application/json',
-                });
-                for (const text of contrast) expect(text.ratio).toBeGreaterThanOrEqual(4.5);
-                const tabAxe = await new AxeBuilder({ page }).analyze();
-                await testInfo.attach(`tab-${index}-axe`, {
-                  body: JSON.stringify(tabAxe, null, 2), contentType: 'application/json',
-                });
-                expect(tabAxe.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
+                for (const text of contrast) expect(text.ratio, JSON.stringify(text)).toBeGreaterThanOrEqual(4.5);
+                // The scan of the whole page below sees the first tab; every other tab is scanned once here.
+                if (index === 0 || scanned.has(index)) return;
+                scanned.add(index);
+                expect(await seriousFaults(page)).toEqual([]);
               };
               await tabs.first().focus();
               await assertSelectedTab(0);
@@ -159,7 +197,6 @@ test.describe('thin entry', () => {
               await page.keyboard.press('ArrowRight');
               await assertSelectedTab(0);
             }
-            const atlasButton = article.locator('a.atlas-button');
             await expect(atlasButton).toHaveCSS('text-decoration-line', 'none');
             await expect(atlasButton).toHaveAttribute('href', '/lexicon/');
             await atlasButton.focus();
@@ -181,19 +218,20 @@ test.describe('thin entry', () => {
             expect(emptySections).toEqual([]);
             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
             expect(overflow).toBeLessThanOrEqual(1);
-            const axe = await new AxeBuilder({ page }).analyze();
-            await testInfo.attach('axe', { body: JSON.stringify(axe, null, 2), contentType: 'application/json' });
-            await page.screenshot({ path: testInfo.outputPath('entry.png'), fullPage: true });
-            await testInfo.attach('entry', { path: testInfo.outputPath('entry.png'), contentType: 'image/png' });
-            expect(axe.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''))).toEqual([]);
-            await atlasButton.focus();
-            await page.keyboard.press('Enter');
-            await expect(page).toHaveURL(/\/lexicon\/$/);
-            expect(pageErrors, 'uncaught browser errors').toEqual([]);
-            expect(failedResponses, 'failed resources other than the shell document').toEqual([]);
+            // CI keeps no files of a test, so the picture is for a local run.
+            if (!process.env.CI) await page.screenshot({ path: testInfo.outputPath(`${width}-${locale}-${theme}.png`), fullPage: true });
+            expect(await seriousFaults(page)).toEqual([]);
           });
         }
       }
-    }
+      await atlasButton.focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/\/lexicon\/$/);
+      // The last choice is kept for the next page.
+      await expect(html).toHaveAttribute('data-chrome-locale', shown.locale);
+      await expect(html).toHaveAttribute('data-theme', shown.theme);
+      expect(pageErrors, 'uncaught browser errors').toEqual([]);
+      expect(failedResponses, 'failed resources other than the shell document').toEqual([]);
+    });
   }
 });
