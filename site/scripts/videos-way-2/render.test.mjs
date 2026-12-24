@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chromium } from 'playwright';
+import { launchHardenedChromium } from '../../e2e/support/hardened-browser.mjs';
 import { makePlayer } from './player.mjs';
 
 test('catch a caption pushed outside the safe area only at the middle of a camera move', async () => {
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome',
-  });
+  const browser = await launchHardenedChromium();
   try {
     const page = await browser.newPage();
     const camera = {
@@ -30,9 +28,7 @@ test('catch a caption pushed outside the safe area only at the middle of a camer
 });
 
 test('refuse short, fast or unsafe text before capture, including fade time and the 8px rise', async () => {
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome',
-  });
+  const browser = await launchHardenedChromium();
   try {
     const page = await browser.newPage();
     const cue = {

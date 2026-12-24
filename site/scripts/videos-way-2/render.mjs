@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
-import { chromium } from 'playwright';
+import { launchHardenedChromium } from '../../e2e/support/hardened-browser.mjs';
 import { makePlayer } from './player.mjs';
 
 const help = `Render a local illustrated film with Playwright, Chrome and ffmpeg.
@@ -236,9 +236,7 @@ async function main() {
     stem = join(out, basename(scene, '.json'));
   const name = stem + '-' + format;
   const bundle = await resources(film);
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome',
-  });
+  const browser = await launchHardenedChromium();
   try {
     async function prepare(side) {
       const page = await browser.newPage();
