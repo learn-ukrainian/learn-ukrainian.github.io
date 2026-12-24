@@ -101,13 +101,13 @@ Anna Ohoiko’s free pages first, then Shtooka. Nothing from a paid page, no syn
 
 | Voice | Words | Licence or source |
 | --- | --- | --- |
-| Anna Ohoiko | хто, де, він, вона́, ти, приві́т, ні, тут, там, Мене́ зва́ти (`ph-essential/`, `ph-needs/`); оди́н, два, три (`ph-numbers/`); вода́, ка́ва, молоко́, сир, суп, рестора́н | free pages of ukrainianlessons.com |
+| Anna Ohoiko | хто, де, він, вона́, ти, приві́т, ні, тут, там, Мене́ зва́ти (`ph-essential/`, `ph-needs/`); оди́н, два, три (`ph-numbers/`); вода́, ка́ва, молоко́, сир, суп, рестора́н; це (`39_tse.mp3`, the file lesson 2 uses) | free pages of ukrainianlessons.com |
 | Anna Ohoiko, first word of a longer phrase | одна́ from «одна хвилина» (`199_odna_khvylyna.mp3`), одне́ from «одне євро» (`64_odne_yevro.mp3`), дві from «дві, три, чотири хвилини» (`200_dvi_try_chotyry_khvylyny.mp3`), each up to about 0.64 s | the same free pages, `ph-numbers/` |
 | Halia Raptova or Zhenia Muzyka, Shtooka | Іва́н, Оле́на, Окса́на, Дмитро́, Павло́, Ні́на, Катери́на, сло́во, Як тебе́ зва́ти? | CC BY 3.0 US |
 | Tohaomg, Lingua Libre | Ві́ра | CC BY-SA 4.0 |
 
 Кіт, теа́тр, метро́, дім and дим are in lesson 1 already, and so are most of the others: `site/public/audio/a1/lesson-01/`.
-A play sign stands in `lesson.md` only where one of these recordings exists. The photo conversation has no recording as a whole: its lines are reading text, and the words in them can be heard in the text around it.
+One play sign can start two or three of them in a row: Хто це? (хто, це), Оди́н, два, три! and Мене́ зва́ти Ні́на. A play sign stands in `lesson.md` only where these recordings exist. The photo conversation has no recording as a whole: its lines are reading text, and the words in them can be heard in the text around it.
 
 ## For the page job
 

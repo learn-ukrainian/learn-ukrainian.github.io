@@ -36,7 +36,7 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
 
 **П п**
 
-- **Capital.** The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke comes down beside the first and turns out to the right. The bar comes last, along the top line.
+- **Capital.** The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke comes down beside the first and turns out to the right. The bar comes last. It starts with a small curve on the left and runs to the right along the top line.
 - **Small letter.** The pen starts at the middle line and comes straight down to the writing line. It goes back up into a round arch, comes down again and turns out to the right.
 - **Join.** In *при*, the last stroke of *п* runs up to the middle line, where *р* begins.
 - **A common mistake.** The arch of *п* is at the top. With the curve at the bottom, it becomes *и*.
@@ -50,14 +50,14 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
 
 **И и**
 
-- **Capital.** A small curve leads up to the top line. A long stroke comes down, turns on the writing line and goes back up to the top line. The last stroke comes down and turns out to the right.
+- **Capital.** The pen starts on the left, just below the top line, and a small curve leads up to it. A long stroke comes down, turns on the writing line and goes back up to the top line. The last stroke comes down and turns out to the right.
 - **Small letter.** The pen starts at the middle line, comes down, turns on the writing line and goes back up. The last stroke comes down and turns out to the right.
 - **Join.** In *привіт*, the last stroke of *и* runs straight into *в*.
 - **A common mistake.** A sharp corner on the writing line makes *и* look like an English v. The turn is round, as in a handwritten u.
 
 **В в**
 
-- **Capital.** The first stroke is the same as in *Р*. The second starts on the left, goes over the top line and makes two curves on the right, one below the other. It ends in a small hook on the writing line.
+- **Capital.** The first stroke is the same as in *Р*. The second starts on the left, just below the top line. It goes over the line and makes two curves on the right, one below the other. It ends in a small hook on the writing line.
 - **Small letter.** The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right and goes back up to the middle line to close a small oval.
 - **Join.** A small curl at the middle line joins *в* to the next letter, as in *він*.
 - **A common mistake.** If the oval stays open, *в* looks like a tall English e.
@@ -224,7 +224,7 @@ Olena opens the group photo. Underneath are five names — **Ві́ра** ▶, *
 
 Dmytro’s right at the back, behind someone’s hat. Oksana’s at the front. So that’s who Olena’s dad mistook Nina for when she arrived.
 
-Nina asks **Хто це?** ▶▶ about the first face and **А це хто?** about the next. **Де** ▶ means “where”. In Olena’s reply, **Він там** (“He’s over there”), there’s no separate word for “is”.
+Nina asks **Хто це?** ▶ about the first face and **А це хто?** about the next. **Де** ▶ means “where”. In Olena’s reply, **Він там** (“He’s over there”), there’s no separate word for “is”.
 
 **Він** ▶ means “he” and **вона́** ▶ means “she”. The end of a name is often a clue. Most women’s names end in **-а**, like **Ві́ра** and **Окса́на**. Many men’s names end in a consonant, like **Іва́н**. Others end in **-о**, like **Павло́** and **Дмитро́**.
 
@@ -282,7 +282,7 @@ Olena wants a photo of the three of them. The cat’s on a chair beside Nina. Ol
 
 | | | |
 | --- | --- | --- |
-| Olena | **Оди́н, два, три!** ▶ ▶ ▶ | One, two, three! |
+| Olena | **Оди́н, два, три!** ▶ | One, two, three! |
 
 There are two smiles in the picture and an empty chair.
 
@@ -355,7 +355,7 @@ Olena opens the door. Nina recognises Vira, but Vira doesn’t know Nina’s nam
 | | | |
 | --- | --- | --- |
 | Vira | **Як тебе́ зва́ти?** ▶ | What’s your name? |
-| Nina | **Мене́ зва́ти Ні́на.** ▶ ▶ | My name is Nina. |
+| Nina | **Мене́ зва́ти Ні́на.** ▶ | My name is Nina. |
 
 Vira’s question is informal, the kind friends of friends ask each other. The one in lesson 1 is polite, for a stranger or someone you’d treat with more formality. Either way, your name goes straight after **Мене́ зва́ти** ▶.
 
