@@ -269,8 +269,13 @@ function readings(record) {
 }
 const wanted = (page) =>
   Date.parse(page.whats_new?.published) <= Date.parse(ONE_CHECKER_UNTIL) ? 1 : 2;
-/** A page from before the check whose record is still to come. The records follow in one change. */
-export const waits = (page, record) => !record && wanted(page) === 1;
+/**
+ * A page from before the check whose record is still to come. The records follow in one change.
+ * Three of them came to main in the form of an earlier script, with `;` between the passages.
+ */
+export const waits = (page, record) =>
+  wanted(page) === 1 &&
+  !(record && Object.values(record.sentences).every((ids) => !ids.includes(';')));
 
 /** Why this page may not be public. Empty means it may. */
 export function problems(name, page, record) {
@@ -516,7 +521,7 @@ function main([command, name, ...rest]) {
     const open = publicPages().flatMap((name) => {
       const [page, record] = [loadPage(name), loadRecord(name)];
       return waits(page, record)
-        ? [`${name}: public before this check existed, record still missing`]
+        ? [`${name}: public before this check existed, record still to come`]
         : problems(name, page, record);
     });
     console.log(open.join('\n') || 'Every public page was compared with its sources');

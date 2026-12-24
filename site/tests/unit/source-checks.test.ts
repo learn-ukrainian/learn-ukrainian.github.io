@@ -101,6 +101,8 @@ describe('the record', () => {
     expect(waits(page, undefined)).toBe(false);
     const old = { ...page, whats_new: { published: '2026-12-24T06:00:00Z' } };
     expect([waits(old, undefined), waits(old, compared)]).toEqual([true, false]);
+    const early = { ...compared, sentences: { chapters: '8e5e5bd1; 0eb8224a 64d9e99f' } };
+    expect([waits(old, early), waits(page, early)]).toEqual([true, false]);
     expect(waits({ ...page, whats_new: { published: '2026-12-24T12:00:01Z' } }, undefined)).toBe(
       false,
     );
