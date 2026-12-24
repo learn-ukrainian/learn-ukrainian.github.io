@@ -10,7 +10,7 @@ import register from './register.json';
 export type SceneId = keyof typeof register.scenes;
 export interface ScenePrint { readonly src: string; readonly alt: string }
 
-const FILES = import.meta.glob<string>(['./bend-*.svg', './eras/*.svg', '../bio/songbook*.svg'], {
+const FILES = import.meta.glob<string>(['./bend-*.svg', './scenes/*.svg', '../bio/songbook*.svg'], {
   query: '?url&no-inline',
   import: 'default',
   eager: true,

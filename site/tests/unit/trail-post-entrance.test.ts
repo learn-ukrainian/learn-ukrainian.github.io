@@ -54,7 +54,7 @@ test('eras keep their order, and only an era without war or terror carries an or
 test('every era has its own drawing for day and night (defect class: missing_or_repeated_era_scene)', () => {
   const drawings = eras.flatMap((_, i) =>
     ['day', 'night'].map((time) => {
-      const file = 'src/trail-post/art/eras/ERA.' + (i + 1) + '-' + time + '.svg';
+      const file = 'src/trail-post/art/scenes/ERA.' + (i + 1) + '-' + time + '.svg';
       expect(existsSync(file), file).toBe(true);
       return readFileSync(file, 'utf8');
     }),
