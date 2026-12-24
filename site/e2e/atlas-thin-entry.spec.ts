@@ -1,4 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
+import type { Request } from '@playwright/test';
 import { expect, test } from './support/hardened-browser.mjs';
 
 // The accepted public denominator. These are real routes, never fixture replacements.
@@ -195,5 +196,28 @@ test.describe('thin entry', () => {
         }
       }
     }
+  }
+});
+
+// Defect class: a word page downloads the dictionary to resolve a few links (#14387).
+test.describe('download limit', () => {
+  for (const [slug] of entries) {
+    test(`${slug} stays under 1.5 MB and 60 requests`, async ({ page }) => {
+      const requests: Request[] = [];
+      page.on('request', (request) => requests.push(request));
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`/lexicon/${encodeURIComponent(slug)}/`);
+      await expect(page.locator('[data-word-atlas]')).toBeVisible();
+      await expect(page.locator('[data-atlas-link-catalog="loading"], [data-atlas-link-catalog="unavailable"]')).toHaveCount(0);
+      await page.waitForLoadState('networkidle');
+      expect(requests.length, 'requests').toBeLessThan(60);
+      // A failed request has no size, so it must not pass as zero bytes.
+      expect(requests.filter((request) => request.failure()).map((request) => request.url()), 'failed requests').toEqual([]);
+      // Bytes as transferred, not as decoded.
+      const sizes = await Promise.all(requests.map(async (request) => (await request.sizes()).responseBodySize));
+      const largest = requests.map((request, i) => `${sizes[i]} ${decodeURIComponent(request.url())}`)
+        .sort((a, b) => parseInt(b) - parseInt(a)).slice(0, 5).join('\n');
+      expect(sizes.reduce((sum, size) => sum + size, 0), largest).toBeLessThan(1_500_000);
+    });
   }
 });

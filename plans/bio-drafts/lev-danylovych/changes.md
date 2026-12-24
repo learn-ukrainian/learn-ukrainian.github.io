@@ -35,7 +35,7 @@ Words left out inside a spoken line are named in the note.
 
 ## What moved out of the story
 
-- The Lithuanian legend of the founder of Lviv, the dragon, the siege machines, Dürnkrut and the charters are under «На полях літопису».
+- The Lithuanian legend of the founder of Lviv, the dragon, the siege machines, Dürnkrut and the charters are under «На берегах літопису».
 - The lists of wedding dates, of the names of one battlefield and of the owners of Belz are in the notes and under «Де розходяться свідчення».
 - Astra's seven questions became three sets of cards: two candles, two returns from Kraków, three answers about Lviv.
 - Astra's place table had Shumsk and Brno. The map has neither: the meeting place at Shumsk is approximate, and Brno lies outside the frame. Spas came in, because the last chapter needs a place.

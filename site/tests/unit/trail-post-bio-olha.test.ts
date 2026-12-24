@@ -5,7 +5,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import sharp from 'sharp';
 import { afterAll, expect, test } from 'vitest';
-import raw from '../../src/data/bio/entries/olha-team/entry.json';
+import raw from '../../src/data/bio/entries/olha-kyivska/entry.json';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
@@ -14,7 +14,7 @@ import { getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md
 import { renderBiographyMarkdown } from '../../src/trail-post/bio/markdown';
 import { storySchema, validateReferences } from '../../src/trail-post/shell/story';
 
-const slug = 'olha-team';
+const slug = 'olha-kyivska';
 const story = storySchema.parse(raw);
 const markdown = renderBiographyMarkdown(story, slug);
 const draft = readFileSync('../plans/bio-drafts/olha-team/draft.md', 'utf8');
@@ -24,12 +24,12 @@ const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
 const window = new Window();
 afterAll(() => window.happyDOM.abort());
 
-test('unpublished Olha cannot leak through the series, page, export or image routes', () => {
-  expect(raw.published).toBe(false);
+test('the published life of Olha cannot drop out of the series, page, export or image routes', () => {
+  expect(raw.published).toBe(true);
   expect(people.find((p) => p.n === raw.person)?.name).toBe('Ольга');
-  expect(series.order).not.toContain(raw.person);
+  expect(series.order).toContain(raw.person);
   for (const paths of [getStaticPaths(), markdownPaths(), imagePaths()]) {
-    expect(paths.map((p) => p.params.person)).not.toContain(slug);
+    expect(paths.map((p) => p.params.person)).toContain(slug);
   }
 });
 

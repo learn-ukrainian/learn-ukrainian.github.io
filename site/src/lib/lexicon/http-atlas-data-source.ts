@@ -247,10 +247,6 @@ export class HttpAtlasDataSource implements AtlasDataSource {
   private manifest: RuntimeManifest | null = null;
   private versionDir = "";
   private readonly assetCache = new Map<string, Uint8Array>();
-  private linkCatalogDataCache: {
-    version: string;
-    data: { articles: SearchRow[]; aliases: SearchAlias[] };
-  } | null = null;
   private readonly assetBaseUrl: string;
   private readonly pointerTtlMs: number;
   private readonly decompress: AtlasDecompress;
@@ -403,7 +399,6 @@ export class HttpAtlasDataSource implements AtlasDataSource {
       }
       // Discard partials, refresh current.json, retry once.
       this.assetCache.clear();
-      this.linkCatalogDataCache = null;
       this.current = null;
       this.currentFetchedAt = 0;
       this.manifest = null;
@@ -634,63 +629,28 @@ export class HttpAtlasDataSource implements AtlasDataSource {
   }
 
   /**
-   * Read the pinned runtime's integrity-verified article and alias rows from
-   * `/atlas/<version>/` so the client shell can build its lexical link catalog
-   * without fetching any `/lexicon/search*` endpoints.
+   * Alias rows that can match `keys` (normalized lookup texts). Reads only the alias shards those
+   * keys fall in; a page needs a few of them, never the whole search index (#14387).
    */
-  async getLinkCatalogRows(options?: {
-    expectedVersion?: string;
-  }): Promise<{ articles: SearchRow[]; aliases: SearchAlias[] }> {
-    return this.withVersionRetry(options?.expectedVersion, async (session) => {
-      const { manifest, versionDir } = session;
-      if (this.linkCatalogDataCache && this.linkCatalogDataCache.version === manifest.dataVersion) {
-        return this.linkCatalogDataCache.data;
-      }
-      const articleDescriptors = Object.values(manifest.search.articles.shards);
-      const aliasDescriptors = Object.values(manifest.search.aliases.shards);
-      const [articlePayloads, aliasPayloads] = await Promise.all([
-        Promise.all(
-          articleDescriptors.map(
-            (descriptor) =>
-              this.readObject(descriptor, manifest.dataVersion, versionDir) as Promise<{
-                records: SearchRow[];
-              }>,
-          ),
-        ),
-        Promise.all(
-          aliasDescriptors.map(
-            (descriptor) =>
-              this.readObject(descriptor, manifest.dataVersion, versionDir) as Promise<{
-                records: SearchAlias[];
-              }>,
-          ),
-        ),
-      ]);
-
-      const articlesBySlug = new Map<string, SearchRow>();
-      for (const payload of articlePayloads) {
-        for (const row of payload.records) {
-          if (!articlesBySlug.has(row.s)) {
-            articlesBySlug.set(row.s, row);
+  async getAliasRows(
+    keys: readonly string[],
+    options?: { expectedVersion?: string },
+  ): Promise<SearchAlias[]> {
+    return this.withVersionRetry(options?.expectedVersion, async ({ manifest, versionDir }) => {
+      const { tree, shards } = manifest.search.aliases;
+      const ids = new Set(keys.flatMap((key) => this.collectSearchShardIds(tree, normalizeAtlasText(key))));
+      const payloads = await Promise.all(
+        [...ids].map((id) => {
+          const descriptor = shards[id];
+          if (!descriptor) {
+            throw new AtlasDataSourceError("integrity_error", `missing alias search shard ${id}`);
           }
-        }
-      }
-      const aliasesByKey = new Map<string, SearchAlias>();
-      for (const payload of aliasPayloads) {
-        for (const row of payload.records) {
-          const key = `${row.a}\0${row.s}`;
-          if (!aliasesByKey.has(key)) {
-            aliasesByKey.set(key, row);
-          }
-        }
-      }
-
-      const data = {
-        articles: [...articlesBySlug.values()],
-        aliases: [...aliasesByKey.values()],
-      };
-      this.linkCatalogDataCache = { version: manifest.dataVersion, data };
-      return data;
+          return this.readObject(descriptor, manifest.dataVersion, versionDir) as Promise<{
+            records: SearchAlias[];
+          }>;
+        }),
+      );
+      return payloads.flatMap(({ records }) => records);
     });
   }
 }

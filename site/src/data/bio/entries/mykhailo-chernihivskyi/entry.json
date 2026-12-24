@@ -1,5 +1,11 @@
 {
-  "published": false,
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T01:00:00Z",
+    "en_title": "Mykhailo of Chernihiv",
+    "uk": "У Новгороді 1229 року владику вибирали жеребом. Витяг його малий Ростислав, а придумав так вибирати його батько, Михайло Чернігівський.",
+    "en": "In Novgorod in 1229, a bishop was chosen by lot. Little Rostyslav drew it, and the idea came from his father, Mykhailo of Chernihiv."
+  },
   "person": 9,
   "title": "Михайло Чернігівський",
   "role": "Князь чернігівський і київський",
@@ -54,14 +60,14 @@
         {
           "n": 2,
           "text": [
-            "Придумав так вибирати батько хлопчика, князь Михайло Чернігівський. «У вас нема владики, — сказав він новгородцям, — а не годиться цьому місту бути без владики». Одні назвали Спиридона, другі — єпископа з Волині, треті просили грека. «То покладімо три жереби, — порадив князь, — котрого Бог дасть нам»."
+            "Придумав так вибирати батько хлопчика, князь Михайло Чернігівський. «У вас нема владики, — сказав він новгородцям, — а не годиться цьому місту бути без владики». Одні назвали Спиридона, другі — єпископа з Волині, треті — Гречина. «То покладімо три жереби, — порадив князь, — котрого Бог дасть нам»."
           ],
-          "evidence": "<strong>2. † <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 68, переклад наш.</strong> «…се у васъ нЂту владыкы, а не лЂпо быти граду сему безъ владыцЂ»; «да положимъ 3 жрЂбья, да которыи богъ дасть намъ». Єпископа звали Осафом, він був із Володимира-Волинського. Грека мав дати митрополит."
+          "evidence": "<strong>2. † <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 68, переклад наш.</strong> «…се у васъ нЂту владыкы, а не лЂпо быти граду сему безъ владыцЂ»; «да положимъ 3 жрЂбья, да которыи богъ дасть намъ». Єпископа звали Осафом, він був із Володимира-Волинського. Гречин — може, той священник, якого 1226 року поставили ігуменом (с. 65), а може, просто грек: про нього новгородці казали «кого дасть митрополитъ»."
         },
         {
           "n": 3,
           "text": [
-            "Це було 1229 року. Наступної весни в новгородській Софії той самий Спиридон, тепер ",
+            "Це було 1229 року. Наступного року в новгородській Софії той самий Спиридон, тепер ",
             {
               "word": 5,
               "label": "архієпископ"
@@ -158,7 +164,7 @@
               "word": 11,
               "label": "волості"
             },
-            ". А тоді князь узяв із собою новгородців, поїхав до Юрія й повернув товар, який у них забрали в Торжку та по селах."
+            ". А тоді князь узяв із собою новгородців, поїхав до Юрія й повернув товар, який у них забрали в Торжку та по Юрієвій волості."
           ],
           "evidence": "<strong>11. † <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64.</strong> «…и бысть льгъко по волости Новугороду»; «иде князь Михаилъ къ Гюргю, поимя съ собою мужи новгородьскыя, правитъ товаровъ, что поималъ на Тържьку и по своеи волости»."
         },
@@ -177,9 +183,9 @@
         {
           "n": 14,
           "text": [
-            "На тій самій сторінці літописець називає Михайла сином Всеволода й онуком Олега. Із тим онуком можна й помилитися. Рідного діда Михайла звали Святослав Всеволодович, а батька — Всеволод Чермний. Олег жив задовго до них, і від нього пішов увесь їхній рід, Ольговичі. Мати Михайла, Марія, була дочкою краківського князя Казимира Справедливого."
+            "На тій самій сторінці літописець називає Михайла сином Всеволода й онуком Олега. Із тим онуком можна й помилитися. Рідного діда Михайла звали Святослав Всеволодович, а батька — Всеволод Чермний. Олег жив задовго до них, і від нього пішов увесь їхній рід, Ольговичі. Мати Михайла була дочкою краківського князя Казимира Справедливого."
           ],
-          "evidence": "<strong>14. <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=61\">Жарких</a>, с. 61, 62.</strong> «…сынъ Всеволожь, внукъ Олговъ». Слово «внукъ» тут показує, з якого князь роду. Жарких: «Князь Святослав Всеволодович, дід М. В. з боку батька». Про матір «перша і остання конкретна згадка» — у Київському літописі під 1179 роком, коли її віддали заміж."
+          "evidence": "<strong>14. <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=61\">Жарких</a>, с. 61, 62.</strong> «…сынъ Всеволожь, внукъ Олговъ». Слово «внукъ» тут показує, з якого князь роду. Жарких: «Князь Святослав Всеволодович, дід М. В. з боку батька». Про матір «перша і остання конкретна згадка» — у Київському літописі під 1179 роком, коли її віддали заміж. Марією звуть її пізніші джерела, а в Любецькому синодику вона Анастасія (<a href=\"http://litopys.org.ua/litop/lit20.htm\">Махновець</a>, с. 326, прим. 8)."
         },
         {
           "n": 15,
@@ -242,7 +248,7 @@
             },
             " Ярослав, Юріїв брат. Михайло тоді був із сином у Брині. Він довідався про послів і помчав на Торжок."
           ],
-          "evidence": "<strong>20. † <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 67–68.</strong> «И быша СмольньскЂ, и не пусти ихъ князь Смольньскыи по науцению Ярославлю, и пути заяша вся»; «бЂ бо тъгда въ Брыну съ сыномь, и поиде въ борзЂхъ на Тържькъ». Де саме був Брин, ми не встановили."
+          "evidence": "<strong>20. † <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 67–68.</strong> «И быша СмольньскЂ, и не пусти ихъ князь Смольньскыи по науцению Ярославлю, и пути заяша вся»; «бЂ бо тъгда въ Брыну съ сыномь, и поиде въ борзЂхъ на Тържькъ». Де саме був Брин, літопис тут не пояснює."
         },
         {
           "n": 21,
@@ -307,7 +313,7 @@
             },
             ", даною їм."
           ],
-          "evidence": "<strong>25. <a href=\"http://litopys.org.ua/lavrlet/lavr26.htm\">Лаврентіївський літопис</a>, стовпець 455; <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 70; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=71\">Жарких</a>, с. 71.</strong> «Михаилъ не правъ въ». Жарких пояснює: «Порушенням присяги, на думку Ярослава, була оця друга каденція Михайла на новгородському столі»."
+          "evidence": "<strong>25. <a href=\"http://litopys.org.ua/lavrlet/lavr26.htm\">Лаврентіївський літопис</a>, стовпець 455; <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 70; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=71\">Жарких</a>, с. 71.</strong> «Михаилъ не правъ въ крс̑тнмъ целованьи». Жарких пояснює: «Порушенням присяги, на думку Ярослава, була оця друга каденція Михайла на новгородському столі»."
         },
         {
           "n": 26,
@@ -341,7 +347,7 @@
           "text": [
             "Узимку з 1232 на 1233 рік київський князь уже сам просив у Данила помочі: «Іде на мене Михайло. Поможи-но мені, брате!» Того разу Данило прийшов їх мирити. А 1235 року вони з Володимиром удвох рушили на Чернігівщину."
           ],
-          "evidence": "<strong>29. † <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 388, 391.</strong> «Іде на мене Михайло. Поможи-но мені, брате!»; «І коли Данило прийшов учинити мир межи ними обома». Дату першої події подано за добіркою джерел."
+          "evidence": "<strong>29. † <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 388, 391.</strong> «Іде на мене Михайло. Поможи-но мені, брате!»; «І коли Данило прийшов учинити мир межи ними обома». Дату першої події Махновець поставив на берегах перекладу."
         },
         {
           "n": 30,
@@ -365,7 +371,7 @@
           "text": [
             "Камінь цей завдав клопоту й історикам. Жарких гадає, що в Чернігів він летів не того року, а через чотири роки, коли під містом стояли татари. Літописець, мовляв, поставив уривок не на своє місце. Станіслав Келембет заперечує: у літописі все на місці. Розсудити їх ми не беремося."
           ],
-          "evidence": "<strong>31. <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=75\">Жарких</a>, с. 75; <a href=\"https://m-zharkikh.name/uk/History/Monographs/ChernigivTatars/SciBackground/Historiography/Kelembet.html\">Жарких про Келембета</a>.</strong> Жарких: «уривок попав не на місце». Думку Келембета знаємо з розбору Жарких, його опонента: «опис чернігівських подій 1235 та 1239 рр. у Галицькому літописі є цілком правильним»."
+          "evidence": "<strong>31. <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=75\">Жарких</a>, с. 75; <a href=\"https://m-zharkikh.name/uk/History/Monographs/ChernigivTatars/SciBackground/Historiography/Kelembet.html\">Жарких про Келембета</a>.</strong> Жарких: «уривок попав не на місце». Думку Келембета подано за розбором Жарких, його опонента: «опис чернігівських подій 1235 та 1239 рр. у Галицькому літописі є цілком правильним»."
         },
         {
           "n": 32,
@@ -384,7 +390,7 @@
             },
             ". У Києві лишився Ізяслав, а Михайло сів у Галичі, за який воював Данило."
           ],
-          "evidence": "<strong>33. † <a href=\"http://litopys.org.ua/novglet/novg07.htm\">Новгородський літопис</a>, с. 74; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 392–393.</strong> «…и взяша Кыевъ; а Володимира и княгыню его имше Половци, поведоша в землю свою»; «а Михаило сЂде в Галичи, а Изяславъ в КыевЂ». <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CM%5CY%5CMykhailoVsevolodovych.htm\">«Енциклопедія України»</a> пише, що Михайло здобув Київ 1236 року. Дивіться «Де розходяться свідчення»."
+          "evidence": "<strong>33. † <a href=\"http://litopys.org.ua/novglet/novg07.htm\">Новгородський літопис</a>, с. 74; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 391.</strong> «…и взяша Кыевъ; а Володимира и княгыню его имше Половци, поведоша в землю свою»; «а Михаило сЂде в Галичи, а Изяславъ в КыевЂ». <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CM%5CY%5CMykhailoVsevolodovych.htm\">«Енциклопедія України»</a> пише, що Михайло здобув Київ 1236 року. Дивіться «Де розходяться свідчення»."
         },
         {
           "n": 34,
@@ -455,9 +461,9 @@
         {
           "n": 39,
           "text": [
-            "Того ж 1238 року на Суздальську землю прийшов хан Батий. У Владимирі, місті Юрія, жила Михайлова сестра. Вона загинула в церкві, яку підпалили нападники, разом із десятирічною дочкою та невістками. За кілька тижнів загинув і сам Юрій. Колись він дав новгородцям свого шурина, і тоді обійшлося без битви."
+            "Того ж 1238 року на Суздальську землю прийшов хан Батий. У Владимирі, місті Юрія, жила Михайлова сестра. Вона загинула в церкві, яку підпалили нападники, разом із малою дочкою та невістками. За кілька тижнів загинув і сам Юрій. Колись він дав новгородцям свого шурина, і тоді обійшлося без битви."
           ],
-          "evidence": "<strong>39. <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 393, текст і примітка 6; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=63\">Жарких</a>, с. 63.</strong> Примітка Махновця: «напасники спалили її десятилітню дочку Федору і трьох невісток». Місто взяли 7 лютого, Юрія вбили 4 березня. Жарких: «Вся родина – батько, мати, сини і дочка – загинула в 1238 році від рук татар»."
+          "evidence": "<strong>39. <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 393–394, текст і примітка 6; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=63\">Жарких</a>, с. 63.</strong> Примітка Махновця: «напасники спалили її десятилітню дочку Федору і трьох невісток». За <a href=\"http://litopys.org.ua/lavrlet/lavr25.htm\">Лаврентіївським літописом</a> (стовпець 451), Федора народилася у вересні 1228 року. Місто взяли 7 лютого, Юрія вбили 4 березня. Жарких: «Вся родина – батько, мати, сини і дочка – загинула в 1238 році від рук татар»."
         },
         {
           "n": 40,
@@ -843,7 +849,7 @@
         {
           "n": 77,
           "text": [
-            "Данило випив і повернувся живий. «О, лихіша лиха честь татарськая!» — журиться його літописець. І відразу згадує Михайла, який «не поклонився кущу». Так двоє молодих князів із київської ради ще раз опинилися поруч. Хто з них їздив до хана перший, історики не дійшли згоди."
+            "Данило випив і повернувся живий. «О, лихіша лиха честь татарськая!» — журиться його літописець. Далі він нагадує, що великого князя Ярослава татари отруїли, а Михайла, який «не поклонився кущу», закололи. Так двоє молодих князів із київської ради ще раз опинилися поруч. Хто з них їздив до хана перший, історики не дійшли згоди."
           ],
           "evidence": "<strong>77. † <a href=\"http://litopys.org.ua/litop/lit24.htm\">Махновець</a>, с. 405–406; <a href=\"http://litopys.org.ua/hrushrus/iur30104.htm\">Грушевський</a>, т. III, розд. I; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=107\">Жарких</a>, с. 107.</strong> «Михайла [Всеволодовича], князя чернігівського, який не поклонився кущу, із його боярином Федором вони ножем закололи». Грушевський: Данило «26/X 1245 він уже виїхав у сю путь», а «Михайло їздив туди вже по Данилї». Жарких: Данило був там «через 3 – 4 місяці після загибелі Михайла»."
         },
@@ -855,7 +861,7 @@
               "word": 51,
               "label": "легенда"
             },
-            ", а не запис. Тут біля князя стоїть онук. «Пане отче, вчини волю цареву», — плаче Борис. Бояри обіцяють узяти покуту на себе. А Федір мовчить і боїться. Ану ж князь згадає, як його любить дружина, як горнуться діти, і послухає їх?"
+            ", а не запис. Тут біля князя стоїть онук. «Пане отче, вчини волю цареву», — плаче Борис. Борисові бояри обіцяють узяти покуту на себе. А Федір боїться. Ану ж князь згадає, як його любить дружина, як горнуться діти, і послухає їх?"
           ],
           "evidence": "<strong>78. ‡ <a href=\"http://litopys.org.ua/novglet/novg25.htm\">Новгородський літопис</a>, с. 301, переклад наш; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=111\">Жарких</a>, с. 111.</strong> «Тогда глагола Михаилу Борисъ, князь ростовьскыи, с плачемь многымъ: «господине отче, створи волю цесареву»»; «вси за тя приимемъ опитимью»; «егда како ослабЂеть Михаилъ молениемъ сих, помянувъ любовъ женьскую и дЂтеи ласканиа». Жарких вважає, що оповідь склали не раніше кінця XIII століття."
         },
@@ -1260,7 +1266,7 @@
     },
     {
       "paragraph": 3,
-      "date": "Весна 1230",
+      "date": "1230",
       "event": "Постриги Ростислава в новгородській Софії.",
       "link": "Кому випав жереб ↗"
     },
@@ -1401,7 +1407,7 @@
     "list": [
       "<strong>Святослав Всеволодович</strong> — дід, київський князь.",
       "<strong>Всеволод Чермний</strong> — батько.",
-      "<strong>Марія</strong> — мати, дочка краківського князя Казимира Справедливого.",
+      "<strong>Мати</strong> — дочка краківського князя Казимира Справедливого. Пізніші джерела звуть її Марією або Анастасією.",
       "<strong>Конрад</strong> — вуй, князь мазовецький. До нього Михайло двічі тікав.",
       "<strong>Мстислав Святославич</strong> — дядько, князь чернігівський. Загинув після битви на Калці.",
       "<strong>Сестра</strong> — дружина Юрія Всеволодовича. Загинула 1238 року.",
@@ -1449,7 +1455,7 @@
       "id": "ev0",
       "title": "Джерела",
       "body": [
-        "<ul>\n<li>«Літопис руський», переклад Леоніда Махновця, Київ, «Дніпро», 1989. Галицько-Волинський літопис: <a href=\"http://litopys.org.ua/litop/lit23.htm\">1224–1244</a>, <a href=\"http://litopys.org.ua/litop/lit24.htm\">1245–1260</a>, <a href=\"http://litopys.org.ua/litop/lit33.htm\">географічний покажчик</a>.</li>\n<li>Новгородський перший літопис мовою оригіналу: <a href=\"http://litopys.org.ua/novglet/novg06.htm\">с. 58–71</a>, <a href=\"http://litopys.org.ua/novglet/novg07.htm\">с. 71–80</a>. Житіє Михайла й Федора — у молодшому ізводі, <a href=\"http://litopys.org.ua/novglet/novg25.htm\">с. 298–303</a>.</li>\n<li>Лаврентіївський літопис мовою оригіналу: стовпці <a href=\"http://litopys.org.ua/lavrlet/lavr25.htm\">441–451</a>, <a href=\"http://litopys.org.ua/lavrlet/lavr26.htm\">451–460</a>, <a href=\"http://litopys.org.ua/lavrlet/lavr27.htm\">460–472</a>. У розповіді він «суздальський».</li>\n<li>Джованні да П’ян дель Карпіне (Плано Карпіні), <a href=\"https://archive.org/details/textsversionsofj00hakluoft\">«Історія монгалів»</a>, латинський текст у виданні Чарлза Реймонда Бізлі, Лондон, 1903.</li>\n<li>Михайло Грушевський, «Історія України-Руси»: т. III, розд. I, <a href=\"http://litopys.org.ua/hrushrus/iur30103.htm\">про боротьбу князів</a> і <a href=\"http://litopys.org.ua/hrushrus/iur30104.htm\">про поїздки до Батия</a>; <a href=\"http://litopys.org.ua/hrushrus/iur20402.htm\">т. II, розд. IV</a>. У цитатах збережено його правопис.</li>\n<li>Гліб Івакін, «Історичний розвиток Києва XIII – середини XVI ст.», Київ, 1996, с. 49–51.</li>\n<li>Леонтій Войтович, «Князівські династії Східної Європи», Львів, 2000, розд. <a href=\"http://litopys.org.ua/dynasty/dyn29.htm\">3.7</a> і <a href=\"http://litopys.org.ua/dynasty/dyn30.htm\">3.8</a>.</li>\n<li>Микола Жарких, <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf\">«Чернігів і татари: 1198–1278 рр.»</a>, Київ, 2022. Автор — незалежний дослідник, книжка не проходила академічного рецензування.</li>\n<li>Станіслав Келембет. Його статей ми не бачили. Думки подано за <a href=\"https://m-zharkikh.name/uk/History/Monographs/ChernigivTatars/SciBackground/Historiography/Kelembet.html\">розбором Жарких</a>, який із ним сперечається.</li>\n<li>Петро Білоус, <a href=\"https://intranet.vspu.edu.ua/ukrlit/index.php/journal/article/download/12/12\">«Житіє і смерть князя Михайла Чернігівського у давній українській літературі»</a>, 2023, с. 17–26.</li>\n<li>Олександр Головко, <a href=\"https://history.org.ua/JournALL/journal/2004/6/3.pdf\">«Держава Романовичів та Золота Орда»</a>, «Український історичний журнал», 2004, № 6.</li>\n<li>«Енциклопедія історії України»: <a href=\"https://history.org.ua/?termin=Rostyslav_My\">Котляр і Плахонін, «Ростислав Михайлович»</a>; <a href=\"https://history.org.ua/?termin=Petro_A\">Вілкул, «Петро Акерович»</a>.</li>\n<li><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CM%5CY%5CMykhailoVsevolodovych.htm\">«Енциклопедія України»</a> (англійською), стаття про Михайла.</li>\n<li>Наталя Яковенко, <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&amp;I21DBN=ELIB&amp;P21DBN=ELIB&amp;Image_file_name=book/0017259.pdf&amp;IMAGE_FILE_DOWNLOAD=0#page=107\">«Нарис історії середньовічної та ранньомодерної України»</a>, Київ, 2006, с. 105.</li>\n<li>Заповідник «Чернігів стародавній», <a href=\"https://oldchernihiv.com/spaso-preobrazhenskiy-sobor/\">сторінка Спаського собору</a>.</li>\n<li>Двадцяте вересня в <a href=\"https://www.pomisna.info/wp-content/uploads/2026/02/kalendar_2026.pdf#page=62\">календарі Православної церкви України</a> і в <a href=\"https://synod.ugcc.ua/data/misyatseslov-ukraynskoy-greko-katolytskoy-tserkvy-13268/\">Місяцеслові Української греко-католицької церкви</a>.</li>\n</ul>",
+        "<ul>\n<li>«Літопис руський», переклад Леоніда Махновця, Київ, «Дніпро», 1989. Галицько-Волинський літопис: <a href=\"http://litopys.org.ua/litop/lit23.htm\">1224–1244</a>, <a href=\"http://litopys.org.ua/litop/lit24.htm\">1245–1260</a>, <a href=\"http://litopys.org.ua/litop/lit33.htm\">географічний покажчик</a>.</li>\n<li>Новгородський перший літопис мовою оригіналу: <a href=\"http://litopys.org.ua/novglet/novg06.htm\">с. 58–71</a>, <a href=\"http://litopys.org.ua/novglet/novg07.htm\">с. 71–80</a>. Житіє Михайла й Федора — у молодшому ізводі, <a href=\"http://litopys.org.ua/novglet/novg25.htm\">с. 298–303</a>.</li>\n<li>Лаврентіївський літопис мовою оригіналу: стовпці <a href=\"http://litopys.org.ua/lavrlet/lavr25.htm\">441–451</a>, <a href=\"http://litopys.org.ua/lavrlet/lavr26.htm\">451–460</a>, <a href=\"http://litopys.org.ua/lavrlet/lavr27.htm\">460–472</a>. У розповіді він «суздальський».</li>\n<li>Джованні да П’ян дель Карпіне (Плано Карпіні), <a href=\"https://archive.org/details/textsversionsofj00hakluoft\">«Історія монгалів»</a>, латинський текст у виданні Чарлза Реймонда Бізлі, Лондон, 1903.</li>\n<li>Михайло Грушевський, «Історія України-Руси»: т. III, розд. I, <a href=\"http://litopys.org.ua/hrushrus/iur30103.htm\">про боротьбу князів</a> і <a href=\"http://litopys.org.ua/hrushrus/iur30104.htm\">про поїздки до Батия</a>; <a href=\"http://litopys.org.ua/hrushrus/iur20402.htm\">т. II, розд. IV</a>. У цитатах збережено його правопис.</li>\n<li>Гліб Івакін, «Історичний розвиток Києва XIII – середини XVI ст.», Київ, 1996, с. 49–51.</li>\n<li>Леонтій Войтович, «Князівські династії Східної Європи», Львів, 2000, розд. <a href=\"http://litopys.org.ua/dynasty/dyn29.htm\">3.7</a> і <a href=\"http://litopys.org.ua/dynasty/dyn30.htm\">3.8</a>.</li>\n<li>Микола Жарких, <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf\">«Чернігів і татари: 1198–1278 рр.»</a>, Київ, 2022. Автор — незалежний дослідник, книжка не проходила академічного рецензування.</li>\n<li>Станіслав Келембет. Думки подано за <a href=\"https://m-zharkikh.name/uk/History/Monographs/ChernigivTatars/SciBackground/Historiography/Kelembet.html\">розбором Жарких</a>, який із ним сперечається.</li>\n<li>Петро Білоус, <a href=\"https://intranet.vspu.edu.ua/ukrlit/index.php/journal/article/download/12/12\">«Житіє і смерть князя Михайла Чернігівського у давній українській літературі»</a>, 2023, с. 17–26.</li>\n<li>Олександр Головко, <a href=\"https://history.org.ua/JournALL/journal/2004/6/3.pdf\">«Держава Романовичів та Золота Орда»</a>, «Український історичний журнал», 2004, № 6.</li>\n<li>«Енциклопедія історії України»: <a href=\"https://history.org.ua/?termin=Rostyslav_My\">Котляр і Плахонін, «Ростислав Михайлович»</a>; <a href=\"https://history.org.ua/?termin=Petro_A\">Вілкул, «Петро Акерович»</a>.</li>\n<li><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CM%5CY%5CMykhailoVsevolodovych.htm\">«Енциклопедія України»</a> (англійською), стаття про Михайла.</li>\n<li>Наталя Яковенко, <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&amp;I21DBN=ELIB&amp;P21DBN=ELIB&amp;Image_file_name=book/0017259.pdf&amp;IMAGE_FILE_DOWNLOAD=0#page=107\">«Нарис історії середньовічної та ранньомодерної України»</a>, Київ, 2006, с. 105.</li>\n<li>Заповідник «Чернігів стародавній», <a href=\"https://oldchernihiv.com/spaso-preobrazhenskiy-sobor/\">сторінка Спаського собору</a>.</li>\n<li>Двадцяте вересня в <a href=\"https://www.pomisna.info/wp-content/uploads/2026/02/kalendar_2026.pdf#page=62\">календарі Православної церкви України</a> і в <a href=\"https://synod.ugcc.ua/data/misyatseslov-ukraynskoy-greko-katolytskoy-tserkvy-13268/\">Місяцеслові Української греко-католицької церкви</a>.</li>\n</ul>",
         "<p>Русь у цій розповіді — держава з осередком у Києві, Київська Русь. Давні уривки в примітках написано давньоруською мовою. Слово «руська» тут стосується Київської Русі, а не сучасної Росії.</p>"
       ]
     },
@@ -1457,13 +1463,13 @@
       "id": "accounts",
       "title": "Де розходяться свідчення",
       "body": [
-        "<p><strong>Хто сів у Києві 1235 року.</strong> За новгородським літописом, Ізяслав, а Михайло — у Галичі. «Енциклопедія України» пише, що Михайло здобув Київ 1236 року. Ми йдемо за літописом, бо він ближчий до подій. Коли Михайло перейшов до Києва 1238 року, теж кажуть по-різному. На берегах перекладу стоїть березень, у Жарких — липень чи серпень.</p>",
+        "<p><strong>Хто сів у Києві 1235 року.</strong> За новгородським літописом, Ізяслав, а Михайло — у Галичі. «Енциклопедія України» пише, що Михайло здобув Київ 1236 року. У розповіді — за літописом, бо він ближчий до подій. Коли Михайло перейшов до Києва 1238 року, теж кажуть по-різному. На берегах перекладу стоїть березень, у Жарких — липень чи серпень.</p>",
         "<p><strong>Хто тримав Чернігів.</strong> Келембет припускає, що Михайло віддав місто Мстиславові Глібовичу ще 1235 року. Войтович вважає, що Чернігів був далі за Михайлом, а Мстислав 1239 року тільки прийшов на поміч.</p>",
         "<p><strong>Який Ярослав захопив княгиню.</strong> Махновець називає луцького князя Ярослава Інгваревича. Мартін Дімнік певен, що це Ярослав Всеволодович Суздальський, той самий, що сварився з Михайлом за Волок. Жарких не вірить у такий далекий похід і думає, що два літописи говорять про два різні Кам’янці.</p>",
-        "<p><strong>Де була Середа.</strong> Літопис каже: місто німецьке, у Воротславській землі, тобто на землі Вроцлава. Це пасує до теперішнього міста Środa Śląska, і так його визначає Жарких. У покажчику до перекладу Махновця Середу ототожнено із Серадзом над Вартою. Ми йдемо за словами літопису.</p>",
+        "<p><strong>Де була Середа.</strong> Літопис каже: місто німецьке, у Воротславській землі, тобто на землі Вроцлава. Це пасує до теперішнього міста Środa Śląska, і так його визначає Жарких. У покажчику до перекладу Махновця Середу ототожнено із Серадзом над Вартою. У розповіді — слова літопису.</p>",
         "<p><strong>Коли він загинув.</strong> Найдавніший датований запис — у Лаврентіївському літописі, 20 вересня 1246 року. Войтович подає 30 вересня. У молодшому ізводі Новгородського літопису є і 18, і 20 вересня. У календарі Православної церкви України при цьому дні стоїть 1245 рік.</p>",
         "<p><strong>Як його вбили.</strong> За Карпіні, били п’ятою під серце, а тоді ножем відтяли голову. Обидва літописи кажуть, що його закололи, а галицький ще й згадує ніж. Житіє теж називає Домана, але в ньому Доман відтинає голову.</p>",
-        "<p><strong>Чи був у Ліоні його посланець.</strong> На соборі 1245 року виступав руський архієпископ Петро. Стефан Томашівський бачив у ньому Петра Акеровича, Михайлову людину. Олексій Толочко пов’язує його з Ярославом Всеволодовичем. Яковенко згадує ще одну думку — посланець Данила.</p>"
+        "<p><strong>Чи був у Ліоні його посланець.</strong> На соборі 1245 року виступав руський архієпископ Петро. Степан Томашівський бачив у ньому Петра Акеровича, Михайлову людину. Олексій Толочко пов’язує його з Ярославом Всеволодовичем. Яковенко згадує ще одну думку — посланець Данила.</p>"
       ]
     },
     {
@@ -1475,7 +1481,7 @@
       "id": "ev2",
       "title": "До хронології",
       "body": [
-        "<table>\n<thead>\n<tr>\n<th>Коли</th>\n<th>Джерело</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1229</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 68.</td>\n</tr>\n<tr>\n<td>Весна 1230</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 69.</td>\n</tr>\n<tr>\n<td>Грудень 1230</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 70.</td>\n</tr>\n<tr>\n<td>Зима 1224–1225</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64.</td>\n</tr>\n<tr>\n<td>1225</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64.</td>\n</tr>\n<tr>\n<td>Весна 1223</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 379. У літописі це 1224 рік.</td>\n</tr>\n<tr>\n<td>31 травня 1223</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 63; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 381. День — за приміткою Махновця, с. 393.</td>\n</tr>\n<tr>\n<td>1227 або 1228</td>\n<td><a href=\"http://litopys.org.ua/lavrlet/lavr25.htm\">Лаврентіївський літопис</a>, стовпець 450; <a href=\"http://litopys.org.ua/dynasty/dyn30.htm\">Войтович</a>, розд. 3.8; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=62\">Жарких</a>, с. 62.</td>\n</tr>\n<tr>\n<td>1230</td>\n<td><a href=\"http://litopys.org.ua/lavrlet/lavr26.htm\">Лаврентіївський літопис</a>, стовпці 455, 456.</td>\n</tr>\n<tr>\n<td>Весна 1231</td>\n<td><a href=\"http://litopys.org.ua/lavrlet/lavr26.htm\">Лаврентіївський літопис</a>, стовпець 457.</td>\n</tr>\n<tr>\n<td>1228</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 384–385.</td>\n</tr>\n<tr>\n<td>1235</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 391; <a href=\"http://litopys.org.ua/novglet/novg07.htm\">Новгородський літопис</a>, с. 74.</td>\n</tr>\n<tr>\n<td>1237</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 392.</td>\n</tr>\n<tr>\n<td>1238</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 392; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=81\">Жарких</a>, с. 81.</td>\n</tr>\n<tr>\n<td>1238</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 392–393.</td>\n</tr>\n<tr>\n<td>Лютий — березень 1238</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 393, примітка 6.</td>\n</tr>\n<tr>\n<td>Осінь 1239</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 394; <a href=\"http://litopys.org.ua/lavrlet/lavr27.htm\">Лаврентіївський літопис</a>, стовпець 469. На берегах перекладу 18 жовтня.</td>\n</tr>\n<tr>\n<td>1239–1240</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 395. Роки на берегах перекладу.</td>\n</tr>\n<tr>\n<td>Грудень 1240</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 395–397.</td>\n</tr>\n<tr>\n<td>Весна 1241</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 398.</td>\n</tr>\n<tr>\n<td>Осінь 1241</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 399.</td>\n</tr>\n<tr>\n<td>1243</td>\n<td><a href=\"http://litopys.org.ua/litop/lit24.htm\">Махновець</a>, с. 401, примітка 1.</td>\n</tr>\n<tr>\n<td>17 серпня 1245</td>\n<td><a href=\"http://litopys.org.ua/litop/lit24.htm\">Махновець</a>, с. 402; <a href=\"https://history.org.ua/?termin=Rostyslav_My\">Котляр і Плахонін, «Ростислав Михайлович»</a>.</td>\n</tr>\n<tr>\n<td>20 вересня 1246</td>\n<td><a href=\"http://litopys.org.ua/lavrlet/lavr27.htm\">Лаврентіївський літопис</a>, стовпець 471; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=110\">Жарких</a>, с. 110. <a href=\"http://litopys.org.ua/dynasty/dyn29.htm\">Войтович</a>, розд. 3.7 подає 30 вересня.</td>\n</tr>\n</tbody>\n</table>"
+        "<table>\n<thead>\n<tr>\n<th>Коли</th>\n<th>Джерело</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1229</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 68.</td>\n</tr>\n<tr>\n<td>1230</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 69.</td>\n</tr>\n<tr>\n<td>Грудень 1230</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 70.</td>\n</tr>\n<tr>\n<td>Зима 1224–1225</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64.</td>\n</tr>\n<tr>\n<td>1225</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64.</td>\n</tr>\n<tr>\n<td>Весна 1223</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 379. У літописі це 1224 рік.</td>\n</tr>\n<tr>\n<td>31 травня 1223</td>\n<td><a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 63; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 381.</td>\n</tr>\n<tr>\n<td>1227 або 1228</td>\n<td><a href=\"http://litopys.org.ua/lavrlet/lavr25.htm\">Лаврентіївський літопис</a>, стовпець 450; <a href=\"http://litopys.org.ua/dynasty/dyn30.htm\">Войтович</a>, розд. 3.8; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=62\">Жарких</a>, с. 62.</td>\n</tr>\n<tr>\n<td>1230</td>\n<td><a href=\"http://litopys.org.ua/lavrlet/lavr26.htm\">Лаврентіївський літопис</a>, стовпці 455, 456.</td>\n</tr>\n<tr>\n<td>Весна 1231</td>\n<td><a href=\"http://litopys.org.ua/lavrlet/lavr26.htm\">Лаврентіївський літопис</a>, стовпець 457.</td>\n</tr>\n<tr>\n<td>1228</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 384–385.</td>\n</tr>\n<tr>\n<td>1235</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 391; <a href=\"http://litopys.org.ua/novglet/novg07.htm\">Новгородський літопис</a>, с. 74.</td>\n</tr>\n<tr>\n<td>1237</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 392.</td>\n</tr>\n<tr>\n<td>1238</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 392; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=81\">Жарких</a>, с. 81.</td>\n</tr>\n<tr>\n<td>1238</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 392–393.</td>\n</tr>\n<tr>\n<td>Лютий — березень 1238</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 393–394, примітки 5 і 6.</td>\n</tr>\n<tr>\n<td>Осінь 1239</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 394; <a href=\"http://litopys.org.ua/lavrlet/lavr27.htm\">Лаврентіївський літопис</a>, стовпець 469. На берегах перекладу 18 жовтня.</td>\n</tr>\n<tr>\n<td>1239–1240</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 395. Роки на берегах перекладу.</td>\n</tr>\n<tr>\n<td>Грудень 1240</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 395–397.</td>\n</tr>\n<tr>\n<td>Весна 1241</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 398.</td>\n</tr>\n<tr>\n<td>Осінь 1241</td>\n<td><a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 399.</td>\n</tr>\n<tr>\n<td>1243</td>\n<td><a href=\"http://litopys.org.ua/litop/lit24.htm\">Махновець</a>, с. 401, примітка 1.</td>\n</tr>\n<tr>\n<td>17 серпня 1245</td>\n<td><a href=\"http://litopys.org.ua/litop/lit24.htm\">Махновець</a>, с. 403–404; <a href=\"https://history.org.ua/?termin=Rostyslav_My\">Котляр і Плахонін, «Ростислав Михайлович»</a>.</td>\n</tr>\n<tr>\n<td>20 вересня 1246</td>\n<td><a href=\"http://litopys.org.ua/lavrlet/lavr27.htm\">Лаврентіївський літопис</a>, стовпець 471; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=110\">Жарких</a>, с. 110. <a href=\"http://litopys.org.ua/dynasty/dyn29.htm\">Войтович</a>, розд. 3.7 подає 30 вересня.</td>\n</tr>\n</tbody>\n</table>"
       ]
     },
     {
@@ -1483,7 +1489,7 @@
       "title": "До рідних і близьких",
       "body": [
         "<p><strong>Батьки, дід, дядько і вуй.</strong> <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=50\">Жарких</a>, с. 50, 61, 62; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 395. Абзаци 14, 17 і 34.</p>",
-        "<p><strong>Сестра.</strong> <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=63\">Жарких</a>, с. 63; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 393, примітка 6. Абзаци 10 і 39.</p>",
+        "<p><strong>Сестра.</strong> <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=63\">Жарких</a>, с. 63; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 394, примітка 6. Абзаци 10 і 39.</p>",
         "<p><strong>Дружина.</strong> <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 395; <a href=\"http://litopys.org.ua/dynasty/dyn29.htm\">Войтович</a>, розд. 3.7; <a href=\"https://history.org.ua/?termin=Rostyslav_My\">Котляр і Плахонін, «Ростислав Михайлович»</a>. Абзаци 45–47. Жарких вважає її «хіба що єдинокровною» сестрою Данила (<a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=63\">Жарких</a>, с. 63).</p>",
         "<p><strong>Діти й онуки.</strong> <a href=\"http://litopys.org.ua/lavrlet/lavr25.htm\">Лаврентіївський літопис</a>, стовпці 450, 471; <a href=\"http://litopys.org.ua/dynasty/dyn30.htm\">Войтович</a>, розд. 3.8; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=63\">Жарких</a>, с. 63, 334, 446, 447. Абзаци 19, 54 і 80. Про Феодулію Жарких пише: «пізня вигадка» (<a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=294\">Жарких</a>, с. 294).</p>"
       ]
@@ -1501,7 +1507,7 @@
       "body": [
         "<p><strong>Карта.</strong> Точки поставлено за координатами сучасних міст. Давній Галич стояв на місці теперішнього села Крилоса.</p>",
         "<p><strong>Приблизне місце.</strong> Давню Бакоту затопило водосховище, тож точка показує берег поруч.</p>",
-        "<p><strong>Чого на карті немає.</strong> Де стояв Данилів Кам’янець, на якому острові жив Михайло і де була Батиєва ставка у вересні 1246 року, невідомо. Угадувати ми не стали.</p>",
+        "<p><strong>Чого на карті немає.</strong> Де стояв Данилів Кам’янець, на якому острові жив Михайло і де була Батиєва ставка у вересні 1246 року, невідомо.</p>",
         "<p><strong>Місця сьогодні.</strong> <a href=\"https://oldchernihiv.com/\">«Чернігів стародавній»</a>; <a href=\"https://st-sophia.org.ua/\">«Софія Київська»</a>; <a href=\"https://davniyhalych.com.ua/\">«Давній Галич»</a>.</p>"
       ]
     },
@@ -1509,7 +1515,7 @@
       "id": "ev6",
       "title": "До свідчень і нерозв’язаних питань",
       "body": [
-        "<p><strong>Звідки ми це знаємо.</strong> <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64–74; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 379–406; <a href=\"http://litopys.org.ua/lavrlet/lavr25.htm\">Лаврентіївський літопис</a>, стовпці 448–471; <a href=\"https://archive.org/details/textsversionsofj00hakluoft\">Карпіні</a>, с. 47–48; <a href=\"http://litopys.org.ua/novglet/novg25.htm\">Новгородський літопис</a>, с. 298–303; <a href=\"https://intranet.vspu.edu.ua/ukrlit/index.php/journal/article/download/12/12\">Білоус</a>, с. 22; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=107\">Жарких</a>, с. 107, 111. Що про смерть розповів Борис, — припущення з добірки джерел.</p>",
+        "<p><strong>Звідки ми це знаємо.</strong> <a href=\"http://litopys.org.ua/novglet/novg06.htm\">Новгородський літопис</a>, с. 64–74; <a href=\"http://litopys.org.ua/litop/lit23.htm\">Махновець</a>, с. 379–406; <a href=\"http://litopys.org.ua/lavrlet/lavr25.htm\">Лаврентіївський літопис</a>, стовпці 448–471; <a href=\"https://archive.org/details/textsversionsofj00hakluoft\">Карпіні</a>, с. 47–48; <a href=\"http://litopys.org.ua/novglet/novg25.htm\">Новгородський літопис</a>, с. 298–303; <a href=\"https://intranet.vspu.edu.ua/ukrlit/index.php/journal/article/download/12/12\">Білоус</a>, с. 22; <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=107\">Жарких</a>, с. 107, 111. Що про смерть розповів Борис, — наше припущення.</p>",
         "<p><strong>Чого ми не знаємо.</strong> Абзаци 15, 17, 18, 31, 32, 44, 47, 54, 57, 65 і 73. <a href=\"https://ftp.spadok.org.ua/ukraine/history/tataromongoly/chernigiv-i-tatary-1198_1278.pdf#page=62\">Жарких</a>, с. 62, 110: «Про Михайла наші джерела мовчать аж до 1223 року»; «Їх могили невідомі».</p>"
       ]
     },
@@ -1540,11 +1546,10 @@
     },
     {
       "id": "credit",
-      "title": "Світлини, карта й автори",
+      "title": "Світлини й карта",
       "body": [
         "<p>Прижиттєвого портрета Михайла не знаємо. Зображення зменшено, від деяких узято частину.</p>",
-        "<p>Береги й річки на карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Це сучасні обриси, тільки без водосховищ. У XIII столітті русла були трохи інші.</p>",
-        "<p>Першу повну версію цієї розповіді написала модель GPT-6.3 Astra. Доповнила й відредагувала її модель Claude Opus 5.6.</p>"
+        "<p>Береги й річки на карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Це сучасні обриси, тільки без водосховищ. У XIII столітті русла були трохи інші.</p>"
       ]
     }
   ],
