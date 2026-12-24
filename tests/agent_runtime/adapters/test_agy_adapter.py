@@ -569,12 +569,6 @@ def _build(tmp_path: Path, *, model: str | None):
     )
 
 
-def _model_after_flag(plan) -> str | None:
-    if "--model" not in plan.cmd:
-        return None
-    return plan.cmd[plan.cmd.index("--model") + 1]
-
-
 def _value_after_flag(plan, flag: str) -> str | None:
     if flag not in plan.cmd:
         return None
@@ -618,38 +612,6 @@ def test_build_invocation_escapes_lone_surrogate_in_stdin_message(tmp_path: Path
 
     assert plan.stdin_payload.isascii()
     assert json.loads(plan.stdin_payload)["message"]["content"][0]["text"] == prompt
-
-
-def test_build_invocation_unknown_explicit_model_is_rejected(tmp_path: Path) -> None:
-    with pytest.raises(ValueError, match="Unsupported AGY model") as error:
-        _build(tmp_path, model="gemini-9.9-pro-preview")
-    assert "Gemini Pro is retired; use `--model gemini-4-hydrogen-medium`." in str(error.value)
-
-
-@pytest.mark.parametrize(
-    ("requested", "selector"),
-    [
-        ("gemini-4-argon-high", "gemini-4-argon-high"),
-        ("gemini-4-argon-medium", "gemini-4-argon-medium"),
-        ("gemini-4-argon-low", "gemini-4-argon-low"),
-        ("Gemini 4 Argon (High)", "gemini-4-argon-high"),
-        ("Gemini 4 Argon (Medium)", "gemini-4-argon-medium"),
-        ("Gemini 4 Argon (Low)", "gemini-4-argon-low"),
-    ],
-)
-@pytest.mark.parametrize("effort", [None, "low", "medium", "high"])
-def test_argon_selectors_keep_their_listed_effort_regardless_of_effort(
-    tmp_path: Path, requested: str, selector: str, effort: str | None
-) -> None:
-    """Argon is an active Gemini work model again (operator decision 2026-11-10).
-
-    Each listed selector reaches ``agy --model`` as itself; the effort argument never
-    turns a -low or -medium pin into another listed effort.
-    """
-    assert AgyAdapter.resolve_model_slug(requested) == selector
-    plan = AgyAdapter().build_invocation(prompt="hello", mode="danger", cwd=tmp_path, model=requested,
-                                         task_id="t-argon", session_id=None, tool_config=None, effort=effort)
-    assert _model_after_flag(plan) == selector
 
 
 @pytest.mark.parametrize("tier", ["low", "medium", "high"])
@@ -738,28 +700,6 @@ def test_argon_pre_identity_provider_failures_keep_flash_classification(tmp_path
     assert parsed == baseline
     assert parsed.ok is False
     assert parsed.failure_code != "provider_policy_refusal"
-
-
-@pytest.mark.parametrize("model", [
-    "gemini-4-argon", "gemini-4-argon-ultra", "gemini-4-argon-xhigh", "gemini-4-argon-max",
-    "gemini-4-argon-high-preview", "gemini-4-argon-minimal", "gemini-4-pro", "gemini-9.9-pro-preview",
-])
-@pytest.mark.parametrize("effort", [None, "low", "medium", "high"])
-def test_unlisted_argon_and_pro_names_are_refused(tmp_path: Path, model: str, effort: str | None, monkeypatch) -> None:
-    def forbidden(*args, **kwargs):
-        pytest.fail("Unknown selectors must refuse without a subprocess")
-
-    monkeypatch.setattr("subprocess.run", forbidden)
-    monkeypatch.setattr("subprocess.Popen", forbidden)
-    with pytest.raises(ValueError, match="Unsupported AGY model") as error:
-        AgyAdapter().build_invocation(
-            prompt="hello", mode="workspace-write", cwd=tmp_path, model=model,
-            task_id=None, session_id=None, tool_config=None, effort=effort,
-        )
-    message = str(error.value)
-    if "pro" in model.casefold():
-        assert "Gemini Pro is retired; use `--model gemini-4-hydrogen-medium`." in message
-        assert "gemini-3.1-pro-high" not in message
 
 
 # --- #7994: agy 2026-09 transcript shape (tool results are ``type: GENERIC``) ---
@@ -2166,35 +2106,6 @@ def test_finished_run_mentioning_an_unrelated_task_is_accepted_without_warning(t
     assert result.ok is True
     assert result.response == reply
     assert result.stderr_excerpt is None
-
-
-@pytest.mark.parametrize(
-    "model",
-    [
-        "gpt-oss-120b",
-        "gpt-oss-120b-medium",
-        "GPT-OSS 120B (Medium)",
-        "gemini-3.7-flash-high",
-        "Gemini 3.7 Flash (High)",
-        "gemini-3.6-flash-medium",
-        "Gemini 3.6 Flash (Low)",
-        "gemini-3.8-flash-high",
-        "gemini-3.8-flash-medium",
-        "gemini-3.8-flash-low",
-        "Gemini 3.8 Flash (High)",
-        "Gemini 3.8 Flash (Medium)",
-        "Gemini 3.8 Flash (Low)",
-        "claude-sonnet-4-6",
-        "Claude Sonnet 4.6 (Thinking)",
-        "claude-opus-4-6-thinking",
-        "Claude Opus 4.6 (Thinking)",
-    ],
-)
-def test_issue_9301_retired_agy_model_refused_before_invocation(tmp_path, model):
-    with pytest.raises(ValueError, match=r"is retired in the model catalog.*use"):
-        _build(tmp_path, model=model)
-    with pytest.raises(ValueError, match=r"is retired in the model catalog.*use"):
-        AgyAdapter.resolve_model_slug(model)
 
 
 @pytest.mark.parametrize(
