@@ -36,7 +36,7 @@ const parts = (story: Story) => {
             {group.stories.map((story) => {
               const [before, word, after] = parts(story);
               return (
-                <li data-from={story.from} data-to={story.to} data-era={eraOf(story).name} data-places={story.places.join('|')}>
+                <li data-from={story.from} data-to={story.to} data-era={eraOf(story).id}>
                   <a href={story.href}>{before}<b>{word}</b>{after}</a> <span>{[story.years, ...mainPlaces(story)].join(' · ')}</span>
                   {otherPlaces(story).length > 0 && <small>{['', ...otherPlaces(story)].join(' · ')}</small>}
                 </li>
@@ -58,11 +58,18 @@ const parts = (story: Story) => {
       .toLocaleLowerCase('uk')
       .replaceAll('\u0301', '')
       .replace(/['ʼ`‘]/g, '’');
+  const eras = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.rail a')].map((link) => [
+      link.hash.slice(1),
+      plain(link.querySelector('b')!.textContent!),
+    ]),
+  );
+  // A row reads: name, years, places. The search takes the places from there.
   const rows = [...finder.querySelectorAll<HTMLElement>('li')].map((row) => ({
     row,
     title: plain(row.querySelector('a')!.textContent!),
-    era: plain(row.dataset.era!),
-    places: row.dataset.places!.split('|').filter(Boolean),
+    era: eras.get(row.dataset.era!)!,
+    places: row.textContent!.trim().split(' · ').slice(1),
     from: Number(row.dataset.from),
     to: Number(row.dataset.to),
   }));

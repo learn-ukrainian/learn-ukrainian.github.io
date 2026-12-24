@@ -1,20 +1,32 @@
 // Test-only Astro project with the entrance at its full future size. Nothing
 // under src/pages imports this module, and its output goes to a temporary directory.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
-const TOWNS =
-  'Київ Львів Харків Галич Чернігів Полтава Одеса Батурин Чигирин Острог Луцьк Холм Канів Дрогобич Чернівці Бахчисарай Ужгород Прага Відень Париж'.split(
-    ' ',
-  );
 const LINE = 'Пробний рядок: тут стоятиме одне речення з самої розповіді, приблизно такої довжини.';
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const save = (path, value) => writeFileSync(path, JSON.stringify(value));
-const towns = (i) => [TOWNS[(i * 7) % 20], TOWNS[(i * 11 + 3) % 20], TOWNS[(i * 3 + 5) % 20]];
+/** The places of the finished lives, one list for each, so the test lives carry as many. */
+const LISTS = readdirSync('src/data/bio/entries').map((slug) => [
+  ...new Set(json(join('src/data/bio/entries', slug, 'entry.json')).stops.map(({ town }) => town)),
+]);
+const towns = (i) => {
+  const list = LISTS[i % LISTS.length];
+  const first = Math.floor(i / LISTS.length) % list.length;
+  return [...list.slice(first), ...list.slice(0, first)];
+};
 const news = { published: '2026-01-01T00:00:00Z', en_title: 'Test', uk: LINE, en: 'Test line.' };
 /** Keep `wanted` of the rows, spread evenly. */
 const spread = (rows, wanted) =>
@@ -89,7 +101,7 @@ export async function buildEntrance(lives = 410) {
         {
           number: 'I',
           title: 'Test',
-          paragraphs: [1, 2, 3].map((n) => ({ n, text: ['Test'], evidence: 'Test' })),
+          paragraphs: towns(i).map((_, at) => ({ n: at + 1, text: ['Test'], evidence: 'Test' })),
         },
       ],
       stops: towns(i).map((town, at) => ({
@@ -100,7 +112,13 @@ export async function buildEntrance(lives = 410) {
         map: 0,
         approx: false,
       })),
-      maps: ['<svg><g data-place="0"/><g data-place="1"/><g data-place="2"/></svg>'],
+      maps: [
+        '<svg>' +
+          towns(i)
+            .map((_, at) => `<g data-place="${at}"/>`)
+            .join('') +
+          '</svg>',
+      ],
       glossary: [{ word: 'Test', meaning: 'Test', source: 'Test' }],
       years: [{ date: '1', event: 'Test' }],
       family: { list: ['Test'] },

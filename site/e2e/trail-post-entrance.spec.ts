@@ -1,6 +1,7 @@
 // The entrance with 410 lives, built outside the site.
-import { readdirSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/hardened-browser.mjs';
@@ -22,20 +23,22 @@ test.afterAll(() => {
   if (root) rmSync(root, { recursive: true });
 });
 
-/** Serve the test build. Count the bytes a page asks for, fonts aside, and name its drawings. */
+/** Serve the test build. Name the drawings a page asks for and add up what the host sends, fonts aside. */
 async function serve(page: Page, baseURL: string | undefined) {
   const seen = { bytes: 0, drawings: [] as string[] };
   await page.route(
     (url) => url.origin === baseURL && files.has(url.pathname),
-    (route) => route.fulfill({ path: files.get(new URL(route.request().url()).pathname)! }),
+    (route) => {
+      const path = files.get(new URL(route.request().url()).pathname)!;
+      // The host sends pages, styles and drawings compressed.
+      if (path.endsWith('.webp')) seen.bytes += statSync(path).size;
+      else if (!/\.woff2?$/.test(path)) seen.bytes += gzipSync(readFileSync(path)).length;
+      return route.fulfill({ path });
+    },
   );
   page.on('request', (request) => {
     const drawing = new URL(request.url()).pathname.match(/((?:ERA|songbook)[^/]*)\.svg$/)?.[1];
     if (drawing) seen.drawings.push(drawing);
-  });
-  page.on('response', async (response) => {
-    if (!/\.woff2?$/.test(response.url()))
-      seen.bytes += (await response.body().catch(() => Buffer.alloc(0))).length;
   });
   return seen;
 }
@@ -53,7 +56,7 @@ for (const width of [390, 1440])
       const seen = await serve(page, baseURL);
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/bio/?theme=' + theme, { waitUntil: 'networkidle' });
-      expect.soft(seen.bytes).toBeLessThan(300 * 1024);
+      expect.soft(seen.bytes).toBeLessThan(60 * 1024);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       await expect(page.locator('section.era')).toHaveCount(12);
       await expect(page.locator('.finder li')).toHaveCount(410);
@@ -161,13 +164,25 @@ test.describe('without JavaScript', () => {
     const hrefs = await links.evaluateAll((all) => all.map((a) => a.getAttribute('href')));
     const lives = readdirSync(join(root, 'src/data/bio/entries'));
     expect(hrefs.sort()).toEqual(lives.map((slug) => '/bio/' + slug + '/').sort());
-    const rows = await page.locator('.finder li').evaluateAll((all) =>
-      (all as HTMLElement[]).map((row) => ({
-        places: row.dataset.places!.split('|').filter(Boolean),
-        read: row.innerText.split(' · ').slice(1),
-      })),
+    const read = new Map(
+      await page
+        .locator('.finder li')
+        .evaluateAll((all) =>
+          (all as HTMLElement[]).map(
+            (row) =>
+              [
+                row.querySelector('a')!.getAttribute('href')!.split('/')[2],
+                row.innerText.split(' · ').slice(1),
+              ] as const,
+          ),
+        ),
     );
-    expect(rows.some(({ places }) => places.length > 2)).toBe(true);
-    for (const { places, read } of rows) expect(read).toEqual(places);
+    for (const slug of lives) {
+      const { stops } = JSON.parse(
+        readFileSync(join(root, 'src/data/bio/entries', slug, 'entry.json'), 'utf8'),
+      ) as { stops: { town: string }[] };
+      const places = new Set(stops.flatMap(({ town }) => town.split(' · ')));
+      expect(new Set(read.get(slug)), slug).toEqual(places);
+    }
   });
 });
