@@ -1,6 +1,6 @@
 # Криштоф Косинський: what the second editor changed, and why
 
-GPT-6.3 Astra wrote the first text ([commit e8fc728](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/e8fc7284a95ddaef79f67fee72309934ba9c152d/plans/bio-drafts/kryshtof-kosynskyi/draft.md)). Claude Opus 5.6 edited it and built the page. The plan of ten chapters, their titles, the opening in Bila Tserkva and the return to the letter from Pykiv at the end are Astra's. The text now has 97 paragraphs, because spoken lines stand on their own.
+GPT-6.3 Astra wrote the first text ([commit e8fc728](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/e8fc7284a95ddaef79f67fee72309934ba9c152d/plans/bio-drafts/kryshtof-kosynskyi/draft.md)). Claude Opus 5.6 edited it and built the page. The plan of ten chapters, their titles (except the first), the opening in Bila Tserkva and the return to the letter from Pykiv at the end are Astra's. The text now has 97 paragraphs, because spoken lines stand on their own.
 
 `fact-check.md` and `scenes.md` are Astra's and keep the paragraph numbers of the first text. Each paragraph of the present text has its own note in `draft.md`, with excerpts from the [source pack](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/80c614dce2749b1f93ab7c14dd493c387d1eb7ad/plans/bio-drafts/kryshtof-kosynskyi-sources/sources.md) (claims are numbered there).
 
@@ -44,6 +44,7 @@ These lines now stand as speech: Kosynskyi from Pykiv (III), Yazlovetskyi's thre
 - The words of Vyshnevetskyi's letter were compared with the page image, and three spellings in the notes were corrected.
 - The relatives are a list, not a tree. The tree would have joined Kryshtof's unknown parents to Marusha's.
 - The castle in Bila Tserkva has no claim about its age.
+- Chapter I was «У п’ятницю». Many lessons print these words, so they could not mark a hidden life in the check for leaked drafts. It is now «П’ятниця в Білій Церкві».
 
 ## Language
 
