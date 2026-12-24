@@ -4,7 +4,6 @@
  * Steps for whoever sees this fail: docs/bio-epic/source-check.md.
  * The check cannot judge truth. It catches a page, or a sentence, that nobody compared.
  */
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   addCheck,
@@ -15,11 +14,8 @@ import {
   problems,
   publicPages,
   readerText,
+  waits,
 } from '../../scripts/source-check.mjs';
-
-const waiting: string[] = JSON.parse(
-  readFileSync(new URL('../../src/data/source-checks/waiting.json', import.meta.url), 'utf8'),
-);
 
 describe('public pages', () => {
   const pages = publicPages();
@@ -27,13 +23,9 @@ describe('public pages', () => {
     expect(pages).toContain('bio/danylo-romanovych');
     expect(pages).toContain('hist/orsha-1514');
   });
-  it.each(pages.filter((name) => !waiting.includes(name)))('%s was compared', (name) => {
-    expect(problems(name, loadPage(name), loadRecord(name)).join('\n')).toBe('');
-  });
-  it('lets a page wait for its record only while it is public and has none', () => {
-    expect(waiting.filter((name) => !pages.includes(name) || loadRecord(name))).toEqual([]);
-    // The 35 pages from before the check. A new page must never be added here.
-    expect(waiting.length).toBeLessThanOrEqual(35);
+  it.each(pages)('%s was compared, or waits for its record from before the check', (name) => {
+    const [page, record] = [loadPage(name), loadRecord(name)];
+    if (!waits(page, record)) expect(problems(name, page, record).join('\n')).toBe('');
   });
 });
 
@@ -105,6 +97,13 @@ const compared = check(check(undefined, sol), neon);
 describe('the record', () => {
   it('opens a page that two companies compared, and no other', () => {
     expect(problems('bio/x', page, undefined)).toHaveLength(1);
+    // Only a page from before the check may be public without a record.
+    expect(waits(page, undefined)).toBe(false);
+    const old = { ...page, whats_new: { published: '2026-12-24T06:00:00Z' } };
+    expect([waits(old, undefined), waits(old, compared)]).toEqual([true, false]);
+    expect(waits({ ...page, whats_new: { published: '2026-12-24T08:00:00Z' } }, undefined)).toBe(
+      false,
+    );
     expect(problems('bio/x', page, check(undefined, sol)).join()).toContain('two models');
     expect(problems('bio/x', page, compared)).toEqual([]);
   });

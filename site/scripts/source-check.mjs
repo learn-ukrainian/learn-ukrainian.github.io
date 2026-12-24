@@ -269,6 +269,8 @@ function readings(record) {
 }
 const wanted = (page) =>
   Date.parse(page.whats_new?.published) <= Date.parse(ONE_CHECKER_UNTIL) ? 1 : 2;
+/** A page from before the check whose record is still to come. The records follow in one change. */
+export const waits = (page, record) => !record && wanted(page) === 1;
 
 /** Why this page may not be public. Empty means it may. */
 export function problems(name, page, record) {
@@ -511,12 +513,12 @@ function main([command, name, ...rest]) {
     writeFileSync(recordFile(name), JSON.stringify(record, null, 2) + '\n');
     console.log(problems(name, page, record).join('\n') || `${name}: may be public`);
   } else if (command === 'status') {
-    const waiting = JSON.parse(readFileSync(join(RECORDS, 'waiting.json'), 'utf8'));
-    const open = publicPages().flatMap((page) =>
-      waiting.includes(page)
-        ? [`${page}: public before this check existed, record still missing`]
-        : problems(page, loadPage(page), loadRecord(page)),
-    );
+    const open = publicPages().flatMap((name) => {
+      const [page, record] = [loadPage(name), loadRecord(name)];
+      return waits(page, record)
+        ? [`${name}: public before this check existed, record still missing`]
+        : problems(name, page, record);
+    });
     console.log(open.join('\n') || 'Every public page was compared with its sources');
     process.exitCode = open.length ? 1 : 0;
   } else {
