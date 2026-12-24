@@ -119,7 +119,7 @@ Every period below cites at least one commit that resolves on `main`.
 
 ## How One Biography Is Made
 
-*Snapshot as of 2026-12-19.*
+*Snapshot as of 2026-12-24.*
 
 1. **Sources first.**
    Letters, memoirs, documents, and scholarly work for the person are collected before
@@ -149,7 +149,17 @@ Every period below cites at least one commit that resolves on `main`.
 7. **Into the site, hidden.**
    The checked text goes into the site data word for word, with tests, and a model from a
    different family reviews it before merge.
-8. **Final review and publication.**
+8. **Every statement against its source.**
+   Before publication another company's model opens each cited source and compares it with
+   every statement of the finished page: story, notes, cards, timeline, map and family tree.
+   In the four lives published together on 2026-12-24 (Dashkevych, Vyshnevetskyi,
+   Kostiantyn-Vasyl Ostrozkyi, Kosynskyi) it compared 1,241 statements and named 16 wrong
+   ones, 26 that said more than their source, and 34 with a wrong page number or a damaged
+   quotation. Typical faults were a fact credited to the wrong historian, a guess told as
+   a fact, and a date taken from a letter for the date of the event. The editor opens each
+   passage again before changing anything, because the checker also errs, and then corrects
+   every field that repeats the statement.
+9. **Final review and publication.**
    New biographies and corrections to published lives both go through the rendered-page
    review below, and repeat it on the corrected revision. Since 2026-12-23 a life that has
    passed it goes public without a further approval.

@@ -48,7 +48,10 @@ function plainText(html: string): string {
 
 function editorialLeaks(entry: { unknown: string }) {
   // Restore line boundaries escaped by JSON.stringify, including inside source notes.
-  const json = JSON.stringify(entry).replace(/\\[nrt]/g, ' ');
+  // A web address is not a marker: a publisher keeps its open books under “OPEN%20ACCESS”.
+  const json = JSON.stringify(entry)
+    .replace(/\\[nrt]/g, ' ')
+    .replace(/href=\\"[^"]*"/g, '');
   const pipeline = json.match(/\b(?:OPEN|EVIDENCE|VERIFY|TODO|FIXME|X-Agent|AROUND)\b|<!--/g);
   const unknown = plainText(entry.unknown).replaceAll('\u00a0', ' ');
   // Joined sigla, zero-padded library locators and page citations. A year after У is a date.
@@ -56,7 +59,7 @@ function editorialLeaks(entry: { unknown: string }) {
     /(?<![\p{L}\d])[А-ЯІЇЄҐ]{1,3}(?:\d+|\s+0\d{3}|,\s*с\.\s*\d+)(?![\p{L}\d])/gu,
   );
   // Bare source letters such as Б and М і Ц. Allow one-letter words and dotted initials.
-  const bare = unknown.match(/(?<![\p{L}\d])[БГҐДКЛМНПРСТФХЦЧШЩЮ](?![\p{L}\d.]|\s+ст\.)/gu);
+  const bare = unknown.match(/(?<![\p{L}\d])[БГҐДКЛМНПРСТФХЦЧШЩЮ](?![\p{L}\d.’]|\s+ст\.)/gu);
   // В can be a preposition, but in “У В стоїть дата” it names a source.
   const cited = unknown.match(/(?<!\p{L})[УуВв]\s+[АВУ](?![\p{L}.])/gu);
   return [...(pipeline ?? []), ...(numbered ?? []), ...(bare ?? []), ...(cited ?? [])];
@@ -72,6 +75,8 @@ test('the biography guard catches leaked source notes and shorthand without reje
   const leaked = { sources: [{ body: ['<p>Note\nOPEN.</p>'] }], unknown: '<p>А 0152</p>' };
   expect(editorialLeaks(leaked)).toEqual(['OPEN', 'А 0152']);
   const markers = ['EVIDENCE', 'VERIFY', 'TODO', 'FIXME', 'X-Agent', 'AROUND', '<!--'];
+  const linked = '<a href="https://example.org/OPEN%20ACCESS/book.pdf">OPEN</a>';
+  expect(editorialLeaks({ unknown: linked })).toEqual(['OPEN']);
   const nested = { chapters: [{ paragraphs: [{ text: markers }] }], unknown: '' };
   expect(editorialLeaks(nested)).toEqual(markers);
   for (const code of [
@@ -89,7 +94,7 @@ test('the biography guard catches leaked source notes and shorthand without reje
   }
   expect(
     editorialLeaks({
-      unknown: 'У 1893 році. І. Я. Франко. У І ст. XIII століття. 1255 рік. У В. Стуса.',
+      unknown: 'У 1893 році. І. Я. Франко. У І ст. XIII століття. 1255 рік. У В. Стуса. П’ятка.',
     }),
   ).toEqual([]);
 });
