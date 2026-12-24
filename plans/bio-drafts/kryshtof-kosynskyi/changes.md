@@ -73,3 +73,5 @@ Gemini compared each statement of the page with its cited source. Claude Opus 5.
 | 15, 37, 51, 75, 85, brothers of Marusia, account of the beginning | Page numbers and faults in quotations corrected | The cited pages |
 
 Remarks about how the page was made are gone from the page.
+
+Gemini's review of the page added three corrections: «пів року» in two words and «Бельський» (Правопис 2019, § 36 and § 144); the card on Vyshnevetskyi's letter now says that his own men killed the hetman, because «його ж люди» could mean Kosynskyi's; the note on relatives has the same heading as the list.

@@ -77,3 +77,5 @@ Gemini compared each statement of the page with its cited source. Claude Opus 5.
 | 89 and page numbers in the source sections | Corrected | Hrushevskyi, p. 112, and the cited pages |
 
 Remarks about how the page was made are gone from the page.
+
+Gemini's review of the page added one spelling: the town is «Бєльов», as the rule for such place names asks. The older books write «Бєлєв».

@@ -24,7 +24,7 @@ and the calm voice that keeps asking who says so.
 - **Rhythm.** Paragraphs are shorter. One scene moves one step at a time, above all at Riazan (33–39).
 - **Names of historians** moved to the notes. They stay in the text only where they disagree or guess.
 - **Notes.** Each paragraph has its own note with the exact words, the page, a link and a translation of old, Polish,
-  Latin and English lines. A mark in front says «За Бєльським», «За скаргою», «Здогад історика» or «Джерела розходяться».
+  Latin and English lines. A mark in front says «За Бельським», «За скаргою», «Здогад історика» or «Джерела розходяться».
 
 ## By part
 
@@ -47,7 +47,7 @@ and the calm voice that keeps asking who says so.
    Moscow follows as the chroniclers' story. The text says that we do not know whether he went back in between (16–18).
 2. **1523 (claims 74–79).** The story follows Cherkas, who quotes the Crimean complaint about Islam-Kermen. The other
    version, Yakovenko's Ochakiv, stands in the note to 45 and in «Де свідчення розходяться».
-3. **The mead with the khan (claims 111–114).** Three paragraphs in a row are marked «За Бєльським» (74–76). The next one asks
+3. **The mead with the khan (claims 111–114).** Three paragraphs in a row are marked «За Бельським» (74–76). The next one asks
    whether it happened, gives Cherkas's «нібито» and says what the royal letter does confirm (77).
 
 ## Left out
@@ -59,7 +59,7 @@ flight of Prince Ostrozkyi, the thirty apiaries, and the numbers of 1518. They n
 
 | What | Where |
 | --- | --- |
-| Number of guns: «з півсотні», because «przez pięćdziesiąt» can be read in two ways | 69 |
+| Number of guns: «з пів сотні», because «przez pięćdziesiąt» can be read in two ways | 69 |
 | The burnt houses are Cherkas's conclusion | 70 |
 | The townsmen complained; the grant does not say that they wrote | 98 |
 | Fish and honey: he bought them at his own price, he did not simply take them | questions |
@@ -91,3 +91,5 @@ Gemini compared each statement of the page with its cited source. Claude Opus 5.
 | 79, 81 | Kept. The checker took «Остафъю» and «pieniędy» for misprints, but both stand in the printed books | Scans of the two pages |
 
 Remarks about how the page was made are gone from the page.
+
+Gemini's review of the page added spelling: the chronicler is «Бельський» (Правопис 2019, § 144), and «пів сотні» is two words (§ 36). The English news note now names Dashkevych.
