@@ -1,7 +1,7 @@
 """The commit checks a cloud session installs (scripts/cloud, docs/runbooks/cloud-agents.md).
 
 Each test installs the real hooks into a disposable clone and commits or pushes through Git. The pre-commit
-configuration of the clone is empty, so what refuses here is the cloud part itself. Defect classes: a secret in a
+configuration of the clone accepts everything, so what refuses here is the cloud part itself. Defect classes: a secret in a
 commit message or branch name reaches the public remote; a commit made with ``--no-verify`` hides one; a setup
 that stopped half-way leaves commits unchecked; the installer replaces the stricter hooks of our own hosts.
 """
@@ -23,6 +23,12 @@ HOOKS = ("pre-commit", "commit-msg", "pre-push")
 TRAILER = "\n\nX-Agent: claude/cloud-test\n"
 # Built here, so this file holds no token itself.
 TOKEN = "ghp_" + "q7Z" * 12
+# The push gate calls this one hook by its name; here it accepts everything.
+CONFIG = """repos:
+  - repo: local
+    hooks:
+      - {id: check-no-internal-ids, name: stub, entry: "true", language: system, stages: [pre-commit]}
+"""
 
 
 def _run(argv: list[str], cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
@@ -45,7 +51,7 @@ class Clone:
             shutil.copytree(REPO_ROOT / part, self.path / part, ignore=shutil.ignore_patterns("__pycache__"))
         for name in ("uv.lock", "scripts/__init__.py"):
             shutil.copy2(REPO_ROOT / name, self.path / name)
-        (self.path / ".pre-commit-config.yaml").write_text("repos: []\n", encoding="utf-8")
+        (self.path / ".pre-commit-config.yaml").write_text(CONFIG, encoding="utf-8")
         (self.path / ".gitignore").write_text(".venv\n__pycache__\n", encoding="utf-8")
         self.git("init", "-q", "-b", "main")
         self.git("config", "user.email", "cloud@example.invalid")
@@ -116,6 +122,13 @@ def test_a_push_refuses_a_token_in_the_branch_name(clone: Clone) -> None:
     assert refused.returncode != 0
     assert "branch name" in refused.stderr
     assert TOKEN not in clone.remote_branches()
+
+
+def test_a_push_with_nothing_new_succeeds(clone: Clone) -> None:
+    """Defect class: Git runs the hook with empty input then, and a check that reads a line refuses the push."""
+    clone.git("push", "-q", "origin", "HEAD:refs/heads/claude/clean")
+
+    clone.git("push", "-q", "origin", "HEAD:refs/heads/claude/clean")
 
 
 def test_a_setup_that_stopped_before_python_leaves_commits_refused(tmp_path: Path) -> None:
