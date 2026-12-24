@@ -7,13 +7,14 @@ import { expect, test } from './support/hardened-browser.mjs';
 
 const LIFE = '/bio/roksolana/';
 const LESSON = '/hist/kyiv-1240/';
+const COUNTER = 'learn-ukrainian.goatcounter.com';
 
 /** Everything the page tries to tell the counter. Visits from this host count only here. */
 async function listen(page: Page) {
   const sent: Record<string, string>[] = [];
   page.on('request', (request) => {
     const url = new URL(request.url());
-    if (url.hostname.endsWith('goatcounter.com')) sent.push(Object.fromEntries(url.searchParams));
+    if (url.hostname === COUNTER) sent.push(Object.fromEntries(url.searchParams));
   });
   await page.addInitScript(() => {
     (window as { goatcounter?: object }).goatcounter = { allow_local: true };
@@ -119,7 +120,7 @@ test('our own visits on this host are not counted, and a blocked counter breaks 
   const sent: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('request', (request) => {
-    if (request.url().includes('goatcounter.com')) sent.push(request.url());
+    if (new URL(request.url()).hostname === COUNTER) sent.push(request.url());
   });
   const loaded = page.waitForResponse('**/count.js');
   await page.goto(LIFE);
