@@ -53,8 +53,9 @@ fault and how it was settled, and a short fingerprint of every compared sentence
   its caption says beyond the words of its source, a sentence whose neighbour was taken out, paragraphs or list
   items that changed their order, and whether something important is missing.
 
-The 35 pages that were public by the morning of 2026-12-24 need one whole reading, later pages two. Until its
-record is there, such an older page stands in `waiting.json`. That list only gets shorter.
+The 35 pages that were public by the morning of 2026-12-24 need one whole reading, later pages two. Where the second
+reading is still owed, or the first reader had written part of the page, the record says so under `due`, and
+`source:status` prints it. An older page without a record stands in `waiting.json`. That list only gets shorter.
 
 ## The order for the checker
 

@@ -1,0 +1,102 @@
+{
+  "page": "bio/kostiantyn-vasyl-ostrozkyi",
+  "due": "a second checker from another company, after 26 December 2026",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1056,
+      "of": 1056,
+      "text": "24146f5f",
+      "faults": [],
+      "statements": 385,
+      "named": {
+        "wrong": 5,
+        "stronger": 6,
+        "reference": 9,
+        "uncheckable": 1
+      },
+      "settled_in": "#14414"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 51,
+      "of": 1067,
+      "text": "47082246",
+      "faults": [
+        {
+          "id": "ddd7eff2",
+          "kind": "stronger",
+          "said": "Князь Острозький очима XIX століття ⟨https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D1%82%D1%8F%D0%BD%D1%82%D0%B8%D0%BD_%D0%9E%D1%81%D1%82%D1%80%…",
+          "why": "Сторінка Вікісховища подає лише автора й рік (Теофіл Копистинський, 1886) і нічого не каже про те, що портрет із монетами зберігся тільки в пізніх копіях; жодне з названих на сторінці джерел не згадує портрета з монетами (Бондарчук на с. 49 пише лише загально про «переважну більшість» із понад сорока портретів роду Острозьких у копіях XVII–XIX ст., а Бендюк на с. 51 говорить про пізніші копії портретів Януша Острозького, а не Костянтина-Василя).",
+          "settled": "corrected"
+        },
+        {
+          "id": "0857b964",
+          "kind": "reference",
+          "said": "Присяга Короні 24 травня за Волинь і 6 червня за Київщину — Кемпа, с. 196 ⟨https://wydawnictwo.umk.pl/upload/files/OPEN%20ACCESS/Konstanty%20Wasyl%20Ostrogsk…",
+          "why": "У Кемпи на с. 196 ідеться лише про присягу 24 травня за Волинь; присяга 6 червня за Київщину наведена на с. 198, якої в покликанні не вказано.",
+          "settled": "corrected"
+        },
+        {
+          "id": "5132bbe9",
+          "kind": "reference",
+          "said": "Гроші записано «на шпитал и акадємию» і «на манастыр» Святого Спаса недалеко від Луцька, на селі Дорогині.",
+          "why": "У друкованому тексті Демченко (с. 110) стоїть «на манастыръ» (з твердим знаком «ъ»), а в цитаті на сторінці «ъ» опущено («на манастыр»).",
+          "settled": "corrected"
+        },
+        {
+          "id": "0311c315",
+          "kind": "stronger",
+          "said": "Відомі олійні портрети — пізніші копії.",
+          "why": "У покликаному на сторінці джерелі (Бендюк, с. 51) пізнішими копіями названо портрети в шапці Януша Острозького, а про олійні портрети Костянтина-Василя там узагалі не йдеться; Бондарчук (с. 49) каже лише, що «переважна більшість» із понад сорока портретів роду Острозьких існує в копіях XVII–XIX ст., а не що всі відомі олійні портрети Костянтина-Василя є пізнішими копіями.",
+          "settled": "corrected"
+        }
+      ]
+    }
+  ],
+  "sentences": {
+    "whats_new": "8d06c912; d94c2647; 2b943411 82b29e97 5886e30a",
+    "title": "6ab07bbe",
+    "role": "b619842f",
+    "period": "bbcdeaa0",
+    "opening": "117a974b|e7737810 a44544d6; 827f9736|a6ae30c9",
+    "chapters 1": "892f87b5; 9bc33466 aef5399c eef422b6|e8c7a6f9; 5403d587 60c81004 d1d5e98c; dc740f55 8ed6b1bd b2191529|d9543feb d8565c94; 72144496 94c5f85b 7ec2b166; fa71bfb4 1b08d16c 7fe97f6d|8bbc8455 534584e5; 2f4ed797 50fd9c52 52f9dd5e 3292e71c; 637452fc 1c84e405 f798bd09|8e99a498 adf132a0 54b400f4 77948e9b; 3405ec2b 14c97c87 07371677; 376eb020 8ec2d365 6c5061cc|289fba20 1475d1ac 05d5184c 4b6e23ed; bb243bf4 4e0ebc66; 64c4586b 379d50cb|1b270a70",
+    "chapters 2": "dcd4db5f; d0087ba1 7df1296b d4d54b07|a71b5a23; 4b5ad38b 73e2fdbe 686d89cd; 7285fcd1 a812e3de d58b9f6c|6ea37d75 d81f77e7 35f3f466; 6216a79d 182c3ddf 7808ef8d 4b4514c9 e87142f7; f07dee8b a358cd23 c88a7223|e2351dac 0f12a882 77dc7a75 a67a5a80; d9d982eb bf1594a7 5606e0c9; b11ca93a 6e9c2409 7623fff3|a2667315 dd85a503 afc2b0a4 818c2e64; 03c7f356 c71f36fa 2047544a 5668e78a; d53375b8 9efcee19 40001eda|648f9242 afc2b0a4 06922462; e6dafcbd 543c34bb 934979e3; cafd63c9 3d8f7f10 38b3e427|5150795a 0f77a9cb",
+    "chapters 3": "18dd654b; e6f2196e 5a41fa90 420b4881|ecb8c818; 0fe9d640 92b3ef17 67d8bc35 2f80109c; 4b4430de 4d1be039 bd84ba61|ddb99695 c7ab2f15 7080dd66; 61c08859 d585b0bb f978f72c 635632ad 1bc6dd18; d55ace3f ffbe92a1 1250b820|9e2d3ca9 deda0e3d; 09684e73 f7e10359 94b1b552 ba890762; db70b99e a1a93f8f 67ca606b|37d4838a; bf5fc5b4 318e9053 f5c15712; 54cb4bcc a491e8a4 522c243a|f175059f; 23f4abf5 fa542480 92b7ab9d a0572d5b; d4e23a38 c92dc750 a0bd4ccb|a261ead9 afc2b0a4 416cfdc9; 213dc0af 33222f45 8f80e39c 3f6e0d3a dc8e365a; 3c27006c 97e32217 b46f7019|ad3b797e 2de83987 3b2def81; d69f865d b227474e 3490cae9 9413a9c2; 3d312c60 53b19eb2 9f4be5f9|df854398 fd773299 afc2b0a4; fb039d3c; 992c3f83|797e576a",
+    "chapters 4": "cf25330d; 7dfcc504 5fcbc980 3e79ac1b|6ade5e3e; 0b817c03 9a070071 cec93bcd 89b25263 6383c781 fa4b51bc 555ea75f; 77dd16a3 997f7aaa bcb5a979|5577863b 731f45c4 90b7479a; dcb91995 115271ba af96e3a9 e692473b 46cb3764; 36986244 d83d9039 33b9d070|480a5bea aae5ceb4; 8fc8a181 6404ad2e bf464c98 32c95a13; 2c70b9ef bdf6bbda f16f3561|79ee361e abce19a2 199d791b; 539e7e60 11a796bd df80ca35 049a3cce f70476f3 01023f49; 9c8d804d 553198e2 a4b81158|1e6886fd d7958d85; 518de859 80d0f1e0 9a689c63 b4622322; b7fc7d5d 85b9de9b c7cbd78d|52c004ab fe81680f 1c07ceec; bda15c09 36e68aa7 edaf224b eb188a6a; 1d98ed0d 2caa11d5 77f93ddf|713c70fc 5363eb11; 36faa242 47672cd1 b15d8e60 e5094d21 238e7766 5df054ad fde79467; 82968240 37792c60 3c5e2845|01db5f6f b342101c 2e517c04; 45097e91 fa69e7c6 bfc084a4 4cb89de1; 60a7ff6e 61b49703 70d0279f|350fd3d9 9b895a46 dfd7c887",
+    "chapters 5": "b30e710e; fa9799be 8d672626 ddcafd32|76c7c129; 3c13a0b6 df083154; ffd314d9 4a82e7d8|fc801078 e9de9f67; b6e06cb9 760f8b15 0ff6ad6d a3977cac; 56744f44 f64ada8e 769de4d0|55bb1bee; 435cf1d1 2668f859 1f5fa260 53931ce5; b541a654 1fb216d6 16337ac5|8524b85f 9a838e68; 0789e9fa 1b4bbaa5 4010f19b; c1d8aaaa 19854c74 be0ce95c|8019831a 2da32aa2; a9727bd9 31650abe 64f906be; ad729fb0 17738861 0a9b30ac|2f718dbd a57e6c0b; 8a768203 813ea961 86de8d5e; 266f7068 3120a445 3d2f1078|c988e26f c8d26ff6 cde891d0 e6e0ebca 01b8bec8; e1eb03cd d7028b7a 4e81b9b1 837dc1f8; 5f25eb8e c9035b28 224f2e1f|165d0668 d68f5295",
+    "chapters 6": "8350e607; ba5253e6 e03207b6 3bc5b970|fd41ba61; 49e4ddb6 6f950600 ad9869e8 566858ae; 359e252a 5e5ef691 e6d5e788|ae8cb0ec 27d0b18d; d3476941 52c4c4d5 4323ced3; ec2cb3e8 9cb06163 0b895a83|7ac8a782 8321b16c 4c6911e4; 7cda5aa5 a7b1d1c2 88417ed3; 60570c31 fb69ef4d 160a4a76|d022d7ef 4fa9fe37; 04ed5f96 5c047b82 acd2e468 d1290f33; 80ce1596 cf81d2aa 8d7a0512|410b0a9f 5778e1c3; 517a17fe 6f6ce264; f7952fb0 29256776|39db24ac 66cd7ddb; ce33935b dcfc97bb f78e41eb; 6dc5c560 315a7b18 eb8f93f5|cdf28119 e7d41be9 6ee961c1; a9987538 45e42f5f 0aa17332 a2b70783; 0d7adf26 6b9b2451 b1717ff6|644f5073 6f3a8e2b c413fe49 6d3e6d4a; dab7a731 1e3ee10b 7a59f78c; 474d9e21 960da74c 1eeed0af|69ca6927 30867db9; 71e50b26 6075dc10 7ad51455 faa02919; f9382096 11590f2a 8df397c3|f0df1452 26ce626f 209e18d2",
+    "chapters 7": "471ab995; 7ccc0014 52914d49 54c50b7d|9e7607ef; 28983489 018673ac; 44c6363a 381daab3|a3e9e6d4 adbcbfe9; 8dd52829 15579e49 8b2cf5e9 34b218ce 413384c1; e04db580 6cbfb9bf 6a6ba13a|bb62c36a 4791b72c; e34876cb 2512f144 4f6d26a8 4f86d50e bf42909b 56e49a89; 54ba012c adec5848 818a4c97|289d00f9 e1227b87 92019526 b2ad6034; ae49d8c6 eb6d2817; 63c2e16d 3b4d83cd|940683ee",
+    "chapters 8": "19317291; 1a9a02e9 3785572b 0d05eb2e|535cca52; eaaf1d4f d017849a 5d1174dc 8760b30f; c2a3d4a3 ff499b94 f196e4e9|c0e9d416 3a39641c 73af763c; 09dc7618 4251058f 20d273cc 836c5b90; 556623fb 93ee62d4 ba68ffcd|8b89a0fe afc2b0a4 b1714ceb; fabee1da 73bfbcea 477f2057; 740ff271 3b8e56fc 9e31131b|b1499b2f 2f1dafe9 13a6f199; da4f83a2 a21e1068 10da982e; 453d8866 c4e8f478 0fc06315|e515f445 88f0384f 15be8f9d; 4a26523a d58bbb44; 38330f64 dd717436|bec65326 dd389aed 9603c276 de44aba0; eb2268de b5ec6d22 944868e5 3c07e078; 9d0f0236 4c381aba 306cf3d1|8e84d9e9 cfb243e2 26c47a8e 63440a0c; 17b0be8b 1b13765d e266c70c 5f6567a0 d6aab2c1; e1a5ba6d 40804f5c cb77ebae|0f606c51 0f4daf11 c4081659; 6a8d79bb 878b597e; 04215d6d 855b2659|b5d2c78e 4a615828 098964e7; 95ea35a9 bfcc3d34 6b26cc9d; 4128edf7 958611c2 b75bc85a|f97a4b4f 34334a6e eaf2490a; 3df4f655 064ee2d6 74a3f1e4 6eb84d0f cac912b2; 082e2aab 3931742c d607da7a|a91b3157 c4081659 6dec306a c143f0b0; 13408db5 9c4e08fc b7f4dc01 2e03408a; 83cca8b0 aa1cebc3 8ea84aa1|8f67506e d34c41ad",
+    "chapters 9": "64da8dae; 55b3f17b 9142d724 f9611913|419c8e08; 9cd0b085 2471f3ea; 735b1e15 6cb8d9cf|e4b00ff4; 7c311544 4766fb69 36efd0f0 ada8550e; 3f2c3aef e58aab5a 4ec76709|dbf65fd6; 5b986b6d 39a6672c 664dd46e; 9c863102 2e3ccbc2 60a78b96|82fdda11 e02cf5d5; 54ce7117 f4d93f2a c55c32fb; 34b1ba92 1c871730 71140f62|22021698 f0d02b4b",
+    "chapters 10": "bc8caf6f; 586d79ee e0220c0c d184e3de|97a6e222; a53e7452 909f83a6 034b299c af59aad5; 390185fc e3d7deda 9111d60c|c3d376b8 62d98288 7ba5264b; 8a88247e efee6ebf e2f161a6 e22764ee; bf78bb52 ecec94d7 4dea34d8|88808533 e3d3df1b c228efc4; f87a50ee 93f8efb6 1e449292; 5365f60c c1a43dd9 f395dd8a|15d8eaef 31abf978 0a60edf2; 5f2ffe70 079af13b 930fdf99 f594cdca; cdf7106e e7dddfa5 42080c37|989c15bc 7df3eb49 8802b160; 8a3b47c7 268bdaca 87af1f8b; 80999d5a 89c78928 189d4671|1740533d 8f2f88f5 54b1be0e; 85970fd6 84b96000 ba79b7ae f14d06c5; 606559f8 26520b86 13b6533f|10e5a8aa e4e159fe f9992316 a9d00df5 0bd34405 578bb361; 9bce5437 8794239a 44dbbe1e; 9c159f6c 46a54043 64af0184|c43706f0 ab13124c; 61d5d74b d6b5e98d 45a5a5e4 323173ce da38c72b; 1aaf8f58 eb248e3b 7b2a0104|1b81e676 1d24b9f4 94260e77; 6ffb5aff 33e468f6 5f89b0b7 064443a1 5f0825a9 2be62c28; bb669cfb 2ecc30e5 81cbfec7|9ca2d12a 91c7914b f6c974fc; 94a93bd2 cca7f0da; 87d02698 465e1c88|0b4a9576 1ca13287 8cc50d0d; 5ba3c9ed 98681107 391336e8 54399c38 cc11282a eb008547; 5860f05d e1ad931e d68059ef|25dae13a 4b85c1be 4a3b70fa e150fc3c; 2aecd823 f8df6f71 a3ff2048 0c5f5627 1cffae0d 90be5875; a4c0ae1b af90e9d8 7a01fd66|a9d67443 d177493e 6789b219",
+    "chapters 11": "e2f8f546; 3afda6ba a3fea2db b9753db4|6bab22c5; 3e08a3a6 1fe17c89 afa15700 72ee7abd f2c6a487; 275055e9 c39c4d65 a186a0f5|48ee9ac2 8063737e; 4644d842 054e76a3 9cba2633 b0f340bf a87427f1; 1f04a6c1 a8b17695 572c5a1f|49ab084d a4bd6b54; 90f664f0 0d37c6e8 f0e38068 814782dd 7c91c190; 82b59783 32f57fa3 1225cb91|ce76466d d80155d6; aa321223 5f186f40 7a0cbd39 a9d85a6c; 4ba36877 5e330162 dae9ed44|e768ad52; fa601ce2 2e79ede9 9ae51646; 239bb9f3 a695ef44 b9ebe79c|fd4273a4 c4268dda; 91cfd601 053058cd; 87e8191e d73e23a5|717d2560 863be6d5; 1a55c347 8c0400f8 d28da496 d5145e97; 91d473f4 8cff4213 ad35a2d1|54f73897 654e92d4",
+    "chapters 12": "8b67e1dd; b6b676d6 7d3cfdc0 d40d3e92|9620c9b2; a316a9d1 95030cbc 7a0572b5 08fd38dc; 3e8684d9 3ad6d50a 77cf9359|c7e8e22e; c988d3da d3e9af57; a01b6274 de2fefdb|ba34a134; 572ff643 6019a048; 24910c5f 7db2470a|17cd9bab dd89b0fc 4a9600f4; 6806854a 4fcff302 1431f112 fb96c692 91cf7b69 83227814; 29b5d9d9 5ad10899 7255e47f|301363a2 1a76403e 40ab5f2a; 230f153c 3f0b855f b8174702 ac842f59; fe171914 3951d564 040359e1|ba314fdd aa9de6a0",
+    "maps": "fc26787b",
+    "stops": "8b36822f 2c27ea18 b9415dae|fbafe744; b1af4c90 34f893cf a8c0f3b2|f2e6ff32; dce6b667 6c0454d1 782777a1|6a9287ab; 0a84cfe6 04868f42 bc656960|39334b5f; a6e7347f 13531f1c 3f0d4e36|7061f15a; aeb4830e f90f1c9d d171bc1e|fb880a56; 2e338345 dd1d17d4|ff0b52ee; 0bb27dc6 726630f3 051cc7e8|8e15f233; 12607789 283b76d4 d9f0ba7e|f2021015; a6cc728f dbfd5886 83044989|8d7ae867; e3cd9e61 7c9c6a94|90c68d93; d40acf79 ac6c48f0|55e292a7",
+    "glossary": "ad51184a; ea64c4a3; f535214d; 48bb898b; 4144e3af; a5394080; 51e78e24; dafe69df; 34371a15; b28cbcc8; ee53741f; 59b067f4; 3ba58217; ae43f037; bd6fecef; 8bdf483b; dd4dce9a; 548cf41a; 53733de5; 17eb2fdd; 00ea956e; 23d48444; 2373dc0e; dea87f34; 132c86da; aec11d20; b375b47a; b61c4884; 8b9c29a6; 9e47268c; ef7f3989; be1cd84a; 2e400a9c; 79eae3c6; 2691f909; f2eeaa70; 7995d954; aa3606a4; ee03590f; abe45a5c; 8b7ba89a; c7a8e6de; 68d14c2d; 404e63c9; db2286d5; bcbbb339; 0d46c540; f8175de0; 485150af; 97e5785a; cff981f4; 4fb0bb91; 76126e01",
+    "years": "57469b11 e214fe71; cfdbefaf 484b68ef|c8c10742; 780ffef4; 4c820be5|c8c10742; 06b94204; d0efbd5f|c8c10742; 43c8fa9d; 441f6cf2|c8c10742; 1fb59d08; 3babe527|6a443c7c; 351f6bc3 19d416fb; f92c2d3e be8f1f9a|6a443c7c; 36052a9b; 0dd9df52|6a443c7c; 09cc4060; 0c1c9994|6a443c7c; e34d80f9; 98f92ec2; a507b084|514a83a4; 282536af; 23c7b728|28e9d575; 86a9749b; 99b48b01|28e9d575; 5743806a 9ad0d308; eebc46ca 088cf019|c406b02b; d5236851; b2cd777b|e0206c68; bad5e6ea; e232be79|28e9d575; 6138095a; 84cf434d|91dce506; c2f066e7; 177259f1|e0206c68; 01c7977b; 4a2502fc|e0206c68; 40a5d211; 5cb31242|91dce506; 0029fe19; dba472a8|96a5c109; 49f29007; 239eec0f|96a5c109; 191a650e; 2eaf7b33|96a5c109; 955a4794 b1f86c58; e003445c f337aac9|804e659d; a8380070; 0b557819|804e659d; 9a7c4ff6; 68f1b575|cc30b61f",
+    "family": "85137741 3c994b76; 4fa4ff23; fa8a0a5d 11dec851; 6f437ac8; b3185415 902ddff3; 5a1d1b08 a4efbfef; 988e2125; 3da4171b 3eda3833; 2f7904cc 7d6d0c4d; 9900bb3d 6f1401bb; 6cdf66c7 36ec3812; c4ff3536 0eaa7d80; 8ed193b5 f19ee2f4; 76046fb5 2fb60f21",
+    "afterword": "da96c760 30025550 3d66e383|0b1488a0; 592aae55 b0f016d1; 547025af 73dca004 c8af310a 2bce17d6 b0e2c0a3 706a808f 086f55b1 9f8b1b0f c78c2951 14d709d9 96755e60 97eef70e 912b9135 e0b87e97 5d013a22 a1bef247 df609711 d809bf17 a79b5379 cf3ad0df 532ff154 22b351ab c1545efc dab85bbb 600497f9",
+    "world": "7acce1fd; 465f17d4; 2b8853d7; 599965f8; ab388e51 0891459c; c50f1938; 3c0e7d7e",
+    "witness": "4200b04b 90e943f9; 02a21663 028ecb44 edf369d9; b49d1756 0d48290e; c03fc189; fd7c3883 03105564",
+    "unknown": "30d3d929 2685bd43 339150bf c4b4a991 e83a066c e5c96419 ce435120 f6d29658 012a22c3 98a820f6 1ec567c7 81a2713a 832e8cbe 917c1834 e9794548 278dc452 2629bf9c c85dcd86 d275f40e 6d5651b9 e6623566 dc416d7d 937f3263 72163f9c 09876847 893e89f9 d90bdbc5 e838b776 9a2f2ae1 7b8e038c",
+    "sourceIntro": "d2fe1393 444d7451 b7cbc8b8 0cd689c8 7d135a54",
+    "sources": "b75b14d6 f8e82417 aa9174ca|1270a57c; 5c8d4f14 7f787c47 f94e03e4 ecc50f61 3e377cf4 9c056a9e cf068ab8 3ab84d9a e7a8aa6b d5c893dd 37f16c35 d5273777 47fa6531 63ddfe69 ef62aa9b d570eef7 ea1f5763 5214af61 0a916956 edd00cc0 98164995 9bdb2e0b; 3e78d903 371e5f98 124ff0e4|88ddf515; 47f77194 040aacdb 19aac291 dbe00b74; 18013347 f13432a5 2191a0ec d2c2945a 22d53282; bd9ddbec 914654c1; 147895da 616f2de5 6603379a; c037701f 5f8398ca ccea18aa; 1fa27c7f 11743a53; de4a1abf 6ecf7ffc 0b32c27f f1e8250a; 2b3d101a 4e8bea4d; 63782edd; 5e08d3ed 7fe46de4 3cceb336|4509083f; 405ed014 fbbc4674 800f2540 46efe6a6 a9e52c91 cad78d97 2bd7a2a4 b8659419 459a6e6a 9bdb2e0b 3a452721 ade4594e a038cc32 da766527 88c363be 9bdb2e0b 27b2e32a 0a87e6e8 89b2193e 78a17e21 6fcf28ff 7ad167fc aaebd676 e7e45325 6bdf7657 39d302f9 6e229d7a 7580ffc7 d34f5342 6d5f155e 486093c6 4fb1bfc3 6f1f6234 7580ffc7 06954b69 e21c4091 ffdecfd4 84a8e788 40a8cea5 f46bbe25 5ca9a472 1e1e9b53 b0e6a5bc 2789e191 2021fbd6 57933f23 ff818f7f 9d6ff84f 32d72fd9 68b8daec 8867566f 036df853; abcaea4a ec6e3812 27cea9b5|d18d964c; 54c1d6d8 ccbd4c97 01310e10 79b69b4d 5c3e03df c361b4e2 3d200a15 09a64bf9; 81d129d6 3baef6b0 24b9dc02|905cdc94; 1de7baa1 a2c1883e 33ef4b41 ef2a4dd0 aa4282b9 8487ba15 99a27fe1; b9733855 905c40cb f1693e85|98f2f3a3; d9f93b93 2f4bec23 2050834b 2c63de54; 68f0afe5 e8ebb2d4 40ef60dc|a7d0acf4; 9bfe4b04 00e04561 623d9216 c699657c 1d19cd13 8f385b11 88f60471 39921972; dfbea80c fc1f966c 9bc5d622|ac186849; ae8dd45a a7b324dc 5b6f7605; 913f4077 8a80f8a1 f1bba886; f58b1da9 3f1b0738 83e0c9d4; 86ca6b1d f48d337e 40f93ff0; a52c103d b8659419; b2ca62f5 60f959be acae14fc; 034e15ef e718b961; e16b4412 e718b961; 4284cd98|91cb2e43; 807697a4; d9e19773 d1a34d3e eee8c59e|7e291f5c; fc8f47b9 49de2f71; c0fc728d f06669d7; 43b96051 b1a588cf d3a0792c|0f888301; c257f373; cb1d122b 0afbd766 ad617531",
+    "pictures": "be4504f4|85abd952; ff493edd|a2dfeb44 911231b1; 1d08614e|fc8e5d19 cd41b0eb; 0537f74c|0dcea0ba; 1875cb9f|e9db3c73 1149d2be; 537c2ec7|c8a977b1 b8b0a962; 141d4d5a|6bc565d3; 8f870467|f79bc2e0 6b4c517e; 2437b34a|96bb0ec8 ea2d4fae; 5ba2395d|46ca4a5b; 08edc45e|b81a2715; 9bb92a28|db824b72; d9d84928|d7a82136; 62a6dbbf|df578c7e; b8fe1ccf|a2055bee; 7096d742|a778dc4a; 24f40458|eaf11a1e d4c9e3a4; 4fe85aab|e3492153 6c280ca2; 154192f1|a9da3444; 6a10662e|eaf11a1e 2ff15c94; 51bc6a22|e3492153 ac6a8c17; b3e420d5|d84d7f6a; 907f3126|30615b01 b0e841a9; 321359fd|564fde2b 9272168f; 403714d3|0a9abf0b; 5f65d444|c884e342 194e79c8; bb4e8f2e|cfccc058 89b8cb89",
+    "visit": "057a344f; 16bf8dc0; 7c96c6b5 27a3a99b 0aeb0769 a0163b87 0b8e522a 9ea88ee9 e6089daf bbd98ad0 f07dced6 ad1bd2f3",
+    "reading": "bb214aab d071bd7c e9ffdc92 faed6910 da33875e 76ff9ef6 817d92ce a7e11455 57dcaf91 d0f63501 884ed007 6ca7b086 396696fe 69642399",
+    "sentence": "40070d3b",
+    "attribution": "5538dc02 4587c7c0 25c04ccd",
+    "exercises": "23d34338 f69a7426 dad98194; c186a5aa 4a7af0e4 785bc499 1d941bf9; ecf87447 4641e50c 7371e871 11398fec 78500cf5 2d703b41 c68bab10 f05ba503 dea6cc09 938216d9 d37aafd1; c0385cef 37d1f2d4 7ddf1cb2 ac70ee5e 506c0eda ccaae78e ac6f1d1f 956d4ca9 47bedde1 dea6cc09 0f094338 4e28bda9; 00ed378b a5133e68 a04b5dba a3b5baa5 285616a6 f54a94dd 4db743e3 dea6cc09 b8d785fa a1148c70; 5c1de619 ce1387e2 3a1c671f e188010d e66ba602 e1690e34 68f00822 dea6cc09 f565f58b f4572322; 74e9eb9f 1a74eaf8"
+  }
+}

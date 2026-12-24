@@ -15,7 +15,8 @@ const KINDS = {
   hist: { folder: 'site/src/data/history/lessons', file: 'lesson.json' },
 };
 const FAULTS = ['wrong', 'stronger', 'reference', 'uncheckable'];
-// Pages that were public by this time were read whole by one model, later ones by two.
+// Pages that were public by this time were read whole by one model. Their record says what is still
+// `due`. A later page needs two whole readings and can have nothing due.
 const ONE_CHECKER_UNTIL = '2026-12-24T07:00:00Z';
 const VERDICTS = ['ok', 'none', ...FAULTS];
 
@@ -212,6 +213,8 @@ const MODELS = new Map([
   ['gemini-4-neon', 'Google'],
   ['gpt-6-2-sol', 'OpenAI'],
   ['gpt-6-3-astra', 'OpenAI'],
+  // Wrote the first texts of the ten oldest lessons; which version it was is not known.
+  ['gpt-unnamed', 'OpenAI'],
   ['person', 'person'],
 ]);
 /** The one name of a model, or an error for a name that is not in the list. */
@@ -292,6 +295,9 @@ export function problems(name, page, record) {
       ].join('\n'),
     );
   const present = new Set(readerText(page).map(({ id }) => id));
+  const old = Date.parse(page.whats_new?.published) <= Date.parse(ONE_CHECKER_UNTIL);
+  if (record.due && !old)
+    out.push(`${name}: only a page from before the check may have something due`);
   record.checks.forEach(({ checker, wrote, date, faults }, at) => {
     if (
       ![checker, ...wrote].every((model) => MODELS.has(model)) ||
@@ -299,7 +305,8 @@ export function problems(name, page, record) {
       !/^\d{4}-\d\d-\d\d$/.test(date)
     )
       out.push(`${name}: check ${at + 1} needs its date and the names that source:record writes`);
-    if (wrote.includes(checker)) out.push(`${name}: ${checker} checked its own text`);
+    if (wrote.includes(checker) && !(old && record.due))
+      out.push(`${name}: ${checker} checked its own text`);
     for (const [i, fault] of faults.entries()) {
       if (fault.settled === 'corrected' ? present.has(fault.id) : !kept(fault))
         out.push(
@@ -312,7 +319,6 @@ export function problems(name, page, record) {
   const readers = new Map();
   for (const { checker, read, of, text } of record.checks)
     if (read === of) readers.set(text, new Set(readers.get(text)).add(MODELS.get(checker)));
-  const old = Date.parse(page.whats_new?.published) <= Date.parse(ONE_CHECKER_UNTIL);
   const most = Math.max(0, ...[...readers.values()].map(({ size }) => size));
   if (most < (old ? 1 : 2))
     out.push(
@@ -521,6 +527,10 @@ function main([command, name, ...rest]) {
         : problems(page, loadPage(page), loadRecord(page)),
     );
     console.log(open.join('\n') || 'Every public page was compared with its sources');
+    for (const page of publicPages()) {
+      const due = loadRecord(page)?.due;
+      if (due) console.log(`${page}: still due: ${due}`);
+    }
     process.exitCode = open.length ? 1 : 0;
   } else {
     console.log(HELP);

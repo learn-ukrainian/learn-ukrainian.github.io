@@ -1,0 +1,127 @@
+{
+  "page": "bio/nestor",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1048,
+      "of": 1048,
+      "text": "82751c6b",
+      "faults": [],
+      "statements": 672,
+      "named": {
+        "wrong": 7,
+        "stronger": 28,
+        "reference": 4,
+        "uncheckable": 9
+      },
+      "settled_in": "#14392"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 43,
+      "of": 1051,
+      "text": "e90ac591",
+      "faults": [
+        {
+          "id": "75e6b079",
+          "kind": "uncheckable",
+          "said": "«І ще той-таки чорноризець Ларіон оповідав мені [таке]».",
+          "why": "Не вдалося відкрити український переклад І. Жиленко за адресою http://litopys.org.ua/paterikon/pat08.htm, щоб перевірити цитату в лапках (включно з «[таке]») літера в літеру: у середовищі заблоковано вихідний звичайний HTTP, а HTTPS на litopys.org.ua перенаправляє на HTTP з невідповідним сертифікатом; іншої HTTPS-копії видання Жиленко 2001 р. не знайдено. Давньоруський оригінал у вид. Абрамовича (1930, с. 49) зміст підтверджує: «И се пакы тъи же чръноризець Ларионъ исповѣда ми».",
+          "settled": "kept: the checker could not open the site; opened since: Zhylenko’s translation has these words"
+        },
+        {
+          "id": "c2705020",
+          "kind": "reference",
+          "said": "Для Феодосія в Нестора знайшлися врочисті слова, знайомі читачам інших житій, — «земний янгол і небесний чоловік».",
+          "why": "Цитату в лапках змінено: у Чижевського (с. 98) написано «земний янгол та небесна людина», а на сторінці подано в лапках «земний янгол і небесний чоловік».",
+          "settled": "kept: the words are Zhylenko’s translation, which has them exactly; Chyzhevskyi translates them differently"
+        },
+        {
+          "id": "a35c5790",
+          "kind": "uncheckable",
+          "said": "Коли у XX столітті дослідили останки з цього гробу, виявилося, що чоловікові було приблизно від шістдесяти до шістдесяти п’яти років.",
+          "why": "Джерело не вдалося відкрити: вихідний plain HTTP у середовищі заблоковано, запит за HTTPS https://vgosau.kiev.ua/a/Archaeology_1982_38.pdf повертає HTTP 404 (і помилку SSL), web.archive.org повертає 403, а відкритої HTTPS-копії випуску 38 журналу «Археологія» (1982) в Archive.org, Diasporiana та інших перевірених бібліотеках не знайдено.",
+          "settled": "kept: the checker could not open the journal; opened since: Arkheolohiia 38, 1982, pp. 5 and 15"
+        },
+        {
+          "id": "f4433158",
+          "kind": "uncheckable",
+          "said": "1086. В Англії складали великий список земель і майна.",
+          "why": "Не вдалося відкрити назване повне видання підручника (Оріон, 2024, с. 297): інструмент MCP sources search_text повернув помилку виконання (collection_stats порожній), shkola.in.ua та 4book.org повернули 404, portfel.info та lib.imzo.gov.ua не пройшли перевірку SSL, а на Archive.org є лише окремий підручник «Історія України» 7 кл., не «Історія: Україна і світ».",
+          "settled": "kept: the checker could not open the textbook; opened since: Shchupak 2024, p. 297, has the census of 1086"
+        },
+        {
+          "id": "7666f72f",
+          "kind": "uncheckable",
+          "said": "Докладне дослідження останків.",
+          "why": "Джерело не вдалося відкрити: plain HTTP заблоковано політикою середовища, HTTPS на vgosau.kiev.ua повертає 404 (і помилку SSL), web.archive.org повертає 403, іншої відкритої HTTPS-копії статті не знайдено.",
+          "settled": "kept: the checker could not open the journal; opened since: Arkheolohiia 38, 1982"
+        },
+        {
+          "id": "c9127efb",
+          "kind": "uncheckable",
+          "said": "Думку Татищева перевіряли автори статті 1982 року (Данилова та ін. ⟨http://vgosau.kiev.ua/a/Archaeology_1982_38.pdf⟩, с. 3 і 15).",
+          "why": "Джерело не вдалося відкрити: plain HTTP заблоковано, HTTPS на vgosau.kiev.ua повертає 404 (і помилку SSL), web.archive.org повертає 403, іншої відкритої HTTPS-копії статті 1982 р. не знайдено.",
+          "settled": "kept: the checker could not open the journal; opened since: Arkheolohiia 38, 1982, pp. 3 and 15"
+        },
+        {
+          "id": "53a49756",
+          "kind": "uncheckable",
+          "said": "Несторнаприкінці «оповіла мені сама, сидячи [біля мене]» Історію вже розказано, а він знову згадує, що жінка сиділа.",
+          "why": "Не вдалося відкрити переклад І. Жиленко за адресою http://litopys.org.ua/synopsis/texts.htm, щоб перевірити цитату «оповіла мені сама, сидячи [біля мене]» літера в літеру: plain HTTP заблоковано, HTTPS на litopys.org.ua перенаправляє на HTTP з невідповідним сертифікатом, іншої HTTPS-копії перекладу Жиленко не знайдено. Давньоруський оригінал (Бугославський 1928, с. 205) підтверджує факт: «се же все исповѣда ми сама. сѣдящи яже бѣ с нею».",
+          "settled": "kept: the checker could not open the site; opened since: Zhylenko’s translation has these words"
+        },
+        {
+          "id": "ad80087f",
+          "kind": "uncheckable",
+          "said": "Феодосійу листі до Святослава «Голос крові брата твого волає до Бога, як Авелева до Каїна» Пішла чутка, що за такі слова ігумена ув’язнять.",
+          "why": "Не вдалося відкрити переклад І. Жиленко за адресою http://litopys.org.ua/paterikon/pat08.htm, щоб перевірити українську цитату літера в літеру (зокрема «до Каїна» проти «на Каина» в оригіналі): plain HTTP заблоковано, HTTPS на litopys.org.ua перенаправляє на HTTP з невідповідним сертифікатом, іншої HTTPS-копії перекладу Жиленко не знайдено. Оригінал у вид. Абрамовича (1930, с. 67) підтверджує зміст: «гласъ крове брата твоего въпіеть къ Богу, яко Авелева на Каина... И яко же оттолѣ промъчеся, еже на заточеніе осужденну быти блаженому».",
+          "settled": "kept: the checker could not open the site; opened since: Zhylenko’s translation has these words"
+        }
+      ]
+    }
+  ],
+  "sentences": {
+    "whats_new": "a5ae9c14; b3a579f8 70049275; 746b9876 11a6e96e",
+    "title": "7bced869",
+    "role": "df3d6819",
+    "period": "efe4137f",
+    "opening": "55e13c43|a1946c4d; 6dfe2832|41d89821 bb41ca33; e9a9f0f3|8a562811",
+    "chapters 1": "892f87b5; 9bc33466 e2bc28be 46ab81c0|fcc13d15; 77ded31a 430d5b50 8b64e187 95af95e6; 6d04b71e b074ef97 539f1086|063bb2a5 be2db109 8193ddf5 da2f85ca; 4e0f6f8c e55f118b 0c01a0b6 847e8aef; 6b42761c 60c30bb0 5ff347a7|063bb2a5 93772c4a e65d7424; fe2e02b2 2e489ba9 b684a8fb 6a9e748b; 9041fa8b 20e1f772 3796d2e8|2828d98c 6413f11f; a6419fb9 f28c296b d5f01759; 9c517703 e552ae0f 692ee74f|cb364c47 f93852a3; 0db8a24b fd135a6e 1d896ea7; 835fe91a 9afff896 cead0eae|92c89ef6 dec7f327 55561d60; 2dc5fbeb 4634d4ba d42dec67 651bb8b5; 83ec2016 35f624e4 ce336644|95e009b2 a7fdc0ce 953c7e51 32ca64cb",
+    "chapters 2": "dcd4db5f; d0087ba1 e3f873cc 97791525|7710101c; 78328864 6537882d; a6572443 7af027cd|bc7a971d 757642a3 5b35c34d 073eb9ea 3c11b2b2; bdcdfc0a 0dc7aa74; 19d1ff45 de4d2ac8|08060a78 bef8e35b; a47ff065 3a97e088 61712dc5; da3b177b 5473dbd0 da4a2e10|cc69faeb a0580ab1; 9909d196 5237bc7a 02990533 cf2f02d6 b9b0dd05 6908aa1e 4845c981; 6df5219d bf2f2045 aadd2c76|7d86c774 df859553 45282183 2a2828ab b7e6baee 5edeb916 a9336252; 2b8b398f 096b9d52 a55e3eb2 dbaa6a17 ddd52235; 9cf067a7 5b646423 4830f7ed|81031d05 935f99bc 42d2c0ff 018816ef; 4ab42f98 3a87da9a 0187ea3e fe967bd5 4ac03917; a1f069cb 2b4977be 99e05349|44678025 ab9e03c3 9b4f618f 3b0e7cf0; 885764f7 216667ee 3fc7ccad 2799f0b1 44e43414; 1bfb4d74 72431af7 c12f7fd9|05199d03 b83d9ba3 221a9253 4f03ff84; eaac8d89 c956f8f7 3f759555 57c80b19; 80ef886f a64c72b9 4df73526|5b8ef3c7 87ded64e 2891c71b",
+    "chapters 3": "18dd654b; e6f2196e 58c4c5ae 7e91414b|9fef9964; 0e897829 e781541c cc651336 75e6b079; b6eb1bbc 879eaf9a fd452e00|6e70136e c7f08fa1 2e713c47; 78cba8a0 96ff06be 426d2dc2 9070670c 0ef1e11c; ccbe5ef4 8688902c 42a77127|4d54dbc6 1179f0db; 957475fa cd9ba07f; 603a8628 192bdba5|1d91b4f3 e6fcf867; a263ea4e 6c358468 af95cd58 ec93c2b8 4d03a239; eb4dab4c 7b3add85 409668da|22fc8606; 13e0227e 08fbfd5d bd7942bb 1f5f2826 230ddf3e; fbc7eb9d 392cb58b aeb46e57|a7bb033d 8a67d71e; f6c0d01f a6b8b4cf 61aa000d; 79445917 ea7e621f e5a2da53|b66bedd9 cf04949b 2aa7b537; 0f32f5ae 3929fa50 90e5d655; 5cd7e4ad 01e85ae3 866bb7d4|7f97a195 6ad8b227",
+    "chapters 4": "cf25330d; 7dfcc504 4b097a61 d5ee7051|351d1f15; 49772605 ce8a0085 ab79f969; 6bf2305f 1831b60a 3aa67ee1|be1c58ac ea4d54e8 7d23cb8d; ea7ff76e 9576bf53 7db1bbf4 6511d1b2; cf25a948 61e2c4be 9f6a44e0|fba53782 83fe0ea3; a92c78c8 d0177b2b 36e78606; 218b8fc2 76e46127 ecf98e6a|65fda6f2 dff8cdd3; 88a10c59 1665e279 d6581514 cded7296 a2fd5e6b febfebf0; b32611be a2f1f76f 8c791ee9|86ef16bb f9da0f0f 4bdf0a42 16f58af5; eaf5e048 8d47bfc5 8945842a c6868d9a; bba10216 51bb6c86 8dd1e13f|5c8fa129 aa877543 5383f791; cca31ee0 358437d0 c39f47ad; 755f4c31 030efaab 2314b008|9dfa8b79 04a16a61 b8fc21d6 4fd7ba84; 8d4fe9fd b4b0717c a567ad24; a1d4230f 91c657fc ccbb907b|a12a2ab7 02068a9b; d3ee5954 4194be62 44834764 b5416439; cbdd833f ce44764d 0558910b|36f67ef1 de6cad4f",
+    "chapters 5": "b30e710e; fa9799be 769db059 5f05acf9|f100f163; 52899c6c 2d34d814 0447160a 64ef82e9; 0748b054 43a20690 9bf0e6dc|111a9398 def41106 a717a798; 06916870 4d3c1ab0 6b17d5c4 76d4d082; 65841ae5 5461ff93 81b4cb83|30963fe4; 64168de1 cbc802cc 16cd50db; a9727127 902d602a be68e55a|111a9398 e4f50b5d; 457557c9 fe53a945 6212ebe7 b32f21e2; e7d28d62 0bea28ee 9cce5b58|b7a65f18 43e0dd17; 8cd08305 dd14fb9e c9fa848a; 1673c00a ab6540bc 19af4728|72f3b59d e9bb0cd1; c2705020 5677032a c3f15703 e0d884b6; 4dbd61f8 f4ec560d 6ca34d10|22687235 7c24c36e; 4f63c0dd f8a8ba59 2e20314b 18fdb6f1 a14a6ef4 0b203632; f63318ac 665e86e5 40ee7a0a|4f91db4c 5e97f070 9804734b; 9686327e 52253b33 fabcd6a5; e980217c fefc1629 dccdf142|42207f7c c97ca019; 20202b33 b6b86632 9aa1942c; 82b3cd20 e4f01dd5 00821d07|a12a2ab7 b8b687f2",
+    "chapters 6": "8350e607; ba5253e6 f1a1ea5a 8d875344|57da0c40; 08648985 6791fac4 55873c0e; 7b671b91 13f9aac3 ac203bcf|6ef7aced 2ef627da 47c34a64; 51fa35ce 36023228 825d4402; 221cbee9 f3e6ea6b 28048a7e|902af8fa b7c2c8f3; fe9786e1 614dd633 388a9d5f; 34cdf3dd 80a0f130 7dcf5b69|a9e6e4b0 069cbd77; 008bd356 56203e88 6e53a64a b402a8fc; 11b3b82b 660e6ee0 e77d3e81|ddae063d 6edb8459 53e4301a; e8f4b011 a17d9fe3 ee43834c f0e786ed; 1a993acd 05054113 14766871|32c92fef 1fcdc81c 97f16184 9fc0ef35",
+    "chapters 7": "471ab995; 7ccc0014 dcedbb47 c6ba15f0|783cb366; 098412b6 1864eac9 34319649; f8cb9bca f6246c9d 345734e4|c09714e0 65081cd5; 2c2ad260 019d0a74 3f7441ce 74ebc31c; 20b204da db4006f1 dcb9ee09|aec4bb54 4ea5f93a; 1ff6bf5f e6b3d11b 63ff4f93 f6d30767; d6a3293f 9ce877d4 4cd54f10|c09714e0 4957127d 0b05c66c; 984ab585 d9a40677 9a7f85d9; 56749377 c0ba32bb 1b5b7d60|741b00ca 80aa231f 10b1b272 95901bb3; 7605a807 2ea64510 35e731cf; 8be54cec 2081903d 83a82da2|592a777e 73ba6309 0b1000f2 2053c377; beca139d 3ecf9e97 9170fc31; 4c1883f6 a99db6c6 8740f05f|c6278058 4358db47 e5391ec1 a26d4fc6; e5c23aa0 9e06ddc9 35cb00b2 c407f7db e7df5a79; 0ca8aa62 16a5bf83 338dd6c0|954c3b0c 217c92fd d52d30a4",
+    "chapters 8": "19317291; 1a9a02e9 6bab7acb 302e79eb|e84cb13e; 8b251d3e 18055aa7 d9605fba 54fe91c0; 9845a80f 6ca50e18 4a8523b8|0075143b 8e48eaeb; 635e6ec6 ba044b02 b1b4aa7a 51bc6163; 7fdab610 8f7e9883 629adc52|259b4b33 5b3a8d93; d06a5900 adb665aa 7854652d 61f9d444 a75b9b1e 582cfca4; 708ae239 8c974a67 50f157e9|fdae6184 3737419d fc76ba65 46be0332 a8f5afa3; aab584d0 4a7317af cfafbf86 c98e6473; da61e107 6b8c8137 53b6e6db|695a1ac9 f26a9e0b 61e1f486 b974a0ab; 277ea563 e914dc33 132d85cf 8520f133; 9de45459 8649bcfd 50cd0f28|2cb654ce; f3abbb14 2b0f284f 10f358a6; 61959f33 873977a2 b1f516ca|69eb1994 7fa68a59; 6e2d8477 f216cacb d33cbf70; a52c108a 460dfe11 46d80e40|5804f91e 28a4d941",
+    "chapters 9": "64da8dae; 55b3f17b 9421e68f e9195a0e|934f8e80; a2858794 ab0ddb8c ae1c0500; 42bb4cfe b6f645b7 1d5db624|0822b4b2 871ec2be 10b8b084; 359318ac 9ec64bdb 54c01e57 db4f74f6; 69044694 8ae94938 ecc4875e|f16d2c43 79aa8e7f e52fd76d 2b4b5697; f30b3304 a7a3eaa4 cf83c16d 2ee2638e; d20837eb 17e63732 5493f270|f37acd57; 97909ce6 d41c8c65 ecfdfe7b; 3180b9a3 8093dd69 aa18778a|98e8729b 15674960; 1d8b540f 5da4a38f 23b650e6 9c7cb1c7; d89d16be 5e677cf6 3d5dfc66|fd9d8f14 c63821be a26d4fc6; 77a8d149 1efa8a66 02598689 78331176; fceeac8e d5d04b88 290f0447|2a3eded0 58e434c0 2b47a692; f446c8e4 7ab07c99 dac165ad; 16690db2 f075ec19 15f434d2|bc7d5cb7 b5f4c777; 7ac59eb6 8d09209b 3fc8ab56 fc0ab388; 4b51ee3b e5623b35 42972e84|4a93c46e f6169579 530517a1 be356b33; 983d8f7a 4de13e74 98803161; b3868996 e18a10a3 8f9d60c8|79e7ff87 6e63bba9 0e56d412; fc4d2494 0ce9523f 3d496c74 e6130973; 93be0c87 5b53ee75 90ac4f11|27e5265b 5aef75b8 461aebb4; 2dc63108 9e2fdcb3 3426b5dc 0bd9e488; 86d715ba 267df523 1bf5ce2a|defbdf9e 453af2c6 19f131f7 bafeb280",
+    "chapters 10": "bc8caf6f; 586d79ee 0c015374 d8bd9184|d8336b3f; 24d2812e bd9e5adf 2ff5b473; bcd8a391 524913bb c99b67a0|7baff779 5378e688 3e633ff6 ec74bd80; ac6aad12 44e81f6a 7ed8beed; 3ed84740 6a3537ea 17d59d8f|890782a9 d7632532 49401c31; a35c5790 d0b04c8a ce1931da; 88cc25bd 48e95078 ad08b6cc|6851ad14; cd233fc8 a2f5f170 1d18ad3d; 4251ebeb aaf7002e 5bbba059|f448c855 425c3be4 add248d8; 5ee72a5d 79597884 8a89cff8; f9c3ada2 15d2958a eaffecaf|5b06a763 8bd6f752 179a20f2; e7347925 c4e486dc cefcc769 d010c717; bb65585f 38339d88 ad1ef4ba|40b33b13 bbe56f13 73819fa6 de02542d; 40c5a95c 2337be78 d5dac551; 1ade1979 7a34c989 2042b170|0d3bddb7 a4791ff2; 09142b1e 7e019199; 36bc77af fcc3056c|cb364c47 1e2e09ea",
+    "maps": "c14b019e; 7b584518; fea78dbc",
+    "stops": "74a14678 a5d7dbbb c310ecb6|d3ab669a; 4af75684 fb6895a6|378ebf31; 863e9a52 3fb34cb1|51643b81; 309a4416 941b31ec 1ec72710|7854c3c6; e2c01295 33caee84 0d89b39f|024810e0; 659eb1af aeb11483 d0aaa22b|f91ba747; 0d1412a5 442dc7b9 be9b1922|ba026be6; 114d5fe8 5b3f87e3 25bee0c4|18ddcd68; 81eabdd8 94f94928 7aae6755|c310bb77; 3db003bf 870c4361 00a45645|a0925233; 033c17e8 95470254 633db245|3bbc8b99; fb416276 15ebbd66 f97e534a|a39a9094",
+    "glossary": "425e1a32; ee0bfffb; d3c77a67; 9999e381; 061dafd8; 9a3cc0c2; eb4a29a2; e216aad5; d7077426; 9877a7cc; 0bff4b77; 619df79c; d629307e; 4527f94a; 4d181d5e; b4d7f0b0; a8df7196; e9ed194f; be7849e1; 0b5f6564; c85a223f; ad2f1793; 98968fe1; f0423c67; d73be8df; 20d354a5; c224dd28; 675052ff; 686c43a6; 5d333e3c; 070b3036; 3962458a; 89b4acc3; 7cb18782; ad41953f; 0af3dd57; 5474ebe8; 8bfe098f; dd3366d9; 6632b1d3; 67babc4c; 1fdb1a25; bfbd59e7; b63a3644; 8bb5aca5; 170c1f98; 4327b945; d4812715; 8a3c8292; de7ca228; a0e5e402; 7286f485; de380ea8; 60b47457; 38775043",
+    "years": "06a5269a b839dd56; 9d216835 f8f851a3|2f4c663b; 54f6e058 862e4e46; c0ef2cfb 20f1c63d|2f4c663b; 86b7d316; 797e8cd2|cc7676f8; 59d6d2be 239ad36c; acac1164 607a4e7e|ae18e55f; 0d256192; 47483fe8|2f4c663b; abc3819a 266497c0; 84b2394a 450b9c39|cc7676f8; 99523d73; 9f2e4371|572a3d15; cf99af46; a6317264|0a118eb7; cfcf6e7c; 37dc3f0b|0a118eb7; c5464282; b22af663|3f08c394; 328fc344; 11d4a506|3f08c394; 2da584af 594b6e2f; 7a0497a9 25a41709|99ef616d; d5c9c1d2 5048b16e; 7a8e2208 f0e98388|3f08c394; 160b1728; 13040365|3f08c394; b05d4390 d9ddc6dc; bbf8e9a0 6396f9e5|3f08c394; 28881ef2; 1e723cf9|99ef616d; 293f6462; dad1685f|99ef616d",
+    "family": "57260fba 0b5043b0 3e6d6599; f0e14bfa bb689858 a8c00a43; 3c8114ce 1d3a0e51; 2b9b73bb; 8d2ec9c2 c94980e9; 0149aff2 63d2e6cb; be12230b a6371176; 835957e2; 43f70541 bd810d4a; 735953bb",
+    "afterword": "a9b332ff a2758061 81f28250|0b1488a0; 367b830a b2cba7ad; 13fef53c 675cebce e25e4ec1 10d76812 0c588c6e b12e7f87 596a8fd5 22b46c34 dfdc5f3b 4e2d4ca8 5ea3092b c8a95516 512de538 b33db54e 18b7913e 86a0860d d022c5d2 d76e2f1f d82fdb87 8e23cf71 b2aae31d 3bf7212d dc0a04fc 24985dcd",
+    "world": "f3c5ec32; f4433158 051b1200 3ff49653; 8c40d9bf; 7d32b9aa 9413d995; 7ec000f2; 6432be88 b96d23fa d11e9143",
+    "witness": "0e94c51d cb6ed624 570f0936; f981b077 b1b35514 884fd053; 78333d91 fe4afd54 cd7140fe; 614be996 0f6416f0 4d28c0ab",
+    "unknown": "e84623b1 b328f459 20cb5a6b d1261e27 c243015d af7f67b6 abbf55cc 03c4d7d8 d03dff81 efc0d794 3a732b5b e58a6a64 f1f2180c 4bb163cc 9e49b08d 595e78b7 937f3263 9a152a68 a2e08e12 c2a32d7a 301b2319 8f6682e3",
+    "sourceIntro": "d2fe1393 444d7451 b7cbc8b8 1a800420 cbd34b6c",
+    "sources": "6bab7154 f7c0bacf d5b62e4f|1270a57c; 22709426 0eaea638 8efc0ceb 619018be 5d3a34b4 9efd8945 93be0704 69769531 849bdd0b fe762d54 94f83c0f ca5bc6ec 0345f3ee d7631c39 65f6d6e5 e72274e7 a76b6d71 1f894fcc 8a5b4f6a c21dd535 ca7fcdda 02900313 60c3a4f5 7666f72f eb331c88 98e7e235 b8d101b8 d6bf0d51 0392efd0 befadeba c2b3b4ba d5c28e14; f7d6551a 5a779dae; 5829c289 3740e272 14098773|88ddf515; 01afa780 7af1496b 57202d54 3bb70d37 60884ad0 df13c0c1 fbf09404; 9ef7365d 7a1edfd1 dc59cac6 bf32980c 5dcf228a 1cec49f9; 1576aacf d16ea08e 5e794622 cead825e c9ee0786; d81c937f 2457c9a1 a0cdae69 6d432c20; e6f0c2a5 0e718f22; e4b6ba1f b3addc48 cdc0b3ed; 4e8f44c7 e3086687 8dd5db39 202cff36 57654a5b; 63782edd; 5e08d3ed 7fe46de4 2e7ee279|4509083f; 405ed014 fbbc4674 994a67e0 77a49137 9689decc 7de6e4e9 cf8b4bb4 6f1a5d17 e55254a6 8832d8f1 9a89aaa4 bbcdc44c b75145d0 fff407ec 52ebd761 dd8acf16 0b040383 b19d21f6 c472280b 4355124d 687e86da eaf10c7b e359e80e 9c870bc0 f0defc00 727bb088 e59621e1 c7e963a8 39c0d1f6 1d8b8c92 d294155d ab15e443 c691c371 16c69118 4876dc2f d9282f7e 7d0b6631 646b5b29 71e5db2e 640911fe e0bc3848 af9b0721; 44fcbf1b 036c5587 5c570efd|d18d964c; 30cecab1 57ae85f3; c2dea221 5d779fcb f9fa8133 d6923c1b d20d30dc 831e4d3b 7eba39e0 fdab55c9 b8969775; 12c105e3 7a7fa99f 31ea6977 9c6e27bb fddd8bd8 80f27d62 2ddb993a b0fb3e64 c93930a2 05207d76 31289d02 5302c3d3; c9b43130 4709def4 edaccea1|905cdc94; 665cfe24 0b206b5d 270f0fa6; b9ef35af 99fc9edf 03a5c708; 0766ae1e 9bd582b7 d2fb4edd|98f2f3a3; 6d96c88a 07b11d6f 728561b9; c2187639 8cdeea78 ca2f1f1a 6dca5e2d 47a066e8; fedcbe0f 7f8d5288 eaf706b0; 9e5116fc e17db76c; 3e79afe8 02a4f24a fe679c42|a7d0acf4; faa9dabe eaa92cc6; 6894c9ee f18199ef 6839729c b24e785a; e463661e e9117b9a 3d8073b7|3af1b5d6; 0d016ae4 86c86e69 1676ab1f c214e958; 41584db4 00b95452; 9f17fac0 c9127efb 9e9c8ea2 e8799910 d1ec9006; c4b22046 490e79a4 3f047093 5211bc47 530706e1 57654a5b; 289628a9 9df70d59|91cb2e43; bccdad1b 893d57de; d9e19773 d743eced d9098a04|7e291f5c; fc8f47b9 43518d75; be05c6df f06669d7; fcfdaeb5 83940c6d 4d9a4409|0f888301; 84b65ef8 9c9002ef 3fbee799; 29d9167e b860a32c 3ac6c11e 73e57218",
+    "pictures": "fabf722f|191b5537; 5fe4110f|3a09cb29 0c474592; c33e0c73|a5797507 fbc07890; cb7fb49d|908717f3 aed074a7; 5669c9ad|a12668cf 9f39cabc; c8c0d8e6|aee58553 ee5e9a98; da7bc421|16eb79ed 942620a6; ebbee45f|e497f7cb; 7d771e0d|8dd5c116; 11f7cc0f|c32bffd6; c76b25fb|0ca45226 3b6b02e1; a5d606cd|cb2b44c8 79d926bd; d4ad747d|a13d4a88 a398730d; 297adc8c|10953c53 3b2bde27; a07e6e14|934cf6af c13f144e; 5ba2395d|d8f1b552 de40b129; 08edc45e|a5f86e11; 9bb92a28|5977c109; a320d8d8|60ae4187; 84a746bb|2766bac3 09cfed88; 4a18ef34|ab921707 a8935436; bd5acea6|51a1f5fe; 7651119e|d18b37ad 4997abb2; 6bad88e3|708edae9 5322f15e; 308b3c5b|6d4ce2c8 59ef8ce4; f7a5bd21|dce14221 d10cb6a8 ceaf1f36; 3d817c11|8226c5b5 23d12567 7b0b9cdc; f76014e3|97240052 d9a76960; 562bc68c|f579642e; 267aa854|16d63545",
+    "visit": "057a344f; 16bf8dc0; 2d6ac6f7 c6cea5bf f7353e7a 50bd3228 ca217113 80c06402 1e1a91b7 05de9d11 8e7bec35 5f423c0c 51b41f8d 62ea271b f715aeda c627a82d 2bbda0b7",
+    "reading": "fda35240 c4592f45 b6e871e0 8d167889 feef0e9b 6e3fa39a c964daee c546e79d 0b500ffd 42435952 64112bc6 09b1e9fb 5cb1937a",
+    "sentence": "742d6612",
+    "attribution": "280a7def 99d83678 9eba8203",
+    "exercises": "ae75081b 9a1c86c0 d3d85314; e7f45482 0885c4ea 9cb162ea 0b06f92f; 90d04fb7 501074d1 f6e999af 1dbab677 53a49756 2c756093 d0a82f06 8172746c dea6cc09 6fa0eef4 7061dab4; a92e7845 f061529d e2a16128 33652195 2ee3632d b5fa4b26 44c27499 dea6cc09 0847518c 47f4ad50; c0152c03 a4623204 50d6655b 27d3af2e ad80087f 46be5191 a1c07a32 d2dffed8 3395d232 87e2d349 dea6cc09 57e07f75 d8c48509; 222dbd21 f081f4bf ffffcf75 0d28ecdd d40c3c8a 37534860 1be1190e 936df12b c1f4e273 dea6cc09 8d4413ff 551229b3; d18206b1 87a4c65c"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "page": "bio/anna-yaroslavna",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 901,
+      "of": 901,
+      "text": "8dc78663",
+      "faults": [],
+      "statements": 421,
+      "named": {
+        "wrong": 4,
+        "stronger": 32,
+        "reference": 3,
+        "uncheckable": 4
+      },
+      "settled_in": "#14392"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 55,
+      "of": 903,
+      "text": "b6c461ed",
+      "faults": [
+        {
+          "id": "3925e911",
+          "kind": "uncheckable",
+          "said": "У тій самій розповіді є й церква святої Софії.",
+          "why": "Cited source Махновець, Літопис руський (1037) at http://litopys.org.ua/litop/lit08.htm could not be opened: sandbox egress blocks plain HTTP (403) and https://litopys.org.ua redirects to HTTP; local MCP sources DB is empty and no copy was found on archive.org or uk.wikisource.org.",
+          "settled": "kept: the checker could not open the site; opened since: the chronicle under 1037 names the church of Saint Sophia"
+        },
+        {
+          "id": "c56fe1fc",
+          "kind": "uncheckable",
+          "said": "Дослідниця Софії Надія Нікітенко звертає увагу на написи на стінах із двома датами, 1018 і 1019 роками.",
+          "why": "Cited source Нікітенко, с. 125 at https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939 could not be opened: nrpcult.ukma.edu.ua and Wayback Machine returned tunnel 403 Forbidden, and no copy was found on archive.org.",
+          "settled": "kept: the article did not open again; the first check had compared these words with p. 125"
+        },
+        {
+          "id": "11635678",
+          "kind": "uncheckable",
+          "said": "«Заложив він також церкву святої Софії…»",
+          "why": "Cited source Махновець, Літопис руський (1037) at http://litopys.org.ua/litop/lit08.htm could not be opened: sandbox egress blocks plain HTTP (403) and https://litopys.org.ua redirects to HTTP; local MCP sources DB is empty and no copy was found on archive.org or uk.wikisource.org.",
+          "settled": "kept: the checker could not open the site; opened since: the chronicle under 1037 has these words"
+        },
+        {
+          "id": "40785b58",
+          "kind": "stronger",
+          "said": "Луняк припускає, що писар міг помилитися на одну літеру, а мало бути «rusam», «руську».",
+          "why": "Lunyak writes that both rufa and rusa mean red/red-haired (червона, руда) and are synonyms, and only adds that it is not ruled out (не виключено) that the chronicler meant Rus' origin; glossing «rusam», «руську» omits that rusa itself means red-haired and states his suggestion more strongly than he does.",
+          "settled": "corrected"
+        },
+        {
+          "id": "f76d2835",
+          "kind": "reference",
+          "said": "Фліш, с. 1 ⟨https://archive.org/details/lergnedephilip00flic/page/1/mode/1up⟩.",
+          "why": "The note cites Fliche p. 1 and links /page/1/mode/1up, whereas the quoted sentence appears at the top of page 2.",
+          "settled": "kept: this note stands at paragraph 27, whose words are on p. 1; the same note at paragraph 28 is corrected to p. 2"
+        },
+        {
+          "id": "9b03f5bf",
+          "kind": "reference",
+          "said": "Прим. 3: «On ne peut attacher un grand crédit à ce témoignage».",
+          "why": "The quotation is exact, but in Fliche it is note 1 on page 2, not note 3 (Прим. 3).",
+          "settled": "corrected"
+        },
+        {
+          "id": "4fae7ea6",
+          "kind": "wrong",
+          "said": "Там, де йдеться про спасіння матері й сина, писар копії поставив їхні імена поруч і обидва вивів великими літерами — ANNE і PHILIPPI.",
+          "why": "Ward attributes the majuscule names and placement to the scribe of the original 1059 diploma (William), not to the scribe of a later copy (писар копії); the pro salute clause also names King Henry's soul alongside Anne's and Philip's.",
+          "settled": "corrected"
+        },
+        {
+          "id": "faacc13c",
+          "kind": "uncheckable",
+          "said": "Наприкінці XIX століття, за часів союзу Франції з Російською імперією, знадобилася й грамота із Суассона про два вівтарі. 1896 року виготовили знімок цієї гр…",
+          "why": "The first two sentences match Lunyak Historiography, BnF Picardie 294 fol. 38, and Prou p. 48, but the third sentence (29 May 2017, Versailles, Putin calling her 'російською Анною') relies on Boguslavska 2019, p. 9 at https://nrpcult.ukma.edu.ua/article/download/184216/183954, which could not be opened due to sandbox egress tunnel 403 Forbidden (Wayback Machine also returned 403; not on archive.org).",
+          "settled": "kept: the checker could not open the site; opened since: Bohuslavska, p. 9, has the date and the words"
+        },
+        {
+          "id": "69cd1a17",
+          "kind": "uncheckable",
+          "said": "Точний день заміни називає лише цей довідник.",
+          "why": "No source is named to prove that only Dovidnyk 2022 gives the exact day 29 September 1996, and Boguslavska 2019 at https://nrpcult.ukma.edu.ua/article/download/184216/183954 could not be opened due to sandbox egress tunnel 403 Forbidden to check whether it also gives the date.",
+          "settled": "corrected"
+        },
+        {
+          "id": "284f092c",
+          "kind": "uncheckable",
+          "said": "худоба: Свійські тварини, яких тримають у господарстві. Тут велика рогата худоба. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "ULIF (https://lcorp.ulif.org.ua/dictua/) confirmed only the stressed headword and grammar ('худо́ба – іменник жіночого роду') with no definition; the local MCP sources DB is empty, query_sum20 has no entry for 'худоба', and slovnyk.me (newsum) could not be opened due to sandbox egress tunnel 403 Forbidden.",
+          "settled": "kept: the checker could not open the dictionary; opened since: the copy of the twenty-volume dictionary has this meaning"
+        },
+        {
+          "id": "eb4835b4",
+          "kind": "uncheckable",
+          "said": "канонік: Священник у католицькій церкві, де духівництво живе за спільним уставом. УМІФ · ВТС",
+          "why": "ULIF (https://lcorp.ulif.org.ua/dictua/) confirmed only the stressed headword and grammar ('кано́нік – іменник чоловічого роду, істота') with no definition; the local MCP sources DB is empty, and slovnyk.me (vts) timed out via MCP and returned sandbox egress tunnel 403 Forbidden.",
+          "settled": "corrected"
+        },
+        {
+          "id": "965e4588",
+          "kind": "uncheckable",
+          "said": "1054. У ніч на 20 лютого у Вишгороді помер Ярослав.",
+          "why": "The page's source for Yaroslav's death (Махновець, Літопис руський, 1054, http://litopys.org.ua/litop/lit08.htm) could not be opened because sandbox egress blocks plain HTTP (403) and https://litopys.org.ua redirects to HTTP; local MCP sources DB is empty and no copy was found on archive.org or uk.wikisource.org.",
+          "settled": "kept: the checker could not open the site; opened since: the chronicle under 1054 has Vyshhorod and the night before 20 February"
+        },
+        {
+          "id": "703607ef",
+          "kind": "uncheckable",
+          "said": "Певного прижиттєвого портрета немає.",
+          "why": "No source is named on the page or in its source lists proving that no certain lifetime portrait exists (Lunyak only questions whether the Saint Sophia fresco depicts Anna, and Nikitenko at nrpcult.ukma.edu.ua could not be opened due to sandbox egress tunnel 403 Forbidden).",
+          "settled": "corrected"
+        },
+        {
+          "id": "4af56c59",
+          "kind": "uncheckable",
+          "said": "«Літопис руський», переклад Леоніда Махновця, Київ, 1989: роки 1037–1067 ⟨http://litopys.org.ua/litop/lit08.htm⟩, 1068–1073 ⟨http://litopys.org.ua/litop/lit0…",
+          "why": "The two linked URLs (http://litopys.org.ua/litop/lit08.htm and http://litopys.org.ua/litop/lit09.htm) could not be opened due to sandbox egress blocking plain HTTP (403) and https://litopys.org.ua redirecting to HTTP, so the year spans 1037–1067 and 1068–1073 on those pages could not be verified.",
+          "settled": "kept: the checker could not open the site; opened since: the two pages carry these years"
+        }
+      ]
+    }
+  ],
+  "sentences": {
+    "whats_new": "1276c472; fc60e7ee 628d9b5d; 8f4c8e03 15f9013a",
+    "title": "2b2f77ba",
+    "role": "80bca872",
+    "period": "55abd7bb",
+    "opening": "afed0510|ac1b044b 8a4742af; fb3a649c|981aba89; 420c4f88|dc79092c",
+    "chapters 1": "892f87b5; 9bc33466 34595680 8a8959da|069c4bcf; dcfe6c13 125ded4a 5657aa1e; 0ec80a1a e43f8449 15c36633|b78cef58 0ddce304 96f5b7ea; 16bae37e 03d6111b 88c95ddf; 67237568 13528935 360d2fc0|b78cef58 8e62866c; 9d8e894c d2ea79cd caad7df3; 7f797a54 92bcbc12 334fc1cf|b78cef58 8e62866c; fb5031bf 37d5ef4a 4500351a 9615c64a 7f0bc9af e9bbffde; 83d05369 e867aaec df9bba69|f593239b 2a56c5f0 7ba1cc08 1b7b52be f464ff6c 80d0b424 62fbfdcd",
+    "chapters 2": "dcd4db5f; d0087ba1 df44ab79 754829e5|8337e1fc; 938ab180 fa9cccbb 3925e911 284fd0be; bd63e130 c991430f 527b904e|429d538b 105e8bf9 4bc928d9; 1812c52e 68bee8d7 7fbe2165 3fb4490e; c33a35c5 1cad77a5 8127cbd2|1b7b52be 338c8423 1b7b52be bc9b261a 1b7b52be a23eaea5 97c13e7a; ba37ebc6 8737b404 994e0cc7 56ba5146 b61f5cac 0ede7f46; 8761a779 46601374 330d703c|1b7b52be a23eaea5 7eb77303 57eb5026 7eb77303 20ea2e5c e1370643; d20b49cd 49717714; 4730ffc7 64627f1d|1b7b52be 11b47787 a16fcbe1 1b7b52be 3ebd2073 318db29e; cd42dbcf 25c21c3a c85adcad; 51cc7ca7 21ae7d4c 6c62a188|4c760ece 201ec6b3; bc07e65c 487d9ddd c56fe1fc b577f73f; e4feffc0 06cb7eba 1c52c1ac|429d538b 11635678 14bc6a22 7fc28eb9 aca3355a fd1ad401 a02f058f; 1a6bf6bb a4942aed 5c2906e7; 0805ebab e5708047 8654a02c|14bc6a22 4c760ece 201ec6b3 7fc28eb9 aca3355a fd1ad401 a02f058f",
+    "chapters 3": "18dd654b; e6f2196e 077d1262 210d5b9d|75b1d467; f87c9bdb 69a8d887 53b0876a; 8ae4f4db a7f57fd6 2ae60660|4a034a9c 780a4f57; d1773e50 c1cf84aa bc6ebd8a 87b3ff77; 9ec809b4 d5f8713e 29d680e2|dd87ebeb 0b596d72 bfe82c03; 756bbde3 8ace5038; 12766c7a d54a9f51|6cfdc60d 40bcf4e9 6cfdc60d 686dabe3 6cfdc60d a8bc30ee 6cfdc60d dcf03ade; cdf2cdf4 564782f2 671f0003 b7773ce0; bce98405 90186add e663b072|6cfdc60d a8bc30ee 6cfdc60d dcf03ade; 576fce53 df7536c2 bea734ac 110767c8; de24af87 3823c9eb 52a2cea1|6cfdc60d 3cf6f32c 76a0456d 0828cb92 7eb77303 bce73357 b2028d62; d99b7437 198c72e0 5784210a; 5082b576 9f05b486 a60d5a71|01127d41 44825889 ed4faa64; de8cc488 12304f6b 8c85e44e; 5186e0f6 c7fc99d4 675ac9ed|e05aa254; 5de7c016 ccde6e2a cd385ca3 3083a3c7 35897bdf; 264390ef d8db0f44 49224fda|2799404b 7c466249; 311d4140 219edb8b da80aa50 c79a8d24; 131cbf09 4b58e6cf cf997f27|01127d41 738a667f e1ffda93 3afe97ad 0c192fae",
+    "chapters 4": "cf25330d; 7dfcc504 e7f57be2 8a7f46b8|b43d465a; 84457e06 f99359c4 1877d685 9c38315d; 03e919a5 62a96f03 290ce98a|6cfdc60d 40bcf4e9 6cfdc60d 1778083b e496f395 e7cf18ec; eb69736d d7d2f27a 02afd830; ea428b7f 8530a06e fcbc5951|96e72252 b4e4bca1; 9059433c 44a6ad3d ddf7faec 17a7a7fe; 97c43f6c 8e5473f4 eb8f077e|543c46f3 bcdc4f5a; 3e3913c1 d192f885 b91fc867; af9511e1 9a27ae3c ba5fb5c7|7af79086 2a6e6d85 9a0fa1ad 70b01981; ea650880 43047c7f d06cd126; 65089b95 d686a5e3 b203bd2d|7af79086 2a6e6d85 9a0fa1ad 6bb704f3 0737f1d5 73913d54 cec38041; 805f13bd 318c7cb9 a5703b50 2595998c f54326a1; fdd32bd6 c67849e5 f7cc60f1|031a0201 62fbfdcd 7af79086 2a6e6d85 9a0fa1ad 94cbf960 0a6969ec",
+    "chapters 5": "b30e710e; fa9799be 809888a7 7fcd9264|de54825a; f36f4f43 6add3a06 a24ed3ad 0eab3740 b4a4e3b3 2a27d078; efbcff3a 718f3986 024d577e|96e72252 b4e4bca1 77396b07 f76d2835 08075cd3; 53f00fa3 17bae433 fa28cfb2 6b3f10aa; 154b6168 2296c63b 2b56eaed; 614d7ebd 521f84ef 22b7fa46|b78cef58 0ddce304 96f5b7ea 7abf5d4b 82a986a7; 7526fde3 86b4f151 ba616232; 1e342d69 a84a67e4 c2142c71|73913d54 6bb704f3 a03171b3 188601fd; 9169f05f 7ce00707 937e5fee; 5f8ad9c0 3c167f83 2cdfb6c9|45ff16cc; 361aaefb 7d405304 94ad10e6; 51988b89 6f08da6a e8e2e3ca|45ff16cc fc042c2a 8bb34066; 8d07190c 91e3f82d 06a7bf70 95cae4c4; 23a866eb f1db124e 1c7bd5cf|167d6362 de02bf1f; 27750e37 5d6afb4d 09081219; 1e8b68fc 20647897 c6d4e87d|b16592b6 7a4af4eb 5e009ab0 1efe34b7",
+    "chapters 6": "8350e607; ba5253e6 5920b07b 2c057a10|8660f780; fad155a8 929f6660 77e7bd95 d3692bc3; 6b7c0b2c 1318fc54 da5ae625|73913d54 6dff89da 464b2b31 187dc23b; 190e52fc 661b23ed 23b49040; e3bb7979 d02a5cb7 ebc502d0|57dc5bbd 63cace53 85331c69; 48129d83 6974b616 44643c9f; 9c9c438c 1720dc60 24ae23a5|eb0bee3e 9b245a5b; d619a375 71ae1e51 5287f188; 03d4c135 e987a337 c7ba0618|b6f7a768 8e009d8f 4c760ece 5c375fa0 283b98d4; c047e97e fb0a20cf 2f6c3b5c 0b1ea615 ba701591; 45929583 9a384f46 d9ae9033|9b8bcf6b ee2408d8 3c15bec6 bd9c3523 70a5ddbd 8fc62dc5",
+    "chapters 7": "471ab995; 7ccc0014 823028ae 7b1ec18f|47879b59; 401529ff f0edce1f; 47670e84 e4cd4f09|6bb704f3 a03171b3 85332e9a 59b29ce7 5f500339 5b7d4906 cf54b3ff; 01050987 c29240d3 280bed9a d0c98c63; 7f861528 7682a672 31d3c369|af24e7d9; b5425b91 d291f26a 9ebe50d8 0ab80c35; 7bd650d7 d7762aaf 69b0a5a2|85332e9a 59b29ce7 5f500339 a49e83a3 eb378468; d92dc6db db9ed7a9 9dd0c66e ad68c9ee; 913bd49d ee4b0ede 4c0b392e|85332e9a 59b29ce7 5f500339 af24e7d9 c92c3b59 47670c48 e496f395 f4341126; a0be75b1 254d3441 90e25640 61dd33cd; 1dfb43d0 f3a91a60 c24ac0a6|0ba96f3c f593239b dadb5aaa 357ee9d8; 72a7a586 21bc63e2 7afe36b7; c1eaacd3 dbb97a49 bc6c2a0f|c4b423af f6b2ad3c bd9c3523 7d0db326",
+    "chapters 8": "19317291; 1a9a02e9 e021c187 808abfa8|cab962d5; 3df23678 6d94dcce 30b31a71; 26e6ad59 39a28659 c534c549|8fca93d0 43c102f2; 5ba814a2 342d2dd1 3b72ac69; d415ac40 42c9c40d 467cd8e0|6bb704f3 0737f1d5 57dc5bbd 63cace53 43c102f2 85332e9a 59b29ce7 5f500339; fe4d7b86 dd4cf791 2c3c5868 553eb8b8 5856ff2f; 1e3ce2fc bbb7d25d f58e3f2b|8fca93d0 e9a73a61 7eb77303 335ff3d8 bd9c3523 7d0db326; 7c2b3548 6342dc1e 02130bce ca1705c9; 13fb6fa0 3e91bee7 b9735c68|b78cef58 8e62866c 8fca93d0 8cd8a866 9b8bcf6b 3b19933f; e14f6872 df17fb6f c7e3603f 5c73cc03; 450a5435 44dfccb0 706931fb|dacb8c7c 599e7f51 4e70f42e f3ef7771; 17d6084e a6a2aa49 20df78fc 791201a4; b1bebec5 68bc1855 b6c864fb|927355a3 29d25865 74c5df2c",
+    "chapters 9": "64da8dae; 55b3f17b 64403c8d a1161000|5556ce96; 7d755a11 b39b1fd9 58239037; ae674ae3 bc4737a8 c2a30923|b78cef58 0ddce304 96f5b7ea 03b0a623 38363c6c; 02feacfd 18d5262f 81290f57; 381f3b66 9d8434d2 87d34c81|38363c6c eed0aa64 3392e4e3 a3ef69e5 ef59f286; a35cf7ec 5b67db61 3121193c; ea4e5537 16d49220 59cff28a|a3ef69e5 ef59f286; df9bb141 3b64c2e4 3a5965e8; 759da07e ca4bd90a 71b06e32|b720c91d e47e78e1; 439fa407 df7f4a44 670b56b4; 53d2c486 d47364f7 4f691245|a3ef69e5 ef59f286 7e1a3ed1 2e2997b3; 9566709e 3a12d697; ec3ebe98 f16aa40c|7e1a3ed1 2e2997b3 e2b47d13; 1a01bb48 2a3dc796 6db18655 8a891856 1c03db3b; d1400a43 2f462fdb ead4ec95|1375602a 5c9b34ec f593239b 776dd594 8db9a8c1",
+    "chapters 10": "bc8caf6f; 586d79ee 9debfda8 dd886b5f|a0eba0e8; d741d016 6761f3c3 f7febbf6; bdab0cc9 2475c93c f17a2231|9c3b1240 1bb96433; 9a35e6c3 818e3fb8 65749c4b; 67d3fcca 6c69f22c 9b427450|f593239b d80dcb12 7c3d2e6e ccf0de34 1bb96433 cdf704b6; e607478d dd55d6a2 6c316127; 2525b9c0 3c165f6b fb9e5916|e9a73a61 7eb77303 335ff3d8 7c3d2e6e df6fd072; 898dfb13 8d1f55df 701984c9 264b614d; 77ab0dcd 3b99d0ab bafd95de|e731e740 d86b85b5 b089eb0f e6b11b0f b70deaf1 305f5a77 8a045831; 0fc3afc0 42a92039 d9218710; 26598569 c4b3e1f9 ad9aab30|906c2673 15ef1231 2f5e453d 11859b59; 606e9412 cb5e2c20 14c0eb5b d56b9bdb; 02b02d91 f45476bb 8e214f49|2f5e453d 11859b59 4cb965c3 2ab45614",
+    "chapters 11": "e2f8f546; 3afda6ba 2ad8f528 d66aa1a9|bec0bd68; 7b46248d b68f1f70 dceae69d af4f6743; fe121f3c bca531b0 f3527c5b|bde8581c 076fe1e0 c7a25c31; 0dcaf166 4fb3f116 3707d3e7 7f095015; 06235010 0ab9faa4 cd5aa936|3e18ebe4 da64ca57 21ac8b09; faacc13c; 0f8b1aa9 8e36496f 27b45254 f4fd9bd7; 54e060f4 1b766c19 3a8cc403|f593239b d80dcb12 9e92a719; e8fea0b1 87e3991f e61cc275 e4b19766 856a9b2c 4e2df843; fa7f1955 14d9bda0 65f8aaca|2094dc57 ac2bbbf7; 5762bf58 a41f9400 2435a7b1 d44c52ba; 9f579968 29b76764 43d613e2|eb0bee3e 1375602a",
+    "maps": "576ac60f; e1a4b5f3",
+    "stops": "ee72382d 1c532b17 daa4d55b|61141ef7; 8f7b0a07 7afeefe4 9b7ea556|a9047a0b; 33ab33b7 12b1ed7f 49e55427|12214ed9; 9a7fc383 4f737a13 a86dffdc|c7b80084; c2e38202 1aaa2f0a 760b861c|fbf22e2f; d3cb50a1 5ff44639 b8ec0ac4|d1021532; 6792d025 bd3f3bff fcf86857|1ce7059d; 197f40c6 4d7735c1 2ad2083c|cb6623d0; b6f987a0 4fb67d20 9c289d2c|56b17e44; 81891607 25d4cc8b a174b0d9|837c9d3f; 38f4f00d c50e5ae8 34b87ff9|a60f72a5; 9c18b1c8 1924d278 242016be|4429455b",
+    "glossary": "284f092c; cfa8ef8d; feb296ed; eec5f606; b42a9f26; d0682e04; 40aeccb5; 22f69795; 5d564441; 408ce233; 52b724c7; c7931862; 6b5c04de; f7dc32d9; 7428fcee; 526125de; b4743ab3; 35f40eb3; ae3119ed; 801ad57b; 5ef15fba; 0464964d; f5b372af; ca560721; e3fac907; 450e9f6a; 09efee14; 8db64be5; 31615c23; 0e7cd94c; f2aa3267; 2a953fa9; da04b587; d47929f2; a897d57b; 09b53be5; 69655915; 3c090995; fbe83d6a; 1c3c8d02; b11a8d50; 5d64cd4d; 6e7b61e9; 9834c498; 9f9f313b; 902fe442; 92dadf0b; 45598f91; 113ad0c8; ae3a17ce; 8d0cd709; b7171c24; 0c614e49; 3a020df6",
+    "years": "9073a684; 54819dd8|936ccdf0; 736d5567 365037bb; 820aa74f; c3a33916|56040d03; d2d3cf8a; 7646917a|56040d03; 529dbda1; db694a53|529c3196; 1fc41a83; d3dc9a42|529c3196; b794a37e; e5c3ca7a; 89bcc101|17041467; 029f4baa; 3c839ebc|17041467; 5252604a; bd5ec981|49d6578d; 6b0850f4; 9d17295e; a2cb364d|a14b733b; 9d782cf6; ec79fc1c|a14b733b; 732c86f9; c93dfa05|6781cbcf; 375eceba; 0c860e55|d6cf4b54; 66598450; cce5c6d1|d6cf4b54; e9f2a125 f8371c90; 9c86c8d6 dfebd374|d6cf4b54",
+    "family": "ca22efa5 99555c07 8c05d132; 46e2a648 72b97b5e b47f3e09; fbdc7447 c7aa0190 e61f246c 86d8f6b0; 406020bb ddace113; 852db0fa dca46fd0 6c58793b; 85f6426f d418dec4; 61af7e30 88b6560d; 14ec7770 5e7462da; 0306a3b0 bad02b51 f4c0b8a2 42547dd6",
+    "afterword": "0b78af4e 91018a5f 493063d8|46f6210a; 20ff55cc 3efd68e0; 129722dd 4ce0d954 9e64bbb5 0982453e 920b3e82 faccdc0d 6653bb3c 871e2ad7 1a360077 2a6d6150 72e9e39a c46588e3 cc804db5 3e75c26d adc9139c fc762863 f14ab73d",
+    "world": "a3982fc0; b55fe5a2; ab5fdb8a; 48b4c3b7; 965e4588 242750c0; 429f8ac2 6d3d3aad; f1decffd; d331a932; 0f162792",
+    "witness": "775f93d3 34c39a84 c69aed2e 260a0a12; e7b13d75 c1cbaad1; 27c23af6 f98f1442 1252bd09 174ef9f3; 282dc073 2043347e",
+    "unknown": "2859f0ed c4181476 c978a264 339150bf 0c68499e c5f86d83 36aef3e2 4c9b3db6 cc1e55cb 2eff2fda 4724c178 858b1dc2 4acf69a0 f12e354d 02e87b1e 882b16b5 2499cb92 3eb1ef89 aeeadacf 937f3263 0ddd10bf",
+    "sourceIntro": "d2fe1393 444d7451 7e135d87 4be797ad 33d47883 286e6cbd",
+    "sources": "c01b2c56 143dc543 a825d041|1270a57c; e1ae4365; 10800533 4a10d8a9 c196ceb8 9e9d061f e1c20e23 4af56c59; 19db676a; a25d4a64 9de5e1e6 35681d38 e7705f39 96e004d1 95138ca7 8392a874 e689ebfa d28d82a9 22970d34 243a1f5a b584d0d7; f81bb884 676b22c8 5681e06d|88ddf515; eb6f6523 74094970 8d2c2492 35aee6a9; 399d6b69 747ef65e c22471e3 a41ea1ba; 4ee0d68b 5b2a9e5b ede40bc7 c182b3f3; 5530b211 b60806a9 91b50769; e25da2c1 4e015e41 0fe0b5d2 3df1ac1e; 63782edd; 500e472c 56bb94fc 4a794e6f|4509083f; 3ee84c9c 455a0d78 6de6fc1c 72fd10a2 9f01734a 7eba39e0 195a4765 73491e72 f373b0c1 24c52159 c63a8f28 1fbe5246 b943038d e177e2ed 5302c3d3 cfda6910 89cd1e93 6f0d9fe8 1a7b14ca 443ccde4 c1f99649 fbeb03ec 53f1b3a4 e209f416 9b754e7a 323fb409 9c0965b7 c66b6202 41e5b580; 27ac8f93 18f9d05a 464b5e7f|d7c50bc0; 239d8932 478ee765 680e09d0; c164ac30 83492340; 350e94f0 60e48dd8; 4e686d0e 7e104756 acb18dac|905cdc94; 55c4dc5f; b9e16ab7; 58565fe5; 6b72b9e4; 12a66e87; 15644160; d8c5ec07; d799b089; 33a1d921; 0766ae1e 90cb36da 0f21babf|98f2f3a3; 6d96c88a f3fef78e 34355d94 1f68298f 219c29e2; 9e5116fc 978a568a; 5eacb6dd 8e247d03 454ab263|330c8af5; c0e6e4d9 b8c3ba8f 28fdf4de da2282de 02d02ab9; 05cde3d4 8135edd2; 0aef1b86 6153923b|91cb2e43; 2d914437 5c4bc562; ad4cc68b f7533d29 3b6ccf53|7e291f5c; 1d7eb3b5 d92caf4e; c3cceddb ce53dfe4 7c308558; d22d7232 a4b51b09 d3a0792c|0f888301; 3c222318; 50da1908 0afbd766 12d56402",
+    "pictures": "6b767227|908717f3 978739a2; d58395ea|5fb99f45 ce926034; 4d4c76ae|57969255; 60147bfe|155d7cac e50eecdc; a0e60701|5bb4b826 7903b248; a41d1a93|8e491872; ba368f69|297c3007 fcbbd5c1; 9ec7ef68|d3075eff c355b35c; 740b3cdd|ff63eb05; e0af2883|eb524755 cb1cf708; 798b6773|e5adc4a4 48c5d9dc; 9f3688d3|9294ee31; e54e9e94|c0b961d6; 1006526b|1b8c68fd 1e683c82; 06b725a4|3bbf8242; de181976|47b79697; 9dc934da|5a293828 7bc1db3c; bb962c4d|dad5bb1e; 22a887f4|c5abad38; d1fc52d0|5db83364 d04b56d1; 1d2de6b3|a664d2d5; 436d1faf|87a3bcce 296bc8f9; 636fbbfc|3851368b 46721013; 1ef37a60|d71630a1",
+    "visit": "057a344f; ab7c9c96 4f9ac725 5cc6dacd d51714d7 fd66e3bb 9705a28f 3ca0df68 53c1a40a fb235a37 82f99c8c 51ade860 a593a6d7 e94454f6 b74706d6 0977421b; 10bba467 c69f47b7",
+    "reading": "cf4f7412 53a08fa5 ea618f9a 4dd8d484 2d2d72ad 56ca1fce 22e41d91 ea403db0 9bce9055",
+    "sentence": "c13013f8",
+    "attribution": "0fa2bae2 8c0aedae",
+    "exercises": "24390f63 61befb8a 6684b9f4 dad98194; a0456fb2 a008a81f 02db850d; 56445ae8 83b7f1ec 9c110e87 06e29152 5b7e3da1 c8303f73 e8c2cbc1 a15870ba caee5603 dea6cc09 91728aa8 3115ec6f; 8cc90d68 833b7daf b0ddc384 b6edb7dc d7678668 31e999f9 45c68af5 f437a9f4 1e9236c2 dea6cc09 a2365010 240fa97b; a1a9a88a ae5bf0c9 997cb71e 9af942c1 61afd388 2ccc515a 67f3e80d b0b66c81 c946cd7d 682d702f dea6cc09 f2f031ed 0afab3ab; 7d4d2ee7 1a74eaf8"
+  }
+}

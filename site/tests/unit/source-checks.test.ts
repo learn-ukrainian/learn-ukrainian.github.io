@@ -32,8 +32,8 @@ describe('public pages', () => {
   });
   it('lets a page wait for its record only while it is public and has none', () => {
     expect(waiting.filter((name) => !pages.includes(name) || loadRecord(name))).toEqual([]);
-    // The 35 pages from before the check. A new page must never be added here.
-    expect(waiting.length).toBeLessThanOrEqual(35);
+    // Pages from before the check. A new page must never be added here.
+    expect(waiting.length).toBeLessThanOrEqual(8);
   });
 });
 
@@ -107,6 +107,16 @@ describe('the record', () => {
     expect(problems('bio/x', page, undefined)).toHaveLength(1);
     expect(problems('bio/x', page, check(undefined, sol)).join()).toContain('two models');
     expect(problems('bio/x', page, compared)).toEqual([]);
+  });
+
+  it('lets only a page from before the check wait for its second reader', () => {
+    const old = { ...page, whats_new: { published: '2026-12-24T06:00:00Z' } };
+    const own = check(undefined, neon, { page: old, checkedPage: page, wrote: [opus, sol] });
+    own.checks[0].wrote.push(neon);
+    own.sentences = compared.sentences;
+    expect(problems('bio/x', old, own).join()).toContain('checked its own text');
+    expect(problems('bio/x', old, { ...own, due: 'a second checker' })).toEqual([]);
+    expect(problems('bio/x', page, { ...compared, due: 'a second checker' })).toHaveLength(1);
   });
 
   it.each([

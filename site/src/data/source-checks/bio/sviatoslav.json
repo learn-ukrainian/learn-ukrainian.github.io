@@ -1,0 +1,98 @@
+{
+  "page": "bio/sviatoslav",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1066,
+      "of": 1066,
+      "text": "99eb70c9",
+      "faults": [],
+      "statements": 1082,
+      "named": {
+        "wrong": 20,
+        "stronger": 28,
+        "uncheckable": 12
+      },
+      "settled_in": "#14392"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 46,
+      "of": 1066,
+      "text": "37ce987b",
+      "faults": [
+        {
+          "id": "803ac2ce",
+          "kind": "stronger",
+          "said": "Розмову передає християнський книжник, іншого свідка немає.",
+          "why": "Сторінка 37 підтверджує, що розмову переказує християнський книжник (обрамляючи її біблійними цитатами), але ані літопис (с. 37), ані інші названі джерела на сторінці не стверджують, що іншого свідка цієї розмови немає.",
+          "settled": "corrected"
+        },
+        {
+          "id": "d51cbde0",
+          "kind": "uncheckable",
+          "said": "Тепер усі знають їх у коротшій формі, «Іду на ви».",
+          "why": "Для твердження «Тепер усі знають їх у коротшій формі, „Іду на ви“» не названо жодного джерела. Перевірено Літопис руський (с. 38: лише «Хочу на вас іти»), Грушевського т. 1 (розд. VIII: «іду на вас!»), ЕІУ «Святослав Ігорович», Яковенко 2006, Полонську-Василенко т. 1, ЕУ, Гордієнка 2023, Комара 2021 — жодне з них не містить фрази «Іду на ви» й такого твердження.",
+          "settled": "kept: a remark on present-day usage, not on the tenth century; the chronicle’s own words stand beside it with their page"
+        },
+        {
+          "id": "58c0c7cd",
+          "kind": "stronger",
+          "said": "Він жив у ті самі часи й розпитував про це біля Каспію.",
+          "why": "Грушевський підтверджує, що Ібн Хаукаль був сучасником (писав у 970-х рр.), і згадує Каспійське море щодо Семендера та втікачів з Ітиля, але не каже, що Ібн Хаукаль розпитував про це біля Каспію; інших джерел із цим твердженням на сторінці немає.",
+          "settled": "corrected"
+        },
+        {
+          "id": "40b207d0",
+          "kind": "stronger",
+          "said": "Чи збирався князь перенести столицю, жодне джерело не каже.",
+          "why": "Ані літопис (с. 39–41), ані ЕІУ не містять узагальнення «жодне джерело не каже, чи збирався князь перенести столицю»; натомість літопис прямо вкладає в його уста намір жити в Переяславці як у «середині землі моєї» (а Енциклопедія України зі списку джерел прямо трактує це як «where he planned to transfer his capital»).",
+          "settled": "corrected"
+        }
+      ]
+    }
+  ],
+  "sentences": {
+    "whats_new": "2e589210; 31169413 110ef298; 35d7036b 619bb2c9",
+    "title": "9c24912c",
+    "role": "f04215d1",
+    "period": "55326273",
+    "opening": "721dff28|5abfdcc3; 99041278|47f91ce0 6c3ecee0; 24e166e9|890f2110 ffedfdfa",
+    "chapters 1": "892f87b5; 9bc33466 49c7b4d1 dc5eb7ff|08e1fbac; f43591db 51995c64 92a154ae; d508f251 e4b400c8 e9084dbb|6f8e0914 56db7faf; 231abdc5 fb7f19d0; 2610ad7a 04036e72|347c60b6 d0c7c11d; 1cf5e6d6 8d9ba09e f10f9af3; feb92069 ce3d511a d66248eb|347c60b6 be21367d de46b295; 3a59460c 082d73aa 90f5272c 92c5fdac; 1d59184e d4166a3a 765deb13|7d67773b 3c347532 fdc3bbc6 c14030da; a79f3cde 13b2e0a9 3e4c52c8 db23d193; b1f6309e 535ad890 df1b67e7|86c9d1b6 961a4b85; bb2a81cb 780ba2d3 624ceaa6 1e27fb52 ee9a2ea8; ecfe6b7f 57145055 0d86f31b|72cf709f 57fcc39c 45960fb3 922aa610 25ba88d0; 60757753 ebceb779 a82a5e71 c7d69dcc; 0f38f888 0a0dadbe 3500b817|1d2b1cdc a1b2f233; 39056d74 d937f795 f8eb329c; 5cbb722e d324f741 643ca034|efff8c9a f6047cf5 108e1448 26b54fc8; 22f0316c d07c2589 8ffaef0d; 26eacc26 aa7667c2 43e24d64|89495cd7 ffc31cba; ee5da9b7 0702ed75 f4280d40 0ac860c8; 505ef493 1daa67c0 702f68b1|8d73aab6 644997b2 c3d706d4; 3356d904 fcba9a70 792dff4a 1aed512c; a9673ef5 2da57b13 04047831|7764e677",
+    "chapters 2": "dcd4db5f; d0087ba1 771e0583 0cb50d85|d3fe9396; 3a3f323b dbee7542 27b2df60; d5ce115e 89417fb5 0231e402|341784b8 8dbf2bd4 776b4367; 03961152 c72035be d51cbde0; c275b73a aca4b5b7 6e871ff5|341784b8 0ba3e0c2; 3cdc8ece c4d58be0 36ce7c6e d810c627 9c9db084 1cb017ee; ef9f5e5e 4d6a2c32 84ce5232|677e8c0d 453ce706 50b34bf1; 6357be27 63d10fdb b9b4d25a; fdaaad75 1f9a34d1 420ac5cb|dc18de81 121eea4f; f09cd0c3 08fca226 549acb82 d73fef63; 9fea7f23 9c03b30e c70c783c|f0b64743 ac64cad9 e4e02af8; 1224c973 d796d700; 708718a6 49709a18 192d1d07|e94579de c312ad91 878ba733 55a2155d; b7bb0675 43d5aa33 6a64ed04 68de9a54; 86af7406 425939d7 eeb3e1df|de6266ae 659b95bd 3beeb065; c08243f6 735adea0 88b6e7e6 2c23bd22; c385bf66 2e731bd4 56eb6e9a|4a0c6082 c312ad91 eb11199c b4f1e25f",
+    "chapters 3": "18dd654b; e6f2196e 224c3fb6 61d907e6|668f37c0; 46ebac38 6089bdfb 45faa08f; 5bbbdb9c dbf5d63b 0c1a946f|6ddea074 b4853fb0; f4a1fb0d 716d7879 2f77ccf8; efaf4c50 e788f1e0 5d795f20|5440e28c 2d72c992 6766e166; 5adb9116 f4c52893 4f95632c c4d72c8a 6431a5d6; decfbeb1 bd890d8f 1de96de7|a70bf324 fb088ccf ff3cc943; 4d1cabc5 43784cd1 36beee52 666957b1; 0bd93f86 1f4786af 6b334537|9f713fa7 5da299c7 d2586051",
+    "chapters 4": "cf25330d; 7dfcc504 68c71d8e 845b95dd|50c0f0fc; aed830a2 70e7c6a7 eb5c736f; 263c2722 faac6d46 71f0f5d6|4f29af7c 79fdd0a4 7cc8646c; d028952e 8a87887b 54cfe82e; f303d80a 0a47eba8 f2cd621e|21098562 56db7faf; a979479f 3ee7d1f7 3893c2ab; 1a820a56 b84bd5c5 26b3b36d|9c0dd1ef 104fe548; 85009df5 412beaa5 2d8a595d; 57654363 13c7f5f2 00155d1d|57be07a4 b5684d58 2f694d5c; 89bdddbe 17d67a30 88996d7a 16f75908 cd8be8cf; 237755de d3f1d839 8f49d2b7|0e57cb96 cfd44c1f 3a559157 2775f3ac 24a0862a 4a47de92; 4c560b48 6b097caf 13d2ca62; a40809c4 0960c945 533c9630|d5714164 5814f2c7; 3ccb5053 4cdc4154 359add03; f478d8a9 b2a0f1fb 32f064bc|8b879a72 90038131; 93d6faa7 60cfccd1 780d636d 75e157ba; 46716c2e 1e3f5d5c 3112704a|03f97c37 1f3626a7 713d5cab; e6f8cc95 85c90773 e867e5c0 62030d6d 7b12a880 7de5a832; b8edf40c cb842a11 7489a7c5|21098562 3fe784a1; 0dd54fe0 bb8ff2a8 8f5949d4; d8b395c7 81adeb8a 4c1287d6|21098562 7315257f; 9fadb004 e98aae4e; 262e71a8 43111b6e|21098562 6f16b156",
+    "chapters 5": "b30e710e; fa9799be b4a8d8e0 68954fdd|8123d184; 3ddfb3f7 ddaca3ef; 37f0faa4 f0778c74|3df90528 a18d42c3; f152fb23 2671460c d372b108 60bd2c2a; 17f4d928 6fc069a1 4ccad099|bbded8a8 f8fcd09d d7ba31ab; 35bb8330 339b39dc dd547b3c; ed360335 259322d1 4b393475|94f596b4 44552d4a; f41bb735 bbb0e36e 1084d34a f20f4dd8 1744dc46; 21de817d 4588c3c4 e3620754|630485ce e467315e d7ad6b43 ce423c1c 1047b0f3; ae5adf89 18348c43; cdf20fcf e107f802|93455b1d; ee570b1f 6bb3e5e7 73a4464b; 34935db6 623b5aa8 650c3e02|94f596b4 7b8f7b97 ed3ac697",
+    "chapters 6": "8350e607; ba5253e6 d86ef722 1298f3f0|1e8faaf5; 92faad81 dcf0ef87 276673d8 7ce88dd3; 2449eac8 62a145af 92871d08|dcc8693e 3cf30cfb; ccbbd63b 6effcf5e 9fb6a9d4 d60bd383; 07f05c1a d709ad7c ed27eb26|82140420 b9534c71; d9b89aba 507b39e9 f9ef2570; ebff0389 89bb06e5 a71e90a7|ef67f08e 904f7b4b 4e0d490f; c935605f 219fd79e 2f199589 c888ce1f; a38085e1 99fef25d f1fcc34d|889d1d37 737c4837 1ed7d4e5 68aca7a6; 35c295cf ffdd3c57 16804400; 21fd558e 9bf509ef 19c7d7df|6976a632 69701064 7559fed6; ea5ef498 30e1d71e 5248d44b a542516b; 8ac00934 43dc6f1f 4bc71afc|e7c76735 56db7faf; fe01b1c8 346007d7 afcd611c 58e838e8; a1bd2f1f 1c837d95 93881098|91fc7d9c e6d4076c 8585ba9c; 99823912 239376d5 597a5bbc f4691eff e8876568; 660d4fa8 cb9ad8fa 1c6d485d|9ee64c88 42016d36 2837e902",
+    "chapters 7": "471ab995; 7ccc0014 e47e0ff6 2e3fd13d|e4470328; 8af9a021 c943e95c 871488e1 369678ef; ef688af8 97670085 c9dac498|742e89ca efa56387; ee75f7df 76790b79 17b3e181; 3b7138a4 bea47338 42aff7ed|742e89ca d08d75e6 b7790f07; b6e74764 fda84fd2 ed15b39e 409e83f0; 8affff2e 354fa1df 320d20a0|9f4a64b1 e3ce8674; b0ea3ad7 77a76008 1acfed93 247b8043; 07dfe9d9 d8bca501 cddade86|c3e8bb20 9d05d571 358fd4e4; 3dfe37a5 d10110c2; 23b5daee 3823d263|f1fb56ca be1a3b73; e79e0128 69eb1953 92ff8d4d 79f1320f; 65fe0ed1 efe5d87a 427102ea|bd77bf42; 15f0fdde 17ba759e 73e1aa31; 45de254c d684de79 7dc49949|bdd3b9b2; c3f09fce bf4d086c 60d1df6b; 6c0f5908 684d6c4d 3dba638c|10452ccf f72ea806 6cb342ff; 0eba1a35 dbf35b5f 44b0e994 c89e1f29 d3a6f4b6; cd2a2537 108dc1ac 8fe94d00|7d335f4d 77b07f9e f6495ff1; 8b1d4df8 8ba48fa8; 868adb6e 125c839a|cd51837d; bf8a488b 84064930 c6070de2; 093da56e a9aa2a82 7f65d370|04bbe9a9; 1bcdca82 af11defe 1e6b6141 937a1494; 0bdd83c4 dc2e62cd f4eb9774|69b6b7fe fab41dd7 435f572e",
+    "chapters 8": "19317291; 1a9a02e9 33a11469 7612338f|3d80407d; 877ca152 505f569e 9f5d5a9e; 4d90847d 869a1589 2c4b9907|cd9946f7 85949d22; ab425570 83ac2fbc a9059429 e1d04d60 ba2eef90; 735b32de c8c8ac5b fa466961|6aa0f29a 80885b0b; cb6bc16d 7f15d321 96684480 fe6a33f2; 67fb19c9 d04e911a ad47793a|7e8a83a5 5a05cc8d 55cc9975; ada7b37f 160df9a0 eb2d8b42 bca0a3da; d19cd1ee 27de049e e2aa1cff|1e9e0654 cde8c209; 490926d2 24964b55 896169ba f2dfa1d4; 3796c6e9 24177a8b 1f932cf1|1e9e0654 ad11db94 cff58d60; a08fe36b 96db2913 bc457355 7f8500d9 bb705cb2; 1d9fd921 dc7451f9 8fe7e3e0|417a35d0 a610ac6b a095b1bd; 5ba927ca 733050b3; cdbf34d8 7867156d|a69e2039 e5403727",
+    "chapters 9": "64da8dae; 55b3f17b 09edc26f bde9a56d|e0cf211d; 892debbe cbcf9e52 019caf29 ef6c16d4; d213394a 2f63522c 988813c1|582ac3e3 e1fb717b; c1b9f031 b2ad4256; fcb3c4ee d502956f|fe35cfed d4c31389 d9529478; a678f1a6 1dfd3f1c dbf7c14f ea483dc8; 84f5b56c ec6a35a3 4703889b|6f104fd3 94e2f66c; 1dcc4f02 0e0b8777 06f3043f ae56b964 abcb6575 b249a92b 0305ea1e; e1961c62 5b6d9b57 4cd5ea4c|3ec0f3ef f7b5c95e 2fdde12c d91984db 41452b78 c3611941; 8f15eaa8 86a46e47 1558359c 355fe372; 6d2d2173 f46dc7ce 59b0f501|f404f3ef 2b7b4f00 a6458a23; a42eca80 189371c6 a191a689 7e9fe70f; 0e9a661a 1e04c65a 7017ffb1|e29ad342 163424f5; 667e3383 10159120 fad0bbfd 328f7be2; 8b975385 79058a6f 32354d9d|b8ad7a26 ee97a2e5 ea91b879; c73f63b2 404ad0b3 137c6dc2 f55e9013 15cf6987; 0c380c70 35e73de1 5655a0ab|e32698b6 6d968f4c 70867e45; edae359e 159b52ca f3cef042 ba1ee433; 2f044dd8 f1b9171a 7d048539|c39cb88d 971ece7c d2f7a366",
+    "chapters 10": "bc8caf6f; 586d79ee cc818e33 3d6bd607|4a1b36a9; 86d970ae 0eb78642; 206f5427 4f5ee168|56d34dc3 c157a53d; d4c36b9a 08b61003; 44f3607e c4d3ef24|eb7e1d06 d28d5441; 398fc510 ba2b26f4 59a775f3 f8efdd1f; 976748da 2e7b7978 8616c98c|70247204; 26911375 2b88f39a c2ca39be; aa9b9b3a 521fa9d1 4416ae55|e939f6e4 f9517523 d22e0785; 4681ed5b; 884256c1|b5d2ec22 e32d6707",
+    "maps": "5a6e65c1; 7ca1eda6; 1db266e2; 27d56b8c",
+    "stops": "a431b4ca e09f4887 f367d879|2db64709; 1bf72d01 b8105735 17f81f47|b1823183; adf4be37 30ab486b 2cc49711|0e176375; d1b82f12 8797036f cc01a5fc|deb66236; ba25024e fe3fec87 fbcc1582|a41f0ce9; 5ecf0373 2e8f54a9 2e427080|9d5d6591; 0059ae92 461c6fd1 9d933f0b|07f3eba7; ea9cd58c 42ea57d4 8f5c103b|4da88ec8; 952b0614 0fd56226 7a843c61|7d76b870; a8a14221 fffb9b28 d7007466|f7adb01b; 5ffe2652 e37caa35 85946bae|f6ec909e; d44fc89e 76b61123 97682def|38f36c09",
+    "glossary": "fe25d51e; 9a3cc0c2; 7abd7c93; 4d6b0028; d3ff20f7; 53fcb899; 7bcaaa6c; 36514c07; cdbb17d5; 32ca96d1; 72abf0e4; ec1f63e1; 8a56b098; 8d1b0c73; f680095b; 51d9ee7d; db9ff800; f8c1ccf9; fafeb79d; 48c30f3a; a4a182d1; 26357dfd; 9acdfd13; ced79e64; 98ff1992; 10ce29de; e071c67f; 00090bfd; 1ea63cee; a5e3a109; 7cade2f9; fe32b44f; fed92c91; dbd4d157; 67008a1c; db724398; 0b17078d; 0528e0fc; 641ff297; b8dc6d6e; ab41b34f; 1e65929c; 35977458; f4c9667b; 9f655e07; e9bbb0c9; a9608c1f; de380ea8; 5a2283ee; 89ab41e6; a0c5b909; ca4ff08c; a5bc2f51",
+    "years": "7eba89f5 c8e192a4; a76dfe57 22234b43|8b1f03fc; 1adfd07b; f6bc0b43|8b1f03fc; 1f22f410 fc8aef4a; 45e251d4 9cad4a93|8b1f03fc; 58fd5081; 8fff2148|8b1f03fc; 54ec4a8d 0648b5e2; 3e9346a7 9330288f|826fae89; 6d54c083; b92eb4a1|d959a8e5; b68803fb 7aa59a5d; eefbd8db 9ef2a81e|4861ff63; c5d4aa24; 2f9cabda|4861ff63; 1c66fe67 fe7e3312; d1c8371f ebf45497|51813919; ab950b26; 3cce49ed|51813919; 810de921; b6050c58|289560c6; c2762d58; 9d5086e9; 66336ace|e2a0fb9b; 0cdad1be; 784e5f2b|c1e751ef; 45d9c21e fcd3764f; 922eefaf ae5a2bba|c1e751ef",
+    "family": "0fbcc6da 9414da89 23388257; 02510c3e f073f59a 655d36c8; 97ce8be4 3ed85cd5 e6553b84; 3192121e 709016b2 99519c34; 966c26d3 1e90e062 f2dfd17e; dd71a74a 35068894 034f3707 1325a1c3; 7085812b 72d3d430 9f17d222; 90378e4a 54876a6e 0189d890",
+    "afterword": "58ad3ad6 f166dc66 300a27bf|0b1488a0; fe645aa0 9687e8a5; d8cd2943 f977bb31 bd038d60 f4f2011d 1bdc7705 a6f6e466 1ad9d5d2 48f00dc1 811c879b 189f88af 11e7a6d8 9bb5058a 535a7801 cfa744f1 d8031e9e f04838c8 8977f7ab 6f6aebab a3a9df83 fdfc1c54 2d064db1 4fc282d8 d0587cf5 81ecf777 8d53e332 210823e3 5ec786ec c784f175 be61ba4f",
+    "world": "571799ce; afaba31f; 1992a72f d0a61484; 4013da13; 7f398981; f13ed7e6 0441e539",
+    "witness": "65623591 9cc63a65 4759956e; 11a3bb6a 5f108f71 fa10a85f 68bbe9ef; 432ccfdb 6ae597b1 205b4513 d0df9884; 52830a6c f8230d71",
+    "unknown": "56632583 51134982 cd2c7cb3 f85465ad 6c012f22 9473fa89 4cd01cdb 95e95f6e 3afc1bed ead3345c 99ea4cf7 422e2449 8a66a431 2d803966 67ead3a3 a3eae51a fb17b6bc f6ff890f edc717ae 937f3263 ffa6553e c70cc9f6 9f4bd25c",
+    "sourceIntro": "d2fe1393 444d7451 a0074e5c 3cce4441 f27b30f0",
+    "sources": "7ee65a54 f7c0bacf 363150c3|1270a57c; aace2028 0eaea638 1b33c7f3 67dd175b d6bf0d51 3e0138e2 b2d5b9e0 585bb31b 8a691b73 8f28fee4 040ddd78 9255d0a5 bc7a0ee0 be566ae8 d6bf0d51 42f8041b 3683da95 65940826 03feec94 3f227cfa 0e6cb606 275b4086; b2e3458c eba6207f; b2f751b2 572c0fe6; 2a29a459 7f1662d6 83e5fa43|88ddf515; cadc479a 4795edc1 6901a4f4 7a4d242a ad1a78d1; 3eeb670f 8737203d f49ae3e5 ae0da224 111f5253; a23b5778 3bd7335b ffb258e6 cac8ff20; 232eabe4 03370cb1 e609dd30; 497bfbcc a72f6d65 78d95374 74c6db02; 67ca3861 af92cb5d a9745233; 63782edd; 5e08d3ed 7fe46de4 54fb0d0a|4509083f; 405ed014 fbbc4674 9fa3a15a afb9c6e7 6de6fc1c d6a43d44 a27a3032 c524d88c f8177ba4 fac4b8ee 36f70852 1465e235 66a337b8 b8bdd806 e0385b6e 5302c3d3 d23c8408 49ef8aaa eb95e66b 9fb01502 2b2165a8 d0dd5ec2 a386f7bf 032931e9 110b5ef3 e6451a59 6f1688a4 d7684557 6b922449 2c935700 e6df89e4 ec69f8c5 e149de29 67bee17f e662a103 d02f453a 8271660e ae514443 b04bb05f 444dae9d c4ee803e 797818a2 6cd7323a 04836990 542037e6 bbb815de 967551d0 0a5c1cd4 4eab06d6 8beb61b2 0772ff64; 83ff6aee 06ccaf11 48ce3e92|d7c50bc0; 96d48c90 d5fcdbdd 8d2512fb; 8274fca2 14f57259; 865f579e f150e0f7; 0aa3d478 6e1e419b 19b793b3; bdd83159 d5322fb5 514f7cbd; 985e275b b8c9d78e e7eddc28|905cdc94; a16a495e; 182f4335; 8c2ad92b; f0a64b84; c76a1c4e; d9ea46f1; 0766ae1e 93511994 91683083|98f2f3a3; 6d96c88a ad964782 e70efe73; c2187639 4529beb2 fe5bdc59 28791568; 9e5116fc c1fd713d 27a1a583; 3e79afe8 b2cc7d61 1f61cedb|a7d0acf4; faa9dabe 40e2d5f9 fc81553f; 0ffcdb35 67f46c4d 89a9146a 527aa030 ef7bb179 9d7c7b13 1646b05e a16a4640 25936561 0f4f9c74; 261eccae 02823737 e95f6bf6|3af1b5d6; 48d5618b 2e23f30f ec15192b; a177a798 f5565a06 f85a94f6 8a7e52c6 326b5744 163e1ffc; 6e401bf6 1420e27c 44629f9f 49379758 8797d2b9; 2d62cc33 ef86fcb0 855440bd 11334d61 9530eabd; feaa2e56 1ad58326; 749147f9 655f7981 4e8f5809; 4343285f fda0669a; d36adb84 942e254d; 6abf8e8e f2f4caa8|91cb2e43; c1a6ae48 5a77b1cf; ad4cc68b f7533d29 d32e04fe|7e291f5c; 1d7eb3b5 d92caf4e; 30a46d72 903a7d28; fcfdaeb5 8d6ff18a de440ace|0f888301; 84b65ef8 1dae8286 7d68c4f7; 0e84ad6d 6632c1a4",
+    "pictures": "7fdd9fcf|0aaf58f2; 53fb2171|d7e32225 3ed17f14 1e169ee5; 25b13cfc|c4f9b6bb 3942d110 9ff559ab; 66b998cf|171621ac; 11d1eadb|529f1327 6360fd1d 0cd316f3; 44963077|22e13408 84222328 7b0b9cdc; a68fad23|0019a396; 258b9ee5|2f872034 09683c3d 1d6a1198; 2923cffe|6a7b6799 25551c7e 0754f1b1; 0b914f52|13d9c820; 4bfee566|3ab7947c; 6e3122a5|41c4b99d; 27b66a82|2ec12e8e; 4d392c04|7cfda60f 33908f44 2cd35752; 29520c5f|4baa4d65 8bcab53e 7b0b9cdc; cf67fd79|385981f6; 51f958ed|3d7c576b 09683c3d 10deff24; 33acae53|dcb81c8c c9d63432 3bd3bd9e; 0f1094d6|994932ba; 7d641a10|48366ecb be800e77 941a7d9f; 54af5462|665120b0 8d9bd3c9 453d1854; e3736fa7|e92e719e; 4be50adf|cbf42da5 b8cfadcd; 67e9094b|23531c50 c54896f8",
+    "visit": "057a344f; 16bf8dc0; b6c6a99f 65e5aed0 05dbb17f 382f1a86 b8121e08 2fb33506 1b31ec0a 97a1be57 772c0a85 00f86ff3 b6bea8d0 05f7f243 30083179 cd913c95 a0c7723c 4a5dc303 8c940e01",
+    "reading": "bdcff62a 2ab4b8e5 56cc0c6e fea6c3af d6e3c88a aa019f54 3da932fc 8a383012 8d7d74da ad0584c1 4a656cbf",
+    "sentence": "b8c71176",
+    "attribution": "92d88ca7 4172626f 2d49742c",
+    "exercises": "23d34338 f69a7426 dad98194; 8e55d133 bc131a00 df574ca3 f5c59063; a1ef59cd 8147838d f3795b9b d15e7947 a3295d3c c55e34f2 4ea9c699 ac8b32be d0d519cb 569aa060 dea6cc09 67eaef65 73a9ce8e; eed5e1fc bcf84759 ac987579 92f2144b 045da686 9a51c24f b35f949f dd06c0ed a7c5de3a dea6cc09 2eeec413 8e8a5054; 7d8f547e 6e2cb6b8 17b0d4ca d6f3f01a c01b1b0f 0ef9faaf abb85580 5bcdac49 8efb763e 924ca85f dea6cc09 31f99ad9 f2496d5a aca926eb; 83b96cd6 860cf8ad 3aba9af7 a74612d9 57d4e94b ad70aa4a 4e9d370d eb3343d4 b898ceb9 efb45d47 dea6cc09 93fc2edc a41c0de5 1e255cc0; 0259a968 74e9eb9f 1a74eaf8"
+  }
+}
