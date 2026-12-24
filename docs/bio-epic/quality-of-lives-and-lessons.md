@@ -23,6 +23,7 @@ Each release adds one row. A fault is counted once, even when the page repeats i
 | 2026-12-24 | 3 lives of the second Cossack age | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 3,003 | 180 | 124 | 4.1 | not sampled |
 | 2026-12-24 | Nalyvaiko and Smotrytskyi | GPT-6.2 Sol and Gemini 4 Neon, after a first list | 2,234 | 185 | 111 | 5.0 | not sampled |
 | 2026-12-24 | 4 lives of the Khmelnytskyi age | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 4,612 | 343 | 162 | 3.5 | not sampled |
+| 2026-12-24 | 4 lives, Doroshenko to Orlyk | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 4,678 | 367 | 278 | 5.9 | not sampled |
 | **2027-01-21, next measurement** | The pages published after 2026-12-24 | both models | | | | | owner: `claude-cto` |
 
 **Named** is the checker's list. **Held** means that whoever corrected the page opened the source and
@@ -37,6 +38,9 @@ with the page images.
 The four lives of the Khmelnytskyi age were read in the same way. Sol named 103 of the 162 sentences corrected after
 that, Neon 89, both of them 30. Of those that stand, about a third only modernise old spelling, as the page says;
 others got a better link, explain a word for this story, or stand in a scene that already names its teller.
+Doroshenko, Mazepa, Orlyk and Yurii Khmelnytskyi were read in the same way. Sol named 233 of the 278 sentences
+corrected after that, Neon 123, both of them 78. Most say a little more than the source or stand in a caption,
+word list or exercise. Three descriptions did not fit their pictures; only looking at the picture showed that.
 Of the 448 faults named on the 23 sampled pages, 246 said more than the source, 102 were wrong and 100 were
 wrong references.
 
