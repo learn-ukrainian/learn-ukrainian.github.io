@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/sich-1775/render/draft.html",
     "sha256": "22765131da43194dbaf31f8c4fef13f4dcf1114c560bf0295bf5b955a387a8bf"
@@ -2393,5 +2393,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T20:30:00Z",
+    "en_title": "The Last Sich, 1775",
+    "uk": "У червні 1775 року російське військо оточило Січ. Хто з козаків мусив тікати, кому дозволили піти і хто потрапив на Соловки?",
+    "en": "In June 1775 Russian troops surrounded the Sich. Which Cossacks had to flee, who was allowed to leave, and who ended up on the Solovetsky Islands?"
+  }
 }

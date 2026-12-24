@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/rusalka-dnistrova-1837/render/draft.html",
     "sha256": "e0456dbbda5c627db97dfea87da356a84e0a56737ea492a462d4491b43bc4c78"
@@ -2181,5 +2181,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T20:30:00Z",
+    "en_title": "Rusalka Dnistrova, 1837",
+    "uk": "1838 року цензор питав, на якій сторінці і які слова завинили в «Русалці Дністровій». Погортаймо її разом із ним.",
+    "en": "In 1838 a censor asked which page, and which words, had got a Ukrainian book banned. Come and leaf through it with him."
+  }
 }
