@@ -3,7 +3,7 @@
 `.github/workflows/ci.yml` emits the required `CI Gate` context in two tiers.
 PR events run admission checks: file-content secret scanning, the large-file
 guard, attribution, lint and content contracts, dependency-audit scoping,
-`pytest --collect-only` and Frontend. They run no pytest shards; the gate summary
+`pytest --collect-only`, MDX compiler checks and Frontend. They run no pytest shards; the gate summary
 states plainly that full pytest was not run (operator decision, 2026-10-29).
 The parallel required `pr-affected` job executes literal changed existing
 `tests/**/test_*.py` files, every entry in `scripts/ci/pr-affected-guards.txt` (a whole test path, or a pinned `path::test` id that runs only that test and costs nothing extra when its file is already selected), and
@@ -125,7 +125,8 @@ Operator approval under the gate freeze, 2026-10-23.
 | Checks | PR pytest collection, quarantine admission verification, and `scripts/ci/checks.sh` for every lint and content-contract gate on every tier; fails if any failed. |
 | PR changed tests and guards | PRs execute changed test files, tests that import changed files, tests that name a changed file as text, and all explicit guards; full tiers exit without duplicate execution. |
 | PR repository invariants | PR events only. Runs the marker-only `repo_wide` selection and publishes `pr-invariants-proof`; skipped on full tiers. |
-| Frontend | Every event. Always runs the real MDX compiler regressions (`-m site_toolchain`); builds and tests the site only when the diff touches the frontend denominator. |
+| MDX compiler checks | Every event. Runs the real MDX compiler and Chrome sandbox regressions (`-m site_toolchain`) beside Frontend. |
+| Frontend | Every event. Builds and tests the site only when the diff touches the frontend denominator. |
 | Refresh pytest durations | Full tier only. Freezes one file-weight snapshot for every shard (below). |
 | pytest (1..N) | Full tier only. The full `not atlas_release and not slow and not site_toolchain` suite, split over N static shards. |
 | pytest report | Whole-run checks over every shard; records the tested tree, commit, PR and run, then the runner-normalized file durations. |
@@ -205,8 +206,9 @@ test files this change deleted or rewrote.
 `GITHUB_SHA`, the event ref, action and candidate identity. Unknown events,
 missing metadata, incorrect refs and malformed proof fail closed.
 
-The gate requires Secret scan, Checks, Dependency audit, Frontend and PR changed tests and guards to
-succeed on every event. Duration refresh, pytest and pytest report must succeed on the
+The gate requires Secret scan, Checks, Dependency audit, Frontend, MDX compiler checks and PR changed tests and guards to
+succeed on every event. The workflow validates MDX compiler checks and Fleet security itself,
+before the installed gate checks its original dependency set. Duration refresh, pytest and pytest report must succeed on the
 full tier and be skipped on PR admission. PR repository invariants must succeed
 on PR admission and be skipped on full tiers; the workflow validates this result
 before the installed gate checks its original dependency set. Queue commit metadata scanning must

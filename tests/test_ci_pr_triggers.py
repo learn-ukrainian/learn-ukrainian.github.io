@@ -455,6 +455,7 @@ _GREEN = {
     "PR_AFFECTED": "success",
     "REPO_INVARIANTS": "success",
     "FRONTEND": "success",
+    "MDX_COMPILER": "success",
     "FLEET_SECURITY": "success",
     "DEPENDENCY_AUDIT": "success",
     "PYTEST": "success",
@@ -511,6 +512,7 @@ def _run_gate(
             "HYDRATE": "hydrate-release-assets",
             "CHECKS": "checks",
             "FRONTEND": "frontend",
+            "MDX_COMPILER": "mdx-compiler",
             "FLEET_SECURITY": "fleet-security",
             "DEPENDENCY_AUDIT": "dependency-audit",
             "REFRESH": "refresh-pytest-durations",
@@ -575,6 +577,25 @@ def test_gate_requires_the_shards_when_pr_scope_reports_full_suite() -> None:
             assert result.returncode != 0, (key, status, result.stdout)
     for decision in ("", "yes", "TRUE"):
         assert _run_gate("pull_request", full_suite=decision).returncode != 0, decision
+
+
+@pytest.mark.parametrize("event", ["pull_request", "merge_group", "schedule", "workflow_dispatch"])
+def test_gate_requires_the_mdx_compiler_job(event: str) -> None:
+    """Defect class: a failing MDX check lands because the gate ignores its job.
+
+    The installed gate does not know this job, so the workflow step must check it.
+    """
+    assert _run_gate(event).returncode == 0
+    for status in ("failure", "cancelled", "skipped", ""):
+        result = _run_gate(event, MDX_COMPILER=status)
+        assert result.returncode != 0, (event, status, result.stdout)
+        assert f"mdx-compiler: {status}, expected success" in result.stderr
+    # The tests behind the job: one unconditional step that can fail it.
+    job = _load("ci.yml")["jobs"]["mdx-compiler"]
+    steps = [step for step in job["steps"] if "-m site_toolchain" in str(step.get("run", ""))]
+    assert len(steps) == 1
+    assert "if" not in steps[0]
+    assert not steps[0].get("continue-on-error") and not job.get("continue-on-error")
 
 
 def test_gate_requires_real_event_and_candidate_identity() -> None:
