@@ -1,4 +1,4 @@
-/* The entrance of the biographies, and the page of one era. */
+/* The entrance of the biographies and of history, and the page of one era. */
 .way {
   --line: light-dark(#c9a15a, #7d6a45);
 }
@@ -353,9 +353,18 @@
   margin-top: 0.4rem;
   font-weight: 700;
 }
+.beside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  max-width: none;
+  margin: 1rem 0 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
 
 /* Many people of one stage: small portraits, name and years. */
-.stage.dense .stories {
+.stage .dense .stories {
   grid-template-columns: repeat(auto-fill, minmax(min(14.5rem, 100%), 1fr));
   gap: 0 1.5rem;
 }
@@ -392,6 +401,14 @@
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   margin-bottom: 0.9rem;
 }
+.stage h3 {
+  font: 700 0.95rem var(--sans);
+  color: var(--soft);
+  margin-bottom: 0.3rem;
+}
+.stage.both .people .stories {
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+}
 .onward {
   display: flex;
   flex-wrap: wrap;
@@ -419,6 +436,24 @@
   margin-right: 0.8rem;
 }
 
+@media (width > 1180px) {
+  [data-trail-post][data-section='/hist/'] .wrap {
+    width: calc(100% - 7rem);
+  }
+}
+@media (width > 900px) {
+  .stage.both {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 2.8rem;
+  }
+  .stage.both.crowd {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .stage.both h2 {
+    grid-column: 1 / -1;
+  }
+}
 @media (width <= 900px) {
   .rail ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -443,7 +478,7 @@
   .finder {
     display: block;
   }
-  .stage.dense .stories {
+  .stage .dense .stories {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr));
     gap: 0.2rem 1rem;
   }

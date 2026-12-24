@@ -1,11 +1,11 @@
 ---
-// One era and its people, stage by stage.
+// One era: its events and its people side by side, stage by stage.
 import TrailPostShell from '../../../trail-post/shell/TrailPostShell.astro';
 import Scene from '../../../trail-post/entrance/Scene.astro';
 import StoryRow from '../../../trail-post/entrance/StoryRow.astro';
 import '../../../trail-post/entrance/entrance.css';
 import { eraHref, eraScene } from '../../../trail-post/entrance/eras';
-import { section } from '../../../trail-post/bio/section';
+import { sections } from '../../../trail-post/entrance/sections';
 import { hasStories, inTime, loadStories, ofEra } from '../../../trail-post/entrance/stories';
 import { TRAIL_POST_STRINGS as labels } from '../../../trail-post/strings';
 
@@ -14,16 +14,27 @@ export function getStaticPaths() {
 }
 const { era } = Astro.props;
 const all = loadStories();
+const kinds = (['event', 'life'] as const).filter((kind) => all.some((s) => s.kind === kind));
+const section = sections[kinds[0]];
 const path = hasStories(all);
 const at = path.findIndex((e) => e.id === era.id);
 const [before, after] = [path[at - 1], path[at + 1]];
 const stories = inTime(ofEra(all, era));
 const stages = era.stages
-  .map((stage) => ({ ...stage, people: stories.filter((story) => story.stage === stage.id) }))
-  .filter((stage) => stage.people.length > 0);
+  .map((stage) => {
+    const mine = stories.filter((story) => story.stage === stage.id);
+    return {
+      ...stage,
+      events: mine.filter((story) => story.kind === 'event'),
+      people: mine.filter((story) => story.kind === 'life'),
+    };
+  })
+  .filter((stage) => stage.events.length + stage.people.length > 0);
+const back = kinds.map((kind) => ({ ...sections[kind], href: sections[kind].href + '#' + era.id }));
 ---
 <TrailPostShell title={era.name} section={section} marks={era.mark && [era.mark]}>
   <Fragment slot="tools">
+    {kinds.slice(1).map((kind) => <a href={sections[kind].href}>{sections[kind].name}</a>)}
     <a href="/search/">{labels.search.uk}</a>
   </Fragment>
   <div class="wrap way">
@@ -49,16 +60,27 @@ const stages = era.stages
         </figcaption>
       </figure>
     </div>
-    {stages.map(({ id, name, people }) => (
-      <section id={id} class:list={['stage', { dense: people.length > 8 }]}>
+    {stages.map(({ id, name, events, people }) => (
+      <section id={id} class:list={['stage', { both: events.length && people.length, crowd: people.length > 8 }]}>
         <h2>{name}</h2>
-        <ul class="stories">{people.map((story) => <StoryRow story={story} line={people.length <= 8} />)}</ul>
+        {events.length > 0 && (
+          <div class="events">
+            <h3>Події</h3>
+            <ul class="stories">{events.map((story) => <StoryRow story={story} line />)}</ul>
+          </div>
+        )}
+        {people.length > 0 && (
+          <div class:list={['people', { dense: people.length > 8 }]}>
+            <h3>Люди</h3>
+            <ul class="stories">{people.map((story) => <StoryRow story={story} line={people.length <= 8} />)}</ul>
+          </div>
+        )}
       </section>
     ))}
     <nav class="onward" aria-label="Доби">
       {before && <a rel="prev" href={eraHref(before)}><small>← {before.years}</small><b>{before.name}</b></a>}
       {after && <a rel="next" href={eraHref(after)}><small>{after.years} →</small><b>{after.name}</b></a>}
     </nav>
-    <p class="foot"><a href={section.href + '#' + era.id}>Усі доби</a></p>
+    <p class="foot">Усі доби: {back.map((link) => <a href={link.href}>{link.name}</a>)}</p>
   </div>
 </TrailPostShell>

@@ -23,7 +23,9 @@ Run these from `site/`.
    `cover.caption` in `lesson.json`, in the words of the note under that picture.
 
    For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
-   (`["Київ"]`), to `lesson.json`.
+   (`["Київ"]`), to `lesson.json`. The first place stands in the lists; regions and
+   other names that a reader may look for follow it. When `when` is more than the one year of `year`
+   (`"XI–XIII століття"`), add `until`, the last year (`1300`). A search finds the lesson by every year from `year` to `until`.
 
 3. The import stops, and says where, when a word, stress mark, link or picture would change, when
    the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a
@@ -43,12 +45,13 @@ Run these from `site/`.
 
 A lesson starts with `"published": false`. It is then on no page, in no list and in no search. To
 publish it, on the order of the editor in charge, set `published` to `true` and add `whats_new`.
-A second import keeps both, and the year, the colour, `when`, `place` and a cover named with `--cover`. An opening
+A second import keeps both, and the year, `until`, the colour, `when`, `place` and a cover named with `--cover`. An opening
 picture on the approved page always comes from the page, and then `--cover` is refused.
 
 Until the first lesson is published, `/hist/` is the old page of the history track
 (`src/content/docs/hist/index.mdx`). The first published lesson takes the address. The same change
-removes the old page, adds `hist` to `dedicated` in `src/pages/[...slug].astro`, and sends every
+removes the old page, adds `hist` to `dedicated` in `src/pages/[...slug].astro`, adds `/hist/` to
+the menu in `../frame/route-scope.ts`, and sends every
 old address below `/hist/` to `/hist/`.
 
 `letters.woff2` is the font that the approved page carries for old letters. In Saint Sophia it is a

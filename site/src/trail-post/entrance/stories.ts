@@ -1,9 +1,12 @@
-// The published lives as the entrance and the pages of the eras show them.
-import { pluralizeUk } from '../../lib/i18n/plural';
-import { catalog, readPicture } from '../bio/catalog';
-import { eras, type Era } from './eras';
+// One shape for a life and a history lesson, so both sections share one entrance.
+import { catalog, readPicture as lifePicture } from '../bio/catalog';
+import { loadPublished as loadLessons, readLessonFile } from '../history/catalog';
+import { blocksOf } from '../history/lesson';
+import { eras, stageOf, type Era } from './eras';
 
+export type Kind = 'life' | 'event';
 export interface Story {
+  kind: Kind;
   slug: string;
   href: string;
   title: string;
@@ -27,9 +30,18 @@ export function placesByFrequency(names: string[]): string[] {
   return [...count].sort((a, b) => b[1] - a[1]).map(([name]) => name);
 }
 
+/** The years in numbers: «1240», «1054–1300», «80–40 до н. е.». */
+export function yearsOf(from: number, to: number): string {
+  const before = ' до н. е.';
+  const first = Math.abs(from) + (from < 0 && (to > 0 || to === from) ? before : '');
+  if (to === from) return first;
+  return first + (from < 0 && to > 0 ? ' – ' : '–') + Math.abs(to) + (to < 0 ? before : '');
+}
+
 /** Every published story, in the order the editors gave them. */
 export function loadStories(): Story[] {
-  return catalog().lives.map(({ entry, years, from, to, stage }) => ({
+  const lives = catalog().lives.map(({ entry, years, from, to, stage }) => ({
+    kind: 'life' as const,
     slug: entry.slug,
     href: '/bio/' + entry.slug + '/',
     title: entry.title,
@@ -50,10 +62,38 @@ export function loadStories(): Story[] {
     line: entry.whats_new.uk,
     picture: entry.opening.file,
   }));
+  const events = loadLessons().map((lesson) => ({
+    kind: 'event' as const,
+    slug: lesson.slug,
+    href: lesson.href,
+    title: lesson.title,
+    // `period` can name later times too, such as that of the researchers. A list needs one time.
+    years: lesson.when ?? yearsOf(lesson.year, lesson.until ?? lesson.year),
+    from: lesson.year,
+    to: lesson.until ?? lesson.year,
+    stage: stageOf(lesson.year),
+    places: [
+      ...new Set([
+        ...(lesson.place ?? []),
+        ...blocksOf(lesson).flatMap((block) =>
+          block.type === 'map'
+            ? block.stops.map(({ name, place }) =>
+                // «Кафа (тепер Феодосія)»: a reader may look for either name.
+                place?.includes('тепер ') ? name + ' (' + place + ')' : name,
+              )
+            : [],
+        ),
+      ]),
+    ],
+    // lesson.ts refuses a published lesson without its announcement.
+    line: lesson.whats_new!.uk,
+    picture: lesson.cover?.file,
+  }));
+  return [...lives, ...events];
 }
 
-export const mainPlaces = (story: Story) => story.places.slice(0, 2);
-export const otherPlaces = (story: Story) => story.places.slice(2);
+export const mainPlaces = (story: Story) => story.places.slice(0, story.kind === 'life' ? 2 : 1);
+export const otherPlaces = (story: Story) => story.places.slice(mainPlaces(story).length);
 
 export const inTime = (stories: Story[]) =>
   stories.toSorted((a, b) => a.from - b.from || a.to - b.to);
@@ -111,9 +151,13 @@ export function byLetter(stories: Story[]): Group[] {
   }
   return groups;
 }
+export const byEra = (stories: Story[]): Group[] =>
+  eras
+    .map((era) => ({ label: era.name, stories: inTime(ofEra(stories, era)) }))
+    .filter((group) => group.stories.length > 0);
 
-export const counted = (n: number) =>
-  n + ' ' + pluralizeUk(n, ['життєпис', 'життєписи', 'життєписів']);
-
-export const pictureOf = (story: Story) => readPicture(story.slug, story.picture + '.webp');
-export const thumbHref = (story: Story) => '/hist/era/thumb/' + story.slug + '.webp';
+export const pictureOf = (story: Story) =>
+  (story.kind === 'life' ? lifePicture : readLessonFile)(story.slug, story.picture + '.webp');
+/** A life and a lesson may share a slug. */
+export const thumbName = ({ kind, slug }: Story) => (kind === 'event' ? 'event/' : '') + slug;
+export const thumbHref = (story: Story) => '/hist/era/thumb/' + thumbName(story) + '.webp';

@@ -1,5 +1,5 @@
 ---
-// The entrance of the biographies: begin here, find a name, follow the time.
+// The entrance of the biographies and of history: begin here, find, follow the time.
 import TrailPostShell from '../shell/TrailPostShell.astro';
 import type { A1OrnamentId } from '../art/motifs';
 import type { SceneId } from '../art/scenes';
@@ -10,34 +10,40 @@ import Scene from './Scene.astro';
 import StoryRow from './StoryRow.astro';
 import './entrance.css';
 import { eraHref, eras, eraScene } from './eras';
-import { byLetter, counted, loadStories, ofEra, pick, sharedPlaces, thumbHref } from './stories';
-import { section } from '../bio/section';
+import { byEra, byLetter, loadStories, ofEra, pick, sharedPlaces, thumbHref, type Kind } from './stories';
+import { begin, counted, sections } from './sections';
 
 interface Props {
+  kind: Kind;
   cover: SceneId;
 }
-const { cover } = Astro.props;
-const stories = loadStories();
-// The life a newcomer is offered first.
-const start = stories.find(({ slug }) => slug === 'danylo-romanovych') ?? stories[0];
+const { kind, cover } = Astro.props;
+const life = kind === 'life';
+const section = sections[kind];
+const other = sections[life ? 'event' : 'life'];
+const all = loadStories();
+const own = all.filter((story) => story.kind === kind);
+const others = all.length > own.length;
+const start = own.find((story) => story.slug === begin[kind]) ?? own[0];
 const way = eras.map((era) => {
-  const mine = ofEra(stories, era);
-  return { era, mine, shown: pick(mine, era, 6) };
+  const mine = ofEra(own, era);
+  return { era, mine, shown: pick(mine, era, 6), beside: ofEra(all, era).filter((s) => s.kind !== kind) };
 });
 const marks = eras.flatMap((era) => era.mark ?? []) as A1OrnamentId[];
 ---
 <TrailPostShell title={section.name} section={section} marks={marks}>
   <Fragment slot="tools">
+    {others && <a href={other.href}>{other.name}</a>}
     <a href="/search/">{labels.search.uk}</a>
   </Fragment>
   <div class="wrap way">
     <div class="hero entrance-top">
       <div class="hail">
         <h1>{section.name}</h1>
-        <p class="lead">Люди, які творили історію України.</p>
+        <p class="lead">{section.line}</p>
         {start && (
           <a class="start" href={start.href}>
-            {start.picture && <img src={thumbHref(start)} alt="" width="112" height="140" />}
+            {start.picture && <img src={thumbHref(start)} alt="" width={life ? 112 : 168} height={life ? 140 : 112} />}
             <span>
               <small>Почніть звідси</small>
               <b>{start.title}</b>
@@ -46,7 +52,7 @@ const marks = eras.flatMap((era) => era.mark ?? []) as A1OrnamentId[];
           </a>
         )}
       </div>
-      {stories.length > 0 && <Finder groups={byLetter(stories)} places={sharedPlaces(stories, 6)} />}
+      {own.length > 0 && <Finder kind={kind} groups={life ? byLetter(own) : byEra(own)} places={sharedPlaces(own, 6)} />}
       <figure class="cover">
         <Scene id={cover} />
         <figcaption><slot name="credit" /></figcaption>
@@ -54,18 +60,18 @@ const marks = eras.flatMap((era) => era.mark ?? []) as A1OrnamentId[];
     </div>
     <nav class="rail" aria-label="Доби">
       <ol>
-        {way.map(({ era, mine }) => (
-          <li class:list={{ empty: !mine.length }}>
+        {way.map(({ era, mine, beside }) => (
+          <li class:list={{ empty: !mine.length && !beside.length }}>
             <a href={'#' + era.id}>
               <small>{era.years}</small>
               <b>{era.name}</b>
-              {mine.length > 0 && <i>{counted(mine.length)}</i>}
+              {mine.length > 0 && <i>{counted(mine.length, kind)}</i>}
             </a>
           </li>
         ))}
       </ol>
     </nav>
-    {way.map(({ era, mine, shown }) => (
+    {way.map(({ era, mine, shown, beside }) => (
       <section id={era.id} class:list={['era', { quiet: era.quiet, brief: !mine.length }]}>
         <Scene id={eraScene(era)} />
         <div class="body">
@@ -73,11 +79,18 @@ const marks = eras.flatMap((era) => era.mark ?? []) as A1OrnamentId[];
             {era.mark && <svg aria-hidden="true" viewBox="0 0 64 64"><use href={'#tp-m-' + era.mark} /></svg>}
             {era.years}
           </p>
-          <h2>{mine.length > 0 ? <a href={eraHref(era)}>{era.name}</a> : era.name}</h2>
+          <h2>{mine.length || beside.length ? <a href={eraHref(era)}>{era.name}</a> : era.name}</h2>
           <p class="gist">{era.line}</p>
           {shown.length > 0 && <ul class:list={['stories', { some: shown.length < mine.length }]}>{shown.map((story) => <StoryRow story={story} line />)}</ul>}
           {shown.length < mine.length && (
-            <a class="all" href={eraHref(era)}>Уся доба · {counted(mine.length)} →</a>
+            <a class="all" href={eraHref(era)}>Уся доба · {counted(mine.length, kind)} →</a>
+          )}
+          {beside.length > 0 && (
+            <p class="beside">
+              <b>{life ? 'Події доби' : 'Люди доби'}</b>
+              {pick(beside, era, 3).map((story) => <a href={story.href}>{story.title}</a>)}
+              {beside.length > 3 && <a href={eraHref(era)}>ще {beside.length - 3}</a>}
+            </p>
           )}
         </div>
       </section>
