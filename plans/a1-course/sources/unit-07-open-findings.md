@@ -10,7 +10,7 @@ The author then corrected [the pack](unit-07.md) in `7554b44c74c`, the version s
 | F2 | line 137 | The school book page was said to ask who plays what, where and with whom. | The page asks for the forms of *школа*. The question is marked as our adaptation. |
 | F3 | lines 836 and 853 | *Вершки* was said to have no singular. | It is usually plural; the singular *вершо́к* exists and is rarer. |
 | F4 | lines 834 and 852 | *Варення* was said to be home-made jam. | "Home-made" is gone: it is a dessert of fruit or berries boiled with sugar. |
-| F5 | lines 872–874 | Written records of Kyiv dry jam in the 14th century, and the year 1386, stood as facts. | The year is told as a story, and both sources are named with their conflict. |
+| F5 | lines 872–874 | Written records of Kyiv dry jam in the 14th century stood as a fact. | The wedding of 1386 is told as a story, and both sources are named with their conflict. |
 
 The author also corrected the same kinds of mistake in about thirty other lines. The answers list them.
 
