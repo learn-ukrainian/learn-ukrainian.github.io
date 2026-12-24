@@ -107,11 +107,6 @@ export const storySchema = z.object({
 export type Story = z.infer<typeof storySchema> & {
   next?: { title: string; href: string; body?: string[] };
 };
-export type Period = {
-  label: string;
-  tone: z.infer<typeof tone>;
-  rows: { name: string; years: string; source: string; href?: string }[];
-};
 
 export function validateReferences(story: Story) {
   const paragraphs = story.chapters.flatMap((c) => c.paragraphs);

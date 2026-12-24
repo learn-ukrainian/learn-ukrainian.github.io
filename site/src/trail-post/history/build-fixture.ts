@@ -21,7 +21,8 @@ export function buildFixture(lessons = 'src/data/history/lessons') {
   for (const path of [
     'pages/hist',
     'trail-post',
-    'data/bio/retired.mjs',
+    'data/bio',
+    'data/history/eras.json',
     'lib/a1-entry.ts',
     'data/arc-a1.json',
     'lib/public-tracks.ts',

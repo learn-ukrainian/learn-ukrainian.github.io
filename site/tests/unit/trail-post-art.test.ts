@@ -13,7 +13,7 @@ interface Entry {
   subject?: string;
   sources?: { object?: string; place?: string; url?: string }[];
   licence?: string;
-  topics?: string;
+  fits?: string;
 }
 type Drawing = { file?: string; description?: string };
 interface Register {
@@ -26,17 +26,26 @@ const ELEMENTS = new Set(
   'svg g defs symbol use path circle ellipse rect line polyline polygon clipPath'.split(' '),
 );
 
-/** What makes a drawing unsafe: anything that can run, load or lead out of the file. */
+const NAMESPACES = ['http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xlink'];
+const COMMENT_OR_TAG = /<!--(?:(?!--)[^<>])*-->|<\/?([\w:-]+)((?:\s+[\w:-]+="[^"<>]*")*)\s*\/?>/g;
+
+/**
+ * What makes a drawing unsafe: anything that can run, load or lead out of the file.
+ * It reads whole tags with double-quoted attributes; what does not fit that form is a fault too.
+ */
 function unsafeParts(svg: string): string[] {
-  const code = svg
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/ xmlns(:xlink)?="http:\/\/www\.w3\.org\/(2000\/svg|1999\/xlink)"/g, '');
   const found: string[] = [];
-  for (const [tag, name] of code.matchAll(/<(?!\/)([^\s/>]*)/g)) if (!ELEMENTS.has(name)) found.push(tag);
-  for (const [attribute] of code.matchAll(/[\s"'/]on\w+\s*=/gi)) found.push(attribute.trim());
-  for (const [link] of code.matchAll(/href\s*=\s*(?!"#)\S*/gi)) found.push(link);
-  for (const [link] of code.matchAll(/url\((?!#)[^)]*/gi)) found.push(link);
-  for (const [text] of code.matchAll(/\/\/|&|@import|\\/g)) found.push(text);
+  const rest = svg.replace(COMMENT_OR_TAG, (_, element?: string, attributes = '') => {
+    if (element && !ELEMENTS.has(element)) found.push(element);
+    for (const [attribute, name, value] of attributes.matchAll(/([\w:-]+)="([^"]*)"/g)) {
+      if (/^xmlns(:xlink)?$/.test(name) && NAMESPACES.includes(value)) continue;
+      const outside = /\/\/|[&\\']|url\((?!#)/i.test(value) || (/href$/i.test(name) && !value.startsWith('#'));
+      const css = name === 'style' && !/^(--[\w-]+:[#\w.%-]+(;|$))*$/.test(value);
+      if (/^on/i.test(name) || outside || css) found.push(attribute);
+    }
+    return '';
+  });
+  if (/[<>]/.test(rest)) found.push(rest.trim());
   return found;
 }
 
@@ -67,6 +76,7 @@ function artFaults({ marks, scenes, studies }: Register, files: Record<string, s
   }
   for (const [id, item] of Object.entries(scenes)) {
     entry(id, item);
+    if (!item.fits?.trim()) faults.push(`${id}: no note where it fits`);
     drawing(`${id} by day`, item.day);
     drawing(`${id} by night`, item.night);
     if (item.day?.file && files[item.day.file] === files[item.night?.file ?? '']) {
@@ -109,11 +119,11 @@ describe('Trail Post art register', () => {
     const day = { file: 'mill-day.svg', description: 'A mill.' };
     const night = { file: 'mill-night.svg', description: 'A mill at night.' };
     const files = { 'leaf.svg': svg('<path d="M0 0"/>'), 'mill-day.svg': svg('<g/>'), 'mill-night.svg': svg('<g id="n"/>') };
-    const good = { marks: { leaf }, scenes: { mill: { ...full, day, night } }, studies: {} };
+    const good = { marks: { leaf }, scenes: { mill: { ...full, fits: 'A1.', day, night } }, studies: {} };
     expect(artFaults(good, files)).toEqual([]);
 
     expect(artFaults(good, { ...files, 'new.svg': svg('') })).toEqual(['new.svg: no entry in the register']);
-    expect(artFaults({ ...good, scenes: { mill: { ...full, day } } }, files)).toEqual([
+    expect(artFaults({ ...good, scenes: { mill: { ...full, fits: 'A1.', day } } }, files)).toEqual([
       'mill by night: no drawing',
       'mill-night.svg: no entry in the register',
     ]);
@@ -136,6 +146,11 @@ describe('Trail Post art register', () => {
       '<path fill="url(&#104;ttps:x)"/>',
       '<style>@import "a.css";</style>',
       '<foreignObject/>',
+      '<g a=1 xmlns="http://www.w3.org/2000/svg"onload="alert(1)"/>',
+      `<g style="background-image:image-set('http:example.org/x.png' 1x)"/>`,
+      `<g mask="image-set('x.png' 1x)"/>`,
+      '<g data-a="<!--" onload="alert(1)" data-b="-->"/>',
+      '<!-- --!><script>alert(1)</script><!-- -->',
     ]) {
       expect(artFaults(good, { ...files, 'leaf.svg': svg(bad) }), bad).not.toEqual([]);
     }

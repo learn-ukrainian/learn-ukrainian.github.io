@@ -33,9 +33,9 @@ the working rules.
   `.venv/bin/python -m pytest`).
 - Never modify `.python-version`, `.yamllint`, or `.markdownlint.json` to make
   work pass. Fix source instead. Do not commit generated status, audit, review,
-  or telemetry artifacts; one PR per user-visible outcome — do not mix outcomes,
-  do not split one outcome across PRs. The file cap is a review-size hint, not a
-  reason to stall or re-ask on decided work.
+  or telemetry artifacts; one self-contained change per PR — do not mix outcomes;
+  a larger outcome lands as a sequence of small PRs (rules core P6). The file cap
+  is a review-size hint, not a reason to stall or re-ask on decided work.
 - Do not delete existing files without explicit authorization. Do not weaken, skip, stub, or comment out tests.
   Run the affected checks and report their actual output; distinguish sandbox or harness limits from product failures.
 - Never print or commit secrets, credentials, infrastructure details, raw IP

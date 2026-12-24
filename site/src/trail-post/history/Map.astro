@@ -6,6 +6,7 @@ const { map } = Astro.props;
 ---
 <div class="l-map" id={map.id}>
   <div class="l-board">
+    {map.title && <p class="l-label">{map.title}</p>}
     {map.views && <div class="l-views only-js" role="group" aria-label="Частини карти">
       {map.views.map((view, i) => view.label && <button type="button" data-view={view.name}
         data-box={view.box.join(' ')} aria-pressed={i === 0 ? 'true' : 'false'}>{view.label}</button>)}
@@ -20,7 +21,7 @@ const { map } = Astro.props;
   </div>
   <ol class="l-stops">
     {map.stops.map(stop => <li data-stop={stop.mark}>
-      <span class:list={['l-mark', { 'l-square': stop.square }]}>{stop.mark}</span>
+      <span class:list={['l-mark', { 'l-square': stop.square }]}>{/^h\d/.test(stop.mark) ? '' : stop.mark}</span>
       <strong>{stop.to ? <a href={'#' + stop.to}>{stop.name}</a> : stop.name}</strong>
       {stop.place && <small set:html={stop.place} />}
       {stop.html && <span class="l-about" set:html={stop.html} />}

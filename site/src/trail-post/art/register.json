@@ -665,6 +665,746 @@
     }
   },
   "scenes": {
+    "bird-whistles": {
+      "subject": "Two bird whistles",
+      "day": {
+        "file": "scenes/bird-whistles-day.svg",
+        "description": "Two flowered clay bird whistles face each other on a cherry branch. Red bursts pass between their beaks in the sun."
+      },
+      "night": {
+        "file": "scenes/bird-whistles-night.svg",
+        "description": "Under a crescent moon, the larger bird whistle faces the smaller one, whose eye is closed. Stars fill the gap between them."
+      },
+      "sources": [
+        {
+          "object": "Toy whistle “Bird” by Yurii Iliuk, 1995, Ivan Honchar Museum, KN-7716",
+          "place": "Kosiv, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1121"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 1 (Letters and first conversations): greetings, one voice calls and the other answers."
+    },
+    "ram-and-schoolbooks": {
+      "subject": "Ram planter and schoolbooks",
+      "day": {
+        "file": "scenes/ram-and-schoolbooks-day.svg",
+        "description": "A flowered ceramic ram holds three red tulips beside a stack of three books. A dark blue notebook and a light blue one stand by the window."
+      },
+      "night": {
+        "file": "scenes/ram-and-schoolbooks-night.svg",
+        "description": "Moonlight falls across two blue notebooks and three stacked books. Beside them, red tulips rise from the back of a ram-shaped pot."
+      },
+      "sources": [
+        {
+          "object": "Decorative vessel “Ram”, first half of the 20th century, Ivan Honchar Museum, KN-2441",
+          "place": "Pistyn, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/2977"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 2 (Me and other people): Is this a notebook? Unit 11 (Shopping and clothes): colours, dark blue and light blue."
+    },
+    "reader-and-cat": {
+      "subject": "Reader and ginger cat",
+      "day": {
+        "file": "scenes/reader-and-cat-day.svg",
+        "description": "A woman in a shirt with red and dark sleeve embroidery reads a green book. A ginger cat rests one paw on the cover and peers over it."
+      },
+      "night": {
+        "file": "scenes/reader-and-cat-night.svg",
+        "description": "A pale moth hovers above the reader and her blue book. The ginger cat has closed its eyes, one paw still on the cover."
+      },
+      "sources": [
+        {
+          "object": "Embroidered woman’s shirt, early 20th century, Ivan Honchar Museum, KN-12496",
+          "place": "Berezna, Chernihiv region",
+          "url": "https://honchar.org.ua/collections/detail/3275"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 3 (My family): What are they doing? Unit 7 (Free time and friends): films, books and dreams."
+    },
+    "windmill": {
+      "subject": "Windmill above a village",
+      "day": {
+        "file": "scenes/windmill-day.svg",
+        "description": "Four red sails with pale hatching spread above a winding path. Birds cross the sun over a village framed by grain and poppies."
+      },
+      "night": {
+        "file": "scenes/windmill-night.svg",
+        "description": "Rain slants over lit cottage windows beyond the mill. Its four patterned sails have turned, and the moon peeks over a bank of cloud."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg “Windmills”, 1960s, Ivan Honchar Museum, NDF-2714, record 1083",
+          "place": "Novyi Dorohyn, Zhytomyr region",
+          "url": "https://honchar.org.ua/collections/detail/1083"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 8 (Yesterday): the weather, and why we stayed at home."
+    },
+    "tram": {
+      "subject": "Tram at the stop",
+      "day": {
+        "file": "scenes/tram-day.svg",
+        "description": "A red tram passes a sunny stop between green roofs. Painted hearts line the tram and the border."
+      },
+      "night": {
+        "file": "scenes/tram-night.svg",
+        "description": "A red tram rolls past lit windows. Its headlamp shines along the tracks under a crescent moon."
+      },
+      "sources": [
+        {
+          "object": "Stove tile with a house and a bird by Oleksa Bakhmatiuk, 19th century, Kobrynskyi Museum in Kolomyia",
+          "place": "Kosiv, the potter’s town; kiln not recorded",
+          "url": "https://museum.mincult.gov.ua/collections/kakhlya-109005"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 9 (In the city): bus, metro and taxi; how to get there."
+    },
+    "cafe": {
+      "subject": "Beet soup in a café",
+      "day": {
+        "file": "scenes/cafe-day.svg",
+        "description": "A spoon rests beside a patterned bowl of red beet soup topped with cream and dill. Two slices of bread lie on a cloth."
+      },
+      "night": {
+        "file": "scenes/cafe-night.svg",
+        "description": "A candle lights the bread, the spoon and a feathered rim around a bowl of red beet soup."
+      },
+      "sources": [
+        {
+          "object": "Glazed bowl, late 19th to early 20th century, Ivan Honchar Museum, KN-2281",
+          "place": "Opishnia, Poltava region",
+          "url": "https://honchar.org.ua/collections/detail/2264"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 4 (Food and drink): in a café; lunch with friends."
+    },
+    "winter-letter": {
+      "subject": "Two birds with a winter letter",
+      "day": {
+        "file": "scenes/winter-letter-day.svg",
+        "description": "Two birds on a snowy branch hold a sealed envelope between their beaks. Red flowers curl around them."
+      },
+      "night": {
+        "file": "scenes/winter-letter-night.svg",
+        "description": "Two birds meet over a sealed envelope under the stars. Dotted flowers and snow stand out against deep blue."
+      },
+      "sources": [
+        {
+          "object": "Embroidered linen towel, early 20th century, Ivan Honchar Museum, KN-781",
+          "place": "Obukhiv, Kyiv region",
+          "url": "https://honchar.org.ua/collections/detail/2087"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 13 (Holidays): greetings and wishes. Unit 14 (My story): a letter to a friend."
+    },
+    "mountain-book": {
+      "subject": "Mountains rising from a book",
+      "day": {
+        "file": "scenes/mountain-book-day.svg",
+        "description": "Fir trees and sunlit mountain peaks rise from an open book. A flower-shaped sun echoes two round carvings on the pages."
+      },
+      "night": {
+        "file": "scenes/mountain-book-night.svg",
+        "description": "A bright floral moon hangs over peaks rising from an open book. A tiny cabin glows among the firs."
+      },
+      "sources": [
+        {
+          "object": "Wooden spoon rack by Vasyl Shkribliak, late 19th to early 20th century, Ivano-Frankivsk Museum of Local History",
+          "place": "Yavoriv, Kosiv district",
+          "url": "https://museum.mincult.gov.ua/collections/lozhkar-derevyanyy"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 10 (Travelling): mountains and sea. Unit 14 (My story)."
+    },
+    "windowsill": {
+      "subject": "Birds and keys on a new windowsill",
+      "day": {
+        "file": "scenes/windowsill-day.svg",
+        "description": "Two red birds face a flowering plant on a sunny windowsill. Two keys lie in front of the pot."
+      },
+      "night": {
+        "file": "scenes/windowsill-night.svg",
+        "description": "The birds close their eyes beside the potted flowers and keys. Lights shine in the windows across the street."
+      },
+      "sources": [
+        {
+          "object": "Embroidered towel, early 20th century, Ivan Honchar Museum, KN-267",
+          "place": "Velyki Sorochyntsi, Poltava region",
+          "url": "https://honchar.org.ua/collections/detail/2060"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 5 (My home): my flat; come and visit us. A2: what the new flat has and what it still needs."
+    },
+    "market-scales": {
+      "subject": "Apples on market scales",
+      "day": {
+        "file": "scenes/market-scales-day.svg",
+        "description": "Apples fill one pan of a balance opposite brass weights. A vine of stitched grapes runs along the counter."
+      },
+      "night": {
+        "file": "scenes/market-scales-night.svg",
+        "description": "A lantern shines on apples and brass weights in the pans of a market balance above an embroidered cloth."
+      },
+      "sources": [
+        {
+          "object": "Embroidered towel, second half of the 19th century, Ivan Honchar Museum, KN-13829",
+          "place": "Opishnia, Poltava region",
+          "url": "https://honchar.org.ua/collections/detail/2092"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 4 (Food and drink): at the market; how much is it? A2: quantities and the genitive."
+    },
+    "toy-horse-parcel": {
+      "subject": "Toy horse on a parcel",
+      "day": {
+        "file": "scenes/toy-horse-parcel-day.svg",
+        "description": "A red wooden horse with flowered wheels rides on a ribboned parcel as envelopes fly past."
+      },
+      "night": {
+        "file": "scenes/toy-horse-parcel-night.svg",
+        "description": "A red wooden horse on a parcel sails through a starry sky with a trail of envelopes."
+      },
+      "sources": [
+        {
+          "object": "Wooden toy “Red Horse” by Ivan Prykhodko, 1998, Ivan Honchar Museum, KN-14663",
+          "place": "Dudarkiv, Kyiv region",
+          "url": "https://honchar.org.ua/collections/detail/2186"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 11 (Shopping and clothes): a present for Olena. A2: giving, and the dative."
+    },
+    "paper-cutting": {
+      "subject": "Scissors and a paper cut",
+      "day": {
+        "file": "scenes/paper-cutting-day.svg",
+        "description": "Open scissors lie by a symmetrical spray of red paper flowers and pierced black leaves. Small cutouts scatter across the desk."
+      },
+      "night": {
+        "file": "scenes/paper-cutting-night.svg",
+        "description": "A pool of lamplight catches a pair of scissors and the cut edges of red and black paper flowers."
+      },
+      "sources": [
+        {
+          "object": "Paper cut “Red and Black Flowers” by Antonina Avdieienko, Petrykivka Museum",
+          "place": "Held in Petrykivka; place of making not recorded",
+          "url": "https://museum.mincult.gov.ua/collections/vytynanka-kvity-chervono-chorni"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 7 (Free time and friends): my hobby. A2: tools and the instrumental."
+    },
+    "sleeping-lions": {
+      "subject": "Two sleeping lions",
+      "day": {
+        "file": "scenes/sleeping-lions-day.svg",
+        "description": "Two lions with curled manes doze among broad leaves and sunlit flowers."
+      },
+      "night": {
+        "file": "scenes/sleeping-lions-night.svg",
+        "description": "Two sleeping lions nestle together beneath a crescent moon. Pale flowers stand out among dark leaves."
+      },
+      "sources": [
+        {
+          "object": "Clay lion, 1960s, Ivan Honchar Museum, KN-2408",
+          "place": "Ichnia, Chernihiv region",
+          "url": "https://honchar.org.ua/collections/detail/1065"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "No close match in the A1 outline. A2: plural subjects and objects; animals."
+    },
+    "train-window": {
+      "subject": "Horse past a train window",
+      "day": {
+        "file": "scenes/train-window-day.svg",
+        "description": "A patterned horse gallops past a train window in the sun. A glass of tea with lemon stands on the sill."
+      },
+      "night": {
+        "file": "scenes/train-window-night.svg",
+        "description": "A patterned horse gallops past a train window under a crescent moon. A glass of tea with lemon steams on the sill."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg “Horses”, 1950–1980, Ivan Honchar Museum, NDF-4488",
+          "place": "Kosmach, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1600"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 10 (Travelling): on the train. A2: an event against a background in the past."
+    },
+    "tomato-pot": {
+      "subject": "Tomatoes and a watering can",
+      "day": {
+        "file": "scenes/tomato-pot-day.svg",
+        "description": "A tomato vine fills a two-handled flowerpot in the sun. A snail passes the watering can."
+      },
+      "night": {
+        "file": "scenes/tomato-pot-night.svg",
+        "description": "Rain falls on the tomato vine in its two-handled pot and on the watering can. A snail passes by."
+      },
+      "sources": [
+        {
+          "object": "Flowerpot with handles, second half of the 20th century, Ivan Honchar Museum, NDF-483",
+          "place": "Kosiv, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1139"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 5 (My home): our garden. A2: if, because and although."
+    },
+    "fox-and-berries": {
+      "subject": "Fox under blossom and berries",
+      "day": {
+        "file": "scenes/fox-and-berries-day.svg",
+        "description": "A fox sits between blue flowers and clusters of red berries."
+      },
+      "night": {
+        "file": "scenes/fox-and-berries-night.svg",
+        "description": "A fox sleeps curled up under blue flowers and clusters of red berries. Stars shine behind it."
+      },
+      "sources": [
+        {
+          "object": "Painting “Guelder-rose grove” by Valentyna Karpets’-Yermolayeva, 2005, Ivan Honchar Museum, KN-16439",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://honchar.org.ua/collections/detail/2989"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 8 (Yesterday): seasons and months. A2: comparison; nature and traditions."
+    },
+    "magnifying-glass": {
+      "subject": "Pattern and bee under a lens",
+      "day": {
+        "file": "scenes/magnifying-glass-day.svg",
+        "description": "A lens enlarges a red woven flower on a bookmark. A bumblebee fills the opposite page."
+      },
+      "night": {
+        "file": "scenes/magnifying-glass-night.svg",
+        "description": "Lamplight falls on the open book. The lens enlarges a red woven flower beside the page with the bumblebee."
+      },
+      "sources": [
+        {
+          "object": "Woven Krolevets towel by Valentyna Hetsevych, 2001, Museum of Krolevets Weaving",
+          "place": "Krolevets, Sumy region",
+          "url": "https://museum.mincult.gov.ua/collections/rushnyk-tkanyy-krolevetskyy-136419"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "No close match in the A1 outline. A2: words about words, parts of a word."
+    },
+    "market-tram": {
+      "subject": "Tram to the market",
+      "day": {
+        "file": "scenes/market-tram-day.svg",
+        "description": "A red tram rounds a bend below a clock tower. A patterned fish sign hangs over a fruit stall."
+      },
+      "night": {
+        "file": "scenes/market-tram-night.svg",
+        "description": "A red tram with bright headlamps comes down a dark street. A patterned fish sign hangs over a fruit stall."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg “Fish”, 1950–1980, Ivan Honchar Museum, NDF-3189",
+          "place": "Ivano-Frankivsk region; settlement not recorded",
+          "url": "https://honchar.org.ua/collections/detail/1357"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 9 (In the city): bus, metro and taxi. Unit 10 (Travelling): a trip across Ukraine. A2: asking the way in Lviv."
+    },
+    "flower-painter": {
+      "subject": "A flower being painted",
+      "day": {
+        "file": "scenes/flower-painter-day.svg",
+        "description": "A brush adds a petal to an unfinished pink flower beside a full bloom and three pools of paint. The paper is cream."
+      },
+      "night": {
+        "file": "scenes/flower-painter-night.svg",
+        "description": "A brush adds a petal to an unfinished pink flower beside a full bloom and three pools of paint. The flowers glow against dark paper."
+      },
+      "sources": [
+        {
+          "object": "Watercolour “Pink Flower” by Nadiia Bilokin, 1976, Ivan Honchar Museum, KN-12775",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://honchar.org.ua/collections/detail/2380"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 7 (Free time and friends): my hobby. Unit 8 (Yesterday): Finished! B1: process and result."
+    },
+    "borshch": {
+      "subject": "Bowl of borshch",
+      "day": {
+        "file": "scenes/borshch-day.svg",
+        "description": "A bowl with a green and gold rim holds steaming red soup with sour cream and dill. Three rolls sit beside it, before a pot of herbs."
+      },
+      "night": {
+        "file": "scenes/borshch-night.svg",
+        "description": "A bowl with a green and gold rim holds steaming red soup with sour cream and dill. A small candle burns behind three rolls."
+      },
+      "sources": [
+        {
+          "object": "Bowl, late 19th to early 20th century, Ivan Honchar Museum, KN-2608",
+          "place": "Pistyn, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/2276"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 4 (Food and drink): in a café; lunch with friends. B1: ordering in a restaurant."
+    },
+    "tailor": {
+      "subject": "Shirt at the tailor’s",
+      "day": {
+        "file": "scenes/tailor-day.svg",
+        "description": "A cream shirt with red and black embroidered sleeves hangs beside shears and a measuring tape. Sunlight falls on the wall."
+      },
+      "night": {
+        "file": "scenes/tailor-night.svg",
+        "description": "A cream shirt with red and black embroidered sleeves hangs beside shears and a measuring tape. A stripe of moonlight crosses the shirt."
+      },
+      "sources": [
+        {
+          "object": "Woman’s shirt, early 20th century, Sumtsov Kharkiv Historical Museum, Tk-5267",
+          "place": "Zmiiv district, Kharkiv Governorate",
+          "url": "https://museum.kh.ua/kolektsiia/tk-5267/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 11 (Shopping and clothes): colours and clothes; it is too small. B1: polite requests and conditions."
+    },
+    "train-on-the-bridge": {
+      "subject": "Train over an arched bridge",
+      "day": {
+        "file": "scenes/train-on-the-bridge-day.svg",
+        "description": "A train crosses an arched bridge above a sailboat. An eight-pointed star shines like the sun, and birds fly over the train."
+      },
+      "night": {
+        "file": "scenes/train-on-the-bridge-night.svg",
+        "description": "A train with glowing windows crosses an arched bridge above a sailboat. An eight-pointed star shines overhead."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg, 1950–1980, Ivan Honchar Museum, NDF-4390, record 3019",
+          "place": "Bukovyna, Chernivtsi region",
+          "url": "https://honchar.org.ua/collections/detail/3019"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 10 (Travelling): on the train. B1: across, under and other ways of moving."
+    },
+    "three-sheep": {
+      "subject": "Three sheep on a hill",
+      "day": {
+        "file": "scenes/three-sheep-day.svg",
+        "description": "A large dark ram and a smaller red sheep stand among flowers. A little lamb reaches up to the red sheep. A butterfly hovers in the sun."
+      },
+      "night": {
+        "file": "scenes/three-sheep-night.svg",
+        "description": "A large dark ram, a smaller red sheep and a little lamb stand among flowers. Fireflies dot the grass under a crescent moon."
+      },
+      "sources": [
+        {
+          "object": "Toy whistle “Little Ram” by Kupriian Nechyporuk, second half of the 20th century, Ivan Honchar Museum, NDF-1001",
+          "place": "Uman district, Cherkasy region; village not recorded",
+          "url": "https://honchar.org.ua/collections/detail/1275"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "No close match in the A1 outline. B1: big, bigger, biggest; animals and nature."
+    },
+    "apples-and-jug": {
+      "subject": "Apples, bread and a jug",
+      "day": {
+        "file": "scenes/apples-and-jug-day.svg",
+        "description": "Four apples and a sliced loaf sit beside a milk jug with green and gold arches. A round sun shines through apple blossom."
+      },
+      "night": {
+        "file": "scenes/apples-and-jug-night.svg",
+        "description": "A crescent moon hangs over four apples, a cut loaf and a jug of milk with green and gold arches."
+      },
+      "sources": [
+        {
+          "object": "Jug with a handle, early 20th century, Ivan Honchar Museum, KN-21707",
+          "place": "Malyi Rozhyn, Kosiv district",
+          "url": "https://honchar.org.ua/collections/detail/1128"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 4 (Food and drink): fruit and vegetables; breakfast. B1: lists and quantities."
+    },
+    "loom-and-bag": {
+      "subject": "Loom and shoulder bag",
+      "day": {
+        "file": "scenes/loom-and-bag-day.svg",
+        "description": "A gold shuttle crosses the open threads of a loom. A finished bag with two woven birds hangs beside it."
+      },
+      "night": {
+        "file": "scenes/loom-and-bag-night.svg",
+        "description": "In blue light, a gold shuttle tilts across the loom above a new band of stripes. A fringed bag hangs nearby."
+      },
+      "sources": [
+        {
+          "object": "Woven wool shoulder bag, early 20th century, Ivan Honchar Museum, KN-1311",
+          "place": "Chernivtsi, Bukovyna",
+          "url": "https://honchar.org.ua/collections/detail/3006"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "No close match in the A1 outline. B1: an action under way and its result."
+    },
+    "birds-under-umbrella": {
+      "subject": "Two birds under an umbrella",
+      "day": {
+        "file": "scenes/birds-under-umbrella-day.svg",
+        "description": "Two small birds face each other on a branch under an umbrella painted with flowers and red berries. Rain falls on either side."
+      },
+      "night": {
+        "file": "scenes/birds-under-umbrella-night.svg",
+        "description": "Two small birds sleep under a dark umbrella bright with flowers and berries. Raindrops fall past its scalloped edge."
+      },
+      "sources": [
+        {
+          "object": "Petrykivka panel “Bouquet of Flowers” by Liubov Davydenko, 2012, Petrykivka Museum",
+          "place": "Held in Petrykivka; place of making not recorded",
+          "url": "https://museum.mincult.gov.ua/en/collections/panno-buket-kvitiv-petrykivskyy-rozpys"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 8 (Yesterday): the weather; Why? B1: when, because and if."
+    },
+    "letter-and-paper-boat": {
+      "subject": "Letter and paper boat",
+      "day": {
+        "file": "scenes/letter-and-paper-boat-day.svg",
+        "description": "A wax-sealed letter and quill rest on the left page. A paper boat rides waves spilling from the right, under a yellow sun."
+      },
+      "night": {
+        "file": "scenes/letter-and-paper-boat-night.svg",
+        "description": "Five woven birds mark a page beside a sealed letter. On the facing page, a paper boat tilts on moonlit waves."
+      },
+      "sources": [
+        {
+          "object": "Woven towel with birds, two candlesticks and flowerpots, Ivan Honchar Museum, KN-1438, record 2314",
+          "place": "Makyshyn, Chernihiv region",
+          "url": "https://honchar.org.ua/collections/detail/2314"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 14 (My story): a letter to a friend. B1: formal, informal and literary writing."
+    },
+    "leaping-horse": {
+      "subject": "Horse leaping a stream",
+      "day": {
+        "file": "scenes/leaping-horse-day.svg",
+        "description": "A chestnut horse with a sun on its flank leaps over a stream towards two houses beneath the mountains."
+      },
+      "night": {
+        "file": "scenes/leaping-horse-night.svg",
+        "description": "A shooting star crosses the sky as a horse outlined in cream leaps a stream towards two lit houses."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg “Little Horses”, 1950–1980, Ivan Honchar Museum, NDF-4488",
+          "place": "Kosmach, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1600"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "No close match in the A1 outline. B1: telling a story and arguing for its ending."
+    },
+    "painted-chest": {
+      "subject": "Cat on a painted chest",
+      "day": {
+        "file": "scenes/painted-chest-day.svg",
+        "description": "A cat sleeps on a green chest painted with flowers. Sunlight falls across a red-tipped brush on the floor."
+      },
+      "night": {
+        "file": "scenes/painted-chest-night.svg",
+        "description": "An alert cat looks out from a flowered chest. A crescent moon shines through the window above it."
+      },
+      "sources": [
+        {
+          "object": "Painted chest, 1909, Ivan Honchar Museum, KN-15872",
+          "place": "Used in the Chernivtsi region; place of making not recorded",
+          "url": "https://honchar.org.ua/collections/detail/2964"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 5 (My home): Where is the cat? Saturday at home. B2: a finished job without its maker, the passive."
+    },
+    "hedgehog": {
+      "subject": "Hedgehog and a fallen apple",
+      "day": {
+        "file": "scenes/hedgehog-day.svg",
+        "description": "A hedgehog with crisscrossed spines approaches a fallen red apple under yellow leaves and three flying birds."
+      },
+      "night": {
+        "file": "scenes/hedgehog-night.svg",
+        "description": "Fireflies and a full moon light the hedgehog’s path to an apple beneath the tree."
+      },
+      "sources": [
+        {
+          "object": "Thread picture “Hedgehog with an Apple” by Liubov Yukhymenko, Petrykivka Museum",
+          "place": "Held in Petrykivka; place of making not recorded",
+          "url": "https://museum.mincult.gov.ua/collections/kartyna-yizhachok-z-yablukom"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 8 (Yesterday): seasons and months, autumn. B2: a change of state, participles."
+    },
+    "twin-pots": {
+      "subject": "Two pots with one handle",
+      "day": {
+        "file": "scenes/twin-pots-day.svg",
+        "description": "Steam rises from beet soup beside dumplings in two joined pots painted with green birds. A spoon rests below."
+      },
+      "night": {
+        "file": "scenes/twin-pots-night.svg",
+        "description": "A candle stands by two joined, bird-painted pots holding red soup and dumplings."
+      },
+      "sources": [
+        {
+          "object": "Twin pots by Vasyl Shostopalets, 1872, Ivan Honchar Museum, KN-8060",
+          "place": "Sokal, Lviv region",
+          "url": "https://honchar.org.ua/collections/detail/519"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 4 (Food and drink): breakfast, lunch, dinner. B2: paired conjunctions."
+    },
+    "bandura": {
+      "subject": "Bandura over a winter village",
+      "day": {
+        "file": "scenes/bandura-day.svg",
+        "description": "A bandura crosses a sunlit winter sky. Its strings run over a flower-shaped opening above snowy roofs and a windmill."
+      },
+      "night": {
+        "file": "scenes/bandura-night.svg",
+        "description": "An eight-petalled opening shows beneath the bandura strings. A crescent moon and glowing windows light the snowy village."
+      },
+      "sources": [
+        {
+          "object": "Bandura, 1922, Ivan Honchar Museum, KN-6589",
+          "place": "Held in Kyiv; place of making not recorded",
+          "url": "https://honchar.org.ua/collections/detail/2135"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 7 (Free time and friends): my hobby, music. Unit 13 (Holidays): winter songs. B2: place, custom and voice."
+    },
+    "bag-of-letters": {
+      "subject": "Bag of letters and a quill",
+      "day": {
+        "file": "scenes/bag-of-letters-day.svg",
+        "description": "Letters fill a fringed bag woven with two horses. A sealed envelope, coins and a blue quill lie in sunlight."
+      },
+      "night": {
+        "file": "scenes/bag-of-letters-night.svg",
+        "description": "A pale moth hovers above letters in a woven bag beside a wax seal, coins and a blue quill in an inkwell."
+      },
+      "sources": [
+        {
+          "object": "Woven wool shoulder bag, early 20th century, Ivan Honchar Museum, KN-1311",
+          "place": "Chernivtsi, Bukovyna",
+          "url": "https://honchar.org.ua/collections/detail/3006"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 9 (In the city): at the bank and the post office. B2: a formal letter, its sender and its reader."
+    },
+    "jug-painter": {
+      "subject": "Hand painting a jug",
+      "day": {
+        "file": "scenes/jug-painter-day.svg",
+        "description": "Sunlight falls on a potter’s wheel as a hand paints a green band around a cream jug."
+      },
+      "night": {
+        "file": "scenes/jug-painter-night.svg",
+        "description": "A hand paints a green band around a cream jug on a wheel. A crescent moon shines through the workshop window."
+      },
+      "sources": [
+        {
+          "object": "Jug, early 20th century, Ivan Honchar Museum, KN-24594",
+          "place": "Kosiv, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1222"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 6 (My day): work. Unit 7 (Free time and friends): my hobby. B2: an action repeated and finished; names of makers and tools."
+    },
+    "windmill-and-harvest": {
+      "subject": "Windmill between seedlings and ripe wheat",
+      "day": {
+        "file": "scenes/windmill-and-harvest-day.svg",
+        "description": "A windmill with four red, cream-hatched sails stands above seedlings, ripe wheat and red poppies."
+      },
+      "night": {
+        "file": "scenes/windmill-and-harvest-night.svg",
+        "description": "A crescent hangs over the red sails of a windmill. Its window glows above seedlings and ripe wheat."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg “Windmills”, 1960s, Ivan Honchar Museum, NDF-2714, record 1083",
+          "place": "Novyi Dorohyn, Zhytomyr region",
+          "url": "https://honchar.org.ua/collections/detail/1083"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 8 (Yesterday): seasons and months. B2: the proverb about sowing and reaping."
+    },
+    "bird-with-letter": {
+      "subject": "Bird bringing a letter",
+      "day": {
+        "file": "scenes/bird-with-letter-day.svg",
+        "description": "A yellow bird with scalloped wings lowers a sealed letter toward a blue postbox among flowers."
+      },
+      "night": {
+        "file": "scenes/bird-with-letter-night.svg",
+        "description": "Under stars, a yellow bird carries a sealed letter to a blue postbox framed by bright flowers."
+      },
+      "sources": [
+        {
+          "object": "Painting “Seagulls” by Halyna Kalenchenko, 1977, Ivan Honchar Museum, KN-7541",
+          "place": "Dudarkiv, Kyiv region",
+          "url": "https://honchar.org.ua/collections/detail/2066"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 7 (Free time and friends): a message to a friend. Unit 13 (Holidays): an invitation. B2: idioms with animals; letters at work."
+    },
+    "dulcimer-talk": {
+      "subject": "Talk about a hammered dulcimer",
+      "day": {
+        "file": "scenes/dulcimer-talk-day.svg",
+        "description": "Two speakers face each other across a microphone above a wooden dulcimer with two flower-shaped sound holes."
+      },
+      "night": {
+        "file": "scenes/dulcimer-talk-night.svg",
+        "description": "Crossing spotlights frame two speakers, a shared microphone and a dulcimer with flower-shaped sound holes."
+      },
+      "sources": [
+        {
+          "object": "Hammered dulcimer, 19th century, Ivan Honchar Museum, KN-6594",
+          "place": "Used in Lypovyi Skytok, Kyiv region; place of making not recorded",
+          "url": "https://honchar.org.ua/collections/detail/2165"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 9 (In the city): theatre, museum, church. B2: a public talk, debate and the arts."
+    },
     "bend": {
       "subject": "River bend in the foothills",
       "day": {
@@ -687,7 +1427,268 @@
           "url": "https://honchar.org.ua/collections/detail/1695"
         }
       ],
-      "licence": "CC BY-SA 4.0"
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of A1."
+    },
+    "ERA.1": {
+      "subject": "A carved bracelet of mammoth ivory",
+      "day": {
+        "file": "scenes/ERA.1-day.svg",
+        "description": "A cream cuff stands above a turquoise river. Two mammoths, one smaller, walk along the sunlit bank."
+      },
+      "night": {
+        "file": "scenes/ERA.1-night.svg",
+        "description": "Moonlight picks out six holes and dark zigzags on the ivory. Two mammoths cross the far ridge."
+      },
+      "sources": [
+        {
+          "object": "Mizyn bracelet, National Museum of the History of Ukraine",
+          "place": "Mizyn",
+          "url": "https://www.nmiu.org/exhibits/museum/arch/1579"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 1, Land, steppe and coast before Rus: the entrances and the page of the era."
+    },
+    "ERA.2": {
+      "subject": "The enamel bird on a gold kolt",
+      "day": {
+        "file": "scenes/ERA.2-day.svg",
+        "description": "A gold pendant hangs above green banks. Its blue bird spreads two wings, one reaching back and one bending down from the breast."
+      },
+      "night": {
+        "file": "scenes/ERA.2-night.svg",
+        "description": "A crescent hangs beside the pendant. Gold catches the light where the pale wing meets the bird’s blue breast."
+      },
+      "sources": [
+        {
+          "object": "Gold kolt from the Kudriavska hoard, National Museum of the History of Ukraine",
+          "place": "Kyiv",
+          "url": "https://nmiu.org/en/events/online/447"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 2, Kyiv and the principalities of Rus: the entrances and the page of the era."
+    },
+    "ERA.3": {
+      "subject": "Yurii I, king of Rus, from his great seal",
+      "day": {
+        "file": "scenes/ERA.3-day.svg",
+        "description": "King Yurii I sits between the curved arms of a throne. He holds a sceptre in his right hand and the chain of his red mantle in his left."
+      },
+      "night": {
+        "file": "scenes/ERA.3-night.svg",
+        "description": "Three gold trefoils rise from the king’s crown. The sceptre crosses his lap above a row of dark pointed arches."
+      },
+      "sources": [
+        {
+          "object": "Great seal of Yurii I, Oleh Odnorozhenko, Heraldry of Medieval Rus (Ukraine), vol. II, figs. 52–53 and 60",
+          "place": "Kingdom of Rus",
+          "url": "https://ftp.spadok.org.ua/ukraine/history/geraldyka-2.pdf#page=35"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 3, The Kingdom of Rus, the invasion and Crimea: the entrances and the page of the era."
+    },
+    "ERA.4": {
+      "subject": "The Ostroh Bible open by a window",
+      "day": {
+        "file": "scenes/ERA.4-day.svg",
+        "description": "Light falls through diamond panes onto an open book. A quill stands in ink beside the lifting page."
+      },
+      "night": {
+        "file": "scenes/ERA.4-night.svg",
+        "description": "A candle shines behind the book. A crescent shows between the window bars above the red bookmark."
+      },
+      "sources": [
+        {
+          "object": "Ostroh Bible, 1581, State Historical and Cultural Reserve in Ostroh",
+          "place": "Ostroh",
+          "url": "https://starodruky.ostrohcastle.com.ua/starodruky/ostrozka-bibliya-1581-r/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 4, Towns, faiths and the Sich: the entrances and the page of the era."
+    },
+    "ERA.5": {
+      "subject": "Hetman Bohdan Khmelnytskyi’s Church of St Elijah",
+      "day": {
+        "file": "scenes/ERA.5-day.svg",
+        "description": "A path through golden grass leads to Khmelnytskyi’s white church. Two tiers of curls rise above the door, with a slender cupola behind them."
+      },
+      "night": {
+        "file": "scenes/ERA.5-night.svg",
+        "description": "The round opening above the church door and two deep side windows glow. A crescent hangs over the river below."
+      },
+      "sources": [
+        {
+          "object": "Church of St Elijah, Encyclopedia of Modern Ukraine",
+          "place": "Subotiv",
+          "url": "https://esu.com.ua/article-13070"
+        },
+        {
+          "object": "Bohdan’s Church in Subotiv, Taras Shevchenko, 1845 album, leaf 13",
+          "place": "Subotiv",
+          "url": "https://commons.wikimedia.org/wiki/File:1845_-_Sh_Sketchbook_-_f.13r.jpg"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 5, The Cossack state and the division of the banks: the entrances and the page of the era."
+    },
+    "ERA.6": {
+      "subject": "The reconstructed gate of the hetmans’ citadel at Baturyn",
+      "day": {
+        "file": "scenes/ERA.6-day.svg",
+        "description": "A wooden bridge crosses the snowy ditch to Baturyn’s gate tower. The log wall curves away to a second tower against a low sun."
+      },
+      "night": {
+        "file": "scenes/ERA.6-night.svg",
+        "description": "A narrow opening glows at the foot of the timber tower. Snow picks out the crossing rails of the bridge and the two rooflines."
+      },
+      "sources": [
+        {
+          "object": "Citadel of Baturyn Fortress, Hetman’s Capital National Preserve",
+          "place": "Baturyn",
+          "url": "https://baturin-capital.gov.ua/museum/terytoriya-tsytadel-baturynskoyi-fo/"
+        },
+        {
+          "object": "Citadel of Baturyn Fortress, preserve guide",
+          "place": "Baturyn",
+          "url": "https://baturin-capital.gov.ua/publications/tsytadel-baturynskoyi-fortetsi/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 6, The Hetmanate, the Khanate and the advance of empires: the entrances and the page of the era."
+    },
+    "ERA.7": {
+      "subject": "A case on the platform at Lviv Central Railway Station",
+      "day": {
+        "file": "scenes/ERA.7-day.svg",
+        "description": "A strapped brown case stands on the raised platform. Steam trails back over the train beneath the glass roof."
+      },
+      "night": {
+        "file": "scenes/ERA.7-night.svg",
+        "description": "Two low lamps shine along the rails beside the case. Carriage windows glow beneath the dark ironwork."
+      },
+      "sources": [
+        {
+          "object": "The main train station platform, Urban Media Archive, ID 407",
+          "place": "Lviv",
+          "url": "https://uma.lvivcenter.org/en/photos/407"
+        },
+        {
+          "object": "Austrian State Railways class 106, works photograph reproduced in Die Lokomotive, 1904",
+          "place": "Photograph location unknown",
+          "url": "https://commons.wikimedia.org/wiki/File:KkStB_106_21.jpg"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 7, Under two empires: the entrances and the page of the era."
+    },
+    "ERA.8": {
+      "subject": "The building of the Central Rada in snow",
+      "day": {
+        "file": "scenes/ERA.8-day.svg",
+        "description": "Bare branches frame a pale curved façade and a glass dome in falling snow."
+      },
+      "night": {
+        "file": "scenes/ERA.8-night.svg",
+        "description": "The centre windows glow beneath the dome. Snow gathers on the steps under a full moon."
+      },
+      "sources": [
+        {
+          "object": "Silver model of the Pedagogical Museum, Marshak firm, 1911, National Museum of the History of Ukraine",
+          "place": "Kyiv",
+          "url": "https://pmu.in.ua/news/top_5_4/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 8, World war, revolution and Ukrainian states: the entrances and the page of the era."
+    },
+    "ERA.9": {
+      "subject": "Wooden querns from the years of the Holodomor",
+      "day": {
+        "file": "scenes/ERA.9-day.svg",
+        "description": "An upright wooden disc exposes small iron teeth above a thick wooden base. Light crosses the bare table."
+      },
+      "night": {
+        "file": "scenes/ERA.9-night.svg",
+        "description": "A slant of blue light falls behind the empty hand mill. The ends of the teeth catch a little warmth."
+      },
+      "sources": [
+        {
+          "object": "Wooden querns, National Museum of the Holodomor-Genocide",
+          "place": "Ostrokhy, Chernihiv region",
+          "url": "https://holodomormuseum.org.ua/novyny/do-muzeiu-holodomoru-peredaly-derev-iani-zhorna/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 9, Divided lands, the Holodomor and the Second World War: the entrances and the page of the era."
+    },
+    "ERA.10": {
+      "subject": "A typewriter for samvydav",
+      "day": {
+        "file": "scenes/ERA.10-day.svg",
+        "description": "A sheet curls above the rollers of a green typewriter. Two spools and a short red ribbon show behind the keys."
+      },
+      "night": {
+        "file": "scenes/ERA.10-night.svg",
+        "description": "The page and unmarked keys stand out against a blue desk. Loose sheets lie beside the typewriter."
+      },
+      "sources": [
+        {
+          "object": "Ukrainian National Liberation Front and its typewriter, Virtual Museum of the Dissident Movement",
+          "place": "Sambir, Lviv region",
+          "url": "https://museum.khpg.org/1116886369"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 10, Soviet rule, resistance and the road to independence: the entrances and the page of the era."
+    },
+    "ERA.11": {
+      "subject": "An orange ribbon above the tent camp",
+      "day": {
+        "file": "scenes/ERA.11-day.svg",
+        "description": "A long orange ribbon flies from a bare branch above tents set up on a snowy street."
+      },
+      "night": {
+        "file": "scenes/ERA.11-night.svg",
+        "description": "A ribbon crosses the moonlit sky. Warm light comes through the open tents below."
+      },
+      "sources": [
+        {
+          "object": "Orange Revolution tent camp, National Museum of the Revolution of Dignity",
+          "place": "Khreshchatyk, Kyiv",
+          "url": "https://maidanmuseum.org/uk/storinka/pomarancheva-revolyuciya"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 11, Building independent Ukraine: the entrances and the page of the era."
+    },
+    "ERA.12": {
+      "subject": "Volunteers making camouflage nets for Ukraine’s defenders",
+      "day": {
+        "file": "scenes/ERA.12-day.svg",
+        "description": "Two volunteers pull a green strip through a camouflage net. Ukraine’s blue and yellow flag shows through the open mesh."
+      },
+      "night": {
+        "file": "scenes/ERA.12-night.svg",
+        "description": "Hands in blue and red sleeves meet at a knot. Dark strips fill two corners of the net, leaving the Ukrainian flag in view."
+      },
+      "sources": [
+        {
+          "object": "Camouflage nets made by volunteers at the Mykhailo Bilas Museum, Truskavets City Council",
+          "place": "Truskavets",
+          "url": "https://tmr.gov.ua/article/doluchitsya-do-velykoyi-i-blagorodnoyi-s/"
+        },
+        {
+          "object": "State Flag of Ukraine, Verkhovna Rada of Ukraine",
+          "place": "Ukraine",
+          "url": "https://www.rada.gov.ua/print/213196.html"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "Era 12, The Revolution of Dignity and Russia’s war against Ukraine: the entrances and the page of the era."
     },
     "songbook": {
       "subject": "Open songbook",
@@ -706,7 +1707,178 @@
           "url": "https://museum.kh.ua/kolektsiia/tk-4041/"
         }
       ],
-      "licence": "CC BY-SA 4.0"
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of the biographies."
+    },
+    "cloth-end": {
+      "subject": "Embroidered towel with birds and a flowering tree",
+      "day": {
+        "file": "scenes/cloth-end-day.svg",
+        "description": "The fringed end of a towel hangs on a green wall. Two red stitched birds stand beside a flowering tree in a pot."
+      },
+      "night": {
+        "file": "scenes/cloth-end-night.svg",
+        "description": "The same embroidered towel hangs on a dark blue wall."
+      },
+      "sources": [
+        {
+          "object": "Embroidered towels with paired birds and a flowering tree, article in Demiurge, fig. 2",
+          "place": "Poltava region",
+          "url": "https://demiurge.knukim.edu.ua/article/download/300936/293331#page=7"
+        },
+        {
+          "object": "Embroidered towel, early 20th century, Sumtsov Kharkiv Historical Museum, Tk-106",
+          "place": "Sloboda Ukraine, Kharkiv Governorate",
+          "url": "https://museum.kh.ua/kolektsiia/tk-106/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of A2."
+    },
+    "painted-window": {
+      "subject": "Painted bird among flowers",
+      "day": {
+        "file": "scenes/painted-window-day.svg",
+        "description": "A blue and pink bird with a long tail sits among red and blue flowers on a cream ground."
+      },
+      "night": {
+        "file": "scenes/painted-window-night.svg",
+        "description": "A pale blue bird with a long tail sits among bright flowers on a black ground."
+      },
+      "sources": [
+        {
+          "object": "Petrykivka painting, UNESCO nomination file, p. 2",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://ich.unesco.org/doc/src/18937-EN.pdf#page=2"
+        },
+        {
+          "object": "Copies of house paintings by Yevheniia Evenbakh, 1913",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://petrykivka.org/exhibitions/evenbakh-petrykivka-1913/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of B1."
+    },
+    "pin-table": {
+      "subject": "Pin-written eggs and a dish of wax",
+      "day": {
+        "file": "scenes/pin-table-day.svg",
+        "description": "A red and a green decorated egg lie on paper beside a dish of yellow wax with a pin in it."
+      },
+      "night": {
+        "file": "scenes/pin-table-night.svg",
+        "description": "The red and the green egg and the dish of wax lie on a dark red cloth in a blue room."
+      },
+      "sources": [
+        {
+          "object": "Pin-written decorated egg, 1928, in Halyna Ivashkiv’s study, pp. 76–77",
+          "place": "Lukavytsia, Lemko region",
+          "url": "https://mist.mari.kyiv.ua/article/download/337898/327611#page=4"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of B2."
+    },
+    "carved-box": {
+      "subject": "Carved round box",
+      "day": {
+        "file": "scenes/carved-box-day.svg",
+        "description": "A round wooden box with carved yellow squares stands on a green table. Two carved tiles lie beside it."
+      },
+      "night": {
+        "file": "scenes/carved-box-night.svg",
+        "description": "The same carved box and its two tiles stand on a dark blue table."
+      },
+      "sources": [
+        {
+          "object": "Carved small barrel by Mykola Shkribliak, Ivano-Frankivsk Museum of Local History",
+          "place": "Hutsul region",
+          "url": "https://museum.mincult.gov.ua/en/collections/baryltse"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of C1."
+    },
+    "register": {
+      "subject": "Open record book",
+      "day": {
+        "file": "scenes/register-day.svg",
+        "description": "An open book with a stepped red diamond on the right page and a pencil beside it, on a green table."
+      },
+      "night": {
+        "file": "scenes/register-night.svg",
+        "description": "The same open book with its stepped diamond lies on a dark blue table."
+      },
+      "sources": [
+        {
+          "object": "Counted embroidery, History of Decorative Art of Ukraine, pp. 20–21",
+          "place": "Polissia",
+          "url": "https://www.etnolog.org.ua/pdf/stories/monografiji/2009/ist.dek.myst.pdf#page=20"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of history, on the overview only. Quiet pages carry no drawing."
+    },
+    "leafbook": {
+      "subject": "Open book with a leaf bookplate",
+      "day": {
+        "file": "scenes/leafbook-day.svg",
+        "description": "An open book with a pink four-lobed leaf in a diamond on the right page and a pencil beside it, on a green table."
+      },
+      "night": {
+        "file": "scenes/leafbook-night.svg",
+        "description": "The same open book with its pink leaf lies on a dark blue table."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg with pink four-lobed leaves, 1907, EP 60247, in Halyna Ivashkiv’s study, p. 1281",
+          "place": "Volyn",
+          "url": "https://nz.lviv.ua/archiv/2024-5/24.pdf"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of literature."
+    },
+    "kitchen": {
+      "subject": "Jug and decorated eggs by a tiled stove",
+      "day": {
+        "file": "scenes/kitchen-day.svg",
+        "description": "A painted jug and three decorated eggs stand on a table before cream stove tiles with stars, leaves and acorns."
+      },
+      "night": {
+        "file": "scenes/kitchen-night.svg",
+        "description": "The same jug and eggs stand before dark green stove tiles."
+      },
+      "sources": [
+        {
+          "object": "Stove tile by Oleksa Bakhmatiuk, second half of the 19th century, Sheptytsky National Museum in Lviv",
+          "place": "Kosiv",
+          "url": "https://museum.mincult.gov.ua/collections/kakhlya-15888"
+        },
+        {
+          "object": "Pin-written decorated egg, 1913, in Halyna Ivashkiv’s study, pp. 75–77",
+          "place": "Bitlia, Boiko region",
+          "url": "https://mist.mari.kyiv.ua/article/download/337898/327611#page=4"
+        },
+        {
+          "object": "Decorated egg by L. I. Ostapchenko, 1995, after a catalogue of Poltava patterns, Central Ukrainian Regional Museum",
+          "place": "Onufriivka, Kirovohrad region; pattern from the Poltava region",
+          "url": "https://museum.mincult.gov.ua/collections/pysanka-148208"
+        },
+        {
+          "object": "Decorated egg “Windmills”, 1960s, Ivan Honchar Museum, NDF-2714, record 1083",
+          "place": "Novyi Dorohyn, Zhytomyr region",
+          "url": "https://honchar.org.ua/collections/detail/1083"
+        },
+        {
+          "object": "“Hutsul” kilim, 1970s, Volyn Regional Museum",
+          "place": "Place of making not recorded",
+          "url": "https://museum.mincult.gov.ua/collections/kylym-34518"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "The entrance of folk culture."
     }
   },
   "studies": {

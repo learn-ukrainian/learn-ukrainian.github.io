@@ -1,0 +1,26 @@
+---
+// A drawing of the art register by day or by night. The browser asks for one of the two:
+// by the system without JavaScript, by the theme of the page with it.
+import { scene, type SceneId } from '../art/scenes';
+
+interface Props {
+  id: SceneId;
+}
+const { day, night } = scene(Astro.props.id);
+---
+<picture class="scene">
+  <source srcset={night.src} media="(prefers-color-scheme: dark)" />
+  <script is:inline>
+    // Before the image exists, so a chosen theme never costs the other drawing.
+    document.currentScript.previousElementSibling.media =
+      document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
+  </script>
+  <img src={day.src} alt="" width="600" height="400" loading="lazy" />
+</picture>
+<script>
+  const root = document.documentElement;
+  new MutationObserver(() => {
+    for (const night of document.querySelectorAll<HTMLSourceElement>('.scene source'))
+      night.media = root.dataset.theme === 'dark' ? 'all' : 'not all';
+  }).observe(root, { attributeFilter: ['data-theme'] });
+</script>

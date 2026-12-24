@@ -29,6 +29,15 @@ import {
   renderBiographyMarkdown,
 } from '../../src/trail-post/bio/markdown';
 import { storySchema, validateReferences, type Story } from '../../src/trail-post/shell/story';
+import {
+  PARAGRAPHS_PER_MINUTE,
+  mixedScriptWords,
+  proseWithoutUrlsOrCode,
+  storyStrings,
+  straightTypography,
+  variantMissingStress,
+  wikipediaUrls,
+} from '../helpers/text-checks';
 
 const BIO_DIR = join(process.cwd(), 'src/data/bio');
 const ENTRIES_DIR = join(BIO_DIR, 'entries');
@@ -92,8 +101,6 @@ interface LoadedBiography {
   markdown: string;
 }
 
-const UKRAINIAN_VOWEL_RE = /[аеєиіїоуюя]/giu;
-const CYRILLIC_TOKEN_RE = /[\p{Script=Cyrillic}\u0301’'-]+/gu;
 const MORPHOLOGY_ROW_RE =
   /(?:називн|родов|давальн|знахідн|орудн|місцев|кличн)\p{Script=Cyrillic}*\s+відмінок|відмінок\s+(?:множини|однини)|відмінкова\s+форма|назва\s+особи|(?:минулий|теперішній|майбутній)\s+час\s+дієслова|форма\s+(?:жіночого|чоловічого|середнього)\s+роду/iu;
 const DICTIONARY_NAME_RE =
@@ -118,13 +125,6 @@ const STANDALONE_NOTE_CODE_RE = new RegExp(
   'gu',
 );
 
-const STRAIGHT_APOS_WORD_RE =
-  /[\p{Script=Cyrillic}\u0301’'-]*\p{Script=Cyrillic}'\p{Script=Cyrillic}[\p{Script=Cyrillic}\u0301’'-]*/gu;
-const PAIRED_STRAIGHT_QUOTE_UK_RE = /"[^"\n]*\p{Script=Cyrillic}[^"\n]*"/gu;
-const STRAY_STRAIGHT_QUOTE_UK_RE =
-  /(?:^|[\s(«—–:,])"\p{Script=Cyrillic}[\p{Script=Cyrillic}\u0301’'-]*|[\p{Script=Cyrillic}\u0301’'-]*"(?=$|[\s.,;:!?)»—–])/gu;
-
-const WIKI_HOST_RE = /(?:^|\.)wikipedia\.org$/i;
 const TRANSITION_HEADING_RE = /(?:перехід|^далі$)/iu;
 
 function compareStrings(a: string, b: string): number {
@@ -216,14 +216,6 @@ function joinPassages(parts: Story['sentence']): string {
   return parts.map((part) => (typeof part === 'string' ? part : part.label)).join('');
 }
 
-function storyStrings(value: unknown, location = ''): { location: string; text: string }[] {
-  if (typeof value === 'string') return [{ location, text: value }];
-  if (!value || typeof value !== 'object') return [];
-  return Object.entries(value).flatMap(([key, child]) =>
-    storyStrings(child, location ? `${location}.${key}` : key),
-  );
-}
-
 function splitHtmlNoteUnits(
   html: string,
   baseLocation: string,
@@ -280,19 +272,6 @@ function detectMissingExercises(entry: LoadedBiography): Violation[] {
 }
 
 // --- Check 2: Glossary headword of >1 syllable without stress mark (U+0301) ---
-function variantMissingStress(variant: string): boolean {
-  const tokens = variant.match(CYRILLIC_TOKEN_RE) ?? [];
-  return tokens.some((token, idx) => {
-    const syllables = (token.match(UKRAINIAN_VOWEL_RE) ?? []).length;
-    if (syllables <= 1) return false;
-    // Non-initial capitalized tokens in multi-word headwords (e.g. «На́кладом Ольги Франко»)
-    // are proper names rather than the glossed headword; every other polysyllabic token must
-    // carry its own U+0301 stress mark.
-    if (idx > 0 && /^\p{Lu}/u.test(token)) return false;
-    return !token.includes('\u0301');
-  });
-}
-
 function detectUnstressedGlossaryWords(
   entry: LoadedBiography,
   exemptions: StressExemption[],
@@ -676,33 +655,11 @@ function collectLearnerVisibleTexts(story: Story): { location: string; text: str
 function detectStraightTypography(entry: LoadedBiography): Violation[] {
   const violations: Violation[] = [];
   for (const { location, text } of collectLearnerVisibleTexts(entry.story)) {
-    const cleaned = text
-      .replace(/```[\s\S]*?```/g, ' ')
-      .replace(/`[^`]*`/g, ' ')
-      .replace(/https?:\/\/\S+/g, ' ');
-
-    for (const m of cleaned.matchAll(STRAIGHT_APOS_WORD_RE)) {
+    for (const found of straightTypography(text)) {
       violations.push({
         slug: entry.slug,
         check: 'straight-typography',
-        detail: `${location} | apostrophe | ${m[0]}`,
-      });
-    }
-
-    const withoutPairedQuotes = cleaned.replace(PAIRED_STRAIGHT_QUOTE_UK_RE, (match) => {
-      violations.push({
-        slug: entry.slug,
-        check: 'straight-typography',
-        detail: `${location} | quote | ${match}`,
-      });
-      return ' '.repeat(match.length);
-    });
-
-    for (const m of withoutPairedQuotes.matchAll(STRAY_STRAIGHT_QUOTE_UK_RE)) {
-      violations.push({
-        slug: entry.slug,
-        check: 'straight-typography',
-        detail: `${location} | quote | ${m[0].trim()}`,
+        detail: `${location} | ${found}`,
       });
     }
   }
@@ -729,28 +686,6 @@ function detectUnknownNotList(entry: LoadedBiography): Violation[] {
 }
 
 // --- Check 7: Every Wikipedia citation requires a reason and counts toward the series ceiling ---
-function wikipediaUrls(text: string): string[] {
-  const decoded = decodeHtmlEntities(text);
-  const links = [...decoded.matchAll(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)].map(
-    (match) => (match[1] ?? match[2] ?? match[3]).trim(),
-  );
-  const bare = decoded
-    .replace(/<[^>]+>/g, ' ')
-    .match(/(?<![\w./-])(?:(?:https?:)?\/\/)?(?:[\w-]+\.)*wikipedia\.org\b[^\s<>"'«»]*/gi);
-  for (const url of bare ?? []) links.push(url.replace(/[.,;:!?)\]]+$/, ''));
-  return [...new Set(links)].filter((url) => {
-    const absolute = url.startsWith('//')
-      ? `https:${url}`
-      : url.includes('://')
-        ? url
-        : `https://${url}`;
-    const parsed = URL.parse(absolute);
-    return (
-      parsed !== null && /^https?:$/.test(parsed.protocol) && WIKI_HOST_RE.test(parsed.hostname)
-    );
-  });
-}
-
 function collectWikipediaCitations(entry: LoadedBiography) {
   return storyStrings(entry.story).flatMap(({ location, text }) =>
     wikipediaUrls(text).map((url) => ({ slug: entry.slug, location, url })),
@@ -1423,12 +1358,6 @@ function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation
   return dedupeViolations(violations);
 }
 
-function proseWithoutUrlsOrCode(text: string): string {
-  return text
-    .replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, ' ')
-    .replace(/(?:https?:\/\/|www\.)[^\s<>"«»]+/gi, ' ');
-}
-
 function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Violation[] {
   const check = 'mixed-script-or-invisible-character';
   const { slug, story, markdown } = entry;
@@ -1490,12 +1419,8 @@ function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Viola
         '2018, № 1 (94), с. 56–62.',
       );
     }
-    const prose = proseWithoutUrlsOrCode(visible);
-    const words = prose.match(/[\p{L}\p{M}\p{N}]+(?:[’'][\p{L}\p{M}\p{N}]+)*/gu);
-    for (const word of new Set(words)) {
-      if (/\p{Script=Latin}/u.test(word) && /\p{Script=Cyrillic}/u.test(word)) {
-        violations.push({ slug, check, detail: `${location} | ${word}` });
-      }
+    for (const word of mixedScriptWords(visible)) {
+      violations.push({ slug, check, detail: `${location} | ${word}` });
     }
   }
   return violations;
@@ -1661,8 +1586,6 @@ function detectInertButtons(entry: LoadedBiography): Violation[] {
   return violations;
 }
 
-const NEW_BIO_PARAGRAPHS_PER_MINUTE = 6.5;
-
 // The biography owner signed off on these seven initial lives (C-12588).
 // Use the original count / displayed minutes so rounding cannot loosen their ceilings.
 const LEGACY_PARAGRAPHS_PER_MINUTE: Readonly<Record<string, number>> = {
@@ -1686,7 +1609,7 @@ function detectChoppyNarrative(entry: LoadedBiography): Violation[] {
     (count, chapter) => count + chapter.paragraphs.length,
     0,
   );
-  const ceiling = LEGACY_PARAGRAPHS_PER_MINUTE[entry.slug] ?? NEW_BIO_PARAGRAPHS_PER_MINUTE;
+  const ceiling = LEGACY_PARAGRAPHS_PER_MINUTE[entry.slug] ?? PARAGRAPHS_PER_MINUTE;
   const rate = paragraphs / minutes;
   return rate > ceiling
     ? [
