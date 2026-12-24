@@ -37,9 +37,9 @@ test('refuse short, fast or unsafe text before capture, including fade time and 
     const page = await browser.newPage();
     const cue = {
       start: 0,
-      end: 2.6,
+      end: 2.4,
       voice: null,
-      text: '1234567890, 1234567890!!',
+      text: '1234567890, 12345678',
       pos: [115, 120, 40],
       up: [82, 300, 40],
     };
@@ -48,8 +48,10 @@ test('refuse short, fast or unsafe text before capture, including fade time and 
       return page.evaluate(makePlayer, { film, format, art: {}, fonts: {} });
     }
     await check({});
-    await assert.rejects(check({ end: 2.59, text: 'OK' }), /under 2s/);
-    await assert.rejects(check({ text: cue.text + '?' }), /over 12 chars/);
+    await assert.rejects(check({ end: 2.39, text: 'OK' }), /under 2s/);
+    await assert.rejects(check({ text: cue.text + '?' }), /over 10 chars/);
+    await assert.rejects(check({ start: 2.6, end: 5, text: cue.text + '?' }), /over 10 chars/);
+    await assert.rejects(check({ end: 3, write: 0.9, text: 'OK' }), /under 2s/);
     await assert.rejects(check({ pos: [95, 100, 40] }), /outside safe area/);
     await assert.rejects(check({ pos: [130, 63, 40] }), /outside safe area/);
     await assert.rejects(check({ pos: [1800, 800, 40] }), /outside safe area/);

@@ -47,18 +47,18 @@ export async function makePlayer({ film, art, fonts, format }) {
     return [scale, 0, 0, scale, W / 2 - x * scale, H / 2 - y * scale];
   }
 
+  const fade = 0.2;
   function layout(c) {
     const lines = ((upright && c.linesUp) || c.lines || c.text).split('|');
     const [x, y, size] = box(c);
-    const hold =
-      c.end - c.start - Math.max(c.write ?? 0, 0.35) - (c.end === film.duration ? 0 : 0.25);
+    const hold = c.end - c.start - Math.max(c.write ?? 0, fade) - fade;
     const fail = (why) => {
       throw Error(format + ' ' + c.start + 's ' + why + ' – ' + c.text);
     };
     if (!(c.start >= 0 && c.end <= film.duration && hold >= 2 - 1e-8))
       fail('under 2s at full opacity');
     if (!(size > 0) || !c.text.trim()) fail('empty text box');
-    if ([...c.text].length > 12 * hold + 1e-8) fail('over 12 chars/s');
+    if ([...c.text].length > 10 * hold + 1e-8) fail('over 10 chars/s');
     if (
       lines.join(' ') !== c.text ||
       /(?:^|[ |])(у|в|на|з|до|та|і|не)\|/iu.test(lines.join('|')) ||
@@ -349,10 +349,10 @@ export async function makePlayer({ film, art, fonts, format }) {
   function caption(c, t) {
     if (t < c.start || t >= c.end) return;
     const ctx = screen;
-    const rise = ramp(t, c.start, c.start + 0.35);
+    const rise = ramp(t, c.start, c.start + fade);
     ctx.save();
     if (c.follow) ctx.transform(...camera(sample(c.follow, t, true)));
-    ctx.globalAlpha = rise * (c.end === film.duration ? 1 : 1 - ramp(t, c.end - 0.25, c.end));
+    ctx.globalAlpha = rise * (1 - ramp(t, c.end - fade, c.end));
     if (c.shade) {
       const g = ctx.createLinearGradient(0, c.y - 260, 0, upright ? H : c.y + 100);
       g.addColorStop(0, '#100e0b00');
