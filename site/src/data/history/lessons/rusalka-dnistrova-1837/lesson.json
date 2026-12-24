@@ -2,7 +2,7 @@
   "published": true,
   "approved": {
     "page": "plans/history-drafts/rusalka-dnistrova-1837/render/draft.html",
-    "sha256": "09e52d8e56adf713d3613f8c71f96e3702b001110fd36062541888070fb54565"
+    "sha256": "c7c1ff36e645b55cfbbd3ef6af60e63b21c6b02c9cb4ae2e4ccef8214bf2e7e9"
   },
   "year": 1837,
   "era": "indigo",
@@ -86,7 +86,7 @@
             {
               "id": "n2",
               "n": "2",
-              "html": "<a href=\"https://archive.org/download/korespondentsiia02holo/korespondentsiia02holo.pdf#page=158\">Той самий лист, с. 10</a>. Запитання й кінець листа Петрович написав німецькою, решту — сербською."
+              "html": "<a href=\"https://archive.org/download/korespondentsiia02holo/korespondentsiia02holo.pdf#page=158\">Той самий лист, с. 10</a>. Запитання й кінець листа Петрович написав майже все німецькою, решту — сербською."
             }
           ]
         },
@@ -335,7 +335,7 @@
           "body": [
             {
               "type": "text",
-              "html": "1830 року в Захара знову оселився його небіж Маркіян Шашкевич, який жив тут іще гімназистом. У лютому Маркіяна вигнали з <a class=\"word\" href=\"#w-seminaria\">семінарії</a> за якусь молодечу необачність. Батько розгнівався й перестав допомагати. Три з половиною роки юнак тяжко заробляв на хліб, аж поки восени 1833-го його прийняли знову."
+              "html": "Знову оселився в Захара і його небіж Маркіян Шашкевич, який жив тут іще гімназистом. У лютому 1830 року Маркіяна вигнали з <a class=\"word\" href=\"#w-seminaria\">семінарії</a> за якусь молодечу необачність. Батько розгнівався й перестав допомагати. Три з половиною роки юнак тяжко заробляв на хліб, аж поки восени 1833-го його прийняли знову."
             }
           ],
           "notes": [
@@ -460,7 +460,7 @@
             {
               "id": "n17",
               "n": "17",
-              "html": "<a href=\"https://archive.org/download/tvoryshas191300shas/tvoryshas191300shas.pdf#page=151\">Твори 1913, с. 147</a> · <a href=\"https://archive.org/download/korespondentsiia02holo/korespondentsiia02holo.pdf#page=251\">Лист Івана Головацького від 6 лютого 1844 року, Студинський 1909, с. 103</a>."
+              "html": "<a href=\"https://archive.org/download/tvoryshas191300shas/tvoryshas191300shas.pdf#page=151\">Твори 1913, с. 147</a> · <a href=\"https://archive.org/download/korespondentsiia02holo/korespondentsiia02holo.pdf#page=251\">Лист Івана Головацького, запис від 6 лютого 1844 року, Студинський 1909, с. 103</a>."
             }
           ]
         },
@@ -516,7 +516,7 @@
           "body": [
             {
               "type": "text",
-              "html": "За гори поїхав і <a class=\"word\" href=\"#w-rukopys\">рукопис</a> «Русалки», але коли? На допиті Яків скаже, що сам завіз його 1835 року. Кирило Студинський, який видав листи до Головацького, поставив біля цієї дати знак питання. За його розрахунком, рукопис дістався Петровичеві перед 4 вересня 1836 року."
+              "html": "За гори поїхав і <a class=\"word\" href=\"#w-rukopys\">рукопис</a> «Русалки», але коли? На допиті Яків скаже, що сам завіз його 1835 року. Кирило Студинський, який видав листи до Головацького, поставив біля цієї дати знак питання. За його розрахунком, рукопис дістався Петровичеві не пізніше 4 вересня 1836 року."
             }
           ],
           "notes": [
@@ -842,7 +842,7 @@
             {
               "id": "n34",
               "n": "34",
-              "html": "<a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Zbirka/Budytel_Halytskoi_Ukrainy-Rusy_do_200-littia_vid_dnia_narodzhennia_Markiiana_Shashkevycha.pdf#page=21\">«Будитель», с. 21</a>. Відповіді подаємо так, як їх наведено в цьому збірнику."
+              "html": "<a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Zbirka/Budytel_Halytskoi_Ukrainy-Rusy_do_200-littia_vid_dnia_narodzhennia_Markiiana_Shashkevycha.pdf#page=21\">«Будитель», с. 21</a>. Слова з допиту наводимо за цим збірником."
             }
           ]
         },
@@ -863,7 +863,7 @@
             {
               "id": "n35",
               "n": "35",
-              "html": "<a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Zbirka/Budytel_Halytskoi_Ukrainy-Rusy_do_200-littia_vid_dnia_narodzhennia_Markiiana_Shashkevycha.pdf#page=21\">«Будитель», с. 21</a> · <a href=\"https://archive.org/download/materiialyizamit00tersuoft/materiialyizamit00tersuoft.pdf#page=139\">Лист Кріга, Тершаковець 1907, с. 113</a> · Про колядки Вагилевич згадував інакше: свої записи він був <a href=\"https://archive.org/download/vahylevych1983/vahylevych1983_text.pdf#page=9\">«готовий віддати» кожному</a>, хто взявся б видавати народну поезію."
+              "html": "<a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Zbirka/Budytel_Halytskoi_Ukrainy-Rusy_do_200-littia_vid_dnia_narodzhennia_Markiiana_Shashkevycha.pdf#page=21\">«Будитель», с. 21</a> · <a href=\"https://archive.org/download/materiialyizamit00tersuoft/materiialyizamit00tersuoft.pdf#page=139\">Лист Кріга, Тершаковець 1907, с. 113</a> · Про колядки Вагилевич згадував інакше: свої записи він був <a href=\"https://archive.org/download/vahylevych1983/vahylevych1983_text.pdf#page=9\">«готовий віддати» кожному</a>, хто взявся б збирати й видавати українську народну поезію."
             }
           ]
         },
@@ -1018,7 +1018,7 @@
           "id": "p43",
           "at": {
             "stop": "6",
-            "label": "Буда · жовтень 1837"
+            "label": "Буда · осінь 1837"
           },
           "body": [
             {
@@ -1065,7 +1065,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Отже, сторінка 32. Тут починається пісня про Теклю. Її нелюбого чоловіка знаходять у крові, і Теклю мають закопати живою. Над його ямою вона каже: «Я Андруся не любила з Андрусем не ляжу». А з Івасем, каже, ляже. Копітар за пісню заступився: вона оспівує давню подію, тож ганити її годі, та й тепер таке могло б статися."
+              "html": "Отже, сторінка 32. Тут починається пісня про Теклю. Її нелюбого чоловіка знаходять у крові, і Теклю мають закопати живою. Над його ямою вона каже: «Я Андруся не любила з Андрусем не ляжу». А з Івасем, каже, ляже. Копітар за пісню заступився: вона оспівує давню подію, тож ганити її ще менше підстав, та й тепер таке могло б статися."
             }
           ],
           "notes": [
@@ -1156,7 +1156,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Тож Петровичеві можна відписати: сторінки 32 і 106, може, ще й 61. Тільки чи за них книжку заборонили? Студинський гадав, що найбільша причина була не на сторінках. Влада мала досить клопоту з польськими змовами серед семінаристів і не хотіла ще й нового, «з новим руським духом»."
+              "html": "Тож Петровичеві можна відписати: сторінки 32 і 106, може, ще й 61. Тільки чи за них книжку заборонили? Студинський припускав, що найбільша причина могла бути не на сторінках. Влада мала досить клопоту з польськими змовами серед семінаристів і не хотіла ще й нового, «з новим руським духом»."
             }
           ],
           "notes": [
@@ -1647,7 +1647,7 @@
             {
               "mark": "6",
               "name": "Буда",
-              "place": "Жовтень–грудень 1836",
+              "place": "Вересень–грудень 1836",
               "html": "Цензор Надь пропускає рукопис, королівська друкарня друкує книжку. <a href=\"https://archive.org/download/korespondentsiia02holo/korespondentsiia02holo.pdf#page=149\">Нотатки, с. 1</a> · <a href=\"https://archive.org/download/korespondentsiia02holo/korespondentsiia02holo.pdf#page=46\">Студинський, с. XXXVI</a>",
               "to": "p22"
             },
@@ -1920,7 +1920,7 @@
             },
             {
               "type": "text",
-              "html": "<strong>Що проти.</strong> Ціну за друк Головацький записав ще 4 грудня 1836 року. Він же пояснив, що пізніший рік поставив книгар."
+              "html": "<strong>Що проти.</strong> Ціну за друк названо вже в листі від 4 грудня 1836 року. А Головацький пояснив, що пізніший рік поставив книгар."
             }
           ],
           "notes": [
