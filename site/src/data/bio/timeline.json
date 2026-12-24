@@ -1,3165 +1,2769 @@
 {
-  "published": false,
   "dates": [
     {
       "n": 1,
       "years": "бл. 910–969",
+      "stage": "princes",
       "source": "https://history.org.ua/?termin=Olha",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 2,
       "years": "?–972",
+      "stage": "princes",
       "source": "https://history.org.ua/?termin=Sviatoslav_I",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 3,
       "years": "?–1015",
+      "stage": "princes",
       "source": "https://history.org.ua/?termin=Volodymyr_Sv",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 4,
       "years": "978 або 1-ша пол. 980-х – 1054",
+      "stage": "yaroslav",
       "source": "https://history.org.ua/?termin=Yaroslav_M",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 5,
       "years": "?–1075/1079",
+      "stage": "yaroslav",
       "source": "https://history.org.ua/?termin=Anna_Y",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 6,
       "years": "1053–1125",
+      "stage": "yaroslav",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/traven/19/1125-pomer-knyaz-volodymyr-monomah",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 7,
       "years": "?–після 1111",
+      "stage": "yaroslav",
       "source": "https://history.org.ua/?termin=Nestor",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 8,
       "years": "?–1205",
+      "stage": "danylo",
       "source": "https://history.org.ua/?termin=Roman_M",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 9,
       "years": "?–1246",
+      "stage": "danylo",
       "source": "https://history.org.ua/?termin=Mykhail_Vsevolodych",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 10,
       "years": "бл. 1201–1264",
+      "stage": "danylo",
       "source": "https://history.org.ua/?termin=Danylo_Galycky",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 11,
       "years": "бл. 1225–бл. 1300",
+      "stage": "heirs",
       "source": "https://history.org.ua/?termin=Lev_Danilovich",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 12,
       "years": "?–бл. 1308",
+      "stage": "heirs",
       "source": "https://history.org.ua/?termin=Yurij_L",
-      "checked": true,
-      "period": "Князівська доба",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 13,
       "years": "бл. 1460–1530",
+      "stage": "unions",
       "source": "https://www.istpravda.com.ua/articles/51efaac21dee8/",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 14,
       "years": "бл. 1505–1558",
+      "stage": "unions",
       "source": "https://history.org.ua/?termin=Roksolana_N",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 15,
       "years": "?–1535",
+      "stage": "unions",
       "source": "https://history.org.ua/?termin=Dashkevych_O",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 16,
       "years": "?–1563",
+      "stage": "unions",
       "source": "https://history.org.ua/?termin=Vyshnevskyj_D",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 17,
       "years": "1526/1527–1608",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Ostrozkyj_V",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 18,
       "years": "?–1593",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Kosinskii_K",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 19,
       "years": "?–1631",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Boretskyj_I",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 20,
       "years": "?–1597",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Nalyvajko_S",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 21,
       "years": "?–1596",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Loboda_G",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 22,
       "years": "бл. 1577–1633",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Smotrytskyj_M",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 23,
       "years": "бл. 1582–1622",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Konashevich_Sagaidachny",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 24,
       "years": "1596–1647",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Mohyla_P",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 25,
       "years": "бл. 1600–1657",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Kosov_S",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 26,
       "years": "?–1628",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Doroshenko_M",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 27,
       "years": "діяв у 1-й пол. XVII ст.",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Fedorovych_Taras",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 28,
       "years": "?–1635",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Sulyma_I",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 29,
       "years": "?–1638",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=But_P",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 30,
       "years": "?–1641",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Ostrianyn_Y",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 31,
       "years": "діяв 1637–1638",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Gunya_D",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 32,
       "years": "бл. 1596–1657",
+      "stage": "khmelnytskyi",
       "source": "https://history.org.ua/?termin=Khmelnytskyj_B",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 33,
       "years": "?–1664",
+      "stage": "khmelnytskyi",
       "source": "https://history.org.ua/?termin=Bogun_I",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 35,
       "years": "?–1664",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Vyhovskyj_I",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 36,
       "years": "1612–1659",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Nemyrych_Y",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 37,
       "years": "?–1663",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Somko_Y",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 38,
       "years": "1640/1641–бл. 1681",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Khmelnytskyj_Y",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 39,
       "years": "?–1671",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Teteria_P",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 40,
       "years": "бл. 1623–1668",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Bryukhovetskyj_I_M",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 41,
       "years": "бл. 1618–1680",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Sirko_I",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 42,
       "years": "1627–1698",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Doroshenko_P",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 43,
       "years": "поч. 1620-х–1680",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Khanenko_M",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 44,
       "years": "бл. 1621–після 1701",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Mnohohrishnyj_D",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 45,
       "years": "?–1690",
+      "stage": "two-banks",
       "source": "https://history.org.ua/?termin=Samojlovych_I",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 46,
       "years": "бл. 1640–1710",
+      "stage": "mazepa",
       "source": "https://history.org.ua/?termin=Palij_S",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 47,
       "years": "бл. 1639–1709",
+      "stage": "mazepa",
       "source": "https://ule.wdbk.org/м/мазепа",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 48,
       "years": "бл. 1646–1722",
+      "stage": "mazepa",
       "source": "https://history.org.ua/?termin=Skoropadskyj_I",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 49,
       "years": "?–1733",
+      "stage": "mazepa",
       "source": "https://history.org.ua/?termin=Gordienko_K",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 50,
       "years": "1672–1742",
+      "stage": "mazepa",
       "source": "https://history.org.ua/?termin=Orlyk_P",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 51,
       "years": "бл. 1660–1724",
+      "stage": "mazepa",
       "source": "https://history.org.ua/?termin=Polubotok_P",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 52,
       "years": "1654–1734",
+      "stage": "mazepa",
       "source": "https://history.org.ua/?termin=Apostol_D",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 53,
       "years": "1724/1728–1803",
+      "stage": "last-sich",
       "source": "https://history.org.ua/?termin=Rozumovskyj_K",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 54,
       "years": "бл. 1691–1803",
+      "stage": "last-sich",
       "source": "https://history.org.ua/?termin=Kalnyshevsky_P",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 55,
       "years": "1722–1794",
+      "stage": "last-sich",
       "source": "https://history.org.ua/?termin=Skovoroda_H",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 56,
       "years": "?–1777",
+      "stage": "last-sich",
       "source": "https://ukrmus.wordpress.com/wp-content/uploads/2017/07/2015-4-n18-10.pdf#page=1",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 57,
       "years": "1751–1825",
+      "stage": "last-sich",
       "source": "https://history.org.ua/?termin=Bortnianskyj_D",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 58,
       "years": "1769–1838",
+      "stage": "new-books",
       "source": "https://history.org.ua/?termin=Kotlyarevskii_I",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 59,
       "years": "1778–1843",
+      "stage": "new-books",
       "source": "https://history.org.ua/?termin=Kvirka_Osnovyanenko_G",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 60,
       "years": "1813–1873",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Gulak_Artemovsky_S",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 61,
       "years": "1814–1861",
+      "stage": "new-books",
       "source": "https://history.org.ua/?termin=Shevchenko_Taras",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 62,
       "years": "1819–1897",
+      "stage": "new-books",
       "source": "https://history.org.ua/?termin=Kulish_P_O",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 63,
       "years": "1828–1911",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Barvinok_H",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 64,
       "years": "1833–1907",
+      "stage": "new-books",
       "source": "https://history.org.ua/?termin=Vovchok_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 65,
       "years": "1835–1891",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Potebnia_O",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 66,
       "years": "1838–1918",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Nechuj_L",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 67,
       "years": "1840–1910",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Kropivnitskii_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 68,
       "years": "1840–1904",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Starytskyj_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 69,
       "years": "1841–1895",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Dragomanov_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 70,
       "years": "1842–1912",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Lysenko_M_V",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 71,
       "years": "1845–1918",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Puliuj_I",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 72,
       "years": "1849–1930",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Pchilka_O",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 74,
       "years": "1854–1934",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Zankovecka_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 75,
       "years": "1855–1920",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Kobrynska_N",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 76,
       "years": "1856–1916",
+      "stage": "new-century",
       "source": "https://vue.gov.ua/Франко,_Іван_Якович",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 77,
       "years": "1861–1929",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Chykalenko_Y",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 78,
       "years": "1863–1910",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Grinchenko_B",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 79,
       "years": "1863–1942",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Kobylyanska_O",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 80,
       "years": "1863–1945",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Vernadskyj_V",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 81,
       "years": "1864–1925",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Samijlenko_V",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 82,
       "years": "1864–1941",
+      "stage": "new-century",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/traven/6/1864-narodyvsya-kyrylo-trylovskyy-zasnovnyk-tovarystva-sich",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 83,
       "years": "1864–1913",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Kotsyubinskii_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 84,
       "years": "1865–1944",
+      "stage": "front",
       "source": "https://history.org.ua/?termin=Sheptytskyj_A",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 85,
       "years": "1865–1923",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Lipa_I_L",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 86,
       "years": "1865–1926",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=OkunevskaMorachevska_Sofiia",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 87,
       "years": "1866–1934",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Grushevsky_M_S",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 88,
       "years": "1866–1935",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-33319",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 89,
       "years": "1868–бл. 1941",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Starytska_C",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 90,
       "years": "1868–1948",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Grushevska_M",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 91,
       "years": "1870–1953",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Paton_Y",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 92,
       "years": "1870–1940",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Bachynskyj_Yu",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 93,
       "years": "1871–1942",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Krimskii_A",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 94,
       "years": "1871–1913",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Ukrainka_Lesia",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 95,
       "years": "1871–1936",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Stefanyk_V",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 96,
       "years": "1872–1952",
+      "stage": "new-century",
       "source": "https://esu.com.ua/article-219",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 97,
       "years": "1873–1924",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Mikhnovsky_M_I",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 98,
       "years": "1875–1959",
+      "stage": "armies",
       "source": "https://diasporiana.org.ua/wp-content/uploads/books/16088/file.pdf",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 99,
       "years": "1877–1921",
+      "stage": "armies",
       "source": "https://history.org.ua/?termin=Leontovich_M_D",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 100,
       "years": "1877–1938",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Khotkevych_H",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 101,
       "years": "1879–1935",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-61120",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 102,
       "years": "1879–1926",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-879313",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 103,
       "years": "1880–1930",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-35864",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 104,
       "years": "1882–1972",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-13042",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 105,
       "years": "1882–1937",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-36196",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 106,
       "years": "1882–1931",
+      "stage": "twenties",
       "source": "https://vue.gov.ua/Липинський,_В%27ячеслав_Казимирович",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 107,
       "years": "1883–1973",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-20908",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 108,
       "years": "1883–1919",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-36703",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 109,
       "years": "1884–1973",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-884902",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 110,
       "years": "1886–1953",
+      "stage": "rada",
       "source": "https://www.history.org.ua/?termin=Radzymovska_Valentyna",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 111,
       "years": "1887–1937",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-51798",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 112,
       "years": "1887–1964",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-44797",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 113,
       "years": "1889–1924",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-40676",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 114,
       "years": "1890–1937",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-16057",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 115,
       "years": "1891–1937",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Slisarenko_O",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 116,
       "years": "1891–1937",
+      "stage": "terror",
       "source": "https://www.history.org.ua/?termin=Fylypovych_P",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 117,
       "years": "1891–1938",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-4876",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 118,
       "years": "1892–1984",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Slipyj_J",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 119,
       "years": "1892–1976",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-883554",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 120,
       "years": "1892–1937",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-51392",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 121,
       "years": "1892–1963",
+      "stage": "front",
       "source": "https://esu.com.ua/article-887023",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 124,
       "years": "1894–1956",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-20465",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 125,
       "years": "1895–1964",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-884765",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 126,
       "years": "1895–1968",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-60072",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 127,
       "years": "1895–1937",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-12974",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 128,
       "years": "1895–1948",
+      "stage": "front",
       "source": "https://esu.com.ua/article-27931",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 130,
       "years": "1897–1956",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-53414",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 133,
       "years": "1898–1936",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Pluzhnyk_Y",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 134,
       "years": "1899–1934",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-3797",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 135,
       "years": "1900–1961",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-40828",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 136,
       "years": "1900–1944",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-54710",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 137,
       "years": "1901–1937",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-879628",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 138,
       "years": "1903–1937",
+      "stage": "terror",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/traven/20/1903-narodyvsya-geo-shkurupiy-poet",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 140,
       "years": "1906–1942",
+      "stage": "second-war",
       "source": "https://www.history.org.ua/?termin=Teliha_O",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 141,
       "years": "1906–1984",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-42988",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 142,
       "years": "1907–1950",
+      "stage": "second-war",
       "source": "https://history.org.ua/?termin=Shukhevych_R",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 144,
       "years": "1908–2002",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-894863",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 145,
       "years": "1909–1937",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-42956",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 146,
       "years": "1909–1997",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Prymachenko_M",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 148,
       "years": "1911–1994",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-33779",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 149,
       "years": "1913–2002",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-44017",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 150,
       "years": "1913–2007",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-51093",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 152,
       "years": "1918–1995",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-30828",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 153,
       "years": "1918–1970",
+      "stage": "sixties",
       "source": "https://history.org.ua/?termin=Sukhomlynskyj_V",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 154,
       "years": "1919–2001",
+      "stage": "sixties",
       "source": "https://old.nas.gov.ua/UA//PersonalSite/Pages/Biography.aspx?PersonID=0000015592",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 155,
       "years": "1920–1994",
+      "stage": "arrests",
       "source": "https://go.detector.media/knizhka-ukrayinske-radio-istoriya-buremnogo-stolittya/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 156,
       "years": "1928–2018",
+      "stage": "arrests",
       "source": "https://lonckoho.in.ua/levko-luk-ianenko-liudyna-lehenda/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 157,
       "years": "1927/1928–2014",
+      "stage": "sixties",
       "source": "https://museum.khpg.org/1113995148",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 158,
       "years": "1929–1970",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-31511",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 159,
       "years": "1929–2023",
+      "stage": "road",
       "source": "https://vue.gov.ua/Павличко,_Дмитро_Васильович",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 160,
       "years": "нар. 1930",
+      "stage": "sixties",
       "source": "https://lb.ua/culture/2026/03/19/727777_lina_kostenko_nayvidomisha.html",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 161,
       "years": "1931–2022",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-24148",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 162,
       "years": "1933–2017",
+      "stage": "first-years",
       "source": "https://esu.com.ua/article-24517",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 163,
       "years": "1935–1963",
+      "stage": "sixties",
       "source": "https://www.nibu.kyiv.ua/exhibitions/807/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 164,
       "years": "1937–1999",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-890626",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 165,
       "years": "1938–1985",
+      "stage": "arrests",
       "source": "https://history.org.ua/?termin=Stus_V",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 166,
       "years": "1941–1987",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-65302",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 167,
       "years": "1941–2012",
+      "stage": "sixties",
       "source": "https://www.history.org.ua/?termin=Stupka_B",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 168,
       "years": "нар. 1942",
+      "stage": "orange",
       "source": "https://history.org.ua/?termin=Yakovenko_Nataliia",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 169,
       "years": "1947–2023",
+      "stage": "road",
       "source": "https://esu.com.ua/article-66871",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 170,
       "years": "нар. 1949",
+      "stage": "arrests",
       "source": "https://esu.com.ua/article-63634",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 171,
       "years": "1949–1979",
+      "stage": "sixties",
       "source": "https://vue.gov.ua/Івасюк,_Володимир_Михайлович",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 172,
       "years": "1951–2018",
+      "stage": "first-years",
       "source": "https://esu.com.ua/article-12076",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 173,
       "years": "нар. 1951",
+      "stage": "orange",
       "source": "https://chobd.ck.ua/index.php/2011-05-25-09-11-37/interaktivni-resursi/literatura/9602-vasyl-shkliar",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 174,
       "years": "нар. 1952",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-34039",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 175,
       "years": "1953–1998",
+      "stage": "road",
       "source": "https://vue.gov.ua/Цісик,_Квітка_Володимирівна",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 176,
       "years": "нар. 1957",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-881977",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 177,
       "years": "нар. 1958",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-878100",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 178,
       "years": "нар. 1959",
+      "stage": "orange",
       "source": "https://suspilne.media/culture/1449513-maria-matios-otrimala-evropejsku-premiu-romaniv-kohanna-za-knizku-majze-nikoli-ne-navpaki/",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 179,
       "years": "нар. 1960",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-17259",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 180,
       "years": "нар. 1960",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-31739",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 181,
       "years": "нар. 1960",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-44282",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 182,
       "years": "нар. 1967",
+      "stage": "first-years",
       "source": "https://knpu.gov.ua/winners/portnikov-vitalij-eduardovych/",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 183,
       "years": "нар. 1968",
+      "stage": "orange",
       "source": "https://knpu.gov.ua/winners/prokhasko-taras-bohdanovych/",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 184,
       "years": "1968–2015",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-1503",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 186,
       "years": "нар. 1974",
+      "stage": "first-years",
       "source": "https://esu.com.ua/article-20288",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 187,
       "years": "1972–2022",
+      "stage": "invasion",
       "source": "https://esu.com.ua/article-891165",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 188,
       "years": "нар. 1976",
+      "stage": "maidan",
       "source": "https://knpu.gov.ua/winners/sentsov-oleh-hennadijovych/",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 189,
       "years": "1980–2022",
+      "stage": "invasion",
       "source": "https://esu.com.ua/article-887744",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 190,
       "years": "нар. 1983",
+      "stage": "maidan",
       "source": "https://pen.org.ua/members/matviichuk-oleksandra",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 191,
       "years": "1985–2018",
+      "stage": "maidan",
       "source": "https://www.ukrinform.ua/rubric-polytics/2641345-vbivstvo-katerini-gandzuk-hronologia-slidstva-ta-konfliktiv-navkolo-nogo.html",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 192,
       "years": "1986–2023",
+      "stage": "invasion",
       "source": "https://pen.org.ua/autors/amelina-viktoriya",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 193,
       "years": "1990–2024",
+      "stage": "invasion",
       "source": "https://esu.com.ua/article-890926",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 194,
       "years": "1991–2022",
+      "stage": "invasion",
       "source": "https://solom.kyivcity.gov.ua/chernilevskyi-illia-stanislavovych",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 195,
       "years": "1993–2023",
+      "stage": "invasion",
       "source": "https://esu.com.ua/article-886448",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 196,
       "years": "1995–2023",
+      "stage": "invasion",
       "source": "https://esu.com.ua/article-77556",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 197,
       "years": "1997–2022",
+      "stage": "invasion",
       "source": "https://suspilne.media/764059-pamat-pro-romu-ce-vtilenna-jogo-zapovitu-ridni-ta-druzi-ratusnogo-zgaduut-jogo-v-drugu-ricnicu-zagibeli/",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 198,
       "years": "1857–1935",
+      "stage": "new-century",
       "source": "https://esu.com.ua/article-886862",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 199,
       "years": "1907–1982",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-34550",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 200,
       "years": "1946–2020",
+      "stage": "arrests",
       "source": "https://localhistory.org.ua/news/pomer-moisei-fishbein/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 201,
       "years": "1907–1944",
+      "stage": "second-war",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/lypen/21/1907-narodyvsya-oleg-olzhych-poet",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 202,
       "years": "1922–2014",
+      "stage": "sixties",
       "source": "https://odb.te.ua/writers/anatolij-dimarov/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 203,
       "years": "1892–1937",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Semenko_M",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 204,
       "years": "1885–1941",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Svidzinskyj_V",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 205,
       "years": "1889–1939",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Dray_Khmara_M",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 206,
       "years": "1871–1938",
+      "stage": "new-century",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/gruden/6/narodyvsya-mykola-voronyy",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 207,
       "years": "1895–1937",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Yalovyj_M",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 208,
       "years": "1901–1937",
+      "stage": "terror",
       "source": "https://proslovo.com/person/07-007-epik-grigoriy",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 209,
       "years": "1897–1937",
+      "stage": "terror",
       "source": "https://proslovo.com/person/65-109-polishchuk-valeryan",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 210,
       "years": "1908–1934",
+      "stage": "terror",
       "source": "https://uk.wikipedia.org/wiki/Влизько_Олекса_Федорович",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 211,
       "years": "1904–1937",
+      "stage": "terror",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/berezen/18/1904-narodyvsya-marko-voronyy-poet",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 214,
       "years": "1884–1937",
+      "stage": "twenties",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/lypen/30/1884-narodylasya-sofiya-nalepynska-boychuk-hudozhnycya",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 215,
       "years": "1864–1902",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Grabovsky_P",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 216,
       "years": "1817–1885",
+      "stage": "new-books",
       "source": "https://history.org.ua/?termin=Kostomarov_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 217,
       "years": "1845–1907",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Karpenko_Kary",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 218,
       "years": "1849–1920",
+      "stage": "banned-word",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/traven/13/1849-narodyvsya-panas-myrnyy-pysmennyk-dramaturg",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 219,
       "years": "1851–1893",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Manzhura_I_I",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 220,
       "years": "1827–1893",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Glibov_L",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 221,
       "years": "1878–1944",
+      "stage": "new-century",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/gruden/5/narodyvsya-oleksandr-oles",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 222,
       "years": "1880–1951",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Vynnychenko_V",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 223,
       "years": "1906–1963",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Bahrianyj_I",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 224,
       "years": "1895–1962",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Osmachka_T",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 225,
       "years": "1879–1941",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-5995",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 226,
       "years": "1897–1968",
+      "stage": "twenties",
       "source": "https://history.org.ua/?termin=Malanyuk_E_F",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 227,
       "years": "1891–1947",
+      "stage": "twenties",
       "source": "https://history.org.ua/?termin=Klen_Yu",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 228,
       "years": "1894–1926",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-23637",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 229,
       "years": "1902–2005",
+      "stage": "twenties",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/cherven/15/1902-narodylasya-natalya-livycka-holodna-poetka-predstavnycya-prazkoyi-shkoly",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 230,
       "years": "1897–1948",
+      "stage": "twenties",
       "source": "https://history.org.ua/?termin=Mosendz_Leonid",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 231,
       "years": "1902–1970",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-60074",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 232,
       "years": "1908–2003",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-40577",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 234,
       "years": "1913–1983",
+      "stage": "after-war",
       "source": "https://kharkiv-nspu.org.ua/archives/2438",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 235,
       "years": "1904–1996",
+      "stage": "terror",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/berezen/23/1904-narodylasya-dokiya-gumenna-pysmennycya",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 237,
       "years": "1901–1963",
+      "stage": "after-war",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/lystopad/27/1901-narodyvsya-myhaylo-orest-myhaylo-kostovych-zerov-ukrayinskyy-poet",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 238,
       "years": "1927–2017",
+      "stage": "after-war",
       "source": "https://zaxid.net/pomer_poet_odin_iz_zasnovnikiv_nyuyorkskoyi_grupi_bogdan_boychuk_n1417602",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 239,
       "years": "1934–2025",
+      "stage": "after-war",
       "source": "https://www.radiosvoboda.org/a/viyna-mova-emigratsya-poezya/33565894.html",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 240,
       "years": "нар. 1931",
+      "stage": "after-war",
       "source": "https://freeradio.com.ua/buntarka-mystkynia-emihrantka-i-shakhtorka-95-rokiv-sviatkuie-ukrainska-pysmennytsia-i-khudozhnytsia-emma-andiievska/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 241,
       "years": "1935–2018",
+      "stage": "after-war",
       "source": "https://zbruc.eu/node/83170",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 242,
       "years": "1926–2022",
+      "stage": "after-war",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/sichen/2/1926-narodylasya-vira-vovk-poetka-nyu-yorkskoyi-shkoly",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 243,
       "years": "1919–2006",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Pritsak_O",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 244,
       "years": "1894–1977",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Chyzhevskyj_D",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 245,
       "years": "1905–1987",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Lavrinenko_Yu_A",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 246,
       "years": "1913–1989",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Voropaj_O",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 247,
       "years": "1891–1967",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Tychyna_P",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 248,
       "years": "1895–1964",
+      "stage": "terror",
       "source": "https://lia.lvivcenter.org/uk/persons/?ci_personid=214",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 249,
       "years": "1898–1965",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Sosiura_V",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 250,
       "years": "1902–1954",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Yanovskyj_Y",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 251,
       "years": "1889–1956",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-34331",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 253,
       "years": "1890–1964",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Tulub_Z",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 254,
       "years": "1900–1985",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Kovinka_O",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 255,
       "years": "1937–1995",
+      "stage": "sixties",
       "source": "https://knpu.gov.ua/content/hutsalo-ievhen-pylypovych",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 256,
       "years": "1920–2004",
+      "stage": "arrests",
       "source": "https://history.org.ua/?termin=Rudenko_M",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 257,
       "years": "1929–1992",
+      "stage": "sixties",
       "source": "https://history.org.ua/?termin=Svitlychnyj_I",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 258,
       "years": "1931–1980",
+      "stage": "sixties",
       "source": "https://knpu.gov.ua/winners/tiutiunnyk-hryhir-hryhorij-mykhajlovych/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 259,
       "years": "1936–2018",
+      "stage": "road",
       "source": "https://knpu.gov.ua/content/drach-ivan-fedorovych",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 260,
       "years": "1936–2004",
+      "stage": "sixties",
       "source": "https://history.org.ua/?termin=vingranovskyjj_m",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 261,
       "years": "1925–2007",
+      "stage": "sixties",
       "source": "https://history.org.ua/?termin=zalyvakha_opanas_panas_ivanovych",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 262,
       "years": "1938–2014",
+      "stage": "arrests",
       "source": "https://museum.khpg.org/1114001603",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 263,
       "years": "1899–1984",
+      "stage": "arrests",
       "source": "https://history.org.ua/?termin=Antonenko_Davydovych_B",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 264,
       "years": "1936–2018",
+      "stage": "arrests",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/kviten/25/1936-narodyvsya-yuriy-badzo-dysydent",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 265,
       "years": "1927–1984",
+      "stage": "arrests",
       "source": "https://history.org.ua/?termin=Tykhyj_O",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 266,
       "years": "нар. 1945",
+      "stage": "arrests",
       "source": "https://life.kyiv.ua/news/vasil-goloborodko-svyatku-80-richchya-shlyah-poeta-shistdesyatnika",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 267,
       "years": "1924–1990",
+      "stage": "sixties",
       "source": "https://history.org.ua/?termin=Paradzhanov_S",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 268,
       "years": "1947–1984",
+      "stage": "arrests",
       "source": "https://museum.khpg.org/1113916697",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 269,
       "years": "1934–1984",
+      "stage": "arrests",
       "source": "https://history.org.ua/?termin=Litvin_Yu_T",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 270,
       "years": "1939–2015",
+      "stage": "arrests",
       "source": "https://museum.khpg.org/1113936077",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 271,
       "years": "1926–1998",
+      "stage": "arrests",
       "source": "https://museum.khpg.org/1113999650",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 272,
       "years": "1939–2025",
+      "stage": "arrests",
       "source": "https://www.radiosvoboda.org/a/news-pomer-poet-dysydent-ihor-kalynec/33457761.html",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 273,
       "years": "1940–2012",
+      "stage": "arrests",
       "source": "https://museum.khpg.org/1113999256",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 274,
       "years": "1936–2006",
+      "stage": "arrests",
       "source": "https://history.org.ua/?termin=Svitlychna_Nadiia",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 275,
       "years": "1920–2016",
+      "stage": "arrests",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/gruden/24/1920-narodyvsya-svyatoslav-karavanskyy-movoznavec-dysydent",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 276,
       "years": "1930–2013",
+      "stage": "arrests",
       "source": "https://museum.khpg.org/1113893629",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 277,
       "years": "нар. 1936",
+      "stage": "arrests",
       "source": "https://ukrreporter.com.ua/golovne/statti/bortsevi-za-volyu-ukrayiny-bogdanu-gorynyu-90-fotoreportazh-z-vystavky-istoriya-odniyeyi-lvivskoyi-rodyny.html",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 278,
       "years": "1905–1991",
+      "stage": "arrests",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/sichen/30/1905-narodylasya-oksana-meshko-odna-iz-zasnovnyc-ugg",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 279,
       "years": "1933–2022",
+      "stage": "arrests",
       "source": "https://www.radiosvoboda.org/a/news-pomer-jurij-shuhevych/32142922.html",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 280,
       "years": "1914–2004",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Shumuk_D",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 281,
       "years": "1930–2002",
+      "stage": "arrests",
       "source": "https://history.org.ua/?termin=Kandyba_I",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 282,
       "years": "1949–2023",
+      "stage": "arrests",
       "source": "https://uinp.gov.ua/pres-centr/novyny/pishov-iz-zhyttya-dysydent-politvyazen-radyanskyh-taboriv-ta-istoryk-dysydentskogo-ruhu-vasyl-ovsiyenko",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 283,
       "years": "1936–2019",
+      "stage": "arrests",
       "source": "https://uinp.gov.ua/istorychnyy-kalendar/kviten/15/1936-narodyvsya-valentyn-moroz-istoryk-i-dysydent",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 284,
       "years": "1938–2016",
+      "stage": "sixties",
       "source": "https://uk.wikipedia.org/wiki/Танюк_Лесь_Степанович",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 285,
       "years": "1925–1990",
+      "stage": "sixties",
       "source": "https://history.org.ua/?termin=Zarecky_V",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 286,
       "years": "1926–1992",
+      "stage": "sixties",
       "source": "https://museum.khpg.org/1299576932",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 287,
       "years": "1974–2016",
+      "stage": "maidan",
       "source": "https://history.org.ua/?termin=slipak_vasyl_jaroslavovych",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 288,
       "years": "1980–2022",
+      "stage": "invasion",
       "source": "https://life.pravda.com.ua/society/2023/03/14/253326/",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 289,
       "years": "1971–2014",
+      "stage": "maidan",
       "source": "https://esu.com.ua/article-77597",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 290,
       "years": "1981–2022",
+      "stage": "invasion",
       "source": "https://www.ukrinform.ua/rubric-society/3446528-na-kiivsini-zaginuv-dokumentalist-i-fotograf-maks-levin.html",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 291,
       "years": "1998–2024",
+      "stage": "invasion",
       "source": "https://esu.com.ua/article-888349",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 292,
       "years": "1996–2024",
+      "stage": "invasion",
       "source": "https://www.radiosvoboda.org/a/vse-pro-viktoriyu-roshchynu-frilanserku-radio-svoboda/33497741.html",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 293,
       "years": "нар. 1989",
+      "stage": "maidan",
       "source": "https://knpu.gov.ua/content/asieiev-stanislav-volodymyrovych",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 294,
       "years": "нар. 1969",
+      "stage": "maidan",
       "source": "https://www.radiosvoboda.org/a/yesypenko-intervyu-kativni-rf-krym-viazni-kremlia/33507601.html",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 295,
       "years": "1990–2022",
+      "stage": "maidan",
       "source": "https://vyshneve-rada.gov.ua/pro-vyshneve/geroi/9301-4.html",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 296,
       "years": "1987–2014",
+      "stage": "maidan",
       "source": "https://www.ukrinform.ua/rubric-ato/4001068-pamati-zurnalista-plastuna-dobrovolca-viktora-gurnaka-pozivnij-gart.html",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 297,
       "years": "1969–2022",
+      "stage": "invasion",
       "source": "https://www.ukrinform.ua/rubric-ato/3755326-pamati-poeta-muzikanta-volontera-vijskovogo-gliba-babica-pozivnij-lentaj.html",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 298,
       "years": "1954–2023",
+      "stage": "maidan",
       "source": "https://pen.org.ua/members/kozlovskyj-igor",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 299,
       "years": "1909–1959",
+      "stage": "second-war",
       "source": "https://history.org.ua/?termin=Bandera_S",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 300,
       "years": "1912–1986",
+      "stage": "second-war",
       "source": "https://esu.com.ua/article-884618",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 301,
       "years": "1890–1964",
+      "stage": "second-war",
       "source": "https://history.org.ua/?termin=Melnyk_A_A",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 302,
       "years": "1911–1945",
+      "stage": "second-war",
       "source": "https://esu.com.ua/article-8656",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 303,
       "years": "1891–1930",
+      "stage": "armies",
       "source": "https://history.org.ua/?termin=Tiutiunnyk_Yurij_Yurko_Josypovych_vijsk_diiach_UNR",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 304,
       "years": "1874–1945",
+      "stage": "second-war",
       "source": "https://history.org.ua/?termin=Voloshyn_A",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 305,
       "years": "1912–1957",
+      "stage": "second-war",
       "source": "https://history.org.ua/?termin=Rebet_L",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 306,
       "years": "1914–1986",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-15538",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 307,
       "years": "1919–1951",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Poltava_P",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 308,
       "years": "1892–1942",
+      "stage": "twenties",
       "source": "https://history.org.ua/?termin=Kravchuk_M_P",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 309,
       "years": "1877–1937",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-879325",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 310,
       "years": "1855–1940",
+      "stage": "terror",
       "source": "https://www.dnipro.libr.dp.ua/vcheniy_istorik_arheolog",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 311,
       "years": "1900–1943",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-32107",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 312,
       "years": "1888–1963",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-40496",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 313,
       "years": "1875–1944",
+      "stage": "armies",
       "source": "https://history.org.ua/?termin=Koshits_O",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 314,
       "years": "1873–1952",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Krichevskiy_V",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 315,
       "years": "1910/1911–1993",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-30815",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 316,
       "years": "1894–1937",
+      "stage": "twenties",
       "source": "https://cdu.edu.ua/news/shliakh-na-holhofu-khudozhnyka-boichukista.html",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 317,
       "years": "1899–1937",
+      "stage": "twenties",
       "source": "https://history.org.ua/?termin=Sedliar_V",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 318,
       "years": "1905–1952",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-884470",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 319,
       "years": "1877–1927",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-886127",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 320,
       "years": "1864–1937",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-32286",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 321,
       "years": "1884–1959",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-885229",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 322,
       "years": "1903–1973",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-33381",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 323,
       "years": "1876–1947",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Kotsilovskii_I",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 324,
       "years": "1867–1945",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-885233",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 325,
       "years": "1877–1949",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-36541",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 326,
       "years": "1869–1951",
+      "stage": "second-war",
       "source": "https://esu.com.ua/article-885205",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 327,
       "years": "1899–1952",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-14092",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 328,
       "years": "1903–1941",
+      "stage": "second-war",
       "source": "https://esu.com.ua/article-8349",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 329,
       "years": "1911–1947",
+      "stage": "after-war",
       "source": "https://synod.ugcc.ua/data/vladyka-teodor-romzha-11713/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 330,
       "years": "1890–1957",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Verhun_P",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 331,
       "years": "нар. 1943",
+      "stage": "arrests",
       "source": "https://ppu.gov.ua/press-center/use-zhyttya-za-krym-mustafi-dzhemilyevu-vypovnyuyetsya-83-roky/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 332,
       "years": "нар. 1980",
+      "stage": "maidan",
       "source": "https://rusaggression.gov.ua/ua/event-article.html?object=6f8c5f1800ee5b637345eb78e616dda7",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 335,
       "years": "1812–1851",
+      "stage": "new-books",
       "source": "https://history.org.ua/?termin=Kobylycya_L",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 336,
       "years": "бл. 1740–?",
+      "stage": "last-sich",
       "source": "https://history.org.ua/?termin=Zaliznyak_M",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 337,
       "years": "?–1768",
+      "stage": "last-sich",
       "source": "https://history.org.ua/?termin=Gonta_I",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 339,
       "years": "1863–1940",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-879937",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 340,
       "years": "1883–1944",
+      "stage": "armies",
       "source": "https://esu.com.ua/article-41587",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 341,
       "years": "1887–1919",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Vitovskyj_D",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 342,
       "years": "1870–1939",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Lototsky_O_G",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 343,
       "years": "1879–1977",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-63957",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 344,
       "years": "1876–1937",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-886288",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 345,
       "years": "1856–1940",
+      "stage": "rada",
       "source": "https://dnpb.gov.ua/informatsiyno-bibliohrafichni-resursy/vydatni-pedahohy/rusova-s-f/biohrafiya/",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 346,
       "years": "1841–1920",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Alchevska_KD",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 347,
       "years": "1865–1919",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Tuhan_Baranovskyj_M",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 348,
       "years": "1876–1939",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-20235",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 349,
       "years": "1873–1918",
+      "stage": "rada",
       "source": "https://history.org.ua/?termin=Steshenko_I",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 350,
       "years": "1896–1985",
+      "stage": "terror",
       "source": "https://history.org.ua/?termin=Surovtsova_N",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 351,
       "years": "1882–1951",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-21046",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 352,
       "years": "1853–1909",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Arkas_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 353,
       "years": "1847–1926",
+      "stage": "banned-word",
       "source": "https://esu.com.ua/article-40500",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 354,
       "years": "1839–1884",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Chubynskyj_P",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 355,
       "years": "1811–1843",
+      "stage": "new-books",
       "source": "https://history.org.ua/?termin=Shashkevych_M",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 356,
       "years": "1836–1900",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Koniskii_O",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 357,
       "years": "1847–1918",
+      "stage": "banned-word",
       "source": "https://esu.com.ua/article-35231",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 358,
       "years": "1871–1926",
+      "stage": "new-century",
       "source": "https://esu.com.ua/article-30627",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 359,
       "years": "1871–1947",
+      "stage": "new-century",
       "source": "https://esu.com.ua/article-5631",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 360,
       "years": "1880–1953",
+      "stage": "new-century",
       "source": "https://esu.com.ua/article-11614",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 361,
       "years": "1919–1988",
+      "stage": "arrests",
       "source": "https://esu.com.ua/article-59113",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 362,
       "years": "1908–1994",
+      "stage": "arrests",
       "source": "https://esu.com.ua/article-1300",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 363,
       "years": "нар. 1942",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-64148",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 364,
       "years": "1919–1984",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-55035",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 365,
       "years": "1919–2001",
+      "stage": "after-war",
       "source": "https://esu.com.ua/article-59473",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 366,
       "years": "нар. 1980",
+      "stage": "maidan",
       "source": "https://pen.org.ua/headship/yermolenko-volodymyr",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 367,
       "years": "1879–1979",
+      "stage": "new-century",
       "source": "https://esu.com.ua/article-59909",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 368,
       "years": "1882–1922",
+      "stage": "armies",
       "source": "https://history.org.ua/?termin=Stetsenko_K",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 369,
       "years": "1889–1977",
+      "stage": "after-war",
       "source": "https://history.org.ua/?termin=Revutskyj_L",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 370,
       "years": "1909–1983",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-5473",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 372,
       "years": "1918–1989",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-60475",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 373,
       "years": "1925–2016",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-30632",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 374,
       "years": "1931–2003",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-39952",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 375,
       "years": "1932–1999",
+      "stage": "sixties",
       "source": "https://history.org.ua/?termin=Solovianenko_A",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 376,
       "years": "1938–2020",
+      "stage": "sixties",
       "source": "https://knpu.gov.ua/winners/skoryk-myroslav-mykhajlovych/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 377,
       "years": "нар. 1942",
+      "stage": "road",
       "source": "https://history.org.ua/?termin=Stankovych_Y",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 378,
       "years": "1943–2005",
+      "stage": "road",
       "source": "https://esu.com.ua/article-6435",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 379,
       "years": "1945–2002",
+      "stage": "road",
       "source": "https://esu.com.ua/article-9552",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 380,
       "years": "1856–1933",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Sadovskyj_M_1",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 381,
       "years": "1859–1940",
+      "stage": "banned-word",
       "source": "https://history.org.ua/?termin=Saksahanskyj_P",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 382,
       "years": "1886–1920",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-71305",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 383,
       "years": "1875–1919",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-70443",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 384,
       "years": "1879/1880–1947",
+      "stage": "rada",
       "source": "https://esu.com.ua/article-1653",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 385,
       "years": "1877–1967",
+      "stage": "new-century",
       "source": "https://esu.com.ua/article-51517",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 386,
       "years": "1872–1935",
+      "stage": "twenties",
       "source": "https://esu.com.ua/article-72250",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 387,
       "years": "1869–1941",
+      "stage": "new-century",
       "source": "https://esu.com.ua/article-887885",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 388,
       "years": "1882/1883–1964",
+      "stage": "rada",
       "source": "https://unalib.ks.ua/zhuk-mihaylo-vanovich.htm",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 389,
       "years": "1907–1971",
+      "stage": "terror",
       "source": "https://www.ukrlib.com.ua/bio/printit.php?tid=29162",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 390,
       "years": "1872–1941",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Lepkiy_B_S",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 391,
       "years": "1905–1987",
+      "stage": "terror",
       "source": "https://esu.com.ua/article-889315",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 392,
       "years": "1858–1921",
+      "stage": "new-century",
       "source": "https://history.org.ua/?termin=Kashchenko_A",
-      "checked": true,
-      "period": "Національне відродження",
-      "tone": "indigo"
+      "checked": true
     },
     {
       "n": 393,
       "years": "1929–2016",
+      "stage": "arrests",
       "source": "https://esu.com.ua/article-14213",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 394,
       "years": "1924–2009",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-15239",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 395,
       "years": "1939–2025",
+      "stage": "arrests",
       "source": "https://www.radiosvoboda.org/a/ukraine-pysmennyk-valeriy-shevchuk-zhyttievy-shliah/33406218.html",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 396,
       "years": "1930–2014",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-73735",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 397,
       "years": "1937–2021",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-889970",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 398,
       "years": "нар. 1961",
+      "stage": "orange",
       "source": "https://travel.24tv.ua/de-narodivsya-ivan-malkovich-tsikavi-fakti-pro-nizhniy-bereziv_n3064999",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 399,
       "years": "1926–2003",
+      "stage": "arrests",
       "source": "https://esu.com.ua/article-39187",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 400,
       "years": "1888–1966",
+      "stage": "twenties",
       "source": "https://history.org.ua/?termin=Koroleva_N",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 401,
       "years": "1912–1983",
+      "stage": "after-war",
       "source": "https://knpu.gov.ua/winners/stelmakh-mykhajlo-panasovych/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 402,
       "years": "нар. 1934",
+      "stage": "road",
       "source": "https://knpu.gov.ua/winners/shcherbak-iurij-mykolajovych/",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 403,
       "years": "нар. 1958",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-42527",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 404,
       "years": "нар. 1955",
+      "stage": "orange",
       "source": "https://esu.com.ua/article-24725",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 405,
       "years": "нар. 1970",
+      "stage": "orange",
       "source": "https://uk.wikipedia.org/wiki/Кісь_Оксана_Романівна",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 406,
       "years": "нар. 1953",
+      "stage": "orange",
       "source": "https://knpu.gov.ua/winners/riabchuk-mykola-iurijovych/",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 407,
       "years": "нар. 1982",
+      "stage": "maidan",
       "source": "https://knpu.gov.ua/winners/tsilyk-iryna-andriivna/",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 408,
       "years": "нар. 1975",
+      "stage": "maidan",
       "source": "https://art.lib.kherson.ua/nataliya-vorozhbit--dramaturginya-rezhiserka-stsenaristka.htm",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 409,
       "years": "нар. 1985",
+      "stage": "maidan",
       "source": "https://lib.kherson.ua/artem-cheh.htm",
-      "checked": true,
-      "period": "Незалежна Україна",
-      "tone": "ochre"
+      "checked": true
     },
     {
       "n": 411,
       "years": "?–1602",
+      "stage": "schools",
       "source": "https://history.org.ua/?termin=Kishka_S",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 412,
       "years": "бл. 1450–1494",
+      "stage": "unions",
       "source": "https://history.org.ua/?termin=Drogobych_Yu",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 413,
       "years": "бл. 1767–1808",
+      "stage": "last-sich",
       "source": "https://history.org.ua/?termin=Vedel_A",
-      "checked": true,
-      "period": "Литовсько-польська й козацька доба",
-      "tone": "pine"
+      "checked": true
     },
     {
       "n": 414,
       "years": "1931–2011",
+      "stage": "sixties",
       "source": "https://esu.com.ua/article-1173",
-      "checked": true,
-      "period": "Опір, табори і вигнання",
-      "tone": "madder"
+      "checked": true
     },
     {
       "n": 415,
       "years": "1884–1944",
+      "stage": "second-war",
       "source": "https://esu.com.ua/article-7404",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 416,
       "years": "1885–1918",
+      "stage": "rada",
       "source": "https://uinp.gov.ua/index.php/pres-centr/novyny/z-mriyeyu-pro-krym-uinp-prezentuvav-istorychnyy-rolyk-do-135-richchya-z-dnya-narodzhennya-nomana-chelebidzhihana",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     },
     {
       "n": 417,
       "years": "1897–1983",
+      "stage": "sixties",
       "source": "https://ztreglib.com.ua/ua/node/224",
-      "checked": true,
-      "period": "Революція, визвольна боротьба і терор",
-      "tone": "quiet"
+      "checked": true
     }
   ]
 }

@@ -1,0 +1,22 @@
+---
+// One story in a list: a small picture, the title, the years and places.
+import { mainPlaces, thumbHref, type Story } from './stories';
+
+interface Props {
+  story: Story;
+  /** Show the sentence about the story. */
+  line?: boolean;
+}
+const { story, line = false } = Astro.props;
+const when = [story.years, mainPlaces(story).join(', ')].filter(Boolean).join(' · ');
+---
+<li class="story">
+  {story.picture && (
+    <img src={thumbHref(story)} alt="" loading="lazy" decoding="async" width="84" height="105" />
+  )}
+  <div>
+    <a href={story.href}>{story.title}</a>
+    <span class="when">{when}</span>
+    {line && <span class="what">{story.line}</span>}
+  </div>
+</li>
