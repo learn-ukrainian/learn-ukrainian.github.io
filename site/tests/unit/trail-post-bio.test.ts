@@ -8,7 +8,10 @@ import sharp from 'sharp';
 import { Window } from 'happy-dom';
 import { afterAll, expect, test } from 'vitest';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { getStaticPaths as imagePaths } from '../../src/pages/bio/[person]/[image]';
+import {
+  GET as getImage,
+  getStaticPaths as imagePaths,
+} from '../../src/pages/bio/[person]/[image]';
 import { getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
 import { buildTimeline, catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
 import { retired } from '../../src/data/bio/retired.mjs';
@@ -153,6 +156,13 @@ test('every public life keeps its page, its Markdown file and both sizes of ever
       served.map((path) => path.params.image),
       life.slug,
     ).toEqual(expected);
+    // Each address answers with the bytes of its own file.
+    for (const { props } of served) {
+      const answer = await getImage({ props } as any);
+      const file = readFileSync('src/data/bio/entries/' + life.slug + '/' + props.image);
+      expect(answer.status, life.slug + '/' + props.image).toBe(200);
+      expect(file.equals(await answer.bytes()), life.slug + '/' + props.image).toBe(true);
+    }
     // And the addresses a browser asks for from the page are those same files.
     const html = await container.renderToString(PersonPage as any, { props: { story: life } });
     const page = 'https://example.org/bio/' + life.slug + '/';
