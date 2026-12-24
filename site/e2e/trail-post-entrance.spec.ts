@@ -1,11 +1,11 @@
-// The entrance with 410 lives, built outside the site.
+// The two entrances with 410 lives and 140 history stories, built outside the site.
 import { readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/hardened-browser.mjs';
-import { buildEntrance } from '../src/trail-post/entrance/build-fixture.mjs';
+import { buildEntrances } from '../src/trail-post/entrance/build-fixture.mjs';
 
 test.describe.configure({ mode: 'default' });
 
@@ -13,7 +13,7 @@ let root: string;
 const files = new Map<string, string>();
 test.beforeAll(async () => {
   test.setTimeout(120_000);
-  root = await buildEntrance();
+  root = await buildEntrances();
   const dist = join(root, 'dist');
   for (const file of readdirSync(dist, { recursive: true, encoding: 'utf8' }))
     if (/\.(?:html|css|js|webp|svg|woff2?)$/.test(file))
@@ -37,11 +37,27 @@ async function serve(page: Page, baseURL: string | undefined) {
     },
   );
   page.on('request', (request) => {
-    const drawing = new URL(request.url()).pathname.match(/((?:ERA|songbook)[^/]*)\.svg$/)?.[1];
+    const drawing = new URL(request.url()).pathname.match(
+      /((?:ERA|songbook|register)[^/]*)\.svg$/,
+    )?.[1];
     if (drawing) seen.drawings.push(drawing);
   });
   return seen;
 }
+
+const pages = [
+  { path: '/bio/', stories: 410 },
+  { path: '/hist/', stories: 140 },
+];
+
+const lessons = () =>
+  readdirSync(join(root, 'src/data/history/lessons')).map((slug) => ({
+    href: '/hist/' + slug + '/',
+    when: '',
+    ...(JSON.parse(
+      readFileSync(join(root, 'src/data/history/lessons', slug, 'lesson.json'), 'utf8'),
+    ) as { year: number; until?: number; when?: string }),
+  }));
 
 /** The drawings that do not belong to the theme. Vite puts a hash behind the name. */
 const wrongTheme = (drawings: string[], theme: 'light' | 'dark') =>
@@ -55,20 +71,24 @@ for (const width of [390, 1440])
     }) => {
       const seen = await serve(page, baseURL);
       await page.setViewportSize({ width, height: 900 });
-      await page.goto('/bio/?theme=' + theme, { waitUntil: 'networkidle' });
-      expect.soft(seen.bytes).toBeLessThan(60 * 1024);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      await expect(page.locator('section.era')).toHaveCount(12);
-      await expect(page.locator('.finder li')).toHaveCount(410);
-      for (const era of await page.locator('section.era').all())
-        expect(await era.locator('.story:visible').count()).toBeLessThanOrEqual(6);
-      await expect(page.locator('.era .scene img:visible')).toHaveCount(12);
-      expect(seen.drawings).not.toEqual([]);
-      expect(wrongTheme(seen.drawings, theme)).toEqual([]);
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(
-        violations.filter(({ impact }) => impact === 'serious' || impact === 'critical'),
-      ).toEqual([]);
+      for (const { path, stories } of pages) {
+        seen.bytes = 0;
+        seen.drawings.length = 0;
+        await page.goto(path + '?theme=' + theme, { waitUntil: 'networkidle' });
+        expect.soft(seen.bytes, path).toBeLessThan(60 * 1024);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        await expect(page.locator('section.era')).toHaveCount(12);
+        await expect(page.locator('.finder li')).toHaveCount(stories);
+        for (const era of await page.locator('section.era').all())
+          expect(await era.locator('.story:visible').count()).toBeLessThanOrEqual(6);
+        await expect(page.locator('.era .scene img:visible')).toHaveCount(12);
+        expect(seen.drawings, path).not.toEqual([]);
+        expect(wrongTheme(seen.drawings, theme), path).toEqual([]);
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        expect(
+          violations.filter(({ impact }) => impact === 'serious' || impact === 'critical'),
+        ).toEqual([]);
+      }
     });
 
 test('the drawings follow the chosen theme and not the system (defect class: both_drawings_or_wrong_drawing_loaded)', async ({
@@ -120,7 +140,93 @@ test('a reader finds a story by name, place and year (defect class: story_not_fo
   expect(await rows.count()).toBeGreaterThan(1);
 });
 
-test('the largest era shows all its people, stage by stage (defect class: story_lost_on_era_page)', async ({
+test('a reader finds a lesson by each year its date names (defect class: year_of_a_lesson_not_found)', async ({
+  page,
+  baseURL,
+}) => {
+  await serve(page, baseURL);
+  await page.goto('/hist/');
+  const all = lessons();
+  const ancient = all.find(({ when }) => /^близько/.test(when))!;
+  const span = all.find(({ when }) => /^\d+–\d+$/.test(when))!;
+  const centuries = all.find(({ when }) => /^[IVX]+ століття$/.test(when))!;
+  const bare = all.find(({ when }) => !when)!; // Its period also names 2019.
+  for (const [query, { href }] of [
+    [String(-ancient.year), ancient],
+    [String(ancient.year), ancient],
+    [-ancient.year + ' року до н. е.', ancient],
+    [-ancient.year + ' р. до н.е.', ancient],
+    [-ancient.year + ' до нашої ери', ancient],
+    [String(span.year), span],
+    [String(span.until), span],
+    [span.when, span],
+    [span.when.replace('–', '-'), span],
+    [span.until + ' рік', span],
+    [String(centuries.year), centuries],
+    [String(centuries.year + 50), centuries],
+    [String(Math.abs(bare.year)), bare],
+    ['Нове Місто ' + span.year, span],
+    ['Старого ' + span.year, span],
+  ] as const) {
+    await page.getByRole('searchbox').fill(query);
+    await expect(page.locator(`.finder li:visible a[href="${href}"]`), query).toHaveCount(1);
+  }
+  for (const [query, { href }] of [
+    ['-' + span.until, span],
+    [String(-ancient.year).slice(1) + ' до н. е.', ancient],
+    [String(span.year).slice(-2), span],
+    [span.year + ' до н. е.', span],
+    ['2019', bare],
+  ] as const) {
+    await page.getByRole('searchbox').fill(query);
+    await expect(page.locator(`.finder li:visible a[href="${href}"]`), query).toHaveCount(0);
+  }
+});
+
+test('every era leads to its page and names stories of the other section (defect class: era_without_its_links)', async ({
+  page,
+  baseURL,
+}) => {
+  await serve(page, baseURL);
+  const read = async (path: string) => {
+    await page.goto(path);
+    return page.locator('section.era').evaluateAll((all) =>
+      all.map((era) => {
+        const links = (selector: string) =>
+          [...document.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
+        const at = '#' + era.id;
+        return {
+          id: era.id,
+          name: links(at + ' h2 a'),
+          all: links(`.finder [data-era="${era.id}"] a`),
+          shown: links(at + ' .story a'),
+          beside: links(at + ' .beside a'),
+        };
+      }),
+    );
+  };
+  const [lives, events] = [await read('/bio/'), await read('/hist/')];
+  expect(lives).toHaveLength(12);
+  lives.forEach((life, i) => {
+    const address = '/hist/era/' + life.id + '/';
+    for (const [here, there] of [
+      [life, events[i]],
+      [events[i], life],
+    ]) {
+      const first = here.beside.slice(0, 3);
+      expect(here.name).toEqual([address]);
+      expect(here.shown, address).toHaveLength(Math.min(here.all.length, 6));
+      expect(new Set(here.shown).size, address).toBe(here.shown.length);
+      expect(here.all).toEqual(expect.arrayContaining(here.shown));
+      expect(first, address).toHaveLength(Math.min(there.all.length, 3));
+      expect(new Set(first).size, address).toBe(first.length);
+      expect(there.all).toEqual(expect.arrayContaining(first));
+      expect(here.beside.slice(3)).toEqual(there.all.length > 3 ? [address] : []);
+    }
+  });
+});
+
+test('the largest era shows all its people and events, stage by stage (defect class: story_lost_on_era_page)', async ({
   page,
   baseURL,
 }) => {
@@ -131,7 +237,28 @@ test('the largest era shows all its people, stage by stage (defect class: story_
   const promised = Number((await era.locator('.all').textContent())!.match(/\d+/)![0]);
   await era.locator('.all').click();
   await expect(page).toHaveURL(/\/hist\/era\/resistance\/$/);
-  await expect(page.locator('.stage .story')).toHaveCount(promised);
+  await expect(page.locator('.people .story')).toHaveCount(promised);
+  const stages = (
+    JSON.parse(readFileSync(join(root, 'src/data/history/eras.json'), 'utf8')) as {
+      id: string;
+      stages: { id: string; from: number }[];
+    }[]
+  ).flatMap(({ id: era, stages }) => stages.map((stage) => ({ ...stage, era })));
+  for (const { id } of stages.filter(({ era }) => era === 'resistance')) {
+    const links = await page
+      .locator(`#${id} .events .story a`)
+      .evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+    const events = lessons().filter(
+      ({ year }) => stages.findLast(({ from }) => from <= year)!.id === id,
+    );
+    expect(events.length, id).toBeGreaterThan(0);
+    expect(links.sort(), id).toEqual(events.map(({ href }) => href).sort());
+  }
+  const stage = page.locator('section.stage.both').first();
+  const [events, people] = await Promise.all(
+    ['.events', '.people'].map((side) => stage.locator(side).boundingBox()),
+  );
+  expect(people!.x).toBeGreaterThan(events!.x + events!.width - 1);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.locator('.onward a[rel=next]').click();
@@ -151,6 +278,20 @@ test.describe('without JavaScript', () => {
       expect(new Set(seen.drawings).size).toBe(13);
       expect(wrongTheme(seen.drawings, theme)).toEqual([]);
     });
+
+  test('the plain list shows the first and last year of every lesson (defect class: year_needs_script)', async ({
+    page,
+    baseURL,
+  }) => {
+    await serve(page, baseURL);
+    await page.goto('/hist/');
+    await page.locator('.finder summary').click();
+    for (const { href, year, until = year } of lessons()) {
+      const row = page.locator('.finder li:visible', { has: page.locator(`a[href="${href}"]`) });
+      for (const shown of [year, until]) await expect(row).toContainText(String(Math.abs(shown)));
+      if (year < 0) await expect(row).toContainText('до н. е.');
+    }
+  });
 
   test('the plain list opens and links every life with its places (defect class: list_needs_script)', async ({
     page,

@@ -74,7 +74,7 @@ describe('public track visibility (#13937)', () => {
       expect(row, `home page missing seminar link /${seminarId}/`).not.toBeNull();
       const meta = row!.querySelector('.track-meta');
       expect(meta, `seminar /${seminarId}/ missing .track-meta`).not.toBeNull();
-      const status = seminarId === 'bio' ? 'status.available' : 'status.inPreparation';
+      const status = 'status.available';
       expect(meta!.querySelector('[data-loc="en"]')?.textContent).toBe(CHROME_STRINGS.en[status]);
       expect(meta!.querySelector('[data-loc="uk"]')?.textContent).toBe(CHROME_STRINGS.uk[status]);
       expect(meta!.textContent, `seminar /${seminarId}/ must not display module count or Preview`).not.toMatch(
@@ -187,7 +187,8 @@ describe('public track visibility (#13937)', () => {
         expect(slugs.filter((slug: string) => isHiddenTrackPath(`/${slug}/`, [hidden]))).toEqual([]);
       }
       expect(slugs).toContain('a2');
-      expect(slugs).toContain('hist');
+      // File routes serve the history section, as they do the biographies.
+      expect(slugs).not.toContain('hist');
       expect(slugs).not.toContain('folk');
       expect(slugs).not.toContain('folk/sample-lesson');
 

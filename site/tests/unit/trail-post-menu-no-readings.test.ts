@@ -40,13 +40,10 @@ function isReadingsHref(href: string): boolean {
   return pathname === '/readings' || pathname.startsWith('/readings/');
 }
 
-function expectBioBetweenLexiconAndSearch(hrefs: string[], surface: string) {
+function expectSectionsBetweenLexiconAndSearch(hrefs: string[], surface: string) {
   const lexiconIdx = hrefs.indexOf('/lexicon/');
-  const bioIdx = hrefs.indexOf('/bio/');
-  const searchIdx = hrefs.indexOf('/search/');
   expect(lexiconIdx, `${surface} missing /lexicon/`).toBeGreaterThanOrEqual(0);
-  expect(bioIdx, `${surface} missing /bio/`).toBe(lexiconIdx + 1);
-  expect(searchIdx, `${surface} missing /search/ right after /bio/`).toBe(bioIdx + 1);
+  expect(hrefs.slice(lexiconIdx + 1, lexiconIdx + 4), surface).toEqual(['/hist/', '/bio/', '/search/']);
 }
 
 afterAll(async () => {
@@ -54,12 +51,12 @@ afterAll(async () => {
 });
 
 describe('Trail Post navigation omits retired /readings/ links (#14078)', () => {
-  test('route-scope omits /readings/ and places /bio/ between /lexicon/ and /search/ (defect class: trail_post_menu_reintroduces_retired_readings_or_misplaces_bio)', () => {
+  test('route-scope omits /readings/ and places /hist/ and /bio/ between /lexicon/ and /search/ (defect class: trail_post_menu_reintroduces_retired_readings_or_drops_a_section)', () => {
     const bioStoryMenu = buildTrailPostMenuDestinations('/bio/danylo-romanovych/');
     const bioStoryHrefs = bioStoryMenu.map((item) => item.href);
 
     expect(bioStoryHrefs.filter(isReadingsHref)).toEqual([]);
-    expectBioBetweenLexiconAndSearch(bioStoryHrefs, 'buildTrailPostMenuDestinations(/bio/danylo-romanovych/)');
+    expectSectionsBetweenLexiconAndSearch(bioStoryHrefs, 'buildTrailPostMenuDestinations(/bio/danylo-romanovych/)');
 
     const bioItem = bioStoryMenu.find((item) => item.href === '/bio/');
     expect(bioItem).toMatchObject({
@@ -95,7 +92,7 @@ describe('Trail Post navigation omits retired /readings/ links (#14078)', () => 
     expect(headerToolsHrefs.filter(isReadingsHref)).toEqual([]);
 
     const bioIndexMenuLinks = [...bioIndexDoc.querySelectorAll('.site-menu nav a[href]')];
-    expectBioBetweenLexiconAndSearch(
+    expectSectionsBetweenLexiconAndSearch(
       bioIndexMenuLinks.map((a) => a.getAttribute('href') ?? ''),
       '/bio/ .site-menu',
     );
@@ -112,7 +109,7 @@ describe('Trail Post navigation omits retired /readings/ links (#14078)', () => 
     const danyloHrefs = [...danyloDoc.querySelectorAll('a[href]')].map((a) => a.getAttribute('href') ?? '');
     expect(danyloHrefs.filter(isReadingsHref), '/bio/danylo-romanovych/ linked to /readings/').toEqual([]);
     const danyloMenuLinks = [...danyloDoc.querySelectorAll('.site-menu nav a[href]')];
-    expectBioBetweenLexiconAndSearch(
+    expectSectionsBetweenLexiconAndSearch(
       danyloMenuLinks.map((a) => a.getAttribute('href') ?? ''),
       '/bio/danylo-romanovych/ .site-menu',
     );
@@ -128,7 +125,7 @@ describe('Trail Post navigation omits retired /readings/ links (#14078)', () => 
     );
     const a1FrameHrefs = [...a1FrameDoc.querySelectorAll('a[href]')].map((a) => a.getAttribute('href') ?? '');
     expect(a1FrameHrefs.filter(isReadingsHref), 'TrailPostA1Frame linked to /readings/').toEqual([]);
-    expectBioBetweenLexiconAndSearch(
+    expectSectionsBetweenLexiconAndSearch(
       [...a1FrameDoc.querySelectorAll('.tp-menu-panel a[href]')].map((a) => a.getAttribute('href') ?? ''),
       'TrailPostA1Frame .tp-menu-panel',
     );

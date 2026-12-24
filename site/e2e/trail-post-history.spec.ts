@@ -1,7 +1,9 @@
 // The history section: hidden in the public build until a lesson is published, and
 // readable on a phone, on a desk, in the dark and by keyboard in a test build.
-import { readFileSync, readdirSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { axeViolations } from './support/axe';
 import { expect, test } from './support/hardened-browser.mjs';
@@ -9,26 +11,108 @@ import { buildFixture } from '../src/trail-post/history/build-fixture.ts';
 
 const LESSONS = 'src/data/history/lessons';
 const read = (file: string) => readFileSync(file, 'utf8');
+const hash = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
+const decode = (text: string) =>
+  text
+    .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replaceAll('&nbsp;', '\u00a0')
+    .replaceAll('&amp;', '&');
 const lessons = readdirSync(LESSONS).map((slug) => {
   const text = read(join(LESSONS, slug, 'lesson.json'));
-  const { published, period } = JSON.parse(text) as { published: boolean; period: string };
   // Some stories move over their map step by step.
-  return { slug, published, period, steps: text.includes('"at": {') };
+  return { slug, steps: text.includes('"at": {') };
 });
 
-test('the public build does not name, link or list an unpublished lesson', () => {
-  const drafts = lessons.filter(({ published }) => !published);
+/** Traces of the unpublished lessons of `folder` in a built site. */
+function findLeaks(dist: string, folder: string) {
+  const drafts = readdirSync(folder).flatMap((slug) => {
+    const { published, title, period, whats_new } = JSON.parse(
+      read(join(folder, slug, 'lesson.json')),
+    );
+    // A title can be an ordinary phrase that a biography uses too. It counts when it stands alone.
+    const lines = [period, whats_new?.uk, `>${title}<`, `"${title}"`].filter(Boolean) as string[];
+    return published ? [] : [{ slug, lines }];
+  });
+  const files = new Set(
+    drafts.flatMap(({ slug }) =>
+      readdirSync(join(folder, slug))
+        .filter((name) => /\.(?:webp|woff2)$/.test(name))
+        .map((name) => hash(join(folder, slug, name))),
+    ),
+  );
   const leaks: string[] = [];
-  for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
-    if (drafts.some(({ slug }) => file.startsWith('hist/' + slug))) leaks.push(file);
-    if (!/\.(?:html|m?js|xml|json|md|txt)$/.test(file)) continue;
-    const text = read(join('dist', file));
-    // Every list and page of a lesson shows its period line. A title can be an ordinary
-    // phrase that a biography uses too.
-    for (const { slug, period } of drafts)
-      if (text.includes('/hist/' + slug) || text.includes(period)) leaks.push(file + ': ' + slug);
+  for (const file of readdirSync(dist, { recursive: true, encoding: 'utf8' })) {
+    if (/\.(?:webp|woff2)$/.test(file) && files.has(hash(join(dist, file)))) leaks.push(file);
+    const text = /\.(?:html|css|svg|m?js|xml|json|md|txt)$/.test(file)
+      ? decode(read(join(dist, file)))
+      : '';
+    // An address of the old course may wait for its lesson. Until then it leads to the entrance.
+    if (/^<!doctype html><title>Redirecting to: \/hist\/<\/title>/i.test(text)) continue;
+    for (const { slug, lines } of drafts)
+      if (
+        file.startsWith(`hist/${slug}/`) ||
+        file === `hist/era/thumb/event/${slug}.webp` ||
+        text.includes(`/hist/${slug}/`) ||
+        lines.some((line) => text.includes(line))
+      )
+        leaks.push(file + ': ' + slug);
   }
-  expect(leaks).toEqual([]);
+  return leaks;
+}
+
+test('an old address of the history course leads to the section (defect class: retired_address_lost_or_misdirected)', async ({
+  page,
+}) => {
+  await page.goto('/hist/chornobyl/');
+  await expect(page).toHaveURL(/\/hist\/$/);
+  await expect(page.locator('main h1')).toHaveText('Історія України');
+});
+
+test('the check for leaks finds every trace of a draft and lets its old address wait (defect class: leak_check_misses_draft_or_blocks_retired_address)', () => {
+  const root = mkdtempSync(join(tmpdir(), 'history-leaks-'));
+  const write = (file: string, text: string) => {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), text);
+  };
+  const draft = {
+    published: false,
+    title: 'Сьогодні',
+    period: 'Час чернетки',
+    whats_new: { uk: 'Рядок\u00a0& «чернетка»' },
+  };
+  const other = { published: true, title: 'Чорнобиль', period: '1986' };
+  try {
+    write('lessons/chornobyl/lesson.json', JSON.stringify(draft));
+    write('lessons/chornobyl/wall.webp', 'picture');
+    write('lessons/chornobyl-1986/lesson.json', JSON.stringify(other));
+    // The real page of a waiting address, a published lesson whose name starts the same way, and
+    // a sentence that holds the title as an ordinary word.
+    const stub = 'hist/chornobyl/index.html';
+    write('clean/' + stub, read(join('dist', stub)));
+    write('clean/hist/chornobyl-1986/index.html', '<a href="/hist/chornobyl-1986/">1986</a>');
+    write('clean/bio/index.html', '<p>Сьогодні тут музей.</p>');
+    expect(findLeaks(join(root, 'clean'), join(root, 'lessons'))).toEqual([]);
+
+    const traces = {
+      [stub]: '<p>Сторінка</p>',
+      'hist/era/thumb/event/chornobyl.webp': 'small picture',
+      'copy.webp': 'picture',
+      'sitemap-0.xml': '<loc>https://example.org/hist/chornobyl/</loc>',
+      'hist/index.html': '<p>Рядок&nbsp;&#x26; «чернетка»</p>',
+      'hist/era/dignity/index.html': '<small>Час чернетки</small>',
+      'search/index.html': '<b>Сьогодні</b>',
+    };
+    for (const [file, text] of Object.entries(traces)) write('leaked/' + file, text);
+    const found = findLeaks(join(root, 'leaked'), join(root, 'lessons'));
+    expect(found.map((leak) => leak.split(': ')[0]).sort()).toEqual(Object.keys(traces).sort());
+  } finally {
+    rmSync(root, { recursive: true });
+  }
+});
+
+test('the public build does not name, link or list an unpublished lesson (defect class: draft_lesson_leaks)', () => {
+  expect(findLeaks('dist', LESSONS)).toEqual([]);
 });
 
 test.describe('test build with every lesson published', () => {
@@ -97,7 +181,7 @@ test.describe('test build with every lesson published', () => {
     page,
   }) => {
     await page.goto('/hist/');
-    await page.locator('.read').press('Enter');
+    await page.locator('a.start').press('Enter');
     await expect(page).toHaveURL(/\/hist\/[a-z0-9-]+\/$/);
 
     const word = page.locator('.lesson a.word').first();

@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/orsha-1514/render/draft.html",
     "sha256": "0a66b514b388584eecaaa42dd0773d5804a7ba512003a702f652d8d06bc2dd70"
@@ -1778,5 +1778,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T07:00:00Z",
+    "en_title": "The Battle of Orsha, 1514",
+    "uk": "З води стирчать кінські вуха. Трохи вище видно руку в залізній рукавиці. Вершник ухопився за довге ратище.",
+    "en": "A horse’s ears stick out of the water. A little higher you can see a hand in an iron gauntlet. The rider has caught hold of a long shaft."
+  }
 }

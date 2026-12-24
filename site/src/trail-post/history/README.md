@@ -9,6 +9,8 @@ Run these from `site/`.
 
 1. Take the approved folder `plans/history-drafts/<name>`. The reviewed page is
    `render/draft.html`; `render/SHA256SUMS` lists the approved files.
+   The original pictures are not on `main`. They stay in the pull request of the lesson; put them
+   next to the page again before you import it a second time.
 2. Import it. `--year` is the year the story begins (negative before our era) and orders the
    section. `--era` is the colour that the period has in the timeline of the biographies: `ochre`
    for the princes and for independent Ukraine, `pine` for the Cossack age, `indigo` for the national
@@ -23,7 +25,9 @@ Run these from `site/`.
    `cover.caption` in `lesson.json`, in the words of the note under that picture.
 
    For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
-   (`["Київ"]`), to `lesson.json`.
+   (`["Київ"]`), to `lesson.json`. The first place stands in the lists; regions and
+   other names that a reader may look for follow it. When `when` is more than the one year of `year`
+   (`"XI–XIII століття"`), add `until`, the last year (`1300`). A search finds the lesson by every year from `year` to `until`.
 
 3. The import stops, and says where, when a word, stress mark, link or picture would change, when
    the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a
@@ -43,16 +47,16 @@ Run these from `site/`.
 
 A lesson starts with `"published": false`. It is then on no page, in no list and in no search. To
 publish it, on the order of the editor in charge, set `published` to `true` and add `whats_new`.
-A second import keeps both, and the year, the colour, `when`, `place` and a cover named with `--cover`. An opening
+A second import keeps both, and the year, `until`, the colour, `when`, `place` and a cover named with `--cover`. An opening
 picture on the approved page always comes from the page, and then `--cover` is refused.
 
-Until the first lesson is published, `/hist/` is the old page of the history track
-(`src/content/docs/hist/index.mdx`). The first published lesson takes the address. The same change
-removes the old page, adds `hist` to `dedicated` in `src/pages/[...slug].astro`, and sends every
-old address below `/hist/` to `/hist/`.
+The addresses of the old history course, in `src/data/history/retired.mjs`, lead to `/hist/`. A
+published lesson that takes one of them wins.
 
 `letters.woff2` is the font that the approved page carries for old letters. In Saint Sophia it is a
 small part of FreeSerif, free software under GPL 3 with the exception for embedding in documents.
+Its license, source and list of characters are in `public/licenses/gnu-freefont.txt`; a lesson that
+brings another font needs the same.
 
 ## Shape of `lesson.json`
 

@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/orange-2004/render/draft.html",
     "sha256": "2a30f30872ae4ed33fe85c6d06c418eef56a86eb0dcaa55f9ce9f9baa6d52ee4"
@@ -1610,5 +1610,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T07:00:00Z",
+    "en_title": "The Second Mark. The Orange Revolution",
+    "uk": "На виборчій дільниці № 16 на Донеччині член комісії ставив у бюлетенях другу позначку. Одну там уже поставили виборці — за Віктора Ющенка.",
+    "en": "At polling station No. 16 in the Donetsk region, a member of the commission was putting a second mark on ballots. Voters had already made one there, for Viktor Yushchenko."
+  }
 }

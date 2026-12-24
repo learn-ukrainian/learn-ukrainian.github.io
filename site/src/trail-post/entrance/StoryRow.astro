@@ -8,11 +8,12 @@ interface Props {
   line?: boolean;
 }
 const { story, line = false } = Astro.props;
+const event = story.kind === 'event';
 const when = [story.years, mainPlaces(story).join(', ')].filter(Boolean).join(' · ');
 ---
-<li class="story">
+<li class:list={['story', story.kind]}>
   {story.picture && (
-    <img src={thumbHref(story)} alt="" loading="lazy" decoding="async" width="84" height="105" />
+    <img src={thumbHref(story)} alt="" loading="lazy" decoding="async" width={event ? 120 : 84} height={event ? 80 : 105} />
   )}
   <div>
     <a href={story.href}>{story.title}</a>

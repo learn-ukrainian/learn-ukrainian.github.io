@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/granite-1990/render/draft.html",
     "sha256": "dba4df5e427600ec59022547e4c319f271d2c8d83f4f8be4dc612eac7051958d"
@@ -1751,5 +1751,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T07:00:00Z",
+    "en_title": "The Revolution on Granite",
+    "uk": "Чому студенти голодують? Що за група 239? І чому хтось пише «підтримую» і «не схвалюю» в одному реченні?",
+    "en": "Why are the students on hunger strike? What is group 239? And why does someone write “I support” and “I do not approve” in one sentence?"
+  }
 }

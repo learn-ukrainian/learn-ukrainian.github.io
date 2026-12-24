@@ -1,24 +1,26 @@
-# The entrance of the biographies
+# The entrances of the biographies and of history
 
-`/bio/` serves three readers:
+`/bio/` and `/hist/` are one page with two contents. Both serve three readers:
 
 - one with **nothing** takes the story under «Почніть звідси»;
 - one with a **name, a place or a year** uses the field, or opens the plain list under it;
 - one with a **time** follows the row of twelve eras to an era, and from there to its own page.
 
-An era on the entrance shows up to six lives. `/hist/era/<id>/` shows all of them, stage by stage.
+An era on an entrance shows up to six stories. `/hist/era/<id>/` shows all of them, the
+events and the people side by side, stage by stage.
 
-## A new life
+## A new story
 
-Nothing here changes. A published life (`published: true` in its `entry.json`) appears by itself on
-the entrance, in the list, in the search and on the page of its era. An unpublished life is never
-named, counted or linked.
+Nothing here changes. A published life (`published: true` in its `entry.json`) and a published
+history lesson appear by themselves on their entrance, in the list, in the search and on the page
+of their era. An unpublished story is never named, counted or linked.
 
-- It stands where `stage` in `src/data/bio/timeline.json` puts it. Every person of the plan already
-  has one. It is an editorial choice: the time when the person mattered most, which is often not
-  the time of birth. Change the word to move the person.
-- The six lives come from all stages of the era in turn. Within a stage they keep the order of
-  `series.json`.
+- **A life** stands where `stage` in `src/data/bio/timeline.json` puts it. Every person of the plan
+  already has one. It is an editorial choice: the time when the person mattered most, which is
+  often not the time of birth. Change the word to move the person.
+- **A history lesson** stands where its `year` falls.
+- The six stories come from all stages of the era in turn. Within a stage the order is that of
+  `series.json` for lives and of the years for events.
 
 ## Eras
 
@@ -34,12 +36,12 @@ or the night drawing, never for both, with and without JavaScript. A drawing is 
 From `site/`:
 
 ```bash
-node src/trail-post/entrance/build-fixture.mjs 410
+node src/trail-post/entrance/build-fixture.mjs 410 140
 ```
 
-This builds the entrance with 410 test lives in a temporary directory and prints its path. Nothing
-in `src/pages` imports it, and the public build cannot reach it. `e2e/trail-post-entrance.spec.ts`
-checks the same build.
+This builds both entrances with 410 test lives and 140 test events in a temporary directory and
+prints its path. Nothing in `src/pages` imports it, and the public build cannot reach it.
+`e2e/trail-post-entrance.spec.ts` checks the same build.
 
 ## What museums, encyclopedias and reading series taught
 

@@ -2,23 +2,34 @@
 // The list of all stories of a section. Without JavaScript it is a plain list to open, with every
 // place of a story. With JavaScript the field above it searches the same list, and a row names
 // only its main places and the place that was looked for.
-import { eraOf, filedUnder, mainPlaces, otherPlaces, type Group, type Story } from './stories';
+import { joinDigits } from './digits';
+import { eraOf, filedUnder, mainPlaces, otherPlaces, yearsOf, type Group, type Kind, type Story } from './stories';
 
 interface Props {
+  kind: Kind;
   groups: Group[];
   places: string[];
 }
-const { groups, places } = Astro.props;
+const { kind, groups, places } = Astro.props;
+const life = kind === 'life';
+// The row shows the first and the last year as numbers: «XI–XIII століття (1054–1300)».
+const dates = ({ years, from, to }: Story) => {
+  const named = [from, to].every((year) => joinDigits(years).match(/\d+/g)?.includes(String(Math.abs(year))));
+  return life || (named && (from > 0 || /до\s+н/.test(years)))
+    ? years
+    : years + ' (' + yearsOf(from, to) + ')';
+};
 const count = groups.reduce((sum, group) => sum + group.stories.length, 0);
 // The part of a name that the letter stands for is set in bold.
 const parts = (story: Story) => {
+  if (!life) return ['', story.title, ''];
   const word = filedUnder(story);
   const at = story.title.lastIndexOf(word);
   return [story.title.slice(0, at), word, story.title.slice(at + word.length)];
 };
 ---
 <search class="finder">
-  <label class="only-js" for="find">Ім’я, місце, доба або рік</label>
+  <label class="only-js" for="find">{life ? 'Ім’я' : 'Подія'}, місце, доба або рік</label>
   <input class="only-js" id="find" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" />
   {places.length > 0 && (
     <p class="places only-js">
@@ -27,7 +38,7 @@ const parts = (story: Story) => {
   )}
   <p class="none" role="status"></p>
   <details>
-    <summary>Усі імена за абеткою <span>{count}</span></summary>
+    <summary>{life ? 'Усі імена за абеткою' : 'Усі події за роками'} <span>{count}</span></summary>
     <div class="groups">
       {groups.map((group) => (
         <section>
@@ -37,7 +48,7 @@ const parts = (story: Story) => {
               const [before, word, after] = parts(story);
               return (
                 <li data-from={story.from} data-to={story.to} data-era={eraOf(story).id}>
-                  <a href={story.href}>{before}<b>{word}</b>{after}</a> <span>{[story.years, ...mainPlaces(story)].join(' · ')}</span>
+                  <a href={story.href}>{before}{life ? <b>{word}</b> : word}{after}</a> <span>{[dates(story), ...mainPlaces(story)].join(' · ')}</span>
                   {otherPlaces(story).length > 0 && <small>{['', ...otherPlaces(story)].join(' · ')}</small>}
                 </li>
               );
@@ -49,6 +60,7 @@ const parts = (story: Story) => {
   </details>
 </search>
 <script>
+  import { joinDigits } from './digits';
   const finder = document.querySelector<HTMLElement>('.finder')!;
   const field = finder.querySelector('input')!;
   const list = finder.querySelector('details')!;
@@ -57,7 +69,8 @@ const parts = (story: Story) => {
     text
       .toLocaleLowerCase('uk')
       .replaceAll('\u0301', '')
-      .replace(/['ʼ`‘]/g, '’');
+      .replace(/['ʼ`‘]/g, '’')
+      .replace(/[−–—]/g, '-');
   const eras = new Map(
     [...document.querySelectorAll<HTMLAnchorElement>('.rail a')].map((link) => [
       link.hash.slice(1),
@@ -67,6 +80,7 @@ const parts = (story: Story) => {
   // A row reads: name, years, places. The search takes the places from there.
   const rows = [...finder.querySelectorAll<HTMLElement>('li')].map((row) => ({
     row,
+    years: plain(row.querySelector('span')!.textContent!.split(' · ')[0]),
     title: plain(row.querySelector('a')!.textContent!),
     era: eras.get(row.dataset.era!)!,
     places: row.textContent!.trim().split(' · ').slice(1),
@@ -76,14 +90,21 @@ const parts = (story: Story) => {
   for (const { row } of rows) row.querySelector('small')?.remove();
 
   function search() {
-    const words = plain(field.value).split(/\s+/).filter(Boolean);
+    // In «2014 рік» the number alone says it. «До н.е.» and «до нашої ери» read as in the rows.
+    const words = joinDigits(plain(field.value))
+      .replace(/(?<=\s)н(\.\s?е\.?|ашої ери)(?=\s|$)/g, 'н. е.')
+      .split(/\s+/)
+      .filter((word) => word && !/^(рік|році|рок[уи]|років|рр?\.?)$/.test(word));
     let found = 0;
-    for (const { row, title, era, places, from, to } of rows) {
+    for (const { row, title, years, era, places, from, to } of rows) {
       row.querySelector('small')?.remove();
       let place = '';
       const fits = words.every((word) => {
-        if (/^\d{3,4}$/.test(word)) return from <= Number(word) && Number(word) <= to;
-        if (title.includes(word) || era.includes(word)) return true;
+        // «3800» also finds a year before our era, «-3800» only that one.
+        const [, minus, year] = word.match(/^(-?)(\d+)$/) ?? [];
+        if (year)
+          return (minus ? [-year] : [Number(year), -year]).some((y) => from <= y && y <= to);
+        if (title.includes(word) || years.includes(word) || era.includes(word)) return true;
         const match = places.find((name) => plain(name).includes(word));
         if (match) place = match;
         return Boolean(match);
