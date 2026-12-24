@@ -83,6 +83,13 @@ def _ulif_forms(reading: dict[str, Any]) -> set[str]:
     return own.union(*map(_ulif_forms, reading.get("supporting_readings", ())))
 
 
+def _corrected_verbs(reading: dict[str, Any]) -> set[str]:
+    """The verbs whose table in ULIF is wrong and corrected by this reading."""
+    corrects = any("corrects" in evidence for evidence in reading.get("evidence", ()))
+    own = {analysis["lemma"] for analysis in reading["vesum_analyses"]} if corrects else set()
+    return own.union(*map(_corrected_verbs, reading.get("supporting_readings", ())))
+
+
 def _printed(entry: dict[str, Any]) -> set[str]:
     """The headword of an entry and the forms in its table. The server also lists the forms, but not for each entry."""
     if entry["sections_state"] != "complete":
@@ -114,13 +121,15 @@ def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
         """What ULIF has, in its entries and in their tables. The server also answers from other lists; those do not count."""
         forms = set(forms)
         found: dict[str, set[str]] = {form.lower(): set() for form in forms}
+        corrected: set[str] = set()
         for batch in _batches(forms, 200):
             answer = json.loads(ask("verify_stresses", {"words": batch}))
             if answer["source"]["ulif"]["build"]["state"] != "complete":
                 raise LookupUnavailable("the local copy of ULIF is not complete")
             for row in answer["words"]:
                 found[row["input"].lower()].update(*map(_ulif_forms, row["readings"]))
-        for word, entry in entries(forms):
+                corrected.update(*map(_corrected_verbs, row["readings"]))
+        for word, entry in entries(form for form in forms if form.lower() not in corrected):
             found[word.lower()].update(form.lower() for form in _printed(entry) if form.replace(ACUTE, "") == word)
         for form in sorted(form for form in forms if not found[form.lower()]):
             # «теліг» is no headword; it stands in the table of «теліга».
@@ -178,7 +187,7 @@ def page_faults(page: Page, receipt: dict[str, Any] | None, accepted: dict[str, 
             and word.lower() not in {form for source in sources for form in either(source)}
             and word.lower() not in accepted["stress"]
         ):
-            faults.append(Fault(page, place, f"the stress of “{word}” is wrong; ULIF: {' or '.join(sources)}", word))
+            faults.append(Fault(page, place, f"the stress of “{word}” is wrong; ULIF, with our corrections: {' or '.join(sources)}", word))
     return faults
 
 

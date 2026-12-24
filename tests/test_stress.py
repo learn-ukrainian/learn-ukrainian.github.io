@@ -54,6 +54,7 @@ def test_wrong_ulif_present_is_corrected(right: str, analyses: list[str], monkey
         ("повзува́ймося", "повзуватися verb:rev:perf:impr:p:1"),
         ("вкоро́чуючись", "вкорочуючись advp:rev:imperf"),
         ("збо́втавшись", "збовтавшись advp:rev:perf"),
+        ("ВИСУВА́ЮЧИСЬ", "висуваючись advp:rev:imperf"),
     ],
 )
 def test_correction_reaches_the_other_forms(right: str, analysis: str, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -91,14 +92,23 @@ def test_form_that_ulif_has_right_is_not_called_corrected(monkeypatch: pytest.Mo
     assert "override" not in {match["source"] for match in stress.verify_stress("гною")["matches"]}
 
 
-def test_teacher_deck_does_not_quote_a_correction_as_ulif(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Defect: the teacher deck names ULIF as the source of a stress that corrects ULIF."""
-    row = _analysis("висуватися verb:rev:imperf:pres:s:3")
+@pytest.mark.parametrize(
+    ("form", "analysis", "source"),
+    [
+        ("висува́ється", "висуватися verb:rev:imperf:pres:s:3", "СУМ-20"),
+        ("зава́лишся", "завалитися verb:rev:perf:futr:s:2", "inferred from СУМ-20"),
+    ],
+)
+def test_teacher_deck_names_the_source_of_a_correction(
+    form: str, analysis: str, source: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect: the teacher deck names ULIF for a stress that corrects ULIF, or СУМ-20 for one that it does not print."""
+    row = _analysis(analysis)
     monkeypatch.setattr(ulif_stress, "ulif_stress_rows", lambda form: [])
     analyzer = SimpleNamespace(analyses=lambda form: [row])
     monkeypatch.setattr(teacher_deck_shard, "_stress_payload", lambda entry, verifier: entry["enrichment"]["stress"])
-    payload = teacher_deck_shard._ulif_flashcard_stress("висувається", analyzer, None)
-    assert payload == {"form": "висува́ється", "source": "СУМ-20"}
+    payload = teacher_deck_shard._ulif_flashcard_stress(form.replace("\u0301", ""), analyzer, None)
+    assert payload == {"form": form, "source": source}
 
 
 def test_corrected_reading_says_so(monkeypatch: pytest.MonkeyPatch) -> None:

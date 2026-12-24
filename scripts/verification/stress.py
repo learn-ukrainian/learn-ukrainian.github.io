@@ -209,7 +209,7 @@ def _corrected_vowel(form: str, analysis: dict, entry: dict[str, Any]) -> int | 
     if entry.get("every_form"):
         covered = True
     elif ending.startswith(("є", "ю")):  # висува́єшся, висува́ються: also висува́юся, висува́йся, висува́ючись
-        covered = bool(person) or ":impr:" in tags or bool(re.search(r"ючи(сь)?$", form))
+        covered = bool(person) or ":impr:" in tags or bool(re.search(r"ючи(сь)?$", form.casefold()))
     elif _count_vowels(ending):  # зава́лишся, but завалю́ся
         covered = person not in ("", "s:1")
     else:  # псує́шся, псуємо́ся: the last vowel in every person; ULIF has верчу́ right beside its wrong ве́ртить
@@ -250,7 +250,8 @@ def _verb_override_readings(form: str, analyses: list[dict], *, override_data: d
         # the verbs that ULIF has right (хва́литься). The short infinitive of another verb keeps its own reading.
         match = next(iter(grouped.values()))
         own = {a["lemma"] for a in match["vesum_analyses"]}
-        match["vesum_analyses"] += [a for a in analyses if ":inf:short" in a.get("tags", "") and a["lemma"] in own]
+        short = [a for a in analyses if ":inf:short" in a.get("tags", "") and a["lemma"] in own]
+        match["vesum_analyses"] += [a for a in short if a not in match["vesum_analyses"]]
     for match in grouped.values():
         _attach_vesum(match, match["vesum_analyses"])
     return list(grouped.values())

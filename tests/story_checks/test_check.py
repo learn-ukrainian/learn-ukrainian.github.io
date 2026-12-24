@@ -30,7 +30,11 @@ GUESSED = {
 SHARED = {"бояри": "боя́ри"}  # ULIF and the other list agree, and the server names the other one
 ULIF_TABLES = {"порадню": ("пора́дня", "пора́дню"), "теліг": ("телі́га", "телі́г")}  # declined form, its entry
 ULIF_TABLES |= {"висувається": ("висува́тися", "вису́вається")}
-CORRECTED = {"висувається": "висува́ється"}  # wrong in the table of ULIF; the server gives our correction
+ULIF_RECORDS |= {"надпиватися": ["надпи́ватися"]}
+CORRECTED = {  # wrong in the table of ULIF; the server gives our correction
+    "висувається": ("висуватися", "висува́ється"),
+    "надпиватися": ("надпиватися", "надпива́тися"),
+}
 MARKED_WRONG = {"заключний", "бразільський"}
 
 
@@ -66,7 +70,16 @@ def server(tool: str, arguments: dict) -> str:
                 "input": w,
                 "readings": [{"stressed_form": s, "source": "ulif"} for s in ULIF.get(w, [])]
                 + [{"stressed_form": s, "source": "trie"} for s in [GUESSED.get(w)] if s]
-                + [{"stressed_form": s, "source": "override"} for s in [CORRECTED.get(w)] if s]
+                + [
+                    {
+                        "stressed_form": s,
+                        "source": "override",
+                        "evidence": [{"corrects": "ULIF"}],
+                        "vesum_analyses": [{"lemma": lemma}],
+                    }
+                    for lemma, s in [CORRECTED.get(w, ("", ""))]
+                    if s
+                ]
                 + [
                     {
                         "stressed_form": s,
@@ -191,6 +204,8 @@ def test_word_that_no_dictionary_has_fails(
         ("бояри́", False),  # the ULIF reading stands below one of another list
         ("висува́ється", True),
         ("вису́вається", False),  # the wrong table of ULIF, which we correct
+        ("надпива́тися", True),
+        ("надпи́ватися", False),  # the headword of ULIF is wrong too
         ("воло́ка", True),  # the server gives only «во́лока», a form of another word
     ],
 )
