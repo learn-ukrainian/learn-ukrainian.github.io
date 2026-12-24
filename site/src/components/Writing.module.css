@@ -1,0 +1,41 @@
+.pads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.wide { grid-column: 1 / -1; }
+.pad svg {
+  display: block; width: 100%; max-height: 11rem; cursor: crosshair; touch-action: none;
+  background: #fff; border: 2px dashed var(--lu-blue); border-radius: 10px;
+}
+.rule { stroke: #9bc3e6; stroke-width: 0.7; }
+.model { stroke: #8494a8; stroke-width: 3; }
+.ink { stroke: #bf360c; stroke-width: 3; }
+.number { fill: #0b5cad; font: 700 8px sans-serif; }
+.copy { margin-top: 1rem; }
+.copy p { margin: 0 0 0.5rem; }
+.copy b { font-size: 1.5rem; }
+.model, .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.watching path { stroke: #12305c; stroke-dasharray: 1; animation: write 0.8s linear var(--delay) both; }
+@keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .watching path { animation-duration: 1ms; } }
+
+.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.tools button, .keys button {
+  min-height: 44px; padding: 0.4rem 0.9rem; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--lu-text); background: var(--lu-surface); border: 2px solid var(--lu-border); border-radius: 8px;
+}
+.tools button:hover, .keys button:hover { border-color: var(--lu-blue); }
+.tools button:disabled { cursor: default; opacity: 0.55; }
+.tools .main { color: var(--lu-on-primary-fill); background: var(--lu-blue); border-color: var(--lu-blue); }
+
+.count { margin: 0; color: var(--lu-text-muted); }
+.prompt { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0; font-size: 1.25rem; font-weight: 600; }
+.prompt img { height: 5rem; }
+.field {
+  width: 100%; max-width: 22rem; box-sizing: border-box; padding: 0.5rem 0.75rem; font: inherit; font-size: 1.6rem;
+  color: var(--lu-text); background: var(--lu-surface); border: 2px solid var(--lu-blue); border-radius: 8px;
+}
+.keys { display: grid; gap: 0.4rem; max-width: 22rem; margin: 0.75rem 0; }
+.keys > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.4rem; }
+.keys button { min-height: 52px; font-size: 1.5rem; }
+.keys > div:last-child button { font-size: 1rem; }
+.reply { min-height: 1.6em; margin: 0.5rem 0; font-weight: 600; }
+.right { color: var(--lu-state-correct-fg); }
+.wrong { color: var(--lu-state-wrong-fg); }

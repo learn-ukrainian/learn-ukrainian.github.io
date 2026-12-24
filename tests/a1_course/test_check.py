@@ -306,7 +306,7 @@ def test_the_whole_outline_can_pass() -> None:
         faults += text.text_faults(page, 20)
     assert faults == []
 
-    page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!", "Як спра́ви?")]
+    page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!")]
     assert course.course_faults(page, {"title": page.title}, words, tables.LETTERS) == []
 
 

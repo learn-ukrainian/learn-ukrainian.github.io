@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
+import SayWord, { AnswerSound, type ItemSound } from './SayWord';
 
 interface CountSyllablesItem {
+  /**
+   * @schemaDescription Recording to listen to before answering; it plays again after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
   /**
    * @schemaDescription Ukrainian word shown to the learner.
    * @ukrainianText true
@@ -27,6 +33,11 @@ interface CountSyllablesItem {
 
 interface CountSyllablesProps {
   /**
+   * @schemaDescription UI language flag for Ukrainian labels and feedback.
+   * @ukrainianText false
+   */
+  isUkrainian?: boolean;
+  /**
    * @schemaDescription Instruction shown to the learner above the activity.
    * @ukrainianText true
    */
@@ -48,8 +59,8 @@ interface CountSyllablesProps {
  * Given a word, learner picks the syllable count.
  * Ukrainian textbook exercise pattern (МійКлас Grade 5).
  */
-export default function CountSyllables({ instruction, items, maxCount = 6 }: CountSyllablesProps) {
-  const isUkrainian = useBakedActivityIsUkrainian(undefined, true);
+export default function CountSyllables({ instruction, items, maxCount = 6, isUkrainian: bakedIsUkrainian }: CountSyllablesProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   const headerLabel = isUkrainian ? 'Порахуй склади' : 'Count the Syllables';
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -139,6 +150,7 @@ export default function CountSyllables({ instruction, items, maxCount = 6 }: Cou
             {current.translation}
           </p>
         )}
+        {current.sound && <SayWord url={current.sound.url} label="the word" />}
       </div>
 
       <div style={{
@@ -204,6 +216,7 @@ export default function CountSyllables({ instruction, items, maxCount = 6 }: Cou
               {current.explanation}
             </p>
           )}
+          <AnswerSound sounds={current.sound} />
         </div>
       )}
 

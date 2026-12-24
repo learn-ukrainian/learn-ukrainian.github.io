@@ -2,8 +2,15 @@ import React, { useRef, useState } from 'react';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { stripStress } from './graphemes';
+import { AnswerSound, type ItemSound } from './SayWord';
+import { ukrainianLang } from './utils';
 
 export interface MarkTheWordsActivityProps {
+  /**
+   * @schemaDescription Recording heard after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
   /**
    * @schemaDescription Text passage shown to the learner.
    * @ukrainianText true
@@ -20,6 +27,11 @@ export interface MarkTheWordsActivityProps {
    */
   instruction?: string;
   /**
+   * @schemaDescription What the learner marks, named in the feedback (words by default).
+   * @ukrainianText false
+   */
+  unit?: 'words' | 'letters';
+  /**
    * @schemaDescription UI language flag for Ukrainian labels and feedback.
    * @ukrainianText false
    */
@@ -34,6 +46,8 @@ export function MarkTheWordsActivity({
   text,
   correctWords,
   instruction,
+  unit = 'words',
+  sound,
   isUkrainian,
   onComplete,
   disabled = false,
@@ -121,13 +135,14 @@ export function MarkTheWordsActivity({
 
   const checkBtnLabel = isUkrainian ? 'Перевірити' : 'Check Answer';
   const retryBtnLabel = isUkrainian ? 'Спробувати знову' : 'Try Again';
+  const unitUk = unit === 'letters' ? 'літери' : 'слова';
   const successLabel = isUkrainian
-    ? '✓ Чудово! Ви знайшли всі правильні слова.'
-    : '✓ Perfect! You found all the correct words.';
+    ? `✓ Чудово! Ви знайшли всі правильні ${unitUk}.`
+    : `✓ Perfect! You found all the correct ${unit}.`;
   const correctPlural = isUkrainian ? 'правильно' : 'correct';
   const incorrectPlural = isUkrainian ? 'неправильно' : 'incorrect';
   const missedLabel = isUkrainian ? 'Пропущено' : 'Missed';
-  const correctWordsLabel = isUkrainian ? 'Правильні слова:' : 'Correct words:';
+  const correctWordsLabel = isUkrainian ? `Правильні ${unitUk}:` : `Correct ${unit}:`;
 
   return (
     <div>
@@ -136,7 +151,7 @@ export function MarkTheWordsActivity({
           <strong>{instruction}</strong>
         </p>
       )}
-      <p className={styles.markWordsText}>
+      <p className={styles.markWordsText} lang={ukrainianLang(text)}>
         {tokens.map((token, idx) => {
           const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
 
@@ -205,6 +220,7 @@ export function MarkTheWordsActivity({
                 </span>
               </>
             )}
+            <AnswerSound sounds={sound} />
           </div>
           <div className={styles.buttonRow}>
             <button className={styles.resetButton} onClick={handleReset} disabled={disabled}>

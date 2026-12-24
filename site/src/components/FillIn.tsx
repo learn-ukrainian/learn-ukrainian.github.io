@@ -4,6 +4,7 @@ import { parseMarkdown, useShuffledChoices, useShuffledLists } from './utils';
 import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
 import { stripStress } from './graphemes';
+import SayWord, { AnswerSound, type ItemSound } from './SayWord';
 import {
   chromeFacingBilingual,
   isA1ActivityPage,
@@ -21,6 +22,11 @@ const BLANK_SLOT = '\u00A0';
 const EMPTY_OPTION_VALUE = '__empty__';
 
 export interface FillInQuestionProps {
+  /**
+   * @schemaDescription Recording to listen to before answering; it plays again after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
   /**
    * @schemaDescription Sentence shown to the learner.
    * @ukrainianText true
@@ -69,6 +75,7 @@ export function FillInQuestion({
   explanation,
   optionWhy,
   mode,
+  sound,
   isUkrainian,
   onComplete,
   disabled = false,
@@ -168,6 +175,7 @@ export function FillInQuestion({
         : `${styles.modeBlank} ${showResult ? (isCorrect ? styles.correct : styles.incorrect) : ''}`;
     return (
       <div className={styles.fillInQuestion} data-activity="fillin-question" data-mode={mode}>
+        {sound && <SayWord url={sound.url} label="the word with the gap" />}
         <p className={styles.sentenceWithBlank}>
           {parseMarkdown(modeParts[0] || '')}
           <span
@@ -227,6 +235,7 @@ export function FillInQuestion({
                 </p>
               )
             )}
+            <AnswerSound sounds={sound} />
           </div>
         )}
       </div>
@@ -328,6 +337,11 @@ export function FillInQuestion({
 
 interface FillInItem {
   /**
+   * @schemaDescription Recording to listen to before answering; it plays again after the answer.
+   * @ukrainianText false
+   */
+  sound?: ItemSound;
+  /**
    * @schemaDescription Sentence shown to the learner.
    * @ukrainianText true
    */
@@ -360,6 +374,11 @@ interface FillInItem {
 
 interface FillInProps {
   /**
+   * @schemaDescription Keeps labels, help and feedback in English whatever the site language is, for learners who cannot read Ukrainian yet.
+   * @ukrainianText false
+   */
+  englishOnly?: boolean;
+  /**
    * @schemaDescription Array of activity items rendered by the component.
    * @ukrainianText true
    */
@@ -376,9 +395,11 @@ interface FillInProps {
   isUkrainian?: boolean;
 }
 
-export default function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian }: FillInProps) {
-  const isUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
-  const locale = useChromeLocale();
+export default function FillIn({ items, instruction, isUkrainian: bakedIsUkrainian, englishOnly = false }: FillInProps) {
+  const followsUkrainian = useActivityIsUkrainian(bakedIsUkrainian);
+  const siteLocale = useChromeLocale();
+  const isUkrainian = followsUkrainian && !englishOnly;
+  const locale = englishOnly ? 'en' : siteLocale;
 
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [showResults, setShowResults] = useState(false);
@@ -424,6 +445,7 @@ export default function FillIn({ items, instruction, isUkrainian: bakedIsUkraini
                 optionWhy={item.optionWhy}
                 isUkrainian={isUkrainian}
                 mode={item.mode}
+                sound={item.sound}
               />
             );
           }

@@ -1,0 +1,35 @@
+---
+import LetterGrid from '../../components/LetterGrid';
+import SayWord from '../../components/SayWord';
+import LessonExercise from './LessonExercise.astro';
+import Prose from './Prose.astro';
+import Scene from './Scene.astro';
+import type { Lesson, LessonBlock } from './lesson';
+
+interface Props { block: LessonBlock; sounds: Lesson['sounds']; number?: number }
+const { block, sounds, number } = Astro.props;
+---
+{'p' in block && <p><Prose text={block.p} sounds={sounds} /></p>}
+{'heading' in block && <h3>{block.heading}</h3>}
+{'scene' in block && <Scene scene={block.scene} />}
+{'pictures' in block && <div class="pictures">{block.pictures.map(({ src, alt, caption }) => (
+  <figure>
+    <img src={src} alt={alt} width="400" height="240" />
+    {caption && <figcaption><Prose text={caption} /></figcaption>}
+  </figure>
+))}</div>}
+{'row' in block && <p class="row">{block.row.map(({ url, text }) => <SayWord url={url} text={text} />)}</p>}
+{'letters' in block && <p class="letters" lang="uk">{block.letters.map((letter) => <span>{letter}</span>)}</p>}
+{'words' in block && <ul class:list={['cards', { pictured: block.words.some(({ image }) => image) }]}>{block.words.map(({ image, url, text, mark, place, en }) => (
+  <li>{image && <img src={image} alt="" width="120" height="120" />}<SayWord url={url} text={text} mark={mark} /> <span>{place ?? en}</span></li>
+))}</ul>}
+{'list' in block && <ul class:list={['dictionary', { two: block.columns === 2 }]}>{block.list.map(({ url, text, en }) => <li><SayWord url={url} text={text} /><span>{en}</span></li>)}</ul>}
+{'byHand' in block && <ul class="hands">{block.byHand.map(({ letter, image }) => <li><b lang="uk">{letter}</b><img src={image} alt={`${letter} by hand`} height="80" /></li>)}</ul>}
+{'alphabet' in block && <LetterGrid client:visible letters={block.alphabet} />}
+{'vowels' in block && <div class="vowels">{block.vowels.map(({ letter, alone, words }) => (
+  <div class="vowel">
+    <p class="alone"><span class="big" lang="uk">{letter}</span><SayWord url={alone.url} label={alone.en} /></p>
+    <ul>{words.map(({ url, text, en }) => <li><SayWord url={url} text={text} /> <span>{en}</span></li>)}</ul>
+  </div>
+))}</div>}
+{'exercise' in block && <LessonExercise exercise={block.exercise} number={number!} />}
