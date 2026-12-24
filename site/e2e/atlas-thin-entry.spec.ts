@@ -89,7 +89,7 @@ test.describe('thin entry', () => {
       // Holds back the links between words until the reader has chosen a tab, as a slow line would.
       let choose = () => {};
       const chosen = new Promise<void>((resolve) => { choose = resolve; });
-      if (tier === 'heteronym') await page.route('**/lexicon/landing-search.json', async (request) => {
+      if (tier === 'heteronym') await page.route('**/atlas/versions/*/search/**', async (request) => {
         await chosen;
         await request.continue();
       });
@@ -109,6 +109,7 @@ test.describe('thin entry', () => {
           await expect(host.locator(`#${await first.getAttribute('aria-controls')}`)).toBeVisible();
           await second.click();
           await expect(second).toHaveAttribute('aria-selected', 'true');
+          await expect(host, 'the links are still on their way').toHaveAttribute('data-atlas-link-catalog', 'loading');
           choose();
         }
         // The links between words come with the catalogue; without it their checks below would see none.
