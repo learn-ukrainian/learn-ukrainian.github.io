@@ -85,7 +85,7 @@ test.describe('test build with every lesson published', () => {
     page,
   }) => {
     await page.goto('/hist/');
-    await page.locator('.read').press('Enter');
+    await page.locator('a.start').press('Enter');
     await expect(page).toHaveURL(/\/hist\/[a-z0-9-]+\/$/);
 
     const word = page.locator('.lesson a.word').first();

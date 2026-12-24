@@ -3,12 +3,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import { afterAll, expect, test } from 'vitest';
-import Entrance from '../../src/pages/bio/index.astro';
+import LivesPage from '../../src/pages/bio/index.astro';
+import * as history from '../../src/pages/hist/[...index].astro';
 import data from '../../src/data/history/eras.json';
-import { eraHref, eras, parseEras } from '../../src/trail-post/entrance/eras';
+import { eras, parseEras, stageOf } from '../../src/trail-post/entrance/eras';
+import { begin } from '../../src/trail-post/entrance/sections';
 import {
   byLetter,
-  hasStories,
   loadStories,
   pick,
   placesByFrequency,
@@ -16,10 +17,15 @@ import {
   type Story,
 } from '../../src/trail-post/entrance/stories';
 
+const { default: HistoryPage, getStaticPaths } = history as unknown as {
+  default: typeof LivesPage;
+  getStaticPaths: () => unknown[];
+};
 const window = new Window();
 afterAll(() => window.happyDOM.abort());
 
 const story = (over: Partial<Story>): Story => ({
+  kind: 'life',
   slug: 'test',
   href: '/bio/test/',
   title: 'Test',
@@ -62,6 +68,18 @@ test('every era has its own drawing for day and night (defect class: missing_or_
   expect(new Set(drawings).size).toBe(24);
 });
 
+test('a year leads to its era, also at a border and before our era (defect class: lesson_filed_in_wrong_era)', () => {
+  const eraOf = (year: number) =>
+    eras.find((era) => era.stages.some(({ id }) => id === stageOf(year)))!.id;
+  expect(eraOf(-15000)).toBe('before-rus');
+  expect(eraOf(1240)).toBe('kingdom');
+  expect(eraOf(1933)).toBe('terror-and-war');
+  expect(eraOf(2022)).toBe('dignity');
+  for (const { from, id } of eras.flatMap((era) => era.stages)) {
+    if (from > -10000) expect(stageOf(from), id).toBe(id);
+  }
+});
+
 test('a few stories of a large era come from its whole length (defect class: preview_shows_only_the_first_stage)', () => {
   const era = eras.find(({ id }) => id === 'terror-and-war')!;
   const crowd = era.stages.flatMap(({ id }, s) =>
@@ -97,18 +115,39 @@ test('place buttons name only main places that several stories share (defect cla
   expect(sharedPlaces(stories, 6)).toEqual(['Львів']);
 });
 
-test('the entrance links every published life once in the list and nothing else (defect class: unfinished_or_missing_story_on_entrance)', async () => {
+test('each section opens with a story that is there (defect class: first_story_named_wrongly)', () => {
+  expect(existsSync('src/data/bio/entries/' + begin.life + '/entry.json')).toBe(true);
+  expect(existsSync('src/data/history/lessons/' + begin.event + '/lesson.json')).toBe(true);
+});
+
+test('the entrances link every published story once in the list and nothing else (defect class: unfinished_or_missing_story_on_entrance)', async () => {
+  const container = await AstroContainer.create();
   const stories = loadStories();
-  const html = await (await AstroContainer.create()).renderToString(Entrance);
-  window.document.documentElement.innerHTML = html;
-  const { document } = window;
-  const links = (selector: string) =>
-    [...document.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
-  const lives = stories.map(({ href }) => href);
-  expect(links('.finder li a').sort()).toEqual(lives.toSorted());
-  expect(document.querySelectorAll('section.era')).toHaveLength(12);
-  const known = new Set([...lives, ...hasStories(stories).map(eraHref)]);
-  const used = links('main .story a, main .all, main .era h2 a, main .start');
-  expect(used.filter((href) => !known.has(href))).toEqual([]);
-  expect(new Set(used)).toEqual(known);
+  for (const [kind, Page] of [
+    ['life', LivesPage],
+    ['event', HistoryPage],
+  ] as const) {
+    window.document.documentElement.innerHTML = await container.renderToString(Page);
+    const { document } = window;
+    const links = (selector: string) =>
+      [...document.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
+    const own = stories.filter((s) => s.kind === kind).map((s) => s.href);
+    expect(links('.finder li a').sort()).toEqual(own.sort());
+    expect(document.querySelectorAll('section.era')).toHaveLength(12);
+    const known = new Set(stories.map((s) => s.href));
+    const used = new Set(
+      stories.map(
+        (s) =>
+          '/hist/era/' + eras.find((era) => era.stages.some((x) => x.id === s.stage))!.id + '/',
+      ),
+    );
+    for (const href of links(
+      'main .story a, main .beside a, main .all, main .era h2 a, main .start',
+    ))
+      expect(known.has(href) || used.has(href), href).toBe(true);
+  }
+});
+
+test('history has no page before its first lesson is published (defect class: empty_section_promises_stories)', () => {
+  expect(getStaticPaths()).toHaveLength(loadStories().some((s) => s.kind === 'event') ? 1 : 0);
 });

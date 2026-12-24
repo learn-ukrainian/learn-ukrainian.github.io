@@ -1,9 +1,12 @@
-// The published lives as the entrance and the pages of the eras show them.
-import { pluralizeUk } from '../../lib/i18n/plural';
-import { catalog, readPicture } from '../bio/catalog';
-import { eras, type Era } from './eras';
+// One shape for a life and a history lesson, so both sections share one entrance.
+import { catalog, readPicture as lifePicture } from '../bio/catalog';
+import { loadPublished as loadLessons, readLessonFile } from '../history/catalog';
+import { blocksOf } from '../history/lesson';
+import { eras, stageOf, type Era } from './eras';
 
+export type Kind = 'life' | 'event';
 export interface Story {
+  kind: Kind;
   slug: string;
   href: string;
   title: string;
@@ -29,7 +32,8 @@ export function placesByFrequency(names: string[]): string[] {
 
 /** Every published story, in the order the editors gave them. */
 export function loadStories(): Story[] {
-  return catalog().lives.map(({ entry, years, from, to, stage }) => ({
+  const lives = catalog().lives.map(({ entry, years, from, to, stage }) => ({
+    kind: 'life' as const,
     slug: entry.slug,
     href: '/bio/' + entry.slug + '/',
     title: entry.title,
@@ -50,10 +54,32 @@ export function loadStories(): Story[] {
     line: entry.whats_new.uk,
     picture: entry.opening.file,
   }));
+  const events = loadLessons().map((lesson) => ({
+    kind: 'event' as const,
+    slug: lesson.slug,
+    href: lesson.href,
+    title: lesson.title,
+    years: lesson.when ?? lesson.period,
+    from: lesson.year,
+    to: lesson.year,
+    stage: stageOf(lesson.year),
+    places: [
+      ...new Set([
+        ...(lesson.place ?? []),
+        ...blocksOf(lesson).flatMap((block) =>
+          block.type === 'map' ? block.stops.map((stop) => stop.name) : [],
+        ),
+      ]),
+    ],
+    // lesson.ts refuses a published lesson without its announcement.
+    line: lesson.whats_new!.uk,
+    picture: lesson.cover?.file,
+  }));
+  return [...lives, ...events];
 }
 
-export const mainPlaces = (story: Story) => story.places.slice(0, 2);
-export const otherPlaces = (story: Story) => story.places.slice(2);
+export const mainPlaces = (story: Story) => story.places.slice(0, story.kind === 'life' ? 2 : 1);
+export const otherPlaces = (story: Story) => story.places.slice(mainPlaces(story).length);
 
 export const inTime = (stories: Story[]) =>
   stories.toSorted((a, b) => a.from - b.from || a.to - b.to);
@@ -111,9 +137,12 @@ export function byLetter(stories: Story[]): Group[] {
   }
   return groups;
 }
+export const byEra = (stories: Story[]): Group[] =>
+  eras
+    .map((era) => ({ label: era.name, stories: inTime(ofEra(stories, era)) }))
+    .filter((group) => group.stories.length > 0);
 
-export const counted = (n: number) =>
-  n + ' ' + pluralizeUk(n, ['життєпис', 'життєписи', 'життєписів']);
-
-export const pictureOf = (story: Story) => readPicture(story.slug, story.picture + '.webp');
-export const thumbHref = (story: Story) => '/hist/era/thumb/' + story.slug + '.webp';
+export const pictureOf = (story: Story) =>
+  (story.kind === 'life' ? lifePicture : readLessonFile)(story.slug, story.picture + '.webp');
+export const thumbHref = (story: Story) =>
+  '/hist/era/thumb/' + story.kind + '-' + story.slug + '.webp';

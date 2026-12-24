@@ -1,4 +1,4 @@
-// The twelve eras of the entrance and of the pages below /hist/era/. See README.md here.
+// The twelve eras that the biographies and history share. See README.md here.
 import { z } from 'astro/zod';
 import data from '../../data/history/eras.json';
 import type { SceneId } from '../art/scenes';
@@ -36,6 +36,12 @@ export function parseEras(input: unknown): Era[] {
 }
 
 export const eras = parseEras(data);
+
+/** The stage a year falls into. Years before our era are negative. */
+export function stageOf(year: number): string {
+  const stages = eras.flatMap((era) => era.stages);
+  return (stages.findLast((stage) => stage.from <= year) ?? stages[0]).id;
+}
 
 export const eraScene = (era: Era) => ('ERA.' + (eras.indexOf(era) + 1)) as SceneId;
 

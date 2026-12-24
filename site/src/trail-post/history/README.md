@@ -48,7 +48,8 @@ picture on the approved page always comes from the page, and then `--cover` is r
 
 Until the first lesson is published, `/hist/` is the old page of the history track
 (`src/content/docs/hist/index.mdx`). The first published lesson takes the address. The same change
-removes the old page, adds `hist` to `dedicated` in `src/pages/[...slug].astro`, and sends every
+removes the old page, adds `hist` to `dedicated` in `src/pages/[...slug].astro`, adds `/hist/` to
+the menu in `../frame/route-scope.ts`, and sends every
 old address below `/hist/` to `/hist/`.
 
 `letters.woff2` is the font that the approved page carries for old letters. In Saint Sophia it is a

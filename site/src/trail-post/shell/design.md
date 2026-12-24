@@ -1,6 +1,6 @@
 # Trail Post for lives and history
 
-The entrance is described in ../entrance/README.md. The current section is the masthead link and the site menu crosses sections. The
+Both entrances are described in ../entrance/README.md. The current section is the masthead link and the site menu crosses sections. The
 two songbook drawings and the rose adapt
 [shirt Tk-4041, Sumtsov Kharkiv Historical Museum](https://museum.kh.ua/kolektsiia/tk-4041/).
 The book is an imagined setting. Its day and night scenes keep the original

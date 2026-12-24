@@ -1,4 +1,4 @@
-// Test-only Astro project with the entrance at its full future size. Nothing
+// Test-only Astro project with the two entrances at their full future size. Nothing
 // under src/pages imports this module, and its output goes to a temporary directory.
 import { execFileSync } from 'node:child_process';
 import {
@@ -15,6 +15,18 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
+const TITLES = [
+  'Битва під Оршею',
+  'Скільки хат на один вечір?',
+  'Стіни Софії Київської',
+  'Гонець чекає під Конотопом',
+  'Помаранчева революція',
+  'Падіння Києва',
+  'Хрещення Русі: Київ і Корсунь',
+  'Революція на граніті',
+];
+// Lessons of each era in the proportions of the history plan, 140 in all.
+const LESSONS = [8, 9, 7, 10, 11, 10, 12, 12, 17, 18, 12, 14];
 const LINE = 'Пробний рядок: тут стоятиме одне речення з самої розповіді, приблизно такої довжини.';
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const save = (path, value) => writeFileSync(path, JSON.stringify(value));
@@ -33,11 +45,12 @@ const spread = (rows, wanted) =>
   Array.from({ length: wanted }, (_, i) => rows[Math.floor((i * rows.length) / wanted)]);
 
 /** The root of the built project; its pages are in dist/. */
-export async function buildEntrance(lives = 410) {
-  const root = mkdtempSync(join(tmpdir(), 'trail-post-entrance-'));
+export async function buildEntrances({ lives = 410, events = 140 } = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'trail-post-entrances-'));
   symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
   for (const path of [
     'pages/bio/index.astro',
+    'pages/hist/[...index].astro',
     'pages/hist/era',
     'data/bio/retired.mjs',
     'data/history/eras.json',
@@ -52,13 +65,15 @@ export async function buildEntrance(lives = 410) {
   ])
     cpSync(join('src', path), join(root, 'src', path), { recursive: true });
   const bio = join(root, 'src/data/bio');
+  const lessons = join(root, 'src/data/history/lessons');
   mkdirSync(join(bio, 'entries'), { recursive: true });
+  mkdirSync(lessons);
 
-  const portrait = await sharp({
-    create: { width: 168, height: 210, channels: 3, background: '#b9a988' },
-  })
-    .webp()
-    .toBuffer();
+  const plate = (width, height) =>
+    sharp({ create: { width, height, channels: 3, background: '#b9a988' } })
+      .webp()
+      .toBuffer();
+  const [portrait, landscape] = [await plate(168, 210), await plate(360, 240)];
   const picture = {
     file: 'plate',
     width: 168,
@@ -138,10 +153,48 @@ export async function buildEntrance(lives = 410) {
     });
   });
 
+  const years = json('src/data/history/eras.json').flatMap(({ stages }, e) =>
+    Array.from({ length: LESSONS[e] }, (_, i) => {
+      const stage = stages[i % stages.length];
+      return stage.from + Math.floor(i / stages.length);
+    }),
+  );
+  spread(years, events).forEach((year, i) => {
+    const folder = join(lessons, 'test-' + i);
+    mkdirSync(folder);
+    writeFileSync(join(folder, 'plate.webp'), landscape);
+    save(join(folder, 'lesson.json'), {
+      published: true,
+      approved: { page: 'draft.html', sha256: '0'.repeat(64) },
+      whats_new: news,
+      year,
+      era: 'pine',
+      title: TITLES[i % TITLES.length] + ' · проба ' + (i + 1),
+      period: year < 0 ? -year + ' рік до н. е.' : year + ' рік',
+      cover: { ...picture, width: 360, height: 240 },
+      sections: [
+        {
+          id: 's1',
+          blocks: [
+            {
+              type: 'map',
+              drawings: [
+                '<svg viewBox="0 0 9 9"><g data-stop="1"/><g data-stop="2"/><g data-stop="3"/></svg>',
+              ],
+              stops: towns(i)
+                .slice(0, 3)
+                .map((name, at) => ({ mark: String(at + 1), name })),
+            },
+          ],
+        },
+      ],
+    });
+  });
   execFileSync(resolve('node_modules/.bin/astro'), ['build'], { cwd: root, encoding: 'utf8' });
   return root;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  console.log(join(await buildEntrance(Number(process.argv[2] ?? 410)), 'dist'));
+  const [lives, events] = process.argv.slice(2).map(Number);
+  console.log(join(await buildEntrances({ lives, events }), 'dist'));
 }
