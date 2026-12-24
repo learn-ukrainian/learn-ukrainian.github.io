@@ -6,15 +6,16 @@ import type { LessonData } from './lesson.ts';
 
 const root = join(process.cwd(), 'src/data/history/lessons');
 
+/** The text between the tags. A tag that is never closed goes too, up to the end. */
+export const withoutTags = (html: string) => html.split(/<[^>]*>?/).join('');
+
 // The lives are read at about this pace: Danylo's 2,951 words are announced as 18 minutes.
 const WORDS_PER_MINUTE = 165;
 export function readingMinutes(lesson: Pick<LessonData, 'sections'>) {
   const words = blocksOf(lesson)
     .flatMap(rowsOf)
     .flatMap((row) => row.body)
-    .flatMap((part) =>
-      part.type === 'text' ? part.html.replace(/<[^>]*>/g, '').split(/\s+/) : [],
-    );
+    .flatMap((part) => (part.type === 'text' ? withoutTags(part.html).split(/\s+/) : []));
   return Math.max(1, Math.round(words.length / WORDS_PER_MINUTE));
 }
 
