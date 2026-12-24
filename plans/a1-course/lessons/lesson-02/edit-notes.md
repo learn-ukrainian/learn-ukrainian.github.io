@@ -38,4 +38,16 @@ Gemini 4 Neon read the lesson as a teacher and checked the Ukrainian. No form, s
 
 Its notes brought more: the cat that joined the table twice, Олена in exercise 6, two hints in exercises 11 and 12, the direction of the loops in Ц and Н, and the English of the reading behind a tap.
 
+## After the second look at ac515179e9
+
+The six findings were resolved, and the rest of the lesson passed. Three places in the new part 6 were not yet right. Each was compared with the copybook again.
+
+| Finding | Repair |
+| --- | --- |
+| Capital І had no starting point. | Just below the top line, on the left. |
+| Ц and ц went straight from the second stroke into the loop. | The pen first turns on the writing line and rises a little to the right (part 2, pages 34 and 36). |
+| “The last stroke of е becomes the hook of л” would lose the hook. | The stroke rises only a little, then dips into the hook, as before л in «цапля» (part 2, page 34). |
+
+Also: це is “this” on its card, in the table of hard and soft and in exercise 7, as in part 1. The joins with о and а say that the oval goes back to the left.
+
 Still open, and in the plan: a recorded question, a person who listens to the recordings, and a teacher who looks at the usual handwriting slips.

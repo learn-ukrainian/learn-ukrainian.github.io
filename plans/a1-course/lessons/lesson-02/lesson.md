@@ -55,7 +55,7 @@ The sixth letter, **Ц**, begins the word **це** ▶. It has a small tail at t
 | **І і** | *І і* | **кіт** ▶ cat | [▶](https://www.youtube.com/watch?v=Z9TH0H4ShGo) |
 | **Е е** | *Е е* | **Оле́на** ▶ Olena | [▶](https://www.youtube.com/watch?v=KFlsroBW0dk) |
 | **С с** | *С с* | **сік** ▶ juice | [▶](https://www.youtube.com/watch?v=7UsFBgSL91E) |
-| **Ц ц** | *Ц ц* | **це** ▶ this is | [▶](https://www.youtube.com/watch?v=u44eCjR2Oz8) |
+| **Ц ц** | *Ц ц* | **це** ▶ this | [▶](https://www.youtube.com/watch?v=u44eCjR2Oz8) |
 | **Л л** | *Л л* | **село́** ▶ village | [▶](https://www.youtube.com/watch?v=v6-3Xg52Buk) |
 
 ### Whole words
@@ -126,7 +126,7 @@ The words **не** ▶ (“not”) and **ні** ▶ (“no”) start with the sa
 | **Н** | **не** ▶ not | **ні** ▶ no |
 | **Л** | **Оле́на** ▶ Olena | **лі́то** ▶ summer |
 | **С** | **село́** ▶ village | **сік** ▶ juice |
-| **Ц** | **це** ▶ this is | **ціна́** ▶ price |
+| **Ц** | **це** ▶ this | **ціна́** ▶ price |
 
 Before **а**, **о** and **у** they’re hard too, like the **Н** in **Окса́на**. It can take a while to hear the difference.
 
@@ -154,7 +154,7 @@ Before **а**, **о** and **у** they’re hard too, like the **Н** in **Окс
 
 > Heard: ні · сік · це · лі́то · не · село́\
 > Answers: і · і · е · і · е · е\
-> After the answer: ні (“no”) starts with a soft consonant. · сік (“juice”) starts with a soft consonant. · це (“this is”) starts with a hard consonant. · лі́то (“summer”) starts with a soft consonant. · не (“not”) starts with a hard consonant. · село́ (“village”) starts with a hard consonant.
+> After the answer: ні (“no”) starts with a soft consonant. · сік (“juice”) starts with a soft consonant. · це (“this”) starts with a hard consonant. · лі́то (“summer”) starts with a soft consonant. · не (“not”) starts with a hard consonant. · село́ (“village”) starts with a hard consonant.
 
 ## 4. Yes, no and not
 
@@ -278,7 +278,7 @@ As in lesson 1, the letters stand on the writing line and lean a little to the r
 
 ### The letter І і
 
-- Capital: A short curve rises to the top line. Then a long straight stroke comes down and curls to the left on the writing line.
+- Capital: It starts just below the top line, on the left. A short curve rises to the top line. Then a long straight stroke comes down and curls to the left on the writing line.
 - Small: Straight down from the middle line, then a turn on the writing line and out to the right. The dot comes last.
 - Before *т*: The last stroke of *і* runs up to the top of *т*.
 - A usual slip: The capital gets a dot as well. Only small *і* has one.
@@ -287,13 +287,13 @@ As in lesson 1, the letters stand on the writing line and lean a little to the r
 
 - Capital: A small hook just above the writing line, a long stroke up to a point on the top line, then straight down and out to the right. The pen stays on the paper.
 - Small: The same path, only as high as the middle line.
-- Before *о*: The last stroke of *л* runs up to the top of *о*.
+- Before *о*: The last stroke of *л* runs up to the top of *о*. The oval then goes back to the left.
 - A usual slip: The hook is missing. Without it, *л* gets lost in the letter before it.
 
 ### The letter Ц ц
 
-- Capital: It begins on the left, with a small curve just below the top line. The pen goes down, turns on the writing line and climbs back to the top line. Then it comes down again and makes a small loop to the left below the writing line.
-- Small: It begins like *і*, then climbs back to the middle line, comes down again and ends in the same small loop.
+- Capital: It begins on the left, with a small curve just below the top line. The pen goes down, turns on the writing line and climbs back to the top line. It comes down again, turns on the writing line and rises a little to the right. From there it makes a small loop to the left, below the writing line.
+- Small: It begins like *і*, then climbs back to the middle line and comes down again. The second turn and the small loop are the same as in the capital.
 - Before *е*: The loop of *ц* comes back up and leads into *е*.
 - A usual slip: The loop grows too long. Then *ц* looks like *у*.
 
@@ -301,7 +301,7 @@ As in lesson 1, the letters stand on the writing line and lean a little to the r
 
 - Capital: The first stroke is the same as capital *І*. The second begins halfway down the first, sweeps up to the right and turns over to the left at the top line in a narrow loop. Then it comes straight down and out to the right.
 - Small: A straight stroke down from the middle line, and a short, level bar from halfway down that stroke to the right. The last stroke comes down from the middle line and turns out to the right.
-- Before *а*: The last stroke of *н* runs up to the top of *а*.
+- Before *а*: The last stroke of *н* runs up to the top of *а*. The oval then goes back to the left.
 - A usual slip: The bar sits too low or too high. It belongs halfway up.
 
 ### The letter С с
@@ -315,7 +315,7 @@ As in lesson 1, the letters stand on the writing line and lean a little to the r
 
 - Capital: One stroke, two curves. It starts just below the top line, on the right. The pen goes up and over to the left and turns in about halfway down. Then it makes a larger curve to the left, down to the writing line and out to the right.
 - Small: It starts inside the letter, just below halfway. The pen rises to the right, turns over at the middle line, comes down on the left and runs out to the right. That leaves a small open loop at the top.
-- Before *л*: The last stroke of *е* becomes the hook of *л*.
+- Before *л*: The last stroke of *е* rises only a little, then dips into the small hook of *л*.
 - A usual slip: The loop is squeezed flat. Then *е* looks like *с*.
 
 ### Three joined words
