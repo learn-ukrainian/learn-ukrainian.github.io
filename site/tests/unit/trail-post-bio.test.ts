@@ -153,12 +153,18 @@ test('every public life keeps its page, its Markdown file and both sizes of ever
       served.map((path) => path.params.image),
       life.slug,
     ).toEqual(expected);
-    // And the page shows each of them, with the large size for dense screens.
+    // And the addresses a browser asks for from the page are those same files.
     const html = await container.renderToString(PersonPage as any, { props: { story: life } });
-    for (const { file } of [life.opening, ...life.pictures]) {
-      const tag = html.match(new RegExp('<img [^>]*src="' + file + '\\.webp"[^>]*>'))?.[0];
-      expect(tag, life.slug + '/' + file).toContain(file + '@2x.webp 2x');
-    }
+    const page = 'https://example.org/bio/' + life.slug + '/';
+    const asked = [...html.matchAll(/<img [^>]*?src="([^"]*)" srcset="([^"]*) 1x, ([^"]*) 2x"/g)];
+    expect(
+      asked.map(([, ...urls]) => urls.map((url) => new URL(url, page).href)),
+      life.slug,
+    ).toEqual(
+      [life.opening, ...life.pictures].map(({ file }) =>
+        ['.webp', '.webp', '@2x.webp'].map((size) => page + file + size),
+      ),
+    );
   }
 });
 
