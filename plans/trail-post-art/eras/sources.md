@@ -170,12 +170,12 @@ A ribbon tied by one person and a street of tents put the individual voter and c
 
 While Ukrainians were fighting to keep their independence, they changed what the figure above the Dnipro holds up to the city. Where the Soviet emblem once stood, Kyiv now sees Ukraine’s trident.
 
-**Record.** The [National Museum of the History of Ukraine in the Second World War](https://warmuseum.kyiv.ua/about-us) calls the Soviet-era monument «Батьківщина-мати». Its [account of the change to the shield](https://warmuseum.kyiv.ua/news/show/exhibition-monument) dates the installation of the trident to 6 August 2023. [Ukrinform’s photographs](https://www.ukrinform.ua/rubric-kyiv/3744901-trizub-pidnali-na-batkivsinumatir-u-kievi.html) show the work in progress that day. [Oleksandr Gusev’s view on 24 August](https://en.wikipedia.org/wiki/File:Mother_Ukraine_2023.jpg) shows the finished shield.
+**Record.** The [National Museum of the History of Ukraine in the Second World War](https://warmuseum.kyiv.ua/about-us) calls the Soviet-era monument «Батьківщина-мати». Its [account of the change to the shield](https://warmuseum.kyiv.ua/news/show/exhibition-monument) dates the installation of the trident to 6 August 2023. [Ukrinform’s photographs](https://www.ukrinform.ua/rubric-kyiv/3744901-trizub-pidnali-na-batkivsinumatir-u-kievi.html) show the work in progress that day. [Oleksandr Gusev’s view on 24 August](https://en.wikipedia.org/wiki/File:Mother_Ukraine_2023.jpg) shows the finished shield and the line of the lips. The [photograph at the head of Rating Group’s Kyiv Day survey](https://www.ratinggroup.ua/news/kyiv-day-2026) looks across the Dnipro from the left bank towards the monument and the wooded slopes of Pechersk.
 
-**Drawing.** I turned the shield towards the reader and enlarged it slightly. I took the trident alone from the [vector drawing of Ukraine’s small state coat of arms](https://commons.wikimedia.org/wiki/File:Lesser_Coat_of_Arms_of_Ukraine.svg), keeping its proportions and rendering the relief in shadow against steel. The sword belongs to the statue. I omitted the decoration on its guard. The open stretch of river, skyline, birds and light are imagined. The light reaches the city while the war continues.
+**Drawing.** I turned the shield towards the reader and enlarged it slightly. I took the trident alone from the [vector drawing of Ukraine’s small state coat of arms](https://commons.wikimedia.org/wiki/File:Lesser_Coat_of_Arms_of_Ukraine.svg), keeping its proportions and rendering the relief in shadow against steel. The sword belongs to the statue. I omitted the decoration on its guard. The woman faces the river. I combined a close view of her face and raised arms with the view from the left bank at sunset. The Dnipro crosses the foreground, with the wooded right bank rising behind the water. The figure is much larger than she would look from across the river. I imagined the skyline, the birds and the light on the water.
 
-- [Day](scenes/ERA.12-day.svg) — Two birds fly past the raised shield. Below the trident, sunlight runs down the Dnipro between green banks.
-- [Night](scenes/ERA.12-night.svg) — Moonlight catches the edge of the shield around the trident. A few windows shine across the river.
+- [Day](scenes/ERA.12-day.svg) — Two birds fly past the trident on the raised shield. The woman looks out over a golden path of sunlight on the Dnipro.
+- [Night](scenes/ERA.12-night.svg) — Moonlight catches the rim of the shield and ripples on the Dnipro. A few windows glow above the wooded hills of Pechersk.
 - **Licence** · Prints CC BY-SA 4.0. Commons credits Alex Khristov and marks the state emblem public domain. Gusev’s photograph is CC BY-SA 4.0. The photographs are references only.
 
 ## Scenes for individual stories
@@ -269,7 +269,7 @@ All scenes use a 600 × 400 viewBox. Sizes are bytes. Compression uses gzip leve
 | ERA.9 | 5,442 | 1,257 | 5,461 | 1,268 |
 | ERA.10 | 10,662 | 1,653 | 10,658 | 1,658 |
 | ERA.11 | 10,357 | 1,852 | 10,325 | 1,891 |
-| ERA.12 | 8,128 | 3,416 | 8,657 | 3,533 |
+| ERA.12 | 8,628 | 3,636 | 9,157 | 3,755 |
 | ERA.3-sudak | 6,404 | 1,784 | 6,716 | 1,864 |
 | ERA.5-berestechko | 7,175 | 1,622 | 7,110 | 1,591 |
 | ERA.6-khans-mosque | 19,394 | 2,910 | 19,914 | 2,963 |

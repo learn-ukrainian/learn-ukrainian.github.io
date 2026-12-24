@@ -1669,11 +1669,11 @@
       "subject": "The trident on the shield of the Motherland Monument in Kyiv",
       "day": {
         "file": "scenes/ERA.12-day.svg",
-        "description": "Two birds fly past the raised shield. Below the trident, sunlight runs down the Dnipro between green banks."
+        "description": "Two birds fly past the trident on the raised shield. The woman looks out over a golden path of sunlight on the Dnipro."
       },
       "night": {
         "file": "scenes/ERA.12-night.svg",
-        "description": "Moonlight catches the edge of the shield around the trident. A few windows shine across the river."
+        "description": "Moonlight catches the rim of the shield and ripples on the Dnipro. A few windows glow above the wooded hills of Pechersk."
       },
       "sources": [
         {
