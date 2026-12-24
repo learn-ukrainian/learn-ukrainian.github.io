@@ -34,6 +34,37 @@ async function press(page: Page, button: '#lu-locale-toggle' | '#lu-theme-toggle
   await page.locator(button).first().evaluate((element: HTMLElement) => element.click());
 }
 
+// Opening a word is another path than switching on an open page: a script in the head reads the stored choice.
+test.describe('direct entry', () => {
+  for (const tier of ['bare', 'thin', 'rich', 'heteronym']) {
+    const slug = entries.find((entry) => entry[1] === tier)![0];
+    test(`${slug} ${tier} opens as stored and Enter leads back to the Atlas`, async ({ page }) => {
+      test.setTimeout(60_000);
+      const html = page.locator('html');
+      await page.goto('/lexicon/');
+      for (const width of [1280, 390]) {
+        for (const locale of ['en', 'uk']) {
+          for (const theme of ['light', 'dark']) await test.step(`${width}px ${locale} ${theme}`, async () => {
+            await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+            await page.evaluate(({ locale, theme }) => {
+              localStorage.setItem('lu-chrome-locale', locale);
+              localStorage.setItem('lu-theme', theme);
+            }, { locale, theme });
+            await page.goto(`/lexicon/${encodeURIComponent(slug)}/`);
+            const back = page.locator('[data-word-atlas] a.atlas-button');
+            await expect(back).toBeVisible();
+            await expect(html).toHaveAttribute('data-chrome-locale', locale);
+            await expect(html).toHaveAttribute('data-theme', theme);
+            await back.focus();
+            await page.keyboard.press('Enter');
+            await expect(page).toHaveURL(/\/lexicon\/$/);
+          });
+        }
+      }
+    });
+  }
+});
+
 // One page load per word: loading it, with the link catalogue of the whole dictionary, takes far longer than all
 // checks (#13671). The reader's own switches lead through the eight combinations of width, language and theme.
 test.describe('thin entry', () => {
@@ -55,6 +86,13 @@ test.describe('thin entry', () => {
         localStorage.setItem('lu-chrome-locale', localStorage.getItem('lu-chrome-locale') ?? 'en');
         localStorage.setItem('lu-theme', localStorage.getItem('lu-theme') ?? 'light');
       });
+      // Holds back the links between words until the reader has chosen a tab, as a slow line would.
+      let choose = () => {};
+      const chosen = new Promise<void>((resolve) => { choose = resolve; });
+      if (tier === 'heteronym') await page.route('**/lexicon/landing-search.json', async (request) => {
+        await chosen;
+        await request.continue();
+      });
       const response = await page.goto(route);
       expect(response, `actual reference unavailable: ${slug}`).not.toBeNull();
       expect([200, 404]).toContain(response!.status());
@@ -65,8 +103,13 @@ test.describe('thin entry', () => {
         await expect(host).toBeVisible();
         const second = host.getByRole('tab').nth(1);
         if (tier === 'heteronym') {
+          const first = host.getByRole('tab').first();
+          await expect(first, 'the first meaning is open on arrival').toHaveAttribute('aria-selected', 'true');
+          await expect(first).toHaveAttribute('tabindex', '0');
+          await expect(host.locator(`#${await first.getAttribute('aria-controls')}`)).toBeVisible();
           await second.click();
           await expect(second).toHaveAttribute('aria-selected', 'true');
+          choose();
         }
         // The links between words come with the catalogue; without it their checks below would see none.
         await expect(host).toHaveAttribute('data-atlas-link-catalog', 'ready', { timeout: 30_000 });
@@ -181,8 +224,8 @@ test.describe('thin entry', () => {
                 });
                 expect(contrast.length).toBeGreaterThan(0);
                 for (const text of contrast) expect(text.ratio, JSON.stringify(text)).toBeGreaterThanOrEqual(4.5);
-                // The scan of the whole page below sees the first tab; every other tab is scanned once here.
-                if (index === 0 || scanned.has(index)) return;
+                // Each tab is scanned once while it has the focus; the scan below has it on the link back.
+                if (scanned.has(index)) return;
                 scanned.add(index);
                 expect(await seriousFaults(page)).toEqual([]);
               };
