@@ -29,7 +29,7 @@
       ],
       "read": 58,
       "of": 1175,
-      "text": "b537dd4c",
+      "text": "3054bda1",
       "faults": [
         {
           "words": "e130a64d",
@@ -39,7 +39,7 @@
           "settled": "corrected"
         },
         {
-          "words": "067d5a2e",
+          "words": "ff3cfb49",
           "kind": "reference",
           "said": "Ковбаса ⟨https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Kovbasa_Viacheslav/Novi_dani_do_istorii_Khortytskoho_zamku_D_Vyshnevetskoho.pdf#pag…",
           "why": "The link to Vynar № 11 uses #page=93, which opens printed page 91 (1559–1560 events); printed page 92 with the 5 September 1561 charter is PDF #page=94.",
@@ -55,7 +55,7 @@
       ],
       "read": 3,
       "of": 1175,
-      "text": "eaeee991",
+      "text": "bdd58458",
       "faults": []
     },
     {
@@ -66,7 +66,7 @@
       ],
       "read": 6,
       "of": 1175,
-      "text": "88e7568b",
+      "text": "bdd58458",
       "faults": []
     },
     {

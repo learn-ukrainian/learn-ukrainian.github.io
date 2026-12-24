@@ -29,7 +29,7 @@
       ],
       "read": 31,
       "of": 607,
-      "text": "16c9942f",
+      "text": "655c0800",
       "faults": [
         {
           "words": "b4b07476",
@@ -55,7 +55,7 @@
       ],
       "read": 5,
       "of": 607,
-      "text": "c4377fde",
+      "text": "6a6bb55c",
       "faults": [
         {
           "words": "66179e1f",
@@ -79,9 +79,9 @@
       "wrote": [
         "claude-opus-5-6"
       ],
-      "read": 7,
+      "read": 8,
       "of": 606,
-      "text": "64b9d902",
+      "text": "4c8e9fd2",
       "faults": [
         {
           "words": "0102e875",

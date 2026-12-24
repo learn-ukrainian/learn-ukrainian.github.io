@@ -28,11 +28,11 @@
         "claude-opus-5-6"
       ],
       "read": 94,
-      "of": 1054,
-      "text": "a1df8d97",
+      "of": 1052,
+      "text": "da1995b3",
       "faults": [
         {
-          "words": "8279fe24",
+          "words": "a13cd57a",
           "kind": "reference",
           "said": "Закид князя Черкас передає так ⟨https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2⟩: «великии шкоды украинныкамъ литовскимъ по…",
           "why": "The quoted words are exact, but the page cites #page=2 (с. 54) for the entire first quotation and switches to с. 55 (#page=3) only for «утік»; in the PDF, с. 54 ends mid-word at «литовс-», and «кимъ починивъ, много статковъ побравъ» is already on с. 55 (#page=3).",
@@ -96,8 +96,8 @@
         "claude-opus-5-6"
       ],
       "read": 16,
-      "of": 1053,
-      "text": "de4c6037",
+      "of": 1051,
+      "text": "ee285cc5",
       "faults": []
     },
     {
@@ -108,7 +108,7 @@
       ],
       "read": 10,
       "of": 1051,
-      "text": "4266aa6a",
+      "text": "ee285cc5",
       "faults": []
     },
     {
