@@ -1,6 +1,7 @@
 // The twelve eras of the entrance and of the pages below /hist/era/. See README.md here.
 import { z } from 'astro/zod';
 import data from '../../data/history/eras.json';
+import type { SceneId } from '../art/scenes';
 
 const text = z.string().trim().min(1);
 const id = z.string().regex(/^[a-z][a-z0-9-]*$/);
@@ -35,5 +36,7 @@ export function parseEras(input: unknown): Era[] {
 }
 
 export const eras = parseEras(data);
+
+export const eraScene = (era: Era) => ('ERA.' + (eras.indexOf(era) + 1)) as SceneId;
 
 export const eraHref = (era: Pick<Era, 'id'>) => '/hist/era/' + era.id + '/';

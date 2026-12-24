@@ -53,6 +53,7 @@ export function loadStories(): Story[] {
 }
 
 export const mainPlaces = (story: Story) => story.places.slice(0, 2);
+export const otherPlaces = (story: Story) => story.places.slice(2);
 
 export const inTime = (stories: Story[]) =>
   stories.toSorted((a, b) => a.from - b.from || a.to - b.to);

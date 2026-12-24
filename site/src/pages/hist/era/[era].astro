@@ -4,7 +4,7 @@ import TrailPostShell from '../../../trail-post/shell/TrailPostShell.astro';
 import Scene from '../../../trail-post/entrance/Scene.astro';
 import StoryRow from '../../../trail-post/entrance/StoryRow.astro';
 import '../../../trail-post/entrance/entrance.css';
-import { eraHref } from '../../../trail-post/entrance/eras';
+import { eraHref, eraScene } from '../../../trail-post/entrance/eras';
 import { section } from '../../../trail-post/bio/section';
 import { hasStories, inTime, loadStories, ofEra } from '../../../trail-post/entrance/stories';
 import { TRAIL_POST_STRINGS as labels } from '../../../trail-post/strings';
@@ -42,7 +42,7 @@ const stages = era.stages
         )}
       </div>
       <figure class="cover">
-        <Scene era={era} />
+        <Scene id={eraScene(era)} />
         <figcaption>
           Ілюстрація Trail Post, не історичне зображення
           {era.art && <><br /><a href={era.art.url}>{era.art.object} ↗</a></>}

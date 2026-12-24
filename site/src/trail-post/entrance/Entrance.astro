@@ -2,21 +2,21 @@
 // The entrance of the biographies: begin here, find a name, follow the time.
 import TrailPostShell from '../shell/TrailPostShell.astro';
 import type { A1OrnamentId } from '../art/motifs';
+import type { SceneId } from '../art/scenes';
 import { TRAIL_POST_STRINGS as labels } from '../strings';
 import { CHROME_STRINGS } from '../../lib/i18n/chrome';
 import Finder from './Finder.astro';
 import Scene from './Scene.astro';
 import StoryRow from './StoryRow.astro';
 import './entrance.css';
-import { eraHref, eras } from './eras';
+import { eraHref, eras, eraScene } from './eras';
 import { byLetter, counted, loadStories, ofEra, pick, sharedPlaces, thumbHref } from './stories';
 import { section } from '../bio/section';
 
 interface Props {
-  day: string;
-  night: string;
+  cover: SceneId;
 }
-const { day, night } = Astro.props;
+const { cover } = Astro.props;
 const stories = loadStories();
 // The life a newcomer is offered first.
 const start = stories.find(({ slug }) => slug === 'danylo-romanovych') ?? stories[0];
@@ -48,10 +48,7 @@ const marks = eras.flatMap((era) => era.mark ?? []) as A1OrnamentId[];
       </div>
       {stories.length > 0 && <Finder groups={byLetter(stories)} places={sharedPlaces(stories, 6)} />}
       <figure class="cover">
-        <span class="scene">
-          <img class="day" src={day} alt="" width="600" height="400" loading="lazy" />
-          <img class="night" src={night} alt="" width="600" height="400" loading="lazy" />
-        </span>
+        <Scene id={cover} />
         <figcaption><slot name="credit" /></figcaption>
       </figure>
     </div>
@@ -70,7 +67,7 @@ const marks = eras.flatMap((era) => era.mark ?? []) as A1OrnamentId[];
     </nav>
     {way.map(({ era, mine, shown }) => (
       <section id={era.id} class:list={['era', { quiet: era.quiet, brief: !mine.length }]}>
-        <Scene era={era} />
+        <Scene id={eraScene(era)} />
         <div class="body">
           <p class="years">
             {era.mark && <svg aria-hidden="true" viewBox="0 0 64 64"><use href={'#tp-m-' + era.mark} /></svg>}

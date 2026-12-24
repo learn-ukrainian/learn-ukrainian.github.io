@@ -1,23 +1,26 @@
 ---
-// The drawing of an era by day and by night. The hidden one of the two is not loaded.
-import { eras, type Era } from './eras';
+// A drawing of the art register by day or by night. The browser asks for one of the two:
+// by the system without JavaScript, by the theme of the page with it.
+import { scene, type SceneId } from '../art/scenes';
 
 interface Props {
-  era: Era;
+  id: SceneId;
 }
-const { era } = Astro.props;
-const files = import.meta.glob<string>('../art/eras/*.svg', {
-  query: '?url&no-inline',
-  import: 'default',
-  eager: true,
-});
-const url = (time: 'day' | 'night') => {
-  const file = '../art/eras/ERA.' + (eras.indexOf(era) + 1) + '-' + time + '.svg';
-  if (!files[file]) throw new Error('Missing drawing: ' + file);
-  return files[file];
-};
+const { day, night } = scene(Astro.props.id);
 ---
-<span class="scene">
-  <img class="day" src={url('day')} alt="" width="600" height="400" loading="lazy" />
-  <img class="night" src={url('night')} alt="" width="600" height="400" loading="lazy" />
-</span>
+<picture class="scene">
+  <source srcset={night.src} media="(prefers-color-scheme: dark)" />
+  <script is:inline>
+    // Before the image exists, so a chosen theme never costs the other drawing.
+    document.currentScript.previousElementSibling.media =
+      document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
+  </script>
+  <img src={day.src} alt="" width="600" height="400" loading="lazy" />
+</picture>
+<script>
+  const root = document.documentElement;
+  new MutationObserver(() => {
+    for (const night of document.querySelectorAll<HTMLSourceElement>('.scene source'))
+      night.media = root.dataset.theme === 'dark' ? 'all' : 'not all';
+  }).observe(root, { attributeFilter: ['data-theme'] });
+</script>

@@ -26,8 +26,8 @@ named, counted or linked.
 40 people of the plan, so the largest era stays readable. An era with `quiet` (war, terror, famine,
 occupation) has no mark, no arch and a double rule. `art` names the object behind the drawing.
 
-The drawings are `ERA.<number>-day.svg` and `-night.svg` in `../art/eras`. The page asks only for
-the one that is visible. A drawing is never shown as evidence, and the pages say so.
+The drawings are the scenes `ERA.1` to `ERA.12` of `../art/register.json`. A page asks for the day
+or the night drawing, never for both, with and without JavaScript. A drawing is never shown as evidence, and the pages say so.
 
 ## See it at full size
 

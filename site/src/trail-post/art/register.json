@@ -707,6 +707,254 @@
         }
       ],
       "licence": "CC BY-SA 4.0"
+    },
+    "ERA.1": {
+      "subject": "A carved bracelet of mammoth ivory",
+      "day": {
+        "file": "eras/ERA.1-day.svg",
+        "description": "A cream cuff stands above a turquoise river. Two mammoths, one smaller, walk along the sunlit bank."
+      },
+      "night": {
+        "file": "eras/ERA.1-night.svg",
+        "description": "Moonlight picks out six holes and dark zigzags on the ivory. Two mammoths cross the far ridge."
+      },
+      "sources": [
+        {
+          "object": "Mizyn bracelet, National Museum of the History of Ukraine",
+          "place": "Mizyn",
+          "url": "https://www.nmiu.org/exhibits/museum/arch/1579"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.2": {
+      "subject": "The enamel bird on a gold kolt",
+      "day": {
+        "file": "eras/ERA.2-day.svg",
+        "description": "A gold pendant hangs above green banks. Its blue bird spreads two wings, one reaching back and one bending down from the breast."
+      },
+      "night": {
+        "file": "eras/ERA.2-night.svg",
+        "description": "A crescent hangs beside the pendant. Gold catches the light where the pale wing meets the bird’s blue breast."
+      },
+      "sources": [
+        {
+          "object": "Gold kolt from the Kudriavska hoard, National Museum of the History of Ukraine",
+          "place": "Kyiv",
+          "url": "https://nmiu.org/en/events/online/447"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.3": {
+      "subject": "Yurii I, king of Rus, from his great seal",
+      "day": {
+        "file": "eras/ERA.3-day.svg",
+        "description": "King Yurii I sits between the curved arms of a throne. He holds a sceptre in his right hand and the chain of his red mantle in his left."
+      },
+      "night": {
+        "file": "eras/ERA.3-night.svg",
+        "description": "Three gold trefoils rise from the king’s crown. The sceptre crosses his lap above a row of dark pointed arches."
+      },
+      "sources": [
+        {
+          "object": "Great seal of Yurii I, Oleh Odnorozhenko, Heraldry of Medieval Rus (Ukraine), vol. II, figs. 52–53 and 60",
+          "place": "Kingdom of Rus",
+          "url": "https://ftp.spadok.org.ua/ukraine/history/geraldyka-2.pdf#page=35"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.4": {
+      "subject": "The Ostroh Bible open by a window",
+      "day": {
+        "file": "eras/ERA.4-day.svg",
+        "description": "Light falls through diamond panes onto an open book. A quill stands in ink beside the lifting page."
+      },
+      "night": {
+        "file": "eras/ERA.4-night.svg",
+        "description": "A candle shines behind the book. A crescent shows between the window bars above the red bookmark."
+      },
+      "sources": [
+        {
+          "object": "Ostroh Bible, 1581, State Historical and Cultural Reserve in Ostroh",
+          "place": "Ostroh",
+          "url": "https://starodruky.ostrohcastle.com.ua/starodruky/ostrozka-bibliya-1581-r/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.5": {
+      "subject": "Hetman Bohdan Khmelnytskyi’s Church of St Elijah",
+      "day": {
+        "file": "eras/ERA.5-day.svg",
+        "description": "A path through golden grass leads to Khmelnytskyi’s white church. Two tiers of curls rise above the door, with a slender cupola behind them."
+      },
+      "night": {
+        "file": "eras/ERA.5-night.svg",
+        "description": "The round opening above the church door and two deep side windows glow. A crescent hangs over the river below."
+      },
+      "sources": [
+        {
+          "object": "Church of St Elijah, Encyclopedia of Modern Ukraine",
+          "place": "Subotiv",
+          "url": "https://esu.com.ua/article-13070"
+        },
+        {
+          "object": "Bohdan’s Church in Subotiv, Taras Shevchenko, 1845 album, leaf 13",
+          "place": "Subotiv",
+          "url": "https://commons.wikimedia.org/wiki/File:1845_-_Sh_Sketchbook_-_f.13r.jpg"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.6": {
+      "subject": "The reconstructed gate of the hetmans’ citadel at Baturyn",
+      "day": {
+        "file": "eras/ERA.6-day.svg",
+        "description": "A wooden bridge crosses the snowy ditch to Baturyn’s gate tower. The log wall curves away to a second tower against a low sun."
+      },
+      "night": {
+        "file": "eras/ERA.6-night.svg",
+        "description": "A narrow opening glows at the foot of the timber tower. Snow picks out the crossing rails of the bridge and the two rooflines."
+      },
+      "sources": [
+        {
+          "object": "Citadel of Baturyn Fortress, Hetman’s Capital National Preserve",
+          "place": "Baturyn",
+          "url": "https://baturin-capital.gov.ua/museum/terytoriya-tsytadel-baturynskoyi-fo/"
+        },
+        {
+          "object": "Citadel of Baturyn Fortress, preserve guide",
+          "place": "Baturyn",
+          "url": "https://baturin-capital.gov.ua/publications/tsytadel-baturynskoyi-fortetsi/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.7": {
+      "subject": "A case on the platform at Lviv Central Railway Station",
+      "day": {
+        "file": "eras/ERA.7-day.svg",
+        "description": "A strapped brown case stands on the raised platform. Steam trails back over the train beneath the glass roof."
+      },
+      "night": {
+        "file": "eras/ERA.7-night.svg",
+        "description": "Two low lamps shine along the rails beside the case. Carriage windows glow beneath the dark ironwork."
+      },
+      "sources": [
+        {
+          "object": "The main train station platform, Urban Media Archive, ID 407",
+          "place": "Lviv",
+          "url": "https://uma.lvivcenter.org/en/photos/407"
+        },
+        {
+          "object": "Austrian State Railways class 106, works photograph reproduced in Die Lokomotive, 1904",
+          "place": "Photograph location unknown",
+          "url": "https://commons.wikimedia.org/wiki/File:KkStB_106_21.jpg"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.8": {
+      "subject": "The building of the Central Rada in snow",
+      "day": {
+        "file": "eras/ERA.8-day.svg",
+        "description": "Bare branches frame a pale curved façade and a glass dome in falling snow."
+      },
+      "night": {
+        "file": "eras/ERA.8-night.svg",
+        "description": "The centre windows glow beneath the dome. Snow gathers on the steps under a full moon."
+      },
+      "sources": [
+        {
+          "object": "Silver model of the Pedagogical Museum, Marshak firm, 1911, National Museum of the History of Ukraine",
+          "place": "Kyiv",
+          "url": "https://pmu.in.ua/news/top_5_4/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.9": {
+      "subject": "Wooden querns from the years of the Holodomor",
+      "day": {
+        "file": "eras/ERA.9-day.svg",
+        "description": "An upright wooden disc exposes small iron teeth above a thick wooden base. Light crosses the bare table."
+      },
+      "night": {
+        "file": "eras/ERA.9-night.svg",
+        "description": "A slant of blue light falls behind the empty hand mill. The ends of the teeth catch a little warmth."
+      },
+      "sources": [
+        {
+          "object": "Wooden querns, National Museum of the Holodomor-Genocide",
+          "place": "Ostrokhy, Chernihiv region",
+          "url": "https://holodomormuseum.org.ua/novyny/do-muzeiu-holodomoru-peredaly-derev-iani-zhorna/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.10": {
+      "subject": "A typewriter for samvydav",
+      "day": {
+        "file": "eras/ERA.10-day.svg",
+        "description": "A sheet curls above the rollers of a green typewriter. Two spools and a short red ribbon show behind the keys."
+      },
+      "night": {
+        "file": "eras/ERA.10-night.svg",
+        "description": "The page and unmarked keys stand out against a blue desk. Loose sheets lie beside the typewriter."
+      },
+      "sources": [
+        {
+          "object": "Ukrainian National Liberation Front and its typewriter, Virtual Museum of the Dissident Movement",
+          "place": "Sambir, Lviv region",
+          "url": "https://museum.khpg.org/1116886369"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.11": {
+      "subject": "An orange ribbon above the tent camp",
+      "day": {
+        "file": "eras/ERA.11-day.svg",
+        "description": "A long orange ribbon flies from a bare branch above tents set up on a snowy street."
+      },
+      "night": {
+        "file": "eras/ERA.11-night.svg",
+        "description": "A ribbon crosses the moonlit sky. Warm light comes through the open tents below."
+      },
+      "sources": [
+        {
+          "object": "Orange Revolution tent camp, National Museum of the Revolution of Dignity",
+          "place": "Khreshchatyk, Kyiv",
+          "url": "https://maidanmuseum.org/uk/storinka/pomarancheva-revolyuciya"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ERA.12": {
+      "subject": "Volunteers making camouflage nets for Ukraine’s defenders",
+      "day": {
+        "file": "eras/ERA.12-day.svg",
+        "description": "Two volunteers pull a green strip through a camouflage net. Ukraine’s blue and yellow flag shows through the open mesh."
+      },
+      "night": {
+        "file": "eras/ERA.12-night.svg",
+        "description": "Hands in blue and red sleeves meet at a knot. Dark strips fill two corners of the net, leaving the Ukrainian flag in view."
+      },
+      "sources": [
+        {
+          "object": "Camouflage nets made by volunteers at the Mykhailo Bilas Museum, Truskavets City Council",
+          "place": "Truskavets",
+          "url": "https://tmr.gov.ua/article/doluchitsya-do-velykoyi-i-blagorodnoyi-s/"
+        },
+        {
+          "object": "State Flag of Ukraine, Verkhovna Rada of Ukraine",
+          "place": "Ukraine",
+          "url": "https://www.rada.gov.ua/print/213196.html"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
     }
   },
   "studies": {

@@ -22,19 +22,27 @@ test.afterAll(() => {
   if (root) rmSync(root, { recursive: true });
 });
 
-/** Serve the test build and count the bytes a page asks for, fonts aside. */
+/** Serve the test build. Count the bytes a page asks for, fonts aside, and name its drawings. */
 async function serve(page: Page, baseURL: string | undefined) {
-  const seen = { bytes: 0 };
+  const seen = { bytes: 0, drawings: [] as string[] };
   await page.route(
     (url) => url.origin === baseURL && files.has(url.pathname),
     (route) => route.fulfill({ path: files.get(new URL(route.request().url()).pathname)! }),
   );
+  page.on('request', (request) => {
+    const drawing = new URL(request.url()).pathname.match(/((?:ERA|songbook)[^/]*)\.svg$/)?.[1];
+    if (drawing) seen.drawings.push(drawing);
+  });
   page.on('response', async (response) => {
     if (!/\.woff2?$/.test(response.url()))
       seen.bytes += (await response.body().catch(() => Buffer.alloc(0))).length;
   });
   return seen;
 }
+
+/** The drawings that do not belong to the theme. Vite puts a hash behind the name. */
+const wrongTheme = (drawings: string[], theme: 'light' | 'dark') =>
+  drawings.filter((name) => /-night/.test(name) !== (theme === 'dark'));
 
 for (const width of [390, 1440])
   for (const theme of ['light', 'dark'] as const)
@@ -52,13 +60,29 @@ for (const width of [390, 1440])
       for (const era of await page.locator('section.era').all())
         expect(await era.locator('.story:visible').count()).toBeLessThanOrEqual(6);
       await expect(page.locator('.era .scene img:visible')).toHaveCount(12);
-      const hidden = theme === 'dark' ? '.scene .day' : '.scene .night';
-      await expect(page.locator(hidden + ':visible')).toHaveCount(0);
+      expect(seen.drawings).not.toEqual([]);
+      expect(wrongTheme(seen.drawings, theme)).toEqual([]);
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(
         violations.filter(({ impact }) => impact === 'serious' || impact === 'critical'),
       ).toEqual([]);
     });
+
+test('the drawings follow the chosen theme and not the system (defect class: both_drawings_or_wrong_drawing_loaded)', async ({
+  page,
+  baseURL,
+}) => {
+  const seen = await serve(page, baseURL);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/bio/?theme=light', { waitUntil: 'networkidle' });
+  expect(seen.drawings).not.toEqual([]);
+  expect(wrongTheme(seen.drawings, 'light')).toEqual([]);
+  const cover = page.locator('.cover img');
+  const shown = () => cover.evaluate((img: HTMLImageElement) => img.currentSrc);
+  expect(await shown()).not.toContain('-night');
+  await page.locator('#theme').click();
+  await expect.poll(shown).toContain('-night');
+});
 
 test('a reader finds a story by name, place and year (defect class: story_not_found)', async ({
   page,
@@ -113,6 +137,18 @@ test('the largest era shows all its people, stage by stage (defect class: story_
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  for (const theme of ['light', 'dark'] as const)
+    test(`one drawing of each pair is loaded, ${theme} (defect class: both_drawings_or_wrong_drawing_loaded)`, async ({
+      page,
+      baseURL,
+    }) => {
+      const seen = await serve(page, baseURL);
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto('/bio/', { waitUntil: 'networkidle' });
+      expect(new Set(seen.drawings).size).toBe(13);
+      expect(wrongTheme(seen.drawings, theme)).toEqual([]);
+    });
+
   test('the plain list opens and links every life with its places (defect class: list_needs_script)', async ({
     page,
     baseURL,
@@ -125,6 +161,13 @@ test.describe('without JavaScript', () => {
     const hrefs = await links.evaluateAll((all) => all.map((a) => a.getAttribute('href')));
     const lives = readdirSync(join(root, 'src/data/bio/entries'));
     expect(hrefs.sort()).toEqual(lives.map((slug) => '/bio/' + slug + '/').sort());
-    await expect(page.locator('.finder li').filter({ hasText: 'Галич' })).not.toHaveCount(0);
+    const rows = await page.locator('.finder li').evaluateAll((all) =>
+      (all as HTMLElement[]).map((row) => ({
+        places: row.dataset.places!.split('|').filter(Boolean),
+        read: row.innerText.split(' · ').slice(1),
+      })),
+    );
+    expect(rows.some(({ places }) => places.length > 2)).toBe(true);
+    for (const { places, read } of rows) expect(read).toEqual(places);
   });
 });

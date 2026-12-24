@@ -1,7 +1,8 @@
 ---
-// The list of all stories of a section. Without JavaScript it is a plain list to open;
-// with JavaScript the field above it searches the same list.
-import { eraOf, filedUnder, mainPlaces, type Group, type Story } from './stories';
+// The list of all stories of a section. Without JavaScript it is a plain list to open, with every
+// place of a story. With JavaScript the field above it searches the same list, and a row names
+// only its main places and the place that was looked for.
+import { eraOf, filedUnder, mainPlaces, otherPlaces, type Group, type Story } from './stories';
 
 interface Props {
   groups: Group[];
@@ -37,6 +38,7 @@ const parts = (story: Story) => {
               return (
                 <li data-from={story.from} data-to={story.to} data-era={eraOf(story).name} data-places={story.places.join('|')}>
                   <a href={story.href}>{before}<b>{word}</b>{after}</a> <span>{[story.years, ...mainPlaces(story)].join(' · ')}</span>
+                  {otherPlaces(story).length > 0 && <small>{['', ...otherPlaces(story)].join(' · ')}</small>}
                 </li>
               );
             })}
@@ -64,6 +66,7 @@ const parts = (story: Story) => {
     from: Number(row.dataset.from),
     to: Number(row.dataset.to),
   }));
+  for (const { row } of rows) row.querySelector('small')?.remove();
 
   function search() {
     const words = plain(field.value).split(/\s+/).filter(Boolean);

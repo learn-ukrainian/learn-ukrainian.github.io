@@ -229,18 +229,13 @@ for (const width of sizes)
         await page.goto('/bio/?theme=' + theme);
         await checkPage(page, theme);
         const scene = page.locator('.entrance-top .scene img:visible');
-        await expect(scene).toHaveAttribute(
-          'src',
-          theme === 'dark' ? /songbook-night\./ : /songbook\./,
-        );
+        const shown = () => scene.evaluate((img: HTMLImageElement) => img.currentSrc);
+        await expect.poll(shown).toMatch(theme === 'dark' ? /songbook-night\./ : /songbook\./);
         await page.locator('.site-menu summary').click();
         await expect(page.locator('.site-menu a[href="/bio/"]')).toBeVisible();
         await page.keyboard.press('Escape');
         await page.locator('#theme').click();
-        await expect(scene).toHaveAttribute(
-          'src',
-          theme === 'dark' ? /songbook\./ : /songbook-night\./,
-        );
+        await expect.poll(shown).toMatch(theme === 'dark' ? /songbook\./ : /songbook-night\./);
         await page.reload();
         await checkPage(page, theme === 'dark' ? 'light' : 'dark');
       },

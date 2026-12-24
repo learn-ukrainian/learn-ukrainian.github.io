@@ -12,7 +12,6 @@
   color: var(--soft);
 }
 
-/* Day and night drawings. The hidden one is never loaded. */
 .scene {
   display: block;
 }
@@ -21,18 +20,6 @@
   width: 100%;
   height: auto;
   border-radius: 0.55rem;
-}
-:root[data-theme='dark'] .scene .day,
-:root:not([data-theme='dark']) .scene .night {
-  display: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .scene .day {
-    display: none;
-  }
-  :root:not([data-theme]) .scene .night {
-    display: block;
-  }
 }
 
 .hero {
@@ -209,10 +196,10 @@
 .finder li a {
   color: var(--text);
 }
-.finder li small {
+.finder .found small {
   color: var(--primary);
 }
-.finder li span {
+.finder li :is(span, small) {
   font-size: 0.88rem;
 }
 .finder .none:not(:empty) {
