@@ -139,7 +139,7 @@ test('the existing course locale changes navigation only and the phone menu reta
     useInnerText: true,
   });
   await page.goto('/bio/');
-  await page.locator('.entrance a[href="/whats-new/"]').click();
+  await page.locator('.foot a[href="/whats-new/"]').click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#theme').click();
   await expect(page.locator('.book.night')).toBeVisible();

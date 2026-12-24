@@ -189,9 +189,11 @@ def test_track_landing_module_count_matches_curriculum_stats(track: str) -> None
     stats = json.loads(STATS_PATH.read_text(encoding="utf-8"))
     if track == "bio":
         # The catalogue lists published biographies independently of course module counts.
-        landing = (ROUTER_PATH.parent / "bio" / "index.astro").read_text(encoding="utf-8")
-        assert "<TrailPostShell" in landing
-        assert "moduleCount" not in landing
+        page = (ROUTER_PATH.parent / "bio" / "index.astro").read_text(encoding="utf-8")
+        entrance = (ROUTER_PATH.parents[1] / "trail-post/entrance/Entrance.astro").read_text(encoding="utf-8")
+        assert "<Entrance" in page
+        assert "<TrailPostShell" in entrance
+        assert "moduleCount" not in page + entrance
         return
     text = (DOCS_ROOT / track / "index.mdx").read_text(encoding="utf-8")
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 400" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="600" height="400" fill="#d4c7a8"/>
+<path d="M0 0H224L0 212ZM280 0H420L0 325V263" fill="#ebdfc4"/>
+<path d="M0 265L600 218V400H0Z" fill="#b29573"/>
+<path d="M0 266L600 219M0 314L600 260M0 391L600 324M337 400L600 363" fill="none" stroke="#8a725b" stroke-width="3"/>
+<path d="M18 380L189 319L406 297L601 330L376 365L253 357Z" fill="#806048"/>
+<g transform="translate(307 213) rotate(-5)">
+<ellipse cx="8" cy="139" rx="142" ry="24" fill="#432f28"/>
+<path d="M-122 65L-104 129Q-72 157 6 155Q98 150 114 125L127 63Z" fill="#ba7850" stroke="#472a23" stroke-width="4"/>
+<path d="M-94 95L-74 142L-40 148L-59 92M58 84L64 145L97 132L113 81" fill="#71462f"/>
+<path d="M-31 114L-22 150M-15 119L-11 138M19 150L23 125M79 134L81 117" fill="none" stroke="#e5b47a" stroke-width="3"/>
+<path d="M-143 43L-141 84Q-92 115 4 112Q129 108 150 69L147 32" fill="#ba7850" stroke="#472a23" stroke-width="4"/>
+<path d="M-140 55L-66 87L-73 103L-137 83M66 78L141 37L143 68L64 104" fill="#71462f"/>
+<ellipse cx="2" cy="38" rx="145" ry="44" fill="#e5b47a" stroke="#472a23" stroke-width="4"/>
+<ellipse cx="0" cy="40" rx="111" ry="29" fill="#71462f" stroke="#432f28" stroke-width="3"/>
+<path d="M-116 86Q-66 103 12 100M-95 87L-75 90" fill="none" stroke="#e5b47a" stroke-width="2"/>
+<g transform="translate(4 -58) rotate(4)">
+<path d="M-115-29Q-105-118 0-122Q111-123 123-28V30Q102 108 0 116Q-88 116-114 52Z" fill="#71462f" stroke="#472a23" stroke-width="4"/>
+<path d="M-100-67Q-58-128 22-121L77-99L23-65Z" fill="#e5b47a"/>
+<ellipse cx="-8" cy="0" rx="117" ry="116" fill="#ba7850" stroke="#472a23" stroke-width="4"/>
+<ellipse cx="-8" cy="0" rx="111" ry="110" fill="#71462f" stroke="#e5b47a" stroke-width="3"/>
+<g transform="translate(-8 0)">
+<defs><g id="e9d-teeth">
+<path d="M-6-103L-5-82L2-99ZM6-102L4-81L10-91ZM-3-79L2-62L5-80ZM-5-59L-1-40L2-62ZM1-38L4-27L5-43" fill="#432f28"/>
+<path d="M-8-98L-7-84M1-97L-2-85M8-84L6-78M-3-76L0-66M4-59L2-48" fill="none" stroke="#e5b47a" stroke-width="1.35"/>
+</g></defs>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(11.2)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(22.5)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(33.8) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(45)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(56.2)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(67.5) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(78.8)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(90)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(101.2) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(112.5)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(123.8)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(135) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(146.2)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(157.5)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(168.8) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(180)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(191.2)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(202.5) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(213.8)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(225)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(236.2) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(247.5)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(258.8)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(270) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(281.2)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(292.5)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(303.8) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(315)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(326.2)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(337.5) scale(0.9)"/>
+<use xlink:href="#e9d-teeth" transform="translate(0 0) rotate(348.8)"/>
+<path d="M-28-10L-6-17L-3-11L21-15L29-4L21 11L1 14L-9 10L-25 16Z" fill="#472a23" stroke="#ba7850" stroke-width="3"/>
+<path d="M-20 1L-14-6L-7-4M7 6L20 2M77-74L53-50L35-34M-91 63L-77 49" fill="none" stroke="#ba7850" stroke-width="2.4"/>
+<path d="M-3 116L1 71L6 112Z" fill="#432f28"/>
+</g>
+</g>
+<path d="M-11 64L-8 22Q-3 16 3 21L5 65Z" fill="#ba7850" stroke="#472a23" stroke-width="3"/>
+<path d="M-5 25L-6 57" fill="none" stroke="#e5b47a" stroke-width="2"/>
+</g>
+<path d="M52 332l58 -5" fill="none" stroke="#d7ba94" stroke-width="2"/>
+<path d="M14 357l45 -5" fill="none" stroke="#d7ba94" stroke-width="2"/>
+<path d="M468 373l63 -5" fill="none" stroke="#d7ba94" stroke-width="2"/>
+<path d="M539 281l34 -5" fill="none" stroke="#d7ba94" stroke-width="2"/>
+<path d="M448 385l29 -5" fill="none" stroke="#d7ba94" stroke-width="2"/>
+<path d="M26 287l100 -5" fill="none" stroke="#d7ba94" stroke-width="2"/>
+</svg>

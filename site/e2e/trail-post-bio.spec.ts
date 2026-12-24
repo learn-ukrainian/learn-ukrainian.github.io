@@ -144,10 +144,10 @@ test('public output cannot leak draft story text, fixture assets or unchecked ti
   await page.goto('/bio/');
   const html = await page.content();
   expect(html).not.toMatch(/data-trail-post-preview|Private preview|noindex/);
-  const timeline = JSON.parse(read('src/data/bio/timeline.json'));
-  await expect(page.locator('.periods li')).toHaveCount(
-    timeline.published ? timeline.dates.length : 0,
+  const published = readdirSync('src/data/bio/entries').filter(
+    (slug) => JSON.parse(read(join('src/data/bio/entries', slug, 'entry.json'))).published === true,
   );
+  await expect(page.locator('.finder li')).toHaveCount(published.length);
   await page.goto('/search/');
   const index = (await page.locator('[data-search-items]').textContent()) ?? '';
   for (const signal of signals) expect(matchesDraftSignal(index, signal), signal).toBe(false);
@@ -228,20 +228,14 @@ for (const width of sizes)
         await page.setViewportSize({ width, height: 850 });
         await page.goto('/bio/?theme=' + theme);
         await checkPage(page, theme);
-        const scene = page.locator('.scene');
-        await expect(scene).toHaveAttribute(
-          'src',
-          theme === 'dark' ? /songbook-night\./ : /songbook\./,
-        );
-        await expect(page.locator('.guide .band')).toHaveCount(3);
+        const scene = page.locator('.entrance-top .scene img:visible');
+        const shown = () => scene.evaluate((img: HTMLImageElement) => img.currentSrc);
+        await expect.poll(shown).toMatch(theme === 'dark' ? /songbook-night\./ : /songbook\./);
         await page.locator('.site-menu summary').click();
         await expect(page.locator('.site-menu a[href="/bio/"]')).toBeVisible();
         await page.keyboard.press('Escape');
         await page.locator('#theme').click();
-        await expect(scene).toHaveAttribute(
-          'src',
-          theme === 'dark' ? /songbook\./ : /songbook-night\./,
-        );
+        await expect.poll(shown).toMatch(theme === 'dark' ? /songbook\./ : /songbook-night\./);
         await page.reload();
         await checkPage(page, theme === 'dark' ? 'light' : 'dark');
       },
@@ -386,7 +380,7 @@ test.describe('isolated static rendering of the same routes with published recor
     page,
   }) => {
     await page.goto('/bio/');
-    await page.locator('.read').click();
+    await page.locator('.start').click();
     await expect(page).toHaveURL(/\/bio\/danylo-romanovych\/$/);
     for (const [slug, title, paragraphs] of [
       ['middle', 'Григорій Сковорода', 3],
@@ -413,17 +407,14 @@ test.describe('isolated static rendering of the same routes with published recor
     ).toHaveCount(0);
   });
 
-  test('periods retain unlinked people, sources and working finished links', async ({ page }) => {
+  test('the entrance finds a published life and never names an unfinished one (defect class: unfinished_life_promised)', async ({
+    page,
+  }) => {
     await page.goto('/bio/');
-    await expect(page.locator('.periods section')).toHaveCount(2);
-    await expect(page.locator('.periods li')).toHaveCount(4);
-    await expect(page.locator('.periods li a[href^="https:"]')).toHaveCount(4);
-    await expect(page.locator('.periods li div a')).toHaveCount(3);
-    await page.locator('.periods input').fill('Future');
-    await expect(page.locator('.periods li:visible')).toHaveCount(1);
-    await expect(page.locator('.periods li:visible div a')).toHaveCount(0);
-    await page.locator('.periods input').fill('Test reader');
-    await page.locator('.periods li:visible div a').click();
+    await expect(page.locator('.finder li')).toHaveCount(3);
+    await expect(page.locator('main')).not.toContainText('Future reader');
+    await page.locator('#find').fill('Test reader');
+    await page.locator('.finder li:visible a').click();
     await expect(page.locator('h1')).toHaveText('Test reader');
   });
 

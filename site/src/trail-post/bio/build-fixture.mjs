@@ -19,9 +19,11 @@ export function buildFixture({ realTimeline = false } = {}) {
   symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
   for (const path of [
     'pages/bio',
+    'pages/hist',
     'pages/whats-new',
     'data/bio/retired.mjs',
     'data/bio/series.json',
+    'data/history/eras.json',
     'data/whats-new.json',
     realTimeline ? 'data/bio/entries' : 'data/bio/entries/danylo-romanovych',
     'data/arc-a1.json',
@@ -48,8 +50,7 @@ export function buildFixture({ realTimeline = false } = {}) {
       save(file, { whats_new: original.whats_new, ...entry, published: true });
     }
     cpSync('src/data/bio/people.json', join(data, 'people.json'));
-    const timeline = JSON.parse(readFileSync('src/data/bio/timeline.json', 'utf8'));
-    save(join(data, 'timeline.json'), { ...timeline, published: true });
+    cpSync('src/data/bio/timeline.json', join(data, 'timeline.json'));
   } else {
     addTestReaders(data, first, original, save);
   }
@@ -135,14 +136,12 @@ function addTestReaders(data, first, original, save) {
     { n: 980, name: 'Future reader' },
   ]);
   save(join(data, 'timeline.json'), {
-    published: true,
     dates: [10, 55, 900, 980].map((n) => ({
       n,
-      years: 'Test years ' + n,
+      years: 'Test ' + (1000 + n),
       source: 'https://example.org/' + n,
       checked: true,
-      period: n === 10 ? 'Test I' : 'Test II',
-      tone: n === 10 ? 'ochre' : 'pine',
+      stage: n === 10 ? 'danylo' : 'banned-word',
     })),
   });
 }
