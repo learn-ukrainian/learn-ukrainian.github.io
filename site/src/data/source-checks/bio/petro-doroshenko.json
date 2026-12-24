@@ -935,6 +935,50 @@
       "of": 1156,
       "text": "1851d955",
       "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 8,
+      "of": 1156,
+      "text": "caae26af",
+      "faults": [
+        {
+          "words": "c27a255d",
+          "kind": "reference",
+          "said": "Смолій, Степанков, с. 615 ⟨https://archive.org/download/petro-doroshenko--politychnyj-portret-2011/Petro%20Doroshenko.pdf#page=618⟩: «народилося троє синів —…",
+          "why": "У виданні «й донька», у цитаті «і донька».",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1156,
+      "text": "c13b79ed",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1156,
+      "text": "c13b79ed",
+      "faults": []
     }
   ],
   "sentences": {
@@ -951,7 +995,7 @@
     "chapters 6": "c7e4ddc5 cb27229f 780ce5db 9b859ffb 914f9246 f12346be 03ffd09f a5d71be1 8375679c 446bd742 8c3af8c2 b016877b 110c0cb4 26333447 b40cb256 e4e97cfc ec790718 6c3f0f41 a80080a2 0ba83638 1ce9e498 a8eb75d8 45f1eb34 603ae50f 57f4fa05 3505661d ec0162e5 e3600fb5 96cde62d dcd45ebe 3a65b6de 9e9f66c5 f8f92ecd 8d61fc0f b980eb3a 218bac16 f34bb115 5f2ded5b d963b5e6 fe932ccd 7ebd7b9e 589c2867 16fb3d5c 5fb55077 1215d4f4 c2d24d95 67137263 affe043a 83e15e05 5e42aad3",
     "chapters 7": "1b257e9b a92417ef e3650920 eded9bbf a87e6c8f b1ef69aa 7c1cd623 7a06f5a2 7f2c72f1 3d896b63 a298c887 1c06b6a0 20f103fb a5a07b57 a716712f e5b7c7e9 add88ea3 c98833f9 b107254d 2bafdd40 5260e11e 760f2bea",
     "chapters 8": "e6296652 8c725f4d 052729d8 777460a0 4f082474 2b2e0e00 b2b91268 4013074c 61ab53c4 43644977 e3ffb22c 38d0b1a3 3d0c0ffb abce5c3a e58f7bd0 9ab3728b a8f50827 1e2212ed f34ffd43 97dd590e d5005405 e89c7c09 3c8d2c05 46a05f1a 27dbebb9 06dee9ee 9c56fe9c 39d61bbb a3cb2676 56d23896 e7e111f3 fb6ba327",
-    "chapters 9": "13e30861 a43b2869 c9ae9d17 7fa52d3a 9ca68dcb c74e5aef 8255afd7 1ac9ff89 8186ac4b 7cdfbdf2 83aa89c5 fefff358 e69a2337 f740cf39 b5ddd5be fac494f9 9b93d146 4107f335 80501c3b e8dd5f88 e34c8a03 d900a1d7 b2cec400 40f50376 c0b59be2 c3690bdb a757c3dc 32da93f2 562bf580 daddfda9 14eb83cb 2aaab460 dee9f096 48ba3f78 18c66421 625ff5cb 06bc1c76 150932a4 6544d38d 613d0e14 c29b77dd 7b49aa43 b1808ed2 b8bd3a39 66bada84 18930182 628e5620 b445b80e 3f3bb00f 6a2352de 1d05d575",
+    "chapters 9": "13e30861 ddf1c61f c9ae9d17 7fa52d3a 9ca68dcb c74e5aef 8255afd7 1ac9ff89 8186ac4b 7cdfbdf2 83aa89c5 fefff358 e69a2337 f740cf39 b5ddd5be fac494f9 9b93d146 4107f335 80501c3b e8dd5f88 e34c8a03 d900a1d7 b2cec400 40f50376 c0b59be2 9fa06dab 8a42a5a7 b0f9bfe2 55545146 f6458e3a 14eb83cb 2aaab460 dee9f096 48ba3f78 18c66421 625ff5cb 06bc1c76 150932a4 6544d38d 613d0e14 c29b77dd 7b49aa43 b1808ed2 b8bd3a39 66bada84 18930182 628e5620 b445b80e 3f3bb00f 6a2352de 1d05d575",
     "chapters 10": "0aeff75f 6835806e 4cbf49b5 76a1e722 c882ccca bdfc03f9 4c0f8d77 20ebc024 5c08cb0f 08966ad9 44a5561e 8d1c5913 1507c30d ce0b4cc2 3837dc72 eb7d703a c53bace8 f4e795ab b0d0033b 213c45d5 53ef3681 1b14b5f4 6ac1ad64 ca5a1482 64af6c24 fdad1cff 0adcef9a 1416189f e1d941aa d3084a85 bfccf311 5eef05eb 22600fca e3888a02 3cdb9e9d 2a1f4932 5275ea9a d8b4577a a8237dee edb5b704 060c0fbf 3acfda1b 546d4559 c07dec2d",
     "chapters 11": "bf35c1fb 1b7a5577 4d261012 2ad7933a fc18fc46 aaa1513e 152e5927 c739efd7 505a8348 ed7dfd86 09d938f4 f5b83f66 a46c8236 1c0603bb b07164f7 450c2d2d 56fd7ddd 9f31ad02 f7deaaaa 95bca035 f661dd9a ee7ce963 af9ed94b 9c49c148 3998d8a0 0e562272 52d5fcd9 2205a2cb 631424fa a521e177 a8cdafc4 bcc01296 0850989f 35585daa 3fe61a29 a964a062 6ebb9bf2 1675843d f21799b9 4a9c8d81 5d1eb3a4 40b05ed6 93072892 58264225 69df6210 a22722a6",
     "chapters 12": "1a175696 77699c3b 812b49fd c2b0d139 d83c775a 535ac420 f985850b 8346c3e0 57acbe70 48354f3f 6f0897fd ab411502 98f7530f 903e7b73 529cea8f af3e700d f539ef07 9ade3de6 e9fbfe87 fc236d37 e24c41fd c2c01f85 9214aaca b7e7e038 58d96afe df9792c2 87fc12de 1bcdc2a9 8139d83a a838d3c5 e177c518 48844fc3 3f9defa9 466bb631 9df9d7a3 41c0cc30 e9329caa 61503572 45445252 bc668e8a 665026c3 924e4141 9ca6b557 200e2ba5 a5f62d4d de4835d5 d307df39 00258e31 f22a900b 0cca8e6d 4ee27e05 f9f37a94 3ea2d2da f5294bff 3bd2af92",
