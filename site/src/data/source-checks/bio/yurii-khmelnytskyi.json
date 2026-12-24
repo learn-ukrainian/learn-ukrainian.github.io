@@ -338,7 +338,7 @@
           "kind": "reference",
           "said": "Савчук, с. 119 ⟨https://irlykhuml.univer.km.ua/server/api/core/bitstreams/3558156b-72eb-4255-be98-b17cbf54c676/content#page=120⟩: «прохав Бога залишить його …",
           "why": "Савчук поставила [676, с. 57], що в бібліографії веде до книжки 1907 року про переговори до Гадяцької угоди. Оповідь є на с. 57 іншої книжки, виданої в Познані 1919 року під № 677 у її бібліографії.",
-          "settled": "kept: The note itself says that Savchuk's reference is probably a slip and names the book of 1919"
+          "settled": "corrected"
         },
         {
           "words": "2cbad38f",
@@ -394,7 +394,7 @@
           "kind": "stronger",
           "said": "Інші причини: підтримка повстання (ЕІУ, «Хмельницький Юрій» ⟨https://history.org.ua/?termin=Khmelnytskyj_Y⟩), нібито причетність до страти Івана Виговського …",
           "why": "ЕІУ прямо називає обвинувачення Юрія. У Крикуна й Кулаковського підметом є Григорій Гуляницький, а Юрій названий співв’язнем.",
-          "settled": "kept: Krykun and Kulakovskyi write that Hulianytskyi was imprisoned together with Yurii for this alleged part; the note says allegedly"
+          "settled": "corrected"
         },
         {
           "words": "80ea59db",
@@ -698,6 +698,54 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 96,
+      "of": 1117,
+      "text": "6d6fc8e7",
+      "faults": [
+        {
+          "words": "b7b82bfe",
+          "kind": "reference",
+          "said": "Гадяцька угода 1658 року — Encyclopedia of Ukraine, «Slobodyshche, Treaty of» ⟨https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CL%5CSlo…",
+          "why": "Посилання відкриває статтю про Слободищенську угоду 1660 року. Окрема стаття про Гадяцьку угоду має назву «Hadiach, Treaty of».",
+          "settled": "corrected"
+        },
+        {
+          "words": "9c9da9ee",
+          "kind": "stronger",
+          "said": "Юрія змусили присягнути й на договір, який 1654 року уклав із царем його батько.",
+          "why": "Яковенко відносить примусову присягу до статей 1659 року. Договір Богдана представили у фальсифікованій редакції.",
+          "settled": "kept: The next sentence says that the text was forged; Yakovenko tells both: the oath under force and the forged articles of 1654"
+        },
+        {
+          "words": "56cd207b",
+          "kind": "reference",
+          "said": "Савчук, с. 119 ⟨https://irlykhuml.univer.km.ua/server/api/core/bitstreams/3558156b-72eb-4255-be98-b17cbf54c676/content#page=120⟩: «прохав Бога залишить його …",
+          "why": "У друці стоїть «залишити». Номер 676 у бібліографії справді веде до краківської книжки 1907 року.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a11c51fe",
+          "kind": "wrong",
+          "said": "Савчук, с. 151 ⟨https://irlykhuml.univer.km.ua/server/api/core/bitstreams/3558156b-72eb-4255-be98-b17cbf54c676/content#page=152⟩: прохання, яке мав передати …",
+          "why": "Відкликання орди було дорученням Носачеві. Опара мав просити припинити грабунки й спрямувати жовнірів та орду на Лівобережжя.",
+          "settled": "corrected"
+        },
+        {
+          "words": "47cd0aa7",
+          "kind": "stronger",
+          "said": "Інші причини: підтримка повстання (ЕІУ, «Хмельницький Юрій» ⟨https://history.org.ua/?termin=Khmelnytskyj_Y⟩), нібито причетність до страти Івана Виговського …",
+          "why": "Мицик фіксує звинувачення в підтримці повстання. Саму підтримку він не встановлює.",
+          "settled": "corrected"
+        }
+      ]
     }
   ],
   "sentences": {
@@ -705,15 +753,15 @@
     "title": "22d9e44c",
     "role": "fc3790aa",
     "period": "dc1cc3e7",
-    "opening": "bc6157e0 32b46e85",
-    "chapters 1": "9216705c e7b1a36b 3e52bb81 54b62060 afc78731 39abbeb5 fdbf0195 450093a4 c830f6a2 0cedd3ee eec73e73 a91db28a d87f0bbf 43461b91 ea813950 b6d8e48a 81389200 1a2fa47a b3a08029 b67be12a e352fa23 d562c732 c521020a be5dbf51 22da6aeb 00a8fc70 ba2562fe 6c31a632 3063d5ab",
-    "chapters 2": "a4e10ba1 6e159872 8be6ebc5 ff769135 f594f71a 33c6c197 b386a966 c82ce027 83e7d2a6 4f737307 a2f785b9 0f29d30a c6d5b699 dd27d926 5afdae3c 4235a6b3 6dff6f0f aab69073 bcd5d0c9 71d91d40 5fe04ae4 66d3a9c1 34811c6a 889cf37c 80c91473 47ef33a7 bafdd114 09e3e179 a930fa3f 0310f191 9dedaea1 66e864fc 8a1b2ac3 21d2831e 0b6d0201 f77afcd4 514798fc 38912957 e95007ea 66ffbae5 7d2602e4 de8cc34c 8ce396ce af600574 4f7a533f 35d8dfa8 be04968e 7b4d7c22 93e39b08 66fbbbd9 832b4775 75ead57e 22bc96cd 721235d2",
-    "chapters 3": "d7283dd4 401ceda1 de3ff2df 09c206f4 2c7b534c 26fb7a4a 2061978d 15f28b19 876d9482 0df25482 dc9d51cc 634b3283 40bd32c3 ad817da8 ca13e269 bf44eb5a b09d735a 549b3923 b8e07207 8bbf7c0d 027161b8 b19cc217 af2da1a4 06439cc9 b883a325 317bf4bc 37047624 7b11b96f 3e263e02 941375db 3a177997 5eceba7d fade7162 8be10b02 9be96fe4 9b4a75e7 58f128eb 362490b8 adb98c6e 4bdd4734 18e0171a 2c6a9a50 19753252 c4bcb507 fc7d0473 2decada6 5df678f4 396397ca",
-    "chapters 4": "ef4d869f c69eb4cd 5371f47d 834e5852 6b3b903c f565152d 97611fe4 82d5e020 fcdf5631 547dd03d 373f9ae8 c5a56550 b2a6941a 32344d7a 5c1f32da 52a8c63f 312c1f3e 3950ebc8 1a358b0c e30f9bf8 fb5c8e0f c2ea8362",
-    "chapters 5": "c44ee264 f50ce2fe 59fe2a9a 60a70a0f d12ecf5c bee7eba2 596e02e3 c208da88 3c8e90d5 a015636e c9928f43 e0cc4129 15114bfe 97644bb1 2feeee4e c9e9b21d d833084d 025dd310 cbe775ec 9541004e d31970a4 1c187fba 47c97fe9 fa1f4e67 b4bb7f74 18581c7e 574821c9 f883e9a3 2c94229b 9232bdbf 6ced80ca 379a37bc e3c09c85 f38e7f29 b30cfd9f 89f3ef89 5d0b6a00 48e4e49a 8fd4c2b9 d635d065",
-    "chapters 6": "c7e4ddc5 6ae31a87 4010765a 586a35b3 f9a78ffe ae0c54ce 11d05c28 d91e8fa8 c8636f56 c619d431 23ce33cf 25095df5 f08a5e5a 967c2b3c b41eebc9 a998411a 67d067e9 39c90df8 5d71ed23 cd12420a 17ad3d7b 283d80ab 87d93745 13e45eb1 d7fbf782 735b6fcc a70890d1 e15c9b1e 67de11c5 8f473472 a9316b9c 5bc363e8 16aeacac f0fa0200 c78b1b7e 80704066 7d11639a 7b7e507e 0ecb1a97 681961d1 da44132c 32188753",
-    "chapters 7": "1b257e9b 6832b8a6 e46ad661 146e7d6b 6f454a35 862975be cef86976 024170dc bc0b60e9 a792d665 6a84fb84 871c35ec 92d39052 65ae9e9b a9bef68e 2c64e530 32b30a44 76458f49 d61f63e3 b81b87d0 ac29627f 67f2acd4 35cdba57 dfdad1d0 696bcf4b 68b7701f 72aad60e f4d7eb1a b7836e00 f4788085 d021e4dd 4032c394 6f08fa3d c4d4175b 8849aa8a",
-    "chapters 8": "e6296652 ac93b838 69204ee0 e99f26a5 02c8fa33 585eed43 319089e2 6cd092f3 5446b6d0 3e2f3a5f df8a0ae2 8f7a3de5 78e984c3 e9268a5b 449cf596 d2bec720 e2228619 2e724ee0 abc0b93e 93363c99 6ef7f446 32ce71d2 319d5b2a f8cccc9f 380805b4 2ddb1bf2 36993dda b951301e 9ad98df5 648ddc99 527fe6f5 94d29143 650509c2 181bc84a 2c0fe505 2dc01fbd 346e8664 1d6c9e65 68140062 054ca2fa 369f9b69 7a43ec0d",
+    "opening": "6c8fdcd5 bc6157e0 f860aafa 54c132a5 32b46e85",
+    "chapters 1": "9216705c 66cb0499 e7b1a36b 3e52bb81 54b62060 afc78731 39abbeb5 fdbf0195 450093a4 c830f6a2 0cedd3ee eec73e73 a91db28a d87f0bbf 71e1bb57 1f683c87 965a33d3 43461b91 ea813950 b6d8e48a 81389200 1a2fa47a b3a08029 b67be12a e352fa23 d562c732 c521020a be5dbf51 22da6aeb 00a8fc70 ba2562fe 6c31a632 e84213bf f062c9af 3063d5ab 9063e714",
+    "chapters 2": "a4e10ba1 181e1fd5 6e159872 8be6ebc5 ff769135 f594f71a 33c6c197 b386a966 c82ce027 83e7d2a6 4f737307 a2f785b9 0f29d30a c6d5b699 dd27d926 5afdae3c 4235a6b3 6dff6f0f aab69073 bcd5d0c9 8542fdc0 fa1c1936 71d91d40 5fe04ae4 61b0f8e1 bc035dec d122d702 4b360672 b42155c5 66d3a9c1 34811c6a 889cf37c 80c91473 47ef33a7 bafdd114 09e3e179 a930fa3f 0310f191 9dedaea1 66e864fc 8a1b2ac3 21d2831e 0b6d0201 f77afcd4 514798fc 38912957 e95007ea 66ffbae5 7d2602e4 de8cc34c 8ce396ce af600574 4f7a533f 35d8dfa8 be04968e 7b4d7c22 93e39b08 66fbbbd9 832b4775 75ead57e 22bc96cd 517091c5 551153bf 721235d2",
+    "chapters 3": "d7283dd4 66dfbc90 c674cfe2 34297d73 7942f17d d4544964 7ca23722 7dbfc3df 22413f96 401ceda1 919c0c3f 1f982f5b de3ff2df 09c206f4 2c7b534c e9e15c54 8b90295c 5729e43f 26fb7a4a 2061978d f46afce6 d948b487 15f28b19 876d9482 0df25482 dc9d51cc 634b3283 40bd32c3 ad817da8 2f55dbfc 54570519 ca13e269 6a7aa1fa 9c98851e bf44eb5a b09d735a 549b3923 b8e07207 8bbf7c0d 027161b8 b19cc217 af2da1a4 b74574d4 eb428c34 a2dd4e3f 10d0639f cf4318be 5e09c7d4 06439cc9 b883a325 317bf4bc 37047624 7b11b96f 3e263e02 941375db 3a177997 5eceba7d fade7162 c3708f5d 2cfa519d 18b7a655 8af1cfc0 ec766bce 6af9f2d8 8be10b02 9be96fe4 9b4a75e7 58f128eb 362490b8 adb98c6e 4bdd4734 18e0171a 2c6a9a50 19753252 c4bcb507 fc7d0473 2decada6 5df678f4 396397ca",
+    "chapters 4": "ef4d869f c69eb4cd 5371f47d 834e5852 6b3b903c f565152d dcfc907b 97611fe4 82d5e020 fcdf5631 547dd03d 373f9ae8 c5a56550 b2a6941a 32344d7a 5c1f32da 52a8c63f 312c1f3e 3950ebc8 1a358b0c e30f9bf8 fb5c8e0f c2ea8362",
+    "chapters 5": "c44ee264 f840b39d f50ce2fe 59fe2a9a 60a70a0f d12ecf5c bee7eba2 596e02e3 c208da88 3c8e90d5 c8033fa3 c91a2319 efac8809 d5377436 de4ca947 c9c33ff8 a015636e c9928f43 e0cc4129 15114bfe 97644bb1 2feeee4e c9e9b21d d833084d 025dd310 cbe775ec 9541004e 39d8dfda d31970a4 1c187fba d33d47b4 a4c4c57d 8b17369d a6e37835 47c97fe9 fa1f4e67 b4bb7f74 18581c7e 574821c9 f883e9a3 2c94229b 0df98406 a6023ffc bc038b09 45108d80 28c358d7 9232bdbf e674c048 e480ba85 6ced80ca 96bbd9b1 582077a1 3455e484 379a37bc e3c09c85 f38e7f29 b30cfd9f 89f3ef89 5d0b6a00 48e4e49a 8fd4c2b9 d635d065",
+    "chapters 6": "c7e4ddc5 ca324b4d 6ae31a87 4010765a 586a35b3 f9a78ffe ae0c54ce 11d05c28 d91e8fa8 c8636f56 c619d431 23ce33cf 25095df5 f08a5e5a afdcbbbd 967c2b3c b41eebc9 a998411a 67d067e9 39c90df8 5d71ed23 cd12420a 17ad3d7b 283d80ab 87d93745 13e45eb1 d7fbf782 735b6fcc a70890d1 e15c9b1e 67de11c5 8f473472 a9316b9c 5bc363e8 16aeacac f0fa0200 c78b1b7e 80704066 7d11639a 7b7e507e 0ecb1a97 681961d1 da44132c 32188753",
+    "chapters 7": "1b257e9b 47ec052a 6832b8a6 e46ad661 146e7d6b 6f454a35 862975be cef86976 024170dc bc0b60e9 a792d665 6a84fb84 c1aed55c 5741efad 6881b935 871c35ec 92d39052 65ae9e9b a9bef68e 2c64e530 32b30a44 76458f49 e048c755 4f6042bb d61f63e3 b81b87d0 01b4e67f 7ddf63e7 ac29627f 67f2acd4 35cdba57 dfdad1d0 696bcf4b 68b7701f 72aad60e f4d7eb1a b7836e00 f4788085 d021e4dd 4032c394 6f08fa3d c4d4175b 8849aa8a",
+    "chapters 8": "e6296652 e14ce134 ac93b838 69204ee0 e99f26a5 02c8fa33 585eed43 319089e2 6cd092f3 5446b6d0 3e2f3a5f df8a0ae2 8f7a3de5 78e984c3 e9268a5b 449cf596 d2bec720 e2228619 2e724ee0 abc0b93e 93363c99 6ef7f446 32ce71d2 319d5b2a f8cccc9f 380805b4 2ddb1bf2 67c719f7 2fa7ffd3 30e8ead5 36993dda b951301e 9ad98df5 648ddc99 527fe6f5 94d29143 650509c2 181bc84a 2c0fe505 2dc01fbd 4521d89e 13486d66 1c64c57c 346e8664 1d6c9e65 68140062 054ca2fa 369f9b69 7a43ec0d",
     "chapters 9": "13e30861 8c334981 41aeacba 5b5d0ae5 d2356c12 259573eb 77920738 6f0cca31 129f978f d36af528 5b78c938 4490f6ab 6c2afd73 dd857425 69269422 0b98890d 68f62e4d c103a033 d2c5d366 e5a6364a 84bd3a7f d941aa13 4fd5ad32 76ea0911 e9c23c1c b85293f9 563697b9 289669b5 514b9eb4 a2bedf18 019d56ba 71094b2a 4b81764f 944b63b5 cbe80dc1 cff41ead 9edccc2a 3e4b08a2 f2d1af2c a064267c 20bfcba3 30e7eb30 d60d4a3d 86ebe495 8590f729 6790f0eb d2efac63",
     "chapters 10": "0aeff75f 0c03c486 57f6e8b0 42c6dddd 9ec53ec5 935b3748 df0d5dcc ccf56096 163170ab b2d7e4e6 7a4e5cef e354a054 b0e4d61f cb012de4 d8acb40e e1474a0b e127dc9f c0808f9f da258e2a 4148e092 e6b552c2 6fc75bbf 4f5faa5e 9417cac4 2b44ed70 f7c31bb1 fbcc645f c8df7b8d e833122b ff6d122b 2094de02 a303e614 bd259ac7 3f5f82bb 77694466 5f7a768b 9fdb4930 33af9bf2",
     "chapters 11": "bf35c1fb 71c077dc 2b77f96b 4d867e94 16805865 d710afe1 b6da9141 af4bacc3 efbefff7 ffa929dd e947af15 94eb8759 b2b7006c aa75b561 436d9c64 fd895277 69427cab 9741ab20 7c351b9c 2c571387 81d5d70d 6a420abf 7d3f158d 042ad698 c1eac141 7faf2059 d69e8419 e0c0125e fe423c09 8917642f 0454aeb1 33c0c93f b33e594b 054cdda8 cf494c3a e0156b06",
