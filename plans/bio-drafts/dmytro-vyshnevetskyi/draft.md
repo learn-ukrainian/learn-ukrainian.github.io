@@ -334,7 +334,7 @@
 
 [^27]: † Сергійчук, с. 87–89. Московський літопис, переклад Сергійчука: «щоб його государ пожалував, і звелів собі служити, а від короля з Литви від’їхав…» Город — тут укріплене місце. За кілька місяців князь проситиме допомоги для цього самого замку в короля.
 
-[^28]: † Винар, № 11, с. 88. Лист зберігся в польському перекладі: «na Ukrainie waszey nieiaki kniasz Dimitrasz, niespokoyny zdrayca». Українською слова «неспокійний зрадник» перекладено для цієї сторінки.
+[^28]: † Винар, № 11, с. 88. Лист зберігся в польському перекладі: «na Ukrainie waszey nieiaki kniasz Dimitrasz, niespokoyny zdrayca». Слова «неспокійний зрадник» — переклад із польської.
 
 [^29]: † Сергійчук, с. 89; Грушевський, с. 129. «Він сам, чи може його козаки напали знову на Іслам-Кермен». Покрова — 1 жовтня за тодішнім календарем.
 
@@ -388,7 +388,7 @@
 
 [^54]: † Лемерсьє-Келькеже, с. 276; Сергійчук, с. 111. Турків попередили або московські гінці, або розвідники хана. Дослідниця припускає і те, і те. Кафа — теперішня Феодосія.
 
-[^55]: † Charrière, с. 632, 651. Французькою: «Dimitry, bon et vaillant capitaine fuitif de ceste Porte et rebelle»; «desquelz s’est faict chef le cappitaine Dimitrasco». Що це Вишневецький, вважають історики, зокрема Винар і Сергійчук. Українською листи перекладено для цієї сторінки.
+[^55]: † Charrière, с. 632, 651. Французькою: «Dimitry, bon et vaillant capitaine fuitif de ceste Porte et rebelle»; «desquelz s’est faict chef le cappitaine Dimitrasco». Що це Вишневецький, вважають історики, зокрема Винар і Сергійчук. У розповіді слова з листів — переклад із французької.
 
 [^56]: Ковбаса, с. 62; Винар, № 11, с. 92; Грушевський, с. 134–135. У листі короля до Михайла Вишневецького: «через писанье властное руки брата твоего князя Дмитра». В охоронному листі: «можетъ онъ добровольно въ панствахъ нашихъ жить».
 
@@ -428,7 +428,7 @@
 
 [^74]: † Грушевський, с. 136. «Покалїчивши їх на наругу — сам різав їм носи і уха, а Вишневецького з одним подільським шляхтичем Пясецким відіслав до Царгороду».
 
-[^75]: † Charrière, с. 741. «Au reste, le pauvre Dimitrasco, avec sa compagnie, doibt arriver aujourd’huy icy ou bien demain matin. Je croy qu’on luy fera quelque mauvais tour». Українською перекладено для цієї сторінки. Дата стоїть на початку листа, на с. 738.
+[^75]: † Charrière, с. 741. «Au reste, le pauvre Dimitrasco, avec sa compagnie, doibt arriver aujourd’huy icy ou bien demain matin. Je croy qu’on luy fera quelque mauvais tour». У розповіді — переклад із французької. Дата стоїть на початку листа, на с. 738.
 
 [^76]: † Charrière, с. 742. «Le pauvre Dimitrasco ne fut plus tost icy arrivé que le G. S. le fit engaucher avec un aultre grand baron de Poulongne nommé Pisonisqui, qui offroit pour sa vie au bassa vingt mil ducatz».
 
