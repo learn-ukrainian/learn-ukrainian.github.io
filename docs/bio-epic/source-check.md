@@ -21,7 +21,7 @@ Run the commands from `site/`. `<page>` is `bio/<slug>` or `hist/<slug>`.
    - The checker is right: correct the sentence, and the same fact in every other place (story, note, card,
      timeline, map, family, exercises, news).
    - The checker is mistaken: `npm run source:record -- <page> --keep <fault>="what the source says"`.
-     Every fault has its own number, sentence and check, like `1a2b3c4d/2`.
+     Every fault has its own number, like `2.5`: the fifth fault of the second check. CI prints it.
 5. **Have the corrected sentences compared.** `source:order` now prints only those; one checker who did not
    write the correction is enough. Record the answer in the same way. A corrected fault settles itself.
 6. When the command answers `may be public`, set `published` and commit the record with the page.
@@ -33,24 +33,25 @@ If the text did change before you recorded an answer, name the commit that both 
 CI names the sentences. Only they need comparing: steps 1, 3 and 5 with one checker. A picture size, a position on a
 map, a stress mark or the new number of a paragraph or note needs nothing, nor does a sentence that you take out.
 Another date in the timeline asks for its whole row, and another address of a source for the sentence that links to
-it. What stands in another place than before counts as changed: two notes, labels, captions or paragraphs that
-changed places are compared again, because beside other words they say something else.
+it. A note, label, title, caption or stop on the map counts together with the passage, picture or view it stands
+beside: when it gets another one, it is compared again, because there it says something else. So are the sentences
+of a paragraph that changed their order. A whole paragraph that moves needs nothing.
 
 `npm run source:status` shows what is open on all public pages.
 
 ## What the record proves, and what it does not
 
 The record is `site/src/data/source-checks/<page>.json`: who wrote, who checked, when, how many sentences, each
-fault and how it was settled, and a short fingerprint of every compared sentence in the order of the page.
+fault and how it was settled, and a short fingerprint of every compared sentence with what it stands beside.
 
-- CI proves that no sentence was added, changed or moved after the comparison, that nobody checked their own text,
+- CI proves that no sentence was added, changed or put beside other words after the comparison, that nobody checked their own text,
   that two companies read the whole page and that no named fault is open.
 - CI does **not** prove that a statement is true, that the checker really opened the source, or that the names
   in the record are right. A person or model with write access can fill in a false record. The reviewer
   of the pull request asks for the answer files and opens a few of the passages.
 - Not covered: whether a point stands in the right place on a map, whether a picture shows what
-  its caption says beyond the words of its source, another picture file under the same words, a sentence whose
-  neighbour was taken out, and whether something important is missing.
+  its caption says beyond the words of its source, a sentence whose neighbour was taken out, paragraphs or list
+  items that changed their order, and whether something important is missing.
 
 The 35 pages that were public by the morning of 2026-12-24 need one whole reading, later pages two. Until its
 record is there, such an older page stands in `waiting.json`. That list only gets shorter.

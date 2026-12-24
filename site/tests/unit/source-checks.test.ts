@@ -61,17 +61,30 @@ const page = {
   ],
   sources: [
     { id: 'ev1', title: 'Примітки', body: ['<p id="e4"><strong>4. Хроніка.</strong></p>'] },
-    { id: 'ev2', title: 'Джерела', body: ['<p><strong>961.</strong> Лев Диякон.</p>'] },
+    {
+      id: 'ev2',
+      title: 'Джерела',
+      body: ['<p><strong>961.</strong> Лев Диякон. Він писав про князя.</p>'],
+    },
   ],
-  stops: [{ paragraph: 1, pin: 0, town: 'Канів', date: '1527', map: 0, approx: false }],
-  views: [{ name: 'all', label: 'Уся карта', box: [0, 0, 9, 9] }],
+  stops: [
+    { paragraph: 1, pin: 0, town: 'Канів', date: '1527', map: 0, approx: false },
+    { paragraph: 2, pin: 1, town: 'Черкаси', date: '1531', map: 0, approx: false },
+  ],
+  views: [
+    { name: 'all', label: 'Уся карта', box: [0, 0, 9, 9] },
+    { name: 'north', label: 'Північ', box: [0, 0, 3, 3] },
+  ],
   years: [
     { paragraph: 1, date: '1528', event: 'Гонець у Черкасах.', link: 'Поводи ↗' },
     { paragraph: 2, date: '1549', event: 'Мапа готова.', link: 'Мапа ↗' },
   ],
   table: { head: ['Просили', 'Дістали'], rows: [['Мир', 'Війну']] },
   maps: ['<svg viewBox="0 0 9 9"><path d="M1,1"/><text x="1">Черкаси</text></svg>'],
-  pictures: [{ file: 'karta', width: 640, height: 320, alt: 'Карта', caption: 'Мапа 1549 року' }],
+  pictures: [
+    { file: 'karta', width: 640, height: 320, alt: 'Карта', caption: 'Мапа 1549 року' },
+    { file: 'zamok', width: 640, height: 320, alt: 'Замок', caption: 'Черкаський замок' },
+  ],
 };
 const changed = (from: string, to: string) => {
   const text = JSON.stringify(page);
@@ -99,7 +112,6 @@ describe('the record', () => {
     ['восени', 'навесні', 'Це було 1528 р. навесні.'],
     ['с. 190', 'с. 191', 'Лист короля, с. 191'],
     ['example.org/a', 'example.org/b', 'example.org/b'],
-    ['"date":"1528"', '"date":"1529"', '1529: Гонець у Черкасах.'],
     ['>Черкаси<', '>Канів<', 'Канів'],
     ['Поводи ↗', 'Черкаси ↗', 'Черкаси'],
     ['Поводи ↗', 'Мапа ↗', 'years 1 link: Мапа'],
@@ -119,7 +131,6 @@ describe('the record', () => {
     ['"width":640', '"width":320'],
     ['M1,1', 'M2,2'],
     ['гонець', 'гоне\u0301ць'],
-    ['"n":1', '"n":2'],
     ['<strong>1. ', '<strong>7. '],
     ['"box":[0,0', '"box":[1,1'],
   ])('asks for nothing after %s → %s', (from, to) => {
@@ -130,28 +141,61 @@ describe('the record', () => {
     const text = JSON.stringify(page).replace('"evidenceRefs":["4"]', '"evidenceRefs":["5"]');
     const moved = JSON.parse(text.replace('id=\\"e4\\"><strong>4.', 'id=\\"e5\\"><strong>5.'));
     expect(JSON.stringify(moved)).toContain('<strong>5. Хроніка');
+    moved.chapters[0].paragraphs[0].n = moved.stops[0].paragraph = 7;
     expect(problems('bio/x', moved, compared)).toEqual([]);
   });
 
-  it('asks again for notes and sentences that changed places, also when they begin alike', () => {
-    const alike = structuredClone(page) as typeof page;
-    const [one, two, three] = alike.chapters[0].paragraphs;
-    one.evidence = '<strong>1. Лист короля.</strong> Про гінця: с. 190.';
-    two.evidence = '<strong>2. Лист короля.</strong> Про хана: с. 57.';
-    const answers = [...new Set(readerText(alike).map(({ id }) => id))].map((id) => ({
-      id,
-      ...ok,
-    }));
-    const both = check(check(undefined, sol, { page: alike, answers }), neon, {
-      page: alike,
+  it('asks for the note and the label again when their passage says something new', () => {
+    const [found] = problems('bio/x', changed('"date":"1528"', '"date":"1529"'), compared);
+    expect(found).toContain('years 1 event: 1529: Гонець у Черкасах.');
+    expect(found).toContain('years 1 link: Поводи');
+    expect(found).toContain('2 sentence(s)');
+  });
+
+  // Two texts change places. All that now stands beside something else is asked again, in full, and
+  // answering it is enough.
+  const swap = (path: (page: any) => [any, any, string[]]) => {
+    const moved = structuredClone(page) as any;
+    const [one, two, names] = path(moved);
+    for (const name of names) [one[name], two[name]] = [two[name], one[name]];
+    return moved;
+  };
+  it.each([
+    ['two notes', (p: any) => [...p.chapters[0].paragraphs.slice(0, 2), ['evidence']], 2],
+    ['two links of the timeline', (p: any) => [...p.years, ['link']], 2],
+    ['two buttons of a map', (p: any) => [...p.views, ['label']], 2],
+    ['two captions', (p: any) => [...p.pictures, ['caption']], 2],
+    ['two pictures', (p: any) => [...p.pictures, ['file']], 4],
+    ['two stops of the journey', (p: any) => [...p.stops, ['paragraph']], 2],
+    ['two titles', (p: any) => [...p.sources, ['title']], 2],
+  ])('asks again for %s that changed places', (_, path, count) => {
+    const moved = swap(path as any);
+    const answers = (text: string) =>
+      [...text.matchAll(/^- \[([0-9a-f]{8})\]/gm)].map(([, id]) => ({ ...ok, id }));
+    const asked = answers(order('bio/x', moved, compared, 'RULES'));
+    expect(asked).toHaveLength(count);
+    const again = check(compared, sol, { page: moved, answers: asked });
+    expect(problems('bio/x', moved, again)).toEqual([]);
+    // The same when the first answers are recorded after the exchange.
+    const late = check(undefined, sol, { page: moved, checkedPage: page });
+    expect(answers(order('bio/x', moved, late, 'RULES'))).toEqual(asked);
+  });
+
+  it('asks for a paragraph whose sentences changed places, and not for a paragraph that moved', () => {
+    const turned = changed('Це було 1528 р. восени.', 'Це було 1528 р. восени. Хан мовчав.');
+    const answers = readerText(turned).map(({ id }) => ({ ...ok, id }));
+    const both = check(check(undefined, sol, { page: turned, answers }), neon, {
+      page: turned,
       answers,
     });
-    expect(problems('bio/x', alike, both)).toEqual([]);
-    [one.evidence, two.evidence] = [two.evidence, one.evidence];
-    expect(problems('bio/x', alike, both).join()).toContain('Про хана');
-    [one.evidence, two.evidence] = [two.evidence, one.evidence];
-    [two.text, three.text] = [three.text, two.text];
-    expect(problems('bio/x', alike, both).join()).toContain('Хан чекав');
+    const text = JSON.stringify(turned).replace(
+      'Це було 1528 р. восени. Хан мовчав.',
+      'Хан мовчав. Це було 1528 р. восени.',
+    );
+    expect(problems('bio/x', JSON.parse(text), both).join()).toContain('3 sentence(s)');
+    const [one, two, three] = turned.chapters[0].paragraphs;
+    turned.chapters[0].paragraphs = [two, one, three];
+    expect(problems('bio/x', turned, both).join()).toBe('');
   });
 
   it('takes the answer for a sentence that moved', () => {
@@ -195,12 +239,12 @@ describe('the record', () => {
       answers: all({ [id]: { ...ok, verdict, why: verdict } }),
     });
     const both = check(check(undefined, sol, named('reference')), neon, named('wrong'));
-    const one = check(both, sol, { answers: [], keep: { [`${id}/1`]: 'сторінка правильна' } });
-    expect(problems('bio/x', page, one).join()).toContain(`[${id}/2] wrong`);
+    const one = check(both, sol, { answers: [], keep: { ['1.1']: 'сторінка правильна' } });
+    expect(problems('bio/x', page, one).join()).toContain('fault 2.1 is not settled');
     expect(() => check(both, sol, { answers: [], keep: { [id]: 'усе гаразд' } })).toThrow(
       'No open',
     );
-    const two = check(one, sol, { answers: [], keep: { [`${id}/2`]: 'лист каже це' } });
+    const two = check(one, sol, { answers: [], keep: { ['2.1']: 'лист каже це' } });
     expect(problems('bio/x', page, two)).toEqual([]);
   });
 
@@ -209,7 +253,7 @@ describe('the record', () => {
     const fault = { ...ok, verdict: 'wrong', why: 'У листі зима' };
     const open = check(compared, sol, { answers: all({ [id]: fault }) });
     expect(problems('bio/x', page, open).join()).toContain('not settled');
-    const kept = check(open, sol, { answers: [], keep: { [`${id}/3`]: 'У листі осінь' } });
+    const kept = check(open, sol, { answers: [], keep: { ['3.1']: 'У листі осінь' } });
     expect(problems('bio/x', page, kept)).toEqual([]);
 
     const corrected = changed('восени', 'взимку');
@@ -231,7 +275,17 @@ describe('the record', () => {
     const twice = (verdict: string) => () =>
       check(undefined, sol, { answers: [...all(), { ...ok, id, verdict, why: 'x' }] });
     expect(twice('ok')).not.toThrow();
-    expect(twice('wrong')).toThrow('two different answers');
+    const both = check(undefined, sol, {
+      answers: [
+        ...all(),
+        { ...ok, id, verdict: 'reference', why: 'сторінка' },
+        { ...ok, id, verdict: 'reference', why: 'автор' },
+      ],
+    });
+    // One sentence in two places can have two faults of one kind. Each is settled on its own.
+    expect(both.checks[0].faults).toHaveLength(2);
+    const one = check(both, sol, { answers: [], keep: { '1.2': 'автор правильний' } });
+    expect(problems('bio/x', page, one).join()).toContain('fault 1.1 is not settled');
   });
 
   it('orders only the sentences that nobody compared', () => {

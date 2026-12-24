@@ -32,6 +32,10 @@ const NOT_READ = new Set(
 // These name the row they stand in: a year, a place, a relative, a word of the dictionary. They
 // are read together with every sentence of the row, so another date asks for the whole row.
 const ROW = ['date', 'town', 'name', 'word'];
+// These say something only beside their passage, and a caption only beside its picture. They are
+// remembered together with it: who gets another passage or picture is compared again.
+const BESIDE = /^(?:evidence|(?:notes|at|link|label|title|source)$)/;
+const OWNER = ['file', 'swatch'];
 const BLOCK_END = /<\/(?:p|li|ul|ol|h\d|div|summary|details|blockquote|tr|figcaption)>|<br\s*\/?>/g;
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
@@ -79,10 +83,14 @@ const unnumbered = (html) =>
 const unnumberedNote = (html) => html.replace(/^((?:<[^>]+>)*)\d+\p{L}?\.\s/u, '$1');
 const first = (html) => sentences(words(html)[0] ?? '')[0] ?? '';
 
+const idsOf = (lines) => lines.map(({ id }) => id);
 const fingerprint = (text) => createHash('sha256').update(text).digest('hex').slice(0, 8);
 
-/** Every sentence of a page in reading order: `{ id, place, text }`. */
-export function readerText(page) {
+/**
+ * The texts of a page in reading order. Each is `{ owner, lines }`: the sentences of one paragraph,
+ * note, label or caption, and the fingerprints of what it stands beside.
+ */
+function passages(page) {
   const found = [];
   // The notes that paragraphs name by number. The number itself is layout.
   const texts = new Map(
@@ -101,31 +109,45 @@ export function readerText(page) {
     const start = first(note);
     return openings.filter((one) => one === start).length > 1 ? words(note).join(' ') : start;
   };
-  const add = (place, text) => found.push({ id: fingerprint(text), place, text });
+  // A stop of the journey names its paragraph by number.
+  const numbered = new Map();
+  const paragraph = (n) => numbered.get(n) ?? numbered.set(n, []).get(n);
+  // `at` says where a text stands: its place, the kind of field, what it is beside, and the lists
+  // that collect the fingerprints of the passages it is part of.
+  const add = ({ place, kind, owner = [], within }, ...texts) => {
+    if (!texts.length) return;
+    const lines = texts.map((text) => ({ id: fingerprint(kind + ' ' + text), place, text }));
+    found.push({ kind, owner, lines });
+    for (const passage of within) passage.push(...idsOf(lines));
+  };
   // `row` stands before every sentence.
-  const lines = (place, html, row = '') => {
+  const say = (at, html, row = '') => {
     if (html.startsWith('<svg')) {
       const names = lettering(html);
-      if (names.length) add(place, 'Написи на карті: ' + [...new Set(names)].join(', '));
-      return;
-    }
-    for (const line of words(unnumbered(html)))
-      for (const sentence of sentences(line)) add(place, row + sentence);
+      if (names.length) add(at, 'Написи на карті: ' + [...new Set(names)].join(', '));
+    } else
+      add(
+        at,
+        ...words(unnumbered(html))
+          .flatMap(sentences)
+          .map((sentence) => row + sentence),
+      );
   };
   const joined = (parts) => parts.map((part) => part.label ?? part).join('');
-  const walk = (value, place, key) => {
-    if (typeof value === 'string') lines(place, value);
+  const walk = (value, at, key) => {
+    if (typeof value === 'string') say(at, value);
     else if (Array.isArray(value)) {
-      if ((key === 'text' || key === 'sentence') && value.length) lines(place, joined(value));
-      else if (key === 'evidenceRefs') add(place, 'примітки: ' + value.map(named).join(' | '));
-      else if (key === 'views')
-        value.forEach(({ label }) => label && add(place, 'Частина карти: ' + label));
-      else if (key === 'cells') add(place, value.flatMap(words).join(' | '));
+      if ((key === 'text' || key === 'sentence') && value.length) say(at, joined(value));
+      else if (key === 'evidenceRefs') add(at, 'примітки: ' + value.map(named).join(' | '));
+      else if (key === 'views' || key === 'nav')
+        for (const { label, name, to } of value)
+          add({ ...at, owner: [fingerprint(name ?? to)] }, `Напис на кнопці: ${label}`);
+      else if (/^(?:cells|heads?)$/.test(key)) add(at, value.flatMap(words).join(' | '));
       else
         value.forEach((item, i) =>
           walk(
             item,
-            place + ' ' + (item?.n ?? i + 1),
+            { ...at, place: at.place + ' ' + (item?.n ?? i + 1) },
             key === 'rows' && Array.isArray(item) ? 'cells' : '',
           ),
         );
@@ -139,28 +161,45 @@ export function readerText(page) {
       );
       if (typeof value.word === 'string' && rest.length) {
         // A word of the dictionary with its meaning and source is one statement.
-        add(place, row + ': ' + rest.flatMap(([, item]) => words(item)).join(' '));
+        add(at, row + ': ' + rest.flatMap(([, item]) => words(item)).join(' '));
         return;
       }
       const before = found.length;
+      const passage = typeof value.n === 'number' ? paragraph(value.n) : [];
+      const thing = OWNER.map((name) => value[name]).find((name) => typeof name === 'string');
       for (const [name, item] of rest) {
         const inside =
           Array.isArray(value.paragraphs) || name === 'text' || name.startsWith('evidence');
-        const next = !place ? name : inside ? place : place + ' ' + name;
+        const beside = at.place && BESIDE.test(name);
+        const next = {
+          place: !at.place ? name : inside ? at.place : at.place + ' ' + name,
+          kind: at.kind + ' ' + name,
+          owner: thing ? [fingerprint(thing)] : (at.owner ?? (beside ? passage : undefined)),
+          within: beside ? [] : [...at.within, passage],
+        };
         if (typeof item === 'string')
-          lines(
+          say(
             next,
             name.startsWith('evidence') ? unnumberedNote(item) : item,
             row && name !== 'link' ? row + ': ' : '',
           );
         else walk(item, next, name);
       }
-      if (row && found.length === before) add(place, row);
+      if (row && found.length === before)
+        add(value.paragraph ? { ...at, owner: paragraph(value.paragraph) } : at, row);
     }
   };
-  walk(page, '', '');
-  return found;
+  walk(page, { place: '', kind: '', within: [] }, '');
+  // Three sentences are enough to know a passage again. A note is known by what it stands beside as
+  // a note, and a title as a title.
+  return found.map(({ kind, owner, lines }) => ({
+    owner: [...new Set(owner)].slice(0, 3).map((id) => fingerprint(kind + ' ' + id)),
+    lines,
+  }));
 }
+
+/** Every sentence of a page in reading order: `{ id, place, text }`. */
+export const readerText = (page) => passages(page).flatMap(({ lines }) => lines);
 
 // ---------------------------------------------------------------- what is still open
 
@@ -191,44 +230,47 @@ export function modelName(typed) {
 }
 const short = (text) => (text.length > 160 ? text.slice(0, 157) + '…' : text);
 const kept = (fault) => /^kept: \S/.test(fault.settled ?? '');
-const idsOf = (text) => text.map(({ id }) => id);
+// In a record a passage is `owner|sentences`, or only its sentences, with a semicolon after each.
+const written = ({ owner, lines }) =>
+  (owner.length ? owner.join(' ') + '|' : '') + idsOf(lines).join(' ');
+const partOf = ({ lines: [{ place }] }) => place.match(/^(?:chapters|sections) \d+|^\w+/)[0];
 const compared = (record) =>
-  Object.values(record?.sentences ?? {}).flatMap((ids) => ids.split(' '));
+  Object.values(record?.sentences ?? {})
+    .flatMap((part) => part.split('; '))
+    .map((passage) => {
+      const [ids, owner] = passage.split('|').reverse();
+      return { owner: owner?.split(' ') ?? [], ids: ids.split(' ') };
+    });
 
-/**
- * For every place in `now`: does it stand in `before` too, in the same order? A sentence, a label
- * or a note that moved, or that took the words of another one, has other neighbours and does not.
- */
-function unmoved(now, before) {
-  const row = before.length + 1;
-  // longest[i * row + j]: how many places agree from `now[i]` and `before[j]` to the end
-  const longest = new Uint16Array((now.length + 1) * row);
-  for (let i = now.length - 1; i >= 0; i -= 1)
-    for (let j = before.length - 1; j >= 0; j -= 1)
-      longest[i * row + j] =
-        now[i] === before[j]
-          ? longest[(i + 1) * row + j + 1] + 1
-          : Math.max(longest[(i + 1) * row + j], longest[i * row + j + 1]);
-  let j = 0;
-  return now.map((id, i) => {
-    while (
-      j < before.length &&
-      id !== before[j] &&
-      longest[i * row + j + 1] === longest[i * row + j]
-    )
-      j += 1;
-    if (id !== before[j]) return false;
-    j += 1;
-    return true;
-  });
+/** The sentences of `now` that do not stand in the same passage, in the same order, in `known`. */
+function unknown(now, known) {
+  // A passage is known again by its sentences, and a note or label by what it stands beside.
+  const near = new Map();
+  for (const passage of known)
+    for (const id of passage.owner.length ? passage.owner : passage.ids)
+      near.set(id, (near.get(id) ?? new Set()).add(passage));
+  const open = new Set();
+  for (const { owner, lines } of now) {
+    const ids = idsOf(lines);
+    let [most, same] = [0, []];
+    for (const passage of new Set(
+      (owner.length ? owner : ids).flatMap((id) => [...(near.get(id) ?? [])]),
+    )) {
+      if (!owner.length !== !passage.owner.length) continue;
+      const beside = passage.owner.filter((id) => owner.includes(id)).length;
+      const common = ids.filter((id) => passage.ids.includes(id));
+      // Sentences that changed places say something else together.
+      const inOrder = common.join() === passage.ids.filter((id) => ids.includes(id)).join();
+      const score = beside * 1000 + common.length + (inOrder ? 0.5 : 0);
+      if (score > most) [most, same] = [score, inOrder ? common : []];
+    }
+    for (const line of lines) if (!same.includes(line.id)) open.add(line);
+  }
+  return open;
 }
 
 /** The sentences that nobody has compared as they stand on the page now. */
-export function uncompared(page, record) {
-  const text = readerText(page);
-  const done = unmoved(idsOf(text), compared(record));
-  return text.filter((_, i) => !done[i]);
-}
+export const uncompared = (page, record) => [...unknown(passages(page), compared(record))];
 
 /** Why this page may not be public. Empty means it may. */
 export function problems(name, page, record) {
@@ -257,10 +299,10 @@ export function problems(name, page, record) {
     )
       out.push(`${name}: check ${at + 1} needs its date and the names that source:record writes`);
     if (wrote.includes(checker)) out.push(`${name}: ${checker} checked its own text`);
-    for (const fault of faults) {
+    for (const [i, fault] of faults.entries()) {
       if (fault.settled === 'corrected' ? present.has(fault.id) : !kept(fault))
         out.push(
-          `${name}: a fault is not settled: [${fault.id}/${at + 1}] ${fault.kind}: ` +
+          `${name}: fault ${at + 1}.${i + 1} is not settled: [${fault.id}] ${fault.kind}: ` +
             `${short(fault.said)} — ${fault.why}`,
         );
     }
@@ -309,20 +351,19 @@ export const publicPages = () =>
 
 /** The text to give to the checker: the rules, then the sentences that need comparing. */
 export function order(name, page, record, rules) {
-  const text = readerText(page);
-  const done = unmoved(idsOf(text), compared(record));
-  const open = text.filter((_, i) => !done[i]);
-  const places = new Set(open.map(({ place }) => place));
-  const listed = text.filter(({ place }) => places.has(place));
+  const text = passages(page);
+  const open = unknown(text, compared(record));
+  const places = new Set([...open].map(({ place }) => place));
+  const listed = text.flatMap(({ lines }) => lines).filter(({ place }) => places.has(place));
   return [
     rules.trim(),
     `\n## The page: ${name}\n`,
-    `The whole text and its source lists: \`${pageFile(name)}\`. ${new Set(idsOf(open)).size} sentences to compare.`,
-    'A number that stands in two places needs one answer that holds for both.',
+    `The whole text and its source lists: \`${pageFile(name)}\`. ${new Set(idsOf([...open])).size} sentences to compare.`,
+    'A number that stands in two places gets a line for each place where the verdict differs.',
     'A line without a number in brackets is there only so that you understand the others.\n',
     ...listed.map(
       (sentence) =>
-        `- ${open.includes(sentence) ? `[${sentence.id}] ` : ''}(${sentence.place}) ${sentence.text}`,
+        `- ${open.has(sentence) ? `[${sentence.id}] ` : ''}(${sentence.place}) ${sentence.text}`,
     ),
     '',
   ].join('\n');
@@ -333,20 +374,19 @@ export function addCheck(
   record,
   { page, checkedPage = page, answers, checker, wrote, date, keep = {} },
 ) {
-  const read = idsOf(readerText(checkedPage));
+  const read = passages(checkedPage);
   const text = new Map(readerText(checkedPage).map((sentence) => [sentence.id, sentence.text]));
   const complaints = [];
   const ids = new Set();
-  // One line may answer for several sentences that rest on the same passage. The same verdict for
-  // a sentence that stands in two places counts once.
+  // One line may answer for several sentences that rest on the same passage. A sentence that stands
+  // in two places may have two answers; every fault in them counts.
   const each = answers.flatMap(({ id = '', ...answer }) =>
     id.split(/[\s,]+/).map((one) => ({ ...answer, id: one })),
   );
-  const single = [...new Map(each.map((one) => [one.id + one.verdict, one])).values()];
+  const single = [...new Map(each.map((one) => [JSON.stringify(one), one])).values()];
   for (const { id, verdict, source, words: quoted, why } of single) {
     if (!text.has(id))
       complaints.push(`${id}: no such sentence. Was the page changed after the order? Use --at`);
-    else if (ids.has(id)) complaints.push(`${id}: two different answers`);
     if (!VERDICTS.includes(verdict))
       complaints.push(`${id}: verdict must be one of ${VERDICTS.join(', ')}`);
     else if (!['none', 'uncheckable'].includes(verdict) && !(source?.trim() && quoted?.trim()))
@@ -372,36 +412,43 @@ export function addCheck(
       wrote,
       read: ids.size,
       of: text.size,
-      text: fingerprint(read.join(' ')),
+      text: fingerprint(read.map(written).join('; ')),
       faults,
     });
 
-  const present = readerText(page);
-  const before = unmoved(idsOf(present), compared(record));
-  const now = unmoved(idsOf(present), read);
+  const present = passages(page);
+  const before = unknown(present, compared(record));
+  const now = unknown(
+    present,
+    read.map(({ owner, lines }) => ({ owner, ids: idsOf(lines) })),
+  );
+  const done = (line) => !before.has(line) || (!now.has(line) && ids.has(line.id));
   next.sentences = {};
-  for (const [i, { id, place }] of present.entries()) {
-    if (!before[i] && !(now[i] && ids.has(id))) continue;
+  for (const { owner, lines } of present) {
+    const passage = { owner, lines: lines.filter(done) };
+    if (!passage.lines.length) continue;
     // One line for each chapter, so that two changes of a page seldom meet in one line.
-    const [part] = place.match(/^(?:chapters|sections) \d+|^\w+/);
-    next.sentences[part] = [...(next.sentences[part]?.split(' ') ?? []), id].join(' ');
+    const part = partOf(passage);
+    next.sentences[part] = [...(next.sentences[part]?.split('; ') ?? []), written(passage)].join(
+      '; ',
+    );
   }
-  const there = new Set(idsOf(present));
+  const there = new Set(idsOf(readerText(page)));
   const reasons = { ...keep };
   next.checks = next.checks.map((check, at) => ({
     ...check,
-    faults: check.faults.map(({ settled, ...fault }) => {
+    faults: check.faults.map(({ settled, ...fault }, i) => {
       if (!there.has(fault.id)) return { ...fault, settled: 'corrected' };
-      const reason = reasons[`${fault.id}/${at + 1}`];
-      delete reasons[`${fault.id}/${at + 1}`];
+      const reason = reasons[`${at + 1}.${i + 1}`];
+      delete reasons[`${at + 1}.${i + 1}`];
       if (reason) return { ...fault, settled: 'kept: ' + reason };
       return kept({ settled }) ? { ...fault, settled } : fault;
     }),
   }));
-  const unknown = Object.keys(reasons);
-  if (unknown.length)
+  const left = Object.keys(reasons);
+  if (left.length)
     throw new Error(
-      `No open fault ${unknown.join(', ')}. Name it as it is printed, sentence/check, like 1a2b3c4d/2, with a reason`,
+      `No open fault ${left.join(', ')}. Name it by its number as it is printed, like 2.5, with a reason`,
     );
   return next;
 }
@@ -418,7 +465,7 @@ const HELP = `Compare every statement of a page with its source. Steps: ${RULES}
   --wrote <model>     who wrote the sentences that were compared; repeat for each
   --at <commit>       the checker read the page as it was in this commit
   --all               order: every sentence, also those compared before (for a second checker)
-  --keep <fault>=<why>  a named fault that stays, like 1a2b3c4d/2, with the reason; repeat for each
+  --keep <fault>=<why>  a named fault that stays, by its number like 2.5, with the reason; repeat for each
 `;
 
 function main([command, name, ...rest]) {
