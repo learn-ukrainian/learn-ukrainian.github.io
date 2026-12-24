@@ -19,6 +19,7 @@ export async function makePlayer({ film, art, fonts, format }) {
     const face = new FontFace('Alegreya', 'url(' + file + ')', {
       weight: '500',
       unicodeRange: range,
+      featureSettings: '"lnum"',
     });
     document.fonts.add(await face.load());
   }
@@ -41,6 +42,11 @@ export async function makePlayer({ film, art, fonts, format }) {
   const highlight = (name, t) => film.lights?.[name]?.some(([a, b]) => a <= t && t < b);
   const font = (size, old) => (old ? size + 'px FreeSerif' : '500 ' + size + 'px Alegreya');
 
+  function camera([x, y, w]) {
+    const scale = W / w;
+    return [scale, 0, 0, scale, W / 2 - x * scale, H / 2 - y * scale];
+  }
+
   function layout(c) {
     const lines = ((upright && c.linesUp) || c.lines || c.text).split('|');
     const [x, y, size] = box(c);
@@ -60,6 +66,16 @@ export async function makePlayer({ film, art, fonts, format }) {
     )
       fail('invalid line break');
     const [side, top, bottom] = upright ? [72, 220, 340] : [96, 64, 64];
+    // Text on a moving page shares its camera. Projected bounds are monotone
+    // between keys, so check both endpoints and every intervening key.
+    const follow = c.follow && cameras.get(c.follow);
+    if (c.follow && !follow) fail('unknown camera');
+    const keys = follow && Array.isArray(follow[0]) ? follow.map(([t]) => t) : [];
+    const views = follow
+      ? [c.start, ...keys.filter((t) => t > c.start && t < c.end), c.end].map((t) =>
+          camera(sample(follow, t, true)),
+        )
+      : [[1, 0, 0, 1, 0, 0]];
     screen.font = font(size, c.old);
     screen.letterSpacing = (c.tracking ?? 0) + 'px';
     const rows = lines.map((line, i) => {
@@ -67,20 +83,25 @@ export async function makePlayer({ film, art, fonts, format }) {
       const left = c.center ? x - m.width / 2 : x;
       const baseline = y + size * (0.83 + i * 1.09);
       const pad = (c.jitter ?? 0) + (c.outline ? 2 : 0);
-      if (!(
-        left - Math.max(0, m.actualBoundingBoxLeft) - pad >= side &&
-        left + Math.max(m.width, m.actualBoundingBoxRight) + pad <= W - side &&
-        baseline - Math.max(size * 0.83, m.actualBoundingBoxAscent) - pad >= top &&
-        baseline + Math.max(size * 0.24, m.actualBoundingBoxDescent) + 8 + pad <= H - bottom
-      ))
+      if (
+        !views.every(
+          ([s, , , , dx, dy]) =>
+            dx + s * (left - Math.max(0, m.actualBoundingBoxLeft) - pad) >= side &&
+            dx + s * (left + Math.max(m.width, m.actualBoundingBoxRight) + pad) <= W - side &&
+            dy + s * (baseline - Math.max(size * 0.83, m.actualBoundingBoxAscent) - pad) >= top &&
+            dy + s * (baseline + Math.max(size * 0.24, m.actualBoundingBoxDescent) + 8 + pad) <=
+              H - bottom,
+        )
+      )
         fail('outside safe area [' + [left, baseline, m.width].map(Math.round) + '] ' + line);
       return { line, left, baseline, width: m.width };
     });
-    return { ...c, rows, y, size };
+    return { ...c, rows, y, size, follow };
   }
-  const captions = [...film.cues, ...(film.labels ?? [])].map(layout);
+  const cameras = new Map();
   const assets = new Map();
   async function load(o) {
+    if (typeof o.camera === 'string') cameras.set(o.camera, box(o));
     if (o.tool) await load(o.tool);
     if (o.layers) return Promise.all(o.layers.map(load));
     if (!o.art) return;
@@ -129,21 +150,33 @@ export async function makePlayer({ film, art, fonts, format }) {
         encodeURIComponent(new XMLSerializer().serializeToString(svg));
     } else img.src = src;
     await img.decode();
+    // Keep the SVG source for deep zooms. Rasterizing at its intrinsic
+    // width first would magnify pixels on the way through the doorway.
+    if (o.vector) {
+      assets.set(o, { image: img, w, h });
+      return;
+    }
     const scale = o.resolution ?? 1;
     const bitmap = canvas(img.width * scale, img.height * scale);
     bitmap.drawImage(img, 0, 0, bitmap.canvas.width, bitmap.canvas.height);
     if (o.feather) {
       bitmap.globalCompositeOperation = 'destination-in';
-      const mask = bitmap.createLinearGradient(0, 0, img.width, 0);
-      for (const [at, a] of [
-        [0, 0],
-        [0.22, 1],
-        [0.78, 1],
-        [1, 0],
-      ])
-        mask.addColorStop(at, 'rgba(0,0,0,' + a + ')');
-      bitmap.fillStyle = mask;
-      bitmap.fillRect(0, 0, img.width, img.height);
+      const { width, height } = bitmap.canvas;
+      for (const [dx, dy] of [
+        [width, 0],
+        [0, height],
+      ]) {
+        const mask = bitmap.createLinearGradient(0, 0, dx, dy);
+        for (const [at, a] of [
+          [0, 0],
+          [0.2, 1],
+          [0.8, 1],
+          [1, 0],
+        ])
+          mask.addColorStop(at, 'rgba(0,0,0,' + a + ')');
+        bitmap.fillStyle = mask;
+        bitmap.fillRect(0, 0, width, height);
+      }
     }
     if (o.tint) {
       bitmap.globalCompositeOperation = 'source-in';
@@ -153,12 +186,20 @@ export async function makePlayer({ film, art, fonts, format }) {
     assets.set(o, { image: bitmap.canvas, w: w ?? img.width, h: h ?? img.height });
   }
   for (const shot of film.shots) await load(shot);
+  const captions = [...film.cues, ...(film.labels ?? [])].map(layout);
 
   function paths(ctx, o, data, t) {
     ctx.translate(-data.x, -data.y);
     ctx.lineJoin = ctx.lineCap = 'round';
     if (o.trace) {
       const f = ramp(t, ...o.draw);
+      if (o.downstream) {
+        // The river extends far beyond both edges of the camera.
+        const { a, e, f: y } = ctx.getTransform();
+        ctx.beginPath();
+        ctx.rect(-e / a, -y / a, W / a, (H * f) / a);
+        ctx.clip();
+      }
       for (const p of data.paths) {
         ctx.lineWidth = p.weight * (o.grow ? f : 1);
         ctx.strokeStyle = p.color;
@@ -169,7 +210,7 @@ export async function makePlayer({ film, art, fonts, format }) {
           ctx.beginPath();
           ctx.rect(b.x - 20, b.y - 20, b.width + 40, (b.height + 40) * f);
           ctx.clip();
-        } else if (!o.grow) ctx.setLineDash([p.length * f, p.length + 1]);
+        } else if (!o.grow && !o.downstream) ctx.setLineDash([p.length * f, p.length + 1]);
         ctx.stroke(p.path);
       }
       return;
@@ -228,12 +269,10 @@ export async function makePlayer({ film, art, fonts, format }) {
     if (!a) return;
     ctx.save();
     ctx.globalAlpha *= a;
-    const [x, y, w, h] = sample(box(o) ?? [0, 0, W, H], t, !!o.camera);
-    if (o.camera) {
-      ctx.translate(W / 2, H / 2);
-      ctx.scale(W / w, W / w);
-      ctx.translate(-x, -y);
-    } else ctx.translate(x, y);
+    const pose = sample(box(o) ?? [0, 0, W, H], t, !!o.camera);
+    const [x, y, w, h] = pose;
+    if (o.camera) ctx.transform(...camera(pose));
+    else ctx.translate(x, y);
     if (o.sway) {
       const [dx, dy, speed] = o.sway;
       ctx.translate(dx * Math.sin(t * speed), dy * Math.cos(t * speed));
@@ -243,6 +282,7 @@ export async function makePlayer({ film, art, fonts, format }) {
     } else if (o.art) {
       const data = assets.get(o);
       ctx.scale(w / data.w, w / data.w);
+      if (h != null) ctx.scale(1, (h * data.w) / (w * data.h));
       if (o.angle) {
         ctx.translate(data.w / 2, data.h / 2);
         ctx.rotate((sample(o.angle, t)[0] * Math.PI) / 180);
@@ -259,11 +299,15 @@ export async function makePlayer({ film, art, fonts, format }) {
         const b = o.bleed ?? 0;
         ctx.drawImage(data.image, -b, -b, data.w + 2 * b, data.h + 2 * b);
       }
-    } else if (o.pool) {
-      const light = ctx.createRadialGradient(0, 0, 0, 0, 0, w);
-      o.pool.forEach((color, i) => light.addColorStop(i / (o.pool.length - 1), color));
+    } else if (o.pool || o.wash) {
+      const colors = o.pool ?? o.wash;
+      const light = o.pool
+        ? ctx.createRadialGradient(0, 0, 0, 0, 0, w)
+        : ctx.createLinearGradient(0, 0, w, h);
+      colors.forEach((color, i) => light.addColorStop(i / (colors.length - 1), color));
       ctx.fillStyle = light;
-      ctx.fillRect(-x - 100, -y - 100, W + 200, H + 200);
+      const { a, d, e, f } = ctx.getTransform();
+      ctx.fillRect(-e / a, -f / d, W / a, H / d);
     } else if (o.rule) {
       ctx.strokeStyle = gold;
       ctx.lineWidth = h ?? 3;
@@ -307,12 +351,16 @@ export async function makePlayer({ film, art, fonts, format }) {
     const ctx = screen;
     const rise = ramp(t, c.start, c.start + 0.35);
     ctx.save();
+    if (c.follow) ctx.transform(...camera(sample(c.follow, t, true)));
     ctx.globalAlpha = rise * (c.end === film.duration ? 1 : 1 - ramp(t, c.end - 0.25, c.end));
     if (c.shade) {
-      const g = ctx.createLinearGradient(0, c.y - 260, 0, c.y + 100);
+      const g = ctx.createLinearGradient(0, c.y - 260, 0, upright ? H : c.y + 100);
       g.addColorStop(0, '#100e0b00');
-      g.addColorStop(0.8, 'rgba(16,14,11,' + c.shade + ')');
-      g.addColorStop(1, 'rgba(16,14,11,' + Math.min(1, c.shade + 0.1) + ')');
+      g.addColorStop(upright ? 260 / (H - c.y + 260) : 0.8, 'rgba(16,14,11,' + c.shade + ')');
+      g.addColorStop(
+        1,
+        'rgba(16,14,11,' + (upright ? c.shade * 0.52 : Math.min(1, c.shade + 0.1)) + ')',
+      );
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }

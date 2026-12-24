@@ -100,6 +100,7 @@ function audio(film, start, end) {
         filters.push(
           input +
             `atrim=start=${src}:duration=${d},asetpts=PTS-STARTPTS,` +
+            (c.highpass ? `highpass=f=${c.highpass},` : '') +
             `afade=t=in:d=${c.in ?? 0.01},afade=t=out:st=${d - fade}:d=${fade},` +
             `volume=${c.db ?? 0}dB,adelay=${Math.round(at * 48000)}S:all=1` +
             output,
