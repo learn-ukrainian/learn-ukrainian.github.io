@@ -137,17 +137,34 @@ test('our own visits on this host are not counted, and a blocked counter breaks 
   expect(errors).toEqual([]);
 });
 
-test('a reader can switch the counter off on the privacy page', async ({ page }) => {
-  const { sent } = await listen(page);
-  page.on('dialog', (dialog) => dialog.accept());
+test('a reader can switch the counter off and on, and the box shows which it is', async ({
+  page,
+}) => {
+  const { paths } = await listen(page);
+  const box = page.locator('#off');
   await page.goto('/privacy/');
-  await expect.poll(() => sent.length).toBe(1);
-  await page.locator('[lang=en] a', { hasText: 'switch the counter off' }).click();
-  await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('skipgc')).catch(() => null))
-    .toBe('t');
+  await expect.poll(paths).toEqual(['/privacy/']);
+  await expect(box).not.toBeChecked();
+  await box.check();
   await page.goto(LIFE, { waitUntil: 'networkidle' });
-  expect(sent.map(({ p }) => p)).toEqual(['/privacy/']);
+  await page.goto('/privacy/', { waitUntil: 'networkidle' });
+  await expect(box).toBeChecked();
+  expect(paths()).toEqual(['/privacy/']);
+  await box.uncheck();
+  await page.goto(LIFE);
+  await expect.poll(paths).toEqual(['/privacy/', LIFE]);
+});
+
+test('a browser that keeps nothing does not show the counter as switched off', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+  await page.goto('/privacy/');
+  await page.locator('#off').click();
+  await expect(page.locator('#off')).not.toBeChecked();
+  await expect(page.locator('#off')).toBeDisabled();
 });
 
 for (const theme of ['light', 'dark']) {

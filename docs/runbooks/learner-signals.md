@@ -10,17 +10,18 @@ facts, without the detail, at `/privacy/`.
 | --- | --- | --- |
 | Opened | `/bio/roksolana` (a page, not an event) | The page became visible. |
 | Half read | `half:/bio/roksolana` | Half of the words of the story were on the screen long enough to be read. |
-| Read to the end | `end:/bio/roksolana` | Half read, and the last line of the story too, in the same opening of the page. |
+| Read to the end | `end:/bio/roksolana` | Half read, and also the last quarter of the story: at least four fifths of its words, with the last line. All in the same opening of the page. |
 | Exercises finished | `exercises:/bio/roksolana` | Every exercise with something to click was tried. |
 | Went on | `next:/bio/roksolana` | The reader followed a link to another page of ours, from the text, the menu or the footer, in the same tab or a new one. |
 
 - **Long enough** means 5.5 words a second, twice the pace that the pages promise (165 words a minute).
-  Time goes to the lines on the screen, from the top down. It stops when the page is in the background or a
+  Time goes to the lines on the screen, from the top down; a line is about ten words. It stops when the page is in the background or a
   window lies over it. A page left open never gets past its first screen.
 - **The story** is the chapters of a life, or a history lesson up to its map or dates. Sources, word lists
   and places to visit do not count.
-- GoatCounter counts a reader once per page and event within eight hours, so each number is a number of
-  visitors, not of clicks. For the Monday report divide the event by "opened" of the same page and week.
+- GoatCounter counts a reader once per page and event as long as its session lasts, eight hours at most. So
+  each number is a number of visitors, not of clicks. Openings in two sessions count twice, even when only
+  minutes lie between them. For the Monday report divide the event by "opened" of the same page and week.
 
 ## What they cannot say
 
@@ -30,7 +31,7 @@ facts, without the detail, at `/privacy/`.
 - **Who finished on a second evening.** Reading starts from zero each time the page is opened. Somebody who
   reads the first half today and the rest tomorrow counts as "half" today and as "half" and "end" tomorrow;
   after 60 percent today, the last 40 percent tomorrow count as nothing. So "end" is lower than the truth,
-  most of all for long lives. Two openings within eight hours are one visit.
+  most of all for long lives.
 - **Whether exercises were right.** Finished means tried. Ten history lessons end with questions to talk
   about, and the lives of Ivan Sirko and Olena Stepaniv have nothing to click, so they never send this number.
 - **The full number of readers.** We do not count browsers that ask not to be tracked, blocked counters, pages
@@ -42,10 +43,8 @@ facts, without the detail, at `/privacy/`.
 
 - Test browsers: they mark themselves as automatic, and GoatCounter drops them, like crawlers that say so.
 - Every copy on our own machines: `localhost`, `[::1]`, private addresses and files opened from disk.
-- Our own browsers on the public site, once somebody has opened
-  `https://learn-ukrainian.github.io/#toggle-goatcounter` in them. A message confirms it. Do this once in
-  every browser you use for checking pages; opening it again turns counting back on.
-  Readers find the same switch at `/privacy/`.
+- Our own browsers on the public site, once somebody has ticked the box at `/privacy/` in them. Do this once
+  in every browser you use for checking pages. Readers can do the same.
 
 ## Where it lives
 

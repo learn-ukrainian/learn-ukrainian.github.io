@@ -46,29 +46,34 @@ export function initLearnSignal() {
       }));
     });
   if (!lines.length) return;
-  const unread = () => Math.round(lines.reduce((sum, { left }) => sum + left, 0));
-  const total = unread();
-  const last = lines[lines.length - 1];
+  const unread = (part: typeof lines) => Math.round(part.reduce((sum, { left }) => sum + left, 0));
+  const total = unread(lines);
+  // Whoever reads the beginning and jumps to the last line has not read to the end.
+  const ending = lines.slice(Math.floor(lines.length * 0.75));
+  const enough = unread(ending) / 5;
 
   // Each second gives the reader a few words of the text on the screen, from the top down.
   // An open page that nobody scrolls therefore never gets past its first screen.
   const timer = setInterval(() => {
     if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return;
     const mast = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    // A page zoomed with two fingers shows less than the window holds.
+    const view = window.visualViewport ?? { offsetTop: 0, height: innerHeight };
+    const from = Math.max(mast, view.offsetTop);
+    const to = view.offsetTop + view.height + 1;
     let budget = WORDS_PER_SECOND;
     for (const line of lines) {
       if (!line.left) continue;
       const { top, height } = line.element.getBoundingClientRect();
-      if (!height || top + height * line.from < mast || top + height * line.to > innerHeight + 1)
-        continue;
+      if (!height || top + height * line.from < from || top + height * line.to > to) continue;
       const read = Math.min(budget, line.left);
       line.left -= read;
       budget -= read;
       if (!budget) break;
     }
-    if (unread() > total / 2) return;
+    if (unread(lines) > total / 2) return;
     send('half');
-    if (last.left) return;
+    if (ending[ending.length - 1].left || unread(ending) > enough) return;
     send('end');
     clearInterval(timer);
   }, 1000);

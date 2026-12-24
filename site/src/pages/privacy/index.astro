@@ -3,8 +3,6 @@ import TrailPostShell from '../../trail-post/shell/TrailPostShell.astro';
 
 const section = { name: 'Що ми рахуємо', href: '/privacy/' };
 const counter = 'https://www.goatcounter.com/help/privacy';
-// The counter reads this address when a page loads, so the link leads to another page.
-const off = '/#toggle-goatcounter';
 ---
 <TrailPostShell title={section.name} section={section}>
   <div class="wrap count">
@@ -17,7 +15,10 @@ const off = '/#toggle-goatcounter';
     <p>
       Ми не знаємо, хто ви. Для цього ми нічого не зберігаємо у вашому браузері, а лічильник не отримує
       того, що ви пишете чи шукаєте на сайті. Якщо ваш браузер просить не відстежувати вас, ми не рахуємо
-      нічого. Лічильник можна й <a href={off}>вимкнути самому</a>: тоді браузер запам’ятає лише цей вибір.
+      нічого. Лічильник можна вимкнути й тут: браузер запам’ятає лише цей вибір.
+    </p>
+    <p class="only-js">
+      <label><input id="off" type="checkbox" /> Не рахувати мене в цьому браузері <span lang="en">Do not count me in this browser</span></label>
     </p>
     <p>
       Рахує служба <a href={counter}>GoatCounter ↗</a>. Вона отримує адресу сторінки та сторінки, з якої ви
@@ -35,8 +36,7 @@ const off = '/#toggle-goatcounter';
       <p>
         We do not know who you are. For this we store nothing in your browser, and the counter never gets
         what you write or search for on the site. If your browser asks not to be tracked, we count nothing.
-        You can also <a href={off}>switch the counter off yourself</a>: your browser then remembers only that
-        choice.
+        You can also switch the counter off with the box above: your browser remembers only that choice.
       </p>
       <p>
         The counting is done by <a href={counter}>GoatCounter ↗</a>. It receives the address of the page and of
@@ -48,8 +48,32 @@ const off = '/#toggle-goatcounter';
   </div>
 </TrailPostShell>
 
+<script>
+  // The counter itself looks for this mark before it sends anything.
+  const off = document.querySelector<HTMLInputElement>('#off')!;
+  function refuse() {
+    // The browser keeps nothing, so the box must not promise anything.
+    off.checked = false;
+    off.disabled = true;
+  }
+  off.onchange = () => {
+    try {
+      if (off.checked) localStorage.setItem('skipgc', 't');
+      else localStorage.removeItem('skipgc');
+    } catch {
+      refuse();
+    }
+  };
+  try {
+    off.checked = localStorage.getItem('skipgc') === 't';
+  } catch {
+    refuse();
+  }
+</script>
+
 <style>
   .count {padding-block:2rem 3rem}
   p {max-width:42rem;margin:1rem 0}
-  [lang=en] {max-width:42rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
+  label span {color:var(--soft)}
+  div[lang=en] {max-width:42rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
 </style>

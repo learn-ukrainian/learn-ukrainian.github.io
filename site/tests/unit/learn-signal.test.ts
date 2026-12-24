@@ -84,6 +84,27 @@ test('only the lines on the screen count, not the ones above it', () => {
   expect(sent).toEqual([]);
 });
 
+test('a page zoomed with two fingers counts only what the glass shows', () => {
+  open();
+  vi.stubGlobal('visualViewport', { offsetTop: (SCREEN * 5) / 6, height: SCREEN / 6 });
+  for (let i = 0; i < 4; i++) {
+    scroll = i * SCREEN;
+    read(11);
+  }
+  expect(sent).toEqual([]);
+});
+
+test('the first half and a jump to the last line are not the whole story', () => {
+  open();
+  read(11);
+  scroll = SCREEN;
+  read(11);
+  scroll = 4 * SCREEN - SCREEN / 6;
+  vi.stubGlobal('innerHeight', SCREEN / 6);
+  read(60);
+  expect(sent).toEqual(['half:/bio/test']);
+});
+
 test('a page in the background and a page behind an open dialog are not being read', () => {
   open('<dialog></dialog>');
   shown = 'hidden';
