@@ -8,8 +8,8 @@
         "gpt-unnamed",
         "claude-opus-5-6"
       ],
-      "read": 582,
-      "of": 582,
+      "read": 584,
+      "of": 584,
       "text": "3b38af05",
       "faults": [],
       "statements": 146,
@@ -28,7 +28,7 @@
         "claude-opus-5-6"
       ],
       "read": 21,
-      "of": 590,
+      "of": 592,
       "text": "7e022e46",
       "faults": [
         {
@@ -53,6 +53,17 @@
           "settled": "kept: the checker could not open the dictionaries; opened since: they give these stresses"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 592,
+      "text": "a5d34246",
+      "faults": []
     }
   ],
   "sentences": {
@@ -72,13 +83,13 @@
     "sections 8": "36843717 45d98022 39aeac21|5c2b2474; 204f2370 caa16f1d 4377f85a b4de2d23 6b0abba2 744d2954 c3928a65 053dafbe; 750d1e1c ecd564b0 929ec816|3b349832 a3b5f62e bf4c4dcc; 8dc40a8e 6df08a96 7496ac11 af3de873 9c310b58 7074bc5d; 8898e310 934e9da3 b46ee5da|aa77b1ea 9044d068; 3ed807f0 1edb3be0 86726caf 2eb56f30 95e4c7f5 ba3c6217 24d60f53; fc0bf144 2e8420ab fafea23b|1a9fe2eb 2199d9cc; a6233641 d0f7a316 f8d90724 414e5483; 67bc4af0 fade0056 7c7722d1|9c80a1a8; a240de59 75abb96d; 51c06b71 040cbe2f|9c80a1a8; f33a7d31 f389a43a 97d04086 34583134; 09ae434d 9a4715f9 0df3f1ef|42ace5ba 2d60d98a dc0cdc1a 11ba6224; bee4528c 42610513 931ed5dd 1f26734a; a958a7b3 7074d20e c6832198|b6668823 6b7ed5ec 78e179dd",
     "sections 9": "a14ee6c7 30467085 e30b72d2|5124f8fa; 8df8b030 3ceebe4c 93f59ecd af76ebdb aac19f07; 9c836425 6b0b5bad 00b73803|9f68e3d9 8ed4191d 6a57544e; b264172f|6cbed689 09a485b2; e4bd6973|2f0f3bf8 882943d2 a93633fa 89fd9add; bb947cbb cc4c780d 249b1f47 e2f02a71; 87ac9361 80146978 969ae3ec|b1108f35 19a5d93d",
     "sections 10": "8cda1416 bfab0c49 12ad68bd|5f48ff8c; ad21a0fb 0df104cd 9b3c20aa; 4256e332 46cb9ddf 3f6767c3|12d4f5a1 87d87e5a d3e704ca 8bd97614; 80009130|6f6be688 cfec2723; 232aee1e|d8704969 edc7cb0d a0cd282f b44018e2; 36353ef8 f2a78f1a 712f3ec6 bb09a2f9; 950c06c8 ec9bfb7f a0fb8a90|5c4cb23d; 1355456f",
-    "sections 11": "c0a09e2a 909ca466 0d5d30a5|c74b7673; d4a1c317; 336c4556; b0fba6a4; ec4449c7 888669b7 1f0998f7; dde9c9f5 d1860bd9; 84039cd3 059965f8 7b32764d; 319ee8f8 d77130b5 f3bad7e0; a50f383e 70bbef37 adda0507 36d256eb; cdf70d17 c1eb43af 58abc05e; 74fc952f da187410 7d48292b; b0d7c0d7 bef19581; 4dd32af6 4c366a9a cfda268b; 90416eab 48672478; 415cb168 ba982f7c; 9ace1a0c; 8bd6800c 7dd58bcc 5f7ea3ad; 54d3eed7 ce8ed5a5; ba0b8ee4 88a9ae5f; 34579f71 b6c795da; 038cbc13 4ac3ffa2; ff23b595 46c81898",
+    "sections 11": "c0a09e2a 909ca466 0d5d30a5|c74b7673; d4a1c317; 336c4556; b0fba6a4; ec4449c7 888669b7 1f0998f7; dde9c9f5 d1860bd9; 84039cd3 059965f8 7b32764d; 319ee8f8 d77130b5 f3bad7e0; a50f383e 70bbef37 adda0507 36d256eb; cdf70d17 c1eb43af 58abc05e; 74fc952f da187410 7d48292b; b0d7c0d7 bef19581; 4dd32af6 4c366a9a cfda268b 893b63a1; 90416eab 48672478; 415cb168 ba982f7c; 9ace1a0c; 8bd6800c 7dd58bcc 5f7ea3ad; 54d3eed7 ce8ed5a5; ba0b8ee4 88a9ae5f; 34579f71 b6c795da; 038cbc13 4ac3ffa2; ff23b595 46c81898",
     "sections 12": "3ac63c0f cbea0d9b 90930e37|2c566bd2; 30941607; a3bde497 4a6ec60d; 41252cac cad1923a; 35053b04; cb646053; 1a19b3a6 2f666470; 223a0cf3 3f104677; d46bd101; 0908e705; cafa34ae 4e6b6cb9; 5ab145fe 928fae49 0ece31db; 9903b303 5c60e049; 56ed01a5 d1d3f24d 19f48e4c; 24fbec84 8d4e1845; fbe41225; 3a0bd93b 8eb16e34; c00e687b 23be7599 5a1fc152",
     "sections 13": "7bcddc08 ff8f223d b3d03baf|1b4c188a; 5d3317cc 1b7d91ac 3cdfcf6b; 8036d13a 296db70d 3b0ad6fe|1a00dcc9 3afa2179; 8a134f29 8c857396 ddb327a9 8b37eaab; 9db6a56a bb166862 642f6aae|7e617e6c 217a3760 d6b69798",
     "sections 14": "eae7d641 6acd16fc e6187f9c|1ba7f040; 78d36105 1d1b28d4 453f6a35; 3ca5f299 63c4a4b4 f3707e13; cb7a0d6c 50b08ccf 7c31653a; 4dc93c9c 6bfb23a3; 61768e23",
     "sections 15": "3b07bc49 76657f74 b218337a|c410d9c1; 838e8aa9; 2110dd93; 8a3c68eb; 9ea36a1d; 1212dfaa; 5a11537d; 9ccf6820; 9dab8528; 51d6245c; 2fcde573; 68c29c18; 96cb3884; bae3f7ef; ef10d1cf; 3018aaea; 306fc26a; 8d6d0a97; 624d15d4; 4be851c0; 257274f3; 63c535cc; 05e6b4a8; 22efd395; ceca695c; ca3d3346; 470f19a5; 8138ded9; 54ebe66a; bbb20495; 82026f78; 563b4f1b; b09ee344 9431d89f",
     "sections 16": "0df674de b44da978 9fe470a9|5f8127db; 887f4c69 616a19c0 7ca1ec83; ce7e44bd 279b715e e5cf1d46 bdf12adf; 2c0f3eb0 93098b39; c91588b8 6054a313; 4ebd9ac7 188f6226; 153daf6a a01c5436; eb06024e c76b06a7 26af900c; f6b613f6 e1e24220 6c5609f5 67d6e1d3",
     "sections 17": "295090f3 e5b86b93 dcf6ba51|9b761789; 2fd16e79 65df509a 726386a1; b52eb584 6fed1147; 34b1a4de eded5112; a8892846 edecf566; 76e2193b e1c88f72",
-    "whats_new": "77d2bcce c2fdec6f; 7520d5a8 24e9e8b6 c65b3dc8"
+    "whats_new": "77d2bcce c2fdec6f; 2c460fb8 f2a68656 bd3184cc; 7520d5a8 24e9e8b6 c65b3dc8"
   }
 }

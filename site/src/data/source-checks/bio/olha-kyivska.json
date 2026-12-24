@@ -8,8 +8,8 @@
         "gpt-6-3-astra",
         "claude-opus-5-6"
       ],
-      "read": 875,
-      "of": 875,
+      "read": 937,
+      "of": 937,
       "text": "180a2bad",
       "faults": [],
       "statements": 210,
@@ -27,8 +27,8 @@
       "wrote": [
         "claude-opus-5-6"
       ],
-      "read": 12,
-      "of": 874,
+      "read": 22,
+      "of": 937,
       "text": "89ee9eac",
       "faults": []
     }
