@@ -5,6 +5,7 @@ from __future__ import annotations
 import wave
 from collections.abc import Callable
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy
 import pytest
@@ -19,6 +20,9 @@ PAGE = """<main><h1>Hello!</h1><p><button data-say="/audio/a1/lesson-01/kava.mp3
 <footer>Anna Ohoiko <a href="https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D0%B0%D0%B2%D0%B0.ogg">coffee</a>
 <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></footer></main>"""
 
+# The recording is linked, but the only licence near the top of the page is that of a picture.
+OTHER_LICENCE = """<ul><li><a href="https://commons.wikimedia.org/wiki/File:Uk-сир.ogg">cheese</a></li>
+<li>Picture: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li></ul>"""
 OTHER_WORD = '<button data-say="/audio/a1/lesson-01/voda.mp3">ка́ва</button>'
 OTHER_FILE = (
     """<astro-island opts='{"name":"Quiz"}' props='{"sound":[0,{"url":[0,"/audio/chai.ogg"]}]}'></astro-island>"""
@@ -26,27 +30,35 @@ OTHER_FILE = (
 
 
 def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1) -> None:
-    """A tone of 0.6 seconds that rises and falls, with silence around it."""
+    """A tone of 0.6 seconds that rises and falls, with silence around it. Each file has its own pitch."""
+    pitch = 300 + 10 * (sum(path.stem.encode()) % 20)
     t = numpy.arange(int(0.6 * sound.RATE)) / sound.RATE
     shape = numpy.minimum(1, t / 0.05) * (numpy.minimum(1, (0.6 - t) / 0.1) if end else 1)
     silence = [numpy.zeros(int(seconds * sound.RATE)) for seconds in (wait, end)]
-    samples = numpy.concatenate([silence[0], volume * shape * numpy.sin(2 * numpy.pi * 300 * t), silence[1]])
+    samples = numpy.concatenate([silence[0], volume * shape * numpy.sin(2 * numpy.pi * pitch * t), silence[1]])
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), "wb") as out:
         out.setparams((1, 2, sound.RATE, 0, "NONE", ""))
         out.writeframes((samples * 32767).astype("<i2").tobytes())
 
 
-def faults(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, more: str = "", **kava: object) -> str:
+def faults(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    more: str = "",
+    source: str = FILE,
+    table: list[dict] | None = None,
+    **kava: object,
+) -> str:
     """The faults of a lesson with two good recordings, after ``kava`` changed what is known about one of them."""
     (tmp_path / "index.html").write_text(PAGE.format(more=more), encoding="utf-8")
     page = read_page(tmp_path / "index.html", 1)
-    monkeypatch.setattr(sound, "_sources", lambda *_: {"kava": FILE, "voda": ANNA, "sut": ANNA})
     monkeypatch.setattr(sound, "_hear", lambda paths: [{"kava": "Кава."}.get(path.stem, "Вода!") for path in paths])
-    facts = sound.listen(page, tmp_path, tmp_path, tmp_path, {})
+    facts = sound.listen(page, tmp_path, {})
     if kava:
         facts["/audio/a1/lesson-01/kava.mp3"].update(kava)
-    return "\n".join(map(str, sound.sound_faults(page, tmp_path, facts)))
+    source_of = {"kava": source, "voda": ANNA, "sut": ANNA, "ya": ANNA}
+    return "\n".join(map(str, sound.sound_faults(page, tmp_path, facts, source_of, table or [])))
 
 
 @pytest.fixture
@@ -116,6 +128,7 @@ def test_a_missing_recording_is_caught(
     ("known", "reason"),
     [
         ({"source": ""}, "has no source we may use"),
+        ({"source": FILE.replace("кава", "сир"), "more": OTHER_LICENCE}, "its source or licence is not named"),
         ({"source": "https://example.org/kava.mp3"}, "has no source we may use"),
         ({"source": FILE.replace("кава", "чай")}, "its source or licence is not named on the page"),
         ({"sha256": "0"}, "nobody has checked this recording"),
@@ -127,6 +140,34 @@ def test_an_unknown_recording_is_caught(
 ) -> None:
     """Defect class: a recording without a source, or one that was replaced after the check."""
     assert reason in faults(tmp_path, monkeypatch, **known)
+
+
+def test_a_copied_recording_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: the file of one word was saved under the name of another."""
+    (folder / "sut.mp3").write_bytes((folder / "voda.mp3").read_bytes())
+    same = '<button data-say="/audio/a1/lesson-01/sut.mp3">{}</button>'
+    assert "sut.mp3: is the same recording as" in faults(tmp_path, monkeypatch, same.format("сир"))
+    assert faults(tmp_path, monkeypatch, same.format("Вода́!")) == ""
+
+
+def test_a_word_of_one_letter_must_be_heard(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: “я” is taken for a letter of the alphabet in the lesson that teaches it as a word."""
+    table = [{"lesson": 1, "word": "я", "also": ""}, {"lesson": 2, "word": "а", "also": ""}]
+    assert "“я” is new in this lesson, and no recording says it" in faults(tmp_path, monkeypatch, "Я", table=table)
+    tone(folder / "ya.mp3")
+    sentence = '<button data-say="/audio/a1/lesson-01/ya.mp3">Я ка́ва</button>'
+    assert faults(tmp_path, monkeypatch, sentence, table=table) == ""
+
+
+def test_the_source_is_read_from_the_lesson(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a source that was taken out of the lesson lives on in the receipt."""
+    (tmp_path / "index.html").write_text(PAGE.format(more=""), encoding="utf-8")
+    page = read_page(tmp_path / "index.html", 1)
+    assert sound.sources(page, tmp_path / "lesson.ts", tmp_path) == {}
+    (tmp_path / "lesson.ts").write_text("", encoding="utf-8")
+    answers = iter(["const recordings = {kava: {source: 'x'}};", '[["kava", "x"]]'])
+    monkeypatch.setattr(sound.subprocess, "run", lambda *_, **__: SimpleNamespace(stdout=next(answers)))
+    assert sound.sources(page, tmp_path / "lesson.ts", tmp_path) == {"kava": "x"}
 
 
 def test_what_the_recogniser_doubts_goes_to_a_person() -> None:

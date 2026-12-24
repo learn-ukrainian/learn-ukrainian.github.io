@@ -17,7 +17,7 @@ from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
 from scripts.a1_course.links import ask_links, link_faults
 from scripts.a1_course.page import Fault, read_page
-from scripts.a1_course.sound import listen, sound_doubts, sound_faults
+from scripts.a1_course.sound import listen, sound_doubts, sound_faults, sources
 from scripts.a1_course.text import text_faults
 from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrainian_faults
 
@@ -50,8 +50,7 @@ def check_lesson(
     if write:
         if receipt.get("ukrainian", {}).get("sha256") != digest(page):
             receipt["ukrainian"] = ask_dictionaries(page)
-        lesson_data = data / f"lesson-{number:02d}/lesson.ts"
-        receipt["sound"] = listen(page, dist, lesson_data, SITE, receipt.get("sound", {}))
+        receipt["sound"] = listen(page, dist, receipt.get("sound", {}))
         receipt["links"] = ask_links(page, receipt.get("links", {}))
         path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(receipt, ensure_ascii=False, indent=1)
@@ -59,13 +58,14 @@ def check_lesson(
         path.write_text(text + "\n", encoding="utf-8")
         for doubt in [*doubts(page, receipt["ukrainian"], table), *sound_doubts(receipt["sound"])]:
             print(f"lesson {number}: for a person: {doubt}")
+    source_of = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
     return [
         *course_faults(page, row, table, course.LETTERS),
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
-        *sound_faults(page, dist, receipt.get("sound", {})),
-        *link_faults(page, receipt.get("links", {})),
+        *sound_faults(page, dist, receipt.get("sound", {}), source_of, table),
+        *link_faults(page, dist, receipt.get("links", {})),
     ]
 
 

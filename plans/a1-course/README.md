@@ -98,8 +98,8 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1-les
 | Text | no production notes, no descriptions of sounds, no orders outside an exercise, no Ukrainian directions in units 1-6 |
 | Course | title and number as in `lessons.tsv`; complete letter cards; only letters already met |
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
-| Links | each link and video opens (asked once, with `--receipts`); a letter card has the video of its own letter |
-| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, named on the page; none is lost, silent, cut, late or much louder than the others |
+| Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
+| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; none is lost, silent, cut, late or much louder than the others |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 
 CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
@@ -108,7 +108,8 @@ the page changes, the receipt is old and the check fails until it is renewed.
 
 With `--receipts` a free speech recogniser also listens once to each new recording. It hears short words badly, so it
 never fails a lesson: what it doubts is printed for a person. After listening, the person adds `"listened": true` to
-that recording in the receipt. A link that refuses the machine but opens for a person gets `"opened": true`.
+that recording in the receipt. A link that refuses the machine but opens for a person gets `"opened": true`,
+and the video of a letter also its `"title"`.
 
 What the check needs: the lesson stands in `<main>` with its title as the `h1`; exercises have the heading
 "Exercise N. Name"; the lesson's word list is in `section id="words"`;

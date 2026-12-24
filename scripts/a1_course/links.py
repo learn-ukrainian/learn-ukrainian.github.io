@@ -8,10 +8,13 @@ import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
+from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
+
+from bs4 import BeautifulSoup
 
 from scripts.a1_course.page import Fault, Page
 
@@ -57,7 +60,8 @@ def _open(address: str) -> dict[str, Any]:
 
 
 def _opens(fact: dict[str, Any]) -> bool:
-    """Some sites refuse a machine. A person who has opened the page adds "opened": true to its receipt."""
+    """Some sites refuse a machine. A person who has opened the page adds "opened": true to its receipt, and for a
+    letter's video its "title"."""
     return bool(fact.get("status") == 200 or fact.get("opened"))
 
 
@@ -69,15 +73,38 @@ def ask_links(page: Page, known: dict[str, Any]) -> dict[str, Any]:
     return {address: answers.get(address) or known[address] for address in sorted(addresses(page))}
 
 
-def link_faults(page: Page, facts: dict[str, Any]) -> list[Fault]:
+def _here(page: Page, dist: Path) -> list[tuple[str, str]]:
+    """Links that stay on the site: the page and the part of it they name must exist."""
     found = []
+    home = f"/{page.path.parent.relative_to(dist).as_posix()}/"
+    for link in page.soup.select("main a[href]"):
+        href = str(link["href"])
+        address = urlsplit(urljoin(home, href))
+        # A word page of the Atlas is made on demand, not by the build.
+        if address.scheme or address.netloc or address.path.startswith("/lexicon/"):
+            continue
+        file = dist / unquote(address.path).lstrip("/")
+        file = file / "index.html" if file.is_dir() else file
+        place = f"link “{' '.join(link.get_text().split())}”"
+        if not file.is_file():
+            found.append((place, f"{href} is not on the site"))
+        elif address.fragment:
+            target = page.soup if file == page.path else BeautifulSoup(file.read_bytes(), "html.parser")
+            if not target.find(id=unquote(address.fragment)):
+                found.append((place, f"{href}: the page has no such part"))
+    return found
+
+
+def link_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
+    found = _here(page, dist)
     for address, place in addresses(page).items():
         if address not in facts:
             found.append((place, f"nobody has opened {address}; run the check with --receipts"))
         elif not _opens(facts[address]):
             found.append((place, f"{address} does not open ({facts[address]['status'] or 'no answer'})"))
     for card in (card for part in page.components if part.name == "LetterGrid" for card in part.props["letters"]):
-        title = facts.get(f"https://www.youtube.com/watch?v={card.get('video')}", {}).get("title", card["upper"])
-        if not re.search(rf"\b{card['upper']}\b", title):
+        fact = facts.get(f"https://www.youtube.com/watch?v={card.get('video')}", {})
+        title = fact.get("title", "")
+        if _opens(fact) and not re.search(rf"\b{card['upper']}\b", title):
             found.append((f"letter card {card['upper']}", f"its video is called “{title}”"))
     return [Fault(page.lesson, place, reason) for place, reason in found]

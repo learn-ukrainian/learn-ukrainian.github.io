@@ -23,10 +23,8 @@ CUT = -25.0  # dB: a whole recording begins and ends much quieter than its loude
 SOUND_FILE = re.compile(r"\.(?:mp3|m4a|og[ag]|opus|wav)$")
 TWO = " | "
 RECOGNISER = "small"  # faster-whisper; free, runs on this machine
-SOURCES = {
-    "https://www.ukrainianlessons.com/": "Anna Ohoiko",
-    "https://commons.wikimedia.org/wiki/File:": "creativecommons.org",
-}  # where a recording may come from, and what the page must then name
+ANNA = "https://www.ukrainianlessons.com/"  # Anna Ohoiko's recordings, credited by her name
+COMMONS = "https://commons.wikimedia.org/wiki/File:"  # credited by a link to the file beside a link to its licence
 
 
 def recordings(page: Page) -> dict[str, str]:
@@ -34,7 +32,7 @@ def recordings(page: Page) -> dict[str, str]:
     found: dict[str, dict[str, str]] = {}
 
     def add(address: str, text: str) -> None:
-        found.setdefault(address, {}).setdefault(" ".join(plain(word) for word in words(text)), text)
+        found.setdefault(address, {}).setdefault(_said(text), text)
 
     def walk(value: Any) -> None:
         for key, item in value.items() if isinstance(value, dict) else enumerate(value):
@@ -99,8 +97,11 @@ def _hear(paths: list[Path]) -> list[str]:
     return heard
 
 
-def _sources(lesson_data: Path, site: Path) -> dict[str, str]:
-    """Where each recording comes from: the ``recordings`` of the lesson's data, file name -> address."""
+def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, str]:
+    """Where each recording comes from: the ``recordings`` of the lesson's data, file name -> address. They are read
+    at every run, in CI too, so a changed source needs no receipt."""
+    if not recordings(page) or not lesson_data.is_file():
+        return {}
     bundle = [
         str(site / "node_modules/.bin/esbuild"),
         str(lesson_data),
@@ -110,7 +111,7 @@ def _sources(lesson_data: Path, site: Path) -> dict[str, str]:
         *(f"--loader:.{kind}=empty" for kind in ("webp", "png", "jpg", "svg")),
     ]
     code = subprocess.run(bundle, capture_output=True, check=True, timeout=60, text=True).stdout
-    code += "\nconsole.log(JSON.stringify(Object.entries(recordings).map(([key, item]) => [key, item.source])));"
+    code += "\nconsole.log(JSON.stringify(Object.entries(typeof recordings === 'undefined' ? {} : recordings).map(([key, item]) => [key, item.source])));"
     node = ["node", "--input-type=module", "-"]
     return dict(
         json.loads(subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout)
@@ -121,10 +122,9 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def listen(page: Page, dist: Path, lesson_data: Path, site: Path, known: dict[str, Any]) -> dict[str, Any]:
+def listen(page: Page, dist: Path, known: dict[str, Any]) -> dict[str, Any]:
     """Facts about each recording. ``known`` is the receipt so far; a recording already heard is not heard again."""
     found = {address: text for address, text in recordings(page).items() if (dist / address[1:]).is_file()}
-    sources = _sources(lesson_data, site) if found else {}
     new = [a for a in found if known.get(a, {}).get("sha256") != _sha256(dist / a[1:]) or known[a]["text"] != found[a]]
     measured = {address: measure(dist / address[1:]) for address in new}
     spoken = [address for address in new if words(found[address]) and measured[address]["seconds"]]
@@ -141,7 +141,6 @@ def listen(page: Page, dist: Path, lesson_data: Path, site: Path, known: dict[st
             }
         else:
             facts[address] = dict(known[address])
-        facts[address]["source"] = sources.get(Path(address).stem, "")
     return facts
 
 
@@ -158,15 +157,38 @@ def sound_doubts(facts: dict[str, Any]) -> list[str]:
     ]
 
 
-def sound_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
+def _credited(page: Page, source: str) -> bool:
+    """A paragraph may credit several recordings at once, but the licence of a picture elsewhere does not count."""
+    if source.startswith(ANNA):
+        return "Anna Ohoiko" in page.soup.get_text()
+    credits = [
+        link.find_parent(["p", "li", "td", "dd", "figcaption", "footer"])
+        for link in page.soup.select("main a[href]")
+        if unquote(str(link["href"])) == unquote(source)
+    ]
+    return any(credit and credit.select_one('a[href*="creativecommons.org/"]') for credit in credits)
+
+
+def _said(text: str) -> str:
+    return " ".join(plain(word) for word in words(text))
+
+
+def sound_faults(
+    page: Page, dist: Path, facts: dict[str, Any], source_of: dict[str, str], table: list[dict]
+) -> list[Fault]:
+    """``source_of`` comes from ``sources``, ``table`` is words.tsv."""
     found: list[tuple[str, str]] = []
     on_page = recordings(page)
+    heard = {letters for text in on_page.values() for letters in _letters(text).split()}
+    for entry in table:  # “я” on a letter card is a letter; where the table makes it a word, it must be heard as one
+        forms = {entry["word"], *_letters(entry["also"]).split()}
+        if entry["lesson"] == page.lesson and len(entry["word"]) == 1 and not forms & heard:
+            found.append(("word table", f"“{entry['word']}” is new in this lesson, and no recording says it"))
+    same: dict[str, str] = {}
     said = {plain(word) for text in on_page.values() for word in words(text)}
     silent = {plain(word): place for word, place in reversed(page_words(page).items()) if plain(word) not in said}
     found += [(place, f"“{word}” has no recording") for word, place in silent.items()]
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
-    links = " ".join(str(link["href"]) for link in page.soup.select("main a[href]"))
-    text = page.soup.get_text() + links
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
         if TWO in on_page[address]:
@@ -184,13 +206,14 @@ def sound_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
                 found.append((address, f"starts with {fact['wait']} seconds of silence"))
             if fact["edge"] > CUT:
                 found.append((address, "is cut: it begins or ends in the middle of the sound"))
-            named = next((name for start, name in SOURCES.items() if fact["source"].startswith(start)), None)
-            if named is None:
-                found.append((address, f"has no source we may use: “{fact['source']}”"))
-            elif named not in text or (
-                named != "Anna Ohoiko" and fact["source"].split("File:")[1] not in unquote(links)
-            ):
-                found.append((address, "its source or licence is not named on the page"))
+            other = same.setdefault(fact["sha256"], address)
+            if _said(on_page[other]) != _said(on_page[address]):
+                found.append((address, f"is the same recording as {other}, but stands for another word"))
+        source = source_of.get(Path(address).stem, "")
+        if not source.startswith((ANNA, COMMONS)):
+            found.append((address, f"has no source we may use: “{source}”"))
+        elif not _credited(page, source):
+            found.append((address, "its source or licence is not named on the page"))
     unused = {f"/{path.relative_to(dist)}" for path in (dist / f"audio/a1/lesson-{page.lesson:02d}").glob("*")} - {
         *on_page
     }
