@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<path d="M32 58V4M32 28 20 9M32 40 12 16M32 51 6 25M32 28 44 9M32 40 52 16M32 51 58 25" fill="none" stroke="var(--green,#326548)" stroke-width="4"/><circle cx="32" cy="6" r="5" fill="var(--red,#bd4021)" stroke="none" stroke-width="1"/><circle cx="9" cy="43" r="4" fill="var(--gold,#efab32)" stroke="none" stroke-width="1"/><circle cx="55" cy="43" r="4" fill="var(--gold,#efab32)" stroke="none" stroke-width="1"/>
+</svg>

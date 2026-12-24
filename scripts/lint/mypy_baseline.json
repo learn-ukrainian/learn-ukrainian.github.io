@@ -813,126 +813,6 @@
       "message": "Argument 1 to \"resolve_store\" has incompatible type \"str\"; expected \"Literal['lexdata', 'sources', 'vesum']\""
     },
     {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"len\" has incompatible type \"object\"; expected \"Sized\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"len\" has incompatible type \"object\"; expected \"Sized\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"__iter__\"; maybe \"__dir__\" or \"__str__\"? (not iterable)"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"append\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"append\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"items\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "index",
-      "message": "Unsupported target for indexed assignment (\"object\")"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "index",
-      "message": "Unsupported target for indexed assignment (\"object\")"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "index",
-      "message": "Unsupported target for indexed assignment (\"object\")"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "misc",
-      "message": "Generator has incompatible item type \"int\"; expected \"bool\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "operator",
-      "message": "No overload variant of \"__add__\" of \"list\" matches argument type \"object\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"aliases\" (hint: \"aliases: list[<type>] = ...\")"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"group_problems\" (hint: \"group_problems: dict[<type>, <type>] = ...\")"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"inventory\" (hint: \"inventory: dict[<type>, <type>] = ...\")"
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"raw_units\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"rendered_units\""
-    },
-    {
-      "path": "scripts/audit/a1_v1_method_one.py",
-      "code": "var-annotated",
-      "message": "Need type annotation for \"words\" (hint: \"words: dict[<type>, <type>] = ...\")"
-    },
-    {
       "path": "scripts/audit/alignment_audit.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"None | dict[Any, Any]\""
@@ -2318,26 +2198,6 @@
       "message": "Returning Any from function declared to return \"dict[Any, Any]\""
     },
     {
-      "path": "scripts/audit/errorcorrection_embed_scan.py",
-      "code": "arg-type",
-      "message": "Argument 1 to \"is_corrected_sentence\" has incompatible type \"object\"; expected \"str\""
-    },
-    {
-      "path": "scripts/audit/errorcorrection_embed_scan.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"is_corrected_sentence\" has incompatible type \"object\"; expected \"str\""
-    },
-    {
-      "path": "scripts/audit/errorcorrection_embed_scan.py",
-      "code": "arg-type",
-      "message": "Argument 3 to \"is_corrected_sentence\" has incompatible type \"object\"; expected \"str\""
-    },
-    {
-      "path": "scripts/audit/errorcorrection_embed_scan.py",
-      "code": "attr-defined",
-      "message": "\"object\" has no attribute \"strip\""
-    },
-    {
       "path": "scripts/audit/finalize_activity_quality.py",
       "code": "attr-defined",
       "message": "\"object\" has no attribute \"get\""
@@ -2476,16 +2336,6 @@
       "path": "scripts/audit/find_dead_code.py",
       "code": "var-annotated",
       "message": "Need type annotation for \"seen\" (hint: \"seen: dict[<type>, <type>] = ...\")"
-    },
-    {
-      "path": "scripts/audit/fix_level_schemas.py",
-      "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"dict[Any, Any]\""
-    },
-    {
-      "path": "scripts/audit/fix_level_schemas.py",
-      "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"dict[Any, Any]\""
     },
     {
       "path": "scripts/audit/gates.py",
@@ -5813,26 +5663,6 @@
       "message": "Argument 1 to \"_sqlite_table_names\" has incompatible type \"Connection\"; expected \"SQLiteConnection\""
     },
     {
-      "path": "scripts/build/phases/plan_contract.py",
-      "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"dict[Any, Any] | list[Any] | str\""
-    },
-    {
-      "path": "scripts/build/phases/plan_contract.py",
-      "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"str\""
-    },
-    {
-      "path": "scripts/build/phases/plan_contract.py",
-      "code": "union-attr",
-      "message": "Item \"str\" of \"Any | str\" has no attribute \"get\""
-    },
-    {
-      "path": "scripts/build/phases/plan_contract.py",
-      "code": "union-attr",
-      "message": "Item \"str\" of \"Any | str\" has no attribute \"get\""
-    },
-    {
       "path": "scripts/build/phases/wiki_compressor.py",
       "code": "attr-defined",
       "message": "\"Collection[Any]\" has no attribute \"append\""
@@ -5866,11 +5696,6 @@
       "path": "scripts/build/post_processors/_migrations.py",
       "code": "no-any-return",
       "message": "Returning Any from function declared to return \"str\""
-    },
-    {
-      "path": "scripts/build/preflight_check.py",
-      "code": "no-any-return",
-      "message": "Returning Any from function declared to return \"None | dict[Any, Any]\""
     },
     {
       "path": "scripts/build/prev_next.py",

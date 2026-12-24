@@ -1,12 +1,8 @@
-"""Curriculum batch progress: ``/api/comms/batch-progress*`` and the fleet batch snapshot.
+"""Curriculum batch progress for the batch section of the machinery ``GET /api/fleet/operations``.
 
-The routes keep their ``/api/comms`` prefix; the product entry mounts this
-router there next to the machinery comms router. ``fleet_batch_snapshot``
-feeds the batch section of the machinery ``GET /api/fleet/operations``
-through the product contribution (Monitor split, C-4687).
+The product contribution supplies ``fleet_batch_snapshot`` (Monitor split, C-4687).
 """
 
-import asyncio
 import logging
 import os
 import re
@@ -20,18 +16,14 @@ logger = logging.getLogger(__name__)
 
 from typing import Any
 
-from fastapi import APIRouter, Depends
-from lu_machinery.api.monitor_context import MonitorContext, get_ctx, resolve_context
-from lu_machinery.api.state_helpers import cache_get, cache_set, ctx_scoped_ttl_key
+from lu_machinery.api.monitor_context import MonitorContext, resolve_context
 from lu_machinery.path_safety import safe_join
-
-router = APIRouter(tags=["comms"])
 
 BATCH_LOG_TAIL_BYTES = 256 * 1024
 
 
 def _read_tail_text(path, max_bytes: int = BATCH_LOG_TAIL_BYTES) -> tuple[str, bool]:
-    """Read at most the tail of a log file for dashboard polling."""
+    """Read at most the tail of a log file."""
     size = path.stat().st_size
     if size <= max_bytes:
         return path.read_text(errors="replace"), False
@@ -76,7 +68,7 @@ def _scan_preseed_logs(ctx: MonitorContext) -> list[dict]:
         stat = lf.stat()
 
         # Parse a bounded tail for progress. Full historical preseed logs
-        # can be multi-MB and this endpoint is polled by dashboards.
+        # can be multi-MB and the fleet view polls this.
         text, truncated = _read_tail_text(lf)
         passed = len(re.findall(r"VERDICT: PASS", text))
         failed = len(re.findall(r"VERDICT: FAIL|FAILED —|ERROR:", text))
@@ -231,102 +223,6 @@ def _check_build_processes() -> tuple[list[dict], str | None]:
     return procs, None
 
 
-@router.get("/batch-progress")
-async def batch_progress(ctx: MonitorContext = Depends(get_ctx)):
-    """Live batch progress: logs + research files + running processes.
-
-    This is the main endpoint for monitoring overnight/background builds.
-    """
-    # The track rows carry counts from this context's curriculum tree, so the key names it.
-    cache_key = ctx_scoped_ttl_key(ctx, "comms_batch_progress", _preseed_log_dir(ctx), ctx.roots.curriculum_root)
-    cached = cache_get(cache_key, ttl=10.0)
-    if cached is not None:
-        return cached
-
-    logs, process_probe = await asyncio.gather(
-        asyncio.to_thread(_scan_preseed_logs, ctx),
-        asyncio.to_thread(_check_build_processes),
-    )
-    processes, process_error = process_probe
-
-    # Get all tracks that have logs or processes
-    all_tracks = set()
-    for log in logs:
-        all_tracks.add(log["track"])
-    for proc in processes:
-        all_tracks.add(proc["track"])
-
-    # Scan each track's actual file progress
-    track_progress = {}
-    for track in sorted(all_tracks):
-        tp = await asyncio.to_thread(_scan_track_progress, ctx, track)
-
-        # Find matching log
-        log = next((l for l in logs if l["track"] == track), None)
-
-        # Find matching process
-        proc = next((p for p in processes if p["track"] == track), None)
-
-        # Determine health status. A failed ps probe is not evidence the build exited.
-        if log and log["complete"]:
-            health = "complete"
-        elif proc:
-            health = "healthy" if tp["recent_30min"] > 0 or (log and log["age_seconds"] < 900) else "stalled"
-        elif process_error:
-            health = "unknown"
-        elif log and not log["complete"] and log["age_seconds"] > 600:
-            health = "dead"
-        else:
-            health = "unknown"
-
-        track_row = {
-            **tp,
-            "health": health,
-            "log": log,
-            "process": proc,
-        }
-        if process_error and health == "unknown":
-            track_row["reason"] = process_error
-        track_progress[track] = track_row
-
-    result: dict[str, Any] = {
-        "generated_at": datetime.now(UTC).isoformat(),
-        "running_processes": None if process_error else len(processes),
-        "tracks": track_progress,
-    }
-    if process_error:
-        result["errors"] = [process_error]
-    cache_set(cache_key, result)
-    return result
-
-
-@router.get("/batch-progress/{track}")
-def batch_progress_track(track: str, ctx: MonitorContext = Depends(get_ctx)):
-    """Detailed progress for one track."""
-    tp = _scan_track_progress(ctx, track)
-
-    # Get research file timeline (last 20 files)
-    try:
-        research_dir = safe_join(ctx.roots.curriculum_root, track, "research")
-    except ValueError:
-        return {**tp, "recent_files": []}
-    timeline = []
-    if research_dir.exists():
-        files = sorted(research_dir.glob("*-research.md"), key=lambda f: f.stat().st_mtime, reverse=True)
-        now = time.time()
-        for rf in files[:20]:
-            timeline.append(
-                {
-                    "slug": rf.stem.replace("-research", ""),
-                    "created_ago_seconds": int(now - rf.stat().st_mtime),
-                    "created_at": datetime.fromtimestamp(rf.stat().st_mtime, tz=UTC).isoformat(),
-                    "size_kb": round(rf.stat().st_size / 1024, 1),
-                }
-            )
-
-    return {**tp, "recent_files": timeline}
-
-
 def _non_negative_int(value: Any) -> int:
     """Normalize legacy numeric fields without reflecting arbitrary values."""
     if isinstance(value, bool):
@@ -338,7 +234,7 @@ def _non_negative_int(value: Any) -> int:
 
 
 def fleet_batch_snapshot(ctx: MonitorContext | None = None) -> dict[str, Any]:
-    """Collect the batch read models for ``GET /api/fleet/operations`` without populating their cache.
+    """Collect the batch read models for ``GET /api/fleet/operations``.
 
     The machinery fleet router sanitizes this raw snapshot into its batch
     projection; the product contribution supplies it (C-4687).

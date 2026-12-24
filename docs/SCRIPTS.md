@@ -15,6 +15,9 @@ Current operational reference for repo-local scripts and agent workflows.
 - **Seat onboarding (ownership matrix, ACPX boundary, Kimi routes retired, Buzz deferral):**
   [`docs/runbooks/agent-seat-onboarding.md`](https://github.com/agentic-machinery/machinery/blob/main/docs/runbooks/agent-seat-onboarding.md)
 
+- A1 lessons: `.venv/bin/python -m scripts.a1_course.check` checks every built lesson page (#14360); see
+  [the course page](../plans/a1-course/README.md#how-a-lesson-is-made)
+
 Before guessing CLI flags, run the tool's `--help`. The repo standard lives in
 `agents_extensions/shared/rules/cli-help-standard.md`, and touched CLIs are expected to
 meet it so agents can use them without source-diving.
@@ -1100,8 +1103,8 @@ For state queries without builds, use the **Ops API** (`docs/MONITOR-API.md`;
 live explorer `http://127.0.0.1:8765/docs`, schema
 `http://127.0.0.1:8765/openapi.json`):
 ```bash
-curl -s http://localhost:8765/api/state/track-health/a1   # Full track health
-curl -s http://localhost:8765/api/state/build-status/a1     # One track's build progress
+curl -s http://localhost:8765/api/dashboard/track/a1       # One track, module by module
+curl -s http://localhost:8765/api/batch/active             # Module builds running now
 ```
 
 ### Validation flow for existing modules
@@ -1863,8 +1866,8 @@ Two event surfaces, split by agent:
 State queries (all agents):
 
 ```bash
-curl -s http://localhost:8765/api/state/track-health/a1
-curl -s http://localhost:8765/api/state/build-status/a1
+curl -s http://localhost:8765/api/dashboard/track/a1
+curl -s http://localhost:8765/api/batch/active
 curl -s http://localhost:8765/api/delegate/active
 ```
 

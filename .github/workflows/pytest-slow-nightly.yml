@@ -142,8 +142,15 @@ jobs:
           if [[ -f ci-artifacts/quarantine-junit.xml ]]; then
             reports+=(--nightly-junit ci-artifacts/quarantine-junit.xml)
           fi
+          # The queue artifacts only count reruns of quarantined tests. With an empty
+          # registry the download took half the job and could end in a rate limit.
+          queue=(--fetch-queue)
+          if [[ "$(.venv/bin/python -c 'from lu_machinery.common.flake_quarantine import load_registry; print(len(load_registry()))')" == 0 ]]; then
+            mkdir -p "$RUNNER_TEMP/no-queue-runs"
+            queue=(--queue-dir "$RUNNER_TEMP/no-queue-runs")
+          fi
           .venv/bin/python -m lu_machinery.ci.flake_ledger "${reports[@]}" \
-            --fetch-queue --dry-run --output ci-artifacts/flake-ledger.json
+            "${queue[@]}" --dry-run --output ci-artifacts/flake-ledger.json
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Upload slow pytest evidence

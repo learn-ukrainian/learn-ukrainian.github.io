@@ -41,7 +41,6 @@ EXCLUSIONS = {
     "LevelLanding",
     "ArcLanding",
     "ArcModule",
-    "LiveStatus",
     "ActivityHelp",
     "ActivityPlaceholder",
 }

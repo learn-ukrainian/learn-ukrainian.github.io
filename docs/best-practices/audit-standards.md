@@ -24,7 +24,7 @@ MDX Gate (deterministic)
 └── 7. MDX generation         — always last, always succeeds if content passes
 ```
 
-The automated audit does not enforce the review gate. Per-track review state is read from `GET /api/state/track-health/{track}` (`final_review`, `attention`). Apply the delivery requirements in [`task-quality.md`](task-quality.md#definition-of-done-dod--may-we-close--claim-finished) as well as the applicable review and content requirements.
+The automated audit does not enforce the review gate. Per-track review state is read from `GET /api/dashboard/track/{track}` (`review_score`, `review_verdict`, `has_final_review`). Apply the delivery requirements in [`task-quality.md`](task-quality.md#definition-of-done-dod--may-we-close--claim-finished) as well as the applicable review and content requirements.
 
 ---
 
@@ -34,7 +34,7 @@ The automated audit does not enforce the review gate. Per-track review state is 
 - **Review findings** → `orchestration/{slug}/review-*.md` (raw outputs, prompts, results)
 - **Friction log** → `orchestration/{slug}/friction.yaml` (curated learnings that survive rebuilds)
 - **Global friction** → `docs/rules/global-friction.yaml` (project-wide linguistic constraints)
-- **Track health** → `GET /api/state/track-health/{track}` (aggregated build, audit, and review view)
+- **Track health** → `GET /api/dashboard/track/{track}` (build, audit and review per module)
 - **LLM-QG evidence-of-record** → `curriculum/l2-uk-en/{level}/{slug}/qg_evidence.json`
   (compact PASS evidence bound to the current module content hash)
 
@@ -58,7 +58,7 @@ The pipeline no longer auto-creates GH issues for review passes. Review artifact
 
 ### Track health
 ```bash
-curl -s http://localhost:8765/api/state/track-health/a1 | python3 -m json.tool
+curl -s http://localhost:8765/api/dashboard/track/a1 | python3 -m json.tool
 ```
 
 ---
@@ -269,8 +269,8 @@ Each module has `curriculum/l2-uk-en/{track}/status/{slug}.json`:
 
 Check status without re-auditing:
 ```bash
-curl -s http://localhost:8765/api/state/build-status/{track}   # one track
-curl -s http://localhost:8765/api/gold/inspect/{track}/{slug}  # specific module
+curl -s http://localhost:8765/api/dashboard/track/{track}   # one track
+curl -s http://localhost:8765/api/dashboard/module/{track}/{slug}  # specific module
 ```
 
 ---

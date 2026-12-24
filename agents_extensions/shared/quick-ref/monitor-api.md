@@ -39,17 +39,7 @@ Bridge for comms/discuss: `.venv/bin/python -m lu_machinery.ai_agent_bridge ask-
 
 ```bash
 # Canonical preparation decision for one module
-curl -s http://localhost:8765/api/state/preparation/hist/<slug> | python3 -m json.tool
-
-# Phase-level state for a track
-curl -s http://localhost:8765/api/state/pipeline/istorio | python3 -m json.tool
-```
-
-## Coverage Checks
-
-```bash
-# Review scores per track
-curl -s http://localhost:8765/api/state/review-coverage | python3 -m json.tool
+LU_PRODUCT_ROOT="$PWD" .venv/bin/python -m lu_machinery.orchestration.curriculum_readiness --track hist --slug <slug>
 ```
 
 ## State Endpoint Summary
@@ -57,26 +47,20 @@ curl -s http://localhost:8765/api/state/review-coverage | python3 -m json.tool
 | Endpoint | When to use |
 |----------|-------------|
 | `/api/state/summary` | Session start — total snapshot |
-| `/api/state/pipeline/{track}` | Inspect one track's v3/v4 phase progress (auto-detects per module) |
-| `/api/state/preparation/{track}/{slug}` | Before building a module (canonical readiness decision) |
-| `/api/state/review-coverage` | Review coverage health check |
-
-**Pipeline version**: All module-level responses include `pipeline_version` (`"v4"`, `"v3"`, `"unbuilt"`) and `needs_rebuild` (`true`/`false`). V4 modules return named phases (`research`..`mdx`); v3 modules return letter-coded phases (`A`..`D`).
+| `/api/dashboard/track/{track}` | One track, module by module |
 
 ## Other Useful Endpoints
 
 ```bash
-curl -s http://localhost:8765/api/state/build-status/a1    # Build progress for one track
-curl -s http://localhost:8765/api/dashboard/comms         # Broker messages + watcher
-curl -s http://localhost:8765/api/gold/inspect/{t}/{slug} # Deep module inspection
+curl -s http://localhost:8765/api/dashboard/module/{t}/{slug} # Deep module inspection
 ```
 
 ## Retired Endpoints (HTTP 404)
 
 Retired in #7942 (#7945) and #7947; return HTTP 404 without deprecation headers:
-- `GET /api/blue/live-status` → use `GET /api/state/build-status/{track}`
+- `GET /api/blue/live-status` → use `GET /api/batch/active`
 - `GET /api/rag/*` → use canonical `GET /api/sources/*`
-- `GET /api/state/ready-to-build` → use canonical `GET /api/state/preparation/{track}/{slug}`
+- `GET /api/state/ready-to-build` → use `lu_machinery.orchestration.curriculum_readiness`
 - `GET /api/cost/*` → removed with `/api/analytics/cost/*` below
 
 Removed in the 2026-11-12 product page trim (no replacement route; their data was empty):

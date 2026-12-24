@@ -10,7 +10,6 @@ from fastapi.testclient import TestClient
 from lu_machinery.api.main import app
 from lu_machinery.api.monitor_context import production_context
 
-from scripts.project_api.context import with_product_roots
 from tests.latency_budget import assert_under_budget
 
 SAMPLE_COUNT = 3
@@ -19,9 +18,6 @@ HEALTH_ENDPOINT = "/api/health"
 DASHBOARD_LOADS = {
     "index.html": [
         "/api/dashboard/overview",
-    ],
-    "comms.html": [
-        "/api/comms/batch-progress",
     ],
     "curriculum-dashboard.html": [
         "/api/dashboard/overview",
@@ -38,7 +34,6 @@ DASHBOARD_LOADS = {
         "/api/runtime/agents",
         "/api/runtime/usage?days=7",
         "/api/runtime/recent?limit=50",
-        "/api/runtime/auth",
     ],
     "routing.html": [
         "/api/state/routing-budget",
@@ -54,28 +49,17 @@ BUDGETS = {
     # Dashboard endpoints below can transitively touch filesystem scans, sqlite,
     # git, GH, RAG/textbook indexes, or cold in-memory caches. GH #1826 relaxes
     # these network/IO-bound smoke budgets to 1.5s while keeping health tight.
-    "/api/comms/batch-progress": 1.5,
-    "/api/config": 1.5,
     "/api/dashboard/module/a1/hello": 1.5,
     "/api/dashboard/overview": 1.5,
     "/api/dashboard/track/a1": 1.5,
-    "/api/dashboard/track/a1/summary": 1.5,
     "/api/delegate/tasks?limit=100": 1.5,
     "/api/orient": 1.5,
     "/api/sources/search_text?q=test&limit=5": 1.5,
     "/api/runtime/agents": 1.5,
-    "/api/runtime/auth": 1.5,
     "/api/runtime/recent?limit=50": 1.5,
     "/api/runtime/usage?days=7": 1.5,
     "/api/state/routing-budget": 1.5,
-    "/api/state/module/a1/1": 1.5,
-    "/api/state/pipeline/a1": 1.5,
-    "/api/state/review-coverage": 1.5,
     "/api/state/summary": 1.5,
-    "/api/state/track-health/a1": 1.5,
-    "/api/wiki/build-log?limit=50": 1.5,
-    "/api/wiki/quality-gate/a1": 1.5,
-    "/api/wiki/status/a1": 1.5,
 }
 
 
@@ -102,12 +86,8 @@ def three_run_perf_probe() -> Callable[[Callable[[], object]], tuple[list[object
 
 
 @pytest.mark.slow
-def test_playground_primary_endpoints_keep_health_fast(tmp_path, monkeypatch, three_run_perf_probe):
-    base_ctx = production_context()
-    image_root = tmp_path / "textbook_images"
-    image_root.mkdir()
-    test_ctx = with_product_roots(base_ctx, images_dir=image_root)
-    monkeypatch.setattr(app.state, "ctx", test_ctx)
+def test_playground_primary_endpoints_keep_health_fast(monkeypatch, three_run_perf_probe):
+    monkeypatch.setattr(app.state, "ctx", production_context())
 
     client = TestClient(app, raise_server_exceptions=False)
     endpoint_timings: list[tuple[str, str, float]] = []

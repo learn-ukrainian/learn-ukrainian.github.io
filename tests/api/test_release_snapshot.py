@@ -281,7 +281,7 @@ def test_real_release_serves_live_data_routers_with_logical_paths(
             stderr=subprocess.STDOUT,
         )
         listener.close()
-        agent_url = f"http://127.0.0.1:{port}/api/agent/module/a1/people-around-me"
+        curriculum_url = f"http://127.0.0.1:{port}/api/state/summary"
         try:
             def application_started() -> bool:
                 lines = log_path.read_text(encoding="utf-8").splitlines(keepends=True)
@@ -296,8 +296,8 @@ def test_real_release_serves_live_data_routers_with_logical_paths(
             deadline = time.monotonic() + 15
             while True:
                 try:
-                    agent_payload = _read_json(agent_url)
-                    if agent_payload.get("key_paths"):
+                    curriculum_payload = _read_json(curriculum_url)
+                    if curriculum_payload["totals"]["total"]:
                         break
                 except (urllib.error.URLError, TimeoutError):
                     pass
@@ -305,11 +305,7 @@ def test_real_release_serves_live_data_routers_with_logical_paths(
                     pytest.fail(f"release API did not become ready:\n{log_path.read_text(encoding='utf-8')}")
                 time.sleep(0.05)
 
-            curriculum_payload = _read_json(f"http://127.0.0.1:{port}/api/state/build-status/a1-v1", timeout=10)
-            preparation_payload = _read_json(
-                f"http://127.0.0.1:{port}/api/state/preparation/a1/sounds-letters-and-hello",
-                timeout=10,
-            )
+            orient_payload = _read_json(f"http://127.0.0.1:{port}/api/orient?sections=git", timeout=10)
             # The bounded live-data corpus is the proof this cold read is the
             # small discovery walk: the payload below lists only the two files
             # written above. The socket timeout is a hang guard.
@@ -323,18 +319,16 @@ def test_real_release_serves_live_data_routers_with_logical_paths(
                 process.kill()
                 process.wait(timeout=5)
 
-    key_paths = agent_payload["key_paths"]
-    assert curriculum_payload["track"] == "a1-v1"
-    assert curriculum_payload["total"] > 0
-    assert preparation_payload["track"] == "a1-v1"
-    assert preparation_payload["publication"]["source"]["path"].startswith("site/src/content/docs/a1-v1/")
-    assert "data_checkout" not in preparation_payload["authority"]
-    assert preparation_payload["authority"]["primary_checkout"]["role"] == "live_primary"
-    assert len(preparation_payload["authority"]["primary_checkout"]["head_sha"]) == 40
-    assert preparation_payload["authority"]["cwd_role"] == "other"
-    assert preparation_payload["authority"]["service_code"]["mode"] == "release"
-    assert key_paths["orchestration_dir"].startswith("curriculum/l2-uk-en/")
-    assert not key_paths["orchestration_dir"].startswith(str(release_dir))
+    track = curriculum_payload["tracks"]["a1-v1"]
+    assert track["total"] > 0
+    assert track["module_source"] == "curriculum.yaml"
+    assert track["published_mdx"] == 1
+    authority = orient_payload["git"]["authority"]
+    assert "data_checkout" not in authority
+    assert authority["primary_checkout"]["role"] == "live_primary"
+    assert len(authority["primary_checkout"]["head_sha"]) == 40
+    assert authority["cwd_role"] == "other"
+    assert authority["service_code"]["mode"] == "release"
     assert {item["path"] for item in artifact_payload["artifacts"]} == {doc_path, html_path}
     assert all(not item["path"].startswith(str(release_dir)) for item in artifact_payload["artifacts"])
     assert docs_text == "# Live release data\n"

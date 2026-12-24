@@ -1,0 +1,73 @@
+# History lessons on the site
+
+One lesson is one folder, `src/data/history/lessons/<slug>/`: `lesson.json` and its pictures.
+A new lesson needs no page code.
+
+## Bring in the next lesson
+
+Run these from `site/`.
+
+1. Take the approved folder `plans/history-drafts/<name>`. The reviewed page is
+   `render/draft.html`; `render/SHA256SUMS` lists the approved files.
+2. Import it. `--year` is the year the story begins (negative before our era) and orders the
+   section. `--era` is the colour that the period has in the timeline of the biographies: `ochre`
+   for the princes and for independent Ukraine, `pine` for the Cossack age, `indigo` for the national
+   revival, `quiet` for the revolution and the terror, `madder` for the resistance and the camps.
+
+   ```bash
+   node src/trail-post/history/import.ts ../plans/history-drafts/<name> \
+     --slug <slug> --year=1054 --era ochre
+   ```
+
+   Write a year before our era as `--year=-3900`. If the page has no opening picture, name one from the lesson with `--cover <file>`.
+
+   For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
+   (`["Київ"]`), to `lesson.json`.
+
+3. The import stops, and says where, when a word, stress mark, link or picture would change, when
+   the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a
+   new part. Never edit the text to make it pass.
+4. The import may end with a list of sentences that the old page kept only in its script. They are
+   not on the site. Show the list to the author.
+5. Look at the hidden page. The test build shows it at `/hist/`:
+
+   ```bash
+   node src/trail-post/history/build-fixture.ts   # prints the folder of the built site
+   ```
+
+6. Land `lesson.json`, the pictures and the approved `render/draft.html` together.
+
+A lesson starts with `"published": false`. It is then on no page, in no list and in no search. To
+publish it, on the order of the editor in charge, set `published` to `true` and add `whats_new`.
+A second import keeps both, and the year, the colour, `when`, `place` and a cover named with `--cover`. An opening
+picture on the approved page always comes from the page, and then `--cover` is refused.
+
+Until the first lesson is published, `/hist/` is the old page of the history track
+(`src/content/docs/hist/index.mdx`). The first published lesson takes the address. The same change
+removes the old page, adds `hist` to `dedicated` in `src/pages/[...slug].astro`, and sends every
+old address below `/hist/` to `/hist/`.
+
+## Shape of `lesson.json`
+
+`lesson.ts` holds the exact shape and checks it. In short:
+
+| Part                                               | What it is                                                     |
+| -------------------------------------------------- | -------------------------------------------------------------- |
+| `approved`                                         | The approved page and its SHA-256                              |
+| `year`, `era`, `title`, `label`, `period`, `cover` | The head of the lesson and its place in the section            |
+| `nav`                                              | The short list of contents                                     |
+| `letters`                                          | The lesson brings a font for historic letters, `letters.woff2` |
+| `sections[].blocks[]`                              | The lesson itself, in reading order                            |
+
+| Block       | What it is                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `row`       | A step of the story: text, headings, pictures, lists or a table, with its source notes. `kind: "myth"` marks a myth with its evidence. `at` ties the step to a stop on the map |
+| `beside`    | One picture next to several rows, such as a photograph and its drawing                                                                                                         |
+| `aside`     | A side story                                                                                                                                                                   |
+| `map`       | A map or a plan of a building: drawings, close-up views, a legend and the list of stops                                                                                        |
+| `dates`     | Events here and in the world, side by side                                                                                                                                     |
+| `words`     | The dictionary                                                                                                                                                                 |
+| `questions` | Questions to think about                                                                                                                                                       |
+
+Text is HTML with links, emphasis and historic letters only. Drawings are plain SVG with their own
+colours. A `fold` on a picture hides it behind a question until the reader opens it.

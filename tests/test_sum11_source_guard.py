@@ -633,7 +633,6 @@ TABLE_READERS = {
     "scripts/atlas/a1_card_projection.py": "Builds the warning box of the Atlas.",
     "scripts/atlas/word_card_sources.py": "Builds the warning box of the Atlas.",
     "scripts/audit/resolve_fixture_rights.py": "Recognises whose text a quotation is.",
-    "scripts/project_api/wiki_router.py": "Counts the rows.",
     "scripts/projects/open_model_data/inventory_existing_assets.py": "Lists what the project owns.",
     "scripts/projects/open_model_data/phase3_source_universe.py": "Lists what the project owns.",
     "scripts/rag/convert_dictionaries.py": "Builds the data.",

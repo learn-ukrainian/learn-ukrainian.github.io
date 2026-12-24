@@ -22,10 +22,8 @@ for the operator and for agents.
   occupancy, rules, session, orient composition, static delivery and the
   contract registry. It never imports product code.
 - **Product** — `scripts/project_api/`: curriculum state (`/api/state/*`
-  except `routing-budget` and `manifest`), dashboard,
-  artifacts, consultation, cost, decisions, governance, build events, images,
-  sources, site, wiki, batch, atlas jobs, `/api/comms/batch-progress*`,
-  `/api/telemetry/module-builds*`, `/api/config` and `/images/*`.
+  except `routing-budget` and `manifest`), dashboard, artifacts,
+  sources, site, batch, atlas jobs and `/api/telemetry/module-builds*`.
 - **The one product entry** — `scripts/curriculum/monitor_paths.v1.json` names
   `product_api` (`scripts.project_api.entry`). `lu_machinery/api/product_contribution.py`
   imports it through `lu_machinery.ops.product_entry.load_configured_module(name,
@@ -71,7 +69,6 @@ Versioning is intentional and multi-layer. Do not collapse them into one number.
 Set on the FastAPI app (`lu_machinery/api/main.py`). Exposed identically by:
 
 - `GET /api/health` → `version`
-- `GET /api/config` → `api_version`
 - `GET /openapi.json` → `info.version` (title **Ops API**)
 
 Bump only with a deliberate product/compat decision, not on every route tweak.
@@ -97,7 +94,6 @@ Payload contracts protect clients from silent shape breaks. Examples:
 
 | Marker | Where |
 | --- | --- |
-| `response_schema_version: "authority.v2"` | `/api/state/preparation/{track}/{slug}` |
 | `response_schema_version: "orient.v2"` | `/api/orient` |
 | `response_schema_version: "comms.v2"` | `/api/comms` |
 | `response_schema_version: "session-streams.v3"` | `/api/session-streams` |
@@ -310,8 +306,8 @@ curl -s "http://localhost:8765/api/delegate/active"
 curl -s "http://localhost:8765/api/worktrees"
 curl -s "http://localhost:8765/api/comms/inbox?agent=claude-infra"
 
-# 4. Pull authoritative curriculum state only when selecting a module.
-curl -s "http://localhost:8765/api/state/preparation/c1/<slug>"
+# 4. Ask for the canonical preparation decision only when selecting a module.
+LU_PRODUCT_ROOT="$PWD" .venv/bin/python -m lu_machinery.orchestration.curriculum_readiness --track c1 --slug <slug>
 
 # 5. Do NOT fetch the full rules payload at cold start. Fetch it on demand before
 # the first dispatch, and again only when the manifest rules hash changes.
@@ -643,10 +639,6 @@ LU_MONITOR_HOST_ID="<opaque id>" \
   --lineage-id example-lineage
 ```
 
-### `GET /api/config`
-
-Returns level configuration and API version.
-
 ### Error Responses
 
 All endpoints return errors in consistent JSON format:
@@ -667,7 +659,7 @@ errors.
 
 ### `GET /api/occupancy[?host_id=x][&fresh=true]`
 
-Opaque host occupancy for drivers. Reuses the atlas-jobs load cache (no second probe board). The default payload always enumerates opaque hosts `host-teacher` and observer-only `mac-operator` (plus any additional mapped hosts). Ghost `host-job` is not a default glance row and is not queryable unless mapped via `MONITOR_OCCUPANCY_HOST_IDS`. When the map is empty, the Linux API process fills `host-teacher` in-process (local load + seats) instead of `unavailable/unreachable`. The Mac row stays visible when the observer store is empty or Monitor just restarted; with no live observer or load it is `status: "unavailable"` and is never rendered idle by omission. Live observer heartbeats still merge into that row. Host mappings are configured via `MONITOR_OCCUPANCY_HOST_IDS` (`canonical=opaque-id,...`). Unmapped remote hosts return `status: "unavailable"` with `idle_or_empty: false` — unreachable burn is unknown, not proven idle. Canonical aliases are never used as JSON keys.
+Opaque host occupancy for drivers. Reads one shared in-process host-load cache. The default payload always enumerates opaque hosts `host-teacher` and observer-only `mac-operator` (plus any additional mapped hosts). Ghost `host-job` is not a default glance row and is not queryable unless mapped via `MONITOR_OCCUPANCY_HOST_IDS`. When the map is empty, the Linux API process fills `host-teacher` in-process (local load + seats) instead of `unavailable/unreachable`. The Mac row stays visible when the observer store is empty or Monitor just restarted; with no live observer or load it is `status: "unavailable"` and is never rendered idle by omission. Live observer heartbeats still merge into that row. Host mappings are configured via `MONITOR_OCCUPANCY_HOST_IDS` (`canonical=opaque-id,...`). Unmapped remote hosts return `status: "unavailable"` with `idle_or_empty: false` — unreachable burn is unknown, not proven idle. Canonical aliases are never used as JSON keys.
 
 The Hosts panel of the machinery orient page (served by machinery at `/machinery`) displays each host's observation status, source age
 at lookup, occupancy, and error. Null or missing source age displays as unknown.
@@ -778,33 +770,11 @@ curl -s -X POST http://127.0.0.1:8765/api/observer/presence \
 
 These are the primary endpoints for understanding pipeline state. All are read-only GETs.
 
-### `GET /api/state/preparation/{track}/{slug}[?evidence=summary|expanded]`
-
-One canonical, fail-closed module preparation decision. The route calls
-`curriculum_readiness.evaluate_preparation()` and passes through its vocabulary
-unchanged: `module_state`, `preparation_state`, `state`, and `next_action`
-(`stop`, `prepare`, `plan`, `build`, or `certify`). It adds only the orthogonal
-learner publication observation and a shared authority envelope.
-
-```bash
-curl -s http://localhost:8765/api/state/preparation/bio/knyahynia-olha | .venv/bin/python -m json.tool
-curl -s "http://localhost:8765/api/state/preparation/a1/sounds-letters-and-hello?evidence=expanded" | .venv/bin/python -m json.tool
-```
-
-Summary mode returns reason codes, owners, preparation identity, compact source
-identities, manifest/profile identities, and the fixed repository identity.
-Expanded mode additionally embeds the already schema-validated canonical
-preparation result and individual bundle/publication source hashes. No response
-contains a `ready` boolean: `next_action` is the sole generation disposition.
-An off-manifest slug returns the canonical stop decision with HTTP `404`.
-Production release snapshots label their linked data root `live_primary`;
-development servers identify a dispatch or other linked worktree explicitly.
-
 ### `GET /api/state/summary`
 
 Legacy pipeline and artifact telemetry snapshot. Use
-`/api/state/preparation/{track}/{slug}`—not this route—for active curriculum membership or a
-generation decision.
+`lu_machinery.orchestration.curriculum_readiness`, not this route, for active curriculum
+membership or a generation decision.
 
 ```bash
 curl -s http://localhost:8765/api/state/summary | python3 -m json.tool
@@ -876,310 +846,6 @@ Sample response:
 
 ---
 
-### `GET /api/state/pipeline/{track}`
-
-Per-module phase state for one track. Shows each module's phase progress and generation label.
-
-```bash
-curl -s http://localhost:8765/api/state/pipeline/istorio | python3 -m json.tool
-curl -s http://localhost:8765/api/state/pipeline/a1 | python3 -m json.tool
-```
-
-Returns:
-```json
-{
-  "track": "a1",
-  "profile": "core",
-  "is_seminar": false,
-  "meta": {"source": "fs:orchestration+audit+research", "cache": "miss", "stale_after_s": 60},
-  "modules": [
-    {
-      "num": 1, "slug": "sounds-letters-and-hello",
-      "pipeline_version": "v6",
-      "phases": {
-        "check": {"status": "complete", "ts": "2026-03-20T14:00:00Z"},
-        "research": {"status": "complete", "ts": "2026-03-20T14:01:00Z"},
-        "write": {"status": "complete", "ts": "2026-03-20T14:05:00Z"},
-        "publish": {"status": "pending"}
-      },
-      "audit": "pass",
-      "words": 1500,
-      "word_target": 1200,
-      "research_score": null,
-      "generated_md": true,
-      "published_mdx": true,
-      "dossier": {"exists": false, "source": null}
-    }
-  ]
-}
-```
-
-All module-level responses include `needs_rebuild: true|false` and a `pipeline_version` label derived from the module's orchestration state.
-
-Current phases: `check`, `research`, `write`, `exercises`, `annotate`, `enrich`, `verify`, `publish`.
-Legacy modules expose their recorded phase keys as-is.
-
-Some phase entries include an `executor` object with `type` (llm/script), `agent`, and `model`.
-
-Phase statuses: `"pending"` | `"complete"` | `"failed"` | `"in_progress"`
-
----
-
-### `GET /api/state/build-status/{track}`
-
-Compact live build progress for one track. **One call tells you: what's building, how many done, recent completions.**
-
-```bash
-curl -s http://localhost:8765/api/state/build-status/a1 | python3 -m json.tool
-```
-
-Returns:
-```json
-{
-  "track": "a1", "total": 44,
-  "done": 11, "building": 1, "queued": 32, "failed": 0,
-  "progress": "11/44 (25%)",
-  "currently_building": [{"num": 12, "slug": "the-accusative-ii-people", "phase": "B"}],
-  "recent_completions": [
-    {"num": 11, "slug": "the-accusative-i-things", "phase": "D", "audit": "pass", "words": "2789/2000"}
-  ]
-}
-```
-
-Cache TTL: 15 seconds (designed for live monitoring).
-
----
-
-### `GET /api/state/module-range/{track}`
-
-Deterministic committed-file status for a module number range. Use this for
-questions like "what is left for B2 M32-M41?" without spending model context on
-manual repo scans.
-
-With `MONITOR_API_BASE` set to the monitor host:
-
-```bash
-curl -s "${MONITOR_API_BASE}/api/state/module-range/b2?start=32&end=41" | .venv/bin/python -m json.tool
-```
-
-The endpoint checks committed source files, generated MDX, and durable score
-docs. It intentionally does not depend on `status/*.json`, `audit/*-review.md`,
-or local orchestration artifacts because those are runtime state and are not
-committed.
-
-Returns:
-```json
-{
-  "track": "b2",
-  "range": {"start": 32, "end": 41},
-  "total": 10,
-  "complete": 10,
-  "content_complete": 10,
-  "score_persisted": 10,
-  "incomplete": 0,
-  "remaining": [],
-  "modules": [
-    {
-      "num": 32,
-      "slug": "phonetic-stylistic-devices",
-      "status": "complete",
-      "complete": true,
-      "content_complete": true,
-      "score_persisted": true,
-      "files": {"module": true, "activities": true, "vocabulary": true, "mdx": true},
-      "missing_files": [],
-      "missing": []
-    }
-  ],
-  "deterministic": true,
-  "source": "fs:plans+content+mdx+score-docs"
-}
-```
-
----
-
-### `GET /api/state/build-stats/{track}`
-
-V6 build attempt history from `build-stats.jsonl`. Each V6 build appends a line to this file; this endpoint reads and summarizes it.
-
-```bash
-curl -s http://localhost:8765/api/state/build-stats/a1 | python3 -m json.tool
-```
-
-Returns:
-```json
-{
-  "track": "a1",
-  "total_attempts": 12,
-  "successes": 8,
-  "unique_modules": 5,
-  "success_rate": "66.7%",
-  "entries": [
-    {
-      "slug": "sounds-letters-and-hello",
-      "attempt": 2,
-      "result": "success",
-      "timestamp": "2026-03-20T14:15:00Z",
-      "duration_seconds": 180
-    }
-  ]
-}
-```
-
-`entries` returns the last 50 build attempts (most recent first). Use this to monitor V6 build reliability, identify modules that need multiple attempts, and track overall build success rates.
-
----
-
-### `GET /api/state/module/{track}/{num}`
-
-Single module deep-dive — **everything about one module in one call**, including related broker messages.
-
-```bash
-curl -s http://localhost:8765/api/state/module/a1/9 | python3 -m json.tool
-```
-
-Returns:
-- `pipeline_version` — current generation label or legacy/unbuilt marker
-- `phases` — phase map from the module's recorded orchestration state
-- `audit` — status, word_count, word_target, blocking_issues
-- `research` — exists, quality score (0-10). Detects both research files and knowledge packets
-- `review` — exists, **score** (numeric, e.g. 8.7), **verdict** (PASS/FAIL) *(#971)*
-- `friction` — **active** count, **resolved** count, **items** list with id/type/description *(#970/#971)*
-- `stress` — **mismatches** count, **unknown** count, **details** (from D.0 screen cache) *(#971)*
-- `prompt_review` — whether `/prompt-review` has been run (bool, checks `audit/{slug}-prompt-review.md`)
-- `content_review` — whether `/content-review` has been run (bool, checks `audit/{slug}-content-review.md`)
-- `final_review` — verdict (APPROVE/NEEDS_WORK), issue count, issue summaries
-- `enriched` — whether the plan records versioned changes in `plan_fixes`
-- `consultations` — list of consultation attempts from `--consult` runs (num, outcome, scope, action, confidence, timestamp)
-- `comms` — last 15 broker messages related to this module's slug
-
----
-
-### `GET /api/state/final-reviews/{track}`
-
-Phase F results aggregated per track. Shows approval rate, issue patterns, rejected modules.
-
-```bash
-curl -s http://localhost:8765/api/state/final-reviews/a1 | python3 -m json.tool
-```
-
-Returns:
-```json
-{
-  "track": "a1",
-  "total_reviewed": 40, "approved": 37, "rejected": 3,
-  "pending_review": 0, "approval_rate": "92%",
-  "issue_patterns": {"FACTUAL": 2, "MISSING": 1},
-  "rejected_modules": [{"num": 27, "slug": "colors-and-clothing", "verdict": "NEEDS_WORK", "issue_count": 10}]
-}
-```
-
-`issue_patterns` counts keywords (FACTUAL, PLAN COMPLIANCE, ACTIVITY, ANTI-SURZHYK, etc.) across all issues.
-
----
-
-### `GET /api/state/track-health/{track}`
-
-**One call to know everything about a track.** Each delivery stage is a separate count from its own record, with `source` naming that record. Audit pass is not one of those stages.
-
-```bash
-curl -s http://localhost:8765/api/state/track-health/a1 | python3 -m json.tool
-```
-
-Returns:
-```json
-{
-  "track": "a1", "total": 44,
-  "build": {
-    "content_phase_complete": 15, "pct": 34,
-    "source": "curriculum/l2-uk-en/{track}/orchestration/{slug}/state.json phase write (v6), content (v5), or v3-B (v3) status=complete"
-  },
-  "audit": {"passing": 40, "failing": 0, "pct": 91},
-  "enrichment": {
-    "with_revision_log": 44, "pct": 100,
-    "source": "curriculum/l2-uk-en/plans/{track}/{slug}.yaml non-empty plan_fixes"
-  },
-  "final_review": {
-    "reviewed": 40, "approved": 37, "approval_rate": "92%",
-    "source": "curriculum/l2-uk-en/{track}/review/{slug}-final-review.md ===VERDICT=== APPROVE ===END_VERDICT==="
-  },
-  "published": {
-    "count": 12, "pct": 27,
-    "source": "site/src/content/docs/{track}/{slug}.mdx or site/src/content/docs/{track}/{slug}/index.mdx"
-  },
-  "merged": {
-    "count": 12, "pct": 27, "available": true,
-    "source": "git ls-tree origin/main -- site/src/content/docs/{track}/{slug}.mdx or site/src/content/docs/{track}/{slug}/index.mdx"
-  },
-  "words": {"avg_ratio": "1.31x"},
-  "eta": {"remaining": 29, "minutes": 142, "display": "~142min (2h22m)"},
-  "attention": [{"num": 27, "slug": "colors-and-clothing", "reason": "final_review_NEEDS_WORK", "detail": "10 issues"}]
-}
-```
-
-`published.count` is how many plan slugs have a learner page on the monitor project tree. Seminars use `{slug}.mdx`. Core lessons use `{slug}/index.mdx`. `merged.count` is how many of those same paths are blobs in `origin/main`. When git cannot answer, `merged.count` is null and `merged.available` is false; that is not a zero. `final_review.approved` counts the APPROVE verdict only. `build.content_phase_complete` counts the content phase in orchestration state. None of these fields is an audit-pass total.
-
-ETA is calculated from the rate of recent content-phase completions. Cache TTL: 30 seconds.
-
----
-
-### Retired Legacy Endpoint — `GET /api/state/ready-to-build` (HTTP 404)
-
-`GET /api/state/ready-to-build` previously returned legacy research-complete candidates.
-It was retired in #7947. Requests do not operate with deprecation headers and return HTTP `404 Not Found`.
-Callers must use canonical `/api/state/preparation/{track}/{slug}`.
-
----
-
-### `GET /api/state/scores/{track}` and `GET /api/state/scores/{track}/{slug}`
-
-Per-module **status + LLM-QG quality scores** — the live view for watching the
-seminar quality-gate prototype converge to ≥8. Source of truth:
-`curriculum/l2-uk-en/<track>/<slug>/llm_qg.json` (`.aggregate` + `.dimensions`)
-plus the audit status cache. Always fresh (small reads, no TTL cache) so polling
-during a build reflects the latest correction round.
-
-```bash
-curl -s http://localhost:8765/api/state/scores/b2 | python3 -m json.tool
-curl -s http://localhost:8765/api/state/scores/b2/passive-voice-system | python3 -m json.tool
-```
-
-Track response: `{track, count, scored, modules[], meta}`. Each module:
-
-```json
-{
-  "track": "b2", "num": 4, "slug": "passive-voice-system",
-  "status": "not_run", "word_count": null, "word_target": null,
-  "scored": true,
-  "aggregate": {
-    "verdict": "REVISE", "terminal_verdict": "PASS",
-    "min_score": 7.0, "min_dim": "pedagogical",
-    "failing_dims": ["pedagogical", "engagement", "tone"], "warning_dims": [...]
-  },
-  "dimensions": {"pedagogical": 7.0, "naturalness": 10.0, "decolonization": 10.0,
-                 "engagement": 7.0, "tone": 7.5}
-}
-```
-
-- A module not yet QG-scored returns `scored: false`, `aggregate: null`, `dimensions: {}`.
-- `dimensions` is read generically, so a newly-added dim (e.g. `beauty` once the
-  seminar gate Phase A lands) appears automatically with no endpoint change.
-- Unknown track or slug → `404`.
-
----
-
-### `GET /api/state/review-coverage`
-
-Per-track review and final-review coverage + quality signal.
-
-```bash
-curl -s http://localhost:8765/api/state/review-coverage | python3 -m json.tool
-```
-
-Parses `review/*-review.md` to extract `Overall Score: X/10` and `Status: PASS|FAIL`.
-
----
-
 ### `GET /api/state/routing-budget` — per-account Claude rows
 
 A response is the last complete snapshot. While that snapshot is inside its 15-second TTL, or still inside the 900-second stale threshold after the TTL, the handler returns it and lets at most one refresh run off the request path. Past the stale threshold the same snapshot is returned and no longer authorizes a lane. A refresh parses a task file again only when its fingerprint changes: name, modification time, change time, size, or inode. This covers the active-task summary and the lane-health scan. Unchanged files are not read again. Payload fields, `diagnostics.stale`, `diagnostics.data_age_s`, and the stale threshold are unchanged.
@@ -1207,16 +873,10 @@ Attribution: a row is `ok` only on positive proof that it measured the bound acc
 ```bash
 # What's building right now (active orchestration dirs, < 15 min old)
 curl -s http://localhost:8765/api/batch/active
-
-# Dispatcher state (batch queue)
-curl -s http://localhost:8765/api/batch/dispatcher
 ```
 
 ### Audit & quality (existing dashboard router)
 ```bash
-# One track's build progress
-curl -s http://localhost:8765/api/state/build-status/a1
-
 # Per-module detail for a track
 curl -s http://localhost:8765/api/dashboard/track/hist
 
@@ -1224,26 +884,17 @@ curl -s http://localhost:8765/api/dashboard/track/hist
 curl -s http://localhost:8765/api/dashboard/module/a1/my-world-objects
 ```
 
-### Communications (old)
-```bash
-# Message broker status + recent messages (legacy)
-curl -s http://localhost:8765/api/dashboard/comms
-```
-
 ---
 
 ## Sources & Search Endpoints — `/api/sources/`
 
-Public Monitor endpoints for SQLite FTS5 source corpora, textbook chunks, literary texts, and on-disk textbook image browse.
+Public Monitor endpoint for textbook text search. For literary texts, dictionaries and table counts use the `sources` MCP server.
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | `/api/sources/stats` | SQLite source database status, point counts, and table list |
 | GET | `/api/sources/search_text?q=...[&grade=...][&subject=...][&trust_tier=...][&limit=5]` | Search Ukrainian school textbook chunks (Grades 1–11) |
-| GET | `/api/sources/search_literary?q=...[&work=...][&genre=...][&period=...][&limit=5]` | Search literary and primary texts |
-| GET | `/api/sources/browse_images[?grade=...][&sort=size|name|grade][&page=0][&per_page=100]` | Browse textbook images on disk with pagination |
 
-`GET /api/sources/search_images` was removed in #8524. The vector image index behind it is retired. Nothing in the API logs for the previous 30 days called it, and on-disk browse stays at `/api/sources/browse_images`.
+`GET /api/sources/search_images` was removed in #8524. The vector image index behind it is retired. Nothing in the API logs for the previous 30 days called it.
 
 ### Retired Legacy Alias — `/api/rag/*` (HTTP 404)
 
@@ -1254,33 +905,6 @@ Public Monitor endpoints for SQLite FTS5 source corpora, textbook chunks, litera
 - **Public Monitor (`127.0.0.1:8765`)**: Exposes pipeline dashboards, cold-start orient, state queries, comms, build events, and local sources (`/api/sources/*`).
 - **Private Teacher (`127.0.0.1:8443` / `127.0.0.1:8788`)**: Hramatka lesson support, linguistics verification, and teacher dashboard services (`/api/hramatka/*`) run from `./services.sh` in the private repository and are **not** mounted on the public Monitor process.
 - **Health probes**: Public Monitor's health probe is `GET /api/health`. Kubernetes-style `/api/readyz` or `/readyz` probes are not mounted (return 404).
-
----
-
-## Agent Comms Endpoints — `/api/comms/`
-
-Batch progress tracking. The agent inbox is described under Cold-Start Consolidation below. The message, conversation, zombie, stats, health and active-process routes were removed in lu-machinery 0.1.31 (machinery #756).
-
-### `GET /api/comms/batch-progress`
-
-Track-level batch progress for overnight/background builds. Shows health status per track.
-
-```bash
-curl -s http://localhost:8765/api/comms/batch-progress | python3 -m json.tool
-```
-
-Returns per-track:
-- `health` — `"healthy"` | `"stalled"` | `"dead"` | `"complete"` | `"unknown"`
-- `research_done` / `total_expected` / `remaining`
-- `throughput_per_hour` — files created in last 30 min, annualized
-- `log` — preseed log info (passed/failed counts, last line, age)
-- `process` — running PID info (if active)
-
-Health logic: `complete` (log says BATCH COMPLETE) > `healthy` (process running + recent files) > `stalled` (process running but no recent files) > `dead` (no process, stale log).
-
-### `GET /api/comms/batch-progress/{track}`
-
-Detailed progress for one track. Includes a timeline of the 20 most recent research files.
 
 ---
 
@@ -1347,170 +971,7 @@ near-zero bytes for these payloads.
 
 ```bash
 # Canonical preparation for an exact active module.
-curl -s http://localhost:8765/api/state/preparation/c1/<slug>
-```
-
----
-
-## Decision Journal — `/api/decisions/`
-
-Exposes the decision journal (`docs/decisions/decisions.yaml`) — architectural and design decisions with expiry tracking.
-
-### `GET /api/decisions[?status=active]`
-
-All decisions, optionally filtered by status (`active`, `superseded`, `expired`, `archived`).
-
-```bash
-curl -s http://localhost:8765/api/decisions | python3 -m json.tool
-curl -s "http://localhost:8765/api/decisions?status=active" | python3 -m json.tool
-```
-
-### `GET /api/decisions/stale`
-
-Active decisions past their expiry date — need re-evaluation. Uses same staleness logic as `scripts/audit/check_decisions.py`.
-
-```bash
-curl -s http://localhost:8765/api/decisions/stale | python3 -m json.tool
-```
-
-### `GET /api/decisions/budget`
-
-Budget status: active count vs max (50), warning threshold (40).
-
-```bash
-curl -s http://localhost:8765/api/decisions/budget | python3 -m json.tool
-```
-
-Response:
-```json
-{
-  "active_count": 5,
-  "total_count": 5,
-  "budget_max": 50,
-  "budget_warn": 40,
-  "status": "ok"
-}
-```
-
-### `GET /api/decisions/scope/{scope}`
-
-Filter by scope: `pipeline`, `content`, `architecture`, `tooling`, `pedagogy`.
-
-```bash
-curl -s http://localhost:8765/api/decisions/scope/pipeline | python3 -m json.tool
-```
-
-### `GET /api/decisions/{dec_id}`
-
-Single decision by ID (e.g., `dec-001`). Includes `is_stale` boolean.
-
-```bash
-curl -s http://localhost:8765/api/decisions/dec-001 | python3 -m json.tool
-```
-
----
-
-## Wiki Compilation — `/api/wiki/`
-
-Read-only observability for compiled wiki articles, quality gate results, build logs, and source inventory.
-
-### `GET /api/wiki/status/{track}`
-
-Per-module wiki status for one track: compile flag, words, timestamp, and source count.
-
-Response:
-```json
-[
-  {
-    "slug": "kyivan-rus",
-    "compiled": true,
-    "word_count": 1820,
-    "compiled_at": "2026-04-10T18:45:00+00:00",
-    "source_count": 7
-  }
-]
-```
-
-### `GET /api/wiki/article/{track}/{slug}`
-
-Single article metadata with a 500-character preview.
-
-Response:
-```json
-{
-  "track": "hist",
-  "slug": "kyivan-rus",
-  "compiled": true,
-  "path": "wiki/periods/kyivan-rus.md",
-  "word_count": 1820,
-  "preview": "# Kyivan Rus\\n\\nKyivan Rus was ...",
-  "source_count": 7,
-  "compiled_at": "2026-04-10T18:45:00+00:00"
-}
-```
-
-### `GET /api/wiki/quality-gate/{track}`
-
-Runs the wiki quality gate for one track only.
-
-Response:
-```json
-{
-  "hist": {
-    "periods/kyivan-rus.md": [
-      "SHORT (900w < 1500)"
-    ]
-  }
-}
-```
-
-### `GET /api/wiki/build-log[?track=x&limit=50]`
-
-Recent structured build events, optionally filtered to one track.
-
-Response:
-```json
-{
-  "events": [
-    {
-      "ts": "2026-04-10T18:45:00+00:00",
-      "track": "hist",
-      "slug": "kyivan-rus",
-      "event": "compile"
-    }
-  ]
-}
-```
-
-### `GET /api/wiki/sources`
-
-Row counts for the wiki `data/sources.db` tables and a total entry count.
-
-Response:
-```json
-{
-  "tables": [
-    {"name": "textbooks", "row_count": 12034},
-    {"name": "sum11", "row_count": 127001}
-  ],
-  "total_entries": 139035
-}
-```
-
-### `GET /api/wiki/sources/{track}/{slug}`
-
-Source availability for one module from its discovery file.
-
-Response:
-```json
-{
-  "keywords": ["Київська Русь", "князі"],
-  "literary_chunks": [],
-  "textbook_chunks": [
-    {"chunk_id": "abc123_c0001"}
-  ],
-  "literary_files": []
-}
+LU_PRODUCT_ROOT="$PWD" .venv/bin/python -m lu_machinery.orchestration.curriculum_readiness --track c1 --slug <slug>
 ```
 
 ---
@@ -2640,60 +2101,44 @@ The following legacy endpoints and route aliases have been completely retired an
 
 | Retired Route | Canonical Replacement | Status | Notes |
 |---|---|---|---|
-| `GET /api/blue/live-status` | `GET /api/state/build-status/{track}` | 404 Not Found | Retired in #7942 (#7945); callers migrated to `/api/state/build-status` |
-| `GET /api/blue/*` | `GET /api/state/*`, `GET /api/artifacts/*` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
+| `GET /api/blue/live-status` | `GET /api/batch/active` (running module builds) | 404 Not Found | Retired in #7942 (#7945) |
+| `GET /api/blue/*` | `GET /api/state/summary` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
 | `GET /api/gold/*` | `GET /api/dashboard/module/{track}/{slug}`, `GET /api/state/*` | 404 Not Found | Router removed in the Monitor cull (C-4686, C-4687); no runtime caller and no access-log hit since 2026-11-03 |
 | `GET /api/rag/*` | `GET /api/sources/*` | 404 Not Found | Retired in #7942 (#7945); alias prefix unmounted, canonical endpoints are under `/api/sources/*` |
-| `GET /api/state/ready-to-build` | `GET /api/state/preparation/{track}/{slug}` | 404 Not Found | Retired in #7947; callers migrated to `/api/state/preparation` |
+| `GET /api/state/ready-to-build` | `lu_machinery.orchestration.curriculum_readiness` | 404 Not Found | Retired in #7947 |
 | `GET /api/cost/*` | none | 404 Not Found | Retired in #7947; its canonical `/api/analytics/cost/*` was removed in the 2026-11-12 product page trim |
 | `GET /api/analytics/cost/*` | `LU_PRODUCT_ROOT="$PWD" .venv/bin/python -m lu_machinery.telemetry.cost_report` | 404 Not Found | Removed in the 2026-11-12 product page trim; every cost window was empty |
 | `/api/build/events/*` | none | 404 Not Found | Removed in the 2026-11-12 product page trim; no dispatch metadata files exist to read |
 | `/api/consultation/*` | none | 404 Not Found | Removed in the 2026-11-12 product page trim; queue and history were empty and nothing writes them |
-| `/api/images/*` | `GET /api/sources/browse_images` | 404 Not Found | Removed in the 2026-11-12 product page trim; no textbook image index exists |
+| `/api/images/*` | none | 404 Not Found | Removed in the 2026-11-12 product page trim; no textbook image index exists |
 | `/api/admin/*` | `GET /api/health` | 404 Not Found | Removed in the 2026-11-12 product page trim, including the backup DELETE endpoint |
+| `/api/agent/*` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `/api/decisions/*` | `docs/decisions/decisions.yaml` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/state/governance` | `GET /api/orient?sections=governance` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/state/reviewer-ghosts/{track}` | none | 404 Not Found | Removed in machinery#3334; the curriculum has no ghost-review file |
+| `/api/wiki/*` | `GET /api/orient?sections=wiki` (counts only) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/dashboard/activity-config` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/dashboard/comms*` | `GET /api/comms/messages` | 404 Not Found | Removed in machinery#3334; the addresses only returned a retirement notice |
+| `GET /api/dashboard/pipeline` | `GET /api/state/summary` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/dashboard/track/{track_id}/summary` | `GET /api/dashboard/track/{track_id}` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `/api/batch/checkpoints`, `/api/batch/dispatcher*`, `/api/batch/failures`, `/api/batch/usage` | `GET /api/batch/active` (running module builds) | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/comms/batch-progress*` | `GET /api/fleet/operations` (batch section) | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/config` | `GET /api/health` (version) | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/sources/browse_images` | none | 404 Not Found | Removed in machinery#3334; no textbook image index exists |
+| `GET /api/sources/search_literary` | `sources` MCP `search_literary` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/sources/stats` | `sources` MCP `collection_stats` | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /images/{path}` | none | 404 Not Found | Removed in machinery#3334; no reader and no call in seven days |
+| `GET /api/artifacts/{track}/{slug}` and its `/drift`, `/files`, `/force-preview`, `/review-snapshot` | none | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/state/preparation/{track}/{slug}` | `python -m lu_machinery.orchestration.curriculum_readiness --track {track} --slug {slug}` | 404 Not Found | Removed in machinery#3334; the command gives the same decision |
+| `GET /api/state/pipeline/{track}`, `/build-status/{track}`, `/range/{track}`, `/research/{track}`, `/track-health/{track}` | `GET /api/dashboard/track/{track_id}` | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/state/module/{track}/{num}`, `/module/{track}/slug/{slug}` | `GET /api/dashboard/module/{track_id}/{slug}` | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `GET /api/state/build-stats*`, `/final-reviews/{track}`, `/llm-qg/{track}`, `/module-range/{track}`, `/review-coverage`, `/scores/{track}*` | none | 404 Not Found | Removed in machinery#3334; nothing reads them |
+| `/api/atlas-jobs*` | `.venv/bin/python -m scripts.lexicon.runner.atlas_job` (`submit`, `status`, `close`, `list`); host load: `GET /api/occupancy` | 404 Not Found | Removed in machinery#3334; nothing reads them |
 
 
 ---
 
-## Content-Delivery-to-Production — `/api/artifacts/*`, `/api/site/*` (#1309)
-
-Two routers with an **explicit boundary**:
-
-- `/api/artifacts/*` answers whether the internal artifact gates are
-  green — content exists, frontmatter present, word target met, audit
-  passes, final review recorded as PASS, plan not changed after build.
-  `artifact_gates_green` is that conjunction. It is not merged and not
-  published.
-- `/api/site/*` answers "is the public site actually up?" —
-  reachability, freshness, recent GH Pages deploys.
-
-Codex flagged in review that mixing these would muddy the contract;
-the split keeps each router's purpose obvious.
-
-### `GET /api/artifacts/{track}/{slug}`
-
-Per-module gate snapshot. Returns `artifact_gates_green` (bool — true iff every
-named gate is green) plus the individual gates so clients can surface
-exactly which check failed. The flag does not mean the module is merged
-or published.
-
-```json
-{
-  "track": "a1", "slug": "hello-who-are-you",
-  "gates": {
-    "content_exists":    true,
-    "frontmatter_valid": true,
-    "word_target_met":   true,
-    "audit_pass":        true,
-    "final_review_pass": true,
-    "plan_fresh":        true
-  },
-  "artifact_gates_green": true,
-  "audit": {"status": "pass", "word_count": 1230, "word_target": 1200, ...},
-  "review": {"score": 9.4, "verdict": "PASS"},
-  "final_review": {"exists": true, "verdict": "PASS", ...}
-}
-```
+## Public site deployments — `/api/site/*` (#1309)
 
 ### `GET /api/site/deployments[?limit=5]`
 
@@ -2707,37 +2152,7 @@ installed, etc.) — check the string and retry, don't retry blindly.
 ## Codex-Requested Follow-ups (#1313)
 
 After the P0-P3 work shipped, Codex asked for ten deterministic
-scoped views. Nine of those ten landed as follow-up commits on the
-same PR (#10 agent_help was already covered by P1 manifest + rules
-+ session). All follow below under their final URLs.
-
-### Range status — `GET /api/state/range/{track}?start=N&end=M`
-
-Compact per-module table for one slice. One call replaces N
-``/api/state/pipeline`` reads plus cross-referencing. Ideal for
-overnight batch runs.
-
-```json
-{
-  "track": "a1", "start": 1, "end": 5, "count": 5,
-  "modules": [
-    {"num": 1, "slug": "hello", "phase": "review", "phase_status": "in_progress",
-     "worker": "claude", "audit": "pass", "review_score": 9.4,
-     "words": 1300, "word_target": 1200, "blocker": null,
-     "pipeline_version": "v6", "needs_rebuild": false}
-  ]
-}
-```
-
-`blocker` is derived on the server from the module's state:
-
-| Value | Meaning |
-|---|---|
-| `"failed:<phase>"` | a phase status is `"failed"` in state.json |
-| `"audit_fail"` | audit verdict is `"fail"` but no failed phase |
-| `"gate:<name>"` | audit has `blocking_issues` and the first names a gate |
-| `"audit_issue"` | audit has `blocking_issues` but no specific gate |
-| `null` | nothing known to be blocking |
+scoped views. Those still served follow below.
 
 ### Worktree registry — `GET /api/worktrees`
 
@@ -2829,69 +2244,6 @@ Worktree classification:
 - `disk_bytes` comes from portable `du -sk` output. If `du` cannot read
   a worktree, `disk_bytes` is `null` and the total ignores that entry.
 
-### Force-preview — `GET /api/artifacts/{track}/{slug}/force-preview`
-
-Exact list of files `v7_build.py {track} {slug} --worktree --force` would delete,
-classified by category. **Never** deletes anything.
-
-```json
-{
-  "track": "a1", "slug": "hello",
-  "count": 12, "total_bytes": 234567,
-  "would_remove": [
-    {"path": "curriculum/l2-uk-en/a1/hello.md", "category": "content",
-     "is_dir": false, "size_bytes": 8432, "reason": "module markdown"}
-  ],
-  "preserved": ["plans/a1/hello.yaml",
-                "curriculum/l2-uk-en/a1/orchestration/hello/index.md",
-                "curriculum/l2-uk-en/a1/orchestration/hello/friction.yaml"]
-}
-```
-
-Categories: `content` / `activities` / `vocabulary` / `review` /
-`audit` / `status` / `research` / `orchestration` / `published`.
-
-### Slug-keyed module state — `GET /api/state/module/{track}/slug/{slug}`
-
-Slug-keyed compact alias of `/api/state/module/{track}/{num}`. Default
-response omits the verbose `phases` dict; pass `?verbose=true` for the
-full payload.
-
-```json
-{
-  "track": "a1", "slug": "hello", "num": 1,
-  "phase": "review", "last_successful": "write",
-  "pipeline_version": "v6", "needs_rebuild": false,
-  "audit": {"status": "pass", "word_count": 1300, "word_target": 1200},
-  "review": {"score": 9.4, "verdict": "PASS"},
-  "final_review": {"exists": true, "verdict": "PASS"},
-  "blocking_issues": [],
-  "retry_count": 0, "worker": "claude"
-}
-```
-
-### Classified file manifest — `GET /api/artifacts/{track}/{slug}/files`
-
-Four buckets: `source_of_truth`, `generated`, `published`, `stale`.
-An artifact lands in `stale` when its mtime predates the plan YAML —
-source has moved on, rebuild recommended. Complements `force-preview`
-(destructive) with the read-only classification view.
-
-### Review snapshot — `GET /api/artifacts/{track}/{slug}/review-snapshot`
-
-Main review + style review + per-file `empty_findings_flag` (high
-score with zero findings — the reviewer-gaming pattern). Also an
-`any_empty_findings_flag` at the top level for batch filtering.
-
-### Drift check — `GET /api/artifacts/{track}/{slug}/drift`
-
-Cross-checks `state.json`, audit status, final-review verdict, content
-file on disk, published MDX on disk. Reports named `drift` kinds:
-`publish_mdx_missing`, `mdx_without_state`,
-`audit_passes_without_content`, `final_review_without_content`,
-`content_without_audit`, `state_unreadable`. Returns `in_sync: true`
-when everything agrees.
-
 ### Issues map — `GET /api/issues/map?limit=50`
 
 Open issues grouped by label category. Extracts `superseded-by: #N`
@@ -2959,7 +2311,7 @@ Dashboard consolidation status:
   `/build-events.html`, `/cost.html`, `/consultation.html`,
   `/image-explorer.html`, `/wiki.html` and `/admin.html`; they now return 404.
   Their V7 pipeline, build-event, cost, consultation, image and wiki data was
-  empty or stale. The `/api/state/*` and `/api/wiki/*` routes stay for agents.
+  empty or stale. The `/api/state/*` routes stay for agents.
 - The redirect-only pages `/audit-dashboard.html`, `/track-health.html`,
   `/channels.html`, `/comms.html` and `/images.html` were removed earlier in
   the Monitor cull (C-4686, C-4687). The fleet view is served by machinery at
@@ -3093,27 +2445,6 @@ Serve a documentation artifact or list a subdirectory.
 
 ---
 
-## Local Agent Deterministic State — `/api/agent/`
-
-Read-only deterministic endpoints for agent coordination and deep debugging. Used to avoid repeated shell polling (e.g., `rg`, `ps`, `git status`).
-
-### `GET /api/agent/module/{level}/{slug}`
-Returns current phase/status, audit status, and key paths for a given module.
-
-### `GET /api/agent/orchestration/{level}/{slug}`
-Returns latest prompt files, review rounds, recent dispatch logs, and whether `needs_human_review` is set.
-
-### `GET /api/agent/prompt-summary/{level}/{slug}`
-Returns prompt manifest metrics (prompt chars, component sizes) from rewrite-block prompt manifests.
-
-### `GET /api/agent/runtime`
-Returns active local build/reviewer/writer processes relevant to the repo in a deterministic shape (`pid`, `state`, `command`).
-
-### `GET /api/agent/worktree`
-Returns git status, distinguishing source-code changes from generated artifact churn (e.g., orchestration, status jsons, audit files).
-
----
-
 ## Startup Import Pinning & Correctness Guarantee
 
 To prevent runtime crashes and version skew caused by git mutations (e.g., switching branches or pulling changes on the primary checkout while the API server is running), the Monitor API enforces **startup import pinning**.
@@ -3168,105 +2499,3 @@ a shared 0.1-second observation interval. It never collects arguments, paths, en
 Malformed command names become `unknown`. Reads never trigger collection or create files.
 Missing state returns an empty list; unreadable state returns `error: "load_samples_unavailable"`.
 See [High-load attribution](https://github.com/agentic-machinery/machinery/blob/main/docs/runbooks/test-slots.md#high-load-attribution) for configuration and limits.
-
----
-
-## Atlas VPS Job Protocol — `/api/atlas-jobs`
-
-Lightweight Monitor facade for the Atlas VPS job execution protocol.
-Wraps `scripts.lexicon.runner.atlas_job` with zero new daemons or external message buses.
-Runbook: [`docs/runbooks/atlas-job-protocol.md`](runbooks/atlas-job-protocol.md).
-
-### `GET /api/atlas-jobs`
-Returns all local journal rows in `batch_state/atlas-jobs/*.json`.
-
-```bash
-curl -s http://localhost:8765/api/atlas-jobs | python3 -m json.tool
-```
-
-### `GET /api/atlas-jobs/health`
-Health check reporting schema version (`atlas-job.v1`), whether the restic sink is blocked (`.restic-sink-blocked`), and the registry directory path.
-
-### `GET /api/atlas-jobs/load[?host=x][&fresh=true]`
-Non-blocking host capacity, system load, memory, disk, and active `atlas-job-*` unit telemetry across canonical hosts (`atlas-runner`, `hramatka`).
-
-- **Cache-Control**: `no-store`. Always returns HTTP 200.
-- **Freshness**: In-process stale-while-revalidate cache (fresh ≤30s, stale ≤300s). Never probes SSH synchronously on the request path.
-- **Query params**:
-  - `host`: Filter to canonical host (`atlas-runner` or `hramatka`). `vps` is normalized to `hramatka`.
-  - `fresh`: When `true`, triggers a non-blocking background probe while immediately returning cached/LKG metrics.
-- **Privacy & Safety**: Never emits IP addresses, raw paths, PIDs, user names, ports, unit logs, or SSH errors. Dead hosts return `{"status": "unavailable", "error": "unreachable"}` without blocking sibling hosts.
-
-Sample response:
-```json
-{
-  "schema": "atlas-jobs-load.v1",
-  "observed_at": "2026-08-17T12:00:00Z",
-  "hosts": {
-    "atlas-runner": {
-      "status": "fresh",
-      "observed_at": "2026-08-17T12:00:00Z",
-      "age_seconds": 1.5,
-      "cpu_count": 4,
-      "loadavg": [0.15, 0.22, 0.18],
-      "mem": {
-        "available_bytes": 8589934592,
-        "total_bytes": 17179869184,
-        "pct": 50.0
-      },
-      "disk": {
-        "available_bytes": 53687091200,
-        "total_bytes": 107374182400,
-        "pct": 50.0
-      },
-      "job_unit": {
-        "active_count": 0,
-        "job_id": null,
-        "state": null
-      }
-    },
-    "hramatka": {
-      "status": "fresh",
-      "observed_at": "2026-08-17T12:00:00Z",
-      "age_seconds": 2.0,
-      "cpu_count": 8,
-      "loadavg": [0.35, 0.40, 0.38],
-      "mem": {
-        "available_bytes": 17179869184,
-        "total_bytes": 34359738368,
-        "pct": 50.0
-      },
-      "disk": {
-        "available_bytes": 107374182400,
-        "total_bytes": 214748364800,
-        "pct": 50.0
-      },
-      "job_unit": {
-        "active_count": 0,
-        "job_id": null,
-        "state": null
-      }
-    }
-  }
-}
-```
-
-### `GET /api/atlas-jobs/results[?host=x][&state=x][&limit=50][&cursor=x]`
-Allowlisted summary of sealed job result receipts (`batch_state/atlas-jobs/*.result.json`).
-Zero SSH, zero journal reconcile.
-
-- **Ordering**: Newest-first sorted by `(closed_at, id)`.
-- **Pagination**: Keyset cursor pagination (`limit` default 50, max 200; `next_cursor` provided when more items exist).
-- **Allowlist**: Every result row contains strictly: `id`, `host`, `kind`, `state`, `closed_at`, `issue`, `denominator`, `delivery`, `pulled`, `targets`, `filled_translation`, `circuit_breaker_tripped`. Never dumps raw receipts.
-
-### `POST /api/atlas-jobs/submit`
-Validates a job plan and submits an `atlas-job-*` systemd service unit to the specified host.
-Body: `{"plan": {...}, "dry_run": false}`.
-
-### `GET /api/atlas-jobs/{job_id}`
-Retrieves job status and reconciles local journal state against host systemd truth.
-Query params: `host` (default `atlas-runner`), `audit` (default `false`).
-
-### `POST /api/atlas-jobs/{job_id}/close`
-Closes a completed or crashed job, captures exit status, pulls mirror artifacts, runs restic backup, and seals a fail-closed result receipt (`.result.json`).
-Body: `{"summary": {...}, "skip_pull": false, "skip_restic": false}`.

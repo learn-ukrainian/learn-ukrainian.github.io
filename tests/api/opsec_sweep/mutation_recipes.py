@@ -13,7 +13,6 @@ from the fixture context or the fixture root.
 from __future__ import annotations
 
 import sqlite3
-import subprocess
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -23,11 +22,6 @@ from typing import Any
 from lu_machinery.api import project_state_router
 from lu_machinery.session_streams.model import LeaseHolder
 
-from scripts.lexicon.runner import atlas_job
-from scripts.project_api import batch_router
-
-ATLAS_JOB_ID = "opsec-atlas-job"
-ATLAS_CLOSE_JOB_ID = "opsec-atlas-close"
 LOOPBACK_CLIENT = ("127.0.0.1", 50000)
 LOOPBACK_BASE_URL = "http://127.0.0.1"
 # Synthetic stream ids (lu_machinery/lint/lint_test_assertions.py::_SYNTHETIC_EPIC_IDS):
@@ -77,43 +71,6 @@ class MutationRecipe:
 # ── Shared seeding helpers ───────────────────────────────────────
 
 
-def _atlas_plan(job_id: str) -> dict[str, Any]:
-    return {
-        "schema": atlas_job.SCHEMA,
-        "id": job_id,
-        "host": "atlas-runner",
-        "kind": "reenrich",
-        "pointer_write": False,
-        "result_sink": "git",
-        "denominator": 1,
-        "success": {"circuit_breaker": False, "min_filled": 0},
-        "args": [],
-        "issue": 8542,
-        "resume": "never",
-        "timeout_seconds": 60,
-    }
-
-
-class _UnreachableAtlasHost:
-    """Host adapter double: the fixture never reaches a real Atlas host."""
-
-    def reachable(self, host: str) -> bool:
-        del host
-        return False
-
-    def read_exit_status(self, host: str, workdir: str) -> dict[str, Any] | None:
-        del host, workdir
-        return None
-
-
-def _isolate_atlas(env: MutationEnv) -> Path:
-    registry = env.root / "batch_state" / "atlas-jobs"
-    env.monkeypatch.setenv("ATLAS_JOB_REGISTRY", str(registry))
-    env.monkeypatch.setenv("ATLAS_RUN_ROOT", str(env.root / "atlas-run"))
-    env.monkeypatch.setattr(atlas_job, "_HOST", _UnreachableAtlasHost())
-    return registry
-
-
 def _claim_epic(env: MutationEnv, stream_id: str, suffix: str) -> dict[str, Any]:
     holder = LeaseHolder(
         agent="codex",
@@ -151,73 +108,6 @@ def _epic_lease_state(env: MutationEnv, stream_id: str) -> str:
 
 
 # ── Atlas jobs ───────────────────────────────────────────────────
-
-
-def _setup_atlas_submit(env: MutationEnv) -> None:
-    _isolate_atlas(env)
-
-
-def _verify_atlas_submit(env: MutationEnv, response: Any) -> None:
-    del response
-    row = atlas_job.load_registry(ATLAS_JOB_ID)
-    assert row is not None and row["state"] == "rejected"
-    assert atlas_job.registry_path(ATLAS_JOB_ID).is_relative_to(env.root)
-
-
-def _setup_atlas_close(env: MutationEnv) -> None:
-    _isolate_atlas(env)
-    plan = _atlas_plan(ATLAS_CLOSE_JOB_ID)
-    atlas_job.save_registry(
-        {
-            "id": ATLAS_CLOSE_JOB_ID,
-            "state": "running",
-            "host": "atlas-runner",
-            "kind": "reenrich",
-            "unit": atlas_job.unit_name(ATLAS_CLOSE_JOB_ID),
-            "workdir": atlas_job.work_dir_for(ATLAS_CLOSE_JOB_ID, plan),
-            "issue": 8542,
-            "denominator": 1,
-            "result_sink": "git",
-            "pointer_write": False,
-            "submitted_at": "2026-01-01T00:00:00+00:00",
-            "plan": plan,
-        }
-    )
-
-
-def _verify_atlas_close(env: MutationEnv, response: Any) -> None:
-    del response
-    assert atlas_job.result_path(ATLAS_CLOSE_JOB_ID).is_relative_to(env.root)
-    assert atlas_job.result_path(ATLAS_CLOSE_JOB_ID).is_file()
-    row = atlas_job.load_registry(ATLAS_CLOSE_JOB_ID)
-    assert row is not None and row["state"] == "succeeded"
-
-
-# ── Batch dispatcher ─────────────────────────────────────────────
-
-
-def _setup_dispatcher_scan(env: MutationEnv) -> None:
-    interpreter = env.root / ".venv" / "bin" / "python"
-    interpreter.parent.mkdir(parents=True, exist_ok=True)
-    interpreter.write_text("", encoding="utf-8")
-    env.monkeypatch.setattr(batch_router, "project_interpreter", lambda _root: interpreter)
-    calls: list[tuple[list[str], Path]] = []
-
-    def fixture_scan(cmd: list[str], cwd: Path) -> Any:
-        calls.append((list(cmd), Path(cwd)))
-        return subprocess.CompletedProcess(args=cmd, returncode=0)
-
-    env.monkeypatch.setattr(batch_router, "_run_dispatcher_scan", fixture_scan)
-    env.scratch["dispatcher_calls"] = calls
-
-
-def _verify_dispatcher_scan(env: MutationEnv, response: Any) -> None:
-    del response
-    calls = env.scratch["dispatcher_calls"]
-    assert len(calls) == 1
-    cmd, cwd = calls[0]
-    assert cwd == env.root
-    assert all(Path(part).is_relative_to(env.root) for part in cmd[:2])
 
 
 # ── Epic leases (loopback-only mutations) ────────────────────────
@@ -361,58 +251,7 @@ def _verify_module_build(env: MutationEnv, response: Any) -> None:
     assert _telemetry_rows(env, "module_builds.db", "module_build_participants") == 1
 
 
-_RETIRED = "retired legacy write; the 410 tombstone is the route's only response"
-
 RECIPES: dict[str, MutationRecipe] = {
-    "POST /api/atlas-jobs/submit": MutationRecipe(
-        store="fixture batch_state/atlas-jobs registry (ATLAS_JOB_REGISTRY)",
-        expected_statuses=(409,),
-        reason="the fixture host adapter is unreachable, so submit journals a rejected row and refuses",
-        body_factory=lambda: {"plan": _atlas_plan(ATLAS_JOB_ID), "dry_run": False},
-        setup=_setup_atlas_submit,
-        verify=_verify_atlas_submit,
-    ),
-    "POST /api/atlas-jobs/{job_id}/close": MutationRecipe(
-        store="fixture batch_state/atlas-jobs registry (ATLAS_JOB_REGISTRY)",
-        expected_statuses=(200,),
-        reason="closes a planted running row with summary evidence and a local git receipt",
-        path_values={"job_id": ATLAS_CLOSE_JOB_ID},
-        body_factory=lambda: {
-            "summary": {
-                "targets": 1,
-                "filled_translation": 1,
-                "consecutive_misses": 0,
-                "circuit_breaker_tripped": False,
-            },
-            "skip_pull": True,
-            "skip_restic": True,
-        },
-        setup=_setup_atlas_close,
-        verify=_verify_atlas_close,
-    ),
-    "POST /api/batch/dispatcher/scan": MutationRecipe(
-        store="fixture live_repo_root dispatcher (subprocess seam replaced)",
-        expected_statuses=(200,),
-        reason="the dispatcher subprocess seam records its fixture-rooted argv instead of spawning",
-        setup=_setup_dispatcher_scan,
-        verify=_verify_dispatcher_scan,
-    ),
-    "POST /api/comms/acknowledge/{message_id}": MutationRecipe(
-        store="none (retired)",
-        expected_statuses=(410,),
-        reason=_RETIRED,
-    ),
-    "POST /api/comms/channels/{name}/post": MutationRecipe(
-        store="none (retired)",
-        expected_statuses=(410,),
-        reason=_RETIRED,
-        body_factory=lambda: {"body": "opsec synthetic channel post"},
-    ),
-    "POST /api/comms/cleanup": MutationRecipe(
-        store="none (retired)",
-        expected_statuses=(410,),
-        reason=_RETIRED,
-    ),
     "POST /api/epics/v1/{stream_id}/claim": MutationRecipe(
         store="fixture epics session-stream DB (ctx.stores.epics_store)",
         expected_statuses=(200,),
@@ -498,18 +337,12 @@ RECIPES: dict[str, MutationRecipe] = {
     ),
 }
 
-# The 410 tombstones a coming lu-machinery release removes (machinery #3062).
-# Only these recipes may name a route the app no longer serves, so the sweep
-# passes on the release before the removal and on the one after it. While a
-# route is served, its recipe still runs. Once the removal is adopted, delete
-# this set together with the three recipes.
-RETIRING_ROUTE_KEYS = frozenset(
-    {
-        "POST /api/comms/acknowledge/{message_id}",
-        "POST /api/comms/channels/{name}/post",
-        "POST /api/comms/cleanup",
-    }
-)
+# Routes a coming lu-machinery release removes (machinery #3334). Only these
+# recipes may name a route the app no longer serves, so the sweep passes on the
+# release before the removal and on the one after it. While a route is served,
+# its recipe still runs. Once the removal is adopted, empty this set and delete
+# its recipes.
+RETIRING_ROUTE_KEYS = frozenset({"POST /api/observer/presence"})
 
 
 # Expected refusals exercised alongside a route's primary recipe. Each runs
