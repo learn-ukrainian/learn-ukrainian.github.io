@@ -2,7 +2,7 @@
   "published": true,
   "approved": {
     "page": "plans/history-drafts/baturyn-1708/render/draft.html",
-    "sha256": "e08b05c915f023450318eecbd36bd5912ba49567d7cb6885ed76b999c52f1df5"
+    "sha256": "be8538cb0be678c45166196e4e9b815f3237cc46c3a6a2d332941aa99cec2d34"
   },
   "year": 1708,
   "era": "quiet",
@@ -141,7 +141,7 @@
           "body": [
             {
               "type": "text",
-              "html": "За дванадцять років до тієї зими, 16 жовтня 1696 року, батуринка Анастасія Калачничка разом із сином Кондратом продала Мгарському монастиреві землю. Узяли за неї тридцять сім золотих. Писар склав папір від їхнього імені, і Анастасія говорить у ньому за обох: «продалисмо <a class=\"word\" href=\"#w-pliats\">пляц</a> наш власний». Лежала та ділянка на передмісті, за Митченською <a class=\"word\" href=\"#w-brama\">брамою</a>."
+              "html": "За дванадцять років до тієї зими, 16 жовтня 1696 року, мешканка Батурина Анастасія Калачничка разом із сином Кондратом продала Мгарському монастиреві землю. Узяли за неї тридцять сім золотих. Писар склав папір від їхнього імені, і Анастасія говорить у ньому за обох: «продалисмо <a class=\"word\" href=\"#w-pliats\">пляц</a> наш власний». Лежала та ділянка на передмісті, за Митченською <a class=\"word\" href=\"#w-brama\">брамою</a>."
             }
           ],
           "notes": [
@@ -1374,14 +1374,14 @@
           "body": [
             {
               "type": "text",
-              "html": "Скільки всього загинуло, точно не знає ніхто. Вітворт писав спершу про шість тисяч людей, потім про понад сім. Павленко рахує від одинадцяти до чотирнадцяти тисяч разом з оборонцями. Історик Владислав Яценко вважає це число завищеним, але наголошує: джерела свідчать саме про масову загибель батуринців."
+              "html": "Скільки всього загинуло, точно не знає ніхто. Вітворт писав спершу про шість тисяч людей, потім про понад шість. Павленко рахує від одинадцяти до чотирнадцяти тисяч разом з оборонцями. Історик Владислав Яценко вважає це число завищеним, але наголошує: джерела свідчать саме про масову загибель батуринців."
             }
           ],
           "notes": [
             {
               "id": "n58",
               "n": "58",
-              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=55\">Вітворт, Павленко 2008, с. 54–55</a> · <a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=10\">Павленко 2009, с. 55</a> · <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Yatsenko_Vladyslav/Osoblyvosti_zobrazhennia_hetmana_Ivana_Mazepy_v_suchasnii_rosiiskii_istoriohrafii_holovni_tendentsii.pdf#page=9\">Яценко 2014, с. 265</a>."
+              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=55\">Вітворт, Павленко 2008, с. 54–55</a> · <a href=\"https://archive.org/download/accountofrussiaa00whitrich/accountofrussiaa00whitrich.pdf#page=52\">Whitworth, с. 24</a>: «above six thousand», понад шість тисяч; у перекладі, який наводить Павленко, стоїть «понад сім» · <a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=10\">Павленко 2009, с. 55</a> · <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Yatsenko_Vladyslav/Osoblyvosti_zobrazhennia_hetmana_Ivana_Mazepy_v_suchasnii_rosiiskii_istoriohrafii_holovni_tendentsii.pdf#page=9\">Яценко 2014, с. 265</a>."
             }
           ]
         },
