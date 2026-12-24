@@ -8,6 +8,8 @@ import sharp from 'sharp';
 import { Window } from 'happy-dom';
 import { afterAll, expect, test } from 'vitest';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
+import { getStaticPaths as imagePaths } from '../../src/pages/bio/[person]/[image]';
+import { getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
 import { buildTimeline, catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
 import { retired } from '../../src/data/bio/retired.mjs';
 import people from '../../src/data/bio/people.json';
@@ -131,6 +133,25 @@ test('missing, string-valued or retired publication flags cannot create person o
     expect(() => loadPublished(temp)).toThrow(/retired/);
   } finally {
     rmSync(temp, { recursive: true });
+  }
+});
+
+test('every public life keeps its page, its Markdown file and both sizes of every picture (defect class: bio_public_life_route_missing)', () => {
+  const images = imagePaths();
+  for (const life of catalog().entries) {
+    for (const paths of [getStaticPaths(), markdownPaths()]) {
+      expect(paths.filter((path) => path.params.person === life.slug)).toHaveLength(1);
+    }
+    // Spelled out here, so a picture lost inside imagesFor is noticed too.
+    const expected = [life.opening, ...life.pictures].flatMap(({ file }) => [
+      file + '.webp',
+      file + '@2x.webp',
+    ]);
+    const served = images.filter((path) => path.params.person === life.slug);
+    expect(
+      served.map((path) => path.params.image),
+      life.slug,
+    ).toEqual(expected);
   }
 });
 

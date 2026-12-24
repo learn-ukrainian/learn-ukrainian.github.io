@@ -12,8 +12,8 @@ file paths that will vanish.
 
 > Each life is written from real historical sources, never Russian ones. Readers from three
 > different AI families test it blind for clarity, a separate model checks every sentence
-> against its source, and a Ukrainian editor reads it last. A life that passes this review
-> goes live.
+> against its source, and a Ukrainian editor reads it last. The finished page and its
+> Markdown file go through a final review, and a life that passes it goes live.
 
 ## Timeline: 2025-11-28 to 2026-12-18
 
@@ -151,12 +151,17 @@ Every period below cites at least one commit that resolves on `main`.
    different family reviews it before merge.
 8. **Final review and publication.**
    New biographies and corrections to published lives both go through the rendered-page
-   review below. Since 2026-12-23 a life that has passed it goes public without a further
-   approval: a small pull request sets `published`, adds the `whats_new` note and puts the
-   person into `series.json`. The CTO then publishes the merged revision, and the live page
-   and its Markdown counterpart are checked. Until then the shared test for hidden lives in
-   `trail-post-bio-series.test.ts` holds the page to every check of the series. A public
-   page names no model and says nothing about how it was made.
+   review below, and repeat it on the corrected revision. Since 2026-12-23 a life that has
+   passed it goes public without a further approval.
+   - *First publication:* a small pull request sets `published`, adds the `whats_new` note
+     and puts the person into `series.json`. Until then the shared test for hidden lives in
+     `trail-post-bio-series.test.ts` holds the page to every check of the series.
+   - *Correction of a public life:* its date in `whats_new` and its place in `series.json`
+     stay as they are.
+
+   The CTO then publishes the merged revision, and the live page and its Markdown
+   counterpart are checked. A public page names no model and says nothing about how it was
+   made or what its makers could not find.
 
 ### Final rendered-page review
 
