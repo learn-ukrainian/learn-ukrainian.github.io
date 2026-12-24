@@ -23,3 +23,15 @@ The photos give Nina a reason to ask both “Who?” and “Where?” The best m
 - **Exercise 4, questions 2 and 4.** The feedback now speaks of small letters only.
 - **Exercise 9.** The cat gets his picture beside the word; `plan.md` says so for the page.
 - **Part 4.** одна́, одне́ and дві now have recordings: the first word of three longer phrases on Anna Ohoiko’s free pages.
+
+## Before the teacher's reading
+
+The lesson was compared again with the copybook and with the reviews of lessons 2 and 4.
+
+| Before | After | Why |
+| --- | --- | --- |
+| The bar of capital П ran “along the top line”. | It starts with a small curve on the left and runs to the right. | So the copybook draws it. |
+| Capital И and the second stroke of capital В had no exact starting point. | On the left, just below the top line. | The pen needs a place to start. |
+| Two or three play signs in a row after one sentence | One play sign | One line, one sound. |
+| Exercises 13 and 16: Мене́ зва́ти … stood among the choices without a sound. | All three choices can be heard. | The learner can’t read з yet. |
+| Exercise 15: the answers had a stress mark. | Heard with the mark, typed without it | The exercise asks for the word without the mark. |
