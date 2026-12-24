@@ -6,11 +6,11 @@ GPT-6.3 Astra wrote the first text ([draft.md at commit 4dbf3c2](https://github.
 
 ## The weak places
 
-**The speech of February 1649 (54–62, claims 74–80).** The copies put its pieces in a different order. The text therefore does not present one speech. It gives short answers from separate meetings, each with its occasion: Dzhalalii breaks in, the hetman is drunk, the third meeting, the bargaining over the register. The reader is told that Miaskovskyi wrote this down and that he did not like the Cossacks. The differing copies are in the note and in the disputes.
+**The speech of February 1649 (54–62, claims 74–80).** The copies differ, and Hrushevskyi rearranged some of the sentences himself. The text therefore does not present one speech. It gives short answers from separate meetings, each with its occasion: Dzhalalii breaks in, the hetman is drunk, the third meeting, the bargaining over the register. The reader is told that Miaskovskyi wrote this down and that he did not like the Cossacks. Note 62 and the disputes quote Hrushevskyi, who calls his wording of the answer about the register hypothetical.
 
 **Motrona (70–73, claims 89–92).** There is no verdict. The king's supper story, Radziwiłł and Yerlych, the captured Cossacks and the prisoner Martyn each keep their own version and their own name. What Hrushevskyi supposes about an order to Tymish is told as his supposition. The text then says that we do not know whether she was guilty, and that no one of these accounts has her voice.
 
-**The council of 1654 (95–104, claims 118–128).** The speech is given as the Moscow envoy Buturlin reported it, and the text says so before the first quotation. His refusal to swear for the tsar, and the refusal of a signed charter, are shown as scenes. Horobets's count of who was present stands right after the crowd's «Всі однодушно!». Rozenfeld and Yakovliv disagree about the treaty in one paragraph.
+**The council of 1654 (95–104, claims 118–128).** The speech is given as the Moscow envoy Buturlin reported it, and the text says so before the first quotation. His refusal to swear for the tsar, and the refusal of a signed charter, are shown as scenes. Horobets's count of who was present follows in 103, so the crowd's «Всі однодушно!» does not stand unanswered. Rozenfeld and Yakovliv disagree about the treaty in one paragraph.
 
 ## Voices
 
