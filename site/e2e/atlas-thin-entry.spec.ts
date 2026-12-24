@@ -34,7 +34,8 @@ async function press(page: Page, button: '#lu-locale-toggle' | '#lu-theme-toggle
   await page.locator(button).first().evaluate((element: HTMLElement) => element.click());
 }
 
-// Opening a word is another path than switching on an open page: a script in the head reads the stored choice.
+// Defect class: a word opens in another language or theme than the reader stored, opens with the wrong meaning
+// or two at once, or its link back ignores Enter. Opening is another path than switching on an open page.
 test.describe('direct entry', () => {
   for (const tier of ['bare', 'thin', 'rich', 'heteronym']) {
     const slug = entries.find((entry) => entry[1] === tier)![0];
@@ -51,8 +52,14 @@ test.describe('direct entry', () => {
               localStorage.setItem('lu-theme', theme);
             }, { locale, theme });
             await page.goto(`/lexicon/${encodeURIComponent(slug)}/`);
-            const back = page.locator('[data-word-atlas] a.atlas-button');
+            const article = page.locator('[data-word-atlas]');
+            const back = article.locator('a.atlas-button');
             await expect(back).toBeVisible();
+            await expect(article.locator('h1:visible')).toHaveCount(1);
+            if (tier === 'heteronym') {
+              await expect(article.locator('[role="tabpanel"]:visible')).toHaveCount(1);
+              await expect(article.getByRole('tab').first()).toHaveAttribute('aria-selected', 'true');
+            }
             await expect(html).toHaveAttribute('data-chrome-locale', locale);
             await expect(html).toHaveAttribute('data-theme', theme);
             await back.focus();
@@ -65,6 +72,8 @@ test.describe('direct entry', () => {
   }
 });
 
+// Defect class: in one width, language or theme a word page is unreadable, too wide or in the wrong language, its
+// tabs or notes ignore the keyboard, or it fails to load something.
 // One page load per word: loading it, with the link catalogue of the whole dictionary, takes far longer than all
 // checks (#13671). The reader's own switches lead through the eight combinations of width, language and theme.
 test.describe('thin entry', () => {
