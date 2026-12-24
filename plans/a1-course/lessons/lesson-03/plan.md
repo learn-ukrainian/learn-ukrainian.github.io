@@ -65,7 +65,7 @@ Part 2 has the syllable table, part 6 the word list, part 7 one exercise. Exerci
 | 6 How many syllables? | CountSyllables | one vowel, one syllable | 6 |
 | 7 Syllable by syllable | DivideWords | where a syllable ends | 5 |
 | 8 Word stress | PracticeStress | hearing the stress | 6 |
-| 9 He or she? | GroupSort | він and вона́ from the end of a name | 8 |
+| 9 He or she? | GroupSort | він and вона́ from the end of a name; the cat has his picture | 8 |
 | 10 What comes next? | Quiz | the reply that fits | 5 |
 | 11 How many? | Quiz with pictures | оди́н, два, три by ear | 3 |
 | 12 Letter order | Anagram | spelling the new words | 6 |
@@ -102,6 +102,7 @@ Anna Ohoiko’s free pages first, then Shtooka. Nothing from a paid page, no syn
 | Voice | Words | Licence or source |
 | --- | --- | --- |
 | Anna Ohoiko | хто, де, він, вона́, ти, приві́т, ні, тут, там, Мене́ зва́ти (`ph-essential/`, `ph-needs/`); оди́н, два, три (`ph-numbers/`); вода́, ка́ва, молоко́, сир, суп, рестора́н | free pages of ukrainianlessons.com |
+| Anna Ohoiko, first word of a longer phrase | одна́ from «одна хвилина» (`199_odna_khvylyna.mp3`), одне́ from «одне євро» (`64_odne_yevro.mp3`), дві from «дві, три, чотири хвилини» (`200_dvi_try_chotyry_khvylyny.mp3`), each up to about 0.64 s | the same free pages, `ph-numbers/` |
 | Halia Raptova or Zhenia Muzyka, Shtooka | Іва́н, Оле́на, Окса́на, Дмитро́, Павло́, Ні́на, Катери́на, сло́во, Як тебе́ зва́ти? | CC BY 3.0 US |
 | Tohaomg, Lingua Libre | Ві́ра | CC BY-SA 4.0 |
 

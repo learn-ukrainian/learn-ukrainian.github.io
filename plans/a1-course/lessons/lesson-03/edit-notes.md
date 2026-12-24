@@ -16,3 +16,10 @@ The photos give Nina a reason to ask both “Who?” and “Where?” The best m
 - **Exercise 4, questions 2 and 4.** Two explanations show capitals for small letters. The English now makes the distinction explicit. Matching the case of the options would be clearer.
 - **Exercise 9.** The cat is the only item that isn’t a name. The story now supplies “him” before the exercise. A picture of Olena’s cat beside the word would help learners make the connection without guessing from the final consonant.
 - **Part 4, before exercise 11.** Both forms of “two” appear in print. Only one has a recording. A spoken example of “two coffees” would let learners hear the difference.
+
+## Answers
+
+- **Exercise 2, question 3.** On the page the feedback of the right word always appears after the answer, so every learner sees “she”. Nothing changes.
+- **Exercise 4, questions 2 and 4.** The feedback now speaks of small letters only.
+- **Exercise 9.** The cat gets his picture beside the word; `plan.md` says so for the page.
+- **Part 4.** одна́, одне́ and дві now have recordings: the first word of three longer phrases on Anna Ohoiko’s free pages.

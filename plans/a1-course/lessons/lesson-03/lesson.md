@@ -103,7 +103,7 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
    - там: The word for “there” has **а** in the middle.
 3. ▶ вона́
    - вода́: “Water”. The third letter is **д**.
-   - ка́ва: “Coffee”. The **в** comes between the vowels.
+   - ка́ва: “Coffee”. The third letter is **в**.
    - **вона́** ✓: “She”. The third letter is **н**.
 4. ▶ де
    - не: “Not”. It begins with **н**.
@@ -134,7 +134,7 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
    - *Heard after the answer:* приві́т
 2. *д*
    - у: Handwritten **у** is open at the top.
-   - а: The small form of **А** has the same oval but no loop.
+   - а: Handwritten **а** has the same oval but no loop.
    - **д** ✓: An oval with a loop below the writing line.
    - *Heard after the answer:* де
 3. *в*
@@ -143,7 +143,7 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
    - л: The point of **л** just touches the middle line.
    - *Heard after the answer:* вода́
 4. *р*
-   - п: The small form of **П** has the same arch but doesn’t go below the writing line.
+   - п: Handwritten **п** has the same arch but doesn’t go below the writing line.
    - **р** ✓: The first stroke goes below the writing line. The arch comes next.
    - х: Handwritten **х** has two curves back to back.
    - *Heard after the answer:* рестора́н
@@ -297,10 +297,10 @@ He’s under the table, with his back to both of them.
 
 | | | |
 | --- | --- | --- |
-| **оди́н кіт** | **одна́ ка́ва** | **одне́ сло́во** |
+| **оди́н** ▶ **кіт** | **одна́** ▶ **ка́ва** | **одне́** ▶ **сло́во** |
 | one cat | one coffee | one word |
 
-**Два** ▶ has a second form too. For two coffees, it’s **дві**. **Три** ▶ means “three”. It’s **три** for cats, coffees and words alike.
+**Два** ▶ has a second form too. For two coffees, it’s **дві** ▶. **Три** ▶ means “three”. It’s **три** for cats, coffees and words alike.
 
 In Ukraine, children often use a counting rhyme to decide who goes first in a game.
 
@@ -357,7 +357,7 @@ Olena opens the door. Nina recognises Vira, but Vira doesn’t know Nina’s nam
 | Vira | **Як тебе́ зва́ти?** ▶ | What’s your name? |
 | Nina | **Мене́ зва́ти Ні́на.** ▶ ▶ | My name is Nina. |
 
-Vira’s question is informal. The one in lesson 1 is a polite way to ask someone you’ve just met. Either way, your name goes straight after **Мене́ зва́ти** ▶.
+Vira’s question is informal, the kind friends of friends ask each other. The one in lesson 1 is polite, for a stranger or someone you’d treat with more formality. Either way, your name goes straight after **Мене́ зва́ти** ▶.
 
 ### Exercises
 
@@ -417,8 +417,8 @@ Keys: а · в · д · е · и · і · к · л · м · н · о · п · р
 
 | | | | |
 | --- | --- | --- | --- |
-| **хто** ▶ | who | **оди́н** ▶ (одна́, одне́) | one |
-| **де** ▶ | where | **два** ▶ (дві) | two |
+| **хто** ▶ | who | **оди́н** ▶ (одна́ ▶, одне́ ▶) | one |
+| **де** ▶ | where | **два** ▶ (дві ▶) | two |
 | **він** ▶ | he | **три** ▶ | three |
 | **вона́** ▶ | she | **сло́во** ▶ | word |
 | **ти** ▶ | you (one person, informal) | | |
