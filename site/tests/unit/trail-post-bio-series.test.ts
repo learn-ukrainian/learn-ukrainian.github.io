@@ -197,7 +197,7 @@ function loadSeriesEntries(): LoadedBiography[] {
 }
 
 function loadHiddenEntries(): LoadedBiography[] {
-  const listed = new Set(loadSeriesEntries().map((entry) => entry.slug));
+  const listed = new Set(seriesEntries.map((entry) => entry.slug));
   return readdirSync(ENTRIES_DIR)
     .sort(compareStrings)
     .filter((slug) => !listed.has(slug))
@@ -1128,7 +1128,7 @@ const htmlParseWindow = new Window({
   },
 });
 afterAll(async () => {
-  await htmlParseWindow.happyDOM.abort();
+  await htmlParseWindow.happyDOM.close();
 });
 
 // --- Check 13: data-reveal button visible text missing before its controlled panel in Markdown ---
@@ -1699,6 +1699,7 @@ function runCheckAcrossEntries(
   check: CheckId,
   entries: LoadedBiography[],
   baseline: Baseline,
+  allEntries = entries,
 ): { violations: Violation[]; unusedExemptions: string[]; invalidReasons: string[] } {
   const used = new Set<string>();
   const invalidReasons: string[] = [];
@@ -1778,7 +1779,7 @@ function runCheckAcrossEntries(
       violations = entries.flatMap(detectEmptyFamilyNotes);
       break;
     case 'stale-transition-note':
-      violations = entries.flatMap((entry) => detectStaleTransitionNotes(entry, entries));
+      violations = entries.flatMap((entry) => detectStaleTransitionNotes(entry, allEntries));
       break;
     case 'duplicate-section-heading':
       violations = entries.flatMap(detectDuplicateSectionHeadings);
@@ -1831,6 +1832,7 @@ function compareRatchet(
   check: CheckId,
   entries: LoadedBiography[],
   baseline: Baseline,
+  allEntries = entries,
 ): {
   unexpected: Violation[];
   stale: Violation[];
@@ -1841,7 +1843,7 @@ function compareRatchet(
     violations: actual,
     unusedExemptions,
     invalidReasons,
-  } = runCheckAcrossEntries(check, entries, baseline);
+  } = runCheckAcrossEntries(check, entries, baseline, allEntries);
   const expected = sortViolations(baseline.violations.filter((v) => v.check === check));
 
   const keyOf = (v: Violation) => `${v.slug}\0${v.check}\0${v.detail}`;
@@ -2023,8 +2025,13 @@ if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
 
 const checkedInBaseline = loadBaseline();
 
-function assertRatchetClean(check: CheckId, entries: LoadedBiography[], baseline: Baseline) {
-  const result = compareRatchet(check, entries, baseline);
+function assertRatchetClean(
+  check: CheckId,
+  entries: LoadedBiography[],
+  baseline: Baseline,
+  allEntries = entries,
+) {
+  const result = compareRatchet(check, entries, baseline, allEntries);
   expect(
     result,
     `Ratchet mismatch for ${check}: unexpected=${result.unexpected.length}, stale=${result.stale.length}, unusedExemptions=${result.unusedExemptions.length}, invalidReasons=${result.invalidReasons.length}`,
@@ -2117,109 +2124,132 @@ function makeCleanSyntheticEntry(overrides: Partial<Story> = {}): LoadedBiograph
   };
 }
 
-describe('biography series apparatus checks (site/src/data/bio/series.json)', () => {
-  it('catches missing or empty «Після розповіді» (exercises) across the series (defect class: bio_series_missing_exercises)', () => {
-    expect(seriesEntries.length).toBeGreaterThan(0);
-    assertRatchetClean('missing-exercises', seriesEntries, checkedInBaseline);
+// One case per life and check, so that no time limit depends on how many lives there are.
+describe.each(seriesEntries)('biography series apparatus checks of /bio/$slug/', (entry) => {
+  const own = <T extends { slug: string }>(items: T[]) =>
+    items.filter(({ slug }) => slug === entry.slug);
+  const baseline: Baseline = {
+    violations: own(checkedInBaseline.violations),
+    stressExemptions: own(checkedInBaseline.stressExemptions),
+    wikipediaReasons: own(checkedInBaseline.wikipediaReasons),
+    approxStopsReasons: own(checkedInBaseline.approxStopsReasons),
+  };
+  const assertLifeClean = (check: CheckId) =>
+    assertRatchetClean(check, [entry], baseline, seriesEntries);
+
+  it('catches missing or empty «Після розповіді» (exercises) (defect class: bio_series_missing_exercises)', () => {
+    assertLifeClean('missing-exercises');
   });
 
-  it('catches polysyllabic glossary headwords without U+0301 stress across the series (defect class: bio_series_unstressed_glossary_headword)', () => {
-    assertRatchetClean('unstressed-glossary-word', seriesEntries, checkedInBaseline);
+  it('catches polysyllabic glossary headwords without U+0301 stress (defect class: bio_series_unstressed_glossary_headword)', () => {
+    assertLifeClean('unstressed-glossary-word');
   });
 
-  it('catches morphology-check tables and dictionary-excerpt verification dumps across the series (defect class: bio_series_verification_dump)', () => {
-    assertRatchetClean('verification-dump', seriesEntries, checkedInBaseline);
+  it('catches morphology-check tables and dictionary-excerpt verification dumps (defect class: bio_series_verification_dump)', () => {
+    assertLifeClean('verification-dump');
   });
 
-  it('catches bare note codes outside brackets in the Markdown edition across the series (defect class: bio_series_bare_note_code_markdown)', () => {
-    assertRatchetClean('bare-note-code-markdown', seriesEntries, checkedInBaseline);
+  it('catches bare note codes outside brackets in the Markdown edition (defect class: bio_series_bare_note_code_markdown)', () => {
+    assertLifeClean('bare-note-code-markdown');
   });
 
-  it('catches straight Cyrillic apostrophes and straight Ukrainian double quotes outside URLs and code across the series (defect class: bio_series_straight_typography)', () => {
-    assertRatchetClean('straight-typography', seriesEntries, checkedInBaseline);
+  it('catches straight Cyrillic apostrophes and straight Ukrainian double quotes outside URLs and code (defect class: bio_series_straight_typography)', () => {
+    assertLifeClean('straight-typography');
   });
 
-  it('catches «Що залишилося невідомим» rendered as plain paragraphs instead of a list across the series (defect class: bio_series_unknown_not_list)', () => {
-    assertRatchetClean('unknown-not-list', seriesEntries, checkedInBaseline);
+  it('catches «Що залишилося невідомим» rendered as plain paragraphs instead of a list (defect class: bio_series_unknown_not_list)', () => {
+    assertLifeClean('unknown-not-list');
   });
 
-  it('requires a recorded reason for every Wikipedia citation and caps the unique count across the series (defect class: bio_series_wikipedia_without_reason)', () => {
-    assertRatchetClean('wikipedia-without-reason', seriesEntries, checkedInBaseline);
-    const base = loadBaseMainBaseline();
-    if (base) {
-      const recordedOnBase = new Set(
-        base.wikipediaReasons.map(({ slug, url }) => `${slug}\0${url}`),
-      );
-      expect(
-        checkedInBaseline.wikipediaReasons.filter(
-          ({ slug, url }) => !recordedOnBase.has(`${slug}\0${url}`),
-        ),
-      ).toEqual([]);
-    }
+  it('requires a recorded reason for every Wikipedia citation (defect class: bio_series_wikipedia_without_reason)', () => {
+    assertLifeClean('wikipedia-without-reason');
   });
 
-  it('catches family nodes with an empty note across the series (defect class: bio_series_empty_family_note)', () => {
-    assertRatchetClean('empty-family-note', seriesEntries, checkedInBaseline);
+  it('catches family nodes with an empty note (defect class: bio_series_empty_family_note)', () => {
+    assertLifeClean('empty-family-note');
   });
 
-  it('catches transition notes naming a different life than the page «Далі» link across the series (defect class: bio_series_stale_transition_note)', () => {
-    assertRatchetClean('stale-transition-note', seriesEntries, checkedInBaseline);
+  it('catches transition notes naming a different life than the page «Далі» link (defect class: bio_series_stale_transition_note)', () => {
+    assertLifeClean('stale-transition-note');
   });
 
-  it('catches duplicate section headings within one page across the series (defect class: bio_series_duplicate_section_heading)', () => {
-    assertRatchetClean('duplicate-section-heading', seriesEntries, checkedInBaseline);
+  it('catches duplicate section headings within one page (defect class: bio_series_duplicate_section_heading)', () => {
+    assertLifeClean('duplicate-section-heading');
   });
 
-  it('catches biographies where every map stop is flagged approximate (>3 stops) without a recorded reason across the series (defect class: bio_series_all_stops_approximate)', () => {
-    assertRatchetClean('all-stops-approximate', seriesEntries, checkedInBaseline);
+  it('catches biographies where every map stop is flagged approximate (>3 stops) without a recorded reason (defect class: bio_series_all_stops_approximate)', () => {
+    assertLifeClean('all-stops-approximate');
   });
 
-  it('catches HTML-only control, fold, or button labels left in the Markdown edition across the series (defect class: bio_series_html_only_label_markdown)', () => {
-    assertRatchetClean('html-only-label-markdown', seriesEntries, checkedInBaseline);
+  it('catches HTML-only control, fold, or button labels left in the Markdown edition (defect class: bio_series_html_only_label_markdown)', () => {
+    assertLifeClean('html-only-label-markdown');
   });
 
-  it('catches data-reveal button prompts missing before their controlled panels in Markdown across the series (defect class: bio_series_reveal_button_missing_markdown)', () => {
-    assertRatchetClean('reveal-button-missing-markdown', seriesEntries, checkedInBaseline);
+  it('catches data-reveal button prompts missing before their controlled panels in Markdown (defect class: bio_series_reveal_button_missing_markdown)', () => {
+    assertLifeClean('reveal-button-missing-markdown');
   });
 
-  it('catches mixed Latin/Cyrillic tokens and invisible format characters across the series (defect class: bio_series_mixed_script_or_invisible_character)', () => {
-    assertRatchetClean('mixed-script-or-invisible-character', seriesEntries, checkedInBaseline);
+  it('catches mixed Latin/Cyrillic tokens and invisible format characters (defect class: bio_series_mixed_script_or_invisible_character)', () => {
+    assertLifeClean('mixed-script-or-invisible-character');
   });
 
-  it('catches cross-references to missing sections or items within the wrong section across the series (defect class: bio_series_missing_section_cross_reference)', () => {
-    assertRatchetClean('missing-section-cross-reference', seriesEntries, checkedInBaseline);
+  it('catches cross-references to missing sections or items within the wrong section (defect class: bio_series_missing_section_cross_reference)', () => {
+    assertLifeClean('missing-section-cross-reference');
   });
 
-  it('catches in-page navigation labels leaking into Markdown across the series (defect class: bio_series_in_page_navigation_markdown)', () => {
-    assertRatchetClean('in-page-navigation-markdown', seriesEntries, checkedInBaseline);
+  it('catches in-page navigation labels leaking into Markdown (defect class: bio_series_in_page_navigation_markdown)', () => {
+    assertLifeClean('in-page-navigation-markdown');
   });
 
-  it('catches buttons without working targets or bindings across the series (defect class: bio_series_inert_button)', () => {
-    assertRatchetClean('inert-button', seriesEntries, checkedInBaseline);
+  it('catches buttons without working targets or bindings (defect class: bio_series_inert_button)', () => {
+    assertLifeClean('inert-button');
   });
 
-  it('caps story paragraphs per displayed reading minute across the series (defect class: bio_series_paragraph_rhythm)', () => {
-    assertRatchetClean('paragraph-rhythm', seriesEntries, checkedInBaseline);
+  it('caps story paragraphs per displayed reading minute (defect class: bio_series_paragraph_rhythm)', () => {
+    assertLifeClean('paragraph-rhythm');
   });
 
-  it('requires a Commons file page and a free licence behind every picture across the series (defect class: bio_series_picture_credit_address)', () => {
-    assertRatchetClean('picture-credit-address', seriesEntries, checkedInBaseline);
-  });
-
-  it('holds every hidden life outside the series to the same checks, with no exemption (defect class: bio_hidden_life_unchecked_before_publication)', () => {
-    const empty = { violations: [], stressExemptions: [], wikipediaReasons: [], approxStopsReasons: [] };
-    for (const entry of loadHiddenEntries()) {
-      for (const check of ALL_CHECKS) assertRatchetClean(check, [entry], empty);
-    }
+  it('requires a Commons file page and a free licence behind every picture (defect class: bio_series_picture_credit_address)', () => {
+    assertLifeClean('picture-credit-address');
   });
 });
 
+it('records violations, exemptions and reasons only for lives of the series (defect class: bio_series_baseline_names_unknown_life)', () => {
+  const slugs = seriesEntries.map(({ slug }) => slug);
+  expect(slugs).not.toHaveLength(0);
+  const recorded = Object.values(checkedInBaseline).flat() as { slug: string }[];
+  expect(recorded.filter(({ slug }) => !slugs.includes(slug))).toEqual([]);
+});
+
+it('adds no Wikipedia citation to those recorded on main (defect class: bio_series_wikipedia_without_reason)', () => {
+  const base = loadBaseMainBaseline();
+  if (base) {
+    const recordedOnBase = new Set(base.wikipediaReasons.map(({ slug, url }) => `${slug}\0${url}`));
+    expect(
+      checkedInBaseline.wikipediaReasons.filter(
+        ({ slug, url }) => !recordedOnBase.has(`${slug}\0${url}`),
+      ),
+    ).toEqual([]);
+  }
+});
+
+const hiddenEntries = loadHiddenEntries();
+it.each(hiddenEntries)(
+  'holds the hidden life $slug outside the series to the same checks, with no exemption (defect class: bio_hidden_life_unchecked_before_publication)',
+  (entry) => {
+    const empty = {
+      violations: [],
+      stressExemptions: [],
+      wikipediaReasons: [],
+      approxStopsReasons: [],
+    };
+    for (const check of ALL_CHECKS) assertRatchetClean(check, [entry], empty);
+  },
+);
+
 // The first eight lives have no draft in the repository and follow older rules for stops, years
 // and picture sizes, so they keep tests of their own. The list is closed: a later life has a draft.
-const FIRST_LIVES = new Set([
-  ...Object.keys(LEGACY_PARAGRAPHS_PER_MINUTE),
-  'kost-hordiyenko',
-]);
+const FIRST_LIVES = new Set([...Object.keys(LEGACY_PARAGRAPHS_PER_MINUTE), 'kost-hordiyenko']);
 const DRAFT_FOLDERS: Readonly<Record<string, string>> = { 'olha-kyivska': 'olha-team' };
 // The plan calls four people by another name than their page does.
 const NAMES_IN_PLAN: Readonly<Record<string, string>> = {
@@ -2230,7 +2260,7 @@ const NAMES_IN_PLAN: Readonly<Record<string, string>> = {
 };
 // The cards of this life translate the quotations; the sources below them keep the old spelling.
 const TRANSLATED_CARDS = new Set(['kryshtof-kosynskyi']);
-const everyLife = [...seriesEntries, ...loadHiddenEntries()];
+const everyLife = [...seriesEntries, ...hiddenEntries];
 
 it('keeps every life of the series public (defect class: bio_listed_life_unpublished)', () => {
   const { order } = JSON.parse(readFileSync(SERIES_PATH, 'utf8')) as { order: number[] };
@@ -2335,7 +2365,7 @@ describe.each(laterLives)('the life at /bio/$slug/', ({ slug, story, markdown })
         else expect(sources).toEqual(expect.arrayContaining(cards));
       }
     } finally {
-      await window.happyDOM.abort();
+      await window.happyDOM.close();
     }
   });
 
