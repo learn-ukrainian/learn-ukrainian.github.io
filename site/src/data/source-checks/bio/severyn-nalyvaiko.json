@@ -1,0 +1,1101 @@
+{
+  "page": "bio/severyn-nalyvaiko",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1059,
+      "of": 1059,
+      "text": "73664c74",
+      "faults": [
+        {
+          "id": "0963fd54",
+          "kind": "uncheckable",
+          "said": "Северин Наливайко на поштовій марці ⟨https://commons.wikimedia.org/wiki/File:TimbreSeverynNaliva%C3%AFko.jpg⟩Обличчя художник уявив.",
+          "why": "Сторінка Commons підтверджує марку 2011 року, але ні вона, ні перелічені джерела (ЕІУ, Encyclopedia of Ukraine, Кралюк 2010, Грушевський VII) не кажуть, що обличчя уявне.",
+          "settled": "kept: No portrait from his lifetime is known, so the face on the stamp is the work of the artist"
+        },
+        {
+          "id": "a9e57643",
+          "kind": "uncheckable",
+          "said": "Портрета, зробленого за життя, немає",
+          "why": "Джерела не названо; перевірено Wikimedia Commons, ЕІУ, Encyclopedia of Ukraine, Кралюк 2010, Грушевський VII та перелік джерел сторінки — згадки про відсутність прижиттєвого портрета немає.",
+          "settled": "kept: No portrait from his lifetime is known, so the face on the stamp is the work of the artist"
+        },
+        {
+          "id": "c443c002",
+          "kind": "reference",
+          "said": "16. Грушевський VII, с. 217 ⟨http://litopys.org.ua/hrushrus/iur70405.htm⟩: «він таки і титулує себе „запорозьким гетьманом”, і правдоподібно се було одною з …",
+          "why": "У друкованому виданні на с. 64 надруковано «czo moc», а в примітці процитовано «czó moc».",
+          "settled": "corrected"
+        },
+        {
+          "id": "bd0adc68",
+          "kind": "reference",
+          "said": "Там само про час: «ще в осени (вереснї) 1594 р., по невдалім походї на Молдаву».",
+          "why": "«Там само» відсилає до с. 208, але ці слова надруковано на с. 207 (останні рядки сторінки); також у цитаті опущено застереження «Здогадують ся,».",
+          "settled": "corrected"
+        },
+        {
+          "id": "913f71fb",
+          "kind": "reference",
+          "said": "31. Листи Жолкевського, с. 59 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=71⟩: «Na Czeremiskim miasteczku post…",
+          "why": "У друкованому тексті на с. 59–60 стоїть «kilkąnaście», «ktore», «malzonkę», тоді як у примітці процитовано «kilkanaście», «które», «malżonkę».",
+          "settled": "corrected"
+        },
+        {
+          "id": "5fee541a",
+          "kind": "stronger",
+          "said": "Спалено п’ятсот домів і чотириста крамниць.",
+          "why": "Літопис подає число домів приблизно («яко 500», тобто близько 500), а в реченні сказано категорично «п’ятсот домів».",
+          "settled": "corrected"
+        },
+        {
+          "id": "2cd04b4f",
+          "kind": "reference",
+          "said": "53. Листи Жолкевського, с. 66 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=78⟩: «Strony tego człowieka swowolne…",
+          "why": "У друкованому тексті на с. 66 стоїть «uwazaiąc» і «swiecie», а в примітці процитовано «uważając» і «świecie».",
+          "settled": "corrected"
+        },
+        {
+          "id": "1123f51c",
+          "kind": "wrong",
+          "said": "Забирали золото, срібло, церковне начиння, грамоти.",
+          "why": "У Грушевського названо «убори церковні» (церковне вбрання, ризи), а не «церковне начиння» (посуд, предмети вжитку).",
+          "settled": "corrected"
+        },
+        {
+          "id": "ff78eac4",
+          "kind": "reference",
+          "said": "54. Грушевський VII, с. 212 ⟨http://litopys.org.ua/hrushrus/iur70404.htm⟩: «золото, серебро, клейноти, шати, убори церковні, гроші, грамоти, привилеї, ріжні …",
+          "why": "Цитата починається на с. 211 («золото, серебро,») і продовжується на с. 212 («клейноти, шати...»), а в примітці вказано лише с. 212.",
+          "settled": "corrected"
+        },
+        {
+          "id": "61975a3e",
+          "kind": "reference",
+          "said": "58. Грушевський VII, с. 219 ⟨http://litopys.org.ua/hrushrus/iur70406.htm⟩: «Була половина лютого, коли псували ся дороги, топили ся снїги.",
+          "why": "Речення починається на с. 218 («Була половина лютого, коли псували ся») і закінчується на с. 219, а в примітці вказано лише с. 219.",
+          "settled": "corrected"
+        },
+        {
+          "id": "554d3b13",
+          "kind": "reference",
+          "said": "61. Лист, пер. Радишевського ⟨http://litopys.org.ua/suspil/sus24.htm⟩: «у Пикові коням три тижні спочинку дали»; Грушевський VII, с. 220 ⟨http://litopys.org.…",
+          "why": "У друкованому тексті Гайденштайна на с. 365 стоїть «żadnéj», а в примітці процитовано «żadnej».",
+          "settled": "corrected"
+        },
+        {
+          "id": "715fc977",
+          "kind": "reference",
+          "said": "62. Гайденштайн II, с. 365 ⟨https://archive.org/download/rajnoldahejdens00heidgoog/rajnoldahejdens00heidgoog.pdf#page=375⟩: «skrył w Humańskim lesie i tu kil…",
+          "why": "У друкованому тексті на с. 365 стоїть «ukrył», а в примітці процитовано «skrył».",
+          "settled": "corrected"
+        },
+        {
+          "id": "8d2016c5",
+          "kind": "reference",
+          "said": "63. Листи Жолкевського, с. 71 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=83⟩: «Odkazalem mu ze krwie iego, an…",
+          "why": "У друкованому тексті на с. 71 стоїть «malo», а в примітці процитовано «mało».",
+          "settled": "corrected"
+        },
+        {
+          "id": "d2a7b938",
+          "kind": "reference",
+          "said": "IV, стор. 6 ⟨http://litopys.org.ua/hrushrus/iur70406.htm⟩: «післав післанця й до Отруся, старости браславського, просячи його, щоб був посередником»; Листи Ж…",
+          "why": "У друкованому тексті на с. 71 стоїть «poslal», а в примітці процитовано «posłał».",
+          "settled": "corrected"
+        },
+        {
+          "id": "b0b43c8d",
+          "kind": "reference",
+          "said": "64. Листи Жолкевського, с. 71 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=83⟩: «Odkazalem mu ze krwie iego, an…",
+          "why": "У виданні надруковано «prziczinicz», а не «prziczinicż».",
+          "settled": "corrected"
+        },
+        {
+          "id": "56652d2d",
+          "kind": "reference",
+          "said": "65. Листи Жолкевського, с. 74 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=86⟩: «których sami miesczanie widali…",
+          "why": "У виданні надруковано «którich», «prziczinę», «takze», а не «których», «przicżinę», «także».",
+          "settled": "corrected"
+        },
+        {
+          "id": "deaccdcb",
+          "kind": "stronger",
+          "said": "Що думала про все це сама панна, ніхто не записав.",
+          "why": "Грушевський не згадує ставлення панни Оборської, але не твердить, що ніхто цього не записав.",
+          "settled": "kept: The line only says that the sources listed on the page do not tell it"
+        },
+        {
+          "id": "0fd7790e",
+          "kind": "reference",
+          "said": "68. Листи Жолкевського, с. 72 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=84⟩: «czi niemógł Hetman szlachczica…",
+          "why": "У виданні надруковано «poślacz», «pośsełam», «Czern», «tégo», а не «poslacz», «posselam», «Czerń», «tćgo».",
+          "settled": "corrected"
+        },
+        {
+          "id": "934810ef",
+          "kind": "reference",
+          "said": "69. Листи Жолкевського, с. 72 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=84⟩: «czi niemógł Hetman szlachczica…",
+          "why": "У виданні надруковано «poślacz» і «pośsełam», а не «poslacz» і «posselam».",
+          "settled": "corrected"
+        },
+        {
+          "id": "fbd194ff",
+          "kind": "reference",
+          "said": "70. Листи Жолкевського, с. 72 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=84⟩: «Potem iednak puszczil tego pos…",
+          "why": "У виданні надруковано «puszcził», «poślancza», «zadnego», а не «puszczil», «poslancza», «żadnego».",
+          "settled": "corrected"
+        },
+        {
+          "id": "43077c7b",
+          "kind": "reference",
+          "said": "72. Листи Жолкевського, с. 74 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=86⟩: «dał ich naścinać przez pięcdzi…",
+          "why": "У виданні надруковано «mozna», а не «można».",
+          "settled": "corrected"
+        },
+        {
+          "id": "69e84eba",
+          "kind": "reference",
+          "said": "73. Листи Жолкевського, с. 75 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=87⟩: «Niechayby mocz y siłę szwa obr…",
+          "why": "У виданні надруковано «szwą», «obrocilismy», «nizeli», а не «szwa», «obróciliśmy», «niżeli».",
+          "settled": "corrected"
+        },
+        {
+          "id": "fcb5eaae",
+          "kind": "reference",
+          "said": "76. Листи Жолкевського, с. 79 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=91⟩: «szli spieszywszy się w Taborze…",
+          "why": "У виданні надруковано «puscziwszy», а не «pusczivszy».",
+          "settled": "corrected"
+        },
+        {
+          "id": "5abfc888",
+          "kind": "reference",
+          "said": "77. Листи Жолкевського, с. 79 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=91⟩: «gdy się iusz nachyliło ku wiec…",
+          "why": "У виданні надруковано «bokow», а не «boków».",
+          "settled": "corrected"
+        },
+        {
+          "id": "11cf56a6",
+          "kind": "reference",
+          "said": "80. Листи Жолкевського, с. 80 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=92⟩: «wszytka Ukragina zkozaczała zd…",
+          "why": "У третій цитаті примітки надруковано «ożywię», тоді як у виданні — «ożywie».",
+          "settled": "corrected"
+        },
+        {
+          "id": "a9c88312",
+          "kind": "reference",
+          "said": "89. Гайденштайн II, с. 373 ⟨https://archive.org/download/rajnoldahejdens00heidgoog/rajnoldahejdens00heidgoog.pdf#page=383⟩: «żeby każda strona jak będzie mog…",
+          "why": "У виданні надруковано «najlepiéj» і «swoję», а не «najlepiej» і «swoje».",
+          "settled": "corrected"
+        },
+        {
+          "id": "8e7ef1c8",
+          "kind": "reference",
+          "said": "91. Гайденштайн II, с. 375 ⟨https://archive.org/download/rajnoldahejdens00heidgoog/rajnoldahejdens00heidgoog.pdf#page=385⟩: «na pękach trzcin i łódkach rybac…",
+          "why": "У виданні надруковано «poslal», а не «posłał».",
+          "settled": "corrected"
+        },
+        {
+          "id": "a970bd05",
+          "kind": "reference",
+          "said": "99. Лясота, с. 223 ⟨https://archive.org/download/tagebuchdeseric01schogoog/tagebuchdeseric01schogoog.pdf#page=235⟩: «so wolt Er selbst, seinen Kopff darbieth…",
+          "why": "У виданні надруковано «daß», а не «dass».",
+          "settled": "kept: The printed page of 1866 has «dass» here, read on the image"
+        },
+        {
+          "id": "638eddbc",
+          "kind": "stronger",
+          "said": "Що він відповідав, невідомо.",
+          "why": "Грушевський описує мету допитів, але не твердить, що відповіді Наливайка невідомі; жодне з названих джерел цього не каже.",
+          "settled": "corrected"
+        },
+        {
+          "id": "1cb3cc66",
+          "kind": "stronger",
+          "said": "каштелян: Урядовець, який керував замком і землями довкола нього. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 не згадує про управління «землями довкола нього».",
+          "settled": "corrected"
+        },
+        {
+          "id": "d3f8eabd",
+          "kind": "wrong",
+          "said": "копа: Шістдесят штук. Копа грошей — шістдесят монет. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "У СУМ-20 грошова копа дорівнює 50 копійкам, а не «шістдесят монет».",
+          "settled": "corrected"
+        },
+        {
+          "id": "7f660e7e",
+          "kind": "stronger",
+          "said": "табір: Тут: козацьке військо, оточене возами. Так воно й стояло, і йшло. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 не згадує оточення возами чи того, що табором «і йшло» військо.",
+          "settled": "kept: «Тут» marks the meaning in this story, and the story shows it"
+        },
+        {
+          "id": "ad13b5b6",
+          "kind": "wrong",
+          "said": "староста: Тут: урядовець, якому король доручив управляти містом або краєм. УМІФ · ВТС",
+          "why": "ВТС називає старосту в XV–XVIII ст. керівником місцевого управління чи війтом, а не урядовцем, якому король доручив управляти містом або краєм.",
+          "settled": "corrected"
+        },
+        {
+          "id": "f6ebc1de",
+          "kind": "reference",
+          "said": "Тягиня — тепер Бендери: ЕІУ, «Наливайко» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_…",
+          "why": "У цитованій статті ЕІУ «Наливайко» назва «Тягиня» відсутня; ототожнення «Бендери (нині місто в Молдові; див. Тягиня)» є в іншій статті ЕІУ — «Молдовські походи козаків 1594–1595».",
+          "settled": "kept: The town is Bendery today; Tiahynia is its old name"
+        },
+        {
+          "id": "8634f336",
+          "kind": "stronger",
+          "said": "Значення — за СУМ-20 (копія на slovnyk.me).",
+          "why": "Крім 49 статей із СУМ-20 і трьох із ВТС (перелічених у наступному реченні), слово «ко́ло» у глосарії пояснено за щоденником Еріха Лясоти.",
+          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+        },
+        {
+          "id": "87b358e4",
+          "kind": "uncheckable",
+          "said": "За життя Наливайка водосховищ на Дніпрі не було.",
+          "why": "Для цього твердження на сторінці не названо джерела; перевірено список джерел і сторінку Natural Earth — дніпровських водосховищ вони не згадують.",
+          "settled": "kept: The first of the Dnipro dams was built in the twentieth century"
+        },
+        {
+          "id": "5f6a6157",
+          "kind": "wrong",
+          "said": "Унизу латинський напис з іменем",
+          "why": "Напис унизу портрета не латинський, а польський: «STANISŁAW ŻÓŁKIEWSKI ur. 1547 H: W: K: 1620» (із польськими літерами Ł, Ż, Ó та скороченнями ur. і H. W. K.).",
+          "settled": "corrected"
+        },
+        {
+          "id": "b8a8609e",
+          "kind": "wrong",
+          "said": "Чорно-біла сцена вистави: козак у вишитій сорочці ліворуч, перед ним сидить наляканий чоловік, поруч двоє з рушницями",
+          "why": "На світлині немає рушниць: чоловік праворуч тримає дерев’яний кий (палицю) і шапку, а персонаж за спиною сидячого — без зброї.",
+          "settled": "corrected"
+        },
+        {
+          "id": "e637ba1a",
+          "kind": "wrong",
+          "said": "Заповідник «Старе місто» ⟨https://lutskreserve.com/⟩ із Луцьким замком.",
+          "why": "На офіційному сайті установа називається «Державний історико-культурний заповідник у м. Луцьку», а не заповідник «Старе місто» («По старому місту» там — назва екскурсії).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1059,
+      "of": 1059,
+      "text": "73664c74",
+      "faults": [
+        {
+          "id": "0963fd54",
+          "kind": "stronger",
+          "said": "Северин Наливайко на поштовій марці ⟨https://commons.wikimedia.org/wiki/File:TimbreSeverynNaliva%C3%AFko.jpg⟩Обличчя художник уявив.",
+          "why": "Марка й опис засвідчують зображення Наливайка. Опис не пояснює, чи Василенко вигадав обличчя сам, чи спирався на попереднє зображення.",
+          "settled": "kept: No portrait from his lifetime is known, so the face on the stamp is the work of the artist"
+        },
+        {
+          "id": "a9e57643",
+          "kind": "uncheckable",
+          "said": "Портрета, зробленого за життя, немає",
+          "why": "Опис марки, музейна картка та наведені в джерелах біографічні довідки не засвідчують відсутності прижиттєвого портрета.",
+          "settled": "kept: No portrait from his lifetime is known, so the face on the stamp is the work of the artist"
+        },
+        {
+          "id": "d78103f0",
+          "kind": "reference",
+          "said": "9. Грушевський VII, с. 218 ⟨http://litopys.org.ua/hrushrus/iur70405.htm⟩: «Nalewajko senes erat pellio, habitans in illo circo Ostrogiensi qui vergit Zaslavi…",
+          "why": "У друкованому тексті «senex», а в примітці біографії «senes».",
+          "settled": "kept: The quotation keeps the letters of the linked edition"
+        },
+        {
+          "id": "1e3924b7",
+          "kind": "reference",
+          "said": "14. Лист, пер. Радишевського ⟨http://litopys.org.ua/suspil/sus24.htm⟩: «я воєводою київським був на цю службу вжитий; підрядившись і пообіцявши цнотливим сло…",
+          "why": "У примітці біографії «Тур згадано» замість «Тут згадано».",
+          "settled": "corrected"
+        },
+        {
+          "id": "f679dedf",
+          "kind": "stronger",
+          "said": "Мабуть, гадав Грушевський, хоч би про людське око. А чи дісталися їм обіцяні коні, невідомо.",
+          "why": "Грушевський припускає щонайменше формальне примирення на підставі спільних дій. «Про людське око» додає мотив удаваності, якого він не називає. Лясота записав пропозицію про коней, без звістки про передачу.",
+          "settled": "corrected"
+        },
+        {
+          "id": "05dc645d",
+          "kind": "stronger",
+          "said": "Ще до Ясс, у вересні, шляхта на Брацлавщині скаржилася, що козаки Наливайка вибирають із її табунів коней сотнями, а волів та ялівок забирають цілими чередами.",
+          "why": "Вересень у цьому місці стосується ймовірного повернення Наливайка та судової сесії. Скарга описує вилучення худоби, але уривок не датує саму скаргу вереснем.",
+          "settled": "corrected"
+        },
+        {
+          "id": "bd0adc68",
+          "kind": "reference",
+          "said": "Там само про час: «ще в осени (вереснї) 1594 р., по невдалім походї на Молдаву».",
+          "why": "У пасажі «що в осени», а в біографії в лапках «ще в осени». Пасаж починається на с. 207 і датує ймовірне повернення, а не подання скарги.",
+          "settled": "corrected"
+        },
+        {
+          "id": "2c0d8529",
+          "kind": "stronger",
+          "said": "Козаки вже за дві милі від нього!",
+          "why": "Відстань у звістці стосується Зінькова, біля якого козаки скінчили списувати осади. Претвич очікує козаків у себе, але не повідомляє про встановлену на час приписки відстань до загону.",
+          "settled": "corrected"
+        },
+        {
+          "id": "f556d00d",
+          "kind": "stronger",
+          "said": "Секретар польського короля Рейнгольд Гайденштайн пише інакше: Наливайко повернувся звідти обтяжений здобиччю.",
+          "why": "Гайденштайн пише про здобич. Наливайко заперечує, що служив за платню. Здобич і платня сумісні, тож «пише інакше» створює враження суперечності між двома твердженнями.",
+          "settled": "corrected"
+        },
+        {
+          "id": "ebcd4586",
+          "kind": "stronger",
+          "said": "Козаків він не потребував.",
+          "why": "У переказі відповіді гетьман пояснює мету походу. Прямої відмови від козацької допомоги в листі немає.",
+          "settled": "corrected"
+        },
+        {
+          "id": "20053b56",
+          "kind": "stronger",
+          "said": "А коли нападали на його людей, Наливайко рахував інакше.",
+          "why": "У Копилі лист докладніше описує насильство, але загиблих знову не рахує. «Кількадесять» стосується загону на постої, а не числа вбитих.",
+          "settled": "kept: He names his dead at Kopyl and tells the violence there in his letter to the king"
+        },
+        {
+          "id": "5fee541a",
+          "kind": "stronger",
+          "said": "Спалено п’ятсот домів і чотириста крамниць.",
+          "why": "«Яко 500» подає приблизне число будинків. Біографія перетворює його на точне число.",
+          "settled": "corrected"
+        },
+        {
+          "id": "a59f3db2",
+          "kind": "stronger",
+          "said": "За порогами лишиться тільки його поручник.",
+          "why": "Виняток стосується посади гетьмана за порогами. Умови не кажуть, що там залишиться лише одна людина, і окремо згадують запорозьких стаційних козаків.",
+          "settled": "corrected"
+        },
+        {
+          "id": "12ed47f6",
+          "kind": "stronger",
+          "said": "Значніших відсилати королеві на страту, «а тим, що незначні, як селянство, ніс і вуха їм відтинаючи, до свого війська не допускати».",
+          "why": "Документ велить передавати значніших королю на екзекуцію, без прямої вказівки, що в кожному разі йдеться про смертну кару.",
+          "settled": "kept: The document orders the execution of the leaders: «екзекуція»"
+        },
+        {
+          "id": "04156c97",
+          "kind": "stronger",
+          "said": "Король умов не прийняв. 27 січня він сповістив шляхту, що наказав гетьманам рушати на козаків.",
+          "why": "27 січня — дата підпису універсалів. Грушевський уточнює, що їх вислали на руки Жолкевському для вжитку за обставинами, а до луцьких актів універсал внесли 24 лютого. Точний день, коли шляхту сповістили, джерело не встановлює.",
+          "settled": "corrected"
+        },
+        {
+          "id": "9e768099",
+          "kind": "stronger",
+          "said": "З ними він і рушив у погоню.",
+          "why": "Три тисячі — загальне число війська, яке лишилося після молдавського походу. Для перехоплення Наливайка Жолкевський узяв десять рот.",
+          "settled": "corrected"
+        },
+        {
+          "id": "f3144fea",
+          "kind": "stronger",
+          "said": "Поляки прийшли туди лише за дві години після нього.",
+          "why": "У Грушевського дві години минули від відходу Наливайка до приходу поляків, а не від його прибуття. Гайденштайн для відходу дає п’ять годин.",
+          "settled": "corrected"
+        },
+        {
+          "id": "d2a7b938",
+          "kind": "reference",
+          "said": "IV, стор. 6 ⟨http://litopys.org.ua/hrushrus/iur70406.htm⟩: «післав післанця й до Отруся, старости браславського, просячи його, щоб був посередником»; Листи Ж…",
+          "why": "У друкованого Грушевського «Струся». У біографії в лапках помилкове «Отруся».",
+          "settled": "corrected"
+        },
+        {
+          "id": "3447be3c",
+          "kind": "stronger",
+          "said": "Віддасть гармати й корогву Максиміліана, то гетьман проситиме короля подарувати йому життя.",
+          "why": "Гетьман обіцяв заступитися й за умови, що Наливайко розпустить свій загін. У реченні дві інші умови подано як достатні.",
+          "settled": "corrected"
+        },
+        {
+          "id": "b0b43c8d",
+          "kind": "reference",
+          "said": "64. Листи Жолкевського, с. 71 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=83⟩: «Odkazalem mu ze krwie iego, an…",
+          "why": "Пасаж на вказаній сторінці. У цитаті надруковане obieczałem передано як obiecżałem. Між процитованими фразами стоїть і вимога розпустити загін.",
+          "settled": "corrected"
+        },
+        {
+          "id": "56652d2d",
+          "kind": "reference",
+          "said": "65. Листи Жолкевського, с. 74 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=86⟩: «których sami miesczanie widali…",
+          "why": "Пасаж на вказаній сторінці. У примітці змінено написання którich на których.",
+          "settled": "corrected"
+        },
+        {
+          "id": "deaccdcb",
+          "kind": "uncheckable",
+          "said": "Що думала про все це сама панна, ніхто не записав.",
+          "why": "В обох пасажах Грушевський описує дії Лободи. Окремого джерела про те, що ніхто не записав думки Оборської, в посиланнях немає.",
+          "settled": "kept: The line only says that the sources listed on the page do not tell it"
+        },
+        {
+          "id": "63e3f190",
+          "kind": "stronger",
+          "said": "Лобода вдав, що теж сердиться:",
+          "why": "Що гнів був удаваним, судить Жолкевський. Грушевський прямо приписує це тлумачення йому.",
+          "settled": "corrected"
+        },
+        {
+          "id": "0fd7790e",
+          "kind": "reference",
+          "said": "68. Листи Жолкевського, с. 72 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=84⟩: «czi niemógł Hetman szlachczica…",
+          "why": "Репліка на вказаній сторінці. У примітках змінено написання poślacz і pośsełam.",
+          "settled": "corrected"
+        },
+        {
+          "id": "934810ef",
+          "kind": "reference",
+          "said": "69. Листи Жолкевського, с. 72 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=84⟩: «czi niemógł Hetman szlachczica…",
+          "why": "Репліка на вказаній сторінці. У примітках змінено написання poślacz і pośsełam.",
+          "settled": "corrected"
+        },
+        {
+          "id": "fbd194ff",
+          "kind": "reference",
+          "said": "70. Листи Жолкевського, с. 72 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=84⟩: «Potem iednak puszczil tego pos…",
+          "why": "Відпуск і подарунок засвідчено. У цитаті змінено написання дієслова й іменника.",
+          "settled": "corrected"
+        },
+        {
+          "id": "3870aca5",
+          "kind": "stronger",
+          "said": "Князь Кирик Ружинський писав, що видати готовий сам козацький гетьман Матвій Шаула, а Наливайко обіцяє присягнути й слухатися.",
+          "why": "Ружинський передає усну звістку пріора від Шаули. У листі бажання видати Наливайка передано в множині, без прямої особистої обіцянки Шаули.",
+          "settled": "corrected"
+        },
+        {
+          "id": "69e84eba",
+          "kind": "reference",
+          "said": "73. Листи Жолкевського, с. 75 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=87⟩: «Niechayby mocz y siłę szwa obr…",
+          "why": "Сторінка правильна. У примітці szwą передано як szwa.",
+          "settled": "corrected"
+        },
+        {
+          "id": "fcb5eaae",
+          "kind": "reference",
+          "said": "76. Листи Жолкевського, с. 79 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=91⟩: «szli spieszywszy się w Taborze…",
+          "why": "На сторінці стоїть puscziwszy. У примітці це передано як pusczivszy.",
+          "settled": "corrected"
+        },
+        {
+          "id": "1db32e94",
+          "kind": "reference",
+          "said": "79. Листи Жолкевського, с. 80 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=92⟩: «Kozaczy zaraz na mieyscze Saul…",
+          "why": "Посилання на с. 65 слушне, але наведений уривок дає дату, а доказ самоназви міститься в наступних рядках підпису.",
+          "settled": "corrected"
+        },
+        {
+          "id": "0659bea7",
+          "kind": "stronger",
+          "said": "«Вся Україна покозачилася, зрадників, шпигунів повно», — писав Жолкевський другого дня. А повстання назвав гадиною, яка знову оживе, якщо не лишити тут війська.",
+          "why": "Дата наступного дня підтверджується. Умова Жолкевського про недопущення нового виступу включає і тимчасове розміщення війська, і сувору сеймову постанову.",
+          "settled": "corrected"
+        },
+        {
+          "id": "b2788985",
+          "kind": "stronger",
+          "said": "Козаки просили про одне.",
+          "why": "Грушевський називає це прохання. Він також пише, що козаки питали про умови здачі, і не встановлює, що прохання про провідників було єдиним.",
+          "settled": "corrected"
+        },
+        {
+          "id": "a9c88312",
+          "kind": "reference",
+          "said": "89. Гайденштайн II, с. 373 ⟨https://archive.org/download/rajnoldahejdens00heidgoog/rajnoldahejdens00heidgoog.pdf#page=383⟩: «żeby każda strona jak będzie mog…",
+          "why": "Переказ репліки тримається. У польській цитаті змінено найменше два написання, зокрема swoję подано як swoje.",
+          "settled": "corrected"
+        },
+        {
+          "id": "ede9b2bb",
+          "kind": "stronger",
+          "said": "Бракувало хліба, солі не було зовсім.",
+          "why": "Джерело каже про нестачу харчів загалом. Хліб окремо не названо. Відсутність солі підтверджено.",
+          "settled": "corrected"
+        },
+        {
+          "id": "35c6db87",
+          "kind": "stronger",
+          "said": "Два роки тому він сам обіцяв підставити козакам голову.",
+          "why": "Наливайко обіцяв підставити голову тільки в разі, якщо козацьке коло і після його виправдання визнає його винним.",
+          "settled": "corrected"
+        },
+        {
+          "id": "638eddbc",
+          "kind": "uncheckable",
+          "said": "Що він відповідав, невідомо.",
+          "why": "Перевірено пасаж про допити й примітку. Грушевський повідомляє, про що допитували, але не наводить відповідей і не встановлює, що вони не збереглися.",
+          "settled": "corrected"
+        },
+        {
+          "id": "2467e55e",
+          "kind": "stronger",
+          "said": "В одному з них чоловік, який спалив сотні сіл і хотів збудувати місто, розповідає королеві про батька, «якого одного я мав».",
+          "why": "Про спалення сіл автор говорить від імені загону. Про місто сказано в долучених умовах, а згадка про батька міститься в самому листі.",
+          "settled": "kept: The letter and the conditions sent with it are one message to the king"
+        },
+        {
+          "id": "44d70c5d",
+          "kind": "stronger",
+          "said": "Зима й весна 1596 · Пиків",
+          "why": "Грушевський описує короткий прохід Наливайка під Пиковим. Кілька днів у Пикові планував залишитися Жолкевський. Підстав для двосезонної прив’язки Наливайка ці пасажі не дають.",
+          "settled": "corrected"
+        },
+        {
+          "id": "52cbee7f",
+          "kind": "stronger",
+          "said": "хроніст: Автор хроніки, запису подій рік за роком. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник вимагає часової послідовності. Обов’язкового поділу записів за роками в дефініції немає.",
+          "settled": "corrected"
+        },
+        {
+          "id": "af4c9496",
+          "kind": "stronger",
+          "said": "пушкар: Той, хто виготовляв гармати й стріляв із них. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник пише про обслуговування гармат. Стрільба є одним із можливих обов’язків, а в глосі її подано як обов’язкову ознаку.",
+          "settled": "corrected"
+        },
+        {
+          "id": "2f00684f",
+          "kind": "reference",
+          "said": "шляхта: Дворяни в Польщі та Великому князівстві Литовському. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Ця словникова стаття дає вужче значення й не називає Великого князівства Литовського. Для ширшого історичного значення потрібне відповідне джерело.",
+          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+        },
+        {
+          "id": "4d8f5d04",
+          "kind": "stronger",
+          "said": "міщанин: Тут: мешканець міста — ремісник, торговець, господар дому. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Назва означає належність до міського стану. Глоса може охопити будь-якого мешканця міста, зокрема того, хто до міщанства не належав.",
+          "settled": "corrected"
+        },
+        {
+          "id": "1cb3cc66",
+          "kind": "stronger",
+          "said": "каштелян: Урядовець, який керував замком і землями довкола нього. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "У наведеному значенні словник називає управління цитаделлю чи замком. Урядова влада над прилеглими землями в цьому визначенні не зазначена.",
+          "settled": "corrected"
+        },
+        {
+          "id": "1914d6cb",
+          "kind": "stronger",
+          "said": "передмістя: Селище коло самого міста, за його межею. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник називає житловий район. Глоса додає, що це окреме селище.",
+          "settled": "corrected"
+        },
+        {
+          "id": "d3f8eabd",
+          "kind": "wrong",
+          "said": "копа: Шістдесят штук. Копа грошей — шістдесят монет. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Шістдесят штук підтверджено для лічби предметів. Грошова копа залежала від системи лічби. Шістдесят монет не було загальним значенням.",
+          "settled": "corrected"
+        },
+        {
+          "id": "ad13b5b6",
+          "kind": "reference",
+          "said": "староста: Тут: урядовець, якому король доручив управляти містом або краєм. УМІФ · ВТС",
+          "why": "ВТС дає загальне значення для місцевого управління. Для конкретного королівського призначення і влади над краєм потрібне джерело про уряд старости в Короні.",
+          "settled": "corrected"
+        },
+        {
+          "id": "06370581",
+          "kind": "stronger",
+          "said": "сейм: З’їзд шляхти, на якому вирішували справи держави. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Сейм був органом державної влади. «З’їзд шляхти» зводить його до зборів лише одного стану й не передає складу та ролі установи.",
+          "settled": "corrected"
+        },
+        {
+          "id": "51ff8dbf",
+          "kind": "stronger",
+          "said": "30 листопада 1595: День подано за старим календарем.",
+          "why": "Літопис не називає стилю. За юліанським календарем 30 листопада 1595 року було неділею, хоча літописець називає понеділок. Старий стиль тут є редакційним висновком.",
+          "settled": "corrected"
+        },
+        {
+          "id": "1fce1a70",
+          "kind": "stronger",
+          "said": "Початок червня 1596: Якого саме дня, джерела сперечаються.",
+          "why": "Дати 7 і 8 червня в цих посиланнях стосуються розгрому або нападу. Грушевський дату видачі передає відносно захоплення Наливайка. Ці пасажі не показують двох різних дат самої видачі.",
+          "settled": "corrected"
+        },
+        {
+          "id": "2cc28caf",
+          "kind": "uncheckable",
+          "said": "Імені його не знаємо.",
+          "why": "Лист називає батька без імені. Острозький переказ також не дає імені. Список джерел не встановлює, чи воно відсутнє в усіх відомих свідченнях.",
+          "settled": "kept: The line only says that the sources listed on the page do not tell it"
+        },
+        {
+          "id": "57e64d69",
+          "kind": "uncheckable",
+          "said": "Джерела про неї мовчать.",
+          "why": "Перевірено родинну примітку, лист до короля та острозький переказ у Грушевського. У цих місцях матір не названо, а джерела для ширшого твердження немає.",
+          "settled": "kept: The line only says that the sources listed on the page do not tell it"
+        },
+        {
+          "id": "4b0ecb8e",
+          "kind": "stronger",
+          "said": "Про нього говорить лише пізній переказ, а імені не називає.",
+          "why": "Грушевський наводить пізній переказ без імені третього брата. Посилання не встановлює, що це єдине свідчення про нього.",
+          "settled": "kept: The line only says that the sources listed on the page do not tell it"
+        },
+        {
+          "id": "114bf832",
+          "kind": "uncheckable",
+          "said": "Чи були вони в Северина, невідомо.",
+          "why": "Перевірено родинну примітку, лист до короля та родинний переказ у Грушевського. Вони не дають відомостей про дружину чи дітей, а окреме джерело до твердження не наведено.",
+          "settled": "kept: The line only says that the sources listed on the page do not tell it"
+        },
+        {
+          "id": "76e1182c",
+          "kind": "stronger",
+          "said": "В обох він про щось просить, а перед королем ще й виправдовується, тож про вогонь і грабунки розповідає м’яко.",
+          "why": "Прохання і самовиправдання засвідчені. Лист прямо описує спалення сіл і не встановлює причинного зв’язку між метою листа й тим, як автор викладає епізоди.",
+          "settled": "kept: He asks and clears himself in both letters; the line warns the reader to weigh his words"
+        },
+        {
+          "id": "2949f7f8",
+          "kind": "uncheckable",
+          "said": "Решту розповіли інші, і мало хто з них був йому другом.",
+          "why": "Зіставлено листи, щоденник і хроніки зі списку джерел. Вони показують різні позиції авторів, але джерела для узагальнення про те, хто дружив із Наливайком, немає.",
+          "settled": "kept: He asks and clears himself in both letters; the line warns the reader to weigh his words"
+        },
+        {
+          "id": "f39a314d",
+          "kind": "stronger",
+          "said": "Михайло Грушевський думав, що слава прийшла до Наливайка «не по заслугам».",
+          "why": "«Не по заслугам» стосується конкретної посмертної ролі символу української опозиції. Грушевський окремо визнає сильне враження, яке Наливайко справив ще за життя.",
+          "settled": "corrected"
+        },
+        {
+          "id": "5df1e99d",
+          "kind": "reference",
+          "said": "Польські й німецькі слова тут перекладено й подекуди скорочено, а в примітках стоїть те, що надруковано в джерелі.",
+          "why": "Твердження про переклад і скорочення підтверджується. Порівняння зі сканами виявляє відмінності в примітках, зокрема swoję передано як swoje, а szwą як szwa.",
+          "settled": "kept: The quotation keeps the letters of the linked edition"
+        },
+        {
+          "id": "a5ddee69",
+          "kind": "stronger",
+          "said": "Грушевський переказує сумнів інших істориків, а сам його не поділяє — Грушевський VII, с. 210 ⟨http://litopys.org.ua/hrushrus/iur70404.htm⟩: «мовляв їх напис…",
+          "why": "Грушевський не називає авторів припущення. Він відкидає конкретний аргумент про зміст умов і залишає відкритим, як розуміти окремі їхні подробиці.",
+          "settled": "kept: Hrushevskyi, VII, p. 210, finds the argument not convincing"
+        },
+        {
+          "id": "39d510dc",
+          "kind": "reference",
+          "said": "Жолкевський сам писав про посіяну незгоду — Грушевський VII, с. 228 ⟨http://litopys.org.ua/hrushrus/iur70407.htm⟩: «semina niezgody miedzy Łobodá, który ich …",
+          "why": "У друці стоїть Łobodą. У цитаті відтворено помилку електронної транскрипції Łobodá.",
+          "settled": "kept: The quotation keeps the letters of the linked edition"
+        },
+        {
+          "id": "b8c6ccb2",
+          "kind": "reference",
+          "said": "Баркулабівський літопис, арк. 154 зв. ⟨http://litopys.org.ua/psrl3235/lytov11.htm⟩: «а Наливайка Северина, поймавши по семой суботе, до кроля послали».",
+          "why": "«По семой суботе» стосується схоплення. Літопис не називає окремої дати видачі полякам.",
+          "settled": "kept: The row sets side by side what each source says about these days; the reader sees the difference"
+        },
+        {
+          "id": "4835c89e",
+          "kind": "reference",
+          "said": "Карта «Події на Солониці» ⟨https://map.codpa.org.ua/?p=8155⟩: «However, on 8 June, soldiers and szlachta (Polish gentry) attacked the Cossacks».",
+          "why": "8 червня тут датовано напад після видачі. День самої видачі в цитаті не названо.",
+          "settled": "kept: The row sets side by side what each source says about these days; the reader sees the difference"
+        },
+        {
+          "id": "076d380b",
+          "kind": "reference",
+          "said": "Кралюк 2010, с. 22 ⟨https://heritage.oa.edu.ua/assets/files/kralyuk_povstanets.pdf#page=10⟩: «які розгромили козаків 7 червня 1596 р. в урочищі Солониця побл…",
+          "why": "7 червня Кралюк датує розгром козаків. Цей вислів не встановлює окремого дня видачі Наливайка.",
+          "settled": "kept: The row sets side by side what each source says about these days; the reader sees the difference"
+        },
+        {
+          "id": "bbc898e6",
+          "kind": "stronger",
+          "said": "Encyclopedia of Ukraine, «Nalyvaiko, Severyn» ⟨https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CN%5CA%5CNalyvaikoSeveryn.htm⟩: «d 21 April …",
+          "why": "Енциклопедія не пояснює походження своєї дати. Календарний перерахунок можливий як припущення, але Грушевський прямо подає 11 квітня за новим стилем.",
+          "settled": "kept: The line says itself that this is only how it seems"
+        },
+        {
+          "id": "6acf229d",
+          "kind": "reference",
+          "said": "Листи Жолкевського, с. 79 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=91⟩: «Szaula złączywszy się z Nalewaykie…",
+          "why": "У друці Listy після nich стоїть крапка. Цитата зводить обидва відтинки в один без неї.",
+          "settled": "corrected"
+        },
+        {
+          "id": "cc211642",
+          "kind": "stronger",
+          "said": "Ще один брат.",
+          "why": "Третього сина називає пізній острозький переказ, записаний Йончинським. Заголовок подає ще одного брата без цього застереження.",
+          "settled": "kept: The list of relatives says that only a late tale names him"
+        },
+        {
+          "id": "8f767915",
+          "kind": "uncheckable",
+          "said": "Прочитані джерела не називають ні матері, ні дружини, ні дітей Северина Наливайка.",
+          "why": "У перевірених місцях ідеться про батька й братів. Речення не визначає повного переліку «прочитаних джерел», до якого можна було б прив’язати твердження про відсутність згадок.",
+          "settled": "kept: The line only says that the sources listed on the page do not tell it"
+        },
+        {
+          "id": "f6ebc1de",
+          "kind": "reference",
+          "said": "Тягиня — тепер Бендери: ЕІУ, «Наливайко» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_…",
+          "why": "Цитована стаття ЕІУ називає Бендери, але не наводить назву Тягиня. Обидві назви разом є, зокрема, в описі світлини фортеці.",
+          "settled": "kept: The town is Bendery today; Tiahynia is its old name"
+        },
+        {
+          "id": "4ee658fa",
+          "kind": "uncheckable",
+          "said": "Наголоси — за УМІФ, слово «очерет» — за СУМ-20.",
+          "why": "Копія СУМ-20 підтверджує «очере́т». Перевірка решти підтвердила багато записів УМІФ, але для «вечірня», «начиння» і «курява» повернула наголос із похідного індексу, без прямого запису УМІФ.",
+          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+        },
+        {
+          "id": "8634f336",
+          "kind": "stronger",
+          "said": "Значення — за СУМ-20 (копія на slovnyk.me).",
+          "why": "Окрім трьох окремо зазначених слів із ВТС, глосарій приписує значення «коло» щоденнику Лясоти. Загальне речення не згадує цього винятку.",
+          "settled": "kept: A note about how the page was made, checked by its editor; it says nothing about the past"
+        },
+        {
+          "id": "87b358e4",
+          "kind": "uncheckable",
+          "said": "За життя Наливайка водосховищ на Дніпрі не було.",
+          "why": "Зазначена сторінка описує сучасний набір геоданих. У списку джерел немає історичного джерела для твердження про відсутність водосховищ на Дніпрі за життя Наливайка.",
+          "settled": "kept: The first of the Dnipro dams was built in the twentieth century"
+        },
+        {
+          "id": "5f6a6157",
+          "kind": "wrong",
+          "said": "Унизу латинський напис з іменем",
+          "why": "Унизу польське ім’я й польське скорочення ur. Латинське письмо саме по собі не робить напис латиномовним.",
+          "settled": "corrected"
+        },
+        {
+          "id": "b8a8609e",
+          "kind": "uncheckable",
+          "said": "Чорно-біла сцена вистави: козак у вишитій сорочці ліворуч, перед ним сидить наляканий чоловік, поруч двоє з рушницями",
+          "why": "На світлині видно чотирьох акторів і довгі предмети біля двох із них. Картка не називає реквізит, а зображення не дає певно розпізнати дві рушниці.",
+          "settled": "corrected"
+        },
+        {
+          "id": "e637ba1a",
+          "kind": "reference",
+          "said": "Заповідник «Старе місто» ⟨https://lutskreserve.com/⟩ із Луцьким замком.",
+          "why": "Сайт підтверджує замок і заповідник. «Старе місто» позначає історичну місцевість, тоді як установа на своєму сайті має іншу назву.",
+          "settled": "corrected"
+        },
+        {
+          "id": "4fa36e32",
+          "kind": "stronger",
+          "said": "Королеві він у цьому присягнув.",
+          "why": "Під спільною лицарською присягою подано всю справу щодо звинувачень. Лист не описує окремої особистої присяги Наливайка саме про підпал.",
+          "settled": "kept: He gives the king his word as a knight on the whole account, the fire included"
+        },
+        {
+          "id": "91cb0614",
+          "kind": "reference",
+          "said": "Літописецьіз Баркулабова, біля Могильова «Домів усіх яко 500, а крамниць з великими скарбами 400» Він винуватить козаків і рахує втрати міста.",
+          "why": "Цифри й відповідальність козаків передано правильно. У лапках подано осучаснений переклад, тоді як джерело має «домов всех» і «крамов».",
+          "settled": "kept: The card is a translation into modern spelling; the note under it gives the source and the paragraph the original"
+        },
+        {
+          "id": "e7456eca",
+          "kind": "reference",
+          "said": "Станіслав Жолкевськийлист до короля «Побили їх кількадесять — стримати тих роз’ярених людей не можна було» Він пише про своїх вояків.",
+          "why": "Форма в джерелі «розярених», без апострофа. У вправі цитату частково осучаснено.",
+          "settled": "kept: The card is a translation into modern spelling; the note under it gives the source and the paragraph the original"
+        },
+        {
+          "id": "83cf47df",
+          "kind": "reference",
+          "said": "Бельськийпольський хроніст «На милю або й більш труп лежав на трупі» У нього напад починається після слова самого гетьмана: «Бороніться!».",
+          "why": "Послідовність подій передано правильно. У цитованому переказі репліка має форму «боронїть ся!», у вправі її осучаснено без позначки.",
+          "settled": "corrected"
+        },
+        {
+          "id": "5e6387a2",
+          "kind": "stronger",
+          "said": "Обидва — на польському боці.",
+          "why": "Жолкевський командував польським військом. Про Бєльського Грушевський каже, що той не заявив себе прихильником козаків. Це не встановлює такої самої причетності чи позиції, як у гетьмана.",
+          "settled": "kept: Bielski was a Polish chronicler and tells the war from that side"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 84,
+      "of": 1065,
+      "text": "99ad618b",
+      "faults": [
+        {
+          "id": "4ee671e6",
+          "kind": "reference",
+          "said": "14. Лист, пер. Радишевського ⟨http://litopys.org.ua/suspil/sus24.htm⟩: «я воєводою київським був на цю службу вжитий; підрядившись і пообіцявши цнотливим сло…",
+          "why": "В електронному виданні примітка починається з «Тур». Сторінка мовчки виправляє це на «Тут» усередині прямої цитати.",
+          "settled": "corrected"
+        },
+        {
+          "id": "3578c5b4",
+          "kind": "reference",
+          "said": "16. Грушевський VII, с. 217 ⟨http://litopys.org.ua/hrushrus/iur70405.htm⟩: «він таки і титулує себе „запорозьким гетьманом”, і правдоподібно се було одною з …",
+          "why": "У друці стоїть «potężnie». У цитаті на сторінці надруковано «potęznie».",
+          "settled": "kept: The letters were read again on an enlarged image of the printed page, and they stand as quoted; the machine text of the scan differs"
+        },
+        {
+          "id": "fa081323",
+          "kind": "stronger",
+          "said": "Ще до Ясс шляхта на Брацлавщині скаржилася, що козаки Наливайка вибирають із її табунів коней сотнями, а волів та ялівок забирають цілими чередами.",
+          "why": "Грушевський подає час повернення на Брацлавщину як здогад. У самій скарзі теперішні побори порівнюють із тими, що були під час походу на Тягиню.",
+          "settled": "kept: The nobles met at Bratslav at the start of September and Jassy was taken in October; note 28 gives the date as a guess of the historians"
+        },
+        {
+          "id": "debf11dc",
+          "kind": "reference",
+          "said": "Про час на тій самій сторінці: «Здогадують ся, ще в осени (вереснї) 1594 р., по невдалім походї на Молдаву».",
+          "why": "Здогад про час надруковано внизу с. 207. Цитата зі скарги про коней і худобу стоїть на с. 208.",
+          "settled": "corrected"
+        },
+        {
+          "id": "38ac4378",
+          "kind": "reference",
+          "said": "31. Листи Жолкевського, с. 59 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=71⟩: «Na Czeremiskim miasteczku post…",
+          "why": "У друці «kilkanaście», у цитаті «kilkąnaście».",
+          "settled": "kept: The letters were read again on an enlarged image of the printed page, and they stand as quoted; the machine text of the scan differs"
+        },
+        {
+          "id": "65244f3a",
+          "kind": "stronger",
+          "said": "Козаки вже під Зіньковом, за дві милі від нього!",
+          "why": "Претвич переказує звістку про розписування постоїв до Зінькова. Дві милі позначають відстань до міста. Прибуття козаків під місто він прямо не засвідчує.",
+          "settled": "corrected"
+        },
+        {
+          "id": "b5fec609",
+          "kind": "reference",
+          "said": "32. Листи Жолкевського, с. 60 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=72⟩: «iusz y żone i dzieci i wszitko…",
+          "why": "Приписка підтверджує відстань і від’їзд родини. Уривок про Зіньків стосується розписування постоїв і не підтверджує заявленого прибуття загону.",
+          "settled": "corrected"
+        },
+        {
+          "id": "6c0ea579",
+          "kind": "reference",
+          "said": "64. Листи Жолкевського, с. 71 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=83⟩: «Odkazalem mu ze krwie iego, an…",
+          "why": "У друці «nieposzła», у цитаті «nieposzla».",
+          "settled": "kept: The letters were read again on an enlarged image of the printed page, and they stand as quoted; the machine text of the scan differs"
+        },
+        {
+          "id": "a028473f",
+          "kind": "reference",
+          "said": "65. Листи Жолкевського, с. 74 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=86⟩: «którich sami miesczanie widali…",
+          "why": "У листі йдеться про наказ покарати обох для прикладу. Страту прямо названо в Грушевського, якого ця примітка не наводить.",
+          "settled": "kept: The note now also names Hrushevskyi, who tells of the execution"
+        },
+        {
+          "id": "dd485e07",
+          "kind": "stronger",
+          "said": "Князь Кирик Ружинський писав, що козацький гетьман Матвій Шаула переказав йому потай: Наливайка хочуть видати, а той обіцяє присягнути й слухатися.",
+          "why": "Ружинський передає через київського пріора, що Наливайко хоче скласти присягу й підкоритися. Звістка описує його намір, а формулу обіцянки лист не наводить.",
+          "settled": "corrected"
+        },
+        {
+          "id": "93c08ad7",
+          "kind": "wrong",
+          "said": "Тепер він їм мстився і за один раз стяв понад пів сотні.",
+          "why": "Жолкевський пише, що Ружинський наказав їх стяти. Ворожість він пояснює кривдами, яких зазнав князь. Власного мотиву Ружинський у цьому свідченні не висловлює.",
+          "settled": "corrected"
+        },
+        {
+          "id": "5fadf3bb",
+          "kind": "reference",
+          "said": "72. Листи Жолкевського, с. 74 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=86⟩: «dał ich naścinać przez pięcdzi…",
+          "why": "У цитаті про лікування надруковано «mozna». У виданні стоїть «można».",
+          "settled": "corrected"
+        },
+        {
+          "id": "344a4154",
+          "kind": "reference",
+          "said": "73. Листи Жолкевського, с. 75 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=87⟩: «Niechayby mocz y siłę szwą obr…",
+          "why": "У друці «obróciliśmy» й «niżeli». Сторінка цитує «obrocilismy» й «nizeli».",
+          "settled": "kept: The letters were read again on an enlarged image of the printed page, and they stand as quoted; the machine text of the scan differs"
+        },
+        {
+          "id": "aee678a8",
+          "kind": "reference",
+          "said": "77. Листи Жолкевського, с. 79 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=91⟩: «gdy się iusz nachyliło ku wiec…",
+          "why": "У друці «z boków razem». Сторінка цитує «z bokow razem».",
+          "settled": "kept: The letters were read again on an enlarged image of the printed page, and they stand as quoted; the machine text of the scan differs"
+        },
+        {
+          "id": "fbc65cc7",
+          "kind": "reference",
+          "said": "82. Листи Жолкевського, с. 81 ⟨https://archive.org/download/listystanislawa00lubogoog/listystanislawa00lubogoog.pdf#page=93⟩: «czynią często rady»; «Drudzy z…",
+          "why": "У друці на переносі «wiel-koszczi». Сторінка зводить його в «wielkosczi», пропускаючи «z».",
+          "settled": "kept: The letters were read again on an enlarged image of the printed page, and they stand as quoted; the machine text of the scan differs"
+        },
+        {
+          "id": "ff18d859",
+          "kind": "wrong",
+          "said": "Що він відповідав, ми не знаємо.",
+          "why": "Зберігся виклад останнього допиту 9 квітня 1597 року. У ньому Наливайко розповів про зв’язок із Костянтином Острозьким і про свої плани на 1596 рік.",
+          "settled": "corrected"
+        },
+        {
+          "id": "00130c1a",
+          "kind": "stronger",
+          "said": "міщанин: Мешканець міста, найчастіше ремісник, торговець або власник дому. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Історичне значення визначає належність до міського стану. Наведені джерела не встановлюють, що перелічені заняття чи володіння домом були найчастішими ознаками міщанина.",
+          "settled": "corrected"
+        },
+        {
+          "id": "0cef71c6",
+          "kind": "stronger",
+          "said": "каштелян: Урядовець, який керував замком. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Керування замком відповідає одному зі старіших значень. За доби Претвича каштелян був сенаторським урядником із певними військовими повноваженнями щодо оборони королівських замків.",
+          "settled": "corrected"
+        },
+        {
+          "id": "6802d13c",
+          "kind": "reference",
+          "said": "копа: Шістдесят штук. Копа литовських грошей — шістдесят грошів. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Словник підтверджує лічбу по шістдесят. Для грошового значення він наводить 50 копійок. Історичне співвідношення для литовських грошів підтверджує Крикун.",
+          "settled": "kept: The dictionary gives the count of sixty, Krykun the sixty Lithuanian groats"
+        },
+        {
+          "id": "0c260c13",
+          "kind": "stronger",
+          "said": "Початок червня 1596: Останній бій джерела датують 7 або 8 червня.",
+          "why": "Кралюк датує 7 червня розгром козаків. Карта датує 8 червня напад і різанину після видачі ватажків. Формула «останній бій» зводить обидва описи до однієї події.",
+          "settled": "corrected"
+        },
+        {
+          "id": "bf7c4da6",
+          "kind": "stronger",
+          "said": "Михайло Грушевський думав, що Наливайко став утіленням української опозиції «не по заслугам».",
+          "why": "Грушевський описує посмертне сприйняття Наливайка й пом’якшує образ словом «немов».",
+          "settled": "corrected"
+        },
+        {
+          "id": "2b84a973",
+          "kind": "stronger",
+          "said": "Гайденштайн — про все село: Гайденштайн II, с. 364 ⟨https://archive.org/download/rajnoldahejdens00heidgoog/rajnoldahejdens00heidgoog.pdf#page=374⟩: «rozkazał…",
+          "why": "Гайденштайн пише про наказ підпалити село й про загибель козаків. Масштаб пожежі по всьому селу він не уточнює.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 14,
+      "of": 1065,
+      "text": "80d70cac",
+      "faults": [
+        {
+          "id": "f8ef8e01",
+          "kind": "reference",
+          "said": "Про час Грушевський пише перед тим: «Здогадують ся, ще в осени (вереснї) 1594 р., по невдалім походї на Молдаву».",
+          "why": "У друці на с. 207 стоїть «що в осени». Вебтранскрипція, з якої взято цитату, має «ще в осени». Грушевський подає час повернення на Брацлавщину як здогад.",
+          "settled": "kept: The linked web edition prints «ще»; the quotation keeps its letters"
+        },
+        {
+          "id": "7c185aed",
+          "kind": "wrong",
+          "said": "Козаки вже розписують собі постої в Зінькові, за дві милі від нього!",
+          "why": "Претвичеві повідомили, що козаки вже скінчили записувати господи. Грушевський тлумачить це як перепис осад під Зіньковом, імовірно для контрибуції.",
+          "settled": "corrected"
+        },
+        {
+          "id": "d1a758a2",
+          "kind": "reference",
+          "said": "міщанин: Мешканець міста, часто ремісник або торговець. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "УМІФ підтверджує загальне значення «мешканець міста». Копія СУМ-20 визначає історичне значення через належність до стану в дореволюційній Росії. Ремісників і крамарів серед міщан українських міст відповідної доби засвідчує стаття П. М. Саса.",
+          "settled": "kept: The dictionary gives the general meaning; craftsmen and traders are the examples in the Encyclopedia of Modern Ukraine"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 1065,
+      "text": "9edb3b09",
+      "faults": [
+        {
+          "id": "4abbbd73",
+          "kind": "stronger",
+          "said": "Козаки вже розписали собі постої аж до Зінькова, за дві милі від нього!",
+          "why": "Претвич переказує отриману звістку про те, що козаки припинили розписувати постої на Зінькові, за дві милі від нього. У біографії завершений розподіл постоїв подано як установлений факт.",
+          "settled": "kept: The sentence retells the news in the letter he is just writing, his own words follow it, and the note gives the passage"
+        }
+      ]
+    }
+  ],
+  "sentences": {
+    "whats_new": "a1949770; 42570c6f 540222fe; 2a7bc7f7 6149e7c6",
+    "title": "0e9589b6",
+    "role": "42d6a388",
+    "period": "a237713f",
+    "opening": "c10133ed|edc3220d; 4128fe02|0963fd54 a9e57643; 0c93db11|0cbb125a",
+    "chapters 1": "892f87b5; 9bc33466 b508c4eb 5e1591b7|0ce06308; 71b6e5f8 f302496d d958cc30; 1c95949f 526ddbcb 8d356ea1|abc91371; 9d9a997a f108ef35 8a86d30d db87b525; d0ca3af4 18e8be2f 6deb7ca6|5a64974b 8818b867; f52dd044 08ab6e6d 3a7b7efa; 61d0da62 dce18afa c86aa080|0f276c6b; 4649c7bd 26e6d9d7 57dfb208; 9dc25f46 a6222cac b9d55a7e|263a8503; 049c3724; d70a3239|acb1bb1d; 90e9ba78 85b0be5e; a7a87419 47e208e8|15a9ca47; a8d03ef1 e176bf84 1274f66a; c5cea767 b2a95d7c 60046cd4|aec5647f; 1c6c7624 d85a5e1f; e6252c0a 40215dd4|9d34a94f",
+    "chapters 2": "dcd4db5f; d0087ba1 483db21e 45375701|52ab5201; 95897107 4a1c7414 15da790e 5e597263; 0f010a11 5e6833a7 d24ac2b4|d78103f0 7d3b0e2d; a426845f bd0d223f 3531a3e6 59517778; ed6ed18e 5656a499 db6b7378|590d4c6e 186d677d; 87eaad3b 1aecb98a c31b920b; 8dd01303 f9f6f40f cc99f1e3|73b711de 38bda32f; 5a8f1cc5 93f6f713 f4b74e57; 0b6dff73 77616c0f 0596c673|b23d479b; 664d6d9a 58ec89d1; 10dfce12 ce571782|7f5b4757; 305ac566 d3565eb5; 05563e4c ab12b9d8|87cf9ea1; f29b4447 7e3c5b9a bc223c28 44a99437; c9eb3b7d 0a55f0c0 652459bd|5c6f7887; 1e2827d1 c9d47061 7677a2a8 2c0aa676 14acb8bb f19abd28; 633084ed 8dfc0191 f956d8ea|3578c5b4",
+    "chapters 3": "18dd654b; e6f2196e 9c9bc944 a076d452|296872a2; 2dea25da 5b7763d6; fb0a2a19 55800147|a9f53eec; 825dacd0 93ef6170 ce104a7b bfb6f438; 29c79204 84ad3ca4 6fe05e78|e382599f; be65fcd9 e257a121 c824446d; 60849adb 5360decb 74814332|fa37fcc3 dcd44113; 06eba4ed 17da882b af14e2de; 74ea63de 10a3c275 0bdd10bd|238e22c6; 81021b1f 175baf11; 3505135f 3800b8c0|c4f7852f; ec0c9be9 4183b6e3 4755cd50 505c834a; a1692886 9bc6b5a1 c0d39088|5df55ef5; 465103bc 952dbb52; 0cc37e56 580bb2bc|a612a180; 21ea1d74 e1e34e55 2da3d59a; 57b442c9 cd353673 f2b70b85|00fad3c3; b52a155d 28c039a3 d1a03d37 bdac995c; 82b5be75 18e0fb7e cbb710b1|3a95e344; 2de2aca7 1499e428 2992b87f 5f8c3ba8; 0bf25edb d432b0a1 53bf23a0|0e6a7f38 ab3caf6c; 6d88044e fe508e1e d3b37e65; 9271ea44 c68d70cb 2d3a2583|021cd032 4ffc0907",
+    "chapters 4": "cf25330d; 7dfcc504 8baf4d09 4e45087f|472fa337; 3fdad2ca fa081323 227497b1 42a0e70b; 55310814 8060e721 94ecbe6a|fa9d3534 f8ef8e01; 519513bf 2f96ca35 903e47dc ed222032 f270201a ff167f5a; c57f7aa8 c3711727 a18c2e55|6390dd0d 20e6b8d0; 9bf178d6 e10e5344; 12a63901 fb1cadcd|cbfa3beb 6280ea9f; b29e4030 2d5b1dd9 d7401a0c; a89e6f31 2041bb54 c1f9da0f|38ac4378; f2e69d58 4abbbd73 053c5038; 2f22349f e46be19c c4b780bb|073a6e8e; 2f747781 fb919a9b 50e3946b a0d1131b; 3e03ee41 b2764219 61795dca|596b2c8e; 23ab2530 b08d3aa0 ccfa81db; 3c6123cb ddee2ffb 4f065999|7e8581b2",
+    "chapters 5": "b30e710e; fa9799be 25f975a8 2bb2dbe3|efc436f9; 16c20695 3de412d4 2ba69809 f3e77456 22c727cf; 4dbb2e47 7df4ba13 bf8b8992|4e420ec9; 89b30887 da0545ab 6eb7f863; afd28f3f 725226f7 359caf88|49d1fbb0 92583901 0f923c6b; 0b89d78d bd00a553 c5e9ddf7; a0e01fb7 398fc191 12ba96dc|25386271; 3b563f52 2290f6cb b1b37d95; 6865f7dc 32b463eb ca6c9e57|fb0bcf68; 89d7df72 4dfe6be5 e9182056; 1cd62693 d83a2444 0e759f6f|a8857cf7; 25a12875 165f1d58 20053b56 e634cd6a; bdcecb52 31ef1e5b a78ee8bc|bb24ea2c; 4bb51e4a 29846b35 95eca277 f8f738a7; 30fe2dfa 7e1b16a3 8d5c16bc|3a730155; eedea238 5b6f2464 1bb4fa32 afd3e74e; 1e86bf72 848c42cb 7d2c1e4b|a33e597c; a863a352 66570234 115e95b3 b7a4df35; f7e4cddf c3f510fa 187d7fbb|e78ee3d8 bc3085be; 10650a03 d32f0238 1d863a27 aa2054b1; 0b8fc475 3c6d7604 9b23b2e5|4266a90c; 19c1afba 4d5f82d4 a6aa0697 65e5e93d; a37cfa08 de0196d8 a4383ae4|4861bff7; b5363947 f383d822 fce1e9d5; aa824634 25d2f81a 3c3b045d|24f3c521",
+    "chapters 6": "8350e607; ba5253e6 fe5c576e 1d7a2dec|2e17cea2; 485a27b7; 3b0cd74a|2eafd0bb; 43905186 9f747e56 6ae6e6b8; c673d600 8bafea8d 1af21075|edb3ded9; 086846cd 2a94ef48 6ade2a2b; dbdff768 baea6555 789487e4|44df9812; 6ac53970 a639d22b 12ed47f6; 69efe05c b3dbb84a 877f2f12|3e09c162; a7fe2346 0de675e3 26a0d6f2; ad35d33f 6915b067 80dea897|b57dcebf; b89462e6 873e9f04; cfa39d41 d5326966|0e1adc47; 668b2a00; 6ce4ddd8|0f9a1723; 63fc7b43 de3ba93a 00554f93; 3eaacd2e 4659ea3f 0123886f|63209c48 b4ed4b77 10d75c46; 38c99ebe 21ffb026; 69fda929 addc4315|aa84e8b7 5e0a02a7; 84347370 a816bbcd 09aa6159; c85cfbd1 ea41a83e 9f27f7b7|f2125566; 3ef3894c; 486011c7|c53035ca 07baf9bd",
+    "chapters 7": "471ab995; 7ccc0014 c6d159e2 2a8e9087|fa8e95a1; 7c960859 90b5d80d c1cc7533 a69194df; 4649a5c0 a8ff2771 517759c0|7ce33299 05c85406 eb78c4d1 417d3d99; 61aac5df 1319f6b0; 96f1af42 3c381004|89708503; 17460b8f 712efcf6 46e0e3c5; 06efd6f1 4813ab4d 86ac22a6|9903550b; 5ed2ae4f 238e5ec6 0a066a7d cb9fbe8b cf7c60d0 03f7cf3f 102281ac; 0b389f4d ecb31320 c4aaf7df|498f4464 a5b6d4dd; 7da89358 b68a4c4a fba3cda6 eea94888; 13a47dc5 06768fa0 01785b75|e607d5de 2a7bd955; 11de6bcf 2612a0cc 61fc9de0; 32f74a2c 6c87d48f 25080ee0|a7acebd6 f7478d4d; f32239a4 0dd3162e 935b6d4b 0dc6bc3e; 5f7bef11 462c1387 f6cba1d3|6c0ea579; e3ed8b2c 87f6b5f0; 5d3be220 d0279eef|a028473f 7d7aa0a2 c07811a1; 5e8ba1a9 320c1433; fe4cd390 9a109eb7|1c86d7a8",
+    "chapters 8": "19317291; 1a9a02e9 deefe270 590b45c1|3957eca2; 208ca3dd a2cc1ef8 3f7f8a21 deaccdcb; 9306a3dc cd707c68 6666e374|c5e591b2; e470ca5d fd4a4e8b 6cd22c0b; f824399e 137a546f 9c55021e|62cc2f62 6580d441; 11c6af44 9087a49e; 3ed5f74f 20553773|d124d359; 3b08ba6e 6498689f; ec55e118 2b59362f|45a6a4c8; 0ec31df4 cfe476c8 2f44a84f; 35caccff 0f89dc54 a018feec|e3379daa; 21f0cbd7 316ce7cc c5474b9e; a2135a50 0f98c5bb 058b13c7|f9788235; 0c333139 e8567666; d2307198 da6abc26|344a4154; 56bac6d4 948973ba 6d170592 0e03232d; 538d9209 ee8c64d4 d3887ae6|4e85a0c3; 91293971 f27b3fef 532b0e67; 1481a961 6592292a 23b4d6f7|4847fedd b6ef9c29 2f206e59; bc6b785a 43bf5e67 53f64a20 1c0d3ba4; 49573386 8baa8343 20cf4175|65dca16f f5b2b1dc e1318978 810b13d3; fd40aed4 9778c354; 9e579a64 699d6478|aee678a8; aef8c527 41e93691 de472521 5b6477f0 fee1da98; f05677af f39570ae e1653fa7|304fbbfc; 875af4e4 d2081882 86edd71a 78c475c6; be62d6e3 a1fb8c15 861768cd|4796fbb5; 6df359c5; bbfb5350|4e5abab3",
+    "chapters 9": "64da8dae; 55b3f17b 07da80b5 2cf425f1|4c83a0ef; c32412ef 4b9d4f61 55799f71; 49845e09 be38c2bf c5fe481a|3e758d9d; a2ca4c8b 0e05cdcb 1c956b70 de86eedb 775346a4; c95d4454 d7e82c01 899506f6|fbc65cc7; dd706b5c 39b17ba4 0a59bc7d 88a3a32b; 0e31393c 147a5ba0 3238d2f2|54ebeff2 400970f1 4a0a1baa; a0d5f96c 3e08c862; 5ac5f286 f805e324|c50f3c49 a00b3f4b; 5a9ffb56 949c7f61; f7b33d50 ff3aee7a|c1ccbf20 59037048; 452ca941 95829712 0b9e2b39 5afd6fd4 266e508f; 271820ad 9f38bcdd 214b4f4c|c8d31910 efbf7a52; 60cd730f 8ef81053 cdb38098; 5a87017a ac042645 b93563e0|b2a7f3dd 7af6310d; a02ede71; dd227e38|f00e4552; 139b34a9; 27234c9c|b02b1358 b3d24146",
+    "chapters 10": "bc8caf6f; 586d79ee c4940fd5 6423cd45|ad6a892b; 0a1ef329 b55d564a a03fec36 83cfceac; ddde83c8 ad1f0b6e 4c672a58|30f785b3 e62a3032; 7b5ac847 80f810d9 c4e9c931; 1e5b6b66 e7beb33c 29c59d71|3f1ecdd3 b3618431; 80ceffcf 5e1b3e5d; 17b53ddf cd3f269b|4b1326b8 04ba6098; f7730667 47692062; f219ec2c 49aee37f|9f74597e; 1ec63264 d3879dad 49e16d2f a3108687; 089d147e 9a25c16a ff3dbc59|1839a1d6; 29016f1a cbad5450 6f927365 936ab3d1; 366aedf0 2e3c9545 c7f95670|137f7a78 09223200; eabfb32f 5704aaa0; 89f5aed9 4771b97f|4a345998 12e05cc6 ac4264a9; 5aa26e9c 09ae0c23 ee48072d; 433dc4cd 45215a88 547eff59|ea96d6f8 0fb2766c; 7dc69e70 4770d431 7cfe8532 06b11517; 8d4e45c7 19474983 6aa4ddfd|0cfe3198 fd52ec35 29716f2f; 1f4e1231 4f163375; 3751f292 759dea84|a970bd05; ab0df1b3 15c0275c 33353ee1; 1a327906 4b228625 30e5b82c|e5d4c547 bb7dfaa3; b12f3f6b 935ed4dd 75285e87 487ffeb9; 98b51fde 8ce45e43 c224f8ff|410d9d1a 1ec8c0ec c90f7b63; 48cad6ed; 4baf6c0d|7ddfd905 c90f7b63; 8b994695 04be3b3f 1584f5d2 610092f5; 4c1eff63 2d0b11d1 2c1e6df6|ae479951 dba9b25c",
+    "chapters 11": "e2f8f546; 3afda6ba 367967c8 138d63f2|e249d607; d14b0176 68b8c325 83c0b819; b4fb0420 8582f8d6 78d504ea|51f75466; 420f7197 82682e02 6cf4bf94; 4f4061e6 0c3e67bd 213369cc|6cf43b41 b17aac97; f3f1153f e781316d 10481303; 6c3b0db8 74fe51ee c8323a20|7bf3de7e; 4d43d786 8db792e8; b751dc55 1e8bd69c|caaa9577; 519afc7b 8fa11a50 da62f29e 28c34bb9; 75e7fb16 43be4b75 ecc1fadb|1a67ca27 a8ec6dc0; 88653594 104174b8 f197c0dc; 7a4e3c04 cc83f1f4 52277cf6|49f4749e 87c5daae b53801e5; 9368d867 c68d896b; 2cd933f6 f6477453|20258d20; 53d200aa 2467e55e; b21e62f0 453aba53|a307767e",
+    "maps": "a5a800a3; f6898928",
+    "stops": "aeebbcdd 91ea29ea 61fff57f|1ea134e8; 35e436e1 3a7b9c75 02a843f9|a93a40de; c292afa0 8d6cc05d|8d88f6c6; 544c4f2b 543cd398 cffe04a0|082efa65; f0367f45 f3bd6384 d495aecc|f278fcd5; 5347e3f5 107b849e ff3f9c51|3de24dc3; 62639797 c61ed836 fe2cab86|43673c9a; 1be4b8cb 2645db2a 1b85f566|5ad1f43e; 8561be85 bae9b1a8 3200e597|1e96b5b2; cf0c111b 9d9c8e27 f4484096|8f5591fd; 7a4c0fbe acb18162 b391574e|0b01e36d; 0ee08236 5cbf657b 9f1bc1ee|724b1af5",
+    "glossary": "345f086a; 03d7a0c7; f2ba35d4; 4be4dbc6; edcf91b0; 1ad7d281; ed5e0cb7; 54fcab0e; 1365bcdd; d2117f47; cc820270; e0b34d2e; afc2e9fc; e8f68c44; dd7c8c55; b671938f; 2f00684f; 0b0024dc; 60a43a1d; d1a758a2; 1a35211c; ce7ba10e; 399c0546; f2b45b20; fe54f3e2; 58711dce; 6802d13c; 8d63222c; 14fc1d9e; 7f660e7e; 9b17f68e; 8b54d300; a27393d8; 41c1983d; 31006f24; 61fe6f50; a2488e84; fdd4332d; d2f14f35; 1b1217dd; 6735347c; 3adbc354; 07b41a8f; 0a19d24e; 60f48d9c; 8fd50318; b1acdf66; dac87c4e; d770696b; fc1cd86a; 89e153d8; b9f128ce; 9b469d2d; 4d42de80",
+    "years": "692a6309; 68cbda85|6a7f2836; ab71dad6; 2972563c|6a7f2836; 99942073; 183530d4|087fc082; 74b49a9c; c99a4b4e|3bba9616; 93f6a4c4; 77532b27|087fc082; 790ab146; 96f5a421|4997a6e1; 515e592b 98bf8c06; b5185b34 0b1838e5|087fc082; 2457c84c; 34aa72a1|4997a6e1; 849b5956; 5004c62a|4997a6e1; 53f022e9; da3fc185|47068661; 9eea2051 2d68616e; fa44b48d b328b117|47068661; 4b7ca13f; 4760407c|29c2f69b; cb1a9b70; 8c8cc474|29c2f69b; e50275b5; 0893d662|a6d056cc; 0da43985; e9c451bd|6f0799ee; 3f2ed5c9; ee290607|b08af9d4; 71920be3 7546a53f; d8d3bd4e 85165200|b08af9d4; da75181c; 4248b411|921eb5ca; 77555fdb; 65416de1|6a7f2836",
+    "family": "47e5f4db 2cc28caf bc248663 c124e0a8; 7663ecf1 57e64d69; 3dd589d8 9a594176 8b0eb384 2e2aed09; 088055cb 55feb8cb 4b0ecb8e; f5a76ec2 114bf832",
+    "world": "5c20f9c2 a2deeb16; 28a75dde; e9541443; 8cc6a97e 606688db 5e808f4e d955c245; 1884375a 51c06bc7",
+    "witness": "ba3cbac1 64ec1f2c 76e1182c; 2949f7f8 aea795b7 bba4b287 c452ca66 db1c7c81; 507bad63 d67d1881 b76d034c 7055d8d0 e5cbc04f; f28306fd 279558cb 80e28336",
+    "unknown": "e84623b1 d6b3e915 75391f60 8a17a478 ba9ba3cb d6d6cccf 0c047332 5c7f3690 ce9a0154 e6d38bde e1b84aed 8f312b75 fcc211f7 759df692 4984ee1d 0323999a 03939515 2fc0947c 7bc31f8c 4262a53b 0fa64239",
+    "sourceIntro": "d2fe1393 444d7451 ffc9ed86 a217a015 5df1e99d 15e82822 e4985b4b 61c7b739",
+    "sources": "0f4991b7 b3acf89c ef8e4a2f|1270a57c; 01651c88 777011c5 99c145fd e1d94dab b4a1a75c 8b59b081 6754e817 012b2fbb 36141829 74d61722 ceb180c3 4ab99b0c 510047ad b3ff264b 2f09673e 0fd9e153 39daef77 f11c8610 ccc98af4 4c8b9ef0; 20748f28 80ce4a27 b3cb63cd|88ddf515; 73bbb770 e8b90269 52aeac3f f5b64462 a3d50aec 85d57362; bc61d309 1b4bf190 a567dc87 9c8ba4f0 f5c7db04 e1023939; 1ac763ff cacf9668 69e77d8f 77b97180 f775ea90; e54b5397 5f0c6f42 e04c1bb3 b943038d; 69a0f6e0 ef64dc13 03ed6496 2def6707 0014104d; eb9ca0c3 a5ddee69 909aae56; a722d109 46edbd6a dca88847 93dae136 54b6f105 e05910e5; 18857b03 b532a3ef fa04e2e7 393b5c38 323fb409; 1c92997c 72a1d5be b6e9fca3 7f580c1e 0a5c1cd4; 1e797ac2 be730ff3 3258a6dc 04a6f79b 2a14f47b; 76f292c1 076370f4 fcf05038 39d510dc 6adaf726; e15a3101 4b2d9d0f 1f29880e 84798d64 2a15ad1b 9376d66c 9f3b917e edbbede7; 102cd8c4 b8c6ccb2 4835c89e 076d380b a6335417 afefc542 60eacfc4; 33e612dd f8b56b2b bbc898e6 93e4c08f 9eea5719 1561a36f 322b2732; 63782edd; 5e08d3ed 7fe46de4 ab8f83eb|4509083f; 405ed014 fbbc4674 40a8cea5 3f1dd30a 080b3092 e22fb553 2b68c165 b8969775 e32f3c22 e197c6c5 31ea6977 224a6e27 53d1d05b 937290a5 b963ae41 c503128a 55a6ae20 25fda60c 7853df42 228639c3 249638c4 1280aeb7 79e02c9a 353ce45c 71711fbb 59bcd3a6 acf8f937 ea41f1d9 1028dd34 2c935700 b48f45a8 de272e6c 1a7b14ca 1015af6d 92bff58c e149de29 614912ae 28626335 b01be23f 4b67d03e 35e129e1 9b9e5a0a d15c4369 b81743ed acae14fc 51003bce 35c4ab19 30be9d8c d70814fe c7f9248f f35883a1 9c3a9322 48348e61 abf45f56 60eacfc4 33ff6943 0d59fc71 75a5e979 c5dcf539 5fa9bf97 e1023939; 10902b8a 2b115074 2bfa4831|d18d964c; a25d9ef0 ce97317c; 8f022e7d a033a053; cc211642 163f5683 1affa0c3; 68f44dfa 8f767915; 43f7750d 1177097c d788950e|905cdc94; 3329659a 8efea50b; 65a7d26e aa79924b; 621559fa 60d49a22; a29a973f 3848da4e; 58423a56; b3229022 71fe552e c72b8fb0|98f2f3a3; 856660f7 481f026b; b11dbeb8 569856e9; b89d6246 adb213ec; 646d82ff 5feef0e2; 4a956231 f8029aa2; be7fbce1 5fa9bf97; 62cfab45 f6ebc1de; f945b6d8 359ef6e7 c4158b1a|a7d0acf4; 790f231b 97e37227; 9e46c7a5 02c224cc; 0db78926 9c0adfdc; 22962efc 1d8a664a; 8bb36212 b168f7c7; 67a60437 491f5edd; 4d3c142f 6d68cfdc|91cb2e43; 4e6d2291 c5ae8000; fbd53d85 63e98158 d193b66b|7e291f5c; 9c6b5879 4ee658fa; 8634f336 971d6f3a 67077724; ae8b3340 0cf90599 1438f3d6|0f888301; c8b0080f; caf39ecd da1c8856 87b358e4",
+    "pictures": "dea0c1b9|08ad7b3e; 8c591f79|ac41345f 1aae3197; b2d4fdac|6a538145 a2b6b08c; 141d4d5a|6bc565d3; 8f870467|93d55465; 2437b34a|0ae29642; c924a448|0c9ff71b; 168b3634|796b99ce 39cf2816; 77f861cc|be419fd2 5683389a; e54e9e94|d974954c be57479d; 1006526b|59d3dada 49885a04; 06b725a4|da0496be ed821409; 1e925138|94656923; 1a31956a|90d9f8cd e7aba0d9; 2af7957e|32d0a8a9 559358c0; f115ee79|3674cbb9 11fcc9e2; 75c51dac|385d191f; b968f2cc|4ac5f21d; 23ca22cb|4ddec476; ccd026b8|9efd98b9 6433cf2c; a56eebd5|5793a8bf 3e560de2; f20b1244|bbfcb2ea; bc7fc976|99632faa 3a8a6ff8; 694cbec8|76ad8434 c0806350; 5d95f2c3|41f09998; 4f37b599|9bd10200 814b5c9b; 7534d065|ff779eec b604790f; 4e683cad|34a6e861; 590f95ea|0d9eb1ba de0aa972; 2fd6a9f7|5be2485a aee574f7",
+    "visit": "057a344f; 14df4844 55f49cc9 95ba5cd7 b17906e5 dc2ee289 9e37f41b cd7a9f8d eb883936 833c9b81 2435ce68 906a61e7 1d1566cf 05b7708b; 02f790a3",
+    "sentence": "41f9a1e4",
+    "attribution": "8c303aab",
+    "exercises": "24390f63 da87fbde 6684b9f4 dad98194; 375c837a 6269361b 3f5fa401 d8759484 40e37d90 a92e7845; 6269361b 375c837a 2ba8d4f3 fc4e8dd6 4642445d 0591dc5a 1c01a393 7d985037 85f7a34b 1252c5d6 11ac5b63 e83d72cb dea6cc09 95240fa8 874c2848 9e8973ce; d8759484 3f5fa401 14e67d09 4e048c63 58999daf 4fa36e32 91cb0614 0a39d023 7397cc88 b4ccfe6b ac684250 dea6cc09 7c391c82 02b30a6c 500e5aeb; a92e7845 40e37d90 70abb050 6c00dd68 e7456eca 82369c13 fd27bb3f 5e6387a2 2a59f3ad c9ba397e dea6cc09 e47d1386 4d595476; 74e9eb9f 1a74eaf8"
+  }
+}
