@@ -2,12 +2,20 @@
 
 `/bio/` and `/hist/` are one page with two contents. Both serve three readers:
 
-- one with **nothing** takes the story under «Почніть звідси»;
+- one with **nothing** takes the story under «Почніть звідси» ([which one](#where-a-newcomer-begins));
 - one with a **name, a place or a year** uses the field, or opens the plain list under it;
 - one with a **time** follows the row of twelve eras to an era, and from there to its own page.
 
 An era on an entrance shows up to six stories. `/hist/era/<id>/` shows all of them, the
 events and the people side by side, stage by stage.
+
+## Where a newcomer begins
+
+`begin` in `sections.ts` names the stories in their order. The biographies offer one. History offers
+Trypillia first and the walls of Saint Sophia second, under «Потім прочитайте». Each of the two has
+one line that says why to read it, with facts from its lesson only. We do not know who the people of
+Trypillia were, so the page never calls them Ukrainians. An unpublished story is left out and the
+next one moves up; when none is published, the entrance offers its first published story.
 
 ## A new story
 
@@ -59,4 +67,4 @@ prints its path. Nothing in `src/pages` imports it, and the public build cannot 
 9. The Oxford Dictionary of National Biography puts the search field first, because most of its
    readers arrive with a name. Our field stands before the eras.
 10. It also shows its ten newest lives, a way in for a reader who has no name in mind. We offer
-    one story to begin with.
+    one story to begin with, and in history a second one after it.

@@ -299,7 +299,7 @@ test('Hryhorii Skovoroda prose, fact-check repairs, maps, glossary, years and so
   );
   // SHA-256 of JSON.stringify of all 135 approved story paragraphs after the rr3 reader-review pass and r1 chronology fix.
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'ea9fdc4e11c99c4201d8c269d2682337b53fd0007f524ad5a874be75f7b17d24',
+    '944757b1430431f222791229839c9a212c8776295741470b76ed43d90a3667a1',
   );
   // Paragraph 74 preserves Kovalynskyi's chronology: retreat -> writing «Наркіс» -> later («Згодом») meat-and-wine slander.
   const p74 = prose[73];
@@ -792,14 +792,14 @@ test('Hryhorii Skovoroda notes fix OCR/corrupt-translation defects and unify Pel
   expect(story.sourceIntro).toContain('староукраїнською книжною мовою доби бароко');
 });
 
-test('Hryhorii Skovoroda map includes Petersburg (1742–1744), removes false approximate flags and duplicate stops, and keeps Ivanivka label beside its pin (defect class: skovoroda_map_missing_petersburg_false_approx_or_duplicate_stops)', () => {
+test('Hryhorii Skovoroda map includes Petersburg (from 1742), removes false approximate flags and duplicate stops, and keeps Ivanivka label beside its pin (defect class: skovoroda_map_missing_petersburg_false_approx_or_duplicate_stops)', () => {
   const partIIStops = story.stops.filter((s) => s.paragraph >= 7 && s.paragraph <= 19);
   expect(partIIStops.map((s) => [s.town, s.date])).toEqual([
     ['Чорнухи', '1722?'],
     ['Київ', 'XVIII століття'],
     ['Глухів', '1742'],
     ['Москва', 'Грудень 1742'],
-    ['Петербург', '1742–1744'],
+    ['Петербург', 'З 1742 року'],
     ['Токай', 'Дата непевна'],
     ['Відень', 'Дата непевна'],
   ]);
