@@ -1,0 +1,30 @@
+---
+import type { MapBlock } from './lesson';
+
+interface Props { map: MapBlock }
+const { map } = Astro.props;
+---
+<div class="l-map" id={map.id}>
+  <div class="l-board">
+    {map.views && <div class="l-views only-js" role="group" aria-label="Частини карти">
+      {map.views.map((view, i) => view.label && <button type="button" data-view={view.name}
+        data-box={view.box.join(' ')} aria-pressed={i === 0 ? 'true' : 'false'}>{view.label}</button>)}
+    </div>}
+    <div class="l-drawings" data-views={map.views && JSON.stringify(map.views)}>
+      {map.drawings.map(drawing => <Fragment set:html={drawing} />)}
+    </div>
+    {map.legend && <ul class="l-legend">{map.legend.map(line => <li>
+      {line.swatch && <Fragment set:html={line.swatch} />}<span set:html={line.html} />
+    </li>)}</ul>}
+    <div class="l-card only-js" aria-live="polite"><p>Оберіть позначку на карті або в списку.</p></div>
+  </div>
+  <ol class="l-stops">
+    {map.stops.map(stop => <li data-stop={stop.mark}>
+      <span class:list={['l-mark', { 'l-square': stop.square }]}>{stop.mark}</span>
+      <strong>{stop.to ? <a href={'#' + stop.to}>{stop.name}</a> : stop.name}</strong>
+      {stop.place && <small set:html={stop.place} />}
+      {stop.html && <span class="l-about" set:html={stop.html} />}
+      {stop.go && <a class="l-own" href={'#' + stop.to}>{stop.go}</a>}
+    </li>)}
+  </ol>
+</div>

@@ -1,0 +1,9 @@
+---
+import HistoryLesson from '../../trail-post/history/HistoryLesson.astro';
+import { loadPublished } from '../../trail-post/history/catalog';
+
+export function getStaticPaths() {
+  return loadPublished().map(lesson => ({ params: { lesson: lesson.slug }, props: { lesson } }));
+}
+---
+<HistoryLesson lesson={Astro.props.lesson} />

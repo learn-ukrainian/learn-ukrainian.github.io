@@ -1,0 +1,11 @@
+---
+// The section exists only when it has a published lesson.
+import HistorySection from '../../trail-post/history/HistorySection.astro';
+import { loadPublished } from '../../trail-post/history/catalog';
+
+export function getStaticPaths() {
+  const lessons = loadPublished();
+  return lessons.length ? [{ params: { index: undefined }, props: { lessons } }] : [];
+}
+---
+<HistorySection lessons={Astro.props.lessons} />
