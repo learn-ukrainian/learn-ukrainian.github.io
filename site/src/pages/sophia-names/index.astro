@@ -1,0 +1,390 @@
+---
+import TrailPostShell from '../../trail-post/shell/TrailPostShell.astro';
+import { section } from '../../trail-post/history/section';
+
+const lesson = '/hist/sofia-walls/';
+const portal = 'https://saintsophia.dh.gu.se/';
+const origins = {
+  connect: ['https://saintsophia.dh.gu.se'],
+  images: ['https://img.dh.gu.se', 'https://data.dh.gu.se'],
+};
+const examples = ['Марко', 'Іван', 'Борис', 'Данило', 'Володимир', 'Роман', 'Василь'];
+const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
+---
+<TrailPostShell title="Ваше ім’я на стіні Софії" section={section} origins={origins}>
+  <div class="wrap" data-era="ochre">
+    <div class="entrance">
+      <div>
+        <h1>Ваше ім’я на&nbsp;стіні Софії</h1>
+        <p class="credit">Написи, фото й переклади надходять із порталу <a href={portal}>«Написи Святої Софії» ↗</a>. Прочитав і переклав написи В’ячеслав Корнієнко.</p>
+      </div>
+      <div>
+        <p>Століттями люди видряпували на стінах Софійського собору в Києві свої імена й молитви. Напишіть своє ім’я і подивіться, чи є там таке саме.</p>
+        <form id="search" class="only-js">
+          <label for="name">Ваше ім’я</label>
+          <div><input id="name" name="name" autocomplete="off" autocapitalize="words" spellcheck="false" required maxlength="40" aria-describedby="where-to" /><button type="submit">Знайти</button></div>
+          <p id="where-to">Ім’я отримає портал, бо саме він шукає написи. Відповідь пам’ятає лише ваш браузер, доки відкрита ця вкладка.</p>
+        </form>
+        <div class="only-js">
+          <p class="try" id="try">Або спробуйте одне з цих імен:</p>
+          <ul class="names" aria-labelledby="try">
+            {examples.map((name) => <li><button type="button" data-name={name}>{name}</button></li>)}
+          </ul>
+          <p class="try" id="try-women">Жінок на цих стінах названо мало. Ось кілька імен:</p>
+          <ul class="names" aria-labelledby="try-women">
+            {women.map((name) => <li><button type="button" data-name={name}>{name}</button></li>)}
+          </ul>
+        </div>
+        <noscript><p>Для пошуку потрібен JavaScript. Усі написи є на <a href={portal}>порталі</a>.</p></noscript>
+      </div>
+    </div>
+
+    <p id="status" role="status" class="unseen"></p>
+
+    <section id="letters" class="notice" hidden>
+      <h2>Напишіть ім’я українськими літерами</h2>
+      <p>Потрібні щонайменше дві літери. Наприклад: Марко.</p>
+    </section>
+
+    <section id="wait" class="notice" hidden>
+      <h2>Шукаємо на порталі…</h2>
+      <p id="slow" hidden>Портал відповідає повільно. Зачекайте ще трохи або пошукайте самі <a href={portal}>на порталі ↗</a>.</p>
+    </section>
+
+    <section id="down" class="notice" hidden>
+      <h2>Портал зараз не відповідає</h2>
+      <p>Тому ми не знаємо, чи є там це ім’я. Спробуйте трохи пізніше або пошукайте самі <a href={portal}>на порталі ↗</a>.</p>
+      <button id="retry" type="button" class="action">Спробувати ще раз</button>
+    </section>
+
+    <section id="missing" class="notice" hidden>
+      <h2>Ми не знайшли імені «<span id="typed"></span>»</h2>
+      <p id="unclear" hidden>Таке слово на порталі є, але там воно може бути формою чоловічого імені. Тому ми не показуємо цих написів.</p>
+      <p>Ми шукаємо лише в тих написах, які вже перекладено українською. Тож це ім’я ще може бути на стінах.</p>
+    </section>
+
+    <section id="found" hidden>
+      <div class="title">
+        <h2 id="heading"></h2>
+        <div class="turn">
+          <button id="previous" type="button" aria-label="Попередній напис">←</button>
+          <span id="position"></span>
+          <button id="next" type="button" aria-label="Наступний напис">→</button>
+        </div>
+      </div>
+      <p>Людина, названа в написі, жила кілька століть тому. Однакове ім’я ще не означає, що це ваш предок.</p>
+      <p id="left-out" class="note" hidden>Є ще написи, де це слово може бути формою чоловічого імені. Їх ми не показуємо.</p>
+      <article aria-labelledby="heading">
+        <p id="translation"></p>
+        <p id="braces" class="note" hidden>Слів у дужках {'{ }'} на стіні немає: їх додав перекладач.</p>
+        <p id="unsure" class="note" hidden>Дослідник не певен цього прочитання.</p>
+        <h3>Давній текст, як його прочитав дослідник</h3>
+        <p id="reading"></p>
+        <p id="brackets" class="note" hidden>Літери в дужках ( ) і [ ] додав дослідник.</p>
+        <dl>
+          <div><dt>Коли</dt><dd id="when"></dd></div>
+          <div><dt>Ділянка стіни</dt><dd id="where"></dd></div>
+          <div><dt>Дослідник</dt><dd id="who"></dd></div>
+        </dl>
+        <p><a id="record" class="action" href={portal}>Цей напис на порталі ↗</a></p>
+        <aside id="dative" data-era="pine" hidden>
+          <p class="pair"><span id="wall" lang="cu"></span> <span aria-hidden="true">→</span> <span id="modern"></span></p>
+          <p>Ліворуч — ім’я зі стіни, праворуч — сучасне. Це давальний відмінок (кому?). Закінчення <b id="suffix"></b> живе в українській мові досі. <a href="/a2/dative-nouns/">Вивчити його в уроці A2</a></p>
+        </aside>
+        <div class="pictures">
+          <figure id="drawing" class="dark"><img alt="" /><p class="broken" hidden>Прорис не завантажився.</p><figcaption></figcaption></figure>
+          <figure id="photo"><img alt="" /><p class="broken" hidden>Фото не завантажилося.</p><figcaption>Фото стіни: портал «Написи Святої Софії»</figcaption></figure>
+        </div>
+      </article>
+    </section>
+
+    <section id="others" hidden>
+      <h3 id="others-title">Інші форми цього імені</h3>
+      <ul class="names" aria-labelledby="others-title"></ul>
+    </section>
+
+    <p class="lesson"><a href={lesson}>Стіни Софії говорять: розповідь про ці написи →</a></p>
+
+    <section class="credits">
+      <h2>Звідки це</h2>
+      <p>Написи дослідив В’ячеслав Корнієнко у дванадцятитомному «Корпусі графіті Софії Київської» (2009–2020). За його участю цю працю перетворено на відкриту базу даних. Прориси В’ячеслава Корнієнка мають ліцензію CC BY-NC.</p>
+      <p>Портал <a href={portal}>«Написи Святої Софії»</a> створив Гетеборзький університет разом із дослідниками Національного заповідника «Софія Київська» та Національного музею історії України. Ми показуємо написи просто з порталу і не зберігаємо їх на нашому сайті.</p>
+      <p>Дати визначили дослідники, тому часто це проміжок, а не один рік. Один напис може називати кількох людей, і не завжди його залишила сама названа людина. Святих ми відсіюємо автоматично, тож можливі помилки.</p>
+      <p>Як посилатися на портал: <cite lang="en">Westin, J., Almevik, G., Bridge, T., Tomasini, M., Karimi, A., Green, A. &amp; Alfter, D. (2024). Saint Sophia’s Inscriptions. v.1.6, Gothenburg Research Infrastructure in Digital Humanities. <a href={portal}>https://saintsophia.dh.gu.se/</a></cite></p>
+    </section>
+  </div>
+</TrailPostShell>
+<script>
+  import {
+    dates, dative, inscriptions, isUkrainian, isUnsure, languageTag, oldLetters, otherForms, pick, place, queries, tidy,
+    type Inscription,
+  } from './_names';
+
+  interface PortalRecord {
+    id: number;
+    title: string;
+    min_year: number | null;
+    max_year: number | null;
+    panel: { title: string } | null;
+    genre: { text: string }[];
+    author: { firstname_ukr: string | null; lastname_ukr: string | null }[] | null;
+    interpretative_edition: string | null;
+    transcription: string | null;
+    translation_ukr: string | null;
+    language: { uniform_resource_identifier: string | null } | null;
+    inscription_iiif_url: string;
+    korniienko_image: { url: string; year: number | null; type_of_image: string; type_of_license: string }[] | null;
+  }
+  type Answer = ReturnType<typeof pick>;
+
+  const PORTAL = 'https://saintsophia.dh.gu.se/';
+  const SLOW_MS = 4000;
+  const GIVE_UP_MS = 20000;
+  const PANELS = ['letters', 'wait', 'down', 'missing', 'found'] as const;
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const input = $<HTMLInputElement>('name');
+  const plain = (html: string | null) =>
+    (new DOMParser().parseFromString(html ?? '', 'text/html').body.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+  let name = '';
+  let found: Inscription[] = [];
+  let at = 0;
+  let request = new AbortController();
+
+  function read(record: PortalRecord): Inscription {
+    // The page names one licence, so a drawing under any other one is left out.
+    const drawing = record.korniienko_image?.find((one) => one.type_of_image === 'Drawing' && one.type_of_license === 'CC BY-NC');
+    return {
+      id: record.id,
+      title: record.title,
+      first: record.min_year,
+      last: record.max_year,
+      panel: record.panel?.title ?? '',
+      genres: record.genre.map(({ text }) => text),
+      authors: (record.author ?? []).map((one) => [one.firstname_ukr, one.lastname_ukr].filter(Boolean).join(' ')).join(', ')
+        .replace('Вячеслав', 'В’ячеслав'),
+      reading: oldLetters(plain(record.interpretative_edition) || plain(record.transcription)),
+      translation: plain(record.translation_ukr).normalize('NFC'),
+      language: languageTag(record.language?.uniform_resource_identifier),
+      photo: `${record.inscription_iiif_url}900,/0/default.jpg`,
+      drawing: drawing && { url: drawing.url, year: drawing.year },
+    };
+  }
+
+  // Answers live in this tab alone, so that a name is asked for once.
+  const KEY = 'sophia-names:';
+  // With no room in the storage, every entry in the tab's history carries the answers, so a reload has them too.
+  const kept = new Map<string, Answer>();
+  interface Entry { name: string; kept: Map<string, Answer> }
+  function carry(who: string) {
+    try { history.replaceState({ name: who, kept } satisfies Entry, ''); } catch { /* Then this page alone remembers. */ }
+  }
+  function remembered(who: string): Answer | null {
+    if (kept.has(who)) return kept.get(who)!;
+    try { return JSON.parse(sessionStorage.getItem(KEY + who) ?? 'null') as Answer | null; } catch { return null; }
+  }
+  function remember(who: string, answer: Answer) {
+    try { sessionStorage.setItem(KEY + who, JSON.stringify(answer)); } catch {
+      kept.set(who, answer);
+      carry(who);
+    }
+  }
+
+  /** One request after another: the portal is not ours. */
+  async function ask(who: string, signal: AbortSignal): Promise<Answer> {
+    const answer: Inscription[] = [];
+    for (const query of queries(who)) {
+      const response = await fetch(`${PORTAL}api/inscriptions/search/?depth=1&limit=500&q=${encodeURIComponent(query)}`, { signal });
+      if (!response.ok) throw new Error(`portal ${response.status}`);
+      answer.push(...((await response.json()).results as PortalRecord[]).map(read));
+    }
+    return pick(answer, who);
+  }
+
+  function state(shown: (typeof PANELS)[number] | null, message = '') {
+    for (const id of PANELS) $(id).hidden = id !== shown;
+    if (shown !== 'found') found = [];
+    const forms = shown === 'found' || shown === 'missing' ? otherForms(name) : [];
+    $('others').hidden = !forms.length;
+    $('others').querySelector('ul')!.replaceChildren(...forms.map((form) => {
+      const item = document.createElement('li');
+      const button = item.appendChild(document.createElement('button'));
+      button.type = 'button';
+      button.dataset.name = button.textContent = form;
+      return item;
+    }));
+    $('status').textContent = message;
+  }
+
+  function picture(id: 'drawing' | 'photo', url: string | undefined, alt: string, then?: () => void) {
+    const figure = $(id);
+    const image = figure.querySelector('img')!;
+    const broken = figure.querySelector<HTMLElement>('.broken')!;
+    figure.hidden = !url;
+    broken.hidden = true;
+    image.hidden = false;
+    image.alt = alt;
+    image.onload = () => then?.();
+    image.onerror = () => { image.hidden = true; broken.hidden = false; then?.(); };
+    if (url) image.src = url; else { image.removeAttribute('src'); then?.(); }
+  }
+
+  function show(index: number) {
+    at = (index + found.length) % found.length;
+    const one = found[at];
+    const pair = dative(one, name);
+    const [from, to] = place(name, one.translation)!;
+    const mark = document.createElement('mark');
+    mark.textContent = one.translation.slice(from, to);
+    $('translation').replaceChildren(one.translation.slice(0, from), mark, one.translation.slice(to));
+    $('position').textContent = `${at + 1} / ${found.length}`;
+    $<HTMLAnchorElement>('record').href = `${PORTAL}inscriptions/id/${one.id}`;
+    $('reading').textContent = one.reading;
+    $('reading').lang = one.language;
+    $('when').textContent = dates(one);
+    $('where').textContent = one.panel;
+    $('who').textContent = one.authors;
+    $('who').parentElement!.hidden = !one.authors;
+    $('dative').hidden = !pair;
+    if (pair) {
+      $('wall').textContent = pair.wall;
+      $('modern').textContent = pair.modern;
+      $('suffix').textContent = '-' + pair.modern.slice(-3);
+    }
+    $('brackets').hidden = !/[[(]/.test(one.reading);
+    $('braces').hidden = !one.translation.includes('{');
+    $('unsure').hidden = !isUnsure(one.translation);
+    $('drawing').querySelector('figcaption')!.textContent =
+      ['Прорис: В’ячеслав Корнієнко', one.drawing?.year, 'CC BY-NC'].filter(Boolean).join(', ');
+    // The photo waits for the drawing.
+    picture('photo', undefined, '');
+    picture('drawing', one.drawing?.url, `Прорис напису № ${one.title}`, () => {
+      if (found[at] === one) picture('photo', one.photo, `Стіна Софійського собору з написом № ${one.title}`);
+    });
+    state('found', `${name}: напис ${at + 1} з ${found.length}`);
+  }
+
+  function answered(answer: Answer) {
+    found = answer.found;
+    $('unclear').hidden = $('left-out').hidden = !answer.unclear;
+    if (!found.length) return state('missing', `Ми не знайшли імені «${name}».`);
+    $('heading').textContent = `${name}: ${inscriptions(found.length)}`;
+    for (const id of ['previous', 'position', 'next']) $(id).hidden = found.length === 1;
+    show(0);
+  }
+
+  /** Asks the portal only for a name that a visitor sent. */
+  async function search(typed: string) {
+    request.abort();
+    const mine = (request = new AbortController());
+    name = tidy(typed);
+    if (!isUkrainian(name)) return state('letters', 'Напишіть ім’я українськими літерами.');
+    $('typed').textContent = name;
+    const known = remembered(name);
+    if (known) return answered(known);
+    const who = name;
+    $('slow').hidden = true;
+    state('wait', 'Шукаємо на порталі…');
+    const slow = setTimeout(() => { $('slow').hidden = false; $('status').textContent = 'Портал відповідає повільно.'; }, SLOW_MS);
+    const giveUp = setTimeout(() => mine.abort('slow'), GIVE_UP_MS);
+    try {
+      const answer = await ask(who, mine.signal);
+      if (mine !== request) return;
+      remember(who, answer);
+      answered(answer);
+    } catch {
+      if (mine === request) state('down', 'Портал зараз не відповідає.');
+    } finally {
+      clearTimeout(slow);
+      clearTimeout(giveUp);
+    }
+  }
+
+  // The name lives in the part of the address that browsers never send, so a link can be shared.
+  function open(typed: string) {
+    if (location.hash !== '#' + encodeURIComponent(typed)) history.pushState(null, '', '#' + encodeURIComponent(typed));
+    if (kept.size) carry(typed);
+    void search(typed);
+    $('status').scrollIntoView({ block: 'start' });
+  }
+  /** A shared link or the Back button fills in the name. It asks the portal nothing. */
+  function restore() {
+    let typed = '';
+    const saved = history.state as Entry | null;
+    for (const [who, answer] of saved?.kept ?? []) kept.set(who, answer);
+    try { typed = decodeURIComponent(location.hash.slice(1)); } catch { /* A damaged link shows the empty page. */ }
+    if (typed === 'main' || typed === 'top') {
+      // The skip link keeps what the page shows, and Back to it brings that name again.
+      if (!saved) return carry(name);
+      typed = saved.name;
+    }
+    if (kept.size) carry(typed);
+    request.abort();
+    request = new AbortController();
+    input.value = typed;
+    name = tidy(typed);
+    const known = isUkrainian(name) && remembered(name);
+    if (!known) return state(null);
+    $('typed').textContent = name;
+    answered(known);
+  }
+  addEventListener('popstate', restore);
+  $('search').addEventListener('submit', (event) => { event.preventDefault(); open(input.value.trim()); });
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('button[data-name]');
+    if (!button) return;
+    input.value = button.dataset.name!;
+    open(button.dataset.name!);
+  });
+  $('previous').addEventListener('click', () => show(at - 1));
+  $('next').addEventListener('click', () => show(at + 1));
+  $('retry').addEventListener('click', () => void search(name));
+  restore();
+</script>
+<style>
+  .entrance {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-block:clamp(2rem,5vw,4rem);border-bottom:3px double var(--rule)}
+  h1 {--title-size:clamp(2.9rem,6.4vw,5rem);font-size:var(--title-size);line-height:1.05;letter-spacing:-.04em}
+  label {display:block;font-weight:700;margin-bottom:.4rem}
+  form div {display:flex;gap:.6rem}
+  input {flex:1;min-width:0;min-height:52px;font:1.35rem var(--serif);padding:.4rem .9rem;color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:.45rem}
+  .credit,.credits p,form p {font-size:.95rem}
+  .credit {margin:1.2rem 0 0}
+  form p {margin:.7rem 0 0;color:var(--soft)}
+  .try {margin:1.2rem 0 0}
+  form button,.action {min-height:52px;padding:.4rem 1.3rem;background:var(--primary);color:var(--lu-on-primary);font-weight:700;border-radius:.45rem}
+  .names {display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:.6rem 0 0}
+  .names :global(button) {min-height:44px;padding:.3rem .9rem;border:1px solid var(--border);border-radius:2rem;background:var(--surface)}
+  .names :global(button:hover) {border-color:var(--primary);color:var(--primary)}
+  .unseen {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  section {padding-top:2rem;scroll-margin-top:var(--nav)}
+  h2 {font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:.8rem}
+  h3 {font-size:1.1rem;margin-bottom:.4rem}
+  .title {display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
+  .title h2 {margin:0}
+  .turn {display:flex;align-items:center;gap:.7rem}
+  .turn button {width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:var(--surface);font-size:1.2rem}
+  article {background:var(--surface);border:1px solid var(--rule);border-radius:.7rem;padding:clamp(1.1rem,3vw,1.8rem)}
+  #translation {font:clamp(1.3rem,3vw,1.7rem)/1.4 var(--serif);margin:0 0 1rem}
+  #translation :global(mark) {color:var(--period);background:none;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+  #reading {font:1.25rem/1.5 var(--serif);margin-bottom:.7rem}
+  #dative {border-left:5px solid var(--period);background:var(--muted);padding:1rem 1.2rem;margin:1.2rem 0}
+  #dative p:last-child {margin-bottom:0}
+  .pair {font:700 clamp(1.5rem,5vw,2.3rem)/1.2 var(--serif);color:var(--period);margin-bottom:.6rem}
+  .note {border-left:3px solid var(--metal);padding-left:.9rem}
+  .pictures {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.3rem}
+  figure {margin:0}
+  .pictures img {display:block;width:100%;max-height:28rem;object-fit:contain;background:var(--muted);border-radius:.4rem}
+  .pictures .dark img {background:#000;padding:.8rem}
+  .broken {padding:1.5rem;background:var(--muted);border-radius:.4rem;margin:0}
+  figcaption {margin-top:.4rem;font-size:.9rem;color:var(--soft)}
+  dl {margin:1.2rem 0;padding-block:.8rem;display:flex;flex-wrap:wrap;gap:.7rem 2.5rem;border-block:1px solid var(--rule)}
+  dt {font-size:.9rem;color:var(--soft)}
+  dd {margin:0;font:700 1.3rem var(--serif)}
+  #record {display:inline-block;padding-block:.75rem;text-decoration:none}
+  .lesson {margin:2.5rem 0 0;font:700 1.4rem var(--serif)}
+  .credits {margin-top:2.5rem;border-top:3px double var(--rule)}
+  @media(max-width:760px) {
+    .entrance {grid-template-columns:minmax(0,1fr);padding-block:1.6rem;gap:1rem}
+    h1 {--title-size:clamp(2.5rem,12vw,4.2rem)}
+  }
+</style>
