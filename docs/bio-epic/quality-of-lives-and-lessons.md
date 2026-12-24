@@ -18,6 +18,7 @@ Each release adds one row. A fault is counted once, even when the page repeats i
 | 2026-12-24 | 6 lives, Sviatoslav to Nestor | GPT-6.2 Sol | 2,999 | 222 | 170 | 5.7 | 2 of 150 |
 | 2026-12-24 | 7 lives, Olha to Roksolana | Gemini 4 Neon | 3,454 | 110 | 105 | 3.0 | 5 of 175 |
 | 2026-12-24 | 10 history lessons | Gemini 4 Neon | 2,764 | 116 | 114 | 4.1 | 1 of 248 |
+| 2026-12-24 | 3 history lessons: Pereiaslav, Baturyn, Kruty | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 1,953 | 180 | 115 | 5.9 | not sampled |
 | 2026-12-24 | 8 first lives, Danylo to Amelina | Gemini 4 Neon | 3,408 | 36 | 22 opened, all held | at most 1.1 | not sampled |
 | 2026-12-24 | 4 lives of the first Cossack age | Gemini 4 Neon | 1,964 | 76 | 74 | 3.8 | not sampled |
 | 2026-12-24 | 3 lives of the second Cossack age | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 3,003 | 180 | 124 | 4.1 | not sampled |
@@ -43,6 +44,9 @@ corrected after that, Neon 123, both of them 78. Most say a little more than the
 word list or exercise. Three descriptions did not fit their pictures; only looking at the picture showed that.
 Of the 448 faults named on the 23 sampled pages, 246 said more than the source, 102 were wrong and 100 were
 wrong references.
+The three lessons on Pereiaslav, Baturyn and Kruty had been corrected from a first list too. Sol named 80 of the 115
+sentences corrected after that, Neon 70, both of them 35. The re-check of the changed sentences then named 14 more,
+one of them a real slip on a map; so a correction needs its own check.
 
 ## What each step catches
 
