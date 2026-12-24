@@ -1,0 +1,19 @@
+{
+  "schema": "test-dates-baseline.v1",
+  "entries": [
+    {
+      "path": "tests/test_github_client.py",
+      "kind": "kwarg",
+      "scope": "test_flake_ledger_1000_run_read_and_denominator_guard",
+      "fingerprint": "62f9d1ff4d404a4048be62324699eccaeb6ef5dc3252c44ed838f70babfbc9a5",
+      "occurrence": 0
+    },
+    {
+      "path": "tests/test_github_client.py",
+      "kind": "kwarg",
+      "scope": "test_flake_ledger_1000_run_read_and_denominator_guard",
+      "fingerprint": "62f9d1ff4d404a4048be62324699eccaeb6ef5dc3252c44ed838f70babfbc9a5",
+      "occurrence": 1
+    }
+  ]
+}
