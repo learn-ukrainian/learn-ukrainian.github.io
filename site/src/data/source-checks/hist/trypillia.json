@@ -1,0 +1,158 @@
+{
+  "page": "hist/trypillia",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 596,
+      "of": 596,
+      "text": "dd3ab59a",
+      "faults": [],
+      "statements": 101,
+      "named": {
+        "wrong": 4,
+        "stronger": 6,
+        "reference": 4,
+        "uncheckable": 2
+      },
+      "settled_in": "#14410"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 31,
+      "of": 607,
+      "text": "655c0800",
+      "faults": [
+        {
+          "words": "b4b07476",
+          "kind": "stronger",
+          "said": "Можливо, хтось сховав тут намисто, та по нього не повернувся.",
+          "why": "Джерело повідомляє лише про знахідку понад сотні підвісок у закритій посудині й не висуває припущення, що хтось сховав намисто й не повернувся по нього (примітка 22 позначає як здогад лише слово «намисто», але не мотив переховування й неповернення).",
+          "settled": "corrected"
+        },
+        {
+          "words": "2c1b08ce",
+          "kind": "stronger",
+          "said": "радіовуглець: різновид вуглецю, який після смерті рослини чи тварини поступово розпадається. За тим, скільки його лишилося, визначають вік. Дудкін і Відейко,…",
+          "why": "У розділі 4.1 Дудкіна й Відейка йдеться лише про застосування ізотопного (С14) датування, історію й калібрування дат; означення радіовуглецю як різновиду вуглецю, що поступово розпадається після смерті рослини чи тварини, у цьому джерелі немає (автори відсилають по загальні поняття до «Словника-довідника з археології»).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 607,
+      "text": "6a6bb55c",
+      "faults": [
+        {
+          "words": "66179e1f",
+          "kind": "stronger",
+          "said": "Можливо, це було намисто.",
+          "why": "Джерело називає знахідку лише підвісками з кістки та молочних зубів оленя й не припускає, що це було намисто (сама примітка 22 визнає це здогадом авторів сторінки).",
+          "settled": "kept: the sentence says perhaps, and the note beside it calls this our own guess"
+        },
+        {
+          "words": "e42c0f88",
+          "kind": "stronger",
+          "said": "Його ніхто не доїв.",
+          "why": "Джерело каже лише про біконічний горщик, наповнений сумішшю обгорілих зерен культурних рослин, і не стверджує, що це була почата їжа, якої хтось «не доїв».",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 8,
+      "of": 606,
+      "text": "4c8e9fd2",
+      "faults": [
+        {
+          "words": "0102e875",
+          "kind": "stronger",
+          "said": "Виставка Інституту археології про Трипільську експедицію ⟨https://iananu.org.ua/novini/vistavki/822-virtualna-vistavka-ekspeditsiya-tripilska-arkheologichna-…",
+          "why": "Сторінка виставки лише підписує фото «Фрагмент глиняної обмазки відбитком руки», а в розділі про експериментальну археологію згадує обпалення під час будівництва або наукову версію про навмисне спалення покинутих хат; вона не стверджує, що глину цієї обмазки обпалила пожежа і саме тому вона збереглася.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 20,
+      "of": 606,
+      "text": "4c8e9fd2",
+      "faults": [
+        {
+          "words": "8e61512b",
+          "kind": "stronger",
+          "said": "В іншому місці лишився горщик обгорілого зерна, здебільшого гороху.",
+          "why": "У джерелі сказано, що серед суміші обгорілих зерен культурних рослин «найбільше було гороху» (відносна більшість), тоді як речення твердить «здебільшого гороху» (переважна більшість).",
+          "settled": "corrected"
+        },
+        {
+          "words": "6b3b3652",
+          "kind": "stronger",
+          "said": "Халеп’я: Хотіли довести, що так випалювали підлогу.",
+          "why": "У джерелі сказано, що експеримент 1935 р. поставили «для вирішення проблеми трипільського житлобудування» й учасники вважали, що він підтвердив робочу гіпотезу, а не що вони заздалегідь «хотіли довести», що підлогу випалювали саме так.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 25,
+      "of": 606,
+      "text": "64b9d902",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "when": "043744a2",
+    "place": "a01d9061 f9a9e846 517861a0 950f023a",
+    "title": "397717a9",
+    "label": "9a523106",
+    "period": "dcbdba47",
+    "cover": "af5c945c 5a165634 0e7d2daf",
+    "nav": "1a28b8a8 b6ac9205 585944a3 55551a45 adab11ce",
+    "sections 1": "1142a8ea 3a4e77be 5571f3b0 31fac830 8f909611 29477914 f72170ef 04eeaa1f e841c42c df69f251 466518a3 07d1dc4c e646dafc 98841a7f 9a0c3602 e5eba5c3 3e3d3278 97548d95 53776857 fb63a7bb c6746a66 d4fd477b 705c222d",
+    "sections 2": "f11f7045 cdb8c22c b645af95 d61b701f c6a0bec3 2660ff8d 2a43ab9e 2cdc4e3d 1812f299 c8647c73 b18a8c76 1280e4da 7289b036 9b40b8d9 54e9167a f8052216 a0f93690 84085efb d0f6357f 4149660d 4801b678 2fc859bd efb16fb4 5f520cbd",
+    "sections 3": "90d52152 132ee3b2 277c3684 168beb24 148dbf04 da42f1b7 90aed67f e0f1d79a fc658f85 11d29595 df1ed322 d51f7b2a 64859079 342e8268 1131ac0f e62373ec cb92a021 fe46f226 a351287d 91200a89 db1e84b2 6751eb53 a90b4992 685c1d4a 8a73fe41 1dba21a9 dfb3b7de a52a6bf9 47cb25d3 a0626d1d 0e95f3cd d223120a d3237f5a e760244d 7088c02c 82b520f3 1789728b 832214eb f528b683 ede2e37a fa1826b8 acc2d881 d4d2486b 2d977e83 7cce6687 8fa62ccd ccb65ab3 824f2ba7",
+    "sections 4": "a38edee6 80874e78 4b819426 8ab79d90 58475b00 85bf1ad1 c0df5a8a 4a06f5f0 2fe47f69 4664250f cfaae2a3 f9957587 dd3bfb4f d9ca4069 92e0b0ae 04bbca87 a8049517 1b76604e 4e755201 59b85ec8 8119d758 6be0d43b aafffecb 80224028 9330bb48 5b59ce98 76af3358 c8df5d34 d5f30d9f 7a36cb65 fb54c7ac 44dea210 d5b0a366 51e340da 26476ba2 26816301 8975ab00 efd95060 db076c0d cb12581d d513dc57 88cc2a6f",
+    "sections 5": "5df02a2b ae1a9e24 c4a814b6 cdc3b913 75c426fd 3ac63803 7d51cc29 0edcf1bf 1219a546 19f574c6 b165b590 584cf5cd a84dcb98 02757ec7 16ff8c8f d73525c5 6e35c030 d4d7fec5 39d18b1d f3d2314a 4e175283 0c5c6867 17afaa4a 833bae02 814c6a04 6a1050f7 3d14cf73 5f2f461d 2b2ad413 daedbacd f629fa10 b61b59d0 ca78217c 5d99c00c abcac62a ebb11c95 c735e5f4 f6ab88a1 8da08d78 cc28050d d13fa6d5 46bfe825 7daed834 adffd472",
+    "sections 6": "c619339b 80c49597 6fad08e0 49f91511 144841a2 5d3d72e3 8ef2db16 4f7c17d6 7fbeaaaa 5db60370 90abfbb3 58e60771 7c385bb7 02b2b41d 0022ab50 b229b4fa 54ba7206 f3a9a432 0a82b285 5e25a4f3 da8a87d9 98883fcc abc8d381 733c63b2 62743ec0 7bb20516 4b0b8f88 11d0e1df c2fed902 3c69d85e 3f00a51a 35475284 bb1f2bb9 55cc865d 3c105295 f8dec1aa b035cedb ba939661 11247ad0 f5f34e51 dd776e5a 20ad8223 215eb069 e5299296 1b38941e e7162844 f8991b45 39fc172a 99f82936 e4fbeb82 12bf2bf5 ea89603f d2e715cf 70446ec6 1c670196 4561c9e3 d37e479e 5caaf432 45490d8e 5b9c8386 699d835b c12d1524 c37f59dc b45e904f ffb89f81 48850c36 5fb469b3 2be8801f f2b8beed 14461a99 6bbc7c93 92beccb0 1429a03b af791a55 ca3db0b5",
+    "sections 7": "a5868c15 f014681c 23cfda73 46a3931a b03cac45 eee7596e 4f9af5b9 2be247b2 afe396c4 11a69685 25049255 f84628f2 eeffb559 00ce9aed 6f33d6b4 3e68224e b9d811fd fdf556c9 ccc38bc3 22c4d604 3184b6a7 bf14e38f 7172432e 8db5c469 c1d73bb2 ddb11b55 70853f73 98f2c97a da7f6319 760c3420 4921016c 404191a3 e6203c1c 465af62f 6719bb30 b52d01a5 32ac1983 7f6921b6 b898b66a 8a1164c3 3a546859 3c7c7843 cf14fdc7 ede938e1 f81a93d5 460c79d8 652ad784 98f1c8ad c106df40 ae8598c4 5922a282 b7ece311 580a349a eaad32f6 80c5b36a 55a81fc0 8d9513e0 777c5449 2b7dee2a",
+    "sections 8": "7d6e4468 a512f7d5 f3073e4f 4d14a086 3b7c0692 e4db3090 336e95c5 4edff23c 273f8acb ab047ef8 11d2d05d bf344dd8 985839b6 62cb3748 0d557034 9b16d5e8 d5b2a46b 024050e5 44c50c88 240ed5c9 1d1da7e5 b8273597 b9ae8cdd 4389bc05 2a51383d c97679d2 a966f06b c6b6da93 f30c3b08 e4d54b7b 10ebb7d9 1dd1d0ea c8b36f54 75dc59a1 6aa0dcb6 d898abba 22140342 23c18e0b d833ed45 18a83496 473218d2 b462091f 486a1242 cd635a2d ef1beb1c",
+    "sections 9": "79ef91f0 561941e9 b1ac21e1 b00d6741 af782bee 65ed568d 4c689780 84cab654 b375a026 9bacde6a 54cb579a 086e2bad 7a21a888 77cfd061 a4f32284 19cdd958 60c3daa7 d0c9a14f ff271d91 58405177 0784f7d9 8ed2da09",
+    "sections 10": "618a3a61 6cb8f2fb bdf1ab20 b4a261e4 54d8ad93 92cead23 2991b362 b203ef3b 680916de b19c5cd1 807b7f17 8ae048f2 5e479ae1 b7587bc6 bab90933 2d355d6a a16599af c8405662 ca6eb709 69e16244 ee866431 a55d7b22 9852c944 91496de9 90a851cf 96556d30 2273683c b442ce6a 5387e79f 77f0bec6 89fae06f 22f4fd4c 776634bd e1597f35 34591f69 9e8d89f7 1a346697 588657e7 ccc272e0 9b552a0f 2d36190e 90cfbeae 2f794626 a0c97e36 005b5078 ff3df6b7 d6cc0618 f0e51bd3 a99f6be4 8fea6681 2d2f241c 098f3154",
+    "sections 11": "0936fa72 766cbce8 78831587 6e31c2a3 260b373b 0bfd4250 3957e1b9 7c84c281 4074f601 f3ba1a19 6fcb4c8e efd741b6 dd67e5c4 a33535b5 30d64441 6e87752a 289e1f0b 1ebd8e39 ab33dfb5 78a2a999 3bd5581c 7bc8d5ee e63e27c1 e90ac134 210630b5 c2e1a22e dd00af73 076490aa 90209ce1 b50adbe8 30494b92 194f4643 0cdead8e 329ac385 e7ccde47 36fefc14 5e6347ac",
+    "sections 12": "76f27bef 6ef89c31 949340fa fb328465 6d2b7604 16d7460e 85eb3f6d b2835b13 f74746a3 bd94ebbd 2a908b09 4c3ed405 b074062a 3b20afe2 1596d48c 40c00a23 2e52d8b0 c8faac61 1a409b1c ebc305b6 fc236709 0e1e4a95 3e8c2926 a04b007d 6945c0dd 340b131f 65d1cd27 9dc5b800 fac30d13 26131068",
+    "sections 13": "f6913f86 4558850c 7fedd90b b2026bc7 d91fccd6 abe641ee 9a69df29 72e75ab1 2ba26eaa 9c3361d9 5ee0b6ad 63047b2b b2f4979d b13c2959 6665c73d df46a410 558d6a89 edab9d5d 3a798118 198be8ea 87b3a940 af178a44 92054bfe 5c567cfe 1315a7cb cdd7d4a5 a370f367 42fba450 440195da 1bcb3cfb c580b5cc e1d9a483 26d5c351 46b6301c 97298b19 aee21617 467dc94c 0fcacdbb dae52a17 c9b77bfb 7ecd1aa9 484f9ece 0c1ffb35 cb49931c 7a109980",
+    "sections 14": "622f10b8 36c2f1dc 30e1ca80 042b9769 e0e81a2e 9f7f12a8 48ace4b2 830ab776 86aa8ebb b7435944 e62cee22 42ab1878 fecea871 c6902830 cbd49e67 66e22c6d 8a268f06 bf7463c2 51bd982c 21e7e02f a051bcd3 c101b373",
+    "sections 15": "907b7ca6 fe977e7e 80ad5c29 90902b76 2b1d5a05 34f5f2d4 ecf09894 34a680db 0d6ba7a6 d9395613 0c63bb8b 03744128 7f928c68 278a1a03 679443b0 47b23c52 ba7b8923",
+    "whats_new": "cb61a59d 99285796 ea1f79be 4484d2e2 516b9646"
+  }
+}
