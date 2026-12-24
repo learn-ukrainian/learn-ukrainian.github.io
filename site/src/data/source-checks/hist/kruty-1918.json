@@ -101,14 +101,14 @@
           "kind": "wrong",
           "said": "А Микита Григоріїв запам’ятав напис на одній скромній труні: «Кость Світенко.",
           "why": "У джерелі (Збірник 2013, с. 82 і зміст) автора названо «Н. Григоріїв» (Никифор Григоріїв), а не «Микита Григоріїв».",
-          "settled": "kept: ім’я виправлено на Никифора; лишилися слова напису на труні, вони точні"
+          "settled": "corrected"
         },
         {
           "words": "977d17a5",
           "kind": "reference",
           "said": "Валеріан Поліщук, 1918; Збірник 2013, с. 63–64 ⟨https://web.archive.org/web/20160203215327id_/http://www.memory.gov.ua/sites/default/files/userupload/kruty_z…",
           "why": "Помилкове ім’я автора: у Збірнику 2013 (с. 82 і зміст) подано «Н. Григоріїв» (Никифор Григоріїв), а не «Микита Григоріїв».",
-          "settled": "kept: ім’я виправлено на Никифора, сторінки правильні"
+          "settled": "corrected"
         },
         {
           "words": "186bd2b2",
@@ -486,6 +486,18 @@
           "settled": "kept: слова «розстріляні або замордовані» передає таблиця чисел: «29 разом із замордованими»; тут ідеться про те, звідки в лікові ще двоє"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 7,
+      "of": 649,
+      "text": "48b3265f",
+      "faults": []
     }
   ],
   "sentences": {
@@ -505,9 +517,9 @@
     "sections 8": "b6117acd 50d32341 d9080c1d 875ff670 45e32b13 2b672edf 90b942e4 eab3cc5f 55b9fe3d ea6c1b81 40e97618 e22f5d0c 4e1257eb 4b74b693 c7322563 5ab5c1e3 e867b122 f3f674cb 5372dc06 fe4049b0 139f29ae d32958db 08861e98 180ea533 6d941a40 2800fcd3 7fc741e7 46a1d244 719d60ee ff6041cc 5d595180 5e8777d6 7e9ef22e",
     "sections 9": "32298d82 f7ae002f 6b1e6e8e ad588216 0389bbc1 8894d84f d32d25e5 bcb7b620 b40ac0e1 bc5c0212 63cab237 0866897f 7467ac58 b5b930e0 e17ca360 358fbb27 6b2489a4 d8a91b3e 6be6eda2 1a028140 32266f50 6781229b c1072871 e1d7bc53 71518c81 1baf671d 831ef91f 53415878 4bc45d93 48382f44 0a3fbc1e c0fe33af 1998070a c0a6ab84 d88a5194",
     "sections 10": "66d02f50 ab1d4cf1 e3732ff3 8706a5e9 b3b20689 7c0a08db 3c694ae5 7a4e4dde cfbfa608 67c89bc6 9b3ef1ff cd0f184e f525ede0 40c78f17 7ceda857 d6e97581 fb75159c",
-    "sections 11": "4bd70d5d 2ec49e0c 7e70ca7b 6f98b22f 75763bc2 c0b095da 1e4b52ad 17e175d5 6f2623fc 51b78509 2a07b4fe 982aec57 50fda2a1 96247b3e 69ac24ac 71bb7897 1669f0a7 233ce2bf aef58508 7566ded3 2c3d0560 e00d45f4 dfe37e2a cca4b870 fd4ef991 44cd50c6 078c397b 11c2fe5b 747c5003 36c77583 34553553 d6f6c93f f67e7ea1 cf2ada50 b51fa989 49d34468 bf482d04 27a107ee 18154fef 53808715 925b7bfa f212f0b0 db59a7c7 cb4d268f 88ecc374 dc510bd6 53ff38e3 d2d9c81f 4d480906 e3159cc7 4cc6ba2d 022c7128 41999a36 c0209d70 01372d3d c46bad2b 87cf477c 2424a8bd ebf6cf84 c6d3179f 7bc80117 df1ace6c b141b949 6262a9ff c5c2558f 38b5caad 9c65dba3 6a581854 33e306a4 76330e15 e4e15d39 997e27a2",
+    "sections 11": "16fbba92 2ec49e0c 7e70ca7b 6f98b22f 75763bc2 c0b095da 1e4b52ad 17e175d5 6f2623fc 51b78509 2a07b4fe 982aec57 50fda2a1 96247b3e 69ac24ac 71bb7897 1669f0a7 233ce2bf aef58508 7566ded3 2c3d0560 e00d45f4 dfe37e2a cca4b870 fd4ef991 44cd50c6 078c397b 11c2fe5b 747c5003 36c77583 34553553 d6f6c93f f67e7ea1 cf2ada50 b51fa989 49d34468 bf482d04 27a107ee 18154fef 53808715 925b7bfa f212f0b0 db59a7c7 cb4d268f 88ecc374 dc510bd6 53ff38e3 d2d9c81f 4d480906 e3159cc7 4cc6ba2d 022c7128 41999a36 c0209d70 01372d3d c46bad2b 87cf477c 2424a8bd ebf6cf84 c6d3179f 7bc80117 df1ace6c b141b949 6262a9ff d2e91adc 38b5caad 9c65dba3 6a581854 286d09cb cbfe5d13 e4e15d39 1c922759",
     "sections 12": "3017ad91 4d3ec95d 1e8f6d93 21f59e0a 0aa6d483 6066f4f2 28b0ea31 2684c9d0 8bcf5c05 d212f30e cb377dc4 b05591cb 5e4faa2c d13f6da2 4f1cab5f c4bb8326 b7f82c3a 14f2cab6 4518924a 272bc9bd 4dd5731b 58ef2744 9842ccba 6fda33b4 c329d086 c218298a 141a10b8 60a9cdb6 696da95c b377be1b 4d99d017 189e0b1e",
-    "sections 13": "06d07a27 d18f424d fe15161d 1bda0bf5 2516362b c98797ef 550d7d5a fa9ff848 3561c2cb 74f2f73d 19d2894a 719ce3cc 4d88db06 2a2d3b09 fe2d6f4e d4073016 b99b16c2 addcda12 9252f2cc 6313b6bb 286a3dfa",
+    "sections 13": "06d07a27 8b5451aa fe15161d 1bda0bf5 2516362b c98797ef 550d7d5a fa9ff848 3561c2cb 74f2f73d 364d8846 719ce3cc 4d88db06 2a2d3b09 fe2d6f4e d4073016 b99b16c2 addcda12 9252f2cc 6313b6bb 286a3dfa",
     "sections 14": "90bc4525 88277143 b26f5c1c babffd1d b3916fd2 8b224229 19ce964e 79d24c30 047ca950 762d0a5c cf56d2f4 1fdfbfe7 d5311fb1 5039030a 8bb2edaa 54b436b6 63129024 9d35f437 90e64750 bef1a3da",
     "sections 15": "44f1fa06 546c565d 416d381a 76373a0c acadd3b3 4d62e221 571989f3 9500db22 9cba9b9e 2a46fe56 29058b37 28f483d6 6fcfeaa2 f2cd852b 22d11574 fb22a4b5 be3a0ada 9b5520f8 67a4c6ac ee3324fe",
     "sections 16": "0a8f110a a8843856 0084ecfd d7d72238 cae056ed 4519f88e 15364e50",

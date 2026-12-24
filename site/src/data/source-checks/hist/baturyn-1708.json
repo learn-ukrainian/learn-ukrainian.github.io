@@ -779,6 +779,40 @@
       "of": 611,
       "text": "69b16b30",
       "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 8,
+      "of": 611,
+      "text": "1ffa02b5",
+      "faults": [
+        {
+          "words": "12d9a200",
+          "kind": "stronger",
+          "said": "Із одинадцяти городових полків, тобто козацьких полків, приписаних до міст, у Гетьманщині було тільки три. Інші за царськими наказами були далеко: над Балтик…",
+          "why": "Джерело не пояснює городові полки як «приписані до міст» (це були територіальні полки Гетьманщини з містами й селами); також у Павленка йдеться про накази «царя та російських урядовців» і названо ще «Білорусію».",
+          "settled": "kept: приписаність до міст коротко пояснює слово «городові», а Павленко, с. 47, про решту полків каже те саме; урядовців і Білорусі не названо для стислості"
+        },
+        {
+          "words": "d3597153",
+          "kind": "reference",
+          "said": "Павленко 2009, с. 47–48 ⟨https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.p…",
+          "why": "Усі три джерела й зауваження «за Вольтером» точні, але посилання на «Павленко 2008, с. 14–15» веде на #page=16 (друкована с. 15) замість #page=15 (початок діапазону, друкована с. 14).",
+          "settled": "corrected"
+        },
+        {
+          "words": "cc00c620",
+          "kind": "wrong",
+          "said": "Батурин · жовтень 1708",
+          "why": "Мітка ставить царський табір і військову раду в Батурині, але за джерелом Петро І та військова рада були в Погребках (30 жовтня), звідки вирішили йти на Батурин.",
+          "settled": "kept: мітку сцени з радою прибрано; тут вона стоїть біля сцени про полки, яка йде в Батурині"
+        }
+      ]
     }
   ],
   "sentences": {
@@ -790,8 +824,8 @@
     "cover": "3083bbc8 0965997a 61cefd55 0330a1e7 8a5cb615",
     "nav": "1a28b8a8 b6ac9205 e3db4d50 adab11ce 55551a45",
     "sections 1": "ab92e89f d492de7d f0f9b427 3b929290 2ec0ca88 9e649573 a2a5da15 d971a728 b4bcff32 f8d9797c 2e257805 9ae8aef6 e26ac336 b6771bae db69d9c3 923b437a 4e59e379 03dcd673 25ac10de 44151d2f 2770e8c9 0de86b8a",
-    "sections 2": "0880dfe2 cbd286d0 7d931ad7 c19b761f caec6ea8 15094cea 16f0d843 371ae7c7 7157ab56 39f185d1 0efe4d5e 2bb466c7 ac25d54d 93ffeb4f 9e0437e8 dcda6016 010b5646 60f2234f 27607a7e 90b2b975 af7eb27d a19da85e 0c707386 704da7b8 49a4c6a9 012a41ed b0857ccb 1efaa219 51eefbaa 282f8887 8eb96e63 b4434adc 9fc11cd0",
-    "sections 3": "d6db90c3 e51bc298 c126f962 e66841c6 084d2fa0 4dc5e4c4 bb7559ea 42252c47 f8c43f05 f8c1024b 4ee4713c fd5d5441 4b0e4a8f fbc20417 f70e80f9 775deea6 130d4fdf a8c2918f b96b43a6 f43918c6 31679eae 4993017e c8c3798d 331f805c 404ca6ab 38ba5d9d 603bd3b7 0c4c6d2e a371ceb7 f66ece35",
+    "sections 2": "0880dfe2 cbd286d0 7d931ad7 c19b761f caec6ea8 15094cea 16f0d843 37d2b0a3 7157ab56 39f185d1 0efe4d5e 2bb466c7 86c03c7a 93ffeb4f 9e0437e8 dcda6016 010b5646 60f2234f 27607a7e 90b2b975 af7eb27d a19da85e 0c707386 704da7b8 49a4c6a9 012a41ed b0857ccb 1efaa219 51eefbaa 282f8887 8eb96e63 b4434adc 9fc11cd0",
+    "sections 3": "a9943fc0 e51bc298 c126f962 e66841c6 084d2fa0 4dc5e4c4 bb7559ea 42252c47 f8c43f05 f8c1024b 4ee4713c fd5d5441 4b0e4a8f fbc20417 f70e80f9 775deea6 130d4fdf a8c2918f b96b43a6 9ad6f19b 31679eae 55391632 afba0266 331f805c 404ca6ab 0c4c6d2e a371ceb7 f66ece35",
     "sections 4": "6db76c20 d90d6278 b64eafe8 debec9d3 f11b3ab0 14a37781 ba32eeb2 f64b794a 5ddad3c0 f3426b76 cd676c0d e11d9e8f fb887df5 3584f163 ab37f2c1 3b61aa88 fa561e02 3aa0bee2 34712ad1 699e1499 f0a1aac2 c3be95c1 65c6066e 2f62c629 c2242c82 6aed5e4d 654d3be6 1b4c8634 ce7fb39c b5b97f02 15979f8b 36a01a7f f34886b3 2ba2d24f b403c98c f63ca2ae 1916eb55 7dc48a51 3d8e1445 5bf0fe65 1eef2a51 f99c5345 9dbc292f 3df41e2d a8caa399 6d4e1b21 0b68054b b16a58cc 375772f4 53ab836e 0948bb01 17b95897",
     "sections 5": "37c8d6e4 dabf86a2 feae7406 ffebf4a1 7dd5f928 9231a3df b633f96c 72abcfb0 46911e65 f7e7fff5 e7c4a758 4c61852f e1417f4e 46bcb46f 94eb2763 7a836e49 5abee6fc f5c12ee0 ec1c2bf5 c13328c7 393fe849 875ff529 932039f2 d5d9b3eb 019107a0",
     "sections 6": "3c4a9403 5f2ffa2a c55de32b 99826f78 f3bfc601 372de43a 31ac5cfb 0ddd1cf8 b79243c2 892c5743 e18af3f8 b8abca81 eff559d2 529036c4 3ca2fedd b82338bb f2666ad0 eae04b6f b937c82c 3fa0dacd 8370f870 491ba563 f30fa3d6 5f29358b fbebb146 27b19c01 04c8ff91 3a7069f7 de8f84ea b79e1e63 5ea7f6df c1b3e106 da398763 3356fe18",
