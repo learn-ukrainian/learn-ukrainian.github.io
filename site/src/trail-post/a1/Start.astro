@@ -1,0 +1,39 @@
+---
+// The one clear step: the first lesson, or for somebody who comes back the lesson opened last.
+import type { Unit } from './course';
+import { FIRST } from './words';
+
+interface Props {
+  units: Unit[];
+}
+const first = Astro.props.units[0].lessons[0];
+---
+{first.href ? (
+  <div class="begin">
+    <div data-for="new">
+      <a class="start" href={first.href} data-lesson={first.number}>
+        <span>
+          <small>Begin here</small>
+          <b>Lesson {first.number}. {first.title}</b>
+          <span>{FIRST}</span>
+        </span>
+      </a>
+    </div>
+    <div data-for="back" hidden>
+      <a class="start" href={first.href} data-way-back>
+        <span>
+          <small>Welcome back. You were here:</small>
+          <b></b>
+          <span>Pick up where you left off</span>
+        </span>
+      </a>
+      <p class="kept">Only this browser remembers your place.</p>
+      <p class="choices">
+        <a data-first href={first.href}>Go to lesson {first.number}</a>
+        <button type="button" data-forget>Forget my place</button>
+      </p>
+    </div>
+  </div>
+) : (
+  <p class="begin"><b>Lesson {first.number}, {first.title}</b> is on its way.</p>
+)}

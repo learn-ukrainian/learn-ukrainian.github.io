@@ -1,0 +1,84 @@
+---
+// Design 1 of the A1 entrance: the way through the course, in the form of the lives and the history entrance.
+import '../entrance/entrance.css';
+import './a1.css';
+import './way.css';
+import Scene from '../entrance/Scene.astro';
+import TrailPostShell from '../shell/TrailPostShell.astro';
+import Able from './Able.astro';
+import Lessons from './Lessons.astro';
+import Start from './Start.astro';
+import { openLine, openState, type Unit } from './course';
+import { FREE, LANGUAGE, STEPS, TIME } from './words';
+
+interface Props {
+  units: Unit[];
+}
+const { units } = Astro.props;
+---
+<TrailPostShell lang="en" title="Ukrainian for beginners" section={{ href: Astro.url.pathname, name: 'Ukrainian for beginners' }} marks={['sun']}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <a slot="tools" href="#course">All lessons</a>
+  <div class="wrap way a1 a1-way">
+    <div class="hero">
+      <div class="hail">
+        <h1>Ukrainian from the beginning</h1>
+        <p class="lead" data-for="new">A course for people who don’t know a single Ukrainian letter yet.</p>
+        <Start units={units} />
+        <p class="state">{openLine(units)} {FREE}</p>
+      </div>
+      <figure class="cover">
+        <Scene id="bend" />
+        <figcaption>Drawn for this site after <a href="https://honchar.org.ua/collections/detail/1584">a decorated egg in the Ivan Honchar Museum, Kyiv</a></figcaption>
+      </figure>
+    </div>
+
+    <section class="about">
+      <h2>What a lesson is like</h2>
+      <p>{TIME} {LANGUAGE}</p>
+      <ol class="steps">
+        {STEPS.map(({ name, text }) => <li><b>{name}</b><span>{text}</span></li>)}
+      </ol>
+    </section>
+
+    <section class="about">
+      <h2>What you can do after the course</h2>
+      <Able units={units} />
+    </section>
+
+    <section id="course" class="about">
+      <h2>The whole course</h2>
+      <p>The units take you from the alphabet to a conversation about your life. Each one ends with a review lesson, where nothing is new.</p>
+      <nav class="rail" aria-label="Units">
+        <ol>
+          {units.map((unit) => (
+            <li class:list={{ empty: openState(unit) === 'coming' }}>
+              <a href={`#unit-${unit.number}`}><small>Unit {unit.number}, {openState(unit)}</small><b>{unit.title}</b></a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </section>
+    {units.map((unit) => {
+      const open = openState(unit) !== 'coming';
+      return (
+        <section id={`unit-${unit.number}`} class:list={['era', { brief: !open }]}>
+          {unit.scene
+            ? <Scene id={unit.scene} />
+            : <div class="scene blank" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#tp-m-sun" /></svg></div>}
+          <div class="body">
+            <p class="years">Unit {unit.number}<em>{openState(unit)}</em></p>
+            <h2>{unit.title}</h2>
+            <p class="gist">{unit.goal}</p>
+            {open ? <Lessons unit={unit} /> : <details><summary>Lessons</summary><Lessons unit={unit} /></details>}
+          </div>
+        </section>
+      );
+    })}
+    <p class="foot">The drawings were made for this site after objects in Ukrainian museums.</p>
+  </div>
+</TrailPostShell>
+<script>
+  import { initReturn } from './last-lesson';
+  initReturn();
+</script>

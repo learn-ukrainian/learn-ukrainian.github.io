@@ -1,0 +1,62 @@
+/* Design 1. The hero, the start card, the rail and the units come from ../entrance/entrance.css. */
+.a1-way .hero {
+  padding-bottom: 2.6rem;
+}
+.a1-way .cover figcaption {
+  font-size: 0.9rem;
+}
+.a1-way .about {
+  padding-block: 2.4rem 1.2rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--nav);
+}
+.a1-way .about > h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin-bottom: 0.8rem;
+}
+.a1-way ul.able {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.a1-way .able li {
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--line);
+}
+/* The line under the heading is for new readers only. */
+.a1-way .begin [data-for='back'] {
+  padding-top: 1.1rem;
+}
+.a1-way .rail ol {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.a1-way .years em {
+  font-size: 0.92rem;
+}
+.a1-way .lessons {
+  margin-top: 0.9rem;
+}
+.a1-way .body summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.a1-way .body summary::after {
+  content: '▾';
+  margin-left: 0.35rem;
+}
+.a1-way .body [open] summary::after {
+  content: '▴';
+}
+.a1-way .body details .lessons {
+  columns: 17rem;
+  margin: 0;
+}
+.a1-way .body details li {
+  break-inside: avoid;
+}
+@media (width <= 900px) {
+  .a1-way .rail ol {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr));
+  }
+}
