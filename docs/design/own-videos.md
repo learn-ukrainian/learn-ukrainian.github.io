@@ -58,5 +58,5 @@ publish the first ones; choose the voice and sign with a hired speaker. We prepa
 - **Nothing that does not help, and light on what matters.** Leaving out extras improved learning in 18 of 19 tests, pointing in 26 of 28 ([Mayer](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf)).
 - **Subtitles in Ukrainian.** They helped vocabulary more than translated ones, though [only five studies compared them](https://www.mdpi.com/2079-8954/10/5/133).
 
-**The next film needs one new folder** in `site/scripts/videos/`: `film.json` (scenes, movement, text, sound), drawings, free recordings with their licences. `render.mjs` makes both films, subtitles, transcript and stills.
+**The next film needs one new folder** in `site/scripts/videos/`: `film.json` (scenes, movement, text, sound), `text.css` (where the text stands), drawings, free recordings with their licences. `render.mjs` makes both films, subtitles, transcript and stills.
 It refuses text that is not in the lesson word for word, goes too fast (0.8 s plus a second for 12 characters, at least 2.5 s) or leaves the frame. Films are not committed.

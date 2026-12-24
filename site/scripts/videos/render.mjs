@@ -5,7 +5,8 @@
 //   node site/scripts/videos/render.mjs site/scripts/videos/sofia-walls --out /tmp/film --sheet    frames with times only
 //   node site/scripts/videos/render.mjs site/scripts/videos/sofia-walls --check                    text and pace only
 //
-// Needs Chrome and ffmpeg. docs/design/own-videos.md describes the scene file. Films are never committed.
+// Needs Chrome and ffmpeg. sofia-walls/film.json is the example to copy; docs/design/own-videos.md says what we make
+// and why. A film lasts 60 to 90 seconds unless its file says otherwise: "lasts": [20, 40]. Films are never committed.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -57,16 +58,21 @@ export function faults(film, lesson) {
   const found = [];
   const passages = texts(lesson);
   const length = filmLength(film);
-  if (length < 60 || length > 90) found.push(`the film lasts ${length} s; it must last 60 to 90 s`);
+  const [least, most] = film.lasts ?? [60, 90];
+  if (length < least || length > most) found.push(`the film lasts ${length} s; it must last ${least} to ${most} s`);
   let start = 0;
   for (const shot of film.shots) {
     for (const line of shot.text ?? []) {
-      const need = readingTime(line.say);
-      const at = `${shot.id}, "${line.say}"`;
+      const said = plain(line.say);
+      const need = readingTime(said);
+      const at = `${shot.id}, "${said}"`;
+      if (!said) {
+        found.push(`${shot.id}: a line without text`);
+        continue;
+      }
       if (line.for < need) found.push(`${at}: seen for ${line.for} s, a learner needs ${need.toFixed(1)} s`);
       if (line.at < 0 || line.at + line.for > shot.seconds + 0.001) found.push(`${at}: is seen outside its shot`);
       // A sentence cut out of a longer one may begin with a capital letter; nothing else may differ.
-      const said = plain(line.say);
       const inside = said[0].toLowerCase() + said.slice(1);
       if (!passages.some((p) => p.includes(said) || p.includes(` ${inside}`))) found.push(`${at}: the lesson does not say this`);
     }
@@ -80,6 +86,7 @@ export function faults(film, lesson) {
   }
   for (const sound of film.sound ?? []) {
     if (!sound.make && !(sound.file && sound.source && sound.licence)) found.push(`sound at ${sound.at} s: a recording needs its source and licence`);
+    if (sound.fadeOut && !sound.for) found.push(`sound at ${sound.at} s: fadeOut needs "for", the length of the sound`);
   }
   return found;
 }
@@ -113,6 +120,8 @@ function run(command, args, feed) {
   });
 }
 
+let stages = 0;
+
 async function openStage(browser, dir, film, format) {
   const [width, height] = SIZES[format];
   const page = await browser.newPage({ viewport: { width, height } });
@@ -125,8 +134,8 @@ async function openStage(browser, dir, film, format) {
     .map((part) => `@font-face{font-family:film-${part};src:url("${pathToFileURL(path.join(HERE, `font/alegreya-${part}-500-normal.woff2`))}")}`)
     .join('');
   const css = (await Promise.all([path.join(HERE, 'stage.css'), path.join(dir, 'text.css')].map((file) => readFile(file, 'utf8')))).join('');
-  // A page with a file address may load the fonts.
-  const html = path.join(film.work, `stage-${format}.html`);
+  // A page with a file address may load the fonts. Pages open side by side, so each has its own file.
+  const html = path.join(film.work, `stage-${format}-${++stages}.html`);
   await writeFile(html, `<!doctype html><html lang="uk"><meta charset="utf-8"><style>${fonts}${css}</style><body class="${format}"><main id="stage"></main>`);
   await page.goto(pathToFileURL(html).href);
   await page.addScriptTag({ path: path.join(HERE, 'stage.js') });
@@ -293,8 +302,8 @@ async function main() {
   await mkdir(film.work, { recursive: true });
   const formats = values.format ? [values.format] : Object.keys(SIZES);
   const span = [Number(values.from ?? 0), Number(values.to ?? filmLength(film))];
-  const { chromium } = await import('@playwright/test');
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const { launchHardenedChromium } = await import('../../e2e/support/hardened-browser.mjs');
+  const browser = await launchHardenedChromium();
   try {
     if (values.sheet) {
       await Promise.all(formats.map((format) => makeSheets(browser, dir, film, format, Number(values.pages), out)));
