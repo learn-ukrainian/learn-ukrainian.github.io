@@ -30,6 +30,21 @@ export function placesByFrequency(names: string[]): string[] {
   return [...count].sort((a, b) => b[1] - a[1]).map(([name]) => name);
 }
 
+/** The last year that the words of a date name: «2013–2014», «XI–XIII століття», «близько 3800 року до н. е.». */
+export function lastYear(year: number, when = ''): number {
+  if (/тому/.test(when)) return year; // «15 000 років тому» names no year.
+  const named = [...when.matchAll(/\d{3,}|[IVX]+/g)].map(({ 0: word, index }) => {
+    const before = /до\s+н/.test(when.slice(index));
+    if (/\d/.test(word)) return before ? -Number(word) : Number(word);
+    const century = [...word].reduce((sum, letter, i) => {
+      const [value, next] = [letter, word[i + 1]].map((x) => ({ I: 1, V: 5, X: 10 })[x] ?? 0);
+      return value < next ? sum - value : sum + value;
+    }, 0);
+    return before ? -100 * (century - 1) - 1 : 100 * century;
+  });
+  return Math.max(year, ...named);
+}
+
 /** Every published story, in the order the editors gave them. */
 export function loadStories(): Story[] {
   const lives = catalog().lives.map(({ entry, years, from, to, stage }) => ({
@@ -61,7 +76,7 @@ export function loadStories(): Story[] {
     title: lesson.title,
     years: lesson.when ?? lesson.period,
     from: lesson.year,
-    to: lesson.year,
+    to: lastYear(lesson.year, lesson.when),
     stage: stageOf(lesson.year),
     places: [
       ...new Set([

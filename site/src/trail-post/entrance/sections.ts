@@ -11,7 +11,7 @@ export const counted = (n: number, kind: Kind) => n + ' ' + pluralizeUk(n, words
 
 export const sections: Record<Kind, { name: string; href: string; line: string }> = {
   life: { ...lives, line: 'Люди, які творили історію України.' },
-  event: { ...history, line: 'Події, місця й люди від кам’яних знарядь до сьогодні.' },
+  event: { ...history, line: 'Події, місця та люди від кам’яних знарядь до сьогодні.' },
 };
 
 /** The story a newcomer is offered first. Until it is published, the first one in order. */

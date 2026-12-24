@@ -50,6 +50,14 @@ const pages = [
   { path: '/hist/', stories: 140 },
 ];
 
+const lessons = () =>
+  readdirSync(join(root, 'src/data/history/lessons')).map((slug) => ({
+    href: '/hist/' + slug + '/',
+    ...(JSON.parse(
+      readFileSync(join(root, 'src/data/history/lessons', slug, 'lesson.json'), 'utf8'),
+    ) as { year: number; when: string }),
+  }));
+
 /** The drawings that do not belong to the theme. Vite puts a hash behind the name. */
 const wrongTheme = (drawings: string[], theme: 'light' | 'dark') =>
   drawings.filter((name) => /-night/.test(name) !== (theme === 'dark'));
@@ -131,6 +139,33 @@ test('a reader finds a story by name, place and year (defect class: story_not_fo
   expect(await rows.count()).toBeGreaterThan(1);
 });
 
+test('a reader finds a lesson by each year its date names (defect class: year_of_a_lesson_not_found)', async ({
+  page,
+  baseURL,
+}) => {
+  await serve(page, baseURL);
+  await page.goto('/hist/');
+  const all = lessons();
+  const ancient = all.find(({ year }) => year < 0)!;
+  const span = all.find(({ when }) => /^\d+–\d+$/.test(when))!;
+  const centuries = all.find(({ when }) => /^[IVX]+ століття$/.test(when))!;
+  const last = span.when.split('–')[1];
+  for (const [query, { href }] of [
+    [String(-ancient.year), ancient],
+    [String(ancient.year), ancient],
+    [-ancient.year + ' року до н. е.', all.find(({ when }) => /^близько/.test(when))!],
+    [String(span.year), span],
+    [last, span],
+    [span.when, span],
+    [String(centuries.year), centuries],
+  ] as const) {
+    await page.getByRole('searchbox').fill(query);
+    await expect(page.locator(`.finder li:visible a[href="${href}"]`), query).toHaveCount(1);
+  }
+  await page.getByRole('searchbox').fill('-' + last);
+  await expect(page.locator(`.finder li:visible a[href="${span.href}"]`)).toHaveCount(0);
+});
+
 test('the largest era shows all its people and events, stage by stage (defect class: story_lost_on_era_page)', async ({
   page,
   baseURL,
@@ -143,6 +178,22 @@ test('the largest era shows all its people and events, stage by stage (defect cl
   await era.locator('.all').click();
   await expect(page).toHaveURL(/\/hist\/era\/resistance\/$/);
   await expect(page.locator('.people .story')).toHaveCount(promised);
+  const stages = (
+    JSON.parse(readFileSync(join(root, 'src/data/history/eras.json'), 'utf8')) as {
+      id: string;
+      stages: { id: string; from: number }[];
+    }[]
+  ).flatMap(({ id: era, stages }) => stages.map((stage) => ({ ...stage, era })));
+  for (const { id } of stages.filter(({ era }) => era === 'resistance')) {
+    const links = await page
+      .locator(`#${id} .events .story a`)
+      .evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+    const events = lessons().filter(
+      ({ year }) => stages.findLast(({ from }) => from <= year)!.id === id,
+    );
+    expect(events.length, id).toBeGreaterThan(0);
+    expect([...new Set(links)].sort(), id).toEqual(events.map(({ href }) => href).sort());
+  }
   const stage = page.locator('section.stage.both').first();
   const [events, people] = await Promise.all(
     ['.events', '.people'].map((side) => stage.locator(side).boundingBox()),
@@ -167,6 +218,19 @@ test.describe('without JavaScript', () => {
       expect(new Set(seen.drawings).size).toBe(13);
       expect(wrongTheme(seen.drawings, theme)).toEqual([]);
     });
+
+  test('the plain list shows the year of every lesson (defect class: year_needs_script)', async ({
+    page,
+    baseURL,
+  }) => {
+    await serve(page, baseURL);
+    await page.goto('/hist/');
+    await page.locator('.finder summary').click();
+    for (const { href, year } of lessons())
+      await expect(
+        page.locator('.finder li:visible', { has: page.locator(`a[href="${href}"]`) }),
+      ).toContainText(String(Math.abs(year)));
+  });
 
   test('the plain list opens and links every life with its places (defect class: list_needs_script)', async ({
     page,

@@ -11,6 +11,12 @@ interface Props {
 }
 const { kind, groups, places } = Astro.props;
 const life = kind === 'life';
+// The first year stands in the row as a number: «XI–XIII століття, від 1054 року».
+const dates = ({ years, from }: Story) => {
+  const year = String(Math.abs(from));
+  if (life || years.includes(year)) return years;
+  return years + ', від ' + year + ' року' + (from < 0 ? ' до н. е.' : '');
+};
 const count = groups.reduce((sum, group) => sum + group.stories.length, 0);
 // The part of a name that the letter stands for is set in bold.
 const parts = (story: Story) => {
@@ -40,7 +46,7 @@ const parts = (story: Story) => {
               const [before, word, after] = parts(story);
               return (
                 <li data-from={story.from} data-to={story.to} data-era={eraOf(story).id}>
-                  <a href={story.href}>{before}{life ? <b>{word}</b> : word}{after}</a> <span>{[story.years, ...mainPlaces(story)].join(' · ')}</span>
+                  <a href={story.href}>{before}{life ? <b>{word}</b> : word}{after}</a> <span>{[dates(story), ...mainPlaces(story)].join(' · ')}</span>
                   {otherPlaces(story).length > 0 && <small>{['', ...otherPlaces(story)].join(' · ')}</small>}
                 </li>
               );
@@ -70,6 +76,7 @@ const parts = (story: Story) => {
   // A row reads: name, years, places. The search takes the places from there.
   const rows = [...finder.querySelectorAll<HTMLElement>('li')].map((row) => ({
     row,
+    years: plain(row.querySelector('span')!.textContent!.split(' · ')[0]),
     title: plain(row.querySelector('a')!.textContent!),
     era: eras.get(row.dataset.era!)!,
     places: row.textContent!.trim().split(' · ').slice(1),
@@ -81,12 +88,15 @@ const parts = (story: Story) => {
   function search() {
     const words = plain(field.value).split(/\s+/).filter(Boolean);
     let found = 0;
-    for (const { row, title, era, places, from, to } of rows) {
+    for (const { row, title, years, era, places, from, to } of rows) {
       row.querySelector('small')?.remove();
       let place = '';
       const fits = words.every((word) => {
-        if (/^\d{3,4}$/.test(word)) return from <= Number(word) && Number(word) <= to;
-        if (title.includes(word) || era.includes(word)) return true;
+        // «3800» also finds a year before our era, «-3800» only that one.
+        const [, minus, year] = word.match(/^([-−–]?)(\d{3,})$/) ?? [];
+        if (year)
+          return (minus ? [-year] : [Number(year), -year]).some((y) => from <= y && y <= to);
+        if (title.includes(word) || years.includes(word) || era.includes(word)) return true;
         const match = places.find((name) => plain(name).includes(word));
         if (match) place = match;
         return Boolean(match);

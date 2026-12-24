@@ -159,6 +159,13 @@ export async function buildEntrances({ lives = 410, events = 140 } = {}) {
       return stage.from + Math.floor(i / stages.length);
     }),
   );
+  // The three ways to write a date: one year, a span, and centuries that do not show the year.
+  const ROMAN = ['IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+  const whens = [
+    (year) => (year < 0 ? 'близько ' + -year + ' року до н. е.' : String(year)),
+    (year) => (year < 0 ? -year + ' рік до н. е.' : year + '–' + (year + 2)),
+    (year) => (ROMAN[Math.ceil(year / 100) - 9] ?? 'XXI') + ' століття',
+  ];
   spread(years, events).forEach((year, i) => {
     const folder = join(lessons, 'test-' + i);
     mkdirSync(folder);
@@ -171,6 +178,7 @@ export async function buildEntrances({ lives = 410, events = 140 } = {}) {
       era: 'pine',
       title: TITLES[i % TITLES.length] + ' · проба ' + (i + 1),
       period: year < 0 ? -year + ' рік до н. е.' : year + ' рік',
+      when: whens[year < 0 ? i % 2 : i % 3](year),
       cover: { ...picture, width: 360, height: 240 },
       sections: [
         {

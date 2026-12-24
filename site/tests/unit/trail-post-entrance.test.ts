@@ -10,6 +10,7 @@ import { eras, parseEras, stageOf } from '../../src/trail-post/entrance/eras';
 import { begin } from '../../src/trail-post/entrance/sections';
 import {
   byLetter,
+  lastYear,
   loadStories,
   pick,
   placesByFrequency,
@@ -79,6 +80,21 @@ test('a year leads to its era, also at a border and before our era (defect class
     if (from > -10000) expect(stageOf(from), id).toBe(id);
   }
 });
+
+test.each([
+  [1990, '1990', 1990],
+  [2013, '2013–2014', 2014],
+  [1054, 'XI–XIII століття', 1300],
+  [1914, 'XIX–XX століття', 2000],
+  [-3800, 'близько 3800 року до н. е.', -3800],
+  [-700, 'VII–IV століття до н. е.', -301],
+  [-50, '50 рік до н. е. – II століття', 200],
+  [-13000, '15 000 років тому', -13000],
+  [1240, undefined, 1240],
+])(
+  'the lesson of %i, «%s», lasts until %i (defect class: last_year_of_a_lesson_not_found)',
+  (year, when, last) => expect(lastYear(year, when)).toBe(last),
+);
 
 test('a few stories of a large era come from its whole length (defect class: preview_shows_only_the_first_stage)', () => {
   const era = eras.find(({ id }) => id === 'terror-and-war')!;
