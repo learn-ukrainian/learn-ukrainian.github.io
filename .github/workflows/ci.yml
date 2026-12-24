@@ -646,6 +646,11 @@ jobs:
         name: A1 lessons
         run: .venv/bin/python -m scripts.a1_course.check
 
+      # The Ukrainian of every public life and history lesson, by its dictionary receipt (#14219).
+      - if: steps.scope.outputs.run == 'true'
+        name: Ukrainian of lives and history lessons
+        run: .venv/bin/python -m scripts.story_checks
+
       # Shard export writes under dist/atlas only. It does not replace HTML or the
       # build-record nonce, so the verify above still describes this build.
       # data/atlas.db is the database the hydrate in the previous step just built.

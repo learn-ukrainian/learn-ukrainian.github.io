@@ -68,6 +68,9 @@ Start only when the table for the text is finished.
 - Captions, dates, map cards, timeline, word cards, links and the news note get their rows in `additions.md` when you
   write them.
 - `"published": false`, and not in `series.json`.
+- Run `.venv/bin/python -m scripts.story_checks bio/SLUG --receipts`, correct what it finds, and commit the receipt it
+  writes to `site/src/data/language-checks/bio/SLUG.json` with the page
+  ([what each message means](../runbooks/language-checks.md)).
 - Look at the page at 390 and 1440 pixels: the map follows the story, nothing overlaps, all pictures load, no text is cut
   off. Screenshots go to your task's files, not into Git.
 
@@ -75,7 +78,7 @@ Start only when the table for the text is finished.
 
 - One branch that begins with the first writer's commit, and one draft pull request with the label `hold` and credit to both
   writers. CI is green.
-- You change only `plans/bio-drafts/SLUG/` and `site/src/data/bio/entries/SLUG/`. If a shared file must change, ask
+- You change only `plans/bio-drafts/SLUG/`, `site/src/data/bio/entries/SLUG/` and the receipt. If a shared file must change, ask
   COORDINATOR first.
 - Run only the biography tests, one test process at a time, and build the site at most once.
 - Order no reviewers. COORDINATOR orders the comparison with the sources and the Ukrainian review.
