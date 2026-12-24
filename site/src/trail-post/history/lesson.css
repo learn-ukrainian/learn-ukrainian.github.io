@@ -163,6 +163,10 @@
     color: var(--soft);
     font: 0.94rem/1.5 var(--sans);
   }
+  /* The credit of a picture stands on its own line, as on the approved page. */
+  & figcaption small {
+    display: block;
+  }
   & summary {
     padding: 0.6rem 0;
     width: fit-content;

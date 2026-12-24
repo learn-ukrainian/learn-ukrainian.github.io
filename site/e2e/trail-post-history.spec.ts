@@ -167,6 +167,14 @@ test.describe('test build with every lesson published', () => {
             return failed;
           });
           expect(broken, path).toEqual([]);
+          // Defect class: credit_glued_to_caption. The credit follows the last sentence without a space.
+          const glued = await page
+            .locator('main figcaption small')
+            .evaluateAll(
+              (credits) =>
+                credits.filter((credit) => getComputedStyle(credit).display !== 'block').length,
+            );
+          expect(glued, path).toBe(0);
           expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(width);
           expect(
             (await axeViolations(page, new AxeBuilder({ page })))
@@ -181,7 +189,7 @@ test.describe('test build with every lesson published', () => {
     page,
   }) => {
     await page.goto('/hist/');
-    await page.locator('a.start').press('Enter');
+    await page.locator('a.start').first().press('Enter');
     await expect(page).toHaveURL(/\/hist\/[a-z0-9-]+\/$/);
 
     const word = page.locator('.lesson a.word').first();

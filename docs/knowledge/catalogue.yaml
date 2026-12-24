@@ -419,6 +419,7 @@ entries:
       - {topic: CI gate, path: docs/runbooks/ci-gate.md}
       - {topic: "reference sense bindings, formula records and the A1 book meanings check", path: docs/runbooks/reference-sense-bindings.md}
       - {topic: agent seat onboarding, path: docs/runbooks/agent-seat-onboarding.md}
+      - {topic: "learner signals: visits, half read, read to the end, exercises finished, went on", path: docs/runbooks/learner-signals.md}
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/runbooks"}
     content_searchable: true
@@ -1239,7 +1240,7 @@ entries:
     kind: doc_family
     paths: [docs/bio-epic/**]
     purpose: 'BIO phase-2 sequence allocation and the phase-4 wiki rewrite queue with its rubric (epic #2309).'
-    keywords: [bio wiki queue, phase-4 rubric, bio allocation]
+    keywords: [bio wiki queue, phase-4 rubric, bio allocation, quality of lives and lessons, fault rate, statement check, how a biography is made, writer order]
     lifecycle: active
     owner: seminars-bio
     query:

@@ -1,5 +1,15 @@
 [
   {
+    "id": "page-sophia-names",
+    "kind": "section",
+    "href": "/sophia-names/",
+    "uk_title": "Ваше ім’я на стіні Софії",
+    "published": "2026-12-24T09:00:00Z",
+    "en_title": "Your Name on the Wall of Saint Sophia",
+    "uk": "Століттями люди видряпували на стінах Софійського собору в Києві свої імена. Напишіть своє ім’я українською і подивіться, чи є там таке саме.",
+    "en": "For centuries people scratched their names into the walls of Saint Sophia Cathedral in Kyiv. Type your name in Ukrainian and see whether the same one is there."
+  },
+  {
     "id": "collection-hist",
     "kind": "collection",
     "href": "/hist/",

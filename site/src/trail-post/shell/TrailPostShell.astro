@@ -14,9 +14,13 @@ interface Props {
   title: string;
   section: { href: string; name: string };
   marks?: A1OrnamentId[];
+  /** Exact origins this page alone may read data from and show images from. */
+  origins?: { connect: string[]; images: string[] };
 }
 
-const { title, section, marks = [] } = Astro.props;
+const { title, section, marks = [], origins = { connect: [], images: [] } } = Astro.props;
+const allow = (extra: string[]) => ["'self'", 'https://learn-ukrainian.goatcounter.com', ...extra].join(' ');
+const policy = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src ${allow(origins.images)}; font-src 'self'; connect-src ${allow(origins.connect)}; object-src 'none'; base-uri 'self';`;
 const path = Astro.url.pathname;
 const menu = buildTrailPostMenuDestinations(path);
 const paired = section.href === newsPath;
@@ -29,7 +33,7 @@ const links = buildTrailPostFooterLinks(path).filter(item => item.href !== secti
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://learn-ukrainian.goatcounter.com; font-src 'self'; connect-src 'self' https://learn-ukrainian.goatcounter.com; object-src 'none'; base-uri 'self';" />
+    <meta http-equiv="Content-Security-Policy" content={policy} />
     <title>{title} · {labels.courseTitleSuffix.uk}</title>
     <link rel="icon" href="/favicon.svg" />
     <slot name="head" />
@@ -114,7 +118,9 @@ const links = buildTrailPostFooterLinks(path).filter(item => item.href !== secti
       {links.map(item => <a href={item.href}>
         {item.uk} {(paired || item.href === newsPath) && item.en && <span lang="en">{item.en}</span>}
       </a>)}
+      {section.href !== '/privacy/' && <a href="/privacy/">Що ми рахуємо {paired && <span lang="en">What we count</span>}</a>}
       <slot name="footer" />
     </footer>
+    <script>import { initLearnSignal } from '../learn-signal'; initLearnSignal();</script>
   </body>
 </html>

@@ -97,7 +97,7 @@ const neon = 'gemini-4-neon';
 const opus = 'claude-opus-5-6';
 const ok = { verdict: 'ok', source: 'Лист короля, с. 190', words: 'поводы коня своего' };
 const all = (verdicts: Record<string, object> = {}) =>
-  [...new Set(readerText(page).map(({ id }) => id))].map((id) => ({ id, ...(verdicts[id] ?? ok) }));
+  readerText(page).map(({ id, name }) => ({ ...(verdicts[id] ?? ok), id: name }));
 const check = (record: object | undefined, checker: string, more = {}) =>
   addCheck(record, { page, answers: all(), checker, wrote: [opus], date: '2026-12-24', ...more });
 const compared = check(check(undefined, sol), neon);
@@ -174,7 +174,7 @@ describe('the record', () => {
   ])('asks again for %s that changed places', (_, path, count) => {
     const moved = swap(path as any);
     const answers = (text: string) =>
-      [...text.matchAll(/^- \[([0-9a-f]{8})\]/gm)].map(([, id]) => ({ ...ok, id }));
+      [...text.matchAll(/^- \[([0-9a-f/]+)\]/gm)].map(([, id]) => ({ ...ok, id }));
     const asked = answers(order('bio/x', moved, compared, 'RULES'));
     expect(asked).toHaveLength(count);
     const again = check(compared, sol, { page: moved, answers: asked });
@@ -186,7 +186,7 @@ describe('the record', () => {
 
   it('asks for a paragraph whose sentences changed places, and not for a paragraph that moved', () => {
     const turned = changed('Це було 1528 р. восени.', 'Це було 1528 р. восени. Хан мовчав.');
-    const answers = readerText(turned).map(({ id }) => ({ ...ok, id }));
+    const answers = readerText(turned).map(({ name }) => ({ ...ok, id: name }));
     const both = check(check(undefined, sol, { page: turned, answers }), neon, {
       page: turned,
       answers,
@@ -211,15 +211,38 @@ describe('the record', () => {
     const late = check(undefined, sol, { page: more, checkedPage: page });
     for (const record of [compared, late])
       expect(order('bio/x', more, record, 'RULES').match(/^- \[/gm)).toHaveLength(copied);
-    const answers = readerText(more).map(({ id }) => ({ ...ok, id }));
+    const answers = readerText(more).map(({ name }) => ({ ...ok, id: name }));
     expect(problems('bio/x', more, check(compared, sol, { page: more, answers }))).toEqual([]);
+    // Two copies, and the checker answers for one of them.
+    more.chapters[0].paragraphs.push({ ...first, n: 10 });
+    const asked = readerText(more).filter(({ name }) => name.endsWith('/2'));
+    const half = check(compared, sol, {
+      page: more,
+      answers: asked.map(({ name }) => ({ ...ok, id: name })),
+    });
+    const text = order('bio/x', more, half, 'RULES');
+    expect(text.match(/^- \[[0-9a-f]+\/3\]/gm)).toHaveLength(copied);
+    expect(text.match(/^- \[/gm)).toHaveLength(copied);
+  });
+
+  it('does not keep a title when its list of sources becomes a copy of another', () => {
+    // The lists begin alike, so the old place of the title still fits a little.
+    const both = structuredClone(page) as any;
+    for (const { body } of both.sources) body.unshift('<p>Літопис руський. Хроніка Литви.</p>');
+    const answers = readerText(both).map(({ name }) => ({ ...ok, id: name }));
+    const record = check(undefined, sol, { page: both, answers });
+    const before = structuredClone(both);
+    both.sources[1].body = both.sources[0].body;
+    const late = check(undefined, sol, { page: both, checkedPage: before, answers });
+    for (const known of [record, late])
+      expect(order('bio/x', both, known, 'RULES')).toMatch(/^- \[.+\] \(sources 2 title\)/m);
   });
 
   it('does not let a title that nobody read take the place of one that was read', () => {
     // Both lists of sources name one work, so each looks a little like the other.
     const both = structuredClone(page) as any;
     for (const { body } of both.sources) body.push('<p>Літопис руський.</p>');
-    const answers = readerText(both).map(({ id }) => ({ ...ok, id }));
+    const answers = readerText(both).map(({ name }) => ({ ...ok, id: name }));
     const [one, two] = both.sources;
     const first = check(undefined, sol, { page: both, answers });
     two.title = 'Нова назва';
@@ -228,6 +251,18 @@ describe('the record', () => {
     const text = order('bio/x', both, waiting, 'RULES');
     expect(text).toMatch(/^- \[\w+\] \(sources 1 title\) Нова назва$/m);
     expect(text).toMatch(/^- \[\w+\] \(sources 2 title\) Примітки$/m);
+  });
+
+  it('asks for nothing when one of two equal rows of a table is taken out', () => {
+    const table = structuredClone(page) as any;
+    const row = (year: string, work: string) =>
+      `<tr><td>${year}</td></tr><tr><td>${work}</td></tr>`;
+    const rows = [row('1531', 'Хроніка, с. 2'), row('1532', 'Лист'), row('1531', 'Мапа')];
+    table.sources[1].body = [rows.join('')];
+    const answers = readerText(table).map(({ name }) => ({ ...ok, id: name }));
+    const record = check(undefined, sol, { page: table, answers });
+    table.sources[1].body = [rows.slice(0, 2).join('')];
+    expect(order('bio/x', table, record, 'RULES')).not.toMatch(/^- \[/m);
   });
 
   it('takes the answer for a sentence that moved', () => {
@@ -240,10 +275,7 @@ describe('the record', () => {
 
   it('does not count readings of two different texts as two readings of the page', () => {
     const later = changed('восени', 'взимку');
-    const answers = [...new Set(readerText(later).map(({ id }) => id))].map((id) => ({
-      id,
-      ...ok,
-    }));
+    const answers = readerText(later).map(({ name }) => ({ ...ok, id: name }));
     const mixed = check(check(undefined, sol, { page: later, checkedPage: page }), neon, {
       page: later,
       answers,
@@ -322,7 +354,7 @@ describe('the record', () => {
 
   it('orders only the sentences that nobody compared', () => {
     const text = order('bio/x', changed('восени', 'навесні'), compared, 'RULES');
-    expect(text.match(/^- \[[0-9a-f]{8}\] .*$/gm)).toEqual([expect.stringContaining('навесні')]);
+    expect(text.match(/^- \[[0-9a-f/]+\] .*$/gm)).toEqual([expect.stringContaining('навесні')]);
     expect(text).toContain('Прибув гонець від царевича.');
   });
 });

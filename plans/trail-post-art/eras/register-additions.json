@@ -126,21 +126,26 @@
   "ERA.12": {
     "day": "scenes/ERA.12-day.svg",
     "night": "scenes/ERA.12-night.svg",
-    "subject": "Volunteers making camouflage nets for Ukraine’s defenders",
+    "subject": "The trident on the shield of the Motherland Monument in Kyiv",
     "description": {
-      "day": "Two volunteers pull a green strip through a camouflage net. Ukraine’s blue and yellow flag shows through the open mesh.",
-      "night": "Hands in blue and red sleeves meet at a knot. Dark strips fill two corners of the net, leaving the Ukrainian flag in view."
+      "day": "Two birds fly past the trident on the raised shield. The woman looks out over a golden path of sunlight on the Dnipro.",
+      "night": "Moonlight catches the rim of the shield and ripples on the Dnipro. A few windows glow above the wooded hills of Pechersk."
     },
     "sources": [
       {
-        "object": "Camouflage nets made by volunteers at the Mykhailo Bilas Museum, Truskavets City Council",
-        "place": "Truskavets",
-        "url": "https://tmr.gov.ua/article/doluchitsya-do-velykoyi-i-blagorodnoyi-s/"
+        "object": "The change of emblem on the Motherland Monument, National Museum of the History of Ukraine in the Second World War",
+        "place": "Kyiv",
+        "url": "https://warmuseum.kyiv.ua/news/show/exhibition-monument"
       },
       {
-        "object": "State Flag of Ukraine, Verkhovna Rada of Ukraine",
+        "object": "The trident on the finished shield, photograph by Oleksandr Gusev",
+        "place": "Kyiv",
+        "url": "https://en.wikipedia.org/wiki/File:Mother_Ukraine_2023.jpg"
+      },
+      {
+        "object": "Trident geometry from Lesser Coat of Arms of Ukraine.svg, credited to Alex Khristov on Wikimedia Commons",
         "place": "Ukraine",
-        "url": "https://www.rada.gov.ua/print/213196.html"
+        "url": "https://commons.wikimedia.org/wiki/File:Lesser_Coat_of_Arms_of_Ukraine.svg"
       }
     ],
     "licence": "CC BY-SA 4.0"
@@ -178,5 +183,27 @@
   "ERA.12-borodianka": {
     "day": "scenes/ERA.12-borodianka-day.svg",
     "night": "scenes/ERA.12-borodianka-night.svg"
+  },
+  "ERA.12-nets": {
+    "day": "scenes/ERA.12-nets-day.svg",
+    "night": "scenes/ERA.12-nets-night.svg",
+    "subject": "Volunteers making camouflage nets for Ukraine’s defenders",
+    "description": {
+      "day": "Two volunteers pull a green strip through a camouflage net. Ukraine’s blue and yellow flag shows through the open mesh.",
+      "night": "Hands in blue and red sleeves meet at a knot. Dark strips fill two corners of the net, leaving the Ukrainian flag in view."
+    },
+    "sources": [
+      {
+        "object": "Camouflage nets made by volunteers at the Mykhailo Bilas Museum, Truskavets City Council",
+        "place": "Truskavets",
+        "url": "https://tmr.gov.ua/article/doluchitsya-do-velykoyi-i-blagorodnoyi-s/"
+      },
+      {
+        "object": "State Flag of Ukraine, Verkhovna Rada of Ukraine",
+        "place": "Ukraine",
+        "url": "https://www.rada.gov.ua/print/213196.html"
+      }
+    ],
+    "licence": "CC BY-SA 4.0"
   }
 }
