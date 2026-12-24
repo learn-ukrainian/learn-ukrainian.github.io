@@ -1,0 +1,136 @@
+{
+  "page": "bio/lev-danylovych",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1171,
+      "of": 1171,
+      "text": "9cec9973",
+      "faults": [],
+      "statements": 165,
+      "named": {
+        "wrong": 5,
+        "stronger": 4,
+        "reference": 5,
+        "uncheckable": 2
+      },
+      "settled_in": "#14394"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 42,
+      "of": 1180,
+      "text": "41f998f5",
+      "faults": [
+        {
+          "words": "f9662923",
+          "kind": "reference",
+          "said": "† Літопис руський, с. 442 ⟨http://litopys.org.ua/litop/lit26.htm⟩: «Аби ти, брате мій, не загасив свічі над гробом стрия свойого і браття свойого»; «ти город…",
+          "why": "У другій цитаті «ти город свій Берестій, то б твоя свіча була» обрізано початкові слова «Аби дав» (на межі колонки оригіналу) без трикрапки, через що цитата стала неграматичною.",
+          "settled": "corrected"
+        },
+        {
+          "words": "cb860383",
+          "kind": "wrong",
+          "said": "Дати на берегах сторінок обчислив перекладач.",
+          "why": "Махновець пише, що дати Галицько-Волинського літопису встановлено ученими на основі багатьох джерел, а курсивні дати на берегах загалом узято з авторитетних джерел і досліджень; самостійно він установив лише частину дат (вони аргументовані в примітках), а не обчислив усі дати на берегах.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 31,
+      "of": 1180,
+      "text": "3f95a91d",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1180,
+      "text": "3f95a91d",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 29,
+      "of": 1180,
+      "text": "3f95a91d",
+      "faults": [
+        {
+          "words": "9934f8ec",
+          "kind": "wrong",
+          "said": "Так і в перекладі Махновця, і в Грушевського.",
+          "why": "У примітці 74 речення «Так і в перекладі Махновця, і в Грушевського.» стоїть безпосередньо після цитати з Войтовича «у двадцять з половиною тисяч», тому вказівне «Так» граматично відсилає до «двадцять з половиною тисяч», що суперечить джерелам: і Махновець (с. 436), і Грушевський подають дванадцять з половиною тисяч («півтринадцять тисяч»).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 21,
+      "of": 1180,
+      "text": "401e5b81",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "b5809a7a d212b417 b59d99df e76370c9 af499ae5",
+    "title": "b8629856",
+    "role": "404cd203",
+    "period": "1ed95707",
+    "opening": "394c2578 9aaaee0d 20ca7bc0 dc81a8b8 d370fdf5",
+    "chapters 1": "9216705c 02ed6889 ad57318f af628589 6543f880 ac670478 4cb1cedf d14e6887 32977695 e7e6658a cc6c0f18 4f1a3c82 49258027 31397ed8 2d92f5fd 1ef4504f 0f211f26 38e2e1f0 feab24f7 85be1f34 33ca6ebd 3c1d1ea7 0e760753 fc7e1599 64f1e26e 07f52f10 28637a4f d356d992 2ef41198 3946e5bf 32824142 c069262a 311db51e c399eb5a b3dda0ff f8665d8e e3cb9633 ba9666cc bf045cce e986a215 f6eb521d 4da9d2b7 d3c78c51 5238db68 a38e6b8d 1b6ced4c fec76eba 5e40dd2f cbf05da1",
+    "chapters 2": "a4e10ba1 152ca56b 9b3e57ee e155ae61 c9405dd3 1f0ee33b 91ee05be ccc06ce5 2c391397 13d51162 4ab4c41c dcdee845 e90170e0 dc5059e9 934c91ba 8f490d45 2ad960dc bbcbe0c5 dc3bec86 bea4929b 51a336e4 e83e0750 cb088fa0 8edd6b44 f2aa4f1e 402fd704 c91236b8 9489976a 7f3be8e2 5cf41084 287403be a361d4fe e62e6507 e55a5981 ad01746b 48261301 5e49368b d792f0a1 5103d37c 9d668852 fb99fee7 9619fa98 b73263d3 a7954844 4b34a3de 76adeeda 0dc9a53e abe14d45 3e82d6f4 b89d20d4",
+    "chapters 3": "d7283dd4 da0b67f6 c54494e7 681eada4 bb5f3572 35c18c21 f258ddfc c7823bb7 0efb0fd9 5fbb6bb0 f4c5d7dc ceb5eeea d339e1ab 732013c8 da2d256e 7229af62 ea953093 5aaff42e c81dde25 f5541837 0f6f7039 b88502c2 4feb02fb 3e7847ad 472a13e7 7bd3103c d58c4ec6 1e78a04c fba26ee6 5e9554e7 91f4256f d9a070a7 3ad10dc6 c51f8e48 43a6f29e ef3541f1 cc43dd32 a3411ff5 1432109b 967227cc 7d8eb87d 7b41ee2a 4e929469 a8363918 ef42ead5 1ad478a7 5f2dc464 b11f0ccd 14e09f8c 53176bc5 2f35b892 024408c3 b36e65d3 bc8e0bed b2f27542 503bf051 da67f5f5 0176aa68 699cf632 6838f15d 88f340b9 c48dbe5d 2ecc6eb4",
+    "chapters 4": "ef4d869f addcda66 a645247c 19f6af82 fb3a4c63 a191386e 5057c81f 5cd7f9bf 29cc8044 1255595d 6688d6f0 216f96e2 841b56fe dbe4df33 f6764b8a dafb2364 7bd1ee42 4bba7f59 7a8699a4 433b630e 2e64496a 7d5f386a 3a4d2672 dd80168a 7920c0a8 4313299b 57150cb1 dfdbeb60 6cf16522 44d19848 75cf05d7 443afba1 abb59a98 36a206a0 3434b9f5 125c898d fc55e63d 3e061fab 3b2db9d2 03efa362 8d3adaf7 dabddb0b 4f103b56 c2d66e67 04865e73 9772599b dbc6c47a 0fa47a1f 920c602b 6f69933f 48f5a6d0 9f3a987c 08e81da1 06af928c 5b32d57e 313ae857 5d892858 ddcbfb30 09863f9f 7aaa3ef4 a887a8d6 c62ef8db 5e085511 63dcc77f c82aacd3 bf865213 7e9cc0b6 9545a369 9f90cb65 fd0ec607 e60bc468 d3f1e52a 8c2bd9e4 04cf35eb 0a0c213a fc349870 51da18df",
+    "chapters 5": "c44ee264 eccd42c1 5f1589e3 c254cc22 51493c27 503de92c 929d604d 8d461f41 5004df40 88e65d97 a201e176 fbf3977b 22383878 c55c446f e96cfe3b 7349d070 da86a0a6 d051eab1 c19e940a e5b98533 dc8d1393 7aaca8bb 87738164 569c4583 cf2f3cba 1c38efbc 9f0247ce f00e5bf9 86a3ab39 da083fcb e234f084 e9cec230 681126cc c084b681 5f32863d b747d3ee da6041af 21db3475 94f9fe7f f85967c2 0485c5e8 ba8e31ff 7a3b85bb 80758354 2d6f51c0 1a0bb273 19e7f316 b3c9d13e 63570249 5bf7f72e 81f30969 e150502d 83895643 f1ce6bcf 6954c0d7 75e3a23b f6d7e925 aad4ceb7 f8d6fb69 8f22897d b6900611 20b1d528 ddba4966 dab6df29 88175422 89648366 18dc6fc7 23b532c9 93628726 dff8db4d b052346d 66777fda 9cd4028a 8d20dd57 a39d3f26 e2874c86 d5dff33b 60411e72 fe849081 683729ae 9c53e184 ebbc03c3 f13477fd 5da7d676 1736fe85 093d628f 7afd9eeb 80c96cf8 12cf832a ea49d167",
+    "chapters 6": "c7e4ddc5 efebe1f8 e73d5f11 ac762514 56b93b57 08c5f0e0 15475d44 a615f846 ac210f51 b2c79af6 14019c39 bacdb785 a474ef8b fa59f494 a89d2f55 8b098662 4c57b5ec affcc5b8 42dda574 d1e18349 cc9b60b1 ac91def1 fe8f1141 95dc9b77 fb54abc8 071ae40c 8fae955f 3d1343fa 2c384924 a99d1cec 398c5013 06c57261 b45bae61 336ee37e 8fe5bf90 560f864a fd402a99 a5651c69 b75f6b9f db1499e8 ba69b16c 423fb90d 388d2049 a1cfa730 f76b2536 ab4e4629 0ac0e053 53ee1ebd 85929d1f 0f16012f fa326834 a5505af3 71918e73 bc133437 1fb147b9 77f29923 455d0c46 15942128 69d7a29a 4658a856 669dce24 f347f137 35816c9c 129b7fb9 1e679bbd 752f2a71 2725015a 86a8a765 cda6efd0 c28a2fd4 87de72b7 f40c7cdb 972d87c2 9492fa63",
+    "chapters 7": "1b257e9b 4d70a7b0 567ac037 5db03cfd 0eeb6c7c 63c60845 79c62c6d 9b470602 97468daf 82f1c227 b47f9aa5 7e9da69a ba87e432 cbb6d47c ba0f0a4a 78e0db22 e628a3a0 de7755d6 9961e9ba c9f1dd56 a6ee4435 5f52c4ef 373651d0 8abd5451 5dc2a129 1f3fb65e e58d188d 8ff0157b 247a4964 2391dd4b eb3c301c 917cecd6 66ccd85d daacc631 cff603ec bd36985f 4972b0ab bc37b212 87cc6323 cd105520 48a67caf 59757650 64fb9131 fcad171b 90c418a7",
+    "chapters 8": "e6296652 ecbd7f44 45e6dfd7 8967f1fc 3634f789 2f244d1d 3105aacd 62c54608 e237ed2f 5f4cc06c 6e128761 075dd2d0 3b774173 474ec539 92fe181a 81f75712 26f3f842 64453582 c1711939 d976a9a5 39944baa 45665e4d 45765336 a521a566 dc299d64 964d7b5e 7c780c5a 0621f85f 76246570 1b2003af 2022eb96 c352fe0e 55a8acec e91a160f 5aee4793 6b034d7d bdc401a7 6281ff03 f095e536 cf86f39f a96a43a3 68176bdd f7692b0d 0510b0f6 1c6e542e 5bfffd6c b02cf9b4 38803b3f 1b5d8c58 e387240a 5d89569b 1503eac4 138c4eda 1aeca35c 4ecb6033 2a9f8489 29bca33d 532cb6ff a6adfbbc 8eb2d05c d7580360 bc54c514 d22c6ce0 9dfd0906 b761d630 45175ef6 627d28a7 10e7bbae 833e013f a1336b8c 5687c406 3941394b f99b4749 e80bbd5d d8ed02f9",
+    "chapters 9": "13e30861 39489883 c62c9cf0 1b7fa7e3 d71294eb 80c3bfa4 9a9a99b6 b7f35162 5d48b4a9 f63f93be f5cd55e3 7daab2fb 13827a4f 0c16cc04 8c856fbf 0663cd6f b39a7f7d 9c035401 e0288d5c 5c8e35c0 8004bb64 fe2ed645 45ecac89 4c23e2ef 7930de66 644d56c1 ae59412d 3361ce6e 5fab6537 3e4b9655 7fcfdd68 ab90d78b e5b34698 9ee42d30 6fc8360d 9be24026 e71488a5 158df0cf b118c507 e37b3115 e5c09a1e c6fb9853",
+    "chapters 10": "0aeff75f b2d48bc4 2d6040e8 b9544871 e2dd3d61 54cfb76c 6176f673 82ed816f 2a9af5be 91ef92b3 74c52492 ff3b86b3 4bc126d4 0eaaa830 4233fceb f51acf2b 4fec5152 5dc0437e 003ac90b 18cc368e 5730cfed 4a1f330a c972cf2d ea8b4085 c26357bf ca147694 eaa36682 e586bf82 e9fd5041 37d5ba65 067e32b6 3eb174f2 179fdca2 ca45a2f5 0526b540 e13623eb 7d79124f 3b55868f 683509a2 e13f28ae 4c8a1128 914c816a a3447b32 6cca30e8 fab03a4f 330b05f5 e0e442e4 b21f4045 c3de2c33 285b39fe 7c78d6be 54df19db a05c2703 de17e220 f1a26f21 eca31442",
+    "maps": "17d6bad8",
+    "stops": "20da3ef1 fc6373cb 8a92856c d78e80dc f07a5101 9925bd5f f2de53bc c216596c 6ea8ac96 e3dc0a76 91fe20ff 3759b52a fada6636 f65203f3 f292c326",
+    "glossary": "9afbd084 85ee4095 e907ade3 66fd1dfb 7dfbdeb0 0ec227ae 20579f0f 4dcfa495 b0acf1d9 653cf979 4fe64e9b 17aee760 64e1c63c 6482d2cd 862b7108 1716453d 2f8bb70f 421d8c8c 0a1882c5 b47e699c 1fdd1ab1 ed74d484 ceaf6b1e d3ab7220 544d1069 b22f0731 4e4cedeb fac1cc3d 2fe4fbe2 af041af6 9f2bc859 1591c17a cb8bbd6d 6cc4ecdb fdd69ea9 06d6f88d e52d3fb5 a56b71e3 7c02601c 6f1b23a4 7a1dcb80 b89d3bf2 074f5961 dc77c827 23bd7898 bbedc40f 2ab56499 bebbf784 e4e0fc25 4e918425 5b94bfb7 b5776b73",
+    "years": "3a9a0cbd ac5a2355 4992008d 9335ae10 54ec6226 267338c6 a5be1547 d91569a5 59260b15 6d986c03 6a135676 687f58a9 a09b0438 a70514d4 34962a90 64774c51 06863fd3 77fe8a42 e9804cc6 1fc50778 b90ab038 66f73bf5 bfe9874e cdfe5391 18f9fad6 85222214 0f569ccd 1d8a3547 e83e4845 e4b7936f 3405149c 80be612c 10b787f7 7f781c53 70a5e8e0",
+    "family": "e340cab5 a550c855 1010e017 955cbd94 e562dd4e 0b4e685c 9c62720c 2118aa45 2aeacbd7 b5b60792 51127ef6 c52703a4 f887f4d3 eacdd169 23dbe19b d7a10a5f e24a1eaf 7e6b7b92 f232ae39 3defe537 0f3da202 3928d4dd b2153c7c",
+    "afterword": "27fdd032 b8a0d66f 635115a5 fba29c77 93d49dff cf2b423c 550a3b1e 015f4c1d 9871deeb 7a684be2 547fe6ce 5a81e56c 96cef09c c0714d5c 4c92ee44 e1272c19 8f78ee5c 32b979fd 4f38b748",
+    "world": "f37291a8 69381f23 3a668c7a 11d0d8fd 7d516242 6876c173 9ff4bc2e d0ce096f",
+    "witness": "caebaa7b 86efb8a5 40e274f9 7e244ca3 c3f4a324 ade63a9e a3242d38 94b58d4e 82cba518 2761a54b fc35c672 e73f80bf",
+    "unknown": "2963194f 545f0456 48c5238c 755a60b7 e4c137c1 255872f2 e6b0a742 1190e6dc cecfaa1d 6d0b2e80 c1fbb46e a0f145b4 fdb6b22d 7a1827e8 72dda819 e5701c2a 0af2c5f5 a7407c62 c9b69b9d 4245412f a9becbc1",
+    "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e 6458d2a0 6fd73452 c31393a8 aede2b64 9fafb18f",
+    "sources": "a1e9da3a 34815a96 50a8cc79 6c438906 9e437245 c0e8a19c 2f160fd8 6baf0bf9 d4bde0d4 6676fd2e 29c66d35 0cc23a05 b4e0540a 3041ef90 919dfe21 28b0304d c58e08dd edbacf88 e301cf73 6631f4f2 6abe1b6c 068c50ab b5cb663a 7acb2448 2095966c 07266b38 efc52c68 ba09430d 7bd65125 a8a604d8 b669e66b 3a0fed2f b9b70427 54146069 f50cd155 7bced5ed edccc3a9 20e29d7c d5d31e7c d55df987 9a0574d5 c877ed73 6f9894f3 1db5c6bc 5a64ac22 892eafcd 551e2794 5b5ceaf0 4f26d64c 851981f2 32222236 34785aff 4862e8f7 bc95cbc0 36c31098 165c835b f62f8d1d 72c4246f 1a55de2b 9ce545ef 476066fa f9620cee 6ed13f4b 4cc3181a c1e6a76e b28b9be7 6c7c456b f1965efa 6c24476c 01aa5cd2 f9877274 72a40c22 c5856a16 9bab4248 fd1ddb36 e0ad4322 3fc56116 8aef50fd fb68f0fd 2ff0f0a3 92309cc5 31bff30c c3ebce45 887db927 c97a8268 cc124924 b5749322 c4748f03 921a39ef b845f059 e672d2bf 7e70c93f 1f822867 3102e0fd 27533c82 f92359c0 61663b31 bc4698c5 91ab2432 8e159c2e 91eb04cb c5d6dced d55df987 4bcba9dc 73fb669b 612ff150 324294d6 690ce08d 61530f8e 4dbc4175 90c3eead af35681c d55ba4da 4eac230b 44cf2bed fe6fd382 cdfb9612 b58c8b5d 18a5c783 0619caa0 76c52122 a7965a5b 92deb35c e562195d 07f77fd9 ba89f929 9da7281c 695bf645 07c9e0b1 95e8bc45 1c28b35f 22278df8 2b7a35a3 3f061a2a d6552c16 8ef9b0e4 07232b30 bbf4afac 17e7b94b 6fd137cf ebb4f4e1 8e3168a3 17b8190d 4701e82b deeb4cfd b7782204 a60ee1bf afb66a39 808b473d f88cf0db b25181f9 dd9351de db8871c9 f52920e0 7e941e56 4e71879f d47b1e93 90a76ec4 e14fd110 5225524d 18f322c0 6fda4855 3b0064eb 097cff85 ae91c4ec 9eefe165 5ea7acf7 8a418c91 2886f776 ad66d90c 923a0c1b 9d55bc76 ddb84ed3 55d0d70a 7f3607d1 375cc254 1fccf6a6 38a10375 c6d07261 68b759cf a1ef1885 36689177 d8a46301 21b4985f 52ce4138 1d5c29e7 f28c05ef 86b6abd2 e06f8068 08e5f555 8c4a0e14 f3a358b0 ac2f0218 5ff93386 8966753f f17e1cb3 94786e7b 8f905389 1dc3d24a 72301e33 0fe977f5 9990dba3 41e7b956 ec2376c8 c695539b 754153db 9790f407 14c65586 8df2b78d 77dc898b 2efb9044 22886227 ca6d0096 462dfdcf 5e731287 745d2aa0 e2e80972 09171202 3deadfc5 deeb4cfd c962eaa4 c49a0f37 45e812d7 396a6592 2062401c c71e1ed6 e174012c a6e159a1 e03f96aa 31bfe409 8fc350ad f8ffd4bd d0c6e8e4 ac34d866 c564c056 33b07ea3 2d7b04e6 926228c3 b5725042 5902a7ca 754e4165 bdde58c8 fe445b17 d032e71d 2d807e3d ac2031cc 8cf207c4 e81cfadf d69644b0 15d7b827 29ad6e1f",
+    "pictures": "e8ef5f58 bff0aff1 1a102571 49cc6103 ad75f8fa 87595db7 706df0b3 485e2f8e 970e5388 ac7a9532 4f45ad79 61324b17 3046fec6 5298e495 9b75dc3e be150d67 9d76a42e d955ff31 82941891 9f23f67b 69d45502 eb7d3b1e a3a8547a ed1967eb 7a01452d 3ee64333 c6c3fd1c 268609bb 3d555b16 367ffb8e 5df87e60",
+    "visit": "00928414 271d4aaf b4d8b967 46b053ff fbe85d08 ee1d4ee5 c0fb70d2 ccf0097a 35b7ebe3 1f096049 844ff3c5 b7f45eda bb2be4ba 529dd3c3 8c531332 6a9beada",
+    "sentence": "75d36cb8",
+    "attribution": "30ac9178",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 344efb01 3a9566e0 aff87109 a3b6d954 f4e0c921 ddbe5164 21c4834d 39ff7def 93c57486 392d5822 83a8c3d4 73b910e2 5b2d312c f053b35b 48e51017 918824e7 7ceec9b0 281701c5 b0569bfc db0211a5 9a1e8762 c2e2691f d5ee0024 73efb707 95a774fe 408e1cc0 541a1a5e 9ae6701c cddef279 b78784ff a81ebec9 7ee83c12 75aaae97 4f2cded6 2dd167c8 59f30d25 903b0842 b1f9a41c 038c3026 7b6fe8fa 3fb55143 4cc50189 16cbe612 1340a6c4 5703b61e e17c860b 7f2d01e6 019cf0b9 1adda279 815c93d8"
+  }
+}
