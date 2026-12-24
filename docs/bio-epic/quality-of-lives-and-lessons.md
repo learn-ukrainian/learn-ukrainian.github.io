@@ -20,11 +20,15 @@ Each release adds one row. A fault is counted once, even when the page repeats i
 | 2026-12-24 | 10 history lessons | Gemini 4 Neon | 2,764 | 116 | 114 | 4.1 | 1 of 248 |
 | 2026-12-24 | 8 first lives, Danylo to Amelina | Gemini 4 Neon | 3,408 | 36 | 22 opened, all held | at most 1.1 | not sampled |
 | 2026-12-24 | 4 lives of the first Cossack age | Gemini 4 Neon | 1,964 | 76 | 74 | 3.8 | not sampled |
+| 2026-12-24 | 3 lives of the second Cossack age | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 3,003 | 180 | 124 | 4.1 | not sampled |
 | **2027-01-21, next measurement** | The pages published after 2026-12-24 | both models | | | | | owner: `claude-cto` |
 
 **Named** is the checker's list. **Held** means that whoever corrected the page opened the source and
 agreed. These faults are corrected, except in the eight first lives: those are accepted texts, so their
 faults went to the CTO as a list. The faults of the four lives of the first Cossack age come from `#14414`.
+The three lives of the second Cossack age (`#14459`) had already been corrected from a first list when both models
+read them whole. Sol named 105 of the 124 sentences corrected after that, Neon 51, both of them 32. Most are small:
+a wrong page or link, or a word that says a little more than its source.
 Of the 448 faults named on the 23 sampled pages, 246 said more than the source, 102 were wrong and 100 were
 wrong references.
 
