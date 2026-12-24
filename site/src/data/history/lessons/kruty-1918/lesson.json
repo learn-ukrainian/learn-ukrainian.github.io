@@ -2,7 +2,7 @@
   "published": true,
   "approved": {
     "page": "plans/history-drafts/kruty-1918/render/draft.html",
-    "sha256": "25f0131e91e03a667c0295fedd089bd8f6654116b98365ed62db59e33d4db316"
+    "sha256": "2969f35bc4f3900b7e1bcb9751a42292d00c1cef74c4af5a910697a636b0c0e1"
   },
   "year": 1918,
   "era": "quiet",
@@ -1146,14 +1146,14 @@
           "body": [
             {
               "type": "text",
-              "html": "На Аскольдовій могилі поет Валеріан Поліщук бачив двох людей у селянських <a class=\"word\" href=\"#w-svytka\">свитках</a>. Вони плакали за дітьми. На простій стрічці хтось написав хімічним олівцем: «Милому моєму Грицеві від його Олесі». А Микита Григоріїв запам’ятав напис на одній скромній труні: «Кость Світенко. Студент медицини». У газетному списку Костя немає."
+              "html": "На Аскольдовій могилі поет Валеріан Поліщук бачив двох людей у селянських <a class=\"word\" href=\"#w-svytka\">свитках</a>. Вони плакали за дітьми. На простій стрічці хтось написав хімічним олівцем: «Милому моєму Грицеві від його Олесі». А Никифор Григоріїв запам’ятав напис на одній скромній труні: «Кость Світенко. Студент медицини». У газетному списку Костя немає."
             }
           ],
           "notes": [
             {
               "id": "n41",
               "n": "41",
-              "html": "<a href=\"https://web.archive.org/web/20160203215327id_/http://www.memory.gov.ua/sites/default/files/userupload/kruty_zbirnyk_2013.pdf#page=64\">Валеріан Поліщук, 1918; Збірник 2013, с. 63–64</a>; <a href=\"https://web.archive.org/web/20160203215327id_/http://www.memory.gov.ua/sites/default/files/userupload/kruty_zbirnyk_2013.pdf#page=86\">Микита Григоріїв, с. 85</a>"
+              "html": "<a href=\"https://web.archive.org/web/20160203215327id_/http://www.memory.gov.ua/sites/default/files/userupload/kruty_zbirnyk_2013.pdf#page=64\">Валеріан Поліщук, 1918; Збірник 2013, с. 63–64</a>; <a href=\"https://web.archive.org/web/20160203215327id_/http://www.memory.gov.ua/sites/default/files/userupload/kruty_zbirnyk_2013.pdf#page=86\">Никифор Григоріїв, с. 85</a>"
             }
           ]
         }
@@ -1276,8 +1276,8 @@
           "type": "row",
           "id": "p47",
           "at": {
-            "stop": "1",
-            "label": "Гімназія після похорону"
+            "stop": "5",
+            "label": "Станція Крути"
           },
           "body": [
             {
@@ -1309,8 +1309,8 @@
           "type": "row",
           "id": "p48",
           "at": {
-            "stop": "1",
-            "label": "Гімназія після похорону"
+            "stop": "5",
+            "label": "Станція Крути"
           },
           "body": [
             {
