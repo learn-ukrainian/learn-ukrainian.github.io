@@ -432,6 +432,7 @@ describe("WordAtlasClientShell React mount", () => {
     // catalog, or the page downloads the whole search index to resolve a few links.
     // The catalog files are held until the article has rendered without them.
     const requested: string[] = [];
+    let landingCache: RequestCache | undefined;
     let releaseSearch!: () => void;
     const searchHeld = new Promise<void>((resolveHeld) => {
       releaseSearch = resolveHeld;
@@ -439,6 +440,7 @@ describe("WordAtlasClientShell React mount", () => {
     const baseFetch = fixtureFetchImpl();
     const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
       requested.push(String(input));
+      if (String(input).includes("landing-search")) landingCache = init?.cache;
       if (/\/search\/|landing-search/.test(String(input))) await searchHeld;
       return baseFetch(input, init);
     }) as typeof fetch;
@@ -466,6 +468,8 @@ describe("WordAtlasClientShell React mount", () => {
     await waitFor(() => {
       expect(requested).toContain("/lexicon/landing-search.json");
     });
+    // A copy cached before a publish would silently drop links to new words.
+    expect(landingCache).toBe("no-cache");
     releaseSearch();
     await linkCatalogSettled();
     expect(view.container.querySelector("[data-atlas-typeahead]")).toBeNull();

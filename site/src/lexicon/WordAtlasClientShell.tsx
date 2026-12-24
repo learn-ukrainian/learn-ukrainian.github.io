@@ -302,8 +302,10 @@ export default function WordAtlasClientShell({
         const keys = atlasLinkLookupKeys(next.record, linkCatalogOverlay);
         // Most words link to no other word, so they need no catalog.
         if (!keys.length && !rawPartnerSlug) return buildAtlasLinkCatalogFromLandingRows([], []);
+        // The list has a fixed URL, so a cached copy can predate a publish and miss a link target.
+        const fetchCurrent = createBrowserAtlasFetch((input) => (fetchImpl ?? fetch)(input, { cache: "no-cache" }));
         const [rows, aliases] = await Promise.all([
-          createBrowserAtlasFetch(fetchImpl)(absoluteSitePath("/lexicon/landing-search.json", resolvedBase)),
+          fetchCurrent(absoluteSitePath("/lexicon/landing-search.json", resolvedBase)),
           source.getAliasRows(keys, { expectedVersion: next.manifestVersion }),
         ]);
         return buildAtlasLinkCatalogFromLandingRows(

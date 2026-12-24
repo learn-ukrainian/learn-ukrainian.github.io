@@ -1,6 +1,5 @@
-import { gzipSync } from 'node:zlib';
 import { AxeBuilder } from '@axe-core/playwright';
-import type { Response } from '@playwright/test';
+import type { Request } from '@playwright/test';
 import { expect, test } from './support/hardened-browser.mjs';
 
 // The accepted public denominator. These are real routes, never fixture replacements.
@@ -204,22 +203,20 @@ test.describe('thin entry', () => {
 test.describe('download limit', () => {
   for (const [slug] of entries) {
     test(`${slug} stays under 1.5 MB and 60 requests`, async ({ page }) => {
-      const responses: Response[] = [];
-      page.on('response', (response) => responses.push(response));
+      const requests: Request[] = [];
+      page.on('request', (request) => requests.push(request));
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(`/lexicon/${encodeURIComponent(slug)}/`);
       await expect(page.locator('[data-word-atlas]')).toBeVisible();
       await expect(page.locator('[data-atlas-link-catalog="loading"], [data-atlas-link-catalog="unavailable"]')).toHaveCount(0);
       await page.waitForLoadState('networkidle');
-      // Pages serves text gzipped; the preview server does not, so compress it here.
-      const sizes = await Promise.all(responses.map(async (response) => {
-        const body = await response.body().catch(() => Buffer.alloc(0));
-        return /\.(?:gz|woff2|png|jpe?g|webp|mp3)$/.test(new URL(response.url()).pathname)
-          ? body.length : gzipSync(body).length;
-      }));
-      const largest = responses.map((response, i) => `${sizes[i]} ${decodeURIComponent(response.url())}`)
+      expect(requests.length, 'requests').toBeLessThan(60);
+      // A failed request has no size, so it must not pass as zero bytes.
+      expect(requests.filter((request) => request.failure()).map((request) => request.url()), 'failed requests').toEqual([]);
+      // Bytes as transferred, not as decoded.
+      const sizes = await Promise.all(requests.map(async (request) => (await request.sizes()).responseBodySize));
+      const largest = requests.map((request, i) => `${sizes[i]} ${decodeURIComponent(request.url())}`)
         .sort((a, b) => parseInt(b) - parseInt(a)).slice(0, 5).join('\n');
-      expect(responses.length, 'requests').toBeLessThan(60);
       expect(sizes.reduce((sum, size) => sum + size, 0), largest).toBeLessThan(1_500_000);
     });
   }
