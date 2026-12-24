@@ -35,7 +35,8 @@ The first papers also described some of these ideas in a shorter form. The later
 ## Where each folder comes from
 
 The files were saved from closed drafts. The papers have new links, because the files moved. Everything else is unchanged,
-apart from two notes in the `README.md` of `text-xray` and `kubesim` and the old folder names in commands.
+apart from two notes in the `README.md` of `text-xray` and `kubesim`, the old folder names in commands, and one
+command in `sophia-walls`.
 GitHub keeps every commit named here.
 
 | Folder | Draft | Commit | Left out |
