@@ -250,7 +250,7 @@
 
 [^16]: Воєвода — [Encyclopedia of Ukraine](https://www.encyclopediaofukraine.com/pages%5CO%5CS%5COstrozkyKostiantynVasyl.htm). Гальшка — [Тесленко, с. 533](https://heritage.oa.edu.ua/assets/files/teslenko_smert_i_pohreb_halshky.pdf#page=1): «Штурм обителі людьми короля закінчився передачею Гальшки Іллівни в руки „законного“ чоловіка (1560)». Лапки навколо слова «законного» — його.
 
-[^17]: Рівні права — [Encyclopedia of Ukraine](https://www.encyclopediaofukraine.com/pages%5CO%5CS%5COstrozkyKostiantynVasyl.htm). Присяга Короні 24 травня за Волинь і 6 червня за Київщину — [Кемпа, с. 196](https://wydawnictwo.umk.pl/upload/files/OPEN%20ACCESS/Konstanty%20Wasyl%20Ostrogski%20popr..pdf#page=196). «лише під загрозою втрати власних маєтків змушений був підписати акт про приєднання Волині, а як київський воєвода – Київщини до Польщі»: [Енциклопедія Острозької академії, ч. 2, с. 297](https://www.oa.edu.ua/doc/enc/Encyklopediya_2.pdf#page=69). «Острозький тільки маркує опозицію»: [Грушевський, т. VI, розд. V](http://litopys.org.ua/hrushrus/iur60508.htm).
+[^17]: Рівні права — [Encyclopedia of Ukraine](https://www.encyclopediaofukraine.com/pages%5CO%5CS%5COstrozkyKostiantynVasyl.htm). Присяга Короні 24 травня за Волинь і 6 червня за Київщину — [Кемпа, с. 196](https://wydawnictwo.umk.pl/upload/files/OPEN%20ACCESS/Konstanty%20Wasyl%20Ostrogski%20popr..pdf#page=196), [с. 198](https://wydawnictwo.umk.pl/upload/files/OPEN%20ACCESS/Konstanty%20Wasyl%20Ostrogski%20popr..pdf#page=198). «лише під загрозою втрати власних маєтків змушений був підписати акт про приєднання Волині, а як київський воєвода – Київщини до Польщі»: [Енциклопедія Острозької академії, ч. 2, с. 297](https://www.oa.edu.ua/doc/enc/Encyklopediya_2.pdf#page=69). «Острозький тільки маркує опозицію»: [Грушевський, т. VI, розд. V](http://litopys.org.ua/hrushrus/iur60508.htm).
 
 [^18]: Напад — абзац 3, весілля — абзац 12.
 
@@ -266,7 +266,7 @@
 
 [^24]: [Тесленко, с. 533](https://heritage.oa.edu.ua/assets/files/teslenko_smert_i_pohreb_halshky.pdf#page=1); [«Клієнтела…», с. 145](https://heritage.oa.edu.ua/assets/files/teslenko_clientela_VKO.pdf#page=2): «став найбільшим землевласником Речі Посполитої»; [«Хто є хто…», с. 119](https://heritage.oa.edu.ua/assets/files/teslenko_khto_ye_khto.pdf#page=1). Річ Посполита — спільна держава Польщі й Литви.
 
-[^25]: [Заповіт, с. 110–111](https://heritage.oa.edu.ua/assets/files/demchenko_OD1.pdf#page=1). Про копи — [Атаманенко, с. 25](https://heritage.oa.edu.ua/assets/files/atamanenko_materialne_zabezpechennya_akademii.pdf#page=2), і [Мицько, с. 14](https://heritage.oa.edu.ua/assets/files/myts%27ko_akademia.pdf#page=2). Чому вони читають інакше, там не пояснено. Гроші записано «на шпитал и акадємию» і «на манастыр» Святого Спаса недалеко від Луцька, на селі Дорогині.
+[^25]: [Заповіт, с. 110–111](https://heritage.oa.edu.ua/assets/files/demchenko_OD1.pdf#page=1). Про копи — [Атаманенко, с. 25](https://heritage.oa.edu.ua/assets/files/atamanenko_materialne_zabezpechennya_akademii.pdf#page=2), і [Мицько, с. 14](https://heritage.oa.edu.ua/assets/files/myts%27ko_akademia.pdf#page=2). Чому вони читають інакше, там не пояснено. Гроші записано «на шпитал и акадємию» і «на манастыръ» Святого Спаса недалеко від Луцька, на селі Дорогині.
 
 [^26]: [Тесленко, с. 542–543](https://heritage.oa.edu.ua/assets/files/teslenko_smert_i_pohreb_halshky.pdf#page=10); [там само, с. 538–539](https://heritage.oa.edu.ua/assets/files/teslenko_smert_i_pohreb_halshky.pdf#page=6). Поховали її, за його підрахунком, 21 або 22 грудня 1582 року. На спадщину було кілька охочих, а оригінал заповіту, як він вважає, невдовзі зник.
 
@@ -360,7 +360,7 @@
 
 [^71]: [Грушевський, т. V, розд. VII](http://litopys.org.ua/hrushrus/iur50705.htm): «ставши на підвисшенню з хрестом в одній руцї й евангелиєм в другій». Ідеться про митрополита й п’ятьох владик.
 
-[^72]: [Тимошенко, с. 120–121](https://heritage.oa.edu.ua/assets/files/tymoshenko_VKO_i_uniya.pdf#page=16). Послам погрожувати було чим: тридцять тисяч злотих кари. Лист підписали три біскупи й троє королівських послів. Літопис писав православний, лист — католики, і кожен мав свою причину.
+[^72]: [Тимошенко, с. 120–121](https://heritage.oa.edu.ua/assets/files/tymoshenko_VKO_i_uniya.pdf#page=16). Послам погрожувати було чим: тридцять тисяч злотих кари. Лист підписали три біскупи й троє королівських послів. Лист писали католики.
 
 [^73]: [Грушевський, т. VI, розд. V](http://litopys.org.ua/hrushrus/iur60508.htm); [Тимошенко, с. 122–123](https://heritage.oa.edu.ua/assets/files/tymoshenko_VKO_i_uniya.pdf#page=18). Православна [«Пересторога»](http://litopys.org.ua/suspil/sus34.htm) каже, що ченця «заморили»; Тимошенко про насильство не пише.
 
