@@ -14,24 +14,26 @@ Run the commands from `site/`. `<page>` is `bio/<slug>` or `hist/<slug>`.
 2. **Give it to two models from different companies.** Neither wrote the page, and neither sees the
    other's answer. Each needs web access and the source collection of the page. One model alone passes
    over about a quarter of the faults.
-3. **Record both answers** before you change the text:
-   `npm run source:record -- <page> --answer answer.jsonl --checker "Gemini 4 Neon (Google)" --wrote "GPT-6.3 Astra (OpenAI)"`.
+3. **Record both answers** before you change the text; both must have read the same text:
+   `npm run source:record -- <page> --answer answer.jsonl --checker "Gemini 4 Neon" --wrote "GPT-6.3 Astra"`.
    Repeat `--wrote` for everyone who wrote or edited sentences of the page.
 4. **Settle every fault.** Open the passage yourself first: up to one finding in four is mistaken.
    - The checker is right: correct the sentence, and the same fact in every other place (story, note, card,
      timeline, map, family, exercises, news).
-   - The checker is mistaken: `npm run source:record -- <page> --keep <id>="what the source says"`.
+   - The checker is mistaken: `npm run source:record -- <page> --keep <fault>="what the source says"`.
+     Every fault has its own number, sentence and check, like `1a2b3c4d/2`.
 5. **Have the corrected sentences compared.** `source:order` now prints only those; one checker who did not
    write the correction is enough. Record the answer in the same way. A corrected fault settles itself.
 6. When the command answers `may be public`, set `published` and commit the record with the page.
 
-If the text did change before you recorded an answer, name the commit that the checker read: `--at <commit>`.
+If the text did change before you recorded an answer, name the commit that both checkers read: `--at <commit>`.
 
 ## When you change a sentence on a public page
 
 CI names the sentences. Only they need comparing: steps 1, 3 and 5 with one checker. A picture size, a position on a
 map, a stress mark or the order of paragraphs needs nothing. Another date in the timeline asks for its
-whole row, and another address of a source for the sentence that links to it.
+whole row, another address of a source for the sentence that links to it, and other opening words of a paragraph
+for its note too, because a note is compared together with the passage that it supports.
 
 `npm run source:status` shows what is open on all public pages.
 

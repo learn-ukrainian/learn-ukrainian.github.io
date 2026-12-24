@@ -10,6 +10,7 @@ import {
   addCheck,
   loadPage,
   loadRecord,
+  modelName,
   order,
   problems,
   publicPages,
@@ -49,9 +50,20 @@ const page = {
           evidence:
             '<strong>1. <a href="https://example.org/a#1">Лист короля, с. 190</a>.</strong>',
         },
+        {
+          n: 2,
+          text: ['Хан чекав на лівому березі річки три дні.'],
+          evidence: '<strong>2. <a href="https://example.org/b">Черкас, с. 57</a>.</strong>',
+        },
+        { n: 3, text: ['Відповіді він не дочекався.'], evidenceRefs: ['4'] },
       ],
     },
   ],
+  sources: [
+    { id: 'ev1', title: 'Примітки', body: ['<p id="e4"><strong>4. Хроніка.</strong></p>'] },
+  ],
+  stops: [{ paragraph: 1, pin: 0, town: 'Канів', date: '1527', map: 0, approx: false }],
+  views: [{ name: 'all', label: 'Уся карта', box: [0, 0, 9, 9] }],
   years: [{ paragraph: 1, date: '1528', event: 'Гонець у Черкасах.', link: 'Поводи ↗' }],
   maps: ['<svg viewBox="0 0 9 9"><path d="M1,1"/><text x="1">Черкаси</text></svg>'],
   pictures: [{ file: 'karta', width: 640, height: 320, alt: 'Карта', caption: 'Мапа 1549 року' }],
@@ -61,12 +73,12 @@ const changed = (from: string, to: string) => {
   expect(text).toContain(from);
   return JSON.parse(text.replace(from, to));
 };
-const sol = 'GPT-6.2 Sol (OpenAI)';
-const neon = 'Gemini 4 Neon (Google)';
-const opus = 'Claude Opus 5.6 (Anthropic)';
+const sol = 'gpt-6-2-sol';
+const neon = 'gemini-4-neon';
+const opus = 'claude-opus-5-6';
 const ok = { verdict: 'ok', source: 'Лист короля, с. 190', words: 'поводы коня своего' };
 const all = (verdicts: Record<string, object> = {}) =>
-  readerText(page).map(({ id }) => ({ id, ...(verdicts[id] ?? ok) }));
+  [...new Set(readerText(page).map(({ id }) => id))].map((id) => ({ id, ...(verdicts[id] ?? ok) }));
 const check = (record: object | undefined, checker: string, more = {}) =>
   addCheck(record, { page, answers: all(), checker, wrote: [opus], date: '2026-12-24', ...more });
 const compared = check(check(undefined, sol), neon);
@@ -84,6 +96,10 @@ describe('the record', () => {
     ['example.org/a', 'example.org/b', 'example.org/b'],
     ['"date":"1528"', '"date":"1529"', '1529: Гонець у Черкасах.'],
     ['>Черкаси<', '>Канів<', 'Канів'],
+    ['Поводи ↗', 'Черкаси ↗', 'Черкаси'],
+    ['Уся карта', 'Крим', 'Крим'],
+    ['"approx":false', '"approx":true', 'Місце приблизне'],
+    ['"evidenceRefs":["4"]', '"evidenceRefs":["5"]', 'Відповіді він не дочекався'],
   ])('asks again for the one sentence with %s → %s', (from, to, text) => {
     const [found, ...others] = problems('bio/x', changed(from, to), compared);
     expect(others).toEqual([]);
@@ -96,9 +112,64 @@ describe('the record', () => {
     ['M1,1', 'M2,2'],
     ['гонець', 'гоне\u0301ць'],
     ['"n":1', '"n":2'],
-    ['<strong>1. ', '<strong>2. '],
+    ['<strong>1. ', '<strong>7. '],
+    ['"box":[0,0', '"box":[1,1'],
   ])('asks for nothing after %s → %s', (from, to) => {
     expect(problems('bio/x', changed(from, to), compared)).toEqual([]);
+  });
+
+  it('asks for nothing when notes and paragraphs only get other numbers', () => {
+    const text = JSON.stringify(page).replace('"evidenceRefs":["4"]', '"evidenceRefs":["5"]');
+    const moved = JSON.parse(text.replace('id=\\"e4\\"><strong>4.', 'id=\\"e5\\"><strong>5.'));
+    expect(JSON.stringify(moved)).toContain('<strong>5. Хроніка');
+    expect(problems('bio/x', moved, compared)).toEqual([]);
+  });
+
+  it('asks again for two notes that changed places', () => {
+    const moved = structuredClone(page) as typeof page;
+    const [one, two] = moved.chapters[0].paragraphs;
+    [one.evidence, two.evidence] = [two.evidence, one.evidence];
+    expect(problems('bio/x', moved, compared).join()).toContain('2 sentence(s)');
+  });
+
+  it('does not count readings of two different texts as two readings of the page', () => {
+    const later = changed('восени', 'взимку');
+    const answers = [...new Set(readerText(later).map(({ id }) => id))].map((id) => ({
+      id,
+      ...ok,
+    }));
+    const mixed = check(check(undefined, sol, { page: later, checkedPage: page }), neon, {
+      page: later,
+      answers,
+    });
+    expect(problems('bio/x', later, mixed).join()).toContain('the same text');
+  });
+
+  it('knows one model by all its names, and the time of publication in any zone', () => {
+    expect(['Claude Opus 5.6', 'claude-opus-5-6'].map(modelName)).toEqual([opus, opus]);
+    expect(['Gemini 4 Neon', 'gemini-4-neon-high'].map(modelName)).toEqual([neon, neon]);
+    expect(() => modelName('Opus')).toThrow('Name the model');
+    const once = check(undefined, sol);
+    const at = (published: string) =>
+      problems('bio/x', { ...page, whats_new: { published } }, once).length;
+    // The words of this announcement are not on the page: only the number of readers differs.
+    expect(at('2026-12-24T09:00:00+02:00')).toBe(0);
+    expect(at('2026-12-24T06:30:00-01:00')).toBe(1);
+  });
+
+  it('settles each fault on its own', () => {
+    const { id } = readerText(page)[0];
+    const named = (verdict: string) => ({
+      answers: all({ [id]: { ...ok, verdict, why: verdict } }),
+    });
+    const both = check(check(undefined, sol, named('reference')), neon, named('wrong'));
+    const one = check(both, sol, { answers: [], keep: { [`${id}/1`]: 'сторінка правильна' } });
+    expect(problems('bio/x', page, one).join()).toContain(`[${id}/2] wrong`);
+    expect(() => check(both, sol, { answers: [], keep: { [id]: 'усе гаразд' } })).toThrow(
+      'No open',
+    );
+    const two = check(one, sol, { answers: [], keep: { [`${id}/2`]: 'лист каже це' } });
+    expect(problems('bio/x', page, two)).toEqual([]);
   });
 
   it('keeps a page closed until a named fault is corrected or answered', () => {
@@ -106,7 +177,7 @@ describe('the record', () => {
     const fault = { ...ok, verdict: 'wrong', why: 'У листі зима' };
     const open = check(compared, sol, { answers: all({ [id]: fault }) });
     expect(problems('bio/x', page, open).join()).toContain('not settled');
-    const kept = check(open, sol, { answers: [], keep: { [id]: 'У листі осінь' } });
+    const kept = check(open, sol, { answers: [], keep: { [`${id}/3`]: 'У листі осінь' } });
     expect(problems('bio/x', page, kept)).toEqual([]);
 
     const corrected = changed('восени', 'взимку');
