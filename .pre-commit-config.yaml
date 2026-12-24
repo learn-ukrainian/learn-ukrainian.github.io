@@ -323,7 +323,7 @@ repos:
         pass_filenames: true
         stages: [pre-commit]
 
-      # Same two checks as scripts/ci/checks.sh (#14256). Staged Python is checked;
+      # Same three checks as scripts/ci/checks.sh (#14256). Staged Python is checked;
       # staging only the baseline rechecks the whole tree.
       - id: bug-rule-ratchet
         name: bug-oriented lint rules (no new sites)
@@ -331,6 +331,17 @@ repos:
         language: system
         require_serial: true
         files: ^(?:scripts|tests|agents_extensions)/.*\.py$|^scripts/audit/bug_rule_baseline\.json$
+        stages: [pre-commit]
+
+      # The machinery command takes no file list: every test is read.
+      - id: test-dates
+        name: fixed dates in test time windows
+        entry: >-
+          bash scripts/pre_commit/project_python.sh -P -m lu_machinery.lint.lint_test_dates
+          --root . --baseline scripts/audit/test_dates_baseline.json
+        language: system
+        pass_filenames: false
+        files: ^tests/.*\.py$|^scripts/audit/test_dates_baseline\.json$
         stages: [pre-commit]
 
       # Without root `npm ci` there is no ESLint; the Checks job still runs it.

@@ -40,8 +40,10 @@ finish_beside() {
   return "$status"
 }
 
-# Bug-oriented rules and unused JS/TS code (docs/runbooks/ci-gate.md).
+# Bug-oriented rules, fixed dates in tests, unused JS/TS code (docs/runbooks/ci-gate.md).
 check_beside "Bug-rule ratchet" .venv/bin/python scripts/audit/bug_rule_ratchet.py
+check_beside "Fixed dates in tests" .venv/bin/python -m lu_machinery.lint.lint_test_dates \
+  --root . --baseline scripts/audit/test_dates_baseline.json
 eslint_bug_rules() {
   local counts=scripts/ci/eslint-suppressions.json landed old
   node_modules/.bin/eslint -c scripts/ci/eslint-bug-rules.mjs --suppressions-location "$counts" \

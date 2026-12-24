@@ -142,19 +142,22 @@ see [`secret-scanning.md`](secret-scanning.md).
 
 ## Bug-rule ratchets
 
-Two checks fail on a **new** site only. Old sites are frozen in a baseline that may only shrink.
+Three checks fail on a **new** site only. Old sites are frozen in a baseline that may only shrink.
 
 | Check | Rules | Baseline |
 | --- | --- | --- |
 | `scripts/audit/bug_rule_ratchet.py` | `RULES` in that file, each with the defect it would have caught | `scripts/audit/bug_rule_baseline.json` |
+| `python -m lu_machinery.lint.lint_test_dates` | a fixed date in a time-window argument of a test | `scripts/audit/test_dates_baseline.json` |
 | `scripts/ci/eslint-bug-rules.mjs` | unused variables in JS and TS | `scripts/ci/eslint-suppressions.json` |
 
-- **A new site:** fix it. If the code is right, say why on the line: `# noqa: BLE001 - <reason>` or
-  `// eslint-disable-next-line <rule> -- <reason>`. `LU001` has no such comment.
+- **A new site:** fix it. If the code is right, say why on the line: `# noqa: BLE001 - <reason>`,
+  `# allow-fixed-date: <reason>` or `// eslint-disable-next-line <rule> -- <reason>`. `LU001` has no such comment.
 - **A stale row**, after you fixed or deleted an old site: prune it and commit the smaller baseline.
 
   ```bash
   .venv/bin/python scripts/audit/bug_rule_ratchet.py --write-baseline
+  .venv/bin/python -m lu_machinery.lint.lint_test_dates --root . \
+    --baseline scripts/audit/test_dates_baseline.json --write-baseline
   node_modules/.bin/eslint -c scripts/ci/eslint-bug-rules.mjs --prune-suppressions \
     --suppressions-location scripts/ci/eslint-suppressions.json site packages scripts pocketbase tests
   ```
@@ -175,7 +178,7 @@ that chose *which* tests or checks a change ran is gone.
 | Credential-free checkout (`persist-credentials: false`) | every checkout | every checkout (tested) |
 | SHA-pinned actions | every `uses:` | every `uses:` (tested; actionlint + zizmor) |
 | Ruff lint (`ruff check` of the machinery package plus scripts/, tests/, agents_extensions/ and dashboards/; see `scripts/ci/checks.sh`) | Fast checks, not docs-only | checks.sh, every run. `ruff format --check` stays off (~2,050 files differ). |
-| Bug-oriented rules, unused JS/TS code ([below](#bug-rule-ratchets)) | none | checks.sh, every run, beside the other checks; also pre-commit |
+| Bug-oriented rules, fixed dates in tests, unused JS/TS code ([below](#bug-rule-ratchets)) | none | checks.sh, every run, beside the other checks; also pre-commit |
 | Strict v2 plan validation | Fast checks | checks.sh (same PR path scoping) |
 | Arc landing drift (`build_arc_landing a1 --check`) | Fast checks | checks.sh |
 | Word Atlas sense-lint ratchet | Contracts | checks.sh |
