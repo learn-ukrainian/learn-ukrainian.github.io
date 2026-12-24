@@ -1,18 +1,13 @@
 /**
  * The scenes of lesson 1. The street on the cover is drawn here: it stands in the page as SVG and takes its
  * colours from `--art-*` in trail-post/lesson/art.css, so one drawing serves day and night. The other three are
- * prints from trail-post/art/scenes, each with a day and a night file, unchanged from the artist.
+ * prints from the register in trail-post/art, each with a day and a night file, unchanged from the artist.
  *
  * Source notes. All drawings are original work for Learn Ukrainian. The prints: GPT-6.3 Astra in OpenAI Codex,
  * “Trail Post A1 group prints”, revision 1, 14 December 2026. Museum records gave the object, place and technique;
  * no museum photograph was copied or traced. The page's credits name the objects.
  */
-import birdsDay from '../../../../trail-post/art/scenes/bird-whistles-day.svg?url';
-import birdsNight from '../../../../trail-post/art/scenes/bird-whistles-night.svg?url';
-import shelfDay from '../../../../trail-post/art/scenes/ram-and-schoolbooks-day.svg?url';
-import shelfNight from '../../../../trail-post/art/scenes/ram-and-schoolbooks-night.svg?url';
-import readerDay from '../../../../trail-post/art/scenes/reader-and-cat-day.svg?url';
-import readerNight from '../../../../trail-post/art/scenes/reader-and-cat-night.svg?url';
+import { scene, type SceneId } from '../../../../trail-post/art/scenes';
 import type { DrawnScene, PrintScene } from '../../../../trail-post/lesson/lesson';
 
 const c = (name: string) => `var(--art-${name})`;
@@ -122,18 +117,27 @@ export const street: DrawnScene = {
   ].join(''),
 };
 
+/** A print from the art register, with the words this lesson gives a screen reader. */
+const print = (id: SceneId, day: string, night: string): PrintScene => {
+  const files = scene(id);
+  return { day: { src: files.day.src, alt: day }, night: { src: files.night.src, alt: night } };
+};
+
 /** Two clay bird whistles, one calls and the other answers. After Yurii Iliuk, Kosiv, 1995 · Ivan Honchar Museum KN-7716. */
-export const birds: PrintScene = {
-  day: { src: birdsDay, alt: 'Two flowered clay bird whistles face each other on a cherry branch in the sun. One of them is calling.' },
-  night: { src: birdsNight, alt: 'Two flowered clay bird whistles face each other on a cherry branch under a crescent moon. One of them has closed its eye.' },
-};
+export const birds = print(
+  'bird-whistles',
+  'Two flowered clay bird whistles face each other on a cherry branch in the sun. One of them is calling.',
+  'Two flowered clay bird whistles face each other on a cherry branch under a crescent moon. One of them has closed its eye.',
+);
 /** A ram-shaped planter and schoolbooks. After a vessel from Pistyn, first half of the 20th century · KN-2441. */
-export const shelf: PrintScene = {
-  day: { src: shelfDay, alt: 'A flowered ceramic ram holds three red tulips beside a stack of books and two blue notebooks.' },
-  night: { src: shelfNight, alt: 'Moonlight falls on two blue notebooks, a stack of books and a flowered ceramic ram with three red tulips.' },
-};
+export const shelf = print(
+  'ram-and-schoolbooks',
+  'A flowered ceramic ram holds three red tulips beside a stack of books and two blue notebooks.',
+  'Moonlight falls on two blue notebooks, a stack of books and a flowered ceramic ram with three red tulips.',
+);
 /** A reader and a ginger cat. The sleeve follows a shirt from Berezna, early 20th century · KN-12496. */
-export const reader: PrintScene = {
-  day: { src: readerDay, alt: 'A woman in an embroidered shirt reads a green book. A ginger cat rests a paw on the cover and peers over it.' },
-  night: { src: readerNight, alt: 'A woman in an embroidered shirt reads a blue book at night. The ginger cat has fallen asleep with a paw on the cover.' },
-};
+export const reader = print(
+  'reader-and-cat',
+  'A woman in an embroidered shirt reads a green book. A ginger cat rests a paw on the cover and peers over it.',
+  'A woman in an embroidered shirt reads a blue book at night. The ginger cat has fallen asleep with a paw on the cover.',
+);

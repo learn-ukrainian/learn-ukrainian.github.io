@@ -39,7 +39,7 @@ These three are prints by GPT-6.3 Astra (OpenAI Codex, 14 December 2026) in `sit
 | 6 Six vowels with Anna | WatchAndRepeat | saying each vowel after a teacher | 6 |
 | 7 The first vowel | Quiz | hearing the first vowel of a name | 5 |
 | 8 The missing vowel | FillIn | і and и by ear | 6 |
-| 9 Listen and look | Quiz | сік, сир, суп and кіт, кит by ear | 5 |
+| 9 Listen and look | Quiz | сік, сир, суп and дім, дим by ear | 5 |
 | 10 Syllables | CountSyllables | a word has as many syllables as vowels | 5 |
 | 11 The strong vowel | PracticeStress | hearing the stress | 6 |
 | 12 Build the word | Anagram | word and spelling | 5 |
@@ -61,7 +61,7 @@ Every answer gets a reason or a result, and the recording. A wrong answer can be
 
 - Left out: the column with English sound comparisons, the names of the consonants with their hints, "Twenty new letters", the minutes and the note about the play sign.
 - Each letter now has a card: print, handwriting, one recorded word or name, and Anna Ohoiko's video, which opens inside the card.
-- The six vowels are heard alone, then in three words each. сік, сир, суп and кіт, кит are compared by ear, with pictures.
+- The six vowels are heard alone, then in three words each. сік, сир, суп and дім, дим are compared by ear, with pictures.
 - "Ukrainian has no articles", with one example.
 - Added: "A word has as many syllables as it has vowels", because exercise 10 needs it.
 - Added words, one for each letter that had none: банк, готель, ґудзик, екзамен, євро, журнал, зоопарк, Київ, лимон, меню, футбол, центр, чай, школа, борщ. They stand on the cards only and are not in the word list.
@@ -76,31 +76,33 @@ All other forms and stress marks are those of the reviewed text.
 
 ## Sound
 
-67 recordings in `site/public/audio/a1/lesson-01/`; each word, phrase and exercise item has one. No synthetic voice, nothing from a paid page.
+68 recordings in `site/public/audio/a1/lesson-01/`; each word, phrase and exercise item has one. No synthetic voice, nothing from a paid page.
 
 | Voice | Recordings | Licence or source |
 | --- | ---: | --- |
-| Anna Ohoiko | 33 | free pages of ukrainianlessons.com |
-| Halia Raptova, Shtooka | 21 | CC BY 3.0 US |
+| Anna Ohoiko | 35 | free pages of ukrainianlessons.com |
+| Halia Raptova, Shtooka | 20 | CC BY 3.0 US |
 | Zhenia Muzyka, Shtooka | 8 | CC BY 3.0 US |
 | Svitlana Churak, Shtooka | 2 | CC BY 3.0 US |
 | Tohaomg, Lingua Libre | 1 (the vowel О) | CC BY-SA 4.0 |
 | Andriana, Lingua Libre | 2 (the vowels Е, И) | CC0 |
 
 Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
+`metro` and `yevro` are the last word of Anna Ohoiko's «станція метро» (`74_stantsiia_metro.mp3` from 0.765 s) and «одне євро» (`64_odne_yevro.mp3` from 0.64 s). The Shtooka files sounded like «метру» and «євру».
+The Shtooka file for кит says кіт, and no other free recording of the word was found, so дім and дим took the place of the pair кіт and кит. `words.tsv` teaches дім in lesson 37; дим is not in it. Here both stand with their meaning.
 In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
 Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.
 
 ## Art
 
-- Cover: a street in Kyiv with the signs РЕСТОРАН, КАВА and the metro М, and two people who greet each other. Part 4: the same two in a park. Both are drawn for this lesson and have a day and a night (`scenes.ts`).
-- Signs, food and animals: drawn for this lesson (`pictures.ts`).
+- Cover: a street in Kyiv with the signs РЕСТОРАН, КАВА and the metro М, and two people who greet each other. It is drawn for this lesson and has a day and a night (`scenes.ts`). The prints of parts 2, 4 and 5 come from the art register, `scene('bird-whistles')` and so on.
+- Signs, food, house and smoke: drawn for this lesson (`pictures.ts`).
 - One photo, the metro sign: [Kiev metro - metro sign.jpg](https://commons.wikimedia.org/wiki/File:Kiev_metro_-_metro_sign.jpg), Roland Geider, public domain, cropped.
 - The ornaments come from the register of the design.
 
 ## Open
 
-- No person has listened to all 67 files in this page yet.
+- No person has listened to all 68 files in this page yet. On 24 December 2026 Gemini Neon wrote down each file without knowing the word, and every word and stress was right.
 - The videos load from YouTube's privacy address. That they play could not be proven on the build machine, because YouTube asks it to sign in.
 - The vowels alone come from three voices.
 - The handwriting is drawn for this lesson. A teacher should look at the letters outside exercise 5.

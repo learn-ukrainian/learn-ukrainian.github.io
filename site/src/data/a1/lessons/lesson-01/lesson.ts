@@ -62,17 +62,18 @@ export const recordings = {
   'mene-zvaty': ohoiko('Мене́ зва́ти …', 'My name is …', 'ph-essential/'),
   'duzhe-pryiemno': ohoiko('Ду́же приє́мно!', 'Nice to meet you!', 'ph-essential/'),
   kit: halia('кіт', 'cat', 'кіт.ogg'),
-  kyt: halia('кит', 'whale', 'кит.ogg'),
+  dim: halia('дім', 'house', 'дім.ogg'),
+  dym: halia('дим', 'smoke', 'дим.ogg'),
   sik: halia('сік', 'juice', 'сік.ogg'),
   syr: halia('сир', 'cheese', 'сир.ogg'),
   sup: halia('суп', 'soup', 'суп.ogg'),
   kava: halia('ка́ва', 'coffee', 'кава.ogg'),
   moloko: halia('молоко́', 'milk', 'молоко.ogg'),
-  metro: halia('метро́', 'the underground', 'метро.ogg'),
+  metro: ohoiko('метро́', 'the underground', 'ph-places/'),
   teatr: halia('теа́тр', 'theatre', 'театр.ogg'),
   abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
   gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
-  yevro: halia('є́вро', 'euro', 'євро.ogg'),
+  yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
   zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
   zoopark: halia('зоопа́рк', 'zoo', 'зоопарк.ogg'),
   lymon: halia('лимо́н', 'lemon', 'лимон.ogg'),
@@ -156,7 +157,7 @@ const firstVowel = (key: Key, answer: string, others: string[], n: number) =>
   ask('Which vowel starts this name?', [answer, ...others].map((vowel): Option =>
     [vowel, vowel === answer, vowel === answer ? `${recordings[key].uk} begins with ${answer}.` : `${vowel} isn’t the first vowel here.`]), said(key), hear(key, `name ${n}`));
 const pictured = (key: Key, answer: Parameters<typeof thing>[0], others: Parameters<typeof thing>[0][], n: number) => {
-  const names = { juice: 'sik', cheese: 'syr', soup: 'sup', cat: 'kit', whale: 'kyt' } as const;
+  const names = { juice: 'sik', cheese: 'syr', soup: 'sup', house: 'dim', smoke: 'dym' } as const;
   const all = [answer, ...others];
   return ask('Which picture matches the word?', all.map((name): Option => [name, name === answer, `“${name}” is ${recordings[names[name]].uk}.`]), said(key), {
     ...hear(key, `word ${n}`), option_media: all.map((name) => ({ kind: 'image', src: thing(name), alt: name })),
@@ -210,8 +211,8 @@ export const exercises = {
   ],
   gaps: [gap('н___', 'і', 'ni'), gap('с___н', 'и', 'syn'), gap('с___м', 'і', 'sim'), gap('тр___', 'и', 'try'), gap('м___', 'и', 'my'), gap('такс___', 'і', 'taksi')],
   pictures: [
-    pictured('syr', 'cheese', ['juice', 'soup'], 1), pictured('kyt', 'whale', ['cat'], 2), pictured('sup', 'soup', ['cheese', 'juice'], 3),
-    pictured('kit', 'cat', ['whale'], 4), pictured('sik', 'juice', ['soup', 'cheese'], 5),
+    pictured('syr', 'cheese', ['juice', 'soup'], 1), pictured('dym', 'smoke', ['house'], 2), pictured('sup', 'soup', ['cheese', 'juice'], 3),
+    pictured('dim', 'house', ['smoke'], 4), pictured('sik', 'juice', ['soup', 'cheese'], 5),
   ],
   syllables: ([['sik', 1], ['kava', 2], ['moloko', 3], ['apteka', 3], ['ukraina', 4]] as [Key, number][]).map(([key, correct]) => ({
     word: recordings[key].uk, translation: recordings[key].en, correct, sound: sound(key),
@@ -254,7 +255,7 @@ export const exercises = {
     };
   })(),
   check: [
-    ask('Which word means “cat”?', [['кіт', true, 'кіт has і in the middle.'], ['кит', false, 'кит means “whale”.'], ['сік', false, 'сік means “juice”.']], said('kit', 'kyt', 'sik')),
+    ask('Which word means “house”?', [['дім', true, 'дім has і in the middle.'], ['дим', false, 'дим means “smoke”.'], ['сік', false, 'сік means “juice”.']], said('dim', 'dym', 'sik')),
     ask('Which vowel is missing in **с_р**?', [['и', true, 'сир means “cheese”.'], ['і', false, 'The vowel і appears in сік, “juice”.'], ['у', false, 'The vowel у appears in суп, “soup”.']], said('syr'), hear('syr', 'question 2')),
     ask('Which vowel carries the stress in **вода**?', [['the first', false, 'The first vowel carries the stress in ма́ма. Here it’s the second.'], ['the second', true, 'In вода́ the second vowel has the stress mark.']], said('voda'), hear('voda', 'question 3')),
     ask('Which word is written here?', [['та́то', true, 'The word ends in о.'], ['ма́ма', false, 'The first letter has the two arches of т.'], ['так', false, 'так has only three letters.']], said('tato', 'mama', 'tak'), { image: { src: handwritingImage('тато'), alt: 'Four letters ending in a circle' } }),
@@ -266,7 +267,7 @@ export const keyboard = [['у', 'к', 'е', 'н'], ['і', 'в', 'а', 'р', 'о'
 
 export const words = {
   first: cards('tak', 'ni', 'ya', 'tut', 'khto', 'de', 'mama', 'tato', 'voda', 'kava'),
-  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'kyt', 'kit', 'metro', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sto', 'sup', 'taksi', 'teatr', 'try'),
+  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'dym', 'dim', 'kit', 'metro', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sto', 'sup', 'taksi', 'teatr', 'try'),
 };
 
 /** The recordings of some voices, named in English and linked to their source. */
@@ -343,8 +344,8 @@ export const lesson: Lesson = {
         { heading: 'A change of vowel' },
         { p: 'The words for juice, cheese and soup all start with **С**. Each has a different vowel.' },
         { words: [withPicture('sik', 'juice'), withPicture('syr', 'cheese'), withPicture('sup', 'soup')] },
-        { p: 'In the words for “cat” and “whale”, only the middle letter changes, from **і** to **и**. In print, **і** has a dot and **и** looks like a backwards N.' },
-        { words: [withPicture('kit', 'cat'), withPicture('kyt', 'whale')] },
+        { p: 'In the words for “house” and “smoke”, only the middle letter changes, from **і** to **и**. In print, **і** has a dot and **и** looks like a backwards N.' },
+        { words: [withPicture('dim', 'house'), withPicture('dym', 'smoke')] },
         { heading: 'Stress' },
         { p: 'Each beat in a word is a syllable. There’s one vowel per syllable, so {mama} has two syllables and {apteka} has three. One syllable stands out. In Ukrainian, the stress can fall on any syllable.' },
         { words: [{ ...say('mama'), place: 'at the start' }, { ...say('apteka'), place: 'in the middle' }, { ...say('voda'), place: 'at the end' }] },

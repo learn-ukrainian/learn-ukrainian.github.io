@@ -19,3 +19,10 @@
 | “In Andrii, А is the first vowel. In Ivan, А is the second.” | “These six names introduce all six.” | The two sentences pointed at one letter while the cards below highlight another. |
 | “On the sign for the metro …”, with no word to see or hear | The word метро́ is a button with its sound, like the words for “restaurant” and “coffee” | The review asked for the button and gave no sentence. With the word itself in the line, “on the sign” is no longer needed, because the sign first appears in exercise 1. |
 | Feedback in exercise 3 in italics | The same words, upright | Not in the review. In italics the printed т, и, п, д and г turn into their handwritten shapes, so the feedback showed the wrong form. |
+
+## After the sound check of 8e5d2e4d586
+
+| Before | After | Why |
+| --- | --- | --- |
+| кіт and кит, “cat” and “whale”: one sentence, two cards, two items of exercise 9, a question of exercise 19 | дім and дим, “house” and “smoke”, in the same places | The recording of кит says кіт, so nobody could hear the difference. No other free recording was found. |
+| кит in the word list | дім and дим; кіт stays | The list has every word of the cards. |
