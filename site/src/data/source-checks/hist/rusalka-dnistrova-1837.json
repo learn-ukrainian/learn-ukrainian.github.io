@@ -941,6 +941,26 @@
           "settled": "kept: this describes how our own map was drawn; it warns the reader that two places are approximate"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 617,
+      "text": "3c7183f4",
+      "faults": [
+        {
+          "words": "e4d394fc",
+          "kind": "wrong",
+          "said": "Лист сербський, а запитання й кілька фраз у ньому — німецькі.",
+          "why": "The main body is Serbian. On p. 10 Petrovych switches to German for an extended closing section that includes an introduction, the numbered questions, and a closing paragraph with a Latin phrase.",
+          "settled": "corrected"
+        }
+      ]
     }
   ],
   "sentences": {
@@ -958,7 +978,7 @@
     "sections 5": "4cbee7f4 7c381705 bf00aa74 267223a4 92bb4452 93636bb3 8044187b 47350181 34da5b12 5d8a88ce 93a768da 4117e0c4 f20dbc60 19297e47 a5791e22 a4350464 06f3edd9 2ad29733 b9d47aaa 877bc54d a1800085 a2e85f84 70bc0c72 9df8bff5 382d8d2b 61c31d93 9a8bbddb 5b7a218e 88e7b263 6e314537 fdaa1141 361551b1 b7878234 312347e9 bee2a0f7 caa910b3",
     "sections 6": "99b16055 f4e7170b 8fb1b3e5 82e7503e 592b6701 606a8555 f6a86eb7 679ffeb3 2e29c414 6277500f ff8d621d 153ccd5c ea767447 762619c4 e433e1db 69900292 e5b63752 fc351884 684aeab7 298045cd 05835a8d b4143a5a e463f9da 39ddcef9 65e1f415 a4584884 6ec8f171 bf453670 485f3266 5b57ef18 5fc73a69 6a53a9bd af85fcb2 2042bf15 f8473d76",
     "sections 7": "65f000c6 0ba2e096 303045c5 87aacd41 730f4c1c 4f1643a0 1dfb033c 2ce6a015 bee612f3 e91e1a4d 14300ef1 b1975146 3944e0f9 d65cb5af d70d486a 5ae1ae5d 66871eb9 fb8eb20c e51bc61a 7e351c59 db8c3f88 6866017b a7bcac49 2bdfd939 09477d62 15702b01 d5a4d157 cb65956f 131ad6ad 9f34a661 50488b4f 6b23ec9d 4b33bcd6 3999a8d4 318bac6b",
-    "sections 8": "61d5bc0d 1fe28b78 c440d6df 6a0270e8 85d84e75 2b6b4cfc 8bca4924 daa279c7 a8892f98 b66113a4 a70d9060 b907a98f 4c809eb3 03d27459 bb561285 2e05b312 63addf3c d38250d7 f477a018 53446735 3c521154 71a2d7f6 af65ab55 1a2c5341 e4f8a96e 5bd0e517 6983d50a 523af747 f7a643a2 bdd7325f 55e89bcd f893bd84 18579d44 a7b9e858 012f1a00 37dc21d7 2476b6a7 f2278065 b6c86b5a 40c8674d 48de5cdb fbbc7dc9 63aaab6d 253799a5 81566e34 4a35dd42 e7c5f69e e0a0510d b824c9e8 81de7346 fabaeefc 4bb9a178 80f8edd9 6018f0d9 4d9772ae 1a85bfd3 6452e8a7",
+    "sections 8": "d2a2abe3 61d5bc0d 1fe28b78 c440d6df 6a0270e8 85d84e75 2b6b4cfc 8bca4924 daa279c7 a8892f98 b66113a4 a70d9060 b907a98f 4c809eb3 03d27459 bb561285 2e05b312 63addf3c d38250d7 f477a018 53446735 3c521154 71a2d7f6 af65ab55 1a2c5341 e4f8a96e 5bd0e517 6983d50a 523af747 f7a643a2 bdd7325f 55e89bcd f893bd84 18579d44 a7b9e858 012f1a00 37dc21d7 2476b6a7 f2278065 b6c86b5a 40c8674d 48de5cdb fbbc7dc9 63aaab6d 253799a5 81566e34 4a35dd42 e7c5f69e e0a0510d b824c9e8 81de7346 fabaeefc 4bb9a178 80f8edd9 6018f0d9 4d9772ae f5c9f45f 1a85bfd3 6452e8a7 5b5299cb 5869981d 47d96016",
     "sections 9": "e05c5a9a 077d15d7 d4950d5a 64bd2ca0 be3f0191 52f5bae4 9935ffd9 96d57e79 79108952 d15ea253 0711dcbd e76c4526 81ea0dfc 857aec51 285a1340 e983efa5 e4b5044c 6856bc1f c4946044 1e67e2b7 e451a224 e2da2ce9 12991f1c e6a80c16 5e94e8b3 b26b134d 5b2732f8 bd0ff252 66e2a092 102e41dd 25e76f07 27f92a11 aff22879",
     "sections 10": "c82bc336 05004aa5 f0d4ce5f 284d857a 45b9fd5b 10aa0574 b8199304 3036cebe ee14a94b 6e9dab49 557b3ea3 e997b4c5 ce259858 a7cd4766 6a6fb8e5 58480238 8aff5c55",
     "sections 11": "db87afb3 42c949a1 9e85f593 a6d94955 81a830bd e13bc111 9bc1a936 516869d2 2442c099 e4ebb8ff bba57b03 342ab67e f7ad9c97 2aa80bcd 3e4ef3a0 8401264f 7752293a 5597c235 6d8a29fe fc6f7aed 5111d301 6f911ec2 f5707ded 19f71411 5f492c8e e606cef4 6aeb5829 8e81f89e dc4d3549 27524c42 321c4376 57fb0fe7 0fd86385 2fd0a691 8425622f aa360e55",
