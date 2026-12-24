@@ -47,7 +47,7 @@ All five prints come from the art register, `scene('…')`, unchanged. The objec
 | --- | --- | --- |
 | Cover | `birds-under-umbrella`, two birds side by side on a branch | Two friends with their heads together |
 | 1 Six more letters | `bag-of-letters`, a woven bag full of letters | Letters of the other kind |
-| 3 Who’s in the photo? | `painted-chest`, a cat on a painted chest | The cat of the second photo |
+| 3 Who’s in the photo? | `magnifying-glass`, a lens over a book | A closer look; the cat on the painted chest is in lesson 2 |
 | 4 One, two, three | `three-sheep`, a ram, a sheep and a lamb | Three to count |
 | 5 Who’s there? | `bird-with-letter`, a bird with a letter | Vira’s message |
 
