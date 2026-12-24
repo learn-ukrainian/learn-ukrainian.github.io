@@ -4,13 +4,13 @@ Six letters, and a loaf of bread
 
 **До́брий день!** ▶ Good day!
 
-You’ve known this greeting by ear since the first lesson. It takes three more letters, **б**, **й** and **ь**, and then you can read it too.
+You first heard this greeting in lesson 1. With three more letters, **б**, **й** and **ь**, you can read it too.
 
-Today it’s the first thing you hear in a small shop. Andrii needs bread, and on the way home he runs into a friend.
+Andrii stops at a small shop for a loaf of bread. On his way home he runs into a friend.
 
 ## 1. Six letters
 
-**Б**, **З**, **Г**, **Й**, **Я** and **Ь** give you a whole street of new words.
+**Б**, **З**, **Г** and **Й** are consonants. **Я** is a vowel letter and **Ь** is the soft sign.
 
 | Print | By hand | In words | Anna’s video |
 | :---: | :---: | --- | :---: |
@@ -21,17 +21,17 @@ Today it’s the first thing you hear in a small shop. Andrii needs bread, and o
 | **Я я** | *Я я* | **я** ▶ I · **Марі́я** ▶ Mariia | [▶](https://www.youtube.com/watch?v=yhSAf41LX8I) |
 | **Ь ь** | *ь* | **день** ▶ day · **сіль** ▶ salt | [▶](https://www.youtube.com/watch?v=cJlal8XKBxo) |
 
-A **магази́н** is a shop. The magazine you read has a different name in Ukrainian, and it comes in the next lesson.
+A **магази́н** is a shop. You’ll meet the Ukrainian word for “magazine” in the next lesson.
 
 ### Й and Я
 
-**Й** looks like **и** with a small curved mark on top. **И** is a vowel, so it makes a syllable. **Й** is a consonant and never does. That’s why **музе́й** has two syllables.
+**Й** looks like **и** with a small curved mark on top. **И** is a vowel. **Й** is a consonant, so it doesn’t add a syllable. The two vowels in **музе́й** give it two syllables.
 
-**Я** has two jobs. At the start of a word and after a vowel it stands for two sounds, **й** and **а**, as in **я** ▶ and **Марі́я** ▶. After a consonant it stands for **а** alone, and the consonant before it is soft, as in the name **Ната́ля** ▶.
+**Я** has two jobs. At the start of a word and after a vowel it stands for two sounds, **й** and **а**, as in **я** ▶ and **Марі́я** ▶. After a consonant it stands for just one sound, **а**, and shows that the consonant is soft, as in **Ната́ля** ▶.
 
 ### Five signs
 
-Signs are often in capitals, and these five are all within your reach now.
+Signs often use capitals. You now know every letter on these five.
 
 | | | | | |
 | --- | --- | --- | --- | --- |
@@ -40,15 +40,15 @@ Signs are often in capitals, and these five are all within your reach now.
 
 ### Exercises
 
-**Exercise 1. The missing letter.** *One word in each row doesn’t have the letter. Choose it.*
+**Exercise 1. The missing letter.** *Choose the one word in each row that doesn’t contain the letter on the left.*
 
 | Letter | Words | After the answer |
 | :---: | --- | --- |
 | **б** | банк · **друг** · хліб · гриб | друг has г, but no б. |
-| **з** | зуб · музе́й · **сіль** · магази́н | сіль begins with с. |
-| **г** | друг · гриб · магази́н · **банк** | банк begins with б. |
-| **й** | **магази́н** · музе́й · йо́гурт · Андрі́й | магази́н has и, without the mark on top. |
-| **я** | Марі́я · я · **Андрі́й** · Ната́ля | Андрі́й begins with а and ends in й. |
+| **з** | зуб · музе́й · **сіль** · магази́н | Only сіль lacks this letter. It starts with с. |
+| **г** | друг · гриб · магази́н · **банк** | банк begins with б. None of its four letters matches. |
+| **й** | **магази́н** · музе́й · йо́гурт · Андрі́й | In магази́н, и has no curved mark above it. |
+| **я** | Марі́я · я · **Андрі́й** · Ната́ля | Андрі́й starts with а and ends in й. The other three end in the letter on the left. |
 | **ь** | день · **син** · сіль · готе́ль | син ends in н, with no letter after it. |
 
 > Heard after each answer: the chosen word
@@ -61,24 +61,24 @@ Signs are often in capitals, and these five are all within your reach now.
 4. Й: йо́гурт ▶
 5. Я: я ▶
 
-**Exercise 3. Is it true?** *Look at the picture and read the sentence. Is it true?*
+**Exercise 3. Is it true?** *Decide whether the sentence matches the picture.*
 
 | Picture | Sentence | Answer | After the answer | Heard |
 | --- | --- | --- | --- | --- |
 | a loaf of bread | **Це хліб.** | true | хліб is bread. | хліб |
-| a building with the sign ГОТЕЛЬ | **Це банк.** | false | The sign says готе́ль, a hotel. | готе́ль |
+| a building with the sign ГОТЕЛЬ | **Це банк.** | false | The sign says готе́ль, “hotel”. | готе́ль |
 | a shop window | **Це магази́н.** | true | магази́н is a shop. | магази́н |
-| a mushroom | **Це сіль.** | false | This is a mushroom, гриб. | гриб |
-| a building with the sign МУЗЕЙ | **Це не музе́й.** | false | The sign says музе́й, so не doesn’t fit. | музе́й |
+| a mushroom | **Це сіль.** | false | The picture shows a mushroom, гриб. The sentence says “salt”. | гриб |
+| a building with the sign МУЗЕЙ | **Це не музе́й.** | false | The sign says музе́й. With не the sentence means “This isn’t a museum.” | музе́й |
 | a tooth | **Це зуб.** | true | зуб is a tooth. | зуб |
 
 ## 2. The soft sign
 
-In Ukrainian a letter is a **лі́тера** ▶ and a sound is a **звук** ▶. **Ь** is a letter with no sound of its own. It shows that the consonant before it is soft.
+In Ukrainian, “letter” is **лі́тера** ▶ and “sound” is **звук** ▶. The soft sign **Ь** has no sound of its own. It shows that the consonant before it is soft.
 
-In lesson 2 you heard soft consonants before **і**, as in **сік** ▶. At the end of a word, as in **день** ▶, no vowel follows, so **ь** does that work.
+In lesson 2 you heard soft consonants before **і**, as in **сік** ▶. In **день** ▶ there’s no vowel after the last consonant, so **ь** tells you it’s soft.
 
-One soft consonant can make a different word.
+Sometimes a soft consonant is all that distinguishes one word from another.
 
 | Hard | Soft |
 | --- | --- |
@@ -95,10 +95,10 @@ One soft consonant can make a different word.
 | --- | --- | --- |
 | рись | rice · **a lynx** | рис is rice, with a hard с. · рись is a lynx, with a soft с. |
 | бу́лка | **a bread roll** · a bubble | бу́лка is a roll, with a hard л. · бу́лька is a bubble, with a soft л. |
-| рис | **rice** · a lynx | рис is rice, with a hard с. · рись is a lynx, with a soft с. |
-| бу́лька | a bread roll · **a bubble** | бу́лка is a roll, with a hard л. · бу́лька is a bubble, with a soft л. |
+| рис | **rice** · a lynx | рис, “rice”, ends in a hard с. · рись, “lynx”, ends in a soft с. |
+| бу́лька | a bread roll · **a bubble** | In бу́лка, “roll”, the л is hard. · In бу́лька, “bubble”, the л is soft. |
 
-**Exercise 5. With ь or without?** *Listen and complete the word. Choose ь or a dash for no letter.*
+**Exercise 5. With ь or without?** *Listen to the last consonant. Choose ь if it’s soft or a dash if it’s hard.*
 
 | Heard | Word | Choices | After the answer |
 | --- | --- | --- | --- |
@@ -111,16 +111,16 @@ One soft consonant can make a different word.
 
 ## 3. Voiced and voiceless
 
-**Б** and **п** are a pair. **Б** is voiced and **п** is voiceless. Many Ukrainian consonants come in pairs like this.
+Many Ukrainian consonants come in pairs, like **Б** and **п**. **Б** is voiced and **п** is voiceless.
 
 | | | | | |
 | --- | :---: | :---: | :---: | :---: |
 | Voiced | **б** | **д** | **з** | **г** |
 | Voiceless | **п** | **т** | **с** | **х** |
 
-**Г** and **х** may be the surprise. In English, *g* goes with *k*. In Ukrainian, **г** goes with **х**.
+**Г** and **х** may surprise you. English pairs *g* with *k*, but Ukrainian pairs **г** with **х**.
 
-A single pair can be the whole difference between two words.
+In each pair of words below, only one consonant changes.
 
 | Voiced | Voiceless |
 | --- | --- |
@@ -128,7 +128,7 @@ A single pair can be the whole difference between two words.
 | **го́лод** ▶ hunger | **хо́лод** ▶ cold |
 | **гриб** ▶ mushroom | **грип** ▶ flu |
 
-The last pair shows something useful. A voiced consonant stays voiced at the end of a word, so **хліб** ▶ ends in a clear **б** and **друг** ▶ in a clear **г**.
+A voiced consonant stays voiced at the end of a word. You can hear it in **хліб** ▶, which ends in **б**, and **друг** ▶, which ends in **г**.
 
 ### Exercises
 
@@ -136,10 +136,10 @@ The last pair shows something useful. A voiced consonant stays voiced at the end
 
 | Voiced | Voiceless |
 | --- | --- |
-| хліб, “bread”, ends in б. | суп, “soup”, ends in п. |
-| зуб, “tooth”, ends in б. | кіт, “cat”, ends in т. |
-| друг, “friend”, ends in г. | рис, “rice”, ends in с. |
-| хо́лод, “cold”, ends in д. | грип, “flu”, ends in п. |
+| хліб, “bread”, ends in a voiced б. | суп, “soup”, ends in a voiceless п. |
+| In зуб, “tooth”, the final б is voiced. | In кіт, “cat”, the final т is voiceless. |
+| друг, “friend”, has a voiced г at the end. | рис, “rice”, has a voiceless с at the end. |
+| The last sound in хо́лод, “cold”, is a voiced д. | The last sound in грип, “flu”, is a voiceless п. |
 
 > Heard after each answer: the word
 
@@ -147,61 +147,61 @@ The last pair shows something useful. A voiced consonant stays voiced at the end
 
 | Heard | Choices | After the answer |
 | --- | --- | --- |
-| коса́ | коза́ · **коса́** | коза́ is a goat. · коса́ is a braid. |
-| гриб | **гриб** · грип | гриб is a mushroom. · грип is the flu. |
-| хо́лод | го́лод · **хо́лод** | го́лод is hunger. · хо́лод is cold. |
-| коза́ | **коза́** · коса́ | коза́ is a goat. · коса́ is a braid. |
-| грип | гриб · **грип** | гриб is a mushroom. · грип is the flu. |
+| коса́ | коза́ · **коса́** | In коза́, “goat”, the middle consonant is voiced. · You heard the voiceless middle consonant in коса́, “braid”. |
+| гриб | **гриб** · грип | гриб, “mushroom”, ends in a voiced consonant. · грип, “flu”, ends in a voiceless consonant. |
+| хо́лод | го́лод · **хо́лод** | го́лод, “hunger”, starts with a voiced consonant. · The first consonant in хо́лод, “cold”, is voiceless. |
+| коза́ | **коза́** · коса́ | You heard the voiced middle consonant in коза́, “goat”. · The middle consonant in коса́, “braid”, is voiceless. |
+| грип | гриб · **грип** | The last consonant in гриб, “mushroom”, is voiced. · The final consonant in грип, “flu”, is voiceless. |
 
 ## 4. By hand
 
-The three lines are the ones you know. Small letters stand between the writing line and the middle line. Capitals reach the top line.
+Most small letters sit on the writing line and reach the middle line. Capitals reach the top line. A short stroke up and to the right often joins one letter to the next.
 
 ### The letter Г г
 
-Small **г** is a single wave. The pen begins on the left, just under the middle line, rounds over to the right, slants down and turns on the writing line into the short stroke up. That stroke leads to the next letter.
+Small **г** is a single wave. The pen starts on the left, just below the middle line. It curves up to that line and over to the right, then slants down to the left until it reaches the writing line. There it curves to the right and up towards the next letter.
 
-Capital **Г** has two parts. A slanting stem comes down from the top line and curls to the left on the writing line. The bar comes second. It begins with a small hook on the left and runs to the right along the top line.
+Capital **Г** takes two strokes. The first slopes down from the top line and curls to the left at the writing line. The second starts with a small hook on the left and runs to the right along the top line.
 
-The wave of small **г** needs its two round turns. With sharp corners, it looks like an English *z*.
+Both turns in small **г** are rounded. Sharp corners make it look like an English *z*.
 
 ### The letter З з
 
-Small **з** begins on the left, just under the middle line. The pen rounds to the right and comes down to the writing line, where it makes a tiny notch. Then it drops into a loop below the line, swings back up on the left and crosses the writing line towards the next letter.
+Small **з** begins on the left, just below the middle line. The pen curves up and over to the right, then down to a small notch on the writing line. It dips below the line, loops back up on the left and crosses the writing line towards the next letter.
 
-Capital **З** begins on the left, just under the top line. It has two curves, both open to the left, with a small notch between them. It stays above the writing line and has no loop.
+Capital **З** starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. Both curves open to the left and stay above the writing line.
 
-The loop belongs to the small letter only. Without it, **з** looks like the number 3.
+Without the loop below the line, small **з** looks like the number 3.
 
 ### The letter Б б
 
-Small **б** begins with an oval. The pen starts on the right, at the middle line, goes round to the left, down to the writing line and up again. It doesn’t stop there. It climbs on to the top line and ends in a short turn to the right. The next letter joins at the bottom of the oval.
+Small **б** begins with an oval. The pen starts on the right at the middle line, curves round to the left and down to the writing line, then comes up the right side to close the oval. It continues to the top line and turns a little to the right. The next letter joins at the bottom of the oval.
 
-Capital **Б** begins with a slanting stem, which curls to the left on the writing line. A rounded belly on the right comes next, and the bar along the top line comes last.
+For capital **Б**, the pen slopes down from the top line and curls to the left at the writing line. From the middle of the stem it curves out to the right and back to the foot of the stem. The last stroke runs from left to right along the top line.
 
 Small **б** is as tall as a capital. If the pen stops at the middle line, all that’s left is an **о**.
 
 ### The letter Й й
 
-Small **й** begins as **и**. The pen comes down from the middle line, turns, climbs back up, comes down again and leaves with the short stroke up. The small curved mark above it comes last, from left to right.
+Small **й** starts like **и**. The pen goes from the middle line down to the writing line, turns to the right and climbs back to the middle line. It comes down to the writing line again and finishes with the short stroke up. The curved mark above the letter comes last, from left to right.
 
 Capital **Й** is a capital **И** with the same mark, also added last.
 
-It’s easy to leave the mark for later and forget it. Then the word has an **и** in it.
+Without the mark, the letter is **и**.
 
 ### The letter Я я
 
-Small **я** begins on the writing line, on the left, with a little hook. The pen climbs to the right, goes round a small loop under the middle line and comes straight down to the writing line. The short stroke up follows. It’s all one stroke.
+Small **я** takes one continuous stroke. The pen starts on the left with a hook on the writing line. It rises to the right and loops back to the left just below the middle line. From the top right of the loop, the pen comes straight down to the writing line and finishes with the short stroke up.
 
-Capital **Я** takes the same path, up to the top line.
+Capital **Я** follows the same path, with the loop just below the top line.
 
 The hook joins **я** to the letter before it. Without it, **я** looks like the number 9.
 
 ### The letter Ь ь
 
-**Ь** begins at the middle line. The pen comes down to the writing line, turns to the right and closes a small oval against the stem. The letter before it joins at the top, as in *нь* and *ль*. It needs no capital in ordinary writing, because no word begins with it.
+For **Ь**, the pen starts at the middle line and comes straight down to the writing line. It turns right, curves up and back to the left and closes a small oval against the stem. The letter before it joins at the top of the stem, as in *нь* and *ль*. No word begins with the soft sign, so it has no capital in ordinary handwriting.
 
-The stem stops at the middle line. When it’s taller, **ь** looks like **в**.
+If the stem rises above the middle line, **ь** looks like **в**.
 
 ### Exercises
 
@@ -229,11 +229,11 @@ It’s noon, and the shop smells of fresh bread.
 | Andrii | **Дя́кую! До поба́чення!** ▶ | Thank you! Goodbye! |
 | Shop assistant | **До поба́чення!** ▶ | Goodbye! |
 
-**До поба́чення!** ▶ is the usual goodbye in a shop, a bank or a hotel. The words mean “until we meet again”. One of its letters comes in a later lesson, so for now it’s a phrase for the ear, like **Дя́кую!** ▶
+**До поба́чення!** ▶ is the usual goodbye in a shop, a bank or a hotel. The words mean “until we meet again”. One of the letters comes later in the course. You can learn the phrase by ear, just as you did with **Дя́кую!** ▶
 
 **До́брий** ▶ means “good” or “kind”. **До́брий день!** is “good day”, and **до́брий друг** is a good friend.
 
-**І** ▶ is the word for “and” when you add one thing to another. A longer order is **Хліб і сік, будь ла́ска**, “Bread and juice, please.”
+**І** ▶ means “and”. If Andrii wants juice too, he can say **Хліб і сік, будь ла́ска**, “Bread and juice, please.”
 
 Bread has a place of honour in Ukraine. Special guests are welcomed with a loaf and some salt, **хліб і сіль**, on an embroidered towel.
 
@@ -263,11 +263,13 @@ Outside, Andrii meets Mariia. She can smell the bread too.
 | Mariia | **Дя́кую! Бува́й!** | Thanks! Bye! |
 | Andrii | **Бува́й!** | Bye! |
 
-**Як спра́ви?** ▶ is “How are you?”, and **спра́ви** are your affairs, how things are going. The easy answer is **До́бре!** ▶, “Fine!”
+**Як спра́ви?** ▶ means “How are you?” Here **спра́ви** refers to what’s going on in your life. A simple reply is **До́бре!** ▶ “Fine!”
 
-**Бува́й!** ▶ is goodbye to one friend. It belongs with **Приві́т!**, while **До поба́чення!** belongs with **До́брий день!** Names work the same way. With a friend of a friend the question is **Як тебе́ зва́ти?**, and at a hotel desk it’s **Як вас зва́ти?** ▶
+**Бува́й!** ▶ is how you say goodbye to one friend. It goes with **Приві́т!** In the shop, **До поба́чення!** goes with **До́брий день!**
 
-A male friend is a **друг** ▶ and a female friend is a **по́друга** ▶. Friends together are **дру́зі** ▶.
+You might ask a friend of a friend **Як тебе́ зва́ти?** At a hotel desk you’d ask **Як вас зва́ти?** ▶
+
+A male friend is a **друг** ▶ and a female friend is a **по́друга** ▶. Andrii and Mariia are **дру́зі** ▶, “friends”.
 
 > **Це Андрі́й, а це Марі́я. Андрі́й і Марі́я — дру́зі. Де Андрі́й? Він там, де магази́н. А де хліб? Хліб тут!**
 
@@ -281,9 +283,9 @@ This is Andrii, and this is Mariia. Andrii and Mariia are friends. Where’s And
 | --- | --- | --- |
 | До́брий день! ▶ | hello to a shop assistant | До́брий день! is a polite greeting. |
 | До поба́чення! ▶ | goodbye to a shop assistant | До поба́чення! is a polite goodbye. |
-| Бува́й! ▶ | goodbye to a friend | Бува́й! is for someone you know well. |
+| Бува́й! ▶ | goodbye to a friend | Бува́й! is an informal goodbye to one person. |
 | Як спра́ви? ▶ | How are you? | Як спра́ви? asks how things are going. |
-| До́бре! ▶ | Fine! | До́бре! is the easy answer. |
+| До́бре! ▶ | Fine! | До́бре! tells the other person you’re well. |
 
 > Heard after each answer: the phrase
 
@@ -291,21 +293,21 @@ This is Andrii, and this is Mariia. Andrii and Mariia are friends. Where’s And
 
 | English | Words | Answer | After the answer |
 | --- | --- | --- | --- |
-| How are you? | спра́ви? · Як | **Як спра́ви?** | A question word comes first. |
+| How are you? | спра́ви? · Як | **Як спра́ви?** | “How” comes first in this question. |
 | My name is Andrii. | зва́ти · Андрі́й. · Мене́ | **Мене́ зва́ти Андрі́й.** | The name comes last. |
-| Where are the bread and the juice? | і · сік? · Де · хліб | **Де хліб і сік?** | і stands between the two things. |
-| This is a shop, not a bank. | а · Це · банк. · не · магази́н, | **Це магази́н, а не банк.** | не stands before the word it denies. |
-| What’s your name? (to a stranger) | зва́ти? · вас · Як | **Як вас зва́ти?** | вас is for a stranger. |
+| Where are the bread and the juice? | і · сік? · Де · хліб | **Де хліб і сік?** | і joins “bread” and “juice”, in that order. |
+| This is a shop, not a bank. | а · Це · банк. · не · магази́н, | **Це магази́н, а не банк.** | не goes just before the word for “bank”. |
+| What’s your name? (to a stranger) | зва́ти? · вас · Як | **Як вас зва́ти?** | The polite form вас goes between “how” and the verb. |
 
 > Heard after each answer: the words of the sentence
 
-**Exercise 13. On the street.** *Read about Andrii and Mariia again and answer.*
+**Exercise 13. On the street.** *Read the conversation and the short passage again, then answer the questions.*
 
 | Question | Choices | After the answer | Heard |
 | --- | --- | --- | --- |
-| How is Mariia? | **До́бре.** · Дя́кую. | До́бре is “fine”. · Дя́кую is “thank you”. | до́бре |
-| What’s next to the shop? | a hotel · **a bank** · a museum | No one mentions a hotel. · Там, де банк. · No one mentions a museum. | банк |
-| Who are Andrii and Mariia? | mum and dad · **friends** | Mum and dad would be ма́ма і та́то. · дру́зі are friends. | дру́зі |
+| How is Mariia? | **До́бре.** · Дя́кую. | Mariia says До́бре, “fine”. · She says Дя́кую, “thank you”, after Andrii gives her directions. | до́бре |
+| What’s next to the shop? | a hotel · **a bank** · a museum | Andrii doesn’t mention a hotel. · Там, де банк. “Over there, by the bank.” · There’s no museum in the conversation. | банк |
+| Who are Andrii and Mariia? | mum and dad · **friends** | The passage doesn’t call them ма́ма і та́то, “mum and dad”. · It calls them дру́зі, “friends”. | дру́зі |
 
 ## 7. Words from this lesson
 
@@ -354,12 +356,12 @@ Keys: б · з · г · й · я · ь · а · е · и · і · о · у · д
 
 | Question | Choices | After the answer | Heard |
 | --- | --- | --- | --- |
-| Which letter has no sound of its own? | й · **ь** · я | й is a consonant. · ь only shows that the consonant is soft. · я has a sound, or two. | день |
+| Which letter has no sound of its own? | й · **ь** · я | й stands for a consonant sound. · ь marks the preceding consonant as soft. · я stands for one or two sounds. | день |
 | ▶ What is it? | rice · **a lynx** | рис ends in a hard с. · рись ends in a soft с. | рись |
 | ▶ Which word do you hear? | **гриб** · грип | The last consonant is voiced. · грип ends in a voiceless п. | гриб |
-| What’s behind the sign МАГАЗИН? | a museum · a magazine · **a shop** | A museum is музе́й. · The two words only look alike. · магази́н is a shop. | магази́н |
-| A friend asks **Як спра́ви?** ▶ What do you answer? | Будь ла́ска! · **До́бре!** · До́брий день! | Будь ла́ска! is “please” or “here you are”. · До́бре! is “fine”. · До́брий день! is a greeting. | до́бре |
-| You’re leaving the shop. What do you say? | Приві́т! ▶ · Як спра́ви? ▶ · **До поба́чення!** ▶ | Приві́т! is for meeting a friend. · Як спра́ви? is a question. · До поба́чення! is a polite goodbye. | До поба́чення! |
+| What does МАГАЗИН mean on a sign? | a museum · a magazine · **a shop** | A museum is музе́й. · The word looks like “magazine” but means “shop”. · магази́н means “shop”. | магази́н |
+| A friend asks **Як спра́ви?** ▶ How do you reply? | Будь ла́ска! · **До́бре!** · До́брий день! | Будь ла́ска! is “please” or “here you are”. · До́бре! is “fine”. · До́брий день! is a greeting. | до́бре |
+| You’re leaving the shop. What do you say? | Приві́т! ▶ · Як спра́ви? ▶ · **До поба́чення!** ▶ | Приві́т! is a greeting between friends. · Як спра́ви? asks how someone is. · До поба́чення! is a polite goodbye. | До поба́чення! |
 
 ## Voices and pictures
 
@@ -367,4 +369,4 @@ Anna Ohoiko’s recordings come from the free pages of [Ukrainian Lessons](https
 
 Halia Raptova, Zhenia Muzyka, Svitlana Churak and Nicolas Vion recorded most of the single words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Tohaomg recorded [lynx](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-рись.wav), [bread roll](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-булка.wav) and [Natalia](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Наталя.wav) for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
-The milk jug beside the bread follows [a jug](https://honchar.org.ua/collections/detail/1128) from Malyi Rozhyn, and the bag of letters [a woven bag](https://honchar.org.ua/collections/detail/3006) from Chernivtsi. Both are in the Ivan Honchar Museum in Kyiv. The umbrella follows [a painted panel](https://museum.mincult.gov.ua/en/collections/panno-buket-kvitiv-petrykivskyy-rozpys) by Liubov Davydenko in the Petrykivka Museum. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+The drawings of the milk jug and the bag of letters are based on [a jug](https://honchar.org.ua/collections/detail/1128) from Malyi Rozhyn and [a woven bag](https://honchar.org.ua/collections/detail/3006) from Chernivtsi. Both are in the Ivan Honchar Museum in Kyiv. The design on the umbrella comes from [a painted panel](https://museum.mincult.gov.ua/en/collections/panno-buket-kvitiv-petrykivskyy-rozpys) by Liubov Davydenko in the Petrykivka Museum. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
