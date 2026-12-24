@@ -33,8 +33,10 @@ All recordings are CC0 (public domain dedication), cut and re-encoded.
 | `birds.ogg` | [Dawn chorus in a coniferous forest](https://freesound.org/s/745273/), SamsterBirdies |
 | `river.ogg` | [River](https://freesound.org/s/124733/), Andy_Gardner |
 | `page.ogg` | [Page turn, big book](https://freesound.org/s/726518/), supaluci |
+| `room.ogg` | [Quiet air of a small church](https://freesound.org/s/427862/), leonelmail. Made louder |
+| `quill.ogg` | [A feather dragged across paper](https://freesound.org/s/615343/), microman502 |
 
-There is no synthetic voice.
+There is no synthetic voice and no sound made by a machine.
 
 ## Fonts
 
