@@ -1,0 +1,42 @@
+# Sources and licences · «Стіни Софії говорять»
+
+Every sentence on the screen is copied from the approved lesson,
+[`plans/history-drafts/sofia-walls-team/draft.md`](../../../plans/history-drafts/sofia-walls-team/draft.md).
+The lesson carries the sources of each statement.
+
+## Drawings (`art/`)
+
+Drawn by Claude Opus 5.6 for this film, 2026, [CC BY-SA 4.0](../../../LICENSE-CONTENT.md), with the
+exceptions in the table. They are interpretations, never evidence. The cathedral is an imagined view
+of the 11th-century building with thirteen domes. The princes and the princess are shapes without
+faces: nobody knows their faces, and we show no invented portrait of a real person. The writing in
+`chronicle.svg` imitates letters and says nothing.
+
+| File | What is not ours | Licence |
+| --- | --- | --- |
+| `deed.svg` | Vector trace of the drawing of [inscription 88](https://saintsophia.dh.gu.se/inscriptions/inscription/88/) by Viacheslav Korniienko, 2018, plate 225 | CC BY-NC, also for the trace |
+| `photo-deed.jpg` | Photograph of inscription 88, Viacheslav Korniienko, 2018, plate 224. Turned, trimmed, scaled | CC BY-NC |
+| `photo-aleks.jpg` | Photograph of [inscription 2781](https://saintsophia.dh.gu.se/inscriptions/inscription/2781/), Viacheslav Korniienko, 2020, plate 140. Trimmed, scaled | CC BY-NC |
+| `onuphrius.svg` | Drawn after [the fresco](https://commons.wikimedia.org/wiki/File:St._Onuphrius_-_Google_Art_Project.jpg) of Saint Onuphrius | Fresco: public domain |
+| `dove.svg` | Drawn after the dove that is older than the deed ([inscription 64](https://saintsophia.dh.gu.se/inscriptions/inscription/64/)) | Our drawing |
+| `map.svg` | River lines simplified from [OpenStreetMap](https://www.openstreetmap.org/copyright), © its contributors. They are the rivers of today | ODbL |
+
+The place where Rostyslav drowned is not known exactly. The mark stands on the Stuhna, not on a site.
+
+## Sound (`sound/`)
+
+All recordings are CC0 (public domain dedication), cut and re-encoded.
+
+| File | Recording |
+| --- | --- |
+| `scratch.ogg` | [“Engraving into stone with rock”](https://freesound.org/s/616957/), TRP |
+| `birds.ogg` | [Dawn chorus in a coniferous forest](https://freesound.org/s/745273/), SamsterBirdies |
+| `river.ogg` | [River](https://freesound.org/s/124733/), Andy_Gardner |
+| `page.ogg` | [Page turn, big book](https://freesound.org/s/726518/), supaluci |
+
+There is no synthetic voice.
+
+## Fonts
+
+Alegreya by Juan Pablo del Peral, [SIL Open Font License](font/OFL.txt). Old letters use FreeSerif, free
+software under GPL 3 with the exception for embedding in documents.
