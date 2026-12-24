@@ -1,0 +1,58 @@
+# Іван Богун: what the second editor changed, and why
+
+GPT-6.3 Astra wrote the first text ([commit 3730f67](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/3730f67892131c6c9c37d60426a4cfd519bcc1ba/plans/bio-drafts/ivan-bohun/draft.md)). Claude Opus 5.6 edited it and built the page. The eight chapters, seven of their eight titles, the opening in the monastery of Vinnytsia and the return to it in the last lines are Astra's.
+
+`fact-check.md` and `scenes.md` are Astra's and follow the first text. The notes of the present text are in `draft.md`. Every added or changed fact stands beside its passage in `additions.md`. Claim numbers are those of the [source pack](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/f3b71aa54ad5173461cc4e3ed68ac25fd8a0ba0e/plans/bio-drafts/ivan-bohun-sources/sources.md).
+
+## The weak places
+
+**Kodak in 1647 or the Donets (25, 26).** The prison is told as the historian's story, «за її словами». The same paragraph says that she named no document in the conversation and that she once placed him on the Donets.
+
+**Bohun and Fedorenko (9–12, 34, 112, 140).** Chapter VI starts with the scene on the road to Pereiaslav, where a colonel and his son Tymofii meet the envoys. Only then does the reader learn that the envoys wrote down another surname. Both historians get their best argument, and the question stays open. The wound at Zbarazh (33) and the signature under the Swedish treaty (140) are in «Де розходяться свідчення», because they repeat the same doubt. The father's name (5, 6) is a guess and stands only under «Рід».
+
+**The death (164–170).** The story gives what the witnesses wrote: the order to kill, the note between the lines of a diary, the king's letter. Then it gives three versions in one short paragraph and chooses none. The date 27 February is the day of the council and the arrest. The timeline says so.
+
+**World dates.** The pack took them from Wikipedia. The page keeps only those that an opened Ukrainian textbook confirms. The Cretan war, Konotop and the return of the Stuarts went out.
+
+**Cover.** The lithograph of 1884 is 480 pixels wide and too small. The cover is Mykola Ivasiuk's large painting of 1900. The caption says that the face is imagined. Picture 10 of the pack is not used.
+
+## What changed in the telling
+
+- **The opening scene now speaks.** The diary gives the words of both sides at the monastery (Д2). The slip «Верніть нам товариша!» explains why the Cossacks stayed, which the first text did not tell.
+- **One war sentence and one state sentence** come first for a reader who does not know who fights whom.
+- **Historians left the scenes.** Hurzhii, Yakovleva, Stepankov and Yakovenko were named more than twenty times. They remain where they disagree or where only one of them says a thing.
+- **Lists of numbers went to the notes:** the two Bohuns of the register, the counts of the dead, the size of the garrison of Uman.
+- **The last lines** bring back the two warnings, at Vinnytsia and at the Desna, without explaining them.
+
+## Scenes and details that came in
+
+| Where | What | Why |
+| --- | --- | --- |
+| I | «Верніть нам товариша!», the regiment of Uman, the hostages (Д2) | the turn of the scene in the words of the diary |
+| II | the crackling reeds (21), the Polish hetman who «searches» for Bohun (Д5) | a sound, and a joke of history |
+| III | the fig at the council in Sharhorod (Д7) | the reader sees that the enemy camp quarrels too |
+| III | the password and the blow with a flagstaff (Д8) | Kochowski's tale is told in full, and as his tale |
+| IV | the ready dinner, the ducks, the king's joke (Д11) | the defeat through the eyes of the victors |
+| V | the crowd that attacks the castle (Д12), the word «стація» explained (Д13) | without it nobody understands why a man dies for one word |
+| V | the third version of the cry «Орда!» (Д14) | a report says that Bohun had already escaped |
+| V | the chronicler's sigh over Tymish (Д15), the Cossacks who refuse to fight for neighbours (Д16) | two voices |
+| VI | the night arrival and the hundred riders (Д17), the king's pardon (Д19) | the dispute about Fedorenko starts as a scene |
+| VII | the talk at Korsun and the hetman's anger (Д22), Skuratov's complaint (Д23), the letter of 1659 at length (Д24) | Bohun's politics in spoken words |
+| VIII | the weather and the note between the lines (Д25), the whole letter of the king (Д26) | the death is seen through two sheets of paper |
+
+## What moved out
+
+- The two Bohuns of the register, the wound at Zbarazh, the letter from Uman in 1651, the battles with Pushkar, the Swedish treaty, the raid at Zhvanets, the talers from Pryluka and the plate in Czarniecki's mouth. They stopped the story. Some are in the disputes or in the timeline.
+- Details that need a second dispute to be understood: his noble birth (3) and the letters to the khan (91).
+
+## Corrected against the passages
+
+The table in `additions.md` has them one by one. Three that matter most:
+
+- The khan did not carry the hetman off at Berestechko. The hetman rode after him and was held.
+- Czarniecki was shot through both cheeks. The encyclopedia says a bullet, a letter of the time an arrow. The text names neither.
+- Two excerpts of the 1991 article had the wrong printed page in the working notes. All of them are on page 141.
+
+## Language
+
+Word forms were checked in VESUM. It lacks only surnames, one place name and old words inside quotations («Коморовим», «фіґа», «їлисьте», «зросши»). Stress marks are from ULIF; «очерет» has none there, so its stress is from СУМ-20. Meanings are from СУМ-20 in the copy on slovnyk.me, and from ВТС where the card says so. Old spelling is modernised in the story and kept in the notes. No Russian-language source was used, and no СУМ-11.
