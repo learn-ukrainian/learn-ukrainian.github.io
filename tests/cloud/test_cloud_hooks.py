@@ -129,6 +129,19 @@ def test_a_setup_that_stopped_before_python_leaves_commits_refused(tmp_path: Pat
     assert clone.head() == before
 
 
+def test_a_hooks_path_of_the_image_does_not_hide_the_checks(tmp_path: Path) -> None:
+    """Defect class: a global ``core.hooksPath`` makes Git ignore the installed checks silently."""
+    clone = Clone(tmp_path)
+    clone.git("config", "--global", "core.hooksPath", str(tmp_path / "image-hooks"))
+    assert clone.install().returncode == 0
+    clone.provide_python()
+
+    refused = clone.git("commit", "-q", "--allow-empty", "-m", f"docs: {TOKEN}" + TRAILER, check=False)
+
+    assert refused.returncode != 0
+    assert "Credential token" in refused.stderr
+
+
 @pytest.mark.parametrize("kind", ["file", "dangling link"])
 def test_the_installer_leaves_the_hooks_of_our_own_hosts_alone(tmp_path: Path, kind: str) -> None:
     clone = Clone(tmp_path)

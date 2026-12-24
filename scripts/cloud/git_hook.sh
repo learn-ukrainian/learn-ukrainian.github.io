@@ -26,6 +26,8 @@ case "$stage" in
     updates="$(cat)"
     bash "$launcher" "$root/scripts/cloud/scan_messages.py" --push <<<"$updates"
     bash "$launcher" "$root/.githooks/check-pytest-stamp.py" "$@" <<<"$updates"
+    # The type check of an earlier commit leaves a cache that the gate would refuse as an untracked input.
+    git -C "$root" clean -fdXq .mypy_cache
     # The secret, leak and X-Agent checks over every outgoing commit.
     bash "$launcher" "$root/.githooks/pre_push_gate.py" --launcher "$launcher" --config "$config" "$@" <<<"$updates"
     if command -v git-lfs >/dev/null; then

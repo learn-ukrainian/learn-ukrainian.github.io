@@ -53,4 +53,8 @@ exec bash "\$(git rev-parse --show-toplevel)/scripts/cloud/git_hook.sh" $name "\
 HOOK
   chmod 755 "$hooks/$name"
 done
+# A hooks path in the image's own Git settings would make Git ignore these without a word.
+if [[ "$(git -C "$repo" rev-parse --path-format=absolute --git-path hooks)" != "$hooks" ]]; then
+  git -C "$repo" config core.hooksPath "$hooks"
+fi
 echo "cloud setup: commit checks installed"
