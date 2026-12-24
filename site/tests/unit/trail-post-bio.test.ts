@@ -12,7 +12,10 @@ import {
   GET as getImage,
   getStaticPaths as imagePaths,
 } from '../../src/pages/bio/[person]/[image]';
-import { getStaticPaths as markdownPaths } from '../../src/pages/bio/[person].md';
+import {
+  GET as getMarkdown,
+  getStaticPaths as markdownPaths,
+} from '../../src/pages/bio/[person].md';
 import { buildTimeline, catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
 import { retired } from '../../src/data/bio/retired.mjs';
 import people from '../../src/data/bio/people.json';
@@ -143,28 +146,40 @@ test('every public life keeps its page, its Markdown file and both sizes of ever
   const container = await AstroContainer.create();
   const images = imagePaths();
   for (const life of catalog().entries) {
-    for (const paths of [getStaticPaths(), markdownPaths()]) {
-      expect(paths.filter((path) => path.params.person === life.slug)).toHaveLength(1);
+    const own = (path: { params: { person: string } }) => path.params.person === life.slug;
+    const pages = getStaticPaths().filter(own);
+    const exports = markdownPaths().filter(own);
+    expect([pages.length, exports.length], life.slug).toEqual([1, 1]);
+    // What an address answers is this life, not the life of another address.
+    const html = await container.renderToString(PersonPage as any, pages[0] as any);
+    const text = plainText(html);
+    const markdown = await (await getMarkdown(exports[0] as any)).text();
+    const opening = life.chapters[0].paragraphs[0].text
+      .map((part) => (typeof part === 'string' ? part : part.label))
+      .join('');
+    for (const passage of [life.title, opening]) {
+      expect(text, life.slug).toContain(passage);
+      expect(markdown, life.slug).toContain(passage);
     }
     // Spelled out here, so a picture lost inside imagesFor is noticed too.
     const expected = [life.opening, ...life.pictures].flatMap(({ file }) => [
       file + '.webp',
       file + '@2x.webp',
     ]);
-    const served = images.filter((path) => path.params.person === life.slug);
+    const served = images.filter(own);
     expect(
       served.map((path) => path.params.image),
       life.slug,
     ).toEqual(expected);
     // Each address answers with the bytes of its own file.
-    for (const { props } of served) {
-      const answer = await getImage({ props } as any);
-      const file = readFileSync('src/data/bio/entries/' + life.slug + '/' + props.image);
-      expect(answer.status, life.slug + '/' + props.image).toBe(200);
-      expect(file.equals(await answer.bytes()), life.slug + '/' + props.image).toBe(true);
+    for (const route of served) {
+      const name = life.slug + '/' + route.params.image;
+      const answer = await getImage(route as any);
+      expect(answer.status, name).toBe(200);
+      const file = readFileSync('src/data/bio/entries/' + name);
+      expect(file.equals(await answer.bytes()), name).toBe(true);
     }
     // And the addresses a browser asks for from the page are those same files.
-    const html = await container.renderToString(PersonPage as any, { props: { story: life } });
     const page = 'https://example.org/bio/' + life.slug + '/';
     const asked = [...html.matchAll(/<img [^>]*?src="([^"]*)" srcset="([^"]*) 1x, ([^"]*) 2x"/g)];
     expect(
