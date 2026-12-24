@@ -6,6 +6,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 from scripts.a1_course.page import CYRILLIC, Fault, Line, Page
 from scripts.audit.check_lesson_text import scan_text
@@ -30,6 +31,7 @@ ORDER = re.compile(
     r"|[Rr]emember|[Cc]ompare|[Ff]ind|[Ww]rite|[Tt]race|[Ll]earn(?! Ukrainian\b)|[Tt]ake|[Oo]pen|[Gg]o|[Pp]oint|[Cc]opy|[Tt]ype|[Ii]magine"
     r"|[Tt]hink|[Cc]over|[Cc]ount|[Mm]atch|[Pp]ick|[Uu]se|[Pp]ut|[Mm]ake|[Dd]o|[Dd]on[’']t|[Ll]et[’']s)\b(?! you\b)[^.!?]*)"
 )
+APOLOGY = "AI apology text"  # as the shared scan calls it
 TAUGHT_APOLOGY = re.compile(r"\bsorry,? (?:but )?I\b", re.I)
 # Units 1-6 explain in English and give directions in English; from unit 7 on, familiar directions are Ukrainian.
 ENGLISH_UNTIL_UNIT = 6
@@ -54,6 +56,11 @@ def _line_faults(line: Line, unit: int, title: str) -> Iterator[str]:
         yield f"a direction or heading only in Ukrainian: {_described(line)}"
 
 
+def _surface(text: str) -> list[dict[str, Any]]:
+    found: list[dict[str, Any]] = scan_surface_text(text, level="a1", include_language_policy=False)["findings"]
+    return found
+
+
 def text_faults(page: Page, unit: int) -> list[Fault]:
     faults = [
         Fault(page.lesson, line.place, reason) for line in page.lines for reason in _line_faults(line, unit, page.title)
@@ -62,10 +69,12 @@ def text_faults(page: Page, unit: int) -> list[Fault]:
     english = [page.title, *page.meanings.values(), *(line.text for line in page.lines if line.key == "translationEn")]
     taught = [phrase for phrase in english if TAUGHT_APOLOGY.search(phrase)]
     for line in page.lines:
-        text = line.text
+        rest = line.text
         for phrase in taught:
-            text = text.replace(phrase, " ")
-        surface = scan_surface_text(text, level="a1", include_language_policy=False)["findings"]
+            rest = rest.replace(phrase, " ")
+        surface = _surface(line.text)
+        if APOLOGY not in [f["message"] for f in _surface(rest)]:
+            surface = [f for f in surface if f["message"] != APOLOGY]
         faults += [Fault(page.lesson, line.place, f"{f['message']}: “{f['text']}”") for f in surface]
         faults += [Fault(page.lesson, line.place, f.problem) for f in scan_text(line.text, Path("lesson.md")) if f.level == "error"]  # fmt: skip
     return list(dict.fromkeys(faults))
