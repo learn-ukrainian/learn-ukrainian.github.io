@@ -65,8 +65,8 @@
         "claude-opus-5-6"
       ],
       "read": 8,
-      "of": 1253,
-      "text": "check3",
+      "of": 1252,
+      "text": "8c0f3e2d",
       "faults": []
     },
     {
@@ -77,7 +77,7 @@
       ],
       "read": 44,
       "of": 1253,
-      "text": "check4",
+      "text": "0508d870",
       "faults": [
         {
           "words": "3bbf5ef2",
@@ -95,8 +95,8 @@
         "claude-opus-5-6"
       ],
       "read": 13,
-      "of": 1253,
-      "text": "check7",
+      "of": 1252,
+      "text": "8c0f3e2d",
       "faults": []
     }
   ],

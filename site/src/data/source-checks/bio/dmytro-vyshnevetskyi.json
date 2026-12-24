@@ -66,7 +66,7 @@
       ],
       "read": 6,
       "of": 1175,
-      "text": "check3",
+      "text": "88e7568b",
       "faults": []
     },
     {
@@ -77,7 +77,7 @@
       ],
       "read": 47,
       "of": 1175,
-      "text": "check4",
+      "text": "bdd58458",
       "faults": [
         {
           "words": "c0987392",
@@ -117,7 +117,7 @@
       ],
       "read": 19,
       "of": 1175,
-      "text": "check7",
+      "text": "88e7568b",
       "faults": [
         {
           "words": "c2deb9e4",

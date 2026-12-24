@@ -108,7 +108,7 @@
       ],
       "read": 10,
       "of": 1051,
-      "text": "check3",
+      "text": "4266aa6a",
       "faults": []
     },
     {
@@ -119,7 +119,7 @@
       ],
       "read": 154,
       "of": 1051,
-      "text": "check5",
+      "text": "ee285cc5",
       "faults": [
         {
           "words": "0073d1aa",
@@ -201,7 +201,7 @@
       ],
       "read": 9,
       "of": 1051,
-      "text": "check7",
+      "text": "4266aa6a",
       "faults": []
     }
   ],

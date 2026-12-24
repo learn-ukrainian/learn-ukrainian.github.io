@@ -79,9 +79,9 @@
       "wrote": [
         "claude-opus-5-6"
       ],
-      "read": 8,
+      "read": 7,
       "of": 606,
-      "text": "check3",
+      "text": "64b9d902",
       "faults": [
         {
           "words": "0102e875",
@@ -100,7 +100,7 @@
       ],
       "read": 20,
       "of": 606,
-      "text": "check4",
+      "text": "4c8e9fd2",
       "faults": [
         {
           "words": "8e61512b",
@@ -126,7 +126,7 @@
       ],
       "read": 25,
       "of": 606,
-      "text": "check7",
+      "text": "64b9d902",
       "faults": []
     }
   ],

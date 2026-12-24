@@ -79,7 +79,7 @@
       ],
       "read": 13,
       "of": 1089,
-      "text": "check3",
+      "text": "90c49798",
       "faults": [
         {
           "words": "1f3626a7",
@@ -98,7 +98,7 @@
       ],
       "read": 61,
       "of": 1089,
-      "text": "check4",
+      "text": "8ba09963",
       "faults": [
         {
           "words": "9ee64c88",
@@ -129,9 +129,20 @@
       "wrote": [
         "claude-opus-5-6"
       ],
-      "read": 21,
+      "read": 17,
       "of": 1089,
-      "text": "check7",
+      "text": "90c49798",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 1089,
+      "text": "90c49798",
       "faults": []
     }
   ],
