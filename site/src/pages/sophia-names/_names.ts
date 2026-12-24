@@ -24,8 +24,9 @@ export function tidy(typed: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
+const LETTERS = '[абвгґдеєжзиіїйклмнопрстуфхцчшщьюя]+';
 /** Two letters or more, all from the Ukrainian alphabet. The page asks the portal for nothing else. */
-export const isUkrainian = (name: string) => /^[абвгґдеєжзиіїйклмнопрстуфхцчшщьюя’-]{2,}$/i.test(name);
+export const isUkrainian = (name: string) => new RegExp(`^(?=..)${LETTERS}(?:[’-]${LETTERS})*$`, 'i').test(name);
 
 /**
  * Forms of one name. Each line follows the entry for the name in the etymological dictionary (ЕСУМ),
@@ -51,38 +52,63 @@ function stems(name: string): string[] {
   const stem = name.length > 3 || endsInA(name) ? name.replace(/(?<=..)[аеєиіїоуюяьй]$/, '') : name;
   // The portal writes both Йоанн and Йоан.
   if (/оанн?$/.test(stem)) return [single(stem)];
-  // Федір, Федора: the vowel changes when an ending opens the syllable. Not in Гліб or Леонід.
-  return [...new Set([stem, stem.replace(/і(?=[внпр]$)/, 'о')])];
+  // Ольга, Ользі.
+  if (/[гкх]а$/.test(name)) return [stem, stem.slice(0, -1) + { г: 'з', к: 'ц', х: 'с' }[stem.slice(-1)]];
+  // Федір, Федора: the vowel changes when an ending opens the syllable. Not in Віра, Гліб or Леонід.
+  return stem === name ? [...new Set([stem, stem.replace(/і(?=[внпрш]$)/, 'о').replace(/^Лев$/, 'Льв')])] : [stem];
 }
 
 /** What to ask the portal. Some of its texts write й and ї as two characters, and its search tells the two apart. */
 export const queries = (name: string) => [...new Set(stems(name).flatMap((stem) => [stem, stem.normalize('NFD')]))];
 
 const HOLY_BEFORE = /(?<!\p{L})(?:(?:св\.|свят\S*|апостол\S*|архангел\S*|пророк\S*|мученик\S*)(?:\s+\S+\s+[{(]?(?:та|і|й)[})]?)?|день)\s*[{([]?\s*$/iu;
-const HOLY_AFTER = /^[,\s]*(?:свят(?:ий|а|ого|ої|ому|ій)(?!\p{L}))/iu;
+const HOLY_AFTER = /^\s+свят(?:ий|а|ого|ої|ому|ій)(?!\p{L})/iu;
+/** «Йоанн 78.» refers to a text, not to a person. */
+const CITED = /^\s+\d{1,3}\s*(?:[.,;]|$)/;
 
-function find(name: string, text: string, ends: string): [number, number] | null {
+/**
+ * Case endings by the last letter of the name, so that Миколай does not find Микола. The address
+ * («Стефане», «Маріє») is left out: on these walls it calls a saint. «Федір Стефані» has a surname.
+ */
+const endings = (name: string) =>
+  name.endsWith('а') ? '[аиіу]|ою'
+  : name.endsWith('я') ? '[яіїю]|[еє]ю'
+  : name.endsWith('й') ? '[йяюї]|єм|єв[иі]'
+  : name.endsWith('ь') ? '[ьяюі]|лю|ем|ев[иі]'
+  : '|[аяоую]|(?<!\\p{Lu}\\p{L}+ \\p{L}+)і|’ю|[ое]м|[ое]в[иі]';
+
+/**
+ * Women's names that are also a man's name in the genitive («Богдана»: Богдан). ВЕСУМ has both forms;
+ * Йоанн and Настасій stand on the walls.
+ */
+const ALSO_A_MAN = new RegExp(`^(?:\\p{L}+слав|${(
+  'Адріан Альбін Богдан Валентин Даниїл Данієл Домінік Зорян Йоан Йоанн Каміл Лук’ян Любомир Маркіян Мар’ян Мілан ' +
+  'Олександр Осип Павл Петр Роман Руслан Северин Серафим Симон Теодор Устин Федор Феодор Феофіл Юліан Юстин Ян'
+).replaceAll(' ', '|')})а$|^(?:${(
+  'Агапі Анастасі Антоні Арсені Афанасі Валері Віталі Дарі Євгені Зинові Зінові Іларі Клавді Корнелі Лукі Настасі ' +
+  'Теодосі Тодосі Федосі Феодосі Юлі Лес Олес'
+).replaceAll(' ', '|')})я$`, 'u');
+const OF_A_MAN = /(?<!\p{L})(?:[Рр]аба (?:Божого|свого|твого)|[Мм]онахів|[Гг]рішного)(?:[\s,{}()]+\p{Ll}[\p{L}’]*)*[\s,{}()]+$/u;
+
+/** «Богдана» or «Богдану» can be a man; «Богданою» cannot. */
+const maybeAMan = (name: string, word: string, before: string) =>
+  (ALSO_A_MAN.test(name) && /[ая]$|(?<![оеє])[ую]$/.test(word)) || (endsInA(name) && word === name && OF_A_MAN.test(before));
+
+function find(name: string, text: string, sure: boolean): [number, number] | null {
   const word = new RegExp(
-    `(?<![\\p{L}’])(?:${stems(name).map((stem) => stem.replace(/оан$/, 'оанн?')).join('|')})(?:${ends})(?![\\p{L}’])`, 'gu',
+    `(?<![\\p{L}’])(?:${stems(name).map((stem) => stem.replace(/оан$/, 'оанн?')).join('|')})(?:${endings(name)})(?![\\p{L}’])`, 'gu',
   );
-  for (const { index, 0: { length } } of text.matchAll(word)) {
-    if (!HOLY_BEFORE.test(text.slice(0, index)) && !HOLY_AFTER.test(text.slice(index + length))) return [index, index + length];
+  for (const { index, 0: hit } of text.matchAll(word)) {
+    const before = text.slice(0, index);
+    const after = text.slice(index + hit.length);
+    if (HOLY_BEFORE.test(before) || HOLY_AFTER.test(after) || CITED.test(after)) continue;
+    if (!sure || !maybeAMan(name, hit, before)) return [index, index + hit.length];
   }
   return null;
 }
 
-/**
- * Case endings by the last letter of the name, so that Миколай does not find Микола. The address
- * («Стефане», «Маріє») is left out: on these walls it calls a saint.
- */
-const endings = (name: string) =>
-  endsInA(name) ? '[аяиіїую]|[оеє]ю'
-  : name.endsWith('й') ? '[йяюї]|єм|єв[иі]'
-  : name.endsWith('ь') ? '[ьяюі]|ем|ев[иі]'
-  : '|[аяоую]|[ое]м|[ое]в[иі]';
-
 /** Where the name stands in a translation, in any case form. A surname made from it or a saint does not count. */
-export const place = (name: string, translation: string) => find(name, translation, endings(name));
+export const place = (name: string, translation: string) => find(name, translation, true);
 
 /**
  * The living dative: the name after "servant his" on the wall and in Ukrainian today.
@@ -95,23 +121,17 @@ export function dative({ reading, translation }: Inscription, name: string): { w
   return place(name, modern) ? { wall, modern } : null;
 }
 
-const OF_A_MAN = /(?<!\p{L})(?:раба (?:Божого|свого|твого)|монахів|грішного)(?!\p{L})[^.]*$/iu;
-
-/** The inscriptions that name this person: the living dative first, then the oldest. */
+/**
+ * The inscriptions that name this person: the living dative first, then the oldest. `unclear` tells
+ * that others were left out, because the word may be a man's name there.
+ */
 export function pick(answer: Inscription[], name: string): { found: Inscription[]; unclear: boolean } {
-  const found = [...new Map(answer.map((one) => [one.id, one])).values()]
+  const named = [...new Map(answer.map((one) => [one.id, one])).values()]
     // The portal marks captions of painted saints with these two genres.
-    .filter((one) => !one.genres.some((genre) => genre === 'Signature' || genre === 'Theonym') && place(name, one.translation))
+    .filter((one) => !one.genres.some((genre) => genre === 'Signature' || genre === 'Theonym') && find(name, one.translation, false));
+  const found = named.filter((one) => place(name, one.translation))
     .sort((a, b) => Number(!dative(a, name)) - Number(!dative(b, name)) || (a.first ?? 9999) - (b.first ?? 9999));
-  // «Богдана» can be a woman, or Богдан in another case. When the answer also names Богдан, or the
-  // words before the name speak of a man, we cannot tell.
-  const unclear = endsInA(name) && found.length > 0 && (
-    answer.some((one) => find(name, one.translation, '|[ьй]|[оеє]м|[оеє]в[иі]')) ||
-    found.some(({ translation }) => {
-      const [from, to] = place(name, translation)!;
-      return translation.slice(from, to) === name && OF_A_MAN.test(translation.slice(0, from));
-    }));
-  return { found: unclear ? [] : found, unclear };
+  return { found, unclear: found.length < named.length };
 }
 
 export function dates({ first, last }: Pick<Inscription, 'first' | 'last'>): string {

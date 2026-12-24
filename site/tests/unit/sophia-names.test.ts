@@ -30,19 +30,23 @@ test('defect class: case, stress mark, apostrophe, surname or stray symbols in a
 
 test('defect class: the portal is asked for a name that is not in Ukrainian letters', () => {
   expect(['Марко', 'Дем’ян', 'Єва', 'Ґава'].every(isUkrainian)).toBe(true);
-  expect(['Mark', 'Мaрко', 'Элла', 'Крым', 'О', ''].some(isUkrainian)).toBe(false);
+  expect(['Mark', 'Мaрко', 'Элла', 'Крым', 'О', '', '--', 'О-', '’’'].some(isUkrainian)).toBe(false);
 });
 
 test('defect class: a name in another case form is not found', () => {
   expect(queries('Марко')).toEqual(['Марк']);
   expect(queries('Федір')).toEqual(['Федір', 'Федор']);
   expect(queries('Гліб')).toEqual(['Гліб']);
+  expect(queries('Віра')).toEqual(['Вір']);
+  expect(queries('Ольга')).toEqual(['Ольг', 'Ольз']);
   expect(queries('Єва')).toEqual(['Єв']);
   expect(queries('Йона')).toEqual(['Йон', 'Йон'.normalize('NFD')]);
   for (const [name, text] of [
     ['Марко', 'Приклад для Марка'], ['Олена', 'Приклад про Олену'], ['Федір', 'Приклад Федора'],
     ['Андрій', 'Приклад Андрієві'], ['Ілля', 'Приклад Іллі'], ['Марія', 'Приклад Марії'], ['Іван', 'Іван-Приклад'], ['Іван', 'Прикладові-Івану'],
     ['Василь', 'Приклад Василеві'], ['Микола', 'Приклад Миколі'], ['Йоан', 'Приклад Йоанна'], ['Єва', 'Приклад Єви'],
+    ['Ольга', 'Приклад Ользі'], ['Лука', 'Приклад Луці'], ['Володимир', 'Приклад на Володимирі'], ['Данило', 'Приклад на Данилі'],
+    ['Любов', 'приклад Любові'], ['Любов', 'Приклад з Любов’ю'], ['Тиміш', 'Приклад Тимошеві'], ['Лев', 'Приклад Льва'],
   ]) {
     expect(finds(name, text), `${name}: ${text}`).toBe(true);
   }
@@ -53,15 +57,21 @@ test('defect class: a surname, a longer name or another name is shown as the vis
   for (const text of ['Приклад Маркович', 'Приклад Марків', 'Приклад Маркіян', 'маркований приклад', '']) {
     expect(finds('Марко', text), text).toBe(false);
   }
+  expect(finds('Віра', 'Приклад Вори')).toBe(false);
+  expect([finds('Марко', 'Марк 12.'), finds('Марко', 'Марко 12 травня')]).toEqual([false, true]);
+  expect([finds('Марія', 'Приклад Маріа'), finds('Стефан', 'Федір Стефані')]).toEqual([false, false]);
   expect(finds('Миколай', 'Приклад Микола')).toBe(false);
   expect(finds('Микола', 'Приклад Миколай')).toBe(false);
 });
 
 test('defect class: a man in the genitive case is shown to a visitor with a woman’s name', () => {
-  expect(pick([made('Приклад для Богдана'), made('Богдан, приклад')], 'Богдана')).toEqual({ found: [], unclear: true });
-  expect(pick([made('Приклад раба Божого Богдана')], 'Богдана')).toEqual({ found: [], unclear: true });
-  const woman = pick([made('Богдана, раба Божа')], 'Богдана');
-  expect([woman.found.length, woman.unclear]).toEqual([1, false]);
+  expect(pick([made('Приклад для Богдана')], 'Богдана')).toEqual({ found: [], unclear: true });
+  expect(pick([made('Приклад раба Божого {приклад} Зеника')], 'Зеника')).toEqual({ found: [], unclear: true });
+  expect(finds('Олена', 'Приклад раба свого Богдана, Олена')).toBe(true);
+  // A form that only a woman's name has stays, beside one that may be a man's.
+  const both = pick([made('Приклад для Богдана'), made('Приклад із Богданою')], 'Богдана');
+  expect([both.found.map(({ translation }) => translation), both.unclear]).toEqual([['Приклад із Богданою'], true]);
+  expect(place('Богдана', 'Для Богдана й Богдани')).toEqual([14, 21]);
   expect(finds('Лука', 'Приклад раба Божого Луки')).toBe(true);
 });
 
@@ -72,6 +82,7 @@ test('defect class: a saint is shown as a visitor', () => {
     expect(finds('Микола', text), text).toBe(false);
   }
   expect(finds('Стефан', 'Стефане, угоднику')).toBe(false);
+  expect(finds('Микола', 'Писав Микола, святого просячи')).toBe(true);
   expect(pick([made('Микола', { genres: ['Signature'] }), made('Микола', { genres: ['Theonym'] })], 'Микола').found).toEqual([]);
   // A record that names both a saint and a person stays, and the person is the one marked.
   const both = 'Святий Микола, пом’яни Миколу';

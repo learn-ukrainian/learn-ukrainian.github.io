@@ -31,6 +31,7 @@ const answers: Record<string, unknown[]> = {
   ],
   Йоан: [record(4, 'Вигаданий приклад для Йоанна.')],
   Богдан: [record(5, 'Приклад для Богдана.'), record(6, 'Богдан.')],
+  Роман: [record(7, 'Приклад для Романа.'), record(8, 'Приклад із Романою.')],
 };
 const image = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400"><path d="M50 200h800" stroke="#fff"/></svg>';
 
@@ -123,6 +124,9 @@ test('defect class: a missing name, a doubtful name, another form or foreign let
   await type(page, 'Богдана');
   await expect(page.locator('#missing h2')).toHaveText('Ми не знайшли імені «Богдана»');
   await expect(page.locator('#unclear')).toBeVisible();
+  await type(page, 'Романа');
+  await expect(page.locator('#found h2')).toHaveText('Романа: 1 напис');
+  await expect(page.locator('#left-out')).toBeVisible();
   await type(page, 'Іван');
   await expect(page.locator('#missing')).toBeVisible();
   await page.locator('#others').getByRole('button', { name: 'Йоан' }).click();
@@ -148,6 +152,57 @@ test('defect class: a late answer replaces the name the visitor asked for last',
   release();
   await page.waitForTimeout(300);
   await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+});
+
+test('defect class: the Back button leaves a later name on the screen', async ({ page }) => {
+  await portal(page);
+  await page.goto('/sophia-names/');
+  await page.evaluate(() => { location.hash = 'main'; });
+  await type(page, 'Марко');
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  await page.evaluate(() => { location.hash = 'main'; });
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  await type(page, 'Олена');
+  await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+  await page.goBack();
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  await page.goBack();
+  await page.goBack();
+  await expect(page.locator('#found')).toBeHidden();
+  await expect(page.getByLabel('Ваше ім’я')).toHaveValue('');
+});
+
+test('defect class: an answer is lost and asked for again when the browser has no room', async ({ page }) => {
+  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; });
+  const seen = await portal(page);
+  await page.goto('/sophia-names/');
+  for (const name of ['Марко', 'Олена', 'Марко']) await type(page, name);
+  await type(page, 'Олена');
+  await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+  await type(page, 'Марко');
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
+  const before = seen.asked.length;
+  await page.goBack();
+  await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+  expect(seen.asked).toHaveLength(before);
+});
+
+test('defect class: a stopped request turns a remembered answer or a message into a false outage', async ({ page }) => {
+  await portal(page);
+  await page.route(/[?&]q=%D0%9C%D0%B0%D1%80%D0%BA$/, () => {});
+  await page.goto('/sophia-names/');
+  await page.getByRole('button', { name: 'Олена' }).click();
+  await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+  await type(page, 'Марко');
+  await expect(page.locator('#wait')).toBeVisible();
+  await page.getByRole('button', { name: 'Олена' }).click();
+  await page.waitForTimeout(100);
+  await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+  await type(page, 'Марко');
+  await expect(page.locator('#wait')).toBeVisible();
+  await type(page, 'Mark');
+  await page.waitForTimeout(100);
+  await expect(page.locator('#letters')).toBeVisible();
 });
 
 test('defect class: an inscription stands without its record, its author or its licence', async ({ page }) => {

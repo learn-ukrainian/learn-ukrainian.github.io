@@ -73,6 +73,7 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
         </div>
       </div>
       <p>Людина, названа в написі, жила кілька століть тому. Однакове ім’я ще не означає, що це ваш предок.</p>
+      <p id="left-out" class="note" hidden>Є ще написи, де це слово може бути формою чоловічого імені. Їх ми не показуємо.</p>
       <article aria-labelledby="heading">
         <p id="translation"></p>
         <p id="braces" class="note" hidden>Слів у дужках {'{ }'} на стіні немає: їх додав перекладач.</p>
@@ -106,7 +107,7 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
 
     <section class="credits">
       <h2>Звідки це</h2>
-      <p>Написи дослідив В’ячеслав Корнієнко в дванадцятитомному «Корпусі графіті Софії Київської» (2009–2020). За його участю цю працю перетворено на відкриту базу даних. Прориси В’ячеслава Корнієнка мають ліцензію CC BY-NC.</p>
+      <p>Написи дослідив В’ячеслав Корнієнко у дванадцятитомному «Корпусі графіті Софії Київської» (2009–2020). За його участю цю працю перетворено на відкриту базу даних. Прориси В’ячеслава Корнієнка мають ліцензію CC BY-NC.</p>
       <p>Портал <a href={portal}>«Написи Святої Софії»</a> створив Гетеборзький університет разом із дослідниками Національного заповідника «Софія Київська» та Національного музею історії України. Ми показуємо написи просто з порталу і не зберігаємо їх на нашому сайті.</p>
       <p>Дати визначили дослідники, тому часто це проміжок, а не один рік. Один напис може називати кількох людей, і не завжди його залишила сама названа людина. Святих ми відсіюємо автоматично, тож можливі помилки.</p>
       <p>Як посилатися на портал: <cite lang="en">Westin, J., Almevik, G., Bridge, T., Tomasini, M., Karimi, A., Green, A. &amp; Alfter, D. (2024). Saint Sophia’s Inscriptions. v.1.6, Gothenburg Research Infrastructure in Digital Humanities. <a href={portal}>https://saintsophia.dh.gu.se/</a></cite></p>
@@ -172,11 +173,14 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
 
   // Answers live in this tab alone, so that a name is asked for once.
   const KEY = 'sophia-names:';
+  const kept = new Map<string, Answer>();
   function remembered(who: string): Answer | null {
+    if (kept.has(who)) return kept.get(who)!;
     try { return JSON.parse(sessionStorage.getItem(KEY + who) ?? 'null') as Answer | null; } catch { return null; }
   }
   function remember(who: string, answer: Answer) {
-    try { sessionStorage.setItem(KEY + who, JSON.stringify(answer)); } catch { /* No room or no storage: ask again. */ }
+    kept.set(who, answer);
+    try { sessionStorage.setItem(KEY + who, JSON.stringify(answer)); } catch { /* No room or no storage: this visit still remembers. */ }
   }
 
   /** One request after another: the portal is not ours. */
@@ -192,6 +196,7 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
 
   function state(shown: (typeof PANELS)[number] | null, message = '') {
     for (const id of PANELS) $(id).hidden = id !== shown;
+    if (shown !== 'found') found = [];
     const forms = shown === 'found' || shown === 'missing' ? otherForms(name) : [];
     $('others').hidden = !forms.length;
     $('others').querySelector('ul')!.replaceChildren(...forms.map((form) => {
@@ -254,7 +259,7 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
 
   function answered(answer: Answer) {
     found = answer.found;
-    $('unclear').hidden = !answer.unclear;
+    $('unclear').hidden = $('left-out').hidden = !answer.unclear;
     if (!found.length) return state('missing', `Ми не знайшли імені «${name}».`);
     $('heading').textContent = `${name}: ${inscriptions(found.length)}`;
     for (const id of ['previous', 'position', 'next']) $(id).hidden = found.length === 1;
@@ -264,13 +269,13 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
   /** Asks the portal only for a name that a visitor sent. */
   async function search(typed: string) {
     request.abort();
+    const mine = (request = new AbortController());
     name = tidy(typed);
     if (!isUkrainian(name)) return state('letters', 'Напишіть ім’я українськими літерами.');
     $('typed').textContent = name;
     const known = remembered(name);
     if (known) return answered(known);
     const who = name;
-    const mine = (request = new AbortController());
     $('slow').hidden = true;
     state('wait', 'Шукаємо на порталі…');
     const slow = setTimeout(() => { $('slow').hidden = false; $('status').textContent = 'Портал відповідає повільно.'; }, SLOW_MS);
@@ -298,7 +303,11 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
   function restore() {
     let typed = '';
     try { typed = decodeURIComponent(location.hash.slice(1)); } catch { /* A damaged link shows the empty page. */ }
-    if (typed === 'main' || typed === 'top') return;
+    if (typed === 'main' || typed === 'top') {
+      // The skip link keeps what the page shows, and Back to it brings that name again.
+      if (!history.state) return history.replaceState({ name }, '');
+      typed = (history.state as { name: string }).name;
+    }
     request.abort();
     request = new AbortController();
     input.value = typed;
