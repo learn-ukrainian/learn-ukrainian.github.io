@@ -60,7 +60,8 @@ function initMap(map: HTMLElement) {
     if (layer) show(layer.dataset.view!);
     const link = item.querySelector<HTMLAnchorElement>('strong a');
     const title = document.createElement('strong');
-    title.textContent = mark + '. ' + item.querySelector('strong')!.textContent;
+    const number = item.querySelector('.l-mark')!.textContent;
+    title.textContent = (number && number + '. ') + item.querySelector('strong')!.textContent;
     const parts = all(':scope > small, :scope > .l-about', item).map((el) => el.cloneNode(true));
     const go = document.createElement('a');
     if (link) go.href = link.hash;

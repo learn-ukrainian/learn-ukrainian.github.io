@@ -8,8 +8,36 @@ export function parsePage(html: string) {
     settings: { disableJavaScriptEvaluation: true, disableCSSFileLoading: true },
   });
   window.document.write(html);
+  writeOut(window.document);
   return window.document;
 }
+
+/** Some words of an old page appear only while its script runs. Write them into the page. */
+function writeOut(page: Document) {
+  const key = page.querySelector('ol.key');
+  if (!key) return;
+  // The name of the map that moves along with the story.
+  const name = page.querySelector('.follow #now')?.textContent;
+  if (name) {
+    const title = page.createElement('p');
+    title.className = 'map-title';
+    title.textContent = name;
+    key.parentElement!.prepend(title);
+  }
+  // Home towns: the story leads to them, but they have no number in the list.
+  for (const row of Array.from(page.querySelectorAll('[data-home]')) as HTMLElement[]) {
+    const mark = row.dataset.home!;
+    const [, town, text] = scriptOf(page).match(mark + ":\\['([^']+)','([^']+)'\\]")!;
+    row.dataset.at = mark;
+    key.insertAdjacentHTML(
+      'beforeend',
+      `<li data-stop="${mark}"><strong class="nm">${town}</strong><span class="tx">${text}</span>` +
+        `<a class="jump" href="#${row.id}">${GO}</a></li>`,
+    );
+  }
+}
+export const scriptOf = (page: Document) =>
+  Array.from(page.querySelectorAll('script'), (el) => el.textContent).join('\n');
 const squash = (text: string) => text.replace(/[ \t\r\n]+/g, ' ').trim();
 const textOf = (el: Element | null) => squash(el?.textContent ?? '');
 const has = (el: Element, ...names: string[]) => names.some((n) => el.classList.contains(n));
@@ -201,12 +229,11 @@ function drawing(svg: Element, css: Rule[]) {
     copy.removeAttribute('id');
     use.replaceWith(copy);
   }
-  // A place on a second map carries its number in a class: c2 is stop 2.
+  // A place on a second map carries its number in a class: c2 is stop 2. A home town is h24.
   for (const place of Array.from(svg.querySelectorAll('g.town'))) {
-    const mark = place.getAttribute('class')!.match(/\bc(\d+)\b/)?.[1];
+    const mark = place.getAttribute('class')!.match(/\b(?:c(?=\d))?(h?\d+)\b/)?.[1];
     if (!mark) continue;
     place.setAttribute('data-stop', mark);
-    place.classList.add('stop');
   }
   // The spoken name of a mark holds the words that stand on it, its number included.
   for (const mark of Array.from(svg.querySelectorAll('g[aria-label]'))) {
@@ -239,6 +266,8 @@ function drawing(svg: Element, css: Rule[]) {
   }
   for (const el of all) {
     for (const [key, value] of styles.get(el)!) el.setAttribute(key, value);
+    // The town answers like a stop, but keeps the look of a town.
+    if (el.matches('.town[data-stop]')) el.classList.add('stop');
     const kept = [...el.classList].filter((name) => KEPT.has(name));
     if (has(el, 'stop')) {
       el.setAttribute('role', 'button');
@@ -285,10 +314,12 @@ function map(
   style: string,
 ): Block {
   const lines = main.querySelector('.legend');
+  const title = textOf(main.querySelector('.map-title'));
   const found = script.match(/\bVIEWS=(\{.*?\})[,;]/)?.[1];
   const views = Object.entries((found ? JSON.parse(found) : {}) as Record<string, number[]>);
   return {
     type: 'map',
+    ...(title ? { title } : {}),
     drawings: drawings as [string],
     ...(lines ? { legend: legend(lines, style) as [never] } : {}),
     ...(views.length
@@ -371,7 +402,7 @@ export function convertPage(source: string) {
       .join('\n');
   const style = gather('style');
   const css = rules(style);
-  const script = gather('script');
+  const script = scriptOf(page);
   const sections: LessonData['sections'][number][] = [];
   let cover: Picture | undefined;
 

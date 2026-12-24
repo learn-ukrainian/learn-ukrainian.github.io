@@ -87,6 +87,7 @@ const row = z.object({
 const map = z.object({
   type: z.literal('map'),
   id: id.optional(),
+  title: plain.optional(),
   drawings: z.array(drawing).nonempty(),
   // What the lines and colours mean. The swatch is a small drawing.
   legend: z
@@ -106,6 +107,7 @@ const map = z.object({
   stops: z
     .array(
       z.object({
+        // The number or letter on the map. A place without one has a name such as h24.
         mark: plain,
         square: z.literal(true).optional(),
         name: plain,

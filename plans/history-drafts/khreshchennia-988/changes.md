@@ -66,3 +66,7 @@ The review of 23 December 2026 read head `0194a0f9aca` and asked for changes. Ev
 One more place of the same kind was found. The caption under the prince’s baptism told the news of the Life («княжа купіль була вже давно позаду») one paragraph before the text does. That sentence is gone.
 
 Also searched: all other captions for things told too early, all dashes, the years of buildings, у/в (Правопис 2019, § 23), and the other stops on both maps. Nothing else had to change. Two places have «з» where § 25 would first suggest «із» («Ігор з людьми», «Загадка з червоним»), and three have «й» after «я» or «ї». They stay: the note to § 25 allows an author’s preference, and § 24 itself prints «шелестіння й гомін».
+
+## Correction on the way into the site (#14382)
+
+The caption «Каміння в повітрі» said «ще нікого не влучило». In the sense «hit the target» the verb takes «у кого» (ВТС and СУМ-20, «влучати»), so it now says «ще ні в кого не влучило». Found by the Ukrainian review of #14382. Nothing else changed after the approval in #14356.

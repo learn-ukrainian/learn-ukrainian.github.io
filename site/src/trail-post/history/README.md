@@ -19,7 +19,7 @@ Run these from `site/`.
      --slug <slug> --year=1054 --era ochre
    ```
 
-   Write a year before our era as `--year=-3900`. If the page has no opening picture, name one from the lesson with `--cover <file>`. Then add its credit to
+   Write a year before our era as `--year=-3800`. If the page has no opening picture, name one from the lesson with `--cover <file>`. Then add its credit to
    `cover.caption` in `lesson.json`, in the words of the note under that picture.
 
    For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
@@ -28,8 +28,8 @@ Run these from `site/`.
 3. The import stops, and says where, when a word, stress mark, link or picture would change, when
    the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a
    new part. Never edit the text to make it pass.
-4. The import may end with a list of sentences that the old page kept only in its script. They are
-   not on the site. Show the list to the author.
+4. The import also stops when the script of the page holds words that would be lost. Home towns and
+   the name of a moving map come along (`writeOut` in `convert.ts`); extend it for anything new.
 5. Look at the hidden page. The test build shows it at `/hist/`:
 
    ```bash

@@ -1,7 +1,7 @@
 // Compares an approved page with the lesson made from it. Nothing may be lost,
 // added or changed: words, stress marks, links, pictures and their descriptions.
 import type { Element } from 'happy-dom';
-import { navOf, parsePage } from './convert.ts';
+import { navOf, parsePage, scriptOf } from './convert.ts';
 import { blocksOf, GO, picturesOf, type LessonData } from './lesson.ts';
 
 // Controls of the one-file page. The site has its own.
@@ -20,6 +20,19 @@ const CONTROLS = [
 ].join();
 // The headings of the dates. On a phone the page repeats them in every line.
 const HEADS = '.tlh, .tl-head, .yr.top, .who, .tag, .wh';
+
+// The script of the one-file page may hold words for its controls, and no others.
+const SCRIPTED = new Set([
+  'Показати карту',
+  'Сховати карту',
+  'Назад до розповіді',
+  'Назад до карти',
+  GO,
+]);
+const spokenBy = (script: string) =>
+  [...script.matchAll(/(['"`])((?:(?!\1).)*[а-яіїєґ](?:(?!\1).)*)\1/gi)]
+    .map(([, , text]) => decode(text).trim())
+    .filter((text) => !SCRIPTED.has(text));
 
 const decode = (html: string) =>
   html
@@ -99,6 +112,7 @@ export function compareWithApproved(source: string, data: LessonData) {
       ? b.stops.flatMap((stop) => (stop.to ? [(stop.go ?? GO) + ' → #' + stop.to] : []))
       : [],
   );
+  const all = own.map(decode).join('\n');
   const contents = (nav: LessonData['nav']) => nav.map(({ to, label }) => label + ' → #' + to);
   return {
     contents: difference(contents(navOf(page)), contents(lesson.nav)),
@@ -106,6 +120,7 @@ export function compareWithApproved(source: string, data: LessonData) {
       tokens(decode(main.innerHTML)),
       own.flatMap((text) => tokens(decode(text))),
     ),
+    script: { lost: spokenBy(scriptOf(page)).filter((text) => !all.includes(text)), added: [] },
     links: difference([...hrefs(main.innerHTML), ...jumps], [...own.flatMap(hrefs), ...targets]),
     heads: difference(heads, kept),
     pictures: difference(

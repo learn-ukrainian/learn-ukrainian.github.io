@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { validateLesson } from '../../src/trail-post/history/lesson';
+import { blocksOf, validateLesson } from '../../src/trail-post/history/lesson';
 import { compareWithApproved, differs } from '../../src/trail-post/history/proof';
 import { lessonFrom, page } from '../helpers/history-lesson';
 
@@ -51,6 +51,19 @@ describe('import of a history lesson', () => {
     expect(JSON.stringify(lessonFrom(map('Вівтар')))).toContain('10</text> <text');
     expect(spoken('10. Вівтар')).toBe('10 Вівтар');
     expect(spoken('Наблизити: Вівтар')).toBe('Наблизити: 10 Вівтар');
+  });
+
+  it('keeps the words that only the script of the page shows', () => {
+    const moving = page
+      .replace('data-at="1" data-lab="Стіна"', 'data-at="1" data-home="h7"')
+      .replace('</svg>', '<g class="town h7"><text>Канів</text></g></svg>')
+      .replace("var a='x';", "var home={h7:['Канів','Звідси родом майстер.']};");
+    const lesson = lessonFrom(moving);
+    expect(blocksOf(lesson).find((b) => b.type === 'row')).toMatchObject({ at: { stop: 'h7' } });
+    expect(JSON.stringify(lesson)).toContain('Звідси родом майстер.');
+    expect(differs(compareWithApproved(moving, lesson))).toBe(false);
+    const unknown = page.replace("var a='x';", "var a='Ще одне речення';");
+    expect(compareWithApproved(unknown, lesson).script.lost).toEqual(['Ще одне речення']);
   });
 
   it.each([
