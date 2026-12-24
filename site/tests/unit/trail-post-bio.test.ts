@@ -155,11 +155,12 @@ test('missing, string-valued or retired publication flags cannot create person o
 
 test('every public life keeps its page, its Markdown file and both sizes of every picture (defect class: bio_public_life_route_missing)', async () => {
   const container = await AstroContainer.create();
-  const images = imagePaths();
+  // Each call reads and checks every life again, so they stay outside the loop.
+  const [routes, exported, images] = [getStaticPaths(), markdownPaths(), imagePaths()];
   for (const life of catalog().entries) {
     const own = (path: { params: { person: string } }) => path.params.person === life.slug;
-    const pages = getStaticPaths().filter(own);
-    const exports = markdownPaths().filter(own);
+    const pages = routes.filter(own);
+    const exports = exported.filter(own);
     expect([pages.length, exports.length], life.slug).toEqual([1, 1]);
     // What an address answers is this life, not the life of another address.
     const html = await container.renderToString(PersonPage as any, pages[0] as any);
