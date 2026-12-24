@@ -1,8 +1,9 @@
 {
- "sha256": "8e6f19600d8ebc6d239de01d6071ac4d8ab0530a95c1448de76d2a8213856272",
+ "sha256": "ce770768e1b97233a75d5cf28fb7ab125453e3236c11b931ba2fc3d9a058d85a",
  "not in VESUM": {
   "мал": { "ULIF": false, "marked wrong": false },
-  "табл": { "ULIF": false, "marked wrong": false }
+  "табл": { "ULIF": false, "marked wrong": false },
+  "ін": { "ULIF": false, "marked wrong": false }
  },
  "stress": {
   "горно": [ "го́рно" ],
