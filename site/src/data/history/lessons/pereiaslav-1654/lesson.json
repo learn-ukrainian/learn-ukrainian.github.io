@@ -2,7 +2,7 @@
   "published": false,
   "approved": {
     "page": "plans/history-drafts/pereiaslav-1654/render/draft.html",
-    "sha256": "43c4f1c34dc0d06c495158c256e908a873159e6fbda9a8c5bf6d78a17c38f8fa"
+    "sha256": "2f9e779631fd5e2fd8315cd9f228283f9befefc089c42df02128c8f9ce8d7f17"
   },
   "year": 1654,
   "era": "pine",
@@ -262,7 +262,7 @@
             {
               "id": "n9",
               "n": "9",
-              "html": "<a href=\"http://litopys.org.ua/hrushrus/iur90701.htm\">Грушевський, с. 729</a>."
+              "html": "<a href=\"http://litopys.org.ua/hrushrus/iur90701.htm\">Грушевський, с. 729</a> і <a href=\"http://litopys.org.ua/hrushrus/iur90702.htm\">735–736</a>."
             }
           ]
         },
@@ -1709,7 +1709,7 @@
             {
               "id": "n74",
               "n": "74",
-              "html": "<a href=\"https://www.history.org.ua/?termin=Buturlin_V\">Енциклопедія історії України: «Бутурлін Василь»</a>, <a href=\"https://www.history.org.ua/?termin=Kosov_S\">«Косов Стефан-Адам»</a>, <a href=\"https://www.history.org.ua/?termin=Khmelnytskyj_B\">«Хмельницький Богдан»</a>."
+              "html": "<a href=\"https://www.history.org.ua/?termin=Buturlin_V\">Енциклопедія історії України: «Бутурлін Василь Васильович»</a>, <a href=\"https://www.history.org.ua/?termin=Kosov_S\">«Косов Стефан-Адам»</a>, <a href=\"https://www.history.org.ua/?termin=Khmelnytskyj_B\">«Хмельницький Богдан»</a>."
             }
           ]
         },
@@ -1970,7 +1970,7 @@
               "mark": "4",
               "name": "Київ",
               "place": "16 (26) січня 1654 року",
-              "html": "Митрополит виїжджає назустріч послам і вітає їх, а своїх людей до присяги не посилає. <a href=\"http://litopys.org.ua/hrushrus/iur90703.htm\">Грушевський, с. 745–747</a>",
+              "html": "Митрополит виїжджає назустріч послам і вітає їх, а своїх людей до присяги посилає не відразу. <a href=\"http://litopys.org.ua/hrushrus/iur90703.htm\">Грушевський, с. 745–747</a>",
               "to": "p45"
             },
             {
@@ -2031,7 +2031,7 @@
             {
               "id": "n83",
               "n": "83",
-              "html": "<a href=\"https://www.naturalearthdata.com/\">Річки: Natural Earth</a>, суспільне надбання · Річки намальовано за нинішнім руслом. Стрілки показують тільки напрямок подорожі. Де в Переяславі були майдан, двір Тетері й церква Успіння, джерела не кажуть, тому на карті є тільки місто."
+              "html": "<a href=\"https://www.naturalearthdata.com/\">Річки: Natural Earth</a>, суспільне надбання · Річки намальовано за нинішнім руслом. Стрілки показують тільки напрямок подорожі. Майдану, двору Тетері й церкви Успіння на карті немає, позначено тільки місто."
             }
           ]
         }
@@ -2108,7 +2108,7 @@
             },
             {
               "date": "1659",
-              "here": "Юрієві Хмельницькому показують нібито «Богданові статті». Яковлів називає їх підробкою. <a href=\"https://archive.org/details/zmoskvoiu1654\">Яковлів, с. 83</a>"
+              "here": "Юрієві Хмельницькому показують нібито «Богданові статті». Яковлів називає їх підробкою. <a href=\"https://archive.org/details/zmoskvoiu1654\">Яковлів, с. 80, 83</a>"
             },
             {
               "date": "1954",
