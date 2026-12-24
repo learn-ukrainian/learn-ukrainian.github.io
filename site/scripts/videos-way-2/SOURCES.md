@@ -2,7 +2,8 @@
 
 Every sentence on the screen is copied from the approved lesson,
 [`plans/history-drafts/sofia-walls-team/draft.md`](../../../plans/history-drafts/sofia-walls-team/draft.md).
-The lesson carries the sources of each statement.
+The lesson carries the sources of each statement. One is the first half of a longer sentence:
+«Вдова Ярославича померла 1111 року».
 
 ## Drawings (`art/`)
 
