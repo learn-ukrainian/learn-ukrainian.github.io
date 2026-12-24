@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
+import { axeViolations } from './axe';
 
 /**
  * What a browser can see wrong with a lesson of the A1 course (#14360). Every function returns the faults
@@ -100,8 +101,7 @@ export async function lookAt(page: Page): Promise<string[]> {
 
 /** The same policy as ui-policy-axe.spec.ts: nothing serious or critical. */
 export async function accessibility(page: Page): Promise<string[]> {
-  const { violations } = await new AxeBuilder({ page }).include('main').analyze();
-  return violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')
+  return (await axeViolations(page, new AxeBuilder({ page }).include('main'))).filter(({ impact }) => impact === 'serious' || impact === 'critical')
     .map(({ id, help, nodes }) => `accessibility: ${id}, ${help}: ${nodes.map(({ target }) => target.join(' ')).slice(0, 3).join('; ')}`);
 }
 

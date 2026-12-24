@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
+import { axeViolations } from './support/axe';
 import { expect, test } from './support/hardened-browser.mjs';
 import { buildFixture } from '../src/trail-post/history/build-fixture.ts';
 
@@ -66,14 +67,19 @@ test.describe('test build with every lesson published', () => {
           await page.evaluate(() => {
             for (const fold of document.querySelectorAll('details')) fold.open = true;
           });
-          for (const image of await page.locator('main img[src]').all()) {
-            await image.scrollIntoViewIfNeeded();
-            await image.evaluate((img: HTMLImageElement) => img.decode());
-          }
+          // One call for all pictures: a call for each took almost a third of this test.
+          const broken = await page.locator('main img[src]').evaluateAll(async (images) => {
+            const failed: string[] = [];
+            for (const image of images as HTMLImageElement[]) {
+              image.scrollIntoView({ block: 'nearest' });
+              await image.decode().catch(() => failed.push(image.src));
+            }
+            return failed;
+          });
+          expect(broken, path).toEqual([]);
           expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(width);
-          const { violations } = await new AxeBuilder({ page }).analyze();
           expect(
-            violations
+            (await axeViolations(page, new AxeBuilder({ page })))
               .filter(({ impact }) => impact === 'serious' || impact === 'critical')
               .map(({ id, nodes }) => path + id + ': ' + nodes[0].target),
           ).toEqual([]);

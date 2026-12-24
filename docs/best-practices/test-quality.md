@@ -108,6 +108,22 @@ to a named bug is K7, so none of them is caught by a D class above.
   contracts (`site/e2e`, `site/tests`); JS/TS deletion is out of scope until a TS rule set
   exists.
 
+## Browser tests of pages (`site/e2e`)
+
+A browser test that runs for every page makes every later pull request slower with each page
+we add (#13671). Before you write one:
+
+- **Data and finished HTML:** check them in a unit test or read the built files. No browser.
+- **What shared code and styles do:** test one page of each kind.
+- **What a single page can get wrong**, such as its pictures, width or contrast: test every page,
+  but load it once and go through width, language and theme with the page's own switches. Opening
+  a page with a stored choice is another path; test it on one page of each kind.
+- Scan with `axeViolations` from `site/e2e/support/axe.ts`: the same findings in less than half
+  the time.
+- Move the page clock (`page.clock`) instead of waiting, and build a fixture once per worker, not
+  once per test.
+- When you make a test cheaper, break the page and see the new test fail where the old one did.
+
 ## In review
 
 The `local-code-review` checklist (Step 5) asks every new test to name the defect class
