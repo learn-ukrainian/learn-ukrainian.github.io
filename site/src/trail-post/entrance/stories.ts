@@ -2,7 +2,6 @@
 import { catalog, readPicture as lifePicture } from '../bio/catalog';
 import { loadPublished as loadLessons, readLessonFile } from '../history/catalog';
 import { blocksOf } from '../history/lesson';
-import { joinDigits } from './digits';
 import { eras, stageOf, type Era } from './eras';
 
 export type Kind = 'life' | 'event';
@@ -31,36 +30,13 @@ export function placesByFrequency(names: string[]): string[] {
   return [...count].sort((a, b) => b[1] - a[1]).map(([name]) => name);
 }
 
-const ROMAN: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 };
-const roman = (numeral: string) =>
-  [...numeral].reduce((sum, letter, i) => {
-    const value = ROMAN[letter];
-    return value < (ROMAN[numeral[i + 1]] ?? 0) ? sum - value : sum + value;
-  }, 0);
-
-/** The last year that the words of a date name: «2013–2014», «XI–XIII століття», «80–40 роки до н. е.». */
-export function lastYear(year: number, when: string): number {
-  const date = joinDigits(when);
-  if (/тому/.test(date)) return year; // «15 000 років тому» names no year.
-  // A number below 100 can be a day. It is a year when «рік», «до н. е.» or nothing follows.
-  const numbers = date.matchAll(
-    /[IVXLC]+|\d{3,}|(?<!\d)\d{1,2}(?=(\s*[–-]\s*\d+)?\s*(р[оі]к|до\s+н|$))/g,
-  );
-  const named = [...numbers].map(({ 0: number, index }) => {
-    const rest = date.slice(index);
-    const before = /до\s+н/.test(rest);
-    if (/\d/.test(number)) return before ? -Number(number) : Number(number);
-    const length = /^[IVXLC]+(\s*[–-]\s*[IVXLC]+)?\s*тис/.test(rest) ? 1000 : 100;
-    return before ? -length * (roman(number) - 1) - 1 : length * roman(number);
-  });
-  return Math.max(year, ...named);
+/** The years in numbers: «1240», «1054–1300», «80–40 до н. е.». */
+export function yearsOf(from: number, to: number): string {
+  const before = ' до н. е.';
+  const first = Math.abs(from) + (from < 0 && (to > 0 || to === from) ? before : '');
+  if (to === from) return first;
+  return first + (from < 0 && to > 0 ? ' – ' : '–') + Math.abs(to) + (to < 0 ? before : '');
 }
-
-/** «тепер Феодосія» gives the name that a reader may look for. */
-export const nameToday = (place = ''): string[] => {
-  const name = place.match(/тепер\s+(\p{Lu}[\p{L}’-]*(?:\s+\p{Lu}[\p{L}’-]*)*)/u)?.[1];
-  return name ? [name] : [];
-};
 
 /** Every published story, in the order the editors gave them. */
 export function loadStories(): Story[] {
@@ -86,24 +62,25 @@ export function loadStories(): Story[] {
     line: entry.whats_new.uk,
     picture: entry.opening.file,
   }));
-  // `period` can name later times too, such as that of the researchers. A list needs one time.
-  const time = ({ when, year }: { when?: string; year: number }) =>
-    when ?? (year < 0 ? -year + ' рік до н. е.' : String(year));
   const events = loadLessons().map((lesson) => ({
     kind: 'event' as const,
     slug: lesson.slug,
     href: lesson.href,
     title: lesson.title,
-    years: time(lesson),
+    // `period` can name later times too, such as that of the researchers. A list needs one time.
+    years: lesson.when ?? yearsOf(lesson.year, lesson.until ?? lesson.year),
     from: lesson.year,
-    to: lastYear(lesson.year, time(lesson)),
+    to: lesson.until ?? lesson.year,
     stage: stageOf(lesson.year),
     places: [
       ...new Set([
         ...(lesson.place ?? []),
         ...blocksOf(lesson).flatMap((block) =>
           block.type === 'map'
-            ? block.stops.flatMap(({ name, place }) => [name, ...nameToday(place)])
+            ? block.stops.map(({ name, place }) =>
+                // «Кафа (тепер Феодосія)»: a reader may look for either name.
+                place?.includes('тепер ') ? name + ' (' + place + ')' : name,
+              )
             : [],
         ),
       ]),
@@ -181,5 +158,6 @@ export const byEra = (stories: Story[]): Group[] =>
 
 export const pictureOf = (story: Story) =>
   (story.kind === 'life' ? lifePicture : readLessonFile)(story.slug, story.picture + '.webp');
-export const thumbHref = (story: Story) =>
-  '/hist/era/thumb/' + story.kind + '-' + story.slug + '.webp';
+/** A life and a lesson may share a slug. */
+export const thumbName = ({ kind, slug }: Story) => (kind === 'event' ? 'event-' : '') + slug;
+export const thumbHref = (story: Story) => '/hist/era/thumb/' + thumbName(story) + '.webp';

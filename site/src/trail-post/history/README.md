@@ -22,8 +22,9 @@ Run these from `site/`.
    Write a year before our era as `--year=-3800`. If the page has no opening picture, name one from the lesson with `--cover <file>`. Then add its credit to
    `cover.caption` in `lesson.json`, in the words of the note under that picture.
 
-   For the lists of the section, add `when`, the time alone (`"1240"`, one year or one span), and `place`, the main places
-   (`["Київ"]`), to `lesson.json`.
+   For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
+   (`["Київ"]`), to `lesson.json`. When the time is a span (`"XI–XIII століття"`), add `until`, its last
+   year (`1300`). A search finds the lesson by every year from `year` to `until`.
 
 3. The import stops, and says where, when a word, stress mark, link or picture would change, when
    the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a
@@ -43,7 +44,7 @@ Run these from `site/`.
 
 A lesson starts with `"published": false`. It is then on no page, in no list and in no search. To
 publish it, on the order of the editor in charge, set `published` to `true` and add `whats_new`.
-A second import keeps both, and the year, the colour, `when`, `place` and a cover named with `--cover`. An opening
+A second import keeps both, and the year, `until`, the colour, `when`, `place` and a cover named with `--cover`. An opening
 picture on the approved page always comes from the page, and then `--cover` is refused.
 
 Until the first lesson is published, `/hist/` is the old page of the history track

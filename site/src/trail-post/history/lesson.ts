@@ -154,6 +154,8 @@ export const lessonSchema = z
     approved: z.object({ page: plain, sha256: z.string().regex(/^[0-9a-f]{64}$/) }),
     // The year the story begins, negative before our era. It orders the section.
     year: z.int(),
+    // The last year, when the story takes more than one.
+    until: z.int().optional(),
     era: tone,
     // For lists: the time alone and the main places. The period holds both and more.
     when: plain.optional(),
@@ -175,7 +177,14 @@ export const lessonSchema = z
   .refine((lesson) => !lesson.published || lesson.whats_new, {
     path: ['whats_new'],
     message: 'A published lesson needs its announcement',
-  });
+  })
+  .refine(
+    ({ year, until, when }) => (until ? until > year : !/[–—-]|ст\.|століт|тис/.test(when ?? '')),
+    {
+      path: ['until'],
+      message: 'A lesson whose time is a span needs its last year, later than `year`',
+    },
+  );
 
 export const GO = 'До розповіді';
 export type LessonData = z.infer<typeof lessonSchema>;

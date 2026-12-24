@@ -159,12 +159,16 @@ export async function buildEntrances({ lives = 410, events = 140 } = {}) {
       return stage.from + Math.floor(i / stages.length);
     }),
   );
-  // The three ways to write a date: one year, a span, and centuries that do not show the year.
+  // The ways to give a date: one year, a span, centuries that do not show the years, or no `when`.
   const ROMAN = ['IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
-  const whens = [
-    (year) => (year < 0 ? 'близько ' + -year + ' року до н. е.' : String(year)),
-    (year) => (year < 0 ? -year + ' рік до н. е.' : year + '–' + (year + 2)),
-    (year) => (ROMAN[Math.ceil(year / 100) - 9] ?? 'XXI') + ' століття',
+  const times = [
+    () => ({}),
+    (year) => ({ when: year < 0 ? 'близько ' + -year + ' року до н. е.' : String(year) }),
+    (year) => ({ when: Math.abs(year) + '–' + Math.abs(year + 2), until: year + 2 }),
+    (year) =>
+      year < 0
+        ? { until: year + 100 }
+        : { when: (ROMAN[Math.ceil(year / 100) - 9] ?? 'XXI') + ' століття', until: year + 90 },
   ];
   spread(years, events).forEach((year, i) => {
     const folder = join(lessons, 'test-' + i);
@@ -178,7 +182,7 @@ export async function buildEntrances({ lives = 410, events = 140 } = {}) {
       era: 'pine',
       title: TITLES[i % TITLES.length] + ' · проба ' + (i + 1),
       period: 'Проба, ' + Math.abs(year) + ' рік · Дослідники, 2019 рік',
-      ...(i % 4 ? { when: whens[year < 0 ? i % 2 : i % 3](year) } : {}),
+      ...times[i % 4](year),
       cover: { ...picture, width: 360, height: 240 },
       sections: [
         {
@@ -191,7 +195,11 @@ export async function buildEntrances({ lives = 410, events = 140 } = {}) {
               ],
               stops: towns(i)
                 .slice(0, 3)
-                .map((name, at) => ({ mark: String(at + 1), name, place: 'тепер Нове Місто' })),
+                .map((name, at) => ({
+                  mark: String(at + 1),
+                  name,
+                  place: 'біля Старого, тепер Нове Місто',
+                })),
             },
           ],
         },

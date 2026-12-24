@@ -3,7 +3,7 @@
 // place of a story. With JavaScript the field above it searches the same list, and a row names
 // only its main places and the place that was looked for.
 import { joinDigits } from './digits';
-import { eraOf, filedUnder, mainPlaces, otherPlaces, type Group, type Kind, type Story } from './stories';
+import { eraOf, filedUnder, mainPlaces, otherPlaces, yearsOf, type Group, type Kind, type Story } from './stories';
 
 interface Props {
   kind: Kind;
@@ -12,12 +12,11 @@ interface Props {
 }
 const { kind, groups, places } = Astro.props;
 const life = kind === 'life';
-// The first year stands in the row as a number: «XI–XIII століття, від 1054 року».
-const dates = ({ years, from }: Story) => {
-  const year = String(Math.abs(from));
-  if (life || joinDigits(years).includes(year)) return years;
-  return years + ', від ' + year + ' року' + (from < 0 ? ' до н. е.' : '');
-};
+// The row shows the first and the last year as numbers: «XI–XIII століття (1054–1300)».
+const dates = ({ years, from, to }: Story) =>
+  life || [from, to].every((year) => joinDigits(years).includes(String(Math.abs(year))))
+    ? years
+    : years + ' (' + yearsOf(from, to) + ')';
 const count = groups.reduce((sum, group) => sum + group.stories.length, 0);
 // The part of a name that the letter stands for is set in bold.
 const parts = (story: Story) => {
@@ -68,7 +67,8 @@ const parts = (story: Story) => {
     text
       .toLocaleLowerCase('uk')
       .replaceAll('\u0301', '')
-      .replace(/['ʼ`‘]/g, '’');
+      .replace(/['ʼ`‘]/g, '’')
+      .replace(/[−–—]/g, '-');
   const eras = new Map(
     [...document.querySelectorAll<HTMLAnchorElement>('.rail a')].map((link) => [
       link.hash.slice(1),
@@ -88,14 +88,17 @@ const parts = (story: Story) => {
   for (const { row } of rows) row.querySelector('small')?.remove();
 
   function search() {
-    const words = joinDigits(plain(field.value)).split(/\s+/).filter(Boolean);
+    // In «2014 рік» the number alone says it.
+    const words = joinDigits(plain(field.value))
+      .split(/\s+/)
+      .filter((word) => word && !/^(рік|році|рок[уи]|років|рр?\.?)$/.test(word));
     let found = 0;
     for (const { row, title, years, era, places, from, to } of rows) {
       row.querySelector('small')?.remove();
       let place = '';
       const fits = words.every((word) => {
         // «3800» also finds a year before our era, «-3800» only that one.
-        const [, minus, year] = word.match(/^([-−–]?)(\d+)$/) ?? [];
+        const [, minus, year] = word.match(/^(-?)(\d+)$/) ?? [];
         if (year && (minus ? [-year] : [Number(year), -year]).some((y) => from <= y && y <= to))
           return true;
         if (year?.length > 2) return false;

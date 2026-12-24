@@ -67,6 +67,7 @@ const result = lessonSchema.safeParse({
     sha256: sha256(page),
   },
   year: values.year ? Number(values.year) : before.year,
+  until: before.until,
   era: values.era ?? before.era,
   when: before.when,
   place: before.place,

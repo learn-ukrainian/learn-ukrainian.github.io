@@ -56,7 +56,7 @@ const lessons = () =>
     when: '',
     ...(JSON.parse(
       readFileSync(join(root, 'src/data/history/lessons', slug, 'lesson.json'), 'utf8'),
-    ) as { year: number; when?: string }),
+    ) as { year: number; until?: number; when?: string }),
   }));
 
 /** The drawings that do not belong to the theme. Vite puts a hash behind the name. */
@@ -151,23 +151,26 @@ test('a reader finds a lesson by each year its date names (defect class: year_of
   const span = all.find(({ when }) => /^\d+–\d+$/.test(when))!;
   const centuries = all.find(({ when }) => /^[IVX]+ століття$/.test(when))!;
   const bare = all.find(({ when }) => !when)!; // Its period also names 2019.
-  const last = span.when.split('–')[1];
   for (const [query, { href }] of [
     [String(-ancient.year), ancient],
     [String(ancient.year), ancient],
     [-ancient.year + ' року до н. е.', ancient],
     [String(span.year), span],
-    [last, span],
+    [String(span.until), span],
     [span.when, span],
+    [span.when.replace('–', '-'), span],
+    [span.until + ' рік', span],
     [String(centuries.year), centuries],
+    [String(centuries.year + 50), centuries],
     [String(Math.abs(bare.year)), bare],
     ['Нове Місто ' + span.year, span],
+    ['Старого ' + span.year, span],
   ] as const) {
     await page.getByRole('searchbox').fill(query);
     await expect(page.locator(`.finder li:visible a[href="${href}"]`), query).toHaveCount(1);
   }
   for (const [query, { href }] of [
-    ['-' + last, span],
+    ['-' + span.until, span],
     ['2019', bare],
   ] as const) {
     await page.getByRole('searchbox').fill(query);
@@ -207,9 +210,11 @@ test('every era leads to its page and names stories of the other section (defect
     ]) {
       const first = here.beside.slice(0, 3);
       expect(here.name).toEqual([address]);
-      expect(new Set(here.shown).size, address).toBe(Math.min(here.all.length, 6));
+      expect(here.shown, address).toHaveLength(Math.min(here.all.length, 6));
+      expect(new Set(here.shown).size, address).toBe(here.shown.length);
       expect(here.all).toEqual(expect.arrayContaining(here.shown));
-      expect(new Set(first).size, address).toBe(Math.min(there.all.length, 3));
+      expect(first, address).toHaveLength(Math.min(there.all.length, 3));
+      expect(new Set(first).size, address).toBe(first.length);
       expect(there.all).toEqual(expect.arrayContaining(first));
       expect(here.beside.slice(3)).toEqual(there.all.length > 3 ? [address] : []);
     }
@@ -269,17 +274,17 @@ test.describe('without JavaScript', () => {
       expect(wrongTheme(seen.drawings, theme)).toEqual([]);
     });
 
-  test('the plain list shows the year of every lesson (defect class: year_needs_script)', async ({
+  test('the plain list shows the first and last year of every lesson (defect class: year_needs_script)', async ({
     page,
     baseURL,
   }) => {
     await serve(page, baseURL);
     await page.goto('/hist/');
     await page.locator('.finder summary').click();
-    for (const { href, year } of lessons())
-      await expect(
-        page.locator('.finder li:visible', { has: page.locator(`a[href="${href}"]`) }),
-      ).toContainText(String(Math.abs(year)));
+    for (const { href, year, until = year } of lessons()) {
+      const row = page.locator('.finder li:visible', { has: page.locator(`a[href="${href}"]`) });
+      for (const shown of [year, until]) await expect(row).toContainText(String(Math.abs(shown)));
+    }
   });
 
   test('the plain list opens and links every life with its places (defect class: list_needs_script)', async ({

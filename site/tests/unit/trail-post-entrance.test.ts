@@ -7,15 +7,15 @@ import LivesPage from '../../src/pages/bio/index.astro';
 import * as history from '../../src/pages/hist/[...index].astro';
 import data from '../../src/data/history/eras.json';
 import { eras, parseEras, stageOf } from '../../src/trail-post/entrance/eras';
+import { lessonSchema } from '../../src/trail-post/history/lesson';
 import { begin } from '../../src/trail-post/entrance/sections';
 import {
   byLetter,
-  lastYear,
   loadStories,
-  nameToday,
   pick,
   placesByFrequency,
   sharedPlaces,
+  yearsOf,
   type Story,
 } from '../../src/trail-post/entrance/stories';
 
@@ -83,32 +83,31 @@ test('a year leads to its era, also at a border and before our era (defect class
 });
 
 test.each([
-  [1990, '1990', 1990],
-  [2013, '2013–2014', 2014],
-  [1054, 'XI–XIII століття', 1300],
-  [1914, 'XIX–XX століття', 2000],
-  [-3800, 'близько 3800 року до н. е.', -3800],
-  [-700, 'VII–IV століття до н. е.', -301],
-  [-50, '50 рік до н. е. – II століття', 200],
-  [-13000, '15 000 років тому', -13000],
-  [2013, '21 листопада 2013 — 22 лютого 2014 року', 2014],
-  [80, '80–90', 90],
-  [-1400000, '1 400 000 років до н. е.', -1400000],
-  [-80, '80–40 роки до н. е.', -40],
-  [-44, '15 березня 44 року до н. е.', -44],
-  [-4000, 'XL століття до н. е.', -3901],
-  [-4000, 'IV–III тисячоліття до н. е.', -2001],
-])(
-  'the lesson of %i, «%s», lasts until %i (defect class: last_year_of_a_lesson_not_found)',
-  (year, when, last) => expect(lastYear(year, when)).toBe(last),
+  [1240, 1240, '1240'],
+  [1054, 1300, '1054–1300'],
+  [-3800, -3800, '3800 до н. е.'],
+  [-80, -40, '80–40 до н. е.'],
+  [-50, 200, '50 до н. е. – 200'],
+])('the years %i to %i read %s (defect class: wrong_years_in_list)', (from, to, text) =>
+  expect(yearsOf(from, to)).toBe(text),
 );
 
-test('a place is also found by its name today (defect class: place_not_found_by_its_name_today)', () => {
-  expect(nameToday('на річці Ірпені, тепер Білогородка')).toEqual(['Білогородка']);
-  expect(nameToday('тепер Кам’янець-Подільський')).toEqual(['Кам’янець-Подільський']);
-  expect(nameToday('тепер Біла Церква на річці Росі')).toEqual(['Біла Церква']);
-  expect(nameToday('на Дніпрі')).toEqual([]);
-  expect(nameToday()).toEqual([]);
+test('a lesson whose time is a span names its last year (defect class: last_year_of_a_lesson_not_found)', () => {
+  const lesson = JSON.parse(
+    readFileSync('src/data/history/lessons/' + begin.event + '/lesson.json', 'utf8'),
+  );
+  const fits = (over: object) => lessonSchema.safeParse({ ...lesson, ...over }).success;
+  expect(fits({})).toBe(true);
+  for (const when of [
+    'XI–XIII століття',
+    'XI ст.',
+    '2013–2014',
+    '80 — 90 рр.',
+    'III тис. до н. е.',
+  ])
+    expect(fits({ when, until: undefined }), when).toBe(false);
+  expect(fits({ when: '1240', until: undefined })).toBe(true);
+  expect(fits({ until: lesson.year })).toBe(false);
 });
 
 test('a few stories of a large era come from its whole length (defect class: preview_shows_only_the_first_stage)', () => {
@@ -174,10 +173,12 @@ test('the entrances link every published story once in the list and nothing else
       const shown = links(`#${era.id} .story a`);
       const beside = links(`#${era.id} .beside a`);
       expect(links(`#${era.id} h2 a`)).toEqual(here.length ? [page] : []);
-      expect(new Set(shown).size, era.id).toBe(Math.min(mine.length, 6));
+      expect(shown, era.id).toHaveLength(Math.min(mine.length, 6));
+      expect(new Set(shown).size, era.id).toBe(shown.length);
       expect(mine).toEqual(expect.arrayContaining(shown));
       expect(links(`#${era.id} .all`)).toEqual(mine.length > 6 ? [page] : []);
-      expect(new Set(beside.slice(0, 3)).size, era.id).toBe(Math.min(others.length, 3));
+      expect(beside, era.id).toHaveLength(Math.min(others.length, 4));
+      expect(new Set(beside).size, era.id).toBe(beside.length);
       expect(others).toEqual(expect.arrayContaining(beside.slice(0, 3)));
       expect(beside.slice(3)).toEqual(others.length > 3 ? [page] : []);
     }
