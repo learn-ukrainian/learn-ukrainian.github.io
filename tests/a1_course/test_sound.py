@@ -5,7 +5,6 @@ from __future__ import annotations
 import wave
 from collections.abc import Callable
 from pathlib import Path
-from types import SimpleNamespace
 
 import numpy
 import pytest
@@ -13,6 +12,7 @@ import pytest
 from scripts.a1_course import sound
 from scripts.a1_course.page import read_page
 
+SITE = Path(__file__).resolve().parents[2] / "site"
 ANNA = "https://www.ukrainianlessons.com/ph-places/"
 FILE = "https://commons.wikimedia.org/wiki/File:Uk-кава.ogg"
 PAGE = """<main><h1>Hello!</h1><p><button data-say="/audio/a1/lesson-01/kava.mp3">ка́ва</button> coffee
@@ -20,9 +20,12 @@ PAGE = """<main><h1>Hello!</h1><p><button data-say="/audio/a1/lesson-01/kava.mp3
 <footer>Anna Ohoiko <a href="https://commons.wikimedia.org/wiki/File:Uk-%D0%BA%D0%B0%D0%B2%D0%B0.ogg">coffee</a>
 <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></footer></main>"""
 
-# The recording is linked, but the only licence near the top of the page is that of a picture.
-OTHER_LICENCE = """<ul><li><a href="https://commons.wikimedia.org/wiki/File:Uk-сир.ogg">cheese</a></li>
-<li>Picture: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li></ul>"""
+CHEESE = '<a href="https://commons.wikimedia.org/wiki/File:Uk-сир.ogg">cheese</a>'
+UNLICENSED = [  # the recording is linked, but the licence belongs to a picture, or it is no licence
+    f'<ul><li>{CHEESE}</li><li>Picture: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC</a></li></ul>',
+    f'<footer><div>{CHEESE}</div><div><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></div></footer>',
+    f'<div>{CHEESE} <a href="https://creativecommons.org/about/">Creative Commons</a></div>',
+]
 OTHER_WORD = '<button data-say="/audio/a1/lesson-01/voda.mp3">ка́ва</button>'
 OTHER_FILE = (
     """<astro-island opts='{"name":"Quiz"}' props='{"sound":[0,{"url":[0,"/audio/chai.ogg"]}]}'></astro-island>"""
@@ -128,7 +131,10 @@ def test_a_missing_recording_is_caught(
     ("known", "reason"),
     [
         ({"source": ""}, "has no source we may use"),
-        ({"source": FILE.replace("кава", "сир"), "more": OTHER_LICENCE}, "its source or licence is not named"),
+        *(
+            ({"source": FILE.replace("кава", "сир"), "more": more}, "its source or licence is not")
+            for more in UNLICENSED
+        ),
         ({"source": "https://example.org/kava.mp3"}, "has no source we may use"),
         ({"source": FILE.replace("кава", "чай")}, "its source or licence is not named on the page"),
         ({"sha256": "0"}, "nobody has checked this recording"),
@@ -148,6 +154,10 @@ def test_a_copied_recording_is_caught(tmp_path: Path, folder: Path, monkeypatch:
     same = '<button data-say="/audio/a1/lesson-01/sut.mp3">{}</button>'
     assert "sut.mp3: is the same recording as" in faults(tmp_path, monkeypatch, same.format("сир"))
     assert faults(tmp_path, monkeypatch, same.format("Вода́!")) == ""
+    tone(folder / "ya.mp3")
+    (folder / "sut.mp3").write_bytes((folder / "ya.mp3").read_bytes())
+    letters = '<button data-say="/audio/a1/lesson-01/ya.mp3">Я</button>' + same.format("і")
+    assert "sut.mp3: is the same recording as /audio/a1/lesson-01/ya.mp3" in faults(tmp_path, monkeypatch, letters)
 
 
 def test_a_word_of_one_letter_must_be_heard(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -157,17 +167,30 @@ def test_a_word_of_one_letter_must_be_heard(tmp_path: Path, folder: Path, monkey
     tone(folder / "ya.mp3")
     sentence = '<button data-say="/audio/a1/lesson-01/ya.mp3">Я ка́ва</button>'
     assert faults(tmp_path, monkeypatch, sentence, table=table) == ""
+    named = '<button data-say="/audio/a1/lesson-01/ya.mp3" aria-label="Play the word">Я</button>'
+    assert faults(tmp_path, monkeypatch, named, table=table) == ""
 
 
-def test_the_source_is_read_from_the_lesson(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Defect class: a source that was taken out of the lesson lives on in the receipt."""
+@pytest.mark.site_toolchain
+@pytest.mark.parametrize(
+    ("lesson", "known"),
+    [
+        (f"const audio = {{kava: {{source: '{FILE}'}}, voda: {{}}, picture}};\nexport {{ audio as recordings }};", {"kava": FILE}),
+        (f"const recordings = {{kava: {{source: '{FILE}'}}}};\nexport const other = [recordings, picture];", {}),
+    ],
+)  # fmt: skip
+def test_the_source_is_read_from_the_lesson(lesson: str, known: dict, tmp_path: Path, folder: Path) -> None:
+    """Defect class: a source that was taken out of the lesson still counts, or one without a source stops the check."""
     (tmp_path / "index.html").write_text(PAGE.format(more=""), encoding="utf-8")
+    (tmp_path / "cat.webp").write_bytes(b"")
     page = read_page(tmp_path / "index.html", 1)
-    assert sound.sources(page, tmp_path / "lesson.ts", tmp_path) == {}
-    (tmp_path / "lesson.ts").write_text("", encoding="utf-8")
-    answers = iter(["const recordings = {kava: {source: 'x'}};", '[["kava", "x"]]'])
-    monkeypatch.setattr(sound.subprocess, "run", lambda *_, **__: SimpleNamespace(stdout=next(answers)))
-    assert sound.sources(page, tmp_path / "lesson.ts", tmp_path) == {"kava": "x"}
+    data = tmp_path / "lesson.ts"
+    assert sound.sources(page, data, SITE) == {}
+    data.write_text("import picture from './cat.webp';\n" + lesson, encoding="utf-8")
+    assert sound.sources(page, data, SITE) == known
+    faults = "\n".join(map(str, sound.sound_faults(page, tmp_path, {}, known, [])))
+    assert "voda.mp3: has no source we may use" in faults
+    assert ("kava.mp3: has no source we may use" in faults) == (not known)
 
 
 def test_what_the_recogniser_doubts_goes_to_a_person() -> None:

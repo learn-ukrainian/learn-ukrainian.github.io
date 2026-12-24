@@ -113,5 +113,5 @@ and the video of a letter also its `"title"`.
 
 What the check needs: the lesson stands in `<main>` with its title as the `h1`; exercises have the heading
 "Exercise N. Name"; the lesson's word list is in `section id="words"`;
-`lesson.ts` exports `recordings`, each with its `source`. A new exercise type needs a rule in
+`lesson.ts` exports `recordings`, file name to `{ source }`. A new exercise type needs a rule in
 `scripts/a1_course/exercises.py`; without one the check fails.

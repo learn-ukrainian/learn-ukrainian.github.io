@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from scripts.a1_course.page import Fault, Page, plain
-from scripts.a1_course.ukrainian import page_words, words
+from scripts.a1_course.page import CYRILLIC, Fault, Page, plain
+from scripts.a1_course.ukrainian import APOSTROPHE, page_words, words
 
 RATE = 16_000
 LONGEST_WAIT = 0.35  # seconds before the word starts
@@ -24,7 +24,17 @@ SOUND_FILE = re.compile(r"\.(?:mp3|m4a|og[ag]|opus|wav)$")
 TWO = " | "
 RECOGNISER = "small"  # faster-whisper; free, runs on this machine
 ANNA = "https://www.ukrainianlessons.com/"  # Anna Ohoiko's recordings, credited by her name
+LICENCE = re.compile(r"creativecommons\.org/(?:licenses/[a-z-]+/\d|publicdomain/(?:zero|mark)/\d)")
 COMMONS = "https://commons.wikimedia.org/wiki/File:"  # credited by a link to the file beside a link to its licence
+
+
+def _letters(text: str) -> str:
+    return " ".join(re.findall(r"[\w']+", APOSTROPHE.sub("'", plain(text))))
+
+
+def _said(text: str) -> str:
+    """The Ukrainian of a label in one normal form, one-letter words too: “Play Я!” is “я”."""
+    return " ".join(word for word in _letters(text).split() if CYRILLIC.search(word))
 
 
 def recordings(page: Page) -> dict[str, str]:
@@ -44,13 +54,18 @@ def recordings(page: Page) -> dict[str, str]:
 
     for button in page.soup.select("main button[data-say]"):
         label = " ".join(button.get_text().split())
-        add(str(button["data-say"]), label if words(label) else str(button.get("aria-label") or label))
+        name = str(button.get("aria-label") or "")
+        add(
+            str(button["data-say"]),
+            next((text for text in (label, name) if words(text)), label if _said(label) else name),
+        )
     for part in page.components:
         walk(part.props)
-    return {
-        address: TWO.join([text for said, text in texts.items() if said] or [*texts.values()][:1])
-        for address, texts in found.items()
-    }
+    chosen = {}
+    for address, texts in found.items():  # a word before the letter it shows, a letter before “Play”
+        said = [text for text in texts.values() if words(text)] or [text for key, text in texts.items() if key]
+        chosen[address] = TWO.join(said or [*texts.values()][:1])
+    return chosen
 
 
 def measure(path: Path) -> dict[str, float]:
@@ -98,24 +113,24 @@ def _hear(paths: list[Path]) -> list[str]:
 
 
 def sources(page: Page, lesson_data: Path, site: Path) -> dict[str, str]:
-    """Where each recording comes from: the ``recordings`` of the lesson's data, file name -> address. They are read
-    at every run, in CI too, so a changed source needs no receipt."""
+    """Where each recording comes from: the export ``recordings`` of the lesson's data, file name -> address. It is
+    read at every run, in CI too, so a changed source needs no receipt."""
     if not recordings(page) or not lesson_data.is_file():
         return {}
+    ask = f"""import * as lesson from {json.dumps(str(lesson_data.resolve()))};
+        const known = Object.entries(lesson.recordings ?? {{}}).filter(([, item]) => typeof item?.source === "string");
+        console.log(JSON.stringify(known.map(([name, item]) => [name, item.source])));"""
     bundle = [
         str(site / "node_modules/.bin/esbuild"),
-        str(lesson_data),
         "--bundle",
         "--format=esm",
         "--log-level=error",
         *(f"--loader:.{kind}=empty" for kind in ("webp", "png", "jpg", "svg")),
     ]
-    code = subprocess.run(bundle, capture_output=True, check=True, timeout=60, text=True).stdout
-    code += "\nconsole.log(JSON.stringify(Object.entries(typeof recordings === 'undefined' ? {} : recordings).map(([key, item]) => [key, item.source])));"
+    code = subprocess.run(bundle, input=ask, capture_output=True, check=True, timeout=60, text=True).stdout
     node = ["node", "--input-type=module", "-"]
-    return dict(
-        json.loads(subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout)
-    )
+    answer = subprocess.run(node, input=code, capture_output=True, check=True, timeout=60, text=True).stdout
+    return dict(json.loads(answer))
 
 
 def _sha256(path: Path) -> str:
@@ -144,10 +159,6 @@ def listen(page: Page, dist: Path, known: dict[str, Any]) -> dict[str, Any]:
     return facts
 
 
-def _letters(text: str) -> str:
-    return " ".join(re.findall(r"[\w']+", plain(text).replace("’", "'")))
-
-
 def sound_doubts(facts: dict[str, Any]) -> list[str]:
     """Recordings in which the recogniser hears something else. A person listens and sets "listened": true."""
     return [
@@ -162,15 +173,11 @@ def _credited(page: Page, source: str) -> bool:
     if source.startswith(ANNA):
         return "Anna Ohoiko" in page.soup.get_text()
     credits = [
-        link.find_parent(["p", "li", "td", "dd", "figcaption", "footer"])
+        link.find_parent(["p", "li", "td", "dd", "figcaption", "div", "section", "footer"])
         for link in page.soup.select("main a[href]")
         if unquote(str(link["href"])) == unquote(source)
     ]
-    return any(credit and credit.select_one('a[href*="creativecommons.org/"]') for credit in credits)
-
-
-def _said(text: str) -> str:
-    return " ".join(plain(word) for word in words(text))
+    return any(credit and credit.find("a", href=LICENCE) for credit in credits)
 
 
 def sound_faults(

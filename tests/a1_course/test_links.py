@@ -73,6 +73,10 @@ def test_a_lost_address_is_caught(
         ("#here", ""),
         ("/lexicon/кіт/", ""),  # made on demand
         ("mailto:a@example.org", ""),
+        ("#top", ""),
+        ("/lexicon/a1/kit/", ""),
+        ("/lexicon/a1/gone/", "link “There”: /lexicon/a1/gone/ is not on the site"),
+        ("/lexicon/a1/kit/#gone", "the page has no such part"),
         ("/a2/", "link “There”: /a2/ is not on the site"),
         ("#gone", "link “There”: #gone: the page has no such part"),
         ("/a1/#gone", "link “There”: /a1/#gone: the page has no such part"),
@@ -80,8 +84,9 @@ def test_a_lost_address_is_caught(
 )
 def test_a_lost_place_on_the_site_is_caught(link: str, fault: str, tmp_path: Path) -> None:
     """Defect class: a page or a part of a page got another name, and the link to it did not."""
-    for name, text in (("a1", "<h2 id='words'>"), ("lesson", f"<main><h1 id='here'>Hi</h1><a href='{link}'>There</a>")):
-        (tmp_path / name).mkdir()
+    lesson = f"<main><h1 id='here'>Hi</h1><a href='{link}'>There</a>"
+    for name, text in (("a1", "<h2 id='words'>"), ("lexicon/a1/kit", "<h1>кіт</h1>"), ("lesson", lesson)):
+        (tmp_path / name).mkdir(parents=True)
         (tmp_path / name / "index.html").write_text(text, encoding="utf-8")
     page = read_page(tmp_path / "lesson/index.html", 1)
     faults = "\n".join(map(str, links.link_faults(page, tmp_path, {})))

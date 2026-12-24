@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 
 from scripts.a1_course.page import Fault, Page
 
+WORD_PAGE = re.compile(r"/lexicon/[^/]+/?")  # made on demand by site/src/pages/404.astro, not by the build
 VIDEO = re.compile(r"(?:youtu\.be/|[?&]v=|/embed/)([\w-]{11})")
 
 
@@ -80,15 +81,16 @@ def _here(page: Page, dist: Path) -> list[tuple[str, str]]:
     for link in page.soup.select("main a[href]"):
         href = str(link["href"])
         address = urlsplit(urljoin(home, href))
-        # A word page of the Atlas is made on demand, not by the build.
-        if address.scheme or address.netloc or address.path.startswith("/lexicon/"):
+        if address.scheme or address.netloc:
             continue
         file = dist / unquote(address.path).lstrip("/")
         file = file / "index.html" if file.is_dir() else file
         place = f"link “{' '.join(link.get_text().split())}”"
+        if not file.is_file() and WORD_PAGE.fullmatch(address.path):
+            continue
         if not file.is_file():
             found.append((place, f"{href} is not on the site"))
-        elif address.fragment:
+        elif address.fragment not in ("", "top"):  # every page has a top
             target = page.soup if file == page.path else BeautifulSoup(file.read_bytes(), "html.parser")
             if not target.find(id=unquote(address.fragment)):
                 found.append((place, f"{href}: the page has no such part"))
@@ -101,7 +103,7 @@ def link_faults(page: Page, dist: Path, facts: dict[str, Any]) -> list[Fault]:
         if address not in facts:
             found.append((place, f"nobody has opened {address}; run the check with --receipts"))
         elif not _opens(facts[address]):
-            found.append((place, f"{address} does not open ({facts[address]['status'] or 'no answer'})"))
+            found.append((place, f"{address} does not open ({facts[address].get('status') or 'no answer'})"))
     for card in (card for part in page.components if part.name == "LetterGrid" for card in part.props["letters"]):
         fact = facts.get(f"https://www.youtube.com/watch?v={card.get('video')}", {})
         title = fact.get("title", "")
