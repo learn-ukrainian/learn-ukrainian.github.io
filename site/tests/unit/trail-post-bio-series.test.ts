@@ -2258,8 +2258,8 @@ const NAMES_IN_PLAN: Readonly<Record<string, string>> = {
   sviatoslav: 'Святослав',
   volodymyr: 'Володимир Великий',
 };
-// The cards of this life translate the quotations; the sources below them keep the old spelling.
-const TRANSLATED_CARDS = new Set(['kryshtof-kosynskyi']);
+// The cards of these lives translate the quotations; the sources below them keep the old spelling.
+const TRANSLATED_CARDS = new Set(['kryshtof-kosynskyi', 'severyn-nalyvaiko']);
 const everyLife = [...seriesEntries, ...hiddenEntries];
 
 it('keeps every life of the series public (defect class: bio_listed_life_unpublished)', () => {
