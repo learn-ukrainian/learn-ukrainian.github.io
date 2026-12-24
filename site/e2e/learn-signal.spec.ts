@@ -45,7 +45,7 @@ for (const path of [LIFE, LESSON]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path + '?theme=dark');
     await expect.poll(paths).toEqual([path]);
-    await readStory(page, 40);
+    await readStory(page, 20);
     const name = path.slice(0, -1);
     await expect.poll(paths).toEqual([path, 'half:' + name, 'end:' + name]);
     for (const event of sent.slice(1))
@@ -129,12 +129,25 @@ test('our own visits on this host are not counted, and a blocked counter breaks 
   await page.route('**/count.js', (route) => route.abort());
   await page.clock.install();
   await page.goto(LIFE);
-  await readStory(page, 40);
+  await readStory(page, 20);
   await page.locator('#nextCh, #prev').first().click();
   await page.locator('.site-footer a[href="/privacy/"]').click();
   await expect(page).toHaveURL('/privacy/');
   expect(sent).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test('a reader can switch the counter off on the privacy page', async ({ page }) => {
+  const { sent } = await listen(page);
+  page.on('dialog', (dialog) => dialog.accept());
+  await page.goto('/privacy/');
+  await expect.poll(() => sent.length).toBe(1);
+  await page.locator('[lang=en] a', { hasText: 'switch the counter off' }).click();
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('skipgc')).catch(() => null))
+    .toBe('t');
+  await page.goto(LIFE, { waitUntil: 'networkidle' });
+  expect(sent.map(({ p }) => p)).toEqual(['/privacy/']);
 });
 
 for (const theme of ['light', 'dark']) {

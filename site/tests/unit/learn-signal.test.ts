@@ -55,12 +55,12 @@ test('half and end are sent once each, when that much text had time to be read',
   scroll = SCREEN;
   read(9);
   expect(sent).toEqual([]);
-  read(1);
+  read(2);
   expect(sent).toEqual(['half:/bio/test']);
   scroll = 2 * SCREEN;
-  read(10);
+  read(11);
   scroll = 3 * SCREEN;
-  read(10);
+  read(11);
   read(60);
   expect(sent).toEqual(['half:/bio/test', 'end:/bio/test']);
 });
@@ -70,6 +70,17 @@ test('scrolling through, waiting on one screen and jumping to the end are not re
   for (scroll = 0; scroll < 4 * SCREEN; scroll += SCREEN) read(1);
   scroll = 3 * SCREEN;
   read(600);
+  expect(sent).toEqual([]);
+});
+
+test('only the lines on the screen count, not the ones above it', () => {
+  open();
+  // Only the last line of each paragraph shows, for as long as the whole paragraph needs.
+  vi.stubGlobal('innerHeight', SCREEN / 6);
+  for (let i = 1; i <= 4; i++) {
+    scroll = i * SCREEN - SCREEN / 6;
+    read(11);
+  }
   expect(sent).toEqual([]);
 });
 
@@ -89,9 +100,9 @@ test('a page in the background and a page behind an open dialog are not being re
 test('the second half counts for a reader who comes back to a saved place', () => {
   open();
   scroll = 2 * SCREEN;
-  read(10);
+  read(11);
   scroll = 3 * SCREEN;
-  read(10);
+  read(11);
   expect(sent).toEqual(['half:/bio/test', 'end:/bio/test']);
 });
 
@@ -125,7 +136,13 @@ test('only a link to another page of ours is going on', () => {
     <a id="out" href="https://example.org/page/"></a><a href="/hist/"><b id="on"></b></a>`);
   for (const id of ['#here', '#picture', '#out']) click(id);
   expect(sent).toEqual([]);
-  click('#on');
+  const middle = (button: number) =>
+    document
+      .querySelector('#on')!
+      .dispatchEvent(new MouseEvent('auxclick', { button, bubbles: true, cancelable: true }));
+  middle(2);
+  expect(sent).toEqual([]);
+  middle(1);
   click('#on');
   expect(sent).toEqual(['next:/bio/test']);
 });
@@ -150,15 +167,20 @@ test('a missing or failing counter leaves the page alone, and other pages send n
   expect(sent).toEqual([]);
 });
 
-test('the counter never sends the part of an address that can hold a typed word', () => {
+test('the counter never sends a typed word and leaves out our own machines', () => {
   history.replaceState(null, '', '/search/?q=secret');
   vi.spyOn(document, 'referrer', 'get').mockReturnValue('https://example.org/search/?q=secret');
   window.goatcounter = { no_onload: true };
   new Function(readFileSync('public/count.js', 'utf8'))();
-  const { get_data } = window.goatcounter as unknown as {
+  const { get_data, filter } = window.goatcounter as unknown as {
     get_data: () => Record<string, unknown>;
+    filter: () => string | false;
   };
   const data = get_data();
   expect(data).toMatchObject({ p: '/search/', r: 'https://example.org/search/' });
   expect(JSON.stringify(data)).not.toContain('secret');
+  for (const hostname of ['localhost', '127.0.0.1', '[::1]']) {
+    vi.stubGlobal('location', { hostname, protocol: 'http:' });
+    expect(filter(), hostname).toBeTruthy();
+  }
 });

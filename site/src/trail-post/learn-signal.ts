@@ -30,17 +30,25 @@ export function initLearnSignal() {
   // A history lesson goes on after its story with a map, dates and a word list.
   const sections = Array.from(document.querySelectorAll('.chapter, .l-part'));
   const after = sections.findIndex((section) => section.querySelector('.l-map, .l-dates'));
-  const texts = (after > 0 ? sections.slice(0, after) : sections)
+  // About a line each, so that only what was really on the screen can count.
+  const lines = (after > 0 ? sections.slice(0, after) : sections)
     .flatMap((section) =>
       Array.from(section.querySelectorAll('.par p, .l-text > p, .l-text > ul > li')),
     )
-    .map((element) => {
+    .flatMap((element) => {
       const words = element.textContent!.trim().split(/\s+/).length;
-      return { element, words, left: words };
+      const count = Math.ceil(words / 10);
+      return Array.from({ length: count }, (_, i) => ({
+        element,
+        from: i / count,
+        to: (i + 1) / count,
+        left: words / count,
+      }));
     });
-  if (!texts.length) return;
-  const total = texts.reduce((sum, { words }) => sum + words, 0);
-  const last = texts[texts.length - 1];
+  if (!lines.length) return;
+  const unread = () => Math.round(lines.reduce((sum, { left }) => sum + left, 0));
+  const total = unread();
+  const last = lines[lines.length - 1];
 
   // Each second gives the reader a few words of the text on the screen, from the top down.
   // An open page that nobody scrolls therefore never gets past its first screen.
@@ -48,17 +56,17 @@ export function initLearnSignal() {
     if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return;
     const mast = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     let budget = WORDS_PER_SECOND;
-    for (const text of texts) {
-      if (!text.left) continue;
-      const { top, bottom, height } = text.element.getBoundingClientRect();
-      if (!height || bottom <= mast || top >= innerHeight) continue;
-      const below = Math.max(0, (bottom - innerHeight) / height) * text.words;
-      const read = Math.min(budget, Math.max(0, text.left - below));
-      text.left -= read;
+    for (const line of lines) {
+      if (!line.left) continue;
+      const { top, height } = line.element.getBoundingClientRect();
+      if (!height || top + height * line.from < mast || top + height * line.to > innerHeight + 1)
+        continue;
+      const read = Math.min(budget, line.left);
+      line.left -= read;
       budget -= read;
       if (!budget) break;
     }
-    if (texts.reduce((sum, { left }) => sum + left, 0) > total / 2) return;
+    if (unread() > total / 2) return;
     send('half');
     if (last.left) return;
     send('end');
@@ -67,14 +75,21 @@ export function initLearnSignal() {
 
   const exercises = document.querySelectorAll(`#practice :is(${EXERCISE})`).length;
   const done = new Set<Element>();
-  document.addEventListener('click', (event) => {
-    const target = event.target as Element;
-    const exercise = target.closest('.card, [data-for], [data-reveal]')?.closest(EXERCISE);
-    if (exercise?.closest('#practice')) done.add(exercise);
-    if (exercises && done.size === exercises) send('exercises');
-
-    const link = target.closest<HTMLAnchorElement>('a[href]');
+  function follow(event: MouseEvent) {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
     if (link?.origin === origin && link.pathname !== pathname && link.pathname.endsWith('/'))
       send('next');
+  }
+  document.addEventListener('click', (event) => {
+    const exercise = (event.target as Element)
+      .closest('.card, [data-for], [data-reveal]')
+      ?.closest(EXERCISE);
+    if (exercise?.closest('#practice')) done.add(exercise);
+    if (exercises && done.size === exercises) send('exercises');
+    follow(event);
+  });
+  // The middle button opens a link in a new tab; the right one only shows a menu.
+  document.addEventListener('auxclick', (event) => {
+    if (event.button === 1) follow(event);
   });
 }

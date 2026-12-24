@@ -4,8 +4,9 @@
 // (the data-goatcounter attribute) is set by the loader script injected from
 // astro.config.mjs and points at learn-ukrainian.goatcounter.com.
 // To refresh: curl -fsSL https://gc.zgo.at/count.js and re-vendor this file.
-// Then repeat our three changes, marked "LU": the part of an address after "?" can
-// hold a word that a learner searched for, so it never leaves the browser.
+// Then repeat our changes, marked "LU": the part of an address after "?" can hold a
+// word that a learner searched for, so it never leaves the browser; and the IPv6
+// address of the own machine is a local visit too.
 
 // GoatCounter: https://www.goatcounter.com
 // This file is released under the ISC license: https://opensource.org/licenses/ISC
@@ -122,7 +123,7 @@
 			return 'visibilityState'
 		if (!goatcounter.allow_frame && location !== parent.location)
 			return 'frame'
-		if (!goatcounter.allow_local && location.hostname.match(/(localhost$|^127\.|^10\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^192\.168\.|^0\.0\.0\.0$)/))
+		if (!goatcounter.allow_local && location.hostname.match(/(localhost$|^127\.|^10\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^192\.168\.|^0\.0\.0\.0$|^\[::1\]$)/))  // LU: [::1]
 			return 'localhost'
 		if (!goatcounter.allow_local && location.protocol === 'file:')
 			return 'localfile'
