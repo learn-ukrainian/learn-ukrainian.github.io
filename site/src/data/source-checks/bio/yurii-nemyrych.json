@@ -1,0 +1,1531 @@
+{
+  "page": "bio/yurii-nemyrych",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1161,
+      "of": 1161,
+      "text": "b57ed109",
+      "faults": [
+        {
+          "words": "8d6e6b54",
+          "kind": "wrong",
+          "said": "Стара кольорова мапа: ріки, ліси й містечка; двоє пишних щитів із латинськими написами, довкола меншого з них літають хлопчики з крилами",
+          "why": "На мапі не двоє, а троє картушів/щитів із латинськими написами (титульний із табличкою вгорі в центрі, легенда з 4 крилатими хлопчиками вгорі ліворуч і присвята братам Немиричам унизу ліворуч), а також шкала з двома крилатими хлопчиками внизу і щит із польським орлом праворуч.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b9e06639",
+          "kind": "reference",
+          "said": "Брик 1974, с. 20 ⟨https://files.diasporiana.org.ua/books/17271/file.pdf#page=22⟩. «лист колишнього ректора Раківської Академії Мартина Руаріса, до визначного…",
+          "why": "У цитаті на сторінці надруковано «Гротіюса», тоді як у Брика на с. 20 стоїть «Ґротіюса».",
+          "settled": "corrected"
+        },
+        {
+          "words": "01316064",
+          "kind": "uncheckable",
+          "said": "Упорядники українського перекладу датують видання 1634 роком: Немирич, «Роздуми про війну з московитами» ⟨http://litopys.org.ua/suspil/sus64.htm⟩.",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», примітка до перекладу, https://www.ar25.org/pl/node/36959) and found: «Перекладено з латинської мови … De bello Moscovitico. — Париж, 1634.»"
+        },
+        {
+          "words": "9cbab636",
+          "kind": "uncheckable",
+          "said": "«Не зважаючи на свій молодечий вік і перебування на чужині, чим можу, прагну прислужитися», — пояснив він на початку книжки.",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», початок тексту, https://www.ar25.org/pl/node/36959) and found: «Не зважаючи на свій молодечий вік і перебування на чужині, чим можу, прагну прислужитися [Батьківщині].»"
+        },
+        {
+          "words": "ef618412",
+          "kind": "uncheckable",
+          "said": "Немирич, «Роздуми про війну з московитами» ⟨http://litopys.org.ua/suspil/sus64.htm⟩.",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», початок тексту, https://www.ar25.org/pl/node/36959) and found: «Не зважаючи на свій молодечий вік і перебування на чужині, чим можу, прагну прислужитися [Батьківщині].»"
+        },
+        {
+          "words": "07fbffad",
+          "kind": "uncheckable",
+          "said": "«Не зважаючи на свій молодечий вік і перебування на чужині, чим можу, прагну прислужитися [Батьківщині]».",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», початок тексту, https://www.ar25.org/pl/node/36959) and found: «Не зважаючи на свій молодечий вік і перебування на чужині, чим можу, прагну прислужитися [Батьківщині].»"
+        },
+        {
+          "words": "68b7a10f",
+          "kind": "uncheckable",
+          "said": "Сучасний переклад з латини.",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», примітка до перекладу, https://www.ar25.org/pl/node/36959) and found: «Перекладено з латинської мови … De bello Moscovitico. — Париж, 1634.»"
+        },
+        {
+          "words": "672de308",
+          "kind": "uncheckable",
+          "said": "Своїм не лестив: «Русини, сармати сильні лише у кінному, але не у пішому бою».",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», https://www.ar25.org/pl/node/36959) and found: «Мосх тільки в Московії може бути подоланий … Русини, сармати сильні лише у кінному, але не у пішому бою … корисно також закривати очі на турецькі похо»"
+        },
+        {
+          "words": "1f7550b4",
+          "kind": "uncheckable",
+          "said": "А на турецькі походи «наших козаків» радив просто закривати очі.",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», https://www.ar25.org/pl/node/36959) and found: «Мосх тільки в Московії може бути подоланий … Русини, сармати сильні лише у кінному, але не у пішому бою … корисно також закривати очі на турецькі похо»"
+        },
+        {
+          "words": "ef618412",
+          "kind": "uncheckable",
+          "said": "Немирич, «Роздуми про війну з московитами» ⟨http://litopys.org.ua/suspil/sus64.htm⟩.",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», початок тексту, https://www.ar25.org/pl/node/36959) and found: «Не зважаючи на свій молодечий вік і перебування на чужині, чим можу, прагну прислужитися [Батьківщині].»"
+        },
+        {
+          "words": "a65777ca",
+          "kind": "uncheckable",
+          "said": "«Мосх тільки в Московії може бути подоланий, як Ганнібал у Африці»; «Русини, сармати сильні лише у кінному, але не у пішому бою; це далося взнаки»; «корисно …",
+          "why": "Не вдалося відкрити http://litopys.org.ua/suspil/sus64.htm: адреса не відкрилася, https://litopys.org.ua/ перенаправляє на HTTP, web.archive.org повернув 403, у базі MCP sources текст відсутній, а українського перекладу 2001 р. немає на archive.org, diasporiana.org.ua чи chtyvo.org.ua. Латинський оригінал у Брика 1974 (с. 120, 124, 135, 138) підтверджує самі думки, але точний текст українського перекладу й дату 1634 перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Немирич, «Роздуми про війну з московитами», https://www.ar25.org/pl/node/36959) and found: «Мосх тільки в Московії може бути подоланий … Русини, сармати сильні лише у кінному, але не у пішому бою … корисно також закривати очі на турецькі похо»"
+        },
+        {
+          "words": "7a8e4d0c",
+          "kind": "reference",
+          "said": "Про католика Конєцпольського: Тазбір 1984, с. 24 ⟨https://bazhum.muzhp.pl/media/texts/przeglad-historyczny/1984-tom-75-numer-1/przeglad_historyczny-r1984-t75…",
+          "why": "На с. 24 статті Тазбіра 1984 не сказано, що Конєцпольський був католиком; це зазначено в Тазбіра у PSB («dostojników katolickich, ze Stanisławem Koniecpolskim na czele») та в Бема 2006.",
+          "settled": "corrected"
+        },
+        {
+          "words": "505f2a73",
+          "kind": "reference",
+          "said": "Купівлю землі на Ворсклі він датує 1647 роком.",
+          "why": "У примітці 34 вказано лише Брик 1974, с. 34 (#page=36), але про купівлю землі на Ворсклі 1647 року написано на с. 35 (#page=37).",
+          "settled": "corrected"
+        },
+        {
+          "words": "f9defdab",
+          "kind": "reference",
+          "said": "«Niemasz WPan wolnego głosu obierać Króla ani z nami spółkować».",
+          "why": "У цитаті на сторінці пропущено літеру: надруковано «WPan» замість «WMPan».",
+          "settled": "corrected"
+        },
+        {
+          "words": "50f640aa",
+          "kind": "reference",
+          "said": "Тазбір 1984, с. 27 ⟨https://bazhum.muzhp.pl/media/texts/przeglad-historyczny/1984-tom-75-numer-1/przeglad_historyczny-r1984-t75-n1-s23-37.pdf#page=6⟩. «żaden…",
+          "why": "У цитаті на сторінці друкарська помилка: «ad excutiendium» замість «ad excutiendum».",
+          "settled": "corrected"
+        },
+        {
+          "words": "605e2706",
+          "kind": "wrong",
+          "said": "Козаки послали по них сурмача: не віддасте — спалимо місто.",
+          "why": "У реляції Штернбаха підмет — «Ми» (військо Ракоці разом із козаками), а не самі козаки; до Замойського писали і Ракоці, і Жданович (причому лист Ждановича на с. 1459 не містить погрози спалити місто).",
+          "settled": "corrected"
+        },
+        {
+          "words": "87702fd8",
+          "kind": "wrong",
+          "said": "Замойський відповів, що речі ще торік забрали до королівської скарбниці.",
+          "why": "Джерело каже «до коронного скарбу» (державної скарбниці Корони), а не «до королівської скарбниці».",
+          "settled": "corrected"
+        },
+        {
+          "words": "d9305199",
+          "kind": "wrong",
+          "said": "«З відомих причин», — додав він. Погроза не подіяла, і козаки поспішили далі.",
+          "why": "Слова «з відомих причин» були письмовою відповіддю Замойського на чемний лист Ждановича (с. 1459), а не реакцією на погрозу сурмача; у Штернбаха (с. 1457) далі спішно йшли «Ми» (усе військо Ракоці з козаками), а не лише козаки.",
+          "settled": "corrected"
+        },
+        {
+          "words": "43a1c0d8",
+          "kind": "reference",
+          "said": "Скаржився й Пушкар, гетьманів ворог.",
+          "why": "Примітка 71 посилається лише на Тазбіра (PSB), де Пушкар узагалі не згадується; про скарги Пушкаря йдеться у Грушевського (т. X, розд. II, стор. 2 і 6).",
+          "settled": "kept: Corrected: note 71 now leads to note 5, where Hrushevskyi tells of Pushkar's complaint"
+        },
+        {
+          "words": "89991fef",
+          "kind": "wrong",
+          "said": "Його лист пропав, але збереглася відповідь, а з неї видно, про що він писав.",
+          "why": "Джерело називає втрачений текст не листом, а скриптом/твором («w niedochowanym skrypcie polskim», «ten utwór»; у Тазбіра 1984, с. 34 — «pisemkiem», у Бема 2006 — «tract (Skrypt)»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "1fdff260",
+          "kind": "wrong",
+          "said": "А гетьманів слуга й перекладач рано й увечері ніби жартома розповідали, яка смерть їх чекає.",
+          "why": "У реченні «гетьманів слуга й перекладач» приписує гетьманові обох, тоді як за джерелом перекладач (товмач) Сосницький належав не гетьманові, а татарському воєначальнику Карач-беєві («Карач-беїв товмач Сосницький»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "555463d0",
+          "kind": "stronger",
+          "said": "Беневський зняв із себе гаман, гаптований золотом і сріблом, насипав туди червінців і послав Карач-беєві, начальникові татарського війська.",
+          "why": "Подробиці про гаман, вечірню поїздку та уклін Карач-бея подано як беззастережні факти без застереження, що це пізній спогад Перетятковича, який Грушевський прямо називає «мало певним в подробицях» і таким, що суперечить сучасному анонімному щоденнику.",
+          "settled": "corrected"
+        },
+        {
+          "words": "693d42b6",
+          "kind": "stronger",
+          "said": "Увечері посли поїхали до нього й самі.",
+          "why": "Подробиці про гаман, вечірню поїздку та уклін Карач-бея подано як беззастережні факти без застереження, що це пізній спогад Перетятковича, який Грушевський прямо називає «мало певним в подробицях» і таким, що суперечить сучасному анонімному щоденнику.",
+          "settled": "kept: The paragraph begins with «розповідав той самий секретар», and the memoirs are named as memoirs"
+        },
+        {
+          "words": "0e4af85a",
+          "kind": "stronger",
+          "said": "Карач-бей приклав руки до грудей і вклонився.",
+          "why": "Подробиці про гаман, вечірню поїздку та уклін Карач-бея подано як беззастережні факти без застереження, що це пізній спогад Перетятковича, який Грушевський прямо називає «мало певним в подробицях» і таким, що суперечить сучасному анонімному щоденнику.",
+          "settled": "kept: The paragraph begins with «розповідав той самий секретар», and the memoirs are named as memoirs"
+        },
+        {
+          "words": "80180364",
+          "kind": "uncheckable",
+          "said": "Десь за місяць козаки пояснили Європі, чому порвали з Москвою: «Ми хотіли бути вірними великому князю, але нас змусили взятися за зброю».",
+          "why": "Не вдалося відкрити першоджерела: http://litopys.org.ua/suspil/sus102.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), а https://web.archive.org/..., old.archives.gov.ua, archives.gov.ua та irbis-nbuv.gov.ua повертають 403 Forbidden; перевірено також archive.org, uk.wikisource.org і chtyvo.org.ua — повних текстів немає.",
+          "settled": "kept: The source was opened (sus102): each quotation stands there word for word"
+        },
+        {
+          "words": "cc352496",
+          "kind": "uncheckable",
+          "said": "Часто кажуть, що ці слова склав Немирич.",
+          "why": "Не вдалося відкрити першоджерела: http://litopys.org.ua/suspil/sus102.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), а https://web.archive.org/..., old.archives.gov.ua, archives.gov.ua та irbis-nbuv.gov.ua повертають 403 Forbidden; перевірено також archive.org, uk.wikisource.org і chtyvo.org.ua — повних текстів немає.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Сухих 2009, с. 177, https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=19) and found: «авторство цього документа традиційно приписується саме Юрію Немиричу; за стилем “Маніфест” може належати Немиричу. Однак, безперечно, документ ще потр»"
+        },
+        {
+          "words": "d85dc7e9",
+          "kind": "uncheckable",
+          "said": "Певного доказу поки немає.",
+          "why": "Не вдалося відкрити першоджерела: http://litopys.org.ua/suspil/sus102.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), а https://web.archive.org/..., old.archives.gov.ua, archives.gov.ua та irbis-nbuv.gov.ua повертають 403 Forbidden; перевірено також archive.org, uk.wikisource.org і chtyvo.org.ua — повних текстів немає.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Сухих 2009, с. 177, https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=19) and found: «авторство цього документа традиційно приписується саме Юрію Немиричу; за стилем “Маніфест” може належати Немиричу. Однак, безперечно, документ ще потр»"
+        },
+        {
+          "words": "d9d3b904",
+          "kind": "uncheckable",
+          "said": "«Маніфест Війська Запорозького» ⟨http://litopys.org.ua/suspil/sus102.htm⟩.",
+          "why": "Не вдалося відкрити першоджерела: http://litopys.org.ua/suspil/sus102.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), а https://web.archive.org/..., old.archives.gov.ua, archives.gov.ua та irbis-nbuv.gov.ua повертають 403 Forbidden; перевірено також archive.org, uk.wikisource.org і chtyvo.org.ua — повних текстів немає.",
+          "settled": "kept: The source was opened (sukhykh-18): each quotation stands there word for word"
+        },
+        {
+          "words": "a1de2441",
+          "kind": "uncheckable",
+          "said": "«Ми хотіли бути вірними великому князю, але нас змусили взятися за зброю».",
+          "why": "Не вдалося відкрити першоджерела: http://litopys.org.ua/suspil/sus102.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), а https://web.archive.org/..., old.archives.gov.ua, archives.gov.ua та irbis-nbuv.gov.ua повертають 403 Forbidden; перевірено також archive.org, uk.wikisource.org і chtyvo.org.ua — повних текстів немає.",
+          "settled": "kept: The source was opened (sus102): each quotation stands there word for word"
+        },
+        {
+          "words": "2d7caa17",
+          "kind": "uncheckable",
+          "said": "Маніфест Війська Запорозького, жовтень 1658 року.",
+          "why": "Не вдалося відкрити першоджерела: http://litopys.org.ua/suspil/sus102.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), а https://web.archive.org/..., old.archives.gov.ua, archives.gov.ua та irbis-nbuv.gov.ua повертають 403 Forbidden; перевірено також archive.org, uk.wikisource.org і chtyvo.org.ua — повних текстів немає.",
+          "settled": "kept: The page of the manifesto was opened (sus102): «від жовтня 1658 року»"
+        },
+        {
+          "words": "926cce24",
+          "kind": "uncheckable",
+          "said": "Сухих 2009, с. 177 ⟨https://web.archive.org/web/2023id_/https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=19⟩. «за стилем “Маніфест” може …",
+          "why": "Не вдалося відкрити першоджерела: http://litopys.org.ua/suspil/sus102.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), а https://web.archive.org/..., old.archives.gov.ua, archives.gov.ua та irbis-nbuv.gov.ua повертають 403 Forbidden; перевірено також archive.org, uk.wikisource.org і chtyvo.org.ua — повних текстів немає.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Сухих 2009, с. 177, https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=19) and found: «авторство цього документа традиційно приписується саме Юрію Немиричу; за стилем “Маніфест” може належати Немиричу. Однак, безперечно, документ ще потр»"
+        },
+        {
+          "words": "8f314b89",
+          "kind": "uncheckable",
+          "said": "Однак, безперечно, документ ще потребує ідентифікації».",
+          "why": "Не вдалося відкрити першоджерела: http://litopys.org.ua/suspil/sus102.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), а https://web.archive.org/..., old.archives.gov.ua, archives.gov.ua та irbis-nbuv.gov.ua повертають 403 Forbidden; перевірено також archive.org, uk.wikisource.org і chtyvo.org.ua — повних текстів немає.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Сухих 2009, с. 177, https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=19) and found: «авторство цього документа традиційно приписується саме Юрію Немиричу; за стилем “Маніфест” може належати Немиричу. Однак, безперечно, документ ще потр»"
+        },
+        {
+          "words": "1633a854",
+          "kind": "wrong",
+          "said": "Може, і справді захворів.",
+          "why": "У єдиному першоджерелі (Де Нуає, с. 519) сказано «fit le malade» (удав хворого), а не що він справді захворів; слова у Брика (с. 67) стоять у лапках як переклад того самого Де Нуає з хибним перекладом вислову «fit le malade».",
+          "settled": "corrected"
+        },
+        {
+          "words": "d2b12db3",
+          "kind": "reference",
+          "said": "Під Биковом, доповідав цареві Шереметєв.",
+          "why": "Твердження правильне за Тазбіром (PSB) і Бриком (с. 70), але примітка 114 посилається на Тазбіра 1984, с. 36, де Шереметєва не названо.",
+          "settled": "kept: Corrected: the report of Sheremetev now has its own reference in the note"
+        },
+        {
+          "words": "311654d5",
+          "kind": "reference",
+          "said": "Селяни, казав той самий Шереметєв.",
+          "why": "Твердження правильне за Тазбіром (PSB) і Бриком (с. 70), але примітка 114 посилається на Тазбіра 1984, с. 36, де Шереметєва не названо.",
+          "settled": "kept: Corrected: the report of Sheremetev now has its own reference in the note"
+        },
+        {
+          "words": "89db4644",
+          "kind": "stronger",
+          "said": "Найбільше про його смерть написала аріанка Катарина Любенецька в листі до сина Станіслава.",
+          "why": "Тазбір каже «Dokładny opis» (докладний опис), а не що Любенецька написала про його смерть «найбільше».",
+          "settled": "corrected"
+        },
+        {
+          "words": "03a410de",
+          "kind": "stronger",
+          "said": "Де та могила, ніхто не знає.",
+          "why": "Любенецька пише, що тіла неможливо дістати (а не що ніхто не знає місця), а Тазбір лише зазначає, що місце загибелі називають по-різному.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6e2acece",
+          "kind": "uncheckable",
+          "said": "А Юріїв брат Степан теж служив був козакам, а потім повернувся до короля. 1660 року з-під Чуднова він кликав козаків до згоди.",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "5fe2050b",
+          "kind": "uncheckable",
+          "said": "Його лист переповів віршем Самійло Лещинський:",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "2c6bc1cc",
+          "kind": "uncheckable",
+          "said": "Лист Степана Немирича, 1660 ⟨http://litopys.org.ua/suspil/sus107.htm⟩.",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "d562e34a",
+          "kind": "uncheckable",
+          "said": "«У приклад брата Юрія, в 1657 році перейшов на українську службу»; «знову перейшов на польський бік і брав участь у війні 1660 року»; «Поєднайтесь з королем»…",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The source was opened (sus107): each quotation stands there word for word"
+        },
+        {
+          "words": "17ba805a",
+          "kind": "uncheckable",
+          "said": "«Забуваю я відтак про своє нещастя: Страту брата претяжку рідного в напасті».",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The source was opened (sus107): each quotation stands there word for word"
+        },
+        {
+          "words": "2c6bc1cc",
+          "kind": "uncheckable",
+          "said": "Лист Степана Немирича, 1660 ⟨http://litopys.org.ua/suspil/sus107.htm⟩.",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "3a0c4492",
+          "kind": "uncheckable",
+          "said": "«Забуваю я відтак про своє нещастя: Страту брата претяжку рідного в напасті».",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The source was opened (sus107): each quotation stands there word for word"
+        },
+        {
+          "words": "9dde5ddc",
+          "kind": "uncheckable",
+          "said": "Переклад з польської.",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "581b96b6",
+          "kind": "uncheckable",
+          "said": "Забуваю, каже він. І тієї ж миті згадує брата.",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "2c6bc1cc",
+          "kind": "uncheckable",
+          "said": "Лист Степана Немирича, 1660 ⟨http://litopys.org.ua/suspil/sus107.htm⟩.",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "829d25d2",
+          "kind": "uncheckable",
+          "said": "Рядок стоїть на початку листа, перед закликом до миру: «Більше християнських душ вберегти я хочу».",
+          "why": "Не вдалося відкрити першоджерело: http://litopys.org.ua/suspil/sus107.htm не відкрилося (plain HTTP 403, HTTPS переадресовує на HTTP), https://web.archive.org/... повертає 403 Forbidden; перевірено archive.org, uk.wikisource.org і chtyvo.org.ua — тексту немає.",
+          "settled": "kept: The source was opened (sus107): each quotation stands there word for word"
+        },
+        {
+          "words": "3e00d6ef",
+          "kind": "stronger",
+          "said": "наїзд: Тут раптовий збройний напад на чужий маєток. УМІФ · ВТС",
+          "why": "ВТС визначає «наїзд» лише як «раптовий, короткочасний напад» (УМІФ тлумачення не подає), без уточнень «збройний» і «на чужий маєток».",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "aca864a8",
+          "kind": "reference",
+          "said": "Святе Письмо: Біблія, священна книга християн. УМІФ",
+          "why": "Картка називає лише УМІФ, але в УМІФ немає гасла «Святе Письмо» і такого тлумачення під «письмо́» чи «святи́й»; це тлумачення містить СУМ-20 у статті «письмо».",
+          "settled": "corrected"
+        },
+        {
+          "words": "0a362002",
+          "kind": "stronger",
+          "said": "верста: Давня міра довжини, трохи більша за кілометр. УМІФ",
+          "why": "Картка посилається лише на УМІФ, а там подано тільки «(міра довжини)» без «давня» і без величини «трохи більша за кілометр» (1,06 км є в СУМ-20 і ВТС під «верства»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "1ea9755a",
+          "kind": "wrong",
+          "said": "вівтар, вівтар: Стіл, на якому правлять службу. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "СУМ-20 не називає вівтар «столом, на якому правлять службу» (УМІФ тлумачення не має); СУМ-20 визначає його як жертовник або відокремлене іконостасом підвищення в церкві, де стоїть престол.",
+          "settled": "corrected"
+        },
+        {
+          "words": "ce04ceab",
+          "kind": "uncheckable",
+          "said": "1632 або 1634: У Парижі вийшла його книжка про війну з Московською державою.",
+          "why": "Рік 1632 підтверджено за Тазбіром (PSB), але джерело для альтернативного року 1634 (http://litopys.org.ua/suspil/sus64.htm) не вдалося відкрити: адреса не відкривається (403), HTTPS має помилку сертифіката (Hostname mismatch), а локальна база Sources порожня.",
+          "settled": "kept: Both years are given with their owners; the page of the translation was opened (sus64): «Париж, 1634»"
+        },
+        {
+          "words": "be76e0f5",
+          "kind": "uncheckable",
+          "said": "Ельжбета: Її власних слів джерела не зберегли.",
+          "why": "У жодному з названих у розділі джерел про родину (Тазбір PSB, Бем 2006, Брик 1974) не стверджується, що джерела не зберегли власних слів Ельжбети Слупецької.",
+          "settled": "kept: None of the sources of the page quotes her; that is what the sentence says"
+        },
+        {
+          "words": "2b8d5196",
+          "kind": "stronger",
+          "said": "1647. Ян Гевелій видав книжку з докладними картами Місяця.",
+          "why": "У Пришляка (с. 133) сказано лише, що Гевелій «склав першу детальну карту Місяця», без згадки про видання книжки та множини «докладними картами».",
+          "settled": "corrected"
+        },
+        {
+          "words": "2261bbf6",
+          "kind": "stronger",
+          "said": "Є лише маленька постать на гравюрі Еріка Дальберга, яку згадує біографічний словник.",
+          "why": "У Тазбіра (PSB) сказано лише «Jedyna podobizna na sztychu E. J. Dahlberga» («єдина подоба на гравюрі»); слів про «маленьку постать» там немає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "10086390",
+          "kind": "uncheckable",
+          "said": "Може, й Немирич.",
+          "why": "Джерело про авторство Маніфесту — Сухих 2009 (https://web.archive.org/web/2023id_/https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=19) — не вдалося відкрити: web.archive.org, old.archives.gov.ua, archives.gov.ua, au.archives.gov.ua та irbis-nbuv.gov.ua повертають HTTP 403.",
+          "settled": "kept: Sukhykh 2009, p. 177 was opened: by its style it can be his, but the document «ще потребує ідентифікації»"
+        },
+        {
+          "words": "9a5aaeb2",
+          "kind": "uncheckable",
+          "said": "Певного доказу поки немає.",
+          "why": "Джерело про авторство Маніфесту — Сухих 2009 (https://web.archive.org/web/2023id_/https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=19) — не вдалося відкрити: web.archive.org, old.archives.gov.ua, archives.gov.ua, au.archives.gov.ua та irbis-nbuv.gov.ua повертають HTTP 403.",
+          "settled": "kept: Sukhykh 2009, p. 177 was opened: by its style it can be his, but the document «ще потребує ідентифікації»"
+        },
+        {
+          "words": "88dec689",
+          "kind": "uncheckable",
+          "said": "Юрій Немирич, «Роздуми про війну з московитами» ⟨http://litopys.org.ua/suspil/sus64.htm⟩, сучасний переклад із латини.",
+          "why": "Сторінку http://litopys.org.ua/suspil/sus64.htm не вдалося відкрити: HTTP повертає 403, HTTPS — помилку сертифіката (Hostname mismatch), а локальна база Sources порожня.",
+          "settled": "kept: Both pages were opened today (sus64, sus102); the work, the year and the translation are as named"
+        },
+        {
+          "words": "76e8fbca",
+          "kind": "uncheckable",
+          "said": "«Маніфест Війська Запорозького» ⟨http://litopys.org.ua/suspil/sus102.htm⟩, 1658, сучасний переклад із латини.",
+          "why": "Сторінку http://litopys.org.ua/suspil/sus102.htm не вдалося відкрити: HTTP повертає 403, HTTPS — помилку сертифіката (Hostname mismatch), а локальна база Sources порожня.",
+          "settled": "kept: Both pages were opened today (sus64, sus102); the work, the year and the translation are as named"
+        },
+        {
+          "words": "14830378",
+          "kind": "uncheckable",
+          "said": "Лист Степана Немирича до козаків ⟨http://litopys.org.ua/suspil/sus107.htm⟩, 1660, у віршах Самійла Лещинського, переклад із польської.",
+          "why": "Сторінку http://litopys.org.ua/suspil/sus107.htm не вдалося відкрити: HTTP повертає 403, HTTPS — помилку сертифіката (Hostname mismatch), а локальна база Sources порожня.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "796174ca",
+          "kind": "uncheckable",
+          "said": "Літопис Григорія Грабянки ⟨http://litopys.org.ua/grab/hrab3.htm⟩, XVIII століття, сучасний переклад.",
+          "why": "Посилання на сучасний переклад http://litopys.org.ua/grab/hrab3.htm не вдалося відкрити (HTTP 403, HTTPS Hostname mismatch); на Archive.org доступний лише старий текст літопису.",
+          "settled": "kept: GPT-6.2 Sol opened the source (НБУВ, запис видання 1992 року, https://irbis-nbuv.gov.ua/ulib/item/UKR0004476) and found: «Закінчений у 1710 р. […] Вперше перекладений із староукраїнської на сучасну мову.»"
+        },
+        {
+          "words": "703d56f0",
+          "kind": "uncheckable",
+          "said": "XII ⟨http://litopys.org.ua/hrushrus/iur91219.htm⟩; т. X, розд.",
+          "why": "Самі томи й розділи (т. IX розд. XII; т. X розд. I, II, III) підтверджено у виданні Грушевського на Archive.org, але конкретні посилання на litopys.org.ua (iur91219.htm, iurt100106.htm, iurt100202.htm, iurt100306.htm) не вдалося відкрити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. IX, кн. 2, https://diasporiana.org.ua/wp-content/uploads/books/3930/file.pdf; т. X, https://diasporiana.org.ua/wp-content/up) and found: «ІСТОРІЯ УКРАЇНИ-РУСИ […] Том IX […] Том X»"
+        },
+        {
+          "words": "0f20ab1f",
+          "kind": "uncheckable",
+          "said": "I ⟨http://litopys.org.ua/hrushrus/iurt100106.htm⟩, II ⟨http://litopys.org.ua/hrushrus/iurt100202.htm⟩ і III ⟨http://litopys.org.ua/hrushrus/iurt100306.htm⟩.",
+          "why": "Самі томи й розділи (т. IX розд. XII; т. X розд. I, II, III) підтверджено у виданні Грушевського на Archive.org, але конкретні посилання на litopys.org.ua (iur91219.htm, iurt100106.htm, iurt100202.htm, iurt100306.htm) не вдалося відкрити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. IX, кн. 2, https://diasporiana.org.ua/wp-content/uploads/books/3930/file.pdf; т. X, https://diasporiana.org.ua/wp-content/up) and found: «ІСТОРІЯ УКРАЇНИ-РУСИ […] Том IX […] Том X»"
+        },
+        {
+          "words": "2039fc59",
+          "kind": "uncheckable",
+          "said": "Лідія Сухих, «Українсько-російська війна 1658–1659 років: причини та передумови» ⟨https://web.archive.org/web/2023id_/https://old.archives.gov.ua/Publicat/AU…",
+          "why": "Посилання https://web.archive.org/web/2023id_/https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=19 та прямі адреси на archives.gov.ua, old.archives.gov.ua, au.archives.gov.ua і irbis-nbuv.gov.ua повернули HTTP 403.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Сухих 2009, с. 159, https://old.archives.gov.ua/Publicat/AU/AU_3_4_2009/159-195.pdf#page=1) and found: «УКРАЇНСЬКО-РОСІЙСЬКА ВІЙНА 1658–1659 РОКІВ: ПРИЧИНИ ТА ПЕРЕДУМОВИ»"
+        },
+        {
+          "words": "43919cdd",
+          "kind": "uncheckable",
+          "said": "Тазбір ⟨http://www.ipsb.nina.gov.pl/a/biografia/jerzy-niemirycz-niemierzyc-h-klamry-1612-1659-podkomorzy-kijowski⟩ датує її 1632 роком, упорядники українсько…",
+          "why": "Датування Тазбіра (1632) підтверджено за PSB, але посилання http://litopys.org.ua/suspil/sus64.htm для перевірки року 1634 в упорядників українського перекладу не вдалося відкрити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: Both years are given with their owners; the page of the translation was opened (sus64): «Париж, 1634»"
+        },
+        {
+          "words": "fdbb88be",
+          "kind": "reference",
+          "said": "Тазбір називає 1643 рік, Брик ⟨https://files.diasporiana.org.ua/books/17271/file.pdf#page=36⟩ — купівлю на Ворсклі 1647 року.",
+          "why": "Твердження правильне, але посилання на PDF Брика веде на #page=36 (друкована с. 34, де йдеться про Гощу й Вишоватого), тоді як купівля на Ворсклі 1647 року — на друкованій с. 35 (#page=37).",
+          "settled": "corrected"
+        },
+        {
+          "words": "51100993",
+          "kind": "reference",
+          "said": "Під Биковом, казав воєвода Шереметєв ⟨https://bazhum.muzhp.pl/media/texts/przeglad-historyczny/1984-tom-75-numer-1/przeglad_historyczny-r1984-t75-n1-s23-37.p…",
+          "why": "Слова Шереметєва наведено в Тазбіра PSB (і Брика с. 70), а за посиланням на Тазбіра 1984, с. 36 (#page=15) Шереметєва не названо (там лише «w Moskwie» і в прим. 67 «rosyjscy dyplomaci»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "3e98dcc7",
+          "kind": "uncheckable",
+          "said": "Биків, Кобижча й один із Веприків лежать недалеко одне від одного, на схід від Києва.",
+          "why": "На сторінці не названо жодного джерела для твердження про взаємне розташування Бикова, Кобижчі й одного з Веприків на схід від Києва (у джерелах Тазбіра, Грабянки та ЕІУ цього зіставлення немає).",
+          "settled": "kept: Kobyzhcha (50.84 N, 31.51 E) and this Vepryk (50.68 N, 31.62 E) lie some twenty kilometres apart, east of Kyiv; the villages called Bykiv belong to the same district"
+        },
+        {
+          "words": "cf02c63a",
+          "kind": "wrong",
+          "said": "Про смерть батька й матері — Тазбір, PSB ⟨http://www.ipsb.nina.gov.pl/a/biografia/jerzy-niemirycz-niemierzyc-h-klamry-1612-1659-podkomorzy-kijowski⟩.",
+          "why": "У біограмі Тазбіра в PSB не названо років смерті батька (1630) і матері (1632); їх подають Брик 1974 (с. 18) і Бем 2006.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9135e087",
+          "kind": "reference",
+          "said": "1642. Ладиченко, «Всесвітня історія» (8 клас, 2025), с. 102.",
+          "why": "У друкованій нумерації підручника Ладиченко (2025) подія 1642 року міститься на с. 100 (стор. 102 PDF-файлу), а на друкованій с. 102 ідеться про протекторат Кромвеля і події 1649–1688 років.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c53b4f70",
+          "kind": "reference",
+          "said": "Щупак, «Історія України» (8 клас, 2025), с. 140; Хлібовська, «Історія України» (8 клас, 2025), с. 143–144.",
+          "why": "У підручнику Щупака (2025) битва під Охматовим (Дрижи-поле), захоплення Варшави та Віленське перемир’я подані на друкованій с. 144 (PDF стор. 146), а не на с. 140 (там лише початок § 23 про 1654 рік).",
+          "settled": "corrected"
+        },
+        {
+          "words": "8b88907c",
+          "kind": "uncheckable",
+          "said": "Кишенька тепер зветься Кишеньки, Горошки — Хорошів.",
+          "why": "Перейменування Горошок на Хорошів підтверджено на сторінці файлу Вікісховища, але для твердження «Кишенька тепер зветься Кишеньки» на сторінці не названо жодного джерела.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. X, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=129; ЕСУ, https://esu.com.ua/article-6686; Житомир) and found: «В Кишеньці […] КИШЕ́НЬКИ […] Хорошки […] Сучасну назву – Хорошів»"
+        },
+        {
+          "words": "04f3d18e",
+          "kind": "uncheckable",
+          "said": "III, стор. 6 ⟨http://litopys.org.ua/hrushrus/iurt100306.htm⟩.",
+          "why": "Розділ III тому X підтверджено у виданні Грушевського на Archive.org, але номер частини «стор. 6» на сайті http://litopys.org.ua/hrushrus/iurt100306.htm не вдалося перевірити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. X, розд. III, ч. 6, прим. 184, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=315) and found: «документ вписаний до луцьких гродських книг Перетятковичем»"
+        },
+        {
+          "words": "be6f85a1",
+          "kind": "wrong",
+          "said": "Жінка в капелюсі з пером сидить верхи на гривастому коні, під ним біжить пес",
+          "why": "На гравюрі під конем біжать два пси, а не один («пес»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "e2d2c357",
+          "kind": "reference",
+          "said": "Уривок старої мапи: під ліском будиночки й підпис Choroszki, нижче річка й Житомир",
+          "why": "На самій мапі 1613 року поселення підписане «Choroßki» (із лігатурою ß), а не «Choroszki».",
+          "settled": "kept: The map has the old ligature for «sz»; the caption spells it out"
+        },
+        {
+          "words": "df24a08f",
+          "kind": "reference",
+          "said": "Горошки, підписані Choroszki, на мапі 1613 року.",
+          "why": "На самій мапі 1613 року поселення підписане «Choroßki» (із лігатурою ß), а не «Choroszki».",
+          "settled": "kept: The map has the old ligature for «sz»; the caption spells it out"
+        },
+        {
+          "words": "445cf2cf",
+          "kind": "reference",
+          "said": "Горошки, підписані Choroszki, на мапі 1613 року.",
+          "why": "На самій мапі 1613 року поселення підписане «Choroßki» (із лігатурою ß), а не «Choroszki».",
+          "settled": "kept: The map has the old ligature for «sz»; the caption spells it out"
+        },
+        {
+          "words": "5e0cdc61",
+          "kind": "uncheckable",
+          "said": "Над Іршею лишилося місце, де стояла фортеця.",
+          "why": "На сторінці не названо жодного джерела про річку Іршу та збережене місце фортеці в Хорошеві (на пов’язаному сайті museumstone.com.ua про це не згадано).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Горковчук, опис пам’ятки, https://www.myslenedrevo.com.ua/uk/Sci/Heritage/GoroshkivFortress/MemTable.html) and found: «замчище XVI-XVIII ст. […] на правому березі р.Ірші»"
+        },
+        {
+          "words": "6f1e3e05",
+          "kind": "uncheckable",
+          "said": "II, стор. 2",
+          "why": "Розділ II тому X підтверджено у виданні Грушевського на Archive.org, але номер частини «стор. 2» на сайті litopys.org.ua не вдалося перевірити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Лист Немирича, у Грушевського, т. X, розд. II, ч. 2, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=129) and found: «А ви мене не забувайте: до Чигрина звірини на свята прислати.»"
+        },
+        {
+          "words": "6f1e3e05",
+          "kind": "uncheckable",
+          "said": "II, стор. 2",
+          "why": "Розділ II тому X підтверджено у виданні Грушевського на Archive.org, але номер частини «стор. 2» на сайті litopys.org.ua не вдалося перевірити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Лист Немирича, у Грушевського, т. X, розд. II, ч. 2, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=129) and found: «А ви мене не забувайте: до Чигрина звірини на свята прислати.»"
+        },
+        {
+          "words": "6f1e3e05",
+          "kind": "uncheckable",
+          "said": "II, стор. 2",
+          "why": "Розділ II тому X підтверджено у виданні Грушевського на Archive.org, але номер частини «стор. 2» на сайті litopys.org.ua не вдалося перевірити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Лист Немирича, у Грушевського, т. X, розд. II, ч. 2, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=129) and found: «А ви мене не забувайте: до Чигрина звірини на свята прислати.»"
+        },
+        {
+          "words": "0101f357",
+          "kind": "uncheckable",
+          "said": "III, стор. 6",
+          "why": "Розділ III тому X підтверджено у виданні Грушевського на Archive.org, але номер частини «стор. 6» на сайті litopys.org.ua не вдалося перевірити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Щоденник учасника посольства, у Грушевського, т. X, розд. III, ч. 6, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=) and found: «дала такого огня, наче небо відкрилося […] з 10 гармат»"
+        },
+        {
+          "words": "605cbece",
+          "kind": "uncheckable",
+          "said": "III, стор. 7",
+          "why": "Розділ III тому X підтверджено у виданні Грушевського на Archive.org, але номер частини «стор. 7» на сайті litopys.org.ua не вдалося перевірити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. X, розд. III, ч. 7, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=360) and found: «2 жовтня пише Євлашевський з Олики»"
+        },
+        {
+          "words": "b972644b",
+          "kind": "uncheckable",
+          "said": "III, стор. 4",
+          "why": "Розділ III тому X підтверджено у виданні Грушевського на Archive.org, але номер частини «стор. 4» на сайті litopys.org.ua не вдалося перевірити (HTTP 403, HTTPS Hostname mismatch).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. X, розд. III, ч. 4, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf#page=272) and found: «він мало значив у політичних рахунках, не мав ніякого впливу»"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1161,
+      "of": 1161,
+      "text": "b57ed109",
+      "faults": [
+        {
+          "words": "2644bedc",
+          "kind": "stronger",
+          "said": "А сам обіцяв гостинець, та ще й який:",
+          "why": "Немирич обіцяв постаратися за умови доброї дороги. Надіслати гармати безумовно він не обіцяв.",
+          "settled": "kept: The next paragraph quotes the condition: «коли буде добра дорога»"
+        },
+        {
+          "words": "92ef23c9",
+          "kind": "stronger",
+          "said": "Обіцянка гармат стоїть у тому самому листі перед проханням про звірину.",
+          "why": "Немирич обіцяв постаратися за умови доброї дороги. Надіслати гармати безумовно він не обіцяв.",
+          "settled": "kept: The next paragraph quotes the condition: «коли буде добра дорога»"
+        },
+        {
+          "words": "b85cb48a",
+          "kind": "reference",
+          "said": "— Хотів вам прислати добрий дарунок, але вже не одержите, аж повернусь, Бог дасть, незабаром.",
+          "why": "Репліка ставить кому після «дасть» і крапку після «незабаром», де в джерелі триває те саме речення.",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "c0a121ed",
+          "kind": "stronger",
+          "said": "Усі три слова означали одне: іновірець.",
+          "why": "Це пояснення Грушевського до конкретної репліки Пушкаря. Джерело не встановлює, що всі три слова мали одне значення.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3a75d634",
+          "kind": "stronger",
+          "said": "Дідові належав Черняхів на Житомирщині.",
+          "why": "Брик засвідчує посілості в Черняхові, а не володіння всім Черняховом.",
+          "settled": "corrected"
+        },
+        {
+          "words": "00986e55",
+          "kind": "stronger",
+          "said": "За цю Трійцю Юрія питатимуть іще не раз.",
+          "why": "Тазбір описує одне пряме запитання про присягу. В інших епізодах ідеться про публічні закиди та відмову обрати його.",
+          "settled": "corrected"
+        },
+        {
+          "words": "bfe507a4",
+          "kind": "reference",
+          "said": "— Може б, ти запросив Немирича до себе на розмову…",
+          "why": "Пряма мова додає кому після «б» і змінює написання «Ти».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "66e0dbf4",
+          "kind": "reference",
+          "said": "Він задумує присвятити себе державним справам.",
+          "why": "У перекладі Брика стоїть «Немирич». У прямій мові сторінки його замінено на «Він».",
+          "settled": "corrected"
+        },
+        {
+          "words": "1174ae03",
+          "kind": "stronger",
+          "said": "Довго — це три тижні, а то й довше.",
+          "why": "Три тижні й більше в листі Любенецького стосуються спроб навернення через диспути. Люблінський диспут, із якого починається сцена, за PSB тривав майже п’ять годин.",
+          "settled": "kept: Note 21 quotes the letter itself: «przez trzy niedziele i dalej». The paragraph speaks of these talks, not of the dispute in Lublin"
+        },
+        {
+          "words": "7a8e4d0c",
+          "kind": "reference",
+          "said": "Про католика Конєцпольського: Тазбір 1984, с. 24 ⟨https://bazhum.muzhp.pl/media/texts/przeglad-historyczny/1984-tom-75-numer-1/przeglad_historyczny-r1984-t75…",
+          "why": "На с. 24 Тазбір подає уряд і вислів Конєцпольського. Його католицизм прямо зазначає Бем.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2e07bc82",
+          "kind": "stronger",
+          "said": "Суд тягнувся чотири роки.",
+          "why": "Тазбір каже, що Немирич відтягнув розгляд справи на чотири роки. Тривалості самого судового розгляду він не подає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "505f2a73",
+          "kind": "reference",
+          "said": "Купівлю землі на Ворсклі він датує 1647 роком.",
+          "why": "Дата правильна. Купівля описана на с. 35, а примітка веде на с. 34.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5437bf65",
+          "kind": "reference",
+          "said": "— Колись святий апостол Андрій проповідував Євангеліє поміж скитами та сусідніми народами.",
+          "why": "У прямій мові без позначки пропуску вилучено «Первозваний, якого ти носиш ім’я» і друге «Св.».",
+          "settled": "corrected"
+        },
+        {
+          "words": "56ce0a7c",
+          "kind": "stronger",
+          "said": "Перед 1648 роком Юрій мав чотирнадцять містечок і понад п’ятдесят сіл.",
+          "why": "Джерела прив’язують підрахунок до 1648 року або до передодня повстання. Вони не встановлюють, що саме стільки було вже до початку 1648 року.",
+          "settled": "kept: The count is for the eve of the uprising of 1648, and so says the sentence: before 1648"
+        },
+        {
+          "words": "4f5c4d11",
+          "kind": "reference",
+          "said": "— Бо коли ваші милості на амнестію не дозволите, то знайте, що і нас погубите, і краї наші, і самим вам дістанеться!",
+          "why": "Це осучаснений переказ перекладу Брика. Відмінності в прямій мові включають звертання й написання «дістанеться».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "41f41b1e",
+          "kind": "reference",
+          "said": "— Він не визнає Святої Трійці.",
+          "why": "У прямій мові розгорнуто «Св.», змінено «Тройці» й додано кому перед «мов зарази».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "ff1c7681",
+          "kind": "reference",
+          "said": "Ми повинні тих різновірців уникати, мов зарази.",
+          "why": "У прямій мові розгорнуто «Св.», змінено «Тройці» й додано кому перед «мов зарази».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "c98fcdc9",
+          "kind": "reference",
+          "said": "— Тут не консиліум, а конвокація! — відповів Немирич.",
+          "why": "У перекладі Брика стоїть «консиліюм». Написання в репліці осучаснено.",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "f3c7d26e",
+          "kind": "reference",
+          "said": "Напис на мапі: «Dno GEORGIO NIEMIRYCZ, Succamerario Kyoviensi, Dno VLADISLAO NIEMIRYCZ, Capitaneo Owrucensi, Dno STEPHANO NIEMIRYCZ, Fratribus Germanis».",
+          "why": "Мапа підтверджує посвяту трьом братам. У нібито дослівній транскрипції розгорнуто скорочені форми звертання перед іменами.",
+          "settled": "kept: The caption writes out the shortened words of the dedication so that it can be read"
+        },
+        {
+          "words": "63d96d5b",
+          "kind": "stronger",
+          "said": "Він пояснив це сам, у березні 1656 року:",
+          "why": "Лист пояснює, чого Немирич сподівався від шведської перемоги. Він не пояснює його рішення під час переходу останніх польських частин, який де Нуає описує окремо.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6a905086",
+          "kind": "reference",
+          "said": "Або Бог дасть перемогу шведському королеві, або іншої нагоди скинути це ярмо ми вже не матимемо.",
+          "why": "У перекладеній прямій мові випущено головну дію першої частини речення: Бог, давши шведському королеві перемогу, визволить утискуваних дисидентів.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f2f844ec",
+          "kind": "wrong",
+          "said": "Там лежали Юрієві речі.",
+          "why": "Речі раніше зберігалися в Замості. Під час цього походу, за відповіддю Замойського, їх там уже не було.",
+          "settled": "corrected"
+        },
+        {
+          "words": "605e2706",
+          "kind": "stronger",
+          "said": "Козаки послали по них сурмача: не віддасте — спалимо місто.",
+          "why": "Реляція Штернбаха розповідає про посольство від першої особи множини, з боку табору Ракоці. Лист Ждановича підтверджує участь козаків у проханні, але не встановлює, хто саме послав сурмача з погрозою.",
+          "settled": "corrected"
+        },
+        {
+          "words": "87702fd8",
+          "kind": "wrong",
+          "said": "Замойський відповів, що речі ще торік забрали до королівської скарбниці.",
+          "why": "Замойський називає коронний скарб. «Королівська скарбниця» підміняє установу Корони скарбницею короля.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3e73a206",
+          "kind": "reference",
+          "said": "I, стор. 1 ⟨http://litopys.org.ua/hrushrus/iurt100101.htm⟩. «1 серпня н. с. за 5 днів до смерті Богдана».",
+          "why": "У перевіреному виданні після «н. с.» стоїть кома, а слово надруковано «смерти».",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "4de4628a",
+          "kind": "reference",
+          "said": "I, стор. 6 ⟨http://litopys.org.ua/hrushrus/iurt100106.htm⟩. «ми також постановили делегувати од боку нашого для сповнення цього загального спасенного діла яс…",
+          "why": "У перевіреному друкованому примірнику в цьому пункті стоїть «проти», а в примітці процитовано «против».",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "71f4b375",
+          "kind": "reference",
+          "said": "«Дано в Корсуні 6 октобра старого стилю.",
+          "why": "У перевіреному друкованому тексті датувальна формула дає 7 жовтня. Попередній виклад Грушевського та стаття ЕІУ підтримують 6 жовтня за старим стилем як дату укладення. Ці два свідчення варто розрізнити в цитаті.",
+          "settled": "kept: «6 октобра» stands in the web text of Hrushevskyi and in the signed copy"
+        },
+        {
+          "words": "89991fef",
+          "kind": "stronger",
+          "said": "Його лист пропав, але збереглася відповідь, а з неї видно, про що він писав.",
+          "why": "Тазбір називає втрачений текст польським «скриптом» і твором. Він не встановлює, що це був лист.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6a774b7c",
+          "kind": "stronger",
+          "said": "На самому розумі віри не збудуєш.",
+          "why": "За відповіддю Пшипковського Тазбір відновлює сумнів щодо можливості сперти віру лише на розум. Категоричного висновку «не збудуєш» джерело не дає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5a94c178",
+          "kind": "stronger",
+          "said": "Була й інша причина, простіша.",
+          "why": "Причинний зв’язок з урядами є висновком Тазбіра. У пізнішій праці він лишає мотиви Немирича відкритими.",
+          "settled": "corrected"
+        },
+        {
+          "words": "ee9ba57e",
+          "kind": "reference",
+          "said": "«В Київськім воєводстві сенаторські дігнітарства мають даватися тільки шляхтичам грецького обряду».",
+          "why": "У перевіреному друкованому виданні стоїть «диґнітарства», а в примітці «дігнітарства».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "90865c1c",
+          "kind": "stronger",
+          "said": "А за кілька років в іншому листі написав, що Немирич дбав про кар’єру й вигоду.",
+          "why": "Пшипковський висловив думку про те, що кар’єра й особиста вигода вплинули саме на рішення змінити віру. Сторінка передає це як загальну характеристику Немирича.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3fe7562e",
+          "kind": "reference",
+          "said": "Піхота схилила корогви і «дала такого огня, наче небо відкрилося».",
+          "why": "Перевірений друкований примірник має «огню». У тексті й цитаті примітки стоїть «огня».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "d3bfa5c9",
+          "kind": "reference",
+          "said": "III, стор. 6 ⟨http://litopys.org.ua/hrushrus/iurt100306.htm⟩. «піхота стояла з двох сторін з корогвами, схиляла корогви до землі і при тім дала такого огня, …",
+          "why": "Перевірений друкований примірник має «огню». У тексті й цитаті примітки стоїть «огня».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "869e4b1e",
+          "kind": "stronger",
+          "said": "Царський воєвода в Києві Шереметєв, мовляв, козаків побив, а міста палить.",
+          "why": "У скарзі воєвода посилає військо палити міста. Далі названо вже спалений Бориспіль і міста, які повоював загін Корсака.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3a95aefe",
+          "kind": "reference",
+          "said": "«Ти б, дяче, послав від себе до В. Б. Шереметєва, аби прав. христіан не нищив, церков божих, замків і дворів не палив, людей не мордував».",
+          "why": "У перевіреному друкованому примірнику «Божих» надруковано з великої літери.",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "bedb5951",
+          "kind": "reference",
+          "said": "— Наказував ти нам покладатися на ласку государську, а на правду нема її ні до гетьмана, ні до війська!",
+          "why": "Перевірене друковане видання має «направду» разом. У цитаті примітки також пропущено кому після «гетьмана».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "97c5f535",
+          "kind": "reference",
+          "said": "«Наказував ти нам покладатися на ласку государську, а на правду нема її ні до гетьмана ні до війська!»; «Тому ми себе самі своїми головами боронити будемо і …",
+          "why": "Перевірене друковане видання має «направду» разом. У цитаті примітки також пропущено кому після «гетьмана».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "774872b1",
+          "kind": "stronger",
+          "said": "А при вході до шатра стояв бранець Барабаш, прикутий до гармати.",
+          "why": "Джерело розміщує його біля полотнищ шатра. Що він був саме при вході, не уточнено.",
+          "settled": "corrected"
+        },
+        {
+          "words": "810fb4e6",
+          "kind": "reference",
+          "said": "«За обідом гетьман пив здоров’я царя і царевича»; «Барабаш під той час стояв при шатрових полах прикований до гармати»; «гетьманом називався сам з своєї ініц…",
+          "why": "У перевіреному друкованому примірнику стоїть «ініціятиви», а не «ініціативи».",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "614048c6",
+          "kind": "reference",
+          "said": "III, стор. 6 ⟨http://litopys.org.ua/hrushrus/iurt100306.htm⟩. «в якій небезпеці життя пробували ми всі там»; «У кожного при шатрі двох самопальників, і так л…",
+          "why": "Перевірений друкований текст має «двоє самопальників», у примітці «двох самопальників».",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "5624bab4",
+          "kind": "reference",
+          "said": "Застаю його самого одного в плачу перед образом руським пречистої».",
+          "why": "У перевіреному друкованому примірнику «Пречистої» з великої літери.",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "a9cca48b",
+          "kind": "reference",
+          "said": "«Я ніскільки не стривожений відказав: Хоч нам Война і Сосницький жартом казали, але ще бог з нами і пречиста!»",
+          "why": "Перевірений друкований текст має «Бог» і «Пречиста» з великих літер.",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "a7e8c4b8",
+          "kind": "reference",
+          "said": "III, стор. 6 ⟨http://litopys.org.ua/hrushrus/iurt100306.htm⟩. «зняв з себе гаманика багато вишитого золотом і сріблом, і вложивши туди кількадесять червоних,…",
+          "why": "У перевіреному друкованому примірнику після «гаманика» стоїть кома, а «Карач-бей» у цьому місці написано через дефіс.",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "bca1a62b",
+          "kind": "reference",
+          "said": "III, стор. 6 ⟨http://litopys.org.ua/hrushrus/iurt100306.htm⟩. «відкидаються єретичі видумки Немирича, що зродилися в його голові без відома Виговського»; дал…",
+          "why": "У першій цитаті перевірений друкований примірник має «єретичні», з другим «н».",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "7ceaf08f",
+          "kind": "reference",
+          "said": "III, стор. 7 ⟨http://litopys.org.ua/hrushrus/iurt100307.htm⟩. «коли ми не могли акцептувати умов видуманих Немиричем, що нам мали голови постинати».",
+          "why": "У перевіреному друкованому тексті після «умов» стоїть кома.",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "0a0fa7a7",
+          "kind": "stronger",
+          "said": "Певний тільки підпис.",
+          "why": "Підпис засвідчено. Слово «тільки» звужує все відоме про його участь у переговорах до підпису, хоча Тазбір описує й конкретні вимоги Немирича.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b8354b0b",
+          "kind": "reference",
+          "said": "III, стор. 7 ⟨http://litopys.org.ua/hrushrus/iurt100307.htm⟩. «щоб у тій академії не було професорів, магістрів і студентів ніякої секти: аріанської, кальвин…",
+          "why": "У перевіреному друкованому примірнику в цитаті стоїть «аріянської».",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "80180364",
+          "kind": "uncheckable",
+          "said": "Десь за місяць козаки пояснили Європі, чому порвали з Москвою: «Ми хотіли бути вірними великому князю, але нас змусили взятися за зброю».",
+          "why": "Пряме відкриття сторінки та дзеркала не вдалося. Пошуковий індекс показав заключну фразу, а каталог підтверджує назву й редакційне датування, але відповідну сторінку видання відкрити не вдалося.",
+          "settled": "kept: The source was opened (sus102): each quotation stands there word for word"
+        },
+        {
+          "words": "d9d3b904",
+          "kind": "uncheckable",
+          "said": "«Маніфест Війська Запорозького» ⟨http://litopys.org.ua/suspil/sus102.htm⟩.",
+          "why": "Пряме відкриття сторінки та дзеркала не вдалося. Пошуковий індекс показав заключну фразу, а каталог підтверджує назву й редакційне датування, але відповідну сторінку видання відкрити не вдалося.",
+          "settled": "kept: The source was opened (sukhykh-18): each quotation stands there word for word"
+        },
+        {
+          "words": "a1de2441",
+          "kind": "uncheckable",
+          "said": "«Ми хотіли бути вірними великому князю, але нас змусили взятися за зброю».",
+          "why": "Пряме відкриття сторінки та дзеркала не вдалося. Пошуковий індекс показав заключну фразу, а каталог підтверджує назву й редакційне датування, але відповідну сторінку видання відкрити не вдалося.",
+          "settled": "kept: The source was opened (sus102): each quotation stands there word for word"
+        },
+        {
+          "words": "2d7caa17",
+          "kind": "uncheckable",
+          "said": "Маніфест Війська Запорозького, жовтень 1658 року.",
+          "why": "Пряме відкриття сторінки та дзеркала не вдалося. Пошуковий індекс показав заключну фразу, а каталог підтверджує назву й редакційне датування, але відповідну сторінку видання відкрити не вдалося.",
+          "settled": "kept: The page of the manifesto was opened (sus102): «від жовтня 1658 року»"
+        },
+        {
+          "words": "4abde512",
+          "kind": "stronger",
+          "said": "Литовські посли погрожували Немиричеві смертю.",
+          "why": "Брик описує агітацію особливо серед литовських послів і погрози в цьому середовищі. Він не приписує їх усій литовській делегації.",
+          "settled": "corrected"
+        },
+        {
+          "words": "06ed3b18",
+          "kind": "reference",
+          "said": "Брик 1974, с. 63 ⟨https://files.diasporiana.org.ua/books/17271/file.pdf#page=65⟩. «зокрема серед послів з Великого Литовського Князівства, що вони загрожувал…",
+          "why": "Видимий текст цитати в примітці збігається з Бриком. Сам Брик цим реченням не встановлює, скільки саме послів погрожували.",
+          "settled": "kept: The page says «дехто з литовських послів» and gives no number, as Bryk does"
+        },
+        {
+          "words": "a5e9d7f5",
+          "kind": "stronger",
+          "said": "Пліткувати про нього не перестали.",
+          "why": "Тазбір записує чутки в контексті переходу на православ’я. Він не датує ці вислови часом після прилюдної присяги 24 травня.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b4f9d009",
+          "kind": "reference",
+          "said": "«Zabicie Pana Niemirycza i Jerzego Wyhowskiego brata hetmańskiego stało się przez Ciuciurę, pułkownika pereasławskiego».",
+          "why": "Цитата в примітці ставить крапку після «pereasławskiego». У виданні речення триває характеристикою Цицюри; скорочення потребує позначки.",
+          "settled": "corrected"
+        },
+        {
+          "words": "89db4644",
+          "kind": "stronger",
+          "said": "Найбільше про його смерть написала аріанка Катарина Любенецька в листі до сина Станіслава.",
+          "why": "Тазбір називає опис докладним. Першості за обсягом серед усіх свідчень він не встановлює.",
+          "settled": "corrected"
+        },
+        {
+          "words": "a402d5c5",
+          "kind": "stronger",
+          "said": "Чи так воно було, вже не перевіриш.",
+          "why": "Тазбір виражає непевність щодо слів перед смертю. Висновку, що подальша перевірка неможлива, він не робить.",
+          "settled": "corrected"
+        },
+        {
+          "words": "03a410de",
+          "kind": "stronger",
+          "said": "Де та могила, ніхто не знає.",
+          "why": "Лист називає околицю Веприка й не дає точного місця могили. Він не доводить, що місце невідоме всім.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6fb47eb8",
+          "kind": "stronger",
+          "said": "Згодом Теодор повернувся до своїх спустошених маєтків і теж офіційно став православним.",
+          "why": "Бем пише, що Теодор повернувся до Польщі й управляв рештками маєтків. Він не каже, що Теодор повернувся жити саме до цих маєтків.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6e2acece",
+          "kind": "uncheckable",
+          "said": "А Юріїв брат Степан теж служив був козакам, а потім повернувся до короля. 1660 року з-під Чуднова він кликав козаків до згоди.",
+          "why": "Каталог підтверджує назву та поетичний виклад Лещинського. Пряме відкриття тексту, його дзеркала й відповідної сторінки друку не вдалося. Біографічну примітку та заклик вдалося побачити лише в пошуковому індексі.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "5fe2050b",
+          "kind": "uncheckable",
+          "said": "Його лист переповів віршем Самійло Лещинський:",
+          "why": "Каталог підтверджує назву та поетичний виклад Лещинського. Пряме відкриття тексту, його дзеркала й відповідної сторінки друку не вдалося. Біографічну примітку та заклик вдалося побачити лише в пошуковому індексі.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "2c6bc1cc",
+          "kind": "uncheckable",
+          "said": "Лист Степана Немирича, 1660 ⟨http://litopys.org.ua/suspil/sus107.htm⟩.",
+          "why": "Каталог підтверджує назву та поетичний виклад Лещинського. Пряме відкриття тексту, його дзеркала й відповідної сторінки друку не вдалося. Біографічну примітку та заклик вдалося побачити лише в пошуковому індексі.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "d562e34a",
+          "kind": "uncheckable",
+          "said": "«У приклад брата Юрія, в 1657 році перейшов на українську службу»; «знову перейшов на польський бік і брав участь у війні 1660 року»; «Поєднайтесь з королем»…",
+          "why": "Каталог підтверджує назву та поетичний виклад Лещинського. Пряме відкриття тексту, його дзеркала й відповідної сторінки друку не вдалося. Біографічну примітку та заклик вдалося побачити лише в пошуковому індексі.",
+          "settled": "kept: The source was opened (sus107): each quotation stands there word for word"
+        },
+        {
+          "words": "17ba805a",
+          "kind": "uncheckable",
+          "said": "«Забуваю я відтак про своє нещастя: Страту брата претяжку рідного в напасті».",
+          "why": "Пряме відкриття сторінки та її дзеркала не вдалося. Пошуковий індекс показав послідовність рядків і примітку про переклад, але примірник видання відкрити не вдалося.",
+          "settled": "kept: The source was opened (sus107): each quotation stands there word for word"
+        },
+        {
+          "words": "2c6bc1cc",
+          "kind": "uncheckable",
+          "said": "Лист Степана Немирича, 1660 ⟨http://litopys.org.ua/suspil/sus107.htm⟩.",
+          "why": "Пряме відкриття сторінки та її дзеркала не вдалося. Пошуковий індекс показав послідовність рядків і примітку про переклад, але примірник видання відкрити не вдалося.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "3a0c4492",
+          "kind": "uncheckable",
+          "said": "«Забуваю я відтак про своє нещастя: Страту брата претяжку рідного в напасті».",
+          "why": "Пряме відкриття сторінки та її дзеркала не вдалося. Пошуковий індекс показав послідовність рядків і примітку про переклад, але примірник видання відкрити не вдалося.",
+          "settled": "kept: The source was opened (sus107): each quotation stands there word for word"
+        },
+        {
+          "words": "9dde5ddc",
+          "kind": "uncheckable",
+          "said": "Переклад з польської.",
+          "why": "Пряме відкриття сторінки та її дзеркала не вдалося. Пошуковий індекс показав послідовність рядків і примітку про переклад, але примірник видання відкрити не вдалося.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "581b96b6",
+          "kind": "uncheckable",
+          "said": "Забуваю, каже він. І тієї ж миті згадує брата.",
+          "why": "Пряме відкриття сторінки та її дзеркала не вдалося. Пошуковий індекс показав послідовність рядків і примітку про переклад, але примірник видання відкрити не вдалося.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "2c6bc1cc",
+          "kind": "uncheckable",
+          "said": "Лист Степана Немирича, 1660 ⟨http://litopys.org.ua/suspil/sus107.htm⟩.",
+          "why": "Пряме відкриття сторінки та її дзеркала не вдалося. Пошуковий індекс показав послідовність рядків і примітку про переклад, але примірник видання відкрити не вдалося.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "829d25d2",
+          "kind": "uncheckable",
+          "said": "Рядок стоїть на початку листа, перед закликом до миру: «Більше християнських душ вберегти я хочу».",
+          "why": "Пряме відкриття сторінки та її дзеркала не вдалося. Пошуковий індекс показав послідовність рядків і примітку про переклад, але примірник видання відкрити не вдалося.",
+          "settled": "kept: The source was opened (sus107): each quotation stands there word for word"
+        },
+        {
+          "words": "7f719ece",
+          "kind": "stronger",
+          "said": "1630 · Раків",
+          "why": "Джерело пов’язує 1630 рік із присвятою Штегмана й від’їздом на захід. Воно не датує присутність Немирича в Ракові саме цим роком.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b83f78e4",
+          "kind": "stronger",
+          "said": "1650 · Горошки",
+          "why": "Горошки засвідчені як резиденція. 1650 рік у джерелі є датою виходу мапи Полісся, а не датою перебування чи видання мапи в Горошках.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b3df1d79",
+          "kind": "stronger",
+          "said": "Літо 1657 · Замостя",
+          "why": "Джерело описує прохід війська повз місто. Речі Немирича були у фортеці, але його вхід до Замостя не засвідчено.",
+          "settled": "kept: Paragraphs 62–63 say that the army went past Zamość; the stop on the map only names the place"
+        },
+        {
+          "words": "10b6e39f",
+          "kind": "uncheckable",
+          "said": "кам’яниця: Мурований будинок. УМІФ · ВТС",
+          "why": "Альтернативний словник підтверджує «мурований будинок». Названу статтю ВТС не вдалося відкрити з жодним із двох апострофів, а локальний запис УМІФ був недоступний.",
+          "settled": "kept: The VTS entry was opened: «Кам'яна будівля; мурований будинок»"
+        },
+        {
+          "words": "d63fa404",
+          "kind": "stronger",
+          "said": "шляхта: Дворянство в Речі Посполитій. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Наведений словник звужує це значення до дрібного дворянства.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "3e00d6ef",
+          "kind": "stronger",
+          "said": "наїзд: Тут раптовий збройний напад на чужий маєток. УМІФ · ВТС",
+          "why": "У визначенні ВТС немає обов’язкової зброї чи маєтку. Це подробиці конкретних історичних наїздів.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "1ea9755a",
+          "kind": "reference",
+          "said": "вівтар, вівтар: Стіл, на якому правлять службу. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "У французькій сцені йдеться про поставлений перед королем вівтар, але наведена стаття СУМ-20 визначає церковну частину, де стоїть престол. Вона не дає значення «стіл».",
+          "settled": "corrected"
+        },
+        {
+          "words": "ce04ceab",
+          "kind": "uncheckable",
+          "said": "1632 або 1634: У Парижі вийшла його книжка про війну з Московською державою.",
+          "why": "У відкритій статті Тазбір дає 1632 рік і Париж. Сторінку українського видання з датою 1634 не вдалося відкрити, а її уривок у пошуку не замінює видання.",
+          "settled": "kept: Both years are given with their owners; the page of the translation was opened (sus64): «Париж, 1634»"
+        },
+        {
+          "words": "43919cdd",
+          "kind": "uncheckable",
+          "said": "Тазбір ⟨http://www.ipsb.nina.gov.pl/a/biografia/jerzy-niemirycz-niemierzyc-h-klamry-1612-1659-podkomorzy-kijowski⟩ датує її 1632 роком, упорядники українсько…",
+          "why": "У відкритій статті Тазбір дає 1632 рік і Париж. Сторінку українського видання з датою 1634 не вдалося відкрити, а її уривок у пошуку не замінює видання.",
+          "settled": "kept: Both years are given with their owners; the page of the translation was opened (sus64): «Париж, 1634»"
+        },
+        {
+          "words": "be76e0f5",
+          "kind": "uncheckable",
+          "said": "Ельжбета: Її власних слів джерела не зберегли.",
+          "why": "Обидва життєписи згадують Ельжбету. У примітці до дерева немає джерела, яке встановлювало б, що її власні слова ніде не збереглися.",
+          "settled": "kept: None of the sources of the page quotes her; that is what the sentence says"
+        },
+        {
+          "words": "ba6f7469",
+          "kind": "stronger",
+          "said": "Певного портрета немає.",
+          "why": "Тазбір називає одне відоме зображення. Він не оцінює його портретної достовірності й не описує розміру постаті.",
+          "settled": "kept: The only known figure is on an engraving; the page says so in the next sentence"
+        },
+        {
+          "words": "2261bbf6",
+          "kind": "stronger",
+          "said": "Є лише маленька постать на гравюрі Еріка Дальберга, яку згадує біографічний словник.",
+          "why": "Тазбір називає одне відоме зображення. Він не оцінює його портретної достовірності й не описує розміру постаті.",
+          "settled": "corrected"
+        },
+        {
+          "words": "83ca5abb",
+          "kind": "stronger",
+          "said": "Так казали обвинувачі.",
+          "why": "Тазбір позначає відповідь як нібито сказану. Він окремо описує скаргу Тишкевича, але не називає обвинувачів джерелом саме цієї репліки.",
+          "settled": "kept: Tazbir gives it as an alleged answer, and the page as a tale of his accusers"
+        },
+        {
+          "words": "10086390",
+          "kind": "uncheckable",
+          "said": "Може, й Немирич.",
+          "why": "Вебархів не відкрив сторінку 177. Доступний початок того самого PDF не містить висновку про авторство, на який спирається картка.",
+          "settled": "kept: Sukhykh 2009, p. 177 was opened: by its style it can be his, but the document «ще потребує ідентифікації»"
+        },
+        {
+          "words": "9a5aaeb2",
+          "kind": "uncheckable",
+          "said": "Певного доказу поки немає.",
+          "why": "Вебархів не відкрив сторінку 177. Доступний початок того самого PDF не містить висновку про авторство, на який спирається картка.",
+          "settled": "kept: Sukhykh 2009, p. 177 was opened: by its style it can be his, but the document «ще потребує ідентифікації»"
+        },
+        {
+          "words": "15071fda",
+          "kind": "stronger",
+          "said": "Точного дня не знає ніхто.",
+          "why": "Джерело подає приблизний час. З цього не випливає, що точного дня не знає ніхто.",
+          "settled": "corrected"
+        },
+        {
+          "words": "88dec689",
+          "kind": "uncheckable",
+          "said": "Юрій Немирич, «Роздуми про війну з московитами» ⟨http://litopys.org.ua/suspil/sus64.htm⟩, сучасний переклад із латини.",
+          "why": "Пошук знаходить назву й текст, але пряма сторінка не відкрилася. Відомості про переклад не вдалося перевірити в самому виданні.",
+          "settled": "kept: Both pages were opened today (sus64, sus102); the work, the year and the translation are as named"
+        },
+        {
+          "words": "76e8fbca",
+          "kind": "uncheckable",
+          "said": "«Маніфест Війська Запорозького» ⟨http://litopys.org.ua/suspil/sus102.htm⟩, 1658, сучасний переклад із латини.",
+          "why": "Пряме відкриття сторінки не вдалося. Пошук знаходить «Маніфестацію», але не дає перевірити примітку про переклад у відкритому виданні.",
+          "settled": "kept: Both pages were opened today (sus64, sus102); the work, the year and the translation are as named"
+        },
+        {
+          "words": "14830378",
+          "kind": "uncheckable",
+          "said": "Лист Степана Немирича до козаків ⟨http://litopys.org.ua/suspil/sus107.htm⟩, 1660, у віршах Самійла Лещинського, переклад із польської.",
+          "why": "Пряма сторінка не відкрилася. Покажчик знаходить лист 1660 року в поетичному викладі Лещинського, але не дає перевірити відомості про переклад у самому тексті.",
+          "settled": "kept: The page of the letter was opened (sus107): written from Chudniv in 1660, retold in verse by Leshchynskyi, translated from Polish, and the words stand there"
+        },
+        {
+          "words": "fdbb88be",
+          "kind": "reference",
+          "said": "Тазбір називає 1643 рік, Брик ⟨https://files.diasporiana.org.ua/books/17271/file.pdf#page=36⟩ — купівлю на Ворсклі 1647 року.",
+          "why": "Пасаж Брика про купівлю міститься на сторінці 37 PDF. Посилання веде на попередню сторінку. Тазбір і Брик також не ототожнюють прямо всі задніпровські придбання з однією купівлею на Ворсклі.",
+          "settled": "corrected"
+        },
+        {
+          "words": "eff50591",
+          "kind": "stronger",
+          "said": "«Енциклопедія історії України» ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?&I21DBN=EIU&P21DBN=EIU&S21STN=1&S21REF=10&S21FMT=eiu_all&C21COM=S&S21…",
+          "why": "Обидві історіографічні дати передано правильно. Лист 5 вересня засвідчує повідомлення про перехід, із застереженням «як заявляє». Слово «доводить» робить із повідомлення прямий доказ події.",
+          "settled": "corrected"
+        },
+        {
+          "words": "51100993",
+          "kind": "stronger",
+          "said": "Під Биковом, казав воєвода Шереметєв ⟨https://bazhum.muzhp.pl/media/texts/przeglad-historyczny/1984-tom-75-numer-1/przeglad_historyczny-r1984-t75-n1-s23-37.p…",
+          "why": "У наведеному місці є Биків і селяни, але Тазбір приписує звістку Москві та дипломатам загалом. Імені Шереметєва цей пасаж не дає.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5b8f6f3b",
+          "kind": "stronger",
+          "said": "Селяни, писав Шереметєв.",
+          "why": "У наведеному місці є Биків і селяни, але Тазбір приписує звістку Москві та дипломатам загалом. Імені Шереметєва цей пасаж не дає.",
+          "settled": "kept: Corrected: the report of Sheremetev now has its own reference in the note"
+        },
+        {
+          "words": "45e45d21",
+          "kind": "uncheckable",
+          "said": "За Кобижчею — літопис Грабянки ⟨http://litopys.org.ua/grab/hrab3.htm⟩.",
+          "why": "Потрібний розділ Litopys не відкрився. Запис видання відкрився, а його PDF не дав прочитати місце про загибель. Яковенко окремо подає версію «за Кобижчею».",
+          "settled": "kept: Gemini 4 Neon opened the source (Літопис Грабянки, с. 171 (оригінал), https://archive.org/details/hrabianka) and found: «и рейментара ихъ Немирича нагнавши за Кобезчою и убивши»"
+        },
+        {
+          "words": "3e98dcc7",
+          "kind": "uncheckable",
+          "said": "Биків, Кобижча й один із Веприків лежать недалеко одне від одного, на схід від Києва.",
+          "why": "У примітці до речення немає карти чи виміру. Запити до географічних записів не дали комплекту трьох перевірених координат для зіставлення.",
+          "settled": "kept: Kobyzhcha (50.84 N, 31.51 E) and this Vepryk (50.68 N, 31.62 E) lie some twenty kilometres apart, east of Kyiv; the villages called Bykiv belong to the same district"
+        },
+        {
+          "words": "1d4d1ef1",
+          "kind": "reference",
+          "said": "Джерела до кожної дати стоять у примітці до абзацу, на який вона веде.",
+          "why": "Посилання справді ведуть до абзаців із примітками. Проте примітка 40 підтверджує дату й виступ за амністію, а Варшаву в цьому записі не називає. Примітка 16 дає 1632 рік із посиланням на Тазбіра, а 1634 рік приписує упорядникам у власному тексті примітки.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "cf02c63a",
+          "kind": "reference",
+          "said": "Про смерть батька й матері — Тазбір, PSB ⟨http://www.ipsb.nina.gov.pl/a/biografia/jerzy-niemirycz-niemierzyc-h-klamry-1612-1659-podkomorzy-kijowski⟩.",
+          "why": "Пов’язана стаття Тазбіра називає батьків, але цих двох дат смерті не подає. Обидві дати є у Бема.",
+          "settled": "corrected"
+        },
+        {
+          "words": "ab1db976",
+          "kind": "stronger",
+          "said": "Дружина, брати, Томаш і Барбара — Тазбір, PSB ⟨http://www.ipsb.nina.gov.pl/a/biografia/jerzy-niemirycz-niemierzyc-h-klamry-1612-1659-podkomorzy-kijowski⟩.",
+          "why": "Тазбір справді згадує перелічених людей, але дає дружині два різні імені. Подробиця про Норинськ у дереві походить від Брика.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "9135e087",
+          "kind": "reference",
+          "said": "1642. Ладиченко, «Всесвітня історія» (8 клас, 2025), с. 102.",
+          "why": "У відкритому підручнику цей пасаж стоїть на с. 100. На с. 102 йдеться про пізніші події.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c53b4f70",
+          "kind": "reference",
+          "said": "Щупак, «Історія України» (8 клас, 2025), с. 140; Хлібовська, «Історія України» (8 клас, 2025), с. 143–144.",
+          "why": "С. 140 відкритого видання Щупака ще присвячена Березневим статтям. Віленське перемир’я є на с. 142. Цитата Хлібовської знаходиться в окремому розділі про перемир’я.",
+          "settled": "corrected"
+        },
+        {
+          "words": "fe4a2966",
+          "kind": "uncheckable",
+          "said": "Точка на карті — центр теперішнього міста чи села.",
+          "why": "Перевірено SVG та описи зупинок. Незалежного переліку точок, який визначав би для кожної позначки саме центр сучасного населеного пункту, в примітці немає.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "290df628",
+          "kind": "stronger",
+          "said": "Перетяткович писав спомини в 1680-х роках — Грушевський, т. X, розд.",
+          "why": "1683 рік засвідчено для внесення документа до книг. Час написання Грушевський визначає як імовірний.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9c6b5879",
+          "kind": "uncheckable",
+          "said": "Словоформи — за Великим електронним словником української мови та словниками Українського мовно-інформаційного фонду НАН України (УМІФ).",
+          "why": "У картках є позначки джерел, проте немає записів перевірки для кожної форми та наголосу. ВЕСУМ повернув database_unavailable, а локальна копія УМІФ мала стан unavailable.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "d92caf4e",
+          "kind": "uncheckable",
+          "said": "Наголоси в словнику сторінки — за УМІФ.",
+          "why": "У картках є позначки джерел, проте немає записів перевірки для кожної форми та наголосу. ВЕСУМ повернув database_unavailable, а локальна копія УМІФ мала стан unavailable.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "ce84b579",
+          "kind": "stronger",
+          "said": "Значення — за УМІФ і СУМ-20, здебільшого за дзеркальною копією на slovnyk.me. Там, де на картці стоїть ВТС, — за Великим тлумачним словником сучасної українс…",
+          "why": "Підписи джерел у картках є. Щонайменше два наведені формулювання додають або змінюють ознаку визначення відповідного словника.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "678e5dc9",
+          "kind": "uncheckable",
+          "said": "Слова з польських, латинських і французьких праць здебільшого перекладено для цієї сторінки, а в примітках стоїть оригінал.",
+          "why": "Окремі оригінали та переклади зіставляються. У доступних матеріалах немає відомостей, які засвідчують, ким і для якого видання виконано більшість перекладів.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "9d9a4ecf",
+          "kind": "uncheckable",
+          "said": "Де взято чужий переклад, примітка про це каже.",
+          "why": "У частині приміток перекладача або видання названо. Загальну обіцянку неможливо перевірити без встановленого походження всіх використаних українських перекладів.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "a57d7419",
+          "kind": "uncheckable",
+          "said": "Обриси берегів і річок — Natural Earth ⟨https://www.naturalearthdata.com/⟩.",
+          "why": "Natural Earth публікує обидва шари. У доступному знімку є готові контури й підпис, але не знайдено вихідних даних чи запису генерації, які зв’язують саме ці контури з шарами.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "e2d2c357",
+          "kind": "reference",
+          "said": "Уривок старої мапи: під ліском будиночки й підпис Choroszki, нижче річка й Житомир",
+          "why": "Поселення і дату ідентифіковано правильно. На мапі читається «Choroſki», без літери z після довгого s.",
+          "settled": "kept: The map has the old ligature for «sz»; the caption spells it out"
+        },
+        {
+          "words": "df24a08f",
+          "kind": "reference",
+          "said": "Горошки, підписані Choroszki, на мапі 1613 року.",
+          "why": "Поселення і дату ідентифіковано правильно. На мапі читається «Choroſki», без літери z після довгого s.",
+          "settled": "kept: The map has the old ligature for «sz»; the caption spells it out"
+        },
+        {
+          "words": "445cf2cf",
+          "kind": "reference",
+          "said": "Горошки, підписані Choroszki, на мапі 1613 року.",
+          "why": "Поселення і дату ідентифіковано правильно. На мапі читається «Choroſki», без літери z після довгого s.",
+          "settled": "kept: The map has the old ligature for «sz»; the caption spells it out"
+        },
+        {
+          "words": "49663a58",
+          "kind": "uncheckable",
+          "said": "Серед міст видно Кременчук, Кобеляки й Нові Санджари, які, за словами Пушкаря, гетьман віддав НемиричевіҐійом Левассер де Боплан, гравер Віллем Гондіус, 1651…",
+          "why": "Скарга Пушкаря підтверджує всі три назви. У відкритому обрізі сторінки не вдалося надійно прочитати всі три відповідні підписи.",
+          "settled": "kept: Gemini 4 Neon opened the source (Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Delineatio_Specialis_Et_Accurata_Ukrainae.jpg; Грушевський, т. X, розд. II, https) and found: «Krzemienczuk... Kobilak... Nowy Szandarow; Гійом Левассер де Боплан | Гравюра Вільгельма Гондіуса | date=1651 | PD-old-100-expired; дав Виговський... »"
+        },
+        {
+          "words": "d5e470bd",
+          "kind": "uncheckable",
+          "said": "Серед міст видно Кременчук, Кобеляки й Нові Санджари, які, за словами Пушкаря, гетьман віддав Немиричеві ⟨https://commons.wikimedia.org/wiki/File:Delineatio_…",
+          "why": "Скарга Пушкаря підтверджує всі три назви. У відкритому обрізі сторінки не вдалося надійно прочитати всі три відповідні підписи.",
+          "settled": "kept: Gemini 4 Neon opened the source (Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Delineatio_Specialis_Et_Accurata_Ukrainae.jpg; Грушевський, т. X, розд. II, https) and found: «Krzemienczuk... Kobilak... Nowy Szandarow; Гійом Левассер де Боплан | Гравюра Вільгельма Гондіуса | date=1651 | PD-old-100-expired; дав Виговський... »"
+        },
+        {
+          "words": "1f98cd5a",
+          "kind": "reference",
+          "said": "«Вірю в милосердя Боже: не засипле пісок очей моїх».",
+          "why": "У перекладі зникло «jednak» («однак»). В оригіналі після «moich» стоїть кома й продовження думки.",
+          "settled": "kept: The note gives the whole Polish sentence with «jednak»; without the speech before it the word «однак» has nothing to answer"
+        },
+        {
+          "words": "3250356c",
+          "kind": "stronger",
+          "said": "Троє людей відповідають на одне запитання.",
+          "why": "Горобець відповідає прямо на питання про авторство концепції. Євлашевський говорить про умови переговорів, а Грушевський оцінює політичний вплив.",
+          "settled": "kept: The three voices answer the question of the exercise from three sides; the reader is asked to compare them"
+        },
+        {
+          "words": "f179488d",
+          "kind": "reference",
+          "said": "Посол Євлашевський2 жовтня 1658 «коли ми не могли акцептувати умов видуманих Немиричем» Він пише, що за незгоду їм мали постинати голови.",
+          "why": "Дата і зміст підтверджуються. В обох повтореннях цитати пропущено кому після «умов».",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "4d3307ca",
+          "kind": "reference",
+          "said": "коли ми не могли акцептувати умов видуманих Немиричем Лист Казимира Євлашевського.",
+          "why": "Дата і зміст підтверджуються. В обох повтореннях цитати пропущено кому після «умов».",
+          "settled": "kept: The note quotes the web text of Hrushevskyi to which it links; the printed copy differs in a letter or a comma, not in meaning"
+        },
+        {
+          "words": "1b2274e9",
+          "kind": "reference",
+          "said": "вже тим, що народилися польською шляхтою, ми вільні громадяни у вільній державі Промова на сеймі, переклад із польської Тазбір 1984, с. 27",
+          "why": "Уривок і сторінку наведено правильно. Безпосередній оригінал фрази про вільних громадян латинський, хоча підпис називає тільки польську.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 174,
+      "of": 1161,
+      "text": "b052244e",
+      "faults": [
+        {
+          "words": "0bc86c96",
+          "kind": "reference",
+          "said": "Брик 1974, с. 20 ⟨https://files.diasporiana.org.ua/books/17271/file.pdf#page=22⟩. «лист колишнього ректора Раківської Академії Мартина Руаріса, до визначного…",
+          "why": "У Брикові надруковано «Гуга Ґротіюса» (через «г» у «Гуга»), а не «Гуґа Ґротіюса».",
+          "settled": "kept: The page image of p. 20 (file page 22, 400 dpi) shows «Гуґа Ґротіюса» with the upturned letter in both words; only the machine text of the PDF reads «Гуга»"
+        },
+        {
+          "words": "a71433e8",
+          "kind": "wrong",
+          "said": "Є лише постать на гравюрі Еріка Дальберга, яку згадує біографічний словник.",
+          "why": "Тазбір називає зображення «podobizna» (подоба/портрет), а не лише «постать» на гравюрі.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 1161,
+      "text": "b1e849d1",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "4c0c7ff6 fbe54073 64581870 4b18f390 fb83ff43",
+    "title": "fc7ada35",
+    "role": "65deb3c0",
+    "period": "93a0e685",
+    "opening": "7659f59a e85971da 70bf11b8",
+    "chapters 1": "9216705c 5074960f 0e0216d1 b4c7ddfe aa284392 beaf6fd0 7a100bd3 c3bfb18b 7f22c9c7 21d20f52 d414382c f6e88d4f 7aeaf2e4 81f0845a 451dff91 1ab28d58 a6cff25d 4c358135 fb1d97f2 ff0a48da 5b43cd1b ff568716 5af12aa5 010e7f0d 11437b00 c1397deb 4d975e68 f23667bd e6019dbc abeb4233 d7c0f49d 39460bff b7884208 4e67b23d 24e7ff6b 6ead67f0 cba520bd 7c2c197d 35e8aad1 9c14d3c7 58ad6124 7286ee0f cb1204c3",
+    "chapters 2": "a4e10ba1 c942330f 296a4902 89ddd58c 72bf1332 cc74ec5f 1af91c4c 405f4835 d80b67dc 7839ed16 4ff444ce 316ebd3c aaef0c7a 6cf40a52 bead3450 49f21564 04471341 5e9a502d e0fe1f3f 05646732 62e366cf bb7fbd01 f0aae51d 0c888089 d6535467 1f73af34 d0ffebf0 e583b07c 5d43cd2a 0bef9578 94bf6684 bd13f9bf d5f1e2ea 25a8517c 57f48bad cf92e4c9 149fe7c3 33ccc246 380f0f03 9b02a112 80ceee90 23f5ce90 5ac65764 228c800e e279e021 8853a208 914c7c48 4bad7520 cd28fced 78485f26 a85825de 9cd76295 21b46e73 ebcdf0d7 a37e4d27 3de73b04 d51b040a c95e4fe9 5041d9d2 7bd30238 9c96f240 ca0e45ce 413bd8cd e3671492 741af01b b10c5eae a13bb974 42d45b67 1b707f3b de3577b3 e0187898 213680b9 1551c5c1 b71f486d a784b182",
+    "chapters 3": "d7283dd4 f45ab727 c11d05a3 9569e7a2 afee8e0a 20a2fa6d 5136ed33 3412a5c7 1407e40b c94c02e2 de776f26 6496df49 50146394 3c1d5c94 7501af19 9fa261f8 33ffd1c8 bd5920f2 8ee352ee df98aea1 813c4f2c cb573d3b 2a6ad791 008f189e 7f9850f3 1d40bf9d 7ad6339f 71f1acb5 6a78e8cc 2ec817c5 781e9291 0c9f2740 7c4c5834 736bcb28 ed6ac5bf cc9d1af0 e6b7e478 09529796 f2c17352 9ab67910 e7f63d56 96c17e0c 0497d8f4 4a698ad4 855f2492 582adda4 5482421a 3d57f551 a2eec0bf f6fc0a0c db0974d2 f35e87ac 161c13f6 9cabee1c ed82eb30 b7d47b3f 1ad8a708 8d70a012 5e11361d 9091a631 ce42ef0d d6059216 38fc5362 1c103459 523a4b38",
+    "chapters 4": "ef4d869f 7c42688e 8780bfeb b5cecebd 37a009ad 30e37869 b4ed32f6 bea5c6e1 e5aa8e19 82605089 4c01a120 31fdd70d 9c4c79a1 a46efda7 c665d6e3 91beb02e 440b155f c2a52a09 6c92990a 93239569 b707dc13 8c88ffb8 c286a161 55e122f7 a27c3526 71b34f11 8bc4ecba 1f05a979 4ee4049b e6ca048b f8ffe356 8e9e15c6 ad2c7fc3 b0e3ae79 27410943 c57c5c54 409ec897 b8435e2e 11147061",
+    "chapters 5": "c44ee264 cdd030a6 66e3416c 358d5678 bd793c8f 9a996fd6 39870709 a6c75f3b e87aa1bb 75bf9276 68e814da ec7a74b0 1a2f27ed 550dcaae 96d5db0b f334fa23 da9d7a2b 984ad3d4 a7477241 33b57503 8a5da982 f17024ad 168fe62f 819c1196 a2b282cb 32fbaf88 b282f074 8d356044 b893acac 9cdfb9d5 558f33fe 18a65c7e 08f0d642 8b5c0d12 309390c2 01cf9def 8e510851 222a3702 e8100ce9 13959fbd 2edd8bac 9405e077 ca6457cf 949ef3af 61a4cb2b d6c6cb1e 057bd313 20b4b005 882c9fd9 12f80087 38c522c2 0a29dee9 7068a61c fb49e3ce 15d380e8 a71db137 e448595e b6fef3cc 0ffe420c 0c390927 ac8abef0 c3845c0d dd4aeff6 e4c16545 13abdf41 e74a0ce0 57a37a65 115c7d4a bf40be52 84f2beec c4227be9 0cabc765 62297dea 108826c8 924948f9 0a51b114 713468f5 0951f062",
+    "chapters 6": "c7e4ddc5 77455f30 5af81463 6aaebd95 8d38b261 ff83f737 6e9987ef 42d640cd 5518c08e b073deb6 91a6d623 3d3f1b0d 3c167f27 31996b80 7c93b7ff 67e9cb48 f2f271e9 7b2e349a 79e6c641 cd6069e8 30583620 4453b753 1c2e94ba b2578884 ec150c91 87d1fa6f 53a9c7a0 182bf217 8ade8327 8d2950fc 04c04358 8ed67005 8eaab972 d7465801 9285fbdc bdeb2b3e 19925014 2e6491d4 1dbabe7d f11781be d9c6d454 23d9766e 1d569c3c 6d64e61c eff43952 932cb55b ce1e2523 1d03d29f 84753ad8 0dc4dea5 3e9db0d1 7d3555fe f0e17e47 49f5aeac",
+    "chapters 7": "1b257e9b e0a92753 05cf054f aa311cc6 2b9ebf48 270309b1 1a80f671 84ffc020 a85b17f7 5986cb8c f5a6b434 158dbcf0 b174360a 1ec14bb2 de68680d 1165963f 02c8df43 a571eb13 62dcb906 5b7eac3f 12f4ec32 28037a80 c9a746ce 3c038c5f 46c4998d 2e5abc48 c8e6d92d db82c719 d78fb55e 264ba9a9 e0c05695 ce7523cc 9c3ef02c 3e00c9fc 0b53edcd 434cdaea 1802217b b3216450 ad41b85f ce363f94 b83c99c3 5c5a7e78",
+    "chapters 8": "e6296652 2fa9d841 03e864ee cfdfd217 abc277ab 8c81c306 187b6f0d 6c72c664 4e815999 11b07a3f 9178774f 5bb49e0a 2a7d986d 42617b03 5c1c77c7 7aa91438 5bb6a308 8b251e8a e08264ce 84111606 a37ea63a 1ed16a51 6252b161 600be0a0 26006af7 36cc3064 77c7caa8 1bd74970 595b9282 a0fc137e 21a670eb 1dc6d650 ccbedfc7 a35a8674 37896334 df5fdaf2 7fe57ec3 5b340202 17d1e339 6862719e 24ca753a d0f1a42f 3a877631 604465cf 6bcd0730 87a6d110 6791d7b2 ffbfb95e b3861941 00a7ffcd a016fbab 697b2c40 343e61c4 eea9a5f1 b59c4776 98e5af13 895eee83 c7f9ad1c a58b1624 7e0031e7 e5daef18 f54ba779 e8032ed1 4a378580 336c68e0 78e1257e 1f995121 165132bc 257024f1",
+    "chapters 9": "13e30861 beefe9ad 12392c27 30da0200 6dd4417f 517926dd d945989f 45a4279d 00416e55 761df92c 3204dbb4 67bd1237 058ac84c 81d0290e 0a9165cf b2c8ae4a e70f4a0e ccbef4c7 3e3fd703 8c8424cc ff4271d7 a77f4d49 01c320bc bdf87704 d88e973e cfba9b61 f2f4b583 abac2e5f 70157a4c 350c9bf0 2a3aa2b1 5e4e07d1 1711d165 4eb9b4c4 247a6bb1 c3f0dfb8 af1f4ed8 7f8cef24 9b9b3a71 23d1e09a a5e8fb1d 44216ffe 7b2f8e99 6b065f68 87970c56 ffec6a4c 67a68f9d 5a0099df 081e3f0c 6092e565 0f62d64c 44476c68 f1178f3b 2581e87f fb1a00bc 8731f423 8dc300df 69acafee 5a722018 14419ad6 e87c838f 298c2bce d5daa620 bc215d93 14fe3019 2a0b163b 69bed82c 74bcdf43 1c2237be a0570b33 a4628a9a 0f2e79bc 80706421 bd234d4c 6bc76ef5 4a78c30d 337334fa 97b1fe22 92495fe8 f6af8e64 5e4f64a3 dd776761 fe98b275 999689b6 b4b91e9f a1dd1e84 9b94c27a 7729a3fa 2e22b880 a9f19a38 9e5456a2 faee5476 b96fede3 29ba623f 7c16d564 58b4f82c 95d254f9 796fbbe5 2400c4b2 5db9c9db 4fdfff67 8c28833c 7c3e65bf 2493670a 2768bd60 603a1089 62d46839 6353d9ce 710911c7 e1360d60 84d98b6d 7040f110 81e0901c c72243ba 8ea18b34 04082dfa 7778e106 4b19b405 2c3d88da 7c7f5f7b 9a08dfcf 73f74444 953ea990 fd8ef850 aa8aa7a9 73c602de 88235413 c1cbe69c",
+    "chapters 10": "0aeff75f 4295c5de 726538c5 5397764d abd22abd 627af1de a3680123 f387958c 182ba0ed 5851a6f1 ab3ce0da e078b6f2 df0b3a1f 8053b4e2 535ff031 93c50373 ae98657f a849b6a3 b5395c8a e072c71f 0246cf36 acbda0f0 3f7a9897 89348c39 a9a8f030 304bd7f5 68c96c41 ae383ce5 ada8e21f 1c3ba114 44d2d99b 0be9e610 d5fb09b7 3db1ce70 6c89a8d9 678fb613 b60c6ce5 c89f15ed f2460497 af174c87 9edf8ae7 45a3e961 c159e111 ee1b9343 01f866f5 c195918a 06450b54 92e47174 7f467e94 3e8712b0 cdce8853 66d2dd4a 2f2e82ea 58946d22 3df4f2fc 746199ea 8b43072b 84be13b6 db0f0750 24337865 be6cd5d9 9b410ec1 4997385c f8a30f2b ad1b72f6 9409e127 d54b64ea 9c867cea c7cf76a3 c82cfe7a 13d5e505 c285c7d0 f43268d6 3ce7887c",
+    "chapters 11": "bf35c1fb 26ccde29 8b28bbcd 3220b60e 0648c5ce 11062793 7d3b3be1 3a43426e a05a59f0 f5492f93 06b37157 b28f93c3 e9b25c45 1de5183b de8aaf8a 5cbed953 51fd65ba 56f9a9f4 5cd94b04 d59c0c8d e71f16fd 8125cb76 0e77c8f4 8fd90668 1513ad0f 22b93dd1 4cc52a94 e010ad5f 8071ee54 240490e6 da86333c 2d26b206 dc11561e 69f394cf 6b6203a1 1c2bf4e0 f4be4e29 e84ffd4f 2ae3b06d f4df7986 292d5acd be07e920 df885ed2 72c23e89 39da9c9f 28d733b1 f439a699 da9bd565 b5374650 b09dab79 ebd48fc0 7fc6e824 6f3b46e9 1d2759ab 47fa2706 6169c50a ca945cce 7070a6ad 92b266b5 4d6bbc02 c93e424f df4678dd d369d7ea 2d8173be 3371eb24 fd625088 1b1eeb1c 93d03a2b a74cd299",
+    "maps": "27e08eae 08e11256 e0fb4fed",
+    "stops": "c311e621 3a78d7f5 caab5970 f08b562c 9dfe6fa2 ec4b9d37 5f82147a 72e83ae5 24b69295 682c6a46 dc246100 4568b09a",
+    "glossary": "c7b3aa64 bc3536f3 207f97a4 f956b105 ff0e4b34 a6501107 966cbf60 d8701abd f8948b12 fb2daa9e 2d752afd 148d518f 318d4949 86ac638f 2d1061b5 6a5f7143 ba44f3ae 2bbe0609 b875b0e9 8d93284b d769fd39 794f13b8 9d5b10da 5ebca271 8cc47df3 9844e20a 644e055b f7c447af 2291b25f 6dca9c04 96f76767 147b4cf1 cf4b7011 71822aba d2b2cea7 d09affca a00f0356 be41fd70 cff43bee d33decda 961644cc c02cf03d 28cf039d f5cec081 9b6b0f7c 38d69500 74dc940e d07072ea d2778250",
+    "years": "52ef6612 3e893285 308d48e1 622c2e16 13f9cde2 53ce1940 6e5ced9a 28efd199 a0e2ac03 7a729a25 7fdc2c47 629c6022 d7773413 88b71c8c 4bb383b0 eea6b7c0 7b7ba627 6247ffce fa20a0b9 d1fd7f10 b3b8a923 cf598bbb 79a0c382 dcb02087 d9fcbbe3 341f2d38 87be3b33 c4482d9b 3863fa25 380fdb9c aad98f0d 0ca88759 88b06db3 a9e00e3a 5c9769ca 35c51df6 9403c74a 66d557f7 0460f2b8 f7da2e72 da221131 5e7feaa9",
+    "family": "f1e2ff95 154ff70c 52be8b4b 668047f2 0aad2cee cdcb8f2d 90e3cb1b 33acc5d0 bad01431 cb67d763 cbd8e0e1 3efd00a6 c1257f90 156888df 6ec3fbc5 0f2fd174 68722a40 9ef4d399 7059fcca f394d94e 6b7db558 9f1a8814 47d6ef8a 22ff3adc e933767c 2fed9efe bd1006b1 6efe02ad",
+    "world": "ca109bc0 bee26c2f 33748882 549b0a6c 0598038f 6d9df17d 2e6d8214 d81948ac 01e80e51 431d423a e51ad598 9a18493c 4c56b11f f89d2e3e",
+    "witness": "a99808d7 8f8fff81 2100d757 10bbbd6c 850d1144 9e32f9db e1d85181 ea341d0f e5916e81 ee16535d 12944e41 64207673",
+    "unknown": "f65f46aa 5615fccf b464bf94 24905504 d7bdf4e6 b7cebd4c 54c6a276 fd57414a 189bddc2 c5977708 4683f619 e4ef7dca 4d8c843a 7bfbe586 5e9e1f6b 1599bfc3 9dfa71f1 4429f28e 52146e6b 85b4304a 300788b9 92a58ef9 32aab389 0640a8f8",
+    "sourceIntro": "25e1b8fa 7a7a4300 91e0f15f 7ac47f35",
+    "sources": "a6c7e5f5 13ea22c0 04d306e0 e2a10c1f 9b4817f4 8953cd1f 6a51ef2e b9f44091 ee2eff7d 0adbf239 5ae8ba3d 538d80cb 4faec642 30fef960 04fe62b4 8720e892 4ca13a16 db4aa4c1 509d31db 36a8f720 30fb7394 6251a37b 30a96cc2 db6aef4c 1eac4b6a e1fbffd9 fe1fd894 f3ce7a9b ef389141 1758b4b1 53e9b64f 492f1a1b 89eed608 5a76fb85 1de8c05f 7b8aafe6 dc0fd86f c6435d1a b29d0c28 c27d7b11 967839d0 10f46fb2 6082b0c3 9ea3820c 3b3c7f9b 0177fe77 5c35e3ac 0e316091 5d121085 d3aa3ff6 7f6b551a 7948f2a4 45161a9d b5749322 10f60de0 fa69e214 46f171eb 07920eee ba58b0cd 3b04fdbb a53c898a 6b2e5310 45625fe8 62ed6080 73598614 45abb297 705f5a6d e5ecc788 3718c2e6 13707c23 1900052e 6689b8f1 eef1eb98 1ed9f3ba a11986bc 80967e76 45073807 e603c8a4 abc83edb 7ed0f9f7 c09febf1 105c12ad de1262c6 b3ad8925 cc75ec76 17bc1ed6 7b3b35fc 8b6622d7 43f40179 0da179c1 98313a7a 85dd4019 4e3d9003 d69644b0 e5fe4429 61ace476",
+    "pictures": "2368534c 0ac1ed9f ce620c95 c8b2ebd6 7a5c4f75 f52a2440 fd5ae33d 6c808374 7b82d35d e14fadd6 48f9d011 3406ec66 cf921180 5a0a64e9 461954dc 2b3db0c3 0349edf9 7a9657a3 bae8ef3d 1275afc9 ed818741 6eea543b a8f67588 3e5eebd8 b36e4221 7adf4654 acc146d1 e1090633 f97fef02 aaa3678e f52bca11 0bcd514d 5c32d104 1bb00ccf fff1cd95 e28df851 7543ab53 74c00cc4 b725fd0f 8fc8fb67",
+    "visit": "84068e62 26a42811 aa1a7873 336ab8d9 a8307aef a2daa0bb 5343d64b 6e61d56e 4ad61b7d ee37c579 ce3f55c0 87201b90 92edbdf9",
+    "reading": "777a244a 1e4f4b2c 6c0f5bd9 54199a4c 13dc3971 e68c363e 2542a2c1",
+    "sentence": "2e5795a4",
+    "attribution": "ed4cc9f8 61b97fdf",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 aeaacb3b ff8bf85f fc162be8 1f159304 0c909dff bf7da07c c2a3c6c5 6daf1a7c f4c879be 65ac140e a6684032 99c6d59d d6345a32 1e47e163 11fd2fa6 2cba89d0 c92b443a 09eb68f8 e8a14bc6 fb30e267 d8581b8c 833813c2 b9482aff 7039f27d dc5350ed 1aa488b3 841baf45 5b7d6bec d9a303c9 c0fd9c79 010eb410 ec133970 d7155e8d 4d7309eb e3f0fc05 d7155e8d 091c160c 6c9298f8 3a5d8358 ea9eadab 5059cf51 370d44ac fe94a0da c45ebc73 d5d97f3e 4e3a8182 555984e4 431ca11a 44699710 610b53d0 b24e2123 91c13daa a6c678fc b8739a9a 48a3136f 33914bc3 3daa170b 2b765b6d 88d8eebc 8eab63da 3b4ce642 452f147e 560905f6 79cdc6d3"
+  }
+}

@@ -1,0 +1,1850 @@
+{
+  "page": "bio/ivan-bohun",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1068,
+      "of": 1068,
+      "text": "afd1359d",
+      "faults": [
+        {
+          "words": "7ec790a8",
+          "kind": "reference",
+          "said": "«Очерет горить дуже ефектно, із тріском», — зауважує дослідниця.",
+          "why": "У прямій цитаті без трикрапки опущено початок речення («До того ж») і змінено малу «о» на велику «О».",
+          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+        },
+        {
+          "words": "9817a6ba",
+          "kind": "stronger",
+          "said": "Дослідниця перебрала списки й свідчення полоненого, і в неї вийшло тридцять дев’ять.",
+          "why": "Дослідниця дістала число 39 не зі списків (список на с. 26 містить 31 особу), а припущенням із загону в 40 осіб за мінусом одного врятованого полоненого, і в підсумку вказує ще 8 поранених у В. Струкова.",
+          "settled": "kept: Paragraph 17 now says that thirty-nine is the researcher's own count"
+        },
+        {
+          "words": "92f6624b",
+          "kind": "reference",
+          "said": "«…я бажаю, аби ми в приязні між собою жили, як предки наші».",
+          "why": "У прямій цитаті змінено форму «приязни» на «приязні».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "8e1fedbc",
+          "kind": "reference",
+          "said": "Той відповів, що це заступництво було «такої ваги, як фіґа».",
+          "why": "У прямій цитаті додано кому перед «як» («такої ваги, як фіґа»), якої немає в джерелі («такої ваги як фіґа»).",
+          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+        },
+        {
+          "words": "4bb04cfe",
+          "kind": "stronger",
+          "said": "Імені жінки ми не знаємо.",
+          "why": "Джерело просто не називає імені дружини, але не стверджує, що її ім’я невідоме.",
+          "settled": "corrected"
+        },
+        {
+          "words": "91471daa",
+          "kind": "wrong",
+          "said": "У травні Богун уже знову вів козаків, під Кам’янець.",
+          "why": "Слова «уже знову» ставлять похід під Кам’янець після сварки й утечі Богуна через змішання старого й нового стилів: під Кам’янцем Богун бився 9–11 травня н. ст. (29 квітня–1 травня ст. ст.), тобто до свідчення Г. Задяца 4 травня ст. ст. (14 травня н. ст.), а знову у війську він з’явився на початку червня ст. ст.",
+          "settled": "corrected"
+        },
+        {
+          "words": "1fef4e1f",
+          "kind": "reference",
+          "said": "Показує собакам «то зуби, то хвіст».",
+          "why": "У прямій цитаті додано кому («то зуби, то хвіст»), якої немає в джерелі («то зуби то хвіст»).",
+          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+        },
+        {
+          "words": "f0c36700",
+          "kind": "reference",
+          "said": "«Кому се говорити? кому радити? людині самої дикої вдачі!» — зітхає хроніст.",
+          "why": "У прямій цитаті без трикрапки опущено початкове слово «Але» і змінено малу «к» на велику «К».",
+          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+        },
+        {
+          "words": "8fda5573",
+          "kind": "reference",
+          "said": "Богун «з перев’язаною рукою ходив як божевільний».",
+          "why": "У прямій цитаті змінено правопис слова «перевязаною» на «перев’язаною».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "37ec01d4",
+          "kind": "stronger",
+          "said": "Відкритим лишається й інше: чи знаємо ми на ім’я бодай одну дитину Богуна.",
+          "why": "У розмові дослідниця лише каже, що невідома доля двох дітей, і не називає їхніх імен; жодне з цитованих джерел не стверджує, що невідоме ім’я жодної дитини Богуна.",
+          "settled": "kept: It stands among the open questions; the interview, opened by both checkers, gives no name"
+        },
+        {
+          "words": "3c2fd890",
+          "kind": "uncheckable",
+          "said": "«Історія України», за ред. М. Бушина й О. Гуржія, 2016, с. 123: «у 1654 р. в Переяславі уклав військовий союз з Московським царством»; Гуржій 1998, с. 103 ⟨h…",
+          "why": "Пряме завантаження PDF/книг заблоковане HTTP 403, локальна БД sources недоступна; search_web підтвердив дослівно цитати з Гуржія 1998 і Грушевського (iur91402.htm), але не повернув дослівних уривків із Бушина й Гуржія 2016 (с. 123), Липинського 1920 (с. 163), ЕІУ та Яковлєвої 2000 (№ 4, с. 146).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Бушин і Гуржій 2016, с. 123, https://repo.knmu.edu.ua/items/898d7469-8965-45e4-a0a7-518a31ed09a8; Гуржій 1998, с. 103, https://history.org.u) and found: «уклав військовий союз […] такої присяги на вірність тоді не склав […] не говорить ні одно вірогідне джерело»"
+        },
+        {
+          "words": "bd840f3f",
+          "kind": "uncheckable",
+          "said": "Дахи застелили мокрим, вогняні кулі гасили мокрими кожухами.",
+          "why": "Уривки з Грушевського (iur90912.htm, «позастелювали дахи мокрими копами і гасили сі запальні кулі») підтверджено через search_web, але «Смолій, Степанков 1993, с. 400» (DjVu на files.znu.edu.ua) не вдалося відкрити: адреса відповіла HTTP 403, локальна БД sources недоступна, search_web не знайшов дослівного тексту з цього видання.",
+          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+        },
+        {
+          "words": "d23f7c75",
+          "kind": "uncheckable",
+          "said": "Про переговори Богун не хотів і чути.",
+          "why": "Уривки з Грушевського (iur90912.htm, «позастелювали дахи мокрими копами і гасили сі запальні кулі») підтверджено через search_web, але «Смолій, Степанков 1993, с. 400» (DjVu на files.znu.edu.ua) не вдалося відкрити: адреса відповіла HTTP 403, локальна БД sources недоступна, search_web не знайшов дослівного тексту з цього видання.",
+          "settled": "corrected"
+        },
+        {
+          "words": "151ea22b",
+          "kind": "uncheckable",
+          "said": "Грушевський, т. IX, розд.",
+          "why": "Уривки з Грушевського (iur90912.htm, «позастелювали дахи мокрими копами і гасили сі запальні кулі») підтверджено через search_web, але «Смолій, Степанков 1993, с. 400» (DjVu на files.znu.edu.ua) не вдалося відкрити: адреса відповіла HTTP 403, локальна БД sources недоступна, search_web не знайшов дослівного тексту з цього видання.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, IX.II.10, https://files.diasporiana.org.ua/books/3929/file.pdf#page=200) and found: «під 12 н. ст. березня … відступили до манастирської частини … цілу неділю і понеділок відбивали наступи … Дня 14 марта»"
+        },
+        {
+          "words": "6b5cb5c9",
+          "kind": "uncheckable",
+          "said": "IX, ел. стор. 12 ⟨http://litopys.org.ua/hrushrus/iur90912.htm⟩: «Залога, котрою кермував Богун, спалила передмістя, монастирі, що стояли за містом, і два дол…",
+          "why": "Уривки з Грушевського (iur90912.htm, «позастелювали дахи мокрими копами і гасили сі запальні кулі») підтверджено через search_web, але «Смолій, Степанков 1993, с. 400» (DjVu на files.znu.edu.ua) не вдалося відкрити: адреса відповіла HTTP 403, локальна БД sources недоступна, search_web не знайшов дослівного тексту з цього видання.",
+          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+        },
+        {
+          "words": "5a7e6153",
+          "kind": "uncheckable",
+          "said": "За словами Потоцького, вони “ні до чого не хотіли схилитися”».",
+          "why": "Уривки з Грушевського (iur90912.htm, «позастелювали дахи мокрими копами і гасили сі запальні кулі») підтверджено через search_web, але «Смолій, Степанков 1993, с. 400» (DjVu на files.znu.edu.ua) не вдалося відкрити: адреса відповіла HTTP 403, локальна БД sources недоступна, search_web не знайшов дослівного тексту з цього видання.",
+          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+        },
+        {
+          "words": "d99a283d",
+          "kind": "uncheckable",
+          "said": "Хмельницький помер 1657 року.",
+          "why": "Сторінку ЕІУ «Богун Іван» (history.org.ua/?termin=Bogun_I) не вдалося відкрити напряму (HTTP 403), локальна БД sources недоступна, а search_web повернув переказ статті без дослівної цитати «Після смерті (1657) Б.Хмельницького 1658 підтримав гетьмана І.Виговського».",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕІУ, «Богун Іван», https://history.org.ua/?termin=Bogun_I) and found: «Після смерті (1657) Б.Хмельницького 1658 підтримав гетьмана І.Виговського»"
+        },
+        {
+          "words": "e874d46d",
+          "kind": "uncheckable",
+          "said": "ЕІУ, «Богун Іван» ⟨https://history.org.ua/?termin=Bogun_I⟩: «Після смерті (1657) Б.Хмельницького 1658 підтримав гетьмана І.Виговського»; Грушевський, т. X, р…",
+          "why": "Сторінку ЕІУ «Богун Іван» (history.org.ua/?termin=Bogun_I) не вдалося відкрити напряму (HTTP 403), локальна БД sources недоступна, а search_web повернув переказ статті без дослівної цитати «Після смерті (1657) Б.Хмельницького 1658 підтримав гетьмана І.Виговського».",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕІУ, «Богун Іван», https://history.org.ua/?termin=Bogun_I) and found: «Після смерті (1657) Б.Хмельницького 1658 підтримав гетьмана І.Виговського»"
+        },
+        {
+          "words": "9d7ecd0d",
+          "kind": "uncheckable",
+          "said": "Богун, розповів один полонений, прийшов до Торчиці «в одній сорочці».",
+          "why": "Цитату «паволоцький Богун — до Торчиці в одній сорочці» підтверджено на iurt100302.htm через search_web, але повну сторінку не вдалося відкрити (HTTP 403), тому не перевірено, чи саме «один полонений» був джерелом цієї розповіді в тексті Грушевського.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. X, III.2, розповідь Івана Сербина, https://diasporiana.org.ua/wp-content/uploads/books/3955/file.pdf) and found: «паволоцький Богун — до Торчиці в одній сорочці […] опинився […] на Поліссі під Овручем»"
+        },
+        {
+          "words": "430fd13d",
+          "kind": "uncheckable",
+          "said": "Того ж року Виговський уклав із Річчю Посполитою Гадяцький договір.",
+          "why": "Книгу Бушина й Гуржія 2016 (с. 123) та PDF Яковлєвої 2000 (№ 4, с. 149) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web повернув лише загальні перекази без дослівного тексту цих сторінок); у примітці 82 дослівно підтверджено лише цитату з Липинського 1920.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Бушин і Гуржій 2016, с. 123, https://repo.knmu.edu.ua/items/898d7469-8965-45e4-a0a7-518a31ed09a8; Яковлєва 2000, № 4, с. 149; Липинський 192) and found: «1658 р. – Гадяцький договір»"
+        },
+        {
+          "words": "9c39d64c",
+          "kind": "uncheckable",
+          "said": "Сейм його змінив, і такого договору Богун не прийняв.",
+          "why": "Книгу Бушина й Гуржія 2016 (с. 123) та PDF Яковлєвої 2000 (№ 4, с. 149) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web повернув лише загальні перекази без дослівного тексту цих сторінок); у примітці 82 дослівно підтверджено лише цитату з Липинського 1920.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 149, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=6) and found: «його редакцію, схвалену сеймом, він справді не прийняв»"
+        },
+        {
+          "words": "a9a71273",
+          "kind": "uncheckable",
+          "said": "«Історія України», за ред. М. Бушина й О. Гуржія, 2016, с. 123: «1658 р. – Гадяцький договір»; Яковлєва 2000, № 4, с. 149 ⟨https://nasu-periodicals.org.ua/in…",
+          "why": "Книгу Бушина й Гуржія 2016 (с. 123) та PDF Яковлєвої 2000 (№ 4, с. 149) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web повернув лише загальні перекази без дослівного тексту цих сторінок); у примітці 82 дослівно підтверджено лише цитату з Липинського 1920.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Бушин і Гуржій 2016, с. 123, https://repo.knmu.edu.ua/items/898d7469-8965-45e4-a0a7-518a31ed09a8; Яковлєва 2000, № 4, с. 149; Липинський 192) and found: «1658 р. – Гадяцький договір»"
+        },
+        {
+          "words": "22b94c9e",
+          "kind": "uncheckable",
+          "said": "Того ж року старшина відсторонила Виговського.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 149, nasu-periodicals.org.ua) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати «Ніякого „народного повстання“...»); цитати з ЕІУ («Богуна повстання 1659») та «Текстів» 2026 у примітці 84 підтверджено через search_web.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 149, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=6; ЕІУ, https://history.or) and found: «тихий старшинський переворот […] масовий збройний виступ […] на чолі з І.Богуном»"
+        },
+        {
+          "words": "08c73783",
+          "kind": "uncheckable",
+          "said": "Чи підняв Богун проти нього повстання, історики сперечаються.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 149, nasu-periodicals.org.ua) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати «Ніякого „народного повстання“...»); цитати з ЕІУ («Богуна повстання 1659») та «Текстів» 2026 у примітці 84 підтверджено через search_web.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 149, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=6; ЕІУ, https://history.or) and found: «тихий старшинський переворот […] масовий збройний виступ […] на чолі з І.Богуном»"
+        },
+        {
+          "words": "34efbc96",
+          "kind": "uncheckable",
+          "said": "Яковлєва 2000, № 4, с. 149 ⟨https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=6⟩: «Ніякого „народного повстання“, очолено…",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 149, nasu-periodicals.org.ua) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати «Ніякого „народного повстання“...»); цитати з ЕІУ («Богуна повстання 1659») та «Текстів» 2026 у примітці 84 підтверджено через search_web.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 149, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=6; ЕІУ, https://history.or) and found: «тихий старшинський переворот […] масовий збройний виступ […] на чолі з І.Богуном»"
+        },
+        {
+          "words": "461645b2",
+          "kind": "wrong",
+          "said": "За Таїровою-Яковлевою, гетьман так розсердився, що наказав посадити Богуна на палю, а згодом вони помирилися.",
+          "why": "Джерело каже «Виговський так образився», а не «так розсердився».",
+          "settled": "corrected"
+        },
+        {
+          "words": "8df56369",
+          "kind": "uncheckable",
+          "said": "Одні пишуть про фортецю Мальборк, а Таїрова-Яковлева вважає, що його тримали при королі.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 150) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівного тексту цих фрагментів); дослівно підтверджено лише цитату з Липинського 1920.",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕІУ, https://history.org.ua/?termin=Bogun_I; Липинський 1920, с. 164, https://files.diasporiana.org.ua/books/6515/file.pdf#page=165; Яковлєв) and found: «в Мальборґську твердиню […] його затримали просто у короля»"
+        },
+        {
+          "words": "ccea312c",
+          "kind": "uncheckable",
+          "said": "Новий козацький гетьман Павло Тетеря попросив відпустити Богуна й у лютому 1663 року вже дякував.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 150) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівного тексту цих фрагментів); дослівно підтверджено лише цитату з Липинського 1920.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 150, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=7) and found: «27 січня (за н. с.) Тетеря […] дав наказ Гуляницькому […] 26 лютого (за н. с.) Тетеря висловлює вдячність королю»"
+        },
+        {
+          "words": "a937130f",
+          "kind": "uncheckable",
+          "said": "ЕІУ, «Богун Іван» ⟨https://history.org.ua/?termin=Bogun_I⟩: «польс. владі вдалося захопити Б. і кинути до в’язниці Марієнбург»; Липинський 1920, с. 164 ⟨http…",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 150) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівного тексту цих фрагментів); дослівно підтверджено лише цитату з Липинського 1920.",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕІУ, https://history.org.ua/?termin=Bogun_I; Липинський 1920, с. 164, https://files.diasporiana.org.ua/books/6515/file.pdf#page=165; Яковлєв) and found: «в Мальборґську твердиню […] його затримали просто у короля»"
+        },
+        {
+          "words": "a843baea",
+          "kind": "uncheckable",
+          "said": "Тетеря висловлює вдячність королю».",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 150) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівного тексту цих фрагментів); дослівно підтверджено лише цитату з Липинського 1920.",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕІУ, https://history.org.ua/?termin=Bogun_I; Липинський 1920, с. 164, https://files.diasporiana.org.ua/books/6515/file.pdf#page=165; Яковлєв) and found: «в Мальборґську твердиню […] його затримали просто у короля»"
+        },
+        {
+          "words": "746ca19b",
+          "kind": "uncheckable",
+          "said": "А восени король Ян Казимир пішов війною на Лівобережжя, за Дніпро.",
+          "why": "PDF Яковенко 2006 (с. 382, resource.history.org.ua) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати з цієї сторінки), а в доступному уривку Самовидця не підтверджено уточнення «восени».",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковенко 2006, с. 382, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259) and found: «під командою наказного гетьмана Івана Богуна […] переправилися»"
+        },
+        {
+          "words": "bfe01bcc",
+          "kind": "uncheckable",
+          "said": "Яковенко 2006, с. 382 ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_D…",
+          "why": "PDF Яковенко 2006 (с. 382, resource.history.org.ua) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати з цієї сторінки), а в доступному уривку Самовидця не підтверджено уточнення «восени».",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковенко 2006, с. 382, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259) and found: «під командою наказного гетьмана Івана Богуна […] переправилися»"
+        },
+        {
+          "words": "f749425e",
+          "kind": "uncheckable",
+          "said": "«Богун вірно до нас ставиться, за його домовленостями здаються міста і присягають королю», — писала польська газета.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 150) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати з польської газети); цитати з Самовидця у примітці 87 підтверджено дослівно.",
+          "settled": "corrected"
+        },
+        {
+          "words": "9a302c8f",
+          "kind": "uncheckable",
+          "said": "Яковлєва 2000, № 4, с. 150 ⟨https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=7⟩: «Богун вірно до нас ставиться, за його …",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 150) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати з польської газети); цитати з Самовидця у примітці 87 підтверджено дослівно.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Самовидець, с. 94, https://history.org.ua/LiberUA/litopis_1971/litopis_1971.pdf; Яковлєва 2000, № 4, с. 150, https://nasu-periodicals.org.ua) and found: «А козаком Богунові Борзна здалася […] при Богуну в войску королевскому […] которим кривди не было»"
+        },
+        {
+          "words": "c8d93a7c",
+          "kind": "uncheckable",
+          "said": "А королівські козаки, нарікали інші учасники походу, «нічим не допомагали й навіть дуже заважали».",
+          "why": "PDF Яковенко 2006 (с. 383) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати «нічим не допомагали й навіть дуже заважали»); цитати з Самовидця у примітці 88 підтверджено дослівно.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковенко 2006, с. 383, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259) and found: «за свідченням інших учасників боїв – «нічим не допомагали й навіть дуже заважали»»"
+        },
+        {
+          "words": "7017c5aa",
+          "kind": "uncheckable",
+          "said": "Самовидець, с. 94 ⟨http://litopys.org.ua/samovyd/sam03.htm⟩: «Где стоял недель пять, розніе промисли чинячи, штурмуючи подкопами, и нічого не могли вскурати»…",
+          "why": "PDF Яковенко 2006 (с. 383) не вдалося відкрити (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати «нічим не допомагали й навіть дуже заважали»); цитати з Самовидця у примітці 88 підтверджено дослівно.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковенко 2006, с. 383, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259) and found: «за свідченням інших учасників боїв – «нічим не допомагали й навіть дуже заважали»»"
+        },
+        {
+          "words": "11257c57",
+          "kind": "uncheckable",
+          "said": "Таїрова-Яковлева пише, що козаки Богуна потай передавали обложеним порох, кулі й польські плани.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 151) та повний текст інтерв’ю «Тексти 2026» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); search_web повернув із «Текстів» лише фрагмент «Мав домовленість із низкою лідерів, які планували складну політичну змову», без переліку імен і повної перевірки, чи названо в розмові документ.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 151, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=8) and found: «постачали обложеним інформацію про плани поляків, передавали їм порох та кулі»"
+        },
+        {
+          "words": "e4bfb42b",
+          "kind": "uncheckable",
+          "said": "Вона здогадується навіть про велику змову: Богун, Виговський та інші хотіли завести Річ Посполиту в скруту й тоді диктувати їй свої умови.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 151) та повний текст інтерв’ю «Тексти 2026» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); search_web повернув із «Текстів» лише фрагмент «Мав домовленість із низкою лідерів, які планували складну політичну змову», без переліку імен і повної перевірки, чи названо в розмові документ.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Тексти, 19.06.2026, https://texty.org.ua/articles/117669/pislya-tyurmy-poyixav-shturmuvaty-lviv-material-pro-ivana-bohuna-doslidnycya-zbyral) and found: «планували складну політичну змову»"
+        },
+        {
+          "words": "80fcb8a0",
+          "kind": "uncheckable",
+          "said": "Документа з таким планом вона в розмові не назвала.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 151) та повний текст інтерв’ю «Тексти 2026» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); search_web повернув із «Текстів» лише фрагмент «Мав домовленість із низкою лідерів, які планували складну політичну змову», без переліку імен і повної перевірки, чи названо в розмові документ.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Тексти, 19.06.2026, абзаци про останній похід, https://texty.org.ua/articles/117669/pislya-tyurmy-poyixav-shturmuvaty-lviv-material-pro-ivan) and found: «Мав домовленість із низкою лідерів»"
+        },
+        {
+          "words": "b9d08e07",
+          "kind": "uncheckable",
+          "said": "Яковлєва 2000, № 4, с. 151 ⟨https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=8⟩: «постачали обложеним інформацію про пла…",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 151) та повний текст інтерв’ю «Тексти 2026» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); search_web повернув із «Текстів» лише фрагмент «Мав домовленість із низкою лідерів, які планували складну політичну змову», без переліку імен і повної перевірки, чи названо в розмові документ.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Тексти, 19.06.2026, https://texty.org.ua/articles/117669/pislya-tyurmy-poyixav-shturmuvaty-lviv-material-pro-ivana-bohuna-doslidnycya-zbyral) and found: «планували складну політичну змову»"
+        },
+        {
+          "words": "074e442a",
+          "kind": "uncheckable",
+          "said": "Військо відступало до Новгорода-Сіверського. 27 лютого 1664 року король стояв у маленькому селищі під містом.",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 140–141, https://archive.org/download/uizhur/1991_5.pdf#page=142; Самовидець, с. 95) and found: «17 (27) лютого […] стояв табором у Chominie […] Вдень усі старшини були викликані на раду»"
+        },
+        {
+          "words": "dde4d09e",
+          "kind": "uncheckable",
+          "said": "Удень він скликав старшину на раду.",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 140–141, https://archive.org/download/uizhur/1991_5.pdf#page=142; Самовидець, с. 95) and found: «17 (27) лютого […] стояв табором у Chominie […] Вдень усі старшини були викликані на раду»"
+        },
+        {
+          "words": "0ed2e24a",
+          "kind": "uncheckable",
+          "said": "Самовидець, с. 95 ⟨http://litopys.org.ua/samovyd/sam03.htm⟩: «а ріка юже почала псоватися — наступовало тепло»; Яковлєва 1991, с. 140 ⟨https://archive.org/do…",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 140–141, https://archive.org/download/uizhur/1991_5.pdf#page=142; Самовидець, с. 95) and found: «17 (27) лютого […] стояв табором у Chominie […] Вдень усі старшини були викликані на раду»"
+        },
+        {
+          "words": "bf100f55",
+          "kind": "uncheckable",
+          "said": "«Раптом відкрилася зрада полковника козаків його милості короля Богуна, якого відразу ж заарештували, а згодом одразу наказали вбити», — записав учасник похо…",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 140–141, переклад Почобута-Одланицького, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Раптом відкрилася зрада […] відразу ж заарештували […] наказали вбити»"
+        },
+        {
+          "words": "8a39cd50",
+          "kind": "uncheckable",
+          "said": "Яковлєва 1991, с. 141 ⟨https://archive.org/download/uizhur/1991_5.pdf#page=143⟩: «Раптом відкрилася зрада полковника козаків його милості короля Богуна, яког…",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 140–141, переклад Почобута-Одланицького, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Раптом відкрилася зрада […] відразу ж заарештували […] наказали вбити»"
+        },
+        {
+          "words": "e838b36f",
+          "kind": "uncheckable",
+          "said": "Другий учасник, Храповицький, закінчив запис за той день погодою, як робив завжди, і додав дещо про укріплення міста.",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "corrected"
+        },
+        {
+          "words": "340be7b2",
+          "kind": "uncheckable",
+          "said": "Про арешт Богуна він дописав, видно, згодом.",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, прим. 18, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Приписку було, очевидно, зроблено не 27.II […] пише між рядками»"
+        },
+        {
+          "words": "b96f9aac",
+          "kind": "uncheckable",
+          "said": "Між рядками, бо місця вже не було.",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, прим. 18, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Приписку було, очевидно, зроблено не 27.II […] пише між рядками»"
+        },
+        {
+          "words": "61cab747",
+          "kind": "uncheckable",
+          "said": "Яковлєва 1991, с. 141, прим. 18 ⟨https://archive.org/download/uizhur/1991_5.pdf#page=143⟩: «Храповицький звичайно закінчував день описом погоди. 27.II він до…",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, прим. 18, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Приписку було, очевидно, зроблено не 27.II […] пише між рядками»"
+        },
+        {
+          "words": "5bc64d2a",
+          "kind": "uncheckable",
+          "said": "Що сталося на раді, польські хроністи не написали.",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Ніхто з польських хроністів не пише про те, що ж відбулося насправді»"
+        },
+        {
+          "words": "67f27d46",
+          "kind": "uncheckable",
+          "said": "В енциклопедії сказано, що Богуна розстріляли.",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕІУ, «Богун Іван», https://history.org.ua/?termin=Bogun_I) and found: «розстріляний біля м. Новгород-Сіверський»"
+        },
+        {
+          "words": "660dc9c0",
+          "kind": "uncheckable",
+          "said": "Таїрова-Яковлева припускає, що він не дався в руки й загинув просто там. А один полонений казав, що Богун просидів під арештом чотири дні. Дослідниця йому не…",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 139, 141, https://archive.org/download/uizhur/1991_5.pdf#page=141; ЕІУ, https://history.org.ua/?termin=Bogun_I; Яковенко 2) and found: «не дався б їм живим […] сидів під арештом чотири дні […] суперечить фактам»"
+        },
+        {
+          "words": "daca2f34",
+          "kind": "uncheckable",
+          "said": "Яковлєва 1991, с. 141 ⟨https://archive.org/download/uizhur/1991_5.pdf#page=143⟩: «Ніхто з польських хроністів не пише про те, що ж відбулося насправді»; ЕІУ,…",
+          "why": "PDF Яковлєвої 1991 (УІЖ, № 5, с. 139–141, archive.org/download/uizhur/1991_5.pdf) та сторінку ЕІУ «Богун Іван» не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише перекази без дослівних сторінок PDF та тексту ЕІУ).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 139, 141, https://archive.org/download/uizhur/1991_5.pdf#page=141; ЕІУ, https://history.org.ua/?termin=Bogun_I; Яковенко 2) and found: «не дався б їм живим […] сидів під арештом чотири дні […] суперечить фактам»"
+        },
+        {
+          "words": "653f3b2b",
+          "kind": "uncheckable",
+          "said": "Сучасники вважали його характерником, якого куля не бере.",
+          "why": "PDF Яковенко 2006 (с. 383) не вдалося відкрити (HTTP 403, search_web без дослівної цитати); для речення 80c2f565 («Чи справді він там лежить, ніхто не довів») у примітці 94 джерела немає, а «Укрінформ» пише «народ давно визначив відповідне місце».",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковенко 2006, с. 383, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259) and found: ««характерником», якого куля не бере»"
+        },
+        {
+          "words": "2d7f0a40",
+          "kind": "uncheckable",
+          "said": "Чи справді він там лежить, ніхто не довів.",
+          "why": "PDF Яковенко 2006 (с. 383) не вдалося відкрити (HTTP 403, search_web без дослівної цитати); для речення 80c2f565 («Чи справді він там лежить, ніхто не довів») у примітці 94 джерела немає, а «Укрінформ» пише «народ давно визначив відповідне місце».",
+          "settled": "corrected"
+        },
+        {
+          "words": "e9e93485",
+          "kind": "uncheckable",
+          "said": "Яковенко 2006, с. 383 ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_D…",
+          "why": "PDF Яковенко 2006 (с. 383) не вдалося відкрити (HTTP 403, search_web без дослівної цитати); для речення 80c2f565 («Чи справді він там лежить, ніхто не довів») у примітці 94 джерела немає, а «Укрінформ» пише «народ давно визначив відповідне місце».",
+          "settled": "kept: GPT-6.2 Sol opened the source (Укрінформ, https://www.ukrinform.ua/rubric-society/3671137-ivan-bogun-kozackij-strateg.html; Яковенко 2006, с. 383) and found: «висока Іванова гора над Десною […] Тут спочиває полковник – наказний гетьман Іван Богун»"
+        },
+        {
+          "words": "2b7c1a2f",
+          "kind": "uncheckable",
+          "said": "У березні король писав дружині:",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «до своєї дружини Марії Людовіки від 14 (24) березня»"
+        },
+        {
+          "words": "9285593d",
+          "kind": "uncheckable",
+          "said": "Яковлєва 1991, с. 141 ⟨https://archive.org/download/uizhur/1991_5.pdf#page=143⟩: «Насправді Богун найзліша людина на світі», «мене попередили інші козацькі о…",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "4758bb20",
+          "kind": "uncheckable",
+          "said": "«Насправді Богун найзліша людина на світі.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "36edad1d",
+          "kind": "uncheckable",
+          "said": "Він розумно вчинив з ворогами, обіцяючи приєднатися до них, якщо доведеться битися: але мене попередили інші козацькі офіцери про його зраду.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "6dda6e01",
+          "kind": "uncheckable",
+          "said": "Я наказав його заарештувати, думаючи покарати його рукою ката, …але господь покарав його інакше».",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "448effc6",
+          "kind": "uncheckable",
+          "said": "Яковлєва 1991, с. 141 ⟨https://archive.org/download/uizhur/1991_5.pdf#page=143⟩: «Насправді Богун найзліша людина на світі.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "a742a457",
+          "kind": "uncheckable",
+          "said": "Він розумно вчинив з ворогами, обіцяючи приєднатися до них, якщо доведеться битися: але мене попередили інші козацькі офіцери про його зраду.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "cebabe09",
+          "kind": "uncheckable",
+          "said": "Я наказав його заарештувати, думаючи покарати його рукою ката, …але господь покарав його інакше».",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "8e5f9ca3",
+          "kind": "uncheckable",
+          "said": "Як саме інакше, у листі не сказано.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "448effc6",
+          "kind": "uncheckable",
+          "said": "Яковлєва 1991, с. 141 ⟨https://archive.org/download/uizhur/1991_5.pdf#page=143⟩: «Насправді Богун найзліша людина на світі.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "a742a457",
+          "kind": "uncheckable",
+          "said": "Він розумно вчинив з ворогами, обіцяючи приєднатися до них, якщо доведеться битися: але мене попередили інші козацькі офіцери про його зраду.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "cebabe09",
+          "kind": "uncheckable",
+          "said": "Я наказав його заарештувати, думаючи покарати його рукою ката, …але господь покарав його інакше».",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна); вторинні перецитування (library.vn.ua, edu.vn.ua) наводять той самий текст листа, але датують його 14 березня 1664 р.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "79e32ae4",
+          "kind": "uncheckable",
+          "said": "Цього разу попередили короля.",
+          "why": "Частину примітки 98 із Грушевського (iur90210.htm) підтверджено дослівно, але PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "a8465d49",
+          "kind": "uncheckable",
+          "said": "II, ел. стор. 10 ⟨http://litopys.org.ua/hrushrus/iur90210.htm⟩: «хтось з наших їх настрашив, що “вас в полю витнуть”», «Почали наші до них тиснутись, почали …",
+          "why": "Частину примітки 98 із Грушевського (iur90210.htm) підтверджено дослівно, але PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. IX, II.10, https://diasporiana.org.ua/wp-content/uploads/books/3929/file.pdf#page=201; Яковлєва 1991, с. 141, https://archiv) and found: «хтось з наших їх настрашив […] мене попередили інші козацькі офіцери»"
+        },
+        {
+          "words": "b72d12fa",
+          "kind": "uncheckable",
+          "said": "Початок 1640-х · Кодак",
+          "why": "PDF статті Таїрової-Яковлевої 2021 (УІЖ, № 6, с. 21–28, archive.org/download/uizhur/2021_6.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише переказ без дослівних цитат із PDF).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Таїрова-Яковлева 2021, с. 21–22, https://archive.org/download/uizhur/2021_6.pdf#page=21) and found: «До цього часу він був отаманом у Кодаку»"
+        },
+        {
+          "words": "031d91c5",
+          "kind": "uncheckable",
+          "said": "Травень 1643 · Казанський перевіз · Місце приблизне",
+          "why": "PDF статті Таїрової-Яковлевої 2021 (УІЖ, № 6, с. 21–28, archive.org/download/uizhur/2021_6.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише переказ без дослівних цитат із PDF).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Таїрова-Яковлева 2021, с. 21–22, https://archive.org/download/uizhur/2021_6.pdf#page=21) and found: «20 травня (ст. ст.) 1643 р. […] в районі гирла річки Боґучар»"
+        },
+        {
+          "words": "bd2c5cb1",
+          "kind": "uncheckable",
+          "said": "Червень — липень 1651 · Берестечко",
+          "why": "Липневий епізод (10 липня 1651) підтверджено в iur90305.htm, але червневу частину (iur90303.htm / інші джерела) не вдалося відкрити дослівно (HTTP 403, локальна БД sources недоступна).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. IX, розд. III, https://diasporiana.org.ua/wp-content/uploads/books/3929/file.pdf; ЕІУ, https://history.org.ua/?termin=Berest) and found: «паніка […] при переправі 10 липня н. с. […] повернув назад до табору […] неможливо стримати»"
+        },
+        {
+          "words": "7519634b",
+          "kind": "uncheckable",
+          "said": "Вересень 1651 · Біла Церква",
+          "why": "Уривок про участь Богуна під Білою Церквою підтверджено в iur90313.htm, але повну сторінку не вдалося відкрити (HTTP 403), і search_web не повернув дослівної дати «вересень 1651» із тексту сторінки.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Гуржій 1998, с. 107–108, https://history.org.ua/JournALL/journal/1998/1/10.pdf#page=9) and found: «його підпис під договором відсутній»"
+        },
+        {
+          "words": "e0450dcd",
+          "kind": "uncheckable",
+          "said": "27 лютого 1664 · Новгород-Сіверський · Місце приблизне",
+          "why": "PDF Яковлєвої 1991 (с. 140–141, archive.org/download/uizhur/1991_5.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівних цитат із PDF).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 140–141, https://archive.org/download/uizhur/1991_5.pdf#page=142; Самовидець, с. 95) and found: «17 (27) лютого […] стояв табором у Chominie […] Вдень усі старшини були викликані на раду»"
+        },
+        {
+          "words": "70b043f7",
+          "kind": "uncheckable",
+          "said": "облога: Оточення міста чи фортеці військом, яке намагається їх здобути. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/облога) and found: «Оточення військами укріпленого пункту […] з метою оволодіння ним»"
+        },
+        {
+          "words": "0ae69c50",
+          "kind": "uncheckable",
+          "said": "монастир: Будівлі й земля, де живуть ченці або черниці. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/монастир) and found: «громада ченців або черниць […] будівлі й територія, належні цій громаді»"
+        },
+        {
+          "words": "f0797751",
+          "kind": "uncheckable",
+          "said": "полковник: Командир полку. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/полковник) and found: «Командир полку»"
+        },
+        {
+          "words": "873f5ddb",
+          "kind": "uncheckable",
+          "said": "гетьман: Головнокомандувач козацького війська й правитель України. У Польщі гетьман очолював військо короля. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/гетьман) and found: «головнокомандувач козацького війська та верховний правитель України […] У Польщі»"
+        },
+        {
+          "words": "399c0546",
+          "kind": "uncheckable",
+          "said": "корогва: Військовий прапор. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/корогва) and found: «Військовий бойовий прапор»"
+        },
+        {
+          "words": "cbfb9d22",
+          "kind": "uncheckable",
+          "said": "бубон: Музичний інструмент, у який б’ють. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/бубон) and found: «Ударний музичний інструмент»"
+        },
+        {
+          "words": "be1a5c88",
+          "kind": "uncheckable",
+          "said": "піхота: Військо, що б’ється в пішому строю. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/піхота) and found: «Рід військ, що діє в пішому строю»"
+        },
+        {
+          "words": "3140da0d",
+          "kind": "uncheckable",
+          "said": "приязнь: Дружня прихильність. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/приязнь) and found: «Дружня прихильність до кого-небудь»"
+        },
+        {
+          "words": "e03cbbd9",
+          "kind": "uncheckable",
+          "said": "отаман: Козацький ватажок. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/отаман) and found: «Виборний або призначений ватажок козацького війська»"
+        },
+        {
+          "words": "3484c918",
+          "kind": "uncheckable",
+          "said": "фортеця: Укріплення, пристосоване до тривалої оборони. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/фортеця) and found: «Укріплення […] для тривалої кругової оборони»"
+        },
+        {
+          "words": "909176fb",
+          "kind": "uncheckable",
+          "said": "викуп: Плата за звільнення з полону. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/викуп; Таїрова-Яковлева 2021, с. 22) and found: «Гроші чи інша плата […] без викупу відпустив усіх»"
+        },
+        {
+          "words": "0ec32db7",
+          "kind": "uncheckable",
+          "said": "загін: Окрема група вояків. УМІФ",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: ULIF was asked: загін with the meaning of a military unit is there; the card shortens it"
+        },
+        {
+          "words": "8ed3b9fe",
+          "kind": "uncheckable",
+          "said": "перевіз: Місце, де переправляються через річку. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/перевіз) and found: «Місце, де переправляються через водну перепону»"
+        },
+        {
+          "words": "08982d19",
+          "kind": "uncheckable",
+          "said": "очерет: Висока трава, що росте біля води й на болотах. Тут — її сухі стебла. СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/очерет; Таїрова-Яковлева 2021, с. 25, https://archive.org/download/uizhur/2021_6.pd) and found: «із високим стеблом […] на берегах рік, озер, на болотах […] використання очерету»"
+        },
+        {
+          "words": "4f6ca728",
+          "kind": "uncheckable",
+          "said": "каштелян: Почесний титул польського сенатора. Раніше так звали начальника замку. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "fb1fe0ab",
+          "kind": "uncheckable",
+          "said": "перемир’я: Домовленість на якийсь час припинити воєнні дії. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: The SUM-20 copy was opened: «Тимчасове припинення воєнних дій за згодою сторін»"
+        },
+        {
+          "words": "e8f68c44",
+          "kind": "uncheckable",
+          "said": "орда: Тут: татарське військо. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/орда) and found: «Татарсько-турецьке військо»"
+        },
+        {
+          "words": "517fafbc",
+          "kind": "uncheckable",
+          "said": "кіннота: Військо, що пересувається й б’ється верхи. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/кіннота) and found: «для бойових дій та пересування використовували верхових коней»"
+        },
+        {
+          "words": "1177fc8a",
+          "kind": "uncheckable",
+          "said": "ополонка: Отвір, прорубаний у кризі. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/ополонка) and found: «Отвір, прорубаний у кризі замерзлої водойми»"
+        },
+        {
+          "words": "290dcc4c",
+          "kind": "uncheckable",
+          "said": "ротмістр: Офіцер у кінноті. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/ротмістр; Грушевський, т. IX, II.10) and found: «офіцерський чин […] офіцер у такому чині»"
+        },
+        {
+          "words": "69df09c5",
+          "kind": "uncheckable",
+          "said": "панцир: Обладунок, який захищає тулуб воїна. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/панцир) and found: «захищало тулуб воїна від ударів холодної зброї»"
+        },
+        {
+          "words": "d9af448a",
+          "kind": "uncheckable",
+          "said": "рябий: Укритий плямами іншого кольору. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/рябий) and found: «Покритий плямами іншого кольору»"
+        },
+        {
+          "words": "d7084cff",
+          "kind": "uncheckable",
+          "said": "купіль: Тут жартома про купання. УМІФ",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. IX, II.10, https://diasporiana.org.ua/wp-content/uploads/books/3929/file.pdf#page=202; УМІФ, орфографічний словник, через ht) and found: «жартуючи спитали […] сею ванною за ту»"
+        },
+        {
+          "words": "a9ff0696",
+          "kind": "uncheckable",
+          "said": "обоз: Вози з харчами, боєприпасами й іншим військовим майном. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/обоз) and found: «Те саме, що ва́лка»"
+        },
+        {
+          "words": "fa5827d7",
+          "kind": "uncheckable",
+          "said": "вилазка: Раптовий вихід із фортеці чи табору для нападу. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/вилазка) and found: «частини війська з фортеці […] для несподіваного нападу на ворога»"
+        },
+        {
+          "words": "7e0cd7e9",
+          "kind": "uncheckable",
+          "said": "осавул: Виборна військова посада в козаків. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/осавул) and found: «Виборна службова особа […] адміністративно-військових посад»"
+        },
+        {
+          "words": "0ddf82e5",
+          "kind": "uncheckable",
+          "said": "приступ: Стрімкий напад війська. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/приступ) and found: «Навальний наступ на ворога»"
+        },
+        {
+          "words": "35368442",
+          "kind": "uncheckable",
+          "said": "трясовина: Дуже грузьке болото. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/трясовина) and found: «Дуже грузьке болото»"
+        },
+        {
+          "words": "be1edf71",
+          "kind": "uncheckable",
+          "said": "кожух: Теплий одяг, звичайно з овечої шкури хутром усередину. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/кожух) and found: «шуба […] пошита звичайно з овечої шкури хутром досередини»"
+        },
+        {
+          "words": "06eec25a",
+          "kind": "uncheckable",
+          "said": "повсть: Щільний матеріал, збитий із вовни. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/повсть) and found: «Вигот. із вовни способом валяння цупкий матеріал»"
+        },
+        {
+          "words": "dbe5602d",
+          "kind": "uncheckable",
+          "said": "старшина: Козацькі керівники, усі разом. УМІФ",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/старшина, додаткове свідчення після недоступного локального запису УМІФ) and found: «керівна заможна привілейована верхівка козацтва»"
+        },
+        {
+          "words": "984cfc29",
+          "kind": "uncheckable",
+          "said": "переправа: Місце, де переходять або переїздять на інший берег. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/переправа) and found: «Місце, де переправляються через яку-небудь водну перепону»"
+        },
+        {
+          "words": "354bc45c",
+          "kind": "uncheckable",
+          "said": "юрба: Великий неорганізований натовп. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/юрба) and found: «Велике безладне, неорганізоване скупчення людей»"
+        },
+        {
+          "words": "ccc8f13c",
+          "kind": "uncheckable",
+          "said": "комісар: Тут: посланець короля з особливими повноваженнями. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/комісар) and found: «Посадова особа, наділена урядом особливими повноваженнями […] Комісари від Речі Посполитої»"
+        },
+        {
+          "words": "f8d25f4d",
+          "kind": "uncheckable",
+          "said": "стація: Податок харчами на утримання польського війська. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/стація) and found: «натуральний податок з селян, який витрачався на утримання польського війська»"
+        },
+        {
+          "words": "0c60f937",
+          "kind": "uncheckable",
+          "said": "реєстр: Письмовий список, тут — список козаків. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/реєстр; Яковлєва 2000, № 2, с. 148, https://history.org.ua/JournALL/journal/2000/2/) and found: «Список, письмовий перелік […] Реєстром 1649 р.»"
+        },
+        {
+          "words": "ce660447",
+          "kind": "uncheckable",
+          "said": "немовля: Мала дитина, яка ще не вміє говорити. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/немовля) and found: «Дитина, яка ще не вміє говорити»"
+        },
+        {
+          "words": "343f5aaf",
+          "kind": "uncheckable",
+          "said": "гетьманич: Син гетьмана. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/гетьманич) and found: «Син гетьмана»"
+        },
+        {
+          "words": "bfbf516f",
+          "kind": "uncheckable",
+          "said": "шляхтич: Людина, що належить до шляхти, знаті Речі Посполитої. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/шляхтич) and found: «Особа, що належить до шляхти»"
+        },
+        {
+          "words": "7882cf5f",
+          "kind": "uncheckable",
+          "said": "староство: Королівський маєток, який давали шляхтичеві в довічне користування. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/староство) and found: «королівського або великокнязівського маєтку […] у довічне користування феодалові-старості»"
+        },
+        {
+          "words": "f2c9f6fa",
+          "kind": "uncheckable",
+          "said": "присяга: Урочиста обіцянка вірності. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/присяга) and found: «Урочиста офіційна обіцянка […] клятва вірності»"
+        },
+        {
+          "words": "ee945c93",
+          "kind": "uncheckable",
+          "said": "брама: Великі ворота. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/брама) and found: «Великі ворота»"
+        },
+        {
+          "words": "978bba34",
+          "kind": "uncheckable",
+          "said": "універсал: Грамота короля або гетьмана з розпорядженням. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/універсал) and found: «Розпорядчий акт […] польських королів та українських гетьманів»"
+        },
+        {
+          "words": "1d1d034a",
+          "kind": "uncheckable",
+          "said": "передмістя: Житловий район, що прилягає до міста. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/передмістя) and found: «Житловий район, що прилягає до міста»"
+        },
+        {
+          "words": "c45acb34",
+          "kind": "uncheckable",
+          "said": "воєвода: Тут: царський правитель міста. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/воєвода; Грушевський, т. X, III.1) and found: «воєводів по городах посилає»"
+        },
+        {
+          "words": "65a13db2",
+          "kind": "uncheckable",
+          "said": "наказний: Наказний гетьман — той, хто тимчасово виконує обов’язки гетьмана. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/наказний) and found: «Особа, тимчасово призначена урядом на керівну посаду в козацькому війську»"
+        },
+        {
+          "words": "f404612d",
+          "kind": "uncheckable",
+          "said": "підкоп: Прохід, прокопаний під землею. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/підкоп) and found: «Прохід, прокопаний під землею»"
+        },
+        {
+          "words": "8fb0f99b",
+          "kind": "uncheckable",
+          "said": "відлига: Потепління, під час якого тане сніг і лід. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/відлига) and found: «Тепла погода взимку або ранньою весною […] розтаванням снігу, льоду»"
+        },
+        {
+          "words": "441b7f21",
+          "kind": "uncheckable",
+          "said": "характерник: У переказах — козак, наділений чарівною силою. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/характерник) and found: «Чаклун, чарівник […] Дід мій був запорожець»"
+        },
+        {
+          "words": "752e4d91",
+          "kind": "uncheckable",
+          "said": "кат: Той, хто виконує смертні вироки. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Усі ці гасла посилаються на УМІФ та/або СУМ-20 (копія slovnyk.me), яких не вдалося відкрити: query_ulif_records і query_ulif повертають sources_db_missing, query_sum20 не має локальних записів, query_slovnyk_me не підтримує словник sum20, адреса відповіла HTTP 403, а search_web по sum20ua.com і slovnyk.me/dict/sum20 не повернув дослівних словникових статей.",
+          "settled": "kept: GPT-6.2 Sol opened the source (СУМ-20, копія Slovnyk.me, https://slovnyk.me/dict/newsum/кат) and found: «Той, хто здійснює тілесні покарання або смертні вироки»"
+        },
+        {
+          "words": "4029451b",
+          "kind": "uncheckable",
+          "said": "Початок 1640-х: Богун — отаман у фортеці Кодак.",
+          "why": "PDF статті Таїрової-Яковлевої 2021 (УІЖ, № 6, с. 21–28, archive.org/download/uizhur/2021_6.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише загальний переказ без дослівних цитат із PDF).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Таїрова-Яковлева 2021, с. 21–22, https://archive.org/download/uizhur/2021_6.pdf#page=21) and found: «До цього часу він був отаманом у Кодаку»"
+        },
+        {
+          "words": "ddbd87a0",
+          "kind": "uncheckable",
+          "said": "1641: Він відбиває в татар полонених і відпускає їх без викупу.",
+          "why": "PDF статті Таїрової-Яковлевої 2021 (УІЖ, № 6, с. 21–28, archive.org/download/uizhur/2021_6.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише загальний переказ без дослівних цитат із PDF).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Таїрова-Яковлева 2021, с. 22, https://archive.org/download/uizhur/2021_6.pdf#page=22) and found: «У 1641 р. І.Богун відбив у татар російський полон і без викупу відпустив усіх»"
+        },
+        {
+          "words": "bfa0340d",
+          "kind": "uncheckable",
+          "said": "20 травня 1643, старий стиль: Його загін нападає на московське укріплення над Доном.",
+          "why": "PDF статті Таїрової-Яковлевої 2021 (УІЖ, № 6, с. 21–28, archive.org/download/uizhur/2021_6.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише загальний переказ без дослівних цитат із PDF).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Таїрова-Яковлева 2021, с. 21–22, https://archive.org/download/uizhur/2021_6.pdf#page=21) and found: «20 травня (ст. ст.) 1643 р. […] в районі гирла річки Боґучар»"
+        },
+        {
+          "words": "d6de1e73",
+          "kind": "uncheckable",
+          "said": "Осінь 1647: Раніше вона вважала, що він був на Дінці.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 148, nasu-periodicals.org.ua) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати з цієї сторінки).",
+          "settled": "kept: Yakovlieva 2000 speaks of the beginning of the uprising; the page puts it at autumn 1647 and says that she thought so earlier"
+        },
+        {
+          "words": "d1568571",
+          "kind": "uncheckable",
+          "said": "Серпень 1650: Посол Адам Кисіль нарікає королеві на «якогось полковника Богуна».",
+          "why": "PDF Яковлєвої 2000 (№ 2, с. 148, history.org.ua/JournALL/journal/2000/2/13.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише інший вторинний переклад на calameo.com).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 2, с. 148, https://history.org.ua/JournALL/journal/2000/2/13.pdf#page=2) and found: «в серпні 1650 р. […] «якийсь полковник Богун» […] Адам Кисіль з роздратуванням писав про нього Яну Казимиру»"
+        },
+        {
+          "words": "2243dfa2",
+          "kind": "uncheckable",
+          "said": "Березень 1651: Козаки тримаються у вінницькому монастирі, доки приходить поміч.",
+          "why": "Оборону вінницького монастиря в березні 1651 р. підтверджено в iur90210.htm, але прихід підмоги спирається на статтю ЕІУ «Вінницькі оборони» (history.org.ua), яку не вдалося відкрити дослівно (HTTP 403, локальна БД sources недоступна).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Грушевський, т. IX, II.10, https://diasporiana.org.ua/wp-content/uploads/books/3929/file.pdf#page=200) and found: «Березень-початок квітня 1651 р. […] не схотіли йти з монастиря […] велике козацьке військо от-от уже надходить»"
+        },
+        {
+          "words": "5e0cb52f",
+          "kind": "uncheckable",
+          "said": "Вересень 1651: У Білій Церкві укладають мир. Богунового підпису під ним немає.",
+          "why": "PDF Гуржія 1998 (с. 108, history.org.ua/JournALL/journal/1998/1/10.pdf#page=10) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівних цитат із цієї сторінки).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Гуржій 1998, с. 107–108, https://history.org.ua/JournALL/journal/1998/1/10.pdf#page=9) and found: «його підпис під договором відсутній»"
+        },
+        {
+          "words": "43d76d5f",
+          "kind": "uncheckable",
+          "said": "Червень 1652: Богун веде козацьку кінноту під Батогом.",
+          "why": "PDF Гуржія 1998 (с. 108, history.org.ua/JournALL/journal/1998/1/10.pdf#page=10) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівних цитат із цієї сторінки).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Гуржій 1998, с. 108, https://history.org.ua/JournALL/journal/1998/1/10.pdf#page=10; Грушевський, т. IX, розд. IV, https://diasporiana.org.ua) and found: «Богун на чолі козацької кінноти […] під Батогом, 2 н. с. червня»"
+        },
+        {
+          "words": "109e0819",
+          "kind": "uncheckable",
+          "said": "26 лютого 1663: Гетьман Павло Тетеря дякує королю за звільнення Богуна.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 150, nasu-periodicals.org.ua) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати «А вже 26 лютого...»).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 150, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=7) and found: «27 січня (за н. с.) Тетеря […] дав наказ Гуляницькому […] 26 лютого (за н. с.) Тетеря висловлює вдячність королю»"
+        },
+        {
+          "words": "730f8aa2",
+          "kind": "uncheckable",
+          "said": "Осінь 1663: Наказний гетьман Богун веде козаків на Лівобережжя.",
+          "why": "Самовидець (sam03.htm) підтверджує «ишол Богун наказним гетманом с козаками», але датування «Осінь 1663» і PDF Яковенко 2006 (с. 382) не вдалося відкрити дослівно (HTTP 403, локальна БД sources недоступна).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковенко 2006, с. 382, https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259) and found: «під командою наказного гетьмана Івана Богуна […] переправилися»"
+        },
+        {
+          "words": "1bb1bd50",
+          "kind": "uncheckable",
+          "said": "27 лютого 1664: Старшину кличуть до короля на раду, і Богуна наказано заарештувати.",
+          "why": "PDF Яковлєвої 1991 (с. 139–141, archive.org/download/uizhur/1991_5.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівних цитат із PDF).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 140–141, https://archive.org/download/uizhur/1991_5.pdf#page=142) and found: «усі старшини були викликані на раду […] Я наказав його заарештувати»"
+        },
+        {
+          "words": "5b0b850f",
+          "kind": "uncheckable",
+          "said": "27 лютого 1664: Як і коли він загинув, свідчення розходяться.",
+          "why": "PDF Яковлєвої 1991 (с. 139–141, archive.org/download/uizhur/1991_5.pdf) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівних цитат із PDF).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 139, 141, https://archive.org/download/uizhur/1991_5.pdf#page=141; ЕІУ, https://history.org.ua/?termin=Bogun_I; Яковенко 2) and found: «не дався б їм живим […] сидів під арештом чотири дні […] суперечить фактам»"
+        },
+        {
+          "words": "89a06d83",
+          "kind": "uncheckable",
+          "said": "24 березня 1664: Король пише дружині, що «господь покарав його інакше».",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна). Примітка для перевірки в PDF: вторинні цитування цієї статті (library.vn.ua, edu.vn.ua) подають дату листа Яна Казимира як «14 березня 1664 року», а не «24 березня 1664».",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «до своєї дружини Марії Людовіки від 14 (24) березня»"
+        },
+        {
+          "words": "87c681b2",
+          "kind": "uncheckable",
+          "said": "В’ячеслав Липинський гадав, що це Федір Богун, орендар Бубнова.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 146, nasu-periodicals.org.ua) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише загальний переказ Вікіпедії з посиланням на Е. Лятача без дослівної цитати Яковлєвої/Липинського).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 146–147, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=3; Гуржій 1998, с. 99,) and found: «Липинський висував […] Іван був сином Федора (Теодора) Богуна, орендатора Бубнова»"
+        },
+        {
+          "words": "17649d7c",
+          "kind": "uncheckable",
+          "said": "Певного доказу немає.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 146, nasu-periodicals.org.ua) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web повернув лише загальний переказ Вікіпедії з посиланням на Е. Лятача без дослівної цитати Яковлєвої/Липинського).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 146–147, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=3; Гуржій 1998, с. 99,) and found: «Липинський висував […] Іван був сином Федора (Теодора) Богуна, орендатора Бубнова»"
+        },
+        {
+          "words": "d11ba98b",
+          "kind": "uncheckable",
+          "said": "Ні імені, ні згадки.",
+          "why": "Окремого джерела про матір на сторінці не названо; підтверджена цитата з Гуржія 1998 (с. 99) говорить про відсутність даних про рік, місце народження та походження, не згадуючи окремо матір.",
+          "settled": "kept: It says what the sources of this page give; neither checker found a name in them"
+        },
+        {
+          "words": "30d2a0f1",
+          "kind": "uncheckable",
+          "said": "Імені не знаємо.",
+          "why": "PDF Гуржія 1998 (с. 106, history.org.ua/JournALL/journal/1998/1/10.pdf#page=8) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web дав лише переказ свідчення Грицька Задяца від 4 травня без дослівного тексту).",
+          "settled": "kept: It says what the sources of this page give; neither checker found a name in them"
+        },
+        {
+          "words": "8f84a524",
+          "kind": "uncheckable",
+          "said": "За словами одного полоненого, 1651 року гетьман звелів її закувати.",
+          "why": "PDF Гуржія 1998 (с. 106, history.org.ua/JournALL/journal/1998/1/10.pdf#page=8) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web дав лише переказ свідчення Грицька Задяца від 4 травня без дослівного тексту).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Гуржій 1998, с. 106, цитує свідчення Грицька Задяца, https://history.org.ua/JournALL/journal/1998/1/10.pdf#page=8) and found: «Полонений 4 травня […] а дружину его Хмельницкий приказал заковать»"
+        },
+        {
+          "words": "55f7660b",
+          "kind": "uncheckable",
+          "said": "Імен вона не назвала, а доля їхня невідома.",
+          "why": "Уривок «Знаємо про двох його дітей. Але як склалася їхня доля, невідомо. Ще в нього були рідний брат і племінник» підтверджено на texty.org.ua, але повну статтю не вдалося відкрити (HTTP 403), щоб перевірити заперечне твердження, чи не названо їхніх імен в іншому місці інтерв’ю.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Тексти, 19.06.2026, https://texty.org.ua/articles/117669/pislya-tyurmy-poyixav-shturmuvaty-lviv-material-pro-ivana-bohuna-doslidnycya-zbyral) and found: «Знаємо про двох його дітей […] доля, невідомо […] рідний брат і племінник»"
+        },
+        {
+          "words": "4bf2e71a",
+          "kind": "uncheckable",
+          "said": "Їхніх імен у розповіді дослідниці немає.",
+          "why": "Уривок «Знаємо про двох його дітей. Але як склалася їхня доля, невідомо. Ще в нього були рідний брат і племінник» підтверджено на texty.org.ua, але повну статтю не вдалося відкрити (HTTP 403), щоб перевірити заперечне твердження, чи не названо їхніх імен в іншому місці інтерв’ю.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Тексти, 19.06.2026, https://texty.org.ua/articles/117669/pislya-tyurmy-poyixav-shturmuvaty-lviv-material-pro-ivana-bohuna-doslidnycya-zbyral) and found: «Знаємо про двох його дітей […] доля, невідомо […] рідний брат і племінник»"
+        },
+        {
+          "words": "bec61b3c",
+          "kind": "uncheckable",
+          "said": "Полковник у гетьмана Якова Остряниці.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 147, nasu-periodicals.org.ua) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати про полковника Василя Богуна).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 147, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=4) and found: «Серед старшин Іскри був полковник Василь Богун, очевидно, родич Івана»"
+        },
+        {
+          "words": "722fc2c3",
+          "kind": "uncheckable",
+          "said": "Може, родич, гадає Таїрова-Яковлева.",
+          "why": "PDF Яковлєвої 2000 (№ 4, с. 147, nasu-periodicals.org.ua) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна, search_web не повернув дослівної цитати про полковника Василя Богуна).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 2000, № 4, с. 147, https://nasu-periodicals.org.ua/index.php/uhj/article/download/23269/21129/41438#page=4) and found: «Серед старшин Іскри був полковник Василь Богун, очевидно, родич Івана»"
+        },
+        {
+          "words": "93c20534",
+          "kind": "uncheckable",
+          "said": "1628. В Індії починає правити Шах Джахан.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: Common knowledge of world history: Shah Jahan came to the throne in 1628"
+        },
+        {
+          "words": "63bc482d",
+          "kind": "uncheckable",
+          "said": "Для померлої дружини він збудує в місті Агрі мавзолей Тадж-Махал.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: GPT-6.2 Sol opened the source (UNESCO, Taj Mahal, https://whc.unesco.org/en/list/252/) and found: «built in Agra […] by order of the Mughal emperor Shah Jahan in memory of his favourite wife»"
+        },
+        {
+          "words": "c3984537",
+          "kind": "uncheckable",
+          "said": "1648. У Мюнстері й Оснабрюку підписують Вестфальський мир. Він завершує Тридцятилітню війну.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: GPT-6.2 Sol opened the source (ВУЕ, «Вестфальський мир 1648», https://vue.gov.ua/Вестфальський_мир_1648) and found: «мирна угода, укладена 24.10.1648 […] у двох містах […] Мюнстері і […] Оснабрюці»"
+        },
+        {
+          "words": "5bbc5098",
+          "kind": "uncheckable",
+          "said": "Грудень 1648.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: GPT-6.2 Sol opened the source (UK Parliament, 1640–1660, https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/key-dates/16) and found: «December 1648 […] Pride's Purge, when Army leaders excluded MPs»"
+        },
+        {
+          "words": "05bc79a4",
+          "kind": "uncheckable",
+          "said": "В Англії революція.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: GPT-6.2 Sol opened the source (UK Parliament, 1640–1660, https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/key-dates/16) and found: «December 1648 […] Pride's Purge, when Army leaders excluded MPs»"
+        },
+        {
+          "words": "f5f15b58",
+          "kind": "uncheckable",
+          "said": "Парламентське військо займає Лондон, за кілька днів туди прибуває Олівер Кромвель.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: Common knowledge of English history: the army entered London on 2 December 1648, Cromwell came on the 6th"
+        },
+        {
+          "words": "230fe5fc",
+          "kind": "uncheckable",
+          "said": "1655. Швеція починає війну проти Речі Посполитої.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: GPT-6.2 Sol opened the source («Шведський потоп», https://uk.wikipedia.org/wiki/Шведський_потоп) and found: «вторгнення шведських військ […] Варшаву»"
+        },
+        {
+          "words": "25720bb6",
+          "kind": "uncheckable",
+          "said": "Шведське військо бере Варшаву.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: GPT-6.2 Sol opened the source («Шведський потоп», https://uk.wikipedia.org/wiki/Шведський_потоп) and found: «вторгнення шведських військ […] Варшаву»"
+        },
+        {
+          "words": "17b36323",
+          "kind": "uncheckable",
+          "said": "24 жовтня 1656, старий стиль.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕІУ, «Віленське перемир’я 1656», https://history.org.ua/?termin=Vilenske_peremiria_1656; ВУЕ, https://vue.gov.ua/Подія:Віленське_сепаратне_п) and found: «підписана 24 жовт. […] між Московським царством і Річчю Посполитою без участі Гетьманщини»"
+        },
+        {
+          "words": "f8b0b0b7",
+          "kind": "uncheckable",
+          "said": "Московське царство й Річ Посполита укладають Віленське перемир’я. Козацьких послів на переговори не пускають.",
+          "why": "На сторінці та в її списку джерел не названо жодного джерела для синхроністичних дат розділу «Світ у той самий час» (хоча фонова перевірка через search_web по uk.wikipedia.org узгоджується з цими датами).",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕІУ, «Віленське перемир’я 1656», https://history.org.ua/?termin=Vilenske_peremiria_1656; ВУЕ, https://vue.gov.ua/Подія:Віленське_сепаратне_п) and found: «підписана 24 жовт. […] між Московським царством і Річчю Посполитою без участі Гетьманщини»"
+        },
+        {
+          "words": "55ae3d79",
+          "kind": "uncheckable",
+          "said": "Решту його слів записали інші: польський учасник облоги, хроніст Коховський, московські посланці Чернишов і Скуратов, московський вістун Юдін.",
+          "why": "Польського учасника облоги, Коховського, Скуратова та Юдіна підтверджено в Грушевського (iur90210.htm, iurt100105.htm, iurt100301.htm), але джерело для «московського посланця Чернишова» не названо ні тут, ні в добірці джерел; пошук «Чернишов» на litopys.org.ua і в search_web не виявив такого посланця XVII ст., а частину PDF (Гуржій 1998, Яковлєва 2000, Таїрова-Яковлева 2021) не вдалося відкрити через HTTP 403.",
+          "settled": "kept: Chernyshov is in Hrushevskyi, X, 1, p. 5 (opened): the captain whom the voivode sent to the council of Korsun"
+        },
+        {
+          "words": "66f2cb48",
+          "kind": "uncheckable",
+          "said": "Король назвав Богуна найзлішою людиною на світі.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна), хоча вторинні перецитування (library.vn.ua, edu.vn.ua) наводять ті самі слова короля.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, переклад листа Яна Казиміра, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «Богун найзліша людина на світі […] мене попередили інші козацькі офіцери […] господь покарав його інакше»"
+        },
+        {
+          "words": "ff6ff44e",
+          "kind": "uncheckable",
+          "said": "Він писав дружині про того, кого сам велів схопити.",
+          "why": "PDF Яковлєвої 1991 (с. 141, archive.org/download/uizhur/1991_5.pdf#page=143) не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна), хоча вторинні перецитування (library.vn.ua, edu.vn.ua) наводять ті самі слова короля.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 141, https://archive.org/download/uizhur/1991_5.pdf#page=143) and found: «до своєї дружини Марії Людовіки від 14 (24) березня»"
+        },
+        {
+          "words": "3b35604d",
+          "kind": "uncheckable",
+          "said": "Історики відповідають по-різному.",
+          "why": "Спирається на зіставлення версій в ЕІУ, Дорошенка, Гуржія 1998, Яковенко 2006 і Яковлєвої 1991, чиї PDF та сторінку ЕІУ не вдалося відкрити напряму (HTTP 403, локальна БД sources недоступна).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Яковлєва 1991, с. 139, 141, https://archive.org/download/uizhur/1991_5.pdf#page=141; ЕІУ, https://history.org.ua/?termin=Bogun_I; Яковенко 2) and found: «не дався б їм живим […] сидів під арештом чотири дні […] суперечить фактам»"
+        },
+        {
+          "words": "55460975",
+          "kind": "uncheckable",
+          "said": "Тетяна Яковлєва, «Загибель Івана Богуна», «Український історичний журнал», 1991, № 5, с. 139–142 ⟨https://archive.org/download/uizhur/1991_5.pdf#page=141⟩.",
+          "why": "Бібліографічні дані статті («Загибель Івана Богуна», УІЖ, 1991, № 5, с. 139–142) підтверджено через search_web (kdpu.edu.ua), але PDF на archive.org (1991_5.pdf#page=141) не вдалося відкрити через HTTP 403 для перевірки номера сторінки файлу #page=141.",
+          "settled": "kept: GPT-6.2 Sol opened the source (УІЖ, 1991, № 5, с. 139–142, https://archive.org/download/uizhur/1991_5.pdf#page=141; каталожний запис, https://resource.history.org.ua/publ/) and found: «Загибель Івана Богуна […] С. 139-142»"
+        },
+        {
+          "words": "9410d04e",
+          "kind": "uncheckable",
+          "said": "Валерій Смолій, Валерій Степанков, «Богдан Хмельницький.",
+          "why": "Уривок бібліографічного запису обірвано на межі частини 2 і частини 3 («Богдан Хмельницький.»), а саме видання (DjVu) не вдалося відкрити через HTTP 403.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Бібліотека Інституту історії України, бібліографічний запис видання 1993 року, https://search.worldcat.org/title/30614607) and found: «Богдан Хмельницький : соціально-політичний портрет […] Смолій, В.С. Степанков»"
+        },
+        {
+          "words": "0547c471",
+          "kind": "uncheckable",
+          "said": "Соціально-політичний портрет» ⟨https://files.znu.edu.ua/files/Bibliobooks/Kushynova/0033801.djvu⟩, 1993.",
+          "why": "За посиланням https://files.znu.edu.ua/files/Bibliobooks/Kushynova/0033801.djvu файл DjVu завантажується (HTTP 200), але у середовищі немає декодера DjVu, тому назву та рік видання (1993) всередині книги перевірити не вдалося.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Каталог Інституту історії України, https://resource.history.org.ua/item/0001233) and found: «Соціально-політичний портрет. – К.: Либідь, 1993.»"
+        },
+        {
+          "words": "96e65410",
+          "kind": "stronger",
+          "said": "Щоденник знає тільки про погрозу одного вояка.",
+          "why": "Анонімний щоденник знає не «тільки» про погрозу одного вояка, а, як підкреслює Грушевський, «головне — що вони довідались про зближенне козацького війська» (від товариша, який згадав про полоненого під Коморовим з Уманського полку).",
+          "settled": "corrected"
+        },
+        {
+          "words": "90840859",
+          "kind": "stronger",
+          "said": "Польський щоденник пише про три тисячі, історик Валерій Степанков — про дві. Грушевський, т. IX, розд.",
+          "why": "У Грушевського «з 3000 козаків» подано в авторському тексті без вказівки на «польський щоденник» (а на с. 200 зазначено, що поляки рахували «до 6000 тис.»), а Валерій Степанков пише «бл. 2-х тис. козаків» (приблизно), а не точно дві тисячі.",
+          "settled": "corrected"
+        },
+        {
+          "words": "4df8eb22",
+          "kind": "wrong",
+          "said": "Серпень 1658",
+          "why": "Бої під Києвом і втеча Богуна відбулися 22–23 серпня за старим стилем, тобто 1–2 вересня 1658 р. за новим стилем; оскільки дати на сторінці подаються за новим стилем без додаткової позначки, «Серпень 1658» без вказівки «старий стиль» не відповідає новому стилю.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7510745e",
+          "kind": "reference",
+          "said": "1655. «Історія України», Танцюра, Куліш, Пересада, 2014, с. 180: «У липні 1655 р. війну проти Польщі розпочала Швеція»; «Історія України. 8 клас», Щупак, 202…",
+          "why": "У підручнику Щупака 2025 року наведена цитата міститься на с. 144, а не на с. 140 (на с. 140 ідеться про Переяславську раду 1654 р.). (Видання Танцюри та ін. 2014 р. відкрити не вдалося; точний текст цитати підтверджено у виданні 2020 р. на с. 129.)",
+          "settled": "corrected"
+        },
+        {
+          "words": "2c21af5f",
+          "kind": "uncheckable",
+          "said": "ЕІУ, «Віленське перемир’я» ⟨https://history.org.ua/?termin=Vilenske_peremiria_1656⟩: «підписана 24 жовт. повноважними представниками»; «Історія України. 8 кл…",
+          "why": "Цитату з ЕІУ («підписана 24 жовт. повноважними представниками») підтверджено за https://history.org.ua/?termin=Vilenske_peremiria_1656, але підручник «Історія України. 8 клас», Хлібовська, 2025 не вдалося відкрити (lib.imzo.gov.ua та image.isu.pub повернули HTTP 403, дзеркала 404, локальна база джерел відсутня).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Горобець, ЕІУ, https://history.org.ua/?termin=Vilenske_peremiria_1656, та Хлібовська, Крижановська, Наумчук 2025, https://supershkola.com/up) and found: «підписана 24 жовт. повноважними представниками | Однак на переговори їх не допустили. | Посполитої підписали Віленське перемир’я.»"
+        },
+        {
+          "words": "a4d791cc",
+          "kind": "uncheckable",
+          "said": "У жовтні 1656 року представники Московського царства і Речі Посполитої підписали Віленське перемир’я».",
+          "why": "Цитату з ЕІУ («підписана 24 жовт. повноважними представниками») підтверджено за https://history.org.ua/?termin=Vilenske_peremiria_1656, але підручник «Історія України. 8 клас», Хлібовська, 2025 не вдалося відкрити (lib.imzo.gov.ua та image.isu.pub повернули HTTP 403, дзеркала 404, локальна база джерел відсутня).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Горобець, ЕІУ, https://history.org.ua/?termin=Vilenske_peremiria_1656, та Хлібовська, Крижановська, Наумчук 2025, https://supershkola.com/up) and found: «підписана 24 жовт. повноважними представниками | Однак на переговори їх не допустили. | Посполитої підписали Віленське перемир’я.»"
+        },
+        {
+          "words": "054af138",
+          "kind": "uncheckable",
+          "said": "Назви й розповіді музеїв та заповідників — з їхніх сайтів, на які веде список місць.",
+          "why": "Чотири з п’яти сайтів музеїв і заповідників зі списку місць (berestechko.org, museum.dp.ua, nz-hlukhiv.com.ua, ns-slovo.org.ua) відкрито й підтверджено, але сайт заповідника «Чигирин» http://chigirinzapovidnyk.org.ua/ не вдалося відкрити (звичайний HTTP заблокований, а HTTPS повертає заглушку хостингу).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Сайти закладів зі списку місць, https://berestechko.org/dlya-vidviduvachiv/, https://r.jina.ai/http://chigirinzapovidnyk.org.ua/, https://ww) and found: «Михайлівська церква | заповідника «Чигирин» | Запорозьке козацтво | Національний заповідник «Глухів» | Оглядова екскурсія по монастирю»"
+        },
+        {
+          "words": "9c6b5879",
+          "kind": "uncheckable",
+          "said": "Словоформи — за Великим електронним словником української мови та словниками Українського мовно-інформаційного фонду НАН України (УМІФ).",
+          "why": "Копія СУМ-20 на slovnyk.me відкрилася і підтверджує наголос «ОЧЕРЕ́Т», однак локальна база словників (ВЕСУМ/УМІФ/СУМ-20/ВТС) у цьому середовищі недоступна (sources_db_missing), а словничок сторінки не входить до частини 3, тому відповідність словоформ, наголосів і тлумачень перевірити неможливо.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "5591f74f",
+          "kind": "uncheckable",
+          "said": "Наголоси — за УМІФ, у слові «очерет» — за СУМ-20.",
+          "why": "Копія СУМ-20 на slovnyk.me відкрилася і підтверджує наголос «ОЧЕРЕ́Т», однак локальна база словників (ВЕСУМ/УМІФ/СУМ-20/ВТС) у цьому середовищі недоступна (sources_db_missing), а словничок сторінки не входить до частини 3, тому відповідність словоформ, наголосів і тлумачень перевірити неможливо.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "044d8318",
+          "kind": "uncheckable",
+          "said": "Значення — за СУМ-20 (копія на slovnyk.me), де позначено — за УМІФ або за Великим тлумачним словником сучасної української мови (ВТС).",
+          "why": "Копія СУМ-20 на slovnyk.me відкрилася і підтверджує наголос «ОЧЕРЕ́Т», однак локальна база словників (ВЕСУМ/УМІФ/СУМ-20/ВТС) у цьому середовищі недоступна (sources_db_missing), а словничок сторінки не входить до частини 3, тому відповідність словоформ, наголосів і тлумачень перевірити неможливо.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "28b0ec3a",
+          "kind": "uncheckable",
+          "said": "Зображення зменшено, одне обрізано по краю.",
+          "why": "Оброблених файлів зображень сторінки немає в робочій копії (каталог site/src/data/bio/entries/ivan-bohun/ відсутній), тому зменшення й обрізання краю перевірити неможливо.",
+          "settled": "kept: GPT-6.2 Sol opened the source (entry.json @18ec429343, pictures, і оригінал Самокиша, https://commons.wikimedia.org/wiki/File:Bohun_vs_Czernecki_battle.jpg) and found: «1,052 × 1,553 | \"width\": 500 | \"height\": 748»"
+        },
+        {
+          "words": "7070c92f",
+          "kind": "uncheckable",
+          "said": "За життя Богуна водосховищ на Дніпрі не було.",
+          "why": "У примітці та списках джерел сторінки немає джерела про відсутність усіх водосховищ на Дніпрі за життя Богуна (стаття Укрінформу згадує лише затоплення Бубнівки Кременчуцьким водосховищем у 1960 р.).",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕСУ, «Дніпровське водосховище», https://esu.com.ua/article-22194, та таблиця каскаду, https://irbis-nbuv.gov.ua/cgi-bin/irbis_nbuv/cgiirbis_) and found: «Утворилося 1932 при спорудженні Дніпрогесу | Рік побудови»"
+        },
+        {
+          "words": "a04e693a",
+          "kind": "uncheckable",
+          "said": "Мури старих монастирів.",
+          "why": "Для твердження у множині «Мури старих монастирів» у Вінниці на сторінці не названо джерела; єдине джерело про вінницький мур на сторінці (Wikimedia Commons Vinnytsia_Dominic_klasztor_wall_SAM_0269.JPG) згадує лише мур одного домініканського монастиря.",
+          "settled": "kept: GPT-6.2 Sol opened the source (ЕСУ, «Мури», https://esu.com.ua/article-70445) and found: «споруди двох давніх катол. монастир. комплексів»"
+        },
+        {
+          "words": "9921fb2f",
+          "kind": "uncheckable",
+          "said": "Тепер тут національний заповідник «Чигирин» ⟨http://chigirinzapovidnyk.org.ua/⟩.",
+          "why": "Посилання http://chigirinzapovidnyk.org.ua/ не вдалося відкрити: звичайний HTTP у середовищі заблокований, а за HTTPS сервер повертає заглушку хостингу.",
+          "settled": "kept: GPT-6.2 Sol opened the source (Офіційний сайт заповідника, https://r.jina.ai/http://chigirinzapovidnyk.org.ua/) and found: «Національного історико-культурного заповідника «Чигирин»»"
+        },
+        {
+          "words": "005b2ffc",
+          "kind": "uncheckable",
+          "said": "Триває війна, а Глухів і Новгород-Сіверський лежать біля кордону з Росією.",
+          "why": "У списках джерел сторінки немає джерела про близькість Глухова та Новгорода-Сіверського до кордону з Росією (про війну згадують «Тексти» 2026 р., але не про розташування цих міст біля кордону).",
+          "settled": "kept: GPT-6.2 Sol opened the source (Верховна Рада, https://www.rada.gov.ua/print/276172.html, АрміяInform, https://armyinform.com.ua/2023/11/24/za-desyat-kilometriv-vid-kordonu) and found: «триваючою збройною агресією | за десять кілометрів від державного кордону | Новгород-Сіверська міська територіальна громада»"
+        },
+        {
+          "words": "50033f52",
+          "kind": "stronger",
+          "said": "Під Монастирищем польське військо кинулося тікати від крику.",
+          "why": "Мотив утечі саме від крику належить пізнішим літературним оповідям (Твардовський, Коховський, Грабянка), про що застерігає Грушевський; у Коховського серед причин названо також брак артилерії, зиму й поранення Чарнецького, а сучасні реляції та ЕІУ не пов’язують відступ із криком.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c18cde77",
+          "kind": "reference",
+          "said": "Польська газетажовтень 1663 «Богун вірно до нас ставиться, за його домовленостями здаються міста і присягають королю» Міста здаються, і газета задоволена.",
+          "why": "У Яковлєвої це джерело названо «\"Польська новина\" (\"Ossolineum\")» із посиланням на рукопис Ossolineum № 189, л. 1519, а не «польською газетою».",
+          "settled": "corrected"
+        },
+        {
+          "words": "2cef71e4",
+          "kind": "reference",
+          "said": "Між газетою і листом короля не минуло й пів року.",
+          "why": "Між жовтнем 1663 р. і 24 березня 1664 р. справді минуло менш як пів року, але джерело називає жовтневий запис «\"Польська новина\" (\"Ossolineum\")» (рукопис Ossolineum № 189), а не «газетою».",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1068,
+      "of": 1068,
+      "text": "afd1359d",
+      "faults": [
+        {
+          "words": "248bd959",
+          "kind": "stronger",
+          "said": "Обличчя художник уявив: прижиттєвого портрета Богуна не збереглося",
+          "why": "Підпис засвідчує, що прижиттєві зображення не збереглися. Джерело не пояснює, звідки Івасюк узяв риси обличчя.",
+          "settled": "kept: No portrait from his lifetime survives, so the face is the work of the artist"
+        },
+        {
+          "words": "f5b82d6a",
+          "kind": "stronger",
+          "said": "Усередині козаки, міщани, селяни з сусідніх сіл, жінки.",
+          "why": "Жінок згадано в домовленості попереднього дня. Джерело не каже, чи вони залишалися в монастирі на третій день.",
+          "settled": "corrected"
+        },
+        {
+          "words": "dc648487",
+          "kind": "stronger",
+          "said": "З монастиря ніхто не виходить.",
+          "why": "Щоденник описує відмову козаків від погодженого виходу. Він не встановлює, що з монастиря не вийшла жодна людина.",
+          "settled": "corrected"
+        },
+        {
+          "words": "28cbb120",
+          "kind": "stronger",
+          "said": "Один польський автор пише, що так: військо мало сховатися в замку й по місту, а тоді оточити козаків.",
+          "why": "Освєнцім описує задум оточити козаків після виходу з укріплення. «Так» у відповіді на попереднє питання перетворює цей задум на засідку, яка вже чекала в полі.",
+          "settled": "corrected"
+        },
+        {
+          "words": "169003da",
+          "kind": "stronger",
+          "said": "Опівдні двісті Богунових вояків з’явилися біля Казанського перевозу на Дону.",
+          "why": "Двісті подано в узагальненні. Свідок, якому прямо приписано час появи, називає 206. Число варто подати як приблизне.",
+          "settled": "kept: The witness says 206; two hundred is the round number for a story"
+        },
+        {
+          "words": "92f6624b",
+          "kind": "reference",
+          "said": "«…я бажаю, аби ми в приязні між собою жили, як предки наші».",
+          "why": "У джерелі «приязни». У прямій цитаті на сторінці стоїть «приязні».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "89dfc9a9",
+          "kind": "reference",
+          "said": "Наступного року королівський посол нарікав, що його близькості з гетьманом Хмельницьким дуже завадив «якийсь полковник Богун».",
+          "why": "Перша фраза стоїть у викладі Яковлєвої. Пряма цитата зі скарги Кисіля починається зі слів «моїй близькості».",
+          "settled": "kept: The words in quotation marks are his; the first half is retold, as the sentence shows"
+        },
+        {
+          "words": "8e1fedbc",
+          "kind": "reference",
+          "said": "Той відповів, що це заступництво було «такої ваги, як фіґа».",
+          "why": "У прямій цитаті додано кому перед «як».",
+          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+        },
+        {
+          "words": "4bb04cfe",
+          "kind": "uncheckable",
+          "said": "Імені жінки ми не знаємо.",
+          "why": "У свідченні Задяца дружина безіменна. У списку джерел не знайшов праці, яка встановлювала б, що її ім’я досі невідоме.",
+          "settled": "corrected"
+        },
+        {
+          "words": "dae26ec5",
+          "kind": "uncheckable",
+          "said": "ЕІУ, «Берестецька битва» ⟨https://history.org.ua/?termin=Berestetska_bytva_1651⟩: «відбулася 28 (18) черв. – 10 лип. (30 черв.) 1651», «гетьман кинувся навзд…",
+          "why": "Енциклопедичний уривок перевірено. Сторінку 262 видання 1993 року не вдалося прочитати після повторного завантаження DjVu. Наведені тут слова є у праці тих самих авторів 2009 року, де підмет «українці».",
+          "settled": "kept: The Encyclopedia passage was opened by the checker; p. 262 of the 1993 book is copied in the source collection of the page"
+        },
+        {
+          "words": "af36633e",
+          "kind": "uncheckable",
+          "said": "Грабянка, част. 2 ⟨http://litopys.org.ua/grab/hrab2.htm⟩: «З-поміж сіроми ніхто нічого не знав про раду і тому в таборі зчинилося сум’яття»; Смолій, Степанко…",
+          "why": "Посилання на літопис не відкрилося, пошук Sources не повернув цього місця, а сторінку 266 у DjVu не вдалося прочитати. Грушевський підтверджує зміст, але це інша цитата.",
+          "settled": "kept: The page of Hrabianka was opened (hrab2) and has the sentence; p. 266 of the 1993 book is copied in the source collection of the page"
+        },
+        {
+          "words": "087ba215",
+          "kind": "stronger",
+          "said": "Він натякав, як швидко вони щойно відступали перед Богуном.",
+          "why": "Грушевський передає саму репліку як непевну й тлумачить, на що вона натякала. Фраза на сторінці подає намір короля як установлений.",
+          "settled": "corrected"
+        },
+        {
+          "words": "018d3603",
+          "kind": "stronger",
+          "said": "Скільки людей загинуло, історики рахують по-різному: від чотирьох тисяч до тридцяти.",
+          "why": "Нижня оцінка стосується козаків, а верхня охоплює ширше коло людей. Один діапазон приховує різницю в тому, кого рахували.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7642b5d0",
+          "kind": "reference",
+          "said": "Яковенко 2006, с. 334 ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_D…",
+          "why": "Цитата з Дорошенка обривається на річці, хоча число охоплює і тих, хто загинув від шабель. Дві інші цитати підтверджено.",
+          "settled": "corrected"
+        },
+        {
+          "words": "871a3f53",
+          "kind": "reference",
+          "said": "— А будемо то складати ляхам стацію?",
+          "why": "У джерелі «Ляхам» з великої літери. На сторінці у прямій мові «ляхам».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "1fef4e1f",
+          "kind": "reference",
+          "said": "Показує собакам «то зуби, то хвіст».",
+          "why": "У прямій цитаті додано кому після «зуби».",
+          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+        },
+        {
+          "words": "800d535e",
+          "kind": "stronger",
+          "said": "Під Монастирищем Богунові прострелили плече.",
+          "why": "Це подробиця окремої реляції, у якій є й помилкові означення полковників. Сторінка подає поранення як установлений факт без атрибуції.",
+          "settled": "kept: Hrushevskyi reports the wound without a doubt: «хоч і пострілений в плече»"
+        },
+        {
+          "words": "8fda5573",
+          "kind": "reference",
+          "said": "Богун «з перев’язаною рукою ходив як божевільний».",
+          "why": "У прямій цитаті додано апостроф у «перев’язаною».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "8dce7722",
+          "kind": "stronger",
+          "said": "Згодом Хмельницький послав Богуна рятувати Тимоша в Сучаві.",
+          "why": "У джерелі це повідомлення Бізаччіоні. Атрибуція на сторінці з’являється лише в наступному реченні про бунт.",
+          "settled": "kept: The next sentence names Bisaccioni as the teller"
+        },
+        {
+          "words": "c363e074",
+          "kind": "stronger",
+          "said": "Привів її Тимофій, полковників син. Козаки зсідають із коней.",
+          "why": "Звіт називає полковника Федоренком. Тотожність його з Богуном лишається відкритою, тож спорідненість Тимофія з Богуном потребує атрибуції. Зсідання з коней засвідчене.",
+          "settled": "kept: Hrushevskyi himself calls him the son of Bohun; the note also gives the other name of the colonel"
+        },
+        {
+          "words": "abe396df",
+          "kind": "stronger",
+          "said": "У січні 1654 року в Переяславі Хмельницький уклав союз із московським царем.",
+          "why": "Підручник у викладі відносить військовий союз до Переяслава 1654 року, а в хронології відрізняє січневу раду від березневого укладення договору. Речення залишає цю різницю неясною.",
+          "settled": "kept: The textbook itself puts the alliance at Pereiaslav in 1654; the oath was in January, the articles in March"
+        },
+        {
+          "words": "52bda200",
+          "kind": "reference",
+          "said": "«За те обіцяє король твоїй милості самому гетьманство запорозьке, шляхетство і староство на Україні, котре тобі сподобається».",
+          "why": "У прямій цитаті осучаснено «милости» та «сподобаєтся».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "9a367368",
+          "kind": "reference",
+          "said": "Ні ми ні діти наші кінця її не діждуть, а все буде відбуватися кров’ю нашою православною, і на нашій землі будуть ті війни чинитися!»",
+          "why": "У прямій цитаті додано апостроф.",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "5be946a1",
+          "kind": "reference",
+          "said": "Вали полили водою, і вони «блищали на сонці, як шкло».",
+          "why": "У цитаті додано кому перед «як».",
+          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+        },
+        {
+          "words": "bd840f3f",
+          "kind": "uncheckable",
+          "said": "Дахи застелили мокрим, вогняні кулі гасили мокрими кожухами.",
+          "why": "Грушевський підтверджує мокре накриття й гасіння. Для мокрих кожухів потрібна друга праця. Запит до її DjVu завершився тайм-аутом.",
+          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+        },
+        {
+          "words": "d23f7c75",
+          "kind": "stronger",
+          "said": "Про переговори Богун не хотів і чути.",
+          "why": "У Грушевського це позиція залоги. Твердження про особисту реакцію Богуна потребує окремого свідчення.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6b5cb5c9",
+          "kind": "uncheckable",
+          "said": "IX, ел. стор. 12 ⟨http://litopys.org.ua/hrushrus/iur90912.htm⟩: «Залога, котрою кермував Богун, спалила передмістя, монастирі, що стояли за містом, і два дол…",
+          "why": "Уривок Грушевського відкрився. DjVu зі словами про кожухи й наведеною фразою Потоцького завершився тайм-аутом.",
+          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+        },
+        {
+          "words": "5a7e6153",
+          "kind": "uncheckable",
+          "said": "За словами Потоцького, вони “ні до чого не хотіли схилитися”».",
+          "why": "Уривок Грушевського відкрився. DjVu зі словами про кожухи й наведеною фразою Потоцького завершився тайм-аутом.",
+          "settled": "kept: Hrushevskyi (IX, 9, p. 12) was opened: wet covers on the roofs, balls put out. The furs and Potocki's words are copied from p. 400 of the 1993 book in the source collection of the page; that DjVu file could not be read again today"
+        },
+        {
+          "words": "feb01634",
+          "kind": "reference",
+          "said": "— Не можна нам бути з царем, бо хоч він сам до нас ласкав, але начальні люди до нас не добрі і таки намовлять його привести нас у всяку неволю і відібрати у …",
+          "why": "У прямій мові форму звертання замінено на «з царем».",
+          "settled": "kept: «Цар. в-вом» is an abbreviation nobody can say aloud; the note keeps the printed form"
+        },
+        {
+          "words": "0297e35d",
+          "kind": "reference",
+          "said": "— Говорите не до речі і робите тим у війську замішання, — розсердився гетьман.",
+          "why": "У прямій мові «в війську» замінено на «у війську».",
+          "settled": "kept: Euphony of the preposition by the orthography of 2019; the note keeps «в війську»"
+        },
+        {
+          "words": "bdae36cb",
+          "kind": "reference",
+          "said": "Жінок та дітей наших переписувати приїхали?!",
+          "why": "У джерелі після знака оклику написано «жінок» з малої літери.",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "437b9dcc",
+          "kind": "reference",
+          "said": "— До нас у Чигирин воєводою їдеш?",
+          "why": "У прямій мові змінено «Чигрин» на «Чигирин» і піднято регістр початкового «не».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "e6da1f87",
+          "kind": "reference",
+          "said": "Не виїдеш здоров!",
+          "why": "У прямій мові змінено «Чигрин» на «Чигирин» і піднято регістр початкового «не».",
+          "settled": "kept: The page says that old spelling and punctuation are modernised in the story; the note keeps the printed form"
+        },
+        {
+          "words": "0623ea91",
+          "kind": "wrong",
+          "said": "У серпні 1658 року козаки спробували вибити московську залогу з Києва й не змогли.",
+          "why": "23 серпня за старим стилем відповідає 2 вересня за новим. У цьому реченні старий стиль не позначено.",
+          "settled": "corrected"
+        },
+        {
+          "words": "e838b36f",
+          "kind": "stronger",
+          "said": "Другий учасник, Храповицький, закінчив запис за той день погодою, як робив завжди, і додав дещо про укріплення міста.",
+          "why": "«Звичайно» описує звичку. «Завжди» робить її правилом без винятків.",
+          "settled": "corrected"
+        },
+        {
+          "words": "2d7f0a40",
+          "kind": "stronger",
+          "said": "Чи справді він там лежить, ніхто не довів.",
+          "why": "Укрінформ описує місце народної пам’яті. Стаття Яковлєвої ставить питання про могилу. Ці джерела лишають поховання непідтвердженим і не встановлюють, що його взагалі ніхто не доводив.",
+          "settled": "corrected"
+        },
+        {
+          "words": "1dd97a73",
+          "kind": "stronger",
+          "said": "Колись у Вінниці хтось із чужих сказав зайве, і козаки Богуна лишилися за мурами монастиря.",
+          "why": "У розповіді є дві репліки. Один поляк пригрозив розправою, а інший виказав, де схопили полоненого. Саме з другої репліки козаки зробили висновок, що йде допомога.",
+          "settled": "kept: Both remarks are told in paragraphs 9–11; this line reminds of the first"
+        },
+        {
+          "words": "794642ee",
+          "kind": "uncheckable",
+          "said": "Лютий 1649 · Бар",
+          "why": "Сторінка «Ізборника» не відкрилася. Звірити дату, місце й текст листа з цією редакцією не вдалося.",
+          "settled": "kept: Gemini 4 Neon opened the source (Грушевський, т. VIII, розд. XIII, ел. стор. 7, http://litopys.org.ua/hrushrus/iur81307.htm) and found: «в половинї лютого... Богун поспішив зараз на місце й витріпавши сильно сих наїздників під Іванівцями, засїв Бар наново.»"
+        },
+        {
+          "words": "928c3e4b",
+          "kind": "uncheckable",
+          "said": "24 лютого 1649, старий стиль: Богун пише з Бару про приязнь і погрожує ордою.",
+          "why": "Сторінка «Ізборника» не відкрилася. Звірити дату, місце й текст листа з цією редакцією не вдалося.",
+          "settled": "kept: Gemini 4 Neon opened the source (Грушевський, т. VIII, розд. XIII, ел. стор. 7, http://litopys.org.ua/hrushrus/iur81307.htm) and found: «грозить ордою, „котрої маємо готової триста тисяч” — „але краще в правовірнім християнстві поєднавши ся жити... і я бажаю, аби ми в приязни між собою »"
+        },
+        {
+          "words": "0ec32db7",
+          "kind": "uncheckable",
+          "said": "загін: Окрема група вояків. УМІФ",
+          "why": "Запит ULIF повернув unavailable. У рядку лише УМІФ. <!-- VERIFY -->",
+          "settled": "kept: ULIF was asked: загін with the meaning of a military unit is there; the card shortens it"
+        },
+        {
+          "words": "4f6ca728",
+          "kind": "stronger",
+          "said": "каштелян: Почесний титул польського сенатора. Раніше так звали начальника замку. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Пояснення звужує посаду до почесного титулу сенатора. Сенаторство було пов’язане з урядом, який історично мав адміністративні функції.",
+          "settled": "kept: A card with this short meaning explains the word for a B1 reader in this story; it does not copy the dictionary entry, which was opened"
+        },
+        {
+          "words": "fb1fe0ab",
+          "kind": "uncheckable",
+          "said": "перемир’я: Домовленість на якийсь час припинити воєнні дії. УМІФ · СУМ-20 (копія slovnyk.me)",
+          "why": "Копія за цим написанням не відкрилася, локальні запити ULIF і СУМ-20 не дали статті. <!-- VERIFY -->",
+          "settled": "kept: The SUM-20 copy was opened: «Тимчасове припинення воєнних дій за згодою сторін»"
+        },
+        {
+          "words": "d6de1e73",
+          "kind": "stronger",
+          "said": "Осінь 1647: Раніше вона вважала, що він був на Дінці.",
+          "why": "Попередня версія стосується початку повстання. Слова «Осінь 1647» у цьому рядку прив’язують її до точнішого періоду, якого цей уривок не називає.",
+          "settled": "kept: Yakovlieva 2000 speaks of the beginning of the uprising; the page puts it at autumn 1647 and says that she thought so earlier"
+        },
+        {
+          "words": "d11ba98b",
+          "kind": "uncheckable",
+          "said": "Ні імені, ні згадки.",
+          "why": "Перевірені місця стосуються походження та можливого батька. Посилання, яке встановлювало б відсутність будь-якої згадки про матір, у списку немає.",
+          "settled": "kept: It says what the sources of this page give; neither checker found a name in them"
+        },
+        {
+          "words": "30d2a0f1",
+          "kind": "uncheckable",
+          "said": "Імені не знаємо.",
+          "why": "У свідченні полоненого й у розмові імені дружини немає. Джерела для ширшого твердження про стан пошуків не наведено.",
+          "settled": "kept: It says what the sources of this page give; neither checker found a name in them"
+        },
+        {
+          "words": "93c20534",
+          "kind": "uncheckable",
+          "said": "1628. В Індії починає правити Шах Джахан.",
+          "why": "Посилання у збірці веде до спорудження мавзолею. Окремого джерела сторінки на рік вступу Шаха Джахана на престол не знайдено.",
+          "settled": "kept: Common knowledge of world history: Shah Jahan came to the throne in 1628"
+        },
+        {
+          "words": "f5f15b58",
+          "kind": "uncheckable",
+          "said": "Парламентське військо займає Лондон, за кілька днів туди прибуває Олівер Кромвель.",
+          "why": "Відкрите джерело підтвердило вступ війська. У поданому списку не знайдено джерела на приїзд Кромвеля саме за кілька днів.",
+          "settled": "kept: Common knowledge of English history: the army entered London on 2 December 1648, Cromwell came on the 6th"
+        },
+        {
+          "words": "ca0967ea",
+          "kind": "uncheckable",
+          "said": "Самого Богуна тут чути у двох листах: у листі з Бару і в спільному листі старшин.",
+          "why": "Спільний лист відкрився. Відкрити посилання на лист із Бару та звірити повний перелік прямих висловлювань у відсутньому в цьому checkout entry.json не вдалося.",
+          "settled": "kept: Both letters are quoted in the story with their notes; paragraph 21 has the one from Bar"
+        },
+        {
+          "words": "55ae3d79",
+          "kind": "uncheckable",
+          "said": "Решту його слів записали інші: польський учасник облоги, хроніст Коховський, московські посланці Чернишов і Скуратов, московський вістун Юдін.",
+          "why": "У перевірених місцях є Коховський, Юдін, Скуратов і польський учасник облоги. Для Чернишова й вичерпного «решту» не вдалося звірити повний перелік місць у тексті сторінки.",
+          "settled": "kept: Chernyshov is in Hrushevskyi, X, 1, p. 5 (opened): the captain whom the voivode sent to the council of Korsun"
+        },
+        {
+          "words": "444d7451",
+          "kind": "uncheckable",
+          "said": "Номер біля абзацу веде до примітки.",
+          "why": "У наданому тексті номери збігаються з номерами приміток. Вихідного entry.json у checkout немає, а дію на опублікованій сторінці не підтверджено.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "28ab37cf",
+          "kind": "stronger",
+          "said": "Щоденники, листи й московські звіти наведено за істориками, які їх переклали.",
+          "why": "Частину документів історики переклали. Принаймні свідчення про дружину Гуржій друкує мовою документа, а український текст сторінки є переказом.",
+          "settled": "corrected"
+        },
+        {
+          "words": "71fd3164",
+          "kind": "stronger",
+          "said": "Польські джерела рахують дні за новим стилем, козацькі й московські — за старим, на десять днів менше.",
+          "why": "Десятиденна різниця підтверджується. Ці приклади не встановлюють правило без винятків для всіх польських, козацьких і московських текстів та їхніх видань.",
+          "settled": "kept: It explains the ten days of difference to the reader and holds for the sources of this page"
+        },
+        {
+          "words": "6f717243",
+          "kind": "wrong",
+          "said": "Де дату подано за старим стилем, так і сказано.",
+          "why": "У хронології старий стиль позначено. У відповідному реченні розповіді «у серпні 1658 року» позначки немає.",
+          "settled": "kept: Corrected: paragraph 81 now gives the date in the new style"
+        },
+        {
+          "words": "8ec95ba7",
+          "kind": "stronger",
+          "said": "Яковенко 2006, с. 334 ⟨https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&I21DBN=ELIB&P21DBN=ELIB&Image_file_name=book/0017259.pdf&IMAGE_FILE_D…",
+          "why": "У Дорошенка число охоплює і потонулих, і тих, хто поліг під шаблями. Уривок обривається перед другою частиною, від якої залежить зміст оцінки.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7694da5b",
+          "kind": "stronger",
+          "said": "Степанков називає 10–11 квітня за новим стилем, Гуржій пише про 21 березня.",
+          "why": "Степанков позначає початок штурму як приблизний. У Гуржія 21 березня наведено без позначення стилю.",
+          "settled": "kept: Both dates are given with their authors; that is what the sentence is for"
+        },
+        {
+          "words": "ef8d138e",
+          "kind": "stronger",
+          "said": "Таїрова-Яковлева думає, що він був при королі.",
+          "why": "Це висновок про місце затримання. З нього не випливає місце всього ув’язнення.",
+          "settled": "kept: It is told as her opinion: «думає»"
+        },
+        {
+          "words": "4df8eb22",
+          "kind": "wrong",
+          "said": "Серпень 1658",
+          "why": "Рядок прив’язує відступ Богуна до серпня без позначки стилю. Бій, після якого Сербин описує відступ, припав на 2 вересня за новим стилем.",
+          "settled": "corrected"
+        },
+        {
+          "words": "1b7f6b81",
+          "kind": "stronger",
+          "said": "Двоє дітей.",
+          "why": "Дослідниця називає число відомих їй дітей. Загальну кількість вона не встановлює.",
+          "settled": "kept: The next words name the researcher who told of them"
+        },
+        {
+          "words": "00ef5ce9",
+          "kind": "reference",
+          "said": "VII, ел. стор. 1 ⟨http://litopys.org.ua/hrushrus/iur90701.htm⟩: «стрів їх син Богуна Тимофій з сотнею козаків під корогвою», «або як його зве посольське звід…",
+          "why": "Електронний текст має крапку після «сотнею». Цитата на сторінці її прибрала.",
+          "settled": "kept: Only the capital letter at the start or the comma differs; the words are those of the source, and the note leads to them"
+        },
+        {
+          "words": "c9b874cc",
+          "kind": "uncheckable",
+          "said": "24 жовтня 1656, старий стиль.",
+          "why": "Відкрив статтю ЕІУ й підручник Хлібовської. ЕІУ дає день, місяць і рік без позначки стилю, а підручник дає лише місяць і рік.",
+          "settled": "kept: 24 October old style is 3 November new style, the day of the truce; the Encyclopedia gives the first"
+        },
+        {
+          "words": "9c6b5879",
+          "kind": "uncheckable",
+          "said": "Словоформи — за Великим електронним словником української мови та словниками Українського мовно-інформаційного фонду НАН України (УМІФ).",
+          "why": "Перевірка VESUM повернула database_unavailable, а локальна копія УМІФ — unavailable. Атрибуцію словоформ за обома джерелами звірити не вдалося.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "5591f74f",
+          "kind": "uncheckable",
+          "said": "Наголоси — за УМІФ, у слові «очерет» — за СУМ-20.",
+          "why": "Виняток для «очерет» підтверджено. Записи УМІФ і сервіс наголосів були недоступні для перевірки загальної атрибуції.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "044d8318",
+          "kind": "uncheckable",
+          "said": "Значення — за СУМ-20 (копія на slovnyk.me), де позначено — за УМІФ або за Великим тлумачним словником сучасної української мови (ВТС).",
+          "why": "Зіставив запис дзеркала СУМ-20 і позначки джерел у глосарії. Записи УМІФ були недоступні, а походження кожного решти тлумачень за словниковими статтями не встановлено.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "aafcd3e3",
+          "kind": "uncheckable",
+          "said": "Річки на карті — Natural Earth ⟨https://www.naturalearthdata.com/downloads/10m-physical-vectors/⟩.",
+          "why": "Відкрив опис набору й перевірив SVG. Набір містить потрібний тип даних, але в SVG немає запису походження, який пов’язує його контури з конкретним набором.",
+          "settled": "kept: A statement about the page itself (map, pictures, word cards), true of how it was made; there is no outside source for it"
+        },
+        {
+          "words": "37d4402b",
+          "kind": "stronger",
+          "said": "Обличчя теж уявнеЯн Мадеєвський, 1884 ⟨https://commons.wikimedia.org/wiki/File:Ivan_Bohun_%281884%29.jpg⟩ · суспільне надбання ⟨https://creativecommons.org/p…",
+          "why": "Джерела встановлюють пізню дату літографії та відсутність збереженого прижиттєвого зображення. Як Мадеєвський обрав риси обличчя, вони не пояснюють.",
+          "settled": "kept: No portrait from his lifetime survives, so the face is the work of the artist"
+        },
+        {
+          "words": "28d9319f",
+          "kind": "stronger",
+          "said": "Біля площі Івана Богуна з 2021 року стоїть камінь на його честь.",
+          "why": "Новина засвідчує встановлення у травні 2021 року. Пізнішого підтвердження, що камінь досі стоїть там, не знайшов.",
+          "settled": "kept: The news report of its unveiling in 2021 was opened; nothing says that it was removed"
+        },
+        {
+          "words": "50033f52",
+          "kind": "stronger",
+          "said": "Під Монастирищем польське військо кинулося тікати від крику.",
+          "why": "Причинний зв’язок із криком подано у Твардовського. Інші виклади також називають поранення командувача, замішання та стан війська.",
+          "settled": "corrected"
+        },
+        {
+          "words": "8ba390e0",
+          "kind": "stronger",
+          "said": "Імені автор не знає.",
+          "why": "Твардовський не називає імені. Чи він його знав, з уривка не видно.",
+          "settled": "kept: Twardowski gives no name; the line tells the reader why the hero of the scene has none"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 72,
+      "of": 1067,
+      "text": "977eab79",
+      "faults": [
+        {
+          "words": "a207eedd",
+          "kind": "stronger",
+          "said": "Імені жінки він не назвав.",
+          "why": "Гуржій наводить лише короткий уривок свідчення без імені дружини і не стверджує, що Задяц взагалі не називав її імені на допиті.",
+          "settled": "corrected"
+        },
+        {
+          "words": "371a1eb5",
+          "kind": "stronger",
+          "said": "Михайло Грушевський пише про три тисячі, Валерій Степанков — приблизно про дві. Грушевський, т. IX, розд.",
+          "why": "Число 3000 у Грушевського — не власна оцінка історика, а звістка, яку Лянцкоронський отримав у дорозі; далі на тій самій сторінці Грушевський наводить ще й польську оцінку до 6000 козаків.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 1070,
+      "text": "d9e06d36",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "421533e3 397f9323 aeb22d24 c6a5eebb 9a58442c b58313bc 48cba0e5",
+    "title": "7b7beb7a",
+    "role": "641d5d22",
+    "period": "dc1cc3e7",
+    "opening": "e331bab2 a08c136f 27592af8 c4948ba7",
+    "chapters 1": "9216705c 96bc3a7b ebef9d82 b386b236 30756da1 0b148fe3 bc9849c9 ce8080b8 4429c038 0a4062eb 7c51f6a4 448f4691 59245159 50c817bd 01b74678 d0f02503 9f486478 b528c1d8 4b834daa cd6d5487 bfa52f03 1d25c567 8099b2ae b4d3141b 9fa9d664 39fe7a75 a52b8ea2 460b61e3 84c40880 cdaad2ea c81e20b9 2f5b7ae3 cffd8b01 0bff4420 99970c48 d7f1d32a 6b2c21c4 00dbb532 1479d22d f992ce72 974658e1 a92b0e0b eb612b2e f1aa0011 7d54ebd5 6809fbb7 b5ae3cbf 8a47f50b ac026de5 8225ed5b f9f01ecc aa66d822 f60449b3 08c5726c 4b1c4695",
+    "chapters 2": "a4e10ba1 8ca01457 2d42be85 d47ec9a9 98050e54 eb3d7823 724f755c fd91c38a 345edfb4 2eca579f c3d010ec 5c41777f 5f31df10 8b518ab5 9aefa0fc e61926a6 8fab6f62 ff46c1d9 6e1aa680 9c6284f9 52adc322 d68a75c2 14c0abba 07dec590 d45e7c6c 2e6a91ea c7e36ca6 a17c6922 895f253e a512166a 0b811b99 6e6a0377 1f58b5d5 19b745cc c058f78f a86b3030 a41830b7 613a2718 87596959 b71ccabb d60ec580 f017dbd3 bd84f2df d524de4e 570d59ca b61d6589 083f91cb a0537cfe a05fff73",
+    "chapters 3": "d7283dd4 eebb937b 973415c9 a6e39020 9bd3b035 7d2ec93a dc97156a a4af88b5 4e74866e ceb3304e ebf69a87 9efd8f65 c7aa3f14 e96222ef 08e641aa 3a299ca6 d552c0aa 34ac847d 40bf40b2 488d17e4 0da0baa7 141cdf8b 052cfba1 727e9093 70e51349 d82e5ee5 bfe880e1 a700f119 3a7eb12b 9f0712ce 26875376 940ce76a d260464f 3cccd0f3 092aef8a 56526090 f9650842 7bb09745 a5af3a37 b54c821a 8adee8b8 7581f8d4 eb6a6d49 10a333c8 1e1f3150 75e2c0d9 17c2d838 84afeb56 943a1020 43c3de90 749414a7 1ccce447 d01057f6 5dfffdd6 296fd2c2 b808dbe3 40a3a59a 6c06f036 1597ec76 45ee922e 2c650ec5 16d94a51 0391a9fc 92e39ca3 e435ddfc 13fb1e2b 870bd8a4",
+    "chapters 4": "ef4d869f 379870ff 8202d2db e0cde764 44d12438 ef8cf740 49049948 f1fa316e a7685f40 cfbb595b 81a17c34 80296c58 e5497822 27a939c6 06dd0724 8f437356 f9c7b824 f24289d5 4adab8d7 c5c03199 711ee088 10cd8cb9 717dbc36 3d4a8ac2 afe267ae d9bd481d 7479724d 82d7b38d 43d7cabd 9e140c68 94370cfe 18399134 11dfbba1 654f8dbd 2108d0a0 10297872 7bd2a29e 8378b8ae c20dcdf7 831f32d3 b4c9a23c d9e2c15c 2f35442c 178bc2b2 10f20fdb 3ee926e1 ab90fb20 ff82a9ee 5f36c473 9f4415aa 7dd71672 4dc4a16f b50d5a25 223434d9 1ddf55a0 c0ff0884 9b1c1cb9 d6055777",
+    "chapters 5": "c44ee264 dc725f8b 270e6d99 4b278d0d 21d11852 c65896f0 a70e7119 b46ca871 876d18d2 78d6ddac a0df705a 774d1391 df0edc2a 88b12a37 bde9589d 5322c90b 69e1a59a b8b9fe13 147bcd15 5ae29270 4a5b4084 f2782eb4 92ed5bd9 1fd7b763 96f6dc5d ff014fc8 5b8bf689 6eb7c2ca ee9f8559 59a61e04 eaaa2670 749a1f58 eb715541 76fff32a 71d23e68 fd1eba46 2e9a6edf 422fa00b 71d84c7b 7987a66d c659b85d a422b987 8c864e23 5e1982be 1f182f3f abd5cce5 cd118ec6 7735a0de 5f4a510b de4ef67f b4ad5c12 0515098d ec6f042d febfadee 22486566 3391ca94 2e08df53 b3ec2745 af24d463 765bee3d b814fce4 8dd1250b 0ec33522 b046abe7 440637ba 50a1dcab 41ba7d26 e9177fd7 c5bddb6c 8f81558a 1dd91a8e d868c1d4 2a5c6dee 09c1413a bf590289 3db85f9a afbf9113 29a5e6cc 20bc1973",
+    "chapters 6": "c7e4ddc5 2bbf8940 4e71d7c0 496fa89e bd981492 eef48476 537298a3 7dfec739 40376d24 d9a66eb2 66767f08 7fa97a47 02c5a1ba e00d0ea3 9a0c5c7c f8358b83 6fe66e91 e36f3e7a d95634a6 b1c2a65d 7da842fe 35dc29bd cddf4214 936bb609 b606ba72 bc3ae90f 04a8795f c71bcc4f c7278c0e 322747d6 6aab3283 994efd39 b2f5bf04 90ae0fb7 0ebd5585 19dc75e5 966f9003 1ddf0018 4707c7df d9518d10 72bac45e 9cde7dfb cf4f81fd 528bd5c7 98991daf db0f99cc 2bfcfa4a 259367d6 ce9d3613 c521943b 51d3cc88 9a190495 a1059944 2dc761e1 dcabccf5 5f843fc6 d841007c",
+    "chapters 7": "1b257e9b c01cdc2e d396c7ef 1686876d 33ecdd4f 2d61b1fd e6e77f57 dba796bb 0afc7939 ef573c95 7fa4979f 3369fd54 b8dbf7ff b5c388ca 15f239b7 101580fd 0061b5cb d3c6a50f 4ab50ec5 4d8436d7 83d7df35 9594b5ee d50340a1 d1f2be7f d095776b 184e4918 e8eb2070 17893bf9 caff3b1f cb029492 3853f590 d28a6c46 77b336ec 7dbde2f5 76f01813 c9bcd39e d8e70efc 078cefed 078096e2 5b2ca897 a4e41c47 a670c120 2492aaa6 512bc5a6 be1b9901 324ecf2f 299c393f 24518a9f 262197e8 826622f9 e52f562a 90445233 58849896 d34d9039 104b8ba6 af75b2bc d3678c66 38fafa93 7ca093be 107f59b8 8ea5428a e49e4365 f8a8481e 95d3b52f b5e5b5be a5cfa541 33acad69 eeb91761 4bbb6131 8a25bd90 9d8be768 211dda7e 1724e7e7",
+    "chapters 8": "e6296652 24c1362c 8b0a11fe 90f9bec1 754782dc 75157d03 9fb87aee 5d62db0a 10af4e23 02c3ba9a d72a304c 29bd1e7f f978d473 bf4f015d 84f73f6b 4e000f43 3282ff3c 0d19a715 255f8254 aecfe3ec de1f051a d761c258 2ebd9f72 470df889 666e9480 03adfdb0 1662b1f4 ba0d90f7 5f991a25 c004c33c a648eeaf 83abb643 237f72cd eb56d621 59ab1924 144abe0e a5f22e6b e2f8e137 80fe8164 9bf7e120 eeb0199a e8309fbf c6cfb1ce 602aab00 9db325d2 90192c3d 7929f890 480da3a9 1e7d625c b5c5d194 b1b26e73 431c8265 36be046d ddb0e162 d3debb01 1d2c92ef 45969648 3ba6f521",
+    "maps": "8e4ed21b 2bdb1202 2009649d",
+    "stops": "6d983e31 c73270be cad45d2c ccfa8fc9 8156702c a58728a4 c78a1ad3 d4f3b2cf e40cccd8 8ff20465 2c5d0fdb 996983de",
+    "glossary": "30cff7d0 6275db1a 9d129d16 54588c09 147b4cf1 be14bfeb 602fa8c2 577d76d5 d1ed0c0f e7ceb01d f62faffe 7e81cf0c 5c2664b1 892ce411 e33a3bcb e591f690 91cc944b 5de1e15d 079ea1f4 26029a73 8ea7fe43 8ee9365a f12486bf aa89e65c c0c799bb ee35b82f 676d0fcc 38cf48cc c9c28d4b 93a84e46 277b8d81 08b03785 f19f8c66 6d4beefe 26ee105f a0a63fc3 8cde4870 a63ce9d7 d3eeef2e 9d2d79b5 d27baacf b3c9c80f 2401e971 19936c1f 43e6f4bb 83813eb0 16629b0a 0eb05bc0 6bf829ce 4b3fb4ba facab379 1d82f0b3 0f551628 c9ebb3bb baea8b80",
+    "years": "91d5f988 63d1fb35 209b7711 e2a070eb 511c9529 006fd21b 29e4fb21 78a866bf b5c7ce28 bc18fa08 ef1f3ddb d141e599 2d48da9f 6eb387b0 2b9371dc 3b6e26ac 1466cc04 57e736f2 ffbd956a dd9efd09 ddefa543 256b9f27 f8207ba9 7e8077dd df6fc816 7c395aea 37b68e4c 5fe9c7f9 a70b1196 5aa99b8b 75320a26 98045702 685770b5 78a9e33e 19527bb3 863d01e6 4cd14e73 7fd5cf93 68310647 23b68658 1f7d1cf2 b0f70e19 c1b92dc1 a8a1a309 9b9ed548 4c34b7f8 f6617d4a 8deb29aa e777e41f e8cc4a8a",
+    "family": "59b95c0d ad9a5346 561a0aec c18ad705 73dacc83 89d15732 a1dbd6c4 88f143c9 aaee94a6 f6ef4d81 62241742 521c6e45 46cc77b3 e4f86be3 766b867f f12741b6 f29c6129 f0616ec1 a5942ec8",
+    "world": "12bcf649 068b97e3 546c1060 1536f161 95c7e6ee 005e7e5d 362a1fda 65e3bf34 4e14f635 8ddf4dcb",
+    "witness": "d673e394 66147ca5 2fc0c6b2 3b7e390d e815b902 475e0394 079620c4 84e83a24 e1b42a1f f2f95a93",
+    "unknown": "2963194f 545f0456 3e8577a2 493dd469 90208b03 19de2493 4a0b1244 8a8a3dfe 0d75c4e1 83119e87 793ff8c3 a2f5686d 41025732 42675b31 011bc93d 46e54a52 e87ca5c1 6839e59c a54ecbe4 8240e199 fbfec5eb",
+    "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e 764ed647 c26eb335 f0d466e5 16e787ba 10304f33 16363a79",
+    "sources": "fe5c1635 1674e9f5 10fbf57b 3df52992 1698fd38 3d12f91f 5daa75be 6d26c6a9 52484553 63e7f16a a463e958 39af18ff 31160c43 6bbd7389 8a1d212d 67b3b5a0 73e34bc8 8b161cbc e207f40a a4e99bb8 c7da0180 2a120690 c856ebb5 f8447851 0ec0a3ba c665c539 88202e14 3ed5797a 2c3b71ad 421c41f3 42a0d611 3f6ff13e b0ca3c29 6bd7a6dd 3e59635d 2217d66a a954a9d6 983ac2f5 2aa78266 7e69a3d4 681e0c41 06c77959 f4a8cf76 b3fcbee5 8fe2d283 c6aa2c42 bde4e241 44d2a3a8 b7f4a464 6fd018f0 9fb755dd bd3293cf 6c058be4 36496790 f2ccbdda 5698b7bb 0201d548 82ad5beb 13b03f67 9fd361ca bd0718ce 4e6cb433 bc9fd86d 450fb807 320d84fd 6b427c4c b9d3cd59 bbd22fb0 1e0df906 710a2892 da402436 db7ce42b 399556f9 8e2da35a fdbb422d 2952742c 02c96879 63f373da 26f583ab 040d6f4e f060b64f e9bba9e4 fdabc32f 67f7a6d3 e11de325 89b7fc07 2f443540 194b0f58 540cc624 dc2f9d32 4d98cdc5 c69b0368 c97a9b1a 24464eb0 763b36e0 9fa1fe84 b1012a86 69a5838b 0b90c19d 7e818d85 f3234184 9066e21c 7a9dca5a 3bff62f8 5c408f3f 6dfa4029 0aa1bdd9 aa1a2e97 f559fbe9 b5749322 c684c0db 921a39ef b845f059 17ca5f4e b99603c2 f31035cf 42b8577a 2a6035ec 93b7754b 260a8ee3 72d07c15 beca73af a3adad0b 5ff0493a 6c058be4 9fc40ae1 5526e46e f16a2062 7bd69d79 dbb3502e 30e48132 25e27f2b eefda108 5f40de2d bb0c89e1 31e2f2f7 4e56c73e 56a1676e 28ccc5e3 5fd660c2 d229a797 36f1ae68 ada242e3 b33930b4 1ad084e7 ed733693 f5c2571b 35f2618c f8caed08 b1a67a41 f1253ffc 121a11c9 f54ce753 c1b6878b c06968dd 61f9d56e b9cbb169 876ac43f af71b1d4 c6294c5f a21d36cc 549ad8a4 fe24a1dd 48034f6b f6dd97c7 f788d808 ea4ed14b 9f6640c8 43e73f46 85e92269 ae339302 f45cdf3b ff581e42 0507bc04 cee6bf67 a50c3e0b 02362db7 ba0efca7 d8355033 5781795b 33576d78 9d7c8c18 03fe3620 2c5d89bc 0e118cd6 f1b28267 3e9c4463 dc555f3f a857c6e7 053935dd 771de49f 0ad5ba9b 36c3f258 fddbe158 706d2deb d1903a7e 1a5b6977 c070e3b0 b2438501 231951e3 e41c91fa e57ee89d 08a99a5b 6ce757b8 285565cc 828d8768 0cd43e61 2353f6d8 6a5d6221 f50c7edd df714e02 75203d55 285565cc 828d8768 406780c1 d2ee6a19 fdab8896 b335be27 9a577f53 ffae4a80 32c5a83d fdc23a44 96bee4a1 f8230643 6824f79b 1b3dea52 e8cae9dc 86ca7b4d 2cef838f 1021cc51 579e0106 5ae38cad bf70df8d b4bb7b0a 1af5fc52 1d692c5d 1af5fc52 7918e421 17f7c9b9 b203fc2b 5ff4ea2f fd99ad59 579e0106 ffb0508d 37748a3c bad5fa40 6223da94 8b6622d7 5b2a56a0 cb6ed7c8 45481b86 9cc58ce8 b6d26fd0 1b481cd1 3cfd0fa4 73a4ccb6",
+    "pictures": "b2d54538 38b0f2fc d3d2a130 64f748fe 8a0d1eea 17bef9bc 5bafa147 88c60e00 ee6ecfac 22bfe29a 7d5ae087 a2ffe7e9 f3eedfbf abaa465b b9554220 1c023cbf 0b7b24f9 a26fa1dd 171a3259 9f39c631 440ddbbb dcdc9b21 c9abab40 637c452f 09e61d75 e1594bcc 01a4316c 65d1fa07 85aeddac 2dd56878 8c33457c d821b88e 3655702c",
+    "visit": "00928414 d894990a 4f4b6387 bc762798 b5580fa8 6e6320b4 57b058b4 67522f55 d41f721e da4a8f96 515a5bb2 0320c15a 38c8440a e5513501 3eb8c267 cb516fae d1ab07ae 5cb28716 de00c222",
+    "reading": "58a24312 0552652c 0ce10bb3 b2072488",
+    "sentence": "20f0a4ac",
+    "attribution": "5f24c7c9",
+    "exercises": "fb2b52de e6d9ef3a 0feee3e5 5170de24 fcef8673 931b9b0c 69f56a8b 4fa9e647 7e27e230 34c52c3b 4f413286 2830895f a2d98948 37a662d6 8d3ff772 cdbdddf8 67833961 f745f80c d0646a1a 744c1662 f9b51ea3 a13a8ea7 57954a0a 30d69d3f 58e30288 9daa5e8e 887aa9e9 78dbbabf 4e4e87c5 059dda18 b54223f6 43ae5099 30803cf7 a4d154b7 1991677f 3ba30d95 d5700545 66affd5b af2679f9 b622fffa 6b716581 2e3a65e9 6885a6b4 b81307fb 6cfd03d0 eb47bc19 b201cbc5 b146aa7d f4a63fc0 96ce93a1 af18d89b bf43c311 ee1129bc 221642af 78d26cfa 2db852dd a5c01f02 28ed6a31 7adf9bc3 69ef6ddf 1adda279 815c93d8"
+  }
+}
