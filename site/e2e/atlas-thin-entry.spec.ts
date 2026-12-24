@@ -29,6 +29,20 @@ async function seriousFaults(page: Page) {
   return (await axeViolations(page, new AxeBuilder({ page }))).filter(({ impact }) => ['serious', 'critical'].includes(impact ?? ''));
 }
 
+/** Collects script errors and failed files from now on; the 404 of a word drawn in the browser is no failure. */
+function collectFailures(page: Page, route: string): string[] {
+  const failures: string[] = [];
+  page.on('pageerror', (error) => failures.push(`script error: ${error.message}`));
+  page.on('response', (response) => {
+    if (response.status() < 400) return;
+    const request = response.request();
+    const shellDocument = response.status() === 404 && request.isNavigationRequest() &&
+      request.frame() === page.mainFrame() && new URL(response.url()).pathname === route;
+    if (!shellDocument) failures.push(`${response.status()} ${response.url()}`);
+  });
+  return failures;
+}
+
 /** Presses one of the two switches in the header, as a reader does; on a phone they may sit in a menu. */
 async function press(page: Page, button: '#lu-locale-toggle' | '#lu-theme-toggle') {
   await page.locator(button).first().evaluate((element: HTMLElement) => element.click());
@@ -39,9 +53,11 @@ async function press(page: Page, button: '#lu-locale-toggle' | '#lu-theme-toggle
 test.describe('direct entry', () => {
   for (const tier of ['bare', 'thin', 'rich', 'heteronym']) {
     const slug = entries.find((entry) => entry[1] === tier)![0];
-    test(`${slug} ${tier} opens as stored and Enter leads back to the Atlas`, async ({ page }) => {
+    test(`${slug} ${tier} opens in the stored language and theme with the right meaning, and Enter leads back`, async ({ page }) => {
       test.setTimeout(120_000);
       const html = page.locator('html');
+      const route = `/lexicon/${encodeURIComponent(slug)}/`;
+      const failures = collectFailures(page, route);
       await page.goto('/lexicon/');
       for (const width of [1280, 390]) {
         for (const locale of ['en', 'uk']) {
@@ -51,20 +67,30 @@ test.describe('direct entry', () => {
               localStorage.setItem('lu-chrome-locale', locale);
               localStorage.setItem('lu-theme', theme);
             }, { locale, theme });
-            await page.goto(`/lexicon/${encodeURIComponent(slug)}/`);
+            await page.goto(route);
             const article = page.locator('[data-word-atlas]');
             const back = article.locator('a.atlas-button');
             await expect(back).toBeVisible();
             await expect(article.locator('h1:visible')).toHaveCount(1);
             if (tier === 'heteronym') {
+              const first = article.getByRole('tab').first();
+              await expect(first).toHaveAttribute('aria-selected', 'true');
+              await expect(first).toHaveAttribute('tabindex', '0');
               await expect(article.locator('[role="tabpanel"]:visible')).toHaveCount(1);
-              await expect(article.getByRole('tab').first()).toHaveAttribute('aria-selected', 'true');
+              await expect(article.locator(`#${await first.getAttribute('aria-controls')}`)).toBeVisible();
+            } else if (tier !== 'rich') {
+              const note = article.locator('.atlas-enrichment-note');
+              await expect(note.locator(`p [data-loc="${locale}"]`)).toBeVisible();
+              await expect(note.locator(`p [data-loc="${locale === 'en' ? 'uk' : 'en'}"]`)).toBeHidden();
+              await expect(note.locator('details.atlas-source-waiting')).not.toHaveAttribute('open', '');
             }
+            expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
             await expect(html).toHaveAttribute('data-chrome-locale', locale);
             await expect(html).toHaveAttribute('data-theme', theme);
             await back.focus();
             await page.keyboard.press('Enter');
             await expect(page).toHaveURL(/\/lexicon\/$/);
+            expect(failures).toEqual([]);
           });
         }
       }
@@ -78,19 +104,10 @@ test.describe('direct entry', () => {
 // checks (#13671). The reader's own switches lead through the eight combinations of width, language and theme.
 test.describe('thin entry', () => {
   for (const [slug, tier] of entries) {
-    test(`${slug} ${tier} in both widths, languages and themes`, async ({ page }, testInfo) => {
+    test(`${slug} ${tier} stays readable, complete and in the chosen language when width, language or theme changes`, async ({ page }, testInfo) => {
       test.setTimeout(120_000);
       const route = `/lexicon/${encodeURIComponent(slug)}/`;
-      const pageErrors: string[] = [];
-      const failedResponses: string[] = [];
-      page.on('pageerror', (error) => pageErrors.push(error.message));
-      page.on('response', (response) => {
-        if (response.status() < 400) return;
-        const request = response.request();
-        const shellDocument = response.status() === 404 && request.isNavigationRequest() &&
-          request.frame() === page.mainFrame() && new URL(response.url()).pathname === route;
-        if (!shellDocument) failedResponses.push(`${response.status()} ${response.url()}`);
-      });
+      const failures = collectFailures(page, route);
       await page.addInitScript(() => {
         localStorage.setItem('lu-chrome-locale', localStorage.getItem('lu-chrome-locale') ?? 'en');
         localStorage.setItem('lu-theme', localStorage.getItem('lu-theme') ?? 'light');
@@ -283,8 +300,7 @@ test.describe('thin entry', () => {
       // The last choice is kept for the next page.
       await expect(html).toHaveAttribute('data-chrome-locale', shown.locale);
       await expect(html).toHaveAttribute('data-theme', shown.theme);
-      expect(pageErrors, 'uncaught browser errors').toEqual([]);
-      expect(failedResponses, 'failed resources other than the shell document').toEqual([]);
+      expect(failures).toEqual([]);
     });
   }
 });
