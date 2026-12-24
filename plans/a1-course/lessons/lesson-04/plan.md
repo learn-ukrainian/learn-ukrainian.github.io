@@ -21,11 +21,11 @@ The reading in part 6 brings the day back without a new word.
 | 3 Voiced and voiceless | four pairs of consonants, three pairs of words, the voiced end of a word | 6, 7 | 7 |
 | 4 By hand | the six letters explained one by one, then traced; words with joins | 8, 9 | 11 |
 | 5 In the shop | the talk in the shop, до́брий, і, bread and salt | 10 | 6 |
-| 6 A friend on the street | Як спра́ви?, the two ways to say goodbye, the name phrases in print, друг, по́друга, дру́зі, a short reading | 11 to 13 | 9 |
+| 6 A friend on the street | Як спра́ви?, the two ways to say goodbye, the name phrases in print, друг, по́друга, дру́зі, a short reading | 11 to 13 | 10 |
 | 7 Words from this lesson | to use, to recognise | 14 | 4 |
 | 8 A short check | six questions | 15 | 2 |
 
-57 minutes together. This is an estimate; nobody has timed a learner. The letter videos on the cards are extra.
+58 minutes together. This is an estimate; nobody has timed a learner. The letter videos on the cards are extra.
 
 ## Exercises
 
@@ -104,7 +104,7 @@ Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-conten
 | рись, булка, Наталя | Tohaomg | `LL-Q8798 (ukr)-Tohaomg-рись.wav` and so on |
 | Letter videos | Anna Ohoiko | YouTube: Б `V1hxBE_JbGg`, З `BhASNxitC1A`, Г `gVnclpSI0DU`, Й `aq0cjB90s3w`, Я `yhSAf41LX8I`, Ь `cJlal8XKBxo` |
 
-“Хліб, будь ласка.” is `22_khlib` and `8_bud_laska`, one after the other. Anna also has друг, подруга and друзі in one file, `2022/05/70_druh_podruha_druzi.mp3`, which the page job can cut.
+Two recordings behind one button: “Хліб, будь ласка.” is `22_khlib` and `8_bud_laska`, “Мене звати Андрій.” is `12_mene_zvaty` and `Uk-Андрій.ogg`, “Дякую! До побачення!” and “Дякую! Бувай!” likewise. Anna also has друг, подруга and друзі in one file, `2022/05/70_druh_podruha_druzi.mp3`, which the page job can cut.
 The words that return in the sentences (це, не, а, там, тут, мама, тато) have the files of lesson 2.
 
 ## Drawings
@@ -121,7 +121,7 @@ To draw for the exercises, in the manner of `lesson-01/pictures.ts`: bread, a sh
 
 ## Open
 
-- No person has listened to the files yet. Their existence was checked on 24 December 2026.
+- **No person has listened to the files yet.** On 24 December 2026 only their existence and their readers were checked, because Commons limited the downloads. The pairs come first: рис and рись, булка and булька, коза and коса, голод and холод, гриб and грип. In lesson 1 one file of a pair said the other word. If a pair fails, exercises 4 to 7 and the tables of parts 2 and 3 need another.
 - The sentences have no recording as a whole. On the page every word of a sentence is its own button, as in lesson 2. Exercise 12 plays the words one after another.
 - Anna Ohoiko’s letter videos are linked, not watched to the end by a person for exercise 2.
 - `scripts/a1_course` reads a built page. Here only its text rules were run, on `lesson.md`.

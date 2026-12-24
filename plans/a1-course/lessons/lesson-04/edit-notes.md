@@ -109,3 +109,13 @@ Gemini 4 Neon read the lesson as a teacher.
 | Small **з** without its loop | The slip is an open curve in place of the loop. |
 | **Ната́ля** without a meaning; no sound at **Бува́й!**; **Там, де банк** not explained | All three added. |
 | No word with **я** in exercise 14 | No change. **я** is taught, and as a wrong key it does its work. |
+
+## After the second look at 9cf3ec9ead
+
+The same reader found the lesson ready after three changes. All three are made.
+
+| Before | After | Why |
+| --- | --- | --- |
+| With **з** and **б** you can also read … | With the new letters you can also read … | The phrases need **я** and **й** as well. |
+| **Мене́ зва́ти Андрі́й.** with two play signs | one play sign | Every other line with two recordings has one. |
+| Capital **З**: “… curl to the left. The stroke to the next letter …” | “Here the pen lifts.” in between | As with small **б**. |

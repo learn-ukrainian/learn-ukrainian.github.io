@@ -169,7 +169,7 @@ Both turns in small **г** are rounded. Sharp corners make it look like an Engli
 
 Small **з** begins on the left, just below the middle line. The pen curves up and over to the right, then down to a small notch just above the writing line. It dips below the line, loops back up on the left and crosses the writing line towards the next letter.
 
-Capital **З** starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. The second curve ends on the writing line with a small curl to the left. The stroke to the next letter starts at the bottom of that curve and runs to the right.
+Capital **З** starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. The second curve ends on the writing line with a small curl to the left. Here the pen lifts. The stroke to the next letter starts at the bottom of that curve and runs to the right.
 
 If the second half ends in an open curve and not in a loop, small **з** looks like the number 3.
 
@@ -271,13 +271,13 @@ Outside, Andrii meets Mariia. She can smell the bread too.
 
 ### Names on paper
 
-With **з** and **б** you can also read what you’ve only heard so far.
+With the new letters you can also read what you’ve only heard so far.
 
 | | |
 | --- | --- |
 | **Як тебе́ зва́ти?** ▶ | What’s your name? (to a friend of a friend or a child) |
 | **Як вас зва́ти?** ▶ | What’s your name? (to a stranger) |
-| **Мене́ зва́ти Андрі́й.** ▶ ▶ | My name is Andrii. |
+| **Мене́ зва́ти Андрі́й.** ▶ | My name is Andrii. |
 
 **Тебе́** is the friendly “you” and **вас** the polite one. The answer is the same for both.
 
