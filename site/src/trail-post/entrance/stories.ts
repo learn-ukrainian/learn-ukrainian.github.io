@@ -57,7 +57,10 @@ export function lastYear(year: number, when: string): number {
 }
 
 /** «тепер Феодосія» gives the name that a reader may look for. */
-export const nameToday = (place = '') => place.match(/(?<=тепер )\p{Lu}[\p{L}’-]*/u) ?? [];
+export const nameToday = (place = ''): string[] => {
+  const name = place.match(/тепер\s+(\p{Lu}[\p{L}’-]*(?:\s+\p{Lu}[\p{L}’-]*)*)/u)?.[1];
+  return name ? [name] : [];
+};
 
 /** Every published story, in the order the editors gave them. */
 export function loadStories(): Story[] {

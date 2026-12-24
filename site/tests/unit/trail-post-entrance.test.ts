@@ -104,7 +104,9 @@ test.each([
 );
 
 test('a place is also found by its name today (defect class: place_not_found_by_its_name_today)', () => {
-  expect([...nameToday('на річці Ірпені, тепер Білогородка')]).toEqual(['Білогородка']);
+  expect(nameToday('на річці Ірпені, тепер Білогородка')).toEqual(['Білогородка']);
+  expect(nameToday('тепер Кам’янець-Подільський')).toEqual(['Кам’янець-Подільський']);
+  expect(nameToday('тепер Біла Церква на річці Росі')).toEqual(['Біла Церква']);
   expect(nameToday('на Дніпрі')).toEqual([]);
   expect(nameToday()).toEqual([]);
 });
