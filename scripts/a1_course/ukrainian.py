@@ -14,18 +14,18 @@ from typing import Any
 
 from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
 
-WORD = re.compile("[А-Яа-яЄєІіЇїҐґ\u0301’'-]+")
+APOSTROPHE = re.compile("[’ʼ]")  # the word table and VESUM write '
+WORD = re.compile("[А-Яа-яЄєІіЇїҐґЁё\u0301'-]+")
 VOWEL = re.compile("[аеєиіїоуюя]", re.I)
-GAP = re.compile(r"\S*_\S*")  # a word with a gap is not a word yet
-NOT_UKRAINIAN = re.compile("[A-Za-zÀ-žЁёЪъЫыЭэ“”]+")
-NAME = re.compile(r":prop\b")
+GAP = re.compile(r"\S*(?:_|\[blank\])\S*")  # a word with a gap is not a word yet
+FOREIGN = re.compile("[A-Za-zÀ-ž“”]+")  # Russian letters stay: a word with them is a fault
 
 
 def phrases(page: Page) -> list[tuple[str, str]]:
     """Each piece of Ukrainian on the page with its place, without English around it and without gaps."""
     found: dict[str, str] = {}
     for line in page.lines:
-        for piece in NOT_UKRAINIAN.split(GAP.sub(" ", line.text)):
+        for piece in FOREIGN.split(GAP.sub(" ", line.text)):
             if CYRILLIC.search(piece):
                 found.setdefault(piece.strip(), line.place)
     return list(found.items())
@@ -33,7 +33,7 @@ def phrases(page: Page) -> list[tuple[str, str]]:
 
 def words(text: str) -> list[str]:
     """The words of a text; single letters are left out, they are shown as letters."""
-    found = (word.strip("'’-") for word in WORD.findall(text))
+    found = (word.strip("'-") for word in WORD.findall(APOSTROPHE.sub("'", text)))
     return [word for word in found if len(plain(word)) > 1]
 
 
@@ -60,16 +60,24 @@ def ask_dictionaries(page: Page) -> dict[str, Any]:
     texts, places = zip(*phrases(page), strict=True)
     forms = sorted({plain(word) for text in texts for word in words(text)})
     vesum = verify_words([spelling for form in forms for spelling in (form, form.capitalize(), form.upper())])
-    stresses: dict[str, list[str]] = {}
-    for start in range(0, len(forms), 500):
-        for row in verify_stresses(forms[start : start + 500])["words"]:
-            stresses[row["input"]] = sorted({reading["stressed_form"].lower() for reading in row["readings"]})
+    stresses: dict[str, set[str]] = {form: set() for form in forms}
+    # A name is asked as a name: “франка” is a coin with one stress, “Франка” a poet with two.
+    capital = {plain(word) for text in texts for word in words(text) if word[0].isupper()}
+    asked = []
+    for form in forms:
+        spellings = [form, form.capitalize()] if form in capital else [form]
+        asked += [spelling for spelling in spellings if vesum.get(spelling)] or [form]
+    for start in range(0, len(asked), 500):
+        for row in verify_stresses(asked[start : start + 500])["words"]:
+            stresses[row["input"].lower()] |= {reading["stressed_form"].lower() for reading in row["readings"]}
     facts: dict[str, Any] = {"sha256": digest(page), "words": {}, "russianisms": []}
     for form in forms:
         analyses = [row for spelling in (form, form.capitalize(), form.upper()) for row in vesum.get(spelling) or []]
-        fact: dict[str, Any] = {"lemmas": sorted({row["lemma"] for row in analyses}), "stress": stresses.get(form, [])}
-        if any(NAME.search(row["tags"]) for row in analyses):
-            fact["name"] = True
+        fact: dict[str, Any] = {"lemmas": sorted({row["lemma"] for row in analyses}), "stress": sorted(stresses[form])}
+        if any(":prop" in row["tags"] for row in analyses):
+            # “Зима” is also a surname, but in a lesson it is the winter
+            first_name = any(":prop:fname" in row["tags"] for row in analyses)
+            fact["name"] = "always" if first_name or not vesum.get(form) else "perhaps"
         facts["words"][form] = fact
     for start in range(0, len(texts), 200):
         items = [{"id": n, "text": text.replace(ACUTE, "")} for n, text in enumerate(texts[start : start + 200])]
@@ -124,8 +132,9 @@ def _table_faults(page: Page, places: dict[str, str], facts: dict[str, Any], row
     small = {plain(word) for word in places if word[0].islower()}
     for word, place in places.items():
         fact, known = facts["words"][plain(word)], lemmas(word)
-        is_name = fact.get("name") and plain(word) not in small  # “Роман” is a man, “роман” is a novel
         lesson = min((taught[lemma] for lemma in known if lemma in taught), default=None)
+        # “Роман” is a man, “роман” is a novel
+        is_name = plain(word) not in small and (fact.get("name") == "always" or (lesson is None and "name" in fact))
         if not fact["lemmas"] or is_name or known & presented:
             continue
         if lesson is None or lesson > page.lesson:

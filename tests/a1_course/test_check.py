@@ -94,6 +94,10 @@ TABLE += [{**TABLE[0], "lesson": 0, "word": plain(word), "lemma": plain(word), "
           for word in ("ба́чу", "дім", "сір", "Ки́їв", "молоко́", "алфа́ві́т", "вай-фай", "за́мок", "замо́к")]  # fmt: skip
 
 
+BOTH = {"алфавіт": ["алфа́ві́т"]}  # so ULIF writes that either stress is right
+NAMES = {"роман": {"name": "always"}, "зима": {"name": "perhaps"}, "коваль": {"name": "perhaps"}}
+
+
 def facts(path: Path) -> dict:
     """A receipt in which the dictionaries agree with every word of the page; the real ones are not in CI."""
     page = read_page(path, 1)
@@ -101,8 +105,9 @@ def facts(path: Path) -> dict:
     found = {
         plain(word): {
             "lemmas": ["я" if plain(word) == "мене" else plain(word)],
-            "stress": [other for other in said if other.count(ACUTE) == 1 and plain(other) == plain(word)],
-            "name": plain(word) == "роман",
+            "stress": BOTH.get(plain(word))
+            or [other for other in said if other.count(ACUTE) == 1 and plain(other) == plain(word)],
+            **NAMES.get(plain(word), {}),
         }
         for word in said
     }
@@ -384,6 +389,12 @@ OTHER_STRESS = [{**row, "stressed": row["stressed"].replace("ка́ва", "ка�
         (SHOWN, TABLE, "lesson", ""),
         ("<p>рома́н</p>", TABLE, "lesson", "“роман” is not in the word table"),
         ("<p>Рома́н</p>", TABLE, "lesson", ""),  # a man's name
+        ("<p>Зима́</p>", [*TABLE, entry("зима́", 60)], "lesson", "“зима” comes in lesson 60"),  # also a surname
+        ("<p>Кова́ль</p>", TABLE, "lesson", ""),  # a surname
+        ("<p>сыр</p>", TABLE, "lesson", "“сыр” is not in the word table"),  # Russian letters do not hide a word
+        ("<p>зв’я́зок</p>", [*TABLE, entry("зв'язо́к")], "lesson", "“зв'я́зок” is “зв'язо́к” in the table"),
+        ("<p>сімʼя́ сім’я́</p>", [*TABLE, entry("сім'я́")], "lesson", ""),  # three ways to write one letter
+        ("<p>мол[blank]ко</p>", TABLE, "lesson", ""),  # a gap to fill in
         ("<p>алфа́віт алфаві́т</p>", TABLE, "lesson", ""),  # both stresses are right
         ("<p>за́мок замо́к</p>", TABLE, "lesson", ""),  # a castle and a lock
         ("<p>вай-фай</p>", TABLE, "lesson", ""),  # no source has its stress
@@ -400,27 +411,47 @@ def test_the_words_follow_the_word_table(
     assert (code, reason in out) == (1 if reason else 0, True), out
 
 
-def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path) -> None:
-    """Defect class: a receipt that loses a second stress, or takes a common word for a name."""
-    path = tmp_path / "index.html"
-    path.write_text(lesson({}, text="<p>За́мок, Оле́на and кушать</p>"), encoding="utf-8")
-    page = read_page(path, 1)
-    vesum = {"замок": [{"lemma": "замок", "tags": "noun"}], "Олена": [{"lemma": "Олена", "tags": "noun:prop:fname"}]}
-    readings = [{"stressed_form": "За́мок"}, {"stressed_form": "замо́к"}]
+def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a receipt that loses a second stress, asks for a name as if it were a common word, or is written
+    again although nothing changed; dictionaries that CI does not have are asked there."""
+    asked: list[str] = []
+    vesum = {
+        "замок": [{"lemma": "замок", "tags": "noun"}],
+        "Олена": [{"lemma": "Олена", "tags": "noun:prop:fname"}],
+        "зима": [{"lemma": "зима", "tags": "noun"}],
+        "Зима": [{"lemma": "Зима", "tags": "noun:prop:lname"}],
+    }
+    vesum |= {"роман": [{"lemma": "роман", "tags": "noun"}], "Роман": [{"lemma": "Роман", "tags": "noun:prop:fname"}]}
+    stress = {"замок": ["За́мок", "замо́к"], "Олена": ["Оле́на"], "роман": ["рома́н"], "Роман": ["Ро́ман"]}
+
+    def stresses(forms: list[str]) -> dict:
+        asked.extend(forms)
+        return {"words": [{"input": w, "readings": [{"stressed_form": x} for x in stress.get(w, [])]} for w in forms]}
+
+    (tmp_path / "lesson-01").mkdir()
+    folder = tmp_path / "dist/a1-lesson-01"
+    folder.mkdir(parents=True)
+    (tmp_path / "dist/index.html").write_text("", encoding="utf-8")
+    (folder / "index.html").write_text(lesson({}, text="<p>За́мок, Оле́на, Рома́н, зима́ and кушать</p>"), encoding="utf-8")
+    places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path), "--receipt-dir", str(tmp_path)]
+    course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": []}.__getitem__, LETTERS=["маотук"])
     problem = {"problems": [{"form": "кушать", "locations": [[1, 0, 6]]}]}
     with (
+        patch.object(check, "tables", lambda: course),
         patch("scripts.verification.vesum.verify_words", lambda _: vesum),
-        patch(
-            "scripts.verification.stress.verify_stresses",
-            lambda _: {"words": [{"input": "замок", "readings": readings}]},
-        ),
+        patch("scripts.verification.stress.verify_stresses", stresses),
         patch("scripts.verification.check_text.check_text", lambda **_: problem),
     ):
-        receipt = ukrainian.ask_dictionaries(page)
+        check.main([*places, "--receipts"])
+        out = capsys.readouterr().out
+        check.main([*places, "--receipts"])
+        check.main(places)
+    receipt = json.loads((tmp_path / "lesson-01/receipt.json").read_text(encoding="utf-8"))["ukrainian"]
+    assert sorted(asked) == ["Олена", "Роман", "замок", "зима", "кушать", "кіт", "роман"]
     assert receipt["words"]["замок"] == {"lemmas": ["замок"], "stress": ["за́мок", "замо́к"]}
-    assert receipt["words"]["олена"] == {"lemmas": ["Олена"], "stress": [], "name": True}
+    assert receipt["words"]["олена"] == {"lemmas": ["Олена"], "stress": ["оле́на"], "name": "always"}
+    assert receipt["words"]["роман"] == {"lemmas": ["Роман", "роман"], "stress": ["ро́ман", "рома́н"], "name": "always"}
+    assert receipt["words"]["зима"]["name"] == "perhaps"
     assert receipt["russianisms"] == [{"form": "кушать", "place": "Hello!"}]
-    assert ukrainian.doubts(page, receipt, []) == [
-        "no dictionary has the stress of “кушать”",
-        "“за́мок” can also be “замо́к”",
-    ]
+    assert "for a person: no dictionary has the stress of “кушать”" in out
+    assert "for a person: “за́мок” can also be “замо́к”" in out
