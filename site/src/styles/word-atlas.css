@@ -1334,6 +1334,11 @@ html[data-theme='dark'] .lu-content .word-atlas .word-hero .practice-cta-hero {
   background: var(--blue-light, rgba(0, 87, 183, 0.08));
 }
 
+/* Muted text on the hover tint has a contrast of 4.19; 4.5 is required. */
+.atlas-heteronym-tab:hover .atlas-heteronym-tab-hint {
+  color: inherit;
+}
+
 .atlas-heteronym-tab.active {
   border-color: var(--blue, #0057b7);
   background: var(--blue, #0057b7);

@@ -23,6 +23,8 @@ import {
 } from "./register-markers";
 import { pluralizeUk } from "../i18n/plural";
 import type { EntryRecord, LexiconEntry } from "./atlas-data-source";
+import { getEffectiveHeteronyms } from "./curated-heteronyms";
+import type { LandingEntry } from "./search";
 import { safeHref } from "./safe-url";
 import { formatOrigin } from "./format-origin";
 import exampleStressCorrections from "./example-stress-corrections.json";
@@ -309,6 +311,8 @@ export interface AtlasLinkCatalogEntry {
   gloss?: string | null;
   /** Producer-verified gerund parent; never derived from the entry spelling. */
   gerund_parent?: string | null;
+  /** Parent verb of a passive participle whose gloss is not in the catalog. */
+  participle_parent?: string | null;
   enrichment?: Pick<Enrichment, "morphology"> | null;
 }
 
@@ -750,35 +754,66 @@ export interface AtlasSearchAliasRow {
   s: string;
 }
 
-/** Small build-time overlay restoring vendor-projected discovery holds and gerund parents on raw runtime shards. */
+/** What the published headword list does not carry: held slugs, and the parent verb of gerunds and participles. */
 export interface AtlasLinkCatalogOverlay {
   excludedSlugs: readonly string[];
   gerundParents: Readonly<Record<string, string>>;
+  participleParents: Readonly<Record<string, string>>;
 }
 
-export function applyAtlasLinkCatalogOverlay(
-  articles: readonly AtlasSearchArticleRow[],
+/**
+ * Link catalog of a page drawn in the browser. `rows` is `/lexicon/landing-search.json`, which names
+ * every published headword; `aliases` holds only the rows this article asked for.
+ */
+export function buildAtlasLinkCatalogFromLandingRows(
+  rows: readonly LandingEntry[],
   aliases: readonly AtlasSearchAliasRow[],
   overlay?: AtlasLinkCatalogOverlay | null,
-): { articles: AtlasSearchArticleRow[]; aliases: AtlasSearchAliasRow[] } {
-  if (!overlay) {
-    return { articles: [...articles], aliases: [...aliases] };
+): AtlasLinkCatalog {
+  const excluded = new Set(overlay?.excludedSlugs);
+  return {
+    entries: rows
+      .map(([lemma, , , slug = lemma]) => ({
+        lemma,
+        slug,
+        entry_type: "lemma",
+        gerund_parent: overlay?.gerundParents[slug],
+        participle_parent: overlay?.participleParents[slug],
+      }))
+      .filter(({ slug }) => !excluded.has(slug)),
+    aliases: aliases
+      .filter((row) => !excluded.has(row.s))
+      .map((row) => ({ alias: row.a, target_slug: row.s })),
+  };
+}
+
+/**
+ * Every text the article resolves against the link catalog, as lookup keys. No keys and no aspect
+ * partner means the page needs no catalog. A new `atlasLinkTargetForText` call needs its text here.
+ */
+export function atlasLinkLookupKeys(
+  record: EntryRecord,
+  overlay?: AtlasLinkCatalogOverlay | null,
+): string[] {
+  const entry = record.entry as unknown as LexiconEntryView;
+  const texts: Array<string | null | undefined> = [];
+  const heteronyms = getEffectiveHeteronyms(record) as unknown as LexiconEntryView[] | null;
+  for (const { sections, enrichment } of [entry, ...(heteronyms ?? [])]) {
+    texts.push(
+      ...(sections?.synonyms?.items ?? []),
+      ...(sections?.synonyms?.synsets ?? []).flatMap((set) => set.members.map((member) => member.lemma)),
+      ...(sections?.antonyms?.items ?? []),
+      ...(sections?.paronyms?.items ?? []).map((item) => item.word),
+    );
+    const paradigm = enrichment?.morphology?.paradigm;
+    if (paradigm?.kind === "participle") texts.push(paradigm.verb);
   }
-  const excluded = new Set(overlay.excludedSlugs);
-  const gerundParentMap = new Map<string, string>();
-  for (const [slug, parent] of Object.entries(overlay.gerundParents ?? {})) {
-    if (typeof parent === "string" && parent.trim()) {
-      gerundParentMap.set(slug, parent.trim());
-    }
+  // Gerunds and participles point at this article by its headword or by one of its aliases.
+  const names = new Set([entry.lemma, ...record.aliases.map(({ alias }) => alias)].map(normalizeAtlasLookupText));
+  for (const parents of [overlay?.gerundParents, overlay?.participleParents]) {
+    texts.push(...Object.values(parents ?? {}).filter((parent) => names.has(normalizeAtlasLookupText(parent))));
   }
-  const projectedArticles: AtlasSearchArticleRow[] = [];
-  for (const row of articles) {
-    if (excluded.has(row.s)) continue;
-    const parent = gerundParentMap.get(row.s);
-    projectedArticles.push(parent ? { ...row, p: parent } : row);
-  }
-  const projectedAliases = aliases.filter((row) => !excluded.has(row.s));
-  return { articles: projectedArticles, aliases: projectedAliases };
+  return [...new Set(texts.map((text) => normalizeAtlasLookupText(text ?? "")).filter(Boolean))];
 }
 
 export function buildAtlasLinkCatalogFromSearchRows(
@@ -945,8 +980,14 @@ function participleParent(entry: AtlasLinkCatalogEntry): string | null {
     if (paradigm.voice !== "passive") return null;
     return paradigm.verb?.trim() || null;
   }
+  if (entry.participle_parent) return entry.participle_parent;
   const match = entry.gloss?.match(PASSIVE_PARTICIPLE_PARENT_RE);
   return match?.[1]?.trim() || null;
+}
+
+/** Participle slug to parent verb, for the build-time overlay. */
+export function participleParents(catalog: AtlasLinkCatalog): Record<string, string> {
+  return Object.fromEntries(participleCandidates(catalog).map(({ slug, parent }) => [slug, parent]));
 }
 
 interface ParticipleCandidate extends ParticipleLink {

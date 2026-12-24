@@ -180,14 +180,19 @@ export const lessonSchema = z
   })
   .refine(
     ({ year, until, when }) => {
-      if (until !== undefined) return until > year;
+      if (until !== undefined) {
+        // A day or a century may stand in `when`. A year there must be the first or the last.
+        const named = when?.replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1').match(/\d{3,}/g) ?? [];
+        const ends = [year, until].map(Math.abs);
+        return until > year && named.every((number) => ends.includes(Number(number)));
+      }
       const one = when?.match(/^(?:близько\s)?(\d[\d\s]*?)(?:\s(?:рік|року))?(\sдо\sн\.\sе\.)?$/);
       return !when || (one && Number(one[1].replace(/\s/g, '')) * (one[2] ? -1 : 1) === year);
     },
     {
       path: ['until'],
       message:
-        'Unless `when` is the one year of `year`, the lesson needs its last year, a later one',
+        '`when` names `year` alone, or the lesson has its last year here, a later one, and names no other',
     },
   );
 

@@ -172,6 +172,8 @@ test('a reader finds a lesson by each year its date names (defect class: year_of
   for (const [query, { href }] of [
     ['-' + span.until, span],
     [String(-ancient.year).slice(1) + ' до н. е.', ancient],
+    [String(span.year).slice(-2), span],
+    [span.year + ' до н. е.', span],
     ['2019', bare],
   ] as const) {
     await page.getByRole('searchbox').fill(query);

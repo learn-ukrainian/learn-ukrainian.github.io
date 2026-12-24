@@ -1416,7 +1416,7 @@ def _ref_verify_tree(out_dir: Path, base_path: str, *, manifest_path: Path) -> d
     entry_shards = manifest["entries"]["shards"]
     for descriptor in entry_shards.values():
         check_descriptor(descriptor, family="entries")
-        if descriptor["bytes"] > exporter.DEFAULT_ENTRY_MAX:
+        if descriptor["bytes"] > exporter.ENTRY_VERIFY_MAX:
             errors.append(f"entries {descriptor['id']}: gzip exceeds 1 MiB")
     for family in ("articles", "aliases"):
         for descriptor in manifest["search"][family]["shards"].values():

@@ -8,7 +8,7 @@ import * as history from '../../src/pages/hist/[...index].astro';
 import data from '../../src/data/history/eras.json';
 import { eras, parseEras, stageOf } from '../../src/trail-post/entrance/eras';
 import { lessonSchema } from '../../src/trail-post/history/lesson';
-import { begin } from '../../src/trail-post/entrance/sections';
+import { begin, counted } from '../../src/trail-post/entrance/sections';
 import {
   byLetter,
   loadStories,
@@ -105,6 +105,8 @@ test('a lesson whose time is a span names its last year (defect class: last_year
   expect(fits({ year: -3800, when: 'близько 3800 року до н. е.', until: undefined })).toBe(true);
   expect(fits({ year: -3800, when: '3800', until: undefined })).toBe(false);
   expect(fits({ year: 1, until: 0 })).toBe(false);
+  expect(fits({ year: 2013, until: 2014, when: '21 листопада 2013 — 22 лютого 2014' })).toBe(true);
+  expect(fits({ year: 2012, until: 2014, when: '2013–2014' })).toBe(false);
   expect(fits({ until: lesson.year })).toBe(false);
 });
 
@@ -175,6 +177,8 @@ test('the entrances link every published story once in the list and nothing else
       expect(new Set(shown).size, era.id).toBe(shown.length);
       expect(mine).toEqual(expect.arrayContaining(shown));
       expect(links(`#${era.id} .all`)).toEqual(mine.length > 6 ? [page] : []);
+      const all = document.querySelector(`#${era.id} .all`);
+      if (all) expect(all.textContent, era.id).toContain(counted(mine.length, kind));
       expect(beside, era.id).toHaveLength(Math.min(others.length, 4));
       expect(new Set(beside).size, era.id).toBe(beside.length);
       expect(others).toEqual(expect.arrayContaining(beside.slice(0, 3)));

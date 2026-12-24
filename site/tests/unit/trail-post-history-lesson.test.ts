@@ -142,7 +142,7 @@ describe('a second import of the same lesson', () => {
         published: false,
         cover: { file: 'wall', borrowed: true },
       });
-      Object.assign(lesson, { when: '1018–1019', until: 1019, place: ['Київ'] });
+      Object.assign(lesson, { when: 'XI століття', until: 1100, place: ['Київ'] });
       lesson.cover.caption = 'Стіна';
       writeFileSync(saved, JSON.stringify(lesson));
       run();
