@@ -22,7 +22,7 @@ Run these from `site/`.
    Write a year before our era as `--year=-3800`. If the page has no opening picture, name one from the lesson with `--cover <file>`. Then add its credit to
    `cover.caption` in `lesson.json`, in the words of the note under that picture.
 
-   For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
+   For the lists of the section, add `when`, the time alone (`"1240"`, one year or one span), and `place`, the main places
    (`["Київ"]`), to `lesson.json`.
 
 3. The import stops, and says where, when a word, stress mark, link or picture would change, when

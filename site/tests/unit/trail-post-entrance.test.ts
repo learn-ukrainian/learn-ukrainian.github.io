@@ -12,6 +12,7 @@ import {
   byLetter,
   lastYear,
   loadStories,
+  nameToday,
   pick,
   placesByFrequency,
   sharedPlaces,
@@ -90,7 +91,9 @@ test.each([
   [-700, 'VII–IV століття до н. е.', -301],
   [-50, '50 рік до н. е. – II століття', 200],
   [-13000, '15 000 років тому', -13000],
-  [2013, 'Київ · 21 листопада 2013 — 22 лютого 2014 року', 2014],
+  [2013, '21 листопада 2013 — 22 лютого 2014 року', 2014],
+  [80, '80–90', 90],
+  [-1400000, '1 400 000 років до н. е.', -1400000],
   [-80, '80–40 роки до н. е.', -40],
   [-44, '15 березня 44 року до н. е.', -44],
   [-4000, 'XL століття до н. е.', -3901],
@@ -99,6 +102,12 @@ test.each([
   'the lesson of %i, «%s», lasts until %i (defect class: last_year_of_a_lesson_not_found)',
   (year, when, last) => expect(lastYear(year, when)).toBe(last),
 );
+
+test('a place is also found by its name today (defect class: place_not_found_by_its_name_today)', () => {
+  expect([...nameToday('на річці Ірпені, тепер Білогородка')]).toEqual(['Білогородка']);
+  expect(nameToday('на Дніпрі')).toEqual([]);
+  expect(nameToday()).toEqual([]);
+});
 
 test('a few stories of a large era come from its whole length (defect class: preview_shows_only_the_first_stage)', () => {
   const era = eras.find(({ id }) => id === 'terror-and-war')!;
@@ -156,13 +165,19 @@ test('the entrances link every published story once in the list and nothing else
     expect(document.querySelectorAll('section.era')).toHaveLength(12);
     for (const era of eras) {
       const here = stories.filter((s) => era.stages.some(({ id }) => id === s.stage));
-      const mine = here.filter((s) => s.kind === kind).length;
-      const beside = here.length - mine;
-      const count = (part: string) => document.querySelectorAll(`#${era.id} ${part}`).length;
-      expect(links(`#${era.id} h2 a`)).toEqual(here.length ? ['/hist/era/' + era.id + '/'] : []);
-      expect(count('.story a'), era.id).toBe(Math.min(mine, 6));
-      expect(count('.all'), era.id).toBe(mine > 6 ? 1 : 0);
-      expect(count('.beside a'), era.id).toBe(Math.min(beside, 4));
+      const page = '/hist/era/' + era.id + '/';
+      const hrefs = (own: boolean) =>
+        here.filter((s) => (s.kind === kind) === own).map((s) => s.href);
+      const [mine, others] = [hrefs(true), hrefs(false)];
+      const shown = links(`#${era.id} .story a`);
+      const beside = links(`#${era.id} .beside a`);
+      expect(links(`#${era.id} h2 a`)).toEqual(here.length ? [page] : []);
+      expect(new Set(shown).size, era.id).toBe(Math.min(mine.length, 6));
+      expect(mine).toEqual(expect.arrayContaining(shown));
+      expect(links(`#${era.id} .all`)).toEqual(mine.length > 6 ? [page] : []);
+      expect(new Set(beside.slice(0, 3)).size, era.id).toBe(Math.min(others.length, 3));
+      expect(others).toEqual(expect.arrayContaining(beside.slice(0, 3)));
+      expect(beside.slice(3)).toEqual(others.length > 3 ? [page] : []);
     }
     const known = new Set(stories.map((s) => s.href));
     const used = new Set(

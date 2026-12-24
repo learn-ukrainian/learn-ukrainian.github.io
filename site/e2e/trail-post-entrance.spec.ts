@@ -150,6 +150,7 @@ test('a reader finds a lesson by each year its date names (defect class: year_of
   const ancient = all.find(({ when }) => /^близько/.test(when))!;
   const span = all.find(({ when }) => /^\d+–\d+$/.test(when))!;
   const centuries = all.find(({ when }) => /^[IVX]+ століття$/.test(when))!;
+  const bare = all.find(({ when }) => !when)!; // Its period also names 2019.
   const last = span.when.split('–')[1];
   for (const [query, { href }] of [
     [String(-ancient.year), ancient],
@@ -159,12 +160,19 @@ test('a reader finds a lesson by each year its date names (defect class: year_of
     [last, span],
     [span.when, span],
     [String(centuries.year), centuries],
+    [String(Math.abs(bare.year)), bare],
+    ['Нове Місто ' + span.year, span],
   ] as const) {
     await page.getByRole('searchbox').fill(query);
     await expect(page.locator(`.finder li:visible a[href="${href}"]`), query).toHaveCount(1);
   }
-  await page.getByRole('searchbox').fill('-' + last);
-  await expect(page.locator(`.finder li:visible a[href="${span.href}"]`)).toHaveCount(0);
+  for (const [query, { href }] of [
+    ['-' + last, span],
+    ['2019', bare],
+  ] as const) {
+    await page.getByRole('searchbox').fill(query);
+    await expect(page.locator(`.finder li:visible a[href="${href}"]`), query).toHaveCount(0);
+  }
 });
 
 test('every era leads to its page and names stories of the other section (defect class: era_without_its_links)', async ({
@@ -177,12 +185,14 @@ test('every era leads to its page and names stories of the other section (defect
     return page.locator('section.era').evaluateAll((all) =>
       all.map((era) => {
         const links = (selector: string) =>
-          [...era.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
+          [...document.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
+        const at = '#' + era.id;
         return {
           id: era.id,
-          name: links('h2 a'),
-          own: links('.story a'),
-          other: links('.beside a'),
+          name: links(at + ' h2 a'),
+          all: links(`.finder [data-era="${era.id}"] a`),
+          shown: links(at + ' .story a'),
+          beside: links(at + ' .beside a'),
         };
       }),
     );
@@ -190,15 +200,18 @@ test('every era leads to its page and names stories of the other section (defect
   const [lives, events] = [await read('/bio/'), await read('/hist/')];
   expect(lives).toHaveLength(12);
   lives.forEach((life, i) => {
-    const page = '/hist/era/' + life.id + '/';
-    for (const [here, there, address] of [
-      [life, events[i], /^\/hist\/test-/],
-      [events[i], life, /^\/bio\//],
-    ] as const) {
-      expect(here.name).toEqual([page]);
-      const stories = here.other.filter((link) => address.test(link));
-      expect(stories.length, page).toBe(Math.min(there.own.length, 3));
-      expect(here.other.filter((link) => !address.test(link) && link !== page)).toEqual([]);
+    const address = '/hist/era/' + life.id + '/';
+    for (const [here, there] of [
+      [life, events[i]],
+      [events[i], life],
+    ]) {
+      const first = here.beside.slice(0, 3);
+      expect(here.name).toEqual([address]);
+      expect(new Set(here.shown).size, address).toBe(Math.min(here.all.length, 6));
+      expect(here.all).toEqual(expect.arrayContaining(here.shown));
+      expect(new Set(first).size, address).toBe(Math.min(there.all.length, 3));
+      expect(there.all).toEqual(expect.arrayContaining(first));
+      expect(here.beside.slice(3)).toEqual(there.all.length > 3 ? [address] : []);
     }
   });
 });

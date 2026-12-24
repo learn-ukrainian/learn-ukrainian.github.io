@@ -2,6 +2,7 @@
 // The list of all stories of a section. Without JavaScript it is a plain list to open, with every
 // place of a story. With JavaScript the field above it searches the same list, and a row names
 // only its main places and the place that was looked for.
+import { joinDigits } from './digits';
 import { eraOf, filedUnder, mainPlaces, otherPlaces, type Group, type Kind, type Story } from './stories';
 
 interface Props {
@@ -14,7 +15,7 @@ const life = kind === 'life';
 // The first year stands in the row as a number: «XI–XIII століття, від 1054 року».
 const dates = ({ years, from }: Story) => {
   const year = String(Math.abs(from));
-  if (life || years.includes(year)) return years;
+  if (life || joinDigits(years).includes(year)) return years;
   return years + ', від ' + year + ' року' + (from < 0 ? ' до н. е.' : '');
 };
 const count = groups.reduce((sum, group) => sum + group.stories.length, 0);
@@ -58,6 +59,7 @@ const parts = (story: Story) => {
   </details>
 </search>
 <script>
+  import { joinDigits } from './digits';
   const finder = document.querySelector<HTMLElement>('.finder')!;
   const field = finder.querySelector('input')!;
   const list = finder.querySelector('details')!;
@@ -86,7 +88,7 @@ const parts = (story: Story) => {
   for (const { row } of rows) row.querySelector('small')?.remove();
 
   function search() {
-    const words = plain(field.value).split(/\s+/).filter(Boolean);
+    const words = joinDigits(plain(field.value)).split(/\s+/).filter(Boolean);
     let found = 0;
     for (const { row, title, years, era, places, from, to } of rows) {
       row.querySelector('small')?.remove();

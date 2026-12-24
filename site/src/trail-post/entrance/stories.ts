@@ -2,6 +2,7 @@
 import { catalog, readPicture as lifePicture } from '../bio/catalog';
 import { loadPublished as loadLessons, readLessonFile } from '../history/catalog';
 import { blocksOf } from '../history/lesson';
+import { joinDigits } from './digits';
 import { eras, stageOf, type Era } from './eras';
 
 export type Kind = 'life' | 'event';
@@ -38,11 +39,12 @@ const roman = (numeral: string) =>
   }, 0);
 
 /** The last year that the words of a date name: «2013–2014», «XI–XIII століття», «80–40 роки до н. е.». */
-export function lastYear(year: number, date: string): number {
+export function lastYear(year: number, when: string): number {
+  const date = joinDigits(when);
   if (/тому/.test(date)) return year; // «15 000 років тому» names no year.
-  // A number below 100 can be a day. It is a year when «рік» or «до н. е.» follows.
+  // A number below 100 can be a day. It is a year when «рік», «до н. е.» or nothing follows.
   const numbers = date.matchAll(
-    /[IVXLC]+|\d{3,}|(?<!\d)\d{1,2}(?=(\s*[–-]\s*\d+)?\s*(р[оі]к|до\s+н))/g,
+    /[IVXLC]+|\d{3,}|(?<!\d)\d{1,2}(?=(\s*[–-]\s*\d+)?\s*(р[оі]к|до\s+н|$))/g,
   );
   const named = [...numbers].map(({ 0: number, index }) => {
     const rest = date.slice(index);
@@ -53,6 +55,9 @@ export function lastYear(year: number, date: string): number {
   });
   return Math.max(year, ...named);
 }
+
+/** «тепер Феодосія» gives the name that a reader may look for. */
+export const nameToday = (place = '') => place.match(/(?<=тепер )\p{Lu}[\p{L}’-]*/u) ?? [];
 
 /** Every published story, in the order the editors gave them. */
 export function loadStories(): Story[] {
@@ -78,20 +83,25 @@ export function loadStories(): Story[] {
     line: entry.whats_new.uk,
     picture: entry.opening.file,
   }));
+  // `period` can name later times too, such as that of the researchers. A list needs one time.
+  const time = ({ when, year }: { when?: string; year: number }) =>
+    when ?? (year < 0 ? -year + ' рік до н. е.' : String(year));
   const events = loadLessons().map((lesson) => ({
     kind: 'event' as const,
     slug: lesson.slug,
     href: lesson.href,
     title: lesson.title,
-    years: lesson.when ?? lesson.period,
+    years: time(lesson),
     from: lesson.year,
-    to: lastYear(lesson.year, lesson.when ?? lesson.period),
+    to: lastYear(lesson.year, time(lesson)),
     stage: stageOf(lesson.year),
     places: [
       ...new Set([
         ...(lesson.place ?? []),
         ...blocksOf(lesson).flatMap((block) =>
-          block.type === 'map' ? block.stops.map((stop) => stop.name) : [],
+          block.type === 'map'
+            ? block.stops.flatMap(({ name, place }) => [name, ...nameToday(place)])
+            : [],
         ),
       ]),
     ],
