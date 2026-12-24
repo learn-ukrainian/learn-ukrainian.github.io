@@ -159,12 +159,17 @@ Every period below cites at least one commit that resolves on `main`.
    a fact, and a date taken from a letter for the date of the event. The editor opens each
    passage again before changing anything, because the checker also errs, and then corrects
    every field that repeats the statement.
+
+   This step is fixed since 2026-12-24. A record in the repository names who compared what, and CI
+   refuses a public page, or a later change of a sentence, without it. The order for the checker, the
+   two commands and what the record does not prove:
+   [Every Statement Against Its Source](source-check.md).
 9. **Final review and publication.**
    New biographies and corrections to published lives both go through the rendered-page
    review below, and repeat it on the corrected revision. Since 2026-12-23 a life that has
    passed it goes public without a further approval.
    - *First publication:* a small pull request sets `published`, adds the `whats_new` note
-     and puts the person into `series.json`. The shared test `trail-post-bio-series.test.ts`
+     and puts the person into `series.json`. The record of step 8 comes with it. The shared test `trail-post-bio-series.test.ts`
      checks every life, hidden or public, so a new life brings no test file of its own.
    - *Correction of a public life:* its date in `whats_new` and its place in `series.json`
      stay as they are.
@@ -222,6 +227,8 @@ the shared template.
 The history lessons use the same design as the biographies. An approved lesson page is imported
 into data; the import stops if a word, stress mark, link or picture would change. The steps and the
 shape of the data are in [`site/src/trail-post/history/README.md`](../../site/src/trail-post/history/README.md).
+Before `published` is set, every statement is compared with its source, as in step 8 above:
+[Every Statement Against Its Source](source-check.md).
 
 ## Verification Notes
 
