@@ -65,7 +65,10 @@ export function faults(film, lesson) {
       const at = `${shot.id}, "${line.say}"`;
       if (line.for < need) found.push(`${at}: seen for ${line.for} s, a learner needs ${need.toFixed(1)} s`);
       if (line.at < 0 || line.at + line.for > shot.seconds + 0.001) found.push(`${at}: is seen outside its shot`);
-      if (!passages.some((p) => p.includes(plain(line.say)))) found.push(`${at}: the lesson does not say this`);
+      // A sentence cut out of a longer one may begin with a capital letter; nothing else may differ.
+      const said = plain(line.say);
+      const inside = said[0].toLowerCase() + said.slice(1);
+      if (!passages.some((p) => p.includes(said) || p.includes(` ${inside}`))) found.push(`${at}: the lesson does not say this`);
     }
     start += shot.seconds;
   }

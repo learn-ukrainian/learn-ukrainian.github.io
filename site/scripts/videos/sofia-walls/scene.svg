@@ -28,14 +28,17 @@
       <circle id="pool" r="430" fill="url(#s-pool)"/>
       <g transform="translate(494 536) scale(.38 .40)">
         <g opacity=".14"><g data-include="art/etching.svg" data-as="dim"/></g>
+        <!-- The dove is older than the deed: it stands on the wall before the first letter is written over it. -->
+        <g id="dove-before" style="--w:12"><g data-include="art/etching.svg" data-as="old"/></g>
         <g id="gold" style="--w:7"><g data-include="art/etching.svg" data-as="gold"/></g>
       </g>
-      <g data-still="2.4 0 0 1500 1176">
+      <g id="deed-faint" data-still="2.4 0 0 1500 1176">
         <g stroke="#07131f" stroke-width="5" opacity=".5" transform="translate(2 3)"><use href="#dim-inscription"/></g>
         <g stroke="#fff2d6" stroke-width="4" opacity=".12"><g data-include="art/inscription-88.svg" data-as="dim"/></g>
       </g>
       <g id="lit" stroke="#fff2d6" stroke-width="4.4"><g data-include="art/inscription-88.svg" data-as="lit"/></g>
       <g id="row-end" stroke="#ffb45a" stroke-width="7" opacity="0"><use href="#lit-line-11-end"/></g>
+      <g id="row-next" stroke="#ffb45a" stroke-width="7" opacity="0"><use href="#lit-line-12-start"/></g>
       <g id="beam" opacity="0"><path fill="url(#s-beam)" d="M-60-700H190L420 1500H-420Z"/></g>
       <g id="eye-light" opacity="0"><circle r="26" fill="url(#s-spark)"/><path fill="#fffbe6" d="M0-30Q2-3 19 0Q2 3 0 30Q-2 3-19 0Q-2-3 0-30"/></g>
       <circle id="ember" r="13" fill="url(#s-spark)"/>

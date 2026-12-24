@@ -5,3 +5,5 @@ section > p.invite { font-size: 72px; color: #ffb886; }
 .tall section > p { left: 540px; top: 1340px; max-width: 900px; font-size: 72px; }
 .tall section > p.title { font-size: 116px; }
 .tall section > p.invite { font-size: 88px; }
+/* The dove that was there before the deed: an old, pale scratch, not yet gold. */
+#wall--dove-before g { stroke: #efe4c4; }
