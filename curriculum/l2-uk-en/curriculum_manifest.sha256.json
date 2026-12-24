@@ -14345,10 +14345,6 @@
       "sha256": "6c19c099385138e5882f8732517e5dd377de988fc0eef2614f99f68da40c6861"
     },
     {
-      "path": "site/src/content/docs/hist/index.mdx",
-      "sha256": "b36d5bdc440de0c1f9f7ef26b7ba8be1a154eeae86f8f9620803150d49b4aadd"
-    },
-    {
       "path": "site/src/content/docs/index.mdx",
       "sha256": "f66f03619fc5ccb521c7aa6f7b198219ed7defed5d19658939e1473aad20cf0c"
     },

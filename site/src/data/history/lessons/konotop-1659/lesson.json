@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/konotop-1659/render/draft.html",
     "sha256": "0e5cf563302f344cfe32def185f3c8e4d2dda5ac564fa4332e73f7d39c30c6f8"
@@ -2017,5 +2017,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "The Messenger Must Wait",
+    "uk": "Гетьман Іван Виговський затримав посланця. Хотів відіслати його назад «з чимось певним і приємним».",
+    "en": "Hetman Ivan Vyhovskyi kept the messenger back. He wanted to send him home “with something certain and pleasant”."
+  }
 }

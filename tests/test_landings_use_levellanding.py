@@ -163,11 +163,12 @@ def test_count_landing_matches_generated_curriculum_state(track: str) -> None:
 
 
 @pytest.mark.needs_sparse_tree("site/src/content", "curriculum")
-def test_bio_generator_cannot_recreate_the_retired_course_index() -> None:
+@pytest.mark.parametrize("section", ["bio", "hist"])
+def test_generator_cannot_recreate_a_retired_course_index(section: str) -> None:
     curriculum = yaml.safe_load((PROJECT_ROOT / "curriculum" / "l2-uk-en" / "curriculum.yaml").read_text("utf-8"))
-    assert curriculum["levels"]["bio"]["modules"]
-    assert generate_landing_pages.generate_landing_page("bio", curriculum) == ""
-    assert not (DOCS_ROOT / "bio" / "index.mdx").exists()
+    assert curriculum["levels"][section]["modules"]
+    assert generate_landing_pages.generate_landing_page(section, curriculum) == ""
+    assert not (DOCS_ROOT / section / "index.mdx").exists()
 
 
 def _tracks_with_modules() -> list[str]:
@@ -191,6 +192,12 @@ def test_track_landing_module_count_matches_curriculum_stats(track: str) -> None
         # The catalogue lists published biographies independently of course module counts.
         landing = (ROUTER_PATH.parent / "bio" / "index.astro").read_text(encoding="utf-8")
         assert "<TrailPostShell" in landing
+        assert "moduleCount" not in landing
+        return
+    if track == "hist":
+        # The section lists published lessons, and its gate is the published lesson itself.
+        landing = (ROUTER_PATH.parent / "hist" / "[...index].astro").read_text(encoding="utf-8")
+        assert "loadPublished" in landing
         assert "moduleCount" not in landing
         return
     text = (DOCS_ROOT / track / "index.mdx").read_text(encoding="utf-8")

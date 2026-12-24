@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/khreshchennia-988/render/draft.html",
     "sha256": "2363aa372f1503ab2d23997aafbe63287632982ada8b6c26ece8c7642f25e76e"
@@ -1623,5 +1623,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "The Baptism of Rus in 988",
+    "uk": "Хто тримав немовлят, коли хрестили Київ? Одні кияни стояли у воді по шию, інші по груди.",
+    "en": "Who held the infants when Kyiv was baptised? Some of its people stood in the water up to their necks, others up to their chests."
+  }
 }

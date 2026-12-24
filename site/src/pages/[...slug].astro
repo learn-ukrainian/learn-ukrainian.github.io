@@ -292,7 +292,7 @@ const searchItems: SearchItem[] = [
 export async function getStaticPaths() {
   const normalizeDocId = (id: string) => id.replace(/\.mdx?$/, '').replace(/\/index$/, '');
   // File routes own these sections, including their landing pages.
-  const dedicated = new Set(['bio']);
+  const dedicated = new Set(['bio', 'hist']);
   const publicLessonPrefixes = new Set(PUBLIC_TRACK_IDS.filter((id) => !dedicated.has(id)));
   const hiddenDocs = new Set(['a1-v1/review-clears-needs-human']);
   const configuredTracks = [...publicLessonPrefixes];

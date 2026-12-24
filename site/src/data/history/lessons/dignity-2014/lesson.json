@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/dignity-2014/render/draft.html",
     "sha256": "da5835814b69ab0d9b9dc95d5c0a77037e0aa815ae180a74a6895eae4627b26a"
@@ -1823,5 +1823,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "The Revolution of Dignity. Voices of the Maidan",
+    "uk": "Тієї зими в центрі Києва виросло ціле містечко. Борщ варили надворі, у величезних каструлях. Книжки в бібліотеці видавали під чесне слово.",
+    "en": "That winter a whole town grew up in the centre of Kyiv. Borshch was cooked outdoors in enormous pots. The library lent books on a reader’s word of honour."
+  }
 }

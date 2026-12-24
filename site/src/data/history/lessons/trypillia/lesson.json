@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/trypillia/render/draft.html",
     "sha256": "c3b7a8580070fad8a9f86cf67a1efb84f90d06e09b9fa2e1322007478b6eeae3"
@@ -1801,5 +1801,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "How Many Houses in One Evening?",
+    "uk": "Сутеніє, люди розпалюють вогнища. Скільки хат світилося б у темряві?",
+    "en": "Dusk is falling and people are lighting their fires. How many houses would glow in the dark?"
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/sofia-walls-team/render/draft.html",
     "sha256": "cc68be38cd531443132315a51c81be5d8736f4d27b32160864cc2018eb08b11b"
@@ -1682,5 +1682,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "The Walls of Saint Sophia Speak",
+    "uk": "Княгиня купила землю. Серед свідків були Яким, Степко, Данило, Марко та ще ціла низка людей. Як звали саму княгиню?",
+    "en": "A princess bought land. Among the witnesses were Yakym, Stepko, Danylo, Marko and a whole row of others. What was the name of the princess herself?"
+  }
 }
