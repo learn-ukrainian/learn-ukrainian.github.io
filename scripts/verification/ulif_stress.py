@@ -110,9 +110,17 @@ def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[di
     """Return each stress choice once, retaining every supporting form row."""
     from scripts.verification.stress import (
         _build_match,
+        _load_override_data,
         _stress_positions_in_marked_string,
         _strip_stress,
+        _verb_override_readings,
     )
+
+    # The Atlas builder and its validator read ULIF here, not through verify_stress.
+    corrected = _verb_override_readings(
+        form, select_analyses(vesum, supplied, lemma), override_data=_load_override_data()
+    )
+    vesum = [v for v in vesum if not any(v in match["vesum_analyses"] for match in corrected)]
 
     with one_generation():  # every spelling is read from the same generation
         rows = ulif_stress_rows(form)
@@ -188,4 +196,4 @@ def readings(form: str, *, supplied: set[str], lemma: str | None, vesum: list[di
                 match.update(choice)
         witnesses = match["vesum_analyses"]
         match["vesum"] = witnesses[0] if len(witnesses) == 1 else None
-    return list(grouped.values())
+    return [*corrected, *grouped.values()]

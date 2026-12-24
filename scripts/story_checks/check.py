@@ -77,8 +77,9 @@ def _answered(answer: str, asked: list[str], sign: str) -> set[str]:
 
 
 def _ulif_forms(reading: dict[str, Any]) -> set[str]:
-    """A reading that several lists share names only one of them; the others stand below it."""
-    own = {reading["stressed_form"].lower()} if reading["source"] == "ulif" else set()
+    """A reading that several lists share names only one of them; the others stand below it. An override is our sourced
+    correction of ULIF (scripts/data/stress_overrides.yaml), so it stands in its place."""
+    own = {reading["stressed_form"].lower()} if reading["source"] in ("ulif", "override") else set()
     return own.union(*map(_ulif_forms, reading.get("supporting_readings", ())))
 
 

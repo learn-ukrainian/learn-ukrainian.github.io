@@ -373,3 +373,25 @@ def test_paradigm_row_kind_matches_the_card_partition():
     assert kind({"word_form": "судді", "tags": "noun:anim:p:v_zna:rare"}) == "marked"
     assert kind({"word_form": "подаваться", "tags": "verb:rev:imperf:inf"}) is None
     assert kind({"word_form": "", "tags": "noun:anim:p:v_naz"}) is None
+
+
+def test_atlas_prints_and_accepts_the_corrected_verb(monkeypatch):
+    """Defect: the Atlas repeats a wrong present of ULIF, or its validator rejects the corrected one."""
+    word, tags = "висувається", "verb:rev:imperf:pres:s:3"
+    wrong = {
+        **REVIEW["forms"]["висипається"][0],
+        "entry_key": "висуватися#1",
+        "normalized_query": "висуватися",
+        "canonical_headword": "висува́тися",
+        "form_stressed": "вису́вається",
+        "stress_vowel_indices": "[3]",
+    }
+    analysis = {"lemma": "висуватися", "pos": "verb", "tags": tags}
+    rows = [{**analysis, "word_form": word}]
+    _install(monkeypatch, {"forms": {word: [wrong]}, "vesum_words": {word: [analysis]}, "lemmas": {"висуватися": rows}})
+    morphology = enrich_manifest._morphology("висуватися")
+    assert [(r["stress"], r["stress_source"]) for r in morphology["forms"]] == [("висува́ється", "override")]
+    entry = {"lemma": "висуватися", "enrichment": {"morphology": morphology}}
+    assert validate_paradigm_stress.validate_manifest_stress({"entries": [entry]})["disagreement_count"] == 0
+    morphology["forms"][0]["stress"] = wrong["form_stressed"]
+    assert validate_paradigm_stress.validate_manifest_stress({"entries": [entry]})["disagreement_count"] > 0

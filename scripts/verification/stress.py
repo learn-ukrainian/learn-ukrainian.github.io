@@ -196,6 +196,63 @@ def _scoped_override_readings(
     return list(grouped.values())
 
 
+_VERB_PERSON_RE = re.compile(r":(?:pres|perf:futr):([sp]:[123])")
+
+
+def _corrected_vowel(form: str, analysis: dict, entry: dict[str, Any]) -> int | None:
+    """Where ``entry`` puts the stress in this form of its verb; None when the entry says nothing about the form."""
+    model, (vowel,) = _stress_positions_in_marked_string(entry["form"])
+    tags = analysis.get("tags", "")
+    found = _VERB_PERSON_RE.search(tags)
+    person = found[1] if found else ""
+    ending = model.removesuffix("ся")[vowel + 1 :]
+    if entry.get("every_form"):
+        covered = True
+    elif ending.startswith("є"):  # висува́єшся: also висува́юся, висува́йся, висува́ючись
+        covered = bool(person) or ":impr:" in tags or analysis.get("pos") == "advp"
+    elif _count_vowels(ending):  # зава́лишся, but завалю́ся
+        covered = person not in ("", "s:1")
+    else:  # псує́шся, псуємо́ся: the last vowel in every person
+        plain = form[:-2] if model.endswith("ся") else form
+        return max(i for i, ch in enumerate(plain) if ch in _UKRAINIAN_VOWELS) if person else None
+    return vowel if covered and form[: vowel + 1].casefold() == model[: vowel + 1] else None
+
+
+def _verb_override_readings(form: str, analyses: list[dict], *, override_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """The right stress of the verb forms whose ULIF table is wrong (``verb_overrides``)."""
+    from scripts.verification.ulif_stress import analysis_features
+
+    verbs = override_data.get("verb_overrides", {})
+    straight = form.translate(str.maketrans("’ʼ", "''"))
+    grouped: dict[int, dict[str, Any]] = {}
+    for analysis in analyses:
+        lemma = analysis.get("lemma", "")
+        if analysis.get("pos") == "advp":  # VESUM gives an adverbial participle as its own lemma
+            lemma = re.sub(r"ючи(сь)?$", lambda m: "тися" if m[1] else "ти", lemma)
+        entry = verbs.get(lemma)
+        vowel = _corrected_vowel(straight, analysis, entry) if entry else None
+        if vowel is None:
+            continue
+        features = analysis_features(analysis)
+        match = grouped.get(vowel)
+        if match is None:
+            match = grouped[vowel] = _build_match(form, [vowel + 1], sorted(features), override_applied=True)
+            match.update(source="override", evidence=[], vesum_analyses=[])
+        match["required_tags"] = sorted(features & set(match["required_tags"]))
+        kind = "source" if "source" in entry else "inferred"
+        match["evidence"].append({"dictionary": "СУМ-20", "corrects": "ULIF", kind: entry[kind]})
+        match["vesum_analyses"].append(analysis)
+    if len(grouped) == 1:
+        # «завалиться» is also a short infinitive. No source has its stress; the trie would give it the wrong
+        # mark of the ULIF table again.
+        match = next(iter(grouped.values()))
+        short = [a for a in analyses if ":inf:short" in a.get("tags", "") and a not in match["vesum_analyses"]]
+        match["vesum_analyses"] += short
+    for match in grouped.values():
+        _attach_vesum(match, match["vesum_analyses"])
+    return list(grouped.values())
+
+
 def _pending_stress_reason_from(word: str, override_data: dict[str, Any]) -> str | None:
     pending = override_data.get("stress_pending", {})
     return pending.get(word.translate(str.maketrans("’ʼ", "''"))) if isinstance(pending, dict) else None
@@ -663,6 +720,7 @@ def _verify_stress_pinned(
             result["reason"] = "VESUM morphology unavailable to verify scoped stress override"
             return result
         matches = _scoped_override_readings(lookup_key, selected, override_data=snapshot_data)
+        matches += _verb_override_readings(lookup_key, selected, override_data=snapshot_data)
         remaining = [v for v in selected if not any(v in m["vesum_analyses"] for m in matches)]
         for match in ulif_readings(lookup_key, supplied=supplied, lemma=lemma, vesum=remaining):
             agreeing = next((m for m in matches if m["vowel_indices"] == match["vowel_indices"]), None)
@@ -754,6 +812,9 @@ def stress_call_summary(payload: dict[str, Any] | None, *, word: str | None = No
             shown = ", ".join(forms[:3])
             if len(forms) > 3:
                 shown += f" (+{len(forms) - 3} more)"
+            evidence = [e for m in matches or [] if isinstance(m, dict) for e in m.get("evidence") or []]
+            if any("corrects" in e for e in evidence):
+                shown += " (corrected after СУМ-20; ULIF has another stress)"
             line = f"{label} — {status}: {shown}"
         else:
             line = f"{label} — {status}"

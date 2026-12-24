@@ -18,6 +18,19 @@ dictionary evidence is needed for the other analysis. `supporting_readings`
 retains both original source envelopes and their separate lemma/case witnesses;
 the scoped override is never extended to the noun analysis.
 
+`verb_overrides` in the same file correct the present or simple future of verbs
+whose ULIF table contradicts the entry without `-ся` or its own infinitive
+(`вису́вається` beside `висува́є` and `висува́тися`, #13883). A ULIF entry that
+agrees with itself is never corrected. One marked form for each verb gives the
+other persons. The evidence is `source`, the endings that СУМ-20 prints for the
+verb, or `inferred`, for a verb that СУМ-20 does not print. The reading says
+`source: override`, and its evidence says that it corrects ULIF; do not cite it
+as ULIF. `ulif_stress.readings` applies the corrections too, because the Atlas
+builder and its validator read ULIF there. A spelling that is also a short
+infinitive (`завалиться`) keeps the corrected stress unless the caller names the
+infinitive. Without VESUM no correction applies and the trie still answers with
+the wrong mark, labelled `trie`.
+
 Each ULIF row must also join a VESUM analysis of the form by its entry-key
 lemma (without the homonym suffix), POS and compatible morphology. Pronouns
 retain their pronoun POS; NOUN and PROPN are distinct. Capitalized input also
