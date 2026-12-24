@@ -102,7 +102,7 @@ Consonants have no recording of their own: the free ones add a vowel, which woul
 
 ## Open
 
-- No person has listened to all 68 files in this page yet. On 24 December 2026 Gemini Neon wrote down each file without knowing the word, and every word and stress was right.
+- No person has listened to all 68 files in this page yet. On 24 December 2026 Gemini Neon wrote down each file without knowing the word, and every word was right, and so was the stress of every single word.
 - The videos load from YouTube's privacy address. That they play could not be proven on the build machine, because YouTube asks it to sign in.
 - The vowels alone come from three voices.
 - The handwriting is drawn for this lesson. A teacher should look at the letters outside exercise 5.
