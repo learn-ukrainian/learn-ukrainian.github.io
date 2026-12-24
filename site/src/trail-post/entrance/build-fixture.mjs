@@ -164,7 +164,10 @@ export async function buildEntrances({ lives = 410, events = 140 } = {}) {
   const times = [
     () => ({}),
     (year) => ({ when: year < 0 ? 'близько ' + -year + ' року до н. е.' : String(year) }),
-    (year) => ({ when: Math.abs(year) + '–' + Math.abs(year + 2), until: year + 2 }),
+    (year) => ({
+      when: Math.abs(year) + '–' + Math.abs(year + 2) + (year < 0 ? ' до н. е.' : ''),
+      until: year + 2,
+    }),
     (year) =>
       year < 0
         ? { until: year + 100 }

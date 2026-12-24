@@ -98,15 +98,13 @@ test('a lesson whose time is a span names its last year (defect class: last_year
   );
   const fits = (over: object) => lessonSchema.safeParse({ ...lesson, ...over }).success;
   expect(fits({})).toBe(true);
-  for (const when of [
-    'XI–XIII століття',
-    'XI ст.',
-    '2013–2014',
-    '80 — 90 рр.',
-    'III тис. до н. е.',
-  ])
+  for (const when of ['XI–XIII століття', 'XI ст.', '1054–1300', 'між 1054 і 1300 роками', '1300'])
     expect(fits({ when, until: undefined }), when).toBe(false);
-  expect(fits({ when: '1240', until: undefined })).toBe(true);
+  expect(fits({ when: '1054', until: undefined })).toBe(true);
+  expect(fits({ when: '1 054 рік', until: undefined })).toBe(true);
+  expect(fits({ year: -3800, when: 'близько 3800 року до н. е.', until: undefined })).toBe(true);
+  expect(fits({ year: -3800, when: '3800', until: undefined })).toBe(false);
+  expect(fits({ year: 1, until: 0 })).toBe(false);
   expect(fits({ until: lesson.year })).toBe(false);
 });
 

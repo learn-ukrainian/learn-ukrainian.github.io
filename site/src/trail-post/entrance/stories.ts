@@ -159,5 +159,5 @@ export const byEra = (stories: Story[]): Group[] =>
 export const pictureOf = (story: Story) =>
   (story.kind === 'life' ? lifePicture : readLessonFile)(story.slug, story.picture + '.webp');
 /** A life and a lesson may share a slug. */
-export const thumbName = ({ kind, slug }: Story) => (kind === 'event' ? 'event-' : '') + slug;
+export const thumbName = ({ kind, slug }: Story) => (kind === 'event' ? 'event/' : '') + slug;
 export const thumbHref = (story: Story) => '/hist/era/thumb/' + thumbName(story) + '.webp';

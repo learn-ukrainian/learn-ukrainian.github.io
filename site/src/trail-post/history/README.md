@@ -23,8 +23,9 @@ Run these from `site/`.
    `cover.caption` in `lesson.json`, in the words of the note under that picture.
 
    For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
-   (`["Київ"]`), to `lesson.json`. When the time is a span (`"XI–XIII століття"`), add `until`, its last
-   year (`1300`). A search finds the lesson by every year from `year` to `until`.
+   (`["Київ"]`), to `lesson.json`. The first place stands in the lists; regions and
+   other names that a reader may look for follow it. When `when` is more than the one year of `year`
+   (`"XI–XIII століття"`), add `until`, the last year (`1300`). A search finds the lesson by every year from `year` to `until`.
 
 3. The import stops, and says where, when a word, stress mark, link or picture would change, when
    the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a

@@ -13,10 +13,12 @@ interface Props {
 const { kind, groups, places } = Astro.props;
 const life = kind === 'life';
 // The row shows the first and the last year as numbers: «XI–XIII століття (1054–1300)».
-const dates = ({ years, from, to }: Story) =>
-  life || [from, to].every((year) => joinDigits(years).includes(String(Math.abs(year))))
+const dates = ({ years, from, to }: Story) => {
+  const named = [from, to].every((year) => joinDigits(years).includes(String(Math.abs(year))));
+  return life || (named && (from > 0 || /до\s+н/.test(years)))
     ? years
     : years + ' (' + yearsOf(from, to) + ')';
+};
 const count = groups.reduce((sum, group) => sum + group.stories.length, 0);
 // The part of a name that the letter stands for is set in bold.
 const parts = (story: Story) => {
@@ -88,10 +90,14 @@ const parts = (story: Story) => {
   for (const { row } of rows) row.querySelector('small')?.remove();
 
   function search() {
-    // In «2014 рік» the number alone says it.
+    // In «2014 рік» the number alone says it, and «80 року до н. е.» means -80.
     const words = joinDigits(plain(field.value))
       .split(/\s+/)
-      .filter((word) => word && !/^(рік|році|рок[уи]|років|рр?\.?)$/.test(word));
+      .filter((word) => word && !/^(рік|році|рок[уи]|років|рр?\.?)$/.test(word))
+      .join(' ')
+      .replace(/(?<![-\d])(\d+) до( н\.?( ?е\.?)?)?$/, '-$1')
+      .split(' ')
+      .filter(Boolean);
     let found = 0;
     for (const { row, title, years, era, places, from, to } of rows) {
       row.querySelector('small')?.remove();
@@ -101,7 +107,7 @@ const parts = (story: Story) => {
         const [, minus, year] = word.match(/^(-?)(\d+)$/) ?? [];
         if (year && (minus ? [-year] : [Number(year), -year]).some((y) => from <= y && y <= to))
           return true;
-        if (year?.length > 2) return false;
+        if (minus || year?.length > 2) return false;
         if (title.includes(word) || years.includes(word) || era.includes(word)) return true;
         const match = places.find((name) => plain(name).includes(word));
         if (match) place = match;

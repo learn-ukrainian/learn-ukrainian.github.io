@@ -171,6 +171,7 @@ test('a reader finds a lesson by each year its date names (defect class: year_of
   }
   for (const [query, { href }] of [
     ['-' + span.until, span],
+    [String(-ancient.year).slice(1) + ' до н. е.', ancient],
     ['2019', bare],
   ] as const) {
     await page.getByRole('searchbox').fill(query);
@@ -247,7 +248,7 @@ test('the largest era shows all its people and events, stage by stage (defect cl
       ({ year }) => stages.findLast(({ from }) => from <= year)!.id === id,
     );
     expect(events.length, id).toBeGreaterThan(0);
-    expect([...new Set(links)].sort(), id).toEqual(events.map(({ href }) => href).sort());
+    expect(links.sort(), id).toEqual(events.map(({ href }) => href).sort());
   }
   const stage = page.locator('section.stage.both').first();
   const [events, people] = await Promise.all(
@@ -284,6 +285,7 @@ test.describe('without JavaScript', () => {
     for (const { href, year, until = year } of lessons()) {
       const row = page.locator('.finder li:visible', { has: page.locator(`a[href="${href}"]`) });
       for (const shown of [year, until]) await expect(row).toContainText(String(Math.abs(shown)));
+      if (year < 0) await expect(row).toContainText('до н. е.');
     }
   });
 

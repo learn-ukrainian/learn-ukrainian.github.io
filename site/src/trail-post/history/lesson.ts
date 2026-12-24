@@ -179,10 +179,15 @@ export const lessonSchema = z
     message: 'A published lesson needs its announcement',
   })
   .refine(
-    ({ year, until, when }) => (until ? until > year : !/[–—-]|ст\.|століт|тис/.test(when ?? '')),
+    ({ year, until, when }) => {
+      if (until !== undefined) return until > year;
+      const one = when?.match(/^(?:близько\s)?(\d[\d\s]*?)(?:\s(?:рік|року))?(\sдо\sн\.\sе\.)?$/);
+      return !when || (one && Number(one[1].replace(/\s/g, '')) * (one[2] ? -1 : 1) === year);
+    },
     {
       path: ['until'],
-      message: 'A lesson whose time is a span needs its last year, later than `year`',
+      message:
+        'Unless `when` is the one year of `year`, the lesson needs its last year, a later one',
     },
   );
 
