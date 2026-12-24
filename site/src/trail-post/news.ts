@@ -4,7 +4,10 @@ import { isPublicTrack } from '../lib/public-tracks';
 import { loadPublished } from './bio/catalog';
 import { publication, text } from './publication';
 
-// Only track entrances can be linked literally. Resolve individual lives through
+// A public page outside the tracks that an announcement may link to.
+const PAGES = ['/sophia-names/'];
+
+// Only track entrances and these pages can be linked literally. Resolve individual lives through
 // the published catalog so drafts and retired slugs cannot slip into the feed.
 const notice = publication.safeExtend({
   id: z.string().regex(/^(?!bio-)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/),
@@ -50,10 +53,10 @@ export function loadNews(stories = loadPublished(), extras: unknown = notices): 
     } else {
       if (
         !href ||
-        !isPublicTrack(href.slice(1, -1)) ||
+        !(PAGES.includes(href) || isPublicTrack(href.slice(1, -1))) ||
         (href === '/bio/' && item.kind === 'section')
       ) {
-        throw new Error(item.id + ': expected a public track entrance');
+        throw new Error(item.id + ': expected a public track entrance or page');
       }
       news.push({ ...item, href, era: item.kind === 'correction' ? 'quiet' : 'pine' });
     }
