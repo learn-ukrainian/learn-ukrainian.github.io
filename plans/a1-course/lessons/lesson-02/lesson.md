@@ -15,11 +15,11 @@ Olena’s parents are in the hall.
 | Olena | **Це ма́ма, а це та́то.** | This is Mum, and this is Dad. |
 | Olena | **Ма́ма тут, а та́то там.** | Mum is here, and Dad is over there. |
 
-**Це** ▶ means “this is”, so **Це ма́ма** is a whole sentence.
+**Це** ▶ is “this”. Ukrainian needs no word for “is” here, so **Це ма́ма** (“This is Mum”) and **Ма́ма тут** (“Mum is here”) are whole sentences.
 
 **А** ▶ sets two people or things side by side, as Olena does with her parents. In English it’s usually “and”, sometimes “but”.
 
-**Тут** ▶ is “here” and **там** ▶ is “there”. You’ve also met **як** ▶, “how”, in the question about someone’s name.
+**Тут** ▶ is “here” and **там** ▶ is “there”.
 
 ### Exercises
 
@@ -32,7 +32,7 @@ Olena’s parents are in the hall.
 | тут | here | тут is the place where you are. |
 | там | there | там is a place further away. |
 | так | yes | так is “yes”. |
-| як | how | як asks “how”. |
+| а | and, but | а sets two people or things side by side. |
 
 > Heard after each answer: the word
 
@@ -132,16 +132,16 @@ Before **а**, **о** and **у** they’re hard too, like the **Н** in **Окс
 
 ### Exercises
 
-**Exercise 6. Hard or soft?** *Listen to each word and sort it by its first consonant.*
+**Exercise 6. Hard or soft?** *Tap each word to hear it, then sort it by its first consonant.*
 
 | Hard | Soft |
 | --- | --- |
-| не: Н before е is hard. | ні: Н before і is soft. |
+| не: Н before е is hard. | Ні́на: Н before і is soft. |
 | це: Ц before е is hard. | ціна́: Ц before і is soft. |
 | село́: С before е is hard. | сік: С before і is soft. |
-| Оле́на: Л before е is hard. | лі́то: Л before і is soft. |
+| Оле́на: Her name begins with a vowel. Л is the first consonant, and before е it’s hard. | лі́то: Л before і is soft. |
 
-> Heard after each answer: the word
+> Heard when a word is tapped: the word
 
 **Exercise 7. The missing vowel.** *Listen and choose е or і.*
 
@@ -188,7 +188,7 @@ There’s a picture on Olena’s wall, with a windmill, a village and red flower
 
 ### The whole evening
 
-Later the cat joins them at the table and sits down right beside the glass.
+Now the cat is on the table too, right beside the glass.
 
 > **Це Оле́на, а це Ні́на. Ма́ма тут, а та́то там. Це сік? Так, це сік. А це? Це не сік. Це кіт!**
 
@@ -212,9 +212,9 @@ You might say **Це ма́ма** as you show someone a family photo, or **Це 
 | Sentence | Choices | After the answer |
 | --- | --- | --- |
 | This isn’t juice. **Це … сік.** | ні · **не** | ні means “no”. Here we need “not”. · не goes just before the word for “juice”. |
-| No, this is Nina. **…, це Ні́на.** | **ні** · не | ні is the answer “no”. · не means “not”. Here the speaker is answering “no”. |
+| No, this is Nina. **…, це Ні́на.** | **Ні** · Не | Ні is the answer “no”. · Не means “not”. Here the speaker is answering “no”. |
 | Dad isn’t here. **Та́то … тут.** | **не** · ні | не before тут gives “not here”. · ні would answer a question with “no”. |
-| No, the cat is there. **…, кіт там.** | не · **ні** | не means “not”. Here the speaker answers “no”. · ні means “no”. The rest tells us where the cat is. |
+| No, the cat is there. **…, кіт там.** | Не · **Ні** | Не means “not”. Here the speaker answers “no”. · Ні means “no”. The rest tells us where the cat is. |
 
 > Heard after each answer: не · ні · не · ні
 
@@ -234,7 +234,7 @@ One recording for all three questions: ▶
 | --- | --- | --- |
 | Which place do you hear after **це** in the first line? | **the metro** · a museum · a theatre | The first line names the metro. · You heard the name of the underground railway. · The speaker names a way to travel round the city. |
 | What’s the woman’s name in the second line? | Оле́на · **Окса́на** · Ні́на | Her name has С in the middle. · She’s called Окса́на. · Her name begins with О. |
-| Which place comes in line three? | a pharmacy · a school · **a bank** | The speaker names a place to keep money. · The place in line three is a bank. · The word you heard means “bank”. |
+| Which place comes in line three? | a pharmacy · a school · **a bank** | The speaker names a place to keep money. · This place has more to do with money than with lessons. · The word you heard means “bank”. |
 
 > Heard: five numbered lines of the free course PodorozhiUA, a metro, Oksana, a bank, Luka and an opera
 
@@ -260,7 +260,7 @@ You can learn both phrases by ear before you know all the letters.
 | --- | --- | --- |
 | You accept a glass of juice. | **Дя́кую!** ▶ · Приві́т! ▶ · Ні. ▶ | Дя́кую! is “Thank you!” · Приві́т! is a greeting. · Ні is “no”. |
 | Someone has just thanked you. | Так. ▶ · **Будь ла́ска!** ▶ · Дя́кую! ▶ | Так is “yes”. · Будь ла́ска! is “You’re welcome!” · Дя́кую! is what the other person said. |
-| A friend is at your door. | Дя́кую! ▶ · Будь ла́ска! ▶ · **Приві́т!** ▶ | Дя́кую! is “Thank you!” · Будь ла́ска! answers a thank-you. · Приві́т! is “Hi!” |
+| A friend is at your door. | Дя́кую! ▶ · Будь ла́ска! ▶ · **Приві́т!** ▶ | Дя́кую! is “Thank you!” · Будь ла́ска! is “please”, “here you are” or “you’re welcome”, not a greeting. · Приві́т! is “Hi!” |
 
 **Exercise 13. A glass of juice.** *Listen to Olena and say your two lines aloud.*
 
@@ -274,70 +274,64 @@ You can learn both phrases by ear before you know all the letters.
 
 ## 6. By hand
 
-Handwriting uses three lines. The lowest is the writing line, and that’s where the letters sit. Small letters reach the middle line. Capitals reach the top line, so they’re about two and a half times as tall as small letters. All the letters lean a little to the right.
-
-Most letters end with a short stroke up and to the right. It stops about halfway between the writing line and the middle line. That’s where the next letter starts.
+As in lesson 1, the letters stand on the writing line and lean a little to the right. Small letters reach the middle line and capitals the top line. Most letters end in a stroke that runs into the next one.
 
 ### The letter І і
 
-Small **і** begins on the middle line. The pen goes straight down, turns on the writing line and finishes with the short stroke up. The dot comes last.
-
-Capital **І** begins just below the top line, on the left. A short curve rises to the top line, then a long straight stroke comes down and curls to the left on the writing line. It has no dot, and the next letter starts separately beside it.
-
-A common slip is to give the capital a dot as well.
+- Capital: A short curve rises to the top line. Then a long straight stroke comes down and curls to the left on the writing line.
+- Small: Straight down from the middle line, then a turn on the writing line and out to the right. The dot comes last.
+- Before *т*: The last stroke of *і* runs up to the top of *т*.
+- A usual slip: The capital gets a dot as well. Only small *і* has one.
 
 ### The letter Л л
 
-Small **л** takes one continuous stroke. It starts with a little hook just above the writing line. The pen turns on that line and climbs to a point on the middle line. It comes straight down and finishes with the short stroke up.
-
-Capital **Л** takes the same path, but its point touches the top line.
-
-The hook is easy to forget. Without it, **л** gets lost in the letter before it.
+- Capital: A small hook just above the writing line, a long stroke up to a point on the top line, then straight down and out to the right. The pen stays on the paper.
+- Small: The same path, only as high as the middle line.
+- Before *о*: The last stroke of *л* runs up to the top of *о*.
+- A usual slip: The hook is missing. Without it, *л* gets lost in the letter before it.
 
 ### The letter Ц ц
 
-Small **ц** begins like **і**. From the writing line, the pen climbs back to the middle line, comes down a second time and turns. It makes a small loop below the writing line and comes out of the loop to join the next letter.
-
-Capital **Ц** begins with a small curve just below the top line. It follows the same path as the small letter, but the pen goes back up to the top line before coming down again. The loop stays small.
-
-The loop should stay small. A long one makes **ц** look like **у**.
+- Capital: It begins on the left, with a small curve just below the top line. The pen goes down, turns on the writing line and climbs back to the top line. Then it comes down again and makes a small loop to the left below the writing line.
+- Small: It begins like *і*, then climbs back to the middle line, comes down again and ends in the same small loop.
+- Before *е*: The loop of *ц* comes back up and leads into *е*.
+- A usual slip: The loop grows too long. Then *ц* looks like *у*.
 
 ### The letter Н н
 
-Small **н** has three parts. A straight stroke goes down from the middle line to the writing line. A short, level bar runs to the right from halfway down that stroke. The last stroke comes down from the middle line, turns and finishes with the short stroke up.
-
-Capital **Н** takes two strokes. The first is the same as capital **І**. The second begins halfway down the first. It sweeps up to the right and makes a narrow loop at the top line. It then comes down to the writing line and finishes with the short stroke up.
-
-The bar of small **н** belongs in the middle. When it slopes, the letter becomes hard to read.
+- Capital: The first stroke is the same as capital *І*. The second begins halfway down the first, sweeps up to the right and turns over to the left at the top line in a narrow loop. Then it comes straight down and out to the right.
+- Small: A straight stroke down from the middle line, and a short, level bar from halfway down that stroke to the right. The last stroke comes down from the middle line and turns out to the right.
+- Before *а*: The last stroke of *н* runs up to the top of *а*.
+- A usual slip: The bar sits too low or too high. It belongs halfway up.
 
 ### The letter С с
 
-Small **с** begins just under the middle line, on the right. The pen goes up and over to the left, down to the writing line and out to the right.
-
-Capital **С** is the same curve from the top line.
-
-The curve stays open on the right. Closed, it’s an **о**.
+- Capital: One curve. It starts just below the top line, on the right, goes up and over to the left, down to the writing line and out to the right.
+- Small: The same curve, only as high as the middle line.
+- Before *і*: The last stroke of *с* runs up to the top of *і*.
+- A usual slip: The curve closes. Then *с* becomes *о*.
 
 ### The letter Е е
 
-Small **е** begins inside the letter, just below the halfway point between the writing line and the middle line. The pen rises to the right and turns over at the middle line. It comes down on the left and runs out to the right along the writing line. That leaves a small open loop at the top.
+- Capital: One stroke, two curves. It starts just below the top line, on the right. The pen goes up and over to the left and turns in about halfway down. Then it makes a larger curve to the left, down to the writing line and out to the right.
+- Small: It starts inside the letter, just below halfway. The pen rises to the right, turns over at the middle line, comes down on the left and runs out to the right. That leaves a small open loop at the top.
+- Before *л*: The last stroke of *е* becomes the hook of *л*.
+- A usual slip: The loop is squeezed flat. Then *е* looks like *с*.
 
-Capital **Е** begins just below the top line, on the right. It’s made of two curves, both open to the right. The upper one is smaller than the lower one.
+### Three joined words
 
-The loop of small **е** needs a little space inside. Squeezed flat, it looks like **с**.
+*кіт* · *це* · *село*
 
 ### Exercises
 
-**Exercise 14. Six letters by hand.** *Watch each pair of letters, then trace it.*
+**Exercise 14. Letters and words by hand.** *Trace the letters and words, then copy the last word.*
 
 *І і* · *Л л* · *Ц ц* · *Н н* · *С с* · *Е е*
 
-**Exercise 15. Words by hand.** *Trace the words, then write the last one yourself below the model.*
+*сік* · *кіт* · *це* · *село* · *Ніна*
 
-*сік* · *кіт* · *це* · *село* · *Олена* · *Ніна*
-
-> Heard with the words: сік · кіт · це · село́ · Оле́на · Ні́на\
-> Written without tracing, with the model in view: *Ніна*
+> Heard with the words: сік · кіт · це · село́ · Ні́на\
+> Copied with the model in view: *Ніна*
 
 ## 7. Words from this lesson
 
@@ -345,7 +339,7 @@ The loop of small **е** needs a little space inside. Squeezed flat, it looks li
 
 | | | | |
 | --- | --- | --- | --- |
-| **це** ▶ | this is | **сік** ▶ | juice |
+| **це** ▶ | this, this is | **сік** ▶ | juice |
 | **ні** ▶ | no | **кіт** ▶ | cat |
 | **не** ▶ | not | **там** ▶ | there |
 | **а** ▶ | and, but | **Дя́кую!** ▶ | Thank you! |
@@ -359,7 +353,7 @@ The loop of small **е** needs a little space inside. Squeezed flat, it looks li
 | **кіно́** ▶ | cinema | **лі́то** ▶ | summer |
 | **ціна́** ▶ | price | | |
 
-**Exercise 16. Spelling.** *Type the word you hear without the stress mark.*
+**Exercise 15. Spelling.** *Type the word you hear without the stress mark.*
 
 Keys: ц у к е н · і а о л · с м т
 
@@ -374,7 +368,7 @@ Keys: ц у к е н · і а о л · с м т
 
 ## 8. A short check
 
-**Exercise 17. Five questions.** *Answer the five questions from memory.*
+**Exercise 16. Five questions.** *Answer the five questions from memory.*
 
 | Question | Choices | After the answer | Heard |
 | --- | --- | --- | --- |

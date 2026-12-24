@@ -19,4 +19,23 @@ Its questions led to three more changes:
 | The reading began without a word of introduction. | “Later the cat joins them at the table and sits down right beside the glass.” | Now “This isn’t juice. This is the cat!” has a reason. |
 | “copy the last one”, “without help” | “write the last one yourself below the model” | The two notes asked for different things. |
 
+## Part 6 again
+
+While this text was in review, lesson 1 got its handwriting part (8cc866a29e). Part 6 now has the same shape: capital, small letter, join, usual slip, three joined words, then one practice instead of two. Astra’s edits to part 6 went into the shorter sentences, so few of them are left word for word. The two exercises after it are now 15 and 16.
+
+## After the review of 549fd2d2ab
+
+Gemini 4 Neon read the lesson as a teacher and checked the Ukrainian. No form, stress or translation was wrong. Six findings stopped the text, and all six are repaired.
+
+| Finding | Repair |
+| --- | --- |
+| як has the letter я, which is not taught yet, and exercise 1 showed it before it was heard. | як is gone. Its row in exercise 1 now has а. |
+| Exercise 6 said “listen”, but the word was heard after the answer. | The word is heard when it is tapped. Exercise 7 is the one by ear alone. Ніна stands in for ні. |
+| The answer Ні began with a small letter at the start of a sentence. | Both choices have a capital there. |
+| “Це means ‘this is’” hid the rule: Ukrainian needs no word for “is”. | The sentence says so, with Це мама and Мама тут. |
+| A sloping bar in н is not a slip. | The slip is a bar that sits too low or too high. |
+| Capital Е had no direction. | One stroke, two curves, from start to end. |
+
+Its notes brought more: the cat that joined the table twice, Олена in exercise 6, two hints in exercises 11 and 12, the direction of the loops in Ц and Н, and the English of the reading behind a tap.
+
 Still open, and in the plan: a recorded question, a person who listens to the recordings, and a teacher who looks at the usual handwriting slips.

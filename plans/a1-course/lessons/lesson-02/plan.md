@@ -20,11 +20,11 @@ The evening comes back whole in “The whole evening”, 22 words without a new 
 | 3 Hard and soft | Н, Л, С, Ц before е and before і, four pairs by ear | 6, 7 | 7 |
 | 4 Yes, no and not | ні and не, a question by voice, the whole evening | 8 to 11 | 11 |
 | 5 Thank you | Дякую and the three uses of будь ласка | 12, 13 | 5 |
-| 6 By hand | the six letters explained one by one, then traced; six words | 14, 15 | 11 |
-| 7 Words from this lesson | to use, to recognise | 16 | 4 |
-| 8 A short check | five questions | 17 | 2 |
+| 6 By hand | the six letters explained one by one, three joined words, then practice | 14 | 12 |
+| 7 Words from this lesson | to use, to recognise | 15 | 4 |
+| 8 A short check | five questions | 16 | 2 |
 
-58 minutes together. This is an estimate; nobody has timed a learner. The six letter videos are extra.
+59 minutes together. This is an estimate; nobody has timed a learner. Part 6 is counted as in lesson 1: 5 minutes to read and watch, 7 to write. The six letter videos are extra.
 
 ## Exercises
 
@@ -35,25 +35,26 @@ The evening comes back whole in “The whole evening”, 22 words without a new 
 | 3 Which word is it? | Quiz | reading whole words by ear | 5 |
 | 4 Letter order | Anagram | word and spelling | 5 |
 | 5 Word stress | PracticeStress | hearing the stress | 6 |
-| 6 Hard or soft? | GroupSort | the first consonant by ear | 8 |
-| 7 The missing vowel | FillIn | е and і by ear | 6 |
+| 6 Hard or soft? | GroupSort | the rule: the next letter decides | 8 |
+| 7 The missing vowel | FillIn | hard and soft by ear, with е and і | 6 |
 | 8 What’s in the picture? | Quiz | це and це не with a picture | 4 |
 | 9 Ні or не? | Quiz | the two words in a sentence | 4 |
 | 10 The whole evening | Quiz | understanding the reading | 3 |
 | 11 Places in a city | Quiz | це and a name in real, longer speech | 3 |
 | 12 What do you say? | Quiz | the right word for a situation | 3 |
 | 13 A glass of juice | DialogueBox | saying one’s own lines | 5 |
-| 14 Six letters by hand | Handwriting | the six pairs of letters | 6 |
-| 15 Words by hand | Handwriting | joins; one word without help | 6 |
-| 16 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
-| 17 Five questions | Quiz | a look back | 5 |
+| 14 Letters and words by hand | Handwriting | the six pairs of letters, joins, one word copied | 11 |
+| 15 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
+| 16 Five questions | Quiz | a look back | 5 |
 
-Seventeen exercises, ten types, 87 items. All types are the site’s own.
+Sixteen exercises, ten types, 86 items. All types are the site’s own.
 “Fill in” stays with single words. A gap in a sentence would need a recording of that sentence, and there is none.
+
+The English of “The whole evening” stands behind a tap on the page, so that the learner tries the Ukrainian first. Exercise 10 asks about it.
 
 ## Words
 
-All ten words that `words.tsv` gives lesson 2 are in the text. Back from lesson 1: мама, тато, тут, так, як (in «Як вас звати?»), Привіт!, and the names Олена and Оксана.
+All ten words that `words.tsv` gives lesson 2 are in the text. Back from lesson 1: мама, тато, тут, так, Привіт!, and the names Олена and Оксана. як does not come back here: я is not taught yet.
 `words.tsv` also gives там and мак to lesson 1, but the page of lesson 1 has neither. So this lesson teaches both: там in part 1, before exercise 1 asks for it, and мак in part 2. The name Ніна is new as well.
 Two words are extra, to recognise only, because the soft Л and Ц need one each: літо (`words.tsv`: lesson 70) and ціна (lesson 32).
 Only letters of lessons 1 and 2 are printed in Ukrainian words, apart from Привіт!, Дякую! and Будь ласка!, which the learner hears.
@@ -65,7 +66,7 @@ Addresses of Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn
 | Word | Voice | File |
 | --- | --- | --- |
 | мама, тато | Anna Ohoiko | `2016/09/4_mama.mp3`, `2016/09/5_tato.mp3` |
-| так, ні, як, Привіт! | Anna Ohoiko | `2022/04/5_tak.mp3`, `6_ni.mp3`, `40_yak.mp3`, `2_pryvit.mp3` |
+| так, ні, Привіт! | Anna Ohoiko | `2022/04/5_tak.mp3`, `6_ni.mp3`, `2_pryvit.mp3` |
 | тут, там, село | Anna Ohoiko | `2022/05/33_tut.mp3`, `34_tam.mp3`, `23_selo.mp3` |
 | це | Anna Ohoiko | `2022/04/39_tse.mp3` |
 | сік | Anna Ohoiko | `2022/05/50_sik.mp3` |
@@ -94,15 +95,13 @@ The text names a windmill, a village and red flowers. Only the day version of `w
 
 ## Handwriting
 
-Part 6 explains each letter before exercise 14 asks for it: starting point, direction and order of the strokes, height, join, usual slip. The order is І, Л, Ц, Н, С, Е, from the simplest stroke to the hardest.
-Source of the shapes: Н. Гусельнікова, «Мій перший зошит. Прописи. 1 клас: до «Букваря» К. І. Пономарьової», Харків: Ранок, 2019. Part 1, pages 27–28 (І), 29–30 (Е), 31–32 (Л), 35–36 (С), 37–38 (Н); part 2, pages 34 and 36 (Ц).
-The copybook shows shapes and arrows. **The usual slips are deduced from the shapes, not taken from it**, and a teacher should look at them.
+Part 6 has the shape of the handwriting part of lesson 1: capital, small letter, the join with the next letter, a usual slip, then three joined words, and the practice directly after them. The order is І, Л, Ц, Н, С, Е, from the simplest stroke to the hardest.
+On the page the block is `HandwritingGuide`. The words of `lesson.md` go into `letterGuides.ts`; arrows and the drawing of each slip are still to be made.
 
-For the page job:
+Source of the forms: І. А. Гусельнікова, «Мій перший зошит. Прописи. 1 клас. До „Букваря“ К. І. Пономарьової», Ранок, 2019. Part 1, pages 27–28 (І), 29–30 (Е), 31–32 (Л), 35–36 (С), 37–38 (Н); part 2, pages 34 and 36 (Ц). Joins: the words on the same pages and the table in part 2, page 63.
+The copybook shows forms, arrows and joins. **The usual slips are deduced from the forms, not taken from it**, and a teacher should look at them.
 
-- `letterStrokes.ts` draws capital Н without the loop of the school form, and small н as one stroke with a curved bar. The text describes the school form, so the drawings have to follow it.
-- А, М, Т, О, У and К count as explained in lesson 1. The words of exercise 15 use а, к, т and о.
-- The last word of exercise 15 is written without tracing, with the model in view.
+For the page job: compare the six letters in `letterStrokes.ts` with this source. When this text was written, capital Н had no loop there, and small н was one stroke with a curved bar.
 
 ## Language checks
 
