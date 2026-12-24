@@ -1,0 +1,561 @@
+// Every statement of a public page is compared with its source before readers see it.
+// This file prepares that work, records its result, and tells CI what is still open.
+// The rules for the checker and the steps: docs/bio-epic/source-check.md.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const RECORDS = join(repo, 'site/src/data/source-checks');
+const RULES = 'docs/bio-epic/source-check.md';
+const KINDS = {
+  bio: { folder: 'site/src/data/bio/entries', file: 'entry.json' },
+  hist: { folder: 'site/src/data/history/lessons', file: 'lesson.json' },
+};
+const FAULTS = ['wrong', 'stronger', 'reference', 'uncheckable'];
+// Pages that were public by this time were read whole by one model, later ones by two.
+const ONE_CHECKER_UNTIL = '2026-12-24T16:00:00Z';
+const VERDICTS = ['ok', 'none', ...FAULTS];
+
+// ---------------------------------------------------------------- what a reader reads
+
+// Layout, addresses inside the page, the reading time and the number of a note. Any other text
+// counts, so a field that is added to the pages later is checked until someone lists it here.
+const NOT_READ = new Set(
+  (
+    'file width height id to era approved published updated type kind layer mark stop box ' +
+    'swatch duration n'
+  ).split(' '),
+);
+// These name the row they stand in: a year, a place, a relative, a word of the dictionary. They
+// are read together with every sentence of the row, so another date asks for the whole row.
+const ROW = ['date', 'town', 'name', 'word'];
+// These say something only beside their passage, and a caption only beside its picture. They are
+// remembered together with it: who gets another passage or picture is compared again.
+const BESIDE = /^(?:evidence|(?:notes|at|link|label|title|source)$)/;
+const OWNER = ['file', 'swatch'];
+const OUTSIDE_LINK = /^<a\b[^>]*?\bhref="(https?:[^"]*)"[^>]*>$/;
+const BLOCK_END =
+  /^<(?:\/(?:p|li|ul|ol|h\d|div|summary|details|blockquote|tr|figcaption)|br\s*\/?)>$/;
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+/**
+ * The text between the tags of a piece of HTML, read once from start to end. A block ends its line,
+ * the address of an outside link stays, and two elements that touch get a space between them.
+ */
+function plain(html) {
+  const pieces = html.match(/<[^>]*>|[^<]+|</g) ?? [];
+  let text = '';
+  let address = '';
+  pieces.forEach((piece, i) => {
+    const next = pieces[i + 1] ?? '';
+    if (!/^<[^>]*>$/.test(piece)) text += piece;
+    else if (OUTSIDE_LINK.test(piece)) address = piece.match(OUTSIDE_LINK)[1];
+    else if (piece === '</a>' && address) {
+      text += ` ⟨${address}⟩`;
+      address = '';
+    } else if (BLOCK_END.test(piece)) text += '\n';
+    else if (/^<\/\w+>$/.test(piece) && /^<\w/.test(next) && !OUTSIDE_LINK.test(next)) text += ' ';
+  });
+  return text;
+}
+
+/** The words of a piece of HTML, one block to a line. */
+function words(html) {
+  return plain(html)
+    .replace(/&(?:#(\d+)|(\w+));/g, (all, code, name) =>
+      code ? String.fromCodePoint(Number(code)) : (ENTITIES[name] ?? all),
+    )
+    .normalize('NFC')
+    .replace(/[\u0301\u00ad\u200b↗↑]/g, '')
+    .split('\n')
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => /[\p{L}\p{N}]/u.test(line));
+}
+
+/** Cut before a capital letter, but not after «с.», «1528 р.», an initial or a year that opens the line. */
+function sentences(line) {
+  const found = [];
+  for (const piece of line.split(/(?<=[.!?…][»”")⟩]*)\s+(?=[«„“"(–—\s]*\p{Lu})/u)) {
+    const last = found.at(-1);
+    if (last !== undefined && /(?:^|[^\p{L}])\p{L}{1,3}\.$|^[\d–]+\.$/u.test(last))
+      found[found.length - 1] = last + ' ' + piece;
+    else found.push(piece);
+  }
+  return found;
+}
+
+const lettering = (svg) =>
+  [...svg.matchAll(/<(text|title|desc)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+    .map(([, , inner]) => words(inner).join(' '))
+    .filter(Boolean)
+    .sort();
+
+// The number of a note, and the numbers of the paragraphs it goes back to, are not part of its
+// words: a new paragraph moves all of them. Elsewhere such a number is a year and stays.
+const unnumbered = (html) =>
+  html
+    .replace(/<span class="back">[\s\S]*?<\/span>/g, '')
+    .replace(/(\bid="e[^"]+"[^>]*>(?:<[^>]+>)*)(?:Абзаци?\s)?\d[\d,–\s]*\p{L}?\.\s*/gu, '$1');
+const unnumberedNote = (html) =>
+  html.replace(/^((?:<[^>]+>)*)\d+\p{L}?\.((?:<\/\w+>)*)\s/u, '$1$2');
+const first = (html) => sentences(words(html)[0] ?? '')[0] ?? '';
+
+const fingerprint = (text) => createHash('sha256').update(text).digest('hex').slice(0, 8);
+
+/**
+ * Every sentence of a page in reading order: `{ id, words, place, text }`. `words` is a fingerprint
+ * of the sentence alone. `id` is one of the sentence as it stands: after the sentence before it, and
+ * for a note, label, title or caption beside its passage, picture or view. Nothing is guessed: with
+ * another neighbour it is another statement.
+ */
+export function readerText(page) {
+  const found = [];
+  // The notes that paragraphs name by number. The number itself is layout.
+  const texts = new Map(
+    (page.sources ?? [])
+      .flatMap(({ body }) => body ?? [])
+      .flatMap((html) => [
+        ...unnumbered(html).matchAll(/<(\w+)[^>]*\bid="e([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g),
+      ])
+      .map(([, , id, note]) => [id, note]),
+  );
+  // A note is named by its first sentence, or by all its words when another note begins alike.
+  const openings = [...texts.values()].map(first);
+  const named = (id) => {
+    const note = texts.get(id);
+    if (note === undefined) return id;
+    const start = first(note);
+    return openings.filter((one) => one === start).length > 1 ? words(note).join(' ') : start;
+  };
+  // A stop of the journey names its paragraph by number.
+  const numbered = new Map();
+  const paragraph = (n) => numbered.get(n) ?? numbered.set(n, []).get(n);
+  // `at` says where a text stands: its place, the kind of field, what it is beside, and the lists
+  // that collect the texts of the passages it is part of. Beside is the first of the lists in
+  // `owner` that is not empty: a note in a row without words belongs to the box or section around,
+  // but never to the whole page.
+  const add = ({ place, kind, owner = [], within }, ...texts) => {
+    if (!texts.length) return;
+    let before = '';
+    for (const text of texts) {
+      found.push({ kind, owner, before, place, text });
+      for (const passage of within) passage.push(text);
+      before = text;
+    }
+  };
+  // `row` stands before every sentence.
+  const say = (at, html, row = '') => {
+    if (html.startsWith('<svg')) {
+      const names = lettering(html);
+      if (names.length) add(at, 'Написи на карті: ' + [...new Set(names)].join(', '));
+    } else
+      add(
+        at,
+        ...words(unnumbered(html))
+          .flatMap(sentences)
+          .map((sentence) => row + sentence),
+      );
+  };
+  const joined = (parts) => parts.map((part) => part.label ?? part).join('');
+  const walk = (value, at, key) => {
+    if (typeof value === 'string') say(at, value);
+    else if (Array.isArray(value)) {
+      if ((key === 'text' || key === 'sentence') && value.length) say(at, joined(value));
+      else if (key === 'evidenceRefs') add(at, 'примітки: ' + value.map(named).join(' | '));
+      else if (key === 'views' || key === 'nav')
+        // A view without a label has no button.
+        for (const { label, name, to } of value.filter((one) => one.label))
+          add({ ...at, owner: [[name ?? to]] }, `Напис на кнопці: ${label}`);
+      else if (/^(?:cells|heads?)$/.test(key)) add(at, value.flatMap(words).join(' | '));
+      else
+        value.forEach((item, i) =>
+          walk(
+            item,
+            { ...at, place: at.place + ' ' + (item?.n ?? i + 1) },
+            key === 'rows' && Array.isArray(item) ? 'cells' : '',
+          ),
+        );
+    } else if (value && typeof value === 'object') {
+      const head = ROW.filter((name) => typeof value[name] === 'string');
+      const row =
+        head.map((name) => words(value[name]).join(' ')).join(' · ') +
+        (value.approx ? ' · Місце приблизне' : '');
+      const rest = Object.entries(value).filter(
+        ([name, item]) => !NOT_READ.has(name) && !head.includes(name) && item !== null,
+      );
+      if (typeof value.word === 'string' && rest.length) {
+        // A word of the dictionary with its meaning and source is one statement.
+        add(at, row + ': ' + rest.flatMap(([, item]) => words(item)).join(' '));
+        return;
+      }
+      const before = found.length;
+      const passage = typeof value.n === 'number' ? paragraph(value.n) : [];
+      const thing = OWNER.map((name) => value[name]).find((name) => typeof name === 'string');
+      // Another picture says something else, so the notes and the title around it are asked too.
+      if (thing) for (const around of at.within) around.push(thing);
+      for (const [name, item] of rest) {
+        const inside =
+          Array.isArray(value.paragraphs) || name === 'text' || name.startsWith('evidence');
+        const beside = at.place && BESIDE.test(name);
+        const next = {
+          place: !at.place ? name : inside ? at.place : at.place + ' ' + name,
+          kind: at.kind + ' ' + name,
+          owner: thing
+            ? [[thing]]
+            : (at.owner ?? (beside ? [passage, ...at.within.slice(1).toReversed()] : undefined)),
+          within: beside ? [] : [...at.within, passage],
+        };
+        if (typeof item === 'string')
+          say(
+            next,
+            name.startsWith('evidence') ? unnumberedNote(item) : item,
+            row && name !== 'link' ? row + ': ' : '',
+          );
+        else walk(item, next, name);
+      }
+      if (row && found.length === before)
+        add(value.paragraph ? { ...at, owner: [paragraph(value.paragraph)] } : at, row);
+    }
+  };
+  walk(page, { place: '', kind: '', within: [] }, '');
+  return found.map(({ kind, owner, before, place, text }) => ({
+    id: fingerprint([kind, text, before, ...(owner.find((list) => list.length) ?? [])].join('\n')),
+    words: fingerprint(kind + ' ' + text),
+    place,
+    text,
+  }));
+}
+
+// ---------------------------------------------------------------- what is still open
+
+// Who may write or check. A model has one name here, however it was typed: "Gemini 4 Neon" and
+// the fleet's names for its effort and account, gemini-4-neon-high-b, are all gemini-4-neon.
+const MODELS = new Map([
+  ['claude-opus-5-6', 'Anthropic'],
+  ['gemini-4-hydrogen', 'Google'],
+  ['gemini-4-neon', 'Google'],
+  ['gpt-6-2-sol', 'OpenAI'],
+  ['gpt-6-3-astra', 'OpenAI'],
+  ['person', 'person'],
+]);
+/** The one name of a model, or an error for a name that is not in the list. */
+export function modelName(typed) {
+  const model = typed
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .replace(/-(?:low|medium|high|xhigh|max)(?:-[a-z])?$/, '');
+  if (!MODELS.has(model))
+    throw new Error(
+      `Unknown model "${typed}". Known: ${[...MODELS.keys()].join(', ')}. ` +
+        'A new one goes into MODELS in site/scripts/source-check.mjs',
+    );
+  return model;
+}
+const short = (text) => (text.length > 160 ? text.slice(0, 157) + '…' : text);
+const kept = (fault) => /^kept: \S/.test(fault.settled ?? '');
+const idsOf = (lines) => lines.map(({ id }) => id);
+const partOf = ({ place }) => place.match(/^(?:chapters|sections) \d+|^\w+/)[0];
+const count = (ids) => ids.reduce((n, id) => n.set(id, (n.get(id) ?? 0) + 1), new Map());
+const compared = (record) =>
+  count(Object.values(record?.sentences ?? {}).flatMap((part) => part.split(' ')));
+
+/** Divide sentences into those that `known` covers and the rest. A second copy needs a second count. */
+function divide(lines, known) {
+  const left = new Map(known);
+  const [done, open] = [[], []];
+  for (const line of lines) {
+    const n = left.get(line.id) ?? 0;
+    left.set(line.id, n - 1);
+    (n > 0 ? done : open).push(line);
+  }
+  return { done, open };
+}
+
+/** The sentences that nobody has compared as they stand on the page now. */
+export const uncompared = (page, record) => divide(readerText(page), compared(record)).open;
+
+/** How many companies read the whole page. Two count together only when both read the same text. */
+function readings(record) {
+  const readers = new Map();
+  for (const { checker, read, of, text } of record?.checks ?? [])
+    if (read === of) readers.set(text, new Set(readers.get(text)).add(MODELS.get(checker)));
+  return Math.max(0, ...[...readers.values()].map(({ size }) => size));
+}
+const wanted = (page) =>
+  Date.parse(page.whats_new?.published) <= Date.parse(ONE_CHECKER_UNTIL) ? 1 : 2;
+/**
+ * A page from before the check whose record is still to come. The records follow in one change.
+ * Three of them came to main in the form of an earlier script, with `;` between the passages.
+ */
+export const waits = (page, record) =>
+  wanted(page) === 1 &&
+  !(record && Object.values(record.sentences).every((ids) => !ids.includes(';')));
+
+/** Why this page may not be public. Empty means it may. */
+export function problems(name, page, record) {
+  if (!record)
+    return [
+      `${name}: nobody has compared this page with its sources. ` +
+        `Run: npm run --silent source:order -- ${name} > order.md (steps: ${RULES})`,
+    ];
+  const out = [];
+  const open = uncompared(page, record);
+  if (open.length)
+    out.push(
+      [
+        `${name}: ${open.length} sentence(s) are new, changed or moved since the page was compared with its sources:`,
+        ...open.slice(0, 20).map(({ id, place, text }) => `  [${id}] ${place}: ${short(text)}`),
+        ...(open.length > 20 ? [`  … and ${open.length - 20} more`] : []),
+        `Only these need comparing. Run: npm run --silent source:order -- ${name} > order.md (steps: ${RULES})`,
+      ].join('\n'),
+    );
+  const present = new Set(readerText(page).map(({ words }) => words));
+  record.checks.forEach(({ checker, wrote, date, faults }, at) => {
+    if (
+      ![checker, ...wrote].every((model) => MODELS.has(model)) ||
+      !wrote.length ||
+      !/^\d{4}-\d\d-\d\d$/.test(date)
+    )
+      out.push(`${name}: check ${at + 1} needs its date and the names that source:record writes`);
+    if (wrote.includes(checker)) out.push(`${name}: ${checker} checked its own text`);
+    for (const [i, fault] of faults.entries()) {
+      if (fault.settled === 'corrected' ? present.has(fault.words) : !kept(fault))
+        out.push(
+          `${name}: fault ${at + 1}.${i + 1} is not settled: ${fault.kind}: ` +
+            `${short(fault.said)} — ${fault.why}. Correct it, or say why these words stay where they ` +
+            `still stand: --keep ${at + 1}.${i + 1}="…"`,
+        );
+    }
+  });
+  if (readings(record) < wanted(page))
+    out.push(
+      wanted(page) === 1
+        ? `${name}: a model must read the whole page`
+        : `${name}: two models from different companies must read the whole of the same text`,
+    );
+  return out;
+}
+
+// ---------------------------------------------------------------- files
+
+const pageFile = (name) => {
+  const [kind, slug, more] = name.split('/');
+  if (!KINDS[kind] || !/^[a-z0-9-]+$/.test(slug ?? '') || more !== undefined)
+    throw new Error(`Name a page like bio/ostafii-dashkevych or hist/orsha-1514, not ${name}`);
+  return `${KINDS[kind].folder}/${slug}/${KINDS[kind].file}`;
+};
+export const loadPage = (name, commit) =>
+  JSON.parse(
+    commit
+      ? execFileSync('git', ['show', `${commit}:${pageFile(name)}`], { cwd: repo, maxBuffer: 1e8 })
+      : readFileSync(join(repo, pageFile(name)), 'utf8'),
+  );
+const recordFile = (name) => join(RECORDS, name + '.json');
+export const loadRecord = (name) =>
+  existsSync(recordFile(name)) ? JSON.parse(readFileSync(recordFile(name), 'utf8')) : undefined;
+export const publicPages = () =>
+  Object.entries(KINDS).flatMap(([kind, { folder }]) =>
+    readdirSync(join(repo, folder))
+      .sort()
+      .map((slug) => kind + '/' + slug)
+      .filter((name) => loadPage(name).published === true),
+  );
+
+// ---------------------------------------------------------------- the two commands
+
+/** The text to give to the checker: the rules, then the sentences that need an answer. */
+export function order(name, page, record, rules, answers = []) {
+  const text = readerText(page);
+  const done = new Set(answers.flatMap(({ id = '' }) => id.split(/[\s,]+/)));
+  const open = new Set(divide(text, compared(record)).open.filter(({ id }) => !done.has(id)));
+  const places = new Set([...open].map(({ place }) => place));
+  const listed = text.filter(({ place }) => places.has(place));
+  return [
+    rules.trim(),
+    `\n## The page: ${name}\n`,
+    `The whole text and its source lists: \`${pageFile(name)}\`. ${new Set(idsOf([...open])).size} sentences to compare.`,
+    'A number that stands here twice is the same statement in the same setting: one line answers both.',
+    'A line without a number in brackets is there only so that you understand the others.\n',
+    ...listed.map(
+      (sentence) =>
+        `- ${open.has(sentence) ? `[${sentence.id}] ` : ''}(${sentence.place}) ${sentence.text}`,
+    ),
+    '',
+  ].join('\n');
+}
+
+/** Add one checker's answer to the record. */
+export function addCheck(
+  record,
+  { page, checkedPage = page, answers, checker, wrote, date, keep = {} },
+) {
+  const read = readerText(checkedPage);
+  const text = new Map(read.map((line) => [line.id, line]));
+  const complaints = [];
+  const ids = new Set();
+  // One line may answer for several sentences that rest on the same passage. A sentence may have
+  // two answers; every fault in them counts.
+  const each = answers.flatMap(({ id = '', ...answer }) =>
+    id.split(/[\s,]+/).map((one) => ({ ...answer, id: one })),
+  );
+  const single = [...new Map(each.map((one) => [JSON.stringify(one), one])).values()];
+  for (const { id, verdict, source, words: quoted, why } of single) {
+    if (!text.has(id))
+      complaints.push(`${id}: no such sentence. Was the page changed after the order? Use --at`);
+    if (!VERDICTS.includes(verdict))
+      complaints.push(`${id}: verdict must be one of ${VERDICTS.join(', ')}`);
+    else if (!['none', 'uncheckable'].includes(verdict) && !(source?.trim() && quoted?.trim()))
+      complaints.push(`${id}: "${verdict}" needs the source and its exact words`);
+    if (FAULTS.includes(verdict) && !why?.trim())
+      complaints.push(`${id}: "${verdict}" needs a why`);
+    ids.add(id);
+  }
+  if (answers.length && !MODELS.has(checker)) complaints.push('Name who compared with --checker');
+  if (answers.length && !wrote.length) complaints.push('Name who wrote the sentences with --wrote');
+  if (answers.length && wrote.includes(checker))
+    complaints.push(`${checker} wrote this text and cannot check it`);
+  const left = [...text.keys()].filter((id) => !ids.has(id));
+  if (answers.length && left.length && readings(record) < wanted(page))
+    complaints.push(
+      `This page still needs a whole reading, and ${left.length} sentences have no answer: ` +
+        `${left.slice(0, 5).join(', ')} … Let the same checker answer the rest, then record all ` +
+        'its answers at once: --answer one.jsonl --answer two.jsonl',
+    );
+  if (complaints.length) throw new Error(complaints.join('\n'));
+
+  const faults = single
+    .filter(({ verdict }) => FAULTS.includes(verdict))
+    .map(({ id, verdict, why }) => {
+      const { words, text: said } = text.get(id);
+      return { words, kind: verdict, said: short(said), why };
+    });
+  const next = { ...record, checks: [...(record?.checks ?? [])] };
+  if (answers.length)
+    next.checks.push({
+      date,
+      checker,
+      wrote,
+      read: ids.size,
+      of: text.size,
+      text: fingerprint(idsOf(read).join(' ')),
+      faults,
+    });
+
+  const present = readerText(page);
+  const known = compared(record);
+  for (const [id, n] of count(idsOf(read)))
+    if (ids.has(id)) known.set(id, Math.max(n, known.get(id) ?? 0));
+  // One line for each chapter, so that two changes of a page seldom meet in one line.
+  next.sentences = {};
+  for (const line of divide(present, known).done) {
+    const part = partOf(line);
+    next.sentences[part] = next.sentences[part] ? next.sentences[part] + ' ' + line.id : line.id;
+  }
+  const there = new Set(present.map(({ words }) => words));
+  const reasons = { ...keep };
+  next.checks = next.checks.map((check, at) => ({
+    ...check,
+    faults: check.faults.map(({ settled, ...fault }, i) => {
+      if (!there.has(fault.words)) return { ...fault, settled: 'corrected' };
+      const reason = reasons[`${at + 1}.${i + 1}`];
+      delete reasons[`${at + 1}.${i + 1}`];
+      if (reason) return { ...fault, settled: 'kept: ' + reason };
+      return kept({ settled }) ? { ...fault, settled } : fault;
+    }),
+  }));
+  const unused = Object.keys(reasons);
+  if (unused.length)
+    throw new Error(
+      `No open fault ${unused.join(', ')}. Name it by its number as it is printed, like 2.5, with a reason`,
+    );
+  return next;
+}
+
+const HELP = `Compare every statement of a page with its source. Steps: ${RULES}
+
+  npm run source:order -- <page>                    print the order for the checker
+  npm run source:record -- <page> [options]         write the checker's answer into the record
+  npm run source:status                             what is still open on the public pages
+
+  <page>              bio/<slug> or hist/<slug>
+  --answer <file>     the checker's answer, one JSON object on a line; repeat for each file.
+                      order: leave out what these files answer (for a checker who stopped early)
+  --checker <model>   who compared, "Gemini 4 Neon" or gemini-4-neon-high
+  --wrote <model>     who wrote the sentences that were compared; repeat for each
+  --at <commit>       the checker read the page as it was in this commit
+  --all               order: every sentence, also those compared before (for a second checker)
+  --keep <fault>=<why>  a named fault that stays, by its number like 2.5, with the reason; repeat for each
+`;
+
+function main([command, name, ...rest]) {
+  const options = { wrote: [], keep: {}, answer: [] };
+  for (let i = 0; i < rest.length; i += 1) {
+    const flag = rest[i];
+    if (flag === '--all') options.all = true;
+    else if (!/^--(?:answer|checker|wrote|at|keep)$/.test(flag) || rest[i + 1] === undefined)
+      throw new Error(`Unknown or empty option: ${flag}\n\n${HELP}`);
+    else {
+      const value = rest[(i += 1)];
+      if (flag === '--wrote') options.wrote.push(modelName(value));
+      else if (flag === '--answer') options.answer.push(value);
+      else if (flag === '--keep') {
+        const [id, ...why] = value.split('=');
+        options.keep[id] = why.join('=').trim();
+      } else options[flag.slice(2)] = flag === '--checker' ? modelName(value) : value;
+    }
+  }
+  const answers = options.answer.flatMap((file) =>
+    readFileSync(file, 'utf8')
+      .split('\n')
+      .filter((line) => line.trim().startsWith('{'))
+      .map((line) => JSON.parse(line)),
+  );
+  if (command === 'order' && name) {
+    const guide = readFileSync(join(repo, RULES), 'utf8');
+    const rules = guide.split('<!-- order -->')[1];
+    if (!rules) throw new Error(`${RULES} has lost its <!-- order --> marks`);
+    const record = options.all ? undefined : loadRecord(name);
+    process.stdout.write(order(name, loadPage(name, options.at), record, rules, answers));
+  } else if (command === 'record' && name) {
+    if (!answers.length && !loadRecord(name)) throw new Error('No answer to record');
+    const page = loadPage(name);
+    const record = addCheck(loadRecord(name) ?? { page: name }, {
+      page,
+      checkedPage: loadPage(name, options.at),
+      answers,
+      checker: options.checker ?? '',
+      wrote: options.wrote,
+      keep: options.keep,
+      date: new Date().toISOString().slice(0, 10),
+    });
+    mkdirSync(dirname(recordFile(name)), { recursive: true });
+    writeFileSync(recordFile(name), JSON.stringify(record, null, 2) + '\n');
+    console.log(problems(name, page, record).join('\n') || `${name}: may be public`);
+  } else if (command === 'status') {
+    const open = publicPages().flatMap((name) => {
+      const [page, record] = [loadPage(name), loadRecord(name)];
+      return waits(page, record)
+        ? [`${name}: public before this check existed, record still to come`]
+        : problems(name, page, record);
+    });
+    console.log(open.join('\n') || 'Every public page was compared with its sources');
+    process.exitCode = open.length ? 1 : 0;
+  } else {
+    console.log(HELP);
+    process.exitCode = command === 'help' || command === '--help' ? 0 : 1;
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try {
+    main(process.argv.slice(2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
