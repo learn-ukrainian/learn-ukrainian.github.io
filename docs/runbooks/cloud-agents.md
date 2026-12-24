@@ -20,16 +20,19 @@ selector under the message box, then **Default**, and fill in:
 ```bash
 #!/bin/bash
 # Workplace for learn-ukrainian. Guide: docs/runbooks/cloud-agents.md
-repo=/home/user/learn-ukrainian.github.io
-if [ ! -d "$repo/.git" ]; then
-  repo=/opt/learn-ukrainian-seed
-  git clone --quiet --depth 1 https://github.com/learn-ukrainian/learn-ukrainian.github.io "$repo"
-fi
-timeout 240 bash "$repo/scripts/cloud/setup.sh" || true
+timeout -k 10 240 bash -c '
+  repo=/home/user/learn-ukrainian.github.io
+  if [ ! -d "$repo/.git" ]; then
+    repo=/opt/learn-ukrainian-seed
+    git clone --quiet --depth 1 https://github.com/learn-ukrainian/learn-ukrainian.github.io "$repo" || exit 1
+  fi
+  bash "$repo/scripts/cloud/setup.sh"
+' || echo "cloud setup: WARM-UP FAILED. Each session now sets itself up, which takes longer."
 rm -rf /opt/learn-ukrainian-seed
 ```
 
-Anthropic keeps the result for about two days, so most sessions start with everything on disk. The clone is fetched
+The limit of four minutes covers the whole block, because Anthropic keeps only what ends in about five. It keeps the
+result for about two days, so most sessions start with everything on disk. The clone is fetched
 afterwards, so **every session runs `bash scripts/cloud/setup.sh` first**: about two seconds with the saved result,
 about 40 without it. A new uv, Python or lu-machinery pin needs no change here.
 
@@ -55,7 +58,8 @@ about 40 without it. A new uv, Python or lu-machinery pin needs no change here.
 `clear_mcp_connections` must be `true`, or every connector of the account comes along. The prompt stands alone:
 
 ```text
-Run `bash scripts/cloud/setup.sh` first. If it fails, stop and report its last lines.
+Run `bash scripts/cloud/setup.sh` first and wait for "cloud setup: ready" before any commit or push. If it fails,
+stop and report its last lines.
 There is no Monitor, no Fleet Comms and no `sources` server here. The rules are in
 .venv/lib/python3.14/site-packages/agents_extensions/shared/rules/core.md; P0, P4 and P8 bind you.
 Task: <the ticket's text, its files and what counts as done>
@@ -98,7 +102,7 @@ allowance is unmeasured: note the usage before and after the next runs. At most 
 | Check | In the cloud |
 | --- | --- |
 | Secret scan (gitleaks), Ruff, type check and every other pre-commit hook | Runs at each commit, unchanged. |
-| Commit message check | Runs at commit and at push with our **public** rules: credentials, addresses, keys, names. The private rules stay on our hosts; see step 1 above. |
+| Commit message check | Runs at commit and at push with our **public** rules: credentials, addresses, keys, names. The push scans every commit that GitHub's `main` lacks at that moment, and refuses tags. The private rules stay on our hosts; see step 1 above. |
 | Push gate: `X-Agent` line, leaks in every outgoing commit | Runs, unchanged. |
 | GitHub's rule for `main` | Holds: only the merge queue changes it. CI and its TruffleHog scan run as for every branch. |
 | Owned paths of a task | Do not apply: there is no task record. The reviewer compares the files with the ticket. |
@@ -106,5 +110,7 @@ allowance is unmeasured: note the usage before and after the next runs. At most 
 | Rules from the Monitor | Read from the installed release, as the prompt says. |
 | Hooks after merge and checkout, handoffs, inbox | Absent. They serve our shared checkouts and queues. |
 
-If setup stops half-way, the hooks are already there and refuse every commit. The script refuses to replace the
-hooks of our own hosts.
+Setup installs the hooks first, each in one step. If it stops later, they refuse every commit; if a repeat stops,
+the working ones stay. Only a first run cut off in its first second leaves a clone without them, so nothing is
+committed before setup reports "ready". The script refuses a linked worktree and any clone that has other hooks, so
+it cannot replace those of our own hosts.

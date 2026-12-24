@@ -3,7 +3,7 @@
 Each test installs the real hooks into a disposable clone and commits or pushes through Git. The pre-commit
 configuration of the clone accepts everything, so what refuses here is the cloud part itself. Defect classes: a secret in a
 commit message or branch name reaches the public remote; a commit made with ``--no-verify`` hides one; a setup
-that stopped half-way leaves commits unchecked; the installer replaces the stricter hooks of our own hosts.
+that stopped half-way leaves commits unchecked; the installer replaces or hides the stricter hooks of our own hosts.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ CONFIG = """repos:
 
 
 def _run(argv: list[str], cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True, timeout=100)
+    return subprocess.run(argv, cwd=cwd, env=env, capture_output=True, check=False, text=True, timeout=100)
 
 
 class Clone:
@@ -116,6 +116,29 @@ def test_a_push_refuses_a_message_that_skipped_the_commit_check(clone: Clone) ->
     assert "claude/hidden" not in clone.remote_branches()
 
 
+@pytest.mark.parametrize("tracked", ["claude/dropped", "main"])
+def test_a_stale_tracking_ref_does_not_hide_a_message(clone: Clone, tracked: str) -> None:
+    """Defect class: the clone still tracks a commit the remote has dropped, and the scan takes it for public."""
+    clone.git("commit", "-q", "--allow-empty", "--no-verify", "-m", f"docs: {TOKEN}" + TRAILER)
+    clone.git("update-ref", f"refs/remotes/origin/{tracked}", "HEAD")
+
+    refused = clone.git("push", "-q", "origin", "HEAD:refs/heads/claude/again", check=False)
+
+    assert refused.returncode != 0
+    assert "Credential token" in refused.stderr
+    assert "claude/again" not in clone.remote_branches()
+
+
+def test_a_tag_is_refused(clone: Clone) -> None:
+    """Defect class: the text of an annotated tag is published without a scan."""
+    clone.git("tag", "-a", "note", "-m", f"docs: {TOKEN}")
+
+    refused = clone.git("push", "-q", "origin", "refs/tags/note", check=False)
+
+    assert refused.returncode != 0
+    assert "branches only" in refused.stderr
+
+
 def test_a_push_refuses_a_token_in_the_branch_name(clone: Clone) -> None:
     refused = clone.git("push", "-q", "origin", f"HEAD:refs/heads/claude/{TOKEN}", check=False)
 
@@ -153,6 +176,59 @@ def test_a_hooks_path_of_the_image_does_not_hide_the_checks(tmp_path: Path) -> N
 
     assert refused.returncode != 0
     assert "Credential token" in refused.stderr
+
+
+def test_an_interrupted_repeat_leaves_the_working_checks(clone: Clone, tmp_path: Path) -> None:
+    """Defect class: a repeat empties a live hook before its replacement is ready, and Git runs the empty one."""
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    (tools / "cat").write_text("#!/bin/sh\nkill -9 $PPID\n", encoding="utf-8")  # the installer dies as it writes
+    (tools / "cat").chmod(0o755)
+    hooks = clone.path / ".git" / "hooks"
+    before = {name: (hooks / name).read_bytes() for name in HOOKS}
+    env = clone.env | {"PATH": f"{tools}:{clone.env['PATH']}"}
+    # The binding is the first file written; without it in the way the repeat reaches the hooks.
+    for part in ("binding", "hooks"):
+        script = (clone.path / "scripts/cloud/install_hooks.sh").read_text(encoding="utf-8")
+        if part == "hooks":
+            script = script.replace('put 600 "$home/host.v1.json"', "true")
+        (clone.path / "scripts/cloud/repeat.sh").write_text(script, encoding="utf-8")
+
+        assert _run(["bash", "scripts/cloud/repeat.sh"], clone.path, env).returncode != 0
+
+        assert {name: (hooks / name).read_bytes() for name in HOOKS} == before
+        assert all(os.access(hooks / name, os.X_OK) for name in HOOKS)
+        refused = clone.git("commit", "-q", "--allow-empty", "-m", f"docs: {TOKEN}" + TRAILER, check=False)
+        assert "Credential token" in refused.stderr
+
+
+def test_the_installer_refuses_a_linked_worktree(tmp_path: Path) -> None:
+    """Defect class: a worktree of a shared clone changes the hooks and settings of all the others."""
+    clone = Clone(tmp_path)
+    linked = tmp_path / "linked"
+    clone.git("worktree", "add", "-q", "--detach", str(linked))
+
+    refused = _run(["bash", "scripts/cloud/install_hooks.sh"], linked, clone.env)
+
+    assert refused.returncode == 1
+    assert "linked worktree" in refused.stderr
+    assert not any((clone.path / ".git" / "hooks" / name).exists() for name in HOOKS)
+
+
+def test_the_installer_does_not_switch_off_hooks_at_another_path(tmp_path: Path) -> None:
+    """Defect class: the clone's ``core.hooksPath`` holds live hooks and the installer points Git away from them."""
+    clone = Clone(tmp_path)
+    live = tmp_path / "live-hooks"
+    live.mkdir()
+    (live / "post-merge").write_text("#!/bin/sh\n", encoding="utf-8")
+    clone.git("config", "core.hooksPath", str(live))
+
+    refused = clone.install()
+
+    assert refused.returncode == 1
+    assert "active hook" in refused.stderr
+    assert clone.git("config", "core.hooksPath").stdout.strip() == str(live)
+    assert not (Path(clone.env["HOME"]) / ".lu-cloud").exists()
 
 
 @pytest.mark.parametrize("kind", ["file", "dangling link"])

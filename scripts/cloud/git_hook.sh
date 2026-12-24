@@ -25,7 +25,7 @@ case "$stage" in
   pre-push)
     updates="$(cat)" # empty when there is nothing to push
     feed() { [[ -z "$updates" ]] || printf '%s\n' "$updates"; }
-    feed | bash "$launcher" "$root/scripts/cloud/scan_messages.py" --push
+    feed | bash "$launcher" "$root/scripts/cloud/scan_messages.py" --push "$2"
     feed | bash "$launcher" "$root/.githooks/check-pytest-stamp.py" "$@"
     # The type check of an earlier commit leaves a cache that the gate would refuse as an untracked input.
     git -C "$root" clean -fdXq .mypy_cache

@@ -28,7 +28,8 @@ def findings(text: str) -> list[tuple[int, str]]:
     """``(line, rule)`` of every finding in ``text``."""
     text = normalize_for_scan(text)
     found = [
-        (text.count("\n", 0, match.start()) + 1, "Credential token") for match in CREDENTIAL_TOKEN_PATTERN.finditer(text)
+        (text.count("\n", 0, match.start()) + 1, "Credential token")
+        for match in CREDENTIAL_TOKEN_PATTERN.finditer(text)
     ]
     return found + [(line, rule) for line, _matched, rule in check_content(text, PUBLICATION)]
 
@@ -37,17 +38,27 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], capture_output=True, check=True, text=True, timeout=60).stdout
 
 
-def outgoing(updates: str) -> list[tuple[str, str]]:
-    """``(place, text)`` of every ref name and of every commit message the remote does not have yet."""
+def outgoing(updates: str, destination: str) -> list[tuple[str, str]]:
+    """``(place, text)`` of every ref name and of every commit message that is not in the destination's main.
+
+    Only main as the destination has it now excludes a commit. The tracking refs of the clone do not: they keep
+    commits that the remote has dropped since. A failed fetch refuses the push.
+    """
     texts = []
+    public = ""
     for update in updates.splitlines():
         if not update:
             continue
         _local_ref, local_sha, remote_ref, _remote_sha = update.split()
         if not local_sha.strip("0"):
             continue  # A deletion publishes no text.
+        if not remote_ref.startswith("refs/heads/"):
+            sys.exit("cloud message scan: refused. A cloud session pushes branches only; a tag has text of its own.")
         texts.append(("branch name", remote_ref))
-        for sha in git("rev-list", local_sha, "--not", "--remotes").split():
+        if not public:
+            git("fetch", "--quiet", "--no-tags", destination, "refs/heads/main")
+            public = git("rev-parse", "--verify", "FETCH_HEAD").strip()
+        for sha in git("rev-list", local_sha, f"^{public}").split():
             texts.append((f"commit {sha[:12]}", git("log", "-1", "--format=%an <%ae>%n%B", sha)))
     return texts
 
@@ -56,9 +67,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--file", type=Path, help="the message file Git gives the commit-msg hook")
-    source.add_argument("--push", action="store_true", help="read the ref updates Git gives the pre-push hook")
+    source.add_argument("--push", metavar="URL", help="scan the ref updates on standard input, pushed to URL")
     args = parser.parse_args()
-    texts = outgoing(sys.stdin.read()) if args.push else [("commit message", args.file.read_text(encoding="utf-8"))]
+    texts = (
+        outgoing(sys.stdin.read(), args.push)
+        if args.push
+        else [("commit message", args.file.read_text(encoding="utf-8"))]
+    )
     failed = False
     for place, text in texts:
         for line, rule in findings(text):

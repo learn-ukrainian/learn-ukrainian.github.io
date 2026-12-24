@@ -36,7 +36,7 @@ def _scan(repo: Path, name: str, text: str) -> subprocess.CompletedProcess[str]:
     env["PATH"] = "/usr/bin:/bin"
 
     def run(*argv: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(argv, cwd=repo, env=env, capture_output=True, text=True, timeout=60)
+        return subprocess.run(argv, cwd=repo, env=env, capture_output=True, check=False, text=True, timeout=60)
 
     repo.mkdir()
     assert run("git", "init", "-q").returncode == 0
