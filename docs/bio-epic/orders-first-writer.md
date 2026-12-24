@@ -20,7 +20,7 @@ other models compare every statement with its source, and a Ukrainian reviewer r
 ## Read first
 
 1. "What both writers keep to" in `docs/bio-epic/how-history-and-biographies-were-made.md`. These rules bind you.
-2. `site/src/data/bio/entries/danylo-romanovych/entry.json`, the model for rhythm, parts and depth.
+2. `site/src/data/bio/entries/danylo-romanovych/entry.json`, the model for parts and depth, not for the voice.
 3. The whole source pack: `git show PACK_COMMIT:plans/bio-drafts/SLUG-sources/sources.md`.
 
 ## 1. The scenes: `scenes.md`

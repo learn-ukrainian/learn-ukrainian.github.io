@@ -69,10 +69,12 @@ These rules stand only here. Both orders point to them.
 
 **Story**
 
-- A true story for adult readers (B2–C1): scenes with people, places and choices, not a list of dates. The rhythm, the
-  parts and the depth are those of [Danylo Romanovych](../../site/src/data/bio/entries/danylo-romanovych/entry.json),
-  about five paragraphs for a minute of reading.
-- Where the source gives the words people said, let them speak.
+- A true story for adult readers (B2–C1): scenes with people, places and choices, not a list of dates. The parts and
+  the depth are those of [Danylo Romanovych](../../site/src/data/bio/entries/danylo-romanovych/entry.json); the voice is not.
+- Each life or lesson has its own rhythm, taken from its sources and its person. Choose the pace on purpose: long sentences
+  where a scene moves or somebody argues, short ones where something falls. Let the people of the source speak in their own
+  way. There is no number to reach, no decoration, and nothing that says more than the source.
+- Where the source gives the words people said, use them.
 - Historians stand in the notes. They enter the story only where they truly disagree about something that
   matters to the reader.
 - Routine transitions make paragraphs of two to four sentences. A short lead-in belongs to its quotation or scene.
@@ -131,6 +133,7 @@ Newest first.
 
 | Date | What changed | Why | Pull request |
 | --- | --- | --- | --- |
+| 2026-12-24 | Each life or lesson gets its own rhythm; the model page sets only the parts and the depth | On each of the 25 public lives a sentence has on average about 8 to 12 words. One life reads well, but ten in a row may sound like one voice | [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
 | 2026-12-24 | The second writer records the source of every added or changed fact before building the page, and both orders stand in the repository | In six pages with 90 faults, the second edit brought 47: 2.4 per 1,000 new words, against 0.4 in the first text. Its order asked for more scenes, but not for a recorded check | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439), [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
 | 2026-12-24 | Two models from different companies compare every statement, not one | One model alone misses about a quarter of the faults | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439) |
 | 2026-12-24 | Page numbers, names and titles are looked up once, when the source is collected | 28 of the 90 faults were wrong pages or references | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439) |
@@ -141,7 +144,7 @@ Newest first.
 | 2026-12-21 | An outside reader reads the public page | A reader found quiz questions and missing stress marks that our reviews had passed | [#14176](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14176) |
 | 2026-12-18 | A life is a story with a map: one writer, blind readers, and a check by another model | The older course pages gave way to a story reader | [#14059](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14059), [#14075](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14075) |
 
-**What the first line does not prove.** The two texts were written by different models under different orders. The study
+**What the study does not prove about the second edit.** The two texts were written by different models under different orders. The study
 cannot say whether the order or the model made the difference. The order is what we can change, so we changed it. The
 next measurement, on 2027-01-21, shows whether the faults went down.
 

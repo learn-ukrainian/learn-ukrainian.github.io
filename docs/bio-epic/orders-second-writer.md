@@ -25,7 +25,7 @@ word cards, pictures and questions. The page stays hidden.
 2. The first text with its scene list and check: `git show TEXT_COMMIT:plans/bio-drafts/SLUG/draft.md`, and
    `scenes.md` and `fact-check.md` beside it.
 3. The whole source pack: `git show PACK_COMMIT:plans/bio-drafts/SLUG-sources/sources.md`.
-4. `site/src/data/bio/entries/danylo-romanovych/entry.json`, the model for the page.
+4. `site/src/data/bio/entries/danylo-romanovych/entry.json`, the model for the parts of the page, not for the voice.
 
 Weak places: WEAK_PLACES
 
