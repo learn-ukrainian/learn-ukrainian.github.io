@@ -6,7 +6,7 @@ GPT-6.3 Astra wrote the first text (pull request #14470, commit `5497ae55b2`). C
 
 | | First text | Now |
 | --- | --- | --- |
-| Words | 3,117 | 3,289 |
+| Words | 3,117 | 3,288 |
 | Paragraphs | 85 | 80 |
 | Word cards | 47 | 51 |
 | Map stops | 12 | 26 |
@@ -48,6 +48,16 @@ GPT-6.3 Astra wrote the first text (pull request #14470, commit `5497ae55b2`). C
 - «Тепер відмовився Орлик» is gone. The source says that such a pardon did not satisfy him, not that he answered.
 - The war for the Polish crown began in 1733, not in spring 1734. The Cossacks swore loyalty to the empress; the source first says «цареві» and then names her.
 - «Один лише один» is a misprint in the source. The quotation now uses the end of the same sentence.
+- The panegyric of 1695 is not called Latin any more. Ulianovskyi and the pack say so, but the printed title page is in Polish.
+
+## The page
+
+- **Cover.** The bronze book in Kristianstad, cropped to the book, the mace and the portrait. The full photograph is mostly shop windows.
+- **Pictures left out.** The mace in Linköping: its photograph shows a museum object, and the free licence is doubtful. The title page of 1695: somebody has drawn red lines over the scan. Hryhorii at Bergen: a blurred detail a few millimetres wide, named only by the person who uploaded it.
+- **The campaign map** had two misspelt town names and two dates from two calendars. The names are corrected, both dates now follow the old calendar like the story, and the credit says that the labels are changed.
+- **The two pictures of the fight at Bendery** are later imagination, and both captions say so.
+- **Relatives are a list, not a tree.** Eight children do not fit in one row: their names broke in the middle.
+- **Галаціта on the map.** The village where Orlyk hid from the plague has a stop with a date and no point, because our sources do not say where it lay.
 
 ## In the source pack
 
