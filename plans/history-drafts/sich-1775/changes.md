@@ -1,6 +1,6 @@
 # What changed: the second edition of the lesson on the last Sich
 
-Base: the first text by GPT-6.2 Sol, PR 14496, commit `dcf4337e42f3c70868f0debcf5d1b3aeed977b9c`, with the source pack of PR 14486. Second writer and maker of the page: Claude Opus 5.6. [scenes.md](scenes.md) and [fact-check.md](fact-check.md) belong to the first text and stay as they were. The check of everything added or changed is [additions.md](additions.md).
+Base: the first text by GPT-6.3 Astra, PR 14496, commit `dcf4337e42f3c70868f0debcf5d1b3aeed977b9c`, with the source pack of PR 14486. Second writer and maker of the page: Claude Opus 5.6. [scenes.md](scenes.md) and [fact-check.md](fact-check.md) belong to the first text and stay as they were. The check of everything added or changed is [additions.md](additions.md).
 
 The first story had 1,976 words by its writer's count. This one has 2,654, with the box «Хто є хто» (about 75). Source notes, map, timeline, disputes, myths, word cards and questions are not counted.
 
