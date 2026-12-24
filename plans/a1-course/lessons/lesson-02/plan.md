@@ -2,7 +2,7 @@
 
 The title is the one in `plans/a1-course/lessons.tsv`. “Six letters, hard and soft” stands under it.
 
-Text: [`lesson.md`](lesson.md), complete. The page is a second job. It uses the template of lesson 1 (PR #14267).
+Text: [`lesson.md`](lesson.md), complete. The page is a second job. It uses the template of lesson 1 (PR #14527).
 Afterwards the learner reads six more letters, says what something is and isn’t, asks “Is this…?”, answers yes or no, and can take a glass of juice politely.
 
 ## Situation
@@ -55,7 +55,7 @@ The English of “The whole evening” stands behind a tap on the page, so that 
 ## Words
 
 All ten words that `words.tsv` gives lesson 2 are in the text. Back from lesson 1: мама, тато, тут, так, Привіт!, and the names Олена and Оксана. як does not come back here: я is not taught yet.
-`words.tsv` also gives там and мак to lesson 1, but the page of lesson 1 has neither. So this lesson teaches both: там in part 1, before exercise 1 asks for it, and мак in part 2. The name Ніна is new as well.
+It also teaches там and мак: там in part 1, before exercise 1 asks for it, and мак in part 2. PR #14527 moves both to lesson 2 in `words.tsv`, because the page of lesson 1 has neither. The name Ніна is new as well.
 Two words are extra, to recognise only, because the soft Л and Ц need one each: літо (`words.tsv`: lesson 70) and ціна (lesson 32).
 Only letters of lessons 1 and 2 are printed in Ukrainian words, apart from Привіт!, Дякую! and Будь ласка!, which the learner hears.
 

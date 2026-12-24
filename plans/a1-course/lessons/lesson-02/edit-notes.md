@@ -51,3 +51,8 @@ The six findings were resolved, and the rest of the lesson passed. Three places 
 Also: це is “this” on its card, in the table of hard and soft and in exercise 7, as in part 1. The joins with о and а say that the oval goes back to the left.
 
 Still open, and in the plan: a recorded question, a person who listens to the recordings, and a teacher who looks at the usual handwriting slips.
+
+## After the approval of 2a3a251564
+
+The third look approved the text. Its two small notes are settled here: in exercise 16 the three phrases learned by ear have their sound button, as in exercise 12, and exercise 15 lists its answers without the stress mark, as the learner types them.
+The plan follows lesson 1 as it is now (PR #14527), which leaves там and мак to this lesson.

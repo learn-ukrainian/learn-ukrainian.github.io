@@ -364,7 +364,8 @@ Keys: ц у к е н · і а о л · с м т
 5. ▶
 6. ▶
 
-> Heard and answers: це · ні · там · сік · кіт · село́
+> Heard: це · ні · там · сік · кіт · село́\
+> Answers: це · ні · там · сік · кіт · село
 
 ## 8. A short check
 
@@ -376,7 +377,7 @@ Keys: ц у к е н · і а о л · с м т
 | In which word is **С** soft? | село́ · **сік** | Before е it’s hard. · Before і it’s soft. | сік |
 | Which sentence means “This isn’t a cat”? | Ні, це кіт. · Це кіт? · **Це не кіт.** | This says “No, this is a cat.” · This asks “Is this a cat?” · не before кіт gives “isn’t a cat”. | не |
 | ▶ Which word do you hear? | **не** · ні | The vowel is е, so the first consonant is hard. · With і the first consonant would be soft. You heard the hard one. | не |
-| Someone says **Дя́кую!** ▶ What do you answer? | Приві́т! · **Будь ла́ска!** · Дя́кую! | Приві́т! is “Hi!” · Будь ла́ска! is “You’re welcome!” · You’d be saying “thank you” back. They’ve just thanked you. | Будь ла́ска! |
+| Someone says **Дя́кую!** ▶ What do you answer? | Приві́т! ▶ · **Будь ла́ска!** ▶ · Дя́кую! ▶ | Приві́т! is “Hi!” · Будь ла́ска! is “You’re welcome!” · You’d be saying “thank you” back. They’ve just thanked you. | Будь ла́ска! |
 
 ## Voices and pictures
 
