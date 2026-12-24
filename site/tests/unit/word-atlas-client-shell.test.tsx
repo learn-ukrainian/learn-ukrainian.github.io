@@ -1,9 +1,8 @@
 // @vitest-environment happy-dom
 
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { gunzipSync, gzipSync } from "node:zlib";
+import { dirname, resolve } from "node:path";
+import { gunzipSync } from "node:zlib";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -20,13 +19,16 @@ import {
 import { reportAtlasShellAnalytics } from "@site/src/lib/lexicon/atlas-shell-analytics";
 import { AtlasDataSourceError } from "@site/src/lib/lexicon/atlas-data-source";
 import {
-  applyAtlasLinkCatalogOverlay,
+  atlasLinkLookupKeys,
+  buildAtlasLinkCatalogFromLandingRows,
   buildAtlasLinkCatalogFromSearchRows,
   buildAtlasLinkResolver,
   buildGerundLinks,
   buildWordAtlasArticleView,
+  participleParents,
 } from "@site/src/lib/lexicon/word-atlas-article-model";
 import { loadAtlasClientLinkCatalogOverlay } from "@site/src/lib/lexicon/atlas-link-catalog";
+import type { LandingEntry } from "@site/src/lib/lexicon/search";
 import WordAtlasClientShell from "@site/src/lexicon/WordAtlasClientShell";
 
 const fixtureRuntimeTree = resolve(
@@ -43,55 +45,27 @@ function fixtureHttpSource() {
   });
 }
 
+/** `/lexicon/landing-search.json` as the site build derives it from the fixture tree's articles. */
+function fixtureLandingRows(): LandingEntry[] {
+  const read = (path: string) => readFileSync(resolve(assetRoot, path));
+  const { manifestUrl } = JSON.parse(read("current.json").toString("utf8")) as { manifestUrl: string };
+  const { search } = JSON.parse(read(manifestUrl).toString("utf8")) as {
+    search: { articles: { shards: Record<string, { url: string }> } };
+  };
+  const rows = Object.values(search.articles.shards).flatMap(({ url }) =>
+    (JSON.parse(gunzipSync(read(`${dirname(manifestUrl)}/${url}`)).toString("utf8")) as {
+      records: Array<{ l: string; r: string; s: string }>;
+    }).records);
+  return [...new Map(rows.map((row) => [row.s, row])).values()].map(({ l, r, s }) => [l, r, null, s]);
+}
+
 /** Browser-shaped fetch over the committed F006 fixture tree. */
 function fixtureFetchImpl(overrides?: {
   corruptShard?: boolean;
   failUrls?: RegExp;
   failOnceUrls?: RegExp;
-  searchArticleGlossOverrides?: Record<string, string>;
 }): typeof fetch {
   let failOnceTripped = false;
-  const patchedFiles = new Map<string, Buffer>();
-  if (overrides?.searchArticleGlossOverrides) {
-    const current = JSON.parse(readFileSync(resolve(assetRoot, "current.json"), "utf8")) as {
-      manifestUrl: string;
-    };
-    const manifestRel = current.manifestUrl;
-    const versionDir = manifestRel.slice(0, manifestRel.lastIndexOf("/"));
-    const manifest = JSON.parse(readFileSync(resolve(assetRoot, manifestRel), "utf8")) as {
-      search: {
-        articles: {
-          shards: Record<
-            string,
-            { url: string; bytes: number; uncompressedBytes: number; sha256: string; jsonSha256: string }
-          >;
-        };
-      };
-    };
-    for (const descriptor of Object.values(manifest.search.articles.shards)) {
-      const shardRel = `${versionDir}/${descriptor.url}`;
-      const raw = gunzipSync(readFileSync(resolve(assetRoot, shardRel)));
-      const payload = JSON.parse(raw.toString("utf8")) as {
-        records: Array<{ s: string; g?: string | null }>;
-      };
-      let changed = false;
-      for (const row of payload.records) {
-        if (Object.hasOwn(overrides.searchArticleGlossOverrides, row.s)) {
-          row.g = overrides.searchArticleGlossOverrides[row.s];
-          changed = true;
-        }
-      }
-      if (!changed) continue;
-      const nextRaw = Buffer.from(JSON.stringify(payload), "utf8");
-      const nextGz = gzipSync(nextRaw);
-      descriptor.bytes = nextGz.length;
-      descriptor.uncompressedBytes = nextRaw.length;
-      descriptor.sha256 = createHash("sha256").update(nextGz).digest("hex");
-      descriptor.jsonSha256 = createHash("sha256").update(nextRaw).digest("hex");
-      patchedFiles.set(shardRel, nextGz);
-    }
-    patchedFiles.set(manifestRel, Buffer.from(JSON.stringify(manifest), "utf8"));
-  }
   return (async (input: RequestInfo | URL) => {
     const url = String(input);
     const path = url.replace(/^https?:\/\/[^/]+/, "");
@@ -102,17 +76,14 @@ function fixtureFetchImpl(overrides?: {
       failOnceTripped = true;
       throw new TypeError(`transient network: ${path}`);
     }
+    if (path === "/lexicon/landing-search.json") return Response.json(fixtureLandingRows());
     const relative = path.replace(/^\/atlas\//, "");
     const filePath = resolve(assetRoot, relative);
     let body: Buffer;
-    if (patchedFiles.has(relative)) {
-      body = patchedFiles.get(relative)!;
-    } else {
-      try {
-        body = readFileSync(filePath);
-      } catch {
-        return new Response("missing", { status: 404 });
-      }
+    try {
+      body = readFileSync(filePath);
+    } catch {
+      return new Response("missing", { status: 404 });
     }
     if (overrides?.corruptShard && relative.includes("/entries/") && relative.endsWith(".json.gz")) {
       // Truncate so gunzip / integrity checks fail.
@@ -312,6 +283,39 @@ describe("404 boot handover", () => {
   });
 });
 
+describe("atlasLinkLookupKeys", () => {
+  // Defect class: a text the article links is missing from the keys, so its alias is never
+  // fetched and the link silently disappears.
+  test("names every text the article resolves, on the entry and on each same-spelling variant", async () => {
+    const result = await fixtureHttpSource().getEntry("прапор");
+    if (result.kind !== "entry") throw new Error("fixture entry missing");
+    const variant = (n: number) => ({
+      lemma: `варіант${n}`,
+      sections: {
+        synonyms: { items: [`Синонім${n} (заст.)`], synsets: [{ id: "s", members: [{ lemma: `член${n}` }] }] },
+        antonyms: { items: [`анто́нім${n}`] },
+        paronyms: { items: [{ word: `паронім${n}` }] },
+      },
+      enrichment: { morphology: { paradigm: { kind: "participle", voice: "passive", verb: `дієслово${n}` } } },
+    });
+    const record = {
+      ...result.record,
+      entry: { ...result.record.entry, ...variant(0), heteronyms: [variant(1), variant(2)] },
+      aliases: [{ alias: "стара назва", kind: "form", source: "test", target_slug: "прапор" }],
+    } as unknown as typeof result.record;
+    const overlay = {
+      excludedSlugs: [],
+      gerundParents: { "а": "стара назва", "б": "чуже" },
+      participleParents: { "в": "варіант0" },
+    };
+    expect(atlasLinkLookupKeys(record, overlay).sort()).toEqual([
+      ...[0, 1, 2].flatMap((n) => [`синонім${n}`, `член${n}`, `антонім${n}`, `паронім${n}`, `дієслово${n}`]),
+      "варіант0",
+      "стара назва",
+    ].sort());
+  });
+});
+
 describe("WordAtlasClientShell React mount", () => {
   test("renders fixture article via stubbed fetch", async () => {
     render(
@@ -423,23 +427,21 @@ describe("WordAtlasClientShell React mount", () => {
     expect(screen.getByRole("link", { name: /Browse A–Z|Перегляд А–Я/ })).toHaveAttribute("href", "/lexicon/browse/");
   });
 
-  test("mounted word article renders before its link catalog, then loads it from pinned runtime without search controls or /lexicon/search fetches", async () => {
+  test("mounted word article renders before its link catalog, then fetches only the headword list and its own alias shards", async () => {
     // Defect class: the article's first paint waits on the whole-runtime link
-    // catalog (every search shard), so a slow catalog hides a readable article.
-    // Search shards are held until the article has rendered without them.
+    // catalog, or the page downloads the whole search index to resolve a few links.
+    // The catalog files are held until the article has rendered without them.
     const requested: string[] = [];
+    let landingCache: RequestCache | undefined;
     let releaseSearch!: () => void;
     const searchHeld = new Promise<void>((resolveHeld) => {
       releaseSearch = resolveHeld;
     });
-    const baseFetch = fixtureFetchImpl({
-      searchArticleGlossOverrides: {
-        "доконаний": "1. Дієпр. пас. мин. ч. до прапор.",
-      },
-    });
+    const baseFetch = fixtureFetchImpl();
     const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
       requested.push(String(input));
-      if (String(input).includes("/search/")) await searchHeld;
+      if (String(input).includes("landing-search")) landingCache = init?.cache;
+      if (/\/search\/|landing-search/.test(String(input))) await searchHeld;
       return baseFetch(input, init);
     }) as typeof fetch;
     const view = render(
@@ -447,8 +449,9 @@ describe("WordAtlasClientShell React mount", () => {
         pathname: "/lexicon/прапор/",
         assetBaseUrl: "/atlas",
         linkCatalogOverlay: {
-          excludedSlugs: ["іване"],
-          gerundParents: { "файний": "прапор", "іване": "прапор" },
+          excludedSlugs: ["іван"],
+          gerundParents: { "файний": "прапор", "іван": "прапор" },
+          participleParents: { "доконаний": "прапор" },
         },
         fetchImpl,
       }),
@@ -463,51 +466,51 @@ describe("WordAtlasClientShell React mount", () => {
     );
     expect(view.container.querySelector('a[href="/lexicon/файний"]')).toBeNull();
     await waitFor(() => {
-      expect(requested.some((url) => url.includes("/atlas/versions/") && url.includes("/search/"))).toBe(true);
+      expect(requested).toContain("/lexicon/landing-search.json");
     });
+    // A copy cached before a publish would silently drop links to new words.
+    expect(landingCache).toBe("no-cache");
     releaseSearch();
     await linkCatalogSettled();
     expect(view.container.querySelector("[data-atlas-typeahead]")).toBeNull();
     expect(requested.some((url) => url.includes("search-index.json") || url.includes("search-aliases.json"))).toBe(false);
     // Gerund overlay applied inside mounted WordAtlasClientShell renders backlink to файний,
-    // while discovery-excluded іване is withheld even though it also names прапор as parent.
+    // while discovery-excluded іван is withheld even though it also names прапор as parent.
     expect(view.container.querySelector('a[href="/lexicon/файний"]')).not.toBeNull();
-    expect(view.container.querySelector('a[href="/lexicon/іване"]')).toBeNull();
-    // Defect class: numbered sense gloss drops the participle backlink.
+    expect(view.container.querySelector('a[href="/lexicon/іван"]')).toBeNull();
     expect(view.container.querySelector('a[href="/lexicon/доконаний"]')).not.toBeNull();
 
-    // Verify the runtime-derived link catalog resolves cross-word links, aspect partners,
-    // discovery exclusions, and gerund-parent backlinks via applyAtlasLinkCatalogOverlay.
+    // The synonyms start with с, з, ш, к and п. The fixture has an alias shard for none of
+    // them, so no search shard may be read at all, and never an article search shard.
+    expect(requested.filter((url) => url.includes("/search/"))).toEqual([]);
+
     const source = fixtureHttpSource();
-    const { articles, aliases } = await source.getLinkCatalogRows();
-    const projected = applyAtlasLinkCatalogOverlay(
-      articles,
-      [...aliases, { a: "файний-аліас", s: "файний", h: "файний", k: "form" }],
-      {
-        excludedSlugs: ["файний"],
-        gerundParents: { "вид": "прапор" },
-      },
-    );
-    expect(projected.articles.some((row) => row.s === "файний")).toBe(false);
-    expect(projected.aliases.some((row) => row.s === "файний")).toBe(false);
-    const projectedCatalog = buildAtlasLinkCatalogFromSearchRows(projected.articles, projected.aliases);
-    const projectedResolver = buildAtlasLinkResolver(projectedCatalog);
-    expect(projectedResolver.resolve("файний")).toBeNull();
-    expect(projectedResolver.resolve("файний-аліас")).toBeNull();
-    expect(projectedResolver.resolveSlug("файний", "прапор")).toBeNull();
-    expect(buildGerundLinks(projectedCatalog, projectedResolver, "прапор")).toEqual([
-      { lemma: "вид", slug: "вид" },
-    ]);
+    const aliases = await source.getAliasRows(["мені"]);
+    expect(aliases).toContainEqual(expect.objectContaining({ a: "мені", s: "я" }));
+    expect(aliases.some(({ a }) => a === "років")).toBe(false);
+    const held = buildAtlasLinkCatalogFromLandingRows(fixtureLandingRows(), aliases, {
+      excludedSlugs: ["я"], gerundParents: { "вид": "прапор" }, participleParents: {},
+    });
+    const heldResolver = buildAtlasLinkResolver(held);
+    expect(heldResolver.resolve("я")).toBeNull();
+    expect(heldResolver.resolve("мені")).toBeNull();
+    expect(buildGerundLinks(held, heldResolver, "прапор")).toEqual([{ lemma: "вид", slug: "вид" }]);
 
     // Verify build-time overlay loader reads real discovery exclusions and gerund parents.
     const buildOverlay = loadAtlasClientLinkCatalogOverlay();
     expect(buildOverlay.excludedSlugs).toContain("жорский-диск");
     expect(buildOverlay.excludedSlugs).toContain("дієслово-зв-язка");
     expect(buildOverlay.gerundParents["кажучи"]).toBe("казати");
+    expect(Object.keys(buildOverlay.participleParents).length).toBeGreaterThan(100);
 
-    const catalog = buildAtlasLinkCatalogFromSearchRows(articles, aliases);
+    const catalog = buildAtlasLinkCatalogFromLandingRows(fixtureLandingRows(), aliases);
     const resolver = buildAtlasLinkResolver(catalog);
     expect(resolver.resolve("прапор")).toBe("прапор");
+    expect(resolver.resolve("мені")).toBe("я");
+    // Defect class: numbered sense gloss drops the participle backlink.
+    expect(participleParents(buildAtlasLinkCatalogFromSearchRows([
+      { l: "доконаний", s: "доконаний", g: "1. Дієпр. пас. мин. ч. до доконати.", t: "lemma" },
+    ]))).toEqual({ "доконаний": "доконати" });
     expect(resolver.resolveSlug("вид", "прапор")).toBe("вид");
     const entryRes = await source.getEntry("прапор");
     const partnerRes = await source.getEntry("вид");
