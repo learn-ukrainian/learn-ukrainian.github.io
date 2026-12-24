@@ -17,7 +17,8 @@ order that each writer gets is in the repository:
 - [Order for the first writer](orders-first-writer.md)
 - [Order for the second writer](orders-second-writer.md)
 
-How true the published pages are, in numbers:
+How true are the published pages? After correction, a random sample of 573 sentences still had 8 faults, about 1 to 2 in
+100. The measurement and its limits:
 [How True Are the Published Lives and History Lessons?](quality-of-lives-and-lessons.md)
 
 ## How One Biography Is Made
@@ -42,8 +43,8 @@ How true the published pages are, in numbers:
    brings no test file of its own.
 6. **Every statement against its source.** Two models from different companies compare each statement of
    the page with the opened source: story, notes, cards, timeline, map and family. Neither sees the other's
-   list. This too is new: the 25 lives public on 2026-12-24 were read whole by one model, and only a
-   random sample of 13 of them by two.
+   list. This too is new: the 25 lives public on 2026-12-24 were read whole by one model. Two
+   models read only a random sample of sentences, 25 from each of 13 lives, and only after the corrections.
 7. **Corrections.** An editor opens the source for every finding before changing anything, because the checkers also
    err. A true finding is corrected in every place that repeats the fact. For a mistaken one the text stays, and
    the pull request says why. (Examples: [#14394](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14394), [#14414](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14414).)
@@ -64,7 +65,7 @@ These rules stand only here. Both orders point to them.
   above it, which may say more. If a scene needs more than the pack has, write the gap down and do not fill it.
 - A legend is told as a legend and a dispute with both sides. A guess has the name of the historian and stays as
   unsure as the historian was.
-- Quotations are exact. Each paragraph names the claims it rests on.
+- Quotations are exact.
 
 **Story**
 

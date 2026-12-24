@@ -37,6 +37,8 @@ Work in this order: text, check, page.
 - Keep the first writer's voice. Change what gets better by it, and say what and why in `changes.md`.
 - Bring in a scene that was left out where it makes the story richer.
 - Decide the weak places from the pack.
+- The first text ends each paragraph with claim numbers. In your `draft.md` a numbered source note takes their place:
+  author, work, page. The draft and the page must say the same.
 
 ## 2. Check every addition
 
@@ -53,7 +55,8 @@ Write `additions.md`, with one row for every sentence with a fact that you added
 - For the fourth column compare person, number, date, place, who says it, and how sure they are.
 - A sentence without a passage goes out.
 - The most frequent faults are a sentence that says more than its source and a wrong page or reference. Look for them first.
-- Copy page numbers, names and titles from the pack. If one is wrong there, correct it everywhere.
+- Copy page numbers, names and titles from the pack. If one is wrong there, use the right one in
+  every place of this life, and tell COORDINATOR, who has the pack corrected.
 
 ## 3. Build the page
 
