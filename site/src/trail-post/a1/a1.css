@@ -1,4 +1,4 @@
-/* What both designs of the A1 entrance share: the state of a lesson, the way back, the steps. */
+/* The parts of the A1 entrance: the state of a lesson, the way back, the steps. */
 .a1 {
   --good: light-dark(#216655, #89d7bb);
 }
@@ -40,19 +40,6 @@
   text-decoration: underline;
   text-underline-offset: 0.24em;
 }
-/* A unit without a drawing. */
-.a1 .blank {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 2;
-  color: var(--tp-stamp-ink);
-  background: var(--tp-stamp-paper);
-  border-radius: 0.55rem;
-}
-.a1 .blank svg {
-  width: 46%;
-}
-
 .a1 .steps {
   counter-reset: step;
   display: grid;

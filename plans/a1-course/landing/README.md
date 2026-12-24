@@ -1,13 +1,14 @@
 # The new entrance of the A1 course
 
-Two designs, both hidden. The page `/a1/` stays as it is until one of them is chosen.
+Chosen on 2026-12-24: design 1, the way. It stays close to the entrances of the lives and of history. The page is
+hidden at `/preview/a1-entrance-way/` and goes public together with lesson 1. The page `/a1/` stays as it is until then.
 
-| Design | Page | Idea |
-| --- | --- | --- |
-| 1. The way | `/preview/a1-entrance-way/` | The form of the lives and the history entrance: the first lesson, how a lesson goes, what one can do after the course, a line of the units, then one unit below the other. A unit with open lessons shows them; a unit to come opens to show its list. |
-| 2. The stamp sheet | `/preview/a1-entrance-stamps/` | The first lesson comes first. Below it stand how a lesson goes and four things one can do after the course. The whole course is one sheet of stamps; each stamp says what one can do after the unit and opens to show its lessons. |
+From top to bottom: the first lesson, how a lesson goes, what one can do after the course, a line of the units, then
+the units. A unit with an open lesson shows its drawing and its lessons. A unit to come is one row with a small
+drawing, its name and its goal, and opens to show its lessons. On a phone the line of the units is left out, because
+the rows below it are an overview themselves.
 
-The code is in `site/src/trail-post/a1/`. Both designs share the data, the words and the memory for the last lesson.
+The code is in `site/src/trail-post/a1/`. The other design, a sheet of stamps, is kept in [`design-2/`](design-2/README.md).
 
 ## Where the content comes from
 
@@ -21,30 +22,35 @@ The code is in `site/src/trail-post/a1/`. Both designs share the data, the words
 
 ## Pictures
 
-All come from the art register. **Unit 12, Health and help, has no drawing there**; it shows a small ornament instead.
-Three drawings fit only loosely: two speakers at a dulcimer for unit 2, three sheep for unit 3, a hand painting
-a jug for unit 6. Better ones would be two people who meet, a family photo and a morning at home.
+All come from the art register, `site/src/trail-post/art/register.json`. A unit without a drawing stops the build. The
+fold at the end of the page names the museum object behind each drawing, from the same register.
+
+Four were drawn for this page, each by day and by night, after objects in the Ivan Honchar Museum:
+
+| Unit | Drawing | Object | Replaces |
+| --- | --- | --- | --- |
+| 2 | Two people meet at a wattle fence | [Folk painting by Mariian Pryimak, 1983](https://honchar.org.ua/collections/detail/2359) | two speakers at a dulcimer |
+| 3 | A family photo in a carved frame | [Folk painting by Panas Yarmolenko, 1941](https://honchar.org.ua/collections/detail/1180) | three sheep |
+| 6 | A rooster, an alarm clock and a cup | [Watercolour by Nadiia Bilokin, 1980s](https://honchar.org.ua/collections/detail/2952) | a hand painting a jug |
+| 12 | A pharmacy bottle, tea and a thermometer | [Glass bottle, early 20th century](https://honchar.org.ua/collections/detail/451) | a small ornament |
+
+- The record of the bottle says only “bottle”. The raised letters on the museum’s photo read «АПТЕКА АДОЛЬФА МАРЦИНЧИКА
+  ВЪ КІЕВѢ», the pharmacy of Adolf Martsynchyk in Kyiv. The drawing has no letters.
+- The two people at the fence are the figures of `dulcimer-talk`, in a new scene.
+- The painting for unit 3 shows a real family. The faces in our drawing are invented.
 
 ## What a first reader said
 
-On 2026-12-24 Gemini 4 Neon read a first version of both pages as a beginner would and preferred the stamp sheet: calmer,
+On 2026-12-24 Gemini 4 Neon read a first version of both designs as a beginner would and preferred the stamp sheet: calmer,
 half as long, and the first lesson cannot be missed. After that reading:
 
-- Both: a unit says "1 of 9 open" and not "Open"; "free, no account" stands under the start button; "A1" is no longer
+- A unit says "1 of 9 open" and not "Open"; "free, no account" stands under the start button; "A1" is no longer
   used without an explanation; the captions are larger.
-- Design 1: the start is a filled button; units to come are folded; the greeting for beginners is gone for somebody who
-  comes back; six examples in place of eight.
-- Design 2: it shows four Ukrainian sentences; an opened unit to come says that its lessons are not open yet.
+- The start is a filled button; units to come are folded; the greeting for beginners is gone for somebody who comes
+  back; six examples in place of eight.
 
-Left open, because the unit goals belong to `../outline.md`, a plan that needs approval to change. Better English for five of them:
-
-| Unit | Now | Better |
-| --- | --- | --- |
-| 1 | Read, write and say your first sentences. | You read, write and say your first sentences. |
-| 6 | You tell what you do and when. | You talk about what you do and when. |
-| 8 | You tell what happened. | You talk about what happened. |
-| 13 | You invite, congratulate and talk about traditions. | You invite people, send good wishes and talk about traditions. |
-| 14 | You put everything together, almost only in Ukrainian. | You put everything together, almost entirely in Ukrainian. |
+The better English for five unit goals was approved and is now in `../outline.md`. Length was one reason against
+this design; on a phone 390 px wide the page with lesson 1 open is now 5,223 px long instead of 7,277.
 
 The reader also asked for sound beside the Ukrainian sentences. There are no recordings of them yet.
 
@@ -62,9 +68,9 @@ Read on 2026-12-24. The pages of Deutsche Welle (Nicos Weg) and NHK (Easy Japane
 
 None of these pages says anything to a learner who comes back without an account.
 
-## When one design is chosen
+## When it goes public, with lesson 1
 
-1. Move it to `/a1/`, take off `noindex`, and delete the other design with its styles and page.
+1. Move the page to `/a1/` and take off `noindex`.
 2. Give the lessons their public address in `lessonHref` (`course.ts`).
 3. Let the lesson page call `rememberLesson(lesson.number)` from `last-lesson.ts`. Until then only a click on this page
    is remembered, not a step from one lesson to the next.

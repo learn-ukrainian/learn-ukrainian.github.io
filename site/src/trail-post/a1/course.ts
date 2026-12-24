@@ -22,23 +22,24 @@ export interface Unit {
   title: string;
   /** What the learner can do after it. */
   goal: string;
-  scene?: SceneId;
+  scene: SceneId;
   lessons: CourseLesson[];
 }
 
-/** The drawing of each unit. Unit 12, health and help, has none in the register yet. */
+/** The drawing of each unit. */
 const SCENES: Record<number, SceneId> = {
   1: 'bird-whistles',
-  2: 'dulcimer-talk',
-  3: 'three-sheep',
+  2: 'meeting-at-the-fence',
+  3: 'family-photo',
   4: 'borshch',
   5: 'windowsill',
-  6: 'jug-painter',
+  6: 'morning-clock',
   7: 'paper-cutting',
   8: 'birds-under-umbrella',
   9: 'tram',
   10: 'train-on-the-bridge',
   11: 'tailor',
+  12: 'pharmacy-bottle',
   13: 'winter-letter',
   14: 'letter-and-paper-boat',
 };
@@ -73,6 +74,7 @@ export function readCourse(tsv: string, plan: string, open: number[]): Unit[] {
     if (units.at(-1)?.number !== number) {
       const goal = goals.get(number);
       if (!goal) throw new Error(`outline.md gives no goal for unit ${number} of lessons.tsv`);
+      if (!SCENES[number]) throw new Error(`course.ts gives no drawing for unit ${number}`);
       units.push({
         number,
         title: typographic(cell('unit_title')),

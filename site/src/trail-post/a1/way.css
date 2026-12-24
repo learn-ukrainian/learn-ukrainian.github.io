@@ -1,4 +1,4 @@
-/* Design 1. The hero, the start card, the rail and the units come from ../entrance/entrance.css. */
+/* The hero, the rail and the open units come from ../entrance/entrance.css. */
 .a1-way .hero {
   padding-bottom: 2.6rem;
 }
@@ -26,7 +26,8 @@
   padding-top: 1.1rem;
 }
 .a1-way .rail ol {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  /* Seven in a row, fewer when the text is enlarged. */
+  grid-template-columns: repeat(auto-fill, minmax(max(9.4rem, 13%), 1fr));
 }
 .a1-way .years em {
   font-size: 0.92rem;
@@ -34,29 +35,123 @@
 .a1-way .lessons {
   margin-top: 0.9rem;
 }
-.a1-way .body summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 700;
-  color: var(--primary);
-}
-.a1-way .body summary::after {
-  content: '▾';
-  margin-left: 0.35rem;
-}
-.a1-way .body [open] summary::after {
-  content: '▴';
-}
-.a1-way .body details .lessons {
-  columns: 17rem;
+.a1-way .era h3 {
+  font: 700 clamp(1.6rem, 2.6vw, 2.2rem) / 1.2 var(--serif);
   margin: 0;
 }
-.a1-way .body details li {
+
+/* A unit to come: a small drawing, its name and one line. */
+.a1-way .coming {
+  container-type: inline-size;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--nav);
+}
+.a1-way .coming summary {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 1.2rem;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  gap: 0 1.2rem;
+  padding-block: 0.7rem;
+  cursor: pointer;
+  list-style: none;
+}
+.a1-way .coming summary::-webkit-details-marker {
+  display: none;
+}
+.a1-way .coming .scene {
+  grid-area: 1 / 1 / -1 / 2;
+  align-self: center;
+}
+.a1-way .coming summary > :not(.scene) {
+  grid-column: 2;
+}
+.a1-way .coming small {
+  grid-row: 2;
+}
+.a1-way .coming h3 {
+  grid-row: 3;
+  font: 700 1.3rem/1.25 var(--serif);
+  margin: 0;
+}
+.a1-way .coming summary:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.a1-way .coming summary > span {
+  grid-row: 4;
+  color: var(--soft);
+}
+.a1-way :is(.coming, .credits) summary::after {
+  content: '▾';
+  color: var(--primary);
+}
+.a1-way :is(.coming, .credits)[open] summary::after {
+  content: '▴';
+}
+.a1-way .coming summary::after {
+  grid-area: 1 / 3 / -1 / 4;
+  align-self: center;
+}
+.a1-way .coming .lessons {
+  columns: 17rem;
+  margin: 0 0 1.2rem;
+  padding-left: 8.7rem;
+}
+.a1-way .coming .lessons li {
   break-inside: avoid;
 }
-@media (width <= 900px) {
-  .a1-way .rail ol {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr));
+.a1-way .credits {
+  padding-block: 0.8rem 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  color: var(--soft);
+}
+.a1-way .credits summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.a1-way .credits li {
+  padding-block: 0.25rem;
+}
+.a1-way .credits a {
+  color: inherit;
+}
+@media (width <= 700px) {
+  /* The list of units below is short enough to be its own overview. */
+  .a1-way .rail {
+    display: none;
+  }
+  .a1-way .coming summary {
+    grid-template-columns: 4.6rem minmax(0, 1fr) 1rem;
+    gap: 0 0.8rem;
+    padding-block: 0.55rem;
+  }
+  .a1-way .coming h3 {
+    font-size: 1.14rem;
+  }
+  .a1-way .coming summary > span {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .a1-way .coming .lessons {
+    padding-left: 0;
+  }
+}
+/* With enlarged text the words need the room of the drawing. */
+@container (width < 16rem) {
+  .a1-way .coming .scene {
+    display: none;
+  }
+  .a1-way .coming summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .a1-way .coming summary > :not(.scene) {
+    grid-column: 1;
+  }
+  .a1-way .coming summary::after {
+    grid-column: 2;
   }
 }

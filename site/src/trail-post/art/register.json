@@ -1405,6 +1405,86 @@
       "licence": "CC BY-SA 4.0",
       "fits": "A1, unit 9 (In the city): theatre, museum, church. B2: a public talk, debate and the arts."
     },
+    "meeting-at-the-fence": {
+      "subject": "Two people meet at a wattle fence",
+      "day": {
+        "file": "scenes/meeting-at-the-fence-day.svg",
+        "description": "A bearded man raises his hand to greet a woman across a wattle fence. Sunflowers grow at both ends, and a house stands on the hill behind them."
+      },
+      "night": {
+        "file": "scenes/meeting-at-the-fence-night.svg",
+        "description": "Under a crescent moon, a bearded man raises his hand to greet a woman across a wattle fence with sunflowers. Two windows of the house behind them are lit."
+      },
+      "sources": [
+        {
+          "object": "Folk painting “Meeting by the Wattle Fence” by Mariian Pryimak, 1983, Ivan Honchar Museum, KN-17399",
+          "place": "Podillia, Zalishchyky district, Ternopil region",
+          "url": "https://honchar.org.ua/collections/detail/2359"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 2 (Me and other people): What is your name? Where are you from?"
+    },
+    "family-photo": {
+      "subject": "A family photo in a carved frame",
+      "day": {
+        "file": "scenes/family-photo-day.svg",
+        "description": "A photo in a carved frame shows a mother in a white kerchief, a father with a moustache, a son and a daughter behind a table with bread. Daisies and an apple stand beside it."
+      },
+      "night": {
+        "file": "scenes/family-photo-night.svg",
+        "description": "A candle burns beside a framed photo of a mother, a father, a son and a daughter behind a table with bread."
+      },
+      "sources": [
+        {
+          "object": "Folk painting “The Family of Pavlo Petrenko” by Panas Yarmolenko, 1941, Ivan Honchar Museum, KN-14441",
+          "place": "Mala Karatul, Kyiv region",
+          "url": "https://honchar.org.ua/collections/detail/1180"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 3 (My family): This is my family; a family photo. The faces are invented."
+    },
+    "morning-clock": {
+      "subject": "A rooster, an alarm clock and a cup",
+      "day": {
+        "file": "scenes/morning-clock-day.svg",
+        "description": "The sun rises behind an alarm clock that shows seven. A bright rooster stands on one side of it and a steaming cup on the other."
+      },
+      "night": {
+        "file": "scenes/morning-clock-night.svg",
+        "description": "A crescent moon hangs above an alarm clock that shows ten. The rooster beside it has closed its eyes, and a cup steams."
+      },
+      "sources": [
+        {
+          "object": "Watercolour “Rooster among Flowers” by Nadiia Bilokin, 1980s, Ivan Honchar Museum, KN-17647",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://honchar.org.ua/collections/detail/2952"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 6 (My day): I get up; What time is it?"
+    },
+    "pharmacy-bottle": {
+      "subject": "A pharmacy bottle, tea and a thermometer",
+      "day": {
+        "file": "scenes/pharmacy-bottle-day.svg",
+        "description": "An amber pharmacy bottle with a daisy on its label stands beside a cup of tea with lemon, a thermometer and two tablets. A bunch of daisies hangs by the window."
+      },
+      "night": {
+        "file": "scenes/pharmacy-bottle-night.svg",
+        "description": "At night, an amber pharmacy bottle stands beside a steaming cup of tea with lemon, a thermometer and two tablets. A crescent moon shines through the window."
+      },
+      "sources": [
+        {
+          "object": "Glass bottle with the raised name of Adolf Martsynchyk’s pharmacy in Kyiv, early 20th century, Ivan Honchar Museum, KN-19841",
+          "place": "Kyiv; place of making not recorded",
+          "url": "https://honchar.org.ua/collections/detail/451"
+        }
+      ],
+      "licence": "CC BY-SA 4.0",
+      "fits": "A1, unit 12 (Health and help): What hurts? At the pharmacy."
+    },
     "bend": {
       "subject": "River bend in the foothills",
       "day": {

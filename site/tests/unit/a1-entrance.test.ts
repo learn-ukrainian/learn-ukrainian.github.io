@@ -5,7 +5,6 @@ import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import Stamps from '../../src/trail-post/a1/Stamps.astro';
 import Way from '../../src/trail-post/a1/Way.astro';
 import { numbersOf, openLine, openState, readCourse } from '../../src/trail-post/a1/course';
 import { initReturn, LAST_LESSON_KEY } from '../../src/trail-post/a1/last-lesson';
@@ -16,7 +15,7 @@ const plans = resolve(__dirname, '../../../plans/a1-course');
 const tsv = readFileSync(resolve(plans, 'lessons.tsv'), 'utf8');
 const outline = readFileSync(resolve(plans, 'outline.md'), 'utf8');
 const course = (...open: number[]) => readCourse(tsv, outline, open);
-const designs = { Way, Stamps } as Record<'Way' | 'Stamps', AstroComponentFactory>;
+const Page = Way as AstroComponentFactory;
 const Shell = TrailPostShell as AstroComponentFactory;
 
 let window: Window;
@@ -29,9 +28,9 @@ afterEach(async () => {
   await window.happyDOM.abort();
 });
 
-async function show(design: keyof typeof designs, ...open: number[]) {
+async function show(...open: number[]) {
   const container = await AstroContainer.create();
-  const html = await container.renderToString(designs[design], {
+  const html = await container.renderToString(Page, {
     props: { units: course(...open) },
   });
   window.document.write(html);
@@ -97,84 +96,104 @@ test('a unit counts its open lessons (defect class: whole_unit_promised_for_one_
   expect(openState(course()[0])).toBe('coming');
 });
 
-for (const design of ['Way', 'Stamps'] as const) {
-  test(`${design}: each unit shows how much of it is open (defect class: whole_unit_promised_for_one_lesson)`, async () => {
-    const document = await show(design, 1);
-    expect(words(document.querySelector('#unit-1 :is(.years, small) em')!)).toBe('1 of 9 open');
-    expect(words(document.querySelector('#unit-2 :is(.years, small) em')!)).toBe('coming');
-  });
+test('each unit shows how much of it is open (defect class: whole_unit_promised_for_one_lesson)', async () => {
+  const document = await show(1);
+  expect(words(document.querySelector('#unit-1 .years em')!)).toBe('1 of 9 open');
+  expect(words(document.querySelector('#unit-2 small')!)).toBe('Unit 2, coming');
+});
 
-  test(`${design}: links lead only to open lessons, and the page stays hidden (defect class: dead_link_or_public_preview)`, async () => {
-    const document = await show(design, 1, 2);
-    const links = [
-      ...document.querySelectorAll<HTMLAnchorElement>('main a[href^="/preview/a1-lesson-"]'),
-    ];
-    expect(new Set(links.map((link) => link.getAttribute('href')))).toEqual(
-      new Set(['/preview/a1-lesson-01/', '/preview/a1-lesson-02/']),
-    );
-    expect(document.querySelectorAll('.lessons li')).toHaveLength(
-      course().flatMap((unit) => unit.lessons).length,
-    );
-    expect(document.querySelector('meta[name=robots]')?.getAttribute('content')).toBe(
-      'noindex, nofollow',
-    );
-    expect(document.documentElement.lang).toBe('en');
-  });
-
-  test(`${design}: before the first lesson exists there is no start link (defect class: start_leads_nowhere)`, async () => {
-    const document = await show(design);
-    expect(document.querySelector('a.start')).toBeNull();
-    expect(() => initReturn(document)).not.toThrow();
-  });
-
-  test(`${design}: a returning learner gets the last lesson and can forget it (defect class: lost_or_wrong_place)`, async () => {
-    window.localStorage.setItem(LAST_LESSON_KEY, '2');
-    const document = await show(design, 1, 2);
-    initReturn(document);
-    const [start, ...more] = visible(document, 'a.start');
-    expect(more).toEqual([]);
-    expect(start.getAttribute('href')).toContain('/preview/a1-lesson-02/');
-    expect(words(start)).toContain('Lesson 2. This is…');
-
-    visible(document, '[data-forget]')[0].click();
-    expect(window.localStorage.getItem(LAST_LESSON_KEY)).toBeNull();
-    expect(words(visible(document, 'a.start')[0])).toContain('Lesson 1. Hello!');
-  });
-
-  test(`${design}: Back from a lesson shows that lesson (defect class: stale_place_after_back)`, async () => {
-    const document = await show(design, 1, 2);
-    initReturn(document);
-    visible(document, '.lessons a[data-lesson="2"]')[0].click();
-    // The browser restores the page as it was left and fires only this event.
-    window.dispatchEvent(new window.Event('pageshow'));
-    expect(words(visible(document, 'a.start')[0])).toContain('Lesson 2. This is…');
-
-    visible(document, '[data-first]')[0].click();
-    window.dispatchEvent(new window.Event('pageshow'));
-    expect(words(visible(document, 'a.start')[0])).toContain('Lesson 1. Hello!');
-  });
-
-  test(`${design}: a later lesson that opens first can be found again (defect class: way_back_needs_lesson_1)`, async () => {
-    window.localStorage.setItem(LAST_LESSON_KEY, '2');
-    const document = await show(design, 2);
-    initReturn(document);
-    expect(words(visible(document, 'a.start')[0])).toContain('Lesson 2. This is…');
-    expect(document.querySelector('[data-first]')).toBeNull();
-  });
-
-  test.each(['3', '1e1'])(
-    `${design}: a saved %s that is not an open lesson greets as new (defect class: link_to_closed_lesson)`,
-    async (saved) => {
-      window.localStorage.setItem(LAST_LESSON_KEY, saved);
-      const document = await show(design, 1, 2, 10);
-      initReturn(document);
-      expect(words(visible(document, 'a.start')[0])).toContain('Begin here');
-    },
+test('only a unit without an open lesson is folded, and it still says what it is (defect class: open_lesson_hidden_in_fold)', async () => {
+  const document = await show(1, 12);
+  const folded = [...document.querySelectorAll('details.coming')];
+  expect(folded.map((unit) => unit.id)).toEqual(
+    course(1, 12)
+      .filter((unit) => openState(unit) === 'coming')
+      .map((unit) => `unit-${unit.number}`),
   );
-}
+  expect(document.querySelector('details.coming a[data-lesson]')).toBeNull();
+  for (const [index, unit] of folded.entries())
+    expect(words(unit.querySelector('summary')!)).toContain(course()[index + 2].goal);
+});
+
+test('every unit has its own drawing, and the page names the object behind it (defect class: drawing_without_credit)', async () => {
+  const document = await show(1);
+  const scenes = course().map((unit) => unit.scene);
+  expect(new Set(scenes).size).toBe(scenes.length);
+  const credits = [...document.querySelectorAll<HTMLAnchorElement>('.credits li')].map(words);
+  for (const { number } of course())
+    expect(credits.filter((line) => line?.startsWith(`Unit ${number}:`))).not.toEqual([]);
+});
+
+test('links lead only to open lessons, and the page stays hidden (defect class: dead_link_or_public_preview)', async () => {
+  const document = await show(1, 2);
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('main a[href^="/preview/a1-lesson-"]'),
+  ];
+  expect(new Set(links.map((link) => link.getAttribute('href')))).toEqual(
+    new Set(['/preview/a1-lesson-01/', '/preview/a1-lesson-02/']),
+  );
+  expect(document.querySelectorAll('.lessons li')).toHaveLength(
+    course().flatMap((unit) => unit.lessons).length,
+  );
+  expect(document.querySelector('meta[name=robots]')?.getAttribute('content')).toBe(
+    'noindex, nofollow',
+  );
+  expect(document.documentElement.lang).toBe('en');
+});
+
+test('before the first lesson exists there is no start link (defect class: start_leads_nowhere)', async () => {
+  const document = await show();
+  expect(document.querySelector('a.start')).toBeNull();
+  expect(() => initReturn(document)).not.toThrow();
+});
+
+test('a returning learner gets the last lesson and can forget it (defect class: lost_or_wrong_place)', async () => {
+  window.localStorage.setItem(LAST_LESSON_KEY, '2');
+  const document = await show(1, 2);
+  initReturn(document);
+  const [start, ...more] = visible(document, 'a.start');
+  expect(more).toEqual([]);
+  expect(start.getAttribute('href')).toContain('/preview/a1-lesson-02/');
+  expect(words(start)).toContain('Lesson 2. This is…');
+
+  visible(document, '[data-forget]')[0].click();
+  expect(window.localStorage.getItem(LAST_LESSON_KEY)).toBeNull();
+  expect(words(visible(document, 'a.start')[0])).toContain('Lesson 1. Hello!');
+});
+
+test('Back from a lesson shows that lesson (defect class: stale_place_after_back)', async () => {
+  const document = await show(1, 2);
+  initReturn(document);
+  visible(document, '.lessons a[data-lesson="2"]')[0].click();
+  // The browser restores the page as it was left and fires only this event.
+  window.dispatchEvent(new window.Event('pageshow'));
+  expect(words(visible(document, 'a.start')[0])).toContain('Lesson 2. This is…');
+
+  visible(document, '[data-first]')[0].click();
+  window.dispatchEvent(new window.Event('pageshow'));
+  expect(words(visible(document, 'a.start')[0])).toContain('Lesson 1. Hello!');
+});
+
+test('a later lesson that opens first can be found again (defect class: way_back_needs_lesson_1)', async () => {
+  window.localStorage.setItem(LAST_LESSON_KEY, '2');
+  const document = await show(2);
+  initReturn(document);
+  expect(words(visible(document, 'a.start')[0])).toContain('Lesson 2. This is…');
+  expect(document.querySelector('[data-first]')).toBeNull();
+});
+
+test.each(['3', '1e1'])(
+  'a saved %s that is not an open lesson greets as new (defect class: link_to_closed_lesson)',
+  async (saved) => {
+    window.localStorage.setItem(LAST_LESSON_KEY, saved);
+    const document = await show(1, 2, 10);
+    initReturn(document);
+    expect(words(visible(document, 'a.start')[0])).toContain('Begin here');
+  },
+);
 
 test('blocked storage neither stops the page nor the click (defect class: storage_error_breaks_page)', async () => {
-  const document = await show('Way', 1);
+  const document = await show(1);
   Object.defineProperty(window, 'localStorage', {
     get() {
       throw new Error('blocked');

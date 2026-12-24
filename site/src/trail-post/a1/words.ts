@@ -1,12 +1,9 @@
-/** The words that both designs of the A1 entrance share. Facts come from plans/a1-course/outline.md. */
+/** The words of the A1 entrance. Facts come from plans/a1-course/outline.md. */
 
 /** What the first lesson holds. */
 export const FIRST = 'You meet the alphabet, hear your first words and learn to say hello.';
 
-/**
- * Things a learner can do after the course: the lesson that teaches each, and its example sentence in English.
- * The stamp sheet shows the first four.
- */
+/** Things a learner can do after the course: the lesson that teaches each, and its example sentence in English. */
 export const ABLE: { can: string; lesson: number; en: string }[] = [
   { can: 'Get to know someone', lesson: 10, en: 'What is your name?' },
   { can: 'Order in a café and pay', lesson: 35, en: 'The bill, please.' },

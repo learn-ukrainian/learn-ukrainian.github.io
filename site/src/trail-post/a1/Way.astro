@@ -1,8 +1,9 @@
 ---
-// Design 1 of the A1 entrance: the way through the course, in the form of the lives and the history entrance.
+// The A1 entrance: the way through the course, in the form of the lives and the history entrance.
 import '../entrance/entrance.css';
 import './a1.css';
 import './way.css';
+import register from '../art/register.json';
 import Scene from '../entrance/Scene.astro';
 import TrailPostShell from '../shell/TrailPostShell.astro';
 import Able from './Able.astro';
@@ -26,6 +27,7 @@ const { units } = Astro.props;
         <p class="lead" data-for="new">A course for people who don’t know a single Ukrainian letter yet.</p>
         <Start units={units} />
         <p class="state">{openLine(units)} {FREE}</p>
+        <p class="choices"><a href="#course">See the whole course</a></p>
       </div>
       <figure class="cover">
         <Scene id="bend" />
@@ -60,22 +62,39 @@ const { units } = Astro.props;
       </nav>
     </section>
     {units.map((unit) => {
-      const open = openState(unit) !== 'coming';
-      return (
-        <section id={`unit-${unit.number}`} class:list={['era', { brief: !open }]}>
-          {unit.scene
-            ? <Scene id={unit.scene} />
-            : <div class="scene blank" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#tp-m-sun" /></svg></div>}
+      const state = openState(unit);
+      // A unit to come is one row: it opens to show its lessons.
+      return state === 'coming' ? (
+        <details id={`unit-${unit.number}`} class="coming">
+          <summary>
+            <Scene id={unit.scene} />
+            <small>Unit {unit.number}, {state}</small>
+            <h3>{unit.title}</h3>
+            <span>{unit.goal}</span>
+          </summary>
+          <Lessons unit={unit} />
+        </details>
+      ) : (
+        <section id={`unit-${unit.number}`} class="era">
+          <Scene id={unit.scene} />
           <div class="body">
-            <p class="years">Unit {unit.number}<em>{openState(unit)}</em></p>
-            <h2>{unit.title}</h2>
+            <p class="years">Unit {unit.number}<em>{state}</em></p>
+            <h3>{unit.title}</h3>
             <p class="gist">{unit.goal}</p>
-            {open ? <Lessons unit={unit} /> : <details><summary>Lessons</summary><Lessons unit={unit} /></details>}
+            <Lessons unit={unit} />
           </div>
         </section>
       );
     })}
-    <p class="foot">The drawings were made for this site after objects in Ukrainian museums.</p>
+    <details class="credits">
+      <summary>The drawings and the museum objects behind them</summary>
+      <p>The drawings were made for this site. They are free interpretations, and the faces are invented.</p>
+      <ul>
+        {units.map(({ number, scene }) => register.scenes[scene].sources.map(({ object, url }) => (
+          <li>Unit {number}: <a href={url}>{object}</a></li>
+        )))}
+      </ul>
+    </details>
   </div>
 </TrailPostShell>
 <script>
