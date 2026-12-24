@@ -215,7 +215,7 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
       if (right.has(plain(word)) !== task.wrong) await words.nth(index).click();
     }
     await task.button(/^Check/);
-    await task.says(task.at.getByText(task.wrong ? /incorrect\./ : /^✓ Perfect!/));
+    await task.says(task.at.getByText(task.wrong ? /incorrect\./ : /^✓ You found/));
     await task.heard(firstSound(task.data.sound));
   },
   async ImageToLetter(task) {

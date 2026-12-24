@@ -118,10 +118,10 @@ export function strokeTimes(strokes: Stroke[]) {
   let start = 0;
   return strokes.map(({ d }) => {
     let at = [0, 0], length = 0;
-    for (const [, command, values] of d.matchAll(/([MCVHh])([^MCVHh]*)/g)) {
+    for (const [, command, values] of d.matchAll(/([MLCVHh])([^MLCVHh]*)/g)) {
       const numbers = values.trim().split(/[ ,]+/).map(Number);
       const points = command === 'V' ? [[at[0], numbers[0]]] : command === 'H' ? [[numbers[0], at[1]]] : command === 'h' ? [[at[0] + numbers[0], at[1]]]
-        : numbers.flatMap((value, index) => (index % 6 === (command === 'M' ? 0 : 4) ? [[value, numbers[index + 1]]] : []));
+        : numbers.flatMap((value, index) => (index % (command === 'C' ? 6 : 2) === (command === 'C' ? 4 : 0) ? [[value, numbers[index + 1]]] : []));
       for (const point of points) {
         if (command !== 'M') length += Math.hypot(point[0] - at[0], point[1] - at[1]);
         at = point;

@@ -40,6 +40,7 @@
 .letter .ghost { stroke: transparent; }
 .mistake path { stroke: #a3330b; }
 .start { fill: #a3330b; }
+.letter .start { stroke: #fff; stroke-width: 1.2; }
 .join { fill: none; stroke: #a3330b; stroke-width: 1.4; }
 .arrows path { fill: none; stroke: #a3330b; stroke-width: 1.3; stroke-linecap: round; }
 .guide marker path { fill: #a3330b; }

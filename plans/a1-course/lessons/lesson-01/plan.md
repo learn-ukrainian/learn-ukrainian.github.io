@@ -69,6 +69,10 @@ the order on the still picture. Then мама, тато and так follow as joi
 - І. А. Гусельнікова, «Мій перший зошит. Прописи. 1 клас. До „Букваря“ К. І. Пономарьової», part 1, Ранок, 2019, approved for
   schools by the Institute of Education Content (ІМЗО). It says that its letters follow the Ministry's «Єдині зразки каліграфічного письма цифр,
   українських і російських букв та їх з’єднань» (18 July 2003, protocol 8/2-19). Each of the twelve letters and the joins were compared with it.
+- О. В. Вашуленко, О. Ю. Прищепа, «Зошит для письма і розвитку мовлення. 1 клас», part 1, «Прописи», Освіта, 2019, approved by a commission of
+  the Ministry's Scientific and Methodological Council (letter of the Institute of Education Content, 12 February 2019, 22.1/12-Г-41): the second comparison, for
+  А (p. 19), У and у (pp. 25 and 26), М (p. 30), К and к (pp. 38 and 39) and Т (p. 49). It draws к in two strokes, the second from the upper right down, and
+  gives А a plain straight bar, as this page does.
 - М. І. Кальчук, М. В. Коченгіна, М. І. Чабайовська, «Навчання грамоти в 1 класі», Росток: the names and the order of the strokes.
 
 **Changed to the school form:** all twelve. The slant is 65° to the line for all letters.
@@ -115,7 +119,7 @@ All other forms and stress marks are those of the reviewed text.
 | Andriana, Lingua Libre | 2 (the vowels Е, И) | CC0 |
 
 Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
-`metro` and `yevro` are the last word of Anna Ohoiko's «станція метро» (`74_stantsiia_metro.mp3` from 0.765 s) and «одне євро» (`64_odne_yevro.mp3` from 0.64 s). The Shtooka files sounded like «метру» and «євру».
+`metro` and `yevro` are the last word of Anna Ohoiko's «станція метро» (`74_stantsiia_metro.mp3` from 0.775 s, with 0.03 s of fade-in) and «одне євро» (`64_odne_yevro.mp3` from 0.64 s). The Shtooka files sounded like «метру» and «євру».
 The Shtooka file for кит says кіт, and no other free recording of the word was found, so дім and дим took the place of the pair кіт and кит. `words.tsv` teaches дім in lesson 37; дим is not in it. Here both stand with their meaning.
 In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
 Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.

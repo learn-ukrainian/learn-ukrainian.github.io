@@ -38,3 +38,18 @@
 | “Great job! 🎉” at the end of the syllable exercise | “All correct.” | The tone. The line belongs to the shared component. |
 | – | склад, “syllable”, in the word list | The lesson uses the word. |
 | – | “How six letters are written”, one paragraph and six letter cards before exercise 5 | Nothing taught the letters before they were traced. |
+
+## After the final review of the finished page at 87755d40b57
+
+| Before | After | Why |
+| --- | --- | --- |
+| “A second dot shows where it is lifted and starts again.” | “Another dot shows where it is lifted and starts again.” | Т has four dots. The dots now lie above the strokes, so the bar of Т no longer hides three of them. |
+| У: “A curve down from the top line to the middle, then up to the top line again.” | “It starts just below the top line, curves up to it and comes down to the middle, then goes back up to the top line.” | The text now begins where the first arrow begins. |
+| у: “It begins like и, down and up again.” | “Down from the middle line, round on the writing line and back up.” | Nothing has taught how и is written. |
+| Т: “The long bar comes last.” | “The long bar comes last, from a short curve on the left.” | The fourth arrow shows that curve. |
+| М: “Both points touch the top line.” | “Both points touch the top line, and the last stroke turns out to the right.” | The end of the letter was missing. |
+| “Your name goes straight after Мене́ зва́ти …” before the five phrases | The same sentence after them | The phrase is translated in the list, so the list comes first. |
+| “Blue borders mark the ten vowel letters.” | “Blue borders mark the ten vowel letters, and the green one marks **ь**, the soft sign.” | The green border had no explanation. |
+| “In вода́ the second vowel has the stress mark.” (exercise 19) | “In вода́ the stress falls on the second vowel.” | The answer is about the stress, not the mark. |
+| “Perfect! You found all the correct letters.” (exercise 2) | “You found all the correct letters.” | The tone. The line belongs to the shared component. |
+| “Repeat!” under the video (exercise 6) | – | It looked like a button. The instruction above says the same. |

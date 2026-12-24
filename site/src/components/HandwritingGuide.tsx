@@ -43,17 +43,17 @@ function Written({ text, name, frame, arrows, join }: { text: string; name: stri
         <Lines />
         <g key={watching} className={`${styles.letter} ${watching ? styles.writing : ''}`} transform={HANDWRITING_SLANT}>
           {strokes.map(({ d, x }, index) => {
-            const [startX, startY] = strokeStart(d);
             const time = { '--delay': `${times[index].start}s`, '--time': `${times[index].seconds}s` } as CSSProperties;
             return (
               <g key={index} transform={`translate(${x} 0)`} style={time}>
                 <path className={styles.ghost} d={d} />
                 <path className={styles.stroke} d={d} pathLength={1} />
-                {arrows && <circle className={styles.start} cx={startX} cy={startY} r="2.6" />}
                 {watching > 0 && <circle className={styles.pen} r="2.8" style={{ offsetPath: `path("${d}")` }} />}
               </g>
             );
           })}
+          {/* After all strokes, so that no later stroke covers a dot. */}
+          {arrows && strokes.map(({ d, x }, index) => <circle key={`start ${index}`} className={styles.start} cx={x + strokeStart(d)[0]} cy={strokeStart(d)[1]} r="2.6" />)}
           {join && <circle className={styles.join} cx={strokes[second].x + strokeStart(strokes[second].d)[0]} cy={strokeStart(strokes[second].d)[1]} r="5" />}
         </g>
         {arrows && <Arrows arrows={arrows} x={strokes[0].x} id={`arrow-${text.codePointAt(0)}`} />}
@@ -101,7 +101,7 @@ export default function HandwritingGuide({ letters, words }: HandwritingGuidePro
   return (
     <div className={styles.guide} id={GUIDE_ID} data-activity="handwriting-guide">
       <ul className={styles.key}>
-        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle className={styles.start} cx="6" cy="6" r="4" /></svg> The pen starts here. A second dot shows where it is lifted and starts again.</li>
+        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle className={styles.start} cx="6" cy="6" r="4" /></svg> The pen starts here. Another dot shows where it is lifted and starts again.</li>
         <li><b className={styles.keyNumber}>1</b> The numbered arrows show the way of the pen.</li>
         <li><svg viewBox="0 0 24 12" aria-hidden="true"><path className={styles.base} d="M0 6H24" /></svg> The writing line. The two thinner lines above it are the middle line and the top line.</li>
       </ul>

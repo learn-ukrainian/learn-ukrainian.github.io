@@ -9,7 +9,7 @@ import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
 import { letterGuides } from '@site/src/components/letterGuides';
-import { handwritingImage, layoutHandwriting } from '@site/src/components/letterStrokes';
+import { handwritingImage, layoutHandwriting, strokeTimes } from '@site/src/components/letterStrokes';
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
 import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
@@ -157,6 +157,7 @@ describe('A1 lesson 1: the alphabet', () => {
   test('defect class: a video loads before a click, leaves the page or uses the tracking address', () => {
     const { container } = render(<><LetterGrid letters={alphabet} /><WatchAndRepeat onClickOnly items={exercises.watchVowels} isUkrainian={false} /></>);
     expect(container.querySelectorAll('iframe, a, img[src^="http"]')).toHaveLength(0);
+    expect(container).not.toHaveTextContent('Repeat!'); // looks like a button and does nothing
     const buttons = screen.getAllByRole('button', { name: /^Play the video: the letter/ });
     expect(buttons).toHaveLength(34); // 33 cards and the first vowel of the exercise
     fireEvent.click(buttons[0]);
@@ -382,6 +383,24 @@ describe('A1 lesson 1: handwriting', () => {
     expect(times[0][0]).toBe(0);
     expect(times[1][0]).toBeGreaterThan(times[0][0] + times[0][1]);
     for (const [, seconds] of times) expect(seconds).toBeGreaterThan(1.5);
+  });
+
+  test('defect class: a start dot lies hidden under a later stroke, or a number is cut by the edge of its drawing', () => {
+    const { container } = render(<HandwritingGuide {...exercises.writeGuide} />);
+    const strokes = [...screen.getByRole('img', { name: 'capital Т in handwriting' }).querySelectorAll('path[pathLength], circle')];
+    expect(strokes.map(({ tagName }) => tagName)).toEqual([...Array(4).fill('path'), ...Array(4).fill('circle')]);
+    const numbers = [...container.querySelectorAll('svg text')].filter(({ textContent }) => /^\d$/.test(textContent!));
+    expect(numbers.length).toBeGreaterThan(30);
+    for (const number of numbers) {
+      const [left, top, width, height] = number.closest('svg')!.getAttribute('viewBox')!.split(' ').map(Number);
+      const [x, y] = ['x', 'y'].map((name) => Number(number.getAttribute(name)));
+      const place = `${number.closest('svg')!.getAttribute('aria-label')}, ${number.textContent}`;
+      expect(Math.min(x - 3 - left, left + width - x - 3, y - 7 - top, top + height - y), place).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  test('defect class: a stroke of straight lines counts as no length, so the pen races through it', () => {
+    expect(strokeTimes([{ d: 'M0 0 L0 32 L0 64', x: 0 }])[0].seconds).toBe(2);
   });
 
   test('defect class: tracing leaves no ink, or the copy cannot be compared', () => {

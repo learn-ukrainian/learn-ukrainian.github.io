@@ -39,7 +39,7 @@ interface WatchAndRepeatItem {
 
 interface WatchAndRepeatProps {
   /**
-   * @schemaDescription Asks YouTube for nothing until a video is started; then plays it from the privacy address.
+   * @schemaDescription Asks YouTube for nothing until a video is started; then plays it from the privacy address. Without the label “Repeat!”, which looks like a button.
    * @ukrainianText false
    */
   onClickOnly?: boolean;
@@ -174,7 +174,7 @@ export default function WatchAndRepeat({
           </p>
         )}
 
-        <div className={directStyles.warRepeatPrompt}>{repeatLabel}</div>
+        {!onClickOnly && <div className={directStyles.warRepeatPrompt}>{repeatLabel}</div>}
 
         {item.note && (
           <p className={directStyles.warNote}>{item.note}</p>

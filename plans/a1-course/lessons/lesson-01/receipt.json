@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "668880c8b7d242af197ad5ef9da6ce72a6f9e066cc4519d7ae793ba5088beb15",
+  "sha256": "4204d5abeef066dffe8f50ba6ecfdb6f9259f4dde11e3b5720eb1371eae5ae42",
   "words": {
    "абетка": { "lemmas": [ "абетка" ], "stress": [ "абе́тка" ] },
    "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
@@ -96,7 +96,7 @@
   "/audio/a1/lesson-01/mama.mp3": { "text": "ма́ма", "sha256": "5afa4574c1e3addca4a6f48505e658b7bf1dbde125225883ac6062cd9a6beb8e", "seconds": 0.72, "wait": 0.06, "loudness": -17.7, "edge": -46.6, "heard": "Мама." },
   "/audio/a1/lesson-01/mene-zvaty.mp3": { "text": "Мене́ зва́ти …", "sha256": "8f8dc22b91c33c24dd2654dfe382f504af8c0759cad6b29c42bc6298243a6702", "seconds": 1.28, "wait": 0.07, "loudness": -17.8, "edge": -72.7, "heard": "Мене звати." },
   "/audio/a1/lesson-01/menyu.mp3": { "text": "меню́", "sha256": "537877979db9f212a9e01feaca8268fc59970d979b40d2b23b128d4b7883acd6", "seconds": 0.91, "wait": 0.06, "loudness": -17.7, "edge": -50.4, "heard": "Меню." },
-  "/audio/a1/lesson-01/metro.mp3": { "text": "метро́", "sha256": "7627c1d0477f5e3fd426726c8a2685848e1fb6d216c38a1a149b5441c42b1fce", "seconds": 0.58, "wait": 0.03, "loudness": -19.0, "edge": -46.0, "heard": "метро." },
+  "/audio/a1/lesson-01/metro.mp3": { "text": "метро́", "sha256": "5f1484cb7264e4ba2f435acc7f9354a871cc2253176fbbd0b579eef65315bf08", "seconds": 0.58, "wait": 0.02, "loudness": -19.5, "edge": -37.3, "heard": "метро." },
   "/audio/a1/lesson-01/moloko.mp3": { "text": "молоко́", "sha256": "86a1d378041c6d9f85024ad2538c5c0182a2bceab8a99ec5142f7518a9bf6ec4", "seconds": 0.99, "wait": 0.06, "loudness": -18.6, "edge": -51.3, "heard": "Мудоку." },
   "/audio/a1/lesson-01/muzei.mp3": { "text": "музе́й", "sha256": "e2ee57c8dbf47fb556dd4307c49b3bc2546f4fb39e5f5935412c37ca56194a68", "seconds": 0.61, "wait": 0.04, "loudness": -17.8, "edge": -50.7, "heard": "Музей." },
   "/audio/a1/lesson-01/my.mp3": { "text": "ми", "sha256": "24a1a2ffed22a15367bf226049e8147bd632ce295c44eb4dddb405f027368ff1", "seconds": 0.55, "wait": 0.06, "loudness": -17.8, "edge": -74.8, "heard": "Ми." },

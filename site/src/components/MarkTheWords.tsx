@@ -138,7 +138,7 @@ export function MarkTheWordsActivity({
   const unitUk = unit === 'letters' ? 'літери' : 'слова';
   const successLabel = isUkrainian
     ? `✓ Чудово! Ви знайшли всі правильні ${unitUk}.`
-    : `✓ Perfect! You found all the correct ${unit}.`;
+    : `✓ You found all the correct ${unit}.`;
   const correctPlural = isUkrainian ? 'правильно' : 'correct';
   const incorrectPlural = isUkrainian ? 'неправильно' : 'incorrect';
   const missedLabel = isUkrainian ? 'Пропущено' : 'Missed';

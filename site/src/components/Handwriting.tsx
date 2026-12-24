@@ -41,7 +41,8 @@ function Pad({ text, print = false, copy = false }: { text: string; print?: bool
         onPointerUp={() => { pen.current = null; }}
         onPointerCancel={() => { pen.current = null; }}
       >
-        <path className={styles.rule} d={`M0 60H${width}M0 36H${width}${print ? '' : `M0 8H${width}`}`} />
+        <path className={styles.rule} d={`M0 36H${width}${print ? '' : `M0 8H${width}`}`} />
+        <path className={styles.base} d={`M0 60H${width}`} />
         {shown && <g
           key={watching}
           className={`${styles.model} ${watching ? styles.watching : ''}`}

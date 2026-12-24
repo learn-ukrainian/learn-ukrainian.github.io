@@ -76,12 +76,12 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
   },
   У: {
     capital: [['M-1 14 C3 4 9 1 16 3', -4, 22], ['M13 40 C16 47 25 49 30 40', 8, 43], ['M42 12 V32', 43, 7], ['M34 64 C29 68 21 67 17 61', 38, 68]],
-    small: [['M5 37 V50', 5, 33], ['M5 60 C7 66 13 67 17 63', 1, 61], ['M30 37 V47', 30, 33], ['M9 90 C4 83 7 75 13 69', 7, 98]],
+    small: [['M5 37 V50', 5, 33], ['M5 60 C7 66 13 67 17 63', 1, 61], ['M30 37 V47', 30, 33], ['M9 90 C4 83 7 75 13 69', 2, 88]],
     mistake: [36, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
   },
   К: {
     capital: [['M1 12 C7 12 11 9 15 4', -4, 16], ['M14 22 V42', 8, 36], ['M41 2 C34 2 30 10 27 19', 49, 5], ['M39 35 C40 42 38 46 38 52', 42, 34]],
-    small: [['M5 38 V52', 1, 46], ['M27 31 C22 29 18 32 16 38', 32, 34], ['M27 44 V54', 32, 50]],
+    small: [['M3 38 V52', -3, 46], ['M31 29 C24 25 17 27 14 34', 37, 32], ['M32 43 V51', 38, 49]],
     mistake: [34, 'M10 8 V60', 'M26 41 C26 38 25 36 22 36 C17 36 17 46 10 47 C17 45 21 46 21 50 C21 53 20 54 20 56 C20 59 22 60 25 60 C29 60 31 57 34 53'],
   },
 };
@@ -95,14 +95,14 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     mistakeText: 'With an open top, а looks like и.',
   },
   М: {
-    capitalText: 'It starts with the same hook as А. The pen goes up, down, up and down again without leaving the paper. Both points touch the top line.',
+    capitalText: 'It starts with the same hook as А. The pen goes up, down, up and down again without leaving the paper. Both points touch the top line, and the last stroke turns out to the right.',
     smallText: 'The same path, only as high as the middle line.',
     next: 'а',
     joinText: 'The last stroke of м runs up to the top of а. The oval then goes back to the left.',
     mistakeText: 'м has sharp points. With round arches it becomes т.',
   },
   Т: {
-    capitalText: 'Three strokes down from the top line. The first ends in a hook to the left, the third turns out to the right. The long bar comes last.',
+    capitalText: 'Three strokes down from the top line. The first ends in a hook to the left, the third turns out to the right. The long bar comes last, from a short curve on the left.',
     smallText: 'Straight down from the middle line, back up the same stroke and over into the first arch. The second arch turns out to the right.',
     next: 'о',
     joinText: 'The last stroke of т runs up to the top of о.',
@@ -116,8 +116,8 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     mistakeText: 'The oval has to close. Left open, о becomes с.',
   },
   У: {
-    capitalText: 'A curve down from the top line to the middle, then up to the top line again. The long stroke down ends in a hook to the left, on the writing line.',
-    smallText: 'It begins like и, down and up again. Then a long stroke goes below the writing line, and its loop comes back up to the right.',
+    capitalText: 'It starts just below the top line, curves up to it and comes down to the middle, then goes back up to the top line. The long stroke down ends in a hook to the left, on the writing line.',
+    smallText: 'Down from the middle line, round on the writing line and back up. Then a long stroke goes below the writing line, and its loop comes back up to the right.',
     next: 'т',
     joinText: 'The loop of у runs up to the top of т.',
     mistakeText: 'у needs its loop. Without it, the letter becomes и.',

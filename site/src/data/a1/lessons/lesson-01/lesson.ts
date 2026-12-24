@@ -260,7 +260,7 @@ export const exercises = {
   check: [
     ask('Which word means “house”?', [['дім', true, 'дім has і in the middle.'], ['дим', false, 'дим means “smoke”.'], ['сік', false, 'сік means “juice”.']], said('dim', 'dym', 'sik')),
     ask('Which vowel is missing in **с_р**?', [['и', true, 'сир means “cheese”.'], ['і', false, 'The vowel і appears in сік, “juice”.'], ['у', false, 'The vowel у appears in суп, “soup”.']], said('syr'), hear('syr', 'question 2')),
-    ask('Which vowel carries the stress in **вода**?', [['the first', false, 'The first vowel carries the stress in ма́ма. Here it’s the second.'], ['the second', true, 'In вода́ the second vowel has the stress mark.']], said('voda'), hear('voda', 'question 3')),
+    ask('Which vowel carries the stress in **вода**?', [['the first', false, 'The first vowel carries the stress in ма́ма. Here it’s the second.'], ['the second', true, 'In вода́ the stress falls on the second vowel.']], said('voda'), hear('voda', 'question 3')),
     ask('Which word is written here?', [['та́то', true, 'The word ends in о.'], ['ма́ма', false, 'The first letter has the two arches of т.'], ['так', false, 'так has only three letters.']], said('tato', 'mama', 'tak'), { image: { src: handwritingImage('тато'), alt: 'Four letters ending in a circle' } }),
     ask('How would you reply?', [['Мене́ зва́ти …', true, NAME], ['Приві́т!', false, HI], ['Так.', false, 'так means “yes”. The question asks for your name.']], said('mene-zvaty', 'pryvit', 'tak'), hear('yak-vas-zvaty', 'question 5')),
   ],
@@ -324,7 +324,7 @@ export const lesson: Lesson = {
         { p: 'Some letters change shape in joined handwriting. The first four may remind you of the English letters *m*, *u*, *n* and *g*, in that order, and the fifth is a short wave.' },
         { byHand: ['т', 'и', 'п', 'д', 'г'].map((letter) => ({ letter, image: handwritingImage(letter) })) },
         { heading: 'All 33 letters' },
-        { p: 'Each card shows one letter in print and by hand, along with a word or name. Blue borders mark the ten vowel letters. If you’re curious, Anna Ohoiko teaches each letter in a short video.' },
+        { p: 'Each card shows one letter in print and by hand, along with a word or name. Blue borders mark the ten vowel letters, and the green one marks **ь**, the soft sign. If you’re curious, Anna Ohoiko teaches each letter in a short video.' },
         { alphabet },
         { heading: 'Exercises' },
         { exercise: { kind: 'quiz', name: 'Signs', instruction: 'Choose what each sign means.', questions: exercises.signs } },
@@ -374,8 +374,8 @@ export const lesson: Lesson = {
       blocks: [
         { scene: birds },
         { p: '{pryvit} is an informal “hi” for friends, family and children. {dobryi-den} is a polite daytime greeting. It works just as well with a stranger as with the pharmacist you see every week.' },
-        { p: 'Your name goes straight after {mene-zvaty}' },
         { list: cards('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno') },
+        { p: 'Your name goes straight after {mene-zvaty}' },
         { p: '{yak-vas-zvaty} is a polite way to ask someone’s name. Once you’ve exchanged names, either of you can say {duzhe-pryiemno}' },
         { heading: 'Exercises' },
         { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase, then its meaning.', ...exercises.phrases } },
