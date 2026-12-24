@@ -33,23 +33,26 @@ export function initReturn(root: ParentNode = document): void {
   for (const link of links)
     link.addEventListener('click', () => rememberLesson(Number(link.dataset.lesson)));
 
-  const number = lastLesson();
-  const link = links.find((item) => item.dataset.title && Number(item.dataset.lesson) === number);
   const way = root.querySelector<HTMLAnchorElement>('[data-way-back]');
-  if (!link || !way) return;
-
-  way.href = link.href;
-  way.querySelector('b')!.textContent = `Lesson ${number}. ${link.dataset.title}`;
-  root.querySelector<HTMLElement>('[data-first]')!.hidden = number === 1;
-  const greet = (reader: 'new' | 'back') => {
+  const greet = () => {
+    const number = lastLesson();
+    const last =
+      way && links.find((link) => link.dataset.title && link.dataset.lesson === `${number}`);
+    if (last) {
+      way.href = last.href;
+      way.querySelector('b')!.textContent = `Lesson ${number}. ${last.dataset.title}`;
+      root.querySelector<HTMLElement>('[data-first]')?.toggleAttribute('hidden', number === 1);
+    }
+    for (const link of links) link.toggleAttribute('data-here', link === last);
     for (const part of root.querySelectorAll<HTMLElement>('[data-for]'))
-      part.hidden = part.dataset.for !== reader;
-    link.toggleAttribute('data-here', reader === 'back');
+      part.hidden = part.dataset.for !== (last ? 'back' : 'new');
   };
-  greet('back');
-  root.querySelector('[data-forget]')!.addEventListener('click', () => {
+  greet();
+  // The Back button can bring the page back as it was left, without running this script again.
+  window.addEventListener('pageshow', greet);
+  root.querySelector('[data-forget]')?.addEventListener('click', () => {
     forgetLesson();
-    greet('new');
+    greet();
     root.querySelector<HTMLElement>('[data-for="new"] a')?.focus();
   });
 }

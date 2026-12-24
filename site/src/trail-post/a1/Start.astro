@@ -6,11 +6,13 @@ import { FIRST } from './words';
 interface Props {
   units: Unit[];
 }
-const first = Astro.props.units[0].lessons[0];
+const lessons = Astro.props.units.flatMap((unit) => unit.lessons);
+const [first] = lessons;
+const open = lessons.find((lesson) => lesson.href);
 ---
-{first.href ? (
-  <div class="begin">
-    <div data-for="new">
+<div class="begin">
+  <div data-for="new">
+    {first.href ? (
       <a class="start" href={first.href} data-lesson={first.number}>
         <span>
           <small>Begin here</small>
@@ -18,9 +20,13 @@ const first = Astro.props.units[0].lessons[0];
           <span>{FIRST}</span>
         </span>
       </a>
-    </div>
+    ) : (
+      <p><b>Lesson {first.number}, {first.title}</b> is on its way.</p>
+    )}
+  </div>
+  {open && (
     <div data-for="back" hidden>
-      <a class="start" href={first.href} data-way-back>
+      <a class="start" href={open.href} data-way-back>
         <span>
           <small>Welcome back. You were here:</small>
           <b></b>
@@ -29,11 +35,9 @@ const first = Astro.props.units[0].lessons[0];
       </a>
       <p class="kept">Only this browser remembers your place.</p>
       <p class="choices">
-        <a data-first href={first.href}>Go to lesson {first.number}</a>
+        {first.href && <a data-first href={first.href} data-lesson={first.number}>Go to lesson {first.number}</a>}
         <button type="button" data-forget>Forget my place</button>
       </p>
     </div>
-  </div>
-) : (
-  <p class="begin"><b>Lesson {first.number}, {first.title}</b> is on its way.</p>
-)}
+  )}
+</div>
