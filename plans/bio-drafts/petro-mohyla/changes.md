@@ -1,0 +1,74 @@
+# Petro Mohyla: what the second editor changed
+
+First version: GPT-6.3 Astra (PR #14423, commit `4e4226b720`). Second editor and page builder: Claude Opus 5.6.
+Paragraph numbers are those of the second edition, in `draft.md` and on the page.
+
+## What stayed
+
+Astra's twelve parts and their order, eleven of the twelve titles, the opening with the glass of water, the last image
+of Kosiv and the sturgeons, and the dry humour of short sentences.
+
+| Measure | First edition | Second edition |
+| --- | ---: | ---: |
+| Paragraphs | 84 | 80 |
+| Words | 3,251 | 3,044 |
+| Astra's words that are still in the text | | 67 % |
+| Astra's words kept, in the same order | | 43 % |
+
+This is a deeper edit than in the lives before. No paragraph is word for word the same. The scenes are Astra's choice;
+most of the new words are speech that the sources give.
+
+## What changed everywhere
+
+- **People speak.** The first edition often retold a scene in one sentence. Where the source has the words, they now
+  stand in the text: Fedko and Hrytsko (18–19), the boys who run to the bishop (22), the golden rider (23), the king's
+  complaint (54), Mohyla's answer to Isaia (51), the wedding guests (69–70).
+- **One thread.** Who is believed? Mohyla does not believe the glass (2). The teachers are not believed (28–31).
+  His own side does not believe him (60). Isaia signs three papers, and the text counts them (34, 50, 53).
+- **A reader who knows nothing.** «Господар», «архімандрит», the metropolitan, the brotherhood, Calvinist, and old words
+  in quotations are explained where they first appear.
+- **Historians step back.** Their names stay only in real disputes. Encyclopedias moved to the notes.
+- **Notes.** Each paragraph has its own note with the exact words, the author, the page and a link. † marks legends and
+  miracles.
+
+## By part
+
+| Part | Changed | Why |
+| --- | --- | --- |
+| I. Волоське вино | The couple's answer is heard (2). Two years, not one, passed between the blessing and the tasting (3). | The scene is a conversation in the source. The record's own dates do not fit «за рік», and an honest reader should see it. |
+| II. Син господаря | «Господар» is explained first (6). The rumour of poison is told as a rumour (7). Birthplace and schooling share one paragraph (8). | The first edition compared encyclopedias. That stopped the story. |
+| III. Полк під монастирем | Zamoiskyi's help comes right after the forced protocol (13). | The reader sees two parties, each with its own patron. |
+| IV. Сильніша молитва | The legend of the thief has three paragraphs and ends with Mohyla's own voice (17–20). Pletenetskyi's «Дай, злий рабе» is quoted (21). Mohyla's comment on robbers closes the part (23). | This part shows how he listens. It needs voices. |
+| V. Дніпрові осетри | The will of Boretskyi comes first, then the school that breaks it (24–27). The rumour, the beating, Harbuz and the fear follow in order (28–31). | Cause before effect. |
+| VI. Дві гори на Великдень | Isaia's signature is pointed out (34). The pupils' own rhyme about «Криволіоги» is quoted (38). | The signature returns in VIII. The rhyme is funnier than its summary. |
+| VII. Жінка з ключами | The woman with the keys has a paragraph of two sentences (44). «Росийська» in the letter is explained (42). | She gives the part its title. A modern reader would misread the word. |
+| VIII. Ще один підпис Ісаї | The Cossack camp keeps the servant's report and Mohyla's «ти зрадник» (51–53). | See below for the horse. |
+| IX. Що дозволив король | The king speaks (54). Lime, donors and bones are shorter (57–58). The fresco leads to the cover (59). | The dates of the two bans went to the notes. |
+| X. Чий він | New title, was «Кому можна друкувати». Suspicion, the patriarch, the tsar and the council are kept; the printing press and two letters are out. | The part is about whose man he was. |
+| XI. І всі святі | Radziwiłł's oath and the guests' answer are quoted from the Polish text (69–70). | The title is a line of that oath. |
+| XII. Щочетверга | The barber and the pharmacist keep their horses (76). The names of the estates are out (77). | Small gifts tell more than a list of property. |
+
+## The three weak places
+
+1. **The wine (1–5).** It is Mohyla's own record, and paragraph 4 says that nobody else reports it. The tasting is dated
+   20 July 1631. It happened in Rubezhivka, when he came there again. There are several villages of that name, so the map
+   does not mark it. The dispute about «волоське» is kept short, with both readings.
+2. **The horse and the hair shirt (49–50).** The text names Yerlych and calls him an enemy before it tells the ride. The
+   renunciation under guard has other support and stands in its own paragraph, next to Mohyla's word «доброволне».
+3. **The will (73–78).** It is quoted as a Ukrainian translation, and paragraph 73 says so. Sums are as printed. No Polish
+   original was found.
+
+## Left out
+
+The hermit of the Orel forest, the printing press for Wallachia, the school and the press in Iași, the letters to his
+brother and to Yarema Vyshnevetskyi, the promise in Lviv in June 1631, Suceava in 1610, and the second candidate of
+1632. Each was a new name for one sentence. Yerlych's story of the power of attorney moved to
+«Де розходяться свідчення».
+
+## The page
+
+- **Cover.** His face from the fresco at Berestove, painted in his lifetime. The gallery shows the whole scene.
+- **Map.** Twelve stops, one map of the region and one of Kyiv. Rivers are from Natural Earth and OpenStreetMap.
+- **Pictures.** Nine, all under a free licence. The seal is left out, because phones crop it.
+- **World events.** The source pack lists few of them. The list on the page adds events from Ukrainian school textbooks and
+  one from СУМ-20. The page quotes the words of each.
