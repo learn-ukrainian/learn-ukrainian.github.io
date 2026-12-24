@@ -20,6 +20,7 @@ from scripts.story_checks.page import Page
 Ask = Callable[[str, dict[str, Any]], str]
 FOUND = re.compile(r"^- \*\*(.+?)\*\* — FOUND", re.M)
 MARKED_WRONG = re.compile(r"^- \*\*(.+?)\*\* — KNOWN_INVALID", re.M)
+FROM_A_PLACE = re.compile(r"[сцз]ьк\w{1,3}\Z")
 ACCEPT = "If a word or a stress is right, add it with its source to site/src/data/language-checks/accepted.json"
 
 
@@ -59,6 +60,11 @@ def _parts(form: str) -> list[list[str]]:
 def _batches(items: Iterable[str], size: int) -> list[list[str]]:
     listed = sorted(set(items))
     return [listed[start : start + size] for start in range(0, len(listed), size)]
+
+
+def _from_a_place(form: str, fact: dict[str, bool]) -> bool:
+    """«добжинський», «тарнівський»: adjectives from places that no dictionary lists. Each one so far was right."""
+    return bool(FROM_A_PLACE.search(form)) and not fact["ULIF"] and not fact["marked wrong"]
 
 
 def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
@@ -104,7 +110,7 @@ def page_faults(page: Page, receipt: dict[str, Any] | None, accepted: dict[str, 
         return [Fault(page, "receipt", f"the dictionary receipt {state}; run {command}")]
     faults, places = [], _small_words(page)
     for form, fact in receipt["not in VESUM"].items():
-        if fact["ULIF"] or form in accepted["words"]:
+        if fact["ULIF"] or form in accepted["words"] or _from_a_place(form, fact):
             continue
         says = "VESUM marks “{}” as wrong" if fact["marked wrong"] else "no dictionary has “{}”"
         reason = f"{says.format(form)}; correct it, or put it in «…» if it is quoted"
@@ -127,6 +133,11 @@ def doubts(page: Page, receipt: dict[str, Any], accepted: dict[str, dict[str, st
         Fault(page, places[form], f"VESUM marks “{form}” as wrong, ULIF has it")
         for form, fact in receipt["not in VESUM"].items()
         if fact["marked wrong"] and fact["ULIF"] and form not in accepted["words"]
+    ]
+    found += [
+        Fault(page, places[form], f"no dictionary has “{form}”; is it an adjective from a place?")
+        for form, fact in receipt["not in VESUM"].items()
+        if form not in accepted["words"] and _from_a_place(form, fact)
     ]
     found += [
         Fault(page, place, f"no dictionary gives the stress of “{word}”")

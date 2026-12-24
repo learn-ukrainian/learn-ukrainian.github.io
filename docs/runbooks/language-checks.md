@@ -39,6 +39,8 @@ text. Without `--receipts` the command does what CI does.
   letters such as ѣ or ъ.
 - A wrong word that exists: «кіт» for «кит», a wrong case, a paronym.
 - A stress that ULIF does not have. The command lists it.
+- An adjective in -ський that no dictionary has, such as «добжинський». Those found so far come from a place and are right. The
+  command lists them. One that VESUM marks as wrong, such as «бразільський», is still a fault.
 - Russianisms. The lists of Antonenko-Davydovych and UA-GEC gave 53 firm findings on the first 35 pages, nearly all of them in
   quotations or right in their sentence. The command lists what it finds outside quotations.
 

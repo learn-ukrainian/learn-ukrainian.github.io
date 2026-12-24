@@ -15,7 +15,7 @@ VESUM = {
     *["князь", "їхав", "до", "міста", "Київ", "литовський", "польський", "він", "сказав", "замок", "алфавіт", "козак"]
 }
 ULIF = {"замок": ["за́мок", "замо́к"], "алфавіт": ["алфа́ві́т"], "козак": ["коза́к"], "теліг": ["телі́г"]}
-RUSSIANISM = "заключний"
+MARKED_WRONG = {"заключний", "бразільський"}
 
 
 def server(tool: str, arguments: dict) -> str:
@@ -26,7 +26,7 @@ def server(tool: str, arguments: dict) -> str:
         )
     if tool == "inspect_words":
         return "\n".join(
-            f"- **{w}** — {'KNOWN_INVALID [bad]' if w == RUSSIANISM else 'NOT_FOUND'}" for w in arguments["words"]
+            f"- **{w}** — {'KNOWN_INVALID [bad]' if w in MARKED_WRONG else 'NOT_FOUND'}" for w in arguments["words"]
         )
     if tool == "verify_stresses":
         rows = [{"input": w, "readings": [{"stressed_form": s} for s in ULIF.get(w, [])]} for w in arguments["words"]]
@@ -78,6 +78,7 @@ def check(root: Path, page: dict, capsys: pytest.CaptureFixture[str]) -> str:
         "— Ѣдучи на службу, помыслилъ есми.",  # old letters without quotation marks
         "Литовсько-польський князь-козак їхав.",  # compounds of known words
         'Князь їхав 25 km до <a href="https://example.org/abc">міста</a>.',
+        "Він їхав до добжинських міста.",  # an adjective from a place is only listed
         "Скрип теліг. Він сказав: колт.",  # only ULIF has the first, the second is accepted
     ],
 )
@@ -92,6 +93,7 @@ def test_right_text_raises_no_alarm(text: str, tmp_path: Path, capsys: pytest.Ca
         ("Князь їхва до міста.", "no dictionary has “їхва”"),
         ("Він сказав князь-їхва.", "no dictionary has “князь-їхва”"),
         ("Він сказав заключний.", "VESUM marks “заключний” as wrong"),
+        ("Він їхав до бразільський.", "VESUM marks “бразільський” as wrong"),  # not taken for a rare place name
         ("Князь їхва. Фото: Константинъ.", "no dictionary has “їхва”"),  # one old name does not hide the line
     ],
 )
