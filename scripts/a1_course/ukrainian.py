@@ -93,7 +93,7 @@ def ask_dictionaries(page: Page) -> dict[str, Any]:
 Found = Iterable[tuple[str, str]]
 
 
-def _either(stressed: str) -> set[str]:
+def either(stressed: str) -> set[str]:
     """ULIF writes “алфа́ві́т” when both stresses are right, so each one alone is right too."""
     marks = [place for place, letter in enumerate(stressed) if letter == ACUTE]
     return {stressed} | {plain(stressed[:place]) + ACUTE + plain(stressed[place:]) for place in marks}
@@ -105,7 +105,7 @@ def _stress_faults(places: dict[str, str], facts: dict[str, Any], table: list[di
     in_table = {plain(entry["stressed"]): entry["stressed"].lower() for entry in table if ACUTE in entry["stressed"]}
     for word, place in places.items():
         sources = [*facts["words"][plain(word)]["stress"], *filter(None, [in_table.get(plain(word))])]
-        allowed = {form for stressed in sources for form in _either(stressed)}
+        allowed = {form for stressed in sources for form in either(stressed)}
         if word.count(ACUTE) > 1 and word.lower() not in allowed:
             yield place, f"“{word}” has two stress marks"
         elif len(VOWEL.findall(word)) > 1 and plain(word) not in marked and allowed:
@@ -164,7 +164,7 @@ def doubts(page: Page, facts: dict[str, Any], table: list[dict]) -> list[str]:
     unknown = [word for word in page_words(page)
                if ACUTE not in word and len(VOWEL.findall(word)) > 1 and not facts["words"][plain(word)]["stress"]]  # fmt: skip
     return [f"no dictionary has the stress of “{word}”" for word in unknown] + [f"“{word}” can also be “{other}”" for word in sorted(printed - settled)
-            for other in facts["words"][plain(word)]["stress"] if word not in _either(other)]  # fmt: skip
+            for other in facts["words"][plain(word)]["stress"] if word not in either(other)]  # fmt: skip
 
 
 def ukrainian_faults(page: Page, facts: dict[str, Any] | None, row: dict, table: list[dict]) -> list[Fault]:
