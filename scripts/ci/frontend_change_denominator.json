@@ -15,6 +15,7 @@
     "tests/fixtures/atlas/",
     "scripts/__init__.py",
     "scripts/a1_course/",
+    "scripts/story_checks/",
     "plans/a1-course/",
     "scripts/atlas/",
     "scripts/curriculum/pedagogy_config.py",
