@@ -2,7 +2,7 @@
 
 This note answers how the history lessons and biographies were built from the repository's
 first commit on 2025-11-28 through 2026-12-18, and records the single-biography process as
-of 2026-12-19.
+of 2026-12-24.
 
 History came first; biographies came later. The legacy biography track and empty history plans
 are scheduled for removal under `#13929`, so this page cites Git commits rather than legacy
@@ -12,8 +12,9 @@ file paths that will vanish.
 
 > Each life is written from real historical sources, never Russian ones. Readers from three
 > different AI families test it blind for clarity, a separate model checks every sentence
-> against its source, and a Ukrainian editor reads it last. The finished page and its
-> Markdown file go through a final review, and a life that passes it goes live.
+> against its source, and a Ukrainian editor reads it last. Two models from different companies
+> compare the finished page with its sources once more. The page and its Markdown file go
+> through a final review, and a life that passes it goes live.
 
 ## Timeline: 2025-11-28 to 2026-12-18
 

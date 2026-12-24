@@ -1,7 +1,8 @@
 # How True Are the Published Lives and History Lessons?
 
-*Measured on 2026-12-24 by a model that had neither written nor checked them. How the pages are
-made: [How One Biography Is Made](how-history-and-biographies-were-made.md#how-one-biography-is-made).*
+*Measured on 2026-12-24. GPT-6.2 Sol and Gemini 4 Neon read the sample blind. A new session of Claude Opus
+5.6 opened the sources and decided; in other sessions that same model had edited and corrected these pages. How
+the pages are made: [How One Biography Is Made](how-history-and-biographies-were-made.md#how-one-biography-is-made).*
 
 **In short.** After correction, about 1 to 2 sentences in 100 still say something that their source
 does not say: a random sample of 573 sentences had 8 faults. None was invented, and none changes what a
@@ -30,7 +31,7 @@ named in the first three rows, 246 said more than the source, 102 were wrong and
 | Step | What we saw |
 | --- | --- |
 | Review of the finished page | Six pages we followed closely all passed it, after remarks mostly on language and order. The check of every statement then named 4 to 39 more faults on each. |
-| Every statement against its source, one model | Finds about 3 of 4 faults (Neon) or 4 of 5 (Sol). |
+| Every statement against its source, one model | Finds about 7 of 10 faults (Neon) or 8 of 10 (Sol). |
 | Opening the source for every finding | Threw out 52 of Sol's 222 findings and 7 of Neon's 226. Without it we would have "corrected" true sentences. |
 | Both models on the same sentences | Of the 8 faults left, Sol found 7 and Neon 2; one was found by both. |
 
@@ -66,7 +67,7 @@ We measure again on 2027-01-21, with the same kind of sample.
 
 1. **Two models from different companies check every statement before publication.** Neither sees the
    other's list, and every finding is opened beside its source. *Why:* either one alone leaves about
-   1.2 to 1.3 faults per 100 sentences. *It helped if* a sample of the new pages has at most 1 per 100.
+   1.3 to 1.4 faults per 100 sentences. *It helped if* a sample of the new pages has at most 1 per 100.
 2. **What is added after the first text is checked at once**, with the source open: new sentences,
    captions, dates, map cards. *Why:* 60 of 90 faults came in there. *It helped if* that share is under
    one third, and the last check finds fewer than 9 real faults on a page (now 17).
@@ -81,13 +82,17 @@ We measure again on 2027-01-21, with the same kind of sample.
 2. Shuffle each page's sentences with a fixed seed (here `14271-2026-12-24-<page>`) and draw 28. Count the
    first 25 that at least one model takes for a statement of fact. (One lesson had only 23.)
 3. Give both models the same sentences, without the other's answer or the earlier lists.
-4. Open the source for every sentence that either model names. Count only what the source confirms.
+4. A model that did not edit the pages opens the source for every sentence that either model names. Count
+   only what the source confirms.
 
 ## What these numbers do not show
 
 - Eight faults are few: with 95 % confidence between 0.7 and 2.7 in 100 are left. Faults that both models
   missed are not among them; an estimate from their overlap gives 1.9 in 100.
-- One doubtful reference (Roksolana) could not be opened and is not counted.
+- The two models named 26 sentences. After opening the sources, the deciding session dropped 17; the other
+  blind model had passed 16 of those. Still, it shares its model with the editor of these pages and may have been
+  too kind. If all 26 counted, 4.5 in 100 would be left. Next time a model that did not edit the pages decides.
+- One of the 26, a page number on Roksolana's page, could not be opened. It is not counted.
 - The step where a fault began was found by comparing versions, partly by hand. Faults corrected on the way
   are not seen.
 - The last two rows were read by one model only, so by the rate above they still hold unnamed faults.
