@@ -2,7 +2,7 @@
  "sha256": "938059494933a03716a8740386cabcb4a3b32bec948a68d3bb21efcc571714a2",
  "not in VESUM": {
   "ад-діна": { "ULIF": false, "marked wrong": false },
-  "вуям": { "ULIF": true, "marked wrong": false },
+  "вуям": { "ULIF": false, "marked wrong": false },
   "печатник": { "ULIF": true, "marked wrong": true },
   "розд": { "ULIF": false, "marked wrong": false }
  },

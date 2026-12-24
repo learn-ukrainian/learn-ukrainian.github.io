@@ -1,7 +1,7 @@
 {
  "sha256": "976d8d5772c211db2884ada3a884e62e1c62ff2bc605bae3dc63d7a58269f15b",
  "not in VESUM": {
-  "ногати": { "ULIF": true, "marked wrong": false },
+  "ногати": { "ULIF": false, "marked wrong": false },
   "розд": { "ULIF": false, "marked wrong": false }
  },
  "stress": {

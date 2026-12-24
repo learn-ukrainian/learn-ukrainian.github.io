@@ -9,7 +9,7 @@
   "півотчини": { "ULIF": false, "marked wrong": false },
   "розд": { "ULIF": false, "marked wrong": false },
   "татарськая": { "ULIF": false, "marked wrong": false },
-  "теліг": { "ULIF": true, "marked wrong": false },
+  "теліг": { "ULIF": false, "marked wrong": false },
   "єсь": { "ULIF": false, "marked wrong": false },
   "ін": { "ULIF": false, "marked wrong": false }
  },
