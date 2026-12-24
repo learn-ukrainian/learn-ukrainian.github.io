@@ -21,7 +21,7 @@ GPT-6.3 Astra wrote the first text ([commit 45da108](https://github.com/learn-uk
 | V | The guest Borkovskyi and what Palii made of his hint | it leads to the meeting with Mazepa in Lubny |
 | VI | The velvet, the banner, the wife's journey with the messenger | the secret becomes something the reader can watch |
 | VI | The three requests to Mazepa and the two ways he left open | the choice in the title of the chapter becomes clear |
-| VI | Vilha's hope in 1695 that the people would hand Palii over | they return what he did for them in the first chapter |
+| VI | Vilha's hope in 1694 that the people would hand Palii over | they return what he did for them in the first chapter |
 | VII | The ambush at Fastiv from Граб'янка, and Potocki's comparison with Khmelnytskyi | how the other side saw him |
 | VIII | The viit, the priest and the colonels at the secret council; the Polish order that started the rising | why people burned their own houses |
 | X | The order for his property, the visit to Kyiv, the duma about the Dnipro | what the tsar gave back, and what a song added |
