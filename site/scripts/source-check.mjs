@@ -36,16 +36,35 @@ const ROW = ['date', 'town', 'name', 'word'];
 // remembered together with it: who gets another passage or picture is compared again.
 const BESIDE = /^(?:evidence|(?:notes|at|link|label|title|source)$)/;
 const OWNER = ['file', 'swatch'];
-const BLOCK_END = /<\/(?:p|li|ul|ol|h\d|div|summary|details|blockquote|tr|figcaption)>|<br\s*\/?>/g;
+const OUTSIDE_LINK = /^<a\b[^>]*?\bhref="(https?:[^"]*)"[^>]*>$/;
+const BLOCK_END =
+  /^<(?:\/(?:p|li|ul|ol|h\d|div|summary|details|blockquote|tr|figcaption)|br\s*\/?)>$/;
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
-/** The words of a piece of HTML, one block to a line. The address of an outside link stays. */
+/**
+ * The text between the tags of a piece of HTML, read once from start to end. A block ends its line,
+ * the address of an outside link stays, and two elements that touch get a space between them.
+ */
+function plain(html) {
+  const pieces = html.match(/<[^>]*>|[^<]+|</g) ?? [];
+  let text = '';
+  let address = '';
+  pieces.forEach((piece, i) => {
+    const next = pieces[i + 1] ?? '';
+    if (!/^<[^>]*>$/.test(piece)) text += piece;
+    else if (OUTSIDE_LINK.test(piece)) address = piece.match(OUTSIDE_LINK)[1];
+    else if (piece === '</a>' && address) {
+      text += ` ⟨${address}⟩`;
+      address = '';
+    } else if (BLOCK_END.test(piece)) text += '\n';
+    else if (/^<\/\w+>$/.test(piece) && /^<\w/.test(next) && !OUTSIDE_LINK.test(next)) text += ' ';
+  });
+  return text;
+}
+
+/** The words of a piece of HTML, one block to a line. */
 function words(html) {
-  return html
-    .replace(/<a\b[^>]*?\bhref="(https?:[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, '$2 ⟨$1⟩')
-    .replace(BLOCK_END, '\n')
-    .replace(/(<\/\w+>)(?=<\w)/g, '$1 ')
-    .replace(/<[^>]*>/g, '')
+  return plain(html)
     .replace(/&(?:#(\d+)|(\w+));/g, (all, code, name) =>
       code ? String.fromCodePoint(Number(code)) : (ENTITIES[name] ?? all),
     )
