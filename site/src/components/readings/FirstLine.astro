@@ -1,0 +1,171 @@
+---
+/**
+ * One real line by a Ukrainian writer, at the end of a lesson that has earned it: `<FirstLine lesson={4} />`.
+ * It finds the line in data/readings/first-lines.json by the number of the lesson and shows nothing for a
+ * lesson without one. It needs the colours of a Trail Post page and no script.
+ */
+import { lineOf, noteParts, plainText, withCut } from './first-lines';
+
+interface Props {
+  lesson: number;
+  /** On the shelf, the card says which lesson it belongs to. */
+  onShelf?: boolean;
+}
+const { lesson, onShelf = false } = Astro.props;
+const line = lineOf(lesson);
+const plain = line ? plainText(line) : '';
+const hasMarks = plain !== line?.stressed;
+---
+
+{line && (
+  <div class="first-line" lang="en" data-first-line={line.id}>
+    <figure>
+      <p class="from">{onShelf ? `Lesson ${lesson}` : 'From Ukrainian literature'}</p>
+      <blockquote lang="uk">
+        <p class="plain">{withCut(plain, line.cut)}</p>
+        {hasMarks && <p class="marked">{withCut(line.stressed, line.cut)}</p>}
+      </blockquote>
+      <figcaption>
+        <b lang="uk">{line.author}</b>
+        <span lang="uk">«{line.work}»{line.year && `, ${line.year}`}</span>
+        {line.translator && <span>Modern Ukrainian by <span lang="uk">{line.translator}</span></span>}
+      </figcaption>
+    </figure>
+    {line.sense && (
+      <p class="sense">
+        <b lang="uk">«{line.sense.word}»</b> here: {noteParts(line.sense.here).map(({ text, uk }) => (uk ? <span lang="uk">{text}</span> : text))}
+      </p>
+    )}
+    {line.recording && (
+      <p class="recording">
+        <audio controls preload="none" src={line.recording.src}></audio>
+        <span>Read by {line.recording.reader}</span>
+      </p>
+    )}
+    <div class="more">
+      <details>
+        <summary>Who speaks, and when?</summary>
+        <p>{line.scene}</p>
+      </details>
+      {hasMarks && <label><input type="checkbox" autocomplete="off" /> Stress marks</label>}
+    </div>
+  </div>
+)}
+
+<style>
+  .first-line {
+    --slip: light-dark(#fff9e7, #f4e6c6);
+    --slip-ink: #472a23;
+    --slip-soft: #6a4a3a;
+    max-width: 47.5rem;
+    margin-top: clamp(2.5rem, 6vw, 3.5rem);
+    font: 400 1.0625rem/1.6 var(--tp-sans);
+    color: var(--lu-text);
+  }
+  .first-line p {
+    max-width: none;
+    margin: 0;
+  }
+  figure {
+    margin: 0;
+    padding: clamp(1.5rem, 5vw, 2.6rem) clamp(1.1rem, 5vw, 2.8rem);
+    text-align: center;
+    color: var(--slip-ink);
+    background: var(--slip);
+    box-shadow:
+      0 10px 24px var(--tp-shadow),
+      0 1px 3px rgb(49 44 32 / 0.27);
+  }
+  .first-line .from,
+  figcaption {
+    font-size: 1rem;
+    color: var(--slip-soft);
+  }
+  blockquote {
+    margin: 0.9rem 0 1.2rem;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+  }
+  /* One loaded font for every letter: a stress mark must not come from another one. */
+  blockquote p {
+    font: 600 clamp(1.6rem, 5.4vw, 2.35rem) / 1.35 'Noto Sans', var(--tp-sans);
+    color: inherit;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  figcaption > * {
+    display: block;
+  }
+  figcaption b {
+    color: var(--slip-ink);
+  }
+  .first-line :is(.sense, .recording) {
+    margin-top: 1rem;
+  }
+  .recording {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+  }
+  audio {
+    width: min(20rem, 100%);
+    height: 44px;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    margin-top: 0.5rem;
+  }
+  details {
+    flex: 1 1 16rem;
+  }
+  summary,
+  label {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.55rem 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  summary {
+    width: fit-content;
+    color: var(--lu-primary);
+  }
+  .first-line details p {
+    padding-bottom: 0.6rem;
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--lu-primary);
+  }
+  :is(summary, input):focus-visible {
+    outline: 3px solid var(--tp-focus);
+    outline-offset: 3px;
+  }
+  /* The two texts of the line take turns without a script. */
+  .marked,
+  .first-line:has(input:checked) .plain {
+    display: none;
+  }
+  .first-line:has(input:checked) .marked {
+    display: block;
+  }
+  @media (forced-colors: active) {
+    figure {
+      border: 1px solid;
+    }
+  }
+</style>
