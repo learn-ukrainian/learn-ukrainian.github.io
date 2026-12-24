@@ -1,0 +1,164 @@
+// The reading signals must not call a skimmed, hidden or idle page "read", must never send
+// what a learner typed, and must not break a page whose counter is blocked.
+import { readFileSync } from 'node:fs';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { initLearnSignal, WORDS_PER_SECOND } from '../../src/trail-post/learn-signal';
+
+const SCREEN = 600;
+const WORDS = 55; // Ten seconds of reading.
+const sent: string[] = [];
+let scroll = 0;
+let shown = 'visible';
+let listeners: AbortController;
+
+/** Four paragraphs of one screen each, two in each part. */
+function open(html = '') {
+  const text = 'слово '.repeat(WORDS);
+  const part = `<section class="chapter"><div class="par"><p>${text}</p></div><div class="par"><p>${text}</p></div></section>`;
+  document.body.innerHTML = part + part + html;
+  document.querySelectorAll('.par p').forEach((p, i) => {
+    p.getBoundingClientRect = () => new DOMRect(0, i * SCREEN - scroll, 300, SCREEN);
+  });
+  initLearnSignal();
+}
+const read = (seconds: number) => vi.advanceTimersByTime(seconds * 1000);
+const click = (selector: string) => document.querySelector<HTMLElement>(selector)!.click();
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  sent.length = 0;
+  scroll = 0;
+  shown = 'visible';
+  // Each test gets its own page; the listeners of the last one go with it.
+  listeners = new AbortController();
+  const add = document.addEventListener.bind(document);
+  vi.spyOn(document, 'addEventListener').mockImplementation((type: string, listener: never) =>
+    add(type, listener, { signal: listeners.signal }),
+  );
+  vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => shown as 'visible');
+  vi.stubGlobal('innerHeight', SCREEN);
+  history.replaceState(null, '', '/bio/test/?theme=dark');
+  document.addEventListener('click', (event) => event.preventDefault());
+  window.goatcounter = { count: (vars) => sent.push(vars!.path!) };
+});
+afterEach(() => {
+  listeners.abort();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+test('half and end are sent once each, when that much text had time to be read', () => {
+  expect(WORDS / WORDS_PER_SECOND).toBe(10);
+  open();
+  read(10);
+  scroll = SCREEN;
+  read(9);
+  expect(sent).toEqual([]);
+  read(1);
+  expect(sent).toEqual(['half:/bio/test']);
+  scroll = 2 * SCREEN;
+  read(10);
+  scroll = 3 * SCREEN;
+  read(10);
+  read(60);
+  expect(sent).toEqual(['half:/bio/test', 'end:/bio/test']);
+});
+
+test('scrolling through, waiting on one screen and jumping to the end are not reading', () => {
+  open();
+  for (scroll = 0; scroll < 4 * SCREEN; scroll += SCREEN) read(1);
+  scroll = 3 * SCREEN;
+  read(600);
+  expect(sent).toEqual([]);
+});
+
+test('a page in the background and a page behind an open dialog are not being read', () => {
+  open('<dialog></dialog>');
+  shown = 'hidden';
+  read(30);
+  shown = 'visible';
+  document.querySelector('dialog')!.setAttribute('open', '');
+  read(30);
+  document.querySelector('dialog')!.removeAttribute('open');
+  scroll = SCREEN;
+  read(10);
+  expect(sent).toEqual([]);
+});
+
+test('the second half counts for a reader who comes back to a saved place', () => {
+  open();
+  scroll = 2 * SCREEN;
+  read(10);
+  scroll = 3 * SCREEN;
+  read(10);
+  expect(sent).toEqual(['half:/bio/test', 'end:/bio/test']);
+});
+
+test('the story of a history lesson ends before its map, dates and words', () => {
+  const row = (text: string) => `<div class="l-text"><p>${text}</p><ul><li>${text}</li></ul></div>`;
+  document.body.innerHTML =
+    `<section class="l-part">${row('слово '.repeat(5))}</section>` +
+    `<section class="l-part"><ol class="l-dates"></ol></section>` +
+    `<section class="l-part">${row('слово '.repeat(500))}</section>`;
+  for (const element of document.querySelectorAll('p, li'))
+    element.getBoundingClientRect = () => new DOMRect(0, 0, 300, 20);
+  initLearnSignal();
+  read(2);
+  expect(sent).toEqual(['half:/bio/test', 'end:/bio/test']);
+});
+
+test('exercises count when every one was tried, and other clicks do not', () => {
+  open(`<details id="practice">
+    <div data-pick="a"><button class="card" id="one"></button><button class="card" id="two"></button><p id="text"></p></div>
+    <div data-choices="b"><button data-for="x" id="three"></button></div>
+    <button data-reveal id="four"></button></details>`);
+  for (const id of ['#one', '#two', '#text', '#three']) click(id);
+  expect(sent).toEqual([]);
+  click('#four');
+  click('#four');
+  expect(sent).toEqual(['exercises:/bio/test']);
+});
+
+test('only a link to another page of ours is going on', () => {
+  open(`<a id="here" href="#ch2"></a><a id="picture" href="/bio/test/map.webp"></a>
+    <a id="out" href="https://example.org/page/"></a><a href="/hist/"><b id="on"></b></a>`);
+  for (const id of ['#here', '#picture', '#out']) click(id);
+  expect(sent).toEqual([]);
+  click('#on');
+  click('#on');
+  expect(sent).toEqual(['next:/bio/test']);
+});
+
+test('a missing or failing counter leaves the page alone, and other pages send nothing', () => {
+  const link = '<a id="on" href="/hist/"></a>';
+  open(link);
+  window.goatcounter = undefined;
+  expect(() => read(40)).not.toThrow();
+  window.goatcounter = {
+    count: () => {
+      throw new Error('blocked');
+    },
+  };
+  expect(() => click('#on')).not.toThrow();
+
+  listeners.abort();
+  window.goatcounter = { count: (vars) => sent.push(vars!.path!) };
+  document.body.innerHTML = link;
+  initLearnSignal();
+  click('#on');
+  expect(sent).toEqual([]);
+});
+
+test('the counter never sends the part of an address that can hold a typed word', () => {
+  history.replaceState(null, '', '/search/?q=secret');
+  vi.spyOn(document, 'referrer', 'get').mockReturnValue('https://example.org/search/?q=secret');
+  window.goatcounter = { no_onload: true };
+  new Function(readFileSync('public/count.js', 'utf8'))();
+  const { get_data } = window.goatcounter as unknown as {
+    get_data: () => Record<string, unknown>;
+  };
+  const data = get_data();
+  expect(data).toMatchObject({ p: '/search/', r: 'https://example.org/search/' });
+  expect(JSON.stringify(data)).not.toContain('secret');
+});

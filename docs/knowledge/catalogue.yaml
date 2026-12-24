@@ -419,6 +419,7 @@ entries:
       - {topic: CI gate, path: docs/runbooks/ci-gate.md}
       - {topic: "reference sense bindings, formula records and the A1 book meanings check", path: docs/runbooks/reference-sense-bindings.md}
       - {topic: agent seat onboarding, path: docs/runbooks/agent-seat-onboarding.md}
+      - {topic: "learner signals: visits, half read, read to the end, exercises finished, went on", path: docs/runbooks/learner-signals.md}
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/runbooks"}
     content_searchable: true

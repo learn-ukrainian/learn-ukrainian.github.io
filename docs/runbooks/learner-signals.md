@@ -1,0 +1,57 @@
+# Learner signals: do readers finish what they start?
+
+The site counts visits with [GoatCounter](https://www.goatcounter.com/help/privacy). On a biography or a
+history lesson it also sends up to four events, each at most once per opened page. Readers find the same
+facts, without the detail, at `/privacy/`.
+
+## The numbers
+
+| Number | Name in the counter | When it is counted |
+| --- | --- | --- |
+| Opened | `/bio/roksolana` (a page, not an event) | The page became visible. |
+| Half read | `half:/bio/roksolana` | Half of the words of the story were on the screen long enough to be read. |
+| Read to the end | `end:/bio/roksolana` | Half read, and the last paragraph of the story too. |
+| Exercises finished | `exercises:/bio/roksolana` | Every exercise with something to click was tried. |
+| Went on | `next:/bio/roksolana` | The reader followed a link to another page of ours, from the text, the menu or the footer. |
+
+- **Long enough** means 5.5 words a second, twice the pace that the pages promise (165 words a minute).
+  Time goes to the text on the screen, from the top down. It stops when the page is in the background or a
+  window lies over it. A page left open never gets past its first screen.
+- **The story** is the chapters of a life, or a history lesson up to its map or dates. Sources, word lists
+  and places to visit do not count.
+- GoatCounter counts a reader once per page and event within eight hours, so each number is a number of
+  visitors, not of clicks. For the Monday report divide the event by "opened" of the same page and week.
+
+## What they cannot say
+
+- **Whether anybody understood or enjoyed it.** The text was on the screen; that is all we know.
+- **Who read, or whether the same person came back.** That would need a mark on the reader's device without
+  asking, and Safari deletes such marks after seven days. We leave it out. A reader who finishes a life on
+  the second evening counts as two openings, and usually as "half" on both evenings and "end" on the second.
+- **Whether exercises were right.** Finished means tried. Ten history lessons end with questions to talk
+  about, and the lives of Ivan Sirko and Olena Stepaniv have nothing to click, so they never send this number.
+- **The full number of readers.** We do not count browsers that ask not to be tracked, blocked counters, pages
+  without JavaScript, or people who read faster than 330 words a minute.
+- **Much, while the numbers are small.** With fewer than about 30 openings a week, one reader moves the share
+  by several points. Give the counts, not only the percentage.
+
+## Whose visits do not count
+
+- Test browsers: they mark themselves as automatic, and GoatCounter drops them, like crawlers that say so.
+- Every copy on our own machines: `localhost`, private addresses and files opened from disk.
+- Our own browsers on the public site, once somebody has opened
+  `https://learn-ukrainian.github.io/#toggle-goatcounter` in them. A message confirms it. Do this once in
+  every browser you use for checking pages; opening it again turns counting back on.
+
+## Where it lives
+
+- `site/src/trail-post/learn-signal.ts` holds all of it. The frame of the new pages (`TrailPostShell.astro`)
+  loads it. A new page is counted without any work of its own when its text stands in `.chapter .par p`, or in
+  `.l-part .l-text`, and its exercises in `#practice`, as in the biographies.
+- `site/astro.config.mjs` loads the counter, unless the browser sends Do Not Track or Global Privacy Control.
+- `site/public/count.js` is GoatCounter's own file with three changes: it never sends the part of an address
+  after `?`, because a searched word stands there. Repeat them after an update; the test fails without them.
+- Tests: `site/tests/unit/learn-signal.test.ts` and `site/e2e/learn-signal.spec.ts`.
+
+To see what a page sends, open the network list of the browser and filter for `goatcounter`. An event has
+`e=true`, the name above in `p`, the width of the screen in `s`, and no title or previous page.

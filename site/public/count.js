@@ -4,6 +4,8 @@
 // (the data-goatcounter attribute) is set by the loader script injected from
 // astro.config.mjs and points at learn-ukrainian.goatcounter.com.
 // To refresh: curl -fsSL https://gc.zgo.at/count.js and re-vendor this file.
+// Then repeat our three changes, marked "LU": the part of an address after "?" can
+// hold a word that a learner searched for, so it never leaves the browser.
 
 // GoatCounter: https://www.goatcounter.com
 // This file is released under the ISC license: https://opensource.org/licenses/ISC
@@ -34,7 +36,7 @@
 			e: !!(vars.event || goatcounter.event),
 			s: window.screen.width,
 			b: is_bot(),
-			q: location.search,
+			q: '',  // LU
 		}
 
 		var rcb, pcb, tcb  // Save callbacks to apply later.
@@ -42,7 +44,7 @@
 		if (typeof(data.t) === 'function') tcb = data.t
 		if (typeof(data.p) === 'function') pcb = data.p
 
-		if (is_empty(data.r)) data.r = document.referrer
+		if (is_empty(data.r)) data.r = document.referrer.split('?')[0]  // LU
 		if (is_empty(data.t)) data.t = document.title
 		if (is_empty(data.p)) data.p = get_path()
 		if (vars.no_session) data.ns = (typeof(vars.no_session) === 'function' ? vars.no_session(false) : vars.no_session)
@@ -103,7 +105,7 @@
 			if (a.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, ''))
 				loc = a
 		}
-		return (loc.pathname + loc.search) || '/'
+		return loc.pathname || '/'  // LU
 	}
 
 	// Run function after DOM is loaded.

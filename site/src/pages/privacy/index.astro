@@ -1,0 +1,47 @@
+---
+import TrailPostShell from '../../trail-post/shell/TrailPostShell.astro';
+
+const section = { name: 'Що ми рахуємо', href: '/privacy/' };
+const counter = 'https://www.goatcounter.com/help/privacy';
+---
+<TrailPostShell title={section.name} section={section}>
+  <div class="wrap count">
+    <h1>{section.name}</h1>
+    <p>
+      Ми рахуємо, скільки разів відкрили кожну сторінку, а в життєписах і уроках історії ще й те,
+      скільки читачів дійшли до половини розповіді й до її кінця, виконали вправи та перейшли на іншу
+      сторінку.
+    </p>
+    <p>
+      Ми не знаємо, хто ви. Для цього ми нічого не зберігаємо у вашому браузері, а лічильник не отримує
+      того, що ви пишете чи шукаєте на сайті. Якщо ваш браузер просить не відстежувати вас, ми не рахуємо нічого.
+    </p>
+    <p>
+      Рахує служба <a href={counter}>GoatCounter ↗</a>. Вона отримує адресу сторінки та сторінки, з якої ви
+      прийшли, ширину екрана, мову, назву браузера й операційної системи та країну. Вашу IP-адресу вона не
+      зберігає.
+    </p>
+    <div lang="en">
+      <h2>What we count</h2>
+      <p>
+        We count how often each page is opened. In the biographies and history lessons we also count how
+        many readers reach the middle and the end of the story, finish the exercises and go on to another page.
+      </p>
+      <p>
+        We do not know who you are. For this we store nothing in your browser, and the counter never gets
+        what you write or search for on the site. If your browser asks not to be tracked, we count nothing.
+      </p>
+      <p>
+        The counting is done by <a href={counter}>GoatCounter ↗</a>. It receives the address of the page and of
+        the page you came from, the width of your screen, your language, the names of your browser and
+        operating system, and your country. It does not store your IP address.
+      </p>
+    </div>
+  </div>
+</TrailPostShell>
+
+<style>
+  .count {padding-block:2rem 3rem}
+  p {max-width:42rem;margin:1rem 0}
+  [lang=en] {max-width:42rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
+</style>
