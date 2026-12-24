@@ -98,16 +98,24 @@ export async function lookAt(page: Page): Promise<string[]> {
   });
 }
 
-/** The same policy as ui-policy-axe.spec.ts: nothing serious or critical. Another theme changes only the colours. */
-export async function accessibility(page: Page, onlyColours = false): Promise<string[]> {
-  const axe = new AxeBuilder({ page }).include('main');
-  const { violations } = await (onlyColours ? axe.withRules(['color-contrast']) : axe).analyze();
+/** The same policy as ui-policy-axe.spec.ts: nothing serious or critical. */
+export async function accessibility(page: Page): Promise<string[]> {
+  const { violations } = await new AxeBuilder({ page }).include('main').analyze();
   return violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')
     .map(({ id, help, nodes }) => `accessibility: ${id}, ${help}: ${nodes.map(({ target }) => target.join(' ')).slice(0, 3).join('; ')}`);
 }
 
-/** Every word of the lesson, in one order, so that two visits can be compared although answers are shuffled. */
-export const wordsOf = async (page: Page) => (await page.locator('main').innerText()).split(/\s+/).sort().join(' ');
+/**
+ * Every word of the lesson, in one order, so that two visits can be compared although answers are shuffled. Without the
+ * button that names the part on the screen: it changes as the reader scrolls.
+ */
+export const wordsOf = (page: Page) => page.locator('main').evaluate((main: HTMLElement) => {
+  const place = main.querySelector<HTMLElement>('[data-trail] button');
+  if (place) place.style.display = 'none';
+  const words = main.innerText.split(/\s+/).sort().join(' ');
+  place?.style.removeProperty('display');
+  return words;
+});
 
 /** Presses every word button outside the exercises and waits for its recording. In the page, because there are many. */
 export async function listen(page: Page): Promise<string[]> {

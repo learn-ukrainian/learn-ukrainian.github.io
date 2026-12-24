@@ -14,7 +14,7 @@ async function lookAround(page: Page, width: number): Promise<string[]> {
   const faults = await lookAt(page);
   for (const theme of ['dark', 'light']) {
     await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
-    faults.push(...(await accessibility(page, theme === 'dark')));
+    faults.push(...(await accessibility(page)));
   }
   return faults.map((fault) => `${width} px: ${fault}`);
 }
@@ -55,11 +55,12 @@ const QUIZ = (encode({ questions: [{
 }] }) as [number, object])[1];
 /** A small lesson with one question that works like Quiz.tsx. */
 const PAGE = `<!doctype html><html lang="en" data-trail-post><head><meta charset="utf-8"><title>Hello</title><meta name="robots" content="noindex"></head>
-<body><main><h1>Hello!</h1><svg role="img" aria-label="A house" width="40" height="40"><rect id="wall" width="40" height="40"/></svg><h2>One</h2>
+<body><main><nav data-trail><button id="place"></button></nav><h1>Hello!</h1><svg role="img" aria-label="A house" width="40" height="40"><rect id="wall" width="40" height="40"/></svg><h2>One</h2>
 <p id="text">The word <button data-say="${SOUND}">кіт</button> is short.</p>
 <astro-island opts='{"name":"Quiz"}' props='${JSON.stringify(QUIZ)}'><div data-activity="quiz-question">
 <div data-activity="quiz-options"><button>кит</button> <button>кіт</button></div></div></astro-island></main>
 <script>
+  place.textContent = 'Part ' + performance.now();
   const say = (url) => new Audio(url).play().catch(() => {});
   document.querySelector('[data-say]').onclick = () => say('${SOUND}');
   for (const button of document.querySelectorAll('[data-activity=quiz-options] button')) button.onclick = () => {
@@ -86,6 +87,7 @@ const PLANTED: Record<string, Plant[]> = {
     ['a cut word', add('<p style="width:20px;overflow:hidden;white-space:nowrap">A long line</p>'), '“A long line” is cut'],
     ['a covered line', add('<p>Under</p><p style="position:relative;top:-34px;background:#fff">Over</p>'), '“Under” is covered by “Over”'],
     ['pale letters', add('<p style="color:#ccc;background:#fff">Pale</p>'), 'accessibility: color-contrast'],
+    ['a night picture without words', add('<style>#night{display:none}[data-theme=dark] #night{display:block}</style><img id="night" src="data:,">'), 'accessibility: image-alt'],
     ['a script that breaks', add('<script>throw new Error("broken")</script>'), 'the page throws “broken”'],
     ['an error in the console', add('<script>console.error("no key")</script>'), 'the console says “no key”'],
     ['labels in Ukrainian', add('<p id="label">Quiz</p><script>if (localStorage["lu-chrome-locale"] === "uk") label.textContent = "Тест"</script>'), 'another language'],
@@ -119,7 +121,7 @@ async function allFaults(open: () => Promise<Page>): Promise<string[]> {
     const page = await open();
     const errors = await openLesson(page, '/preview/a1-lesson-00/', wrong ? { 'lu-chrome-locale': 'uk' } : {});
     texts.push(await wordsOf(page));
-    faults.push(...(await listen(page)).map((fault) => `Listen: ${fault}`), ...(await solve(page, wrong)), ...(await lookAt(page)), ...(await accessibility(page)), ...errors);
+    faults.push(...(await listen(page)).map((fault) => `Listen: ${fault}`), ...(await solve(page, wrong)), ...(await lookAround(page, wrong ? 390 : 1440)), ...errors);
   }
   return texts[0] === texts[1] ? faults : [...faults, 'the lesson speaks another language'];
 }
