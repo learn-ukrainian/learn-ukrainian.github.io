@@ -64,3 +64,36 @@ one A1 textbook has 1,656.
 `поліціянт` is colloquial (СУМ-20). `поліцейський` and `поліцейська`, the official forms, stand beside it: VESUM marks
 them as bad, but the law and PULS use `поліцейський`, so the learner must recognise them. To speak, the learner uses
 `поліція`. The A2 of this row is the PULS level of `поліцейський`; PULS does not have `поліціянт`.
+
+## How a lesson is made
+
+| Step | Who |
+| --- | --- |
+| 1. Write the text and build the page, hidden, with the exercise types the site already has | Claude Opus 5.6 |
+| 2. Run the check below and repair what it finds | the writer |
+| 3. Edit the English | Astra |
+| 4. Read the page as a teacher and check the Ukrainian | Gemini Neon, then Sol |
+| 5. Read the page | the operator |
+| 6. Freeze the lesson and publish it | after the operator's yes |
+
+A person judges whether a lesson is good. The machine finds the mistakes that can be described.
+**When a reader finds such a mistake, it becomes a check in the same week**, with a planted fault in
+`tests/a1_course` that proves it.
+
+```bash
+npm --prefix site run build:shell
+.venv/bin/python -m scripts.a1_course.check      # every lesson; add a number for one
+```
+
+It prints one line for each fault. CI runs it after each build of the site. It finds
+a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1-lesson-NN`.
+
+| Checked | Rules |
+| --- | --- |
+| Text | no production notes, no descriptions of sounds, no orders outside an exercise, no Ukrainian directions in units 1-6 |
+| Course | title and number as in `lessons.tsv`; complete letter cards; only letters already met |
+| Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
+
+What the check needs: the lesson stands in `<main>` with its title as the `h1`; exercises have the heading
+"Exercise N. Name"; the lesson's word list is in `section id="words"`. A new exercise type needs a rule in
+`scripts/a1_course/exercises.py`; without one the check fails.

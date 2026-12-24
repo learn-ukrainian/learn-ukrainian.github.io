@@ -1,0 +1,80 @@
+"""Check the lessons of the A1 course before anyone reads them.
+
+It reads the built pages, so build the site first. Lessons are found by their folder in
+site/src/data/a1/lessons and by their page, so a new lesson needs no entry anywhere.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+from types import ModuleType
+
+from scripts.a1_course.course import course_faults, tables
+from scripts.a1_course.exercises import exercise_faults
+from scripts.a1_course.page import Fault, read_page
+from scripts.a1_course.text import text_faults
+
+ROOT = Path(__file__).resolve().parents[2]
+PAGE = re.compile(r"a1-lesson-(\d+)")
+
+
+def find_lessons(dist: Path, data: Path) -> dict[int, list[Path]]:
+    """Each lesson number with its built pages; an empty list when a lesson has data but no page."""
+    folders = [re.fullmatch(r"lesson-(\d+)", path.name) for path in data.glob("lesson-*")]
+    found: dict[int, list[Path]] = {int(match[1]): [] for match in folders if match}
+    for path in sorted(dist.glob("**/a1-lesson-*/index.html")):
+        if match := PAGE.fullmatch(path.parent.name):
+            found.setdefault(int(match[1]), []).append(path)
+    return dict(sorted(found.items()))
+
+
+def check_lesson(number: int, pages: list[Path], course: ModuleType) -> list[Fault]:
+    row = next((row for row in course.table("lessons.tsv") if row["lesson"] == number), None)
+    if row is None:
+        return [Fault(number, "number", "the outline has no such lesson")]
+    if len(pages) != 1:
+        return [Fault(number, "page", f"the site has {len(pages)} pages named a1-lesson-{number:02d}, not 1")]
+    page = read_page(pages[0], number)
+    return [
+        *course_faults(page, row, course.table("words.tsv"), course.LETTERS),
+        *text_faults(page, row["unit"]),
+        *exercise_faults(page, row["unit"], page.meanings),
+    ]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="Examples:\n"
+        "  .venv/bin/python -m scripts.a1_course.check\n"
+        "  .venv/bin/python -m scripts.a1_course.check 1 2 --dist site/dist\n"
+        "Outputs: one line for each fault on stdout (lesson, place, reason); no files are written.\n"
+        "Exit codes: 0 no fault, 1 at least one fault, 2 wrong use or no built site.\n"
+        "Related: plans/a1-course/README.md, issue #14360",
+    )
+    parser.add_argument("lesson", nargs="*", type=int, help="lesson numbers; without one, every lesson is checked")
+    parser.add_argument("--dist", type=Path, default=ROOT / "site/dist", help="the built site (default: site/dist)")
+    parser.add_argument("--data", type=Path, default=ROOT / "site/src/data/a1/lessons", help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+    if not (args.dist / "index.html").is_file():
+        print(f"check: no built site in {args.dist}; run `npm run build:shell` in site/ first", file=sys.stderr)
+        return 2
+    lessons = find_lessons(args.dist, args.data)
+    if unknown := set(args.lesson) - lessons.keys():
+        print(f"check: no lesson {', '.join(map(str, sorted(unknown)))} in {args.data}", file=sys.stderr)
+        return 2
+    chosen = {number: pages for number, pages in lessons.items() if not args.lesson or number in args.lesson}
+    course = tables()
+    faults = [fault for number, pages in chosen.items() for fault in check_lesson(number, pages, course)]
+    for fault in faults:
+        print(fault)
+    print(f"{len(faults)} fault(s) in {len(chosen)} lesson(s)")
+    return 1 if faults else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
