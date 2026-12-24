@@ -51,7 +51,13 @@ The table in `additions.md` has them one by one. Three that matter most:
 
 - The khan did not carry the hetman off at Berestechko. The hetman rode after him and was held.
 - Czarniecki was shot through both cheeks. The encyclopedia says a bullet, a letter of the time an arrow. The text names neither.
-- Two excerpts of the 1991 article had the wrong printed page in the working notes. All of them are on page 141.
+- Two excerpts of the 1991 article had the wrong printed page in the working notes. Both are on page 141.
+
+- One dispute on the page made Yakovleva firmer than she is about Bohun and Fedorenko. It now says that she leans to one man.
+
+## Pictures
+
+Nine, all from Wikimedia Commons under a free licence, with author and licence on the page. Every face of Bohun is imagined, and the captions say so. The caption of the wall in Vinnytsia says that nobody knows whether it is the monastery of the siege. Samokysh's duel with Czarniecki is named as his fancy. The old plan of Kodak was left out: the file is only 328 pixels wide.
 
 ## Language
 
