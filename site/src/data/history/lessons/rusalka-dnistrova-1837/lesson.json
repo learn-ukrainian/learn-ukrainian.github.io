@@ -2,7 +2,7 @@
   "published": true,
   "approved": {
     "page": "plans/history-drafts/rusalka-dnistrova-1837/render/draft.html",
-    "sha256": "2cd8183b9643a68fb82f14759988955cde1e43dca3175c65d2294b8c6a631528"
+    "sha256": "bf86fe28fce23cc34752ddc68b83e1460a9dbb23ab51aa37fd4ff1c7ef1b7442"
   },
   "year": 1837,
   "era": "indigo",
@@ -1621,7 +1621,7 @@
               "name": "Ясен",
               "place": "1834",
               "html": "Гаврило Фльока співає Вагилевичеві п’ятнадцять колядок. <a href=\"https://archive.org/download/vahylevych1983/vahylevych1983_text.pdf#page=9\">Народні пісні, с. 9</a>",
-              "to": "p6"
+              "to": "p8"
             },
             {
               "mark": "3",
@@ -1663,7 +1663,7 @@
               "name": "Семінарія",
               "place": "14–15 червня 1837",
               "html": "Ректор допитує трьох друзів. <a href=\"https://archive.org/download/korespondentsiia02holo/korespondentsiia02holo.pdf#page=49\">Студинський, с. XXXIX</a> · <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Zbirka/Budytel_Halytskoi_Ukrainy-Rusy_do_200-littia_vid_dnia_narodzhennia_Markiiana_Shashkevycha.pdf#page=21\">«Будитель», с. 21</a>",
-              "to": "p26"
+              "to": "p34"
             },
             {
               "mark": "9",
@@ -1684,7 +1684,7 @@
               "name": "Личаків",
               "place": "1893",
               "html": "Прах Шашкевича переносять до Львова. <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Zbirka/Budytel_Halytskoi_Ukrainy-Rusy_do_200-littia_vid_dnia_narodzhennia_Markiiana_Shashkevycha.pdf#page=18\">«Будитель», с. 18</a>",
-              "to": "p63"
+              "to": "p60"
             }
           ]
         },

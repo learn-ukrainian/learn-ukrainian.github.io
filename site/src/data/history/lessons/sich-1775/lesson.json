@@ -2,7 +2,7 @@
   "published": true,
   "approved": {
     "page": "plans/history-drafts/sich-1775/render/draft.html",
-    "sha256": "22765131da43194dbaf31f8c4fef13f4dcf1114c560bf0295bf5b955a387a8bf"
+    "sha256": "661bd835ebe0f92f9e133ae709e91c27298c055aebf06ca3c239c5cbc8b61032"
   },
   "year": 1775,
   "era": "pine",
@@ -2256,7 +2256,7 @@
             {
               "id": "w-naimyt",
               "word": "на́ймит",
-              "meaning": "робітник, який працює в господаря за наймом. <a href=\"https://slovnyk.me/dict/newsum/%D0%BD%D0%B0%D0%B9%D0%BC%D0%B8%D1%82\">СУМ-20</a>"
+              "meaning": "робітник, якого найняв господар. <a href=\"https://slovnyk.me/dict/newsum/%D0%BD%D0%B0%D0%B9%D0%BC%D0%B8%D1%82\">СУМ-20</a>"
             },
             {
               "id": "w-starshyna",
