@@ -15,6 +15,9 @@ Current operational reference for repo-local scripts and agent workflows.
 - **Seat onboarding (ownership matrix, ACPX boundary, Kimi routes retired, Buzz deferral):**
   [`docs/runbooks/agent-seat-onboarding.md`](https://github.com/agentic-machinery/machinery/blob/main/docs/runbooks/agent-seat-onboarding.md)
 
+- A1 lessons: `.venv/bin/python -m scripts.a1_course.check` checks every built lesson page (#14360); see
+  [the course page](../plans/a1-course/README.md#how-a-lesson-is-made)
+
 Before guessing CLI flags, run the tool's `--help`. The repo standard lives in
 `agents_extensions/shared/rules/cli-help-standard.md`, and touched CLIs are expected to
 meet it so agents can use them without source-diving.

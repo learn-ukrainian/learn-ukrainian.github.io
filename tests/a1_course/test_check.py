@@ -1,0 +1,294 @@
+"""Each check of the A1 lessons must catch the fault it is there for: one planted fault for each, in a small lesson."""
+
+from __future__ import annotations
+
+import copy
+import html
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts.a1_course import check, course, text
+from scripts.a1_course.exercises import RULES
+from scripts.a1_course.page import Line, Page
+
+SOUND = "/audio/a1/lesson-01/x.mp3"
+CARD = {"upper": "К", "lower": "к", "key_word": "ка́ва", "note": "coffee", "sound": SOUND, "video": "J7sGEI4-xJo",
+        "handwriting": "data:image/svg+xml,x"}  # fmt: skip
+
+
+def said(text: str) -> dict:
+    return {"url": SOUND, "text": text}
+
+
+def option(text: str, correct: bool = False) -> dict:
+    return {"text": text, "correct": correct}
+
+
+PARTS: dict[str, dict] = {
+    "Quiz": {"englishOnly": True, "questions": [{
+        "question": "Which word means “cat”?", "options": [option("кіт", True), option("кит")],
+        "optionWhy": ["кіт has і in the middle.", "кит means “whale”."], "sounds": [said("кіт"), said("кит")]}]},
+    "FillIn": {"englishOnly": True, "items": [
+        {"sentence": "с___р", "answer": "и", "options": ["і", "и"], "sound": said("сир"), "explanation": "сир: cheese"}]},
+    "MarkTheWordsActivity": {"text": "Б В З в", "correctWords": ["В", "в"], "sound": said("вона́")},
+    "ImageToLetter": {"isUkrainian": False, "items": [
+        {"answer": "т", "distractors": ["м"], "optionWhy": ["Two arches.", "Two peaks."], "sound": said("та́то")}]},
+    "CountSyllables": {"isUkrainian": False, "items": [{"word": "ка́ва", "correct": 2, "sound": said("ка́ва")}]},
+    "StressWords": {"sounds": [said("вода́")]},
+    "Anagram": {"isUkrainian": False, "items": [{"scrambled": "т і к", "answer": "кіт", "sound": said("кіт")}]},
+    "Order": {"isUkrainian": False, "items": ["Мене́ зва́ти …", "До́брий день!"], "correct_order": [1, 0],
+              "explanation": "The greeting comes first.", "sounds": {"Мене́ зва́ти …": SOUND, "До́брий день!": SOUND}},
+    "MatchUpAloud": {"pairs": [{"left": "так", "right": "yes", "why": "так is “yes”."},
+                               {"left": "ні", "right": "no", "why": "ні is “no”."}], "sounds": {"так": SOUND, "ні": SOUND}},
+    "GroupSort": {"englishOnly": True, "groups": {"Family": [{"text": "ма́ма", "why": "ма́ма is “mum”."}],
+                                                  "Drinks": [{"text": "ка́ва", "why": "ка́ва is “coffee”."}]},
+                  "sounds": {"ма́ма": SOUND, "ка́ва": SOUND}},
+    "TypeWords": {"rows": [["н", "і"]], "items": [{"answers": ["ні"], "sound": said("ні")}]},
+    "DialogueBox": {"isUkrainian": False, "exchanges": [{"text": "До́брий день!", "translationEn": "Hello!", "audioUrl": SOUND}]},
+    "WatchAndRepeat": {"isUkrainian": False, "items": [{"video": "https://www.youtube.com/watch?v=hvB3VpcR3ZE", "letter": "А"}]},
+    "Handwriting": {"lines": ["мама", "так"], "copy": "так"},
+}  # fmt: skip
+
+
+def encoded(value: object) -> list:
+    if isinstance(value, list):
+        return [1, [encoded(item) for item in value]]
+    return [0, {key: encoded(item) for key, item in value.items()} if isinstance(value, dict) else value]
+
+
+def island(name: str, props: dict, shown: str = "") -> str:
+    data = json.dumps({key: encoded(value) for key, value in props.items()}, ensure_ascii=False)
+    return f"<astro-island opts='{json.dumps({'name': name})}' props=\"{html.escape(data)}\">{shown}</astro-island>"
+
+
+def lesson(parts: dict[str, dict], *, title: str = "Hello!", number: str = "Lesson 1", text: str = "", letters: str = "",
+           after: str = "", shown: str = "") -> str:  # fmt: skip
+    exercises = "".join(
+        f"<h3>Exercise {n}. {name}</h3>{island(name, {'instruction': 'Choose one.', **props}, shown)}"
+        for n, (name, props) in enumerate(parts.items(), 1)
+    )
+    return (
+        f"<html><body><main><p>{number}</p><h1>{title}</h1><p>Ukrainian has no articles.</p>{text}{letters}{exercises}{after}"
+        "<section id='words'><h2>Words from this lesson</h2><ul><li><button>кіт</button><span>cat</span></li></ul></section>"
+        "</main></body></html>"
+    )
+
+
+ALL_LETTERS = island("LetterGrid", {"letters": [
+    {**CARD, "upper": c.upper(), "lower": c, "key_word": c, "video": f"{ord(c):011d}"} for c in "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
+]})  # fmt: skip
+
+
+def run(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], page: str | None, folder: str = "a1-lesson-01"
+) -> tuple[int, str]:
+    (tmp_path / "data/lesson-01").mkdir(parents=True)
+    (tmp_path / "dist/preview" / folder).mkdir(parents=True)
+    (tmp_path / "dist/index.html").write_text("", encoding="utf-8")
+    if page is not None:
+        (tmp_path / "dist/preview" / folder / "index.html").write_text(page, encoding="utf-8")
+    code = check.main(["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data")])
+    return code, capsys.readouterr().out
+
+
+def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a check that fails on good text, or an exercise type with a rule that no test covers."""
+    assert PARTS.keys() == RULES.keys()
+    assert run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS)) == (0, "0 fault(s) in 1 lesson(s)\n")
+
+
+SORRY = "Sorry, I don't understand"
+PAGE_FAULTS = [
+    ({"title": "The alphabet"}, "title: is “The alphabet”, but the outline says “Hello!”"),
+    ({"number": "Lesson 2"}, "number: the page must say “Lesson 1” first"),
+    ({"text": "<p>About 55 minutes.</p>"}, "a note about the making of the lesson, “55 minutes”"),
+    ({"text": "<p>▶ marks a recording</p>"}, "a note about the making of the lesson"),
+    ({"text": "<p>See plans/a1 and cto-opus56-a1l1page.</p>"}, "a note about the making of the lesson"),
+    ({"text": "<p>It sounds like the a in father.</p>"}, "describes how something sounds"),
+    ({"text": "<p>This is a rolled r.</p>"}, "describes how something sounds"),
+    ({"text": "<p>The sound comes from the throat.</p>"}, "describes how something sounds"),
+    ({"text": "<p>It is short. Listen to it.</p>"}, "gives an order outside an exercise: “Listen to it”"),
+    ({"text": "<h2>Now read the signs</h2>"}, "gives an order outside an exercise"),
+    ({"after": "<h2>Next part</h2><p>Take this word.</p>"}, "gives an order outside an exercise: “Take this word”"),
+    ({"text": "<h2>Нові слова</h2>"}, "only in Ukrainian: “Нові слова”"),
+    ({"text": "<img alt='Кіт на столі'>"}, "only in Ukrainian: “Кіт на столі”"),
+    ({"text": "<p>As an AI I like this.</p>"}, "AI persona disclaimer"),
+    ({"text": "<p>Apologies, I misunderstood the request.</p>"}, "AI apology text"),
+    ({"title": SORRY, "text": f"<p>кіт is “cat”. {SORRY}. Sorry, I misunderstood.</p>"}, "AI apology text"),
+    ({"text": "<p>Here is кавa.</p>"}, "Latin letters inside «кавa»"),
+    ({"letters": ""}, "has letters not taught yet"),
+    ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "key_word": "сир"}]})}, "does not have the letter"),
+    ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "sound": ""}]})}, "letter card К: has no sound"),
+    ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [CARD, CARD]})}, "has the video of another letter"),
+    ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "lower": "л"}]})}, "are not one letter"),
+    ({"after": "<h3>Exercise 15. Empty</h3><p>Choose.</p>"}, "Exercise 15. Empty: a heading without an exercise"),
+    ({"after": f"<h3>Exercise 20. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 15"),
+    ({"after": f"<h3>Exercise 15. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
+    ({"after": f"<h3>Exercise 15. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
+    ({"after": f"<h2>More</h2>{island('Quiz', PARTS['Quiz'])}"}, "stands outside an exercise"),
+    ({"shown": "кіт has і in the middle."}, "the answer stands on the page before the learner answers"),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize(("change", "reason"), PAGE_FAULTS)
+def test_a_fault_on_the_page_is_caught(
+    change: dict, reason: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a text, course or numbering fault reaches the reader."""
+    code, out = run(tmp_path, capsys, lesson(PARTS, **{"letters": ALL_LETTERS, **change}))
+    assert (code, reason in out) == (1, True), out
+
+
+KEY_FAULTS = [
+    ("Quiz", "questions.0.options.1.correct", True, "2 right answers"),
+    ("Quiz", "questions.0.options.1.text", "кіт", "stands there twice"),
+    ("Quiz", "questions.0.optionWhy.1", " ", "no feedback"),
+    ("Quiz", "questions.0.sounds", [], "no recording"),
+    ("Quiz", "questions.0.sounds.0", said("кит"), "but the recording says “кит”"),
+    ("Quiz", "questions.0.options", [option("кіт"), option("кит", True)], "is “кіт” in the word list"),
+    ("Quiz", "questions.0.options", None, "another shape"),
+    ("Quiz", "englishOnly", False, "can turn Ukrainian"),
+    ("FillIn", "items.0.answer", "і", "but the recording says “сир”"),
+    ("FillIn", "items.0.options", ["і", "у"], "must hold “и” once"),
+    ("FillIn", "items.0.explanation", "", "no feedback"),
+    ("FillIn", "items.0.options", [], "must hold “и” once"),
+    ("FillIn", "items.0.sentence", "с[blank]р", "needs one gap"),
+    ("MarkTheWordsActivity", "correctWords", ["В", "в", "Г"], "is not in the row"),
+    ("MarkTheWordsActivity", "correctWords", [], "the key is empty"),
+    ("MarkTheWordsActivity", "sound", None, "no recording"),
+    ("ImageToLetter", "items.0.distractors", ["т"], "offered twice"),
+    ("ImageToLetter", "items.0.optionWhy", ["Two arches."], "no feedback"),
+    ("ImageToLetter", "items.0.optionWhy", ["Two arches.", " "], "no feedback"),
+    ("ImageToLetter", "items.0.sound", None, "no recording"),
+    ("CountSyllables", "items.0.correct", 3, "2 syllables, but the key says 3"),
+    ("CountSyllables", "items.0.sound", said("вода́"), "the recording says “вода”"),
+    ("CountSyllables", "maxCount", 1, "there is no button 2"),
+    ("StressWords", "sounds.0.text", "вода", "exactly one stress"),
+    ("StressWords", "sounds.0.text", "вод\u0301а", "on a vowel"),
+    ("StressWords", "sounds.0.text", "\u0301вода\u0301", "exactly one stress"),
+    ("Anagram", "items.0.scrambled", "т и к", "do not make the word"),
+    ("Anagram", "items.0.scrambled", "к і т", "already stand in the right order"),
+    ("Anagram", "items.0.sound", said("кит"), "the recording says “кит”"),
+    ("Order", "correct_order", [1, 1], "must name each line once"),
+    ("Order", "correct_order", [0, 1], "already stand in the right order"),
+    ("Order", "explanation", "", "no feedback"),
+    ("Order", "sounds", {}, "no recording"),
+    ("MatchUpAloud", "pairs.1.left", "так", "two answers are right"),
+    ("MatchUpAloud", "pairs.1.why", "", "no feedback"),
+    ("MatchUpAloud", "sounds", {}, "no recording"),
+    ("GroupSort", "groups.Drinks.0.text", "ма́ма", "in two groups"),
+    ("GroupSort", "groups.Drinks.0.why", "", "no feedback"),
+    ("GroupSort", "sounds", {}, "no recording"),
+    ("TypeWords", "items.0.sound", said("так"), "the recording says “так”"),
+    ("TypeWords", "rows", [["н"]], "the keyboard has no і"),
+    ("TypeWords", "items.0.answers", ["ні?"], "the keyboard has no ?"),
+    ("DialogueBox", "exchanges.0.audioUrl", "", "needs a recording"),
+    ("WatchAndRepeat", "items.0.video", "https://example.org/", "no video"),
+    ("Handwriting", "copy", "тато", "was not traced before"),
+    *((name, place, "", "no recording") for name, place in [
+        ("FillIn", "items.0.sound.url"), ("CountSyllables", "items.0.sound.url"), ("StressWords", "sounds.0.url"),
+        ("Anagram", "items.0.sound.url"), ("TypeWords", "items.0.sound.url")]),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize(("name", "place", "value", "reason"), KEY_FAULTS)
+def test_a_wrong_key_is_caught(
+    name: str, place: str, value: object, reason: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a wrong key, a second right answer, missing feedback or a silent answer."""
+    parts = copy.deepcopy(PARTS)
+    *path, last = [int(step) if step.isdigit() else step for step in place.split(".")]
+    target: object = parts[name]
+    for step in path:
+        target = target[step]  # type: ignore[index]
+    target[last] = value  # type: ignore[index]
+    code, out = run(tmp_path, capsys, lesson(parts, letters=ALL_LETTERS))
+    assert (code, f". {name}: " in out, reason in out) == (1, True, True), out
+
+
+@pytest.mark.parametrize(
+    ("page", "folder", "reason"),
+    [
+        (None, "a1-lesson-01", "lesson 1: page: the site has 0 pages"),
+        (lesson(PARTS), "a1-lesson-115", "lesson 115: number: the outline has no such lesson"),
+        ("<html><body></body></html>", "a1-lesson-01", "exercises: the page has none"),
+    ],
+)
+def test_a_lesson_is_found_by_itself(
+    page: str | None, folder: str, reason: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a lesson without a page, or a page nobody registered, passes unseen."""
+    code, out = run(tmp_path, capsys, page, folder)
+    assert (code, reason in out) == (1, True), out
+
+
+@pytest.mark.parametrize(
+    ("name", "changes"),
+    [
+        ("MarkTheWordsActivity", {"text": "Я бачу дім.", "correctWords": ["дім"]}),
+        ("Handwriting", {"copy": None}),
+        ("FillIn", {"items": [{**PARTS["FillIn"]["items"][0], "mode": "orthography", "sentence": "с[blank]р",
+                               "explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]}]}),
+        ("MatchUpAloud", {"pairs": [{**pair, "right": "a short word"} for pair in PARTS["MatchUpAloud"]["pairs"]]}),
+        ("Anagram", {"items": [{"scrambled": "и ї в К", "answer": "Ки́їв", "sound": said("Ки́їв")}]}),
+        ("WatchAndRepeat", {"items": [{"video": "https://youtu.be/hvB3VpcR3ZE?t=3", "letter": "А"}]}),
+    ],
+)  # fmt: skip
+def test_what_an_exercise_accepts_passes(
+    name: str, changes: dict, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a rule refuses data that the exercise on the site can show."""
+    code, out = run(tmp_path, capsys, lesson({**PARTS, name: {**PARTS[name], **changes}}, letters=ALL_LETTERS))
+    assert code == 0, out
+
+
+def test_the_whole_outline_can_pass() -> None:
+    """Defect class: a rule refuses a title of the outline, a word the table teaches, or a phrase to learn by ear."""
+    tables = course.tables()
+    words = tables.table("words.tsv")
+    page = Page(2, Path(), None)  # type: ignore[arg-type]
+    page.lines = [Line(f"{word['stressed']} {word['english']}", "words", "text", False) for word in words]
+    faults = text.text_faults(page, 20)
+    for row in tables.table("lessons.tsv"):
+        page.title, page.lines = row["title"], [Line(row["title"], "title", "heading", False)]
+        faults += text.text_faults(page, 20)
+    assert faults == []
+
+    page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!", "Як спра́ви?")]
+    assert course.course_faults(page, {"title": page.title}, words, tables.LETTERS) == []
+
+
+def test_the_word_list_gives_the_meaning(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: an earlier list hides the meaning of a word, and a wrong key passes."""
+    parts = copy.deepcopy(PARTS)
+    parts["Quiz"]["questions"][0].update(options=[option("кіт"), option("кит", True)], sounds=[said("кава")])
+    places = "<ul><li><button>кіт</button> at the end</li></ul>"
+    code, out = run(tmp_path, capsys, lesson(parts, letters=ALL_LETTERS, text=places))
+    assert (code, "“cat” is “кіт” in the word list" in out) == (1, True), out
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        {"explanation": "", "optionWhy": ["No: сір.", "Yes: сир."]},
+        {"mode": "orthography", "optionWhy": []},
+        {"mode": "form-choice", "optionWhy": ["No: сір."]},
+        {"mode": "form-choice", "explanation": " "},
+    ],
+)
+def test_feedback_the_exercise_does_not_show_is_no_feedback(
+    item: dict, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: feedback that FillIn ignores in the mode of the item counts as feedback."""
+    item = {**PARTS["FillIn"]["items"][0], **item}
+    code, out = run(tmp_path, capsys, lesson({**PARTS, "FillIn": {"englishOnly": True, "items": [item]}}))
+    assert (code, "an answer has no feedback" in out) == (1, True), out
+
+
+def test_a_missing_build_or_lesson_is_an_error(tmp_path: Path) -> None:
+    """Defect class: the check reads nothing and reports success."""
+    assert check.main(["--dist", str(tmp_path)]) == 2
+    (tmp_path / "index.html").write_text("", encoding="utf-8")
+    assert check.main(["7", "--dist", str(tmp_path), "--data", str(tmp_path)]) == 2

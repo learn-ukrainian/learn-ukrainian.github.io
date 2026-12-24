@@ -19,6 +19,29 @@ The family tree links to notes. The dictionary and evidence dialogs return
 focus to the passage. Saving a chapter is opt-in and local to the page.
 Clearing the checkbox removes it. Exercises open only on request.
 
+## Drawings
+
+GPT-6.3 Astra drew the art of this design in December 2026. Every drawing is an
+original vector study after the objects that its entry names. The object and its
+place are facts; the arrangement, the colours and the setting are invented. No
+museum photograph is copied or traced. Never present a drawing as evidence.
+
+`art/register.json` lists them all: subject, English description, museum object,
+place, source link and licence. `marks` are small signs, `scenes` have one
+drawing for day and one for night, and `studies` are kept with their record but
+never shown (the Crimean Tatar Örnek flower).
+
+- A mark: name it in the `marks` of TrailPostShell, then use `<Band mark="oak" beat={5} />`
+  or `<use href="#tp-m-oak" />`.
+- A scene: `scene('bend')` from `art/scenes.ts` gives `{ day, night }`, each with
+  `src` and `alt`. Show one of the two by theme, with `loading="lazy"` below the
+  first view. An empty `alt` is right when the text beside it says the same.
+
+A page carries only the marks it names and loads only the scene it shows. For a
+new drawing, add the SVG and its entry. `tests/unit/trail-post-art.test.ts` fails
+for a drawing without a full entry, a scene without its night, and an SVG with a
+script or an outside address.
+
 ## Adding an entry
 
 In site/src/data/bio/entries, give each slug one entry.json and the credited
