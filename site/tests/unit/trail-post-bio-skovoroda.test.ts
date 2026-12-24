@@ -775,9 +775,8 @@ test('Hryhorii Skovoroda post-story stops preserve historian attribution, verbat
   );
 });
 
-test('Hryhorii Skovoroda notes fix OCR/corrupt-translation defects, unify Pelageia, and contain zero Wikipedia links (defect class: skovoroda_note_ocr_corrupt_quote_or_wikipedia_regression)', () => {
+test('Hryhorii Skovoroda notes fix OCR/corrupt-translation defects and unify Pelageia (defect class: skovoroda_note_ocr_or_corrupt_quote_regression)', () => {
   const raw = readFileSync(join(root, 'entry.json'), 'utf8');
-  expect(raw).not.toMatch(/wikipedia\.org/i);
   expect(raw).not.toContain('Потоп Зміни');
   expect(raw).toContain('«Потоп Зміин»');
   expect(raw).not.toContain('презирливого й утримуючого');
@@ -879,7 +878,6 @@ test('Hryhorii Skovoroda includes прихо́дько glossary, philosophical p
   expect(story.visit.join('\n')).toContain('Сама могила вціліла.');
   expect(story.media).toBeDefined();
   expect(story.media!.filter((block) => block.includes('class="record"'))).toHaveLength(3);
-  expect(story.media!.join('\n')).not.toMatch(/wikipedia\.org/i);
   const nakypiloRecord = story.media!.find((block) => block.includes('4O1ExsDgars'));
   expect(nakypiloRecord).toBeDefined();
   expect(nakypiloRecord).toContain('<small>Радіо «Накипіло»</small>');

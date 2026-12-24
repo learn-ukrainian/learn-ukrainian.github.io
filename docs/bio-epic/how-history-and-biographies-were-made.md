@@ -147,8 +147,9 @@ Every period below cites at least one commit that resolves on `main`.
    The reader brings together the map and timeline, sources beside the story, a small
    dictionary with stress marks, and pictures with author and licence.
 7. **Into the site, hidden.**
-   The checked text goes into the site data word for word, with tests, and a model from a
-   different family reviews it before merge.
+   The checked text goes into the site data word for word, and a model from a different
+   family reviews it before merge. The shared test `trail-post-bio-series.test.ts` covers
+   every life, so a new life brings no test file of its own.
 8. **Final review and publication.**
    New biographies and corrections to published lives both go through the rendered-page
    review below, and repeat it on the corrected revision. Since 2026-12-23 a life that has

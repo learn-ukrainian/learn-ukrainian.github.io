@@ -1,5 +1,8 @@
 // @vitest-environment node
 /**
+ * The checks that hold for every biography. A life is covered as soon as its entry.json exists,
+ * public or hidden, so a new life brings no test file of its own.
+ *
  * Series-wide apparatus ratchet for every biography listed in site/src/data/bio/series.json.
  *
  * Baseline file: site/tests/unit/fixtures/bio-series-baseline.json
@@ -19,8 +22,12 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
+import sharp from 'sharp';
 import { afterAll, describe, expect, it } from 'vitest';
+import people from '../../src/data/bio/people.json';
+import PersonPage from '../../src/pages/bio/[person].astro';
 import { loadPublished } from '../../src/trail-post/bio/catalog';
 import {
   decodeHtmlEntities,
@@ -62,7 +69,8 @@ type CheckId =
   | 'missing-section-cross-reference'
   | 'in-page-navigation-markdown'
   | 'inert-button'
-  | 'paragraph-rhythm';
+  | 'paragraph-rhythm'
+  | 'picture-credit-address';
 
 interface Violation {
   slug: string;
@@ -1412,6 +1420,13 @@ function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Viola
       violations.push({ slug, check, detail: `${location} | U+${codePoint}` });
     }
 
+    // A source code left unexpanded, or a Latin letter posing as a Ukrainian word.
+    for (const [found] of visible.matchAll(
+      /\{[A-Z]+\d*:\d+\}|(?<=[а-яіїєґ][,;]? )[aceiopxy](?= [а-яіїєґ])/g,
+    )) {
+      violations.push({ slug, check, detail: `${location} | ${found}` });
+    }
+
     // Preserve the publisher's mixed-script masthead in this Franko citation only.
     if (slug === 'ivan-franko' && visible.includes('«Родинні трагедії Івана Франка»')) {
       visible = visible.replace(
@@ -1622,6 +1637,51 @@ function detectChoppyNarrative(entry: LoadedBiography): Violation[] {
     : [];
 }
 
+// --- Check: every picture links to its Commons file page and to a free licence ---
+const FREE_LICENCE_PATH_RE =
+  /^\/(?:licenses\/by(?:-sa)?\/(?:[123]\.0|2\.5|4\.0)(?:\/[a-z]{2})?|publicdomain\/(?:mark|zero)\/1\.0)\/$/;
+
+// The one picture from another place: a page of 1591, printed in an article of the Ostroh Academy.
+const PICTURE_OUTSIDE_COMMONS: Readonly<Record<string, string>> = {
+  'kryshtof-kosynskyi/lyst-1591':
+    'https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=7',
+};
+
+function creditAddressKind(href: string): 'file' | 'licence' | 'other' {
+  const url = URL.parse(href);
+  if (url?.origin === 'https://commons.wikimedia.org') {
+    const isFile =
+      /^\/wiki\/File:./.test(url.pathname) ||
+      (url.pathname === '/' && /^\?curid=\d+$/.test(url.search));
+    if (isFile) return 'file';
+  }
+  if (url?.origin === 'https://creativecommons.org' && FREE_LICENCE_PATH_RE.test(url.pathname)) {
+    return 'licence';
+  }
+  return 'other';
+}
+
+function detectPictureCreditAddresses(entry: LoadedBiography): Violation[] {
+  const check = 'picture-credit-address';
+  const { slug, story } = entry;
+  const template = htmlParseWindow.document.createElement('template');
+  return [story.opening, ...story.pictures].flatMap(({ file, credit }) => {
+    template.innerHTML = credit;
+    const hrefs = [...template.content.querySelectorAll('a')].map(
+      (link) => link.getAttribute('href') ?? '',
+    );
+    const outside = PICTURE_OUTSIDE_COMMONS[`${slug}/${file}`];
+    const kinds = hrefs.map((href) => (href === outside ? 'file' : creditAddressKind(href)));
+    const problems = hrefs.filter((_, i) => kinds[i] === 'other').map((href) => `wrong: ${href}`);
+    if (!kinds.includes('file')) problems.push('no Commons file page');
+    // The first seven lives name some licences in words, without a link.
+    if (!kinds.includes('licence') && !(slug in LEGACY_PARAGRAPHS_PER_MINUTE)) {
+      problems.push('no free licence');
+    }
+    return problems.map((problem) => ({ slug, check, detail: `${file} | ${problem}` }));
+  });
+}
+
 function runCheckAcrossEntries(
   check: CheckId,
   entries: LoadedBiography[],
@@ -1746,6 +1806,9 @@ function runCheckAcrossEntries(
     case 'paragraph-rhythm':
       violations = entries.flatMap(detectChoppyNarrative);
       break;
+    case 'picture-credit-address':
+      violations = entries.flatMap(detectPictureCreditAddresses);
+      break;
   }
 
   return { violations: sortViolations(violations), unusedExemptions: [], invalidReasons };
@@ -1827,6 +1890,7 @@ const ALL_CHECKS: CheckId[] = [
   'in-page-navigation-markdown',
   'inert-button',
   'paragraph-rhythm',
+  'picture-credit-address',
 ];
 
 function loadBaseline(): Baseline {
@@ -1972,7 +2036,9 @@ function makeCleanSyntheticEntry(overrides: Partial<Story> = {}): LoadedBiograph
       height: 800,
       alt: 'Портрет у світлому залі',
       caption: 'Портрет, 1850',
-      credit: 'Архівна збірка · Суспільне надбання',
+      credit:
+        '<a href="https://commons.wikimedia.org/wiki/File:Portrait.jpg">Портрет</a> · ' +
+        '<a href="https://creativecommons.org/publicdomain/mark/1.0/">суспільне надбання</a>',
     },
     chapters: [
       {
@@ -2123,11 +2189,149 @@ describe('biography series apparatus checks (site/src/data/bio/series.json)', ()
     assertRatchetClean('paragraph-rhythm', seriesEntries, checkedInBaseline);
   });
 
+  it('requires a Commons file page and a free licence behind every picture across the series (defect class: bio_series_picture_credit_address)', () => {
+    assertRatchetClean('picture-credit-address', seriesEntries, checkedInBaseline);
+  });
+
   it('holds every hidden life outside the series to the same checks, with no exemption (defect class: bio_hidden_life_unchecked_before_publication)', () => {
     const empty = { violations: [], stressExemptions: [], wikipediaReasons: [], approxStopsReasons: [] };
     for (const entry of loadHiddenEntries()) {
       for (const check of ALL_CHECKS) assertRatchetClean(check, [entry], empty);
     }
+  });
+});
+
+// The first eight lives have no draft in the repository and follow older rules for stops, years
+// and picture sizes, so they keep tests of their own. The list is closed: a later life has a draft.
+const FIRST_LIVES = new Set([
+  ...Object.keys(LEGACY_PARAGRAPHS_PER_MINUTE),
+  'kost-hordiyenko',
+]);
+const DRAFT_FOLDERS: Readonly<Record<string, string>> = { 'olha-kyivska': 'olha-team' };
+// The plan calls four people by another name than their page does.
+const NAMES_IN_PLAN: Readonly<Record<string, string>> = {
+  'danylo-romanovych': 'Данило Галицький',
+  nestor: 'Нестор',
+  sviatoslav: 'Святослав',
+  volodymyr: 'Володимир Великий',
+};
+// The cards of this life translate the quotations; the sources below them keep the old spelling.
+const TRANSLATED_CARDS = new Set(['kryshtof-kosynskyi']);
+const everyLife = [...seriesEntries, ...loadHiddenEntries()];
+
+it('keeps every life of the series public (defect class: bio_listed_life_unpublished)', () => {
+  const { order } = JSON.parse(readFileSync(SERIES_PATH, 'utf8')) as { order: number[] };
+  expect(loadPublished().map(({ person }) => person)).toEqual(order);
+});
+
+it('keeps every life under its own person in the plan (defect class: bio_wrong_person_number)', () => {
+  for (const { slug, person, story } of everyLife) {
+    const name = people.find(({ n }) => n === person)?.name;
+    expect(name, slug).toBe(NAMES_IN_PLAN[slug] ?? story.title);
+  }
+});
+
+const laterLives = everyLife.filter(({ slug }) => !FIRST_LIVES.has(slug));
+describe.each(laterLives)('the life at /bio/$slug/', ({ slug, story, markdown }) => {
+  const paragraphs = story.chapters.flatMap((chapter) => chapter.paragraphs);
+
+  it('cannot drift from the checked draft or lose a source note (defect class: bio_page_differs_from_draft)', async () => {
+    const file = join('../plans/bio-drafts', DRAFT_FOLDERS[slug] ?? slug, 'draft.md');
+    // A draft ends a line of verse with a backslash and writes a source link as [name](address).
+    const draft = readFileSync(file, 'utf8').replace(/\\$/gm, '');
+    const passages = draft.split(/\n{2,}/).flatMap((block) => {
+      const found = block.match(/^([\s\S]+)\[\^(\d+)\]$/);
+      return found ? [{ n: Number(found[2]), text: found[1] }] : [];
+    });
+    const notes = [...draft.matchAll(/^\[\^(\d+)\]: (.+)$/gm)].map(([, n, note]) => ({
+      n: Number(n),
+      note: note.replace(/\[([^\]]+)\]\(https?:[^)\s]+\)/g, '$1'),
+    }));
+    expect(paragraphs.map(({ n, text }) => ({ n, text: joinPassages(text) }))).toEqual(passages);
+    expect(passages.map(({ n }) => n)).toEqual(passages.map((_, i) => i + 1));
+    expect(notes.map(({ n }) => n)).toEqual(passages.map(({ n }) => n));
+
+    const container = await AstroContainer.create();
+    const window = new Window();
+    try {
+      const doc = window.document;
+      doc.write(await container.renderToString(PersonPage, { props: { story } }));
+      const shown = [...doc.querySelectorAll('article .par')].map((par) => ({
+        text: par.querySelector('p')?.textContent,
+        note: par.querySelector('.fn')?.getAttribute('href'),
+      }));
+      expect(shown).toEqual(
+        passages.map(({ n, text }) => ({ text: text.replaceAll('\n', ''), note: '#e' + n })),
+      );
+      for (const { n, note } of notes) {
+        expect(doc.querySelector('#e' + n + ' span')?.textContent).toBe(n + '. ' + note);
+      }
+      for (const { n, text } of passages) {
+        if (!text.includes('\n')) expect(markdown).toContain(text + ' [' + n + ']');
+      }
+      // A note that points to another note must not lead nowhere.
+      for (const link of doc.querySelectorAll('a[href^="#e"]')) {
+        expect(doc.querySelector(link.getAttribute('href')!), link.outerHTML).not.toBeNull();
+      }
+
+      const prompts = [...doc.querySelectorAll('#practice section')];
+      const questions = prompts.map((prompt) => prompt.querySelector('.coda')?.textContent ?? '');
+      expect(prompts).not.toHaveLength(0);
+      // The part of the draft with the exercises. Each has a heading, or a bold name in a list.
+      const practice = draft.split(/\n(?=## )/).find((part) => part.includes(questions[0])) ?? '';
+      const names = practice.match(/^### /gm) ?? practice.match(/^(?:-|\d+\.) \*\*/gm);
+      expect(prompts).toHaveLength(names?.length ?? 0);
+      for (const [i, prompt] of prompts.entries()) {
+        const question = questions[i];
+        expect(question).toMatch(/\?$/);
+        expect(practice).toContain(question);
+        expect(markdown).toContain(question);
+        // Every quotation a reader compares is listed with its source.
+        const sources = [...prompt.querySelectorAll('.src q')].map((q) => q.textContent);
+        const cards = [...prompt.querySelectorAll('.say')].map((card) =>
+          card.textContent.replace(/^«|»$/g, ''),
+        );
+        if (TRANSLATED_CARDS.has(slug)) expect(sources).toHaveLength(cards.length);
+        else expect(sources).toEqual(expect.arrayContaining(cards));
+      }
+    } finally {
+      await window.happyDOM.abort();
+    }
+  });
+
+  it('leads from stops, years and dictionary words to the right place (defect class: bio_wrong_story_target)', () => {
+    const words = paragraphs.flatMap(({ text }) =>
+      text.flatMap((part) => (typeof part === 'string' ? [] : [part.word])),
+    );
+    expect(new Set(words)).toEqual(new Set(story.glossary.map((_, i) => i)));
+    const template = htmlParseWindow.document.createElement('template');
+    for (const stop of story.stops) {
+      if (stop.pin < 0) continue;
+      template.innerHTML = story.maps[stop.map];
+      const place = template.content.querySelector('[data-place="' + stop.pin + '"] text');
+      expect(place?.textContent).toBe(stop.town);
+    }
+    for (const { paragraph, link } of story.years) {
+      const chapter = story.chapters.find((c) => c.paragraphs.some((p) => p.n === paragraph));
+      // A date that the story does not tell has no link.
+      expect(link).toBe(paragraph === undefined ? undefined : chapter?.title + ' ↗');
+    }
+  });
+
+  it('keeps both sizes of every picture and no other file (defect class: bio_picture_file_wrong)', async () => {
+    const files = ['entry.json'];
+    for (const picture of [story.opening, ...story.pictures]) {
+      for (const scale of [1, 2]) {
+        const file = picture.file + (scale === 2 ? '@2x' : '') + '.webp';
+        files.push(file);
+        expect(await sharp(join(ENTRIES_DIR, slug, file)).metadata(), file).toMatchObject({
+          format: 'webp',
+          width: scale * picture.width,
+          height: scale * picture.height,
+        });
+      }
+    }
+    expect(readdirSync(join(ENTRIES_DIR, slug)).sort()).toEqual(files.sort());
   });
 });
 
@@ -2406,6 +2610,51 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
         ),
       ),
     ).toEqual(new Set(['Киïв', 'U+200B', 'U+200C', 'U+200D', 'U+FEFF', 'U+2060']));
+  });
+
+  it('flags an unexpanded source code and a lone Latin letter between Ukrainian words (defect class: bio_series_source_code_or_lone_latin_letter_synthetic)', () => {
+    const broken = makeCleanSyntheticEntry({
+      witness: ['<p>Запис <b>{PVL:12}</b> про місто, <em>i</em> про людей.</p>'],
+    });
+    expect(
+      detectMixedScriptsAndInvisibleCharacters(broken)
+        .filter(({ detail }) => detail.startsWith('witness'))
+        .map(({ detail }) => detail.split(' | ')[1]),
+    ).toEqual(['{PVL:12}', 'i']);
+  });
+
+  it('rejects a look-alike host, a wrong path, a licence that is not free and a missing link behind a picture (defect class: bio_series_picture_credit_address_synthetic)', () => {
+    const file = 'https://commons.wikimedia.org/wiki/File:Portrait.jpg';
+    const licence = 'https://creativecommons.org/licenses/by-sa/4.0/';
+    const problems = (...hrefs: string[]) => {
+      const entry = makeCleanSyntheticEntry();
+      entry.story.opening.credit = hrefs.map((href) => `<a href="${href}">x</a>`).join(' · ');
+      return detectPictureCreditAddresses(entry).map(({ detail }) => detail);
+    };
+    expect(problems(file, licence)).toEqual([]);
+    for (const wrong of [
+      'https://commons.wikimedia.org.example.net/wiki/File:Portrait.jpg',
+      'https://example.net/?u=https://commons.wikimedia.org/wiki/File:Portrait.jpg',
+      'http://commons.wikimedia.org/wiki/File:Portrait.jpg',
+      'https://commons.wikimedia.org/wiki/Portrait.jpg',
+    ]) {
+      expect(problems(wrong, licence)).toEqual([
+        `portrait | wrong: ${wrong}`,
+        'portrait | no Commons file page',
+      ]);
+    }
+    for (const wrong of [
+      'https://creativecommons.org.example.net/licenses/by-sa/4.0/',
+      'https://example.net/creativecommons.org/licenses/by-sa/4.0/',
+      'https://creativecommons.org/licenses/by-nc/4.0/',
+      'https://creativecommons.org/licenses/by-sa/4.0/evil',
+    ]) {
+      expect(problems(file, wrong)).toEqual([
+        `portrait | wrong: ${wrong}`,
+        'portrait | no free licence',
+      ]);
+    }
+    expect(problems()).toEqual(['portrait | no Commons file page', 'portrait | no free licence']);
   });
 
   it('rejects a missing section and a real item named under the wrong section (defect class: bio_series_missing_section_cross_reference_synthetic)', () => {
