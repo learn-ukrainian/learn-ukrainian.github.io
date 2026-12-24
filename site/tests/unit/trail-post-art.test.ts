@@ -43,7 +43,8 @@ function unsafeParts(svg: string): string[] {
       const css = name === 'style' && !/^(--[\w-]+:[#\w.%-]+(;|$))*$/.test(value);
       if (/^on/i.test(name) || outside || css) found.push(attribute);
     }
-    return '';
+    // A space, so that the pieces around a tag cannot join into a new one.
+    return ' ';
   });
   if (/[<>]/.test(rest)) found.push(rest.trim());
   return found;

@@ -164,8 +164,8 @@ Every period below cites at least one commit that resolves on `main`.
    review below, and repeat it on the corrected revision. Since 2026-12-23 a life that has
    passed it goes public without a further approval.
    - *First publication:* a small pull request sets `published`, adds the `whats_new` note
-     and puts the person into `series.json`. Until then the shared test for hidden lives in
-     `trail-post-bio-series.test.ts` holds the page to every check of the series.
+     and puts the person into `series.json`. The shared test `trail-post-bio-series.test.ts`
+     checks every life, hidden or public, so a new life brings no test file of its own.
    - *Correction of a public life:* its date in `whats_new` and its place in `series.json`
      stay as they are.
 
