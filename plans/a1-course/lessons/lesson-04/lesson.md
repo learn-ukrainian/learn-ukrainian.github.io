@@ -45,10 +45,10 @@ Signs often use capitals. You now know every letter on these five.
 | Letter | Words | After the answer |
 | :---: | --- | --- |
 | **б** | банк · **друг** · хліб · гриб | друг has г, but no б. |
-| **з** | зуб · музе́й · **сіль** · магази́н | Only сіль lacks this letter. It starts with с. |
-| **г** | друг · гриб · магази́н · **банк** | банк begins with б. None of its four letters matches. |
+| **з** | зуб · музе́й · **сіль** · магази́н | сіль has с, but no з. |
+| **г** | друг · гриб · магази́н · **банк** | банк has б, but no г. |
 | **й** | **магази́н** · музе́й · йо́гурт · Андрі́й | In магази́н, и has no curved mark above it. |
-| **я** | Марі́я · я · **Андрі́й** · Ната́ля | Андрі́й starts with а and ends in й. The other three end in the letter on the left. |
+| **я** | Марі́я · я · **Андрі́й** · Ната́ля | Андрі́й has а and й, but no я. |
 | **ь** | день · **син** · сіль · готе́ль | син ends in н, with no letter after it. |
 
 > Heard after each answer: the chosen word
@@ -76,7 +76,7 @@ Signs often use capitals. You now know every letter on these five.
 
 In Ukrainian, “letter” is **лі́тера** ▶ and “sound” is **звук** ▶. The soft sign **Ь** has no sound of its own. It shows that the consonant before it is soft.
 
-In lesson 2 you heard soft consonants before **і**, as in **сік** ▶. In **день** ▶ there’s no vowel after the last consonant, so **ь** tells you it’s soft.
+In lesson 2 you heard soft consonants before **і**, as in **сік** ▶. In **день** ▶ there’s no vowel after the last consonant, so **ь** tells you it’s soft. It does the same between two consonants, as in **О́льга** ▶.
 
 Sometimes a soft consonant is all that distinguishes one word from another.
 
@@ -93,10 +93,10 @@ Sometimes a soft consonant is all that distinguishes one word from another.
 
 | Heard | Choices | After the answer |
 | --- | --- | --- |
-| рись | rice · **a lynx** | рис is rice, with a hard с. · рись is a lynx, with a soft с. |
-| бу́лка | **a bread roll** · a bubble | бу́лка is a roll, with a hard л. · бу́лька is a bubble, with a soft л. |
+| рись | rice · **a lynx** | рис, “rice”, ends in a hard с. · рись, “lynx”, ends in a soft с. |
+| бу́лка | **a bread roll** · a bubble | бу́лка, “bread roll”, has a hard л. · бу́лька, “bubble”, has a soft л. |
 | рис | **rice** · a lynx | рис, “rice”, ends in a hard с. · рись, “lynx”, ends in a soft с. |
-| бу́лька | a bread roll · **a bubble** | In бу́лка, “roll”, the л is hard. · In бу́лька, “bubble”, the л is soft. |
+| бу́лька | a bread roll · **a bubble** | бу́лка, “bread roll”, has a hard л. · бу́лька, “bubble”, has a soft л. |
 
 **Exercise 5. With ь or without?** *Listen to the last consonant. Choose ь if it’s soft or a dash if it’s hard.*
 
@@ -111,7 +111,7 @@ Sometimes a soft consonant is all that distinguishes one word from another.
 
 ## 3. Voiced and voiceless
 
-Many Ukrainian consonants come in pairs, like **Б** and **п**. **Б** is voiced and **п** is voiceless.
+Many Ukrainian consonants come in pairs, like **б** and **п**. **Б** is voiced and **п** is voiceless.
 
 | | | | | |
 | --- | :---: | :---: | :---: | :---: |
@@ -137,9 +137,9 @@ A voiced consonant stays voiced at the end of a word. You can hear it in **хл�
 | Voiced | Voiceless |
 | --- | --- |
 | хліб, “bread”, ends in a voiced б. | суп, “soup”, ends in a voiceless п. |
-| In зуб, “tooth”, the final б is voiced. | In кіт, “cat”, the final т is voiceless. |
-| друг, “friend”, has a voiced г at the end. | рис, “rice”, has a voiceless с at the end. |
-| The last sound in хо́лод, “cold”, is a voiced д. | The last sound in грип, “flu”, is a voiceless п. |
+| зуб, “tooth”, ends in a voiced б. | кіт, “cat”, ends in a voiceless т. |
+| друг, “friend”, ends in a voiced г. | рис, “rice”, ends in a voiceless с. |
+| хо́лод, “cold”, ends in a voiced д. | грип, “flu”, ends in a voiceless п. |
 
 > Heard after each answer: the word
 
@@ -147,11 +147,11 @@ A voiced consonant stays voiced at the end of a word. You can hear it in **хл�
 
 | Heard | Choices | After the answer |
 | --- | --- | --- |
-| коса́ | коза́ · **коса́** | In коза́, “goat”, the middle consonant is voiced. · You heard the voiceless middle consonant in коса́, “braid”. |
-| гриб | **гриб** · грип | гриб, “mushroom”, ends in a voiced consonant. · грип, “flu”, ends in a voiceless consonant. |
-| хо́лод | го́лод · **хо́лод** | го́лод, “hunger”, starts with a voiced consonant. · The first consonant in хо́лод, “cold”, is voiceless. |
-| коза́ | **коза́** · коса́ | You heard the voiced middle consonant in коза́, “goat”. · The middle consonant in коса́, “braid”, is voiceless. |
-| грип | гриб · **грип** | The last consonant in гриб, “mushroom”, is voiced. · The final consonant in грип, “flu”, is voiceless. |
+| коса́ | коза́ · **коса́** | коза́, “goat”, has a voiced з. · коса́, “braid”, has a voiceless с. |
+| гриб | **гриб** · грип | гриб, “mushroom”, ends in a voiced б. · грип, “flu”, ends in a voiceless п. |
+| хо́лод | го́лод · **хо́лод** | го́лод, “hunger”, begins with a voiced г. · хо́лод, “cold”, begins with a voiceless х. |
+| коза́ | **коза́** · коса́ | коза́, “goat”, has a voiced з. · коса́, “braid”, has a voiceless с. |
+| грип | гриб · **грип** | гриб, “mushroom”, ends in a voiced б. · грип, “flu”, ends in a voiceless п. |
 
 ## 4. By hand
 
@@ -167,9 +167,9 @@ Both turns in small **г** are rounded. Sharp corners make it look like an Engli
 
 ### The letter З з
 
-Small **з** begins on the left, just below the middle line. The pen curves up and over to the right, then down to a small notch on the writing line. It dips below the line, loops back up on the left and crosses the writing line towards the next letter.
+Small **з** begins on the left, just below the middle line. The pen curves up and over to the right, then down to a small notch just above the writing line. It dips below the line, loops back up on the left and crosses the writing line towards the next letter.
 
-Capital **З** starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. Both curves open to the left and stay above the writing line.
+Capital **З** starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. The second curve ends on the writing line with a small turn on the left, and from there a stroke leads to the next letter.
 
 Without the loop below the line, small **з** looks like the number 3.
 
@@ -191,9 +191,9 @@ Without the mark, the letter is **и**.
 
 ### The letter Я я
 
-Small **я** takes one continuous stroke. The pen starts on the left with a hook on the writing line. It rises to the right and loops back to the left just below the middle line. From the top right of the loop, the pen comes straight down to the writing line and finishes with the short stroke up.
+Small **я** takes one continuous stroke. The pen starts on the left with a hook on the writing line. It climbs to the right as far as the middle line, goes round to the left and closes a small oval. Back at the middle line, it comes straight down to the writing line and finishes with the short stroke up.
 
-Capital **Я** follows the same path, with the loop just below the top line.
+Capital **Я** follows the same path, with the oval just below the top line.
 
 The hook joins **я** to the letter before it. Without it, **я** looks like the number 9.
 
@@ -358,7 +358,7 @@ Keys: б · з · г · й · я · ь · а · е · и · і · о · у · д
 | --- | --- | --- | --- |
 | Which letter has no sound of its own? | й · **ь** · я | й stands for a consonant sound. · ь marks the preceding consonant as soft. · я stands for one or two sounds. | день |
 | ▶ What is it? | rice · **a lynx** | рис ends in a hard с. · рись ends in a soft с. | рись |
-| ▶ Which word do you hear? | **гриб** · грип | The last consonant is voiced. · грип ends in a voiceless п. | гриб |
+| ▶ Which word do you hear? | **гриб** · грип | гриб ends in a voiced б. · грип ends in a voiceless п. | гриб |
 | What does МАГАЗИН mean on a sign? | a museum · a magazine · **a shop** | A museum is музе́й. · The word looks like “magazine” but means “shop”. · магази́н means “shop”. | магази́н |
 | A friend asks **Як спра́ви?** ▶ How do you reply? | Будь ла́ска! · **До́бре!** · До́брий день! | Будь ла́ска! is “please” or “here you are”. · До́бре! is “fine”. · До́брий день! is a greeting. | до́бре |
 | You’re leaving the shop. What do you say? | Приві́т! ▶ · Як спра́ви? ▶ · **До поба́чення!** ▶ | Приві́т! is a greeting between friends. · Як спра́ви? asks how someone is. · До поба́чення! is a polite goodbye. | До поба́чення! |

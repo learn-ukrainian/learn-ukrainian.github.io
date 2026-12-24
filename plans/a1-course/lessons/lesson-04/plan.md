@@ -55,7 +55,7 @@ Exercise 12 gives the English sentence with each item, because Де сік і х
 ## Words
 
 All words that `words.tsv` gives lesson 4 are in the text, with добре and справа as PR #14267 moves them.
-Back from earlier lessons: це, не, а, там, тут, сік, кіт, син, суп, рис, мама, тато, Дякую!, Будь ласка!, Привіт!, and from lesson 3 де, він, ти, Мене звати … and Як вас звати?
+Back from earlier lessons: Ольга, це, не, а, там, тут, сік, кіт, син, суп, рис, мама, тато, Дякую!, Будь ласка!, Привіт!, and from lesson 3 де, він, ти, Мене звати … and Як вас звати?
 To recognise only, because the letters or the pairs need them: банк, готель, музей, йогурт, сіль, зуб, рис, рись, булка, булька, гриб, грип, коза, коса, голод, холод, подруга, Бувай! (lesson 10 teaches it for use).
 Printed Ukrainian uses only the letters of lessons 1 to 4. The two exceptions are Дякую! (ю) and До побачення! (ч), which the learner hears; the text says so.
 магазин is a shop here; журнал comes in lesson 5. The text doesn’t say that магазин can never be anything else, because ULIF has a second noun.
@@ -104,7 +104,7 @@ Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-conten
 | Letter videos | Anna Ohoiko | YouTube: Б `V1hxBE_JbGg`, З `BhASNxitC1A`, Г `gVnclpSI0DU`, Й `aq0cjB90s3w`, Я `yhSAf41LX8I`, Ь `cJlal8XKBxo` |
 
 “Хліб, будь ласка.” is `22_khlib` and `8_bud_laska`, one after the other. Anna also has друг, подруга and друзі in one file, `2022/05/70_druh_podruha_druzi.mp3`, which the page job can cut.
-The words that return in the sentences (це, не, а, там, тут, мама, тато) have the files of lesson 2.
+The words that return in the sentences (це, не, а, там, тут, мама, тато) have the files of lesson 2, Ольга the file of lesson 1.
 
 ## Drawings
 

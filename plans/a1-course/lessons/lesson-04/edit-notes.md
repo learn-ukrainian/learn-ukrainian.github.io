@@ -79,3 +79,14 @@
 | Приві́т! is for meeting a friend. · Як спра́ви? is a question. · До поба́чення! is a polite goodbye. | Приві́т! is a greeting between friends. · Як спра́ви? asks how someone is. · До поба́чення! is a polite goodbye. | Explains the purpose of each phrase. |
 | The milk jug beside the bread follows a jug from Malyi Rozhyn, and the bag of letters a woven bag from Chernivtsi. | The drawings of the milk jug and the bag of letters are based on a jug from Malyi Rozhyn and a woven bag from Chernivtsi. | Makes the connection between each drawing and its museum object explicit. |
 | The umbrella follows a painted panel by Liubov Davydenko in the Petrykivka Museum. | The design on the umbrella comes from a painted panel by Liubov Davydenko in the Petrykivka Museum. | Identifies what the artist borrowed from the panel. |
+
+## After the edit
+
+| Before | After | Why |
+| --- | --- | --- |
+| Exercises 4, 6, 7 and 15: the same reason in a new wording each time | “ends in a voiced б”, “ends in a voiceless п”, “has a hard л” everywhere | The reader compares sounds, not sentences. |
+| Exercise 1: “Only сіль lacks this letter. It starts with с.” and two like it | “сіль has с, but no з.” and so on | One short pattern for all rows. |
+| **Ь** shown only at the end of a word | One more sentence: between two consonants, as in О́льга | бу́лька, right below, has it in the middle. |
+| Small **з**: the notch on the writing line | just above the writing line | So the copybook writes it. The editor saw the difference. |
+| Small **я** “loops back to the left” | goes round to the left and closes a small oval | The path of the pen can be followed without a picture. |
+| Capital **З**: no word about the next letter | the second curve ends on the writing line, and a stroke leads on from there | The join was missing. |
