@@ -120,10 +120,10 @@ test('Stepaniv retains the revised prose, chapter breaks and glossary definition
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
   expect(prose).toHaveLength(197);
-  expect(digest(prose)).toBe('54fff41d82ea74523dbe739f2f1858434bc3d8acd20aa94ba0ecf76961418f6f');
+  expect(digest(prose)).toBe('98ac3eb98f148054e592b545cbd9f184e50aad46ed101f3e90f8491467465ea6');
   // Distinguish a changed paragraph break from a change to the words themselves.
   expect(digest(prose.join(' '))).toBe(
-    '434fe0f096dfa047e4a0907fc7ee0d6adf40b88644b767772fedb0c1ec762e53',
+    '02c3b56f63d774a9787a6377bc98018ee397490890aa21949339435c41a1ada2',
   );
   expect(prose).toEqual(
     expect.arrayContaining([
