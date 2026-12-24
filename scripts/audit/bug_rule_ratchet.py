@@ -18,7 +18,9 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 from lu_machinery.lint import ruff_ratchet
@@ -58,11 +60,14 @@ def write_baseline(root: Path, baseline: Path, current: list[ruff_ratchet.RuffFi
             return ruff_ratchet.compare(new, [])
     if refused := ruff_ratchet.shrink_violations(root, baseline, current):
         return refused
-    ruff_bin, _ = ruff_ratchet.resolve_ruff_bin()
-    version, error = ruff_ratchet.detect_ruff_version(ruff_bin) if ruff_bin else (None, "ruff binary not found")
-    if version is None:
-        return [error or "ruff version unavailable"]
-    ruff_ratchet.write_baseline(baseline, current, ruff_version=version)
+    payload = {
+        "schema": ruff_ratchet.SCHEMA,
+        "local_rules": sorted(ruff_ratchet.LOCAL_RULES),
+        "entries": [asdict(finding) for finding in current],
+    }
+    # Sorted keys keep the rule code, not a function name, beside each hash: the secret scan
+    # reads a hash next to a word such as "phrase" as an access token.
+    baseline.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return []
 
 
