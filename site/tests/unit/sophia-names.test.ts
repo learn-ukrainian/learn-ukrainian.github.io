@@ -47,6 +47,7 @@ test('defect class: a name in another case form is not found', () => {
     ['Василь', 'Приклад Василеві'], ['Микола', 'Приклад Миколі'], ['Йоан', 'Приклад Йоанна'], ['Єва', 'Приклад Єви'],
     ['Ольга', 'Приклад Ользі'], ['Лука', 'Приклад Луці'], ['Володимир', 'Приклад на Володимирі'], ['Данило', 'Приклад на Данилі'],
     ['Любов', 'приклад Любові'], ['Любов', 'Приклад з Любов’ю'], ['Тиміш', 'Приклад Тимошеві'], ['Лев', 'Приклад Льва'],
+    ['Данило', 'На Данилі'], ['Гриша', 'Приклад із Гришею'],
   ]) {
     expect(finds(name, text), `${name}: ${text}`).toBe(true);
   }
@@ -59,7 +60,7 @@ test('defect class: a surname, a longer name or another name is shown as the vis
   }
   expect(finds('Віра', 'Приклад Вори')).toBe(false);
   expect([finds('Марко', 'Марк 12.'), finds('Марко', 'Марко 12 травня')]).toEqual([false, true]);
-  expect([finds('Марія', 'Приклад Маріа'), finds('Стефан', 'Федір Стефані')]).toEqual([false, false]);
+  expect([finds('Марія', 'Приклад Маріа'), finds('Стефан', 'Федір Стефані'), finds('Лука', 'Федір Луца')]).toEqual([false, false, false]);
   expect(finds('Миколай', 'Приклад Микола')).toBe(false);
   expect(finds('Микола', 'Приклад Миколай')).toBe(false);
 });
@@ -67,6 +68,8 @@ test('defect class: a surname, a longer name or another name is shown as the vis
 test('defect class: a man in the genitive case is shown to a visitor with a woman’s name', () => {
   expect(pick([made('Приклад для Богдана')], 'Богдана')).toEqual({ found: [], unclear: true });
   expect(pick([made('Приклад раба Божого {приклад} Зеника')], 'Зеника')).toEqual({ found: [], unclear: true });
+  expect(pick([made('Приклад рабу Іванку')], 'Іванка')).toEqual({ found: [], unclear: true });
+  expect(finds('Іванка', 'Приклад про Іванку й Іванкою')).toBe(true);
   expect(finds('Олена', 'Приклад раба свого Богдана, Олена')).toBe(true);
   // A form that only a woman's name has stays, beside one that may be a man's.
   const both = pick([made('Приклад для Богдана'), made('Приклад із Богданою')], 'Богдана');

@@ -180,7 +180,10 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
   }
   function remember(who: string, answer: Answer) {
     kept.set(who, answer);
-    try { sessionStorage.setItem(KEY + who, JSON.stringify(answer)); } catch { /* No room or no storage: this visit still remembers. */ }
+    try { sessionStorage.setItem(KEY + who, JSON.stringify(answer)); } catch {
+      // No room or no storage: the entry in the tab's history keeps the answer through a reload.
+      try { history.replaceState({ name: who, answer }, ''); } catch { /* Then this page alone remembers. */ }
+    }
   }
 
   /** One request after another: the portal is not ours. */
@@ -302,11 +305,13 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
   /** A shared link or the Back button fills in the name. It asks the portal nothing. */
   function restore() {
     let typed = '';
+    const saved = history.state as { name: string; answer?: Answer } | null;
+    if (saved?.answer) kept.set(saved.name, saved.answer);
     try { typed = decodeURIComponent(location.hash.slice(1)); } catch { /* A damaged link shows the empty page. */ }
     if (typed === 'main' || typed === 'top') {
       // The skip link keeps what the page shows, and Back to it brings that name again.
-      if (!history.state) return history.replaceState({ name }, '');
-      typed = (history.state as { name: string }).name;
+      if (!saved) return history.replaceState({ name }, '');
+      typed = saved.name;
     }
     request.abort();
     request = new AbortController();
