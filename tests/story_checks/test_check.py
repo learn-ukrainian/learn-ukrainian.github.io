@@ -14,9 +14,16 @@ from scripts.story_checks import __main__ as command
 VESUM = {
     *["князь", "їхав", "до", "міста", "Київ", "литовський", "польський", "він", "сказав", "замок", "алфавіт", "козак"]
 }
-ULIF = {"замок": ["за́мок", "замо́к"], "алфавіт": ["алфа́ві́т"], "козак": ["коза́к"], "теліг": ["телі́г"]}
-ULIF_RECORDS = {"порадня": ["пора́дня"], "черкеси": ["Черкеси́"], "очерет": ["очерет"]}
+ULIF = {
+    "замок": ["за́мок", "замо́к"],
+    "алфавіт": ["алфа́ві́т"],
+    "козак": ["коза́к"],
+    "теліг": ["телі́г"],
+    "волока": ["во́лока"],
+}
+ULIF_RECORDS = {"порадня": ["пора́дня"], "черкеси": ["Черкеси́"], "очерет": ["очерет"], "волока": ["воло́ка"]}
 GUESSED = {"порадня": "пора́дня", "черкеси": "черке́си", "їхвав": "ї́хвав"}  # from a list that is not ULIF
+SHARED = {"бояри": "боя́ри"}  # ULIF and the other list agree, and the server names the other one
 ULIF_TABLES = {"порадню": "пора́дня"}
 MARKED_WRONG = {"заключний", "бразільський"}
 
@@ -36,21 +43,34 @@ def server(tool: str, arguments: dict) -> str:
             {
                 "input": w,
                 "readings": [{"stressed_form": s, "source": "ulif"} for s in ULIF.get(w, [])]
-                + [{"stressed_form": s, "source": "trie"} for s in [GUESSED.get(w)] if s],
+                + [{"stressed_form": s, "source": "trie"} for s in [GUESSED.get(w)] if s]
+                + [
+                    {
+                        "stressed_form": s,
+                        "source": "trie",
+                        "supporting_readings": [{"stressed_form": s, "source": source} for source in ("ulif", "trie")],
+                    }
+                    for s in [SHARED.get(w)]
+                    if s
+                ],
             }
             for w in arguments["words"]
         ]
-        return json.dumps({"words": rows})
+        return json.dumps({"source": {"ulif": {"build": {"state": "complete"}}}, "words": rows})
     if tool == "query_ulif":
         word = arguments["word"]
         entry = f" '{word}' is an inflected form of: {ULIF_TABLES[word]} (entry 1)." if word in ULIF_TABLES else ""
         return f"No ULIF entry found for: '{word}'. Authoritative miss.{entry}"
     if tool == "query_ulif_records":
         records = [
-            {"word": w, "entries": [{"canonical_headword": s, "forms": []} for s in ULIF_RECORDS.get(w, [])]}
+            {
+                "word": w,
+                "status": "ok" if w in ULIF_RECORDS else "not_found",
+                "entries": [{"canonical_headword": s, "forms": []} for s in ULIF_RECORDS.get(w, [])],
+            }
             for w in arguments["words"]
         ]
-        return json.dumps({"records": records})
+        return json.dumps({"local_copy": {"complete": True}, "records": records})
     return json.dumps({"problems": []})
 
 
@@ -147,6 +167,9 @@ def test_word_that_no_dictionary_has_fails(
         ("порадня́", False),  # only the entry in ULIF has it
         ("черке́си", True),  # ULIF has only a name that is spelt like it
         ("очере́т", True),  # ULIF prints it without a mark
+        ("боя́ри", True),
+        ("бояри́", False),  # the ULIF reading stands below one of another list
+        ("воло́ка", True),  # the server gives only «во́лока», a form of another word
     ],
 )
 def test_stress_of_a_card(card: str, right: bool, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -161,6 +184,30 @@ def test_misspelt_word_on_a_card_fails(
 ) -> None:
     """Defect class: a card teaches a word that no dictionary has, with or without a stress mark."""
     assert f"glossary 1.word: no dictionary has “{word}”" in check(tmp_path, life(card=card), capsys)
+
+
+@pytest.mark.parametrize(
+    ("tool", "answer"),
+    [
+        ("verify_words", "VESUM database not found."),
+        ("inspect_words", "VESUM database not found."),
+        ("verify_stresses", {"source": {"ulif": {"build": {"state": "running"}}}, "words": []}),
+        ("verify_stresses", {"status": "error"}),
+        (
+            "query_ulif_records",
+            {"local_copy": {"complete": False}, "records": [{"word": "їхва", "status": "unavailable", "entries": []}]},
+        ),
+        ("query_ulif", "Sources database not found."),
+        ("query_ulif", "ULIF local copy cannot decide 'їхва'. Treat as unknown, not a negative."),
+    ],
+)
+def test_dictionary_that_cannot_look_leaves_no_receipt(tool: str, answer: dict | str, tmp_path: Path) -> None:
+    """Defect class: an outage is written down as “the dictionary does not have this word”."""
+    write(tmp_path, life("Князь їхва."))
+    said = answer if isinstance(answer, str) else json.dumps(answer)
+    with patch.object(command.Sources, "call", lambda _, name, asked: said if name == tool else server(name, asked)):
+        assert command.main(["bio/test", "--receipts"], tmp_path) == 2
+    assert not (tmp_path / command.RECEIPTS / "bio/test.json").exists()
 
 
 def test_half_written_receipt_is_renewed(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

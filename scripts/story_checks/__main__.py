@@ -61,8 +61,8 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
                 receipt = ask_dictionaries(page, ask)
                 for doubt in doubts(page, receipt, accepted, ask):
                     print(f"look at: {doubt}")
-            except (LookupUnavailable, ValueError) as error:
-                print(f"story_checks: {page.name}: {error}", file=sys.stderr)
+            except (LookupUnavailable, ValueError, KeyError, TypeError) as error:  # also an answer of another shape
+                print(f"story_checks: {page.name}: {error!r}", file=sys.stderr)
                 return 2
             path.parent.mkdir(parents=True, exist_ok=True)
             text = json.dumps(receipt, ensure_ascii=False, indent=1)
