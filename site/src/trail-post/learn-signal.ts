@@ -46,11 +46,13 @@ export function initLearnSignal() {
       }));
     });
   if (!lines.length) return;
-  const unread = (part: typeof lines) => Math.round(part.reduce((sum, { left }) => sum + left, 0));
+  const unread = (part: typeof lines) =>
+    Number(part.reduce((sum, { left }) => sum + left, 0).toFixed(3));
   const total = unread(lines);
   // Whoever reads the beginning and jumps to the last line has not read to the end.
-  const ending = lines.slice(Math.floor(lines.length * 0.75));
-  const enough = unread(ending) / 5;
+  // The last quarter of the words, not of the lines: a short paragraph is a short line.
+  const ending = lines.filter((_, i) => unread(lines.slice(i + 1)) < total / 4);
+  const enough = total / 4 / 5;
 
   // Each second gives the reader a few words of the text on the screen, from the top down.
   // An open page that nobody scrolls therefore never gets past its first screen.
@@ -58,14 +60,23 @@ export function initLearnSignal() {
     if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return;
     const mast = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     // A page zoomed with two fingers shows less than the window holds.
-    const view = window.visualViewport ?? { offsetTop: 0, height: innerHeight };
+    const view = window.visualViewport ?? {
+      offsetTop: 0,
+      offsetLeft: 0,
+      height: innerHeight,
+      width: innerWidth,
+    };
     const from = Math.max(mast, view.offsetTop);
     const to = view.offsetTop + view.height + 1;
     let budget = WORDS_PER_SECOND;
     for (const line of lines) {
       if (!line.left) continue;
-      const { top, height } = line.element.getBoundingClientRect();
+      const { top, height, left, width } = line.element.getBoundingClientRect();
       if (!height || top + height * line.from < from || top + height * line.to > to) continue;
+      // Moved aside to a picture or the map: the text must keep half its width or half the glass.
+      const across =
+        Math.min(left + width, view.offsetLeft + view.width) - Math.max(left, view.offsetLeft);
+      if (across < Math.min(width, view.width) / 2) continue;
       const read = Math.min(budget, line.left);
       line.left -= read;
       budget -= read;

@@ -86,12 +86,44 @@ test('only the lines on the screen count, not the ones above it', () => {
 
 test('a page zoomed with two fingers counts only what the glass shows', () => {
   open();
-  vi.stubGlobal('visualViewport', { offsetTop: (SCREEN * 5) / 6, height: SCREEN / 6 });
+  const glass = { offsetTop: (SCREEN * 5) / 6, offsetLeft: 0, height: SCREEN / 6, width: 300 };
+  vi.stubGlobal('visualViewport', glass);
   for (let i = 0; i < 4; i++) {
     scroll = i * SCREEN;
     read(11);
   }
   expect(sent).toEqual([]);
+});
+
+test('text moved off the side of a zoomed page is not being read, half a line is', () => {
+  open();
+  const glass = { offsetTop: 0, offsetLeft: 290, height: SCREEN, width: 150 };
+  vi.stubGlobal('visualViewport', glass);
+  for (scroll = 0; scroll < 4 * SCREEN; scroll += SCREEN) read(11);
+  expect(sent).toEqual([]);
+  glass.offsetLeft = 150;
+  for (scroll = 0; scroll < 4 * SCREEN; scroll += SCREEN) read(11);
+  expect(sent).toEqual(['half:/bio/test', 'end:/bio/test']);
+});
+
+test('the last quarter is a quarter of the words, also when the last paragraphs are short', () => {
+  const words = [60, ...Array(20).fill(1)];
+  document.body.innerHTML = `<section class="chapter"><div class="par">${words
+    .map((count) => `<p>${'слово '.repeat(count)}</p>`)
+    .join('')}</div></section>`;
+  document.querySelectorAll('.par p').forEach((p, i) => {
+    const top = i ? SCREEN + (i - 1) * 30 : 0;
+    p.getBoundingClientRect = () => new DOMRect(0, top - scroll, 300, i ? 30 : SCREEN);
+  });
+  initLearnSignal();
+  read(11);
+  // The last seven of 80 words: a quarter of the lines, but not of the words.
+  scroll = SCREEN + 13 * 30;
+  read(30);
+  expect(sent).toEqual(['half:/bio/test']);
+  scroll = SCREEN;
+  read(5);
+  expect(sent).toEqual(['half:/bio/test', 'end:/bio/test']);
 });
 
 test('the first half and a jump to the last line are not the whole story', () => {
@@ -186,6 +218,17 @@ test('a missing or failing counter leaves the page alone, and other pages send n
   initLearnSignal();
   click('#on');
   expect(sent).toEqual([]);
+});
+
+test('an old bookmark that switched the counter off never switches it on again', () => {
+  vi.stubGlobal('alert', () => {});
+  history.replaceState(null, '', '/#toggle-goatcounter');
+  window.goatcounter = { no_onload: true };
+  for (let opened = 0; opened < 2; opened++) {
+    new Function(readFileSync('public/count.js', 'utf8'))();
+    expect(localStorage.getItem('skipgc')).toBe('t');
+  }
+  localStorage.removeItem('skipgc');
 });
 
 test('the counter never sends a typed word and leaves out our own machines', () => {

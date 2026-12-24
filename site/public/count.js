@@ -5,8 +5,9 @@
 // astro.config.mjs and points at learn-ukrainian.goatcounter.com.
 // To refresh: curl -fsSL https://gc.zgo.at/count.js and re-vendor this file.
 // Then repeat our changes, marked "LU": the part of an address after "?" can hold a
-// word that a learner searched for, so it never leaves the browser; and the IPv6
-// address of the own machine is a local visit too.
+// word that a learner searched for, so it never leaves the browser; the IPv6
+// address of the own machine is a local visit too; and #toggle-goatcounter only
+// switches the counter off, so that an old bookmark never undoes a reader's choice.
 
 // GoatCounter: https://www.goatcounter.com
 // This file is released under the ISC license: https://opensource.org/licenses/ISC
@@ -245,15 +246,9 @@
 	}
 
 	// Make it easy to skip your own views.
-	if (location.hash === '#toggle-goatcounter') {
-		if (localStorage.getItem('skipgc') === 't') {
-			localStorage.removeItem('skipgc', 't')
-			alert('GoatCounter tracking is now ENABLED in this browser.')
-		}
-		else {
-			localStorage.setItem('skipgc', 't')
-			alert('GoatCounter tracking is now DISABLED in this browser until ' + location + ' is loaded again.')
-		}
+	if (location.hash === '#toggle-goatcounter') {  // LU: off only; the box at /privacy/ switches it on again.
+		localStorage.setItem('skipgc', 't')
+		alert('GoatCounter tracking is now DISABLED in this browser. Change it at /privacy/.')
 	}
 
 	if (!goatcounter.no_onload)
