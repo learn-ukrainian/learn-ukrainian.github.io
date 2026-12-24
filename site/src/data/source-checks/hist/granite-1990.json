@@ -1,0 +1,133 @@
+{
+  "page": "hist/granite-1990",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 560,
+      "of": 560,
+      "text": "0edd1d18",
+      "faults": [],
+      "statements": 220,
+      "named": {
+        "wrong": 2,
+        "stronger": 4,
+        "reference": 6,
+        "uncheckable": 22
+      },
+      "settled_in": "#14398"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 29,
+      "of": 568,
+      "text": "592fc6e6",
+      "faults": [
+        {
+          "words": "b0021327",
+          "kind": "uncheckable",
+          "said": "Розкладачки — розповідь Олеся Донія, «Сіль» ⟨https://web.archive.org/web/2014/http://soli.com.ua/2013/10/14/oles-donij-revolyutsiyu-zadumaly-v-hurtozhytku-fi…",
+          "why": "Не вдалося відкрити ні архівну копію на web.archive.org (Tunnel connection failed: 403 Forbidden), ні оригінальну адресу на soli.com.ua (HTTP 403 Forbidden).",
+          "settled": "kept: the checker could not open the interview; opened since: three people knew, the others were told five minutes before"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 568,
+      "text": "592fc6e6",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 64,
+      "of": 568,
+      "text": "check5",
+      "faults": [
+        {
+          "words": "b0021327",
+          "kind": "uncheckable",
+          "said": "Розкладачки — розповідь Олеся Донія, «Сіль» ⟨https://web.archive.org/web/2014/http://soli.com.ua/2013/10/14/oles-donij-revolyutsiyu-zadumaly-v-hurtozhytku-fi…",
+          "why": "Посилання веде на soli.com.ua через web.archive.org; прямий сайт soli.com.ua повертає HTTP 403, а web.archive.org блокується проксі (HTTP 403).",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Donii tells it"
+        },
+        {
+          "words": "0940d18a",
+          "kind": "uncheckable",
+          "said": "Закон про альтернативну службу, 12 грудня 1991 року ⟨https://zakon.rada.gov.ua/laws/show/1975-12#Text⟩.",
+          "why": "Посилання на zakon.rada.gov.ua/laws/show/1975-12 блокується CloudFront/AWS WAF антибот-перевіркою (HTTP 202 x-amzn-waf-action: challenge), яку не можна обходити; відкрити текст закону напряму не вдалося.",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: the law has this date"
+        },
+        {
+          "words": "5ebafdac",
+          "kind": "uncheckable",
+          "said": "Розповідь про шухлядку, «Еспресо.Захід» ⟨https://zahid.espreso.tv/kultura-portal-mareka-na-lichakivskomu-tsvintari-u-lvovi-vidkrili-pamyatnik-markiyanu-ivash…",
+          "why": "Сайт zahid.espreso.tv повертає HTTP 403 Forbidden; у відкритій статті Суспільне Львів про шухлядку в пам’ятнику не згадано.",
+          "settled": "kept: the site was closed to the checker; the first whole reading had compared it"
+        },
+        {
+          "words": "27aed4e8",
+          "kind": "reference",
+          "said": "Події в Україні — за примітками 1, 3, 5, 18, 19, 20, 23, 24, 25, 26, 31, 34, 37, 38.",
+          "why": "У списку приміток пропущено примітку 6 (установлення наметів увечері 2 жовтня: «Увечері намети») та примітку 32 (завершення голодування 17 жовтня: «Голодування закінчено»), тоді як примітка 25 (про гучномовці й міністра зв’язку) не відповідає жодному рядку стрічки часу.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 568,
+      "text": "check7",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "when": "33f2bd58",
+    "place": "d7e4cb7b",
+    "title": "8ef9d850",
+    "period": "097955f8",
+    "cover": "96f772a8 685bf36e 3d578036 5f40289e 8e28ba61 687ee316 0d9d02d0 61a57df4 f59cf0db",
+    "nav": "1a28b8a8 b6ac9205 96951c44 55551a45 adab11ce",
+    "sections 1": "62431300 86f23feb facc000f 91d29bac c92f9148 f9d6dabd 6c30d9d6 807e745d 5c3e497a 56d90637 42bce121 96389a88 374ec3fe decd8e40 e944290e a9a217bf",
+    "sections 2": "f04f0ae8 efba307f da7e2677 a6357258 21276504 6d279090 42b8b882 7404bbc0 7e6909f2 46617744 63148af7 8325a33d 5b274d08 bcabbe2b 8cdb1c18 e8557e0f 941dbffd c5ab3b9a 528cb3eb 8fbcfb6b d5f33d5f 884519bd 537db869 eb30436d 5a4255fb 4f802237 e3732d9f 2fc014a1 96c064d5 4ef6791d d54671e4 2103e747 7e19c866 f0577056 19fc3856 ccac6c70 39fc3382 26f52342 d6fe9ec5 4f094c6e cc989bec f916f73c 320612c1 a7f19125 bfa4d643 14b7c058 88a435db 6fb65969 dc6e51b3 52a43ebc 2354aef4 f2e31ecc 16888a1d d1218399",
+    "sections 3": "0f06fa4b 10418b64 433c6844 f36cac69 15b1cb6d 6022f38d 8320c6d8 ebecff4f c969aa25 561ee5c9 8887aca4 fbc6aa5d bf524a40 5008792e 1578c955 9e72fe27 44612348 9abe27aa 629f9463 79040739 43114005 d7408638 b3ff2355 3efacf8c c884143c c8ea0e20 c4fbb0ac 16cd6b57 72479714 d26a99b7 92e7e127 3696761c 546c7e09 c164afea 8b50e64f 468e9786 7be8af0b 6b69017a 4fc13073 7961f266 10d7c5e5 552c76ae 35987b1f 28f806e2 fd51d8ee 35167247 f8cde70c b34569d4 2d9ff77c 2ba8fd28 0f987f06 66abc6eb 06153815 93c4b3cb d4e9847d",
+    "sections 4": "00615d83 02f8cab7 29c65d96 8dd69a09 f68c0165 da0f404c 85723e9a f556a783 051af455 7e6da31d 169bac63 b2798711 cc4b3752 18bc4aec 54ec2f34 dcadd295 f0287966 11b53b43 855b7438 527ee1fc aeb0c82c f97df355 7408f043 74d45d57 2a7a5885 9fd95963 1c0dc02d 246eff49 c6a0eb69 f2b18404 98cc620b 2894adeb",
+    "sections 5": "14e0e1c1 43a6899e bca2c83f 245f3b1a 5eb178c0 57c8c623 811d12d5 2e1968ab 94d106bd 88916782 ff7f1d01 53006d09 614fe411 4b6a956b a68c628d bf92f66b d95fc2ec ca4a5f24 c08eb640 7bfca5a6 0a71ded5",
+    "sections 6": "9264e89c d566f919 f7a54b75 1ef2b737 cb879edd 97c12276 5097ce64 1695ff24 08124754 a17acfe8 7502c2b5 3c8a72fd 4913b721 63e92d77 3d82d329 b49e304f e149c50d 274c942f 17a030e1 cc1dffd5 daef7cee d0052ac1",
+    "sections 7": "b15e9bac 97b6e6ff b700d30c 6e36221b 9d33090e bb512819 54c4798e 58b5235d fef9babe e76289e0 1b3bc08e b2203f6b 24243637 a9168491 3fcdd12f 270897d7 9d53b9a1 c6ab1a98 967f7b1d 3c43b69e 002baad6 a5d91212 6e816a90 30aab5fd 636d1fcc 3a5f3aa6 bd00a820 bdd2b63a 6fd72d6a 2d12e0ec d5410e08 5756525f afd59204 11a6625d 544eee53 767038f6 f2da3cc9 84a371a7 e94ccd27 e9619ab5 813d8f3d ae1c9c8f 4d4936ca 17d649ca 6505f7ab fde141b0 18871f4f f8bf1c06 14d47980 b6f02e82 0a7c26c8 77362c9f 19d9b33f fe78df50 44ae731a dd9b1985 994dc3cf 3bb53110 2b4b6047 c9194611 e289bc90 ae01eb60 d0c006d4 a4e5823f 09ab1386 4f723401 e6dbd746 822e98cb 0f1ad611",
+    "sections 8": "36710abf a2dee08a c4d1ea56 56ff66a6 4fc24813 8ff24402 1f5d428c fb3905e6 a3ce64a1 63566866 97290345 0e54e252 32a377b7 6ce4775f deebc8f2 a9c54961",
+    "sections 9": "6fd83cf9 27532a94 65305770 b041495c 7ce7dc6d 4475207f 9e029321 449552c5 3fd17b83 e7bd0b4e 078b7409 d6b6ef19 caa879e7 68643f7d eec186dd 11c612b4 e6b6b2f7 9f76f951 8fe2ece4 e7d3ecc6 80eb724a 9990bad1 aa1e8854 82eb73eb fea85278 f6f9737b 838798db",
+    "sections 10": "9821aac4 15a6958e da721c94 43744397 9e06cd44 60692ac5 fcc07374 132b9244 d278d7ef ecf133fa 59659c02 01bb1b10 c56c6e17 fa8b3bb4 f7362ead dcc57ef5 47a10f75 1cfce4e7 8b498ac1 f0977da5 5d725523 08fce178 37c68651 92d07357 546c143e df33e9bb 4957fc17 5c3638ca",
+    "sections 11": "3cc1c9a7 145828f2 322816ed c9aa02f7 c43db219 480a5d92 759b632a 5767507a 32fdc831 0e4682ae 2ec17995 89574942 464bca19 1226b400 253194e2 a74028d5 fe522238 dd3b61ae f0beaf31 838d466f 962f93ba fa04ee00 8348314f cec5db19 cc685c44 fa796b01 874becf1 0169e6d0 9d3be840 7bb80d8f 79bffc36 bb49c971 0802964a d48bb02e 2609a35d 5b0a3c00 2329e231 f7320b3c 8dfe1686 fb2b53c9",
+    "sections 12": "d8b16d85 62125122 43809cbd 62877741 0f7c4b8f badc9e23 51cf5ddc c9cae1e5 1f0cf34f a5b9a741 bc57f13c ab9abd7c a82a1451 17aaa76e 9f23aa92 f199a67e db5c19ce 551d8386 a61ce7a6 0b36bdba 4a6f91b1 c140f479 a339efcc 965e7751 34885fb9 929a7e53 d4aeb47c d5737600 18998530 584cbcf0 d281f574 d6bc086b 7f7dfd66 055491b9 391d079c 0dc58892 3e4b4d64 ca1d7557 a1b53101",
+    "sections 13": "fd8d14e3 e0d9f489 24ae7fbb bc6f2404 4db2d1cb 2e7b1b73 5a8357ac 5c243d02 3bb5f032 aa268f28 a353967d dd9449f3 ed820183 4e562242 3e8fc422 287e5def 8f154ff7 aa34f796 e2c91a24 c043198e fdaaef11 e9e0304a 7ad1c8d3 415f4d5a 3a2e8cbe ab84523b 10a69588",
+    "sections 14": "6eb5c86e 62eeae05 e377d079 fa59a88a 5bb10f87 2cc83ac3 e1550fec 38543c37 113f88f6 ba1d2d78 480841c5 8b499b45 6e828af6 b07d014a 39ccf812 026dc333 999eacb7 e0415f8d",
+    "sections 15": "4837ac12 df2f284b 2c7af1cb 9652e498 a2ab300f 34a6f64b e44e2882 0ea183c6 e140060f bde3c6cb caf1f264 bbf314d2 8335f921 bfe8a903 758e5dd1 27780aba 6f5538be 0601441a 147bbf82",
+    "sections 16": "05e2fb8e 80d7b619 0e3db8ff f807aa58 d51b4369 e9cc3567 79ef6cfd 1399f526 c05f6ab6 b26c9b11 be8a3210 fb86516b 150442d9 9ce55c1e 0c1a0a46 488afb44 f8e4f0c5 6f72554d 0272c996 73a6e317 6316d8c5 ab0f2a6f 733cf2a6 e25b1076 144d2d14 e7ef150d 24d4c03d deaed7b3 aee8aac9 8061b80d c8c31570 0dadfd12",
+    "sections 17": "1f76568f 18f5db68 e9e2dce6 7fb1da91 5e07af14 3142aca3 daa1cec9 42ab5f9a 2d807764 5061ffe6 2daf06e7 0987a554 021fc03e b6c39f83 2f3a4483 a522b65b",
+    "sections 18": "975548f6 020c1d1d e403e417 9b0eee96 053c19e0 3511a998 4d34ad94 99675c53 284b0b75 2659cf9e d5b042a3 1cbd5330",
+    "whats_new": "dcec6c42 c95b85ad 98bfdc9c a12803d9 df910841 4a0cd59b bb4c60ea"
+  }
+}

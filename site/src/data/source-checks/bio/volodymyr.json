@@ -1,0 +1,164 @@
+{
+  "page": "bio/volodymyr",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1119,
+      "of": 1119,
+      "text": "8fa7f531",
+      "faults": [],
+      "statements": 1102,
+      "named": {
+        "wrong": 8,
+        "stronger": 36,
+        "reference": 5,
+        "uncheckable": 3
+      },
+      "settled_in": "#14392"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 49,
+      "of": 1118,
+      "text": "edee9985",
+      "faults": [
+        {
+          "words": "76dff2eb",
+          "kind": "wrong",
+          "said": "Ричка припускає, що в Корсуні князь тільки почав готуватися до хрещення, а охрестився в Києві або дорогою додому.",
+          "why": "Ричка не пише, що Володимир охрестився в Києві або дорогою додому: він припускає, що в Києві або по дорозі додому князь набув статусу «неохрещеного християнина» (завершивши перше оглашення), а вже в Києві прийняв друге оглашення й завершив його.",
+          "settled": "corrected"
+        },
+        {
+          "words": "482a202a",
+          "kind": "reference",
+          "said": "За легендою, коли печеніги облягли Білгород, мешканці обдурили їх, показавши їм колодязі з бовтанкою, з якої варять кисіль, і ситою — розведеним у воді медом.",
+          "why": "У тексті примітки до абзацу 56 вказано лише с. 73, але облога Білгорода, «бовтанка, з якої варять кисіль», розведення меду водою та показ обох колодязів містяться на с. 71–72 (на с. 73 подано лише куштування і цитату печенігів).",
+          "settled": "kept: the sentence is right; the note now names pp. 71–73"
+        },
+        {
+          "words": "4fcd0d68",
+          "kind": "uncheckable",
+          "said": "Але княжив він у Києві, а Москву літопис уперше згадує аж під 1147 роком.",
+          "why": "У примітці 79 і в списку джерел сторінки не названо жодного джерела про першу літописну згадку Москви під 1147 роком: перевірено «Радіо Свобода» (там сказано лише «в часи правління великого київського князя Москви ще не існувало»), ЕІУ (Вечерський, 2025) та статтю Рички (с. 70–72; на с. 66 згадано 1147 рік лише для київського собору), а посилання на «Літопис руський» на сторінці охоплюють лише с. 40–41 і 44–76 (до 1015 року).",
+          "settled": "kept: the sentence is right; the note now names the chronicle under 1147, Makhnovets p. 208"
+        },
+        {
+          "words": "f71c80e3",
+          "kind": "wrong",
+          "said": "Ричка припускає, що почали в Корсуні, а закінчили в Києві або дорогою додому.",
+          "why": "Ричка не пише, що хрещення закінчили в Києві або дорогою додому: за його гіпотезою, у Києві або по дорозі додому Володимир лише набув статусу «неохрещеного християнина» (завершення першого оглашення), а друге оглашення й його закінчення відбулися в Києві.",
+          "settled": "corrected"
+        },
+        {
+          "words": "f8747d45",
+          "kind": "stronger",
+          "said": "Мозаїка Десятинної церкви, сучасна реконструкціяRasal Hague, 2019, фрагмент ⟨https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B7%D0%B0%D1%97%D0%BA%D0%…",
+          "why": "На сторінці джерела у Wikimedia Commons світлину описано лише як «Мозаїка підлоги Десятинної церкви, Київ, Володимирська вул., 2»; там ніде не сказано, що це «сучасна реконструкція».",
+          "settled": "corrected"
+        },
+        {
+          "words": "7cadcd53",
+          "kind": "stronger",
+          "said": "Мозаїка Десятинної церкви, сучасна реконструкція ⟨https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B7%D0%B0%D1%97%D0%BA%D0%B0_%D0%94%D0%B5%D1%81%D1%8F…",
+          "why": "На сторінці джерела у Wikimedia Commons світлину описано лише як «Мозаїка підлоги Десятинної церкви, Київ, Володимирська вул., 2»; там ніде не сказано, що це «сучасна реконструкція».",
+          "settled": "corrected"
+        },
+        {
+          "words": "4e321d6b",
+          "kind": "stronger",
+          "said": "У двох давніх творах Володимир під Корсунем дає Богові обіцянку.",
+          "why": "У «Пам’яті і похвалі» Якова Мніха Володимир молиться й дає обіцянку, коли «Зажадав йти й на грецький град Корсунь», а не «під Корсунем».",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 9,
+      "of": 1120,
+      "text": "19589a23",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 12,
+      "of": 1120,
+      "text": "check3",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 78,
+      "of": 1120,
+      "text": "check4",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 15,
+      "of": 1120,
+      "text": "check7",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "396d60e0 c20b2d3e 51f09404 c511ff24 b8155fea",
+    "title": "f5e43949",
+    "role": "96ebf3fc",
+    "period": "13411d54",
+    "opening": "e1553841 ae8bb6cf ebb2c12e 9546f436",
+    "chapters 1": "9216705c d79f6653 a00ee2d4 d681e744 b94b16f4 bb26d4ff af8bf6c7 d8a85d49 86906a6a 9d359027 93068dfd a525cf9b f3813fee 05b45c3b f781e04b a83cb463 f429d7a7 7642481d c2aa5e9a d9f6753b fc208366 85fee066 02e4c97b 8cfcda38 36c8d673 f349c93c bea2c77c",
+    "chapters 2": "a4e10ba1 44dfa071 d3eb8ec6 065dce20 526d337a f20a5a04 96cd397d aab09ddb a4bbe4dc 3ce2ad10 01d1c674 e5fe1852 74a12825 95e841d8 32ff690c f913a19e a895dfcb d4ede78a b9099f73 eaa9e9b5 75ced715 c3a3e64f 0b210659 ead92497 96c2d83e 0203559a e05f4a6a 54a85c8d 791f875f 0ecf66fe f35e242d bb33d6d6 78638f62 c57a72e9 fd273b1a 7140377c 8437115a 720f27ca afd55352 b9c42886 51bfa404 ef69e8bd 8f8f60d2 fb267016 7da7fe17 48598745 6691514e e88c51a1 257ec74c 31268497 87465394 e7cb430c 88f3de0b 3c739d28 159cb794 ac6b7851",
+    "chapters 3": "d7283dd4 e83edc08 d4f6dc02 8c3591f6 f0179c0c 477a2203 47a73ba4 eca1294b 2c885ac6 3c8d22be 86865860 8d4b5ff8 2457e839 47d30be5 f3bb68ae 742bdac2 5a558b13 34fb504f 723ec68c 8411d055 66fd3fdc b499bb8d 59e71216 ac340034 6fcc007d affa445d 8167f0fd 25ae7e8c ad2aaeaf c155f626 553d2b1d 710408fb 450654fd 4b5460e3 11b7d53b 912c20c6 dc432bf6 6e763ca4 6c9aa303 238c77d6 b152a75e 7520f02d a6ff172f 6798a37a fa00e9f5 47997457 6e7b5246 f6b07494 c33aa127 2f716307 903ef82c d2932afb b5f40bbc 1208af6a 927eedf6 6b893909 c090362d 8421379c 386975de 1a8a85df c7d426dd c7c605de c3d381e7 1b478d12 c7539380 08d378a4 f7d13b06 4acbb1fb 18424362 c3fe6273 2a9a857e 4ab0587d 361ed038 2c73005a 450815a4 1d0a202f df682405 67453126 d8385e76 d28e6f21 39648fc2",
+    "chapters 4": "ef4d869f f4d2becd 31078ffd 46489871 65ee729f 68247ac5 7b2afea3 8410ca21 015775b7 4022c685 8b7e49e1 854feb22 0c2f88cc d61c2f7c eac3e176 b3343dd9 f419dcd1 0d14cdfe 93ab18d5 2ee626cc 195afc6e 4173c8c6 cb28f122 982b16b3 d62e1c76 4714c560 5cbfac15 d89ac6d6 f7e9c073 3562567c fa553e58 d6241f57 9b3e6eb6 206ded6d c81c04bb c90123e5 c2bbd1fc c6e77c87 5e63f971 6a9e8283 1254a097 ed98db27 6e1fff69 6f116e1a 7d6ddbd1 c33ed598 112a2968 80033f74 8ecfc2ee 36a02251 c00b2f98 1bb83147 beb98d34 e8d2cbaf 222d224e a8149f4c 76c930dc 7d8e4c5d e9be522f 4a38ddba b1929e4c 8ce5d85f 6db62590 6b5c1955",
+    "chapters 5": "c44ee264 76d61ac7 e9d1a35c d5297abc b258cc0b df35b794 16387d7f 32166a85 6dcce17b 3bb7674e 2565c862 100c99cb 55144c1b 9c3e0711 475fa3d5 d95b0388 500a10b2 5ad2233d fd335923 096d85f3 83d0dc84 0ba059b2 04b33e52 d6f2681a afd0b5b2 c055dc61 8ed02645 0e98d4b5 5f3ebe68 80569ec5 25f4ed08 5a5b54aa d5863f46 d035785f 0b5a07be 578e55b4 ef0b9617 1cc0c6a4 e57252cc 7379c93c 9106758b c78b1972 ba507801 3eae6156 4a3a440f 51652df1 e1bba028 579797ff a4618faa 334ec97f b3ddc2b1 76683e42 a404d487 06d9015e d20aa162",
+    "chapters 6": "c7e4ddc5 2009b583 71b09aa1 1c048b30 55996a47 9c5d618c 8cfbc68c a6f65aff bcbabc60 b2272df7 6785cb47 557bdb83 02e2f0f4 3ad18cb0 9d1c38e1 cb8d111e 46d80908 b84d69e5 c14cd832 8bfb4316 4e9d1e27 d2818329 76b02679 2567fe63 f6f74689 296bbad1 cafa2925 74cc752e e2994bc7 d66683cb 7a74e885 9cda90c7 36fd2987 a2660574 85c623fa de7dc1a8 bbdd3e94 896e964e 785b4cfd 66c56469 e5ee37c2 a002fbbf b4bd41c5 cc051e8d b98ede72 9182f702 2a457f82 8fd1ab3f 6e797302 5cbc969a c538a916 a403cd13 cfbdf021 dfb8940c 3b051ef4 84df8b4e 2fea3b49 d2c4676b 01a48654 5d6dea71 2d7db6ce e0e163b5 b407d583 55d68343 4802e09b 10b63eb5 b5a79519",
+    "chapters 7": "1b257e9b 2620b4d8 cd290b6e 445a71a8 16e659c7 2aafc6be d014313d 4df64d70 815e9178 6051a864 ba1e4633 59fff914 fa2cda93 99fb061b 3a367ea4 4debc51b 9de2dcf9 58f5d00a 6c564e4f 3c3c48f3 af2c12d8 777c5dfa 9de85c9f 60d39f89 f8cb0a68 7ac5a52f 49e8f046 b53138d9 fd90cb22 7713a783 b425a7b3 7e77cbe8 093f2f66 acded364 8e44ae2e 6ae65bdc a8a5ed63 7e9d4de0 54a027a9 58a47675 8cad19b3 5d21cc33 05edea48 e91ff250 d75174cb fc01c926 4d8c1fa7",
+    "chapters 8": "e6296652 8fb588e0 10c3ff5c b68019fc c233a145 ad4f246d cadc2c89 cf9ca06c e9570e5e d9a1630c 7eba7fac e8700c32 753f777e 89777e2a ce7628f0 e11b7bd2 0d27867d f5227102 8e7b6e14 98ab7bfa f3e91191 7f3c814a 02527b9e 21a007d5 851717ba e8ecd02f 23a79e53 c9739c8a ee8e85b7 bbd92d18 d08a2e04 157a885e 8c7a0efa f1020617 633d476d 52b6905e c725e43f 75806719 35266171 70c7a71d d6902eb0 0d55ff39 a64391ae ac57b082 975d5c0c 2b1c035f 9d2b6174 2990364d 7dc19e8f e2f4c3e4 671b6701 1d19d330 ab36683a 71b8f324 a996a23b",
+    "chapters 9": "13e30861 9a2a6408 cbd37df3 10114461 723b7880 53b98cff 5fb92d15 12dca5a1 8bf41622 cc3eb57c f001e327 f1517aa8 f2cb0879 b627f472 f9ae22d9 d7f1dad3 1fc682a0 5e5682e4 d37d13d4 a8ddd0d5 fb511296 2de24fbf 3aff8618 e6c81f7c 6b118f07 1ded4160 294237d3 e01fe14c 75b74be1 684b6f13 6d4b1c68 e9a601c9 29e89d20 26677afb",
+    "chapters 10": "0aeff75f cb424721 5333d869 7e7a07eb 454b41bb 8eba170b ea134890 be8cdc21 a907a8bf dfaeb00c 26e4dc3b c7eca074 56cc2780 c9250abd 8e81c284 7cfdd5c3 742d5c27 a4c14d01 3e77e28c 02cdf624 0c5bd5a4 0dc773ba d7dc6165 18ecab93 7ea8a673 972e0d66 ce6f1876 42229e4a df79e0d4 abe2675c 98912166 38063906 88ada131 a16e9e78 1e42a59b 3bb83d13 8850faeb 1684fdab a4d19859 9f7323dd ead8ca10 40271c24 f74e1501 983ff5a8 440e1cdc 2b7f71c0 1024dde3 36daa680 5005baa5 52d930d3 f811ddb5 450d81a8 41af8ab3 3f279d00 0ff1429a 5f77b3a3 2b74bb57 afca80d2 bcf291c3 933a0908 7148887a 5fbedbc1 f3642632 ae5cbda7 a2c3c4c2 1e7f634b 54fdd75c 224e44aa 534157d2 8532f0c8",
+    "chapters 11": "bf35c1fb 16bc9b06 dffb9e4a 6834523f fee8d992 10479c53 cbb9b5a0 97161ea9 d0112879 c5889fec b55e01a6 ed44d584 9425136c 98f29983 f17aedca b75531fc 51987d5d 877457dd b24f54a9 9968b10a 7189da02 dc58043c 3113e1a8 438a0ad9 ae640c37 23177111 e937d276 21565dea f871f236 9694d375 e0bd3b64 92f48dac 87570554 20bcca68 d3be4c80 76a0f8ea a8cc7c8a 9dffcd93 0aa1ee84 e2115ae2 94f41418 8c644156 1d5c4ef0 19ba8792 e5672f30 2c31b8e1",
+    "chapters 12": "1a175696 17f33258 69d8f3f7 0dc369a9 6d7f9bb5 19cf2765 ab959335 ee4395fe b83d34e9 9af91244 973c7e73 62bd0d26 56de7f0f 53685086 06c620d1 c00beb41 4b911162 8aa1bc11 faa1ec6b 08941f65 8dc69b0c 2b4ee1de f28145e6 ebf6f0f4 83e1df1f 4bbbb163 330af196 faa2a3f2 ea8d9d8a 67adf5b7 4fa81205 49414d8d d5a7deb2 ea182c4d 6ee23e4a 0e4d535a 9a59bf8e 82249acd d980f687 68d9e5e7 281864b4 e5ea9fcf 6001c803 92e7eea9 a3f69a3b 64a9b06a",
+    "maps": "73441e7f b4c1be2a 70cbc61e",
+    "stops": "bd17031b a1ad09b5 62504934 882f4d4d 53e63904 de65df5d 30b10b6e 6e0e7300 18b35ff7 4cec29ea 19af5cc1 b4b38e2d 474f7ef3 f7c74900 ad92dfa7 8b9b644b d82e2abe",
+    "glossary": "b0d71178 1c521d6a 26c35271 5b1fba11 30608eeb 32a42ae0 74f3133d 9465371b 47941465 0ab962ec f021901e 3454ff13 bd38b58b 373d9b3e a19026d3 07d4c1c4 24b74b67 9dedee8b b3605436 c5c4652b 9292cef3 118610d9 96622013 1e9bf942 657708e0 22f4ce3a 87b1ee49 78c50b46 417d82a5 8723c480 949712b7 a0728b14 7a17effb b6c0259c 472e6c21 1f20d22c c832b401 0d7cde43 2eeb5cfd 23ed8036 cecd85f0 449aa03d e55b3115 8e894598 1538b90c 5fef5aa7 1e59a6c4 44b08d29 96ef8a26 5e4cc73f ea7fa4bb",
+    "years": "6164e6e8 4d5dd7f9 b43d136d fb7c6ba9 61cd3f73 14a10b0e e568d86b c9f9e13d 22969eb5 f36ca74a 37566536 d3fbda23 29ee9685 676cac0c db34df57 deed730a f30fd6ee d2f90b7b c175ef12 607ab25e 384b12cf d4cde6b3 d58d2b47 6eabfa32 78a893a0 e828c824 5ad7d762 5dab43ec bbe495ae 6f96eaaf 665a6f04 fcaca9ac 87e89e77 3af2fb90 e9af742a 32c1d7d2",
+    "family": "5175c4f9 27b1cbca 704b0e6e 45bfaf28 6e5ecf15 1ad9e5c1 707c8749 c07f6f9c 651112d5 5293611a fc1750ca 022baffe 3471d727 1db77f75 1d8b51ec 9da0a9da fb2fedc1 5ba95d3b e36133e6 90d33437 d9441f77 ddd9dab4 0fc82b93 73350fad 96c4cf12 e9545cc3 96efb6af 5a20baff e8837639 9af9c1d7",
+    "world": "8137000d e385030d 7bc79cac 20538ad6 0953c495 9f11f54f 015bcab5",
+    "witness": "eb424f99 3b9bf3ea 46b1cfc4 b475a331 9f36cc85 2317aa0d 96e5ac25 1936cc08 fa55807a b969e320 29f93403 55dad3a2 b3e9e552 90785cc4 8cf22b68",
+    "unknown": "2963194f 24e12e3f 1969be05 49101758 dc4d1188 b6e914e5 cc9fcf52 1517ecb9 7ab7554f a0e683c9 646aaa89 465d5b15 0b03f90e 607e430c bbb6fef8 c310f978 525f2b30 c054134c a836f6fb 04eff470 7298a400 05c977c4 5b384155 8334a4e2",
+    "sourceIntro": "25e1b8fa 7a7a4300 91e0f15f 1fcc6107 7670fd4c 11ba7690",
+    "sources": "06d0a9ae de101342 53498e0f 0d9ae172 c754227a 85202624 f7690d56 444b1b13 176f55e6 725ddc97 d48472ad 3155bf6e fb49c4bd 074ef211 c9de9b16 4e44f56a 5491af33 d3150b4b eb4f8f88 056b0312 fa2791fc 2c949e04 aec51fbd 8e51f3e0 6a697234 c1bee428 fe855853 fa105417 6a23ca01 489757bf 99c2dd68 31df723a a22fa535 4dbc90a8 9e6586b4 f6b35c65 e1f45bd0 e7dc261d a8e43dfc 15d9cb6d fe8e2b29 dafdc155 38e05694 56e86a55 94ce7a3d ca241260 0dd2275e 36384b2e 2d66b0e0 91887845 b5749322 7b5e8142 921a39ef b845f059 65e90e3e dc987fa4 e876d802 bd489cbd 806e0bc5 0e11b06e 52be8bca 713d2b09 275d3842 c2686933 362da34a a6dfaa73 fd8ecaa2 fafc4059 f4e1597a 99da2efc 23d74c67 e465203a e11e36e6 f708b4d8 5dc711e4 6c7ca21c 806f19a4 88d1789d 50954bb5 516500f8 8bc4657f c93e0a9c ae8f5695 611e7686 269bff9f ab94a92c 2207ac51 57c0f10a 403c97db 96db4a2b 84891008 c3702f0e 4d55f393 6b0d592a 65752ba0 11462ef8 26560e45 79a3e51f c18cbfe6 2a08f963 74ae0170 232ee8f0 b15e3a35 3d632be9 5c79845d 2860129b b25181f9 8d0b1808 ca55be22 7dae9ad6 52f3df56 f5d0c9ef 78b43937 9d129aed 7bccee63 de41ef31 d652e5cb 7245041e a3a04aec 22ed2b54 de851152 7867633b 9a959bc2 47bdc0c4 a8cb9b8a 57f579ac 6897de1a 97d4b380 63248e26 e2b64cdc 06337c6d 9f6a646e f03749a3 babe4c67 98a270e1 27d72afe e83eb806 565a3928 092247e1 d3579696 88a5b040 55084ac1 6c44d447 ba8a9297 47745746 3a461f53 4f781c82 ac143f43 1ef28035 5af6ac2d bb1838c1 95876cb8 629ee8bb 6f5bbbb1 c33c0ca4 bdde58c8 5978c7f6 4f85c7bd 39d34513 783f498c 98c976f8 e933eefd 266a1ad0",
+    "pictures": "d6359627 6e489ed2 04c8aafa 0bd24f9f 7eaa4906 1c57b1dc e4026a77 24e43b97 f4a6cb7e 4183d53d cad4a532 d3bbd0b8 6eff22ed fa80afc7 eef35ffa 031f4944 61d28fb6 4e3cafe2 03243ae4 92aa6661 3847c00e 1ae1c5b6 e52513ac a3a9c903 b2b05c9b 731f56f1 191bfb45 1f3ca439 d91f6992 a4d092d6 b48fa338 b7fa33d0 6ab2de7c 41143df2 7d27ca64 de598688 8fbfb0b0 1e48092e bd9a5be0",
+    "visit": "00928414 c1bf0cd5 006a9130 d624497a 6cc68190 76a8fd3b 39073bfe 2804c253 413b40db dde8d5e7 8eedd1c1 feb08e95 3633970e 8448cf0b af4b0e36 853f70a2 4410a129 84fe9dab",
+    "sentence": "2410ca40",
+    "attribution": "bcd3fec6 d7eedfc5 d51ace4b",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 0a407365 00c77707 9bb01f58 c573a6c1 c4935f9b 31b4369d d72809cd e25825c5 8123e4d2 36810dfe 899b8e66 204d306b d101e50c 046da28f 949ec59f 80c21b15 602e16df f8e8b3ab ce58f45c 88da6445 ac565766 3be75501 cc34286f 09ae8800 812bc982 2b6c9249 c8fa2827 c1ca54bd fd079bd4 a9c0f102 4a93d5ac 2af580fb ceceffb2 ca846a9c 20e00875 66619ec2 426b9982 b66ae6c2 c17beaf2 7de64b2e 1d3e35aa ef54e577 815c93d8"
+  }
+}

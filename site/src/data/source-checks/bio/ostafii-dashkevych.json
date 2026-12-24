@@ -1,0 +1,240 @@
+{
+  "page": "bio/ostafii-dashkevych",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1045,
+      "of": 1045,
+      "text": "a07dda41",
+      "faults": [],
+      "statements": 400,
+      "named": {
+        "wrong": 4,
+        "stronger": 4,
+        "reference": 11,
+        "uncheckable": 0
+      },
+      "settled_in": "#14414"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 94,
+      "of": 1054,
+      "text": "a1df8d97",
+      "faults": [
+        {
+          "words": "8279fe24",
+          "kind": "reference",
+          "said": "Закид князя Черкас передає так ⟨https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2⟩: «великии шкоды украинныкамъ литовскимъ по…",
+          "why": "The quoted words are exact, but the page cites #page=2 (с. 54) for the entire first quotation and switches to с. 55 (#page=3) only for «утік»; in the PDF, с. 54 ends mid-word at «литовс-», and «кимъ починивъ, много статковъ побравъ» is already on с. 55 (#page=3).",
+          "settled": "corrected"
+        },
+        {
+          "words": "44996853",
+          "kind": "uncheckable",
+          "said": "Документа про цю втечу історики не наводять.",
+          "why": "No source is named for this universal negative claim; checked note 17 (Bielski p. 949, Stryjkowski) and the historians in the page's source list (Cherkas 2002 p. 55; Hrushevskyi vol. VII ch. II.4 and note 3), and none of them states that historians cite no document about this escape.",
+          "settled": "corrected"
+        },
+        {
+          "words": "6ac74502",
+          "kind": "wrong",
+          "said": "Нічну погоню, світанок і коней описує Бельський, с. 1040 ⟨https://archive.org/details/kronikamarcinab00bielgoog/page/n344/mode/1up⟩.",
+          "why": "Bielski does not describe a night pursuit («нічну погоню»); he writes that Konstantyn hurried after them day and night («dniem i nocą się za nimi pospieszywszy»), whereas it was the Tatars who had camped for the night («gdzie się byli na noc Tatarowie rozgościli»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "38c11548",
+          "kind": "wrong",
+          "said": "Хан привів, за Бельським, до півтори тисячі яничарів і з пів сотні гармат.",
+          "why": "In 16th-century Polish, «przez pięćdziesiąt» means over/more than fifty («понад п’ятдесят»), not about fifty («з пів сотні»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "a1445b1f",
+          "kind": "wrong",
+          "said": "Бельський, с. 1055 ⟨https://archive.org/details/kronikamarcinab00bielgoog/page/n359/mode/1up⟩. «janczarów do półtoru tysiącu i dział przez pięćdziesiąt z sob…",
+          "why": "The Polish quotations are exact, but the Ukrainian translation renders Old Polish «dział przez pięćdziesiąt» as «із пів сотні гармат» (about fifty cannons) instead of «понад п’ятдесят гармат» (over fifty cannons).",
+          "settled": "corrected"
+        },
+        {
+          "words": "dee17091",
+          "kind": "reference",
+          "said": "Бельський, с. 1059 ⟨https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up⟩. «który do rady przywiózł wielkie kule od strzelby tatarskiej» …",
+          "why": "The second Polish quotation misspells «pieniędzy» as «pieniędy» (missing the letter z).",
+          "settled": "corrected"
+        },
+        {
+          "words": "b04a8260",
+          "kind": "reference",
+          "said": "Під Рязанню він не був. Мед із ханом і пораду на сеймі описав Мартин Бельський ⟨https://archive.org/details/kronikamarcinab00bielgoog/page/n359/mode/1up⟩, по…",
+          "why": "The link on Мартин Бельський points to n359 (p. 1055), where neither the mead with the khan (p. 1056, n360) nor the advice at the sejm (p. 1059, n363) appears.",
+          "settled": "corrected"
+        },
+        {
+          "words": "c13a0c47",
+          "kind": "stronger",
+          "said": "1532 рік. Про мед і побратимство розповів лише Бельський ⟨https://archive.org/details/kronikamarcinab00bielgoog/page/n360/mode/1up⟩.",
+          "why": "Neither Bielski nor Cherkas (nor Hrushevskyi) states that only («лише») Bielski told of the mead and blood-brotherhood; they only attribute the story to Bielski.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 16,
+      "of": 1053,
+      "text": "de4c6037",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 1051,
+      "text": "check3",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 154,
+      "of": 1051,
+      "text": "check5",
+      "faults": [
+        {
+          "words": "0073d1aa",
+          "kind": "uncheckable",
+          "said": "До Черкас із величезним почтом приїздив ханський наступник, а в травні 1517 року прибув один із наймогутніших литовських панів, Ольбрахт Гаштовт.",
+          "why": "Усі чотири речення спираються на монографію Б. Черкаса 2006 р., с. 116 (зокрема дата «травень 1517 року», прибуття Гаштовта до Черкас і вимога присяги саме Дашкевичу відсутні в Черкас 2002, с. 57–58); посилання на shron1.chtyvo.org.ua не працює (проєкт «Чтиво» завершено), web.archive.org блокується проксі (HTTP 403), а на history.org.ua та archive.org монографії 2006 р. не знайдено.",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Cherkas 2006, p. 116, carries the sentence"
+        },
+        {
+          "words": "98407813",
+          "kind": "uncheckable",
+          "said": "«Великого посла Овліяр-мурзу».",
+          "why": "Посилання веде на монографію Б. Черкаса 2006 р., с. 138 на shron1.chtyvo.org.ua через web.archive.org; «Чтиво» закрито, web.archive.org повертає HTTP 403 від проксі, іншої відкритої копії на history.org.ua чи archive.org не знайдено.",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Cherkas 2006, p. 138, carries the sentence"
+        },
+        {
+          "words": "7f2f9f7f",
+          "kind": "uncheckable",
+          "said": "Одразу по приїзді посли сповістили короля, що хан готує напад.",
+          "why": "Усі сім речень спираються виключно на монографію Б. Черкаса 2006 р., с. 143 і 148; shron1.chtyvo.org.ua закрито, web.archive.org блокується проксі (HTTP 403), відкритої копії на history.org.ua чи archive.org не знайдено.",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Cherkas 2006, p. 143, carries the sentence"
+        },
+        {
+          "words": "e0b20c52",
+          "kind": "uncheckable",
+          "said": "Борис Черкас, 2006, с. 147 ⟨https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivst…",
+          "why": "Посилання веде на монографію Б. Черкаса 2006 р., с. 147 на shron1.chtyvo.org.ua через web.archive.org; «Чтиво» закрито, web.archive.org блокується проксі (HTTP 403), іншої відкритої копії не знайдено.",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Cherkas 2006, p. 147, carries the sentence"
+        },
+        {
+          "words": "c33dc060",
+          "kind": "uncheckable",
+          "said": "Борис Черкас, 2006, с. 194 ⟨https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivst…",
+          "why": "Датування «наприкінці лютого – на початку березня 1532 р.» спирається на монографію Б. Черкаса 2006 р., с. 194 (у Черкаса 2002, с. 63 вказано лише «в березні»); shron1.chtyvo.org.ua закрито, web.archive.org блокується проксі (HTTP 403), іншої відкритої копії не знайдено.",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Cherkas 2006, p. 194, carries the sentence"
+        },
+        {
+          "words": "ff264e6e",
+          "kind": "wrong",
+          "said": "Бельський пише, що він гнався за племінником.",
+          "why": "Бельський не пише, що хан гнався за «племінником»: на с. 1054 він називає Ослам-султана братом перекопського царя («na brata cara przekopskiego»), а на с. 1055 родинного зв’язку взагалі не згадує.",
+          "settled": "corrected"
+        },
+        {
+          "words": "7247f020",
+          "kind": "uncheckable",
+          "said": "Черкас бачить ширший задум: разом із Москвою й Молдавією вдарити по українських землях.",
+          "why": "Твердження про ширший задум за Б. Черкасом та цитати зі с. 193–194 спираються на монографію Б. Черкаса 2006 р., якої немає у відкритому доступі (shron1.chtyvo.org.ua закрито, web.archive.org повертає HTTP 403 від проксі, на history.org.ua та archive.org відсутня).",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Cherkas 2006, p. 193–194, carries the sentence"
+        },
+        {
+          "words": "044faa25",
+          "kind": "uncheckable",
+          "said": "Борис Черкас, 2006, с. 197 ⟨https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivst…",
+          "why": "Відомості про 12 днів із листа Томіцького спираються на монографію Б. Черкаса 2006 р., с. 197 (у Черкаса 2002 цього немає); shron1.chtyvo.org.ua закрито, web.archive.org блокується проксі (HTTP 403).",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Cherkas 2006, p. 197, carries the sentence"
+        },
+        {
+          "words": "c01895a4",
+          "kind": "uncheckable",
+          "said": "А в листах сучасників козаків немає, є розбитий московський загін, і теж у три тисячі.",
+          "why": "Усі п’ять речень спираються на монографію Б. Черкаса 2006 р., с. 234 (у Черкаса 2002, с. 65 цих відомостей про листи сучасників і 3-тисячний московський загін немає); shron1.chtyvo.org.ua закрито, web.archive.org повертає HTTP 403 від проксі, відкритої копії на history.org.ua чи archive.org не знайдено.",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: Cherkas 2006, p. 234, carries the sentence"
+        },
+        {
+          "words": "faa7ee2f",
+          "kind": "uncheckable",
+          "said": "Тут є діорама Черкаського замку.",
+          "why": "Обидва речення у джерелах сторінки («До місць») спираються на статтю Д. Куштана (с. 141 і 144) на chtyvo.org.ua через web.archive.org; на сайті музею ckoblmuz.ck.ua згадки про діораму не знайдено, chtyvo.org.ua закрито, web.archive.org повертає HTTP 403 від проксі, відкритого PDF статті не знайдено.",
+          "settled": "kept: the site was closed to the checker; opened by claude-opus-5-6: the article of Kushtan carries both sentences"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 9,
+      "of": 1051,
+      "text": "check7",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "042ee29e 026bc524 420a85da a9649fb2 d005a45e",
+    "title": "90e326ba",
+    "role": "5c55cf21",
+    "period": "c750b945",
+    "opening": "b923b054 675243a1 99703d5e 89e64e40",
+    "chapters 1": "9216705c 53e9cc42 51e363bd 3bb723e9 161bead6 eb604f1f 8ec4421d a2a03709 b7809ba9 78461e93 4663eb70 9abe027a 6ca05800 62a74ed1 bb2b6db4 25288de4 018c969e 65092ca4 5f140bdd 6fc5457a 2a52bcab 47219542 b1bdb1fc 6396609b 20e8425d 8bc12eb8 56b726fd e0af7204 47ee4778 661c3a65 80b57a25 ad088d84 79fa2048",
+    "chapters 2": "a4e10ba1 a930093b 139c91b5 d61dc03f 7d160aa6 9f551ad3 5be6453e dfd7629c 69b72acf bd6b4a22 4bdc0f50 0da2cf5b 730189ce 719d561f 39febe45 427872c1 b2097df1 98124030 270bef9d b57b1ae0 a6fd29cb 674f0873 6954c0d7 ca140d32 2afc8763 6c49b98b daa99a5c b71568db 6deb16b1 0827c6b0 806e3b9e 5fcba0cd 3c9d14ac 364fa6f1 0703adeb 13394822 0cc71bf9 3e3e8f18 a887edcc 107578b4 9d5c6d36 7b7d27e6 865049f2 2126b4fa 19df0059 7d249d00 b2c5e66b da2619e5 6412f924 ea638d1a f06d67fb 48d58e5c dacaa81b 66bd5fdc 313dd289 0e61d370 615c585e 23513385 ffe697b7 2082a284 e35a0735 c24668e1 de37a27a 3a8a7a16 b5bf46aa 07dcb90f dc8c95bb 7caa9152 43bef1c6 3fe0ea90 389c3ad0 570d613e d0843178 0fa669d6 77c34101 92b29b8c b30408a7 ca5ffa73 3ecb4a6c 2b9ff19c 4df1c677 632173c2 4c7084e8 3f1a71df 479a8882 e11dcc5a b70a8d0e 1fc4ebd8 efca4210",
+    "chapters 3": "d7283dd4 55a97a35 b461f445 03f5e1b9 e8b43326 70d7f063 0b0ce93b 8112d32d 9f7b3833 6b0b91b7 80b6602f 2328022a 54f79267 160cde3c 7703a526 6cf2b2e9 6d2996dc 2681168a da0874a8 64a8ad52 23ac27c4 e2683cc1 f5e03c85 787e02a4 01819f1e f2893e46 2058286f 889ae390 f6b14907 51abca40 a0c7d354 cdb45702 a56e8b38 5d6dc9ea 25df6e06 f0327696 400de417 0e6ce1c0 a296835e a1f7835b 17fe6598 0c62795b acd9c75d 2f452ca1 8db8c1e5 2c91c302 6e363a42 4f40740b 83d8e1bb 71d61a83 17546ed9 f6cb7d86 38f7bf40 9ba088ac ca4100ea 43ed53f0",
+    "chapters 4": "ef4d869f 4fa3047b f77d2165 4a55e357 09674514 1cce2917 4368f8d2 cb26f71c 73407fd2 35dabce1 cb514f37 7af0cc69 c8995a05 acf008e9 7c500ce2 8ff878db 7144ac01 db03c98c bb337255 471b8315 f81a1d85 de0e229f eb6ca0a4 1e9dda76 e883b67c 0de98481 ca7d6d99 296d75da ec468e68 338e559c 23e0ce5b 5adb09ad 68d5c2c8 34cd1ffb 64fd89eb 6bce15d8 bf7f9821 b7e4261c 3d6124e8 249b4ffb ebc1d135 f30cd5c5 5911445f aff80eeb ab833366 efdc12b3 d1983e96 eb04d792 44d73d5f 029105c4 547e4a7c b63fb3f5 6ec9a9d5 93c8bfff aa7c91fd e6835f4d 37b3145c b441643f 81302106 d5f62dde e87923c5 b64c2908 a2c15464 6aca29c8 56f41420 8f83572b 2c99a036 8ac207e1 0a84311e 5cf0c3a0 ea412dc8 342b37a7 a3201d72 14e4e890 48e9b398 e5eb45ec",
+    "chapters 5": "c44ee264 4702fc8a 28f34232 08729b30 1a1d8b18 f0692127 9c14bb37 224a5b6c c9ed950b 516190ea 6c63f86d d0a9904d 112000f1 852f1165 948013c0 8bc5f13a 750df0c6 43946899 54079f4c ce8088c5 707d245f ace0756f 66bb3a29 ce0b5076 28a35c8a 625ff376 3fdec7db e411f055 160794e0 3346307f 840f3513 0820dcc2 5fdbc19c a6b69663 bd052c9b e02eeaf2 10d5a1c6 404a4fb5 8a097963 5b72644f 32d02cd4 90c4efe9 62ec8781 03093ee4 7539afeb 9dd0c7ef b24a94f7 3a9d2c42 b3c7c9b5 0cb6d9ba b7e2a0b2 41997160 3514f5c3 df0ee89e b5f9f35f 0106758a b8ab08f2 1c357aeb 2ba09fbb 0bf8c144 4eb7ddf0 3d57d9a4 af59f2a6 1bbe4549 5f8060cb a0c1b436 c4dcfa25 b7f8df87 1125588d c6dfb0ee 8a578a9e 9e8132dc d448ce1a b36a9acb 494eadd3 84c332ed e4e9de9c 947664ca 851d2b67 46b5c43a f7ae341d d5650227 75628eb8 57d78c24 8dd444b3 58c44a6f 30f3cc8d b1d7a444 b62b653f 5937df5b 503fc8af 743ea219 e3ed839f 4de40034 6fb7277c 8cbddf00 e88f7237 a495d0f7 89937651",
+    "chapters 6": "c7e4ddc5 2977daaf 80bf6c74 9e87227a 506bebae 242b37a4 6b8c1b5e 3a87eb8a f111f0d0 5714cce0 867e9c26 86a1ef34 aebc173a 3a09ea5f 6b5fab3a e00ee812 5fccde0e d9550165 9024271a f7bf02e1 66a0ac3d 6cec8dce 70834f5e d7ea15c0 e2b73f3f 521786c3 a2ec1918 2b19fe9b 865c3341 d57aad07 3811574c cef08dde e85b6dea 2cc00e9b 7845aecb be251fd9 9fe61170 3d82fca1 0685b57a fedc0a27 2ceb53c3 bac13c2e fb6d1fc5 027591fa 1e4109ce",
+    "chapters 7": "1b257e9b db1b5025 6387e9a8 f2489b76 0180cbe9 5dea7744 324de8fe b04c8d15 8fc2823b 7b65100d 7f708fe9 0a411b02 06b3e53f eeeae40b 68bfef77 3ffba029 b7375222 b6363808 7b182fdb dd60c1c6 177d50bf 17e8cd36 14d73bdc 41d5ddbd d1b55acc c09a4345 10f57cb7 fdb23c20 d2446546 c86c4ab6 9673f3d6 a19bae32 4bbebb9f 51ae98a3 b76edb9e 2a147e5e 9099b871 babb9b21 a608d512 a97bf125 b93e3be7 08bd8a87 aef15aa0 f47b52dd 5d451e02 5dd17a25 4dc0d7e8 45a37307 e1ffafc6 ace55382 fb208e87 fcddd724 0f17bc01 4fa885f3 5d64abdd dad9077e a23025f6 503340ed 09205fb7 27d372d3 975d7378 c87bb2f0 43ac337a 21e6d787 6932bc2b 9dfdfb5b fcaf6d95 bb481e09 c701df2d 0fa9eb59 8b571a51 bad0a5b0 2f21606e 7a1c55c8 f00a257c f5eef7f1 8df3dbf3 a4bbf205 de85ce28 d6d0278c 06df838f 98a40d31 7acc1715 c993e36a 8e211c8c a923cafc 9e8270a3 6a899bf9",
+    "chapters 8": "e6296652 6815dd28 0b081018 654f1842 46b42bd9 31e1dfa2 f6bf4d6d e1deb912 e992affd 411dd0b9 a5b68f26 294ab052 3e5faa28 8772d693 6ffdbb06 f3fa8a38 1a27c330 a8757828 b4b5641d 56853150 553ca0f4 d036ad18 99f4dc0d 9041c4c6 3c4c1f2a 682ac901 43cf09c7 ef454db0 3f49ef5b 977cbc94 d4496950 ac99b32b 8b9fc560 bb173ca6 46aae989 8e9125cf 553df766 f12c612a 91031d8c 3f2ffb5e 842ce9f6 d25d34c1 cf746b9c eb4d81a7 406f9867 26be4318 018a4fda bd137240 89831481 683a333c 535a681f 2bad07e7 40cea845 53e31594 ed70aa06",
+    "chapters 9": "13e30861 8dadc15c cf022bea 2c1ba43e 5679bdea 5e5299e9 fcc8f0aa 9a035a02 fac93dc3 03f2bf14 a07045f0 30556130 0345d91e 68afdd2c aa85c4a7 6f95d9cf 0e24df7a b9281d1a 183e32c2 581b8a10 bb4e3e6d 9a308a45 bcbec9ea e95fa9de 937f5350 1d35109e 552602c4 6db348ae 833a6efd d4f25226 2396b09e 052ad1da ef6492e8 563f47fb 1ff9d9a7 19cc65f4 73fa3b33 18f709fc 16e782b8 ca8dde04 d8f9c9e8 6958cda1 6ad3b928 fe308c67 e29b60cb 606d8df6 c9b74d98 6b632624 5eedbcdf",
+    "chapters 10": "0aeff75f f1bcbc76 dd45203a d71438c7 dd1b6d51 1d91523e b21be9bc 183a6dfd dc2ccf9a df9c1e90 ac20b57b 1cf32d7e ff5ef9c7 3a4b50c6 fddb8209 5103df8d 4ec0dd28 c85a535b 2f1474e8 f9a94fb7 7fc992d6 21e9c121 f2f3f33a ec65c15e 7b6075b4 13e0d431 9b5b97b4 892b888b d692980a 68e8c614 f459e6b1 9ed0d511 a7c1f4a6 89bf0200 99b71483 701b4f8d 2b6d8fa3 a7cb755b 9feb2866 9b484dc9 0a9257e1 dbc1825c f68e952c 2c743806 80149693 02a54277 a34a44a8 63bb61d5 a2aec6ba 2604f219 a66d9764 1b8fe6e8 8337d9bd bcadc3de a1662006 759a9c88 d2c4867b d263d6c5 dcfb5ff0 098eb6a0 18d5facc",
+    "maps": "0290ba96 ecd551b4",
+    "stops": "bd63eb92 bbbf615f 070fbbf5 3476f6a1 ee4c8b17 d4edf54e cda623f3 4836f24d 88bb65ec 6bf959c0 94191eb9 3f1b494a",
+    "glossary": "1b3e2729 219322f6 6b6b57ea ad135b63 ed526294 b875b0e9 3da8807a 495b7d93 6e58f820 c46d68c6 00387ba7 369ee3f7 72f2f8d9 2b243252 e329f27d fb8e7eb6 8b786e58 4beb0974 1cb80f02 ae4aea62 03a8c65d 50869639 55ac3059 f9846e3a a00f0356 8294b7b3 8ec8ef11 ca7e06ee d6a5e859 dddad268 48b9b714 6b98bd0e db62fdb9 5c78d6a3 a247f22e d7edc060 261e68bc 99c92e0b ed47e6ce 4f988be5 5e82dcfe 7cf635a1 ed62155d 0cee89ba 79da0914 0b8249ce 922d2dac fa4dde8a 67c98369 480195bb 8ca35553 0f215ecf 1d011208",
+    "years": "a56a9791 ff0fc9c2 2d8e1c6c 13d051da 7419ce3c 40809835 f9534df0 9ce6f2ce 5a662fe2 e53e6864 146b59b0 5f01b525 ad2b3a50 8faf8b2f d29e8b97 7076f6d5 be53bd57 6134339f 39de788e d311fcfe 0273799c d27811bd 03d9935c 67e25f62 41a62f7f 20b0ec95 e34c213a 17b14428 6ba042ae e7a40bd3 a2c115ab",
+    "family": "6fab489a c5976ca0 b6571b3a 49ea95d7 d59f2353 94c3e46a ed714619 62c0d66e 588a3f36 f36eec5a bcf58bd5 5e25dedc 9a473547 f494e3c9 db55fa70 bd0d8dc8 0accd2ec a95eee8a 6a878b13 9c61ed1c",
+    "world": "83454a7b 8d528e84 d63ebce2 a6f55de4 fcdfafdd 07f830b5 dd75c556 149022a2 2c7b74a6 11b5ba41 381ba8d9 8ab3021b 7b07b276",
+    "witness": "e65bf5e9 9f494886 b3881e1e 63e417a6 c66fe5b9 d412235f 5bb25a51 2ec820ce 5409f938 1f50a1aa fb6b951a 0bae3b63 2d2cc764 0da748ed 19dc82a6 a8252ea8 165aba16 02072e2b",
+    "unknown": "2963194f fc5c805c 7ecbf451 363902b5 52b89140 6a749397 b13d5ce0 afeeaa8d d58c5f8a 206c934f 56300da5 949f7423 d51195ec b5b76233 709f42bf 49817809 fa9dde8c c5d12596 b1f824fa a98ea3ef 99714bc5 de921aec 0a90297b 313a3ede",
+    "sourceIntro": "25e1b8fa 7a7a4300 173963a6 f8e57ac4 f73b7dd7",
+    "sources": "fbf678a7 6098d3e2 9dba6c4a 7c9c0c84 99bc82cc 4f8ec6ab 66260cb1 c6587632 54d96173 1cea5b6c 1b6b8f08 fb174dc1 275382b2 5802115f b6fc7e92 cccf14fe 58125f54 0375c927 e28e59ec 89d3312c f142e333 b7ada676 f96d4a0f 077e99b2 68c1522d 37635f98 7699bad8 7a3c7214 37e03219 d2fe3f19 e4b4b9a2 99e12725 8316517c 418589bf 50741bc3 4a2a54ec 32e4b2e7 b9dcaf36 6ecf3fb9 d28811d7 561b629e 959e48bb 545ccb8a dfb83bd7 379af087 b25181f9 a686314e 3621e686 f747bba4 03f2f8e2 4778998a 45bc16b4 b15e563e debebb7b 8eca7865 e6ccf5f2 8ea7e4a5 1e1b73fe 3a0dd39b 96efe256 0e9ebcba f675dc6b 16c2074d f6a5c69a 3d27c778 311ecd66 168cedeb 91a205df 27784db0 2b9fbf88 70c37e99 062ffd03 7da90012 afebdee6 796c8c57 cc118915 de7bcadb 7673cd91 61286a5f 035671b3 24f423b7 e95f63cd c5e1179d 65f4b611 08a9ae42 195b5755 c7803657 abd4c5e8 2a0751cb 191efac5 a8c7b42a 3e57e6a4 0a27d690 e016c884 1c19ae47 6701e75d 411768a9",
+    "pictures": "e3e8c6e0 7a32e372 be77c840 86526aa6 6227ca70 67b9011a cff53dac 125f4baf 921967fc 4570dd48 21015760 78d7c9ed 2670dff4 324c3566 6435d459 4b47f1a8 22f3afd4 05dc13b9 ec6ba8c7 0a68dd7f 93f44230 70a0b6c8 db39110b 3f3acbe0 e0caf1b6 f7fd5de5 127db1b1 6825f75d 37825a4e 4841775c 7687112a 71ec650e 39b69d9d 7a30a3d1 62cdf387 83fb7c6d 62925586",
+    "visit": "00928414 0b5c0274 e696cbd9 bb23fa4c 593a53c6 8af1aa7f f405c2e1 6dedd006 a369e72a bcce6d60 ace6b8c9 08dda7b1 62b2a07a bf659536 b19f662b eb4263ba",
+    "sentence": "02f879cb",
+    "attribution": "5716ce8a fcd6312e",
+    "exercises": "fb2b52de ca38ee90 eaea5097 5170de24 50232978 a4971364 186fd1a4 894b33c2 2d6b5716 4e4e87c5 1dfedc38 303a7258 e340263c e843e122 d03bcf3e 47c5db72 1576e533 815ed9a8 4068578d 77038aed 1deb24fc 13407dce 9dd86420 19f8d1a0 0ce98d84 b24c0e68 4e4e87c5 186fd1a4 55cfb141 ce7373d7 b11db881 1dd9e492 12c91409 6714f747 4096228f 01231d0a 02385c1a b6992e8d 18d65142 df0a10c6 5cadc721 7dcd5035 0587076d 251d2992 4e251a58 10cc9ee6 b2443114 b1477af8 ae425ab0 65277e5e 6a4016b2 2c77d99e a1201447 ec93f50e a72b29c0 75151fe4 48b7b552 99f3f1ef a078d091"
+  }
+}

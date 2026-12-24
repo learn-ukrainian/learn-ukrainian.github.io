@@ -1,0 +1,122 @@
+{
+  "page": "bio/mykhailo-chernihivskyi",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1116,
+      "of": 1116,
+      "text": "59f9bfc3",
+      "faults": [],
+      "statements": 183,
+      "named": {
+        "wrong": 5,
+        "stronger": 3,
+        "reference": 4,
+        "uncheckable": 37
+      },
+      "settled_in": "#14394"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 21,
+      "of": 1118,
+      "text": "0f6a48db",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 55,
+      "of": 1118,
+      "text": "0f6a48db",
+      "faults": [
+        {
+          "words": "84f4c844",
+          "kind": "stronger",
+          "said": "Зима 1224–1225",
+          "why": "Новгородський літопис на с. 64 подає стояння в Торжку під 6732 (1224) роком після 6/8 листопада й перед 6733 (1225) роком без зазначення пори року «зима» чи 1225 року; навіть Жарких на с. 64 (не вказаний у цьому рядку) пише обережно: «десь взимку 1224 / 1225 років».",
+          "settled": "kept: the row now names Zharkykh, p. 64, who has the winter of 1224/1225"
+        },
+        {
+          "words": "cba5440b",
+          "kind": "reference",
+          "said": "Лаврентіївський літопис ⟨http://litopys.org.ua/lavrlet/lavr26.htm⟩, стовпець 457.",
+          "why": "У стовпці 457 названо Михайла й Ростислава в Софії, але рік 6739 (1231) і дата висвячення Кирила (6 квітня — «весна 1231») стоять у стовпці 456; для хронологічної таблиці посилання неповне (стовпці 456–457).",
+          "settled": "corrected"
+        },
+        {
+          "words": "ed91673e",
+          "kind": "stronger",
+          "said": "Осінь 1241",
+          "why": "У літописі вказано лише рік 6749 [1241] без пори року, а на берегах перекладу Махновець дає дату із сумнівом — «Осінь (поч. зими?) 1241» (так само Жарких, с. 115, 239: «Орієнтовно восени 1241 року», «1241, осінь (?)»).",
+          "settled": "kept: the margin of the translation says autumn, or the beginning of winter; the row now quotes it"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1120,
+      "text": "check3",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 63,
+      "of": 1120,
+      "text": "check5",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "6f4bd546 57748e02 d597bdb7 99d20506",
+    "title": "66999b30",
+    "role": "a11761fd",
+    "period": "07bf26ab",
+    "opening": "597027b0 9aa97691 90fab729 0e942fbc d846a859",
+    "chapters 1": "9216705c b2ff0f0c 2caf190f 0ec40b46 13e2ba35 6a4f3ad8 01c55080 24738e72 89513c64 57e6d27d 3b7bbd88 3300e3d4 54c608cc 8cc43130 e58c1642 2fefa02e 31c091f5 8106c994 267d9a06 66edb114 0f37c585 65964b15 69146841 36c4bc5c f935ada3 06c96cae 96fb3fbe e2276298 49c4f7b6 0747d828 25e669a8 aca63f0a 7f70a4d1 c478ff7b b22e14d8 8d542141 b19b8c96 11d2e4e3 e813853e c50e080a 6c7c2d3f fdf91a49 e75649ec f533c852 9bec301e",
+    "chapters 2": "a4e10ba1 f1bd6768 19db43dc 45fd3d2f f68d25a0 89c680c3 e324481c cba5cbd4 5c24c17e 7f9e5748 6da074e6 43e53cd3 55c02556 bc42957a 7bf1a2b7 a37d9a41 82709b76 168d92ea 57e4c0b0 3cf88b40 f6400e9c c44bee81 b0d379d6 fda79c66 33f56210 dffccd05 17a8b6fc 03d27d31 17662300 6a800eb2 4a81e0fc 644acc39 332db92c 60563213 784d5a92 bb8f62d0 3d3009da 4af5030e 983f5978 b55e41a6 58c054a6 fdf415d6 a0179e0d d37ef1c4 448640b4 c136ce6c 405d4aa9 09c939b1 798f2d22 7d33f8cc 5765874c 86768ab0 ec4b6e1c 6e318689 59911f89 f8778e82 d3445bf8 11559d2c d668586e bd77394a 04e04cb0 64abaa84 afe6f6cd 1a10724f 3ceb2669 0673aa4f 380eb30a 8f5cb54d 40476f68 730b9e10 3fc6f3e4 c7c2ba55 8de841fc 0b13fee6 d04a4c91",
+    "chapters 3": "d7283dd4 cdcf8f82 2c421ac0 b866b80a fb5e1abe ad2dae09 df24c778 da5f219c 2f4e6971 06234fe1 edf63649 9bd59ec7 3297716b 026a94ab 36133b13 47bcc9bd 965b1a6c d7897ab5 91ac7265 6a8df96c 627ad854 addc8dd0 e9c758df 154a41b0 a8aa94f9 ac367466 489b629e 58f930d9 0fba5f16 b1b0d0f4 0ab5eb47 08cd88f1 38c38d06 c10220cf 3c4dc5c6 5bf8ddeb 727bf51e 0ef920a5 f554f111 f33db154 ea959bea 2d5e232b 281ef945 b062868b 59307636 87bddc7c cf88457a e7cc00b3 cffbe234 885d3a7b",
+    "chapters 4": "ef4d869f ea6c94b2 9c108ec6 53759311 e6544640 f60b1bc6 25bb1821 65bfc74c 3307fad0 60018102 4fed9216 6b6d119e b4f03cf4 b4253061 bb1cd2de 7136ae5c b5aeee12 229eb547 cabf1274 56592956 23920cc7 b2fac840 a46ab8c3 f2109d6e 0e13f743 05ce1883 04d21c00 5cc771ac 8cd19d6c 93d6b78d 9352a74f f0aa3049 ce79feff 7b0a8907 42b4ae85 be2d793e 89a16df1 18cc7874 f44b3c3d d6b355f1 1a329ceb 75993acd ddd26b24 c01dd715 6320989d 770b59b6 acd6cdff be40209e 7d578e51 b27e2c17 efd52272 1a4c1e99 0ae509c4 ca413a22 5a46d1b5 d9134537 fd7c6a7b 81464e39 c5243282 e675fbe7 ef04fd6e 8942a97e 993a2c3d caad9d1f 4527bfbf f3b6b88d b33dc7d8 7d187a4d fbfb8aca 03f07923 ff6d6e1f 50afad4c 841a57e8 8960901a 6ac5457b 70a71bb3 b592f823 507f3e39 b76e1148 01e08276 ae69c79f d4329b32 0ce01c80 d2ed3cde 75bf58f9 18a99cd9 ed37cf73 abd491cb f1681803 e460a5cb ac8a3779 208ad97e c651ca22 b6e1b408 b7896349 4230b9ec da26e59d a5457c22 33bf6221",
+    "chapters 5": "c44ee264 99cac575 9c345a6c 2b97a8ba 3d798eb5 ca1f54ae 126bced9 36bcbf74 097b271c ce0b5536 461213a6 2b2b6835 a80933af 448513b9 c39b390a a79b3db6 0b020637 822211ff 9add564b 27786f30 e48e04f4 da3c0b85 5915bd9e 3d3ddf62 39bea797 a0e4d41d 65d6dc28 5cb3eda6 88492f2c d7ff8af2 3a7a5ead c6598995 98805717 0409ff88 5e01301e ada1c34a 179857c0 e9ef898d 6b7b7fac f1620bd0 453e4cb2 7cbd27ec 808c83a3 91c383f1 a6469273 604d0f71 b5f5d69f af80d77a 5d11e0de 6e217692 7f6a37fc fb55241d 5155c7c6 cc346729 a028e15d 79975a71 76a303d7 2f05391a 545e6c58 fee2f1ba dafa8feb d697a753 5a1fd3ca d330b706 ff7f3d1a 18826b39 e79f8d6c 78303ca6 d6cde28a f56fbee6 0f6f1e71 c36de0eb 5dafe1aa 760b771f 5796b637 077c9150 ec74e5fd 0ff7f412 68e9071d 22ec1e05 545459e9 296df511 8a061efc 51d3798d e9b87291 1d5da8d1 8600b79a ed2390cf 877a4cec 5337b085 5e5d8c4e 6d6cc9a0 23a284aa 16fc5742 4eb15702 599d6eab b7220c18 788e95a2",
+    "chapters 6": "c7e4ddc5 49ead9d1 0ef17f97 a5412049 86f26606 69534f00 11439a12 227aed8a b1a1e2a0 48c4ea00 4e47378d 94c2e841 83072692 80346dd1 af943a64 0f041411 1391ff3d 3c046f0d 0a198037 ac911885 1a2c4de2 e01cb844 73d64dd9 0fc41591 6dc7cd19 9849a0be d204ba0f 8304ad1d cefaddeb f974613b d7e14b73 c3b926c8 223411d1 a13fc6f1 7dd2f5a5 444e56ca d68ddadd 0d4a158f e91c3220 5cfe7292 bf564f81 17951af4 48655016 e0ba0263 146f0de1 84be3064 1b6ca93c c7fbf609 d7c8dc95 89d56658 6fc1701b ffa958d9 20a3b149 1ca7ed87 5e2c0968 b0a64272 4f297244 b7967667 de5b27d2 072cf15d c1735be3 2927ff66 c7738177 af57cb71 497c02b2 2c6af55c fdb48c37 aaec1348 2d3bcb37 8d351712 42134783 c10a49ef 8e70316c 9238ea4c aa6eb562 de936dd4 da273e9e a537cbab 963fa85d fea25585 24269051 ee52ad16 1ff0d3e0 93f29341 835cc756 6459cddb 7140f382 682618d3",
+    "chapters 7": "1b257e9b 4132ff99 f35b0982 dfcb9d21 b1024663 a61c58c4 a796937a ac711fb5 0e80e355 557baf54 80e48629 78fce832 21a45a7b 4912a410 745be7c5 555a07f7 5819326f a7f96145 91d86b22 22cc3010 236c907f 66c25e38 120673e1 e6530731 324495c3 379425db f1f08203 7648045f 2a54d845 e78095dc b08f86aa 6ba70ba2 2d58c1ad af6809bb cbe2fa30 1b8eed96 d565c8fa 6c80472e 2419d799 4f087be1 84dc6a22 b221599d 17b8dcfd 153a7923 97976c3b 8e1892f1 669548be 0fbea784 f020f077 c6e32290 164ae5e4 0d98d8d6 654e623d 8925134c 1ec4c1c8 fd43b419 0f717033 e6475554 b51245d9 a4641f06 f0824587 b21f74b0 56a71031 1878b0b5 f4554442 d172efca fb7c085a 905a29f6 6ba85372 ebfc88b1 451a1303 def11787 a4acced1 219488b9 2c72db89 25738648 f5895474 2c7a8ac6 4ad9e77d 2b79e2bd 11186319 be82ac71 3a866061 e1b94345 d0da86a7 09f0fc69 52a6415d 9b665d87 7e58750b 140915f5 b5aee28b 755a8641 35d66407 427ec8d0 b9df71ad d225a32d 141d17aa 05fa9ff8 58c7932e b80cbf79 90fba60c c9d863b3 b9d97750 3cc9c210 7709d249 15cabd3a e22b9cc9 ee312a9d 6c71978f 2c64be3e ae1879d6 d31c25cb 69822251",
+    "maps": "44008c43 e86e0f32 6ce04c3c",
+    "stops": "3fa25412 53821490 7980ec06 fdc8428b 78c30934 c14d14d4 97363424 8a2d27c9 44317408 a9da2dd4 0bf1a174 638c1c0e",
+    "glossary": "0a061586 7037243c 6542cea7 36d74dc1 b9142739 94bdc199 4f2925b0 8e6b3d53 b1e6d92d 301b46e3 aecfe2a7 a4ef0edb 2c3b1f8f ddcf1b94 09e4773e 713d6b20 5abbe6ea f2c27f29 1a908b87 86615e44 9abc1d0d 52307a00 875954ee defd71e9 9e699fb0 4796542f 41299518 34c28948 24b7c9fa 465b5486 adedbb68 70d4acc9 62ddcbac e4f9f6c0 311bb89a 9e0ccba3 09b7b79f 7c306bb2 4f897def e4b00c42 e607f324 811d4330 9d486124 d9f79c1a 7bd175a2 a8f51583 53c64a1d e99ba4a3 28c9c6c9 772d282e 08e8c401 f3d61dd5 c376f11c",
+    "years": "71b79cfe dc5f476e 86895dc8 4fde530c 29c1106c 3a32b8c0 0b33f657 f9442d08 66f047c7 23c33731 cec8d3b2 a220cd9a ff1401ed 5d733f6f c0542c96 b3f5033b 28bd877b 073bc255 093dabda 97dba95c fda7a233 73f14978 c8bbef1d f03d4071 8acc0e76 d5fcc75c f8400e64 e12d173c 7cd88c7a 694f8838 b647b95e a4fd3408 68f66fbb 55fac75f 03997b93 7a770189 9ef5a28c 0c2729d9 b5fbbd96 a3ba850d cea3fc73 7db2893d 30c187fc 2ec6f284 ab9544f3 297360bd 7eb71dcf 99fbfee6 bb9fa4b0 4303cfaa 7ee95887 b2191fa1 0871d832",
+    "family": "8c27f268 d26ef271 84bf719c 445d9023 d1446707 1d5adc17 4d10c57d 3aa0d61e 3474491c 1395f1d1 35109fbf 207b6301 1e69bd89 42dbf502 244401d6 ae244080 1def2347 d6f69b73 9bd480ff 27caacf2 51726186 e11c40cc 7156cb69",
+    "afterword": "5d9507a0 018ce281 fe2d9807 1c8c06ef 7bf6dcc1 b29a81d7 2991edca ea3fe452 19bb3db7 664b4d21 cdff494b aa288611 49b8ff01 8e94ca49 dfadf1c2 e598a106 575188be 61d83815 01bdecda 2e617666 55b2e980 7f9cc30a 48b8ac9f f433c61c 3350f5d4 24cb2031 6e313e09 cac749f8 15d1b854 aa267dcf 66ab51d0 cb9c86cb 31f47d17 03879431 082b37ec",
+    "world": "5fb9a253 75b05d66 4b442bd1 5bd25e4a 03560935 a3f5deec 999c6312 f36fb4be fa2b7b0f",
+    "witness": "f712cc98 5e21739f d6415269 35ea9e9b 6e2bda6d 6a722d32 30c5f2ef 8e7d2c9a 04f5efa0 1e861d4c 92925bea c00267c0 046414ab 7d3cb8aa",
+    "unknown": "68138cb8 2f319751 9a66d45b 81e7ecbf 32c4c382 98e2a4c0 0b78ebd1 e4738862 730bcf8b 858bf89a ef9e889c 061d9b07 0df8dfda 840d82ee e1e197b6 6fb13295 688f9a40 2f1bc0e0 561aa1b1",
+    "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 44c26f30 d584f83c 8504a60d",
+    "sources": "6c262d15 f5acc506 143607a2 3cba5087 46d6e9f9 09b606df 00f86312 214d77f5 37fb75c2 54852860 98faa67a 94a0ae43 bd7951ac 89f05270 90b5263a adf720b8 a99b9372 b52c7433 d50eeb85 c50e0f80 7f81c5e9 cdcb0abb 98a12b3c 37f92314 efff8a48 4942a2e4 24c64aa7 f588a3b2 7ac20b25 aa7c9e15 0b16d463 dadb1b7e f856baa9 9f1144f9 395a3a03 126eceae 0cd17432 c8de77ef 9d8dbab9 b26e7cce 9a31a87b 2e42067f 7014fb83 77b9e874 c9b45b2d 2ad39494 93448e39 42c94697 79abbabd 1c8d7cd8 c050b24e da9672a0 02b9644c e1368c94 d21877f9 ac984db2 8bf3ab15 b289c41c 362e915d 5648f87c b5749322 6e9001db c5df1003 f396e8b3 7d6bb545 0ae7fff8 5b5dd7e1 909e9346 1a2da3ec 659cd8be 9d6e3ea2 abac59fe 57973bd5 9f1af1ad 5a1142d4 7b0f032d fbb2317b d4f34d4a d9d36497 0f316a21 346c7996 b36c3ec6 fa0a66c8 a2b611f2 87e1feae a5b3276e 8e05a539 5b71e7f8 5b701ab7 dee2213c dd475272 a28a55b3 95d08031 b4112d46 e30e716f d18fb712 2bf3fc03 03fd7035 87626774 2857301f 51524e05 844140bb 61cd5f73 dee40dac bfc10002 e1f412fe 1defcb73 58ef2443 131e6895 cb1a0d41 4988de48 de277bf0 f7df666f afe66388 94a5e607 1e2b4b48 282822b8 ddbd782a c0d90775 93d4f47c ad4ac58e da662a0d 29646145 2960f1e3 e41c91fa 72377532 6f28580c 4b6b9b48 ab402a26 0dc89d7b de4f6ea1 def376c2 8003c57d 488ce445 343d0196 4ef00867 c6e5f59c 6b5000ef 26f0b726 06337c6d dec60745 34ed1f5c 832f30ae 97882dcb afd6acba 8f007767 27d72afe 9fcd6e0c 6a7a4233 d3579696 1365b58b cf8f748e 1fb9c14f 4f6337f9 495ad5ea ea95f78a 4c9570d5 cea3a196 8edbb00e 7c60ada5 f7940625 a097c5d2 80f29f6b 035fc19c 7240f229 a9a0bdfd 25b7e942 c59b0d96 3a4d93ce b11dfaa9 17253430 4d06588f afe8b268 ff67e138 96275790 d26ffc61 c9dd4050 0ab89316 7313e248 09922dd8 cadb3734 8585004a",
+    "pictures": "e7c465db 05a8ee86 7b364604 1cd26b5a f6d14cf2 732a5053 9e55015f 29c24b64 ec874ddc c8b166ec 0f5297ed 155368d5 c625bb15 c7ba8c6e c201ce6e eb8778ac 953bce7d 74c2ddd6 cf3cc81f 79018cde 20e3106f ab9462c8 2b9ecf35 815cc4fe 53f2138b c5c4183d 4ca36881 2be9f00a 9f85ebec f1150fe6 f9e3c249 9eb75ce7 434d099c 25982c6f 2fac0961 da4e709d 6ced2477 2b14c965 66a6a4a4 b04617f0 c39e2cd8",
+    "visit": "00928414 086a3e1c 329b6e66 33e451d0 c31038f0 aa577257 05578b62 9027a7ba 20baadb1 2e4813f0 3ba4518e e1f6a64f ea0e3c40 07a16ca5",
+    "reading": "1160cb46 262e060a 07134c02 66bee890 e2663218 cbc43d56 77e13085 aafd8f95 5fe3aa8e 491c538a 380ee067 83c4dee9",
+    "sentence": "f5aeb6ea",
+    "attribution": "d6907252 12551da2",
+    "exercises": "bac26e19 b6cada1d bdc1940b 67840099 9943313e 36bd6c29 3d11d572 bbbeecf0 c83da4cc 24b79461 8855afdd ada9e3a3 b8aa204f 2c5b7d23 8b8cf4e2 6a63b3da 48d6751e dd3d70f7 622f040b ca098079 b0723ec5 189292bd 21cf3feb b7db5785 63a79d19 895be16b 98edff45 2613f46e dd4118ef 0c4bcd8f 78397df8 e5b3e29a 9554e25d 341e0dd7 f4e0c921 a0594089 9ac50f1e bdc84203 ea647b03 72c672ba 1f12f254 a491b37d 7baa9eec 623325c3 cd6b4d1c 45ea0a51 247b6400 b5224f01 071bdff3 f21573a4 d41ed229 056b8a83 d1b7ba64 391d3970 2b0ed93a 8b007e03 6876d62f ffca36eb a5ad5957 f628c582 815c93d8"
+  }
+}

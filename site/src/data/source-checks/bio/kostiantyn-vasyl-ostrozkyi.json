@@ -1,0 +1,161 @@
+{
+  "page": "bio/kostiantyn-vasyl-ostrozkyi",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1086,
+      "of": 1086,
+      "text": "cda8fb08",
+      "faults": [],
+      "statements": 385,
+      "named": {
+        "wrong": 5,
+        "stronger": 6,
+        "reference": 9,
+        "uncheckable": 1
+      },
+      "settled_in": "#14414"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 51,
+      "of": 1099,
+      "text": "47082246",
+      "faults": [
+        {
+          "words": "114d1c61",
+          "kind": "stronger",
+          "said": "Князь Острозький очима XIX століття ⟨https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D1%82%D1%8F%D0%BD%D1%82%D0%B8%D0%BD_%D0%9E%D1%81%D1%82%D1%80%…",
+          "why": "Сторінка Вікісховища подає лише автора й рік (Теофіл Копистинський, 1886) і нічого не каже про те, що портрет із монетами зберігся тільки в пізніх копіях; жодне з названих на сторінці джерел не згадує портрета з монетами (Бондарчук на с. 49 пише лише загально про «переважну більшість» із понад сорока портретів роду Острозьких у копіях XVII–XIX ст., а Бендюк на с. 51 говорить про пізніші копії портретів Януша Острозького, а не Костянтина-Василя).",
+          "settled": "corrected"
+        },
+        {
+          "words": "0857b964",
+          "kind": "reference",
+          "said": "Присяга Короні 24 травня за Волинь і 6 червня за Київщину — Кемпа, с. 196 ⟨https://wydawnictwo.umk.pl/upload/files/OPEN%20ACCESS/Konstanty%20Wasyl%20Ostrogsk…",
+          "why": "У Кемпи на с. 196 ідеться лише про присягу 24 травня за Волинь; присяга 6 червня за Київщину наведена на с. 198, якої в покликанні не вказано.",
+          "settled": "corrected"
+        },
+        {
+          "words": "5132bbe9",
+          "kind": "reference",
+          "said": "Гроші записано «на шпитал и акадємию» і «на манастыр» Святого Спаса недалеко від Луцька, на селі Дорогині.",
+          "why": "У друкованому тексті Демченко (с. 110) стоїть «на манастыръ» (з твердим знаком «ъ»), а в цитаті на сторінці «ъ» опущено («на манастыр»).",
+          "settled": "corrected"
+        },
+        {
+          "words": "0311c315",
+          "kind": "stronger",
+          "said": "Відомі олійні портрети — пізніші копії.",
+          "why": "У покликаному на сторінці джерелі (Бендюк, с. 51) пізнішими копіями названо портрети в шапці Януша Острозького, а про олійні портрети Костянтина-Василя там узагалі не йдеться; Бондарчук (с. 49) каже лише, що «переважна більшість» із понад сорока портретів роду Острозьких існує в копіях XVII–XIX ст., а не що всі відомі олійні портрети Костянтина-Василя є пізнішими копіями.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 14,
+      "of": 1098,
+      "text": "52be67d6",
+      "faults": [
+        {
+          "words": "ae25518b",
+          "kind": "reference",
+          "said": "Більшість портретів князів Острозьких збереглася в копіях XVII–XIX століть.",
+          "why": "У примітці ev6 («До свідчень і нерозв’язаних питань») джерелом пункту про портрети названо лише Бендюка, с. 51, де про збереження більшості портретів у копіях XVII–XIX ст. не сказано; це твердження походить зі статті Ярослави Бондарчук, с. 49 (яка є в загальному списку джерел сторінки, але не вказана в ev6).",
+          "settled": "kept: the sentence is right; the note now also names Bondarchuk, p. 49, who says this"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 1098,
+      "text": "check3",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 40,
+      "of": 1098,
+      "text": "check4",
+      "faults": [
+        {
+          "words": "e150fc3c",
+          "kind": "stronger",
+          "said": "Літопис писав православний, лист — католики, і кожен мав свою причину.",
+          "why": "Тимошенко (с. 120–121) називає авторів листа католицькими делегатами, але не зазначає віросповідання автора Баркулабівського літопису й не пояснює розбіжність між двома свідченнями 1596 року тим, що «кожен мав свою причину» (на с. 122 йдеться про конфесійні симпатії пізніших істориків щодо суду над Никифором).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 1098,
+      "text": "check7",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "7710011f fef8a859 5623f3c5 9696efb5 f5ec313f cc70aa6a 13135ca6",
+    "title": "94007a01",
+    "role": "2ba3ba66",
+    "period": "b099147f",
+    "opening": "e3641586 28b41c8e 7d038fc5 982cdcc9",
+    "chapters 1": "9216705c 48ad587d 98d06a25 1bd15e84 d590c60b 9e2adfc8 e625337f 5f5ef1d2 5c85ebd5 f34512c0 b00a0350 4e16c6fa 5052d1cb 7b76269f f7284987 f8026496 ea72456c 109f1ac3 98ca5263 4f515dcd 4235604f 0b9e3f74 2bd1e7f7 9e23bac2 49445205 8803ec10 4182a401 c9f3d175 24ccab5c 03a69575",
+    "chapters 2": "a4e10ba1 16431f5b 48711786 8aa50271 313f7393 27d43f19 cfda86b6 d4f4acd5 40ff0608 40c8f60a d370ee7b 3190ede5 37eb6be8 6f1188ff da2c6725 a96e3e7d b239458f 4e2fd659 3dd3c34d 6b1ee171 7b1cfab0 c2abc860 28bcf156 7a151427 0e74a8ab d43c3e85 4553a445 11191f9d 7ce95db4 8c7f5d6e 2fcd168c 121d8453 652ceafd 3a470f84 4ba09a89 bee2a843",
+    "chapters 3": "d7283dd4 acbaa392 5f86d020 551bf8c1 1ccb8227 2cd5fc3c b74df08b ede33728 6668443a 62fe5fca 3add269e d3e85c20 5443a981 79ae6af2 4fbe4360 feb21a00 192fd3b7 64592436 d42ce67c c92c57cc a46ad14d 2c641b43 82288a6b 9d7f69e3 48dc7240 639f62f9 74597d74 1773cd3d 742d43b1 31412890 0379aad8 f4a4228a 8666b95c e36b0b27 4d7e15bc 4f988d41 6d498bee 0e0d9191 5a225efd e363903d 5121ae73 b53f18cd da970fbb ff25be19 5f6936a0 a2b10803 493fc301 05f269b9 36dfa989 2ad42922",
+    "chapters 4": "ef4d869f 33d7ff9b 40a10baf a9d6c5e5 7a8a6008 0aea6572 5c285677 13c94f78 8eb179bd 2aa48a88 5f02b8cd 85e22558 ee9010de eb8054da 745c96fa 8dd10037 a38cf067 2971eb1a e94db9ce 3385d28c 950f052d f66954fc 0cff2701 d8fff908 a08747db e834ead0 c63bac8f 173a0c11 02172bb2 ef416224 40663c52 674ba5e7 da98931c 7ed911d3 b99db907 a996126a 83bd8417 ee98ef24 e8bc7b6c c7e576a5 7ec30e38 f2e28e1d c7f119ba cd451987 4f8439a3 a6a6146b 5f72856a 44e8e20e 9bb97121 6fba7087 15ff07de a009a291 c001fbc1 7fe2a85a 66177c13 75f86dba a00562cb 859826c1 98ff4833 809902b1 37a6a89e 44f13e4e 101efdde 4df0f3a5 92678e4d 8fd941f9 bee31300 ee66ecdb",
+    "chapters 5": "c44ee264 6845e4f7 c71f9d74 cc52131e d744b44b 08799c76 1df2246b d8b31f2c 863a35f7 6c596b55 19cdec96 b7dfa93e 071f536a e78c96cb ac9eccc6 fe437196 f9ae8544 7de91201 0d10f69d f2be0588 382ac73d b12590c8 a319a663 fd0c968e 0fc51adf 010b11f5 f2abd538 42279346 247ebc91 20eb7675 3dbc303d 90a1bea9 ca11c662 bdbe244a 4ef4d09a 166eaf0c 54626b74 5a659a88 bcef8dc8 665d74b1 7aa09fe1",
+    "chapters 6": "c7e4ddc5 3d04cf2d 1f949677 d1a21f8a 824865ea 2285c3da ea7b073a b47f013b 8a77ec2b 3dbe243b 9035d4c5 fd215d59 21625d2a 47e656ca 8050a357 d76f54c5 9713d955 56cc88ba 09376e35 dc1141e8 08ef7842 955bad90 4bf3aa65 4c197492 e817486d 3804d0d5 b84b21e6 87eaa023 fea9d044 5b8dd0d3 4dc625bb ea8f63b9 fe9e334a bbbfed39 8c564af6 149c6358 86df07d8 80e201af 4181a1bc 6d8eb027 8bb245cf 7a096f68 8030eea4 d8b1d890 13f44525 b1b45920 bfbf6cb7 b27acb95 51bc81d0 26d9622e 8338b3ce fc4c9674 c3575e67 0a7315a2 98a02759",
+    "chapters 7": "1b257e9b 24a715d0 97d4d56c a18b4208 a52db03c e316b650 56932668 cb780ba2 b29abadc 0be47b1f 1888d902 52da0512 ec82f373 4123b320 a6e41ae6 5b15f210 16711f7f af6d4837 d73c401d 50a0b218 b3c94f43 82943827 8188c232 4b0d2de8 3f75760f d0077ebf",
+    "chapters 8": "e6296652 1c457032 f20387e8 2ac659d9 1347ad0c ab2b2d97 8212866e fe66dfcb 5d1cef2f b9856fa3 c123fe46 73bd1197 db8eecc6 b9b1357e 25e926bd cc7fd647 17b6e628 f12e136f 6ced84cd 52b1445c fd4876cb 413be239 a9628101 ab9d2a37 8a5d657e 0340d95f d11df156 0a1e855d 1c488f4a 61ad1c7f fb69c310 c37a7fc0 ce1df4e6 4771ed14 df7fae78 12738d81 223f4fbe 3cd1b45f 2f7f78c8 fe5be0f9 3ef39bd5 5724abeb 86ad46c7 c1262a90 dc2ba5f2 dc2c7bcb cf6b9399 50fae498 0790791e 9d84439c f2be8225 8c061a36 ab53ae2e efacd7d4 403d6f36 7907ba3f 2bed9cb5 4661a574 0bffb023 07d55a40 a09e1b99 5de672cf 23509652 782f6c9c dd4ac631 c4af6c47 a61b7308 7ff3548d 18986957 8e372f3f b2db36c5 e5c9b45e 778f71f3 003d3915 7229825f 4dbe3dff",
+    "chapters 9": "13e30861 dbc70961 87665809 b1fb94e8 23a2ecb3 3dba2cda b299ae0c eceadbfa 4b827a89 c142ab88 be7d44dd ac9350f1 71ceb5bd e74d58f7 c5e318f4 321ea1ea 470aae64 6fc6beb8 7fdbecff cae702f3",
+    "chapters 10": "0aeff75f a70b5cf9 4661b654 acadcc1e 963a0dba 9735308f 073ed184 4d01e824 6f8a6844 e22eb0e9 c947b7ed 0b853aff c3080495 e8d04374 0cf5918f a8692537 b323ecc4 92efc97b cb7bdc61 acfbb4b9 d6340d73 c615b2d5 2c77f243 80358d8a eef0dafc 5a9a2f7c 4df43e17 35203af8 9e4e40c6 f1a88e0a 518ad308 debf5b87 6eeffd46 8bc0eb4e 06bad7bc 7b95b98f 5a0b1912 f29041df f7a18fa2 9abd6b43 2f07eaa5 e2941130 5fbcb52c 6c5a9da4 15e3c754 14afa533 a0dc4b6e 517e2502 b31fb295 f14fe3af 08c93d4a c2d60328 e7af5264 ac9c9f06 97776f22 681c02ef 45642be2 a9b87e73 7179bc3c 59f711f9 9bbfe8ad 85f43171 db0428ac a679d3e7 d23c109e 219d51d0 0c1a9881 9f71dbd7 0e1a9696 740e90e8 9ddfedb9 0c073ec4 4b1849eb bfab8e24 9e910b26 59bba76e 3f9e0b95 9a629111 7b0ff15f 59d71146 8d6f29b9 4463a4bb 787a9fbd be614e8e a5d95f2b 17ca32b5 a90977e2 7d51f511 2e3a8fbd a0f52a0a 6f67d45e",
+    "chapters 11": "bf35c1fb e72fb3a8 448a1414 5befe0bb c736df70 e35b59a8 c0cacef7 cd5c9462 344a98fa 8bf50c9c 33c84031 2398ae4a 62dae8c0 977a8f86 1b13a189 af62db85 edb6bfc3 910e18a6 23176b9f 81d25b7b 9519171c f32b1395 8fddc335 f1aa9819 4d812ece a8b6c6c7 fb907cbe 1a3667d8 6662b9b1 202637a8 863bc94e 3c25f9e1 b4006a5d edc7a8ea 8ea82904 83673cd9 034c6c17 31ffb908 16afe752 8cc312bc 3ae28078 b47461b0 7e94a29f",
+    "chapters 12": "1a175696 8ed140d3 69d6d285 c348cdf0 70a1b651 75e64c56 4247c5c6 76e7ce81 fca2f15c e6a52d7d 05ba35a7 42e412ff ee29d9d2 fac66658 07c5bba3 47d720fb 5936bc30 321e136d c996d8fb 3dd1abd5 9778226e 53edbb35 dd97a2cd 6a427369 4cc4e558 5ab7586a 3c158372 31df0b07 201ceb06 6d4c587d",
+    "maps": "9c87b03e",
+    "stops": "3aeaf941 1f9d001a de0d7be5 7a13b89f b4d36e3c d6429462 46c29232 17030bf3 80532272 9a464109 d6376bf1 0bbe2c4d",
+    "glossary": "4df3eb97 4b979e9b 810655e8 cb34b4b7 e4da7067 9e71cca9 361d71e8 0ea31f8a b4914fdc a108eec0 d96bfbc5 5b5b27ff ded2b7e7 a7650266 d187a91b 0ee29c82 c5da596b bd844cb2 06f726a1 dbed2d0a a58617b9 63777d23 a60ba213 d855f2e3 2d818bfb 5638aad2 567fae5f bfcade76 9eea1e73 da803c10 db993e2e 20c8fe33 abad5819 620c0cb7 1dca2c88 4f032031 c5ea9f00 f8948b12 6fb74c8a ef0027da 7d46e232 3ecb9ecc f87372fe 6e8e9927 e32fb226 3399e3c5 05d552ae 6a4d81b1 6dffcb1f bc3536f3 c792620d fa779819 fe29215c",
+    "years": "a37b1a54 64572187 3346e836 7bec9c30 dd3a210b 08bd840b dce68020 40361a9c 752f522d b19663af 981aba52 2bfc9516 452e754d 38dd672f 96d51693 49c6cf66 85e236c5 eeb93d8d 700c4641 151f440c f03294e3 064b0a91 4e6c755b b7dc7e3f a79bec6f 80bf2605 0943fb68 a3fe7c85 f6552b2a e9cc82de 6a62d41e 81b2a7b9 f4847cd1 d53707d0 02961474 93493bb0 1d8daeae 613db41f 81872d44 edbda169 bf3ab80b 1a3c4702 44ecfea0 6840e53a 47305f20 590845d4 ab7e798c 60f21624 594a5eae b6aea460 f634e012 493455cb 6a8185c0 0ee38a5f",
+    "family": "464a4516 49b4ae25 8c9d4b49 a0b0f90d c2079a41 227395f1 522c1c09 f4120d9e d8eb74ed 7043852e 1af0734b 9b06eae1 5ba0d0aa f99936b3 cc4c89f9 dc4f34e9 3af0510e 9ecd2f35 2f77d3ed 5696325c 7666c9ed eaaa07f5 60fd8a91 0a0ff476 35a7dae3",
+    "afterword": "8231da8e e8bc0136 6b192b5b f8385d70 79341162 554d3d54 cb030dbd 39929ad5 311a21ab 10e63b07 415e1a9e be319411 16c0df97 5d631958 a3f0388a 30ca790b e31e8eb5 d04acb3c dbdafc1b 3972d98c 589b8ae7 5fe568db bcb4bbbf d788ed39 53df44d1 fdd5c729 9d4247f5 f4681a3c",
+    "world": "acfd2d9a 58efcd12 2461dfa8 379c9bf0 ad6101c8 c0a64b31 3ed7930e 3ae2e0a5",
+    "witness": "a4f133d0 5ee3fb1a 8c50868f 85044cf2 2f91d136 cc129424 f356ac8e aa355c41 c7920d28 a00c3678",
+    "unknown": "dfa24042 7e9ae7c6 d0fadd26 ada1b9d1 d4befbb2 ddb2b003 7e341306 7071d778 5471b38b fc7bf94e 6042bcc7 66637227 d27e1220 41960224 8eb67843 7cde3dcc ed79456c 4bdac794 abc1444b 70d4590d 13a746f9 6e7db877 762a473c 67fe4718 d772d113 b2acb235 f85a8b42 3c0c4b62 127566fc 1ed0fc88 057988d9",
+    "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 05714ed7 ead2ddc6",
+    "sources": "330b1a97 663769ea 4676b8d5 349bf05a 130b2195 8bc98e3e 28af21fa fba39bb6 be73bc27 23680901 b4f89b96 8d1fa42c e713b086 ac16a3db e6a16885 3a86cc03 e34402b6 c90f81ec 7ac99a2f cd8a8f01 0e2593f9 dbf23f60 353e23e9 5ad900a9 4a235fb3 d628bd3a fbaaaf31 35e3d683 9ef98359 b7014131 d8637169 9a9d659a bf935dbe 60377326 52cf074d 3ff27d8c 0d0be7d0 b9f88923 94458a28 1be619d8 6737ca0e 867465ad 830554f1 5a34cb7d cd140547 f73e1ec9 56790cbb e77406ba 2eb0fa30 b5749322 02264ed7 921a39ef b845f059 b62e3e20 16727473 1fab1923 aea4cc25 657de44f 79c33d81 b25cb772 2563a1a1 ff4d60e6 e1f7bb06 df370543 0aa922ec 260e8530 0f356852 c7ce5400 7c3d5df1 f722f9e9 6fdbddb9 8a887caf 5b691c5d 31f210a2 ddb48520 7f3b71e8 997a1543 1b8d72c0 004e8f7f 8cc5fcb0 3f72d245 53ac2b44 95f9229c e9d200c0 bd3e8c9f 27531e4a 6a94c8f7 8bf1ef72 2b161a82 ad6cb0f1 acc71a98 ae046629 85683772 b3b2921b fe9de9ad 5d5e45a2 cca3a811 b3a597d5 27235877 12b76735 34e53fe3 a68f7920 ce7f8dca ccd34b82 46720f4a 10730dbf 39d1b840 b5a192f6 95ec6d64 90a358f1 edf904a9 6636bc1c bc341a73 6bec560a 3d5d0172 81558908 1ac1b59c cf292d6a 1b647421 fb75e1b1 5d6ac1d9 9f15131f a8ecf9f1 948eb118 5337c38c 288d46e9 5861e4a2 62fcabcb 118d398c 6a9d574b 88f8cbf3 3da0471d f4d6838e 80afa61d 07fd352f 25898ba3 a07c2028 baf2c240 f3649466 00d99cd9 1e828333 fd97d6b7 5bee9312 0b5ca9fd 6f9c9481 d77c3708 2bd1ca1f 81a0805d e6f33440 f83d9e11 d63ddf3a ead805ce 4cb56194 39a0016b 464c92fa 2d7f5890 2e29571e 7444b1b4 debce517 afe8b268 6a806fa8 5a2b7a08 455e5546 fc92bea9 e016c884 f46f1a0c edbcb996 5d442201",
+    "pictures": "2d3453be c9c1d747 0cdc52f1 aa1dfd4b d232917d 60ffae39 1e371222 3670a873 6a95fe8a bbf8912e ab20e792 b7c5dba6 7facc249 d5a5d2bd 1dac81d3 5b953bda 53a718d3 8ea324a9 ce9b3d4f bf5e951e 04f50c72 2072ad85 28c53fd1 b3e24dff 52136d7f 2b70992a 37bef1f4 9a0e3a9c f19d76a0 1d189e5f e9276c50 2f58b41d 9af8aaf8 d49116c9 c62fb253 3ce2fe0a 6297b306 9fb3e7df 6aafce41 2f8d663e 1ad79893",
+    "visit": "00928414 086a3e1c df7462d0 3dfa7d63 bcd28650 edc9dded 10ad0e89 592a878c 329e9d60 3e5f4666 935382b6 be1fb1af",
+    "reading": "997fe99f fd6370f5 bdb6ebd0 10af0a7a 9fa14997 abd243a0 5f60099a 49cb9a4f 1d3e70ae d7a514fa a850b135 0f3f330c 6a620b41 443a21c3",
+    "sentence": "beab0e66",
+    "attribution": "c66cc73b 67cfda35 4129b0b1",
+    "exercises": "bac26e19 b6cada1d bdc1940b da0dc70f 89ce853e 11c20544 6e37a730 97ee1ff1 3fb3c94d 31b7e04a 88b71908 eeafef45 19a55385 12ac00aa 8a27cd9f d8978930 bfa3dd73 b1e56dc6 a6c678fc 774c3c94 8693a8f4 9182ccb6 964a81d8 40b571af 55f23ed8 c9da1e24 02638e0f b02a8806 2ee242f8 c1a92f84 ae017bb1 b7216455 9217fc15 51bcfb7a b19baed3 ea489c25 017688bc a1f6107c ee1f8170 d205249d bf854b47 c567c304 f214055f 8ed96677 c0d76504 b3c4c2ac 220036e8 c68f3154 c05b98eb 9928b434 1adda279 815c93d8"
+  }
+}

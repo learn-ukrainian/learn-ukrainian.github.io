@@ -1,0 +1,132 @@
+{
+  "page": "hist/orsha-1514",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 560,
+      "of": 560,
+      "text": "ba832bb7",
+      "faults": [],
+      "statements": 234,
+      "named": {
+        "wrong": 3,
+        "stronger": 10,
+        "reference": 2,
+        "uncheckable": 3
+      },
+      "settled_in": "#14410"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 46,
+      "of": 573,
+      "text": "2c19b82d",
+      "faults": [
+        {
+          "words": "e0794544",
+          "kind": "uncheckable",
+          "said": "1503: Москва забрала Чернігово-Сіверщину.",
+          "why": "Посилання на друкований підручник «Щупак, «Історія», 7 клас, 2024, с. 329» на сторінці немає; локальна база підручників MCP sources порожня/повернула помилку search_text, а спроби знайти й відкрити PDF-версію на lib.imzo.gov.ua (HTTP 403), orioncentr.com.ua, pidruchnyk.com.ua та shkola.in.ua не дали доступу до тексту с. 329.",
+          "settled": "kept: the checker could not open the textbook; opened since: Shchupak 2024, p. 329, has the year 1503"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 573,
+      "text": "2c19b82d",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 41,
+      "of": 573,
+      "text": "check4",
+      "faults": [
+        {
+          "words": "34300875",
+          "kind": "uncheckable",
+          "said": "Про назву «руські люди» — підручник Калініченка й Олянича, 2025, с. 30.",
+          "why": "Підручник Калініченка й Олянича 2025 р. (с. 30) не вдалося відкрити: MCP-сервер sources повернув порожній індекс (collection_stats={}) і помилку для search_text; lib.imzo.gov.ua перенаправляє на plain HTTP, а архівний CDX-пошук на web.archive.org повернув 503; пошук на pidruchnyk.com.ua, shkola.in.ua та вебпошук не дали відкритого PDF цього видання.",
+          "settled": "kept: opened by claude-opus-5-6 in our copy of the textbook: p. 30 has «руських людей»"
+        },
+        {
+          "words": "f3ad07cd",
+          "kind": "wrong",
+          "said": "Чоловік, який привіз мир",
+          "why": "Заголовок стверджує, що Пізон «привіз мир», але він не привіз миру й не зміг помирити сторони (що прямо визнає й сам розділ: «Він мав помирити короля з московським князем. Не встиг»); за листом, він привіз лише слово «мир» від Папи, яке заглушив шум війни.",
+          "settled": "kept: the section says at once that he did not bring it; the title is meant so"
+        },
+        {
+          "words": "d707c7be",
+          "kind": "uncheckable",
+          "said": "1503: Щупак, «Історія», 7 клас, 2024, с. 329",
+          "why": "Не вдалося відкрити с. 329 підручника Щупака 2024 р.: друковане видання «Історія: Україна і світ» для 7 класу (Оріон, 2024, переглянуте на issuu.com/kreidaros/docs/istoriya-ukr-i-svit-7-klas-shchupak-2024-s) має 288 сторінок (додаток Дати.pdf на cloud.orioncentr.com.ua не містить 1503 р.), «Історія України» 7 клас 2024 р. має 192 сторінки; lib.imzo.gov.ua перенаправляє на plain HTTP, CDX web.archive.org повернув 503, а MCP-сервер sources повернув порожній індекс (collection_stats={}) і помилку для search_text.",
+          "settled": "kept: the checker had another edition; in ours p. 329 has it: «у 1503 р. Москва захопила Чернігово-Сіверщину»"
+        },
+        {
+          "words": "e77854ce",
+          "kind": "uncheckable",
+          "said": "Поруч, на горі, стоїть замок князів Острозьких.",
+          "why": "Для твердження «Поруч, на горі, стоїть замок князів Острозьких» на сторінці не названо джерела: посилання у цьому пункті (https://www.oa.edu.ua/ua/info/news/2020/08-09-01) розповідає про стіну ратуші й дошку в Острозькій академії та лише побіжно згадує «до свого замку» без вказівки на розташування поруч на горі.",
+          "settled": "kept: the place of the castle can be seen there; it claims nothing about the event"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 573,
+      "text": "check7",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "when": "9acd7d74",
+    "place": "f8dd4eb7",
+    "title": "6e912e82",
+    "period": "5e4f647c",
+    "cover": "67f6b03e df7235e1 02ea256c 4f68f0d6 228fdc1e",
+    "nav": "1a28b8a8 b6ac9205 96951c44 55551a45 adab11ce",
+    "sections 1": "72ebdfe0 5d9ad63e 31ae86be 0c0992ce 39df6127 5db9e50f ffe69485 3fe473de 6b813f67 530dbb54 84d066c7 42ebd341 47d8566e f62907d7 a16c5916 c51db4ad 019d7ca8 a9cf58f4 6eeb521f c31d5250 d61be030 178a01c3 70206b48 0f946243 2d5a5b8d 56e8d5e0 a7fb4ab5 bb58e180 c9212994 8f11e61d 09ad742b",
+    "sections 2": "1ff25043 57f6c7ed 29266715 891c9d1a 64b3ddc2 ccc95c11 440ea5b1 d8364672 01d71214 a844e932 2264ad40 cd4c25c7 b8966858 50454fde cdf9be67 e32a4848 c8168a06 5a67bab8 cee045e7 c3071080 4c3c05cf 5dba07aa f06bdd9b 442f9f11 82ed4bcb 39615d8b 42779a22 3c9c899a c764dd65 7ebed94f 4fef61f7 4b3dab7b 11163f22 fd94a1b6 45d89a8b 42c60111 caee3e7e f843ea41 2916e892 63aa9f03 55f13be8 020501f5 cf20c827 9faac6d1",
+    "sections 3": "280b119d 4749b4ee ec0c15f5 17a0581e 743b790e 940ef377 579e904d dd0a6bc3 07c62e86 942026f3 ba6710b1 15f98c47 feb9ca90 0ac181d1 bd1af989 24ecae8a 9063e720 25642679 8737d8ff 7cf0169d d48aa67b b129f32f",
+    "sections 4": "d93a87b7 f8b4b6ad 8c898a1d f0e6d749 fc5fa218 b8c4e0f4 2d4a3d59 db923b95 9d3a2e82 0b92457b 27cf61af 3cbce0fe 2e7d2482 2aad58c6 6b99d51d 0ecb85dc 803e0e7a 18b1e809 550eaee9 0861782b eb7a847d 0acf3599 cf82c6aa 16caafec c5a2c52b 4a5230f8 ce518cdf 68e69071 3107f391 e53d2a6f 9cb3eb53 f7931d35 df170ab4 9d4d7501 bff3a052 68f865a5 dff1dac3 01c5d065 f3dad7d5 9548029d 1d2f41f8 36062d94 cc56b3f5 34e7dc61 ae524341 311c947d 076b953c 59b553c0",
+    "sections 5": "af6e10d7 49a3169f 5d3f67db 11b1b8f0 a14ca18b dd89d99b 3103745d f90932b3 bbbab49e c58cd6a8 dc55012a f0e055e0 b6d0c297 cc10b603 47a8fffc e1ea6451 4fbcec20 ae599b6d 949058e0 6fd1d0e0 ecc2e1aa 087ec8a4 d78a510b a8870557 6f62bee9 170251a4 a2dc1e1e 1fa41358 e79b5390 912882eb 6f816fb8 4879d4da e9f9964b 6facebae 2ec610c8 4ec4722e a0c58f1b 7fdb9b2c 949164ce 4c73b953 9972fba7 e25c2cb1 d2dc057d ac0a0640 110323f1 ce29406e b8061fcf 05f38701 3c61b6ab 7dc98ddd 7404bde3 e0ce6901 9ce4691f 299ef7a3 e64d565f 671cf5e5 33eaafc6 c8bbfc21",
+    "sections 6": "168ca91a 36b6410f b5f561f6 e9b74665 bcac5b6d f500e86c 47c6d117 ce065fb9 9cd39ba5 876af251 40cd6a3d 6bf0533a 761cd964 c8fd2f26 1729bdd4 6c778ad7 3e8979d5 66b09965 cb230c4f 9d9966c5 47576630 652e6b1e b72c6262 94b2ef7a 3c90fbdc 72933867 75703a94 0ffaacbc 49f065d7 949ec0d3 e4fcfa7e f456658f 1aa8f4e8 5ec35cdf 3672ed7e 84542756 d73ba5f0 4627f271",
+    "sections 7": "b1625ed1 479606a3 812f7544 96710691 2c346071 51609e1f 08cd30d3 3621d936 b1a1475c 28df5f8d 30fc1c88 10ab8b29 c2f33051 58c643a2 9df4d858 1b6af221 4b7c45bc aeb186bb 2a4fe156 d8d283d1 320ab107 3ebca7ea 7b9def9a a8dba146 8952d499 708731c5 e4995456 95aac405 909139a2 1ad1580f 774810ab 97504360 7c417c15 6d33956c 1c68e329 b4ac5641 195c3a2e 1b37125a d2eb62b2 8c06cb4d",
+    "sections 8": "f57ab4f4 427efca0 22581837 f437aba7 449067d2 28e2e7a9 20f9f8f6 c5fa92c8 26f4d828 0bc28f41 4d86eab0 aec107d4 c396a699 33d1c290 f0451154 b8a49de9 0c11e4aa 0a25cac7 05bd37fa be3d3f1b 4a374903 1227ec74 d4c27de3 908aa70d 6267f906 5bd37170 26744dc2 c0508ac1 8e2839c6 4634b337 1cf5e3c3 e2c17e11 93b7e687 5dde27ba 4da1e087 62421294 d015bccc b55b9f3c d498301c d0876c6c 7f25906b 35e5e858 a6ec0fb4 83c39f28 1b2f51cb 3c537d3d",
+    "sections 9": "c3f20d6a e9bcb373 7e4d5c28 771b0cc5 a5940cf0 f2b6eac3 42a463af 099bf35d e5dcb1f8 4a18ef11 4c38a05a 27873486 f431d5e2 2053e2c1 28c48019 4aee44e8 fd4952da ea6d0d0e 8875dfec 7b81cfd4 08cdbbe1 ff4f7209 4fa0930a 8b8f2da1 7d142334 1fd29687 6671d8d0 0ff87cbf 75d829cd f036cb69 5648677f",
+    "sections 10": "7012f520 78ea7097 3198692a c266f9e5 c40a679a d0ede277 51c570dd 6ac9f2b4 53f37e6a df8dd1a1 c0072bfb 25b97fac 0ad5cfb5 dd3e29d1 ff30ce7b 46afb7f2 41b1a9e9 89c04c03 b2f9b3f3 0fab26a5 50785765 58184315 05a09090 e9b2cd88 9438b26a adeee089 698e7403 a38aac34 ce9d57e1 2253c3a4 cf264f6f 1a9dbc51 0a3313e6 9a4b5bff 51f714ce 0fbfd8aa 328b1520 6edbc37c fcbf9688 cd3d435b 41243028 c207c6e9",
+    "sections 11": "34f7779a eb0d7e6c 7a4ba28c 19221f20 7bd35bc9 5c8f143c 0d6f89ef 7ab7680c 070bf04e 238fbd5a a57be0c5 d20064e1 849fd741 7c1b0ef4 ea3c2a6b c5546c9f 7ad16afb d0710474 977a702c 04b99670 61ce739b 3f0c30c2 bcb63622 3afb5682 10640d4d 4941830a",
+    "sections 12": "e60442c9 e83cec0f ab7bfcf0 0a8169b3 2450db57 e84289fd 626a9151 9a5f9407 3eb5ebbe a9a13fbc 8f178413 bfb4ead4 ec00b110 574503c2 4821239f 36dc7572 e41e8c28 1ff0e638 11cd6f90 3b8102d5 091a0cd2 ebd0ab13 d402fb99 dcb67d1d fbb1b5d4 a632b121 e9f1f87f 4651cb88 2ca0033a 23c7a90b b0714bd0 4a3bb2df 4a579991 79eab7e5",
+    "sections 13": "06390c00 111bd523 0032c9b9 7c480ba8 ac1048af 157dca55 b4ace317 ce184113 26e0508b 463d0501 c148ac3a 09e9e501 d2fa469a a94fcdf5 44a69678 ed307786 e5ca6b23 c788dc70 23bea182 c8af1610",
+    "sections 14": "d31fc7cc 0253d0ee 1b5d15ad f0e59ee6 47919456 b2257fa6 657ef886 7e2ee5eb",
+    "sections 15": "a312532f 9f95eeb9 89075cc7 65d51e54 9b653128 a48901d9 80a99c0c 9f8b2c38 69f64600 e346e4a1 4725030a 923e11cc fcdd5518 f50f0153 8fbdeb4d ace8ca13 8b11f7a4 5ad7a6fd 2dc31e82 84b7f859 1a6faffc 5534be19 a0954a7a d486beb2 e543bd0f 959928d9 e8b0c16a bb2492b9 d5ffb6b1",
+    "sections 16": "6f8b7d1c ee7340e8 5e11fbc8 ced6e282 c6ea3d9d c5a7e1d3 b0cb6cee 02ed26eb bc7247e5 087726a2 012812f7 8e03d993 d4b7393e 14e6f6b9 11814383 2bea1eea 98b82e9b 418b000a aa011d8b 88f9cf22 4d06b7ce fb5007db 99fc1052 0cdfca4d f0a3059b d592d53f 5e9dc3b0",
+    "sections 17": "a1a45cf3 f25796af 6f5fdc81 6deb9966 f4335485 95771d64 9b7e3571 977b72e4",
+    "whats_new": "252dcfea 686ca2a5 e37d844d f7fa0cd1 35ff0c3b 3e694669 2a17fbdf"
+  }
+}
