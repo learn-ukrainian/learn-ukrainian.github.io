@@ -4110,6 +4110,36 @@
       "of": 1194,
       "text": "e5237b16",
       "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1194,
+      "text": "76a353d5",
+      "faults": [
+        {
+          "words": "6998ec21",
+          "kind": "reference",
+          "said": "Сам Грушевський називає ці чутки курйозними на перший погляд і бачить у них глибоку тривогу.",
+          "why": "У примітці вказано лише с. 420 (#page=4), тоді як слова «куріозні на перший погляд аґітаційні поголос-» стоять на с. 419 (#page=3), а на с. 420 є лише продовження речення про глибоку тривогу.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 1,
+      "of": 1194,
+      "text": "1cc93fb9",
+      "faults": []
     }
   ],
   "sentences": {
@@ -4125,7 +4155,7 @@
     "chapters 5": "c44ee264 3ee9901f 668e9a21 71669a13 0f8cbf2d 4390ddfb 7e87143f 6fb16037 8bad1186 3661b4e1 7ac728bf 9fb73938 d840529c 9f2afdc7 24274b86 0ecd3ed0 5a6f08db ec1bbb1f 3b726c51 29907514 a8da13ed 5627b90f 9e114c3a 95187a8a 78707b28 04a85aca e64672c6 bc0dc64f 2f1b809c 99f1812e d5a7be0f 53b9816b 6da2bb5e 1226c5c7 28561501 b8f03279 0ea6f175 56ffda60 e210c02a d48e0147 ab00f71d 4a6e0602 ee40cf54 b6cc6803 9572d5b8 71f8279c 0b4281df 52ad0f74 5116be42 c8cb3283 45d19fa5",
     "chapters 6": "c7e4ddc5 042fe2d3 9805c305 95ed35f6 ad9bdee4 d698f3a0 cd32cab0 a3412a48 afb2a281 4f0c70c9 d7e31271 9401d313 fd75ad42 e31c333c 88ce7f70 cc390541 b1bf4dd0 3c9de63e 24f18f4b 826910b6 8632188e 9342de35 bd1515f4 0eb4f580 e7e7b3fd 25e9e4d8 0d0ab255 04bbb897 cadae186 c2f67624 f668c231 54e34f0e 95180c9b 846460c1 bcc438b1 f05adef9 bd255e96",
     "chapters 7": "1b257e9b 77bb67cd d8cab802 73016630 6f87c63f 3c35f0a8 4c62f459 a16f179c 2eadbbca f50c579e d3674dce d4fa9fdb 797627f5 819210b1 d2512b54 10f20230 af58465f bc4c14d7 540bd9a2 d65c856c 024df56a 28417fd0 fe9c23e1 f1d22310 0ad54570 89c2165d 3c52a9c3 540ab55f 7057b034 d4246682 3fcf2ee5 f50b0122 2725d43e 5f19157b f8825c66 3aa9e593 960e1cab 75fdb850 eb92c78c 701621bb e10d7635 55ad55e3 f6750dea e4136b2f bbb5fdda 416a259d 94869070 46bdd20e 5785c39e d195b06a d02c2ba8",
-    "chapters 8": "e6296652 5c977ada c8ae3b61 39941262 2038088f 6e4efdb5 6483163c 62eed1e4 f2f5c419 0572346e 5337b7cd c95ccb5c db848943 1312762c f95dbcab d10b734a ff7a974a 3b87f035 69dc4874 e7f10f5f 6e0bcea2 28c33a10 b52ea3f7 b0d40b59 b73030a3 207b209d d0e34af7 6700fcf8 9e50ed97 7f66c58f 7d2895c0 bf605e96 a5c65bf2",
+    "chapters 8": "e6296652 5c977ada c8ae3b61 39941262 2038088f 10cef73d 6483163c 62eed1e4 f2f5c419 0572346e 5337b7cd c95ccb5c db848943 1312762c f95dbcab d10b734a ff7a974a 3b87f035 69dc4874 e7f10f5f 6e0bcea2 28c33a10 b52ea3f7 b0d40b59 b73030a3 207b209d d0e34af7 6700fcf8 9e50ed97 7f66c58f 7d2895c0 bf605e96 a5c65bf2",
     "chapters 9": "13e30861 1d6bb463 1ee85205 7c8083d4 ec4c01e9 bb905fc7 3cd241a5 54eedc23 82eb0f79 7dc5bb53 609e7a95 dcb662bc d679672f 522e2267 100c5e18 02b09849 5d370b27 ca7ad5a9 ca9b0af6 e26c7705 5726487d 9c680b7c ef3e61df 2b1925db 60f815f4 a7a33e22 eecd8c98 3fb00b90 48f83d7d cb821364 e3ddcfac 4bea78b3 9dd9e6ee b91c9fc8 2d7a677d ef816437 ad7d8ce1 280ba6cc c887ba68 d7ff8709 2c5b7c39 bdebfc85 e1ebf3f1",
     "chapters 10": "0aeff75f 2c64d4ee 5c79e2fd b74da979 38b8b662 311a48dc fa48ab87 315be351 69c1d5e6 a567c2dd 41c82c7f 7039f937 3a0bf07a 70c127a7 db139d70 d9341bbb 4a40e26f 2ac1c6b5 c1651af3 2930999b af99be3f 817269f9 6eb1daa3 96b7d459 383827be 468c4402 df58d3d6 fc9620a6 3a110699 3ae8bc13 73ad97fc e74cc942 a895347d 91da86be 242c4425 960ec62a de0bc6d8 dae4f6d5 4683d656 25ce3f97 52d774d4 99440fcb fe957f7c 55dbc314 e7506634 24a34306 d26fee2f 732e1495 826e8ccd 24357032 5ebc2432 e2a86f56 cef78a93 c76677f1 6b04d835 873244db b8285a4e 595a0dd1",
     "chapters 11": "bf35c1fb e6477695 12c751fc 8bc089c8 81f2bffa 89c13d95 f2b049a1 27af1980 e64e6e4c 690f88e8 fcfcfa37 29f33108 1eafc444 6c089390 94047a8b 3798a606 aa31c64d 45d3c449 b7b0a33f cde8c46b c723788f 8d4b7459 9dc04c09 a8fa13b1 c70c89c4 3d421ace fdce7b40 b8905290 43453c9e 659bfc4b 8c328ab7 b0d904be ffbc27a4 336eb1d7 4754c09b c17f9c05 a38b67cf a7208aa6 032364df e017e598 09a83c5f 6326ca4b 6ad0a11b c96548e9 9727f4bf 41a1b2f7 fd646117 54367df5 a3aa3ba9 d4acd357 597c17d6 47c2941d 822dffcc 267b6bef fa039632 9324706d b244337b 972c24f0 9b40c634 67b78f56 cf01156d 933ce451 de4637c9 32a1730f c52d59bb 6d6b550c",

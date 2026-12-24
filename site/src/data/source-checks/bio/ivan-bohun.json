@@ -1814,6 +1814,36 @@
       "of": 1070,
       "text": "d9e06d36",
       "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1070,
+      "text": "795c4672",
+      "faults": [
+        {
+          "words": "d13dc8bd",
+          "kind": "wrong",
+          "said": "Хмельницький справді йшов на поміч, та надійшов за кілька днів по всьому.",
+          "why": "Слова про похід Хмельницького належать лише переказові поеми Твардовського (прим. 10), тоді як далі на тій самій сторінці сам Грушевський це спростовує: поляки помилялись, козацьке військо трималось напоготові, але не наступало.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 6,
+      "of": 1071,
+      "text": "57ff35bf",
+      "faults": []
     }
   ],
   "sentences": {
@@ -1826,7 +1856,7 @@
     "chapters 2": "a4e10ba1 8ca01457 2d42be85 d47ec9a9 98050e54 eb3d7823 724f755c fd91c38a 345edfb4 2eca579f c3d010ec 5c41777f 5f31df10 8b518ab5 9aefa0fc e61926a6 8fab6f62 ff46c1d9 6e1aa680 9c6284f9 52adc322 d68a75c2 14c0abba 07dec590 d45e7c6c 2e6a91ea c7e36ca6 a17c6922 895f253e a512166a 0b811b99 6e6a0377 1f58b5d5 19b745cc c058f78f a86b3030 a41830b7 613a2718 87596959 b71ccabb d60ec580 f017dbd3 bd84f2df d524de4e 570d59ca b61d6589 083f91cb a0537cfe a05fff73",
     "chapters 3": "d7283dd4 eebb937b 973415c9 a6e39020 9bd3b035 7d2ec93a dc97156a a4af88b5 4e74866e ceb3304e ebf69a87 9efd8f65 c7aa3f14 e96222ef 08e641aa 3a299ca6 d552c0aa 34ac847d 40bf40b2 488d17e4 0da0baa7 141cdf8b 052cfba1 727e9093 70e51349 d82e5ee5 bfe880e1 a700f119 3a7eb12b 9f0712ce 26875376 940ce76a d260464f 3cccd0f3 092aef8a 56526090 f9650842 7bb09745 a5af3a37 b54c821a 8adee8b8 7581f8d4 eb6a6d49 10a333c8 1e1f3150 75e2c0d9 17c2d838 84afeb56 943a1020 43c3de90 749414a7 1ccce447 d01057f6 5dfffdd6 296fd2c2 b808dbe3 40a3a59a 6c06f036 1597ec76 45ee922e 2c650ec5 16d94a51 0391a9fc 92e39ca3 e435ddfc 13fb1e2b 870bd8a4",
     "chapters 4": "ef4d869f 379870ff 8202d2db e0cde764 44d12438 ef8cf740 49049948 f1fa316e a7685f40 cfbb595b 81a17c34 80296c58 e5497822 27a939c6 06dd0724 8f437356 f9c7b824 f24289d5 4adab8d7 c5c03199 711ee088 10cd8cb9 717dbc36 3d4a8ac2 afe267ae d9bd481d 7479724d 82d7b38d 43d7cabd 9e140c68 94370cfe 18399134 11dfbba1 654f8dbd 2108d0a0 10297872 7bd2a29e 8378b8ae c20dcdf7 831f32d3 b4c9a23c d9e2c15c 2f35442c 178bc2b2 10f20fdb 3ee926e1 ab90fb20 ff82a9ee 5f36c473 9f4415aa 7dd71672 4dc4a16f b50d5a25 223434d9 1ddf55a0 c0ff0884 9b1c1cb9 d6055777",
-    "chapters 5": "c44ee264 dc725f8b 270e6d99 4b278d0d 21d11852 c65896f0 a70e7119 b46ca871 876d18d2 78d6ddac a0df705a 774d1391 df0edc2a 88b12a37 bde9589d 5322c90b 69e1a59a b8b9fe13 147bcd15 5ae29270 4a5b4084 f2782eb4 92ed5bd9 1fd7b763 96f6dc5d ff014fc8 5b8bf689 6eb7c2ca ee9f8559 59a61e04 eaaa2670 749a1f58 eb715541 76fff32a 71d23e68 fd1eba46 2e9a6edf 422fa00b 71d84c7b 7987a66d c659b85d a422b987 8c864e23 5e1982be 1f182f3f abd5cce5 cd118ec6 7735a0de 5f4a510b de4ef67f b4ad5c12 0515098d ec6f042d febfadee 22486566 3391ca94 2e08df53 b3ec2745 af24d463 765bee3d b814fce4 8dd1250b 0ec33522 b046abe7 440637ba 50a1dcab 41ba7d26 e9177fd7 c5bddb6c 8f81558a 1dd91a8e d868c1d4 2a5c6dee 09c1413a bf590289 3db85f9a afbf9113 29a5e6cc 20bc1973",
+    "chapters 5": "c44ee264 4c70e32d 270e6d99 4b278d0d 21d11852 c65896f0 a70e7119 b46ca871 876d18d2 78d6ddac a0df705a 774d1391 df0edc2a 88b12a37 bde9589d 5322c90b 69e1a59a b8b9fe13 147bcd15 5ae29270 4a5b4084 f2782eb4 92ed5bd9 1fd7b763 96f6dc5d ff014fc8 5b8bf689 6eb7c2ca ee9f8559 59a61e04 eaaa2670 749a1f58 eb715541 76fff32a 71d23e68 fd1eba46 2e9a6edf 422fa00b 71d84c7b 7987a66d c659b85d a422b987 8c864e23 5e1982be 1f182f3f abd5cce5 cd118ec6 2cf3ab34 ae1119c5 87e0b154 c73a8268 362432de f7d81d14 ec6f042d febfadee 22486566 3391ca94 2e08df53 b3ec2745 af24d463 765bee3d b814fce4 8dd1250b 0ec33522 b046abe7 440637ba 50a1dcab 41ba7d26 e9177fd7 c5bddb6c 8f81558a 1dd91a8e d868c1d4 2a5c6dee 09c1413a bf590289 3db85f9a afbf9113 29a5e6cc 20bc1973",
     "chapters 6": "c7e4ddc5 2bbf8940 4e71d7c0 496fa89e bd981492 eef48476 537298a3 7dfec739 40376d24 d9a66eb2 66767f08 7fa97a47 02c5a1ba e00d0ea3 9a0c5c7c f8358b83 6fe66e91 e36f3e7a d95634a6 b1c2a65d 7da842fe 35dc29bd cddf4214 936bb609 b606ba72 bc3ae90f 04a8795f c71bcc4f c7278c0e 322747d6 6aab3283 994efd39 b2f5bf04 90ae0fb7 0ebd5585 19dc75e5 966f9003 1ddf0018 4707c7df d9518d10 72bac45e 9cde7dfb cf4f81fd 528bd5c7 98991daf db0f99cc 2bfcfa4a 259367d6 ce9d3613 c521943b 51d3cc88 9a190495 a1059944 2dc761e1 dcabccf5 5f843fc6 d841007c",
     "chapters 7": "1b257e9b c01cdc2e d396c7ef 1686876d 33ecdd4f 2d61b1fd e6e77f57 dba796bb 0afc7939 ef573c95 7fa4979f 3369fd54 b8dbf7ff b5c388ca 15f239b7 101580fd 0061b5cb d3c6a50f 4ab50ec5 4d8436d7 83d7df35 9594b5ee d50340a1 d1f2be7f d095776b 184e4918 e8eb2070 17893bf9 caff3b1f cb029492 3853f590 d28a6c46 77b336ec 7dbde2f5 76f01813 c9bcd39e d8e70efc 078cefed 078096e2 5b2ca897 a4e41c47 a670c120 2492aaa6 512bc5a6 be1b9901 324ecf2f 299c393f 24518a9f 262197e8 826622f9 e52f562a 90445233 58849896 d34d9039 104b8ba6 af75b2bc d3678c66 38fafa93 7ca093be 107f59b8 8ea5428a e49e4365 f8a8481e 95d3b52f b5e5b5be a5cfa541 33acad69 eeb91761 4bbb6131 8a25bd90 9d8be768 211dda7e 1724e7e7",
     "chapters 8": "e6296652 24c1362c 8b0a11fe 90f9bec1 754782dc 75157d03 9fb87aee 5d62db0a 10af4e23 02c3ba9a d72a304c 29bd1e7f f978d473 bf4f015d 84f73f6b 4e000f43 3282ff3c 0d19a715 255f8254 aecfe3ec de1f051a d761c258 2ebd9f72 470df889 666e9480 03adfdb0 1662b1f4 ba0d90f7 5f991a25 c004c33c a648eeaf 83abb643 237f72cd eb56d621 59ab1924 144abe0e a5f22e6b e2f8e137 80fe8164 9bf7e120 eeb0199a e8309fbf c6cfb1ce 602aab00 9db325d2 90192c3d 7929f890 480da3a9 1e7d625c b5c5d194 b1b26e73 431c8265 36be046d ddb0e162 d3debb01 1d2c92ef 45969648 3ba6f521",
