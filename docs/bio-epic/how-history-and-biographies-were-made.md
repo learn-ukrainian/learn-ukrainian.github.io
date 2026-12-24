@@ -49,7 +49,10 @@ How true are the published pages? After correction, a random sample of 573 sente
    err. A true finding is corrected in every place that repeats the fact. For a mistaken one the text stays, and
    the pull request says why. (Examples: [#14394](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14394), [#14414](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14414).)
 8. **Ukrainian review.** A model from another company than the writers reads the corrected text in full. It checks
-   language, stress and sources with the dictionaries. After corrections it reads again, until it approves.
+   language, stress and sources with the dictionaries. After corrections it reads again, until it approves. It
+   no longer checks whether each word exists and whether the cards have the stress of ULIF: the author runs one command
+   for that, and CI refuses a public page without its receipt
+   ([Dictionary Check](../runbooks/language-checks.md)).
 9. **Publication.** A small pull request sets `published`, adds a note in `whats_new` and puts the
    person into `series.json`. No further approval is needed. The project's coordinating model publishes it and looks at
    the live page. A correction of a public life goes through steps 6 to 8 for what changed, and keeps

@@ -1,0 +1,135 @@
+"""Each rule must catch the fault it is there for, and leave names, quotations and old spelling alone."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+from scripts.a1_course.page import ACUTE
+from scripts.story_checks import __main__ as command
+
+VESUM = {
+    *["князь", "їхав", "до", "міста", "Київ", "литовський", "польський", "він", "сказав", "замок", "алфавіт", "козак"]
+}
+ULIF = {"замок": ["за́мок", "замо́к"], "алфавіт": ["алфа́ві́т"], "козак": ["коза́к"], "теліг": ["телі́г"]}
+RUSSIANISM = "заключний"
+
+
+def server(tool: str, arguments: dict) -> str:
+    """The Sources server, in the form of its real answers."""
+    if tool == "verify_words":
+        return "\n".join(
+            f"- **{w}** — {'FOUND (1 analysis)' if w in VESUM else 'NOT FOUND'}" for w in arguments["words"]
+        )
+    if tool == "inspect_words":
+        return "\n".join(
+            f"- **{w}** — {'KNOWN_INVALID [bad]' if w == RUSSIANISM else 'NOT_FOUND'}" for w in arguments["words"]
+        )
+    if tool == "verify_stresses":
+        rows = [{"input": w, "readings": [{"stressed_form": s} for s in ULIF.get(w, [])]} for w in arguments["words"]]
+        return json.dumps({"words": rows})
+    return json.dumps({"problems": []})
+
+
+def life(text: str = "Князь їхав до міста.", card: str = "коза́к", **more: object) -> dict:
+    return {
+        "published": True,
+        "chapters": [{"paragraphs": [{"n": 1, "text": [text]}]}],
+        "glossary": [{"word": card, "meaning": "Він.", "source": "УМІФ"}],
+        **more,
+    }
+
+
+def write(root: Path, page: dict) -> None:
+    path = root / "site/src/data/bio/entries/test/entry.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(page, ensure_ascii=False, indent=2), encoding="utf-8")
+    accepted = root / command.RECEIPTS / "accepted.json"
+    accepted.parent.mkdir(parents=True, exist_ok=True)
+    accepted.write_text('{"words": {"колт": "прикраса"}, "stress": {"замоќ": "інше"}}', encoding="utf-8")
+
+
+def run(root: Path, *arguments: str) -> int:
+    with patch.object(command.Sources, "call", lambda _, tool, asked: server(tool, asked)):
+        return command.main([*arguments], root)
+
+
+def check(root: Path, page: dict, capsys: pytest.CaptureFixture[str]) -> str:
+    """The author asks the dictionaries; then CI compares, and must say the same."""
+    write(root, page)
+    code = run(root, "bio/test", "--receipts")
+    capsys.readouterr()
+    with patch.object(command.Sources, "call", side_effect=AssertionError("CI has no dictionaries")):
+        assert command.main([], root) == code
+    out = capsys.readouterr().out
+    assert code == (0 if out.startswith("0 fault(s)") else 1)
+    return out
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Князь Ґжеґож їхав до міста Львів.",  # names
+        "Він сказав: «поиди прочь» — князь „кназю“ їхав.",  # quotations
+        'Він сказав: <q>їхал</q> <span class="say">їхал</span> князь.',  # quotations by tag
+        "— Ѣдучи на службу, помыслилъ есми.",  # old letters without quotation marks
+        "Литовсько-польський князь-козак їхав.",  # compounds of known words
+        'Князь їхав 25 km до <a href="https://example.org/abc">міста</a>.',
+        "Скрип теліг. Він сказав: колт.",  # only ULIF has the first, the second is accepted
+    ],
+)
+def test_right_text_raises_no_alarm(text: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a false alarm that would teach authors to ignore the check."""
+    assert check(tmp_path, life(text), capsys) == "0 fault(s) on 1 page(s)\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "fault"),
+    [
+        ("Князь їхва до міста.", "no dictionary has “їхва”"),
+        ("Він сказав князь-їхва.", "no dictionary has “князь-їхва”"),
+        ("Він сказав заключний.", "VESUM marks “заключний” as wrong"),
+    ],
+)
+def test_word_that_no_dictionary_has_fails(
+    text: str, fault: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a misspelt or Russian word reaches a public page."""
+    out = check(tmp_path, life(text), capsys)
+    line = next(
+        n for n, row in enumerate(json.dumps(life(text), ensure_ascii=False, indent=2).split("\n"), 1) if text in row
+    )
+    assert f"site/src/data/bio/entries/test/entry.json:{line}: chapters 1.paragraphs 1.text: {fault}" in out
+
+
+@pytest.mark.parametrize(
+    ("card", "right"), [("коза́к", True), ("ко́зак", False), ("за́мок", True), ("алфа́віт", True), ("а́лфавіт", False)]
+)
+def test_stress_of_a_card(card: str, right: bool, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a card teaches a stress that ULIF does not have. ULIF writes “алфа́ві́т” when both are right."""
+    assert ACUTE in card
+    assert (f"the stress of “{card}” is wrong" in check(tmp_path, life(card=card), capsys)) is not right
+
+
+def test_changed_text_needs_a_new_receipt(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: a sentence changes after the dictionaries were asked. A picture size changes no Ukrainian."""
+    check(tmp_path, life(), capsys)
+    write(tmp_path, life(opening={"file": "a", "width": 9}))
+    assert run(tmp_path) == 0
+    write(tmp_path, life("Князь їхав."))
+    assert run(tmp_path) == 1
+    assert "receipt is old" in capsys.readouterr().out
+
+
+def test_public_page_needs_a_receipt_and_a_hidden_one_does_not(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: a new page goes public although nobody asked the dictionaries."""
+    write(tmp_path, life() | {"published": False})
+    assert run(tmp_path) == 0
+    write(tmp_path, life())
+    assert run(tmp_path) == 1
+    assert "receipt is missing" in capsys.readouterr().out

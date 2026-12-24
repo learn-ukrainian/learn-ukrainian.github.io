@@ -129,6 +129,9 @@ packages:
   storage:
     reason: operator classification
     role: machinery
+  story_checks:
+    reason: Dictionary checks of the lives and history lessons (#14219).
+    role: product
   sync:
     reason: Promote curriculum artifacts and regenerate landing pages.
     role: product
