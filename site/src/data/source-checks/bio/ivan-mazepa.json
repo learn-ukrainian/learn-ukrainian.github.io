@@ -1187,6 +1187,75 @@
           "settled": "corrected"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gpt-6-2-sol",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 130,
+      "of": 1281,
+      "text": "b3aa2b21",
+      "faults": [
+        {
+          "words": "9af070cd",
+          "kind": "stronger",
+          "said": "Маєтки Кочубея він забрав ще раніше, а його дружині дав на життя чотири тисячі дукатів.",
+          "why": "Оглоблин ставить конфіскацію перед виплатою, але не датує її щодо страти чи листа від 16 липня.",
+          "settled": "corrected"
+        },
+        {
+          "words": "b83f01b8",
+          "kind": "uncheckable",
+          "said": "Подагра — хвороба суглобів.",
+          "why": "Адлерфельд і Цедергельм називають подагру, але не визначають її. У списку джерел сторінки немає джерела для цього визначення.",
+          "settled": "kept: Gout as a disease of the joints is the common meaning, in SUM-20; the line explains one word"
+        },
+        {
+          "words": "c17e670f",
+          "kind": "stronger",
+          "said": "Цар оголосив інше: гетьман віддає Україну Польщі, а православні церкви — унії, під владу Папи.",
+          "why": "Маніфест приписує Мазепі намір підпорядкувати край Польщі й віддати церкви та монастирі в унію. Прямої згадки про владу Папи в цьому пасажі немає.",
+          "settled": "kept: The last three words explain what the union was; the manifesto speaks of the union"
+        },
+        {
+          "words": "eb097ae6",
+          "kind": "uncheckable",
+          "said": "Павленко вважає, що до неї пристали козаки трьох полків і набралося 7,5–8 тисяч (2008, с. 33 ⟨https://web.archive.org/web/20180729001716id_/http://shron1.cht…",
+          "why": "Цифру й три полки підтверджує інша книжка Павленка. С. 33 видання «Різня в Батурині» не відкрилася через Чтиво, Wayback чи НБУВ.",
+          "settled": "kept: Page 33 of the 2008 book was opened and says 7,5-8 thousand"
+        },
+        {
+          "words": "4aa26351",
+          "kind": "uncheckable",
+          "said": "Вітворт писав спершу: «Зарізано жорстоко шість тисяч чоловік без огляду на вік і стать», а 1710 року — «понад сім тисяч» (Павленко 2008, с. 54–55 ⟨https://we…",
+          "why": "Обидві цифри є в іншій книжці Павленка. Названі с. 54–55 не відкрилися через Чтиво чи Wayback. Рік у назві «An Account of Russia as It Was in the Year 1710» сам по собі не датує написання уривка.",
+          "settled": "kept: Pages 54 and 55 of the 2008 book were opened; both numbers and the year of the London report stand there"
+        },
+        {
+          "words": "66707198",
+          "kind": "reference",
+          "said": "Яценко називає число Павленка «завищеним» (Яценко 2014, с. 265 ⟨https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Yatsenko_Vladyslav/Osoblyvos…",
+          "why": "Зміст передано правильно. Дослівна форма в Яценка — «завищеної».",
+          "settled": "corrected"
+        },
+        {
+          "words": "01bd83b5",
+          "kind": "stronger",
+          "said": "«Злые и нещастливые наши початки!» — сказав він. Видно, Бог не благословив його наміру.",
+          "why": "Вигук точний. Далі Мазепа говорить, що Бог, видно, не благословить його наміру. Біографія переносить це в минуле.",
+          "settled": "corrected"
+        },
+        {
+          "words": "3118d317",
+          "kind": "reference",
+          "said": "Про марення, прощання й зливу пише історик Василь Лупів: «Після відходу короля почалася небувала злива».",
+          "why": "Сегеда друкує «Лупів», але той самий твір у бібліографії Оглоблина записано за Василем Луцівим. Біографія повторює помилкове прізвище.",
+          "settled": "corrected"
+        }
+      ]
     }
   ],
   "sentences": {
@@ -1201,11 +1270,11 @@
     "chapters 4": "ef4d869f 3e17f480 d1ad83a1 c6b6cef3 8d538eee b5948e40 14f88dd3 f79a041d 95032ace d1491df5 154a4453 7838b20b a6505afe 5eda4bf3 c673a8b8 0c9dc3a0 1912e164 85dab4b2 53eaf477 ac1b979f 5d7edba1 10311a25 d7e0c3f2 b715de82 79e1a229 391467e7 e7d76edb 1df9d47f d97dfa13 37540d19 8e9d1fa8 ef692056 150f6e5d e74f0785 3044c039 3b66c3b6 b81ede81 ed5ef9ee a06b7e3d 925c6324 8a056d51 8351cea9 6d9de36e 20cce6cf 4d5b1315 2ae56282 5fc9d013 1295cc65 b9f4e88b 16b1b3c3",
     "chapters 5": "c44ee264 2d7d0480 653470eb a2a01db2 890a0223 2af16f2f a3e19c38 cf57f80a 3a77d3df 2baea948 8d1fbe4b c09dcfcb 64bd9f5a 5ce82984 e9b8b122 4337d806 b8b05825 fa405089 e78841cd 28e09073 e15f2f4f 0b954b09 f9840f6a 9e1e112d 036fcc54 6846f415 44e2fa1c 520bd0d9 671566ad 9e6443d4 7408ce49 37d7c42e 92c0a8f6 43b20f24 4f146be2 d12f7ea2 6a6c0592 a89073fe 9ac3ce58 a8b293cb 97d7530d fc2bfc95 d0d733be f28c1176 d8f279cb 81e480ae 05b16f0a 28e798bf 023f8415 53bf8964 6ab14216 acdef20e 7f6795b4 dfc0c846 fdbd2ecf",
     "chapters 6": "c7e4ddc5 519ec5f7 3ea921dc 3690ab3c 32bd5aa5 0b4abde3 3d8d9b20 6071cbe0 9937dd13 1d096670 18e51c7f 02f35f83 79e9645a b2e231fb 3c78db2c 1d50f7d4 b3e87ee7 f11d2aff 75d17667 d7ed333f 1168a44b 485d7bf2 83504fe0 26aabc38 8d5e4834 2daa27c1 3b8d481f 4cba5c30 fb671505 4e2eda55 b701c827 14368075 841cc5ab e2379907 b3db7bdf 1c025a8e e3010b5f e4856e6c 663df1e7 0cbe4709 e8ad75fe afee816f 865ce45d fdcfcf9d 428b9fd7 c9eb0684 81ba359a 47d56f3c b737ea25 fe427cb9 1201d766 62408645 4600a1c0 07dd1bd1 e4fc4112 9750ec03 aadb8c52 f82d2c4b 406323b3 69d4466d 3ed86377 ece1cfda 49cde3bf 247b1256 5c213736 e4bfd3df 2db29966 fef299ea ac41c975 8e10978f 54d1de94 ed64b439 a389c2a9 61557362 75e9e98d 370e30cf",
-    "chapters 7": "1b257e9b bc5fa0f2 02d9867c 65c1e4e7 aa21dd67 7aae0577 d2ae875e e675526c a61eb31d f448dd5a f5f65f30 080d9441 ead7c032 421ff6ae af4a65ea 68f33e9e",
-    "chapters 8": "e6296652 20bcdae1 173ddb72 30e9ac06 8e737403 0958581c 8aebae20 90f9e69d 453d259a 1dd7934f 645865a4 535caf70 fae9e0e5 b456bd5b 3c73c646 924e54f3 c3eca921 9134b060 73aea8bd f97b705d aac20f42 87504817 a006f4a8 53076741 ff200d97 32c18430 2cbd6c99 d7551084 4ce5ec29 a847e834 874afb9a 94e624c7 0e7b8704 b18bbd61 58515737",
-    "chapters 9": "13e30861 16c9f0b7 85772df1 3723072c da309d52 16c9927e 274de43b 511a0cb8 6be536fb 630c2d7e 06a5b04d ca8af236 f70e332c aa1b31f7 39e3f944 3ed191b2 4cbaf433 054e92fe 831dca89 ac6a7c29 0204aa89 7a86ff55 3c5759c4 bbccab43 6f8c80c8 93c237a5 d27eba92 abaf3e09 a056b4ca ace22d63 e55dd7d1 50243161 bbecd92a d0fc0224 730837c6 1ffb87fe 3fa13fb4 49d7841a e31492a2 df5436d3 036c0e18 1a81983d",
-    "chapters 10": "0aeff75f 7726b6f2 58ef74cd 3276b151 86d4c3d1 59886987 9fceb880 6998e662 626a6849 35957158 4652b5ea 4c2d1faa 93f6abb1 05f3ba3c 9274d98b b5d1beff 5bf7412e 0a116795 351c0a70 f9624205 010505ef 98044074 fcba88e8 1bbaebed 6acffe9d 4a274b9c 45117054 76b9c498 97ca0774 0d056974 42b594ca ba056200",
-    "chapters 11": "bf35c1fb 897c548f 366ccecf 77294213 73ecbc7a 1f9f3452 fd155c39 8ac4dc3e ae4cd0d6 04e83519 a7073ca3 3a12f04e bc3a4831 7ad93874 ed89402a fc6b5781 e3d92602",
+    "chapters 7": "1b257e9b 02d9867c 65c1e4e7 aa21dd67 7aae0577 d2ae875e cc5de060 e784f411 97b83eaf 4bc01f36 e675526c a61eb31d f448dd5a f5f65f30 080d9441 ead7c032 421ff6ae 710b16e7 147b6637 af4a65ea c2750c08 34941a83 0ed8ec56 28cdd73f 23826367 68f33e9e 57c0073d",
+    "chapters 8": "e6296652 a11301b8 e28711ca 3c5f8447 20bcdae1 8d1a2086 f126b672 b94634c0 847fef5d 173ddb72 30e9ac06 8e737403 0958581c 8aebae20 90f9e69d 453d259a 1dd7934f 5f34097d 645865a4 535caf70 fae9e0e5 b456bd5b 3c73c646 924e54f3 c3eca921 9134b060 8b5ed8e3 73aea8bd f97b705d 85294cb8 95fe6535 6074f13a 1cfdeb9a aac20f42 e80cecd9 6bbb1add 4af7791f d77b1979 34b17a21 87504817 a006f4a8 53076741 05045d52 97bc7580 9d9df440 0137b869 5e195856 46e566ce fe7a3673 fdcbcb3e ff200d97 32c18430 2cbd6c99 d7551084 4ce5ec29 a847e834 874afb9a 94e624c7 0e7b8704 b18bbd61 58515737 639493a7 1900598e 997041e0 24b09a81 e2af8b72 90dab4dc f5645134 78a020b4",
+    "chapters 9": "13e30861 e3677a57 d73a3c7e e9a682b1 16c9f0b7 85772df1 3723072c e87266ca ca1ed3e9 8d15c212 842c5b44 da309d52 16c9927e 274de43b 511a0cb8 ce9311a2 22eab308 87296d71 18c759f4 6be536fb 630c2d7e 06a5b04d ca8af236 1a49d9a7 7e6e7007 95400ccb 7875c7a8 f70e332c aa1b31f7 39e3f944 3ed191b2 4cbaf433 054e92fe 831dca89 471170de d3733307 4a13d983 a5d34e19 51b6cf45 db9d81c4 a7eb9912 1090e802 95bbd5e2 0204aa89 7a86ff55 3c5759c4 bbccab43 6f8c80c8 93c237a5 d27eba92 abaf3e09 a056b4ca ace22d63 e55dd7d1 50243161 bbecd92a d0fc0224 730837c6 1ffb87fe 3fa13fb4 49d7841a e31492a2 df5436d3 cddb1274 5ce2caa8 036c0e18 1a81983d",
+    "chapters 10": "0aeff75f 5391755f 7726b6f2 58ef74cd 3276b151 86d4c3d1 59886987 9fceb880 6998e662 de7a9e9e 4ac557ee 626a6849 b467d926 d41af7e7 73a2c956 35957158 4652b5ea 4c2d1faa 93f6abb1 05f3ba3c 9274d98b b5d1beff 5bf7412e 0a116795 351c0a70 f9624205 010505ef 98044074 fcba88e8 1bbaebed 6acffe9d 4a274b9c 45117054 76b9c498 97ca0774 86f50de5 e1ce33ff 0d056974 e848685f aa0bc500 42b594ca fa71de54 1d181a79 87776e58 546e24f4 ba056200 5e6a8e0b b15e75f1 aa244093 8946454c",
+    "chapters 11": "bf35c1fb 75b98664 897c548f 366ccecf 77294213 4b640b02 40029ee2 3489e9fc 4fff70d7 d7c52b45 6b8efd13 73ecbc7a 51e5c18b ae1138d3 1f9f3452 fd155c39 8ac4dc3e ae4cd0d6 04e83519 a7073ca3 3a12f04e aef50db7 483d69bc bc3a4831 7ad93874 ed89402a b3a0c175 1c3edc0c e1e86922 c146fc1a 38f56856 2ab1a6e2 33170613 41fea609 1413d0b1 17c82902 fc6b5781 6d781766 90079304 5944ac1c df431fe8 aab48a1b e3d92602 75bdb7da 9668ca39",
     "maps": "8593bcae 9ef7ff3e df4bd34a 57e5ed35",
     "stops": "bba13423 573eced7 f64ec54f 24b32d38 8a879a94 ef6fcf53 1af2368e 29e7435b 669e2887 25c945f0 178397bc 7cd675a8 a471d3e0 9fad493c 8672972f",
     "glossary": "e21d9984 d7633d48 20f00524 7b072888 09feeb16 edb02a8f 9052c306 98135b27 332a8412 f32f5a62 fd16271c 3931f1ac 11052f0a 0a830893 bf7bb6e8 86d204ee 850834b0 b1ede80a 9f3efef6 ee1626b3 3018f3de 3a588590 eb3b2362 307eff71 bcd5c467 f450f713 abb13003 b45395d9 1be23d37 e23f3674 1dc86a13 ac1376b4 e73e94d4 0fd9d879 508e4982 65849d02 88ed5635 a01986f6 22ee67b9 f5cd5de9 edc2882c be10ed1e 1895a27d",
