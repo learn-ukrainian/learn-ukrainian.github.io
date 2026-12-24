@@ -129,6 +129,31 @@ def test_a_stale_tracking_ref_does_not_hide_a_message(clone: Clone, tracked: str
     assert "claude/again" not in clone.remote_branches()
 
 
+def test_a_fetch_at_the_same_time_does_not_hide_a_message(clone: Clone, tmp_path: Path) -> None:
+    """Defect class: the scan reads what it compares with from ``FETCH_HEAD``, which any other fetch overwrites."""
+    clone.git("commit", "-q", "--allow-empty", "--no-verify", "-m", f"docs: {TOKEN}" + TRAILER)
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    # Another fetch ends right after each fetch of the scan and leaves the unpublished commit in FETCH_HEAD.
+    (tools / "git").write_text(
+        '#!/bin/sh\n/usr/bin/git "$@" || exit\n[ "$1" != fetch ] || /usr/bin/git rev-parse HEAD > .git/FETCH_HEAD\n',
+        encoding="utf-8",
+    )
+    (tools / "git").chmod(0o755)
+    update = f"refs/heads/x {clone.head()} refs/heads/claude/x {'0' * 40}"
+    scan = 'echo "$1" | .venv/bin/python scripts/cloud/scan_messages.py --push "$2"'
+
+    refused = _run(
+        ["bash", "-c", scan, "scan", update, str(clone.remote)],
+        clone.path,
+        clone.env | {"PATH": f"{tools}:{clone.env['PATH']}"},
+    )
+
+    assert (clone.path / ".git" / "FETCH_HEAD").read_text(encoding="utf-8").strip() == clone.head()
+    assert refused.returncode == 1
+    assert "Credential token" in refused.stderr
+
+
 def test_a_tag_is_refused(clone: Clone) -> None:
     """Defect class: the text of an annotated tag is published without a scan."""
     clone.git("tag", "-a", "note", "-m", f"docs: {TOKEN}")

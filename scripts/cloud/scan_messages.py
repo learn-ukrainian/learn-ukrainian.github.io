@@ -38,6 +38,20 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], capture_output=True, check=True, text=True, timeout=60).stdout
 
 
+def public_main(destination: str) -> str:
+    """The commit the destination names as its main now, with its history fetched.
+
+    The answer itself carries the ID. FETCH_HEAD and the tracking refs are shared: another fetch can change them.
+    """
+    main = "refs/heads/main"
+    # Git also lists refs that merely end in this name.
+    tips = [line.split()[0] for line in git("ls-remote", destination, main).splitlines() if line.split()[1] == main]
+    if not tips:
+        sys.exit("cloud message scan: refused. The destination has no main to compare with.")
+    git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", destination, main)
+    return tips[0]
+
+
 def outgoing(updates: str, destination: str) -> list[tuple[str, str]]:
     """``(place, text)`` of every ref name and of every commit message that is not in the destination's main.
 
@@ -56,8 +70,7 @@ def outgoing(updates: str, destination: str) -> list[tuple[str, str]]:
             sys.exit("cloud message scan: refused. A cloud session pushes branches only; a tag has text of its own.")
         texts.append(("branch name", remote_ref))
         if not public:
-            git("fetch", "--quiet", "--no-tags", destination, "refs/heads/main")
-            public = git("rev-parse", "--verify", "FETCH_HEAD").strip()
+            public = public_main(destination)
         for sha in git("rev-list", local_sha, f"^{public}").split():
             texts.append((f"commit {sha[:12]}", git("log", "-1", "--format=%an <%ae>%n%B", sha)))
     return texts

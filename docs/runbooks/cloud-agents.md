@@ -83,7 +83,8 @@ A cloud branch is a proposal. It counts only after our normal review and landing
 
    ```bash
    git fetch origin claude/<task>
-   echo "refs/heads/x $(git rev-parse FETCH_HEAD) refs/heads/claude/<task> $(printf '0%.0s' {1..40})" |
+   tip="$(git ls-remote origin refs/heads/claude/<task> | cut -f1)"
+   echo "refs/heads/x $tip refs/heads/claude/<task> $(printf '0%.0s' {1..40})" |
      "$LU_PYTHON" .githooks/pre_push_gate.py --push-messages origin \
        https://github.com/learn-ukrainian/learn-ukrainian.github.io.git
    ```
