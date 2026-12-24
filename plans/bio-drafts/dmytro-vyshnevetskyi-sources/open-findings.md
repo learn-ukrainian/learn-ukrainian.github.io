@@ -8,7 +8,7 @@ The last column compares the public page as it stood on `main` on 2026-12-24 wit
 
 | Finding | Place in the pack | What is wrong | The public page |
 | --- | --- | --- | --- |
-| F5, F7, F9 | 122, 113, scene 12 | The month of the execution is not known: after 15 October and no later than 19 November 1563. | The page gives the interval (note 78 and the timeline). |
+| F5, F9 | 122, 113, scene 12 | The month of the execution is not known: after 15 October and no later than 19 November 1563. | The page gives the interval (note 78 and the timeline). |
 | F10 | 79, dates, scene 8 | The third attack on Azov has no date; winter is a historian's guess. | The page says «Якого дня, невідомо». |
 | F11, F12 | 85, 86, 76 | A comparison was widened, a number has another source, the barley and the other food are separate orders. | The page names the researcher, leaves the number out and tells only of the barley. |
 | F13 | 81, 82 | Each number of men needs its author and what it counts. | The disputed totals are not on the page. |
@@ -17,4 +17,4 @@ The last column compares the public page as it stood on `main` on 2026-12-24 wit
 | F16, F17 | 57, 61, 47, scenes 4–6 | The letter of 1558 is not the letter of thanks. Reeds and island are two fights. When the king's invitation came is uncertain. | The page keeps them apart. Note 31 keeps Hrushevsky's caution on the time. |
 | F18, F19 | 101, 100, 103 | The king promised to try. The prince's aim is open. The council is known from Vynar. | The page says «пообіцяв спробувати» and leaves the aim open. The council is told as an event in the text; note 66 names Vynar. |
 | F20, F21 | 107, 112, 116, 117, 121, scenes 10–12 | Versions of the capture and stories of one witness need their authors. | The page names each author. |
-| F22 | 88 | The march to Mingrelia was only a rumour. | Not on the page. |
+| F7, F22 | 88 | The march to Mingrelia was only expected, on a rumour; it is not shown to have happened. | Not on the page. |
