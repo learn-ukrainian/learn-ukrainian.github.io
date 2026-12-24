@@ -74,6 +74,7 @@ const page = {
   views: [
     { name: 'all', label: 'Уся карта', box: [0, 0, 9, 9] },
     { name: 'north', label: 'Північ', box: [0, 0, 3, 3] },
+    { name: 'sea', box: [0, 6, 3, 3] },
   ],
   years: [
     { paragraph: 1, date: '1528', event: 'Гонець у Черкасах.', link: 'Поводи ↗' },
@@ -133,6 +134,8 @@ describe('the record', () => {
     ['гонець', 'гоне\u0301ць'],
     ['<strong>1. ', '<strong>7. '],
     ['"box":[0,0', '"box":[1,1'],
+    // A view without a label has no button.
+    ['"name":"sea"', '"name":"west"'],
   ])('asks for nothing after %s → %s', (from, to) => {
     expect(problems('bio/x', changed(from, to), compared)).toEqual([]);
   });
@@ -163,7 +166,7 @@ describe('the record', () => {
   it.each([
     ['two notes', (p: any) => [...p.chapters[0].paragraphs.slice(0, 2), ['evidence']], 2],
     ['two links of the timeline', (p: any) => [...p.years, ['link']], 2],
-    ['two buttons of a map', (p: any) => [...p.views, ['label']], 2],
+    ['two buttons of a map', (p: any) => [...p.views.slice(0, 2), ['label']], 2],
     ['two captions', (p: any) => [...p.pictures, ['caption']], 2],
     ['two pictures', (p: any) => [...p.pictures, ['file']], 4],
     ['two stops of the journey', (p: any) => [...p.stops, ['paragraph']], 2],

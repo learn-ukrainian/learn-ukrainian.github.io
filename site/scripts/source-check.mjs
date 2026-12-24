@@ -140,7 +140,8 @@ function passages(page) {
       if ((key === 'text' || key === 'sentence') && value.length) say(at, joined(value));
       else if (key === 'evidenceRefs') add(at, 'примітки: ' + value.map(named).join(' | '));
       else if (key === 'views' || key === 'nav')
-        for (const { label, name, to } of value)
+        // A view without a label has no button.
+        for (const { label, name, to } of value.filter((one) => one.label))
           add({ ...at, owner: [fingerprint(name ?? to)] }, `Напис на кнопці: ${label}`);
       else if (/^(?:cells|heads?)$/.test(key)) add(at, value.flatMap(words).join(' | '));
       else
