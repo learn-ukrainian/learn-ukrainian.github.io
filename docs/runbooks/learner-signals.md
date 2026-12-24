@@ -12,7 +12,7 @@ facts, without the detail, at `/privacy/`.
 | Half read | `half:/bio/roksolana` | Half of the words of the story were on the screen long enough to be read. |
 | Read to the end | `end:/bio/roksolana` | Half read, and also the last quarter of the story's words: at least four fifths of them, with the last line. All in the same opening of the page. |
 | Exercises finished | `exercises:/bio/roksolana` | Every exercise with something to click was tried. |
-| Went on | `next:/bio/roksolana` | The reader followed a link to another page of ours, from the text, the menu or the footer, in the same tab or a new one. |
+| Went on | `next:/bio/roksolana` | The reader followed a link to another page of ours, from the text, the menu or the footer, with a click, the keyboard or the middle button. A link opened through the browser's own menu is not seen. |
 
 - **Long enough** means 5.5 words a second, twice the pace that the pages promise (165 words a minute).
   Time goes to the lines on the screen, from the top down; a line is about ten words. On a zoomed page a line

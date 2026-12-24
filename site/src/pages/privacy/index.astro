@@ -14,15 +14,17 @@ const counter = 'https://www.goatcounter.com/help/privacy';
     </p>
     <p>
       Ми не знаємо, хто ви. Для цього ми нічого не зберігаємо у вашому браузері, а лічильник не отримує
-      того, що ви пишете чи шукаєте на сайті. Якщо ваш браузер просить не відстежувати вас, ми не рахуємо
-      нічого. Лічильник можна вимкнути й тут: браузер запам’ятає лише цей вибір.
+      того, що ви пишете на сайті чи вводите в пошук. Він рахує сторінки, які ви відкрили. Тому, коли ви
+      відкриваєте слово в словнику, він отримує адресу й назву сторінки цього слова. Якщо ваш браузер
+      просить не відстежувати вас, ми не рахуємо нічого. Лічильник можна вимкнути й тут: браузер
+      запам’ятає лише цей вибір.
     </p>
     <p class="only-js">
       <label><input id="off" type="checkbox" /> Не рахувати мене в цьому браузері <span lang="en">Do not count me in this browser</span></label>
     </p>
     <p>
-      Рахує служба <a href={counter}>GoatCounter ↗</a>. Вона отримує адресу сторінки та сторінки, з якої ви
-      прийшли, ширину екрана, мову, назву браузера й операційної системи та країну. Вашу IP-адресу вона
+      Рахує служба <a href={counter}>GoatCounter ↗</a>. Вона отримує адресу й назву сторінки, адресу
+      сторінки, з якої ви прийшли, ширину екрана, мову, назву браузера й операційної системи та країну. Вашу IP-адресу вона
       тримає лише в оперативній пам’яті, не довше ніж вісім годин, щоб не порахувати вас двічі, і нікуди не
       записує.
     </p>
@@ -35,12 +37,14 @@ const counter = 'https://www.goatcounter.com/help/privacy';
       </p>
       <p>
         We do not know who you are. For this we store nothing in your browser, and the counter never gets
-        what you write or search for on the site. If your browser asks not to be tracked, we count nothing.
-        You can also switch the counter off with the box above: your browser remembers only that choice.
+        what you write on the site or type into a search box. It counts the pages you open. So when you open
+        a word in the dictionary, it gets the address and the title of that word's page. If your browser asks
+        not to be tracked, we count nothing. You can also switch the counter off with the box above: your
+        browser remembers only that choice.
       </p>
       <p>
-        The counting is done by <a href={counter}>GoatCounter ↗</a>. It receives the address of the page and of
-        the page you came from, the width of your screen, your language, the names of your browser and
+        The counting is done by <a href={counter}>GoatCounter ↗</a>. It receives the address and the title of
+        the page, the address of the page you came from, the width of your screen, your language, the names of your browser and
         operating system, and your country. It keeps your IP address only in working memory, for up to eight
         hours, so as not to count you twice, and never writes it down.
       </p>
