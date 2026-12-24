@@ -211,6 +211,35 @@ describe('the record', () => {
     expect(problems('bio/x', turned, both).join()).toBe('');
   });
 
+  it('asks for a second copy of a paragraph with its note, and only for the copy', () => {
+    const more = structuredClone(page) as any;
+    const [first] = more.chapters[0].paragraphs;
+    const count = readerText(more).length;
+    more.chapters[0].paragraphs.push({ ...first, n: 9 });
+    const copied = readerText(more).length - count;
+    expect(copied).toBeGreaterThan(1);
+    const late = check(undefined, sol, { page: more, checkedPage: page });
+    for (const record of [compared, late])
+      expect(order('bio/x', more, record, 'RULES').match(/^- \[/gm)).toHaveLength(copied);
+    const answers = readerText(more).map(({ id }) => ({ ...ok, id }));
+    expect(problems('bio/x', more, check(compared, sol, { page: more, answers }))).toEqual([]);
+  });
+
+  it('does not let a title that nobody read take the place of one that was read', () => {
+    // Both lists of sources name one work, so each looks a little like the other.
+    const both = structuredClone(page) as any;
+    for (const { body } of both.sources) body.push('<p>Літопис руський.</p>');
+    const answers = readerText(both).map(({ id }) => ({ ...ok, id }));
+    const [one, two] = both.sources;
+    const first = check(undefined, sol, { page: both, answers });
+    two.title = 'Нова назва';
+    const waiting = check(first, sol, { page: both, answers: [] });
+    [one.title, two.title] = [two.title, one.title];
+    const text = order('bio/x', both, waiting, 'RULES');
+    expect(text).toMatch(/^- \[\w+\] \(sources 1 title\) Нова назва$/m);
+    expect(text).toMatch(/^- \[\w+\] \(sources 2 title\) Примітки$/m);
+  });
+
   it('takes the answer for a sentence that moved', () => {
     const moved = changed('Поводи ↗', 'Мапа ↗');
     const { id } = readerText(moved).find(({ text }) => text === 'Мапа')!;

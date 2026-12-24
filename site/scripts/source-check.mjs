@@ -253,22 +253,29 @@ function unknown(now, known) {
   for (const passage of known)
     for (const id of passage.owner.length ? passage.owner : passage.ids)
       near.set(id, (near.get(id) ?? new Set()).add(passage));
-  const open = new Set();
-  for (const { owner, lines } of now) {
+  const pairs = now.flatMap(({ owner, lines }) => {
     const ids = idsOf(lines);
-    let [most, same] = [0, []];
-    for (const passage of new Set(
+    const candidates = new Set(
       (owner.length ? owner : ids).flatMap((id) => [...(near.get(id) ?? [])]),
-    )) {
-      if (!owner.length !== !passage.owner.length) continue;
+    );
+    return [...candidates].flatMap((passage) => {
       const beside = passage.owner.filter((id) => owner.includes(id)).length;
+      // One shared sentence of three does not make it the same place.
+      if (beside * 2 < Math.max(owner.length, passage.owner.length)) return [];
       const common = ids.filter((id) => passage.ids.includes(id));
       // Sentences that changed places say something else together.
       const inOrder = common.join() === passage.ids.filter((id) => ids.includes(id)).join();
       const score = beside * 1000 + common.length + (inOrder ? 0.5 : 0);
-      if (score > most) [most, same] = [score, inOrder ? common : []];
-    }
-    for (const line of lines) if (!same.includes(line.id)) open.add(line);
+      return { lines, passage, score, same: inOrder ? common : [] };
+    });
+  });
+  // Best pairs first. A compared passage answers for one passage of the page, not for its copies.
+  const open = new Set(now.flatMap(({ lines }) => lines));
+  const used = new Set();
+  for (const { lines, passage, same } of pairs.sort((one, two) => two.score - one.score)) {
+    if (used.has(lines) || used.has(passage)) continue;
+    used.add(lines).add(passage);
+    for (const line of lines) if (same.includes(line.id)) open.delete(line);
   }
   return open;
 }
@@ -311,7 +318,8 @@ export function problems(name, page, record) {
       if (fault.settled === 'corrected' ? present.has(fault.id) : !kept(fault))
         out.push(
           `${name}: fault ${at + 1}.${i + 1} is not settled: [${fault.id}] ${fault.kind}: ` +
-            `${short(fault.said)} — ${fault.why}`,
+            `${short(fault.said)} — ${fault.why}. Correct it, or say why these words stay where they ` +
+            `still stand: --keep ${at + 1}.${i + 1}="…"`,
         );
     }
   });
