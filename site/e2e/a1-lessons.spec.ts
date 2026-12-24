@@ -7,40 +7,39 @@ import { expect, test } from './support/hardened-browser.mjs';
 const LESSONS = ['', 'preview/', 'a1/'].flatMap((folder) =>
   (existsSync(`dist/${folder}`) ? readdirSync(`dist/${folder}`) : []).filter((name) => /^a1-lesson-\d+$/.test(name)).map((name) => `/${folder}${name}/`));
 
+
+/** Place, pictures and both themes at one width. */
+async function lookAround(page: Page, width: number): Promise<string[]> {
+  await page.setViewportSize({ width, height: 900 });
+  const faults = await lookAt(page);
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
+    faults.push(...(await accessibility(page, theme === 'dark')));
+  }
+  return faults.map((fault) => `${width} px: ${fault}`);
+}
+
 for (const lesson of LESSONS) {
-  // Defect class: a cut, covered, unreadable or lost part of the page, a cover without a picture, a label that is not
-  // English, or an error, on a phone or on a wide screen, by day or by night.
-  for (const width of [390, 1440]) {
-    test(`${lesson} at ${width} px looks right by day and by night`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      const faults = await openLesson(page, lesson);
-      faults.push(...(await lookAt(page)));
-      for (const theme of ['light', 'dark']) {
-        await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
-        faults.push(...(await accessibility(page)));
-      }
-      expect(faults).toEqual([]);
-    });
-  }
-  // Defect class: an exercise that nobody can finish, that calls a right answer wrong or a wrong one right, that gives
-  // no reason, or whose recording does not play; and a page that breaks once the answers are shown.
-  for (const [answers, width] of [['right', 1440], ['wrong', 390]] as const) {
-    test(`${lesson} answers a learner who is ${answers}`, async ({ page }) => {
-      test.setTimeout(120_000);
-      await page.setViewportSize({ width, height: 900 });
-      const faults = await openLesson(page, lesson);
-      if (answers === 'right') faults.push(...(await listen(page)));
-      faults.push(...(await solve(page, answers === 'wrong')), ...(await lookAt(page)));
-      expect(faults).toEqual([]);
-    });
-  }
-  // Defect class: a label that follows the language of the site, although the lesson is written for English speakers.
-  test(`${lesson} stays in English when the site is in Ukrainian`, async ({ page, context }) => {
-    await openLesson(page, lesson);
+  // Two visits, because opening a lesson is the slow part. Defect classes: a cut, covered, unreadable or lost part of
+  // the page, a cover without a picture, a label that is not English or follows the language of the site, an error; an
+  // exercise that nobody can finish, that calls a right answer wrong or a wrong one right, that gives no reason, or
+  // whose recording does not play; and a page that breaks once the answers are shown.
+  test(`${lesson} looks right, stays in English and answers every learner`, async ({ page, context }) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const errors = await openLesson(page, lesson);
+    const faults = [...(await lookAround(page, 1440)), ...(await lookAround(page, 390))];
     const english = await wordsOf(page);
-    const other = await context.newPage();
-    await openLesson(other, lesson, { 'lu-chrome-locale': 'uk' });
-    expect(await wordsOf(other)).toBe(english);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    faults.push(...(await listen(page)), ...(await solve(page, false)), ...(await lookAt(page)), ...errors);
+    await page.close();
+
+    const phone = await context.newPage();
+    await phone.setViewportSize({ width: 390, height: 900 });
+    const phoneErrors = await openLesson(phone, lesson, { 'lu-chrome-locale': 'uk' });
+    if ((await wordsOf(phone)) !== english) faults.push('the lesson speaks another language when the site is in Ukrainian');
+    faults.push(...(await solve(phone, true)), ...(await lookAt(phone)), ...phoneErrors);
+    expect(faults).toEqual([]);
   });
 }
 
@@ -73,31 +72,44 @@ const PAGE = `<!doctype html><html lang="en" data-trail-post><head><meta charset
 const add = (html: string) => (page: string) => page.replace('<h2>', `${html}<h2>`);
 const swap = (old: string, fresh: string) => (page: string) => page.replace(old, fresh);
 
-const PLANTED: [name: string, plant: (page: string) => string, fault: string | null][] = [
-  ['nothing', (page) => page, null],
-  ['the old design', swap(' data-trail-post', ''), 'not in the Trail Post design'],
-  ['a cover without a picture', swap(' role="img"', ''), 'the cover has no picture'],
-  ['a preview that search engines list', swap('noindex', 'all'), 'search engines may list'],
-  ['a lost picture', add('<img src="/lost.webp" alt="A cat">'), 'the picture /lost.webp does not load'],
-  ['a lost drawing', add('<svg aria-hidden="true"><use href="#lost"/></svg>'), 'the drawing #lost is missing'],
-  ['a line that is too wide', add('<p style="width:2000px">Wide</p>'), 'the page scrolls sideways'],
-  ['a word outside the screen', add('<p style="position:relative;left:-300px;width:200px">Gone</p>'), '“Gone” stands outside the screen'],
-  ['a cut word', add('<p style="width:20px;overflow:hidden;white-space:nowrap">A long line</p>'), '“A long line” is cut'],
-  ['a covered line', add('<p>Under</p><p style="position:relative;top:-34px;background:#fff">Over</p>'), '“Under” is covered by “Over”'],
-  ['pale letters', add('<p style="color:#ccc;background:#fff">Pale</p>'), 'accessibility: color-contrast'],
-  ['a script that breaks', add('<script>throw new Error("broken")</script>'), 'the page throws “broken”'],
-  ['an error in the console', add('<script>console.error("no key")</script>'), 'the console says “no key”'],
-  ['labels in Ukrainian', add('<p id="label">Quiz</p><script>if (localStorage["lu-chrome-locale"] === "uk") label.textContent = "Тест"</script>'), 'another language'],
-  ['a label that is always in Ukrainian', swap('<div data-activity="quiz-question">', '<p>Оберіть</p><div data-activity="quiz-question">'), '“Оберіть” is not in the data of the exercise'],
-  ['an answer without a mark', swap("data-correct=", "data-other="), 'not marked as right or wrong'],
-  ['a word that does not play', swap(`onclick = () => say('${SOUND}')`, 'onclick = null'), `Listen: the recording ${SOUND} does not play`],
-  ['an answer without a sound', swap(`    say('${SOUND}');\n`, ''), `right: the recording ${SOUND} does not play`],
-  ['a right answer called wrong', swap("=== 'кіт'", "!== 'кіт'"), 'a right answer is called wrong'],
-  ['an answer without a reason', swap("'It is a whale. '", "''"), 'the answer does not say “It is a whale.”'],
-  ['an answer that says nothing', swap("'beforeend'", "'beforebegin', '') || ('"), 'nothing answers the learner'],
-  ['a choice that is not there', swap('<button>кіт</button></div>', '</div>'), 'there is no “кіт” to press'],
-  ['an exercise nobody can answer', swap('"Quiz"', '"Crossword"'), 'does not know how to answer it'],
-];
+type Plant = [name: string, plant: (page: string) => string, fault: string];
+/** Faults that do not disturb each other share a page: opening it is the slow part. */
+const PLANTED: Record<string, Plant[]> = {
+  'nothing in a good lesson': [],
+  'what a reader sees': [
+    ['the old design', swap(' data-trail-post', ''), 'not in the Trail Post design'],
+    ['a preview that search engines list', swap('noindex', 'all'), 'search engines may list'],
+    ['a lost picture', add('<img src="/lost.webp" alt="A cat">'), 'the picture /lost.webp does not load'],
+    ['a lost drawing', add('<svg aria-hidden="true"><use href="#lost"/></svg>'), 'the drawing #lost is missing'],
+    ['a line that is too wide', add('<p style="width:2000px">Wide</p>'), 'the page scrolls sideways'],
+    ['a word outside the screen', add('<p style="position:relative;left:-300px;width:200px">Gone</p>'), '“Gone” stands outside the screen'],
+    ['a cut word', add('<p style="width:20px;overflow:hidden;white-space:nowrap">A long line</p>'), '“A long line” is cut'],
+    ['a covered line', add('<p>Under</p><p style="position:relative;top:-34px;background:#fff">Over</p>'), '“Under” is covered by “Over”'],
+    ['pale letters', add('<p style="color:#ccc;background:#fff">Pale</p>'), 'accessibility: color-contrast'],
+    ['a script that breaks', add('<script>throw new Error("broken")</script>'), 'the page throws “broken”'],
+    ['an error in the console', add('<script>console.error("no key")</script>'), 'the console says “no key”'],
+    ['labels in Ukrainian', add('<p id="label">Quiz</p><script>if (localStorage["lu-chrome-locale"] === "uk") label.textContent = "Тест"</script>'), 'another language'],
+    ['a label that is always in Ukrainian', swap('<div data-activity="quiz-question">', '<p>Оберіть</p><div data-activity="quiz-question">'), '“Оберіть” is not in the data of the exercise'],
+    ['a right answer called wrong', swap("=== 'кіт'", "!== 'кіт'"), 'a right answer is called wrong'],
+  ],
+  'what an answer lacks': [
+    ['a word that nobody can press', swap('<button data-say', '<button style="pointer-events:none" data-say'), 'Listen: “кіт” cannot be pressed'],
+    ['a cover without a picture', swap(' role="img"', ''), 'the cover has no picture'],
+    ['a word that does not play', swap(`onclick = () => say('${SOUND}')`, 'onclick = null'), `Listen: the recording ${SOUND} does not play`],
+    ['an answer without a sound', swap(`    say('${SOUND}');\n`, ''), `right: the recording ${SOUND} does not play`],
+    ['an answer without a mark', swap("data-correct=", "data-other="), 'not marked as right or wrong'],
+    ['an answer without a reason', swap("'It is a whale. '", "''"), 'the answer does not say “It is a whale.”'],
+  ],
+  'an answer that says nothing': [
+    ['an answer that says nothing', swap("'beforeend'", "'beforebegin', '') || ('"), 'nothing answers the learner'],
+  ],
+  'a choice that is not there': [
+    ['a choice that is not there', swap('<button>кіт</button></div>', '</div>'), 'there is no “кіт” to press'],
+  ],
+  'an exercise nobody can answer': [
+    ['an exercise nobody can answer', swap('"Quiz"', '"Crossword"'), 'does not know how to answer it'],
+  ],
+};
 
 /** Everything the lessons go through above, on the small lesson. */
 async function allFaults(open: () => Promise<Page>): Promise<string[]> {
@@ -112,12 +124,17 @@ async function allFaults(open: () => Promise<Page>): Promise<string[]> {
   return texts[0] === texts[1] ? faults : [...faults, 'the lesson speaks another language'];
 }
 
-for (const [name, plant, fault] of PLANTED) {
-  test(`the check finds ${name}`, async ({ context }) => {
-    await context.route('**/preview/a1-lesson-00/', (route) => route.fulfill({ contentType: 'text/html', body: plant(PAGE) }));
+for (const [group, plants] of Object.entries(PLANTED)) {
+  test(`the check finds ${group}`, async ({ context }) => {
+    const planted = plants.reduce((html, [name, plant]) => {
+      const changed = plant(html);
+      expect(changed, `${name} is planted`).not.toBe(html);
+      return changed;
+    }, PAGE);
+    await context.route('**/preview/a1-lesson-00/', (route) => route.fulfill({ contentType: 'text/html', body: planted }));
     await context.route(`**${SOUND}`, (route) => route.fulfill({ contentType: 'audio/wav', body: WAV }));
     const faults = (await allFaults(() => context.newPage())).join('\n');
-    if (fault) expect(faults).toContain(fault);
-    else expect(faults).toBe('');
+    if (!plants.length) expect(faults).toBe('');
+    for (const [name, , fault] of plants) expect.soft(faults, name).toContain(fault);
   });
 }
