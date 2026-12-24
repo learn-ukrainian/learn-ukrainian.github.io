@@ -24,7 +24,7 @@ export const ABLE: { can: string; lesson: number; en: string }[] = [
 export const STEPS: { name: string; text: string }[] = [
   {
     name: 'A situation',
-    text: 'Every lesson begins with something from real life: two people meet, someone orders a coffee, someone buys a ticket.',
+    text: 'Most lessons begin with something from real life: two people meet, someone orders a coffee, someone buys a ticket.',
   },
   {
     name: 'The sound',
@@ -32,11 +32,11 @@ export const STEPS: { name: string; text: string }[] = [
   },
   {
     name: 'Handwriting',
-    text: 'You see how the letters are written, stroke by stroke, and write them on paper yourself.',
+    text: 'While you learn the letters, you see how they are written, stroke by stroke, and write them on paper yourself.',
   },
   {
     name: 'Exercises',
-    text: 'You practise what you have just learned. Each answer tells you at once whether it is right, and why.',
+    text: 'You practise what you have just learned. Each answer tells you at once whether it is right.',
   },
   {
     name: 'Your own words',

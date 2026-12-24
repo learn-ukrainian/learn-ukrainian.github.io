@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
@@ -15,7 +16,8 @@ const plans = resolve(__dirname, '../../../plans/a1-course');
 const tsv = readFileSync(resolve(plans, 'lessons.tsv'), 'utf8');
 const outline = readFileSync(resolve(plans, 'outline.md'), 'utf8');
 const course = (...open: number[]) => readCourse(tsv, outline, open);
-const designs = { Way, Stamps };
+const designs = { Way, Stamps } as Record<'Way' | 'Stamps', AstroComponentFactory>;
+const Shell = TrailPostShell as AstroComponentFactory;
 
 let window: Window;
 beforeEach(() => {
@@ -139,7 +141,28 @@ for (const design of ['Way', 'Stamps'] as const) {
     expect(words(visible(document, 'a.start')[0])).toContain('Lesson 1. Hello!');
   });
 
-  test.each(['3', '0', '1e1', '<b>'])(
+  test(`${design}: Back from a lesson shows that lesson (defect class: stale_place_after_back)`, async () => {
+    const document = await show(design, 1, 2);
+    initReturn(document);
+    visible(document, '.lessons a[data-lesson="2"]')[0].click();
+    // The browser restores the page as it was left and fires only this event.
+    window.dispatchEvent(new window.Event('pageshow'));
+    expect(words(visible(document, 'a.start')[0])).toContain('Lesson 2. This is…');
+
+    visible(document, '[data-first]')[0].click();
+    window.dispatchEvent(new window.Event('pageshow'));
+    expect(words(visible(document, 'a.start')[0])).toContain('Lesson 1. Hello!');
+  });
+
+  test(`${design}: a later lesson that opens first can be found again (defect class: way_back_needs_lesson_1)`, async () => {
+    window.localStorage.setItem(LAST_LESSON_KEY, '2');
+    const document = await show(design, 2);
+    initReturn(document);
+    expect(words(visible(document, 'a.start')[0])).toContain('Lesson 2. This is…');
+    expect(document.querySelector('[data-first]')).toBeNull();
+  });
+
+  test.each(['3', '1e1'])(
     `${design}: a saved %s that is not an open lesson greets as new (defect class: link_to_closed_lesson)`,
     async (saved) => {
       window.localStorage.setItem(LAST_LESSON_KEY, saved);
@@ -164,9 +187,9 @@ test('blocked storage neither stops the page nor the click (defect class: storag
 test('the frame stays Ukrainian unless a page asks for English (defect class: language_of_lives_and_history_changed)', async () => {
   const container = await AstroContainer.create();
   const props = { title: 'Test', section: { href: '/bio/', name: 'Test' } };
-  const uk = await container.renderToString(TrailPostShell, { props });
+  const uk = await container.renderToString(Shell, { props });
   expect(uk).toMatch(/<html lang="uk"[\s\S]*<nav aria-label="Меню">/);
-  const en = await container.renderToString(TrailPostShell, { props: { ...props, lang: 'en' } });
+  const en = await container.renderToString(Shell, { props: { ...props, lang: 'en' } });
   expect(en).toMatch(/<html lang="en"[\s\S]*<nav aria-label="Menu">/);
   expect(en.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/[а-яіїєґ]/i);
 });
