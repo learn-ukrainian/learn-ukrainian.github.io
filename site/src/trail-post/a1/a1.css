@@ -10,6 +10,7 @@
 .a1 em {
   font-style: normal;
   font-weight: 400;
+  white-space: nowrap;
   color: var(--soft);
 }
 .a1 .tag {
