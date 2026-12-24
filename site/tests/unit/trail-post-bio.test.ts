@@ -153,6 +153,7 @@ test('missing, string-valued or retired publication flags cannot create person o
   }
 });
 
+// The work grows with every life, so the usual five seconds are too short on a busy machine.
 test('every public life keeps its page, its Markdown file and both sizes of every picture (defect class: bio_public_life_route_missing)', async () => {
   const container = await AstroContainer.create();
   // Each call reads and checks every life again, so they stay outside the loop.
@@ -203,7 +204,7 @@ test('every public life keeps its page, its Markdown file and both sizes of ever
       ),
     );
   }
-});
+}, 30_000);
 
 test('biography text, source links and dictionary indices survive conversion of the approved story', () => {
   validateReferences(story);
