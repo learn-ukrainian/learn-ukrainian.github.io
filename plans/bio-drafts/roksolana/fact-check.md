@@ -147,7 +147,7 @@
 | `rossa` | «Росса, дружина Сулеймана»: такою її уявляли в XVII столітті | [Невідомий художник, 1600–1670](https://commons.wikimedia.org/wiki/File:Rosa,_Consort_of_Suleiman,_Emperor_of_the_Turks.jpg) | суспільне надбання |
 | `hramota` | Оздоблена грамота про фундацію Гюррем. Музей турецького та ісламського мистецтва | [Невідомий майстер, 1540](https://commons.wikimedia.org/wiki/File:Illuminated_serlevha_from_the_Vakfiye_of_H%C3%BCrrem_Sultan_(TIEM_2191,_f._1b-2a).jpg) | суспільне надбання |
 | `laznia` | Лазня Гюррем біля Айя-Софії | [Gryffindor, 2007](https://commons.wikimedia.org/wiki/File:Bath_of_Roxelane_Istanbul_2007_005.jpg) | суспільне надбання |
-| `lyst` | Лист Гюррем до короля Сигізмунда Другого Августа | [Канцелярія Гюррем, 1549](https://commons.wikimedia.org/wiki/File:Letter_of_Roxelane_to_Sigismond_Auguste_complementing_him_for_his_accession_to_the_throne_1549.jpg) | суспільне надбання |
+| `lyst` | Лист Гюррем до короля Сигізмунда Другого Августа | [Лист 1549 року](https://commons.wikimedia.org/wiki/File:Letter_of_Roxelane_to_Sigismond_Auguste_complementing_him_for_his_accession_to_the_throne_1549.jpg) | суспільне надбання |
 | `yerusalym` | Подвір’я їдальні, яку Гюррем заснувала в Єрусалимі | [Palobserver, 2011](https://commons.wikimedia.org/wiki/File:CourtyardHasseki_Sultan_Imaret.JPG) | CC0 |
 | `mavzolei` | Гробниця Гюррем | [Dosseman, 2017](https://commons.wikimedia.org/wiki/File:Istanbul_Roxelane_Mausoleum_in_2017_3631.jpg) | CC BY-SA 4.0 |
 | `flanden` | Мавзолеї Сулеймана й Гюррем біля мечеті Сулейманіє | [Ежен Фланден, 1853](https://commons.wikimedia.org/wiki/File:Tombeaux_de_Soliman_II_et_de_Roxelane_(Constantinople)_-_Flandin_Eug%C3%A8ne_-_1853.jpg) | суспільне надбання |
