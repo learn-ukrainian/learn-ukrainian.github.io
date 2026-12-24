@@ -8,7 +8,12 @@ import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import HistoryLesson from '../../src/trail-post/history/HistoryLesson.astro';
-import { filesFor, loadLesson, readingMinutes } from '../../src/trail-post/history/catalog';
+import {
+  filesFor,
+  loadLesson,
+  readingMinutes,
+  withoutTags,
+} from '../../src/trail-post/history/catalog';
 import { blocksOf, rowsOf, type LessonData } from '../../src/trail-post/history/lesson';
 import { compareWithApproved, differs, firstDifference } from '../../src/trail-post/history/proof';
 import { lessonFrom, page } from '../helpers/history-lesson';
@@ -26,16 +31,20 @@ const slugs = readdirSync(root).sort();
 // Names that their owners write in two scripts.
 const NAMES = new Set(['Ukraїner']);
 
-const plain = (html: string) => html.replace(/<[^>]*>/g, '').replaceAll('&nbsp;', ' ');
+const plain = (html: string) => withoutTags(html).replaceAll('&nbsp;', ' ');
 // A lesson corrected after its approval lists every correction as a piece of the approved page
-// and what it became: history-corrections/<slug>.json. Any other change still fails.
+// and what it became: history-corrections/<slug>.json. A piece stands on the page once, or as
+// often as the third value says. Any other change still fails.
 const corrections = join(process.cwd(), 'tests/unit/history-corrections');
 function corrected(source: string, slug: string) {
   const file = join(corrections, slug + '.json');
-  const list: [string, string][] = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
-  return list.reduce((text, [from, to]) => {
+  const list: [string, string, number?][] = existsSync(file)
+    ? JSON.parse(readFileSync(file, 'utf8'))
+    : [];
+  return list.reduce((text, [from, to, times = 1]) => {
     const parts = text.split(from);
-    if (parts.length !== 2) throw new Error('Not exactly once on the approved page: ' + from);
+    if (parts.length !== times + 1)
+      throw new Error(`${parts.length - 1} times on the approved page, not ${times}: ` + from);
     return parts.join(to);
   }, source);
 }
@@ -63,6 +72,10 @@ function defects({ cover, title, label, period, nav, sections }: LessonData) {
       ].map((found) => location + ' | ' + found);
     }),
     ...texts.flatMap(({ text }) => wikipediaUrls(text)),
+    // This address of an inscription in Saint Sophia opens an empty page; /inscriptions/id/ is right.
+    ...texts.flatMap(
+      ({ text }) => text.match(/saintsophia\.dh\.gu\.se\/inscriptions\/inscription\/\d*/g) ?? [],
+    ),
     ...blocksOf(lesson)
       .flatMap((block) => (block.type === 'words' ? block.items : []))
       .filter(({ word }) => headwords(word).some(variantMissingStress))
@@ -112,12 +125,23 @@ describe('checks of the biographies on a lesson', () => {
     ['mixed scripts', 'Тут напис.', 'Тут нaпис.', /нaпис/],
     ['an invisible character', 'Тут напис.', 'Тут на\u200bпис.', /invisible/],
     ['Wikipedia', 'https://example.org/', 'https://uk.wikipedia.org/', /wikipedia/],
+    [
+      'a dead address of an inscription',
+      'https://example.org/',
+      'https://saintsophia.dh.gu.se/inscriptions/inscription/88/',
+      /inscription\/88/,
+    ],
     ['a word without stress', 'на́пис</dt>', 'напис</dt>', /no stress/],
     ['two parts with one name', '<h2>План</h2>', '<h2>Напис</h2>', /twice/],
     ['a mistake in a drawing', '<text>Вівтар</text>', '<text>Вівтaр</text>', /Вівтaр/],
   ])('sees %s', (_, from, to, message) => {
     expect(page).toContain(from);
     expect(defects(lessonFrom(page.replace(from, to))).join('\n')).toMatch(message);
+  });
+
+  it('reads text without its tags, also after a tag that is never closed (defect class: tag_left_in_plain_text)', () => {
+    expect(withoutTags('<p>Він <b>пі</b>шов.</p>')).toBe('Він пішов.');
+    expect(withoutTags('Він пішов. <script src="a.js"')).toBe('Він пішов. ');
   });
 
   it('sees a picture without a credit, and nothing else on a clean page', () => {

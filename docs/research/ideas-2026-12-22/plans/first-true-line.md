@@ -4,8 +4,11 @@ Proposal: PR #14243. **First of the four ideas.** Approved to be built on 2026-1
 new A1+ course (114 lessons in 14 units, word list in PR #14263), and after advice from GPT 6.3 Astra and Gemini 4 Neon.
 
 **Result: 26 real lines, from lesson 4 to lesson 112.** 23 of the 27 lines measured before stay and four go. Three
-are new. Two Ukrainian reviews asked for changes; sections 2a and 2b answer each finding. The lines still need the
-next round and a person's approval. Until then nothing is shown.
+are new. Sections 2a and 2b answer two Ukrainian reviews.
+
+**All 26 are accepted,** by the operator's decision of 2026-12-24. By the same decision such a line becomes a
+standard part of the lessons of every level, A1 to C2: requirement R-36 in
+[`fresh-build-requirements.md`](../../../epics/fresh-build-requirements.md). A changed or new line needs a new reading.
 
 ## 1. What the learner gets
 
@@ -131,11 +134,12 @@ situation, a note where a word means something else, the construction it needs, 
 sentence is marked «[…]»: the script opens the passage and reports a changed word or a cut that is not marked.
 
 ```bash
-.venv/bin/python scripts/readings/a1_line_fit.py --words plans/a1-course/words.tsv \
+.venv/bin/python scripts/readings/a1_line_fit.py \
     site/src/data/readings/first-lines.json docs/research/ideas-2026-12-22/plans/a1-texts.yaml
 ```
 
-Until PR #14263 lands, `--words` must point to a copy of its list. `--forms` lists every word form with its lesson.
+`--forms` lists every word form with its lesson. On 2026-12-24 the check passed for all 26 lines with the word list on
+`main`.
 
 The first check had three faults, and the advisers found them:
 
@@ -165,11 +169,11 @@ The table of endings in the script was read from the lesson notes by hand. Read 
 | PR | Content | Files |
 | --- | --- | --- |
 | 1. The lines (this PR) | Decisions, data, the repaired check | `site/src/data/readings/first-lines.json`, `scripts/readings/a1_line_fit.py`, its test |
-| 2. The card and the shelf | Hidden: not listed, not linked, not in the sitemap | `site/src/components/readings/`, `site/src/pages/readings/` |
-| 3. The card in a lesson | One card after the last exercise, for lessons that have a line | `scripts/build/fresh/assemble.py` and its contract |
-| Later. A2 to C2, biographies | Needs a word list for those courses, or approval to change a biography | open |
+| 2. The card and the shelf | All lines on a hidden test page. The shelf page exists only once a lesson with a line is public | `site/src/components/readings/`, `site/src/pages/readings/` |
+| 3. The card in a lesson | One line in the lesson template, after the last part: `<FirstLine lesson={lesson.number} />` | The template of PR #14267 |
+| Later. A2 to C2 | Section 7 | open |
 
-PR 3 waits for the first built A1+ lessons.
+PR 3 waits for that template. Lesson 4 is the first with a line.
 
 **Tests:** every field of a line is there; the stressed text is the same text; no line stands before its words or its
 construction. The page works at 390 and 1,440 pixels and with the keyboard, and the lines can be read without JavaScript.
@@ -179,8 +183,25 @@ line with its passage, and puts the result in the PR.
 
 ## 6. Decisions and risks
 
-- **A person approves each line.** A line can be right in language and wrong in context, so the reader opens the
-  passage, not only the line.
+- **Decided 2026-12-24:** the 26 lines are accepted, and the operator reads the new lines of each level once.
+- A line can be right in language and wrong in context, so the reader opens the passage, not only the line.
 - **A play button appears only when a real recording exists.** None does yet.
 - **The word list is a draft.** Run the check again after every change to it.
-- **Operator decides:** who approves the lines, and when the page is shown for the first time.
+- **Operator decides:** when the page is shown for the first time.
+
+## 7. A2, the next level
+
+What the script needs and A2 does not have yet:
+
+- **Lessons.** The course A2 would continue, A1+, has 114 lessons. The accepted [A2 arc](../../../epics/fresh-build-a2-arc.md)
+  has 69 positions, was made before A1+ and has no lesson numbers.
+- **Word list.** A1+ has [`words.tsv`](../../../../plans/a1-course/words.tsv). A2 has none. PULS has 1,386 entries at A2,
+  without an order.
+- **Endings and constructions.** The script holds those of A1+ in its code. Section 3 of the A2 arc says what each position
+  teaches: a good source, but a person has to turn it into a table.
+- **Corpus: nothing is missing.** The passages in Sources (145,820) are the same for every level.
+
+**Smallest next step, one small PR:** move the endings from the code into a table, add the A2 endings with their positions
+from the arc, and let the script count the A2 entries of PULS as known at the end of A2. It then answers "A1+", "by the end
+of A2" or "later" for any line. Try it on the five lines above that wait for A2. Exact lessons follow when A2 has its own
+outline and word list. Until then nobody collects lines.

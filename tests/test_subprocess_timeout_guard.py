@@ -613,6 +613,10 @@ def test_deliberately_hanging_test_is_named_by_pytest_timeout(tmp_path: Path) ->
             f"--timeout-method={_EXPECTED_TIMEOUT_METHOD}",
             "-o",
             "addopts=",
+            # Count only the test function. A budget that ends in a slow setup races pytest's
+            # output capture, and the whole report can be lost.
+            "-o",
+            "timeout_func_only=true",
             "-q",
             "--tb=line",
         ],

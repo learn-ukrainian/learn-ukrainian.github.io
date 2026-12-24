@@ -70,8 +70,23 @@ jobs:
           uv pip install --python .venv/bin/python --no-index --no-deps --require-hashes \
             --find-links "${MACHINERY_WHEELHOUSE}" -r "${MACHINERY_REQUIREMENT}"
 
+      # The catalog ships inside the wheel, so a pull request here cannot renew it: there its age is a
+      # warning. Every other event fails on age. A structural fault reports no review date and always fails.
       - name: Validate catalog structure and freshness
-        run: .venv/bin/python -m lu_machinery.lint.lint_model_catalog
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if report="$(.venv/bin/python -m lu_machinery.lint.lint_model_catalog)"; then
+            printf '%s\n' "${report}"
+            exit 0
+          fi
+          printf '%s\n' "${report}"
+          [ "${EVENT_NAME}" = pull_request ] || exit 1
+          reviewed_on="$(jq -er '.reviewed_on' <<<"${report}")"
+          .venv/bin/python -m lu_machinery.lint.lint_model_catalog --as-of "${reviewed_on}"
+          age_days="$(jq -er '.age_days' <<<"${report}")"
+          echo "::warning title=Model catalog is stale::Last reviewed on ${reviewed_on}, ${age_days} days ago. The next lu-machinery release must carry a reviewed catalog."
 
       - name: Validate fleet roster + formal-CF eligibility projections
         run: |
