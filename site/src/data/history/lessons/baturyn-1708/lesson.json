@@ -2,10 +2,10 @@
   "published": false,
   "approved": {
     "page": "plans/history-drafts/baturyn-1708/render/draft.html",
-    "sha256": "b0875711fc81f4d378410d16f5b27dc174dc70fc8e5a39a385057ce04ca32a0a"
+    "sha256": "1cdaec1b35296559c5a624384e0e990e6aa8962e14a332b7983552a7668995ba"
   },
   "year": 1708,
-  "era": "pine",
+  "era": "quiet",
   "when": "1708",
   "place": [
     "Батурин",
@@ -119,7 +119,7 @@
                 {
                   "id": "n3",
                   "n": "3",
-                  "html": "<a href=\"https://archaeology.org/issues/september-october-2023/features/ukraine-baturyn-cossack-capital/\">Деніел Вайс у журналі Archaeology, 2023</a> · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=19\">Сергій Павленко, «Різня в Батурині», 2008, с. 18, 30, 32</a> · <a href=\"https://history.org.ua/liberua/978-617-7268-30-6/978-617-7268-30-6.pdf#page=195\">«Історія українського козацтва», с. 195</a> · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=80\">Чернігівський літопис, с. 80</a>."
+                  "html": "<a href=\"https://archaeology.org/issues/september-october-2023/features/ukraine-baturyn-cossack-capital/\">Деніел Вайс у журналі Archaeology, 2023</a> · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=19\">Сергій Павленко, «Різня в Батурині», 2008, с. 18, 30, 32</a> · <a href=\"https://history.org.ua/liberua/978-617-7268-30-6/978-617-7268-30-6.pdf#page=195\">Тарас Чухліб, «Українське козацтво», с. 197</a> · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=80\">Чернігівський літопис, с. 80</a>."
                 }
               ]
             }
@@ -190,7 +190,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Місто, у якому вона жила, вже двадцять сім років було гетьманською столицею, а найкращі часи настали для нього за Мазепи. Над Сеймом, на високому березі, стояла <a class=\"word\" href=\"#w-tsytadel\">цитадель</a>, або замок. До неї прилягала велика фортеця з дубовими стінами, тобто саме місто. А далі, вже без жодних укріплень, розходилися передмістя. Землю Калачнички довелося б шукати там."
+              "html": "Місто, у якому вона жила, вже двадцять сім років було гетьманською столицею, а найкращі часи настали для нього за Мазепи. Над Сеймом, на високому березі, стояла <a class=\"word\" href=\"#w-tsytadel\">цитадель</a>, або замок. До неї прилягала велика фортеця з дубовими стінами, тобто саме місто. А далі, вже без укріплень, розходилися передмістя. Землю Калачнички довелося б шукати там."
             }
           ],
           "notes": [
@@ -211,7 +211,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Того самого 1696 року, взимку, до гетьмана просилися на службу мандрівні музиканти з Пруссії. Якісь московські пани вивезли їх із дому й обіцяли велику винагороду, а потім відпустили без грошей. Тепер вони перелічували все, що вміють: грати, показувати комедії, танцювати, перекидатися. І ще: «є у нас і чарівна ліхтарня, якою можемо виявити щось достойне подиву, тобто людську тінь чи образ чийсь на білій стіні». Чи побачили в Батурині ті тіні, ми не знаємо."
+              "html": "Того самого 1696 року, взимку, до гетьмана просилися на службу мандрівні музиканти з Пруссії. Якісь московські пани вивезли їх із дому й обіцяли велику винагороду, а потім відпустили без грошей. Тепер вони перелічували все, що вміють: грати, показувати комедії, робити килимки, а один із них — ще й танцювати та перекидатися. І ще: «є у нас і чарівна ліхтарня, якою можемо виявити щось достойне подиву, тобто людську тінь чи образ чийсь на білій стіні». Чи побачили в Батурині ті тіні, ми не знаємо."
             }
           ],
           "notes": [
@@ -301,14 +301,14 @@
           "body": [
             {
               "type": "text",
-              "html": "25 жовтня гетьман переправився через Десну біля села Оболоння. Людям, які були з ним, він пояснив, чого йде до короля: щоб за його допомогою «знову здобути втрачену свободу». Хто думає так само, хай іде за ним. 28 жовтня, близько дев’ятої ранку, Мазепа прибув у шведський табір. З ним несли <a class=\"word\" href=\"#w-bulava\">булаву</a> й <a class=\"word\" href=\"#w-bunchuk\">бунчук</a>. Він говорив латиною й дякував Богові, що король вирішив «звільнити Україну з московського ярма»."
+              "html": "25 жовтня гетьман переправився через Десну біля села Оболоння. Людям, які були з ним, він пояснив, чого йде до короля: щоб за його допомогою «знову здобути втрачену свободу». Хто думає так само, хай іде за ним. 28 жовтня Мазепа прибув у шведський табір. З ним несли <a class=\"word\" href=\"#w-bulava\">булаву</a> й <a class=\"word\" href=\"#w-bunchuk\">бунчук</a>. Він говорив латиною й дякував Богові, що король вирішив «звільнити Україну з московського ярма»."
             }
           ],
           "notes": [
             {
               "id": "n11",
               "n": "11",
-              "html": "<a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=1\">Павленко, «Героїчна оборона», 2009, с. 46</a>: слова гетьмана записав шведський полковник Гілленштієрна, приїзд — Зільтман. Він записав 29 жовтня, а <a href=\"http://litopys.org.ua/coss3/ohl14.htm\">Олександер Оглоблин</a> називає 28-ме · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=14\">Павленко 2008, с. 13</a> і <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=18\">с. 17</a>: переправа та щоденник Адлерфельда."
+              "html": "<a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=1\">Павленко, «Героїчна оборона», 2009, с. 46</a>: слова гетьмана записав шведський полковник Гілленштієрна, приїзд — Зільтман. Він записав 29 жовтня, дев’яту годину ранку, а <a href=\"http://litopys.org.ua/coss3/ohl14.htm\">Олександер Оглоблин</a> називає 28-ме · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=14\">Павленко 2008, с. 13</a> і <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=18\">с. 17</a>: переправа та щоденник Адлерфельда."
             }
           ]
         },
@@ -322,14 +322,14 @@
           "body": [
             {
               "type": "text",
-              "html": "Хто лишився вдома? Із одинадцяти городових полків, тобто козацьких полків, приписаних до міст, у Гетьманщині було тільки три. Інші цар порозсилав далеко: до Прибалтики, у Польщу, на Дон. За Десну з гетьманом пішла лише частина людей. У пізній «Історії Русів» він сам каже королеві, що «військо його покинуло». Історик Сергій Павленко заперечує: решта повернулася до Батурина, бо так наказав Мазепа."
+              "html": "Хто лишився вдома? Із одинадцяти городових полків, тобто козацьких полків, приписаних до міст, у Гетьманщині було тільки три. Інші за царськими наказами були далеко: у Прибалтиці, у Польщі, на Дону. За Десну з гетьманом пішла лише частина людей. У пізній «Історії Русів» він сам каже королеві, що «військо його покинуло». Історик Сергій Павленко заперечує: решта повернулася до Батурина, бо так наказав Мазепа."
             }
           ],
           "notes": [
             {
               "id": "n12",
               "n": "12",
-              "html": "<a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=2\">Павленко 2009, с. 47</a> · <a href=\"http://litopys.org.ua/istrus/rusiv7.htm\">«Історія Русів»</a> · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=16\">Павленко 2008, с. 14–15</a>."
+              "html": "<a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=2\">Павленко 2009, с. 47–48</a> · <a href=\"http://litopys.org.ua/istrus/rusiv7.htm\">«Історія Русів»</a>, за Вольтером · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=16\">Павленко 2008, с. 14–15</a>."
             }
           ]
         },
@@ -338,12 +338,12 @@
           "id": "p13",
           "at": {
             "stop": "1",
-            "label": "Батурин · жовтень 1708"
+            "label": "Царський табір · жовтень 1708"
           },
           "body": [
             {
               "type": "text",
-              "html": "Цар тим часом скликав військову раду. Вона ухвалила: князеві Меншикову з частиною війська «йти добувати Батурин»."
+              "html": "У царському таборі тим часом зібралася військова рада. Вона ухвалила: князеві Меншикову з частиною війська «йти добувати Батурин»."
             }
           ],
           "notes": [
@@ -365,7 +365,7 @@
           "id": "p14",
           "at": {
             "stop": "4",
-            "label": "Мглин, Березна, Мена · 28 жовтня 1708"
+            "label": "Мглин, Березна, Мена · жовтень 1708"
           },
           "body": [
             {
@@ -398,7 +398,7 @@
             {
               "id": "n15",
               "n": "15",
-              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=31\">Павленко 2008, с. 30</a> і <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=33\">с. 32</a> · <a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=8\">Павленко 2009, с. 53</a>: Тростянка · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">Лизогубівський літопис, «Батурин», 2020, с. 79</a>: люди «от всех сел» · <a href=\"https://web.archive.org/web/20251114003831id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Shturm_Baturyna_novi_podrobytsi_ta_stari_skhemy.pdf?PHPSESSID=eb0d14topgd6s1aed78g4n0dq5#page=3\">Павленко, «Штурм Батурина», с. 118</a>. Російський історик Артамонов писав, що селяни боялися шведів."
+              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=31\">Павленко 2008, с. 30</a> і <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=33\">с. 32</a> · <a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=8\">Павленко 2009, с. 53</a>: Тростянка · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">Лизогубівський літопис, «Батурин», 2020, с. 79</a>: люди «от всех сел» · <a href=\"https://web.archive.org/web/20251114003831id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Shturm_Baturyna_novi_podrobytsi_ta_stari_skhemy.pdf?PHPSESSID=eb0d14topgd6s1aed78g4n0dq5#page=3\">Павленко, «Штурм Батурина», с. 118</a>. Російський історик Артамонов писав, що селяни боялися шведів: <a href=\"https://web.archive.org/web/20251114003831id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Shturm_Baturyna_novi_podrobytsi_ta_stari_skhemy.pdf?PHPSESSID=eb0d14topgd6s1aed78g4n0dq5#page=2\">с. 117</a>."
             }
           ]
         },
@@ -468,7 +468,7 @@
             {
               "id": "n18",
               "n": "18",
-              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=21\">Донесення Меншикова в перекладі Павленка, 2008, с. 20</a>."
+              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=20\">Донесення Меншикова в перекладі Павленка, 2008, с. 19–20</a>."
             }
           ]
         },
@@ -519,7 +519,7 @@
           "id": "p21",
           "at": {
             "stop": "1",
-            "label": "Батурин · 31 жовтня 1708"
+            "label": "Батурин · облога 1708 року"
           },
           "body": [
             {
@@ -558,7 +558,7 @@
             {
               "id": "n22",
               "n": "22",
-              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=29\">Донесення Меншикова, Павленко 2008, с. 28–29</a> · Відповідь за Рігельманом: <a href=\"https://www.gorod.cn.ua/library/baturin.pdf#page=69\">Павленко, «Загибель Батурина», с. 76</a>."
+              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=29\">Донесення Меншикова, Павленко 2008, с. 28–29</a> · Відповідь за Рігельманом: <a href=\"https://www.gorod.cn.ua/library/baturin.pdf#page=69\">Павленко, «Загибель Батурина», с. 75</a>."
             }
           ]
         },
@@ -609,7 +609,7 @@
           "id": "p25",
           "at": {
             "stop": "1",
-            "label": "Батурин · 1 листопада 1708"
+            "label": "Батурин · облога 1708 року"
           },
           "body": [
             {
@@ -662,7 +662,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Головний штурм почався 2 листопада о шостій ранку. За новим стилем це було 13 листопада. Як його задумали, відомо від одного російського офіцера. Зліва від фортеці двісті татар мали зчинити галас і стрілянину, щоб відвести оборонців від тих місць, де почнеться штурм. Офіцер запевняє, що так і вийшло, але іншого свідка цієї хитрості ми не маємо. Він же пише, що штурмові драбини були закороткі."
+              "html": "Головний штурм почався 2 листопада о шостій ранку. За новим стилем це було 13 листопада. Як його задумали, відомо від одного російського офіцера. Зліва від фортеці двісті татар мали зчинити галас і стрілянину, щоб відвести оборонців від тих місць, де почнеться штурм. Офіцер запевняє, що так і вийшло. Він же пише, що штурмові драбини були закороткі."
             }
           ],
           "notes": [
@@ -711,7 +711,7 @@
             {
               "id": "n29",
               "n": "29",
-              "html": "<a href=\"http://litopys.org.ua/istrus/rusiv7.htm\">«Історія Русів»</a> · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=41\">Павленко 2008, с. 40</a> і <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=161\">2017, с. 161</a>. Зради він «і не виключає» · <a href=\"https://vue.gov.ua/%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D1%96%D1%8F\">Велика українська енциклопедія</a>: інші джерела XVIII століття розповіді про зраду не підтверджують."
+              "html": "<a href=\"http://litopys.org.ua/istrus/rusiv7.htm\">«Історія Русів»</a> · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=41\">Павленко 2008, с. 40</a> і <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=161\">2017, с. 161</a>. Зради він не виключає · <a href=\"https://vue.gov.ua/%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D1%96%D1%8F\">Велика українська енциклопедія</a>: інші джерела XVIII століття розповіді про зраду не підтверджують."
             }
           ]
         },
@@ -725,7 +725,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Підземний хід від цитаделі до берега Сейму справді існував. Його знайшли 2008 року. Проте археологи застерегли: про те, що ним пройшли нападники, мовчать і документи, і народні перекази. Дослідник фортець Олександр Бондар вважає, що військо ввійшло головно через <a class=\"word\" href=\"#w-prolom\">пролом</a> у стіні."
+              "html": "Підземний хід від цитаделі до берега Сейму справді існував. Його знайшли 2008 року. Археологам «спокусливо гадати», що саме ним російські солдати й увірвалися до міста. Доказу немає. Дослідник фортець Олександр Бондар вважає, що військо ввійшло головно через <a class=\"word\" href=\"#w-prolom\">пролом</a> у стіні."
             }
           ],
           "notes": [
@@ -843,14 +843,14 @@
           "body": [
             {
               "type": "text",
-              "html": "Поважніші міщани з жінками й дітьми замкнулися в мурованій церкві, яку збудували коштом Мазепи. Двері були міцні. Солдати підтягли гармату, пострілами вибили двері, а людей усередині вбили. Так розповідає Могильовська хроніка, автор якої сам у Батурині не був. Але в руїнах Троїцького собору археологи знайшли гарматне ядро й <a class=\"word\" href=\"#w-kartech\">картеч</a>."
+              "html": "Поважніші міщани з жінками й дітьми замкнулися в мурованій церкві, яку збудували коштом Мазепи. Двері були міцні. Солдати підтягли гармату, пострілами вибили двері, а людей усередині вбили. Так розповідає Могильовська хроніка. Її автор попереджав, що пише про цю війну тільки те, що вдалося почути. Але в руїнах Троїцького собору археологи знайшли гарматне ядро й <a class=\"word\" href=\"#w-kartech\">картеч</a>."
             }
           ],
           "notes": [
             {
               "id": "n35",
               "n": "35",
-              "html": "<a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=81\">Могильовська хроніка, «Батурин», 2020, с. 81</a> · <a href=\"https://web.archive.org/web/20110521221120id_/http://www.ualberta.ca/~cius/kowalsky/PDF/Homin%20Ukrainy-Baturyn_2009-03-10.pdf#page=2\">«Розкопки у Батурині 2008 р.», с. 10</a>: на думку археологів, знахідки підтверджують розповідь хроніки про обстріл собору."
+              "html": "<a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=81\">Могильовська хроніка, «Батурин», 2020, с. 81</a> · <a href=\"https://web.archive.org/web/20110521221120id_/http://www.ualberta.ca/~cius/kowalsky/PDF/Homin%20Ukrainy-Baturyn_2009-03-10.pdf#page=2\">«Розкопки у Батурині 2008 р.», с. 10</a>: на думку археологів, знахідки підтверджують розповідь хроніки про обстріл собору. Застереження автора — в <a href=\"http://litopys.org.ua/psrl3235/lytov30.htm\">польському тексті хроніки</a>."
             }
           ]
         },
@@ -891,7 +891,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Декому пощастило вирватися. Частина залоги перебралася через Сейм, за шведськими записами — трохи більше тисячі людей. Адлерфельд, який був у війську Карла XII, пише й про жінок, що лишилися живі. Їх вивели силоміць. Куди, він не каже."
+              "html": "Декому пощастило вирватися. Частина залоги перебралася через Сейм, за шведськими записами — близько тисячі людей. Адлерфельд, який був у війську Карла XII, пише й про жінок, що лишилися живі. Їх вивели силоміць. Куди, він не каже."
             }
           ],
           "notes": [
@@ -912,14 +912,14 @@
           "body": [
             {
               "type": "text",
-              "html": "Вирвалися й дві жінки, яких тримали під наглядом у хаті на Гончарівці, околиці, де стояв палац Мазепи. Це були дружини Кочубея та Іскри. Вони потай покинули місто, але якого дня, невідомо."
+              "html": "Вирвалися й дві жінки, яких тримали під наглядом у хаті на Гончарівці, околиці, де стояв палац Мазепи. Це були дружини Кочубея та Іскри. Вони потай покинули місто."
             }
           ],
           "notes": [
             {
               "id": "n38",
               "n": "38",
-              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=54\">Павленко 2008, с. 53</a> · <a href=\"https://web.archive.org/web/20210210210729/https://www.muz-ua.info/?p=4836\">Мезенцев про Гончарівку, 2021</a>."
+              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=54\">Павленко 2008, с. 53</a> · <a href=\"https://web.archive.org/web/20210210210729/https://www.muz-ua.info/?p=4836\">Когут, Мезенцев і Ситий про Гончарівку, 2020</a>."
             }
           ]
         },
@@ -947,7 +947,7 @@
             {
               "id": "n39",
               "n": "39",
-              "html": "<a href=\"https://commons.wikimedia.org/wiki/File:GoncharivkaPalace.jpg\">Палац Мазепи на Гончарівці, малюнок Фрідріха Берхгольца, 1744 рік</a> · Суспільне надбання. Після пожежі минуло тридцять шість років, і палац стояв руїною. Малюнок зберігає <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=29\">Національний музей Швеції</a>."
+              "html": "<a href=\"https://commons.wikimedia.org/wiki/File:GoncharivkaPalace.jpg\">Палац Мазепи на Гончарівці, малюнок Фрідріха Берхгольца, 1744 рік</a> · Суспільне надбання. Після пожежі минуло тридцять шість років, і палац стояв руїною. Що його зроблено олівцем, пише <a href=\"https://www.museum-ukraine.info/?p=17420\">Володимир Мезенцев</a>. Малюнок зберігає <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=29\">Національний музей Швеції</a>."
             }
           ]
         },
@@ -961,7 +961,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Полковник Чечель утік верхи, весь мокрий. У селі Обмачів він заїхав до <a class=\"word\" href=\"#w-kum\">кума</a> обігрітися й заснув на печі. Кум пішов і сказав <a class=\"word\" href=\"#w-viit\">війтові</a> та іншим людям. Полковника схопили й віддали росіянам. Про все це знаємо з одного літопису, а чому кум так учинив, літописець не пояснює."
+              "html": "Полковник Чечель утік верхи, весь мокрий. У селі Обмачів він заїхав до <a class=\"word\" href=\"#w-kum\">кума</a> обігрітися й заснув на печі. Кум пішов і сказав <a class=\"word\" href=\"#w-viit\">війтові</a> та іншим людям. Полковника схопили й віддали росіянам. Так розповідає Лизогубівський літопис. Чому кум так учинив, літописець не пояснює."
             }
           ],
           "notes": [
@@ -1003,7 +1003,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Кенігсека до Глухова не довезли: надто був слабкий. За Чернігівським літописом, його <a class=\"word\" href=\"#w-kolesuvaty\">колесували</a> в Конотопі. Павленко вважає, що він помер від ран іще в дорозі."
+              "html": "За Чернігівським літописом, Кенігсека до Глухова не довезли, бо був надто слабкий, і <a class=\"word\" href=\"#w-kolesuvaty\">колесували</a> в Конотопі. Павленко вважає, що він помер від ран іще в дорозі."
             }
           ],
           "notes": [
@@ -1079,7 +1079,7 @@
             {
               "id": "n45",
               "n": "45",
-              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=50\">Павленко 2008, с. 49</a> · Переказ про греблю: <a href=\"https://www.gorod.cn.ua/library/baturin.pdf#page=86\">Павленко, «Загибель Батурина», с. 109</a>."
+              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=50\">Павленко 2008, с. 49</a> · Переказ про греблю: <a href=\"https://www.gorod.cn.ua/library/baturin.pdf#page=86\">Павленко, «Загибель Батурина», с. 108</a>."
             }
           ]
         },
@@ -1093,14 +1093,14 @@
           "body": [
             {
               "type": "text",
-              "html": "З гетьманом був генеральний писар Пилип Орлик. Його власна велика хата на передмісті теж згоріла. Згодом Орлик пригадав, що сказав тоді Мазепа: «Злі і нещасливі наші початки! Знатно, що Бог не благословить мого наміру»."
+              "html": "З гетьманом був генеральний писар Пилип Орлик. Його власна велика хата на передмісті теж згоріла. Згодом Орлик пригадав, що сказав тоді Мазепа: «Злі і нещасливі наші початки! Знатно, що Бог не благословить мого наміру…»"
             }
           ],
           "notes": [
             {
               "id": "n46",
               "n": "46",
-              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=14\">Павленко 2008, с. 13</a> і <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=50\">с. 49</a> · <a href=\"https://web.archive.org/web/20210210210729/https://www.muz-ua.info/?p=4836\">Мезенцев про дім Орлика, 2021</a>."
+              "html": "<a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=14\">Павленко 2008, с. 13</a> і <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=50\">с. 49</a> · <a href=\"https://web.archive.org/web/20210210210729/https://www.muz-ua.info/?p=4836\">Когут, Мезенцев і Ситий про дім Орлика, 2020</a>."
             }
           ]
         },
@@ -1114,7 +1114,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Якого дня гетьман побачив місто, джерела кажуть різне: 7 або 8 листопада. Чернігівський літопис пише про кров у місті й на передмісті та про те, що Мазепа «ревно плакал». Про сльози розповів на допиті й сотник Корній Савин, який був там із гетьманом. А ще літопис називає село, де Мазепа тоді став. Це Обмачів, той самий, де видали Чечеля."
+              "html": "Якого дня гетьман побачив місто, джерела кажуть різне: 7 або 8 листопада. Чернігівський літопис пише про кров у місті й на передмісті та про те, що Мазепа «ревно плакал». Про сльози розповів на допиті й полонений сотник Корній Савин. А ще літопис називає село, де Мазепа тоді став. Це Обмачів, той самий, де видали Чечеля."
             }
           ],
           "notes": [
@@ -1163,7 +1163,7 @@
             {
               "id": "n49",
               "n": "49",
-              "html": "<a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=80\">Чернігівський літопис, с. 80</a>: 7 листопада · <a href=\"https://history.org.ua/liberua/978-617-7268-30-6/978-617-7268-30-6.pdf#page=195\">«Історія українського козацтва», с. 195</a>: 6 листопада · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=3\">«Батурин», 2020, с. 3</a> · <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=166\">Лист Орлика, Павленко 2017, с. 166</a> · <a href=\"http://litopys.org.ua/ochyma/ochrus5.htm\">Вітворт про запорожців у книжці Дмитра Наливайка</a> · <a href=\"https://archaeology.org/issues/september-october-2023/features/ukraine-baturyn-cossack-capital/\">Archaeology, 2023</a>."
+              "html": "<a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=80\">Чернігівський літопис, с. 80</a>: 7 листопада · <a href=\"https://history.org.ua/liberua/978-617-7268-30-6/978-617-7268-30-6.pdf#page=195\">Тарас Чухліб, «Українське козацтво», с. 197</a>: 6 листопада · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=3\">«Батурин», 2020, с. 3</a> · <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=166\">Лист Орлика, Павленко 2017, с. 166</a> · <a href=\"http://litopys.org.ua/ochyma/ochrus5.htm\">Вітворт про запорожців у книжці Дмитра Наливайка</a> · <a href=\"https://archaeology.org/issues/september-october-2023/features/ukraine-baturyn-cossack-capital/\">Archaeology, 2023</a>."
             }
           ]
         }
@@ -1183,7 +1183,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Тепер універсал можна прочитати далі. Скоропадський завдячував булавою цареві, а про батуринців написав, що вони «не будучи ні в чом винними … пострадали не тилко худоби, но и многих сродников своих». Тобто невинні люди втратили і майно, і багатьох рідних. У самому місті цар будуватися й селитися не дозволив. Тому й лишалися тільки хати на передмістях і хуторах. А сусіднім містам і селам гетьман заборонив дорікати цим людям і розганяти їх."
+              "html": "Тепер універсал можна прочитати далі. Скоропадський завдячував булавою цареві, а про батуринців написав, що вони «не будучи ні в чом винними … пострадали не тилко худоби, но и многих сродников своих». Тобто невинні люди втратили і майно, і багатьох рідних. У самому місті цар будуватися й селитися не дозволив. Жити дозволили тільки на передмістях і хуторах, у хатах, які вціліли. А сусіднім містам і селам гетьман заборонив дорікати цим людям і розганяти їх."
             }
           ],
           "notes": [
@@ -1225,7 +1225,7 @@
           "body": [
             {
               "type": "text",
-              "html": "У частині козацьких дворів господарювали жінки: Мотря Василиха, Оришка Климиха, Настя Шошиха та інші. Павленко бачить у цьому знак, що багато родин утратили своїх господарів. Де ці жінки були 2 листопада 1708 року, опис не каже."
+              "html": "У частині козацьких дворів господарювали жінки: Мотря Василиха, Оришка Климиха, Настя Шошиха та інші. Павленко бачить у цьому знак, що багато родин утратили своїх господарів. Де ці жінки були 2 листопада 1708 року, невідомо."
             }
           ],
           "notes": [
@@ -1315,7 +1315,7 @@
             {
               "id": "n55",
               "n": "55",
-              "html": "<a href=\"https://commons.wikimedia.org/wiki/File:BCitadel3.jpg\">Розкопки на цитаделі, 26 серпня 2008 року</a> · Olexa Yur, CC BY 3.0. Яма на знімку не та, про яку розповідав Ситий. Угорі видно нову стіну: цитадель саме відбудовували."
+              "html": "<a href=\"https://commons.wikimedia.org/wiki/File:BCitadel3.jpg\">Розкопки на цитаделі, 26 серпня 2008 року</a> · Olexa Yur, CC BY 3.0. Ситий розповідав про іншу яму, ще 2005 року. Угорі видно нову стіну: цитадель саме відбудовували."
             }
           ]
         },
@@ -1475,7 +1475,7 @@
               "mark": "2",
               "name": "Лісна",
               "place": "28 вересня 1708 року",
-              "html": "Росіяни розбивають корпус, який віз Карлові XII припаси. <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=25\">Павленко 2017, с. 25</a> і <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=42\">с. 42</a>",
+              "html": "Росіяни розбивають корпус, який віз Карлові XII припаси. <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=25\">Павленко 2017, с. 25</a>, <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=42\">с. 42</a> і <a href=\"https://web.archive.org/web/20231121033148id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Viisko_Karla_XII_na_pivnochi_Ukrainy.pdf#page=75\">с. 75</a>",
               "to": "p9"
             },
             {
@@ -1489,14 +1489,14 @@
               "mark": "4",
               "name": "Мена",
               "place": "Ніч проти 28 жовтня",
-              "html": "У Батурині кажуть, що Мену, Березну й Мглин нібито спалено. <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=28\">Допит Дубяги, с. 27</a>",
+              "html": "У Батурині кажуть, що Мену, Березну й Мглин нібито спалено. <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=27\">Допит Дубяги, с. 26–27</a>",
               "to": "p14"
             },
             {
               "mark": "5",
               "name": "Сейм",
               "place": "31 жовтня і 2 листопада",
-              "html": "Спершу через річку перемовляються, потім по слабкому льоду тікають. <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=21\">Донесення, с. 20</a> · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">Літопис, с. 79</a>",
+              "html": "Спершу через річку перемовляються, потім по слабкому льоду тікають. <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=20\">Донесення, с. 19–20</a> · <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">Літописи, с. 79–80</a>",
               "to": "p17"
             },
             {
@@ -1590,7 +1590,7 @@
             {
               "date": "1708, 25 жовтня",
               "here": "Мазепа переходить Десну. <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=14\">Павленко 2008, с. 13</a>",
-              "world": "<strong>1 вересня 1707 року.</strong> Імператор Йосиф I дає Мазепі титул князя Священної Римської імперії. <a href=\"https://web.archive.org/web/20210210210729/https://www.muz-ua.info/?p=4836\">Мезенцев, 2021</a>"
+              "world": "<strong>1 вересня 1707 року.</strong> Імператор Йосиф I дає Мазепі титул князя Священної Римської імперії. <a href=\"https://web.archive.org/web/20210210210729/https://www.muz-ua.info/?p=4836\">Когут, Мезенцев і Ситий, 2020</a>"
             },
             {
               "date": "31 жовтня",
@@ -1598,12 +1598,12 @@
             },
             {
               "date": "2 листопада, за новим стилем 13 листопада",
-              "here": "Військо Меншикова бере Батурин. Людей убивають, місто горить. <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">Літопис, с. 79</a>",
+              "here": "Військо Меншикова бере Батурин. Людей убивають, місто горить. <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=80\">Чернігівський літопис, с. 80</a>",
               "world": "<strong>Початок 1709 року.</strong> Французькі селяни вже потерпають від неврожаїв, податків і набору до війська: триває війна за іспанську спадщину. <a href=\"https://www.nationalgeographic.com/history/magazine/2017/01-02/1709-deep-freeze-europe-winter/\">National Geographic, 2017</a>"
             },
             {
               "date": "6 листопада",
-              "here": "У Глухові обирають гетьманом Скоропадського. Раду оточує царське військо. <a href=\"https://history.org.ua/liberua/978-617-7268-30-6/978-617-7268-30-6.pdf#page=195\">«Історія українського козацтва», с. 195</a>"
+              "here": "У Глухові обирають гетьманом Скоропадського. Раду оточує царське військо. <a href=\"https://history.org.ua/liberua/978-617-7268-30-6/978-617-7268-30-6.pdf#page=195\">Тарас Чухліб, «Українське козацтво», с. 197</a>"
             },
             {
               "date": "22 грудня",
@@ -1659,7 +1659,7 @@
             },
             {
               "type": "text",
-              "html": "<strong>Звідки це.</strong> Російський історик Володимир Артамонов припускав, що берегову браму могли відчинити мешканці, віддані цареві."
+              "html": "<strong>Звідки це.</strong> Російський історик Володимир Артамонов припускав, що одну з брам могли відчинити самі батуринці."
             },
             {
               "type": "text",
@@ -1689,7 +1689,7 @@
             },
             {
               "type": "text",
-              "html": "<strong>Звідки це.</strong> Про посланця від Носа розповіла «Історія Русів». Її невідомий автор писав набагато пізніше."
+              "html": "<strong>Звідки це.</strong> Про посланця від Носа розповіла «Історія Русів». Її невідомий автор писав набагато пізніше. А про хід, який нібито показав Ніс, розповідали вже історики."
             },
             {
               "type": "text",
@@ -1700,7 +1700,7 @@
             {
               "id": "n62",
               "n": "62",
-              "html": "<a href=\"http://litopys.org.ua/istrus/rusiv7.htm\">«Історія Русів»</a> · <a href=\"https://vue.gov.ua/%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D1%96%D1%8F\">Велика українська енциклопедія</a> · <a href=\"https://web.archive.org/web/20110521221120id_/http://www.ualberta.ca/~cius/kowalsky/PDF/Homin%20Ukrainy-Baturyn_2009-03-10.pdf#page=2\">«Розкопки у Батурині 2008 р.», с. 10</a>."
+              "html": "<a href=\"http://litopys.org.ua/istrus/rusiv7.htm\">«Історія Русів»</a> · <a href=\"https://vue.gov.ua/%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D1%96%D1%8F\">Велика українська енциклопедія</a> · <a href=\"https://web.archive.org/web/20110521221120id_/http://www.ualberta.ca/~cius/kowalsky/PDF/Homin%20Ukrainy-Baturyn_2009-03-10.pdf#page=2\">«Розкопки у Батурині 2008 р.», с. 10</a> · Про хід — <a href=\"https://web.archive.org/web/2023id_/https://shron1.chtyvo.org.ua/Yatsenko_Vladyslav/Imperska_viziia_istorii_Hetmanschyny_ta_hetmana_Ivana_Mazepy_u_naukovomu_dorobku_rosiiskoho_istoryka.pdf#page=18\">Яценко, «Імперська візія», с. 196</a>."
             }
           ]
         },
@@ -1783,7 +1783,7 @@
               "items": [
                 "<strong>Скільки людей загинуло.</strong> Велика українська енциклопедія наводить оцінки від двох до семи з половиною тисяч мирних людей і від п’яти до семи тисяч оборонців. За знахідками цього не порахувати. <a href=\"https://vue.gov.ua/%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D1%96%D1%8F\">Енциклопедія</a>",
                 "<strong>Скільки було оборонців.</strong> У 2008 році Павленко писав про 7,5–8 тисяч, у 2024 році — до 10 тисяч. <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=34\">2008, с. 33</a> · <a href=\"https://web.archive.org/web/20241108161146id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Harnizon_Baturyna_2_lystopada_1708_r.pdf?PHPSESSID=ekob3m46sclnf8sttrqvoniqc7#page=1\">2024, с. 24</a>",
-                "<strong>Як нападники ввійшли до міста.</strong> Пишуть про зраду, підземний хід і пролом у стіні. <a href=\"https://web.archive.org/web/20251114023635id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Baturynska_fortetsia_shturm_v_lob_chy_zavdiaky_poterni7.pdf?PHPSESSID=8f29lmuonnktfcvbormuo592t3#page=1\">Павленко про ці версії, с. 164</a>",
+                "<strong>Як нападники ввійшли до міста.</strong> Пишуть про зраду, підземний хід і пролом у стіні. <a href=\"https://web.archive.org/web/20251114023635id_/https://shron1.chtyvo.org.ua/Pavlenko_Serhii/Baturynska_fortetsia_shturm_v_lob_chy_zavdiaky_poterni7.pdf?PHPSESSID=8f29lmuonnktfcvbormuo592t3#page=1\">Павленко про хід і пролом, с. 164</a> · <a href=\"https://vue.gov.ua/%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D1%96%D1%8F\">Енциклопедія про зраду</a>",
                 "<strong>Чому кум видав Чечеля.</strong> Літописець розповідає, що сталося, але не чому. <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">С. 79</a>",
                 "<strong>Як звали стару людину з хатки під валом.</strong> <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=79\">С. 79</a>",
                 "<strong>Куди повели жінок, які вижили.</strong> Адлерфельд цього не записав. <a href=\"https://web.archive.org/web/20250325050510id_/https://shron1.chtyvo.org.ua/Zbirka/Baturyn_hetmanska_stolytsia_rannomodernoi_doby_Zbirnyk_dokumentiv_i_materialiv.pdf#page=85\">С. 85</a>"
@@ -2020,7 +2020,7 @@
             {
               "id": "w-zaslannia",
               "word": "засла́ння",
-              "meaning": "покарання: людину змушують жити далеко від дому. <a href=\"https://slovnyk.me/dict/vts/%D0%B7%D0%B0%D1%81%D0%BB%D0%B0%D0%BD%D0%BD%D1%8F\">ВТС</a>"
+              "meaning": "покарання: людину змушують жити там, куди її вислали. <a href=\"https://slovnyk.me/dict/vts/%D0%B7%D0%B0%D1%81%D0%BB%D0%B0%D0%BD%D0%BD%D1%8F\">ВТС</a>"
             },
             {
               "id": "w-kompaniiets",
@@ -2054,7 +2054,7 @@
             },
             {
               "html": "<strong>Три дні.</strong>",
-              "source": "Лист із міста ми знаємо лише з чужих переказів. Про що ви запитали б тих, хто його писав?"
+              "source": "Лист із міста ми знаємо з чужих переказів. Про що ви запитали б тих, хто його писав?"
             },
             {
               "html": "<strong>Кум.</strong>",
