@@ -155,6 +155,8 @@ test('a reader finds a lesson by each year its date names (defect class: year_of
     [String(-ancient.year), ancient],
     [String(ancient.year), ancient],
     [-ancient.year + ' року до н. е.', ancient],
+    [-ancient.year + ' р. до н.е.', ancient],
+    [-ancient.year + ' до нашої ери', ancient],
     [String(span.year), span],
     [String(span.until), span],
     [span.when, span],

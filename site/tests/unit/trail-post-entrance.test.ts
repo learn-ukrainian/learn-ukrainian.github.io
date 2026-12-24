@@ -107,6 +107,11 @@ test('a lesson whose time is a span names its last year (defect class: last_year
   expect(fits({ year: 1, until: 0 })).toBe(false);
   expect(fits({ year: 2013, until: 2014, when: '21 листопада 2013 — 22 лютого 2014' })).toBe(true);
   expect(fits({ year: 2012, until: 2014, when: '2013–2014' })).toBe(false);
+  expect(fits({ year: 2013, until: 2014, when: '2013–2014 до н. е.' })).toBe(false);
+  expect(fits({ year: 1514, until: 1515, when: '5–8 вересня 1514' })).toBe(true);
+  expect(fits({ year: -80, until: -40, when: '80–40 до н. е.' })).toBe(true);
+  expect(fits({ year: -80, until: -40, when: '80–40' })).toBe(false);
+  expect(fits({ year: -80, until: -40, when: '80–30 до н. е.' })).toBe(false);
   expect(fits({ until: lesson.year })).toBe(false);
 });
 

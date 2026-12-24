@@ -90,8 +90,9 @@ const parts = (story: Story) => {
   for (const { row } of rows) row.querySelector('small')?.remove();
 
   function search() {
-    // In «2014 рік» the number alone says it.
+    // In «2014 рік» the number alone says it. «До н.е.» and «до нашої ери» read as in the rows.
     const words = joinDigits(plain(field.value))
+      .replace(/(?<=\s)н(\.\s?е\.?|ашої ери)(?=\s|$)/g, 'н. е.')
       .split(/\s+/)
       .filter((word) => word && !/^(рік|році|рок[уи]|років|рр?\.?)$/.test(word));
     let found = 0;

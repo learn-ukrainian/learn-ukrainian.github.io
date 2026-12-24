@@ -181,10 +181,16 @@ export const lessonSchema = z
   .refine(
     ({ year, until, when }) => {
       if (until !== undefined) {
-        // A day or a century may stand in `when`. A year there must be the first or the last.
-        const named = when?.replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1').match(/\d{3,}/g) ?? [];
+        if (until <= year || !when) return until > year;
+        // A day or a century may stand in `when`, but «80–40» is two years. A year there must be
+        // the first or the last, and a time that begins before our era says so.
+        const time = when.replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
+        const named = /^\d+–\d+(\sдо\sн\.\sе\.)?$/.test(time) ? /\d+/g : /\d{3,}/g;
         const ends = [year, until].map(Math.abs);
-        return until > year && named.every((number) => ends.includes(Number(number)));
+        return (
+          /до\sн\.\sе\./.test(time) === year < 0 &&
+          (time.match(named) ?? []).every((number) => ends.includes(Number(number)))
+        );
       }
       const one = when?.match(/^(?:близько\s)?(\d[\d\s]*?)(?:\s(?:рік|року))?(\sдо\sн\.\sе\.)?$/);
       return !when || (one && Number(one[1].replace(/\s/g, '')) * (one[2] ? -1 : 1) === year);

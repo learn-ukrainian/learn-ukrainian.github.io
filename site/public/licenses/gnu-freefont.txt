@@ -7,16 +7,25 @@ GNU FreeFont is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
 Foundation, either version 3 of the License, or (at your option) any later
 version. It comes WITHOUT ANY WARRANTY. The full license stands below. GNU
-FreeFont adds an exception for documents that embed the font; its README has
-the exact words.
+FreeFont adds this exception, and it holds for this part of the font too:
+
+  As a special exception, if you create a document which uses this font, and
+  embed this font or unaltered portions of this font into the document, this
+  font does not by itself cause the resulting document to be covered by the
+  GNU General Public License. This exception does not however invalidate any
+  other reasons why the document might be covered by the GNU General Public
+  License. If you modify this font, you may extend this exception to your
+  version of the font, but you are not obligated to do so. If you do not wish
+  to do so, delete this exception statement from your version.
 
 Source
   Project and source code: https://savannah.gnu.org/projects/freefont/
   The matching release is revision 4273 of the project's repository. Debian
   and Ubuntu carry its source as the package fonts-freefont, version
-  20211204+svn4273.
+  20211204+svn4273: https://packages.debian.org/source/sid/fonts-freefont
 
 What was changed
+  On 23 December 2026 Learn Ukrainian made this file from FreeSerif.ttf.
   Only the characters below were kept, and the file was packed as WOFF2.
   To make such a file from FreeSerif.ttf, use the free
   tool fontTools: pyftsubset FreeSerif.ttf --flavor=woff2 --unicodes=<list>

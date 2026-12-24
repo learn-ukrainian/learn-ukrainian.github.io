@@ -142,7 +142,7 @@ describe('a second import of the same lesson', () => {
         published: false,
         cover: { file: 'wall', borrowed: true },
       });
-      Object.assign(lesson, { when: 'XI століття', until: 1100, place: ['Київ'] });
+      Object.assign(lesson, { when: 'IV тисячоліття до н. е.', until: -3001, place: ['Київ'] });
       lesson.cover.caption = 'Стіна';
       writeFileSync(saved, JSON.stringify(lesson));
       run();
@@ -150,7 +150,7 @@ describe('a second import of the same lesson', () => {
 
       writeFileSync(join(render, 'wall.jpg'), 'another picture');
       const before = readFileSync(saved, 'utf8');
-      expect(() => run('--year=5')).toThrow(/Not the approved file: wall.jpg/);
+      expect(() => run('--year=-3950')).toThrow(/Not the approved file: wall.jpg/);
       expect(readFileSync(saved, 'utf8')).toBe(before);
 
       // An opening picture that the author adds or replaces is approved text. It wins.

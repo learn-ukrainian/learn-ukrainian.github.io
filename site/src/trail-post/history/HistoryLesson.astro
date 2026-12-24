@@ -18,6 +18,7 @@ const titled = sections.filter(part => part.title);
 const nextTitle = next && 'Далі — ' + next.title;
 const tall = cover && cover.height > cover.width;
 const letters = lesson.letters &&
+  `/* FreeSerif, GNU GPL 3 with an exception for documents: /licenses/gnu-freefont.txt */` +
   `@font-face{font-family:Davnia;src:url(${LETTERS}) format('woff2');font-display:swap}`;
 ---
 <TrailPostShell title={lesson.title} section={section}>
