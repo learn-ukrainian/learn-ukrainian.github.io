@@ -20,6 +20,7 @@ Each release adds one row. A fault is counted once, even when the page repeats i
 | 2026-12-24 | 10 history lessons | Gemini 4 Neon | 2,764 | 116 | 114 | 4.1 | 1 of 248 |
 | 2026-12-24 | 8 first lives, Danylo to Amelina | Gemini 4 Neon | 3,408 | 36 | 22 opened, all held | at most 1.1 | not sampled |
 | 2026-12-24 | 4 lives of the first Cossack age | Gemini 4 Neon | 1,964 | 76 | 74 | 3.8 | not sampled |
+| **2027-01-21, next measurement** | The pages published after 2026-12-24 | both models | | | | | owner: `claude-cto` |
 
 **Named** is the checker's list. **Held** means that whoever corrected the page opened the source and
 agreed. These faults are corrected, except in the eight first lives: those are accepted texts, so their
@@ -63,7 +64,8 @@ for proof.
 
 ## What we change
 
-We measure again on 2027-01-21, with the same kind of sample.
+All three are in force since 2026-12-24. `claude-cto` has the measurement repeated on 2027-01-21, with the same
+kind of sample.
 
 1. **Two models from different companies check every statement before publication.** Neither sees the
    other's list, and every finding is opened beside its source. *Why:* either one alone leaves about
