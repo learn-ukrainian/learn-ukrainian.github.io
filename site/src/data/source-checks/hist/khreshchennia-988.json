@@ -1,0 +1,96 @@
+{
+  "page": "hist/khreshchennia-988",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 571,
+      "of": 571,
+      "text": "030365f3",
+      "faults": [],
+      "statements": 130,
+      "named": {
+        "wrong": 1,
+        "stronger": 2,
+        "reference": 1,
+        "uncheckable": 14
+      },
+      "settled_in": "#14410"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 9,
+      "of": 578,
+      "text": "5fed8932",
+      "faults": [
+        {
+          "words": "6c5083db",
+          "kind": "stronger",
+          "said": "Сувої та хрест художник додав сам.Радзивіллівський літопис.",
+          "why": "While the chronicle text (p. 63) does not mention scrolls or a cross and the miniature from the Radziwiłł Chronicle depicts them, the linked EIU entry states that the illuminator of the first part of the codex (\"Master A\") followed traditional Byzantine models, presumably copying an older original (and four masters worked on the miniatures); no source shows that this artist added the scrolls and cross himself rather than copying an earlier model.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 3,
+      "of": 578,
+      "text": "2034deca",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 19,
+      "of": 578,
+      "text": "2034deca",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "when": "ef2c4ac8",
+    "place": "d7e4cb7b ae494f26 0e8a3e1a",
+    "title": "17014365",
+    "label": "f7ab38f9",
+    "period": "a583e892",
+    "cover": "f3e75f01 ab93186e cb8479b8",
+    "nav": "1a28b8a8 b6ac9205 96951c44 adab11ce 96e4a85b",
+    "sections 1": "0a354ce6 91f92b50 bc829830 7bb729e2 44aa9388 6dc686ea 536cd0c9 1f24ed6f 6b97c243 9fece5d1 d99802df 97d0e98f 9eff99d8 f8b2c6a3 e27436c1 d16ee2a9 e3f2de2f 94104134 55687733 9f54df43 fbdea032 29ed0a70 77a571b2",
+    "sections 2": "51badc24 f3e04a08 5d89b756 9592c148 d4e05232 6b329fda b9be0693 f8e6ade0 17c87eeb 9d15e985 9f2337c2 46dbcad2 262d5c36 dfb46ad8 f7fe7bc2 27b833a3 71d55499 b4d2e5ed e8ef68bf 8705fafc 42772366 be929870 7b690007",
+    "sections 3": "aa43d0f5 aef22014 74c51198 18d52ee2 117324a3 7f2a08f4 17c9ffed a53f8853 dbd03034 a3756770 f3a601a9 120bbe23 fde9923f 32ce5398 cc23122c bb335370 44ec350e 446d85d6 4c85f220 cd198542 e9bdf7ea addf6fb3 a0b7158d 6d8ab31f e0a82772 f09631c1 30c98ce2 9e4c7545 d3d3e490 9a860486 f73ae0dd da955aec da156b57 cfec3c2a",
+    "sections 4": "4e1d208f ab800652 c6de63ca a4556ce5 28976dd6 3a532f6d f8eee44f 49fcbb9a 643ff814 caa012b1 df539cba 2e069cc7 70de72f7 e0f094c5 09ecf47d 5ba61491 87a67a2c 35863cde bdf239f8 224a5e1e 361f28f7 2416008b cee7a3ac f790684e 3b439b0d f3249a1e f6bdbc8b dc781fc7",
+    "sections 5": "d9999b92 36616e80 7fec3bbc 26ebea85 df052d75 8bf8e979 0820bef2 5ff0ae49 1972b952 857f35ee 474be5d0 ddd41f2e 0bd5381a aea39942 8bf33c12 8961d5dc 16a29652 fc4b8a6c 6a4c8eaa b46aa7f6 8a0aa933 d80ef114 2346a70b 7434a9dd a2f06963 a833552c 524a10fa 25266cdb 54f75369 fa67697f 5ffd01ba f77bb123 6595d276 546214c2 29ee2d20 8258beb9 cd4a147b 045fa5e8 6f04de22",
+    "sections 6": "36cb5a2d 22d3f6c1 7d193833 cdab290a 5bd749fd cb82a509 f31a1b08 80433fc7 d5122e98 381815fb 5e266373 0e9ed07a c17831a6 e8215a52 1a96cdb1 a890c0ec f17932aa e4d3c22f",
+    "sections 7": "36cf4ed9 2dcda217 e22ede10 b1a515a1 4ff5cec6 38a37ece 3f02af75 58fa7ef6 c2a5b9bf 3a34ff96 fe8f205f c3cd5d64 31ed1d5e 07793258 dd17a0ba bdd41473 f9fb61b5 6027396a 4fd612fe 85c32a5d e2b0ced4 ad59c17d d26aca41 4e8e6be4 d6735bcf c5232ce7 4d9e9846 625fae5b cdef4d4d ac4c2cdb 0d919d14 854e7a4a eea8c4c0 788b87ce 3d52f3c6 deb3cf9d 48d2ced4",
+    "sections 8": "6fdc3ab3 6ef6b344 64ef34e6 9914dd33 fca5211c 50741ff9 48b41c36 2632f8f1 76cd1194 083accd9 5f984147 99d9b665 d08b563a 64a8a739 b0a8c247 eef5fe00 9c5737ff 5684a29a 3eae31b1 632cc470 a1a2afef 120d739c 64a3a8fb 6aff25bc 1c0ef1cb 174a9b8a d527ce02 94fc69e8 82f9ac20 a88b8c3d 5eeb7749 e50da7b6 5667f129 66d5dae6 84245846 f48480ea ed4909fd",
+    "sections 9": "97d133e4 151f7484 65247d26 65bf94d7 881fa69d 8ded9e80 cd35c1bc 948638f0 86427dfc 688656cd 3c844cc1 a0619641 0d774a8f 2f8ffa63 843d781e 4e6f506c 98cddebc d035a668 1a6aa128 7e9a9e13",
+    "sections 10": "477032c5 eceb173f 95dc199d d024541c f8bab227 2cfd567b 3d60a35c b5e22b59 8c698ab3 22764030 0b4ca9cf 36715bd9 6c804187 7e5cb788 59c879ac 45e90305 4796c17e 70844f24 7dfb36fe 6ff9fcb7 b215c3dd 5bec7c91 ae90554e c802923a daaf6ad1 e3df6d9e d398d545 7dfc04da e2a26656 362eada4 8ab9d4d4 e8d199f9 0522490c 4318de2d",
+    "sections 11": "7d8fbb09 fda82887 e97e682f 9fe9175d 5b596ac6 ea945fd6 de914b0e 85689096 0cffc971 0e06239a 1c4125bc b90ed136 a5a520e9 fa84c609 95a895b6 7b20ffe0 babbc1cb 6d8e50a4 fea590b7 4d825a36 7e848f65 66d46fa5 a3d4e12b 2a744961",
+    "sections 12": "261be1d6 98becd86 f1a3338c bf13f249 8f570651 2dffb59d 8eadd6fa ad524b59 2f619221 d7b30fa4 50969df8 6af4ac97 d210e087 7c43a10b ec8f1d42 4deb50e9 3b5a71d5 48d6f188 9e5c3846 db028856 9525e483 83c93be0 5b038612 873d35dc d8260dee 8c79d320 0bb84d15 522df7d3 36258e66 c69ba188",
+    "sections 13": "3ef52caa 80c56773 260d6a0e ec8ef2b8 aefdfec8 7cea15fa 3dbc8350 8b8f9a91 6bd88355 2ca57af2 c79e9099 3d5d1310 7efbb6a0 33c0bd42 4960e268 2882d195 67f5f08b 5bb0be85 c9c70f45 bba0868d 61716108",
+    "sections 14": "63d915ab e4fd5684 827cfcf1 ad21f17e 5c21c7a9 831e9fa4 b14c4bd8 41addde4 71262a5f 0294cfbb a6b4e7b5 7ebf88a6 0043eb21 723eb118 12e36d5c 39912409 10006148 76542f11 77ae1664 e99af20e a141c8b1 5c0167ed 6bf15ce9 f3c461fb b5bdbf18 84eef825 94cb013a 67e130cb 44a637cd a39018cf 35bcaf4d 4150211c 16f05786 b1c07ef2 0b1e1f68 cf49ad31 4785c76a 14ba8620 9544ff41 c38dd228 a048103c 44a92ca1 d4a43a16 a93f0e98",
+    "sections 15": "98dc4a8d f87f6c18 a59ae80d bbb7798a 26048b22 e1ea804b 7c2fb8d5 62b65b9f 55ba86ee 3c24b2d8 b7231904 fb650a57 c7cdc5c1 7cf76b61 25f37c4c 6a1164db e7437e0a 7c42a459 843a0849 3e621008 a6774013 e3993750 83c65d59 c30401ee 94618d61 8433d9ff 7bc453f0 94364216 836b0149 93b80c20 ea53b09c d7ce105a 3d726e08 a2f5f7f4 39644649 bba1c584 9872f66c e3c32cbe 240cb809",
+    "sections 16": "22c5a8df 6cea626f 0c7dd7a0 e09d4fe1 68572f33 08b79c33 55949794 11f89eab 6baccd58 774936d8 e2a9e9af 37bc16a3 e16fdf79 cd08ea20 f5aac03e 3c2cd7b8 8d90c65e faa58288 1cf4c25b dd0cb040 1b57088d 62820ee3 6d503f95 8fb849c7 e2f22b7b d136f996 59a99a42 325bc544 140f7e56",
+    "sections 17": "498c1e9b 9a62c9d8 fbe54152 f131a0da 3b97b677 eb49aff5 d205f963 edbdec87 a987068d caec6c6f 21e4a38b 7ae815fe 53037b52",
+    "sections 18": "fcdfbf69 fb8aef18 08e02cb5 50a2aa8b 6b63c13f efa2a8a9 bbd6efeb 0016dab2 f19cc7e2 e161bb1d eae09343 bb9391a2 61d302d3 fa490343 88a0c25c 9943144c 30a12b4f 839b8b09 45adbe91 2be2ddb7 fe597e03 5310df4a 858a186a",
+    "sections 19": "eeb294a2 41850519 b7623bde 696f92fa 78734ff3 ea84353c c4aca3f2 fadfb7ba e215eeba 110eeee7 6f1c040a 788cee82 ef444a9d 5a40e68f 7d29e248 63c2d4cf d4388278 d4bfc59f 6764ac9b 29eba7ae 17f746b7 7a6c7499 a178fba6 f2557aa0 8b713be5 f0411e8e 37efa2b0 e1fcc95d",
+    "sections 20": "2a5d67ce e192d0ba bab9f4bb c6e66e38 ab7253c7 355e0488 2554ef1d 6f00b790 0d424181 c4ca2ff8 169c0053 a9eb4976 9acd1074 3ce78e31",
+    "whats_new": "4aa88335 5c123b88 4b4760bf 650c7550 56526567"
+  }
+}

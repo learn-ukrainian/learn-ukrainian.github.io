@@ -1,0 +1,137 @@
+{
+  "page": "bio/yurii-lvovych",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 1242,
+      "of": 1242,
+      "text": "2f70b34e",
+      "faults": [],
+      "statements": 190,
+      "named": {
+        "wrong": 6,
+        "stronger": 4,
+        "reference": 11,
+        "uncheckable": 0
+      },
+      "settled_in": "#14394"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 53,
+      "of": 1248,
+      "text": "af872ff4",
+      "faults": [
+        {
+          "words": "69aead2c",
+          "kind": "reference",
+          "said": "Розмова й ім’я. Римована хроніка Оттокара ⟨https://www.dmgh.de/mgh_dt_chron_5_2/⟩, вірші 88676–88717, переклад наш: «beide liut und lant» — «і людьми, і земл…",
+          "why": "Указаний діапазон віршів 88676–88717 обривається на кінці с. 1154 посеред речення (вірш 88717 закінчується комою: «und bat in ot flîziclich,»); закінчення прохання Отто («daz er im kurzlich / hulfe heim ze lande.») міститься у віршах 88718–88719 на с. 1155.",
+          "settled": "corrected"
+        },
+        {
+          "words": "8227399a",
+          "kind": "stronger",
+          "said": "У другій звістці є легенда.",
+          "why": "Жодне з названих джерел не називає звістку Длуґоша про народження, хрещення й смерть у день святого Юрія легендою: Войтович схиляється до її вірогідності, Паршин зазначає загальну довіру дослідників із уточненням 21–24 квітня, а Грушевський лише радить приймати дату з обережністю.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 18,
+      "of": 1248,
+      "text": "9546c0f1",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 4,
+      "of": 1248,
+      "text": "9546c0f1",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 63,
+      "of": 1248,
+      "text": "9546c0f1",
+      "faults": [
+        {
+          "words": "940c7882",
+          "kind": "stronger",
+          "said": "Печатка — єдина відома річ, що лишилася від самого короля.",
+          "why": "Джерела кажуть лише, що невідомі його документи (Крип’якевич) або запитують, чи печатка лишилася єдиним слідом коронації (Грушевський), але жодне джерело не стверджує, що печатка — «єдина відома річ», яка лишилася від самого короля (тим паче збереглися лише відбитки на грамотах його наступників).",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 7,
+      "of": 1248,
+      "text": "d14b701f",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "whats_new": "9ac364df 657a40b7 c3dd02af 56ba7a24 fd076809",
+    "title": "ef0c23ab",
+    "role": "c6988132",
+    "period": "26d6c469",
+    "opening": "dbfca424 0788ad73 2ef4925b 8993b9b7 c5d7e618 04456117",
+    "chapters 1": "9216705c 215fb0e8 d5f610df 5b0c3b09 c53d527c f03d3aca 59f9a02d 2b6b239a f7025625 7782ecde a0f76197 bcfb6abc dd4b5075 62c937b5 b49e47be 7890767f df4555c7 4ba28625 25a7bead eab9282b 5dc51324 32ea1afb ce18b3fb 175219a0 b1e9c370 6c6169fe 993105b8 93661c15 438a61c7 c7431990 e0e2abb4 d7a302b6 e3118e73 19425d79 6f1b896d 2b50f1f7 e8925810 893b5e8a e5e72c08 13664235 02af3ff1 367f359c e1ceef37 6f2d2fa8 99416fe0 5fe8362c 81b010e2 b7c37b32 fb7253d9 e63fd898 1ef2a31a 07731a80 795c05bb 603ec958 92c5a429 98a4965f 80d4f773 1bd0dd32 705bfdc8 377efe6d 78b15bc4 6d313874 26433a3b",
+    "chapters 2": "a4e10ba1 304410d7 4a0cd12f d11b12cc 087663c3 952266bb efaf6371 bad218bb 05a4c0d4 3d43b4d5 eae518cc 487e61b4 1de57baf 0ec030b4 896fc647 daa93a12 55e8bc96 713255da ea037891 eac517f1 8ae9bae2 72475401 2858a1bd 2933adc6 505e477f ce162930 af964ba8 309ce790 c199f87e c6fbece6 18db15aa 373a2b33 be876b7f 2c7942bc 676c7a15 724d3765 54585d93 b3a639e8 3a818327 6a07805a 9eb6a06e 2ed5daf4 17d37387 44dac101 67b4f4b3 8b4f0e1f f127acb3 1c3a949f",
+    "chapters 3": "d7283dd4 285c7ed0 2c915259 73012048 67557970 a59635bb 4cc7a416 91e98e4f 41e0549e cc7c6d7d 05dbb8d9 45e9ed5b 6f3fd67e adfd0a95 8ea899f9 826b86da f882979f f3256662 3dc6f847 210d891b 7e45b7c9 d8dfa672 f1085406 4af74093 5d8a251b 89e8a3c8 c0793d08 051bde84 8e6df08c 918c834b 99eca83d 763b5ae6 9aa4f8e2 c38a32dc e2de9c79 a2d809be d9b25005 41019900 dfd22c18 629a0d0a b2f11af9 d181c205 0788f0b4 0d2e2ab2 db4a9979 379760c7 78ff258a bd835738 b250185c ca71d331 8a5bc7f8 b5084e9d 9527d02a 73893b2a 36f363d8 90068470 2636bbe2 0a2a07fd 391abbce 07df38d5 07ec682b 0802dc54 86adf61c ba967269 d1136316 0e0e6eb8 870d9a8f d1b702e9 b617ca7a 862aa314 cb5a2be6 3183f88e 705ab32b fe34d557 b0327ba0 0652af30 b4b5b9f7 2fa56f47 49cc40c6 952f8abf 303c46f3 5f2aea0c 4d130ae1 6d1dd3a6",
+    "chapters 4": "ef4d869f decbc8d9 1537225a 5830a4f4 2735e35d bb097cc7 b09252ca 4828bc0d cb953540 2f834fe6 0698d83d a3a02eef 12c3052c 34641487 8e0a4703 54e60691 581348ed 1427f6b7 e2b32bdc d62e7a94 a48823c3 2f94ff5e 8281d543 8ef9ff7f 76edd913 c512d72f 6f636e59 77bb015e 89af3636 9fab98eb ee943216 6cd67896 f00d0ce8 7f0aabc0 f5cb09f4 e24707fb ee5aab5c 86e1150e 2f8c3819 231fc7fe f33e284c 19c5445c 004587cf a332b384",
+    "chapters 5": "c44ee264 7b1719b3 b25c3c41 b308978b 91da90ab 9766c6e4 bdaeb49c 6f1dd663 5509d2eb 5d007282 3ab572bc 999ce5f7 5788f551 69bc4f09 789ad29d 428f7a87 ac736fa4 884aff31 d8cf45d1 9f1c2b54 f6de9619 624d7d0e cc2147a9 3ae279ae f1a0eca9 0cde412a 0732dbdf 0972fb1d 78cb3ca6 3c5fdd88 af2d10dc a3abe63d d5d6b968 4da7ce3d a8583eb4 8408995e e3eb57e6 b4de5b33 936e8316 c91498c3 25dae20e 14ae300d 28c6012c f914dd7a 4b990ebd 9cb0d6a3 d40be268 22b025dd 8b40a6a5 49e73c91 6a383fae 480c1828 ed28faef 0ef3f3d9 14d22f14 1780d55a 98c1cfb9 1f5fb525 c95c1764 4452620d 657e7479 f25394f9 776b962e 86778cb6 affdcf9f 30eabb74 7ea92fc4 79b96e66 43bfe19a 58300fa4 7df16972 065c186c 3dd39ab1 074d0ad0 6c9e54b0 687fec89 996a8c59 d1e39828 16644fc0 af5ad16c 4e9e2bd9 1bdd35a7 8c8aa0f5 9d136d00 478a6771 52eb69a1 fe94477c 789b97e3 ab17323b 482e88fb cffd5a0e fa457d81 725840ab 27f92da1 e00972f2 6e85f91f eed4d4a9",
+    "chapters 6": "c7e4ddc5 ea2c3c7b 943296d3 3a0fc2d4 038b62d1 057afbad 9eb529de 1232318f dfb7edad 8b9d371b 7a488e98 c47edc93 4b7d20ab eb976cd3 868c0db6 c8dfd7de 0f5e1480 a2cb35cb 56d5ad5d 64b402e9 94aca1fd 60dbefd2 d3a14098 d721158a 40287ccb add1eef2 370c1bf7 2084f207 8ce58b51 ade408ef ff30dfb0 2e8c5501 c3bc26ba da21faa2 760b3843 53515c6f d2713064 3d01e414 6b7ef2e0 945ade65 f21a32a9 0495d0f4 14b9d408 af92abc5 0caaf434 3bc963b0 85814490 ac5dd734 5ceff644 6b10808b ece20543 d7db3c61 04840cca 0719d556 cad81e72 4e0556de 88748812 f1250838 e0a78cbd 833e571e fa2bae49 5be4e35f b39caa73 22c55f39 79e81d29 53d81a65 35131780 1beb98b2 fb5b93de 173b5bad 1d36c24a f23c1630 49607990 4e301495",
+    "chapters 7": "1b257e9b 60e2837b c68a31f1 a10fe299 232fac1e aefb5070 46553723 76a398dd 80638b5b 97d1b17e 4a89ec4d 5c1e8a29 66f34c42 492bcfd8 2c0a8ec0 f0425302 0ce76a33 e602734d 8b0edd4c c5a79d26 efa48ee8 465ea94f 6bfda542 1fbd9389 e6a4e192 20451e46 9fb7a401 016d7b91 57994e94 5be72419 85a0c45c 0df1c1dd 9443f170 19819768 1616265f 8850b725 c2b8131c e01f2398 8ceba867 be1da382 273ec4af 926c18a7 33ba3e94 1ead53c8 338066f1 265d1487 650a212b 6b98a1b8 46d383df 09626391 ad07e837 1cc169f5 44c01eaf 7a892197 ead6763e 0a3de0ff",
+    "chapters 8": "e6296652 cf6cf14a ce353af7 97ebe92a 778782c4 dfb714f4 a94f8f01 bf9e3b6b 3d4b4d23 ca1e7ffe 30ce4f3f f9adc0fe 6d87ae22 d8827911 d225aa10 a077268c fd7aebde 2a5740a2 5f76127c 1ea6944e 289f94aa f5cba225 503aefec f8013768 2b8eeafe a008131f ae76f5ae d11387c7 f1ea48cf dce195af 3070ef5c f5c43587 73585fa2 16fe43f8 9a61dbf7 81b6904d 3441d474 29cd6424 8a31f779 b0ddd0a9 be07a906 2e6b470e af6523bc a41571a5 dab0111a d71fb9a3 c96e89c4 c8736a2e 30f7f037 4c3a9b86 f5cc5d45 42bfbd23 d39db97e d87eac94 e2967af6 89e2420f 23e1a19c 734eadfb ba2f693c 30ed4d09",
+    "chapters 9": "13e30861 a03fa25a fe5e8fc9 fe2872a5 674c68d5 5e284b26 db7897e6 335066df e945e651 b67cb23e d6fcad65 a760f416 c6e9061d 3a6121dc 882bb154 9fbd75ac 6c60d3fa 8d1147f6 82378f46 8a6bd1a0 d28755aa 6200c771 f1e01a3c 576adf80 dc6a1ddf 64e51f47 0b65a716 c7a611f3 1cde1dbd 062c803b d293d4a2 301123d7 afe45d95 47c6854f f1cc6024 13813c90 a2e38a1c 756641db 76b112b9 8fbf6082 26477b29 b018ae09 d4b24717 837c9fe4 3fbfa2bf 34350856 271e638a 0020b0c8 9d9a740f a6060173 b7938c78 e3785190 7b2369e5 a185ab92 6e6b0153 350db186 9d244581 04b3a742 f301c3bd f03f4dd4 3fd08069 ca272242 6c86c665 245a1889 af14a544",
+    "chapters 10": "0aeff75f 8eabc076 54718738 102cb9ca 60bcb77c 7d87ee16 0b3c06e4 c7e4d7d2 c5f808d8 0f710ea7 3988cd6a 43ef7969 ff0d3bf4 cf08cd1e ec6c1c79 87dc408d 21aa242d 03fbec21 3280567e 003518a2 27f77063 08c6872a 78dbbcdd cfab2e00 03c503b3 782f1b29 aab914f4 5ea7592e d8623a44 ab62aeaf e1e792c5 f832e76d dcca549c fca9a28d 260a6dc7 6fa8ec4b b02d290b 1e75164e eae69826 9e2d74ac 139bc779 296c2019 e57c858a 99a7796b 3c8699fd 93e13f36 33ceaaf8 4fc922bb 4d999f82 431f9e1b e416ccd8 dc8cc083 2bf820ba 253a8480 036fffb2 54f1f10b 6f317475 a4408ccb 28cea50e 56a0a06c 3fbafecb 234f10ba c28faddc a2c3ad7e d5ce08d0 bdf697c4 d63c2b14 c030529b c14c181c 6e3554eb 1d0f3dd7 7575896f fdd55a27 5e312db4",
+    "maps": "491f2656 fc34eb01",
+    "stops": "cc5723ba c217dc2e 2b636146 24af9d27 e1f78c27 6e5d67a3 cb17e6a0 5de04f2c 22b8f980 71d28915 f331f496 eee84c4c",
+    "glossary": "38892dcc d696bb63 a1bdc5ec a4573669 4579eb71 4ebb23d6 2877aeab a0f74164 5d884266 b0f29624 0f5f4725 3b7e2b07 f0d87c1c 7d42604a 86099791 2ee545f3 17945ae2 6790a9d9 fe1b5208 cdbb0d3b 8ab0821b f4e87cad 4215cd40 3fc2e104 a00f0356 e199f099 e6d4ca91 98768477 6d25cd40 f20b3f17 c4f8f2e1 1018b985 4a88739d a3bcbf06 2b9c9f1f 5033c3db d295ea87 b08507bc a92b25a9 a14ed7b3 d7173f93 08c9c51e 579ed2fa f4c1f86e 085e8fc5 c2edf9d1 a54f2fac b5d9f494 d47bb9c6 08432240 6688f7f9 4e8dd72a d006554c 50724500",
+    "years": "a07fa833 cc54f50c 844a891e ae4535c2 69480226 892fb5e2 c187c58d 54ec09ea f1646205 4ec8dc2d ff42c772 53591a60 1bced94e 8e365941 af379531 219f3834 c90a4f0e f3bf82e0 12579fbf e560238a e0a9d9cb c944a2e1 542b691d 2240639d 57588212 f8864fbe 40bc302a a5543cc9 5e09a1be a507cdab 68840d11 8fddf6d8 ca65cca2 979f60ac eaaf4392 d2118a1c 3f74c579 383d69f8 186f14ad e1b878a8 c4803c15 2c8d147b 457ac239 05667d60 723f6f86 05b4bf53 2139f346 71cb8552 528514d3 4aed7cc4 4e4969b9 cf5f1375 4f90b5f6 25232aff 70819b8e 1bb8ca85",
+    "family": "305edf23 da6af8c2 7dbef50f 2e6313b2 d31e5411 fb44afbc d96f67a0 c03d1a05 382ad80f e61f666e 3a2cad29 6658d720 de2af8c0 d3465474 0226e5d6 a9f4bb19 989fa39e 7092ad85 acecd42c b291edee dba91068 a25302d3 fa875723 0ddaa008 a79c39c2 a5eacd2a 7d337128 4feaac4b 2580f908",
+    "afterword": "d0b21a7f f365773b 3acc1e65 3c2bebad 138ec644 7eadc8f7 49c3aa84 159ce30c d0ff217e 32d8539f 5ce90b13 e835639b 9577ba43 215e0785 387c4776 f701d7d9 e9310412 ad0567c4 1fc07c84 01ff238d 8143b88b babb74ba fc4f5a18 eb4d4308 4c45163c 7b8be003 a9035e6e d0f4c4a7 c0c6693d 78a7e846",
+    "world": "948571ed e3055435 8a305778 82ef540a c5b0da5f 6619055e 51b25e84 a5ecad91 21877205 b42ebf6e db08ae20",
+    "witness": "eb0c15c6 36b1154e 535e6f32 e1d3bf06 ee06beca 437ae221 c5d61fb3 e1222855 7cd37ef4 757fa1ed a9b6db95 07b9f082",
+    "unknown": "2963194f ef42bf8e 58bac6f9 f28739ef 8e8f537d 650d5e57 6ad332a4 5d8ca52d 1a2bb589 1d09318d 9cf9e2ee 0d9824b7 c006bd8b 9746849e 8b79e046 b7652bb2 7d4b3de9 260a5a76 d9072465 15424fbd 62d11288 ac9e78bb a20cb818 eeab487e",
+    "sourceIntro": "25e1b8fa 7a7a4300 50e4be70 d139b178 b2155064",
+    "sources": "0a7f8fd1 f3048a07 3579026a 1f6495db 094804ee 5a74246c 297b227a ddd10469 3f33c2e4 2e725a3d 5537e89a 51c05ee2 71b98df5 fc410bec 7d51cfcb 8a4977f6 8074187a 87abc450 2ac1c993 2275d33d 8d01dd22 d6a3c315 a0962ffe e6bd4072 c2cf70c2 418ee2e7 5f837947 c8187fb3 c5827de3 687e08cb 8ddba9ce 470bf2ae 1de38e06 4a03fab6 4ee66cf1 3294995d 8eecb383 5028ee2a 548d0930 86b278a3 69996c7f cf256468 a93081b4 acf6557d a59f40e7 97865d78 ab35fde4 9880d16e 2152f9b7 8a21b76b b5749322 5c9b587e 921a39ef b845f059 5594de64 5957ac98 1b18f0ba aa36f537 c64f9c17 25a921b5 5104d22a 895a1e24 6437985f b02e51bd 63952146 7377cdff 6396f246 0d798f8b 5a8b50b2 e32c8325 b3b647f8 1f6c855d 29e9a95f 953ae346 4d07a1b3 90e4d0fa 287463f7 ef83c3aa 5e89b9b7 5fc5102c 596ab887 3979d742 8dc8cef1 8b0c9cce 6bb3316f 01cab967 50d220ed 779660e6 f270117d ad15a5e2 fd87a16e 7a95365e e2f79862 ea986978 c791253d 7c1ff4e3 33a1a462 82d9973e 83e8af99 bfddaa1e 5f343e17 6eb45960 48b01156 76f4dffd 1921d234 3fdc60a5 0860dcc1 dc8db04b 63502dfd ed656870 7a95365e 9e96f886 fc688f33 a81da2f2 cd50c79f 2dcfda10 431f2081 5987a2eb 0de83df0 7894b813 41a9e6fb 922da42b bcf1e8ff 56e0a58f f4e03246 5df20250 7a65f232 85c44ca1 439bcb41 9ba4a6db e50e6cda b2b9a71d 837eacfc 9a46e4ef 318dea41 8a704269 2a0b4e74 9fd32c3d 8fe20752 3fc6cc95 30f7e830 367bbf60 b1d130f3 83d82245 b80347ee 1bb6cc89 a0069455 06337c6d ff2605d5 f6fb9b58 c0810bb3 832f30ae 336014e1 3c7e0875 af559aa2 e0897ed3 afd6acba 94620bed b47c7810 1a9abf7f 3d935d14 d3579696 c537dacc cbc27eaa 167772ad 3a461f53 f19ea3a2 e25e8262 b3d80aa9 1430fcee e94eaec5 7c3fee69 48288d79 3e2cfe27 0dc3a648 5ca88695 7c014658 333c76f8 3f0014dd 153b40c2 df741cc6 9539a361 77665db8 cf6f32ea 737b5eda bb725ae0 8e0ef823 b47249a7 e1b26697 51597f40 08031edc 3fef3baa 5fd828c2 fad51683 8168958a bc76ce1a 44676711 585002dd a4da2f7c afe8b268 f1349500 96275790 d26ffc61 d11be405 2e028292 cd55cd12 d84cbbc2 a76f89cb 55f0ad48",
+    "pictures": "bfb77390 e37bc5fe 1c66b5f5 e1977af0 df872156 2736fe67 9e9543bf 3e836c94 2c780e4c 3cae1498 f4c58bb4 dfbc92a3 1ebf64b1 c479a97f d39f441f 3399a421 08a3fdf7 770768a3 11a1a62d 68e6302e 0902a6b3 5c433ae7 4896ad67 34a56633 4a96ee52 065c78fa eb7e97dc 179200be c99f4fed 3329d1eb a780a221 b86d6604 80496434 3608f5ce 52fc92d4 92c2f862 764acca2 3d6c75ac",
+    "visit": "00928414 086a3e1c 5bb54470 944eb642 6ba3e307 5f278d7b 4872d270 66b20200 49b7e682 5dd0c9f7 e5b3a98c fa9a2fb7 0d51ceb4 a08a659a 430ce32a 822ebbc5 1e808daa",
+    "reading": "c0bc6952 de12e381 456f0808 c9c9d922 81735df0 318dc26a 26290703 28a85dce 9b331354 13f35d43 1a3e59e2 1c82523f",
+    "sentence": "dba4e6ea",
+    "attribution": "95ecde70 c17231cd",
+    "exercises": "bac26e19 b6cada1d bdc1940b fe65cf54 8b21e41a 7ada42e6 60b87521 13e9f38c a1e67258 70b9e206 b80f62f9 2d2055e7 c41b3462 144bfc0f 49530820 ad686be0 1db4f431 07aa28ea 891ac1e2 34bb2c13 d00e489e b4365755 3354f8ae bd787f70 02eeae2b f7e43ddd b5a241e0 aa36f18b 806c1a6e e330228c 55c86ef2 86beab52 ef20c79f a24b60a5 3a529a40 272874b2 de0e4b3b 40088de2 4a166290 7430a291 3a45d980 7ad87cff dfcfbd27 0a208507 db9d5527 7b67f50d 94ce4457 33f37bf3 63b56cd0 2a8ae2e9 b6868d05 80f99372 6e9be3f4 6fa14f84 ef54e577 815c93d8"
+  }
+}
