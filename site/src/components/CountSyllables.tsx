@@ -105,7 +105,7 @@ export default function CountSyllables({ instruction, items, maxCount = 6, isUkr
             {score}/{items.length}
           </p>
           <p>{score === items.length
-            ? (isUkrainian ? 'Чудово! 🎉' : 'Great job! 🎉')
+            ? (isUkrainian ? 'Чудово! 🎉' : 'All correct.')
             : (isUkrainian ? 'Спробуй ще раз!' : 'Try again!')}</p>
           <button
             className={styles.submitButton}

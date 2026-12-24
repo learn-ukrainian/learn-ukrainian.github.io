@@ -1,21 +1,22 @@
 /**
- * Joined Ukrainian handwriting, drawn for this site: width, then one path per pen stroke.
+ * Joined Ukrainian handwriting, drawn for this site: width, then one path per pen stroke, in the order of writing.
  * Lines: capitals reach 8, small letters 36, the writing line is 60. Every letter ends
  * where the next one starts, so a word is one joined line.
+ * А, М, Т, О, У and К are the forms of the Ukrainian school (plans/a1-course/lessons/lesson-01/plan.md names the source).
  */
 const GLYPHS: Record<string, readonly [number, ...string[]]> = {
-  а: [30, 'M0 53 C2 52 3 51 3 48 C4 35 16 35 20 40 C16 35 3 35 3 49 C3 62 17 63 20 48 V37 V54 C20 61 26 61 30 53'],
-  м: [41, 'M0 53 C1 61 6 62 9 53 L14 36 L21 59 L30 36 V54 C30 61 36 61 41 53'],
-  т: [41, 'M0 53 C3 49 6 42 7 36 V60 V47 C8 39 10 36 13 36 C17 36 18 39 18 44 V60 V47 C19 39 21 36 24 36 C28 36 29 39 29 44 V54 C29 61 36 61 41 53'],
-  о: [24, 'M0 53 C2 52 3 51 3 48 C4 40 8 36 14 36 C6 36 3 43 3 49 C3 56 6 60 11 60 C17 60 21 54 21 47 C21 40 18 36 14 36'],
-  у: [33, 'M0 53 C3 49 6 42 7 36 V51 C7 62 20 62 23 50 V36 V69 C23 82 8 83 7 75 C6 68 20 64 33 53'],
-  к: [34, 'M0 53 C3 49 6 42 7 36 V60', 'M27 38 C21 33 17 47 7 48 C17 45 19 51 21 56 C23 62 30 61 34 53'],
-  М: [60, 'M2 55 C4 62 9 61 12 52 L24 8 L32 58 L48 8 V52 C48 61 55 61 60 53'],
-  А: [46, 'M2 55 C5 63 12 59 16 48 L34 8 V52 C34 61 41 61 46 53', 'M13 45 C19 40 25 46 34 41'],
-  Т: [56, 'M12 14 C10 26 9 40 9 52 C9 58 6 61 2 57', 'M28 13 V60', 'M44 13 V52 C44 61 51 61 56 53', 'M5 19 C8 7 17 9 28 13 C38 16 46 14 50 7'],
-  О: [44, 'M30 9 C12 5 4 24 4 38 C4 52 12 61 22 60 C35 59 42 44 40 27 C39 15 32 9 25 14'],
-  У: [46, 'M4 15 C7 6 14 8 15 18 C16 32 22 38 30 33 C38 27 42 17 44 8 L36 46 C33 60 20 64 12 55'],
-  К: [48, 'M12 8 C13 24 11 46 4 59', 'M44 11 C34 7 27 34 11 36 C22 32 28 40 32 51 C35 62 43 62 48 53'],
+  а: [38, 'M24 41 C23 37 20 36 17 36 C11 36 8 42 8 49 C8 56 11 60 15 60 C20 60 24 51 26 36 V53 C26 58 28 60 31 60 C34 60 36 57 38 53'],
+  м: [48, 'M0 53 C0 58 2 60 6 60 C11 60 15 49 18 36 V53 C18 58 20 60 23 60 C28 60 31 49 34 36 V53 C34 58 36 60 39 60 C43 60 45 57 48 53'],
+  т: [56, 'M10 36 V60 V50 C12 42 16 36 21 36 C25 36 26 39 26 43 V60 V50 C28 42 32 36 37 36 C41 36 42 39 42 43 V53 C42 58 44 60 47 60 C51 60 53 57 56 53'],
+  о: [26, 'M22 42 C21 38 19 36 16 36 C10 36 7 42 7 49 C7 56 10 60 14 60 C20 60 23 54 23 47 C23 45 22.6 43.5 22 42'],
+  у: [33, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V72 C25 83 23 88 18 88 C14 88 12 85 12 81 C12 73 22 64 33 53'],
+  к: [34, 'M10 36 V60', 'M26 41 C26 38 25 36 22 36 C17 36 17 46 10 47 C17 45 21 46 21 50 C21 53 20 54 20 56 C20 59 22 60 25 60 C29 60 31 57 34 53'],
+  М: [68, 'M2 53 C2 58 5 60 10 60 C20 60 29 34 34 8 V53 C34 58 36 60 40 60 C46 60 51 34 54 8 V53 C54 58 56 60 60 60 C64 60 66 57 68 53'],
+  А: [48, 'M2 53 C2 58 5 60 10 60 C20 60 29 34 34 8 V53 C34 58 36 60 40 60 C43 60 46 57 48 53', 'M18 37 H41'],
+  Т: [59, 'M19 8 V44 C19 55 16 60 11 60 C6 60 3 58 3 53', 'M32 8 V60', 'M45 8 V53 C45 58 47 60 50 60 C54 60 57 57 59 53', 'M7 22 C3 14 5 8 14 8 H61'],
+  О: [36, 'M29 20 C28 12 24 8 19 8 C10 8 5 22 5 39 C5 53 10 60 16 60 C25 60 30 46 30 29 C30 25 29.6 22 29 20'],
+  У: [46, 'M4 18 C7 11 10 8 14 8 C18 8 20 11 20 16 C20 24 18 29 18 34 C18 39 20 41 24 41 C30 41 34 24 37 8 V46 C37 55 35 60 30 60 C25 60 21 58 21 53'],
+  К: [52, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M47 16 C47 11 45 8 41 8 C33 8 31 29 20 30 C30 28 34 32 34 38 C34 44 33 48 33 53 C33 58 35 60 40 60 C45 60 49 57 52 53'],
   б: [30, 'M0 53 C2 52 3 51 3 48 C4 40 9 37 14 37 C21 37 24 43 23 49 C22 57 17 60 12 60 C5 60 3 54 3 47 C3 34 5 23 13 18 C18 15 23 16 27 12'],
   в: [28, 'M0 53 C9 46 17 28 16 17 C15 9 8 11 8 22 V49 C8 56 11 60 15 60 C21 60 23 54 23 50 C23 43 17 40 12 43 C15 49 21 53 28 53'],
   г: [26, 'M0 53 C3 49 4 42 6 39 C9 34 15 35 15 40 C15 45 7 48 7 54 C7 62 18 62 26 53'],
@@ -72,6 +73,17 @@ const GLYPHS: Record<string, readonly [number, ...string[]]> = {
   Я: [50, 'M36 36 C20 40 10 34 11 22 C12 8 26 6 36 10 V52 C36 61 44 61 50 53', 'M23 37 C19 47 12 63 3 55'],
 };
 
+/** How a letter that has no stroke of its own at the front is reached from the letter before it, up to its first point. */
+const LEADS: Record<string, string> = {
+  а: 'M0 53 C5 50 8 45 10 41 C12 37 14 36 17 36 C20 36 23 37 24 41',
+  о: 'M0 53 C4 50 7 45 9 41 C11 37 13 36 16 36 C19 36 21 38 22 42',
+  т: 'M0 53 C4 49 7 43 10 36',
+  у: 'M0 53 C4 49 7 43 10 36',
+  к: 'M0 53 C4 49 7 43 10 36',
+};
+/** о is a closed oval, so its join leaves from its side; the next letter then starts at the top of its stem. */
+const LEAD_AFTER_O = 'M-4 42 C-1 46 5 43 10 36';
+
 /** Printed letters: width, then for each stroke its path and the place of its number. */
 const PRINT: Record<string, readonly [number, ...(readonly [string, number, number])[]]> = {
   М: [58, ['M8 8 V60', 2, 14], ['M8 8 L27 46 L46 8 V60', 15, 11]],
@@ -89,11 +101,41 @@ const PRINT: Record<string, readonly [number, ...(readonly [string, number, numb
 };
 
 export const HANDWRITING_HEIGHT = 92;
+/** Ukrainian school handwriting leans 25 degrees from the upright. */
+export const HANDWRITING_SLANT = 'skewX(-25)';
+
+/** The ids of the teaching part and of the practice after it; each links to the other. */
+export const GUIDE_ID = 'handwriting-guide';
+export const PRACTICE_ID = 'handwriting-practice';
 
 export interface Stroke { d: string; x: number; number?: { text: string; x: number; y: number } }
 
+/** The place where a stroke starts. */
+export const strokeStart = (d: string) => (/^M(-?[\d.]+) (-?[\d.]+)/.exec(d) ?? []).slice(1).map(Number) as [number, number];
+
+/** When each stroke starts and how long it takes, in seconds: a pen that a learner can follow, with a short lift between strokes. */
+export function strokeTimes(strokes: Stroke[]) {
+  let start = 0;
+  return strokes.map(({ d }) => {
+    let at = [0, 0], length = 0;
+    for (const [, command, values] of d.matchAll(/([MCVHh])([^MCVHh]*)/g)) {
+      const numbers = values.trim().split(/[ ,]+/).map(Number);
+      const points = command === 'V' ? [[at[0], numbers[0]]] : command === 'H' ? [[numbers[0], at[1]]] : command === 'h' ? [[at[0] + numbers[0], at[1]]]
+        : numbers.flatMap((value, index) => (index % 6 === (command === 'M' ? 0 : 4) ? [[value, numbers[index + 1]]] : []));
+      for (const point of points) {
+        if (command !== 'M') length += Math.hypot(point[0] - at[0], point[1] - at[1]);
+        at = point;
+      }
+    }
+    const time = { start: Number(start.toFixed(2)), seconds: Number(Math.max(0.3, length / 32).toFixed(2)) };
+    start += time.seconds + 0.4;
+    return time;
+  });
+}
+
 export function layoutHandwriting(text: string, print = false) {
-  let x = print ? 10 : 22;
+  let x = print ? 10 : 30;
+  let before = ' ';
   const strokes: Stroke[] = [];
   for (const char of text) {
     if (char === ' ') x += 22;
@@ -110,12 +152,14 @@ export function layoutHandwriting(text: string, print = false) {
     } else {
       const glyph = GLYPHS[char];
       if (!glyph) throw new Error(`No handwriting for "${char}".`);
-      const [width, ...paths] = glyph;
-      strokes.push(...paths.map((d) => ({ d, x })));
+      const [width, first, ...rest] = glyph;
+      const lead = /[ .]/.test(before) || !LEADS[char] ? '' : before === 'о' && 'тук'.includes(char) ? LEAD_AFTER_O : LEADS[char];
+      strokes.push(...[lead ? lead + first.replace(/^M[-\d.]+ [-\d.]+/, '') : first, ...rest].map((d) => ({ d, x })));
       x += width;
     }
+    before = char;
   }
-  return { strokes, width: x + 14 };
+  return { strokes, width: x + (print ? 14 : 4) };
 }
 
 /** The same writing as a still picture, for exercises that show an image. */
@@ -123,6 +167,6 @@ export function handwritingImage(text: string): string {
   const { strokes, width } = layoutHandwriting(text);
   const paths = strokes.map(({ d, x }) => `<path transform="translate(${x} 0)" d="${d}"/>`).join('');
   return `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${HANDWRITING_HEIGHT}" width="${width * 2}" height="${HANDWRITING_HEIGHT * 2}"><rect width="100%" height="100%" rx="6" fill="#fff"/><path d="M0 60H${width}" stroke="#9bc3e6"/><g transform="skewX(-14)" fill="none" stroke="#12305c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${HANDWRITING_HEIGHT}" width="${width * 2}" height="${HANDWRITING_HEIGHT * 2}"><rect width="100%" height="100%" rx="6" fill="#fff"/><path d="M0 60H${width}" stroke="#9bc3e6"/><g transform="${HANDWRITING_SLANT}" fill="none" stroke="#12305c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`,
   )}`;
 }

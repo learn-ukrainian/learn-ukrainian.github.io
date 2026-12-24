@@ -1,6 +1,6 @@
 {
  "ukrainian": {
-  "sha256": "109b777dbb43e29f8c9a1beed4690a1ff1a393fdd9d9446e2fec57000d3a1bf2",
+  "sha256": "668880c8b7d242af197ad5ef9da6ce72a6f9e066cc4519d7ae793ba5088beb15",
   "words": {
    "абетка": { "lemmas": [ "абетка" ], "stress": [ "абе́тка" ] },
    "андрій": { "lemmas": [ "Андрій" ], "stress": [ "андрі́й" ], "name": "always" },
@@ -42,6 +42,7 @@
    "ресторан": { "lemmas": [ "ресторан" ], "stress": [ "рестора́н" ] },
    "син": { "lemmas": [ "син" ], "stress": [] },
    "сир": { "lemmas": [ "сир" ], "stress": [] },
+   "склад": { "lemmas": [ "склад" ], "stress": [] },
    "сто": { "lemmas": [ "СТО", "сто" ], "stress": [] },
    "суп": { "lemmas": [ "суп" ], "stress": [] },
    "сік": { "lemmas": [ "сік", "сікти" ], "stress": [] },
@@ -108,6 +109,7 @@
   "/audio/a1/lesson-01/shkola.mp3": { "text": "шко́ла", "sha256": "1e87db2c5a849f33976bdeb3253085deb0c034470155c4e76301fdeb6e63f29f", "seconds": 0.67, "wait": 0.05, "loudness": -18.1, "edge": -50.9, "heard": "Школа." },
   "/audio/a1/lesson-01/sik.mp3": { "text": "сік", "sha256": "eaf6eaa7f6b785354850d9f5f88bc247315890c0383e363473accf57ce5fdcbf", "seconds": 0.89, "wait": 0.07, "loudness": -19.9, "edge": -52.9, "heard": "Сік." },
   "/audio/a1/lesson-01/sim.mp3": { "text": "сім", "sha256": "acc1673e193aa34fdb68d2f3962708eb762e22c51b8039e5bddfefaf1e749ef0", "seconds": 0.68, "wait": 0.06, "loudness": -18.2, "edge": -79.4, "heard": "Сім." },
+  "/audio/a1/lesson-01/sklad.mp3": { "text": "склад", "sha256": "3178e6df71a4b9626c43db5db5da612487db30426c9e9f59860826129de35878", "seconds": 1.05, "wait": 0.08, "loudness": -17.0, "edge": -55.5, "heard": "Склад." },
   "/audio/a1/lesson-01/sto.mp3": { "text": "сто", "sha256": "104d0cc0602239387063c2d2e5c5ad73077775d96b05010e835d7b1c5e10a542", "seconds": 0.65, "wait": 0.06, "loudness": -18.3, "edge": -63.9, "heard": "Сто." },
   "/audio/a1/lesson-01/sup.mp3": { "text": "суп", "sha256": "dd1862be4ffc0129d16582e57cfd9c4626710c32c6ad1056397b3979a6c19219", "seconds": 0.89, "wait": 0.08, "loudness": -19.2, "edge": -52.5, "heard": "Суп." },
   "/audio/a1/lesson-01/syn.mp3": { "text": "син", "sha256": "7d729366201da862d5d1f161141986259bb2c7c4b89c3068e7124b1205291e5d", "seconds": 0.65, "wait": 0.07, "loudness": -18.1, "edge": -76.0, "heard": "Син." },
@@ -164,6 +166,7 @@
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%BC%D0%B5%D0%BD%D1%8E.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D1%81%D0%B8%D1%80.ogg": { "status": 200 },
+  "https://commons.wikimedia.org/wiki/File:Uk-%D1%81%D0%BA%D0%BB%D0%B0%D0%B4.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D1%81%D1%83%D0%BF.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D1%81%D1%96%D0%BA.ogg": { "status": 200 },
   "https://commons.wikimedia.org/wiki/File:Uk-%D1%82%D0%B5%D0%B0%D1%82%D1%80.ogg": { "status": 200 },

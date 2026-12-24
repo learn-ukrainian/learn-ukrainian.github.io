@@ -32,7 +32,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
   </>}
   {task.kind === 'picture-to-letter' && <ImageToLetter client:visible isUkrainian={false} {...own(task)} />}
   {task.kind === 'handwriting' && <>
-    <Handwriting client:visible lines={task.lines} copy={task.copy} print={task.print} instruction={task.instruction} />
+    <Handwriting client:visible lines={task.lines} copy={task.copy} print={task.print} guided={task.guided} instruction={task.instruction} />
     <p class="row">{task.sounds.map((word) => <SayWord url={word.url} text={word.text} />)}</p>
   </>}
   {task.kind === 'watch' && <WatchAndRepeat client:visible onClickOnly isUkrainian={false} {...own(task)} />}

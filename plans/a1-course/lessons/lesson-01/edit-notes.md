@@ -26,3 +26,15 @@
 | --- | --- | --- |
 | кіт and кит, “cat” and “whale”: one sentence, two cards, two items of exercise 9, a question of exercise 19 | дім and дим, “house” and “smoke”, in the same places | The recording of кит says кіт, so nobody could hear the difference. No other free recording was found. |
 | кит in the word list | дім and дим; кіт stays | The list has every word of the cards. |
+
+## Syllable, and handwriting that is taught first
+
+| Before | After | Why |
+| --- | --- | --- |
+| “That greeting has two beats. The little stroke above **і** marks the stronger beat. Here the stress falls on the second.” | “That greeting has two syllables. The stroke above **і** marks the stressed one. Here the stress falls on the second.” | The normal terms. This takes back the first change in this file. |
+| “Each beat in a word is a syllable. There’s one vowel per syllable, so *мама* has two syllables and *аптека* has three.” | “A syllable, *склад* in Ukrainian, is a part of a word with one vowel in it. So *мама* has two syllables and *аптека* has three.” | One plain explanation, with the Ukrainian word and its recording. |
+| “the fifth is a little wave” | “the fifth is a short wave” | The tone. |
+| “The little wave is г.” (exercise 3) | “The short wave is г.” | The same. |
+| “Great job! 🎉” at the end of the syllable exercise | “All correct.” | The tone. The line belongs to the shared component. |
+| – | склад, “syllable”, in the word list | The lesson uses the word. |
+| – | “How six letters are written”, one paragraph and six letter cards before exercise 5 | Nothing taught the letters before they were traced. |

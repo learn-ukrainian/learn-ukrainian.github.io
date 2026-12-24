@@ -7,6 +7,8 @@ import CountSyllables from '@site/src/components/CountSyllables';
 import FillIn from '@site/src/components/FillIn';
 import GroupSort from '@site/src/components/GroupSort';
 import Handwriting from '@site/src/components/Handwriting';
+import HandwritingGuide from '@site/src/components/HandwritingGuide';
+import { letterGuides } from '@site/src/components/letterGuides';
 import { handwritingImage, layoutHandwriting } from '@site/src/components/letterStrokes';
 import ImageToLetter from '@site/src/components/ImageToLetter';
 import LetterGrid from '@site/src/components/LetterGrid';
@@ -340,7 +342,9 @@ describe('A1 lesson 1: handwriting', () => {
   test('defect class: a letter has no joined form, or a joined word has a gap between two letters', () => {
     const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
     for (const { upper, lower } of alphabet) expect(() => layoutHandwriting(`${upper} ${lower}`)).not.toThrow();
-    for (const text of ['мама', 'тато', 'тут', 'так']) {
+    const joins = exercises.writeGuide.letters.map(({ small, next }) => small + next);
+    expect(joins).toHaveLength(6);
+    for (const text of ['мама', 'тато', 'тут', 'так', ...joins]) {
       let ends: number[][] = [];
       [...text].forEach((_, index) => {
         const before = layoutHandwriting(text.slice(0, index)).strokes.length;
@@ -351,6 +355,33 @@ describe('A1 lesson 1: handwriting', () => {
       });
     }
     expect(() => layoutHandwriting('ы')).toThrow('No handwriting');
+  });
+
+  test('defect class: a letter is practised that nobody taught, or the teaching part and the practice do not lead to each other', () => {
+    const { container } = render(<><HandwritingGuide {...exercises.writeGuide} /><Handwriting guided lines={exercises.write.letters} copy={exercises.write.copy} /></>);
+    const practised = exercises.write.letters.filter((line) => line.includes(' ')).flatMap((line) => line.split(' '));
+    expect(practised).toHaveLength(12);
+    for (const [index, letter] of practised.entries()) {
+      expect(screen.getByRole('img', { name: `${index % 2 ? 'small' : 'capital'} ${letter} in handwriting` })).toBeInTheDocument();
+    }
+    for (const [name, place] of [['On to the handwriting practice', 'handwriting'], ['How the letters are written', 'handwriting-guide']]) {
+      const goal = container.querySelector(screen.getByRole('link', { name }).getAttribute('href')!);
+      expect(goal, name).toHaveAttribute('data-activity', place);
+    }
+    expect(() => letterGuides('А', 'Ж')).toThrow('“Ж”');
+  });
+
+  test('defect class: the drawing does not write itself, its strokes overlap in time, or the pen is too fast to follow', () => {
+    const { container } = render(<HandwritingGuide {...exercises.writeGuide} />);
+    const pens = () => [...container.querySelectorAll<SVGCircleElement>('circle')].filter(({ style }) => style.offsetPath || style.getPropertyValue('offset-path'));
+    expect(pens()).toHaveLength(0); // nothing moves before the click
+    fireEvent.click(screen.getByRole('button', { name: 'Watch: capital К in handwriting' }));
+    const drawing = screen.getByRole('img', { name: 'capital К in handwriting' });
+    const times = [...drawing.querySelectorAll<SVGGElement>('g[style*="--delay"]')].map(({ style }) => ['--delay', '--time'].map((name) => parseFloat(style.getPropertyValue(name))));
+    expect(times).toHaveLength(2);
+    expect(times[0][0]).toBe(0);
+    expect(times[1][0]).toBeGreaterThan(times[0][0] + times[0][1]);
+    for (const [, seconds] of times) expect(seconds).toBeGreaterThan(1.5);
   });
 
   test('defect class: tracing leaves no ink, or the copy cannot be compared', () => {
@@ -377,7 +408,7 @@ describe('A1 lesson page: one template for every lesson', () => {
     expect(kinds).toHaveLength(14);
     for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
     const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
-    expect(fields).toHaveLength(12);
+    expect(fields).toHaveLength(13);
     for (const field of fields) expect(source('trail-post/lesson/LessonBlock.astro')).toContain(`{'${field}' in block && <`);
   });
 

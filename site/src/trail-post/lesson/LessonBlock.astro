@@ -1,4 +1,5 @@
 ---
+import HandwritingGuide from '../../components/HandwritingGuide';
 import LetterGrid from '../../components/LetterGrid';
 import SayWord from '../../components/SayWord';
 import LessonExercise from './LessonExercise.astro';
@@ -25,6 +26,7 @@ const { block, sounds, number } = Astro.props;
 ))}</ul>}
 {'list' in block && <ul class:list={['dictionary', { two: block.columns === 2 }]}>{block.list.map(({ url, text, en }) => <li><SayWord url={url} text={text} /><span>{en}</span></li>)}</ul>}
 {'byHand' in block && <ul class="hands">{block.byHand.map(({ letter, image }) => <li><b lang="uk">{letter}</b><img src={image} alt={`${letter} by hand`} height="80" /></li>)}</ul>}
+{'guide' in block && <HandwritingGuide client:visible {...block.guide} />}
 {'alphabet' in block && <LetterGrid client:visible letters={block.alphabet} />}
 {'vowels' in block && <div class="vowels">{block.vowels.map(({ letter, alone, words }) => (
   <div class="vowel">

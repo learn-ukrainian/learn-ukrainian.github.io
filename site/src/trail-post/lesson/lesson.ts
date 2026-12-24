@@ -5,6 +5,7 @@ import type DialogueBox from '../../components/DialogueBox';
 import type FillIn from '../../components/FillIn';
 import type GroupSort from '../../components/GroupSort';
 import type Handwriting from '../../components/Handwriting';
+import type HandwritingGuide from '../../components/HandwritingGuide';
 import type ImageToLetter from '../../components/ImageToLetter';
 import type LetterGrid from '../../components/LetterGrid';
 import type { MarkTheWordsActivityProps } from '../../components/MarkTheWords';
@@ -69,6 +70,7 @@ export type LessonBlock =
   | { list: LessonWord[]; columns?: 2 }
   | { letters: string[] }
   | { byHand: { letter: string; image: string }[] }
+  | { guide: ComponentProps<typeof HandwritingGuide> }
   | { alphabet: ComponentProps<typeof LetterGrid>['letters'] }
   | { vowels: { letter: string; alone: LessonWord; words: LessonWord[] }[] }
   | { exercise: LessonExercise };

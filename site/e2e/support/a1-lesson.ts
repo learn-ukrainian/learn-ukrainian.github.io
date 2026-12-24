@@ -327,7 +327,7 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
   },
 };
 /** Nothing to answer here; the other checks see that they are on the page. */
-const WITHOUT_ANSWER = new Set(['LetterGrid', 'DialogueBox', 'WatchAndRepeat', 'Handwriting']);
+const WITHOUT_ANSWER = new Set(['LetterGrid', 'DialogueBox', 'WatchAndRepeat', 'Handwriting', 'HandwritingGuide']);
 
 /** Does every exercise of the lesson, all right or all wrong. */
 export async function solve(page: Page, wrong: boolean): Promise<string[]> {

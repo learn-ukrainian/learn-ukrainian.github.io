@@ -1,4 +1,5 @@
 import type { FillInQuestionProps } from '../../../../components/FillIn';
+import { letterGuides } from '../../../../components/letterGuides';
 import { handwritingImage } from '../../../../components/letterStrokes';
 import type { ItemSound } from '../../../../components/SayWord';
 import type { TypeWordsItem } from '../../../../components/TypeWords';
@@ -72,6 +73,7 @@ export const recordings = {
   metro: ohoiko('метро́', 'the underground', 'ph-places/'),
   teatr: halia('теа́тр', 'theatre', 'театр.ogg'),
   abetka: halia('абе́тка', 'alphabet', 'абетка.ogg'),
+  sklad: halia('склад', 'syllable', 'склад.ogg'),
   gudzyk: halia('ґу́дзик', 'button', 'ґудзик.ogg'),
   yevro: ohoiko('є́вро', 'euro', 'ph-numbers/'),
   zhurnal: halia('журна́л', 'magazine', 'журнал.ogg'),
@@ -193,7 +195,7 @@ export const exercises = {
     ['и', ['у', 'н'], 'syn', 'A letter open at the top and rounded below', 'The curve of и rests on the line.', ['The loop of у dips below the line.', 'A bar joins the two sides of н.']],
     ['п', ['л', 'н'], 'pryvit', 'A letter with one rounded arch', 'The single arch belongs to п.', ['Handwritten л has a pointed top.', 'A bar joins the two sides of н.']],
     ['д', ['у', 'б'], 'de', 'An oval with a loop below the line', 'The oval and loop belong to д.', ['Handwritten у is open at the top.', 'The tail of б goes upwards.']],
-    ['г', ['з', 'ч'], 'hotel', 'A small wave resting on the line', 'The little wave is г.', ['The loop of з goes below the line.', 'Handwritten ч has a straight back.']],
+    ['г', ['з', 'ч'], 'hotel', 'A small wave resting on the line', 'The short wave is г.', ['The loop of з goes below the line.', 'Handwritten ч has a straight back.']],
   ] as [string, string[], Key, string, string, string[]][]).map(([answer, distractors, key, alt, why, whyNot]) => ({
     emoji: handwritingImage(answer), alt, answer, distractors, optionWhy: [why, ...whyNot], sound: sound(key),
   })),
@@ -203,6 +205,7 @@ export const exercises = {
     byHand('тут', 'tut', [['tak', 'All three letters of так stay on the line.'], ['kit', 'The middle letter of кіт has a dot.']], 'Three letters with a loop below the middle one', 'The loop below the line belongs to у.'),
     byHand('так', 'tak', [['tato', 'та́то has four letters.'], ['tut', 'The middle letter of тут dips below the line.']], 'Three letters, all on the line', 'The third letter is к.'),
   ],
+  writeGuide: { letters: letterGuides('А', 'М', 'Т', 'О', 'У', 'К'), words: ['мама', 'тато', 'так'] },
   write: { letters: ['А а', 'М м', 'Т т', 'О о', 'У у', 'К к', 'мама', 'тато', 'так'], copy: 'так', sounds: cards('mama', 'tato', 'tak') },
   watchVowels: vowels.map(({ letter }) => ({ video: `https://www.youtube.com/watch?v=${videoOf(letter)}`, letter: `${letter} ${letter.toLowerCase()}` })),
   firstVowel: [
@@ -267,7 +270,7 @@ export const keyboard = [['у', 'к', 'е', 'н'], ['і', 'в', 'а', 'р', 'о'
 
 export const words = {
   first: cards('tak', 'ni', 'ya', 'tut', 'khto', 'de', 'mama', 'tato', 'voda', 'kava'),
-  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'dym', 'dim', 'kit', 'metro', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sto', 'sup', 'taksi', 'teatr', 'try'),
+  more: cards('abetka', 'apteka', 'brat', 'vona', 'den', 'dym', 'dim', 'kit', 'metro', 'my', 'moloko', 'muzei', 'restoran', 'syn', 'syr', 'sik', 'sim', 'sklad', 'sto', 'sup', 'taksi', 'teatr', 'try'),
 };
 
 /** The recordings of some voices, named in English and linked to their source. */
@@ -284,7 +287,7 @@ export const lesson: Lesson = {
   cover: {
     scene: street,
     lead: '{pryvit} Hi!',
-    text: ['That greeting has two beats. The little stroke above **і** marks the stronger beat. Here the stress falls on the second.'],
+    text: ['That greeting has two syllables. The stroke above **і** marks the stressed one. Here the stress falls on the second.'],
   },
   parts: [
     {
@@ -318,7 +321,7 @@ export const lesson: Lesson = {
         ] },
         { words: [pair('vona', 'в'), pair('ni', 'н'), pair('restoran', 'р'), pair('sto', 'с'), pair('tut', 'у'), pair('khto', 'х')] },
         { heading: 'Joined handwriting' },
-        { p: 'Some letters change shape in joined handwriting. The first four may remind you of the English letters *m*, *u*, *n* and *g*, in that order, and the fifth is a little wave.' },
+        { p: 'Some letters change shape in joined handwriting. The first four may remind you of the English letters *m*, *u*, *n* and *g*, in that order, and the fifth is a short wave.' },
         { byHand: ['т', 'и', 'п', 'д', 'г'].map((letter) => ({ letter, image: handwritingImage(letter) })) },
         { heading: 'All 33 letters' },
         { p: 'Each card shows one letter in print and by hand, along with a word or name. Blue borders mark the ten vowel letters. If you’re curious, Anna Ohoiko teaches each letter in a short video.' },
@@ -328,7 +331,10 @@ export const lesson: Lesson = {
         { exercise: { kind: 'find', name: 'Capitals and lowercase letters', instruction: 'Tap all three matches in each row, including lowercase.', rows: exercises.find } },
         { exercise: { kind: 'picture-to-letter', name: 'Handwritten letters', title: 'Which letter is it?', instruction: 'Choose the matching letter in print.', items: exercises.handLetters } },
         { exercise: { kind: 'quiz', name: 'Handwritten words', instruction: 'Choose the matching word in print.', questions: exercises.handWords } },
-        { exercise: { kind: 'handwriting', name: 'Handwriting practice', instruction: 'Trace the letters and words, then copy the last word.', lines: exercises.write.letters, copy: exercises.write.copy, sounds: exercises.write.sounds } },
+        { heading: 'How six letters are written' },
+        { p: 'Printed letters stand apart. In handwriting the pen stays on the paper as long as it can, so corners become curves and most letters end in a stroke that runs into the next one. The letters lean to the right.' },
+        { guide: exercises.writeGuide },
+        { exercise: { kind: 'handwriting', guided: true, name: 'Handwriting practice', instruction: 'Trace the letters and words, then copy the last word.', lines: exercises.write.letters, copy: exercises.write.copy, sounds: exercises.write.sounds } },
       ],
     },
     {
@@ -347,7 +353,7 @@ export const lesson: Lesson = {
         { p: 'In the words for “house” and “smoke”, only the middle letter changes, from **і** to **и**. In print, **і** has a dot and **и** looks like a backwards N.' },
         { words: [withPicture('dim', 'house'), withPicture('dym', 'smoke')] },
         { heading: 'Stress' },
-        { p: 'Each beat in a word is a syllable. There’s one vowel per syllable, so {mama} has two syllables and {apteka} has three. One syllable stands out. In Ukrainian, the stress can fall on any syllable.' },
+        { p: 'A syllable, {sklad} in Ukrainian, is a part of a word with one vowel in it. So {mama} has two syllables and {apteka} has three. One syllable stands out. In Ukrainian, the stress can fall on any syllable.' },
         { words: [{ ...say('mama'), place: 'at the start' }, { ...say('apteka'), place: 'in the middle' }, { ...say('voda'), place: 'at the end' }] },
         { p: 'As in the greeting, the stroke goes above the stressed vowel (**а́**). It’s common in dictionaries and textbooks, rare on signs and in messages.' },
         { p: 'In {moloko} (“milk”), all three vowels are **О**. Only the last one is stressed.' },
