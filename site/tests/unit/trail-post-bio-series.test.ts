@@ -2007,6 +2007,22 @@ function loadBaseMainBaseline(): Baseline | null {
 }
 
 const seriesEntries = loadSeriesEntries();
+describe('Ostrozkyi before publication', () => {
+  const slug = 'kostiantyn-ostrozkyi';
+  const raw = JSON.parse(readFileSync(join(ENTRIES_DIR, slug, 'entry.json'), 'utf8'));
+  const story = storySchema.parse(raw);
+  validateReferences(story);
+  const entry = { slug, person: raw.person, story, markdown: renderBiographyMarkdown(story, slug) };
+
+  it.each(ALL_CHECKS)('catches %s in the unlisted biography', (check) => {
+    assertRatchetClean(check, [entry], {
+      violations: [],
+      stressExemptions: [],
+      wikipediaReasons: [],
+      approxStopsReasons: [],
+    });
+  });
+});
 
 describe('Roksolana before publication', () => {
   const slug = 'roksolana';
