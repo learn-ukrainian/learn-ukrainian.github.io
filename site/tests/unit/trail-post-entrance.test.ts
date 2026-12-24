@@ -8,7 +8,7 @@ import * as history from '../../src/pages/hist/[...index].astro';
 import data from '../../src/data/history/eras.json';
 import { eras, parseEras, stageOf } from '../../src/trail-post/entrance/eras';
 import { lessonSchema } from '../../src/trail-post/history/lesson';
-import { begin, counted } from '../../src/trail-post/entrance/sections';
+import { begin, counted, offered } from '../../src/trail-post/entrance/sections';
 import {
   byLetter,
   loadStories,
@@ -94,7 +94,7 @@ test.each([
 
 test('a lesson whose time is a span names its last year (defect class: last_year_of_a_lesson_not_found)', () => {
   const lesson = JSON.parse(
-    readFileSync('src/data/history/lessons/' + begin.event + '/lesson.json', 'utf8'),
+    readFileSync('src/data/history/lessons/sofia-walls/lesson.json', 'utf8'),
   );
   const fits = (over: object) => lessonSchema.safeParse({ ...lesson, ...over }).success;
   expect(fits({})).toBe(true);
@@ -150,9 +150,20 @@ test('place buttons name only main places that several stories share (defect cla
   expect(sharedPlaces(stories, 6)).toEqual(['Львів']);
 });
 
-test('each section opens with a story that is there (defect class: first_story_named_wrongly)', () => {
-  expect(existsSync('src/data/bio/entries/' + begin.life + '/entry.json')).toBe(true);
-  expect(existsSync('src/data/history/lessons/' + begin.event + '/lesson.json')).toBe(true);
+test('each section opens with the chosen stories in their order, and only with published ones (defect class: first_story_named_wrongly_or_unpublished)', () => {
+  for (const { slug } of begin.life)
+    expect(existsSync('src/data/bio/entries/' + slug + '/entry.json'), slug).toBe(true);
+  for (const { slug } of begin.event)
+    expect(existsSync('src/data/history/lessons/' + slug + '/lesson.json'), slug).toBe(true);
+  const slugs = (published: string[]) =>
+    offered(
+      published.map((slug) => story({ kind: 'event', slug })),
+      'event',
+    ).map(({ slug }) => slug);
+  expect(slugs(['other', 'sofia-walls', 'trypillia'])).toEqual(['trypillia', 'sofia-walls']);
+  expect(slugs(['other', 'sofia-walls'])).toEqual(['sofia-walls']);
+  expect(slugs(['other', 'another'])).toEqual(['other']);
+  expect(slugs([])).toEqual([]);
 });
 
 test('the entrances link every published story once in the list and nothing else (defect class: unfinished_or_missing_story_on_entrance)', async () => {
@@ -167,6 +178,9 @@ test('the entrances link every published story once in the list and nothing else
     const links = (selector: string) =>
       [...document.querySelectorAll(selector)].map((a) => a.getAttribute('href')!);
     const own = stories.filter((s) => s.kind === kind).map((s) => s.href);
+    expect(links('main .start')).toEqual(
+      kind === 'life' ? ['/bio/danylo-romanovych/'] : ['/hist/trypillia/', '/hist/sofia-walls/'],
+    );
     expect(links('.finder li a').sort()).toEqual(own.sort());
     expect(document.querySelectorAll('section.era')).toHaveLength(12);
     for (const era of eras) {

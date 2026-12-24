@@ -11,7 +11,7 @@ import StoryRow from './StoryRow.astro';
 import './entrance.css';
 import { eraHref, eras, eraScene } from './eras';
 import { byEra, byLetter, loadStories, ofEra, pick, sharedPlaces, thumbHref, type Kind } from './stories';
-import { begin, counted, sections } from './sections';
+import { counted, offered, sections } from './sections';
 
 interface Props {
   kind: Kind;
@@ -24,7 +24,6 @@ const other = sections[life ? 'event' : 'life'];
 const all = loadStories();
 const own = all.filter((story) => story.kind === kind);
 const others = all.length > own.length;
-const start = own.find((story) => story.slug === begin[kind]) ?? own[0];
 const way = eras.map((era) => {
   const mine = ofEra(own, era);
   return { era, mine, shown: pick(mine, era, 6), beside: ofEra(all, era).filter((s) => s.kind !== kind) };
@@ -41,16 +40,16 @@ const marks = eras.flatMap((era) => era.mark ?? []) as A1OrnamentId[];
       <div class="hail">
         <h1>{section.name}</h1>
         <p class="lead">{section.line}</p>
-        {start && (
-          <a class="start" href={start.href}>
+        {offered(own, kind).map((start, i) => (
+          <a class="start" href={start.href} style={i ? 'margin-top: 0.8rem' : undefined}>
             {start.picture && <img src={thumbHref(start)} alt="" width={life ? 112 : 168} height={life ? 140 : 112} />}
             <span>
-              <small>Почніть звідси</small>
+              <small>{i ? 'Потім прочитайте' : 'Почніть звідси'}</small>
               <b>{start.title}</b>
               <span>{start.line}</span>
             </span>
           </a>
-        )}
+        ))}
       </div>
       {own.length > 0 && <Finder kind={kind} groups={life ? byLetter(own) : byEra(own)} places={sharedPlaces(own, 6)} />}
       <figure class="cover">
