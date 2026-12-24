@@ -63,7 +63,7 @@ const HOLY_AFTER = /^[,\s]*(?:свят(?:ий|а|ого|ої|ому|ій)(?!\p{L
 
 function find(name: string, text: string, ends: string): [number, number] | null {
   const word = new RegExp(
-    `(?<![\\p{L}’-])(?:${stems(name).map((stem) => stem.replace(/оан$/, 'оанн?')).join('|')})(?:${ends})(?![\\p{L}’])`, 'gu',
+    `(?<![\\p{L}’])(?:${stems(name).map((stem) => stem.replace(/оан$/, 'оанн?')).join('|')})(?:${ends})(?![\\p{L}’])`, 'gu',
   );
   for (const { index, 0: { length } } of text.matchAll(word)) {
     if (!HOLY_BEFORE.test(text.slice(0, index)) && !HOLY_AFTER.test(text.slice(index + length))) return [index, index + length];
