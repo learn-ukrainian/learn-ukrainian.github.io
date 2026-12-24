@@ -21,6 +21,41 @@ check() {
   fi
 }
 
+# Start a check now and report it at the end: the slow ratchets run beside the checks below.
+bg_names=()
+bg_pids=()
+bg_logs="${RUNNER_TEMP:?RUNNER_TEMP must name a scratch directory}/checks-beside"
+mkdir -p "$bg_logs"
+check_beside() {
+  local name="$1"
+  shift
+  "$@" >"$bg_logs/${#bg_pids[@]}" 2>&1 &
+  bg_names+=("$name")
+  bg_pids+=("$!")
+}
+finish_beside() {
+  local status=0
+  wait "${bg_pids[$1]}" || status=$?
+  cat "$bg_logs/$1"
+  return "$status"
+}
+
+# Bug-oriented rules and unused JS/TS code (docs/runbooks/ci-gate.md).
+check_beside "Bug-rule ratchet" .venv/bin/python scripts/audit/bug_rule_ratchet.py
+eslint_bug_rules() {
+  local counts=scripts/ci/eslint-suppressions.json landed old
+  node_modules/.bin/eslint -c scripts/ci/eslint-bug-rules.mjs --suppressions-location "$counts" \
+    site packages scripts pocketbase tests || return 1
+  # The first landing has no older counts; after it no count may grow.
+  landed="$(git ls-tree --name-only origin/main -- "$counts")" || return 1
+  [ -n "$landed" ] || return 0
+  old="$(git show "origin/main:$counts")" || return 1
+  jq -e --argjson old "$old" '[to_entries[] | .key as $file | .value | to_entries[]
+    | select(.value.count > ($old[$file][.key].count // 0)) | "\($file): more \(.key) than on main"]
+    | if . == [] then true else (.[] | halt_error(1)) end' "$counts"
+}
+check_beside "ESLint bug rules" eslint_bug_rules
+
 # Lint only; `ruff format --check` is not a gate (~2,050 files differ).
 # The machinery package directory is named from this file's unresolved location
 # (design-v1 amendment 1). In this checkout it is scripts/ itself and adds no
@@ -89,6 +124,10 @@ check "Atlas manifest enrichment" .venv/bin/python scripts/audit/check_atlas_man
 check "Static practice assets" .venv/bin/python scripts/audit/check_static_practice_assets.py
 check "Bug autopsy fields and INDEX" .venv/bin/python scripts/audit/check_postmortems.py --check
 check "Validate BIO preparation capsules and active holds" .venv/bin/python -m scripts.ci.bio_preparation_gate
+
+for i in "${!bg_pids[@]}"; do
+  check "${bg_names[$i]}" finish_beside "$i"
+done
 
 if [ "${#failed[@]}" -gt 0 ]; then
   printf 'Failed checks:\n'
