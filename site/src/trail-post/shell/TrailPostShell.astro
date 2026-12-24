@@ -118,7 +118,9 @@ const links = buildTrailPostFooterLinks(path).filter(item => item.href !== secti
       {links.map(item => <a href={item.href}>
         {item.uk} {(paired || item.href === newsPath) && item.en && <span lang="en">{item.en}</span>}
       </a>)}
+      {section.href !== '/privacy/' && <a href="/privacy/">Що ми рахуємо {paired && <span lang="en">What we count</span>}</a>}
       <slot name="footer" />
     </footer>
+    <script>import { initLearnSignal } from '../learn-signal'; initLearnSignal();</script>
   </body>
 </html>
