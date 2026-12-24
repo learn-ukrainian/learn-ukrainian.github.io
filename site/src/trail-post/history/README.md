@@ -53,6 +53,8 @@ published lesson that takes one of them wins.
 
 `letters.woff2` is the font that the approved page carries for old letters. In Saint Sophia it is a
 small part of FreeSerif, free software under GPL 3 with the exception for embedding in documents.
+Its license, source and list of characters are in `public/licenses/gnu-freefont.txt`; a lesson that
+brings another font needs the same.
 
 ## Shape of `lesson.json`
 
