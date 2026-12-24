@@ -9,8 +9,5 @@
 <text id="voice-petro" x="1010" y="1010" font-size="86" letter-spacing="9" transform="rotate(3 1010 1010)" font-family="FreeSerif" fill="#fff1cf">петро</text>
 <text id="voice-tat" x="560" y="820" font-size="84" letter-spacing="9" transform="rotate(-4 560 820)" font-family="FreeSerif" fill="#fff1cf">тать</text>
 <text id="voice-amin" x="1010" y="560" font-size="96" letter-spacing="9" transform="rotate(2 1010 560)" font-family="FreeSerif" fill="#fff1cf">амин</text>
-<text id="voice-kupy" x="760" y="360" font-size="82" letter-spacing="9" transform="rotate(-2 760 360)" font-family="FreeSerif" fill="#fff1cf">кꙋпи землю</text>
-<text id="voice-stvor" x="1130" y="760" font-size="84" letter-spacing="9" transform="rotate(-3 1130 760)" font-family="FreeSerif" fill="#fff1cf">сътвор</text>
 <text id="voice-kral" x="420" y="1090" font-size="78" letter-spacing="9" transform="rotate(3 420 1090)" font-family="FreeSerif" fill="#fff1cf">кралъ</text>
-<text id="voice-prince" x="330" y="620" font-size="74" letter-spacing="9" transform="rotate(2 330 620)" font-family="FreeSerif" fill="#fff1cf">всеволожаа</text>
 </svg>

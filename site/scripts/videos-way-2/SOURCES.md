@@ -21,7 +21,7 @@ faces: nobody knows their faces, and we show no invented portrait of a real pers
 | `dove.svg` | Drawn after the dove that is older than the deed ([inscription 64](https://saintsophia.dh.gu.se/inscriptions/inscription/64/)) | Our drawing |
 | `map.svg` | River lines simplified from [OpenStreetMap](https://www.openstreetmap.org/copyright), © its contributors. They are the rivers of today | ODbL |
 
-The place where Rostyslav drowned is not known exactly. The mark stands on the Stuhna, not on a site.
+The place where Rostyslav drowned is not known exactly, so the map has no mark for it: the march ends at the lower Stuhna. The chronicle names no weather; the clouds are the painter’s.
 
 ## Sound (`sound/`)
 
