@@ -21,6 +21,7 @@ Ask = Callable[[str, dict[str, Any]], str]
 FOUND = re.compile(r"^- \*\*(.+?)\*\* — FOUND", re.M)
 MARKED_WRONG = re.compile(r"^- \*\*(.+?)\*\* — KNOWN_INVALID", re.M)
 FROM_A_PLACE = re.compile(r"[сцз]ьк\w{1,3}\Z")
+IN_A_TABLE = "is an inflected form of"  # the answer of query_ulif for «теліг», which stands under «теліга»
 ACCEPT = "If a word or a stress is right, add it with its source to site/src/data/language-checks/accepted.json"
 
 
@@ -99,6 +100,7 @@ def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
     pieces = known(piece for parts in compounds.values() for choice in parts for piece in choice)
     left -= {form for form, parts in compounds.items() if all(pieces & {*choice} for choice in parts)}
     in_ulif = {form for form, readings in stresses(left).items() if readings}
+    in_ulif |= {form for form in left - in_ulif if IN_A_TABLE in ask("query_ulif", {"word": form})}
     wrong = {
         form for batch in _batches(left, 200) for form in MARKED_WRONG.findall(ask("inspect_words", {"words": batch}))
     }

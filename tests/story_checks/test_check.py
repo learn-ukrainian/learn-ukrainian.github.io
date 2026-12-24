@@ -16,7 +16,8 @@ VESUM = {
 }
 ULIF = {"замок": ["за́мок", "замо́к"], "алфавіт": ["алфа́ві́т"], "козак": ["коза́к"], "теліг": ["телі́г"]}
 ULIF_RECORDS = {"порадня": ["пора́дня"], "черкеси": ["Черкеси́"], "очерет": ["очерет"]}
-GUESSED = {"порадня": "пора́дня", "черкеси": "черке́си", "печатав": "печа́тав"}  # from a list that is not ULIF
+GUESSED = {"порадня": "пора́дня", "черкеси": "черке́си", "їхвав": "ї́хвав"}  # from a list that is not ULIF
+ULIF_TABLES = {"порадню": "пора́дня"}
 MARKED_WRONG = {"заключний", "бразільський"}
 
 
@@ -40,6 +41,10 @@ def server(tool: str, arguments: dict) -> str:
             for w in arguments["words"]
         ]
         return json.dumps({"words": rows})
+    if tool == "query_ulif":
+        word = arguments["word"]
+        entry = f" '{word}' is an inflected form of: {ULIF_TABLES[word]} (entry 1)." if word in ULIF_TABLES else ""
+        return f"No ULIF entry found for: '{word}'. Authoritative miss.{entry}"
     if tool == "query_ulif_records":
         records = [
             {"word": w, "entries": [{"canonical_headword": s, "forms": []} for s in ULIF_RECORDS.get(w, [])]}
@@ -96,6 +101,7 @@ def check(root: Path, page: dict, capsys: pytest.CaptureFixture[str]) -> str:
         'Князь їхав 25 km до <a href="https://example.org/abc">міста</a>.',
         "Він їхав до добжинських міста.",  # an adjective from a place is only listed
         "Він їхав до порадня.",  # the server guesses its stress, ULIF has the entry
+        "Він сказав порадню.",  # a declined form that only the tables of ULIF have
         "Скрип теліг. Він сказав: колт.",  # only ULIF has the first, the second is accepted
     ],
 )
@@ -110,7 +116,7 @@ def test_right_text_raises_no_alarm(text: str, tmp_path: Path, capsys: pytest.Ca
         ("Князь їхва до міста.", "no dictionary has “їхва”"),
         ("Він сказав князь-їхва.", "no dictionary has “князь-їхва”"),
         ("Він сказав заключний.", "VESUM marks “заключний” as wrong"),
-        ("Він печатав.", "no dictionary has “печатав”"),  # a guess from another list is not ULIF
+        ("Він їхвав.", "no dictionary has “їхвав”"),  # a guess from another list is not ULIF
         ("Він їхав до бразільський.", "VESUM marks “бразільський” as wrong"),  # not taken for a rare place name
         ("Князь їхва. Фото: Константинъ.", "no dictionary has “їхва”"),  # one old name does not hide the line
         ('Князь їхва: <span class="old">«ѱхъ <span class="glag">ⱇⱁ</span>»</span>.', "no dictionary has “їхва”"),
