@@ -8,6 +8,6 @@ write them by hand; `npm run source:record` does. The steps are in
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `checks[]`          | One comparison: `date`, `checker`, `wrote`, the sentences `read` out of all sentences `of` the page, and the `faults`                         |
 | `checks[].faults[]` | The sentence, its `kind` (`wrong`, `stronger`, `reference`, `uncheckable`), `why`, and how it was `settled`: `corrected`, or `kept: <reason>` |
-| `sentences`         | The fingerprint of every compared sentence that stands on the page now, by part of the page                                                   |
+| `sentences`         | The fingerprint of every compared sentence that stands on the page now, in the order of the page, by part                                     |
 
 `waiting.json` lists the pages that were public before the check existed and have no record yet. It only gets shorter.

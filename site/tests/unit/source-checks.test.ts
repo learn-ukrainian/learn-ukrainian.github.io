@@ -61,10 +61,15 @@ const page = {
   ],
   sources: [
     { id: 'ev1', title: 'Примітки', body: ['<p id="e4"><strong>4. Хроніка.</strong></p>'] },
+    { id: 'ev2', title: 'Джерела', body: ['<p><strong>961.</strong> Лев Диякон.</p>'] },
   ],
   stops: [{ paragraph: 1, pin: 0, town: 'Канів', date: '1527', map: 0, approx: false }],
   views: [{ name: 'all', label: 'Уся карта', box: [0, 0, 9, 9] }],
-  years: [{ paragraph: 1, date: '1528', event: 'Гонець у Черкасах.', link: 'Поводи ↗' }],
+  years: [
+    { paragraph: 1, date: '1528', event: 'Гонець у Черкасах.', link: 'Поводи ↗' },
+    { paragraph: 2, date: '1549', event: 'Мапа готова.', link: 'Мапа ↗' },
+  ],
+  table: { head: ['Просили', 'Дістали'], rows: [['Мир', 'Війну']] },
   maps: ['<svg viewBox="0 0 9 9"><path d="M1,1"/><text x="1">Черкаси</text></svg>'],
   pictures: [{ file: 'karta', width: 640, height: 320, alt: 'Карта', caption: 'Мапа 1549 року' }],
 };
@@ -97,9 +102,12 @@ describe('the record', () => {
     ['"date":"1528"', '"date":"1529"', '1529: Гонець у Черкасах.'],
     ['>Черкаси<', '>Канів<', 'Канів'],
     ['Поводи ↗', 'Черкаси ↗', 'Черкаси'],
+    ['Поводи ↗', 'Мапа ↗', 'years 1 link: Мапа'],
+    ['961.', '962.', '962. Лев Диякон'],
+    ['"Просили","Дістали"', '"Дістали","Просили"', 'table head'],
     ['Уся карта', 'Крим', 'Крим'],
     ['"approx":false', '"approx":true', 'Місце приблизне'],
-    ['"evidenceRefs":["4"]', '"evidenceRefs":["5"]', 'Відповіді він не дочекався'],
+    ['"evidenceRefs":["4"]', '"evidenceRefs":["5"]', 'примітки: 5'],
   ])('asks again for the one sentence with %s → %s', (from, to, text) => {
     const [found, ...others] = problems('bio/x', changed(from, to), compared);
     expect(others).toEqual([]);
@@ -125,11 +133,33 @@ describe('the record', () => {
     expect(problems('bio/x', moved, compared)).toEqual([]);
   });
 
-  it('asks again for two notes that changed places', () => {
-    const moved = structuredClone(page) as typeof page;
-    const [one, two] = moved.chapters[0].paragraphs;
+  it('asks again for notes and sentences that changed places, also when they begin alike', () => {
+    const alike = structuredClone(page) as typeof page;
+    const [one, two, three] = alike.chapters[0].paragraphs;
+    one.evidence = '<strong>1. Лист короля.</strong> Про гінця: с. 190.';
+    two.evidence = '<strong>2. Лист короля.</strong> Про хана: с. 57.';
+    const answers = [...new Set(readerText(alike).map(({ id }) => id))].map((id) => ({
+      id,
+      ...ok,
+    }));
+    const both = check(check(undefined, sol, { page: alike, answers }), neon, {
+      page: alike,
+      answers,
+    });
+    expect(problems('bio/x', alike, both)).toEqual([]);
     [one.evidence, two.evidence] = [two.evidence, one.evidence];
-    expect(problems('bio/x', moved, compared).join()).toContain('2 sentence(s)');
+    expect(problems('bio/x', alike, both).join()).toContain('Про хана');
+    [one.evidence, two.evidence] = [two.evidence, one.evidence];
+    [two.text, three.text] = [three.text, two.text];
+    expect(problems('bio/x', alike, both).join()).toContain('Хан чекав');
+  });
+
+  it('takes the answer for a sentence that moved', () => {
+    const moved = changed('Поводи ↗', 'Мапа ↗');
+    const { id } = readerText(moved).find(({ text }) => text === 'Мапа')!;
+    expect(order('bio/x', moved, compared, 'RULES').match(/^- \[/gm)).toHaveLength(1);
+    const again = check(compared, sol, { page: moved, answers: [{ ...ok, id }] });
+    expect(problems('bio/x', moved, again)).toEqual([]);
   });
 
   it('does not count readings of two different texts as two readings of the page', () => {
@@ -147,8 +177,10 @@ describe('the record', () => {
 
   it('knows one model by all its names, and the time of publication in any zone', () => {
     expect(['Claude Opus 5.6', 'claude-opus-5-6'].map(modelName)).toEqual([opus, opus]);
-    expect(['Gemini 4 Neon', 'gemini-4-neon-high'].map(modelName)).toEqual([neon, neon]);
-    expect(() => modelName('Opus')).toThrow('Name the model');
+    const names = ['Gemini 4 Neon', 'gemini-4-neon-high', 'gemini-4-neon-high-b'];
+    expect(names.map(modelName)).toEqual([neon, neon, neon]);
+    expect(() => modelName('Opus')).toThrow('Unknown model');
+    expect(() => modelName('gemini-4-neon-b')).toThrow('Unknown model');
     const once = check(undefined, sol);
     const at = (published: string) =>
       problems('bio/x', { ...page, whats_new: { published } }, once).length;
@@ -191,10 +223,15 @@ describe('the record', () => {
 
   it('refuses an answer from the writer, without the words of the source, or for another text', () => {
     expect(() => check(undefined, opus)).toThrow('wrote this text');
+    expect(() => check(undefined, '')).toThrow('--checker');
     const { id } = readerText(page)[0];
     const answer = (more: object) => () => check(undefined, sol, { answers: [{ id, ...more }] });
     expect(answer({ verdict: 'ok', source: 'Лист короля' })).toThrow('exact words');
     expect(answer({ ...ok, id: '00000000' })).toThrow('no such sentence');
+    const twice = (verdict: string) => () =>
+      check(undefined, sol, { answers: [...all(), { ...ok, id, verdict, why: 'x' }] });
+    expect(twice('ok')).not.toThrow();
+    expect(twice('wrong')).toThrow('two different answers');
   });
 
   it('orders only the sentences that nobody compared', () => {
