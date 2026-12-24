@@ -1,4 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
+import { axeViolations } from './support/axe';
 import { expect, test } from './support/hardened-browser.mjs';
 
 /**
@@ -49,10 +50,10 @@ for (const surface of SURFACES) {
         await expect(page.locator(surface.ready).first()).toBeVisible();
         await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
 
-        const results = await new AxeBuilder({ page }).analyze();
+        const violations = await axeViolations(page, new AxeBuilder({ page }));
 
-        const failing = results.violations.filter((v) => FAIL_IMPACTS.has(v.impact ?? ''));
-        const advisory = results.violations.filter((v) => !FAIL_IMPACTS.has(v.impact ?? ''));
+        const failing = violations.filter((v) => FAIL_IMPACTS.has(v.impact ?? ''));
+        const advisory = violations.filter((v) => !FAIL_IMPACTS.has(v.impact ?? ''));
         if (advisory.length > 0) {
           console.log(
             `axe advisory (moderate/minor, non-failing): ${advisory
