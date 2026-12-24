@@ -94,6 +94,20 @@ const check = (record: object | undefined, checker: string, more = {}) =>
   addCheck(record, { page, answers: all(), checker, wrote: [opus], date: '2026-12-24', ...more });
 const compared = check(check(undefined, sol), neon);
 
+describe('the text of a page', () => {
+  // A reader that glues two cells together, or loses an address, asks the checker about other words.
+  it('keeps touching elements apart, ends a line at a block and shows outside addresses', () => {
+    const body =
+      '<p><span>Рік</span><b>1240</b> <a href="#p1">тут</a><br>Менше &lt;b&gt; за 5</p>' +
+      '<p><a class="x" href="https://example.org/a?b=1&amp;c=2"><em>Лист</em> короля</a></p>';
+    expect(readerText({ body }).map(({ text }) => text)).toEqual([
+      'Рік 1240 тут',
+      'Менше <b> за 5',
+      'Лист короля ⟨https://example.org/a?b=1&c=2⟩',
+    ]);
+  });
+});
+
 describe('the record', () => {
   it('opens a page that two companies compared, and no other', () => {
     expect(problems('bio/x', page, undefined)).toHaveLength(1);
