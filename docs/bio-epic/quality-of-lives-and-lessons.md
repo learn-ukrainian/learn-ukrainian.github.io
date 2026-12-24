@@ -16,14 +16,14 @@ Each release adds one row. A fault is counted once, even when the page repeats i
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-24 | 6 lives, Sviatoslav to Nestor | GPT-6.2 Sol | 2,999 | 222 | 170 | 5.7 | 2 of 150 |
 | 2026-12-24 | 7 lives, Olha to Roksolana | Gemini 4 Neon | 3,454 | 110 | 105 | 3.0 | 5 of 175 |
-| 2026-12-24 | 10 history lessons | Gemini 4 Neon | 2,764 | 117 | 115 | 4.2 | 1 of 248 |
+| 2026-12-24 | 10 history lessons | Gemini 4 Neon | 2,764 | 116 | 114 | 4.1 | 1 of 248 |
 | 2026-12-24 | 8 first lives, Danylo to Amelina | Gemini 4 Neon | 3,408 | 36 | 22 opened, all held | at most 1.1 | not sampled |
 | 2026-12-24 | 4 lives of the first Cossack age | Gemini 4 Neon | 1,964 | 76 | 74 | 3.8 | not sampled |
 
 **Named** is the checker's list. **Held** means that whoever corrected the page opened the source and
 agreed. These faults are corrected, except in the eight first lives: those are accepted texts, so their
-faults went to the CTO as a list. The last row takes its faults from `#14414`. Of the 449 faults
-named in the first three rows, 246 said more than the source, 102 were wrong and 101 were wrong references.
+faults went to the CTO as a list. The last row takes its faults from `#14414`. Of the 448 faults
+named in the first three rows, 246 said more than the source, 102 were wrong and 100 were wrong references.
 
 ## What each step catches
 
@@ -31,7 +31,7 @@ named in the first three rows, 246 said more than the source, 102 were wrong and
 | --- | --- |
 | Review of the finished page | Six pages we followed closely all passed it, after remarks mostly on language and order. The check of every statement then named 4 to 39 more faults on each. |
 | Every statement against its source, one model | Finds about 3 of 4 faults (Neon) or 4 of 5 (Sol). |
-| Opening the source for every finding | Threw out 52 of Sol's 222 findings and 7 of Neon's 227. Without it we would have "corrected" true sentences. |
+| Opening the source for every finding | Threw out 52 of Sol's 222 findings and 7 of Neon's 226. Without it we would have "corrected" true sentences. |
 | Both models on the same sentences | Of the 8 faults left, Sol found 7 and Neon 2; one was found by both. |
 
 **Which checker, then? Both.** Sol sees more, above all where a page says more than its source, but about
