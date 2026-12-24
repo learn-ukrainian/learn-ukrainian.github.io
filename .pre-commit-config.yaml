@@ -323,6 +323,28 @@ repos:
         pass_filenames: true
         stages: [pre-commit]
 
+      # Same two checks as scripts/ci/checks.sh (#14256). Staged Python is checked;
+      # staging only the baseline rechecks the whole tree.
+      - id: bug-rule-ratchet
+        name: bug-oriented lint rules (no new sites)
+        entry: bash scripts/pre_commit/project_python.sh -P scripts/audit/bug_rule_ratchet.py
+        language: system
+        require_serial: true
+        files: ^(?:scripts|tests|agents_extensions)/.*\.py$|^scripts/audit/bug_rule_baseline\.json$
+        stages: [pre-commit]
+
+      # Without root `npm ci` there is no ESLint; the Checks job still runs it.
+      - id: eslint-bug-rules
+        name: unused JS/TS code
+        entry: >-
+          bash -c '[ -x node_modules/.bin/eslint ] || exit 0;
+          node_modules/.bin/eslint -c scripts/ci/eslint-bug-rules.mjs --no-warn-ignored
+          --suppressions-location scripts/ci/eslint-suppressions.json "$@"' --
+        language: system
+        require_serial: true
+        files: ^(?:site|packages|scripts|pocketbase|tests)/.*\.(?:[cm]?js|tsx?)$
+        stages: [pre-commit]
+
       # Same boundary as the Checks job (#12660). Staged scripts Python is
       # checked; staging only the baseline or the boundary file rechecks scripts/.
       - id: boundary-ratchet
