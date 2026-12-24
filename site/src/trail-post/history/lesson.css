@@ -343,6 +343,12 @@
   & .l-square {
     border-radius: 0.15rem;
   }
+  & .l-mark:empty {
+    left: 0.95rem;
+    top: 1.2rem;
+    min-width: 0.8rem;
+    height: 0.8rem;
+  }
 
   /* Dates, words, questions */
   & .l-dates {

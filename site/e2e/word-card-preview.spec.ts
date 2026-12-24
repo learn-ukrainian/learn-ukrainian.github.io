@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os';
 import snapshot from '../tests/fixtures/word-card-preview/current';
 import { revisionCases, relationCases, record } from '../tests/fixtures/word-card-preview/inputs';
 import { buildPreview, releaseControls, candidateId, certifiedId, pins, fidelityControls, fidelityRefusals, semanticCases, semanticControls, noticeCases, noticeControls } from '../tests/fixtures/word-card-preview/release-controls';
+import { buildPreviews, type SharedControl } from './support/word-card-builds';
 import { expectCurrentAtlasArticle, foldUkrainian, inspectCurrentAtlasArticle, inspectHeteronymTab } from '../tests/helpers/c37-search-proof';
 
 // Historical controls require an explicit test build; public builds omit this flag.
@@ -37,7 +38,13 @@ async function withScratch(prefix: string, logs: string, use: (scratch: string) 
   }
 }
 
-const test = base.extend<{ fidelityScratch: string }, { releaseScratch: string }>({
+const named = (prefix: string, controls: Record<string, SharedControl>) =>
+  Object.fromEntries(Object.entries(controls).map(([name, control]) => [`${prefix}-${name}`, control]));
+
+/** Every variant of the fidelity group from one build, each under its own folder. */
+type Variants = { root: string; origin: string; controls: Record<string, SharedControl> };
+
+const test = base.extend<{ fidelityScratch: string }, { releaseScratch: string; variants: Variants }>({
   fidelityScratch: async ({ page }, use, info) => {
     void page;
     await withScratch('fidelity-browser-', info.outputPath('build-logs'), use);
@@ -46,6 +53,22 @@ const test = base.extend<{ fidelityScratch: string }, { releaseScratch: string }
     void browser;
     await withScratch('release-browser-', join(info.project.outputDir, `release-build-logs-${info.workerIndex}`), use);
   }, { scope: 'worker' }],
+  variants: [async ({ browser }, use, info) => {
+    void browser;
+    await withScratch('variants-browser-', join(info.project.outputDir, `variant-build-logs-${info.workerIndex}`), async scratch => {
+      const empty = noticeControls(join(scratch, 'empty'), true);
+      const controls = { ...named('semantic', semanticControls(join(scratch, 'semantic'))), ...named('fidelity', fidelityControls(join(scratch, 'fidelity'))),
+        ...named('notice', noticeControls(join(scratch, 'notices'))), ...named('empty', empty),
+        ...named('disabled', Object.fromEntries(Object.entries(empty).map(([name, control]) => [name, { ...control, enabled: false }]))) };
+      const root = buildPreviews(join(scratch, 'variants'), controls);
+      const server = await serve(root);
+      try {
+        const address = server.address();
+        if (!address || typeof address === 'string') throw Error('No local port');
+        await use({ root, origin: `http://127.0.0.1:${address.port}`, controls });
+      } finally { await closePreview(server); }
+    });
+  }, { scope: 'worker', timeout: 150_000 }],
 });
 
 // Actual-release proof is an explicit local configuration; CI controls remain offline.
@@ -421,11 +444,16 @@ test('public configuration refuses synthetic, missing, tampered and malformed in
     bytes: 'Dataset integrity mismatch', tamper: 'Manifest pin mismatch', status: 'Unknown card status', citation: 'Missing or malformed field citation' };
   process.env.PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS = '';
   try {
-    for (const [name, reason] of Object.entries(reasons)) {
+    const { base, ...others } = Object.fromEntries(Object.keys(reasons).map(name => {
       const config = controls[name];
       if (!config?.pin) throw Error('Missing public refusal control');
       const pin = name === 'base' ? config.pin : JSON.stringify({ ...JSON.parse(config.pin), provenance: 'producer-declared' });
-      const output = buildPreview(join(scratch, `public-${name}`), { ...config, pin });
+      return [name, { ...config, pin }];
+    }));
+    // The real route renders `base`, so the build proof also rejects a preview page in the sitemap.
+    const refusals = buildPreviews(join(scratch, 'public'), others, base);
+    for (const [name, reason] of Object.entries(reasons)) {
+      const output = name === 'base' ? refusals : join(refusals, name);
       const html = readFileSync(join(output, 'lexicon-v2/release/index.html'), 'utf8');
       expect(html.replaceAll('<!-- -->', '')).toContain(`Unavailable: ${reason}`);
       expect(html).not.toContain('data-release-card=');
@@ -849,6 +877,22 @@ async function readability(page: import('@playwright/test').Page, origin: string
   return results;
 }
 
+// Missing files get a 404 with a body, as GitHub Pages sends: installed Chrome turns an
+// empty error response into a navigation error (net::ERR_HTTP_RESPONSE_CODE_FAILURE).
+async function serve(root: string): Promise<Server> {
+  const rootDir = resolve(root);
+  const rootPrefix = rootDir.endsWith(sep) ? rootDir : rootDir + sep;
+  const server = createServer((req, res) => {
+    const path = new URL(req.url || '/', 'http://localhost').pathname;
+    const file = resolve(rootDir, '.' + (path.endsWith('/') ? path + 'index.html' : path));
+    if (!file.startsWith(rootPrefix) || !existsSync(file)) { res.writeHead(404).end('Absent'); return; }
+    res.setHeader('Content-Type', file.endsWith('.css') ? 'text/css' : file.endsWith('.js') ? 'text/javascript' : 'text/html');
+    res.end(readFileSync(file));
+  });
+  await new Promise<void>((done, reject) => server.once('error', reject).listen(0, '127.0.0.1', done));
+  return server;
+}
+
 function closePreview(server: Server): Promise<void> {
   return new Promise((done, reject) => {
     server.close(error => error ? reject(error) : done());
@@ -945,21 +989,6 @@ for (const prefix of ['', 'compare/']) for (const c of revisionCases()) test(`${
 
 test.describe('source fidelity refusals', () => {
   test.describe.configure({ timeout: 150_000 });
-  // Missing files get a 404 with a body, as GitHub Pages sends: installed Chrome turns an
-  // empty error response into a navigation error (net::ERR_HTTP_RESPONSE_CODE_FAILURE).
-  async function serve(root: string): Promise<Server> {
-    const rootDir = resolve(root);
-    const rootPrefix = rootDir.endsWith(sep) ? rootDir : rootDir + sep;
-    const server = createServer((req, res) => {
-      const path = new URL(req.url || '/', 'http://localhost').pathname;
-      const file = resolve(rootDir, '.' + (path.endsWith('/') ? path + 'index.html' : path));
-      if (!file.startsWith(rootPrefix) || !existsSync(file)) { res.writeHead(404).end('Absent'); return; }
-      res.setHeader('Content-Type', file.endsWith('.css') ? 'text/css' : file.endsWith('.js') ? 'text/javascript' : 'text/html');
-      res.end(readFileSync(file));
-    });
-    await new Promise<void>((done, reject) => server.once('error', reject).listen(0, '127.0.0.1', done));
-    return server;
-  }
   test('closes preview server with a pending browser preconnection', async ({ fidelityScratch: scratch }) => {
     const server = await serve(scratch);
     const address = server.address();
@@ -977,131 +1006,105 @@ test.describe('source fidelity refusals', () => {
       if (server.listening) await closePreview(server);
     }
   });
-  for (const encoding of ['json', 'jsonl']) for (const c of semanticCases) test(`semantic ${encoding}-${c.name}`, async ({ page, fidelityScratch: scratch }, info) => {
-    const controls = semanticControls(join(scratch, 'semantic'));
+  for (const encoding of ['json', 'jsonl']) for (const c of semanticCases) test(`semantic ${encoding}-${c.name}`, async ({ page, variants }, info) => {
     const name = `${encoding}-${c.name}`;
-    const config = controls[name];
-    if (!config) throw Error('Missing semantic control');
-    const server = await serve(buildPreview(join(scratch, name), config));
-    try {
-      const address = server.address();
-      if (!address || typeof address === 'string') throw Error('No local port');
-      const origin = `http://127.0.0.1:${address.port}`;
-      for (const prefix of ['', 'compare/']) {
-        await page.goto(`${origin}/lexicon-v2/${prefix}release/${candidateId}/`);
-        await info.attach(`${name}-${prefix ? 'compare' : 'word'}-observed`, { body: await page.content(), contentType: 'text/html' });
-        if (c.expected === 'refuse') {
-          await expect(page.locator('[data-release-card]')).toHaveCount(0);
-          await page.goto(`${origin}/lexicon-v2/${prefix}release/`);
-          await expect(page.getByRole('status')).toHaveText('Unavailable: Unsupported release value');
-          await expect(page.locator('[data-raw-value], [data-report-action]')).toHaveCount(0);
-        } else {
-          await expect(page.locator('[data-release-card]')).toHaveAttribute('data-release-card', candidateId);
-          const audit = page.locator(`details[data-card-audit="${candidateId}"]`);
-          await expect(audit).not.toHaveAttribute('open', '');
-          await audit.locator(':scope > summary').click();
-          const raw = c.target.includes('value') ? page.locator('[data-raw-value]').nth(1) :
-            page.getByRole('region', { name: 'Known gaps' }).locator('pre').first();
-          expect(await raw.textContent()).toBe(c.displayed);
-        }
-      }
-    } finally { await closePreview(server); }
-  });
-  for (const empty of [false, true]) for (const encoding of ['json', 'jsonl']) for (const [name, reason] of noticeCases) test(`${encoding} withdrawal notice ${name}${empty ? ' zero rows' : ''}`, async ({ page, fidelityScratch: scratch }, info) => {
-    const config = noticeControls(join(scratch, 'notices'), empty)[`${encoding}-notice-${name}`];
-    if (!config?.artifactPath) throw Error('Missing notice control');
-    const root = buildPreview(join(scratch, 'preview'), config);
-    const server = await serve(root);
-    try {
-      const address = server.address();
-      if (!address || typeof address === 'string') throw Error('No local port');
-      for (const prefix of ['', 'compare/']) {
-        const origin = `http://127.0.0.1:${address.port}/lexicon-v2/${prefix}release/`;
-        if (reason) {
-          await page.goto(origin + certifiedId + '/');
-          await expect(page.locator('[data-release-card]')).toHaveCount(0);
-          await page.goto(origin);
-          await expect(page.getByRole('status')).toHaveText(`Unavailable: ${reason}`);
-          await expect(page.locator('[data-release-summary], [aria-label="Withdrawal notice"], [data-raw-value], [data-report-action]')).toHaveCount(0);
-        } else for (const id of empty ? [''] : [certifiedId, candidateId]) {
-          expect((await page.goto(origin + (id ? id + '/' : '')))?.status()).toBe(200);
-          if (empty) {
-            await expect(page.locator('[data-release-count]')).toHaveText('0 cards');
-            await expect(page.locator('[data-release-card], [data-release-status], [data-card-version], [data-raw-value], [data-report-action]')).toHaveCount(0);
-            expect(existsSync(join(root, 'lexicon-v2', prefix, 'release', certifiedId))).toBe(false);
-            expect(existsSync(join(root, 'lexicon-v2', prefix, 'release', candidateId))).toBe(false);
-            await expect(page.locator('[data-input-hash]')).toHaveText(JSON.parse(config.pin || '{}').dataset_sha256);
-            await expect(page.locator('[data-release-version]')).toHaveText(`Release ${JSON.parse(config.pin || '{}').release_version}`);
-          }
-          await info.attach(`${prefix ? 'compare' : 'word'}-${id}`, { body: await page.content(), contentType: 'text/html' });
-          const warning = page.locator('[data-withdrawal-warning]');
-          const notice = page.getByRole('region', { name: 'Withdrawal notice', exact: true });
-          await expect(page.locator('pre:visible')).toHaveCount(0);
-          if (name === 'absent') {
-            await expect(warning).toHaveCount(0);
-            await expect(notice).toHaveCount(0);
-          } else {
-            await expect(warning).toBeVisible();
-            const auditSummary = page.locator('details[data-card-audit] > summary, details[data-release-audit] > summary').first();
-            await auditSummary.click();
-            await expect(notice).toBeVisible();
-            const expected = JSON.parse(readFileSync(join(config.artifactPath, 'withdrawal-notice.json'), 'utf8'));
-            expect(await notice.locator('pre').textContent()).toBe(JSON.stringify(expected, null, 2));
-            expect(await page.evaluate(() => Object.hasOwn(globalThis, 'noticeInjected'))).toBe(false);
-          }
-        }
-      }
-    } finally { await closePreview(server); }
-  });
-  for (const encoding of ['json', 'jsonl']) test(`${encoding} zero rows notice stays flag gated`, async ({ fidelityScratch: scratch }) => {
-    const config = noticeControls(join(scratch, 'notices'), true)[`${encoding}-notice-valid`];
-    if (!config) throw Error('Missing notice control');
-    const root = buildPreview(join(scratch, 'disabled'), { ...config, enabled: false });
-    expect(existsSync(join(root, 'lexicon-v2'))).toBe(false);
-  });
-  for (const [name, reason] of fidelityRefusals) test(`refuses ${name}`, async ({ page, fidelityScratch: scratch }, info) => {
-    const controls = fidelityControls(join(scratch, 'inputs'));
-    const config = controls[name];
-    if (!config) throw Error('Missing fidelity control');
-    const root = buildPreview(join(scratch, name), config);
-    const server = await serve(root);
-    try {
-      const address = server.address();
-      if (!address || typeof address === 'string') throw Error('No local port');
-      const origin = `http://127.0.0.1:${address.port}`;
-      // Capture the defect before asserting refusal, so failing reproductions retain actual DOM evidence.
-      await page.goto(`${origin}/lexicon-v2/release/${candidateId}/`);
-      await info.attach(`${name}-observed`, { body: await page.content(), contentType: 'text/html' });
-      await info.attach(`${name}-page`, { body: await page.screenshot(), contentType: 'image/png' });
-      expect(await page.locator('[data-release-card]').count()).toBe(0);
-      for (const prefix of ['', 'compare/']) {
+    if (!variants.controls[`semantic-${name}`]) throw Error('Missing semantic control');
+    const origin = `${variants.origin}/semantic-${name}`;
+    for (const prefix of ['', 'compare/']) {
+      await page.goto(`${origin}/lexicon-v2/${prefix}release/${candidateId}/`);
+      await info.attach(`${name}-${prefix ? 'compare' : 'word'}-observed`, { body: await page.content(), contentType: 'text/html' });
+      if (c.expected === 'refuse') {
+        await expect(page.locator('[data-release-card]')).toHaveCount(0);
         await page.goto(`${origin}/lexicon-v2/${prefix}release/`);
-        await expect(page.getByRole('status')).toHaveText(`Unavailable: ${reason}`);
-        await expect(page.locator('[data-release-card], [data-raw-value], [data-report-action]')).toHaveCount(0);
-        await info.attach(`${name}-${prefix ? 'compare' : 'word'}-refusal`, { body: await page.screenshot(), contentType: 'image/png' });
+        await expect(page.getByRole('status')).toHaveText('Unavailable: Unsupported release value');
+        await expect(page.locator('[data-raw-value], [data-report-action]')).toHaveCount(0);
+      } else {
+        await expect(page.locator('[data-release-card]')).toHaveAttribute('data-release-card', candidateId);
+        const audit = page.locator(`details[data-card-audit="${candidateId}"]`);
+        await expect(audit).not.toHaveAttribute('open', '');
+        await audit.locator(':scope > summary').click();
+        const raw = c.target.includes('value') ? page.locator('[data-raw-value]').nth(1) :
+          page.getByRole('region', { name: 'Known gaps' }).locator('pre').first();
+        expect(await raw.textContent()).toBe(c.displayed);
       }
-    } finally { await closePreview(server); }
+    }
   });
-  test('retains faithful values and safe citation metadata', async ({ page, fidelityScratch: scratch }) => {
-    const controls = fidelityControls(join(scratch, 'inputs'));
-    const config = controls.faithful;
-    if (!config) throw Error('Missing faithful control');
-    const server = await serve(buildPreview(join(scratch, 'faithful'), config));
-    try {
-      const address = server.address();
-      if (!address || typeof address === 'string') throw Error('No local port');
-      for (const prefix of ['', 'compare/']) {
-        await page.goto(`http://127.0.0.1:${address.port}/lexicon-v2/${prefix}release/${candidateId}/`);
-        await expect(page.locator('[data-release-status]')).toHaveText('CANDIDATE');
-        await page.locator(`details[data-card-audit="${candidateId}"] > summary`).click();
-        const raw = await page.locator('[data-raw-value]').nth(1).textContent();
-        expect(JSON.parse(raw || '')).toEqual({ nested: [null, true, false, 0, 9007199254740991, -9007199254740991, 1.25, 'A😀𐐀B', ' A\r\nB '] });
-        const gaps = await page.getByRole('region', { name: 'Known gaps' }).locator('pre').allTextContents();
-        expect(gaps.map(text => JSON.parse(text))).toEqual([{ nested: ['😀', 9007199254740991] }]);
-        const citation = JSON.parse(await page.locator('[data-release-citation]').nth(1).textContent() || '');
-        expect(citation.licence.extra).toEqual({ nested: ['𐐀', -9007199254740991, null] });
+  for (const empty of [false, true]) for (const encoding of ['json', 'jsonl']) for (const [name, reason] of noticeCases) test(`${encoding} withdrawal notice ${name}${empty ? ' zero rows' : ''}`, async ({ page, variants }, info) => {
+    const control = `${empty ? 'empty' : 'notice'}-${encoding}-notice-${name}`;
+    const config = variants.controls[control];
+    if (!config?.artifactPath) throw Error('Missing notice control');
+    const root = join(variants.root, control);
+    for (const prefix of ['', 'compare/']) {
+      const origin = `${variants.origin}/${control}/lexicon-v2/${prefix}release/`;
+      if (reason) {
+        await page.goto(origin + certifiedId + '/');
+        await expect(page.locator('[data-release-card]')).toHaveCount(0);
+        await page.goto(origin);
+        await expect(page.getByRole('status')).toHaveText(`Unavailable: ${reason}`);
+        await expect(page.locator('[data-release-summary], [aria-label="Withdrawal notice"], [data-raw-value], [data-report-action]')).toHaveCount(0);
+      } else for (const id of empty ? [''] : [certifiedId, candidateId]) {
+        expect((await page.goto(origin + (id ? id + '/' : '')))?.status()).toBe(200);
+        if (empty) {
+          await expect(page.locator('[data-release-count]')).toHaveText('0 cards');
+          await expect(page.locator('[data-release-card], [data-release-status], [data-card-version], [data-raw-value], [data-report-action]')).toHaveCount(0);
+          expect(existsSync(join(root, 'lexicon-v2', prefix, 'release', certifiedId))).toBe(false);
+          expect(existsSync(join(root, 'lexicon-v2', prefix, 'release', candidateId))).toBe(false);
+          await expect(page.locator('[data-input-hash]')).toHaveText(JSON.parse(config.pin || '{}').dataset_sha256);
+          await expect(page.locator('[data-release-version]')).toHaveText(`Release ${JSON.parse(config.pin || '{}').release_version}`);
+        }
+        await info.attach(`${prefix ? 'compare' : 'word'}-${id}`, { body: await page.content(), contentType: 'text/html' });
+        const warning = page.locator('[data-withdrawal-warning]');
+        const notice = page.getByRole('region', { name: 'Withdrawal notice', exact: true });
+        await expect(page.locator('pre:visible')).toHaveCount(0);
+        if (name === 'absent') {
+          await expect(warning).toHaveCount(0);
+          await expect(notice).toHaveCount(0);
+        } else {
+          await expect(warning).toBeVisible();
+          const auditSummary = page.locator('details[data-card-audit] > summary, details[data-release-audit] > summary').first();
+          await auditSummary.click();
+          await expect(notice).toBeVisible();
+          const expected = JSON.parse(readFileSync(join(config.artifactPath, 'withdrawal-notice.json'), 'utf8'));
+          expect(await notice.locator('pre').textContent()).toBe(JSON.stringify(expected, null, 2));
+          expect(await page.evaluate(() => Object.hasOwn(globalThis, 'noticeInjected'))).toBe(false);
+        }
       }
-    } finally { await closePreview(server); }
+    }
+  });
+  for (const encoding of ['json', 'jsonl']) test(`${encoding} zero rows notice stays flag gated`, async ({ variants }) => {
+    // The same notice with the flag on has a page, so the missing folder is the work of the flag.
+    expect(variants.controls[`disabled-${encoding}-notice-valid`]?.enabled).toBe(false);
+    expect(existsSync(join(variants.root, `empty-${encoding}-notice-valid`, 'lexicon-v2/release/index.html'))).toBe(true);
+    expect(existsSync(join(variants.root, `disabled-${encoding}-notice-valid`))).toBe(false);
+  });
+  for (const [name, reason] of fidelityRefusals) test(`refuses ${name}`, async ({ page, variants }, info) => {
+    if (!variants.controls[`fidelity-${name}`]) throw Error('Missing fidelity control');
+    const origin = `${variants.origin}/fidelity-${name}`;
+    // Capture the defect before asserting refusal, so failing reproductions retain actual DOM evidence.
+    await page.goto(`${origin}/lexicon-v2/release/${candidateId}/`);
+    await info.attach(`${name}-observed`, { body: await page.content(), contentType: 'text/html' });
+    await info.attach(`${name}-page`, { body: await page.screenshot(), contentType: 'image/png' });
+    expect(await page.locator('[data-release-card]').count()).toBe(0);
+    for (const prefix of ['', 'compare/']) {
+      await page.goto(`${origin}/lexicon-v2/${prefix}release/`);
+      await expect(page.getByRole('status')).toHaveText(`Unavailable: ${reason}`);
+      await expect(page.locator('[data-release-card], [data-raw-value], [data-report-action]')).toHaveCount(0);
+      await info.attach(`${name}-${prefix ? 'compare' : 'word'}-refusal`, { body: await page.screenshot(), contentType: 'image/png' });
+    }
+  });
+  test('retains faithful values and safe citation metadata', async ({ page, variants }) => {
+    if (!variants.controls['fidelity-faithful']) throw Error('Missing faithful control');
+    for (const prefix of ['', 'compare/']) {
+      await page.goto(`${variants.origin}/fidelity-faithful/lexicon-v2/${prefix}release/${candidateId}/`);
+      await expect(page.locator('[data-release-status]')).toHaveText('CANDIDATE');
+      await page.locator(`details[data-card-audit="${candidateId}"] > summary`).click();
+      const raw = await page.locator('[data-raw-value]').nth(1).textContent();
+      expect(JSON.parse(raw || '')).toEqual({ nested: [null, true, false, 0, 9007199254740991, -9007199254740991, 1.25, 'A😀𐐀B', ' A\r\nB '] });
+      const gaps = await page.getByRole('region', { name: 'Known gaps' }).locator('pre').allTextContents();
+      expect(gaps.map(text => JSON.parse(text))).toEqual([{ nested: ['😀', 9007199254740991] }]);
+      const citation = JSON.parse(await page.locator('[data-release-citation]').nth(1).textContent() || '');
+      expect(citation.licence.extra).toEqual({ nested: ['𐐀', -9007199254740991, null] });
+    }
   });
 });
 
@@ -1128,11 +1131,16 @@ test.describe('release controls R01-R16 and R10b', () => {
   let origin: string;
   test.beforeAll(async ({ releaseScratch: scratch }) => {
     const controls = releaseControls(join(scratch, 'inputs'));
-    for (const name of ['base', 'json', 'replacement', 'absent', 'malformed', 'missing', 'bytes', 'tamper', 'status', 'citation', 'required', 'off']) {
+    const shared = ['base', 'json', 'replacement', 'absent', 'malformed', 'missing', 'bytes', 'tamper', 'status', 'citation', 'required'];
+    // R15 reads an example card next to the release, so the base control also renders the examples.
+    const built = buildPreviews(join(scratch, 'controls'), Object.fromEntries(shared.map(name => {
       const config = controls[name];
       if (!config) throw Error('Missing control');
-      outputs[name] = buildPreview(join(scratch, name), config);
-    }
+      return [name, { ...config, examples: name === 'base' }];
+    })));
+    for (const name of shared) outputs[name] = join(built, name);
+    if (!controls.off) throw Error('Missing control');
+    outputs.off = buildPreview(join(scratch, 'off'), controls.off);
     server = createServer((req, res) => {
       const url = new URL(req.url || '/', 'http://localhost');
       const parts = url.pathname.split('/');
@@ -1140,8 +1148,10 @@ test.describe('release controls R01-R16 and R10b', () => {
       const root = outputs[name || ''];
       const path = parts[1] === '__control__' ? '/' + parts.slice(3).join('/') : url.pathname;
       if (!root) { res.writeHead(404).end('Absent'); return; }
-      const file = resolve(root, '.' + (path.endsWith('/') ? path + 'index.html' : path));
-      if (!file.startsWith(root + sep) || !existsSync(file)) { res.writeHead(404).end('Absent'); return; }
+      // The controls of the shared build have their styles and scripts in one folder.
+      const base = path.startsWith('/_astro/') && name !== 'off' ? built : root;
+      const file = resolve(base, '.' + (path.endsWith('/') ? path + 'index.html' : path));
+      if (!file.startsWith(base + sep) || !existsSync(file)) { res.writeHead(404).end('Absent'); return; }
       res.setHeader('Content-Type', file.endsWith('.css') ? 'text/css' : file.endsWith('.js') ? 'text/javascript' : 'text/html');
       res.end(readFileSync(file));
     });

@@ -19,7 +19,8 @@ Run these from `site/`.
      --slug <slug> --year=1054 --era ochre
    ```
 
-   Write a year before our era as `--year=-3900`. If the page has no opening picture, name one from the lesson with `--cover <file>`.
+   Write a year before our era as `--year=-3800`. If the page has no opening picture, name one from the lesson with `--cover <file>`. Then add its credit to
+   `cover.caption` in `lesson.json`, in the words of the note under that picture.
 
    For the lists of the section, add `when`, the time alone (`"1240"`), and `place`, the main places
    (`["Київ"]`), to `lesson.json`.
@@ -27,15 +28,18 @@ Run these from `site/`.
 3. The import stops, and says where, when a word, stress mark, link or picture would change, when
    the page has a part it does not know, or when a link leads nowhere. Extend `convert.ts` for a
    new part. Never edit the text to make it pass.
-4. The import may end with a list of sentences that the old page kept only in its script. They are
-   not on the site. Show the list to the author.
+4. The import also stops when the script of the page holds words that would be lost. Home towns and
+   the name of a moving map come along (`writeOut` in `convert.ts`); extend it for anything new.
 5. Look at the hidden page. The test build shows it at `/hist/`:
 
    ```bash
    node src/trail-post/history/build-fixture.ts   # prints the folder of the built site
    ```
 
-6. Land `lesson.json`, the pictures and the approved `render/draft.html` together.
+6. Land `lesson.json`, the pictures and the approved `render/draft.html` together. The tests compare
+   the two again on every run, compare the text of the page in reading order, and run the text
+   checks of the biographies: straight quotes, mixed scripts, words without stress, Wikipedia as a
+   source, pictures without a credit.
 
 A lesson starts with `"published": false`. It is then on no page, in no list and in no search. To
 publish it, on the order of the editor in charge, set `published` to `true` and add `whats_new`.
@@ -46,6 +50,9 @@ Until the first lesson is published, `/hist/` is the old page of the history tra
 (`src/content/docs/hist/index.mdx`). The first published lesson takes the address. The same change
 removes the old page, adds `hist` to `dedicated` in `src/pages/[...slug].astro`, and sends every
 old address below `/hist/` to `/hist/`.
+
+`letters.woff2` is the font that the approved page carries for old letters. In Saint Sophia it is a
+small part of FreeSerif, free software under GPL 3 with the exception for embedding in documents.
 
 ## Shape of `lesson.json`
 

@@ -122,6 +122,7 @@ def run(
     change: Callable[[dict], object] = lambda _: None,
     table: list[dict] = TABLE,
     row: dict = ROW,
+    whole: bool = False,
 ) -> tuple[int, str]:
     (tmp_path / "data/lesson-01").mkdir(parents=True)
     (tmp_path / "dist/preview" / folder).mkdir(parents=True)
@@ -135,7 +136,8 @@ def run(
         (tmp_path / "lesson-01/receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     course = SimpleNamespace(table={"lessons.tsv": [row], "words.tsv": table}.__getitem__, LETTERS=["маотук"])
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
-    with patch.object(check, "tables", lambda: course):
+    elsewhere = {} if whole else {"sound_faults": lambda *_: [], "link_faults": lambda *_: []}  # they have own tests
+    with patch.multiple(check, tables=lambda: course, **elsewhere):
         code = check.main(places)
     return code, capsys.readouterr().out
 
@@ -340,6 +342,14 @@ def test_a_missing_build_or_lesson_is_an_error(tmp_path: Path) -> None:
     assert check.main(["--dist", str(tmp_path)]) == 2
     (tmp_path / "index.html").write_text("", encoding="utf-8")
     assert check.main(["7", "--dist", str(tmp_path), "--data", str(tmp_path)]) == 2
+
+
+def test_the_command_checks_sound_and_links(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Defect class: the checks of sound and links exist, but the command does not use them."""
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS), whole=True)
+    assert code == 1
+    assert f"{SOUND}: the file is not on the site" in out
+    assert "nobody has opened https://www.youtube.com/watch?v=hvB3VpcR3ZE" in out
 
 
 def fact(word: str, **values: object) -> Callable[[dict], object]:

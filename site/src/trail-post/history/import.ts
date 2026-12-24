@@ -8,7 +8,7 @@ import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { z } from 'astro/zod';
-import { convertPage, fontOf, parsePage } from './convert.ts';
+import { convertPage, fontOf } from './convert.ts';
 import { lessonSchema, picturesOf, validateLesson, type LessonData } from './lesson.ts';
 import { compareWithApproved, differs } from './proof.ts';
 
@@ -101,13 +101,4 @@ for (const name of new Set(picturesOf(lesson).map((p) => p.file))) {
 mkdirSync(target, { recursive: true });
 for (const [path, data] of files) writeFileSync(path, data);
 console.log('Imported ' + file + '. Words, links and pictures equal the approved page.');
-
-// Sentences that the old page kept in its script do not come along. Name them.
-const script = Array.from(parsePage(source).querySelectorAll('script'))
-  .map((el) => el.textContent)
-  .join('\n');
-const spoken = [...script.matchAll(/(['"])((?:(?!\1).)*[а-яіїєґ](?:(?!\1).)*)\1/gi)]
-  .map(([, , text]) => text)
-  .filter((text) => text.split(' ').length > 4);
-if (spoken.length) console.log('Only in the script of the old page:\n- ' + spoken.join('\n- '));
 process.exit(0);
