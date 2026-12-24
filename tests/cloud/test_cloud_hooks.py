@@ -1,0 +1,147 @@
+"""The commit checks a cloud session installs (scripts/cloud, docs/runbooks/cloud-agents.md).
+
+Each test installs the real hooks into a disposable clone and commits or pushes through Git. The pre-commit
+configuration of the clone is empty, so what refuses here is the cloud part itself. Defect classes: a secret in a
+commit message or branch name reaches the public remote; a commit made with ``--no-verify`` hides one; a setup
+that stopped half-way leaves commits unchecked; the installer replaces the stricter hooks of our own hosts.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from tests.githooks import BINDING_ASSERTED
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+HOOKS = ("pre-commit", "commit-msg", "pre-push")
+TRAILER = "\n\nX-Agent: claude/cloud-test\n"
+# Built here, so this file holds no token itself.
+TOKEN = "ghp_" + "q7Z" * 12
+
+
+def _run(argv: list[str], cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True, timeout=100)
+
+
+class Clone:
+    """A disposable clone with a public remote, as a cloud session has it."""
+
+    def __init__(self, base: Path) -> None:
+        self.path = base / "clone"
+        self.remote = base / "remote.git"
+        home = base / "home"
+        home.mkdir()
+        hidden = {"LU_HOST_CONTEXT", "LEARN_UKRAINIAN_DISPATCH_TASK_ID", *BINDING_ASSERTED}
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") and k not in hidden}
+        # Neither the Git wrapper of a dispatched worker nor its identity belongs to a cloud session.
+        self.env.update(HOME=str(home), PATH="/usr/bin:/bin", GIT_CONFIG_NOSYSTEM="1")
+        for part in (".githooks", "scripts/cloud", "scripts/audit", "scripts/pre_commit"):
+            shutil.copytree(REPO_ROOT / part, self.path / part, ignore=shutil.ignore_patterns("__pycache__"))
+        for name in ("uv.lock", "scripts/__init__.py"):
+            shutil.copy2(REPO_ROOT / name, self.path / name)
+        (self.path / ".pre-commit-config.yaml").write_text("repos: []\n", encoding="utf-8")
+        (self.path / ".gitignore").write_text(".venv\n__pycache__\n", encoding="utf-8")
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "cloud@example.invalid")
+        self.git("config", "user.name", "Cloud")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "base" + TRAILER)
+        self.git("clone", "-q", "--bare", ".", str(self.remote))
+        self.git("remote", "add", "origin", str(self.remote))
+        self.git("fetch", "-q", "origin")
+
+    def git(self, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        result = _run(["git", *args], self.path, self.env)
+        assert not check or result.returncode == 0, result.stderr
+        return result
+
+    def install(self) -> subprocess.CompletedProcess[str]:
+        return _run(["bash", "scripts/cloud/install_hooks.sh"], self.path, self.env)
+
+    def provide_python(self) -> None:
+        """What ``setup.sh`` does last: ``.venv`` with the project's interpreter."""
+        python = self.path / ".venv" / "bin" / "python"
+        python.parent.mkdir(parents=True)
+        python.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n', encoding="utf-8")
+        python.chmod(0o755)
+
+    def head(self) -> str:
+        return self.git("rev-parse", "HEAD").stdout.strip()
+
+    def remote_branches(self) -> str:
+        return self.git("ls-remote", "--heads", str(self.remote)).stdout
+
+
+@pytest.fixture
+def clone(tmp_path: Path) -> Clone:
+    clone = Clone(tmp_path)
+    installed = clone.install()
+    assert installed.returncode == 0, installed.stderr
+    clone.provide_python()
+    return clone
+
+
+def test_a_clean_commit_passes_and_a_token_in_the_message_refuses(clone: Clone) -> None:
+    clone.git("commit", "-q", "--allow-empty", "-m", "docs: clean" + TRAILER)
+    before = clone.head()
+
+    refused = clone.git("commit", "-q", "--allow-empty", "-m", f"docs: {TOKEN}" + TRAILER, check=False)
+
+    assert refused.returncode != 0
+    assert clone.head() == before
+    assert "Credential token" in refused.stderr
+    assert TOKEN not in refused.stderr
+
+
+def test_a_push_refuses_a_message_that_skipped_the_commit_check(clone: Clone) -> None:
+    clone.git("commit", "-q", "--allow-empty", "--no-verify", "-m", f"docs: {TOKEN}" + TRAILER)
+    clone.git("commit", "-q", "--allow-empty", "-m", "docs: a clean commit on top" + TRAILER)
+
+    refused = clone.git("push", "-q", "origin", "HEAD:refs/heads/claude/hidden", check=False)
+
+    assert refused.returncode != 0
+    assert "Credential token" in refused.stderr
+    assert "claude/hidden" not in clone.remote_branches()
+
+
+def test_a_push_refuses_a_token_in_the_branch_name(clone: Clone) -> None:
+    refused = clone.git("push", "-q", "origin", f"HEAD:refs/heads/claude/{TOKEN}", check=False)
+
+    assert refused.returncode != 0
+    assert "branch name" in refused.stderr
+    assert TOKEN not in clone.remote_branches()
+
+
+def test_a_setup_that_stopped_before_python_leaves_commits_refused(tmp_path: Path) -> None:
+    clone = Clone(tmp_path)
+    assert clone.install().returncode == 0  # setup.sh then failed: no .venv
+    before = clone.head()
+
+    refused = clone.git("commit", "-q", "--allow-empty", "-m", "docs: unchecked" + TRAILER, check=False)
+
+    assert refused.returncode != 0
+    assert clone.head() == before
+
+
+@pytest.mark.parametrize("kind", ["file", "dangling link"])
+def test_the_installer_leaves_the_hooks_of_our_own_hosts_alone(tmp_path: Path, kind: str) -> None:
+    clone = Clone(tmp_path)
+    foreign = clone.path / ".git" / "hooks" / "pre-push"
+    if kind == "file":
+        foreign.write_text("#!/bin/sh\n# generated by scripts/install_git_hooks.sh\n", encoding="utf-8")
+    else:
+        foreign.symlink_to(tmp_path / "absent")
+
+    refused = clone.install()
+
+    assert refused.returncode == 1
+    assert "REFUSED" in refused.stderr
+    assert foreign.is_symlink() if kind != "file" else "install_git_hooks.sh" in foreign.read_text(encoding="utf-8")
+    assert not (foreign.parent / "pre-commit").exists()
+    assert not (Path(clone.env["HOME"]) / ".lu-cloud").exists()
