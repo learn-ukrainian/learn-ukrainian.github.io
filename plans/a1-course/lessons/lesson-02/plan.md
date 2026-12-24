@@ -30,7 +30,7 @@ The evening comes back whole in “The whole evening”, 22 words without a new 
 
 | Exercise | Type | Practises | Items |
 | --- | --- | --- | ---: |
-| 1 Words you’ve met | MatchUp | the small words of lesson 1 | 6 |
+| 1 Words you’ve met | MatchUp | the small words of lesson 1 and part 1 | 6 |
 | 2 Capitals and small letters | MarkTheWords | the shapes of the six letters | 6 |
 | 3 Which word is it? | Quiz | reading whole words by ear | 5 |
 | 4 Letter order | Anagram | word and spelling | 5 |
@@ -53,7 +53,8 @@ Seventeen exercises, ten types, 87 items. All types are the site’s own.
 
 ## Words
 
-All ten words that `words.tsv` gives lesson 2 are in the text. Back from lesson 1: мама, тато, тут, там, так, як, мак, Привіт!, and the names Олена, Оксана, Ніна.
+All ten words that `words.tsv` gives lesson 2 are in the text. Back from lesson 1: мама, тато, тут, так, як (in «Як вас звати?»), Привіт!, and the names Олена and Оксана.
+`words.tsv` also gives там and мак to lesson 1, but the page of lesson 1 has neither. So this lesson teaches both: там in part 1, before exercise 1 asks for it, and мак in part 2. The name Ніна is new as well.
 Two words are extra, to recognise only, because the soft Л and Ц need one each: літо (`words.tsv`: lesson 70) and ціна (lesson 32).
 Only letters of lessons 1 and 2 are printed in Ukrainian words, apart from Привіт!, Дякую! and Будь ласка!, which the learner hears.
 
@@ -77,7 +78,7 @@ Addresses of Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn
 | Exercise 11 | PodorozhiUA | <https://podorozhiua.com/wp-content/uploads/2018/08/1.3-4-audio.mp3>, 17 seconds |
 
 - A speech recogniser wrote down 24 files, and each was the expected word. кіно, ціна and Ніна were not among them, because Commons limited the downloads; nor were the names Олена and Оксана, which lesson 1 already uses. **No person has listened yet.**
-- No free recording of the sentences was found. On the page every word of a sentence is its own button.
+- No free recording of the sentences was found. On the page every word of a sentence is its own button. So the learner reads that a question lives in the voice, but cannot hear «Це Оксана.» beside «Це Оксана?». A recording by a person would help most here.
 - The PodorozhiUA licence (CC BY-NC-ND 4.0) allows the whole file with credit, no cuts. `scripts/a1_course/sound.py` accepts only Anna Ohoiko and Commons, so the page job must add this source or leave exercise 11 out. Nothing else depends on it.
 
 ## Drawings
@@ -101,6 +102,7 @@ For the page job:
 
 - `letterStrokes.ts` draws capital Н without the loop of the school form, and small н as one stroke with a curved bar. The text describes the school form, so the drawings have to follow it.
 - А, М, Т, О, У and К count as explained in lesson 1. The words of exercise 15 use а, к, т and о.
+- The last word of exercise 15 is written without tracing, with the model in view.
 
 ## Language checks
 

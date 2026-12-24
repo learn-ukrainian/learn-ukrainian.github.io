@@ -4,7 +4,7 @@ Six letters, hard and soft
 
 **Це кіт.** This is a cat.
 
-Nina is visiting Olena for the first time. There are parents to meet, there’s juice on the table, and a cat has settled on the painted chest. The words for all of them are short, and one of them comes up again and again.
+Nina’s visiting Olena for the first time. There’s juice on the table and a cat on the painted chest.
 
 ## 1. At Olena’s
 
@@ -15,9 +15,9 @@ Olena’s parents are in the hall.
 | Olena | **Це ма́ма, а це та́то.** | This is Mum, and this is Dad. |
 | Olena | **Ма́ма тут, а та́то там.** | Mum is here, and Dad is over there. |
 
-**Це** ▶ means “this is”. It needs nothing else, so **Це ма́ма** is a full sentence.
+**Це** ▶ means “this is”, so **Це ма́ма** is a whole sentence.
 
-**А** ▶ sets two people or things side by side. In English it’s usually “and”, sometimes “but”.
+**А** ▶ sets two people or things side by side, as Olena does with her parents. In English it’s usually “and”, sometimes “but”.
 
 **Тут** ▶ is “here” and **там** ▶ is “there”. You’ve also met **як** ▶, “how”, in the question about someone’s name.
 
@@ -45,7 +45,7 @@ Olena has two friends, Nina and Oksana.
 | **Ні́на** ▶ | **Оле́на** ▶ | **Окса́на** ▶ |
 | Nina | Olena | Oksana |
 
-Beside their English spelling, the three names explain five new letters. **Н** is the N of Nina, although it looks like an H. **С** is the S of Oksana, although it looks like a C. **Л** and **Е** are the L and the E of Olena. **І** is the first vowel in Nina.
+Five of the six letters are in these three names. **Н** looks like an H, but it’s the N in Nina. **С** looks like a C, but it’s the S in Oksana. **Л** and **Е** are the L and E in Olena. **І** is the first vowel in Nina.
 
 The sixth letter, **Ц**, begins the word **це** ▶. It has a small tail at the bottom right.
 
@@ -60,14 +60,14 @@ The sixth letter, **Ц**, begins the word **це** ▶. It has a small tail at t
 
 ### Whole words
 
-Together with the letters of **ма́ма**, **та́то**, **тут** and **так**, the six new ones are enough for all of these.
+The six new letters and the ones in **ма́ма**, **та́то**, **тут** and **так** are enough to read these five words.
 
 | | | | | |
 | --- | --- | --- | --- | --- |
 | **сік** ▶ | **кіт** ▶ | **мак** ▶ | **село́** ▶ | **кіно́** ▶ |
 | juice | cat | poppy | village | cinema |
 
-**Ні́на** has the stress on the first syllable, **село́** and **кіно́** on the last. Words of one syllable, such as **сік** and **кіт**, carry no stress mark.
+In **Ні́на** the stress falls on the first syllable. In **село́** and **кіно́** it falls on the last. One-syllable words like **сік** and **кіт** don’t need a stress mark.
 
 ### Exercises
 
@@ -88,8 +88,8 @@ Together with the letters of **ма́ма**, **та́то**, **тут** and **т
 | Heard | Choices | After the answer |
 | --- | --- | --- |
 | сік | **сік** · кіт · так | сік begins with С. · кіт begins with К. · так begins with Т. |
-| село́ | кіно́ · **село́** · та́то | кіно́ means “cinema”. · село́ means “village”. · та́то means “dad”. |
-| Оле́на | Окса́на · Ні́на · **Оле́на** | Окса́на has С in the middle. · Ні́на begins with Н. · Оле́на has Л in the middle. |
+| село́ | кіно́ · **село́** · та́то | кіно́ means “cinema”. It starts with a different consonant. · село́ means “village”. It starts with the same letter as the word for “juice”. · та́то means “dad”. The stress falls on the first syllable. You heard it on the last. |
+| Оле́на | Окса́на · Ні́на · **Оле́на** | In Окса́на, С comes just before the stressed vowel. · Ні́на begins with Н and has only two syllables. · In Оле́на, Л comes just before the stressed vowel. |
 | кіт | мак · **кіт** · сік | мак ends in К. · кіт ends in Т. · сік ends in К. |
 | кіно́ | **кіно́** · село́ · Ні́на | кіно́ begins with К. · село́ begins with С. · Ні́на ends in А. |
 
@@ -117,9 +117,9 @@ Together with the letters of **ма́ма**, **та́то**, **тут** and **т
 
 ## 3. Hard and soft
 
-Two tiny words begin with the same letter: **не** ▶, “not”, and **ні** ▶, “no”. The **Н** in **не** is hard. The **Н** in **ні** is soft.
+The words **не** ▶ (“not”) and **ні** ▶ (“no”) start with the same letter. The **Н** in **не** is hard. The **Н** in **ні** is soft.
 
-**Н**, **Л**, **С** and **Ц** each have a hard and a soft sound, and the next letter shows which one it is. Before **е** they’re hard. Before **і** they’re soft.
+**Н**, **Л**, **С** and **Ц** can all be hard or soft. The next letter tells you which. Before **е** they’re hard. Before **і** they’re soft.
 
 | | Hard, before **е** | Soft, before **і** |
 | :---: | --- | --- |
@@ -128,7 +128,7 @@ Two tiny words begin with the same letter: **не** ▶, “not”, and **ні**
 | **С** | **село́** ▶ village | **сік** ▶ juice |
 | **Ц** | **це** ▶ this is | **ціна́** ▶ price |
 
-Before **а**, **о** and **у** they’re hard too, like the **Н** at the end of **Окса́на**. The difference is easy to miss at first. It grows clearer with every pair you hear.
+Before **а**, **о** and **у** they’re hard too, like the **Н** in **Окса́на**. It can take a while to hear the difference.
 
 ### Exercises
 
@@ -154,7 +154,7 @@ Before **а**, **о** and **у** they’re hard too, like the **Н** at the end 
 
 > Heard: ні · сік · це · лі́то · не · село́\
 > Answers: і · і · е · і · е · е\
-> After the answer: ні, “no” · сік, “juice” · це, “this is” · лі́то, “summer” · не, “not” · село́, “village”
+> After the answer: ні (“no”) starts with a soft consonant. · сік (“juice”) starts with a soft consonant. · це (“this is”) starts with a hard consonant. · лі́то (“summer”) starts with a soft consonant. · не (“not”) starts with a hard consonant. · село́ (“village”) starts with a hard consonant.
 
 ## 4. Yes, no and not
 
@@ -165,9 +165,9 @@ Dad has heard about both friends, but he hasn’t met either of them.
 | Dad | **Це Окса́на?** | Is this Oksana? |
 | Olena | **Ні, це не Окса́на. Це Ні́на.** | No, this isn’t Oksana. This is Nina. |
 
-**Ні** ▶ answers the question. **Не** ▶ stands before the word it denies, so “not Oksana” is **не Окса́на**.
+**Ні** ▶ answers Dad’s question. **Не** ▶ means “not” and goes just before the word it applies to. Here **не Окса́на** means “not Oksana”.
 
-A question keeps the word order of a statement. On paper the question mark is the only difference between **Це Окса́на.** and **Це Окса́на?** In speech, the voice asks the question.
+The words stay in the same order in **Це Окса́на.** and **Це Окса́на?** In writing, only the question mark tells them apart. In speech, it’s the tone of voice.
 
 At the table it’s Nina who asks.
 
@@ -188,11 +188,13 @@ There’s a picture on Olena’s wall, with a windmill, a village and red flower
 
 ### The whole evening
 
+Later the cat joins them at the table and sits down right beside the glass.
+
 > **Це Оле́на, а це Ні́на. Ма́ма тут, а та́то там. Це сік? Так, це сік. А це? Це не сік. Це кіт!**
 
 This is Olena, and this is Nina. Mum is here, and Dad is over there. Is this juice? Yes, this is juice. And this? This isn’t juice. This is the cat!
 
-The same words fit any home. A photo of your mum is **Це ма́ма**, and a cup of coffee is **Це не сік**.
+You might say **Це ма́ма** as you show someone a family photo, or **Це не сік** if they mistake your coffee for juice.
 
 ### Exercises
 
@@ -201,18 +203,18 @@ The same words fit any home. A photo of your mum is **Це ма́ма**, and a c
 | Picture | Choices | After the answer | Heard |
 | --- | --- | --- | --- |
 | a cat | **Це кіт.** · Це сік. · Це мак. | кіт is a cat. · сік is juice. · мак is a poppy. | кіт |
-| a glass of juice | Це не сік. · **Це сік.** · Це село́. | не would say that it isn’t juice. · сік is juice. · село́ is a village. | сік |
-| a poppy | Це кіт. · **Це не кіт.** · Це не мак. | This is a flower. · Right, this is a poppy, not a cat. · This is a poppy, so не doesn’t fit. | мак |
+| a glass of juice | Це не сік. · **Це сік.** · Це село́. | With не, the sentence means “This isn’t juice.” · сік means “juice”, which is what’s in the glass. · село́ means “village”. | сік |
+| a poppy | Це кіт. · **Це не кіт.** · Це не мак. | This says it’s a cat. The picture shows a poppy. · “This isn’t a cat” fits because it’s a poppy. · Here не makes the sentence mean “This isn’t a poppy.” | мак |
 | a village | Це кіно́. · Це мак. · **Це село́.** | кіно́ is a cinema. · мак is a flower. · село́ is a village. | село́ |
 
 **Exercise 9. Ні or не?** *Choose the missing word.*
 
 | Sentence | Choices | After the answer |
 | --- | --- | --- |
-| This isn’t juice. **Це … сік.** | ні · **не** | ні answers a question. · не stands before the word it denies. |
-| No, this is Nina. **…, це Ні́на.** | **ні** · не | ні answers the question. · не needs a word after it to deny. |
-| Dad isn’t here. **Та́то … тут.** | **не** · ні | не stands before тут. · ні is the answer “no”. |
-| No, the cat is there. **…, кіт там.** | не · **ні** | не means “not”. · ні comes first, as the answer. |
+| This isn’t juice. **Це … сік.** | ні · **не** | ні means “no”. Here we need “not”. · не goes just before the word for “juice”. |
+| No, this is Nina. **…, це Ні́на.** | **ні** · не | ні is the answer “no”. · не means “not”. Here the speaker is answering “no”. |
+| Dad isn’t here. **Та́то … тут.** | **не** · ні | не before тут gives “not here”. · ні would answer a question with “no”. |
+| No, the cat is there. **…, кіт там.** | не · **ні** | не means “not”. Here the speaker answers “no”. · ні means “no”. The rest tells us where the cat is. |
 
 > Heard after each answer: не · ні · не · ні
 
@@ -220,9 +222,9 @@ The same words fit any home. A photo of your mum is **Це ма́ма**, and a c
 
 | Question | Choices | After the answer | Heard |
 | --- | --- | --- | --- |
-| Who is close by? | **ма́ма** · та́то | Ма́ма тут. · Та́то там. | ма́ма |
-| What does Olena say yes to? | кіт · **сік** | кіт comes at the end. · Так, це сік. | сік |
-| What is the last thing Nina points at? | сік · село́ · **кіт** | Це не сік. · There’s no village in this story. · Це кіт! | кіт |
+| Who is close by? | **ма́ма** · та́то | Ма́ма тут. Mum’s here. · Та́то там. Dad’s over there. | ма́ма |
+| What comes after “Yes, this is…”? | кіт · **сік** | кіт comes later, in the last sentence. · Так, це сік. Yes, this is juice. | сік |
+| What do they name last? | сік · село́ · **кіт** | Це не сік. It isn’t juice. · The village is in the picture on the wall, not in this story. · Це кіт! The cat comes last. | кіт |
 
 **Exercise 11. Places in a city.** *Listen to the five short lines and answer.*
 
@@ -230,19 +232,19 @@ One recording for all three questions: ▶
 
 | Question | Choices | After the answer |
 | --- | --- | --- |
-| The first line begins with **це**. Which place is it? | **the metro** · a museum · a theatre | Line one names the metro. · No line names a museum. · No line names a theatre. |
-| The woman in line two gives her name. Who is she? | Оле́на · **Окса́на** · Ні́на | Her name has С in the middle. · She’s called Окса́на. · Her name begins with О. |
-| Which place comes in line three? | a pharmacy · a school · **a bank** | No line names a pharmacy. · No line names a school. · Line three names a bank. |
+| Which place do you hear after **це** in the first line? | **the metro** · a museum · a theatre | The first line names the metro. · You heard the name of the underground railway. · The speaker names a way to travel round the city. |
+| What’s the woman’s name in the second line? | Оле́на · **Окса́на** · Ні́на | Her name has С in the middle. · She’s called Окса́на. · Her name begins with О. |
+| Which place comes in line three? | a pharmacy · a school · **a bank** | The speaker names a place to keep money. · The place in line three is a bank. · The word you heard means “bank”. |
 
 > Heard: five numbered lines of the free course PodorozhiUA, a metro, Oksana, a bank, Luka and an opera
 
 ## 5. Thank you
 
-Olena hands Nina a glass and says **Будь ла́ска!** ▶ “Here you are!” Nina answers **Дя́кую!** ▶ “Thank you!” Then Olena says **Будь ла́ска!** ▶ again, and this time it means “You’re welcome!”
+Olena hands Nina a glass of juice and says **Будь ла́ска!** ▶ “Here you are.” Nina replies **Дя́кую!** ▶ “Thank you.” Olena says **Будь ла́ска!** ▶ again. This time it means “You’re welcome.”
 
-It’s also the word for “please”. At a café, **Сік, будь ла́ска** is a complete order: “Juice, please.”
+It can also mean “please”. At a café, **Сік, будь ла́ска** (“Juice, please”) is all you need to place an order.
 
-Some of the letters in these two phrases come in later lessons. For now, the ear is enough.
+You can learn both phrases by ear before you know all the letters.
 
 | | |
 | --- | --- |
@@ -256,11 +258,11 @@ Some of the letters in these two phrases come in later lessons. For now, the ear
 
 | Situation | Choices | After the answer |
 | --- | --- | --- |
-| Someone gives you a glass of juice. | **Дя́кую!** ▶ · Приві́т! ▶ · Ні. ▶ | Дя́кую! is “Thank you!” · Приві́т! is a greeting. · Ні is “no”. |
+| You accept a glass of juice. | **Дя́кую!** ▶ · Приві́т! ▶ · Ні. ▶ | Дя́кую! is “Thank you!” · Приві́т! is a greeting. · Ні is “no”. |
 | Someone has just thanked you. | Так. ▶ · **Будь ла́ска!** ▶ · Дя́кую! ▶ | Так is “yes”. · Будь ла́ска! is “You’re welcome!” · Дя́кую! is what the other person said. |
 | A friend is at your door. | Дя́кую! ▶ · Будь ла́ска! ▶ · **Приві́т!** ▶ | Дя́кую! is “Thank you!” · Будь ла́ска! answers a thank-you. · Приві́т! is “Hi!” |
 
-**Exercise 13. A glass of juice.** *Listen to Olena and reply aloud after each line.*
+**Exercise 13. A glass of juice.** *Listen to Olena and say your two lines aloud.*
 
 | | | |
 | --- | --- | --- |
@@ -272,9 +274,9 @@ Some of the letters in these two phrases come in later lessons. For now, the ear
 
 ## 6. By hand
 
-Handwriting uses three lines. Letters stand on the lowest, the writing line. Small letters reach the middle line. Capitals reach the top line, so they’re about two and a half times as tall. All of them lean a little to the right.
+Handwriting uses three lines. The lowest is the writing line, and that’s where the letters sit. Small letters reach the middle line. Capitals reach the top line, so they’re about two and a half times as tall as small letters. All the letters lean a little to the right.
 
-Most letters finish with a short stroke up to the right that stops about halfway to the middle line. The next letter begins there, and that’s how a word holds together.
+Most letters end with a short stroke up and to the right. It stops about halfway between the writing line and the middle line. That’s where the next letter starts.
 
 ### The letter І і
 
@@ -286,7 +288,7 @@ A common slip is to give the capital a dot as well.
 
 ### The letter Л л
 
-Small **л** begins with a little hook just above the writing line. The pen turns on the line, climbs to a point on the middle line, comes straight down and finishes with the short stroke up. It’s all one stroke.
+Small **л** takes one continuous stroke. It starts with a little hook just above the writing line. The pen turns on that line and climbs to a point on the middle line. It comes straight down and finishes with the short stroke up.
 
 Capital **Л** takes the same path, but its point touches the top line.
 
@@ -294,17 +296,17 @@ The hook is easy to forget. Without it, **л** gets lost in the letter before it
 
 ### The letter Ц ц
 
-Small **ц** begins like **і**. From the writing line the pen climbs back to the middle line, comes down a second time and turns. A small loop under the writing line follows, and the stroke out of the loop leads to the next letter.
+Small **ц** begins like **і**. From the writing line, the pen climbs back to the middle line, comes down a second time and turns. It makes a small loop below the writing line and comes out of the loop to join the next letter.
 
-Capital **Ц** begins with a small curve just below the top line. The rest is the same, up to the top line and back, with the same small loop.
+Capital **Ц** begins with a small curve just below the top line. It follows the same path as the small letter, but the pen goes back up to the top line before coming down again. The loop stays small.
 
 The loop should stay small. A long one makes **ц** look like **у**.
 
 ### The letter Н н
 
-Small **н** has three parts. A straight stroke goes down from the middle line to the writing line. A short level bar runs to the right from its middle. The last stroke comes down from the middle line, turns and finishes with the short stroke up.
+Small **н** has three parts. A straight stroke goes down from the middle line to the writing line. A short, level bar runs to the right from halfway down that stroke. The last stroke comes down from the middle line, turns and finishes with the short stroke up.
 
-Capital **Н** takes two strokes. The first is the same as capital **І**. The second starts from the middle of the first, sweeps up to the right, makes a narrow loop at the top line and comes down to the writing line, where it finishes with the short stroke up.
+Capital **Н** takes two strokes. The first is the same as capital **І**. The second begins halfway down the first. It sweeps up to the right and makes a narrow loop at the top line. It then comes down to the writing line and finishes with the short stroke up.
 
 The bar of small **н** belongs in the middle. When it slopes, the letter becomes hard to read.
 
@@ -318,9 +320,9 @@ The curve stays open on the right. Closed, it’s an **о**.
 
 ### The letter Е е
 
-Small **е** begins inside the letter, a little under halfway up. The pen rises to the right, turns over at the middle line, comes down on the left and runs out to the right along the writing line. That leaves a small open loop at the top.
+Small **е** begins inside the letter, just below the halfway point between the writing line and the middle line. The pen rises to the right and turns over at the middle line. It comes down on the left and runs out to the right along the writing line. That leaves a small open loop at the top.
 
-Capital **Е** begins just under the top line, on the right. It’s made of two curves, both open to the right, a smaller one above and a larger one below.
+Capital **Е** begins just below the top line, on the right. It’s made of two curves, both open to the right. The upper one is smaller than the lower one.
 
 The loop of small **е** needs a little space inside. Squeezed flat, it looks like **с**.
 
@@ -330,12 +332,12 @@ The loop of small **е** needs a little space inside. Squeezed flat, it looks li
 
 *І і* · *Л л* · *Ц ц* · *Н н* · *С с* · *Е е*
 
-**Exercise 15. Words by hand.** *Trace the words, then copy the last one.*
+**Exercise 15. Words by hand.** *Trace the words, then write the last one yourself below the model.*
 
 *сік* · *кіт* · *це* · *село* · *Олена* · *Ніна*
 
 > Heard with the words: сік · кіт · це · село́ · Оле́на · Ні́на\
-> Copied without help: *Ніна*
+> Written without tracing, with the model in view: *Ніна*
 
 ## 7. Words from this lesson
 
@@ -347,7 +349,7 @@ The loop of small **е** needs a little space inside. Squeezed flat, it looks li
 | **ні** ▶ | no | **кіт** ▶ | cat |
 | **не** ▶ | not | **там** ▶ | there |
 | **а** ▶ | and, but | **Дя́кую!** ▶ | Thank you! |
-| | | **Будь ла́ска!** ▶ | Please! You’re welcome! |
+| | | **Будь ла́ска!** ▶ | Please / Here you are / You’re welcome |
 
 ### To recognise
 
@@ -376,11 +378,11 @@ Keys: ц у к е н · і а о л · с м т
 
 | Question | Choices | After the answer | Heard |
 | --- | --- | --- | --- |
-| Which name is Nina? | **Ні́на** · Оле́на · Окса́на | Н is the N of Nina. · This is Olena. · This is Oksana. | Ні́на |
+| How do you spell Nina in Ukrainian? | **Ні́на** · Оле́на · Окса́на | Н is the N of Nina. · This is Olena. · This is Oksana. | Ні́на |
 | In which word is **С** soft? | село́ · **сік** | Before е it’s hard. · Before і it’s soft. | сік |
-| “This isn’t a cat.” | Ні, це кіт. · Це кіт? · **Це не кіт.** | This says “No, this is a cat.” · This asks “Is this a cat?” · не stands before кіт. | не |
-| ▶ Which word do you hear? | **не** · ні | The vowel is е. · The vowel here isn’t і. | не |
-| Someone says **Дя́кую!** ▶ What do you answer? | Приві́т! · **Будь ла́ска!** · Дя́кую! | Приві́т! is “Hi!” · Будь ла́ска! is “You’re welcome!” · This is what you’ve just heard. | Будь ла́ска! |
+| Which sentence means “This isn’t a cat”? | Ні, це кіт. · Це кіт? · **Це не кіт.** | This says “No, this is a cat.” · This asks “Is this a cat?” · не before кіт gives “isn’t a cat”. | не |
+| ▶ Which word do you hear? | **не** · ні | The vowel is е, so the first consonant is hard. · With і the first consonant would be soft. You heard the hard one. | не |
+| Someone says **Дя́кую!** ▶ What do you answer? | Приві́т! · **Будь ла́ска!** · Дя́кую! | Приві́т! is “Hi!” · Будь ла́ска! is “You’re welcome!” · You’d be saying “thank you” back. They’ve just thanked you. | Будь ла́ска! |
 
 ## Voices and pictures
 
