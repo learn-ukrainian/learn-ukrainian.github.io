@@ -17,7 +17,7 @@ That word is **приві́т** ▶ (“hi”). Four of its six letters are new 
 | **И и** | *И и* | **три** ▶ three | Very few words begin with this letter. | [▶](https://www.youtube.com/watch?v=W-1rCu0indE) |
 | **В в** | *В в* | **вода́** ▶ water | It looks like a B in КАВА, the word on the café sign. | [▶](https://www.youtube.com/watch?v=aFcvYfvQ2X4) |
 | **Х х** | *Х х* | **хто** ▶ who | Both forms look like an X. | [▶](https://www.youtube.com/watch?v=vpr58zJSJKc) |
-| **Д д** | *Д д* | **де** ▶ where | In print, both letters have two small feet. By hand, the small letter looks like an English g. | [▶](https://www.youtube.com/watch?v=g4Bh-lqzd48) |
+| **Д д** | *Д д* | **де** ▶ where | In print, both forms have two small feet. By hand, the small letter looks like an English g. | [▶](https://www.youtube.com/watch?v=g4Bh-lqzd48) |
 
 ### И or і
 
@@ -37,14 +37,14 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
 **П п**
 
 - **Capital.** The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke comes down beside the first and turns out to the right. The bar comes last. It starts with a small curve on the left and runs to the right along the top line.
-- **Small letter.** The pen starts at the middle line and comes straight down to the writing line. It goes back up into a round arch, comes down again and turns out to the right.
-- **Join.** In *при*, the last stroke of *п* runs up to the middle line, where *р* begins.
+- **Small letter.** The pen starts at the middle line and comes straight down to the writing line. It goes back up the same stroke and over into a round arch, comes down again and turns out to the right.
+- **Join.** In *привіт*, the last stroke of *п* runs up to the middle line, where *р* begins.
 - **A common mistake.** The arch of *п* is at the top. With the curve at the bottom, it becomes *и*.
 
 **Р р**
 
-- **Capital.** The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke starts on the left, curves over the top line and comes down on the right, stopping short of the first stroke.
-- **Small letter.** The pen starts at the middle line and goes straight down, well below the writing line. It rises to the middle line in a round arch, comes down to the writing line and turns out to the right.
+- **Capital.** The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke starts on the left, just below the top line. It curves over the line, comes down on the right and turns in a little to the left. It stops above the middle line, short of the first stroke.
+- **Small letter.** The pen starts at the middle line and goes straight down, well below the writing line. It goes back up the same stroke and over into a round arch at the middle line, comes down to the writing line and turns out to the right.
 - **Join.** In *три*, the last stroke of *р* runs up to the middle line, where *и* begins.
 - **A common mistake.** Closing the arch of *р* gives it its printed shape. By hand it stays open at the bottom.
 
@@ -57,8 +57,8 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
 
 **В в**
 
-- **Capital.** The first stroke is the same as in *Р*. The second starts on the left, just below the top line. It goes over the line and makes two curves on the right, one below the other. It ends in a small hook on the writing line.
-- **Small letter.** The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right and goes back up to the middle line to close a small oval.
+- **Capital.** The first stroke is the same as in *Р*. The second starts on the left, just below the top line. It goes over the line and makes two curves on the right, one below the other. The lower curve turns back to the left on the writing line and ends in a small hook.
+- **Small letter.** The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right, goes back up to the middle line and curves to the left to close a small oval.
 - **Join.** A small curl at the middle line joins *в* to the next letter, as in *він*.
 - **A common mistake.** If the oval stays open, *в* looks like a tall English e.
 
@@ -86,7 +86,7 @@ Small **р** and **д** go below the writing line, and small **в** goes up to t
 | **вода́** ▶ | water | The stress falls on the final **а́**. |
 | **ка́ва** ▶ | coffee | It’s the word on the café sign in lesson 1. |
 | **сир** ▶ | cheese | The vowel is **и**. |
-| **суп** ▶ | soup | Like сир, it has three letters. Here the vowel is **у**. |
+| **суп** ▶ | soup | Like **сир**, it has three letters. Here the vowel is **у**. |
 | **теа́тр** ▶ | theatre | The two vowels are side by side. |
 | **метро́** ▶ | the underground | The final **о́** carries the stress. |
 | **рестора́н** ▶ | restaurant | Eight letters, and you can read all of them. |
@@ -186,7 +186,7 @@ In Ukrainian, “word” is **сло́во** ▶.
 | **Окса́на** ▶ | 3 | The vowels are **о**, **а** and **а**. |
 | **три** ▶ | 1 | Only the last letter is a vowel. |
 | **оди́н** ▶ (“one”) | 2 | The vowels are **о** and **и**. |
-| **Катери́на** ▶ | 4 | Four vowels: **а**, **е**, **и** and **а**. |
+| **Катери́на** ▶ (“Kateryna”) | 4 | Four vowels: **а**, **е**, **и** and **а**. |
 
 **Exercise 7. Syllable by syllable.** *Tap between the letters to divide each word into syllables.*
 
@@ -235,7 +235,7 @@ Nina spots a tail at the edge of the next photo.
 | Nina | **А це хто?** | And who’s this? |
 | Olena | **Це кіт!** | It’s the cat! |
 
-The rest of him is out of the picture. In Ukrainian, **хто** can refer to an animal too.
+The rest of him is out of the picture. In Ukrainian, **хто** is the word for animals too.
 
 ### Exercises
 
@@ -282,7 +282,7 @@ Olena wants a photo of the three of them. The cat’s on a chair beside Nina. Ol
 
 | | | |
 | --- | --- | --- |
-| Olena | **Оди́н, два, три!** ▶ | One, two, three! |
+| Olena | **Три, два, оди́н!** ▶ | Three, two, one! |
 
 There are two smiles in the picture and an empty chair.
 
@@ -302,8 +302,6 @@ He’s under the table, with his back to both of them.
 
 **Два** ▶ has a second form too. For two coffees, it’s **дві** ▶. **Три** ▶ means “three”. It’s **три** for cats, coffees and words alike.
 
-In Ukraine, children often use a counting rhyme to decide who goes first in a game.
-
 ### Exercises
 
 **Exercise 11. How many?** *Choose the picture that matches the number you hear.*
@@ -317,9 +315,17 @@ In Ukraine, children often use a counting rhyme to decide who goes first in a ga
    - two glasses of juice: For two, you’d hear **два**.
    - three glasses of juice: For three, you’d hear **три**.
 3. ▶ три
-   - one coffee: “One” is **оди́н** when you count, **одна́** with **ка́ва**.
-   - two coffees: “Two” is **два** when you count, **дві** with **ка́ва**.
+   - one coffee: For one coffee, you’d hear **одна́**.
+   - two coffees: For two coffees, you’d hear **дві**.
    - three coffees ✓: **Три** means “three”.
+4. ▶ одна́
+   - one cat: For one cat, you’d hear **оди́н**.
+   - one coffee ✓: **Одна́** is the form for one coffee.
+   - two coffees: For two coffees, you’d hear **дві**.
+5. ▶ дві
+   - two cats: For two cats, you’d hear **два**.
+   - one coffee: For one coffee, you’d hear **одна́**.
+   - two coffees ✓: **Дві** is the form for two coffees.
 
 **Exercise 12. Letter order.** *Listen and put the letters in order.*
 
@@ -334,12 +340,11 @@ In Ukraine, children often use a counting rhyme to decide who goes first in a ga
 
 ## 5. Who’s there?
 
-A message lights up the screen. It’s from Vira, the first person Nina asked about in the photo.
+Vira, the first person Nina asked about in the photo, is coming over too. She’s late, so Olena sends her a message.
 
 | | | |
 | --- | --- | --- |
-| Vira | **Приві́т! Ти де?** | Hi! Where are you? |
-| Olena | **Тут! А де ти?** | Here! And where are you? |
+| Olena | **Приві́т! Ти де?** | Hi! Where are you? |
 
 Vira doesn’t write back. She knocks.
 
@@ -366,7 +371,7 @@ Vira’s question is informal, the kind friends of friends ask each other. The o
 1. Someone knocks at your door.
    - **Де він?** This means “Where is he?”
    - **Хто там?** ✓ “Who’s there?”
-   - **Оди́н, два, три!** That’s the count before a photo.
+   - **Три, два, оди́н!** That’s the countdown before a photo.
    - *Heard after the answer:* там
 2. A friend is late. You send a message asking where they are.
    - **Ти де?** ✓ “Where are you?”
@@ -376,8 +381,8 @@ Vira’s question is informal, the kind friends of friends ask each other. The o
 3. Everyone’s ready. You’re about to take the photo.
    - **Хто там?** “Who’s there?” is what Olena asked at the door.
    - **Де вона́?** This means “Where is she?”
-   - **Оди́н, два, три!** ✓ “One, two, three!”
-   - *Heard after the answer:* три
+   - **Три, два, оди́н!** ✓ “Three, two, one!”
+   - *Heard after the answer:* три, два, оди́н
 4. Only a tail shows in the photo. You want to know which animal it belongs to.
    - **Ти де?** This asks a friend “Where are you?”
    - **Хто це?** ✓ You can ask **хто** about an animal too.
@@ -454,7 +459,7 @@ Keys: а · в · д · е · и · і · к · л · м · н · о · п · р
 2. How many syllables are there in **теа́тр**?
    - one: The two vowels are side by side. Each has its own syllable.
    - **two** ✓: There’s one syllable for **е** and one for **а**.
-   - three: The final Р is a consonant. It doesn’t add a syllable.
+   - three: The final **р** is a consonant. It doesn’t add a syllable.
    - *Heard after the answer:* теа́тр
 3. You point to a face in a photo. How do you ask who it is?
    - **Хто це?** ✓ “Who’s this?”
@@ -468,7 +473,7 @@ Keys: а · в · д · е · и · і · к · л · м · н · о · п · р
    - *Heard after the answer:* він
 5. ▶ How would you reply?
    - **Ні, це не він.** ▶ “No, that’s not him” is about someone else.
-   - **Оди́н, два, три!** ▶ This is the count before a photo.
+   - **Три, два, оди́н!** ▶ This is the countdown before a photo.
    - **Мене́ зва́ти …** ▶ ✓ “My name is …” answers the question you heard.
    - *Heard:* Як тебе́ зва́ти?
 

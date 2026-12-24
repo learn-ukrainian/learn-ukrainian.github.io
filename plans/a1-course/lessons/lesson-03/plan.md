@@ -5,7 +5,7 @@ Afterwards the learner reads and writes П, Р, И, В, Х and Д, counts the sy
 
 ## Situation
 
-Nina is still at Olena’s, where lesson 2 left her. They look at photos on Olena’s phone. Nina can read the names under a group photo but doesn’t know the faces, so she has to ask. One photo shows only the tail of the cat, and a new one is missing him. Then Vira, whom Nina has just seen in the photo, knocks at the door and asks Nina’s name.
+Nina is still at Olena’s, where lesson 2 left her. They look at photos on Olena’s phone. Nina can read the names under a group photo but doesn’t know the faces, so she has to ask. One photo shows only the tail of the cat, and a new one is missing him. Vira, whom Nina has just seen in the photo, is late. Olena sends her a message, and Vira knocks at the door and asks Nina’s name.
 
 People: Olena and Nina (from lesson 2); Vira, Pavlo, Ivan, Dmytro and Oksana in the photo. Oksana is the friend whom Olena’s father had in mind in lesson 2. Petro, Mariia and Andrii belong to lesson 4.
 
@@ -49,7 +49,7 @@ All five prints come from the art register, `scene('…')`, unchanged. The objec
 | 1 Six more letters | `bag-of-letters`, a woven bag full of letters | Letters of the other kind |
 | 3 Who’s in the photo? | `magnifying-glass`, a lens over a book | A closer look; the cat on the painted chest is in lesson 2 |
 | 4 One, two, three | `three-sheep`, a ram, a sheep and a lamb | Three to count |
-| 5 Who’s there? | `bird-with-letter`, a bird with a letter | Vira’s message |
+| 5 Who’s there? | `bird-with-letter`, a bird with a letter | Olena’s message |
 
 Part 2 has the syllable table, part 6 the word list, part 7 one exercise. Exercise 11 needs small pictures of cats, glasses and cups, one to three of each, drawn from the cat, the juice and the coffee of lesson 1. If the cover should show a phone, that is a new drawing.
 
@@ -67,14 +67,14 @@ Part 2 has the syllable table, part 6 the word list, part 7 one exercise. Exerci
 | 8 Word stress | PracticeStress | hearing the stress | 6 |
 | 9 He or she? | GroupSort | він and вона́ from the end of a name; the cat has his picture | 8 |
 | 10 What comes next? | Quiz | the reply that fits | 5 |
-| 11 How many? | Quiz with pictures | оди́н, два, три by ear | 3 |
+| 11 How many? | Quiz with pictures | оди́н and одна́, два and дві, три by ear | 5 |
 | 12 Letter order | Anagram | spelling the new words | 6 |
 | 13 What do you say? | Quiz | the right sentence for a situation | 5 |
 | 14 You and Vira | DialogueBox | saying one’s own lines | 4 |
 | 15 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
 | 16 Five questions | Quiz | a look back at the lesson | 5 |
 
-Sixteen exercises, twelve types, 93 items. All types are the site’s own.
+Sixteen exercises, twelve types, 95 items. All types are the site’s own.
 Against lesson 1: DivideWords is new; MarkTheWords, WatchAndRepeat and Order are not used. Order would need a recording of every line, and no free recording has the sentences of the photo conversation.
 Exercise 7 has only words whose division cannot be argued about, with one consonant between the vowels or сл at the start.
 Every choice has its own feedback, and a recording follows each answer.
@@ -93,7 +93,6 @@ The four short texts of each letter use the words and the order agreed with the 
 - Sentences: Хто це?, А це хто?, Це Ві́ра, Це Павло́, Він тут, Вона́ тут, Де він?, Ти де?, Хто там? and Як тебе́ зва́ти? stand in Ukrainian primers and textbooks; the sources are listed in the notes for unit 1. The others are built from the same patterns.
 - Syllables: “a word has as many syllables as it has vowels” is the rule of Avramenko (grade 5, 2022, p. 84) and Vashulenko (grade 2, 2019, part 1, p. 19).
 - Animals and хто: Zakhariichuk, primer, part 1, 2025, p. 21.
-- The counting rhyme: Vashulenko and Dubovyk, grade 2, part 2, 2019, p. 42.
 
 ## Sound
 
@@ -107,7 +106,7 @@ Anna Ohoiko’s free pages first, then Shtooka. Nothing from a paid page, no syn
 | Tohaomg, Lingua Libre | Ві́ра | CC BY-SA 4.0 |
 
 Кіт, теа́тр, метро́, дім and дим are in lesson 1 already, and so are most of the others: `site/public/audio/a1/lesson-01/`.
-One play sign can start several of them in a row: Хто це? (хто, це), Оди́н, два, три!, Мене́ зва́ти Ні́на, and the choices of exercise 13, question 5, and exercise 16, question 5. Those choices have a sound because Мене́ зва́ти has a letter the learner can’t read yet, and a sound on that choice alone would give the answer away. A play sign stands in `lesson.md` only where these recordings exist. The photo conversation has no recording as a whole: its lines are reading text, and the words in them can be heard in the text around it.
+One play sign can start several of them in a row: Хто це? (хто, це), Три, два, оди́н!, Мене́ зва́ти Ні́на, and the choices of exercise 13, question 5, and exercise 16, question 5. Those choices have a sound because Мене́ зва́ти has a letter the learner can’t read yet, and a sound on that choice alone would give the answer away. A play sign stands in `lesson.md` only where these recordings exist. The photo conversation has no recording as a whole: its lines are reading text, and the words in them can be heard in the text around it.
 
 ## For the page job
 

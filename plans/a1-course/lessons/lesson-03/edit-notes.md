@@ -35,3 +35,25 @@ The lesson was compared again with the copybook and with the reviews of lessons 
 | Two or three play signs in a row after one sentence | One play sign | One line, one sound. |
 | Exercises 13 and 16: Мене́ зва́ти … stood among the choices without a sound. | All three choices can be heard. | The learner can’t read з yet. |
 | Exercise 15: the answers had a stress mark. | Heard with the mark, typed without it | The exercise asks for the word without the mark. |
+
+## After the teacher's reading of 13cc4a19e7
+
+Gemini 4 Neon read the lesson as a teacher and checked the Ukrainian. It was a plain reading, not the review of record; that comes with the page. All 44 forms are in VESUM, the 23 stresses are right, and no Russianism, calque or wrong statement about the language was found. Five findings had to be repaired.
+
+| Finding | Repair |
+| --- | --- |
+| Capital Р: the second stroke had no starting height and never turned back. | It starts just below the top line and turns in a little to the left. It stops above the middle line, as in the copybook; the reader had proposed “around the middle line”. |
+| Small р went from its lowest point straight into the arch. | The pen goes back up the same stroke first. Small п says it the same way. |
+| В and в did not say that their last curve turns to the left. | Both do. |
+| “Тут!” is no answer to a message that asks where you are. At home a Ukrainian would write Вдома, which the learner doesn’t know yet. | Vira is late, and Olena asks Ти де? Vira’s answer is the knock. Exercise 13, question 2, has the same situation. |
+| “дві with ка́ва” invites the wrong дві ка́ва. | “For two coffees, you’d hear дві.” |
+
+Its notes brought more:
+
+| Before | After | Why |
+| --- | --- | --- |
+| Оди́н, два, три! before the photo | Три, два, оди́н! | For one, two, three a Ukrainian says Раз, два, три! (СУМ-20, раз), and з comes in lesson 4. The countdown is natural and has the same words. |
+| Exercise 11 had three numbers. | Five, with одна́ and дві | Part 4 teaches them, and nothing practised them. |
+| Катери́на without a meaning | (“Kateryna”) | The learner sees that it is a name. |
+| “хто can refer to an animal too” | “хто is the word for animals too” | It is the rule, not a possibility. |
+| A sentence about counting rhymes | Gone | Nothing in the lesson belonged to it. |
