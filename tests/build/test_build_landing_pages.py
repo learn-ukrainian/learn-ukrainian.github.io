@@ -13,7 +13,7 @@ import yaml
 from scripts.build import build_landing_pages as gen
 
 REPO = Path(__file__).resolve().parents[2]
-NON_ARC = ('a2', 'b1', 'b2', 'c1', 'c2', 'hist', 'istorio', 'lit', 'oes', 'ruth')
+NON_ARC = ('a2', 'b1', 'b2', 'c1', 'c2', 'istorio', 'lit', 'oes', 'ruth')
 OUTPUTS = {f'{level}/index.mdx' for level in NON_ARC} | {'index.mdx'}
 
 
@@ -33,10 +33,10 @@ def producer(tmp_path, monkeypatch):
     status = tmp_path / 'docs/l2-uk-en/level-status.yaml'
     status.parent.mkdir(parents=True)
     curriculum.mkdir(parents=True)
-    configs = {level: {'planned': 4, 'description': 'Fixture description'} for level in (*NON_ARC, 'a1', 'bio')}
+    configs = {level: {'planned': 4, 'description': 'Fixture description'} for level in (*NON_ARC, 'a1', 'bio', 'hist')}
     status.write_text(yaml.safe_dump(configs), encoding='utf-8')
     manifest = {'version': '1.0', 'levels': {}}
-    for level in (*NON_ARC, 'a1', 'bio'):
+    for level in (*NON_ARC, 'a1', 'bio', 'hist'):
         manifest['levels'][level] = {
             'type': 'core' if level in gen.CORE_LEVELS else 'track',
             'modules': ['first', 'checkpoint-second', 'third', 'fourth'],
@@ -75,8 +75,9 @@ def producer(tmp_path, monkeypatch):
     gen.manifest_utils.clear_manifest_cache()
 
 
-def test_bio_sources_do_not_regenerate_or_claim_the_trail_post_index(producer):
-    index = gen.DOCS_DIR / 'bio/index.mdx'
+@pytest.mark.parametrize('section', ['bio', 'hist'])
+def test_section_sources_do_not_regenerate_or_claim_the_trail_post_index(producer, section):
+    index = gen.DOCS_DIR / section / 'index.mdx'
     assert gen.main() == 0
     assert not index.exists()
     index.write_text('outside generator ownership', encoding='utf-8')
@@ -99,13 +100,13 @@ def test_default_derivation_and_fresh_check(producer, capsys):
     # using this same synthetic input fixture; these freeze default bytes independently.
     original_hashes = {
         'a2/index.mdx': 'd6bfcee40f2a39eaccf7feed1e746a562ea2f59c60643acee22a1d28c23dc81a',
-        'hist/index.mdx': 'a777ba466a739eb8227714a12e7385c7a2ba81f4fb2a0e8ebed90269d4402bea',
+        'istorio/index.mdx': '7ec5fed29f1a2686c588b30420ca15900885ec834e57d48eace99bf253d3b4dc',
         'index.mdx': 'f66f03619fc5ccb521c7aa6f7b198219ed7defed5d19658939e1473aad20cf0c',
     }
     for name, digest in original_hashes.items():
         assert hashlib.sha256((gen.DOCS_DIR / name).read_bytes()).hexdigest() == digest
     core = (gen.DOCS_DIR / 'a2/index.mdx').read_text('utf-8')
-    track = (gen.DOCS_DIR / 'hist/index.mdx').read_text('utf-8')
+    track = (gen.DOCS_DIR / 'istorio/index.mdx').read_text('utf-8')
     assert 'status: "qa", isCheckpoint: true' in core
     assert 'status: "wip"' in core and 'status: "planned"' in core
     assert 'Plan fallback title' in core and r'Fixture \"first\"' in core
@@ -113,10 +114,10 @@ def test_default_derivation_and_fresh_check(producer, capsys):
     before = snapshot(producer)
     assert gen.main(['--check']) == 0
     assert snapshot(producer) == before
-    assert '11 non-arc landing/intro pages are current' in capsys.readouterr().out
+    assert '10 non-arc landing/intro pages are current' in capsys.readouterr().out
 
 
-@pytest.mark.parametrize('target', ['a2/index.mdx', 'hist/index.mdx', 'index.mdx'])
+@pytest.mark.parametrize('target', ['a2/index.mdx', 'istorio/index.mdx', 'index.mdx'])
 def test_stale_digest_valid_and_missing_output(producer, target, capsys):
     assert gen.main() == 0
     path = gen.DOCS_DIR / target
@@ -176,7 +177,7 @@ def test_changed_producer_input_refuses_retained_bytes(producer, change, capsys)
 @pytest.mark.parametrize('removal', ['config', 'empty-config', 'core-list', 'track-list', 'manifest-level'])
 def test_removed_source_detects_retained_managed_page(producer, removal, monkeypatch, capsys):
     assert gen.main() == 0
-    level = 'hist' if removal == 'track-list' else 'a2'
+    level = 'istorio' if removal == 'track-list' else 'a2'
     if removal in ('config', 'empty-config'):
         status = gen.load_level_status()
         if removal == 'config':
@@ -264,13 +265,13 @@ def test_arc_and_unrelated_changes_not_owned(producer):
 def test_default_skip_policy(producer, capsys):
     status = gen.load_level_status()
     del status['a2']
-    status['hist'] = {}
+    status['istorio'] = {}
     gen.LEVEL_STATUS_FILE.write_text(yaml.safe_dump(status))
     assert gen.main() == 0
     assert not (gen.DOCS_DIR / 'a2/index.mdx').exists()
-    assert not (gen.DOCS_DIR / 'hist/index.mdx').exists()
+    assert not (gen.DOCS_DIR / 'istorio/index.mdx').exists()
     out = capsys.readouterr().out
-    assert 'Skipping a1' in out and 'Skipping a2 - no config' in out and 'Skipping hist - no config' in out
+    assert 'Skipping a1' in out and 'Skipping a2 - no config' in out and 'Skipping istorio - no config' in out
     assert gen.main(['--check']) == 0
 
 
@@ -298,13 +299,13 @@ def test_cli_help_misuse_fresh_stale_and_default(producer, entry):
     assert generated.returncode == 0, generated.stderr
     before = snapshot(producer)
     fresh = subprocess.run([*command, '--check'], cwd=producer, capture_output=True, text=True, check=False, timeout=60)
-    assert fresh.returncode == 0 and '11 non-arc' in fresh.stdout
+    assert fresh.returncode == 0 and '10 non-arc' in fresh.stdout
     assert snapshot(producer) == before
-    path = gen.DOCS_DIR / 'hist/index.mdx'
+    path = gen.DOCS_DIR / 'istorio/index.mdx'
     path.write_bytes(b'stale fixture\n')
     before = snapshot(producer)
     stale = subprocess.run([*command, '--check'], cwd=producer, capture_output=True, text=True, check=False, timeout=60)
-    assert stale.returncode == 1 and 'stale: site/src/content/docs/hist/index.mdx' in stale.stderr
+    assert stale.returncode == 1 and 'stale: site/src/content/docs/istorio/index.mdx' in stale.stderr
     assert snapshot(producer) == before
 
 

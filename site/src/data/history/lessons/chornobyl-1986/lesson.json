@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/chornobyl-1986/render/draft.html",
     "sha256": "22d75503a5f2498db467eb1c669885f9fe9da3ec0b4c9d2a47ecb24537827e6b"
@@ -1751,5 +1751,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T07:00:00Z",
+    "en_title": "Chornobyl, 1986. Who Has Been Told?",
+    "uk": "Лікар узяв сумку й поїхав у самому халаті. Біля воріт атомної станції варта спитала: «А чому без спецодягу?».",
+    "en": "The doctor took a bag and set off in nothing more than a white coat. At the gates of the nuclear power station the guards asked: “Why no protective clothing?”"
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "approved": {
     "page": "plans/history-drafts/kyiv-1240/render/draft.html",
     "sha256": "14bafdd6619cecaa359a5e3fac95a9cfec81c183ff83d91878c18fe88df3e9de"
@@ -1652,5 +1652,11 @@
         }
       ]
     }
-  ]
+  ],
+  "whats_new": {
+    "published": "2026-12-24T07:00:00Z",
+    "en_title": "The Fall of Kyiv in 1240",
+    "uk": "Один залізний заступ так і лишився в землі. Другий стояв у кутку. Обидва знайшли в Києві під Десятинною церквою, на дні схованки завглибшки майже п’ять метрів.",
+    "en": "One iron spade was left stuck in the earth. Another stood in the corner. Both were found in Kyiv under the Church of the Tithes, at the bottom of a hiding place almost five metres deep."
+  }
 }

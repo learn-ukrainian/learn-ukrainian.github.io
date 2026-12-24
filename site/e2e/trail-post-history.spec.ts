@@ -1,5 +1,6 @@
 // The history section: hidden in the public build until a lesson is published, and
 // readable on a phone, on a desk, in the dark and by keyboard in a test build.
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
@@ -8,6 +9,13 @@ import { buildFixture } from '../src/trail-post/history/build-fixture.ts';
 
 const LESSONS = 'src/data/history/lessons';
 const read = (file: string) => readFileSync(file, 'utf8');
+const hash = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
+const decode = (text: string) =>
+  text
+    .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replaceAll('&nbsp;', '\u00a0')
+    .replaceAll('&amp;', '&');
 const lessons = readdirSync(LESSONS).map((slug) => {
   const text = read(join(LESSONS, slug, 'lesson.json'));
   const { published, period } = JSON.parse(text) as { published: boolean; period: string };
@@ -15,13 +23,27 @@ const lessons = readdirSync(LESSONS).map((slug) => {
   return { slug, published, period, steps: text.includes('"at": {') };
 });
 
+test('an old address of the history course leads to the section', async ({ page }) => {
+  await page.goto('/hist/chornobyl/');
+  await expect(page).toHaveURL(/\/hist\/$/);
+  await expect(page.locator('main h1')).toHaveText('Історія України');
+});
+
 test('the public build does not name, link or list an unpublished lesson', () => {
   const drafts = lessons.filter(({ published }) => !published);
+  const files = new Set(
+    drafts.flatMap(({ slug }) =>
+      readdirSync(join(LESSONS, slug))
+        .filter((name) => /\.(?:webp|woff2)$/.test(name))
+        .map((name) => hash(join(LESSONS, slug, name))),
+    ),
+  );
   const leaks: string[] = [];
   for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
+    if (/\.(?:webp|woff2)$/.test(file) && files.has(hash(join('dist', file)))) leaks.push(file);
     if (drafts.some(({ slug }) => file.startsWith('hist/' + slug))) leaks.push(file);
-    if (!/\.(?:html|m?js|xml|json|md|txt)$/.test(file)) continue;
-    const text = read(join('dist', file));
+    if (!/\.(?:html|css|svg|m?js|xml|json|md|txt)$/.test(file)) continue;
+    const text = decode(read(join('dist', file)));
     // Every list and page of a lesson shows its period line. A title can be an ordinary
     // phrase that a biography uses too.
     for (const { slug, period } of drafts)
