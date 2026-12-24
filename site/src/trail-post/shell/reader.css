@@ -370,6 +370,11 @@
     margin: 1.1rem 0 2.1rem;
     max-width: 6.25em;
   }
+  /* A word of 13 letters or more needs up to 6.9em in a wide fallback font. */
+  .intro h1.long {
+    font-size: min(var(--title-size), 14.4cqi);
+    max-width: 7em;
+  }
   .start {
     gap: 1.35rem;
   }
