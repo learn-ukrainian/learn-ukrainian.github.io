@@ -1,6 +1,7 @@
 {
- "sha256": "388876ae6a410a5e5d5d53fc5e13d117de60d8cd9afa78bc63f47ccbd53f15c7",
+ "sha256": "922f2c359db72b425fa5828d3b901e5d9c4ab7610d7cc1a4cc2d1b5eedb3fbba",
  "not in VESUM": {
+  "кн": { "ULIF": false, "marked wrong": false },
   "наступаючого": { "ULIF": false, "marked wrong": true },
   "нурадин": { "ULIF": false, "marked wrong": false },
   "розд": { "ULIF": false, "marked wrong": false },

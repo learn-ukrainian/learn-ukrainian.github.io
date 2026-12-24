@@ -2347,7 +2347,7 @@
           "kind": "uncheckable",
           "said": "Царський посол Бутурлін уже чекав у церкві, коли туди прийшли Виговський і Тетеря й знову зажадали, щоб він присягнув від імені царя.",
           "why": "Архівний PDF і скан НБУВ не відкрилися. ЕІУ підтверджує суперечку й однобічну присягу, але не дає порядку перших двох присяг, усіх подробиць появи Виговського з Тетерею в церкві чи альтернативної думки, наведеної в примітці.",
-          "settled": "kept: Gemini 4 Neon opened the source (Мицик, «Іван Виговський» (вид. Фоліо; 2004 PDF на web.archive.org недоступний — HTTP 403), https://readukrainianbooks.com/4435-ivan-vigovski) and found: «18 січня ... криза в переговорах, викликана відмовою Бутурліна вчинити від царського імені взаємну присягу ... Навіть коли Бутурлін уже був в церкві .»"
+          "settled": "corrected"
         },
         {
           "words": "235387e9",
@@ -2361,14 +2361,14 @@
           "kind": "uncheckable",
           "said": "Мицик, с. 29 ⟨https://web.archive.org/web/2014id_/http://shron1.chtyvo.org.ua/Mytsyk_Yurii/Hetman_Ivan_Vyhovskyi.pdf#page=16⟩: «викликана відмовою Бутурліна …",
           "why": "Архівний PDF і скан НБУВ не відкрилися. ЕІУ підтверджує суперечку й однобічну присягу, але не дає порядку перших двох присяг, усіх подробиць появи Виговського з Тетерею в церкві чи альтернативної думки, наведеної в примітці.",
-          "settled": "kept: Gemini 4 Neon opened the source (Мицик, «Іван Виговський» (вид. Фоліо; 2004 PDF на web.archive.org недоступний — HTTP 403), https://readukrainianbooks.com/4435-ivan-vigovski) and found: «18 січня ... криза в переговорах, викликана відмовою Бутурліна вчинити від царського імені взаємну присягу ... Навіть коли Бутурлін уже був в церкві .»"
+          "settled": "corrected"
         },
         {
           "words": "8e45b643",
           "kind": "uncheckable",
           "said": "Цей тривалий диспут закінчився безрезультатно», «Першим присягнули царю гетьман та генеральний писар».",
           "why": "Архівний PDF і скан НБУВ не відкрилися. ЕІУ підтверджує суперечку й однобічну присягу, але не дає порядку перших двох присяг, усіх подробиць появи Виговського з Тетерею в церкві чи альтернативної думки, наведеної в примітці.",
-          "settled": "kept: Gemini 4 Neon opened the source (Мицик, «Іван Виговський» (вид. Фоліо; 2004 PDF на web.archive.org недоступний — HTTP 403), https://readukrainianbooks.com/4435-ivan-vigovski) and found: «18 січня ... криза в переговорах, викликана відмовою Бутурліна вчинити від царського імені взаємну присягу ... Навіть коли Бутурлін уже був в церкві .»"
+          "settled": "corrected"
         },
         {
           "words": "fa3914fc",
@@ -4151,6 +4151,36 @@
       "of": 1196,
       "text": "5b5766d7",
       "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 10,
+      "of": 1198,
+      "text": "557647b0",
+      "faults": [
+        {
+          "words": "1f15ba20",
+          "kind": "reference",
+          "said": "Грушевський, т. IX, кн. 1, с. 740 ⟨http://litopys.org.ua/hrushrus/iur90702.htm⟩, за звітом послів: «Прийшли до них з Тетериного подвіря від гетьмана два полк…",
+          "why": "У друкованому виданні т. IX, кн. 1 цитата починається в останньому рядку с. 739 і закінчується на с. 740 (с. 739–740, а не лише с. 740); на сторінці litopys.org.ua номерів сторінок немає.",
+          "settled": "corrected"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 1198,
+      "text": "cdb59f59",
+      "faults": []
     }
   ],
   "sentences": {
@@ -4163,7 +4193,7 @@
     "chapters 2": "a4e10ba1 d04db709 06f263b9 c0d9dac3 37b381c2 a922db76 8707963b b57c0040 292fe716 c621e8b5 de466a64 3d2daee1 39863878 b57f6a2e 047ba134 a28860db 74f77170 664fd447 6e4c1a54 33a7b834 3405b6fe 2744c10f 70142131 819b8907 7f059e17 bcf5b6fe 18c72189 5818e2c9 6e130ef2 a6b6a384 881ba78b bdc8ed9c 89bc6114 ab6f6b10 6656784b c9263079 b4c8ec12 14d41fd3 577ef7ef 657e380d 1ac2d639 7e635398 ad934b60 e1aa67f3 adee0ffe 4a245e09 78cb6572 0adadea7 7fede469 d0199e65 bd20e690 b942ec29",
     "chapters 3": "d7283dd4 85e9ea64 7453fc67 cd312a45 9a056e43 789c0fb5 0f8c1393 5b5d6cf5 3c860bc0 9dc2c2f1 c2f51057 c9401918 28abc386 fb436087 e6bfbaed ab185e96 7f6b1b1b 78ccfa74 3ccf8866 ab143dec 790143ab 86794279 0b597839 76eb49f1 8e4a4883 e459bde4 f6c312ab fc2e3611 7db10fd2 81e0958c d012f145 82e90c06 6cf94584 6607e6d0 a15a1324 5349640b 3211cc12 31c82227 69855d8e f5fda15f def22696 4ac40854 1cdcf299 12c9c7d9 ab913da9 8f070eb4 b8fcdf30 dbd3b0bb f4ab5bbe 4aa1e0be f37b40e9 86ff199e ef2a719e 64f6f263 54dd1d43 e7a14faa 252e2979 f770beeb 76cf134e e563680e 0a2763a9",
     "chapters 4": "ef4d869f 654266c5 43e10d64 961f40b8 560afb03 89b16280 36d1bd2a 3b700f30 30b27805 bd7ecd47 bf14323e bc8416c2 c58186de 283c4e89 a29618f4 9689cb2b 413f2c07 b96793e2 9614a7f2 2ab32add f0e7c1a8 319f4b54 5b08821f 252decab c8f678c7 0cd1d3a4 a5c3c5f5 1c0a7804 937478f3 2b4eb9f8 9e50b4da afd5aeca b8445379 69f860d7 2ec31242 665c86bd 54822e2e a7e53f8b a1421ebf 8c6636df 6732a310 60358d5c 3c2f30d0 22f15057 40b333d4 82bfc827 683525b1 0ca029e3 b5a5b8fb 5122a85a",
-    "chapters 5": "c44ee264 3ee9901f 668e9a21 71669a13 0f8cbf2d 4390ddfb 7e87143f 6fb16037 8bad1186 3661b4e1 7ac728bf 9fb73938 d840529c 9f2afdc7 24274b86 0ecd3ed0 5a6f08db ec1bbb1f 3b726c51 29907514 a8da13ed 5627b90f 9e114c3a 95187a8a 78707b28 04a85aca e64672c6 bc0dc64f 2f1b809c 99f1812e d5a7be0f 53b9816b 6da2bb5e 1226c5c7 28561501 b8f03279 0ea6f175 56ffda60 e210c02a d48e0147 ab00f71d 4a6e0602 ee40cf54 b6cc6803 9572d5b8 71f8279c 0b4281df 52ad0f74 5116be42 c8cb3283 45d19fa5",
+    "chapters 5": "c44ee264 3fc328f3 668e9a21 71669a13 5f0cd640 14a165ce 7e87143f 3af181c7 3ebfa009 e1602aab aea1b87d 7ac728bf 9fb73938 d840529c 9f2afdc7 24274b86 0ecd3ed0 5a6f08db ec1bbb1f 3b726c51 29907514 a8da13ed 5627b90f 9e114c3a 95187a8a 78707b28 04a85aca e64672c6 bc0dc64f 2f1b809c 99f1812e d5a7be0f 53b9816b 6da2bb5e 1226c5c7 28561501 b8f03279 0ea6f175 56ffda60 e210c02a d48e0147 ab00f71d 4a6e0602 ee40cf54 b6cc6803 9572d5b8 71f8279c 0b4281df 52ad0f74 5116be42 c8cb3283 45d19fa5",
     "chapters 6": "c7e4ddc5 042fe2d3 9805c305 95ed35f6 ad9bdee4 d698f3a0 cd32cab0 a3412a48 afb2a281 4f0c70c9 d7e31271 9401d313 fd75ad42 e31c333c 88ce7f70 cc390541 b1bf4dd0 3c9de63e 24f18f4b 826910b6 8632188e 9342de35 bd1515f4 0eb4f580 e7e7b3fd 25e9e4d8 0d0ab255 04bbb897 cadae186 c2f67624 f668c231 54e34f0e 95180c9b 846460c1 bcc438b1 f05adef9 bd255e96",
     "chapters 7": "1b257e9b acfd1695 d8cab802 73016630 6f87c63f 3c35f0a8 4c62f459 a16f179c 2eadbbca f50c579e d3674dce d4fa9fdb 797627f5 819210b1 d2512b54 10f20230 af58465f bc4c14d7 540bd9a2 d65c856c 024df56a 28417fd0 fe9c23e1 f1d22310 a7830855 f56c6582 3c52a9c3 540ab55f 7057b034 5b43853b e8376b8c 3fcf2ee5 d19a3f0d 36cdc291 5f19157b 542a8dc3 93c49510 44eeba4d 4cd97742 75fdb850 eb92c78c 701621bb e10d7635 55ad55e3 f6750dea e4136b2f bbb5fdda 416a259d 94869070 46bdd20e 5785c39e d195b06a d02c2ba8",
     "chapters 8": "e6296652 4832b351 c8ae3b61 c6576278 02c38c1e a4f4b11e 6483163c 62eed1e4 f2f5c419 0572346e 5337b7cd c95ccb5c db848943 1312762c f95dbcab d10b734a ff7a974a 3b87f035 69dc4874 e7f10f5f 6e0bcea2 28c33a10 b52ea3f7 b0d40b59 b73030a3 207b209d d0e34af7 6700fcf8 9e50ed97 7f66c58f 7d2895c0 bf605e96 a5c65bf2",
@@ -4181,7 +4211,7 @@
     "witness": "e1534c7f 35f0366b 062cbf48 da987bf6 a2c719a9 47c43454 14354768 f868a113 73caa1b5 4cbe83c4 1dd3c0cb 8906a41e",
     "unknown": "2963194f 6015d924 773c3fdb 6c0fccbc 515301fd d93bc166 ae147e98 be1d6153 5f2f2f19 b6c17a18 d27938d3 7a4ea0b7 4836f5fd 5fb74abe 3912fc2c 5189ae6a eea96864 454a89b4 508d183d a45ab09b 3ee1ca69",
     "sourceIntro": "25e1b8fa 7a7a4300 b27bd12e c450c4ad 3faa8015 c4e4f03b a6dc0f2f 5e2aebc0 bb954685 e576eb61 28790881",
-    "sources": "6bbd7d77 0b90f8ef e5af29e9 5eb11cbe 06e6e9f5 68013246 f112c161 bbd197c6 43c67f31 ee69c10b cbc2ee69 58eb837c 645ca510 b93e65e6 1fa6d542 59db3ae0 654643af 36e546d2 b850c9db f0731c18 892b55de 4d02573c e7e84e0f 459ed3dc c89654ea e5591ffd c4fecb9d a7dbf231 c17f14a4 8cc017d6 d876249e ff455a89 b92bd4d3 323be63f 0b3b1da3 6e6748b4 fdfe8210 c1072fd3 6c040bb9 f0f50c57 841fe482 d980aabf 2a99f6f9 41b06baf eb2f1929 ff63447c 0d156d20 71d4ca1e 9aa0f800 bd54207a adb4b9d0 d742385b 5651ea12 ea5ae9c7 fb5e9aca 33e2911b 5d945cb1 6bcf8f76 82d2ba8a 4bd7607f 7996823e 277f19f1 45ee9e57 aec5706d b5749322 d7d340f7 921a39ef b845f059 9fbd5608 5169fbc4 781d2669 5f04cc1a fc6c71f0 e61187cb 76941d91 9a628d4e 01704601 72828334 1c74238d 4f7aaba3 28b43b84 4bbda484 607005e8 5ad2706f c20d2a98 c0b83686 5c567dcf e63d8df5 a24e12e0 88253745 9a4104cd bf1875ec 54388426 56cf2966 6c0f8c62 1d0a4b69 93f652cb 7610ed3f 730c85db a9c912f1 ec08ac34 10c178c1 4ecb907b 8de19f39 38bcce3c af824382 a287f096 87f18626 a78a6fb9 11a87658 9b8094d5 75884490 eef0422e ebfc695d 4fb1e229 3224c33b ce90c4eb 8c269a05 82eae284 84fd4148 b9272313 a097ce3e 65ffffb1 b73b7f0a fadd1ade c23d0565 c5d7e6bc b9a662f3 cd9202dd 6c4eb639 0b4db0f7 3e362496 5fb39b43 efd9c4f8 683ddf70 b2c33bd6 84a3905e aa14225c c8864cfc 80e6bdb1 f08e8d9e e559785e 0778dd72 0c8dca03 9a986b45 27a048c0 65dd1801 32742daf 5fa9c910 baaa2ad2 009d5728 d955284a 706283f2 e7b499a8 3bfccc9e 1db9fd9a 07c183e4 4ee89c39 d60e973a 6e037324 409d072d dd69c4dd b7aa0128 2ac4cd60 65244ced b6f70031 cc75f1b8 b22ed03d 2a32b931 74194120 ebdd2e34 9653bcc7 a16e5fbb 2f3c1eb2 9cfe9681 2d2f2627 02c3de3a d0645373 852bf6c1 32296099 eed0f01c da48e176 f4e9abe9 b8a8a22d a7a31a9f 7da586c2 32a31d9f e3349403 02589700 e2418971 a20cffab 41adfdd3 48e60fbc 222a355f b4254477 6342f5ce 30cdbdb3 ce45d476 4e839c51 7b5342fa f80742aa 70c67603 02dd6d12 8e4ce7a6 8d31746e 00d350fc 42689071 f2171d1d c830ac2a d1875352 66d1f804 0bba90e7 c9d953f1 227e91be 262b720b e7fb440b 8b6622d7 245b408c 99ffea3b 76b9fedf 8c8feefe d69644b0 54107bab c361922e 3df7770f",
+    "sources": "e4661359 0b90f8ef e5af29e9 5eb11cbe 06e6e9f5 68013246 f112c161 bbd197c6 43c67f31 ee69c10b cbc2ee69 58eb837c 663163d9 addd9d32 b93e65e6 1fa6d542 59db3ae0 654643af 36e546d2 b850c9db f0731c18 892b55de 4d02573c e7e84e0f 459ed3dc c89654ea e5591ffd c4fecb9d a7dbf231 c17f14a4 8cc017d6 d876249e ff455a89 b92bd4d3 323be63f 0b3b1da3 6e6748b4 fdfe8210 c1072fd3 6c040bb9 f0f50c57 841fe482 d980aabf 2a99f6f9 41b06baf eb2f1929 ff63447c 0d156d20 71d4ca1e 9aa0f800 bd54207a adb4b9d0 d742385b 5651ea12 ea5ae9c7 fb5e9aca 33e2911b 5d945cb1 6bcf8f76 82d2ba8a 4bd7607f 7996823e 277f19f1 45ee9e57 aec5706d b5749322 d7d340f7 921a39ef b845f059 9fbd5608 5169fbc4 781d2669 5f04cc1a fc6c71f0 e61187cb 76941d91 9a628d4e 01704601 72828334 1c74238d 4f7aaba3 28b43b84 4bbda484 607005e8 5ad2706f c20d2a98 c0b83686 5c567dcf e63d8df5 a24e12e0 88253745 9a4104cd bf1875ec 54388426 56cf2966 6c0f8c62 1d0a4b69 93f652cb 7610ed3f 730c85db a9c912f1 ec08ac34 10c178c1 4ecb907b 8de19f39 38bcce3c af824382 a287f096 87f18626 a78a6fb9 11a87658 9b8094d5 75884490 eef0422e ebfc695d 4fb1e229 3224c33b ce90c4eb 8c269a05 82eae284 84fd4148 b9272313 a097ce3e 65ffffb1 b73b7f0a fadd1ade c23d0565 c5d7e6bc b9a662f3 cd9202dd 6c4eb639 0b4db0f7 3e362496 5fb39b43 efd9c4f8 683ddf70 b2c33bd6 84a3905e aa14225c c8864cfc 80e6bdb1 f08e8d9e e559785e 0778dd72 0c8dca03 9a986b45 27a048c0 65dd1801 32742daf 5fa9c910 baaa2ad2 009d5728 d955284a 706283f2 e7b499a8 3bfccc9e 1db9fd9a 07c183e4 4ee89c39 d60e973a 6e037324 409d072d dd69c4dd b7aa0128 2ac4cd60 65244ced b6f70031 cc75f1b8 b22ed03d 2a32b931 74194120 ebdd2e34 9653bcc7 a16e5fbb 2f3c1eb2 9cfe9681 2d2f2627 02c3de3a d0645373 852bf6c1 32296099 eed0f01c da48e176 f4e9abe9 b8a8a22d a7a31a9f 7da586c2 32a31d9f e3349403 02589700 e2418971 a20cffab 41adfdd3 48e60fbc 222a355f b4254477 6342f5ce 30cdbdb3 ce45d476 4e839c51 7b5342fa f80742aa 70c67603 02dd6d12 8e4ce7a6 8d31746e 00d350fc 42689071 f2171d1d c830ac2a d1875352 66d1f804 0bba90e7 c9d953f1 227e91be 262b720b e7fb440b 8b6622d7 245b408c 99ffea3b 76b9fedf 8c8feefe d69644b0 54107bab c361922e 3df7770f",
     "pictures": "62ad1988 ced01fd5 a1e9f065 d68aad5a 6570f0fa c9a327ad bbda5f73 5613a9f2 f1b38722 990d459d 2b92b4b4 0afc9b49 ac36af75 79a93160 fc11f270 78eaf63c 264f74c4 695c57a6 52a203cd 5249cd1a b9cae360 869f1db3 dd293799 d501d494 45b52201 dbf3bf3e aba7095b b7ad99c0 3a552459",
     "visit": "00928414 c940b3dc d7b61c36 a2076ddd 2ebf99a1 4ba09a9b 3ae974f6 ace76ef0 e4532503 671b308a a6baf500 99631686 02526c3a dd56a901 7f2db842 086a3e1c",
     "reading": "059341da f4d9cfa5 8b187c0e 6e951464 d2269162 5950e020 3df9d9d7 ff9a5781",
