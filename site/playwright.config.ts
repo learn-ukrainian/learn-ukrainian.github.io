@@ -15,7 +15,8 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: {
     baseURL,
-    trace: 'retain-on-failure',
+    // A trace costs the suite about 15% of its test time, and CI never uploads one (#13671).
+    trace: process.env.CI ? 'off' : 'retain-on-failure',
   },
   webServer: {
     command: `npm run preview -- --host ${host} --port ${PORT} --ignore-lock`,
