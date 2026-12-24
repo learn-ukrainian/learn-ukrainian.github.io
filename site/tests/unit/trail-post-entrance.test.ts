@@ -8,8 +8,10 @@ import data from '../../src/data/history/eras.json';
 import { eraHref, eras, parseEras } from '../../src/trail-post/entrance/eras';
 import {
   byLetter,
+  counted,
   hasStories,
   loadStories,
+  ofEra,
   pick,
   placesByFrequency,
   sharedPlaces,
@@ -110,5 +112,20 @@ test('the entrance links every published life once in the list and nothing else 
   const known = new Set([...lives, ...hasStories(stories).map(eraHref)]);
   const used = links('main .story a, main .all, main .era h2 a, main .start');
   expect(used.filter((href) => !known.has(href))).toEqual([]);
-  expect(new Set(used)).toEqual(known);
+  // An era shows all its lives, or six of them and a link that counts them all.
+  for (const era of eras) {
+    const mine = ofEra(stories, era).map(({ href }) => href);
+    const shown = links('#' + era.id + ' .story a');
+    expect(new Set(shown).size, era.id).toBe(Math.min(6, mine.length));
+    expect(
+      shown.filter((href) => !mine.includes(href)),
+      era.id,
+    ).toEqual([]);
+    expect(links('#' + era.id + ' h2 a'), era.id).toEqual(mine.length ? [eraHref(era)] : []);
+    const all = [...document.querySelectorAll('#' + era.id + ' .all')];
+    expect(
+      all.map((a) => [a.getAttribute('href'), a.textContent!.includes(counted(mine.length))]),
+      era.id,
+    ).toEqual(mine.length > 6 ? [[eraHref(era), true]] : []);
+  }
 });
