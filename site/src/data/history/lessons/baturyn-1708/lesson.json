@@ -2,7 +2,7 @@
   "published": true,
   "approved": {
     "page": "plans/history-drafts/baturyn-1708/render/draft.html",
-    "sha256": "276fd3ee53ebd37f2b123f3cac929c4ec6609a581113690310965e3e6b10c775"
+    "sha256": "a62e8231782f9ff7150d51f0eed54113f32a08437b142dffe26d6619cc923d01"
   },
   "year": 1708,
   "era": "quiet",
@@ -329,17 +329,13 @@
             {
               "id": "n12",
               "n": "12",
-              "html": "<a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=2\">Павленко 2009, с. 47–48</a> · <a href=\"http://litopys.org.ua/istrus/rusiv7.htm\">«Історія Русів»</a>, за Вольтером · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=16\">Павленко 2008, с. 14–15</a>."
+              "html": "<a href=\"https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=2\">Павленко 2009, с. 47–48</a> · <a href=\"http://litopys.org.ua/istrus/rusiv7.htm\">«Історія Русів»</a>, за Вольтером · <a href=\"https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=15\">Павленко 2008, с. 14–15</a>."
             }
           ]
         },
         {
           "type": "row",
           "id": "p13",
-          "at": {
-            "stop": "1",
-            "label": "Батурин · жовтень 1708"
-          },
           "body": [
             {
               "type": "text",

@@ -70,7 +70,7 @@ status: held reading copy, not published
 
 Хто лишився вдома? Із одинадцяти городових полків, тобто козацьких полків, приписаних до міст, у Гетьманщині було тільки три. Інші за царськими наказами були далеко: над Балтикою, у Польщі, на Дону. За Десну з гетьманом пішла лише частина людей. У пізній «Історії Русів» він сам каже королеві, що «військо його покинуло». Історик Сергій Павленко заперечує: решта повернулася до Батурина, бо так наказав Мазепа.
 
-> [12 · Павленко 2009, с. 47–48][p09-47] · [«Історія Русів»][rusiv], за Вольтером · [Павленко 2008, с. 14–15][p08-15].
+> [12 · Павленко 2009, с. 47–48][p09-47] · [«Історія Русів»][rusiv], за Вольтером · [Павленко 2008, с. 14–15][p08-14].
 
 У царському таборі тим часом зібралася військова рада. Вона ухвалила: князеві Меншикову з частиною війська «йти добувати Батурин».
 
@@ -440,7 +440,7 @@ status: held reading copy, not published
 [p08-17]: <https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=18>
 [p09-47]: <https://web.archive.org/web/20180921113026id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Heroichna_oborona_hetmanskoi_stolytsi.pdf#page=2>
 [rusiv]: <http://litopys.org.ua/istrus/rusiv7.htm>
-[p08-15]: <https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=16>
+[p08-14]: <https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=15>
 [p08-26]: <https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=27>
 [p08-30]: <https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=31>
 [p08-32]: <https://web.archive.org/web/20180729001716id_/http://shron1.chtyvo.org.ua:80/Pavlenko_Serhii/Riznia_v_Baturyni_2_lystopada_1708_r.pdf#page=33>
