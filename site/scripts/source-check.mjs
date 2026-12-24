@@ -80,7 +80,8 @@ const unnumbered = (html) =>
   html
     .replace(/<span class="back">[\s\S]*?<\/span>/g, '')
     .replace(/(\bid="e[^"]+"[^>]*>(?:<[^>]+>)*)(?:Абзаци?\s)?\d[\d,–\s]*\p{L}?\.\s*/gu, '$1');
-const unnumberedNote = (html) => html.replace(/^((?:<[^>]+>)*)\d+\p{L}?\.\s/u, '$1');
+const unnumberedNote = (html) =>
+  html.replace(/^((?:<[^>]+>)*)\d+\p{L}?\.((?:<\/\w+>)*)\s/u, '$1$2');
 const first = (html) => sentences(words(html)[0] ?? '')[0] ?? '';
 
 const fingerprint = (text) => createHash('sha256').update(text).digest('hex').slice(0, 8);
@@ -114,7 +115,9 @@ export function readerText(page) {
   const numbered = new Map();
   const paragraph = (n) => numbered.get(n) ?? numbered.set(n, []).get(n);
   // `at` says where a text stands: its place, the kind of field, what it is beside, and the lists
-  // that collect the texts of the passages it is part of.
+  // that collect the texts of the passages it is part of. Beside is the first of the lists in
+  // `owner` that is not empty: a note in a row without words belongs to the box or section around,
+  // but never to the whole page.
   const add = ({ place, kind, owner = [], within }, ...texts) => {
     if (!texts.length) return;
     let before = '';
@@ -146,7 +149,7 @@ export function readerText(page) {
       else if (key === 'views' || key === 'nav')
         // A view without a label has no button.
         for (const { label, name, to } of value.filter((one) => one.label))
-          add({ ...at, owner: [name ?? to] }, `Напис на кнопці: ${label}`);
+          add({ ...at, owner: [[name ?? to]] }, `Напис на кнопці: ${label}`);
       else if (/^(?:cells|heads?)$/.test(key)) add(at, value.flatMap(words).join(' | '));
       else
         value.forEach((item, i) =>
@@ -172,6 +175,8 @@ export function readerText(page) {
       const before = found.length;
       const passage = typeof value.n === 'number' ? paragraph(value.n) : [];
       const thing = OWNER.map((name) => value[name]).find((name) => typeof name === 'string');
+      // Another picture says something else, so the notes and the title around it are asked too.
+      if (thing) for (const around of at.within) around.push(thing);
       for (const [name, item] of rest) {
         const inside =
           Array.isArray(value.paragraphs) || name === 'text' || name.startsWith('evidence');
@@ -179,7 +184,9 @@ export function readerText(page) {
         const next = {
           place: !at.place ? name : inside ? at.place : at.place + ' ' + name,
           kind: at.kind + ' ' + name,
-          owner: thing ? [thing] : (at.owner ?? (beside ? passage : undefined)),
+          owner: thing
+            ? [[thing]]
+            : (at.owner ?? (beside ? [passage, ...at.within.slice(1).toReversed()] : undefined)),
           within: beside ? [] : [...at.within, passage],
         };
         if (typeof item === 'string')
@@ -191,12 +198,12 @@ export function readerText(page) {
         else walk(item, next, name);
       }
       if (row && found.length === before)
-        add(value.paragraph ? { ...at, owner: paragraph(value.paragraph) } : at, row);
+        add(value.paragraph ? { ...at, owner: [paragraph(value.paragraph)] } : at, row);
     }
   };
   walk(page, { place: '', kind: '', within: [] }, '');
   return found.map(({ kind, owner, before, place, text }) => ({
-    id: fingerprint([kind, text, before, ...owner].join('\n')),
+    id: fingerprint([kind, text, before, ...(owner.find((list) => list.length) ?? [])].join('\n')),
     words: fingerprint(kind + ' ' + text),
     place,
     text,
@@ -253,6 +260,16 @@ function divide(lines, known) {
 /** The sentences that nobody has compared as they stand on the page now. */
 export const uncompared = (page, record) => divide(readerText(page), compared(record)).open;
 
+/** How many companies read the whole page. Two count together only when both read the same text. */
+function readings(record) {
+  const readers = new Map();
+  for (const { checker, read, of, text } of record?.checks ?? [])
+    if (read === of) readers.set(text, new Set(readers.get(text)).add(MODELS.get(checker)));
+  return Math.max(0, ...[...readers.values()].map(({ size }) => size));
+}
+const wanted = (page) =>
+  Date.parse(page.whats_new?.published) <= Date.parse(ONE_CHECKER_UNTIL) ? 1 : 2;
+
 /** Why this page may not be public. Empty means it may. */
 export function problems(name, page, record) {
   if (!record)
@@ -289,15 +306,9 @@ export function problems(name, page, record) {
         );
     }
   });
-  // Two whole readings count together only when both models read the same text.
-  const readers = new Map();
-  for (const { checker, read, of, text } of record.checks)
-    if (read === of) readers.set(text, new Set(readers.get(text)).add(MODELS.get(checker)));
-  const old = Date.parse(page.whats_new?.published) <= Date.parse(ONE_CHECKER_UNTIL);
-  const most = Math.max(0, ...[...readers.values()].map(({ size }) => size));
-  if (most < (old ? 1 : 2))
+  if (readings(record) < wanted(page))
     out.push(
-      old
+      wanted(page) === 1
         ? `${name}: a model must read the whole page`
         : `${name}: two models from different companies must read the whole of the same text`,
     );
@@ -331,10 +342,11 @@ export const publicPages = () =>
 
 // ---------------------------------------------------------------- the two commands
 
-/** The text to give to the checker: the rules, then the sentences that need comparing. */
-export function order(name, page, record, rules) {
+/** The text to give to the checker: the rules, then the sentences that need an answer. */
+export function order(name, page, record, rules, answers = []) {
   const text = readerText(page);
-  const open = new Set(divide(text, compared(record)).open);
+  const done = new Set(answers.flatMap(({ id = '' }) => id.split(/[\s,]+/)));
+  const open = new Set(divide(text, compared(record)).open.filter(({ id }) => !done.has(id)));
   const places = new Set([...open].map(({ place }) => place));
   const listed = text.filter(({ place }) => places.has(place));
   return [
@@ -381,6 +393,13 @@ export function addCheck(
   if (answers.length && !wrote.length) complaints.push('Name who wrote the sentences with --wrote');
   if (answers.length && wrote.includes(checker))
     complaints.push(`${checker} wrote this text and cannot check it`);
+  const left = [...text.keys()].filter((id) => !ids.has(id));
+  if (answers.length && left.length && readings(record) < wanted(page))
+    complaints.push(
+      `This page still needs a whole reading, and ${left.length} sentences have no answer: ` +
+        `${left.slice(0, 5).join(', ')} … Let the same checker answer the rest, then record all ` +
+        'its answers at once: --answer one.jsonl --answer two.jsonl',
+    );
   if (complaints.length) throw new Error(complaints.join('\n'));
 
   const faults = single
@@ -423,10 +442,10 @@ export function addCheck(
       return kept({ settled }) ? { ...fault, settled } : fault;
     }),
   }));
-  const left = Object.keys(reasons);
-  if (left.length)
+  const unused = Object.keys(reasons);
+  if (unused.length)
     throw new Error(
-      `No open fault ${left.join(', ')}. Name it by its number as it is printed, like 2.5, with a reason`,
+      `No open fault ${unused.join(', ')}. Name it by its number as it is printed, like 2.5, with a reason`,
     );
   return next;
 }
@@ -438,7 +457,8 @@ const HELP = `Compare every statement of a page with its source. Steps: ${RULES}
   npm run source:status                             what is still open on the public pages
 
   <page>              bio/<slug> or hist/<slug>
-  --answer <file>     the checker's answer, one JSON object on a line
+  --answer <file>     the checker's answer, one JSON object on a line; repeat for each file.
+                      order: leave out what these files answer (for a checker who stopped early)
   --checker <model>   who compared, "Gemini 4 Neon" or gemini-4-neon-high
   --wrote <model>     who wrote the sentences that were compared; repeat for each
   --at <commit>       the checker read the page as it was in this commit
@@ -447,7 +467,7 @@ const HELP = `Compare every statement of a page with its source. Steps: ${RULES}
 `;
 
 function main([command, name, ...rest]) {
-  const options = { wrote: [], keep: {} };
+  const options = { wrote: [], keep: {}, answer: [] };
   for (let i = 0; i < rest.length; i += 1) {
     const flag = rest[i];
     if (flag === '--all') options.all = true;
@@ -456,26 +476,26 @@ function main([command, name, ...rest]) {
     else {
       const value = rest[(i += 1)];
       if (flag === '--wrote') options.wrote.push(modelName(value));
+      else if (flag === '--answer') options.answer.push(value);
       else if (flag === '--keep') {
         const [id, ...why] = value.split('=');
         options.keep[id] = why.join('=').trim();
       } else options[flag.slice(2)] = flag === '--checker' ? modelName(value) : value;
     }
   }
+  const answers = options.answer.flatMap((file) =>
+    readFileSync(file, 'utf8')
+      .split('\n')
+      .filter((line) => line.trim().startsWith('{'))
+      .map((line) => JSON.parse(line)),
+  );
   if (command === 'order' && name) {
     const guide = readFileSync(join(repo, RULES), 'utf8');
     const rules = guide.split('<!-- order -->')[1];
     if (!rules) throw new Error(`${RULES} has lost its <!-- order --> marks`);
-    process.stdout.write(
-      order(name, loadPage(name, options.at), options.all ? undefined : loadRecord(name), rules),
-    );
+    const record = options.all ? undefined : loadRecord(name);
+    process.stdout.write(order(name, loadPage(name, options.at), record, rules, answers));
   } else if (command === 'record' && name) {
-    const answers = options.answer
-      ? readFileSync(options.answer, 'utf8')
-          .split('\n')
-          .filter((line) => line.trim().startsWith('{'))
-          .map((line) => JSON.parse(line))
-      : [];
     if (!answers.length && !loadRecord(name)) throw new Error('No answer to record');
     const page = loadPage(name);
     const record = addCheck(loadRecord(name) ?? { page: name }, {

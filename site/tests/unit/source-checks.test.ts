@@ -135,6 +135,7 @@ describe('the record', () => {
     ['M1,1', 'M2,2'],
     ['гонець', 'гоне\u0301ць'],
     ['<strong>1. ', '<strong>7. '],
+    ['<strong>2. <a', '<strong>8.</strong> <strong><a'],
     ['"box":[0,0', '"box":[1,1'],
     // A view without a label has no button.
     ['"name":"sea"', '"name":"west"'],
@@ -230,9 +231,15 @@ describe('the record', () => {
     expect(silent).toHaveLength(3);
     const others = readerText(more).filter(({ id }) => id !== silent[0].id);
     const answers = (lines: { id: string }[]) => lines.map(({ id }) => ({ ...ok, id }));
-    const half = check(undefined, sol, { page: more, answers: answers(others) });
+    const old = { ...more, whats_new: { published: '2026-12-24T06:00:00Z' } };
+    const first = check(undefined, neon, { page: old, checkedPage: page });
+    const half = check(first, sol, { page: old, checkedPage: more, answers: answers(others) });
     expect(order('bio/x', more, half, 'RULES').match(/^- \[.*Хан мовчав/gm)).toHaveLength(2);
-    const closed = check(half, sol, { page: more, answers: answers([silent[0]]) });
+    const closed = check(half, sol, {
+      page: old,
+      checkedPage: more,
+      answers: answers([silent[0]]),
+    });
     expect(order('bio/x', more, closed, 'RULES')).not.toMatch(/^- \[/m);
   });
 
@@ -288,6 +295,63 @@ describe('the record', () => {
     expect(order('bio/x', moved, compared, 'RULES').match(/^- \[/gm)).toHaveLength(1);
     const again = check(compared, sol, { page: moved, answers: [{ ...ok, id }] });
     expect(problems('bio/x', moved, again)).toEqual([]);
+  });
+
+  it('takes a whole reading in two parts, and refuses to record one part alone', () => {
+    // A checker of a page with 2,000 sentences may stop early.
+    const [one, two] = [all().slice(0, 5), all().slice(5)];
+    const first = check(undefined, neon);
+    expect(() => check(first, sol, { answers: one })).toThrow(`${two.length} sentences have no`);
+    const rest = order('bio/x', page, undefined, 'RULES', one).matchAll(/^- \[(\w+)\]/gm);
+    expect([...rest].map(([, id]) => id)).toEqual(two.map(({ id }) => id));
+    expect(problems('bio/x', page, check(first, sol, { answers: [...one, ...two] }))).toEqual([]);
+  });
+
+  // A lesson: a box with a row of words and a row that holds only the notes, as the converter writes it.
+  const box = (words: string, note: string, file: string) => ({
+    title: 'Для допитливих',
+    rows: [
+      { type: 'row', body: [{ html: `<p>${words}</p>` }], notes: [] },
+      { type: 'row', body: [], notes: [{ n: 1, html: `<p>${note}</p>` }] },
+      {
+        type: 'row',
+        body: [{ type: 'pictures', items: [{ file, alt: 'Портрет' }] }],
+        notes: [{ n: 2, html: '<p>Вікісховище.</p>' }],
+      },
+    ],
+  });
+  const lesson = {
+    sections: [
+      { title: 'Аварія', blocks: [box('Реактор вибухнув уночі.', 'Довідка КДБ.', 'reaktor')] },
+      { title: 'Місто', blocks: [box('Мешканців вивезли.', 'Станція про місто.', 'misto')] },
+    ],
+  };
+  const asked = (edit: (lesson: any) => void) => {
+    const now = structuredClone(lesson) as any;
+    edit(now);
+    const answers = readerText(lesson).map(({ id }) => ({ ...ok, id }));
+    const record = check(undefined, sol, { page: lesson, answers });
+    return order('hist/x', now, record, 'RULES').match(/^- \[.*$/gm) ?? [];
+  };
+  it('asks for a note in a row without words when the box around it says something else', () => {
+    const notes = (now: any, i: number) => now.sections[i].blocks[0].rows[1];
+    const edited = asked((now) => {
+      now.sections[0].blocks[0].rows[0].body[0].html = '<p>Реактор вибухнув удень.</p>';
+    });
+    expect(edited.join()).toContain('Довідка КДБ.');
+    expect(edited.join()).not.toContain('Станція про місто.');
+    const swapped = asked((now) => {
+      const [one, two] = [notes(now, 0), notes(now, 1)];
+      [one.notes, two.notes] = [two.notes, one.notes];
+    });
+    expect(swapped).toHaveLength(2);
+  });
+  it('asks for the note of a picture when the picture is another one', () => {
+    const edited = asked((now) => {
+      now.sections[0].blocks[0].rows[2].body[0].items[0].file = 'inshyi';
+    });
+    expect(edited.join()).toContain('Вікісховище.');
+    expect(edited.join()).toContain('Портрет');
   });
 
   it('does not count readings of two different texts as two readings of the page', () => {
