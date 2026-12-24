@@ -64,7 +64,7 @@ fault and how it was settled, and a short fingerprint of every compared sentence
   its caption says beyond the words of its source, to which paragraph a line of the timeline leads, whole paragraphs or list items that
   changed their order, and whether something important is missing.
 
-Pages published by 12:00 UTC on 2026-12-24 need one whole reading, later pages two. The records of the earlier
+Pages published by 16:00 UTC on 2026-12-24 need one whole reading, later pages two. The records of the earlier
 pages follow; until then `source:status` lists each of them as still to come.
 
 ## The order for the checker
