@@ -17,7 +17,7 @@ const url = (time: 'day' | 'night') => {
   return files[file];
 };
 ---
-<span class="scene" data-quiet={era.quiet}>
+<span class="scene">
   <img class="day" src={url('day')} alt="" width="600" height="400" loading="lazy" />
   <img class="night" src={url('night')} alt="" width="600" height="400" loading="lazy" />
 </span>

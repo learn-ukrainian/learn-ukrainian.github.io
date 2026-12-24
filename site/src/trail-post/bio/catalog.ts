@@ -91,20 +91,27 @@ const scheduleSchema = z.strictObject({
   ),
 });
 
-/** First and last year of a label such as "бл. 1201–1264", "?–972" or "нар. 1930". */
-export function yearsOf(label: string): { from: number; to: number } {
+/**
+ * First and last year of a label such as "бл. 1201–1264", "?–972" or "нар. 1930". Where the
+ * label has a question mark, the dates that the life itself gives show when the person was active.
+ */
+export function yearsOf(label: string, dates: string[] = []): { from: number; to: number } {
   const years = (label.match(/\d{3,4}/g) ?? []).map(Number);
   // The only century-only interval starts in 1601. Keep the label approximate.
   if (!years.length && label.includes('1-й пол. XVII ст.')) return { from: 1601, to: 1650 };
   if (!years.length) throw new Error('No year in: ' + label);
-  return {
-    from: Math.min(...years),
-    to: label.startsWith('нар.') ? 9999 : Math.max(...years),
-  };
+  const [from, to] = [Math.min(...years), Math.max(...years)];
+  const active = dates
+    .flatMap((date) => date.match(/\d{3,4}/g) ?? [])
+    .map(Number)
+    .filter((year) => Math.abs(year - to) < 100);
+  if (label.startsWith('?')) return { from: Math.min(from, ...active), to };
+  if (label.endsWith('?')) return { from, to: Math.max(to, ...active) };
+  return { from, to: label.startsWith('нар.') ? new Date().getFullYear() : to };
 }
 
 /** Every person has checked years and a place in time before a life is published. */
-export function placeInTime<T extends Pick<Biography, 'person'>>(
+export function placeInTime<T extends Pick<Biography, 'person'> & Partial<Biography>>(
   people: { n: number; name: string }[],
   schedule: unknown,
   entries: T[],
@@ -114,6 +121,7 @@ export function placeInTime<T extends Pick<Biography, 'person'>>(
   if (
     byId.size !== dates.length ||
     byId.size !== people.length ||
+    new Set(people.map((person) => person.n)).size !== people.length ||
     people.some((person) => !byId.has(person.n))
   ) {
     throw new Error('Timeline must cover each person exactly once');
@@ -126,7 +134,15 @@ export function placeInTime<T extends Pick<Biography, 'person'>>(
   return entries.map((entry) => {
     const row = byId.get(entry.person);
     if (!row) throw new Error('Unlisted person');
-    return { entry, years: row.years, stage: row.stage, ...yearsOf(row.years) };
+    return {
+      entry,
+      years: row.years,
+      stage: row.stage,
+      ...yearsOf(
+        row.years,
+        entry.years?.map(({ date }) => date),
+      ),
+    };
   });
 }
 

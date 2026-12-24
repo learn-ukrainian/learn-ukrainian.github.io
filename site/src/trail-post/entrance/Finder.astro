@@ -1,7 +1,7 @@
 ---
 // The list of all stories of a section. Without JavaScript it is a plain list to open;
 // with JavaScript the field above it searches the same list.
-import { filedUnder, type Group, type Story } from './stories';
+import { eraOf, filedUnder, mainPlaces, type Group, type Story } from './stories';
 
 interface Props {
   groups: Group[];
@@ -17,7 +17,7 @@ const parts = (story: Story) => {
 };
 ---
 <search class="finder">
-  <label class="only-js" for="find">Ім’я, місце або рік</label>
+  <label class="only-js" for="find">Ім’я, місце, доба або рік</label>
   <input class="only-js" id="find" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" />
   {places.length > 0 && (
     <p class="places only-js">
@@ -35,8 +35,8 @@ const parts = (story: Story) => {
             {group.stories.map((story) => {
               const [before, word, after] = parts(story);
               return (
-                <li data-from={story.from} data-to={story.to} data-places={story.places.join('|')}>
-                  <a href={story.href}>{before}<b>{word}</b>{after}</a> <span>{story.years}</span>
+                <li data-from={story.from} data-to={story.to} data-era={eraOf(story).name} data-places={story.places.join('|')}>
+                  <a href={story.href}>{before}<b>{word}</b>{after}</a> <span>{[story.years, ...mainPlaces(story)].join(' · ')}</span>
                 </li>
               );
             })}
@@ -59,6 +59,7 @@ const parts = (story: Story) => {
   const rows = [...finder.querySelectorAll<HTMLElement>('li')].map((row) => ({
     row,
     title: plain(row.querySelector('a')!.textContent!),
+    era: plain(row.dataset.era!),
     places: row.dataset.places!.split('|').filter(Boolean),
     from: Number(row.dataset.from),
     to: Number(row.dataset.to),
@@ -67,12 +68,12 @@ const parts = (story: Story) => {
   function search() {
     const words = plain(field.value).split(/\s+/).filter(Boolean);
     let found = 0;
-    for (const { row, title, places, from, to } of rows) {
+    for (const { row, title, era, places, from, to } of rows) {
       row.querySelector('small')?.remove();
       let place = '';
       const fits = words.every((word) => {
         if (/^\d{3,4}$/.test(word)) return from <= Number(word) && Number(word) <= to;
-        if (title.includes(word)) return true;
+        if (title.includes(word) || era.includes(word)) return true;
         const match = places.find((name) => plain(name).includes(word));
         if (match) place = match;
         return Boolean(match);
@@ -80,7 +81,7 @@ const parts = (story: Story) => {
       row.hidden = !fits;
       if (!fits) continue;
       found += 1;
-      if (place) {
+      if (place && !row.textContent!.includes(place)) {
         const note = document.createElement('small');
         note.textContent = place;
         row.append(' ', note);

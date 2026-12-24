@@ -201,7 +201,12 @@ test('every person in the plan has checked years and a place in time (defect cla
 test('year labels give the years a reader can search by (defect class: approximate_or_living_dates_misread)', () => {
   expect(yearsOf('бл. 1201–1264')).toEqual({ from: 1201, to: 1264 });
   expect(yearsOf('?–972')).toEqual({ from: 972, to: 972 });
-  expect(yearsOf('нар. 1930')).toEqual({ from: 1930, to: 9999 });
+  expect(yearsOf('?–1733', ['1702', '24 листопада 1708', '1990'])).toEqual({
+    from: 1702,
+    to: 1733,
+  });
+  expect(yearsOf('бл. 1740–?', ['1768', '1927'])).toEqual({ from: 1740, to: 1768 });
+  expect(yearsOf('нар. 1930')).toEqual({ from: 1930, to: new Date().getFullYear() });
   expect(() => yearsOf('невідомо')).toThrow(/No year/);
 });
 
@@ -213,6 +218,8 @@ test('unverified dates, partial lists, duplicate IDs and unknown stages stop the
   ]);
   expect(() => place(dates.slice(1))).toThrow(/exactly once/);
   expect(() => place([dates[1], ...dates.slice(1)])).toThrow(/exactly once/);
+  const twice = [people[1], ...people.slice(1)];
+  expect(() => placeInTime(twice, { dates }, [{ person: 10 }])).toThrow(/exactly once/);
   for (const invalid of [
     { checked: false },
     { years: '' },

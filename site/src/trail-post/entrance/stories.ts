@@ -37,7 +37,16 @@ export function loadStories(): Story[] {
     from,
     to,
     stage,
-    places: placesByFrequency(entry.stops.filter((stop) => stop.pin >= 0).map((stop) => stop.town)),
+    // Places on the map come first, then those that have no pin, such as a country.
+    places: [
+      ...new Set(
+        [true, false].flatMap((onMap) =>
+          placesByFrequency(
+            entry.stops.filter((stop) => stop.pin >= 0 === onMap).map((stop) => stop.town),
+          ),
+        ),
+      ),
+    ],
     line: entry.whats_new.uk,
     picture: entry.opening.file,
   }));
@@ -49,7 +58,10 @@ export const inTime = (stories: Story[]) =>
   stories.toSorted((a, b) => a.from - b.from || a.to - b.to);
 
 export const ofEra = (stories: Story[], era: Era) =>
-  stories.filter((story) => era.stages.some((s) => s.id === story.stage));
+  stories.filter((story) => eraOf(story) === era);
+
+export const eraOf = (story: Story) =>
+  eras.find((era) => era.stages.some(({ id }) => id === story.stage))!;
 
 export const hasStories = (stories: Story[]) =>
   eras.filter((era) => ofEra(stories, era).length > 0);

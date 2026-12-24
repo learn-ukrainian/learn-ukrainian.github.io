@@ -51,6 +51,7 @@ for (const width of [390, 1440])
       await expect(page.locator('.finder li')).toHaveCount(410);
       for (const era of await page.locator('section.era').all())
         expect(await era.locator('.story:visible').count()).toBeLessThanOrEqual(6);
+      await expect(page.locator('.era .scene img:visible')).toHaveCount(12);
       const hidden = theme === 'dark' ? '.scene .day' : '.scene .night';
       await expect(page.locator(hidden + ':visible')).toHaveCount(0);
       const { violations } = await new AxeBuilder({ page }).analyze();
@@ -73,11 +74,14 @@ test('a reader finds a story by name, place and year (defect class: story_not_fo
   await field.fill('сковорода');
   await expect(rows).toHaveCount(1);
   await expect(rows).toContainText('Григорій Сковорода');
+  await field.fill('Гетьманщина Сковорода');
+  await expect(rows).toHaveCount(1);
   await field.fill('Галич');
   const inTown = await rows.count();
   expect(inTown).toBeGreaterThan(1);
   await expect(page.getByRole('status')).toHaveText('Знайдено: ' + inTown);
   await field.fill('Галич 1240');
+  expect(await rows.count()).toBeGreaterThan(0);
   expect(await rows.count()).toBeLessThan(inTown);
   for (const row of await rows.all()) {
     expect(Number(await row.getAttribute('data-from'))).toBeLessThanOrEqual(1240);
@@ -109,7 +113,7 @@ test('the largest era shows all its people, stage by stage (defect class: story_
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  test('the plain list opens and leads to every story (defect class: list_needs_script)', async ({
+  test('the plain list opens and links every life with its places (defect class: list_needs_script)', async ({
     page,
     baseURL,
   }) => {
@@ -117,6 +121,10 @@ test.describe('without JavaScript', () => {
     await page.goto('/bio/');
     await expect(page.getByRole('searchbox')).toBeHidden();
     await page.locator('.finder summary').click();
-    await expect(page.locator('.finder li a:visible')).toHaveCount(410);
+    const links = page.locator('.finder li a:visible');
+    const hrefs = await links.evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+    const lives = readdirSync(join(root, 'src/data/bio/entries'));
+    expect(hrefs.sort()).toEqual(lives.map((slug) => '/bio/' + slug + '/').sort());
+    await expect(page.locator('.finder li').filter({ hasText: 'Галич' })).not.toHaveCount(0);
   });
 });

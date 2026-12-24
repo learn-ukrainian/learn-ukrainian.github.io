@@ -4,7 +4,7 @@ import TrailPostShell from '../../../trail-post/shell/TrailPostShell.astro';
 import Scene from '../../../trail-post/entrance/Scene.astro';
 import StoryRow from '../../../trail-post/entrance/StoryRow.astro';
 import '../../../trail-post/entrance/entrance.css';
-import { eraHref, eras } from '../../../trail-post/entrance/eras';
+import { eraHref } from '../../../trail-post/entrance/eras';
 import { section } from '../../../trail-post/bio/section';
 import { hasStories, inTime, loadStories, ofEra } from '../../../trail-post/entrance/stories';
 import { TRAIL_POST_STRINGS as labels } from '../../../trail-post/strings';
@@ -27,7 +27,7 @@ const stages = era.stages
     <a href="/search/">{labels.search.uk}</a>
   </Fragment>
   <div class="wrap way">
-    <div class:list={['hero', 'of-era', { quiet: era.quiet }]}>
+    <div class:list={['hero', { quiet: era.quiet }]}>
       <div class="hail">
         <p class="years">
           {era.mark && <svg aria-hidden="true" viewBox="0 0 64 64"><use href={'#tp-m-' + era.mark} /></svg>}
