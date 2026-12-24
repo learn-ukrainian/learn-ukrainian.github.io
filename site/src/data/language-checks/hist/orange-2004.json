@@ -1,7 +1,7 @@
 {
  "sha256": "637885c9d3e530ea19292e59c4f02408b6b8decc3740894dd919cd8f86416147",
  "not in VESUM": {
-  "міліцейської": { "ULIF": false, "marked wrong": true }
+  "міліцейської": { "ULIF": true, "marked wrong": true }
  },
  "stress": {
   "агітація": [ "агіта́ція" ],
