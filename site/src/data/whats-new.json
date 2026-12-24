@@ -10,6 +10,16 @@
     "en": "For centuries people scratched their names into the walls of Saint Sophia Cathedral in Kyiv. Type your name in Ukrainian and see whether the same one is there."
   },
   {
+    "id": "hist-pereiaslav-baturyn-kruty",
+    "kind": "collection",
+    "href": "/hist/",
+    "uk_title": "Три нові розповіді з історії України",
+    "published": "2026-12-24T21:17:00Z",
+    "en_title": "Three new stories from the history of Ukraine",
+    "uk": "Переяслав 1654 року, Батурин 1708-го, Крути 1918-го. Що ми знаємо про ці дні, хто про них розповів і чого не знаємо досі?",
+    "en": "Pereiaslav in 1654, Baturyn in 1708, Kruty in 1918. What do we know about those days, who told us, and what is still unknown?"
+  },
+  {
     "id": "collection-hist",
     "kind": "collection",
     "href": "/hist/",
