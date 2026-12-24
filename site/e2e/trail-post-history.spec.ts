@@ -71,8 +71,13 @@ test.describe('test build with every lesson published', () => {
           const broken = await page.locator('main img[src]').evaluateAll(async (images) => {
             const failed: string[] = [];
             for (const image of images as HTMLImageElement[]) {
+              // A hidden picture may never load, so waiting for it would only use up the time of the test.
+              if (!image.checkVisibility({ visibilityProperty: true })) {
+                failed.push(image.src + ' is hidden');
+                continue;
+              }
               image.scrollIntoView({ block: 'nearest' });
-              await image.decode().catch(() => failed.push(image.src));
+              await image.decode().catch(() => failed.push(image.src + ' cannot be read'));
             }
             return failed;
           });
