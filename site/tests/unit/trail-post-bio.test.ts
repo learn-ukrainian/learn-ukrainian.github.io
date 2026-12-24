@@ -136,7 +136,8 @@ test('missing, string-valued or retired publication flags cannot create person o
   }
 });
 
-test('every public life keeps its page, its Markdown file and both sizes of every picture (defect class: bio_public_life_route_missing)', () => {
+test('every public life keeps its page, its Markdown file and both sizes of every picture (defect class: bio_public_life_route_missing)', async () => {
+  const container = await AstroContainer.create();
   const images = imagePaths();
   for (const life of catalog().entries) {
     for (const paths of [getStaticPaths(), markdownPaths()]) {
@@ -152,6 +153,12 @@ test('every public life keeps its page, its Markdown file and both sizes of ever
       served.map((path) => path.params.image),
       life.slug,
     ).toEqual(expected);
+    // And the page shows each of them, with the large size for dense screens.
+    const html = await container.renderToString(PersonPage as any, { props: { story: life } });
+    for (const { file } of [life.opening, ...life.pictures]) {
+      const tag = html.match(new RegExp('<img [^>]*src="' + file + '\\.webp"[^>]*>'))?.[0];
+      expect(tag, life.slug + '/' + file).toContain(file + '@2x.webp 2x');
+    }
   }
 });
 
