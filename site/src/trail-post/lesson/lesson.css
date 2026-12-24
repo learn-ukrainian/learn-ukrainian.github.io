@@ -343,7 +343,7 @@
   .exercise [class*='dialogueLinePlayBtn'] svg { width: 13px; height: 13px; }
   .exercise [data-activity='quiz-question']:has(> [data-activity='listening-host']):not(:has(img)) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; }
   .exercise [data-activity='quiz-question']:has(> [data-activity='listening-host']):not(:has(img)) > :not([data-activity='listening-host'], [data-activity='quiz-options']) { flex-basis: 100%; }
-  .exercise [data-activity='quiz-question']:has(> [data-activity='listening-host']):not(:has(img)) > :is([data-activity='listening-host'], [data-activity='quiz-options']) { margin: 0; }
+  .exercise [data-activity='quiz-question']:has(> [data-activity='listening-host']):not(:has(img)) > :is([data-activity='listening-host'], [data-activity='quiz-options']) { margin: 0.3rem 0; }
   .exercise [class*='mediaChoice'] { display: flex; flex-direction: row; align-items: center; gap: 0.4rem; margin-right: 0.8rem; }
   .exercise [data-activity='quiz-options']:has(img) { display: grid; grid-template-columns: repeat(3, minmax(0, 10.8rem)); }
   .exercise [data-activity='quiz-options']:has(img) [class*='mediaChoice'] { margin: 0; }

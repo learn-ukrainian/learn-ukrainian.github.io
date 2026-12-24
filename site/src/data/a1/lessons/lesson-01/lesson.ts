@@ -180,7 +180,7 @@ const QUESTION = 'Як вас зва́ти? asks the other person’s name.';
 export const exercises = {
   signs: [
     readSign('taxi', 'ТАКСІ', 'taksi', [['a taxi', true, 'ТАКСІ means “taxi”.'], ['a tax office', false, 'This sign is for a ride across town.'], ['a tattoo', false, 'The three letters after ТА complete the word for “taxi”.']]),
-    readSign('metro', 'МЕТРО', 'metro', [['an underground train', true, 'МЕТРО is the city’s underground railway.'], ['a market', false, 'Here М starts the five-letter word for “metro”.'], ['a parking meter', false, 'The P shape before the final O is the clue to “metro”.']]),
+    readSign('metro', 'МЕТРО', 'metro', [['an underground railway', true, 'МЕТРО is the city’s underground railway.'], ['a market', false, 'Here М starts the five-letter word for “metro”.'], ['a parking meter', false, 'The P shape before the final O is the clue to “metro”.']]),
     readSign('theatre', 'ТЕАТР', 'teatr', [['a theatre', true, 'ТЕАТР means “theatre”.'], ['a tea room', false, 'The first three letters are only part of “theatre”.'], ['a tyre shop', false, 'This is the word for “theatre” you heard earlier.']]),
     readSign('restaurant', 'РЕСТОРАН', 'restoran', [['a restaurant', true, 'РЕСТОРАН means “restaurant”.'], ['a rest room', false, 'This is a place to eat.'], ['a post office', false, 'This is the restaurant sign with the P shape.']]),
     readSign('cafe', 'КАВА', 'kava', [['coffee', true, 'КАВА means “coffee”.'], ['a cave', false, 'This is the word on the café sign.'], ['cake', false, 'The sign names a drink.']]),

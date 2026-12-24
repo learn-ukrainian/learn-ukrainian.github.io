@@ -53,3 +53,4 @@
 | “In вода́ the second vowel has the stress mark.” (exercise 19) | “In вода́ the stress falls on the second vowel.” | The answer is about the stress, not the mark. |
 | “Perfect! You found all the correct letters.” (exercise 2) | “You found all the correct letters.” | The tone. The line belongs to the shared component. |
 | “Repeat!” under the video (exercise 6) | – | It looked like a button. The instruction above says the same. |
+| “an underground train” (exercise 1, the sign МЕТРО) | “an underground railway” | The word names the railway, and the explanation says so. |
