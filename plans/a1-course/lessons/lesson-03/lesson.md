@@ -384,9 +384,9 @@ Vira’s question is informal, the kind friends of friends ask each other. The o
    - **Він тут.** This means “He’s here.”
    - *Heard after the answer:* хто
 5. ▶ You meet a friend of a friend. How do you reply?
-   - **Мене́ зва́ти …** ✓ Your name goes straight after these words.
-   - **Він там.** “He’s over there” tells someone where to look.
-   - **Це кіт.** This means “It’s a cat.”
+   - **Мене́ зва́ти …** ▶ ✓ Your name goes straight after these words.
+   - **Він там.** ▶ “He’s over there” tells someone where to look.
+   - **Це кіт.** ▶ This means “It’s a cat.”
    - *Heard before and after the answer:* Як тебе́ зва́ти?
 
 **Exercise 14. You and Vira.** *Listen to Vira and reply aloud after each line. Give your own name.*
@@ -409,7 +409,8 @@ Keys: а · в · д · е · и · і · к · л · м · н · о · п · р
 5. ▶
 6. ▶
 
-> Words in order: де · ти · два · хто · він · приві́т
+> Heard: де · ти · два · хто · він · приві́т\
+> Answers: де · ти · два · хто · він · привіт
 
 ## 6. Words from this lesson
 
@@ -466,9 +467,9 @@ Keys: а · в · д · е · и · і · к · л · м · н · о · п · р
    - **Він тут.** ✓ “He’s here.” Dmytro is a man’s name ending in **-о**.
    - *Heard after the answer:* він
 5. ▶ How would you reply?
-   - **Ні, це не він.** “No, that’s not him” is about someone else.
-   - **Оди́н, два, три!** This is the count before a photo.
-   - **Мене́ зва́ти …** ✓ “My name is …” answers the question you heard.
+   - **Ні, це не він.** ▶ “No, that’s not him” is about someone else.
+   - **Оди́н, два, три!** ▶ This is the count before a photo.
+   - **Мене́ зва́ти …** ▶ ✓ “My name is …” answers the question you heard.
    - *Heard:* Як тебе́ зва́ти?
 
 ## Voices and pictures
