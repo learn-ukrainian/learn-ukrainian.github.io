@@ -1,0 +1,7 @@
+/* Wide: beside the wall, centred on (331, 490). Upright: under it, centred on (540, 1340). */
+section > p { left: 331px; top: 490px; max-width: 550px; transform: translate(-50%, -50%); font-size: 54px; line-height: 1.18; }
+section > p.title { font-size: 92px; line-height: 1.02; }
+section > p.invite { font-size: 72px; color: #ffb886; }
+.tall section > p { left: 540px; top: 1340px; max-width: 900px; font-size: 72px; }
+.tall section > p.title { font-size: 116px; }
+.tall section > p.invite { font-size: 88px; }
