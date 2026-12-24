@@ -90,3 +90,22 @@
 | Small **з**: the notch on the writing line | just above the writing line | So the copybook writes it. The editor saw the difference. |
 | Small **я** “loops back to the left” | goes round to the left and closes a small oval | The path of the pen can be followed without a picture. |
 | Capital **З**: no word about the next letter | the second curve ends on the writing line, and a stroke leads on from there | The join was missing. |
+
+## After the teacher’s reading of 92e319a838
+
+Gemini 4 Neon read the lesson as a teacher.
+
+| Finding | What changed |
+| --- | --- |
+| Small **б**: the pen is at the top line when the next letter begins below | The text says where the pen lifts and where the next stroke starts. |
+| Capital **Б** doesn’t say how many strokes it has | Three strokes, one sentence each, the hook of the bar included. |
+| Capital **З** can’t lead to the next letter | It can: the 2019 copybook joins Зн and Зр (p. 62). But the text started the stroke at the wrong place. It starts at the bottom of the curve. |
+| **Ь** described with the capital | “small **ь**” |
+| Exercise 9: six words, five recordings | Six recordings. |
+| The two questions for a name had no meaning and no sound, and the reader had not seen **Мене́ зва́ти** in this lesson | A short part, “Names on paper”, with all three phrases, their meaning and sound. The hotel desk is gone. |
+| Capital **Й** sends the reader to a letter they may not know | It stays, and names lesson 3, which teaches the capital **И**. |
+| Exercise 2 leaves out **ь** without a word | One sentence in the instruction. |
+| “Voiced” and “voiceless” are not explained | One sentence, with *b* and *p*. |
+| Small **з** without its loop | The slip is an open curve in place of the loop. |
+| **Ната́ля** without a meaning; no sound at **Бува́й!**; **Там, де банк** not explained | All three added. |
+| No word with **я** in exercise 14 | No change. **я** is taught, and as a wrong key it does its work. |

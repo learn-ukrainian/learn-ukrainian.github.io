@@ -21,7 +21,7 @@ The reading in part 6 brings the day back without a new word.
 | 3 Voiced and voiceless | four pairs of consonants, three pairs of words, the voiced end of a word | 6, 7 | 7 |
 | 4 By hand | the six letters explained one by one, then traced; words with joins | 8, 9 | 11 |
 | 5 In the shop | the talk in the shop, до́брий, і, bread and salt | 10 | 6 |
-| 6 A friend on the street | Як спра́ви?, the two ways to say goodbye, друг, по́друга, дру́зі, a short reading | 11 to 13 | 9 |
+| 6 A friend on the street | Як спра́ви?, the two ways to say goodbye, the name phrases in print, друг, по́друга, дру́зі, a short reading | 11 to 13 | 9 |
 | 7 Words from this lesson | to use, to recognise | 14 | 4 |
 | 8 A short check | six questions | 15 | 2 |
 
@@ -34,7 +34,7 @@ The reading in part 6 brings the day back without a new word.
 | 1 The missing letter | OddOneOut | the shapes of the six letters in words | 6 |
 | 2 With Anna | WatchAndRepeat | saying the five letters that have a sound | 5 |
 | 3 Is it true? | TrueFalse | reading a sentence against a picture; це and це не | 6 |
-| 4 Rice or a lynx? | Quiz | hearing a hard and a soft end | 4 |
+| 4 Rice or a lynx? | Quiz | hearing hard and soft consonants | 4 |
 | 5 With ь or without? | FillIn | spelling the soft sign by ear | 6 |
 | 6 The last sound | GroupSort | voiced and voiceless at the end | 8 |
 | 7 Which one is it? | Quiz | the pairs by ear | 5 |
@@ -55,7 +55,7 @@ Exercise 12 gives the English sentence with each item, because Де сік і х
 ## Words
 
 All words that `words.tsv` gives lesson 4 are in the text, with добре and справа as PR #14267 moves them.
-Back from earlier lessons: Ольга, це, не, а, там, тут, сік, кіт, син, суп, рис, мама, тато, Дякую!, Будь ласка!, Привіт!, and from lesson 3 де, він, ти, Мене звати … and Як вас звати?
+Back from earlier lessons: Ольга, це, не, а, там, тут, сік, кіт, син, суп, рис, мама, тато, Дякую!, Будь ласка!, Привіт!, Як вас звати?, and from lesson 3 де, він, ти, Мене звати … and Як тебе звати?
 To recognise only, because the letters or the pairs need them: банк, готель, музей, йогурт, сіль, зуб, рис, рись, булка, булька, гриб, грип, коза, коса, голод, холод, подруга, Бувай! (lesson 10 teaches it for use).
 Printed Ukrainian uses only the letters of lessons 1 to 4. The two exceptions are Дякую! (ю) and До побачення! (ч), which the learner hears; the text says so.
 магазин is a shop here; журнал comes in lesson 5. The text doesn’t say that магазин can never be anything else, because ULIF has a second noun.
@@ -70,7 +70,7 @@ The usual mistakes are the writer’s own. A teacher should confirm them.
 
 The drawings in `site/src/components/letterStrokes.ts` differ from the copybook in two letters, and the page job must bring them together with the text:
 
-- small **б** has no join from the bottom of the oval;
+- small **б** has no stroke from the bottom of the oval to the next letter;
 - **я** is drawn in two strokes, the copybook writes it in one.
 
 ## Language checks
@@ -93,28 +93,29 @@ Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn.me/wp-conten
 | Дякую!, До побачення! | Anna Ohoiko | `2022/04/9_diakuiu.mp3`, `23_do_pobachennia.mp3` |
 | До побачення! (the shop assistant) | Zhenia Muzyka | `Uk-до побачення.ogg` |
 | Мене звати …, Як вас звати? | Anna Ohoiko | `2022/04/12_mene_zvaty.mp3`, `13_yak_vas_zvaty.mp3` |
+| Як тебе звати? | Zhenia Muzyka | `Uk-Як тебе звати?.ogg`, as in lesson 3 |
 | я, день, син, де, він | Anna Ohoiko | `2022/04/48_ya.mp3`, `88_den.mp3`, `71_syn.mp3`, `32_de.mp3`, `50_vin.mp3` |
 | банк, готель, музей | Anna Ohoiko | `2022/05/45_bank.mp3`, `58_hotel.mp3`, `64_muzei.mp3` |
 | хліб, йогурт, суп, сік, зуб | Anna Ohoiko | `2022/05/22_khlib.mp3`, `45_yohurt.mp3`, `42_sup.mp3`, `50_sik.mp3`, `58_zub.mp3` |
 | Як справи?, Бувай! | Svitlana Churak | `Uk-як справи.ogg`, `Uk-бувай.ogg` |
 | магазин, друг, подруга, друзі, добрий, добре, і, літера, звук | Halia Raptova | `Uk-магазин.ogg` and so on, one file each |
 | рис, булька, гриб, грип, коза, коса, голод, холод, кіт | Halia Raptova | `Uk-рис.ogg` and so on; the three pairs of part 3 have one voice |
-| Андрій, Марія, сіль | Zhenia Muzyka | `Uk-Андрій.ogg`, `Uk-Марія.ogg`, `Uk-сіль.ogg` |
+| Андрій, Марія, Ольга, сіль | Zhenia Muzyka | `Uk-Андрій.ogg`, `Uk-Марія.ogg`, `Uk-Ольга.ogg`, `Uk-сіль.ogg` |
 | рись, булка, Наталя | Tohaomg | `LL-Q8798 (ukr)-Tohaomg-рись.wav` and so on |
 | Letter videos | Anna Ohoiko | YouTube: Б `V1hxBE_JbGg`, З `BhASNxitC1A`, Г `gVnclpSI0DU`, Й `aq0cjB90s3w`, Я `yhSAf41LX8I`, Ь `cJlal8XKBxo` |
 
 “Хліб, будь ласка.” is `22_khlib` and `8_bud_laska`, one after the other. Anna also has друг, подруга and друзі in one file, `2022/05/70_druh_podruha_druzi.mp3`, which the page job can cut.
-The words that return in the sentences (це, не, а, там, тут, мама, тато) have the files of lesson 2, Ольга the file of lesson 1.
+The words that return in the sentences (це, не, а, там, тут, мама, тато) have the files of lesson 2.
 
 ## Drawings
 
-All from `site/src/trail-post/art/register.json`, used unchanged. Lessons 1 and 2 use none of them.
+All from `site/src/trail-post/art/register.json`, used unchanged. Lessons 1 to 3 use none of them.
 
 | Place | Drawing | Source |
 | --- | --- | --- |
 | Cover and part 5 | `apples-and-jug`, a loaf and apples beside a jug | [Jug, early 20th century, KN-21707](https://honchar.org.ua/collections/detail/1128), Malyi Rozhyn |
-| 4 By hand | `bag-of-letters`, letters and a quill | [Woven bag, early 20th century, KN-1311](https://honchar.org.ua/collections/detail/3006), Chernivtsi |
-| 6 A friend on the street | `birds-under-umbrella`, two birds face to face | [Petrykivka panel by Liubov Davydenko, 2012](https://museum.mincult.gov.ua/en/collections/panno-buket-kvitiv-petrykivskyy-rozpys) |
+| 3 Voiced and voiceless | `twin-pots`, two pots with one handle, for the pairs | [Twin pots by Vasyl Shostopalets, 1872, KN-8060](https://honchar.org.ua/collections/detail/519), Sokal |
+| 6 A friend on the street | `market-tram`, a tram, a tower and a stall | [Decorated egg “Fish”, 1950–1980, NDF-3189](https://honchar.org.ua/collections/detail/1357), Ivano-Frankivsk region |
 
 To draw for the exercises, in the manner of `lesson-01/pictures.ts`: bread, a shop window, a mushroom, a tooth, rice, a lynx, a bread roll, a bubble, and houses with the signs ГОТЕЛЬ and МУЗЕЙ. The five signs of part 1 can reuse the sign of lesson 1.
 

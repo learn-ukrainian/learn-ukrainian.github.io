@@ -27,7 +27,7 @@ A **магази́н** is a shop. You’ll meet the Ukrainian word for “magazi
 
 **Й** looks like **и** with a small curved mark on top. **И** is a vowel. **Й** is a consonant, so it doesn’t add a syllable. The two vowels in **музе́й** give it two syllables.
 
-**Я** has two jobs. At the start of a word and after a vowel it stands for two sounds, **й** and **а**, as in **я** ▶ and **Марі́я** ▶. After a consonant it stands for just one sound, **а**, and shows that the consonant is soft, as in **Ната́ля** ▶.
+**Я** has two jobs. At the start of a word and after a vowel it stands for two sounds, **й** and **а**, as in **я** ▶ and **Марі́я** ▶. After a consonant it stands for just one sound, **а**, and shows that the consonant is soft, as in the name **Ната́ля** ▶, Natalia.
 
 ### Five signs
 
@@ -53,7 +53,7 @@ Signs often use capitals. You now know every letter on these five.
 
 > Heard after each answer: the chosen word
 
-**Exercise 2. With Anna.** *Watch Anna, then say each letter and its word aloud.*
+**Exercise 2. With Anna.** *Watch Anna, then say each letter and its word aloud. The soft sign has the next part to itself.*
 
 1. Б: банк ▶
 2. З: зуб ▶
@@ -111,7 +111,7 @@ Sometimes a soft consonant is all that distinguishes one word from another.
 
 ## 3. Voiced and voiceless
 
-Many Ukrainian consonants come in pairs, like **б** and **п**. **Б** is voiced and **п** is voiceless.
+Many Ukrainian consonants come in pairs, like **б** and **п**. **Б** is voiced and **п** is voiceless. You use your voice for the first and only your breath for the second, just as with *b* and *p* in English.
 
 | | | | | |
 | --- | :---: | :---: | :---: | :---: |
@@ -169,15 +169,15 @@ Both turns in small **г** are rounded. Sharp corners make it look like an Engli
 
 Small **з** begins on the left, just below the middle line. The pen curves up and over to the right, then down to a small notch just above the writing line. It dips below the line, loops back up on the left and crosses the writing line towards the next letter.
 
-Capital **З** starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. The second curve ends on the writing line with a small turn on the left, and from there a stroke leads to the next letter.
+Capital **З** starts on the left, just below the top line. The pen curves to the right and back to the left, makes a small notch, then repeats the curve. The second curve ends on the writing line with a small curl to the left. The stroke to the next letter starts at the bottom of that curve and runs to the right.
 
-Without the loop below the line, small **з** looks like the number 3.
+If the second half ends in an open curve and not in a loop, small **з** looks like the number 3.
 
 ### The letter Б б
 
-Small **б** begins with an oval. The pen starts on the right at the middle line, curves round to the left and down to the writing line, then comes up the right side to close the oval. It continues to the top line and turns a little to the right. The next letter joins at the bottom of the oval.
+Small **б** begins with an oval. The pen starts on the right at the middle line, curves round to the left and down to the writing line, then comes up the right side to close the oval. It continues to the top line and turns a little to the right. Here the pen lifts. The stroke to the next letter starts at the bottom of the oval.
 
-For capital **Б**, the pen slopes down from the top line and curls to the left at the writing line. From the middle of the stem it curves out to the right and back to the foot of the stem. The last stroke runs from left to right along the top line.
+Capital **Б** takes three strokes. The first slopes down from the top line and curls to the left at the writing line. The second leaves the stem near the middle line, curves out to the right and down to the writing line, and ends in a small curl beside the stem. The third is the bar along the top line, with the same small hook on the left as in **Г**.
 
 Small **б** is as tall as a capital. If the pen stops at the middle line, all that’s left is an **о**.
 
@@ -185,7 +185,7 @@ Small **б** is as tall as a capital. If the pen stops at the middle line, all t
 
 Small **й** starts like **и**. The pen goes from the middle line down to the writing line, turns to the right and climbs back to the middle line. It comes down to the writing line again and finishes with the short stroke up. The curved mark above the letter comes last, from left to right.
 
-Capital **Й** is a capital **И** with the same mark, also added last.
+Capital **Й** is the capital **И** of lesson 3 with the same mark, also added last.
 
 Without the mark, the letter is **и**.
 
@@ -199,7 +199,7 @@ The hook joins **я** to the letter before it. Without it, **я** looks like the
 
 ### The letter Ь ь
 
-For **Ь**, the pen starts at the middle line and comes straight down to the writing line. It turns right, curves up and back to the left and closes a small oval against the stem. The letter before it joins at the top of the stem, as in *нь* and *ль*. No word begins with the soft sign, so it has no capital in ordinary handwriting.
+For small **ь**, the pen starts at the middle line and comes straight down to the writing line. It turns right, curves up and back to the left and closes a small oval against the stem. The letter before it joins at the top of the stem, as in *нь* and *ль*. No word begins with the soft sign, so it has no capital in ordinary handwriting.
 
 If the stem rises above the middle line, **ь** looks like **в**.
 
@@ -213,7 +213,7 @@ If the stem rises above the middle line, **ь** looks like **в**.
 
 *я* · *хліб* · *друг* · *магазин* · *добрий* · *день*
 
-> Heard with the words: я · хліб · друг · магази́н · до́брий день\
+> Heard with the words: я · хліб · друг · магази́н · до́брий · день\
 > Copied without help: *добрий* · *день*
 
 ## 5. In the shop
@@ -260,14 +260,28 @@ Outside, Andrii meets Mariia. She can smell the bread too.
 | Andrii | **Приві́т! До́бре. А ти як?** | Hi! Fine. And you? |
 | Mariia | **До́бре. О, хліб! А де магази́н?** | Fine. Oh, bread! Where’s the shop? |
 | Andrii | **Там, де банк.** | Over there, by the bank. |
-| Mariia | **Дя́кую! Бува́й!** | Thanks! Bye! |
-| Andrii | **Бува́й!** | Bye! |
+| Mariia | **Дя́кую! Бува́й!** ▶ | Thanks! Bye! |
+| Andrii | **Бува́й!** ▶ | Bye! |
+
+**Там, де банк** is literally “there, where the bank is”. It’s a simple way to point someone to a place.
 
 **Як спра́ви?** ▶ means “How are you?” Here **спра́ви** refers to what’s going on in your life. A simple reply is **До́бре!** ▶ “Fine!”
 
 **Бува́й!** ▶ is how you say goodbye to one friend. It goes with **Приві́т!** In the shop, **До поба́чення!** goes with **До́брий день!**
 
-You might ask a friend of a friend **Як тебе́ зва́ти?** At a hotel desk you’d ask **Як вас зва́ти?** ▶
+### Names on paper
+
+With **з** and **б** you can also read what you’ve only heard so far.
+
+| | |
+| --- | --- |
+| **Як тебе́ зва́ти?** ▶ | What’s your name? (to a friend of a friend or a child) |
+| **Як вас зва́ти?** ▶ | What’s your name? (to a stranger) |
+| **Мене́ зва́ти Андрі́й.** ▶ ▶ | My name is Andrii. |
+
+**Тебе́** is the friendly “you” and **вас** the polite one. The answer is the same for both.
+
+### Friends
 
 A male friend is a **друг** ▶ and a female friend is a **по́друга** ▶. Andrii and Mariia are **дру́зі** ▶, “friends”.
 
@@ -297,7 +311,7 @@ This is Andrii, and this is Mariia. Andrii and Mariia are friends. Where’s And
 | My name is Andrii. | зва́ти · Андрі́й. · Мене́ | **Мене́ зва́ти Андрі́й.** | The name comes last. |
 | Where are the bread and the juice? | і · сік? · Де · хліб | **Де хліб і сік?** | і joins “bread” and “juice”, in that order. |
 | This is a shop, not a bank. | а · Це · банк. · не · магази́н, | **Це магази́н, а не банк.** | не goes just before the word for “bank”. |
-| What’s your name? (to a stranger) | зва́ти? · вас · Як | **Як вас зва́ти?** | The polite form вас goes between “how” and the verb. |
+| What’s your name? (to a stranger) | зва́ти? · вас · Як | **Як вас зва́ти?** | вас is the polite “you”. It comes straight after “how”. |
 
 > Heard after each answer: the words of the sentence
 
@@ -369,4 +383,4 @@ Anna Ohoiko’s recordings come from the free pages of [Ukrainian Lessons](https
 
 Halia Raptova, Zhenia Muzyka, Svitlana Churak and Nicolas Vion recorded most of the single words for the Shtooka Project ([CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)). Tohaomg recorded [lynx](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-рись.wav), [bread roll](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-булка.wav) and [Natalia](https://commons.wikimedia.org/wiki/File:LL-Q8798_(ukr)-Tohaomg-Наталя.wav) for Lingua Libre ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
-The drawings of the milk jug and the bag of letters are based on [a jug](https://honchar.org.ua/collections/detail/1128) from Malyi Rozhyn and [a woven bag](https://honchar.org.ua/collections/detail/3006) from Chernivtsi. Both are in the Ivan Honchar Museum in Kyiv. The design on the umbrella comes from [a painted panel](https://museum.mincult.gov.ua/en/collections/panno-buket-kvitiv-petrykivskyy-rozpys) by Liubov Davydenko in the Petrykivka Museum. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+The drawings of the milk jug and the twin pots are based on [a jug](https://honchar.org.ua/collections/detail/1128) from Malyi Rozhyn and [two joined pots](https://honchar.org.ua/collections/detail/519) made by Vasyl Shostopalets in Sokal in 1872. The patterned fish on the market street comes from [a decorated egg](https://honchar.org.ua/collections/detail/1357) from the Ivano-Frankivsk region. All three are in the Ivan Honchar Museum in Kyiv. Our drawings are free to share ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
