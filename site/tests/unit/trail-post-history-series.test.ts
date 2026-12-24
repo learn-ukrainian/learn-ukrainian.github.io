@@ -8,7 +8,12 @@ import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import HistoryLesson from '../../src/trail-post/history/HistoryLesson.astro';
-import { filesFor, loadLesson, readingMinutes } from '../../src/trail-post/history/catalog';
+import {
+  filesFor,
+  loadLesson,
+  readingMinutes,
+  withoutTags,
+} from '../../src/trail-post/history/catalog';
 import { blocksOf, rowsOf, type LessonData } from '../../src/trail-post/history/lesson';
 import { compareWithApproved, differs, firstDifference } from '../../src/trail-post/history/proof';
 import { lessonFrom, page } from '../helpers/history-lesson';
@@ -26,7 +31,7 @@ const slugs = readdirSync(root).sort();
 // Names that their owners write in two scripts.
 const NAMES = new Set(['Ukraїner']);
 
-const plain = (html: string) => html.replace(/<[^>]*>/g, '').replaceAll('&nbsp;', ' ');
+const plain = (html: string) => withoutTags(html).replaceAll('&nbsp;', ' ');
 // A lesson corrected after its approval lists every correction as a piece of the approved page
 // and what it became: history-corrections/<slug>.json. Any other change still fails.
 const corrections = join(process.cwd(), 'tests/unit/history-corrections');
@@ -118,6 +123,11 @@ describe('checks of the biographies on a lesson', () => {
   ])('sees %s', (_, from, to, message) => {
     expect(page).toContain(from);
     expect(defects(lessonFrom(page.replace(from, to))).join('\n')).toMatch(message);
+  });
+
+  it('reads text without its tags, also after a tag that is never closed (defect class: tag_left_in_plain_text)', () => {
+    expect(withoutTags('<p>Він <b>пі</b>шов.</p>')).toBe('Він пішов.');
+    expect(withoutTags('Він пішов. <script src="a.js"')).toBe('Він пішов. ');
   });
 
   it('sees a picture without a credit, and nothing else on a clean page', () => {

@@ -127,12 +127,14 @@ test('a reader finds a story by name, place and year (defect class: story_not_fo
   const inTown = await rows.count();
   expect(inTown).toBeGreaterThan(1);
   await expect(page.getByRole('status')).toHaveText('Знайдено: ' + inTown);
-  await field.fill('Галич 1240');
+  // The test people get other towns when a life is added, so the year comes from one of them.
+  const year = Number(await rows.first().getAttribute('data-from'));
+  await field.fill('Галич ' + year);
   expect(await rows.count()).toBeGreaterThan(0);
   expect(await rows.count()).toBeLessThan(inTown);
   for (const row of await rows.all()) {
-    expect(Number(await row.getAttribute('data-from'))).toBeLessThanOrEqual(1240);
-    expect(Number(await row.getAttribute('data-to'))).toBeGreaterThanOrEqual(1240);
+    expect(Number(await row.getAttribute('data-from'))).toBeLessThanOrEqual(year);
+    expect(Number(await row.getAttribute('data-to'))).toBeGreaterThanOrEqual(year);
   }
   const place = page.locator('.places button').first();
   await place.click();

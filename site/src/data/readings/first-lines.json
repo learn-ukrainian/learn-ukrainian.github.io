@@ -9,8 +9,11 @@
     "construction": "a person's judgement: what the line needs, and the lesson that teaches it",
     "wordsFrom": "measured by the script",
     "source": "passage id in literary_texts",
-    "read": "which dictionary word a form is, where VESUM allows several"
+    "read": "which dictionary word a form is, where VESUM allows several",
+    "recording": "null, or src and reader of a real recording of this very line; never a synthetic voice",
+    "publicLessons": "lessons that learners can open: whoever publishes a lesson adds its number here, and its line joins the shelf page"
   },
+  "publicLessons": [],
   "read": {"а": "а|conj", "але": "але|conj", "і": "і|conj", "де": "де|adv", "ти": "ти|v_naz", "на": "на|prep", "це": "це|part", "мати": "мати|noun:anim:f:v_naz", "живе": "жити|verb", "нас": "ми|v_zna", "тільки": "тільки|part"},
   "lines": [
     {
@@ -39,7 +42,7 @@
       "stressed": "Де вона́ — там і я.", "homographs": [],
       "author": "Михайло Коцюбинський", "work": "На острові", "translator": null, "year": "1912", "yearBasis": "written",
       "scene": "On an island, a man stays near a stranger and reads her glances as replies.",
-      "sense": {"word": "і", "here": "too; the whole line means \"wherever she is, I am there too\""},
+      "sense": {"word": "і", "here": "too; the whole line means “wherever she is, I am there too”"},
       "construction": {"lesson": 10, "needs": "«Там, де Іван» (lesson 3) turned round, with «і» in the sense of «теж» (lesson 10)"},
       "wordsFrom": 4, "source": "3c9273a1_c0014", "read": {"де": "де|adv", "там": "там|adv", "і": "і|part"}, "recording": null
     },
