@@ -342,7 +342,7 @@
             {
               "id": "n12",
               "n": "12",
-              "html": "<a href=\"https://www.m-zharkikh.name/uk/History/Monographs/SmolenskWar1512-14/Sources/Sep1514.html#4\">Лист Пізона</a>. Що слугу втопили, Пізон знає із чуток: «Я чув». Іншого свідчення про це ми не маємо."
+              "html": "<a href=\"https://www.m-zharkikh.name/uk/History/Monographs/SmolenskWar1512-14/Sources/Sep1514.html#4\">Лист Пізона</a>. Про наказ кинути слугу в річку Пізон лише чув. Іншого свідчення про це ми не маємо."
             }
           ]
         }
@@ -721,14 +721,14 @@
           "body": [
             {
               "type": "text",
-              "html": "Історики цим числам не вірять. Андрій Галушка й Дмитро Вортман пишуть, що кожне військо могло мати від п’ятнадцяти до тридцяти тисяч людей. Гуцул рахує так: до шістнадцяти тисяч проти вісімнадцяти — двадцяти. Є й менші оцінки: по десять — дванадцять тисяч. Здебільшого вважають, що московитів було більше. Скільки загинуло, теж невідомо. Утрати переможців історики тепер оцінюють від п’ятисот людей до чотирьох тисяч."
+              "html": "Історики цим числам не вірять. Андрій Галушка й Дмитро Вортман пишуть, що кожне військо могло мати від п’ятнадцяти до тридцяти тисяч людей. Гуцул рахує так: до шістнадцяти тисяч проти вісімнадцяти — двадцяти. Є й менші оцінки: по десять — дванадцять тисяч. Здебільшого вважають, що московитів було більше. Скільки загинуло, теж невідомо. Переможців, за Гуцулом, полягло приблизно п’ятсот. Юрій Мицик пише, що вони втратили чотири тисячі."
             }
           ],
           "notes": [
             {
               "id": "n26",
               "n": "26",
-              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU1&amp;S21FMT=eiu_all&amp;S21P03=TRN%3D&amp;S21STR=Orshanska_bytva_1514\">Галушка й Вортман, 2021, і давніша стаття Юрія Мицика</a> на тій самій сторінці: 4 тисячі. <a href=\"https://localhistory.org.ua/texts/statti/bitva-velika-i-krivava-z-moskovitom/\">Гуцул</a>: приблизно 500. <a href=\"https://ekmair.ukma.edu.ua/bitstreams/e6f46fdb-3cef-4ba0-b1ca-9d5a4a14a556/download\">Затилюк, с. 285</a>: 10–12 тисяч. Давніший хроніст Олександр Гваньїні писав про 300 загиблих, <a href=\"https://heritage.oa.edu.ua/assets/files/ulyanovskyi_KIO.pdf\">Ульяновський, с. 51</a>."
+              "html": "<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIU&amp;P21DBN=EIU1&amp;S21FMT=eiu_all&amp;S21P03=TRN%3D&amp;S21STR=Orshanska_bytva_1514\">Галушка й Вортман, 2021</a>. На тій самій сторінці стоїть давніша стаття Юрія Мицика: 4 тисячі втрат. <a href=\"https://localhistory.org.ua/texts/statti/bitva-velika-i-krivava-z-moskovitom/\">Гуцул</a>: приблизно 500. <a href=\"https://ekmair.ukma.edu.ua/bitstreams/e6f46fdb-3cef-4ba0-b1ca-9d5a4a14a556/download\">Затилюк, с. 285</a>: 10–12 тисяч. Давніший хроніст Олександр Гваньїні писав про 300 загиблих, <a href=\"https://heritage.oa.edu.ua/assets/files/ulyanovskyi_KIO.pdf\">Ульяновський, с. 51</a>."
             }
           ]
         },
@@ -978,7 +978,7 @@
                   "width": 1059,
                   "height": 1583,
                   "alt": "Сторінка давньої друкованої книжки, рівні рядки латинського тексту.",
-                  "caption": "Одна сторінка листа вмістила і слугу, якого, за чутками, кинули в річку, і шість монет. Лист Пізона надрукували вже 1514 року. <a href=\"https://cbdu.ijppan.pl/id/eprint/10/\">Каталог давніх друків</a>, суспільне надбання."
+                  "caption": "Одна сторінка листа вмістила і слугу, якого, як чув Пізон, наказали кинути в річку, і шість монет. Лист Пізона надрукували вже 1514 року. <a href=\"https://cbdu.ijppan.pl/id/eprint/10/\">Каталог давніх друків</a>, суспільне надбання."
                 }
               ]
             }
@@ -1436,7 +1436,7 @@
             },
             {
               "date": "1517",
-              "here": "Герберштейн провідав бранців у Вільні. <a href=\"https://leibniz-ios.de/fileadmin/mediamanager/010_publikationen/02_dokumente/Herberstein_gesamt.pdf#page=65\">Герберштейн</a>. Рік — <a href=\"https://heritage.oa.edu.ua/assets/files/ulyanovskyi_KIO.pdf\">Ульяновський, с. 57</a>",
+              "here": "Герберштейн провідав бранців у Вільні. <a href=\"https://leibniz-ios.de/fileadmin/mediamanager/010_publikationen/02_dokumente/Herberstein_gesamt.pdf#page=447\">Герберштейн, с. 449</a>. Рік — <a href=\"https://www.proscientia.at/wp-content/uploads/2023/05/Denicolo_Herberstein_Reader_2017.pdf#page=4\">Барбара Деніколо, с. 53</a>",
               "world": "Мартін Лютер написав свої 95 тез. Ладиченко, с. 70"
             },
             {

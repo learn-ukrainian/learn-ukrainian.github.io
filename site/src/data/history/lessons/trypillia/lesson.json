@@ -549,12 +549,12 @@
           "id": "p21",
           "at": {
             "stop": "6",
-            "label": "Тальянки"
+            "label": "Знахідки експедиції"
           },
           "body": [
             {
               "type": "text",
-              "html": "Жодного імені з Майданецького ми не знаємо. А от рука є. Експедиція, яка копає сусідні Тальянки, показує шматок <a class=\"word\" href=\"#w-obmazka\">обмазки</a>, на якому лишився відбиток людської руки. Хтось доторкнувся до вогкої глини, а вогонь зберіг цей дотик."
+              "html": "Жодного імені з Майданецького ми не знаємо. А от рука є. Експедиція, яка копає сусідні Тальянки, показує серед своїх знахідок шматок <a class=\"word\" href=\"#w-obmazka\">обмазки</a>, на якому лишився відбиток людської руки. Де саме його знайшли, не сказано. Хтось доторкнувся до вогкої глини, а вогонь зберіг цей дотик."
             }
           ],
           "notes": [
@@ -1700,7 +1700,7 @@
             {
               "id": "w-protomisto",
               "word": "протомі́сто",
-              "meaning": "так називають трипільські поселення площею 100–340 гектарів. Чи були вони містами, ще сперечаються. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIu&amp;P21DBN=&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Trypilska_kra&amp;Z21ID=\">Енциклопедія історії України</a> · <a href=\"https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/trypillia-megasites-in-context-independent-urban-development-in-chalcolithic-eastern-europe/C33D85AF4EE4BA2D61AAB77D3E399E4D\">Про суперечку</a>"
+              "meaning": "так називають найбільші трипільські поселення. Чи були вони містами, ще сперечаються. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=S&amp;I21DBN=EIu&amp;P21DBN=&amp;S21CNR=20&amp;S21COLORTERMS=0&amp;S21FMT=eiu_all&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21REF=10&amp;S21STN=1&amp;S21STR=Trypilska_kra&amp;Z21ID=\">Енциклопедія історії України</a> · <a href=\"https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/trypillia-megasites-in-context-independent-urban-development-in-chalcolithic-eastern-europe/C33D85AF4EE4BA2D61AAB77D3E399E4D\">Про суперечку</a>"
             }
           ]
         },
