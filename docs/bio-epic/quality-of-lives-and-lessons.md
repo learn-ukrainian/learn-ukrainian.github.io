@@ -50,7 +50,8 @@ sentences corrected after that, Neon 70, both of them 35. The re-check of the ch
 one of them a real slip on a map; so a correction needs its own check.
 The lessons on Rusalka Dnistrova and the last Sich and the life of Palii had no first list, so their figure stands for
 what a finished page holds before any check. Sol named 135 of the 165 corrected sentences, Neon 73, both of them 43.
-The re-check of the changed sentences named 50 more, and 36 of these were corrected as well.
+The re-check of the changed sentences named 59 more, and 42 of these were corrected as well. One led to an older edition
+that prints another year under a letter than the translation we had used.
 
 ## What each step catches
 
