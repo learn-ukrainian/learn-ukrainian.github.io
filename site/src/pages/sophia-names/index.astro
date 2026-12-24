@@ -173,16 +173,20 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
 
   // Answers live in this tab alone, so that a name is asked for once.
   const KEY = 'sophia-names:';
+  // With no room in the storage, every entry in the tab's history carries the answers, so a reload has them too.
   const kept = new Map<string, Answer>();
+  interface Entry { name: string; kept: Map<string, Answer> }
+  function carry(who: string) {
+    try { history.replaceState({ name: who, kept } satisfies Entry, ''); } catch { /* Then this page alone remembers. */ }
+  }
   function remembered(who: string): Answer | null {
     if (kept.has(who)) return kept.get(who)!;
     try { return JSON.parse(sessionStorage.getItem(KEY + who) ?? 'null') as Answer | null; } catch { return null; }
   }
   function remember(who: string, answer: Answer) {
-    kept.set(who, answer);
     try { sessionStorage.setItem(KEY + who, JSON.stringify(answer)); } catch {
-      // No room or no storage: the entry in the tab's history keeps the answer through a reload.
-      try { history.replaceState({ name: who, answer }, ''); } catch { /* Then this page alone remembers. */ }
+      kept.set(who, answer);
+      carry(who);
     }
   }
 
@@ -299,20 +303,22 @@ const women = ['Олена', 'Марфа', 'Анна', 'Уляна'];
   // The name lives in the part of the address that browsers never send, so a link can be shared.
   function open(typed: string) {
     if (location.hash !== '#' + encodeURIComponent(typed)) history.pushState(null, '', '#' + encodeURIComponent(typed));
+    if (kept.size) carry(typed);
     void search(typed);
     $('status').scrollIntoView({ block: 'start' });
   }
   /** A shared link or the Back button fills in the name. It asks the portal nothing. */
   function restore() {
     let typed = '';
-    const saved = history.state as { name: string; answer?: Answer } | null;
-    if (saved?.answer) kept.set(saved.name, saved.answer);
+    const saved = history.state as Entry | null;
+    for (const [who, answer] of saved?.kept ?? []) kept.set(who, answer);
     try { typed = decodeURIComponent(location.hash.slice(1)); } catch { /* A damaged link shows the empty page. */ }
     if (typed === 'main' || typed === 'top') {
       // The skip link keeps what the page shows, and Back to it brings that name again.
-      if (!saved) return history.replaceState({ name }, '');
+      if (!saved) return carry(name);
       typed = saved.name;
     }
+    if (kept.size) carry(typed);
     request.abort();
     request = new AbortController();
     input.value = typed;

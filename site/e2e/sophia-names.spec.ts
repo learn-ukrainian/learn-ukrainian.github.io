@@ -189,8 +189,19 @@ test('defect class: an answer is lost and asked for again when the browser has n
   await expect(page.locator('#found h2')).toHaveText('Роман: 1 напис');
   await page.reload();
   await expect(page.locator('#found h2')).toHaveText('Роман: 1 напис');
-  await type(page, 'Роман');
+  // A repeated name, the skip link, and Back each make or open another entry in the tab's history.
+  await type(page, 'Олена');
+  await page.reload();
+  await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+  await page.evaluate(() => { location.hash = 'main'; });
+  await page.reload();
+  await expect(page.locator('#found h2')).toHaveText('Олена: 1 напис');
+  await page.goBack();
+  await page.goBack();
   await expect(page.locator('#found h2')).toHaveText('Роман: 1 напис');
+  await page.reload();
+  await type(page, 'Марко');
+  await expect(page.locator('#found h2')).toHaveText('Марко: 2 написи');
   expect(seen.asked).toHaveLength(before + 1);
 });
 
