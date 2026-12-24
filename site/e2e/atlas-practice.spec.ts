@@ -1277,11 +1277,18 @@ async function observedAudioVoices(page: Page) {
   });
 }
 
+/** Passes the ten seconds the player waits for a voice. D01 sits them out in real time. */
+async function expectAudioExpired(page: Page) {
+  await page.clock.fastForward(10_000);
+  await expect(page.locator('[data-pronunciation-lemma] [role="status"]')).toHaveText('Audio did not start. Try again.');
+}
+
 async function assertNativeFallback(page: Page) {
   const inventory = await observedAudioVoices(page);
   await test.info().attach('native-voice-inventory.json', { body: JSON.stringify(inventory), contentType: 'application/json' });
   const localUkrainian = inventory.voices.some((voice) => voice.local && voice.lang.toLowerCase().startsWith('uk'));
   const before = await audioLearningState(page);
+  await page.clock.install();
   await audioButton(page).click();
   if (localUkrainian) {
     await expect.poll(() => page.evaluate(() => window.practiceAudioProbe.speech.some((entry) => entry.local && entry.lang === 'uk-UA' && entry.events.includes('start')))).toBe(true);
@@ -1291,7 +1298,7 @@ async function assertNativeFallback(page: Page) {
     await expect(page.locator('[data-pronunciation-lemma] [role="status"]')).toBeEmpty();
     expect(await page.evaluate(() => window.practiceAudioProbe.speech)).toEqual([]);
     test.info().annotations.push({ type: 'native-empty-catalog', description: 'UNKNOWN native Ukrainian capability: empty inventory is not absence proof; finite attempt expiry is observed separately' });
-    await expect(page.locator('[data-pronunciation-lemma] [role="status"]')).toHaveText('Audio did not start. Try again.', { timeout: 12000 });
+    await expectAudioExpired(page);
     await expect(audioButton(page)).toHaveText('Play pronunciation');
     await expect(audioButton(page)).toHaveAttribute('aria-busy', 'false');
   } else {
@@ -1495,7 +1502,7 @@ test.describe('#10706 audio:', () => {
     } else if (!nativeInventory.supported || nativeInventory.voices.length > 0) {
       await expect(page.locator('[data-pronunciation-lemma] [role="status"]')).toHaveText('Audio unavailable. Try again.');
     } else {
-      await expect(page.locator('[data-pronunciation-lemma] [role="status"]')).toHaveText('Audio did not start. Try again.', { timeout: 12000 });
+      await expectAudioExpired(page);
       await expect(audioButton(page)).toHaveAttribute('aria-busy', 'false');
     }
     await assertNativeFallback(page);
