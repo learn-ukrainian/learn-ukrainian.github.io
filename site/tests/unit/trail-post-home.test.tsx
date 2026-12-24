@@ -7,8 +7,6 @@ import { A1_NON_MODULE_SLUGS, A1_UNITS } from '../../src/data/a1-v1-modules';
 import {
   A1_GROUP_ORNAMENTS,
   A1_ORNAMENT_IDS,
-  A1_ORNAMENT_PROVENANCE,
-  A1_SCENE_PROVENANCE,
   TrailPostMotifError,
   buildOrnamentSpriteMarkup,
   extractDecorativeSvgInner,
@@ -203,19 +201,12 @@ describe('Trail Post A1 home data, art, and frame contracts', () => {
     expect(bendNight).toContain('Ivan Honchar Museum 1695');
     expect(bendNight).toContain('https://honchar.org.ua/collections/detail/1695');
     expect(bendNight).toContain('bird');
-    expect(A1_SCENE_PROVENANCE.day.recordId).toBe('1584');
-    expect(A1_SCENE_PROVENANCE.night.recordId).toBe('1695');
 
-    // Clean decorative SVG extraction and provenance credits in motifs.ts.
+    // Clean decorative SVG extraction. trail-post-art.test.ts checks the sources in register.json.
     const extracted = extractDecorativeSvgInner(
       '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="10"/></svg>',
     );
     expect(extracted).toBe('<circle cx="32" cy="32" r="10"/>');
-
-    for (const id of A1_ORNAMENT_IDS) {
-      expect(A1_ORNAMENT_PROVENANCE[id].source.length).toBeGreaterThan(0);
-      expect(A1_ORNAMENT_PROVENANCE[id].url.startsWith('https://')).toBe(true);
-    }
 
     const sprite = buildOrnamentSpriteMarkup([...A1_ORNAMENT_IDS, 'lozenge']);
     expect(sprite).toContain('aria-hidden="true"');

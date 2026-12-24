@@ -312,11 +312,22 @@ runs:
         path: ${{ runner.temp }}/release-cache/bubblewrap/archive.deb
         key: ${{ steps.bubblewrap-pins.outputs.cache-key }}
 
+    # Test for the file; do not hash it. hashFiles() on this 269 MB file sometimes stalled
+    # until its 120-second limit and failed the job.
+    - name: Look for a local Atlas lexicon manifest
+      id: atlas-manifest-local
+      if: inputs.machinery-wheel-only != 'true' && inputs.hydrate-manifest == 'true'
+      shell: bash
+      run: |
+        if [[ -f site/src/data/lexicon-manifest.json ]]; then
+          echo 'present=true' >> "$GITHUB_OUTPUT"
+        fi
+
     # Use the same pointer key and path as deploy-pages and pytest-slow-nightly.
     # An artifact supplied by CI is already local; leave it for the loader to verify.
     - name: Restore Atlas lexicon manifest cache
       id: atlas-manifest-cache
-      if: inputs.machinery-wheel-only != 'true' && inputs.hydrate-manifest == 'true' && hashFiles('site/src/data/lexicon-manifest.json') == ''
+      if: inputs.machinery-wheel-only != 'true' && inputs.hydrate-manifest == 'true' && steps.atlas-manifest-local.outputs.present != 'true'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: site/src/data/lexicon-manifest.json

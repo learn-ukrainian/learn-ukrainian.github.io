@@ -1,0 +1,727 @@
+{
+  "marks": {
+    "acorn": {
+      "file": "acorn.svg",
+      "subject": "Acorn",
+      "description": "A yellow acorn in a green cap with a white zigzag.",
+      "sources": [
+        {
+          "object": "Stove tile by Oleksa Bakhmatiuk, second half of the 19th century, Sheptytsky National Museum in Lviv",
+          "place": "Kosiv",
+          "url": "https://museum.mincult.gov.ua/collections/kakhlya-15888"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "aster": {
+      "file": "aster.svg",
+      "subject": "Blue flower in brush strokes",
+      "description": "A round blue flower with a green ring of petals and a dotted yellow centre.",
+      "sources": [
+        {
+          "object": "Petrykivka painting on paper and porcelain, National Museum of Decorative Arts of Ukraine",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://mdmu.com.ua/en/collections/dekoratyvnyi-rozpys/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "berries": {
+      "file": "berries.svg",
+      "subject": "Guelder-rose berries",
+      "description": "Six red berries hang from a stem with two green leaves.",
+      "sources": [
+        {
+          "object": "Petrykivka painting, UNESCO nomination file, p. 2",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://ich.unesco.org/doc/src/18937-EN.pdf#page=2"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "bird": {
+      "file": "bird.svg",
+      "subject": "Flying bird",
+      "description": "A red and yellow bird with patterned wings flies to the right.",
+      "sources": [
+        {
+          "object": "Decorated egg with a bird and a little tree, 1968, Ivan Honchar Museum, NDF-4494, record 1695",
+          "place": "Kosmach, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1695"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "boat": {
+      "file": "boat.svg",
+      "subject": "“Little boat” lozenge",
+      "description": "A long dark diamond outline with a red diamond inside.",
+      "sources": [
+        {
+          "object": "Embroidery motif “chovnyk” (little boat), History of Decorative Art of Ukraine, p. 18",
+          "place": "Southern districts of the Chernihiv region",
+          "url": "https://www.etnolog.org.ua/pdf/stories/monografiji/2009/ist.dek.myst.pdf#page=18"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "branch": {
+      "file": "branch.svg",
+      "subject": "Stepped flowering branch",
+      "description": "A dark branch with three red square flowers and two green leaves.",
+      "sources": [
+        {
+          "object": "Decorated egg “Konyky” (little horses), 1950s–1980s, Ivan Honchar Museum, NDF-4447, record 1584",
+          "place": "Used in Kosmach, Ivano-Frankivsk region; place of making unknown",
+          "url": "https://honchar.org.ua/collections/detail/1584"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "bud": {
+      "file": "bud.svg",
+      "subject": "Opening flower bud",
+      "description": "A pink and red bud opens above two green leaves.",
+      "sources": [
+        {
+          "object": "Petrykivka brush strokes, teaching study, p. 66",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://mir.dspu.edu.ua/article/download/291095/285303#page=2"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "candle": {
+      "file": "candle.svg",
+      "subject": "Three-branched candlestick",
+      "description": "A red stepped candlestick with three diamond flames.",
+      "sources": [
+        {
+          "object": "Woven towel with birds, two candlesticks and flowerpots, Ivan Honchar Museum, KN-1438, record 2314",
+          "place": "Makyshyn, Chernihiv region",
+          "url": "https://honchar.org.ua/collections/detail/2314"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "cloth": {
+      "file": "cloth.svg",
+      "subject": "Stepped cross from a wool blanket",
+      "description": "A stepped plum-coloured cross with openings and a green square centre.",
+      "sources": [
+        {
+          "object": "Wool blanket by Vasylyna Kalynych, in Knysh’s article, figs. 11–12",
+          "place": "Yavoriv, Kosiv district",
+          "url": "https://nz.lviv.ua/archiv/2019-1/13.pdf#page=6"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "clover": {
+      "file": "clover.svg",
+      "subject": "Clover leaf",
+      "description": "A green three-part leaf with yellow veins.",
+      "sources": [
+        {
+          "object": "Stove tile by Oleksa Bakhmatiuk, second half of the 19th century, Sheptytsky National Museum in Lviv",
+          "place": "Kosiv",
+          "url": "https://museum.mincult.gov.ua/collections/kakhlya-15888"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "cut": {
+      "file": "cut.svg",
+      "subject": "Carved square and lozenges",
+      "description": "Yellow diamonds, one inside another, on a dark square.",
+      "sources": [
+        {
+          "object": "Carved small barrel by Mykola Shkribliak, Ivano-Frankivsk Museum of Local History",
+          "place": "Hutsul region",
+          "url": "https://museum.mincult.gov.ua/en/collections/baryltse"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "dahlia": {
+      "file": "dahlia.svg",
+      "subject": "Red flower in double brush strokes",
+      "description": "A round red and pink flower with a dotted yellow centre.",
+      "sources": [
+        {
+          "object": "Petrykivka painting, UNESCO nomination file, p. 2",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://ich.unesco.org/doc/src/18937-EN.pdf#page=2"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "eight": {
+      "file": "eight.svg",
+      "subject": "Flower with eight petals",
+      "description": "A red flower with eight petals and yellow rays in a dark circle.",
+      "sources": [
+        {
+          "object": "Decorated egg by L. I. Ostapchenko, 1995, after a catalogue of Poltava patterns, Central Ukrainian Regional Museum",
+          "place": "Onufriivka, Kirovohrad region; pattern from the Poltava region",
+          "url": "https://museum.mincult.gov.ua/collections/pysanka-148208"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "eye": {
+      "file": "eye.svg",
+      "subject": "“Ox eye” circles",
+      "description": "Dark, yellow, red and white rings around a yellow dot.",
+      "sources": [
+        {
+          "object": "Decorated egg with a bird and a little tree, 1968, Ivan Honchar Museum, NDF-4494, record 1695",
+          "place": "Kosmach, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1695"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "fish": {
+      "file": "fish.svg",
+      "subject": "Little fish",
+      "description": "The white outline of a fish in a brown circle.",
+      "sources": [
+        {
+          "object": "Decorated eggs with the “little fish” motif, article by Oksana Kosmina",
+          "place": "Podillia",
+          "url": "https://localhistory.org.ua/texts/kolonki/podilski-pisanki-ponad-100-rokiv-tomu-ornamenti-ta-yikhni-nazvi/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "flower": {
+      "file": "flower.svg",
+      "subject": "Tile flower",
+      "description": "A yellow and green flower with a ringed centre.",
+      "sources": [
+        {
+          "object": "Stove tile by Oleksa Bakhmatiuk, second half of the 19th century, Sheptytsky National Museum in Lviv",
+          "place": "Kosiv",
+          "url": "https://museum.mincult.gov.ua/collections/kakhlya-15888"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "garland": {
+      "file": "garland.svg",
+      "subject": "Carpet flower",
+      "description": "A brown flower with five round petals and a green ring in the middle.",
+      "sources": [
+        {
+          "object": "Reshetylivka plant carpets, All-Ukrainian Centre of Embroidery and Carpet Weaving",
+          "place": "Reshetylivka, Poltava region",
+          "url": "https://aucecw.com.ua/kylymarstvo"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "grape": {
+      "file": "grape.svg",
+      "subject": "Stitched bunch of grapes",
+      "description": "A stepped red bunch of grapes under a dark leaf.",
+      "sources": [
+        {
+          "object": "Embroidery with bunches of grapes, History of Decorative Art of Ukraine, p. 18",
+          "place": "Kyiv region",
+          "url": "https://www.etnolog.org.ua/pdf/stories/monografiji/2009/ist.dek.myst.pdf#page=18"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "grid": {
+      "file": "grid.svg",
+      "subject": "Counted stepped diamond",
+      "description": "A stepped red diamond around a dark diamond with a white dot.",
+      "sources": [
+        {
+          "object": "Counted embroidery, History of Decorative Art of Ukraine, pp. 20–21",
+          "place": "Polissia",
+          "url": "https://www.etnolog.org.ua/pdf/stories/monografiji/2009/ist.dek.myst.pdf#page=20"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "hen": {
+      "file": "hen.svg",
+      "subject": "Stitched bird",
+      "description": "A red bird built from small squares, looking to the right.",
+      "sources": [
+        {
+          "object": "Embroidered towels with paired birds and a flowering tree, article in Demiurge, fig. 2",
+          "place": "Poltava region",
+          "url": "https://demiurge.knukim.edu.ua/article/download/300936/293331#page=7"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "hook": {
+      "file": "hook.svg",
+      "subject": "Stepped grid with hooks",
+      "description": "A stepped diamond of dark, red, yellow and green squares with a turning blue centre.",
+      "sources": [
+        {
+          "object": "Embroidered towel, Ivan Honchar Museum, KN-22928",
+          "place": "Studena, Vinnytsia region",
+          "url": "https://baza.honchar.org.ua/upload/2021/12/Honchar_museum_katalog_vishivok_KN_22928.pdf#page=5"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "horse": {
+      "file": "horse.svg",
+      "subject": "Horse with a star on its saddlecloth",
+      "description": "A red horse with a dark mane lifts one front leg. A yellow star shines on its saddlecloth.",
+      "sources": [
+        {
+          "object": "Decorated egg “Konyky” (little horses), 1950s–1980s, Ivan Honchar Museum, NDF-4447, record 1584",
+          "place": "Used in Kosmach, Ivano-Frankivsk region; place of making unknown",
+          "url": "https://honchar.org.ua/collections/detail/1584"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "inlay": {
+      "file": "inlay.svg",
+      "subject": "Carved rosette with inlay",
+      "description": "A brown disc with a toothed rim, a ring of white dots and a dark star.",
+      "sources": [
+        {
+          "object": "Carved and inlaid plate by F. Shkribliak, late 19th century, Ivano-Frankivsk Museum of Local History",
+          "place": "Hutsul region",
+          "url": "https://museum.mincult.gov.ua/collections/tarilka-rizblena"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "kilim": {
+      "file": "kilim.svg",
+      "subject": "Kilim medallion",
+      "description": "A stepped yellow and green medallion on a red band with dark edges.",
+      "sources": [
+        {
+          "object": "“Hutsul” kilim, 1970s, Volyn Regional Museum",
+          "place": "Place of making not recorded",
+          "url": "https://museum.mincult.gov.ua/collections/kylym-34518"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "lace": {
+      "file": "lace.svg",
+      "subject": "Whitework squares",
+      "description": "Pale squares cut into a grey-brown cloth.",
+      "sources": [
+        {
+          "object": "White-on-white embroidery, All-Ukrainian Centre of Embroidery and Carpet Weaving",
+          "place": "Reshetylivka, Poltava region",
+          "url": "https://aucecw.com.ua/vyshyvka"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "leaf": {
+      "file": "leaf.svg",
+      "subject": "Pink leaf with four lobes",
+      "description": "Four pink lobes around a dark dot, inside a diamond outline.",
+      "sources": [
+        {
+          "object": "Decorated egg with pink four-lobed leaves, 1907, EP 60247, in Halyna Ivashkiv’s study, p. 1281",
+          "place": "Volyn",
+          "url": "https://nz.lviv.ua/archiv/2024-5/24.pdf"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "loom": {
+      "file": "loom.svg",
+      "subject": "Woven flower in a diamond",
+      "description": "A white flower with eight petals in a red diamond.",
+      "sources": [
+        {
+          "object": "Woven Krolevets towel by Valentyna Hetsevych, 2001, Museum of Krolevets Weaving",
+          "place": "Krolevets, Sumy region",
+          "url": "https://museum.mincult.gov.ua/collections/rushnyk-tkanyy-krolevetskyy-136419"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "lozenge": {
+      "file": "lozenge.svg",
+      "subject": "Divided lozenge",
+      "description": "Red, dark and yellow diamonds, one inside another, around a white centre.",
+      "sources": [
+        {
+          "object": "Decorated egg “Konyky” (little horses), 1950s–1980s, Ivan Honchar Museum, NDF-4447, record 1584",
+          "place": "Used in Kosmach, Ivano-Frankivsk region; place of making unknown",
+          "url": "https://honchar.org.ua/collections/detail/1584"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "needle": {
+      "file": "needle.svg",
+      "subject": "Little tree",
+      "description": "A green branching stem with one red dot on top and two yellow dots beside it.",
+      "sources": [
+        {
+          "object": "Decorated egg with a bird and a little tree, 1968, Ivan Honchar Museum, NDF-4494, record 1695",
+          "place": "Kosmach, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1695"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "oak": {
+      "file": "oak.svg",
+      "subject": "Oak leaf",
+      "description": "A red oak leaf with yellow veins and a dark edge.",
+      "sources": [
+        {
+          "object": "Decorated egg “Oak leaves”, 1950–1980, Ivan Honchar Museum, NDF-3132, record 1354",
+          "place": "Zaporizhzhia region, by the Sea of Azov",
+          "url": "https://honchar.org.ua/collections/detail/1354"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "paper": {
+      "file": "paper.svg",
+      "subject": "Folded paper tree",
+      "description": "A green paper-cut tree, the same on both sides.",
+      "sources": [
+        {
+          "object": "Paper cutting (vytynanka), Encyclopedia of Modern Ukraine",
+          "place": "Podillia",
+          "url": "https://esu.com.ua/article-34221"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "pin": {
+      "file": "pin.svg",
+      "subject": "Wheel of pin strokes",
+      "description": "Pale drop-shaped strokes turn around a dot in a brown circle.",
+      "sources": [
+        {
+          "object": "Pin-written decorated egg, 1913, in Halyna Ivashkiv’s study, pp. 75–77",
+          "place": "Bitlia, Boiko region",
+          "url": "https://mist.mari.kyiv.ua/article/download/337898/327611#page=4"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "plume": {
+      "file": "plume.svg",
+      "subject": "Feathered branch",
+      "description": "A red upright stem with three pairs of drop-shaped leaves.",
+      "sources": [
+        {
+          "object": "Pin-written decorated egg, 1928, in Halyna Ivashkiv’s study, pp. 76–77",
+          "place": "Lukavytsia, Lemko region",
+          "url": "https://mist.mari.kyiv.ua/article/download/337898/327611#page=4"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "poppy": {
+      "file": "poppy.svg",
+      "subject": "Four-petal rosette",
+      "description": "A red rosette with four petals and four dark dots at the corners.",
+      "sources": [
+        {
+          "object": "Embroidered towel, early 20th century, Sumtsov Kharkiv Historical Museum, Tk-106",
+          "place": "Sloboda Ukraine, Kharkiv Governorate",
+          "url": "https://museum.kh.ua/kolektsiia/tk-106/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "pot": {
+      "file": "pot.svg",
+      "subject": "Flowerpot",
+      "description": "Three round red and yellow flowers grow from a red pot.",
+      "sources": [
+        {
+          "object": "Decorated eggs with flowerpots, in Halyna Ivashkiv’s study, p. 1283",
+          "place": "Kolomyia, Pokuttia",
+          "url": "https://nz.lviv.ua/archiv/2024-5/24.pdf"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ram": {
+      "file": "ram.svg",
+      "subject": "Ram-shaped vessel",
+      "description": "A brown ram with a curled yellow horn and a white flower on its side.",
+      "sources": [
+        {
+          "object": "Ram-shaped vessels, Poshyvailo family museum",
+          "place": "Opishnia, Poltava region",
+          "url": "https://opishne-museum.gov.ua/excursion/marshrut-4/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "ridge": {
+      "file": "ridge.svg",
+      "subject": "Zigzag ridge",
+      "description": "A red, yellow and dark zigzag with three red diamonds.",
+      "sources": [
+        {
+          "object": "Kosmach embroidery, study of the Kolomyia museum",
+          "place": "Kosmach, Ivano-Frankivsk region",
+          "url": "https://www.kolomyya.org/museum/publications/03.htm"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "rose": {
+      "file": "../bio/rose.svg",
+      "subject": "Stepped rose",
+      "description": "A stepped red rose with two grey leaves.",
+      "sources": [
+        {
+          "object": "Woman’s shirt by Amaliia Sotnykova, early 20th century, Sumtsov Kharkiv Historical Museum, Tk-4041",
+          "place": "Sloboda Ukraine, Kharkiv Governorate",
+          "url": "https://museum.kh.ua/kolektsiia/tk-4041/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "seam": {
+      "file": "seam.svg",
+      "subject": "Lozenge with side crosses",
+      "description": "A dark, yellow and red diamond with a small red cross on each side.",
+      "sources": [
+        {
+          "object": "Embroidered shoulder piece, early 20th century, Kobrynskyi Museum in Kolomyia",
+          "place": "Place of making not recorded",
+          "url": "https://museum.mincult.gov.ua/collections/vustavka-127345"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "shears": {
+      "file": "shears.svg",
+      "subject": "Folded paper sun",
+      "description": "A blue paper-cut circle with eight white petals.",
+      "sources": [
+        {
+          "object": "Paper cutting (vytynanka), Encyclopedia of Modern Ukraine",
+          "place": "Podillia",
+          "url": "https://esu.com.ua/article-34221"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "slant": {
+      "file": "slant.svg",
+      "subject": "Stitched sprig",
+      "description": "A dark cross-stitch sprig with three red flowers between four stepped corners.",
+      "sources": [
+        {
+          "object": "Woman’s shirt, early 20th century, Sumtsov Kharkiv Historical Museum, Tk-5267",
+          "place": "Zmiiv district, Kharkiv Governorate",
+          "url": "https://museum.kh.ua/kolektsiia/tk-5267/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "spray": {
+      "file": "spray.svg",
+      "subject": "Running spray",
+      "description": "A bending green spray of narrow leaves ends in a pink bud.",
+      "sources": [
+        {
+          "object": "Copies of house paintings by Yevheniia Evenbakh, 1913",
+          "place": "Petrykivka, Dnipropetrovsk region",
+          "url": "https://petrykivka.org/exhibitions/evenbakh-petrykivka-1913/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "star": {
+      "file": "star.svg",
+      "subject": "Tile star",
+      "description": "A yellow and green star with four points around a red dot.",
+      "sources": [
+        {
+          "object": "Stove tile by Oleksa Bakhmatiuk, second half of the 19th century, Sheptytsky National Museum in Lviv",
+          "place": "Kosiv",
+          "url": "https://museum.mincult.gov.ua/collections/kakhlya-15888"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "sun": {
+      "file": "sun.svg",
+      "subject": "Large sun",
+      "description": "A yellow sun with pointed rays and a dotted red centre on green.",
+      "sources": [
+        {
+          "object": "Decorated eggs with a sun, Kharkiv regional centre of culture",
+          "place": "Kharkiv region",
+          "url": "https://www.cultura.kh.ua/uk/intangible-cultural-heritage/7224-ukrayinska-pisanka-obednue-ukrayinu"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "teeth": {
+      "file": "teeth.svg",
+      "subject": "Toothed zigzags",
+      "description": "Red and white zigzags on a dark band.",
+      "sources": [
+        {
+          "object": "Counted embroidery, Vinnytsia Regional Museum of Local History",
+          "place": "Eastern Podillia",
+          "url": "https://museum.vinnytsia.ua/collections/east-podillya-vyshyvanka"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "tulips": {
+      "file": "tulips.svg",
+      "subject": "Three tulips",
+      "description": "Three red tulips on one green stem.",
+      "sources": [
+        {
+          "object": "Decorated eggs with three tulips on a branch, in Halyna Ivashkiv’s study, p. 1281",
+          "place": "Kherson region",
+          "url": "https://nz.lviv.ua/archiv/2024-5/24.pdf"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "valley": {
+      "file": "valley.svg",
+      "subject": "Divided field with little firs",
+      "description": "White lines divide a dark red circle into four fields with leaves and small firs.",
+      "sources": [
+        {
+          "object": "Decorated eggs of the Zakarpattia valleys, article by Roman Pylyp, p. 197",
+          "place": "Zakarpattia",
+          "url": "https://www.uzhhorod-skansen.com/_files/ugd/e42bc8_a8869e443bff4408914db1e4baa76aa0.pdf#page=197"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "wave": {
+      "file": "wave.svg",
+      "subject": "Star with eight points",
+      "description": "A yellow star with eight points and a green centre in a dark red circle.",
+      "sources": [
+        {
+          "object": "Decorated egg, 1950–1980, Ivan Honchar Museum, NDF-4390, record 3019",
+          "place": "Bukovyna, Chernivtsi region",
+          "url": "https://honchar.org.ua/collections/detail/3019"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "weft": {
+      "file": "weft.svg",
+      "subject": "Woven star",
+      "description": "A red and dark star with eight arms, built from squares.",
+      "sources": [
+        {
+          "object": "Woven towel, second half of the 19th century, Ivan Honchar Museum, KN-1458, record 1950",
+          "place": "Narodychi, Zhytomyr region",
+          "url": "https://honchar.org.ua/collections/detail/1950"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "wind": {
+      "file": "wind.svg",
+      "subject": "Windmill sails",
+      "description": "Four pale windmill sails turn in a red circle.",
+      "sources": [
+        {
+          "object": "Decorated egg “Windmills”, 1960s, Ivan Honchar Museum, NDF-2714, record 1083",
+          "place": "Novyi Dorohyn, Zhytomyr region",
+          "url": "https://honchar.org.ua/collections/detail/1083"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "wool": {
+      "file": "wool.svg",
+      "subject": "Black wool rosette",
+      "description": "A dark stepped rosette with a red, yellow and white centre.",
+      "sources": [
+        {
+          "object": "Woman’s embroidered shirt, late 19th to early 20th century, Ternopil Regional Museum of Local History",
+          "place": "Borshchiv, Ternopil region",
+          "url": "https://museum.mincult.gov.ua/collections/sorochka-zhinocha-127481"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "scenes": {
+    "bend": {
+      "subject": "River bend in the foothills",
+      "day": {
+        "file": "bend-day.svg",
+        "description": "A red horse with a star on its saddlecloth walks by a river below orange mountains. The sun is up over two houses."
+      },
+      "night": {
+        "file": "bend-night.svg",
+        "description": "A red and yellow bird flies over the same river at night. A pale full moon hangs over two houses with lit windows."
+      },
+      "sources": [
+        {
+          "object": "Decorated egg “Konyky” (little horses), 1950s–1980s, Ivan Honchar Museum, NDF-4447, record 1584",
+          "place": "Used in Kosmach, Ivano-Frankivsk region; place of making unknown",
+          "url": "https://honchar.org.ua/collections/detail/1584"
+        },
+        {
+          "object": "Decorated egg with a bird and a little tree, 1968, Ivan Honchar Museum, NDF-4494, record 1695",
+          "place": "Kosmach, Ivano-Frankivsk region",
+          "url": "https://honchar.org.ua/collections/detail/1695"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    },
+    "songbook": {
+      "subject": "Open songbook",
+      "day": {
+        "file": "../bio/songbook.svg",
+        "description": "An open book with a red stitched rose on the right page and a pencil beside it, on a green table."
+      },
+      "night": {
+        "file": "../bio/songbook-night.svg",
+        "description": "The same open book with its red stitched rose lies on a dark blue table."
+      },
+      "sources": [
+        {
+          "object": "Woman’s shirt by Amaliia Sotnykova, early 20th century, Sumtsov Kharkiv Historical Museum, Tk-4041",
+          "place": "Sloboda Ukraine, Kharkiv Governorate",
+          "url": "https://museum.kh.ua/kolektsiia/tk-4041/"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    }
+  },
+  "studies": {
+    "blue-rose": {
+      "file": "studies/blue-rose.svg",
+      "subject": "Blue rose, one element of Örnek",
+      "description": "A blue flower with six petals and two orange leaves.",
+      "sources": [
+        {
+          "object": "Crimean Tatar Örnek, account by ALEM",
+          "place": "Crimea",
+          "url": "https://www.ornek-crimea.com/stories-of-crimea-ua/stories-miras-ornek"
+        }
+      ],
+      "licence": "CC BY-SA 4.0"
+    }
+  }
+}
