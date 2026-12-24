@@ -3,6 +3,7 @@ import searchAliases from "../../data/lexicon-search-aliases.json";
 import searchArticles from "../../data/lexicon-search-index.json";
 import {
   buildAtlasLinkCatalogFromSearchRows,
+  participleParents,
   type AtlasLinkCatalogOverlay,
   type AtlasSearchAliasRow,
   type AtlasSearchArticleRow,
@@ -45,8 +46,8 @@ function readDiscoveryExclusionSlugs(): string[] {
 }
 
 /**
- * Build-time overlay passed to `WordAtlasClientShell` so raw runtime shards keep
- * discovery exclusions and gerund-parent backlinks without publishing search JSON.
+ * Build-time overlay passed to `WordAtlasClientShell`: the discovery exclusions and the
+ * gerund and participle parents that the published headword list does not carry.
  */
 export function loadAtlasClientLinkCatalogOverlay(): AtlasLinkCatalogOverlay {
   const gerundParents: Record<string, string> = {};
@@ -59,5 +60,6 @@ export function loadAtlasClientLinkCatalogOverlay(): AtlasLinkCatalogOverlay {
   return {
     excludedSlugs: readDiscoveryExclusionSlugs(),
     gerundParents,
+    participleParents: participleParents(atlasLinkCatalog),
   };
 }

@@ -23,6 +23,7 @@ import {
 } from "../lib/lexicon/browser-atlas-fetch";
 import type { EntryRecord } from "../lib/lexicon/atlas-data-source";
 import { HttpAtlasDataSource } from "../lib/lexicon/http-atlas-data-source";
+import type { LandingEntry } from "../lib/lexicon/search";
 import { absoluteSitePath } from "../lib/lexicon/site-base";
 import {
   analyticsClassForState,
@@ -30,8 +31,8 @@ import {
   type AtlasClientShellState,
 } from "../lib/lexicon/word-atlas-client-shell";
 import {
-  applyAtlasLinkCatalogOverlay,
-  buildAtlasLinkCatalogFromSearchRows,
+  atlasLinkLookupKeys,
+  buildAtlasLinkCatalogFromLandingRows,
   buildAtlasLinkResolver,
   type AtlasLinkCatalog,
   type AtlasLinkCatalogOverlay,
@@ -42,7 +43,7 @@ export interface WordAtlasClientShellProps {
   assetBaseUrl?: string;
   /** Site base URL (`import.meta.env.BASE_URL`). */
   baseUrl?: string;
-  /** Build-time discovery exclusions and gerund-parent map for raw runtime shards. */
+  /** Build-time discovery exclusions and gerund and participle parents. */
   linkCatalogOverlay?: AtlasLinkCatalogOverlay;
   /** Override pathname (tests). */
   pathname?: string;
@@ -211,7 +212,7 @@ export function bindHeteronymHandlers(root: ParentNode | null): () => void {
   };
 }
 
-/** Cross-word links and the aspect partner, which need the whole-runtime link catalog. */
+/** Cross-word links and the aspect partner, which need the link catalog. */
 type ArticleLinkState =
   | { status: "loading" }
   | { status: "ready"; catalog: AtlasLinkCatalog; partner?: EntryRecord }
@@ -288,29 +289,36 @@ export default function WordAtlasClientShell({
       const next = await loadAtlasClientShellEntry(slug, source);
       if (cancelled) return;
       // The article is readable from its entry alone, so it renders now. The
-      // link catalog is every search shard of the pinned runtime (hundreds of
-      // files, tens of MB), so it only adds cross-word links and the aspect
-      // partner once it arrives and never holds the article back.
+      // link catalog only adds cross-word links and the aspect partner once it
+      // arrives and never holds the article back.
       setState(next);
       if (next.status !== "ready") return;
-      const linkCatalog = await source
-        .getLinkCatalogRows({ expectedVersion: next.manifestVersion })
-        .then(({ articles, aliases }) => {
-          const projected = applyAtlasLinkCatalogOverlay(articles, aliases, linkCatalogOverlay);
-          return buildAtlasLinkCatalogFromSearchRows(projected.articles, projected.aliases);
-        })
-        .catch(() => null);
+      const enrichment = next.record.entry.enrichment as
+        | { verb_pedagogy?: { aspect_partner?: { url_slug?: string } } }
+        | null
+        | undefined;
+      const rawPartnerSlug = enrichment?.verb_pedagogy?.aspect_partner?.url_slug?.trim();
+      const loadLinkCatalog = async () => {
+        const keys = atlasLinkLookupKeys(next.record, linkCatalogOverlay);
+        // Most words link to no other word, so they need no catalog.
+        if (!keys.length && !rawPartnerSlug) return buildAtlasLinkCatalogFromLandingRows([], []);
+        const [rows, aliases] = await Promise.all([
+          createBrowserAtlasFetch(fetchImpl)(absoluteSitePath("/lexicon/landing-search.json", resolvedBase)),
+          source.getAliasRows(keys, { expectedVersion: next.manifestVersion }),
+        ]);
+        return buildAtlasLinkCatalogFromLandingRows(
+          JSON.parse(new TextDecoder().decode(rows)) as LandingEntry[],
+          aliases,
+          linkCatalogOverlay,
+        );
+      };
+      const linkCatalog = await loadLinkCatalog().catch(() => null);
       if (cancelled) return;
       if (!linkCatalog) {
         setLinks({ status: "unavailable" });
         return;
       }
       let partner: EntryRecord | undefined;
-      const enrichment = next.record.entry.enrichment as
-        | { verb_pedagogy?: { aspect_partner?: { url_slug?: string } } }
-        | null
-        | undefined;
-      const rawPartnerSlug = enrichment?.verb_pedagogy?.aspect_partner?.url_slug?.trim();
       if (rawPartnerSlug) {
         const resolver = buildAtlasLinkResolver(
           linkCatalog,
