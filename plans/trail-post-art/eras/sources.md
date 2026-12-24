@@ -4,9 +4,9 @@
 
 Each pair belongs to both collections. The numbers in `ERA.1` through `ERA.12` follow the era anchors in the story order. Paths are relative to this directory. The numbers in parentheses below identify stories.
 
-The drawings are interpretations. Use the linked records for historical evidence. Day and night are reading themes. Neither fixes the hour of an event. The prints contain no lettering or photographic material. The king in ERA.3 comes from a seal. The hands in ERA.12 are imaginary.
+The drawings are interpretations. Use the linked records for historical evidence. Day and night are reading themes. Neither fixes the hour of an event. The prints contain no lettering or photographic material. The king in ERA.3 comes from a seal. The hands in ERA.12-nets are imaginary.
 
-Original drawings and descriptions by OpenAI Codex for Learn Ukrainian, 2026. **Print licence** · [CC BY-SA 4.0](../../../LICENSE-CONTENT.md) for all 32 SVGs (12 entrance pairs and four story pairs). Each source note identifies the record consulted and distinguishes its rights notice from the licence of the new drawing. No source image, text passage or tracing is included.
+Original drawings and descriptions by OpenAI Codex for Learn Ukrainian, 2026. **Print licence** · [CC BY-SA 4.0](../../../LICENSE-CONTENT.md) for all 34 SVGs (12 entrance pairs and five story pairs). Each source note identifies the record consulted and distinguishes its rights notice from the licence of the new drawing. Only the trident in ERA.12 uses existing vector paths.
 
 ## ERA.1 · Three holes at each end
 
@@ -164,23 +164,23 @@ A ribbon tied by one person and a street of tents put the individual voter and c
 - [Night](scenes/ERA.11-night.svg) — A ribbon crosses the moonlit sky. Warm light comes through the open tents below.
 - **Licence** · Prints CC BY-SA 4.0. The museum page carries CC BY 4.0. No separate licence for the guide’s images is assumed.
 
-## ERA.12 · A net for the front
+## ERA.12 · The trident above the Dnipro
 
-**The Revolution of Dignity and Russia’s war against Ukraine** · Truskavets · 2022
+**The Revolution of Dignity and Russia’s war against Ukraine** · Kyiv · August 2023
 
-People far from the front help defend Ukraine’s independence in Russia’s war. The strip between these hands is one small part of a net that will go to Ukrainian troops.
+While Ukrainians were fighting to keep their independence, they changed what the figure above the Dnipro holds up to the city. Where the Soviet emblem once stood, Kyiv now sees Ukraine’s trident.
 
-**Record.** On [8 August 2022](https://tmr.gov.ua/article/doluchajsya-do-peremogy-zsu-pryhod-p/) Truskavets City Council reported that volunteers at the Mykhailo Bilas Museum had sent hundreds of camouflage nets to the front. Its [12 August account](https://tmr.gov.ua/article/doluchitsya-do-velykoyi-i-blagorodnoyi-s/) dates their work there to the start of Russia’s full-scale invasion and calls for cloth in dark, muted colours. [Suspilne’s report from Ivano-Frankivsk](https://suspilne.media/ivano-frankivsk/255255-z-2014-roku-pletut-maskuvalni-sitki-ak-ivanofrankivki-dopomagaut-armii/) documents volunteers collecting, cutting and weaving fabric for Ukraine’s army since 2014.
+**Record.** The [National Museum of the History of Ukraine in the Second World War](https://warmuseum.kyiv.ua/about-us) calls the Soviet-era monument «Батьківщина-мати». Its [account of the change to the shield](https://warmuseum.kyiv.ua/news/show/exhibition-monument) dates the installation of the trident to 6 August 2023. [Ukrinform’s photographs](https://www.ukrinform.ua/rubric-kyiv/3744901-trizub-pidnali-na-batkivsinumatir-u-kievi.html) show the work in progress that day. [Oleksandr Gusev’s view on 24 August](https://en.wikipedia.org/wiki/File:Mother_Ukraine_2023.jpg) shows the finished shield and the line of the lips. The [photograph at the head of Rating Group’s Kyiv Day survey](https://www.ratinggroup.ua/news/kyiv-day-2026) looks across the Dnipro from the left bank towards the monument and the wooded slopes of Pechersk.
 
-**Drawing.** I imagined two volunteers finishing a knot. The hands, civilian sleeves, positions of the strips and room are invented. I added the State Flag of Ukraine behind the mesh. The [Verkhovna Rada’s account of the resolution of 28 January 1992](https://www.rada.gov.ua/print/213196.html) specifies a rectangle two units high and three wide, with equal horizontal bands of blue above yellow. Both prints use a 162 × 108 rectangle with two 54-unit bands. No unit markings or uniforms appear.
+**Drawing.** I turned the shield towards the reader and enlarged it slightly. I took the trident alone from the [vector drawing of Ukraine’s small state coat of arms](https://commons.wikimedia.org/wiki/File:Lesser_Coat_of_Arms_of_Ukraine.svg), keeping its proportions and rendering the relief in shadow against steel. The sword belongs to the statue. I omitted the decoration on its guard. The woman faces the river. I combined a close view of her face and raised arms with the view from the left bank at sunset. The Dnipro crosses the foreground, with the wooded right bank rising behind the water. The figure is much larger than she would look from across the river. I imagined the skyline, the birds and the light on the water.
 
-- [Day](scenes/ERA.12-day.svg) — Two volunteers pull a green strip through a camouflage net. Ukraine’s blue and yellow flag shows through the open mesh.
-- [Night](scenes/ERA.12-night.svg) — Hands in blue and red sleeves meet at a knot. Dark strips fill two corners of the net, leaving the Ukrainian flag in view.
-- **Licence** · Prints CC BY-SA 4.0. No photographs or broadcast frames reproduced.
+- [Day](scenes/ERA.12-day.svg) — Two birds fly past the trident on the raised shield. The woman looks out over a golden path of sunlight on the Dnipro.
+- [Night](scenes/ERA.12-night.svg) — Moonlight catches the rim of the shield and ripples on the Dnipro. A few windows glow above the wooded hills of Pechersk.
+- **Licence** · Prints CC BY-SA 4.0. Commons credits Alex Khristov and marks the state emblem public domain. Gusev’s photograph is CC BY-SA 4.0. The photographs are references only.
 
 ## Scenes for individual stories
 
-These four pairs keep their own keys in the register. Use the numbered keys above for the entrances.
+These five pairs keep their own keys in the register. Use the numbered keys above for the entrances.
 
 ### ERA.3-sudak · The double window
 
@@ -238,6 +238,20 @@ A kitchen cupboard left on a broken wall after a Russian air strike brings the w
 - [Night](scenes/ERA.12-borodianka-night.svg) — The broken edge of the wall meets a dark sky. Pale cups and jars stand out on the shelves below the rooster.
 - **Licence** · Prints CC BY-SA 4.0. The museum page carries CC BY 4.0. No separate licence for gallery photographs is assumed.
 
+### ERA.12-nets · A net for the front
+
+**The Revolution of Dignity and Russia’s war against Ukraine** · Truskavets · 2022
+
+People far from the front help defend Ukraine’s independence in Russia’s war. The strip between these hands is one small part of a net that will go to Ukrainian troops.
+
+**Record.** On [8 August 2022](https://tmr.gov.ua/article/doluchajsya-do-peremogy-zsu-pryhod-p/) Truskavets City Council reported that volunteers at the Mykhailo Bilas Museum had sent hundreds of camouflage nets to the front. Its [12 August account](https://tmr.gov.ua/article/doluchitsya-do-velykoyi-i-blagorodnoyi-s/) dates their work there to the start of Russia’s full-scale invasion and calls for cloth in dark, muted colours. [Suspilne’s report from Ivano-Frankivsk](https://suspilne.media/ivano-frankivsk/255255-z-2014-roku-pletut-maskuvalni-sitki-ak-ivanofrankivki-dopomagaut-armii/) documents volunteers collecting, cutting and weaving fabric for Ukraine’s army since 2014.
+
+**Drawing.** I imagined two volunteers finishing a knot. The hands, civilian sleeves, positions of the strips and room are invented. I added the State Flag of Ukraine behind the mesh. The [Verkhovna Rada’s account of the resolution of 28 January 1992](https://www.rada.gov.ua/print/213196.html) specifies a rectangle two units high and three wide, with equal horizontal bands of blue above yellow. Both prints use a 162 × 108 rectangle with two 54-unit bands. No unit markings or uniforms appear.
+
+- [Day](scenes/ERA.12-nets-day.svg) — Two volunteers pull a green strip through a camouflage net. Ukraine’s blue and yellow flag shows through the open mesh.
+- [Night](scenes/ERA.12-nets-night.svg) — Hands in blue and red sleeves meet at a knot. Dark strips fill two corners of the net, leaving the Ukrainian flag in view.
+- **Licence** · Prints CC BY-SA 4.0. No photographs or broadcast frames reproduced.
+
 ## File sizes
 
 All scenes use a 600 × 400 viewBox. Sizes are bytes. Compression uses gzip level 9.
@@ -255,8 +269,9 @@ All scenes use a 600 × 400 viewBox. Sizes are bytes. Compression uses gzip leve
 | ERA.9 | 5,442 | 1,257 | 5,461 | 1,268 |
 | ERA.10 | 10,662 | 1,653 | 10,658 | 1,658 |
 | ERA.11 | 10,357 | 1,852 | 10,325 | 1,891 |
-| ERA.12 | 9,942 | 3,056 | 9,987 | 3,058 |
+| ERA.12 | 8,628 | 3,636 | 9,157 | 3,755 |
 | ERA.3-sudak | 6,404 | 1,784 | 6,716 | 1,864 |
 | ERA.5-berestechko | 7,175 | 1,622 | 7,110 | 1,591 |
 | ERA.6-khans-mosque | 19,394 | 2,910 | 19,914 | 2,963 |
 | ERA.12-borodianka | 9,069 | 1,701 | 9,053 | 1,682 |
+| ERA.12-nets | 9,942 | 3,056 | 9,987 | 3,058 |

@@ -192,6 +192,13 @@ function passages(page) {
     }
   };
   walk(page, { place: '', kind: '', within: [] }, '');
+  // The same words in a second place get a number of their own, so that no answer counts for both.
+  const seen = new Map();
+  for (const line of found.flatMap(({ lines }) => lines)) {
+    const n = (seen.get(line.id) ?? 0) + 1;
+    seen.set(line.id, n);
+    line.name = n === 1 ? line.id : `${line.id}/${n}`;
+  }
   // Three sentences are enough to know a passage again. A note is known by what it stands beside as
   // a note, and a title as a title.
   return found.map(({ kind, owner, lines }) => ({
@@ -200,7 +207,7 @@ function passages(page) {
   }));
 }
 
-/** Every sentence of a page in reading order: `{ id, place, text }`. */
+/** Every sentence of a page in reading order: `{ id, name, place, text }`. The checker answers by name. */
 export const readerText = (page) => passages(page).flatMap(({ lines }) => lines);
 
 // ---------------------------------------------------------------- what is still open
@@ -233,6 +240,7 @@ export function modelName(typed) {
   return model;
 }
 const short = (text) => (text.length > 160 ? text.slice(0, 157) + '…' : text);
+const wordsOf = (fault) => fault.id.split('/')[0];
 const kept = (fault) => /^kept: \S/.test(fault.settled ?? '');
 // In a record a passage is `owner|sentences`, or only its sentences, with a semicolon after each.
 const written = ({ owner, lines }) =>
@@ -243,15 +251,15 @@ const compared = (record) =>
     .flatMap((part) => part.split('; '))
     .map((passage) => {
       const [ids, owner] = passage.split('|').reverse();
-      return { owner: owner?.split(' ') ?? [], ids: ids.split(' ') };
+      return { owner: owner?.split(' ') ?? [], lines: ids.split(' ').map((id) => ({ id })) };
     });
 
-/** The sentences of `now` that do not stand in the same passage, in the same order, in `known`. */
-function unknown(now, known) {
+/** Which sentence of `known` each sentence of `now` is: the same words, passage and order. */
+function match(now, known) {
   // A passage is known again by its sentences, and a note or label by what it stands beside.
   const near = new Map();
   for (const passage of known)
-    for (const id of passage.owner.length ? passage.owner : passage.ids)
+    for (const id of passage.owner.length ? passage.owner : idsOf(passage.lines))
       near.set(id, (near.get(id) ?? new Set()).add(passage));
   const pairs = now.flatMap(({ owner, lines }) => {
     const ids = idsOf(lines);
@@ -262,22 +270,43 @@ function unknown(now, known) {
       const beside = passage.owner.filter((id) => owner.includes(id)).length;
       // One shared sentence of three does not make it the same place.
       if (beside * 2 < Math.max(owner.length, passage.owner.length)) return [];
-      const common = ids.filter((id) => passage.ids.includes(id));
-      // Sentences that changed places say something else together.
-      const inOrder = common.join() === passage.ids.filter((id) => ids.includes(id)).join();
+      const before = idsOf(passage.lines);
+      const common = lines.filter(({ id }) => before.includes(id));
+      // Sentences that changed places say something else together. One that was taken out does not
+      // matter.
+      const same = [];
+      let at = -1;
+      for (const line of common) {
+        at = before.indexOf(line.id, at + 1);
+        if (at < 0) break;
+        same.push([line, passage.lines[at]]);
+      }
+      const inOrder = same.length === common.length;
       const score = beside * 1000 + common.length + (inOrder ? 0.5 : 0);
-      return { lines, passage, score, same: inOrder ? common : [] };
+      return { lines, passage, beside, score, same: inOrder ? same : [] };
     });
   });
   // Best pairs first. A compared passage answers for one passage of the page, not for its copies.
-  const open = new Set(now.flatMap(({ lines }) => lines));
+  // Who loses the passage it fits best does not fall back to one that it fits less.
+  const found = new Map();
   const used = new Set();
-  for (const { lines, passage, same } of pairs.sort((one, two) => two.score - one.score)) {
-    if (used.has(lines) || used.has(passage)) continue;
+  const lost = new Map();
+  for (const { lines, passage, beside, same } of pairs.sort((one, two) => two.score - one.score)) {
+    if (used.has(lines) || beside < lost.get(lines)) continue;
+    if (used.has(passage)) {
+      lost.set(lines, beside);
+      continue;
+    }
     used.add(lines).add(passage);
-    for (const line of lines) if (same.includes(line.id)) open.delete(line);
+    for (const [line, before] of same) found.set(line, before);
   }
-  return open;
+  return found;
+}
+
+/** The sentences of `now` that do not stand like that in `known`. */
+function unknown(now, known) {
+  const found = match(now, known);
+  return new Set(now.flatMap(({ lines }) => lines).filter((line) => !found.has(line)));
 }
 
 /** The sentences that nobody has compared as they stand on the page now. */
@@ -315,7 +344,7 @@ export function problems(name, page, record) {
     if (wrote.includes(checker) && !(old && record.due))
       out.push(`${name}: ${checker} checked its own text`);
     for (const [i, fault] of faults.entries()) {
-      if (fault.settled === 'corrected' ? present.has(fault.id) : !kept(fault))
+      if (fault.settled === 'corrected' ? present.has(wordsOf(fault)) : !kept(fault))
         out.push(
           `${name}: fault ${at + 1}.${i + 1} is not settled: [${fault.id}] ${fault.kind}: ` +
             `${short(fault.said)} — ${fault.why}. Correct it, or say why these words stay where they ` +
@@ -373,12 +402,12 @@ export function order(name, page, record, rules) {
   return [
     rules.trim(),
     `\n## The page: ${name}\n`,
-    `The whole text and its source lists: \`${pageFile(name)}\`. ${new Set(idsOf([...open])).size} sentences to compare.`,
-    'A number that stands in two places gets a line for each place where the verdict differs.',
+    `The whole text and its source lists: \`${pageFile(name)}\`. ${open.size} sentences to compare.`,
+    'The same words in a second place have a number of their own, like 1a2b3c4d/2.',
     'A line without a number in brackets is there only so that you understand the others.\n',
     ...listed.map(
       (sentence) =>
-        `- ${open.has(sentence) ? `[${sentence.id}] ` : ''}(${sentence.place}) ${sentence.text}`,
+        `- ${open.has(sentence) ? `[${sentence.name}] ` : ''}(${sentence.place}) ${sentence.text}`,
     ),
     '',
   ].join('\n');
@@ -390,11 +419,11 @@ export function addCheck(
   { page, checkedPage = page, answers, checker, wrote, date, keep = {} },
 ) {
   const read = passages(checkedPage);
-  const text = new Map(readerText(checkedPage).map((sentence) => [sentence.id, sentence.text]));
+  const text = new Map(readerText(checkedPage).map(({ name, text }) => [name, text]));
   const complaints = [];
   const ids = new Set();
-  // One line may answer for several sentences that rest on the same passage. A sentence that stands
-  // in two places may have two answers; every fault in them counts.
+  // One line may answer for several sentences that rest on the same passage. A sentence may have
+  // two answers; every fault in them counts.
   const each = answers.flatMap(({ id = '', ...answer }) =>
     id.split(/[\s,]+/).map((one) => ({ ...answer, id: one })),
   );
@@ -433,11 +462,8 @@ export function addCheck(
 
   const present = passages(page);
   const before = unknown(present, compared(record));
-  const now = unknown(
-    present,
-    read.map(({ owner, lines }) => ({ owner, ids: idsOf(lines) })),
-  );
-  const done = (line) => !before.has(line) || (!now.has(line) && ids.has(line.id));
+  const now = match(present, read);
+  const done = (line) => !before.has(line) || ids.has(now.get(line)?.name);
   next.sentences = {};
   for (const { owner, lines } of present) {
     const passage = { owner, lines: lines.filter(done) };
@@ -453,7 +479,7 @@ export function addCheck(
   next.checks = next.checks.map((check, at) => ({
     ...check,
     faults: check.faults.map(({ settled, ...fault }, i) => {
-      if (!there.has(fault.id)) return { ...fault, settled: 'corrected' };
+      if (!there.has(wordsOf(fault))) return { ...fault, settled: 'corrected' };
       const reason = reasons[`${at + 1}.${i + 1}`];
       delete reasons[`${at + 1}.${i + 1}`];
       if (reason) return { ...fault, settled: 'kept: ' + reason };
