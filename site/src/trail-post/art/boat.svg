@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<path d="M1 32 32 16 63 32 32 48Z" fill="var(--milk,#fff0cf)" stroke="var(--line,#172e2c)" stroke-width="2"/><path d="M11 32 32 22 53 32 32 42Z" fill="var(--red,#bd4021)" stroke="none" stroke-width="1"/><path d="M20 32 32 27 44 32 32 37Z" fill="var(--milk,#fff0cf)" stroke="none" stroke-width="1"/>
+</svg>
