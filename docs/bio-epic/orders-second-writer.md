@@ -34,7 +34,8 @@ Work in this order: text, check, page.
 ## 1. Edit and enrich the text
 
 - Improve the Ukrainian, the rhythm, the clarity and the transitions. Think of a reader who knows nothing about that time.
-- Keep the first writer's voice. Change what gets better by it, and say what and why in `changes.md`.
+- Keep the first writer's voice and pace. Change what gets better by it, and say what and why in `changes.md`.
+  Do not make sentences shorter without a reason that you could name.
 - Bring in a scene that was left out where it makes the story richer.
 - Decide the weak places from the pack.
 - The first text ends each paragraph with claim numbers. In your `draft.md` a numbered source note takes their place:
