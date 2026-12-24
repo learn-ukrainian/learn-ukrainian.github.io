@@ -444,14 +444,16 @@ test('public configuration refuses synthetic, missing, tampered and malformed in
     bytes: 'Dataset integrity mismatch', tamper: 'Manifest pin mismatch', status: 'Unknown card status', citation: 'Missing or malformed field citation' };
   process.env.PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS = '';
   try {
-    const refusals = buildPreviews(join(scratch, 'public'), Object.fromEntries(Object.keys(reasons).map(name => {
+    const { base, ...others } = Object.fromEntries(Object.keys(reasons).map(name => {
       const config = controls[name];
       if (!config?.pin) throw Error('Missing public refusal control');
       const pin = name === 'base' ? config.pin : JSON.stringify({ ...JSON.parse(config.pin), provenance: 'producer-declared' });
       return [name, { ...config, pin }];
-    })));
+    }));
+    // The real route renders `base`, so the build proof also rejects a preview page in the sitemap.
+    const refusals = buildPreviews(join(scratch, 'public'), others, base);
     for (const [name, reason] of Object.entries(reasons)) {
-      const output = join(refusals, name);
+      const output = name === 'base' ? refusals : join(refusals, name);
       const html = readFileSync(join(output, 'lexicon-v2/release/index.html'), 'utf8');
       expect(html.replaceAll('<!-- -->', '')).toContain(`Unavailable: ${reason}`);
       expect(html).not.toContain('data-release-card=');
