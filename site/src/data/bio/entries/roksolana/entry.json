@@ -1,5 +1,11 @@
 {
-  "published": false,
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T01:00:00Z",
+    "en_title": "Roksolana",
+    "uk": "Султан Сулейман був на війні, а Роксолана, його Гюррем, просила вістей. У Стамбулі хвилювалися люди. «Не думайте, що я прошу тільки для себе», — писала вона.",
+    "en": "Sultan Suleiman was at war, and Roksolana, his Hürrem, asked for news. People in Istanbul were uneasy. “Do not think I am asking only for myself,” she wrote."
+  },
   "person": 14,
   "title": "Роксолана",
   "role": "Дружина султана Сулеймана",

@@ -1,5 +1,11 @@
 {
-  "published": false,
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T01:00:00Z",
+    "en_title": "Kostiantyn Ostrozkyi",
+    "uk": "Князь Костянтин Острозький записав в угоді, що одружиться відразу, «без жодної відмови». Завадити могли тільки служба володареві або хвороба.",
+    "en": "In his marriage contract, Prince Kostiantyn Ostrozkyi promised to marry at once, “without any refusal”. Only service to his ruler or illness could stand in the way."
+  },
   "person": 13,
   "title": "Костянтин Острозький",
   "role": "Князь і гетьман",
