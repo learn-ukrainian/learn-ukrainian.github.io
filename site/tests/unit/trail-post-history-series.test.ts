@@ -3,7 +3,7 @@
 // drifted from its approved text, and the defects that the biographies are checked for:
 // straight quotes, mixed scripts, words without stress, Wikipedia as a source, a choppy story.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
@@ -27,6 +27,18 @@ const slugs = readdirSync(root).sort();
 const NAMES = new Set(['Ukraїner']);
 
 const plain = (html: string) => html.replace(/<[^>]*>/g, '').replaceAll('&nbsp;', ' ');
+// A lesson corrected after its approval lists every correction as a piece of the approved page
+// and what it became: history-corrections/<slug>.json. Any other change still fails.
+const corrections = join(process.cwd(), 'tests/unit/history-corrections');
+function corrected(source: string, slug: string) {
+  const file = join(corrections, slug + '.json');
+  const list: [string, string][] = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+  return list.reduce((text, [from, to]) => {
+    const parts = text.split(from);
+    if (parts.length !== 2) throw new Error('Not exactly once on the approved page: ' + from);
+    return parts.join(to);
+  }, source);
+}
 /** A quoted old spelling keeps the look of its source, so it carries no stress. */
 const headwords = (html: string) =>
   plain(html)
@@ -73,9 +85,9 @@ describe.each(slugs)('history lesson %s', (slug) => {
   const lesson = loadLesson(slug);
   const approved = readFileSync(join(process.cwd(), '..', lesson.approved.page));
 
-  it('is the approved text, word for word, on the page as well', async () => {
+  it('is the approved text with its listed corrections, on the page as well', async () => {
     expect(createHash('sha256').update(approved).digest('hex')).toBe(lesson.approved.sha256);
-    const source = approved.toString('utf8');
+    const source = corrected(approved.toString('utf8'), slug);
     const comparison = compareWithApproved(source, lesson);
     expect(differs(comparison), JSON.stringify(comparison)).toBe(false);
     const container = await AstroContainer.create();
