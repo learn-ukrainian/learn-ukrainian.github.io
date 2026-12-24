@@ -4,7 +4,7 @@
   "балевиків": { "ULIF": false, "marked wrong": false },
   "вип": { "ULIF": false, "marked wrong": false },
   "заказ": { "ULIF": true, "marked wrong": true },
-  "порадню": { "ULIF": true, "marked wrong": false },
+  "порадню": { "ULIF": false, "marked wrong": false },
   "порадня": { "ULIF": true, "marked wrong": false },
   "сх": { "ULIF": false, "marked wrong": false },
   "торговельно-економічний": { "ULIF": true, "marked wrong": true }

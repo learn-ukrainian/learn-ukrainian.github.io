@@ -15,6 +15,8 @@ VESUM = {
     *["князь", "їхав", "до", "міста", "Київ", "литовський", "польський", "він", "сказав", "замок", "алфавіт", "козак"]
 }
 ULIF = {"замок": ["за́мок", "замо́к"], "алфавіт": ["алфа́ві́т"], "козак": ["коза́к"], "теліг": ["телі́г"]}
+ULIF_RECORDS = {"порадня": ["пора́дня"], "черкеси": ["Черкеси́"], "очерет": ["очерет"]}
+GUESSED = {"порадня": "пора́дня", "черкеси": "черке́си", "печатав": "печа́тав"}  # from a list that is not ULIF
 MARKED_WRONG = {"заключний", "бразільський"}
 
 
@@ -29,8 +31,21 @@ def server(tool: str, arguments: dict) -> str:
             f"- **{w}** — {'KNOWN_INVALID [bad]' if w in MARKED_WRONG else 'NOT_FOUND'}" for w in arguments["words"]
         )
     if tool == "verify_stresses":
-        rows = [{"input": w, "readings": [{"stressed_form": s} for s in ULIF.get(w, [])]} for w in arguments["words"]]
+        rows = [
+            {
+                "input": w,
+                "readings": [{"stressed_form": s, "source": "ulif"} for s in ULIF.get(w, [])]
+                + [{"stressed_form": s, "source": "trie"} for s in [GUESSED.get(w)] if s],
+            }
+            for w in arguments["words"]
+        ]
         return json.dumps({"words": rows})
+    if tool == "query_ulif_records":
+        records = [
+            {"word": w, "entries": [{"canonical_headword": s, "forms": []} for s in ULIF_RECORDS.get(w, [])]}
+            for w in arguments["words"]
+        ]
+        return json.dumps({"records": records})
     return json.dumps({"problems": []})
 
 
@@ -80,6 +95,7 @@ def check(root: Path, page: dict, capsys: pytest.CaptureFixture[str]) -> str:
         "Литовсько-польський князь-козак їхав.",  # compounds of known words
         'Князь їхав 25 km до <a href="https://example.org/abc">міста</a>.',
         "Він їхав до добжинських міста.",  # an adjective from a place is only listed
+        "Він їхав до порадня.",  # the server guesses its stress, ULIF has the entry
         "Скрип теліг. Він сказав: колт.",  # only ULIF has the first, the second is accepted
     ],
 )
@@ -94,6 +110,7 @@ def test_right_text_raises_no_alarm(text: str, tmp_path: Path, capsys: pytest.Ca
         ("Князь їхва до міста.", "no dictionary has “їхва”"),
         ("Він сказав князь-їхва.", "no dictionary has “князь-їхва”"),
         ("Він сказав заключний.", "VESUM marks “заключний” as wrong"),
+        ("Він печатав.", "no dictionary has “печатав”"),  # a guess from another list is not ULIF
         ("Він їхав до бразільський.", "VESUM marks “бразільський” as wrong"),  # not taken for a rare place name
         ("Князь їхва. Фото: Константинъ.", "no dictionary has “їхва”"),  # one old name does not hide the line
         ('Князь їхва: <span class="old">«ѱхъ <span class="glag">ⱇⱁ</span>»</span>.', "no dictionary has “їхва”"),
@@ -113,7 +130,18 @@ def test_word_that_no_dictionary_has_fails(
 
 
 @pytest.mark.parametrize(
-    ("card", "right"), [("коза́к", True), ("ко́зак", False), ("за́мок", True), ("алфа́віт", True), ("а́лфавіт", False)]
+    ("card", "right"),
+    [
+        ("коза́к", True),
+        ("ко́зак", False),
+        ("за́мок", True),
+        ("алфа́віт", True),
+        ("а́лфавіт", False),
+        ("пора́дня", True),
+        ("порадня́", False),  # only the entry in ULIF has it
+        ("черке́си", True),  # ULIF has only a name that is spelt like it
+        ("очере́т", True),  # ULIF prints it without a mark
+    ],
 )
 def test_stress_of_a_card(card: str, right: bool, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: a card teaches a stress that ULIF does not have. ULIF writes “алфа́ві́т” when both are right."""

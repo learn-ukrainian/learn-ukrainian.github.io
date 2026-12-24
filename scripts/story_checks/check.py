@@ -77,11 +77,20 @@ def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
         return {form.lower() for answer in answers for form in FOUND.findall(answer)}
 
     def stresses(forms: Iterable[str]) -> dict[str, set[str]]:
+        """What ULIF has. Where the server only guesses from another list, its ULIF entries decide."""
         found: dict[str, set[str]] = {}
+        guessed = []
         for batch in _batches(forms, 200):
             for row in json.loads(ask("verify_stresses", {"words": batch}))["words"]:
-                readings = {reading["stressed_form"].lower() for reading in row["readings"]}
+                readings = {r["stressed_form"].lower() for r in row["readings"] if r["source"] == "ulif"}
                 found.setdefault(row["input"].lower(), set()).update(readings)
+                guessed += [] if readings else [row["input"]]
+        for batch in _batches(guessed, 40):
+            for record in json.loads(ask("query_ulif_records", {"words": batch, "detail": "compact"}))["records"]:
+                for entry in record["entries"]:
+                    printed = {entry["canonical_headword"], *(form["form_stressed"] for form in entry["forms"])}
+                    same = {form.lower() for form in printed if form.replace(ACUTE, "") == record["word"]}
+                    found.setdefault(record["word"].lower(), set()).update(same)
         return found
 
     small = _small_words(page)
@@ -99,7 +108,10 @@ def ask_dictionaries(page: Page, ask: Ask) -> dict[str, Any]:
     return {
         "sha256": page.digest(),
         "not in VESUM": {form: {"ULIF": form in in_ulif, "marked wrong": form in wrong} for form in sorted(left)},
-        "stress": {form: sorted(on_cards.get(form, ())) for form in sorted({plain(word) for word in cards})},
+        "stress": {
+            form: sorted(printed for printed in on_cards.get(form, ()) if ACUTE in printed)
+            for form in sorted({plain(word) for word in cards})
+        },
     }
 
 
