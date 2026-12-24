@@ -8,7 +8,7 @@ const root = join(process.cwd(), 'src/data/history/lessons');
 
 // The lives are read at about this pace: Danylo's 2,951 words are announced as 18 minutes.
 const WORDS_PER_MINUTE = 165;
-export function readingMinutes(lesson: LessonData) {
+export function readingMinutes(lesson: Pick<LessonData, 'sections'>) {
   const words = blocksOf(lesson)
     .flatMap(rowsOf)
     .flatMap((row) => row.body)
