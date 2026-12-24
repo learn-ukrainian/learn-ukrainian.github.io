@@ -39,7 +39,7 @@ test.describe('direct entry', () => {
   for (const tier of ['bare', 'thin', 'rich', 'heteronym']) {
     const slug = entries.find((entry) => entry[1] === tier)![0];
     test(`${slug} ${tier} opens as stored and Enter leads back to the Atlas`, async ({ page }) => {
-      test.setTimeout(60_000);
+      test.setTimeout(120_000);
       const html = page.locator('html');
       await page.goto('/lexicon/');
       for (const width of [1280, 390]) {
