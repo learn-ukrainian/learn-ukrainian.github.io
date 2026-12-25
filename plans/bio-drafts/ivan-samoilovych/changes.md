@@ -53,3 +53,9 @@ Three names of the conspirators of 1672 that never come back, the three blows of
 - **The hetman's wife.** The pack lists her fate after 1687 among the things nobody knows. The Eyewitness Chronicle, on the page the pack cites, says that she was sent to Sedniv «на мешканя убого». The story and the family list say so.
 - **The picture of Chyhyryn.** The pack calls it Castle Hill. Its Commons page says that it is the view from Castle Hill.
 - **The church at Hustynia.** The picture shows the inside of the church, with later painting.
+
+## The page
+
+Nine chapters, 86 paragraphs, 3,299 words, 24 map stops on three maps, 55 word cards, 27 dates, 9 pictures with the cover, 6 events in the world, 11 disputed points and 6 open questions. There are more than twelve stops because the army went to Chyhyryn five times, and because the road ends in Tobolsk.
+
+The entry has `"published": false` and is not in `series.json`.

@@ -119,3 +119,249 @@ The number in brackets is the paragraph.
 | (84) Гетьманову дружину відіслали до Седнева, «на мешканя убого». | new | «А жона бившого гетмана отослана до Седнева на мешканя убого» ([Самовидець, с. 146](http://litopys.org.ua/samovyd/sam04.htm)) | No. | The pack says that nobody knows what became of her. The Eyewitness Chronicle does say where she was sent. |
 | (86) У Ходоркові, звідки попович колись вирушив із батьком за Дніпро, йому 2002 року поставили пам’ятник. | 96, 5 | «2002 у с. Ходорків С. встановлено пам’ятник роботи скульптора І.Зарічного» ([«Самойлович»](https://history.org.ua/?termin=Samojlovych_I)) | No. | — |
 | (86) Стоїть він на правому березі. | 2 | — | No. Khodorkiv lies west of the Dnipro. | — |
+
+## The page
+
+### Timeline
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Рік невідомий: У Ходоркові в родині священника Самійла народився Іван. | 1, 2 | [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I): «р. н. невід.», «Н. в м. Ходорків» | No. | — |
+| До 1648: Іван учиться в Київському колегіумі. Кінцеву дату подає Олександр Оглоблин. | 4 | [Оглоблин, енциклопедична стаття](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CA%5CSamoilovychIvan.htm): «He studied at the Kyivan Mohyla College until 1648» | No. | — |
+| Січень 1668: Самойлович дістає пернач чернігівського полковника. | 8 | [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638): «у січні 1668 р. став генеральним осавулом, то полковничий пернач перейшов до рук Самойловича» | No. | — |
+| 1669: На раді в Глухові він стає генеральним суддею. | 8 | [Величко, розд. XIII](http://litopys.org.ua/velichko/vel30.htm): «на Глухівській раді, при обранні на гетьманство Многогрішного, поставлено його, Самойловича, й генеральним військовим суддею». Рік — [Оглоблин, енциклопедична стаття](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CA%5CSamoilovychIvan.htm): «general judge (1669–72)» | No. | — |
+| Ніч на 13 березня 1672: У Батурині схопили гетьмана Дем’яна Многогрішного. | 9, 10 | [«Батуринська змова»](https://history.org.ua/?termin=Baturynska_zmova_1672): «в ніч з 12 на 13 берез. Д.Многогрішного заарештували» | No. | — |
+| 27 червня 1672: У Козацькій Діброві Самойловича обирають гетьманом. | 11 | [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I): «обрання на старшинській раді 27 (17) червня 1672 в Козацькій Діброві» | No. | — |
+| 27 березня 1674: У Переяславі його обирають гетьманом обох берегів Дніпра. | 21 | [«Правобережна кампанія 1674»](https://history.org.ua/?termin=Samojlovycha_Y): «27 березня 1674 в Переяславі», «обрано гетьманом обох боків Дніпра І.Самойловича» | No. | — |
+| 10 серпня 1674: Він знімає облогу Чигирина й відходить на лівий берег. | 27 | [«Правобережна кампанія 1674»](https://history.org.ua/?termin=Samojlovycha_Y): «10 серпня 1674 зняли облогу Чигирина й відійшли на Лівобережжя» | No. | — |
+| Вересень 1676: Петро Дорошенко віддає бунчук, булаву й гармати. | 29 | [Самовидець, с. 122](http://litopys.org.ua/samovyd/sam03.htm): «бунчук, булаву, гармати». [«Правобережна кампанія 1674»](https://history.org.ua/?termin=Samojlovycha_Y): «у вересні 1676» | No. | — |
+| 7 вересня 1677: Османське військо програє бій біля Бужина. | 32 | [«Чигиринські оборони»](https://history.org.ua/?termin=chygyrynski_oborony): «втративши вбитими 4 тис. вояків» | No. | — |
+| 6 вересня 1678: Чигирин покинуто. Військо відходить за Дніпро. | 39 | [«Чигиринські оборони»](https://history.org.ua/?termin=chygyrynski_oborony): «6 вересня (27 серпня) військо кн. Г.Ромодановського й І.Самойловича переправилося на лівий берег Дніпра» | No. | — |
+| Вересень 1678: Гетьман наказує канівському полковникові силоміць вести людей за Дніпро. | 42 | [Чухліб, с. 55](https://archive.org/download/uizhur/2005_2.pdf#page=53): «4 вересня гетьман наказав канівському полковнику Д.Пушкаренку» | No. | — |
+| Початок 1679: Семен Самойлович із боями бере Ржищів, Корсунь і Канів. | 43 | [«Великий згін»](https://history.org.ua/?termin=velykyj_zgin_1678_1679): «загін з боями здобув Ржищів, Корсунь та Канів» | No. | — |
+| 14 лютого 1680: Гетьман пише, що змінити його владу може лише Бог. | 76 | [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «універсал гетьмана Самойловича з 14 лютого 1680 р.» | No. | — |
+| 13 січня 1681: Мир у Бахчисараї ділить українські землі між сусідами. | 48, 49 | [«Бахчисарайський мир»](https://history.org.ua/?termin=Bakhchysarajskyj_myr_1681): «підписаний 13 січ. 1681 у м. Бахчисарай» | No. | — |
+| 1682: У Мгарському монастирі починають кам’яний храм. | 57 | [«Мгарський монастир»](https://history.org.ua/?termin=Mgarsky_Lubensky_monastyr): «Кам’яний Спасо-Преображенський храм (1682–94» | No. | — |
+| 20 березня 1685: Померла дочка Параска. | 73 | [Величко, розд. XXVII, прим. 1089](http://litopys.org.ua/velichko/vel44.htm): «померла 20 березня 1685 р.» | No. | — |
+| 7 червня 1685: Помер син Семен. | 73 | [Самовидець, с. 141](http://litopys.org.ua/samovyd/sam04.htm): «померл, юня 7» | No. | — |
+| Літо 1685: У Києві митрополитом обирають Гедеона Четвертинського. | 62, 63 | [«Четвертинський Гедеон»](https://history.org.ua/?termin=Chetvertynskyj_Hedeon): «Церк. собор 18 (8) липня 1685», «обрав Ч. митрополитом Київським». Інший день — у розділі «Де розходяться свідчення» | No. | — |
+| 6 травня 1686: Росія й Річ Посполита підписують «Вічний мир». | 67 | [«Вічний мир»](https://history.org.ua/?termin=Vichnyj_myr_1686): «підписаний 6 трав. у Москві» | No. | — |
+| 17 червня 1687: Похід на Крим зупинено. Військо повертає назад. | 82 | [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «Тут 17 червня, після військової ради, Ґоліцин наказав відступати» | No. | — |
+| 7 липня 1687: Старшина пише донос на гетьмана. | 84 | [Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm): «написали від себе 7 липня» | No. | — |
+| 22 або 23 липня 1687: Над Коломаком Самойловича виводять із церкви й беруть під варту. | 86 | [Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm): «Там в суботу, 22 липня». [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «23 липня Самойлович був позбавлений гетьманства і заарештований» | No. | — |
+| 25 липня 1687: Гетьманом обирають Івана Мазепу. | 90 | [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «військова рада, яка відбулася 25 липня» | No. | — |
+| 11 листопада 1687: За Севськом стратили Григорія Самойловича. | 93, new | [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «був страчений у Сєвську 11 листопада 1687 р.» | No. | — |
+| 1690: Іван Самойлович помер у Тобольську. | 1, 94 | [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I): «п. 1690», «до м. Тобольськ», «де й помер» | No. | — |
+| 2002: У Ходоркові йому поставили пам’ятник. | 96 | [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I): «2002 у с. Ходорків С. встановлено пам’ятник роботи скульптора І.Зарічного» | No. | — |
+
+### Map
+
+A map card has a place and a date. «Approximate» marks a place whose exact spot is unknown.
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| (1) Батурин, Ніч на 13 березня 1672 | paragraph 1 | [«Батуринська змова»](https://history.org.ua/?termin=Baturynska_zmova_1672): «в ніч з 12 на 13 берез.» | No. | — |
+| (4) Ходорків, Рік невідомий | paragraph 4 | [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I): «Н. в м. Ходорків» | No. | — |
+| (5) Київ, До 1648 року | paragraph 5 | [Оглоблин, енциклопедична стаття](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CA%5CSamoilovychIvan.htm): «He studied at the Kyivan Mohyla College until 1648» | No. | — |
+| (6) Красний Колядин, За гетьмана Брюховецького | paragraph 6 | [Величко, розд. XIII](http://litopys.org.ua/velichko/vel30.htm): «постановлений невзабарі в час гетьманства Брюховецького в томутаки Красному Колядині сотенним писарем» | No. | — |
+| (7) Чернігів, Січень 1668 | paragraph 7 | [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638): «у січні 1668 р. став генеральним осавулом, то полковничий пернач перейшов до рук Самойловича» | No. | — |
+| (8) Козацька Діброва, 27 червня 1672 (approximate) | paragraph 8 | [«Конотопські статті»](https://history.org.ua/?termin=Konotopski_Statti_1672): «укладений 27 (17) черв. 1672 на ген. раді» | No. | — |
+| (14) Чигирин, Лютий 1674 | paragraph 14 | [«Правобережна кампанія 1674»](https://history.org.ua/?termin=Samojlovycha_Y): «В облогу був узятий Чигирин» | No. | — |
+| (15) Переяслав, 27 березня 1674 | paragraph 15 | [«Правобережна кампанія 1674»](https://history.org.ua/?termin=Samojlovycha_Y): «27 березня 1674 в Переяславі» | No. | — |
+| (17) Чигирин, Липень — серпень 1674 | paragraph 17 | [«Правобережна кампанія 1674»](https://history.org.ua/?termin=Samojlovycha_Y): «10 серпня 1674 зняли облогу Чигирина» | No. | — |
+| (19) Чигирин, Вересень 1676 (approximate) | paragraph 19 | [Самовидець, с. 122](http://litopys.org.ua/samovyd/sam03.htm): «приехал Дорошенко з Чигирина до войска» | No. | — |
+| (22) Бужин, Ніч на 6 вересня 1677 (approximate) | paragraph 22 | [«Чигиринські оборони»](https://history.org.ua/?termin=chygyrynski_oborony): «в ніч з 5 на 6 вересня (26 на 27 серпня) переправилося на правий берег Дніпра поблизу Бужина» | No. | — |
+| (25) Батурин, 10 травня 1678 | paragraph 25 | [Самовидець, с. 128](http://litopys.org.ua/samovyd/sam03.htm): «рушил з Батурина мая 10» | No. | — |
+| (27) Чигирин, Серпень 1678 | paragraph 27 | [«Чигиринські оборони»](https://history.org.ua/?termin=chygyrynski_oborony): «В ході важких і запеклих боїв 11—13 (1—3) серпня» | No. | — |
+| (35) Ржищів, Початок 1679 | paragraph 35 | [«Великий згін»](https://history.org.ua/?termin=velykyj_zgin_1678_1679): «загін з боями здобув Ржищів, Корсунь та Канів» | No. | — |
+| (44) Густиня, 1672–1676 | paragraph 44 | [«Густинський монастир»](https://history.org.ua/?termin=Gustynsky_monastyr): «побудований 1672–76 на кошти гетьмана І.Самойловича» | No. | — |
+| (45) Мгар, 1682 | paragraph 45 | [«Мгарський монастир»](https://history.org.ua/?termin=Mgarsky_Lubensky_monastyr): «Кам’яний Спасо-Преображенський храм (1682–94» | No. | — |
+| (55) Київ, Літо 1685 | paragraph 55 | [«Четвертинський Гедеон»](https://history.org.ua/?termin=Chetvertynskyj_Hedeon): «Церк. собор 18 (8) липня 1685» | No. | — |
+| (63) Полтава, 1687 | paragraph 63 | [Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm): «Коли ж був гетьман Самойлович під Полтавою чи в Полтаві» | No. | — |
+| (65) Карачокрак, 17 червня 1687 (approximate) | paragraph 65 | [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «дійшло тільки до р. Карачокраку (20 верст від Січі). Тут 17 червня» | No. | — |
+| (73) Коломак, Липень 1687 (approximate) | paragraph 73 | [Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm): «це сталося вже на Коломаку 21 липня» | No. | — |
+| (82) Севськ, 11 листопада 1687 | paragraph 82 | [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «був страчений у Сєвську 11 листопада 1687 р.» | No. | — |
+| (83) Москва, 1687 | paragraph 83 | [Дорошенко, с. 107](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=109): «той відіслав його до Москви» | No. | — |
+| (85) Тобольськ, 1690 | paragraph 85 | [Величко, розд. XXVIII, прим. 1150](http://litopys.org.ua/velichko/vel45.htm): «а гетьмана у Тобольськ» | No. | — |
+| (86) Ходорків, 2002 | paragraph 86 | [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I): «2002 у с. Ходорків С. встановлено пам’ятник» | No. | — |
+
+### Relatives
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Самійло, батько. Священник у Ходоркові. Разом із сином переїхав до Красного Колядина. | 2, 5 | [«Самойловичі»](https://history.org.ua/?termin=Samojlovychi_rid): «походить від священика м. Ходорків». [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638): «Перейшов разом з батьком з Ходоркова до Красного Колядина» | No. | — |
+| Мати. Її імені наші джерела не називають. | — | The pack found no name in the open sources. | No. | — |
+| Тимофій, старший брат. Священник у Ромнах, «протопоп». | 71 | [Кривошея, с. 638](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=639): «Священик у Ромнах, протопоп» | No. | — |
+| Марія Голуб, дружина. Народилася близько 1640 року. Коли чоловіка скинули, її відіслали до Седнева, на вбоге життя. | 71, new | [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638): «Марія Іванівна Голуб (бл. 1640 – ?)». [Самовидець, с. 146](http://litopys.org.ua/samovyd/sam04.htm): «А жона бившого гетмана отослана до Седнева на мешканя убого» | No. | The pack says her fate after 1687 is unknown. The chronicle names Sedniv. |
+| Семен, син. Народився 1660 року. Стародубський полковник. Помер 7 червня 1685 року. | 71, 73 | [«Самойловичі»](https://history.org.ua/?termin=Samojlovychi_rid): «Семен Іванович (1660—85), полковник стародубський (1680—85)». [Самовидець, с. 141](http://litopys.org.ua/samovyd/sam04.htm): «померл, юня 7» | No. | — |
+| Григорій, син. Чернігівський полковник. Страчений за Севськом. За Самовидцем, священника до нього не пустили й поховали без похорону. | 71, 93, new | [«Самойловичі»](https://history.org.ua/?termin=Samojlovychi_rid): «Григорій Іванович», «полковник чернігівський (1685—87)». [Самовидець, с. 146](http://litopys.org.ua/samovyd/sam04.htm): «безчестно загребено без похорону, бо не дано и священика» | No. | — |
+| Яків, син. Стародубський полковник після Семена. Помер на засланні 9 липня 1695 року. | 71, 94, new | [«Самойловичі»](https://history.org.ua/?termin=Samojlovychi_rid): «Яків Іванович», «полковник стародубський (1685—87)». [Величко, розд. XXVIII, прим. 1150](http://litopys.org.ua/velichko/vel45.htm): «Якова з жінкою відвезли в Єнісейськ», «Яків помер 9 липня 1695 р.» | No. | — |
+| Параска, дочка. Вийшла за Федора Шереметєва, якого 1685 року призначили київським воєводою. Померла того самого року. | 73, new | [Величко, розд. XXVII, прим. 1089](http://litopys.org.ua/velichko/vel44.htm): «Федір Петрович Шереметьєв, зять Самойловича, якого було 1685 р. призначено київським воєводою», «померла 20 березня 1685 р.» | No. | — |
+| Друга дочка. Дружина князя Юрія Четвертинського. Її імені наші джерела не називають. | 62, 74 | [«Четвертинські»](https://history.org.ua/?termin=Chetvertynski_rid): «Юрія Андрійовича», «зятя гетьмана І.Самойловича». [Дорошенко, с. 105](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=107): «той одружив свою дочку з небожем єпископа, князем Четвертинським» | No. | — |
+| Михайло, небіж. Син брата Василя, гадяцький полковник у 1678–1687 роках. | 71 | [«Самойловичі»](https://history.org.ua/?termin=Samojlovychi_rid): «племінник гетьмана — Михайло Васильович», «полковник гадяцький (1678—87)» | No. | — |
+
+### Elsewhere in the world
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Жовтень 1672. Польща програла війну й уклала з турками мир у Бучачі. Самойлович гетьманував тоді четвертий місяць. | world 1672 | [Чухліб, с. 49](https://archive.org/download/uizhur/2005_2.pdf#page=47): «укладення 16 жовтня 1672 р. „капітуляційного“ мирного договору з турками» | No. | — |
+| 1674. Польським королем обрали Яна Собеського. Це він згодом нарікатиме, що Самойлович поводиться як Хмельницький. | world 1674 | [Чухліб, с. 51](https://archive.org/download/uizhur/2005_2.pdf#page=49): «обраний 1674 р. і коронований через два роки польський король Ян III Собеський» | No. | — |
+| 13 січня 1676. Помер московський цар Олексій Михайлович. Престол перейшов до сина Федора, який мав слабке здоров’я. | world 1676 | [Величко, розд. XVII](http://litopys.org.ua/velichko/vel34.htm): «на вічний спокій тринадцятого січня, поставивши Російському царству наслідника Феодора, свого малолітнього сина, який мав слабке здоров’я» | No. | — |
+| 17 жовтня 1676. Польща уклала із султаном перемир’я в Журавному. За місяць до того Дорошенко здав булаву. | world 1676 | [Чухліб, с. 52](https://archive.org/download/uizhur/2005_2.pdf#page=50): «17 жовтня 1676 р. підписує перемир’я з Мегмедом IV» | No. | — |
+| 1683. Під Віднем розбили османське військо. Після цього Польща почала схиляти Москву до спільного союзу проти турків. | world 1683 | [Чухліб, с. 48](https://archive.org/download/uizhur/2005_2.pdf#page=46): «здобути гучні перемоги над Османською імперією під Віднем». [Дорошенко, с. 103](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=105): «Вже скоро після своєї перемоги над турками Ян Собєський почав нахиляти Москву до такого миру й до союзу проти турків» | No. | — |
+| 1689. Голіцин удруге повів військо на Крим, цього разу з гетьманом Мазепою. Дійшли до Перекопу й знову повернули. Самойлович був тоді на засланні. | world 1689 | [«Кримські походи»](https://history.org.ua/?termin=Krimski_Pohodi_1687_1689): «Цього разу об’єднані сили дійшли до Перекопа», «Армія почала відступати» | No. | — |
+
+### How we know it
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Його наказ канівському полковникові й розмову з дяком наводить Тарас Чухліб, а слова про «дурну Москву» й «розтерзаніє ума» — Дмитро Дорошенко. | 42, 47, 64, 68 | [Чухліб, с. 55](https://archive.org/download/uizhur/2005_2.pdf#page=53): «У розмові з дяком Є.Українцевим». [Дорошенко, с. 104](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=106): «Не послухала мене дурна Москва»; [с. 105](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=107): «обріталося аки в розтерзанії ума» | No. | — |
+| Самовидець жив у той самий час і писав рік за роком. | the pack’s table of sources | [Самовидець, с. 144–145](http://litopys.org.ua/samovyd/sam04.htm): «на коницю худую охляп без сідла», «великую пиху міли» | No. | — |
+| Самійло Величко колись служив у Генеральній військовій канцелярії. | the pack’s table of sources | [Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm): «взяв його за руку і вивів із церкви надвір» | No. | — |
+| Мазепа говорив про нього через шість років, уже сам із булавою. | 85 | [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «челобитья, ни прошенія» | No. | — |
+| Про них написали, що їх «зогнали», а що сказали б вони самі, ми не знаємо. | 44 | [Самовидець, с. 132](http://litopys.org.ua/samovyd/sam03.htm): «Мошну, Драбовку, Черкаси, Жаботин, и тих людей зогнали на Задніпря» | No. | — |
+
+### Where the accounts differ
+
+The quoted words stand in the entry itself.
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Рік народження. | 1 | [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638) пише «1630 – бл. 1690». [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I) в «Енциклопедії історії України»: «р. н. невід.». Олександр [Оглоблин](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CA%5CSamoilovychIvan.htm) теж ставить на цьому місці знак питання. Абзац 4. | No. Each side keeps its own words. | — |
+| Перші посади. | 7, 97 | [Величко, розд. XIII](http://litopys.org.ua/velichko/vel30.htm) розповідає, що «при сприянні Стефана Потребича-Гречаного» Самойлович став сотником у Веприку, а тоді в Красному Колядині. [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638) сумнівається: «чи дійсно він тримав цей уряд?» Він же додає, що 1665 року Самойлович «очолював охочий кінний полк козацький», посланий під Смоленськ. Абзац 6. | No. Each side keeps its own words. | — |
+| Хто приїхав до Переяслава 1674 року. | 22 | [Чухліб, с. 51](https://archive.org/download/uizhur/2005_2.pdf#page=49) називає полковників «семи правобережних» полків. [Оглоблин](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CA%5CSamoilovychIvan.htm) пише про десятьох старшин із правого берега: «a council of 10 senior Cossack starshyna officers of Right-Bank Ukraine». Абзац 15. | No. Each side keeps its own words. | — |
+| День, коли Дорошенко здав булаву. | 29 | [«Правобережна кампанія 1674»](https://history.org.ua/?termin=Samojlovycha_Y) подає лише місяць: «у вересні 1676». [Оглоблин](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CA%5CSamoilovychIvan.htm) називає і день: «19 September 1676». Абзац 19. | No. Each side keeps its own words. | — |
+| Коли обрали митрополита. | 63 | [«Четвертинський Гедеон»](https://history.org.ua/?termin=Chetvertynskyj_Hedeon): «Церк. собор 18 (8) липня 1685». [Дорошенко, с. 105](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=107): «Вибори митрополита відбулися на свято Петра й Павла 29 червня 1685 року». Різницею між старим і новим стилем цього не поясниш, бо 29 червня за старим стилем — це 9 липня за новим. Тому в розповіді стоїть «улітку». Абзац 55. | No. Each side keeps its own words. | — |
+| Доки дійшло військо 1687 року. | 82 | [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «дійшло тільки до р. Карачокраку (20 верст від Січі)». [Дорошенко, с. 106](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=108) пише, що армія зупинилася «вже недалеко від Перекопу». Розповідь іде за Оглоблиним, бо він називає і річку, і день. Абзац 65. | No. Each side keeps its own words. | — |
+| Хто запалив степ. | 83 | [Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm): хан «виправив немалий чамбул, щоб спалити степ». Дорошенко теж пише, що траву підпалили татари, і переказує чутку серед московського війська, що це зробили «самі українці в порозумінні з татарами» ([Дорошенко, с. 106](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=108)). [Самовидець, с. 145](http://litopys.org.ua/samovyd/sam04.htm): «повідают, же з умислу казал степ палити своїм зичливим». Абзаци 66 і 67. | No. Each side keeps its own words. | — |
+| Чи вистачало паші. | 83 | Величко пояснює відступ тим, що коням «зовсім не стало корму» ([розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm)). [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm) наводить слова очевидців: «конских кормов довольно». [Полонська-Василенко, с. 52](https://spadok.org.ua/books/polonska-istoriya-tom2.pdf#page=53): «паші було досить». Абзаци 66 і 68. | No. Each side keeps its own words. | — |
+| День арешту. | 86 | [Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm): «в суботу, 22 липня». Двадцять друге називають також [«Кримські походи»](https://history.org.ua/?termin=Krimski_Pohodi_1687_1689) й [Дорошенко, с. 107](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=109). [Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm): «23 липня Самойлович був позбавлений гетьманства і заарештований». [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638): «23 липня 1687 р. ставку гетьмана оточили російські війська». Самовидець згадує суботу, але число в нього інше: «25 июля, в суботу» ([с. 145](http://litopys.org.ua/samovyd/sam04.htm)). Субота того тижня за старим стилем припала на 23 липня. Тому в розповіді є субота, а числа немає. Абзаци 73 і 74. | No. Each side keeps its own words. | — |
+| Чи мав гетьман таємні зв’язки з Кримом. | 84, 98 | Дмитро Дорошенко переказує думку В. Пархоменка, «що в Самойловича були таємні зносини з Кримом» ([с. 103](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=105)). А [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638) пише, що старшина обвинуватила гетьмана в провалі походу «безпідставно». Абзац 69. | No. Each side keeps its own words. | — |
+| Доля батька й сина на засланні. | 94 | В основному тексті [Величка](http://litopys.org.ua/velichko/vel45.htm) сказано, що гетьман помер разом із сином. Примітка 1150 на тій самій сторінці розводить їх: «Якова з жінкою відвезли в Єнісейськ, а гетьмана у Тобольськ». У ній сказано також, що 1690 року гетьман «був живий». Що того року він і помер, пишуть обидві енциклопедії. Розповідь іде за приміткою та за ними. Абзац 85. | No. Each side keeps its own words. | — |
+
+### Open questions
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Коли він народився. Дві енциклопедії рік народження позначають як невідомий. Володимир Кривошея подає 1630-й. | 1 | See the entry of the same subject above, or the pack’s list «What nobody knows». | No. | — |
+| Хто накривав Многогрішного шкурою. Кількох змовників ми знаємо на ім’я, а хто з них був тієї ночі в замку, Самовидець не каже. | 9, 10 | See the entry of the same subject above, or the pack’s list «What nobody knows». | No. | — |
+| Чи справді він таємно домовлявся з Кримом. Слідства й суду не було. Документа, який би це довів, історики не наводять. | 84, 94, 98 | See the entry of the same subject above, or the pack’s list «What nobody knows». | No. | — |
+| Хто запалив степ і мости на Самарі. Про степ є три різні розповіді, а про мости Величко пише «незвідь-хто». | 83 | See the entry of the same subject above, or the pack’s list «What nobody knows». | No. | — |
+| Коли померли Самойлович і його дружина. Енциклопедії називають 1690 рік, але дня не подають. Де могила гетьмана, наші джерела не кажуть. Про Марію Голуб після Седнева звісток немає. | 1, 71, 94 | See the entry of the same subject above, or the pack’s list «What nobody knows». | No. | — |
+| Який він був на вигляд. Портрета, про який було б доведено, що його малювали з натури, досі не знайдено. | the pack, Pictures | See the entry of the same subject above, or the pack’s list «What nobody knows». | No. | — |
+
+### Places to visit
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Батурин. Заповідник «Гетьманська столиця». Тут відбудували дерев’яну цитадель. У Батурині Самойлович жив усі п’ятнадцять років гетьманування. | 12, 16, 96 | [«Батурин»](https://history.org.ua/?termin=Baturyn_smt): «Роль столиці Української козацької держави Б. зберігав і в роки правління І.Самойловича» | No. The links are the ones the pack checked. | — |
+| Ходорків. Село в Попільнянській громаді на Житомирщині. Тут стоїть пам’ятник гетьманові. | 2, 96 | [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I): «нині село Попільнянського р-ну Житомир. обл.», «встановлено пам’ятник» | No. The links are the ones the pack checked. | — |
+| Чигирин. Замкова гора над містом. Два літа поспіль, 1677 і 1678 року, тут боронилися від османського війська. | 31, 34 | [«Чигиринські оборони»](https://history.org.ua/?termin=chygyrynski_oborony): «підпалив замок» | No. The links are the ones the pack checked. | — |
+| Густиня. Монастир біля Прилук. Його Троїцький собор збудовано на гроші Самойловича. | 56 | [«Густинський монастир»](https://history.org.ua/?termin=Gustynsky_monastyr): «побудований 1672–76 на кошти гетьмана І.Самойловича» | No. The links are the ones the pack checked. | — |
+| Мгар. Монастир коло Лубен зі Спасо-Преображенським собором, який почав один гетьман, а закінчив інший. | 57 | [«Мгарський монастир»](https://history.org.ua/?termin=Mgarsky_Lubensky_monastyr): «закінчив його І.Мазепа» | No. The links are the ones the pack checked. | — |
+| Чернігів. Історичний музей імені Василя Тарновського і заповідник «Чернігів стародавній». У цьому місті полковниками були і сам Самойлович, і його син Григорій. | 8, 75 | [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638): «Полковник чернігівський (1683–1687)». [Оглоблин](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CA%5CSamoilovychIvan.htm): «colonel of Chernihiv regiment (1668–9)» | No. The links are the ones the pack checked. | — |
+
+### News note
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Іван Самойлович зійшов на гетьманство після нічної змови в Батурині. | 9 | [«Самойлович»](https://history.org.ua/?termin=Samojlovych_I): «С. став гетьманом у результаті змови проти свого попередника» | No. | — |
+| Він п’ятнадцять років хотів тримати під однією булавою обидва береги Дніпра. | 49 | [Дорошенко, с. 103](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=105): «Він хотів обєднати всі українські землі під булавою одного гетьмана». [Кривошея, с. 637](https://archive.org/download/starshynahetmanschyny/starshynahetmanschyny.pdf#page=638): «обраний гетьманом, яким був 15 років» | No. | — |
+| А тоді на світанку до нього самого прийшли в похідну церкву і взяли за руку. | 87 | [Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm): «взяв його за руку і вивів із церкви надвір» | No. | — |
+
+### Questions after the story
+
+Each card repeats printed words. The note under it adds only what is listed here.
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Два вози: Дем’ян Многогрішний, березень 1672. Самойлович тоді був серед змовників. | paragraphs named on the page | «уложивши в воз, накривши шкурою, повезли на Москву» ([Самовидець, с. 113](http://litopys.org.ua/samovyd/sam03.htm)) | No. | — |
+| Два вози: Іван Самойлович, липень 1687. Так його везли до табору Голіцина. | paragraphs named on the page | «усадивши на простіє колеса московскіе» ([Самовидець, с. 144](http://litopys.org.ua/samovyd/sam04.htm)) | No. | — |
+| Два вози: Іван Самойлович, дорога на заслання. Літописець згадує й дорогі карети, у яких гетьман їздив раніше. | paragraphs named on the page | «вмісто карет дорогих и возников — простий возок, теліжка московская» ([Самовидець, с. 145](http://litopys.org.ua/samovyd/sam04.htm)) | No. | — |
+| Слово «силоміць»: Гетьман — полковникові, вересень 1678. Слова з наказу, який наводить Тарас Чухліб. | paragraphs named on the page | «Хто б з вами йти не захотів, то і того для спільної одностайності, силоміць з собою звідти» ([Чухліб, с. 55](https://archive.org/download/uizhur/2005_2.pdf#page=53)) | No. | — |
+| Слово «силоміць»: Самійло Величко, про роки, коли переїхав Іван. Серед цих людей був і Самойлович із батьком. | paragraphs named on the page | «багато тогобічних людей переходили для вигіднішого життя на цей бік Дніпра» ([Величко, розд. XIII](http://litopys.org.ua/velichko/vel30.htm)) | No. | — |
+| Слово «силоміць»: Самовидець, про 1679 рік. «Задніпря» для літописця — лівий берег. | paragraphs named on the page | «тих людей зогнали на Задніпря, попустошивши тіе міста» ([Самовидець, с. 132](http://litopys.org.ua/samovyd/sam03.htm)) | No. | — |
+| Хто запалив степ: Самійло Величко, літопис. Це він пише про кримського хана. Чамбул — татарський кінний загін. | paragraphs named on the page | «виправив немалий чамбул, щоб спалити степ» ([Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm)) | No. | — |
+| Хто запалив степ: Самовидець, літопис. А це вже про Самойловича. «Повідают» означає «розповідають». | paragraphs named on the page | «повідают, же з умислу казал степ палити своїм зичливим» ([Самовидець, с. 145](http://litopys.org.ua/samovyd/sam04.htm)) | No. | — |
+| Хто запалив степ: Московське військо, чутка 1687 року. Чутку переказав історик Дмитро Дорошенко. | new | «самі українці в порозумінні з татарами підпалили степ» ([Дорошенко, с. 106](https://diasporiana.org.ua/wp-content/uploads/books/29266/file.pdf#page=108)) | No. | — |
+| Хто запалив степ: Очевидці, похід 1687 року. Тобто корму коням вистачало. Ці слова навів Олександр Оглоблин. | paragraphs named on the page | «конских кормов довольно» ([Оглоблин, розд. II](http://litopys.org.ua/coss3/ohl07.htm)) | No. | — |
+| Спершу й потім: Самійло Величко, про молодого Івана. Так Величко описує бідного поповича, ще не гетьмана. | paragraphs named on the page | «був розумний, красної вроди, добрий, схильний та прихильний до всіх людей» ([Величко, розд. XIII](http://litopys.org.ua/velichko/vel30.htm)) | No. | — |
+| Спершу й потім: Самовидець, про гетьмана. «Зразу» тут означає «спочатку», «барзо» — «дуже», «юж» — «уже». | paragraphs named on the page | «зразу барзо покорним и до людей ласкавим бил, але як юж розбогатіл, барзо гордий стал» ([Самовидець, с. 144](http://litopys.org.ua/samovyd/sam04.htm)) | No. | — |
+| Спершу й потім: Іван Величковський, вірші під іконою, 1687. Поет подарував ці вірші того самого року, коли гетьмана скинули. | paragraphs named on the page | «Ти на землі спокійно живи іще довго» ([Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm)) | No. | — |
+| Спершу й потім: Автор віршів на падіння гетьмана, 1687. Величко каже, що це один із гетьманових наближених. | paragraphs named on the page | «Ой був єси ти добрим усім паном, Та потім протиставивсь усім станам» ([Величко, розд. XXVIII](http://litopys.org.ua/velichko/vel45.htm)) | No. | — |
+
+### Pictures
+
+| Sentence | Claim number | Exact words of the passage | Does the sentence say more than the passage? | What you corrected |
+| --- | --- | --- | --- | --- |
+| Іван Самойлович. Цей портрет зі збірки Скаржинської намалювали аж у XIX столітті | the pack, Pictures 2 | The Wikimedia Commons page: [Іван Самойлович, портрет № 1](https://commons.wikimedia.org/wiki/File:Ivan_Samoylovych_(Portrait_%E2%84%961,_19th_century,_Skarzhynska_collection).jpg), невідомий художник, XIX століття, суспільне надбання | No. | The first text put the monument on the cover. No portrait is proved to be from life, so the caption gives the century. |
+| Цитадель у Батурині. Це сучасна відбудова | the pack, Pictures 8 | The Wikimedia Commons page: [Цитадель Батуринської фортеці](https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B8%D1%82%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C_%D0%91%D0%B0%D1%82%D1%83%D1%80%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D1%84%D0%BE%D1%80%D1%82%D0%B5%D1%86%D1%96_11.jpg), NSayenko, 2017, CC BY-SA 4.0 | No. | — |
+| Підпис гетьмана Самойловича. Величко хвалив його письмо: «та й писав він красно» | the pack, Pictures 4; claim 6 | The Wikimedia Commons page: [Підпис Івана Самойловича](https://commons.wikimedia.org/wiki/File:I.Samoylovych_Signature.png), Іван Самойлович, XVII століття, суспільне надбання | No. | The signature does not contain his name, so the caption does not say that it does. |
+| Чигирин із Замкової гори. Унизу тече Тясмин | the pack, Pictures 9 | The Wikimedia Commons page: [Чигирин](https://commons.wikimedia.org/wiki/File:Chyhyryn8.jpg), Skoropadsky, 2013, CC BY-SA 4.0 | No. | The first text called this picture Castle Hill. It is the view from the hill. |
+| У Троїцькому соборі Густинського монастиря. Збудували його на гроші Самойловича | the pack, Pictures 6; claim 56 | The Wikimedia Commons page: [Свято-Троїцький собор, Густиня](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D1%8F%D1%82%D0%BE-%D0%A2%D1%80%D0%BE%D1%97%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80._%D0%93%D1%83%D1%81%D1%82%D0%B8%CC%81%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE-%D0%A2%D1%80%D0%BE%D1%97%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%CC%81%D1%80_1.JPG), Аліна Мигидюк, 2010, CC BY-SA 3.0 | No. | The picture shows the inside of the church, not the building from outside. |
+| Портрет гетьмана на стіні Троїцького собору в Густині. Світлина 1926 року | the pack, Pictures 1 | The Wikimedia Commons page: [Самойлович](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%BE%D0%B9%D0%BB%D0%BE%D0%B2%D0%B8%D1%87.jpg), Стефан Таранушенко, 1926, суспільне надбання | No. | — |
+| Мгарський монастир. Собор почали за Самойловича, а закінчили за Мазепи | the pack, Pictures 7; claim 57 | The Wikimedia Commons page: [Мгарський монастир](https://commons.wikimedia.org/wiki/File:Mgar_24_07_2010.JPG), Batsv, 2010, суспільне надбання | No. | — |
+| Ще один портрет Самойловича XIX століття з тієї самої колекції | the pack, Pictures 3 | The Wikimedia Commons page: [Іван Самойлович, портрет № 2](https://commons.wikimedia.org/wiki/File:Ivan_Samoylovych_(Portrait_%E2%84%962,_19th_century,_Skarzhynska_collection).jpg), невідомий художник, XIX століття, суспільне надбання | No. | — |
+| Пам’ятник гетьманові в Ходоркові, де він народився. Скульптор — І. Зарічний, 2002 рік | the pack, Pictures 5; claim 96 | The Wikimedia Commons page: [Пам’ятник гетьману Івану Самойловичу, Ходорків](https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%B3%D0%B5%D1%82%D1%8C%D0%BC%D0%B0%D0%BD%D1%83_%D0%86%D0%B2%D0%B0%D0%BD%D1%83_%D0%A1%D0%B0%D0%BC%D0%BE%D0%B9%D0%BB%D0%BE%D0%B2%D0%B8%D1%87%D1%83,_%D0%A5%D0%BE%D0%B4%D0%BE%D1%80%D0%BA%D1%96%D0%B2.jpg), Kiyanka, 2018, CC BY-SA 4.0 | No. | — |
+
+### Word cards
+
+55 cards. The meaning rests on the dictionary named on each card; «УМІФ» also gives the stress of every word. The table lists all of them.
+
+| Word | Meaning | Dictionary |
+| --- | --- | --- |
+| ге́тьман | Тут: виборний очільник козацького війська й козацької держави. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| за́колот | Збройний виступ проти влади, підготований таємною змовою. | УМІФ · ВТС |
+| суддя́ | Той, хто розглядає справи в суді й виносить вирок. Генеральний суддя був одним із найвищих урядовців козацької держави. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| пи́сар | Той, хто за службою складає й переписує документи. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| перна́ч | Коротка палиця з металевим наконечником, схожим на оперення. Знак влади козацького полковника. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| старши́на | Тут: козацька верхівка, люди на військових і державних посадах. | УМІФ |
+| регімента́р | Воєначальник, командир військ. Тут: той, хто очолював козаків, доки не обрали гетьмана. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| ра́да | Тут: збори козаків, на яких обирали гетьмана й вирішували спільні справи. | УМІФ |
+| булава́ | Палиця з кулястим потовщенням на кінці, знак гетьманської влади. Тут і сама влада. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| підда́нство | Належність людини до держави, якою править монарх. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| гра́мота | Тут: офіційний лист від правителя. | УМІФ |
+| обло́га | Коли військо оточує місто чи фортецю, щоб їх здобути. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| клейно́ди | Тут: знаки гетьманської влади, зокрема булава й бунчук. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| кошови́й | Отаман, якого козаки обирали на чолі Запорозької Січі. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| прися́га | Урочиста обіцянка вірності. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| боя́рин | Тут: найвищий сан у Московській державі, а також людина, що його мала. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| бунчу́к | Держак із кулею й китицею кінського волосу на кінці, знак влади. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| полко́вник | Тут: той, хто очолював козацький полк, тобто і військо, і землі навколо полкового міста. | УМІФ |
+| сердю́к | Козак найманого піхотного полку, якого утримував гетьманський уряд. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| зало́га | Військо, що стоїть у місті чи фортеці. | УМІФ · ВТС |
+| дьо́готь | Темна густа рідина з різким запахом, яку добувають із деревини. | УМІФ · ВТС |
+| ві́дкуп | Право, яке держава за гроші віддає приватній людині: збирати податок або торгувати якимось товаром. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| наріка́ння | Скарги, вияв невдоволення. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| універса́л | Письмовий указ гетьмана або іншої влади, оголошений людям. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| гре́бля | Споруда, що перегороджує річку. Греблею можна перейти на другий берег. | УМІФ · ВТС |
+| силомі́ць | Проти чиєїсь волі, примусом. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| згін | Від слова «зганяти». Тут: примусове виселення людей із їхніх домівок. | УМІФ · ВТС |
+| прика́з | Тут: установа в Московській державі, що відала однією галуззю справ. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| дяк | Тут: значний урядовець Московської держави. | УМІФ · ВТС |
+| пиха́ | Надто висока думка про себе, зарозумілість. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| прикме́та | Тут: те, що, за повір’ям, віщує майбутнє. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| бунчуко́вий това́риш | Почесне звання, яке гетьман надавав синам старшини. | УМІФ |
+| собо́р | Головна церква міста або монастиря. Далі в розповіді — й церковні збори. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| має́ток | Велике земельне володіння, часто із садибою. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| заста́ва | Тут: загін, що стереже дорогу або кордон. | УМІФ |
+| кайда́ни | Залізні ланцюги з кільцями на руки чи ноги в’язня. | УМІФ · ВТС |
+| при́дане | Майно, яке наречена приносить у шлюб. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| митрополи́т | Високе звання православного єпископа. Київський митрополит очолював українську церкву. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| патріа́рх | Найвищий духовний сан у православній церкві. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| Річ Посполи́та | Держава, що об’єднувала Польщу й Литву. | УМІФ · ВТС |
+| лях | Старе слово: поляк. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| верста́ | Старовинна міра довжини, трохи більша за кілометр. | УМІФ |
+| па́ша | Трава на корм худобі, тут — коням. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| доно́с | Таємне повідомлення владі, у якому когось звинувачують. | УМІФ · ВТС |
+| попо́вич | Син священника. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| ука́з | Письмове розпорядження найвищої влади. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| у́треня | Церковна служба, яку правлять рано-вранці. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| наме́т | Тимчасове житло з тканини, напнутої на каркас. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| обу́х | Тупий бік сокири або іншого гострого знаряддя. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| о́хляп | Верхи без сідла. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| покая́ння | Щире визнання своєї провини або гріхів. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| пла́ха | Дерев’яна колода, на якій відрубували голову засудженому. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| ра́туша | Міська управа. Тут: будинок, де вона працювала. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| скарб | Тут: державна скарбниця, спільні гроші держави або війська. | УМІФ · СУМ-20 (копія slovnyk.me) |
+| засла́ння | Покарання, за якого людину змушують жити далеко від дому. | УМІФ · ВТС |
