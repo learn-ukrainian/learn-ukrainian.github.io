@@ -268,6 +268,7 @@ def test_changed_learner_text_or_stress_invalidates_record_but_metadata_does_not
         date_str=VALID_DATE,
         could_count=2,
         must=[],
+        step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
     )
     assert faults == []
@@ -304,6 +305,7 @@ def test_changed_a1_recording_does_not_change_text_fingerprint(tmp_path: Path) -
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
         dist=dist,
     )
@@ -366,15 +368,21 @@ def _real_a1_lesson(root: Path, number: int = 1) -> Path:
     target.write_bytes(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
     dist = root / "site/dist"
     _write_a1_lesson(root, dist, number=number)
+    _write_a1_step_proof_files(root, number=number)
     return dist
 
 
 def _settle_lesson(root: Path, number: int, hour: int, *, published: bool = True) -> Path:
     page = f"a1/lesson-{number:02d}"
-    times = {
+    early = {
+        step: f"2026-12-25T00:{10 + i * 5:02d}:00Z"
+        for i, step in enumerate(("sources", "plan", "write", "edit", "auto_checks"))
+    }
+    later = {
         step: f"2026-12-25T{hour + i:02d}:00:00Z"
         for i, step in enumerate(("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread", "final_read"))
     }
+    times = {**early, **later}
     if published:
         times["publish"] = f"2026-12-25T{hour + 6:02d}:00:00Z"
     path, faults = tr.record_reading(
@@ -467,7 +475,7 @@ def test_old_live_proof_does_not_block_repaired_page_before_publication(tmp_path
         _write_a1_receipt(tmp_path, recorded_at="2026-12-25T10:00:00Z")
     else:
         _write_a1_lesson(tmp_path, dist, heading="New title", create_receipt=False)
-    path = _settle_lesson(tmp_path, 1, 11, published=False)
+    path = _settle_lesson(tmp_path, 1, 11, published=True)
     if repair == "reread":
         data = json.loads(path.read_text())
         data["step_timestamps"]["teacher_read"] = "2026-12-25T02:00:00Z"
@@ -537,6 +545,7 @@ def test_client_only_astro_island_prop_change_invalidates_fingerprint(tmp_path: 
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
         dist=dist,
     )
@@ -603,6 +612,7 @@ def test_waiting_list_is_strictly_shrink_only_against_git_base(tmp_path: Path) -
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
     )
     assert rfaults == []
@@ -704,6 +714,7 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
             },
         ],
         step_timestamps={
+            "plan": "2026-12-25T09:00:00Z",
             "teacher_read": "2026-12-25T10:00:00Z",
             "teacher_repairs": "2026-12-25T10:30:00Z",
             "teacher_reread": "2026-12-25T11:00:00Z",
@@ -755,6 +766,7 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         read_fingerprint=new_fp,
         date_str=VALID_DATE,
         step_timestamps={
+            "plan": "2026-12-25T09:00:00Z",
             "teacher_read": "2026-12-25T10:00:00Z",
             "teacher_repairs": "2026-12-25T10:30:00Z",
             "teacher_reread": "2026-12-25T11:00:00Z",
@@ -1060,12 +1072,15 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
 def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp_path: Path) -> None:
     """Defect class: CI blocks A1 lesson 5 (not on owner list, no open question) or fails to demand owner_read on lesson 1 / open-question lessons."""
     dist = _real_a1_lesson(tmp_path, 5)
+    times = _full_a1_step_timestamps(hour=1)
+    _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
     tr.record_reading(
         "a1/lesson-05",
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         date_str=VALID_DATE,
-        recorded_at="2026-12-25T11:00:00Z",
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
         could_count=0,
         must=[],
         root=tmp_path,
@@ -1080,7 +1095,8 @@ def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         date_str=VALID_DATE,
-        recorded_at="2026-12-25T11:00:00Z",
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
         owner_question=True,
         could_count=0,
         must=[],
@@ -1103,6 +1119,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
         dist=dist,
     )
@@ -1454,3 +1471,371 @@ def test_live_check_record_validates_url_timestamp_and_fingerprint(tmp_path: Pat
     _write_a1_lesson(tmp_path, dist, number=1, heading="Changed")
     stale_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("live_check fingerprint does not match" in f for f in stale_faults)
+
+
+def _write_a1_step_proof_files(root: Path, number: int, *, unit: int | None = None) -> None:
+    """Create the A1 lessons.tsv entry and file proofs (unit sources, plan.md, edit-notes.md)."""
+    nn = f"{number:02d}"
+    resolved_unit = unit if unit is not None else (1 if number <= 9 else 2)
+    tsv = root / "plans/a1-course/lessons.tsv"
+    tsv.parent.mkdir(parents=True, exist_ok=True)
+    header = "lesson\tunit\tunit_title\tclosed_set\texample\ttitle\tkind\n"
+    existing = tsv.read_text(encoding="utf-8") if tsv.is_file() else header
+    row = f"{number}\t{resolved_unit}\tUnit {resolved_unit}\t\tПривіт!\tLesson {number}\tlesson\n"
+    if f"\n{number}\t" not in existing and not existing.startswith(f"{number}\t"):
+        tsv.write_text(existing + row, encoding="utf-8")
+    sources = root / f"plans/a1-course/sources/unit-{resolved_unit:02d}.md"
+    sources.parent.mkdir(parents=True, exist_ok=True)
+    sources.write_text(f"# Unit {resolved_unit} sources\n", encoding="utf-8")
+    lesson_dir = root / f"plans/a1-course/lessons/lesson-{nn}"
+    lesson_dir.mkdir(parents=True, exist_ok=True)
+    (lesson_dir / "plan.md").write_text(f"# Lesson {number} plan\n", encoding="utf-8")
+    (lesson_dir / "edit-notes.md").write_text(f"# Lesson {number} edit notes\n", encoding="utf-8")
+
+
+def _full_a1_step_timestamps(hour: int = 1, *, include_owner: bool = False) -> dict[str, str]:
+    steps = [
+        "sources", "plan", "write", "edit", "auto_checks", "sound",
+        "teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread",
+        "final_read",
+    ]
+    if include_owner:
+        steps.append("owner_read")
+    steps.append("publish")
+    return {sid: f"2026-12-25T{hour + i:02d}:00:00Z" for i, sid in enumerate(steps)}
+
+
+def test_case_3d_missing_plan_edit_notes_or_sources_file_and_time_refused(tmp_path: Path) -> None:
+    """Defect class (case 3d): A1 lesson passes without plan.md, edit-notes.md, or unit sources file/timestamps."""
+    dist = _real_a1_lesson(tmp_path, number=5)
+    _write_a1_step_proof_files(tmp_path, number=5, unit=1)
+    times = _full_a1_step_timestamps(hour=1)
+    _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
+    rec_path, rfaults = tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert rfaults == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    # Remove plan.md, edit-notes.md and unit-01.md AND omit their timestamps: all three steps must be named.
+    (tmp_path / "plans/a1-course/lessons/lesson-05/plan.md").unlink()
+    (tmp_path / "plans/a1-course/lessons/lesson-05/edit-notes.md").unlink()
+    (tmp_path / "plans/a1-course/sources/unit-01.md").unlink()
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    for step_id in ("sources", "plan", "edit"):
+        rec["step_timestamps"].pop(step_id, None)
+    rec_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    joined = "\n".join(faults)
+    for step_id in ("sources", "plan", "edit"):
+        assert f"'{step_id}'" in joined, f"missing step {step_id!r} not named in: {faults}"
+    assert "unit-01.md" in joined
+    assert "plan.md" in joined
+    assert "edit-notes.md" in joined
+
+
+def test_case_3e_missing_ukrainian_check_reread_or_final_read_refused(tmp_path: Path) -> None:
+    """Defect class (case 3e): A1 lesson passes without ukrainian_check, teacher_reread, or final_read timestamps."""
+    dist = _real_a1_lesson(tmp_path, number=5)
+    _write_a1_step_proof_files(tmp_path, number=5, unit=1)
+    times = _full_a1_step_timestamps(hour=1)
+    _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
+    # Case 3e: omit all steps after teacher_read (no ukrainian_check, teacher_repairs, teacher_reread, final_read, publish).
+    early_only = {k: v for k, v in times.items() if k in ("sources", "plan", "write", "edit", "auto_checks", "sound", "teacher_read")}
+    tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        recorded_at=times["teacher_read"],
+        step_timestamps=early_only,
+        root=tmp_path,
+        dist=dist,
+    )
+    tail_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    joined = "\n".join(tail_faults)
+    for omitted in ("ukrainian_check", "teacher_repairs", "teacher_reread", "final_read", "publish"):
+        assert f"'{omitted}'" in joined, f"missing step {omitted!r} not named in: {tail_faults}"
+
+    # Omitting any single required step is also refused and names that step.
+    for omitted in ("ukrainian_check", "teacher_repairs", "teacher_reread", "final_read", "publish"):
+        partial = {k: v for k, v in times.items() if k != omitted}
+        tr.record_reading(
+            "a1/lesson-05",
+            model=VALID_MODEL,
+            tutor_sha256=VALID_TUTOR_SHA,
+            date_str=VALID_DATE,
+            could_count=0,
+            must=[],
+            recorded_at=times["teacher_read"],
+            step_timestamps=partial,
+            root=tmp_path,
+            dist=dist,
+        )
+        faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+        assert any(f"'{omitted}'" in f for f in faults), f"omitting {omitted} produced {faults}"
+
+
+def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Path) -> None:
+    """Defect class (cases 8c, 8d): opening unit 2 (lesson 10) breaks a1/index fingerprint or demands lesson steps on a1/index."""
+    dist = _real_a1_lesson(tmp_path, number=10)
+    _write_a1_step_proof_files(tmp_path, number=10, unit=2)
+    times = _full_a1_step_timestamps(hour=1, include_owner=True)
+    _write_a1_receipt(tmp_path, number=10, recorded_at=times["sound"])
+    tr.record_reading(
+        "a1/lesson-10",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    tr.record_owner_read(
+        "a1/lesson-10",
+        approved_by="owner",
+        recorded_at=times["owner_read"],
+        source="#14150",
+        root=tmp_path,
+        dist=dist,
+    )
+    src = tmp_path / "site/src/pages/a1/index.astro"
+    src.parent.mkdir(parents=True, exist_ok=True)
+    src.write_text("---\n---\n", encoding="utf-8")
+    index_html = dist / "a1/index.html"
+    # Before lesson 10 opens: unit 2 is a closed <details class="coming">.
+    index_html.write_text(
+        """<!doctype html><html><body><main>
+          <h1>Ukrainian from the beginning</h1>
+          <p class="state">Lesson 1 is open. The course is still being written, and the next lessons open as they are finished. Free.</p>
+          <ul class="able"><li><b>Name</b><q lang="uk">Як вас звати?</q></li></ul>
+          <nav class="rail"><ol>
+            <li><a href="#unit-1"><small>Unit 1, 1 of 9 open</small><b>First words</b></a></li>
+            <li class="empty"><a href="#unit-2"><small>Unit 2</small><b>Me and other people</b></a></li>
+          </ol></nav>
+          <details class="coming" id="unit-2">
+            <summary>
+              <small>Unit 2: 8 lessons, not open yet</small>
+              <h3>Me and other people</h3>
+              <span>Introduce yourself.</span>
+            </summary>
+            <p class="wait">These lessons are not open yet.</p>
+            <ol class="lessons" aria-label="Lessons of unit 2">
+              <li><i>10</i> <span>What is your name?</span></li>
+              <li><i>11</i> <span>Where are you from?</span></li>
+            </ol>
+          </details>
+        </main></body></html>""",
+        encoding="utf-8",
+    )
+    fp_closed = tr.extract_page_content("a1/index", root=tmp_path, dist=dist).fingerprint
+    wpath = tr.waiting_path(tmp_path)
+    wpath.parent.mkdir(parents=True, exist_ok=True)
+    wpath.write_text(json.dumps({"a1/index": fp_closed}, indent=2) + "\n", encoding="utf-8")
+
+    # Case 8c: unit 2 opens as <section class="era"> when lesson 10 opens; a1/index stays valid unchanged.
+    index_html.write_text(
+        """<!doctype html><html><body><main>
+          <h1>Ukrainian from the beginning</h1>
+          <p class="state">2 lessons are open. The course is still being written, and the next lessons open as they are finished. Free.</p>
+          <ul class="able"><li><b>Name</b><q lang="uk">Як вас звати?</q></li></ul>
+          <nav class="rail"><ol>
+            <li><a href="#unit-1"><small>Unit 1, 1 of 9 open</small><b>First words</b></a></li>
+            <li><a href="#unit-2"><small>Unit 2, 1 of 8 open</small><b>Me and other people</b></a></li>
+          </ol></nav>
+          <section class="era" id="unit-2">
+            <div class="body">
+              <p class="years">Unit 2<em>1 of 8 open</em></p>
+              <h3>Me and other people</h3>
+              <p class="gist">Introduce yourself.</p>
+              <ol class="lessons" aria-label="Lessons of unit 2">
+                <li><i>10</i> <a href="/a1/lesson-10/" data-lesson="10" data-title="What is your name?">What is your name?</a> <em class="tag">Open</em></li>
+                <li><i>11</i> <span>Where are you from?</span> <em>coming</em></li>
+              </ol>
+            </div>
+          </section>
+        </main></body></html>""",
+        encoding="utf-8",
+    )
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 2)
+
+    # Case 8d: entrance a1/index ALSO has a teacher reading record (no lesson steps / no sound time).
+    _, idx_faults = tr.record_reading(
+        "a1/index",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+    assert idx_faults == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 2)
+
+
+def test_case_8f_8g_bio_and_hist_work_without_workflow_file_while_other_kinds_refuse(tmp_path: Path) -> None:
+    """Defect class (cases 8f, 8g): corrected or new biography/history page fails while life.json/history.json do not exist, or other workflowless kinds slip past."""
+    dist = tmp_path / "site/dist"
+    dist.mkdir(parents=True, exist_ok=True)
+    (dist / "index.html").write_text("<html><body>home</body></html>", encoding="utf-8")
+
+    # Case 8f: existing biography in before-check.json gets corrected and receives a teacher reading (no life.json).
+    _write_bio(tmp_path, "corrected-bio", published=True, text="Старий текст.")
+    old_fp = tr.extract_page_content("bio/corrected-bio", root=tmp_path).fingerprint
+    wpath = tr.waiting_path(tmp_path)
+    wpath.parent.mkdir(parents=True, exist_ok=True)
+    wpath.write_text(json.dumps({"bio/corrected-bio": old_fp}) + "\n", encoding="utf-8")
+    _write_bio(tmp_path, "corrected-bio", published=True, text="Виправлений текст.")
+    _, f1 = tr.record_reading(
+        "bio/corrected-bio",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+    )
+    assert f1 == []
+
+    # Case 8g: brand-new biography AND brand-new history lesson with teacher readings (no life.json / history.json).
+    _write_bio(tmp_path, "new-bio", published=True, text="Нова біографія.")
+    _write_hist(tmp_path, "new-hist", published=True, text="<p>Нова історія.</p>")
+    _, f2 = tr.record_reading(
+        "bio/new-bio",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+    )
+    _, f3 = tr.record_reading(
+        "hist/new-hist",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+    )
+    assert f2 == [] and f3 == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 3)
+
+    # Another kind without a workflow file (e.g. folk/carols) MUST still be refused even with a reading.
+    other = dist / "folk/carols/index.html"
+    other.parent.mkdir(parents=True, exist_ok=True)
+    other.write_text("<html><body><main><h1>Колядки</h1></main></body></html>", encoding="utf-8")
+    tr.record_reading(
+        "folk/carols",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("folk/carols: kind has no workflow file at plans/workflow/folk.json" in f for f in faults)
+
+    # Once plans/workflow/life.json exists, its required workflow steps ARE enforced for bio pages.
+    _write_workflow(tmp_path, "life")
+    life_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("bio/new-bio: missing required step 'plan'" in f for f in life_faults)
+
+
+def test_case_8k_renaming_unopened_lesson_on_a1_entrance_needs_only_reading(tmp_path: Path) -> None:
+    """Defect class (case 8k): renaming an unopened lesson on a1/index fails even after reading a1/index because lesson steps are demanded."""
+    dist = tmp_path / "site/dist"
+    target = tr.workflow_path_for_page("a1/lesson-01", tmp_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
+    _write_a1_index(tmp_path, dist, lesson2_open=False)
+    fp_before = tr.extract_page_content("a1/index", root=tmp_path, dist=dist).fingerprint
+    wpath = tr.waiting_path(tmp_path)
+    wpath.parent.mkdir(parents=True, exist_ok=True)
+    wpath.write_text(json.dumps({"a1/index": fp_before}) + "\n", encoding="utf-8")
+
+    # Rename the unopened lesson title on a1/index.
+    idx_path = dist / "a1/index.html"
+    idx_path.write_text(
+        idx_path.read_text(encoding="utf-8").replace("How are you?", "How are things?"),
+        encoding="utf-8",
+    )
+    # Unread change is still refused (preserves case 5k).
+    unread_faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("learner text changed on a pre-check public page" in f for f in unread_faults)
+
+    # Reading a1/index settles it without asking for any lesson steps (no sound/plan/edit/etc.).
+    _, rfaults = tr.record_reading(
+        "a1/index",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        root=tmp_path,
+        dist=dist,
+    )
+    assert rfaults == []
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+
+def test_case_8l_shared_site_frame_label_change_preserves_page_fingerprint(tmp_path: Path) -> None:
+    """Defect class (case 8l): rewording a shared site chrome label invalidates fingerprints of unchanged B1 pages."""
+    dist = tmp_path / "site/dist"
+    dist.mkdir(parents=True, exist_ok=True)
+    (dist / "index.html").write_text("<html><body>home</body></html>", encoding="utf-8")
+    b1_page = dist / "b1/sample-lesson/index.html"
+    b1_page.parent.mkdir(parents=True, exist_ok=True)
+
+    def render(next_label: str, companion_text: str, badge: str, lesson_body: str) -> str:
+        return f"""<!doctype html><html><body>
+        <main id="main-content" class="lu-main">
+          <section class="lu-hero"><div class="lu-hero-inner">
+            <span class="lu-badge">{badge}</span>
+            <h1>Вищий ступінь прикметників</h1>
+          </div></section>
+          <nav class="lu-breadcrumbs"><a href="/"><span class="lu-i18n" data-i18n="nav.home"><span data-loc="en">Home</span><span data-loc="uk">Головна</span></span></a></nav>
+          <article class="lu-page has-sidebar">
+            <details class="lu-sidebar" open><summary><span class="lu-i18n" data-i18n="sidebar.lessons"><span data-loc="en">Lessons</span><span data-loc="uk">Уроки</span></span></summary></details>
+            <div class="lu-content">
+              <section class="lesson-shell">
+                <aside class="lesson-companion"><p><span class="lu-i18n" data-i18n="companion.coreBody"><span data-loc="en">{companion_text}</span><span data-loc="uk">Підказка</span></span></p></aside>
+                <p>{lesson_body}</p>
+                <nav class="lesson-next-prev"><a href="/b1/next/"><span class="lu-i18n" data-i18n="label.next"><span data-loc="en">{next_label}</span><span data-loc="uk">Далі</span></span></a></nav>
+              </section>
+            </div>
+          </article>
+        </main></body></html>"""
+
+    b1_page.write_text(render("Next", "Use the lesson tab first.", "B1 · Module 44", "Перший приклад."), encoding="utf-8")
+    fp1 = tr.extract_page_content("b1/sample-lesson", root=tmp_path, dist=dist).fingerprint
+    wpath = tr.waiting_path(tmp_path)
+    wpath.parent.mkdir(parents=True, exist_ok=True)
+    wpath.write_text(json.dumps({"b1/sample-lesson": fp1}) + "\n", encoding="utf-8")
+
+    # Rewording shared frame labels MUST NOT change the page fingerprint or block the B1 page.
+    b1_page.write_text(render("Next lesson", "Start with the lesson tab.", "B1 · Unit 44", "Перший приклад."), encoding="utf-8")
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    # Editing actual lesson body prose MUST still invalidate the fingerprint.
+    b1_page.write_text(render("Next lesson", "Start with the lesson tab.", "B1 · Unit 44", "Змінений приклад."), encoding="utf-8")
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("learner text changed on a pre-check public page" in f for f in faults)

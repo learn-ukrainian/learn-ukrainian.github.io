@@ -123,6 +123,13 @@ NON_CURRICULUM_PREFIXES = (
     "preview/",
 )
 WORKFLOW_KIND_ALIASES = {"bio": "life", "hist": "history"}
+# Biographies (bio -> life.json) and history lessons (hist -> history.json) have no workflow file yet:
+# require only the teacher reading record for these two kinds until their workflow files exist.
+KINDS_WITHOUT_WORKFLOW_YET = frozenset({"bio", "hist"})
+SHARED_FRAME_SELECTORS = (
+    "nav.lu-breadcrumbs, details.lu-sidebar, aside.lesson-companion, "
+    "nav.lesson-next-prev, nav.tp-lesson-crumb, span.lu-badge, [data-i18n]"
+)
 
 # Metadata and layout fields in bio/hist JSONs that are not learner-visible text.
 NOT_READ_JSON_KEYS = frozenset(
@@ -194,6 +201,7 @@ A1_INDEX_OPEN_LINE_RE = re.compile(
     r" The course is still being written, and the next lessons open as they are finished\.)\s*"
 )
 A1_INDEX_UNIT_STATE_RE = re.compile(r",\s*(?:not open yet|open|\d+ of \d+ open)\s*$")
+A1_INDEX_COMING_UNIT_RE = re.compile(r":\s*\d+\s+lessons?(?:,\s*not open yet)?\s*$")
 
 RECORD_REQUIRED_KEYS = frozenset(
     {"page", "fingerprint", "tutor_sha256", "model", "date", "could_count", "must"}
@@ -211,10 +219,6 @@ LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
 MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof"})
 MIN_DECLINE_PROOF_LEN = 8
 OWNER_DECISION_LINK_RE = re.compile(r"(?:https://\S+|#\d+)")
-ASTRO_ISLAND_PROPS_RE = re.compile(
-    r"<astro-island\b[^>]*?\bprops=(?:\"([^\"]*)\"|'([^']*)')",
-    re.IGNORECASE,
-)
 
 UNCHECKED_BOX_RE = re.compile(r"^\s*[-*]\s*\[\s\]\s*(.+)$", re.MULTILINE)
 OPEN_REVIEW_CAVEAT_RE = re.compile(
@@ -372,32 +376,49 @@ def _normalize_a1_index_dom(main: Tag) -> None:
         replaced = A1_INDEX_OPEN_LINE_RE.sub("", p_state.get_text(" "))
         p_state.clear()
         p_state.append(replaced.strip())
-    for small in main.select("nav.rail small, details.coming summary small"):
+    for small in main.select("nav.rail small"):
         small.string = A1_INDEX_UNIT_STATE_RE.sub("", small.get_text(" "))
+    # Normalize closed <details class="coming"> units to the same block structure as open
+    # <section class="era"> units so opening the first lesson of a unit preserves a1/index's fingerprint.
+    for details in main.select("details.coming"):
+        summary = details.find("summary", recursive=False)
+        if isinstance(summary, Tag):
+            for small in summary.find_all("small", recursive=False):
+                cleaned = A1_INDEX_COMING_UNIT_RE.sub("", small.get_text(" "))
+                cleaned = A1_INDEX_UNIT_STATE_RE.sub("", cleaned).strip()
+                small.string = cleaned
+                small.name = "p"
+            for span in summary.find_all("span", recursive=False):
+                span.name = "p"
+            summary.unwrap()
     for node in main.select("section.era p.years em, p.wait, ol.lessons li em"):
         node.decompose()
 
 
 def _extract_html_main_fast(raw_html: str) -> list[str]:
-    """Fast extraction of <main> text plus every <astro-island props> payload without O(N*D) DOM walks."""
+    """Fast extraction of <main> text (excluding shared site frame) plus <astro-island props> payloads."""
     main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.IGNORECASE)
     region = main_match.group(1) if main_match else raw_html
-    lines = _html_lines(region)
-    if "astro-island" in region:
-        island_strings: list[str] = []
-        island_sounds: set[str] = set()
-        for match in ASTRO_ISLAND_PROPS_RE.finditer(region):
-            raw_attr = match.group(1) if match.group(1) is not None else match.group(2)
-            if not raw_attr:
-                continue
+    soup = BeautifulSoup(region, "lxml")
+    root_el = soup.find("body")
+    container: Tag = root_el if isinstance(root_el, Tag) else soup
+    for hidden in container.select(f"script, style, template, [aria-hidden=true], {SHARED_FRAME_SELECTORS}"):
+        hidden.decompose()
+    island_strings: list[str] = []
+    island_sounds: set[str] = set()
+    for island in container.find_all("astro-island"):
+        raw_attr = island.get("props")
+        if isinstance(raw_attr, str) and raw_attr:
             try:
-                raw_props = json.loads(html.unescape(raw_attr))
+                raw_props = json.loads(raw_attr)
             except ValueError:
-                continue
+                raw_props = None
             if isinstance(raw_props, dict):
                 decoded = {k: _decode_astro_prop(v) for k, v in raw_props.items()}
                 _astro_strings_and_sounds(decoded, "", island_strings, island_sounds)
-        lines.extend(island_strings)
+    cleaned_region = "".join(str(child) for child in container.contents)
+    lines = _html_lines(cleaned_region)
+    lines.extend(island_strings)
     return lines
 
 
@@ -423,7 +444,7 @@ def _extract_html_main(
     main = soup.find("main")
     if not isinstance(main, Tag):
         raise ValueError(f"{html_path} has no <main> element")
-    for hidden in main.select("script, style, template, [aria-hidden=true]"):
+    for hidden in main.select(f"script, style, template, [aria-hidden=true], {SHARED_FRAME_SELECTORS}"):
         hidden.decompose()
     if normalize_a1_index:
         _normalize_a1_index_dom(main)
@@ -1326,14 +1347,49 @@ def validate_a1_sound_section(
     return faults
 
 
+def _is_entrance_page(page: str) -> bool:
+    """Return True for a course or track entrance page (e.g. a1/index), not a lesson page."""
+    return page == "index" or page.endswith("/index")
+
+
+def _a1_unit_for_lesson(lesson_number: int, root: Path) -> str | None:
+    for row in _read_tsv(root / A1_COURSE_DIR_REL / "lessons.tsv"):
+        if row.get("lesson") == str(lesson_number):
+            unit_raw = row.get("unit", "").strip()
+            if unit_raw.isdigit():
+                return f"{int(unit_raw):02d}"
+    return None
+
+
+def _resolve_step_proof_path(
+    path_template: str, page: str, root: Path
+) -> tuple[str | None, str | None]:
+    """Resolve ``{slug}`` and ``{unit}`` placeholders in a workflow file proof path."""
+    slug = page.split("/", 1)[1] if "/" in page else page
+    resolved = path_template.replace("{slug}", slug)
+    if "{unit}" in resolved:
+        match = re.fullmatch(r"a1/lesson-(\d+)", page)
+        unit = _a1_unit_for_lesson(int(match.group(1)), root) if match else None
+        if unit is None:
+            return None, f"cannot determine unit for {page} from plans/a1-course/lessons.tsv"
+        resolved = resolved.replace("{unit}", unit)
+    if "{" in resolved or "}" in resolved:
+        return None, f"unresolved placeholder in proof path {resolved!r}"
+    candidate = (root / resolved).resolve()
+    if not candidate.is_relative_to(root.resolve()):
+        return None, f"proof path {resolved!r} escapes repository root"
+    return resolved, None
+
+
 def validate_step_order(
     workflow_data: dict[str, Any],
     step_timestamps: dict[str, str],
     *,
     page: str,
     needs_owner: bool = True,
+    root: Path | None = None,
 ) -> list[str]:
-    """Refuse any workflow step done before an earlier needed step (or without its prerequisite timestamp)."""
+    """Require every applicable publish step (timestamp and file proof) and refuse out-of-order steps."""
     faults: list[str] = []
     parsed: dict[str, dt.datetime] = {}
     for sid, raw_ts in sorted(step_timestamps.items()):
@@ -1360,12 +1416,51 @@ def validate_step_order(
         step_id = step.get("id")
         if not isinstance(step_id, str):
             continue
+        is_required = step.get("required_for_publish") is True and not (
+            step_id == "owner_read" and not needs_owner
+        )
         needs = step.get("needs") or []
         if not isinstance(needs, list):
             continue
+        if root is not None and is_required:
+            proof = step.get("proof")
+            if isinstance(proof, dict) and proof.get("kind") == "file":
+                raw_path = proof.get("path")
+                if isinstance(raw_path, str) and raw_path.strip():
+                    rel_proof, path_err = _resolve_step_proof_path(raw_path.strip(), page, root)
+                    if path_err is not None:
+                        faults.append(
+                            f"{page}: missing file proof for required step '{step_id}': {path_err}"
+                        )
+                    elif rel_proof is not None:
+                        proof_file = root / rel_proof
+                        if not proof_file.is_file():
+                            faults.append(
+                                f"{page}: missing file proof for required step '{step_id}' at {rel_proof}"
+                            )
+                        else:
+                            try:
+                                raw_proof = proof_file.read_bytes()
+                            except OSError as exc:
+                                faults.append(
+                                    f"{page}: unreadable file proof for required step '{step_id}' at {rel_proof} ({exc})"
+                                )
+                            else:
+                                if not raw_proof.strip():
+                                    faults.append(
+                                        f"{page}: empty file proof for required step '{step_id}' at {rel_proof}"
+                                    )
         if step_id not in parsed:
-            if step_id == "teacher_read" and "sound" in needs:
-                faults.append(f"{page}: step 'teacher_read' needs a UTC timestamp to prove it followed 'sound'")
+            if step_id not in step_timestamps and is_required:
+                if step_id == "teacher_read" and "sound" in needs:
+                    faults.append(
+                        f"{page}: missing required step 'teacher_read' "
+                        "(needs a UTC timestamp to prove it followed 'sound')"
+                    )
+                else:
+                    faults.append(
+                        f"{page}: missing required step '{step_id}' (no recorded UTC timestamp)"
+                    )
             continue
         if not needs_owner and "owner_read" in needs:
             # On an ordinary lesson, publish follows the prerequisites of the
@@ -1379,8 +1474,11 @@ def validate_step_order(
             if not isinstance(dep, str):
                 continue
             if dep not in parsed:
-                # Only require prerequisite timestamp when any timestamp is tracked for that step's chain
-                if dep in (
+                dep_step = by_id.get(dep, {})
+                dep_required = dep_step.get("required_for_publish") is True and not (
+                    dep == "owner_read" and not needs_owner
+                )
+                if not dep_required and dep in (
                     "sound", "teacher_read", "ukrainian_check", "teacher_repairs",
                     "teacher_reread", "final_read", "review_of_record", "owner_read",
                 ):
@@ -2679,12 +2777,14 @@ def check_all(
 
         rec = records.get(page)
         wf_data: dict[str, Any] | None = None
+        page_kind = page.split("/", 1)[0]
         if page not in waiting:
             wf_path = workflow_path_for_page(page, root)
             if not wf_path.is_file():
-                faults.append(
-                    f"{page}: kind has no workflow file at {wf_path.relative_to(root).as_posix()}"
-                )
+                if page_kind not in KINDS_WITHOUT_WORKFLOW_YET:
+                    faults.append(
+                        f"{page}: kind has no workflow file at {wf_path.relative_to(root).as_posix()}"
+                    )
             else:
                 if wf_path not in workflow_cache:
                     loaded_wf, _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
@@ -2711,10 +2811,14 @@ def check_all(
                 f"{page}: public page has no teacher-read record in plans/teacher-reads/{page}.json"
             )
 
-        # Owner-read gate: any non-waiting page to which owner_read applies needs its own
+        # Owner-read gate: any non-waiting lesson page to which owner_read applies needs its own
         # owner_read record bound to the exact current fingerprint (allowlisted owner only).
         owner_rec = owner_reads.get(page)
-        needs_owner = page not in waiting and _page_requires_owner_read(page, wf_data, rec)
+        needs_owner = (
+            page not in waiting
+            and not _is_entrance_page(page)
+            and _page_requires_owner_read(page, wf_data, rec)
+        )
         if needs_owner:
             if owner_rec is None:
                 faults.append(
@@ -2764,8 +2868,8 @@ def check_all(
                     if page in waiting:
                         faults.append(f"{page}: sound changed on a before-check page; record a teacher reading")
 
-        # Step-ordering check: a step done before an earlier needed step does not count.
-        if page not in waiting and wf_data is not None:
+        # Step-ordering and required-step check: applies to lesson pages, not course entrances.
+        if page not in waiting and wf_data is not None and not _is_entrance_page(page):
             step_ts: dict[str, str] = {}
             if isinstance(a1_receipt_data, dict):
                 sound_ts = a1_receipt_data.get("sound_recorded_at") or a1_receipt_data.get("recorded_at")
@@ -2806,7 +2910,11 @@ def check_all(
                     faults.append(
                         f"{page}: live_check fingerprint does not match current page text; re-check live page"
                     )
-            faults.extend(validate_step_order(wf_data, step_ts, page=page, needs_owner=needs_owner))
+            faults.extend(
+                validate_step_order(
+                    wf_data, step_ts, page=page, needs_owner=needs_owner, root=root
+                )
+            )
 
     return faults, len(pages)
 
