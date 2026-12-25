@@ -69,7 +69,32 @@ def load_testset(path: Path = TESTSET, sha_path: Path | None = TESTSET_SHA) -> l
         frozen = sha_path.read_text(encoding="utf-8").split()[0]
         if file_sha256(path) != frozen:
             raise SystemExit(f"{path.name} does not match {sha_path.name}: re-freeze or restore it")
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return read_jsonl(path, ("id", "category", "word", "class", "meaning", "source", "ref"))
+
+
+def read_jsonl(path: Path, required: tuple[str, ...]) -> list[dict]:
+    """Read JSON-lines objects that each carry ``required`` string fields; refuse anything else by line."""
+    rows = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"{path.name}:{number}: not JSON ({exc})") from exc
+        if not isinstance(row, dict) or any(not isinstance(row.get(key), str) for key in required):
+            raise SystemExit(f"{path.name}:{number}: needs string fields {', '.join(required)}")
+        rows.append(row)
+    return rows
+
+
+def read_json_object(path: Path) -> dict:
+    """A stored JSON object, or ``{}`` when the file is missing, unreadable JSON or not an object."""
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return value if isinstance(value, dict) else {}
 
 
 def normalize_word(text: str) -> str:
@@ -103,7 +128,10 @@ def _sum20(db: sqlite3.Connection, lemma: str) -> tuple[str, list[str]] | None:
                      "ORDER BY id LIMIT 1", (lemma, lemma)).fetchone()
     if row is None:
         return None
-    senses = [s.get("definition", "").strip().lstrip(". ").rstrip(";, ") for s in json.loads(row["senses_json"]).get("senses", [])]
+    article = json.loads(row["senses_json"])
+    raw = article.get("senses") if isinstance(article, dict) else None
+    senses = [s["definition"].strip().lstrip(". ").rstrip(";, ") for s in raw or []
+              if isinstance(s, dict) and isinstance(s.get("definition"), str)]
     return row["source_url"], [s for s in senses if s]
 
 
@@ -228,7 +256,7 @@ def estimate_tokens(request: Request, overhead: int) -> int:
 
 
 def dispatch_argv(request: Request, prompt_file: Path, task_id: str, python: str, dry_run: bool) -> list[str]:
-    argv = [python, "-m", "lu_machinery.dispatch", "dispatch", *MODELS[request.model],
+    argv = [python, "-I", "-m", "lu_machinery.dispatch", "dispatch", *MODELS[request.model],
             "--account-reason", f"english batch probe {CARD}", "--mode", "read-only", "--task-id", task_id,
             "--prompt-file", str(prompt_file), "--hard-timeout", "5400"]
     return argv + (["--dry-run"] if dry_run else [])
@@ -314,7 +342,7 @@ def load_results(out: Path, requests: list[Request]) -> dict[str, dict]:
             continue
         scored = score_request(request, reply.read_text(encoding="utf-8"))
         record_path = out / "records" / f"{request.name}.json"
-        record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.is_file() else {}
+        record = read_json_object(record_path)
         scored["tokens"] = usage_tokens(record.get("usage"))
         scored["seconds"] = record.get("duration_s")
         results[request.name] = scored
@@ -347,7 +375,7 @@ def usage_tokens(usage: object) -> int | None:
 def run(requests: list[Request], out: Path, *, python: str, label: str, dry_run: bool,
         runner: Callable[[list[str]], subprocess.CompletedProcess] | None = None) -> None:
     """Start every request as its own read-only dispatch task, then wait for each and store reply and record."""
-    runner = runner or (lambda argv: subprocess.run(argv, capture_output=True, text=True, check=False, timeout=9000))
+    runner = runner or _run_bounded
     for sub in ("requests", "replies", "records"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     started_ok: list[tuple[Request, str, str | None]] = []
@@ -373,7 +401,7 @@ def run(requests: list[Request], out: Path, *, python: str, label: str, dry_run:
         else:
             started_ok.append((request, task_id, nonce))
     for request, task_id, nonce in started_ok:
-        wait = [python, "-m", "lu_machinery.dispatch", "wait", task_id, "--reply", "--keepalive-interval", "0"]
+        wait = [python, "-I", "-m", "lu_machinery.dispatch", "wait", task_id, "--reply", "--keepalive-interval", "0"]
         waited = runner(wait + (["--run-nonce", nonce] if nonce else []))
         record = _json_object(waited.stdout)
         text = record.pop("result", None)
@@ -387,6 +415,14 @@ def run(requests: list[Request], out: Path, *, python: str, label: str, dry_run:
                   f"({record.get('result_unavailable', 'unknown')})", file=sys.stderr)
             continue
         (out / "replies" / f"{request.name}.txt").write_text(text, encoding="utf-8")
+
+
+def _run_bounded(argv: list[str]) -> subprocess.CompletedProcess:
+    """Run one dispatcher call; an expired timeout is a failed call (exit 124), never a hang or a crash."""
+    try:
+        return subprocess.run(argv, capture_output=True, text=True, check=False, timeout=9000)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(argv, 124, stdout="", stderr="timed out after 9000 s")
 
 
 def _json_object(text: str) -> dict:
@@ -517,7 +553,8 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--model", choices=sorted(MODELS), required=True)
             p.add_argument("--size", type=int, choices=SIZES, required=True)
             p.add_argument("--label", required=True, help="unique run label for task ids, e.g. 1226a")
-            p.add_argument("--python", default=".venv/bin/python", help="project interpreter (default: %(default)s)")
+            p.add_argument("--python", default=sys.executable,
+                           help="interpreter for lu_machinery.dispatch (default: the one running this script)")
             p.add_argument("--dry-run", action="store_true",
                            help="dispatcher dry run; score the stored sample answers instead of live replies")
         if name == "table":
@@ -541,13 +578,13 @@ def main(argv: list[str] | None = None) -> int:
         run(chosen, args.out, python=args.python, label=args.label, dry_run=args.dry_run)
     results = load_results(args.out, requests)
     if args.command == "sheet":
-        controls = [json.loads(x) for x in CONTROLS.read_text(encoding="utf-8").splitlines() if x.strip()]
+        controls = read_jsonl(CONTROLS, ("id", "english", "verdict"))
         count = write_sheet(rows, requests, results, controls, args.out / "blind_sheet.tsv", args.out / "sheet_key.json")
         print(f"{count} answers to judge in {args.out / 'blind_sheet.tsv'}; key in {args.out / 'sheet_key.json'}")
         return 0
     verdicts = read_verdicts(args.verdicts) if getattr(args, "verdicts", None) else None
     key_path = args.out / "sheet_key.json"
-    key = json.loads(key_path.read_text(encoding="utf-8")) if key_path.is_file() else None
+    key = read_json_object(key_path) or None
     print(build_table(requests, results, verdicts, key))
     return 0
 

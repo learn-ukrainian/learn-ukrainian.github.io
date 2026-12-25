@@ -131,7 +131,8 @@ def test_live_run_waits_with_the_nonce_and_stores_the_sealed_reply(tmp_path):
 
     request = _request("sol", 10)
     probe.run([request], tmp_path, python="py", label="t", dry_run=False, runner=fake)
-    assert calls[1][3:5] == ["wait", "eb-t-sol-s010-r01"] and calls[1][-2:] == ["--run-nonce", "n1"]
+    assert calls[1][1:6] == ["-I", "-m", "lu_machinery.dispatch", "wait", "eb-t-sol-s010-r01"]
+    assert calls[1][-2:] == ["--run-nonce", "n1"]
     assert "--reply" in calls[1]
     results = probe.load_results(tmp_path, [request])
     assert results[request.name]["swapped"] == ["w002", "w003"] and results[request.name]["tokens"] == 5000
@@ -144,6 +145,26 @@ def test_live_run_waits_with_the_nonce_and_stores_the_sealed_reply(tmp_path):
     neon = _request("neon", 10)
     probe.run([neon], tmp_path, python="py", label="t", dry_run=False, runner=fake)
     assert probe.load_results(tmp_path, [neon])[neon.name]["missing"] == ["w004"]
+
+
+def test_malformed_stored_rows_are_refused_with_their_line(tmp_path):
+    """Defect: a malformed test-set or control line is indexed anyway and fails with a bare traceback."""
+    bad = tmp_path / "rows.jsonl"
+    bad.write_text('{"id": "w001", "english": "red", "verdict": "ok"}\n["w002"]\n', encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"rows.jsonl:2: needs string fields"):
+        probe.read_jsonl(bad, ("id", "english", "verdict"))
+    (tmp_path / "record.json").write_text("[1, 2]", encoding="utf-8")
+    assert probe.read_json_object(tmp_path / "record.json") == {}
+
+
+def test_dispatcher_timeout_counts_as_a_failed_call(monkeypatch):
+    """Defect: an expired dispatcher call crashes or hangs the run instead of counting as a failed request."""
+
+    def expire(argv, **kwargs):
+        raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
+
+    monkeypatch.setattr(probe.subprocess, "run", expire)
+    assert probe._run_bounded(["py", "-I", "-m", "lu_machinery.dispatch", "wait", "x"]).returncode == 124
 
 
 def test_blind_sheet_hides_model_and_size_and_checks_the_reader(tmp_path):
