@@ -43,7 +43,7 @@ nine real ones (71).
 | 15 | Vasyl Paliichuk | Fedir Paliichuk | The prisoner gave his name as Fedir. Vasyl is his father (Hrabovetskyi, p. 232). |
 | 16 | Vasyl tied the woman | Someone else tied her | The Polish record says «another tied her». The translation turns it round. Checked on the page image, p. 225. |
 | 10 | «someone else» was cut | a companion was cut | The Polish record has *kolega*. The translation lost the word (p. 218). |
-| 9 | Tverdiuk told the father to have his sons give up robbery | the commissioners said it, the hired man reports it | Two witnesses had run together. |
+| 9 | Tverdiuk told the father to have his sons give up robbery | a commissioner said it, the hired man reports it | Two witnesses had run together. |
 | 38 | forty-three men met «in three days» after the order of 21 August | in the three days Pylypiak was led about | The words sounded like a date. |
 | 42 | the summons speaks to Zlotnytskyi alone | to him and the standard-bearer Vishovatyi | «Ви» in the summons is two people. |
 | 52 | Suskyi complained of his guides | of the people of Kosmach | So says his letter, p. 258. |
