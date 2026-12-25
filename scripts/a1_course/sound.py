@@ -17,7 +17,7 @@ from typing import Any
 from urllib.parse import unquote
 
 from scripts.a1_course import vowels
-from scripts.a1_course.page import CYRILLIC, Fault, Page, plain
+from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
 from scripts.a1_course.ukrainian import APOSTROPHE, page_words, words
 
 RATE = 16_000
@@ -55,7 +55,9 @@ def recordings(page: Page) -> dict[str, str]:
     found: dict[str, dict[str, str]] = {}
 
     def add(address: str, text: str) -> None:
-        found.setdefault(address, {}).setdefault(_said(text), text)
+        texts, key = found.setdefault(address, {}), _said(text)
+        if key not in texts or (ACUTE in text and ACUTE not in texts[key]):  # the first one that shows the stress
+            texts[key] = text
 
     for button in page.soup.select("main button[data-say]"):
         label = " ".join(button.get_text().split())
@@ -152,8 +154,8 @@ def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
 
 
 def _heard(fact: dict[str, Any], word: str) -> bool:
-    """Whether the receipt has the sounds and the stress of this recording for this word."""
-    return fact.get("word") == word and "stress" in fact
+    """Whether the receipt has the sounds and the stress of this recording for this word, or rightly has none."""
+    return fact.get("word") == word and "stress" in fact if vowels.sayable(word) else "word" not in fact
 
 
 def _sha256(path: Path) -> str:
@@ -170,7 +172,7 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
         if known.get(address, {}).get("sha256") == _sha256(dist / address[1:]) and known[address]["text"] == text
     }
     word = {address: _word(address, text, about) for address, text in found.items()}
-    new = [a for a in found if a not in same or (vowels.sayable(word[a]) and not _heard(known[a], word[a]))]
+    new = [a for a in found if a not in same or not _heard(known[a], word[a])]
     measured = {address: measure(dist / address[1:]) for address in new}
     spoken = [address for address in new if vowels.sayable(word[address]) and measured[address]["seconds"]]
     listened = vowels.hear_all((dist / address[1:], word[address]) for address in spoken) if spoken else []
@@ -222,7 +224,7 @@ def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, st
     before this check holds no sounds, and does not count as passed. ``about`` comes from ``sources``."""
     now = {address: facts[address] for address in recordings(page) if address in facts}
     word = {address: _word(address, fact["text"], about) for address, fact in now.items()}
-    old = [a for a, fact in now.items() if vowels.sayable(word[a]) and fact["seconds"] and not _heard(fact, word[a])]
+    old = [a for a, fact in now.items() if not _heard(fact, word[a]) and (fact["seconds"] or "word" in fact)]
     wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about)
     found = [*wrong, *((a, f'a person must listen, then set "listened" in the receipt: {why}') for a, why in doubtful)]
     if old:
