@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last train · KubeDojo experiment</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0; background: #101724; color: #f7f4e9;
+  font: 1rem/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+main { width: min(100%, 28rem); margin: auto; padding: 1rem }
+nav, header, .actions, .line { display: flex; align-items: center; gap: .55rem }
+header, .line { justify-content: space-between }
+header, small { font: bold .8rem/1.5 monospace; letter-spacing: .06em; text-transform: uppercase }
+header { color: #ffce75 }
+h1 { margin: .55rem 0 0; font: bold 2.15rem/1.1 Georgia, serif }
+p { margin: .6rem 0 }
+nav { margin: .8rem 0 }
+button {
+  background: #243248; color: inherit; border: 1px solid #687890; border-radius: .65rem;
+  font: inherit; font-weight: 650; min-height: 46px; padding: .6rem; cursor: pointer;
+}
+nav button, .actions button { flex: 1 }
+button[aria-pressed=true] { border-color: #ffce75; color: #ffce75 }
+button:focus-visible, summary:focus-visible { outline: 3px solid #9edbff; outline-offset: 3px }
+button:disabled { opacity: .55; cursor: default }
+#move { flex: 3; background: #ffce75; color: #17191f }
+.ticket { background: #faf3e2; color: #162035; padding: .85rem; border-radius: .85rem }
+#board { border-top: 2px dashed #ada591; margin-top: .75rem; padding-top: .6rem }
+#overall { color: #07573b; font-size: 1.25rem }
+#budget, #totals, .cell span { font-size: .9rem }
+#grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .4rem 0 }
+.cell { border: 1px solid #c5bca8; padding: .5rem; border-radius: .5rem }
+.cell b, .cell span { display: block }
+.cell b { font-size: 1.2rem }
+.lost { background: #78251e; color: white }
+.actions { margin: .8rem 0 }
+#message { color: #ffce75 }
+#rules button { width: 100%; margin-top: .5rem; text-align: left }
+#rules button[aria-pressed=true] { background: #373343 }
+#result { color: #a4f5d1 }
+details { border-top: 1px solid #48576b; margin-top: 1rem; color: #c3ccda }
+summary { padding: .8rem 0; cursor: pointer }
+</style>
+</head>
+<body>
+<main>
+  <header>Last train <span>Ticket office &nbsp; / &nbsp; SRE</span></header>
+  <nav aria-label="Choose a puzzle">
+    <button id="first">1 · Routes</button>
+    <button id="second">2 · Connections</button>
+  </nav>
+  <h1 id="title"></h1>
+  <p id="mission"></p>
+  <section class="ticket" aria-label="Booking dashboard">
+    <div class="line"><small>All requests</small><strong id="overall"></strong></div>
+    <div id="budget"></div>
+    <div id="board">
+      <small>Failed requests / attempts</small>
+      <div id="grid"></div>
+      <div id="totals"></div>
+    </div>
+  </section>
+  <div class="actions">
+    <button id="undo">Undo</button>
+    <button id="move"></button>
+  </div>
+  <p id="message" role="status"></p>
+  <section id="test" hidden>
+    <strong>Which alarm stays quiet at the start and rings now?</strong>
+    <div id="rules"></div>
+    <p id="result" role="status"></p>
+    <button id="next" hidden></button>
+  </section>
+  <details>
+    <summary>How the ticket office works</summary>
+    <p>These are fictional booking requests over 30 days. Each either succeeds or fails. Requests can include retries, so these counts cannot tell us how many people were affected.</p>
+    <p>KubeDojo, SRE 1.3, “Error Budgets” supplies the numbers. At least 99.9% of 10 million requests must succeed. That allows 10,000 failures. We keep 4,000 failures and change only where they land.</p>
+    <p>Each puzzle starts a separate month. An alarm compares the share of successful requests with its threshold. This game tests an end-of-month report. Live service alerts need their own time windows.</p>
+  </details>
+</main>
+<script>
+/** @typedef {{ bad: number, total: number }} Requests */
+/** @param {string} id */
+function el(id) {
+  const node = document.getElementById(id);
+  if (!node) throw new Error('Missing ticket field ' + id);
+  return node;
+}
+/** @param {number} n */
+const count = n => n.toLocaleString('en-US');
+/** @param {Requests} row */
+const success = row => 100 * (1 - row.bad / row.total);
+/** @param {Requests} row */
+const percent = row => success(row).toFixed(2) + '%';
+/** @param {...Requests} rows */
+const combine = (...rows) => ({
+  bad: rows.reduce((sum, row) => sum + row.bad, 0),
+  total: rows.reduce((sum, row) => sum + row.total, 0)
+});
+let connections = false;
+let step = 0;
+
+// Swap opposite corners in month two. Both row and column sums are invariant.
+/** @param {number} turn */
+function board(turn) {
+  const x = turn * 250;
+  const cells = connections ? [
+    { name: 'Day · web', total: 2001000, bad: x },
+    { name: 'Day · app', total: 3999000, bad: 2000 - x },
+    { name: 'Night · web', total: 3999000, bad: 2000 - x },
+    { name: 'Night · app', total: 1000, bad: x }
+  ] : [
+    { name: 'Day train', total: 9996000, bad: 4000 - turn * 1000 },
+    { name: 'Night train', total: 4000, bad: turn * 1000 }
+  ];
+  const [a, b, c, d] = cells;
+  const groups = connections ? [combine(a,b), combine(c,d), combine(a,c), combine(b,d)] : cells;
+  return { cells, groups, all: combine(...cells) };
+}
+
+/** @param {number} selected */
+function testAlarm(selected) {
+  /** @param {ReturnType<typeof board>} data */
+  const rings = data => {
+    if (selected === 0) return success(data.all) < 99.99;
+    const rows = selected === 1 ? data.groups : data.cells;
+    return rows.some(row => success(row) < 99.9);
+  };
+  const before = rings(board(0));
+  const after = rings(board(4));
+  const works = !before && after;
+  const reason = works
+    ? 'You caught the outage. ' + (connections
+      ? 'Check the route and sales channel together. Each alone hides the loss.'
+      : 'The night train needs its own success rate. Can that still miss an outage?')
+    : before
+      ? 'Too noisy for this test. Both boards have the same 99.96% overall. Try again.'
+      : 'Too quiet. The night route and the app each still pass on their own. Try again.';
+  el('result').textContent = 'Start ' + (before ? 'rings' : 'quiet') +
+    ' · End ' + (after ? 'rings' : 'quiet') + '. ' + reason;
+  el('next').hidden = !works;
+  el('rules').querySelectorAll('button').forEach((button, i) => {
+    button.setAttribute('aria-pressed', String(i === selected));
+  });
+}
+
+function render() {
+  const { cells, groups, all } = board(step);
+  const target = cells[cells.length - 1];
+  const lost = target.bad === target.total;
+  el('overall').textContent = percent(all) + (success(all) >= 99.9 ? ' · PASS' : ' · FAIL');
+  el('budget').textContent = count(all.bad) + ' failures · ' + (100 * all.bad / (all.total * 0.001)) + '% of budget used';
+  el('grid').replaceChildren();
+  for (const row of cells) {
+    const card = document.createElement('div');
+    card.className = 'cell' + (row.bad === row.total ? ' lost' : '');
+    for (const [tag, value] of [
+      ['strong', row.name], ['b', count(row.bad)], ['span', 'of ' + count(row.total)],
+      ['span', percent(row) + ' success']
+    ]) {
+      const field = document.createElement(tag);
+      field.textContent = value;
+      card.append(field);
+    }
+    el('grid').append(card);
+  }
+  el('totals').textContent = connections
+    ? groups.map((row, i) => ['Day', 'Night', 'Web', 'App'][i] + ' ' + percent(row)).join(' · ')
+    : 'Target ≥ 99.9% overall · 10 million attempts';
+  el('undo').toggleAttribute('disabled', step === 0);
+  el('move').toggleAttribute('disabled', lost);
+  const journey = connections ? 'night trains in the app' : 'night trains';
+  el('message').textContent = lost
+    ? 'Zero successful bookings for ' + journey + '. The overall report still passes.'
+    : count(target.total - target.bad) + ' bookings still work for ' + journey + '.';
+  el('test').hidden = !lost;
+  el('result').textContent = '';
+  el('next').hidden = true;
+  el('rules').replaceChildren();
+  if (lost) {
+    const rules = ['Overall below 99.99%', connections
+      ? 'Any route or channel below 99.9%' : 'Any route below 99.9%'];
+    if (connections) rules.push('Any route × channel below 99.9%');
+    rules.forEach((rule, i) => {
+      const button = document.createElement('button');
+      button.textContent = rule;
+      button.onclick = () => testAlarm(i);
+      el('rules').append(button);
+    });
+  }
+}
+
+/** @param {boolean} second */
+function start(second) {
+  connections = second;
+  step = 0;
+  el('first').setAttribute('aria-pressed', String(!second));
+  el('second').setAttribute('aria-pressed', String(second));
+  el('title').textContent = second ? 'Fool both alarms.' : 'Lose the last train.';
+  el('mission').textContent = second
+    ? 'Block night bookings in the app. Each tap shifts 250 day failures to the web and 250 night failures to the app. Watch the totals.'
+    : 'Make every night booking fail while the dashboard stays green. Move failures from day to night. Keep the same 4,000 failures.';
+  el('move').textContent = second ? 'Swap 250 pairs' : 'Move 1,000 to night';
+  el('next').textContent = second ? 'Play again' : 'Try the next month →';
+  render();
+}
+el('first').onclick = () => start(false);
+el('second').onclick = () => start(true);
+el('move').onclick = () => {
+  step++;
+  render();
+  if (step === 4) el('rules').querySelector('button')?.focus();
+};
+el('undo').onclick = () => {
+  step--;
+  render();
+  if (!step) el('move').focus();
+};
+el('next').onclick = () => {
+  start(!connections);
+  el(connections ? 'second' : 'first').focus();
+};
+start(false);
+</script>
+</body>
+</html>

@@ -383,7 +383,10 @@ def test_auto_author_excludes_cursor_transport_candidates():
 
 _NEON_MODEL = "gemini-4-neon"
 # Every Neon review seat the catalog registers: one per AGY account, each with its own review profiles.
-_NEON_SEATS = tuple(name for name, cand in REVIEW_CANDIDATES.items() if cand.concrete_model == _NEON_MODEL)
+# Neon's subscription seats. A release may also offer Neon on the Gemini API credit, on no ladder (machinery #3162).
+_NEON_SEATS = tuple(
+    name for name, cand in REVIEW_CANDIDATES.items() if cand.concrete_model == _NEON_MODEL and cand.route == "agy"
+)
 NATIVE_GROK = "grok-4.7-native" in REVIEW_CANDIDATES
 GROK_REVIEWER = "grok-4.7-native" if NATIVE_GROK else "grok-4.7-cursor-fallback"
 CURSOR_TRANSPORT_REVIEWERS = () if NATIVE_GROK else (GROK_REVIEWER,)
@@ -1178,7 +1181,8 @@ def test_sealed_executable_catalog_and_resolver_parity():
     for name, candidate in REVIEW_CANDIDATES.items():
         if candidate.formal_review_eligible:
             executable = (
-                {"native_agy": "lu_machinery/dispatch.py", "native_muse": "lu_machinery/dispatch.py"}.get(
+                {"native_agy": "lu_machinery/dispatch.py", "native_muse": "lu_machinery/dispatch.py",
+                 "native_opencode": "lu_machinery/dispatch.py"}.get(
                     candidate.adapter_transport, _SEALED_REVIEW_EXECUTABLE
                 )
             )
@@ -1201,6 +1205,7 @@ def test_sealed_executable_catalog_and_resolver_parity():
                 {
                     "native_agy": "native AGY review endpoint identity is invalid",
                     "native_muse": "native Muse review endpoint identity is invalid",
+                    "native_opencode": "Gemini API review endpoint identity is invalid",
                 }.get(candidate.adapter_transport, "candidate is not bound to the sealed ACP executable")
             )
             assert _hard_exclusion_reason(mismatched, inputs) == expected

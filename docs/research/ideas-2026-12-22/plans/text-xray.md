@@ -1,6 +1,6 @@
 # Plan: Text X-Ray
 
-Proposal: PR #14247. Approved to be built on 2026-12-23 and corrected that day for the new A1+ course.
+Proposal: [saved here](../text-xray/proposal.md) (PR #14247). Approved to be built on 2026-12-23 and corrected that day for the new A1+ course.
 
 **Result for A1+: no use. None of the six passages can be done after any A1+ lesson.** Even with the easiest reading of
 every word, 9 to 25 word forms of each passage are never taught. The exercise starts at A2.

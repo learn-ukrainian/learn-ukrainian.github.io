@@ -1,6 +1,6 @@
 # Plan: Situations, Two lives, Dojo to lab
 
-Proposal: PR #14246, which holds three separate ideas. Approved to be built on 2026-12-23. Corrected that day for the
+Proposal: [saved here](../situations/proposal.md) (PR #14246), which holds three separate ideas. Approved to be built on 2026-12-23. Corrected that day for the
 new A1+ course, and again after advice from GPT 6.3 Astra and Gemini 4 Neon.
 
 **Result: none of the three conversations fits A1+ as written. With the wording below, all three do: «Кава» from

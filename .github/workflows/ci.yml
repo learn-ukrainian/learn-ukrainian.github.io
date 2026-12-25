@@ -551,15 +551,14 @@ jobs:
   frontend:
     # Builds only when the diff touches scripts/ci/frontend_change_denominator.json
     # (site/ plus the backend inputs hydrate reads) or the base is unknown.
+    # The unit and browser tests of this build run in parallel in frontend-tests.
     name: Frontend
     needs: [hydrate-release-assets]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-26.04
-    # Hydrate, the Astro build, unit tests, shard export and the full Playwright
-    # suite. A 2-worker Chromium run of that suite took 16.1 minutes on the
-    # shared host (2026-11-21). The old 25 minute budget covered only
-    # e2e/origin-allowlist.spec.ts.
-    timeout-minutes: 60
+    timeout-minutes: 20
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -594,17 +593,6 @@ jobs:
           npm rebuild --ignore-scripts=false
           git diff --exit-code HEAD -- package-lock.json
           echo "site/package-lock.json matches HEAD after npm ci."
-      # Browser-backed tests launch the runner's installed Google Chrome with its
-      # sandbox on, through site/e2e/support/hardened-browser.mjs (#12689). Nothing
-      # downloads Playwright's bundled browsers; a launch without a usable sandbox fails.
-      - name: Installed Google Chrome for browser-backed unit tests
-        run: |
-          set -euo pipefail
-          if [ ! -x /opt/google/chrome/chrome ]; then
-            echo "::error::Google Chrome is not installed on this runner" >&2
-            exit 1
-          fi
-          /opt/google/chrome/chrome --version
       - id: scope
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -614,16 +602,21 @@ jobs:
           LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
         run: .venv/bin/python -m lu_machinery.ci.frontend_change_scope --event "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA"
       # Hydrate and build once (#9718). The record binds the build's log, exit code and
-      # dist/ to the hydrated inputs; test:unit:ci, the verify below and build-renders
+      # dist/ to the hydrated inputs; test:unit:ci and build-renders in frontend-tests
       # fail closed unless that exact build and those inputs are still current.
       # The drift check stays directly after the build (#7673).
       # The two preview variables are the same ones site/package.json build:e2e sets.
       # They only affect the Astro child; hydrate still builds data/atlas.db.
+      # The dictionary export reads only that database and the practice deck, so it runs
+      # beside the build, in its own directory: the build empties dist/. It adds files
+      # under dist/atlas only and replaces neither HTML nor the build-record nonce.
       - if: steps.scope.outputs.run == 'true'
-        name: Build, drift check, unit and built-output tests
+        name: Build, drift check and dictionary export
         working-directory: site
         env:
           FRONTEND_BUILD_RECORD: ${{ runner.temp }}/frontend-build/record.json
+          PYTHON: ${{ github.workspace }}/.venv/bin/python
+          ATLAS_RUNTIME: ${{ runner.temp }}/atlas-runtime
         run: |
           set -euo pipefail
           # Isolate all hydrate subprocesses from the network and run as the runner user.
@@ -633,13 +626,25 @@ jobs:
             echo '::error::Frontend hydration failed offline. Add missing release assets to hydrate:release-assets.' >&2
             exit 1
           fi
+          (cd .. && exec "$PYTHON" -m scripts.atlas.export_runtime_shards \
+            --db data/atlas.db \
+            --out-dir "$ATLAS_RUNTIME" \
+            --base-path atlas \
+            --deck-dir site/public/lexicon \
+            --verify) > "$ATLAS_RUNTIME.log" 2>&1 &
+          export_pid=$!
           ATLAS_WORD_CARD_PREVIEW=1 PUBLIC_ATLAS_WORD_CARD_PREVIEW_CONTROLS=1 \
             node --experimental-strip-types tests/helpers/ci-build-artifact.ts \
               record --record "$FRONTEND_BUILD_RECORD" -- npm run astro -- build
           git diff --exit-code -- src/data/lexicon-teacher-lesson-keys.json src/data/practice-zno-meta.json
-          npm run test:unit:ci
-          node --experimental-strip-types tests/helpers/ci-build-artifact.ts verify --record "$FRONTEND_BUILD_RECORD"
-          npm run test:built-output
+          if ! wait "$export_pid"; then
+            cat "$ATLAS_RUNTIME.log"
+            echo '::error::The dictionary export failed.' >&2
+            exit 1
+          fi
+          cat "$ATLAS_RUNTIME.log"
+          mkdir -p dist/atlas
+          cp -a "$ATLAS_RUNTIME/atlas/." dist/atlas/
 
       # Every lesson of the A1 course on the pages just built (#14360).
       - if: steps.scope.outputs.run == 'true'
@@ -651,29 +656,103 @@ jobs:
         name: Ukrainian of lives and history lessons
         run: .venv/bin/python -m scripts.story_checks
 
-      # Shard export writes under dist/atlas only. It does not replace HTML or the
-      # build-record nonce, so the verify above still describes this build.
-      # data/atlas.db is the database the hydrate in the previous step just built.
+      # dist/, its record and every hydrated input the record binds: files Git does not
+      # track or that differ from the commit. frontend-tests unpacks them over its checkout.
       - if: steps.scope.outputs.run == 'true'
-        name: Export Atlas runtime shards into dist
-        env:
-          PYTHON: ${{ github.workspace }}/.venv/bin/python
+        name: Pack the build for the tests
         run: |
           set -euo pipefail
-          "$PYTHON" -m scripts.atlas.export_runtime_shards \
-            --db data/atlas.db \
-            --out-dir site/dist \
-            --base-path atlas \
-            --deck-dir site/public/lexicon \
-            --verify
-
+          git ls-files -z --others --modified -- site/dist site/public site/src data/atlas.db > "$RUNNER_TEMP/frontend-files"
+          tar --use-compress-program='zstd -T0 -3' -cf "$RUNNER_TEMP/frontend-build.tar.zst" \
+            --null -T "$RUNNER_TEMP/frontend-files" -C "$RUNNER_TEMP" frontend-build
+          ls -l "$RUNNER_TEMP/frontend-build.tar.zst"
       - if: steps.scope.outputs.run == 'true'
-        name: Playwright suite against dist
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontend-build
+          path: ${{ runner.temp }}/frontend-build.tar.zst
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 1
+
+  # The browser suite in four parts, the first with the unit tests, all on the one build of
+  # the frontend job. CI Gate requires every part whenever that job built the site. Four is
+  # what the runner-slot budget leaves (lu_machinery.ci.slot_inventory, 58 slots).
+  frontend-tests:
+    name: Frontend tests (${{ matrix.part }})
+    needs: [frontend]
+    if: needs.frontend.outputs.run == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/4, 2/4, 3/4, 4/4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Unit tests compare their shrink-only baselines with origin/main.
+          fetch-depth: ${{ matrix.part == '1/4' && '0' || '1' }}
+          filter: ${{ matrix.part == '1/4' && 'blob:none' || '' }}
+      - name: Take the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: frontend-build
+          path: ${{ runner.temp }}
+      - name: Unpack the build
+        run: |
+          set -euo pipefail
+          tar --use-compress-program='zstd -d' -xf "$RUNNER_TEMP/frontend-build.tar.zst"
+          mv frontend-build "$RUNNER_TEMP/"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Python CI environment
+        uses: ./.github/actions/python-ci-env
+        with:
+          hydrate-manifest: 'false'  # the frontend job verified it
+      - name: Install site toolchain
+        working-directory: site
+        run: |
+          npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+          npm rebuild --ignore-scripts=false
+          git diff --exit-code HEAD -- package-lock.json
+      # Browser-backed tests launch the runner's installed Google Chrome with its
+      # sandbox on, through site/e2e/support/hardened-browser.mjs (#12689). Nothing
+      # downloads Playwright's bundled browsers; a launch without a usable sandbox fails.
+      - name: Installed Google Chrome for browser-backed tests
+        run: |
+          set -euo pipefail
+          if [ ! -x /opt/google/chrome/chrome ]; then
+            echo "::error::Google Chrome is not installed on this runner" >&2
+            exit 1
+          fi
+          /opt/google/chrome/chrome --version
+      # Each script first verifies that the build and its inputs are the recorded ones.
+      - if: matrix.part == '1/4'
+        name: Unit and built-output tests
+        working-directory: site
+        env:
+          FRONTEND_BUILD_RECORD: ${{ runner.temp }}/frontend-build/record.json
+        run: |
+          set -euo pipefail
+          npm run test:unit:ci
+          node --experimental-strip-types tests/helpers/ci-build-artifact.ts verify --record "$FRONTEND_BUILD_RECORD"
+          npm run test:built-output
+      # Playwright puts every test into exactly one part. The weights are tests per part and
+      # only even out the time: about 140 s each on 2026-12-25, the unit tests in part 1 included.
+      - name: Playwright suite against dist
         working-directory: site
         env:
           ASTRO_PREVIEW_BACKGROUND: '0'
           PYTHON: ${{ github.workspace }}/.venv/bin/python
-        run: ./node_modules/.bin/playwright test --workers=2 --forbid-only
+          PART: ${{ matrix.part }}
+          PWTEST_SHARD_WEIGHTS: '24:130:160:371'
+        run: ./node_modules/.bin/playwright test --workers=2 --forbid-only --shard="$PART"
 
   # A PR that changes pytest infrastructure runs guards only in pr-affected, so it runs
   # the full pytest shards; the installed gate reads this job's output and requires them.
@@ -1290,7 +1369,7 @@ jobs:
     # always(): a skipped required check would count as passing on GitHub.
     if: always()
     # Every dependency must finish with the result required by its event tier.
-    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, mdx-compiler, frontend, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
+    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, mdx-compiler, frontend, frontend-tests, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -1388,6 +1467,14 @@ jobs:
               print(f"{job}: {job_result}, expected success", file=sys.stderr)
               if job_result != "success":
                   sys.exit(1)
+
+          # The tests of the site run whenever Frontend built it. No decision counts as built.
+          built = needs["frontend"].get("outputs", {}).get("run")
+          result = needs.pop("frontend-tests", {}).get("result")
+          expected = "skipped" if built == "false" else "success"
+          print(f"frontend-tests: {result}, expected {expected}", file=sys.stderr)
+          if result != expected:
+              sys.exit(1)
 
           result = needs.pop("pr-invariants")["result"]
           expected = "success" if os.environ["EVENT_NAME"] == "pull_request" else "skipped"

@@ -1,0 +1,19 @@
+---
+// What a learner can do after the course, each with a sentence from the lesson that teaches it.
+import type { Unit } from './course';
+import { ABLE } from './words';
+
+interface Props {
+  units: Unit[];
+}
+const example = new Map(Astro.props.units.flatMap((unit) => unit.lessons).map((lesson) => [lesson.number, lesson.example]));
+---
+<ul class="able">
+  {ABLE.map(({ can, lesson, en }) => (
+    <li>
+      <b>{can}</b>
+      <q lang="uk">{example.get(lesson)}</q>
+      <span>{en}</span>
+    </li>
+  ))}
+</ul>

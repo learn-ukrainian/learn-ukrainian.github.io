@@ -9,7 +9,8 @@
  * them so lesson tabs/reader components share the exact day/night palette.
  */
 
-[data-trail-post] {
+/* `html` keeps these colours above course.css's `:root` in whatever order the two files are bundled. */
+html[data-trail-post] {
   color-scheme: light;
   --lu-bg: #faf5e8;
   --lu-page-bg: #faf5e8;
