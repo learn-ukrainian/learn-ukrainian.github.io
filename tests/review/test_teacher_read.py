@@ -136,6 +136,18 @@ def _write_a1_receipt(
     return path
 
 
+def _write_a1_row(root: Path, number: int, *, unit: int | None = None, teaches: str = "conversation", kind: str = "lesson") -> None:
+    """Put the lesson into lessons.tsv once; ``teaches`` selects its checks and questions."""
+    unit = unit if unit is not None else (1 if number <= 9 else 2)
+    tsv = root / "plans/a1-course/lessons.tsv"
+    tsv.parent.mkdir(parents=True, exist_ok=True)
+    header = "lesson\tunit\tunit_title\tclosed_set\texample\ttitle\tkind\tteaches\n"
+    rows = tsv.read_text(encoding="utf-8") if tsv.is_file() else header
+    if f"\n{number}\t" not in rows:
+        rows += f"{number}\t{unit}\tUnit {unit}\t\tПривіт!\tLesson {number}\t{kind}\t{teaches}\n"
+        tsv.write_text(rows, encoding="utf-8")
+
+
 def _write_a1_lesson(
     root: Path,
     dist: Path,
@@ -148,8 +160,10 @@ def _write_a1_lesson(
     create_receipt: bool = True,
     preview_only: bool = False,
     extra_main: str = "",
+    teaches: str = "conversation",
 ) -> Path:
     nn = f"{number:02d}"
+    _write_a1_row(root, number, teaches=teaches)
     if not preview_only:
         src = root / f"site/src/data/a1/lessons/lesson-{nn}/lesson.ts"
         src.parent.mkdir(parents=True, exist_ok=True)
@@ -834,9 +848,16 @@ def test_deterministic_a1_checks_catch_all_four_defect_classes(tmp_path: Path) -
       <astro-island opts='{{"name":"CountSyllables"}}' props='{syllables_props}'></astro-island>
       <p>In метро́ (“metro”), we ride. Later метро́ means “the underground”.</p>
     """
-    html_path = _write_a1_lesson(tmp_path, dist, number=1, extra_main=extra_broken)
+    html_path = _write_a1_lesson(tmp_path, dist, number=1, extra_main=extra_broken, teaches="letters")
     faults = tr.check_a1_lesson_html(html_path, 1, root=tmp_path)
     joined = "\n".join(faults)
+    # The same page as a conversation lesson keeps only the check that suits every lesson.
+    table = tmp_path / "plans/a1-course/lessons.tsv"
+    rows = table.read_text(encoding="utf-8")
+    table.write_text(rows.replace("\tletters\n", "\tconversation\n"), encoding="utf-8")
+    (left,) = tr.check_a1_lesson_html(html_path, 1, root=tmp_path)
+    assert "more than one English meaning" in left
+    table.write_text(rows, encoding="utf-8")
     assert "shown letter “Е” has no example word" in joined
     assert "uses untaught vowel letter(s) Ї" in joined
     assert "lacks a HandwritingGuide and Handwriting practice" in joined
@@ -862,7 +883,7 @@ def test_deterministic_a1_checks_catch_all_four_defect_classes(tmp_path: Path) -
       <astro-island opts='{{"name":"CountSyllables"}}' props='{clean_syllables}'></astro-island>
       <p>In метро́ (“metro”), we ride.</p>
     """
-    clean_html = _write_a1_lesson(tmp_path, dist, number=2, extra_main=extra_clean)
+    clean_html = _write_a1_lesson(tmp_path, dist, number=2, extra_main=extra_clean, teaches="letters; conversation")
     assert tr.check_a1_lesson_html(clean_html, 2, root=tmp_path) == []
 
 
@@ -913,6 +934,77 @@ def test_unverifiable_review_threads_must_block_publication(tmp_path: Path, thre
     args = ["check-conditions", "--pr-json", str(path)]
     path.write_text(json.dumps({"reviewThreads": threads}))
     assert tr.main(args) == 1
+
+
+@pytest.mark.parametrize(
+    ("number", "asked", "not_asked"),
+    [
+        (2, ["in italics", "in reply"], ["before its explanation", "fulfil the unit goal"]),
+        (29, ["accusative of things before its explanation"], ["in italics", "fulfil the unit goal"]),
+        (13, ["each member of", "by ear and in writing"], ["in italics", "fulfil the unit goal"]),
+        (26, ["fulfil the unit goal", "This is my family"], ["in italics", "in reply"]),
+    ],
+)
+def test_the_packet_asks_what_this_kind_of_lesson_needs(number: int, asked: list[str], not_asked: list[str]) -> None:
+    """Defect class: the teacher gets the questions of another kind of lesson, or none."""
+    packet = tr.build_plan_packet(f"a1/lesson-{number:02d}")
+    questions = packet.split("## What this lesson teaches")[1].split("\n## ")[0]
+    assert [text for text in asked if text not in questions] == []
+    assert [text for text in not_asked if text in questions] == []
+
+
+def test_the_packet_names_the_words_taught_before_and_no_later_ones() -> None:
+    """Defect class: the teacher is asked which words come too early, and nothing says which ones came before."""
+    packet = tr.build_plan_packet("a1/lesson-26").split("## Words already taught")[1].split("\n## ")[0]
+    assert "- Lesson 6: " in packet and "фото" in packet and "- Lesson 25: " in packet
+    assert "- Lesson 26" not in packet and "- Lesson 27" not in packet
+
+
+@pytest.mark.parametrize("teaches", ["", "poetry", "grammar", "review", None])
+def test_a_lesson_without_a_known_kind_is_refused(teaches: str | None, tmp_path: Path) -> None:
+    """Defect class: an empty or misspelt kind silently drops the checks and the questions of the lesson."""
+    dist = tmp_path / "site/dist"
+    html_path = _write_a1_lesson(tmp_path, dist, number=1, teaches=teaches or "")
+    if teaches is None:
+        (tmp_path / "plans/a1-course/lessons.tsv").unlink()
+    with pytest.raises(ValueError, match=r"lessons\.tsv"):
+        tr.build_plan_packet("a1/lesson-01", root=tmp_path)
+    faults = tr.check_a1_lesson_html(html_path, 1, root=tmp_path)
+    assert len(faults) == 1 and "lessons.tsv" in faults[0]
+    assert tr.main(["check-a1", "1", "--dist", str(dist)], root=tmp_path) == 1
+
+
+def test_an_explicit_plan_does_not_take_away_the_questions(tmp_path: Path) -> None:
+    """Defect class: with --plan the teacher gets no questions, and a lesson without a kind is not refused."""
+    plan = tmp_path / "other.md"
+    plan.write_text("Another order of the parts.", encoding="utf-8")
+    packet = tr.build_plan_packet("a1/lesson-29", extra_plan=plan)
+    assert "accusative of things before its explanation" in packet
+    assert packet.count("## Lesson plan") == 1 and "Another order of the parts." in packet
+    assert tr.build_plan_packet("bio/someone", extra_plan=plan) == "Another order of the parts."
+    _write_a1_lesson(tmp_path, tmp_path / "site/dist", number=1, teaches="poetry")
+    with pytest.raises(ValueError, match=r"lessons\.tsv"):
+        tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan)
+
+
+def test_the_teacher_sees_every_choice_and_its_feedback(tmp_path: Path) -> None:
+    """Defect class: a second right answer or a wrong explanation is not in the text the teacher gets."""
+    gap = {"sentence": [0, "У ___ є брат."], "answer": [0, "мене"], "options": [1, [[0, "мене"], [0, "тебе"]]],
+           "explanation": [0, "general reason"]}
+    own = {**gap, "mode": [0, "form-choice"], "explanation": [0, "never shown"],
+           "optionWhy": [1, [[0, "about me"], [0, "about you"]]]}
+    fill = {"items": [1, [[0, gap], [0, own]]]}
+    quiz = {"questions": [1, [[0, {"question": [0, "Yes?"], "optionWhy": [1, [[0, "так is yes"]]],
+                                   "options": [1, [[0, {"text": [0, "так"], "correct": [0, True]}]]]}]]]}
+    extra = "".join(
+        f"<astro-island opts='{json.dumps({'name': name})}' props='{json.dumps(props)}'></astro-island>"
+        for name, props in (("FillIn", fill), ("Quiz", quiz))
+    )
+    html_path = _write_a1_lesson(tmp_path, tmp_path / "site/dist", extra_main=extra)
+    text = tr._render_readable_page_txt(html_path)
+    assert "мене / тебе" in text and "так is yes" in text and "general reason" in text
+    assert "мене (feedback: about me)" in text and "тебе (feedback: about you)" in text
+    assert "never shown" not in text  # FillIn shows the reason of the choice instead
 
 
 def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) -> None:
@@ -1540,13 +1632,7 @@ def _write_a1_step_proof_files(root: Path, number: int, *, unit: int | None = No
     """Create the A1 lessons.tsv entry and file proofs (unit sources, plan.md, edit-notes.md)."""
     nn = f"{number:02d}"
     resolved_unit = unit if unit is not None else (1 if number <= 9 else 2)
-    tsv = root / "plans/a1-course/lessons.tsv"
-    tsv.parent.mkdir(parents=True, exist_ok=True)
-    header = "lesson\tunit\tunit_title\tclosed_set\texample\ttitle\tkind\n"
-    existing = tsv.read_text(encoding="utf-8") if tsv.is_file() else header
-    row = f"{number}\t{resolved_unit}\tUnit {resolved_unit}\t\tПривіт!\tLesson {number}\tlesson\n"
-    if f"\n{number}\t" not in existing and not existing.startswith(f"{number}\t"):
-        tsv.write_text(existing + row, encoding="utf-8")
+    _write_a1_row(root, number, unit=resolved_unit)
     sources = root / f"plans/a1-course/sources/unit-{resolved_unit:02d}.md"
     sources.parent.mkdir(parents=True, exist_ok=True)
     sources.write_text(f"# Unit {resolved_unit} sources\n", encoding="utf-8")

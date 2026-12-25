@@ -243,7 +243,8 @@ def check_lesson(
     about = sources(page, data / f"lesson-{number:02d}/lesson.ts", SITE)
     stamp_faults: list[Fault] = []
     if write:
-        if receipt.get("ukrainian", {}).get("sha256") != digest(page):
+        known = receipt.get("ukrainian", {})
+        if known.get("sha256") != digest(page) or "phrases" not in known:
             receipt["ukrainian"] = ask_dictionaries(page)
         prior_sound = receipt.get("sound", {})
         prior_valid = _has_valid_sound_check_run(number, receipt)

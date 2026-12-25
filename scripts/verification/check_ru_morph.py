@@ -14,6 +14,7 @@ A default threshold of 0.7 correctly separates Russian shadows from clean Ukrain
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -21,9 +22,26 @@ from pymorphy3 import MorphAnalyzer
 
 from scripts.lexicon.calque_corrections import CURATED_CALQUES, LEXICALISED_SAFE
 
-# Global analyzers
-_morph_ru = MorphAnalyzer(lang="ru")
-_morph_uk = MorphAnalyzer(lang="uk")
+# Each analyzer keeps about 20 MB of dictionary in private memory, so it loads with the
+# first question that needs it, not with the import (agentic-machinery/machinery#3475).
+_ANALYZER_LANGUAGES = {"_morph_ru": "ru", "_morph_uk": "uk"}
+_analyzer_lock = threading.Lock()
+
+
+def __getattr__(name: str) -> MorphAnalyzer:
+    """Load ``_morph_ru`` or ``_morph_uk`` on first use and keep it as a module global."""
+    language = _ANALYZER_LANGUAGES.get(name)
+    if language is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    with _analyzer_lock:
+        if name not in globals():
+            globals()[name] = MorphAnalyzer(lang=language)
+        return globals()[name]
+
+
+def _analyzer(name: str) -> MorphAnalyzer:
+    """The analyzer global ``name``. A bare global name does not reach ``__getattr__``."""
+    return globals().get(name) or __getattr__(name)
 
 # Known Russian-shadow / Russianism lemmas where a VESUM presence should not
 # disable heuristic detection (e.g. 'получити', 'здача').
@@ -55,7 +73,7 @@ def _is_calque_or_shadow(word: str, *, is_in_vesum: bool = False) -> tuple[bool,
     if word in LEXICALISED_SAFE:
         return False, False
 
-    uk_parses = _morph_uk.parse(word)
+    uk_parses = _analyzer("_morph_uk").parse(word)
     uk_lemma = uk_parses[0].normal_form if uk_parses else word
     if uk_lemma in LEXICALISED_SAFE:
         return False, False
@@ -86,13 +104,14 @@ def get_ru_confidence(word: str) -> tuple[float, str | None]:
     If morph analysis fails to find a verified Russian word / dictionary entry,
     russian_lemma is None (we do not invent fake/garbage pymorphy3 lemmas).
     """
-    ru_parses = _morph_ru.parse(word)
+    morph_ru = _analyzer("_morph_ru")
+    ru_parses = morph_ru.parse(word)
     if not ru_parses:
         return 0.0, None
 
     # Known Russian word directly?
     for p in ru_parses:
-        if _morph_ru.word_is_known(p.normal_form):
+        if morph_ru.word_is_known(p.normal_form):
             return 1.0, p.normal_form
 
     # Found in the Russian dictionary?
@@ -108,7 +127,7 @@ def get_ru_confidence(word: str) -> tuple[float, str | None]:
         # invent a lemma (e.g. 'минулия' for 'минулий') from an unknown-prefix/
         # known-suffix guess that merely touched the RU dictionary. Only a
         # genuinely known RU lemma is reported.
-        lemma = best.normal_form if _morph_ru.word_is_known(best.normal_form) else None
+        lemma = best.normal_form if morph_ru.word_is_known(best.normal_form) else None
         return best.score, lemma
 
     # Fallback to the top heuristic guess (FakeDictionary / UnknAnalyzer).
@@ -141,7 +160,7 @@ def _analyze_word(
             "confidence": 0.0,
         }
 
-    uk_parses = _morph_uk.parse(norm_word)
+    uk_parses = _analyzer("_morph_uk").parse(norm_word)
     uk_lemma = uk_parses[0].normal_form if uk_parses else norm_word
     if uk_lemma in LEXICALISED_SAFE:
         return {

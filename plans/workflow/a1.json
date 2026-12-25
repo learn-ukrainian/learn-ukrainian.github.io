@@ -237,7 +237,7 @@
     },
     {
       "id": "teacher_read",
-      "title": "Teacher reading by Gemini Neon in parts plus whole (tutor text, finished page and tiled pictures, plan and standing decisions; flags headings or English explanations that could be taken for a grammar term or mislead a beginner; does not judge recordings)",
+      "title": "Teacher reading by Gemini Neon, section by section (tutor text, finished page and tiled pictures, plan and standing decisions; flags headings or English explanations that could be taken for a grammar term or mislead a beginner; does not judge recordings)",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["sound"],
