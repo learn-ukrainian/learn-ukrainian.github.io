@@ -368,9 +368,11 @@ def run(requests: list[Request], out: Path, *, python: str, label: str, dry_run:
             print(started.stderr[-2000:], file=sys.stderr)
             continue
         if dry_run:
-            sample = SAMPLES / f"{request.name}.txt"
-            if sample.is_file():
-                (out / "replies" / sample.name).write_text(sample.read_text(encoding="utf-8"), encoding="utf-8")
+            for suffix, folder in ((".txt", "replies"), (".record.json", "records")):
+                sample = SAMPLES / f"{request.name}{suffix}"
+                if sample.is_file():
+                    target = out / folder / f"{request.name}{'.txt' if folder == 'replies' else '.json'}"
+                    target.write_text(sample.read_text(encoding="utf-8"), encoding="utf-8")
             continue
         wait = [python, "-m", "lu_machinery.dispatch", "wait", task_id, "--reply", "--keepalive-interval", "0"]
         if entry["run_nonce"]:

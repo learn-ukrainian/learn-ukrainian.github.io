@@ -28,5 +28,5 @@ Answer format: exactly one line for each input id, in any order, and nothing els
 
 Example:
 
-`w000 | хліб | іменник чоловічого роду | харчовий продукт, який випікають із борошна (ULIF)`
-→ `w000 | хліб | bread |  | sure`
+`w000 | ка́ва | іменник жіночого роду | напій (ULIF)`
+→ `w000 | ка́ва | coffee |  | sure`
