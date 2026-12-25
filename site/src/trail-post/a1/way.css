@@ -48,7 +48,7 @@
 }
 .a1-way .coming summary {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr) 1.2rem;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
   grid-template-rows: 1fr auto auto auto 1fr;
   gap: 0 1.2rem;
   padding-block: 0.7rem;
@@ -91,6 +91,20 @@
 .a1-way .coming summary::after {
   grid-area: 1 / 3 / -1 / 4;
   align-self: center;
+  width: 2rem;
+  font-size: 1.1rem;
+  line-height: calc(2rem - 2px);
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.a1-way .coming summary:hover::after {
+  border-color: var(--primary);
+}
+.a1-way .wait {
+  margin: 0 0 0.3rem;
+  padding-left: 8.7rem;
+  color: var(--soft);
 }
 .a1-way .coming .lessons {
   columns: 17rem;
@@ -119,13 +133,19 @@
 .a1-way .credits a {
   color: inherit;
 }
+/* The bar at the top has the same link on a wide page. */
+@media (width > 47.5em) {
+  .a1-way .jump {
+    display: none;
+  }
+}
 @media (width <= 700px) {
   /* The list of units below is short enough to be its own overview. */
   .a1-way .rail {
     display: none;
   }
   .a1-way .coming summary {
-    grid-template-columns: 4.6rem minmax(0, 1fr) 1rem;
+    grid-template-columns: 4.6rem minmax(0, 1fr) auto;
     gap: 0 0.8rem;
     padding-block: 0.55rem;
   }
@@ -136,8 +156,13 @@
     font-size: 0.95rem;
     line-height: 1.4;
   }
-  .a1-way .coming .lessons {
+  .a1-way .coming .lessons,
+  .a1-way .wait {
     padding-left: 0;
+  }
+  /* Three examples are enough here. */
+  .a1-way .able li:nth-child(n + 4) {
+    display: none;
   }
 }
 /* With enlarged text the words need the room of the drawing. */

@@ -93,13 +93,13 @@ test('each thing one can do shows a sentence of its lesson (defect class: empty_
 test('a unit counts its open lessons (defect class: whole_unit_promised_for_one_lesson)', () => {
   const [first, second] = course(...Array.from({ length: 9 }, (_, index) => index + 1), 10);
   expect([openState(first), openState(second)]).toEqual(['open', '1 of 8 open']);
-  expect(openState(course()[0])).toBe('coming');
+  expect(openState(course()[0])).toBe('not open yet');
 });
 
 test('each unit shows how much of it is open (defect class: whole_unit_promised_for_one_lesson)', async () => {
   const document = await show(1);
   expect(words(document.querySelector('#unit-1 .years em')!)).toBe('1 of 9 open');
-  expect(words(document.querySelector('#unit-2 small')!)).toBe('Unit 2, coming');
+  expect(words(document.querySelector('#unit-2 small')!)).toBe('Unit 2: 8 lessons, not open yet');
 });
 
 test('only a unit without an open lesson is folded, and it still says what it is (defect class: open_lesson_hidden_in_fold)', async () => {
@@ -107,7 +107,7 @@ test('only a unit without an open lesson is folded, and it still says what it is
   const folded = [...document.querySelectorAll('details.coming')];
   expect(folded.map((unit) => unit.id)).toEqual(
     course(1, 12)
-      .filter((unit) => openState(unit) === 'coming')
+      .filter((unit) => openState(unit) === 'not open yet')
       .map((unit) => `unit-${unit.number}`),
   );
   expect(document.querySelector('details.coming a[data-lesson]')).toBeNull();

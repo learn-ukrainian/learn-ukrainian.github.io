@@ -21,7 +21,7 @@ const open = lessons.find((lesson) => lesson.href);
         </span>
       </a>
     ) : (
-      <p><b>Lesson {first.number}, {first.title}</b> is on its way.</p>
+      <p><b>Lesson {first.number}, “{first.title}”,</b> is on its way.</p>
     )}
   </div>
   {open && (
@@ -30,10 +30,10 @@ const open = lessons.find((lesson) => lesson.href);
         <span>
           <small>Welcome back. You were here:</small>
           <b></b>
-          <span>Pick up where you left off</span>
+          <span>Pick up where you left off.</span>
         </span>
       </a>
-      <p class="kept">Only this browser remembers your place.</p>
+      <p class="kept">Your place is saved only in this browser.</p>
       <p class="choices">
         {first.href && <a data-first href={first.href} data-lesson={first.number}>Go to lesson {first.number}</a>}
         <button type="button" data-forget>Forget my place</button>

@@ -101,7 +101,7 @@ export const units = readCourse(table, outline, numbersOf(files));
 /** What is open in a unit, in a word or two. */
 export function openState({ lessons }: Unit): string {
   const open = lessons.filter((lesson) => lesson.href).length;
-  if (!open) return 'coming';
+  if (!open) return 'not open yet';
   return open === lessons.length ? 'open' : `${open} of ${lessons.length} open`;
 }
 

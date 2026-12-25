@@ -1409,11 +1409,11 @@
       "subject": "Two people meet at a wattle fence",
       "day": {
         "file": "scenes/meeting-at-the-fence-day.svg",
-        "description": "A bearded man raises his hand to greet a woman across a wattle fence. Sunflowers grow at both ends, and a house stands on the hill behind them."
+        "description": "A smiling man with a beard raises his hand to greet a woman behind a wattle fence. Sunflowers grow at both ends, and a house stands on the hill behind them."
       },
       "night": {
         "file": "scenes/meeting-at-the-fence-night.svg",
-        "description": "Under a crescent moon, a bearded man raises his hand to greet a woman across a wattle fence with sunflowers. Two windows of the house behind them are lit."
+        "description": "Under a crescent moon, a smiling man with a beard raises his hand to greet a woman behind a wattle fence with sunflowers. Two windows of the house behind them are lit."
       },
       "sources": [
         {
@@ -1429,11 +1429,11 @@
       "subject": "A family photo in a carved frame",
       "day": {
         "file": "scenes/family-photo-day.svg",
-        "description": "A photo in a carved frame shows a mother in a white kerchief, a father with a moustache, a son and a daughter behind a table with bread. Daisies and an apple stand beside it."
+        "description": "A photo in a carved frame shows a mother in a white kerchief, a father with a moustache, a son and a daughter behind a table with an embroidered cloth. Daisies and an apple stand beside it."
       },
       "night": {
         "file": "scenes/family-photo-night.svg",
-        "description": "A candle burns beside a framed photo of a mother, a father, a son and a daughter behind a table with bread."
+        "description": "A candle burns beside a framed photo of a mother, a father, a son and a daughter behind a table with an embroidered cloth."
       },
       "sources": [
         {
@@ -1469,11 +1469,11 @@
       "subject": "A pharmacy bottle, tea and a thermometer",
       "day": {
         "file": "scenes/pharmacy-bottle-day.svg",
-        "description": "An amber pharmacy bottle with a daisy on its label stands beside a cup of tea with lemon, a thermometer and two tablets. A bunch of daisies hangs by the window."
+        "description": "An amber bottle with a green pharmacy cross on its label stands beside a cup of tea with lemon, a thermometer and a pack of tablets. A bunch of daisies hangs by the window."
       },
       "night": {
         "file": "scenes/pharmacy-bottle-night.svg",
-        "description": "At night, an amber pharmacy bottle stands beside a steaming cup of tea with lemon, a thermometer and two tablets. A crescent moon shines through the window."
+        "description": "At night, an amber bottle with a green pharmacy cross stands beside a steaming cup of tea with lemon, a thermometer and a pack of tablets. A crescent moon shines through the window."
       },
       "sources": [
         {

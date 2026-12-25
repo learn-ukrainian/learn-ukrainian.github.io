@@ -16,6 +16,7 @@ interface Props {
   units: Unit[];
 }
 const { units } = Astro.props;
+const isClosed = (unit: Unit) => unit.lessons.every((lesson) => !lesson.href);
 ---
 <TrailPostShell lang="en" title="Ukrainian for beginners" section={{ href: Astro.url.pathname, name: 'Ukrainian for beginners' }} marks={['sun']}>
   <meta slot="head" name="robots" content="noindex, nofollow" />
@@ -27,11 +28,15 @@ const { units } = Astro.props;
         <p class="lead" data-for="new">A course for people who don’t know a single Ukrainian letter yet.</p>
         <Start units={units} />
         <p class="state">{openLine(units)} {FREE}</p>
-        <p class="choices"><a href="#course">See the whole course</a></p>
+        <p class="choices jump"><a href="#course">See the whole course</a></p>
       </div>
       <figure class="cover">
         <Scene id="bend" />
-        <figcaption>Drawn for this site after <a href="https://honchar.org.ua/collections/detail/1584">a decorated egg in the Ivan Honchar Museum, Kyiv</a></figcaption>
+        <figcaption>
+          Drawn for this site after decorated eggs in the Ivan Honchar Museum, Kyiv:{' '}
+          <a href="https://honchar.org.ua/collections/detail/1584">a horse</a> by day,{' '}
+          <a href="https://honchar.org.ua/collections/detail/1695">a bird</a> by night
+        </figcaption>
       </figure>
     </div>
 
@@ -50,12 +55,12 @@ const { units } = Astro.props;
 
     <section id="course" class="about">
       <h2>The whole course</h2>
-      <p>The units take you from the alphabet to a conversation about your life. Each one ends with a review lesson, where nothing is new.</p>
+      <p>{units.length} units with {units.flatMap((unit) => unit.lessons).length} lessons take you from the alphabet to a conversation about your life. Each unit ends with a review that brings no new words.</p>
       <nav class="rail" aria-label="Units">
         <ol>
           {units.map((unit) => (
-            <li class:list={{ empty: openState(unit) === 'coming' }}>
-              <a href={`#unit-${unit.number}`}><small>Unit {unit.number}, {openState(unit)}</small><b>{unit.title}</b></a>
+            <li class:list={{ empty: isClosed(unit) }}>
+              <a href={`#unit-${unit.number}`}><small>Unit {unit.number}{!isClosed(unit) && `, ${openState(unit)}`}</small><b>{unit.title}</b></a>
             </li>
           ))}
         </ol>
@@ -64,14 +69,15 @@ const { units } = Astro.props;
     {units.map((unit) => {
       const state = openState(unit);
       // A unit to come is one row: it opens to show its lessons.
-      return state === 'coming' ? (
+      return isClosed(unit) ? (
         <details id={`unit-${unit.number}`} class="coming">
           <summary>
             <Scene id={unit.scene} />
-            <small>Unit {unit.number}, {state}</small>
+            <small>Unit {unit.number}: {unit.lessons.length} lessons, {state}</small>
             <h3>{unit.title}</h3>
             <span>{unit.goal}</span>
           </summary>
+          <p class="wait">These lessons are not open yet.</p>
           <Lessons unit={unit} />
         </details>
       ) : (
