@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import json
 import wave
 from collections.abc import Callable
+from html import escape
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy
 import pytest
 
-from scripts.a1_course import sound
-from scripts.a1_course.page import read_page
+from scripts.a1_course import check, sound
+from scripts.a1_course.page import Fault, read_page
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ANNA = "https://www.ukrainianlessons.com/ph-places/"
@@ -30,6 +33,11 @@ OTHER_WORD = '<button data-say="/audio/a1/lesson-01/voda.mp3">ка́ва</button
 OTHER_FILE = (
     """<astro-island opts='{"name":"Quiz"}' props='{"sound":[0,{"url":[0,"/audio/chai.ogg"]}]}'></astro-island>"""
 )
+
+
+def says(text: str, **change: object) -> dict[str, object]:
+    """What the model finds in a recording that clearly says ``text``."""
+    return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], **change}
 
 
 def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1) -> None:
@@ -56,12 +64,16 @@ def faults(
     """The faults of a lesson with two good recordings, after ``kava`` changed what is known about one of them."""
     (tmp_path / "index.html").write_text(PAGE.format(more=more), encoding="utf-8")
     page = read_page(tmp_path / "index.html", 1)
-    monkeypatch.setattr(sound, "_hear", lambda paths: [{"kava": "Кава."}.get(path.stem, "Вода!") for path in paths])
-    facts = sound.listen(page, tmp_path, {})
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    about = {
+        name: {"source": source if name == "kava" else ANNA, "voice": "anna", "uk": ""}
+        for name in ("kava", "voda", "sut", "ya")
+    }
+    facts = sound.listen(page, tmp_path, {}, about)
     if kava:
         facts["/audio/a1/lesson-01/kava.mp3"].update(kava)
-    source_of = {"kava": source, "voda": ANNA, "sut": ANNA, "ya": ANNA}
-    return "\n".join(map(str, sound.sound_faults(page, tmp_path, facts, source_of, table or [])))
+    found = [*sound.sound_faults(page, tmp_path, facts, about, table or []), *sound.said_faults(page, facts, about)]
+    return "\n".join(map(str, found))
 
 
 @pytest.fixture
@@ -187,8 +199,9 @@ def test_the_source_is_read_from_the_lesson(lesson: str, known: dict, tmp_path: 
     data = tmp_path / "lesson.ts"
     assert sound.sources(page, data, SITE) == {}
     data.write_text("import picture from './cat.webp';\n" + lesson, encoding="utf-8")
-    assert sound.sources(page, data, SITE) == known
-    faults = "\n".join(map(str, sound.sound_faults(page, tmp_path, {}, known, [])))
+    found = {name: item["source"] for name, item in sound.sources(page, data, SITE).items()}
+    assert found == known
+    faults = "\n".join(map(str, sound.sound_faults(page, tmp_path, {}, sound.sources(page, data, SITE), [])))
     assert "voda.mp3: has no source we may use" in faults
     assert ("kava.mp3: has no source we may use" in faults) == (not known)
 
@@ -202,15 +215,143 @@ def test_a_lesson_with_a_drawing_of_the_register_has_sources(tmp_path: Path, fol
     register = SITE / "src/trail-post/art/scenes"
     data.write_text(
         f"import {{ scene }} from '{register}';\nexport const cover = scene('bird-whistles');\n"
-        f"export const recordings = {{ kava: {{ source: '{FILE}' }} }};",
+        f"export const recordings = {{ kava: {{ source: '{FILE}', voice: 'halia', uk: 'ка́ва' }} }};",
         encoding="utf-8",
     )
-    assert sound.sources(page, data, SITE) == {"kava": FILE}
+    assert sound.sources(page, data, SITE) == {"kava": {"source": FILE, "voice": "halia", "uk": "ка́ва"}}
 
 
-def test_what_the_recogniser_doubts_goes_to_a_person() -> None:
-    """Defect class: a wrong word is lost, or the machine decides alone."""
-    facts = {"/a.mp3": {"text": "кит", "heard": "Кіт."}, "/b.mp3": {"text": "Приві́т!", "heard": "Привіт."}}
-    assert sound.sound_doubts(facts) == ["/a.mp3 should say “кит”, the recogniser hears “Кіт.”"]
-    facts["/a.mp3"]["listened"] = "yes"
-    assert sound.sound_doubts(facts) == []
+def quiz(*questions: tuple[list[str], list[tuple[str, str]]]) -> str:
+    """An exercise whose questions have these options and play these recordings: (file, word)."""
+    items = [
+        [0, {"options": [1, [[0, {"text": [0, option]}] for option in options]], "sounds": [1, [
+            [0, {"url": [0, f"/{name}.mp3"], "text": [0, word]}] for name, word in played]]}]
+        for options, played in questions
+    ]  # fmt: skip
+    props = escape(json.dumps({"questions": [1, items]}, ensure_ascii=False), quote=True)
+    return f"""<h2>Exercise 1. Words</h2><astro-island opts='{{"name":"Quiz"}}' props="{props}"></astro-island>"""
+
+
+def verdicts(tmp_path: Path, more: str, voices: dict[str, str], **change: dict) -> tuple[list, list]:
+    (tmp_path / "index.html").write_text(f"<main><h1>Hello!</h1>{more}</main>", encoding="utf-8")
+    page = read_page(tmp_path / "index.html", 1)
+    about = {name: {"source": ANNA, "voice": voice, "uk": ""} for name, voice in voices.items()}
+    facts = {
+        address: {"text": text, "word": text} | says(text) | change.get(Path(address).stem, {})
+        for address, text in sound.recordings(page).items()
+    }
+    return sound.sound_verdicts(page, facts, about)
+
+
+DIM, DYM, NI = ("dim", "дім"), ("dym", "дим"), ("ni", "ні")
+NEAR = {"dim": {"vowels": [[1, 3.0, 15.0]]}, "dym": {"vowels": [[1, 3.0, 14.7]]}}
+
+
+@pytest.mark.parametrize(
+    "questions",
+    [
+        [(["house", "smoke"], [DYM]), (["smoke", "house"], [DIM])],  # the pictures of two questions
+        [(["дім", "дим"], [DIM, DYM])],
+    ],
+)
+def test_two_words_of_an_exercise_must_be_told_apart(questions: list, tmp_path: Path) -> None:
+    """Defect class: an exercise asks which of two words is heard, and the two recordings sound the same."""
+    voices = {"dim": "olia", "dym": "olia"}
+    wrong, _ = verdicts(tmp_path, quiz(*questions), voices, **NEAR)
+    assert wrong == [
+        ("/dim.mp3", "“дім” and “дим” must be told apart by ear, but their vowels are only 0.3 Bark apart")
+    ]
+    apart = NEAR | {"dym": {"vowels": [[1, 3.8, 13.0]]}}
+    assert verdicts(tmp_path, quiz(*questions), voices, **apart) == ([], [])
+    assert "one speaker does not say both" in verdicts(tmp_path, quiz(*questions), {"dim": "olia"}, **apart)[0][0][1]
+
+
+def test_words_of_different_questions_are_not_compared(tmp_path: Path) -> None:
+    """Defect class: a good lesson is stopped because two speakers say “ні” and “не” in questions that do not ask it."""
+    page = quiz((["він", "ні"], [NI]), (["не", "де"], [("ne", "не")]))
+    assert verdicts(tmp_path, page, {"ni": "anna", "ne": "halia"}) == ([], [])
+
+
+def test_a_person_settles_a_doubt_and_not_a_wrong_recording(tmp_path: Path) -> None:
+    """Defect class: a doubt is lost, comes back after a person listened, or a wrong recording is waved through."""
+    page = '<button data-say="/dim.mp3">дім</button> <button data-say="/dym.mp3">дим</button>'
+    change = {"dim": {"by": 1.0, "instead": "дем"}, "dym": {"by": 6.0, "instead": "дім"}}
+    wrong, doubtful = verdicts(tmp_path, page, {}, **change)
+    assert wrong == [("/dym.mp3", "says “дім”, not “дим”")]
+    assert doubtful == [("/dim.mp3", "says “дем”, not “дім”")]
+    listened = {name: fact | {"listened": True} for name, fact in change.items()}
+    assert verdicts(tmp_path, page, {}, **listened) == (wrong, [])
+
+
+def test_a_wrong_recording_stops_the_lesson(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: the check knows that a recording says something else, or may do so, and the lesson passes."""
+    assert "kava.mp3: says “каза”, not “кава”" in faults(tmp_path, monkeypatch, by=8.0, instead="каза")
+    assert "kava.mp3: a person must listen" in faults(tmp_path, monkeypatch, by=1.0, instead="каза")
+    assert "kava.mp3" not in faults(tmp_path, monkeypatch, by=1.0, instead="каза", listened=True)
+
+
+def test_a_receipt_without_sounds_is_old(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a lesson checked before this rule passes for ever, or its renewal forgets that a person listened."""
+    assert "nobody has heard which sounds they say (1 of 2, such as " in faults(tmp_path, monkeypatch, word="")
+    page = read_page(tmp_path / "index.html", 1)
+    address, heard = "/audio/a1/lesson-01/kava.mp3", []
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (heard.append(t) or says(t) for _, t in rows))
+    now = sound.listen(page, tmp_path, {}, {})
+    old = {key: now[address][key] for key in ("text", "sha256", "seconds", "wait", "loudness", "edge")}
+    assert [fault.place for fault in sound.said_faults(page, {address: old}, {})] == ["recordings"]
+    heard.clear()
+    renewed = sound.listen(page, tmp_path, {**now, address: old | {"listened": True}}, {})
+    assert heard == ["ка́ва"]
+    assert renewed == {**now, address: now[address] | {"listened": True}}
+
+
+def test_a_word_hidden_on_the_page_is_heard_too(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: “Which place do you hear?” hides the word, so nobody compares the recording with it."""
+    (tmp_path / "index.html").write_text(PAGE.format(more=""), encoding="utf-8")
+    hidden = PAGE.replace(">ка́ва</button>", ">Play</button>").format(more="")
+    (tmp_path / "index.html").write_text(hidden, encoding="utf-8")
+    page = read_page(tmp_path / "index.html", 1)
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    address, about = "/audio/a1/lesson-01/kava.mp3", {"kava": {"source": FILE, "voice": "halia", "uk": "ка́ва"}}
+    facts = sound.listen(page, tmp_path, {}, about)
+    assert facts[address]["word"] == "ка́ва"
+    facts = sound.listen(page, tmp_path, {}, {})
+    assert (address, "nothing says which words it has") in sound.sound_verdicts(page, facts, {})[1]
+
+
+@pytest.mark.parametrize(
+    "changed", ["", "data/lesson-01/lesson.ts", "audio/a1/lesson-01/kava.mp3", "lesson-01/receipt.json"]
+)
+def test_a_waiting_lesson_fails_as_soon_as_it_changes(
+    changed: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: an old lesson turns every other change red, or a changed lesson keeps its wrong recording."""
+    (tmp_path / "index.html").write_text(PAGE.format(more=""), encoding="utf-8")
+    (tmp_path / "a1/lesson-01").mkdir(parents=True)
+    (tmp_path / "a1/lesson-01/index.html").write_text(PAGE.format(more=""), encoding="utf-8")
+    for name in ("data/lesson-01/lesson.ts", "lesson-01/receipt.json"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("{}", encoding="utf-8")
+    fault = Fault(1, "kava.mp3", "says “каза”, not “кава”")
+    rows = {"lessons.tsv": [{"lesson": 1, "unit": 1}], "words.tsv": []}
+    monkeypatch.setattr(check, "tables", lambda: SimpleNamespace(table=rows.__getitem__, LETTERS=[]))
+    monkeypatch.setattr(check, "sources", lambda *_: {})
+    monkeypatch.setattr(check, "said_faults", lambda *_: [fault])
+    for other in ("course_faults", "text_faults", "exercise_faults", "ukrainian_faults", "sound_faults", "link_faults"):
+        monkeypatch.setattr(check, other, lambda *_: [])
+    now = check.fingerprint(1, tmp_path, tmp_path / "data", tmp_path)
+    monkeypatch.setattr(check, "WAITING", {1: ("#1", now, {"voda.mp3": "says “вада”"})})
+    if changed:
+        with (tmp_path / changed).open("ab") as file:
+            file.write(b" ")
+    places = ["--dist", str(tmp_path), "--data", str(tmp_path / "data"), "--receipt-dir", str(tmp_path)]
+    code, out = check.main(places), capsys.readouterr().out
+    assert code == (1 if changed else 0)
+    assert ("not passed, waits for #1" in out) is (not changed)
+    assert str(fault) in out
+    assert changed or "voda.mp3: says “вада”" in out
+
+
+def test_the_waiting_list_gets_no_new_lesson() -> None:
+    """Defect class: a new lesson with wrong recordings is waved through by a new entry instead of being repaired."""
+    assert set(check.WAITING) <= {1}, "a new entry needs a decision of the owner of the course"

@@ -121,15 +121,42 @@ a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/les
 | Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
 | Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; none is lost, silent, cut, late or much louder than the others |
+| Sounds | each recording clearly says its word: no і for и, no и for і or е, no а for a weak о, no hard ґ for г, no soft consonant before е or и, no missing end; two words that an exercise asks to tell apart by ear differ clearly and are said by one speaker |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
 
 CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
 writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on
 the page changes, the receipt is old and the check fails until it is renewed.
 
-With `--receipts` a free speech recogniser also listens once to each new recording. It hears short words badly, so it
-never fails a lesson: what it doubts is printed for a person. After listening, the person adds `"listened": true` to
-that recording in the receipt. A link that refuses the machine but opens for a person gets `"opened": true`,
+With `--receipts` a free model that knows letters and no words also listens once to each new recording, on this machine;
+lesson 1 takes about a minute and a half. It compares the recording with the word and with every spelling that is one
+sound away. For и and і the vowel is also measured, and compared with the і of the same speaker. There are two results:
+
+- **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
+- **Doubtful** stops it until a person has listened; `--page doubts.html` writes a page that plays each one. After
+  listening, the person adds `"listened": true` to that recording in the receipt. This does not settle a wrong one.
+
+Lesson 1 was public before this check. It stands on the list `WAITING` in `scripts/a1_course/check.py`: its result is
+printed as “not passed” and fails nothing while its text, recordings and receipt stay as they are. After
+any change the whole check counts, and the entry can go. The list only gets shorter; a new entry is for the owner of the
+course to decide.
+
+How far to trust it (25 December 2026, `scripts/a1_course/vowels.py`):
+
+| 74 recordings the check had not met, by three speakers | Stopped |
+| --- | --- |
+| With another word | 74 of 74 |
+| With a word wrong by one sound: і for и, и for і, а for о, є for е, or an end that is missing | 186 of 189; the other 3 doubtful |
+| With и asked for and е said, mostly in weak syllables, where the two are close by nature | 13 of 45; 20 doubtful |
+| With their own word | 6: five say more than their label, and in «родина» the и is measured as і |
+
+Before that, with 589 recordings it was set on, it stopped 21: «Київ» without its end, and 20 of Halia Raptova, whose
+stressed и is mostly nearly her і. It stopped none of the 350 of Anna Ohoiko. So take a word with и from Anna.
+It does not hear a wrong stress, an unnatural tune or a strange voice.
+
+For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
+
+A link that refuses the machine but opens for a person gets `"opened": true`,
 and the video of a letter also its `"title"`.
 
 What the check needs: the lesson stands in `<main>` with its title as the `h1`; exercises have the heading
