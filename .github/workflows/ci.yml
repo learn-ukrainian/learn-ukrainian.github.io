@@ -515,6 +515,10 @@ jobs:
           git diff --exit-code HEAD -- package-lock.json
           echo "package-lock.json matches HEAD after npm ci."
           PATH="$PWD/.venv/bin:$PATH" bash scripts/ci/checks.sh
+      - name: Teacher read records
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: .venv/bin/python -m scripts.review.teacher_read check --no-dist --base-ref "${BASE_SHA:-origin/main}"
 
   mdx-compiler:
     # Runs beside Frontend, which spent three minutes on these tests before its build.
@@ -682,6 +686,13 @@ jobs:
       - if: steps.scope.outputs.run == 'true'
         name: Ukrainian of lives and history lessons
         run: .venv/bin/python -m scripts.story_checks
+
+      # Every public learner page with Ukrainian text has a teacher reading for its exact text (#14150).
+      - if: steps.scope.outputs.run == 'true'
+        name: Teacher reads
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: .venv/bin/python -m scripts.review.teacher_read check --base-ref "${BASE_SHA:-origin/main}"
 
       # dist/, its record and every hydrated input the record binds: files Git does not
       # track or that differ from the commit. frontend-tests unpacks them over its checkout.

@@ -1,0 +1,2781 @@
+"""Prepare, start, record and check Ukrainian teacher readings and page workflows.
+
+Every public learner page with Ukrainian text across all curricula (current and
+future) must carry a settled teacher reading in ``plans/teacher-reads/<page>.json``
+and belong to a kind with a workflow file in ``plans/workflow/<kind>.json``.
+Pages already public before this check stand in ``plans/teacher-reads/before-check.json``,
+which may only shrink.
+
+The teacher reading hands Gemini Neon three things:
+1. the private Ukrainian tutor text (SHA-256 recorded, text never in this repo);
+2. the finished page as learner text and tiled phone pictures (<= 8 inputs, <= 8 MiB each;
+   recordings are checked by the sound check, not by Neon);
+3. the lesson/page plan, what came before and comes later, and standing owner decisions
+   (SHA-256 recorded; doubts about the plan are reported apart).
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import datetime as dt
+import functools
+import hashlib
+import html
+import http.server
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from bs4 import BeautifulSoup
+from bs4.element import Tag
+
+ROOT = Path(__file__).resolve().parents[2]
+RECORDS_DIR_REL = Path("plans/teacher-reads")
+OWNER_READS_SUBDIR = "owner-reads"
+WORKFLOW_DIR_REL = Path("plans/workflow")
+WAITING_FILENAME = "before-check.json"
+BIO_DIR_REL = Path("site/src/data/bio/entries")
+HIST_DIR_REL = Path("site/src/data/history/lessons")
+A1_COURSE_DIR_REL = Path("plans/a1-course")
+A1_LESSONS_DIR_REL = Path("site/src/data/a1/lessons")
+A1_ENTRANCE_PAGE_REL = Path("site/src/pages/a1/index.astro")
+HARDENED_LAUNCHER_REL = Path("site/e2e/support/hardened-browser.mjs")
+
+MAX_INPUTS = 8
+MAX_INPUT_BYTES = 8 * 1024 * 1024
+MAX_SCREENSHOT_TILES = 5  # leaves 3 slots for tutor.md, page.txt and plan.md (= 8 total)
+PHONE_WIDTH = 430
+TILE_TARGET_HEIGHT = 4500
+
+TUTOR_ENV = "LU_TEACHER_TUTOR_PATH"
+STARTER_ENV = "LU_TEACHER_STARTER_PATH"
+
+KNOWN_MODELS = frozenset({"gemini-4-neon"})
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+SHA256_B64_RE = re.compile(r"^sha256-b64:[A-Za-z0-9_-]{43}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+UTC_TS_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|\+00:00)$")
+PAGE_RE = re.compile(r"^[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*$")
+A1_LESSON_DIR_RE = re.compile(r"^lesson-(\d{2,})$")
+AGENT_IDENTITY_RE = re.compile(
+    r"(?:^|[^a-z0-9])("
+    r"claude|codex|gemini|agy|cursor|opencode|deepseek|grok|opus|sonnet|haiku|"
+    r"sol|astra|luna|neon|hydrogen|eggbot|bot|github-actions|dependabot|"
+    r"reviewer|worker|agent|llm|model|ai"
+    r")(?:[^a-z0-9]|$)",
+    re.IGNORECASE,
+)
+NEW_SOUND_REQUIRED_FIELDS = ("word", "said", "instead", "by", "away", "vowels")
+CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
+CYRILLIC_WORD_RE = re.compile(r"[А-Яа-яЄєІіЇїҐґ\u0301'-]+")
+SOUND_FILE_RE = re.compile(r"\.(?:mp3|m4a|og[ag]|opus|wav)$", re.IGNORECASE)
+REDIRECT_META_RE = re.compile(r'http-equiv\s*=\s*["\']?refresh', re.IGNORECASE)
+ADDRESS_RE = re.compile(r"(?:https?:|data:|/)\S*$")
+SVG_TEXT_RE = re.compile(r"<(text|title|desc)\b[^>]*>([\s\S]*?)</\1>", re.IGNORECASE)
+STRIP_HIDDEN_HTML_RE = re.compile(r"<(script|style|template)\b[^>]*>[\s\S]*?</\1>", re.IGNORECASE)
+BLOCK_HTML_RE = re.compile(
+    r"</?(?:p|li|ul|ol|h\d|div|summary|details|tr|td|th|figcaption|blockquote|br|hr)\b[^>]*>",
+    re.IGNORECASE,
+)
+ANY_TAG_RE = re.compile(r"<[^>]*>")
+ACUTE = "\u0301"
+UKRAINIAN_VOWELS = frozenset("аеєиіїоуюя")
+
+# Non-curriculum site chrome, auto-generated directory listings and interactive dictionary/app shells.
+# Every OTHER built HTML page with Ukrainian text in <main> is covered automatically, including all
+# future curricula (A2–C2, folk, literature, etc.), without editing this script.
+NON_CURRICULUM_PAGES = frozenset(
+    {
+        "404",
+        "bio/index",
+        "empty-reference",
+        "empty-reference/index",
+        "etymology/index",
+        "hist/index",
+        "index",
+        "lexicon/index",
+        "missing-content",
+        "missing-content/index",
+        "practice/index",
+        "privacy/index",
+        "search/index",
+        "whats-new/index",
+        "words-of-the-day/index",
+    }
+)
+NON_CURRICULUM_PREFIXES = (
+    "atlas/",
+    "hist/era/",
+    "lexicon/",
+    "lexicon-v2/",
+    "preview/",
+)
+WORKFLOW_KIND_ALIASES = {"bio": "life", "hist": "history"}
+
+# Metadata and layout fields in bio/hist JSONs that are not learner-visible text.
+NOT_READ_JSON_KEYS = frozenset(
+    {
+        "across",
+        "approved",
+        "borrowed",
+        "box",
+        "duration",
+        "era",
+        "evidenceRefs",
+        "file",
+        "height",
+        "id",
+        "kind",
+        "layer",
+        "letters",
+        "map",
+        "mark",
+        "n",
+        "page",
+        "paragraph",
+        "person",
+        "pin",
+        "published",
+        "sha256",
+        "square",
+        "stop",
+        "swatch",
+        "to",
+        "type",
+        "until",
+        "updated",
+        "whats_new",
+        "width",
+        "year",
+    }
+)
+JOINED_JSON_KEYS = frozenset({"text", "sentence"})
+
+HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
+BLOCKS = (
+    *HEADINGS,
+    "p",
+    "li",
+    "td",
+    "th",
+    "dt",
+    "dd",
+    "figcaption",
+    "summary",
+    "blockquote",
+    "div",
+    "nav",
+    "section",
+    "header",
+    "footer",
+    "article",
+    "aside",
+    "main",
+    "text",
+)
+LABELS = ("alt", "aria-label", "title", "placeholder")
+
+A1_INDEX_OPEN_LINE_RE = re.compile(
+    r"^(?:The course is being written\. The first lesson will open soon\.|"
+    r"All lessons are open\.|"
+    r"(?:Lesson \d+ is open|Lessons \d+ to \d+ are open|\d+ lessons are open)\."
+    r" The course is still being written, and the next lessons open as they are finished\.)\s*"
+)
+A1_INDEX_UNIT_STATE_RE = re.compile(r",\s*(?:not open yet|open|\d+ of \d+ open)\s*$")
+
+RECORD_REQUIRED_KEYS = frozenset(
+    {"page", "fingerprint", "tutor_sha256", "model", "date", "could_count", "must"}
+)
+RECORD_OPTIONAL_KEYS = frozenset(
+    {"plan_sha256", "recordings_checked", "about_plan", "recorded_at", "step_timestamps"}
+)
+RECORD_ALLOWED_KEYS = RECORD_REQUIRED_KEYS | RECORD_OPTIONAL_KEYS
+OWNER_READ_REQUIRED_KEYS = frozenset({"page", "fingerprint", "approved_by", "recorded_at", "source"})
+OWNER_READ_OPTIONAL_KEYS = frozenset({"note"})
+OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
+MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof"})
+MIN_DECLINE_PROOF_LEN = 8
+OWNER_DECISION_LINK_RE = re.compile(r"(?:https://\S+|#\d+)")
+
+UNCHECKED_BOX_RE = re.compile(r"^\s*[-*]\s*\[\s\]\s*(.+)$", re.MULTILINE)
+OPEN_REVIEW_CAVEAT_RE = re.compile(
+    r"(?:\bopen\s+items?\b|\bstill\s+open\b|\bremains?\s+(?:open|unverified|accurately\s+noted)\b|"
+    r"\bno\s+human\s+having\s+listened\b|\bdocumented\s+limitations?\b|\bnot\s+yet\s+listened\b)",
+    re.IGNORECASE,
+)
+
+
+@dataclass(frozen=True)
+class PageContent:
+    """Extracted learner-visible text, recordings and deterministic SHA-256 fingerprint."""
+
+    page: str
+    lines: tuple[str, ...]
+    recordings: tuple[tuple[str, str], ...]
+    fingerprint: str
+
+
+def validate_page_name(page: str) -> str:
+    """Return canonical page name or raise ValueError."""
+    if not PAGE_RE.fullmatch(page):
+        raise ValueError(
+            f"Invalid page name {page!r}; expected lowercase slash-separated route segments (e.g. a1/lesson-01)"
+        )
+    return page
+
+
+def normalize_model(raw: str) -> str:
+    """Normalize a model display or fleet name to its canonical form."""
+    cleaned = re.sub(r"[^a-z0-9]+", "-", raw.strip().lower()).strip("-")
+    cleaned = re.sub(r"-(?:low|medium|high|xhigh|max)(?:-[a-z])?$", "", cleaned)
+    if cleaned not in KNOWN_MODELS:
+        raise ValueError(
+            f"Unknown teacher model {raw!r}; expected one of: {', '.join(sorted(KNOWN_MODELS))}"
+        )
+    return cleaned
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    return sha256_bytes(path.read_bytes())
+
+
+def _plain_uk(text: str) -> str:
+    return unicodedata.normalize("NFC", text).replace(ACUTE, "").lower()
+
+
+def _clean_space(text: str) -> str:
+    normalized = unicodedata.normalize("NFC", text)
+    normalized = normalized.replace("\u00ad", "").replace("\u200b", "")
+    return re.sub(r" (?=[.,;:!?)])", "", re.sub(r"\s+", " ", normalized)).strip()
+
+
+def _html_lines(fragment: str) -> list[str]:
+    """Extract readable lines from an HTML fragment, preserving Ukrainian stress marks."""
+    if "<" not in fragment:
+        cleaned = _clean_space(html.unescape(fragment))
+        return [cleaned] if cleaned else []
+    if fragment.lstrip().startswith("<svg"):
+        labels = sorted(
+            {
+                _clean_space(html.unescape(ANY_TAG_RE.sub(" ", match.group(2))))
+                for match in SVG_TEXT_RE.finditer(fragment)
+            }
+            - {""}
+        )
+        return ["Написи на карті: " + ", ".join(labels)] if labels else []
+    text = STRIP_HIDDEN_HTML_RE.sub("", fragment)
+    text = BLOCK_HTML_RE.sub("\n", text)
+    text = html.unescape(ANY_TAG_RE.sub("", text))
+    out: list[str] = []
+    for raw_line in text.splitlines():
+        cleaned = _clean_space(raw_line)
+        if cleaned:
+            out.append(cleaned)
+    return out
+
+
+def _walk_story_json(value: Any, key: str, lines: list[str]) -> None:
+    if isinstance(value, str):
+        lines.extend(_html_lines(value))
+    elif isinstance(value, list):
+        if key in JOINED_JSON_KEYS and value:
+            joined = "".join(
+                item["label"]
+                if isinstance(item, dict) and isinstance(item.get("label"), str)
+                else str(item)
+                for item in value
+                if isinstance(item, str)
+                or (isinstance(item, dict) and isinstance(item.get("label"), str))
+            )
+            lines.extend(_html_lines(joined))
+        else:
+            for item in value:
+                _walk_story_json(item, "", lines)
+    elif isinstance(value, dict):
+        for name, item in value.items():
+            if name in NOT_READ_JSON_KEYS or item is None:
+                continue
+            if isinstance(item, bool | int | float):
+                continue
+            _walk_story_json(item, name, lines)
+
+
+def _decode_astro_prop(value: Any) -> Any:
+    """Decode Astro's serialized [type, value] island prop representation."""
+    if not isinstance(value, list) or not value:
+        return value
+    kind, content = value[0], value[1] if len(value) > 1 else None
+    if kind == 1:
+        return [_decode_astro_prop(item) for item in (content or [])]
+    if isinstance(content, dict):
+        return {k: _decode_astro_prop(v) for k, v in content.items()}
+    return content
+
+
+def _astro_strings_and_sounds(
+    value: Any, key: str, strings: list[str], sounds: set[str]
+) -> None:
+    if isinstance(value, str):
+        if SOUND_FILE_RE.search(value) and value.startswith("/"):
+            sounds.add(value)
+        elif not ADDRESS_RE.match(value):
+            cleaned = _clean_space(value)
+            if cleaned:
+                strings.append(cleaned)
+    elif isinstance(value, list):
+        for item in value:
+            _astro_strings_and_sounds(item, key, strings, sounds)
+    elif isinstance(value, dict):
+        if key == "groups":
+            for group_name in value:
+                cleaned = _clean_space(str(group_name))
+                if cleaned:
+                    strings.append(cleaned)
+        for name, item in value.items():
+            _astro_strings_and_sounds(item, name, strings, sounds)
+
+
+def _own_text(block: Tag) -> str:
+    texts = [
+        node
+        for node in block.find_all(string=True)
+        if node.find_parent([*BLOCKS, "astro-island"]) is block
+    ]
+    return _clean_space("".join(str(t) for t in texts))
+
+
+def _normalize_a1_index_dom(main: Tag) -> None:
+    for p_state in main.select("p.state"):
+        replaced = A1_INDEX_OPEN_LINE_RE.sub("", p_state.get_text(" "))
+        p_state.clear()
+        p_state.append(replaced.strip())
+    for small in main.select("nav.rail small, details.coming summary small"):
+        small.string = A1_INDEX_UNIT_STATE_RE.sub("", small.get_text(" "))
+    for node in main.select("section.era p.years em, p.wait, ol.lessons li em"):
+        node.decompose()
+
+
+def _extract_html_main_fast(raw_html: str) -> list[str]:
+    """Fast regex extraction of <main> text for static legacy HTML pages without Astro islands."""
+    main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.IGNORECASE)
+    region = main_match.group(1) if main_match else raw_html
+    return _html_lines(region)
+
+
+def _extract_html_main(
+    html_path: Path,
+    dist: Path,
+    *,
+    normalize_a1_index: bool = False,
+    force_dom: bool = False,
+) -> tuple[list[str], list[tuple[str, str]]]:
+    raw_html = html_path.read_text(encoding="utf-8")
+    if REDIRECT_META_RE.search(raw_html[:1024]):
+        raise ValueError(f"{html_path} is a redirect stub, not a rendered page")
+    if not force_dom and not normalize_a1_index and "data-say=" not in raw_html and "data-a1-lesson=" not in raw_html:
+        return _extract_html_main_fast(raw_html), []
+
+    soup = BeautifulSoup(raw_html, "lxml")
+    main = soup.find("main")
+    if not isinstance(main, Tag):
+        raise ValueError(f"{html_path} has no <main> element")
+    for hidden in main.select("script, style, template, [aria-hidden=true]"):
+        hidden.decompose()
+    if normalize_a1_index:
+        _normalize_a1_index_dom(main)
+    for button in main.find_all("button"):
+        button.insert_before(" ")
+        button.insert_after(" ")
+    for span in main.select("span + span"):
+        span.insert_before(" ")
+
+    lines: list[str] = []
+    sound_paths: set[str] = set()
+    for button in main.select("button[data-say]"):
+        say = str(button.get("data-say") or "")
+        if say.startswith("/") and SOUND_FILE_RE.search(say):
+            sound_paths.add(say)
+
+    for tag in main.find_all(True):
+        if tag.find_parent("astro-island"):
+            continue
+        for attr in LABELS:
+            label = _clean_space(str(tag.get(attr) or ""))
+            if label:
+                lines.append(label)
+        if tag.name == "astro-island":
+            raw_props = json.loads(str(tag.get("props") or "{}"))
+            decoded = {k: _decode_astro_prop(v) for k, v in raw_props.items()}
+            _astro_strings_and_sounds(decoded, "", lines, sound_paths)
+        elif tag.name in BLOCKS:
+            own = _own_text(tag)
+            if own:
+                lines.append(own)
+
+    recordings: list[tuple[str, str]] = []
+    for address in sorted(sound_paths):
+        audio_file = dist / address.lstrip("/")
+        if not audio_file.is_file():
+            raise FileNotFoundError(f"Missing recording referenced by {html_path}: {address}")
+        recordings.append((address, sha256_file(audio_file)))
+    return lines, recordings
+
+
+def _fingerprint_payload(page: str, lines: list[str]) -> str:
+    """Hash canonical learner text as TruffleHog-safe ``sha256-b64:...``; recordings are checked by the sound step."""
+    payload = json.dumps(
+        {"page": page, "lines": lines},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    digest = hashlib.sha256(payload.encode("utf-8")).digest()
+    return "sha256-b64:" + base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
+
+
+def normalize_fingerprint(raw: Any) -> str | None:
+    """Normalize a ``sha256-b64:...`` or legacy 64-char hex digest to canonical ``sha256-b64:...``."""
+    if not isinstance(raw, str):
+        return None
+    if SHA256_B64_RE.fullmatch(raw):
+        b64 = raw.split(":", 1)[1]
+        try:
+            decoded = base64.urlsafe_b64decode(b64 + "=")
+        except ValueError:
+            return None
+        return raw if len(decoded) == 32 else None
+    if SHA256_RE.fullmatch(raw):
+        return "sha256-b64:" + base64.urlsafe_b64encode(bytes.fromhex(raw)).decode("ascii").rstrip("=")
+    return None
+
+
+def parse_utc_timestamp(raw: Any) -> dt.datetime | None:
+    """Parse an ISO-8601 UTC timestamp string (``YYYY-MM-DDTHH:MM:SSZ`` or ``+00:00``)."""
+    if not isinstance(raw, str) or not UTC_TS_RE.fullmatch(raw):
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo is not None else None
+
+
+def story_source_path(page: str, root: Path = ROOT) -> Path:
+    validate_page_name(page)
+    kind, slug = page.split("/", 1)
+    if kind == "bio":
+        return root / BIO_DIR_REL / slug / "entry.json"
+    if kind == "hist":
+        return root / HIST_DIR_REL / slug / "lesson.json"
+    raise ValueError(f"{page} is not a bio or hist page")
+
+
+def built_html_path(page: str, dist: Path, *, allow_preview: bool = False) -> Path:
+    validate_page_name(page)
+    if page.startswith("a1/lesson-"):
+        nn = page.removeprefix("a1/lesson-")
+        public_path = dist / f"a1/lesson-{nn}/index.html"
+        if public_path.is_file() or not allow_preview:
+            return public_path
+        preview_path = dist / f"preview/a1-lesson-{nn}/index.html"
+        return preview_path if preview_path.is_file() else public_path
+    if page.endswith("/index"):
+        return dist / f"{page}.html"
+    candidate = dist / page / "index.html"
+    if candidate.is_file():
+        return candidate
+    direct = dist / f"{page}.html"
+    return direct if direct.is_file() else candidate
+
+
+def _route_name_from_html(html_path: Path, dist: Path) -> str | None:
+    rel = html_path.relative_to(dist).as_posix()
+    if rel == "index.html":
+        return "index"
+    if rel.endswith("/index.html"):
+        stem = rel[: -len("/index.html")]
+        name = f"{stem}/index" if "/" not in stem else stem
+    elif rel.endswith(".html"):
+        name = rel[: -len(".html")]
+    else:
+        return None
+    return name if PAGE_RE.fullmatch(name) else None
+
+
+def is_non_curriculum_page(page: str) -> bool:
+    return page in NON_CURRICULUM_PAGES or page.startswith(NON_CURRICULUM_PREFIXES)
+
+
+def _html_has_ukrainian_in_main(html_path: Path) -> bool:
+    raw = html_path.read_text(encoding="utf-8", errors="ignore")
+    if REDIRECT_META_RE.search(raw[:1024]):
+        return False
+    main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw, re.IGNORECASE)
+    region = main_match.group(1) if main_match else raw
+    region = STRIP_HIDDEN_HTML_RE.sub("", region)
+    return bool(CYRILLIC_RE.search(ANY_TAG_RE.sub(" ", region)))
+
+
+def discover_dist_pages(dist: Path) -> list[str]:
+    """Discover every built non-redirect curriculum page in ``dist`` that contains Ukrainian text."""
+    if not dist.is_dir():
+        return []
+    found: list[str] = []
+    for html_path in sorted(dist.rglob("*.html")):
+        name = _route_name_from_html(html_path, dist)
+        if name is None or is_non_curriculum_page(name):
+            continue
+        if _html_has_ukrainian_in_main(html_path):
+            found.append(name)
+    return found
+
+
+def extract_page_content(
+    page: str,
+    *,
+    root: Path = ROOT,
+    dist: Path | None = None,
+    allow_preview: bool = False,
+) -> PageContent:
+    """Compute canonical learner lines, recording digests and SHA-256 fingerprint."""
+    validate_page_name(page)
+    use_story_json = page.startswith(("bio/", "hist/")) and page not in ("bio/index", "hist/index")
+    if use_story_json and story_source_path(page, root).is_file():
+        src = story_source_path(page, root)
+        data = json.loads(src.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError(f"{src}: expected a JSON object")
+        lines: list[str] = []
+        _walk_story_json(data, "", lines)
+        recordings: list[tuple[str, str]] = []
+    else:
+        resolved_dist = dist if dist is not None else root / "site/dist"
+        html_path = built_html_path(page, resolved_dist, allow_preview=allow_preview)
+        if not html_path.is_file():
+            raise FileNotFoundError(
+                f"Built page missing for {page}: {html_path} (run `npm --prefix site run build:shell`)"
+            )
+        lines, recordings = _extract_html_main(
+            html_path,
+            resolved_dist,
+            normalize_a1_index=(page == "a1/index"),
+        )
+    fp = _fingerprint_payload(page, lines)
+    return PageContent(
+        page=page,
+        lines=tuple(lines),
+        recordings=tuple(recordings),
+        fingerprint=fp,
+    )
+
+
+def public_pages(root: Path = ROOT, *, dist: Path | None = None) -> list[str]:
+    """Return every public learner page: from built ``dist`` (all curricula) unioned with known sources."""
+    found: set[str] = set()
+    bio_dir = root / BIO_DIR_REL
+    if bio_dir.is_dir():
+        for entry_file in sorted(bio_dir.glob("*/entry.json")):
+            data = json.loads(entry_file.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("published") is True:
+                found.add(f"bio/{entry_file.parent.name}")
+    hist_dir = root / HIST_DIR_REL
+    if hist_dir.is_dir():
+        for lesson_file in sorted(hist_dir.glob("*/lesson.json")):
+            data = json.loads(lesson_file.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("published") is True:
+                found.add(f"hist/{lesson_file.parent.name}")
+    if (root / A1_ENTRANCE_PAGE_REL).is_file():
+        found.add("a1/index")
+    a1_dir = root / A1_LESSONS_DIR_REL
+    if a1_dir.is_dir():
+        for lesson_ts in a1_dir.glob("lesson-*/lesson.ts"):
+            if A1_LESSON_DIR_RE.fullmatch(lesson_ts.parent.name):
+                found.add(f"a1/{lesson_ts.parent.name}")
+    if dist is not None and dist.is_dir():
+        found.update(discover_dist_pages(dist))
+    return sorted(found)
+
+
+def record_path(page: str, root: Path = ROOT) -> Path:
+    validate_page_name(page)
+    return root / RECORDS_DIR_REL / f"{page}.json"
+
+
+def owner_read_path(page: str, root: Path = ROOT) -> Path:
+    validate_page_name(page)
+    return root / RECORDS_DIR_REL / OWNER_READS_SUBDIR / f"{page}.json"
+
+
+def waiting_path(root: Path = ROOT) -> Path:
+    return root / RECORDS_DIR_REL / WAITING_FILENAME
+
+
+def workflow_path_for_page(page: str, root: Path = ROOT) -> Path:
+    kind = page.split("/", 1)[0]
+    mapped = WORKFLOW_KIND_ALIASES.get(kind, kind)
+    return root / WORKFLOW_DIR_REL / f"{mapped}.json"
+
+
+# ---------------------------------------------------------------- A1 plan packet
+
+
+def _read_tsv(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def _render_readable_page_txt(html_path: Path) -> str:
+    """Render built HTML <main> as clean, structured Markdown for the teacher reader."""
+    raw_html = html_path.read_text(encoding="utf-8")
+    soup = BeautifulSoup(raw_html, "lxml")
+    main = soup.find("main")
+    if not isinstance(main, Tag):
+        return ""
+    for hidden in main.select("script, style, template, [aria-hidden=true]"):
+        hidden.decompose()
+
+    out: list[str] = []
+    for tag in main.find_all(True):
+        if tag.find_parent("astro-island"):
+            continue
+        if tag.name in HEADINGS:
+            level = int(tag.name[1])
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(f"\n{'#' * level} {text}\n")
+        elif tag.name == "astro-island":
+            comp_name = json.loads(str(tag.get("opts") or "{}")).get("name", "")
+            raw_props = json.loads(str(tag.get("props") or "{}"))
+            props = {k: _decode_astro_prop(v) for k, v in raw_props.items()}
+            if isinstance(props.get("instruction"), str) and props["instruction"].strip():
+                out.append(f"Instruction: {props['instruction'].strip()}")
+            if comp_name == "DialogueBox":
+                title = props.get("title")
+                if title:
+                    out.append(f"Dialogue: {title}")
+                for ex in props.get("exchanges", []) or []:
+                    if isinstance(ex, dict):
+                        spk = ex.get("speaker", "")
+                        txt = ex.get("text", "")
+                        en = ex.get("translationEn", "")
+                        out.append(f"- **{spk}:** {txt} ({en})" if en else f"- **{spk}:** {txt}")
+            elif comp_name == "Quiz":
+                for q in props.get("questions", []) or []:
+                    if not isinstance(q, dict):
+                        continue
+                    q_sound = q.get("sound")
+                    snd_label = ""
+                    if isinstance(q_sound, dict) and q_sound.get("text"):
+                        snd_label = f" [audio: {q_sound['text']}]"
+                    out.append(f"- Q: {q.get('question', '')}{snd_label}")
+                    for opt in q.get("options", []) or []:
+                        if isinstance(opt, dict):
+                            mark = " [correct]" if opt.get("correct") else ""
+                            out.append(f"  - {opt.get('text', '')}{mark}")
+            elif comp_name == "FillIn":
+                for item in props.get("items", []) or []:
+                    if isinstance(item, dict):
+                        out.append(f"- Fill in: {item.get('sentence', '')} -> {item.get('answer', '')} ({item.get('explanation', '')})")
+            elif comp_name == "CountSyllables":
+                for item in props.get("items", []) or []:
+                    if isinstance(item, dict):
+                        out.append(f"- Count syllables: {item.get('word', '')} ({item.get('translation', '')}) -> {item.get('correct', '')}")
+            elif comp_name == "MatchUp" or comp_name == "MatchUpAloud":
+                for pair in props.get("pairs", []) or []:
+                    if isinstance(pair, dict):
+                        out.append(f"- Match: {pair.get('left', '')} = {pair.get('right', '')}")
+            elif comp_name == "Order":
+                items = props.get("items", []) or []
+                order_idx = props.get("correct_order", []) or []
+                ordered = [items[i] for i in order_idx if isinstance(i, int) and 0 <= i < len(items)]
+                out.append("- Put in order: " + " → ".join(str(x) for x in ordered))
+            elif comp_name == "GroupSort":
+                groups = props.get("groups", {}) or {}
+                if isinstance(groups, dict):
+                    for gname, gitems in groups.items():
+                        words_list = [
+                            x.get("text", str(x)) if isinstance(x, dict) else str(x)
+                            for x in (gitems or [])
+                        ]
+                        out.append(f"- Group {gname}: {', '.join(words_list)}")
+            elif comp_name == "LetterGrid":
+                letters = props.get("letters", []) or []
+                cards_txt = [
+                    f"{c.get('upper', '')}/{c.get('lower', '')}: {c.get('key_word', '')} ({c.get('note', '')})"
+                    for c in letters
+                    if isinstance(c, dict)
+                ]
+                if cards_txt:
+                    out.append("Alphabet cards: " + "; ".join(cards_txt))
+            else:
+                strings: list[str] = []
+                _astro_strings_and_sounds(props, "", strings, set())
+                filtered = [s for s in strings if s not in ("audio", "image", "orthography", "form-choice")]
+                if filtered:
+                    out.append(f"[{comp_name}] " + " | ".join(filtered))
+        elif tag.name == "p":
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(text)
+        elif tag.name == "li" and not tag.find_parent("nav"):
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(f"- {text}")
+        elif tag.name == "figcaption":
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(f"[Caption] {text}")
+    return "\n".join(out).strip() + "\n"
+
+
+def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None = None) -> str:
+    """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
+    if extra_plan is not None:
+        return extra_plan.read_text(encoding="utf-8")
+
+    sections: list[str] = [f"# Plan and standing decisions for `{page}`"]
+    if page.startswith("a1/"):
+        course_dir = root / A1_COURSE_DIR_REL
+        lessons_rows = _read_tsv(course_dir / "lessons.tsv")
+        words_rows = _read_tsv(course_dir / "words.tsv")
+        match = re.fullmatch(r"a1/lesson-(\d+)", page)
+        if match:
+            num = int(match.group(1))
+            nn = match.group(1)
+            prior = [r for r in lessons_rows if r.get("lesson", "").isdigit() and int(r["lesson"]) < num]
+            current = [r for r in lessons_rows if r.get("lesson") == str(num)]
+            upcoming = [r for r in lessons_rows if r.get("lesson", "").isdigit() and num < int(r["lesson"]) <= num + 5]
+            if current:
+                row = current[0]
+                sections.append(
+                    f"## Lesson in the course\n\n"
+                    f"- Lesson {num} (Unit {row.get('unit')}: {row.get('unit_title')}): "
+                    f"**{row.get('title')}** — example: {row.get('example')}"
+                )
+            if prior:
+                sections.append(
+                    "## Taught before\n\n"
+                    + "\n".join(f"- Lesson {r['lesson']}: {r['title']} ({r.get('example', '')})" for r in prior[-6:])
+                )
+            else:
+                sections.append("## Taught before\n\nNone — Lesson 1 is for a complete adult beginner who knows no Ukrainian yet.")
+            if upcoming:
+                sections.append(
+                    "## Comes later\n\n"
+                    + "\n".join(f"- Lesson {r['lesson']}: {r['title']} ({r.get('example', '')})" for r in upcoming)
+                )
+            lesson_words = [r for r in words_rows if r.get("lesson") == str(num)]
+            if lesson_words:
+                sections.append(
+                    f"## Planned words for Lesson {num}\n\n"
+                    + "\n".join(
+                        f"- {r.get('stressed') or r.get('word')} — {r.get('english')} ({r.get('status')}, {r.get('first_met')})"
+                        for r in lesson_words
+                    )
+                )
+            plan_file = course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
+            if plan_file.is_file():
+                # Keep the pedagogical order section of plan.md, leaving out internal build/CI notes.
+                raw_plan = plan_file.read_text(encoding="utf-8")
+                cut = raw_plan.find("\n## Changes to the text")
+                excerpt = raw_plan[:cut].strip() if cut != -1 else raw_plan.strip()
+                sections.append("## Lesson plan\n\n" + excerpt)
+        elif page == "a1/index":
+            outline_file = course_dir / "outline.md"
+            if outline_file.is_file():
+                sections.append("## Course outline\n\n" + outline_file.read_text(encoding="utf-8").strip())
+
+        sections.append(
+            "## Standing decisions of the owner (A1)\n\n"
+            "- Adult learner: use plain, real grammar terms (e.g. syllable / склад), no nursery words or cheering.\n"
+            "- No English sound approximations for how Ukrainian letters sound: learners hear native recordings.\n"
+            "- Handwriting and italics are taught from Lesson 1 in every lesson that brings new letters (never optional), "
+            "because printed italics have handwriting shapes (т, и, п, д, г).\n"
+            "- Directions are in English in units 1–6; Ukrainian share rises later.\n"
+            "- Sound priority: Anna Ohoiko's free recordings first, then Wikimedia Commons, then the Eneida recipe."
+        )
+    return "\n\n".join(sections).strip() + "\n"
+
+
+# ---------------------------------------------------------------- A1 deterministic checks (Point 4)
+
+
+def _norm_gloss(text: str) -> str:
+    cleaned = _clean_space(text).lower().strip("“”\"'()[].,;:!? ")
+    cleaned = re.sub(r"^(?:a|an|the)\s+", "", cleaned)
+    cleaned = re.sub(r"\s*\([^)]*\)\s*", " ", cleaned)
+    return _clean_space(cleaned)
+
+
+def _words_in_text(text: str) -> list[str]:
+    return [w.strip("'-") for w in CYRILLIC_WORD_RE.findall(unicodedata.normalize("NFC", text)) if len(_plain_uk(w)) > 1]
+
+
+def _a1_homographs(root: Path) -> set[str]:
+    """Words that intentionally have >1 row in words.tsv (e.g. мати, ніж)."""
+    counts: dict[str, int] = {}
+    for row in _read_tsv(root / A1_COURSE_DIR_REL / "words.tsv"):
+        w = _plain_uk(row.get("word", ""))
+        if w:
+            counts[w] = counts.get(w, 0) + 1
+    return {w for w, n in counts.items() if n > 1}
+
+
+def _extract_prose_glosses(text: str) -> list[tuple[str, str]]:
+    """Find explicit (ukrainian_word, english_gloss) pairs stated in lesson prose."""
+    found: list[tuple[str, str]] = []
+    # Pattern 1: `word (“gloss”, ...)` or `word (“gloss”)`
+    for m in re.finditer(
+        r"([А-Яа-яЄєІіЇїҐґ\u0301'-]{2,})\s*\(([^)]{1,90})\)",
+        text,
+    ):
+        uk = _plain_uk(m.group(1))
+        inside = m.group(2)
+        for piece in re.split(r"\s*,\s*", inside):
+            gloss = _norm_gloss(piece)
+            if gloss and not CYRILLIC_RE.search(gloss) and len(gloss.split()) <= 5:
+                found.append((uk, gloss))
+    # Pattern 2: `word means “gloss”` or `word, “gloss”` (match whole Cyrillic phrase so "Я тут" != "тут")
+    for m in re.finditer(
+        r"([А-Яа-яЄєІіЇїҐґ\u0301'-]+(?:\s+[А-Яа-яЄєІіЇїҐґ\u0301'-]+)*)(?:\s+means|\s*,\s*)\s*[“\"]([^”\"]{1,60})[”\"]",
+        text,
+    ):
+        uk = _plain_uk(m.group(1))
+        gloss = _norm_gloss(m.group(2))
+        if gloss and not CYRILLIC_RE.search(gloss):
+            found.append((uk, gloss))
+    return found
+
+
+def check_a1_lesson_html(
+    html_path: Path,
+    lesson_number: int,
+    *,
+    root: Path = ROOT,
+) -> list[str]:
+    """Run the four deterministic A1 lesson checks that a program can decide with certainty.
+
+    1. Every letter shown in a letter strip has an example word in that section.
+    2. Every exercise word whose task depends on letters/vowels uses only letters/vowels taught up to there.
+    3. Every lesson introducing new letters has both handwriting instruction/practice and italics.
+    4. Every Ukrainian word has at most one normalized English meaning on the page (outside homographs).
+    """
+    raw_html = html_path.read_text(encoding="utf-8")
+    soup = BeautifulSoup(raw_html, "lxml")
+    main = soup.find("main")
+    if not isinstance(main, Tag):
+        return [f"a1/lesson-{lesson_number:02d}: built HTML has no <main>"]
+
+    for hidden in main.select("script, style, template, [aria-hidden=true]"):
+        hidden.decompose()
+
+    faults: list[str] = []
+    label = f"a1/lesson-{lesson_number:02d}"
+
+    # Collect headings and their section elements, plus Astro components.
+    components: list[tuple[str, str, dict[str, Any]]] = []  # (heading, comp_name, props)
+    section_blocks: list[tuple[str, list[Tag]]] = []
+    current_heading = "top"
+    current_tags: list[Tag] = []
+
+    for tag in main.find_all(True):
+        if tag.find_parent("astro-island"):
+            continue
+        if tag.name in HEADINGS:
+            if current_tags:
+                section_blocks.append((current_heading, current_tags))
+            current_heading = _clean_space(tag.get_text(" "))
+            current_tags = []
+            continue
+        if tag.name == "astro-island":
+            comp_name = json.loads(str(tag.get("opts") or "{}")).get("name", "")
+            raw_props = json.loads(str(tag.get("props") or "{}"))
+            decoded = {k: _decode_astro_prop(v) for k, v in raw_props.items()}
+            components.append((current_heading, comp_name, decoded))
+        else:
+            current_tags.append(tag)
+    if current_tags:
+        section_blocks.append((current_heading, current_tags))
+
+    # --- Check 1: Shown letter without an example word ---
+    shown_letters_all: set[str] = set()
+    for heading, tags in section_blocks:
+        # Look for letter-showcase strips: container whose own text is strictly >= 3 single
+        # uppercase Cyrillic letters (no surrounding prose, no handwriting images).
+        strips: list[list[str]] = []
+        strip_tags: set[int] = set()
+        for tag in tags:
+            if tag.name in ("ul", "ol", "div", "p") and not tag.find("img"):
+                direct = [c for c in tag.find_all(["li", "span", "b", "strong"], recursive=False)]
+                singles = [_clean_space(c.get_text()) for c in direct]
+                whole = _clean_space(tag.get_text(" "))
+                if (
+                    len(singles) >= 3
+                    and all(len(s) == 1 and CYRILLIC_RE.fullmatch(s) and s.isupper() for s in singles)
+                    and whole == " ".join(singles)
+                ):
+                    strips.append(singles)
+                    strip_tags.add(id(tag))
+        if not strips:
+            continue
+        # Join inline spans/marks inside buttons cleanly so highlighted letters (e.g. `<b>у</b>` in `тут`) stay one word,
+        # while excluding the letter-strip container itself so its glued letters never count as an example word.
+        section_pieces: list[str] = []
+        for t in tags:
+            if id(t) in strip_tags:
+                continue
+            if t.name in ("p", "li", "figcaption"):
+                for btn in t.find_all("button"):
+                    section_pieces.append(_clean_space(btn.get_text("")))
+                section_pieces.append(_clean_space(t.get_text("")))
+        example_words = [_plain_uk(w) for piece in section_pieces for w in _words_in_text(piece)]
+        for strip in strips:
+            for letter in strip:
+                low = letter.lower()
+                shown_letters_all.add(low)
+                if not any(low in word for word in example_words):
+                    faults.append(
+                        f"{label}: {heading}: shown letter “{letter}” has no example word in this section"
+                    )
+
+    # --- Check 2: Exercise word with untaught letters where the exercise needs them ---
+    taught_vowels: set[str] = set()
+    taught_letters: set[str] = set(shown_letters_all)
+    # Vowels explicitly taught in the Vowels section (single vowel letter + words beside it).
+    for heading, tags in section_blocks:
+        if "vowel" in heading.lower() or "голосн" in heading.lower():
+            for tag in tags:
+                if tag.name in ("b", "strong", "dt", "h3", "h4", "span"):
+                    txt = _clean_space(tag.get_text())
+                    if len(txt) == 1 and txt.lower() in UKRAINIAN_VOWELS:
+                        # Skip sentences explicitly listing letters that "come later".
+                        parent_p = tag.find_parent("p")
+                        if parent_p and re.search(r"\bcome later\b|\blater in the course\b", parent_p.get_text(" "), re.I):
+                            continue
+                        taught_vowels.add(txt.lower())
+    # Also include vowels/letters from `words.tsv` with first_met == "read" in lessons <= lesson_number.
+    for row in _read_tsv(root / A1_COURSE_DIR_REL / "words.tsv"):
+        if (
+            row.get("lesson", "").isdigit()
+            and int(row["lesson"]) <= lesson_number
+            and row.get("first_met") == "read"
+        ):
+            for ch in _plain_uk(row.get("word", "")):
+                if CYRILLIC_RE.fullmatch(ch):
+                    taught_letters.add(ch)
+                    if ch in UKRAINIAN_VOWELS:
+                        taught_vowels.add(ch)
+    for _, comp_name, props in components:
+        if comp_name == "HandwritingGuide":
+            for item in props.get("letters", []) or []:
+                if isinstance(item, dict) and isinstance(item.get("upper"), str):
+                    taught_letters.add(item["upper"].lower())
+        elif comp_name == "WatchAndRepeat":
+            for item in props.get("items", []) or []:
+                if isinstance(item, dict) and isinstance(item.get("letter"), str):
+                    for ch in _plain_uk(item["letter"]):
+                        if ch in UKRAINIAN_VOWELS:
+                            taught_vowels.add(ch)
+                        if CYRILLIC_RE.fullmatch(ch):
+                            taught_letters.add(ch)
+
+    for heading, comp_name, props in components:
+        if comp_name == "CountSyllables" and taught_vowels:
+            for item in props.get("items", []) or []:
+                if not isinstance(item, dict) or not isinstance(item.get("word"), str):
+                    continue
+                word = item["word"]
+                word_vowels = {ch for ch in _plain_uk(word) if ch in UKRAINIAN_VOWELS}
+                untaught = sorted(word_vowels - taught_vowels)
+                if untaught:
+                    faults.append(
+                        f"{label}: {heading}: exercise word “{word}” uses untaught vowel letter(s) "
+                        f"{', '.join(u.upper() for u in untaught)}"
+                    )
+        elif comp_name == "FillIn" and taught_vowels:
+            for item in props.get("items", []) or []:
+                if not isinstance(item, dict) or item.get("mode") != "orthography":
+                    continue
+                ans = _plain_uk(str(item.get("answer", "")))
+                if ans in UKRAINIAN_VOWELS and ans not in taught_vowels:
+                    faults.append(
+                        f"{label}: {heading}: fill-in answer “{ans}” is an untaught vowel"
+                    )
+
+    # --- Check 3: New letters without handwriting or without italics ---
+    comp_names = {name for _, name, _ in components}
+    teaches_new_letters = bool(shown_letters_all) or "HandwritingGuide" in comp_names or "Handwriting" in comp_names
+    if teaches_new_letters:
+        if "HandwritingGuide" not in comp_names or "Handwriting" not in comp_names:
+            faults.append(
+                f"{label}: lesson introduces new letters but lacks a HandwritingGuide and Handwriting practice"
+            )
+        # Check whether the page actually teaches or displays Ukrainian letters in italics.
+        italic_cyrillic = any(
+            CYRILLIC_RE.search(el.get_text())
+            for el in main.select("i, em, [class*='italic'], [style*='italic']")
+        )
+        mentions_italics = bool(re.search(r"\bitalic(?:s)?\b|курсив", main.get_text(" "), re.IGNORECASE))
+        if not italic_cyrillic and not mentions_italics:
+            faults.append(
+                f"{label}: lesson introduces new letters without showing or explaining them in italics"
+            )
+
+    # --- Check 4: More than one English meaning for one word ---
+    homographs = _a1_homographs(root)
+    glosses_by_word: dict[str, dict[str, str]] = {}  # plain_uk -> {norm_gloss: display_gloss}
+
+    def add_gloss(uk_raw: str, en_raw: str) -> None:
+        uk = _plain_uk(uk_raw)
+        if not uk or len(uk) < 2 or " " in uk or uk in homographs:
+            return
+        norm = _norm_gloss(en_raw)
+        if not norm or CYRILLIC_RE.search(norm):
+            return
+        glosses_by_word.setdefault(uk, {}).setdefault(norm, _clean_space(en_raw))
+
+    # Prose glosses.
+    for p in main.find_all("p"):
+        if p.find_parent("astro-island") or p.find_parent("footer"):
+            continue
+        for uk, gloss in _extract_prose_glosses(_clean_space(p.get_text(" "))):
+            add_gloss(uk, gloss)
+
+    # Word list & card items (`<li><button data-say>word</button> gloss</li>`).
+    for li in main.find_all("li"):
+        if li.find_parent("astro-island") or li.find_parent("footer"):
+            continue
+        say_btn = li.find("button", attrs={"data-say": True})
+        if not isinstance(say_btn, Tag):
+            continue
+        btn_txt = _clean_space(say_btn.get_text(""))
+        # Skip positional stress examples like `at the start`, `in the middle`, `at the end`.
+        rest = _clean_space(
+            "".join(str(s) for s in li.find_all(string=True) if not s.find_parent("button"))
+        )
+        if rest and rest.lower() not in ("at the start", "in the middle", "at the end"):
+            add_gloss(btn_txt, rest)
+
+    # Quiz correct options for "What does the sign say?" / word meaning items.
+    for _, comp_name, props in components:
+        if comp_name == "Quiz":
+            for q in props.get("questions", []) or []:
+                if not isinstance(q, dict):
+                    continue
+                sounds = q.get("sounds") or []
+                opts = q.get("options") or []
+                correct_opts = [o.get("text", "") for o in opts if isinstance(o, dict) and o.get("correct")]
+                if len(sounds) == 1 and len(correct_opts) == 1 and isinstance(sounds[0], dict):
+                    uk_text = str(sounds[0].get("text", ""))
+                    if "sign" in str(q.get("question", "")).lower():
+                        add_gloss(uk_text, str(correct_opts[0]))
+        elif comp_name == "LetterGrid":
+            for card in props.get("letters", []) or []:
+                if isinstance(card, dict) and isinstance(card.get("key_word"), str) and isinstance(card.get("note"), str):
+                    add_gloss(card["key_word"], card["note"])
+
+    for uk, variants in sorted(glosses_by_word.items()):
+        if len(variants) > 1:
+            shown = ", ".join(f"“{v}”" for v in variants.values())
+            faults.append(f"{label}: word “{uk}” has more than one English meaning on the page: {shown}")
+
+    return faults
+
+
+# ---------------------------------------------------------------- Open conditions / review points (Point 3)
+
+
+def check_open_conditions(
+    *,
+    issue_data: dict[str, Any] | None = None,
+    pr_data: dict[str, Any] | None = None,
+    a1_receipt: dict[str, Any] | None = None,
+    label: str = "publication",
+) -> list[str]:
+    """Refuse publication while any ticket condition, review point or unlistened sound doubt is open."""
+    faults: list[str] = []
+
+    if issue_data is not None:
+        title = issue_data.get("title") or label
+        body = str(issue_data.get("body") or "")
+        for match in UNCHECKED_BOX_RE.finditer(body):
+            item = _clean_space(match.group(1))
+            faults.append(f"{label}: open ticket condition ({title}): [ ] {item}")
+
+    if pr_data is not None:
+        pr_title = pr_data.get("title") or label
+        body = str(pr_data.get("body") or "")
+        for match in UNCHECKED_BOX_RE.finditer(body):
+            item = _clean_space(match.group(1))
+            faults.append(f"{label}: open PR condition ({pr_title}): [ ] {item}")
+        for thread in pr_data.get("reviewThreads") or pr_data.get("review_threads") or []:
+            if isinstance(thread, dict) and thread.get("isResolved") is False:
+                path = thread.get("path") or "review thread"
+                faults.append(f"{label}: unresolved review thread on {path}")
+        for review in pr_data.get("reviews") or []:
+            if isinstance(review, dict) and review.get("state") == "CHANGES_REQUESTED":
+                author = (review.get("author") or {}).get("login") or "reviewer"
+                faults.append(f"{label}: review by {author} requests changes")
+        for comment in pr_data.get("comments") or []:
+            if not isinstance(comment, dict):
+                continue
+            cbody = str(comment.get("body") or "")
+            # Ignore advisory bot DoR comments.
+            if "<!-- issue-task-quality:v1 -->" in cbody or "<!-- mq-keeper" in cbody:
+                continue
+            for line in cbody.splitlines():
+                if OPEN_REVIEW_CAVEAT_RE.search(line):
+                    snippet = _clean_space(line)[:160]
+                    faults.append(f"{label}: open review point in PR comment: {snippet}")
+                    break
+
+    if a1_receipt is not None:
+        faults.extend(validate_a1_sound_section(a1_receipt, label=label, require_new_format=False))
+
+    return faults
+
+
+def validate_a1_sound_section(
+    a1_receipt: Any, *, label: str = "a1", require_new_format: bool = True
+) -> list[str]:
+    """Validate that an A1 lesson ``receipt.json`` carries the new ``sound`` section from #14577.
+
+    Numeric vowel/distance thresholds live exclusively in ``scripts.a1_course.sound.said_faults``
+    (run by CI in ``scripts.a1_course.check``) so they cannot drift. Here we enforce that:
+    - when ``require_new_format=True``, every sound entry has the six new fields
+      (``word``, ``said``, ``instead``, ``by``, ``away``, ``vowels``) with valid types and non-empty
+      ``said`` (an old ``heard``-only receipt does not count);
+    - when ``require_new_format=False`` (e.g. ``check-conditions`` replay), legacy ``heard``
+      mismatches without ``listened: true`` are still reported.
+    """
+    faults: list[str] = []
+    if not isinstance(a1_receipt, dict):
+        return [f"{label}: receipt.json must be a JSON object"]
+    sound = a1_receipt.get("sound")
+    if not isinstance(sound, dict) or not sound:
+        return [f"{label}: receipt.json missing non-empty 'sound' section"]
+
+    legacy_missing: list[str] = []
+    empty_said: list[str] = []
+    unlistened_doubts: list[str] = []
+
+    for addr, fact in sorted(sound.items()):
+        if not isinstance(fact, dict):
+            faults.append(f"{label}: receipt.json sound entry {addr!r} must be a JSON object")
+            continue
+        has_new = all(k in fact for k in NEW_SOUND_REQUIRED_FIELDS)
+        if not has_new:
+            if require_new_format:
+                legacy_missing.append(addr)
+                continue
+            if fact.get("listened") is True:
+                continue
+            expected = " ".join(re.findall(r"[\w']+", _plain_uk(str(fact.get("text", "")))))
+            heard = " ".join(re.findall(r"[\w']+", _plain_uk(str(fact.get("heard", "")))))
+            if expected and heard != expected:
+                unlistened_doubts.append(addr)
+            continue
+
+        word = fact.get("word")
+        said = fact.get("said")
+        instead = fact.get("instead")
+        by_val = fact.get("by")
+        away_val = fact.get("away")
+        vowels_val = fact.get("vowels")
+        if not isinstance(word, str) or not word.strip():
+            faults.append(f"{label}: sound entry {addr} missing non-empty string 'word'")
+            continue
+        if not isinstance(said, str):
+            faults.append(f"{label}: sound entry {addr} field 'said' must be a string")
+            continue
+        if not said.strip():
+            empty_said.append(addr)
+            continue
+        if not isinstance(instead, str):
+            faults.append(f"{label}: sound entry {addr} field 'instead' must be a string (never null)")
+            continue
+        if (
+            isinstance(by_val, bool)
+            or isinstance(away_val, bool)
+            or not isinstance(by_val, (int, float))
+            or not isinstance(away_val, (int, float))
+        ):
+            faults.append(f"{label}: sound entry {addr} fields 'by' and 'away' must be numbers")
+            continue
+        if not isinstance(vowels_val, list):
+            faults.append(f"{label}: sound entry {addr} field 'vowels' must be a list")
+            continue
+        listener_meta = " ".join(
+            str(fact.get(k) or "") for k in ("listened_by", "listener", "listener_mode")
+        ).strip()
+        if listener_meta and (
+            "transcript" in listener_meta.lower() or AGENT_IDENTITY_RE.search(listener_meta)
+        ):
+            faults.append(
+                f"{label}: sound entry {addr} listener {listener_meta!r} does not count "
+                "(a model given only a transcript never counts as a listener)"
+            )
+
+    if legacy_missing:
+        sample = ", ".join(legacy_missing[:5])
+        more = f" (+{len(legacy_missing) - 5} more)" if len(legacy_missing) > 5 else ""
+        faults.append(
+            f"{label}: receipt.json sound section lacks the new sound-check fields "
+            f"({', '.join(NEW_SOUND_REQUIRED_FIELDS)}) on {len(legacy_missing)} recording(s) "
+            f"({sample}{more}); old receipt does not count"
+        )
+    if empty_said:
+        sample = ", ".join(empty_said[:5])
+        more = f" (+{len(empty_said) - 5} more)" if len(empty_said) > 5 else ""
+        faults.append(
+            f"{label}: {len(empty_said)} recording(s) have empty 'said' in receipt.json "
+            f"({sample}{more})"
+        )
+    if unlistened_doubts:
+        sample = ", ".join(unlistened_doubts[:5])
+        more = f" (+{len(unlistened_doubts) - 5} more)" if len(unlistened_doubts) > 5 else ""
+        faults.append(
+            f"{label}: {len(unlistened_doubts)} recording(s) still have unlistened sound doubts "
+            f"in receipt.json ({sample}{more})"
+        )
+    return faults
+
+
+def validate_step_order(
+    workflow_data: dict[str, Any],
+    step_timestamps: dict[str, str],
+    *,
+    page: str,
+) -> list[str]:
+    """Refuse any workflow step done before an earlier needed step (or without its prerequisite timestamp)."""
+    faults: list[str] = []
+    parsed: dict[str, dt.datetime] = {}
+    for sid, raw_ts in sorted(step_timestamps.items()):
+        ts = parse_utc_timestamp(raw_ts)
+        if ts is None:
+            faults.append(
+                f"{page}: step {sid!r} has invalid UTC timestamp {raw_ts!r} (expected YYYY-MM-DDTHH:MM:SSZ)"
+            )
+        else:
+            parsed[sid] = ts
+
+    steps = workflow_data.get("steps")
+    if not isinstance(steps, list):
+        return faults
+    for step in steps:
+        if not isinstance(step, dict):
+            continue
+        step_id = step.get("id")
+        if not isinstance(step_id, str) or step_id not in parsed:
+            continue
+        needs = step.get("needs") or []
+        if not isinstance(needs, list):
+            continue
+        for dep in needs:
+            if not isinstance(dep, str):
+                continue
+            if dep not in parsed:
+                # Only require prerequisite timestamp when any timestamp is tracked for that step's chain
+                if dep in ("sound", "teacher_read", "teacher_repairs", "teacher_reread", "review_of_record", "owner_read"):
+                    faults.append(
+                        f"{page}: step {step_id!r} ({step_timestamps[step_id]}) cannot count because "
+                        f"earlier needed step {dep!r} has no recorded UTC timestamp"
+                    )
+                continue
+            if parsed[step_id] < parsed[dep]:
+                faults.append(
+                    f"{page}: step {step_id!r} ({step_timestamps[step_id]}) was done before earlier "
+                    f"needed step {dep!r} ({step_timestamps[dep]}) and does not count"
+                )
+    return faults
+
+
+# ---------------------------------------------------------------- Workflow file checks (Points 1 & 3)
+
+
+def _validate_workflow_dict(rel_path: str, data: Any) -> tuple[list[str], set[str]]:
+    faults: list[str] = []
+    if not isinstance(data, dict):
+        return [f"{rel_path}: workflow file must be a JSON object"], set()
+    if data.get("schema") != "page-workflow.v1":
+        faults.append(f"{rel_path}: schema must be 'page-workflow.v1'")
+    for key in ("kind", "title", "url_template"):
+        if not isinstance(data.get(key), str) or not str(data[key]).strip():
+            faults.append(f"{rel_path}: missing non-empty string field '{key}'")
+    steps = data.get("steps")
+    step_ids: list[str] = []
+    seen: set[str] = set()
+    if not isinstance(steps, list) or not steps:
+        faults.append(f"{rel_path}: 'steps' must be a non-empty list")
+    else:
+        for idx, step in enumerate(steps, 1):
+            if not isinstance(step, dict):
+                faults.append(f"{rel_path}: step #{idx} must be an object")
+                continue
+            sid = step.get("id")
+            if not isinstance(sid, str) or not re.fullmatch(r"[a-z0-9_]+", sid):
+                faults.append(f"{rel_path}: step #{idx} has invalid id {sid!r}")
+                continue
+            if sid in seen:
+                faults.append(f"{rel_path}: duplicate step id {sid!r}")
+            seen.add(sid)
+            step_ids.append(sid)
+            if not isinstance(step.get("title"), str) or not step["title"].strip():
+                faults.append(f"{rel_path}: step '{sid}' needs a non-empty title")
+            if not isinstance(step.get("proof"), dict) or not step["proof"].get("kind"):
+                faults.append(f"{rel_path}: step '{sid}' needs a proof object with 'kind'")
+            needs = step.get("needs", [])
+            if not isinstance(needs, list) or not all(isinstance(n, str) for n in needs):
+                faults.append(f"{rel_path}: step '{sid}' 'needs' must be a list of step ids")
+            else:
+                for dep in needs:
+                    if dep not in seen or dep == sid:
+                        faults.append(f"{rel_path}: step '{sid}' depends on unknown or later step {dep!r}")
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            step_sid = step.get("id")
+            if not isinstance(step_sid, str) or "redo" not in step:
+                continue
+            redo = step["redo"]
+            if not isinstance(redo, dict):
+                faults.append(f"{rel_path}: step '{step_sid}' 'redo' must be an object")
+                continue
+            role = redo.get("role")
+            if not isinstance(role, str) or not role.strip():
+                faults.append(f"{rel_path}: step '{step_sid}' 'redo.role' must be a non-empty string")
+            invs = redo.get("invalidates")
+            if not isinstance(invs, list) or not all(isinstance(x, str) for x in invs):
+                faults.append(f"{rel_path}: step '{step_sid}' 'redo.invalidates' must be a list of step ids")
+            else:
+                for inv in invs:
+                    if inv not in seen or inv == step_sid:
+                        faults.append(
+                            f"{rel_path}: step '{step_sid}' 'redo.invalidates' references invalid or self step {inv!r}"
+                        )
+    return faults, set(step_ids)
+
+
+def _git_json_at_ref(root: Path, base_ref: str, rel_posix: str) -> tuple[dict[str, Any] | None, str | None]:
+    listed = subprocess.run(
+        ["git", "ls-tree", "--name-only", base_ref, "--", rel_posix],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if listed.returncode != 0:
+        return None, f"{rel_posix}: cannot inspect {base_ref} ({listed.stderr.strip() or 'git error'})"
+    if not listed.stdout.strip():
+        return None, None
+    shown = subprocess.run(
+        ["git", "show", f"{base_ref}:{rel_posix}"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if shown.returncode != 0:
+        return None, f"{rel_posix}: cannot read {base_ref}:{rel_posix} ({shown.stderr.strip()})"
+    try:
+        parsed = json.loads(shown.stdout)
+    except ValueError as exc:
+        return None, f"{rel_posix}: invalid JSON on {base_ref} ({exc})"
+    if not isinstance(parsed, dict):
+        return None, f"{rel_posix}: expected JSON object on {base_ref}"
+    return parsed, None
+
+
+def check_workflows(*, root: Path = ROOT, base_ref: str | None = "origin/main") -> list[str]:
+    """Validate plans/workflow/*.json and refuse step removals without an owner-decision link."""
+    faults: list[str] = []
+    wf_dir = root / WORKFLOW_DIR_REL
+    if not wf_dir.is_dir():
+        return []
+    for path in sorted(wf_dir.glob("*.json")):
+        rel = path.relative_to(root).as_posix()
+        data, err = _load_json_dict(path, rel)
+        if err:
+            faults.append(err)
+            continue
+        assert data is not None
+        wfaults, current_ids = _validate_workflow_dict(rel, data)
+        faults.extend(wfaults)
+        if base_ref is None:
+            continue
+        base_data, base_err = _git_json_at_ref(root, base_ref, rel)
+        if base_err:
+            faults.append(base_err)
+            continue
+        if base_data is None:
+            continue
+        base_ids = {
+            s["id"]
+            for s in (base_data.get("steps") or [])
+            if isinstance(s, dict) and isinstance(s.get("id"), str)
+        }
+        removed = sorted(base_ids - current_ids)
+        if not removed:
+            continue
+        justifications: dict[str, str] = {}
+        for entry in data.get("removed_steps") or []:
+            if isinstance(entry, dict) and isinstance(entry.get("id"), str):
+                justifications[entry["id"]] = str(entry.get("owner_decision") or "")
+        for sid in removed:
+            link = justifications.get(sid, "").strip()
+            if not OWNER_DECISION_LINK_RE.search(link):
+                faults.append(
+                    f"{rel}: step {sid!r} was removed without an owner_decision link in removed_steps"
+                )
+    return faults
+
+
+# ---------------------------------------------------------------- Packet building & launch (Point 2)
+
+
+def _render_brief(page: str, task_id: str, input_names: list[str]) -> str:
+    """Build a minimal reading brief: tutor text, finished page (+ tiled pictures) and plan."""
+    order_desc = ", ".join(input_names)
+    if page.startswith("bio/"):
+        lead = "Review this life."
+    elif page.startswith("hist/"):
+        lead = "Review this history lesson."
+    elif page.endswith("/index"):
+        lead = "Review this course entrance page."
+    else:
+        lead = "Review this lesson."
+    url_suffix = page[: -len("/index")] if page.endswith("/index") else page
+    url = f"https://learn-ukrainian.github.io/{url_suffix}/"
+    pics = [n for n in input_names if n.endswith(".png")]
+    pic_desc = ", ".join(pics) if pics else "page pictures"
+    return (
+        f"Task-ID: {task_id}\n"
+        f"X-Agent: agy/{task_id}\n\n"
+        f"{lead}\n\n"
+        f"Files are in /agy-inputs/<n>/ (list that directory first; order: {order_desc}).\n"
+        "- tutor.md: read completely first; that is who you are here.\n"
+        f"- page.txt and {pic_desc}: the finished page ({url}), learner text and phone view in parts.\n"
+        "- plan.md: the plan of this page, what came before and comes later, and standing decisions of the owner.\n\n"
+        "Read the whole page from start to finish as a Ukrainian teacher with a learner — every heading, "
+        "explanation, example, dialogue, exercise and picture. Do not judge recordings (sound is checked separately). "
+        "If you think the plan itself is wrong, put that under a separate heading `About the plan`. "
+        "Separate MUST (wrong or misleading) from COULD (taste). Change nothing; you only read.\n"
+    )
+
+
+def _render_part_brief(
+    page: str,
+    task_id: str,
+    input_names: list[str],
+    part_index: int,
+    part_count: int,
+    headings: list[str],
+) -> str:
+    """Build a minimal reading brief focused on one section group, with the full page and plan as context."""
+    order_desc = ", ".join(input_names)
+    url_suffix = page[: -len("/index")] if page.endswith("/index") else page
+    url = f"https://learn-ukrainian.github.io/{url_suffix}/"
+    pics = [n for n in input_names if n.endswith(".png")]
+    pic_desc = ", ".join(pics) if pics else "page pictures"
+    part_label = " + ".join(headings) if headings else f"Part {part_index}"
+    return (
+        f"Task-ID: {task_id}\n"
+        f"X-Agent: agy/{task_id}\n\n"
+        f"Review part {part_index} of {part_count} ({part_label}) of this page ({url}).\n\n"
+        f"Files are in /agy-inputs/<n>/ (list that directory first; order: {order_desc}).\n"
+        "- tutor.md: read completely first; that is who you are here.\n"
+        "- page.txt: the whole finished page as the learner sees it, for context.\n"
+        "- plan.md: the plan of this page, what came before and comes later, and standing decisions of the owner.\n"
+        f"- {pic_desc}: phone view covering this part of the page.\n\n"
+        f"Read **{part_label}** closely from start to finish as a Ukrainian teacher with a learner — "
+        "every heading, explanation, example, dialogue, exercise and picture in this part. "
+        "Use page.txt and plan.md to check how this part fits the rest of the page and course. "
+        "Do not judge recordings (sound is checked separately). "
+        "If you think the plan itself is wrong, put that under a separate heading `About the plan`. "
+        "Separate MUST (wrong or misleading) from COULD (taste). Change nothing; you only read.\n"
+    )
+
+
+def _capture_phone_layout(
+    dist: Path, url_path: str, out_dir: Path, *, root: Path = ROOT
+) -> dict[str, Any]:
+    """Serve ``dist`` on 127.0.0.1:0, capture tiled phone PNGs and return h2/tile layout coordinates."""
+    launcher = (root / HARDENED_LAUNCHER_REL).resolve()
+    if not launcher.is_file():
+        raise FileNotFoundError(f"Hardened browser launcher not found: {launcher}")
+
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    handler = functools.partial(QuietHandler, directory=str(dist))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        url = f"http://127.0.0.1:{port}/{url_path.lstrip('/')}"
+        script = (
+            f"import {{ launchHardenedChromium }} from {json.dumps(launcher.as_uri())};\n"
+            f"const browser = await launchHardenedChromium({{ headless: true }});\n"
+            "try {\n"
+            f"  const page = await browser.newPage({{ viewport: {{ width: {PHONE_WIDTH}, height: 932 }} }});\n"
+            f"  await page.goto({json.dumps(url)}, {{ waitUntil: 'networkidle', timeout: 30000 }});\n"
+            "  await page.evaluate(() => document.fonts?.ready);\n"
+            "  const total = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));\n"
+            "  const h2s = await page.evaluate(() => Array.from(document.querySelectorAll('main h2')).map((el) => ({\n"
+            "    text: (el.textContent || '').replace(/\\s+/g, ' ').trim(),\n"
+            "    y: Math.round(el.getBoundingClientRect().top + window.scrollY),\n"
+            "  })).filter((h) => h.text));\n"
+            f"  const count = Math.min({MAX_SCREENSHOT_TILES}, Math.max(1, Math.ceil(total / {TILE_TARGET_HEIGHT})));\n"
+            "  const step = Math.ceil(total / count);\n"
+            "  const tiles = [];\n"
+            "  for (let i = 0; i < count; i += 1) {\n"
+            "    const y = i * step;\n"
+            "    const height = Math.min(step, total - y);\n"
+            "    if (height <= 0) break;\n"
+            f"    await page.setViewportSize({{ width: {PHONE_WIDTH}, height }});\n"
+            "    await page.evaluate((pos) => window.scrollTo(0, pos), y);\n"
+            f"    const file = {json.dumps(str(out_dir.resolve()))} + `/page-${{i + 1}}.png`;\n"
+            "    await page.screenshot({ path: file });\n"
+            "    tiles.push({ file, y0: y, y1: y + height });\n"
+            "  }\n"
+            "  console.log(JSON.stringify({ total, step, h2s, tiles }));\n"
+            "} finally {\n"
+            "  await browser.close();\n"
+            "}\n"
+        )
+        result = subprocess.run(
+            ["node", "--input-type=module", "-"],
+            input=script,
+            cwd=root / "site",
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+        if result.returncode != 0:
+            raise RuntimeError(
+                f"Tiled phone screenshot failed (exit {result.returncode}): {result.stderr[-500:]}"
+            )
+        json_lines = [line for line in result.stdout.split("\n") if line.strip().startswith("{")]
+        if not json_lines:
+            raise RuntimeError(f"Unexpected screenshot helper output: {result.stdout[-300:]}")
+        layout = json.loads(json_lines[-1])
+        if not isinstance(layout, dict):
+            raise RuntimeError("Screenshot helper did not return a JSON object")
+        tiles = layout.get("tiles") or []
+        if not tiles:
+            raise RuntimeError("No screenshot tiles were produced")
+        return layout
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def _capture_phone_tiles(
+    dist: Path, url_path: str, out_dir: Path, *, root: Path = ROOT
+) -> list[Path]:
+    """Serve ``dist`` on 127.0.0.1:0 and capture full-page tiled phone PNGs via the hardened launcher."""
+    layout = _capture_phone_layout(dist, url_path, out_dir, root=root)
+    return [Path(t["file"]) for t in layout["tiles"]]
+
+
+def _html_h2_headings(html_path: Path) -> list[str]:
+    soup = BeautifulSoup(html_path.read_text(encoding="utf-8"), "lxml")
+    main = soup.find("main")
+    region = main if isinstance(main, Tag) else soup
+    out: list[str] = []
+    for h2 in region.find_all("h2"):
+        txt = _clean_space(h2.get_text(" "))
+        if txt:
+            out.append(txt)
+    return out
+
+
+def group_page_sections(
+    h2s: list[dict[str, Any]],
+    total_height: int,
+    tiles: list[dict[str, Any]],
+    *,
+    max_parts: int = 4,
+) -> list[dict[str, Any]]:
+    """Group page ``h2`` sections into at most ``max_parts`` contiguous balanced parts with overlapping tiles."""
+    if max_parts < 1:
+        raise ValueError("max_parts must be >= 1")
+    clean_h2s: list[tuple[str, int]] = sorted(
+        (
+            (str(h["text"]).strip(), max(0, int(h.get("y", 0))))
+            for h in h2s
+            if isinstance(h, dict) and str(h.get("text", "")).strip()
+        ),
+        key=lambda item: item[1],
+    )
+    tile_paths_all = [Path(t["file"]) for t in tiles]
+    if not clean_h2s:
+        return [{"headings": ["Whole page"], "y0": 0, "y1": total_height, "tiles": tile_paths_all}]
+
+    parts: list[dict[str, Any]] = []
+    for idx, (heading_text, heading_y) in enumerate(clean_h2s):
+        y0 = 0 if idx == 0 else heading_y
+        y1 = clean_h2s[idx + 1][1] if idx + 1 < len(clean_h2s) else max(total_height, heading_y + 1)
+        parts.append({"headings": [heading_text], "y0": y0, "y1": max(y1, y0 + 1)})
+
+    while len(parts) > max_parts:
+        # Merge the shortest section into its shorter adjacent neighbor.
+        shortest_idx = min(range(len(parts)), key=lambda i: parts[i]["y1"] - parts[i]["y0"])
+        if shortest_idx == 0:
+            merge_with = 1
+        elif shortest_idx == len(parts) - 1:
+            merge_with = shortest_idx - 1
+        else:
+            left_h = parts[shortest_idx - 1]["y1"] - parts[shortest_idx - 1]["y0"]
+            right_h = parts[shortest_idx + 1]["y1"] - parts[shortest_idx + 1]["y0"]
+            merge_with = shortest_idx - 1 if left_h <= right_h else shortest_idx + 1
+        lo, hi = min(shortest_idx, merge_with), max(shortest_idx, merge_with)
+        merged = {
+            "headings": parts[lo]["headings"] + parts[hi]["headings"],
+            "y0": parts[lo]["y0"],
+            "y1": parts[hi]["y1"],
+        }
+        parts[lo : hi + 1] = [merged]
+
+    for part in parts:
+        overlapping = [
+            Path(t["file"])
+            for t in tiles
+            if int(t.get("y1", 0)) > part["y0"] and int(t.get("y0", 0)) < part["y1"]
+        ]
+        part["tiles"] = overlapping if overlapping else tile_paths_all
+    return parts
+
+
+def _validate_inputs(inputs: list[Path]) -> None:
+    if not inputs:
+        raise ValueError("No input files built for teacher reading")
+    if len(inputs) > MAX_INPUTS:
+        raise ValueError(
+            f"Teacher reading has {len(inputs)} input files, exceeding dispatcher limit of {MAX_INPUTS}"
+        )
+    for path in inputs:
+        if not path.is_file():
+            raise FileNotFoundError(f"Input file missing: {path}")
+        size = path.stat().st_size
+        if size > MAX_INPUT_BYTES:
+            raise ValueError(
+                f"Input file {path.name} is {size} bytes, exceeding 8 MiB ({MAX_INPUT_BYTES}) limit"
+            )
+
+
+def default_task_id(page: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", page.lower()).strip("-")
+    return f"cto-teach-{slug}"[:48]
+
+
+def prepare_reading(
+    page: str,
+    *,
+    out_dir: Path,
+    tutor_path: Path,
+    task_id: str | None = None,
+    plan_path: Path | None = None,
+    root: Path = ROOT,
+    dist: Path | None = None,
+    allow_preview: bool = False,
+    skip_screenshot: bool = False,
+) -> dict[str, Any]:
+    """Assemble tutor.md, page.txt, plan.md, tiled page-*.png and brief.md (no audio.tar)."""
+    validate_page_name(page)
+    if not tutor_path.is_file():
+        raise FileNotFoundError(f"Tutor file not found: {tutor_path}")
+    resolved_dist = dist if dist is not None else root / "site/dist"
+    html_path = built_html_path(page, resolved_dist, allow_preview=allow_preview)
+    if not html_path.is_file():
+        raise FileNotFoundError(
+            f"Built HTML not found for {page}: {html_path} (build site/dist first)"
+        )
+
+    content = extract_page_content(
+        page, root=root, dist=resolved_dist, allow_preview=allow_preview
+    )
+    resolved_task = task_id or default_task_id(page)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    tutor_copy = out_dir / "tutor.md"
+    shutil.copyfile(tutor_path, tutor_copy)
+    tutor_sha = sha256_file(tutor_copy)
+
+    page_txt = out_dir / "page.txt"
+    page_txt.write_text(_render_readable_page_txt(html_path), encoding="utf-8")
+
+    plan_file = out_dir / "plan.md"
+    plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
+    plan_sha = sha256_file(plan_file)
+
+    inputs: list[Path] = [tutor_copy, page_txt, plan_file]
+
+    if not skip_screenshot:
+        rel_url = html_path.relative_to(resolved_dist).as_posix()
+        if rel_url.endswith("/index.html"):
+            rel_url = rel_url[: -len("index.html")]
+        tiles = _capture_phone_tiles(resolved_dist, rel_url, out_dir, root=root)
+        inputs.extend(tiles)
+
+    _validate_inputs(inputs)
+
+    brief_path = out_dir / "brief.md"
+    brief_path.write_text(_render_brief(page, resolved_task, [p.name for p in inputs]), encoding="utf-8")
+
+    return {
+        "page": page,
+        "task_id": resolved_task,
+        "fingerprint": content.fingerprint,
+        "tutor_sha256": tutor_sha,
+        "plan_sha256": plan_sha,
+        "recordings_checked": False,
+        "brief": str(brief_path),
+        "inputs": [str(p) for p in inputs],
+    }
+
+
+def prepare_section_readings(
+    page: str,
+    *,
+    out_dir: Path,
+    tutor_path: Path,
+    task_id: str | None = None,
+    plan_path: Path | None = None,
+    max_parts: int = 4,
+    root: Path = ROOT,
+    dist: Path | None = None,
+    allow_preview: bool = False,
+    skip_screenshot: bool = False,
+) -> dict[str, Any]:
+    """Prepare section-by-section briefs (each with full page.txt, plan.md and matching phone tiles) plus a whole-page brief."""
+    validate_page_name(page)
+    if not tutor_path.is_file():
+        raise FileNotFoundError(f"Tutor file not found: {tutor_path}")
+    resolved_dist = dist if dist is not None else root / "site/dist"
+    html_path = built_html_path(page, resolved_dist, allow_preview=allow_preview)
+    if not html_path.is_file():
+        raise FileNotFoundError(
+            f"Built HTML not found for {page}: {html_path} (build site/dist first)"
+        )
+
+    content = extract_page_content(page, root=root, dist=resolved_dist, allow_preview=allow_preview)
+    base_task = (task_id or default_task_id(page))[:42]
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    tutor_copy = out_dir / "tutor.md"
+    shutil.copyfile(tutor_path, tutor_copy)
+    tutor_sha = sha256_file(tutor_copy)
+
+    page_txt = out_dir / "page.txt"
+    page_txt.write_text(_render_readable_page_txt(html_path), encoding="utf-8")
+
+    plan_file = out_dir / "plan.md"
+    plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
+    plan_sha = sha256_file(plan_file)
+
+    shared_inputs: list[Path] = [tutor_copy, page_txt, plan_file]
+    if skip_screenshot:
+        headings = _html_h2_headings(html_path)
+        h2s = [{"text": h, "y": idx * 1000} for idx, h in enumerate(headings)]
+        tiles_meta: list[dict[str, Any]] = []
+        total_height = max(1000, len(h2s) * 1000)
+        all_tiles: list[Path] = []
+    else:
+        rel_url = html_path.relative_to(resolved_dist).as_posix()
+        if rel_url.endswith("/index.html"):
+            rel_url = rel_url[: -len("index.html")]
+        layout = _capture_phone_layout(resolved_dist, rel_url, out_dir, root=root)
+        h2s = list(layout.get("h2s") or [])
+        tiles_meta = list(layout.get("tiles") or [])
+        total_height = int(layout.get("total") or 1000)
+        all_tiles = [Path(t["file"]) for t in tiles_meta]
+
+    grouped = group_page_sections(h2s, total_height, tiles_meta, max_parts=max_parts)
+    part_entries: list[dict[str, Any]] = []
+    for idx, part in enumerate(grouped, 1):
+        part_task = f"{base_task}-p{idx}"[:48]
+        part_inputs = [*shared_inputs, *part["tiles"]]
+        _validate_inputs(part_inputs)
+        brief_file = out_dir / f"brief-part-{idx}.md"
+        brief_file.write_text(
+            _render_part_brief(
+                page,
+                part_task,
+                [p.name for p in part_inputs],
+                idx,
+                len(grouped),
+                list(part["headings"]),
+            ),
+            encoding="utf-8",
+        )
+        part_entries.append(
+            {
+                "index": idx,
+                "task_id": part_task,
+                "headings": list(part["headings"]),
+                "brief": str(brief_file),
+                "inputs": [str(p) for p in part_inputs],
+            }
+        )
+
+    whole_task = f"{base_task}-all"[:48]
+    whole_inputs = [*shared_inputs, *all_tiles]
+    _validate_inputs(whole_inputs)
+    whole_brief = out_dir / "brief-whole.md"
+    whole_brief.write_text(
+        _render_brief(page, whole_task, [p.name for p in whole_inputs]), encoding="utf-8"
+    )
+
+    return {
+        "mode": "parts",
+        "page": page,
+        "fingerprint": content.fingerprint,
+        "tutor_sha256": tutor_sha,
+        "plan_sha256": plan_sha,
+        "recordings_checked": False,
+        "parts": part_entries,
+        "whole": {
+            "task_id": whole_task,
+            "brief": str(whole_brief),
+            "inputs": [str(p) for p in whole_inputs],
+        },
+    }
+
+
+def start_reading(
+    page: str,
+    *,
+    out_dir: Path,
+    tutor_path: Path,
+    starter_path: Path,
+    task_id: str | None = None,
+    plan_path: Path | None = None,
+    root: Path = ROOT,
+    dist: Path | None = None,
+    allow_preview: bool = False,
+    dry_run: bool = False,
+    order: bool = False,
+    skip_screenshot: bool = False,
+) -> tuple[int, dict[str, Any]]:
+    """Build the reading packet and launch it through start-task.py (--family gemini --review)."""
+    if not starter_path.is_file():
+        raise FileNotFoundError(f"Starter script not found: {starter_path}")
+    manifest = prepare_reading(
+        page,
+        out_dir=out_dir,
+        tutor_path=tutor_path,
+        task_id=task_id,
+        plan_path=plan_path,
+        root=root,
+        dist=dist,
+        allow_preview=allow_preview,
+        skip_screenshot=skip_screenshot,
+    )
+    cmd = [
+        sys.executable,
+        "-I",
+        str(starter_path),
+        "--task",
+        manifest["task_id"],
+        "--family",
+        "gemini",
+        "--repo",
+        "public",
+        "--brief",
+        manifest["brief"],
+        "--review",
+    ]
+    if order:
+        cmd.append("--order")
+    if dry_run:
+        cmd.append("--dry-run")
+    cmd.append("--")
+    for inp in manifest["inputs"]:
+        cmd.extend(["--input", inp])
+    proc = subprocess.run(cmd, text=True, check=False, timeout=120)
+    return proc.returncode, manifest
+
+
+# ---------------------------------------------------------------- Record validation & CI check
+
+
+def validate_record_data(page: str, data: Any) -> list[str]:
+    """Validate one parsed teacher-read record. Empty list means clean and settled."""
+    faults: list[str] = []
+    if not isinstance(data, dict):
+        return [f"{page}: record must be a JSON object"]
+    extra = set(data) - RECORD_ALLOWED_KEYS
+    missing = RECORD_REQUIRED_KEYS - set(data)
+    if missing:
+        faults.append(f"{page}: record missing required field(s): {', '.join(sorted(missing))}")
+    if extra:
+        faults.append(f"{page}: record has unknown field(s): {', '.join(sorted(extra))}")
+    if data.get("page") != page:
+        faults.append(f"{page}: record 'page' field is {data.get('page')!r}, expected {page!r}")
+
+    fp = data.get("fingerprint")
+    if normalize_fingerprint(fp) is None:
+        faults.append(f"{page}: 'fingerprint' must be a canonical sha256-b64:... or 64-char hex digest")
+
+    tutor_sha = data.get("tutor_sha256")
+    if not isinstance(tutor_sha, str) or not SHA256_RE.fullmatch(tutor_sha):
+        faults.append(f"{page}: 'tutor_sha256' must be a 64-char lowercase SHA-256 hex string")
+
+    if "plan_sha256" in data:
+        plan_sha = data["plan_sha256"]
+        if not isinstance(plan_sha, str) or not SHA256_RE.fullmatch(plan_sha):
+            faults.append(f"{page}: 'plan_sha256' must be a 64-char lowercase SHA-256 hex string")
+
+    if "recordings_checked" in data and type(data["recordings_checked"]) is not bool:
+        faults.append(f"{page}: 'recordings_checked' must be a boolean")
+
+    if "about_plan" in data:
+        ap = data["about_plan"]
+        if not isinstance(ap, list) or not all(isinstance(x, str) for x in ap):
+            faults.append(f"{page}: 'about_plan' must be a list of strings")
+
+    if "recorded_at" in data and parse_utc_timestamp(data["recorded_at"]) is None:
+        faults.append(f"{page}: 'recorded_at' must be an ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)")
+
+    if "step_timestamps" in data:
+        sts = data["step_timestamps"]
+        if not isinstance(sts, dict):
+            faults.append(f"{page}: 'step_timestamps' must be a JSON object mapping step_id -> UTC timestamp")
+        else:
+            for sid, ts_val in sorted(sts.items()):
+                if not isinstance(sid, str) or not re.fullmatch(r"[a-z0-9_]+", sid):
+                    faults.append(f"{page}: 'step_timestamps' has invalid step id {sid!r}")
+                elif parse_utc_timestamp(ts_val) is None:
+                    faults.append(f"{page}: 'step_timestamps[{sid}]' must be an ISO-8601 UTC timestamp")
+
+    model = data.get("model")
+    if not isinstance(model, str) or model not in KNOWN_MODELS:
+        faults.append(
+            f"{page}: 'model' must be one of {', '.join(sorted(KNOWN_MODELS))}, got {model!r}"
+        )
+
+    date_val = data.get("date")
+    if not isinstance(date_val, str) or not DATE_RE.fullmatch(date_val):
+        faults.append(f"{page}: 'date' must be YYYY-MM-DD, got {date_val!r}")
+    else:
+        try:
+            dt.date.fromisoformat(date_val)
+        except ValueError:
+            faults.append(f"{page}: 'date' is not a valid calendar date: {date_val!r}")
+
+    could = data.get("could_count")
+    if type(could) is not int or could < 0:
+        faults.append(f"{page}: 'could_count' must be a non-negative integer, got {could!r}")
+
+    must = data.get("must")
+    if not isinstance(must, list):
+        faults.append(f"{page}: 'must' must be a list")
+    else:
+        for idx, item in enumerate(must, 1):
+            if not isinstance(item, dict):
+                faults.append(f"{page}: MUST #{idx} must be an object")
+                continue
+            bad_keys = set(item) - MUST_ALLOWED_KEYS
+            if bad_keys:
+                faults.append(f"{page}: MUST #{idx} has unknown field(s): {', '.join(sorted(bad_keys))}")
+            place = item.get("place")
+            issue = item.get("issue")
+            status = item.get("status")
+            proof = item.get("proof")
+            if not isinstance(place, str) or not place.strip():
+                faults.append(f"{page}: MUST #{idx} needs a non-empty 'place'")
+            if not isinstance(issue, str) or not issue.strip():
+                faults.append(f"{page}: MUST #{idx} needs a non-empty 'issue'")
+            if status == "repaired":
+                continue
+            if status == "declined":
+                if not isinstance(proof, str) or len(proof.strip()) < MIN_DECLINE_PROOF_LEN:
+                    faults.append(
+                        f"{page}: MUST #{idx} is declined without a concrete proof (min {MIN_DECLINE_PROOF_LEN} chars)"
+                    )
+            else:
+                faults.append(
+                    f"{page}: MUST #{idx} is open (status={status!r}): {issue or 'unnamed'}"
+                )
+    return faults
+
+
+def validate_owner_read_data(page: str, data: Any) -> list[str]:
+    """Validate an ``owner_read`` record. An agent or bot identity never satisfies it."""
+    faults: list[str] = []
+    if not isinstance(data, dict):
+        return [f"{page}: owner_read record must be a JSON object"]
+    extra = set(data) - OWNER_READ_ALLOWED_KEYS
+    missing = OWNER_READ_REQUIRED_KEYS - set(data)
+    if missing:
+        faults.append(f"{page}: owner_read record missing required field(s): {', '.join(sorted(missing))}")
+    if extra:
+        faults.append(f"{page}: owner_read record has unknown field(s): {', '.join(sorted(extra))}")
+    if data.get("page") != page:
+        faults.append(f"{page}: owner_read 'page' field is {data.get('page')!r}, expected {page!r}")
+    if normalize_fingerprint(data.get("fingerprint")) is None:
+        faults.append(f"{page}: owner_read 'fingerprint' must be a canonical sha256-b64:... or 64-char hex digest")
+    approver = data.get("approved_by")
+    if not isinstance(approver, str) or not approver.strip():
+        faults.append(f"{page}: owner_read 'approved_by' must be a non-empty owner identity")
+    elif AGENT_IDENTITY_RE.search(approver):
+        faults.append(
+            f"{page}: owner_read 'approved_by'={approver!r} is an agent/bot identity; "
+            "an agent verdict can never satisfy owner_read"
+        )
+    if parse_utc_timestamp(data.get("recorded_at")) is None:
+        faults.append(f"{page}: owner_read 'recorded_at' must be an ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)")
+    source = data.get("source")
+    if not isinstance(source, str) or not OWNER_DECISION_LINK_RE.search(source):
+        faults.append(f"{page}: owner_read 'source' must link to the owner's approval (https://... or #NNN)")
+    if "note" in data and not isinstance(data["note"], str):
+        faults.append(f"{page}: owner_read 'note' must be a string")
+    return faults
+
+
+def record_owner_read(
+    page: str,
+    *,
+    approved_by: str,
+    recorded_at: str,
+    source: str,
+    note: str | None = None,
+    root: Path = ROOT,
+    dist: Path | None = None,
+    allow_preview: bool = False,
+) -> tuple[Path, list[str]]:
+    """Write ``plans/teacher-reads/owner-reads/<page>.json`` bound to the page's current fingerprint."""
+    validate_page_name(page)
+    content = extract_page_content(page, root=root, dist=dist, allow_preview=allow_preview)
+    record: dict[str, Any] = {
+        "page": page,
+        "fingerprint": content.fingerprint,
+        "approved_by": approved_by.strip(),
+        "recorded_at": recorded_at.strip(),
+        "source": source.strip(),
+    }
+    if note:
+        record["note"] = note.strip()
+    faults = validate_owner_read_data(page, record)
+    dest = owner_read_path(page, root)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return dest, faults
+
+
+def record_reading(
+    page: str,
+    *,
+    model: str,
+    tutor_sha256: str,
+    date_str: str,
+    could_count: int,
+    must: list[dict[str, Any]],
+    plan_sha256: str | None = None,
+    about_plan: list[str] | None = None,
+    recorded_at: str | None = None,
+    step_timestamps: dict[str, str] | None = None,
+    root: Path = ROOT,
+    dist: Path | None = None,
+    allow_preview: bool = False,
+    drop_waiting: bool = True,
+) -> tuple[Path, list[str]]:
+    """Write ``plans/teacher-reads/<page>.json`` bound to the page's exact current fingerprint."""
+    validate_page_name(page)
+    canonical_model = normalize_model(model)
+    content = extract_page_content(
+        page, root=root, dist=dist, allow_preview=allow_preview
+    )
+    resolved_plan_sha = (
+        plan_sha256.strip().lower()
+        if plan_sha256
+        else sha256_bytes(build_plan_packet(page, root=root).encode("utf-8"))
+    )
+    record: dict[str, Any] = {
+        "page": page,
+        "fingerprint": content.fingerprint,
+        "tutor_sha256": tutor_sha256.strip().lower(),
+        "plan_sha256": resolved_plan_sha,
+        "model": canonical_model,
+        "date": date_str,
+        "recordings_checked": False,
+        "could_count": could_count,
+        "about_plan": list(about_plan or []),
+        "must": must,
+    }
+    if recorded_at:
+        record["recorded_at"] = recorded_at.strip()
+    if step_timestamps:
+        record["step_timestamps"] = dict(step_timestamps)
+    faults = validate_record_data(page, record)
+    dest = record_path(page, root)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if drop_waiting and not faults:
+        wpath = waiting_path(root)
+        if wpath.is_file():
+            waiting = json.loads(wpath.read_text(encoding="utf-8"))
+            if isinstance(waiting, dict) and page in waiting:
+                del waiting[page]
+                wpath.write_text(
+                    json.dumps(dict(sorted(waiting.items())), ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+    return dest, faults
+
+
+def _load_json_dict(path: Path, label: str) -> tuple[dict[str, Any] | None, str | None]:
+    try:
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return None, f"{label}: unreadable JSON ({exc})"
+    if not isinstance(parsed, dict):
+        return None, f"{label}: expected a JSON object"
+    return parsed, None
+
+
+def _parse_waiting(raw: dict[str, Any]) -> tuple[dict[str, str], list[str]]:
+    waiting: dict[str, str] = {}
+    faults: list[str] = []
+    for key, val in raw.items():
+        if not isinstance(key, str) or not PAGE_RE.fullmatch(key):
+            faults.append(f"before-check.json: invalid page key {key!r}")
+            continue
+        norm = normalize_fingerprint(val)
+        if norm is None:
+            faults.append(
+                f"before-check.json: {key} baseline fingerprint must be sha256-b64:... or 64-char hex"
+            )
+            continue
+        waiting[key] = norm
+    return waiting, faults
+
+
+def _workflow_requires_owner_read(workflow_data: dict[str, Any] | None) -> bool:
+    if not isinstance(workflow_data, dict):
+        return False
+    steps = workflow_data.get("steps")
+    if not isinstance(steps, list):
+        return False
+    for step in steps:
+        if (
+            isinstance(step, dict)
+            and step.get("id") == "owner_read"
+            and step.get("required_for_publish") is True
+        ):
+            return True
+    return False
+
+
+def check_all(
+    *,
+    root: Path = ROOT,
+    dist: Path | None = None,
+    no_dist: bool = False,
+    base_ref: str | None = "origin/main",
+    issue_data: dict[str, Any] | None = None,
+    pr_data: dict[str, Any] | None = None,
+) -> tuple[list[str], int]:
+    """Run the CI teacher-read, workflow and open-condition gate. Returns (faults, page_count)."""
+    faults: list[str] = []
+    records_dir = root / RECORDS_DIR_REL
+    wpath = waiting_path(root)
+    waiting_rel = (RECORDS_DIR_REL / WAITING_FILENAME).as_posix()
+
+    faults.extend(check_workflows(root=root, base_ref=base_ref))
+    if issue_data is not None or pr_data is not None:
+        faults.extend(check_open_conditions(issue_data=issue_data, pr_data=pr_data))
+
+    waiting: dict[str, str] = {}
+    if wpath.is_file():
+        raw_waiting, err = _load_json_dict(wpath, waiting_rel)
+        if err:
+            faults.append(err)
+        elif raw_waiting is not None:
+            waiting, wfaults = _parse_waiting(raw_waiting)
+            faults.extend(wfaults)
+    elif base_ref is not None:
+        _, base_err = _git_json_at_ref(root, base_ref, waiting_rel)
+        if base_err:
+            faults.append(base_err)
+
+    if base_ref is not None and wpath.is_file():
+        base_raw, base_err = _git_json_at_ref(root, base_ref, waiting_rel)
+        if base_err:
+            faults.append(base_err)
+        elif base_raw is not None:
+            base_waiting = {str(k): normalize_fingerprint(v) or str(v) for k, v in base_raw.items()}
+            for page in sorted(set(waiting) - set(base_waiting)):
+                faults.append(
+                    f"before-check.json: cannot add {page} (list of pre-check public pages may only shrink)"
+                )
+            for page in sorted(set(waiting) & set(base_waiting)):
+                if waiting[page] != base_waiting[page]:
+                    faults.append(
+                        f"before-check.json: cannot change baseline fingerprint of {page}; "
+                        "run teacher_read.py and record a new teacher reading instead"
+                    )
+
+    records: dict[str, dict[str, Any]] = {}
+    owner_reads: dict[str, dict[str, Any]] = {}
+    owner_reads_dir = records_dir / OWNER_READS_SUBDIR
+    if records_dir.is_dir():
+        for path in sorted(records_dir.rglob("*.json")):
+            if path == wpath:
+                continue
+            if owner_reads_dir in path.parents:
+                rel_owner_page = path.relative_to(owner_reads_dir).with_suffix("").as_posix()
+                if not PAGE_RE.fullmatch(rel_owner_page):
+                    faults.append(
+                        f"{path.relative_to(root)}: unexpected owner_read path {rel_owner_page!r}"
+                    )
+                    continue
+                odata, oerr = _load_json_dict(path, str(path.relative_to(root)))
+                if oerr:
+                    faults.append(oerr)
+                    continue
+                assert odata is not None
+                faults.extend(validate_owner_read_data(rel_owner_page, odata))
+                owner_reads[rel_owner_page] = odata
+                continue
+            rel_page = path.relative_to(records_dir).with_suffix("").as_posix()
+            if not PAGE_RE.fullmatch(rel_page):
+                faults.append(f"{path.relative_to(root)}: unexpected record path {rel_page!r}")
+                continue
+            data, err = _load_json_dict(path, str(path.relative_to(root)))
+            if err:
+                faults.append(err)
+                continue
+            assert data is not None
+            faults.extend(validate_record_data(rel_page, data))
+            records[rel_page] = data
+            if rel_page in waiting:
+                faults.append(
+                    f"{rel_page}: has a teacher-read record and must be removed from before-check.json"
+                )
+
+    workflow_cache: dict[Path, dict[str, Any] | None] = {}
+    resolved_dist = dist if dist is not None else root / "site/dist"
+    pages = public_pages(root, dist=None if no_dist else resolved_dist)
+
+    for page in pages:
+        uses_story_json = (
+            page.startswith(("bio/", "hist/"))
+            and page not in ("bio/index", "hist/index")
+            and story_source_path(page, root).is_file()
+        )
+        current_fp: str | None = None
+        if uses_story_json or not no_dist:
+            try:
+                current_fp = extract_page_content(page, root=root, dist=resolved_dist).fingerprint
+            except (FileNotFoundError, ValueError) as exc:
+                faults.append(f"{page}: cannot fingerprint page ({exc})")
+                continue
+
+        rec = records.get(page)
+        wf_data: dict[str, Any] | None = None
+        if page not in waiting:
+            wf_path = workflow_path_for_page(page, root)
+            if not wf_path.is_file():
+                faults.append(
+                    f"{page}: kind has no workflow file at {wf_path.relative_to(root).as_posix()}"
+                )
+            else:
+                if wf_path not in workflow_cache:
+                    loaded_wf, _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
+                    workflow_cache[wf_path] = loaded_wf
+                wf_data = workflow_cache[wf_path]
+
+        if rec is not None:
+            rec_fp = normalize_fingerprint(rec.get("fingerprint"))
+            if current_fp is not None and rec_fp != current_fp:
+                faults.append(
+                    f"{page}: learner text changed since teacher read on "
+                    f"{rec.get('date', '?')} (record={str(rec.get('fingerprint', ''))[:16]}, "
+                    f"current={current_fp[:16]}); re-run scripts/review/teacher_read.py"
+                )
+        elif page in waiting:
+            if current_fp is not None and waiting[page] != current_fp:
+                faults.append(
+                    f"{page}: learner text changed on a pre-check public page "
+                    f"(baseline={waiting[page][:16]}, current={current_fp[:16]}); "
+                    "run scripts/review/teacher_read.py and record a teacher reading"
+                )
+        else:
+            faults.append(
+                f"{page}: public page has no teacher-read record in plans/teacher-reads/{page}.json"
+            )
+
+        # Owner-read gate: any non-waiting page whose workflow requires owner_read needs its
+        # own owner_read record bound to the exact current fingerprint (agent verdicts rejected).
+        owner_rec = owner_reads.get(page)
+        if page not in waiting and _workflow_requires_owner_read(wf_data):
+            if owner_rec is None:
+                faults.append(
+                    f"{page}: missing owner_read record at "
+                    f"plans/teacher-reads/{OWNER_READS_SUBDIR}/{page}.json"
+                )
+            elif current_fp is not None and normalize_fingerprint(owner_rec.get("fingerprint")) != current_fp:
+                faults.append(
+                    f"{page}: learner text changed since owner_read on "
+                    f"{owner_rec.get('recorded_at', '?')}; owner approval must be refreshed"
+                )
+
+        # New or edited A1 lessons (not waiting unchanged in before-check.json) must pass the
+        # deterministic A1 automatic checks and have a receipt.json with the new sound section.
+        a1_receipt_data: dict[str, Any] | None = None
+        a1_match = re.fullmatch(r"a1/lesson-(\d+)", page)
+        if a1_match and page not in waiting:
+            lesson_num = int(a1_match.group(1))
+            nn = a1_match.group(1)
+            if not no_dist:
+                html_path = built_html_path(page, resolved_dist)
+                if html_path.is_file():
+                    faults.extend(check_a1_lesson_html(html_path, lesson_num, root=root))
+            receipt_file = root / A1_COURSE_DIR_REL / "lessons" / f"lesson-{nn}" / "receipt.json"
+            if not receipt_file.is_file():
+                faults.append(
+                    f"{page}: missing sound/check receipt at {receipt_file.relative_to(root).as_posix()}"
+                )
+            else:
+                rdata, rerr = _load_json_dict(receipt_file, str(receipt_file.relative_to(root)))
+                if rerr:
+                    faults.append(rerr)
+                elif rdata is not None:
+                    a1_receipt_data = rdata
+                    faults.extend(validate_a1_sound_section(rdata, label=page, require_new_format=True))
+
+        # Step-ordering check: a step done before an earlier needed step does not count.
+        if page not in waiting and wf_data is not None:
+            step_ts: dict[str, str] = {}
+            if isinstance(a1_receipt_data, dict):
+                sound_ts = a1_receipt_data.get("sound_recorded_at") or a1_receipt_data.get("recorded_at")
+                if isinstance(sound_ts, str):
+                    step_ts["sound"] = sound_ts
+            if isinstance(rec, dict):
+                raw_sts = rec.get("step_timestamps")
+                if isinstance(raw_sts, dict):
+                    for k, v in raw_sts.items():
+                        if isinstance(k, str) and isinstance(v, str):
+                            step_ts[k] = v
+                rec_ts = rec.get("recorded_at")
+                if isinstance(rec_ts, str):
+                    step_ts.setdefault("teacher_read", rec_ts)
+                    step_ts.setdefault("teacher_repairs", rec_ts)
+                    step_ts.setdefault("teacher_reread", rec_ts)
+            if isinstance(owner_rec, dict):
+                owner_ts = owner_rec.get("recorded_at")
+                if isinstance(owner_ts, str):
+                    step_ts["owner_read"] = owner_ts
+            if step_ts:
+                faults.extend(validate_step_order(wf_data, step_ts, page=page))
+
+    return faults, len(pages)
+
+
+# ---------------------------------------------------------------- CLI
+
+
+def _parse_must_arg(raw: str) -> dict[str, Any]:
+    parts = raw.split("|")
+    if len(parts) not in (3, 4):
+        raise argparse.ArgumentTypeError(
+            f"--must must be PLACE|ISSUE|STATUS or PLACE|ISSUE|declined|PROOF, got {raw!r}"
+        )
+    entry: dict[str, Any] = {
+        "place": parts[0].strip(),
+        "issue": parts[1].strip(),
+        "status": parts[2].strip(),
+    }
+    if len(parts) == 4 and parts[3].strip():
+        entry["proof"] = parts[3].strip()
+    return entry
+
+
+def _resolve_path_or_env(explicit: Path | None, env_name: str, label: str) -> Path:
+    if explicit is not None:
+        return explicit
+    val = os.environ.get(env_name, "").strip()
+    if val:
+        return Path(val)
+    raise ValueError(f"Missing {label}: pass the flag or set {env_name}")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="python -m scripts.review.teacher_read",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Examples:\n"
+            "  .venv/bin/python -m scripts.review.teacher_read check\n"
+            "  .venv/bin/python -m scripts.review.teacher_read check --no-dist\n"
+            "  .venv/bin/python -m scripts.review.teacher_read check-a1 1\n"
+            "  .venv/bin/python -m scripts.review.teacher_read check-conditions --issue-json issue.json --pr-json pr.json\n"
+            "  .venv/bin/python -m scripts.review.teacher_read prepare a1/lesson-01 --out-dir \"$TMPDIR/read\" --tutor PATH\n"
+            "  .venv/bin/python -m scripts.review.teacher_read start a1/lesson-01 --out-dir \"$TMPDIR/read\" --tutor PATH --starter PATH\n"
+            "  .venv/bin/python -m scripts.review.teacher_read record a1/lesson-01 --model gemini-4-neon-high --tutor PATH --could 2\n"
+            "Outputs: check/check-a1/check-conditions print one fault per line; prepare/fingerprint print JSON.\n"
+            "Exit codes: 0 success / no faults, 1 check fault, 2 wrong usage or missing input/build, 3 held by route.py.\n"
+            "Related: plans/workflow/a1.json, plans/teacher-reads/, plans/a1-course/README.md, issue #14150"
+        ),
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_check = sub.add_parser("check", help="Check all public learner pages, workflows and teacher-read records (CI gate).")
+    p_check.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
+    p_check.add_argument(
+        "--no-dist",
+        action="store_true",
+        help="Skip dist HTML discovery when site/dist is not built; still checks workflows, records, bio/hist and shrink-only list.",
+    )
+    p_check.add_argument(
+        "--base-ref",
+        default="origin/main",
+        help="Git ref for shrink-only and workflow step-removal checks (default: origin/main).",
+    )
+    p_check.add_argument(
+        "--no-base-compare",
+        action="store_true",
+        help="Skip git base comparison (for isolated fixtures without git history).",
+    )
+    p_check.add_argument("--issue-json", type=Path, default=None, help="Optional JSON dump of linked issue to check for open conditions.")
+    p_check.add_argument("--pr-json", type=Path, default=None, help="Optional JSON dump of PR to check for open review points.")
+
+    p_a1 = sub.add_parser("check-a1", help="Run the four deterministic A1 lesson checks on built HTML.")
+    p_a1.add_argument("lesson", type=int, help="A1 lesson number (e.g. 1)")
+    p_a1.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
+    p_a1.add_argument("--allow-preview", action="store_true", help="Allow preview HTML for an unpublished lesson.")
+
+    p_cond = sub.add_parser("check-conditions", help="Check ticket/PR JSON and optional A1 receipt for open conditions or review points.")
+    p_cond.add_argument("--issue-json", type=Path, default=None, help="JSON file from `gh issue view --json title,body,comments`")
+    p_cond.add_argument("--pr-json", type=Path, default=None, help="JSON file from `gh pr view --json title,body,reviews,comments,reviewThreads`")
+    p_cond.add_argument("--receipt", type=Path, default=None, help="Optional A1 lesson receipt.json to check for unlistened sound doubts.")
+    p_cond.add_argument("--label", default="publication", help="Label printed in fault lines.")
+
+    p_fp = sub.add_parser("fingerprint", help="Print the learner text fingerprint for one or all public pages.")
+    p_fp.add_argument("page", nargs="*", help="Page names (e.g. a1/lesson-01, a1/index, bio/danylo-romanovych)")
+    p_fp.add_argument("--all-public", action="store_true", help="Fingerprint every currently public learner page.")
+    p_fp.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
+    p_fp.add_argument("--allow-preview", action="store_true", help="Allow preview HTML for unpublished A1 lessons.")
+    p_fp.add_argument("--json", action="store_true", help="Output as a JSON mapping.")
+
+    for cmd_name, cmd_help in (
+        ("prepare", "Build tutor.md, page.txt, plan.md, tiled page-*.png and brief.md for a page."),
+        ("start", "Prepare the reading packet and launch it via start-task.py (--family gemini --review)."),
+    ):
+        p_run = sub.add_parser(cmd_name, help=cmd_help)
+        p_run.add_argument("page", help="Canonical page name (e.g. a1/lesson-01, bio/<slug>, hist/<slug>)")
+        p_run.add_argument("--out-dir", type=Path, required=True, help="Directory for prepared input files and brief.md")
+        p_run.add_argument("--task", default=None, help="Explicit task ID (default: derived from page name)")
+        p_run.add_argument("--tutor", type=Path, default=None, help=f"Path to tutor text (or set {TUTOR_ENV})")
+        p_run.add_argument("--plan", type=Path, default=None, help="Optional explicit plan.md file instead of auto-built plan packet")
+        p_run.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
+        p_run.add_argument("--allow-preview", action="store_true", help="Allow preview HTML for unpublished A1 lessons.")
+        p_run.add_argument("--skip-screenshot", action="store_true", help=argparse.SUPPRESS)
+        if cmd_name == "prepare":
+            p_run.add_argument(
+                "--parts",
+                action="store_true",
+                help="Build one focused brief per section group (plus brief-whole.md), each with full page.txt and plan.md.",
+            )
+            p_run.add_argument(
+                "--max-parts",
+                type=int,
+                default=4,
+                help="Maximum section groups when --parts is set (default: 4).",
+            )
+        if cmd_name == "start":
+            p_run.add_argument(
+                "--starter",
+                type=Path,
+                default=None,
+                help=f"Path to start-task.py (or set {STARTER_ENV})",
+            )
+            p_run.add_argument("--order", action="store_true", help="Pass --order to start-task.py (owner-ordered run).")
+            p_run.add_argument("--dry-run", action="store_true", help="Pass --dry-run to start-task.py.")
+
+    p_rec = sub.add_parser("record", help="Write a settled teacher-read record under plans/teacher-reads/.")
+    p_rec.add_argument("page", help="Canonical page name")
+    p_rec.add_argument("--model", required=True, help="Teacher model name (e.g. gemini-4-neon-high)")
+    p_rec.add_argument("--tutor", type=Path, default=None, help=f"Path to tutor text to hash (or use --tutor-sha256 / {TUTOR_ENV})")
+    p_rec.add_argument("--tutor-sha256", default=None, help="Explicit 64-char SHA-256 of tutor text")
+    p_rec.add_argument("--plan", type=Path, default=None, help="Optional explicit plan.md to hash (default: auto-built plan packet)")
+    p_rec.add_argument("--plan-sha256", default=None, help="Explicit 64-char SHA-256 of plan packet")
+    p_rec.add_argument(
+        "--date",
+        default=dt.datetime.now(dt.UTC).date().isoformat(),
+        help="Reading date YYYY-MM-DD (default: today UTC)",
+    )
+    p_rec.add_argument("--could", type=int, default=0, help="Count of COULD (taste) items")
+    p_rec.add_argument("--about-plan", action="append", default=[], help="Plan doubt to forward to coordinator (repeatable)")
+    p_rec.add_argument("--must-file", type=Path, default=None, help="JSON file holding the list of MUST objects")
+    p_rec.add_argument(
+        "--must",
+        action="append",
+        default=[],
+        type=_parse_must_arg,
+        help="Add one MUST item as PLACE|ISSUE|STATUS[|PROOF]; repeatable",
+    )
+    p_rec.add_argument(
+        "--recorded-at",
+        default=None,
+        help="Optional ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ) for step-ordering verification.",
+    )
+    p_rec.add_argument(
+        "--step-ts",
+        action="append",
+        default=[],
+        help="Optional STEP_ID=YYYY-MM-DDTHH:MM:SSZ step timestamp (repeatable).",
+    )
+    p_rec.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
+    p_rec.add_argument("--allow-preview", action="store_true", help="Allow preview HTML for unpublished A1 lessons.")
+    p_rec.add_argument(
+        "--keep-waiting",
+        action="store_true",
+        help="Do not automatically remove this page from before-check.json.",
+    )
+
+    p_own = sub.add_parser(
+        "record-owner",
+        help="Write an owner_read approval record under plans/teacher-reads/owner-reads/ (rejects agent identities).",
+    )
+    p_own.add_argument("page", help="Canonical page name (e.g. a1/lesson-01)")
+    p_own.add_argument("--approved-by", required=True, help="Human owner identity (agents/bots are refused)")
+    p_own.add_argument(
+        "--recorded-at",
+        default=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        help="ISO-8601 UTC timestamp YYYY-MM-DDTHH:MM:SSZ (default: now UTC)",
+    )
+    p_own.add_argument("--source", required=True, help="URL or #NNN link to the owner's explicit approval")
+    p_own.add_argument("--note", default=None, help="Optional short note")
+    p_own.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
+    p_own.add_argument("--allow-preview", action="store_true", help="Allow preview HTML for unpublished A1 lessons.")
+    return parser
+
+
+def _load_cli_json_object(path: Path | None, flag: str) -> dict[str, Any] | None:
+    if path is None:
+        return None
+    parsed = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(parsed, dict):
+        raise ValueError(f"{flag} must contain a JSON object")
+    return parsed
+
+
+def _parse_step_ts_args(raw_items: list[str]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for item in raw_items:
+        if "=" not in item:
+            raise ValueError(f"--step-ts must be STEP_ID=UTC_TIMESTAMP, got {item!r}")
+        sid, ts = item.split("=", 1)
+        result[sid.strip()] = ts.strip()
+    return result
+
+
+def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        if args.command == "check":
+            resolved_dist = args.dist if args.dist is not None else root / "site/dist"
+            if not args.no_dist and not (resolved_dist / "index.html").is_file():
+                print(
+                    f"teacher_read: no built site in {resolved_dist}; run `npm --prefix site run build:shell` or pass --no-dist",
+                    file=sys.stderr,
+                )
+                return 2
+            issue_data = _load_cli_json_object(args.issue_json, "--issue-json")
+            pr_data = _load_cli_json_object(args.pr_json, "--pr-json")
+            base_ref = None if args.no_base_compare else args.base_ref
+            faults, count = check_all(
+                root=root,
+                dist=resolved_dist,
+                no_dist=args.no_dist,
+                base_ref=base_ref,
+                issue_data=issue_data,
+                pr_data=pr_data,
+            )
+            for fault in faults:
+                print(fault)
+            print(f"{len(faults)} fault(s) across {count} public page(s)")
+            return 1 if faults else 0
+
+        if args.command == "check-a1":
+            resolved_dist = args.dist if args.dist is not None else root / "site/dist"
+            page = f"a1/lesson-{args.lesson:02d}"
+            html_path = built_html_path(page, resolved_dist, allow_preview=args.allow_preview)
+            if not html_path.is_file():
+                raise FileNotFoundError(f"Built HTML not found for {page}: {html_path}")
+            faults = check_a1_lesson_html(html_path, args.lesson, root=root)
+            for fault in faults:
+                print(fault)
+            print(f"{len(faults)} fault(s) in {page}")
+            return 1 if faults else 0
+
+        if args.command == "check-conditions":
+            issue_data = _load_cli_json_object(args.issue_json, "--issue-json")
+            pr_data = _load_cli_json_object(args.pr_json, "--pr-json")
+            receipt = _load_cli_json_object(args.receipt, "--receipt")
+            faults = check_open_conditions(
+                issue_data=issue_data, pr_data=pr_data, a1_receipt=receipt, label=args.label
+            )
+            for fault in faults:
+                print(fault)
+            print(f"{len(faults)} open condition(s)")
+            return 1 if faults else 0
+
+        if args.command == "fingerprint":
+            resolved_dist = args.dist if args.dist is not None else root / "site/dist"
+            targets = public_pages(root, dist=resolved_dist) if args.all_public else list(args.page)
+            if not targets:
+                print("teacher_read: name at least one page or pass --all-public", file=sys.stderr)
+                return 2
+            result = {
+                page: extract_page_content(
+                    page, root=root, dist=resolved_dist, allow_preview=args.allow_preview
+                ).fingerprint
+                for page in targets
+            }
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                for page, fp in result.items():
+                    print(f"{page} {fp}")
+            return 0
+
+        if args.command == "prepare":
+            tutor = _resolve_path_or_env(args.tutor, TUTOR_ENV, "--tutor")
+            if args.parts:
+                manifest = prepare_section_readings(
+                    args.page,
+                    out_dir=args.out_dir,
+                    tutor_path=tutor,
+                    task_id=args.task,
+                    plan_path=args.plan,
+                    max_parts=args.max_parts,
+                    root=root,
+                    dist=args.dist,
+                    allow_preview=args.allow_preview,
+                    skip_screenshot=args.skip_screenshot,
+                )
+            else:
+                manifest = prepare_reading(
+                    args.page,
+                    out_dir=args.out_dir,
+                    tutor_path=tutor,
+                    task_id=args.task,
+                    plan_path=args.plan,
+                    root=root,
+                    dist=args.dist,
+                    allow_preview=args.allow_preview,
+                    skip_screenshot=args.skip_screenshot,
+                )
+            print(json.dumps(manifest, ensure_ascii=False, indent=2))
+            return 0
+
+        if args.command == "start":
+            tutor = _resolve_path_or_env(args.tutor, TUTOR_ENV, "--tutor")
+            starter = _resolve_path_or_env(args.starter, STARTER_ENV, "--starter")
+            code, manifest = start_reading(
+                args.page,
+                out_dir=args.out_dir,
+                tutor_path=tutor,
+                starter_path=starter,
+                task_id=args.task,
+                plan_path=args.plan,
+                root=root,
+                dist=args.dist,
+                allow_preview=args.allow_preview,
+                dry_run=args.dry_run,
+                order=args.order,
+                skip_screenshot=args.skip_screenshot,
+            )
+            print(json.dumps(manifest, ensure_ascii=False, indent=2))
+            return code
+
+        if args.command == "record":
+            if args.tutor_sha256:
+                tutor_sha = args.tutor_sha256
+            else:
+                tutor = _resolve_path_or_env(args.tutor, TUTOR_ENV, "--tutor or --tutor-sha256")
+                tutor_sha = sha256_file(tutor)
+            plan_sha = (
+                args.plan_sha256
+                if args.plan_sha256
+                else (sha256_file(args.plan) if args.plan else None)
+            )
+            must_items: list[dict[str, Any]] = []
+            if args.must_file is not None:
+                loaded = json.loads(args.must_file.read_text(encoding="utf-8"))
+                if not isinstance(loaded, list):
+                    raise ValueError("--must-file must contain a JSON list")
+                must_items.extend(loaded)
+            must_items.extend(args.must)
+            step_ts = _parse_step_ts_args(args.step_ts) if args.step_ts else None
+            dest, faults = record_reading(
+                args.page,
+                model=args.model,
+                tutor_sha256=tutor_sha,
+                plan_sha256=plan_sha,
+                date_str=args.date,
+                could_count=args.could,
+                about_plan=args.about_plan,
+                must=must_items,
+                recorded_at=args.recorded_at,
+                step_timestamps=step_ts,
+                root=root,
+                dist=args.dist,
+                allow_preview=args.allow_preview,
+                drop_waiting=not args.keep_waiting,
+            )
+            for fault in faults:
+                print(fault)
+            print(f"wrote {dest.relative_to(root)} ({len(faults)} fault(s))")
+            return 1 if faults else 0
+
+        if args.command == "record-owner":
+            dest, faults = record_owner_read(
+                args.page,
+                approved_by=args.approved_by,
+                recorded_at=args.recorded_at,
+                source=args.source,
+                note=args.note,
+                root=root,
+                dist=args.dist,
+                allow_preview=args.allow_preview,
+            )
+            for fault in faults:
+                print(fault)
+            print(f"wrote {dest.relative_to(root)} ({len(faults)} fault(s))")
+            return 1 if faults else 0
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        print(f"teacher_read: {exc}", file=sys.stderr)
+        return 2
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

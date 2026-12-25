@@ -69,26 +69,35 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 
 - **The reader is a grown-up.** The text uses the normal term and explains it once in a plain sentence: a syllable is a
   *syllable*, with `склад` beside it, never a "beat". No nursery words, no pet names for letters, no cheering.
-- **Handwriting is taught before it is practised.** The block `guide` stands directly before a handwriting practice, after
-  one short paragraph. For each letter it shows where the pen starts, the order and direction of the strokes, the height
-  against the lines, the join with the next letter and one usual mistake beside the right form. Two or three joined words
-  follow. The practice and the teaching part link to each other (`guided: true`).
+- **Handwriting and italics are taught from Lesson 1, never optional.** Every A1 lesson that brings new letters teaches
+  their handwriting and shows them in italics, because printed italics have the shapes of handwriting (`т`, `и`, `п`, `д`,
+  `г`) and learners who never wrote by hand struggle to read them (Anna Ohoiko teaches handwriting from the start too).
+  The block `guide` stands directly before a handwriting practice, after one short paragraph. For each letter it shows
+  where the pen starts, the order and direction of the strokes, the height against the lines, the join with the next
+  letter and one usual mistake beside the right form. Two or three joined words follow. The practice and the teaching
+  part link to each other (`guided: true`).
 - **A letter is taught in the form of the Ukrainian school.** Compare it with a Ukrainian copybook, name the copybook in the
   plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
   the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
 
 ## How a lesson is made
 
+The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
+its record stops the next one, and a step can only be removed with a link to the owner's decision.
+
 | Step | Who |
 | --- | --- |
-| 1. Write the text and build the page, hidden, with the exercise types the site already has | Claude Opus 5.6 |
-| 2. Run the check below and repair what it finds | the writer |
-| 3. Edit the English | Astra |
-| 4. Read the page as a teacher and check the Ukrainian | Gemini Neon, then Sol |
-| 5. Review the finished page once more, as described below | Gemini Neon, or another who did not make it |
-| 6. Read the page: lessons 1 to 4, the first lesson after each change in the share of Ukrainian (27, 56, 84 and 108, where units 4, 7, 10 and 13 start), and each lesson with a question for the operator | the operator |
-| 7. Freeze the lesson and publish it | after the operator's yes; the lessons not named in step 6 after the final review |
-| 8. Look at the public page once | Gemini Neon |
+| 1. Plan of the lesson (what was taught before, what this lesson teaches, what comes later, and standing owner decisions) | course planner |
+| 2. Write the text and build the page, hidden, with the exercise types the site already has | Claude Opus 5.6 |
+| 3. Run the automatic checks below (`scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`: text, exercises, every shown letter with an example word, exercise letters already taught, handwriting and italics for new letters, one English meaning per word, Ukrainian receipts and links) and repair what they find | the writer |
+| 4. Sound: Anna Ohoiko's free recordings first, then Wikimedia Commons, then the Eneida recipe, and the sound check (a model given only a transcript never counts as a listener) | sound worker |
+| 5. Teacher reading of the finished page (text and tiled phone pictures) with the Ukrainian tutor text, the lesson plan, prior/next lessons and standing owner decisions (`scripts/review/teacher_read.py`; does not judge recordings; doubts about the plan are reported apart) | Gemini Neon |
+| 6. Check every point from the teacher reading: repair confirmed ones or decline with proof (no silent drops; record in `plans/teacher-reads/`) | page worker |
+| 7. Second teacher reading of what changed, repeated until nothing wrong is left | Gemini Neon |
+| 8. Independent review of record on the last head (explicitly asks whether a beginner is misled, not only about forms and keys; no open review points or ticket conditions) | Sol, or another eligible seat outside the writer's family |
+| 9. Read the page: lessons 1 to 4, the first lesson after each change in the share of Ukrainian (27, 56, 84 and 108, where units 4, 7, 10 and 13 start), and each lesson with a question for the operator | the operator |
+| 10. Freeze the lesson and publish it (CI refuses publication or a changed learner text without a settled record in `plans/teacher-reads/` and zero open conditions) | after the operator's yes; the lessons not named in step 9 after the review of record |
+| 11. Look at the public page once | Gemini Neon |
 
 **The final review** comes after all repairs. The reviewer goes through the built page like a learner, at 390 and 1440 px:
 reads all of it, does every exercise once right and once wrong, plays every sound and looks at every picture. A reviewer
