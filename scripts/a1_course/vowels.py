@@ -28,6 +28,8 @@ VOWELS = "аеиіоуяюєї"
 RATE = 16_000
 # Letters only, without a language model; Apache 2.0, trained on Common Voice. It runs without a graphics card.
 MODEL, REVISION = "Yehor/w2v-xls-r-uk", "e3ced4def0d70be3aab0f2db598a59961fe9ab3b"
+# The same kind of model, which also writes “+” before the stressed vowel; Apache 2.0.
+STRESS_MODEL, STRESS_REVISION = "mouseyy/uk_wav2vec2_with_stress_mark", "f3cb18b03acfeb9f8311961cd9f4af329d996158"
 QUIET = 0.2  # seconds of silence put around the recording
 STEP = 0.02  # seconds from one answer of the model to the next
 
@@ -40,6 +42,7 @@ SOFT = "дтзсцлн"  # a “ь” makes another sound of these: “рис”
 # The limits were set on recordings with known words; the numbers are in `plans/a1-course/README.md`.
 WRONG, UNSURE = 4.0, 0.0  # another spelling explains the recording exp(4) times better
 OTHER_WORD, ODD = 3.0, 0.7  # the same for quite another word, for each letter
+OTHER_STRESS = 2.0  # the same for the word with its stress on another vowel; never sure enough to stop a lesson
 SAME, CLOSE = 0.6, 1.0  # Bark: “и” within the speaker's own “і”, and so near that a learner may take it for “і”
 # The middle of the stressed “і” of the people whose recordings the course uses: 28, 44 and 8 words.
 VOICES = {"halia": (3.02, 15.02), "anna": (3.36, 14.64), "zhenia": (2.64, 13.26)}
@@ -217,8 +220,27 @@ def hear(answers: Any, samples: Any, text: str, vocabulary: dict[str, int], blan
     }
 
 
+def hear_stress(answers: Any, text: str, vocabulary: dict[str, int], blank: int) -> list[list[float]]:
+    """For each word of two syllables or more: where its stress is, the likeliest other place for it, and by how much
+    that explains the recording better. ``answers`` come from the model that writes “+” before the stressed vowel."""
+    whole, strong, found, start = letters(text), stressed(text), [], 0
+
+    def fit(places: set[int]) -> float:
+        spelling = "".join("+" * (i in places) + ("|" if letter == " " else letter) for i, letter in enumerate(whole))
+        return _score(answers, [vocabulary[sign] for sign in spelling if sign in vocabulary], blank)
+
+    for word in whole.split():
+        vowels = {start + i for i, letter in enumerate(word) if letter in VOWELS}
+        start += len(word) + 1
+        own = vowels & strong
+        if len(vowels) > 1 and len(own) == 1:
+            by, other = max((fit(strong - own | {place}), place) for place in vowels - own)
+            found.append([*own, other, round(by - fit(strong), 1)])
+    return found
+
+
 def hear_all(recordings: Iterable[tuple[Path, str]]) -> Iterator[dict[str, Any]]:
-    """Facts for each recording with its text. Runs on the processor; about a second for a word."""
+    """Facts for each recording with its text. Runs on the processor; about two seconds for a word."""
     import numpy
     import torch
     from av import FFmpegError
@@ -227,9 +249,10 @@ def hear_all(recordings: Iterable[tuple[Path, str]]) -> Iterator[dict[str, Any]]
     from transformers import Wav2Vec2ForCTC
 
     torch.set_num_threads(min(4, torch.get_num_threads()))  # the machine has other work
-    model = Wav2Vec2ForCTC.from_pretrained(MODEL, revision=REVISION).eval()
-    vocabulary = json.loads(Path(hf_hub_download(MODEL, "vocab.json", revision=REVISION)).read_text(encoding="utf-8"))
-    blank = vocabulary["[PAD]"]
+    models = []
+    for name, revision in ((MODEL, REVISION), (STRESS_MODEL, STRESS_REVISION)):
+        signs = json.loads(Path(hf_hub_download(name, "vocab.json", revision=revision)).read_text(encoding="utf-8"))
+        models.append((Wav2Vec2ForCTC.from_pretrained(name, revision=revision).eval(), signs, signs["[PAD]"]))
     for path, text in recordings:
         try:
             samples = numpy.asarray(decode_audio(str(path), sampling_rate=RATE))
@@ -237,9 +260,11 @@ def hear_all(recordings: Iterable[tuple[Path, str]]) -> Iterator[dict[str, Any]]
             samples = numpy.zeros(0, numpy.float32)
         padded = numpy.pad(samples, int(QUIET * RATE))
         padded = (padded - padded.mean()) / numpy.sqrt(padded.var() + 1e-7)
-        with torch.inference_mode():
-            answers = model(torch.tensor(padded, dtype=torch.float32)[None]).logits[0].log_softmax(-1).numpy()
-        yield hear(answers, samples, text, vocabulary, blank)
+        sound = torch.tensor(padded, dtype=torch.float32)[None]
+        with torch.inference_mode():  # one model after the other
+            sounds, stress = (model(sound).logits[0].log_softmax(-1).numpy() for model, *_ in models)
+        heard = hear(sounds, samples, text, *models[0][1:])
+        yield {**heard, "stress": hear_stress(stress, text, *models[1][1:])}
 
 
 # ---------- The rules: they run on the facts, in CI too ----------
@@ -288,6 +313,10 @@ def judge(text: str, fact: dict[str, Any], centre: tuple[float, float] | None) -
             wrong.append(reason)
         elif i in strong or (distance < SAME and not beside_y):
             doubtful.append(reason)
+    for own, other, by in fact["stress"]:
+        if by > OTHER_STRESS:
+            heard, right = (f"{word[: i + 1]}{ACUTE}{word[i + 1 :]}" for i in (int(other), int(own)))
+            doubtful.append(f"the stress sounds like “{heard}”, not “{right}”")
     return wrong, doubtful
 
 
@@ -385,7 +414,8 @@ def main(argv: list[str] | None = None) -> int:
         with args.facts.open(encoding="utf-8") as lines:
             for line in lines:
                 entry = json.loads(line)
-                known[entry.pop("key")] = entry
+                if "stress" in entry:  # else it is from before the stress was heard
+                    known[entry.pop("key")] = entry
     new = {key: (path, text) for key, (path, text, *_) in zip(keys, rows, strict=True) if key not in known}
     for key, fact in zip(new, hear_all(new.values()) if new else [], strict=True):
         known[key] = fact

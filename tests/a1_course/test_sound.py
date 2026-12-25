@@ -37,7 +37,7 @@ OTHER_FILE = (
 
 def says(text: str, **change: object) -> dict[str, object]:
     """What the model finds in a recording that clearly says ``text``."""
-    return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], **change}
+    return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], "stress": [], **change}
 
 
 def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1) -> None:
@@ -300,6 +300,8 @@ def test_a_receipt_without_sounds_is_old(tmp_path: Path, folder: Path, monkeypat
     old = {key: now[address][key] for key in ("text", "sha256", "seconds", "wait", "loudness", "edge")}
     assert [fault.place for fault in sound.said_faults(page, {address: old}, {})] == ["recordings"]
     heard.clear()
+    without_stress = {key: value for key, value in now[address].items() if key != "stress"}
+    assert [fault.place for fault in sound.said_faults(page, {address: without_stress}, {})] == ["recordings"]
     renewed = sound.listen(page, tmp_path, {**now, address: old | {"listened": True}}, {})
     assert heard == ["ка́ва"]
     assert renewed == {**now, address: now[address] | {"listened": True}}

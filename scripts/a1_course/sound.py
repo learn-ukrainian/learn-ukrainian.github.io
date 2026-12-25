@@ -151,6 +151,11 @@ def _word(address: str, text: str, about: dict[str, dict[str, str]]) -> str:
     return text if vowels.sayable(text) else about.get(Path(address).stem, {}).get("uk", "")
 
 
+def _heard(fact: dict[str, Any], word: str) -> bool:
+    """Whether the receipt has the sounds and the stress of this recording for this word."""
+    return fact.get("word") == word and "stress" in fact
+
+
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -165,7 +170,7 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
         if known.get(address, {}).get("sha256") == _sha256(dist / address[1:]) and known[address]["text"] == text
     }
     word = {address: _word(address, text, about) for address, text in found.items()}
-    new = [a for a in found if a not in same or (vowels.sayable(word[a]) and known[a].get("word") != word[a])]
+    new = [a for a in found if a not in same or (vowels.sayable(word[a]) and not _heard(known[a], word[a]))]
     measured = {address: measure(dist / address[1:]) for address in new}
     spoken = [address for address in new if vowels.sayable(word[address]) and measured[address]["seconds"]]
     listened = vowels.hear_all((dist / address[1:], word[address]) for address in spoken) if spoken else []
@@ -217,7 +222,7 @@ def said_faults(page: Page, facts: dict[str, Any], about: dict[str, dict[str, st
     before this check holds no sounds, and does not count as passed. ``about`` comes from ``sources``."""
     now = {address: facts[address] for address in recordings(page) if address in facts}
     word = {address: _word(address, fact["text"], about) for address, fact in now.items()}
-    old = [a for a, fact in now.items() if vowels.sayable(word[a]) and fact["seconds"] and fact.get("word") != word[a]]
+    old = [a for a, fact in now.items() if vowels.sayable(word[a]) and fact["seconds"] and not _heard(fact, word[a])]
     wrong, doubtful = sound_verdicts(page, {a: fact for a, fact in now.items() if a not in old}, about)
     found = [*wrong, *((a, f'a person must listen, then set "listened" in the receipt: {why}') for a, why in doubtful)]
     if old:
