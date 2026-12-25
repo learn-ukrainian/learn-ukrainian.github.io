@@ -37,7 +37,7 @@ OTHER_FILE = (
 
 def says(text: str, **change: object) -> dict[str, object]:
     """What the model finds in a recording that clearly says ``text``."""
-    return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], **change}
+    return {"said": text, "instead": "", "by": -9.0, "away": 0.0, "vowels": [], "stress": [], **change}
 
 
 def tone(path: Path, wait: float = 0.05, volume: float = 0.2, end: float = 0.1) -> None:
@@ -300,6 +300,11 @@ def test_a_receipt_without_sounds_is_old(tmp_path: Path, folder: Path, monkeypat
     old = {key: now[address][key] for key in ("text", "sha256", "seconds", "wait", "loudness", "edge")}
     assert [fault.place for fault in sound.said_faults(page, {address: old}, {})] == ["recordings"]
     heard.clear()
+    without_stress = {key: value for key, value in now[address].items() if key != "stress"}
+    assert [fault.place for fault in sound.said_faults(page, {address: without_stress}, {})] == ["recordings"]
+    again = sound.listen(page, tmp_path, {**now, address: without_stress | {"listened": True}}, {})
+    assert (heard, again) == (["ка́ва"], now)  # whoever listened before did not know of the stress
+    heard.clear()
     renewed = sound.listen(page, tmp_path, {**now, address: old | {"listened": True}}, {})
     assert heard == ["ка́ва"]
     assert renewed == {**now, address: now[address] | {"listened": True}}
@@ -331,6 +336,27 @@ def test_a_new_hidden_word_needs_a_person_again(tmp_path: Path, folder: Path, mo
     unknown = sound.listen(page, tmp_path, {}, {})
     unknown[address]["listened"] = True  # when nothing said which word it is
     assert "listened" not in sound.listen(page, tmp_path, unknown, {"kava": {"uk": "ка́ва"}})[address]
+
+
+def test_a_recording_that_loses_its_word_is_doubtful(
+    tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: the lesson no longer names a hidden word, and the old facts stop the check with an error."""
+    (tmp_path / "index.html").write_text(PAGE.replace(">ка́ва</button>", ">Play</button>").format(more=""), "utf-8")
+    page, address = read_page(tmp_path / "index.html", 1), "/audio/a1/lesson-01/kava.mp3"
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    facts = sound.listen(page, tmp_path, {}, {"kava": {"uk": "ка́ва"}})
+    del facts[address]["stress"]
+    assert [fault.place for fault in sound.said_faults(page, facts, {})] == ["recordings"]
+    renewed = sound.listen(page, tmp_path, facts, {})
+    assert (address, "nothing says which words it has") in sound.sound_verdicts(page, renewed, {})[1]
+
+
+def test_the_stress_mark_is_found_wherever_it_stands(tmp_path: Path) -> None:
+    """Defect class: a word stands on the page without its mark first, so nobody checks the stress of its recording."""
+    buttons = [f'<button data-say="/kava.mp3">{text}</button>' for text in ("кава", "ка́ва", "ка́ва!", "кава")]
+    (tmp_path / "index.html").write_text(f"<main><h1>Hello!</h1>{' '.join(buttons)}</main>", encoding="utf-8")
+    assert sound.recordings(read_page(tmp_path / "index.html", 1)) == {"/kava.mp3": "ка́ва"}
 
 
 def test_two_words_hidden_on_the_page_must_be_told_apart(tmp_path: Path) -> None:

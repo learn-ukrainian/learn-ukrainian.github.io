@@ -128,9 +128,10 @@ CI has no dictionaries. So the writer runs the check with `--receipts`: it asks 
 writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on
 the page changes, the receipt is old and the check fails until it is renewed.
 
-With `--receipts` a free model that knows letters and no words also listens once to each new recording, on this machine;
-lesson 1 takes about a minute and a half. It compares the recording with the word and with every spelling that is one
-sound away. For и and і the vowel is also measured, and compared with the і of the same speaker. There are two results:
+With `--receipts` two free models also listen once to each new recording, on this machine; lesson 1 takes about a
+minute and a half. The first knows letters and no words. It compares the recording with the word and with every spelling
+that is one sound away. For и and і the vowel is also measured, and compared with the і of the same speaker. There are
+two results:
 
 - **Wrong** stops the lesson: the fault names the file, the word and what was heard. Take another recording.
 - **Doubtful** stops it until a person has listened; `--page doubts.html` writes a page that plays each one. After
@@ -152,7 +153,13 @@ How far to trust it (25 December 2026, `scripts/a1_course/vowels.py`):
 
 Before that, with 589 recordings it was set on, it stopped 21: «Київ» without its end, and 20 of Halia Raptova, whose
 stressed и is mostly nearly her і. It stopped none of the 350 of Anna Ohoiko. So take a word with и from Anna.
-It does not hear a wrong stress, an unnatural tune or a strange voice.
+It does not hear an unnatural tune or a strange voice.
+
+The second model hears the stress. A stress on another syllable is only ever doubtful, because the model also knows many
+words: of 322 single words by Anna Ohoiko and on Commons with the right stress, it doubts 16, such as «таксі́» and
+«дя́кувати». Of 26 wrong stresses that were put on recordings it had not met, it found 25. That it listens and does not
+only guess was tried with 60 pairs of syllables that make no word: the same letters, once with the first and once with
+the second stressed. Its answer moved the right way in 58 pairs. It hears a stress only where the page marks one.
 
 For any other list of recordings: `.venv/bin/python -m scripts.a1_course.vowels list.tsv --page doubts.html`.
 

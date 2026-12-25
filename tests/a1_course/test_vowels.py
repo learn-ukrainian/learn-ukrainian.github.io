@@ -15,6 +15,7 @@ from scripts.a1_course import vowels
 from scripts.a1_course.vowels import (
     centres,
     hear,
+    hear_stress,
     judge,
     judge_pair,
     letters,
@@ -26,7 +27,8 @@ from scripts.a1_course.vowels import (
 
 BLANK = 0
 VOCABULARY = {"[PAD]": BLANK, "|": 1} | {letter: n for n, letter in enumerate("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'-", 2)}
-VOCABULARY["[UNK]"] = len(VOCABULARY)
+VOCABULARY |= {"[UNK]": len(VOCABULARY), "+": len(VOCABULARY) + 1}  # “+” stands before the stressed vowel
+STRESS_SIGNS = {{"'": "’"}.get(sign, sign): number for sign, number in VOCABULARY.items() if sign != "-"}
 HALIA, ANNA = vowels.VOICES["halia"], vowels.VOICES["anna"]
 
 
@@ -50,7 +52,7 @@ def answers(said: str, unsure: dict[int, tuple[str, float]] | None = None) -> An
 
 def fact(said: str, text: str, /, **change: Any) -> dict[str, Any]:
     """The facts about a recording that says ``said`` and is given for ``text``; its sound is silence."""
-    return hear(answers(said), numpy.zeros(16000), text, VOCABULARY, BLANK) | change
+    return hear(answers(said), numpy.zeros(16000), text, VOCABULARY, BLANK) | {"stress": []} | change
 
 
 def vowel(first: float, second: float, seconds: float = 0.4) -> Any:
@@ -101,7 +103,7 @@ def test_another_word_is_wrong_even_when_it_is_also_near() -> None:
 def test_a_recording_shorter_than_its_text_is_wrong() -> None:
     """Defect class: a cut file stops the whole run with an error, so nothing is known about any recording."""
     text = "Добрий день, дуже приємно познайомитись!"
-    short = hear(answers("добр"), vowel(400, 2000, 0.2), text, VOCABULARY, BLANK)
+    short = hear(answers("добр"), vowel(400, 2000, 0.2), text, VOCABULARY, BLANK) | {"stress": []}
     assert judge(text, short, None) == (["says “добр”, not “" + letters(text) + "”"], [])
 
 
@@ -118,7 +120,7 @@ def test_silence_is_wrong() -> None:
 
 def test_an_unclear_sound_goes_to_a_person() -> None:
     """Defect class: a recording between two words stops the lesson, or nobody hears of it."""
-    unclear = hear(answers("лист", {1: ("і", 0.7)}), numpy.zeros(16000), "лист", VOCABULARY, BLANK)
+    unclear = hear(answers("лист", {1: ("і", 0.7)}), numpy.zeros(16000), "лист", VOCABULARY, BLANK) | {"stress": []}
     assert judge("лист", unclear, None) == ([], ["says “ліст”, not “лист”"])
 
 
@@ -216,6 +218,29 @@ def test_a_vowel_that_cannot_be_measured_is_not_called_clear() -> None:
     assert judge_pair(one, other)[1] == ["“дім” and “дим” must be told apart by ear, but a vowel could not be measured"]
 
 
+@pytest.mark.parametrize(
+    ("said", "text", "heard"),
+    [
+        ("з+амок", "замо́к", ["the stress sounds like “за́мок”, not “замо́к”"]),
+        ("зам+ок", "замо́к", []),
+        ("тв+ій зам+ок", "твій за́мок", ["the stress sounds like “твій замо́к”, not “твій за́мок”"]),
+        ("б+удьяк+ий", "будь-яки́й", []),  # the model writes no hyphen
+        ("к+іт", "кіт", []),
+        ("з+амок", "замок", []),  # the lesson does not say where the stress is
+    ],
+)
+def test_a_wrong_stress_goes_to_a_person(said: str, text: str, heard: list[str]) -> None:
+    """Defect class: a recording stresses another syllable and nobody hears of it, or a good one is doubted."""
+    stress = hear_stress(answers(said), text, STRESS_SIGNS, BLANK)
+    assert judge(text, fact(letters(text), text, stress=stress), None) == ([], heard)
+
+
+def test_the_stress_model_has_its_own_apostrophe() -> None:
+    """Defect class: the apostrophe is left out, so its sound counts as a stress mark and a good «де́в'ять» is doubted."""
+    unclear = answers("д+ев'ять", {1: ("[PAD]", 0.7), 4: ("+", 0.4)})
+    assert hear_stress(unclear, "де́в'ять", STRESS_SIGNS, BLANK)[0][2] < 0
+
+
 def test_a_plain_list_names_the_recording_to_use(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -253,9 +278,15 @@ def test_a_plain_list_names_the_recording_to_use(
     facts = (tmp_path / "f.jsonl").read_text(encoding="utf-8").splitlines()
     assert len([json.loads(line) for line in facts]) == 5
     (tmp_path / "b.mp3").write_bytes(b"a new file")
+    with (tmp_path / "f.jsonl").open("w", encoding="utf-8") as file:  # the first was heard before the stress was
+        for line in facts:
+            entry = json.loads(line)
+            if entry["said"] == "кіт":
+                del entry["stress"]
+            file.write(json.dumps(entry) + "\n")
     asked.clear()
     main(options)
-    assert asked == ["b.mp3"]
+    assert asked == ["a.mp3", "b.mp3"]
 
 
 def test_a_list_with_a_missing_file_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
