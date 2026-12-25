@@ -86,6 +86,9 @@ def test_scoring_finds_missing_doubled_swapped_and_empty_answers():
     sol = probe.score_request(_request("sol", 10), _sample("sol-s010-r01"))
     assert (sol["missing"], sol["doubled"], sol["swapped"], sol["empty"]) == ([], [], ["w002", "w003"], ["w009"])
     assert set(sol["answers"]) == {f"w{n:03d}" for n in range(1, 11)} - {"w002", "w003", "w009"}
+    table_row = probe.score_request(_request("sol", 10), "| w001 | по́ле | field | area of activity | sure |")
+    assert table_row["answers"]["w001"] == {"english": "field", "alt": "area of activity"}
+    assert table_row["not_sure"] == [], "a Markdown table row keeps its sure flag"
 
 
 def test_dispatch_routes_each_model_to_its_read_only_account(tmp_path):
@@ -126,13 +129,15 @@ def test_live_run_waits_with_the_nonce_and_stores_the_sealed_reply(tmp_path):
 
     def fake(argv: list[str]) -> subprocess.CompletedProcess:
         calls.append(argv)
-        out = record if "wait" in argv else {"task_id": argv[argv.index("--task-id") + 1], "run_nonce": "n1"}
-        return subprocess.CompletedProcess(argv, 0, stdout="log line\n" + json.dumps(out), stderr="")
+        if "wait" in argv:
+            return subprocess.CompletedProcess(argv, 0, stdout=json.dumps(record), stderr="")
+        task_id = argv[argv.index("--task-id") + 1]  # the dispatcher prints the task id, then the run nonce
+        return subprocess.CompletedProcess(argv, 0, stdout=f"{task_id}\n{'a1' * 16}\n", stderr="admitted\n")
 
     request = _request("sol", 10)
     probe.run([request], tmp_path, python="py", label="t", dry_run=False, runner=fake)
     assert calls[1][1:6] == ["-I", "-m", "lu_machinery.dispatch", "wait", "eb-t-sol-s010-r01"]
-    assert calls[1][-2:] == ["--run-nonce", "n1"]
+    assert calls[1][-2:] == ["--run-nonce", "a1" * 16]
     assert "--reply" in calls[1]
     results = probe.load_results(tmp_path, [request])
     assert results[request.name]["swapped"] == ["w002", "w003"] and results[request.name]["tokens"] == 5000
@@ -145,6 +150,12 @@ def test_live_run_waits_with_the_nonce_and_stores_the_sealed_reply(tmp_path):
     neon = _request("neon", 10)
     probe.run([neon], tmp_path, python="py", label="t", dry_run=False, runner=fake)
     assert probe.load_results(tmp_path, [neon])[neon.name]["missing"] == ["w004"]
+
+    # A task that did not finish gives no reply, even when a result file is named.
+    record["status"] = "failed"
+    (tmp_path / "replies" / f"{neon.name}.txt").unlink()
+    probe.run([neon], tmp_path, python="py", label="t", dry_run=False, runner=fake)
+    assert neon.name not in probe.load_results(tmp_path, [neon])
 
 
 def test_malformed_stored_rows_are_refused_with_their_line(tmp_path):

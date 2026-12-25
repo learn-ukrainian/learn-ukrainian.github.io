@@ -32,6 +32,9 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import cast
+
+from lu_machinery.lib.readonly_sqlite import SQLiteConnection, open_readonly
 
 HERE = Path(__file__).resolve().parent
 TESTSET = HERE / "testset.jsonl"
@@ -75,7 +78,7 @@ def load_testset(path: Path = TESTSET, sha_path: Path | None = TESTSET_SHA) -> l
 def read_jsonl(path: Path, required: tuple[str, ...]) -> list[dict]:
     """Read JSON-lines objects that each carry ``required`` string fields; refuse anything else by line."""
     rows = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
         if not line.strip():
             continue
         try:
@@ -116,14 +119,14 @@ def _segments(gloss: str) -> list[str]:
     return [part.strip() for part in gloss.split(";") if part.strip()]
 
 
-def _ulif(db: sqlite3.Connection, lemma: str, homonym: int | None) -> list[sqlite3.Row]:
+def _ulif(db: SQLiteConnection, lemma: str, homonym: int | None) -> list[sqlite3.Row]:
     rows = db.execute(
         "SELECT id, homonym_index, canonical_headword, grammatical_label, sense_gloss FROM ulif_dictua_entries "
         "WHERE normalized_query = ? AND status = 'ok' ORDER BY homonym_index", (lemma,)).fetchall()
     return [r for r in rows if homonym is None or r["homonym_index"] == homonym]
 
 
-def _sum20(db: sqlite3.Connection, lemma: str) -> tuple[str, list[str]] | None:
+def _sum20(db: SQLiteConnection, lemma: str) -> tuple[str, list[str]] | None:
     row = db.execute("SELECT source_url, senses_json FROM sum20_mirror_articles WHERE lemma = ? OR headword = ? "
                      "ORDER BY id LIMIT 1", (lemma, lemma)).fetchone()
     if row is None:
@@ -135,7 +138,7 @@ def _sum20(db: sqlite3.Connection, lemma: str) -> tuple[str, list[str]] | None:
     return row["source_url"], [s for s in senses if s]
 
 
-def _vts(db: sqlite3.Connection, lemma: str) -> tuple[str, str] | None:
+def _vts(db: SQLiteConnection, lemma: str) -> tuple[str, str] | None:
     row = db.execute("SELECT source_url, text FROM slovnyk_me_entries WHERE dictionary_slug = 'vts' "
                      "AND normalized_word = ? ORDER BY id LIMIT 1", (lemma,)).fetchone()
     return None if row is None else (row["source_url"], row["text"].strip())
@@ -154,7 +157,7 @@ def _vts_sense(article: str, sense: int) -> str:
     return sentence.strip()
 
 
-def resolve_pick(db: sqlite3.Connection, pick: dict) -> dict:
+def resolve_pick(db: SQLiteConnection, pick: dict) -> dict:
     """Turn one ``picks.tsv`` line into a test row with ONE Ukrainian meaning from a named source."""
     lemma, opts = pick["lemma"], pick["opts"]
     if pick["category"] == "idiom":
@@ -200,7 +203,7 @@ def read_picks(path: Path = PICKS) -> list[dict]:
 
 
 def freeze(db_path: Path, picks_path: Path = PICKS, out: Path = TESTSET, sha_out: Path = TESTSET_SHA) -> str:
-    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    db = cast(SQLiteConnection, open_readonly(db_path))
     db.row_factory = sqlite3.Row
     rows, errors = [], []
     for pick in read_picks(picks_path):
@@ -280,7 +283,7 @@ def parse_reply(text: str) -> list[Answer]:
         match = LINE.match(line.strip().strip("`"))
         if not match:
             continue
-        fields = [f.strip() for f in match.group(2).split("|")]
+        fields = [f.strip() for f in match.group(2).rstrip().rstrip("|").split("|")]
         echo = fields[0]
         english = fields[1] if len(fields) > 1 else ""
         alt = fields[2] if len(fields) > 3 else ""
@@ -384,7 +387,7 @@ def run(requests: list[Request], out: Path, *, python: str, label: str, dry_run:
         prompt.write_text(render_prompt(request), encoding="utf-8")
         task_id = f"eb-{label}-{request.name}"
         started = runner(dispatch_argv(request, prompt, task_id, python, dry_run))
-        nonce = _json_object(started.stdout).get("run_nonce")
+        nonce = started_nonce(started.stdout, task_id)
         entry = {"request": request.name, "task_id": task_id, "returncode": started.returncode,
                  "run_nonce": nonce, "prompt_sha256": file_sha256(prompt), "dry_run": dry_run}
         with (out / "ledger.jsonl").open("a", encoding="utf-8") as handle:
@@ -405,9 +408,11 @@ def run(requests: list[Request], out: Path, *, python: str, label: str, dry_run:
         waited = runner(wait + (["--run-nonce", nonce] if nonce else []))
         record = _json_object(waited.stdout)
         text = record.pop("result", None)
-        if text is None and record.get("result_file"):
-            result_file = Path(record["result_file"])
-            text = result_file.read_text(encoding="utf-8") if result_file.is_file() else None
+        if text is None and record.get("status") == "done" and isinstance(record.get("result_file"), str):
+            try:
+                text = Path(record["result_file"]).read_text(encoding="utf-8")
+            except OSError:
+                text = None
         (out / "records" / f"{request.name}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1),
                                                               encoding="utf-8")
         if text is None:
@@ -415,6 +420,15 @@ def run(requests: list[Request], out: Path, *, python: str, label: str, dry_run:
                   f"({record.get('result_unavailable', 'unknown')})", file=sys.stderr)
             continue
         (out / "replies" / f"{request.name}.txt").write_text(text, encoding="utf-8")
+
+
+def started_nonce(stdout: str, task_id: str) -> str | None:
+    """The run nonce that ``lu_machinery.dispatch dispatch`` prints on the line after the task id."""
+    lines = [line.strip() for line in stdout.split("\n")]
+    for index, line in enumerate(lines[:-1]):
+        if line == task_id and re.fullmatch(r"[0-9a-f]{32}", lines[index + 1]):
+            return lines[index + 1]
+    return None
 
 
 def _run_bounded(argv: list[str]) -> subprocess.CompletedProcess:
