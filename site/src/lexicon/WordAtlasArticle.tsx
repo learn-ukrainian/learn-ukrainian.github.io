@@ -36,6 +36,7 @@ import ChromeText from "../lib/i18n/ChromeText";
 import { CHROME_STRINGS } from "../lib/i18n/chrome";
 import styles from "./WordAtlasArticle.module.css";
 import { isModernAtlasMeaning } from "../lib/lexicon/soviet-citation-withholding";
+import { isPublicTrack } from "../lib/public-tracks-core.mjs";
 import PronunciationPlayer from "../components/PronunciationPlayer";
 
 export interface WordAtlasArticleProps {
@@ -1482,7 +1483,12 @@ export default function WordAtlasArticle({
     ? getEffectiveHeteronymRecord(record, heteronyms[0])
     : record;
   const sharedCourseUsage = hasHeteronyms
-    ? (record.entry.course_usage ?? []).filter((usage) => usage.track !== "folk")
+    ? (record.entry.course_usage ?? [])
+        .filter((usage) => isPublicTrack(usage.track))
+        .sort((a, b) => {
+          if (a.track !== b.track) return a.track.localeCompare(b.track);
+          return a.module_num - b.module_num;
+        })
     : [];
 
   return (

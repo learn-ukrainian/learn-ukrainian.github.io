@@ -8903,17 +8903,76 @@ _STAGE_A_RARE_TAGS = frozenset({"rare", "archaic", "dated", "obsolete", "dialect
 _STAGE_A_SKIP_SENSE_TAGS = frozenset({"form-of", "alt-of", "misspelling", "soft-redirect"})
 _STAGE_A_RUSSIAN_LETTERS_RE = re.compile(r"[ыэёъЫЭЁЪ]")
 _STAGE_A_TOKEN_RE = re.compile(r"[А-Яа-яІіЇїЄєҐґ\u0301’ʼ'-]+")
+_STAGE_A_ABBREV_GLOSS_RE = re.compile(
+    r"^(?:dim|aug|pl|sg|gen|dat|acc|ins|loc|voc|perf|impf|masc|fem|neut|"
+    r"obs|arch|dial|coll|fig|lit|poet|bot|zool|anat|med|tech|chem|phys|math|"
+    r"mus|mil|eccl|hist|geog|attr|adv|adj|prep|conj|part|interj|pron|num)\.?$",
+    re.IGNORECASE,
+)
+_STAGE_A_DANGLING_ETYM_RE = re.compile(
+    r"^(?:(?:the\s+)?same\s+as\s+etymology\s+\d+\b|see\s+etymology\s+\d+\b|see\s+.+$)",
+    re.IGNORECASE,
+)
+_STAGE_A_SUM20_MARKED_RE = re.compile(
+    r"(?:^|[\s,(])(заст|діал|рідко|розм|спец|текст|нар\.-поет|вульг|зневажл|жарт)(?:\.|[\s,)]|$)",
+)
+_STAGE_A_ULIF_ITALIC_CONNECTOR_RE = re.compile(
+    r"^(?:і|й|або|чи|рідше|тж|також|перев\.|і т\.\s*ін\.|та\s+ін\.)$",
+)
 
 
 def _stage_a_clean_ulif_text(text: str) -> str:
     """Normalize repeated combining acutes and token spacing in ULIF phraseology."""
-    cleaned = re.sub(r"\u0301+", "\u0301", text)
+    cleaned = re.sub(r"\u0301+", "\u0301", text.replace("\xa0", " "))
     cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
     cleaned = re.sub(r"([(\[«“])\s+", r"\1", cleaned)
     cleaned = re.sub(r"\s+([)\]»”])", r"\1", cleaned)
     cleaned = re.sub(r"(?<=[^\W\d_])\s+-\s+(?=[^\W\d_])", "-", cleaned)
     cleaned = re.sub(r"\s+’\s+", "’", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _stage_a_clean_etymology_text(text: str) -> str:
+    """Strip Kaikki wrapper noise and reject dangling pointer-only etymologies."""
+    etym = clean_html_entities(text.strip())
+    if etym.startswith("Etymology tree\n"):
+        parts = [part.strip() for part in etym.split("\n\n") if part.strip()]
+        etym = parts[-1] if len(parts) > 1 else ""
+    etym = re.sub(
+        r"^See the etymology of the corresponding lemma form\.?\s*",
+        "",
+        etym,
+        flags=re.IGNORECASE,
+    ).strip()
+    if not etym or _STAGE_A_DANGLING_ETYM_RE.match(etym):
+        return ""
+    if not (_kaikki_etymology_text_is_usable(etym) and _kaikki_etymology_is_decolonized(etym)):
+        return ""
+    if _STAGE_A_IDEOLOGY.search(etym.lower()) or cites_soviet_dictionary_outside_context(etym):
+        return ""
+    return etym
+
+
+def _stage_a_clean_english_glosses(raw_en: Any) -> list[str]:
+    """Drop bare abbreviation labels (e.g. 'Dim') and stray sense numbers from English glosses."""
+    if not isinstance(raw_en, list):
+        return []
+    cleaned: list[str] = []
+    for item in raw_en:
+        if not isinstance(item, str):
+            continue
+        text = re.sub(r"\s+", " ", item).strip()
+        if not text:
+            continue
+        # Split inline sense numbers like "sterilizer 2. pressure bomb" if present.
+        sub_parts = re.split(r"\s+[2-9]\.\s+", text) if re.search(r"\s+[2-9]\.\s+", text) else [text]
+        for part in sub_parts:
+            part = re.sub(r"^\d+\.\s*", "", part).strip()
+            if not part or _STAGE_A_ABBREV_GLOSS_RE.match(part) or re.fullmatch(r"\d+[.)]?", part):
+                continue
+            if part not in cleaned:
+                cleaned.append(part)
+    return cleaned
 
 
 def _stage_a_kaikki_index(
@@ -8929,13 +8988,23 @@ def _stage_a_kaikki_index(
         env_path = os.environ.get("KAIKKI_UK_JSONL_PATH")
         source_path = Path(env_path) if env_path else (Path.home() / ".cache" / "learn-ukrainian-kaikki" / "kaikki-uk.jsonl")
     if not source_path.is_file():
+        print(
+            f"WARNING: Stage A Kaikki JSONL not found at {source_path}; "
+            "per-reading Kaikki English/etymology and proper-noun cross-checks are unavailable",
+            file=sys.stderr,
+        )
         return {}, set()
     lower_targets = {lemma.lower() for lemma in lemmas}
     by_lemma_pos: dict[tuple[str, str], list[dict[str, Any]]] = {}
     proper_lemmas: set[str] = set()
     with source_path.open(encoding="utf-8") as handle:
         for line in handle:
+            line = line.strip()
+            if not line:
+                continue
             obj = json.loads(line)
+            if not isinstance(obj, dict):
+                continue
             word = str(obj.get("word") or "").strip()
             if not word or word.lower() not in lower_targets:
                 continue
@@ -8955,6 +9024,7 @@ def _stage_a_kaikki_index(
             if not canons:
                 continue
             glosses: list[str] = []
+            non_rare_glosses: list[str] = []
             all_tags: list[set[str]] = []
             for sense in obj.get("senses") or []:
                 if not isinstance(sense, dict):
@@ -8962,27 +9032,135 @@ def _stage_a_kaikki_index(
                 tags = {str(t) for t in (sense.get("tags") or [])}
                 if tags & _STAGE_A_SKIP_SENSE_TAGS:
                     continue
-                sense_glosses = [str(g).strip() for g in (sense.get("glosses") or []) if str(g).strip()]
+                sense_glosses = _stage_a_clean_english_glosses(sense.get("glosses"))
                 if not sense_glosses:
                     continue
                 all_tags.append(tags)
+                is_rare_sense = bool(tags & _STAGE_A_RARE_TAGS)
                 for gloss in sense_glosses:
                     if gloss not in glosses:
                         glosses.append(gloss)
-            etym = clean_html_entities(str(obj.get("etymology_text") or "").strip())
-            if etym.startswith("Etymology tree\n"):
-                parts = [part.strip() for part in etym.split("\n\n") if part.strip()]
-                etym = parts[-1] if len(parts) > 1 else ""
-            if etym and not (_kaikki_etymology_text_is_usable(etym) and _kaikki_etymology_is_decolonized(etym)):
-                etym = ""
+                    if not is_rare_sense and gloss not in non_rare_glosses:
+                        non_rare_glosses.append(gloss)
+            etym = _stage_a_clean_etymology_text(str(obj.get("etymology_text") or ""))
             by_lemma_pos.setdefault((word, pos), []).append({
                 "canons": canons,
                 "glosses": glosses,
+                "non_rare_glosses": non_rare_glosses,
                 "non_rare_senses": sum(1 for tags in all_tags if not (tags & _STAGE_A_RARE_TAGS)),
                 "all_rare": bool(all_tags) and all(bool(tags & _STAGE_A_RARE_TAGS) for tags in all_tags),
                 "etymology": etym,
             })
     return by_lemma_pos, proper_lemmas
+
+
+def _stage_a_sum20_reading_stats(conn: SQLiteConnection, lemma: str) -> dict[str, dict[str, Any]]:
+    """Collect per-stressed-headword СУМ-20 register marker, text length, and mirror order."""
+    from scripts.wiki.sum20_official import normalize_sum20_lookup
+
+    key_lookup = normalize_sum20_lookup(lemma)
+    out: dict[str, dict[str, Any]] = {}
+    try:
+        rows = conn.execute(
+            "SELECT stressed_headword, grammar, definition_text, article_text "
+            "FROM sum20_articles WHERE normalized_lookup_key=? "
+            "AND (quarantine_reason IS NULL OR quarantine_reason='')",
+            (key_lookup,),
+        ).fetchall()
+    except sqlite3.Error:
+        rows = []
+    for hw, gram, dtxt, atxt in rows:
+        key = str(hw or "").lower().strip()
+        if not key:
+            continue
+        header = str(gram or "").lower()
+        body = str(atxt or dtxt or "")
+        first_sense = body[:140].lower()
+        mark = _STAGE_A_SUM20_MARKED_RE.search(header) or _STAGE_A_SUM20_MARKED_RE.search(first_sense.split(".")[0])
+        out[key] = {"marked": mark.group(1) if mark else None, "len": len(body), "mirror_first": False}
+    try:
+        mirror_rows = conn.execute(
+            "SELECT article_text FROM sum20_mirror_articles WHERE normalized_lookup_key=?",
+            (key_lookup,),
+        ).fetchall()
+    except sqlite3.Error:
+        mirror_rows = []
+    head_pat = re.compile(r"\b([А-ЯІЇЄҐ][А-ЯІЇЄҐ\u0301\-'’]+)(?=,|\s+\d|\s+[а-яіїєґ])")
+    lemma_l = lemma.lower()
+    for (atxt,) in mirror_rows:
+        txt = str(atxt or "")
+        hits = [
+            (m.start(), m.group(1))
+            for m in head_pat.finditer(txt)
+            if m.group(1).replace("\u0301", "").lower() == lemma_l and "\u0301" in m.group(1)
+        ]
+        for i, (pos_idx, hw) in enumerate(hits):
+            end = hits[i + 1][0] if i + 1 < len(hits) else len(txt)
+            seg = txt[pos_idx:end]
+            key = hw.lower()
+            m_end = re.search(r"\.\s+(?=[А-ЯІЇЄҐ])", seg)
+            head_snippet = (seg[:m_end.start()] if m_end else seg[:120]).lower()
+            # Also check leading register tags right after "1." (e.g. "1. заст., розм.")
+            s1_match = re.search(r"\b1\.\s+([^.]{1,50})", seg[:180])
+            s1_prefix = s1_match.group(1).lower() if s1_match else ""
+            mark = _STAGE_A_SUM20_MARKED_RE.search(head_snippet) or (
+                _STAGE_A_SUM20_MARKED_RE.match(s1_prefix.strip()) if s1_prefix else None
+            )
+            prev = out.get(key)
+            if not prev or len(seg) > prev["len"]:
+                out[key] = {
+                    "marked": mark.group(1) if mark else (prev["marked"] if prev else None),
+                    "len": len(seg),
+                    "mirror_first": (i == 0),
+                }
+            else:
+                if i == 0:
+                    prev["mirror_first"] = True
+                if not prev["marked"] and mark:
+                    prev["marked"] = mark.group(1)
+    return out
+
+
+def _stage_a_balla_cross_matches_sibling(
+    conn: SQLiteConnection,
+    glosses: list[str],
+    own_meaning: str,
+    sibling_meanings: list[str],
+) -> bool:
+    """Detect a single-word Kaikki gloss whose Balla EN->UK translation names a sibling reading."""
+    if len(glosses) != 1 or not sibling_meanings:
+        return False
+    word = glosses[0].strip().lower()
+    if not re.fullmatch(r"[a-z]{2,24}", word):
+        return False
+    try:
+        rows = conn.execute(
+            "SELECT definition FROM balla_en_uk WHERE lower(word)=? LIMIT 3",
+            (word,),
+        ).fetchall()
+    except sqlite3.Error:
+        return False
+    if not rows:
+        return False
+    balla_tokens = {
+        tok.replace("\u0301", "").lower()
+        for (defn,) in rows
+        for tok in _STAGE_A_TOKEN_RE.findall(str(defn or ""))
+        if len(tok.replace("\u0301", "")) >= 3
+    }
+    stop = {"від", "для", "про", "при", "над", "під", "без", "або", "який", "щось", "хтось"}
+    own_tokens = {
+        tok.replace("\u0301", "").lower()
+        for tok in _STAGE_A_TOKEN_RE.findall(own_meaning)
+        if len(tok.replace("\u0301", "")) >= 3 and tok.replace("\u0301", "").lower() not in stop
+    }
+    sib_tokens = {
+        tok.replace("\u0301", "").lower()
+        for sm in sibling_meanings
+        for tok in _STAGE_A_TOKEN_RE.findall(sm)
+        if len(tok.replace("\u0301", "")) >= 3 and tok.replace("\u0301", "").lower() not in stop
+    }
+    return bool(sib_tokens & balla_tokens) and not bool(own_tokens & balla_tokens)
 
 
 def _stage_a_kaikki_matches(
@@ -9002,18 +9180,41 @@ def _stage_a_kaikki_matches(
 
 def _stage_a_reading_translation(
     conn: SQLiteConnection, lemma: str, pos: str, head: str,
-    kaikki_index: dict[tuple[str, str], list[dict[str, Any]]], *, allow_dual_stress: bool = False,
+    kaikki_index: dict[tuple[str, str], list[dict[str, Any]]], *,
+    allow_dual_stress: bool = False,
+    multi_reading: bool = False,
+    sum20_stats: dict[str, dict[str, Any]] | None = None,
+    own_meaning: str = "",
+    sibling_meanings: list[str] | None = None,
+    sibling_heads: list[str] | None = None,
 ) -> dict[str, Any] | None:
     """Return stressed-headword-bound English from Kaikki/Wiktionary or dmklinger."""
     bilingual_pos = {"adj": "adjective", "adv": "adverb"}.get(pos, pos)
+    head_l = head.lower()
+    s20 = sum20_stats or {}
+    own_s20 = s20.get(head_l)
+    own_marked = own_s20["marked"] if own_s20 else None
+    is_rare_sum20 = own_marked in {"заст", "рідко", "діал"}
+
     matches = _stage_a_kaikki_matches(kaikki_index, lemma, pos, head, allow_dual_stress=allow_dual_stress)
     glosses: list[str] = []
     for rec in matches:
-        for gloss in rec["glosses"]:
+        source_glosses = rec["non_rare_glosses"] if (multi_reading and is_rare_sum20) else rec["glosses"]
+        for gloss in source_glosses:
             if gloss not in glosses:
                 glosses.append(gloss)
     if glosses:
+        if (
+            multi_reading
+            and is_rare_sum20
+            and _stage_a_balla_cross_matches_sibling(conn, glosses, own_meaning, sibling_meanings or [])
+        ):
+            return None
         return {"en": glosses[:6], "source": KAIKKI_SOURCE, "pos": bilingual_pos}
+    if multi_reading and is_rare_sum20 and matches:
+        # Kaikki attested this exact rare/dated stress homograph only with rare/dated senses;
+        # do not fall back to dmklinger (derived from Wiktionary) and re-introduce the same gloss.
+        return None
     try:
         rows = conn.execute(
             "SELECT id, translations FROM dmklinger_uk_en WHERE word=? AND pos=?",
@@ -9022,8 +9223,28 @@ def _stage_a_reading_translation(
     except sqlite3.Error:
         rows = []
     if len(rows) == 1:
-        parsed = _parse_translations(rows[0][1])[:6]
+        parsed = _stage_a_clean_english_glosses(_parse_translations(rows[0][1]))[:6]
         if parsed:
+            if multi_reading and len(parsed) > 1:
+                # Guard against dmklinger collapsing multiple stress homographs into one row.
+                try:
+                    distinct_dmk = conn.execute(
+                        "SELECT COUNT(DISTINCT word) FROM dmklinger_uk_en "
+                        "WHERE replace(lower(word), char(769), '')=? AND pos=?",
+                        (lemma.lower(), bilingual_pos),
+                    ).fetchone()[0]
+                except sqlite3.Error:
+                    distinct_dmk = 1
+                if distinct_dmk <= 1:
+                    own_len = own_s20["len"] if own_s20 else 0
+                    for sib_head in (sibling_heads or []):
+                        sib_l = sib_head.lower()
+                        if sib_l == head_l:
+                            continue
+                        sib_s20 = s20.get(sib_l)
+                        sib_has_kaikki = bool(_stage_a_kaikki_matches(kaikki_index, lemma, pos, sib_head))
+                        if sib_s20 and sib_s20["len"] > own_len and not sib_has_kaikki:
+                            return None
             return {"en": parsed, "source": _TRANSLATION_SOURCE, "pos": bilingual_pos}
     return None
 
@@ -9037,6 +9258,67 @@ def _stage_a_reading_etymology(
     if len(matches) == 1 and matches[0]["etymology"]:
         return {"text": matches[0]["etymology"], "source": KAIKKI_SOURCE}
     return None
+
+
+def _stage_a_parse_ulif_idiom_html(raw_html: str) -> tuple[str, str]:
+    """Extract the full bold idiom heading (across inline italic qualifiers) and remainder."""
+    stripped = re.sub(r"</?a\b[^>]*>", "", raw_html)
+    stripped = re.sub(r"^<p\b[^>]*>|</p>$", "", stripped.strip()).strip()
+    bold = False
+    ital = False
+    segs: list[tuple[bool, bool, str]] = []
+    for part in re.split(r"(<[^>]+>)", stripped):
+        if not part:
+            continue
+        low = part.lower()
+        if low == "<b>":
+            bold = True
+        elif low == "</b>":
+            bold = False
+        elif low == "<i>":
+            ital = True
+        elif low == "</i>":
+            ital = False
+        elif part.startswith("<"):
+            continue
+        else:
+            segs.append((bold, ital, part))
+
+    limit = len(segs)
+    paren_depth = 0
+    for idx, (is_bold, is_ital, txt) in enumerate(segs):
+        if is_bold and not is_ital and re.fullmatch(r"\s*\d+\.\s*", txt):
+            limit = idx
+            break
+        if not is_bold and not is_ital and re.search(r"[А-Яа-яІіЇїЄєҐґ]", txt):
+            limit = idx
+            break
+        if is_ital and not is_bold and paren_depth <= 0 and idx > 0:
+            norm_it = txt.replace("\xa0", " ").strip()
+            if not _STAGE_A_ULIF_ITALIC_CONNECTOR_RE.match(norm_it):
+                limit = idx
+                break
+        paren_depth += txt.count("(") + txt.count("[") - txt.count(")") - txt.count("]")
+
+    last_bold = -1
+    for idx in range(limit):
+        is_bold, is_ital, txt = segs[idx]
+        if is_bold and not is_ital and not re.fullmatch(r"\s*\d+\.\s*", txt):
+            last_bold = idx
+    if last_bold < 0:
+        return "", ""
+    head = "".join(t for _, _, t in segs[:last_bold + 1])
+    rest = "".join(t for _, _, t in segs[last_bold + 1:])
+    head = _stage_a_clean_ulif_text(head)
+    rest = _stage_a_clean_ulif_text(rest)
+    # Move an inline trailing sense marker like ". 1." from the bold phrase into the definition.
+    sense_tail = re.search(r"\.\s*(\d+\.?)\s*$", head)
+    if sense_tail:
+        marker = sense_tail.group(1).rstrip(".") + "."
+        head = head[:sense_tail.start()].strip()
+        rest = f"{marker} {rest}".strip() if rest else marker
+    head = head.rstrip(".,;:").strip()
+    return head, rest
 
 
 def _stage_a_ulif_idioms(conn: SQLiteConnection, reading: dict[str, Any]) -> dict[str, Any] | None:
@@ -9081,14 +9363,15 @@ def _stage_a_ulif_idioms(conn: SQLiteConnection, reading: dict[str, Any]) -> dic
             items[-1]["definition"] = f"{items[-1]['definition']} {full_text}".strip()
             continue
         raw_html = str(payload.get("raw_html") or "")
-        bold_match = re.search(r"<b>(.*?)</b>", raw_html, re.DOTALL)
-        if bold_match:
-            phrase_raw = re.sub(r"<[^>]+>", "", bold_match.group(1))
-        else:
+        phrase, remainder = _stage_a_parse_ulif_idiom_html(raw_html) if raw_html else ("", "")
+        if not phrase:
             terms = payload.get("terms") or []
             phrase_raw = str(terms[0].get("text") or "") if terms and isinstance(terms[0], dict) else ""
-        phrase = _stage_a_clean_ulif_text(phrase_raw)
-        phrase = re.sub(r"\s*(?:\.\s*\d+\.|\.)\s*$", "", phrase).strip()
+            phrase = _stage_a_clean_ulif_text(phrase_raw).rstrip(".,;:").strip()
+            if full_text.startswith(phrase):
+                remainder = full_text[len(phrase):].lstrip(" .")
+            elif "." in full_text:
+                remainder = full_text.split(".", 1)[1].strip()
         if not phrase:
             continue
         phrase_tokens = [
@@ -9097,11 +9380,6 @@ def _stage_a_ulif_idioms(conn: SQLiteConnection, reading: dict[str, Any]) -> dic
         ]
         if not any(tok in entry_forms for tok in phrase_tokens):
             continue
-        remainder = full_text
-        if full_text.startswith(phrase):
-            remainder = full_text[len(phrase):].lstrip(" .")
-        elif "." in full_text:
-            remainder = full_text.split(".", 1)[1].strip()
         if not remainder:
             continue
         items.append({
@@ -9171,6 +9449,27 @@ def _stage_a_literary_matches_reading(
     return False
 
 
+def _stage_a_vts_first_headword(conn: SQLiteConnection, lemma: str) -> str | None:
+    """Return the stressed headword listed under Roman numeral I in VTS when present."""
+    try:
+        row = conn.execute(
+            "SELECT text FROM slovnyk_me_entries WHERE normalized_word=? AND dictionary_slug='vts' LIMIT 1",
+            (lemma.lower(),),
+        ).fetchone()
+    except sqlite3.Error:
+        return None
+    if not row or not row[0]:
+        return None
+    m = re.search(r"\bI\s+([а-яіїєґА-ЯІЇЄҐ'`’\-]+)", str(row[0]))
+    if not m:
+        return None
+    tok = m.group(1).lower()
+    if "`" not in tok:
+        return None
+    tok = re.sub(r"`([аеєиіїоуюя])", lambda match: match.group(1) + "\u0301", tok)
+    return tok.split("-")[0]
+
+
 def _stage_a_order_sides(
     conn: SQLiteConnection,
     lemma: str,
@@ -9178,10 +9477,12 @@ def _stage_a_order_sides(
     readings: list[dict[str, Any]],
     kaikki_index: dict[tuple[str, str], list[dict[str, Any]]],
     source: dict[str, Any] | None = None,
+    sum20_stats: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Order stress readings so the common/CEFR-attested reading opens first."""
+    """Order stress readings so the common modern Ukrainian reading opens first."""
     if len(sides) <= 1:
         return sides
+    s20 = sum20_stats if sum20_stats is not None else _stage_a_sum20_reading_stats(conn, lemma)
     try:
         puls_rows = conn.execute(
             "SELECT pos FROM puls_cefr WHERE lower(word)=?",
@@ -9189,14 +9490,28 @@ def _stage_a_order_sides(
         ).fetchall()
     except sqlite3.Error:
         puls_rows = []
+    vts_first = _stage_a_vts_first_headword(conn, lemma) if not s20 else None
     source_stress = str(((source or {}).get("enrichment") or {}).get("stress", {}).get("form") or "").lower()
+    max_s20_len = max((s20.get(side["headword"].lower(), {}).get("len", 0) for side in sides), default=0)
 
-    scored: list[tuple[tuple[int, int, int, int, int], dict[str, Any]]] = []
+    raw_rows: list[tuple[int, dict[str, Any], dict[str, Any], int, int, int, int, int, int, int, int, int]] = []
     for idx, (side, reading) in enumerate(zip(sides, readings, strict=True)):
         head = side["headword"]
+        head_l = head.lower()
         pos = side["pos"]
         bilingual_pos = {"adj": "adjective", "adv": "adverb"}.get(pos, pos)
-        label = str(reading.get("label") or "")
+        label = str(reading.get("label") or "").lower()
+        meaning_str = str(reading.get("meaning") or "").lower()
+
+        # Imperfective partner verbs ("до <pfv>") precede inchoative perfectives ("почати ...").
+        non_inchoative = 0 if ("доконаного" in label and "недоконаного" not in label and "(почати " in meaning_str) else 1
+
+        st = s20.get(head_l)
+        unmarked_s20 = 0 if (st and st["marked"]) else 1
+        s20_len = st["len"] if st else 0
+        s20_dom = 1 if (max_s20_len > 0 and s20_len >= max_s20_len * 0.85) else 0
+        mirror_first = 1 if (st and st.get("mirror_first")) else 0
+
         puls_match = 0
         for (ppos,) in puls_rows:
             ppos_s = str(ppos or "")
@@ -9204,8 +9519,11 @@ def _stage_a_order_sides(
                 ("недок." in ppos_s and "недоконаного" in label)
                 or ("док." in ppos_s and " доконаного" in label and "недоконаного" not in label)
             ):
-                puls_match = 1
+                # Do not override a >2x richer unmarked СУМ-20 article on a single PULS aspect tag.
+                if not (max_s20_len > 0 and s20_len > 0 and max_s20_len >= s20_len * 2):
+                    puls_match = 1
                 break
+
         kmatches = _stage_a_kaikki_matches(kaikki_index, lemma, pos, head)
         k_non_rare = sum(rec["non_rare_senses"] for rec in kmatches)
         k_all_rare = bool(kmatches) and all(rec["all_rare"] for rec in kmatches)
@@ -9218,9 +9536,32 @@ def _stage_a_order_sides(
         except sqlite3.Error:
             dmk_count = 0
         attested_common = 1 if (not k_all_rare and (k_non_rare > 0 or dmk_count > 0)) else 0
-        primary_stress = 1 if (not k_all_rare and source_stress and head.lower() == source_stress) else 0
-        # Negative idx preserves ULIF order on ties when sorting descending.
-        key = (puls_match, attested_common, dmk_count + k_non_rare, primary_stress, -idx)
+        primary_stress = 1 if (not k_all_rare and source_stress and head_l == source_stress) else 0
+        raw_rows.append((
+            idx, side, reading, non_inchoative, unmarked_s20, puls_match,
+            s20_dom, mirror_first, s20_len, attested_common, dmk_count + k_non_rare, primary_stress,
+        ))
+    any_attested = any(row[9] > 0 for row in raw_rows)
+    scored: list[tuple[tuple[int, int, int, int, int, int, int, int, int, int, int], dict[str, Any]]] = []
+    for (
+        idx, side, _, non_inchoative, unmarked_s20, puls_match,
+        s20_dom, mirror_first, s20_len, attested_common, sense_count, primary_stress,
+    ) in raw_rows:
+        # Use VTS order only as a last-resort tie-breaker when neither СУМ-20 nor Kaikki/dmklinger applies.
+        vts_bonus = 1 if (not s20 and not any_attested and vts_first and side["headword"].lower() == vts_first) else 0
+        key = (
+            non_inchoative,
+            unmarked_s20,
+            puls_match,
+            s20_dom,
+            mirror_first,
+            s20_len,
+            attested_common,
+            sense_count,
+            primary_stress,
+            vts_bonus,
+            -idx,
+        )
         scored.append((key, side))
     scored.sort(key=lambda item: item[0], reverse=True)
     return [side for _, side in scored]
@@ -9234,7 +9575,9 @@ def _stage_a_sides(
     from scripts.lexicon.source_heteronyms import ULIF_LABEL, ULIF_URL, LookupUnavailable, printed_morphology
 
     kindex = kaikki_index or {}
-    result, kept_readings, audit = [], [], []
+    sum20_stats = _stage_a_sum20_reading_stats(conn, lemma) if len(sides) > 1 else {}
+    resolved: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any] | None, str]] = []
+    audit: list[dict[str, Any]] = []
     for side, prior in zip(sides, previous, strict=True):
         head, pos = side["headword"], side["pos"]
         reading, card, reason = stage_a_reading(conn, lemma, pos, head)
@@ -9252,6 +9595,18 @@ def _stage_a_sides(
                     or reviewed[0].get("source_url") != ULIF_URL
                     or reviewed[0].get("definitions") != [re.sub(r"^\((.*)\)$", r"\1", reading["meaning"]).strip()]):
                 raise LookupUnavailable("unbound reviewed stress meaning")
+        resolved.append((side, reading, card, reason))
+
+    multi_reading = len(resolved) > 1
+    all_heads = [side["headword"] for side, _, _, _ in resolved]
+    result, kept_readings = [], []
+    for idx, (side, reading, card, reason) in enumerate(resolved):
+        head, pos = side["headword"], side["pos"]
+        sibling_meanings = [
+            str(other_r.get("meaning") or "")
+            for oidx, (_, other_r, _, _) in enumerate(resolved)
+            if oidx != idx
+        ]
         clean: dict[str, Any] = {
             "headword": head, "pos": pos, "gloss": None, "stress": {"form": head, "source": ULIF_LABEL},
             "definition_cards": [card] if card else [],
@@ -9261,7 +9616,14 @@ def _stage_a_sides(
         if morphology := printed_morphology(conn, reading):
             clean["morphology"] = morphology
         reading_enrichment: dict[str, Any] = {}
-        if translation := _stage_a_reading_translation(conn, lemma, pos, head, kindex):
+        if translation := _stage_a_reading_translation(
+            conn, lemma, pos, head, kindex,
+            multi_reading=multi_reading,
+            sum20_stats=sum20_stats,
+            own_meaning=str(reading.get("meaning") or ""),
+            sibling_meanings=sibling_meanings,
+            sibling_heads=all_heads,
+        ):
             reading_enrichment["translation"] = translation
         if etymology := _stage_a_reading_etymology(lemma, pos, head, kindex):
             reading_enrichment["etymology"] = etymology
@@ -9272,7 +9634,9 @@ def _stage_a_sides(
         result.append(clean)
         kept_readings.append(reading)
         audit.append({"head": head, "reason": reason, "card": card, "reading": reading})
-    ordered = _stage_a_order_sides(conn, lemma, result, kept_readings, kindex, source=source)
+    ordered = _stage_a_order_sides(
+        conn, lemma, result, kept_readings, kindex, source=source, sum20_stats=sum20_stats,
+    )
     return ordered, audit
 
 
@@ -9290,42 +9654,47 @@ def _stage_a_single_reading_preserve(
 
     Prefers stressed Kaikki/dmklinger/ULIF where available and only drops
     existing public content for a proven defect (mixed-language Goroh,
-    proper/common Kaikki mix, split-phrase mirror synonyms, Soviet/imperial
-    etymology framing, or non-matching/Russian literary quotations).
+    proper/common Kaikki mix, bare abbreviation glosses, split-phrase mirror
+    synonyms, dangling/Soviet etymology framing, or non-matching/Russian
+    literary quotations).
     """
     enrichment = target.setdefault("enrichment", {})
     block = source.get("enrichment") or {}
 
+    if "translation" in enrichment:
+        existing_tr = enrichment["translation"]
+        if isinstance(existing_tr, dict):
+            cleaned_existing = _stage_a_clean_english_glosses(existing_tr.get("en"))
+            if not cleaned_existing:
+                enrichment.pop("translation", None)
+            elif cleaned_existing != existing_tr.get("en"):
+                enrichment["translation"] = {**existing_tr, "en": cleaned_existing}
     if "translation" not in enrichment:
         tr = block.get("translation") or {}
-        tr_en = tr.get("en")
+        cleaned_en = _stage_a_clean_english_glosses(tr.get("en"))
         tr_src = str(tr.get("source") or "")
         is_faulty_tr = (
-            not isinstance(tr_en, list)
-            or not any(isinstance(item, str) and item.strip() for item in tr_en)
+            not cleaned_en
             or tr_src == "Горох (переклад)"
             or " (base form " in tr_src
             or " (diminutive of " in tr_src
             or (tr_src.startswith("kaikki/") and lemma.lower() in proper_lemmas)
         )
         if not is_faulty_tr:
-            enrichment["translation"] = tr
+            enrichment["translation"] = {**tr, "en": cleaned_en} if cleaned_en != tr.get("en") else tr
         elif source.get("gloss") and not target.get("gloss"):
             target["gloss"] = source["gloss"]
 
     if "etymology" not in enrichment:
         et = block.get("etymology") or {}
-        et_text = str(et.get("text") or "").strip()
         et_src = str(et.get("source") or "")
+        et_text = _stage_a_clean_etymology_text(str(et.get("text") or ""))
         if (
             et_text
             and "(etymology of base form " not in et_src
-            and _kaikki_etymology_text_is_usable(et_text)
-            and _kaikki_etymology_is_decolonized(et_text)
-            and not _STAGE_A_IDEOLOGY.search(et_text.lower())
-            and not cites_soviet_dictionary_outside_context(et_text)
+            and not (et_src.startswith("kaikki/") and lemma.lower() in proper_lemmas)
         ):
-            enrichment["etymology"] = et
+            enrichment["etymology"] = {**et, "text": et_text} if et_text != str(et.get("text") or "").strip() else et
 
     if "idioms" not in (target.get("sections") or {}):
         idioms = (source.get("sections") or {}).get("idioms") or {}

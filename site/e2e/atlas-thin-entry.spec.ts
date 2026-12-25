@@ -18,6 +18,11 @@ const withheldDescriptions = new Map([
   ['абат', 'Глава католицького чоловічого монастиря'],
 ]);
 
+// Thin entries that already carry meaning, morphology, and English hide the
+// generic "This entry is being enriched." paragraph while keeping the
+// collapsed "Layers awaiting sources" disclosure.
+const completeCoreThin = new Set(['абак', 'аби-то']);
+
 /** What axe calls serious or critical on the page as it is now. */
 async function seriousFaults(page: Page) {
   // Cards and tabs fade when the theme or the tab changes; halfway their colours belong to neither state.
@@ -77,8 +82,12 @@ async function checkWord(page: Page, [slug, tier]: (typeof entries)[number], wid
     }
   } else if (tier !== 'heteronym') {
     await expect(note).toHaveAttribute('data-atlas-tier', tier);
-    await expect(note.locator(`p [data-loc="${locale}"]`)).toBeVisible();
-    await expect(note.locator(`p [data-loc="${locale === 'en' ? 'uk' : 'en'}"]`)).toBeHidden();
+    if (completeCoreThin.has(slug)) {
+      await expect(note.locator('p')).toHaveCount(0);
+    } else {
+      await expect(note.locator(`p [data-loc="${locale}"]`)).toBeVisible();
+      await expect(note.locator(`p [data-loc="${locale === 'en' ? 'uk' : 'en'}"]`)).toBeHidden();
+    }
     await expect(note.locator('[aria-live], [role="status"]')).toHaveCount(0);
     await expect(article.locator('.atlas-overview-card.pending')).toHaveCount(0);
     const details = note.locator('details.marked-forms.atlas-source-waiting');
@@ -227,8 +236,14 @@ test.describe('direct entry', () => {
             await expect(article.locator('h1:visible')).toHaveCount(1);
             if (tier !== 'rich') {
               const note = article.locator('.atlas-enrichment-note');
-              await expect(note.locator(`p [data-loc="${locale}"]`)).toBeVisible();
-              await expect(note.locator(`p [data-loc="${locale === 'en' ? 'uk' : 'en'}"]`)).toBeHidden();
+              if (completeCoreThin.has(slug)) {
+                await expect(note.locator('p')).toHaveCount(0);
+                await expect(note.locator(`details.atlas-source-waiting summary [data-loc="${locale}"]`)).toBeVisible();
+                await expect(note.locator(`details.atlas-source-waiting summary [data-loc="${locale === 'en' ? 'uk' : 'en'}"]`)).toBeHidden();
+              } else {
+                await expect(note.locator(`p [data-loc="${locale}"]`)).toBeVisible();
+                await expect(note.locator(`p [data-loc="${locale === 'en' ? 'uk' : 'en'}"]`)).toBeHidden();
+              }
               await expect(note.locator('details.atlas-source-waiting')).not.toHaveAttribute('open', '');
             }
             expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);

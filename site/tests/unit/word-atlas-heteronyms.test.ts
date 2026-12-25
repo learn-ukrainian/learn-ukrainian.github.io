@@ -854,7 +854,9 @@ describe("an explicit article projection wins over the bundled stress pair", () 
       ...route,
       heteronyms: [first, second],
       course_usage: [
+        { track: "b1", module_num: 2, slug: "b1-castle-lesson", context: "vocabulary" },
         { track: "a2", module_num: 3, slug: "a2-castle-lesson", context: "vocabulary" },
+        { track: "c2", module_num: 1, slug: "hidden-c2-lesson", context: "vocabulary" },
         { track: "folk", module_num: 1, slug: "retired-folk-lesson", context: "vocabulary" },
       ],
     });
@@ -862,10 +864,12 @@ describe("an explicit article projection wins over the bundled stress pair", () 
     const nav = doc.querySelector(".atlas-heteronym-nav");
     expect(shared).not.toBeNull();
     expect(nav).not.toBeNull();
-    // Shared spelling-level course section stands BEFORE the tab bar.
+    // Shared spelling-level course section stands BEFORE the tab bar, sorted by public track.
     expect(Boolean(shared!.compareDocumentPosition(nav!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    expect(shared!.textContent).toContain("a2-castle-lesson");
+    const sharedLinks = Array.from(shared!.querySelectorAll(".used-in-card .module-title")).map((el) => el.textContent);
+    expect(sharedLinks).toEqual(["a2-castle-lesson", "b1-castle-lesson"]);
     expect(shared!.textContent).toContain("можуть відповідати будь-якому з наголосів");
+    expect(shared!.textContent).not.toContain("hidden-c2-lesson");
     expect(shared!.textContent).not.toContain("retired-folk-lesson");
     // Panels keep their own reading-bound English/etymology/idioms and never duplicate course links.
     const panels = doc.querySelectorAll(".atlas-heteronym-panel");

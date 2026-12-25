@@ -8312,3 +8312,141 @@ def test_stage_a_single_reading_preserve_keeps_public_fields_and_blocks_faulty_s
     enrich_manifest_module._stage_a_single_reading_preserve(db, bad_source, bad_target, reading, "noun", "амперметр", {}, set())
     assert "translation" not in bad_target["enrichment"]
     assert "literary_attestation" not in bad_target["enrichment"]
+
+
+def test_stage_a_ulif_idiom_parser_preserves_multi_bold_headwords_across_inline_italics(stage_a_store):
+    """Defect class: ulif_idiom_headword_truncated_at_first_bold_run."""
+    db = stage_a_store
+    db.execute("CREATE TABLE ulif_forms(entry_id INTEGER, form_unstressed TEXT)")
+    db.execute("INSERT INTO ulif_forms VALUES (55, 'відносити'), (56, 'тікати'), (56, 'тікає'), (57, 'замок'), (57, 'замками')")
+    db.execute("ALTER TABLE ulif_dictua_sections ADD COLUMN source_order INTEGER DEFAULT 0")
+    p_vidn = json.dumps({
+        "raw_html": "<p><b>відно́сити (</b><i>рідше </i><b>кла́сти) за (на) раху́нок </b><i>кого, чого. </i>Вважати що-небудь причиною.</p>",
+        "text": "відно́сити ( рідше кла́сти ) за ( на ) раху́нок кого , чого . Вважати що-небудь причиною .",
+    }, ensure_ascii=False)
+    p_tik = json.dumps({
+        "raw_html": "<p><b>душа́ в п’я́ти тіка́є (хова́ється </b><i>і т.\xa0ін.</i><b>) / втекла́ </b><i>чия. </i>Хтось боїться.</p>",
+        "text": "душа́ в п’я́ти тіка́є ( хова́ється і т . ін . ) / втекла́ чия . Хтось боїться .",
+    }, ensure_ascii=False)
+    p_zam = json.dumps({
+        "raw_html": "<p><b>трима́ти за сімома́ замка́ми. 1. </b><i>кого. </i>Замикати кого-небудь.</p>",
+        "text": "трима́ти за сімома́ замка́ми . 1. кого . Замикати кого-небудь .",
+    }, ensure_ascii=False)
+    db.execute("INSERT INTO ulif_dictua_sections VALUES (21, 55, 'phraseology', ?, 0)", (p_vidn,))
+    db.execute("INSERT INTO ulif_dictua_sections VALUES (22, 56, 'phraseology', ?, 0)", (p_tik,))
+    db.execute("INSERT INTO ulif_dictua_sections VALUES (23, 57, 'phraseology', ?, 0)", (p_zam,))
+
+    r1 = enrich_manifest_module._stage_a_ulif_idioms(db, {"entry_id": 55, "head": "відно́сити"})
+    r2 = enrich_manifest_module._stage_a_ulif_idioms(db, {"entry_id": 56, "head": "тіка́ти"})
+    r3 = enrich_manifest_module._stage_a_ulif_idioms(db, {"entry_id": 57, "head": "замо́к"})
+    assert r1["items"][0]["phrase"] == "відно́сити (рідше кла́сти) за (на) раху́нок"
+    assert r1["items"][0]["definition"].startswith("кого, чого. Вважати")
+    assert r2["items"][0]["phrase"] == "душа́ в п’я́ти тіка́є (хова́ється і т. ін.) / втекла́"
+    assert r3["items"][0]["phrase"] == "трима́ти за сімома́ замка́ми"
+    assert r3["items"][0]["definition"].startswith("1. кого. Замикати")
+
+
+def test_stage_a_blocks_dangling_etymology_bare_abbrev_gloss_and_cross_reading_english(stage_a_store, tmp_path):
+    """Defect class: stage_a_dangling_etymology_abbrev_gloss_or_cross_reading_english_leak."""
+    db = stage_a_store
+    db.execute("CREATE TABLE balla_en_uk(id INTEGER, word TEXT, definition TEXT, text TEXT, source TEXT)")
+    db.execute("INSERT INTO balla_en_uk VALUES (1, 'neat', '1) віл; бик', 'neat: віл', 'Балла')")
+    db.execute("CREATE TABLE dmklinger_uk_en(id INTEGER, word TEXT, pos TEXT, translations TEXT)")
+    db.execute(
+        "INSERT INTO dmklinger_uk_en VALUES (1, 'пере́їзд', 'noun', ?)",
+        (json.dumps(["crossing", "relocation", "move"]),),
+    )
+
+    # Dangling etymology pointers and bare abbreviation glosses ('Dim') are rejected.
+    assert enrich_manifest_module._stage_a_clean_etymology_text("The same as etymology 1.") == ""
+    assert enrich_manifest_module._stage_a_clean_etymology_text("See the etymology of the corresponding lemma form.") == ""
+    assert enrich_manifest_module._stage_a_clean_etymology_text(
+        "See the etymology of the corresponding lemma form. From сила (syla) + -ою (-oju)."
+    ) == "From сила (syla) + -ою (-oju)."
+    assert enrich_manifest_module._stage_a_clean_english_glosses(["Dim"]) == []
+    assert enrich_manifest_module._stage_a_clean_english_glosses(["sterilizer 2. pressure bomb"]) == [
+        "sterilizer", "pressure bomb",
+    ]
+
+    # Proper-noun lemma guard also blocks Kaikki etymology on single-reading preserve.
+    target: dict[str, object] = {"enrichment": {}}
+    enrich_manifest_module._stage_a_single_reading_preserve(
+        db,
+        {
+            "enrichment": {
+                "translation": {"en": ["Dim"], "source": "e2u.org.ua (Rysin, Starko et al.)"},
+                "etymology": {"text": "From Ancient Greek Odysseia.", "source": "kaikki/Wiktionary (CC BY-SA 3.0)"},
+            },
+        },
+        target,
+        {"entry_id": 17014, "head": "одіссе́я"},
+        "noun",
+        "одіссея",
+        {},
+        {"одіссея"},
+    )
+    assert "translation" not in target["enrichment"]
+    assert "etymology" not in target["enrichment"]
+
+    # Rare/dated SUM-20 stress homograph cannot take rare Kaikki or sibling-stem Balla glosses,
+    # nor can a single conflated dmklinger row override a larger undocumented sibling reading.
+    kaikki_file = tmp_path / "kaikki2.jsonl"
+    kaikki_file.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in [
+        {
+            "word": "послуга", "pos": "noun",
+            "forms": [{"form": "послу́га", "tags": ["canonical"]}],
+            "senses": [{"tags": ["rare"], "glosses": ["favour"]}],
+        },
+        {
+            "word": "воловий", "pos": "adj",
+            "forms": [{"form": "во́ловий", "tags": ["canonical"]}],
+            "senses": [{"glosses": ["neat"]}],
+        },
+    ]) + "\n", encoding="utf-8")
+    kindex, _ = enrich_manifest_module._stage_a_kaikki_index({"послуга", "воловий"}, path=kaikki_file)
+    assert enrich_manifest_module._stage_a_reading_translation(
+        db, "послуга", "noun", "послу́га", kindex,
+        multi_reading=True, sum20_stats={"послу́га": {"marked": "заст", "len": 781, "mirror_first": False}},
+    ) is None
+    assert enrich_manifest_module._stage_a_reading_translation(
+        db, "воловий", "adj", "во́ловий", kindex,
+        multi_reading=True,
+        sum20_stats={"во́ловий": {"marked": "рідко", "len": 118, "mirror_first": True}},
+        own_meaning="(від: во́ло)",
+        sibling_meanings=["(від: віл)"],
+    ) is None
+    assert enrich_manifest_module._stage_a_reading_translation(
+        db, "переїзд", "noun", "пере́їзд", {},
+        multi_reading=True,
+        sum20_stats={
+            "пере́їзд": {"marked": None, "len": 538, "mirror_first": False},
+            "переї́зд": {"marked": None, "len": 875, "mirror_first": True},
+        },
+        sibling_heads=["пере́їзд", "переї́зд"],
+    ) is None
+
+
+def test_stage_a_orders_stress_pairs_using_sum20_register_richness_and_non_inchoative(stage_a_store):
+    """Defect class: dialectal_rare_or_inchoative_homograph_opens_before_primary_reading."""
+    db = stage_a_store
+    sides_verb = [{"headword": "забі́гати", "pos": "verb"}, {"headword": "забіга́ти", "pos": "verb"}]
+    readings_verb = [
+        {"head": "забі́гати", "label": "дієслово доконаного виду", "meaning": "(почати бігати)"},
+        {"head": "забіга́ти", "label": "дієслово недоконаного виду", "meaning": "(до забі́гти)"},
+    ]
+    ordered_verb = enrich_manifest_module._stage_a_order_sides(db, "забігати", sides_verb, readings_verb, {}, sum20_stats={})
+    assert [s["headword"] for s in ordered_verb] == ["забіга́ти", "забі́гати"]
+
+    sides_adj = [{"headword": "при́кладний", "pos": "adj"}, {"headword": "прикладни́й", "pos": "adj"}]
+    readings_adj = [
+        {"head": "при́кладний", "label": "прикметник", "meaning": "(доладний)"},
+        {"head": "прикладни́й", "label": "прикметник", "meaning": "(практичний)"},
+    ]
+    ordered_adj = enrich_manifest_module._stage_a_order_sides(
+        db, "прикладний", sides_adj, readings_adj, {},
+        sum20_stats={
+            "при́кладний": {"marked": "діал", "len": 383, "mirror_first": True},
+            "прикладни́й": {"marked": None, "len": 700, "mirror_first": False},
+        },
+    )
+    assert [s["headword"] for s in ordered_adj] == ["прикладни́й", "при́кладний"]
