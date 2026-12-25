@@ -774,3 +774,82 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     assert any("sound_check_run" in f.reason for f in faults_nonaudio), faults_nonaudio
     nonaudio_written = json.loads(receipt.read_text(encoding="utf-8"))
     assert "sound_check_run" not in nonaudio_written
+
+
+def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class (PR C R2-1): re-running --receipts after setting listened=true on a doubtful recording deletes listened."""
+    from scripts.a1_course import sound as sound_mod
+    from scripts.a1_course import vowels as vowels_mod
+
+    folder = tmp_path / "lesson-04"
+    folder.mkdir()
+    page = tmp_path / "dist/a1/lesson-04/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(
+        lesson(PARTS, letters=ALL_LETTERS, number="Lesson 4").replace(
+            "</main>",
+            '<p>Anna Ohoiko</p><button data-say="/audio/a1/lesson-04/ok.mp3">кіт</button></main>',
+        ),
+        encoding="utf-8",
+    )
+    audio = tmp_path / "dist/audio/a1/lesson-04/ok.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"doubtful-audio-bytes")
+    receipt = folder / "receipt.json"
+    receipt.write_text(json.dumps({"ukrainian": facts(page)}), encoding="utf-8")
+    row4 = {**ROW, "lesson": 4}
+    course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+
+    # Model reports a doubtful recording (away=0.9 triggers a doubt until listened=True).
+    def _fake_hear_all(items):
+        return [
+            {"said": "кіт", "instead": "", "by": -2.0, "away": 0.9, "vowels": [], "stress": []}
+            for _ in items
+        ]
+
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    with (
+        patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
+        patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+    ):
+        # 1. First --receipts flags the recording as doubtful.
+        faults1 = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0001",
+        )
+        assert any('set "listened"' in f.reason for f in faults1), faults1
+
+        # 2. Person listens and adds "listened": true to receipt.json (invalidating sound_sha256).
+        rdata = json.loads(receipt.read_text(encoding="utf-8"))
+        rdata["sound"]["/audio/a1/lesson-04/ok.mp3"]["listened"] = True
+        receipt.write_text(json.dumps(rdata, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        # 3. Re-running --receipts re-hears the recording, preserves listened=True, and renews sound_check_run.
+        faults2 = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0002",
+        )
+        assert faults2 == [], faults2
+        updated = json.loads(receipt.read_text(encoding="utf-8"))
+        assert updated["sound"]["/audio/a1/lesson-04/ok.mp3"].get("listened") is True
+
+        # 4. Plain check passes with zero doubts and valid sound_check_run.
+        faults3 = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
+        assert faults3 == [], faults3
+
+        # 5. Replacing the audio file drops "listened" so the new recording must be listened to again.
+        audio.write_bytes(b"replaced-audio-bytes")
+        faults4 = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-doubt-0003",
+        )
+        assert any('set "listened"' in f.reason for f in faults4), faults4
+        replaced = json.loads(receipt.read_text(encoding="utf-8"))
+        assert "listened" not in replaced["sound"]["/audio/a1/lesson-04/ok.mp3"]

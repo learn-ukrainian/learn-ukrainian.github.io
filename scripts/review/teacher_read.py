@@ -59,7 +59,7 @@ GITHUB_COMMENT_URL_RE = re.compile(
     r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/(issues|pull)/(\d+)#(?:(issuecomment)-|(discussion_r))(\d+)$"
 )
 AGENT_COMMENT_BODY_RE = re.compile(
-    r"(?:<!--\s*(?:cf-verdict|mq-keeper|issue-task-quality|ci-recovery-evidence)\b|"
+    r"(?:<!--\s*(?:mq-keeper|issue-task-quality|ci-recovery-evidence)\b|"
     r"###\s*Cross-family\s+review\b|"
     r"\bposted\s+by\b|"
     r"\bvia\s+(?:agy|claude|codex|opencode|cursor)\b|"
@@ -343,9 +343,8 @@ NEGATED_OPEN_CAVEAT_RE = re.compile(
     r"\bno\s+longer\s+(?:open|unverified)\b)",
     re.IGNORECASE,
 )
-CF_VERDICT_MARKER_RE = re.compile(r"<!--\s*cf-verdict\b([^>]*)-->", re.IGNORECASE)
-CF_VERDICT_HEAD_RE = re.compile(r"^\s*head\s*:\s*([0-9a-f]{7,40})\b", re.IGNORECASE | re.MULTILINE)
-CF_VERDICT_LINE_RE = re.compile(r"^\s*VERDICT\s*:\s*([A-Z_]+)\b", re.MULTILINE)
+REVIEW_VERDICT_HEAD_RE = re.compile(r"^\s*head\s*:\s*([0-9a-f]{7,40})\b", re.IGNORECASE | re.MULTILINE)
+REVIEW_VERDICT_LINE_RE = re.compile(r"^\s*VERDICT\s*:\s*([A-Z_]+)\b", re.MULTILINE)
 
 
 @dataclass(frozen=True)
@@ -1551,19 +1550,12 @@ def check_a1_lesson_html(
 # ---------------------------------------------------------------- Open conditions / review points (Point 3)
 
 
-def _parse_cf_verdict_comment(body: str) -> tuple[str | None, str] | None:
-    """Parse a recorded cross-family review verdict comment into ``(sha, verdict)``."""
-    marker = CF_VERDICT_MARKER_RE.search(body)
-    if marker:
-        attrs = marker.group(1)
-        sha_m = re.search(r"\bsha=([0-9a-f]{7,40})\b", attrs, re.IGNORECASE)
-        verdict_m = re.search(r"\bverdict=([A-Z_]+)\b", attrs, re.IGNORECASE)
-        if verdict_m:
-            return (sha_m.group(1).lower() if sha_m else None, verdict_m.group(1).upper())
+def _parse_review_verdict_comment(body: str) -> tuple[str | None, str] | None:
+    """Parse a visible cross-family review summary comment into ``(sha, verdict)``."""
     if "### Cross-family review" in body:
-        verdict_m = CF_VERDICT_LINE_RE.search(body)
+        verdict_m = REVIEW_VERDICT_LINE_RE.search(body)
         if verdict_m:
-            head_m = CF_VERDICT_HEAD_RE.search(body)
+            head_m = REVIEW_VERDICT_HEAD_RE.search(body)
             return (head_m.group(1).lower() if head_m else None, verdict_m.group(1).upper())
     return None
 
@@ -1631,12 +1623,13 @@ def check_open_conditions(
                     or "<!-- ci-recovery-evidence" in cbody
                 ):
                     continue
-                parsed_verdict = _parse_cf_verdict_comment(cbody)
+                parsed_verdict = _parse_review_verdict_comment(cbody)
                 if parsed_verdict is not None:
                     cf_verdicts.append(parsed_verdict)
                     continue
                 for line in cbody.splitlines():
-                    if OPEN_REVIEW_CAVEAT_RE.search(line) and not NEGATED_OPEN_CAVEAT_RE.search(line):
+                    remaining = NEGATED_OPEN_CAVEAT_RE.sub("", line)
+                    if OPEN_REVIEW_CAVEAT_RE.search(remaining):
                         snippet = _clean_space(line)[:160]
                         faults.append(f"{label}: open review point in PR comment: {snippet}")
                         break
@@ -2153,7 +2146,10 @@ def _line_is_explicit_owner_approval(
     cleaned = _clean_space(line)
     if not cleaned:
         return False
-    if not OWNER_APPROVAL_CUE_RE.search(cleaned) or OWNER_APPROVAL_NEGATION_RE.search(cleaned):
+    normalized_quotes = cleaned.replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'")
+    if not OWNER_APPROVAL_CUE_RE.search(normalized_quotes) or OWNER_APPROVAL_NEGATION_RE.search(
+        normalized_quotes
+    ):
         return False
     if any(tok and tok not in cleaned for tok in required_exact):
         return False

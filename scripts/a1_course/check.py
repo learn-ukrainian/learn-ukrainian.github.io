@@ -251,6 +251,20 @@ def check_lesson(
         # main-server sound_check_run provenance; hand-typed sound facts must be re-measured and re-heard.
         known_sound = prior_sound if prior_valid else {}
         sound = listen(page, dist, known_sound, about)
+        if not prior_valid and isinstance(prior_sound, dict):
+            # Re-hearing discards untrusted model measurements, but a person's "listened"
+            # settlement stays valid for any recording whose file hash, text and word did not change.
+            for addr, fact in sound.items():
+                prev = prior_sound.get(addr)
+                if (
+                    isinstance(fact, dict)
+                    and isinstance(prev, dict)
+                    and prev.get("listened") is True
+                    and prev.get("sha256") == fact.get("sha256")
+                    and prev.get("text") == fact.get("text")
+                    and prev.get("word") == fact.get("word")
+                ):
+                    fact["listened"] = True
         if prior_valid and sound == prior_sound:
             # Reusing verified unchanged measurements must not rotate run_id or sound_recorded_at.
             receipt["sound"] = sound

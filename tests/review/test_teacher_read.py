@@ -2727,20 +2727,24 @@ def test_round1_f1_owner_comment_refuses_agent_attributed_body_and_github_app(tm
     )
     assert any("agent" in f.lower() for f in faults_agent_body), faults_agent_body
 
-    # Negative wording ("Not approved yet") under owner login must be refused.
-    faults_negated = tr._verify_github_comment_proof(
-        VALID_OWNER_COMMENT_URL,
-        required_exact=["a1/lesson-04", fp],
-        required_ci=[],
-        allowed_logins=frozenset({"krisztiankoos"}),
-        label="a1/lesson-04: owner_read",
-        comment_fetcher=lambda _url: {
-            "author": "krisztiankoos",
-            "body": f"Not approved yet: a1/lesson-04 {fp}",
-            "performed_via_github_app": False,
-        },
-    )
-    assert any("approval" in f.lower() for f in faults_negated), faults_negated
+    # Negative wording ("Not approved yet" or curly-apostrophe "don’t approve") under owner login must be refused.
+    for neg_body in (
+        f"Not approved yet: a1/lesson-04 {fp}",
+        f"I don\u2019t approve a1/lesson-04 {fp}",
+    ):
+        faults_negated = tr._verify_github_comment_proof(
+            VALID_OWNER_COMMENT_URL,
+            required_exact=["a1/lesson-04", fp],
+            required_ci=[],
+            allowed_logins=frozenset({"krisztiankoos"}),
+            label="a1/lesson-04: owner_read",
+            comment_fetcher=lambda _url, body=neg_body: {
+                "author": "krisztiankoos",
+                "body": body,
+                "performed_via_github_app": False,
+            },
+        )
+        assert any("approval" in f.lower() for f in faults_negated), (neg_body, faults_negated)
 
     # Comment performed via a GitHub App must be refused.
     faults_app = tr._verify_github_comment_proof(
@@ -2846,7 +2850,8 @@ def test_round1_f2_check_open_conditions_handles_cf_verdict_history_and_negation
     }
     assert tr.check_open_conditions(pr_data=pr_14432, label="#14432") == []
 
-    # Non-verdict comment with negated phrase "no remaining open items" passes, while real open caveat still fails.
+    # Non-verdict comment with negated phrase "no remaining open items" passes,
+    # while a negated phrase beside a real open point on the same line still fails (R2-3).
     pr_negated = {
         "title": "Clean",
         "body": "Done",
@@ -2856,6 +2861,16 @@ def test_round1_f2_check_open_conditions_handles_cf_verdict_history_and_negation
         "comments": [{"body": "Checked everything: zero open items and no remaining open points."}],
     }
     assert tr.check_open_conditions(pr_data=pr_negated, label="#neg") == []
+    pr_mixed = {
+        "title": "Mixed",
+        "body": "Done",
+        "headRefOid": "dddddddddddddddddddddddddddddddddddddddd",
+        "reviewThreads": [],
+        "reviews": [],
+        "comments": [{"body": "zero open items, but F2 is still open"}],
+    }
+    faults_mixed = tr.check_open_conditions(pr_data=pr_mixed, label="#mixed")
+    assert any("still open" in f for f in faults_mixed), faults_mixed
 
     # Active CHANGES_REQUESTED on the CURRENT head still fails.
     pr_active_cr = {
