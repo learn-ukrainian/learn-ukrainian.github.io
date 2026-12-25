@@ -263,8 +263,8 @@ def test_closeout_uses_target_changed_paths_and_language_flag(tmp_path, capsys):
 def test_ukrainian_semantic_profile_admits_only_the_opus_claude_seat():
     """Defect class: a Ukrainian review selects a Claude route other than the admitted native Opus seat.
 
-    Machinery 0.1.88 (CLAUDE-UK-REVIEW-1129, operator order 2026-11-29) admits the native Opus seat as a
-    Ukrainian seat; every other Claude route stays refused.
+    Machinery admits the native Opus seat as a Ukrainian seat (CLAUDE-UK-REVIEW-1129);
+    every other Claude route stays refused.
     """
     resolution = resolve_reviewer(ResolverInputs(author_model="codex", review_profile="ukrainian", claude_account=HOST_ACCOUNT))
     assert resolution.fail_closed_reason is None
