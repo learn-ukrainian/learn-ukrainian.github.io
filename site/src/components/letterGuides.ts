@@ -97,7 +97,7 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
   },
   З: {
     capital: [['M3 12 C6 6 11 3 18 3', -3, 19], ['M38 38 C41 48 37 58 29 63', 44, 52], ['M26 65 C32 65 38 62 42 59', 36, 75]],
-    small: [['M3 38 C5 32 9 30 14 31', -3, 44], ['M26 63 C27 74 25 82 21 88', 31, 80], ['M2 84 C2 76 9 69 16 64', -3, 92]],
+    small: [['M3 38 C5 32 9 30 14 31', -3, 44], ['M26 63 C27 74 25 82 21 88', 31, 80], ['M2 84 C2 76 9 69 16 64', -1, 72]],
     mistake: [28, 'M8 41 C9 38 12 36 15 36 C19 36 22 39 22 43 C22 50 17 55 11 57 C17 56 21 60 21 68 C21 80 18 88 13 88 C9 88 7 85 6 81'],
   },
   Б: {
@@ -196,13 +196,13 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     capitalText: 'It follows the same path as the small letter, with the oval just below the top line.',
     smallText: 'One continuous stroke. The pen starts on the left with a hook on the writing line. It climbs to the right as far as the middle line, goes round to the left and closes a small oval. Back at the middle line, it comes straight down to the writing line and turns out to the right.',
     before: 'л',
-    joinText: 'The hook joins я to the letter before it, as in ля.',
+    joinText: 'The hook joins я to the letter before it.',
     mistakeText: 'Without the hook, я looks like the number 9.',
   },
   Ь: {
     smallText: 'The pen starts at the middle line and comes straight down to the writing line. It turns right, curves up and back to the left and closes a small oval against the stem. No word begins with the soft sign, so it has no capital in ordinary handwriting.',
     before: 'н',
-    joinText: 'The letter before ь joins at the top of the stem, as in нь and ль.',
+    joinText: 'The letter before ь joins at the top of the stem.',
     mistakeText: 'If the stem rises above the middle line, ь looks like в.',
   },
 };

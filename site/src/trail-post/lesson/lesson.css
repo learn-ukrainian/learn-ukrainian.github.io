@@ -257,6 +257,17 @@
   .two li { grid-template-columns: 9.5rem minmax(0, 1fr); }
   .two li:last-child { border-bottom: 0; }
 
+  table { width: 100%; margin: 1.2rem 0 1.5rem; border-collapse: collapse; border-bottom: 1px solid var(--tp-rule); }
+  th, td { padding: 0.55rem 1rem 0.55rem 0; vertical-align: baseline; text-align: left; overflow-wrap: normal; border-top: 1px solid var(--tp-rule); }
+  td:first-child { white-space: nowrap; }
+  th { font-size: 0.9rem; color: var(--lu-text-muted); }
+  th:last-child, td:last-child { padding-right: 0; }
+  td b { font-size: 1.2rem; }
+  /* A conversation without a recording: each word of a sentence is a small button of its own. */
+  table:has(td:nth-child(2) > button + button) button[data-say] { min-height: 36px; margin: 2px 0; padding: 0 0.6em 0 0.25em; }
+  table:has(td:nth-child(2) > button + button) button[data-say] > [aria-hidden] { width: 1.5rem; height: 1.5rem; }
+  p:has(> button:nth-of-type(8)) { line-height: 2.3; }
+
   /* A word inside a sentence must not push the lines apart. */
   p:not(.row, .lead, .alone) > button[data-say] { min-height: 32px; margin: -3px 0; padding: 0 0.6em 0 0.25em; }
   p:not(.row, .lead, .alone) > button[data-say] > [aria-hidden] { width: 1.5rem; height: 1.5rem; }
@@ -303,6 +314,9 @@
   .find { padding: 1.1rem 0; border-top: 1px solid var(--tp-rule); }
   .find:last-child { padding-bottom: 0; }
   .find .big { margin-bottom: 0.7rem; }
+  .find > img { display: block; width: min(100%, 20rem); height: auto; margin-bottom: 1rem; border: 1px solid var(--tp-rule); }
+  .aloud { margin: 0.8rem 0 0; }
+  .aloud:empty { display: none; }
 
   .exercise [class*='activityContainer'], .exercise [class*='dialogueContainer'] { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
   /* The kind of exercise and its help stand in the corner, on the line of the number. */
@@ -443,6 +457,14 @@
     h3 { margin-top: 2.4rem; font-size: 1.45rem; }
   }
   @media (max-width: 480px) {
+    /* On a phone the English stands under the sentence, so the small buttons keep the whole line. */
+    table:has(td:nth-child(2) > button + button) tr { display: grid; grid-template-columns: 4rem minmax(0, 1fr); }
+    table:has(td:nth-child(2) > button + button) td:nth-child(2) { padding-right: 0; }
+    table:has(td:nth-child(2) > button + button) td:nth-child(3) { grid-column: 2; padding-top: 0; border-top: 0; }
+    /* The same for a conversation with one button in a line; the speaker may take two lines. */
+    table:has(td:nth-child(2) > button:only-child):has(td:nth-child(3)):not(:has(td:nth-child(3) > button)) tr { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); }
+    table:has(td:nth-child(2) > button:only-child):has(td:nth-child(3)):not(:has(td:nth-child(3) > button)) td:first-child { white-space: normal; }
+    table:has(td:nth-child(2) > button:only-child):has(td:nth-child(3)):not(:has(td:nth-child(3) > button)) td:nth-child(3) { grid-column: 2; padding-top: 0; border-top: 0; }
     .letters { display: grid; grid-template-columns: repeat(7, minmax(0, 3.4rem)); gap: 0.35rem; }
     .letters span { width: auto; height: 3.4rem; font-size: 1.75rem; box-shadow: none; }
     .hands { display: grid; grid-template-columns: 1fr 1fr; }

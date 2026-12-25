@@ -325,6 +325,30 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
       if (index < task.data.items.length - 1) await press('Next');
     }
   },
+  async OddOneOut(task) {
+    for (const { words, correct, explanation } of task.data.items) {
+      const word = words[task.wrong ? (correct + 1) % words.length : correct];
+      await task.pick(task.hook('odd-one-out-options'), word);
+      await task.told(task.hook('odd-one-out-feedback'), !task.wrong, [explanation]);
+      await task.heard(task.data.sounds.find(({ text }: Data) => text === word)?.url ?? 'of the chosen word');
+      await task.button(/^(Next|Result)/);
+    }
+  },
+  async TrueFalseQuestion(task) {
+    const { isTrue, explanation, sound } = task.data;
+    await task.hook('tf-buttons').getByRole('button', { name: isTrue === task.wrong ? /False/ : /True/ }).click();
+    await task.told(task.hook('tf-feedback'), !task.wrong, [explanation]);
+    await task.heard(firstSound(sound));
+  },
+  async UnjumbleQuestion(task) {
+    const { words, answer, explanation, sound } = task.data;
+    const bare = (text: string) => plain(text).replace(/[.,?!]/g, '');
+    const right = answer.split(' ').map((word: string) => words.split(' / ').find((tile: string) => bare(tile) === bare(word)) ?? word);
+    for (const tile of task.wrong ? [...right.slice(1), right[0]] : right) await task.pick(task.hook('word-bank'), tile);
+    await task.button(/^Check/);
+    await task.told(task.hook('feedback'), !task.wrong, [explanation, task.wrong && answer]);
+    await task.heard(firstSound(sound));
+  },
 };
 /** Nothing to answer here; the other checks see that they are on the page. */
 const WITHOUT_ANSWER = new Set(['LetterGrid', 'DialogueBox', 'WatchAndRepeat', 'Handwriting', 'HandwritingGuide']);

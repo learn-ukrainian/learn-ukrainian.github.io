@@ -345,11 +345,13 @@ This is Andrii, and this is Mariia. Andrii and Mariia are friends. Where’s And
 | **банк** ▶ | bank | **готе́ль** ▶ | hotel |
 | **музе́й** ▶ | museum | **йо́гурт** ▶ | yoghurt |
 | **сіль** ▶ | salt | **зуб** ▶ | tooth |
+| **суп** ▶ | soup | **син** ▶ | son |
 | **рис** ▶ | rice | **рись** ▶ | lynx |
 | **бу́лка** ▶ | bread roll | **бу́лька** ▶ | bubble |
 | **гриб** ▶ | mushroom | **грип** ▶ | flu |
 | **коза́** ▶ | goat | **коса́** ▶ | braid |
 | **го́лод** ▶ | hunger | **хо́лод** ▶ | cold |
+| **Як вас зва́ти?** ▶ | What’s your name? (polite) | | |
 
 **Exercise 14. Spelling.** *Type the word you hear without the stress mark.*
 

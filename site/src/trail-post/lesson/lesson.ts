@@ -10,11 +10,14 @@ import type ImageToLetter from '../../components/ImageToLetter';
 import type LetterGrid from '../../components/LetterGrid';
 import type { MarkTheWordsActivityProps } from '../../components/MarkTheWords';
 import type MatchUpAloud from '../../components/MatchUpAloud';
+import type OddOneOut from '../../components/OddOneOut';
 import type Order from '../../components/Order';
 import type Quiz from '../../components/Quiz';
 import type { ItemSound } from '../../components/SayWord';
 import type StressWords from '../../components/StressWords';
+import type { TrueFalseQuestionProps } from '../../components/TrueFalse';
 import type TypeWords from '../../components/TypeWords';
+import type { UnjumbleQuestionProps } from '../../components/Unjumble';
 import type WatchAndRepeat from '../../components/WatchAndRepeat';
 import type { A1OrnamentId } from '../art/motifs';
 
@@ -58,7 +61,10 @@ export type LessonExercise =
   | Task<'match', ComponentProps<typeof MatchUpAloud>>
   | Task<'order', ComponentProps<typeof Order>>
   | Task<'talk', ComponentProps<typeof DialogueBox> & { instruction: string }>
-  | Task<'sort', ComponentProps<typeof GroupSort>>;
+  | Task<'sort', ComponentProps<typeof GroupSort>>
+  | Task<'odd-one-out', ComponentProps<typeof OddOneOut> & { sounds: ItemSound[] }>
+  | Task<'true-false', { instruction: string; items: (TrueFalseQuestionProps & { image: { src: string; alt: string }; sound: ItemSound })[] }>
+  | Task<'unjumble', { instruction: string; items: (UnjumbleQuestionProps & { sound: ItemSound })[] }>;
 
 export type LessonBlock =
   | { p: Prose }
@@ -69,6 +75,8 @@ export type LessonBlock =
   | { words: LessonWord[] }
   | { list: LessonWord[]; columns?: 2 }
   | { letters: string[] }
+  /** Rows of short texts: a conversation with its English, or a word beside its syllables. */
+  | { table: Prose[][]; head?: string[] }
   | { byHand: { letter: string; image: string }[] }
   | { guide: ComponentProps<typeof HandwritingGuide> }
   | { alphabet: ComponentProps<typeof LetterGrid>['letters'] }

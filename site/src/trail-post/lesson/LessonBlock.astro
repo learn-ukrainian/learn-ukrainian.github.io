@@ -16,7 +16,7 @@ const { block, sounds, number } = Astro.props;
 {'pictures' in block && <div class="pictures">{block.pictures.map(({ src, alt, caption }) => (
   <figure>
     <img src={src} alt={alt} width="400" height="240" />
-    {caption && <figcaption><Prose text={caption} /></figcaption>}
+    {caption && <figcaption><Prose text={caption} sounds={sounds} /></figcaption>}
   </figure>
 ))}</div>}
 {'row' in block && <p class="row">{block.row.map(({ url, text }) => <SayWord url={url} text={text} />)}</p>}
@@ -25,6 +25,10 @@ const { block, sounds, number } = Astro.props;
   <li>{image && <img src={image} alt="" width="120" height="120" />}<SayWord url={url} text={text} mark={mark} /> <span>{place ?? en}</span></li>
 ))}</ul>}
 {'list' in block && <ul class:list={['dictionary', { two: block.columns === 2 }]}>{block.list.map(({ url, text, en }) => <li><SayWord url={url} text={text} /><span>{en}</span></li>)}</ul>}
+{'table' in block && <table>
+  {block.head && <thead><tr>{block.head.map((name) => <th scope="col">{name}</th>)}</tr></thead>}
+  <tbody>{block.table.map((row) => <tr>{row.map((cell) => <td><Prose text={cell} sounds={sounds} /></td>)}</tr>)}</tbody>
+</table>}
 {'byHand' in block && <ul class="hands">{block.byHand.map(({ letter, image }) => <li><b lang="uk">{letter}</b><img src={image} alt={`${letter} by hand`} height="80" /></li>)}</ul>}
 {'guide' in block && <HandwritingGuide client:visible {...block.guide} />}
 {'alphabet' in block && <LetterGrid client:visible letters={block.alphabet} />}
