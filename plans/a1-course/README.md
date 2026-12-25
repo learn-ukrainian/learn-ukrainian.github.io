@@ -7,7 +7,7 @@ It is a draft until the independent Ukrainian review approves it. The findings o
 | --- | --- |
 | [`words-by-lesson.md`](words-by-lesson.md) | The readable page. Written from the tables; do not edit it. |
 | `words.tsv` | One row a word: where it is new, where it returns, meaning, stress, level, sources, doubts. |
-| `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review. |
+| `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review, and what it teaches. |
 | `standard-exceptions.tsv` | Words of the State Standard's lists that are not in the course, each with the reason. |
 | `check_words.py` | Checks the list. `--self-test` plants errors that must be caught. `--page` writes the page. |
 
@@ -32,7 +32,7 @@ one A1 textbook has 1,656.
 - **Load.** A lesson brings back at most 44 words, a review at most 77 (Unit 4, because of the hundreds).
   Most need only one line of practice.
 - **By ear.** In lessons 1-6 a word with a letter not yet taught is marked `ear`. The learner hears it first.
-- **Closed sets.** Lessons 13, 21, 31, 50, 51, 70 and 71 teach numbers, days, months or hours. A set is
+- **Closed sets.** The table marks the lessons that teach numbers, days, months or hours. A set is
   taught whole, so these lessons may have more words to use than the others.
 - **Forms.** `lemma` is the VESUM headword when the course teaches another form (`відчинено`, `навушники`).
   `also` has the feminine, a second form, or a plural the learner needs at once (`діти`, `люди`, `очі`).
@@ -76,6 +76,34 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 - **A letter is taught in the form of the Ukrainian school.** Compare it with a Ukrainian copybook, name the copybook in the
   plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
   the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
+
+## What is checked in each lesson
+
+The `teaches` column in [lessons.tsv](lessons.tsv) selects the checks and the teacher's questions.
+It follows the [outline](outline.md). A lesson can have several entries separated by semicolons.
+For example, lesson 29 has `conversation; grammar: accusative of things`. Lesson 26 has `review`.
+The lesson plan gives the details. Of 114 lessons, 93 are ordinary lessons, 14 are reviews and
+seven teach letters or handwriting.
+
+| The lesson teaches | What to check |
+| --- | --- |
+| All lessons | Can a beginner solve each exercise with the words and forms taught so far? Check the key, feedback, spelling, stress, dictionary forms and possible Russianisms. Check the language and length against the unit. The word table schedules later practice. |
+| Grammar | Show one new point in a situation before explaining it. Have learners use it in sentences. Look for forms taught too early. |
+| Conversation | Would people say this? Keep the right form of address. Give the learner a turn. |
+| A closed set | Include every member and practise each by ear and in writing, including those met earlier. |
+| Letters or handwriting | Check example words, handwriting, italics and the letters needed for each exercise. |
+| Review | Introduce no words or grammar. Bring back the unit's words and grammar. Finish with the task the unit promised. |
+
+Give the main passage the section ID `main-text`. The check counts Ukrainian words in its prose and
+dialogue lines, including one-letter words. Lesson 1 uses its original `hello` section. The five
+length bands come from the outline. The share of Ukrainian letters in the lesson prose is printed
+for guidance. Units 1–6 keep English directions, units 4–6 have bilingual headings and familiar
+instructions switch to Ukrainian from unit 7. The teacher judges the explanations against the unit.
+
+A `closed set` entry names the members by their `word` in `words.tsv`. A `TypeWords` dictation
+can cover both listening and writing. The check uses the dictionary readings of inflected answers.
+Run both automatic checks in step 5. The teacher receives the questions for the selected kinds,
+the unit sequence and the earlier grammar points.
 
 ## How a lesson is made
 

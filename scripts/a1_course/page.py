@@ -69,6 +69,7 @@ class Page:
     lines: list[Line] = field(default_factory=list)
     components: list[Component] = field(default_factory=list)
     exercises: list[Exercise] = field(default_factory=list)
+    passage: list[str] | None = None
     meanings: dict[str, str] = field(
         default_factory=dict
     )  # what the lesson presents as new, outside the exercises: word -> English
@@ -123,6 +124,12 @@ def read_page(path: Path, lesson: int) -> Page:
         button.insert_after(" ")
     for span in main.select("span + span"):  # letters shown side by side
         span.insert_before(" ")
+    passages = main.select("#main-text")
+    if not passages and lesson == 1:  # the original meeting scene predates the shared section name
+        passages = main.select("#hello")
+    passage = passages[0] if len(passages) == 1 else None
+    if passage:
+        page.passage = []
     place, exercise, level = "top of the page", None, 0
     for tag in main.find_all(True):
         if tag.find_parent("astro-island"):
@@ -139,6 +146,7 @@ def read_page(path: Path, lesson: int) -> Page:
         elif tag.name == "footer" or (exercise and tag.name == "section"):
             exercise = None
         inside = exercise is not None
+        in_passage = passage is not None and (tag is passage or any(parent is passage for parent in tag.parents))
         for name in LABELS:
             if label := _clean(str(tag.get(name) or "")):
                 page.lines.append(Line(label, place, "label", inside))
@@ -146,13 +154,18 @@ def read_page(path: Path, lesson: int) -> Page:
             data = {key: _decode(value) for key, value in json.loads(str(tag["props"])).items()}
             part = Component(json.loads(str(tag["opts"]))["name"], data, tag)
             page.components.append(part)
+            if in_passage and page.passage is not None and part.name == "DialogueBox":
+                page.passage.extend(text for key, text in strings(data.get("exchanges")) if key == "text")
             if exercise:
                 exercise.parts.append(part)
             page.lines += [
                 Line(_clean(text), place, "data", inside, key) for key, text in strings(data) if text.strip()
             ]
         elif tag.name in BLOCKS and (text := _own_text(tag)):
-            page.lines.append(Line(text, place, "heading" if tag.name in HEADINGS else "text", inside))
+            key = "instruction" if "task" in (tag.get("class") or ()) else ""
+            page.lines.append(Line(text, place, "heading" if tag.name in HEADINGS else "text", inside, key))
+            if in_passage and page.passage is not None and not inside and tag.name not in HEADINGS:
+                page.passage.append(text)
             if exercise and tag.name not in HEADINGS:
                 exercise.text.append(text)
     for row in main.select("#words li") + main.find_all("li"):  # the word list first: another list may say “at the end”

@@ -78,7 +78,8 @@ def lesson(parts: dict[str, dict], *, title: str = "Hello!", number: str = "Less
         for n, (name, props) in enumerate(parts.items(), 1)
     )
     return (
-        f"<html><body><main><p>{number}</p><h1>{title}</h1><p>Ukrainian has no articles.</p>{text}{letters}{exercises}{after}"
+        f"<html><body><main><p>{number}</p><h1>{title}</h1><p>Ukrainian has no articles.</p>"
+        f"<p id='main-text'>{'кіт ' * 15}</p>{text}{letters}{exercises}{after}"
         "<section id='words'><h2>Words from this lesson</h2><ul><li><button>кіт</button><span>cat</span></li></ul></section>"
         "</main></body></html>"
     )
@@ -89,7 +90,7 @@ ALL_LETTERS = island("LetterGrid", {"letters": [
 ]})  # fmt: skip
 
 
-ROW = {"lesson": 1, "unit": 1, "title": "Hello!", "kind": "lesson"}
+ROW = {"lesson": 1, "unit": 1, "title": "Hello!", "kind": "lesson", "teaches": "letters", "closed_set": ""}
 TAUGHT = "кіт кит сир вона́ та́то ка́ва вода́ я зва́ти до́брий день так ні ма́ма"
 TABLE = [
     {"lesson": 1, "word": plain(word), "lemma": plain(word), "stressed": word, "also": "", "first_met": "read"}
@@ -150,7 +151,9 @@ def run(
 def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: a check that fails on good text, or an exercise type with a rule that no test covers."""
     assert PARTS.keys() == RULES.keys()
-    assert run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS)) == (0, "0 fault(s) in 1 lesson(s)\n")
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS))
+    advice, result = out.splitlines()
+    assert "% Ukrainian" in advice and (code, result) == (0, "0 fault(s) in 1 lesson(s)")
 
 
 SORRY = "Sorry, I don't understand"
@@ -322,7 +325,8 @@ def test_the_whole_outline_can_pass() -> None:
     assert faults == []
 
     page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!")]
-    assert course.course_faults(page, {"title": page.title}, words, tables.LETTERS) == []
+    page.passage = ["кіт"] * 15
+    assert course.course_faults(page, {**ROW, "lesson": 2, "title": page.title}, words, tables.LETTERS) == []
 
 
 def test_the_word_list_gives_the_meaning(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -432,7 +436,8 @@ def test_the_words_follow_the_word_table(
 ) -> None:
     """Defect class: a lesson uses words the learner has not met, or leaves out its own."""
     page = lesson(PARTS, letters=ALL_LETTERS, text=text)
-    code, out = run(tmp_path, capsys, page, table=table, row={**ROW, "kind": kind})
+    row = {**ROW, "kind": kind, "teaches": "review" if kind == "review" else "letters"}
+    code, out = run(tmp_path, capsys, page, table=table, row=row)
     assert (code, reason in out) == (1 if reason else 0, True), out
 
 

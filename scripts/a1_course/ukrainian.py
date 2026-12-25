@@ -12,6 +12,7 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
+from scripts.a1_course.course import teaching
 from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
 
 APOSTROPHE = re.compile("[’ʼ]")  # the word table and VESUM write '
@@ -128,7 +129,9 @@ def _table_faults(page: Page, places: dict[str, str], facts: dict[str, Any], row
         taught |= dict.fromkeys(plain(forms).split(), entry["lesson"])
     cards = [card for part in page.components if part.name == "LetterGrid" for card in part.props["letters"]]
     shown = [*page.meanings, *(card["key_word"] for card in cards if card.get("note"))]
-    presented = {lemma for text in shown for lemma in lemmas(text)} if row["kind"] == "lesson" else set()
+    topics = teaching(row)
+    # Alphabet examples are introduced with a meaning before the vocabulary lesson.
+    presented = {lemma for text in shown for lemma in lemmas(text)} if "letters" in topics else set()
     small = {plain(word) for word in places if word[0].islower()}
     for word, place in places.items():
         fact, known = facts["words"][plain(word)], lemmas(word)
@@ -137,9 +140,32 @@ def _table_faults(page: Page, places: dict[str, str], facts: dict[str, Any], row
         is_name = plain(word) not in small and (fact.get("name") == "always" or (lesson is None and "name" in fact))
         if not fact["lemmas"] or is_name or known & presented:
             continue
-        if lesson is None or lesson > page.lesson:
+        if "review" in topics and lesson == page.lesson:
+            yield place, f"“{plain(word)}” is new in a review"
+        elif lesson is None or lesson > page.lesson:
             when = f"comes in lesson {lesson}" if lesson else "is not in the word table"
-            yield place, f"“{plain(word)}” {when}, and the lesson does not present it as new"
+            detail = ", and the lesson does not present it as new" if "letters" in topics else ""
+            yield place, f"“{plain(word)}” {when}{detail}"
+    if members := topics.get("closed set"):
+        heard, written = set(), set()
+        for exercise in page.exercises:
+            for part in exercise.parts:
+                for item in part.props.get("items") or []:
+                    if not isinstance(item, dict):
+                        continue
+                    sound = item.get("sound")
+                    if isinstance(sound, dict) and sound.get("url"):
+                        heard.update(lemmas(sound.get("text", "")))
+                    if part.name == "TypeWords":
+                        for answer in item.get("answers", []):
+                            written.update(lemmas(answer))
+                if part.name == "Handwriting":
+                    for line in part.props.get("lines", []):
+                        written.update(lemmas(line))
+        for member in members.split(", "):
+            for mode, practice in (("by ear", heard), ("in writing", written)):
+                if plain(member) not in practice:
+                    yield "closed set", f"“{member}” needs practice {mode}"
     met = {lemma for word in places for lemma in lemmas(word)}
     printed = {word.lower() for word in places if ACUTE in word}
     in_table = {entry["stressed"].lower() for entry in table}

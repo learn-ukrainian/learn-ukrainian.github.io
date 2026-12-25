@@ -1,0 +1,123 @@
+"""Lesson checks must follow the teaching plan even when the page itself omits the material."""
+
+from pathlib import Path
+
+import pytest
+
+from scripts.a1_course import course, text, ukrainian
+from scripts.a1_course.page import Page, plain, read_page
+from tests.a1_course.test_check import facts, island
+
+
+def lesson(number: int) -> dict:
+    return course.tables().table("lessons.tsv")[number - 1]
+
+
+def test_course_never_silently_drops_a_kind_or_a_closed_set_member() -> None:
+    data = course.tables()
+    rows = data.table("lessons.tsv")
+    words = data.table("words.tsv")
+    plans = [course.teaching(row) for row in rows]
+    assert len(plans) == 114
+    assert sum(bool({"letters", "handwriting"} & plan.keys()) for plan in plans) == 7
+    assert sum("review" in plan for plan in plans) == 14
+    assert sum("closed set" in plan for plan in plans) == 7
+    for row, plan in zip(rows, plans, strict=True):
+        if "closed set" in plan:
+            known = {w["word"] for w in words if w["lesson"] <= row["lesson"]}
+            assert set(plan["closed set"].split(", ")) <= known
+    for bad in ("", "grammer: number", "grammar", "grammar: a; grammar: b", "review", "closed set"):
+        with pytest.raises(ValueError):
+            course.teaching({**lesson(29), "teaches": bad})
+
+
+def test_teacher_gets_only_applicable_questions_and_the_whole_review_unit() -> None:
+    rows = course.tables().table("lessons.tsv")
+    meal = course.teacher_questions(lesson(29), rows)
+    photo = course.teacher_questions(lesson(26), rows)
+    assert "accusative" in meal and "reply" in meal and "italics" not in meal
+    assert "vocative" in photo and rows[17]["title"] in photo and "accusative" not in photo
+    assert "italics" in course.teacher_questions(lesson(8), rows)
+    assert lesson(50)["closed_set"] in course.teacher_questions(lesson(50), rows)
+
+
+def page_at(tmp_path: Path, number: int, body: str) -> Page:
+    path = tmp_path / "lesson.html"
+    path.write_text(f"<main><h1>Title</h1>{body}</main>", encoding="utf-8")
+    return read_page(path, number)
+
+
+@pytest.mark.parametrize(
+    ("unit", "low", "high"), [(3, 15, 40), (4, 40, 70), (9, 70, 100), (10, 100, 150), (14, 150, 200)]
+)
+def test_passage_limits_ignore_glosses_headings_and_exercises(tmp_path: Path, unit: int, low: int, high: int) -> None:
+    def faults(n: int) -> list:
+        body = f'<section id="main-text"><h2>Read / Ми</h2><p>{"я " * n} gloss</p></section><p>Ми</p>'
+        return text.unit_faults(page_at(tmp_path, 26, body), unit)
+
+    assert faults(low - 1) and faults(high + 1)
+    assert not faults(low) and not faults(high)
+    assert text.unit_faults(page_at(tmp_path, 26, "<p>text</p>"), unit)
+
+
+def test_wrong_language_role_is_not_hidden_by_the_overall_percentage(tmp_path: Path) -> None:
+    passage = f'<p id="main-text">{"ми " * 70}</p>'
+    for unit, bad in [(4, "<h2>Only English</h2>"), (7, island("Quiz", {"instruction": "Choose one."}))]:
+        assert text.unit_faults(page_at(tmp_path, 29, passage + bad), unit)
+        assert not text.unit_faults(page_at(tmp_path, 29, passage + "<h2>Read / Ми</h2>"), unit)
+
+
+def test_future_gloss_and_review_day_additions_do_not_count_as_known(tmp_path: Path) -> None:
+    table = course.tables().table("words.tsv")
+    word = next(w for w in table if w["lesson"] == 30)
+    for n in (26, 29):
+        page = page_at(tmp_path, n, f"<li><button>{word['stressed']}</button> gloss</li>")
+        row = {**word, "lesson": 26 if n == 26 else 30}
+        found = ukrainian.ukrainian_faults(page, facts(page.path), lesson(n), [row])
+        assert any(plain(word["word"]) in fault.reason for fault in found)
+        unlisted = ukrainian.ukrainian_faults(page, facts(page.path), lesson(n), [])
+        assert any("not in the word table" in fault.reason for fault in unlisted)
+
+
+def test_closed_set_needs_each_answer_written_and_heard_even_if_already_known(tmp_path: Path) -> None:
+    row = lesson(13)
+    members = course.teaching(row)["closed set"].split(", ")
+    table = [w for w in course.tables().table("words.tsv") if w["word"] in members]
+    items = [{"answers": [w["stressed"]], "sound": {"url": "/audio/x.mp3", "text": w["stressed"]}} for w in table]
+
+    def missing() -> list:
+        page = page_at(tmp_path, 13, "<h2>Exercise 1</h2>" + island("TypeWords", {"items": items}))
+        return [f for f in ukrainian.ukrainian_faults(page, facts(page.path), row, table) if f.place == "closed set"]
+
+    assert not missing()
+    items[0]["sound"] = {}
+    assert any("ear" in f.reason for f in missing())
+    items.pop(0)
+    assert any("writ" in f.reason for f in missing())
+
+
+def test_exercise_instructions_cannot_pad_a_short_dialogue(tmp_path: Path) -> None:
+    def faults(n: int) -> list:
+        talk = island("DialogueBox", {"exchanges": [{"text": "ми " * n, "translationEn": "one"}]}, "ми")
+        body = f'<div id="main-text"><h2>Read</h2><p>м<b>и</b></p><div data-exercise="1"><h3>Exercise 1</h3><p class="task">ми</p>{talk}</div></div>'
+        return text.unit_faults(page_at(tmp_path, 26, body), 3)
+
+    assert not faults(14)
+    assert faults(13)
+
+
+def test_command_checks_unit_even_without_dictionary_receipts(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """An incomplete preview must report length faults alongside missing receipts."""
+    from scripts.a1_course import check
+
+    folder = tmp_path / "preview/a1-lesson-29"
+    folder.mkdir(parents=True)
+    (tmp_path / "index.html").write_text("")
+    (folder / "index.html").write_text(
+        "<main><p>Lesson 29</p><h1>What are we eating?</h1><p id='main-text'>ми</p></main>"
+    )
+    assert check.main(["29", "--dist", str(tmp_path), "--data", str(tmp_path), "--receipt-dir", str(tmp_path)]) == 1
+    output = capsys.readouterr().out
+    assert "40–70" in output and "receipt" in output and "%" in output

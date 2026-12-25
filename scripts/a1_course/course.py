@@ -9,6 +9,7 @@ from pathlib import Path
 from types import ModuleType
 
 from scripts.a1_course.page import Fault, Page, plain
+from scripts.a1_course.text import unit_faults
 
 COURSE = Path(__file__).resolve().parents[2] / "plans/a1-course"
 ALPHABET = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
@@ -22,6 +23,8 @@ def tables() -> ModuleType:
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     vars(module)["table"] = cache(module.table)  # one reading for all lessons
+    for row in module.table("lessons.tsv"):
+        teaching(row)
     return module
 
 
@@ -44,7 +47,8 @@ def _by_ear(words: list[dict]) -> re.Pattern[str]:
 
 def course_faults(page: Page, row: dict, words: list[dict], letter_groups: list[str]) -> list[Fault]:
     """``row`` is the lesson in lessons.tsv, ``words`` the rows of words.tsv."""
-    faults = []
+    topics = teaching(row)
+    faults = unit_faults(page, row["unit"])
     if _same(page.title) != _same(row["title"]):
         faults.append(Fault(page.lesson, "title", f"is “{page.title}”, but the outline says “{row['title']}”"))
     numbers = [
@@ -54,6 +58,9 @@ def course_faults(page: Page, row: dict, words: list[dict], letter_groups: list[
         faults.append(
             Fault(page.lesson, "number", f"the page must say “Lesson {page.lesson}” first, not {numbers[:1]}")
         )
+
+    if not topics.keys() & {"letters", "handwriting"}:
+        return faults
 
     videos = [card.get("video") for card in _cards(page)]
     for card in _cards(page):
@@ -77,3 +84,78 @@ def course_faults(page: Page, row: dict, words: list[dict], letter_groups: list[
                         Fault(page.lesson, line.place, f"“{word}” has letters not taught yet: {' '.join(new)}")
                     )
     return list(dict.fromkeys(faults))
+
+
+def teaching(row: dict) -> dict[str, str]:
+    """Parse the same column for the built-page check and the teacher's plan packet."""
+    kinds = {
+        "letters",
+        "handwriting",
+        "grammar",
+        "conversation",
+        "closed set",
+        "review",
+        "reading",
+        "listening",
+        "writing",
+        "vocabulary",
+    }
+    topics: dict[str, str] = {}
+    for item in (row.get("teaches") or "").split("; "):
+        name, sep, detail = item.partition(": ")
+        needs_detail = name in {"grammar", "closed set"}
+        if name in topics or name not in kinds or bool(sep) != needs_detail or (sep and not detail.strip()):
+            raise ValueError(f"lessons.tsv lesson {row['lesson']}: invalid teaching point {item!r}")
+        topics[name] = detail
+    if (
+        ("review" in topics) != (row["kind"] == "review")
+        or ("closed set" in topics) != bool(row["closed_set"])
+        or row["kind"] not in {"lesson", "review"}
+        or ("review" in topics and topics.keys() & {"grammar", "letters", "handwriting", "closed set"})
+    ):
+        raise ValueError(f"lessons.tsv lesson {row['lesson']}: teaches disagrees with kind or closed_set")
+    return topics
+
+
+def teacher_questions(row: dict, lessons: list[dict]) -> str:
+    """Give the reader the sequence of grammar points and the questions that apply to this lesson."""
+    topics = teaching(row)
+    questions = [
+        f"## What this lesson teaches — {row['teaches']}",
+        "Can a beginner solve each task with the words and forms taught so far and see why only one answer works? "
+        "Which words or forms arrive too early? Does the language of explanations and directions suit the unit?",
+    ]
+    if point := topics.get("grammar"):
+        questions.append(
+            f"Where does the situation show {point} before its explanation? Is it the only new point? "
+            "Where does the learner use it in a sentence of their own?"
+        )
+    if "conversation" in topics:
+        questions.append(
+            "Would people in this situation speak this way? Does each speaker keep the right form "
+            "of address? What does the learner say in reply?"
+        )
+    if "closed set" in topics:
+        questions.append(f"Does the learner practise each member of {row['closed_set']} by ear and in writing?")
+    if topics.keys() & {"letters", "handwriting"}:
+        questions.append("Can the learner recognise each new letter in italics and write it after seeing how?")
+    if "review" in topics:
+        questions.append(
+            "Which words and grammar from each lesson in the unit return? Is anything new? "
+            "What does the learner do at the end to fulfil the unit goal?"
+        )
+    questions.append(
+        "Grammar already taught\n"
+        + "\n".join(
+            f"- {r['lesson']}. {point}"
+            for r in lessons
+            if int(r["lesson"]) < int(row["lesson"])
+            and r["unit"] != row["unit"]
+            and (point := teaching(r).get("grammar"))
+        )
+    )
+    questions.append(
+        "Unit sequence\n"
+        + "\n".join(f"- {r['lesson']}. {r['title']} — {r['teaches']}" for r in lessons if r["unit"] == row["unit"])
+    )
+    return "\n\n".join(questions)
