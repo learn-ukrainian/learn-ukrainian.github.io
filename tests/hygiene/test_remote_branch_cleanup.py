@@ -14,10 +14,20 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import ClassVar
 from urllib.error import URLError
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 import pytest
 import yaml
+from graphql import (
+    FieldNode,
+    InlineFragmentNode,
+    NamedTypeNode,
+    NonNullTypeNode,
+    OperationDefinitionNode,
+    OperationType,
+    VariableNode,
+)
+from graphql import parse as parse_graphql
 from lu_machinery.hygiene import remote_branch_cleanup as m
 
 from tests.common.github_cache_isolation import isolate_github_client_cache
@@ -60,6 +70,137 @@ def keep(text="main\n"):
     }
 
 
+def _assert_ref_selection(selection_set) -> None:
+    assert selection_set is not None and len(selection_set.selections) == 3
+    seen = set()
+    for sel in selection_set.selections:
+        assert isinstance(sel, FieldNode) and sel.alias is None and not sel.arguments and not sel.directives
+        if sel.name.value in {"name", "prefix"}:
+            assert sel.selection_set is None
+        elif sel.name.value == "target":
+            assert sel.selection_set is not None and len(sel.selection_set.selections) == 2
+            target_seen = set()
+            for tsel in sel.selection_set.selections:
+                if isinstance(tsel, FieldNode):
+                    assert (
+                        tsel.name.value == "oid"
+                        and tsel.alias is None
+                        and not tsel.arguments
+                        and not tsel.directives
+                        and tsel.selection_set is None
+                    )
+                    target_seen.add("oid")
+                elif isinstance(tsel, InlineFragmentNode):
+                    assert (
+                        tsel.type_condition is not None
+                        and tsel.type_condition.name.value == "Commit"
+                        and not tsel.directives
+                        and len(tsel.selection_set.selections) == 1
+                    )
+                    csel = tsel.selection_set.selections[0]
+                    assert (
+                        isinstance(csel, FieldNode)
+                        and csel.name.value == "committedDate"
+                        and csel.alias is None
+                        and not csel.arguments
+                        and not csel.directives
+                        and csel.selection_set is None
+                    )
+                    target_seen.add("Commit.committedDate")
+                else:
+                    raise AssertionError(f"unexpected target selection: {tsel}")
+            assert target_seen == {"oid", "Commit.committedDate"}
+        else:
+            raise AssertionError(f"unexpected ref field: {sel.name.value}")
+        seen.add(sel.name.value)
+    assert seen == {"name", "prefix", "target"}
+
+
+def _parse_graphql_batch(repo: str, payload: object) -> list[str]:
+    """Accept only the exact read-only branch-batch GraphQL query for ``repo``."""
+    assert isinstance(payload, dict) and set(payload) == {"query", "variables"}
+    query, variables = payload["query"], payload["variables"]
+    assert isinstance(query, str) and isinstance(variables, dict)
+    owner, repo_name = repo.split("/")
+    assert variables.get("owner") == owner and variables.get("repo") == repo_name
+    ref_count = len(variables) - 2
+    assert ref_count >= 1
+    assert set(variables) == {"owner", "repo", *(f"ref{i}" for i in range(ref_count))}
+    names = []
+    for i in range(ref_count):
+        qualified = variables[f"ref{i}"]
+        assert isinstance(qualified, str) and qualified.startswith("refs/heads/")
+        name = qualified.removeprefix("refs/heads/")
+        assert name
+        names.append(name)
+
+    doc = parse_graphql(query)
+    assert len(doc.definitions) == 1
+    op = doc.definitions[0]
+    assert isinstance(op, OperationDefinitionNode)
+    assert op.operation is OperationType.QUERY and op.name is None and not op.directives
+
+    declared = []
+    for vdef in op.variable_definitions or ():
+        assert vdef.default_value is None and not vdef.directives
+        assert isinstance(vdef.type, NonNullTypeNode)
+        assert isinstance(vdef.type.type, NamedTypeNode) and vdef.type.type.name.value == "String"
+        declared.append(vdef.variable.name.value)
+    assert len(declared) == len(variables) and set(declared) == set(variables)
+
+    assert len(op.selection_set.selections) == 1
+    repo_field = op.selection_set.selections[0]
+    assert isinstance(repo_field, FieldNode) and repo_field.alias is None and repo_field.name.value == "repository"
+    assert not repo_field.directives and repo_field.selection_set is not None
+    repo_arg_nodes = repo_field.arguments or ()
+    repo_args = {arg.name.value: arg.value for arg in repo_arg_nodes}
+    assert len(repo_arg_nodes) == 2 and set(repo_args) == {"owner", "name"}
+    assert isinstance(repo_args["owner"], VariableNode) and repo_args["owner"].name.value == "owner"
+    assert isinstance(repo_args["name"], VariableNode) and repo_args["name"].name.value == "repo"
+
+    repo_selections = repo_field.selection_set.selections
+    assert len(repo_selections) == 2 + ref_count
+    seen_fields = set()
+    for sel in repo_selections:
+        assert isinstance(sel, FieldNode) and not sel.directives
+        if sel.name.value in {"databaseId", "nameWithOwner"}:
+            assert sel.alias is None and not sel.arguments and sel.selection_set is None
+            seen_fields.add(sel.name.value)
+        else:
+            assert sel.name.value == "ref" and sel.alias is not None
+            alias = sel.alias.value
+            assert alias.startswith("r") and alias[1:].isdigit()
+            idx = int(alias[1:])
+            assert alias == f"r{idx}" and 0 <= idx < ref_count
+            sel_args = sel.arguments or ()
+            assert len(sel_args) == 1
+            arg = sel_args[0]
+            assert arg.name.value == "qualifiedName"
+            assert isinstance(arg.value, VariableNode) and arg.value.name.value == f"ref{idx}"
+            _assert_ref_selection(sel.selection_set)
+            seen_fields.add(alias)
+    assert seen_fields == {"databaseId", "nameWithOwner", *(f"r{i}" for i in range(ref_count))}
+    return names
+
+
+def _build_graphql_batch(api: API, names: list[str]) -> dict:
+    repo_obj = api.objects[""]
+    repository_data: dict[str, object] = {
+        "databaseId": repo_obj["id"],
+        "nameWithOwner": repo_obj["full_name"],
+    }
+    for i, name in enumerate(names):
+        branch_obj = api.objects[f"branches/{quote(name, safe='')}"]
+        head_sha = branch_obj["commit"]["sha"]
+        commit_obj = api.objects[f"git/commits/{head_sha}"]
+        repository_data[f"r{i}"] = {
+            "name": branch_obj["name"],
+            "prefix": "refs/heads/",
+            "target": {"oid": head_sha, "committedDate": commit_obj["committer"]["date"]},
+        }
+    return {"data": {"repository": repository_data}}
+
+
 class API(m.GitHub):
     def __init__(self):
         super().__init__(REPO, "fixture")
@@ -75,7 +216,16 @@ class API(m.GitHub):
         self.calls = []
         self.before_get = None
 
-    def get(self, endpoint):
+    def get(self, endpoint="", *, graphql=None):
+        if graphql is not None:
+            assert endpoint == ""
+            names = _parse_graphql_batch(self.repo, graphql)
+            for name in names:
+                branch_endpoint = f"branches/{quote(name, safe='')}"
+                self.calls.append(branch_endpoint)
+                if self.before_get:
+                    self.before_get(branch_endpoint)
+            return copy.deepcopy(_build_graphql_batch(self, names)), ""
         self.calls.append(endpoint)
         if self.before_get:
             self.before_get(endpoint)
@@ -615,45 +765,61 @@ def wire_api(api, monkeypatch):
         calls.append(url)
         # Even numeric Link paths must never become request destinations.
         root = f"{m.API}/repos/{REPO}"
-        if url == root:
-            endpoint = ""
+        if url == f"{m.API}/graphql":
+            assert request.get_method() == "POST"
+            assert request.data is not None
+            assert request.get_header("Content-type") == "application/json"
+            assert request.get_header("Authorization") == "Bearer fixture"
+            assert request.get_header("Accept") == "application/vnd.github+json"
+            assert request.get_header("X-github-api-version") == "2022-11-28"
+            assert request.get_header("Cache-control") == "no-cache"
+            names = _parse_graphql_batch(REPO, json.loads(request.data.decode("utf-8")))
+            data = _build_graphql_batch(api, names)
+            link = ""
         else:
-            assert url.startswith(f"{root}/")
-            endpoint = url.removeprefix(f"{root}/")
-        parsed = urlsplit(endpoint)
-        query = parse_qs(parsed.query)
-        link = ""
-        if "page" in query:
-            assert query["per_page"] == ["100"]
-            page = int(query["page"][0])
-            collection = parsed.path
-            assert query == ({"state": ["open"]} if collection == "pulls" else {}) | {
-                "per_page": ["100"],
-                "page": [str(page)],
-            }
-            if collection == "branches":
-                data = [api.objects["branches/main"]] if page == 1 else [api.objects["branches/stale"]]
+            assert request.get_method() == "GET"
+            assert request.data is None
+            if url == root:
+                endpoint = ""
             else:
-                open_pr = pr()
-                open_pr["head"]["sha"] = api.objects["branches/stale"]["commit"]["sha"]
-                if options["pr_role"] == "base":
-                    open_pr["head"]["ref"] = "stacked-tip"
-                    open_pr["base"]["ref"] = "stale"
-                data = (
-                    [pr(name="unrelated", number=2)] if page == 1 else ([open_pr] if options["pr_on_page_two"] else [])
-                )
-            path = f"repositories/{REPO_ID}" if options["numeric"] else f"repos/{REPO}"
-            filters = "state=open&" if collection == "pulls" else ""
-            collection_url = f"{m.API}/{path}/{collection}?{filters}per_page=100"
-            if page == 1:
-                link = f'<{collection_url}&page=2>; rel="next", <{collection_url}&page=2>; rel="last"'
-                if options["bad_link"] and collection == "pulls":
-                    link = options["bad_link"]
+                assert url.startswith(f"{root}/")
+                endpoint = url.removeprefix(f"{root}/")
+            parsed = urlsplit(endpoint)
+            query = parse_qs(parsed.query)
+            link = ""
+            if "page" in query:
+                assert query["per_page"] == ["100"]
+                page = int(query["page"][0])
+                collection = parsed.path
+                assert query == ({"state": ["open"]} if collection == "pulls" else {}) | {
+                    "per_page": ["100"],
+                    "page": [str(page)],
+                }
+                if collection == "branches":
+                    data = [api.objects["branches/main"]] if page == 1 else [api.objects["branches/stale"]]
+                else:
+                    open_pr = pr()
+                    open_pr["head"]["sha"] = api.objects["branches/stale"]["commit"]["sha"]
+                    if options["pr_role"] == "base":
+                        open_pr["head"]["ref"] = "stacked-tip"
+                        open_pr["base"]["ref"] = "stale"
+                    data = (
+                        [pr(name="unrelated", number=2)]
+                        if page == 1
+                        else ([open_pr] if options["pr_on_page_two"] else [])
+                    )
+                path = f"repositories/{REPO_ID}" if options["numeric"] else f"repos/{REPO}"
+                filters = "state=open&" if collection == "pulls" else ""
+                collection_url = f"{m.API}/{path}/{collection}?{filters}per_page=100"
+                if page == 1:
+                    link = f'<{collection_url}&page=2>; rel="next", <{collection_url}&page=2>; rel="last"'
+                    if options["bad_link"] and collection == "pulls":
+                        link = options["bad_link"]
+                else:
+                    link = f'<{collection_url}&page=1>; rel="prev", <{collection_url}&page=1>; rel="first"'
+                assert page in {1, 2}
             else:
-                link = f'<{collection_url}&page=1>; rel="prev", <{collection_url}&page=1>; rel="first"'
-            assert page in {1, 2}
-        else:
-            data = api.objects[endpoint]
+                data = api.objects[endpoint]
         response = io.BytesIO(json.dumps(data).encode())
         response.status = 200
         response.headers = {"Link": link}
