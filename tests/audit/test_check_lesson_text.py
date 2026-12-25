@@ -19,7 +19,7 @@ PLAN = Path("/repo/curriculum/l2-uk-en/plans/bio/someone.yaml")
     ("line", "problem", "repair"),
     [
         ("Гельсінських угод 1975 pоку", "Latin letters inside «pоку»", "року"),
-        ("Прислів'я Аlіа", "Cyrillic letters inside «Аlіа»", "Alia"),
+        ("Прислів’я Аlіа", "Cyrillic letters inside «Аlіа»", "Alia"),
         ("Людовик V\u0406", "Cyrillic letters inside", "VI"),
         ("«Бои\u0306ко»", "«й» is stored as two characters", "single letter й"),
         ("за лю\u00adдину", "U+00AD", "check the word"),
@@ -141,3 +141,195 @@ def test_unreadable_base_is_not_reported_as_clean(capsys: pytest.CaptureFixture[
     """Fails when git cannot answer and the check still reports success."""
     assert check.main(["--changed-vs-base", "no-such-ref-14258"]) == 2
     assert "no-such-ref-14258" in capsys.readouterr().err
+
+
+# --- AC-01 (#14219): Four deterministic language checks ---
+
+
+LESSON = Path("/repo/site/src/data/history/lessons/someone/lesson.json")
+MDX = Path("/repo/site/src/content/docs/b1/someone.mdx")
+
+
+@pytest.mark.parametrize(
+    ("line", "path", "problem"),
+    [
+        ("Це його ім'я та пам'ять.", DRAFT, "apostrophe"),
+        ("Це його пʼять книжок.", DRAFT, "apostrophe"),
+        ('Він сказав "добрий день" голосно.', DRAFT, "quotation"),
+        ("Він сказав “добрий день” голосно.", DRAFT, "curly quotes"),
+        ("«Скільки виявлено “базік”»", DRAFT, "curly quotes"),
+        ("Бояри боялися Романа „як блискавицї“.", DRAFT, "inner quotes"),
+        ('"title": "«Скільки виявлено “базік”»",', LESSON, "curly quotes"),
+    ],
+)
+def test_bad_quotes_and_apostrophes_are_errors(line: str, path: Path, problem: str) -> None:
+    """Fails when wrong Ukrainian quotation marks or apostrophe characters slip past the check."""
+    findings = check.scan_text(line, path)
+    assert any(f.level == "error" and problem in f.problem for f in findings), findings
+
+
+@pytest.mark.parametrize(
+    ("line", "path"),
+    [
+        ("Він сказав: «Це „своя“ земля» і назвав ім’я.", DRAFT),
+        ('The English word "cat" means «кіт» in Ukrainian.', DRAFT),
+        ("The Ukrainian word “ма́ма” means “mum”.", DRAFT),
+        ('there." **Куди?** means "going there."', MDX),
+        ('"html": "<p>Слово <q>роман „Дім“</q> і пам’ять.</p>",', ENTRY),
+        ('"en": "The guards asked: “Why no protective clothing?”",', LESSON),
+        ('"title": "Іван Франко",', ENTRY),
+    ],
+)
+def test_correct_quotes_and_apostrophes_stay_quiet(line: str, path: Path) -> None:
+    """Fails when valid Ukrainian «»/„“/’ typography, English quotes or JSON syntax trigger a false alarm."""
+    assert check.scan_text(line, path) == []
+
+
+@pytest.mark.parametrize(
+    ("text", "path", "problem"),
+    [
+        ('{\n  "glossary": [\n    {"word": "кі\u0301т", "meaning": "тварина", "source": "УМІФ"}\n  ]\n}', ENTRY, "one-syllable"),
+        ('{\n  "glossary": [\n    {"word": "кни\u0300га", "meaning": "видання", "source": "УМІФ"}\n  ]\n}', ENTRY, "stress format"),
+        ('{\n  "glossary": [\n    {"word": "м\u0301ама", "meaning": "мати", "source": "УМІФ"}\n  ]\n}', ENTRY, "not on a vowel"),
+        ('{\n  "glossary": [\n    {"word": "книга", "meaning": "видання", "source": "УМІФ"}\n  ]\n}', ENTRY, "missing stress"),
+        ('{\n  "glossary": [\n    {"word": "молоко\u0301\u0301", "meaning": "напій", "source": "УМІФ"}\n  ]\n}', ENTRY, "multiple stress"),
+        ('{\n  "sections": [{"blocks": [{"type": "words", "items": [{"word": "ді\u0301м", "meaning": "хата"}]}]}]\n}', LESSON, "one-syllable"),
+        ("## Слова\n\n- **гетьман** {#w-h} — керівник.\n", DRAFT, "missing stress"),
+        ('<VocabCard client:only="react" words={JSON.parse(`[{"word":"ді\u0301м","translation":"house"}]`)} />\n', MDX, "one-syllable"),
+    ],
+)
+def test_word_list_stress_mistakes_are_errors(text: str, path: Path, problem: str) -> None:
+    """Fails when word-list stress format, vowel placement, monosyllable or missing-stress rules miss a defect."""
+    findings = check.scan_text(text, path)
+    assert any(f.level == "error" and problem in f.problem for f in findings), findings
+
+
+@pytest.mark.parametrize(
+    ("text", "path"),
+    [
+        (
+            '{\n  "glossary": [\n'
+            '    {"word": "князь", "meaning": "правитель", "source": "УМІФ"},\n'
+            '    {"word": "ге́тьман", "meaning": "очільник", "source": "УМІФ"},\n'
+            '    {"word": "євша́н-зі́лля", "meaning": "трава", "source": "УМІФ"},\n'
+            '    {"word": "На́кладом Ольги Франко", "meaning": "видання", "source": "УМІФ"}\n'
+            "  ]\n}",
+            ENTRY,
+        ),
+        (
+            '{\n  "sections": [{"blocks": [{"type": "words", "items": [\n'
+            '    {"word": "січ", "meaning": "укріплення"},\n'
+            '    {"word": "сестра́-жалібни́ця", "meaning": "медсестра"}\n'
+            "  ]}]}]\n}",
+            LESSON,
+        ),
+        ("## Слова {#words}\n\n- **майда́н** {#w-m} — площа.\n- **дім** {#w-d} — хата.\n", DRAFT),
+    ],
+)
+def test_valid_word_list_stress_stays_quiet(text: str, path: Path) -> None:
+    """Fails when valid monosyllables, stressed polysyllables or hyphenated compounds trigger a false alarm."""
+    assert check.scan_text(text, path) == []
+
+
+@pytest.mark.parametrize(
+    ("text", "path", "level", "problem"),
+    [
+        ('{\n  "glossary": [{"word": "ге́тьман", "meaning": "очільник", "source": "СУМ-11"}]\n}', ENTRY, "error", "СУМ-11"),
+        ("Значення за https://sum.in.ua/s/hetman подано тут.", DRAFT, "error", "СУМ-11"),
+        ("Значення взято зі Словника української мови в 11 томах (1970–1980).", DRAFT, "error", "СУМ-11"),
+        ('{\n  "glossary": [{"word": "ге́тьман", "meaning": "очільник", "source": "Словарь Ожегова"}]\n}', ENTRY, "error", "Russian"),
+        ('{\n  "glossary": [{"word": "ге́тьман", "meaning": "очільник", "source": "Толковый словарь русского языка"}]\n}', ENTRY, "error", "Russian"),
+        ("Наголос перевірено на https://gramota.ru/slovari/.", DRAFT, "error", "Russian"),
+        ('{\n  "glossary": [{"word": "ге́тьман", "meaning": "очільник", "source": "Словарь древнерусского языка"}]\n}', ENTRY, "error", "Russian"),
+        ('"evidence": "<strong>32.</strong> <a href=\\"https://archive.org/details/aruzr-3-1\\">АЮЗР, ч. III, т. 1, с. 31</a>.",', ENTRY, "warning", "Russian"),
+    ],
+)
+def test_forbidden_sources_are_detected(text: str, path: Path, level: str, problem: str) -> None:
+    """Fails when СУМ-11 or a Russian-language source for meaning, form or stress is missed."""
+    findings = check.scan_text(text, path)
+    assert any(f.level == level and problem in f.problem for f in findings), findings
+
+
+@pytest.mark.parametrize(
+    ("text", "path"),
+    [
+        ('{\n  "glossary": [{"word": "ге́тьман", "meaning": "очільник", "source": "УМІФ · СУМ-20 (копія slovnyk.me)"}]\n}', ENTRY),
+        ('"evidence": "<strong>121.</strong> Самовидець, с. 75: «множество народа, а найболше людей войсковых было».",', ENTRY),
+        ('"html": "<p>Лист: <q>Прости, любезный, что солгал я</q> (<span class=\\"src-w\\">Переклад</span>).</p>",', ENTRY),
+        ('"html": "<p>Переклад за рукописом. Перша публікація життєпису в журналі «Киевская старина», 1886.</p>",', ENTRY),
+        ('"credit": "Фреска · Константинъ, 2024 · CC BY-SA 4.0",', ENTRY),
+    ],
+)
+def test_allowed_sources_and_quoted_historical_documents_stay_quiet(text: str, path: Path) -> None:
+    """Fails when СУМ-20, quoted historical documents, first-print notes or photo credits trigger a false alarm."""
+    assert check.scan_text(text, path) == []
+
+
+def test_proper_name_spelling_variants_flagged_and_cases_ignored(tmp_path: Path) -> None:
+    """Fails when two spellings of one proper name are missed, or different cases of one name are flagged."""
+    bio_a = tmp_path / "site/src/data/bio/entries/alpha/entry.json"
+    bio_b = tmp_path / "site/src/data/bio/entries/beta/entry.json"
+    bio_a.parent.mkdir(parents=True)
+    bio_b.parent.mkdir(parents=True)
+    bio_a.write_text(
+        '{"published": true, "chapters": [{"paragraphs": [{"text": ['
+        '"У місті Києві та біля Києва стояв полковник Ґалаґан, писав літописець Граб’янка і згадував про Січ та Січчю, Поділля, Поділлю й Поділлям, Лозанна, а також про Галицько-Волинського князя."'
+        "]}]}]}",
+        encoding="utf-8",
+    )
+    bio_b.write_text(
+        '{"published": true, "chapters": [{"paragraphs": [{"text": ['
+        '"До Києва прибув полковник Галагана, згадав Грабянка про Січ, Поділлі, у Лозанні й Галицько Волинського князя."'
+        "]}]}]}",
+        encoding="utf-8",
+    )
+    index = check.collect_published_names(tmp_path)
+    conflicts = check.proper_name_conflicts(index)
+    joined = "\n".join(f"{c.forms}" for c in conflicts)
+    assert "Ґалаґан" in joined and "Галагана" in joined, conflicts
+    assert "Граб’янка" in joined and "Грабянка" in joined, conflicts
+    assert "Галицько-Волинського" in joined and "Галицько Волинського" in joined, conflicts
+    # Different cases of one spelling (Києві/Києва, Січ/Січчю, Поділля/Поділлі/Поділлям, Лозанна/Лозанні) must NOT be flagged.
+    assert "Києві" not in joined and "Січчю" not in joined and "Поділлям" not in joined and "Лозанні" not in joined, conflicts
+
+    # Scanning a new line with a conflicting spelling emits a warning (never blocks).
+    findings = check.scan_text("Після цього полковник Галаган вирушив далі.\n", DRAFT, published_names=index)
+    assert any(f.level == "warning" and "Ґалаґан" in f.problem for f in findings), findings
+    assert all(f.level != "error" for f in findings)
+
+
+def test_known_findings_ratchet_refuses_new_entries_and_allows_shrinking(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fails when known_text_findings.json is allowed to grow instead of only getting shorter."""
+    monkeypatch.setattr(check, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(check_no_internal_ids, "PROJECT_ROOT", tmp_path)
+    known = tmp_path / "scripts/audit/known_text_findings.json"
+    known.parent.mkdir(parents=True)
+    base_data = (
+        '{"schema": "known-text-findings.v1", "findings": [\n'
+        '  {"page": "site/src/data/bio/entries/a/entry.json", "line": 10, "kind": "quotes", "level": "error", "text": "“слово”"},\n'
+        '  {"page": "site/src/data/bio/entries/b/entry.json", "line": 20, "kind": "quotes", "level": "error", "text": "“інше”"}\n'
+        "]}\n"
+    )
+    known.write_text(base_data, encoding="utf-8")
+    _git(tmp_path, "init", "-q", "-b", "main")
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-q", "-m", "base")
+
+    # Shrinking is allowed.
+    known.write_text(
+        '{"schema": "known-text-findings.v1", "findings": [\n'
+        '  {"page": "site/src/data/bio/entries/a/entry.json", "line": 10, "kind": "quotes", "level": "error", "text": "“слово”"}\n'
+        "]}\n",
+        encoding="utf-8",
+    )
+    assert check.main(["--changed-vs-base", "main"]) == 0
+
+    # Growing is refused.
+    known.write_text(
+        '{"schema": "known-text-findings.v1", "findings": [\n'
+        '  {"page": "site/src/data/bio/entries/a/entry.json", "line": 10, "kind": "quotes", "level": "error", "text": "“слово”"},\n'
+        '  {"page": "site/src/data/bio/entries/c/entry.json", "line": 30, "kind": "quotes", "level": "error", "text": "“нове”"}\n'
+        "]}\n",
+        encoding="utf-8",
+    )
+    assert check.main(["--changed-vs-base", "main"]) == 1
