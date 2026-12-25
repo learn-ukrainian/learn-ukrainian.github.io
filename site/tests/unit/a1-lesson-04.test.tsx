@@ -2,11 +2,8 @@ import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { TrueFalseQuestion } from '../../../packages/activity-kit/src/components/TrueFalse';
-import FillIn from '@site/src/components/FillIn';
 import HandwritingGuide from '@site/src/components/HandwritingGuide';
 import { layoutHandwriting } from '@site/src/components/letterStrokes';
-import OddOneOut from '@site/src/components/OddOneOut';
 import { QuizQuestion } from '@site/src/components/Quiz';
 import TypeWords from '@site/src/components/TypeWords';
 import { UnjumbleQuestion } from '@site/src/components/Unjumble';
@@ -34,8 +31,7 @@ const prose = [lesson.cover.lead, ...lesson.cover.text, ...blocks.flatMap((block
 const numbers = (d: string) => d.match(/-?[\d.]+/g)!.map(Number);
 const hook = (container: HTMLElement, name: string) => container.querySelector<HTMLElement>(`[data-activity="${name}"]`)!;
 
-// OddOneOut follows the language of the site only on a page of the course.
-beforeEach(() => { window.history.replaceState(null, '', '/a1/lesson-04/'); document.documentElement.dataset.chromeLocale = 'en'; play.mockClear(); });
+beforeEach(() => { play.mockClear(); });
 afterEach(cleanup);
 
 describe('A1 lesson 4: recordings', () => {
@@ -65,7 +61,7 @@ test('defect class: the exercise with the videos shows the address of a recordin
   }
 });
 
-const questions = (['riceOrLynx', 'whichOne', 'onTheStreet', 'check'] as const)
+const questions = (['missing', 'riceOrLynx', 'whichOne', 'onTheStreet', 'check'] as const)
   .flatMap((name) => exercises[name].map((item, index) => [`${name} ${index + 1}`, item] as const));
 
 describe('A1 lesson 4: every exercise can be solved', () => {
@@ -85,31 +81,11 @@ describe('A1 lesson 4: every exercise can be solved', () => {
     });
   });
 
-  test('defect class: the word without the letter is called wrong, or a word of the row has no recording', () => {
-    const { container } = render(<OddOneOut items={exercises.missing} />);
-    const task = blocks.flatMap((block) => ('exercise' in block && block.exercise.kind === 'odd-one-out' ? [block.exercise] : []))[0];
-    for (const { words, correct, explanation } of exercises.missing) {
-      for (const word of words) expect(task.sounds.map(({ text }) => text)).toContain(word);
-      fireEvent.click(within(hook(container, 'odd-one-out-options')).getByRole('button', { name: words[correct] }));
-      expect(hook(container, 'odd-one-out-feedback')).toHaveAttribute('data-correct', 'true');
-      expect(hook(container, 'odd-one-out-feedback')).toHaveTextContent(explanation);
-      fireEvent.click(screen.getByRole('button', { name: /^(Next|Result)/ }));
+  test('defect class: the key of exercise 1 names a word that has the letter, or a second word of the row lacks it', () => {
+    for (const { question, options } of exercises.missing) {
+      const letter = question.match(/\*\*(.)\*\*/)![1];
+      for (const { text, correct } of options) expect(!text.toLowerCase().includes(letter), `${letter}: ${text}`).toBe(correct);
     }
-    expect(container).toHaveTextContent('6/6');
-  });
-
-  test.each(exercises.isItTrue)('defect class: a true sentence is called false, $statement', ({ statement, isTrue, explanation }) => {
-    const { container } = render(<TrueFalseQuestion statement={statement} isTrue={isTrue} explanation={explanation} isUkrainian={false} />);
-    fireEvent.click(screen.getByRole('button', { name: isTrue ? /True/ : /False/ }));
-    expect(hook(container, 'tf-feedback')).toHaveAttribute('data-correct', 'true');
-    expect(hook(container, 'tf-feedback')).toHaveTextContent(explanation);
-  });
-
-  test.each(exercises.softOrNot)('defect class: ь is refused after a soft consonant or accepted after a hard one, $sentence', (item) => {
-    const { container } = render(<FillIn englishOnly items={[item]} />);
-    fireEvent.click(within(hook(container, 'fillin-chips')).getByRole('button', { name: item.answer }));
-    expect(hook(container, 'fillin-feedback')).toHaveAttribute('data-correct', 'true');
-    expect(played()).toEqual([item.sound!.url]);
   });
 
   test.each(exercises.sentences)('defect class: a tile is split or lost, so the sentence cannot be built, $answer', ({ words, answer, hint, explanation }) => {

@@ -325,15 +325,6 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
       if (index < task.data.items.length - 1) await press('Next');
     }
   },
-  async OddOneOut(task) {
-    for (const { words, correct, explanation } of task.data.items) {
-      const word = words[task.wrong ? (correct + 1) % words.length : correct];
-      await task.pick(task.hook('odd-one-out-options'), word);
-      await task.told(task.hook('odd-one-out-feedback'), !task.wrong, [explanation]);
-      await task.heard(task.data.sounds.find(({ text }: Data) => text === word)?.url ?? 'of the chosen word');
-      await task.button(/^(Next|Result)/);
-    }
-  },
   async TrueFalseQuestion(task) {
     const { isTrue, explanation, sound } = task.data;
     await task.hook('tf-buttons').getByRole('button', { name: isTrue === task.wrong ? /False/ : /True/ }).click();

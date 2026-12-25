@@ -10,7 +10,6 @@ import type ImageToLetter from '../../components/ImageToLetter';
 import type LetterGrid from '../../components/LetterGrid';
 import type { MarkTheWordsActivityProps } from '../../components/MarkTheWords';
 import type MatchUpAloud from '../../components/MatchUpAloud';
-import type OddOneOut from '../../components/OddOneOut';
 import type Order from '../../components/Order';
 import type Quiz from '../../components/Quiz';
 import type { ItemSound } from '../../components/SayWord';
@@ -62,7 +61,6 @@ export type LessonExercise =
   | Task<'order', ComponentProps<typeof Order>>
   | Task<'talk', ComponentProps<typeof DialogueBox> & { instruction: string }>
   | Task<'sort', ComponentProps<typeof GroupSort>>
-  | Task<'odd-one-out', ComponentProps<typeof OddOneOut> & { sounds: ItemSound[] }>
   | Task<'true-false', { instruction: string; items: (TrueFalseQuestionProps & { image: { src: string; alt: string }; sound: ItemSound })[] }>
   | Task<'unjumble', { instruction: string; items: (UnjumbleQuestionProps & { sound: ItemSound })[] }>;
 

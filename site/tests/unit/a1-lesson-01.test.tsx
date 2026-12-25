@@ -426,7 +426,7 @@ describe('A1 lesson page: one template for every lesson', () => {
   test('defect class: a kind of exercise or block is allowed in the data but the page shows nothing for it', () => {
     const types = source('trail-post/lesson/lesson.ts');
     const kinds = [...types.matchAll(/\| Task<'([a-z-]+)'/g)].map((match) => match[1]);
-    expect(kinds).toHaveLength(17);
+    expect(kinds).toHaveLength(16);
     for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
     const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
     expect(fields).toHaveLength(14);

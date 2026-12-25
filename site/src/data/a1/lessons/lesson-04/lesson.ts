@@ -129,9 +129,9 @@ const ask = (question: string, options: Option[], sounds: ItemSound[], extra: Ex
   question, options: options.map(([option, correct]) => ({ text: option, correct })), optionWhy: options.map(([, , why]) => why), sounds, ...extra,
 });
 const hear = (key: Key, label: string): Extra => ({ host: { kind: 'audio', url: url(key), label } });
-const odd = (letter: string, words: Key[], right: Key, explanation: string) => ({
-  prompt: letter, words: words.map((key) => recordings[key].uk), correct: words.indexOf(right), explanation, kind: 'letter' as const,
-});
+const without = (letter: string, words: Key[], right: Key, why: string) =>
+  ask(`Which word has no **${letter}**?`, words.map((key) => [recordings[key].uk, key === right, key === right ? why : recordings[key].uk === letter ? `${letter} is the letter itself.` : `${recordings[key].uk} has ${letter}.`]), said(right),
+    { option_media: words.map((key) => ({ kind: 'audio', src: url(key) })) });
 const pictures = {
   rys: ['rice', 'rice', 'рис, “rice”, ends in a hard с.'], 'rys-soft': ['lynx', 'a lynx', 'рись, “lynx”, ends in a soft с.'],
   bulka: ['roll', 'a bread roll', 'бу́лка, “bread roll”, has a hard л.'], 'bulka-soft': ['bubble', 'a bubble', 'бу́лька, “bubble”, has a soft л.'],
@@ -158,12 +158,12 @@ const shown = (src: string, alt: string, statement: string, isTrue: boolean, exp
 
 export const exercises = {
   missing: [
-    odd('б', ['bank', 'druh', 'khlib', 'hryb'], 'druh', 'друг has г, but no б.'),
-    odd('з', ['zub', 'muzei', 'sil', 'mahazyn'], 'sil', 'сіль has с, but no з.'),
-    odd('г', ['druh', 'hryb', 'mahazyn', 'bank'], 'bank', 'банк has б, but no г.'),
-    odd('й', ['mahazyn', 'muzei', 'yohurt', 'andrii'], 'mahazyn', 'In магази́н, и has no curved mark above it.'),
-    odd('я', ['mariia', 'ya', 'andrii', 'natalia'], 'andrii', 'Андрі́й has а and й, but no я.'),
-    odd('ь', ['den', 'syn', 'sil', 'hotel'], 'syn', 'син ends in н, with no letter after it.'),
+    without('б', ['bank', 'druh', 'khlib', 'hryb'], 'druh', 'друг has г, but no б.'),
+    without('з', ['zub', 'muzei', 'sil', 'mahazyn'], 'sil', 'сіль has с, but no з.'),
+    without('г', ['druh', 'hryb', 'mahazyn', 'bank'], 'bank', 'банк has б, but no г.'),
+    without('й', ['mahazyn', 'muzei', 'yohurt', 'andrii'], 'mahazyn', 'In магази́н, и has no curved mark above it.'),
+    without('я', ['mariia', 'ya', 'andrii', 'natalia'], 'andrii', 'Андрі́й has а and й, but no я.'),
+    without('ь', ['den', 'syn', 'sil', 'hotel'], 'syn', 'син ends in н, with no letter after it.'),
   ],
   watch: sixLetters.filter(([upper]) => upper !== 'Ь').map(([upper, word, , video]) => ({
     video: `https://www.youtube.com/watch?v=${video}`, letter: `${upper} ${upper.toLowerCase()}`, word: recordings[word].uk,
@@ -308,7 +308,7 @@ export const lesson: Lesson = {
         { p: 'Signs often use capitals. You now know every letter on these five.' },
         { pictures: [onSign('bread', 'khlib'), onSign('shop', 'mahazyn'), onSign('bank', 'bank'), onSign('museum', 'muzei'), onSign('hotel', 'hotel')] },
         { heading: 'Exercises' },
-        { exercise: { kind: 'odd-one-out', name: 'The missing letter', instruction: 'Choose the one word that doesn’t contain the letter shown.', items: exercises.missing, sounds: said('bank', 'druh', 'khlib', 'hryb', 'zub', 'muzei', 'sil', 'mahazyn', 'yohurt', 'andrii', 'mariia', 'ya', 'natalia', 'den', 'syn', 'hotel') } },
+        { exercise: { kind: 'quiz', name: 'The missing letter', instruction: 'Choose the one word that doesn’t contain the letter.', questions: exercises.missing } },
         { exercise: { kind: 'watch', name: 'With Anna', instruction: 'Watch Anna, then say each letter and its word aloud. The soft sign has the next part to itself.', items: exercises.watch } },
         { exercise: { kind: 'true-false', name: 'Is it true?', instruction: 'Decide whether the sentence matches the picture.', items: exercises.isItTrue } },
       ],

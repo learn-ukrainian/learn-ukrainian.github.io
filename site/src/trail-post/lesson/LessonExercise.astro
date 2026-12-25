@@ -10,7 +10,6 @@ import Handwriting from '../../components/Handwriting';
 import ImageToLetter from '../../components/ImageToLetter';
 import { MarkTheWordsActivity } from '../../components/MarkTheWords';
 import MatchUpAloud from '../../components/MatchUpAloud';
-import OddOneOut from '../../components/OddOneOut';
 import Order from '../../components/Order';
 import Quiz from '../../components/Quiz';
 import SayWord from '../../components/SayWord';
@@ -52,11 +51,7 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
     <DialogueBox client:visible isUkrainian={false} exchanges={task.exchanges} title={task.title} />
   </>}
   {task.kind === 'sort' && <GroupSort client:visible englishOnly {...own(task)} />}
-  {/* These three do not play a recording themselves: the script below shows and plays the word from the template. */}
-  {task.kind === 'odd-one-out' && <div data-aloud>
-    <OddOneOut client:visible {...own(task)} />
-    <p class="aloud"></p><template>{task.sounds.map(({ url, text }) => <SayWord url={url} text={text} />)}</template>
-  </div>}
+  {/* These two do not play a recording themselves: the script below shows and plays the word from the template. */}
   {task.kind === 'true-false' && <>
     <p class="task">{task.instruction}</p>
     {task.items.map((item) => (
@@ -77,19 +72,15 @@ const own = <T extends LessonExercise>({ kind: _kind, name: _name, ...props }: T
     ))}
   </>}
 </div>
-{(task.kind === 'odd-one-out' || task.kind === 'true-false' || task.kind === 'unjumble') && <script>
+{(task.kind === 'true-false' || task.kind === 'unjumble') && <script>
   import { playSound } from '../../components/SayWord';
   for (const box of document.querySelectorAll<HTMLElement>('[data-aloud]')) {
     const place = box.querySelector('.aloud')!;
-    const words = [...box.querySelector('template')!.content.querySelectorAll('button')];
-    const wordOf = (button: Element) => button.querySelector('[lang]')?.textContent;
-    let pressed: string | undefined;
-    box.addEventListener('click', ({ target }) => { pressed = (target as Element).closest('astro-island button')?.textContent?.trim() ?? pressed; }, true);
-    // The mark of a right or wrong answer comes with the answer and goes with the next question.
+    const word = box.querySelector('template')!.content.querySelector('button');
+    // The mark of a right or wrong answer comes with the answer and goes when the learner tries again.
     new MutationObserver(() => {
       const answered = Boolean(box.querySelector('[data-correct]'));
       if (answered === place.hasChildNodes()) return;
-      const word = words.length > 1 ? words.find((button) => wordOf(button) === pressed) : words[0];
       place.replaceChildren(...(answered && word ? [word.cloneNode(true)] : []));
       if (answered) playSound(word?.dataset.say);
     }).observe(box.querySelector('astro-island')!, { childList: true, subtree: true });

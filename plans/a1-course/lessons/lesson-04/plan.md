@@ -31,7 +31,7 @@ The reading in part 6 brings the day back without a new word.
 
 | Exercise | Type | Practises | Items |
 | --- | --- | --- | ---: |
-| 1 The missing letter | OddOneOut | the shapes of the six letters in words | 6 |
+| 1 The missing letter | Quiz | the shapes of the six letters in words | 6 |
 | 2 With Anna | WatchAndRepeat | saying the five letters that have a sound | 5 |
 | 3 Is it true? | TrueFalse | reading a sentence against a picture; це and це не | 6 |
 | 4 Rice or a lynx? | Quiz | hearing hard and soft consonants | 4 |
@@ -46,9 +46,9 @@ The reading in part 6 brings the day back without a new word.
 | 13 Spelling | TypeWords | spelling by ear on Ukrainian keys | 6 |
 | 14 Six questions | Quiz | a look back | 6 |
 
-Fourteen exercises, eleven types, 83 items. All types are the site’s own.
-OddOneOut, TrueFalse and Unjumble are not in lessons 1 and 2. Lesson 3 keeps Anagram, CountSyllables, PracticeStress, Order and ImageToLetter.
-`scripts/a1_course/exercises.py` has a rule for each of the three.
+Fourteen exercises, ten types, 83 items. All types are the site’s own.
+TrueFalse and Unjumble are not in lessons 1 and 2. Lesson 3 keeps Anagram, CountSyllables, PracticeStress, Order and ImageToLetter.
+`scripts/a1_course/exercises.py` has a rule for both.
 Exercise 11 gives the English sentence with each item, because Де сік і хліб? is as correct as Де хліб і сік?
 
 ## Words
@@ -117,6 +117,7 @@ The pictures of the exercises and the five signs are drawn for this lesson, in [
 
 ## Open
 
+- Exercise 1 is a quiz, not OddOneOut. That component takes the language of its buttons from the site, and a lesson needs them in English. It needs an `isUkrainian` property first, like the other exercises.
 - **No person has listened to the recordings yet.** A speech recogniser heard every file, and [`receipt.json`](receipt.json) keeps what it heard. It doubts nine of this lesson’s own: булка, голод, гриб, грип, рись, сіль, Це, Як тебе звати? and йогурт. Short words often mislead it. Measured, each pair differs as it should: з, г and б have voice, с, х and п have none or less, and рись and булька have the brighter sound beside the consonant that a soft consonant gives.
 - The joined sentences come from single words, sometimes in two voices. “Мене звати Андрій.” is one of them. The conversation on the street has a button for each word.
 - Anna Ohoiko’s six letter videos open in the page. YouTube asked the test browser to prove that it isn’t a robot, so nobody has seen them play there.

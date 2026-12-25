@@ -206,25 +206,6 @@ def _watch(props: Props, _: dict[str, str]) -> Iterator[str]:
             yield f"“{item.get('letter')}”: no video"
 
 
-def _odd_one_out(props: Props, _: dict[str, str]) -> Iterator[str]:
-    urls = {sound["text"]: sound["url"] for sound in props.get("sounds") or []}
-    for n, item in enumerate(props["items"], 1):
-        name, choices, key = f"row {n}", item["words"], item["correct"]
-        if not 0 <= key < len(choices):
-            yield f"{name}: the key names no word of the row"
-            continue
-        for text in _twice(choices):
-            yield f"{name}: “{text}” stands there twice"
-        if not str(item.get("explanation") or "").strip():
-            yield f"{name}: no feedback"
-        for word in choices:
-            yield from _silent(f"“{word}”", urls.get(word))
-        if len(letter := plain(item.get("prompt") or "")) == 1:  # the row asks for the word without this letter
-            without = [word for word in choices if letter not in plain(word)]
-            if without != [choices[key]]:
-                yield f"{name}: the key says “{choices[key]}”, but without {letter} there is {without or 'no word'}"
-
-
 def _true_false(props: Props, _: dict[str, str]) -> Iterator[str]:
     """“Це (не) …” beside a picture. The recording names what the picture shows."""
     name, picture = f"“{props['statement']}”", props.get("image") or {}
@@ -275,7 +256,6 @@ RULES: dict[str, Callable[[Props, dict[str, str]], Iterator[str]]] = {
     "DialogueBox": _dialogue,
     "WatchAndRepeat": _watch,
     "Handwriting": _handwriting,
-    "OddOneOut": _odd_one_out,
     "TrueFalseQuestion": _true_false,
     "UnjumbleQuestion": _unjumble,
 }
