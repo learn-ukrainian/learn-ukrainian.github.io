@@ -1,0 +1,481 @@
+{
+  "schema": "page-workflow.v1",
+  "kind": "a1",
+  "title": "A1 lessons",
+  "url_template": "/a1/{slug}/",
+  "pages": {
+    "page_file": "site/src/data/a1/lessons/{slug}/lesson.ts",
+    "title_field": "title",
+    "published_field": null,
+    "discovery": [
+      "plans/a1-course/lessons/{slug}/plan.md",
+      "plans/a1-course/lessons/{slug}/receipt.json",
+      "site/src/data/a1/lessons/{slug}/lesson.ts"
+    ],
+    "exclude_slugs": []
+  },
+  "steps": [
+    {
+      "id": "sources",
+      "title": "Collect the sources for the unit in its two-digit unit file",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": [],
+      "redo": {
+        "role": "course-planner",
+        "invalidates": [
+          "plan",
+          "write",
+          "edit",
+          "auto_checks",
+          "sound",
+          "teacher_read",
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Collect the sources for the unit in its two-digit unit file",
+        "private": false
+      },
+      "inputs": [
+        "plans/a1-course/lessons.tsv",
+        "plans/a1-course/outline.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/a1-course/sources/unit-{unit}.md"
+      }
+    },
+    {
+      "id": "plan",
+      "title": "Plan of the lesson",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["sources"],
+      "redo": {
+        "role": "course-planner",
+        "invalidates": [
+          "write",
+          "edit",
+          "auto_checks",
+          "sound",
+          "teacher_read",
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "A1 course plan and standing decisions",
+        "private": false
+      },
+      "inputs": [
+        "plans/a1-course/sources/unit-{unit}.md",
+        "plans/a1-course/lessons.tsv",
+        "plans/a1-course/outline.md",
+        "plans/a1-course/words.tsv",
+        "plans/a1-course/README.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/a1-course/lessons/{slug}/plan.md"
+      }
+    },
+    {
+      "id": "write",
+      "title": "Claude Opus writes the text and exercises and builds the hidden lesson page",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["plan"],
+      "redo": {
+        "role": "writer",
+        "invalidates": [
+          "edit",
+          "auto_checks",
+          "sound",
+          "teacher_read",
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "A1 lesson rules and template",
+        "private": false
+      },
+      "inputs": [
+        "plans/a1-course/lessons/{slug}/plan.md",
+        "plans/a1-course/words.tsv"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "site/src/data/a1/lessons/{slug}/lesson.ts"
+      }
+    },
+    {
+      "id": "edit",
+      "title": "Astra edits the English and tone and only proposes changes to the Ukrainian",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["write"],
+      "redo": {
+        "role": "editor",
+        "invalidates": [
+          "auto_checks",
+          "sound",
+          "teacher_read",
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Astra edits the English and tone and only proposes changes to the Ukrainian",
+        "private": false
+      },
+      "inputs": [
+        "site/src/data/a1/lessons/{slug}/lesson.ts",
+        "plans/a1-course/lessons/{slug}/plan.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/a1-course/lessons/{slug}/edit-notes.md"
+      }
+    },
+    {
+      "id": "auto_checks",
+      "title": "Run every check that fits what this lesson teaches and repair what it finds",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["edit"],
+      "redo": {
+        "role": "writer",
+        "invalidates": [
+          "sound",
+          "teacher_read",
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "scripts/a1_course/check.py",
+        "name": "A1 automatic checks and teacher_read check-a1",
+        "private": false
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html",
+        "plans/a1-course/lessons.tsv",
+        "plans/a1-course/words.tsv",
+        "plans/a1-course/lessons/{slug}/edit-notes.md"
+      ],
+      "proof": {
+        "kind": "a1_receipt",
+        "path": "plans/a1-course/lessons/{slug}/receipt.json"
+      }
+    },
+    {
+      "id": "sound",
+      "title": "Source and check the sound (Anna Ohoiko first, then Wikimedia Commons, then our own computer voice). A model given only a transcript cannot count as a listener",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["auto_checks"],
+      "redo": {
+        "role": "sound-worker",
+        "invalidates": [
+          "teacher_read",
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "scripts/a1_course/sound.py",
+        "name": "A1 sound sourcing and sound check",
+        "private": false
+      },
+      "inputs": [
+        "site/public/audio/a1/{slug}/",
+        "plans/a1-course/lessons/{slug}/receipt.json"
+      ],
+      "proof": {
+        "kind": "a1_sound",
+        "path": "plans/a1-course/lessons/{slug}/receipt.json",
+        "section": "sound",
+        "required_fields": ["word", "said", "instead", "by", "away", "vowels", "stress"]
+      }
+    },
+    {
+      "id": "teacher_read",
+      "title": "Teacher reading by Gemini Neon in parts plus whole (tutor text, finished page and tiled pictures, plan and standing decisions; flags headings or English explanations that could be taken for a grammar term or mislead a beginner; does not judge recordings)",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["sound"],
+      "redo": {
+        "role": "teacher-reader",
+        "invalidates": [
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "name": "ukrainian-tutor/gemini-gem.md",
+        "sha256": "3c499867e59252fedb4bb6579aa58d7240edb952222c7530e39a0f5b94e2a9a7",
+        "private": true
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html",
+        "plans/a1-course/lessons/{slug}/plan.md",
+        "plans/a1-course/lessons.tsv",
+        "plans/a1-course/outline.md",
+        "plans/a1-course/words.tsv",
+        "plans/a1-course/README.md"
+      ],
+      "proof": {
+        "kind": "teacher_read",
+        "path": "plans/teacher-reads/a1/{slug}.json"
+      }
+    },
+    {
+      "id": "ukrainian_check",
+      "title": "Sol checks the Ukrainian against the dictionaries",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["teacher_read"],
+      "redo": {
+        "role": "ukrainian-reviewer",
+        "invalidates": [
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Sol checks the Ukrainian against the dictionaries",
+        "private": false
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html",
+        "site/src/data/a1/lessons/{slug}/lesson.ts"
+      ],
+      "proof": {
+        "kind": "github_verdict",
+        "profile": "ukrainian"
+      }
+    },
+    {
+      "id": "teacher_repairs",
+      "title": "Repair or decline every point from both readers with evidence and report plan doubts separately",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["ukrainian_check"],
+      "redo": {
+        "role": "page-worker",
+        "invalidates": [
+          "auto_checks",
+          "sound",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "scripts/review/teacher_read.py",
+        "name": "Teacher-read disposition and Sources verification",
+        "private": false
+      },
+      "inputs": [
+        "plans/teacher-reads/a1/{slug}.json"
+      ],
+      "proof": {
+        "kind": "teacher_read",
+        "path": "plans/teacher-reads/a1/{slug}.json",
+        "require_settled": true
+      }
+    },
+    {
+      "id": "teacher_reread",
+      "title": "The reader who raised each point checks the repair until the issue is resolved",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["teacher_repairs"],
+      "redo": {
+        "role": "teacher-reader",
+        "invalidates": [
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "name": "ukrainian-tutor/gemini-gem.md",
+        "sha256": "3c499867e59252fedb4bb6579aa58d7240edb952222c7530e39a0f5b94e2a9a7",
+        "private": true
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html",
+        "plans/teacher-reads/a1/{slug}.json"
+      ],
+      "proof": {
+        "kind": "teacher_read",
+        "path": "plans/teacher-reads/a1/{slug}.json",
+        "require_exact_fingerprint": true
+      }
+    },
+    {
+      "id": "final_read",
+      "title": "Another Gemini Neon reviewer reads the finished page as a learner on phone and computer, tries every exercise right and wrong, plays every sound and gives the review of record",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["teacher_reread"],
+      "redo": {
+        "role": "reviewer",
+        "invalidates": [
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "agents_extensions/shared/skills/review-loop/SKILL.md",
+        "name": "Independent cross-family review of record",
+        "private": false
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html",
+        "site/src/data/a1/lessons/{slug}/lesson.ts",
+        "plans/teacher-reads/a1/{slug}.json"
+      ],
+      "proof": {
+        "kind": "github_verdict",
+        "profile": "ukrainian"
+      }
+    },
+    {
+      "id": "owner_read",
+      "title": "The owner reads lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["final_read"],
+      "applies_to": {
+        "lessons": [1, 2, 3, 4, 10, 27, 56, 84, 108],
+        "when_open_question": true
+      },
+      "redo": {
+        "role": "owner",
+        "invalidates": [
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Owner reading gate",
+        "private": false
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html"
+      ],
+      "proof": {
+        "kind": "owner_read",
+        "path": "plans/teacher-reads/owner-reads/a1/{slug}.json",
+        "reject_agents": true,
+        "allowed_identities": ["owner", "site-owner", "operator"]
+      }
+    },
+    {
+      "id": "publish",
+      "title": "Publication (all prior records present, zero open ticket conditions or review points, CI green)",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["owner_read"],
+      "redo": {
+        "role": "publisher",
+        "invalidates": [
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "A1 publication checklist",
+        "private": false
+      },
+      "inputs": [
+        "site/src/data/a1/lessons/{slug}/lesson.ts",
+        "plans/teacher-reads/a1/{slug}.json",
+        "plans/a1-course/lessons/{slug}/receipt.json"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "site/src/data/a1/lessons/{slug}/lesson.ts"
+      }
+    },
+    {
+      "id": "live_check",
+      "title": "A look at the public page after publication",
+      "required_for_publish": false,
+      "required_since": "2026-12-25",
+      "needs": ["publish"],
+      "redo": {
+        "role": "teacher-reader",
+        "invalidates": []
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Post-publish live check",
+        "private": false
+      },
+      "inputs": [
+        "/a1/{slug}/"
+      ],
+      "proof": {
+        "kind": "live_check",
+        "path": "plans/teacher-reads/live-checks/a1/{slug}.json",
+        "required_fields": ["page", "url", "checked_at", "fingerprint"]
+      }
+    }
+  ],
+  "removed_steps": []
+}
