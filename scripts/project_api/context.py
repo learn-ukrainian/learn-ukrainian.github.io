@@ -1,14 +1,14 @@
 """Product roots and stores the curriculum half of the Monitor attaches to a MonitorContext.
 
 The machinery :class:`~lu_machinery.api.monitor_context.MonitorContext` owns
-generic roots and fleet stores. The textbook image root and the sources
-database belong to product routes, so they are built here, lazily, on the
-context's runtime holder (Monitor split, C-4687).
+generic roots and fleet stores. The sources database belongs to product
+routes, so it is built here, lazily, on the context's runtime holder
+(Monitor split, C-4687).
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
@@ -30,7 +30,6 @@ _SOURCES_DB_KEY = "project_api.sources_db"
 class ProductRoots:
     """Filesystem roots of the product routes for one context."""
 
-    images_dir: Path
     sources_db_path: Path
 
 
@@ -51,25 +50,13 @@ def _default_roots(ctx: MonitorContext) -> ProductRoots:
         sources_db_path = resolve_active_sources_db(project_root, env={}).path
     else:
         sources_db_path = _sources_store_path(project_root)
-    return ProductRoots(images_dir=project_root / "data" / "textbook_images", sources_db_path=sources_db_path)
+    return ProductRoots(sources_db_path=sources_db_path)
 
 
 def product_roots(ctx: MonitorContext | None = None) -> ProductRoots:
     """The product roots of ``ctx``, computed once per context."""
     resolved = resolve_context(ctx)
     return cast(ProductRoots, resolved.runtime.get_or_create_derived(_ROOTS_KEY, lambda: _default_roots(resolved)))
-
-
-def with_product_roots(ctx: MonitorContext, **overrides: Any) -> MonitorContext:
-    """Return a fresh context with the same machinery roots and the given product roots.
-
-    The new context gets a new runtime, so no store built against the old
-    product roots carries over.
-    """
-    fresh = ctx.with_roots()
-    roots = replace(product_roots(ctx), **overrides)
-    fresh.runtime.get_or_create_derived(_ROOTS_KEY, lambda: roots)
-    return fresh
 
 
 def _open_sources_db(ctx: MonitorContext, database: Path, *, read_only: bool = True) -> Any:

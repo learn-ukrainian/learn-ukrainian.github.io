@@ -166,7 +166,7 @@ inline:
 workbook:
   - type: fill-in
     title: Називний чи знахідний?
-    instruction: Оберіть форму який у простих A2-реченнях.
+    instruction: Оберіть правильну форму слова який.
     items:
       - sentence: "Людина, ___ мене зустріла, працює тут."
         answer: "яка"

@@ -1,18 +1,13 @@
-"""Tests for product API routers: comms batch progress and sources.
-
-Targets ~150+ tests for coverage improvement.
-"""
+"""Tests for the product batch progress snapshot."""
 
 from unittest.mock import patch
 
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 
 pytestmark = pytest.mark.reads_content
 
 # ---------------------------------------------------------------------------
-# Fixtures: test apps with one router mounted each
+# Fixtures
 # ---------------------------------------------------------------------------
 
 
@@ -37,8 +32,7 @@ def _patch_config(mock_project_root):
 
     comms_router itself keeps no path globals since #7269 step 5 — it
     resolves everything from the app's MonitorContext — so steering comms
-    routes at the fixture root happens via ``app.state.ctx`` (see
-    ``comms_client`` and ``_comms_ctx``). The config patches below remain
+    code at the fixture root happens via the context (see ``_comms_ctx``). The config patches below remain
     for helpers that read ``lu_machinery.api.config``.
     """
     with (
@@ -60,45 +54,22 @@ def _comms_ctx(project_root):
     return fixture_context(project_root)
 
 
-@pytest.fixture()
-def comms_client(_patch_config, mock_project_root):
-    """TestClient for the product batch-progress routes under the comms prefix."""
-    from scripts.project_api.batch_progress import router as batch_progress_router
-
-    app = FastAPI()
-    app.state.ctx = _comms_ctx(mock_project_root)
-    app.include_router(batch_progress_router, prefix="/api/comms")
-    return TestClient(app)
-
-
-@pytest.fixture()
-def rag_client(mock_project_root):
-    """TestClient for sources router."""
-    from lu_machinery.api.monitor_context import fixture_context
-
-    from scripts.project_api.sources_router import router
-
-    app = FastAPI()
-    app.state.ctx = fixture_context(mock_project_root)
-    app.include_router(router, prefix="/api/sources")
-    yield TestClient(app)
-
-
 # ===========================================================================
 # COMMS ROUTER TESTS
 # ===========================================================================
 
 
 class TestCommsBatchProgress:
-    """Tests for /api/comms/batch-progress endpoint."""
+    """The fleet batch snapshot over real log files."""
 
-    def test_batch_progress_with_logs(self, comms_client, mock_project_root):
+    def test_batch_progress_with_logs(self, _patch_config, mock_project_root):
+        from scripts.project_api.batch_progress import fleet_batch_snapshot
+
         log_dir = mock_project_root / "logs" / "research-preseed"
         log_file = log_dir / "hist-20260301-0100.log"
         log_file.write_text("VERDICT: PASS\nVERDICT: PASS\nVERDICT: FAIL\nBATCH COMPLETE\nPassed: 2\n")
         with patch("scripts.project_api.batch_progress._check_build_processes", return_value=([], None)):
-            r = comms_client.get("/api/comms/batch-progress")
-        data = r.json()
+            data = fleet_batch_snapshot(_comms_ctx(mock_project_root))
         assert "hist" in data["tracks"]
         assert data["tracks"]["hist"]["health"] == "complete"
 
@@ -122,20 +93,6 @@ class TestPathSafety:
         from lu_machinery.path_safety import safe_join
         with pytest.raises(ValueError):
             safe_join(tmp_path, "..", "etc", "passwd")
-
-
-class TestRagBrowseImages:
-    """Tests for /api/sources/browse_images and /api/sources/stats."""
-
-    def test_browse_images_rejects_invalid_grade(self, rag_client):
-        r = rag_client.get("/api/sources/browse_images", params={"grade": "../etc"})
-        assert r.status_code == 400
-        assert r.json()["error"] == "Invalid grade format: ../etc"
-
-    def test_stats_missing_corpus_keeps_documented_envelope(self, rag_client):
-        r = rag_client.get("/api/sources/stats")
-        assert r.status_code == 200
-        assert r.json() == {"sources_db": {"error": "data/sources.db not found"}}
 
 
 class TestCommsInternalHelpers:

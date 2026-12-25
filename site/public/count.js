@@ -4,6 +4,10 @@
 // (the data-goatcounter attribute) is set by the loader script injected from
 // astro.config.mjs and points at learn-ukrainian.goatcounter.com.
 // To refresh: curl -fsSL https://gc.zgo.at/count.js and re-vendor this file.
+// Then repeat our changes, marked "LU": the part of an address after "?" can hold a
+// word that a learner searched for, so it never leaves the browser; the IPv6
+// address of the own machine is a local visit too; and #toggle-goatcounter only
+// switches the counter off, so that an old bookmark never undoes a reader's choice.
 
 // GoatCounter: https://www.goatcounter.com
 // This file is released under the ISC license: https://opensource.org/licenses/ISC
@@ -34,7 +38,7 @@
 			e: !!(vars.event || goatcounter.event),
 			s: window.screen.width,
 			b: is_bot(),
-			q: location.search,
+			q: '',  // LU
 		}
 
 		var rcb, pcb, tcb  // Save callbacks to apply later.
@@ -42,7 +46,7 @@
 		if (typeof(data.t) === 'function') tcb = data.t
 		if (typeof(data.p) === 'function') pcb = data.p
 
-		if (is_empty(data.r)) data.r = document.referrer
+		if (is_empty(data.r)) data.r = document.referrer.split('?')[0]  // LU
 		if (is_empty(data.t)) data.t = document.title
 		if (is_empty(data.p)) data.p = get_path()
 		if (vars.no_session) data.ns = (typeof(vars.no_session) === 'function' ? vars.no_session(false) : vars.no_session)
@@ -103,7 +107,7 @@
 			if (a.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, ''))
 				loc = a
 		}
-		return (loc.pathname + loc.search) || '/'
+		return loc.pathname || '/'  // LU
 	}
 
 	// Run function after DOM is loaded.
@@ -120,7 +124,7 @@
 			return 'visibilityState'
 		if (!goatcounter.allow_frame && location !== parent.location)
 			return 'frame'
-		if (!goatcounter.allow_local && location.hostname.match(/(localhost$|^127\.|^10\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^192\.168\.|^0\.0\.0\.0$)/))
+		if (!goatcounter.allow_local && location.hostname.match(/(localhost$|^127\.|^10\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^192\.168\.|^0\.0\.0\.0$|^\[::1\]$)/))  // LU: [::1]
 			return 'localhost'
 		if (!goatcounter.allow_local && location.protocol === 'file:')
 			return 'localfile'
@@ -242,15 +246,9 @@
 	}
 
 	// Make it easy to skip your own views.
-	if (location.hash === '#toggle-goatcounter') {
-		if (localStorage.getItem('skipgc') === 't') {
-			localStorage.removeItem('skipgc', 't')
-			alert('GoatCounter tracking is now ENABLED in this browser.')
-		}
-		else {
-			localStorage.setItem('skipgc', 't')
-			alert('GoatCounter tracking is now DISABLED in this browser until ' + location + ' is loaded again.')
-		}
+	if (location.hash === '#toggle-goatcounter') {  // LU: off only; the box at /privacy/ switches it on again.
+		localStorage.setItem('skipgc', 't')
+		alert('GoatCounter tracking is now DISABLED in this browser. Change it at /privacy/.')
 	}
 
 	if (!goatcounter.no_onload)

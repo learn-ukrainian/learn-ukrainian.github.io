@@ -111,11 +111,6 @@ def reader_case(module_name, function, site, ending, tmp_path, monkeypatch):
             module.subprocess, "run", lambda *a, **kw: SimpleNamespace(stdout=text, stderr="", returncode=0)
         )
         args = ["fixture", "fixture"]
-    elif function == "compute_build_stats":
-        dest = tmp_path / "a1" / "build-stats.jsonl"
-        dest.parent.mkdir()
-        dest.write_text(text)
-        args, kwargs = ["a1"], {"curriculum_root": tmp_path}
     elif function == "pull_calibration_cases":
         dest = tmp_path / "eval" / "fixture.jsonl"
         dest.parent.mkdir()

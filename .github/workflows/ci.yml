@@ -489,6 +489,65 @@ jobs:
           echo "package-lock.json matches HEAD after npm ci."
           PATH="$PWD/.venv/bin:$PATH" bash scripts/ci/checks.sh
 
+  mdx-compiler:
+    # Runs beside Frontend, which spent three minutes on these tests before its build.
+    # Same checkout, assets and toolchain as Frontend; CI Gate requires it on every event.
+    name: MDX compiler checks
+    needs: [hydrate-release-assets]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      # The files Frontend had unpacked when it ran these tests, already verified by
+      # the hydrate job. --keep-old-files protects tracked files when unpacking them.
+      - name: Take the hydrated release assets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: hydrated-release-assets
+          path: ${{ runner.temp }}/hydrated-release-assets
+      - name: Unpack the hydrated release assets
+        run: tar --keep-old-files -xvf "$RUNNER_TEMP/hydrated-release-assets/hydrated-release-assets.tar"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: '.python-version'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Python CI environment
+        uses: ./.github/actions/python-ci-env
+      - name: Install site toolchain
+        working-directory: site
+        run: |
+          npm --version
+          npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+          npm rebuild --ignore-scripts=false
+          git diff --exit-code HEAD -- package-lock.json
+          echo "site/package-lock.json matches HEAD after npm ci."
+      # Browser-backed tests launch the runner's installed Google Chrome with its
+      # sandbox on, through site/e2e/support/hardened-browser.mjs (#12689). Nothing
+      # downloads Playwright's bundled browsers; a launch without a usable sandbox fails.
+      - name: Installed Google Chrome for browser-backed unit tests
+        run: |
+          set -euo pipefail
+          if [ ! -x /opt/google/chrome/chrome ]; then
+            echo "::error::Google Chrome is not installed on this runner" >&2
+            exit 1
+          fi
+          /opt/google/chrome/chrome --version
+      # Required even when Frontend skips its build because of the changed-path scope.
+      # Include tests/build/, normally excluded by pytest default traversal.
+      - name: MDX compiler and Chrome sandbox regressions
+        run: |
+          .venv/bin/python -m pytest tests -m site_toolchain --strict-markers --override-ini addopts=-v \
+            --override-ini 'norecursedirs=.* node_modules' --timeout=120
+
   frontend:
     # Builds only when the diff touches scripts/ci/frontend_change_denominator.json
     # (site/ plus the backend inputs hydrate reads) or the base is unknown.
@@ -546,12 +605,6 @@ jobs:
             exit 1
           fi
           /opt/google/chrome/chrome --version
-      # Required even when the full frontend build is outside the changed-path scope.
-      # Include tests/build/, normally excluded by pytest default traversal.
-      - name: MDX compiler and Chrome sandbox regressions
-        run: |
-          .venv/bin/python -m pytest tests -m site_toolchain --strict-markers --override-ini addopts=-v \
-            --override-ini 'norecursedirs=.* node_modules' --timeout=120
       - id: scope
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -587,6 +640,16 @@ jobs:
           npm run test:unit:ci
           node --experimental-strip-types tests/helpers/ci-build-artifact.ts verify --record "$FRONTEND_BUILD_RECORD"
           npm run test:built-output
+
+      # Every lesson of the A1 course on the pages just built (#14360).
+      - if: steps.scope.outputs.run == 'true'
+        name: A1 lessons
+        run: .venv/bin/python -m scripts.a1_course.check
+
+      # The Ukrainian of every public life and history lesson, by its dictionary receipt (#14219).
+      - if: steps.scope.outputs.run == 'true'
+        name: Ukrainian of lives and history lessons
+        run: .venv/bin/python -m scripts.story_checks
 
       # Shard export writes under dist/atlas only. It does not replace HTML or the
       # build-record nonce, so the verify above still describes this build.
@@ -1227,7 +1290,7 @@ jobs:
     # always(): a skipped required check would count as passing on GitHub.
     if: always()
     # Every dependency must finish with the result required by its event tier.
-    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, frontend, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
+    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, mdx-compiler, frontend, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -1320,10 +1383,11 @@ jobs:
           import sys
 
           needs = json.loads(os.environ["NEEDS_JSON"])
-          fleet_result = needs.pop("fleet-security", {}).get("result")
-          print(f"fleet-security: {fleet_result}, expected success", file=sys.stderr)
-          if fleet_result != "success":
-              sys.exit(1)
+          for job in ("fleet-security", "mdx-compiler"):
+              job_result = needs.pop(job, {}).get("result")
+              print(f"{job}: {job_result}, expected success", file=sys.stderr)
+              if job_result != "success":
+                  sys.exit(1)
 
           result = needs.pop("pr-invariants")["result"]
           expected = "success" if os.environ["EVENT_NAME"] == "pull_request" else "skipped"

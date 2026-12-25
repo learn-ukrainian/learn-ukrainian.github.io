@@ -4,7 +4,6 @@ Structural checks (per-item):
 - fill-in: answer in options, no parenthetical hints, blank present
 - quiz: correct index in range, no duplicate options
 - error-correction: error word in sentence, correction differs from error
-- unjumble: commas in tiles, positional anchors (delegated to exercise_verify)
 - match-up: no duplicate pairs
 - true-false: correct field is boolean
 

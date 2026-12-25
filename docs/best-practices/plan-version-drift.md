@@ -22,13 +22,10 @@ WARN: Plan version changed since write phase — marking skeleton/write/exercise
 
 `--resume` treats stale phases as re-run-required, even if their state is `complete`.
 
-### 2. Plan contradiction validator (`scripts/build/phases/plan_validator.py`)
-Pre-build gate: `validate_plan_consistency(plan, slug)` checks that `dialogue_situations` settings/exclusions are consistent with `content_outline` bullets. Blocks the build before any content is generated.
-
-### 3. Writer prompt precedence (`v6_build.py` prompt template)
+### 2. Writer prompt precedence (`v6_build.py` prompt template)
 Writer prompt now states: "If the skeleton, examples, or any earlier prompt text conflicts with the current plan YAML, **the plan wins**." Prevents skeleton drift from silently overriding plan intent during the write phase.
 
-### 4. `add_dialogue_situations.py` fix
+### 3. `add_dialogue_situations.py` fix
 The script now rewrites `content_outline` dialogue bullets to match the injected `dialogue_situations`, not just appends the new field. Keeps plan internally consistent after injection.
 
 ## Rule of thumb

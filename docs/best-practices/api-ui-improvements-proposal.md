@@ -25,9 +25,7 @@ The principle (per MEMORY #M-2): **format depends on the flow.** Agents read JSO
 | Orient | `/api/orient` | JSON | Agents | Live — cached, per-section TTL |
 | Rules | `/api/rules?format=markdown` | Markdown | Agents | Live — ETag-cached |
 | Session current | `/api/session/current?format=markdown` | Markdown | Agents | Live |
-| Track health | `/api/state/track-health/{level}` | JSON | Agents | Live |
 | Failing modules | `/api/state/failing?track=X` | JSON | Agents | Live |
-| Build status | `/api/state/build-status/{level}` | JSON | Agents | Live |
 | Routing budget | `/api/state/routing-budget` | JSON | Agents | Live — per-agent spend + recommendation |
 | Delegate active | `/api/delegate/active` | JSON | Agents | Live |
 | Inbox (agent comms) | `/api/comms/inbox?agent=X` | JSON | Agents | Live |

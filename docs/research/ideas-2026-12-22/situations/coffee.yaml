@@ -1,0 +1,86 @@
+---
+id: coffee
+revision: 1
+level: A1
+edition: a1-v1
+requires: [how-many, food-and-drink, i-eat-i-drink, at-the-cafe, shopping]
+title: Кава
+replay: Повторіть, будь ласка.
+exit: До побачення!
+variants:
+  - id: small
+    picture: small-away-card
+    alt: Маленьку каву із собою. Карткою.
+    turns:
+      - id: size
+        prompt: Добрий день!
+        choices:
+          - id: small
+            say: Добрий день! Маленьку каву, будь ласка.
+            feedback: Добре.
+            next: place
+          - id: large
+            say: Добрий день! Велику каву, будь ласка.
+            feedback: Маленьку каву.
+            next: retry
+      - id: place
+        prompt: Тут чи із собою?
+        choices:
+          - id: here
+            say: Тут, будь ласка.
+            feedback: Із собою.
+            next: retry
+          - id: away
+            say: Із собою, будь ласка.
+            feedback: Добре.
+            next: payment
+      - id: payment
+        prompt: Карткою чи готівкою?
+        choices:
+          - id: card
+            say: Карткою, будь ласка.
+            feedback: Добре.
+            next: finish
+          - id: cash
+            say: Готівкою, будь ласка.
+            feedback: Карткою.
+            next: retry
+    finish: Ось, будь ласка. До побачення!
+  - id: large
+    picture: large-here-cash
+    alt: Велику каву. Тут. Готівкою.
+    turns:
+      - id: size
+        prompt: Добрий день!
+        choices:
+          - id: small
+            say: Добрий день! Маленьку каву, будь ласка.
+            feedback: Велику каву.
+            next: retry
+          - id: large
+            say: Добрий день! Велику каву, будь ласка.
+            feedback: Добре.
+            next: place
+      - id: place
+        prompt: Тут чи із собою?
+        choices:
+          - id: here
+            say: Тут, будь ласка.
+            feedback: Добре.
+            next: payment
+          - id: away
+            say: Із собою, будь ласка.
+            feedback: Тут.
+            next: retry
+      - id: payment
+        prompt: Карткою чи готівкою?
+        choices:
+          - id: card
+            say: Карткою, будь ласка.
+            feedback: Готівкою.
+            next: retry
+          - id: cash
+            say: Готівкою, будь ласка.
+            feedback: Добре.
+            next: finish
+    finish: Ось, будь ласка. До побачення!

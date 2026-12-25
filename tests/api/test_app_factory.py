@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import asyncio
-import json
-import sqlite3
 import subprocess
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -21,6 +19,8 @@ from lu_machinery.api.monitor_context import fixture_context, production_context
 from lu_machinery.api.opsec_sanitize import REDACTED_ABSOLUTE_PATH, opsec_path_sanitizer_middleware
 from lu_machinery.api.resilience import resilience_middleware
 from lu_machinery.session_streams import inventory as stream_inventory
+from lu_machinery.session_streams.model import LeaseHolder
+from lu_machinery.session_streams.store import SessionStreamStore
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from scripts.project_api.context import product_roots, sources_db
@@ -136,8 +136,13 @@ def test_step1_session_streams_cluster_isolation(tmp_path: Path) -> None:
     # Set up first isolated instance
     first_root = tmp_path / "first"
     first_ctx = fixture_context(first_root)
-    first_conn = first_ctx.stores.session_streams_database.connect()
-    first_conn.close()
+    stream_id = "epic:999999"  # synthetic
+    SessionStreamStore(first_ctx.stores.session_streams_database).open_session(
+        stream_id=stream_id,
+        holder=LeaseHolder(agent="codex", harness="test", instance_id="first", process_id=1, task_id="first"),
+        lineage_id="first",
+        ttl_seconds=600,
+    )
 
     (first_root / "docs" / "session-state").mkdir(parents=True)
     (first_root / "docs" / "session-state" / "current.md").write_text(
@@ -189,11 +194,12 @@ def test_step1_session_streams_cluster_isolation(tmp_path: Path) -> None:
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
 
     with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
-        # Session streams health
-        first_health = first_client.get("/api/session-streams/v1/health").json()
-        assert first_health["ok"] is True
-        assert first_health["store"]["reachable"] is True
-        assert "path" not in first_health["repo"]
+        # Only the first instance's store knows the session.
+        status_path = f"/api/session-streams/v1/status/{stream_id}"
+        first_status = first_client.get(status_path)
+        assert first_status.status_code == 200
+        assert first_status.json()["stream_id"] == stream_id
+        assert second_client.get(status_path).status_code == 404
 
         # Session current endpoint isolation
         first_session = first_client.get("/api/session/current")
@@ -276,11 +282,6 @@ def test_step2_state_router_cluster_isolation(tmp_path: Path) -> None:
         assert first_summary.get("meta", {}).get("cache") == "miss"
         assert second_summary.get("meta", {}).get("cache") == "miss"
 
-        first_pipeline = first_client.get("/api/state/pipeline/a1").json()
-        second_pipeline = second_client.get("/api/state/pipeline/a1").json()
-        assert first_pipeline["modules"][0]["slug"] == "first-slug"
-        assert second_pipeline["modules"][0]["slug"] == "second-slug"
-
         first_summary_hit = first_client.get("/api/state/summary").json()
         assert first_summary_hit.get("meta", {}).get("cache") == "hit"
         assert first_summary_hit["tracks"]["a1"]["total"] == 1
@@ -303,30 +304,10 @@ def test_step8_ops_git_cluster_isolation(tmp_path: Path) -> None:
     first_ctx = fixture_context(first_root)
     second_ctx = fixture_context(second_root)
 
-    first_plan = first_root / "batch_state" / "fleet-comms" / "retention"
-    second_plan = second_root / "batch_state" / "fleet-comms" / "retention"
-    first_plan.mkdir(parents=True)
-    second_plan.mkdir(parents=True)
-    (first_plan / "latest.json").write_text(
-        json.dumps({"schema": "fleet-comms.retention.plan.v1", "marker": "first-plan"}),
-        encoding="utf-8",
-    )
-    (second_plan / "latest.json").write_text(
-        json.dumps({"schema": "fleet-comms.retention.plan.v1", "marker": "second-plan"}),
-        encoding="utf-8",
-    )
-
     first_app = api_main.create_app(first_ctx, lifespan=no_lifespan)
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
 
     with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
-        first_retention = first_client.get("/api/ops/v1/retention/latest").json()
-        second_retention = second_client.get("/api/ops/v1/retention/latest").json()
-        assert first_retention["marker"] == "first-plan"
-        assert second_retention["marker"] == "second-plan"
-        assert first_retention["missing"] is False
-        assert second_retention["missing"] is False
-
         # GET /api/git/hygiene left with machinery #756; GET /api/git/cleanup
         # is the surviving git read. Neither fixture root is a repository, so
         # an app that read the real checkout would list its worktrees.
@@ -350,24 +331,25 @@ def _seed_sources_db(path: Path, *, rows: int) -> None:
     connection.close()
 
 
-def _write_textbook_png(root: Path, *, grade: str, name: str) -> None:
-    directory = root / "data" / "textbook_images" / grade
-    directory.mkdir(parents=True, exist_ok=True)
-    (directory / name).write_bytes(b"\x89PNG" + b"\x00" * 8)
+def test_step10_sources_router_cluster_isolation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a text search in one app reads the sources database of another app."""
+    from rag import query
 
-
-def test_step10_sources_router_cluster_isolation(tmp_path: Path) -> None:
     @asynccontextmanager
     async def no_lifespan(_app):
         yield
 
+    def count_rows(_query: str, **_filters: object) -> list[dict[str, int]]:
+        connection = query.sources_db._get_conn()
+        return [{"rows": connection.execute("SELECT COUNT(*) FROM textbooks").fetchone()[0]}]
+
+    monkeypatch.setattr(query, "search_text", count_rows)
     first_root = tmp_path / "first"
     second_root = tmp_path / "second"
+    first_root.mkdir()  # the release refuses a product root that does not exist
+    second_root.mkdir()
     first_ctx = fixture_context(first_root)
     second_ctx = fixture_context(second_root)
-
-    _write_textbook_png(first_root, grade="grade-01", name="first.png")
-    _write_textbook_png(second_root, grade="grade-02", name="second.png")
     _seed_sources_db(product_roots(first_ctx).sources_db_path, rows=3)
     _seed_sources_db(product_roots(second_ctx).sources_db_path, rows=7)
 
@@ -375,24 +357,10 @@ def test_step10_sources_router_cluster_isolation(tmp_path: Path) -> None:
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
 
     with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
-        first_browse = first_client.get("/api/sources/browse_images").json()
-        second_browse = second_client.get("/api/sources/browse_images").json()
-        assert first_browse["total"] == 1
-        assert first_browse["images"][0]["name"] == "first.png"
-        assert first_browse["images"][0]["grade"] == "grade-01"
-        assert second_browse["total"] == 1
-        assert second_browse["images"][0]["name"] == "second.png"
-        assert second_browse["images"][0]["grade"] == "grade-02"
-        assert first_browse["images"][0]["name"] not in {image["name"] for image in second_browse["images"]}
-
-        first_stats = first_client.get("/api/sources/stats").json()
-        second_stats = second_client.get("/api/sources/stats").json()
-        assert first_stats["sources_db"]["status"] == "ok"
-        assert second_stats["sources_db"]["status"] == "ok"
-        assert first_stats["sources_db"]["points_count"] == 3
-        assert second_stats["sources_db"]["points_count"] == 7
-        assert first_stats["sources_db"]["tables"]["textbooks"] == 3
-        assert second_stats["sources_db"]["tables"]["textbooks"] == 7
+        url = "/api/sources/search_text?q=chunk"
+        assert first_client.get(url).json() == [{"rows": 3}]
+        assert second_client.get(url).json() == [{"rows": 7}]
+        assert first_client.get(url).json() == [{"rows": 3}]
 
         assert first_client.get("/api/rag/stats").status_code == 404
 
@@ -409,13 +377,7 @@ def test_step12d_site_wiki_worktrees_telemetry_isolation(tmp_path: Path) -> None
     first_ctx = fixture_context(first_root)
     second_ctx = fixture_context(second_root)
 
-    for root, ctx in ((first_root, first_ctx), (second_root, second_ctx)):
-        product_roots(ctx).sources_db_path.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(str(product_roots(ctx).sources_db_path)) as conn:
-            conn.execute("CREATE TABLE textbooks (id INTEGER PRIMARY KEY)")
-            count = 1 if root is first_root else 2
-            conn.executemany("INSERT INTO textbooks DEFAULT VALUES", [()] * count)
-            conn.commit()
+    for root in (first_root, second_root):
         subprocess.run(
             ["git", "init", "--quiet", "-b", "main"],
             cwd=root,
@@ -433,11 +395,6 @@ def test_step12d_site_wiki_worktrees_telemetry_isolation(tmp_path: Path) -> None
         TestClient(first_app, base_url="http://127.0.0.1", client=("127.0.0.1", 50000)) as first_client,
         TestClient(second_app) as second_client,
     ):
-        first_sources = first_client.get("/api/wiki/sources").json()
-        second_sources = second_client.get("/api/wiki/sources").json()
-        assert first_sources["total_entries"] == 1
-        assert second_sources["total_entries"] == 2
-
         first_timing = first_client.post(
             "/api/telemetry/tool-timings",
             json={
@@ -531,23 +488,11 @@ def test_step13_core_router_isolation(tmp_path: Path) -> None:
     (second_root / "dashboards").mkdir(parents=True, exist_ok=True)
     (second_root / "dashboards" / "index.html").write_text("<html>Second Dashboard</html>\n", encoding="utf-8")
 
-    # Set up dispatcher state
-    (first_root / "batch_state").mkdir(parents=True, exist_ok=True)
-    (first_root / "batch_state" / "dispatcher_state.json").write_text(
-        json.dumps({"tracks": {"first_track": {"status": "active"}}}),
-        encoding="utf-8",
-    )
-    (second_root / "batch_state").mkdir(parents=True, exist_ok=True)
-    (second_root / "batch_state" / "dispatcher_state.json").write_text(
-        json.dumps({"tracks": {"second_track": {"status": "active"}}}),
-        encoding="utf-8",
-    )
-
-    # Set up dispatcher logs
-    (first_root / "logs").mkdir(parents=True, exist_ok=True)
-    (first_root / "logs" / "dispatcher.log").write_text("First dispatcher log line\n", encoding="utf-8")
-    (second_root / "logs").mkdir(parents=True, exist_ok=True)
-    (second_root / "logs" / "dispatcher.log").write_text("Second dispatcher log line\n", encoding="utf-8")
+    # A module build that is running in each checkout
+    for root, slug in ((first_root, "first-module"), (second_root, "second-module")):
+        build = root / "curriculum" / "l2-uk-en" / "a1" / "orchestration" / slug
+        build.mkdir(parents=True, exist_ok=True)
+        (build / "state.json").write_text("{}", encoding="utf-8")
 
     first_app = api_main.create_app(first_ctx, lifespan=no_lifespan)
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
@@ -562,39 +507,9 @@ def test_step13_core_router_isolation(tmp_path: Path) -> None:
         assert "Second Dashboard" in second_static.text
         assert "First Dashboard" not in second_static.text
 
-        # Batch dispatcher state isolation
-        assert "first_track" in first_client.get("/api/batch/dispatcher").json()["tracks"]
-        assert "second_track" not in first_client.get("/api/batch/dispatcher").json()["tracks"]
-        assert "second_track" in second_client.get("/api/batch/dispatcher").json()["tracks"]
-        assert "first_track" not in second_client.get("/api/batch/dispatcher").json()["tracks"]
-
-        # Batch logs isolation
-        assert "First dispatcher log line" in first_client.get("/api/batch/dispatcher/logs").json()["lines"]
-        assert "Second dispatcher log line" not in first_client.get("/api/batch/dispatcher/logs").json()["lines"]
-        assert "Second dispatcher log line" in second_client.get("/api/batch/dispatcher/logs").json()["lines"]
-        assert "First dispatcher log line" not in second_client.get("/api/batch/dispatcher/logs").json()["lines"]
-
-        status = first_client.get("/api/dashboard/comms")
-        assert status.status_code == 200
-        assert status.json()["error"] == "Dashboard messaging has been retired."
-        assert status.json()["recent_messages"] == []
-
-        page = first_client.get("/api/dashboard/comms/messages?limit=7&offset=2&unread_only=true")
-        assert page.status_code == 200
-        assert page.json() == {"messages": [], "total": 0, "limit": 7, "offset": 2}
-
-        conversation = first_client.get("/api/dashboard/comms/conversation/sample-task")
-        assert conversation.status_code == 200
-        assert conversation.json() == {"task_id": "sample-task", "messages": [], "count": 0}
-
-        message = first_client.get("/api/dashboard/comms/message/1")
-        assert message.status_code == 404
-        assert message.json()["detail"] == "Dashboard messaging has been retired."
-
-        pipeline = first_client.get("/api/dashboard/pipeline")
-        assert pipeline.status_code == 200
-        assert pipeline.json()["broker_messages"] == []
-        assert pipeline.json()["dispatcher_state"] == {"tracks": {"first_track": {"status": "active"}}}
+        # Active build isolation
+        assert [build["slug"] for build in first_client.get("/api/batch/active").json()] == ["first-module"]
+        assert [build["slug"] for build in second_client.get("/api/batch/active").json()] == ["second-module"]
 
 
 def _prometheus_samples(body: str) -> list[tuple[str, dict[str, str], float]]:

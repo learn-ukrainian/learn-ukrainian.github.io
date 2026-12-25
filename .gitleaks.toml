@@ -1,5 +1,15 @@
 title = "learn-ukrainian gitleaks config"
 
+# A config file replaces the built-in rules. Without this line gitleaks has no rule and passes every secret.
+[extend]
+useDefault = true
+
+# The built-in rule for keys of no known vendor. It takes the hashes in these registers for keys.
+[[rules]]
+id = "generic-api-key"
+  [[rules.allowlists]]
+  paths = ['''^registry/''']
+
 [allowlist]
   description = "Known safe patterns"
   paths = [

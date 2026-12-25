@@ -1,0 +1,1689 @@
+{
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T01:00:00Z",
+    "en_title": "Roksolana",
+    "uk": "Султан Сулейман був на війні, а Роксолана, його Гюррем, просила вістей. У Стамбулі хвилювалися люди. «Не думайте, що я прошу тільки для себе», — писала вона.",
+    "en": "Sultan Suleiman was at war, and Roksolana, his Hürrem, asked for news. People in Istanbul were uneasy. “Do not think I am asking only for myself,” she wrote."
+  },
+  "person": 14,
+  "title": "Роксолана",
+  "role": "Дружина султана Сулеймана",
+  "period": "XVI століття",
+  "era": "pine",
+  "duration": "10 частин · ≈ 17 хв читання",
+  "opening": {
+    "file": "roksolana",
+    "width": 227,
+    "height": 318,
+    "alt": "Портрет жінки у великому біло-червоному тюрбані й червоному вбранні. Темне волосся спадає на плечі",
+    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Roksolana.jpg\">Так Роксолану уявив невідомий український художник</a>",
+    "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Roksolana.jpg\">Так Роксолану уявив невідомий український художник</a> · Невідомий художник, кінець XVIII або початок XIX століття · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+  },
+  "chapters": [
+    {
+      "number": "I",
+      "title": "Тільки для себе?",
+      "paragraphs": [
+        {
+          "n": 1,
+          "text": [
+            "Гюррем просила чоловіка написати, що там у війську. У Стамбулі люди хвилювалися, ходили всілякі ",
+            {
+              "word": 0,
+              "label": "балачки"
+            },
+            ". До прохання про вісті вона додала кілька слів про себе."
+          ],
+          "evidence": "<strong>1. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«âlem gulguleye gelir, türlü türlü sözler söylenir»</span> — «люд хвилюється, ходять усілякі балачки»."
+        },
+        {
+          "n": 2,
+          "text": ["— Не думайте, що я прошу тільки для себе."],
+          "evidence": "<strong>2. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«Ben kendi nefsim için istiyorum sanmayınız»</span> — «Не думайте, що я прошу тільки для себе»."
+        },
+        {
+          "n": 3,
+          "text": [
+            "Чоловіком її був Сулейман, султан ",
+            {
+              "word": 1,
+              "label": "Османської"
+            },
+            " держави. Він узяв Белград і Родос, облягав Відень. Коли він ішов у похід, від Гюррем довідувався, як там удома, що з дітьми, що діється в столиці. Довелося їй писати й про ",
+            {
+              "word": 2,
+              "label": "пошесть"
+            },
+            " у Стамбулі."
+          ],
+          "evidence": "<strong>3. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=22\">Єрмоленко 2010, с. 5</a>.</strong> <span lang=\"en\">«Hurrem informed him of daily events in their family, the royal court, and the capital, such as the plague epidemic in Istanbul»</span> — «Гюррем сповіщала його про щоденні події в родині, при дворі й у столиці, як-от про пошесть чуми в Стамбулі». Белград (1521), Родос (1522) і Відень (1529) — за хронологією в <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=292\">книжці Єрмоленко, с. 275</a>."
+        },
+        {
+          "n": 4,
+          "text": [
+            "Лишилися уривки з їхніх листів, писаних у різний час. А читаєш поспіль, і чути розмову."
+          ],
+          "evidence": "<strong>4. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=22\">Єрмоленко 2010, с. 5</a>.</strong> <strong><a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> Ці два листи не є запитанням і відповіддю. Точних дат уривків у джерелах немає."
+        },
+        {
+          "n": 5,
+          "text": ["— Володарю мій, ваша відсутність запалила в мені вогонь, що не вгасає."],
+          "evidence": "<strong>5. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=22\">Єрмоленко 2010, с. 5</a>.</strong> <span lang=\"en\">«My Lord, your absence has kindled in me a fire that does not abate.»</span> — «Володарю мій, ваша відсутність запалила в мені вогонь, що не вгасає»."
+        },
+        {
+          "n": 6,
+          "text": [
+            "— ",
+            {
+              "word": 3,
+              "label": "Тужу"
+            },
+            " за тобою, Гюррем. У моїх снах ти, тільки ти."
+          ],
+          "evidence": "<strong>6. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«Sana hasretim Hürrem. Rüyalarımda sen, yalnız sen varsın»</span> — «Тужу за тобою, Гюррем. У моїх снах ти, тільки ти». Лист Сулеймана з Угорщини."
+        },
+        {
+          "n": 7,
+          "text": [
+            "Він і вірші писав, під ім’ям Мугіббі, тобто Закоханий. В одній ",
+            {
+              "word": 4,
+              "label": "газелі"
+            },
+            " кликав її так: «Подруго моєї самоти, все моє, кохана моя, місяцю мій ясний!» Вона в тих рядках і його Стамбул, і його Караман, і всі його землі в Анатолії."
+          ],
+          "evidence": "<strong>7. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«Celis’i Halvetim, varım, habibim, mâhi tâbânım!»</span> — «Подруго моєї самоти, все моє, кохана моя, місяцю мій ясний!». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=22\">Єрмоленко 2010, с. 5</a>.</strong> <span lang=\"en\">«My Istanbul, my Karaman, and all the Anatolian lands that are mine»</span> — «Мій Стамбул, мій Караман і всі анатолійські землі, що мої»."
+        },
+        {
+          "n": 8,
+          "text": [
+            "1526 року, коли Сулейман воював в Угорщині, Гюррем нагадала йому, із чого в них усе почалося."
+          ],
+          "evidence": "<strong>8. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> Лист часу Мохацького походу."
+        },
+        {
+          "n": 9,
+          "text": [
+            "— Мене, вашу ",
+            {
+              "word": 5,
+              "label": "невільницю"
+            },
+            ", ви підняли з ",
+            {
+              "word": 6,
+              "label": "пороху"
+            },
+            "."
+          ],
+          "evidence": "<strong>9. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«Ben cariyenizi hâkdan refi buyurdunuz»</span> — «Мене, вашу невільницю, ви зволили підняти з пороху»."
+        },
+        {
+          "n": 10,
+          "text": [
+            "Невільницю можна було купити, подарувати, назвати новим ім’ям. Як нею стала жінка, що тепер просила вістей у самого султана?"
+          ],
+          "evidence": "<strong>10. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19\">Єрмоленко 2010, с. 2</a>.</strong> <span lang=\"en\">«according to a legend, was purchased for the imperial harem by Ibrahim Pasha»</span> — «за легендою, її купив для султанського гарему Ібрагім-паша». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi»</span> — «Їй дали ім’я Гюррем, або Гюрремшах, бо мала усміхнене обличчя». Про купівлю чи дарунок розповідають перекази. Нове ім’я вона дістала вже в гаремі."
+        }
+      ]
+    },
+    {
+      "number": "II",
+      "title": "По десятеро",
+      "paragraphs": [
+        {
+          "n": 11,
+          "text": [
+            "Гюррем іще жила, коли про неї згадав чоловік із рідного їй боку кордону. Близько 1550 року Михалон Литвин, ",
+            {
+              "word": 7,
+              "label": "підданий"
+            },
+            " Великого князівства Литовського, написав, що кохану дружину турецького володаря викрали «з нашої землі». Як звалася та дівчина і з якого вона була міста, він не сказав. Зате докладно описав, як у Криму продавали людей."
+          ],
+          "evidence": "<strong>11. <a href=\"https://archive.org/details/lasickis-mykolas-1615\">Литвин 1615, с. 11–12</a>.</strong> <span lang=\"la\">«gratiosior primogeniti eius post eum imperaturi genitrix rapta est ex prouincia nostra»</span> — «Миліша за інших мати первістка, що правитиме після нього, викрадена з нашої землі»."
+        },
+        {
+          "n": 12,
+          "text": [
+            "Ішли рядами, наче журавлі. По десятеро, скуті за шиї. На торзі і продавали їх по десятеро, вигукуючи ціну."
+          ],
+          "evidence": "<strong>12. <a href=\"https://archive.org/details/lasickis-mykolas-1615\">Литвин 1615, с. 11</a>.</strong> <span lang=\"la\">«velut grues»</span> — «мов журавлі»; <span lang=\"la\">«decimatim collis concatenati»</span> — «десятками скуті за шиї»."
+        },
+        {
+          "n": 13,
+          "text": ["— З королівського народу, не московського! — вихваляв свій товар продавець."],
+          "evidence": "<strong>13. <a href=\"https://archive.org/details/lasickis-mykolas-1615\">Литвин 1615, с. 11</a>.</strong> <span lang=\"la\">«ex populo regio, non Moscovitico»</span> — «з королівського народу, не московського». Литвин описує торг загалом, а не продаж самої Гюррем. Отже, на торзі ці народи розрізняли."
+        },
+        {
+          "n": 14,
+          "text": [
+            "Гарних дівчат, пише Литвин, зразу на продаж не виводили. Їх відгодовували, вбирали в шовк, фарбували, щоб дорожче продати. Про кримське місто Кафу, нинішню Феодосію, він сказав, що то безодня нашої крові."
+          ],
+          "evidence": "<strong>14. <a href=\"https://archive.org/details/lasickis-mykolas-1615\">Литвин 1615, с. 12</a>.</strong> <span lang=\"la\">«redimitos serico, fucatos pigmentis, purpurisso stibioque, ad alliciendum quo pluris emantur»</span> — «прибраних у шовк, нафарбованих барвами, рум’янами й сурмою, щоб принадити й дорожче продати»; <span lang=\"la\">«vorago sanguinis nostri»</span> — «безодня нашої крові»."
+        },
+        {
+          "n": 15,
+          "text": [
+            "Чи бачила вона Кафу? Невідомо. Історикиня Галина Єрмоленко припускає, що дівчину повели тією самою дорогою, що й тисячі її земляків. Скільки людей вивели за ті століття, рахують по-різному. Один історик нарахував мільйон із цілої Речі Посполитої, інший — два з половиною мільйони самих українців."
+          ],
+          "evidence": "<strong>15. Припущення. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19\">Єрмоленко 2010, с. 2</a>.</strong> <span lang=\"en\">«She most probably followed the route that thousands of her compatriots followed»</span> — «Найімовірніше, вона йшла тією самою дорогою, що й тисячі її земляків». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=62\">Єрмоленко 2010, с. 45</a>.</strong> <span lang=\"en\">«approximately 2.5 million Ukrainians were kidnapped and sold into slavery»</span> — «близько 2,5 мільйона українців викрадено й продано в рабство». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=128\">Галенко 2010, с. 111</a>.</strong> <span lang=\"en\">«with the total figure for the years 1474–1694 reaching one million»</span> — «загалом за 1474–1694 роки виходить один мільйон». Мільйон — за 1474–1694 роки, підрахунок Барановського в переказі Галенка. Два з половиною мільйони — від XV до середини XVII століття, підрахунок Дашкевича."
+        },
+        {
+          "n": 16,
+          "text": [
+            "У ",
+            {
+              "word": 8,
+              "label": "полон"
+            },
+            " вона потрапила десь між 1515 і 1520 роками, років у п’ятнадцять. Так виходить у Єрмоленко, запису ж ніякого немає. З якого ",
+            {
+              "word": 9,
+              "label": "набігу"
+            },
+            " кримські татари привели цю ",
+            {
+              "word": 10,
+              "label": "бранку"
+            },
+            ", де її продали, ми не знаємо. За переказом, для султанового ",
+            {
+              "word": 11,
+              "label": "гарему"
+            },
+            " її купив Ібрагім-паша. Цього Ібрагіма ми ще зустрінемо."
+          ],
+          "evidence": "<strong>16. Припущення і переказ. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19\">Єрмоленко 2010, с. 2</a>.</strong> <span lang=\"en\">«Sometime between 1515 and 1520, when she was around 15 years of age, she was abducted by the Crimean Tatars in one of their slave raids on Ukraine.»</span> — «Десь між 1515 і 1520 роками, коли їй було близько 15 років, її викрали кримські татари під час одного з набігів на Україну»; <span lang=\"en\">«according to a legend, was purchased for the imperial harem by Ibrahim Pasha»</span> — «за легендою, її купив для султанського гарему Ібрагім-паша». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 186</a>.</strong> «В харем до Сулеймана I Пишного дісталася Роксолана ще перед тим; як він запанував на султанському престолі (1520)». «Енциклопедія українознавства» називає 1520 рік. Кримський, навпаки, пише, що того року дівчина вже була в Сулеймана. Турецька енциклопедія додає, що її міг подарувати Ібрагім або султанова мати Хафса."
+        },
+        {
+          "n": 17,
+          "text": [
+            "У гаремі було близько трьохсот жінок. Новій дали ім’я Гюррем, або Хуррем: Радісна, та, що сміється. Турецький дослідник Джахіт Балтаджі пояснює, що за усміхнене обличчя. А Єрмоленко пише ще про веселу вдачу й гарний спів. Як дівчину звали доти, невідомо."
+          ],
+          "evidence": "<strong>17. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=21\">Єрмоленко 2010, с. 4</a>.</strong> <span lang=\"en\">«about three hundred other beautiful women in Suleiman’s harem vied for their master’s attention»</span> — «близько трьохсот інших вродливих жінок у гаремі Сулеймана змагалися за увагу свого володаря». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Kendisine güler yüzlü olmasından dolayı Hürrem veya Hürremşah adı verildi»</span> — «Їй дали ім’я Гюррем, або Гюрремшах, бо мала усміхнене обличчя». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19\">Єрмоленко 2010, с. 2</a>.</strong> <span lang=\"en\">«Her playful temperament and great singing ability quickly won her the name of Hurrem»</span> — «Грайлива вдача і великий хист до співу швидко здобули їй ім’я Гюррем»."
+        },
+        {
+          "n": 18,
+          "text": [
+            "Чим вона так припала Сулейманові до серця, джерела не кажуть. 1526 року її описав венеційський ",
+            {
+              "word": 12,
+              "label": "посол"
+            },
+            " П’єтро Браґадіно. Молода. Невеличка на зріст, ",
+            {
+              "word": 13,
+              "label": "зграбна"
+            },
+            ", хоч і не красуня, як на нього. Вбрання з коштовностями султан замовив для неї на сто тисяч ",
+            {
+              "word": 14,
+              "label": "дукатів"
+            },
+            "."
+          ],
+          "evidence": "<strong>18. <a href=\"https://archive.org/details/s3relazionidegli03albuoft\">Альбері, т. 3, с. 102</a>.</strong> <span lang=\"it\">«tre altri figliuoli ha con quest'altra donna di nazion russa, giovane ma non bella, ma aggraziata e menuetta»</span> — «ще трьох синів має від іншої жінки, руської нації: молода, не красуня, але зграбна й невеличка»; <span lang=\"it\">«le ha fatto vestimenti con gioie per ducati cento mila»</span> — «замовив їй убрання з коштовностями на сто тисяч дукатів»."
+        },
+        {
+          "n": 19,
+          "text": [
+            "Той самий посол написав і звідки вона: «di nazion russa». Так казали ще троє венеційців. Руссю в цих звітах звуться українські землі, що успадкували ім’я від Київської Русі, а людей із Московії тоді звали московитами. Сходознавець Агатангел Кримський пояснив ті слова так: «родом русинка (українка)»."
+          ],
+          "evidence": "<strong>19. <a href=\"https://archive.org/details/s3relazionidegli03albuoft\">Альбері, т. 3, с. 102</a>.</strong> <span lang=\"it\">«tre altri figliuoli ha con quest'altra donna di nazion russa, giovane ma non bella, ma aggraziata e menuetta»</span> — «ще трьох синів має від іншої жінки, руської нації: молода, не красуня, але зграбна й невеличка». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 29</a>.</strong> <span lang=\"it\">«Gli altri sono ancora nel serraglio, nati d' un'altra madre di Russia»</span> — «Решта ще в сералі, народжені від іншої матері, з Русі». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 184</a>.</strong> «систематично зазначають, що Роксолана— „di nazione russa“ = „родом русинка (українка)“». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=21\">Єрмоленко 2010, с. 4</a>.</strong> <span lang=\"en\">«The inhabitants of Muscovy Rus were usually called Muscovites at the time.»</span> — «Мешканців Московської Русі тоді зазвичай звали московитами»."
+        }
+      ]
+    },
+    {
+      "number": "III",
+      "title": "Продане м’ясо",
+      "paragraphs": [
+        {
+          "n": 20,
+          "text": [
+            "У Сулеймана вже був син, Мустафа, а в Мустафи була мати, Махідевран. Як посварилися дві жінки, розповів венеційський посол Бернардо Наваджеро. Сам він у гаремі не бував. Ось що йому переказали."
+          ],
+          "evidence": "<strong>20. Переказ. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 74</a>.</strong> <span lang=\"it\">«una circassa, madre di Mustafà primogenito»</span> — «черкеска, мати Мустафи, первістка». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 75</a>.</strong> <span lang=\"it\">«Traditora, carne venduta, tu vuoi concorrer meco?»</span> — «Зраднице, продане м’ясо, ти хочеш рівнятися зі мною?»."
+        },
+        {
+          "n": 21,
+          "text": [
+            "— ",
+            {
+              "word": 15,
+              "label": "Зраднице"
+            },
+            ", продане м’ясо, ти хочеш рівнятися зі мною?"
+          ],
+          "evidence": "<strong>21. Переказ. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 75</a>.</strong> <span lang=\"it\">«Traditora, carne venduta, tu vuoi concorrer meco?»</span> — «Зраднице, продане м’ясо, ти хочеш рівнятися зі мною?». Слова Махідевран."
+        },
+        {
+          "n": 22,
+          "text": ["І Махідевран подряпала Гюррем обличчя."],
+          "evidence": "<strong>22. Переказ. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 75</a>.</strong> <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 190</a>.</strong>"
+        },
+        {
+          "n": 23,
+          "text": ["Коли Сулейман покликав Гюррем до себе, вона не пішла. Звеліла відказати."],
+          "evidence": "<strong>23. Переказ. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 75</a>.</strong> <span lang=\"it\">«essendo carne venduta, ed avendo la faccia tutta guasta e quasi senza capelli»</span> — «бо я продане м’ясо, обличчя маю все подряпане, а волосся майже немає»."
+        },
+        {
+          "n": 24,
+          "text": [
+            "— Я продане м’ясо, лице в мене все подряпане, волосся майже немає. Не смію образити його величність."
+          ],
+          "evidence": "<strong>24. Переказ. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 75</a>.</strong> <span lang=\"it\">«essendo carne venduta, ed avendo la faccia tutta guasta e quasi senza capelli»</span> — «бо я продане м’ясо, обличчя маю все подряпане, а волосся майже немає». Про м’ясо, обличчя й волосся — дослівно за Наваджеро, про «не смію» — за змістом."
+        },
+        {
+          "n": 25,
+          "text": ["Слово, яким її хотіли принизити, вона підібрала й послала султанові."],
+          "evidence": "<strong>25. Переказ. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 75</a>.</strong> <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 190</a>.</strong>"
+        },
+        {
+          "n": 26,
+          "text": [
+            "Що було далі, видно вже зі звітів. 1526 року Браґадіно писав, що до матері Мустафи султанові байдуже, живе він із Гюррем. А 1534-го інший венецієць повідомив, що Махідевран у Манісі, у Малій Азії, разом із сином."
+          ],
+          "evidence": "<strong>26. <a href=\"https://archive.org/details/s3relazionidegli03albuoft\">Альбері, т. 3, с. 102</a>.</strong> <span lang=\"it\">«il Signor non s' impaccia più con lei»</span> — «султан більше не має з нею справи». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=24\">Єрмоленко 2010, с. 7</a>.</strong> <span lang=\"en\">«Hurrem’s long-time rival, Mahidevran, was out of the way in 1534, having followed her son Mustafa to the province of Manisa»</span> — «Давня суперниця Гюррем, Махідевран, 1534 року вже не стояла на дорозі: вона поїхала за сином Мустафою до провінції Маніса». Звіт 1534 року склав Даніелло Лудовізі."
+        },
+        {
+          "n": 27,
+          "text": [
+            "Кара за сварку? Так думав Кримський. Єрмоленко пояснює простіше. Дорослого ",
+            {
+              "word": 16,
+              "label": "царевича"
+            },
+            " посилали правити ",
+            {
+              "word": 17,
+              "label": "провінцією"
+            },
+            ", і мати за звичаєм їхала з ним."
+          ],
+          "evidence": "<strong>27. Суперечка. <a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 190</a>.</strong> «Тоді Сулейман звелів одіслати її в Малу Азію, до її сина-Мустафи». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=24\">Єрмоленко 2010, с. 7</a>.</strong> <span lang=\"en\">«Hurrem’s long-time rival, Mahidevran, was out of the way in 1534, having followed her son Mustafa to the province of Manisa»</span> — «Давня суперниця Гюррем, Махідевран, 1534 року вже не стояла на дорозі: вона поїхала за сином Мустафою до провінції Маніса»."
+        },
+        {
+          "n": 28,
+          "text": [
+            "А з котрим сином мала їхати Гюррем? Звичай велів, щоб жінка з гарему народила султанові одного сина. Гюррем народила п’ятьох. 1521 року знайшовся Мегмед, за рік дочка Міхрімах, потім Абдулла, Селім, Баязид і Джихангір. Абдулла помер малим."
+          ],
+          "evidence": "<strong>28. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19\">Єрмоленко 2010, с. 2</a>.</strong> <span lang=\"en\">«one concubine mother—one son»</span> — «одна мати-наложниця — один син»; <span lang=\"en\">«In 1521, Hurrem gave birth to her first son Mehmed.»</span> — «1521 року Гюррем народила першого сина, Мегмеда». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Abdullah, Selim, Bayezid ve Cihangir adında oğulları oldu. Bunlardan Abdullah küçük yaşta öldü (1526)»</span> — «Мала синів на імена Абдулла, Селім, Баязид і Джихангір. З них Абдулла помер малим (1526)»."
+        },
+        {
+          "n": 29,
+          "text": [
+            "Чужинці в цих дітях плуталися. У звіті Браґадіно найстарший із синів — п’ятирічний Селім. А Литвин назвав Гюррем матір’ю султанового ",
+            {
+              "word": 18,
+              "label": "первістка"
+            },
+            ", хоча первістком був Мустафа."
+          ],
+          "evidence": "<strong>29. Суперечка. <a href=\"https://archive.org/details/s3relazionidegli03albuoft\">Альбері, т. 3, с. 102</a>.</strong> <span lang=\"it\">«Il primo figliuol di questa ha nome Selim di anni 5; il secondo Morat d'anni 3; il terzo 'Mamet di anni circa uno»</span> — «Першого її сина звуть Селім, йому 5 років; другого Мурад, 3 роки; третього Мегмед, близько року». <strong><a href=\"https://archive.org/details/lasickis-mykolas-1615\">Литвин 1615, с. 11–12</a>.</strong> <span lang=\"la\">«gratiosior primogeniti eius post eum imperaturi genitrix rapta est ex prouincia nostra»</span> — «Миліша за інших мати первістка, що правитиме після нього, викрадена з нашої землі». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 183</a>.</strong> «Роксоланин син і майбутній престолонаступник Селім II не був перваком у султана Сулеймана I». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 74</a>.</strong> <span lang=\"it\">«una circassa, madre di Mustafà primogenito»</span> — «черкеска, мати Мустафи, первістка»."
+        },
+        {
+          "n": 30,
+          "text": [
+            "Коли сини роз’їхалися по провінціях, Гюррем, усупереч звичаєві, лишилася в Стамбулі. З нею був найменший, Джихангір, із горбом на спині."
+          ],
+          "evidence": "<strong>30. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=24\">Єрмоленко 2010, с. 7</a>.</strong> <span lang=\"en\">«Hurrem however remained in the harem with her hunchback son Jihangir»</span> — «Проте Гюррем лишилася в гаремі з горбатим сином Джихангіром»."
+        }
+      ]
+    },
+    {
+      "number": "IV",
+      "title": "Гойдалки",
+      "paragraphs": [
+        {
+          "n": 31,
+          "text": [
+            "Про двох її землячок зберігся ще один переказ. Султанові та його матері подарували двох дівчат із Русі, дуже вродливих. Гюррем упала ",
+            {
+              "word": 19,
+              "label": "долілиць"
+            },
+            " і плакала, аж доки обох не видали заміж за ",
+            {
+              "word": 20,
+              "label": "намісників"
+            },
+            " провінцій."
+          ],
+          "evidence": "<strong>31. Переказ. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=129\">Галенко 2010, с. 112</a>.</strong> <span lang=\"it\">«doe donzele di Rossia bellissime»</span> — «дві дуже вродливі дівчини з Русі»; <span lang=\"it\">«si buttò col viso in terra piangendosi»</span> — «кинулася обличчям на землю, плачучи»."
+        },
+        {
+          "n": 32,
+          "text": [
+            "Чого вона так плакала? Хотілося б думати, що із жалю. Історик Олександр Галенко, який наводить цю оповідку, бачить тут ",
+            {
+              "word": 21,
+              "label": "ревнощі"
+            },
+            ". А що думали про своє заміжжя ті дві дівчини, з неї не довідаєшся."
+          ],
+          "evidence": "<strong>32. Переказ і тлумачення. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=129\">Галенко 2010, с. 112</a>.</strong> <span lang=\"it\">«si buttò col viso in terra piangendosi»</span> — «кинулася обличчям на землю, плачучи»."
+        },
+        {
+          "n": 33,
+          "text": [
+            "Коли виходила заміж сама Гюррем, у Стамбулі було велике свято. Вулиці освітлили, будинки прикрасили гірляндами, поставили ",
+            {
+              "word": 22,
+              "label": "гойдалки"
+            },
+            ". Пройшла ",
+            {
+              "word": 23,
+              "label": "процесія"
+            },
+            " з дарунками. У паперах генуезького банку Святого Георгія лишився запис."
+          ],
+          "evidence": "<strong>33. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=23\">Єрмоленко 2010, с. 6</a>.</strong> <span lang=\"en\">«The Grand Signior Suleiman has taken to himself as his Empress a slave woman from Russia, called Roxalana, and there has been great feasting.»</span> — «Великий володар Сулейман узяв собі за імператрицю невільницю з Русі, звану Роксаланою, і було велике святкування». Запис відомий із книжки Барнетт Міллер 1931 року, яку цитує Єрмоленко."
+        },
+        {
+          "n": 34,
+          "text": [
+            "«Великий володар Сулейман узяв собі за імператрицю невільницю з Русі, звану Роксаланою, і було велике святкування»."
+          ],
+          "evidence": "<strong>34. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=23\">Єрмоленко 2010, с. 6</a>.</strong> <span lang=\"en\">«The Grand Signior Suleiman has taken to himself as his Empress a slave woman from Russia, called Roxalana, and there has been great feasting.»</span> — «Великий володар Сулейман узяв собі за імператрицю невільницю з Русі, звану Роксаланою, і було велике святкування»."
+        },
+        {
+          "n": 35,
+          "text": [
+            "І ще одне речення: «Про цей шлюб багато говорять, а що він означає, ніхто сказати не може»."
+          ],
+          "evidence": "<strong>35. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=23\">Єрмоленко 2010, с. 6</a>.</strong> <span lang=\"en\">«There is great talk about the marriage and none can say what it means.»</span> — «Про цей шлюб багато говорять, а що він означає, ніхто сказати не може»."
+        },
+        {
+          "n": 36,
+          "text": [
+            "Було із чого дивуватися. Султани давно вже не брали законних дружин. Імператорський посол Ож’є Ґіслен де Бусбек розповідає, що так повелося від султана Баязида Першого. Його дружину зневажив завойовник Тамерлан, і відтоді султани обходилися без законних дружин."
+          ],
+          "evidence": "<strong>36. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_112\">Бусбек 1881, с. 112</a>.</strong> <span lang=\"en\">«none of whom, since the days of Bajazet the elder, had a lawful wife»</span> — «жоден із них від часів Баязида Старшого не мав законної дружини»."
+        },
+        {
+          "n": 37,
+          "text": [
+            "Як же це вдалося Гюррем? Нібито, народивши сина, вона відмовила султанові в близькості, доки він із нею не одружиться. Це знову переказ, від того самого Бусбека. Певніше інше. Весілля було 1533 або 1534 року, і після нього, пише Бусбек, інших жінок Сулейман не мав. Те саме, але вже з чуток, переказував венеційський посол."
+          ],
+          "evidence": "<strong>37. Переказ і свідчення послів. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_229\">Бусбек 1881, с. 229</a>.</strong> <span lang=\"en\">«she was made his lawful wife»</span> — «вона стала його законною дружиною». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=23\">Єрмоленко 2010, с. 6</a>.</strong> <span lang=\"en\">«In 1533 or 1534—the exact date is unknown»</span> — «1533 або 1534 року, точна дата невідома». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 29</a>.</strong> <span lang=\"it\">«che l'ha sposata per moglie al modo loro»</span> — «що взяв її за дружину за їхнім звичаєм». <strong><a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_160\">Бусбек 1881, с. 160</a>.</strong> <span lang=\"en\">«from the time he made her his lawful wife he has been perfectly faithful to her»</span> — «відколи він зробив її законною дружиною, він цілком вірний їй». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 115–116</a>.</strong> <span lang=\"it\">«siccome è la fama, non ha voluto dappoi conoscere altra donna»</span> — «як кажуть, відтоді не захотів знати іншої жінки»."
+        },
+        {
+          "n": 38,
+          "text": [
+            "Тепер їй належало п’ять тисяч дукатів ",
+            {
+              "word": 24,
+              "label": "посагу"
+            },
+            " щороку. І ще ",
+            {
+              "word": 25,
+              "label": "платня"
+            },
+            ", дві тисячі ",
+            {
+              "word": 26,
+              "label": "аспрів"
+            },
+            " на день. Іншій жінці її становища платили щонайбільше п’ятсот."
+          ],
+          "evidence": "<strong>38. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=23\">Єрмоленко 2010, с. 6</a>.</strong> <span lang=\"en\">«Hurrem was awarded 5,000 ducats annually in legal dowry»</span> — «Гюррем призначили 5000 дукатів щорічного посагу»; <span lang=\"en\">«2,000 aspers a day»</span> — «2000 аспрів на день»."
+        }
+      ]
+    },
+    {
+      "number": "V",
+      "title": "До зустрічі",
+      "paragraphs": [
+        {
+          "n": 39,
+          "text": [
+            "Вернімося до листів 1526 року. Гюррем тоді ще не була султановою дружиною. Сулейман спитав її, чим так образив її Ібрагім-паша. Той самий, що нібито купив її для гарему."
+          ],
+          "evidence": "<strong>39. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=27\">Єрмоленко 2010, с. 10</a>.</strong> <span lang=\"en\">«And now you inquire about why I am hurt by Ibrahim Pasha. You will hear about it when God willing my meeting with you will be granted to me.»</span> — «Тепер ви питаєте, чому я ображена на Ібрагіма-пашу. Ви почуєте про це, коли, дасть Бог, мені випаде з вами побачитися». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19\">Єрмоленко 2010, с. 2</a>.</strong> <span lang=\"en\">«according to a legend, was purchased for the imperial harem by Ibrahim Pasha»</span> — «за легендою, її купив для султанського гарему Ібрагім-паша»."
+        },
+        {
+          "n": 40,
+          "text": [
+            "— Тепер ви питаєте, чому я ображена на Ібрагіма-пашу. Ви почуєте про це, коли, дасть Бог, мені випаде з вами побачитися."
+          ],
+          "evidence": "<strong>40. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=27\">Єрмоленко 2010, с. 10</a>.</strong> <span lang=\"en\">«And now you inquire about why I am hurt by Ibrahim Pasha. You will hear about it when God willing my meeting with you will be granted to me.»</span> — «Тепер ви питаєте, чому я ображена на Ібрагіма-пашу. Ви почуєте про це, коли, дасть Бог, мені випаде з вами побачитися»."
+        },
+        {
+          "n": 41,
+          "text": [
+            "Чи відбулася ця розмова, ми не знаємо. Через десять років, 15 березня 1536-го, ",
+            {
+              "word": 27,
+              "label": "візира"
+            },
+            " Ібрагіма ",
+            {
+              "word": 28,
+              "label": "стратили"
+            },
+            "."
+          ],
+          "evidence": "<strong>41. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=26\">Єрмоленко 2010, с. 9</a>.</strong> <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 188</a>.</strong> «Мабуть чи не на Роксоланиній душі повинна цілим тягарем лежати й смерть везіра-мецената Ібрагіма (1536)»."
+        },
+        {
+          "n": 42,
+          "text": [
+            "«Мабуть чи не на Роксоланиній душі повинна цілим тягарем лежати й смерть везіра-мецената Ібрагіма», — написав Кримський. Тяжке обвинувачення, а починається з «мабуть». Єрмоленко нагадує, що чимало ранніх оповідей про кінець Ібрагіма її взагалі не згадують. З листа певно видно тільки образу."
+          ],
+          "evidence": "<strong>42. Суперечка. <a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 188</a>.</strong> «Мабуть чи не на Роксоланиній душі повинна цілим тягарем лежати й смерть везіра-мецената Ібрагіма (1536)». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=26\">Єрмоленко 2010, с. 9</a>.</strong> <span lang=\"en\">«Hurrem’s role in the downfall of Ibrahim is a matter of conjecture.»</span> — «Роль Гюррем у падінні Ібрагіма — справа здогадів». Балтаджі пише, що її роль у цій справі вважають важливою."
+        },
+        {
+          "n": 43,
+          "text": [
+            "Про неї тим часом розповідали дива. Бусбекові в Стамбулі відмовилися продати двох гієн. Їх, мовляв, тримають для султанової дружини. Треба ж їй якось чарувати чоловіка, щоб любив і далі."
+          ],
+          "evidence": "<strong>43. Чутка. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_140\">Бусбек 1881, с. 140</a>.</strong> <span lang=\"en\">«the owners refused to sell them to me»</span> — «власники відмовилися їх мені продати»; <span lang=\"en\">«the popular belief being that she retains her husband’s affection by means of philtres and sorceries»</span> — «у народі вірять, що чоловікову любов вона береже зіллям і чарами»."
+        },
+        {
+          "n": 44,
+          "text": [
+            "Ще 1545 року Луїджі Бассано записав: «",
+            {
+              "word": 29,
+              "label": "Яничари"
+            },
+            " й увесь двір ненавидять її та її дітей, але султан дуже її любить, тож ніхто не сміє й слова сказати». Записав і те, як її називали. Відьма."
+          ],
+          "evidence": "<strong>44. Свідчення і чутка. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=25\">Єрмоленко 2010, с. 8</a>.</strong> <span lang=\"en\">«the Janissaries and the entire court hate her and her children likewise, but because the Grand Turk loves her very much, no one dares to speak»</span> — «Яничари й увесь двір ненавидять її та її дітей, але султан дуже її любить, тож ніхто не сміє й слова сказати»; <span lang=\"en\">«she has bewitched him, and they call her ziadi»</span> — «вона його зачарувала, і звуть її ziadi». Текст Бассано відомий тут через Єрмоленко."
+        },
+        {
+          "n": 45,
+          "text": [
+            "А Наваджеро, той, що переказав сварку в гаремі, чув про неї зовсім інше: «приємна, скромна». І добре знає султанову ",
+            {
+              "word": 30,
+              "label": "вдачу"
+            },
+            "."
+          ],
+          "evidence": "<strong>45. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 74–75</a>.</strong> <span lang=\"it\">«Si dice che è piacevole, modesta»</span> — «Кажуть, що вона приємна, скромна»."
+        },
+        {
+          "n": 46,
+          "text": [
+            "Звідки ж така ненависть? Історикиня Леслі Пірс шукає причину не в чарах. При дворі звикли, що кохана султана — одна жінка, а мати царевича — інша, і живе вона далеко, при синові. Гюррем уперше була і тією, і тією."
+          ],
+          "evidence": "<strong>46. Тлумачення. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=25\">Єрмоленко 2010, с. 8</a>.</strong> <span lang=\"en\">«these two functions were collapsed for the first time in the career of one woman»</span> — «ці дві ролі вперше поєдналися в долі однієї жінки». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=24\">Єрмоленко 2010, с. 7</a>.</strong> <span lang=\"en\">«Hurrem however remained in the harem with her hunchback son Jihangir»</span> — «Проте Гюррем лишилася в гаремі з горбатим сином Джихангіром»."
+        }
+      ]
+    },
+    {
+      "number": "VI",
+      "title": "На жіночому ринку",
+      "paragraphs": [
+        {
+          "n": 47,
+          "text": [
+            "Місцина звалася Аврет-Базар, жіночий ринок. Тут 1538–1539 років архітектор Сінан збудував для Гюррем ",
+            {
+              "word": 31,
+              "label": "мечеть"
+            },
+            ", ",
+            {
+              "word": 32,
+              "label": "медресе"
+            },
+            ", школу і їдальню для бідних. Згодом з’явилася й лікарня. Усе разом назвали Хасекі, як називали й саму Гюррем."
+          ],
+          "evidence": "<strong>47. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=28\">Єрмоленко 2010, с. 11</a>.</strong> <span lang=\"en\">«royal architect Sinan built her a charitable complex at the Avret Pazari»</span> — «султанський архітектор Сінан збудував їй доброчинний заклад на Аврет-Базарі». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Osmanlı kaynaklarında ise hemen sadece Haseki Sultan olarak geçer»</span> — «В османських джерелах її звуть майже тільки Хасекі Султан»."
+        },
+        {
+          "n": 48,
+          "text": [
+            "Жінки із султанової родини будували й раніше, та здебільшого за межами столиці чи десь на ",
+            {
+              "word": 33,
+              "label": "околиці"
+            },
+            ". Гюррем єдина дістала право будувати в самому серці Стамбула. Біля Айя-Софії Сінан поставив ",
+            {
+              "word": 34,
+              "label": "лазню"
+            },
+            " її імені."
+          ],
+          "evidence": "<strong>48. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=28\">Єрмоленко 2010, с. 11</a>.</strong> <span lang=\"en\">«the sole privilege of building such foundations in the very heart of Istanbul»</span> — «виняткове право будувати такі заклади в самому серці Стамбула»; <span lang=\"en\">«Later, Sinan built a double bath (hamam) bearing Hurrem’s name»</span> — «Згодом Сінан збудував подвійну лазню (гамам), названу ім’ям Гюррем»."
+        },
+        {
+          "n": 49,
+          "text": [
+            "Того ж таки 1539 року вийшла заміж її дочка Міхрімах. Чоловік її, Рустем-паша, був родом із Боснії. Через п’ять років він стане великим візиром. Старший брат Міхрімах до того не доживе."
+          ],
+          "evidence": "<strong>49. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=27\">Єрмоленко 2010, с. 10</a>.</strong> <span lang=\"en\">«The 1539 marriage of her daughter Mihrimah to Rustem Pasha»</span> — «Шлюб її дочки Міхрімах із Рустемом-пашею 1539 року». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 191</a>.</strong> «великий везір Рустем-паша (1544-1561)». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Manisa’da ölümü üzerine (1543)»</span> — «коли він помер у Манісі (1543)»."
+        },
+        {
+          "n": 50,
+          "text": [
+            "Мегмед помер у Манісі зовсім молодим, років у двадцять. Султанових синів, пише венеційський посол Доменіко Тревізано, доти ховали в Бурсі. А цього батько й мати вшанували «прегарною мечеттю» в Стамбулі."
+          ],
+          "evidence": "<strong>50. <a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Manisa’da ölümü üzerine (1543)»</span> — «коли він помер у Манісі (1543)». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 116</a>.</strong> <span lang=\"it\">«della sua età circa il ventesimo, mancò di questa vita»</span> — «років приблизно двадцяти відійшов із цього життя»; <span lang=\"it\">«essendo stata onorata la sua sepoltura dal padre e dalla madre con una bellissima moschea»</span> — «батько й мати вшанували його поховання прегарною мечеттю». Рік смерті Балтаджі та Єрмоленко подають 1543-й, Тревізано — 1542-й."
+        },
+        {
+          "n": 51,
+          "text": [
+            "Будувала Гюррем і в Єрусалимі. 1552 роком датовано ",
+            {
+              "word": 35,
+              "label": "грамоту"
+            },
+            " тамтешньої їдальні для бідних. Дослідники нарахували в ній сто дев’яносто п’ять назв місцевостей. Чи бачила вона Єрусалим сама, джерела не кажуть. А про інші її будови, притулок для бідних і мечеть, Кримський писав, що гроші на них дав податок. Його платили християнські ",
+            {
+              "word": 36,
+              "label": "прочани"
+            },
+            " коло Гробу Господнього."
+          ],
+          "evidence": "<strong>51. Документ і припущення. <a href=\"https://escholarship.org/uc/item/0cs6f5k5\">Маром і Цадок 2023, с. 2</a>.</strong> <span lang=\"en\">«established by Roxellana»</span> — «заснована Роксоланою»; <span lang=\"en\">«dated 958AH/1552 CE»</span> — «датована 958 роком гіджри, або 1552-м». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 194</a>.</strong> «податок, накладений на християнських прочан коло Гроба Господнього в Єрусалимі». Ідеться там про «боговгодний будинок за-для бідних мусулман» і мечет, міста Кримський не називає. Дослідження грамоти — Рой Маром і Ран Цадок."
+        }
+      ]
+    },
+    {
+      "number": "VII",
+      "title": "Шість хусточок",
+      "paragraphs": [
+        {
+          "n": 52,
+          "text": [
+            "У Варшаві, у Головному архіві давніх актів, лежить лист від Гюррем до польського короля. Сигізмунд Другий Август щойно успадкував батьків ",
+            {
+              "word": 37,
+              "label": "престол"
+            },
+            ". Листа йому привіз Хасан-ага."
+          ],
+          "evidence": "<strong>52. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«pederiniz fevt olduktan sonra Padişah olduğunuz istima olundu»</span> — «почули ми, що по смерті батька ви стали володарем». Рік 1549 подано за описом знімка листа."
+        },
+        {
+          "n": 53,
+          "text": [
+            "У листі поруч ідуть співчуття і радість. Гюррем почула, що по смерті батька він став володарем, і їй від цього «радісно й весело», а в серці світло. Підписалася вона смиренно."
+          ],
+          "evidence": "<strong>53. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«pederiniz fevt olduktan sonra Padişah olduğunuz istima olundu»</span> — «почули ми, що по смерті батька ви стали володарем»; <span lang=\"tr\">«şad ve handan olup kalbimize nur»</span> — «стало нам радісно й весело, а в серці світло»; підпис — <span lang=\"tr\">«Ez’af-ul-fakire Haseki Sultan el hakire»</span>. У другому листі підпис майже такий самий."
+        },
+        {
+          "n": 54,
+          "text": [
+            "Аркуш зберігся. Та чи хоч одну літеру на ньому вивела сама Гюррем, ми не знаємо."
+          ],
+          "evidence": "<strong>54. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> Учтум друкує листи, а хто їх писав своєю рукою, не каже."
+        },
+        {
+          "n": 55,
+          "text": [
+            "Був і другий лист, підписаний «Убога й смиренна Хасекі Султан». У ньому вона переказала королеві слова Сулеймана."
+          ],
+          "evidence": "<strong>55. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«Elfakire el-Hakire Haseki Sultan»</span> — «Убога й смиренна Хасекі Султан»; <span lang=\"tr\">«koca kıral bizim ile iki kardeş gibi idi»</span> — «старий король був із нами, як двоє братів»."
+        },
+        {
+          "n": 56,
+          "text": [
+            "— Старий король був із нами, як двоє братів. А із цим, дасть Бог, будемо, як батько із сином."
+          ],
+          "evidence": "<strong>56. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«koca kıral bizim ile iki kardeş gibi idi»</span> — «старий король був із нами, як двоє братів». Про двох братів — дослівно, про батька й сина — за змістом листа."
+        },
+        {
+          "n": 57,
+          "text": [
+            "Ходив потім і зовсім інший лист, у якому Сулейман нібито назвав Роксолану сестрою польського короля. Дослідник Дмитро Наливайко вважає його підробкою."
+          ],
+          "evidence": "<strong>57. Легенда. <a href=\"http://litopys.org.ua/ochyma/ochrus3.htm\">Наливайко 1998, розд. 3</a>.</strong> «підробний лист Сулеймана Пишного до Сиґізмунда I, в якому Роксолана була названа сестрою польського короля»."
+        },
+        {
+          "n": 58,
+          "text": [
+            "А з тим другим листом Гюррем послала королеві білизну. Дві пари спідніх штанів і сорочок зі шнурками, шість хусточок і рушничок, щоб витирати руки й обличчя. І попросила вибачення, що такий скромний дарунок."
+          ],
+          "evidence": "<strong>58. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«iki çift don ve gönlek uçkuru ile ve altı dane destimal»</span> — «дві пари штанів і сорочок зі шнурками й шість хусточок»."
+        },
+        {
+          "n": 59,
+          "text": ["Обіцяла вона й заступатися за королівські справи перед Сулейманом."],
+          "evidence": "<strong>59. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=132\">Галенко 2010, с. 115</a>.</strong>"
+        },
+        {
+          "n": 60,
+          "text": ["— Я сама подбаю про це і скажу на відповідь удесятеро більше доброго."],
+          "evidence": "<strong>60. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=132\">Галенко 2010, с. 115</a>.</strong> <span lang=\"en\">«I will take my personal interest in it and will say in response ten times more in a positive way»</span> — «Я сама подбаю про це і скажу на відповідь удесятеро більше доброго»."
+        },
+        {
+          "n": 61,
+          "text": [
+            "Чи означає це, що вона правила політикою? Галенко радить не перебільшувати. Писати до чужих володарів було для султанових дружин і дочок звичною справою. З тим самим посольством королеві написала й Міхрімах. А Гюррем листувалася ще й із сестрою перського шаха."
+          ],
+          "evidence": "<strong>61. Тлумачення. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=132\">Галенко 2010, с. 115</a>.</strong> <span lang=\"en\">«It was part of the Ottoman diplomatic protocol»</span> — «Це було частиною османського дипломатичного звичаю»; <span lang=\"en\">«Roxolana’s daughter Mihrimah (1522–1578) also sent her letter to Sigismund II with the same embassy.»</span> — «Дочка Роксолани Міхрімах (1522–1578) теж послала листа Сигізмундові II з тим самим посольством». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Şah Tahmasb’ın kız kardeşiyle haberleştiği gibi»</span> — «як листувалася із сестрою шаха Тахмаспа». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=129\">Галенко 2010, с. 112</a>.</strong> <span lang=\"en\">«it would be a gross exaggeration to surmise that Roxolana played a great role in the foreign policy»</span> — «було б великим перебільшенням вважати, що Роксолана мала велику роль у зовнішній політиці»."
+        },
+        {
+          "n": 62,
+          "text": [
+            "А чи ",
+            {
+              "word": 38,
+              "label": "заступилася"
+            },
+            " вона коли за тих, кого з її рідного краю гнали в неволю? Польська хроніка каже, що так. 1533 року посол Пйотр Опалінський повідомив, ніби на прохання Гюррем султан заборонив кримському ханові турбувати польські землі."
+          ],
+          "evidence": "<strong>62. Повідомлення хроніки. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=63\">Єрмоленко 2010, с. 46</a>.</strong> <span lang=\"en\">«through Roxolana’s pleading, the Sultan forbade the Crimean khan to bother Polish lands»</span> — «на прохання Роксолани султан заборонив кримському ханові турбувати польські землі»."
+        },
+        {
+          "n": 63,
+          "text": [
+            "Того самого 1533 року з України вивели понад п’ятдесят тисяч бранців. Поки Гюррем жила при дворі, таких великих набігів Галенко налічив три, останній 1555 року. А у двадцятому столітті писатимуть, ніби за сорок років її влади ні татари, ні турки жодного разу не нападали на Україну."
+          ],
+          "evidence": "<strong>63. Факт і пізніша легенда. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=133\">Галенко 2010, с. 116</a>.</strong> <span lang=\"en\">«three took place during Roxolana’s tenure at the Ottoman court, namely in 1521, 1533, and 1555»</span> — «три припали на час Роксолани при османському дворі: 1521, 1533 і 1555 років». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=68\">Єрмоленко 2010, с. 51</a>.</strong> <span lang=\"en\">«neither Tatars nor Turks attacked Ukraine»</span> — «ні татари, ні турки не нападали на Україну»."
+        },
+        {
+          "n": 64,
+          "text": [
+            "Є, однак, її власне ",
+            {
+              "word": 39,
+              "label": "розпорядження"
+            },
+            ". У грамоті її фундації окремо визначено, як дбати в лікарні про невільників. Чи був серед них хоч один її земляк? Галенко, який звернув увагу на цей запис, такого висновку не робить. Не зробимо й ми."
+          ],
+          "evidence": "<strong>64. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=128\">Галенко 2010, с. 111</a>.</strong> <span lang=\"en\">«stipulated special treatment of slaves in the hospital»</span> — «визначила особливий догляд за невільниками в лікарні». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=71\">Єрмоленко 2010, с. 54</a>.</strong> <span lang=\"en\">«Whether she missed her native land or helped her captive compatriots will probably never be known»</span> — «Чи тужила вона за рідним краєм, чи допомагала землякам у неволі, мабуть, ніколи не стане відомо»."
+        }
+      ]
+    },
+    {
+      "number": "VIII",
+      "title": "За завісою",
+      "paragraphs": [
+        {
+          "n": 65,
+          "text": [
+            "Мустафа був старший за всіх синів Гюррем. Якби султаном став він, на них чекала б смерть. «Щойно один із них успадкує батьків престол, решта приречені на неминучу загибель», — пояснював цей звичай Бусбек."
+          ],
+          "evidence": "<strong>65. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_114\">Бусбек 1881, с. 114–115</a>.</strong> <span lang=\"en\">«as soon as one of them succeeds his father, the rest are doomed to certain death»</span> — «Щойно один із них успадкує батьків престол, решта приречені на неминучу загибель». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=30\">Єрмоленко 2010, с. 13</a>.</strong> <span lang=\"en\">«Had Mustafa ascended to the throne, all Hurrem’s sons would have most likely been executed»</span> — «Якби на престол зійшов Мустафа, усіх синів Гюррем, найімовірніше, стратили б». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 74</a>.</strong> <span lang=\"it\">«una circassa, madre di Mustafà primogenito»</span> — «черкеска, мати Мустафи, первістка»."
+        },
+        {
+          "n": 66,
+          "text": [
+            "1541 року Мустафу перевели з Маніси до Амасії. До Маніси зі столиці їхали днів п’ять-шість. До Амасії три з половиною тижні."
+          ],
+          "evidence": "<strong>66. <a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 191</a>.</strong> «Мустафу переведено намісникувати з більше-менше недалекої Магнесії в значно дальшу Амасію». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=31\">Єрмоленко 2010, с. 14</a>.</strong> <span lang=\"en\">«in 1541 he was appointed to govern the rather remote province of Amasia»</span> — «1541 року його призначили правити доволі віддаленою провінцією Амасія»."
+        },
+        {
+          "n": 67,
+          "text": [
+            "Минуло дванадцять років. Ще перед походом, оповідає Бусбек, султан спитав ради в ",
+            {
+              "word": 40,
+              "label": "муфтія"
+            },
+            ". У купця був раб, і той раб його зрадив. Що з таким робити? І купця, і раба Сулейман вигадав."
+          ],
+          "evidence": "<strong>67. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_116\">Бусбек 1881, с. 116–117</a>.</strong> <span lang=\"en\">«before leaving home»</span> — «перед тим, як вирушити з дому»; <span lang=\"en\">«whether this was the mufti’s own opinion, or whether it was pronounced at the instigation of Roostem or Roxolana»</span> — «чи то була думка самого муфтія, чи її виголошено з намови Рустема або Роксолани»."
+        },
+        {
+          "n": 68,
+          "text": [
+            "Чи муфтій відповів те, що думав сам, чи його намовили Рустем або Гюррем, посол не знав. Він приїхав до Стамбула вже по всьому. Тож і про ",
+            {
+              "word": 41,
+              "label": "намет"
+            },
+            " розповідає із чужих слів."
+          ],
+          "evidence": "<strong>68. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_117\">Бусбек 1881, с. 117</a>.</strong> <span lang=\"en\">«whether this was the mufti’s own opinion, or whether it was pronounced at the instigation of Roostem or Roxolana»</span> — «чи то була думка самого муфтія, чи її виголошено з намови Рустема або Роксолани». <strong><a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_118\">Бусбек 1881, с. 118</a>.</strong> <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 193</a>.</strong> Бусбек прибув 20 січня, після страти."
+        },
+        {
+          "n": 69,
+          "text": [
+            "Мустафа ввійшов до батькового намету. На нього кинулися німі ",
+            {
+              "word": 42,
+              "label": "кати"
+            },
+            ". «Царевич не дававсь їм, пручався в їхніх руках», — пише Кримський. Його повалили, накинули на шию ",
+            {
+              "word": 43,
+              "label": "тятиву"
+            },
+            " й задушили. За полотняною ",
+            {
+              "word": 44,
+              "label": "завісою"
+            },
+            " був Сулейман."
+          ],
+          "evidence": "<strong>69. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_117\">Бусбек 1881, с. 117–118</a>.</strong> <span lang=\"en\">«threw Mustapha down, got the bowstring round his neck, and strangled him»</span> — «повалили Мустафу, накинули йому на шию тятиву й задушили його». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 193</a>.</strong> «Царевич не дававсь їм, пручався в їхніх руках»."
+        },
+        {
+          "n": 70,
+          "text": [
+            "Це сталося 1553 року. А де стояв намет, пишуть по-різному. Бусбек — що неподалік Амасії, венеційський опис того ж походу — що в Ереглі, а сучасна дослідниця Єрмоленко — що в Алеппо."
+          ],
+          "evidence": "<strong>70. Суперечка. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=29\">Єрмоленко 2010, с. 12</a>.</strong> <span lang=\"en\">«to his military tent in Aleppo»</span> — «до його військового намету в Алеппо». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 208</a>.</strong> <span lang=\"it\">«alloggiato di qua da Iconio in un luogo detto Aracli»</span> — «стояв по цей бік від Іконії, у місці, званому Араклі». Араклі — це Ереглі. <strong><a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_116\">Бусбек 1881, с. 116</a>.</strong> <span lang=\"en\">«went to his father’s camp, which lay at no great distance»</span> — «поїхав до батькового табору, що стояв неподалік». Єрмоленко називає день — 6 жовтня."
+        },
+        {
+          "n": 71,
+          "text": [
+            "«Горе, горе, зламалася колона землі!» — ",
+            {
+              "word": 45,
+              "label": "оплакував"
+            },
+            " царевича Ях’я-бей. Інший поет, Самі, звернувся просто до батька: «Тебе ошукали слова ворога. Хіба це любов?»"
+          ],
+          "evidence": "<strong>71. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=30\">Єрмоленко 2010, с. 13</a>.</strong> <span lang=\"en\">«Alas! alas! and a column of the earth is broke atwain»</span> — «Горе, горе, зламалася колона землі!»; <span lang=\"en\">«You have been deluded by the words of an enemy: is that love?»</span> — «Тебе ошукали слова ворога. Хіба це любов?»."
+        },
+        {
+          "n": 72,
+          "text": [
+            "Лишився малий син Мустафи. Бусбек пише, що й цю дитину надумала згубити Гюррем. Невідомий на ім’я венецієць, який описав той самий похід, розповідає інакше. Між вояками заговорили, що син Мустафи ще живий. Тоді хлопчика забрали й задушили. Наказ дав султан, а про Гюррем там немає ні слова."
+          ],
+          "evidence": "<strong>72. Дві оповіді. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_119\">Бусбек 1881, с. 119</a>.</strong> <span lang=\"en\">«Roxolana, not contented with removing Mustapha from her path, was compassing the death of the only son he had left»</span> — «Роксолана, не вдовольнившись тим, що прибрала зі свого шляху Мустафу, замишляла смерть єдиного сина, якого він лишив». <strong><a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 256</a>.</strong> <span lang=\"it\">«fece prendere il figliuolo del morto Mustafà, il quale era ivi con la madre del padre, e lo fece strangolare»</span> — «звелів узяти сина покійного Мустафи, який був там із матір’ю батька, і задушити його»."
+        },
+        {
+          "n": 73,
+          "text": [
+            "А в смерті самого Мустафи? Кримський говорить про «Роксоланине злочинство». Балтаджі не сумнівається, що вона, її дочка й зять зробили чимало. Єрмоленко застерігає, що багато цих оповідей тримається на ",
+            {
+              "word": 46,
+              "label": "плітках"
+            },
+            "."
+          ],
+          "evidence": "<strong>73. Суперечка. <a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 194</a>.</strong> «Роксоланине злочинство супроти Мустафи лягло як-найтяжчим немезидиним проклоном на османську державу». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Hürrem Sultan’ın büyük rolünün bulunduğunda şüphe yoktur»</span> — «немає сумніву, що роль Гюррем Султан була велика». Там само названо дочку Міхрімах і зятя Рустема. <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=30\">Єрмоленко 2010, с. 13</a>.</strong> <span lang=\"en\">«many accounts of the Mustafa tragedy were based on unsubstantiated gossip and speculation»</span> — «багато оповідей про трагедію Мустафи спиралося на непідтверджені плітки й здогади»; <span lang=\"en\">«it is possible that the roles of Hurrem and Rustem in this affair had been greatly exaggerated»</span> — «можливо, ролі Гюррем і Рустема в цій справі дуже перебільшено»."
+        },
+        {
+          "n": 74,
+          "text": [
+            "Бусбек недолюблював її, а вироку не виніс. Він так і не знав, «чи винен був Мустафа, який боявся такої долі для себе, чи Роксолана, яка намагалася врятувати своїх дітей коштом Мустафи»."
+          ],
+          "evidence": "<strong>74. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_115\">Бусбек 1881, с. 115</a>.</strong> <span lang=\"en\">«whether the fault lay with Mustapha, who feared this fate for himself, or with Roxolana, who endeavoured to save her children at the expense of Mustapha»</span> — «чи винен був Мустафа, який боявся такої долі для себе, чи Роксолана, яка намагалася врятувати своїх дітей коштом Мустафи»."
+        },
+        {
+          "n": 75,
+          "text": [
+            "Того ж року не стало Джихангіра. За Бусбеком, він помер у Стамбулі від жаху, почувши про брата. За Тревізано, це було в листопаді в Алеппо, де він був із батьком. Є й версія, що царевич наклав на себе руки. Смерть Мустафи цього сина не врятувала."
+          ],
+          "evidence": "<strong>75. Суперечка. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 116–117</a>.</strong> <span lang=\"it\">«è mancato di questa vita l' anno passato nel mese di novembre nella città di Aleppo»</span> — «відійшов із цього життя торік у листопаді в місті Алеппо». <strong><a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_178\">Бусбек 1881, с. 178</a>.</strong> <span lang=\"en\">«The news of Mustapha’s death, when it arrived at Constantinople, overwhelmed the young prince with terror and dismay.»</span> — «Звістка про смерть Мустафи, коли дійшла до Константинополя, сповнила молодого царевича жахом і відчаєм». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=29\">Єрмоленко 2010, с. 12</a>.</strong> <span lang=\"en\">«unable to cope with his beloved half-brother’s violent death»</span> — «не зміг пережити насильницької смерті улюбленого зведеного брата»; <span lang=\"en\">«committed suicide»</span> — «наклав на себе руки»."
+        }
+      ]
+    },
+    {
+      "number": "IX",
+      "title": "Не бійся, сину",
+      "paragraphs": [
+        {
+          "n": 76,
+          "text": [
+            "Рустем по смерті Мустафи втратив посаду великого візира. Гюррем просила в листі не страчувати зятя. Рустем лишився живий. Стратили його наступника, Ахмеда-пашу, і 1555 року Рустем знову став великим візиром. «Бажання повернути Рустема на давню посаду і було єдиною причиною», — думав дехто в Стамбулі. Бусбек записав і цю думку, і дві інші."
+          ],
+          "evidence": "<strong>76. Суперечка. <a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«Rüstem Paşa’nın öldürülmemesi ricasında bulunmuştu»</span> — «просила не вбивати Рустема-пашу». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=30\">Єрмоленко 2010, с. 13</a>.</strong> <span lang=\"en\">«until 1555, when he was reinstated as Grand Vizier»</span> — «до 1555 року, коли його знову зробили великим візиром». <strong><a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_189\">Бусбек 1881, с. 189</a>.</strong> <span lang=\"en\">«Others, again, think that the wish to restore Roostem to his old position was the one and only reason for putting Achmet to death.»</span> — «Ще інші думають, що бажання повернути Рустема на давню посаду і було єдиною причиною страти Ахмеда». Про Ахмеда: Балтаджі приписує страту впливові Гюррем, Бусбек наводить три пояснення."
+        },
+        {
+          "n": 77,
+          "text": [
+            "А потім прощення знадобилося Баязидові. За розповіддю Бусбека, якийсь чоловік видав себе за Мустафу й підняв ",
+            {
+              "word": 47,
+              "label": "заколот"
+            },
+            ". За цим стояв Баязид, і султан про це довідався. Тоді Гюррем ",
+            {
+              "word": 48,
+              "label": "благала"
+            },
+            " Сулеймана зглянутися на материні молитви й простити сина."
+          ],
+          "evidence": "<strong>77. Переказ. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_180\">Бусбек 1881, с. 180</a>.</strong> <span lang=\"en\">«At his instigation, some of his followers induced a fellow of low origin»</span> — «З його намови дехто з прибічників підмовив чоловіка низького роду». <strong><a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_185\">Бусбек 1881, с. 185</a>.</strong> <span lang=\"en\">«Their confession established the guilt of Bajazet»</span> — «Їхнє зізнання довело вину Баязида». <strong><a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_186\">Бусбек 1881, с. 186</a>.</strong> <span lang=\"en\">«she implored him to grant it to a mother’s prayers»</span> — «благала зробити це заради материнських молитов»."
+        },
+        {
+          "n": 78,
+          "text": [
+            "У цьому переказі є вікно, затягнуте полотном. З-за нього до Баязида озвалася мати. Кілька її слів посол передав турецькою."
+          ],
+          "evidence": "<strong>78. Переказ. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_187\">Бусбек 1881, с. 187</a>.</strong> <span lang=\"tr\">«Corcoma, oglan, corcoma»</span> — «Не бійся, сину, не бійся»."
+        },
+        {
+          "n": 79,
+          "text": ["— Corcoma, oglan, corcoma."],
+          "evidence": "<strong>79. Переказ. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_187\">Бусбек 1881, с. 187</a>.</strong> <span lang=\"tr\">«Corcoma, oglan, corcoma»</span> — «Не бійся, сину, не бійся». Написання — як у виданні листів Бусбека."
+        },
+        {
+          "n": 80,
+          "text": ["Не бійся, сину, не бійся."],
+          "evidence": "<strong>80. Переказ. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_187\">Бусбек 1881, с. 187</a>.</strong> <span lang=\"tr\">«Corcoma, oglan, corcoma»</span> — «Не бійся, сину, не бійся»."
+        },
+        {
+          "n": 81,
+          "text": [
+            "Після розмови батько подав синові чашу. Баязид боявся отрути. Аж тоді заспокоївся, коли з тієї самої чаші надпив батько."
+          ],
+          "evidence": "<strong>81. Переказ. <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Page_189\">Бусбек 1881, с. 189</a>.</strong> <span lang=\"en\">«taking a draught from the same cup»</span> — «відпивши з тієї самої чаші»."
+        },
+        {
+          "n": 82,
+          "text": [
+            "Гюррем була із Сулейманом в Едірне, коли ",
+            {
+              "word": 49,
+              "label": "занедужала"
+            },
+            ". Вона ще повернулася до Стамбула й там у квітні 1558 року померла. Від чого, невідомо."
+          ],
+          "evidence": "<strong>82. <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">Учтум 1980, с. 697–716</a>.</strong> <span lang=\"tr\">«Edirne’de hastalığı artmış»</span> — «в Едірне хвороба її загострилася». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=32\">Єрмоленко 2010, с. 15</a>.</strong> <span lang=\"en\">«of some unknown disease»</span> — «від якоїсь невідомої хвороби»; <span lang=\"en\">«She died on April 18, 1558, around the age of 53»</span> — «Померла 18 квітня 1558 року, коли мала близько 53 років». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«26 Cemâziyelâhir 965’te (15 Nisan 1558) İstanbul’da öldü»</span> — «26 джумади II 965 року (15 квітня 1558) померла в Стамбулі». День смерті подають по-різному: 15 квітня (Балтаджі, Туранли), 18 квітня (Єрмоленко), кінець місяця (Учтум)."
+        },
+        {
+          "n": 83,
+          "text": [
+            "Того ж року венеційський посол Антоніо Барбаріґо написав про неї вже в минулому часі: «Вона була вільною господинею життя цього володаря»."
+          ],
+          "evidence": "<strong>83. <a href=\"https://archive.org/details/s3relazionidegli03albuoft\">Альбері, т. 3, с. 148</a>.</strong> <span lang=\"it\">«perchè era questa donna libera padrona della vita di questo Signore»</span>. <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 187</a>.</strong> <span lang=\"it\">«Era libera padrona della vita di questo Signore»</span> — «Вона була вільною господинею життя цього володаря»."
+        },
+        {
+          "n": 84,
+          "text": [
+            "Біля мечеті Сулейманіє чоловік збудував їй ",
+            {
+              "word": 50,
+              "label": "мавзолей"
+            },
+            ". Жодну жінку з гарему доти так не вшановували."
+          ],
+          "evidence": "<strong>84. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=32\">Єрмоленко 2010, с. 15</a>.</strong> <span lang=\"en\">«Hurrem was the first woman in Ottoman harem history to have been honored in that way.»</span> — «Гюррем була першою жінкою в історії османського гарему, яку так ушанували»."
+        },
+        {
+          "n": 85,
+          "text": [
+            "А сини пішли війною один на одного. Баязид, якому мати казала не боятися, зазнав поразки під Коньєю, утік до Персії і був страчений. 1566 року султаном став Селім."
+          ],
+          "evidence": "<strong>85. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=31\">Єрмоленко 2010, с. 14</a>.</strong> <span lang=\"en\">«after her death in the spring of 1558, the feud between the two brothers exacerbated»</span> — «по її смерті навесні 1558 року ворожнеча між двома братами загострилася». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 193</a>.</strong> Страту Баязида датують 1561 роком (Єрмоленко) або 1560-м (Роджерс і Ворд)."
+        },
+        {
+          "n": 86,
+          "text": [
+            "У пізнішому венеційському описі біля мечеті вже дві каплиці. В одній ",
+            {
+              "word": 51,
+              "label": "гробниця"
+            },
+            " Сулеймана, його одяг і ",
+            {
+              "word": 52,
+              "label": "тюрбан"
+            },
+            ". У другій гробниця Россани, колись його дружини."
+          ],
+          "evidence": "<strong>86. <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">Альбері, т. 1, с. 391–392</a>.</strong> <span lang=\"it\">«Nell'altra vi è il deposito di Rossane»</span> — «У другій — гробниця Россани»."
+        }
+      ]
+    },
+    {
+      "number": "X",
+      "title": "Додому",
+      "paragraphs": [
+        {
+          "n": 87,
+          "text": [
+            "Россана, Роксалана, Хасекі, Гюррем. Звідки ж узялося ім’я, під яким ми її знаємо? Його пустив у світ Бусбек. Писав він латиною і назву народу роксоланів узяв у давнього географа Страбона. Роксоланією тодішні вчені люди називали Русь-Україну. Тож назвати жінку Роксоланою означало назвати її українкою."
+          ],
+          "evidence": "<strong>87. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=289\">Галенко 2010, с. 272</a>.</strong> <span lang=\"en\">«It was the Habsburg’s ambassador to the Porte, Ogier Ghiselin de Busbecq, who invented the name Roxolana»</span> — «Ім’я Роксолана вигадав посол Габсбургів у Порті Ож’є Ґіслен де Бусбек». <strong><a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm#Footnote_111_111\">Бусбек 1881, с. 111, прим. перекладачів</a>.</strong> <span lang=\"en\">«it is to Busbecq that she owes the name by which she has become famous»</span> — «Бусбекові завдячує вона ім’я, під яким стала славна». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 185</a>.</strong> «тодішні європейці, держачись класичної географічної номенклатури, звали „роксоланами“ геть усеньку людність української території»."
+        },
+        {
+          "n": 88,
+          "text": [
+            "А як кликали її вдома? Минуло понад шістдесят років після її смерті, коли польський поет Самуель Твардовський почув при османському дворі, що родом вона з Рогатина, дочка бідного православного священника. Інший поет, Маурицій Ґославський, дав їй за батьківщину Чемерівці: «Наша була, подолянка». А в турецькій енциклопедії її батько — священник католицький."
+          ],
+          "evidence": "<strong>88. Перекази. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=63\">Єрмоленко 2010, с. 46</a>.</strong> <span lang=\"en\">«confirmed that Roxolana was born in the Ruthenian town of Rohatyn, not far from Lviv, as he was told at the Ottoman court»</span> — «підтвердив, що Роксолана народилася в руському місті Рогатині, недалеко від Львова, як йому розповіли при османському дворі». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=131\">Галенко 2010, с. 114</a>.</strong> <span lang=\"en\">«Roxolana was a daughter of a humble Orthodox priest (podły pop) from the Ukrainian town of Rohatyn»</span> — «Роксолана була дочкою вбогого православного священника (podły pop) з українського міста Рогатина». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=64\">Єрмоленко 2010, с. 47</a>.</strong> <span lang=\"pl\">«Była nasza, Podolanka, / Z Czemerowiec rodem»</span> — «Наша була, подолянка, / родом із Чемерівців». <strong><a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі 1998, с. 498–500</a>.</strong> <span lang=\"tr\">«fakir bir Katolik papazının kızı»</span> — «дочка бідного католицького священника». Твардовський їздив до Стамбула з посольством 1621–1622 років."
+        },
+        {
+          "n": 89,
+          "text": [
+            "Може, вона була Настя? В «Енциклопедії українознавства» так і стоїть: Настя Лісовська, без жодних застережень. Кримський гадав обережніше: «звалася по хрещеному мабуть чи не Олександра». Історик Володимир Грабовецький шукав Лісовських серед дрібної української шляхти й не знайшов."
+          ],
+          "evidence": "<strong>89. Суперечка. <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CO%5CRoksoliana.htm\">Енциклопедія українознавства, «Roksoliana»</a>.</strong> <span lang=\"en\">«née Nastia Lisovska»</span> — «уроджена Настя Лісовська». <strong><a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">Кримський 1924, с. 184</a>.</strong> «і звалася по хрещеному мабуть чи не Олександра». <strong><a href=\"https://www.radiosvoboda.org/a/1333186.html\">Радіо Свобода 2008</a>.</strong> «А Настя Лісовська – то письменницький домисел з XIX століття. Навіть Лісовських серед дрібної української шляхти я не знаходив ніде»."
+        },
+        {
+          "n": 90,
+          "text": [
+            "— А Настя Лісовська — то письменницький ",
+            {
+              "word": 53,
+              "label": "домисел"
+            },
+            " з XIX століття, — сказав він."
+          ],
+          "evidence": "<strong>90. <a href=\"https://www.radiosvoboda.org/a/1333186.html\">Радіо Свобода 2008</a>.</strong> «А Настя Лісовська – то письменницький домисел з XIX століття. Навіть Лісовських серед дрібної української шляхти я не знаходив ніде». З розмови на Радіо Свобода 2008 року."
+        },
+        {
+          "n": 91,
+          "text": [
+            "Шукали її й у піснях. У пісні про Байду козак стріляє в царя, царицю й царівну. Галенко думає, що та цариця — Роксолана, бо іншої Сулейман не мав. Насправді ж, коли стратили Дмитра Вишневецького, пісенного Байду, її вже не було на світі. «Ніщо в давньому фольклорі не свідчить, що вона була дорога своїм колишнім землякам», — підсумовує Галенко."
+          ],
+          "evidence": "<strong>91. Пісня і тлумачення. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=134\">Галенко 2010, с. 117</a>.</strong> <span lang=\"en\">«Nothing in early modern folklore suggests that she was dear to her former compatriots.»</span> — «Ніщо в давньому фольклорі не свідчить, що вона була дорога своїм колишнім землякам»."
+        },
+        {
+          "n": 92,
+          "text": [
+            "Зате чужа сцена прийняла її одразу. Уже 1560 або 1561 року, невдовзі по смерті Гюррем, французький автор Бунен написав п’єсу «Султанша». Художники малювали її з уяви. Певного портрета з натури немає."
+          ],
+          "evidence": "<strong>92. <a href=\"https://web.archive.org/web/20260223143406/https://shron1.chtyvo.org.ua/Luniak_Yevhen/Ukrainky-sultanshi_v_Ottomanskii_Porti_za_svidchenniamy_frantsuzkykh_avtoriv_KhVIKhVIII_st.pdf\">Луняк, с. 278</a>.</strong> «Роксолана вперше виступила в ролі літературного персонажу». Луняк подає 1560 рік, <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=45\">Єрмоленко 2010, с. 28</a> — 1561-й. Про портрети — <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=40\">с. 23–24</a>. <strong><a href=\"https://emuseum.ringling.org/objects/24004/portrait-of-a-woman\">Музей Рінґлінґа, SN58</a>.</strong> <span lang=\"en\">«it is more likely an idealized representation»</span> — «це радше ідеалізований образ»."
+        },
+        {
+          "n": 93,
+          "text": [
+            "Навіть рік народження доводиться вираховувати. 1502, 1504, 1505, 1506 — називають усі чотири. Запису не має ніхто."
+          ],
+          "evidence": "<strong>93. Суперечка. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=19\">Єрмоленко 2010, с. 2</a>.</strong> <span lang=\"en\">«Roxolana is believed to have been born in the western part of Ukraine around 1505.»</span> — «Вважають, що Роксолана народилася в західній частині України близько 1505 року». <strong><a href=\"https://doi.org/10.24919/2519-058X.24.264752\">Туранли 2022, анотація</a>.</strong> <span lang=\"en\">«she was born in 1502 or in 1504 in Ukraine»</span> — «народилася 1502 або 1504 року в Україні». <strong><a href=\"https://www.radiosvoboda.org/a/1333186.html\">Радіо Свобода 2008</a>.</strong> «1505 чи 1506-й»."
+        },
+        {
+          "n": 94,
+          "text": [
+            "Чи тужила вона за рідним краєм, пише Єрмоленко, ми, мабуть, ніколи не довідаємося. Про те, як тужила за чоловіком, лишилися її власні слова."
+          ],
+          "evidence": "<strong>94. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=71\">Єрмоленко 2010, с. 54</a>.</strong> <span lang=\"en\">«Whether she missed her native land or helped her captive compatriots will probably never be known»</span> — «Чи тужила вона за рідним краєм, чи допомагала землякам у неволі, мабуть, ніколи не стане відомо». <strong><a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=22\">Єрмоленко 2010, с. 5</a>.</strong> <span lang=\"en\">«My Lord, your absence has kindled in me a fire that does not abate.»</span> — «Володарю мій, ваша відсутність запалила в мені вогонь, що не вгасає»."
+        },
+        {
+          "n": 95,
+          "text": [
+            "1999 року в Рогатині відкрили пам’ятник. Він зветься «Роксолана повертається додому». На ",
+            {
+              "word": 54,
+              "label": "п’єдесталі"
+            },
+            " два імені: Роксолана і Настя Лісовська. Чи впізнала б вона котресь із них як своє, ніхто не скаже."
+          ],
+          "evidence": "<strong>95. <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=72\">Єрмоленко 2010, с. 55</a>.</strong> «Роксолана повертається додому». Скульптор — Роман Романович. Напис видно на <a href=\"https://commons.wikimedia.org/wiki/File:Roxelana_Rohatyn_Jul_2008150.JPG\">світлині 2008 року</a>."
+        }
+      ]
+    }
+  ],
+  "maps": [
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" fill-rule=\"evenodd\" d=\"M134.8,229.6L137.6,229L137.8,229.6L137.1,230L139.2,231.5L142.4,230.8L149.1,232.1L151.3,231.6L151.8,234L156.2,232L155.8,234.9L155.1,235.2L143.1,236.1L142.3,234.4L140.2,233.6L132.5,232.6L132.3,229.6L133.2,229.8L133.8,228.3ZM131,191.8L131.9,193.5L137.2,195.3L138.5,200.1L141.3,201.2L140.5,202.9L138,201.3L136.4,198.2L133,197.6L132.7,196.4L128.6,193.1L126.3,193.1L129.6,191ZM228,229L223.4,232.2L223.1,233.2L224.3,235.5L221.3,235.7L218.8,238L215.7,238.8L215.2,240L214,239L212.4,239.1L210.3,238.3L209,234.5L209.8,234.8L212.1,233.4L214.1,233.4L214.6,231.2L220.5,231.6L227.5,228.6L228.8,228.2ZM9.9,169.8L11.5,174.2L10,176.9L10.6,179.8L9.3,189.5L4.9,188.7L4.1,191.8L1.3,192.2L-0.7,189L-0.9,185.9L0.4,181.8L-0.8,180.9L-0.3,176.6L-2.7,172.5L-2.4,169.4L0.6,170.2L6.4,165.4L9.8,168.2L9.3,169.2ZM8.6,147.1L9.2,155.2L6,163.9L2.7,161.6L3.4,160.2L1.9,159.5L2.1,157.6L1,157.2L1.8,156.2L0.6,154.1L1.5,153.3L0.6,152.5L1.9,150.2L5.6,148L6.9,148.5L7.6,144.6L8.5,145ZM62.1,200.1L59.1,205L57.9,208.6L59.7,213L58.1,215.4L58.1,217.1L53.2,216.1L49.5,212.5L47.5,212.5L41,208.4L37.4,207.4L35.4,206.3L34.6,204.6L35.5,202L37.2,200.5L38.7,202.2L40.9,200.5L42.1,200.4L46.4,202.8L52.7,202.1L55.2,200.7L58.1,200.9L61.5,199.3L62.6,199.6ZM72.7,141.5L70.2,141.4L69.8,140.1L73.2,140.6L73.7,141ZM349.2,291.2L348.1,290.8L347.5,289.5L348,288.5L348.5,287.7L349.9,289.6ZM169.8,225.3L168.7,225L168.7,222.7L170.5,220.8L173.3,219.9L173.2,220.5L172,223.9ZM164,230.4L163.6,231L163.3,230.5L163.1,228.9L163.8,226.9L164.4,226.5ZM149.7,214L148.9,214.4L148.1,212.9L149.5,211.5L150,212ZM160.9,204.7L162.8,205.1L162.9,205.8L160.6,206.4L158.8,205.7ZM144.8,205.3L144.5,206L142.4,203.7L142.8,202.7L144.5,203.6ZM154.5,200.1L153.6,200.8L152.6,199.6L153.6,198.6L152.3,196.2L153.8,195.8L155.1,196.5ZM157.3,187.6L158.7,190.1L158.8,191L157.9,190.5L158.5,191.4L155.1,191.1L154.6,190.4L155.8,189.5L155.2,189.2L154.3,190.3L152.8,189.8L152.3,189.1L152.9,188.1L155.1,187.1ZM148.7,180.2L148,182.2L147.1,181.2L146,182L145.4,180L147.4,180.5L148.8,179.6ZM142.9,172.9L141.8,173.3L140.6,172.5L141.6,170.8L142.9,171.6ZM21.6,249L19.8,249L19.6,247.5L21.3,247.1L22.2,248.1ZM16.6,146.5L16.9,148.2L14.3,147.9L14.3,147.1ZM55.4,120.7L54.3,120.9L52.1,119.2L53.3,117.6ZM52.6,124.6L51,121.6L51.2,118.3L52.4,120.8ZM106.4,198.3L106.5,199.6L107.9,201L107.7,201.8L105.6,201.4L104.9,200L104.1,200.6L104.6,198.8L105.5,198.9L105.9,197.3ZM108.8,204.7L109.7,205.8L108.2,206.3L106.6,204.5L107,203.4ZM101.7,186.5L101.9,187.1L100,186.1L97.9,183.1L98.4,182.3L100.3,182.6L99.6,183.8L100.6,186ZM366,-6L366,288.4L365,285.4L360.5,287.1L355.9,284.1L356,283.4L357.8,283.3L357.6,282.6L355.6,282.3L354.1,287.1L350.8,288.1L348.1,287L346.7,287.3L348.1,291.8L346.6,291.3L344.4,293.6L347.3,294L348.6,298L231.4,298L232.4,291.9L230.4,294.8L229.7,298L216.3,298L212.7,292.3L211.3,287.7L209.5,291.2L211.6,294.3L212,298L-6,298L-6,215L2.8,213.7L5.6,211.5L10.4,209.9L11.8,210.2L11.7,212.2L12.1,210.8L14.9,211.4L14.8,213.3L16.1,215.1L15.7,216L16.8,216.6L21.5,213L22.4,212.9L23.1,215L17.5,221.8L18.4,225.8L22,228.5L23,232.8L19.2,238.8L13.7,243.8L13.6,245.4L15.9,248.9L17.2,249.6L19.4,249.3L19.5,251.1L21.1,250.9L21.6,250L24.2,253.3L23.7,253.9L29.1,255.6L33.2,258L37.3,258.6L42,257.4L49.7,259.6L52.8,261.6L58.6,262.9L60.2,265.3L61.4,270.5L63.3,272.9L66.9,274.5L72.7,275L81.9,278L91.6,284.5L94.8,284.5L97.4,283.2L101.1,279.3L102.2,275.2L100.3,268.8L102,264.7L106.4,260.9L110.3,258.9L113.5,258.6L115.3,257.2L120.2,257.4L128.1,260.5L128.2,263.5L129.8,264.7L134.3,265.3L137.2,266.9L143.8,267.1L145.1,268.2L146.9,271.8L152.7,270.9L160.4,272.4L164.6,273.4L170.9,276.3L175.7,276.7L180.6,279L183.8,278L188.2,274.9L190.7,274.6L192.2,272.6L196.9,271.4L193.7,273L197.6,272.5L198.3,271.1L202.2,272.5L205.4,271.7L207.5,273.8L205.4,272.3L204.3,274.2L206.4,275L207.2,276.3L208.8,275.2L208.2,274.2L211.6,276.5L216.3,275.5L216.8,276.4L221,275.9L225.5,274.1L229.9,268L238.4,243.4L241.3,240.2L240.6,230.8L239.4,229.2L241.1,224.6L239.8,221.2L243.1,217.4L243,215.8L241.9,214.6L236.1,218.3L230.1,215.7L221.2,222.6L213.3,224.2L209.7,222.6L206.5,218.7L199.7,215.6L194.4,215.1L192.7,221.6L190.8,221.2L186.1,222.9L182,221L179.7,216.8L178.4,217.2L173.9,215.7L172.9,217.1L171.4,217.7L172,216.4L168.2,217.2L166.4,216.8L171.3,215.5L173.3,213.3L164.7,213.9L165.1,212.3L167.1,211.8L167,210.9L164.4,209.4L163,206.4L164.4,205.6L164.5,202.8L156.2,199.5L157.3,198.5L157,195.6L157.5,195.4L158.8,196.4L159.6,198.8L160,197.9L161.2,198.4L163.7,197.5L161.6,197.2L160.4,194.6L162.6,192.6L160.8,191.8L161.2,190.1L159.6,188.1L161.6,185.1L154.7,186.1L155.3,180.1L156.4,179.7L160.1,175.4L164.9,174.7L166.6,176.3L168.8,176.2L169.9,175.6L168.9,174.4L170.1,174.1L171.1,174.4L170.9,175.7L180.1,175.5L180.5,175.1L178.1,173.8L179.6,172.7L187.5,171.2L183.2,170.6L181,169.2L180.4,168.3L181.3,165.9L188.1,166.7L191.8,166.1L195.9,167.4L199.8,167.2L201.6,164.7L209,159.9L218.5,156.5L230.5,157.2L232.7,156L234,156.4L233.8,158L235.3,159.9L237.6,161L240.8,160.1L241.9,160.5L243,163.5L245,165.2L248.3,164.2L250.8,166.3L262.4,169.3L271.5,167.2L274.9,168.6L278.9,168.9L289,163.5L291.5,160.2L292.1,157.1L289,147.9L275.5,139.1L265.3,129.2L260.6,127.6L257.7,124.1L254.6,124.2L252,120.7L247,118.5L249.7,116.8L247.8,115.8L249.1,115.1L252.1,117L255.9,115.7L255.6,113.3L258.4,107.8L259.1,107.3L259.7,108.7L260.6,106.7L263.3,106.7L259.7,102.9L258.3,102.7L257,99.8L258.7,100L261,98.9L263.4,99.4L262.9,97.5L270.2,94.5L269.5,91.6L268,91.6L267.2,92.8L264.9,93.2L263.9,93.2L265.7,91.7L264.1,92L260.6,94.1L255,94.1L253.2,96.2L250.7,96.7L248.4,98.8L246.4,98.1L243.9,99.5L239.9,99.9L233.2,106.5L235.1,104.3L234.7,102.3L233.2,104.5L231.4,105.5L231.4,108L232.9,111.6L236.7,116.4L240,115.4L241.6,115.8L243,114.7L246.5,115.5L244.9,119.6L240.3,120.3L238.6,119.1L236.8,119.2L233.5,122.8L230.2,122.8L228,123.8L224.6,127.5L221.8,127.8L219.1,125.9L220.5,121.5L220,119.2L218.6,118L216.8,118L214.4,116L211.7,116.3L210.8,115.4L216.4,111L219.2,109.9L221,108.5L220.3,106.6L218.9,107.1L216.9,105.6L210.5,106.8L204.9,104.3L204.4,103.7L206.3,103.2L206.4,102.4L202.4,100.8L209.5,101.8L211.4,100L209.5,100.7L206.7,99.7L205.8,95.3L204.2,92.4L205.6,96.1L205.2,99.6L202.2,99.4L202.5,98L201.1,99.9L195.8,100.8L194.5,104.5L190.7,109.5L185.5,111.4L185.3,112.9L186.4,116.1L184.9,122.3L180.4,123.4L180.8,120.7L179.4,120.8L178.3,125.8L179,125.6L176.9,129.1L176.2,138.8L175.3,140.1L172.4,140L170.6,142.6L170.2,147.8L166.7,151.2L168.7,152.6L171.1,156.1L171.1,158.4L173,162L180.5,165.8L179.6,168.3L178.1,168.7L172.7,167.5L170.6,168.5L166.8,168.7L164.7,172.1L160.4,174.3L155.4,179.1L155.9,176.4L160.6,172.8L154.6,172.9L153.8,171.1L152.4,170.2L145.8,168.5L143.1,170.1L140.3,169L136.8,171.6L134,171.4L134.9,175.2L138,176.2L139.1,178.3L135.3,175.9L133.7,176.2L135.8,178.7L135.6,180.4L133.2,177.4L131.1,177L131.1,178.7L133.2,180.5L130.8,180.1L130.1,177.5L126.4,175.4L126,174.3L126.6,173.2L124.1,174.3L123.7,179.6L130.2,189.4L128.7,190.2L128.7,188.4L126.6,187.9L125.9,188.4L126.3,189.4L127,191L127.9,190.9L123.5,192.9L129.5,195.2L133.3,198.6L135.8,199.5L136.3,201L136.3,206.2L131.7,202.2L127.6,203.9L129.1,206.8L130.8,207.3L131.6,208.8L128.7,210L127.4,208.3L125.3,207.2L124.9,207.7L127.8,215.3L127.7,217.5L128.7,219.7L124.8,215.9L123.9,216.1L122.8,219.7L122.3,219.4L121.8,216.9L119.2,213.3L118.1,213.8L117.6,216.5L114.9,212.8L115.7,209.4L110.9,203.8L113.3,200.4L115.5,200.6L117,198.9L126.6,203L126.4,202L128.4,201.8L128.6,200.6L125.9,200L122.2,197.7L121.3,198.6L118.2,198L113.9,199L112.7,197.1L112.4,198.4L110.7,198.3L109.7,195.3L107.7,192.8L108.8,192L110.7,192.5L110.8,191L107.8,191.3L103.6,187.7L99.7,179.5L95.7,176.7L95,175.3L96.2,175.3L95.2,172.3L96.2,169.2L96.1,163.5L97.3,159.2L93.8,157.3L91.3,153.8L89,152.2L89.1,151.5L88,151.6L81.9,147.2L75,144.6L76.6,144.5L81,146.6L73.8,140.1L69.3,138.2L65.7,138.5L65.3,136.9L58.7,130.6L58.2,129.6L61.2,129.4L56.9,125.3L56.2,124L55.8,119.4L53.1,116.7L51,116.2L48,122.4L47.1,122.4L45,119L44.1,114.4L46.4,112.6L45,110.7L43.6,111.5L41.3,110.7L37.4,113.6L35.1,114.6L34.5,114.5L35.4,113.6L33.8,114.2L32.7,117.4L35.3,120.8L34.1,122.9L33.2,122.5L32.9,123.8L34.2,130L36.8,132.8L44.5,137.9L48.4,148.5L49.9,150.7L55.9,156.1L58.6,157.5L67.3,157.9L67.2,159.6L65.1,161.2L65,162.5L75.5,167.7L83,172.4L87.5,177.4L87.7,178.8L86.4,182L84.1,180.7L82.2,176.8L78.1,176.1L76.2,174.2L74,174.7L71.7,178.4L70.4,182.9L71.1,184.1L73.1,184.8L75.6,187L76.2,191.4L75.5,192.3L74.2,192L71.3,193.6L70.6,198L68.3,199.8L66.4,203.2L63.4,203.3L62.7,200.6L64.3,199.2L65.2,195.1L67.6,194.1L67.7,192L66.8,191.1L63.2,180.1L59.7,179.2L56.6,177.2L56.6,174.6L55,172.3L51.3,173.1L52.3,171.6L51,170.6L48.7,170.6L46,165.7L41.7,165.1L40.3,165.6L36.3,163L29,155.7L27.5,153.3L24.6,151.7L22.9,151.8L23.4,150.4L19.4,145.6L17.7,145.2L17.7,142.3L16,138.6L15.3,134.5L13.6,132.5L6.9,128.8L2.3,127.5L0.5,128.5L-3.7,133.7L-6,134.8L-6,2.8L-4.3,2.8L-2.9,5L-3.4,6.1L-2.6,6.7L-1.5,4.1L-0.1,5.4L0,7.2L0.2,1.5L1,0.1L6.2,0.4L9.5,4.2L11.3,4.9L9.9,4.2L7.1,0.3L3.7,-1.2L3.3,-6L22.5,-6L20.3,-2.9L20.7,-1.9L25.5,-0.9L28.1,-3.5L31.7,-4.3L33.3,-6L40.8,-6L43.4,-3.9L45.9,-4.1L47.9,1.2L53.4,3.6L53.2,0.9L47.6,0L46.8,-3.7L50.5,-0.8L51.7,-0.6L67.1,-6ZM366,98.5L363.4,100.3L358.7,101.3L358.8,102.7L357.4,103L357.8,104.2L352.8,106.8L353.2,109.2L351.1,108.7L348.2,111.2L344.2,111.8L343.6,113.1L342.1,111.9L342.7,113.8L341.1,117.7L338.8,122.7L338.1,121.9L335.9,124.6L335.5,126.5L340.7,131.4L342.1,138.1L343,134.7L343.7,134.1L343.6,135.1L342.1,144.4L344.3,147.1L344.4,148.6L350.2,157.3L354.1,161.1L359.6,170.8L362.4,173.3L366,174.2L366,176.4L363.7,176.3L360.4,177.8L358.5,184.5L358.8,187.4L357.1,191L355.7,189.8L354.3,193.4L355,202.4L356.3,206.3L358.9,207.9L366,209.5ZM305.2,248.9L303.9,246.9L303.7,242.7L307,246.5L307.1,248.9ZM310.6,259.8L309.9,261.4L308.8,261.2L307.2,260.3L306.9,257.8L307.8,255.7ZM237.8,269.8L237.3,273.9L236.2,273.7L236.4,270.9L237.3,269.5ZM326.3,205.5L328,208.9L325.2,212.2L323.7,211.2L322.5,205.2L321.3,203.9L322,201L320.6,201L320.7,200.4L321.4,199.6L323.6,199.6L324.8,201.8L324.3,204.7ZM216.6,68.6L213.1,67.3L205.5,62L205.9,61.2L208,61.8L211.9,63.7L212.6,61.3L216.8,67.3ZM219.1,193L221,194.6L219.8,196.7L217.2,195.1L216.5,193.9L217,192.8L217.8,189.9L218.8,190.7ZM302.8,198.7L301.9,197.3L297.2,197L297.3,196.4L298.8,194.2L303.6,193.5L304,192.7L303.6,192.3L304.3,192L306.8,191.5L308.3,192L304.8,194.6L304.6,195.8L305.7,197.1L305,198L304.2,198.8ZM79.8,98.1L78.8,98.7L77,98.2L83,95.3L84.1,94.4L84.7,95.6ZM320.4,174.1L320.6,172.9L323.8,174.5L326.1,176.8L325.8,178L322.9,178.1L322.1,175.6ZM343.4,280.4L336.5,280.1L335.5,278.6L336.5,278.1L340.6,279.6L342.4,279.2ZM10.8,88.3L8.4,88.5L6.6,87.4L5.5,85ZM236.2,117.2L233.2,115.7L232.9,112.8L230.4,110.6L229.6,109.9L228.3,110.6L229.2,108.6L227.3,109.3L227.1,107.9L225.6,107.5L225.3,108.6L224.5,107.1L223.2,107.4L221.2,105.3L222.6,104.9L224.8,106L225.4,104.5L226.5,105.6L228.7,105.8L227.7,107.6L228.1,108.1L230.2,105.8L231.3,109.8ZM235.3,88.7L232.3,89.8L229.1,88.4L225.6,89.7L225.4,90.9L223.1,93.1L221.2,96.9L220,97.4L220.7,94.7L222.5,92.4L223.6,90.8L223.3,88.1L232.7,87.5L233.6,84.2ZM350.2,-4.3L350.2,-6L351.5,-6L354.3,-2.4L355.8,-2L362,-5.1L357.5,-0.8L358.8,2.8L356.7,0.8L356.2,2.5L356.4,5.2L363.6,6.3L358.4,7.1L357.6,8.8L353.9,8.9L353.5,8.3L356.8,8.5L357.4,7.6L355.5,6.5L354,-0.9ZM308.2,253.3L307.2,254.5L306.5,253.9L305.6,253.3L306.3,252ZM94.8,153.6L95.4,153.3L96.4,155.4L94.1,154.8L93.1,153.4Z\"></path><path d=\"M193,106.6L191.1,103.8M219.9,97.3L222.7,93.2L223.9,89.8L225.3,88.8L227.8,88.1L233.5,88.3L233.6,84.2M216.8,67.6L205.3,61.4M201.4,55.3L201.7,58.7M193.2,38.5L193.3,47.1M90.5,56.4L91.6,56.3M76.4,81.3L81.3,85.1L92.2,84.5L93.1,85L92.7,88.9L91.2,93.2L92,98.4L91.1,100.4L91.5,104.4L89.8,107.7L91.5,112.9L92.8,114L92.2,115.4L94.6,116.9L99.8,117L103.2,118.5L104.1,121.5L106.6,122.5L107.4,124.2L112.9,122.5L117.7,124.5L119.4,126L122.9,124L124.2,124.7L125,125.7L123.4,126.1L122.9,127.4L124.6,129.7L127.6,131.7L126.2,133.3L126.6,134.7L129.3,134.2L146.3,136.5L150.9,136.2L155.6,132.6L158,131.7L163.2,130.6L166.1,131L171.4,128.5L172,126.9L169.7,122.9L171.3,115.9L173.1,114.8L175.2,116.7L177.9,117.5M193,106.6L193.1,106.7M126,65.3L128,62.7L132.7,61.2L137.3,63L139.3,65.6L147.1,71L149.4,71.4L152.7,74.1L158.8,76L160.7,74.5L166.2,74.4L167.5,76L169.6,76.6L172,78.7L173.8,79L174.2,80.2L179.4,83.4L181.2,93.4L182.8,93.6L182.7,95.5L183.7,95.7L184.7,97.7L185.6,97.5L186.8,100.2L190.7,102.4L191.1,103.8M211.4,100L219.9,97.3M233.6,84.2L233.4,81L234.4,79.5L233.7,76.9L216.8,67.6M205.4,61.4L201.6,58.6M201.4,55.3L199.7,55.6L196.3,53.6L194.3,51.1L193.3,47.1M191.6,-4.5L192.4,-0.3L191.6,0L191.1,3.2L192,8.7L191,11.2L189.1,12.2L189.1,13.7L191.9,21.6L193.6,23L195.8,27.5L193.6,32.3L194.1,36.9L193.2,38.5M-2.5,81.5L-0.1,83L1.7,82.9L4.2,81.4L8.1,80.6L9.6,78.9L19.4,73.1L28,71.6L30.9,69.4L31,68.5L35.2,69.9M76.4,81.3L74.9,79.9L70.1,79.3L67.7,77.1L62.1,76.5L58.4,79.5L53.4,79.2L41.3,73.7L38.7,71L35.2,69.8M91.1,60.2L90.5,56.4M91.6,56.3L94,54.8L99.7,55.2L105.6,53.5L107.5,51.8L114.2,48.7L116.6,45.9L116.6,38.9L118.2,36.1L117,33.9L113.7,31.6L111.9,28.6L111.7,26.5L108.4,21.9L100.7,21.4L94,18.2L88.1,12.4L85.8,11.7L85.2,10.5L86.2,8.7L89.9,5.4L91.1,1.6L90.8,-2.4L91.7,-5.8\" fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><text class=\"land\" text-anchor=\"middle\" x=\"225.7\" y=\"143.6\">ЧОРНЕ МОРЕ</text><text class=\"land\" text-anchor=\"middle\" x=\"215.1\" y=\"101.5\">КРИМ</text><g data-place=\"0\"><circle class=\"halo\" cx=\"179.6\" cy=\"168.3\" r=\"11\"></circle><circle class=\"pin\" cx=\"179.6\" cy=\"168.3\" r=\"4.3\"></circle><text x=\"170.6\" y=\"173.3\" text-anchor=\"end\">Стамбул</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"236\" cy=\"119.8\" r=\"11\"></circle><circle class=\"pin\" cx=\"236\" cy=\"119.8\" r=\"4.3\"></circle><text x=\"245\" y=\"124.8\" text-anchor=\"start\">Кафа</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"234.7\" cy=\"269.2\" r=\"11\"></circle><circle class=\"pin\" cx=\"234.7\" cy=\"269.2\" r=\"4.3\"></circle><text x=\"243.7\" y=\"273.2\" text-anchor=\"start\">Єрусалим</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"109.8\" cy=\"24.1\" r=\"11\"></circle><circle class=\"pin\" cx=\"109.8\" cy=\"24.1\" r=\"4.3\"></circle><text x=\"118.8\" y=\"29.1\" text-anchor=\"start\">Варшава</text></g><g data-place=\"4\"><circle class=\"halo\" cx=\"141.5\" cy=\"63.3\" r=\"11\"></circle><circle class=\"pin\" cx=\"141.5\" cy=\"63.3\" r=\"4.3\"></circle><text x=\"150.5\" y=\"68.3\" text-anchor=\"start\">Рогатин</text></g></svg>",
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" fill-rule=\"evenodd\" d=\"M312.7,113.9L313,115.6L314.7,115.3L314.9,114.3L314.1,113.6ZM-6,276.1L1.4,273L10.5,272.8L20.7,274.2L24.6,273.6L30,270.3L39,256.3L42.2,258.1L45.3,258.4L47.9,251.8L47.3,249.8L46.4,249.9L46.8,251.4L44.2,257.6L41.8,256.7L39.4,254.4L43.3,249.1L44.1,249.3L45.6,248L45.4,245.9L53.1,240.4L55.1,237.9L58.1,233.1L61.5,221.8L64.9,215.9L69.3,212.7L71.3,210L72.7,209.1L77.5,209.1L77.4,207.8L78.3,207L79,209.4L75.7,211.6L75.5,213.4L76.8,218.1L80.8,223.5L87.5,228.4L93,231L98.3,232.6L104.9,233.3L111.7,232.8L120.2,230.3L125.8,227.3L131.1,223L158.4,223.8L158.2,222.4L154.3,222.7L154.3,221.8L136,221.4L132.2,218.9L131,215L132.3,214.2L130.9,214.7L130.3,212.8L131.7,212.2L130.1,212.4L129.1,209.3L132.3,205L133.4,204.8L134.1,207.4L133.6,204.6L138.5,203.8L139.6,204.7L138.4,206.1L139.9,205L141.9,206.6L140.8,208L141.2,208.4L144.1,204.5L145.1,205.4L149.2,206.3L148.3,210.1L149.5,206.4L159.3,209L162.7,210.7L174.4,210.9L174.5,210.3L161.4,209.7L159.6,208.3L157.9,205.2L160.1,204.3L160.3,205.8L160.3,204.3L162.6,204.3L162.8,206L162.8,204.3L164.9,204.2L164.9,205.8L165.2,204.2L169.7,205L172.6,204L186.5,205.7L201.9,210.5L210,210.5L210.1,209.5L220.8,210.1L222,209.4L221.8,208.8L218.1,208.2L218.2,206.8L227.3,205.4L231.8,202.8L234.1,200.7L239,193.6L246.6,187.6L249.5,183L251.6,175.2L255.1,166.5L255.8,153.1L250.9,132.4L246.1,131L246,130.4L240.9,131.4L236,133.8L235.5,134.5L233.5,134L233.2,135.5L230.8,135.7L218.4,135.5L218.1,134.5L215.6,135.7L214,133.8L202.3,127.6L198.5,128.7L195.7,127.8L191.3,124.9L189.5,121.5L186.3,122.5L182.1,122.1L181,121L177.7,122L176.6,121.3L176.2,117.3L174.5,116.1L173.1,116.3L168.6,113.6L167.2,111.4L167.5,108L166.1,106.1L164.8,105.8L159.7,102.2L156.3,97.9L153.4,92.4L153.8,89.7L146.9,83.7L145.7,79.6L144.4,78.7L141.6,79L138.2,78.3L130.4,75.9L128.3,72.8L129.6,70.7L127.6,67.2L126,67.5L120.9,65.1L117.9,60.8L117.7,57.3L119.4,56.3L117.5,54L116.1,53.5L115.5,50.3L115.6,49.3L116.3,49.4L116.4,48.8L115.8,48.4L116.1,46.7L114.7,44.8L113.4,44.2L113.6,43.5L109.3,41.6L107.8,39.5L99.9,21L100.4,20.6L99.2,20.7L82.7,13.5L77.9,4.8L76.7,0.2L76.6,-1.1L77.4,-1.9L76.6,-2.6L76.5,-6L-6,-6ZM86.9,-6L88.3,-1.9L94.8,2.5L99.3,4.3L107.2,9.7L112.1,15.5L111.3,16.9L112.8,19L114.5,17.2L115.6,17.7L113.8,20.1L116.5,22.8L119.3,28L120.6,34.1L122.4,35.7L121.6,36.3L122.8,35.9L123.3,36.5L125.2,41.7L127,44.6L128.9,43.3L129.8,44.1L128.2,46.3L131.1,43.5L131.8,44.5L127.5,48.7L129.4,49.6L129.8,48.6L129.8,49.7L131.1,50.3L133.2,50.8L133.5,50.2L135,51.3L134.7,51.9L136.8,53L137.2,52.3L139.5,52.6L139.4,53.7L145,54.5L145.3,53L153.3,54.4L153.9,53.5L155.3,53.5L156.8,54.9L158,53.5L157,55.3L159.4,57.7L164.6,61L166.7,63.6L170,65.3L172.2,68.7L175.2,66.6L178,69.9L178.6,71.6L178.1,72L179.9,74.3L179.4,75.4L181,77.3L180.6,77.9L178.3,77.1L176.7,81.6L177.1,82.8L179,83.1L179,84.1L178.1,84.2L178.9,88.5L180,88.6L180.2,89.7L178.9,90.1L179.3,91.5L180.5,91.2L180.8,92L179.9,92.4L180.9,92.2L181.1,93L180.1,93.3L181.3,95.8L180.6,96.4L190.5,108.5L194.8,110.4L197.3,110.4L200.9,111.7L206,110.9L209.4,112.3L214,111.3L214.9,114.6L216,114.4L215.2,111L218.8,108.7L219.1,109.1L235.7,94.5L257.6,81L258.8,79.6L258,79.3L256.5,80.8L255.2,78.5L256,77.1L258.1,77.8L263.4,68.3L262.9,68L263.3,67L264.4,67.1L269.8,61.6L270.4,59.6L272.5,59.2L272.8,63.3L273.3,63.3L273.1,60.9L273.7,60.9L273,59L275,58.4L275.9,57.2L278.6,59.6L279.4,58.4L276.1,56.7L277,55.5L276.9,54.1L279,54L279,53.5L276.9,53.6L276.5,51L278.6,50.6L278.5,50.1L276.4,50.5L276.3,49.9L276.5,48.2L281,42.3L280,42.7L280.3,41.4L281.3,42L286.4,38L287.2,36.3L318.2,24.2L318.9,24.8L319.6,24.1L318.8,23.3L320.4,21.6L320.9,22L321.5,20.5L322,20.9L324.7,19.7L324.9,20.5L326.1,20.2L325.7,18.4L327.6,17.8L327.7,18.4L328.6,18.2L328.8,19.2L335,18.1L337,17.3L336.2,16.5L337.9,15.7L338.3,16.7L345,13.8L344.8,13.3L345.9,13.5L359.7,7.6L359.5,7L364.1,5L363.6,2.4L364.1,2.1L364.6,3L366,2.1L366,-6ZM366,69L361.1,73.2L355.5,81.5L354.9,81.8L354.2,80.5L351.5,84.4L352,84.8L348.4,87.3L346.7,90.1L344.5,90.8L340.8,90.2L333.1,91.3L329.6,94.8L325.6,100.5L321.7,109.6L324.1,116.7L329.8,123.4L329.9,128.8L328.8,128.8L328.3,126.7L329,125.8L327.3,126.5L328.2,129.6L333.4,133.9L334.9,135.8L334.1,136.8L334.5,137.3L334.9,136.7L335.8,137.3L337.3,141.5L338.9,153.2L334.9,152.2L332.8,149L334.9,153.2L337.4,154L338.6,155.7L336.5,161.7L334.8,162.7L334.4,163.8L330.8,163.1L335,165.3L334,167.8L334.9,169.7L334.2,170L333.2,169.2L334.2,171.2L333.5,171.5L332.5,170.5L331.8,171.3L327.9,169.8L324.7,163.1L323.5,162.9L326.1,168.3L325.1,168.9L325.5,169.9L331.8,172.2L336.1,180.7L335.6,181.3L322.9,179.7L322.8,180.3L328.9,192L343.6,193.9L347.2,203L336.7,201.7L336.2,202.4L340.4,210.8L354.5,212.7L365.5,226.8L365.4,227.7L363.3,227.6L366,228ZM366,230.3L362.2,233.1L363,233.9L365.2,236.2L366,235.8ZM366,257.3L365.4,257.8L364.6,257.4L364.6,254.9L364.4,257.2L361.3,255.6L361.1,256L358.7,255L359,252.7L358.5,254.9L356.1,253.7L352.6,250.4L352.3,250.8L356.1,254.5L366,274.4Z\"></path><text class=\"land\" text-anchor=\"middle\" x=\"162\" y=\"255.7\">МАРМУРОВЕ МОРЕ</text><text class=\"land\" text-anchor=\"middle\" x=\"203.4\" y=\"55.3\">ҐАЛАТА</text><g data-place=\"0\"><circle class=\"halo\" cx=\"89.6\" cy=\"173.7\" r=\"11\"></circle><circle class=\"pin\" cx=\"89.6\" cy=\"173.7\" r=\"4.3\"></circle><text x=\"89.6\" y=\"195.7\" text-anchor=\"middle\">Аврет-Базар</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"172.1\" cy=\"140.8\" r=\"11\"></circle><circle class=\"pin\" cx=\"172.1\" cy=\"140.8\" r=\"4.3\"></circle><text x=\"172.1\" y=\"130.8\" text-anchor=\"middle\">Сулейманіє</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"223.6\" cy=\"181.3\" r=\"11\"></circle><circle class=\"pin\" cx=\"223.6\" cy=\"181.3\" r=\"4.3\"></circle><text x=\"215.6\" y=\"201.3\" text-anchor=\"middle\">Лазня Гюррем</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"241.2\" cy=\"153.2\" r=\"11\"></circle><circle class=\"pin\" cx=\"241.2\" cy=\"153.2\" r=\"4.3\"></circle><text x=\"247.2\" y=\"143.2\" text-anchor=\"middle\">Топкапи</text></g></svg>",
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" fill-rule=\"evenodd\" d=\"M-6,253.6L-4.8,252.1L-3.1,252.1L-2.4,253.8L-4.5,255L-2.8,256L-1,255.7L-0.6,258.1L0.3,258.8L9.8,257L16.4,257.4L18.8,259.2L27.5,260.4L33.4,259.2L34,259.8L33.8,265.1L34.9,265.6L40.4,263L43.7,263L47.2,260.1L45.5,267.9L43.6,268.6L35.8,268.4L11.7,271L10.4,270.6L9.6,266.6L3.8,264.6L-6,263ZM-6,161.8L-4,162.6L-2.3,165.8L-2.6,168.1L-0.6,175.4L1.4,177.1L6.2,177.5L6.7,178.2L6.5,181.3L5.5,182.5L1.4,181.3L-2.1,178.4L-2.6,175.8L-6,170.8ZM237.6,252.2L225.4,260.8L224.6,263.4L227.9,269.5L219.7,270L213.1,276.3L204.8,278.4L203.6,281.4L202,281.2L200.3,278.8L196.2,279.1L190.5,276.9L187.4,270.5L187,266.8L189.1,267.7L193,264.7L195.2,263.9L198.1,264.6L200.6,264L202,258L210.6,259.4L217.6,259L228.2,255.6L236.4,251.1L239.8,250.2ZM82.8,242.5L80.5,243L79.8,241.7L80.8,238.4L79.9,235.5L84.5,230.4L91.9,227.9L91.9,229.7L88.1,236.7L88.5,238.6L85.7,239.1ZM67.2,255.8L66.3,257.5L65.4,256.1L65.8,254.5L64.8,252L66.8,248.3L66.8,246.5L68.3,245.6L66.8,251.1L68.6,255.5ZM83.2,224.4L82.7,224.8L81.5,223.5L82.7,222L83.5,222.4ZM63.6,212.6L61.2,213L61.7,210.6L60.5,208.8L62.3,209.8L64.1,211.3ZM61.9,219.3L61.2,219.4L62.1,218L64.5,216L69.3,214.1L71.3,215.2L66.6,217.9L63.9,218.1ZM29.1,212.3L27,213.4L24.8,209.3L28.6,205.6L30.1,206.9L30,210.2ZM22.9,209.4L21,211.6L19.5,211.4L18.8,210.3L19.8,208.2L21.9,207L22.8,207.3ZM27.6,229.1L26.6,230.6L25,230L26.1,227.6L25.9,226.7L27.3,227.8ZM25.3,220.9L24.9,221.3L22.4,218.4L23.3,217.5L25.9,219.6ZM59,187.5L64,188.7L64.4,190.5L59.5,192.4L58.2,192L56.6,190.6L53.3,190.1L54.7,188.4ZM40.4,195.8L39.3,195.9L39.7,194.7L41.8,192.7L47.4,191.6L48,191.5L46.7,193.2L44.5,194.7ZM36.5,217.5L33.7,217.5L36.3,215.8L39.8,213.2L41.2,214.2ZM50.5,223.5L48.7,224.2L47.5,225.6L46.1,224.6L46,223.2L47.6,223.6L48.7,222.8L48.4,221.9ZM1.3,194.4L-0.3,195.8L-0.5,193.7L0.5,191.4L1.8,191.3L2.4,192.3ZM3.2,201.3L1.8,202.1L2.3,200.1L1.6,199L2.2,198.1L3.1,197.4L4.2,199.4ZM5.5,218.3L5.4,220.6L0.6,221.4L1.3,218.8L2.9,219.7ZM16.2,189L15.5,191L9.7,184.9L9.4,183L10.8,182.3L11.5,182.2L13,184.5L15.3,184.7ZM22.3,193.7L21.5,195.6L20,195.3L16.3,191.5L21.6,192.8ZM9.8,213.7L8.8,212.6L8.9,210.7L9.7,210.7L10.8,212.8ZM41.9,175.4L39.7,177.1L36.8,173.9L38.6,172.9L39.5,171.4L36.3,166.8L36.1,164.8L40,164L43.5,165.8L43.4,172.9L42.3,173.6ZM49.3,142.1L48.9,143.9L53.3,148.7L53.4,151.1L51.2,149.8L52.5,152.2L48.9,152.8L43.5,151.2L42.3,149.6L45.5,147.1L46.1,146.1L43.9,146.2L41.4,149.1L37.5,147.8L36.1,146L37.6,143.4L41.8,142.9L43.6,142L43.6,140.8L47.9,140.5ZM8.8,157.8L5.6,158.4L6.2,157.1L3.8,155.4L4.3,152.6L6.2,153.8L6.6,155.7ZM32.4,108.7L29.8,109.5L26.8,106.9L29.7,105.9ZM26.6,122.2L25.1,125L24.7,127.6L22.5,127.1L22.2,125L20.7,126.9L19.3,127L17.8,126.2L17.7,121.7L21.8,121.6L23,123.1L26.9,120.7ZM11.1,102.9L8.1,104L5,101.9L5.1,100.7L7.6,97.4L9.8,97.6L11.1,99.3ZM39,117.6L33.7,118.5L32,117.6L33.7,115.7L36.8,114.6L37.8,114.5L39.2,116.3ZM25.8,199.1L23.5,199.2L23.7,197L24.5,196.4L27.2,197.5ZM5.2,207.7L4.4,208.1L2.9,207.5L3.3,205.9L4.3,205.2L5.4,205.7ZM366,-6L366,298L263.7,298L265.3,290.5L268.9,285.2L273,282L270.9,270.6L272.2,262.8L271.2,257.1L268,252.8L269.8,244.8L272.5,240.5L269.1,231.5L270.8,228.7L277.9,221.3L277.7,217L274.7,214L265.6,219.4L264.8,221.5L262.7,223.1L259.3,223.8L254.2,222L245.7,217.2L243.2,216.7L240.8,217.7L233.8,222.9L225.7,231.9L219.6,235.2L215.6,236.3L201.7,237.7L198.6,239.4L192.5,237.5L188.8,235.1L180.5,224.9L174.8,222.7L164.9,217.2L162.2,216.6L148.3,215.3L146.9,217.3L146.3,225.2L143.7,232.6L142.3,233.4L138.7,231.5L126,235.9L118,233L115.1,231L113.2,228.9L110.8,220.3L109.2,219.7L107.4,220.9L105.6,220.8L97.8,217.1L93.6,216.9L91.1,220.5L86.9,222L86.8,221L88.5,218.6L81.9,219.1L78.4,220.9L73.7,219.8L74,218.8L77.9,217.6L86.6,216.3L92.2,210.5L71.3,210.8L69.3,212L69,209L70.1,207.6L75.6,206.6L75.3,204.1L71.9,201.4L69.9,201.1L68.2,199.9L66.6,193.6L64.7,192L64.9,191.1L68.4,190L69.1,185.4L68.6,182.5L61.8,180L60.3,180.3L58.6,177.8L55.7,176L53.4,177.5L46.5,173.7L47.8,170.9L49.5,171L49.8,168.8L48.4,165.2L48.6,163.3L50.1,162.8L51.7,163.1L53.5,165.3L53.6,169.4L55.5,171.9L56.7,169.4L59.9,170.8L65.4,169.5L66.5,168.4L62.4,168.6L60.9,167.6L57.6,160.7L61,158.8L63.4,155.4L61.3,154L60,154.3L58.8,153.2L59.7,148.5L55.7,143.2L61,136.4L60.8,135.4L59.1,135L42.4,137.9L42.1,134.8L43.4,132.2L43.2,125.6L44,122L47.1,121L50.9,115.7L57,109.5L63.4,109.6L66,107.9L69.8,107.8L70.9,110.2L74.2,111.9L80.1,111.7L83,110L80.2,107L81.1,106.1L83.6,106L86.2,106.7L84.8,110.1L85.6,110.4L93.3,109.4L101.2,110.2L110,109.8L111.2,108.7L104.9,105.4L108.9,102.4L129.6,99.1L129.7,98.4L118.4,96.9L112.5,92.9L110.9,90.8L112.1,85.5L113.3,84.1L117.4,83.9L131.4,86.3L141.3,84.9L152.2,88.4L162.6,87.6L164.7,86.1L167.3,81L182,72.7L187.2,68.3L212.3,59.2L231.3,60.9L244.3,61.1L250.3,57.8L253.8,58.9L252.8,61.1L253,63.2L257.1,68.3L263.2,71.3L271.6,68.8L274.7,69.7L277.7,77.7L280,80.5L283,82.5L285.4,82.8L288.6,80L291.7,79.7L296.7,82.4L298.4,85.3L314.8,88.5L318.2,90.9L329.2,93.3L333.3,93L340.2,90.4L353.6,87.7L362.5,91.5L366,91.9L366,14.2L345.5,-6L101.8,-6L99.6,12L97.4,15.6L94,14.4L89.6,15.4L84.8,22.1L83.9,36L80.7,37.4L74.4,45L79.7,48.7L86.1,58.3L86.8,60.7L86.2,64.3L87.7,68.3L91.1,73.7L94.6,76.5L108.6,83.3L111.2,83.9L109.8,89.1L108.8,90.7L104.7,91.8L90.5,88.5L84.7,91.3L80.6,90.6L74.8,91.8L73.2,95.9L69.1,100.6L57.8,106.5L47.5,118L44.5,119.4L45.8,115.5L45.7,112.1L50.2,108.1L56.6,105.1L58.3,102.5L42.2,103L40,98.1L36.4,95.8L28,94.5L24,92.7L22.2,93.1L18.8,91.1L11.5,95.4L8.9,95L6,93L4.1,92.6L2,93.7L-1.5,97.6L-5.1,99.5L-6,99.3L-6,109.4L-2,111.7L1,117.2L-3.3,113.2L-6,112.3L-6,190.8L-6,-6ZM214.1,156.4L217.3,158.1L219.1,160.7L217.8,164.7L215.8,166.3L208.9,162L207.1,158.9L208.5,155.7L210.2,153L210.5,148.2L213.3,150.3Z\"></path><text class=\"land\" text-anchor=\"middle\" x=\"194\" y=\"40.8\">ЧОРНЕ МОРЕ</text><text class=\"land\" text-anchor=\"middle\" x=\"187\" y=\"146\">АНАТОЛІЯ</text><text class=\"land\" text-anchor=\"middle\" x=\"163.6\" y=\"263.4\">СЕРЕДЗЕМНЕ МОРЕ</text><g data-place=\"0\"><circle class=\"halo\" cx=\"108.9\" cy=\"90.7\" r=\"11\"></circle><circle class=\"pin\" cx=\"108.9\" cy=\"90.7\" r=\"4.3\"></circle><text x=\"117.9\" y=\"85.7\" text-anchor=\"start\">Стамбул</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"73.1\" cy=\"163.7\" r=\"11\"></circle><circle class=\"pin\" cx=\"73.1\" cy=\"163.7\" r=\"4.3\"></circle><text x=\"82.1\" y=\"168.7\" text-anchor=\"start\">Маніса</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"53.1\" cy=\"70\" r=\"11\"></circle><circle class=\"pin\" cx=\"53.1\" cy=\"70\" r=\"4.3\"></circle><text x=\"53.1\" y=\"59\" text-anchor=\"middle\">Едірне</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"269.6\" cy=\"101.8\" r=\"11\"></circle><circle class=\"pin\" cx=\"269.6\" cy=\"101.8\" r=\"4.3\"></circle><text x=\"269.6\" y=\"121.8\" text-anchor=\"middle\">Амасія</text></g><g data-place=\"4\"><circle class=\"halo\" cx=\"300.6\" cy=\"234.7\" r=\"11\"></circle><circle class=\"pin\" cx=\"300.6\" cy=\"234.7\" r=\"4.3\"></circle><text x=\"291.6\" y=\"248.7\" text-anchor=\"end\">Алеппо</text></g></svg>"
+  ],
+  "stops": [
+    {
+      "paragraph": 1,
+      "pin": 0,
+      "town": "Стамбул",
+      "date": "Листи часу походів",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 14,
+      "pin": 1,
+      "town": "Кафа",
+      "date": "За Литвином, близько 1550",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 17,
+      "pin": 0,
+      "town": "Стамбул",
+      "date": "До 1521",
+      "map": 2,
+      "approx": false
+    },
+    {
+      "paragraph": 26,
+      "pin": 1,
+      "town": "Маніса",
+      "date": "1534",
+      "map": 2,
+      "approx": false
+    },
+    {
+      "paragraph": 33,
+      "pin": 0,
+      "town": "Стамбул",
+      "date": "1533 або 1534",
+      "map": 2,
+      "approx": false
+    },
+    {
+      "paragraph": 47,
+      "pin": 0,
+      "town": "Аврет-Базар",
+      "date": "1538–1539",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 51,
+      "pin": 2,
+      "town": "Єрусалим",
+      "date": "1552",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 52,
+      "pin": 3,
+      "town": "Варшава",
+      "date": "Тут лежить лист 1549 року",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 69,
+      "pin": -1,
+      "town": "Амасія, Ереглі чи Алеппо",
+      "date": "1553",
+      "map": 2,
+      "approx": true
+    },
+    {
+      "paragraph": 82,
+      "pin": 2,
+      "town": "Едірне",
+      "date": "1558",
+      "map": 2,
+      "approx": false
+    },
+    {
+      "paragraph": 84,
+      "pin": 1,
+      "town": "Сулейманіє",
+      "date": "1558",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 95,
+      "pin": 4,
+      "town": "Рогатин",
+      "date": "1999",
+      "map": 0,
+      "approx": false
+    }
+  ],
+  "glossary": [
+    {
+      "word": "бала́чка",
+      "meaning": "Розмова, часто пуста: люди щось кажуть, а чи правда, невідомо.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "осма́нський",
+      "meaning": "Прикметник до слова «османи». Так звали володарів Туреччини та їхню державу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "по́шесть",
+      "meaning": "Хвороба, що швидко переходить від людини до людини.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "тужи́ти",
+      "meaning": "Дуже сумувати за кимось або за чимось.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "газе́ль",
+      "meaning": "Тут: вірш, зазвичай про кохання. Є й інше слово «газель» — швидка тварина з тонкими ногами.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "неві́льниця",
+      "meaning": "Жінка без волі. Її можна було купити, продати або подарувати.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "по́рох",
+      "meaning": "Тут: пил, дрібна суха земля.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "підда́ний",
+      "meaning": "Людина, яка живе під владою певного володаря чи держави.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "поло́н",
+      "meaning": "Неволя, у яку людину забрав ворог.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "набі́г",
+      "meaning": "Раптовий напад, щоб пограбувати край і забрати людей.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "бра́нка",
+      "meaning": "Жінка або дівчина, яку забрали в полон.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "гаре́м",
+      "meaning": "Частина палацу, де жили султанова мати, жінки, діти й служниці.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "посо́л",
+      "meaning": "Людина, яку одна держава посилає говорити від свого імені в іншій.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "згра́бний",
+      "meaning": "Гарно складений, легкий у рухах.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "дука́т",
+      "meaning": "Старовинна золота монета.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "зра́дниця",
+      "meaning": "Жінка, яка зрадила: зламала вірність.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "царе́вич",
+      "meaning": "Син царя. Тут — султанів син.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "прові́нція",
+      "meaning": "Частина великої держави, якою править намісник.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пе́рвісток",
+      "meaning": "Перша дитина.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "долі́лиць",
+      "meaning": "Обличчям до землі.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "намі́сник",
+      "meaning": "Людина, яка править краєм від імені володаря.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ре́внощі",
+      "meaning": "Болісний страх, що кохана людина любить когось іншого.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "го́йдалка",
+      "meaning": "Те, на чому гойдаються для розваги.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "проце́сія",
+      "meaning": "Урочистий похід багатьох людей.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "по́саг",
+      "meaning": "Майно або гроші, які дають дівчині, коли вона виходить заміж. Тут їх дає султан.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "платня́",
+      "meaning": "Гроші за службу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "аспр",
+      "meaning": "Дрібна срібна монета в Османській державі.",
+      "source": "Словник із творів Івана Франка (slovnyk.me) · Єрмоленко, с. 6"
+    },
+    {
+      "word": "візи́р",
+      "meaning": "Міністр у султана. Великий візир — перша людина після нього.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "стра́тити",
+      "meaning": "Убити людину за вироком або з наказу влади.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "янича́р",
+      "meaning": "Воїн султанової піхоти.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "вда́ча",
+      "meaning": "Характер людини.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "мече́ть",
+      "meaning": "Дім, де моляться мусульмани.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "медресе́",
+      "meaning": "Мусульманська школа, де вчили віри й наук.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "око́лиця",
+      "meaning": "Край міста або села, далеко від центру.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ла́зня",
+      "meaning": "Будинок, де миються й паряться.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "гра́мота",
+      "meaning": "Тут: важливий документ володаря. Ще «грамота» — вміння читати й писати.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "проча́нин",
+      "meaning": "Людина, яка йде або їде до святих місць помолитися.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "престо́л",
+      "meaning": "Трон, а також влада короля чи султана.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "заступи́тися",
+      "meaning": "Стати на чийсь захист, попросити за когось.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "розпоря́дження",
+      "meaning": "Наказ, що і як треба зробити.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "му́фтій",
+      "meaning": "Учений мусульманин, який тлумачить Коран і відповідає, що дозволено.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "наме́т",
+      "meaning": "Житло з тканини, яке легко поставити й забрати із собою.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "кат",
+      "meaning": "Той, хто виконує смертний вирок.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "тятива́",
+      "meaning": "Міцна струна, що натягує лук.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "заві́са",
+      "meaning": "Велике полотно, за яким щось ховають.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "опла́кувати",
+      "meaning": "Плакати за тим, хто помер.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "плі́тка",
+      "meaning": "Чутка про когось, яку ніхто не перевірив.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "за́колот",
+      "meaning": "Збройний виступ проти влади.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "блага́ти",
+      "meaning": "Дуже просити, вмовляти.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "занеду́жати",
+      "meaning": "Захворіти.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "мавзоле́й",
+      "meaning": "Велика споруда над могилою.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "гробни́ця",
+      "meaning": "Споруда, де лежить тіло померлого.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "тюрба́н",
+      "meaning": "Чоловічий головний убір: довга тканина, обмотана навколо голови.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "до́мисел",
+      "meaning": "Те, що людина придумала, а не знає напевно.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "п’єдеста́л",
+      "meaning": "Підвищення, на якому стоїть пам’ятник.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    }
+  ],
+  "years": [
+    {
+      "paragraph": 16,
+      "date": "1515–1520",
+      "event": "Припускають, що саме тоді дівчину забрали в полон.",
+      "link": "По десятеро ↗"
+    },
+    {
+      "paragraph": 28,
+      "date": "1521",
+      "event": "У Гюррем народився перший син, Мегмед.",
+      "link": "Продане м’ясо ↗"
+    },
+    {
+      "paragraph": 18,
+      "date": "1526",
+      "event": "Посол Браґадіно описав Гюррем у своєму звіті.",
+      "link": "По десятеро ↗"
+    },
+    {
+      "paragraph": 33,
+      "date": "1533 або 1534",
+      "event": "Гюррем вийшла заміж за Сулеймана.",
+      "link": "Гойдалки ↗"
+    },
+    {
+      "paragraph": 41,
+      "date": "1536",
+      "event": "Стратили візира Ібрагіма-пашу.",
+      "link": "До зустрічі ↗"
+    },
+    {
+      "paragraph": 47,
+      "date": "1538–1539",
+      "event": "Сінан збудував для Гюррем мечеть, школи та їдальню на Аврет-Базарі.",
+      "link": "На жіночому ринку ↗"
+    },
+    {
+      "paragraph": 50,
+      "date": "1543",
+      "event": "У Манісі помер Мегмед.",
+      "link": "На жіночому ринку ↗"
+    },
+    {
+      "paragraph": 52,
+      "date": "1549",
+      "event": "Гюррем привітала листом нового польського короля.",
+      "link": "Шість хусточок ↗"
+    },
+    {
+      "paragraph": 51,
+      "date": "1552",
+      "event": "Цим роком датовано грамоту її їдальні в Єрусалимі.",
+      "link": "На жіночому ринку ↗"
+    },
+    {
+      "paragraph": 70,
+      "date": "1553",
+      "event": "Стратили царевича Мустафу. Того ж року помер і Джихангір.",
+      "link": "За завісою ↗"
+    },
+    {
+      "paragraph": 76,
+      "date": "1555",
+      "event": "Її зять Рустем знову став великим візиром.",
+      "link": "Не бійся, сину ↗"
+    },
+    {
+      "paragraph": 82,
+      "date": "1558",
+      "event": "У квітні Гюррем померла в Стамбулі.",
+      "link": "Не бійся, сину ↗"
+    },
+    {
+      "paragraph": 85,
+      "date": "1566",
+      "event": "Султаном став її син Селім.",
+      "link": "Не бійся, сину ↗"
+    },
+    {
+      "paragraph": 88,
+      "date": "1621–1622",
+      "event": "Поет Твардовський почув при дворі, що вона родом із Рогатина.",
+      "link": "Додому ↗"
+    },
+    {
+      "paragraph": 95,
+      "date": "1999",
+      "event": "У Рогатині відкрили пам’ятник Роксолані.",
+      "link": "Додому ↗"
+    }
+  ],
+  "family": {
+    "list": [
+      "<strong>Батьки.</strong> Імен жоден документ не називає. За переказом, батько був бідним священником. Одні кажуть, що православним, а турецька енциклопедія — що католицьким.",
+      "<strong>Гюррем.</strong> У Європі її звали Роксоланою, в Османській державі — Хасекі. Як звали її вдома, невідомо.",
+      "<strong>Чоловік — Сулейман.</strong> Османський султан. Народився 1494 року, помер 1566-го. Писав вірші під ім’ям Мугіббі.",
+      "<strong>Махідевран.</strong> Мати Мустафи, старшого Сулейманового сина. Поїхала з ним до Маніси.",
+      "<strong>Мустафа.</strong> Син Сулеймана й Махідевран. Його стратили 1553 року.",
+      "<strong>Син — Мегмед.</strong> Народився 1521 року. Помер у Манісі, коли мав років двадцять.",
+      "<strong>Дочка — Міхрімах.</strong> Народилася 1522 року. Вийшла заміж за Рустема-пашу, великого візира. Як і мати, писала польському королеві.",
+      "<strong>Син — Абдулла.</strong> Помер малим 1526 року.",
+      "<strong>Син — Селім.</strong> Воював із братом Баязидом і 1566 року став султаном.",
+      "<strong>Син — Баязид.</strong> Це йому мати, за переказом, казала: «Не бійся, сину». Програв війну братові й був страчений.",
+      "<strong>Син — Джихангір.</strong> Найменший. Лишився з матір’ю в Стамбулі. Помер того самого року, що й Мустафа."
+    ]
+  },
+  "world": [
+    "<strong>1517.</strong> Мартін Лютер у Німеччині виступив проти продажу відпущення гріхів. Почалася Реформація.",
+    "<strong>1521.</strong> Сулейман узяв Белград. Того самого року відбувся один із великих набігів на Україну.",
+    "<strong>1529.</strong> Сулейман узяв в облогу Відень.",
+    "<strong>1533.</strong> Польща уклала із султаном «вічний мир». І того ж року з України знову вивели тисячі людей.",
+    "<strong>1543.</strong> Миколай Коперник виклав учення про те, що Земля обертається навколо Сонця.",
+    "<strong>1550–1557.</strong> Архітектор Сінан будував у Стамбулі мечеть Сулейманіє.",
+    "<strong>1550-ті роки.</strong> Князь Дмитро Вишневецький поставив замок на Дніпрі, нижче порогів. Про рік і точне місце історики сперечаються.",
+    "<strong>1556–1561.</strong> В Україні перекладали й писали Пересопницьке Євангеліє.",
+    "<strong>1571.</strong> У морській битві при Лепанто султан Селім, син Гюррем, утратив флот."
+  ],
+  "witness": [
+    "<p>Про Гюррем писали люди, які її не бачили. Венеційські посли жили в Стамбулі й розпитували, що діється в палаці. До гарему їх не пускали. Тому сварка двох жінок, подряпане обличчя, сльози через двох дівчат дійшли до нас як чужа розповідь.</p>",
+    "<p>Посол Бусбек приїхав, коли Мустафи вже не було на світі. Він умів слухати й любив подробиці. Про вікно й чашу знаємо від нього. Він записував і чутки.</p>",
+    "<p>Лишився й голос самої Гюррем. Її <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">листи</a> до чоловіка й до польського короля збереглися. Листувалася вона з королем за дипломатичним звичаєм османського двору. А в листі до Сулеймана жінка просить написати, як там у війську, і додає, що просить не тільки для себе.</p>",
+    "<p>Рогатин, батько-священник, ім’я Настя з’явилися в книжках пізніше. Рогатин записав поет, який приїхав до Стамбула понад шістдесят років після її смерті. Може, він почув правду. Перевірити нічим.</p>"
+  ],
+  "unknown": "<ul>\n<li><strong>Ім’я.</strong> Як її звали до гарему? <a href=\"#e89\">Настя, Олександра</a> чи якось зовсім інакше?</li>\n<li><strong>Рідне місто.</strong> <a href=\"#e88\">Рогатин і Чемерівці</a> назвали поети. Документа немає.</li>\n<li><strong>Рік народження.</strong> Історики називають <a href=\"#e93\">чотири різні роки</a>.</li>\n<li><strong>Дорога.</strong> Хто її схопив, де продав і хто купив?</li>\n<li><strong>Обличчя.</strong> Чи схожа вона хоч на одну зі своїх картин?</li>\n<li><strong>Ібрагім.</strong> Чим він її образив? У листі вона обіцяє розповісти при зустрічі.</li>\n<li><strong>Мустафа.</strong> Чи доклала вона рук до його смерті? <a href=\"#e73\">Історики сперечаються досі</a>.</li>\n<li><strong>Земляки.</strong> Чи допомогла вона комусь із тих, кого гнали в неволю?</li>\n<li><strong>Хвороба.</strong> Від чого вона померла?</li>\n</ul>",
+  "sourceIntro": "<strong>Як читати посилання.</strong> Номер біля абзацу веде до примітки. Там стоять слова джерела і їхній український переклад. Натисніть на назву, щоб відкрити саме джерело. Позначка перед приміткою підказує, на що можна спертися: <strong>переказ</strong> або <strong>чутка</strong> — хтось розповів, а перевірити нема як; <strong>припущення</strong> і <strong>тлумачення</strong> — так думає історик; <strong>суперечка</strong> — джерела не згодні між собою.",
+  "sources": [
+    {
+      "id": "ev0",
+      "title": "Джерела",
+      "body": [
+        "<ul>\n<li>Звіти венеційських послів у виданні Еудженіо Альбері «Relazioni degli ambasciatori veneti al Senato»: <a href=\"https://archive.org/details/s3relazionidegli03albuoft\">серія 3, том 3</a> (Браґадіно, 1526; Барбаріґо, 1558; Флоренція, 1855) і <a href=\"https://archive.org/details/E.AlberiRelazioniDegliAmbasciatoriVeneti-Serie3-Vol.1\">серія 3, том 1</a> (Лудовізі, 1534; Наваджеро, 1553; Тревізано, 1554; невідомий автор про похід 1553 року; Ґарцоні, 1573; Флоренція, 1840). Італійською.</li>\n<li>Михалон Литвин, <a href=\"https://archive.org/details/lasickis-mykolas-1615\">«Про звичаї татар, литовців і московитів»</a>, написано близько 1550 року, Базель, 1615. Латиною.</li>\n<li>Листи Гюррем, Міхрімах і Сулеймана в статті Неджата Учтума, <a href=\"https://belleten.gov.tr/tam-metin/1639/tur\">«Belleten», № 176</a>, 1980. Турецькою.</li>\n<li>Ож’є Ґіслен де Бусбек, <a href=\"https://www.gutenberg.org/files/53629/53629-h/53629-h.htm\">листи</a> в англійському перекладі Форстера й Деніелла, том 1, Лондон, 1881.</li>\n<li>Галина Єрмоленко (ред.), <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf\">«Роксолана в європейській літературі, історії та культурі»</a>, 2010. Англійською. Тут і розділ <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=126\">Олександра Галенка</a> про те, як Роксолану зробили заступницею України.</li>\n<li>Агатангел Кримський, <a href=\"https://archive.org/details/KrymskyIstoriiaTurechchyny\">«Історія Туреччини»</a>, Київ, 1924.</li>\n<li>Джахіт Балтаджі, <a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">«Гюррем Султан»</a>, Ісламська енциклопедія, Стамбул, 1998. Турецькою.</li>\n<li>Дмитро Наливайко, <a href=\"http://litopys.org.ua/ochyma/ochrus3.htm\">«Очима Заходу»</a>, Київ, «Основи», 1998, розділ 3.</li>\n<li>Євген Луняк, <a href=\"https://web.archive.org/web/20260223143406/https://shron1.chtyvo.org.ua/Luniak_Yevhen/Ukrainky-sultanshi_v_Ottomanskii_Porti_za_svidchenniamy_frantsuzkykh_avtoriv_KhVIKhVIII_st.pdf\">«Українки-султанші в Оттоманській Порті»</a>, с. 278–281.</li>\n<li>Фергад Туранли, <a href=\"https://doi.org/10.24919/2519-058X.24.264752\">стаття про Гюррем</a>, «Східноєвропейський історичний вісник», № 24, 2022, анотація. Англійською.</li>\n<li>Рой Маром і Ран Цадок, <a href=\"https://escholarship.org/uc/item/0cs6f5k5\">дослідження єрусалимської грамоти</a>, 2023. Англійською.</li>\n<li><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CO%5CRoksoliana.htm\">«Roksoliana»</a>, Енциклопедія українознавства, 1993. Англійською.</li>\n<li><a href=\"https://www.radiosvoboda.org/a/1333186.html\">Розмова з істориком Володимиром Грабовецьким</a>, Радіо Свобода, 27 жовтня 2008 року.</li>\n<li><a href=\"https://emuseum.ringling.org/objects/24004/portrait-of-a-woman\">«Портрет жінки» з майстерні Тіціана</a>, Музей Рінґлінґа. Англійською.</li>\n</ul>"
+      ]
+    },
+    {
+      "id": "ev1",
+      "title": "До розповіді",
+      "body": []
+    },
+    {
+      "id": "ev2",
+      "title": "До років",
+      "body": [
+        "<p><strong>1515–1520.</strong> Примітка <a href=\"#e16\">16</a>. <strong>1521.</strong> Примітка <a href=\"#e28\">28</a>. <strong>1526.</strong> Примітка <a href=\"#e18\">18</a>. <strong>1533 або 1534.</strong> Примітка <a href=\"#e37\">37</a>. <strong>1536.</strong> Примітка <a href=\"#e41\">41</a>. <strong>1538–1539.</strong> Примітка <a href=\"#e47\">47</a>. <strong>1543.</strong> Примітка <a href=\"#e50\">50</a>. <strong>1549.</strong> Примітка <a href=\"#e52\">52</a>. <strong>1552.</strong> Примітка <a href=\"#e51\">51</a>. <strong>1553.</strong> Примітка <a href=\"#e70\">70</a>. <strong>1555.</strong> Примітка <a href=\"#e76\">76</a>. <strong>1558.</strong> Примітка <a href=\"#e82\">82</a>. <strong>1566.</strong> Примітка <a href=\"#e85\">85</a>. <strong>1621–1622.</strong> Примітка <a href=\"#e88\">88</a>. <strong>1999.</strong> Примітка <a href=\"#e95\">95</a>.</p><p>Роки 1526, 1538–1539, 1553 і 1566 — за хронологією в книжці Єрмоленко, <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=292\">с. 275</a> і <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=293\">276</a>. Рік 1999 — там само, <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=72\">с. 55</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev3",
+      "title": "До родини",
+      "body": [
+        "<p><strong>Батьки.</strong> Примітки <a href=\"#e88\">88</a>, <a href=\"#e89\">89</a>.</p>",
+        "<p><strong>Сулейман.</strong> Роки життя — <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=292\">Єрмоленко, с. 275</a> і <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=293\">276</a>. Вірші — примітка <a href=\"#e7\">7</a>.</p>",
+        "<p><strong>Махідевран і Мустафа.</strong> Примітки <a href=\"#e20\">20</a>, <a href=\"#e26\">26</a>, <a href=\"#e27\">27</a>, <a href=\"#e69\">69</a>, <a href=\"#e70\">70</a>.</p>",
+        "<p><strong>Діти Гюррем.</strong> Примітки <a href=\"#e28\">28</a>, <a href=\"#e30\">30</a>, <a href=\"#e49\">49</a>, <a href=\"#e50\">50</a>, <a href=\"#e61\">61</a>, <a href=\"#e75\">75</a>, <a href=\"#e80\">80</a>, <a href=\"#e85\">85</a>. Рік народження Міхрімах і рік смерті Абдулли — <a href=\"https://islamansiklopedisi.org.tr/hurrem-sultan\">Балтаджі</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev4",
+      "title": "До подій у світі",
+      "body": [
+        "<p><strong>1517.</strong> Ладиченко, «Всесвітня історія» (8 клас, 2025), с. 70. «У жовтні 1517 р. Лютер, за легендою, прибив до дверей замкової церкви в місті Віттенберг «95 тез проти індульгенцій»».</p>",
+        "<p><strong>1521.</strong> <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=292\">Єрмоленко, с. 275</a>, <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=133\">Галенко, с. 116</a>.</p>",
+        "<p><strong>1529.</strong> <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=292\">Єрмоленко, с. 275</a>.</p>",
+        "<p><strong>1533.</strong> <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=133\">Галенко, с. 116</a>.</p>",
+        "<p><strong>1543.</strong> Пришляк, «Астрономія» (11 клас, 2019), с. 6 і 133.</p>",
+        "<p><strong>1550–1557.</strong> <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=293\">Єрмоленко, с. 276</a>.</p>",
+        "<p><strong>1550-ті роки.</strong> <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CV%5CY%5CVyshnevetskyDmytro.htm\">Енциклопедія українознавства, «Vyshnevetsky, Dmytro»</a>: близько 1552 року, Мала Хортиця. <a href=\"https://kpbc.umk.pl//Content/260481/PDF/EOD_OPEN_040_01_R_1908_nr_03.pdf#page=125\">Грушевський 1908, с. 123</a>: «На початках 1550-х рр.». <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN=&amp;S21COLORTERMS=0&amp;S21STR=Vyshnevskyj_D\">«Енциклопедія історії України», «Вишневецький Дмитро»</a>: 1555 рік, Мала Хортиця. <a href=\"https://elibrary.kubg.edu.ua/id/eprint/48513/1/V_Shcherbak_CPETP_MCHESNH_2024_BGKMU_FSHN.pdf#page=3\">Щербак 2024, с. 9</a>: Кічкаський мис.</p>",
+        "<p><strong>1556–1561.</strong> <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CP%5CE%5CPeresopnytsiaGospel.htm\">Енциклопедія українознавства, «Peresopnytsia Gospel»</a>.</p>",
+        "<p><strong>1571.</strong> <a href=\"https://web.archive.org/web/20221127103500/https://shron2.chtyvo.org.ua/Zbirnyk_statei/Roxolana_in_European_Literature_History_and_Culture_anhl.pdf#page=293\">Єрмоленко, с. 276</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev5",
+      "title": "До місць",
+      "body": [
+        "<p><strong>Рогатин.</strong> Про пам’ятник — примітка <a href=\"#e95\">95</a>. Про церкву пише <a href=\"https://zaxid.net/rogatin_shho_podivitisya_v_misti_roksolani_tsikavi_lokatsiyi_n1580951\">ZAXID.NET</a>: «невідомо, чи саме в ній служив батько Насті».</p>",
+        "<p><strong>Стамбул.</strong> Примітки <a href=\"#e47\">47</a>, <a href=\"#e48\">48</a>, <a href=\"#e84\">84</a>.</p>",
+        "<p><strong>Єрусалим.</strong> Примітка <a href=\"#e51\">51</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev6",
+      "title": "До свідчень і нерозв’язаних питань",
+      "body": [
+        "<p><strong>Посли.</strong> Примітки <a href=\"#e20\">20</a>, <a href=\"#e31\">31</a>, <a href=\"#e68\">68</a>, <a href=\"#e78\">78</a>. <strong>Листи.</strong> Примітки <a href=\"#e1\">1</a>, <a href=\"#e2\">2</a>, <a href=\"#e54\">54</a>. <strong>Ім’я й місто.</strong> Примітки <a href=\"#e88\">88</a>, <a href=\"#e89\">89</a>, <a href=\"#e90\">90</a>. <strong>Ібрагім.</strong> Примітки <a href=\"#e40\">40</a>, <a href=\"#e42\">42</a>. <strong>Земляки.</strong> Примітка <a href=\"#e64\">64</a>. <strong>Хвороба.</strong> Примітка <a href=\"#e82\">82</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev7",
+      "title": "Одне речення",
+      "body": ["<p>Лист Гюррем до Сулеймана, примітка <a href=\"#e2\">2</a>.</p>"]
+    },
+    {
+      "id": "ev8",
+      "title": "Мовні джерела",
+      "body": [
+        "<p>Словоформи — за ВЕСУМ. Наголоси — за словниками Українського мовно-інформаційного фонду НАН України (УМІФ). Значення — за УМІФ, СУМ-20 (копія на slovnyk.me) і Великим тлумачним словником (ВТС). «Аспр» — за Словником із творів Івана Франка.</p>"
+      ]
+    },
+    {
+      "id": "credit",
+      "title": "Світлини й карта",
+      "body": [
+        "<p>Зображення зменшено.</p>",
+        "<p>Береги й річки на картах — <a href=\"https://www.naturalearthdata.com/downloads/50m-physical-vectors/\">Natural Earth</a>. Берег Стамбула — <a href=\"https://www.openstreetmap.org/copyright\">© учасники OpenStreetMap</a>, ліцензія ODbL. Це сучасні обриси, у XVI столітті вони були трохи інші.</p>"
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "kafa",
+      "width": 640,
+      "height": 421,
+      "alt": "Кам’яна церква з куполом, за нею на пагорбі дві вежі старої фортеці",
+      "caption": "Кафа, нині Феодосія: генуезька фортеця і церква Івана Предтечі<small><a href=\"https://commons.wikimedia.org/wiki/File:THE_GENOESE_FORTRESS_IN_CAFFA.jpg\">Qypchak, 2009</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:THE_GENOESE_FORTRESS_IN_CAFFA.jpg\">Кафа, нині Феодосія: генуезька фортеця і церква Івана Предтечі</a> · Qypchak, 2009 · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>"
+    },
+    {
+      "file": "pagan",
+      "width": 360,
+      "height": 513,
+      "alt": "Гравюра: жінка у високому гостроверхому уборі, вбрання вкрите візерунками, довкола пишна рама",
+      "caption": "Венеційська гравюра, зроблена за життя Гюррем. Художник її не бачив<small><a href=\"https://commons.wikimedia.org/wiki/File:Mathio_Pagani_001.jpg\">Видавець Матіо Паґан, близько 1540–1550</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Mathio_Pagani_001.jpg\">Венеційська гравюра, зроблена за життя Гюррем. Художник її не бачив</a> · Видавець Матіо Паґан, близько 1540–1550 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "rossa",
+      "width": 360,
+      "height": 492,
+      "alt": "Портрет жінки в золотій короні з камінням і білому покривалі",
+      "caption": "«Росса, дружина Сулеймана»: такою її уявляли в XVII столітті<small><a href=\"https://commons.wikimedia.org/wiki/File:Rosa,_Consort_of_Suleiman,_Emperor_of_the_Turks.jpg\">Невідомий художник, 1600–1670</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Rosa,_Consort_of_Suleiman,_Emperor_of_the_Turks.jpg\">«Росса, дружина Сулеймана»: такою її уявляли в XVII столітті</a> · Невідомий художник, 1600–1670 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "hramota",
+      "width": 640,
+      "height": 496,
+      "alt": "Дві сторінки рукопису, оздоблені золотими й синіми візерунками",
+      "caption": "Оздоблена грамота про фундацію Гюррем. Музей турецького та ісламського мистецтва<small><a href=\"https://commons.wikimedia.org/wiki/File:Illuminated_serlevha_from_the_Vakfiye_of_H%C3%BCrrem_Sultan_(TIEM_2191,_f._1b-2a).jpg\">Невідомий майстер, 1540</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Illuminated_serlevha_from_the_Vakfiye_of_H%C3%BCrrem_Sultan_(TIEM_2191,_f._1b-2a).jpg\">Оздоблена грамота про фундацію Гюррем. Музей турецького та ісламського мистецтва</a> · Невідомий майстер, 1540 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "laznia",
+      "width": 360,
+      "height": 480,
+      "alt": "Мурована лазня з великим куполом, перед нею високе дерево",
+      "caption": "Лазня Гюррем біля Айя-Софії<small><a href=\"https://commons.wikimedia.org/wiki/File:Bath_of_Roxelane_Istanbul_2007_005.jpg\">Gryffindor, 2007</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Bath_of_Roxelane_Istanbul_2007_005.jpg\">Лазня Гюррем біля Айя-Софії</a> · Gryffindor, 2007 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "lyst",
+      "width": 540,
+      "height": 526,
+      "alt": "Аркуш, густо списаний арабським письмом. Рядки піднімаються вгору",
+      "caption": "Лист Гюррем до короля Сигізмунда Другого Августа<small><a href=\"https://commons.wikimedia.org/wiki/File:Letter_of_Roxelane_to_Sigismond_Auguste_complementing_him_for_his_accession_to_the_throne_1549.jpg\">Лист 1549 року</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Letter_of_Roxelane_to_Sigismond_Auguste_complementing_him_for_his_accession_to_the_throne_1549.jpg\">Лист Гюррем до короля Сигізмунда Другого Августа</a> · Лист 1549 року · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "yerusalym",
+      "width": 360,
+      "height": 480,
+      "alt": "Вузьке подвір’я поміж високих кам’яних стін",
+      "caption": "Подвір’я їдальні, яку Гюррем заснувала в Єрусалимі<small><a href=\"https://commons.wikimedia.org/wiki/File:CourtyardHasseki_Sultan_Imaret.JPG\">Palobserver, 2011</a> · <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:CourtyardHasseki_Sultan_Imaret.JPG\">Подвір’я їдальні, яку Гюррем заснувала в Єрусалимі</a> · Palobserver, 2011 · <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>"
+    },
+    {
+      "file": "mavzolei",
+      "width": 640,
+      "height": 426,
+      "alt": "Синьо-білі кахлі на стінах, посередині гробниця за різьбленою огорожею",
+      "caption": "Гробниця Гюррем<small><a href=\"https://commons.wikimedia.org/wiki/File:Istanbul_Roxelane_Mausoleum_in_2017_3631.jpg\">Dosseman, 2017</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Istanbul_Roxelane_Mausoleum_in_2017_3631.jpg\">Гробниця Гюррем</a> · Dosseman, 2017 · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+    },
+    {
+      "file": "flanden",
+      "width": 640,
+      "height": 496,
+      "alt": "Гравюра: дерева, два невеликі мавзолеї, за ними велика мечеть із мінаретами",
+      "caption": "Мавзолеї Сулеймана й Гюррем біля мечеті Сулейманіє<small><a href=\"https://commons.wikimedia.org/wiki/File:Tombeaux_de_Soliman_II_et_de_Roxelane_(Constantinople)_-_Flandin_Eug%C3%A8ne_-_1853.jpg\">Ежен Фланден, 1853</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Tombeaux_de_Soliman_II_et_de_Roxelane_(Constantinople)_-_Flandin_Eug%C3%A8ne_-_1853.jpg\">Мавзолеї Сулеймана й Гюррем біля мечеті Сулейманіє</a> · Ежен Фланден, 1853 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "rohatyn",
+      "width": 600,
+      "height": 450,
+      "alt": "Напис на п’єдесталі пам’ятника: Роксолана, Настя Лісовська",
+      "caption": "Два імені на пам’ятнику в Рогатині<small><a href=\"https://commons.wikimedia.org/wiki/File:Roxelana_Rohatyn_Jul_2008150.JPG\">Nagatkin, 2008</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Roxelana_Rohatyn_Jul_2008150.JPG\">Два імені на пам’ятнику в Рогатині</a> · Nagatkin, 2008 · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>"
+    }
+  ],
+  "visit": [
+    "<h3>Куди можна поїхати</h3>",
+    "<ul>\n<li><strong>Рогатин.</strong> На <a href=\"https://zaxid.net/rogatin_shho_podivitisya_v_misti_roksolani_tsikavi_lokatsiyi_n1580951\">площі Роксолани</a> стоїть пам’ятник 1999 року. Є в місті й дерев’яна <a href=\"https://whc.unesco.org/en/list/1424\">церква Святого Духа</a>, яку охороняє ЮНЕСКО. Кажуть, тут служив батько Роксолани. Довести цього ніхто не зміг.</li>\n<li><strong>Стамбул, лазня Гюррем.</strong> Її збудував Сінан. <a href=\"https://www.hurremsultanhamami.com/en\">Лазня</a> працює й тепер.</li>\n<li><strong>Стамбул, Сулейманіє.</strong> Біля мечеті стоять поруч два мавзолеї: Сулеймана й Гюррем.</li>\n<li><strong>Стамбул, мечеть Хасекі.</strong> Колишній Аврет-Базар, <a href=\"https://commons.wikimedia.org/wiki/Category:Haseki_Sultan_Mosque\">перша її будова</a>.</li>\n<li><strong>Єрусалим.</strong> <a href=\"https://commons.wikimedia.org/wiki/Category:Haseki_Sultan_Imaret\">Подвір’я їдальні для бідних</a> збереглося досі.</li>\n</ul>",
+    "<p>Перш ніж їхати, дізнайтеся, чи відчинено.</p>"
+  ],
+  "sentence": ["«Не думайте, що я прошу тільки для себе»"],
+  "attribution": "Гюррем до Сулеймана. З листа, у якому вона просить вістей від війська. Переклад із турецької.",
+  "exercises": [
+    "<p class=\"lede\">Розповідь закінчилася. До якої розмови ви хотіли б повернутися? Можна почати з будь-якої. Правильних відповідей тут немає, писати нічого не треба.</p>",
+    "<nav aria-label=\"Три розмови\"><ol>\n<li><a href=\"#lysty\"><b>Поміж двох листів</b><span>Два голоси</span></a></li>\n<li><a href=\"#vyrok\"><b>Хто винен?</b><span>Три думки</span></a></li>\n<li><a href=\"#imia\"><b>Як її назвати</b><span>Чотири імені</span></a></li>\n</ol></nav>",
+    "<section aria-labelledby=\"h-lysty\" id=\"lysty\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Два голоси</p>\n<h2 id=\"h-lysty\">Поміж двох листів</h2>\n<p>Він був далеко, на війні. Вона — у Стамбулі, з дітьми. Ось по одному реченню з їхніх листів.</p>\n<div class=\"sheet\">\n<div aria-label=\"Слова з двох листів\" class=\"cards\" data-pick=\"a\" role=\"group\"><div class=\"cell\"><button aria-controls=\"a-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Гюррем<span class=\"when\">до Сулеймана</span></span><span class=\"say\">«ваша відсутність запалила в мені вогонь, що не вгасає»</span></button><div class=\"note\" id=\"a-n0\"><p>Вона звертається до чоловіка на «ви» і зве його володарем.</p></div></div><div class=\"cell\"><button aria-controls=\"a-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Сулейман<span class=\"when\">до Гюррем</span></span><span class=\"say\">«У моїх снах ти, тільки ти»</span></button><div class=\"note\" id=\"a-n1\"><p>Він пише їй «ти» і кличе на ім’я.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"a-after\"><p>Він каже їй «ти», вона йому — «ви».</p></div>\n</div>\n<p class=\"coda\">Що чути в цих двох листах, крім кохання?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>ваша відсутність запалила в мені вогонь, що не вгасає</q><span class=\"src-w\">Лист Гюррем, за книжкою Галини Єрмоленко</span><span class=\"src-id\">с. 5; переклад з англійської</span></li><li><q>У моїх снах ти, тільки ти</q><span class=\"src-w\">Лист Сулеймана з Угорщини, за статтею Неджата Учтума</span><span class=\"src-id\">переклад із турецької</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-vyrok\" id=\"vyrok\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Три думки</p>\n<h2 id=\"h-vyrok\">Хто винен?</h2>\n<p>Мустафу стратили з батькового наказу. Чи штовхала до цього Гюррем? Троє людей відповіли по-різному.</p>\n<div class=\"sheet\">\n<div aria-label=\"Три думки про смерть Мустафи\" class=\"cards\" data-pick=\"b\" role=\"group\"><div class=\"cell\"><button aria-controls=\"b-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Агатангел Кримський<span class=\"when\">1924</span></span><span class=\"say\">«Роксоланине злочинство супроти Мустафи»</span></button><div class=\"note\" id=\"b-n0\"><p>Історик не сумнівається. Для нього це злочин.</p></div></div><div class=\"cell\"><button aria-controls=\"b-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Галина Єрмоленко<span class=\"when\">2010</span></span><span class=\"say\">«можливо, ролі Гюррем і Рустема в цій справі дуже перебільшено»</span></button><div class=\"note\" id=\"b-n1\"><p>Дослідниця нагадує, що чимало оповідей тримається на плітках.</p></div></div><div class=\"cell\"><button aria-controls=\"b-n2\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Ож’є де Бусбек<span class=\"when\">сучасник</span></span><span class=\"say\">«чи винен був Мустафа, який боявся такої долі для себе, чи Роксолана, яка намагалася врятувати своїх дітей коштом Мустафи»</span></button><div class=\"note\" id=\"b-n2\"><p>Посол не любив Гюррем. І все ж лишив питання без відповіді.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"b-after\"><p>Наказ дав султан. Про це не сперечається ніхто.</p></div>\n</div>\n<p class=\"coda\">Яке запитання ви поставили б Бусбекові, щоб краще зрозуміти, звідки він це знає?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>Роксоланине злочинство супроти Мустафи</q><span class=\"src-w\">Агатангел Кримський, «Історія Туреччини»</span><span class=\"src-id\">с. 194</span></li><li><q>можливо, ролі Гюррем і Рустема в цій справі дуже перебільшено</q><span class=\"src-w\">Галина Єрмоленко, «Роксолана в європейській літературі, історії та культурі»</span><span class=\"src-id\">с. 13; переклад з англійської</span></li><li><q>чи винен був Мустафа, який боявся такої долі для себе, чи Роксолана, яка намагалася врятувати своїх дітей коштом Мустафи</q><span class=\"src-w\">Ож’є Ґіслен де Бусбек, листи</span><span class=\"src-id\">с. 115; переклад з англійської</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-imia\" id=\"imia\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Чотири імені</p>\n<h2 id=\"h-imia\">Як її назвати</h2>\n<p>У неї було багато імен. Кожне дав хтось інший.</p>\n<div class=\"sheet\">\n<div aria-label=\"Чотири імені однієї жінки\" class=\"cards\" data-pick=\"c\" role=\"group\"><div class=\"cell\"><button aria-controls=\"c-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">У гаремі<span class=\"when\">турецькою</span></span><span class=\"say\">«Гюррем»</span></button><div class=\"note\" id=\"c-n0\"><p>Радісна, та, що сміється. Нове ім’я для нової невільниці.</p></div></div><div class=\"cell\"><button aria-controls=\"c-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Під листом до короля<span class=\"when\">другий лист</span></span><span class=\"say\">«Убога й смиренна Хасекі Султан»</span></button><div class=\"note\" id=\"c-n1\"><p>Так підписано один із її листів. Хасекі — почесне ім’я, під яким її знали в державі.</p></div></div><div class=\"cell\"><button aria-controls=\"c-n2\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Посол Бусбек<span class=\"when\">латиною</span></span><span class=\"say\">«Роксолана»</span></button><div class=\"note\" id=\"c-n2\"><p>Жінка з Роксоланії, тобто з Русі-України.</p></div></div><div class=\"cell\"><button aria-controls=\"c-n3\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Рогатин<span class=\"when\">1999</span></span><span class=\"say\">«Настя Лісовська»</span></button><div class=\"note\" id=\"c-n3\"><p>Ім’я з пізнього переказу. Тепер воно стоїть на пам’ятнику.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"c-after\"><p>Одного імені бракує: того, яким її кликали вдома.</p></div>\n</div>\n<p class=\"coda\">Яким ім’ям ви назвали б її, розповідаючи про неї друзям, і чому саме ним?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>Гюррем</q><span class=\"src-w\">Ісламська енциклопедія, стаття Джахіта Балтаджі</span><span class=\"src-id\">пояснення імені — там само</span></li><li><q>Убога й смиренна Хасекі Султан</q><span class=\"src-w\">Лист до Сигізмунда Другого Августа, за статтею Неджата Учтума</span><span class=\"src-id\">переклад із турецької</span></li><li><q>Роксолана</q><span class=\"src-w\">Галина Єрмоленко та Олександр Галенко, 2010</span><span class=\"src-id\">с. 272</span></li><li><q>Настя Лісовська</q><span class=\"src-w\">Напис на пам’ятнику в Рогатині</span><span class=\"src-id\">світлина 2008 року</span></li></ul></details>\n</section>"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "page": "hist/chornobyl-1986",
+  "checks": [
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "gpt-6-3-astra",
+        "claude-opus-5-6"
+      ],
+      "read": 558,
+      "of": 558,
+      "text": "04b6f46e",
+      "faults": [],
+      "statements": 124,
+      "named": {
+        "wrong": 3,
+        "stronger": 4,
+        "reference": 4,
+        "uncheckable": 9
+      },
+      "settled_in": "#14398"
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 19,
+      "of": 564,
+      "text": "c089bd02",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 564,
+      "text": "c089bd02",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 2,
+      "of": 564,
+      "text": "c089bd02",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 12,
+      "of": 564,
+      "text": "c089bd02",
+      "faults": []
+    },
+    {
+      "date": "2026-12-24",
+      "checker": "gemini-4-neon",
+      "wrote": [
+        "claude-opus-5-6"
+      ],
+      "read": 5,
+      "of": 564,
+      "text": "c089bd02",
+      "faults": []
+    }
+  ],
+  "sentences": {
+    "when": "7b035115",
+    "place": "a2e6e9dd d7e4cb7b",
+    "title": "7d8ecee4",
+    "period": "8ff6880f",
+    "cover": "9a1260d7 5cea8a57 66f9d2bf 3894a404 89f3f12e 9e2dff6a aa9975e4",
+    "nav": "1a28b8a8 b6ac9205 54db5a03 96951c44 55551a45 35818379",
+    "sections 1": "8607ed58 d78d02dd f69cc303 00dd849d 12f8e650 28916f33 b85ab6fe 5d38c6fc a96be493 a590ee51 d02ba315 8ff4aa8d 14897554 fe5f57a2 cc64244b ba7a0520",
+    "sections 2": "250dcef5 12cbc17c 1953a375 c4a993bd 6146fa62 c6a03b53 fb4958f0 532ea952 edc46bcb 6c78d8d6 3e6d8250 3799fd2b fb680f1c bc12a071 58fc190a 390fcddc 4a8cc63d e5654afb 1fc6ccf0 f815e696 fbb1816d 1d637983 f9708c88 f36f5287 39bf06fe b499a4a8 45daae9c b7587e6d 2d4084a3 194ece9e ab3fb435 b5b2295a 69aee854 d6fecfd5 aa1ee065 3cc8e538 72017d67 21fb8501 42938d59 fa920967 5144a8fa ff0e64da ed67cada f7a4029b 72307536",
+    "sections 3": "ab58b7da 46d0eadf eaae17d6 97bd8bb2 57f5f218 4ec12246 69d02c8f 0c1cd0e2 168c7d9b d93d29fc d752d8c3 25683b74 4d229cbb b7880937 8e0f5a16 c5aba881 dadd1da5 cef5cc63 1f199efc c8de0859 a7497368 a3bced8d bf418aa6 970da903 fcd9a299 02c319d6 06088e85 b7f73173 b2244994 08d7dec8 83ed99c3 ef62e4f6 e5fa659a f6897ee9 12fb8f97 0a1482b1 91ddca19 f88334c0 ae6659a9 25298aba 0c76ce10 9ac5c2d6 466aab41 3a8d3b9f 6c9a4ad8 adc172d4 b2490a64 96508ff6 f16f5e36 2bb8dc00 aeaa4c54",
+    "sections 4": "34cdd542 cfb0d060 0c2732bf b15db1e9 701d3d4e 9df6c8d5 51264cfe bc76a6be 90ce9507 e3b737a7 64e30902 b9afa87c d6285a00 b2520a0d 37eb98e1 3f992d66 2da35221 dae9d9e0 149237d0 3ea162e7 3a89ea21 e0407d88 78bbe90d 9b509374 cc947758 54ad2cd7 b0ed452f 2618c699 bb315716 bed42f2a 69068131 ef4bae96 67006e07 af9d05fd 097c6d32 60971806 21dd963a d2c80040 f6a8e52c 145705cd 27780d72 f9ae912d adfa8518 5cbab8be be37361e b5af4fe7 b9a2cac2 97105255 0205869d 1ef9f20d 1bc208b4",
+    "sections 5": "f8867c23 d4b91273 dc6ed8f7 55527cdc 0b708b67 ffc11925 97de024e ae855bd9 8f5cb9ff 8a6e6729 c5e3a830 1139f035 e331f609 7794a279 fd82e7e8 cee2ffe0 9feeefc9 3a33c892 1dbee3ea 3ace067c 46d22252 1f0ea2db d64e58ba 386589c4 b153b124 ed8b6698 aeda4b85",
+    "sections 6": "1285ef92 02716e15 2a75b377 a4106e26 377a9c38 f93a08fc 89986cc6 6b9f657d bda82977 8a1ce70e ab9473fa 14eef86e 9cee6f82 8f302878 2df7bc85 582c4796",
+    "sections 7": "b73776e4 82505b50 6460b2f0 062217a2 6109435b 15ef4057 130a57a0 4936b6de 22e5873c 2aa265a2 3e3d6015 cee93a58 bbdb6653 13cbd818 2d8e1b14 808a0634 35fb1fa7 025faf2d 1b3166ac 1e1d82c6 31a4eb65 549ca179 537a6684 ea211dbe 2be823d2 7bb466d7 20b33311 11f2f267 20e540c6 6167938a 5a91d00c b1d3e0d5 344c1028 1940112c e6741697 1cc0e7a5 d4e236a8 ff96f0e4 7f5c81b4 e14201c8 0d559b3e",
+    "sections 8": "85409853 251bd22c d82102b3 ba50da55 88f2db81 e54c5b8b 4b8fbb13 0027223f 41a9c24c e998c77a 383099f3 295beccd 50a6e9dd 7329437a 5ca7c6ab e7ffcd77 3394bb65 6bade6cb aafc4f06 ff994939 32792635 98619f32 683778be b8992a07 32d26433 ae95dd27 ec56c94b d56d46db 3e2ad28a 4f0a9343 f385384e c3ea735e 48538856",
+    "sections 9": "494f9ec1 9735a3e8 0bd1d4af 93c189ab 7e74ed15 48119a60 fd6983e1 08e3aa73 11606fc7 7b7a2b6f b5256528 da465705 4544889b 02487ef9 fe076205 71bd9c25 3f2099cb 274380be e7a61939 494a28c4 9ab8f3ca 7521dc27 6285715c 2b7e6bd3 8100e48c 3933c256 cacc58a8 c203ef44 a5e9d202 2b6187e1 e23dda0c fe77d430 0a6d5cd4 5a9500dd e97c52b8 d33e4533 97d88f97 3a2b83f9 f090bdfa 7171e7f6",
+    "sections 10": "b920d030 e66aff5a 260cdcd1 b9eb306b 2534b923 cdc6c0fd ad12d021 71f0d210 e646bb65 9cd19eb5 41e8849c 4532a340 02482da1 1ab8a979 5715630c bf98298b 94b5348c 235dd79c 7246ac64 7197b2e2 0dfcdd2a 84a95b3e 1e970bb7 06a3dad0",
+    "sections 11": "28783b26 25a499e0 4d04ca8c 2656104c ab35551d e395bd86 ec163896 c24a6358 51565efd f33b50ea 3e2440c3 286dcd4a ae74a045 d9bb1530 18724ef8 17b6a8a1 65f15bde 96ea5a6a 26982464 43c205c1 675e7ac6 a063efac 47042264 c8015481 2a979327 27aeccb9 61db6bbd a8c742a5 099946c0 94434b81 b73d5e80 c44dd1de cda916a7 9c00781c 059eb667 45e712f7 fcac8088 60be8a0a 6fd7cf55 ae33bf47 76a4cbf4 0628bf30 d4906b61 93c97b07 23269782 f61de970 879ef128",
+    "sections 12": "26ba82e6 5afa8aee 81e6c451 e46946db e1043e70 1df8da64 74c419b0 ce0a5709 64002d29 bdf09eb9 49364728 01a93adc 55e5671e 6a931e50 212dc9ca c4439666 db691e4d dc777709 973fb4f1 d8fd8ae8 4a8bacc3 cd707fb5 374fefa0 5d735365 6a985bcd 78d46fa8 26716d7d",
+    "sections 13": "a1f2754e e838a6df a99dc0eb fb19c3af bf179c28 1ae5b4e9 3f0ac52c 98c38ce9 7952fe9b 0e00cc03 28701258 6fa5d5aa 2c273eee a90eb41f 9373548e cfcd731f 8a21b7a1 7201f9ea b66e089d abadf83a 01f45f78",
+    "sections 14": "521be8a6 648349f1 feae4a2b b7f7f7cd e16b49ca 25dae4a7 eb751a68 62008d1d 08fd7dc4 c33eb8f0 a23b1bdf 26e490e2 72707842 c70a841a 801b2137 d73207a3 96d181e2 91980150",
+    "sections 15": "bb3570b9 602d2d73 431e700a e49bfcfd d03d883b ea627981",
+    "sections 16": "f80b9534 3d07efec 87d2d71d 98cfea10 1f1afdea b2d6fe42 53462b88 3e7b3e10 d39c0ef0 d40288cb 56daa084 0296c856 8c20284e 7a06065d 2b7036a1 622da0b9 8203b485 d9c0224b bf6a5a47",
+    "sections 17": "7b404f86 035247fe 09d8710c cdf4d0c5 0fabf69a b5e64bd3 396736b0 1dd34ba0 9722c4db d5b23b7b 417323cc 5bd0f202 43fd5625 83dbcc5c 2d8bf693 52cc3323 dad38100 86b55ca8 08a93f4b f13e36d1 581a2195 a24c16ad acf6a6c9 0b05cdcb 6d4e53cb 3484e2f6 ec7f6da2",
+    "sections 18": "1d280d25 f3c2dfbc 93e83e15 be49fe97 311db693 90bc2e45 db272f8d 72b6324d 65825f87 185cf1d6 cae3438c 0102e3dd 85f70cdf 021fc03e ac3eb877 19b6b699 57be9567",
+    "sections 19": "0badcd8a 8cea6d3d e71a5a32 9d294ef8 e3b11b60 98612c71 fab4ed57 7a1ea309 9005bd33 323f2bdd a98d405d 60c1e6c0 72c3fcf8 b2ee5279",
+    "whats_new": "2415ee42 bdf1883e 0f7132b0 bbd340f0 287a0631 2cfae3ba"
+  }
+}

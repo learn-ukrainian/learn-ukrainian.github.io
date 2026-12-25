@@ -18,23 +18,17 @@ from lu_machinery.api.monitor_context import MonitorContext
 from lu_machinery.api.product_contribution import ProductContribution, RouterMount
 
 from . import (
-    agent_router,
     artifacts_router,
     atlas_jobs_router,
     batch_progress,
     batch_router,
-    core_router,
     dashboard_router,
-    decisions_router,
-    governance_router,
     module_builds,
     orient,
-    reviewer_ghosts_router,
     route_contracts,
     site_router,
     sources_router,
     state_router,
-    wiki_router,
 )
 
 # The product pages and assets the Monitor serves, by URL path. Only these are
@@ -50,45 +44,23 @@ STATIC_FILES = (
 
 # Product modules whose import closure the startup preload warms.
 PRELOAD_MODULES = (
-    "scripts.project_api.state_build",
+    "scripts.project_api.state_coverage",
     "scripts.project_api.review_parsing",
-    "audit.config",
-    "audit.checks.activity_validation",
-    "yaml_activities",
-    "scripts.build.phase_constants",
     # Release modules the product routers import (machinery, not product code).
     "lu_machinery.research.research_quality",
-    "lu_machinery.research.research_markdown_utils",
 )
 
-OPTIONAL_PRELOAD_MODULES = (
-    "pymupdf",
-    # Not the deprecated `fitz` alias: its import calls pymupdf.message_warning,
-    # which writes to the stream captured when pymupdf was imported. A closed
-    # pytest capture stream then raises ValueError and aborts API startup.
-    "rag.poc_pair_page",
-    "rag.query",
-)
+OPTIONAL_PRELOAD_MODULES = ("rag.query",)
 
 # Same prefixes, tags and relative order as before the split.
 ROUTERS = (
-    RouterMount(agent_router.router, "/api/agent", ("agent",)),
     RouterMount(artifacts_router.router, "/api/artifacts", ("artifacts",)),
-    RouterMount(atlas_jobs_router.router, "/api/atlas-jobs", ("atlas-jobs",)),
-    RouterMount(batch_progress.router, "/api/comms"),
     RouterMount(dashboard_router.router, "/api/dashboard"),
-    RouterMount(decisions_router.router, "/api/decisions", ("decisions",)),
-    RouterMount(governance_router.router, "/api/state/governance", ("governance",)),
     RouterMount(sources_router.router, "/api/sources", ("sources",)),
-    # GH #1529 P3 — reviewer-ghost telemetry nested under /api/state so clients
-    # can discover it alongside the other state-query endpoints.
-    RouterMount(reviewer_ghosts_router.router, "/api/state/reviewer-ghosts", ("reviewer-ghosts",)),
     RouterMount(site_router.router, "/api/site", ("site",)),
     RouterMount(state_router.router, "/api/state"),
     RouterMount(module_builds.router),
-    RouterMount(wiki_router.router, "/api/wiki", ("wiki",)),
     RouterMount(batch_router.router),
-    RouterMount(core_router.router),
 )
 
 

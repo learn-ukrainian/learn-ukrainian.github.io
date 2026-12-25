@@ -8,6 +8,7 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { retired as retiredBiographies } from './src/data/bio/retired.mjs';
+import { retired as retiredHistory } from './src/data/history/retired.mjs';
 import remarkDirective from 'remark-directive';
 import remarkGfm from 'remark-gfm';
 import {
@@ -50,6 +51,7 @@ if (Object.hasOwn(hiddenTrackRedirects, '/folk')) {
 }
 const redirects = {
   ...Object.fromEntries(retiredBiographies.map((slug) => [`/bio/${slug}`, '/bio/'])),
+  ...Object.fromEntries(retiredHistory.map((slug) => [`/hist/${slug}`, '/hist/'])),
   ...Object.fromEntries(legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, '/readings/'])),
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',
@@ -92,12 +94,14 @@ const goatcounterAnalyticsIntegration = {
   // Site code is hardcoded (always active in the production build — no env var that
   // can silently be unset in CI), and the loader is self-hosted at /count.js
   // (public/count.js) to avoid a third-party CDN dependency.
+  // A browser that asks not to be tracked is not counted.
   name: 'goatcounter-analytics',
   hooks: {
     'astro:config:setup': ({ injectScript }) => {
       injectScript(
         'page',
-        "if (!document.querySelector('script[data-goatcounter]')) {" +
+        "if (navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl&&" +
+          "!document.querySelector('script[data-goatcounter]')) {" +
           "var s=document.createElement('script');" +
           "s.async=true;s.src='/count.js';" +
           "s.setAttribute('data-goatcounter','https://learn-ukrainian.goatcounter.com/count');" +

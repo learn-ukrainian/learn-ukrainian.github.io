@@ -12,7 +12,13 @@ from unittest.mock import patch
 import pytest
 from lu_machinery.fleet import ignored_task_output as output
 from lu_machinery.fleet import regenerable_output as patterns
-from lu_machinery.orchestration import merge_closeout, task_record_store, worktree_claims, worktree_git
+from lu_machinery.orchestration import (
+    dead_worker_state,
+    merge_closeout,
+    task_record_store,
+    worktree_claims,
+    worktree_git,
+)
 
 _closeout_REAL_RUN = subprocess.run
 
@@ -241,7 +247,10 @@ def _retention_save(tasks, record):
 
 
 @pytest.fixture
-def _retention_cohort(_retention_boundary_tree):
+def _retention_cohort(_retention_boundary_tree, monkeypatch):
+    # These synthetic records omit the PID namespace. The release cut runs in a private namespace,
+    # so treat that namespace as initial for this fixture and keep the real PID probe.
+    monkeypatch.setattr(dead_worker_state, "INITIAL_PID_NAMESPACE", dead_worker_state._pid_namespace())
     repo, tree, tasks, creator = _retention_boundary_tree
     head = _retention_git(tree, "rev-parse", "HEAD")
     creator.update(keep_worktree=True, worktree_branch="codex/boundary", pid=999999999)

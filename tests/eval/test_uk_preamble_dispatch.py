@@ -17,6 +17,7 @@ from lu_machinery.agent_runtime.adapters.agy import AgyAdapter
 from lu_machinery.agent_runtime.adapters.base import InvocationPlan
 from lu_machinery.dispatcher.cli import build_parser
 
+from scripts.audit.llm_reviewer_dispatch import catalog_claude_reviewer
 from scripts.eval.uk_preamble import dispatch as dispatch_module
 from scripts.eval.uk_preamble.__main__ import make_dispatcher
 from scripts.eval.uk_preamble.common import SEATS, ResultsDir, read_json, sha256_text
@@ -49,7 +50,13 @@ CALLER = "harness"
 # the live seat the catalog admits for the same dispatch: Sol 6.2, and Neon High. These eval
 # dispatches run read-only on the Ukrainian lane, which the dispatcher admits only for a seat with
 # a review role; Neon High is the only AGY selector holding one (Hydrogen is refused).
-_LIVE_SEAT_IDS = {"gpt-6.1-sol": "gpt-6.2-sol", "gemini-3.8-flash-high": "gemini-4-neon-high"}
+# Frozen eval seats dispatch as the live models the installed catalog admits; the Claude seat follows the
+# catalog's native Claude reviewer, whichever Claude model a release names (#14203).
+_LIVE_SEAT_IDS = {
+    "gpt-6.1-sol": "gpt-6.2-sol",
+    "gemini-3.8-flash-high": "gemini-4-neon-high",
+    "claude-opus-5-5": catalog_claude_reviewer(),
+}
 LIVE_SEATS = {
     key: replace(seat, seat_id=_LIVE_SEAT_IDS[key], model=_LIVE_SEAT_IDS[key]) if key in _LIVE_SEAT_IDS else seat
     for key, seat in SEATS.items()
@@ -557,9 +564,19 @@ def test_failed_terminal_v2_is_recorded_as_failed_not_not_run_and_retry_gets_fre
         task_scratch_disposition="absent",
         task_scratch_disposition_reason="no scratch created by this run",
     )
-    assert read_json(tasks_dir / f"{task.task_id}.json") == {**original, **settled}
+    # Settlement may also hand a failed item to its next owner; every other field must stay as it was.
+    ownership = {"owner", "deputy", "owner_handover"}
+
+    def without_ownership(record):
+        return {key: value for key, value in record.items() if key not in ownership}
+
+    assert without_ownership(read_json(tasks_dir / f"{task.task_id}.json")) == without_ownership(
+        {**original, **settled}
+    )
     assert raw_path(results, task.task_id).read_bytes() == original_raw
-    assert read_json(tasks_dir / "retry-seat-attempt-1.json") == {**previous, **settled}
+    assert without_ownership(read_json(tasks_dir / "retry-seat-attempt-1.json")) == without_ownership(
+        {**previous, **settled}
+    )
     assert executor.run([task]).skipped_accepted == 1
 
 

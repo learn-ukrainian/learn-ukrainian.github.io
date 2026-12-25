@@ -1,0 +1,1580 @@
+{
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T00:00:00Z",
+    "en_title": "Anna Yaroslavna",
+    "uk": "Під грамотою французького короля, виданою близько 1058 року, поруч стоять два хрестики. Чи не королева Анна, дочка Ярослава Мудрого, поставила один із них?",
+    "en": "Two small crosses stand side by side at the foot of a French king’s charter from about 1058. Was one of them drawn by Queen Anna, the daughter of Yaroslav the Wise?"
+  },
+  "person": 5,
+  "title": "Анна Ярославна",
+  "role": "Королева Франції",
+  "period": "XI століття",
+  "era": "madder",
+  "duration": "11 частин · ≈ 17 хв читання",
+  "opening": {
+    "file": "anna",
+    "width": 227,
+    "height": 361,
+    "alt": "Кам’яна постать королеви в короні. У неї довгі коси, на руці вона тримає маленьку церкву",
+    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">Статуя Анни в Санлісі, біля колишнього абатства святого Вінсента</a>",
+    "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">Статуя Анни в Санлісі</a> · P.poschadel, 2011, фрагмент · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a>"
+  },
+  "chapters": [
+    {
+      "number": "I",
+      "title": "Два хрестики",
+      "paragraphs": [
+        {
+          "n": 1,
+          "text": [
+            "По м’ясо для короля його люди ходили в села, що належали монастиреві Сен-Мор. ",
+            {
+              "word": 0,
+              "label": "Худобу"
+            },
+            " там забирали ",
+            {
+              "word": 1,
+              "label": "силоміць"
+            },
+            ". Аж ось 12 липня, мабуть, 1058 року в Мелені король Франції Генріх I видав ",
+            {
+              "word": 2,
+              "label": "грамоту"
+            },
+            ", де пояснив своїм кухарям, як відтепер діставати м’ясо. Нехай шукають за селом, у полі. Як знайдуть, нехай куплять."
+          ],
+          "evidence": "<strong>1. <a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «Quod si mei cocci carnem accipere voluerint in campis, si invenerint, accipiant et emant»."
+        },
+        {
+          "n": 2,
+          "text": [
+            "Дав король цю грамоту за згодою дружини Анни й синів Філіппа, Роберта та Гуго. Під грамотою поруч стоять два ",
+            {
+              "word": 3,
+              "label": "хрестики"
+            },
+            ". Один рівний, а на другому знати, як непевно йшла рука."
+          ],
+          "evidence": "<strong>2. <a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 424</a>.</strong> «is much less polished and appears hesitant and unsteady»."
+        },
+        {
+          "n": 3,
+          "text": [
+            "Історикиня Емілі Джоан Ворд уявляє, як королева ставить рівний хрестик, а малий Філіпп пробує й собі вивести такий самий. Довести, що син наслідував матір, не можна, і Ворд так і каже. Та хоч би хто поставив ті хрестики, про згоду матері й синів ми знаємо й без них. У тексті названо і Анну, і всіх трьох хлопців."
+          ],
+          "evidence": "<strong>3. <a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 424</a>.</strong> «is much less polished and appears hesitant and unsteady»."
+        },
+        {
+          "n": 4,
+          "text": [
+            "Ця королева приїхала до Франції з Київської Русі. Батько її, київський князь Ярослав Мудрий, за словами літописця, часто читав і вдень, і вночі. З ",
+            {
+              "word": 4,
+              "label": "літопису"
+            },
+            " можна довідатися про нього, про його дружину, про синів. Про дочку Анну там немає й слова. Її ім’я зберегли тільки західні джерела. Тому далі ми розгортатимемо грамоти, листи й ",
+            {
+              "word": 5,
+              "label": "хроніки"
+            },
+            " і щоразу казатимемо, хто саме говорить."
+          ],
+          "evidence": "<strong>4. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1037 рік</a>.</strong> «І до книг він мав нахил, читаючи [їх] часто вдень і вночі.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «З упевненістю можна назвати імена шістьох синів (Володимира, Ізяслава, Святослава, Всеволода, Вячеслава та Ігоря) та трьох дочок (Єлизавети, Анастасії та Анни).» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1043 рік</a>.</strong> «І знялась буря велика, і розбила кораблі русі.» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1050 рік</a>.</strong> «Преставилася жона Ярославова, княгиня [Ірина, у Новгороді місяця] лютого в десятий [день].»"
+        }
+      ]
+    },
+    {
+      "number": "II",
+      "title": "Чия родина в Софії",
+      "paragraphs": [
+        {
+          "n": 5,
+          "text": [
+            "Під 1037 роком у «Літописі руському» читаємо про Київ, який будував Ярослав. «Заложив Ярослав ",
+            {
+              "word": 6,
+              "label": "город"
+            },
+            " — великий Київ, а в города сього ворота є Золоті». У тій самій розповіді є й церква святої Софії. А ще Ярослав зібрав багатьох ",
+            {
+              "word": 7,
+              "label": "писців"
+            },
+            ", і вони перекладали з грецької на слов’янську й переписували книжки."
+          ],
+          "evidence": "<strong>5. † <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1037 рік</a>.</strong> «Заложив Ярослав город — великий Київ, а в города сього ворота є Золоті.» <strong>† <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1037 рік</a>.</strong> «І зібрав він писців многих, і перекладали вони з гречизни на слов’янську мову і письмо [святеє], і списали багато книг.»"
+        },
+        {
+          "n": 6,
+          "text": [
+            "Аннину матір на Русі знали як Ірину. Дочка шведського короля Олафа, вона звалася Інгігердою й вийшла за Ярослава 1018 або 1019 року. Скільки в них було дітей, точно не відомо. Історик Євген Луняк називає шістьох синів і трьох дочок, а «Енциклопедія України» пише про сімох синів."
+          ],
+          "evidence": "<strong>6. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «В 1018/1019, точний рік встановити важко, Ярослав Мудрий одружився з дочкою шведського короля Олафа Шетконунга». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Інгігерда була охрещена під символічним ім’ям Ірина». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «З упевненістю можна назвати імена шістьох синів (Володимира, Ізяслава, Святослава, Всеволода, Вячеслава та Ігоря) та трьох дочок (Єлизавети, Анастасії та Анни).» Про сімох синів — <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CY%5CA%5CYaroslavtheWise.htm\">«Енциклопедія України»</a>."
+        },
+        {
+          "n": 7,
+          "text": [
+            "Дочок звали Єлизавета, Анастасія й Анна. Єлизавету Ярослав віддав за Гаральда Норвезького. Якщо вірити ",
+            {
+              "word": 8,
+              "label": "сазі"
+            },
+            ", спершу Гаральд мусив на вимогу її батька піти у світ і здобути собі славу. Анастасія, за «Енциклопедією України», вийшла за угорського короля Андрія. Михайло Грушевський обережніший. У джерелі, нагадує він, ідеться про дочку руського князя без імені."
+          ],
+          "evidence": "<strong>7. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «З упевненістю можна назвати імена шістьох синів (Володимира, Ізяслава, Святослава, Всеволода, Вячеслава та Ігоря) та трьох дочок (Єлизавети, Анастасії та Анни).» <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Гаральд пустив ся в сьвіт, добувати слави, і потім дїйсно Ярослав видав за нього доньку». <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Андрій теж оженив ся з донькою „руського князя”, близше невідомого». Ім’я Анастасія подає <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CY%5CA%5CYaroslavtheWise.htm\">«Енциклопедія України»</a>."
+        },
+        {
+          "n": 8,
+          "text": [
+            "А коли народилася Анна, певних свідчень немає. Ворд називає приблизно 1024 рік, Луняк — 1030-й, Микола Котляр — 1032-й. Місцем народження «Енциклопедія України» вважає Київ, а Луняк допускає й Новгород."
+          ],
+          "evidence": "<strong>8. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Скоріше за все, Анна народилася близько 1030 р.» <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «b 1024/25 or 1032 in Kyiv, d after 1075». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>.</strong> «Не виключено, що саме там і могла з’явитися на світ його дочка Анна.» Близько 1024 року пише <a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд</a>, близько 1032-го — Котляр у <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">ЕІУ</a>."
+        },
+        {
+          "n": 9,
+          "text": [
+            "У Києві, в Софійському соборі, збереглася ",
+            {
+              "word": 9,
+              "label": "фреска"
+            },
+            " з постатями жінок. За давнім тлумаченням, якого тримається й «Енциклопедія України», це Ірина з дочками. Одна з них мала б бути Анною."
+          ],
+          "evidence": "<strong>9. <a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «A medieval fresco depicting her and her mother and two sisters is preserved in Kyiv’s Saint Sophia Cathedral»."
+        },
+        {
+          "n": 10,
+          "text": [
+            "Щоб упізнати цих людей, доведеться спершу з’ясувати, хто почав будувати собор. Літопис віддає цю честь Ярославові. Дослідниця Софії Надія Нікітенко звертає увагу на написи на стінах із двома датами, 1018 і 1019 роками. Дітей Ярослава й Інгігерди, за її словами, тоді ще не було на світі."
+          ],
+          "evidence": "<strong>10. † <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1037 рік</a>.</strong> «Заложив він також церкву святої Софії…» <strong><a href=\"https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939\">Нікітенко, с. 120</a>.</strong> «доведено, що справжнім ктитором собору є київський князь Володимир Великий». <strong><a href=\"https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939\">Нікітенко, с. 137</a>.</strong> «Всі інші персонажі портрета належать до родини Володимира і Анни». <strong><a href=\"https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939\">Нікітенко, с. 125</a>.</strong> «дуже ранні софійські графіті. Найдавніші з них містять дати 1018 та 1019 рр., коли діти Ярослава ще навіть не народилися»."
+        },
+        {
+          "n": 11,
+          "text": [
+            "На думку Нікітенко, собор почав будувати ще Володимир Великий, а Ярослав тільки довершив справу. І Анна в цій родині теж є, але інша — візантійська царівна, дружина Володимира. Погоджуються з дослідницею не всі. Так, стоячи перед тією самою фрескою, можна шукати очима дочку одного князя або дружину другого."
+          ],
+          "evidence": "<strong>11. <a href=\"https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939\">Нікітенко, с. 120</a>.</strong> «доведено, що справжнім ктитором собору є київський князь Володимир Великий». <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «A medieval fresco depicting her and her mother and two sisters is preserved in Kyiv’s Saint Sophia Cathedral». <strong><a href=\"https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939\">Нікітенко, с. 137</a>.</strong> «Всі інші персонажі портрета належать до родини Володимира і Анни». <strong><a href=\"https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939\">Нікітенко, с. 125</a>.</strong> «дуже ранні софійські графіті. Найдавніші з них містять дати 1018 та 1019 рр., коли діти Ярослава ще навіть не народилися»."
+        }
+      ]
+    },
+    {
+      "number": "III",
+      "title": "Про що мав розпитати єпископ",
+      "paragraphs": [
+        {
+          "n": 12,
+          "text": [
+            "1043 року Аннин брат Володимир повів човни на Візантію. Літописець розповідає, що знялася буря й розбила кораблі. Того самого року, за хронікою Ламберта, верталися додому засмучені ",
+            {
+              "word": 10,
+              "label": "посли"
+            },
+            " «руського короля»."
+          ],
+          "evidence": "<strong>12. † <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1043 рік</a>.</strong> «І знялась буря велика, і розбила кораблі русі.» <strong>† <a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «і вони з жалем (tristes) мусїли вертати, обдаровані замість принесених дарунків»."
+        },
+        {
+          "n": 13,
+          "text": [
+            "Вони пропонували німецькому королеві Генріхові III одружитися з дочкою їхнього володаря. Привезли дарунки, а назад повезли інші дарунки й відмову. Котру з дочок ",
+            {
+              "word": 11,
+              "label": "сватали"
+            },
+            ", Ламберт не сказав. Чи була то Анна, не знає ніхто."
+          ],
+          "evidence": "<strong>13. † <a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «і вони з жалем (tristes) мусїли вертати, обдаровані замість принесених дарунків». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Significance/Questions.html\">Луняк, «Перелік дискусійних питань»</a>.</strong> «Чи пропонував Ярослав Мудрий руку Анни німецькому імператору Генріху ІІІ?»"
+        },
+        {
+          "n": 14,
+          "text": [
+            "А у Франції невдовзі став шукати ",
+            {
+              "word": 12,
+              "label": "наречену"
+            },
+            " інший Генріх — Генріх I. Власні його землі лежали довкола Парижа й були невеликі. У його житті вже були дві Матильди."
+          ],
+          "evidence": "<strong>14. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «Відповідно в 1049 р. йому був 41 рік, а в 1051 р. – 43.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «Фактично, королівський домен за Генріха І представляв собою невеличку околицю навколо Парижа.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «В 1033 р. Генріх І заручився з 6-річною Магольдою (Матильдою), дочкою німецького імператора Конрада ІІ.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «В 1034 р. Генріх І одружився з Матильдою Фризькою»."
+        },
+        {
+          "n": 15,
+          "text": [
+            "З першою, дочкою імператора Конрада II, Генріх ",
+            {
+              "word": 13,
+              "label": "заручився"
+            },
+            ", коли їй було шість років. Ще дитиною вона померла. З другою, Матильдою Фризькою, він одружився. Вона померла 1044 року, не залишивши сина."
+          ],
+          "evidence": "<strong>15. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «В 1033 р. Генріх І заручився з 6-річною Магольдою (Матильдою), дочкою німецького імператора Конрада ІІ.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «В 1034 р. Генріх І одружився з Матильдою Фризькою»."
+        },
+        {
+          "n": 16,
+          "text": [
+            "Церква забороняла шлюби навіть із далекою ріднею, аж до сьомого ",
+            {
+              "word": 14,
+              "label": "коліна"
+            },
+            ". На думку історика Дмитра Вортмана, у далекій Русі Генріх шукав наречену з роду, з яким його династія, Капетинги, ще не поріднилася. «Енциклопедія України» вбачає тут і надію на Ярославову допомогу проти Священної Римської імперії, а Вортман дивиться на такий здогад скептично. Грушевський вважав, що особливого пояснення й не треба, бо Русь і без того була тісно пов’язана із Заходом."
+          ],
+          "evidence": "<strong>16. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «Церква забороняє одруження родичів аж до сьомого коліна.» <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «спонукала потреба знайти наречену з династії володарів, з якими Капетинги ще не мали родинних зв’язків». <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «arranged to marry Anna to secure Yaroslav’s support against the Holy Roman Empire». <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Русь тодї стояла в таких тїсних зносинах з заходом, що можна обійти ся без такого специяльного пояснення». Вортман пише, що думка про спілку проти імперії «викликає скепсис» (<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">ЕІУ</a>)."
+        },
+        {
+          "n": 17,
+          "text": [
+            {
+              "word": 15,
+              "label": "Чернець"
+            },
+            " Кларій із Санса пише, що по Анну поїхали Готьє, ",
+            {
+              "word": 16,
+              "label": "єпископ"
+            },
+            " міста Мо, Гослен із Шоні та інші посли. Назад Ярослав відпустив їх із дочкою й багатьма дарами. Що саме везли з Русі, Кларій не перелічив."
+          ],
+          "evidence": "<strong>17. † <a href=\"https://archive.org/details/recueildesactedd00fran/page/n29/mode/1up\">Пру, с. XVIII, прим. 2</a>.</strong> «Tempore illo misit rex Hainricus Walterium, Meldensem episcopum, et Wascelinum de Chalinaco, cum aliis». <strong>† <a href=\"https://archive.org/details/recueildesactedd00fran/page/n29/mode/1up\">Пру, с. XVIII, прим. 2</a>.</strong> «Quos ille cum pluribus donis et cum filia remisit in Francia.»"
+        },
+        {
+          "n": 18,
+          "text": [
+            "У Реймсі, на берегах ",
+            {
+              "word": 17,
+              "label": "Псалтиря"
+            },
+            ", вціліла ще одна розповідь про ",
+            {
+              "word": 18,
+              "label": "посольство"
+            },
+            ". Французький король посилав по Анну єпископа Роже із Шалона. У нотатці стоїть 1049 рік, а Русь зветься Рабастією."
+          ],
+          "evidence": "<strong>18. † <a href=\"https://archive.org/details/recueildesactedd00fran/page/n28/mode/1up\">Пру, с. XVII, прим. 1</a>.</strong> «misit in Rabastiam Catalaunensem episcopum R., pro filia regis illius terre, Anna nomine»."
+        },
+        {
+          "n": 19,
+          "text": [
+            "Реймський настоятель Одальрик попросив єпископа довідатися, чи в тих краях лежить Херсонес, де, за переказом, спочиває святий Климент. І чи правда, що в день святого там розступається море? Єпископ про прохання не забув. Відповідь він почув від самого володаря тієї землі, якого запис зве Оресклавом. Так у Реймсі записали ім’я Ярослава."
+          ],
+          "evidence": "<strong>19. † <a href=\"https://archive.org/details/recueildesactedd00fran/page/n28/mode/1up\">Пру, с. XVII, прим. 1</a>.</strong> «utrum in illis partibus Cersona esset, ubi sanctus Clemens requiescere legitur». <strong>† <a href=\"https://archive.org/details/recueildesactedd00fran/page/n28/mode/1up\">Пру, с. XVII, прим. 1</a>.</strong> «nam a rege illius terre, scilicet Oresclavo, hoc didicit». Херсонес стояв там, де тепер Севастополь (<a href=\"https://history.org.ua/?termin=khersones_tavrijskyj\">ЕІУ</a>)."
+        },
+        {
+          "n": 20,
+          "text": [
+            "Куди ж подівся Роже в Кларія і чому в Псалтирі немає Готьє з Госленом? Французький історик Фредерік Сене вважав, що по Анну їздили двічі. Моріс Пру, який видав грамоти її сина, допускав одну поїздку. Тому, хто занотовував історію про море, досить було назвати єпископа, якого просили про море розпитати."
+          ],
+          "evidence": "<strong>20. † <a href=\"https://archive.org/details/recueildesactedd00fran/page/n29/mode/1up\">Пру, с. XVIII, прим. 2</a>.</strong> «Tempore illo misit rex Hainricus Walterium, Meldensem episcopum, et Wascelinum de Chalinaco, cum aliis». <strong>† <a href=\"https://archive.org/details/recueildesactedd00fran/page/n28/mode/1up\">Пру, с. XVII, прим. 1</a>.</strong> «misit in Rabastiam Catalaunensem episcopum R., pro filia regis illius terre, Anna nomine». <strong>† <a href=\"https://archive.org/details/recueildesactedd00fran/page/n28/mode/1up\">Пру, с. XVII, прим. 1</a>.</strong> «utrum in illis partibus Cersona esset, ubi sanctus Clemens requiescere legitur». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n29/mode/1up\">Пру, с. XVIII</a>.</strong> «Au cas où l’évêque Roger aurait eu des compagnons de route, l’annotateur n’avait aucune raison de les mentionner.» Думку Сене переказує Пру на тій самій сторінці, у примітці 3."
+        }
+      ]
+    },
+    {
+      "number": "IV",
+      "title": "Десятий рік Філіппа",
+      "paragraphs": [
+        {
+          "n": 21,
+          "text": [
+            "«Сподіваюсь, ви і є король Франції» — так, за легендою, сказала Анна незнайомцеві, вийшовши з карети. Луняк застерігає, що ця зустріч прийшла до нас із художніх книжок. Скільки років було Генріхові на весіллі, можна сказати хоч приблизно, від сорока одного до сорока трьох. А от який вигляд мала Анна?"
+          ],
+          "evidence": "<strong>21. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «Відповідно в 1049 р. йому був 41 рік, а в 1051 р. – 43.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>.</strong> «Згідно з красивою легендою, поширеною в художній літературі». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historians.html\">Мезере в перекладі Луняка</a>.</strong> «Чутки йому принесли звістки про чарівність однієї достойної Принцеси, яка заволоділа серцем великого Монарха.»"
+        },
+        {
+          "n": 22,
+          "text": [
+            "У Вандомських ",
+            {
+              "word": 19,
+              "label": "анналах"
+            },
+            " записано, що король узяв собі за дружину жінку «скіфську й руду». Останнє слово в латинському записі — «rufam». Луняк припускає, що писар міг помилитися на одну літеру, а мало бути «rusam». Це слово теж означає «руду», але літописець міг мати на увазі й походження з Русі. Тоді навіть кольору її волосся ми не знаємо."
+          ],
+          "evidence": "<strong>22. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняк, документи</a>.</strong> «Heinricus rex Francorum uxorem duxit Scythicam et rufam.»"
+        },
+        {
+          "n": 23,
+          "text": [
+            "Про весілля згадано мимохідь у «Житії Літберта». Самого Літберта мали висвятити на єпископа Камбре. Довідавшись про це, Генріх попросив на тих самих зборах ",
+            {
+              "word": 20,
+              "label": "благословити"
+            },
+            " свою наречену й ",
+            {
+              "word": 21,
+              "label": "освятити"
+            },
+            " її на королеву. Отже, Анна стала королевою не лише через шлюб, а й через церковний обряд."
+          ],
+          "evidence": "<strong>23. † <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняк, документи</a>.</strong> «Petit, ut sponsa, quae sibi parabatur, in eodem conventu benediceretur regalique consecratione pariter insigniretur.»"
+        },
+        {
+          "n": 24,
+          "text": [
+            "Найчастіше днем їхнього весілля в Реймсі називають 19 травня 1051 року. Рік обґрунтував Моріс Пру, а день підказало йому свято, бо того року на 19 травня припадала ",
+            {
+              "word": 22,
+              "label": "П’ятдесятниця"
+            },
+            ". Грушевський писав про 1049 або 1050 рік, а Луняк обстоює 14 травня 1049 року."
+          ],
+          "evidence": "<strong>24. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n33/mode/1up\">Пру, с. XXII</a>.</strong> «on croira volontiers que cette cérémonie eut lieu à la Pentecôte, le 19 mai». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Wedding.html\">Луняк, «Датування шлюбу»</a>.</strong> «Отже, вірогідніше за все, шлюб між Анною та Генріхом І відбувся 14 травня 1049 р.» <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «шлюб з нею став ся 1049 чи 1050 р.»"
+        },
+        {
+          "n": 25,
+          "text": [
+            "Звідки взялася різниця у два роки? З грамоти, виданої аж 1059 року. Єпископ Елінан пише в ній, що Філіппові, Анниному ",
+            {
+              "word": 23,
+              "label": "первісткові"
+            },
+            ", іде десятий рік. За таким рахунком, якого тримається Луняк, хлопчик міг народитися 1050 року, ще до тієї весни, на яку припадає весілля за Пру. Пру свідчення Елінана відкинув і відніс народження Філіппа до 1052 року."
+          ],
+          "evidence": "<strong>25. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n33/mode/1up\">Пру, с. XXII</a>.</strong> «on croira volontiers que cette cérémonie eut lieu à la Pentecôte, le 19 mai». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Wedding.html\">Луняк, «Датування шлюбу»</a>.</strong> «Отже, вірогідніше за все, шлюб між Анною та Генріхом І відбувся 14 травня 1049 р.» <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n34/mode/1up\">Пру, с. XXIII</a>.</strong> «Il nous faut rejeter le témoignage de la charte d’Élinand qui en 1059 donne dix ans à Philippe Ier.» <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n34/mode/1up\">Пру, с. XXIII</a>.</strong> «il était né en 1052, et avant le 23 mai». Рахуємо так: якщо 1059 року хлопчикові йшов десятий рік, він народився не пізніше 1050-го."
+        },
+        {
+          "n": 26,
+          "text": [
+            "Від дати весілля залежить і те, чи була тоді ще жива Аннина мати. Ірина померла 10 лютого. Літопис розповідає про це під 1050 роком, а на берегах українського видання стоїть 1051-й. За датою Луняка мати того дня ще жила. Якщо ж правильні обидві дати 1051 року, то від її смерті до весілля дочки минуло трохи більш як три місяці. Коли й де Анна довідалася, що матері вже немає, ми не знаємо."
+          ],
+          "evidence": "<strong>26. † <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, 1050 рік</a>.</strong> «Преставилася жона Ярославова, княгиня [Ірина, у Новгороді місяця] лютого в десятий [день].» <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n33/mode/1up\">Пру, с. XXII</a>.</strong> «on croira volontiers que cette cérémonie eut lieu à la Pentecôte, le 19 mai». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Wedding.html\">Луняк, «Датування шлюбу»</a>.</strong> «Отже, вірогідніше за все, шлюб між Анною та Генріхом І відбувся 14 травня 1049 р.» Рік 1051 стоїть на берегах видання Махновця. Про три місяці — наш підрахунок за двома датами."
+        }
+      ]
+    },
+    {
+      "number": "V",
+      "title": "Великі літери",
+      "paragraphs": [
+        {
+          "n": 27,
+          "text": [
+            "Первістка назвали Філіппом. Грецьке ім’я тоді рідко траплялося у Франції. «Енциклопедія України» припускає, що воно пішло від святого Филипа, якого пов’язували зі Скіфією. А «скіфською» у Вандомських анналах зветься й сама королева, тож ім’я, можливо, підказала вона. Другого хлопчика звали Робертом, третього — Гуго. Роберт помер малим, а Гуго згодом став ",
+            {
+              "word": 24,
+              "label": "графом"
+            },
+            " Вермандуа."
+          ],
+          "evidence": "<strong>27. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняк, документи</a>.</strong> «Heinricus rex Francorum uxorem duxit Scythicam et rufam.» <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «was likely inspired by Saint Philip who converted Scythia». <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/1/mode/1up\">Фліш, с. 1</a>.</strong> «Robert, qui mourut en bas âge, et Hugues, qui devint plus tard comte de Vermandois»."
+        },
+        {
+          "n": 28,
+          "text": [
+            "За хронікою Вільгельма Жюм’єзького, була в Генріха ще й дочка. Фліш переказує це обережно, бо хроніст назвав дружину короля Матильдою. Дочку звичайно називають Еммою. А дослідниця Таля Заяць, як переказує Ворд, припускає, що Емма могла бути дочкою Матильди Фризької."
+          ],
+          "evidence": "<strong>28. <a href=\"https://archive.org/details/lergnedephilip00flic/page/2/mode/1up\">Фліш, с. 2</a>.</strong> «Selon Guillaume de Jumièges, Anne aurait également donné le jour à une fille.» Прим. 1: «On ne peut attacher un grand crédit à ce témoignage». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 423, прим. 109</a>.</strong> «Zajac suggests Emma may in fact be the daughter of Henry I’s previous wife, Matilda of Frisia»."
+        },
+        {
+          "n": 29,
+          "text": [
+            "Від часів їхнього шлюбу збереглося тридцять шість документів Генріха, і в семи з них Ворд знайшла згадку про королеву. Одну ми вже читали — ту, де йшлося про королівських кухарів. А коли до королівського суду надійшла скарга у справі монастиря Сен-Тьєррі поблизу Реймса, Анна сиділа в суді поруч із чоловіком."
+          ],
+          "evidence": "<strong>29. <a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «Quod si mei cocci carnem accipere voluerint in campis, si invenerint, accipiant et emant». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 424</a>.</strong> «still features in seven of the thirty-six documents surviving from her husband’s reign after their wedding». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 424</a>.</strong> «sitting in curia regis with Henry to preside over a judicial appeal concerning the abbey of Saint-Thierry near Reims»."
+        },
+        {
+          "n": 30,
+          "text": [
+            "На П’ятдесятницю, 23 травня 1059 року, у Реймсі зібралися на ",
+            {
+              "word": 25,
+              "label": "коронацію"
+            },
+            ". ",
+            {
+              "word": 26,
+              "label": "Архієпископ"
+            },
+            " Жерве коронував Філіппа. За рахунком Пру, хлопчикові було сім років, а батько його ще був живий."
+          ],
+          "evidence": "<strong>30. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n34/mode/1up\">Пру, с. XXIII</a>.</strong> «il était né en 1052, et avant le 23 mai». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n34/mode/1up\">Пру, с. XXIII</a>.</strong> «Il fut sacré à Reims, du vivant de son père, le jour de la Pentecôte 1059, c’est-à-dire le 23 mai, par l’archevêque de Reims, Gervais.» За рахунком Луняка хлопчик був би старший, див. абзац 25."
+        },
+        {
+          "n": 31,
+          "text": [
+            "Чи була мати на коронації сина? Жерве перелічив чоловіків, які там були, а про королеву промовчав. Якби ми мали тільки його розповідь, то мусили б на цьому й спинитися."
+          ],
+          "evidence": "<strong>31. <a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 402</a>.</strong> «the 1059 diploma alone corroborates her presence in Reims for Philip’s coronation»."
+        },
+        {
+          "n": 32,
+          "text": [
+            "Але збереглася грамота для монастиря в Турню. Там, де йдеться про спасіння матері й сина, ",
+            {
+              "word": 27,
+              "label": "писар"
+            },
+            " поставив їхні імена поруч і обидва вивів великими літерами — ANNE і PHILIPPI. З усіх відомих Ворд документів лише цей один засвідчує, що того дня Анна була в Реймсі."
+          ],
+          "evidence": "<strong>32. <a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 402</a>.</strong> «the 1059 diploma alone corroborates her presence in Reims for Philip’s coronation». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 401</a>.</strong> «Anne and Philip’s names, entirely in majuscule, come together in the pro salute clause.»"
+        },
+        {
+          "n": 33,
+          "text": [
+            "У жовтні того ж року папа Миколай II написав Анні листа. Він хвалив її за щедрість до ",
+            {
+              "word": 28,
+              "label": "нужденних"
+            },
+            " і за те, що вона вживає своєї влади, аби боронити ",
+            {
+              "word": 29,
+              "label": "скривджених"
+            },
+            ". Чув він, мовляв, що в жіночих грудях живе чоловіча сила ",
+            {
+              "word": 30,
+              "label": "чеснот"
+            },
+            ". Так у папських листах було заведено хвалити, тож це ще не портрет Анни."
+          ],
+          "evidence": "<strong>33. <a href=\"https://epistolae.ctl.columbia.edu/letter/1190.html\">Epistolae, лист 1190</a>.</strong> «pro violenter oppressis vim districtionis exerere». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/1190.html\">Epistolae, лист 1190</a>.</strong> «in femineo pectore virile vivere virtutum robur audimus»."
+        },
+        {
+          "n": 34,
+          "text": [
+            "За приклад їй папа поставив царицю Савську, яка їхала до Соломона почути його мудрість, а не побачити багатства. У популярних книжках із цього листа часом наводять звертання «чарівна дівчино». Насправді, пояснює Луняк, у латині стоїть «дочка», як і годиться папі звертатися до християнки."
+          ],
+          "evidence": "<strong>34. <a href=\"https://epistolae.ctl.columbia.edu/letter/1190.html\">Epistolae, лист 1190</a>.</strong> «Regina quippe Saba venit non videre divitias, sed audire sapientiam Salomonis.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Virgin.html\">Луняк, «Як матір чотирьох дітей стала „дівою“»</a>.</strong> «Це звернення є цілком логічним з вуст архіпастиря до християнки.»"
+        }
+      ]
+    },
+    {
+      "number": "VI",
+      "title": "Разом із матір’ю",
+      "paragraphs": [
+        {
+          "n": 35,
+          "text": [
+            "4 серпня 1060 року Генріх помер. За розповіддю Кларія, сталося це у Вітрі, а поховали короля в Сен-Дені. Анна овдовіла, і на ",
+            {
+              "word": 31,
+              "label": "престолі"
+            },
+            " залишився хлопчик. За Пру, йому було вісім років, за обчисленням Луняка — близько десяти, а один автор початку XII століття написав, що сім."
+          ],
+          "evidence": "<strong>35. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n34/mode/1up\">Пру, с. XXIII</a>.</strong> «il était né en 1052, et avant le 23 mai». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n37/mode/1up\">Пру, с. XXVI</a>.</strong> «l’on est autorisé à conclure qu’Henri Ier mourut le 4 août». <strong>† <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняк, документи</a>.</strong> «Mortuo autem Hainrico rege apud Victriacum castrum, in Bieria, et sepulto in basilica Sancti-Dionsii». Про сім років писав Рауль Тортер (<a href=\"https://archive.org/details/recueildesactedd00fran/page/n26/mode/1up\">Пру, с. XV</a>)."
+        },
+        {
+          "n": 36,
+          "text": [
+            {
+              "word": 32,
+              "label": "Опікуном"
+            },
+            " малого короля став граф Балдуїн Фландрський, чоловік Генріхової сестри. Обидві його справи Кларій умістив в одному реченні. Граф виховував Філіппа й правив Францією."
+          ],
+          "evidence": "<strong>36. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Кларій у Луняка</a>.</strong> «Balduinus vero, comes Flandrensis, regem parvulum, Philippum, aluit, et Franciam gubernavit.» Що Балдуїн був чоловіком Генріхової сестри, пише <a href=\"https://archive.org/details/recueildesactedd00fran/page/n39/mode/1up\">Пру, с. XXVIII</a>."
+        },
+        {
+          "n": 37,
+          "text": [
+            "А ось що сказано про той самий час у грамоті Філіппа 1061 року. За цією грамотою, Філіпп, іще зовсім малий, прийняв королівство «разом із матір’ю». Те саме записав і чернець Бертольд із Райхенау."
+          ],
+          "evidence": "<strong>37. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, с. XXXII, примітка; грамота XIII, с. 40</a>.</strong> «dum ego Philippus, filius ejus, admodum parvulus, regnum una cum matre suscepissem». Про Бертольда згадує Пру на тій самій сторінці, у примітці."
+        },
+        {
+          "n": 38,
+          "text": [
+            "Чи можна назвати те, що робила Анна за малолітства сина, ",
+            {
+              "word": 33,
+              "label": "регентством"
+            },
+            "? Наталія Полонська-Василенко й «Енциклопедія України» пишуть про регентство або спільне правління. Луняк нагадує, що аж до своєї смерті 1067 року найбільшу владу в королівстві мав Балдуїн."
+          ],
+          "evidence": "<strong>38. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Queen.html\">Луняк, «Анна Руська – королева Франції»</a>.</strong> «До своєї смерті у 1067 р. головним фактичним правителем королівства був саме граф Балдуїн.» <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «Anna (Anne) ruled France as co-regent while Philip was a child.» Про регентство пише й <a href=\"https://spadok.org.ua/books/natalia-polonska-istoriya-tom1.pdf#page=132\">Полонська-Василенко, с. 129</a>."
+        },
+        {
+          "n": 39,
+          "text": [
+            "Розійшлися й французькі історики. Огюстен Фліш вважав, що Анна почасти поділяла опіку над хлопцем із графом. За Пру, опіки вона не мала, а в управлінні королівством брала участь. Нового титулу, пояснює він, для цього не треба було. Досить, що вона королева."
+          ],
+          "evidence": "<strong>39. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n145/mode/1up\">Пру, с. CXXXIV</a>.</strong> «Elle n’avait pas la tutelle, mais elle prit part au gouvernement.» <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/17/mode/1up\">Фліш, с. 17</a>.</strong> «associée dans une certaine mesure à Baudoin pour la tutelle». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, с. XXXII</a>.</strong> «Pour exercer le pouvoir souverain, Anne n’avait besoin d’aucun titre nouveau. Il suffisait qu’elle fût reine.»"
+        }
+      ]
+    },
+    {
+      "number": "VII",
+      "title": "Лист Жерве",
+      "paragraphs": [
+        {
+          "n": 40,
+          "text": [
+            "Невдовзі той самий Жерве, що коронував Філіппа в Реймсі, написав папі Олександрові II. Королева вийшла заміж за графа Рауля. Королівство, за словами архієпископа, стривожене, а сам король дуже сумує."
+          ],
+          "evidence": "<strong>40. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n34/mode/1up\">Пру, с. XXIII</a>.</strong> «Il fut sacré à Reims, du vivant de son père, le jour de la Pentecôte 1059, c’est-à-dire le 23 mai, par l’archevêque de Reims, Gervais.» <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 4</a>.</strong> «Regina enim nostra comiti Radulpho nupsit, quod factum rex noster quam maxime dolet. At custodes ipsius non aeque graviter ferunt.» Про опікунів короля латина каже не те, що переклади. Про це — у частині «Де розходяться свідчення»."
+        },
+        {
+          "n": 41,
+          "text": [
+            "Рауль мав дружину. Історики називають її Елеонорою. До папи надійшла також її скарга. Чоловік, заявила вона, прогнав її несправедливо."
+          ],
+          "evidence": "<strong>41. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Лист Жерве в Луняка</a>.</strong> «se a viro injuria esse dimissam»."
+        },
+        {
+          "n": 42,
+          "text": [
+            "Жерве писав 1061 або 1062 року. А коли було саме весілля, напевно не знають. Фліш запропонував 1061 рік і поставив коло нього знак питання. Котляр називає 1062 рік, Луняк — 1061 або 1062 рік."
+          ],
+          "evidence": "<strong>42. <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 4</a>.</strong> «Regina enim nostra comiti Radulpho nupsit, quod factum rex noster quam maxime dolet. At custodes ipsius non aeque graviter ferunt.» <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/18/mode/1up\">Фліш, с. 18</a>.</strong> «La date de ce mariage ne peut être déterminée qu’approximativement.»"
+        },
+        {
+          "n": 43,
+          "text": [
+            "У цій історії ми чуємо скаргу Елеонори, знаємо зі слів Жерве, як тяжко було Філіппові, і нічого не чуємо від Анни. За легендою, вона вийшла на прогулянку поблизу Санліса, і там її викрали люди Рауля. Про викрадення француз Мезере оповідав 1643 року, майже через шість століть після весілля. «Я не знаю, чи була на це її згода», — додав він, як перекладає Луняк."
+          ],
+          "evidence": "<strong>43. <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 4</a>.</strong> «Regina enim nostra comiti Radulpho nupsit, quod factum rex noster quam maxime dolet. At custodes ipsius non aeque graviter ferunt.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Лист Жерве в Луняка</a>.</strong> «se a viro injuria esse dimissam». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/2Marriage.html\">Луняк, «Другий шлюб»</a>.</strong> «Під час однієї з прогулянок околицями улюбленого Санліса королева-вдова була викрадена людьми Рауля». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historians.html\">Мезере в перекладі Луняка</a>.</strong> «Я не знаю, чи була на це її згода»."
+        },
+        {
+          "n": 44,
+          "text": [
+            "Луняк сумнівається, що Анна й Рауль кохалися ще за життя Генріха. А Вортман припускає, що ",
+            {
+              "word": 34,
+              "label": "удова"
+            },
+            " могла шукати для себе й синів захисту в могутнього графа. Яким сусідом бував Рауль, видно з його суперечки з єпископом Вердена. Граф ",
+            {
+              "word": 35,
+              "label": "спустошив"
+            },
+            " єпископські землі й спалив місто під приводом того, що єпископ відмовився сплатити йому двадцять ",
+            {
+              "word": 36,
+              "label": "ліврів"
+            },
+            "."
+          ],
+          "evidence": "<strong>44. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/2Marriage.html\">Луняк, «Другий шлюб»</a>.</strong> «думка про те, що Анна стала коханкою графа Рауля ще за живого чоловіка, викликає сумнів». <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Можливо, цей союз був укладений не за коханням, а за розрахунком». <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/21/mode/1up\">Фліш, с. 21</a>.</strong> «incendier la ville, sous prétexte que l’évêque Thierry refusait de lui payer la somme de vingt livres»."
+        },
+        {
+          "n": 45,
+          "text": [
+            "Кларій пише, що Рауля ",
+            {
+              "word": 37,
+              "label": "відлучили"
+            },
+            " від церкви, «Енциклопедія України» — що відлучили обох. Фліш Кларієві тут не дуже довіряє, бо той помилився навіть у році смерті графа. А чи лишилася Анна королевою?"
+          ],
+          "evidence": "<strong>45. <a href=\"https://archive.org/details/lergnedephilip00flic/page/20/mode/1up\">Фліш, с. 20</a>.</strong> «il est donc difficile d’accorder quelque autorité au témoignage du chroniqueur sénonais». <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">IEU</a>.</strong> «resulting in their excommunication by Pope Alexander II because Raoul already had a wife». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, с. XXXII</a>.</strong> «Son mariage même avec Raoul, comte de Valois ne lui fit pas perdre sa qualité de reine.»"
+        }
+      ]
+    },
+    {
+      "number": "VIII",
+      "title": "Два слова кирилицею",
+      "paragraphs": [
+        {
+          "n": 46,
+          "text": [
+            "У Суассоні 1063 року єпископ попросив Філіппа підтвердити за монастирем святого Криспіна права на два сільські ",
+            {
+              "word": 38,
+              "label": "вівтарі"
+            },
+            ". Король прохання задовольнив. У грамоті він перелічив людей, за чиєю порадою тоді керували його палацом."
+          ],
+          "evidence": "<strong>46. <a href=\"https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1\">Національна бібліотека Франції</a>.</strong> «avec la souscription de la reine Anne de Kiev». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/48/mode/1up\">Пру, с. 48</a>.</strong> «quorum consilio meum regebatur palatium»."
+        },
+        {
+          "n": 47,
+          "text": [
+            "Серед радників бачимо архієпископа Жерве, графа Балдуїна й того самого єпископа Елінана, що писав про десятий рік Філіппа. Названо й Роберта, королевого брата. А поруч із опікуном хлопця й архієпископом, який писав папі про його сум, стоїть ім’я графа Рауля."
+          ],
+          "evidence": "<strong>47. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n34/mode/1up\">Пру, с. XXIII</a>.</strong> «Il nous faut rejeter le témoignage de la charte d’Élinand qui en 1059 donne dix ans à Philippe Ier.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Кларій у Луняка</a>.</strong> «Balduinus vero, comes Flandrensis, regem parvulum, Philippum, aluit, et Franciam gubernavit.» <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/48/mode/1up\">Пру, с. 48</a>.</strong> «quorum consilio meum regebatur palatium». <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 4</a>.</strong> «Regina enim nostra comiti Radulpho nupsit, quod factum rex noster quam maxime dolet. At custodes ipsius non aeque graviter ferunt.»"
+        },
+        {
+          "n": 48,
+          "text": [
+            "Під латинським текстом грамоти — хрестик і два слова ",
+            {
+              "word": 39,
+              "label": "кирилицею"
+            },
+            ". «АНА РЪИНА». Вортман чує тут старофранцузьке «Anna Reine», а Котляр і Грушевський упізнають у другому слові латинське «regina». І так і так — Анна, королева. Другий шлюб цього титулу в неї не забрав."
+          ],
+          "evidence": "<strong>48. <a href=\"https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1\">Національна бібліотека Франції</a>.</strong> «avec la souscription de la reine Anne de Kiev». <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «транскрипція старофранц. словосполучення „Anna Reine“». <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Ана ръина — очевидно regina». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, с. XXXII</a>.</strong> «Son mariage même avec Raoul, comte de Valois ne lui fit pas perdre sa qualité de reine.»"
+        },
+        {
+          "n": 49,
+          "text": [
+            "Пам’ятаєте два хрестики під грамотою про м’ясо? Тут коло хрестика є навіть ім’я, а хто вивів літери, так і не з’ясовано. Пру обережно припускав, що й хрестик, і літери вивела сама Анна. Вортман допускає, що підпис міг зробити й хтось із її руського ",
+            {
+              "word": 40,
+              "label": "почту"
+            },
+            "."
+          ],
+          "evidence": "<strong>49. <a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone». <strong><a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 424</a>.</strong> «is much less polished and appears hesitant and unsteady». <strong><a href=\"https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1\">Національна бібліотека Франції</a>.</strong> «avec la souscription de la reine Anne de Kiev». <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «напис зробила або сама А.Я., або хтось з руської частини її почту». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n145/mode/1up\">Пру, с. CXXXIV</a>.</strong> «Il semble que ce soit de sa main même qu’elle ait signé un diplôme de 1063»."
+        },
+        {
+          "n": 50,
+          "text": [
+            "За Котляром, після смерті Генріха Анна залишила двір. А Вортман пише, що здебільшого вона була при дворі, хоч той і переїздив із місця на місце. Щоправда, від другої половини 1065 до кінця 1066 року її підписів під королівськими грамотами немає. Пру пояснює це тим, що король був тоді на півночі й у Фландрії, а мати з ним не поїхала."
+          ],
+          "evidence": "<strong>50. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «більшу частину часу вона перебувала при королівському дворі, який не мав постійної локації». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/n145/mode/1up\">Пру, с. CXXXIV</a>.</strong> «sa mère ne l’accompagna pas». Про перерву в Анниних підписах — там само. Котляр, ЕІУ. «А.Я. залишила королів. двір»."
+        },
+        {
+          "n": 51,
+          "text": [
+            "А 1069 року в Ам’єні граф Рауль скріпив дар церкві. У грамоті сказано: «моєю рукою й рукою дружини моєї Анни». Отже, дар скріпили обоє. Та чи брала Анна перо в руки, з цих слів не видно."
+          ],
+          "evidence": "<strong>51. <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19, прим. 2</a>.</strong> «Hec autem cartula mea manu atque uxoris mee Anne». Загалом Вортман налічив двадцять вісім документів, виданих від імені Анни або за її участю (<a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">ЕІУ</a>)."
+        }
+      ]
+    },
+    {
+      "number": "IX",
+      "title": "Що лишиться ченцям",
+      "paragraphs": [
+        {
+          "n": 52,
+          "text": [
+            "Із ченцями Сен-Мора, до чиїх сіл колись ходили по м’ясо королівські люди, Анна мала й власну справу. Вона дістала від них землю Верней і до кінця свого життя могла обробляти її, садити там і будувати. А що дістанеться ченцям, коли королеви не стане?"
+          ],
+          "evidence": "<strong>52. <a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «annuente mea conjuge Anna, et prole Philippo, Roberto ac Hugone». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">Epistolae, лист 26135</a>.</strong> «Quod si mei cocci carnem accipere voluerint in campis, si invenerint, accipiant et emant». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/1194.html\">Epistolae, лист 1194</a>.</strong> «ut in vita mea eandem terram excolerem, plantarem et quanto melius possem aedificarem». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/1194.html\">Epistolae, лист 1194</a>.</strong> «cum bobus et ceteris animalibus et pecoribus necnon etiam cum totis frugibus»."
+        },
+        {
+          "n": 53,
+          "text": [
+            "Земля мала повернутися до монастиря з волами, з усією іншою худобою і з усім урожаєм. Був у королеви й власний придворний ",
+            {
+              "word": 41,
+              "label": "урядник"
+            },
+            ", ",
+            {
+              "word": 42,
+              "label": "сенешаль"
+            },
+            " Амальрик. А найбільше ми довідуємося з грамоти для церкви святого Вінсента в Санлісі, де Анна говорить про свій дар від першої особи."
+          ],
+          "evidence": "<strong>53. <a href=\"https://epistolae.ctl.columbia.edu/letter/1194.html\">Epistolae, лист 1194</a>.</strong> «cum bobus et ceteris animalibus et pecoribus necnon etiam cum totis frugibus». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/105/mode/1up\">Пру, с. 105–106</a>.</strong> «Amalricus reginae siniscalus». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/1195.html\">Epistolae, лист 1195</a>.</strong> «Ego autem Anna, corde intelligens, mente pertractans tantam pulchritudinem tantumque decus»."
+        },
+        {
+          "n": 54,
+          "text": [
+            "«Ego autem Anna» — «А я, Анна». Її слова дійшли до нас у пізнішій угоді Філіппа, куди ввійшла материна грамота. Хоч як хочеться почути тут, як говорила Анна, слова для королеви міг добирати писар."
+          ],
+          "evidence": "<strong>54. <a href=\"https://epistolae.ctl.columbia.edu/letter/1195.html\">Epistolae, лист 1195</a>.</strong> «Ego autem Anna, corde intelligens, mente pertractans tantam pulchritudinem tantumque decus»."
+        },
+        {
+          "n": 55,
+          "text": [
+            "А листа до батька про «варварську країну», який теж приписують Анні, вона не писала. Це підробка. Вортман вважає її автором Моріса Дрюона, тоді як Олександр Тіточка каже, що листа «віднайшли» ще в XIX столітті."
+          ],
+          "evidence": "<strong>55. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «лист – містифікація Мориса Дрюона». Про «віднайдення» листа — <a href=\"https://www.radiosvoboda.org/a/29305070.html\">Тіточка, Радіо Свобода, 2018</a>."
+        },
+        {
+          "n": 56,
+          "text": [
+            "Натомість у грамоті можна прочитати, що саме Анна дала церкві. Дев’ятьох поселенців із їхніми повинностями, млин і піч, а ще три ліври з грошей, які приносило ",
+            {
+              "word": 43,
+              "label": "карбування"
+            },
+            " монет. За це ",
+            {
+              "word": 44,
+              "label": "каноніки"
+            },
+            " мали вдень і вночі молитися про прощення гріхів Генріха, Анниних синів, друзів і самої Анни."
+          ],
+          "evidence": "<strong>56. <a href=\"https://epistolae.ctl.columbia.edu/letter/1195.html\">Epistolae, лист 1195</a>.</strong> «Ego autem Anna, corde intelligens, mente pertractans tantam pulchritudinem tantumque decus». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/1195.html\">Epistolae, лист 1195</a>.</strong> «molendinum unum in villa que dicitur Guvils». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/1195.html\">Epistolae, лист 1195</a>.</strong> «pro peccatis Henrici regis ac filiorum et amicorum meorum atque meis die ac nocte Deum exorent»."
+        },
+        {
+          "n": 57,
+          "text": [
+            "За легендою, яку розповів Мезере, Анна дала святому Вінсентові ",
+            {
+              "word": 45,
+              "label": "обітницю"
+            },
+            " заснувати монастир, якщо в неї народиться син. У самій грамоті, де й млин згадано, і піч, про обітницю немає й слова. Сини тут уже є, і за них треба молитися."
+          ],
+          "evidence": "<strong>57. <a href=\"https://epistolae.ctl.columbia.edu/letter/1195.html\">Epistolae, лист 1195</a>.</strong> «molendinum unum in villa que dicitur Guvils». <strong><a href=\"https://epistolae.ctl.columbia.edu/letter/1195.html\">Epistolae, лист 1195</a>.</strong> «pro peccatis Henrici regis ac filiorum et amicorum meorum atque meis die ac nocte Deum exorent». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Queen.html\">Луняк, «Анна Руська – королева Франції»</a>.</strong> «прохаючи подарувати їй сина й обіцяючи заснувати на честь нього монастир»."
+        },
+        {
+          "n": 58,
+          "text": [
+            "А один із тих синів залишив нам свою розповідь про церкву. У грамоті 1069 року Філіпп пише, що вона довго стояла ",
+            {
+              "word": 46,
+              "label": "пусткою"
+            },
+            " і мати власним ",
+            {
+              "word": 47,
+              "label": "коштом"
+            },
+            " відновила її за душу його батька та за свою. За пів століття, 1119 року, у папській ",
+            {
+              "word": 48,
+              "label": "буллі"
+            },
+            " засновниками церкви названо їх обох — Анну й Філіппа. Коли саме її заснували чи відновили, теж пишуть по-різному. Луняк називає 1060 рік, у путівнику Санліса стоїть 1066-й, а Вортман залишає проміжок від 1065 до 1069 року."
+          ],
+          "evidence": "<strong>58. <a href=\"https://archive.org/details/recueildesactedd00fran/page/122/mode/1up\">Пру, с. 122</a>.</strong> «diutius antea desolatam sed ab ea pie ac benigne pro anima patris mei suique de propriis sumptibus restauratam». Про буллу 1119 року — там само, у примітці. <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Між 1065 і 1069 А.Я. заснувала (або відновила) монастир св. Вікентія у м. Санліс». Рік 1060 — у <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Queen.html\">Луняка</a>, 1066 — у <a href=\"https://www.chantilly-senlis-tourisme.com/wp-content/uploads/2023/05/Guide-de-promenade-en-francais-avec-plan_compressed.pdf\">путівнику Санліса</a>."
+        }
+      ]
+    },
+    {
+      "number": "X",
+      "title": "Мати короля",
+      "paragraphs": [
+        {
+          "n": 59,
+          "text": [
+            "1074 року помер Рауль. За одними відомостями, це сталося в лютому, за іншими — у вересні. «Історія франкська» розповідає, що по його смерті Анна повернулася на рідну землю."
+          ],
+          "evidence": "<strong>59. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/2Marriage.html\">Луняк, «Другий шлюб»</a>.</strong> «до своєї смерті 8 вересня 1074 р. (за іншими даними – 23 лютого того року)». <strong>† <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняк, документи</a>.</strong> «Quo mortuo, nativum repetiit solum.»"
+        },
+        {
+          "n": 60,
+          "text": [
+            "Тут так і хочеться знову розгорнути літопис і пошукати Анну серед її братів. Але її там немає, а звістка про повернення є тільки в «Історії франкській». Котляр пише, що після смерті Рауля Анна повернулася до двору сина."
+          ],
+          "evidence": "<strong>60. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/191/mode/1up\">Пру, с. 191</a>.</strong> «S. Anne, matris Philippi regis». <strong>† <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">Луняк, документи</a>.</strong> «Quo mortuo, nativum repetiit solum.» <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Котляр, ЕІУ</a>.</strong> «однак цьому немає підтвердження в джерелах»."
+        },
+        {
+          "n": 61,
+          "text": [
+            "Там 1075 року вона підписала грамоту для Понлевуа. Поряд з її ім’ям, де ми чекали б слова «королева», читаємо, ким вона доводиться Філіппові. «S. Anne, matris Philippi regis» — підпис Анни, матері короля Філіппа."
+          ],
+          "evidence": "<strong>61. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «транскрипція старофранц. словосполучення „Anna Reine“». <strong><a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</strong> «Ана ръина — очевидно regina». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/191/mode/1up\">Пру, с. 191</a>.</strong> «S. Anne, matris Philippi regis»."
+        },
+        {
+          "n": 62,
+          "text": [
+            "Це остання певна звістка про Анну. Луняк і Вортман гадають, що вона померла між 1075 і 1079 роками, Фліш залишає довший проміжок, аж до 1089 року. Її молодший син Гуго, граф Вермандуа, стане одним з очільників першого хрестового походу. А всі дальші королі Франції, пише Луняк, були її нащадками."
+          ],
+          "evidence": "<strong>62. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Death.html\">Луняк, «Смерть і місце поховання»</a>.</strong> «Підпис, що вона поставила на документі 1075 р., був останнім точним свідченням її життя та діяльності.» <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Death.html\">Луняк, «Смерть і місце поховання»</a>.</strong> «вірогідно, Анна померла в період між 1075 і 1079 рр.» <strong><a href=\"https://archive.org/details/lergnedephilip00flic/page/97/mode/1up\">Фліш, с. 97</a>.</strong> «Anne est donc morte entre 1075 et 1089, sans qu’il soit possible de déterminer avec plus de précision la date de cette mort». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Significance.html\">Луняк, «Значення королеви Анни…»</a>.</strong> «нащадками якої були всі королі Франції після ХІ ст.» <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «засн. династії графів Вермандуа, один з очільників 1-го Хрестового походу»."
+        },
+        {
+          "n": 63,
+          "text": [
+            "1682 року єзуїт Менестріє оголосив, що в ",
+            {
+              "word": 49,
+              "label": "абатстві"
+            },
+            " Вільє знайшов Аннин ",
+            {
+              "word": 50,
+              "label": "надгробок"
+            },
+            ". На камені стояло ім’я Агнеси. Луняк вважає, що у Франції королева звалася Анною, та в копіях грамоти шартрського єпископа 1060 року Філіппову матір справді названо Агнесою."
+          ],
+          "evidence": "<strong>63. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Name.html\">Луняк, «Королева Анна, таємниця імені»</a>.</strong> «більшість фактів свідчать, що у Франції жінка користувалася саме ім’ям Анна». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/20/mode/1up\">Пру, с. 20</a>.</strong> «dominorum nostrorum piissimorum regum, Philippi scilicet et matris ejus, Agnetis». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historians.html\">Луняк, «Історики Франції»</a>.</strong> «Hic jacet domina Agnes uxor quondam Henrici regis»."
+        },
+        {
+          "n": 64,
+          "text": [
+            "За читанням Менестріє, ця Агнеса була дружиною короля Генріха. Але слів «король Генріх» інші на камені не побачили. А саме абатство, як зауважили ще вчені XVIII століття, заснували щонайменше через сто сорок років після смерті Анни. Могили її так і не знайшли."
+          ],
+          "evidence": "<strong>64. <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historians.html\">Луняк, «Історики Франції»</a>.</strong> «Hic jacet domina Agnes uxor quondam Henrici regis». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historians.html\">Gallia Christiana в перекладі Луняка</a>.</strong> «пройшло мінімум сто сорок років від смерті Анни до заснування де Вільє». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Death.html\">Луняк, «Смерть і місце поховання»</a>.</strong> «таємниця смерті та місця поховання Анни Ярославни так і не розгадана»."
+        }
+      ]
+    },
+    {
+      "number": "XI",
+      "title": "Два написи в Санлісі",
+      "paragraphs": [
+        {
+          "n": 65,
+          "text": [
+            "У Реймсі й досі зберігають книжку, яку, за легендою, Анна привезла із собою до Франції. Це Реймське Євангеліє, ",
+            {
+              "word": 51,
+              "label": "рукопис"
+            },
+            " із двох частин. Кириличні аркуші Реймська бібліотека відносить до XI століття, а другу частину переписав ",
+            {
+              "word": 52,
+              "label": "глаголицею"
+            },
+            " чеський чернець у Празі 1395 року. За життя Анни цього рукопису в теперішньому вигляді ще не було."
+          ],
+          "evidence": "<strong>65. <a href=\"https://www.bm-reims.fr/PATRIMOINE/manuscrits.aspx\">Реймська бібліотека</a>.</strong> «Il fait l’objet d’une légende tenace selon laquelle l’évangeliaire slavon a appartenu à la reine Anne de Kiev». <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CE%5CReimsGospel.htm\">IEU</a>.</strong> «31 folios of readings from the Gospels and Epistles transcribed in the Glagolitic alphabet from a Croatian original by a Czech monk at the Emmaus Monastery in 1395»."
+        },
+        {
+          "n": 66,
+          "text": [
+            "А самі кириличні аркуші? Петро Кралюк переказує думку, що їх привезла з Києва Анна. Луняк не знайшов жодного свідчення, яке пов’язувало б їх із королевою, хоча й залишив питання відкритим. До Реймського собору Євангеліє потрапило 1574 року від кардинала Лотаринзького."
+          ],
+          "evidence": "<strong>66. <a href=\"https://www.radiosvoboda.org/a/30415306.html\">Кралюк, Радіо Свобода</a>.</strong> «Саме вона, як вважають дослідники, була привезена з Києва у Францію дочкою Ярослава Мудрого Анною». <strong><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CE%5CReimsGospel.htm\">IEU</a>.</strong> «where it was preserved from 1574 and later given to the Reims Municipal Library»."
+        },
+        {
+          "n": 67,
+          "text": [
+            "Наприкінці XIX століття, за часів союзу Франції з Російською імперією, знадобилася й грамота із Суассона про два вівтарі. 1896 року виготовили знімок цієї грамоти, який Національна бібліотека Франції мала подарувати російському цареві Миколі II. А 29 травня 2017 року у Версалі Путін назвав дочку київського князя «російською Анною»."
+          ],
+          "evidence": "<strong>67. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» <strong><a href=\"https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1\">Національна бібліотека Франції</a>.</strong> «avec la souscription de la reine Anne de Kiev». <strong><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historiography.html\">Луняк, «Анна Ярославна як об’єкт…»</a>.</strong> «виникло, так би мовити, соціальне замовлення на історичні розвідки щодо взаємин двох держав». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/48/mode/1up\">Пру, с. 48</a>.</strong> «exécuté en 1896 pour être offert par la Bibliothèque nationale à S. M. l’Empereur de Russie, Nicolas II». <strong><a href=\"https://nrpcult.ukma.edu.ua/article/download/184216/183954\">Богуславська, с. 9</a>.</strong> «назвав Анну Київську „російською Анною“»."
+        },
+        {
+          "n": 68,
+          "text": [
+            "Звідки ця плутанина? Луняк пояснює, що у французькій назві «Anne de Russie» змішалися Русь і Росія. Тому в XX столітті історики дедалі частіше писали «Anne de Kiev». А була вона ",
+            {
+              "word": 53,
+              "label": "князівною"
+            },
+            " Київської Русі."
+          ],
+          "evidence": "<strong>68. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</strong> «Згадується лише в західноєвроп. джерелах.» Про плутанину Русі й Росії у французькій назві та про нову назву пише <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Historiography.html\">Луняк, «Анна Ярославна як об’єкт…»</a>."
+        },
+        {
+          "n": 69,
+          "text": [
+            "Ця сама назва стояла колись і в Санлісі. Там коло входу до колишнього абатства святого Вінсента стоїть статуя королеви. На давній світлині під нею можна прочитати «Anne de Russie Reine de France». На світлині 2011 року під тією ж статуєю вже інший напис — «Anne de Kiev Reine de France». Анна Київська, королева Франції. Як сказано в довіднику київської бібліотеки, змінити напис просила українська громада Франції."
+          ],
+          "evidence": "<strong>69. <a href=\"https://lukl.kyiv.ua/wp-content/uploads/2020/11/%D0%90%D0%BD%D0%BD%D0%B0-%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0.pdf\">Довідник, 2022, с. 33</a>.</strong> «29 вересня 1996 року за запитом української громади Франції та за сприяння тодішнього посла України у Франції Юрія Кочубея оригінальний напис під статуєю змінили». Написи видно на <a href=\"https://commons.wikimedia.org/wiki/File:Statue_Anne_de_Russie_Reine_de_France_(Senlis).jpg\">давній світлині</a> та на <a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">світлині 2011 року</a>. Точний день заміни називає цей довідник."
+        },
+        {
+          "n": 70,
+          "text": [
+            "А як називав її Філіпп? Малим він прийняв королівство «разом із матір’ю». А коли писав про церкву, що довго стояла пусткою в Санлісі, то пояснив, хто власним коштом її відновив. Його мати."
+          ],
+          "evidence": "<strong>70. <a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, с. XXXII, примітка; грамота XIII, с. 40</a>.</strong> «dum ego Philippus, filius ejus, admodum parvulus, regnum una cum matre suscepissem». <strong><a href=\"https://archive.org/details/recueildesactedd00fran/page/122/mode/1up\">Пру, с. 122</a>.</strong> «diutius antea desolatam sed ab ea pie ac benigne pro anima patris mei suique de propriis sumptibus restauratam»."
+        }
+      ]
+    }
+  ],
+  "maps": [
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" fill-rule=\"evenodd\" d=\"M259.1,298L259.2,297.1L262,294.2L264.2,294.4L266.7,293.3L268.2,295.3L271.1,295.3L271.9,294.4L271.1,294.3L270.2,292.9L270.8,292.3L273.2,293.2L272.1,294.2L272.4,294.7L275.9,294.2L281.9,294.7L282.8,293.8L282.4,293.3L279.5,292.5L281.2,290.9L285.8,289.7L286.3,290.2L289.6,289.6L287.2,289L284.7,289.3L284.2,288.4L283.7,288.6L283.7,287.8L281.5,285.6L282.9,282.8L291.3,284L292.5,283L297.2,284.9L300.7,284.7L302.1,283.4L302.2,281.6L308.7,277.6L309.5,276.1L318.7,272L330.4,273L333.3,271L333.8,271.9L334.9,271.9L334.1,272.2L333.9,273.3L335.6,276.2L338,277.4L341.3,275.9L341,277.1L341.4,276L342.1,276.4L342.8,279.7L345.6,282.7L347,280.8L348.2,281L350.4,282.2L350.6,283.5L354.8,285.5L356.2,284.1L357,284.3L358,286.2L361.7,287.1L365.1,286.6L366,285.8L366,241.9L364,240.3L360.4,239.2L357.2,234.9L357.2,236.1L354.4,235.5L351.9,231.2L348.9,229.6L347.7,229.7L346.6,228.4L350,227.2L349.8,226.7L348.5,227.1L348.2,226.2L348.6,226.8L349,226.1L348.4,225.8L347.4,226.6L348.8,225L351.5,226.5L351,227.8L353,227.4L351.6,226.6L353.6,226.9L354.7,226L355.4,227.1L355.7,226.5L356.6,227L356.3,223.4L355.6,222.8L355.3,225.2L355.4,222.4L355.7,221.9L356.3,222.6L356,221.9L357.4,220.8L358.4,217.1L359.7,216.6L359.2,217L359.2,219.9L360.3,215.7L361,215.4L362.6,216.8L363.7,216.9L363.8,215.9L361.5,214.4L359.9,212.2L358.8,211.8L358.8,212.5L358.1,211.7L356.6,208.2L358.7,208.9L361.2,207.3L361.6,208.1L364,208.3L362.9,207.2L362.1,207.6L362,207L362.8,205.6L365.9,205L366,201.4L363,201.7L365.8,199.7L363.6,200.5L362.6,201.8L360.8,202.2L359.8,203.3L359.5,202.3L355,202.5L353.2,205.3L352.2,204.5L349,206.4L348.3,208.6L348.6,207.4L347.7,206.7L345.1,207.4L344.1,209L343.3,208.2L340.8,208.4L337.3,211.2L334.7,215.4L333.1,216.4L336,212.8L335.4,212.6L335.5,211.4L334.7,210.3L334.9,211.9L334,213.3L332.2,213.9L331.5,215.1L332.7,220.3L335.9,226L337.5,227L339.2,226.4L340.2,224.6L341.6,226.1L342.7,224.8L344.1,224.6L346.7,225.2L347.2,226.3L346,226.3L345.4,227.4L345.5,230.2L340.4,231.2L339.2,229.8L337.4,229.5L336.2,231.9L335.3,231.7L333.8,233.9L332.7,233.3L328.8,234.6L327.3,237.3L323.9,239.6L321.4,239L319.1,236.9L320.8,236.3L320.3,234L321.2,232L320.5,229.5L319.3,228.5L318.1,229L315,226.2L312.4,226.7L311.4,225.5L317.4,220.9L317.3,220.3L318.2,220.7L320,219.4L321.8,219.3L322.6,218.3L321.2,218L321.2,215.4L320.3,216.7L319.5,216.6L318.4,216.1L318.6,215.6L317.7,215.6L317.9,214.3L316.9,215.5L316.1,215L316,215.6L313.9,215.5L311.6,216.3L309.5,215.6L309.6,214.6L308.4,214.5L306.3,213L306.3,213.5L305.4,213.4L305.6,212.7L307.7,211.8L305.1,210.5L304.6,211.5L303.1,209.3L310,211L312.8,208.5L310.2,209.7L309.4,209L308.5,209.7L307.5,208.7L306.8,207L307.1,203.5L306.1,203.3L306.4,202.4L305.1,200.1L306.2,202.4L305.9,203.5L306.8,203.7L306.4,204.4L307,204.5L306.1,206.3L306.4,208.5L302.9,208.7L304,206.2L303.1,207.1L302.5,206.4L303,207.5L302.3,208.7L296.9,209.8L296.7,211.9L295.7,212.6L295.9,213.3L294.3,216.3L291.3,219.8L291.2,218.9L290.9,219.9L290,219.5L289.7,220.5L289.4,219.9L289.5,221.2L289.1,220.6L288.4,221L288.9,221.9L287.8,222.7L286.9,219.8L286.6,223.4L287.6,223.2L286.7,224.5L287.9,224.7L288,226.7L287.8,227.8L286.8,228.1L287.5,228.9L286.7,233.2L282.8,234.1L281.5,235.4L281.3,234.6L282.7,233.8L281.9,232.9L282.4,231.5L281.3,230.9L280.4,231.9L281,234.3L279.7,234.9L279.6,235.9L280.6,235L281.4,235.6L279.4,236.2L279.4,238.4L280.8,236.6L278.3,240.5L278.7,244.9L277.9,251.9L276.9,253.5L275.6,252.7L274.2,252.9L273,255.3L272.1,255.8L272,262.5L270.6,262.5L270.6,263.2L269.7,263.6L269.9,264.6L268.9,264.5L268.2,265.7L268.3,266.4L269.7,266L270.5,266.6L270.8,268.7L272.8,271.3L273.3,273.7L272.6,274.7L273.9,277.6L276.2,279.9L282.3,282.6L281.8,285.1L279.9,286.5L278,286.3L277.4,284.8L277.5,286.1L274.3,284.8L272.4,286.4L268.8,286.1L266.8,290.1L261.6,293.5L258.7,297L258.6,298L257.4,298L258,296.6L257.5,295.3L262.5,292L262.5,290.7L260,291.5L256.5,291.4L256.1,288.3L251.7,287.8L248.6,286.8L248.3,285.9L247.4,285.9L245.4,288L243.9,287.9L242.8,286.5L239.4,289.7L237.1,289L236,289.6L235.9,290.5L237.7,292.3L237,292.8L237.3,294L238.5,294.4L238.6,293.6L240,294.9L241.8,297.3L241.2,298L239.9,295.9L237.2,294.6L236.2,294.8L236,296.1L238.4,298L236.5,298L235.4,296.5L233.7,295.9L232.8,296.6L233.5,298L232.6,298L232.5,296.5L228.9,294.4L228.3,292.8L229.7,292.1L228.9,290.8L227.7,292.5L226.3,293.3L227,294.7L226.1,298L201.3,298L199.9,297L198,293.9L199.1,295.2L199.6,294.9L198.8,292.3L199.2,292.8L199.4,292.1L198.8,292.2L198.1,290.8L198.8,287.3L199.3,286.7L199.3,287.7L200,287.1L199.7,286L199.4,287L199.3,285.7L199.9,282.2L198.9,280.3L199.9,278.9L199.3,278L200.8,277.7L200.6,274.8L196.9,273.1L194.5,268.4L193.6,268.5L192.7,267L191.8,266.9L191.7,266.2L192.9,266.9L192.8,265.6L191.2,266L191.3,266.7L186,261.4L184.5,260.9L184.7,261.7L180.1,258.8L178.5,258.5L178.3,257.8L180.3,258.2L184.7,260.7L177.3,253L173,251.5L173.4,251L170.7,251.3L171.2,251.8L170.7,252L169.3,251.6L169.3,249.1L167.2,248.1L162.3,242.1L162.3,240.9L163.6,241.4L163.3,240.3L165.6,241.1L161.1,237L160.1,234.9L160.4,231.7L159.8,229.8L157.1,226.8L155.2,226.4L153.8,231.4L153.1,231.8L152.8,230.6L152.5,233.7L151.5,233.4L151.6,234.2L149.2,230.1L149.1,229.5L150.1,229.2L149,229.2L149.1,226.7L148.2,224.3L148.9,224.4L148.8,223.7L150.4,223.5L150,223L150.8,222.7L148.6,220.2L148.7,221L147.3,221.8L147.1,220.9L144.9,220.5L144.6,222.3L138.9,225.1L140.3,223.5L138.7,223.7L138.9,224.3L137.9,224.4L136.6,226.8L137.3,228.3L137.9,227.9L138.5,230.9L138.5,230.2L139.9,231.5L139.1,233.6L138.8,232.6L138.9,233.8L137.6,233.5L138.6,241.8L141.2,244.9L149.2,250.9L153.1,264L157.3,269.2L158.6,269.9L158.9,271.1L162.5,273.3L170.9,273.4L171.3,275.1L168.8,277.6L169.1,279.4L174.8,283.2L178.8,284.9L182.4,288.3L186.9,290.8L187.2,292.1L190.1,295.1L191.3,298L186.8,298L185.7,295.8L181.7,295.2L180,293.9L181.1,292.9L178.7,292.6L177.5,293.6L175.3,298L162.6,298L161.5,297.4L160.3,296.4L161.1,294.3L159.2,290.5L155.4,291.9L156.6,289.7L155,288.2L154.2,288.7L153.2,288.3L152.9,288.9L152.7,287.1L150.1,282.5L148.6,283.2L146.3,281.9L144.3,282.9L143,280.5L140.7,279.9L137.3,275.9L135.5,272.4L133.8,271.8L132.3,268.4L129.9,266.7L127.6,266.9L128.3,265.7L128,264.5L126.2,262.1L124.4,261.2L124.6,259.7L122.4,259.4L122.6,255.2L120.8,251.8L120.2,246.9L119,244.6L116.7,243.3L116.6,244.2L111.5,240L111.3,240.6L110.4,239.7L107.4,238.9L104.9,240.6L101.5,246.2L98.6,247.6L96.6,247.7L93.6,249.6L93.5,250.9L92.1,251L91.4,252.7L90.1,252.8L88.8,254.6L89.6,254.8L89.5,255.8L87.1,256.5L86.9,257.3L85.3,257.1L85.2,258.1L83.2,256.7L82.6,256.9L83.3,257.4L82.4,257.9L80.9,256.1L78.1,255.6L77.6,253.7L75.4,253.9L75.3,252.9L77,252L75.3,250.9L75.5,252.7L73.9,252.8L73.8,253.9L72.5,250.6L73.3,253.8L71.6,253.6L70.9,252.3L68,252.2L66.9,250.9L62.3,254.7L60.6,254.9L58.9,257.1L58.2,259.3L58.3,264.7L59.1,265.2L59.5,267.5L60.6,267.8L60.1,269L58.9,269.3L59.7,271.3L59.6,273.8L57.3,276.2L51.8,279.6L49.8,282.2L40.6,285.4L38.1,288.9L39.6,289.7L39.5,290.3L37.9,292L37.2,291.7L38.4,291L36.9,291.6L33.6,298L-6,298L-6,253L-3.9,253L-0.8,251.7L-0.3,252L-0.7,252.7L1.3,251.4L2.6,252.1L2.3,252.9L6.2,254.1L6.7,252.6L8.3,252.3L8.9,253.5L9.2,252.9L13.8,254.6L17.8,253.1L19.6,249.4L21.3,237.2L21.9,235.7L23.1,235.6L22,234.1L21.2,236.2L22.6,223.5L25.5,226.6L27.4,232.4L27,230.8L27.8,231.1L26.4,229.7L25.2,224.5L21.4,221.4L22.1,220L23.6,221.2L22.2,219.2L22.8,218.7L22.5,217.1L23.1,216.8L21.7,215L22.5,213.2L21.4,213.5L16.7,210.1L16.6,210.6L15.7,207.9L13.9,206.1L15,203.2L14.6,202.4L12.8,201.7L13.5,201.3L13.5,199.9L14.8,199.5L17.2,200.8L14.8,199.3L12.5,200.3L10.2,199.5L11.1,199.4L10.1,198.4L11.5,197.8L10.6,196.9L11.8,196.7L9.5,196.6L9.9,196L7.7,196.7L7.1,196L8.5,196.1L8.8,194.8L8.8,195.4L8.1,194.8L7,195.5L6.5,194.5L6.8,195.9L5.2,195.4L5.1,197.1L4.6,194.9L5.3,193.6L4.6,193.4L4.4,194.6L3.2,194.1L3.8,194.2L3.2,193.9L3.8,192.8L2.4,194L1.7,192.9L-1,192.7L-2,191.3L-2.6,191.9L-3.5,191L-3.9,192.5L-5.5,192.6L-6,188.5L-4.7,187.9L-6,186.7L-6,185.8L-3.9,185.7L-5.1,185.5L-4.6,184.9L-6,185.3L-4.8,184L-6,184.4L-6,180.9L-4,181L-2.1,179.9L-1.9,180.9L-1.4,180.6L-1,181.3L-0.7,179.9L1.4,180.5L1.8,178.4L2.9,178.8L4.4,178L4.4,179L5.4,177.9L5.2,179.5L6.2,178.6L5.9,179.1L6.9,179.4L9,182.9L12.2,180.3L12,181.3L12.7,181L13,181.9L14.4,181L15,182.9L14.6,181.1L15.3,180.3L16.2,180.1L16.6,181.5L20.4,181.1L18.7,179.7L18.3,178.3L19.1,175.7L18.4,175.8L18.2,173.2L18.8,173.1L18.1,173.2L17.5,171.3L16.5,170.9L15.9,168.9L16.3,167.7L15.4,166.3L18.3,167.3L20,166.4L21.2,166.6L21.5,167.6L20.8,168.5L22.4,171.5L22.9,170.7L24,170.8L30.2,172.4L36,169.8L32.8,169.1L33.7,166.5L37.2,164.4L42.6,162.8L45.2,159.5L46.5,159.8L45.3,158.7L45.9,157.4L45.5,152.9L45.7,150.5L47,149.5L53.3,147.8L59,144.2L62.4,143L65.1,144L66.3,143.1L68.2,143.6L69.2,144.9L68.5,143L66.1,142.5L65,143.4L62.5,142.4L61.7,141.3L65.2,140.4L65.4,141.2L66.6,141.5L67.4,142.6L68.9,142.6L68.8,141.8L66.4,140.6L68.3,140.6L67.5,140L68,139.3L66.3,137.6L65.3,137.5L67.1,137.2L66.6,135.2L67.7,134.9L70.9,130.4L72.8,121.9L73.5,121.7L74,122.6L75.8,121.9L78.3,120L80.2,117.1L83.5,115.7L90,115L94,117.9L94.5,116.9L95.4,117.1L92.6,116.5L92.7,114.3L93.5,113.9L93.1,113.1L94.9,111.9L100.5,111.4L102.3,113.7L101.4,114.4L101.6,115L102.6,115.7L103.6,114.8L102.9,114.1L103.2,112.9L105.6,113.8L105.2,116.4L105.7,113.8L105.1,111.7L106.5,109L108.3,109.9L111.8,109.4L114.4,113.1L116.6,113.8L114.5,112.9L112.9,109.9L108.8,108.4L108,107.1L109.5,107.2L109.6,106.2L107.9,105.1L109.2,103.2L106.7,103.9L106.1,103.3L106.9,102.6L106.5,102L108.5,101.8L109.6,100.6L106.8,97.5L106.7,92L105.7,91.9L105.2,92.9L104.8,92.4L105.1,91.1L106.8,91.9L106.2,87.8L104.7,87.5L103.6,85.8L102.9,86.2L103.6,87.4L101.7,86.3L102.4,83.8L102,80.3L102.5,82.7L104.3,81.4L103.3,79.1L102.2,78.6L102,80.2L101.8,78.8L101.9,72.5L102.7,70.4L103.4,72.5L105.7,72.2L106.6,73.6L107.4,72.4L106.7,71.5L108.8,70.4L108.1,70.2L109.1,69.1L110,69L111,70.4L110,72.4L110.8,71L111.9,71.4L112.3,72.8L112.1,70.6L110.9,70.7L111.6,69.9L111,69.1L111.2,67.2L113.2,66.1L114.7,66.8L115.4,65.9L117.4,65.6L116.3,64.9L111.6,66.4L110.5,65.6L106.7,67L105.1,69.2L105.4,70.6L104.4,70.7L105.9,70.7L105.5,72L103.5,69.6L103,69.5L103,70.5L102.9,69.5L105.9,64.9L113,64.1L117.8,58.3L119.8,58.1L122.7,56.2L123.7,56.3L121.8,58.6L122.8,60.4L122.7,63.1L121.1,66.3L120.1,66.5L118,65.1L117.5,65.6L118.1,65.2L120.8,66.6L120.4,67.7L121,70.3L116.4,71.3L121,70.5L121,71.6L119.7,73.7L120.9,71.8L122.1,73L125.2,72.8L126.4,74.1L124.4,78L123.5,76.9L122.5,78.7L122.5,77.8L121.1,77.3L122.3,77.2L121.9,76L120.3,77.5L120.5,79.9L119.6,82.4L119,81.7L116.9,82.2L118.5,82.7L118.1,84.2L114.2,84.1L116.8,85.2L113.8,87.1L115.2,87.3L114.5,88L115.6,90.4L115.4,91.1L113.7,91.7L114.3,92.7L113.2,93.3L115.7,93.8L116,95.2L115.8,96.2L114.5,94.8L113.2,96.4L114.5,95.7L116.6,97.2L117.8,97.1L118.2,97.9L117.5,98.3L118.4,98.4L118.3,99.9L116.7,101L119.3,100.8L119.8,101.2L119.3,103.1L120.8,101.5L124.4,103.3L127.8,102.3L127.3,102.6L127.3,105L124.6,107L125.8,108.1L128.2,107.3L128.8,108.3L130.5,108.9L132.6,105.4L136,104.9L136.3,106.2L136.2,105.1L138.2,103.4L139.7,101L143.2,101.6L139.1,102.3L138.4,103.3L139,104.2L139.9,102.5L141.3,101.9L141.2,102.5L142.6,102.7L144.2,101.6L144.9,103.7L146.4,104.4L147.9,106.2L150,105.2L150.8,106.1L150.3,107.1L151.7,108.5L150.9,109.6L152.8,110.9L154.6,110.9L154.4,111.6L155,111L157.6,113.1L157.8,112.3L157.2,111.6L157.9,109.6L157.5,110.1L156.2,108.9L155.3,110.1L154.2,109.2L151.1,109.6L151.9,109L151.7,107.6L152.9,108.4L152.9,107.5L152,106.7L151.5,107.4L151.3,106.9L150.5,107.3L150.6,105.2L154.3,108.4L156,108.6L168.5,104.1L171.2,104L171.5,103.5L170.9,103.6L172.5,102.8L174,100.3L177.8,99.3L181.2,97.3L188.2,96.1L189.8,96.1L193.9,98.7L193.9,99.4L193,97.9L190.8,96.8L190.4,97.2L191.8,101.4L193,102.3L195.5,102.8L198.7,102.4L202.6,99.4L203.7,97.2L203.9,94.3L207.6,94.5L211.2,91.4L213.4,87L213.4,83.9L213.6,88.1L212.6,90.1L208.6,94.3L212.4,95.2L214.7,94.7L214.2,91.2L215,90.9L215.2,89.8L214.9,88.8L214.3,89.1L214.8,87.8L213.2,83L212.4,75L212.7,73L213.4,74.6L212.6,72.6L213.1,68.7L216,66.3L216.3,62.4L218.7,58.8L226.4,56L226.9,58.4L231,61.3L232.1,65L235.3,66.8L238.1,66.2L241.9,62.9L240.9,55L243.2,48.1L241.6,47.2L239.4,49.4L238.3,48.3L236.3,48L235.7,45.5L234.2,45L234.2,43.1L234.5,42.4L236.8,42.6L236.6,42L237.4,42.1L233.6,42.2L234.4,41.4L233.5,39.9L235.3,39.2L234.7,38.2L235.2,38.8L234.6,39.3L233.4,38.6L234.3,37.9L233.9,36L235.4,35.4L236.2,35.8L236.4,35.1L239.2,35.2L238.8,33.6L240.4,34.1L239.9,33.4L241.1,33.2L241.4,32.5L244,33L244.3,32.1L245.1,32.8L245.4,31.1L246.5,32L247.9,32.1L248.3,31.5L250.6,32.2L251.8,31.6L251.2,29.8L252.9,31.2L253.1,29.7L254.2,31.1L255.6,30.2L256.5,30.9L261.4,31.4L263.7,32.8L271.8,33.4L273.4,31.7L272.8,29.3L273.6,28L274.8,29.5L276.1,29.8L277,27.3L280,28.2L281.3,27.5L281.8,26.8L281.3,26.2L282.9,25.2L291.5,27L292.2,25.6L289.6,24.8L288.8,22.9L281.9,22.7L279.8,20.2L278.2,20L276.7,17.5L278.9,18.9L278.8,15.1L274.1,17.9L272,18L271.7,17.4L271.3,18L270.8,17.3L270.5,18.5L268.7,18.2L268.6,18.9L266.3,18.2L266.9,18L266.1,17.2L265.8,18.2L264.7,17.7L263.7,18.6L264,19.1L262.5,18.6L261.6,19.5L259.8,18.5L261.1,16.9L262.2,17.3L261.3,16.3L259.7,18.2L259.7,19.4L258.6,20.1L257.8,19L258,19.7L256.9,19.8L255,18.6L256.6,20.6L256,21.1L255.7,20.2L254.3,19.7L255.1,21.9L253.6,20.8L254.4,21.6L253.4,21.8L252.7,21.1L252.8,20.2L251.6,20.7L251.4,21.8L249.8,21.5L247.3,23.2L247.1,22.3L246.7,23.3L245.4,22.6L244.2,23.8L243.2,23.1L243.6,24.4L242.3,25.3L242.3,24.6L241.2,25.3L241.2,24.2L239.9,25L238.5,24.7L236.8,25.8L233.6,25.8L234.6,24.2L231.9,26.6L232,27.4L228.9,27.8L232,26.3L232.7,25.1L230.8,26.3L232.1,24.7L230.2,24.6L230.1,23.4L229.6,23.9L228.8,23.2L230.6,20.3L225.8,22.4L226.9,21.4L225.2,21.6L226.6,19.7L223.8,20L220.4,18L219.4,18.7L219.9,16.6L218.4,17.4L217.9,18.5L217.1,17.4L217.7,17.4L216.2,17.3L216.7,16.9L215.7,15.7L216.5,15.9L216.7,15.2L215.5,13.9L215.4,13.4L216.4,13.2L215.7,12.8L216.4,12.8L215.2,10.7L216.8,10.7L216.5,9.2L217.5,8.7L216.8,8.1L217.4,7.7L217.2,6.3L216.5,6L217.6,5.8L216.3,4.8L217.8,4.8L216.8,3.7L218.8,4.3L217.3,2.6L217.1,1.7L217.7,1.9L216.7,1.1L216.2,-0.9L214.7,-2L215.9,-5.9L215.4,-5.4L215.5,-6L182.3,-6L183.9,-5.4L182.7,-5.2L182.2,-2.3L181.2,-1.4L181.2,0.2L181.8,0.2L181.7,1.6L182.7,1.7L182.5,2.8L181.1,1.6L181.3,2.2L179.5,1.5L180.6,2L179.1,2.8L180.4,3.1L178.8,3.5L179.9,3.8L179,3.9L180.2,5.3L179.2,6L180.7,7.2L179.1,7.1L180.1,8.3L179.6,8.7L179.6,11.2L180.4,11.3L179.6,12.2L181.2,14.7L179.9,15.7L181.2,16.7L183.2,16.3L183.9,16.9L183.5,17.2L184,18.3L184.7,18.4L185.3,17.2L186.7,17.2L186.6,18.2L189.1,20L188.9,20.7L190.6,20.4L190.6,21.3L192.1,22L190.3,21.7L189.6,20.8L190.5,22.6L191.6,22.8L191.9,24.2L191.9,23.3L192.5,23.2L193.7,25.2L193.4,24.1L193.9,23.6L194.6,25.9L196.1,26.6L195.8,27.5L194.5,26.2L194.8,27.2L193.2,28.4L195.8,28.2L196.1,28.7L194.7,28.6L192.4,30.9L189.2,32.4L189.5,33.5L188.5,33.4L188.4,32.7L187,33.3L188.1,34.3L187.7,34.5L188.8,34.6L189.6,33.8L190.9,34.3L190.6,33L191,33L192.4,34.4L189.4,34.5L190.5,37L187,38.3L186,40.9L184.9,39.5L184.9,40.5L184.9,37.3L184.4,38.2L183.9,36.6L183.2,39.5L183.7,40.1L182.9,40.3L183.4,40.9L182.1,40.4L182.5,41.7L181.2,41.6L181.4,42.4L178.5,42.4L179.5,43.1L178.1,43.3L178.6,43.9L177.6,44.1L171.7,43.5L171.9,44L171.2,44L172.6,43.9L173,44.6L173.5,43.8L176.5,44.3L177.8,45.9L176.1,46.8L173.2,46.1L175.7,47.1L176.3,48L175.1,47.8L175.7,48.5L176.6,48.2L175.8,48.9L176.7,49.8L176.4,50.9L175,49.9L176.2,52.3L175.2,52.5L176.3,54.2L174.9,54.1L174.1,52.7L174.6,54.1L173.6,54L175.8,56.1L173.3,54.1L175.8,56.8L174.6,56.7L175.1,57.8L174.5,58.3L174.2,57.8L174.1,58.6L175.1,58.8L175.6,59.9L173.7,62.6L174.7,65.8L173.5,65.7L173.2,69.2L173.7,69.5L172.8,69.6L172.9,71L171.8,71.3L170,76.6L168.4,78.9L167.9,78.7L168.2,77.9L166.7,77.5L166.2,77.9L166.1,77.3L164.2,78.2L163.6,77.5L158.7,77.8L158.3,78.5L159.1,79.7L156.8,79.6L154.5,82L154.2,83.9L155.6,86.4L154,88.5L151.6,87.9L147.2,89.1L142.4,88.6L142.7,87.9L143.8,87.7L143.2,86.3L144.4,84.3L143.2,83.6L143.2,82.4L139.2,75.9L141.3,77.1L142.3,76.9L140.6,74.4L141.4,73.7L142.9,73.9L143.3,72.6L142.8,71.2L141.6,71.2L140.4,68.9L138.3,67.4L136.6,63.8L136.9,63.5L136.2,63.1L136.5,62.1L135.7,61.6L136.2,61L135.8,60.1L135.1,61.6L134.4,61L134.6,57.9L133.9,57.3L134.6,56.8L132.7,56.8L133.6,55.7L132.3,54.9L133.2,54L134.3,49.7L133.6,48.5L134.3,48.1L131,49.3L132.4,46.9L131.7,47.2L131.4,46.3L131.2,48.1L130.1,49L130.3,47.3L129.7,47.9L130.3,46.6L128.6,47.9L129.1,44.7L128.2,42.8L128.4,40L127.6,39.6L128.3,39.1L127.7,38.8L129.4,37.6L130.4,39L129.9,37.6L128.2,37.4L128.2,36.2L127,37.2L126.2,36.4L126,37L125.8,36.2L125.2,36.7L124.7,35.5L124.4,36L124.8,34.7L123.9,34.6L123.2,33L124,32.3L122.9,29L123.7,27.2L124.3,28.8L124.4,26.7L122.2,27.3L123.4,30.6L122.2,31.9L121.5,29.5L120,29L121.3,29.9L121.4,31.6L120.1,31.3L122.2,33.1L121.9,34.2L122.5,34.8L122.1,35.5L121.2,35.2L120.7,38.1L120.4,37.4L120.3,38.4L120,37.4L119.9,38.7L118.2,38.5L118.2,39.3L116.8,39.6L116.2,38.2L115.4,37.7L115.2,38.2L114.9,37.1L114.1,37.3L115.7,38.7L115.4,39.5L112.1,40.6L111.8,41.2L113.4,41.2L113,41.8L112.1,42.5L110.1,42.5L111.3,42.8L110,43.3L111.1,43.5L109.8,44.5L108.7,44.3L108.7,45.8L101.9,51.3L100.9,49.6L100.2,51.5L97.3,52.4L93.6,52L92.3,52.8L93.5,51.3L91.7,52L92.1,51.2L91.4,52L91.5,51.3L90.6,51.3L92.2,50.7L90.4,50.2L90.6,51L90,51L89.9,50.1L89.6,51L90.2,51.9L88.2,51L91,48.9L89.5,49.6L89.6,48.2L89,48.3L89.1,49.3L87.1,48.9L83.8,47.4L83.3,46.1L80.6,45.1L79.2,42.3L80,40.4L79.7,39.5L80.5,40L79.6,39.1L79.8,38.4L81.2,39.3L81.2,40.8L82.4,39.4L84.5,41L85.6,41.1L84.2,40.5L84.8,39.5L89.1,38.2L85.1,39L84,40.2L83.5,39.4L84.1,39L82.6,38L84.8,36.9L83.8,36.9L85.2,35.4L87.7,34.6L85,35.3L84.4,34.7L85.6,34.4L83.6,34.4L84,33.7L85.3,33.1L85.8,31.9L88.4,31.3L85.7,31.7L86.1,30L85,32.6L83.9,33.4L83.5,33.1L83,34.1L82.7,32.8L85,32.4L82.8,32.4L82,31.5L81.9,32.6L81.2,32.5L80.6,33.3L81.8,33.1L82.5,34.1L80.3,34.9L80.1,33.2L79.4,35.1L78.8,33.4L78.5,34.9L78.1,33.2L77.6,34.2L76.8,33.1L76.8,31.4L78,30.1L78.6,30.8L79.3,28.8L78.7,32L79.5,31.5L79.9,29.7L81.3,29.8L81.6,30.6L82.6,30L81.5,29.7L82.1,28.9L84,28.7L86.2,27.4L83.7,28.5L83.1,28.3L83.4,27.1L82.2,28.3L81.3,27.1L80.6,27.2L83.4,25.8L83.8,24.4L86.2,23.6L85.9,23L84.6,23.7L84.3,22.5L86.7,20.2L88,19.3L89.2,19.5L88.2,21.6L88.2,24.1L89.3,20L90.6,18.7L93.2,18.3L91.4,18.3L92.2,17.1L89.3,19.3L88.8,19.1L89.7,18.1L86.2,19.9L85.2,18.8L85.7,20L84.7,20.2L85.3,20.3L84.9,21.7L83.6,21.6L82.4,23.2L82.4,24.9L81.4,25.3L81,24.4L81.9,23.9L81.3,24.1L81.2,22.8L81.9,22.3L79.8,23L81.2,22L80.2,22L80.5,21.5L80,22L81.4,19.8L80.5,20.2L78.6,23.4L77.7,22.6L78.1,22.2L77,22.3L77.7,21.6L76.5,21.4L77,20.8L76.3,20.4L77.6,19.8L77.1,18.7L77.7,18L79.2,19.3L80.7,19.3L81.5,15.4L80.8,15.6L80.9,14.8L79.7,15.6L79.6,16.6L77,17.3L75.8,16.1L77,16.7L76.2,15.3L74.5,14.2L77.5,15.3L78.8,16.6L78.6,15.6L77.1,14.6L79.7,13.2L79.1,12.8L76.2,14.1L74.9,12.2L75.7,12.2L75.9,13.2L76.3,11.6L75.2,11.7L75.2,10.9L76.2,10.4L78.9,11.6L79.6,10.5L84.5,9.8L85.9,10.2L85.8,10.9L86.8,10.6L86.7,11.3L88.8,9.1L91.9,10.3L92.4,11.4L91.2,12.4L92.7,12L93.4,12.5L93.2,13.4L93.7,12.2L92.3,10.2L94.2,9.6L96,10.1L95.4,9.4L98.3,8.3L95.6,8.8L95,7.6L97.2,4.8L94.5,6.1L94.9,6.7L94.3,7.4L95.4,8.9L94.9,9.3L94.1,9L91.9,10L92.3,9L88.5,8.4L89.7,6L88.9,7.7L88,7.8L88.3,8.7L87.7,8.6L88,9.5L87.4,9.9L85.2,9L83.8,9.4L83.3,9.3L84,8.7L82,9.4L81.8,8.8L78.7,10.4L77.6,9.7L76.7,10.1L77,9.5L75.6,8.9L77.2,9L75,8.4L75.6,8.1L74.9,7.7L76.8,6.8L77.8,8L77.3,6.7L80.5,6.5L75.6,7.1L75.1,6.3L76,5.6L74.6,5.8L76.6,5L79.5,5.6L80.8,4.8L82,5.2L81.3,4.6L79,5.3L76.6,4.5L76.3,3.9L78.2,3.8L76.3,3.3L78.8,3.4L77.4,3L78,2.7L74.8,2.8L75,1.2L76.5,1.5L76.2,1.2L76.7,0.9L75.8,0.9L78,-0.1L77.6,-0.3L78.5,-1L80.9,-0.7L81.5,-0.1L80.4,0.3L83.2,-0.1L82.8,1.4L83.6,0L85.2,1L84.2,0L87.8,0.5L88.8,-0.5L90.4,-0L90.7,-0.5L89.5,-0.8L87.8,0.2L82,-0.2L81.4,-0.8L83.3,-1.1L78.8,-1.4L76.4,-0.8L75.9,-1.1L76.3,-1.8L78.5,-2.5L76,-3.7L75.8,-4.8L77.4,-4.6L79.1,-2.3L80.2,-3.2L78.4,-3.9L79,-4.8L81.5,-3.4L80.8,-4.6L82.9,-4.8L82.4,-2.5L83.3,-4.1L84.1,-3.2L86.8,-3.1L84.3,-3.8L83,-5.1L84.2,-5L83.5,-6L87.1,-6L88.4,-4.6L88.2,-3.7L88.8,-4.1L87.7,-6L92.2,-6L92.2,-3.5L93.9,-3.6L92.1,-3.8L92.7,-6L95.8,-5.4L95.4,-6L366,-6L366,298ZM3.5,75.1L7.3,73.8L8,74.2L8,75.4L9.9,76.2L9.3,77L6.6,77.3L4.9,79.2L3.3,79.7L-0.9,78.7L0.6,80L5.6,80.9L7.8,79.3L9.4,79.3L9.9,80.1L13.7,81.3L16.5,85.2L18.1,85.8L19,91.7L21.1,97.3L22,97.9L21.7,99L22.3,98.7L27.2,101L28.9,104.2L31.4,106L30.2,107.3L33.2,113.4L33.1,112.8L31.3,112.6L29.8,111.2L25.8,111.7L29.7,111.6L34,115.5L35.1,119.3L32.2,122.9L35.4,124.5L37,121.7L43,122.3L46.5,124.6L47.3,128.4L45.7,133.9L43.6,135.8L42,134.6L43,135.6L41.3,135.7L43.1,135.8L42.4,136.7L43.1,136.6L43.1,137.2L41.2,138.1L40.5,137.2L39.6,138.5L38.1,138.9L38.6,139.2L40.1,138.5L40,140.7L35.4,142.5L38.1,142.2L38.3,142.6L37,143.3L38.3,143L38.7,143.7L40.5,144L44.5,143.5L43.9,144.3L44,146.7L41.3,147.9L40.5,149.9L38.6,149.7L34.4,152.2L29.8,151.1L25.6,151.8L25.3,152.4L24,150.9L22.8,151.8L22.9,150.9L22.1,150.9L22.2,151.7L19.5,149.9L20.8,151.5L18.7,152.6L15.4,153L14.5,152.3L14.2,152.9L15.3,153.2L15.2,154.2L11.5,153.6L11,155.2L10.7,154.4L7.4,152.4L3.1,154L2.3,153.2L2.1,156.2L1.5,156.5L2,157.2L0.8,158.2L0.7,159.4L-0.5,159.6L-1.9,158.1L-2.9,158.2L-3.9,157L-3.7,156.2L-4.8,157L-4,157.3L-4,158L-6,157.7L-6,148.6L-5,148.7L-4.3,148L-4.5,146.7L-3.6,145.8L-0.3,145.3L3,146.2L6.1,146.1L6.5,143.5L8.7,141.9L11.6,138.3L8.7,140.7L6.5,141L4.7,143.3L3.8,143.5L1.5,143.2L-1.1,140.2L-2.5,141.1L-4.8,141.1L-4.8,140.3L-2.9,139.5L-5,139.4L-5.5,137.9L-6,138.5L-6,132.6L-4,131.2L-2.8,127.8L-1.9,127.5L-2.8,127.6L-3.4,126.7L-2.2,124.9L-2.7,125.1L-3.6,123.9L-2.9,122.4L-6,122.9L-5.3,119.7L-3.6,118.2L-0.9,117.3L-1.3,116.7L1.1,117.3L3.4,116.5L5.5,118.1L4.9,115.7L6,115.3L7.3,117.3L8.9,116.5L6.9,116.5L5.4,113.6L7.1,111.2L5.9,110.7L5.8,108.9L7.5,108L7.7,107.4L7,107.1L8,105.9L7.5,104.9L8,104.2L6.8,105.4L5.9,104.5L5,106.7L4.2,106L4.5,104L3.6,104.9L0.8,100.5L2.9,95.4L6.1,94.2L1.4,93.9L1.3,95.4L-0.7,95.4L-0.8,96.3L-2.4,97L-2.9,96.2L-3.4,97L-4,95.7L-4.6,96L-5.8,95.1L-5.3,97.9L-6,98.1L-6,45.2L-6,45.8L-2.6,44.5L3.1,44.4L3.1,43.4L6.1,43.9L5.2,45.6L5.8,46.3L5.2,47.6L-2.3,53.6L-3,53.2L-2.4,54.5L-4.9,54.6L-5.7,53.9L-2.7,55.2L-0.4,54.7L-2.2,56.8L-3,56.4L-5.9,58.1L-2.4,56.9L-3.2,58.4L-4.6,58.8L-4.5,59.6L-2.6,58.8L-3,58.4L1.2,57.6L2.8,56.5L6,57.2L14.9,56.8L16.3,58L16.9,59.9L15,62L13.3,67.6L11.2,69.8L10.5,72L8.6,73.7L5.8,73.9ZM228.5,21.9L229.4,21.5L227.6,25.2L226.9,24.8L226.4,25.4L226.4,24.6L225.3,25.3L224.9,23.6L226.4,23.3L224.9,23.2L225.1,22.2L225.3,22.7ZM255.8,297.4L252.8,298L255,296.4ZM245.2,289.6L245.2,291.3L244,291.9L242.9,290.9L244,288.7ZM121.9,260.7L121.7,262.5L121,261.8L119,261.9L119.2,261.1ZM179.4,259L179.9,259.7L177,259.9L175.3,259.6L175.8,259L175.1,258.8ZM175.6,256.8L172.9,255.9L174.7,256L174.2,255.4L179.9,256.8ZM174,254.6L173.2,254L173.3,253.1L177.4,254.3L176.7,254.9ZM160,237.1L158.8,235.2L161.4,237.6L161.6,238.1L160.3,237.3L163.2,240L162.5,239.8L163,240.5L162,240.4L162.1,239.5L160.2,238.1ZM156.9,235.7L156.9,236.3L156.2,235.8L155,232.3L156,231.7L154.9,229.5L155.3,228.7L156.6,231.5ZM158.7,231.9L157.8,230.5L156.9,230.7L156.1,229.9L157,229.2L157.2,227.7L159.4,231ZM21.6,218.1L21.5,219.8L20,216.6ZM22.8,152.7L22,154.2L21.1,154.5L18.6,153.4L20.7,151.9ZM66.8,139.3L67.2,139.9L66.1,140.2L64.8,139.1L63.9,139.4L63.8,138.8L66,138.6ZM74.2,119.8L73.3,121.3L72.7,121.3L73.8,118.7ZM128.9,101L129.4,101.9L127.6,101.9L126.7,101.1L127.7,100.2ZM118.2,94.2L118.6,95.5L117.7,95.7L117,95.4L118,95.6L117.6,95.2L116.2,95L116,94.1L116.8,94.6L116.4,93.6L114.9,93L116.3,92.7ZM125.4,93.2L126.1,91.7L125.9,93.4L124,97.5L123.2,96.1ZM162.4,92L161.7,94L159.2,93.1L158.4,92.5L159,89.6ZM4.1,41.8L5.1,41.6L3.7,42L2.6,40.7L2.9,40L4.6,41ZM8.6,39.3L7.8,40.6L6.4,39.5L4.5,40.1L4.3,38.4L3.8,39.6L3.2,39.2L3.3,37.6L3.9,37L5.6,37.2L6.3,38.1L5.3,39L8.2,39.1L8,40ZM23.6,15.6L23.5,16.5L22.9,16.1L23.3,18.3L22.4,18.4L22,16.4L22.6,16.8L22.7,15.1ZM233.2,44.7L233,45.4L231.8,45.3L230.4,44.1L231.6,43.3L232.7,43.7ZM108,69.9L106.5,70.8L105.3,69.8L106.6,68.8L106.5,67.8L108.8,66.7ZM133.6,49.5L133.6,50.9L130.6,51.7L130.2,50.7L132.4,49.4L132.4,48.8ZM77.5,34.8L77.6,36.6L76.9,37L76.7,33.3ZM77.7,28.5L77.6,29.6L77.6,28.7L76.7,28.7L76.4,30.8L76.1,29.5L76.7,28.5L75.7,28.4L76.3,27.6L76,27ZM79.3,27.1L78.7,28.5L77.9,28.2L77.5,25.7L78.4,25.8ZM80.4,24.2L80.6,26.4L79.4,26.6L78.2,25.3ZM138.9,93.4L139.9,93.8L139.9,94.5L136.3,95.1L136.8,94L137.7,94L137.4,93ZM73.9,-0.7L77,-0.1L74.4,0.8L74.5,0.1L73.4,-0.1ZM-3.2,117L-2.7,117.1L-3.2,117.9L-5.9,119.5L-6,115.4L-4.7,115.8L-4.1,117.2ZM149.9,102.2L150.5,102.8L150.1,103.7L149.5,103.5L150,103L149.2,103.2L149.6,102.7L148,102.9L147,103.8L147.4,104.4L146.8,103.7L145.2,103.6L145.2,102.4L146.2,102.3L145.2,101.7L146.2,101L145.1,100.1L146.4,100.4L147.1,99.5L146.9,100.4L147.1,99.8L147.6,100.8L148.4,100.5L148.4,99.7L147.1,99.2L146.1,99.8L146.4,98.8L145.9,98.6L147.5,98.1L147.5,99.5L149.4,99.5L149.7,100.2L148.9,101.3ZM133.9,97.5L133.7,98.6L130.6,98.9L126.8,97L127.6,96.2L126.8,95.2L128.7,94.4L131.8,96.4L132.3,95ZM123.8,93L122.7,93.4L118.8,92.7L119.4,91.9L118.1,91.1L118,92.1L117.1,89.1L115.5,87.5L116.5,87.8L115.4,86.9L120.7,85.4L122.5,86.5L121.7,87.5L122.1,87.8L123.3,87.1L123.5,85.4L124.5,87.2L122.8,87.8L124.1,87.8L125.3,89.9L124.7,89.9L124.8,92.1ZM179.4,62L177.4,65.9L174.3,75.9L173.4,77.1L173.3,72.1L175,68.1L176,67.7L178,62.2L178.8,61.5ZM195.8,54.5L196.2,55.1L195,55.7L195,56.4L193.8,56.3L193.5,57.8L193.5,59.9L194.8,61L192.7,62.1L193,63.1L190.4,64.4L190.8,64.6L189.8,66L190.3,66.3L189.6,67.1L188.1,67.5L189.4,65.1L188.6,65.5L188.8,64.6L187.7,62.8L188.4,61.2L188,58.9L192.7,53.9L193.3,53.8L193.8,55.1L194.2,53.8ZM205.9,22.1L205.5,22.9L204.8,22.5L205.7,21.9L204.6,22.6L204.3,20.9L204.2,22.7L203.3,22.2L204.5,22.8L204.5,23.9L203.6,24.6L203.3,23.8L202,24.2L201,21.6L201.4,22L202.3,21.1L202.5,22.6L203.2,21L203.5,21.3L203.1,20.5L202.9,20.9L202.2,20.3L203.1,19.7L206.5,21.4ZM22.6,19.5L23.2,19L22.4,20L22.9,20.3L22,20.5L22.8,20.8L22.3,21.2L22.7,21.5L21.6,22L22.4,23.2L21.6,23.7L22.1,24.4L21.1,27.2L20.2,26.5L21.2,21.9L20.6,22.4L19.9,21.7L20.5,22.3L19.6,23.1L19.1,21.9L18.1,22.2L17.5,21.3L19.3,20.9L19.5,21.4L19.8,20.7L20.3,21.3L21.2,20.3L20.1,19.9L19.6,18.5L19.4,18.9L18.2,18.6L18.9,17.6L20.2,18.2L19.4,17.8L20.9,16.4L20.3,19.7L21.6,18.4L22.2,19.3L21.6,19.6ZM231.9,45.7L232.7,46.6L231.2,46.1L230.2,47.6L229.5,47.4L229,48.4L227.5,49L227.5,49.6L225.9,49.2L224.1,49.8L223,52.8L221.7,53.8L221.2,53.6L221,52.9L223,50.6L220.1,49L220.2,48L221.4,47.8L219.8,45.7L221.2,45.6L222,46.9L223,45.2L223.6,45.8L224,44.6L226.3,44L226.9,44.6L229.2,44.2ZM223.8,40.4L221.8,39.6L225.3,39.3L226.8,37.8L227.6,38.9L229.3,39.2L230.2,41.1L228.8,41.2L228.6,42L228,41.4L226.1,43.2L225.3,42.8L225,41ZM116.3,292.1L116.4,293.5L114.9,296.1L115.3,298L105,298L105,295.7L104.2,294.9L103.6,291.8L102.1,291.6L102.5,286.5L103.5,288L105.4,288.4L108,286.7L111.5,282.4L111.9,283.3L113.1,283.5L113.3,284.7L113.5,284L114.3,284.3L113.9,285.8L115.2,286L113.8,287L115,287.1L115.7,288.1L115.1,288.7ZM105.7,269.4L106.8,268.5L105.6,267.1L106.6,266.4L107,264.3L107.6,264.6L110.5,262.2L112,263L112.5,258.5L113.1,258.3L114.3,270.3L112.9,272.9L112.9,276.3L112,277.4L112.5,278L111.3,279.8L111.4,280.9L110.3,280.5L110.2,279.4L107.7,278.3L107.8,277.2L108.8,276.5L106.5,275.7L107.8,273.5L106.2,273.6L105.9,272.7L107.3,271.5L105.7,270.2ZM135.6,95.3L136.7,96.1L134.9,98L134.8,99.8L134.2,98.5L134.5,97.7L132.8,94.7L134.3,94.1L132,92.6L133.8,93.2L132.9,92.1L133.6,91.8L132.9,91L128.9,91.1L128.3,89.1L127.4,88.9L128.5,88.3L128.1,87L127.4,86.8L127.8,85.7L126.1,84.8L127.4,84.8L125.6,83.7L128.1,83.6L128.3,84.2L129.7,83.5L129.7,82.3L130.8,82.3L131.1,81.4L129,80.2L131.8,80.9L133.3,80.5L133.1,81.4L132.4,81.4L132.9,82.7L131.9,83.1L133,82.9L133.2,83.6L132.3,83.8L133.1,83.8L133.4,84.8L134.9,82.1L134.7,81L135.7,83.7L134.5,84.8L135.3,84.3L135.8,84.9L135.5,80.9L134,80.8L138.1,78.4L140.6,79.5L139.7,81.1L140.5,84.1L137,87.2L139,88.9L139.3,89.9L136.9,90.7L136.1,91.9L135.4,91.5L136.8,92.4L136.6,93.9L134.4,93.9L134.3,94.8ZM81,15.9L80.9,18.7L79.4,19.2L77.9,17.7L80,16.6L80.3,15.8Z\"></path><path d=\"M111.1,194.4L114.2,196.6M110.6,194.4L108.5,194.6M110.6,194.4L111.1,194.4M113,205.9L114.2,204.6L113.7,200.8L115.1,197.4L114.2,196.6M107,208.8L108.8,207.3L113.1,205.9M365.5,26.2L364.5,26.2M82.5,127.1L84.5,128.6L84.3,130.6L85.3,131.8L84.9,134.8L83.2,135.6M294.4,145.8L294.5,154.3M302.5,162.5L302.7,165.8M317.5,174.9L306.3,168.6M329.4,182.2L326.1,179.3L320.5,176.2M320.5,206L324.2,200.1L324.6,197.3L329.6,195.8L333.6,196.7L334.5,195.5L334,192.1M319.2,95L315.8,93.7L313.6,94.8L311.3,98.5L308.5,96.6L307.4,96.6L304.9,97.1L302.9,98.4L301.6,97.8L296.7,98.8L295,100.2L294.3,99.9L293.4,101.1L292.4,103.8L293.9,108.8L292.5,109.4L292.3,113.1L293.3,117.7L292.2,118.1L292.4,119.9L291.1,119.6L290.2,120.9L291,124.9L292.3,126.3L293,129.5L294.9,130.6L294.5,131.5L296.9,134.6L297,136.1L294.5,140.5L295.6,143.7L294.4,145.8M302.5,162.5L300.2,162.9L296.5,160L295.1,157.6L294.5,154.3M306.3,168.6L302.7,165.8M320.5,176.2L317.5,174.9M334,192.1L334.3,189.7L333.6,188.5L334.6,188.2L334.8,186.9L334.3,184.7L333.3,183.4L331.3,183.3L329.4,182.2M312.8,208.5L315.9,207L318.6,206.9L320.5,206M322.2,81.9L323.1,82.7L322.5,83.2L323.7,84L322.3,86.4L320.9,86.1L321,89.6L319.2,95M72.6,196.6L70.7,190.1L69.7,188.2L67.9,187L65.4,182.8L64,182.1L60.1,184.1L56.2,184.5L55.8,183.3L53.5,182L52.6,180.5L52.6,178.5L52.1,178L51.3,178.5L52,176.8L50.6,177.8L50.5,176.2L49.5,177L48.9,176L47.3,176.5L46,175.9L46.7,175.2L45.4,175.6L43.7,173.5L43.9,172.7L43,173.3L42.9,172L40.7,172.2L41.7,171.3L41.5,170.2L40.1,171.3L40,169.5L39.4,170.8L38.6,169L37.4,170.2L36.3,169.4M183.6,166L186.4,167.6L188.5,165.9L189.9,163.3L188.8,161.1L189.1,158.9L186.5,155.6L186.6,153.9L185.6,152.1L182.5,150.7L176.8,145.2L173.9,145.6L173.3,144.7L173.6,141L171.9,139.4L170.6,139.6L167.6,138.2L167.9,135.9L166.6,134.5L160.1,134.2L158.5,133.6L158.6,131.8L157.5,131L157.1,129.2L158,127.1L153.5,123.3L153.7,121.8L155.5,120.4L157.9,114.4L157.6,113.1M108.5,194.6L106.4,194.1L105.7,195.9L102.9,195.1L101.2,195.9L99.3,195.5L98.2,196.2L96.7,194.4L97.6,190.3L97.2,188.6L98.7,185.2L99.2,181.5L102.9,176.7M83.9,136.7L82.7,135.2L77.9,135.5M77.9,135.5L76,135L72.3,136.4L69.4,136.5L67.3,135.2M102.9,176.7L105,172.1L105.2,170.3L104,167.1L105,165.7L102.7,161.9L99.8,162.8L97.3,159L97.9,158.9L97.6,157.2L95.6,156.3L94.1,154.3L93.8,152.9L92.1,150.9L92.7,150.2L92.1,150L92,148.4L89.9,146L90.3,145.5L89.3,143.8L90,143.4L89.9,141.8L88.8,140.8L88.8,139.7L86.1,137.5L83.8,136.6L82.5,137.1L79.7,136.4L78,137.6L75,137.4M75,137.4L73.3,137.7L72.3,138.9M69.9,139L67.1,137.2M-5,258.3L-3,258.6L-2.3,261.1L-1.1,260.5L0,261.2L0.4,259.8L1.1,259.8L2.4,261.3L6,261.7L7.8,264.3L9.9,265.5L10.6,264.9L14.2,266.2L17.8,269.5L21,273.7L27.2,278.7L28.6,281.6L32.1,282.3L33.3,280.4L34,280.3L35.2,281.2L35.1,282.5L37,282.6L37.7,284.7L36.4,286.6L36.7,288.8L37.5,289.8L39.6,289.7M118.6,114.9L118.4,114L116.6,113.7M118.6,114.9L116.5,113.9M118.6,115L118.6,114.9M139.6,136.7L135.5,136.8L134.3,134.7L133.1,134.6L132.4,133.5L133.4,130.5L135.2,129L135.4,123L132.1,120.6L129.6,120.4L128,118.9L127.4,119.3L124.2,116.2L121.1,115.4L119.5,115.7L118.6,114.9M139.6,136.7L139.6,136.7M145.5,142.2L142.6,139.5L142.5,137.4L139.6,136.7M166.1,153L167.4,156.1L169,157.4M169,157.4L169,157.4M169,157.4L167.8,161.8L163.2,162.2L161.6,160L158.4,160L156.7,158.4L155.6,156L154.6,156.5L154.3,155.3L152.9,155.2L152.9,153.6L154.2,152.9L154.3,150.1L151.6,149.2L150.8,147.8L148.7,147.1L145.9,143.9L145.5,142.2M8.6,292.5L9.9,289.8M17.8,292.1L17.6,289.3L15.7,287.9L9.9,289.8M8.6,292.5L5.1,297.9M193.9,163.5L194.9,163.4M194.9,163.4L196.4,163L197.5,161.5L201.5,162.8L203.5,161.7L206,161.8L209.2,160.4L210.8,158.4L214.2,157.9L217.8,155.3L219.8,152.5L219.3,146.5L219.7,145.1L221.1,144L219.7,141L216.7,139.5L216.3,137.9L214.7,136.3L215.1,135.6L214.4,133.6L211.8,130L209.9,129.1L204.3,129.7L198.9,126.4L196,125.7L192.6,121.1L188.1,119.7L190.1,116.5L193.2,114.8L194.5,109L193.9,106.3L195.1,102.6M194.4,167.4L193.4,164.2L193.8,163.5M299,25.9L300.6,25.3L302.2,22M299,25.9L298.3,27.2L296.4,28L293.4,25.8L292,26.4M302.2,22L304.3,18.8L309.2,15.8L313.6,17.4L314.1,18.7M314.1,18.8L316.4,18L319,15.2L321.5,14.8L323.7,11.8L325.4,12.7L331.6,11.2M307.9,67.7L307.8,68.2L309.1,68.5L310,69.8L309.5,72.4L307.8,75.3L308.1,77.3L307,77.8L307.2,79.2L303.2,79.2L301.6,80.6L302.8,84.7L300.5,85.2L298.7,87.3L294.4,88.2L291.1,90.5L291.5,91.5L288.7,90.9L287.7,91.4L287.7,92.3L286.5,92.1L285.4,93.2L285.2,92L284.3,92L283.8,90.8L281.3,88.8L281.6,88.1L278.3,86.2L277.1,86.6L274.1,85.8L272.3,84.1L272.1,82.5L268.1,82.9L265.5,81.6L262,81.7L261.7,81.1L260.2,82L258.9,80.2L258.5,77.9L257.3,77L257,74.9L253.8,72.8L253.6,71.6L252.1,72.2L250.5,71.5L249.1,72.1L247,71.6L243.5,69L240.7,68.1L239.4,67L238.9,65.4M180.1,189.1L183.2,192.3L185.4,193.3L192.8,193L193.7,192.3L196.4,192.6L195.9,197.8L194.5,201L195.5,207.6L194.3,208.9L194.7,214.7L192.8,217.1L195.2,221.7L194.6,223.2L196.4,224.1L195.6,224.2L195.5,226.1L198.6,227.7L202.5,228L203.1,227.2L204,228.5L206,228.7L207.1,230.1L206.8,232L208,233.3L209.6,233.2L209.5,234.3L210.6,235.6L215.8,233.5L217.6,234.1L218.3,235.4L221.2,235.8L222.6,237.9L223.9,235.5L225.3,234.8L227.9,236.8L227.3,237.4L226.3,237.1L225.4,238L225.8,239.7L227.1,240.6L227.2,241.7L230.1,243.5L230.1,244.4L228.9,244.9L228.7,246.8L232.7,246.4M232.7,246.4L232.7,246.4M232.7,246.4L239.8,248.2L242.5,247.5L244.5,248.3L246.8,248.3L250.5,249.6L253.8,248.5L256.7,244.8L258.3,244.1L264.5,242.4L266.2,243.2L268.2,242.9L272.6,241L273.8,238.7L272.9,237.4L273.1,236.1L271.3,233.7L273.2,225.6L274.9,224.9L275.9,226.8L279.3,227.9M139.7,177.2L139.6,177.1M139.7,177.2L139.6,177.2M102.4,188.6L104.9,190.9L107.5,190.8L109.9,188.7L112.7,188.9L114.2,186.6L115.5,186.6L118.5,183.9L121.3,183.1L121.8,182.1L125,180.1L132.3,179.2L133.5,177.6L135.5,177.1L135.6,175.8L138,176L139.7,177.2M180.1,189.1L179.6,188.1L178.2,187.5L176.1,188.1L174.4,187.8L172.2,184.6L169.2,184.9L166.3,184.1L165.1,184.2L163.9,186.6L161.8,187.4L160,186.6L158.3,187.4L155.1,185.4L152.9,185.4L152.5,184.1L149.2,182.2L145.9,181.4L144,180L143.5,178.4L141.9,178.4L139.7,177.2M287.1,228.1L287.1,226.3L284.2,225L280.9,227.3L279.7,226.7L279.3,227.9L280.5,228.6M280.5,228.6L282.7,230.1L282.9,229.5L284.2,231.5L285.4,231.5L286.7,232.6M280.5,228.6L286.1,228.5L287.3,229.1M266.8,242.7L272.3,238.9L271.8,234.6M362.6,52.4L361.4,51.2L362.4,48.7L364.9,51.1M356.8,62.4L357.7,62.7L358.9,62L361.5,58.6M351.6,69.8L348.5,69.2L346.6,71.6L344.9,70.4M361.5,58.6L363.1,55.1L362.6,52.4M365.5,51.6L364.9,51.1M312.4,63L313.3,67.2L317.2,67.3L321.5,69.2L324.7,72.9L323.1,73.9L323.3,74.5L329.7,77.5L331.7,76.5L332.4,75.2L331.9,74.7L332.8,73.5L332.5,72.3L334.7,72L338.8,68.4L341.5,68.2L344.6,69.5L344.9,70.4M351.6,69.8L354.3,67.8L354.5,65.8L356.8,62.4M58,201.3L56.9,199.1L57.3,197.4L55.7,194.9L51.4,191.9L48.3,191.2L42.8,196.8L39.9,198.1L36.8,198.4L33.9,200.3L32.7,200.6L29.4,198L27.5,197.8L26.2,198.5L22.1,198.5L19.2,200.6L17.2,200.8M58.6,203.8L58,201.3M68.1,233.5L67.8,234.1L66,232.8L65.5,231.1L65.9,228.5L67.5,227.5L68.7,223.3L68.1,219.9L66.7,217.9L67.3,215.4L66.3,211L64.3,209.8L63.1,206.9L60.9,205.7L59.6,203.9L58.6,203.8\" fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><text class=\"land\" text-anchor=\"middle\" x=\"51\" y=\"211.9\">ФРАНЦІЯ</text><text class=\"land\" text-anchor=\"middle\" x=\"294.4\" y=\"113.1\">РУСЬ</text><text class=\"land\" text-anchor=\"middle\" x=\"202.4\" y=\"200.9\">УГОРЩИНА</text><text class=\"land\" text-anchor=\"middle\" x=\"320.2\" y=\"251.7\">ЧОРНЕ</text><text class=\"land\" text-anchor=\"middle\" x=\"320.2\" y=\"266.8\">МОРЕ</text><text class=\"land\" text-anchor=\"middle\" x=\"123.2\" y=\"152.9\">НІМЕЦЬКЕ КОРОЛІВСТВО</text><g data-place=\"0\"><circle class=\"halo\" cx=\"294.5\" cy=\"156.3\" r=\"11\"></circle><circle class=\"pin\" cx=\"294.5\" cy=\"156.3\" r=\"4.3\"></circle><text x=\"285.5\" y=\"173.3\" text-anchor=\"end\">Київ</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"66.8\" cy=\"172.7\" r=\"11\"></circle><circle class=\"pin\" cx=\"66.8\" cy=\"172.7\" r=\"4.3\"></circle><text x=\"75.8\" y=\"187.7\" text-anchor=\"start\">Реймс</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"320.1\" cy=\"236.4\" r=\"11\"></circle><circle class=\"pin\" cx=\"320.1\" cy=\"236.4\" r=\"4.3\"></circle><text x=\"311.1\" y=\"239.4\" text-anchor=\"end\">Херсонес</text></g></svg>",
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" fill-rule=\"evenodd\" d=\"M366,-6L366,298L-6,298L-6,12.3L-2.9,9.8L3.8,2.1L6.6,-6Z\"></path><path d=\"M362.1,239.7L355.5,237.6L351.1,237.4L342.4,238.6L338,237.3L335.5,235.4L329.2,228.3L328.1,221.4L323.9,214.6L321.7,208.4L317.6,203.1L313.5,200.9L311.1,196.4L305.7,190.5L302.7,184.6L294.3,181.1L285.8,174.8L282.6,173.8L271.9,173.6L270.4,173.2L268.9,170L267.9,169.5L257.4,166.9L248.2,167.9L243.1,166.7L220.6,166.9L217.8,168.1L212.6,172.2L206.3,173.9L204.9,175.5L203.2,179.4L198.7,182.6L190.1,184.6L183.7,182.1L179.3,186.4L175.4,188.1L168.4,188L165.8,187.2L164.8,185.8L169.3,182.7L168,179.3L166.9,178.4L164.7,181.2L159.5,180.4L157.2,183.6L158.5,184.9L158.5,186.9L157,189.6L151.2,189.6L148.2,196.1L146.7,195.9L144.5,190.9L143.2,190.1L135.5,193.7L137.3,196L140.3,197.1L139.1,198.8L136.9,200L126.7,201.3L119,200.3L117.1,201.2L113.8,207L110.6,208.2L110.6,209.3L114.5,211.7L114.5,213.6L113.3,215L111.8,214.7L107.9,210.6L106.3,210L103,210.3M280,296.4L277.2,288.5L272.9,285.7L269,280.4L266,277.9L262.2,269.5L259.4,265L258.4,262.7L258.6,260.8L255.2,257.2L246.3,255.7L242.2,254.2L240.4,251L238.9,249.7L237.3,251.8L232.5,252.9L227.6,257L221.6,257.5L219.7,256.5L219,258.7L216.9,260.4L213,261.8L210.2,261.8L208,265L205.6,265.8L205.2,267.3L203,266.1L200.8,265.9L198.9,266.8L197.1,270.3L190.9,272.7L183.9,270.9L180.5,273.7L174.5,277.1L172.2,277.3L165.7,276L150.2,279.5L145.7,276L143.6,277.1L143.2,273.8L139,273.7L138.1,272.7L138,270.7L140.3,266.2L139.6,263.2L131.8,261.8L130.9,260.3L130.3,255.2L129.1,254.2L126.1,256.4L123.3,256.8L116.1,253.1L116.1,252L117.4,250.9L117,250L114,248.7L111.5,248.6L111.2,243.9L109.9,240L101.2,231.2L106.3,223.8L106.5,222L104.3,218.7L103.9,213.4L101.1,207.5L97.7,204.1L93.9,202.2L90.4,202.9L86.9,206.7L84.9,207.5L84,204.5L86.2,199.1L89.7,195.2L93.6,193.2L94.4,192.1L94.7,189.3L93.6,187.7L91,187.9L86.9,189.8L82.6,193.6L79.5,194.9L76.2,199.7L73.4,199.2L73.1,195.2L74.6,190.8L78.3,187.4L79,184.9L78.4,182.8L75.5,181.5L70.1,181L68,181.8L64.7,188.7L62.9,190.1L61.3,189.5L60.4,187.4L61.2,184.4L59.4,180.8L56.2,178.8L54.3,178.9L41,184L35.9,184.4L34.5,183.9L29.6,178.9L23.8,178.8L20.8,177.8L22.6,175.4L29.1,170L24.4,168.6L22.2,169.3L17.7,173.5L14.9,174.5L13.3,173.6L9.8,168.7L9.2,165.8L6.3,164.7L3.9,160.9L2.1,159.9L-0.1,156L-3.6,152.6M-4.7,146.1L-3.1,145L-3.1,142.6L-4.5,140.7M188.4,296.1L183.5,287.9L175.6,284.8L173.8,282.5L171.3,282.5L168.1,280.9L161.5,280.1L160.3,277.1M191.8,23.3L186,17.8L185.5,14.5L187.2,9.9L189.8,6.4L189.5,4.7L184.9,3L183.3,0.9L184.3,-2.5L186.5,-5.8M342,58.8L341.3,58.8M364.8,67.5L362.7,63.3L361.4,63.6L361.2,67.5L361.8,67.9L361.2,69.8L354.8,70.4L350.6,69.8L349.4,68.3L349.8,64.4L348.7,61.9L344.9,60.4L340.3,60L338.4,58.8L340.4,57.8L342,58.8L344.9,58.8L343.4,56.7L346.2,56.4L347,55.6L346,50.3L346.2,47.9L347.7,46L349.8,46.9L347.8,43.9L344.9,42.5L345.5,40.8L344.2,39.2L343.2,41.2L342.3,40.4L341.3,35.4L339.5,35.5L338.4,34.8L338.4,31.6L337.7,31.6L337,33.4L333.5,31.6L333.5,30.6L335.2,30.3L336.4,29L337,25.1L338.7,24.1L342.5,23.5L342.6,22.5L341.4,21.4L341.9,19.5L343.9,19.6L344.2,19L344.2,9.1L345.6,6.5L349.4,3.1L350.4,3.7L350.8,6.2L351.9,6.5L353,5.7L351.9,1L356.3,-2.7L355.2,-3.4L354.7,-4.8\" fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><text class=\"land\" text-anchor=\"middle\" x=\"242.4\" y=\"32.9\">ФЛАНДРІЯ</text><text class=\"land\" text-anchor=\"middle\" x=\"242.4\" y=\"241.5\">ФРАНЦІЯ</text><g data-place=\"0\"><circle class=\"halo\" cx=\"129\" cy=\"254.2\" r=\"11\"></circle><circle class=\"pin\" cx=\"129\" cy=\"254.2\" r=\"4.3\"></circle><text x=\"139\" y=\"259.2\" text-anchor=\"start\">Мелен</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"272\" cy=\"140.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"272\" cy=\"140.6\" r=\"4.3\"></circle><text x=\"281\" y=\"158.6\" text-anchor=\"start\">Реймс</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"97.8\" cy=\"191.3\" r=\"11\"></circle><circle class=\"pin\" cx=\"97.8\" cy=\"191.3\" r=\"4.3\"></circle><text x=\"87.8\" y=\"188.3\" text-anchor=\"end\">Сен-Дені</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"198.1\" cy=\"120.3\" r=\"11\"></circle><circle class=\"pin\" cx=\"198.1\" cy=\"120.3\" r=\"4.3\"></circle><text x=\"198.1\" y=\"108.3\" text-anchor=\"middle\">Суассон</text></g><g data-place=\"4\"><circle class=\"halo\" cx=\"91.8\" cy=\"38.5\" r=\"11\"></circle><circle class=\"pin\" cx=\"91.8\" cy=\"38.5\" r=\"4.3\"></circle><text x=\"101.8\" y=\"43.5\" text-anchor=\"start\">Ам’єн</text></g><g data-place=\"5\"><circle class=\"halo\" cx=\"121.5\" cy=\"147.9\" r=\"11\"></circle><circle class=\"pin\" cx=\"121.5\" cy=\"147.9\" r=\"4.3\"></circle><text x=\"132.5\" y=\"148.9\" text-anchor=\"start\">Санліс</text></g><g data-place=\"6\"><circle class=\"halo\" cx=\"96.3\" cy=\"204.1\" r=\"11\"></circle><circle class=\"pin\" cx=\"96.3\" cy=\"204.1\" r=\"4.3\"></circle><text x=\"86.3\" y=\"217.1\" text-anchor=\"end\">Париж</text></g></svg>"
+  ],
+  "stops": [
+    {
+      "paragraph": 1,
+      "pin": 0,
+      "town": "Мелен",
+      "date": "12 липня, мабуть, 1058",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 5,
+      "pin": 0,
+      "town": "Київ",
+      "date": "За літописом, 1037",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 18,
+      "pin": 1,
+      "town": "Реймс",
+      "date": "1049, за нотаткою",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 19,
+      "pin": 2,
+      "town": "Херсонес",
+      "date": "1049, за нотаткою",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 21,
+      "pin": 1,
+      "town": "Реймс",
+      "date": "1051 або 1049",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 30,
+      "pin": 1,
+      "town": "Реймс",
+      "date": "23 травня 1059",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 35,
+      "pin": 2,
+      "town": "Сен-Дені",
+      "date": "1060",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 46,
+      "pin": 3,
+      "town": "Суассон",
+      "date": "1063",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 51,
+      "pin": 4,
+      "town": "Ам’єн",
+      "date": "1069",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 53,
+      "pin": 5,
+      "town": "Санліс",
+      "date": "Між 1060 і 1069",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 61,
+      "pin": 6,
+      "town": "Париж",
+      "date": "1075",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 69,
+      "pin": 5,
+      "town": "Санліс",
+      "date": "2011, рік світлини",
+      "map": 1,
+      "approx": false
+    }
+  ],
+  "glossary": [
+    {
+      "word": "худо́ба",
+      "meaning": "Свійські тварини, яких тримають у господарстві. Тут велика рогата худоба.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "силомі́ць",
+      "meaning": "Проти чиєїсь волі, насильно.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "гра́мота",
+      "meaning": "Тут офіційний документ, який видав король.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "хре́стик",
+      "meaning": "Невеликий хрест. Тут знак під документом.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "літо́пис",
+      "meaning": "Давній запис історичних подій рік за роком.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "хро́ніка",
+      "meaning": "Запис подій у тому порядку, у якому вони відбувалися.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "го́род",
+      "meaning": "У літописі — місто. Не плутайте з горо́дом, де садять овочі.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "писе́ць",
+      "meaning": "Людина, яка в давній Русі переписувала книжки від руки.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "са́га",
+      "meaning": "Давня скандинавська або ісландська оповідь про героїв.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "фре́ска",
+      "meaning": "Картина, написана фарбами по ще вологій штукатурці.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "посо́л",
+      "meaning": "Людина, яку володар послав із дорученням до іншого володаря.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "сва́тати",
+      "meaning": "Просити згоди на шлюб для себе або для когось іншого.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "нарече́на",
+      "meaning": "Майбутня дружина.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "заручи́тися",
+      "meaning": "Дати одне одному обіцянку одружитися.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "колі́но",
+      "meaning": "Тут покоління в родоводі. Діти — перше коліно, онуки — друге.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "черне́ць",
+      "meaning": "Чоловік, який дав обітницю жити за монастирським статутом. Те саме, що монах.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "єпи́скоп",
+      "meaning": "Духовна особа високого сану в християнській церкві.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "псалти́р",
+      "meaning": "Книжка з псалмами, тобто релігійними піснями зі Старого Завіту.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "посо́льство",
+      "meaning": "Тут посли, яких відправили разом із дорученням.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "анна́ли",
+      "meaning": "Записи історичних подій за роками, те саме, що літопис.",
+      "source": "УМІФ · СУМ-20"
+    },
+    {
+      "word": "благослови́ти",
+      "meaning": "Попросити для когось Божої ласки, звичайно молитвою і хресним знаком.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "освяти́ти",
+      "meaning": "Тут надати сан за церковним обрядом.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "П’ятдеся́тниця",
+      "meaning": "Християнське свято на п’ятдесятий день від Великодня. Ще його звуть Трійцею.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пе́рвісток",
+      "meaning": "Перша дитина в родині.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "граф",
+      "meaning": "Титул знатної людини в Західній Європі. Граф часто правив цілою областю.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "корона́ція",
+      "meaning": "Урочистий обряд, під час якого монарх дістає корону.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "архієпи́скоп",
+      "meaning": "Духовна особа, вища саном за єпископа.",
+      "source": "УМІФ · СУМ-20"
+    },
+    {
+      "word": "пи́сар",
+      "meaning": "Людина, яка писала й переписувала документи.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "нужде́нний",
+      "meaning": "Дуже бідний, такий, що терпить нужду.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "скри́вджений",
+      "meaning": "Той, кому завдали кривди, з ким повелися несправедливо.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "чесно́та",
+      "meaning": "Добра риса вдачі людини.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "престо́л",
+      "meaning": "Трон монарха. Тут королівська влада.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "опіку́н",
+      "meaning": "Той, кому доручили дбати про дитину та її справи.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ре́гентство",
+      "meaning": "Тимчасове правління замість монарха, наприклад, поки він малий.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "удова́",
+      "meaning": "Жінка, у якої помер чоловік і яка не вийшла заміж удруге. Те саме, що вдова.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "спусто́шити",
+      "meaning": "Знищити все навколо, не залишити нічого цілого.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "лівр",
+      "meaning": "Старовинна французька срібна монета, а також міра ваги.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "відлучи́ти",
+      "meaning": "Тут вигнати людину з церковної громади за провину.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "вівта́р",
+      "meaning": "Тут святе місце в церкві, де правлять службу. Права на вівтар давали монастиреві прибуток.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "кири́лиця",
+      "meaning": "Давня слов’янська абетка. На ній ґрунтується й українська.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "по́чет",
+      "meaning": "Люди, які супроводжують поважну особу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "уря́дник",
+      "meaning": "Тут службовець при дворі.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "сенеша́ль",
+      "meaning": "Головний управитель двору у франків та у Франції.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "карбува́ння",
+      "meaning": "Виготовлення монет.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "кано́нік",
+      "meaning": "Священник католицького собору.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "обі́тниця",
+      "meaning": "Урочиста обіцянка, часто дана Богові чи святому.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пу́стка",
+      "meaning": "Покинута, порожня будівля.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "кошт",
+      "meaning": "Гроші, витрати. Власним коштом — за свої гроші.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "бу́лла",
+      "meaning": "Грамота або послання папи римського.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "аба́тство",
+      "meaning": "Католицький монастир із його володіннями.",
+      "source": "УМІФ · СУМ-20"
+    },
+    {
+      "word": "надгро́бок",
+      "meaning": "Камінь, плита чи пам’ятник на могилі.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "руко́пис",
+      "meaning": "Тут давня книжка, написана від руки.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "глаго́лиця",
+      "meaning": "Друга давня слов’янська абетка, несхожа на кирилицю.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "князі́вна",
+      "meaning": "Незаміжня дочка князя.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    }
+  ],
+  "years": [
+    {
+      "paragraph": 6,
+      "date": "1018 або 1019",
+      "event": "Ярослав одружився з Інгігердою, майбутньою матір’ю Анни.",
+      "link": "Чия родина в Софії ↗"
+    },
+    {
+      "paragraph": 8,
+      "date": "Приблизно 1024–1032",
+      "event": "Народилася Анна. Точного року ніхто не записав.",
+      "link": "Чия родина в Софії ↗"
+    },
+    {
+      "paragraph": 13,
+      "date": "1043",
+      "event": "За хронікою Ламберта, посли повернулися від Генріха III з відмовою.",
+      "link": "Про що мав розпитати єпископ ↗"
+    },
+    {
+      "paragraph": 18,
+      "date": "1049",
+      "event": "Цей рік стоїть у реймській нотатці про посольство по Анну.",
+      "link": "Про що мав розпитати єпископ ↗"
+    },
+    {
+      "paragraph": 24,
+      "date": "1051 або 1049",
+      "event": "Анна вийшла за Генріха I й стала королевою Франції.",
+      "link": "Десятий рік Філіппа ↗"
+    },
+    {
+      "paragraph": 25,
+      "date": "1052 або 1050",
+      "event": "Народився Філіпп.",
+      "link": "Десятий рік Філіппа ↗"
+    },
+    {
+      "paragraph": 1,
+      "date": "12 липня, мабуть, 1058",
+      "event": "Генріх I видав грамоту про кухарів, а Анна й сини дали на неї згоду.",
+      "link": "Два хрестики ↗"
+    },
+    {
+      "paragraph": 30,
+      "date": "23 травня 1059",
+      "event": "Філіппа коронували в Реймсі.",
+      "link": "Великі літери ↗"
+    },
+    {
+      "paragraph": 33,
+      "date": "Жовтень 1059",
+      "event": "Папа Миколай II написав Анні листа.",
+      "link": "Великі літери ↗"
+    },
+    {
+      "paragraph": 35,
+      "date": "4 серпня 1060",
+      "event": "Помер Генріх I.",
+      "link": "Разом із матір’ю ↗"
+    },
+    {
+      "paragraph": 42,
+      "date": "1061 або 1062",
+      "event": "Анна вийшла за графа Рауля.",
+      "link": "Лист Жерве ↗"
+    },
+    {
+      "paragraph": 48,
+      "date": "1063",
+      "event": "Під грамотою із Суассона поставили підпис кирилицею.",
+      "link": "Два слова кирилицею ↗"
+    },
+    {
+      "paragraph": 51,
+      "date": "1069",
+      "event": "В Ам’єні Рауль і Анна скріпили дар церкві.",
+      "link": "Два слова кирилицею ↗"
+    },
+    {
+      "paragraph": 58,
+      "date": "1069",
+      "event": "Філіпп написав, що мати відновила церкву в Санлісі.",
+      "link": "Що лишиться ченцям ↗"
+    },
+    {
+      "paragraph": 59,
+      "date": "1074",
+      "event": "Помер Рауль.",
+      "link": "Мати короля ↗"
+    },
+    {
+      "paragraph": 61,
+      "date": "1075",
+      "event": "Анна підписала останню відому нам грамоту.",
+      "link": "Мати короля ↗"
+    },
+    {
+      "paragraph": 62,
+      "date": "Після 1075",
+      "event": "Анна померла. Рік, місце й могила невідомі.",
+      "link": "Мати короля ↗"
+    }
+  ],
+  "family": {
+    "before": [
+      {
+        "name": "Ярослав Мудрий",
+        "note": "<p><strong>Батько — Ярослав Мудрий.</strong> Київський князь. У реймському записі його звуть Оресклавом.</p>"
+      },
+      {
+        "name": "Інгігерда",
+        "note": "<p><strong>Мати — Інгігерда, на Русі Ірина.</strong> Дочка шведського короля Олафа. Померла 10 лютого 1050 або 1051 року.</p>"
+      }
+    ],
+    "beside": [
+      {
+        "name": "Анна",
+        "note": "<p><strong>Анна.</strong> Луняк називає шістьох її братів: Володимира, Ізяслава, Святослава, Всеволода, В’ячеслава та Ігоря. Сестри — Єлизавета й Анастасія. Іноді до сестер додають Агату, дружину англійського вигнанця Едуарда, але певних доказів немає.</p>"
+      },
+      {
+        "name": "Генріх I",
+        "note": "<p><strong>Перший чоловік — Генріх I.</strong> Король Франції з династії Капетингів. Помер 4 серпня 1060 року.</p>"
+      },
+      {
+        "name": "Рауль",
+        "note": "<p><strong>Другий чоловік — граф Рауль.</strong> Коли він одружився з Анною, у нього вже була дружина Елеонора. Помер 1074 року.</p>"
+      }
+    ],
+    "after": [
+      {
+        "name": "Філіпп",
+        "note": "<p><strong>Син — Філіпп I.</strong> Народився 1052 або 1050 року. Король Франції.</p>"
+      },
+      {
+        "name": "Роберт",
+        "note": "<p><strong>Син — Роберт.</strong> Помер малим.</p>"
+      },
+      {
+        "name": "Гуго",
+        "note": "<p><strong>Син — Гуго.</strong> Граф Вермандуа, один з очільників першого хрестового походу.</p>"
+      },
+      {
+        "name": "Емма, можлива дочка",
+        "note": "<p><strong>Емма.</strong> Невідомо, чи була вона дочкою Анни. Про дочку пише хроніст, хоч Фліш не дуже йому тут довіряє. За здогадом Талі Заяць, Емма могла бути дитиною Матильди Фризької, попередньої дружини короля.</p>"
+      }
+    ]
+  },
+  "afterword": {
+    "id": "mify",
+    "title": "Що про неї розповідають",
+    "body": [
+      "<p>Про Анну часто чують раніше, ніж про неї читають. Ось що розповідають, а поруч — що видно в джерелах.</p>",
+      "<ul>\n<li><strong>Анна навчила французів їсти виделкою й митися.</strong> Про застілля й гігієну так пише київський бібліотечний довідник 2022 року, але джерела там не названо.</li>\n<li><strong>Генріх був старим і неписьменним.</strong> На весіллі він мав від сорока одного до сорока трьох років. А хрестик на грамоті ще не доводить, що людина не вміла писати.</li>\n<li><strong>Анна сама правила Францією.</strong> Опікуном малого короля був граф Балдуїн. Але син написав, що прийняв королівство разом із матір’ю, і викреслити її теж не можна.</li>\n<li><strong>Рауль викрав її в лісі.</strong> Давні джерела говорять про шлюб, а не про викрадення. Цю історію знаємо з книжки 1643 року.</li>\n<li><strong>На Анниному Євангелії присягали всі французькі королі.</strong> До Реймського собору книжка потрапила 1574 року. Реймська бібліотека припускає, що на ній присягали, але тільки від часів Генріха III.</li>\n<li><strong>Її дочкою була баварська свята Едігна.</strong> За переказом, Едігна жила в дуплі старої липи. Луняк відносить її життя майже цілком до легенд.</li>\n</ul>"
+    ]
+  },
+  "world": [
+    "<strong>1043.</strong> Русь востаннє пішла морем на Царгород.",
+    "<strong>1046.</strong> Андрій, який жив на Русі вигнанцем, став угорським королем.",
+    "<strong>1049.</strong> 3 жовтня папа Лев IX відкрив собор у Реймсі.",
+    "<strong>1051.</strong> Русин Іларіон став київським митрополитом.",
+    "<strong>1054.</strong> У ніч на 20 лютого у Вишгороді помер Ярослав. У Франції під Мортемером потрапив у полон граф Рауль.",
+    "<strong>1066.</strong> Навесні на небі бачили комету Галлея. Того ж року Вільгельм переміг при Гастінгсі й завоював Англію.",
+    "<strong>1067.</strong> 1 вересня помер граф Балдуїн, опікун Філіппа.",
+    "<strong>1068.</strong> Половці перемогли Анниних братів на річці Альті.",
+    "<strong>1073.</strong> Двоє Ярославичів виступили проти свого брата Ізяслава."
+  ],
+  "witness": [
+    "<p>Найміцніше стоять грамоти. Їх складали за життя Анни, і писали їх не для того, щоб розповісти про неї. Тому вони й кажуть про неї тільки мимохідь. Королева дала згоду, сиділа в суді, поставила підпис. Частина грамот дійшла до нас лише в пізніших копіях.</p>",
+    "<p>Архієпископ Жерве й папа Миколай II писали про Анну тоді, коли вона жила. Але папа хвалив, як годилося в листах, а Жерве сам був учасником придворної бурі.</p>",
+    "<p>Хроністи писали пізніше. Кларій знає багато, але плутає дати. «Історія франкська» одна каже, що Анна повернулася додому. Коли про щось розповідає лише один давній свідок, у примітці стоїть знак †.</p>",
+    "<p>Київський літопис допомагає побачити місто, батька, матір і братів. Про саму Анну він мовчить.</p>"
+  ],
+  "unknown": "<ul>\n<li><strong>Дитинство.</strong> Де й коли народилася Анна? Чого її вчили і якими мовами вона говорила?</li>\n<li><strong>Обличчя.</strong> Певного прижиттєвого портрета ми не знаємо. <a href=\"#e22\">Що означало слово «rufam»</a>, волосся чи походження?</li>\n<li><strong>Сватання.</strong> Чи саме її пропонували Генріхові III?</li>\n<li><strong>Дорога.</strong> Скільки було посольств і яким шляхом вона їхала?</li>\n<li><strong>Підпис.</strong> Чия рука вивела <a href=\"#e49\">два слова кирилицею</a>?</li>\n<li><strong>Другий шлюб.</strong> Чи вийшла вона за Рауля з власної волі?</li>\n<li><strong>Віра.</strong> Луняк пише, що у Франції Анна мусила перейти на латинський обряд. Таля Заяць бачить і сліди зв’язку зі східним християнством. Що думала вона сама?</li>\n<li><strong>Дочка.</strong> Чи була Емма дитиною Анни?</li>\n<li><strong>Смерть.</strong> Де, коли й у якій країні вона померла?</li>\n</ul>",
+  "sourceIntro": "<strong>Як читати посилання.</strong> Номер біля абзацу веде до примітки. Натисніть на назву джерела, щоб відкрити саме його. Уривки подано мовою джерела, бо їхній зміст уже є в розповіді. Позначка <strong>†</strong> означає, що про це каже лише один давній свідок. ЕІУ — «Енциклопедія історії України», IEU — англійська мережева «Енциклопедія України».",
+  "sources": [
+    {
+      "id": "ev0",
+      "title": "Джерела",
+      "body": [
+        "<p><strong>Ті, хто жив тоді або невдовзі.</strong></p>",
+        "<ul>\n<li>Грамоти Генріха I та Філіппа I у виданні Моріса Пру, <a href=\"https://archive.org/details/recueildesactedd00fran\">Recueil des actes de Philippe Ier</a>, Париж, 1908.</li>\n<li>Листи й грамоти, пов’язані з Анною: <a href=\"https://epistolae.ctl.columbia.edu/woman/116.html\">Epistolae</a>, Колумбійський університет. Латина з англійським перекладом.</li>\n<li>Лист архієпископа Жерве до папи Олександра II — у книжці Огюстена Фліша, <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">с. 19, прим. 4</a>.</li>\n<li>Кларій, Вандомські аннали, «Житіє Літберта», «Історія франкська» — <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Sources.html\">серед документів у книжці Луняка</a>.</li>\n<li>«Літопис руський», переклад Леоніда Махновця, Київ, 1989: <a href=\"http://litopys.org.ua/litop/lit08.htm\">роки 1037–1067</a>, <a href=\"http://litopys.org.ua/litop/lit09.htm\">1068–1073</a>.</li>\n</ul>",
+        "<p><strong>Ті, хто досліджував.</strong></p>",
+        "<ul>\n<li>Дмитро Вортман і Микола Котляр, <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">«Анна Ярославна»</a>, «Енциклопедія історії України». Дві статті на одній сторінці.</li>\n<li>Євген Луняк, <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus.html\">«Анна Руська – королева Франції в світлі історичних джерел»</a>, 2010. У мережевому виданні немає номерів сторінок.</li>\n<li>Михайло Грушевський, <a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">«Історія України-Руси», т. II</a>.</li>\n<li>Наталія Полонська-Василенко, <a href=\"https://spadok.org.ua/books/natalia-polonska-istoriya-tom1.pdf#page=132\">«Історія України», т. 1, с. 129</a>, 1972.</li>\n<li>Огюстен Фліш, <a href=\"https://archive.org/details/lergnedephilip00flic\">Le règne de Philippe Ier</a>, Париж, 1912.</li>\n<li>Емілі Джоан Ворд, <a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Diplomatic Women</a>, 2021.</li>\n<li>Таля Заяць, <a href=\"https://www.medievalists.net/2016/12/gloriosa-regina-alien-queen-reconsiderations-anna-yaroslavnas-queenship-r-1050-1075/\">анотація статті про королівську владу Анни</a>, 2016.</li>\n<li>Надія Нікітенко, <a href=\"https://nrpcult.ukma.edu.ua/article/download/361957/347160/840939\">«Княжий портрет у Софії Київській…»</a>, 2026.</li>\n<li>Катерина Богуславська, <a href=\"https://nrpcult.ukma.edu.ua/article/download/184216/183954\">стаття про пам’ять про Анну</a>, 2019.</li>\n<li><a href=\"https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CA%5CN%5CAnnaYaroslavna.htm\">«Енциклопедія України»</a> (англійською), <a href=\"https://www.bm-reims.fr/PATRIMOINE/manuscrits.aspx\">Реймська бібліотека</a>, <a href=\"https://archivesetmanuscrits.bnf.fr/ark:/12148/cc97529g/cb1\">Національна бібліотека Франції</a>.</li>\n</ul>"
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Де розходяться свідчення",
+      "body": [
+        "<p><strong>Коли було весілля.</strong> Пру виводить 1051 рік, а Луняк — 1049-й. Багато залежить від того, чи вірити єпископові Елінану, який рахував Філіппові роки. Від цього міняється й вік хлопця на коронації та в день батькової смерті. Роки в розповіді пораховано за Пру, бо цю дату приймають найчастіше.</p>",
+        "<p><strong>Як читати лист Жерве.</strong> Про опікунів короля в латині сказано: «At custodes ipsius non aeque graviter ferunt». Дослівно це «але його опікуни переносять це не так тяжко». Луняк і Фліш зрозуміли навпаки, ніби й опікунам прикро.</p>",
+        "<p><strong>Чия рука.</strong> Кириличний напис на грамоті 1063 року певний. Невідомо, хто його зробив. Пру схилявся до самої Анни, Вортман допускає і когось із її почту.</p>",
+        "<p><strong>Анна чи Агнеса.</strong> Луняк вважає, що у Франції королеву звали Анною. Але в копіях однієї грамоти 1060 року, яку видав Пру, стоїть «Agnetis».</p>",
+        "<p><strong>Хто підробив листа.</strong> Вортман називає Моріса Дрюона. Тіточка каже, що листа «віднайшли» ще в XIX столітті. Обидва сходяться на тому, що Анна його не писала.</p>"
+      ]
+    },
+    {
+      "id": "ev1",
+      "title": "Абзаци оповіді",
+      "body": []
+    },
+    {
+      "id": "ev2",
+      "title": "До хронології",
+      "body": [
+        "<table>\n<thead>\n<tr><th>Рік</th><th>Джерело</th></tr>\n</thead>\n<tbody>\n<tr><td>1018 або 1019</td><td>Луняк. Абзац 6.</td></tr>\n<tr><td>1024–1032</td><td>Ворд, Луняк, Котляр. Дату 1032 Луняк пояснює пізньою звісткою про дочку без імені. Абзац 8.</td></tr>\n<tr><td>1043</td><td>† Літопис; † Ламберт за Грушевським. Абзаци 12–13.</td></tr>\n<tr><td>1049</td><td>† Нотатка в реймському Псалтирі. Абзац 18.</td></tr>\n<tr><td>1051 або 1049</td><td>Пру — 19 травня 1051 року; Луняк — 14 травня 1049-го; Грушевський — 1049 або 1050 рік. Абзац 24.</td></tr>\n<tr><td>1052 або 1050</td><td>Пру й Вортман — 1052; Луняк — 1050. Абзац 25.</td></tr>\n<tr><td>Мабуть, 1058</td><td>Меленська грамота. Абзаци 1–3.</td></tr>\n<tr><td>1059</td><td>Пру, Ворд; лист папи. Абзаци 30–34.</td></tr>\n<tr><td>1060</td><td>Пру. Місце смерті та поховання — † Кларій. Абзац 35.</td></tr>\n<tr><td>1061 або 1062</td><td>Фліш, Котляр, Луняк. Абзац 42.</td></tr>\n<tr><td>1063</td><td>Каталог Національної бібліотеки Франції. Абзаци 46–49.</td></tr>\n<tr><td>1069</td><td>Фліш; Пру. Абзаци 51 і 58.</td></tr>\n<tr><td>1074</td><td>Луняк. Абзац 59.</td></tr>\n<tr><td>1075</td><td>Пру, с. 191. Абзац 61.</td></tr>\n<tr><td>Після 1075</td><td>Луняк і Вортман — до 1079 року; Фліш — до 1089-го. Абзац 62.</td></tr>\n</tbody>\n</table>"
+      ]
+    },
+    {
+      "id": "ev3",
+      "title": "До родинного дерева",
+      "body": [
+        "<p><strong>Батьки, брати й сестри.</strong> <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Birth.html\">Луняк, «Рік народження»</a>. Про Агату там сказано лише «в якості припущення».</p>",
+        "<p><strong>Чоловіки.</strong> Генріх — <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>; Рауль — <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/2Marriage.html\">Луняк, «Другий шлюб»</a>; Елеонора — <a href=\"https://archive.org/details/lergnedephilip00flic/page/19/mode/1up\">Фліш, с. 19</a> (пише «Haquenez»).</p>",
+        "<p><strong>Діти.</strong> <a href=\"https://archive.org/details/lergnedephilip00flic/page/1/mode/1up\">Фліш, с. 1</a> і <a href=\"https://archive.org/details/lergnedephilip00flic/page/2/mode/1up\">с. 2</a>; <a href=\"https://discovery.ucl.ac.uk/10143025/3/Ward_10.1515_fmst-2021-0016.pdf\">Ворд, с. 423</a>; про Гуго — <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Вортман, ЕІУ</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev4",
+      "title": "До подій у світі",
+      "body": [
+        "<p><strong>1043.</strong> <a href=\"http://litopys.org.ua/litop/lit08.htm\">Літопис, переклад Махновця</a>; що похід був останній — <a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</p>",
+        "<p><strong>1046.</strong> <a href=\"http://litopys.org.ua/hrushrus/iur20105.htm\">Грушевський</a>.</p>",
+        "<p><strong>1049.</strong> <a href=\"https://archive.org/details/recueildesactedd00fran/page/n28/mode/1up\">Пру, с. XVII, прим. 2</a>.</p>",
+        "<p><strong>1051.</strong> <a href=\"http://litopys.org.ua/litop/lit08.htm\">Літопис, переклад Махновця</a>.</p>",
+        "<p><strong>1054.</strong> <a href=\"http://litopys.org.ua/litop/lit08.htm\">Літопис, переклад Махновця</a>; <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/2Marriage.html\">Луняк, «Другий шлюб»</a>.</p>",
+        "<p><strong>1066.</strong> Про комету — <a href=\"http://litopys.org.ua/litop/lit08.htm\">Махновець, примітка</a>; про Гастінгс — <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Death.html\">Луняк, «Смерть і місце поховання»</a>.</p>",
+        "<p><strong>1067.</strong> <a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, с. XXXII</a>.</p>",
+        "<p><strong>1068.</strong> <a href=\"http://litopys.org.ua/litop/lit09.htm\">Літопис, переклад Махновця</a>.</p>",
+        "<p><strong>1073.</strong> <a href=\"http://litopys.org.ua/litop/lit09.htm\">Літопис, переклад Махновця</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev5",
+      "title": "До місць",
+      "body": [
+        "<p><strong>Карта.</strong> На ній є й місця, про які лише згадують документи. Херсонес позначено лише тому, що про нього питав реймський священник. Там, де він стояв, тепер Севастополь. У Сен-Дені поховали її чоловіка.</p>",
+        "<p><strong>Місця сьогодні.</strong> <a href=\"https://www.chantilly-senlis-tourisme.com/wp-content/uploads/2023/05/Guide-de-promenade-en-francais-avec-plan_compressed.pdf\">Путівник Санліса</a>; <a href=\"https://nrpcult.ukma.edu.ua/article/download/184216/183954\">Богуславська, с. 8</a>; про українську церкву — <a href=\"https://risu.ua/en/ukrainians-purchase-church-in-senlis-france_n65146\">RISU</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev6",
+      "title": "До легенд і нерозв’язаних питань",
+      "body": [
+        "<p><strong>Що про неї розповідають.</strong> Про застілля й гігієну — <a href=\"https://lukl.kyiv.ua/wp-content/uploads/2020/11/%D0%90%D0%BD%D0%BD%D0%B0-%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0.pdf\">довідник бібліотеки імені Лесі Українки, 2022</a>. Про вік Генріха — <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Situation.html\">Луняк, «Передумови шлюбу»</a>. Про присягу на Євангелії — <a href=\"https://www.bm-reims.fr/PATRIMOINE/manuscrits.aspx\">Реймська бібліотека</a>. Про Едігну — <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Death.html\">Луняк, «Смерть і місце поховання»</a>.</p>",
+        "<p><strong>Віра.</strong> <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Biography/Queen.html\">Луняк, «Анна Руська – королева Франції»</a>; <a href=\"https://www.medievalists.net/2016/12/gloriosa-regina-alien-queen-reconsiderations-anna-yaroslavnas-queenship-r-1050-1075/\">Заяць, анотація</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev7",
+      "title": "Одне речення",
+      "body": [
+        "<p><a href=\"https://archive.org/details/recueildesactedd00fran/page/n43/mode/1up\">Пру, грамота XIII, с. 40, і с. XXXII</a>: «dum ego Philippus, filius ejus, admodum parvulus, regnum una cum matre suscepissem». Переклад з латини наш.</p>"
+      ]
+    },
+    {
+      "id": "ev8",
+      "title": "Мовні джерела",
+      "body": [
+        "<p>Словоформи — за ВЕСУМ та словниками Українського мовно-інформаційного фонду НАН України (УМІФ). Наголоси в словнику сторінки — за УМІФ.</p>",
+        "<p>Значення — за СУМ-20, УМІФ та «Великим тлумачним словником сучасної української мови» (ВТС). Позначка «копія slovnyk.me» означає, що статтю СУМ-20 прочитано в дзеркальній копії. Джерело названо в кожній картці.</p>"
+      ]
+    },
+    {
+      "id": "credit",
+      "title": "Світлини й карта",
+      "body": [
+        "<p>Зображення зменшено, частину з них обрізано.</p>",
+        "<p>Береги й русла річок на карті — <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Це сучасні обриси. Межі держав XI століття не показано.</p>"
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "sofiia",
+      "width": 600,
+      "height": 394,
+      "alt": "Старий малюнок. Два ряди постатей у довгому вбранні, вгорі князь тримає модель церкви",
+      "caption": "Княжа родина в Софії. Чия вона, дослідники сперечаються<small><a href=\"https://commons.wikimedia.org/wiki/File:Yaroslav_the_Wise_and_his_family_(fresco)_by_Westerveld.jpg\">Копія малюнка Абрагама ван Вестерфельда, 1651, фрагмент</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Yaroslav_the_Wise_and_his_family_(fresco)_by_Westerveld.jpg\">Княжа родина в Софії</a> · Копія малюнка Абрагама ван Вестерфельда, 1651, фрагмент · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "vesillia",
+      "width": 530,
+      "height": 331,
+      "alt": "Середньовічна мініатюра. Єпископ стоїть між королем і нареченою, обоє в коронах",
+      "caption": "Весілля Анни й Генріха. Так його уявляли майже через триста років<small><a href=\"https://commons.wikimedia.org/wiki/File:Henry1%2BAnneKiev.jpg\">«Великі французькі хроніки», 1332–1350, фрагмент</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Henry1%2BAnneKiev.jpg\">Весілля Анни й Генріха</a> · «Великі французькі хроніки», 1332–1350, фрагмент · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "hramota",
+      "width": 250,
+      "height": 442,
+      "alt": "Аркуш пергаменту з латинським текстом. Унизу ліворуч хрестики й напис кирилицею",
+      "caption": "Грамота 1063 року про два вівтарі. Кириличні літери — унизу ліворуч<small><a href=\"https://commons.wikimedia.org/wiki/File:DiplomaPhilip_I_AbbeyStCrepin.png\">Канцелярія Філіппа I, 1063</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:DiplomaPhilip_I_AbbeyStCrepin.png\">Грамота 1063 року про два вівтарі</a> · Канцелярія Філіппа I, 1063 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "debi",
+      "width": 250,
+      "height": 358,
+      "alt": "Гравюра. Жінка в короні й покривалі в круглій рамі з латинським написом",
+      "caption": "Анна на гравюрі 1643 року. Портрет вигаданий, а в рамі стоїть інше ім’я — Adelais<small><a href=\"https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0_%D0%90%D0%BD%D0%BD%D0%B0_%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0._Koroleva_Anna_Jaroslavna._La_reine_Anne._Anne_de_Kyiv.png\">Жак де Бі, 1643</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0_%D0%90%D0%BD%D0%BD%D0%B0_%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0._Koroleva_Anna_Jaroslavna._La_reine_Anne._Anne_de_Kyiv.png\">Анна на гравюрі 1643 року</a> · Жак де Бі, 1643 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "pidpys",
+      "width": 440,
+      "height": 275,
+      "alt": "Коричневі літери АНА РЪИНА на жовтому пергаменті, вище три хрестики",
+      "caption": "«АНА РЪИНА» зблизька. Чия це рука, напевно не відомо<small><a href=\"https://commons.wikimedia.org/wiki/File:DiplomaPhilip_I_AbbeyStCrepin.png\">Канцелярія Філіппа I, 1063, фрагмент</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:DiplomaPhilip_I_AbbeyStCrepin.png\">«АНА РЪИНА» зблизька</a> · Канцелярія Філіппа I, 1063, фрагмент · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "abatstvo",
+      "width": 600,
+      "height": 375,
+      "alt": "Довга кам’яна будівля з церквою і високою дзвіницею під синім небом",
+      "caption": "Колишнє абатство святого Вінсента в Санлісі. Більшість будівель постала вже після Анни<small><a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent_depuis_l%27est.jpg\">P.poschadel, 2011, фрагмент</a> · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent_depuis_l%27est.jpg\">Колишнє абатство святого Вінсента в Санлісі</a> · P.poschadel, 2011, фрагмент · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a>"
+    },
+    {
+      "file": "yevanheliie",
+      "width": 430,
+      "height": 269,
+      "alt": "Сторінка, писана глаголицею у два стовпці, з маленьким малюнком у літері",
+      "caption": "Реймське Євангеліє, глаголична частина. Її переписали 1395 року<small><a href=\"https://commons.wikimedia.org/wiki/File:Texte_du_Sacre1.jpg\">З видання Луї Леже, 1899, фрагмент</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Texte_du_Sacre1.jpg\">Реймське Євангеліє, глаголична частина</a> · З видання Луї Леже, 1899, фрагмент · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "napys",
+      "width": 440,
+      "height": 275,
+      "alt": "Постамент статуї. На ньому написано Anne de Kiev Reine de France",
+      "caption": "Напис під статуєю в Санлісі. «Анна Київська, королева Франції»<small><a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">P.poschadel, 2011, фрагмент</a> · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Senlis_(60),_ancienne_abbaye_Saint-Vincent,_statue_d%27Anne_de_Kiev,_%C3%A0_gauche_du_portail.jpg\">Напис під статуєю в Санлісі</a> · P.poschadel, 2011, фрагмент · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/fr/\">CC BY-SA 2.0 FR</a>"
+    }
+  ],
+  "visit": [
+    "<h3>Куди можна поїхати</h3>",
+    "<ul>\n<li><strong>Київ, Софія Київська.</strong> У <a href=\"https://st-sophia.org.ua/\">соборі</a> можна побачити фреску княжої родини й самому подумати, хто на ній.</li>\n<li><strong>Київ, Львівська площа.</strong> У сквері стоїть <a href=\"https://kyivpastfuture.com.ua/pamyatnyk-anni-yaroslavni/\">маленька Анна</a> скульптора Костянтина Скритуцького.</li>\n<li><strong>Санліс, колишнє абатство святого Вінсента.</strong> Статуя з новим написом стоїть біля входу. Тепер тут приватний ліцей, і, як каже <a href=\"https://www.chantilly-senlis-tourisme.com/wp-content/uploads/2023/05/Guide-de-promenade-en-francais-avec-plan_compressed.pdf\">путівник</a>, двері відчиняють на Дні європейської спадщини.</li>\n<li><strong>Санліс, церква святих Бориса і Гліба.</strong> Стару церкву <a href=\"https://risu.ua/en/ukrainians-purchase-church-in-senlis-france_n65146\">купила 2013 року</a> українська греко-католицька єпархія. Борис і Гліб були Анниними дядьками.</li>\n<li><strong>Реймс.</strong> У <a href=\"https://www.cathedrale-reims.fr/\">соборі</a> коронували французьких королів, хоча нинішня будівля пізніша за Анну. Реймське Євангеліє зберігає <a href=\"https://www.bm-reims.fr/PATRIMOINE/manuscrits.aspx\">міська бібліотека</a>.</li>\n<li><strong>Сен-Дені.</strong> У <a href=\"https://www.saint-denis-basilique.fr/\">базиліці</a> поховано Генріха I.</li>\n</ul>",
+    "<p>Перед поїздкою перевірте години роботи. У Києві під час війни вони можуть змінюватися.</p>"
+  ],
+  "reading": [
+    "<ul>\n<li><a href=\"https://epistolae.ctl.columbia.edu/woman/116.html\">Листи й грамоти Анни</a> латиною та англійською. Почніть із <a href=\"https://epistolae.ctl.columbia.edu/letter/26135.html\">грамоти про кухарів</a>, вона зовсім коротка.</li>\n<li><a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus.html\">Книжка Євгена Луняка про Анну</a>. Там є давні свідчення українською й окремий розділ <a href=\"https://myslenedrevo.com.ua/uk/Sci/History/AnnaRus/Significance/Myths.html\">про міфи</a>.</li>\n<li><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Anna_Y\">Дві статті про Анну</a> в «Енциклопедії історії України». Цікаво порівняти, що змінилося між 2003 і 2025 роками.</li>\n<li><a href=\"https://nrpcult.ukma.edu.ua/article/download/184216/183954\">Стаття Катерини Богуславської</a> про те, як Анну згадують тепер в Україні, Франції та Росії.</li>\n<li><a href=\"https://www.radiosvoboda.org/a/29305070.html\">Розмова з Олександром Тіточкою</a> на Радіо Свобода, 2018. Про вигадки, які досі повторюють.</li>\n</ul>"
+  ],
+  "sentence": ["«…Я, Філіпп, його син, іще зовсім малий, прийняв королівство разом із матір’ю»."],
+  "attribution": "Філіпп I про час після смерті батька. Грамота 1061 року, переклад з латини.",
+  "exercises": [
+    "<p class=\"lede\">Розповідь закінчилася. До якої розмови ви хотіли б повернутися? Можна почати з будь-якої. Правильних відповідей тут немає, писати нічого не треба.</p>",
+    "<nav aria-label=\"Три розмови\"><ol>\n<li><a href=\"#vlada\"><b>Мати й граф</b><span>Хто правив за малого короля</span></a></li>\n<li><a href=\"#tserkva\"><b>Одна церква</b><span>Дві грамоти про церкву святого Вінсента</span></a></li>\n<li><a href=\"#pid-sklom\"><b>Під склом</b><span>Як підписати грамоту 1063 року в музеї</span></a></li>\n</ol></nav>",
+    "<section aria-labelledby=\"h-vlada\" id=\"vlada\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Два речення про ті самі роки</p>\n<h2 id=\"h-vlada\">Мати й граф</h2>\n<p>Генріх помер, король іще дитина. Про ті самі роки збереглися два короткі речення, і в кожному названо когось одного.</p>\n<div class=\"sheet\">\n<div aria-label=\"Два речення про ті самі роки\" class=\"cards\" data-pick=\"a\" role=\"group\"><div class=\"cell\"><button aria-controls=\"a-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Філіпп<span class=\"when\">грамота 1061 року</span></span><span class=\"say\">«я, Філіпп, його син, іще зовсім малий, прийняв королівство разом із матір’ю»</span></button><div class=\"note\" id=\"a-n0\"><p>Графа Балдуїна в цих словах немає.</p></div></div><div class=\"cell\"><button aria-controls=\"a-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Кларій<span class=\"when\">хроніка, початок XII століття</span></span><span class=\"say\">«А Балдуїн, граф Фландрський, виховав малого короля Філіппа й Францією правив»</span></button><div class=\"note\" id=\"a-n1\"><p>Матері в цих словах немає.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"a-after\"><p>Обидва кажуть про одні й ті самі роки. І в кожному уривку когось немає.</p></div>\n</div>\n<p class=\"coda\">Як би ви розповіли про ці роки, щоб не загубити ні матері, ні графа?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>я, Філіпп, його син, іще зовсім малий, прийняв королівство разом із матір’ю</q> <span class=\"src-w\">Моріс Пру, Recueil des actes de Philippe Ier, 1908, переклад наш</span> <span class=\"src-id\">с. XXXII, примітка; грамота XIII, с. 40</span></li><li><q>А Балдуїн, граф Фландрський, виховав малого короля Філіппа й Францією правив</q> <span class=\"src-w\">Кларій у книжці Луняка, переклад з латини наш</span> <span class=\"src-id\">«Balduinus vero, comes Flandrensis, regem parvulum, Philippum, aluit, et Franciam gubernavit.»</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-tserkva\" id=\"tserkva\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Мати й син про Санліс</p>\n<h2 id=\"h-tserkva\">Одна церква</h2>\n<p>Анна й Філіпп говорять про ту саму церкву. Слова обом міг добирати писар.</p>\n<div class=\"sheet\">\n<div aria-label=\"Мати й син про Санліс\" class=\"cards\" data-pick=\"b\" role=\"group\"><div class=\"cell\"><button aria-controls=\"b-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Анна<span class=\"when\">грамота для Санліса</span></span><span class=\"say\">«на прощення гріхів короля Генріха, синів і друзів моїх та моїх власних хай моляться Богові вдень і вночі»</span></button><div class=\"note\" id=\"b-n0\"><p>Так Анна пояснює, чого чекає від каноніків.</p></div></div><div class=\"cell\"><button aria-controls=\"b-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Філіпп<span class=\"when\">грамота 1069 року</span></span><span class=\"say\">«перед тим довго була пусткою, але вона побожно й ласкаво, за душу мого батька та за свою, власним коштом її відновила»</span></button><div class=\"note\" id=\"b-n1\"><p>Син каже, якою церква була до матері й чиї то були гроші.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"b-after\"><p>Мати дивиться вперед, на молитви. Син — назад, на порожні стіни.</p></div>\n</div>\n<p class=\"coda\">Чиї слова, матері чи сина, більше кажуть вам про те, навіщо Анна взялася за цю церкву?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>на прощення гріхів короля Генріха, синів і друзів моїх та моїх власних хай моляться Богові вдень і вночі</q> <span class=\"src-w\">Epistolae, переклад з латини наш</span> <span class=\"src-id\">лист 1195</span></li><li><q>перед тим довго була пусткою, але вона побожно й ласкаво, за душу мого батька та за свою, власним коштом її відновила</q> <span class=\"src-w\">Моріс Пру, Recueil des actes de Philippe Ier, 1908, переклад наш</span> <span class=\"src-id\">с. 122</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-pid-sklom\" id=\"pid-sklom\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Два дослідники про два слова</p>\n<h2 id=\"h-pid-sklom\">Під склом</h2>\n<p>Перед вами «АНА РЪИНА». Двоє дослідників дивилися на ті самі літери.</p>\n<div class=\"sheet\">\n<div aria-label=\"Два дослідники про два слова\" class=\"cards\" data-pick=\"c\" role=\"group\"><div class=\"cell\"><button aria-controls=\"c-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Моріс Пру<span class=\"when\">1908</span></span><span class=\"say\">«Здається, саме власною рукою вона підписала грамоту 1063 року»</span></button><div class=\"note\" id=\"c-n0\"><p>Він каже «здається».</p></div></div><div class=\"cell\"><button aria-controls=\"c-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Дмитро Вортман<span class=\"when\">«Енциклопедія історії України», 2025</span></span><span class=\"say\">«напис зробила або сама А.Я., або хтось з руської частини її почту»</span></button><div class=\"note\" id=\"c-n1\"><p>Він залишає дві можливості. А.Я. — це Анна Ярославна.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"c-after\"><p>Літери певні. Не певна рука.</p></div>\n</div>\n<p class=\"coda\">Що б ви написали під цією грамотою в музеї, щоб не сказати більше, ніж знаєте?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>Здається, саме власною рукою вона підписала грамоту 1063 року</q> <span class=\"src-w\">Моріс Пру, Recueil des actes de Philippe Ier, 1908, переклад наш</span> <span class=\"src-id\">с. CXXXIV</span></li><li><q>напис зробила або сама А.Я., або хтось з руської частини її почту</q> <span class=\"src-w\">Дмитро Вортман, «Анна Ярославна»</span> <span class=\"src-id\">«Енциклопедія історії України»</span></li></ul></details>\n</section>",
+    "<footer><p>Латинські й французькі уривки переклали ми. Джерела — у списку «Звідки ці слова». Ваш вибір ніде не зберігається.</p></footer>"
+  ]
+}

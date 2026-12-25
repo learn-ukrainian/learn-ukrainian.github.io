@@ -1,5 +1,8 @@
 // @vitest-environment node
 /**
+ * The checks that hold for every biography. A life is covered as soon as its entry.json exists,
+ * public or hidden, so a new life brings no test file of its own.
+ *
  * Series-wide apparatus ratchet for every biography listed in site/src/data/bio/series.json.
  *
  * Baseline file: site/tests/unit/fixtures/bio-series-baseline.json
@@ -19,8 +22,12 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { Window } from 'happy-dom';
+import sharp from 'sharp';
 import { afterAll, describe, expect, it } from 'vitest';
+import people from '../../src/data/bio/people.json';
+import PersonPage from '../../src/pages/bio/[person].astro';
 import { loadPublished } from '../../src/trail-post/bio/catalog';
 import {
   decodeHtmlEntities,
@@ -29,6 +36,15 @@ import {
   renderBiographyMarkdown,
 } from '../../src/trail-post/bio/markdown';
 import { storySchema, validateReferences, type Story } from '../../src/trail-post/shell/story';
+import {
+  PARAGRAPHS_PER_MINUTE,
+  mixedScriptWords,
+  proseWithoutUrlsOrCode,
+  storyStrings,
+  straightTypography,
+  variantMissingStress,
+  wikipediaUrls,
+} from '../helpers/text-checks';
 
 const BIO_DIR = join(process.cwd(), 'src/data/bio');
 const ENTRIES_DIR = join(BIO_DIR, 'entries');
@@ -53,7 +69,8 @@ type CheckId =
   | 'missing-section-cross-reference'
   | 'in-page-navigation-markdown'
   | 'inert-button'
-  | 'paragraph-rhythm';
+  | 'paragraph-rhythm'
+  | 'picture-credit-address';
 
 interface Violation {
   slug: string;
@@ -92,8 +109,6 @@ interface LoadedBiography {
   markdown: string;
 }
 
-const UKRAINIAN_VOWEL_RE = /[аеєиіїоуюя]/giu;
-const CYRILLIC_TOKEN_RE = /[\p{Script=Cyrillic}\u0301’'-]+/gu;
 const MORPHOLOGY_ROW_RE =
   /(?:називн|родов|давальн|знахідн|орудн|місцев|кличн)\p{Script=Cyrillic}*\s+відмінок|відмінок\s+(?:множини|однини)|відмінкова\s+форма|назва\s+особи|(?:минулий|теперішній|майбутній)\s+час\s+дієслова|форма\s+(?:жіночого|чоловічого|середнього)\s+роду/iu;
 const DICTIONARY_NAME_RE =
@@ -118,13 +133,6 @@ const STANDALONE_NOTE_CODE_RE = new RegExp(
   'gu',
 );
 
-const STRAIGHT_APOS_WORD_RE =
-  /[\p{Script=Cyrillic}\u0301’'-]*\p{Script=Cyrillic}'\p{Script=Cyrillic}[\p{Script=Cyrillic}\u0301’'-]*/gu;
-const PAIRED_STRAIGHT_QUOTE_UK_RE = /"[^"\n]*\p{Script=Cyrillic}[^"\n]*"/gu;
-const STRAY_STRAIGHT_QUOTE_UK_RE =
-  /(?:^|[\s(«—–:,])"\p{Script=Cyrillic}[\p{Script=Cyrillic}\u0301’'-]*|[\p{Script=Cyrillic}\u0301’'-]*"(?=$|[\s.,;:!?)»—–])/gu;
-
-const WIKI_HOST_RE = /(?:^|\.)wikipedia\.org$/i;
 const TRANSITION_HEADING_RE = /(?:перехід|^далі$)/iu;
 
 function compareStrings(a: string, b: string): number {
@@ -188,6 +196,19 @@ function loadSeriesEntries(): LoadedBiography[] {
   });
 }
 
+function loadHiddenEntries(): LoadedBiography[] {
+  const listed = new Set(seriesEntries.map((entry) => entry.slug));
+  return readdirSync(ENTRIES_DIR)
+    .sort(compareStrings)
+    .filter((slug) => !listed.has(slug))
+    .map((slug) => {
+      const raw = JSON.parse(readFileSync(join(ENTRIES_DIR, slug, 'entry.json'), 'utf8'));
+      const story = storySchema.parse(raw);
+      validateReferences(story);
+      return { slug, person: raw.person, story, markdown: renderBiographyMarkdown(story, slug) };
+    });
+}
+
 function stripTagsToPlainText(html: string): string {
   return decodeHtmlEntities(
     html
@@ -201,14 +222,6 @@ function stripTagsToPlainText(html: string): string {
 
 function joinPassages(parts: Story['sentence']): string {
   return parts.map((part) => (typeof part === 'string' ? part : part.label)).join('');
-}
-
-function storyStrings(value: unknown, location = ''): { location: string; text: string }[] {
-  if (typeof value === 'string') return [{ location, text: value }];
-  if (!value || typeof value !== 'object') return [];
-  return Object.entries(value).flatMap(([key, child]) =>
-    storyStrings(child, location ? `${location}.${key}` : key),
-  );
 }
 
 function splitHtmlNoteUnits(
@@ -267,19 +280,6 @@ function detectMissingExercises(entry: LoadedBiography): Violation[] {
 }
 
 // --- Check 2: Glossary headword of >1 syllable without stress mark (U+0301) ---
-function variantMissingStress(variant: string): boolean {
-  const tokens = variant.match(CYRILLIC_TOKEN_RE) ?? [];
-  return tokens.some((token, idx) => {
-    const syllables = (token.match(UKRAINIAN_VOWEL_RE) ?? []).length;
-    if (syllables <= 1) return false;
-    // Non-initial capitalized tokens in multi-word headwords (e.g. «На́кладом Ольги Франко»)
-    // are proper names rather than the glossed headword; every other polysyllabic token must
-    // carry its own U+0301 stress mark.
-    if (idx > 0 && /^\p{Lu}/u.test(token)) return false;
-    return !token.includes('\u0301');
-  });
-}
-
 function detectUnstressedGlossaryWords(
   entry: LoadedBiography,
   exemptions: StressExemption[],
@@ -663,33 +663,11 @@ function collectLearnerVisibleTexts(story: Story): { location: string; text: str
 function detectStraightTypography(entry: LoadedBiography): Violation[] {
   const violations: Violation[] = [];
   for (const { location, text } of collectLearnerVisibleTexts(entry.story)) {
-    const cleaned = text
-      .replace(/```[\s\S]*?```/g, ' ')
-      .replace(/`[^`]*`/g, ' ')
-      .replace(/https?:\/\/\S+/g, ' ');
-
-    for (const m of cleaned.matchAll(STRAIGHT_APOS_WORD_RE)) {
+    for (const found of straightTypography(text)) {
       violations.push({
         slug: entry.slug,
         check: 'straight-typography',
-        detail: `${location} | apostrophe | ${m[0]}`,
-      });
-    }
-
-    const withoutPairedQuotes = cleaned.replace(PAIRED_STRAIGHT_QUOTE_UK_RE, (match) => {
-      violations.push({
-        slug: entry.slug,
-        check: 'straight-typography',
-        detail: `${location} | quote | ${match}`,
-      });
-      return ' '.repeat(match.length);
-    });
-
-    for (const m of withoutPairedQuotes.matchAll(STRAY_STRAIGHT_QUOTE_UK_RE)) {
-      violations.push({
-        slug: entry.slug,
-        check: 'straight-typography',
-        detail: `${location} | quote | ${m[0].trim()}`,
+        detail: `${location} | ${found}`,
       });
     }
   }
@@ -716,28 +694,6 @@ function detectUnknownNotList(entry: LoadedBiography): Violation[] {
 }
 
 // --- Check 7: Every Wikipedia citation requires a reason and counts toward the series ceiling ---
-function wikipediaUrls(text: string): string[] {
-  const decoded = decodeHtmlEntities(text);
-  const links = [...decoded.matchAll(/\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)].map(
-    (match) => (match[1] ?? match[2] ?? match[3]).trim(),
-  );
-  const bare = decoded
-    .replace(/<[^>]+>/g, ' ')
-    .match(/(?<![\w./-])(?:(?:https?:)?\/\/)?(?:[\w-]+\.)*wikipedia\.org\b[^\s<>"'«»]*/gi);
-  for (const url of bare ?? []) links.push(url.replace(/[.,;:!?)\]]+$/, ''));
-  return [...new Set(links)].filter((url) => {
-    const absolute = url.startsWith('//')
-      ? `https:${url}`
-      : url.includes('://')
-        ? url
-        : `https://${url}`;
-    const parsed = URL.parse(absolute);
-    return (
-      parsed !== null && /^https?:$/.test(parsed.protocol) && WIKI_HOST_RE.test(parsed.hostname)
-    );
-  });
-}
-
 function collectWikipediaCitations(entry: LoadedBiography) {
   return storyStrings(entry.story).flatMap(({ location, text }) =>
     wikipediaUrls(text).map((url) => ({ slug: entry.slug, location, url })),
@@ -1172,7 +1128,7 @@ const htmlParseWindow = new Window({
   },
 });
 afterAll(async () => {
-  await htmlParseWindow.happyDOM.abort();
+  await htmlParseWindow.happyDOM.close();
 });
 
 // --- Check 13: data-reveal button visible text missing before its controlled panel in Markdown ---
@@ -1410,11 +1366,8 @@ function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation
   return dedupeViolations(violations);
 }
 
-function proseWithoutUrlsOrCode(text: string): string {
-  return text
-    .replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, ' ')
-    .replace(/(?:https?:\/\/|www\.)[^\s<>"«»]+/gi, ' ');
-}
+// A source code left unexpanded, or a Latin letter posing as a Ukrainian word.
+const STRAY_MARK_RE = /\{[A-Z]+\d*:\d+\}|(?<=[а-яіїєґ][,;]? )[aceiopxy](?= [а-яіїєґ])/g;
 
 function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Violation[] {
   const check = 'mixed-script-or-invisible-character';
@@ -1470,6 +1423,10 @@ function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Viola
       violations.push({ slug, check, detail: `${location} | U+${codePoint}` });
     }
 
+    for (const [found] of visible.matchAll(STRAY_MARK_RE)) {
+      violations.push({ slug, check, detail: `${location} | ${found}` });
+    }
+
     // Preserve the publisher's mixed-script masthead in this Franko citation only.
     if (slug === 'ivan-franko' && visible.includes('«Родинні трагедії Івана Франка»')) {
       visible = visible.replace(
@@ -1477,12 +1434,8 @@ function detectMixedScriptsAndInvisibleCharacters(entry: LoadedBiography): Viola
         '2018, № 1 (94), с. 56–62.',
       );
     }
-    const prose = proseWithoutUrlsOrCode(visible);
-    const words = prose.match(/[\p{L}\p{M}\p{N}]+(?:[’'][\p{L}\p{M}\p{N}]+)*/gu);
-    for (const word of new Set(words)) {
-      if (/\p{Script=Latin}/u.test(word) && /\p{Script=Cyrillic}/u.test(word)) {
-        violations.push({ slug, check, detail: `${location} | ${word}` });
-      }
+    for (const word of mixedScriptWords(visible)) {
+      violations.push({ slug, check, detail: `${location} | ${word}` });
     }
   }
   return violations;
@@ -1648,8 +1601,6 @@ function detectInertButtons(entry: LoadedBiography): Violation[] {
   return violations;
 }
 
-const NEW_BIO_PARAGRAPHS_PER_MINUTE = 6.5;
-
 // The biography owner signed off on these seven initial lives (C-12588).
 // Use the original count / displayed minutes so rounding cannot loosen their ceilings.
 const LEGACY_PARAGRAPHS_PER_MINUTE: Readonly<Record<string, number>> = {
@@ -1673,7 +1624,7 @@ function detectChoppyNarrative(entry: LoadedBiography): Violation[] {
     (count, chapter) => count + chapter.paragraphs.length,
     0,
   );
-  const ceiling = LEGACY_PARAGRAPHS_PER_MINUTE[entry.slug] ?? NEW_BIO_PARAGRAPHS_PER_MINUTE;
+  const ceiling = LEGACY_PARAGRAPHS_PER_MINUTE[entry.slug] ?? PARAGRAPHS_PER_MINUTE;
   const rate = paragraphs / minutes;
   return rate > ceiling
     ? [
@@ -1686,10 +1637,69 @@ function detectChoppyNarrative(entry: LoadedBiography): Violation[] {
     : [];
 }
 
+// --- Check: every picture links to its Commons file page and to the free licence it names ---
+const FREE_LICENCE_PATH_RE =
+  /^\/(?:licenses\/by(?:-sa)?\/(?:[123]\.0|2\.5|4\.0)(?:\/[a-z]{2})?|publicdomain\/(?:mark|zero)\/1\.0)\/$/;
+
+// The one picture from another place: a page of 1591, printed in an article of the Ostroh Academy.
+const PICTURE_OUTSIDE_COMMONS: Readonly<Record<string, string>> = {
+  'kryshtof-kosynskyi/lyst-1591':
+    'https://heritage.oa.edu.ua/assets/files/teslenko_u_peredden.pdf#page=7',
+};
+
+function creditAddressKind(href: string): 'file' | 'licence' | 'other' {
+  const url = URL.parse(href);
+  if (url?.origin === 'https://commons.wikimedia.org') {
+    const isFile =
+      /^\/wiki\/File:./.test(url.pathname) ||
+      (url.pathname === '/' && /^\?curid=\d+$/.test(url.search));
+    if (isFile) return 'file';
+  }
+  if (url?.origin === 'https://creativecommons.org' && FREE_LICENCE_PATH_RE.test(url.pathname)) {
+    return 'licence';
+  }
+  return 'other';
+}
+
+/** The words that a credit must use for a licence address, e.g. /licenses/by-sa/2.0/fr/ → CC BY-SA 2.0 FR. */
+function licenceLabel(href: string): string {
+  const [, , name, version, country] = new URL(href).pathname.split('/');
+  if (name === 'mark') return 'суспільне надбання';
+  if (name === 'zero') return 'CC0';
+  return ['CC', name, version, country].filter(Boolean).join(' ').toUpperCase();
+}
+
+function detectPictureCreditAddresses(entry: LoadedBiography): Violation[] {
+  const check = 'picture-credit-address';
+  const { slug, story } = entry;
+  const template = htmlParseWindow.document.createElement('template');
+  return [story.opening, ...story.pictures].flatMap(({ file, credit }) => {
+    template.innerHTML = credit;
+    const links = [...template.content.querySelectorAll('a')];
+    const hrefs = links.map((link) => link.getAttribute('href') ?? '');
+    const outside = PICTURE_OUTSIDE_COMMONS[`${slug}/${file}`];
+    const kinds = hrefs.map((href) => (href === outside ? 'file' : creditAddressKind(href)));
+    const problems = hrefs.filter((_, i) => kinds[i] === 'other').map((href) => `wrong: ${href}`);
+    if (!kinds.includes('file')) problems.push('no Commons file page');
+    for (const [i, link] of links.entries()) {
+      const label = link.textContent.replaceAll('\u00a0', ' ');
+      if (kinds[i] === 'licence' && label !== licenceLabel(hrefs[i])) {
+        problems.push(`${label} leads to ${hrefs[i]}`);
+      }
+    }
+    // The first seven lives name some licences in words, without a link.
+    if (!kinds.includes('licence') && !(slug in LEGACY_PARAGRAPHS_PER_MINUTE)) {
+      problems.push('no free licence');
+    }
+    return problems.map((problem) => ({ slug, check, detail: `${file} | ${problem}` }));
+  });
+}
+
 function runCheckAcrossEntries(
   check: CheckId,
   entries: LoadedBiography[],
   baseline: Baseline,
+  allEntries = entries,
 ): { violations: Violation[]; unusedExemptions: string[]; invalidReasons: string[] } {
   const used = new Set<string>();
   const invalidReasons: string[] = [];
@@ -1769,7 +1779,7 @@ function runCheckAcrossEntries(
       violations = entries.flatMap(detectEmptyFamilyNotes);
       break;
     case 'stale-transition-note':
-      violations = entries.flatMap((entry) => detectStaleTransitionNotes(entry, entries));
+      violations = entries.flatMap((entry) => detectStaleTransitionNotes(entry, allEntries));
       break;
     case 'duplicate-section-heading':
       violations = entries.flatMap(detectDuplicateSectionHeadings);
@@ -1810,6 +1820,9 @@ function runCheckAcrossEntries(
     case 'paragraph-rhythm':
       violations = entries.flatMap(detectChoppyNarrative);
       break;
+    case 'picture-credit-address':
+      violations = entries.flatMap(detectPictureCreditAddresses);
+      break;
   }
 
   return { violations: sortViolations(violations), unusedExemptions: [], invalidReasons };
@@ -1819,6 +1832,7 @@ function compareRatchet(
   check: CheckId,
   entries: LoadedBiography[],
   baseline: Baseline,
+  allEntries = entries,
 ): {
   unexpected: Violation[];
   stale: Violation[];
@@ -1829,7 +1843,7 @@ function compareRatchet(
     violations: actual,
     unusedExemptions,
     invalidReasons,
-  } = runCheckAcrossEntries(check, entries, baseline);
+  } = runCheckAcrossEntries(check, entries, baseline, allEntries);
   const expected = sortViolations(baseline.violations.filter((v) => v.check === check));
 
   const keyOf = (v: Violation) => `${v.slug}\0${v.check}\0${v.detail}`;
@@ -1891,6 +1905,7 @@ const ALL_CHECKS: CheckId[] = [
   'in-page-navigation-markdown',
   'inert-button',
   'paragraph-rhythm',
+  'picture-credit-address',
 ];
 
 function loadBaseline(): Baseline {
@@ -2010,8 +2025,13 @@ if (process.env.UPDATE_BIO_SERIES_BASELINE === '1') {
 
 const checkedInBaseline = loadBaseline();
 
-function assertRatchetClean(check: CheckId, entries: LoadedBiography[], baseline: Baseline) {
-  const result = compareRatchet(check, entries, baseline);
+function assertRatchetClean(
+  check: CheckId,
+  entries: LoadedBiography[],
+  baseline: Baseline,
+  allEntries = entries,
+) {
+  const result = compareRatchet(check, entries, baseline, allEntries);
   expect(
     result,
     `Ratchet mismatch for ${check}: unexpected=${result.unexpected.length}, stale=${result.stale.length}, unusedExemptions=${result.unusedExemptions.length}, invalidReasons=${result.invalidReasons.length}`,
@@ -2036,7 +2056,9 @@ function makeCleanSyntheticEntry(overrides: Partial<Story> = {}): LoadedBiograph
       height: 800,
       alt: 'Портрет у світлому залі',
       caption: 'Портрет, 1850',
-      credit: 'Архівна збірка · Суспільне надбання',
+      credit:
+        '<a href="https://commons.wikimedia.org/wiki/File:Portrait.jpg">Портрет</a> · ' +
+        '<a href="https://creativecommons.org/publicdomain/mark/1.0/">суспільне надбання</a>',
     },
     chapters: [
       {
@@ -2102,89 +2124,284 @@ function makeCleanSyntheticEntry(overrides: Partial<Story> = {}): LoadedBiograph
   };
 }
 
-describe('biography series apparatus checks (site/src/data/bio/series.json)', () => {
-  it('catches missing or empty «Після розповіді» (exercises) across the series (defect class: bio_series_missing_exercises)', () => {
-    expect(seriesEntries.length).toBeGreaterThan(0);
-    assertRatchetClean('missing-exercises', seriesEntries, checkedInBaseline);
+// One case per life and check, so that no time limit depends on how many lives there are.
+describe.each(seriesEntries)('biography series apparatus checks of /bio/$slug/', (entry) => {
+  const own = <T extends { slug: string }>(items: T[]) =>
+    items.filter(({ slug }) => slug === entry.slug);
+  const baseline: Baseline = {
+    violations: own(checkedInBaseline.violations),
+    stressExemptions: own(checkedInBaseline.stressExemptions),
+    wikipediaReasons: own(checkedInBaseline.wikipediaReasons),
+    approxStopsReasons: own(checkedInBaseline.approxStopsReasons),
+  };
+  const assertLifeClean = (check: CheckId) =>
+    assertRatchetClean(check, [entry], baseline, seriesEntries);
+
+  it('catches missing or empty «Після розповіді» (exercises) (defect class: bio_series_missing_exercises)', () => {
+    assertLifeClean('missing-exercises');
   });
 
-  it('catches polysyllabic glossary headwords without U+0301 stress across the series (defect class: bio_series_unstressed_glossary_headword)', () => {
-    assertRatchetClean('unstressed-glossary-word', seriesEntries, checkedInBaseline);
+  it('catches polysyllabic glossary headwords without U+0301 stress (defect class: bio_series_unstressed_glossary_headword)', () => {
+    assertLifeClean('unstressed-glossary-word');
   });
 
-  it('catches morphology-check tables and dictionary-excerpt verification dumps across the series (defect class: bio_series_verification_dump)', () => {
-    assertRatchetClean('verification-dump', seriesEntries, checkedInBaseline);
+  it('catches morphology-check tables and dictionary-excerpt verification dumps (defect class: bio_series_verification_dump)', () => {
+    assertLifeClean('verification-dump');
   });
 
-  it('catches bare note codes outside brackets in the Markdown edition across the series (defect class: bio_series_bare_note_code_markdown)', () => {
-    assertRatchetClean('bare-note-code-markdown', seriesEntries, checkedInBaseline);
+  it('catches bare note codes outside brackets in the Markdown edition (defect class: bio_series_bare_note_code_markdown)', () => {
+    assertLifeClean('bare-note-code-markdown');
   });
 
-  it('catches straight Cyrillic apostrophes and straight Ukrainian double quotes outside URLs and code across the series (defect class: bio_series_straight_typography)', () => {
-    assertRatchetClean('straight-typography', seriesEntries, checkedInBaseline);
+  it('catches straight Cyrillic apostrophes and straight Ukrainian double quotes outside URLs and code (defect class: bio_series_straight_typography)', () => {
+    assertLifeClean('straight-typography');
   });
 
-  it('catches «Що залишилося невідомим» rendered as plain paragraphs instead of a list across the series (defect class: bio_series_unknown_not_list)', () => {
-    assertRatchetClean('unknown-not-list', seriesEntries, checkedInBaseline);
+  it('catches «Що залишилося невідомим» rendered as plain paragraphs instead of a list (defect class: bio_series_unknown_not_list)', () => {
+    assertLifeClean('unknown-not-list');
   });
 
-  it('requires a recorded reason for every Wikipedia citation and caps the unique count across the series (defect class: bio_series_wikipedia_without_reason)', () => {
-    assertRatchetClean('wikipedia-without-reason', seriesEntries, checkedInBaseline);
-    const base = loadBaseMainBaseline();
-    if (base) {
-      const recordedOnBase = new Set(
-        base.wikipediaReasons.map(({ slug, url }) => `${slug}\0${url}`),
+  it('requires a recorded reason for every Wikipedia citation (defect class: bio_series_wikipedia_without_reason)', () => {
+    assertLifeClean('wikipedia-without-reason');
+  });
+
+  it('catches family nodes with an empty note (defect class: bio_series_empty_family_note)', () => {
+    assertLifeClean('empty-family-note');
+  });
+
+  it('catches transition notes naming a different life than the page «Далі» link (defect class: bio_series_stale_transition_note)', () => {
+    assertLifeClean('stale-transition-note');
+  });
+
+  it('catches duplicate section headings within one page (defect class: bio_series_duplicate_section_heading)', () => {
+    assertLifeClean('duplicate-section-heading');
+  });
+
+  it('catches biographies where every map stop is flagged approximate (>3 stops) without a recorded reason (defect class: bio_series_all_stops_approximate)', () => {
+    assertLifeClean('all-stops-approximate');
+  });
+
+  it('catches HTML-only control, fold, or button labels left in the Markdown edition (defect class: bio_series_html_only_label_markdown)', () => {
+    assertLifeClean('html-only-label-markdown');
+  });
+
+  it('catches data-reveal button prompts missing before their controlled panels in Markdown (defect class: bio_series_reveal_button_missing_markdown)', () => {
+    assertLifeClean('reveal-button-missing-markdown');
+  });
+
+  it('catches mixed Latin/Cyrillic tokens and invisible format characters (defect class: bio_series_mixed_script_or_invisible_character)', () => {
+    assertLifeClean('mixed-script-or-invisible-character');
+  });
+
+  it('catches cross-references to missing sections or items within the wrong section (defect class: bio_series_missing_section_cross_reference)', () => {
+    assertLifeClean('missing-section-cross-reference');
+  });
+
+  it('catches in-page navigation labels leaking into Markdown (defect class: bio_series_in_page_navigation_markdown)', () => {
+    assertLifeClean('in-page-navigation-markdown');
+  });
+
+  it('catches buttons without working targets or bindings (defect class: bio_series_inert_button)', () => {
+    assertLifeClean('inert-button');
+  });
+
+  it('caps story paragraphs per displayed reading minute (defect class: bio_series_paragraph_rhythm)', () => {
+    assertLifeClean('paragraph-rhythm');
+  });
+
+  it('requires a Commons file page and a free licence behind every picture (defect class: bio_series_picture_credit_address)', () => {
+    assertLifeClean('picture-credit-address');
+  });
+});
+
+it('records violations, exemptions and reasons only for lives of the series (defect class: bio_series_baseline_names_unknown_life)', () => {
+  const slugs = seriesEntries.map(({ slug }) => slug);
+  expect(slugs).not.toHaveLength(0);
+  const recorded = Object.values(checkedInBaseline).flat() as { slug: string }[];
+  expect(recorded.filter(({ slug }) => !slugs.includes(slug))).toEqual([]);
+});
+
+it('adds no Wikipedia citation to those recorded on main (defect class: bio_series_wikipedia_without_reason)', () => {
+  const base = loadBaseMainBaseline();
+  if (base) {
+    const recordedOnBase = new Set(base.wikipediaReasons.map(({ slug, url }) => `${slug}\0${url}`));
+    expect(
+      checkedInBaseline.wikipediaReasons.filter(
+        ({ slug, url }) => !recordedOnBase.has(`${slug}\0${url}`),
+      ),
+    ).toEqual([]);
+  }
+});
+
+const hiddenEntries = loadHiddenEntries();
+it.each(hiddenEntries)(
+  'holds the hidden life $slug outside the series to the same checks, with no exemption (defect class: bio_hidden_life_unchecked_before_publication)',
+  (entry) => {
+    const empty = {
+      violations: [],
+      stressExemptions: [],
+      wikipediaReasons: [],
+      approxStopsReasons: [],
+    };
+    for (const check of ALL_CHECKS) assertRatchetClean(check, [entry], empty);
+  },
+);
+
+// The first eight lives have no draft in the repository and follow older rules for stops, years
+// and picture sizes, so they keep tests of their own. The list is closed: a later life has a draft.
+const FIRST_LIVES = new Set([...Object.keys(LEGACY_PARAGRAPHS_PER_MINUTE), 'kost-hordiyenko']);
+const DRAFT_FOLDERS: Readonly<Record<string, string>> = { 'olha-kyivska': 'olha-team' };
+// The plan calls four people by another name than their page does.
+const NAMES_IN_PLAN: Readonly<Record<string, string>> = {
+  'danylo-romanovych': 'Данило Галицький',
+  nestor: 'Нестор',
+  sviatoslav: 'Святослав',
+  volodymyr: 'Володимир Великий',
+};
+// The cards of these lives translate the quotations; the sources below them keep the old spelling.
+const TRANSLATED_CARDS = new Set(['kryshtof-kosynskyi', 'severyn-nalyvaiko']);
+const everyLife = [...seriesEntries, ...hiddenEntries];
+
+it('keeps every life of the series public (defect class: bio_listed_life_unpublished)', () => {
+  const { order } = JSON.parse(readFileSync(SERIES_PATH, 'utf8')) as { order: number[] };
+  expect(loadPublished().map(({ person }) => person)).toEqual(order);
+});
+
+// The lives whose own tests ended when this one began, with their approved number of exercises.
+const APPROVED_EXERCISES: Readonly<Record<string, number>> = {
+  'olha-kyivska': 3,
+  sviatoslav: 4,
+  volodymyr: 3,
+  yaroslav: 4,
+  'anna-yaroslavna': 3,
+  monomakh: 4,
+  nestor: 4,
+  'roman-mstyslavych': 4,
+  'mykhailo-chernihivskyi': 4,
+  'lev-danylovych': 3,
+  'yurii-lvovych': 4,
+  'kostiantyn-ostrozkyi': 4,
+  roksolana: 3,
+};
+
+it('keeps the approved lives and all their exercises (defect class: bio_life_or_exercise_lost)', () => {
+  const kept = everyLife.flatMap(({ slug, story }) =>
+    slug in APPROVED_EXERCISES
+      ? [[slug, story.exercises?.join('').match(/<section\b/g)?.length] as const]
+      : [],
+  );
+  expect(Object.fromEntries(kept)).toEqual(APPROVED_EXERCISES);
+});
+
+it('keeps every life under its own person in the plan (defect class: bio_wrong_person_number)', () => {
+  for (const { slug, person, story } of everyLife) {
+    const name = people.find(({ n }) => n === person)?.name;
+    expect(name, slug).toBe(NAMES_IN_PLAN[slug] ?? story.title);
+  }
+});
+
+const laterLives = everyLife.filter(({ slug }) => !FIRST_LIVES.has(slug));
+describe.each(laterLives)('the life at /bio/$slug/', ({ slug, story, markdown }) => {
+  const paragraphs = story.chapters.flatMap((chapter) => chapter.paragraphs);
+
+  it('cannot drift from the checked draft or lose a source note (defect class: bio_page_differs_from_draft)', async () => {
+    const file = join('../plans/bio-drafts', DRAFT_FOLDERS[slug] ?? slug, 'draft.md');
+    // A draft ends a line of verse with a backslash and writes a source link as [name](address).
+    const draft = readFileSync(file, 'utf8').replace(/\\$/gm, '');
+    expect(draft.match(STRAY_MARK_RE)).toBeNull();
+    const passages = draft.split(/\n{2,}/).flatMap((block) => {
+      const found = block.match(/^([\s\S]+)\[\^(\d+)\]$/);
+      return found ? [{ n: Number(found[2]), text: found[1] }] : [];
+    });
+    const notes = [...draft.matchAll(/^\[\^(\d+)\]: (.+)$/gm)].map(([, n, note]) => ({
+      n: Number(n),
+      note: note.replace(/\[([^\]]+)\]\(https?:[^)\s]+\)/g, '$1'),
+    }));
+    expect(paragraphs.map(({ n, text }) => ({ n, text: joinPassages(text) }))).toEqual(passages);
+    expect(passages.map(({ n }) => n)).toEqual(passages.map((_, i) => i + 1));
+    expect(notes.map(({ n }) => n)).toEqual(passages.map(({ n }) => n));
+
+    const container = await AstroContainer.create();
+    const window = new Window();
+    try {
+      const doc = window.document;
+      doc.write(await container.renderToString(PersonPage, { props: { story } }));
+      const shown = [...doc.querySelectorAll('article .par')].map((par) => ({
+        text: par.querySelector('p')?.textContent,
+        note: par.querySelector('.fn')?.getAttribute('href'),
+      }));
+      expect(shown).toEqual(
+        passages.map(({ n, text }) => ({ text: text.replaceAll('\n', ''), note: '#e' + n })),
       );
-      expect(
-        checkedInBaseline.wikipediaReasons.filter(
-          ({ slug, url }) => !recordedOnBase.has(`${slug}\0${url}`),
-        ),
-      ).toEqual([]);
+      for (const { n, note } of notes) {
+        expect(doc.querySelector('#e' + n + ' span')?.textContent).toBe(n + '. ' + note);
+      }
+      for (const { n, text } of passages) {
+        if (!text.includes('\n')) expect(markdown).toContain(text + ' [' + n + ']');
+      }
+      // A note that points to another note must not lead nowhere.
+      for (const link of doc.querySelectorAll('a[href^="#e"]')) {
+        expect(doc.querySelector(link.getAttribute('href')!), link.outerHTML).not.toBeNull();
+      }
+
+      const prompts = [...doc.querySelectorAll('#practice section')];
+      const questions = prompts.map((prompt) => prompt.querySelector('.coda')?.textContent ?? '');
+      expect(prompts).not.toHaveLength(0);
+      // The part of the draft with the exercises. Each has a heading, or a bold name in a list.
+      const practice = draft.split(/\n(?=## )/).find((part) => part.includes(questions[0])) ?? '';
+      const names = practice.match(/^### /gm) ?? practice.match(/^(?:-|\d+\.) \*\*/gm);
+      expect(prompts).toHaveLength(names?.length ?? 0);
+      for (const [i, prompt] of prompts.entries()) {
+        const question = questions[i];
+        expect(question).toMatch(/\?$/);
+        expect(practice).toContain(question);
+        expect(markdown).toContain(question);
+        // Every quotation a reader compares is listed with its source.
+        const sources = [...prompt.querySelectorAll('.src q')].map((q) => q.textContent);
+        const cards = [...prompt.querySelectorAll('.say')].map((card) =>
+          card.textContent.replace(/^«|»$/g, ''),
+        );
+        if (TRANSLATED_CARDS.has(slug)) expect(sources).toHaveLength(cards.length);
+        else expect(sources).toEqual(expect.arrayContaining(cards));
+      }
+    } finally {
+      await window.happyDOM.close();
     }
   });
 
-  it('catches family nodes with an empty note across the series (defect class: bio_series_empty_family_note)', () => {
-    assertRatchetClean('empty-family-note', seriesEntries, checkedInBaseline);
+  it('leads from stops, years and dictionary words to the right place (defect class: bio_wrong_story_target)', () => {
+    const words = paragraphs.flatMap(({ text }) =>
+      text.flatMap((part) => (typeof part === 'string' ? [] : [part.word])),
+    );
+    expect(new Set(words)).toEqual(new Set(story.glossary.map((_, i) => i)));
+    const template = htmlParseWindow.document.createElement('template');
+    for (const stop of story.stops) {
+      if (stop.pin < 0) continue;
+      template.innerHTML = story.maps[stop.map];
+      const place = template.content.querySelector('[data-place="' + stop.pin + '"] text');
+      expect(place?.textContent).toBe(stop.town);
+    }
+    for (const { paragraph, link } of story.years) {
+      const chapter = story.chapters.find((c) => c.paragraphs.some((p) => p.n === paragraph));
+      // A date that the story does not tell has no link.
+      expect(link).toBe(paragraph === undefined ? undefined : chapter?.title + ' ↗');
+    }
   });
 
-  it('catches transition notes naming a different life than the page «Далі» link across the series (defect class: bio_series_stale_transition_note)', () => {
-    assertRatchetClean('stale-transition-note', seriesEntries, checkedInBaseline);
-  });
-
-  it('catches duplicate section headings within one page across the series (defect class: bio_series_duplicate_section_heading)', () => {
-    assertRatchetClean('duplicate-section-heading', seriesEntries, checkedInBaseline);
-  });
-
-  it('catches biographies where every map stop is flagged approximate (>3 stops) without a recorded reason across the series (defect class: bio_series_all_stops_approximate)', () => {
-    assertRatchetClean('all-stops-approximate', seriesEntries, checkedInBaseline);
-  });
-
-  it('catches HTML-only control, fold, or button labels left in the Markdown edition across the series (defect class: bio_series_html_only_label_markdown)', () => {
-    assertRatchetClean('html-only-label-markdown', seriesEntries, checkedInBaseline);
-  });
-
-  it('catches data-reveal button prompts missing before their controlled panels in Markdown across the series (defect class: bio_series_reveal_button_missing_markdown)', () => {
-    assertRatchetClean('reveal-button-missing-markdown', seriesEntries, checkedInBaseline);
-  });
-
-  it('catches mixed Latin/Cyrillic tokens and invisible format characters across the series (defect class: bio_series_mixed_script_or_invisible_character)', () => {
-    assertRatchetClean('mixed-script-or-invisible-character', seriesEntries, checkedInBaseline);
-  });
-
-  it('catches cross-references to missing sections or items within the wrong section across the series (defect class: bio_series_missing_section_cross_reference)', () => {
-    assertRatchetClean('missing-section-cross-reference', seriesEntries, checkedInBaseline);
-  });
-
-  it('catches in-page navigation labels leaking into Markdown across the series (defect class: bio_series_in_page_navigation_markdown)', () => {
-    assertRatchetClean('in-page-navigation-markdown', seriesEntries, checkedInBaseline);
-  });
-
-  it('catches buttons without working targets or bindings across the series (defect class: bio_series_inert_button)', () => {
-    assertRatchetClean('inert-button', seriesEntries, checkedInBaseline);
-  });
-
-  it('caps story paragraphs per displayed reading minute across the series (defect class: bio_series_paragraph_rhythm)', () => {
-    assertRatchetClean('paragraph-rhythm', seriesEntries, checkedInBaseline);
+  it('keeps both sizes of every picture and no other file (defect class: bio_picture_file_wrong)', async () => {
+    const files = ['entry.json'];
+    for (const picture of [story.opening, ...story.pictures]) {
+      for (const scale of [1, 2]) {
+        const file = picture.file + (scale === 2 ? '@2x' : '') + '.webp';
+        files.push(file);
+        expect(await sharp(join(ENTRIES_DIR, slug, file)).metadata(), file).toMatchObject({
+          format: 'webp',
+          width: scale * picture.width,
+          height: scale * picture.height,
+        });
+      }
+    }
+    expect(readdirSync(join(ENTRIES_DIR, slug)).sort()).toEqual(files.sort());
   });
 });
 
@@ -2463,6 +2680,55 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
         ),
       ),
     ).toEqual(new Set(['Киïв', 'U+200B', 'U+200C', 'U+200D', 'U+FEFF', 'U+2060']));
+  });
+
+  it('flags an unexpanded source code and a lone Latin letter between Ukrainian words (defect class: bio_series_source_code_or_lone_latin_letter_synthetic)', () => {
+    const broken = makeCleanSyntheticEntry({
+      witness: ['<p>Запис <b>{PVL:12}</b> про місто, <em>i</em> про людей.</p>'],
+    });
+    expect(
+      detectMixedScriptsAndInvisibleCharacters(broken)
+        .filter(({ detail }) => detail.startsWith('witness'))
+        .map(({ detail }) => detail.split(' | ')[1]),
+    ).toEqual(['{PVL:12}', 'i']);
+  });
+
+  it('rejects a look-alike host, a wrong path, a licence that is not free or not the one named, and a missing link behind a picture (defect class: bio_series_picture_credit_address_synthetic)', () => {
+    const file = 'https://commons.wikimedia.org/wiki/File:Portrait.jpg';
+    const licence = 'https://creativecommons.org/licenses/by-sa/4.0/';
+    const problems = (...hrefs: string[]) => {
+      const entry = makeCleanSyntheticEntry();
+      entry.story.opening.credit = hrefs
+        .map((href) => `<a href="${href}">CC BY-SA 4.0</a>`)
+        .join(' · ');
+      return detectPictureCreditAddresses(entry).map(({ detail }) => detail);
+    };
+    expect(problems(file, licence)).toEqual([]);
+    const other = 'https://creativecommons.org/licenses/by/4.0/';
+    expect(problems(file, other)).toEqual([`portrait | CC BY-SA 4.0 leads to ${other}`]);
+    for (const wrong of [
+      'https://commons.wikimedia.org.example.net/wiki/File:Portrait.jpg',
+      'https://example.net/?u=https://commons.wikimedia.org/wiki/File:Portrait.jpg',
+      'http://commons.wikimedia.org/wiki/File:Portrait.jpg',
+      'https://commons.wikimedia.org/wiki/Portrait.jpg',
+    ]) {
+      expect(problems(wrong, licence)).toEqual([
+        `portrait | wrong: ${wrong}`,
+        'portrait | no Commons file page',
+      ]);
+    }
+    for (const wrong of [
+      'https://creativecommons.org.example.net/licenses/by-sa/4.0/',
+      'https://example.net/creativecommons.org/licenses/by-sa/4.0/',
+      'https://creativecommons.org/licenses/by-nc/4.0/',
+      'https://creativecommons.org/licenses/by-sa/4.0/evil',
+    ]) {
+      expect(problems(file, wrong)).toEqual([
+        `portrait | wrong: ${wrong}`,
+        'portrait | no free licence',
+      ]);
+    }
+    expect(problems()).toEqual(['portrait | no Commons file page', 'portrait | no free licence']);
   });
 
   it('rejects a missing section and a real item named under the wrong section (defect class: bio_series_missing_section_cross_reference_synthetic)', () => {

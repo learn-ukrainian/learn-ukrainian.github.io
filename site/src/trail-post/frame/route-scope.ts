@@ -144,6 +144,16 @@ export function buildTrailPostMenuDestinations(currentPath = '/'): TrailPostNavD
       en: TRAIL_POST_STRINGS.atlas.en,
       active: isDestinationActive('/lexicon/', canonical),
     },
+    ...(isPublicTrack('hist')
+      ? [
+          {
+            href: '/hist/',
+            uk: CHROME_STRINGS.uk['level.hist.name'],
+            en: CHROME_STRINGS.en['level.hist.name'],
+            active: isDestinationActive('/hist/', canonical),
+          },
+        ]
+      : []),
     ...(isPublicTrack('bio')
       ? [
           {

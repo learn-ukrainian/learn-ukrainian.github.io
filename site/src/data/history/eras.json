@@ -1,0 +1,308 @@
+[
+  {
+    "id": "before-rus",
+    "name": "До Русі",
+    "years": "до IX століття",
+    "line": "Кам’яні знаряддя, трипільські поселення, скіфський степ і грецькі міста над морем.",
+    "art": {
+      "object": "Браслет із бивня мамонта, Мізин",
+      "url": "https://www.nmiu.org/exhibits/museum/arch/1579"
+    },
+    "mark": "ridge",
+    "stages": [
+      {
+        "id": "stone",
+        "from": -1400000,
+        "name": "Перші люди й Трипілля"
+      },
+      {
+        "id": "steppe",
+        "from": -1000,
+        "name": "Степ і міста над морем"
+      }
+    ]
+  },
+  {
+    "id": "rus",
+    "name": "Русь",
+    "years": "860–1199",
+    "line": "Хрещення, Софія Київська, літопис і князі, які ділили владу.",
+    "art": {
+      "object": "Золота підвіска з київського скарбу",
+      "url": "https://nmiu.org/en/events/online/447"
+    },
+    "mark": "lozenge",
+    "stages": [
+      {
+        "id": "princes",
+        "from": 860,
+        "name": "Перші князі"
+      },
+      {
+        "id": "yaroslav",
+        "from": 1015,
+        "name": "Ярослав і його нащадки"
+      },
+      {
+        "id": "lands",
+        "from": 1132,
+        "name": "Князівства"
+      }
+    ]
+  },
+  {
+    "id": "kingdom",
+    "name": "Королівство Русь",
+    "years": "1199–1385",
+    "line": "Від Галицько-Волинського князівства до королівства. Монгольська навала, корона Данила, Львів і кримський Судак.",
+    "art": {
+      "object": "Велика печатка короля Юрія I",
+      "url": "https://ftp.spadok.org.ua/ukraine/history/geraldyka-2.pdf#page=35"
+    },
+    "mark": "ram",
+    "stages": [
+      {
+        "id": "danylo",
+        "from": 1199,
+        "name": "Роман і Данило"
+      },
+      {
+        "id": "heirs",
+        "from": 1264,
+        "name": "Після Данила"
+      }
+    ]
+  },
+  {
+    "id": "towns",
+    "name": "Міста, віра й Січ",
+    "years": "1385–1648",
+    "line": "Львів і Кримське ханство, Острозька Біблія, Берестейська унія, козаки за порогами.",
+    "art": {
+      "object": "Острозька Біблія, 1581",
+      "url": "https://starodruky.ostrohcastle.com.ua/starodruky/ostrozka-bibliya-1581-r/"
+    },
+    "mark": "grid",
+    "stages": [
+      {
+        "id": "unions",
+        "from": 1385,
+        "name": "Литва, Польща й Крим"
+      },
+      {
+        "id": "schools",
+        "from": 1569,
+        "name": "Унії, школи й козаки"
+      }
+    ]
+  },
+  {
+    "id": "cossack-state",
+    "name": "Козацька держава",
+    "years": "1648–1687",
+    "line": "Богдан Хмельницький, Конотоп і Дніпро, що став кордоном.",
+    "art": {
+      "object": "Іллінська церква, Суботів",
+      "url": "https://esu.com.ua/article-13070"
+    },
+    "mark": "wind",
+    "stages": [
+      {
+        "id": "khmelnytskyi",
+        "from": 1648,
+        "name": "Роки Хмельницького"
+      },
+      {
+        "id": "two-banks",
+        "from": 1657,
+        "name": "Два береги Дніпра"
+      }
+    ]
+  },
+  {
+    "id": "hetmanate",
+    "name": "Гетьманщина",
+    "years": "1687–1798",
+    "line": "Мазепа, Пилип Орлик, остання Січ і кінець Кримського ханства.",
+    "art": {
+      "object": "Цитадель у Батурині, відбудована 2008 року",
+      "url": "https://baturin-capital.gov.ua/museum/terytoriya-tsytadel-baturynskoyi-fo/"
+    },
+    "mark": "tulips",
+    "stages": [
+      {
+        "id": "mazepa",
+        "from": 1687,
+        "name": "Мазепа й Орлик"
+      },
+      {
+        "id": "last-sich",
+        "from": 1734,
+        "name": "Остання Січ"
+      }
+    ]
+  },
+  {
+    "id": "two-empires",
+    "name": "Під двома імперіями",
+    "years": "1798–1914",
+    "line": "Українське слово в книжках, читальнях і театрі, попри заборони.",
+    "art": {
+      "object": "Залізничний вокзал, Львів",
+      "url": "https://lia.lvivcenter.org/uk/objects/railway-station/"
+    },
+    "mark": "paper",
+    "stages": [
+      {
+        "id": "new-books",
+        "from": 1798,
+        "name": "Від Котляревського до Шевченка"
+      },
+      {
+        "id": "banned-word",
+        "from": 1863,
+        "name": "Заборонене слово"
+      },
+      {
+        "id": "new-century",
+        "from": 1890,
+        "name": "На межі століть"
+      }
+    ]
+  },
+  {
+    "id": "revolution",
+    "name": "Українська революція",
+    "years": "1914–1921",
+    "line": "Перша світова війна, а від 1917 року революція: Центральна Рада, Крути, Акт злуки.",
+    "art": {
+      "object": "Будинок Центральної Ради, Київ",
+      "url": "https://pmu.in.ua/news/top_5_4/"
+    },
+    "quiet": true,
+    "stages": [
+      {
+        "id": "front",
+        "from": 1914,
+        "name": "Перша світова війна"
+      },
+      {
+        "id": "rada",
+        "from": 1917,
+        "name": "Від Центральної Ради до Акта злуки"
+      },
+      {
+        "id": "armies",
+        "from": 1919,
+        "name": "Війна за незалежність"
+      }
+    ]
+  },
+  {
+    "id": "terror-and-war",
+    "name": "Терор, Голодомор, війна",
+    "years": "1921–1945",
+    "line": "Українські землі в чотирьох державах, Голодомор, терор, нацистська окупація, депортація кримських татар.",
+    "art": {
+      "object": "Дерев’яні жорна часів Голодомору",
+      "url": "https://holodomormuseum.org.ua/novyny/do-muzeiu-holodomoru-peredaly-derev-iani-zhorna/"
+    },
+    "quiet": true,
+    "stages": [
+      {
+        "id": "twenties",
+        "from": 1921,
+        "name": "Двадцяті роки"
+      },
+      {
+        "id": "terror",
+        "from": 1929,
+        "name": "Тридцяті роки: Голодомор і терор"
+      },
+      {
+        "id": "second-war",
+        "from": 1939,
+        "name": "Друга світова війна"
+      }
+    ]
+  },
+  {
+    "id": "resistance",
+    "name": "Радянська влада і спротив",
+    "years": "1945–1991",
+    "line": "Повстанці й табори, шістдесятники, самвидав, Чорнобиль і живий ланцюг.",
+    "art": {
+      "object": "Друкарська машинка для самвидаву, Самбір",
+      "url": "https://museum.khpg.org/1116886369"
+    },
+    "quiet": true,
+    "stages": [
+      {
+        "id": "after-war",
+        "from": 1945,
+        "name": "Після війни"
+      },
+      {
+        "id": "sixties",
+        "from": 1956,
+        "name": "Шістдесятники"
+      },
+      {
+        "id": "arrests",
+        "from": 1972,
+        "name": "Арешти й самвидав"
+      },
+      {
+        "id": "road",
+        "from": 1985,
+        "name": "Дорога до незалежності"
+      }
+    ]
+  },
+  {
+    "id": "independence",
+    "name": "Розбудова незалежності",
+    "years": "1991–2013",
+    "line": "Референдум, гривня, вільна преса й Помаранчева революція.",
+    "art": {
+      "object": "Наметове містечко на Хрещатику, 2004",
+      "url": "https://maidanmuseum.org/uk/storinka/pomarancheva-revolyuciya"
+    },
+    "mark": "oak",
+    "stages": [
+      {
+        "id": "first-years",
+        "from": 1991,
+        "name": "Перші роки"
+      },
+      {
+        "id": "orange",
+        "from": 2004,
+        "name": "Від Помаранчевої революції"
+      }
+    ]
+  },
+  {
+    "id": "dignity",
+    "name": "Гідність і оборона",
+    "years": "від 2013",
+    "line": "Революція Гідності й війна Росії проти України.",
+    "art": {
+      "object": "Тризуб на щиті монумента «Батьківщина-мати», Київ, 2023",
+      "url": "https://warmuseum.kyiv.ua/news/show/exhibition-monument"
+    },
+    "quiet": true,
+    "stages": [
+      {
+        "id": "maidan",
+        "from": 2013,
+        "name": "Революція Гідності й перші роки війни"
+      },
+      {
+        "id": "invasion",
+        "from": 2022,
+        "name": "Повномасштабна війна"
+      }
+    ]
+  }
+]

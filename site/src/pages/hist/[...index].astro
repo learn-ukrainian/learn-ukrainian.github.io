@@ -1,0 +1,15 @@
+---
+// The section exists only when it has a published lesson.
+import Entrance from '../../trail-post/entrance/Entrance.astro';
+import { loadPublished } from '../../trail-post/history/catalog';
+
+export function getStaticPaths() {
+  return loadPublished().length ? [{ params: { index: undefined } }] : [];
+}
+---
+<Entrance kind="event" cover="register">
+  <Fragment slot="credit">
+    «Записник». Ілюстрація Trail Post<br />
+    <a href="https://www.etnolog.org.ua/pdf/stories/monografiji/2009/ist.dek.myst.pdf#page=20">Мотив поліської вишивки ↗</a>
+  </Fragment>
+</Entrance>

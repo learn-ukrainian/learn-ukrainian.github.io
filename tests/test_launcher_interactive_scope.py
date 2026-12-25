@@ -75,7 +75,7 @@ TRICKY = ("a b", "q'\"uote", "", "--", "line\nbreak", "$HOME", "*")
 # Designated Claude starts require an unambiguous inline role prompt.
 CTO_TRICKY = tuple(arg for arg in TRICKY if arg != "--")
 CTO_ROLE = "Test CTO role"
-CLAUDE_CTO_MODEL = "claude-opus-5-5"
+CLAUDE_CTO_MODEL = "claude-opus-5-6"
 CODEX_CTO_MODEL = "gpt-6.3-astra"
 CODEX_CTO_ACCOUNT = "sub"
 CTO_EFFORT = "high"

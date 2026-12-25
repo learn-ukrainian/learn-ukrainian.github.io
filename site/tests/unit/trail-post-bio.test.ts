@@ -6,9 +6,23 @@ import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import sharp from 'sharp';
 import { Window } from 'happy-dom';
-import { afterAll, expect, test } from 'vitest';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import PersonPage, { getStaticPaths } from '../../src/pages/bio/[person].astro';
-import { buildTimeline, catalog, imagesFor, loadPublished } from '../../src/trail-post/bio/catalog';
+import {
+  GET as getImage,
+  getStaticPaths as imagePaths,
+} from '../../src/pages/bio/[person]/[image]';
+import {
+  GET as getMarkdown,
+  getStaticPaths as markdownPaths,
+} from '../../src/pages/bio/[person].md';
+import {
+  catalog,
+  imagesFor,
+  loadPublished,
+  placeInTime,
+  yearsOf,
+} from '../../src/trail-post/bio/catalog';
 import { retired } from '../../src/data/bio/retired.mjs';
 import people from '../../src/data/bio/people.json';
 import series from '../../src/data/bio/series.json';
@@ -19,9 +33,14 @@ import { storySchema, validateReferences } from '../../src/trail-post/shell/stor
 const root = 'src/data/bio/entries/danylo-romanovych';
 const story = storySchema.parse(original);
 const textWindow = new Window();
+// Each call reads and checks every life again, so they run once, before the cases. A check of the
+// real lives is one case per life: its time limit then never depends on how many lives there are.
+// Close every happy-dom window after use: abort() alone keeps about 23 MB per page in memory.
+const lives = catalog().entries;
+const [routes, exported, images] = [getStaticPaths(), markdownPaths(), imagePaths()];
 
 afterAll(async () => {
-  await textWindow.happyDOM.abort();
+  await textWindow.happyDOM.close();
 });
 
 function plainText(html: string): string {
@@ -34,7 +53,10 @@ function plainText(html: string): string {
 
 function editorialLeaks(entry: { unknown: string }) {
   // Restore line boundaries escaped by JSON.stringify, including inside source notes.
-  const json = JSON.stringify(entry).replace(/\\[nrt]/g, ' ');
+  // A web address is not a marker: a publisher keeps its open books under “OPEN%20ACCESS”.
+  const json = JSON.stringify(entry)
+    .replace(/\\[nrt]/g, ' ')
+    .replace(/href=\\"[^"]*"/g, '');
   const pipeline = json.match(/\b(?:OPEN|EVIDENCE|VERIFY|TODO|FIXME|X-Agent|AROUND)\b|<!--/g);
   const unknown = plainText(entry.unknown).replaceAll('\u00a0', ' ');
   // Joined sigla, zero-padded library locators and page citations. A year after У is a date.
@@ -42,22 +64,18 @@ function editorialLeaks(entry: { unknown: string }) {
     /(?<![\p{L}\d])[А-ЯІЇЄҐ]{1,3}(?:\d+|\s+0\d{3}|,\s*с\.\s*\d+)(?![\p{L}\d])/gu,
   );
   // Bare source letters such as Б and М і Ц. Allow one-letter words and dotted initials.
-  const bare = unknown.match(/(?<![\p{L}\d])[БГҐДКЛМНПРСТФХЦЧШЩЮ](?![\p{L}\d.]|\s+ст\.)/gu);
+  const bare = unknown.match(/(?<![\p{L}\d])[БГҐДКЛМНПРСТФХЦЧШЩЮ](?![\p{L}\d.’]|\s+ст\.)/gu);
   // В can be a preposition, but in “У В стоїть дата” it names a source.
   const cited = unknown.match(/(?<!\p{L})[УуВв]\s+[АВУ](?![\p{L}.])/gu);
   return [...(pipeline ?? []), ...(numbered ?? []), ...(bare ?? []), ...(cited ?? [])];
 }
 
-test('published biographies expose neither pipeline markers nor unexplained source codes before the legend', () => {
-  for (const entry of loadPublished()) {
-    expect(editorialLeaks(entry), entry.slug).toEqual([]);
-  }
-});
-
 test('the biography guard catches leaked source notes and shorthand without rejecting dates or initials', () => {
   const leaked = { sources: [{ body: ['<p>Note\nOPEN.</p>'] }], unknown: '<p>А 0152</p>' };
   expect(editorialLeaks(leaked)).toEqual(['OPEN', 'А 0152']);
   const markers = ['EVIDENCE', 'VERIFY', 'TODO', 'FIXME', 'X-Agent', 'AROUND', '<!--'];
+  const linked = '<a href="https://example.org/OPEN%20ACCESS/book.pdf">OPEN</a>';
+  expect(editorialLeaks({ unknown: linked })).toEqual(['OPEN']);
   const nested = { chapters: [{ paragraphs: [{ text: markers }] }], unknown: '' };
   expect(editorialLeaks(nested)).toEqual(markers);
   for (const code of [
@@ -75,7 +93,7 @@ test('the biography guard catches leaked source notes and shorthand without reje
   }
   expect(
     editorialLeaks({
-      unknown: 'У 1893 році. І. Я. Франко. У І ст. XIII століття. 1255 рік. У В. Стуса.',
+      unknown: 'У 1893 році. І. Я. Франко. У І ст. XIII століття. 1255 рік. У В. Стуса. П’ятка.',
     }),
   ).toEqual([]);
 });
@@ -134,6 +152,152 @@ test('missing, string-valued or retired publication flags cannot create person o
   }
 });
 
+test('the page, Markdown and picture addresses belong to exactly the public lives (defect class: bio_public_life_route_missing)', () => {
+  const slugs = lives.map(({ slug }) => slug);
+  expect(slugs).not.toHaveLength(0);
+  expect(routes.map(({ params }) => params.person)).toEqual(slugs);
+  expect(exported.map(({ params }) => params.person)).toEqual(slugs);
+  expect([...new Set(images.map(({ params }) => params.person))]).toEqual(slugs);
+});
+
+describe.each(lives)('the public life at /bio/$slug/', (life) => {
+  const own = (path: { params: { person: string } }) => path.params.person === life.slug;
+  const pages = routes.filter(own);
+  let html: string;
+
+  beforeAll(async () => {
+    const container = await AstroContainer.create();
+    html = await container.renderToString(PersonPage as any, pages[0] as any);
+  });
+
+  test('exposes neither pipeline markers nor unexplained source codes before the legend', () => {
+    expect(editorialLeaks(life)).toEqual([]);
+  });
+
+  test('keeps its page, its Markdown file and both sizes of every picture (defect class: bio_public_life_route_missing)', async () => {
+    const exports = exported.filter(own);
+    expect([pages.length, exports.length], life.slug).toEqual([1, 1]);
+    // What an address answers is this life, not the life of another address.
+    const text = plainText(html);
+    const markdown = await (await getMarkdown(exports[0] as any)).text();
+    const opening = life.chapters[0].paragraphs[0].text
+      .map((part) => (typeof part === 'string' ? part : part.label))
+      .join('');
+    for (const passage of [life.title, opening]) {
+      expect(text, life.slug).toContain(passage);
+      expect(markdown, life.slug).toContain(passage);
+    }
+    // Spelled out here, so a picture lost inside imagesFor is noticed too.
+    const expected = [life.opening, ...life.pictures].flatMap(({ file }) => [
+      file + '.webp',
+      file + '@2x.webp',
+    ]);
+    const served = images.filter(own);
+    expect(
+      served.map((path) => path.params.image),
+      life.slug,
+    ).toEqual(expected);
+    // Each address answers with the bytes of its own file.
+    for (const route of served) {
+      const name = life.slug + '/' + route.params.image;
+      const answer = await getImage(route as any);
+      expect(answer.status, name).toBe(200);
+      const file = readFileSync('src/data/bio/entries/' + name);
+      expect(file.equals(await answer.bytes()), name).toBe(true);
+    }
+    // And the addresses a browser asks for from the page are those same files.
+    const page = 'https://example.org/bio/' + life.slug + '/';
+    const asked = [...html.matchAll(/<img [^>]*?src="([^"]*)" srcset="([^"]*) 1x, ([^"]*) 2x"/g)];
+    expect(
+      asked.map(([, ...urls]) => urls.map((url) => new URL(url, page).href)),
+      life.slug,
+    ).toEqual(
+      [life.opening, ...life.pictures].map(({ file }) =>
+        ['.webp', '.webp', '@2x.webp'].map((size) => page + file + size),
+      ),
+    );
+  });
+
+  test('rendered biography HTML orders post-story sections and #index links in CTO-approved sequence with #sources last (defect class: bio_html_post_story_section_or_index_order_drift)', async () => {
+    const win = new Window();
+    try {
+      win.document.write(html);
+      const doc = win.document;
+
+      const expectedSelectors = [
+        ...(life.afterword ? [`#${life.afterword.id}`] : []),
+        '#years',
+        '#family',
+        ...(life.world?.length ? ['#world'] : []),
+        '#witness',
+        '#open',
+        '#now',
+        ...(life.media?.length ? ['#media'] : []),
+        ...(life.reading?.length ? ['#reading'] : []),
+        '.sentence',
+        ...(life.exercises?.length ? ['#practice'] : []),
+        ...(life.next ? ['#next'] : []),
+        '#sources',
+      ];
+      const nodes = expectedSelectors.map((selector) => {
+        const el = doc.querySelector(selector);
+        expect(el, `${life.slug} missing ${selector}`).not.toBeNull();
+        return el!;
+      });
+      for (let i = 1; i < nodes.length; i++) {
+        const pos = nodes[i - 1].compareDocumentPosition(nodes[i]);
+        expect(
+          Boolean(pos & 4),
+          `${life.slug}: expected ${expectedSelectors[i - 1]} before ${expectedSelectors[i]}`,
+        ).toBe(true);
+      }
+
+      const indexHrefs = [...doc.querySelectorAll('#index .links a')]
+        .map((a) => a.getAttribute('href'))
+        .filter((href) => href && !href.startsWith('#ch'));
+      const expectedIndexHrefs = [
+        ...(life.afterword ? [`#${life.afterword.id}`] : []),
+        '#years',
+        '#family',
+        ...(life.world?.length ? ['#world'] : []),
+        '#witness',
+        '#now',
+        ...(life.media?.length ? ['#media'] : []),
+        ...(life.reading?.length ? ['#reading'] : []),
+        ...(life.exercises?.length ? ['#practice'] : []),
+        ...(life.next ? [life.next.href] : []),
+        '#sources',
+      ];
+      expect(indexHrefs, `${life.slug} #index link order`).toEqual(expectedIndexHrefs);
+
+      const toolHrefs = [...doc.querySelectorAll('.mast .tools > a')].map((a) =>
+        a.getAttribute('href'),
+      );
+      expect(toolHrefs, `${life.slug} masthead tools`).toEqual(['#years', '#family', '#sources']);
+    } finally {
+      await win.happyDOM.close();
+    }
+  });
+
+  test('rendered #sources disclosure avoids consecutive duplicate «Джерела» summary headings while preserving #ev0 and anchors (defect class: bio_sources_duplicate_consecutive_heading)', async () => {
+    const win = new Window();
+    try {
+      win.document.write(html);
+      const doc = win.document;
+      const outer = doc.querySelector('#sources > summary')?.textContent?.trim();
+      expect(outer, life.slug).toBe('Джерела');
+      const childSummaries = [
+        ...doc.querySelectorAll('#sources > .inside > details > summary'),
+      ].map((el) => el.textContent?.trim());
+      expect(childSummaries.length, life.slug).toBeGreaterThan(0);
+      expect(childSummaries[0], `${life.slug} first child summary`).not.toBe(outer);
+      expect(doc.getElementById('ev0'), `${life.slug} #ev0 preserved`).not.toBeNull();
+    } finally {
+      await win.happyDOM.close();
+    }
+  });
+});
+
 test('biography text, source links and dictionary indices survive conversion of the approved story', () => {
   validateReferences(story);
   const paragraphs = story.chapters.flatMap((c) => c.paragraphs);
@@ -182,61 +346,46 @@ test('catalog names exclude Latin transcriptions even outside the timeline', () 
   expect(people.filter(({ name }) => /\p{Script=Latin}/u.test(name))).toEqual([]);
 });
 
-test('the checked timeline keeps every person and source exactly once in chronological order', () => {
-  const groups = buildTimeline(people, { ...schedule, published: true }, []);
-  expect(groups).toHaveLength(6);
-  expect(groups.flatMap(({ rows }) => rows)).toHaveLength(395);
-  const names = new Map(people.map(({ n, name }) => [n, name]));
-  for (const { label, rows } of groups) {
-    const expected = schedule.dates
-      .filter(({ period }) => period === label)
-      .map(({ n, years, source }) => {
-        // Use the earliest full year, ignoring ordinal numbers in qualifiers.
-        const candidates = years
-          .split(/\D+/)
-          .map(Number)
-          .filter((year) => year >= 100);
-        const start = n === 27 ? 1601 : Math.min(...candidates);
-        expect(Number.isFinite(start)).toBe(true);
-        return { name: names.get(n), years, source, start };
-      })
-      .sort((a, b) => a.start - b.start);
-    expect(rows).toEqual(expected.map(({ name, years, source }) => ({ name, years, source })));
+test('every person in the plan has checked years and a place in time (defect class: person_without_stage_or_years)', () => {
+  const everyone = people.map(({ n }) => ({ person: n }));
+  const placed = placeInTime(people, schedule, everyone);
+  expect(placed.map(({ entry }) => entry.person)).toEqual(people.map(({ n }) => n));
+  for (const { from, to, years } of placed) {
+    expect(from, years).toBeGreaterThan(800);
+    expect(to, years).toBeGreaterThanOrEqual(from);
   }
 });
 
-test('unverified dates, partial lists and duplicate IDs cannot reach the people timeline', () => {
-  const entries = [
-    { person: 10, slug: 'one' },
-    { person: 417, slug: 'last' },
-  ];
-  const dates = people
-    .map(({ n }) => ({
-      n,
-      years: 'fixture ' + (1000 + n),
-      source: 'https://example.org/' + n,
-      checked: true,
-      period: n < 100 ? 'A' : 'B',
-      tone: n < 100 ? 'pine' : 'indigo',
-    }))
-    .reverse();
-  const timeline = (input: unknown[]) =>
-    buildTimeline(people, { published: true, dates: input }, entries);
-  expect(people).toHaveLength(395);
-  expect(buildTimeline(people, { published: false, dates }, entries)).toEqual([]);
-  expect(catalog().periods.length > 0).toBe(schedule.published);
-  expect(() => timeline(dates.slice(1))).toThrow(/exactly once/);
-  expect(() => timeline([dates[1], ...dates.slice(1)])).toThrow(/exactly once/);
-  for (const invalid of [{ checked: false }, { years: '' }, { source: 'no source' }]) {
-    expect(() => timeline([{ ...dates[0], ...invalid }, ...dates.slice(1)])).toThrow();
-  }
-  const groups = timeline(dates);
-  expect(groups.map((g) => g.tone)).toEqual(['pine', 'indigo']);
-  const rows = groups.flatMap((g) => g.rows);
-  expect(rows.map((r) => [r.name, r.years, r.source])).toEqual(
-    people.map(({ n, name }) => [name, 'fixture ' + (1000 + n), 'https://example.org/' + n]),
-  );
-  expect(rows.flatMap((r) => (r.href ? [r.href] : []))).toEqual(['/bio/one/', '/bio/last/']);
+test('year labels give the years a reader can search by (defect class: approximate_or_living_dates_misread)', () => {
+  expect(yearsOf('бл. 1201–1264')).toEqual({ from: 1201, to: 1264 });
+  expect(yearsOf('?–972')).toEqual({ from: 972, to: 972 });
+  expect(yearsOf('?–1733', ['1702', '24 листопада 1708', '1990'])).toEqual({
+    from: 1702,
+    to: 1733,
+  });
+  expect(yearsOf('бл. 1740–?', ['1768', '1927'])).toEqual({ from: 1740, to: 1768 });
+  expect(yearsOf('нар. 1930')).toEqual({ from: 1930, to: new Date().getFullYear() });
+  expect(() => yearsOf('невідомо')).toThrow(/No year/);
+});
+
+test('unverified dates, partial lists, duplicate IDs and unknown stages stop the build (defect class: unchecked_date_or_missing_person_published)', () => {
+  const { dates } = schedule;
+  const place = (rows: unknown[]) => placeInTime(people, { dates: rows }, [{ person: 10 }]);
+  expect(place(dates)).toEqual([
+    { entry: { person: 10 }, years: 'бл. 1201–1264', stage: 'danylo', from: 1201, to: 1264 },
+  ]);
+  expect(() => place(dates.slice(1))).toThrow(/exactly once/);
+  expect(() => place([dates[1], ...dates.slice(1)])).toThrow(/exactly once/);
+  const twice = [people[1], ...people.slice(1)];
+  expect(() => placeInTime(twice, { dates }, [{ person: 10 }])).toThrow(/exactly once/);
+  for (const invalid of [
+    { checked: false },
+    { years: '' },
+    { years: 'невідомо' },
+    { source: 'no source' },
+    { stage: 'no-such-stage' },
+  ])
+    expect(() => place([{ ...dates[0], ...invalid }, ...dates.slice(1)])).toThrow();
 });
 
 test('published readers always lead to the next published title and route in series order', () => {
@@ -300,78 +449,8 @@ test('published readers always lead to the next published title and route in ser
   }
 });
 
-test('rendered biography HTML orders post-story sections and #index links in CTO-approved sequence with #sources last (defect class: bio_html_post_story_section_or_index_order_drift)', async () => {
-  const container = await AstroContainer.create();
-  const routes = getStaticPaths();
-  expect(routes.length).toBeGreaterThan(0);
-
-  for (const route of routes) {
-    const story = route.props.story;
-    const html = await container.renderToString(PersonPage as any, { props: route.props });
-    const win = new Window();
-    try {
-      win.document.write(html);
-      const doc = win.document;
-
-      const expectedSelectors = [
-        ...(story.afterword ? [`#${story.afterword.id}`] : []),
-        '#years',
-        '#family',
-        ...(story.world?.length ? ['#world'] : []),
-        '#witness',
-        '#open',
-        '#now',
-        ...(story.media?.length ? ['#media'] : []),
-        ...(story.reading?.length ? ['#reading'] : []),
-        '.sentence',
-        ...(story.exercises?.length ? ['#practice'] : []),
-        ...(story.next ? ['#next'] : []),
-        '#sources',
-      ];
-      const nodes = expectedSelectors.map((selector) => {
-        const el = doc.querySelector(selector);
-        expect(el, `${story.slug} missing ${selector}`).not.toBeNull();
-        return el!;
-      });
-      for (let i = 1; i < nodes.length; i++) {
-        const pos = nodes[i - 1].compareDocumentPosition(nodes[i]);
-        expect(
-          Boolean(pos & 4),
-          `${story.slug}: expected ${expectedSelectors[i - 1]} before ${expectedSelectors[i]}`,
-        ).toBe(true);
-      }
-
-      const indexHrefs = [...doc.querySelectorAll('#index .links a')]
-        .map((a) => a.getAttribute('href'))
-        .filter((href) => href && !href.startsWith('#ch'));
-      const expectedIndexHrefs = [
-        ...(story.afterword ? [`#${story.afterword.id}`] : []),
-        '#years',
-        '#family',
-        ...(story.world?.length ? ['#world'] : []),
-        '#witness',
-        '#now',
-        ...(story.media?.length ? ['#media'] : []),
-        ...(story.reading?.length ? ['#reading'] : []),
-        ...(story.exercises?.length ? ['#practice'] : []),
-        ...(story.next ? [story.next.href] : []),
-        '#sources',
-      ];
-      expect(indexHrefs, `${story.slug} #index link order`).toEqual(expectedIndexHrefs);
-
-      const toolHrefs = [...doc.querySelectorAll('.mast .tools > a')].map((a) =>
-        a.getAttribute('href'),
-      );
-      expect(toolHrefs, `${story.slug} masthead tools`).toEqual(['#years', '#family', '#sources']);
-    } finally {
-      await win.happyDOM.abort();
-    }
-  }
-});
-
 test('Passage binds opening and trailing punctuation to glossary word buttons without altering button text or data-word (defect class: bio_glossary_word_punctuation_detached)', async () => {
   const container = await AstroContainer.create();
-  const routes = getStaticPaths();
 
   for (const [slug, parId, expectedWord, expectedBound, expectedHead, expectedTail] of [
     ['ivan-sirko', 'a79', 'гетьмана', 'гетьмана,', null, null],
@@ -415,38 +494,13 @@ test('Passage binds opening and trailing punctuation to glossary word buttons wi
         expect(bound!.classList.contains('word-bound-wrap')).toBe(false);
       }
     } finally {
-      await win.happyDOM.abort();
-    }
-  }
-});
-
-test('rendered #sources disclosure avoids consecutive duplicate «Джерела» summary headings while preserving #ev0 and anchors (defect class: bio_sources_duplicate_consecutive_heading)', async () => {
-  const container = await AstroContainer.create();
-  const routes = getStaticPaths();
-
-  for (const route of routes) {
-    const html = await container.renderToString(PersonPage as any, { props: route.props });
-    const win = new Window();
-    try {
-      win.document.write(html);
-      const doc = win.document;
-      const outer = doc.querySelector('#sources > summary')?.textContent?.trim();
-      expect(outer, route.params.person).toBe('Джерела');
-      const childSummaries = [
-        ...doc.querySelectorAll('#sources > .inside > details > summary'),
-      ].map((el) => el.textContent?.trim());
-      expect(childSummaries.length, route.params.person).toBeGreaterThan(0);
-      expect(childSummaries[0], `${route.params.person} first child summary`).not.toBe(outer);
-      expect(doc.getElementById('ev0'), `${route.params.person} #ev0 preserved`).not.toBeNull();
-    } finally {
-      await win.happyDOM.abort();
+      await win.happyDOM.close();
     }
   }
 });
 
 test('FamilyTree visually distinguishes the main biography figure and separates spouse connectors from child branches (defect class: bio_family_tree_conflates_spouses_siblings_or_omits_subject)', async () => {
   const container = await AstroContainer.create();
-  const routes = getStaticPaths();
 
   for (const [slug, expectedSelf, expectedSpouse, expectedChildren, expectedShare] of [
     ['danylo-romanovych', 'Данило', 'Дружини', ['Сини', 'Дочки'], '0.75'],
@@ -483,7 +537,7 @@ test('FamilyTree visually distinguishes the main biography figure and separates 
       );
       expect(childNodes, `${slug} children`).toEqual([...expectedChildren]);
     } finally {
-      await win.happyDOM.abort();
+      await win.happyDOM.close();
     }
   }
 });

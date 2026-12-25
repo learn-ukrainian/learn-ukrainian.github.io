@@ -31,17 +31,17 @@ function checkReaderText(text: string) {
   );
 }
 
-test('person 49 cannot drop out between Sirko and Skovoroda or lose either route in llms.txt', async () => {
+test('person 49 cannot drop out between Mazepa and Orlyk or lose either route in llms.txt', async () => {
   expect(original.published).toBe(true);
   const pos = series.order.indexOf(49);
-  expect(series.order.slice(pos - 1, pos + 2)).toEqual([41, 49, 55]);
+  expect(series.order.slice(pos - 1, pos + 2)).toEqual([47, 49, 50]);
   const { entries } = catalog();
   expect(entries[pos - 1].next?.href).toBe('/bio/kost-hordiyenko/');
   expect(entries[pos]).toMatchObject({
     person: 49,
     slug,
     title: 'Кость Гордієнко',
-    next: { href: '/bio/hryhorii-skovoroda/' },
+    next: { href: '/bio/pylyp-orlyk/' },
   });
   expect(getStaticPaths().map((route) => route.params.person)).toContain(slug);
   expect(markdownPaths().map((route) => route.params.person)).toContain(slug);
@@ -54,7 +54,7 @@ test('person 49 cannot drop out between Sirko and Skovoroda or lose either route
 test('prose drift, missing Markdown notes and leaked working labels break the reading edition', async () => {
   validateReferences(story);
   expect(createHash('sha256').update(JSON.stringify(prose)).digest('hex')).toBe(
-    'd46e627e222fb7e9be6133d5b59e8e7196235a044856bd6f3ce5ea795566ef25',
+    '1c9df09bfe491147a862a100de634fcdc0b47f18e235f52db65fe77504b9fca9',
   );
   const route = markdownPaths().find((item) => item.params.person === slug);
   expect(route?.props.story.person).toBe(49);

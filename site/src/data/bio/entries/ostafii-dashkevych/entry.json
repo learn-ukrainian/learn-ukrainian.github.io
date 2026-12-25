@@ -1,0 +1,1796 @@
+{
+  "published": true,
+  "whats_new": {
+    "published": "2026-12-24T06:00:00Z",
+    "en_title": "Ostafii Dashkevych",
+    "uk": "Кримський царевич передав Остафієві Дашкевичу, що дає йому поводи свого коня: куди захоче староста, туди й поверне. А за кілька років на Черкаси прийшов сам хан.",
+    "en": "A Crimean prince sent word to Ostafii Dashkevych that he was giving him the reins of his horse: Dashkevych could turn it wherever he wished. A few years later the khan himself came to Cherkasy with an army."
+  },
+  "person": 15,
+  "title": "Остафій Дашкевич",
+  "role": "Староста черкаський і канівський",
+  "period": "XVI століття",
+  "era": "indigo",
+  "duration": "10 частин · ≈ 21 хв читання",
+  "opening": {
+    "file": "dashkevych",
+    "width": 227,
+    "height": 289,
+    "alt": "Портрет бородатого чоловіка у високій хутряній шапці й кольчузі. Він тримає рушницю й дивиться просто на нас",
+    "caption": "<a href=\"https://commons.wikimedia.org/wiki/File:Muzeum_%C5%9Al%C4%85skie_-_Jan_Matejko_-_Ostatni_Daszkiewicz_02.jpg\">Таким Остафія Дашкевича уявив Ян Матейко</a>",
+    "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Muzeum_%C5%9Al%C4%85skie_-_Jan_Matejko_-_Ostatni_Daszkiewicz_02.jpg\">Таким Остафія Дашкевича уявив Ян Матейко</a> · Ян Матейко, 1874 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+  },
+  "chapters": [
+    {
+      "number": "I",
+      "title": "Поводи",
+      "paragraphs": [
+        {
+          "n": 1,
+          "text": [
+            "До черкаського ",
+            {
+              "word": 0,
+              "label": "старости"
+            },
+            " Остафія Дашкевича прибув ",
+            {
+              "word": 1,
+              "label": "гонець"
+            },
+            " від кримського царевича. Царевич просив побачення й переказував, що дає старості ",
+            {
+              "word": 2,
+              "label": "поводи"
+            },
+            " свого коня: «куды бы ты хотѣлъ, тамъ можешъ конемъ его обернути». Куди захоче староста, туди й поверне коня."
+          ],
+          "evidence": "<strong>1. <a href=\"https://archive.org/details/azr02/page/n194/mode/1up\">Лист короля, 9 жовтня 1528, с. 190</a>.</strong> «даетъ дей тобѣ поводы коня своего, куды бы ты хотѣлъ, тамъ можешъ конемъ его обернути» — «дає, мовляв, тобі поводи свого коня: куди б ти схотів, туди й можеш конем його обернути»."
+        },
+        {
+          "n": 2,
+          "text": [
+            "Було це восени 1528 року. Черкаси стояли тоді на самому краю Великого князівства Литовського. До нього належала й Київщина, а правив ним Сигізмунд I, він же король польський. Далі на південь лежав степ, а за степом — Кримський ханат."
+          ],
+          "evidence": "<strong>2. <a href=\"https://archive.org/details/azr02/page/n194/mode/1up\">Лист короля, 9 жовтня 1528, с. 190</a>.</strong> Про українські землі у складі Великого князівства пише <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=153\">Борис Черкас, с. 153</a>. Обидва титули короля стоять на початку його листів."
+        },
+        {
+          "n": 3,
+          "text": [
+            "Царевича звали Іслам-Ґерай. Він був племінником хана, вигнанцем. Нижче від Черкас він став над Дніпром «зъ многими людьми» і через Остафія просив у короля ",
+            {
+              "word": 3,
+              "label": "притулку"
+            },
+            "."
+          ],
+          "evidence": "<strong>3. <a href=\"https://archive.org/details/azr02/page/n194/mode/1up\">Лист короля, 9 жовтня 1528, с. 190</a>.</strong> «къ Днѣпру, ниже Черкасъ, зъ многими людьми» — «до Дніпра, нижче Черкас, із багатьма людьми»."
+        },
+        {
+          "n": 4,
+          "text": [
+            "Староста послав до нього слугу з подарунками, а королеві докладно про все написав. Про поводи ми й знаємо з королівської відповіді. Сигізмунд дякував: «въ нашихъ дѣлѣхъ господарьскихъ пилность и чуйность маешъ». Пильний ти, мовляв, і чуйний у наших справах."
+          ],
+          "evidence": "<strong>4. <a href=\"https://archive.org/details/azr02/page/n194/mode/1up\">Лист короля, 9 жовтня 1528, с. 190</a>.</strong> «слугу своего, доброго человѣка, съ чоломбитьемъ и съ упоминки» — «слугу свого, добру людину, з поклоном і з подарунками»; «ижъ ты въ нашихъ дѣлѣхъ господарьскихъ пилность и чуйность маешъ и о посполитое доброе земское стоишъ» — «що ти в наших господарських справах пильний і чуйний і стоїш за спільне добро землі»."
+        },
+        {
+          "n": 5,
+          "text": [
+            "І ще дав пораду. Перш ніж їхати до царевича, нехай староста візьме ",
+            {
+              "word": 4,
+              "label": "заручників"
+            },
+            ". Тоді він безпечно доїде й безпечно повернеться."
+          ],
+          "evidence": "<strong>5. <a href=\"https://archive.org/details/azr02/page/n194/mode/1up\">Лист короля, 9 жовтня 1528, с. 190</a>.</strong> <strong><a href=\"https://archive.org/details/azr02/page/n195/mode/1up\">Лист короля, 9 жовтня 1528, с. 191</a>.</strong>"
+        },
+        {
+          "n": 6,
+          "text": [
+            "Чверть століття перед тим чужої ласки шукав і сам Остафій. А потім їхав назад, з охоронним листом, до князя, який вимагав його видати."
+          ],
+          "evidence": "<strong>6. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Борис Черкас, 2002, с. 54</a>.</strong> <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">Борис Черкас, 2002, с. 55</a>.</strong> <strong><a href=\"http://litopys.org.ua/hrushrus/iur799.htm\">Михайло Грушевський, т. VII, примітка 3</a>.</strong>"
+        }
+      ]
+    },
+    {
+      "number": "II",
+      "title": "Від’їзд із Кричева",
+      "paragraphs": [
+        {
+          "n": 7,
+          "text": [
+            "Підписувався він «Дашкович», а в «Енциклопедії історії України» він Дашкевич. Батька його звали Іваном, сестру — Милохною. Родові ",
+            {
+              "word": 5,
+              "label": "маєтки"
+            },
+            " лежали на Київщині, серед них селище Лука на Роставиці. А де й коли Остафій народився, достеменно не відомо."
+          ],
+          "evidence": "<strong>7. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=1\">Борис Черкас, 2002, с. 53</a>.</strong> «сам Остафій підписувався “Дашкович”». <strong><a href=\"https://www.history.org.ua/?termin=Dashkevych_O\">«Енциклопедія історії України», «Дашкевич»</a>.</strong> «ДАШКЕВИЧ (Дашкович) Остафій (Остап, Євстахій; р.н. невід.–1535)». <strong><a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">Валерій Ластовський, 2022, с. 22</a>.</strong> <strong><a href=\"https://archive.org/details/auzr02/page/n162/mode/1up\">Рішення про спадок, 25 лютого 1536, с. 139</a>.</strong> «отчызны и матерыстыи на имя Жебровичи и Волевщине и селище Лука на Ростовицы» — «батьківські й материнські, на ім’я Жебровичі, і Волевщину, і селище Лука на Роставиці». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Борис Черкас, 2002, с. 54</a>.</strong> «Місце і час народження Остафія Дашковича достоменно невідомі»."
+        },
+        {
+          "n": 8,
+          "text": [
+            "1501 року він був ",
+            {
+              "word": 6,
+              "label": "намісником"
+            },
+            " у Кричеві, на східному кордоні Великого князівства. Ішла війна з Московією. Під Мстиславлем московське військо розбило його й князя Михайла Ізяславського. А в 1502 і 1503 роках уже Остафій раз у раз нападав на московське прикордоння, і московські бояри на нього скаржилися."
+          ],
+          "evidence": "<strong>8. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Борис Черкас, 2002, с. 54</a>.</strong> «У 1502—1503 рр. Дашкович продовжує здійснювати часті напади на прикордоння Московської держави, що викликає протест її уряду»."
+        },
+        {
+          "n": 9,
+          "text": [
+            "Того ж 1503 року, коли війна скінчилася, він разом із кричевською ",
+            {
+              "word": 7,
+              "label": "шляхтою"
+            },
+            " поїхав служити московському князеві. Тому самому, чиї землі щойно тривожив."
+          ],
+          "evidence": "<strong>9. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Борис Черкас, 2002, с. 54</a>.</strong>"
+        },
+        {
+          "n": 10,
+          "text": [
+            "Чому? Пояснював він сам, і слова його збереглися. Неприятелі ",
+            {
+              "word": 8,
+              "label": "обмовили"
+            },
+            " його заочно перед великим князем литовським Олександром. «А мене тыи слухи зашли, ижъ бы мя его млсть мел безвиные поимати и шыею карати». Дійшли, мовляв, до нього чутки, що князь хоче його без вини схопити й скарати на горло."
+          ],
+          "evidence": "<strong>10. Його власне виправдання. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Борис Черкас, 2002, с. 54</a>.</strong> «а мене тыи слухи зашли, ижъ бы мя его млсть мел безвиные поимати и шыею карати» — «а до мене дійшли чутки, ніби його милість мав мене без вини схопити й скарати на горло». Перед цими словами в тій самій статті стоїть: «обмовили были мои неприятели заочне ку его милости». «Млсть» — скорочене «милость»."
+        },
+        {
+          "n": 11,
+          "text": [
+            "Та й не потай він їхав, запевняв Остафій. Замок з усім, що в ньому було, передав великокняжому дворянинові Петрові Епимаховичу «и объявившися всемъ людемъ, поехалъ». Об’явився всім людям і поїхав."
+          ],
+          "evidence": "<strong>11. Його власні слова. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">Борис Черкас, 2002, с. 55</a>.</strong> «подавшы замокъ со всемъ дворянину гсдръскому пану Петру Епимаховичу и объявившися всемъ людемъ, поехалъ» — «передавши замок з усім панові Петрові Епимаховичу, господарському дворянинові, і об’явившися всім людям, поїхав»."
+        },
+        {
+          "n": 12,
+          "text": [
+            "Великий князь казав інакше: Остафій наробив шкоди, забрав добро й утік. У 1504 році литовський посол Матвій Кунцевич зажадав у Москві видати його. Іван III відмовив. Дашкевич, відповів він, приїхав, «не зробивши нікому нічого злого», і тепер він «наш слуга»."
+          ],
+          "evidence": "<strong>12. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Борис Черкас, 2002, с. 54</a>.</strong> «У 1504 р. Олександр Ягеллон через свого посла у Москві Матвія Кунцевича вимагав від Івана III видати йому Дашковича». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">Борис Черкас, 2002, с. 55</a>.</strong> «не зробивши нікому нічого злого, до нас приїхав служити і есть наш слуга». Закид князя <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Черкас передає так</a>: «великии шкоды украинныкамъ литовскимъ починивъ, много статковъ побравъ» (с. 54–55); <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">с. 55</a>: «утік»."
+        },
+        {
+          "n": 13,
+          "text": [
+            "За давнім правом вільні бояри й слуги могли переходити від одного пана до іншого. На думку Михайла Грушевського, так дивився на справу московський князь. А литовський бачив зраду."
+          ],
+          "evidence": "<strong>13. Пояснення істориків. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">Борис Черкас, 2002, с. 55</a>.</strong> «не міг трактуватися як зрада (бо ще діяло старе право переходу “бояр і слуг вольних”)». <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «трактуючи перехід Дашковича в дусї старого права свобідного переходу „бояр і слуг вольних”»."
+        },
+        {
+          "n": 14,
+          "text": [
+            "Заплатила за братів від’їзд і Милохна. Маєтки Остафія передали київському бояринові Капусті, тодішньому черкаському старості, а в неї теж забрали землю. Брат уже 1505 року приїхав з охоронним листом на ",
+            {
+              "word": 9,
+              "label": "сейм"
+            },
+            ", виправдався й дістав своє назад. За сестрині землі її чоловік Немира судився ще 1511 року, і аж тоді їх повернули."
+          ],
+          "evidence": "<strong>14. <a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">Валерій Ластовський, 2022, с. 23</a>.</strong> «у 1504 р., коли маєтки Милохни були конфісковані за перехід Остафія на службу до великого князя московського». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">Борис Черкас, 2002, с. 55</a>.</strong> «Великий князь повернув йому всі маєтки, конфісковані раніше і передані київському бояринові Т. Капусті». <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «Дашкович приїздив за охоронним листом в 1505 р. на литовський сойм в Берестю і оправдав ся дїйсно»."
+        },
+        {
+          "n": 15,
+          "text": [
+            "Додому прощений Остафій, здається, не поспішав. Невдовзі проти короля Сигізмунда повстав князь Михайло Глинський. За хроніками, московську кінноту на поміч повстанцям привів саме Дашкевич."
+          ],
+          "evidence": "<strong>15. Джерела розходяться. <a href=\"https://www.history.org.ua/?termin=Dashkevych_O\">«Енциклопедія історії України», «Дашкевич»</a>.</strong> <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">Борис Черкас, 2002, с. 55</a>.</strong> «У 1507 р. саме Дашковичу московський уряд доручив командувати кінним корпусом, який було послано на допомогу повстанцям М. Глинського». <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> <strong><a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n248/mode/1up\">Бельський, с. 944</a>.</strong> <strong><a href=\"https://archive.org/details/kronikapolskalit02stryuoft/page/n354/mode/1up\">Стрийковський, с. 347</a>.</strong> «Енциклопедія історії України» пише, що Остафій уже 1507 року вернувся в Україну й став канівським старостою."
+        },
+        {
+          "n": 16,
+          "text": [
+            "Повстання програло. Що було з Остафієм далі, джерела розповідають по-різному. У серпні 1508 року король уже писав кримському ханові, що багатьох людей Глинського побито, а решта з Дашкевичем «вси къ намъ прибѣгли». Домовлятися про це з князем Костянтином Острозьким помагала рідня Милохниного чоловіка."
+          ],
+          "evidence": "<strong>16. <a href=\"https://archive.org/details/azr02/page/n53/mode/1up\">Лист короля до хана, серпень 1508, с. 49</a>.</strong> «останокъ ихъ съ Остаѳьемъ Дашковичомъ вси къ намъ прибѣгли» — «решта їх з Остафієм Дашкевичем усі до нас прибігли». <strong><a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">Валерій Ластовський, 2022, с. 23</a>.</strong> «саме вони були посередниками у перемовинах між князем Костянтином Острозьким та Остафієм Дашковичем»."
+        },
+        {
+          "n": 17,
+          "text": [
+            "А в хроніках Остафій вертається пізніше, перед зимою. Після миру людей Глинського разом із жінками, у плачі, забрали до Москви. Там їм не сподобалося, і невдовзі вони повтікали. Двісті втікачів прийшло до Друцька, замку Острозького. У хроніці Мартина Бельського веде їх Дашкевич."
+          ],
+          "evidence": "<strong>17. Джерела розходяться. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n253/mode/1up\">Бельський, с. 949</a>.</strong> <span lang=\"pl\">«a do Drucka, zamku Konstantego, dwieście ich nazad przyszło, których był wodzem Ostafi Daszkowic Kozak niepospolity»</span> — «а до Друцька, замку Костянтина, прийшло їх назад двісті, а вождем у них був Остафій Дашкевич, козак незвичайний»; <span lang=\"pl\">«gdy się im mieszkanie w Moskwie nie podobało, do Litwy nazad uciekli»</span> — «коли їм не сподобалося жити в Москві, утекли назад до Литви». У Стрийковського він лише один із двох найзначніших серед утікачів."
+        },
+        {
+          "n": 18,
+          "text": [
+            "За втікачів заступився перед королем сам Острозький. Чи встиг Остафій від серпня ще раз побувати в Москві, ми так і не знаємо. Відтоді він служив королеві."
+          ],
+          "evidence": "<strong>18. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n253/mode/1up\">Бельський, с. 949</a>.</strong> <span lang=\"pl\">«którym wszystkim Konstanty u króla przeprawił»</span> — «за них усіх Костянтин домовився з королем». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">Борис Черкас, 2002, с. 55</a>.</strong>"
+        }
+      ]
+    },
+    {
+      "number": "III",
+      "title": "Як упізнати старосту",
+      "paragraphs": [
+        {
+          "n": 19,
+          "text": [
+            "У королівських листах до хана за 1510 рік Дашкевич уже канівський намісник. 1514 року йому доручили ще й Черкаси. Обидва міста він тримав до смерті, понад двадцять років."
+          ],
+          "evidence": "<strong>19. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=3\">Борис Черкас, 2002, с. 55</a>.</strong> «Це сталося не пізніше 1510 р., бо під цим роком він вже фігурує у листуванні Сигізмунда I з Менглі-Гіреєм як канівський намісник». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=4\">Борис Черкас, 2002, с. 56</a>.</strong> «1514 р. канівського старосту призначають ще й черкаським старостою». <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «обидва староства лишили ся в його руках до смерти, двадцять лїт з верхом»."
+        },
+        {
+          "n": 20,
+          "text": [
+            "Татарську мову й звичаї він знав добре. Сучасник розповідає, що староста часто ходив у ",
+            {
+              "word": 10,
+              "label": "розвідку"
+            },
+            " до татарського табору і ніхто його там не впізнавав. Обличчям і одягом він скидався на татарина, за татарина його й мали."
+          ],
+          "evidence": "<strong>20. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=4\">Борис Черкас, 2002, с. 56</a>.</strong> «Дашкович якраз добре знав мову і звичаї татар». <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «Він знав їх мову і часто буваючи на розвідах, він зіставав ся не пізнаним в їх таборі: його вважали за Татарина». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Борис Черкас, 2002, с. 54</a>.</strong> «лице, весь вигляд тіла й одежа все було чисто татарське». Записку сучасника про похід під Очаків читаємо в переказі Грушевського."
+        },
+        {
+          "n": 21,
+          "text": [
+            "У тому самому реченні є й інше. Татарських посланців, яких слали до нього, Остафій виставляв прибитими на ",
+            {
+              "word": 11,
+              "label": "палях"
+            },
+            ". У степу, там, де проходили татари."
+          ],
+          "evidence": "<strong>21. <a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «прибитих на палях в степах в тих місцях, кудою проходили Татари»."
+        },
+        {
+          "n": 22,
+          "text": [
+            "А в перший відомий нам похід черкаського старости, на Новгород-Сіверський, він рушив разом із татарами. Вів їх ханський син Мехмед-Ґерай. Остафій і київський ",
+            {
+              "word": 12,
+              "label": "воєвода"
+            },
+            " хотіли повернути Великому князівству Сіверщину. Та союзники заходилися грабувати місцевих людей, і міста позачиняли брами."
+          ],
+          "evidence": "<strong>22. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=5\">Борис Черкас, 2002, с. 57</a>.</strong> «вирушили на Новгород-Сіверський. Метою походу було повернення до складу Литовсько-Руської держави всієї Сіверщини»; «чамбули Перекопської орди, очолювані ханським сином і калгою Махмед-Гіреєм»; «Всі карти сплутали кримські союзники, які почали грабувати місцеве населення». Черкас ставить похід на зиму 1514–1515 років, Грушевський — на 1515-й."
+        },
+        {
+          "n": 23,
+          "text": [
+            "1515 року татарські царевичі стояли на Тясмині, неподалік Черкас. Московський посланець доносив, що Дашкевич обіцяв провести їх на московські землі повз Кричев. Повз той самий Кричев."
+          ],
+          "evidence": "<strong>23. Свідок ворожий. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=94\">Борис Черкас, 2006, с. 94</a>.</strong> «саме цей намісник обіцяв татарам провести їх повз Кричів на ВКМ». «ВКМ» у цитаті — Велике князівство Московське."
+        },
+        {
+          "n": 24,
+          "text": [
+            "Наприкінці жовтня 1516 року випав глибокий сніг, і худобі не стало чого їсти. Орда рушила з Криму до Дніпра, майже під Черкаси й Канів."
+          ],
+          "evidence": "<strong>24. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=112\">Борис Черкас, 2006, с. 112</a>.</strong> «випав глибокий сніг, і худобі не було чим харчуватися, - Перекопська орда залишила Кримський півострів і відкочувала до Дніпра». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=6\">Борис Черкас, 2002, с. 58</a>.</strong> «знаходилася на той час неподалік від Черкас і Канева»."
+        },
+        {
+          "n": 25,
+          "text": [
+            "Тепер староста мав не воювати, а домовлятися. Переговори почали він і посол Іван Горностай, і тяглися вони до кінця весни. До Черкас із величезним ",
+            {
+              "word": 13,
+              "label": "почтом"
+            },
+            " приїздив ханський наступник, а в травні 1517 року прибув один із наймогутніших литовських панів, Ольбрахт Гаштовт. Король вимагав, щоб ханські сини присягнули саме Дашкевичу."
+          ],
+          "evidence": "<strong>25. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=5\">Борис Черкас, 2002, с. 57</a>.</strong> «один з найвпливовіших і наймогутніших магнатів»; «На початковому етапі у переговорах з литовської сторони брали участь новий посол в Криму Іван Горностай і Остафій Дашкович». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=6\">Борис Черкас, 2002, с. 58</a>.</strong> «калга Богатир-Гірей під час переговорів на чолі величезної свити приїздив до Черкас, де переговори і було завершено». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=116\">Борис Черкас, 2006, с. 116</a>.</strong> «Сигізмунд І вимагав, щоб саме Дашковичу»; «Ольбрахт Мартинович Гаштовт таки прибув до Черкас»."
+        },
+        {
+          "n": 26,
+          "text": [
+            "Спокою вистачило ненадовго. У жовтні 1518 року Остафій розбив один із кримських ",
+            {
+              "word": 14,
+              "label": "загонів"
+            },
+            ". А в червні 1519-го наддніпрянці погромили кримські ",
+            {
+              "word": 15,
+              "label": "улуси"
+            },
+            ", і хан скаржився королеві: «многих людей наших побили, кони и овцы стада много лихоты вчинили»."
+          ],
+          "evidence": "<strong>26. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=6\">Борис Черкас, 2002, с. 58</a>.</strong> «самостійно розбив досить численний підрозділ нападників, знищивши до 300 ворожих вояків»; «многих людей наших побили, кони и овцы стада много лихоты вчинили»."
+        },
+        {
+          "n": 27,
+          "text": [
+            "В іншому листі він назвав нападників черкаськими козаками. Хто їх вів, скарга не каже. Борис Черкас, який вивчав ті листи, гадає, що без старости там не обійшлося."
+          ],
+          "evidence": "<strong>27. Здогад історика. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=6\">Борис Черкас, 2002, с. 58</a>.</strong> «це були саме “козаки... черкаскии”»; «ім’я Дашковича зовсім не згадується. Але, як на нашу думку, тут не могло обійтися без черкаського старости»."
+        }
+      ]
+    },
+    {
+      "number": "IV",
+      "title": "Що продавали під Рязанню",
+      "paragraphs": [
+        {
+          "n": 28,
+          "text": [
+            "1521 року Мехмед-Ґерай, тепер уже хан, зібрався на Москву. Він зажадав, щоб загін із Литви повів саме Остафій. Литовський уряд хотів того самого. А якби хан покликав київського воєводу, той мав послатися на хворобу."
+          ],
+          "evidence": "<strong>28. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=7\">Борис Черкас, 2002, с. 59</a>.</strong> «вимагав, щоб приданий йому на допомогу литовсько-руський експедиційний корпус очолив Остафій Дашкович». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=136\">Борис Черкас, 2006, с. 136</a>.</strong> «похід на Москву спільно з кримцями доручався О.Дашковичу». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=55\">Борис Черкас, 2006, с. 55</a>.</strong> «мав зіслатися на хворобу»."
+        },
+        {
+          "n": 29,
+          "text": [
+            "Такому союзникові не вірили. «У їх приязні більше слід остерігатися неприязні», — писав про кримців король. За кілька місяців київську ",
+            {
+              "word": 16,
+              "label": "залогу"
+            },
+            " збільшили з трьох десятків людей до трьохсот піших і двохсот кінних. Ханського посла затримали заручником."
+          ],
+          "evidence": "<strong>29. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=136\">Борис Черкас, 2006, с. 136</a>.</strong> «У їх приязні більше слід остерігатися неприязні»; «вже навесні 1521 р. він налічував 300 бійців піхоти та 200 в кінноті». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=138\">Борис Черкас, 2006, с. 138</a>.</strong> «Великого посла Овліяр-мурзу»."
+        },
+        {
+          "n": 30,
+          "text": [
+            "У липні кримське військо перейшло Оку й підступило до Москви. Великий князь Василій III покинув столицю. Далі розповідає Сигізмунд Герберштейн, австрійський посол, який двічі їздив до Московії. У міській брамі, пише він, була така ",
+            {
+              "word": 17,
+              "label": "тиснява"
+            },
+            ", що багатьох затоптали."
+          ],
+          "evidence": "<strong>30. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=138\">Борис Черкас, 2006, с. 138</a>.</strong> «Кримська армія, очолювана самим ханом, у середині липня 1521 року вдало форсувала Оку». <strong><a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n89/mode/1up\">Герберштейн, с. 62</a>.</strong> <span lang=\"en\">«many were trampled under foot»</span> — «багатьох затоптали»."
+        },
+        {
+          "n": 31,
+          "text": [
+            "Хан зажадав ",
+            {
+              "word": 18,
+              "label": "грамоти"
+            },
+            ". У ній московський князь мав зобов’язатися платити йому вічну ",
+            {
+              "word": 19,
+              "label": "данину"
+            },
+            ", як платили батько й предки. Грамоту дали, і хан відійшов під Рязань."
+          ],
+          "evidence": "<strong>31. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n90/mode/1up\">Герберштейн, с. 63</a>.</strong> <span lang=\"en\">«if Vasiley would bind himself in writing to pay him a perpetual tribute as his father and ancestors had done»</span> — «якщо Василій письмово зобов’яжеться платити йому вічну данину, як платили його батько й предки»."
+        },
+        {
+          "n": 32,
+          "text": [
+            "Герберштейн там не був, він переказує чужу розповідь. Можливо, припускає Черкас, розповідь самого Дашкевича."
+          ],
+          "evidence": "<strong>32. Здогад історика. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n90/mode/1up\">Герберштейн, с. 63</a>.</strong> <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=138\">Борис Черкас, 2006, с. 138</a>.</strong> «головним джерелом є Сигізмунд Герберштейн, який, можливо, зі слів». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=139\">Борис Черкас, 2006, с. 139</a>.</strong> «самого Дашковича»."
+        },
+        {
+          "n": 33,
+          "text": [
+            "Під рязанською фортецею хан розпродував ",
+            {
+              "word": 20,
+              "label": "здобич"
+            },
+            ". Дещо приніс до фортеці й Остафій. Московити вийшли купувати. Він чекав нагоди, щоб разом із покупцями вдертися в браму й збити ",
+            {
+              "word": 21,
+              "label": "варту"
+            },
+            ". Хан узявся помогти хитрістю."
+          ],
+          "evidence": "<strong>33. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n90/mode/1up\">Герберштейн, с. 63</a>.</strong> <span lang=\"en\">«when opportunity offered he should rush into the gates, together with the Russians, who had come out to make purchases, and beating down the sentinels»</span> — «коли трапиться нагода, він мав удертися в браму разом із московитами, які вийшли купувати, і збити варту». Про розпродаж — на <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n90/mode/1up\">тій самій сторінці</a>, про поміч хана — на <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n91/mode/1up\">с. 64</a>."
+        },
+        {
+          "n": 34,
+          "text": [
+            "Він послав свою людину до воєводи Івана Ковара. Нехай той дасть, чого від нього зажадають, і сам прийде до хана, бо він слуга ханового ",
+            {
+              "word": 22,
+              "label": "данника"
+            },
+            "."
+          ],
+          "evidence": "<strong>34. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n91/mode/1up\">Герберштейн, с. 64</a>.</strong>"
+        },
+        {
+          "n": 35,
+          "text": [
+            "Ковар знався на війні та її хитрощах і з фортеці не вийшов. Відповів, що він іще не чув, ніби його князь став данником і слугою татар. Тоді йому показали грамоту."
+          ],
+          "evidence": "<strong>35. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n91/mode/1up\">Герберштейн, с. 64</a>.</strong> <span lang=\"en\">«he had not yet learned that his prince had become the tributary and servant of the Tartars»</span> — «він іще не чув, ніби його князь став данником і слугою татар». Про Коварів досвід — на <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n91/mode/1up\">тій самій сторінці</a>."
+        },
+        {
+          "n": 36,
+          "text": [
+            "Воєвода розгубився. А Дашкевич підсувався до фортеці ближче й ближче. За ",
+            {
+              "word": 23,
+              "label": "викуп"
+            },
+            " віддали князя Федора Лопату та ще кількох. Дехто з ",
+            {
+              "word": 24,
+              "label": "бранців"
+            },
+            " утік до фортеці сам, і татари юрбою прийшли по них. Утікачів їм повернули, а юрба не розходилася."
+          ],
+          "evidence": "<strong>36. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n91/mode/1up\">Герберштейн, с. 64</a>.</strong> <span lang=\"en\">«approached nearer and nearer to the fortress»</span> — «підходив до фортеці ближче й ближче». «did not withdraw from the fortress, although the Russians in their fright gave up the refugees» — «не відходили від фортеці, хоч налякані московити й видали втікачів» (<a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n91/mode/1up\">Герберштейн, с. 64</a>)."
+        },
+        {
+          "n": 37,
+          "text": [
+            "І тут гримнули гармати. Стріляв німець Йоганн Йордан, ",
+            {
+              "word": 25,
+              "label": "гармаш"
+            },
+            " родом із долини Інну. Сам, без наказу. Татари й литовці так злякалися, що всі повтікали."
+          ],
+          "evidence": "<strong>37. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n91/mode/1up\">Герберштейн, с. 64</a>.</strong> <span lang=\"en\">«a German, who came from the Innthal»</span> — «німець, родом із долини Інну». <strong><a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n92/mode/1up\">Герберштейн, с. 65</a>.</strong> <span lang=\"en\">«so terrified them that they all left the fortress and fled»</span> — «так налякали їх, що всі вони покинули фортецю й утекли»."
+        },
+        {
+          "n": 38,
+          "text": [
+            "Дорікнути воєводі за постріли хан послав того, хто все це й придумав, — Остафія. Ковар звалив усю вину на гармаша. Тоді хан зажадав видати Йордана. Більшість у фортеці була згодна його віддати. Відмовив один Ковар."
+          ],
+          "evidence": "<strong>38. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n92/mode/1up\">Герберштейн, с. 65</a>.</strong> <span lang=\"en\">«The king sent Eustace, the contriver of the above plan, to remonstrate with the governor on account of the injury thus inflicted»</span> — «Хан послав Остафія, який вигадав той задум, дорікнути воєводі за завдану шкоду»; <span lang=\"en\">«The governor, Ivan Kovar, alone refused»</span> — «Відмовив один тільки воєвода, Іван Ковар»."
+        },
+        {
+          "n": 39,
+          "text": ["Хан пішов. А грамота про вічну данину так і лишилася в рязанській фортеці."],
+          "evidence": "<strong>39. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n92/mode/1up\">Герберштейн, с. 65</a>.</strong> <span lang=\"en\">«leaving behind him in the fortress those letters of the Prince of Moscow»</span> — «лишивши у фортеці ту грамоту московського князя»."
+        },
+        {
+          "n": 40,
+          "text": [
+            "За той похід Остафій дістав від уряду п’ятдесят ",
+            {
+              "word": 26,
+              "label": "кіп"
+            },
+            " грошей, ",
+            {
+              "word": 27,
+              "label": "оксамит"
+            },
+            " і сукно. А наступного року сам повіз до Криму гроші й коштовності, вже як великий посол."
+          ],
+          "evidence": "<strong>40. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=7\">Борис Черкас, 2002, с. 59</a>.</strong> «пятъдесят копъ (грошей. — Б. Ч.), оксамитъ гладкий, постав лучский, два поставы колотърышских» — «п’ятдесят кіп, гладкий оксамит, сувій луцького сукна, два сувої колтришського». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=8\">Борис Черкас, 2002, с. 60</a>.</strong> «Дашкович відповідав за перевезення й охорону значної суми “упоминків”»."
+        }
+      ]
+    },
+    {
+      "number": "V",
+      "title": "На панських конях",
+      "paragraphs": [
+        {
+          "n": 41,
+          "text": [
+            "Перемови з ханом вів другий посол, Оникій Горностай. Дашкевич стеріг коштовності й передавав листи між ханом і королем. А ще, гадає Черкас, мав таємне доручення: наглядати за ханським двором."
+          ],
+          "evidence": "<strong>41. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=8\">Борис Черкас, 2002, с. 60</a>.</strong> <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=57\">Борис Черкас, 2006, с. 57</a>.</strong> «виконував роль посередника в листуванні між Сигізмундом І і Мухаммед-Гіреєм І»; «мав секретну місію резидента при ханському дворі». Про таємне доручення — здогад історика."
+        },
+        {
+          "n": 42,
+          "text": [
+            "Одразу по приїзді посли сповістили короля, що хан готує напад. А тоді хан узявся за них самих. Житло дали незручне, слуг грабували, одного з послів, Ясмана, заарештували."
+          ],
+          "evidence": "<strong>42. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=148\">Борис Черкас, 2006, с. 148</a>.</strong> «Для них спеціально створювали незручності у мешканні, грабували їхніх слуг». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=143\">Борис Черкас, 2006, с. 143</a>.</strong> «Мухаммед-Гірей І готується до нападу на ВКЛ і КП»."
+        },
+        {
+          "n": 43,
+          "text": [
+            "Восени 1522 року Горностая відпустили. Дашкевича — ні. Історики гадають, що хан лишив його в себе заручником: збирався в далекий похід на Астрахань і хотів мати спокій за спиною. Бельський розповідає інакше: Остафія взяли в полон у бою."
+          ],
+          "evidence": "<strong>43. Джерела розходяться. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=8\">Борис Черкас, 2002, с. 60</a>.</strong> «восени 1522 р. Махмед-Гірей відпустив О. Горностая з Криму». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=147\">Борис Черкас, 2006, с. 147</a>.</strong> «тільки після повернення О.Дашковича». <strong><a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n328/mode/1up\">Бельський, с. 1024</a>.</strong> <span lang=\"pl\">«który przed rokiem w bitwie z Tatary był poimany, z Przekopu uciekł i do Czerkas się wrócił»</span> — «який роком раніше потрапив у полон у битві з татарами, утік із Перекопа й повернувся до Черкас». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=8\">Борис Черкас, 2002, с. 60</a>.</strong> «хан використовував Дашковича як заручника»; «намагався забезпечити свої тили»."
+        },
+        {
+          "n": 44,
+          "text": [
+            "У лютому 1523 року хан загинув у поході на Астрахань, від рук степовиків-ногайців. Ногайці вдерлися до Криму. Серед того ",
+            {
+              "word": 28,
+              "label": "безладдя"
+            },
+            " Остафій вибрався й повернувся до Черкас."
+          ],
+          "evidence": "<strong>44. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=8\">Борис Черкас, 2002, с. 60</a>.</strong> «загибель хана і його найближчого оточення від рук ногайців у лютому 1523 р. звели ці плани нанівець»; «скористався панікою і безладдям у країні й повернувся до Черкас»."
+        },
+        {
+          "n": 45,
+          "text": [
+            "А вже навесні він повів військо в пониззя Дніпра. Там стояла кримська фортеця Іслам-Кермен. Вона тримала під наглядом ",
+            {
+              "word": 29,
+              "label": "переправу"
+            },
+            ", і тут збиралися кримські війська перед походами на Україну."
+          ],
+          "evidence": "<strong>45. Джерела розходяться. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=8\">Борис Черкас, 2002, с. 60</a>.</strong> «А весною 1523 р. він здійснив похід на кримську фортецю Іслам-Кермен (Іслам-Городок) у пониззі Дніпра». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=9\">Борис Черкас, 2002, с. 61</a>.</strong> «слугувала базою для збору кримських військ перед походом на Україну». <strong><a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&amp;I21DBN=ELIB&amp;P21DBN=ELIB&amp;Image_file_name=book/0017259.pdf&amp;IMAGE_FILE_DOWNLOAD=0#page=188\">Наталія Яковенко, с. 186</a>.</strong> «у 1523 р. він здійснив власний напад на Очаків, коли фортецю було взято штурмом і спалено». Черкас називає Іслам-Кермен, Яковенко — Очаків."
+        },
+        {
+          "n": 46,
+          "text": [
+            "Напали зненацька. ",
+            {
+              "word": 16,
+              "label": "Залога"
+            },
+            " покинула мури й гармати. Люди з жінками й дітьми намагалися сховатися в дніпровських ",
+            {
+              "word": 30,
+              "label": "плавнях"
+            },
+            ", та їх узяли в полон."
+          ],
+          "evidence": "<strong>46. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=8\">Борис Черкас, 2002, с. 60</a>.</strong> «намагалися сховатися у дніпровських плавнях, однак потрапили у полон». <strong><a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Cherkas_Borys/Ukrainske_kozatstvo_u_viiskovo-politychnykh_protsesakh_Velykoho_kniazivstva_Lytovskoho_2030-ti_rr_Kh.pdf#page=2\">Борис Черкас, 2004, с. 159</a>.</strong> «татар з домы и з жонами и з детми своїми» — «татар із домами, і з жінками, і з дітьми своїми»."
+        },
+        {
+          "n": 47,
+          "text": [
+            "«Город Іслам зламали і сказили и гармати побрали», — скаржилися з Криму. Частина вояків вийшла човнами в море й захопила два кримські судна з товарами й чотирма тисячами золотих монет. Новий хан, Саадет-Ґерай, зажадав покарати Дашкевича."
+          ],
+          "evidence": "<strong>47. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=153\">Борис Черкас, 2006, с. 153</a>.</strong> «город Іслам зламали і сказили и гармати побрали». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=9\">Борис Черкас, 2002, с. 61</a>.</strong> «вони взяли на абордаж два кримські судна з товарами і 4-ма тис. золотих монет на борту». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=157\">Борис Черкас, 2006, с. 157</a>.</strong> «покарання О.Дашковича та іже з ним за напад на Іслам». «Сказили» — зіпсували, понищили."
+        },
+        {
+          "n": 48,
+          "text": [
+            "Ще одну його хитрість описав Герберштейн, який 1526 року був у Москві. Дашкевич повів на Московію татар, убраних по-литовському, і влаштував ",
+            {
+              "word": 31,
+              "label": "засідку"
+            },
+            ". Татари спустошили Сіверщину й повернули до Литви. Московити, певні, що то литовці, кинулися мститися — і теж на Литву."
+          ],
+          "evidence": "<strong>48. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n110/mode/1up\">Герберштейн, с. 83</a>.</strong> <span lang=\"en\">«He led certain Tartars dressed in the Lithuanian costume»</span> — «Він повів деяких татар, убраних по-литовському»; <span lang=\"en\">«he was a man of great skill in military matters, and remarkable for his shrewdness»</span> — «він був дуже вправний у військовій справі й надзвичайно хитрий». Герберштейн пише «того року, коли я був у Москві», Черкас відносить це до 1526 року. «Литвою» посол зве все Велике князівство."
+        },
+        {
+          "n": 49,
+          "text": [
+            "Спустошили край і верталися, навантажені здобиччю. Тоді із засідки вийшов Остафій. Перебили їх, за словами посла, всіх до одного."
+          ],
+          "evidence": "<strong>49. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n110/mode/1up\">Герберштейн, с. 83</a>.</strong> <span lang=\"en\">«who came forth from his ambuscade, and were all of them slaughtered, to a man»</span> — «який вийшов із засідки, і їх перебили всіх до одного»."
+        },
+        {
+          "n": 50,
+          "text": [
+            "Московський князь послав до короля скаржитися. Король відповів, що його люди не завдали ",
+            {
+              "word": 32,
+              "label": "кривди"
+            },
+            ", а тільки помстилися за свою."
+          ],
+          "evidence": "<strong>50. <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n110/mode/1up\">Герберштейн, с. 83</a>.</strong> <span lang=\"en\">«That his people had not inflicted an injury, but had simply revenged one done to themselves»</span> — «Що його люди не завдали кривди, а тільки помстилися за свою»."
+        },
+        {
+          "n": 51,
+          "text": [
+            "Того ж 1526 року староста попередив короля, що хан готує напад, хоч і присилає мирних послів. Король заборонив йому виїздити з Канева й Черкас. Туди звелів послати гроші, сукно, п’ятдесят каменів ",
+            {
+              "word": 33,
+              "label": "селітри"
+            },
+            " й десять каменів сірки. Каменями тоді важили."
+          ],
+          "evidence": "<strong>51. <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Cherkas_Borys/Olshanytska_bytva_1527_r.pdf#page=3\">Борис Черкас, 2008, с. 55</a>.</strong> «не тільки заборонив йому залишати Канів і Черкаси, а й надіслав туди гроші й військове спорядження». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=10\">Борис Черкас, 2002, с. 62</a>.</strong> «пятьдесят каменей салетры, а десять каменей серы» — «п’ятдесят каменів селітри, а десять каменів сірки»."
+        },
+        {
+          "n": 52,
+          "text": [
+            "Орда прийшла взимку. На початку 1527 року гетьман Костянтин Острозький наздогнав її під Каневом, на річці Ольшаниці. Лежав великий сніг. На ",
+            {
+              "word": 34,
+              "label": "світанку"
+            },
+            " він ударив так, що татари не дісталися до коней і довго відбивалися пішки, з луків."
+          ],
+          "evidence": "<strong>52. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=10\">Борис Черкас, 2002, с. 62</a>.</strong> «5 лютого 1527 р. 3,5-тисячне українське ополчення на чолі з князем К. Острозьким оточило і знищило більшість ворожого війська». <strong><a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n344/mode/1up\">Бельський, с. 1040</a>.</strong> <span lang=\"pl\">«a śnieg był natenczas wielki»</span> — «а сніг був тоді великий»; <span lang=\"pl\">«długo się pieszo z łuków bronili»</span> — «довго відбивалися пішки, з луків». Погоню вдень і вночі, світанок і коней описує <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n344/mode/1up\">Бельський, с. 1040</a>."
+        },
+        {
+          "n": 53,
+          "text": ["Другий загін розбили між Каневом і Черкасами Дашкевич і князь Юрій Слуцький."],
+          "evidence": "<strong>53. <a href=\"https://archive.org/details/kronikapolskalit02stryuoft/page/n401/mode/1up\">Стрийковський, с. 394</a>.</strong> <span lang=\"pl\">«xiążę Słuckie drugi ich zagon poraził u Kaniowa i u Cyrkaz z Ostaphiem Daskiewicem»</span> — «князь Слуцький розбив другий їхній загін біля Канева й Черкас разом з Остафієм Дашкевичем». <strong><a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Cherkas_Borys/Olshanytska_bytva_1527_r.pdf#page=4\">Борис Черкас, 2008, с. 56</a>.</strong> «було перехоплено між Каневом і Черкасами О. Дашковичем і Ю. Слуцьким»."
+        },
+        {
+          "n": 54,
+          "text": [
+            "Після битви пани позлазили з коней і посадили на них визволених дітей. Самі йшли пішки. Чи був серед них Остафій, у тій розповіді не сказано."
+          ],
+          "evidence": "<strong>54. <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Cherkas_Borys/Olshanytska_bytva_1527_r.pdf#page=4\">Борис Черкас, 2008, с. 56</a>.</strong> «пани змушені були спішитися, а на коней посадили малечу». Розповідь Деціюса читаємо в переказі Черкаса."
+        },
+        {
+          "n": 55,
+          "text": [
+            "Сказано там і таке: стояв страшний мороз, бракувало одягу та їжі, і більшість полонених татар переможці вбили. А за Бельським, у полон узяли сімсот, і з бранцями Острозький в’їхав до Кракова."
+          ],
+          "evidence": "<strong>55. Джерела розходяться. <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Cherkas_Borys/Olshanytska_bytva_1527_r.pdf#page=4\">Борис Черкас, 2008, с. 56</a>.</strong> «Страшний мороз і глибокий сніг, нестача одягу і їжі змусили переможців вдатися до жорстокого кроку і вбити більшість полонених». <strong><a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n344/mode/1up\">Бельський, с. 1040</a>.</strong> <span lang=\"pl\">«Siedmset Tatar poimanych»</span> — «сімсот полонених татар». <strong><a href=\"https://www.encyclopediaofukraine.com/pages/O/S/OstrozkyKostiantyn.htm\">«Internet Encyclopedia of Ukraine», «Ostrozky»</a>.</strong> <span lang=\"en\">«after which 25,000 Tatars were taken prisoner and settled near Ostroh»</span> — «після чого 25 000 татар узяли в полон і оселили біля Острога». «Internet Encyclopedia of Ukraine» пише, що двадцять п’ять тисяч полонених татар оселили поблизу Острога."
+        },
+        {
+          "n": 56,
+          "text": [
+            "Тепер про старосту знали й за кордоном. У листопаді 1527 року угорський посол просив надіслати дві тисячі татар на чолі з Дашкевичем. У травні наступного року про татарський загін під його рукою просили вже двоє послів, угорський і французький. Чи його послали, невідомо."
+          ],
+          "evidence": "<strong>56. <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Cherkas_Borys/Olshanytska_bytva_1527_r.pdf#page=5\">Борис Черкас, 2008, с. 57</a>.</strong> «двох тисяч татар, очолюваних О. Дашковичем»; «татарський загін на чолі з тим же Дашковичем»."
+        }
+      ]
+    },
+    {
+      "number": "VI",
+      "title": "Земля для царевича",
+      "paragraphs": [
+        {
+          "n": 57,
+          "text": [
+            "Отоді, восени 1528 року, над Дніпром і став Іслам-Ґерай, і гонець привіз старості слова про поводи. Що казати царевичеві, Остафія навчив король. Нехай нагадає, що його предки ще від Тохтамиша мали тут «опочивище доброе», добрий спочинок."
+          ],
+          "evidence": "<strong>57. <a href=\"https://archive.org/details/azr02/page/n194/mode/1up\">Лист короля, 9 жовтня 1528, с. 190</a>.</strong> «отъ Тохтамыша и отъ Ачжи-Кгирея царя»; «опочивище доброе»."
+        },
+        {
+          "n": 58,
+          "text": [
+            "А як схоче Іслам жити на ",
+            {
+              "word": 35,
+              "label": "пограниччі"
+            },
+            ", за королівськими містами, нехай староста вибере йому таке місце, щоб «отъ него паньству нашому шкоды не было». Щоб від нього не було шкоди нашій державі."
+          ],
+          "evidence": "<strong>58. <a href=\"https://archive.org/details/azr02/page/n195/mode/1up\">Лист короля, 9 жовтня 1528, с. 191</a>.</strong> «И похочетъ ли онъ гдѣ, на границахъ нашихъ»; «отъ него паньству нашому шкоды не было»."
+        },
+        {
+          "n": 59,
+          "text": [
+            "Місце знайшли поблизу Черкас. На зиму прислали харчі й ",
+            {
+              "word": 36,
+              "label": "кожухи"
+            },
+            "."
+          ],
+          "evidence": "<strong>59. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=10\">Борис Черкас, 2002, с. 62</a>.</strong> «він забезпечив їх їжею та одягом на майбутню зиму». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=180\">Борис Черкас, 2006, с. 180</a>.</strong> «надав Іслам-Гірею та його людям землі поблизу Черкас для кочування, прислав їм кожухи на зиму»."
+        },
+        {
+          "n": 60,
+          "text": [
+            "Улітку 1529 року Дашкевич і Михайло Григорович повели човнами вояків на поміч царевичеві. Хан запропонував племінникові мир та ще й Очаків. Той погодився. Чому, він пояснив королеві просто: «людей у нас мало»."
+          ],
+          "evidence": "<strong>60. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=182\">Борис Черкас, 2006, с. 182</a>.</strong> «Похід на Крим відбувся у червні-липні 1529 р.». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=11\">Борис Черкас, 2002, с. 63</a>.</strong> «змусив хана Саадет-Гірея шукати миру з племінником і дати йому у володіння Очаків». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=183\">Борис Черкас, 2006, с. 183</a>.</strong> «людей у нас мало»."
+        },
+        {
+          "n": 61,
+          "text": [
+            "Є один лист, у якому Остафій говорить про себе сам. Писано його в Києві 23 червня. Рік можливий той самий, 1529-й, а можливий і 1514-й."
+          ],
+          "evidence": "<strong>61. <a href=\"https://archive.org/details/azr02/page/n119/mode/1up\">Лист Остафія про Гвоздово, с. 115</a>.</strong> У листі названо не рік, а тільки індикт — номер року в п’ятнадцятирічному рахунку. Лист відомий із пізнішого підтвердження."
+        },
+        {
+          "n": 62,
+          "text": [
+            "— Ѣдучи на господарьскую службу, помыслилъ есми о своемъ животѣ: нѣшто станеться надо мною Божья воля, пригодиться смерть…"
+          ],
+          "evidence": "<strong>62. <a href=\"https://archive.org/details/azr02/page/n119/mode/1up\">Лист Остафія про Гвоздово, с. 115</a>.</strong> «ѣдучи на господарьскую службу, помыслилъ есми о своемъ животѣ: нѣшто станеться надо мною Божья воля, пригодиться смерть» — «їдучи на господарську службу, подумав я про своє життя: а що, як станеться наді мною Божа воля, спіткає смерть»."
+        },
+        {
+          "n": 63,
+          "text": [
+            "Їхав на службу володареві й подумав про своє життя. А що, як станеться Божа воля і спіткає смерть? Тож він підтвердив, що родове селище Гвоздово лишає ченцям київського Пустинського Микільського монастиря. А вони мають «души моей память дѣлати», поминати його душу."
+          ],
+          "evidence": "<strong>63. <a href=\"https://archive.org/details/azr02/page/n119/mode/1up\">Лист Остафія про Гвоздово, с. 115</a>.</strong> «ѣдучи на господарьскую службу, помыслилъ есми о своемъ животѣ: нѣшто станеться надо мною Божья воля, пригодиться смерть» — «їдучи на господарську службу, подумав я про своє життя: а що, як станеться наді мною Божа воля, спіткає смерть»; «души моей память дѣлати» — «душу мою поминати»."
+        },
+        {
+          "n": 64,
+          "text": [
+            "Колись він і розсуджував справи цього монастиря. Розпитав старих людей, бояр, міщан і козаків, доки сягають монастирські ",
+            {
+              "word": 37,
+              "label": "угіддя"
+            },
+            ". У червні 1528 року король нагадав йому про це й велів: «ты бы Черкасцомъ и козакомъ приказалъ», щоб у ті угіддя не заходили. Отже, староста міг наказувати й козакам."
+          ],
+          "evidence": "<strong>64. <a href=\"https://archive.org/details/azr02/page/n192/mode/1up\">Лист короля, 20 червня 1528, с. 188</a>.</strong> «за своего держанья о томъ довѣдывался и опытывалъ бояръ и мѣщанъ Черкаскихъ и козаковъ, старыхъ людей» — «коли держав староство, про те довідувався й розпитував черкаських бояр, міщан і козаків, старих людей»; «ты бы Черкасцомъ и козакомъ приказалъ»."
+        },
+        {
+          "n": 65,
+          "text": [
+            "А в січні 1532 року ті самі ченці скаржилися королеві на самого Остафія. Він, мовляв, повідбирав у них озера, затони й місця, де ловлять бобрів, а їхніх людей велить хапати й саджати до в’язниці. Король звелів це припинити. Чи послухався староста, не знаємо."
+          ],
+          "evidence": "<strong>65. За скаргою ченців. <a href=\"https://archive.org/details/azr02/page/n223/mode/1up\">Лист короля, 8 січня 1532, с. 219</a>.</strong> «озера и затоны и бобровыи гоны у нихъ поотнималъ» — «озера, і затони, і боброві гони в них повідбирав»; «ты людцей ихъ церковныхъ Совинцовъ кажешъ имати и въ нятство сажати» — «їхніх церковних людей, совинців, ти велиш хапати й до в’язниці саджати»."
+        }
+      ]
+    },
+    {
+      "number": "VII",
+      "title": "Друге запрошення",
+      "paragraphs": [
+        {
+          "n": 66,
+          "text": [
+            "Тієї зими Іслам-Ґерай знову стояв під Черкасами. Хан розбив його, і він просив у короля помочі. А в місті, сповіщав Остафій, перебували царевичів посол, який вернувся з Москви, і двоє московських татар. Розповідали, що московський князь щедро їх обдарував і хоче прихилити Іслама до себе."
+          ],
+          "evidence": "<strong>66. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n130/mode/1up\">Лист короля, 21 лютого 1532, с. 5</a>.</strong> «которые жъ татарыны и тот посолъ Осламовъ тепере естъ у Черкасехъ» — «ті татари й той Ісламів посол тепер у Черкасах»; «Московской знамените ихъ тамъ даровал» — «московський князь щедро їх там обдарував»."
+        },
+        {
+          "n": 67,
+          "text": [
+            "Наприкінці лютого або в березні 1532 року під місто прийшов із військом і гарматами сам хан Саадет-Ґерай. «Вже обълегъ замокъ нашъ Черкасы», — писав король віленському воєводі. Дашкевича хан замкнув у замку. Іслам, за Бельським, устиг відійти за Дніпро."
+          ],
+          "evidence": "<strong>67. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=194\">Борис Черкас, 2006, с. 194</a>.</strong> «кримсько-турецькі війська наблизилися до міста наприкінці лютого – на початку березня 1532 р.». <strong><a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n126/mode/1up\">Лист короля про облогу, 1532, с. 1</a>.</strong> «войскомъ своимъ, и з делы прышолъ подъ замки наши украиные» — «зі своїм військом і з гарматами прийшов під наші замки на пограниччі»; «вже обълегъ замокъ нашъ Черкасы и старосту черкаского и каневского пана Остаѳея Дашковича на томъ замку нашомъ обогналъ» — «уже обліг наш замок Черкаси й замкнув у тому замку нашого старосту черкаського й канівського, пана Остафія Дашкевича»."
+        },
+        {
+          "n": 68,
+          "text": [
+            "Цього разу хан не розсилав загонів по бранців, а бив в одне місце. Бельський пише, що він ішов на Іслама. Черкас бачить ширший задум: разом із Москвою й Молдавією вдарити по українських землях."
+          ],
+          "evidence": "<strong>68. Пояснення розходяться. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=194\">Борис Черкас, 2006, с. 194</a>.</strong> «агресори не розсилали чамбули за ясиром, а сконцентрували власні сили навколо конкретного населеного пункту». <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «претендент Іслам-ґерай, і се стягнуло на Дашковича похід хана Сеадат-ґерая». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=193\">Борис Черкас, 2006, с. 193</a>.</strong> «Молдавія – по Покуттю, Крим – по Черкасах, а Москва – по Києву». Про похід на Іслама — <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n359/mode/1up\">Бельський, с. 1055</a>."
+        },
+        {
+          "n": 69,
+          "text": [
+            "Хан привів, за Бельським, до півтори тисячі ",
+            {
+              "word": 38,
+              "label": "яничарів"
+            },
+            " і понад пів сотні гармат. Та «ani strzelbą ani ogniem nic mu uczynić nie mógł». Ні стріляниною, ні вогнем нічого не міг йому вдіяти."
+          ],
+          "evidence": "<strong>69. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n359/mode/1up\">Бельський, с. 1055</a>.</strong> <span lang=\"pl\">«janczarów do półtoru tysiącu i dział przez pięćdziesiąt z sobą»</span> — «яничарів до півтори тисячі й понад пів сотні гармат із собою»; <span lang=\"pl\">«a gdy przez trzynaście dni mocno go dobywając ani strzelbą ani ogniem nic mu uczynić nie mógł»</span> — «а коли тринадцять днів сильно його здобував і ні стріляниною, ні вогнем нічого не міг йому вдіяти»."
+        },
+        {
+          "n": 70,
+          "text": [
+            "Обороною керував сам Остафій. При ньому були його слуги, шляхта й козаки. А найбільше в замку, припускає Черкас, було ",
+            {
+              "word": 39,
+              "label": "міщан"
+            },
+            ". Їхні доми, гадає він, лишилися за стінами й під час ",
+            {
+              "word": 40,
+              "label": "облоги"
+            },
+            " загинули."
+          ],
+          "evidence": "<strong>70. Здогад історика. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=11\">Борис Черкас, 2002, с. 63</a>.</strong> «за підтримки 1500 османських воїнів рушив на Черкаси й взяв місто в облогу. Його оборону очолив особисто О. Дашкович». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=196\">Борис Черкас, 2006, с. 196</a>.</strong> «саме міщани становили основну частину гарнізону»; «при старості були його особисті та замкові слуги, а також місцева шляхта і козаки»."
+        },
+        {
+          "n": 71,
+          "text": [
+            "Король велів волинським панам з’їхатися до Полонного. Якщо дорога до Києва безпечна, нехай рушають туди й рятують замки. Чи дійшли вони, в листі не сказано."
+          ],
+          "evidence": "<strong>71. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n127/mode/1up\">Лист короля про облогу, 1532, с. 2</a>.</strong> «естли бы они зрозумели, ижъ бы якъ могли до замку нашого Киева безпечне проити» — «якби вони побачили, що можуть безпечно пройти до нашого замку Києва». <strong><a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n126/mode/1up\">Лист короля про облогу, 1532, с. 1</a>.</strong>"
+        },
+        {
+          "n": 72,
+          "text": [
+            "Зате в Черкасах пам’ятали, хто прийшов на ",
+            {
+              "word": 41,
+              "label": "підмогу"
+            },
+            ". Через двадцять років там записали, що «ратовано тамъ ихъ тогды, прибывши з Киева водою Днепромъ». Порятували їх ті, хто прибув із Києва водою, Дніпром."
+          ],
+          "evidence": "<strong>72. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme26/page/n184/mode/1up\">Опис Черкаського замку, 1552, с. 91</a>.</strong> «ратовано тамъ ихъ тогды, прибывши з Киева водою Днепромъ»."
+        },
+        {
+          "n": 73,
+          "text": [
+            "Облога тривала дванадцять або тринадцять днів, хоч дехто пише й про тридцять. Багато людей хан утратив даремно, бо староста, каже Бельський, «mężnie się bronił», мужньо боронився."
+          ],
+          "evidence": "<strong>73. Джерела розходяться. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=197\">Борис Черкас, 2006, с. 197</a>.</strong> «Томіцький, будучи сучасником тих подій, в одному із своїх листів називав 12 днів». <strong><a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n359/mode/1up\">Бельський, с. 1055</a>.</strong> <span lang=\"pl\">«a gdy przez trzynaście dni mocno go dobywając ani strzelbą ani ogniem nic mu uczynić nie mógł»</span> — «а коли тринадцять днів сильно його здобував і ні стріляниною, ні вогнем нічого не міг йому вдіяти»; <span lang=\"pl\">«ludzi siła a próżno stracił, bo Ostafi starosta czerkaski mężnie się bronił»</span> — «багато людей даремно втратив, бо Остафій, староста черкаський, мужньо боронився». <strong><a href=\"https://www.encyclopediaofukraine.com/pages/C/H/Cherkasy.htm\">«Internet Encyclopedia of Ukraine», «Cherkasy»</a>.</strong> <span lang=\"en\">«in 1532 Cherkasy withstood a 30-day siege by the armies of the Crimean khan Seadet-Girei»</span> — «1532 року Черкаси витримали тридцятиденну облогу війська кримського хана Саадет-Ґерая». Дванадцять днів — у листі Томіцького, тринадцять — у Бельського, тридцять — в «Internet Encyclopedia of Ukraine»."
+        },
+        {
+          "n": 74,
+          "text": [
+            "А тоді хан запросив Остафія на приятельську розмову. Так пише Бельський. Остафій не повірив."
+          ],
+          "evidence": "<strong>74. За Бельським. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n359/mode/1up\">Бельський, с. 1055</a>.</strong> <span lang=\"pl\">«aby do niego dla przyjacielskiej rozmowy zjechał; ale Ostafi nie dufał»</span> — «щоб виїхав до нього на приятельську розмову; але Остафій не довіряв»."
+        },
+        {
+          "n": 75,
+          "text": [
+            "Хан запросив удруге. Дашкевич узяв до замку кількох знатних заручників, як радив йому колись король щодо царевича, і аж тоді виїхав."
+          ],
+          "evidence": "<strong>75. За Бельським. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n359/mode/1up\">Бельський, с. 1055</a>, <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n360/mode/1up\">1056</a>.</strong> <strong><a href=\"https://archive.org/details/azr02/page/n194/mode/1up\">Лист короля, 9 жовтня 1528, с. 190</a>.</strong>"
+        },
+        {
+          "n": 76,
+          "text": [
+            "Вони їли, пили мед і побраталися. І староста, закінчує хроніст, зробив хана з неприятеля приятелем своєму королеві."
+          ],
+          "evidence": "<strong>76. За Бельським. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n360/mode/1up\">Бельський, с. 1056</a>.</strong> <span lang=\"pl\">«jedząc i pijąc z nim miód, pobracił się»</span> — «коли їв і пив із ним мед, побратався»."
+        },
+        {
+          "n": 77,
+          "text": [
+            "Чи справді вони ",
+            {
+              "word": 42,
+              "label": "побраталися"
+            },
+            "? Черкас, переказуючи цю історію, пише «нібито». Королівський лист підтверджує інше: хан «у больших речах своих дал поручене» Дашкевичу. Доручив йому провести до короля послів і переказати важливі речі."
+          ],
+          "evidence": "<strong>77. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=11\">Борис Черкас, 2002, с. 63</a>.</strong> «кримський хан і черкаський намісник отобідали й нібито побраталися»; «у больших речах своих дал поручене старосте нашему Черкаскому пану Остафию нам от себе мовити» — «у важливих своїх справах доручив нашому старості черкаському, панові Остафію, переказати нам від себе»."
+        },
+        {
+          "n": 78,
+          "text": [
+            "Відступаючи, хан і собі взяв заручника, Остафієвого слугу. Улітку староста вже сповіщав короля, що Іслам узяв Очаків і Перекоп. Невдовзі Іслам став ханом і відпустив того чоловіка. Той самий Іслам, що давав старості поводи свого коня."
+          ],
+          "evidence": "<strong>78. <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=198\">Борис Черкас, 2006, с. 198</a>.</strong> «хан взяв заручником у О. Дашковича одного з його служебників»; «Вже у червні-липні 1532 р. черкаський староста повідомив Сигізмунда I». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=204\">Борис Черкас, 2006, с. 204</a>.</strong> «відпустив і служебника Остафія Дашковича, який з березня перебував у закладі в Орді». <strong><a href=\"https://archive.org/details/azr02/page/n194/mode/1up\">Лист короля, 9 жовтня 1528, с. 190</a>.</strong> Звістку про Очаків і Перекоп наведено там само, <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=198\">с. 198</a>."
+        },
+        {
+          "n": 79,
+          "text": [
+            "Того року з королівського скарбу платили за шкоду. Черкасцям дали за напад. На двадцять відтинків замкової стіни пішло тридцять кіп, на колодязь — двадцять. Остафієві записали загалом шістсот п’ятдесят кіп, із них п’ятсот — за шкоду від хана й за «страву Ордыньскую», харч для татар."
+          ],
+          "evidence": "<strong>79. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n580/mode/1up\">Реєстр виплат, 1532, с. 455</a>.</strong> «На роботу замку Черкаского на двадцать городенъ 30 копъ грошей, а на студню 20 копъ грошей» — «на роботу Черкаського замку, на двадцять відтинків стіни, 30 кіп грошей, а на колодязь 20 кіп грошей»; «за впадъ и шкоду ихъ сто копъ грошей, а пятьдесятъ копъ сукны» — «за напад і їхню шкоду сто кіп грошей, а п’ятдесят кіп сукном»; «за шкоды его, што отъ Садеть—Кирея, царя Перекопского, прынялъ и за страву Ордыньскую пятьсотъ копъ грошей» — «за його шкоди, яких зазнав від Саадет-Ґерая, перекопського царя, і за ординський харч п’ятсот кіп грошей». <strong><a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n578/mode/1up\">Реєстр виплат, 1532, с. 453</a>.</strong> «Пану Остафью Дашковичу—пятьдесятъ копъ грошей, поставъ сукна лунъскаго, а другий колтрышовы» — «панові Остафію Дашкевичу — п’ятдесят кіп грошей, сувій луньського сукна, а другий колтришського». <strong><a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n579/mode/1up\">Реєстр виплат, 1532, с. 454</a>.</strong> «Пану Остафъю Дашковичу сто копъ грошей, а два поставы сукна луньского» — «панові Остафію Дашкевичу сто кіп грошей, а два сувої луньського сукна»."
+        }
+      ]
+    },
+    {
+      "number": "VIII",
+      "title": "Великі кулі",
+      "paragraphs": [
+        {
+          "n": 80,
+          "text": [
+            "19 січня 1533 року Дашкевич приїхав на сейм до Пйотркова, в Польщу. День занотував слуга єпископа Томіцького."
+          ],
+          "evidence": "<strong>80. <a href=\"http://litopys.org.ua/hrushrus/iur70205.htm\">Михайло Грушевський, т. VII, розділ II.5</a>.</strong> <span lang=\"la\">«vir bello et milicia clarus venit Pyotrcoviam»</span> — «муж, славний у війні та військовій справі, прибув до Пйотркова»."
+        },
+        {
+          "n": 81,
+          "text": [
+            "На раду він приніс доказ: великі кулі, якими татари били по Черкасах. Король, єпископи й пани дякували йому й склали чимало грошей."
+          ],
+          "evidence": "<strong>81. За Бельським. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up\">Бельський, с. 1059</a>.</strong> <span lang=\"pl\">«który do rady przywiózł wielkie kule od strzelby tatarskiej»</span> — «який привіз на раду великі кулі від татарської стрільби»; <span lang=\"pl\">«król, biskupi i panowie wszyscy dziękowali i pieniędzy niemało złożyli»</span> — «король, єпископи й усі пани дякували й склали чимало грошей»."
+        },
+        {
+          "n": 82,
+          "text": [
+            "Король дав йому ще два замки за Дніпром, Кричев і Чечерськ, аби потім охочіше служив. Так пише Бельський. Кричев! З нього Остафій тридцять років тому поїхав до Москви. Щоправда, у королівських листах замість Кричева стоїть Пропойськ."
+          ],
+          "evidence": "<strong>82. Джерела розходяться. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up\">Бельський, с. 1059</a>.</strong> <span lang=\"pl\">«Krzyczow i Cieciersko zameczki za Nieprem ku używaniu dał»</span> — «дав йому на утримання замочки Кричев і Чечерськ за Дніпром». <strong><a href=\"https://archive.org/details/azr02/page/n224/mode/1up\">Лист короля, 3 вересня 1533, с. 220</a>.</strong> «староста нашъ Черкаскій и Каневскій, державца Пропойскій и Чечерскій, панъ Остаѳей Дашковичъ» — «наш староста черкаський і канівський, державець пропойський і чечерський, пан Остафій Дашкевич». «aby potem chętliwiej służył» — «щоб потім охочіше служив» (<a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up\">Бельський, с. 1059</a>)."
+        },
+        {
+          "n": 83,
+          "text": [
+            "На тій раді старосту спитали, як зробити, щоб татари більше не завдавали таких шкод."
+          ],
+          "evidence": "<strong>83. За Бельським. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up\">Бельський, с. 1059</a>.</strong> «tego Ostafieja pytano, jakoby temu zabieżeć, aby Tatarowie u nas tych szkód nie czynili» — «цього Остафія питали, як тому запобігти, щоб татари в нас таких шкод не чинили» (<a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up\">Бельський, с. 1059</a>)."
+        },
+        {
+          "n": 84,
+          "text": [
+            "Остафій радив увесь час тримати на Дніпрі дві тисячі людей. На ",
+            {
+              "word": 43,
+              "label": "чайках"
+            },
+            " вони не пускали б татар через переправи. Кілька сотень кінних дбали б про харч. А на островах, яких на Дніпрі багато, постали б замки й міста."
+          ],
+          "evidence": "<strong>84. За Бельським. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up\">Бельський, с. 1059</a>.</strong> <span lang=\"pl\">«radził, abychmy na Nieprze dwa tysiąca człeka ustawicznie chowali, którzyby na czajkach przeprawy Tatarom do nas bronili»</span> — «радив, щоб ми повсякчас тримали на Дніпрі дві тисячі людей, які на чайках боронили б татарам переправлятися до нас»."
+        },
+        {
+          "n": 85,
+          "text": [
+            "«Podobała się ta rada wszystkim, ale przedsię nic nie stało». Рада сподобалася всім, та нічого не зробили."
+          ],
+          "evidence": "<strong>85. За Бельським. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up\">Бельський, с. 1059</a>.</strong> <span lang=\"pl\">«Podobała się ta rada wszystkim, ale przedsię nic nie stało»</span> — «Сподобалася та рада всім, та нічого з того не сталося»."
+        },
+        {
+          "n": 86,
+          "text": [
+            "Думка була не нова. У вересні 1524 року козаки з Семеном Полозовичем і Криштофом Кмітичем цілий тиждень не пускали татар через Дніпро. А в грудні король питав своїх панів, чи не тримати там тисячу або дві козаків. Була б від них, писав він, «большая а знаменитая послуга»."
+          ],
+          "evidence": "<strong>86. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=9\">Борис Черкас, 2002, с. 61</a>.</strong> «тыждень через Днепр татар не пускали и на каждый день с ними битву мевали». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=7\">Борис Черкас, 2002, с. 59</a>.</strong> «Кгды бы там тисяча або две людей наших козаков на Днепре мешкали снатьби и овшем была от них большая а знаменитая послуга» — «якби там тисяча або дві наших людей, козаків, на Дніпрі мешкали, тоді була б від них велика й знаменита послуга». Про грудень 1524 року — <a href=\"http://litopys.org.ua/hrushrus/iur70205.htm\">Михайло Грушевський, т. VII, розділ II.5</a>."
+        },
+        {
+          "n": 87,
+          "text": [
+            "У розповіді про Остафієву раду козаків Бельський не згадує. Зате самого старосту він назвав «славним козаком». Пізніше виросли легенди, ніби Дашкевич заснував козацтво, був першим гетьманом, ба навіть першим кошовим Січі."
+          ],
+          "evidence": "<strong>87. Легенда. <a href=\"http://litopys.org.ua/hrushrus/iur70205.htm\">Михайло Грушевський, т. VII, розділ II.5</a>.</strong> «сим разом мова йшла про навербованнє козаків, хоч Бєльский і не ужив сього слова». <strong><a href=\"http://litopys.org.ua/coss1/shch03.htm\">Віталій Щербак, розділ 2</a>.</strong> «безпосередньо про організацію козацтва не йшлося». <strong><a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n248/mode/1up\">Бельський, с. 944</a>.</strong> <span lang=\"pl\">«przysłał mu na pomoc Ostafija Daszkowica, onego sławnego Kozaka (który się był do niego przedał) z dwudziestą tysięcy ludzi moskiewskich jezdnych»</span> — «послав йому на поміч Остафія Дашкевича, того славного козака (який був перейшов до нього), з двадцятьма тисячами московських кінних людей». <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «на перше місце серед козацьких гетьманів поставлений був иньший традиційний „славний козак” Остафій Дашкович, ще в історіоґрафії XVIII в.»; «не були вони анї орґанїзаторами козачини, анї першими в ролї привідцїв „козацьких” походів». <strong><a href=\"http://litopys.org.ua/hrushrus/iur799.htm\">Михайло Грушевський, т. VII, примітка 3</a>.</strong> «у Марковича Лянцкороньский був першим гетьманом городовим, а Дашкович першим кошовим»."
+        },
+        {
+          "n": 88,
+          "text": [
+            "Козаки під його рукою справді були. А сам він був королівський староста, а не гетьман."
+          ],
+          "evidence": "<strong>88. <a href=\"https://archive.org/details/azr02/page/n192/mode/1up\">Лист короля, 20 червня 1528, с. 188</a>.</strong> «ты бы Черкасцомъ и козакомъ приказалъ». <strong><a href=\"https://www.encyclopediaofukraine.com/pages/D/A/DashkevychOstafii.htm\">«Internet Encyclopedia of Ukraine», «Dashkevych»</a>.</strong> <span lang=\"en\">«Dashkevych has been incorrectly considered the first Cossack hetman»</span> — «Дашкевича помилково вважали першим козацьким гетьманом». <strong><a href=\"https://www.history.org.ua/?termin=Dashkevych_O\">«Енциклопедія історії України», «Дашкевич»</a>.</strong> «стосунки Д. з козаками мали неофіц. характер, а відзначився він насамперед як військ. і держ. діяч литов. доби»."
+        }
+      ]
+    },
+    {
+      "number": "IX",
+      "title": "Що лишилося Милохні",
+      "paragraphs": [
+        {
+          "n": 89,
+          "text": [
+            "На початку вересня 1533 року Остафій знову слав тривожну звістку. Новий хан Сахіб-Ґерай перейшов Дніпро й стоїть за тринадцять миль від Черкас."
+          ],
+          "evidence": "<strong>89. <a href=\"https://archive.org/details/azr02/page/n224/mode/1up\">Лист короля, 3 вересня 1533, с. 220</a>.</strong> «вжо Днѣпръ перешли и отъ замку нашого Черкасъ у тринадцати миляхъ стоятъ» — «уже перейшли Дніпро й стоять за тринадцять миль від нашого замку Черкас»."
+        },
+        {
+          "n": 90,
+          "text": [
+            "У червні 1534-го його слуга привіз іншу: в орді «великій замятокъ», велика ",
+            {
+              "word": 44,
+              "label": "усобиця"
+            },
+            ". Сахіб-Ґерай розбив Іслам-Ґерая. Король написав гетьманові, що тепер орда його війську не завадить."
+          ],
+          "evidence": "<strong>90. <a href=\"https://archive.org/details/azr02/page/n333/mode/1up\">Лист короля, 20 червня 1534, с. 329</a>.</strong> «штожъ теперешнего часу великій замятокъ у-въ Ордѣ Перекопской есть» — «що тепер у Перекопській орді велика усобиця»; «войска наши отъ тоѣ Орды никотороѣ переказы пріймовати не могутъ» — «наші війська не можуть мати від тієї орди жодної перешкоди»."
+        },
+        {
+          "n": 91,
+          "text": [
+            "Саме точилася нова війна з Москвою. Того ж року староста ходив на Смоленщину й Сіверщину, а наступного — ще раз у московські землі. За Бельським, він вів три тисячі козаків. А в листах сучасників козаків немає, є розбитий московський загін, і теж у три тисячі."
+          ],
+          "evidence": "<strong>91. Джерела розходяться. <a href=\"https://www.history.org.ua/?termin=Litovsko_moskovska_viyna_1534_1537\">«Енциклопедія історії України», «Литовсько-московська війна 1534–1537»</a>.</strong> «напади в серпні і вересні 1534 литов. загонів кн. О.Вишневецького, А.Немировича і О.Дашковича на Смоленщину і Сіверщину». <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=234\">Борис Черкас, 2006, с. 234</a>.</strong> «Дашкович зробив два походи на московські землі - у 1534 і 1535 роках»; «в цих джерелах нічого не сказано про козаків»; «трьох тисячний московський загін». <strong><a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n372/mode/1up\">Бельський, с. 1068</a>.</strong> <span lang=\"pl\">«kozaków trzy tysiące mając»</span> — «маючи три тисячі козаків»."
+        },
+        {
+          "n": 92,
+          "text": [
+            "То був останній відомий його похід. 1535 року Остафій Дашкевич помер. Де, якого дня й від чого, невідомо."
+          ],
+          "evidence": "<strong>92. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n372/mode/1up\">Бельський, с. 1068</a>.</strong> <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=234\">Борис Черкас, 2006, с. 234</a>.</strong> <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=235\">Борис Черкас, 2006, с. 235</a>.</strong> <strong><a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=219\">Борис Черкас, 2006, с. 219</a>.</strong> «Дашкович помер навесні 1535 р.». <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=13\">Борис Черкас, 2002, с. 65</a>.</strong> «Того ж таки року, судячи з усього, Остафій пішов з життя»."
+        },
+        {
+          "n": 93,
+          "text": [
+            "«Змеръ, детей и потомковъ по собѣ не оставивши», — писав про нього король. Просити спадку прийшов Олізар Волчкович, чоловік Остафієвої ",
+            {
+              "word": 45,
+              "label": "племінниці"
+            },
+            " Богдани. Просив за дружину й за тещу. Тещею була Милохна."
+          ],
+          "evidence": "<strong>93. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme26/page/n165/mode/1up\">Королівська грамота монастиреві, 30 червня 1536, с. 72</a>.</strong> «змеръ, детей и потомковъ по собѣ не оставивши» — «помер, дітей і нащадків по собі не лишивши». <strong><a href=\"https://archive.org/details/auzr02/page/n162/mode/1up\">Рішення про спадок, 25 лютого 1536, с. 139</a>.</strong> «Билъ чоломъ его милости панъ Олизаръ Волчковичъ отъ земянки Кіевъское тещи своее Немириное Милохны, сестры рожаное небожчика пана Остафъевы Дашковича и отъ жоны своее сестрычны его Богданы» — «Бив чолом його милості пан Олізар Волчкович від київської землянки, тещі своєї, Немириної Милохни, рідної сестри небіжчика пана Остафія Дашкевича, і від своєї жінки, його племінниці Богдани»."
+        },
+        {
+          "n": 94,
+          "text": [
+            "25 лютого 1536 року король віддав родові маєтки й рухоме майно обом жінкам, бо «никого иншого близкого нѣтъ». Землі, які Остафій вислужив, забрав собі."
+          ],
+          "evidence": "<strong>94. <a href=\"https://archive.org/details/auzr02/page/n163/mode/1up\">Рішення про спадок, 25 лютого 1536, с. 140</a>.</strong> «никого иншого близкого нѣтъ, толко тая сестра его роженая» — «нікого іншого близького немає, тільки та рідна його сестра»; «взялъ къ рукамъ своимъ, яко властность свою господарскую» — «узяв до своїх рук, як свою господарську власність»."
+        },
+        {
+          "n": 95,
+          "text": [
+            "В акті перелічено, що дісталося Милохні й Богдані: «пенязи, золото и сребро, клейноты, шаты, кони, зброи, седла, а узды». Гроші, золото й срібло, коштовності, вбрання, коні, зброя, сідла, ",
+            {
+              "word": 46,
+              "label": "вуздечки"
+            },
+            ". І ще «бчолу пасечную въ Черкасехъ и въ Каневѣ», тобто бджіл на ",
+            {
+              "word": 47,
+              "label": "пасіках"
+            },
+            "."
+          ],
+          "evidence": "<strong>95. <a href=\"https://archive.org/details/auzr02/page/n163/mode/1up\">Рішення про спадок, 25 лютого 1536, с. 140</a>.</strong> «пенязи, золото и сребро, клейноты, шаты, кони, зброи, седла, а узды»; «и бчолу пасечную въ Черкасехъ и въ Каневѣ»."
+        },
+        {
+          "n": 96,
+          "text": [
+            "Колись через брата в Милохни забрали землю. Тепер по братові вона дістала спадок."
+          ],
+          "evidence": "<strong>96. <a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">Валерій Ластовський, 2022, с. 23</a>.</strong> <strong><a href=\"https://archive.org/details/auzr02/page/n163/mode/1up\">Рішення про спадок, 25 лютого 1536, с. 140</a>.</strong> <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=13\">Борис Черкас, 2002, с. 65</a>.</strong>"
+        },
+        {
+          "n": 97,
+          "text": [
+            "А Колтегаїв на Росі лишився ченцям, як того хотів Остафій. Затверджуючи дар, король згадав, що небіжчик на його службі «кровь свою розливалъ»."
+          ],
+          "evidence": "<strong>97. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme26/page/n165/mode/1up\">Королівська грамота монастиреві, 30 червня 1536, с. 72</a>; початок — <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme26/page/n164/mode/1up\">с. 71</a>.</strong> «на послугахъ нашихъ кровь свою розливалъ» — «на наших службах кров свою проливав»."
+        }
+      ]
+    },
+    {
+      "number": "X",
+      "title": "Одна куниця",
+      "paragraphs": [
+        {
+          "n": 98,
+          "text": [
+            "Того року дійшла до короля й скарга на небіжчика. Черкаський війт і міщани скаржилися, що «крывды ся великии имъ отъ него стали». Їхні слова король переказав новому старості, Василеві Тишкевичу. Мало не при кожній кривді там стоїть слівце «дей». По-нашому — «мовляв»."
+          ],
+          "evidence": "<strong>98. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n134/mode/1up\">Грамота про скаргу міщан, 1536, с. 9</a>.</strong> «ино дей в тотъ часъ крывды ся великии имъ отъ него стали» — «і тоді, мовляв, їм від нього великі кривди сталися»."
+        },
+        {
+          "n": 99,
+          "text": [
+            "Раніше, казали міщани, вони на Різдво складалися старості вп’ятьох чи вшістьох на одну ",
+            {
+              "word": 48,
+              "label": "куницю"
+            },
+            ". А пан Остафій брав по куниці або лисиці з кожного, з ",
+            {
+              "word": 49,
+              "label": "наймитів"
+            },
+            " і з козаків теж. Хто не дав, платив дванадцять грошей."
+          ],
+          "evidence": "<strong>99. За скаргою. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n135/mode/1up\">Грамота про скаргу міщан, 1536, с. 10</a>.</strong> «с кождого з нихъ и з наймитовъ ихъ и с казаковъ по куницы або по лисицы биралъ» — «з кожного з них, і з їхніх наймитів, і з козаків брав по куниці або по лисиці»; «по дванадцати грошей»."
+        },
+        {
+          "n": 100,
+          "text": [
+            "Частину людей він, мовляв, забрав під свою руку й звільнив від міських ",
+            {
+              "word": 50,
+              "label": "повинностей"
+            },
+            ". А їм «самимъ» велів давати підводи гінцям і щодня на себе робити: «дрова возити, сена косити, неводы волочити»."
+          ],
+          "evidence": "<strong>100. За скаргою. <a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «вийняв з юрисдикції громади багато людей і перевів їх на послугу замкову». <strong><a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n134/mode/1up\">Грамота про скаргу міщан, 1536, с. 9</a>.</strong> «кождого дня на себе робити, дрова возити, сена косити, неводы волочити» — «щодня на себе робити, дрова возити, сіно косити, неводи волочити». Кого тут названо «самими», тих забраних людей чи решту міщан, із грамоти певно не видно."
+        },
+        {
+          "n": 101,
+          "text": [
+            "Уполює хто звіра, наловить риби, вб’є бобра — половину віддай старості. Рибу й мед він не пускав продавати до Києва, а брав сам: «якъ дей хотелъ, такъ имъ то платилъ». Як хотів, так і платив. А міську ",
+            {
+              "word": 51,
+              "label": "корчму"
+            },
+            " відібрав силою."
+          ],
+          "evidence": "<strong>101. За скаргою. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n134/mode/1up\">Грамота про скаргу міщан, 1536, с. 9</a>.</strong> «с того всего половину собе береть» — «з усього того половину собі бере». <strong><a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n135/mode/1up\">Грамота про скаргу міщан, 1536, с. 10</a>.</strong> «якъ дей хотелъ, такъ имъ то платилъ» — «як, мовляв, хотів, так їм за те й платив». <strong><a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «забрав на замок доходи з корчми; завів примусову продажу риби й меду на замок»."
+        },
+        {
+          "n": 102,
+          "text": [
+            "Козаки, казали міщани, здавна давали старості якусь частку здобичі, а решту брали собі. Пан Остафій «то на себе привлащилъ»."
+          ],
+          "evidence": "<strong>102. За скаргою. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n135/mode/1up\">Грамота про скаргу міщан, 1536, с. 10</a>.</strong> «ино дей здавна некоторый выимокъ старосте даивали, а иншый собе бирали, а панъ Остаѳей дей то на себе привлащилъ» — «здавна, мовляв, якусь частину старості давали, а решту собі брали, а пан Остафій, мовляв, те собі привласнив»."
+        },
+        {
+          "n": 103,
+          "text": [
+            "Приїде хтось із поля або схоче виїхати з міста у своїй справі, а староста не велить вчасно пускати. Помре міщанин чи заберуть його татари, а староста бере все добро собі, у жінки й дітей."
+          ],
+          "evidence": "<strong>103. За скаргою. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n135/mode/1up\">Грамота про скаргу міщан, 1536, с. 10</a>.</strong> «не казывалъ ихъ в место и з места въ часъ подобный выпущати» — «не велів вчасно випускати їх у місто і з міста»; «весь статокъ его отъ жоны и отъ детей собе биралъ» — «усе його майно в жінки й дітей собі брав»."
+        },
+        {
+          "n": 104,
+          "text": [
+            "Король не сказав, що міщани брешуть. Не сказав і що староста винен. Якщо Дашкевич тільки повернув замкові давні прибутки, нехай так і буде. А нових тягарів щоб не накладали, аби люди «с тое украины прочь ся не розыходили»."
+          ],
+          "evidence": "<strong>104. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n137/mode/1up\">Грамота про скаргу міщан, 1536, с. 12</a>; початок — <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n136/mode/1up\">с. 11</a>.</strong> «с тое украины прочь ся не розыходили» — «з того пограниччя геть не розходилися»."
+        },
+        {
+          "n": 105,
+          "text": [
+            "Рибу й мед до Києва возити не боронити. Майна померлого, коли лишилися жінка й діти, не забирати. Щодо куниць, корчми та здобичі триматися старого звичаю."
+          ],
+          "evidence": "<strong>105. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n137/mode/1up\">Грамота про скаргу міщан, 1536, с. 12</a>.</strong> Ці накази — у <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92/page/n137/mode/1up\">тій самій грамоті, с. 12</a>."
+        },
+        {
+          "n": 106,
+          "text": [
+            "Сперечаються й історики. Один писав, що Дашкевич завдав міській громаді смертельного удару. Грушевський теж бачив «залізну руку», але додавав: гроші йшли на військо й на оборону замків. Черкас із ним згоден. А 1539 року черкасці скаржилися майже на те саме, вже на іншого старосту, Яна Пенька."
+          ],
+          "evidence": "<strong>106. Оцінки розходяться. <a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Михайло Грушевський, т. VII, розділ II.4</a>.</strong> «Збиваючи засоби на свої військові „почти”, на оборону замків і на свої воєнні потреби, сей суворий пограничник держав зелїзною рукою місцеве міщанство». «Один» — це А. Яковлев, його слова наводить <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=4\">Борис Черкас, 2002, с. 56</a>. <strong><a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=5\">Борис Черкас, 2002, с. 57</a>.</strong> «часто був просто змушений збирати кошти з місцевого населення на утримання численного військового загону»; «ці вчені мали рацію». <strong><a href=\"https://archive.org/details/azr02/page/n357/mode/1up\">Розсуд у справі черкасців, 1539, с. 353</a>.</strong> «не нашли есмо пана старосту ни въ чомъ винного» — «не знайшли ми пана старосту ні в чому винним»."
+        },
+        {
+          "n": 107,
+          "text": [
+            "У Каневі теж не забули пана Остафія. 1552 року, коли там описували замок, озвався боярин Чайка, колишній його намісник. Згадав він про мед, який збирав для старости з тих, хто віддавав половину добутого."
+          ],
+          "evidence": "<strong>107. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme26/page/n196/mode/1up\">Опис Канівського замку, 1552, с. 103</a>.</strong> «меду отъ половинниковъ девяносто кадей, окромъ бобровъ, рыбъ, мяса» — «меду від половинників дев’яносто діжок, крім бобрів, риби, м’яса»."
+        },
+        {
+          "n": 108,
+          "text": [
+            "За одну осінь — дев’яносто ",
+            {
+              "word": 52,
+              "label": "діжок"
+            },
+            ". І це без бобрів, риби й м’яса."
+          ],
+          "evidence": "<strong>108. <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme26/page/n196/mode/1up\">Опис Канівського замку, 1552, с. 103</a>.</strong> «меду отъ половинниковъ девяносто кадей, окромъ бобровъ, рыбъ, мяса» — «меду від половинників дев’яносто діжок, крім бобрів, риби, м’яса»."
+        }
+      ]
+    }
+  ],
+  "maps": [
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" fill-rule=\"evenodd\" d=\"M40.1,-6L38.5,-3.9L36.9,-3L36.6,2L38.1,4L36.5,4.8L35.5,7.5L32.8,9.3L31.1,13.5L28.7,14.8L30.4,11.1L28.2,6.8L28.6,0.4L33.5,-5.9ZM10.4,282.3L15.8,282.9L17,283.7L15.8,283.7L11.5,283.7ZM17.1,280.2L10.8,280.2L7.1,278.7L8.8,278.4ZM12.1,277.7L8.5,277.5L7.6,276.9L7.9,275.8L12.7,276.4L13.4,277ZM198.5,227.2L200.2,228L194.7,227L192.6,225.3L192.4,224.2L193.9,225.9ZM8.9,28.8L7.7,29.8L7.4,28.3L7.5,22.6L10.2,15.7L11.4,15.2L14.6,5.8L15,5.2L16.1,5.8L15.3,6.7ZM9.4,-6L10.4,1.6L8.3,7L8.9,11.4L6.7,19.5L4.3,24.1L2.4,30.3L0.3,32.4L-2.1,31.1L-6,31.8L-6,-6L366,-6L366,298L234.9,298L317.3,298L313.7,286.7L310.1,285.1L309.3,283.4L306.6,281.2L302,279.8L294.8,274.3L280.6,260.5L274.1,258.2L270,253.4L268.2,254.1L265.7,253.5L262.1,248.7L255,245.6L254.9,245L258.9,243.2L256.2,241.8L258,240.8L262.2,243.5L267.5,241.7L267.8,239.7L267.1,239.5L267.1,238.4L269.9,234.3L271,230.7L272,229.9L272.8,231.9L274.1,229.1L277.9,229.2L272.8,223.8L270.8,223.6L269,219.5L271.4,219.8L274.7,218.3L278,219L277.2,216.3L287.4,212.2L287.7,211.1L286.5,208.1L284.4,208.1L283.2,209.8L280,210.4L278.6,210.3L281.2,208.3L278.9,208.7L274,211.5L266.2,211.6L263.8,214.5L260.2,215.2L257.1,218.1L254.2,217.2L250.8,219.1L245.2,219.7L240,224L238.2,227.2L235.8,228.9L238.5,225.8L237.9,223L235.9,226L233.3,227.4L233.4,231L235.4,236L240.7,242.7L245.3,241.2L247.5,241.8L249.4,240.3L254.4,241.4L252.2,247.1L245.8,248.1L243.4,246.5L240.9,246.5L236.2,251.6L231.6,251.6L228.6,253L226.3,256.2L221.8,258.8L218.6,258L216.1,255.9L218.1,249.8L217.4,246.5L215.4,245L212.9,244.8L209.6,242.2L205.9,242.5L204.6,241.2L212.4,235.2L214,234.9L218.8,231.7L217.9,229.1L215.9,229.7L213.1,227.6L204.2,229.3L198.8,226.1L196.3,225.8L195.7,225L198.5,223.9L198.5,223.1L194.9,222.4L192.9,220.9L202.8,222.3L205.4,219.8L202.7,220.7L198.9,219.4L197.7,216.8L197.6,213.3L195.4,209.1L197.3,214.3L196.8,219.2L192.6,219L193,217L191.1,219.6L187.8,219.7L183.6,221L181.9,226L176.6,233.1L171.7,235.5L170,235.1L169.3,235.6L169,237.8L170.5,242.3L168.5,250.9L162.2,252.4L162.8,248.7L160.8,248.8L160.7,251.5L159.3,255.7L160.3,255.6L157.3,260.3L157.5,265.7L156.3,273.8L155.1,275.7L153.3,275.1L151,275.6L148.5,279.2L148,286.5L146.4,287.2L143.1,291.1L145.8,293.1L149.1,298L40.7,298L37.9,294.8L34.7,292.6L34.8,291.6L33.3,291.7L24.8,285.7L15.2,282L17.4,281.8L23.6,284.8L13.5,275.7L7.3,273.1L2.3,273.5L1.7,271.2L-6,264.2L-6,260.5L-4,260.8L-6,259.2L-6,298L-6,74.9L4.7,71.8L9.3,66.3L13.3,65.4L17.9,62.5L28,60.3L30.9,60.2L36.2,63.5L36.7,64.6L32.3,62.2L35.1,68.9L37.2,70.1L38.9,70.6L44.2,69.8L46,68.8L49.7,64.6L51.1,58.5L52.7,57.7L56.3,57.8L59.7,54.6L63.8,48.2L65.1,43.5L64.1,49.3L58.7,57.2L62.3,58.7L66,58.2L66.6,47L64.4,39.2L64.1,21.1L64.5,16.9L68,12.6L69.3,5.7L72.6,0L82.7,-3.5L83.9,-0.5L89.8,5.7L91.7,11L96.1,13.6L99.6,12.8L103.9,9.1L105.3,5.6L104.3,-6Z\"></path><path d=\"M179.7,229L177.2,225.1M217.2,216L221.1,210.3L222.8,205.6L224.8,204.1L228.3,203.2L236.2,203.4L236.9,201.1L236.4,197.7M213,174.6L197,165.9M191.5,157.5L191.8,162.2M180.1,134L180.2,146.1M365.9,145.1L365.8,144.1M338.4,20.3L334.1,10.3L335.2,5.6L329.7,3.2L327.9,3.6M261.4,18.5L258.1,17.8L253.7,21L251.9,19.6M268.9,6.4L271.1,5.9L272.8,4.4L275.5,0M312.8,1.8L311.1,1.3L306.6,-5.2L302.4,-4.2L296.4,0.1M199.3,15.1L199.1,15.7L201.3,17L202.3,18.6L201.7,21.7L199.4,26.5L199.2,30.9L198.4,31.3L198.2,33.1L192,34.3L190.9,35.4L191.2,42.7L188.2,43.9L186.8,45.8L178.9,48.9L176.5,50.7L175.7,52.6L171.6,52.4L170.5,54L167.6,55.3L160.6,47L158.2,45.5L150.5,43.4L147.9,39.2L142.8,39.5L137.3,37.4L130.9,37.4L126.9,27.7L122.2,23L122,22L113.3,21.7L106.6,16.9L103.1,15.4L101.1,11.5M179.7,229L179.9,229.2M86.3,171.4L89.2,167.7L92.9,166L95.6,165.8L102.1,168.2L104.8,171.8L107.7,173L115.7,179.3L119,179.9L120.8,182.1L123.6,183.7L125.3,183.5L126,184.5L131,185.3L132.1,186.3L134.7,184.2L142.4,184.1L144.2,186.3L147.2,187.2L150.5,190.1L153,190.5L153.6,192.2L154.6,192.1L155.1,193.2L156,192.9L156.8,194.7L158.8,195.1L160.8,196.7L162.9,204.9L163.3,210.5L165.5,210.9L166,212.4L165.4,213.6L166.8,213.8L168.2,216.5L169.4,216.3L171.1,220.1L175.5,223.3L176.6,223.2L177.2,225.1M205.4,219.8L211.4,217.3L217.2,216M236.4,197.8L236,193.4L237.5,191.2L236.5,187.6L219.4,177.4L213,174.6M197,166L191.8,162.1M191.5,157.5L189.1,157.9L184.4,155.1L181.5,151.5L180.2,146.1M215.4,58.6L210.3,56.8L207.4,58.6L204.6,63.3L198.4,61.5L182.7,65L178.9,67.5L177.6,71.1L178.9,80L177.8,80.4L177.1,84.8L178.4,92.4L177.3,93.4L177,96L175.9,95.9L174.3,97.4L174.3,99.4L178.2,110.4L180.6,112.5L181,114.7L183.6,118.7L183.3,120.7L180.6,125.4L181.4,131.8L180.1,134M365.7,153.3L362.6,156.4L362,160.7L358.9,166.7L357.3,172.7L351.8,183.8L352.6,184.8L358.1,186.9L364.4,186.5M338.4,20.3L341.1,24.2L347.4,29.2L348.5,31.2L352.2,33.3L361,32.2L363,32.9L364.4,31.7L365.6,31.8M261.4,18.5L265.4,14.4L266.4,10.6L268.9,6.4M205.7,7.3L207.3,14.2L211.3,14.5L217.1,16.8L222.3,22.7L222.6,23.9L221.1,25.9L228,29.8L231,30.6L233.9,27.8L234.3,23.1L237.8,21.6L239.2,19.6L243.3,16.7L246.2,16L248.2,16.4L251.6,18.4L251.9,19.6M312.8,1.8L317.3,2.9L322.9,2L327.9,3.6M296.4,0.1L292.6,-5.9M275.5,0L277.3,-4.3\" fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><text class=\"land\" text-anchor=\"middle\" x=\"105.3\" y=\"97.4\">ВЕЛИКЕ КНЯЗІВСТВО</text><text class=\"land\" text-anchor=\"middle\" x=\"105.3\" y=\"110.6\">ЛИТОВСЬКЕ</text><text class=\"land\" text-anchor=\"middle\" x=\"291.4\" y=\"30.8\">МОСКОВІЯ</text><text class=\"land\" text-anchor=\"middle\" x=\"34.3\" y=\"115.6\">ПОЛЬЩА</text><text class=\"land\" text-anchor=\"middle\" x=\"227.8\" y=\"246.5\">КРИМ</text><g data-place=\"0\"><circle class=\"halo\" cx=\"194.9\" cy=\"83.7\" r=\"11\"></circle><circle class=\"pin\" cx=\"194.9\" cy=\"83.7\" r=\"4.3\"></circle><text x=\"203.9\" y=\"91.7\" text-anchor=\"start\">Кричев</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"171\" cy=\"70.8\" r=\"11\"></circle><circle class=\"pin\" cx=\"171\" cy=\"70.8\" r=\"4.3\"></circle><text x=\"162\" y=\"74.8\" text-anchor=\"end\">Друцьк</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"213.9\" cy=\"118.6\" r=\"11\"></circle><circle class=\"pin\" cx=\"213.9\" cy=\"118.6\" r=\"4.3\"></circle><text x=\"189.9\" y=\"138.6\" text-anchor=\"start\">Новгород-Сіверський</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"293.2\" cy=\"64.7\" r=\"11\"></circle><circle class=\"pin\" cx=\"293.2\" cy=\"64.7\" r=\"4.3\"></circle><text x=\"302.2\" y=\"69.7\" text-anchor=\"start\">Рязань</text></g><g data-place=\"4\"><circle class=\"halo\" cx=\"47.6\" cy=\"130.4\" r=\"11\"></circle><circle class=\"pin\" cx=\"47.6\" cy=\"130.4\" r=\"4.3\"></circle><text x=\"49.6\" y=\"149.4\" text-anchor=\"middle\">Пйотркув</text></g><g data-place=\"5\"><circle class=\"halo\" cx=\"199.1\" cy=\"168\" r=\"11\"></circle><circle class=\"pin\" cx=\"199.1\" cy=\"168\" r=\"4.3\"></circle><text x=\"190.1\" y=\"173\" text-anchor=\"end\">Черкаси</text></g></svg>",
+    "<svg class=\"geo\" viewBox=\"0 0 360 292\" aria-hidden=\"true\"><rect width=\"360\" height=\"292\" fill=\"var(--river)\" opacity=\".32\"></rect><path fill=\"var(--bg)\" fill-rule=\"evenodd\" d=\"M157.5,267.2L162.8,269.9L145.5,266.6L140.3,264.2L139,261.5L138.2,257.8L143.2,263.4ZM366,-6L366,298L366,222.4L361.5,227.5L356.9,227.4L350.3,229.7L345.9,232.6L340.7,238.8L336.6,236L331.6,236.1L326.8,237.8L320.9,241.9L317.7,242.6L311.2,241.4L303.6,243.8L287.2,257.3L281.7,267.2L277,271.5L274,272.7L272.5,272.6L282.6,263L283.1,257.9L280.7,254L274.4,263.7L266.2,267.9L266.5,279.1L268.3,285.1L274.8,298L192.6,298L200.8,292.2L206,291.3L213.2,287.4L220.8,281.3L218.1,273.1L211.8,275.3L205.4,271.5L203.1,268.7L193.1,271.6L187.5,271.2L175.3,273.8L169.7,271.2L158.4,264L154.2,262.6L150.6,262.9L148.6,260.5L151,259.3L153.8,259.1L156.7,258.3L157.5,257L157.3,254.6L151.5,252.8L146.1,252.3L140,247.7L146.1,247.7L152.3,249.5L162.1,250.2L170.9,252.1L179.2,244.3L170.6,247.1L161.9,245.3L158.7,242.8L156,239.1L154.9,234.9L155.6,230.9L154.7,223.8L150.8,213.9L147.8,210.8L153.7,226.9L153.3,238.4L152.2,242.4L148.6,243.4L139.1,241.6L140.3,235.3L137.8,237.4L134.2,243.6L131,244.5L124,243.8L110.9,247.8L108.1,258.2L105.6,263.7L100,272.6L87.5,286.7L73.6,293.2L68.4,291.9L66.2,293.7L65.2,298L-6,298L-6,-6Z\"></path><path d=\"M98.7,272.8L92.3,265.5L90.3,262.5L90.7,260.7M216,232.3L218.5,230.2L223.6,220L228.2,214.4L232.7,205.5L233.5,199.6L239.5,195.2L250.8,192.2L260.9,191.6L269.8,193.4L275.3,193L277.2,190.4L277.6,185.6L276,175.2M202.7,102.8L190.9,95.1L180.1,90.6L152.7,75.7M135.6,49.3L137.1,53.3L136.6,63.9M98.7,-5.1L98.8,4.3L100.1,13.6M98.7,272.8L99.3,273.5M-3.1,142.2L-0.4,145.1L2.4,146.9L5.3,147.7L6.9,149.1L7.2,151.4L9.9,152.4L15,152.4L17.1,153.9L16.4,156.8L16.9,157.8L18.7,156.8L20,157.7L21.6,160.9L24.5,160.1L25.8,162.2L25.7,164.5L27,165.6L28.9,165.1L33.1,166.9L39.6,171.9L42.5,177.8L41.9,184.4L42.8,189.9L46.1,197.4L45.6,199.1L46.7,202L46.1,205.3L48,209.6L47.4,215.2L52.3,214.6L54.1,216.3L55.9,219.1L55.9,221.1L54.3,222.5L53.6,223.7L54,224.6L58.3,225.3L60.2,227.7L61.2,232.4L62.7,234L64.7,232.5L66.5,233.3L68.5,238.8L67.9,240.2L70.8,242.9L71.6,245.1L76.5,247.8L85.4,255L88.8,254.8L90.2,256.3L90.7,260.7M179.2,244.3L181.7,242.4L197.9,236.3L209,234.8L216,232.3M275.9,175.2L276.9,167.7L276.4,163.9L274.8,161.5L275.3,159.9L277.6,159.2L279,157.5L279.3,154.7L276.2,143.5L270.3,138.7L265,137.8L249.3,129.2L236.1,119.5L222.8,111.7L209.2,104.5L202.7,102.8M152.7,75.8L145.2,70.9L136.4,63.8M135.6,49.3L128.1,50.6L121.5,47.9L113.2,41.8L107.5,36.1L104.4,30.7L102.1,24.4L100.1,13.6\" fill=\"none\" stroke=\"var(--river)\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><text class=\"land\" text-anchor=\"middle\" x=\"247\" y=\"279.5\">КРИМ</text><text class=\"land\" text-anchor=\"middle\" x=\"103.4\" y=\"278.4\">ЧОРНЕ МОРЕ</text><g data-place=\"0\"><circle class=\"halo\" cx=\"100.5\" cy=\"22.4\" r=\"11\"></circle><circle class=\"pin\" cx=\"100.5\" cy=\"22.4\" r=\"4.3\"></circle><text x=\"91.5\" y=\"27.4\" text-anchor=\"end\">Київ</text></g><g data-place=\"1\"><circle class=\"halo\" cx=\"136.2\" cy=\"64.5\" r=\"11\"></circle><circle class=\"pin\" cx=\"136.2\" cy=\"64.5\" r=\"4.3\"></circle><text x=\"127.2\" y=\"69.5\" text-anchor=\"end\">Канів</text></g><g data-place=\"2\"><circle class=\"halo\" cx=\"159.3\" cy=\"82.2\" r=\"11\"></circle><circle class=\"pin\" cx=\"159.3\" cy=\"82.2\" r=\"4.3\"></circle><text x=\"168.3\" y=\"76.2\" text-anchor=\"start\">Черкаси</text></g><g data-place=\"3\"><circle class=\"halo\" cx=\"212.2\" cy=\"232.9\" r=\"11\"></circle><circle class=\"pin\" cx=\"212.2\" cy=\"232.9\" r=\"4.3\"></circle><text x=\"203.2\" y=\"224.9\" text-anchor=\"end\">Таванська переправа</text></g></svg>"
+  ],
+  "stops": [
+    {
+      "paragraph": 1,
+      "pin": -1,
+      "town": "Дніпро нижче від Черкас",
+      "date": "Осінь 1528",
+      "map": 1,
+      "approx": true
+    },
+    {
+      "paragraph": 8,
+      "pin": 0,
+      "town": "Кричев",
+      "date": "1501–1503",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 17,
+      "pin": 1,
+      "town": "Друцьк",
+      "date": "Перед зимою 1508, за хроніками",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 19,
+      "pin": 1,
+      "town": "Канів",
+      "date": "Не пізніше 1510",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 22,
+      "pin": 2,
+      "town": "Новгород-Сіверський",
+      "date": "Узимку 1514–1515 або 1515",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 33,
+      "pin": 3,
+      "town": "Рязань",
+      "date": "Літо 1521",
+      "map": 0,
+      "approx": true
+    },
+    {
+      "paragraph": 45,
+      "pin": 3,
+      "town": "Таванська переправа",
+      "date": "Весна 1523",
+      "map": 1,
+      "approx": true
+    },
+    {
+      "paragraph": 53,
+      "pin": -1,
+      "town": "Канів — Черкаси",
+      "date": "Початок 1527",
+      "map": 1,
+      "approx": true
+    },
+    {
+      "paragraph": 61,
+      "pin": 0,
+      "town": "Київ",
+      "date": "23 червня 1529 або 1514",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 67,
+      "pin": 2,
+      "town": "Черкаси",
+      "date": "Кінець лютого або березень 1532",
+      "map": 1,
+      "approx": false
+    },
+    {
+      "paragraph": 80,
+      "pin": 4,
+      "town": "Пйотркув",
+      "date": "19 січня 1533",
+      "map": 0,
+      "approx": false
+    },
+    {
+      "paragraph": 89,
+      "pin": 2,
+      "town": "Черкаси",
+      "date": "Вересень 1533",
+      "map": 1,
+      "approx": false
+    }
+  ],
+  "glossary": [
+    {
+      "word": "ста́роста",
+      "meaning": "Тут: урядовець, якому король доручив місто, замок і землі довкола.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "гоне́ць",
+      "meaning": "Людина, яку посилають із терміновою звісткою.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "по́від",
+      "meaning": "Ремінь, яким правлять конем.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "приту́лок",
+      "meaning": "Місце, де можна сховатися від небезпеки.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "зару́чник",
+      "meaning": "Людина, яку тримають у себе, щоб інша сторона дотримала слова.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "має́ток",
+      "meaning": "Земля з господарством, що належить панові.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "намі́сник",
+      "meaning": "Людина, яка править містом або краєм від імені володаря.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "шля́хта",
+      "meaning": "Дворяни в Польщі та Великому князівстві Литовському.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "обмо́вити",
+      "meaning": "Сказати про людину погане й неправдиве.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "сейм",
+      "meaning": "З’їзд знаті, на якому разом із володарем вирішували справи держави.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ро́звідка",
+      "meaning": "Тут: таємні виправи, щоб дізнатися про ворога.",
+      "source": "СУМ-20 (копія slovnyk.me) · ВТС"
+    },
+    {
+      "word": "па́ля",
+      "meaning": "Стовп або загострена колода, яку вбивають у землю.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "воєво́да",
+      "meaning": "Тут: правитель великого краю. Київський воєвода правив Київщиною.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "по́чет",
+      "meaning": "Люди, які супроводжують важливу особу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "загі́н",
+      "meaning": "Група вояків, що діє окремо від головного війська.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "улу́с",
+      "meaning": "Тут: стійбище кочовиків — люди, шатра й худоба.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "зало́га",
+      "meaning": "Військо, яке стоїть у фортеці й боронить її.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "ти́снява",
+      "meaning": "Коли люди збилися так тісно, що не пройти.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "гра́мота",
+      "meaning": "Тут: письмовий документ володаря.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "дани́на",
+      "meaning": "Те, що переможені мусять платити переможцеві.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "здо́бич",
+      "meaning": "Те, що захопили в бою або в поході.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "ва́рта",
+      "meaning": "Люди, які стережуть місце.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "да́нник",
+      "meaning": "Той, хто мусить платити данину.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "ви́куп",
+      "meaning": "Гроші, які платять, щоб бранця відпустили.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "бра́нець",
+      "meaning": "Людина, яку взяли в полон.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "гарма́ш",
+      "meaning": "Вояк, який стріляє з гармати.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "копа́",
+      "meaning": "Шістдесят. П’ятдесят кіп — це три тисячі грошів, тобто монет.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "оксами́т",
+      "meaning": "М’яка дорога тканина з коротким густим ворсом.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "безла́ддя",
+      "meaning": "Стан, коли немає ніякого порядку.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "перепра́ва",
+      "meaning": "Місце, де перебираються через річку.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пла́вні",
+      "meaning": "Низькі береги великої річки з кущами й очеретом. Навесні їх заливає вода.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "за́сідка",
+      "meaning": "Приховане місце, звідки раптово нападають.",
+      "source": "УМІФ · ВТС"
+    },
+    {
+      "word": "кри́вда",
+      "meaning": "Несправедливість, якої хтось комусь завдав.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "селі́тра",
+      "meaning": "Речовина, з якої роблять порох.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "світа́нок",
+      "meaning": "Час, коли починає розвиднятися.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пограни́ччя",
+      "meaning": "Землі біля кордону.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "кожу́х",
+      "meaning": "Довга зимова одежа з овечих шкур, хутром до тіла.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "угі́ддя",
+      "meaning": "Землі, води й ліси, з яких хтось має користь: косить сіно, ловить рибу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "янича́р",
+      "meaning": "Вояк постійної піхоти турецького султана.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "міщани́н",
+      "meaning": "Тут: мешканець міста — ремісник, торговець, господар дому.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "обло́га",
+      "meaning": "Коли військо оточує місто чи замок, щоб його здобути.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "підмо́га",
+      "meaning": "Допомога в біді, а також люди, які прийшли допомогти.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "побрата́тися",
+      "meaning": "Стати названими братами, пообіцяти один одному дружбу.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ча́йка",
+      "meaning": "Тут: козацький бойовий човен із веслами й вітрилом. Чайкою звуть і морського птаха.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "усо́биця",
+      "meaning": "Війна між своїми.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "племі́нниця",
+      "meaning": "Дочка брата або сестри.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "вузде́чка",
+      "meaning": "Ремінці, які надягають коневі на голову, щоб ним правити.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "па́сіка",
+      "meaning": "Місце, де стоять вулики з бджолами.",
+      "source": "УМІФ"
+    },
+    {
+      "word": "куни́ця",
+      "meaning": "Невеликий хижий звір із дорогим хутром.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "на́ймит",
+      "meaning": "Людина, яка за плату працює на господаря.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "пови́нність",
+      "meaning": "Робота або плата, яку люди мусять давати місту, панові чи державі.",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ко́рчма, корчма́",
+      "meaning": "Дім, де продають хмільне, їдять і п’ють. Кажуть і «ко́рчма», і «корчма́».",
+      "source": "УМІФ · СУМ-20 (копія slovnyk.me)"
+    },
+    {
+      "word": "ді́жка",
+      "meaning": "Дерев’яна посудина, схожа на невелику бочку.",
+      "source": "УМІФ · ВТС"
+    }
+  ],
+  "years": [
+    {
+      "paragraph": 8,
+      "date": "1501",
+      "event": "Остафій — намісник у Кричеві. Під Мстиславлем його розбиває московське військо.",
+      "link": "Від’їзд із Кричева ↗"
+    },
+    {
+      "paragraph": 9,
+      "date": "1503",
+      "event": "Їде служити московському князеві.",
+      "link": "Від’їзд із Кричева ↗"
+    },
+    {
+      "paragraph": 14,
+      "date": "1505",
+      "event": "Виправдовується на сеймі й дістає свої маєтки назад.",
+      "link": "Від’їзд із Кричева ↗"
+    },
+    {
+      "paragraph": 16,
+      "date": "1508",
+      "event": "У серпні король пише, що люди Глинського з Дашкевичем прибігли до нього.",
+      "link": "Від’їзд із Кричева ↗"
+    },
+    {
+      "paragraph": 19,
+      "date": "1514",
+      "event": "Канівському старості доручають ще й Черкаси.",
+      "link": "Як упізнати старосту ↗"
+    },
+    {
+      "paragraph": 28,
+      "date": "1521",
+      "event": "Разом із ханом іде на Московію.",
+      "link": "Що продавали під Рязанню ↗"
+    },
+    {
+      "paragraph": 40,
+      "date": "1522",
+      "event": "Їде до Криму великим послом.",
+      "link": "Що продавали під Рязанню ↗"
+    },
+    {
+      "paragraph": 45,
+      "date": "1523",
+      "event": "Повертається до Черкас, а навесні нападає на кримську фортецю в пониззі Дніпра.",
+      "link": "На панських конях ↗"
+    },
+    {
+      "paragraph": 53,
+      "date": "1527",
+      "event": "Удвох із князем Слуцьким розбиває татарський загін між Каневом і Черкасами.",
+      "link": "На панських конях ↗"
+    },
+    {
+      "paragraph": 3,
+      "date": "1528",
+      "event": "Царевич Іслам-Ґерай через нього просить у короля притулку.",
+      "link": "Поводи ↗"
+    },
+    {
+      "paragraph": 67,
+      "date": "1532",
+      "event": "Боронить Черкаси від хана Саадет-Ґерая.",
+      "link": "Друге запрошення ↗"
+    },
+    {
+      "paragraph": 80,
+      "date": "1533",
+      "event": "На сеймі в Пйотркові радить, як стерегти Дніпро.",
+      "link": "Великі кулі ↗"
+    },
+    {
+      "paragraph": 92,
+      "date": "1535",
+      "event": "Помирає. Де й від чого, невідомо.",
+      "link": "Що лишилося Милохні ↗"
+    },
+    {
+      "paragraph": 94,
+      "date": "1536",
+      "event": "Спадок дістають сестра Милохна й племінниця Богдана. Черкаські міщани скаржаться на небіжчика.",
+      "link": "Що лишилося Милохні ↗"
+    }
+  ],
+  "family": {
+    "before": [
+      {
+        "name": "Іван Дашкович",
+        "note": "<p><strong>Батько — Іван Дашкович.</strong> Відоме майже саме ім’я. Один історик гадає, що він жив у Києві, інший — що служив у Вітебську.</p>"
+      },
+      {
+        "name": "Мати",
+        "note": "<p><strong>Мати.</strong> Як її звали, невідомо. Історики пропонують імена Анна, Тетяна або Євпраксія.</p>"
+      }
+    ],
+    "beside": [
+      {
+        "name": "Остафій",
+        "note": "<p><strong>Остафій Дашкевич.</strong> Староста черкаський і канівський. Помер 1535 року. Дітей не лишив. Чи був одружений, документи не кажуть.</p>"
+      },
+      {
+        "name": "Милохна",
+        "note": "<p><strong>Сестра — Милохна.</strong> Через братів від’їзд утратила землю, а по його смерті дістала спадок.</p>"
+      },
+      {
+        "name": "Немира",
+        "note": "<p><strong>Немира.</strong> Другий чоловік Милохни. 1511 року судився за її землі.</p>"
+      }
+    ],
+    "after": [
+      {
+        "name": "Богдана",
+        "note": "<p><strong>Племінниця — Богдана.</strong> Дочка Милохни. Успадкувала маєтки разом із матір’ю.</p>"
+      },
+      {
+        "name": "Олізар Волчкович",
+        "note": "<p><strong>Олізар Волчкович.</strong> Чоловік Богдани. Просив у короля спадку для дружини й тещі.</p>"
+      }
+    ]
+  },
+  "world": [
+    "<strong>1478.</strong> Кримський ханат визнав владу турецького султана.",
+    "<strong>1482.</strong> Військо хана Менглі-Ґерая підпалило стіни Києва й захопило місто.",
+    "<strong>1500.</strong> У битві на Ведроші князь Костянтин Острозький потрапив у московський полон.",
+    "<strong>1514.</strong> Московське військо захопило Смоленськ. У вересні Острозький переміг його під Оршею.",
+    "<strong>1525.</strong> Польща й Литва уклали з турецьким султаном перемир’я на п’ять років.",
+    "<strong>1529.</strong> У Вільні затвердили Перший Литовський статут, збірник законів Великого князівства.",
+    "<strong>1529.</strong> Турецьке військо взяло в облогу Відень. Місто вистояло.",
+    "<strong>1530.</strong> Помер князь Костянтин Острозький, переможець під Оршею та на Ольшаниці.",
+    "<strong>1532.</strong> У квітні султан Сулейман рушив на Австрію.",
+    "<strong>1533.</strong> У грудні помер московський князь Василій III.",
+    "<strong>1534–1537.</strong> Велике князівство Литовське воювало з Московією."
+  ],
+  "witness": [
+    "<p>Кілька найживіших сцен цього життя розповіли двоє людей. Торг під Рязанню й засідку описав <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n90/mode/1up\">Сигізмунд Герберштейн</a>, австрійський посол. Під Рязанню він не був. <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n360/mode/1up\">Мед із ханом</a> і <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n363/mode/1up\">пораду на сеймі</a> описав Мартин Бельський, польський хроніст. Його хроніка з’явилася вже по смерті Остафія.</p>",
+    "<p>Голосу самого Остафія лишилося мало: пояснення, чому поїхав до Москви, та лист монастиреві про смерть і душу. Його донесення знаємо з королівських відповідей. Король переказував, що писав староста, а староста — що казав гонець.</p>",
+    "<p>Скаргу міщан теж переказав король. Їхні слова він записав, а самого Остафія спитати вже не міг.</p>",
+    "<h3>Де свідчення розходяться</h3>",
+    "<p><strong>1508 рік.</strong> У листі короля Остафій повертається до серпня. У хроніках він утікає з Москви перед зимою. Можливо, це дві різні події, а можливо, хроністи поплутали час.</p>",
+    "<p><strong>1523 рік.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=8\">Борис Черкас</a> пише, що Остафій зруйнував Іслам-Кермен. <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&amp;I21DBN=ELIB&amp;P21DBN=ELIB&amp;Image_file_name=book/0017259.pdf&amp;IMAGE_FILE_DOWNLOAD=0#page=188\">Наталія Яковенко</a> називає Очаків. Черкас вважає, що Очаків з’явився через чужу помилку, яку потім повторювали.</p>",
+    "<p><strong>1532 рік.</strong> Про мед і побратимство розповів <a href=\"https://archive.org/details/kronikamarcinab00bielgoog/page/n360/mode/1up\">Бельський</a>. Королівський лист згадує тільки послів і важливе доручення.</p>"
+  ],
+  "unknown": "<ul>\n<li><strong>Народження.</strong> Де й коли він народився?</li>\n<li><strong>Неприятелі.</strong> Хто <a href=\"#e10\">обмовив його</a> перед великим князем і що саме сказав?</li>\n<li><strong>Московський полон.</strong> <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n110/mode/1up\">Герберштейн</a> пише, що якийсь час Остафій був бранцем московського князя. Грушевський відкидав думку, ніби це сталося під час війни. Чи був він у полоні взагалі?</li>\n<li><strong>1508 рік.</strong> Де він був <a href=\"#e18\">від серпня до зими</a>?</li>\n<li><strong>Крим.</strong> Ким він був у хана: <a href=\"#e43\">послом, заручником чи бранцем</a>?</li>\n<li><strong>Облога.</strong> Скільки днів вона тривала? <a href=\"#e73\">Дванадцять, тринадцять чи тридцять</a>?</li>\n<li><strong>Побратимство.</strong> Чи справді він <a href=\"#e77\">побратався з ханом</a>?</li>\n<li><strong>Монастир.</strong> Чи віддав він ченцям <a href=\"#e65\">озера й затони</a>?</li>\n<li><strong>Скарга.</strong> Скільки в ній правди? <a href=\"#e104\">Король цього не вирішив</a>.</li>\n<li><strong>Могила.</strong> У Києво-Печерській лаврі біля Успенського собору була плита з його ім’ям. На ній стояло ще й ім’я ченця Бориса. Ким вони були один одному?</li>\n</ul>",
+  "sourceIntro": "<strong>Як читати посилання.</strong> Номер біля абзацу веде до примітки. Там стоять слова джерела, а поруч їхній переклад, якщо вони написані не сучасною українською. Натисніть на назву, щоб відкрити саме джерело. Позначка перед приміткою підказує, на що можна спертися: <strong>за Бельським</strong> або <strong>за скаргою</strong> — так каже один голос; <strong>здогад</strong> — так думає історик; <strong>розходяться</strong> — джерела не згодні між собою; <strong>легенда</strong> — пізня вигадка.",
+  "sources": [
+    {
+      "id": "ev0",
+      "title": "Джерела",
+      "body": [
+        "<h3>Листи й записи того часу</h3>\n<ul>\n<li>Королівські листи 1508–1534 років, лист Остафія про Гвоздово й розсуд 1539 року: <a href=\"https://archive.org/details/azr02\">«Акты, относящиеся к истории Западной России», т. II</a>, 1848. Самі листи писано руською канцелярською мовою Великого князівства Литовського.</li>\n<li>Рішення про спадок 1536 року: <a href=\"https://archive.org/details/auzr02/page/n162/mode/1up\">«Акты, относящиеся к истории Южной и Западной России», т. II</a>, 1865, с. 139–140.</li>\n<li>Лист про облогу, реєстр виплат 1532 року й грамота про скаргу міщан: <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme92\">«Архив Юго-Западной России», ч. VIII, т. V</a>, Київ, 1907.</li>\n<li>Описи Черкаського й Канівського замків 1552 року та дар монастиреві: <a href=\"https://archive.org/details/arhivjugozapadnojrossiiizdavaemyjvreme26\">«Архив Юго-Западной России», ч. VII, т. I</a>, Київ, 1886.</li>\n<li>Сигізмунд Герберштейн, <a href=\"https://archive.org/details/notesuponrussiab02herbuoft\">«Notes upon Russia»</a>, т. II, Лондон, 1852. Англійський переклад із латини.</li>\n</ul>\n<h3>Хроніки</h3>\n<ul>\n<li><a href=\"https://archive.org/details/kronikamarcinab00bielgoog\">«Kronika Marcina Bielskiego»</a>, Сянок, 1856. Польською. Хроніка другої половини XVI століття.</li>\n<li>Мацей Стрийковський, <a href=\"https://archive.org/details/kronikapolskalit02stryuoft\">«Kronika polska, litewska, żmódzka i wszystkiej Rusi»</a>, т. II, Варшава, 1846. Польською. Уперше вийшла 1582 року.</li>\n</ul>\n<h3>Праці істориків</h3>\n<ul>\n<li>Борис Черкас, <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316\">«Остафій Дашкович — черкаський і канівський староста XVI ст.»</a>, «Український історичний журнал», 2002, № 1.</li>\n<li>Борис Черкас, <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Cherkas_Borys/Ukrainske_kozatstvo_u_viiskovo-politychnykh_protsesakh_Velykoho_kniazivstva_Lytovskoho_2030-ti_rr_Kh.pdf\">«Українське козацтво у військово-політичних процесах Великого князівства Литовського»</a>, 2004.</li>\n<li>Борис Черкас, <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf\">«Україна в політичних відносинах Великого князівства Литовського з Кримським ханатом (1515–1540)»</a>, Київ, 2006.</li>\n<li>Борис Черкас, <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Cherkas_Borys/Olshanytska_bytva_1527_r.pdf\">«Ольшаницька битва 1527 р.»</a>, 2008.</li>\n<li>Валерій Ластовський, <a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">«Родина Остафія Дашковича»</a>, «Часопис української історії», вип. 45, 2022; <a href=\"https://chasopys.history.knu.ua/eng/archives/issue-42/422-valerii-lastovskyi\">«Постать Остафія Дашковича у європейській історіографії»</a>, вип. 42, 2020; <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Lastovskyi_Valerii/Do_pytannia_pro_oblohu_Cherkas_u_1532_rotsi_rosiiskyi_pohliad_na_ukrainsku_podiiu.pdf\">«До питання про облогу Черкас у 1532 р.»</a>, 2021.</li>\n<li>Михайло Грушевський, «Історія України-Руси», т. VII: <a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">розділ II.4</a>, <a href=\"http://litopys.org.ua/hrushrus/iur70205.htm\">розділ II.5</a>, <a href=\"http://litopys.org.ua/hrushrus/iur799.htm\">примітка 3</a>.</li>\n<li>Наталія Яковенко, <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?C21COM=2&amp;I21DBN=ELIB&amp;P21DBN=ELIB&amp;Image_file_name=book/0017259.pdf&amp;IMAGE_FILE_DOWNLOAD=0\">«Нарис історії середньовічної та ранньомодерної України»</a>, Київ, 2006.</li>\n<li>Віталій Щербак, <a href=\"http://litopys.org.ua/coss1/shch03.htm\">«Українське козацтво: формування соціального стану»</a>, Київ, 2000.</li>\n<li>«Енциклопедія історії України»: <a href=\"https://www.history.org.ua/?termin=Dashkevych_O\">«Дашкевич»</a>, <a href=\"https://www.history.org.ua/?termin=Litovsko_moskovska_viyna_1534_1537\">«Литовсько-московська війна 1534–1537»</a>.</li>\n<li><a href=\"https://www.encyclopediaofukraine.com/pages/D/A/DashkevychOstafii.htm\">«Internet Encyclopedia of Ukraine»</a>. Англійською.</li>\n</ul>"
+      ]
+    },
+    {
+      "id": "ev1",
+      "title": "До розповіді",
+      "body": []
+    },
+    {
+      "id": "ev2",
+      "title": "До років",
+      "body": [
+        "<p><strong>1501.</strong> Примітка <a href=\"#e8\">8</a>. <strong>1503.</strong> Примітка <a href=\"#e9\">9</a>. <strong>1505.</strong> Примітка <a href=\"#e14\">14</a>. <strong>1508.</strong> Примітка <a href=\"#e16\">16</a>. <strong>1514.</strong> Примітка <a href=\"#e19\">19</a>. <strong>1521.</strong> Примітка <a href=\"#e28\">28</a>. <strong>1522.</strong> Примітка <a href=\"#e40\">40</a>. <strong>1523.</strong> Примітка <a href=\"#e45\">45</a>. <strong>1527.</strong> Примітка <a href=\"#e53\">53</a>. <strong>1528.</strong> Примітка <a href=\"#e3\">3</a>. <strong>1532.</strong> Примітка <a href=\"#e67\">67</a>. <strong>1533.</strong> Примітка <a href=\"#e80\">80</a>. <strong>1535.</strong> Примітка <a href=\"#e92\">92</a>. <strong>1536.</strong> Примітка <a href=\"#e94\">94</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev3",
+      "title": "До родини",
+      "body": [
+        "<p><strong>Батьки.</strong> <a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">Ластовський, 2022, с. 22</a>: «відомостей про життя і діяльність Івана Дашковича фактично немає». Він припускає, що батько жив у Києві. <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Черкас, 2002, с. 54</a> називає його вітебським ключником. Ім’я Анна для матері запропонувала Наталія Яковенко, Тетяна або Євпраксія — Ластовський.</p>",
+        "<p><strong>Брати.</strong> <a href=\"https://nasu-periodicals.org.ua/index.php/uhj/article/download/23935/21316#page=2\">Черкас, 2002, с. 54</a> називає рідними братами Остафія Васька й Олехна. <a href=\"http://litopys.org.ua/hrushrus/iur799.htm\">Грушевський, примітка 3</a> пише, що на родовий спадок не зголосився ніхто, крім сестри.</p>",
+        "<p><strong>Дружина й діти.</strong> <a href=\"http://litopys.org.ua/hrushrus/iur70204.htm\">Грушевський, розділ II.4</a>: «не полишивши потомства, нї жінки (не знати, чи й був жонатий)».</p>",
+        "<p><strong>Милохна, Немира, Богдана, Олізар.</strong> Примітки <a href=\"#e14\">14</a>, <a href=\"#e93\">93</a>, <a href=\"#e94\">94</a>. Про другий шлюб Милохни — <a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">Ластовський, 2022, с. 23</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev4",
+      "title": "До подій у світі",
+      "body": [
+        "<p><strong>1478.</strong> <a href=\"https://www.encyclopediaofukraine.com/pages/T/U/Turkey.htm\">«Internet Encyclopedia of Ukraine», «Turkey»</a>.</p>",
+        "<p><strong>1482.</strong> <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=196\">Борис Черкас, 2006, с. 196</a>.</p>",
+        "<p><strong>1500.</strong> <a href=\"https://www.encyclopediaofukraine.com/pages/O/S/OstrozkyKostiantyn.htm\">«Internet Encyclopedia of Ukraine», «Ostrozky»</a>.</p>",
+        "<p><strong>1514.</strong> Щупак, «Історія України» (8 клас, 2025), с. 22.</p>",
+        "<p><strong>1525.</strong> <a href=\"https://web.archive.org/web/2023/https://shron1.chtyvo.org.ua/Cherkas_Borys/Ukraina_v_politychnykh_vidnosynakh_Velykoho_kniazivstva_Lytovskoho_z_Krymskym_khanatom_1515-1540.pdf#page=182\">Борис Черкас, 2006, с. 182</a>.</p>",
+        "<p><strong>1529.</strong> <a href=\"https://www.encyclopediaofukraine.com/pages/L/I/LithuanianStatute.htm\">«Internet Encyclopedia of Ukraine», «Lithuanian Statute»</a>.</p>",
+        "<p><strong>1529.</strong> Ладиченко, «Всесвітня історія» (8 клас, 2025), с. 112.</p>",
+        "<p><strong>1530.</strong> <a href=\"https://www.encyclopediaofukraine.com/pages/O/S/OstrozkyKostiantyn.htm\">«Internet Encyclopedia of Ukraine», «Ostrozky»</a>.</p>",
+        "<p><strong>1532.</strong> <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Lastovskyi_Valerii/Do_pytannia_pro_oblohu_Cherkas_u_1532_rotsi_rosiiskyi_pohliad_na_ukrainsku_podiiu.pdf#page=2\">Валерій Ластовський, 2021, с. 195</a>.</p>",
+        "<p><strong>1533.</strong> <a href=\"https://www.history.org.ua/?termin=Litovsko_moskovska_viyna_1534_1537\">«Енциклопедія історії України», «Литовсько-московська війна 1534–1537»</a>.</p>",
+        "<p><strong>1534–1537.</strong> <a href=\"https://www.history.org.ua/?termin=Litovsko_moskovska_viyna_1534_1537\">«Енциклопедія історії України», «Литовсько-московська війна 1534–1537»</a>.</p>"
+      ]
+    },
+    {
+      "id": "ev5",
+      "title": "До місць",
+      "body": [
+        "<p><strong>Черкаси.</strong> <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Kushtan_Dmytro/Novyi_lytovskyi_zamok_u_Cherkasakh_za_istorychnymy_ta_arkheolohichnymy_dzherelamy.pdf#page=6\">Куштан, с. 144</a>: «новозбудований замок на місці старого (на Дзеленьгорі)». Про діораму й реконструкцію — <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Kushtan_Dmytro/Novyi_lytovskyi_zamok_u_Cherkasakh_za_istorychnymy_ta_arkheolohichnymy_dzherelamy.pdf#page=3\">с. 141</a>: «на жаль не відповідають дійсності».</p>",
+        "<p><strong>Київ.</strong> Про пом’яник — <a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">Ластовський, 2022, с. 21</a>.</p>",
+        "<p><strong>На карті.</strong> Рязань і Таванську переправу показано приблизно. Джерела не кажуть, котра це Рязань: стара чи та, що стоїть тепер. Переправу шукають між Каховкою й Бериславом.</p>"
+      ]
+    },
+    {
+      "id": "ev6",
+      "title": "До свідчень і нерозв’язаних питань",
+      "body": [
+        "<p><strong>1508 рік.</strong> Примітки <a href=\"#e16\">16</a>, <a href=\"#e17\">17</a>, <a href=\"#e18\">18</a>. <strong>1523 рік.</strong> Примітка <a href=\"#e45\">45</a>. <strong>1532 рік.</strong> Примітки <a href=\"#e73\">73</a>, <a href=\"#e74\">74</a>, <a href=\"#e75\">75</a>, <a href=\"#e76\">76</a>, <a href=\"#e77\">77</a>.</p>",
+        "<p><strong>Московський полон.</strong> <a href=\"https://archive.org/details/notesuponrussiab02herbuoft/page/n110/mode/1up\">Герберштейн, с. 83</a>: <span lang=\"en\">«whose captive he had for some time been»</span> — «чиїм бранцем він якийсь час був». <a href=\"http://litopys.org.ua/hrushrus/iur799.htm\">Грушевський, примітка 3</a>: «Так само хибно каже Бонєцкий, що Остафій був в московській неволї під час московсько-литовської війни».</p>",
+        "<p><strong>Могила.</strong> <a href=\"https://chasopys.history.knu.ua/eng/archives/issue-45/452-valerii-lastovskyi\">Ластовський, 2022, с. 24</a>: «було зафіксоване ще й ім’я якогось ченця Бориса та час його поховання – 1516 рік».</p>"
+      ]
+    },
+    {
+      "id": "ev7",
+      "title": "Одне речення",
+      "body": ["<p>Лист Остафія про Гвоздово, примітка <a href=\"#e62\">62</a>.</p>"]
+    },
+    {
+      "id": "ev8",
+      "title": "Мовні джерела",
+      "body": [
+        "<p>Наголоси — за словниками Українського мовно-інформаційного фонду НАН України (УМІФ), «розвідка» — за СУМ-20. Значення — за УМІФ, СУМ-20 (копія на slovnyk.me) і Великим тлумачним словником (ВТС).</p>"
+      ]
+    },
+    {
+      "id": "credit",
+      "title": "Світлини й карта",
+      "body": [
+        "<p>Зображення зменшено. Карту Герберштейна обрізано й повернуто північчю вгору.</p>",
+        "<p>Береги й річки на картах — <a href=\"https://www.naturalearthdata.com/downloads/50m-physical-vectors/\">Natural Earth</a>. Це сучасні обриси.</p>"
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "karta",
+      "width": 640,
+      "height": 320,
+      "alt": "Старовинна карта: річки, ліси, міста з латинськими назвами, унизу Чорне море",
+      "caption": "Частина карти Герберштейна. На ній є і Рязань, і Київ, і Черкаси<small><a href=\"https://commons.wikimedia.org/wiki/File:Moscovia_Sigismundi_Liberi_Baronis_in_Herberstein,_Neiperg,_et_Gutenhag,_Anno_MDXLIX_(FL36378751_2602971).jpg\">Сигізмунд Герберштейн, 1549</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Moscovia_Sigismundi_Liberi_Baronis_in_Herberstein,_Neiperg,_et_Gutenhag,_Anno_MDXLIX_(FL36378751_2602971).jpg\">Частина карти Герберштейна. На ній є і Рязань, і Київ, і Черкаси</a> · Сигізмунд Герберштейн, 1549 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "pidpys",
+      "width": 360,
+      "height": 225,
+      "alt": "Підпис чорним по білому: кілька старих кириличних літер, над двома з них дужки",
+      "caption": "Підпис Остафія. Так його відтворили в книжці 1841 року<small><a href=\"https://commons.wikimedia.org/wiki/File:Signature_of_Ostap_Dashkevych.png\">Александер Пшездзецький, 1841</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Signature_of_Ostap_Dashkevych.png\">Підпис Остафія. Так його відтворили в книжці 1841 року</a> · Александер Пшездзецький, 1841 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "sygizmund",
+      "width": 360,
+      "height": 493,
+      "alt": "Чоловік у профіль: золотиста шапка, білий хутряний комір, гаптована сорочка",
+      "caption": "Король Сигізмунд I, якому служив Остафій<small><a href=\"https://commons.wikimedia.org/wiki/File:Kulmbach_Sigismund_I_the_Old.jpg\">Ганс фон Кульмбах, близько 1511–1518</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Kulmbach_Sigismund_I_the_Old.jpg\">Король Сигізмунд I, якому служив Остафій</a> · Ганс фон Кульмбах, близько 1511–1518 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "ostrozkyi",
+      "width": 360,
+      "height": 450,
+      "alt": "Темний портрет чоловіка з вусами й короткою бородою, унизу напис польською мовою",
+      "caption": "Князь Костянтин Острозький. Портрет намалювали вже по його смерті<small><a href=\"https://commons.wikimedia.org/wiki/File:Kanstantyn_Astroski._%D0%9A%D0%B0%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D1%8B%D0%BD_%D0%90%D1%81%D1%82%D1%80%D0%BE%D1%81%D0%BA%D1%96_(XVII).jpg\">Невідомий художник, XVII століття</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Kanstantyn_Astroski._%D0%9A%D0%B0%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D1%8B%D0%BD_%D0%90%D1%81%D1%82%D1%80%D0%BE%D1%81%D0%BA%D1%96_(XVII).jpg\">Князь Костянтин Острозький. Портрет намалювали вже по його смерті</a> · Невідомий художник, XVII століття · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "mengli",
+      "width": 440,
+      "height": 609,
+      "alt": "Мініатюра: султан сидить на троні, біля нього двоє чоловіків у чорних хутряних шапках, довкола придворні",
+      "caption": "Хан Менглі-Ґерай у султана Баєзида. Ліворуч його син Мехмед, який 1521 року піде з Остафієм на Московію<small><a href=\"https://commons.wikimedia.org/wiki/File:Me%C3%B1li_I_Giray_(centre)_with_the_eldest_son,_future_khan_Mehmed_I_Giray_(left)_and_Turkish_sultan_Bayezid_II_(right).jpg\">Турецька мініатюра, XVI століття</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Me%C3%B1li_I_Giray_(centre)_with_the_eldest_son,_future_khan_Mehmed_I_Giray_(left)_and_Turkish_sultan_Bayezid_II_(right).jpg\">Хан Менглі-Ґерай у султана Баєзида. Ліворуч його син Мехмед, який 1521 року піде з Остафієм на Московію</a> · Турецька мініатюра, XVI століття · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "herberstein",
+      "width": 360,
+      "height": 513,
+      "alt": "Гравюра: чоловік із бородою, у профіль, волосся до шиї. Під портретом підпис",
+      "caption": "Сигізмунд Герберштейн, який розповів про торг під Рязанню<small><a href=\"https://commons.wikimedia.org/wiki/File:Herberstein,_Siegmund_von.jpg\">Невідомий художник, XVI століття</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Herberstein,_Siegmund_von.jpg\">Сигізмунд Герберштейн, який розповів про торг під Рязанню</a> · Невідомий художник, XVI століття · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "piotrkow",
+      "width": 360,
+      "height": 571,
+      "alt": "Рисунок високого замку: чотири ряди вікон, стрімкий дах, на вершку орел",
+      "caption": "Королівський замок у Пйотркові, майже через триста років після того сейму<small><a href=\"https://commons.wikimedia.org/wiki/File:Piotrk%C3%B3w_Trybunalski_zamek_1828.jpg\">Невідомий автор, 1828</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Piotrk%C3%B3w_Trybunalski_zamek_1828.jpg\">Королівський замок у Пйотркові, майже через триста років після того сейму</a> · Невідомий автор, 1828 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    },
+    {
+      "file": "kunytsia",
+      "width": 640,
+      "height": 427,
+      "alt": "Куниця визирає з-за високої зеленої трави: темна голова, великі вуха, світлі груди",
+      "caption": "Лісова куниця. Її хутром платили старості<small><a href=\"https://commons.wikimedia.org/wiki/File:2018-06-01_Metsnugis.jpg\">Отт Ребане, 2018</a> · <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:2018-06-01_Metsnugis.jpg\">Лісова куниця. Її хутром платили старості</a> · Отт Ребане, 2018 · <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>"
+    },
+    {
+      "file": "hrosh",
+      "width": 360,
+      "height": 225,
+      "alt": "Два боки срібної монети: вершник із мечем і орел, довкола латинські літери",
+      "caption": "Литовський гріш 1536 року, того самого, коли черкасці поскаржилися королеві<small><a href=\"https://commons.wikimedia.org/wiki/File:GDL_Grosz_1536.jpg\">Світлина: Руслан Равяка, 2005</a> · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a></small>",
+      "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:GDL_Grosz_1536.jpg\">Литовський гріш 1536 року, того самого, коли черкасці поскаржилися королеві</a> · Світлина: Руслан Равяка, 2005 · <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\">суспільне надбання</a>"
+    }
+  ],
+  "visit": [
+    "<h3>Куди можна поїхати</h3>",
+    "<ul>\n<li><strong>Черкаси.</strong> <a href=\"https://ckoblmuz.ck.ua/\">Обласний краєзнавчий музей</a> стоїть біля Пагорба Слави. Тут є діорама Черкаського замку. Та <a href=\"https://web.archive.org/web/2023/https://chtyvo.org.ua/authors/Kushtan_Dmytro/Novyi_lytovskyi_zamok_u_Cherkasakh_za_istorychnymy_ta_arkheolohichnymy_dzherelamy.pdf#page=6\">археолог Дмитро Куштан</a> доводить, що справжній замок був інакший і стояв на сусідній горі Дзеленьгорі.</li>\n<li><strong>Київ.</strong> У <a href=\"https://kplavra.kyiv.ua/\">Києво-Печерській лаврі</a> рід Дашкевичів записали до пом’яника, щоб ченці молилися за їхні душі.</li>\n<li><strong>Канів.</strong> Перше староство Остафія. Сюди їдуть і до Шевченка, у <a href=\"https://shevchenko-museum.com.ua/\">національний заповідник</a>.</li>\n<li><strong>Пйотркув-Трибунальський, Польща.</strong> У королівському замку тепер <a href=\"https://muzeumpiotrkow.pl/\">музей</a>.</li>\n<li><strong>Катовиці, Польща.</strong> Портрет роботи Матейка належить <a href=\"https://muzeumslaskie.pl/\">Сілезькому музеєві</a>.</li>\n</ul>",
+    "<p>Перш ніж їхати, дізнайтеся, що відчинено. А пониззя Дніпра, де стояв Іслам-Кермен, тепер у зоні війни.</p>"
+  ],
+  "sentence": ["Їдучи на господарську службу, подумав я про своє життя"],
+  "attribution": "Остафій Дашкевич, з листа ченцям київського Пустинського Микільського монастиря. Передано сучасною мовою.",
+  "exercises": [
+    "<p class=\"lede\">Розповідь закінчилася. До якої розмови ви хотіли б повернутися? Можна почати з будь-якої. Правильних відповідей тут немає, писати нічого не треба.</p>",
+    "<nav aria-label=\"Три розмови\"><ol>\n<li><a href=\"#vydaty\"><b>Видати чи ні?</b><span>Три голоси</span></a></li>\n<li><a href=\"#cherkasy\"><b>Хто врятував Черкаси?</b><span>Три голоси</span></a></li>\n<li><a href=\"#skarha\"><b>Пан староста</b><span>Чотири голоси</span></a></li>\n</ol></nav>",
+    "<section aria-labelledby=\"h-vydaty\" id=\"vydaty\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Три голоси</p>\n<h2 id=\"h-vydaty\">Видати чи ні?</h2>\n<p>Остафій поїхав із Кричева до Москви. Його вимагають назад. Кожен розповідає про той від’їзд по-своєму.</p>\n<div class=\"sheet\">\n<div aria-label=\"Три голоси про від’їзд\" class=\"cards\" data-pick=\"a\" role=\"group\"><div class=\"cell\"><button aria-controls=\"a-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Остафій<span class=\"when\">про себе</span></span><span class=\"say\">«об’явившися всім людям, поїхав»</span></button><div class=\"note\" id=\"a-n0\"><p>Він каже, що не тікав. Замок передав, людям сказав.</p></div></div><div class=\"cell\"><button aria-controls=\"a-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Великий князь Олександр<span class=\"when\">1504</span></span><span class=\"say\">«утік»</span></button><div class=\"note\" id=\"a-n1\"><p>Він каже, що Остафій наробив шкоди й забрав багато добра.</p></div></div><div class=\"cell\"><button aria-controls=\"a-n2\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Московський князь<span class=\"when\">Іван III</span></span><span class=\"say\">«не зробивши нікому нічого злого, до нас приїхав служити і есть наш слуга»</span></button><div class=\"note\" id=\"a-n2\"><p>Недавно Остафій нападав на його землі. Тепер князь за нього заступається.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"a-after\"><p>Поїхав, утік, приїхав служити. Від’їзд той самий, а слова різні.</p></div>\n</div>\n<p class=\"coda\">Кого ще ви спитали б, перш ніж вирішити, чи видавати Остафія?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>об’явившися всім людям, поїхав</q><span class=\"src-w\">Слова Остафія Дашкевича, за статтею Бориса Черкаса</span><span class=\"src-id\">2002, с. 55; переклад зі старої канцелярської мови</span></li><li><q>утік</q><span class=\"src-w\">Вимога великого князя литовського, за статтею Бориса Черкаса</span><span class=\"src-id\">2002, с. 55</span></li><li><q>не зробивши нікому нічого злого, до нас приїхав служити і есть наш слуга</q><span class=\"src-w\">Відповідь Івана III, за статтею Бориса Черкаса</span><span class=\"src-id\">2002, с. 55</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-cherkasy\" id=\"cherkasy\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Три голоси</p>\n<h2 id=\"h-cherkasy\">Хто врятував Черкаси?</h2>\n<p>Хан відійшов, замок устояв. Чому? Кожен каже своє.</p>\n<div class=\"sheet\">\n<div aria-label=\"Три голоси про облогу\" class=\"cards\" data-pick=\"b\" role=\"group\"><div class=\"cell\"><button aria-controls=\"b-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Мартин Бельський<span class=\"when\">хроніст</span></span><span class=\"say\">«Остафій, староста черкаський, мужньо боронився»</span></button><div class=\"note\" id=\"b-n0\"><p>У хроніці головна людина — староста.</p></div></div><div class=\"cell\"><button aria-controls=\"b-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Черкасці<span class=\"when\">1552</span></span><span class=\"say\">«порятували їх тоді ті, хто прибув із Києва водою, Дніпром»</span></button><div class=\"note\" id=\"b-n1\"><p>Через двадцять років у місті пам’ятали підмогу.</p></div></div><div class=\"cell\"><button aria-controls=\"b-n2\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Король Сигізмунд<span class=\"when\">1532</span></span><span class=\"say\">«у важливих своїх справах доручив нашому старості черкаському, панові Остафію, переказати нам від себе»</span></button><div class=\"note\" id=\"b-n2\"><p>У цьому уривку немає ні гармат, ні вогню. Хан просить старосту переказати його слова королеві.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"b-after\"><p>Одна відповідь не заперечує іншої.</p></div>\n</div>\n<p class=\"coda\">Кому ви дали б перше слово, якби самі розповідали про облогу?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>Остафій, староста черкаський, мужньо боронився</q><span class=\"src-w\">«Kronika Marcina Bielskiego»</span><span class=\"src-id\">с. 1055; переклад із польської</span></li><li><q>порятували їх тоді ті, хто прибув із Києва водою, Дніпром</q><span class=\"src-w\">Опис Черкаського замку 1552 року</span><span class=\"src-id\">с. 91; переклад зі старої канцелярської мови</span></li><li><q>у важливих своїх справах доручив нашому старості черкаському, панові Остафію, переказати нам від себе</q><span class=\"src-w\">Королівський лист, за статтею Бориса Черкаса</span><span class=\"src-id\">2002, с. 63; переклад зі старої канцелярської мови</span></li></ul></details>\n</section>",
+    "<section aria-labelledby=\"h-skarha\" id=\"skarha\">\n<p class=\"kind\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1 32 32 4 63 32 32 60Z\" fill=\"var(--red,#bd4021)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M8 32 32 10 56 32 32 54Z\" fill=\"var(--gold,#efab32)\" stroke=\"var(--line,#172e2c)\" stroke-width=\"3\"></path><path d=\"M16 32 32 17 48 32 32 47Z\" fill=\"var(--line,#172e2c)\" stroke=\"none\" stroke-width=\"1\"></path><path d=\"M24 32 32 24 40 32 32 40Z\" fill=\"var(--milk,#fff0cf)\" stroke=\"none\" stroke-width=\"1\"></path></svg>Чотири голоси</p>\n<h2 id=\"h-skarha\">Пан староста</h2>\n<p>Він боронив місто. А міщани того самого міста на нього поскаржилися. Послухайте тих, хто судив про нього.</p>\n<div class=\"sheet\">\n<div aria-label=\"Чотири голоси про старосту\" class=\"cards\" data-pick=\"c\" role=\"group\"><div class=\"cell\"><button aria-controls=\"c-n0\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Черкаські міщани<span class=\"when\">1536</span></span><span class=\"say\">«як, мовляв, хотів, так їм за те й платив»</span></button><div class=\"note\" id=\"c-n0\"><p>Це про рибу й мед. До Києва, казали міщани, староста їх не пускав, а купував сам.</p></div></div><div class=\"cell\"><button aria-controls=\"c-n1\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Король Сигізмунд<span class=\"when\">1536</span></span><span class=\"say\">«з того пограниччя геть не розходилися»</span></button><div class=\"note\" id=\"c-n1\"><p>Король боїться, що люди покинуть прикордонне місто. Тому нових тягарів не дозволяє.</p></div></div><div class=\"cell\"><button aria-controls=\"c-n2\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Михайло Грушевський<span class=\"when\">історик</span></span><span class=\"say\">«Збиваючи засоби на свої військові „почти”, на оборону замків і на свої воєнні потреби, сей суворий пограничник держав зелїзною рукою місцеве міщанство»</span></button><div class=\"note\" id=\"c-n2\"><p>Рука залізна. Але історик каже й на що йшли гроші.</p></div></div><div class=\"cell\"><button aria-controls=\"c-n3\" aria-expanded=\"false\" class=\"card\" type=\"button\"><span class=\"who\">Борис Черкас<span class=\"when\">історик</span></span><span class=\"say\">«часто був просто змушений збирати кошти з місцевого населення на утримання численного військового загону»</span></button><div class=\"note\" id=\"c-n3\"><p>Так він переказує Грушевського й погоджується з ним.</p></div></div></div><div aria-live=\"polite\" class=\"after\" id=\"c-after\"><p>Сам Остафій відповісти вже не міг.</p></div>\n</div>\n<p class=\"coda\">Про що ви спитали б його, якби він міг приїхати й відповісти?</p>\n<details class=\"src\"><summary>Звідки ці слова</summary><ul><li><q>як, мовляв, хотів, так їм за те й платив</q><span class=\"src-w\">Грамота короля Сигізмунда про скаргу міщан</span><span class=\"src-id\">с. 10; переклад зі старої канцелярської мови</span></li><li><q>з того пограниччя геть не розходилися</q><span class=\"src-w\">Та сама грамота</span><span class=\"src-id\">с. 12; переклад зі старої канцелярської мови</span></li><li><q>Збиваючи засоби на свої військові „почти”, на оборону замків і на свої воєнні потреби, сей суворий пограничник держав зелїзною рукою місцеве міщанство</q><span class=\"src-w\">Михайло Грушевський, «Історія України-Руси»</span><span class=\"src-id\">т. VII, розділ II.4</span></li><li><q>часто був просто змушений збирати кошти з місцевого населення на утримання численного військового загону</q><span class=\"src-w\">Борис Черкас, стаття про Остафія Дашкевича</span><span class=\"src-id\">2002, с. 57</span></li></ul></details>\n</section>"
+  ]
+}

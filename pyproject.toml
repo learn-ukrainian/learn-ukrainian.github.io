@@ -11,7 +11,7 @@ dependencies = [
     # The pinned lu-machinery release, its runtime extras and its tested closure
     # (machinery docs/release.md, Consumers). [tool.uv.sources] names the release
     # wheel; uv.lock carries its SHA-256. A machinery release adoption updates both.
-    "lu-machinery[api,postgres,pytest]==0.1.143",
+    "lu-machinery[api,postgres,pytest]==0.1.148",
     # Repository runtime package (packages/v4-runtime).
     "learn-ukrainian-v4-runtime",
 
@@ -65,7 +65,7 @@ dependencies = [
     # Document parsing (#6830 import-scan sweep: imported unconditionally by
     # production scripts/, so pytest collection needs them).
     "lxml>=6.1",  # scripts/ingest/esum_abbyy_parser.py
-    "pypdf>=6.21.4",  # scripts/projects/open_model_data/*.py, scripts/rag/scrape_diasporiana.py; 6.21.4 clears CVE-2026-119203 to -119209
+    "pypdf>=7.2",  # scripts/projects/open_model_data/*.py, scripts/rag/scrape_diasporiana.py; 7.2 clears GHSA-vxwm-8m4v-3m2w
     "PyMuPDF>=2.1",  # scripts/rag/{extract_images,annotate_images,poc_pair_page}.py, scripts/tools/analyze_textbook_pages.py
     "ruamel.yaml>=0.19",  # scripts/tools/{fix_plan_latin_refs,convert_seminar_plans_v6}.py
     "python-docx>=1.2.0",  # scripts/ingest/owned_books_ingest.py
@@ -150,7 +150,7 @@ tts = [
     "ukrainian-word-stress==2.1.0",
 ]
 # The lu-machinery release and its closure: jobs that run only its entry points.
-machinery = ["lu-machinery[api,postgres,pytest]==0.1.143"]
+machinery = ["lu-machinery[api,postgres,pytest]==0.1.148"]
 # Python advisory audits use the release and its resolver-free pip-audit entry point.
 audit = [{ include-group = "machinery" }, "pip-audit==2.10.1"]
 # deploy-pages.yml: the release plus the build scripts' YAML, schema and regex imports.
@@ -177,7 +177,7 @@ exclude-dependencies = ["stanza"]
 default-groups = ["ml", "dev"]
 
 [tool.uv.sources]
-lu-machinery = { url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.143/lu_machinery-0.1.143-py3-none-any.whl" }
+lu-machinery = { url = "https://github.com/agentic-machinery/machinery/releases/download/v0.1.148/lu_machinery-0.1.148-py3-none-any.whl" }
 learn-ukrainian-v4-runtime = { path = "packages/v4-runtime" }
 ipa-uk = { git = "https://github.com/lang-uk/ipa-uk.git", rev = "e7fc944faca090ca985d5ca09a24c59154d9dea1" }
 # The CPU builds the host and nightly CI run: no CUDA dependency closure.
@@ -253,7 +253,10 @@ select = [
     "SIM",   # flake8-simplify
     "RUF",   # Ruff-specific rules
     "PLC0415",  # import-outside-top-level (scripts/api and scripts/project_api only; advisory API import hygiene)
+    "ASYNC230",  # blocking open() in an async function (#13164: product routes stalled the event loop)
 ]
+# Rules of scripts/audit/bug_rule_ratchet.py: a `# noqa` for one of them is not unused.
+external = ["BLE001", "DTZ005", "PLW1510"]
 ignore = [
     # Legitimate project-specific ignores (Ukrainian codebase)
     "RUF001",  # ambiguous Unicode char in string — Ukrainian text is the product

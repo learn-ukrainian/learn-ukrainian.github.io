@@ -38,6 +38,8 @@ import itertools
 import re
 from typing import Any
 
+from scripts.audit.llm_reviewer_dispatch import catalog_claude_reviewer
+
 from .paradigm import NONSTD, is_clean, tag_parts
 from .sources import checked_tatoeba, digest, text_sha256
 
@@ -70,6 +72,9 @@ SOURCE_LABELS = {
 MIN_WORDS = 3
 MAX_WORDS = 10
 # Closed model-to-family map for A1 v9 pickers and Ukrainian-language reviewers (rules core P2).
+# Recorded 5.5 identities stay so earlier records still verify; the catalog's current native Claude reviewer
+# joins them, whichever Claude model it names (#14203).
+_CLAUDE_REVIEWER = catalog_claude_reviewer()
 MODEL_FAMILIES = {
     "gemini-4-neon-high": "google",
     "gemini-4-hydrogen-medium": "google",
@@ -77,9 +82,15 @@ MODEL_FAMILIES = {
     "gpt-6.3-astra": "openai",
     "claude-opus-5-5": "anthropic",
     "claude-sonnet-5-5": "anthropic",
+    _CLAUDE_REVIEWER: "anthropic",
 }
 # Ukrainian-language review seats outside the contributor's family (rules core P2).
-UKRAINIAN_REVIEWERS = {"gpt-6.2-sol": "openai", "gemini-4-neon-high": "google", "claude-opus-5-5": "anthropic"}
+UKRAINIAN_REVIEWERS = {
+    "gpt-6.2-sol": "openai",
+    "gemini-4-neon-high": "google",
+    "claude-opus-5-5": "anthropic",
+    _CLAUDE_REVIEWER: "anthropic",
+}
 FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
 WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
 SHA256_HEX = re.compile(r"[0-9a-f]{64}")

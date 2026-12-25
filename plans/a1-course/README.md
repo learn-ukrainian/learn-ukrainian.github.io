@@ -1,0 +1,117 @@
+# The word list of the A1+ course
+
+The list has 1,505 words for the 114 lessons of the accepted outline: 1,053 to use and 452 to understand.
+It is a draft until the independent Ukrainian review approves it. The findings of the first round are worked in.
+
+| File | What it holds |
+| --- | --- |
+| [`words-by-lesson.md`](words-by-lesson.md) | The readable page. Written from the tables; do not edit it. |
+| `words.tsv` | One row a word: where it is new, where it returns, meaning, stress, level, sources, doubts. |
+| `lessons.tsv` | The outline: number, unit, title, example sentence, lesson or review. |
+| `standard-exceptions.tsv` | Words of the State Standard's lists that are not in the course, each with the reason. |
+| `check_words.py` | Checks the list. `--self-test` plants errors that must be caught. `--page` writes the page. |
+
+## How the words were chosen
+
+1. Every word of the topic and intention lists of the State Standard 2024 for A1. The 79 word forms left out
+   are headings of the Standard, names in its examples, and `прибори`, which VESUM does not recommend
+   (the course has `столові прилади`).
+2. The A1 words of PULS that fit a lesson situation: 861 of its 962 A1 entries are covered. The rest are mostly
+   school and grammar terms, second forms of a word already taught, and words that no lesson situation needs.
+3. Words the lesson situations need, compared by frequency in GRAC. 69 words to use are B1 or B2 in PULS.
+
+No textbook's word list was copied. Only totals were compared: a common A1 minimum list has 1,001 words,
+one A1 textbook has 1,656.
+
+## Rules of the table
+
+- **Returns.** A word to use returns in at least three later lessons: the unit review, soon after it is new,
+  and again in a later unit with the same topic. A script planned this, so a lesson writer may swap a return for
+  a better place as long as the check still passes. The words of unit 14 have too few lessons left. They are
+  marked `A2`: they return at the start of A2.
+- **Load.** A lesson brings back at most 44 words, a review at most 77 (Unit 4, because of the hundreds).
+  Most need only one line of practice.
+- **By ear.** In lessons 1-6 a word with a letter not yet taught is marked `ear`. The learner hears it first.
+- **Closed sets.** Lessons 13, 21, 31, 50, 51, 70 and 71 teach numbers, days, months or hours. A set is
+  taught whole, so these lessons may have more words to use than the others.
+- **Forms.** `lemma` is the VESUM headword when the course teaches another form (`відчинено`, `навушники`).
+  `also` has the feminine, a second form, or a plural the learner needs at once (`діти`, `люди`, `очі`).
+- **Two words, one spelling.** `мати` ("mother", "to have") and `ніж` ("knife", "than") have two rows each.
+- **Verb pairs.** `verb impf` and `verb pf` carry the aspect. The English does not say "once" or "often" for it.
+
+## Sources
+
+- VESUM: every word and every second form. ULIF: stress, and the short meaning where it has one.
+- ULIF gives the short meaning of 140 words. The others were looked up in СУМ-20, then in ВТС, in that order;
+  `meaning_source` says which one has the word; the script does not compare the senses. When it is not ULIF,
+  `ulif_entry` is cited for the stress only and `ulif_gloss` is empty.
+- The English was compared with two Ukrainian-English dictionaries.
+- Stress that ULIF does not give comes from the project's stress oracle, the orthoepic dictionary or СУМ-20.
+- ULIF allows two stresses for 24 words of the list. The list takes the project's override (`та́кож`, `за́вжди`), else
+  the first form in the orthoepic dictionary (`ді́вчина`, `че́рга`). Six words are not in it and keep both marks:
+  `ко́штува́ти`, `смі́ття́`, `ма́бу́ть`, `за́три́мка`, `зали́ши́ти`, `виши́ва́нка`. Both stresses are correct.
+- Антоненко-Давидович: `знаходитися` ("to be situated") and `відкривати`, `закривати` (a door) were
+  taken out for this reason. The course teaches `відчиняти` and `зачиняти`. `відкрити` and `закрити` are to
+  understand, for a suitcase, eyes or an account.
+- Better words were taken for `вид` (`краєвид`), `відправлятися` (`вирушати`) and `жарко` (`спекотно`).
+
+## Doubts
+
+| Word | Doubt |
+| --- | --- |
+| `вай-фай` | VESUM and PULS have it, but no source gives its stress, so none is marked. To read only. <!-- VERIFY --> |
+
+`поліціянт` is colloquial (СУМ-20). `поліцейський` and `поліцейська`, the official forms, stand beside it: VESUM marks
+them as bad, but the law and PULS use `поліцейський`, so the learner must recognise them. To speak, the learner uses
+`поліція`. The A2 of this row is the PULS level of `поліцейський`; PULS does not have `поліціянт`.
+
+## How a lesson is made
+
+| Step | Who |
+| --- | --- |
+| 1. Write the text and build the page, hidden, with the exercise types the site already has | Claude Opus 5.6 |
+| 2. Run the check below and repair what it finds | the writer |
+| 3. Edit the English | Astra |
+| 4. Read the page as a teacher and check the Ukrainian | Gemini Neon, then Sol |
+| 5. Read the page | the operator |
+| 6. Freeze the lesson and publish it | after the operator's yes |
+
+A person judges whether a lesson is good. The machine finds the mistakes that can be described.
+**When a reader finds such a mistake, it becomes a check in the same week**, with a planted fault in
+`tests/a1_course` that proves it.
+
+```bash
+npm --prefix site run build:shell
+.venv/bin/python -m scripts.a1_course.check      # every lesson; add a number for one
+```
+
+The browser part is `npm --prefix site exec playwright test e2e/a1-lessons.spec.ts`; CI runs it with the other
+browser tests. At 390 and 1440 px, by day and by night, it finds a cover without a picture, a word that is cut,
+covered or outside the screen, a lost picture, pale letters, labels in another language and errors of the page. It
+does each exercise once right and once wrong.
+
+The command prints one line for each fault. CI runs it after each build of the site. It finds
+a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1-lesson-NN`.
+
+| Checked | Rules |
+| --- | --- |
+| Text | no production notes, no descriptions of sounds, no orders outside an exercise, no Ukrainian directions in units 1-6 |
+| Course | title and number as in `lessons.tsv`; complete letter cards; only letters already met |
+| Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
+| Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
+| Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; none is lost, silent, cut, late or much louder than the others |
+| Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
+
+CI has no dictionaries. So the writer runs the check with `--receipts`: it asks VESUM and the stress sources and
+writes their answers to `lessons/lesson-NN/receipt.json`, which is committed with the lesson. When the Ukrainian on
+the page changes, the receipt is old and the check fails until it is renewed.
+
+With `--receipts` a free speech recogniser also listens once to each new recording. It hears short words badly, so it
+never fails a lesson: what it doubts is printed for a person. After listening, the person adds `"listened": true` to
+that recording in the receipt. A link that refuses the machine but opens for a person gets `"opened": true`,
+and the video of a letter also its `"title"`.
+
+What the check needs: the lesson stands in `<main>` with its title as the `h1`; exercises have the heading
+"Exercise N. Name"; the lesson's word list is in `section id="words"`;
+`lesson.ts` exports `recordings`, file name to `{ source }`. A new exercise type needs a rule in
+`scripts/a1_course/exercises.py`; without one the check fails.

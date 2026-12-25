@@ -124,7 +124,6 @@ entries:
       - {topic: what is in sources.db, path: docs/corpus-inventory.md}
     query:
       - {surface: mcp, how: "sources MCP collection_stats (live table counts)"}
-      - {surface: api, how: "GET /api/sources/stats"}
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/corpus-inventory.md"}
     content_searchable: true
 
@@ -420,6 +419,7 @@ entries:
       - {topic: CI gate, path: docs/runbooks/ci-gate.md}
       - {topic: "reference sense bindings, formula records and the A1 book meanings check", path: docs/runbooks/reference-sense-bindings.md}
       - {topic: agent seat onboarding, path: docs/runbooks/agent-seat-onboarding.md}
+      - {topic: "learner signals: visits, half read, read to the end, exercises finished, went on", path: docs/runbooks/learner-signals.md}
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/runbooks"}
     content_searchable: true
@@ -751,13 +751,13 @@ entries:
 
   - id: research-a1
     kind: doc_family
-    paths: [docs/research/a1/**]
-    purpose: Dated research notes for A1 lessons, such as the audio sources available for a lesson, written for the lesson author.
-    keywords: [A1 research, lesson audio sources, Anna Ohoiko, Yabluko, A1 lesson notes]
+    paths: [docs/research/a1/**, docs/research/a1-voices/**]
+    purpose: Dated research notes for A1 lessons, such as the audio sources available for a lesson and the listening test of synthetic voices, written for the lesson author.
+    keywords: [A1 research, lesson audio sources, synthetic voices, Anna Ohoiko, Yabluko, A1 lesson notes]
     lifecycle: active
     owner: curriculum-upgrade
     query:
-      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/a1"}
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/a1 docs/research/a1-voices"}
     content_searchable: true
 
   - id: research-history
@@ -796,6 +796,17 @@ entries:
     owner: atlas-practice
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/research/atlas docs/research/lexicon 'docs/research/2026-06-12-*'"}
+    content_searchable: true
+
+  - id: research-ideas
+    kind: doc_family
+    paths: [docs/research/ideas-*/**]
+    purpose: Feature proposals from dated ideas rounds (one folder per round), usually a note per author with a runnable prototype beside it; proposals awaiting a decision, not accepted designs.
+    keywords: [ideas round, feature proposal, prototype, bold ideas]
+    lifecycle: draft
+    owner: docs-knowledge
+    query:
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- 'docs/research/ideas-*'"}
     content_searchable: true
 
   - id: research-retrieval-bakeoff
@@ -1229,7 +1240,7 @@ entries:
     kind: doc_family
     paths: [docs/bio-epic/**]
     purpose: 'BIO phase-2 sequence allocation and the phase-4 wiki rewrite queue with its rubric (epic #2309).'
-    keywords: [bio wiki queue, phase-4 rubric, bio allocation]
+    keywords: [bio wiki queue, phase-4 rubric, bio allocation, quality of lives and lessons, fault rate, statement check, how a biography is made, writer order]
     lifecycle: active
     owner: seminars-bio
     query:
@@ -1663,7 +1674,7 @@ entries:
     owner: curriculum-upgrade
     query:
       - {surface: cli, how: ".venv/bin/python -m scripts.build.fresh.cli --help"}
-      - {surface: api, how: "GET /api/state/module/{track}/slug/{slug}"}
+      - {surface: api, how: "GET /api/dashboard/module/{track}/{slug}"}
       - {surface: git_grep, how: "git grep -n -F '<word>' -- curriculum/l2-uk-en/evidence/a1"}
     content_searchable: true
 
@@ -1681,7 +1692,7 @@ entries:
       - {topic: what is in sources.db, path: docs/corpus-inventory.md}
     query:
       - {surface: mcp, how: "sources MCP search_sources / search_text / search_literary / query_sum20 / search_esum"}
-      - {surface: api, how: "GET /api/sources/search_text?q=<term>; GET /api/sources/stats"}
+      - {surface: api, how: "GET /api/sources/search_text?q=<term>"}
       - {surface: sqlite, how: "read-only SQL on data/sources.db (table list via sources MCP collection_stats)"}
     content_searchable: true
 

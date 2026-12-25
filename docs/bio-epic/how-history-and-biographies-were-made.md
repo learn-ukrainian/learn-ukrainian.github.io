@@ -1,37 +1,163 @@
-# How the History Lessons and Biographies Were Made
+# How the Lives and History Lessons Are Made
 
-This note answers how the history lessons and biographies were built from the repository's
-first commit on 2025-11-28 through 2026-12-18, and records the single-biography process as
-of 2026-12-19.
+This page says how a life and a history lesson are made today, how that way of work changed and why, and how
+the project came to it since its first commit on 2025-11-28. *State of 2026-12-24.*
 
-History came first; biographies came later. The legacy biography track and empty history plans
-are scheduled for removal under `#13929`, so this page cites Git commits rather than legacy
-file paths that will vanish.
+## In Short
 
-## Short Version (for People Who Ask)
+> Each life is written from historical sources, never Russian ones. The sources are collected first, with
+> their exact words and page numbers. One writer lists the scenes, tells the story and checks each sentence. A second
+> writer edits and enriches it, records the source of every added fact, and builds the page. Then two models
+> from different companies compare every statement with its source, each finding is checked in the opened
+> source, and a Ukrainian reviewer reads the whole text. A page that passes goes public.
 
-> Each life is written from real historical sources, never Russian ones. Readers from three
-> different AI families test it blind for clarity, a separate model checks every sentence
-> against its source, and a Ukrainian editor reads it last. A person approves it before it
-> goes live.
+The writers, checkers and reviewers are AI models. The pull request of each page says which of them did what. The
+order that each writer gets is in the repository:
 
-## Timeline: 2025-11-28 to 2026-12-18
+- [Order for the first writer](orders-first-writer.md)
+- [Order for the second writer](orders-second-writer.md)
 
-Every period below cites at least one commit that resolves on `main`.
+How true are the published pages? After correction, a random sample of 573 sentences still had 8 faults, about 1 to 2 in
+100. The measurement and its limits:
+[How True Are the Published Lives and History Lessons?](quality-of-lives-and-lessons.md)
 
-| Period | Milestone | Commits |
+## How One Biography Is Made
+
+1. **Sources.** A collector gathers letters, documents, chronicles and scholarly work into one file, the *source
+   pack*. Each claim in it has a number, the exact words of its source, the page and a link, and is marked as fact,
+   dispute, guess or legend. Page numbers, names and titles are looked up here, once, in the opened
+   source. A mistake found later is corrected everywhere at the same time. The collector then goes back to 30 random
+   claims. Another model reads the pack too, but not always: by 2026-12-24 it had read 16 of 26 packs, and
+   not yet the newest ones. (Example: [#14294](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14294).)
+2. **Scenes and first text.** The first writer lists every scene in the pack that could carry the story, at least
+   20, and decides which come in. Then this writer tells the life and compares each sentence with the pack in a
+   table. (Example: [#14400](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14400), 55 scenes and 303 sentences.)
+3. **Second text.** The second writer, a different model, edits and enriches the story and says in a list what
+   changed and why (example: [#14434](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14434)). Every fact added or changed goes into a table with the exact words of its
+   source. This table is ordered since 2026-12-24; the lives published by then were made without it.
+4. **The page.** Only when that table is finished does the second writer build the page: map, timeline, word cards with
+   stress, pictures with author and licence, questions, sources. Captions, dates and map cards get rows in the
+   same table. The writer looks at the page at the width of a phone and of a computer (390 and 1440 pixels).
+5. **Into the site, hidden.** The page stands in the site data with `"published": false`. One shared test,
+   `trail-post-bio-series.test.ts`, holds hidden and public lives to the same rules, so a new life
+   brings no test file of its own.
+6. **Every statement against its source.** Two models from different companies compare each statement of
+   the page with the opened source: story, notes, cards, timeline, map and family. Neither sees the other's
+   list. This too is new: the 25 lives public on 2026-12-24 were read whole by one model. Two
+   models read only a random sample of sentences, 25 from each of 13 lives, and only after the corrections.
+   A record in the repository names who compared what, and CI refuses a public page, or a later change of a
+   sentence, without it. The order for the checkers, the two commands and what the record does not prove:
+   [Every Statement Against Its Source](source-check.md).
+7. **Corrections.** An editor opens the source for every finding before changing anything, because the checkers also
+   err. A true finding is corrected in every place that repeats the fact. For a mistaken one the text stays, and
+   the pull request says why. (Examples: [#14394](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14394), [#14414](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14414).)
+8. **Ukrainian review.** A model from another company than the writers reads the corrected text in full. It checks
+   language, stress and sources with the dictionaries. After corrections it reads again, until it approves. It
+   no longer checks whether each word exists and whether the cards have the stress of ULIF: the author runs one command
+   for that, and CI refuses a public page without its receipt
+   ([Dictionary Check](../runbooks/language-checks.md)).
+9. **Publication.** A small pull request sets `published`, adds a note in `whats_new` and puts the
+   person into `series.json`. The record of step 6 comes with it. No further approval is needed. The project's coordinating model publishes it and looks at
+   the live page. A correction of a public life goes through steps 6 to 8 for what changed, and keeps
+   its date and its place in the series. A real fault holds back its own page, not the others.
+
+### What both writers keep to
+
+These rules stand only here. Both orders point to them.
+
+**Truth**
+
+- The source pack is the only source of facts. What counts in it is the quoted passage, not the claim sentence
+  above it, which may say more. If a scene needs more than the pack has, write the gap down and do not fill it.
+- A legend is told as a legend and a dispute with both sides. A guess has the name of the historian and stays as
+  unsure as the historian was.
+- Quotations are exact.
+
+**Story**
+
+- A true story for adult readers (B2–C1): scenes with people, places and choices, not a list of dates. The parts and
+  the depth are those of [Danylo Romanovych](../../site/src/data/bio/entries/danylo-romanovych/entry.json); the voice is not.
+- Each life or lesson has its own rhythm, taken from its sources and its person. Choose the pace on purpose: long sentences
+  where a scene moves or somebody argues, short ones where something falls. Let the people of the source speak in their own
+  way. There is no number to reach, no decoration, and nothing that says more than the source.
+- Where the source gives the words people said, use them.
+- Historians stand in the notes. They enter the story only where they truly disagree about something that
+  matters to the reader.
+- Routine transitions make paragraphs of two to four sentences. A short lead-in belongs to its quotation or scene.
+
+**Measure**
+
+- 2,500 to 3,300 words; 8 to 12 stops on the map, more if the person travelled far; 40 to 55 word cards; 8 to
+  12 pictures under a free licence, with credit.
+- «Після розповіді» asks open questions that send the reader back to the sources. It is no quiz.
+- The cover is one strong, large picture of the person or a monument, not a small miniature.
+
+**Language**
+
+- Forms, stress and meaning come from ULIF and VESUM, then СУМ-20, then ВТС by name. Never СУМ-11.
+  Check every form you doubt, and every form you change, with the Sources tools.
+- No Russian and no Russian-language source.
+- «Русь» is Kyivan Rus'; its language is «давньоруська мова».
+
+**What the reader never sees**
+
+- How the page was made, which model wrote it, what was not checked, or claim numbers.
+
+## How One History Lesson Is Made
+
+The steps are those of a life. The ten public lessons were made in December 2026, before the table of additions and
+the second checking model. A new lesson needs the record of step 6 as a life does. This is different:
+
+| | A life | A history lesson |
 | --- | --- | --- |
-| 2025-11-28 | Repository starts as `curricula-opus` (same repo) | `704a44d376` |
-| 2025-11-30 | First course plans (biographies only planned entries) and first six written B2 history lessons | `6d87019a9f`, `15dc7d0fd8` |
-| 2025-12-13 – 2025-12-19 | Early literature lessons on Ivan Kotliarevskyi and Hryhorii Kvitka-Osnovianenko | `19d8fe9eda`, `0778430d13` |
-| 2025-12-24 – 2025-12-25 | Planned biography block moves B2 to C1 (25 to 65 modules); early literature lessons archived; lightly edited Kvitka reissue and C1 biography template added | `54cb3f746f`, `d219bc7dab`, `7f02facce8` |
-| 2025-12-30 – 2025-12-31 | 36-lesson chronological B2 history sequence (lessons 71–106) written | `b14ffdceb2`, `f60416f1df` |
-| 2026-01-14 – 2026-01-18 | Dedicated `b2-hist` and `c1-bio` tracks, chronological reorder, `c1-hist` plan | `37899a0efa`, `e426b51348`, `3f8e622de2` |
-| 2026-02-27 – 2026-02-28 | Tracks renamed (`bio`, `hist`, `istoriohrafiia`); Gemini batch bio builds | `74c33b6180`, `fecb312801`, `f45d5220c0`, `c7f45674df` |
-| 2026-03 – 2026-04 | V6 plan conversion, artifact clean-ups, 12 research-only seminar tracks archived | `e1b357570a`, `be67f1a2f8`, `eb31032451` |
-| 2026-05 – 2026-07 | Gap audit, decolonization checklist, readiness gates, epic `#4431`, seminar pilots | `78c1ee5963`, `b437e812ef`, `50fd757606`, `2e18d29411` |
-| 2026-08 – 2026-11 | Quiet period; light maintenance on audit fixtures and gates | `d2b18a5ae8`, `ba3c393142` |
-| 2026-12-18 | Rewritten story reader opens; Danylo Romanovych and Vasyl Stus published | `b2ffeb0a1c`, `2706154ae9`, `30205da12e`, `2e1929a5f9`, `2a4d428782` |
+| In the middle | one person | an event or a place, told through several people |
+| Collected first | the source pack, with numbered claims | a dossier and a list of sources, begun by a model that does not write the lesson |
+| Check of the first text | by the first writer | by the first writer and by another model |
+| Size | 2,500 to 3,300 words, 40 to 55 word cards | about 1,900 to 2,000 words, about 25 to 30 word cards |
+| Also on the page | | myths and errors, each with the evidence against it |
+| Recent history | | [rules for people who are alive and for those who died](../../plans/history-drafts/dignity-2014/rules.md) |
+| Way into the site | the second writer writes the page data | the approved page is imported; the import stops if a word, stress mark, link or picture would change |
+
+(Examples: [#14350](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14350) and [#14356](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14356), the first and second text of one lesson; [#14382](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14382), the import of all ten;
+[#14398](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14398) and [#14410](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14410), the corrections after the comparison with the sources; [#14412](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14412), publication.) The two orders above are
+written for lives. The steps of the import and the shape of the data are in
+[`site/src/trail-post/history/README.md`](../../site/src/trail-post/history/README.md).
+
+## Steps That Are Not Part of the Work Today
+
+- **Blind readers.** Three models used to read the text without knowing who wrote it, each as a certain
+  kind of reader, and marked where they got lost or bored. The last life with such a record is Olha ([#14241](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14241)).
+  Early versions of five lessons had outside readers too: Saint Sophia, Trypillia, and the
+  revolutions of 1990, 2004 and 2014. No later life or lesson has a record of it.
+- **An outside reader after publication.** On 21 December a model that knew nothing of the project read
+  several of the first public lives on the site ([#14176](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14176), [#14198](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14198)). For the pages published on 24 December we found no
+  such record; the live pages were only opened and looked at.
+
+## How the Way of Work Changed
+
+Newest first.
+
+| Date | What changed | Why | Pull request |
+| --- | --- | --- | --- |
+| 2026-12-24 | Each life or lesson gets its own rhythm; the model page sets only the parts and the depth | On each of the 25 public lives a sentence has on average about 8 to 12 words. One life reads well, but ten in a row may sound like one voice. In all 16 lives of which we compared both texts, the second edit had made the sentences shorter, by about one word on average | [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
+| 2026-12-24 | The second writer records the source of every added or changed fact before building the page, and both orders stand in the repository | In six pages with 90 faults, the second edit brought 47: 2.4 per 1,000 new words, against 0.4 in the first text. Its order asked for more scenes, but not for a recorded check | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439), [#14454](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14454) |
+| 2026-12-24 | Two models from different companies compare every statement, not one | One model alone misses about a quarter of the faults | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439) |
+| 2026-12-24 | Page numbers, names and titles are looked up once, when the source is collected | 28 of the 90 faults were wrong pages or references | [#14439](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14439) |
+| 2026-12-24 | Every statement is compared with its source before publication | In 16 source packs, 115 of 480 claims said more than the passage quoted under them | [#14394](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14394), [#14414](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14414) |
+| 2026-12-23 | A page that has passed its reviews goes public without a further approval | Ten finished lives were waiting only for one more reading | [#14394](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14394) |
+| 2026-12-23 | Historians stand in the notes unless they truly disagree | In the new lives they argued inside the story more often than in the first eight | [#14361](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14361) |
+| 2026-12-23 | Each life and lesson is written once, by two writers in turn, and starts with a list of scenes | Four versions of one life and four of one lesson were compared as finished pages. Both times a version by two writers was chosen, and good scenes had stayed out of it | [#14241](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14241), [#14333](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14333), [#14266](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14266) |
+| 2026-12-21 | An outside reader reads the public page | A reader found quiz questions and missing stress marks that our reviews had passed | [#14176](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14176) |
+| 2026-12-18 | A life is a story with a map: one writer, blind readers, and a check by another model | The older course pages gave way to a story reader | [#14059](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14059), [#14075](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14075) |
+
+**What the study does not prove about the second edit.** The two texts were written by different models under different orders. The study
+cannot say whether the order or the model made the difference. The order is what we can change, so we changed it. The
+next measurement, on 2027-01-21, shows whether the faults went down.
+
+## Older History: 2025-11-28 to 2026-12-18
+
+History came first, biographies later. The old biography track and the empty history plans are being removed under
+`#13929`, so this part names Git commits and not files.
 
 ### Late 2025: History First, Biographies Planned
 
@@ -117,91 +243,9 @@ Every period below cites at least one commit that resolves on `main`.
     published life with links to published biographies on the home page (`2a4d428782`).
 - Removal of the superseded biography track and empty history plans is tracked in `#13929`.
 
-## How One Biography Is Made
-
-*Snapshot as of 2026-12-19.*
-
-1. **Sources first.**
-   Letters, memoirs, documents, and scholarly work for the person are collected before
-   writing starts. Russian-language sources are never used.
-2. **Writing.**
-   One model writes the life as a true story for adult readers (B2–C1), with source notes
-   attached to the story's paragraphs naming their historical sources (in the published
-   pages, each paragraph carries source notes or shared source references). Danylo
-   Romanovych's writer was picked through a blind contest of three writers; Vasyl Stus was
-   written by GPT-6.3 Astra. Avoid chopping the story into micro-paragraphs. Fold a brief lead-in
-   into the quotation or scene it introduces, and group routine transitions into paragraphs of
-   two to four sentences. Aim for Danylo Romanovych’s rhythm of about five story paragraphs
-   per reading minute.
-3. **Blind readers.**
-   Three models from different companies read only the text, each playing a reader —
-   including one playing someone raised abroad in a Ukrainian family without Ukrainian
-   schooling — and mark where they got lost, lost interest, or felt the text sounded
-   translated, preachy, or cold. Vasyl Stus took four rounds.
-4. **Fact check after every rewrite.**
-   A model from another company checks each sentence against its cited source. The last
-   check focuses on newly added text.
-5. **Ukrainian editor.**
-   A final independent reader reads the whole text as a demanding Ukrainian editor.
-6. **The page.**
-   The reader brings together the map and timeline, sources beside the story, a small
-   dictionary with stress marks, and pictures with author and licence.
-7. **Into the site, hidden.**
-   The checked text goes into the site data word for word, with tests, and a model from a
-   different family reviews it before merge.
-8. **Final review and publication.**
-   New biographies and corrections to published lives both go through the rendered-page
-   review below. The owner gives the go-ahead for production. The CTO then publishes the
-   approved revision and checks the live page and its Markdown counterpart.
-
-### Final rendered-page review
-
-1. Build the production site from a clean checkout. Record the full commit SHA of the
-   revision actually built. Serve that build on localhost and open both the biography
-   and its generated Markdown file.
-2. Expand every story section, including the notes and exercise sources. Save full-page
-   screenshots at desktop (1440 px wide) and phone (390 px wide), the expanded DOM,
-   the visible text and the Markdown. Keep them with the revision and the review report.
-3. Check links and fragment targets, image loading, browser console errors and axe
-   accessibility results. Inspect both captures for clipping, overlap, image crops and
-   legibility. Record failures and anything the checks could not settle.
-4. An independent Ukrainian editor reads both formats, inspects both captures and uses
-   Sources to check the language and citations. The editor follows each note back to
-   the story or exercise and looks for missing attributions and internal editing notes.
-   If a capture cannot be viewed, the visual review stays open.
-5. After corrections, rebuild and repeat the review on the new revision. Give the
-   owner the captures and report for that exact revision. Wait for explicit approval
-   before production rollout.
-
-### Independent reader review after publication
-
-*Added 2026-12-21.* After an outside reader's review of the published series found problems
-— quiz-style «Після розповіді», missing stress marks, and duplicated apparatus — that the
-in-pipeline reviews had passed, each live biography gets a separate reader review after
-deployment.
-
-As a standing post-deploy step, an independent Gemini Neon reader using the
-outside-the-repo `ukrainian-tutor` instruction set (skill) reads the live deployed
-biography as a rendered page at phone (390 px) and desktop (1280 px) viewports with
-folded sections opened and the map shown, alongside the `.md` Markdown export for exact
-quotes, and compares the live page with the series exemplar (Danylo Romanovych). Findings
-go back into that biography's next fix PR, and shared template defects are fixed once in
-the shared template.
-
-- **When.** Every time a biography goes live or changes live, after the Pages deploy,
-  review both the live page and its Markdown (`.md`) version.
-- **Who.** A Gemini Neon reader with web access and only the `ukrainian-tutor` instruction
-  set — no project brief, plans, rules, or review history — so it reads like an outside
-  reader.
-- **What it looks at.** The story, «Після розповіді» (open questions, not recall checks),
-  the glossary stress marks, the sources apparatus, and leftover export text.
-- **What happens to findings.** Each finding goes on the biography's issue and is fixed
-  like any other finding. A finding that repeats across pages goes into the writer brief
-  and, where it can be checked mechanically, into the series check.
-
 ## Verification Notes
 
-- Every commit SHA above can be verified on `main` with `git cat-file -e <sha>` and
+- Every commit in the older history can be checked on `main` with
   `git show -s --date=short --format="%h %ad %s" <sha>`.
-- Legacy track and audit file paths are deliberately omitted here so that the removal under
-  `#13929` leaves this history note accurate and path-free.
+- Some pull requests named above are closed and not merged: either a version was only compared, or its text came in
+  with another pull request.

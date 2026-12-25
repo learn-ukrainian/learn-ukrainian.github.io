@@ -112,7 +112,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 
 <!-- BEGIN GENERATED: catalogue families. Edit docs/knowledge/catalogue.yaml, then run python -m scripts.docs.catalogue readme -->
 
-116 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
+117 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
 
 ### Document families
 
@@ -164,10 +164,11 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `epics-other` | doc_family | current | `docs/epics/*` | Other epic documents that are not part of the fresh-build or abandoned upgrade sets. |
 | `datasets` | doc_family | current | `docs/datasets/**` | Dataset release documentation covering source permissions, certification, cited export formats and withdrawal procedures. |
 | `research-bio-dossiers` | doc_family | current | `docs/research/bio/**` | One research dossier per BIO module slug (sources, tiers, cross-track plan paths) feeding bio planning and builds. |
-| `research-a1` | doc_family | current | `docs/research/a1/**` | Dated research notes for A1 lessons, such as the audio sources available for a lesson, written for the lesson author. |
+| `research-a1` | doc_family | current | `docs/research/a1/**`, `docs/research/a1-voices/**` | Dated research notes for A1 lessons, such as the audio sources available for a lesson and the listening test of synthetic voices, written for the lesson author. |
 | `research-history` | doc_family | current | `docs/research/history/**` | Research and review documents for the HIST seminar history design, including independent checks of design versions against their cited passages. |
 | `research-dataset-notes` | doc_family | current | `docs/research/*` | Research notes, evidence records and decisions behind the Ukrainian dataset and open-model-data work, including the Literary Poltava candidate audit. |
 | `research-atlas-session-reports` | evidence | historical | `docs/research/2026-06-12-*.md`, `docs/research/atlas/**`, `docs/research/lexicon/**` | Dated June 2026 Atlas and lexicon run reports and a calque candidate list. |
+| `research-ideas` | doc_family | draft | `docs/research/ideas-*/**` | Feature proposals from dated ideas rounds (one folder per round), usually a note per author with a runnable prototype beside it; proposals awaiting a decision, not accepted designs. |
 | `research-retrieval-bakeoff` | evidence | current | `docs/research/retrieval-bakeoff-9233/**` | Query sets, judging rubric and phase-1 results of the #9233 retrieval bake-off (exact FTS versus lemma-aware FTS versus embedder and reranker). |
 | `references-reading-notes` | doc_family | current | `docs/references/*` | Reading notes and research surveys - UNLP 2025-2026 findings and a March 2026 lexical resource survey. |
 | `research-registry` | registry | current | `docs/references/research-registry.yaml`, `docs/references/research-registry-pilot.md`, `docs/references/research-digests/**` | ADR-011 Project Research Registry of actionable findings with hashed digests, plus its pilot decision; separate from this catalogue. |
@@ -239,7 +240,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 
 | Store | Names | Status | How to query |
 | --- | --- | --- | --- |
-| `data-sources-db` | `data/sources.db` | current | mcp: sources MCP search_sources / search_text / search_literary / query_sum20 / search_esum; api: GET /api/sources/search_text?q=<term>; GET /api/sources/stats; sqlite: read-only SQL on data/sources.db (table list via sources MCP collection_stats) |
+| `data-sources-db` | `data/sources.db` | current | mcp: sources MCP search_sources / search_text / search_literary / query_sum20 / search_esum; api: GET /api/sources/search_text?q=<term>; sqlite: read-only SQL on data/sources.db (table list via sources MCP collection_stats) |
 | `data-sum20-staging` | `data/sum20_slovnyk_staging.db`, `data/sum20_staging.db` | current | sqlite: read-only SQL on data/sum20_slovnyk_staging.db or data/sum20_staging.db when present |
 | `data-vesum-db` | `data/vesum.db`, `data/vesum.db.bak`, `data/vesum.db.bak.*`, `data/vesum_shadow_v680.db` | current | mcp: sources MCP verify_word / verify_words / verify_lemma / inspect_word |
 | `data-grac-frequency-db` | `data/grac_frequency.db`, `data/grac-10.db` | current | mcp: sources MCP query_grac with mode frequency or lemma_forms; cache_only=true for offline snapshot lookups |

@@ -77,7 +77,7 @@ test('Amelina chapter boundaries, verse, prose and quoted evidence cannot drift 
   const prose = paragraphs.map((p) =>
     p.text.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
   );
-  expect(digest(prose)).toBe('20fe4c253337d78e85d87f1d4e6c6e5e8d0f84e070ec5c919f0105bae9f8b454');
+  expect(digest(prose)).toBe('2a5bd6e39f7bdaf4282ce0ecfc8223036af6794e95873afc56599682a39e9e99');
   expect(paragraphs.every((p) => p.evidence === undefined && Boolean(p.evidenceRefs?.length))).toBe(
     true,
   );

@@ -1,5 +1,8 @@
 schema: package-boundary.v1
 packages:
+  a1_course:
+    reason: Checks of the A1 lessons before anyone reads them (#14360).
+    role: product
   ai_agent_bridge:
     reason: operator classification
     role: machinery
@@ -30,6 +33,9 @@ packages:
   ci:
     reason: operator classification
     role: machinery
+  cloud:
+    reason: Setup and commit checks of a cloud session in this repository.
+    role: product
   content:
     reason: operator classification
     role: product
@@ -126,6 +132,9 @@ packages:
   storage:
     reason: operator classification
     role: machinery
+  story_checks:
+    reason: Dictionary checks of the lives and history lessons (#14219).
+    role: product
   sync:
     reason: Promote curriculum artifacts and regenerate landing pages.
     role: product

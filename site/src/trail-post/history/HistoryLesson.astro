@@ -1,0 +1,113 @@
+---
+import TrailPostShell from '../shell/TrailPostShell.astro';
+import Band from '../shell/Band.astro';
+import portrait from '../shell/portrait.svg?raw';
+import { TRAIL_POST_STRINGS as labels } from '../strings';
+import { LETTERS, readingMinutes, type Lesson } from './catalog';
+import { section } from './section';
+import Map from './Map.astro';
+import Row from './Row.astro';
+import '../shell/reader.css';
+import './lesson.css';
+
+interface Props { lesson: Lesson }
+const { lesson } = Astro.props;
+const { cover, next, sections } = lesson;
+const minutes = '≈ ' + readingMinutes(lesson) + ' хв читання';
+const titled = sections.filter(part => part.title);
+const nextTitle = next && 'Далі — ' + next.title;
+const tall = cover && cover.height > cover.width;
+const letters = lesson.letters &&
+  `/* FreeSerif, GNU GPL 3 with an exception for documents: /licenses/gnu-freefont.txt */` +
+  `@font-face{font-family:Davnia;src:url(${LETTERS}) format('woff2');font-display:swap}`;
+---
+<TrailPostShell title={lesson.title} section={section}>
+  {letters && <style slot="head" is:inline set:html={letters} />}
+  <Fragment slot="tools">
+    <button id="contents" class="only-js" type="button" aria-haspopup="dialog">Зміст</button>
+    {lesson.nav.slice(0, 3).map(item => <a href={'#' + item.to}>{item.label}</a>)}
+  </Fragment>
+  <div slot="progress" id="progress"></div>
+  <div class="story l-cover" data-era={lesson.era}>
+    <div class="cover">
+      <div class:list={['wrap', 'title', { 'l-plain': !cover }]}>
+        <div class="intro">
+          {lesson.label && <div class="era">{lesson.label}</div>}
+          <h1>{lesson.title}</h1>
+          <p class="l-period">{lesson.period}</p>
+          <div class="start"><a href={'#' + sections[0].id}>Читати →</a><span>{minutes}</span></div>
+          <div class="bookmark only-js">
+            <a hidden id="resume">{labels.resume.uk}</a>
+            <label><input id="remember" type="checkbox" /> Зберегти місце</label>
+            <small>{labels.local.uk}</small>
+            <span role="status" hidden>{labels.noSave.uk}</span>
+          </div>
+        </div>
+        {cover && <figure class:list={['front', { 'l-wide': !tall, 'l-borrowed': cover.borrowed }]}>
+          <div class="plate">
+            {tall && <Fragment set:html={portrait} />}
+            <img src={cover.file + '.webp'} srcset={cover.file + '.webp 1x, ' + cover.file + '@2x.webp 2x'}
+              width={cover.width} height={cover.height} alt={cover.alt} />
+          </div>
+          {cover.caption && <figcaption set:html={cover.caption} />}
+        </figure>}
+      </div>
+      <div class="trim"><Band mark="lozenge" beat={5} /></div>
+    </div>
+  </div>
+  <article class="lesson wrap" data-era={lesson.era}>
+    {sections.map(part => <section id={part.id} class="l-part">
+      {part.title && <h2>
+        <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#tp-m-lozenge" /></svg><span>{part.title}</span>
+      </h2>}
+      {part.blocks.map(block => {
+        if (block.type === 'row') return <Row row={block} />;
+        if (block.type === 'map') return <Map map={block} />;
+        if (block.type === 'beside') return <div class="l-beside">
+          <Row row={block.picture} wide /><div>{block.rows.map(row => <Row row={row} />)}</div>
+        </div>;
+        if (block.type === 'aside') return <div class="l-aside" id={block.id}>
+          <h3 set:html={block.title} />{block.rows.map(row => <Row row={row} />)}
+        </div>;
+        if (block.type === 'dates') return <ol class:list={['l-dates', { 'l-world': block.heads }]}>
+          {block.rows.map(row => <li>
+            <strong>{row.date}</strong>
+            {([row.here, row.world] as const).map((text, i) => (text || block.heads) && <div>
+              {block.heads && (text || row === block.rows[0]) && <b class="l-label">{block.heads[i]}</b>}
+              {text && <span set:html={text} />}
+            </div>)}
+          </li>)}
+        </ol>;
+        if (block.type === 'words') return <dl class="l-words">
+          {block.items.map(item => <div id={item.id}><dt set:html={item.word} /><dd set:html={item.meaning} /></div>)}
+        </dl>;
+        return <ul class="l-questions">{block.items.map(item => <li>
+          <p set:html={item.html} />{item.source && <p class="l-source" set:html={item.source} />}
+        </li>)}</ul>;
+      })}
+    </section>)}
+    {next && <p class="l-next"><a href={next.href}>{nextTitle}</a></p>}
+  </article>
+  <button type="button" id="back" class="l-back" hidden>Назад до карти</button>
+  <button type="button" id="here" class="l-here" hidden></button>
+  <div class="story" data-era={lesson.era}>
+    <dialog id="index" aria-label="Зміст">
+      <div class="dtop">Зміст<button type="button" aria-label="Закрити">×</button></div>
+      <div class="links">{titled.map(part => <a href={'#' + part.id}>{part.title}</a>)}
+        {next && <><hr /><a href={next.href}>{nextTitle}</a></>}
+      </div>
+    </dialog>
+    <dialog id="dictionary" aria-label="Словник">
+      <div class="dtop"><b></b><button type="button" aria-label="Закрити">×</button></div><p></p>
+    </dialog>
+  </div>
+  <dialog id="zoom" class="l-zoom" aria-label="Збільшене зображення">
+    <button type="button" aria-label="Закрити">×</button>
+    <button type="button" class="l-closer" aria-pressed="false">Збільшити</button>
+    <div tabindex="0" role="group" aria-label="Зображення"><img alt="" /></div>
+  </dialog>
+</TrailPostShell>
+<script>
+  import { initLesson } from './reader';
+  initLesson();
+</script>

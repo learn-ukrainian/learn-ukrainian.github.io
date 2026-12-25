@@ -24,6 +24,7 @@ from jsonschema import Draft202012Validator
 from lu_machinery.agent_runtime.adapters._output_schema import load_output_schema
 
 from scripts.audit import llm_reviewer, qg_schema
+from scripts.audit.llm_reviewer_dispatch import catalog_claude_reviewer
 from scripts.build import build_module_direct as direct
 from scripts.build import linear_pipeline as linear
 from tests.agent_runtime.agy_hook_helpers import register_agy_hooks
@@ -585,7 +586,8 @@ def test_direct_claude_production_phase_consumes_result(damage, tmp_path, monkey
         payload["verdict"] = "PASS"
 
     def runtime(agent, prompt, **kwargs):
-        assert agent == "claude" and kwargs["model"] == "claude-opus-5-5"
+        # The catalog's native Claude reviewer, whichever Claude model the release names (#14203).
+        assert agent == "claude" and kwargs["model"] == catalog_claude_reviewer()
         assert qg_schema.render_reviewer_output_contract("direct") in prompt
         adapter = adapter_for(agent, monkeypatch)
         plan = build_plan(adapter, tmp_path, kwargs["tool_config"])

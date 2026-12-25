@@ -91,8 +91,12 @@ CURRENT_SCHEMA = "atlas-current"
 SEARCH_ARTICLE_SCHEMA = "atlas-search-article-shard"
 SEARCH_ALIAS_SCHEMA = "atlas-search-alias-shard"
 
-DEFAULT_ENTRY_MAX = 1_048_576
-DEFAULT_ENTRY_TARGET_MIN = 524_288
+# A word page downloads one whole entry shard, two with an aspect partner, so the
+# cap keeps the page under 1.5 MB on a phone (#14387).
+DEFAULT_ENTRY_MAX = 262_144
+DEFAULT_ENTRY_TARGET_MIN = 131_072
+# What verification accepts: trees published before #14387 have shards up to 1 MiB.
+ENTRY_VERIFY_MAX = 1_048_576
 DEFAULT_SEARCH_MAX = 524_288
 DEFAULT_COMPRESSION = 9
 
@@ -1775,7 +1779,7 @@ def capacity_report(
     projections = []
     for target in targets:
         est_bytes = density * target
-        # Assume leaves stay near mid of 0.5–1.0 MiB band (~0.75 MiB).
+        # Assume leaves stay near the middle of the target band.
         est_leaves = max(1, math.ceil(est_bytes / ((DEFAULT_ENTRY_TARGET_MIN + DEFAULT_ENTRY_MAX) / 2)))
         projections.append(
             {
@@ -2364,7 +2368,7 @@ def verify_tree(out_dir: Path, base_path: str, *, manifest_path: Path | None = N
     entry_shards = manifest["entries"]["shards"]
     for shard_id, descriptor in entry_shards.items():
         scanned = check_descriptor(descriptor, family="entries", summarize=_entry_verify_row)
-        if descriptor["bytes"] > DEFAULT_ENTRY_MAX:
+        if descriptor["bytes"] > ENTRY_VERIFY_MAX:
             errors.append(f"entries {descriptor['id']}: gzip exceeds 1 MiB")
         if scanned is not None:
             commit_entry_rows(shard_id, scanned)

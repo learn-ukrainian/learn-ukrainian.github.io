@@ -187,7 +187,7 @@ All must be true:
 | **Acceptance criteria** | Stable IDs (`AC-01`, `AC-02`, …), each testable and mapped to denominator + Verify evidence + applicable DoD rows; semantic proof of the user outcome (green CI alone is not enough) |
 | **Deps** | Blockers named or “none”; no unknown human GO mid-flight |
 | **Terminal goal** | `merge` \| `deploy` \| `certify` \| `decision-only` \| `audit-only` |
-| **Size** | One user-visible outcome (split if multiple); one PR unless epic child |
+| **Size** | One user-visible outcome (split if multiple); PRs: rules core P6 |
 | **Accountable driver** | Named lane/seat that owns landing (when code) + DoD closeout |
 | **Stop policy** | Failure condition · owner · disposition · unblock/transfer rule (“none expected” is not a stop policy) |
 | **Residual policy** | Who owns leftovers if any; in-scope residual keeps the task unfinished unless authorized scope revision + transfer |
@@ -332,7 +332,7 @@ Waiting on review/CI is an actionable nonterminal state — **not** “blocked�
 
 - Leftovers named with owner + follow-up issue/PR, or explicit “none”
 - Do not copy prior-task leftovers into universal hygiene lists
-- One issue ↔ one user-visible outcome; one PR ↔ one outcome
+- One issue ↔ one user-visible outcome; PRs: rules core P6
 
 ---
 
