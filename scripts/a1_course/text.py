@@ -107,7 +107,7 @@ def unit_faults(page: Page, unit: int) -> list[Fault]:
             faults.append(Fault(page.lesson, "main text", f"{count} Ukrainian words, unit {unit} needs {low}–{high}"))
     for line in page.lines:
         uk, en = CYRILLIC.search(line.text), re.search("[A-Za-z]", line.text)
-        if 4 <= unit <= 6 and line.kind == "heading" and line.text != page.title and not (uk and en):
+        if 4 <= unit <= 6 and line.key == "lesson-heading" and not (uk and en):
             faults.append(Fault(page.lesson, line.place, "the heading needs Ukrainian and English"))
         if unit >= 7 and line.key == "instruction" and en and not uk:
             faults.append(Fault(page.lesson, line.place, "give familiar instructions in Ukrainian"))

@@ -121,3 +121,15 @@ def test_command_checks_unit_even_without_dictionary_receipts(
     assert check.main(["29", "--dist", str(tmp_path), "--data", str(tmp_path), "--receipt-dir", str(tmp_path)]) == 1
     output = capsys.readouterr().out
     assert "40–70" in output and "receipt" in output and "%" in output
+
+
+def test_english_directions_glossary_labels_and_credits_are_not_lesson_headings(tmp_path: Path) -> None:
+    body = (
+        f'<section id="main-text"><h2>Read / Ми</h2><p>{"ми " * 40}</p></section>'
+        '<section><h2>Practice / Ми</h2><h3>Exercise 1. Answer</h3><p class="task">Choose one.</p></section>'
+        '<section id="words"><h2>Words / Ми</h2><h3>Words to use</h3></section>'
+        "<footer><h2>Credits</h2></footer>"
+    )
+    assert not text.unit_faults(page_at(tmp_path, 29, body), 4)
+    bad = body.replace("Read / Ми", "Read")
+    assert len(text.unit_faults(page_at(tmp_path, 29, bad), 4)) == 1

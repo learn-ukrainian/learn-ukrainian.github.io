@@ -163,6 +163,13 @@ def read_page(path: Path, lesson: int) -> Page:
             ]
         elif tag.name in BLOCKS and (text := _own_text(tag)):
             key = "instruction" if "task" in (tag.get("class") or ()) else ""
+            if (
+                tag.name in HEADINGS[1:]
+                and not inside
+                and not tag.find_parent("footer")
+                and (tag.name == "h2" or not tag.find_parent(id="words"))
+            ):
+                key = "lesson-heading"
             page.lines.append(Line(text, place, "heading" if tag.name in HEADINGS else "text", inside, key))
             if in_passage and page.passage is not None and not inside and tag.name not in HEADINGS:
                 page.passage.append(text)

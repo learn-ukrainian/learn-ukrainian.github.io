@@ -97,12 +97,12 @@ seven teach letters or handwriting.
 Give the main passage the section ID `main-text`. The check counts Ukrainian words in its prose and
 dialogue lines, including one-letter words. Lesson 1 uses its original `hello` section. The five
 length bands come from the outline. The share of Ukrainian letters in the lesson prose is printed
-for guidance. Units 1–6 keep English directions, units 4–6 have bilingual headings and familiar
+for guidance. Units 1–6 keep English directions, units 4–6 have bilingual teaching headings and familiar
 instructions switch to Ukrainian from unit 7. The teacher judges the explanations against the unit.
 
 A `closed set` entry names the members by their `word` in `words.tsv`. A `TypeWords` dictation
 can cover both listening and writing. The check uses the dictionary readings of inflected answers.
-Run both automatic checks in step 5. The teacher receives the questions for the selected kinds,
+Run the course checker and the teacher’s automatic checks before the reading. The teacher receives the questions for the selected kinds,
 the unit sequence and the earlier grammar points.
 
 ## How a lesson is made
