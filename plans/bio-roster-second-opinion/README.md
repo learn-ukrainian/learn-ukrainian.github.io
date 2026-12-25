@@ -22,7 +22,7 @@ P1: central to the era, rich sources, strong story. P2: important, adequate sour
 | 12. Revolution of Dignity and Russia's war | 13 | 14 | 0 | 27 |
 | **All** | **183** | **222** | **5** | **410** |
 
-35 people are living; 3 of them are marked as serving, with their status to be confirmed before writing.
+35 people are living.
 
 ## How the re-check was done
 
