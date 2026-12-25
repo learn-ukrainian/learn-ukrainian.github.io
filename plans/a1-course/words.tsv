@@ -21,7 +21,7 @@ lesson	word	lemma	stressed	also	pos	english	status	first_met	returns	puls	grac_p
 3	де	де	де		adverb	where	use	read	4 9 25 40 81	A1	825.1		де#1		VTS	ULIF
 3	він	він	він		pronoun	he	use	read	4 9 16 19 22 44	A1	5437.8				SUM-20	one syllable
 3	вона	вона	вона́		pronoun	she	use	read	4 9 12 14 19 23 28	A1	2629.3				SUM-20	stress oracle
-3	звати	звати	зва́ти		verb impf	to call; Мене звати… = My name is…	use	ear	4 8 9 10 13 27	A1	28.6		звати#1		VTS	ULIF
+3	звати	звати	зва́ти		verb impf	to call; Мене звати… = My name is…; Як тебе звати? = What’s your name?	use	ear	4 8 9 10 13 27	A1	28.6		звати#1		VTS	ULIF
 3	ти	ти	ти		pronoun	you (one friend)	use	read	4 9 11 15 20 25	A1	1139.5		ти#1		SUM-20	ULIF
 3	один	один	оди́н	одна, одне	numeral	one	use	read	4 9 13 38	A1	1996.1		один#1		SUM-20	ULIF
 3	два	два	два	дві	numeral	two	use	read	6 9 13 38 84	A1	947.6		два#1		VTS	ULIF
