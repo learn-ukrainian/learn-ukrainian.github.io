@@ -72,8 +72,12 @@
 | – | “You can do the writing on another day. Nothing later in this lesson needs it.” | Handwriting takes about 14 minutes in the middle of the lesson. |
 | – | “In the drawings of two joined letters, the red ring only marks the place where they join. You don’t write it.” | The ring was explained nowhere and looked like a loop to write. |
 | Ь and ь by hand on the letter card | ь only | No word begins with ь, so it has no handwritten capital of its own to learn. |
-| “In Ukrainian, the stress can fall on any syllable.” | “One syllable stands out: it is stressed. Each word has its own place for the stress, so learn the stress together with the word.” | The old sentence could be read as a free choice. |
+| “In Ukrainian, the stress can fall on any syllable.” | “One syllable stands out: it is stressed. Each word has its own place for the stress, so you learn the stress together with the word.” | The old sentence could be read as a free choice. |
 | “metro”, Kyiv’s underground railway | “metro”, a city’s underground railway | Kyiv is not the only city with one. |
 | Як вас зва́ти? “is a polite way to ask someone’s name” | The same, and “**вас** is the polite “you”, so the question goes with До́брий день! and not with Приві́т!” | The learner has both greetings and one question. |
 | “Tap each phrase, then its meaning.” (exercise 14) | “Tap each phrase to hear it, then tap its meaning.” | Each phrase plays when it is tapped, and nothing said so. |
 | “Put the conversation in order.” (exercise 16) | “Tap the lines in the right order. You hear each line as you tap it.” | The same. In exercise 15 each choice has a play button. |
+| “**Е** in Olena and **И** in Iryna” | “**е** in Оле́на and **и** in Іри́на”, each with its recording | The names in Latin letters do not have these letters. |
+| “in each row” (exercise 2) | “in each set” | On a phone the seven letters take two lines. |
+
+A second teacher reading saw the repaired page. Not taken from it: “супермаркет is listed but never met” (exercise 10 shows it with sound and meaning, as its fifth word), and “from memory” in exercise 19 (hearing a question is no look back).
