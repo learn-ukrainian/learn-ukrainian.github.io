@@ -69,10 +69,13 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 
 - **The reader is a grown-up.** The text uses the normal term and explains it once in a plain sentence: a syllable is a
   *syllable*, with `склад` beside it, never a "beat". No nursery words, no pet names for letters, no cheering.
-- **Handwriting is taught before it is practised.** The block `guide` stands directly before a handwriting practice, after
-  one short paragraph. For each letter it shows where the pen starts, the order and direction of the strokes, the height
-  against the lines, the join with the next letter and one usual mistake beside the right form. Two or three joined words
-  follow. The practice and the teaching part link to each other (`guided: true`).
+- **Handwriting and italics are taught from Lesson 1, never optional.** Every A1 lesson that brings new letters teaches
+  their handwriting and shows them in italics, because printed italics have the shapes of handwriting (`т`, `и`, `п`, `д`,
+  `г`) and learners who never wrote by hand struggle to read them (Anna Ohoiko teaches handwriting from the start too).
+  The block `guide` stands directly before a handwriting practice, after one short paragraph. For each letter it shows
+  where the pen starts, the order and direction of the strokes, the height against the lines, the join with the next
+  letter and one usual mistake beside the right form. Two or three joined words follow. The practice and the teaching
+  part link to each other (`guided: true`).
 - **A letter is taught in the form of the Ukrainian school.** Compare it with a Ukrainian copybook, name the copybook in the
   plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
   the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
@@ -107,16 +110,66 @@ the unit sequence and the earlier grammar points.
 
 ## How a lesson is made
 
+The exact ordered workflow and its proof records live in [`plans/workflow/a1.json`](../workflow/a1.json). A step without
+its record stops the next one, and a step can only be removed with a link to the owner's decision.
+
 | Step | Who |
 | --- | --- |
-| 1. Write the text and build the page, hidden, with the exercise types the site already has | Claude Opus 5.6 |
-| 2. Run the check below and repair what it finds | the writer |
-| 3. Edit the English | Astra |
-| 4. Read the page as a teacher and check the Ukrainian | Gemini Neon, then Sol |
-| 5. Review the finished page once more, as described below | Gemini Neon, or another who did not make it |
-| 6. Read the page: lessons 1 to 4, the first lesson after each change in the share of Ukrainian (27, 56, 84 and 108, where units 4, 7, 10 and 13 start), and each lesson with a question for the operator | the operator |
-| 7. Freeze the lesson and publish it | after the operator's yes; the lessons not named in step 6 after the final review |
-| 8. Look at the public page once | Gemini Neon |
+| 1. Gather the sources for the unit in `sources/unit-NN.md`, using its two-digit number | course planner |
+| 2. Plan what the lesson teaches, what learners already know and what comes next | course planner |
+| 3. Write the text and exercises and build the hidden page using the site's exercise types | Claude Opus |
+| 4. Edit the English and tone, propose any Ukrainian changes and record the edits in the lesson's `edit-notes.md` | Astra |
+| 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
+| 6. Try Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice. Check the sound. A model given only a transcript cannot count as a listener. | sound worker |
+| 7. Read the finished page as a teacher in parts and as a whole, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
+| 8. Check the Ukrainian against the dictionaries | Sol |
+| 9. Repair each confirmed problem from both readings or record evidence for declining it in `plans/teacher-reads/` | page worker |
+| 10. Check each repair again until the problem is resolved | the reader who raised the point |
+| 11. Review the finished page as a learner on a phone and computer, try every exercise right and wrong, play every recording and give the independent review of record | a different Gemini Neon reviewer |
+| 12. Read lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question for the owner | the owner |
+| 13. Freeze and publish the lesson after the review of record and any required owner approval | publisher |
+| 14. Check the public page and record the result with `record-live` | Gemini Neon |
+
+For step 7, `scripts/review/teacher_read.py prepare --parts` includes every exercise item, tiled phone pictures,
+the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
+be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
+in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
+
+Before step 13, CI checks the teacher record, any required owner record and the sound receipt.
+The publisher checks open conditions with a fresh copy of the issue, PR and all pages of review threads.
+`gh pr view` omits threads. A missing list stops publication, and an empty list means there are no threads.
+Set `issue` and `pr` to their numbers and `out` to a private scratch directory outside the checkout.
+
+```bash
+set -e
+gh issue view "$issue" --json title,body > "$out/issue.json"
+gh pr view "$pr" --json title,body,reviews,comments > "$out/pr-fields.json"
+gh api graphql --paginate -F pr="$pr" -f query='
+  query($pr: Int!, $endCursor: String) {
+    repository(owner: "learn-ukrainian", name: "learn-ukrainian.github.io") {
+      pullRequest(number: $pr) {
+        reviewThreads(first: 100, after: $endCursor) {
+          nodes { isResolved path }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+    }
+  }' --jq '.data.repository.pullRequest.reviewThreads.nodes' > "$out/thread-pages.json"
+jq -e --slurpfile pages "$out/thread-pages.json" '
+  if ($pages | length) > 0 and all($pages[]; type == "array")
+  then . + {reviewThreads: ($pages | add)}
+  else error("Missing review thread data") end
+' "$out/pr-fields.json" > "$out/pr.json"
+.venv/bin/python -m scripts.review.teacher_read check-conditions \
+  --issue-json "$out/issue.json" --pr-json "$out/pr.json"
+```
+
+**Replacing even one word recording** makes step 6 and every later step outdated, even when the text
+fingerprint stays the same. Run `.venv/bin/python -m scripts.a1_course.check N --receipts` for lesson N.
+The new receipt records `sound_recorded_at` and renews only step 6. Repeat steps 7–14 in order, including
+step 12 when it applies. Record the new teacher reading time with `--recorded-at`. A lesson on the
+pre-check list must leave that list when its sound changes. The live check for a previous publication
+stays on file until the new page is public. Check the new page then and record the result with `record-live`.
 
 **The final review** comes after all repairs. The reviewer goes through the built page like a learner, at 390 and 1440 px:
 reads all of it, does every exercise once right and once wrong, plays every sound and looks at every picture. A reviewer
