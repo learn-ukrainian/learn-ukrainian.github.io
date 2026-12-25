@@ -56,7 +56,24 @@ SOUND_RUN_ID_RE = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
 EXPECTED_GITHUB_REPO = ("learn-ukrainian", "learn-ukrainian.github.io")
 DEFAULT_OWNER_GITHUB_LOGINS = frozenset({"krisztiankoos"})
 GITHUB_COMMENT_URL_RE = re.compile(
-    r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/(issues|pull)/(\d+)#(issuecomment|discussion_r)-(\d+)$"
+    r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/(issues|pull)/(\d+)#(?:(issuecomment)-|(discussion_r))(\d+)$"
+)
+AGENT_COMMENT_BODY_RE = re.compile(
+    r"(?:<!--\s*(?:cf-verdict|mq-keeper|issue-task-quality|ci-recovery-evidence)\b|"
+    r"###\s*Cross-family\s+review\b|"
+    r"\bposted\s+by\b|"
+    r"\bvia\s+(?:agy|claude|codex|opencode|cursor)\b|"
+    r"\b(?:agy|claude|codex|opencode|cursor)\s+harness\b|"
+    r"\b(?:reviewer|authored)\s+(?:model|by|family)\s*:|"
+    r"\b(?:merge-queue-keeper|mq-keeper)\b|"
+    r"\bci\s+infrastructure\s+failure\b)",
+    re.IGNORECASE,
+)
+OWNER_APPROVAL_CUE_RE = re.compile(r"\b(?:approved?|lgtm)\b", re.IGNORECASE)
+OWNER_APPROVAL_NEGATION_RE = re.compile(
+    r"\b(?:not|no|never|unapproved|disapproved|pending|cannot|can't|don't|do\s+not|"
+    r"yet\s+to\s+be|rejected|refused|changes\s+requested|blocked|withhold|without)\b",
+    re.IGNORECASE,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -290,7 +307,15 @@ VACUOUS_PROOFS = frozenset(
         "works for me",
     }
 )
-CONCRETE_REF_RE = re.compile(r"(?:https://\S+|#\d+|[0-9a-f]{7,40}\b|[A-Za-z0-9_/-]+\.[a-z]{1,4}:\d+)")
+CONCRETE_REF_RE = re.compile(
+    r"(?:https://\S+|#\d+|\b(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b|[A-Za-z0-9_/-]+\.[a-z]{1,4}:\d+)"
+)
+VACUOUS_PROOF_PHRASE_RE = re.compile(
+    r"^(?:no\s+changes?\s+needed(?:\s+here)?|works\s+as\s+intended(?:[\s,]+(?:fine|ok|okay))?|"
+    r"looks\s+(?:good|fine)\s+to\s+me|not\s+a\s+real\s+(?:issue|problem|bug)|"
+    r"(?:leave|keep)\s+as\s+is|seems\s+fine|all\s+good)$",
+    re.IGNORECASE,
+)
 EDIT_NOTES_ROLE_RE = re.compile(r"^\s*(?:[-*]\s*)?(writer|editor)\s*[:=]\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
 EDIT_NOTES_OWNER_Q_RE = re.compile(
     r"\b(?:open\s+questions?|questions?\s+for\s+(?:the\s+)?owner|ask\s+(?:the\s+)?owner|needs?\s+owner)\b",
@@ -302,6 +327,7 @@ EDIT_NOTES_NO_Q_RE = re.compile(
     re.IGNORECASE,
 )
 LESSON_HEADER_RE = re.compile(r"^\s*#\s+Lesson\s+(\d+)\b", re.IGNORECASE | re.MULTILINE)
+LESSON_HEADER_LINE_RE = re.compile(r"^\s*#\s+Lesson\s+\d+[^\n]*$", re.IGNORECASE | re.MULTILINE)
 OWNER_DECISION_LINK_RE = GITHUB_COMMENT_URL_RE
 
 UNCHECKED_BOX_RE = re.compile(r"^\s*[-*]\s*\[\s\]\s*(.+)$", re.MULTILINE)
@@ -310,6 +336,16 @@ OPEN_REVIEW_CAVEAT_RE = re.compile(
     r"\bno\s+human\s+having\s+listened\b|\bdocumented\s+limitations?\b|\bnot\s+yet\s+listened\b)",
     re.IGNORECASE,
 )
+NEGATED_OPEN_CAVEAT_RE = re.compile(
+    r"(?:\b(?:zero|0|no|none|without)\s+(?:remaining\s+)?(?:open\s+items?|open\s+points?|documented\s+limitations?)\b|"
+    r"\b(?:no|none)\s+remaining\s+open\b|"
+    r"\b(?:nothing|none)\s+(?:is\s+)?(?:still\s+open|remains?\s+(?:open|unverified))\b|"
+    r"\bno\s+longer\s+(?:open|unverified)\b)",
+    re.IGNORECASE,
+)
+CF_VERDICT_MARKER_RE = re.compile(r"<!--\s*cf-verdict\b([^>]*)-->", re.IGNORECASE)
+CF_VERDICT_HEAD_RE = re.compile(r"^\s*head\s*:\s*([0-9a-f]{7,40})\b", re.IGNORECASE | re.MULTILINE)
+CF_VERDICT_LINE_RE = re.compile(r"^\s*VERDICT\s*:\s*([A-Z_]+)\b", re.MULTILINE)
 
 
 @dataclass(frozen=True)
@@ -1515,6 +1551,23 @@ def check_a1_lesson_html(
 # ---------------------------------------------------------------- Open conditions / review points (Point 3)
 
 
+def _parse_cf_verdict_comment(body: str) -> tuple[str | None, str] | None:
+    """Parse a recorded cross-family review verdict comment into ``(sha, verdict)``."""
+    marker = CF_VERDICT_MARKER_RE.search(body)
+    if marker:
+        attrs = marker.group(1)
+        sha_m = re.search(r"\bsha=([0-9a-f]{7,40})\b", attrs, re.IGNORECASE)
+        verdict_m = re.search(r"\bverdict=([A-Z_]+)\b", attrs, re.IGNORECASE)
+        if verdict_m:
+            return (sha_m.group(1).lower() if sha_m else None, verdict_m.group(1).upper())
+    if "### Cross-family review" in body:
+        verdict_m = CF_VERDICT_LINE_RE.search(body)
+        if verdict_m:
+            head_m = CF_VERDICT_HEAD_RE.search(body)
+            return (head_m.group(1).lower() if head_m else None, verdict_m.group(1).upper())
+    return None
+
+
 def check_open_conditions(
     *,
     issue_data: dict[str, Any] | None = None,
@@ -1551,28 +1604,60 @@ def check_open_conditions(
             faults.append(f"{label}: PR reviewThreads must be a list from GitHub GraphQL")
         raw_reviews = pr_data.get("reviews")
         if isinstance(raw_reviews, list):
-            for review in raw_reviews:
-                if isinstance(review, dict) and review.get("state") == "CHANGES_REQUESTED":
-                    author = (review.get("author") or {}).get("login") or "reviewer"
+            latest_by_author: dict[str, str] = {}
+            for idx, review in enumerate(raw_reviews):
+                if not isinstance(review, dict):
+                    continue
+                state = review.get("state")
+                if isinstance(state, str) and state in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+                    author = (review.get("author") or {}).get("login") or f"reviewer-{idx}"
+                    latest_by_author[str(author)] = state
+            for author, state in latest_by_author.items():
+                if state == "CHANGES_REQUESTED":
                     faults.append(f"{label}: review by {author} requests changes")
         elif raw_reviews is not None:
             faults.append(f"{label}: PR reviews must be a list")
         raw_comments = pr_data.get("comments")
+        cf_verdicts: list[tuple[str | None, str]] = []
         if isinstance(raw_comments, list):
             for comment in raw_comments:
                 if not isinstance(comment, dict):
                     continue
                 cbody = str(comment.get("body") or "")
-                # Ignore advisory bot DoR comments.
-                if "<!-- issue-task-quality:v1 -->" in cbody or "<!-- mq-keeper" in cbody:
+                # Ignore advisory/infrastructure bot comments.
+                if (
+                    "<!-- issue-task-quality:v1 -->" in cbody
+                    or "<!-- mq-keeper" in cbody
+                    or "<!-- ci-recovery-evidence" in cbody
+                ):
+                    continue
+                parsed_verdict = _parse_cf_verdict_comment(cbody)
+                if parsed_verdict is not None:
+                    cf_verdicts.append(parsed_verdict)
                     continue
                 for line in cbody.splitlines():
-                    if OPEN_REVIEW_CAVEAT_RE.search(line):
+                    if OPEN_REVIEW_CAVEAT_RE.search(line) and not NEGATED_OPEN_CAVEAT_RE.search(line):
                         snippet = _clean_space(line)[:160]
                         faults.append(f"{label}: open review point in PR comment: {snippet}")
                         break
         elif raw_comments is not None:
             faults.append(f"{label}: PR comments must be a list")
+        if cf_verdicts:
+            head_oid = str(pr_data.get("headRefOid") or "").strip().lower()
+            if head_oid:
+                matching = [
+                    (sha, verdict)
+                    for sha, verdict in cf_verdicts
+                    if sha and (head_oid.startswith(sha) or sha.startswith(head_oid))
+                ]
+                if matching and matching[-1][1] != "APPROVED":
+                    faults.append(
+                        f"{label}: latest cross-family review verdict for current head is {matching[-1][1]}"
+                    )
+            elif cf_verdicts[-1][1] != "APPROVED":
+                faults.append(
+                    f"{label}: latest cross-family review verdict is {cf_verdicts[-1][1]}"
+                )
 
     if a1_receipt is not None:
         faults.extend(validate_a1_sound_section(a1_receipt, label=label, require_new_format=False))
@@ -2006,13 +2091,16 @@ def _allowed_github_logins_from_workflow(wf_data: dict[str, Any] | None) -> froz
 
 
 def _parse_github_comment_url(raw: Any) -> tuple[str, str, str, str, str, str] | None:
-    """Parse one full repository GitHub comment URL (issues/pull #issuecomment-N or #discussion_r-N)."""
+    """Parse one full repository GitHub comment URL (issues/pull #issuecomment-N or pull #discussion_rN)."""
     if not isinstance(raw, str):
         return None
     match = GITHUB_COMMENT_URL_RE.fullmatch(raw.strip())
     if not match:
         return None
-    owner, repo, kind, number, frag_kind, comment_id = match.groups()
+    owner, repo, kind, number, ic_kind, dr_kind, comment_id = match.groups()
+    frag_kind = ic_kind or dr_kind
+    if kind == "issues" and frag_kind == "discussion_r":
+        return None
     if (owner.lower(), repo.lower()) != EXPECTED_GITHUB_REPO:
         return None
     return owner, repo, kind, number, frag_kind, comment_id
@@ -2054,7 +2142,23 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
         "body": str(payload.get("body") or ""),
         "html_url": str(payload.get("html_url") or url),
         "created_at": str(payload.get("created_at") or ""),
+        "performed_via_github_app": bool(payload.get("performed_via_github_app")),
     }
+
+
+def _line_is_explicit_owner_approval(
+    line: str, required_exact: list[str], required_ci: list[str]
+) -> bool:
+    """Return True iff one single line is a non-negated approval containing every required token."""
+    cleaned = _clean_space(line)
+    if not cleaned:
+        return False
+    if not OWNER_APPROVAL_CUE_RE.search(cleaned) or OWNER_APPROVAL_NEGATION_RE.search(cleaned):
+        return False
+    if any(tok and tok not in cleaned for tok in required_exact):
+        return False
+    low = cleaned.lower()
+    return not any(tok and tok.lower() not in low for tok in required_ci)
 
 
 def _verify_github_comment_proof(
@@ -2066,7 +2170,13 @@ def _verify_github_comment_proof(
     label: str,
     comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
 ) -> list[str]:
-    """Open a GitHub comment URL and confirm its author and required tokens."""
+    """Open a GitHub comment URL and confirm its owner author, non-agent body, and explicit approval line.
+
+    Limitation: while automated workers share the owner's GitHub login, this gate rejects
+    GitHub App comments, agent-attributed comment bodies, and comments lacking an explicit
+    non-negated owner approval line containing all required tokens; cryptographic login
+    separation requires workers to post from a separate non-owner account.
+    """
     fetcher = comment_fetcher if comment_fetcher is not None else fetch_github_comment
     try:
         comment = fetcher(url)
@@ -2082,6 +2192,12 @@ def _verify_github_comment_proof(
             f"{label}: GitHub comment author {author!r} is not an allowlisted owner "
             f"({', '.join(sorted(allowed_logins))})"
         )
+    if comment.get("performed_via_github_app"):
+        faults.append(f"{label}: GitHub comment was posted via a GitHub App, not directly by the owner")
+    if AGENT_COMMENT_BODY_RE.search(body):
+        faults.append(
+            f"{label}: GitHub comment body carries agent/automation attribution and cannot satisfy owner approval"
+        )
     for token in required_exact:
         if token and token not in body:
             faults.append(
@@ -2093,6 +2209,15 @@ def _verify_github_comment_proof(
             faults.append(
                 f"{label}: linked GitHub comment does not mention {token!r}"
             )
+    if not any(
+        _line_is_explicit_owner_approval(line, required_exact, required_ci)
+        for line in body.splitlines()
+    ):
+        needed = ", ".join(t for t in [*required_exact, *required_ci] if t)
+        faults.append(
+            f"{label}: linked GitHub comment lacks an explicit non-negated owner approval line"
+            + (f" naming {needed}" if needed else "")
+        )
     return faults
 
 
@@ -2102,7 +2227,7 @@ def _validate_concrete_proof(proof: Any) -> str | None:
         return "missing non-empty proof"
     cleaned = _clean_space(proof)
     norm = re.sub(r"[.!?,;:]+$", "", cleaned.lower()).strip()
-    if norm in VACUOUS_PROOFS:
+    if norm in VACUOUS_PROOFS or VACUOUS_PROOF_PHRASE_RE.fullmatch(norm):
         return f"vacuous placeholder proof {cleaned!r} is refused"
     if CONCRETE_REF_RE.search(cleaned):
         return None
@@ -2282,7 +2407,7 @@ def check_workflows(
             if _parse_github_comment_url(owner_dec) is None:
                 faults.append(
                     f"{rel}: new workflow file requires 'owner_decision' as a full GitHub comment URL "
-                    "(https://github.com/learn-ukrainian/learn-ukrainian.github.io/(issues|pull)/N#issuecomment-ID)"
+                    "(https://github.com/learn-ukrainian/learn-ukrainian.github.io/(issues|pull)/N#issuecomment-ID or /pull/N#discussion_rID)"
                 )
             elif verify_comments:
                 assert isinstance(owner_dec, str)
@@ -3169,7 +3294,7 @@ def validate_owner_read_data(
     if _parse_github_comment_url(source) is None:
         faults.append(
             f"{page}: owner_read 'source' must be one full GitHub comment URL "
-            "(https://github.com/learn-ukrainian/learn-ukrainian.github.io/(issues|pull)/N#issuecomment-ID)"
+            "(https://github.com/learn-ukrainian/learn-ukrainian.github.io/(issues|pull)/N#issuecomment-ID or /pull/N#discussion_rID)"
         )
     if "note" in data and not isinstance(data["note"], str):
         faults.append(f"{page}: owner_read 'note' must be a string")
@@ -3781,15 +3906,18 @@ def check_all(
                         faults.append(
                             f"{page}: {proof_name} header names Lesson {hdr_match.group(1)}, not Lesson {lesson_num}"
                         )
-                    pdigest = sha256_bytes(_clean_space(ptext).encode("utf-8"))
+                    stripped_body = _clean_space(LESSON_HEADER_LINE_RE.sub("", ptext))
+                    pdigest = sha256_bytes((stripped_body or _clean_space(ptext)).encode("utf-8"))
                     if all_lessons_dir.is_dir():
                         for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
                             if other.parent == lesson_dir or not other.is_file():
                                 continue
                             try:
-                                odigest = sha256_bytes(_clean_space(other.read_text(encoding="utf-8")).encode("utf-8"))
+                                otext = other.read_text(encoding="utf-8")
                             except OSError:
                                 continue
+                            ostripped = _clean_space(LESSON_HEADER_LINE_RE.sub("", otext))
+                            odigest = sha256_bytes((ostripped or _clean_space(otext)).encode("utf-8"))
                             if odigest == pdigest:
                                 faults.append(
                                     f"{page}: {proof_name} is an exact copy of {other.relative_to(root).as_posix()}"

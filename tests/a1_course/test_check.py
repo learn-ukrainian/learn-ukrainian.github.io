@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import html
 import json
 from collections.abc import Callable
@@ -558,8 +559,11 @@ def test_known_bad_recording_hash_refused_in_other_lessons(tmp_path: Path) -> No
     assert any("known bad recording" in f.reason for f in faults), faults
 
 
-def test_case_3a_receipts_writes_sound_check_run_and_hand_typed_receipt_refused(tmp_path: Path) -> None:
+def test_case_3a_receipts_writes_sound_check_run_and_hand_typed_receipt_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Defect class (case 3a): a hand-typed receipt.json without --receipts sound_check_run provenance passes a1_course.check."""
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
     folder = tmp_path / "lesson-04"
     folder.mkdir()
     page = tmp_path / "dist/a1/lesson-04/index.html"
@@ -623,3 +627,150 @@ def test_case_3a_receipts_writes_sound_check_run_and_hand_typed_receipt_refused(
     assert run_meta["host"] == "main-server"
     assert run_meta["sound_sha256"].startswith("sha256-b64:")
     assert "Yehor/w2v-xls-r-uk" in run_meta["models"]
+
+
+def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves_valid_unchanged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class (PR C F3 & F7): --receipts stamps hand-typed sound without calling hear_all, stamps on non-main host, or churns run_id on unchanged valid receipts."""
+    from scripts.a1_course import sound as sound_mod
+    from scripts.a1_course import vowels as vowels_mod
+
+    folder = tmp_path / "lesson-04"
+    folder.mkdir()
+    (folder / "lesson.ts").write_text(
+        'export const recordings = { ok: { source: "https://ukrainianlessons.com/a", voice: "anna", uk: "кіт" } };',
+        encoding="utf-8",
+    )
+    page = tmp_path / "dist/a1/lesson-04/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(
+        lesson(PARTS, letters=ALL_LETTERS, number="Lesson 4").replace(
+            "</main>",
+            '<p>Anna Ohoiko</p><button data-say="/audio/a1/lesson-04/ok.mp3">кіт</button></main>',
+        ),
+        encoding="utf-8",
+    )
+    audio = tmp_path / "dist/audio/a1/lesson-04/ok.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"ok-audio-bytes")
+    audio_sha = hashlib.sha256(audio.read_bytes()).hexdigest()
+    receipt = folder / "receipt.json"
+    hand_sound = {
+        "/audio/a1/lesson-04/ok.mp3": {
+            "text": "кіт",
+            "sha256": audio_sha,
+            "seconds": 0.6,
+            "wait": 0.05,
+            "loudness": -18.0,
+            "edge": -50.0,
+            "word": "кіт",
+            "said": "кіт",
+            "instead": "",
+            "by": -3.0,
+            "away": 0.1,
+            "vowels": [],
+            "stress": [],
+        }
+    }
+    row4 = {**ROW, "lesson": 4}
+    course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+
+    # F3 part 1: hand-typed receipt (no sound_check_run) MUST trigger measure + hear_all rather than reusing invented entries.
+    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": hand_sound}), encoding="utf-8")
+    hear_calls: list[list[tuple[Path, str]]] = []
+
+    def _fake_hear_all(items):
+        batch = list(items)
+        hear_calls.append(batch)
+        return [
+            {"said": "кіт", "instead": "", "by": -3.0, "away": 0.1, "vowels": [], "stress": []}
+            for _ in batch
+        ]
+
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    with (
+        patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
+        patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_reheard = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-reheard-1234",
+        )
+    assert hear_calls and len(hear_calls[0]) == 1, "expected vowels.hear_all to run on hand-typed receipt"
+    assert faults_reheard == [], faults_reheard
+    first_written = json.loads(receipt.read_text(encoding="utf-8"))
+    assert first_written["sound_check_run"]["run_id"] == "run-reheard-1234"
+
+    # F7: rerunning --receipts when sound is unchanged and already has valid sound_check_run preserves run_id & skips hear_all.
+    hear_calls.clear()
+    with (
+        patch.object(sound_mod, "measure", side_effect=AssertionError("should not re-measure unchanged valid receipt")),
+        patch.object(vowels_mod, "hear_all", side_effect=AssertionError("should not re-hear unchanged valid receipt")),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_rerun = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="another-reviewer", run_id="run-different-9999",
+        )
+    assert faults_rerun == [], faults_rerun
+    second_written = json.loads(receipt.read_text(encoding="utf-8"))
+    assert second_written["sound_check_run"] == first_written["sound_check_run"]
+
+    # F3 part 2: running --receipts on an unconfigured/non-main host must refuse to stamp main-server provenance.
+    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": hand_sound}), encoding="utf-8")
+    monkeypatch.delenv("LEARN_UKRAINIAN_SERVER_ROLE", raising=False)
+    monkeypatch.delenv("LEARN_UKRAINIAN_MAIN_SERVER_HOST", raising=False)
+    with (
+        patch.object(sound_mod, "measure", return_value={"seconds": 0.6, "wait": 0.05, "loudness": -18.0, "edge": -50.0}),
+        patch.object(vowels_mod, "hear_all", side_effect=_fake_hear_all),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_non_main = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="laptop-user", run_id="run-laptop-1234",
+        )
+    assert any("main-server" in f.reason or "sound_check_run" in f.reason for f in faults_non_main), faults_non_main
+    non_main_written = json.loads(receipt.read_text(encoding="utf-8"))
+    assert "sound_check_run" not in non_main_written or non_main_written["sound_check_run"].get("host") != "main-server"
+
+    # F3 part 3: non-audio file (seconds=0.0, no model output) must NOT be stamped with sound_check_run.
+    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": hand_sound}), encoding="utf-8")
+    monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
+    with (
+        patch.object(sound_mod, "measure", return_value={"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0}),
+        patch.object(vowels_mod, "hear_all", side_effect=AssertionError("empty audio has no spoken items")),
+        patch.object(check, "sources", return_value={"ok": {"source": "https://ukrainianlessons.com/a", "voice": "anna", "uk": "кіт"}}),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_nonaudio = check.check_lesson(
+            4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path,
+            write=True, runner="final-reviewer-sol", run_id="run-nonaudio-1234",
+        )
+    assert any("sound_check_run" in f.reason for f in faults_nonaudio), faults_nonaudio
+    nonaudio_written = json.loads(receipt.read_text(encoding="utf-8"))
+    assert "sound_check_run" not in nonaudio_written

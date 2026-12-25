@@ -530,16 +530,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          changed="$(git diff --name-only "${BASE_SHA:-origin/main}...HEAD" -- \
+          tmp_dir="$(mktemp -d "$RUNNER_TEMP/teacher-cond.XXXXXX")"
+          trap 'rm -rf -- "$tmp_dir"' EXIT
+          git diff --no-renames --name-only "${BASE_SHA:-origin/main}...HEAD" -- \
             plans/teacher-reads/ plans/workflow/ site/src/data/a1/lessons/ site/src/data/bio/entries/ site/src/data/history/lessons/ \
-            | grep -v '^plans/teacher-reads/before-check\.json$' || true)"
-          if [ -z "$changed" ]; then
+            > "$tmp_dir/changed-raw.txt"
+          set +e
+          grep -v '^plans/teacher-reads/before-check\.json$' "$tmp_dir/changed-raw.txt" > "$tmp_dir/changed.txt"
+          grep_rc=$?
+          set -e
+          if [ "$grep_rc" -gt 1 ]; then
+            exit "$grep_rc"
+          fi
+          if [ ! -s "$tmp_dir/changed.txt" ]; then
             echo "No curriculum page, workflow, or teacher-read record changed; skipping PR open-condition gate."
             exit 0
           fi
-          tmp_dir="$(mktemp -d "$RUNNER_TEMP/teacher-cond.XXXXXX")"
-          trap 'rm -rf -- "$tmp_dir"' EXIT
-          gh pr view "$PR_NUMBER" --repo "$REPO" --json title,body,reviews,comments > "$tmp_dir/pr-fields.json"
+          gh pr view "$PR_NUMBER" --repo "$REPO" --json title,body,headRefOid,reviews,comments > "$tmp_dir/pr-fields.json"
           owner="${REPO%%/*}"
           repo_name="${REPO#*/}"
           cat <<'EOF' > "$tmp_dir/threads.graphql"

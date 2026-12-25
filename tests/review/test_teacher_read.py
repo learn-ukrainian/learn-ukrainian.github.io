@@ -2474,10 +2474,22 @@ def test_case_5d_workflow_owner_decision_requires_full_comment_url_and_verified_
         verify_comments=True,
         comment_fetcher=lambda _url: {
             "author": "krisztiankoos",
-            "body": "Decision for plans/workflow/a1.json: adjust owner_read applies_to.",
+            "body": "Approved for plans/workflow/a1.json: adjust owner_read applies_to.",
         },
     )
     assert faults_ok == []
+
+    # Agent-attributed comment mentioning a1.json and owner_read under owner login is refused.
+    faults_agent_wf = tr.check_workflows(
+        root=tmp_path,
+        base_ref="main",
+        verify_comments=True,
+        comment_fetcher=lambda _url: {
+            "author": "krisztiankoos",
+            "body": "Gemini Neon (High) via AGY / CI infrastructure failure touching plans/workflow/a1.json owner_read.",
+        },
+    )
+    assert any("agent" in f.lower() for f in faults_agent_wf), faults_agent_wf
 
 
 def test_case_3a_hand_typed_sound_receipt_without_verified_run_refused(tmp_path: Path) -> None:
@@ -2695,3 +2707,249 @@ def test_pr_b_p3_native_audio_element_and_hist_labels(tmp_path: Path) -> None:
     page_txt = tr._render_readable_page_txt(hp, page="hist/trypillia", dist=dist)
     assert "Давня доба" in page_txt
     assert "Глечик" in page_txt
+
+
+def test_round1_f1_owner_comment_refuses_agent_attributed_body_and_github_app(tmp_path: Path) -> None:
+    """Defect class (PR C F1): agent-attributed comment or GitHub App comment under shared owner login passes as owner approval."""
+    fp = "sha256-v2-b64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    # Agent-attributed comment posted under the shared owner GitHub login must be refused.
+    faults_agent_body = tr._verify_github_comment_proof(
+        VALID_OWNER_COMMENT_URL,
+        required_exact=["a1/lesson-04", fp],
+        required_ci=[],
+        allowed_logins=frozenset({"krisztiankoos"}),
+        label="a1/lesson-04: owner_read",
+        comment_fetcher=lambda _url: {
+            "author": "krisztiankoos",
+            "body": f"Posted by Gemini 4 Neon (AGY harness). Approved: a1/lesson-04 {fp}",
+            "performed_via_github_app": False,
+        },
+    )
+    assert any("agent" in f.lower() for f in faults_agent_body), faults_agent_body
+
+    # Negative wording ("Not approved yet") under owner login must be refused.
+    faults_negated = tr._verify_github_comment_proof(
+        VALID_OWNER_COMMENT_URL,
+        required_exact=["a1/lesson-04", fp],
+        required_ci=[],
+        allowed_logins=frozenset({"krisztiankoos"}),
+        label="a1/lesson-04: owner_read",
+        comment_fetcher=lambda _url: {
+            "author": "krisztiankoos",
+            "body": f"Not approved yet: a1/lesson-04 {fp}",
+            "performed_via_github_app": False,
+        },
+    )
+    assert any("approval" in f.lower() for f in faults_negated), faults_negated
+
+    # Comment performed via a GitHub App must be refused.
+    faults_app = tr._verify_github_comment_proof(
+        VALID_OWNER_COMMENT_URL,
+        required_exact=["a1/lesson-04", fp],
+        required_ci=[],
+        allowed_logins=frozenset({"krisztiankoos"}),
+        label="a1/lesson-04: owner_read",
+        comment_fetcher=lambda _url: {
+            "author": "krisztiankoos",
+            "body": f"Approved: a1/lesson-04 {fp}",
+            "performed_via_github_app": True,
+        },
+    )
+    assert any("github app" in f.lower() for f in faults_app), faults_app
+
+    # Genuine human owner approval line containing page and fingerprint passes.
+    faults_ok = tr._verify_github_comment_proof(
+        VALID_OWNER_COMMENT_URL,
+        required_exact=["a1/lesson-04", fp],
+        required_ci=[],
+        allowed_logins=frozenset({"krisztiankoos"}),
+        label="a1/lesson-04: owner_read",
+        comment_fetcher=lambda _url: {
+            "author": "krisztiankoos",
+            "body": f"Approved: a1/lesson-04 {fp}",
+            "performed_via_github_app": False,
+        },
+    )
+    assert faults_ok == []
+
+
+def test_round1_f2_check_open_conditions_handles_cf_verdict_history_and_negations() -> None:
+    """Defect class (PR C F2): recorded cf-verdict history or negated 'zero open items' permanently blocks approved curriculum PRs."""
+    # PR 14515 shape: APPROVED cf-verdict mentioning "zero open items".
+    pr_14515 = {
+        "title": "Curriculum fix",
+        "body": "Done",
+        "headRefOid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reviewThreads": [],
+        "reviews": [],
+        "comments": [
+            {
+                "body": (
+                    "### Cross-family review\n"
+                    "head: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+                    "VERDICT: APPROVED\n"
+                    "Verified matching source-check records with zero open items.\n"
+                    "<!-- cf-verdict v1 sha=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa verdict=APPROVED -->"
+                )
+            }
+        ],
+    }
+    assert tr.check_open_conditions(pr_data=pr_14515, label="#14515") == []
+
+    # PR 14446 shape: APPROVED cf-verdict carrying a pre-existing P3 note.
+    pr_14446 = {
+        "title": "Curriculum fix",
+        "body": "Done",
+        "headRefOid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "reviewThreads": [],
+        "reviews": [],
+        "comments": [
+            {
+                "body": (
+                    "### Cross-family review\n"
+                    "head: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n"
+                    "VERDICT: APPROVED\n"
+                    "F3 remains open as a pre-existing P3 note owned by claude-cto.\n"
+                    "<!-- cf-verdict v1 sha=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb verdict=APPROVED -->"
+                )
+            }
+        ],
+    }
+    assert tr.check_open_conditions(pr_data=pr_14446, label="#14446") == []
+
+    # PR 14432 / 14576 shape: round-1 CHANGES_REQUESTED on old head superseded by APPROVED on current head.
+    pr_14432 = {
+        "title": "Multi-round curriculum PR",
+        "body": "Done",
+        "headRefOid": "cccccccccccccccccccccccccccccccccccccccc",
+        "reviewThreads": [],
+        "reviews": [],
+        "comments": [
+            {
+                "body": (
+                    "### Cross-family review\n"
+                    "head: 1111111111111111111111111111111111111111\n"
+                    "VERDICT: CHANGES_REQUESTED\n"
+                    "F1 still open on old head.\n"
+                    "<!-- cf-verdict v1 sha=1111111111111111111111111111111111111111 verdict=CHANGES_REQUESTED -->"
+                )
+            },
+            {
+                "body": (
+                    "### Cross-family review\n"
+                    "head: cccccccccccccccccccccccccccccccccccccccc\n"
+                    "VERDICT: APPROVED\n"
+                    "<!-- cf-verdict v1 sha=cccccccccccccccccccccccccccccccccccccccc verdict=APPROVED -->"
+                )
+            },
+        ],
+    }
+    assert tr.check_open_conditions(pr_data=pr_14432, label="#14432") == []
+
+    # Non-verdict comment with negated phrase "no remaining open items" passes, while real open caveat still fails.
+    pr_negated = {
+        "title": "Clean",
+        "body": "Done",
+        "headRefOid": "dddddddddddddddddddddddddddddddddddddddd",
+        "reviewThreads": [],
+        "reviews": [],
+        "comments": [{"body": "Checked everything: zero open items and no remaining open points."}],
+    }
+    assert tr.check_open_conditions(pr_data=pr_negated, label="#neg") == []
+
+    # Active CHANGES_REQUESTED on the CURRENT head still fails.
+    pr_active_cr = {
+        "title": "Blocked",
+        "body": "Done",
+        "headRefOid": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "reviewThreads": [],
+        "reviews": [],
+        "comments": [
+            {
+                "body": (
+                    "### Cross-family review\n"
+                    "head: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n"
+                    "VERDICT: CHANGES_REQUESTED\n"
+                    "<!-- cf-verdict v1 sha=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee verdict=CHANGES_REQUESTED -->"
+                )
+            }
+        ],
+    }
+    faults_cr = tr.check_open_conditions(pr_data=pr_active_cr, label="#cr")
+    assert any("CHANGES_REQUESTED" in f for f in faults_cr), faults_cr
+
+
+def test_round1_f5_inline_discussion_r_comment_url_accepted_without_hyphen() -> None:
+    """Defect class (PR C F5): real GitHub inline review comment URLs (#discussion_r<ID> without hyphen) are refused."""
+    real_url = "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14603#discussion_r2345678901"
+    bad_hyphen_url = "https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14603#discussion_r-2345678901"
+    parsed = tr._parse_github_comment_url(real_url)
+    assert parsed == (
+        "learn-ukrainian",
+        "learn-ukrainian.github.io",
+        "pull",
+        "14603",
+        "discussion_r",
+        "2345678901",
+    )
+    assert tr._parse_github_comment_url(bad_hyphen_url) is None
+
+    class _FakeInlineResp:
+        def __enter__(self) -> _FakeInlineResp:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return json.dumps(
+                {
+                    "pull_request_url": "https://api.github.com/repos/learn-ukrainian/learn-ukrainian.github.io/pulls/14603",
+                    "user": {"login": "krisztiankoos"},
+                    "body": "Approved: a1/lesson-04 sha256-v2-b64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "performed_via_github_app": None,
+                }
+            ).encode("utf-8")
+
+    with patch.object(tr.urllib.request, "urlopen", return_value=_FakeInlineResp()) as mock_open:
+        got = tr.fetch_github_comment(real_url)
+    req_url = mock_open.call_args.args[0].full_url
+    assert req_url.endswith("/pulls/comments/2345678901")
+    assert got["author"] == "krisztiankoos"
+    assert got["performed_via_github_app"] is False
+
+
+def test_round1_f8_placeholder_proofs_and_header_edited_copies_refused(tmp_path: Path) -> None:
+    """Defect class (PR C F8): placeholder phrases/hex-looking English words ('defaced') and header-tweaked copied notes pass."""
+    for bad in ("no change needed here", "works as intended, fine", "defaced"):
+        assert tr._validate_concrete_proof(bad) is not None, f"expected refusal for {bad!r}"
+    # Real commit hash containing at least one digit still passes.
+    assert tr._validate_concrete_proof("0f24db7b1bd3") is None
+
+    # Copied plan.md with only '# Lesson 1' edited to '# Lesson 5' must still be caught as a copy.
+    dist = _real_a1_lesson(tmp_path, number=5)
+    times = _full_a1_step_timestamps(hour=1)
+    _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
+    l1_dir = tmp_path / "plans/a1-course/lessons/lesson-01"
+    l1_dir.mkdir(parents=True, exist_ok=True)
+    body = "Shared copied body text across lessons.\nGoal: letters.\n"
+    (l1_dir / "plan.md").write_text(f"# Lesson 1 plan\n{body}", encoding="utf-8")
+    (tmp_path / "plans/a1-course/lessons/lesson-05/plan.md").write_text(f"# Lesson 5 plan\n{body}", encoding="utf-8")
+    tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        writer="claude-opus-5-6",
+        editor="gpt-6.3-astra",
+        reviewer="gpt-6.2-sol",
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("plan.md" in f and "copy" in f for f in faults), faults
