@@ -73,11 +73,12 @@
 | Ь and ь by hand on the letter card | ь only | No word begins with ь, so it has no handwritten capital of its own to learn. |
 | “In Ukrainian, the stress can fall on any syllable.” | “One syllable stands out: it is stressed. Different words have it in different places, so you learn the stress together with the word.” | The old sentence could be read as a free choice. |
 | “metro”, Kyiv’s underground railway | “metro”, a city railway that is often underground | Kyiv is not the only city with one, and a metro also runs above ground. |
-| Як вас зва́ти? “is a polite way to ask someone’s name” | The same, and “**вас** is the polite “you”, as polite as the greeting До́брий день! For friends and children there is another “you”, which comes later in the course.” | The learner has both greetings and one question. The question can also follow Приві́т!, so the text does not forbid it. |
+| Як вас зва́ти? “is a polite way to ask someone’s name” | The same, and “Here **вас** is the polite “you” to one person, as polite as the greeting До́брий день! The same word is used to several people. To one friend or one child you usually say another “you”, which comes later in the course.” | The learner has both greetings and one question. The question can also follow Приві́т!, so the text does not forbid it. |
 | “Tap each phrase, then its meaning.” (exercise 14) | “Tap each phrase to hear it, then tap its meaning.” | Each phrase plays when it is tapped, and nothing said so. |
 | “Put the conversation in order.” (exercise 16) | “Tap the lines in the right order. You hear each line as you tap it.” | The same. In exercise 15 each choice has a play button. |
 | “**Е** in Olena and **И** in Iryna” | “**е** in Оле́на and **и** in Іри́на”, each with its recording | The names in Latin letters do not have these letters. |
 | “in each row” (exercise 2) | “in each set” | On a phone the seven letters take two lines. |
+| “Listen to Anna and reply aloud after each line.” (exercise 17) | “Listen to Anna and say your own lines aloud.” | After Anna’s first line the learner now has two lines. |
 
 Exercise 16 keeps its four lines. With Anna’s name in the question, “Nice to meet you!” could stand before the learner’s name as well, and the exercise accepts one order.
 
