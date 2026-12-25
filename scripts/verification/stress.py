@@ -185,6 +185,9 @@ def _scoped_override_readings(
         if key not in grouped:
             match = _build_match(form, [i + 1 for i in indices], [], override_applied=True)
             match.update(source="override", evidence=[], vesum_analyses=[])
+            if len(indices) > 1 and "-" not in form:
+                match["dual_stress"] = True
+                match["variants"] = [form[: i + 1] + "\u0301" + form[i + 1 :] for i in indices]
             grouped[key] = match
         match = grouped[key]
         match["required_tags"] = sorted(set(match["required_tags"]) | required)
@@ -603,7 +606,11 @@ def spoken_stressed_form(match: dict[str, Any]) -> str | None:
     form = match["stressed_form"]
     bare = match.get("unstressed_form", _strip_stress(form))
     packed = len(match.get("vowel_indices") or []) > 1 or form.count("\u0301") > 1
-    if packed and "-" not in bare and not match.get("override_applied"):
+    if (
+        packed
+        and "-" not in bare
+        and (not match.get("override_applied") or (match.get("dual_stress") and match.get("source") == "override"))
+    ):
         if not match.get("pedagogical_source") or not match.get("pedagogical_stressed_form"):
             return None
         choice_bare, indices = _stress_positions_in_marked_string(match["pedagogical_stressed_form"])
@@ -920,3 +927,315 @@ def verify_stresses(
     if submitted > STRESS_BATCH_CAP:
         payload["note"] = f"Note: received {submitted} words; processed the first {STRESS_BATCH_CAP} (hard cap)."
     return payload
+
+
+# Ukrainian Genitive/Accusative prepositions after which мене́, тебе́, себе́ retract
+# stress to the first syllable (Правопис 2019, § 108–109).
+_PRONOUN_SHIFT_PREPOSITIONS = frozenset(
+    {
+        "без",
+        "біля",
+        "в",
+        "вві",
+        "від",
+        "для",
+        "до",
+        "довкола",
+        "з",
+        "з-за",
+        "з-над",
+        "з-перед",
+        "з-під",
+        "з-поза",
+        "з-поміж",
+        "за",
+        "заради",
+        "зі",
+        "зо",
+        "із",
+        "із-за",
+        "із-під",
+        "коло",
+        "крізь",
+        "крім",
+        "між",
+        "на",
+        "навколо",
+        "над",
+        "надо",
+        "об",
+        "од",
+        "окрім",
+        "перед",
+        "передо",
+        "під",
+        "підо",
+        "після",
+        "по",
+        "побіля",
+        "поза",
+        "поміж",
+        "понад",
+        "попід",
+        "попри",
+        "посеред",
+        "про",
+        "проти",
+        "ради",
+        "серед",
+        "у",
+        "уві",
+        "через",
+    }
+)
+_PREPOSITION_SHIFT_PRONOUNS: dict[str, tuple[int, str]] = {
+    "мене": (1, "Правопис 2019, § 108"),
+    "тебе": (1, "Правопис 2019, § 108"),
+    "себе": (1, "Правопис 2019, § 109"),
+}
+_NUMERAL_GENDERS: dict[str, frozenset[str]] = {
+    "два": frozenset({"m", "n"}),
+    "обидва": frozenset({"m", "n"}),
+    "дві": frozenset({"f"}),
+    "обидві": frozenset({"f"}),
+    "три": frozenset({"m", "f", "n"}),
+    "чотири": frozenset({"m", "f", "n"}),
+}
+_NUMERAL_RANGE_PREFIXES = frozenset({"один", "одна", "одне", "два", "дві", "три", "чотири", "раз"})
+_SENTENCE_TOKEN_RE = re.compile(r"[А-Яа-яЄєІіЇїҐґ'’ʼ\u0301\u0300-]+")
+_ORTHOGRAPHY_NUMERAL_RE = re.compile(r"\*\s*Але:\s*(?:два|дві),\s*три,\s*чотири\s+([А-Яа-яЄєІіЇїҐґ'’ʼ\u0301-]+)")
+
+
+def _vowel_positions(word: str) -> list[int]:
+    return [i for i, ch in enumerate(word) if ch in _UKRAINIAN_VOWELS]
+
+
+def _numeral_genders(bare: str) -> frozenset[str] | None:
+    low = bare.lower()
+    if low in _NUMERAL_GENDERS:
+        return _NUMERAL_GENDERS[low]
+    if "-" in low:
+        head, tail = low.rsplit("-", 1)
+        if tail in _NUMERAL_GENDERS and head in _NUMERAL_RANGE_PREFIXES:
+            return _NUMERAL_GENDERS[tail]
+    return None
+
+
+def _is_plural_modifier(bare: str) -> bool:
+    """True when VESUM attests a plural nominative/accusative adjective or determiner."""
+    analyses = _vesum_lookup(bare.lower())
+    return any(
+        a.get("pos") == "adj" and ":p:" in a.get("tags", "") and (":v_naz" in a["tags"] or ":v_zna" in a["tags"])
+        for a in analyses
+    )
+
+
+def _entry_genders(label: str) -> set[str]:
+    genders: set[str] = set()
+    if "чоловічого" in label:
+        genders.add("m")
+    if "жіночого" in label:
+        genders.add("f")
+    if "середнього" in label:
+        genders.add("n")
+    return genders
+
+
+def _expected_numeral_noun_indices(bare_pl: str, allowed_genders: frozenset[str], conn: Any) -> set[int] | None:
+    """Return allowed 0-based vowel indices for *bare_pl* after два/дві/три/чотири.
+
+    In Ukrainian, a noun governed by два/дві/три/чотири/обидва/обидві takes the
+    nominative plural ending with the stress of its genitive singular. Returns
+    None when VESUM or ULIF cannot prove the stress unambiguously for every
+    eligible noun lemma/entry (failing conservative to avoid false alarms).
+    """
+    analyses = _vesum_lookup(bare_pl.lower())
+    lemmas = sorted(
+        {
+            a["lemma"]
+            for a in analyses
+            if a.get("pos") == "noun" and ":p:" in a.get("tags", "") and ":v_naz" in a.get("tags", "")
+        }
+    )
+    if not lemmas:
+        return None
+    pl_vpos = _vowel_positions(bare_pl)
+    if len(pl_vpos) < 2:
+        return None
+
+    allowed: set[int] = set()
+    matched_any_lemma = False
+    bare_norm = bare_pl.lower().translate(str.maketrans("’ʼ", "''"))
+    for lemma in lemmas:
+        entries = conn.execute(
+            "SELECT id, grammatical_label, canonical_headword FROM ulif_dictua_entries "
+            "WHERE normalized_query = ? AND homonym_checked = 1 AND grammatical_label LIKE 'іменник%'",
+            (lemma.lower(),),
+        ).fetchall()
+        eligible = [
+            e
+            for e in entries
+            if not e["canonical_headword"][:1].isupper()
+            and (not (g := _entry_genders(e["grammatical_label"])) or bool(g & allowed_genders))
+        ]
+        if not eligible:
+            continue
+        lemma_indices: set[int] = set()
+        for entry in eligible:
+            forms = conn.execute(
+                "SELECT form_unstressed, grammatical_tags, stress_vowel_indices FROM ulif_forms WHERE entry_id = ?",
+                (entry["id"],),
+            ).fetchall()
+            has_pl = any(
+                f["form_unstressed"].lower().translate(str.maketrans("’ʼ", "''")) == bare_norm
+                and set(json.loads(f["grammatical_tags"])) >= {"v_naz", "p"}
+                for f in forms
+            )
+            if not has_pl:
+                continue
+            entry_ok = False
+            for f in forms:
+                if not (set(json.loads(f["grammatical_tags"])) >= {"v_rod", "s"}):
+                    continue
+                gs_vpos = _vowel_positions(f["form_unstressed"])
+                # Suppletive or stem-length-changing plurals (дитина/діти, людина/люди)
+                # cannot transfer genitive-singular syllable offsets onto the plural.
+                if len(gs_vpos) != len(pl_vpos):
+                    continue
+                for gi in json.loads(f["stress_vowel_indices"]):
+                    if gi not in gs_vpos:
+                        continue
+                    syl = gs_vpos.index(gi)
+                    lemma_indices.add(pl_vpos[-1] if syl == len(gs_vpos) - 1 else pl_vpos[syl])
+                    entry_ok = True
+            if not entry_ok:
+                return None
+        try:
+            orth_rows = conn.execute(
+                "SELECT text FROM slovnyk_me_entries WHERE dictionary_slug = 'orthography' AND normalized_word = ?",
+                (lemma.lower(),),
+            ).fetchall()
+        except sqlite3.OperationalError:
+            orth_rows = []
+        for row in orth_rows:
+            for match in _ORTHOGRAPHY_NUMERAL_RE.finditer(row["text"]):
+                fbare, fidx = _stress_positions_in_marked_string(match.group(1).replace("''", "\u0301"))
+                if fbare.lower().translate(str.maketrans("’ʼ", "''")) == bare_norm and fidx:
+                    lemma_indices.update(fidx)
+        if lemma_indices:
+            matched_any_lemma = True
+            allowed.update(lemma_indices)
+    return allowed if matched_any_lemma else None
+
+
+def check_sentence_stress(sentence: str) -> list[dict[str, Any]]:
+    """Check sentence-context stress marks and return findings.
+
+    Covers two Ukrainian sentence-level stress shifts that single-word lookup
+    cannot verify:
+    1. Personal/reflexive pronouns ``мене``, ``тебе``, ``себе`` after a
+       Genitive/Accusative preposition retract stress to the first syllable
+       (``у ме́не``, ``до ме́не``, ``у те́бе``, ``на се́бе``; Правопис 2019, § 108–109).
+    2. Plural nouns governed by ``два``, ``дві``, ``три``, ``чотири``,
+       ``обидва``, ``обидві`` take the stress of their genitive singular
+       (``два бра́ти``, ``дві сестри́``, ``два скла́ди``).
+
+    Unmarked words are not reported. Punctuation breaks phrases. When the
+    Sources DB or VESUM is unavailable, rule 1 still runs and rule 2 fails
+    closed without false alarms.
+    """
+    if "\u0301" not in sentence and "\u0300" not in sentence:
+        return []
+
+    tokens: list[tuple[str, str, list[int], int, int]] = []
+    for match in _SENTENCE_TOKEN_RE.finditer(sentence):
+        raw = match.group(0).strip("-'’ʼ")
+        if not raw:
+            continue
+        start = match.start() + match.group(0).find(raw)
+        end = start + len(raw)
+        bare, idxs = _stress_positions_in_marked_string(raw)
+        tokens.append((raw, bare, idxs, start, end))
+
+    findings: list[dict[str, Any]] = []
+    ulif_conn: Any | None = None
+    ulif_checked = False
+
+    def _get_complete_ulif_conn() -> Any | None:
+        nonlocal ulif_conn, ulif_checked
+        if ulif_checked:
+            return ulif_conn
+        ulif_checked = True
+        from scripts.wiki import sources_db
+
+        try:
+            conn = sources_db._get_conn()
+            if sources_db._ulif_stress_build_on(conn).get("state") == "complete":
+                ulif_conn = conn
+        except (FileNotFoundError, sqlite3.Error, OSError):
+            ulif_conn = None
+        return ulif_conn
+
+    from scripts.wiki.sources_db import one_generation
+
+    with one_generation():
+        for i, (raw, bare, idxs, start, end) in enumerate(tokens):
+            if not idxs or _count_vowels(bare) < 2:
+                continue
+            low = bare.lower()
+
+            # Rule 1: pronoun stress retraction after a preposition (Правопис 2019, § 108–109)
+            if low in _PREPOSITION_SHIFT_PRONOUNS and i > 0:
+                prev_raw, prev_bare, _, prev_start, prev_end = tokens[i - 1]
+                if sentence[prev_end:start].isspace() and prev_bare.lower() in _PRONOUN_SHIFT_PREPOSITIONS:
+                    want, citation = _PREPOSITION_SHIFT_PRONOUNS[low]
+                    if idxs != [want]:
+                        expected = bare[: want + 1] + "\u0301" + bare[want + 1 :]
+                        findings.append(
+                            {
+                                "rule": "pronoun_after_preposition",
+                                "word": raw,
+                                "phrase": sentence[prev_start:end],
+                                "expected": [expected],
+                                "span": (start, end),
+                                "reason": (
+                                    f'after preposition "{prev_raw}", "{raw}" shifts stress to '
+                                    f'"{expected}" ({citation})'
+                                ),
+                            }
+                        )
+                    continue
+
+            # Rule 2: noun stress after два, дві, три, чотири, обидва, обидві
+            for back in range(1, min(4, i + 1)):
+                num_raw, num_bare, _, num_start, _ = tokens[i - back]
+                if not all(sentence[tokens[k][4] : tokens[k + 1][3]].isspace() for k in range(i - back, i)):
+                    break
+                genders = _numeral_genders(num_bare)
+                if genders is not None:
+                    if all(_is_plural_modifier(tokens[k][1]) for k in range(i - back + 1, i)):
+                        conn = _get_complete_ulif_conn()
+                        if conn is not None:
+                            allowed = _expected_numeral_noun_indices(bare, genders, conn)
+                            if allowed and not (len(idxs) == 1 and idxs[0] in allowed):
+                                expected_forms = [
+                                    bare[: idx + 1] + "\u0301" + bare[idx + 1 :] for idx in sorted(allowed)
+                                ]
+                                findings.append(
+                                    {
+                                        "rule": "noun_after_numeral",
+                                        "word": raw,
+                                        "phrase": sentence[num_start:end],
+                                        "expected": expected_forms,
+                                        "span": (start, end),
+                                        "reason": (
+                                            f'after numeral "{num_raw}", "{raw}" takes genitive-singular '
+                                            f"stress: {' or '.join(expected_forms)}"
+                                        ),
+                                    }
+                                )
+                    break
+                if not _is_plural_modifier(num_bare):
+                    break
+
+    return findings

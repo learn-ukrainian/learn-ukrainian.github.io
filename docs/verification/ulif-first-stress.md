@@ -18,6 +18,50 @@ dictionary evidence is needed for the other analysis. `supporting_readings`
 retains both original source envelopes and their separate lemma/case witnesses;
 the scoped override is never extended to the noun analysis.
 
+Accusative-singular noun entries in `scoped_overrides` (#13883) record confirmed
+errors and dual-authority forms from the A1 word list (`plans/a1-course/words.tsv`,
+26 end-stressed feminine `-а/-я` nouns audited against Pohribnyi's orthoepic
+dictionary, СУМ-20 and Правопис 2019):
+
+- `воду` (`вода`, `Case=Acc, Number=Sing`) is corrected to `во́ду` (`corrects: ULIF`).
+  Live `lcorp.ulif.org.ua/dictua/` itself prints `воду́` in the `вода#1` paradigm
+  table (faithfully preserved in stored row `id=689866`), contradicting ULIF's own
+  phraseology (`ні (ані́) за холо́дну во́ду`, section `id=54654`) and СУМ-20 (94
+  exact attestations of `во́ду`, 0 of `воду́`). The stored ULIF copy is never
+  mutated.
+- `весну` (`ве́сну́`: Pohribnyi `зн. ве́сну`, ULIF `весну́`), `зиму` (`зи́му́`:
+  Pohribnyi `зн. зи́му`, ULIF `зиму́`), and `ціну` (`ці́ну́`: СУМ-20 `набива́ти
+  собі́ ці́ну` and `лама́ти ціну́`, ULIF `ціну́`) retain both Ukrainian-attested
+  stresses as `dual_stress: true` with `variants`. Either single mark is accepted
+  (`input_mismatch: false`), while `spoken_stressed_form()` returns `None` rather
+  than speaking two acute marks together.
+
+## Sentence-level stress checks
+
+`check_sentence_stress(sentence)` in `scripts.verification.stress` checks two
+Ukrainian sentence-context stress shifts that single-word lookup cannot resolve
+(#13883):
+
+1. **Pronoun after preposition** (`rule: "pronoun_after_preposition"`): personal
+   and reflexive pronouns `мене`, `тебе`, `себе` immediately following a
+   Genitive/Accusative preposition (whitespace-only gap; punctuation breaks the
+   phrase) retract stress to the first syllable (`у ме́не`, `до ме́не`, `у те́бе`,
+   `на се́бе`; Правопис 2019, § 108–109). Runs offline without Sources DB.
+2. **Noun after numeral** (`rule: "noun_after_numeral"`): plural nominative
+   nouns governed by `два`, `дві`, `три`, `чотири`, `обидва`, `обидві` (including
+   hyphenated ranges like `два-три` and up to two intervening plural adjectives
+   such as `два ста́рші бра́ти`) take the stress of their genitive singular
+   (`два бра́ти`, `дві сестри́`, `два вікна́`, `два сло́ва`, `два скла́ди`).
+   The checker reads genitive-singular stress from checked ULIF rows matching
+   the numeral's gender and plural syllable count (excluding suppletives such as
+   `дитина`/`діти`), unions any attested dual stress from the orthography
+   `* Але: два/дві, три, чотири …` notes when present, and fails closed without
+   false alarms when VESUM or a complete ULIF build is unavailable.
+
+Unmarked words are ignored. Each finding returns `rule`, `word`, `phrase`,
+`expected`, `span`, and `reason`. Lesson checkers (such as `scripts/a1_course`)
+call this function alongside single-word `verify_stresses`.
+
 `verb_overrides` in the same file correct the present or simple future of verbs
 whose ULIF table contradicts the entry of the same verb without `-ся`
 (`вису́вається` beside `висува́є`, #13883). A verb whose two entries agree is
