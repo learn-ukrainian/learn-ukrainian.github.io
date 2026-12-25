@@ -272,6 +272,26 @@ def test_lookup_sample_keeps_rare_status_after_large_section_strata(tmp_path: Pa
         assert any(word.startswith(f"{kind}_") for word in sample)
 
 
+def test_default_store_is_read_through_the_resolver_and_never_swapped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    """Defect class: the default names a fixed path, or --execute renames over the store in use (#13021)."""
+    db = tmp_path / "sources.db"
+    with closing(sqlite3.connect(db)) as source:
+        sources_db.ensure_ulif_dictua_schema(source)
+        source.execute(ulif_raw_cache.RAW_SCHEMA)
+        source.commit()
+    monkeypatch.setenv("LU_SOURCES_DB", str(db))
+    before = (db.stat().st_ino, db.read_bytes())
+
+    assert migrate_ulif_raw.main(["--record-lookups", str(tmp_path / "lookups.json")]) == 0
+    capsys.readouterr()
+    for action in ("--check", "--execute"):
+        assert migrate_ulif_raw.main([action]) == 1
+        assert "need --db" in json.loads(capsys.readouterr().out)["error"]
+    assert (db.stat().st_ino, db.read_bytes()) == before
+
+
 def test_hard_link_alias_store_is_refused_before_rename(tmp_path: Path):
     """Defect class: alias store kind passes the rename preflight (#13577).
 
