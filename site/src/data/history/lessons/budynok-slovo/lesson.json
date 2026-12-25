@@ -2,7 +2,7 @@
   "published": false,
   "approved": {
     "page": "plans/history-drafts/budynok-slovo/render/draft.html",
-    "sha256": "88fb085063cdaf282370c15ff2ce93cb285054235050695f6018ff978586fba7"
+    "sha256": "a1fcdeb06002fde88039da111557d684ecf2625ededf8e74bd6b3b354f706d48"
   },
   "year": 1927,
   "until": 1942,
@@ -137,11 +137,11 @@
                 },
                 {
                   "type": "text",
-                  "html": "<strong>Сергій Пилипенко</strong> — письменник, голова спілки «Плуг», квартира 20. Спогади залишила його дружина <strong>Тетяна Кардиналовська</strong>. Її книжка вийшла англійською, тому слова з неї тут переказано."
+                  "html": "<strong>Сергій Пилипенко</strong> — письменник, голова спілки «Плуг», квартира 20. Спогади залишила його дружина <strong>Тетяна Кардиналовська</strong>. Її книжка вийшла українською в Києві 1992 року. Тут використано англійське видання 2004 року, тому слова з неї переказано."
                 },
                 {
                   "type": "text",
-                  "html": "<strong>Микола Хвильовий</strong> — письменник і комуніст, квартира 9. У памфлетах 1920-х років закликав Україну рухатися до Європи й позбутися «психологічної залежності від Москви»."
+                  "html": "<strong>Микола Хвильовий</strong> — письменник і комуніст, квартира 9. У памфлетах 1920-х років закликав Україну рухатися до Європи й позбутися психологічної залежності від Москви."
                 },
                 {
                   "type": "text",
@@ -265,7 +265,7 @@
                   "width": 1600,
                   "height": 1200,
                   "alt": "Сходова клітка, знята знизу вгору: прямокутні прольоти з ґратчастим поруччям звужуються догори, де світиться лампа.",
-                  "caption": "П’ятий під’їзд «Слова», 2025 рік. Вугілля на верхні поверхи несли сходами. Фото: <a href=\"https://commons.wikimedia.org/wiki/File:5-%D0%B9_%D0%BF%D1%96%D0%B4%27%D1%97%D0%B7%D0%B4_%D0%B1%D1%83%D0%B4%D0%B8%D0%BD%D0%BA%D1%83_%C2%AB%D0%A1%D0%BB%D0%BE%D0%B2%D0%BE%C2%BB_03.jpg\">Михайло Тітаренко</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>."
+                  "caption": "П’ятий під’їзд «Слова», 2025 рік. Вугілля, згадувала Кардиналовська, мешканці носили нагору сходами. Фото: <a href=\"https://commons.wikimedia.org/wiki/File:5-%D0%B9_%D0%BF%D1%96%D0%B4%27%D1%97%D0%B7%D0%B4_%D0%B1%D1%83%D0%B4%D0%B8%D0%BD%D0%BA%D1%83_%C2%AB%D0%A1%D0%BB%D0%BE%D0%B2%D0%BE%C2%BB_03.jpg\">Михайло Тітаренко</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>."
                 }
               ]
             },
@@ -292,7 +292,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Для тиші в стінах проклали шар вовни. Саме там, скаржився Куліш, завелася <a class=\"word\" href=\"#w-mil\">міль</a> і довго нищила одяг. Ліфта не було. Вугілля привозили в підвал, а звідти кожен сам ніс його сходами до себе."
+              "html": "Для тиші в стінах проклали шар вовни. Саме там, скаржився Куліш, завелася <a class=\"word\" href=\"#w-mil\">міль</a> і довго нищила одяг. Опалення в домі було спільне, парове. А щоб нагріти води на купіль чи прання, кожен топив у себе кухонну піч. Кардиналовська згадувала, що більшість мешканців вибрала не газ, а вугілля. Його привозили в підвал, а звідти кожен сам ніс сходами до себе, бо ліфта не було."
             },
             {
               "type": "text",
@@ -303,7 +303,7 @@
             {
               "id": "n9",
               "n": "9",
-              "html": "<a href=\"https://files.diasporiana.org.ua/books/1741/file.pdf#page=9\">Володимир Куліш, 1966, с. 10</a>; <a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=97\">Василь Сокіл, 1987, с. 85</a>; про вугілля й кота: <a href=\"https://files.diasporiana.org.ua/books/29392/file.pdf#page=158\">Тетяна Кардиналовська, 2004, с. 143–144</a>"
+              "html": "<a href=\"https://files.diasporiana.org.ua/books/1741/file.pdf#page=9\">Володимир Куліш, 1966, с. 10</a>; <a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=97\">Василь Сокіл, 1987, с. 85</a>; про звукоізоляцію: <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=16\">Ольга Бертельсен, 2013, с. 16</a>; про вугілля й кота: <a href=\"https://files.diasporiana.org.ua/books/29392/file.pdf#page=158\">Тетяна Кардиналовська, 2004, с. 143–144</a>"
             }
           ]
         },
@@ -350,7 +350,7 @@
             },
             {
               "type": "text",
-              "html": "Діти не знали, що в нього туберкульоз. Він помер 23 січня 1933 року, і це була перша смерть у «Слові». Довго потім, згадував Куліш, попід тим балконом їм вчувалося лунке «Здоров, Йогансен»."
+              "html": "Діти не знали, що в нього туберкульоз. Він помер 23 січня 1933 року. За Кулішем, це була перша смерть у «Слові». Довго потім, згадував він, попід тим балконом їм вчувалося лунке «Здоров, Йогансен»."
             }
           ],
           "notes": [
@@ -623,7 +623,7 @@
             {
               "id": "n20",
               "n": "20",
-              "html": "<a href=\"https://gwaramedia.com/tvorchist-kohannya-represiyi-zhinochi-doli-v-budinku-slovo/\">Про квартиру на двох: дослідниця Марина Куценко в розмові з «Ґвара Медіа», 2025</a>; <a href=\"https://ipiend.gov.ua/wp-content/uploads/2025/07/Iu.-Shapoval.-MykolaKhvylovyj.-2025.pdf#page=359\">Олекса Кобець; Юрій Шаповал, «Микола Хвильовий», 2025, с. 358</a> · Ніч з 11 на 12 травня називає й Наталка Дукина, 12 травня — Шаповал. Сокіл пам’ятав кінець квітня."
+              "html": "<a href=\"https://gwaramedia.com/tvorchist-kohannya-represiyi-zhinochi-doli-v-budinku-slovo/\">Про квартиру на двох: дослідниця Марина Куценко в розмові з «Ґвара Медіа», 2025</a>; <a href=\"https://ipiend.gov.ua/wp-content/uploads/2025/07/Iu.-Shapoval.-MykolaKhvylovyj.-2025.pdf#page=359\">Олекса Кобець; Юрій Шаповал, «Микола Хвильовий», 2025, с. 358</a> · Ніч з 11 на 12 травня називає й Наталка Дукина (<a href=\"http://proslovo.com/dukyna-natalka-pro-slovo\">квартира 30</a>), 12 травня — Шаповал (<a href=\"https://ipiend.gov.ua/wp-content/uploads/2025/07/Iu.-Shapoval.-MykolaKhvylovyj.-2025.pdf#page=69\">с. 68</a>). Сокіл пам’ятав кінець квітня (<a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=113\">1987, с. 101</a>)."
             }
           ]
         },
@@ -664,7 +664,7 @@
             {
               "id": "n21",
               "n": "21",
-              "html": "<a href=\"https://ipiend.gov.ua/wp-content/uploads/2025/07/Iu.-Shapoval.-MykolaKhvylovyj.-2025.pdf#page=69\">Юрій Шаповал, 2025, с. 68–71</a>; вік: <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Khvylovyj_M\">«Енциклопедія історії України»</a> · Коли пролунав постріл, свідки кажуть по-різному. Кобець пише «десь по десятій годині», а за словами Уманцевої, об одинадцятій друзі були в них. Протокол склали о 13:40."
+              "html": "<a href=\"https://ipiend.gov.ua/wp-content/uploads/2025/07/Iu.-Shapoval.-MykolaKhvylovyj.-2025.pdf#page=69\">Юрій Шаповал, 2025, с. 68–71</a>; вік: <a href=\"https://resource.history.org.ua/cgi-bin/eiu/history.exe?Z21ID=&amp;I21DBN=EIU&amp;P21DBN=EIU&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=eiu_all&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=0&amp;S21P02=0&amp;S21P03=TRN%3D&amp;S21COLORTERMS=0&amp;S21STR=Khvylovyj_M\">«Енциклопедія історії України»</a> · Коли пролунав постріл, свідки кажуть по-різному. Кобець пише «десь по десятій годині» (<a href=\"https://ipiend.gov.ua/wp-content/uploads/2025/07/Iu.-Shapoval.-MykolaKhvylovyj.-2025.pdf#page=358\">с. 357</a>), а за словами Уманцевої, об одинадцятій друзі були в них. Протокол склали о 13:40."
             }
           ]
         },
@@ -834,7 +834,7 @@
             {
               "id": "n27",
               "n": "27",
-              "html": "<a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=96\">Василь Сокіл, 1987, с. 84</a>, <a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=115\">103</a>, <a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=122\">110</a>, <a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=123\">111</a>; <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=24\">Ольга Бертельсен, 2013, с. 24</a> · Куліш писав, що двері на вулицю стояли замкнені від самого початку."
+              "html": "<a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=96\">Василь Сокіл, 1987, с. 84</a>, <a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=115\">103</a>, <a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=122\">110</a>, <a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=123\">111</a>; <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=24\">Ольга Бертельсен, 2013, с. 24</a>; про обстріл 2022 року: <a href=\"https://web.archive.org/web/20250910025141/https://suspilne.media/kharkiv/283886-poskodzenij-obstrilami-budinok-slovo-zitta-pid-cas-dvoh-voen/\">Ганна Цьомик, Суспільне Харків, 2025, архівна копія</a> · Куліш писав, що двері на вулицю стояли замкнені від самого початку."
             }
           ]
         },
@@ -923,7 +923,7 @@
           "body": [
             {
               "type": "text",
-              "html": "У грудні 1933 року одного за одним заарештували Олеся Досвітнього, Остапа Вишню й режисера Леся Курбаса, якого ще в жовтні усунули від керівництва театром «Березіль». Курбас був тоді в Москві. За спогадами Дукиної й Куліша, він прийшов на вокзал зустрічати дружину. Удома мати лічила дні й ночі до його повернення."
+              "html": "У грудні 1933 року одного за одним заарештували Олеся Досвітнього, Остапа Вишню й режисера Леся Курбаса, якого ще в жовтні усунули від керівництва театром «Березіль». Курбас був тоді в Москві. За спогадами Дукиної й Куліша, він прийшов на вокзал зустрічати дружину, і там його взяли. Присуд був п’ять років таборів. Коли вони минули, писав Куліш, стара мати лічила дні й ночі до синового приїзду. Та «Лесько не вертався»."
             },
             {
               "type": "pictures",
@@ -933,7 +933,7 @@
                   "width": 373,
                   "height": 550,
                   "alt": "Чоловік із сивим чубом у шкіряному пальті з хутряним коміром. На грудях приколото картки з літерами «К» і «Ю», унизу дописано «28/XII».",
-                  "caption": "Лесь Курбас на тюремному знімку. Унизу стоїть дата 28 грудня: це третій день після арешту. Знімок <a href=\"https://commons.wikimedia.org/wiki/File:Les_Kurbas_OGPU-NKVD.jpg\">таємної поліції, 1933</a>, суспільне надбання."
+                  "caption": "Лесь Курбас на тюремному знімку. Унизу стоїть дата 28 грудня: від арешту минуло два дні. Знімок <a href=\"https://commons.wikimedia.org/wiki/File:Les_Kurbas_OGPU-NKVD.jpg\">таємної поліції, 1933</a>, суспільне надбання."
                 }
               ]
             }
@@ -1006,7 +1006,7 @@
           "body": [
             {
               "type": "text",
-              "html": "Удома мати вже продавала речі. Диван вартістю щонайменше двадцять п’ять карбованців пішов за один. Паспорт Кардиналовській повернули, і назавтра родина виїхала з Харкова."
+              "html": "Коли дочка повернулася додому, мати почала розпродувати речі. Диван вартістю щонайменше двадцять п’ять карбованців пішов за один. Паспорт Кардиналовській повернули, і назавтра родина виїхала з Харкова."
             },
             {
               "type": "text",
@@ -1089,7 +1089,7 @@
             {
               "id": "n36",
               "n": "36",
-              "html": "<a href=\"http://proslovo.com/dukyna-natalka-pro-slovo\">Наталка Дукина, квартири 19 і 21</a>; <a href=\"https://files.diasporiana.org.ua/books/1741/file.pdf#page=41\">Володимир Куліш, 1966, с. 42</a> і <a href=\"https://files.diasporiana.org.ua/books/1741/file.pdf#page=27\">с. 28</a> · Арешт Миколи Куліша <a href=\"https://esu.com.ua/article-51392\">«Енциклопедія сучасної України»</a> датує 7 грудня, Дукина — 8 грудня."
+              "html": "<a href=\"http://proslovo.com/dukyna-natalka-pro-slovo\">Наталка Дукина, квартири 19, 21 і 33</a>; <a href=\"https://files.diasporiana.org.ua/books/1741/file.pdf#page=41\">Володимир Куліш, 1966, с. 42</a> і <a href=\"https://files.diasporiana.org.ua/books/1741/file.pdf#page=27\">с. 28</a> · Арешт Миколи Куліша <a href=\"https://esu.com.ua/article-51392\">«Енциклопедія сучасної України»</a> датує 7 грудня, Дукина — 8 грудня."
             }
           ]
         },
@@ -1198,7 +1198,7 @@
             {
               "id": "n40",
               "n": "40",
-              "html": "<a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=45\">Ольга Бертельсен, 2013, с. 42, 45, 47</a> · За Бертельсен, Вухналя розстріляли 15 липня 1937 року в Києві. Дукина в одному місці називає той самий день, а в іншому пише 1938 рік."
+              "html": "<a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=40\">Ольга Бертельсен, 2013, с. 40</a>, <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=42\">42</a>, <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=45\">45</a>, <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=47\">47</a> · За Бертельсен, Вухналя розстріляли 15 липня 1937 року в Києві. Дукина в одному місці називає той самий день, а в іншому пише 1938 рік."
             }
           ]
         },
@@ -1357,7 +1357,7 @@
             {
               "id": "n45",
               "n": "45",
-              "html": "<a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=192\">Василь Сокіл, 1987, с. 180</a>; <a href=\"https://suspilne.media/kharkiv/283886-poskodzenij-obstrilami-budinok-slovo-zitta-pid-cas-dvoh-voen/\">Ганна Цьомик, Суспільне Харків, 2025</a>"
+              "html": "<a href=\"https://files.diasporiana.org.ua/books/9185/file.pdf#page=192\">Василь Сокіл, 1987, с. 180</a>; про обстріл: <a href=\"https://web.archive.org/web/20250910025141/https://suspilne.media/kharkiv/283886-poskodzenij-obstrilami-budinok-slovo-zitta-pid-cas-dvoh-voen/\">Ганна Цьомик, Суспільне Харків, 2025, архівна копія</a>; <a href=\"https://www.helsinki.org.ua/articles/khronolohiia-podiy-u-kharkovi-ta-kharkivskiy-oblasti-pid-chas-rosiysko-ukrainskoi-viyny-7-bereznia-2022-roku/\">Українська Гельсінська спілка, хронологія 7 березня 2022 року</a>"
             }
           ]
         },
@@ -1395,7 +1395,7 @@
           "body": [
             {
               "type": "text",
-              "html": "<strong>«Сталін надіслав Вишні валізу грошей на добудову».</strong> Вишня справді просив грошей у записці. Хроніка ProSlovo повідомляє про згоду, а Любов Якимчук пише, що Сталін відмовив. За переказом Степана Крижанівського, посланець висипав на стіл пачки грошей. Сам Крижанівський додав: «Цьому, скажемо правду, і ми не повірили»."
+              "html": "<strong>«Сталін надіслав Вишні валізу грошей на добудову».</strong> Вишня справді просив грошей у записці. Хроніка ProSlovo повідомляє про згоду, а валізу з грішми називає легендою. Любов Якимчук пише, що Сталін відмовив. За переказом Степана Крижанівського, посланець висипав на стіл пачки грошей, не попросив їх перерахувати й не взяв жодної розписки. Саме про розписку Крижанівський додав: «Цьому, скажемо правду, і ми не повірили»."
             }
           ],
           "notes": [
@@ -1509,7 +1509,7 @@
             {
               "type": "list",
               "items": [
-                "Скільки мешканців зазнали репресій? Дукина нарахувала на 62 квартири 33 розстріляних і понад 70 репресованих, Володимир Куліш, за словами Кардиналовської, рахував 34 заарештованих у 66 квартирах.",
+                "Скільки мешканців зазнали репресій? Дукина нарахувала на 62 квартири 33 розстріляних і понад 70 репресованих. У приблизному списку Володимира Куліша біля 34 імен стоїть «засланий» або «розстріляний».",
                 "Де була могила Хвильового? Та, яку встановили 1995 року, символічна.",
                 "Що було в романі, який він знищив?",
                 "Коли й де загинув Михайло Биковець?",
@@ -1521,7 +1521,7 @@
             {
               "id": "n53",
               "n": "53",
-              "html": "<a href=\"http://proslovo.com/dukyna-natalka-pro-slovo\">Наталка Дукина, кінцева частина і квартира 14</a>; <a href=\"https://files.diasporiana.org.ua/books/29392/file.pdf#page=176\">Тетяна Кардиналовська, 2004, с. 161</a>; <a href=\"https://ipiend.gov.ua/wp-content/uploads/2025/07/Iu.-Shapoval.-MykolaKhvylovyj.-2025.pdf#page=75\">Юрій Шаповал, 2025, с. 74</a>; <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=16\">Ольга Бертельсен, 2013, с. 16</a>"
+              "html": "<a href=\"http://proslovo.com/dukyna-natalka-pro-slovo\">Наталка Дукина, кінцева частина і квартира 14</a>; <a href=\"https://files.diasporiana.org.ua/books/1741/file.pdf#page=65\">Володимир Куліш, 1966, с. 66–68</a>; те саме число в примітці до спогадів: <a href=\"https://files.diasporiana.org.ua/books/29392/file.pdf#page=176\">Тетяна Кардиналовська, 2004, с. 161</a>; <a href=\"https://ipiend.gov.ua/wp-content/uploads/2025/07/Iu.-Shapoval.-MykolaKhvylovyj.-2025.pdf#page=75\">Юрій Шаповал, 2025, с. 74</a>; <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=16\">Ольга Бертельсен, 2013, с. 16</a>"
             }
           ]
         }
@@ -1542,7 +1542,7 @@
             {
               "type": "list",
               "items": [
-                "<strong>Будинок «Слово».</strong> Харків, вулиця Культури, 9. Тут живуть люди, тож дивитися можна лише знадвору. В одній із квартир діє літературна резиденція. <a href=\"https://litme.com.ua/uk/residence\">Сторінка резиденції</a>.",
+                "<strong>Будинок «Слово».</strong> Харків, вулиця Культури, 9. Тут живуть люди, тож дивитися можна лише знадвору. В одній із квартир діє мистецька резиденція. <a href=\"https://litme.com.ua/uk/slovo\">Сторінка резиденції</a>.",
                 "<strong>Харківський літературний музей.</strong> Вулиця Багалія, 6. Сюди потрапив архів Івана Дніпровського. <a href=\"https://litme.com.ua/uk/\">Сайт музею</a>.",
                 "<strong>Символічна могила Хвильового.</strong> Молодіжний парк, де колись було міське кладовище.",
                 "<strong>ProSlovo.</strong> Віртуальний музей дому: хроніка, тривимірна модель, мешканці кожної квартири. <a href=\"http://proslovo.com/\">Відвідати</a>."
@@ -1673,7 +1673,7 @@
             {
               "id": "n54",
               "n": "54",
-              "html": "<a href=\"https://www.openstreetmap.org/copyright\">Дані карти: © OpenStreetMap</a> · Обриси країн: <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Про Мартук: <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=32\">Ольга Бертельсен, 2013, с. 32</a>."
+              "html": "<a href=\"https://www.openstreetmap.org/copyright\">Дані карти: © OpenStreetMap</a> · Обриси країн: <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>. Про Мартук: <a href=\"https://esu.com.ua/article-75789\">«Енциклопедія сучасної України», «Орлівна»</a>. <a href=\"https://carlbeckpapers.pitt.edu/ojs/cbp/article/download/170/200#page=32\">Ольга Бертельсен, 2013, с. 32</a>, пише «Martunsk»."
             }
           ]
         }
@@ -1741,7 +1741,7 @@
             },
             {
               "date": "1937, осінь",
-              "here": "У Сандармосі розстрілюють 1111 в’язнів, серед них Миколу Куліша, Курбаса й Підмогильного."
+              "here": "У Сандармосі розстрілюють 1111 в’язнів, чиї імена встановлено, серед них Миколу Куліша, Курбаса й Підмогильного."
             },
             {
               "date": "1941, 24 жовтня",

@@ -47,7 +47,7 @@ The story has about 2,690 words. Source notes, the box of names, map, timeline, 
 
 - Tychyna's room in the newspaper office read as if it belonged to the last months before the move. Bertelsen puts it earlier.
 - Kyrylenko's words about the «помилка» stood after the cemetery. He said them in the House of Literature. Shapoval, pp. 75–76.
-- 34 arrested in 66 flats is the count of Volodymyr Kulish. Kardynalovska quotes it in a footnote on p. 161. It had stood under her name.
+- 34 arrested is the count in the list of Volodymyr Kulish, 1966, pp. 66–68. An editor's footnote in Kardynalovska's book, p. 161, repeats it. It had stood under her name.
 - Five names with the date 3 November stood beside Sandarmokh. The story names the three whom the encyclopedia places there.
 - The map card for the exile is Martuk, the place that the source names, instead of «Kazakhstan».
 
@@ -60,6 +60,10 @@ These were slips of the second editor, found by the check, not faults of the fir
 - Skrypnyk had an office that the passage does not name.
 - The virtual museum was said to show newspapers and voices. Its page shows a chronicle, a model and the residents.
 - Several remarks in the last column of additions.md said more about the first text than it contains.
+
+## Corrected after the source check
+
+Gemini 4 Neon compared 257 statements with their sources. All 16 of its findings were right. The table at the end of [additions.md](additions.md) lists each one with its passage. The five statements that it could not open now rest on pages that open.
 
 ## Pictures
 
