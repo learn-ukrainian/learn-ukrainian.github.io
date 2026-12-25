@@ -51,6 +51,14 @@ GPT-6.3 Astra wrote the first text (draft PR #14566) from the source pack in PR 
 - **The dinner of 17 April 1670.** Borysenko calls it a Christmas dinner, which cannot be right for April. The story says only «святковий обід».
 - Eighteen quotations come from scanned pages whose machine text is spoilt. They were read on the page image.
 
+## The page
+
+Twelve chapters, 85 paragraphs, 3,075 words, 20 map stops on two maps, 52 word cards, 17 dates, 11 pictures with the cover, 6 events in the world, 13 disputed points and 4 open questions. There are more than twelve stops because the hetman's own road runs from Chernihiv to Selenginsk, and his brother's flight to Kyiv has two stops of its own.
+
+The entry has `"published": false`, has no news note and is not in `series.json`. Before it is published it needs both. The page was opened from a scratch build at 390 and 1440 pixels, by day and by night, with every folded part open: the map follows all 20 stops, no labels overlap, every picture loads and no text is cut off.
+
+Pictures that were not in the first text: a street in Korop, Sedniv, the rebuilt citadel in Baturyn, Irkutsk on a map of 1701 and Selenginsk in an engraving of the eighteenth century. A modern sculpture in Baturyn and the council building in Korop are gone, because they show nothing of the story.
+
 ## Language
 
 Forms and stress were checked in ULIF and VESUM, meanings in ULIF, SUM-20 and, for the words they lack, in VTS. SUM-11 and Russian-language sources were not used. Quotations keep the spelling of the edition they come from.
