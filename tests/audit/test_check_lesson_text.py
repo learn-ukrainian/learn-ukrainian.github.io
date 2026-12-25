@@ -148,6 +148,7 @@ def test_unreadable_base_is_not_reported_as_clean(capsys: pytest.CaptureFixture[
 
 LESSON = Path("/repo/site/src/data/history/lessons/someone/lesson.json")
 MDX = Path("/repo/site/src/content/docs/b1/someone.mdx")
+ACTIVITIES = Path("/repo/curriculum/l2-uk-en/b2/someone/activities.yaml")
 
 
 @pytest.mark.parametrize(
@@ -160,6 +161,7 @@ MDX = Path("/repo/site/src/content/docs/b1/someone.mdx")
         ("«Скільки виявлено “базік”»", DRAFT, "curly quotes"),
         ("Бояри боялися Романа „як блискавицї“.", DRAFT, "inner quotes"),
         ('"title": "«Скільки виявлено “базік”»",', LESSON, "curly quotes"),
+        ("prompt: 'Він сказав \"добрий день\" голосно.'", ACTIVITIES, "quotation"),
     ],
 )
 def test_bad_quotes_and_apostrophes_are_errors(line: str, path: Path, problem: str) -> None:
@@ -178,6 +180,8 @@ def test_bad_quotes_and_apostrophes_are_errors(line: str, path: Path, problem: s
         ('"html": "<p>Слово <q>роман „Дім“</q> і пам’ять.</p>",', ENTRY),
         ('"en": "The guards asked: “Why no protective clothing?”",', LESSON),
         ('"title": "Іван Франко",', ENTRY),
+        ('options: ["брат", "брата", "братові"]', ACTIVITIES),
+        ('" назвав книжку „Кобзар“ і пішов».",', ENTRY),
     ],
 )
 def test_correct_quotes_and_apostrophes_stay_quiet(line: str, path: Path) -> None:
@@ -258,6 +262,8 @@ def test_forbidden_sources_are_detected(text: str, path: Path, level: str, probl
         ('"html": "<p>Лист: <q>Прости, любезный, что солгал я</q> (<span class=\\"src-w\\">Переклад</span>).</p>",', ENTRY),
         ('"html": "<p>Переклад за рукописом. Перша публікація життєпису в журналі «Киевская старина», 1886.</p>",', ENTRY),
         ('"credit": "Фреска · Константинъ, 2024 · CC BY-SA 4.0",', ENTRY),
+        ('"text": "Розшук вів начальник Таємної канцелярії генерал-майор Андрій Ушаков.",', ENTRY),
+        ("Він наловив риб у ставку.", DRAFT),
     ],
 )
 def test_allowed_sources_and_quoted_historical_documents_stay_quiet(text: str, path: Path) -> None:
@@ -315,10 +321,11 @@ def test_known_findings_ratchet_refuses_new_entries_and_allows_shrinking(tmp_pat
     _git(tmp_path, "add", ".")
     _git(tmp_path, "commit", "-q", "-m", "base")
 
-    # Shrinking is allowed.
+    # Shrinking and line-number shifts of unchanged findings are allowed; warnings do not block shrinking.
     known.write_text(
         '{"schema": "known-text-findings.v1", "findings": [\n'
-        '  {"page": "site/src/data/bio/entries/a/entry.json", "line": 10, "kind": "quotes", "level": "error", "text": "“слово”"}\n'
+        '  {"page": "site/src/data/bio/entries/a/entry.json", "line": 14, "kind": "quotes", "level": "error", "text": "“слово”"},\n'
+        '  {"page": "site/src/data/bio/entries/b/entry.json", "line": 25, "kind": "proper-name", "level": "warning", "text": "А / Б"}\n'
         "]}\n",
         encoding="utf-8",
     )

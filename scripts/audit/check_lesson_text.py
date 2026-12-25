@@ -16,11 +16,13 @@ import re
 import subprocess
 import sys
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
@@ -111,16 +113,26 @@ RU_LINGUISTIC_DOMAIN_RE = re.compile(
     re.I,
 )
 RU_LINGUISTIC_NAME_RE = re.compile(
-    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:Ожегов[а-яєіїґ]*|Ушаков[а-яєіїґ]*|Фасмер[а-яєіїґ]*"
-    r"|Слов(?:ник|арь)\s+Даля|Толковый\s+словарь|Этимологический\s+словарь"
+    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:"
+    r"Слов(?:ник|арь)\s+(?:Ожегова|Ушакова|Даля|Фасмера)"
+    r"|Толковый\s+словарь|Этимологический\s+словарь"
     r"|Словарь\s+(?:русского|древнерусского|современного|церковнославянского|живого)"
     r"|Грамота\.ру|Викисловар[а-яєіїґ]*|Википеди[яиюей]"
     r"|Большая\s+(?:советская|российская)\s+энциклопедия|БСЭ|БРЭ)(?![А-Яа-яЄєІіЇїҐґ])",
     re.I,
 )
-RU_BOOK_BAN_RE = re.compile(
-    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:АЮЗР|АЗР|ПСРЛ|ПЛДР|ПСЗРІ|СИРИО|РИБ|ЗОЮР|Записки\s+ЮЗОРГО"
-    r"|Полное\s+собрание\s+русских\s+летописей|Памятники\s+литературы\s+Древней\s+Руси"
+RU_LEXICOGRAPHER_SURNAME_RE = re.compile(
+    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:Ожегов[а-яєіїґ]*|Ушаков[а-яєіїґ]*|Фасмер[а-яєіїґ]*)(?![А-Яа-яЄєІіЇїҐґ])",
+    re.I,
+)
+DICT_CONTEXT_RE = re.compile(r"словник|словарь|тлумач|наголос", re.I)
+# Uppercase abbreviations are matched case-sensitively so common words like «риб» never match «РИБ».
+RU_BOOK_BAN_ABBR_RE = re.compile(
+    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:АЮЗР|АЗР|ПСРЛ|ПЛДР|ПСЗРІ|СИРИО|РИБ|ЗОЮР|Записки\s+ЮЗОРГО)(?![А-Яа-яЄєІіЇїҐґ])"
+)
+RU_BOOK_BAN_TITLE_RE = re.compile(
+    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:"
+    r"Полное\s+собрание\s+русских\s+летописей|Памятники\s+литературы\s+Древней\s+Руси"
     r"|Акты,\s+относящиеся\s+к\s+истории\s+(?:Южной\s+и\s+)?Западной\s+России"
     r"|Акты\s+(?:ЮЗР|Западной\s+России)|Архив\s+(?:ЮЗР|Юго-Западной\s+России)"
     r"|Полное\s+собрание\s+законов\s+Российской\s+империи|Русская\s+историческая\s+библиотека"
@@ -295,6 +307,31 @@ def _extract_prose_segments(lines_list: list[str], path: Path) -> dict[int, list
         return result
 
     if suffix in (".yaml", ".yml"):
+        # Parse YAML scalar nodes with exact line marks so flow lists like `options: ["брат", "брата"]`
+        # never leak YAML syntax delimiters into prose checks.
+        try:
+            root_node = yaml.compose("\n".join(lines_list))
+        except yaml.YAMLError:
+            root_node = None
+        if root_node is not None:
+            def _walk_yaml(node: yaml.Node, key: str = "") -> None:
+                if isinstance(node, yaml.MappingNode):
+                    for k_node, v_node in node.value:
+                        k_name = k_node.value if isinstance(k_node, yaml.ScalarNode) else ""
+                        if k_name in YAML_SKIP_KEYS:
+                            continue
+                        _walk_yaml(v_node, str(k_name))
+                elif isinstance(node, yaml.SequenceNode):
+                    for item in node.value:
+                        _walk_yaml(item, key)
+                elif isinstance(node, yaml.ScalarNode) and node.tag == "tag:yaml.org,2002:str" and node.value:
+                    base_line = node.start_mark.line + 1
+                    for offset, sub in enumerate(node.value.split("\n")):
+                        sub = sub.rstrip("\r")
+                        if sub:
+                            result.setdefault(base_line + offset, []).append((key, sub))
+            _walk_yaml(root_node)
+            return result
         for n, line in enumerate(lines_list, start=1):
             s = line.strip()
             if not s or s.startswith("#"):
@@ -393,8 +430,9 @@ def _typography_findings(raw: str, *, strict_apostrophe: bool = True) -> Iterato
     if "„" in raw:
         without_guill = GUILLEMET_SPAN.sub(" ", _clean_for_typography(Q_TAG_SPAN.sub(" ", raw)))
         for m in INNER_QUOTES_UK.finditer(without_guill):
-            before = without_guill[: m.start()]
-            if before.count("«") <= before.count("»"):
+            before, after = without_guill[: m.start()], without_guill[m.end() :]
+            # Skip when „…“ lies inside an outer «…» split across JSON text-array lines (unclosed « before or unmatched » after).
+            if before.count("«") <= before.count("»") and after.count("»") <= after.count("«"):
                 span = m.group(0)
                 yield ("error", f"inner quotes „…“ used outside «…»: {_short(span)}",
                        "use Ukrainian guillemets «…» for outer quotations", "quotes", span)
@@ -545,6 +583,11 @@ def _forbidden_source_findings(raw: str, *, key: str, is_plan: bool) -> Iterator
                    "use Ukrainian authorities (ULIF, VESUM, СУМ-20, ЕСУМ, Правопис 2019)",
                    "forbidden-source", m[0])
             return
+    if (key == "source" or DICT_CONTEXT_RE.search(plain)) and (m := RU_LEXICOGRAPHER_SURNAME_RE.search(plain)):
+        yield ("error", f"forbidden Russian-language linguistic source «{m[0]}»",
+               "use Ukrainian authorities (ULIF, VESUM, СУМ-20, ЕСУМ, Правопис 2019)",
+               "forbidden-source", m[0])
+        return
     if m := RU_TLD_URL_RE.search(plain):
         yield ("error" if key == "source" else "warning", f"Russian-domain URL «{m[0]}»",
                "replace with a Ukrainian-language source (docs/best-practices/story-sources.md)",
@@ -558,7 +601,9 @@ def _forbidden_source_findings(raw: str, *, key: str, is_plan: bool) -> Iterator
                    "cite a Ukrainian-language dictionary (ULIF, СУМ-20, ВТС, ЕСУМ)",
                    "forbidden-source", snippet)
             return
-    if not FIRST_PRINT_NOTE_RE.search(plain) and (m := RU_BOOK_BAN_RE.search(plain)):
+    if not FIRST_PRINT_NOTE_RE.search(plain) and (
+        (m := RU_BOOK_BAN_ABBR_RE.search(plain)) or (m := RU_BOOK_BAN_TITLE_RE.search(plain))
+    ):
         yield ("warning", f"possible Russian-language source «{m[0]}»",
                "prefer a Ukrainian edition (docs/best-practices/russian-language-books.md)",
                "forbidden-source", m[0])
@@ -612,13 +657,13 @@ def _extract_own_text_for_names(path: Path) -> str:
         _walk(data)
         txt = QUOTED_ALL_RE.sub(" ", TAG_RE.sub(" ", _strip_historical_quotes("\n".join(parts))))
         if OLD_LINE_LETTER.search(txt):
-            txt = "\n".join(ln for ln in txt.splitlines() if len(OLD_LINE_LETTER.findall(ln)) <= 1)
+            txt = "\n".join(ln for ln in txt.split("\n") if len(OLD_LINE_LETTER.findall(ln)) <= 1)
         return txt
 
     if path.suffix.lower() == ".mdx":
         if raw.startswith("---\n") and (end := raw.find("\n---\n", 4)) != -1:
             raw = raw[end + 5 :]
-        txt = "\n".join(ln for ln in raw.splitlines() if ln and ln[0] not in "<`" and not ln.startswith(("import ", "export ")))
+        txt = "\n".join(ln for ln in raw.split("\n") if ln and ln[0] not in "<`" and not ln.startswith(("import ", "export ")))
         if "<" in txt:
             txt = TAG_RE.sub(" ", txt)
         if "«" in txt or "„" in txt or "“" in txt:
@@ -789,7 +834,7 @@ def scan_text(
 ) -> list[Finding]:
     """Findings on the given 1-based lines of ``text``; every line when ``lines`` is None."""
     is_plan = bool(PLAN.search(path.as_posix()))
-    lines_list = text.splitlines()
+    lines_list = [ln.rstrip("\r") for ln in text.split("\n")] if text else []
     try:
         current_page = path.resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
     except ValueError:
@@ -854,7 +899,17 @@ def changed_lines(base: str) -> dict[str, set[int] | None]:
 
 
 def _known_key(entry: dict[str, Any]) -> tuple[str, int, str, str, str]:
+    """Full display/sort key including line number."""
     return (str(entry["page"]), int(entry["line"]), str(entry["kind"]), str(entry["level"]), str(entry["text"]))
+
+
+def _ratchet_key(entry: dict[str, Any]) -> tuple[str, str, str, str]:
+    """Line-independent identity for ratchet comparisons so line shifts never block pruning."""
+    return (str(entry["page"]), str(entry["kind"]), str(entry["level"]), str(entry["text"]))
+
+
+def _error_counts(entries: list[dict[str, Any]]) -> Counter[tuple[str, str, str, str]]:
+    return Counter(_ratchet_key(e) for e in entries if str(e.get("level")) == "error")
 
 
 def _load_known_entries(raw: str) -> list[dict[str, Any]]:
@@ -868,7 +923,7 @@ def _load_known_entries(raw: str) -> list[dict[str, Any]]:
 
 
 def _check_known_ratchet(base: str) -> list[str]:
-    """Ensure scripts/audit/known_text_findings.json only gets shorter compared to ``base``."""
+    """Ensure known errors in scripts/audit/known_text_findings.json only shrink compared to ``base``."""
     merge_base = internal._git_output(["merge-base", base, "HEAD"]).strip()
     listed = internal._git_output(["ls-tree", "--name-only", merge_base, "--", KNOWN_FINDINGS_REL.as_posix()]).strip()
     known_path = PROJECT_ROOT / KNOWN_FINDINGS_REL
@@ -884,10 +939,12 @@ def _check_known_ratchet(base: str) -> list[str]:
         base_entries = _load_known_entries(internal._git_output(["show", f"{merge_base}:{KNOWN_FINDINGS_REL.as_posix()}"]))
     except (ValueError, KeyError, TypeError) as exc:
         return [f"{KNOWN_FINDINGS_REL} at {merge_base[:10]}: invalid ({exc})"]
-    base_keys = {_known_key(e) for e in base_entries}
+    base_counts = _error_counts(base_entries)
+    current_counts = _error_counts(current_entries)
     return [
-        f"{KNOWN_FINDINGS_REL}: added known finding {e['page']}:{e['line']} ({e['kind']}: {e['text']}); the list may only get shorter"
-        for e in current_entries if _known_key(e) not in base_keys
+        f"{KNOWN_FINDINGS_REL}: added known error {page} ({kind}: {text}); the list may only get shorter"
+        for (page, kind, level, text), count in sorted(current_counts.items())
+        if count > base_counts[(page, kind, level, text)]
     ]
 
 
@@ -958,11 +1015,17 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{kind} ({level}): {count}")
             if args.write_known:
                 if known_path.is_file() and not args.bootstrap_known:
-                    old_keys = {_known_key(e) for e in _load_known_entries(known_path.read_text(encoding="utf-8"))}
-                    if added := [r for r in rows if _known_key(r) not in old_keys]:
-                        for r in added[:20]:
-                            print(f"{r['page']}:{r['line']}: error: new finding not in known list: {r['kind']}: {r['text']}")
-                        print(f"{len(added)} new finding(s); known_text_findings.json may only get shorter")
+                    old_counts = _error_counts(_load_known_entries(known_path.read_text(encoding="utf-8")))
+                    new_counts = _error_counts(rows)
+                    added = [
+                        (page, kind, text)
+                        for (page, kind, level, text), count in sorted(new_counts.items())
+                        if count > old_counts[(page, kind, level, text)]
+                    ]
+                    if added:
+                        for page, kind, text in added[:20]:
+                            print(f"{page}: error: new finding not in known list: {kind}: {text}")
+                        print(f"{len(added)} new error(s); known_text_findings.json may only get shorter")
                         return 1
                 known_path.write_text(_format_known_json(rows), encoding="utf-8")
                 print(f"Wrote {len(rows)} known finding(s) to {KNOWN_FINDINGS_REL}")
@@ -970,16 +1033,20 @@ def main(argv: list[str] | None = None) -> int:
             if not known_path.is_file():
                 print(f"{KNOWN_FINDINGS_REL}: missing", file=sys.stderr)
                 return 1
-            known_keys = {_known_key(e) for e in _load_known_entries(known_path.read_text(encoding="utf-8"))}
-            current_keys = {_known_key(r) for r in rows}
-            new_errors = [r for r in rows if r["level"] == "error" and _known_key(r) not in known_keys]
-            stale = sorted(known_keys - current_keys)
-            for r in new_errors:
-                print(f"{r['page']}:{r['line']}: error: new {r['kind']}: {r['text']}")
-            if stale:
-                print(f"{len(stale)} fixed finding(s) still in {KNOWN_FINDINGS_REL}; run with --all-published --write-known to prune")
+            known_counts = _error_counts(_load_known_entries(known_path.read_text(encoding="utf-8")))
+            current_counts = _error_counts(rows)
+            new_errors = [
+                (page, kind, text)
+                for (page, kind, level, text), count in sorted(current_counts.items())
+                if count > known_counts[(page, kind, level, text)]
+            ]
+            stale_count = sum((known_counts - current_counts).values())
+            for page, kind, text in new_errors:
+                print(f"{page}: error: new {kind}: {text}")
+            if stale_count:
+                print(f"{stale_count} fixed error(s) still in {KNOWN_FINDINGS_REL}; run with --all-published --write-known to prune")
             print(f"{len(new_errors)} new error(s), {len(rows)} total finding(s) across published pages")
-            return 1 if new_errors or stale else 0
+            return 1 if new_errors or stale_count else 0
 
         ratchet_errors = [] if args.files else _check_known_ratchet(args.changed_vs_base)
         for msg in ratchet_errors:
