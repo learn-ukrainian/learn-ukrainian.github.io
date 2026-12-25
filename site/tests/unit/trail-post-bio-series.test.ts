@@ -31,6 +31,7 @@ import PersonPage from '../../src/pages/bio/[person].astro';
 import { loadPublished } from '../../src/trail-post/bio/catalog';
 import {
   decodeHtmlEntities,
+  htmlInlineToMarkdown,
   htmlToMarkdown,
   isFragmentNavigationLabel,
   renderBiographyMarkdown,
@@ -442,15 +443,72 @@ function summarizeMarkdownLine(line: string): string {
   return clean.length <= 56 ? clean : `${clean.slice(0, 56).trimEnd()}…`;
 }
 
+function parseFragment(html: string) {
+  const template = htmlParseWindow.document.createElement('template');
+  template.innerHTML = html;
+  return template;
+}
+
+function fragmentLinks(template: ReturnType<typeof parseFragment>) {
+  return [...template.content.querySelectorAll('a[href]')].filter((a) =>
+    a.getAttribute('href')!.trim().startsWith('#'),
+  );
+}
+
+function linkLabel(link: { textContent: string }): string {
+  return link.textContent.replace(/\s+/g, ' ').trim().replace(/\s*↗$/, '');
+}
+
+// Match occurrences in source order, even when two lines differ only by a link.
+// The exporter prefixes paragraph evidence and brackets internal codes.
+function sourceLineKey(line: string): string {
+  return line
+    .trim()
+    .replace(/^\*\*Абзац \d+\.\*\* /, '')
+    .replace(/[[\]]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function sourceNoteLines(story: Story) {
+  const lines = new Map<string, string[][]>();
+  const record = (line: string) => {
+    const key = sourceLineKey(line);
+    if (!key.match(STANDALONE_NOTE_CODE_RE)) return;
+    const occurrences = lines.get(key) ?? [];
+    occurrences.push(stripMarkdownProtectedSpans(line).match(STANDALONE_NOTE_CODE_RE) ?? []);
+    lines.set(key, occurrences);
+  };
+  // Bracket links ourselves so a regression in the exporter cannot hide a leak.
+  const bracketLinks = (html: string) => {
+    const template = parseFragment(html);
+    for (const link of fragmentLinks(template)) {
+      const label = linkLabel(link);
+      if (ONLY_NOTE_CODES_LINE_RE.test(label)) link.replaceWith(`[${label}]`);
+    }
+    return template.innerHTML;
+  };
+  for (const source of story.sources) record(`### ${source.title}`);
+  for (const picture of [story.opening, ...story.pictures]) {
+    record(`- ${htmlInlineToMarkdown(bracketLinks(picture.credit))}`);
+  }
+  for (const { html, baseHeadingLevel } of sourceSections(story)) {
+    htmlToMarkdown(bracketLinks(html), baseHeadingLevel, true).split('\n').forEach(record);
+  }
+  return lines;
+}
+
 function detectBareNoteCodesInMarkdown(entry: LoadedBiography): Violation[] {
   const violations: Violation[] = [];
   const notes = new Map<string, number>();
   const renderedNotes = new Map<string, number>();
   for (const { text } of storyStrings(entry.story)) {
-    for (const [, number] of text.matchAll(
-      /<sup\b[^>]*>\s*<a\b[^>]*\bhref\s*=\s*["']#ref-note(\d+)["']/gi,
-    )) {
-      notes.set(number, (notes.get(number) ?? 0) + 1);
+    if (!text.includes('#ref-note')) continue;
+    for (const link of parseFragment(text).content.querySelectorAll('sup > a[href]')) {
+      const number = link
+        .getAttribute('href')!
+        .trim()
+        .match(/^#ref-note(\d+)$/)?.[1];
+      if (number) notes.set(number, (notes.get(number) ?? 0) + 1);
     }
   }
   for (const [, number] of entry.markdown.matchAll(/\[прим\. (\d+)\]/gu)) {
@@ -466,24 +524,7 @@ function detectBareNoteCodesInMarkdown(entry: LoadedBiography): Violation[] {
       });
     }
   }
-  const sourceAnchorNoteCodes = new Set<string>();
-  const sourceHtml = [
-    ...entry.story.sources.flatMap((s) => s.body),
-    ...entry.story.chapters.flatMap((c) =>
-      c.paragraphs.flatMap((p) => (p.evidence ? [p.evidence] : [])),
-    ),
-  ];
-  for (const html of sourceHtml) {
-    for (const m of html.matchAll(/<a\b[^>]*href=(?:"#[^"]+"|'#[^']+')[^>]*>([\s\S]*?)<\/a>/gi)) {
-      const label = stripTagsToPlainText(m[1]).replace(/\s*↗$/, '').trim();
-      if (ONLY_NOTE_CODES_LINE_RE.test(label)) {
-        for (const token of label.matchAll(STANDALONE_NOTE_CODE_RE)) {
-          sourceAnchorNoteCodes.add(token[0]);
-        }
-      }
-    }
-  }
-
+  const sourceLines = sourceNoteLines(entry.story);
   const lines = entry.markdown.split('\n');
   let currentSection = '#';
   let inSources = false;
@@ -502,7 +543,16 @@ function detectBareNoteCodesInMarkdown(entry: LoadedBiography): Violation[] {
       continue;
     }
 
-    const stripped = stripMarkdownProtectedSpans(trimmed).trim();
+    const plain = inSources ? sourceLines.get(sourceLineKey(trimmed))?.shift() : undefined;
+    const stripped = stripMarkdownProtectedSpans(trimmed)
+      .replace(STANDALONE_NOTE_CODE_RE, (code) => {
+        if (!plain) return code;
+        const index = plain.indexOf(code);
+        if (index < 0) return code;
+        plain.splice(index, 1);
+        return '';
+      })
+      .trim();
     if (!stripped) continue;
 
     if (ONLY_NOTE_CODES_LINE_RE.test(stripped)) {
@@ -524,15 +574,12 @@ function detectBareNoteCodesInMarkdown(entry: LoadedBiography): Violation[] {
       continue;
     }
 
-    const tokens = [...stripped.matchAll(STANDALONE_NOTE_CODE_RE)].map((m) => m[0]);
-    for (const token of tokens) {
-      if (!inSources || sourceAnchorNoteCodes.has(token)) {
-        violations.push({
-          slug: entry.slug,
-          check: 'bare-note-code-markdown',
-          detail: `${currentSection} | ${token} | ${summarizeMarkdownLine(trimmed)}`,
-        });
-      }
+    for (const token of stripped.match(STANDALONE_NOTE_CODE_RE) ?? []) {
+      violations.push({
+        slug: entry.slug,
+        check: 'bare-note-code-markdown',
+        detail: `${currentSection} | ${token} | ${summarizeMarkdownLine(trimmed)}`,
+      });
     }
   }
 
@@ -695,9 +742,28 @@ function detectUnknownNotList(entry: LoadedBiography): Violation[] {
 
 // --- Check 7: Every Wikipedia citation requires a reason and counts toward the series ceiling ---
 function collectWikipediaCitations(entry: LoadedBiography) {
-  return storyStrings(entry.story).flatMap(({ location, text }) =>
-    wikipediaUrls(text).map((url) => ({ slug: entry.slug, location, url })),
-  );
+  return storyStrings(entry.story).flatMap(({ location, text }) => {
+    const urls = new Set<string>();
+    let visible = text;
+    if (text.includes('<')) {
+      const root = parseFragment(text).content;
+      for (const link of root.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href')!.trim();
+        const url = URL.parse(
+          href.startsWith('//') ? 'https:' + href : href.includes('://') ? href : 'https://' + href,
+        );
+        if (url && /^https?:$/.test(url.protocol) && /(^|\.)wikipedia\.org$/i.test(url.hostname))
+          urls.add(href);
+      }
+      root.querySelectorAll('*').forEach((node) => {
+        node.before(' ');
+        node.after(' ');
+      });
+      visible = root.textContent;
+    }
+    for (const url of wikipediaUrls(visible)) urls.add(url);
+    return [...urls].map((url) => ({ slug: entry.slug, location, url }));
+  });
 }
 
 // --- Check 8: Family node with an empty note ---
@@ -907,128 +973,55 @@ function detectAllStopsApproximate(
 }
 
 // --- Check 12: HTML-only control, fold, or button labels left in the Markdown edition ---
-function collectHtmlBlocksForControlCheck(story: Story): string[] {
-  return [
-    ...(story.afterword?.body ?? []),
-    ...story.witness,
-    story.unknown,
-    ...story.visit,
-    ...(story.media ?? []),
-    ...(story.reading ?? []),
-    ...(story.sentenceNote ?? []),
-    ...(story.exercises ?? []),
-    ...(story.family.list ?? []),
-    ...story.sources.flatMap((s) => s.body),
-  ];
-}
-
-function collectEmptyDetailsLabels(html: string): {
-  emptyFoldLabels: string[];
-  bareSummaryLabels: string[];
-} {
-  const emptyFoldLabels: string[] = [];
-  const tokenRe = /<\/?details\b[^>]*>/gi;
-  const stack: { openStart: number; innerStart: number }[] = [];
-  const topLevelRanges: [number, number][] = [];
-
-  for (const m of html.matchAll(tokenRe)) {
-    const tag = m[0];
-    const index = m.index!;
-    if (/^<\/details/i.test(tag)) {
-      const frame = stack.pop();
-      if (!frame) continue;
-      const inner = html.slice(frame.innerStart, index);
-      // Extract the direct <summary> for this <details> element (at nesting depth 0).
-      const directSummary = findDirectSummary(inner);
-      if (directSummary) {
-        const label = stripTagsToPlainText(directSummary.inner);
-        const rest = inner.slice(0, directSummary.start) + inner.slice(directSummary.end);
-        if (label && htmlToMarkdown(rest, 3).trim().length === 0) {
-          emptyFoldLabels.push(label);
-        }
-      }
-      if (stack.length === 0) {
-        topLevelRanges.push([frame.openStart, index + tag.length]);
-      }
-    } else if (!tag.endsWith('/>')) {
-      stack.push({ openStart: index, innerStart: index + tag.length });
-    }
-  }
-
-  let outsideDetails = '';
-  let cursor = 0;
-  for (const [start, end] of topLevelRanges) {
-    outsideDetails += html.slice(cursor, start) + ' ';
-    cursor = end;
-  }
-  outsideDetails += html.slice(cursor);
-
-  const bareSummaryLabels: string[] = [];
-  for (const m of outsideDetails.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
-    const label = stripTagsToPlainText(m[1]);
-    if (label) bareSummaryLabels.push(label);
-  }
-  return { emptyFoldLabels, bareSummaryLabels };
-}
-
-function findDirectSummary(
-  detailsInner: string,
-): { start: number; end: number; inner: string } | null {
-  const re = /<\/?(?:details|summary)\b[^>]*>/gi;
-  let detailsDepth = 0;
-  let summaryStart = -1;
-  let summaryInnerStart = -1;
-
-  for (const m of detailsInner.matchAll(re)) {
-    const tag = m[0];
-    const index = m.index!;
-    if (/^<details\b/i.test(tag) && !tag.endsWith('/>')) {
-      detailsDepth += 1;
-    } else if (/^<\/details/i.test(tag)) {
-      detailsDepth = Math.max(0, detailsDepth - 1);
-    } else if (detailsDepth === 0 && /^<summary\b/i.test(tag) && summaryStart === -1) {
-      summaryStart = index;
-      summaryInnerStart = index + tag.length;
-    } else if (detailsDepth === 0 && /^<\/summary/i.test(tag) && summaryStart !== -1) {
-      return {
-        start: summaryStart,
-        end: index + tag.length,
-        inner: detailsInner.slice(summaryInnerStart, index),
-      };
-    }
-  }
-  return null;
-}
-
 function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
-  const htmlBlocks = collectHtmlBlocksForControlCheck(entry.story);
   const controlLines = new Set<string>();
   const emptyFoldLines = new Set<string>();
   const bareSummaryLines = new Set<string>();
   const danglingAnchorLines = new Set<string>();
 
-  // Read the labels from the HTML so a correct exporter cannot hide them from the check.
-  for (const html of htmlBlocks) {
-    for (const m of html.matchAll(
-      /<div\b[^>]*(?:role="tablist"|class="[^"]*\bonly-js\b[^"]*")[^>]*>([\s\S]*?)<\/div>/gi,
-    )) {
-      const label = stripTagsToPlainText(m[1]);
+  const labelOf = (node: { textContent: string }) => node.textContent.replace(/\s+/g, ' ').trim();
+  // The exporter joins each section's array items before reading folds and siblings.
+  for (const { html } of collectHtmlSections(entry.story)) {
+    const template = parseFragment(html);
+    const root = template.content;
+    for (const summary of root.querySelectorAll('summary')) {
+      const label = labelOf(summary);
+      if (!label) continue;
+      const details = summary.closest('details');
+      if (!details) bareSummaryLines.add(label);
+      else if (
+        summary.parentElement === details &&
+        details.querySelector(':scope > summary') === summary
+      ) {
+        const copy = details.cloneNode(true);
+        copy.querySelector(':scope > summary')!.remove();
+        if (!htmlToMarkdown(copy.innerHTML, 3).trim()) emptyFoldLines.add(label);
+      }
+    }
+    root.querySelectorAll('svg,code').forEach((node) => node.replaceWith(' '));
+    for (const div of root.querySelectorAll('div[role="tablist"],div.only-js')) {
+      const label = labelOf(div);
       if (label) controlLines.add(label);
     }
-    // Every <button> except quote cards (.card) and inline glossary words (.word) is an HTML-only control.
-    for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
-      const [, doubleQuoted, singleQuoted] = m[1].match(/\bclass=(?:"([^"]*)"|'([^']*)')/i) ?? [];
-      const classes = (doubleQuoted ?? singleQuoted ?? '').split(/\s+/);
-      if (classes.includes('card') || classes.includes('word')) continue;
-      const label = stripTagsToPlainText(m[2]);
-      if (label) controlLines.add(label);
+    const control = 'button:not(.card):not(.word)';
+    for (const button of root.querySelectorAll(control)) {
+      let group = labelOf(button);
+      if (!group) continue;
+      controlLines.add(group);
+      // A dot can be part of a label. Join only consecutive siblings, in DOM order.
+      for (let next = button.nextSibling; next; next = next.nextSibling) {
+        if (
+          next instanceof htmlParseWindow.Comment ||
+          (next instanceof htmlParseWindow.Text && !next.textContent.trim())
+        )
+          continue;
+        if (!(next instanceof htmlParseWindow.Element) || !next.matches(control)) break;
+        group += ' · ' + labelOf(next);
+        controlLines.add(group);
+      }
     }
-    const { emptyFoldLabels, bareSummaryLabels } = collectEmptyDetailsLabels(html);
-    for (const label of emptyFoldLabels) emptyFoldLines.add(label);
-    for (const label of bareSummaryLabels) bareSummaryLines.add(label);
-
-    for (const m of html.matchAll(/<a\b[^>]*href=(?:"#[^"]+"|'#[^']+')[^>]*>([\s\S]*?)<\/a>/gi)) {
-      const label = stripTagsToPlainText(m[1]).replace(/\s*↗$/, '').trim();
+    for (const link of fragmentLinks(template)) {
+      const label = linkLabel(link);
       if (
         label &&
         !/^\d+$/.test(label) &&
@@ -1040,81 +1033,45 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
     }
   }
 
-  const lines = entry.markdown.split('\n');
+  const lines = entry.markdown
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
   const violations: Violation[] = [];
   let currentSection = '#';
-  let inSources = false;
   let inCodeFence = false;
-
-  const isJoinedControlLine = (line: string): boolean => {
-    if (controlLines.has(line)) return true;
-    if (!line.includes(' · ')) return false;
-    const parts = line.split(' · ').map((part) => part.trim());
-    return parts.length >= 2 && parts.every((part) => controlLines.has(part));
-  };
-
-  for (let i = 0; i < lines.length; i += 1) {
-    const trimmed = lines[i].trim();
-    if (/^```/.test(trimmed)) {
+  for (const [i, line] of lines.entries()) {
+    if (line.startsWith('```')) {
       inCodeFence = !inCodeFence;
       continue;
     }
-    if (inCodeFence || !trimmed) continue;
-    if (trimmed.startsWith('## ')) {
-      currentSection = trimmed;
-      inSources = trimmed === '## Джерела';
+    if (inCodeFence) continue;
+    if (line.startsWith('## ')) {
+      currentSection = line;
       continue;
     }
 
-    const label = trimmed.replace(/\*\*/g, '');
-    if (isJoinedControlLine(label)) {
-      let nextIdx = i + 1;
-      while (nextIdx < lines.length && !lines[nextIdx].trim()) nextIdx += 1;
-      const nextLine = lines[nextIdx]?.trim() ?? '';
-      // A <figcaption> renders as **Name** directly above a blockquote (> ...); do not confuse
-      // a quote attribution with an interactive button that happens to share the same text.
-      if (/^\*\*[^*]+\*\*$/.test(trimmed) && nextLine.startsWith('> ')) {
+    const label = line.replace(/\*\*/g, '');
+    const next = lines[i + 1] ?? '';
+    let kind: string;
+    if (controlLines.has(label)) {
+      // A bold figcaption above a quote is the attribution, even if a button shares its name.
+      if (/^\*\*[^*]+\*\*$/.test(line) && next.startsWith('> ')) continue;
+      kind = 'control';
+    } else if (emptyFoldLines.has(label)) {
+      kind = 'empty-fold';
+    } else if (bareSummaryLines.has(label)) {
+      if (next && !/^#{1,6}\s+/.test(next) && !bareSummaryLines.has(next.replace(/\*\*/g, '')))
         continue;
-      }
-      violations.push({
-        slug: entry.slug,
-        check: 'html-only-label-markdown',
-        detail: `${currentSection} | control | ${trimmed}`,
-      });
-      continue;
-    }
-
-    if (emptyFoldLines.has(label)) {
-      violations.push({
-        slug: entry.slug,
-        check: 'html-only-label-markdown',
-        detail: `${currentSection} | empty-fold | ${trimmed}`,
-      });
-      continue;
-    }
-
-    if (bareSummaryLines.has(label)) {
-      let nextIdx = i + 1;
-      while (nextIdx < lines.length && !lines[nextIdx].trim()) nextIdx += 1;
-      const nextLine = lines[nextIdx]?.trim() ?? '';
-      const nextLabel = nextLine.replace(/\*\*/g, '');
-      if (!nextLine || /^#{1,6}\s+/.test(nextLine) || bareSummaryLines.has(nextLabel)) {
-        violations.push({
-          slug: entry.slug,
-          check: 'html-only-label-markdown',
-          detail: `${currentSection} | empty-fold | ${trimmed}`,
-        });
-      }
-      continue;
-    }
-
-    if (!inSources && danglingAnchorLines.has(trimmed)) {
-      violations.push({
-        slug: entry.slug,
-        check: 'html-only-label-markdown',
-        detail: `${currentSection} | dangling-anchor | ${trimmed}`,
-      });
-    }
+      kind = 'empty-fold';
+    } else if (currentSection !== '## Джерела' && danglingAnchorLines.has(line)) {
+      kind = 'dangling-anchor';
+    } else continue;
+    violations.push({
+      slug: entry.slug,
+      check: 'html-only-label-markdown',
+      detail: `${currentSection} | ${kind} | ${line}`,
+    });
   }
 
   return dedupeViolations(violations);
@@ -1132,142 +1089,46 @@ afterAll(async () => {
 });
 
 // --- Check 13: data-reveal button visible text missing before its controlled panel in Markdown ---
-function collectHtmlSectionsForRevealCheck(story: Story): {
-  location: string;
-  html: string;
-  baseHeadingLevel: number;
-  keepStandaloneFragments: boolean;
-}[] {
+function section(
+  location: string,
+  content: string | string[],
+  baseHeadingLevel = 3,
+  keepStandaloneFragments = false,
+) {
+  const html = Array.isArray(content) ? content.join('\n') : content;
+  return { location, html, baseHeadingLevel, keepStandaloneFragments };
+}
+
+function sourceSections(story: Story) {
   return [
-    ...(story.afterword
-      ? [
-          {
-            location: `afterword.${story.afterword.id}`,
-            html: story.afterword.body.join('\n'),
-            baseHeadingLevel: 3,
-            keepStandaloneFragments: false,
-          },
-        ]
-      : []),
-    {
-      location: 'witness',
-      html: story.witness.join('\n'),
-      baseHeadingLevel: 3,
-      keepStandaloneFragments: false,
-    },
-    {
-      location: 'unknown',
-      html: story.unknown,
-      baseHeadingLevel: 3,
-      keepStandaloneFragments: false,
-    },
-    {
-      location: 'visit',
-      html: story.visit.join('\n'),
-      baseHeadingLevel: 3,
-      keepStandaloneFragments: false,
-    },
-    ...(story.media?.length
-      ? [
-          {
-            location: 'media',
-            html: story.media.join('\n'),
-            baseHeadingLevel: 3,
-            keepStandaloneFragments: false,
-          },
-        ]
-      : []),
-    ...(story.reading?.length
-      ? [
-          {
-            location: 'reading',
-            html: story.reading.join('\n'),
-            baseHeadingLevel: 3,
-            keepStandaloneFragments: false,
-          },
-        ]
-      : []),
-    ...(story.sentenceNote?.length
-      ? [
-          {
-            location: 'sentenceNote',
-            html: story.sentenceNote.join('\n'),
-            baseHeadingLevel: 3,
-            keepStandaloneFragments: false,
-          },
-        ]
-      : []),
-    ...(story.next?.body?.length
-      ? [
-          {
-            location: 'next.body',
-            html: story.next.body.join('\n'),
-            baseHeadingLevel: 3,
-            keepStandaloneFragments: false,
-          },
-        ]
-      : []),
-    ...(story.exercises?.length
-      ? [
-          {
-            location: 'exercises',
-            html: story.exercises.join('\n'),
-            baseHeadingLevel: 3,
-            keepStandaloneFragments: false,
-          },
-        ]
-      : []),
-    ...(story.family.list?.length
-      ? [
-          {
-            location: 'family.list',
-            html: story.family.list.join('\n'),
-            baseHeadingLevel: 3,
-            keepStandaloneFragments: true,
-          },
-        ]
-      : []),
-    {
-      location: 'world',
-      html: (story.world ?? []).join('\n'),
-      baseHeadingLevel: 3,
-      keepStandaloneFragments: true,
-    },
-    ...(['before', 'beside', 'after'] as const).flatMap((group) =>
-      story.family[group].map((member) => ({
-        location: `family.${group}.${member.name}`,
-        html: member.note,
-        baseHeadingLevel: 3,
-        keepStandaloneFragments: false,
-      })),
-    ),
-    {
-      location: 'sourceIntro',
-      html: story.sourceIntro,
-      baseHeadingLevel: 3,
-      keepStandaloneFragments: true,
-    },
+    section('sourceIntro', story.sourceIntro, 3, true),
     ...story.chapters.flatMap((chapter) =>
       chapter.paragraphs.flatMap((p) =>
-        p.evidence
-          ? [
-              {
-                location: `p.${p.n}.evidence`,
-                html: p.evidence,
-                baseHeadingLevel: 4,
-                keepStandaloneFragments: true,
-              },
-            ]
-          : [],
+        p.evidence ? [section(`p.${p.n}.evidence`, p.evidence, 4, true)] : [],
       ),
     ),
-    ...story.sources.map((source) => ({
-      location: `sources.${source.id}`,
-      html: source.body.join('\n'),
-      baseHeadingLevel: 4,
-      keepStandaloneFragments: true,
-    })),
+    ...story.sources.map((source) => section(`sources.${source.id}`, source.body, 4, true)),
   ];
+}
+
+function collectHtmlSections(story: Story) {
+  return [
+    ...(story.afterword ? [section(`afterword.${story.afterword.id}`, story.afterword.body)] : []),
+    section('witness', story.witness),
+    section('unknown', story.unknown),
+    section('visit', story.visit),
+    section('media', story.media ?? []),
+    section('reading', story.reading ?? []),
+    section('sentenceNote', story.sentenceNote ?? []),
+    section('next.body', story.next?.body ?? []),
+    section('exercises', story.exercises ?? []),
+    section('family.list', story.family.list ?? [], 3, true),
+    section('world', story.world ?? [], 3, true),
+    ...(['before', 'beside', 'after'] as const).flatMap((group) =>
+      story.family[group].map((member) => section(`family.${group}.${member.name}`, member.note)),
+    ),
+    ...sourceSections(story),
+  ].filter(({ html }) => html);
 }
 
 function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation[] {
@@ -1275,7 +1136,7 @@ function detectRevealButtonsMissingInMarkdown(entry: LoadedBiography): Violation
   const doc = htmlParseWindow.document;
   const markdown = entry.markdown.replace(/^(?: {2,}|- )(?=\S)/gm, '');
 
-  for (const section of collectHtmlSectionsForRevealCheck(entry.story)) {
+  for (const section of collectHtmlSections(entry.story)) {
     if (!/data-reveal/i.test(section.html)) continue;
     doc.body.innerHTML = section.html;
     try {
@@ -1499,7 +1360,7 @@ function detectInPageNavigationLeaks(entry: LoadedBiography): Violation[] {
   const template = htmlParseWindow.document.createElement('template');
 
   const fragments = [
-    ...collectHtmlSectionsForRevealCheck(entry.story).map(({ location, html }) => ({
+    ...collectHtmlSections(entry.story).map(({ location, html }) => ({
       location,
       html,
     })),
@@ -2573,6 +2434,78 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
       witness: ['<p>Текст свідчення [Л1].</p>'],
     });
     expect(detectBareNoteCodesInMarkdown(withBracketedCode)).toEqual([]);
+  });
+
+  it('distinguishes linked source codes from plain bibliography sigla, including sourceIntro', () => {
+    const entry = makeCleanSyntheticEntry({
+      opening: { ...makeCleanSyntheticEntry().story.opening, credit: 'Portrait Ф90 archive.' },
+      sourceIntro: '<p>See <a href = "#ref">Ф90</a> here.</p>',
+      sources: [
+        ...makeCleanSyntheticEntry().story.sources,
+        {
+          id: 'ref',
+          title: 'Books (Ф90)',
+          body: [
+            '<p>Book Ф90\u00a0edition.</p>',
+            '<p>Compare Ф90 with <a href="#ref">Ф90</a> below.</p>',
+          ],
+        },
+      ],
+    });
+    expect(detectBareNoteCodesInMarkdown(entry)).toEqual([]);
+    const markdown = entry.markdown.replaceAll('[Ф90]', 'Ф90');
+    expect(detectBareNoteCodesInMarkdown({ ...entry, markdown }).map((v) => v.detail)).toEqual([
+      '## Джерела | Ф90 | See Ф90 here.',
+      '## Джерела | Ф90 | Compare Ф90 with Ф90 below.',
+    ]);
+  });
+
+  it('counts only Wikipedia anchor hrefs and bare URLs, ignoring data-href and non-links', () => {
+    const wiki = 'https://en.wikipedia.org/wiki/';
+    const entry = makeCleanSyntheticEntry({
+      world: [
+        `<a data-href="${wiki}Fake" href="/other">Other</a><span href="${wiki}Wrong">Text</span>
+        <a href = "${wiki}Real">Real</a> ${wiki}Bare.`,
+      ],
+    });
+    expect(collectWikipediaCitations(entry).map((c) => c.url)).toEqual([
+      wiki + 'Real',
+      wiki + 'Bare',
+    ]);
+  });
+
+  it('keeps dots inside button labels and never joins controls across prose or paragraphs', () => {
+    const entry = makeCleanSyntheticEntry({
+      exercises: [
+        '<p><button>Show</button></p><p><button>Hide</button></p>',
+        '<button>Part A · Part B</button> <button>Close</button>',
+        '<button>Left</button> or <button>Right</button>',
+        '<button>One</button>',
+        '<button>Two</button>',
+      ],
+    });
+    const markdown = 'Show · Hide\nLeft · Right\nOne · Two\nPart A · Part B · Close';
+    expect(detectHtmlOnlyLabelsInMarkdown({ ...entry, markdown }).map((v) => v.detail)).toEqual([
+      '# | control | One · Two',
+      '# | control | Part A · Part B · Close',
+    ]);
+  });
+
+  it('recognizes nested empty folds and exact fragment links through quoted greater-than signs', () => {
+    const entry = makeCleanSyntheticEntry({
+      exercises: [
+        '<details><summary>Outer</summary>',
+        'Body<details title="a > b"><summary>Inner</summary></details></details>',
+        '<a data-href="#fake">Fake</a><a title="a > b" href = "#real">Real</a>',
+        '<sup><a data-href="#ref-note1">1</a></sup>',
+      ],
+    });
+    expect.soft(detectBareNoteCodesInMarkdown(entry)).toEqual([]);
+    const markdown = 'Outer\nInner\nFake\nReal';
+    expect(detectHtmlOnlyLabelsInMarkdown({ ...entry, markdown }).map((v) => v.detail)).toEqual([
+      '# | empty-fold | Inner',
+      '# | dangling-anchor | Real',
+    ]);
   });
 
   it('fails check 5 on straight Cyrillic apostrophes and straight Ukrainian quotes while ignoring URLs and code (defect class: bio_series_straight_typography_synthetic)', () => {

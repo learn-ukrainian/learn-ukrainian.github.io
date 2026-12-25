@@ -180,12 +180,6 @@ function activateReaderPanel(reader: HTMLElement | null, index: number): HTMLEle
     tab.tabIndex = active ? 0 : -1;
   });
 
-  if (reader) {
-    reader.dispatchEvent(
-      new CustomEvent('tp:panel-sync', { detail: { index: safeIndex } }),
-    );
-  }
-
   return panels[safeIndex] ?? null;
 }
 
@@ -550,7 +544,7 @@ export function initTrailPostLessonPlace(
 
     const canOfferClear =
       uiState === 'corrupt' ||
-      (currentRecord !== null && (uiState === 'default-on' || uiState === 'disabled'));
+      (currentRecord?.lesson && (uiState === 'default-on' || uiState === 'disabled'));
 
     if (canOfferClear && !confirmClearOpen) {
       clearButton = doc.createElement('button');
@@ -604,15 +598,15 @@ export function initTrailPostLessonPlace(
       confirmBtn.appendChild(createBilingualSpan(doc, 'clear', paired));
       confirmBtn.addEventListener('click', () => {
         cancelPendingRestore();
-        const cleared = clearPlaceRecord(getStorage());
+        const storage = getStorage();
+        const cleared = clearPlaceRecord(storage);
         confirmClearOpen = false;
         if (cleared.ok) {
-          currentRecord = null;
           pendingMemoryPosition = null;
           writeFailedInSession = false;
           hadKnownRecord = true;
           pausedAfterClear = true;
-          uiState = 'paused-cleared';
+          syncFromRead(readPlaceRecord(storage));
           statusAnnouncement = 'clearPlaceDone';
           render('resume-trigger');
         } else {
@@ -677,8 +671,8 @@ export function initTrailPostLessonPlace(
       clearButton.focus();
     } else if (focusTarget === 'resume-trigger' && resumeButton) {
       resumeButton.focus();
-    } else if (focusTarget === 'status' && statusEl) {
-      focusElementCleanly(statusEl);
+    } else if (focusTarget === 'status') {
+      focusElementCleanly(statusEl ?? badge);
     }
   };
 

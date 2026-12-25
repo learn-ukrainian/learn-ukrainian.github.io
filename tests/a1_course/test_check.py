@@ -6,6 +6,7 @@ import copy
 import html
 import json
 from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -434,6 +435,29 @@ def test_the_words_follow_the_word_table(
     page = lesson(PARTS, letters=ALL_LETTERS, text=text)
     code, out = run(tmp_path, capsys, page, table=table, row={**ROW, "kind": kind})
     assert (code, reason in out) == (1 if reason else 0, True), out
+
+
+def test_receipts_renew_sound_time_only_when_recording_changes(tmp_path: Path) -> None:
+    """Reusing a sound time after replacement would leave old teacher approvals in force."""
+    folder = tmp_path / "lesson-01"
+    folder.mkdir()
+    page = tmp_path / "dist/a1/lesson-01/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(lesson({}), encoding="utf-8")
+    receipt = folder / "receipt.json"
+    old = "2001-01-01T00:00:00Z"
+    sound = {SOUND: {"sha256": "a" * 64, "loudness": -18}}
+    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": sound, "sound_recorded_at": old}))
+    course_data = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+    with patch.object(check, "listen", return_value=sound):
+        check.check_lesson(1, [page], course_data, tmp_path / "dist", tmp_path, tmp_path, write=True)
+        assert json.loads(receipt.read_text())["sound_recorded_at"] == old
+        sound[SOUND]["sha256"] = "b" * 64
+        check.check_lesson(1, [page], course_data, tmp_path / "dist", tmp_path, tmp_path, write=True)
+    renewed = json.loads(receipt.read_text())
+    assert renewed["sound"] == sound
+    timestamp = datetime.fromisoformat(renewed["sound_recorded_at"])
+    assert timestamp.tzinfo == UTC and timestamp > datetime.fromisoformat(old)
 
 
 def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
