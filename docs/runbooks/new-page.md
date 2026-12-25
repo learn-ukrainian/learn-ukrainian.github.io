@@ -7,12 +7,14 @@ last_verified: 2026-12-25
 review_in_days: 60
 blind_trial_verified: 2026-12-25
 verified_against:
+  - plans/workflow/a1.json
+  - plans/a1-course/README.md
   - scripts/a1_course/check.py
   - scripts/a1_course/sound.py
-  - scripts/a1_course/vowels.py
-  - scripts/story_checks/check.py
-  - site/scripts/source-check.mjs
-  - site/src/trail-post/history/import.ts
+  - scripts/review/teacher_read.py
+  - site/src/trail-post/bio/build-fixture.mjs
+  - site/src/trail-post/history/build-fixture.ts
+  - docs/runbooks/one-page-one-pull-request.md
 ---
 
 # New Page Runbook
@@ -21,82 +23,163 @@ Read [Writer Onboarding](../onboarding/writer.md) first.
 
 ## When to use
 
-Use this runbook to create or advance a new Ukrainian learner page — an **A1 lesson** (`a1/lesson-NN`), a **biography** (`bio/<slug>`, lowercase hyphenated slug), or a **history lesson** (`hist/<slug>`) — from first source or plan to publication and live check. For a fault on an already-public page, use [Repair a Public Page](repair-page.md).
+For a new A1 lesson (`a1/lesson-NN`), life (`bio/<slug>`) or history lesson (`hist/<slug>`), from the first source to the
+look at the public page. For a page that is already public, use [Repair a public page](repair-page.md).
 
-## Steps
+Your order names the page, one stage and your paths. If one of them is missing, ask before you begin, also when the order just
+says "write the life of X". Do that one stage, push it and report to the coordinator, who starts the next one.
 
-### Common to every page kind
+## Steps: an A1 lesson
 
-1. **One branch, one PR.** Every page uses one branch and one PR from first source/draft to publication ([One Page, One Pull Request](one-page-one-pull-request.md)). Work in your dispatch worktree (never `main`). Open the draft PR with `[hold]` and the `hold` label early (for bio/history, at claim 10; push after each section; cap excerpts at 25 words):
-   ```bash
-   "$LU_PYTHON" -m lu_machinery.publish pr-create --draft --title "[hold] <type>(<scope>): <title>" \
-     --body-file <body.md> --base main --head <branch>
-   "$LU_PYTHON" -m lu_machinery.publish pr-edit --number <PR> --add-labels hold
-   ```
-   Joining an existing branch: accept ownership (`"$LU_PYTHON" -m lu_machinery.orchestration.pr_ownership accept --pr <PR> --repo learn-ukrainian/learn-ukrainian.github.io`), never rebase/rewrite earlier commits (`git merge origin/main` only), and cap write commits at **two model families** so the third stays clean for review. Every commit carries `X-Agent: <agent>/<task-id>` and `X-Verified: <commands>`.
-2. **Source and material gate.** Follow [Story and Lesson Source Rules](../best-practices/story-sources.md): no Russian-language sources, no СУМ-11, no Soviet commentary. **A life without enough reliable material stays out** — stop and message the coordinator.
-3. **Teacher reading before review of record.** After deterministic checks pass, **Gemini Neon** (`gemini-4-neon-high`) reads the finished page with three inputs: the tutor text (path from `LU_TEACHER_TUTOR_PATH` or `--tutor`, supplied by the environment/coordinator and never committed; ask the coordinator if unset), the built page (learner text + tiled phone screenshots), and the plan + standing decisions (`scripts/review/teacher_read.py`, PR #14576). The page worker settles every `MUST` point — **repair or decline with proof** (no silent drops; forward plan doubts apart) — and Gemini Neon **reads what changed again** until nothing wrong is left.
-4. **Publication metadata before final review.** Commit `"published": true`, the `whats_new` field inside `entry.json` / `lesson.json`, and `site/src/data/bio/series.json` (for biographies) **before** running the final exact-head review of record and CI Gate. Flipping `published` does not change the learner-text fingerprint, whereas committing after review voids exact-head approval and CI.
-5. **Independent Ukrainian review of record.** A third-family reviewer checks the exact pushed final head with `sources` MCP via [review-loop](../../agents_extensions/shared/skills/review-loop/SKILL.md) (`lu_machinery.review.tiers`, `closeout_cli resolve-reviewer`, `--review-profile ukrainian`, `record_cf_verdict`).
-6. **Owner read, landing, and live check.** Where required (check `owner_read.applies_to` in `plans/workflow/a1.json`, or any open owner question), record human approval: `.venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <approval-url-or-#N>`. Save `gh issue view` and `gh pr view` JSON to `$LU_TASK_SCRATCH` and run `.venv/bin/python -m scripts.review.teacher_read check-conditions --issue-json <issue.json> --pr-json <pr.json>` (plus `--receipt <receipt.json>` for A1; without these inputs it checks nothing). Confirm `teacher_read check`, exact-head `APPROVE`, and green CI Gate. Check queue mode (`"$LU_PYTHON" -m lu_machinery.publish read queue-status --repo learn-ukrainian/learn-ukrainian.github.io --number <PR> --branch main` -> `isMergeQueueEnabled`), clear `[hold]`/`hold`, run `publish pr-ready` and `publish pr-merge --repo learn-ukrainian/learn-ukrainian.github.io --number <PR> --match-head <sha> --expect-queue <true|false>`. After the merge commit's Pages deploy finishes, inspect `https://learn-ukrainian.github.io/<a1|bio|hist>/<slug>/` and record `teacher_read record-live <page> --url <public-url>`.
+[`plans/workflow/a1.json`](../../plans/workflow/a1.json) holds the steps, their order, who does each and its proof. The
+[A1 course guide](../../plans/a1-course/README.md) says how to do them. The table of steps belongs here:
 
-### A1 lessons (`a1/lesson-NN`)
+<!-- BEGIN GENERATED: workflow-steps src="plans/workflow/a1.json" -->
+<!-- END GENERATED: workflow-steps -->
 
-The canonical A1 steps live in [`plans/workflow/a1.json`](../../plans/workflow/a1.json) (PR #14576). **Do not copy the step list by hand** — read `plans/workflow/a1.json` directly until the generated table renders in the slot below.
+It stays empty until our tools can write it from the file. Do not fill it in by hand. Print the steps instead:
 
-> *Generated workflow-steps table slot (`plans/workflow/a1.json`):* open `plans/workflow/a1.json` and follow `steps[]` in `needs` order; each step names `redo.role` (owner), `redo.invalidates` (downstream steps to rerun after edits), `inputs`, `proof`, and `applies_to`.
-
-Binding A1 rules: **only taught letters** in print (L1–6 words with untaught letters are `ear` in `plans/a1-course/words.tsv`, heard only); **handwriting from lesson 1 is full and never optional** (`guide` block directly before each practice, `guided: true`, Ukrainian school copybook); **sound order** is **Anna Ohoiko** free recordings -> **Wikimedia Commons** (file + free-licence link) -> **our own computer voice** ([Computer Voice](computer-voice.md)), never unconsented voices, and a transcript-only model never counts as a listener (`scripts.a1_course.check --receipts` writes the `sound` section of `receipt.json` from local audio models; never hand-edit it, except to add `"listened": true` after a person has listened to a `Doubtful` recording).
-
-Commands (writer / sound worker / coordinator):
 ```bash
-.venv/bin/python plans/a1-course/check_words.py
-npm --prefix site run build:shell
-.venv/bin/python -m scripts.a1_course.check <N> --receipts --page "$LU_TASK_SCRATCH/doubts.html"
-.venv/bin/python -m scripts.a1_course.vowels <list.tsv> --page "$LU_TASK_SCRATCH/doubts.html"
-(cd site && ./node_modules/.bin/playwright test e2e/a1-lessons.spec.ts)
-.venv/bin/python -m scripts.review.teacher_read check-a1 <N> --allow-preview
-.venv/bin/python -m scripts.review.teacher_read prepare a1/lesson-<NN> --out-dir "$LU_TASK_SCRATCH/read" --allow-preview --parts
-.venv/bin/python -m scripts.review.teacher_read record a1/lesson-<NN> --model gemini-4-neon-high --read-fingerprint <fp> --allow-preview
-.venv/bin/python -m scripts.review.teacher_read check
+jq -r '.steps[] | "\(.id) (\(.redo.role)): \(.title)"' plans/workflow/a1.json
 ```
 
-### Biographies (`bio/<slug>`) and history lessons (`hist/<slug>`)
+What the guide does not tell you:
 
-Biographies and history lessons will get `plans/workflow/bio.json` and `plans/workflow/hist.json` soon. Complete your assigned stage and hand back to the coordinator so the next stage runs on the required model family.
+- **On `main` no lesson is hidden.** Every `site/src/data/a1/lessons/lesson-NN/lesson.ts` there is a public page. Until the
+  lesson is finished it stays in its held pull request, and CI stays red: `teacher_read check` names each step that
+  has no record yet.
+- **The computer voice is not ready for lessons.** The lesson check accepts only recordings by Anna Ohoiko and from
+  Wikimedia Commons ([Computer Voice](computer-voice.md), section 1). If neither has the word, ask the coordinator.
 
-> *Generated workflow-steps table slot (`plans/workflow/bio.json`, `plans/workflow/hist.json` — pending).*
+Build and check lesson N (`NN` has two digits):
 
-| Stage | Who | Action & command |
-| --- | --- | --- |
-| 1. Sources | Collector (Family A) | Write numbered claims (<=25-word excerpts, pages, links, fact/dispute/guess/legend) in `plans/bio-drafts/<slug>-sources/sources.md` (or history dossier/source pack under `plans/history-drafts/<slug>/`), saving cited pages + SHA-256 hashes alongside. Open single `[hold]` draft PR at claim 10; push per section; spot-check 30 random claims (or all claims if fewer than 30). Stop if material is insufficient (life stays out). |
-| 2. First text | First writer (Family B) | Write `plans/<bio\|history>-drafts/<slug>/{scenes.md,draft.md,fact-check.md}` (>=20 candidate scenes; bio ~2,500–3,300 words, 8–12 map stops, 40–55 stressed word cards, 8–12 free-licence pictures, open «Після розповіді» questions with no quiz/answer keys; history ~1,900–2,000 words, 25–30 cards, myths + evidence). Push to the same branch. |
-| 3. Second text & hidden page | Second writer (Family A) | Edit `draft.md`; write `changes.md` and `additions.md` (verify every added/changed fact in the opened source before building the page). Build hidden page (`"published": false`): `site/src/data/bio/entries/<slug>/entry.json` with its images in that folder (structural model: `site/src/data/bio/entries/danylo-romanovych/entry.json`), or import history (`cd site && node src/trail-post/history/import.ts ../plans/history-drafts/<name> --slug <slug> --year=<Y> --era <era>`). Run `.venv/bin/python -m scripts.story_checks <bio\|hist>/<slug> --receipts` (valid non-dictionary forms go in `site/src/data/language-checks/accepted.json` with source) and `cd site && ./node_modules/.bin/vitest run tests/unit/trail-post-<bio\|history>-series.test.ts`. Inspect at 390px and 1440px (`npm --prefix site run build:trail-post` + `preview:trail-post`, or `node src/trail-post/history/build-fixture.ts`; screenshots in `$LU_TASK_SCRATCH`). |
-| 4. Source check & repairs | Two read-only checkers (two companies, neither wrote page), then repair editor (Family A or B) | `npm --prefix site run source:order -- <bio\|hist>/<slug>` (`--all` for checker 2); record both before edits: `npm --prefix site run source:record -- <bio\|hist>/<slug> --answer <file> --checker "<model>" --wrote "<writer>"`. Open the source for each finding: fix true faults everywhere on the page, or keep false ones (`--keep <fault>="<source>"`). Re-check changed sentences with one checker; refresh `scripts.story_checks ... --receipts`. |
-| 5. Teacher reading & repairs | Gemini Neon (read-only), page worker, Gemini Neon reread | `npm --prefix site run build:shell`; `teacher_read prepare\|start <bio\|hist>/<slug> --out-dir "$LU_TASK_SCRATCH/read"`; settle every `MUST` (repair or decline with proof); reread changed parts; `teacher_read record ...`. |
-| 6. Publish prep, review & land | Coordinator & reviewer (Family C, read-only) | Commit `"published": true`, `whats_new` (in `entry.json`/`lesson.json`), and `site/src/data/bio/series.json`; push final head; run `review-loop` (`--review-profile ukrainian`, `record_cf_verdict`) alongside CI; confirm `teacher_read check` and `teacher_read check-conditions --issue-json <issue.json> --pr-json <pr.json>`; land (`publish pr-ready` + `pr-merge`); then `teacher_read record-live <bio\|hist>/<slug> --url https://learn-ukrainian.github.io/<bio\|hist>/<slug>/`. |
+```bash
+npm --prefix site run build:shell
+.venv/bin/python -m scripts.a1_course.check N --receipts --page "$LU_TASK_SCRATCH/doubts.html"
+.venv/bin/python -m scripts.review.teacher_read check-a1 N
+(cd site && ./node_modules/.bin/playwright test e2e/a1-lessons.spec.ts)
+```
+
+Then follow [Teacher reading](#teacher-reading) and [Publication](#publication).
+
+## Steps: a life or a history lesson
+
+These kinds have no workflow file yet. [One Page, One Pull Request](one-page-one-pull-request.md) has the stages, who does
+each, the files and the state of the pull request. For your stage, open:
+
+| Stage | Instructions |
+| --- | --- |
+| 1. Sources | [How One Biography Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-biography-is-made), step 1, and the [source rules](../best-practices/story-sources.md) |
+| 2. First text | [Order for the first writer](../bio-epic/orders-first-writer.md) |
+| 3. Second text and hidden page | [Order for the second writer](../bio-epic/orders-second-writer.md) and [Dictionary Check](language-checks.md) |
+| 4. Every statement against its source | [Every Statement Against Its Source](../bio-epic/source-check.md) |
+| 5. Teacher reading | [Teacher reading](#teacher-reading) |
+| 6. Review and landing | [Publication](#publication) |
+
+A history lesson has other sources, another size and another way into the site:
+[How One History Lesson Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-history-lesson-is-made) and
+[History lessons on the site](../../site/src/trail-post/history/README.md).
+
+**To see a hidden page,** build a test copy of the section. No normal build shows it. The command prints the folder of the
+built copy, `<dist>`:
+
+```bash
+(cd site && node src/trail-post/bio/build-fixture.mjs)      # lives
+(cd site && node src/trail-post/history/build-fixture.ts)   # history lessons
+```
+
+The copy of the lives needs the number `person` of `entry.json` in `order` of `site/src/data/bio/series.json`. Add it for
+the build, and do not commit it before publication.
+
+## Teacher reading
+
+Gemini Neon reads the finished page as a teacher. `<page>` is `a1/lesson-NN`, `bio/<slug>` or `hist/<slug>`. `prepare`
+and `record` need the private tutor text: set `LU_TEACHER_TUTOR_PATH` or add `--tutor <file>`. If you have neither, ask the
+coordinator. The text never goes into the repository.
+
+1. **Prepare.** This prints the fingerprint of the page text and writes a brief for each part and one for the whole page. Add
+   `--dist <dist>` for a hidden page:
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read prepare <page> --out-dir "$LU_TASK_SCRATCH/read" --parts
+   ```
+
+2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files.
+3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
+   accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
+   again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about doubts on the plan.
+4. **Record** the reading, with the fingerprint of the text that was read last and the real times in UTC
+   (`YYYY-MM-DDTHH:MM:SSZ`):
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read record <page> --model gemini-4-neon-high \
+     --read-fingerprint <fingerprint> --must-file <must.json> --could <number of COULD points> \
+     --recorded-at <first reading> --step-ts teacher_reread=<last reading>
+   ```
+
+   `must.json` is a list of objects with `place`, `issue`, `status` (`repaired` or `declined`) and, for `declined`, `proof`.
+   Each run writes the whole record again, so give every option again.
+
+**An A1 record also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. Two come from
+elsewhere: `sound` from the receipt and `owner_read` from its own record. Add `final_read` (when the final review ended) and
+`publish` (when you freeze the page for landing) at the end. That commit moves the head, so the old approval and the old CI
+run no longer count. The reviewer of record confirms the new head, and CI runs again.
+
+## Publication
+
+The coordinator does this, or you when your order says so.
+
+1. **Switch the page on in its own pull request, before the review of record.** A life: `"published": true` and
+   `whats_new` in `entry.json`, and its place in `series.json`. A history lesson: `published` and `whats_new` in
+   `lesson.json`. An A1 lesson has no switch.
+2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
+   comes from a model family that has no commit on the branch.
+3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the
+   teacher record holds a question for the owner or a doubt about the plan. Only the owner approves. You record the link:
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read record-owner <page> --approved-by owner --source <link or #number>
+   ```
+
+4. **Prove that nothing is open.** For every kind of page, run the block after "Before step 13" in the
+   [A1 course guide](../../plans/a1-course/README.md#how-a-lesson-is-made). It collects the issue, the pull request and its
+   review threads for `check-conditions`, which checks nothing without them. Then, on a fresh `build:shell`:
+   `.venv/bin/python -m scripts.review.teacher_read check`.
+5. **Land** with the `full-send` skill, when the approval and green CI are on the same head. Take off `[hold]` and the `hold`
+   label first.
+6. **Look at the public page** when the site is deployed, and record it:
+
+   ```bash
+   .venv/bin/python -m scripts.review.teacher_read record-live <page> --url https://learn-ukrainian.github.io/<page>/
+   ```
+
+   The page's pull request is merged by then. Ask the coordinator which one carries this record.
 
 ## Proof of each step
 
-| Step | Committed or recorded proof |
+| Step | Proof |
 | --- | --- |
-| Sources / drafts | `plans/a1-course/lessons/lesson-<NN>/plan.md`; for bio/history, `plans/<bio\|history>-drafts/<slug>-sources/sources.md` (or history dossier under `plans/history-drafts/<slug>/`) and `plans/<bio\|history>-drafts/<slug>/{scenes.md,draft.md,fact-check.md,changes.md,additions.md}` |
-| A1 checks & sound | `plans/a1-course/lessons/lesson-<NN>/receipt.json` (0 faults; `sound` section written by `scripts.a1_course.check --receipts`) + green `e2e/a1-lessons.spec.ts` |
-| Bio / history dictionary & source check | `site/src/data/language-checks/<bio\|hist>/<slug>.json` (0 faults) + `site/src/data/source-checks/<bio\|hist>/<slug>.json` (`may be public`) + green `trail-post-<bio\|history>-series.test.ts` |
-| Teacher reading | `plans/teacher-reads/<page>.json` (current fingerprint, 0 open `MUST`; `teacher_read check` exit 0) |
-| Review, owner read, live check | Exact-head `APPROVE` (`record_cf_verdict`) + green CI Gate; `plans/teacher-reads/owner-reads/<page>.json` when required; `plans/teacher-reads/live-checks/<page>.json` after Pages deploy |
+| A1 steps | The `proof` of each step in `plans/workflow/a1.json` |
+| Life or history, stages 1–4 | The files that [One Page, One Pull Request](one-page-one-pull-request.md) lists for the stage |
+| Teacher reading | `plans/teacher-reads/<page>.json` |
+| Owner reading | `plans/teacher-reads/owner-reads/<page>.json` |
+| Review and landing | The recorded approval and a green CI Gate on the head that was merged |
+| Look at the public page | `plans/teacher-reads/live-checks/<page>.json` |
 
 ## When a step fails
 
-- **Thin biography material:** stop; the life stays out. Report missing Ukrainian/primary sources to the coordinator.
-- **Wrong or doubtful A1 sound:** `Wrong` stops the lesson and **must be replaced** (`"listened": true` never clears it). `Doubtful` stops until a human listens via `--page doubts.html` and adds `"listened": true`.
-- **Stale receipt or changed text:** follow `redo.invalidates` in `plans/workflow/a1.json` (or stages 3–6 for bio/history); refresh receipts and rerun invalidated steps before review.
-- **Blocked gate, third-family commit, or shared-file fault:** stop and message the coordinator; never bypass checks or edit outside owned paths.
+- **Too little reliable material for a life:** stop. The life stays out. Report what is missing.
+- **A recording is `Wrong`:** take another one. **`Doubtful`:** a person must listen. Send the coordinator the page
+  `doubts.html`, and never set `"listened": true` yourself.
+- **The text changed after a check:** the later checks no longer count. For A1, repeat the steps in `redo.invalidates` of the
+  step you changed. For the others, repeat the dictionary check, the comparison of the changed sentences, the teacher
+  reading and the review.
+- **`teacher_read check` names another page or a shared file:** do not repair it. Tell the coordinator.
 
 ## Who decides
 
-- **Writer / page worker:** prose, scenes, word cards, exercises, deterministic repairs within owned paths.
-- **Teacher reader (Gemini Neon):** flags learner faults (`MUST`) and taste notes (`COULD`); does not edit files or judge recordings.
-- **Ukrainian reviewer (third family):** formal `APPROVE` or `CHANGES_REQUESTED` on the exact head.
-- **Coordinator (`claude-cto` or stream driver):** dispatches stages, grants paths, settles plan doubts, removes `[hold]`, lands PRs.
-- **Owner:** approves plan changes, owner-read pages, standing decisions, and whether a thin biography stays out.
+- **You:** the text, the exercises and the repairs inside your paths.
+- **Gemini Neon as teacher:** what a learner would stumble over. It judges no recordings.
+- **The reviewer of record:** whether this exact version is good enough.
+- **The coordinator:** the order of stages, more paths, doubts about the plan, and when a page goes public.
+- **The owner:** changes of the plan, the owner reading and the standing rules.
