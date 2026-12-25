@@ -79,7 +79,8 @@ def lesson(parts: dict[str, dict], *, title: str = "Hello!", number: str = "Less
         for n, (name, props) in enumerate(parts.items(), 1)
     )
     return (
-        f"<html><body><main><p>{number}</p><h1>{title}</h1><p>Ukrainian has no articles.</p>{text}{letters}{exercises}{after}"
+        f"<html><body><main><p>{number}</p><h1>{title}</h1><p>Ukrainian has no articles.</p>"
+        f"<p id='main-text'>{'кіт ' * 15}</p>{text}{letters}{exercises}{after}"
         "<section id='words'><h2>Words from this lesson</h2><ul><li><button>кіт</button><span>cat</span></li></ul></section>"
         "</main></body></html>"
     )
@@ -90,7 +91,7 @@ ALL_LETTERS = island("LetterGrid", {"letters": [
 ]})  # fmt: skip
 
 
-ROW = {"lesson": 1, "unit": 1, "title": "Hello!", "kind": "lesson"}
+ROW = {"lesson": 1, "unit": 1, "title": "Hello!", "kind": "lesson", "teaches": "letters", "closed_set": ""}
 TAUGHT = "кіт кит сир вона́ та́то ка́ва вода́ я зва́ти до́брий день так ні ма́ма"
 TABLE = [
     {"lesson": 1, "word": plain(word), "lemma": plain(word), "stressed": word, "also": "", "first_met": "read"}
@@ -151,7 +152,9 @@ def run(
 def test_a_good_lesson_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Defect class: a check that fails on good text, or an exercise type with a rule that no test covers."""
     assert PARTS.keys() == RULES.keys()
-    assert run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS)) == (0, "0 fault(s) in 1 lesson(s)\n")
+    code, out = run(tmp_path, capsys, lesson(PARTS, letters=ALL_LETTERS))
+    advice, result = out.splitlines()
+    assert "% Ukrainian" in advice and (code, result) == (0, "0 fault(s) in 1 lesson(s)")
 
 
 SORRY = "Sorry, I don't understand"
@@ -323,7 +326,8 @@ def test_the_whole_outline_can_pass() -> None:
     assert faults == []
 
     page.lines = [Line(line, "talk", "text", False) for line in ("Lesson 2", "Дя́кую! Будь ла́ска!")]
-    assert course.course_faults(page, {"title": page.title}, words, tables.LETTERS) == []
+    page.passage = ["кіт"] * 15
+    assert course.course_faults(page, {**ROW, "lesson": 2, "title": page.title}, words, tables.LETTERS) == []
 
 
 def test_the_word_list_gives_the_meaning(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -433,7 +437,8 @@ def test_the_words_follow_the_word_table(
 ) -> None:
     """Defect class: a lesson uses words the learner has not met, or leaves out its own."""
     page = lesson(PARTS, letters=ALL_LETTERS, text=text)
-    code, out = run(tmp_path, capsys, page, table=table, row={**ROW, "kind": kind})
+    row = {**ROW, "kind": kind, "teaches": "review" if kind == "review" else "letters"}
+    code, out = run(tmp_path, capsys, page, table=table, row=row)
     assert (code, reason in out) == (1 if reason else 0, True), out
 
 
@@ -447,7 +452,7 @@ def test_receipts_renew_sound_time_only_when_recording_changes(tmp_path: Path) -
     receipt = folder / "receipt.json"
     old = "2001-01-01T00:00:00Z"
     sound = {SOUND: {"sha256": "a" * 64, "loudness": -18}}
-    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": sound, "sound_recorded_at": old}))
+    receipt.write_text(json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": sound, "sound_recorded_at": old}))
     course_data = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": TABLE}.__getitem__, LETTERS=[])
     with patch.object(check, "listen", return_value=sound):
         check.check_lesson(1, [page], course_data, tmp_path / "dist", tmp_path, tmp_path, write=True)
@@ -485,12 +490,16 @@ def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytes
     places = ["--dist", str(tmp_path / "dist"), "--data", str(tmp_path), "--receipt-dir", str(tmp_path)]
     course = SimpleNamespace(table={"lessons.tsv": [ROW], "words.tsv": []}.__getitem__, LETTERS=["маотук"])
     problem = {"problems": [{"form": "кушать", "locations": [[1, 0, 6]]}]}
+    moved = {"word": "брати́", "phrase": "два брати́", "expected": ["бра́ти"]}
     with (
         patch.object(check, "tables", lambda: course),
         patch("scripts.verification.vesum.verify_words", lambda _: vesum),
         patch("scripts.verification.stress.verify_stresses", stresses),
         patch("scripts.verification.check_text.check_text", lambda **_: problem),
+        patch("scripts.verification.stress.check_sentence_stress", lambda text: [moved] if "брати" in text else []),
     ):
+        old = json.dumps({"ukrainian": {**facts(folder / "index.html")}})  # written before phrases were checked
+        (tmp_path / "lesson-01/receipt.json").write_text(old, encoding="utf-8")
         check.main([*places, "--receipts"])
         out = capsys.readouterr().out
         check.main([*places, "--receipts"])
@@ -501,6 +510,7 @@ def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytes
     assert receipt["words"]["олена"] == {"lemmas": ["Олена"], "stress": ["оле́на"], "name": "always"}
     assert receipt["words"]["роман"] == {"lemmas": ["Роман", "роман"], "stress": ["ро́ман", "рома́н"], "name": "always"}
     assert receipt["words"]["зима"]["name"] == "perhaps"
+    assert receipt["phrases"] == []
     assert receipt["russianisms"] == [{"form": "кушать", "place": "Hello!"}]
     assert "for a person: no dictionary has the stress of “кушать”" in out
     assert "for a person: “за́мок” can also be “замо́к”" in out

@@ -398,6 +398,9 @@ files:
   scripts/review/settle.py:
     reason: Language-seat settle of one quoted construction or absence in a lesson or plan.
     role: product
+  scripts/review/teacher_read.py:
+    reason: Prepares and records the teacher's reading of a lesson page.
+    role: product
   scripts/review/validate/__init__.py:
     reason: Re-exports the lesson and plan review validator, which is product.
     role: product
