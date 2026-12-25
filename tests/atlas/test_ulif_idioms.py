@@ -775,3 +775,74 @@ def test_build_fails_on_missing_raw_pages_and_enforces_min_proof_sample_size(tmp
     assert summary["counts"]["ulif_phraseology_pages"] == 1
     assert summary["counts"]["ulif_missing_raw_pages"] == 1
     assert summary["counts"]["ulif_missing_raw_entries"] == ["око#1"]
+
+
+def test_parse_idiom_article_splits_koho_shcho_valency_and_expands_variants() -> None:
+    """Defect class (F9): 'кого, що' valency stays attached to headword_formula and breaks formula variant lookup."""
+    art_619 = parse_idiom_article(
+        "бра\u0301ти (підніма\u0301ти) / взя\u0301ти (підня\u0301ти) на глум (на глу\u0301зи, на сміх) кого, що і без додатка. "
+        "Насміхатися, кепкувати з кого-, чого-небудь. Язикатий подоляк бере на глум романи (З газети).",
+        source_id=FRAZ_2003_SOURCE_ID,
+        known_headwords=("брати на глум",),
+    )
+    assert art_619.headword_formula == "бра\u0301ти (підніма\u0301ти) / взя\u0301ти (підня\u0301ти) на глум (на глу\u0301зи, на сміх)"
+    assert art_619.grammar_note == "кого, що і без додатка"
+    expanded_619 = {norm_punct(v) for v in expand_headword_formula(art_619.headword_formula, known_headwords=("брати на глум",))}
+    assert "підняти на глузи" in expanded_619
+    assert "брати на сміх" in expanded_619
+
+    art_22353 = parse_idiom_article(
+        "змести\u0301 (сте\u0301рти) з лиця\u0301 землі\u0301 кого, що. Знищити, розгромити, знешкодити.",
+        source_id=FRAZ_2003_SOURCE_ID,
+        known_headwords=("стерти з лиця землі",),
+    )
+    assert art_22353.headword_formula == "змести\u0301 (сте\u0301рти) з лиця\u0301 землі\u0301"
+    assert art_22353.grammar_note == "кого, що"
+    expanded_22353 = {norm_punct(v) for v in expand_headword_formula(art_22353.headword_formula, known_headwords=("стерти з лиця землі",))}
+    assert "змести з лиця землі" in expanded_22353
+
+
+def test_parse_idiom_article_handles_shcho_and_z_infin_sense_notes() -> None:
+    """Defect class (F10): sense notes 'що.' and 'з інфін.' are stored as sense text instead of grammar_note."""
+    art_19003 = parse_idiom_article(
+        "держа\u0301ти (трима\u0301ти) в рука\u0301х. "
+        "1. кого. Утримувати в залежності. Старий держав у руках село (І. Франко). "
+        "2. що. Контролювати що-небудь, керувати чимсь. Він держить у руках справу (З газети).",
+        source_id=FRAZ_2003_SOURCE_ID,
+        known_headwords=("тримати в руках",),
+    )
+    assert art_19003.senses[1].grammar_note == "що"
+    assert art_19003.senses[1].sense == "Контролювати що-небудь, керувати чимсь."
+    assert art_19003.senses[1].examples[0].text == "Він держить у руках справу"
+
+    art_16692 = parse_idiom_article(
+        "ма\u0301ти на ува\u0301зі. "
+        "1. кого, що. Думати, знати. Чи мав на увазі село (З газети). "
+        "2. що. Говорити, намагаючись уточнити що-небудь. Я маю на увазі закон (З газети). "
+        "3. Зважати на що-небудь. Май на увазі це (З газети). "
+        "4. з інфін. Виявляти намір, збиратися зробити що-небудь. Має на увазі скористатися (З газети).",
+        source_id=FRAZ_2003_SOURCE_ID,
+        known_headwords=("мати на увазі",),
+    )
+    assert art_16692.senses[1].grammar_note == "що"
+    assert art_16692.senses[1].sense == "Говорити, намагаючись уточнити що-небудь."
+    assert art_16692.senses[3].grammar_note == "з інфін"
+    assert art_16692.senses[3].sense == "Виявляти намір, збиратися зробити що-небудь."
+
+
+def test_idiom_fetch_ledger_recovers_from_torn_final_line_but_rejects_midfile_corruption(tmp_path: Path) -> None:
+    """Defect class (F11): torn final JSONL line blocks resume, or mid-file corruption is silently ignored."""
+    ledger_path = tmp_path / LEDGER_FILENAME
+    good_row = json.dumps({"idiom_key": "один", "state": "stored", "clean_text": "оди\u0301н. Текст.", "response_sha256": "a" * 64})
+    # Torn final line: recovers and truncates cleanly
+    ledger_path.write_text(good_row + '\n{"idiom_key": "два", "sta', encoding="utf-8")
+    ledger = IdiomFetchLedger(ledger_path)
+    assert ledger.state_of("один") == "stored"
+    assert ledger.state_of("два") is None
+    assert ledger_path.read_text(encoding="utf-8") == good_row + "\n"
+
+    # Mid-file corruption: still raises JSONDecodeError
+    bad_mid = tmp_path / "bad_mid.jsonl"
+    bad_mid.write_text('{"corrupt\n' + good_row + "\n", encoding="utf-8")
+    with pytest.raises(json.JSONDecodeError):
+        IdiomFetchLedger(bad_mid)

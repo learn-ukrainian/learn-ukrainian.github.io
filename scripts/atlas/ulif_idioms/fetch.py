@@ -158,14 +158,32 @@ class IdiomFetchLedger:
         self.path = path
         self._records: dict[str, dict[str, Any]] = {}
         if path.exists():
-            with path.open("r", encoding="utf-8") as fh:
-                for line in fh:
-                    stripped = line.strip()
-                    if not stripped:
-                        continue
-                    row = json.loads(stripped)
-                    if isinstance(row, dict) and isinstance(row.get("idiom_key"), str):
-                        self._records[row["idiom_key"]] = row
+            raw_bytes = path.read_bytes()
+            lines = raw_bytes.splitlines(keepends=True)
+            valid_offset = 0
+            truncated_tail = False
+            for idx, raw_line in enumerate(lines):
+                is_last = idx == len(lines) - 1
+                stripped = raw_line.strip()
+                if not stripped:
+                    valid_offset += len(raw_line)
+                    continue
+                try:
+                    row = json.loads(stripped.decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    if is_last:
+                        # Recover cleanly from an interrupted/torn final write; truncate back to valid_offset.
+                        truncated_tail = True
+                        break
+                    raise
+                if isinstance(row, dict) and isinstance(row.get("idiom_key"), str):
+                    self._records[row["idiom_key"]] = row
+                valid_offset += len(raw_line)
+            if truncated_tail:
+                with path.open("r+b") as fh:
+                    fh.truncate(valid_offset)
+                    fh.flush()
+                    os.fsync(fh.fileno())
 
     def close(self) -> None:
         return None
