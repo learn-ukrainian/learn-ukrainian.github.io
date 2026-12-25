@@ -604,7 +604,7 @@ def test_case_3a_receipts_writes_sound_check_run_and_hand_typed_receipt_refused(
     course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
 
     # 1. Hand-typed receipt lacking sound_check_run is refused.
-    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": sound}), encoding="utf-8")
+    receipt.write_text(json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": sound}), encoding="utf-8")
     faults_hand = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
     assert any("sound_check_run" in f.reason for f in faults_hand), faults_hand
 
@@ -687,7 +687,9 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
 
     # F3 part 1: hand-typed receipt (no sound_check_run) MUST trigger measure + hear_all rather than reusing invented entries.
-    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": hand_sound}), encoding="utf-8")
+    receipt.write_text(
+        json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": hand_sound}), encoding="utf-8"
+    )
     hear_calls: list[list[tuple[Path, str]]] = []
 
     def _fake_hear_all(items):
@@ -741,7 +743,9 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     assert second_written["sound_check_run"] == first_written["sound_check_run"]
 
     # F3 part 2: running --receipts on an unconfigured/non-main host must refuse to stamp main-server provenance.
-    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": hand_sound}), encoding="utf-8")
+    receipt.write_text(
+        json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": hand_sound}), encoding="utf-8"
+    )
     monkeypatch.delenv("LEARN_UKRAINIAN_SERVER_ROLE", raising=False)
     monkeypatch.delenv("LEARN_UKRAINIAN_MAIN_SERVER_HOST", raising=False)
     with (
@@ -764,7 +768,9 @@ def test_round1_f3_f7_receipts_rehears_hand_typed_refuses_non_main_and_preserves
     assert "sound_check_run" not in non_main_written or non_main_written["sound_check_run"].get("host") != "main-server"
 
     # F3 part 3: non-audio file (seconds=0.0, no model output) must NOT be stamped with sound_check_run.
-    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": hand_sound}), encoding="utf-8")
+    receipt.write_text(
+        json.dumps({"ukrainian": {**facts(page), "phrases": []}, "sound": hand_sound}), encoding="utf-8"
+    )
     monkeypatch.setenv("LEARN_UKRAINIAN_SERVER_ROLE", "main-server")
     with (
         patch.object(sound_mod, "measure", return_value={"seconds": 0.0, "wait": 0.0, "loudness": -180.0, "edge": -180.0}),
@@ -808,7 +814,7 @@ def test_round2_r2_1_receipts_preserves_listened_mark_on_doubtful_recording(
     audio.parent.mkdir(parents=True)
     audio.write_bytes(b"doubtful-audio-bytes")
     receipt = folder / "receipt.json"
-    receipt.write_text(json.dumps({"ukrainian": facts(page)}), encoding="utf-8")
+    receipt.write_text(json.dumps({"ukrainian": {**facts(page), "phrases": []}}), encoding="utf-8")
     row4 = {**ROW, "lesson": 4}
     course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
 
