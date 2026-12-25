@@ -4,9 +4,11 @@ import { GUIDE_ID, HANDWRITING_SLANT, PRACTICE_ID, layoutHandwriting, strokeStar
 import styles from './Writing.module.css';
 
 /** Two figures of one size, so that both letters stand at the same height: each is centred in the wider width. */
-interface Frame { width: number; bottom: number }
-const viewBox = (width: number, frame: Frame) => `${(width - frame.width) / 2} -12 ${frame.width} ${frame.bottom + 12}`;
+interface Frame { width: number; bottom: number; top?: number }
+const viewBox = (width: number, { width: wide, bottom, top = -12 }: Frame) => `${(width - wide) / 2} ${top} ${wide} ${bottom - top}`;
 const MISTAKE_GAP = 22;
+/** How much higher ✗ and ✓ stand over a capital, so that they clear its top and a wrong dot above it. */
+const CAPITAL_RAISE = 11;
 /** Small letters that go below the writing line. */
 const BELOW = /[дзруцщф]/;
 /** Where a point stands after the slant. Numbers and labels stay upright, so they are placed by hand. */
@@ -65,19 +67,22 @@ function Written({ text, name, frame, arrows, join }: { text: string; name: stri
 
 /** The usual mistake and the right form, side by side. */
 function Mistake({ guide, frame }: { guide: LetterGuide; frame: Frame }) {
-  const [wrongWidth, ...wrong] = LETTER_DRAWINGS[guide.capital].mistake;
-  const right = layoutHandwriting(guide.small);
+  const { mistake: [wrongWidth, ...wrong], mistakeInCapital } = LETTER_DRAWINGS[guide.capital];
+  const letter = mistakeInCapital ? guide.capital : guide.small;
+  const right = layoutHandwriting(letter);
+  // The marks stand above the letter: over the middle of a small one, over the top of a capital, which leans further.
+  const [markY, leanY] = mistakeInCapital ? [3 - CAPITAL_RAISE, 8] : [3, 48];
   const x = 30 + wrongWidth + MISTAKE_GAP;
   const width = x + right.width - 30;
   return (
-    <svg viewBox={viewBox(width, frame)} role="img" aria-label={`${guide.small}: a usual mistake, then the right form`}>
+    <svg viewBox={viewBox(width, frame)} role="img" aria-label={`${letter}: a usual mistake, then the right form`}>
       <Lines />
       <g transform={HANDWRITING_SLANT}>
         <g className={styles.mistake} transform="translate(30 0)">{wrong.map((d) => <path key={d} d={d} />)}</g>
         <g className={styles.letter}>{right.strokes.map(({ d }) => <path key={d} className={styles.stroke} d={d} transform={`translate(${x} 0)`} />)}</g>
       </g>
-      <text className={styles.no} x={slanted(30 + wrongWidth / 2, 48)} y="3">✗</text>
-      <text className={styles.yes} x={slanted(x + right.width / 2 - 15, 48)} y="3">✓</text>
+      <text className={styles.no} x={slanted(30 + wrongWidth / 2, leanY)} y={markY}>✗</text>
+      <text className={styles.yes} x={slanted(x + right.width / 2 - 15, leanY)} y={markY}>✓</text>
     </svg>
   );
 }
@@ -110,7 +115,12 @@ export default function HandwritingGuide({ letters, words }: HandwritingGuidePro
         const wide = (text: string) => layoutHandwriting(text).width;
         const below = BELOW.test(guide.small);
         const letters = { width: Math.max(wide(guide.capital), wide(guide.small)) + 16, bottom: below ? 100 : 80 };
-        const pairs = { width: Math.max(wide(guide.small + guide.next), drawing.mistake[0] + MISTAKE_GAP + wide(guide.small)), bottom: below ? 94 : 72 };
+        const { mistake: [wrongWidth], mistakeInCapital } = drawing;
+        const pairs = {
+          width: Math.max(wide(guide.small + guide.next), wrongWidth + MISTAKE_GAP + wide(mistakeInCapital ? guide.capital : guide.small)),
+          bottom: below ? 94 : 72,
+          top: mistakeInCapital ? -12 - CAPITAL_RAISE : -12,
+        };
         return (
           <section key={guide.capital} className={styles.card} aria-label={`${guide.capital} ${guide.small}`}>
             <p className={styles.print}><b lang="uk">{guide.capital} {guide.small}</b> <span>in print</span></p>

@@ -29,6 +29,13 @@ TWO = " | "
 ANNA = "https://www.ukrainianlessons.com/"  # Anna Ohoiko's recordings, credited by her name
 LICENCE = re.compile(r"creativecommons\.org/(?:licenses/[a-z-]+/\d|publicdomain/(?:zero|mark)/\d)")
 COMMONS = "https://commons.wikimedia.org/wiki/File:"  # credited by a link to the file beside a link to its licence
+# Dialogues of the free course PodorozhiUA, credited like a file on Commons. Their licence (CC BY-NC-ND) allows only the
+# whole, unchanged file, so nobody may make one louder or cut the silence before it.
+PODOROZHI = "https://podorozhiua.com/"
+# SHA-256 of their files as the publisher gives them. Nobody can hear from a copy that a line is missing.
+PODOROZHI_WHOLE = {
+    "dc9be1fce9da66ea6dd3624173109dee5388c33dc1b01dee28d6c9fbebc2b575",  # wp-content/uploads/2018/08/1.3-4-audio.mp3
+}
 
 
 def _letters(text: str) -> str:
@@ -268,6 +275,8 @@ def sound_faults(
     middle = statistics.median([fact["loudness"] for fact in facts.values()] or [0])
     for address in on_page:
         path, fact = dist / address[1:], facts.get(address)
+        source = source_of.get(Path(address).stem, "")
+        unchanged = source.startswith(PODOROZHI)
         if TWO in on_page[address]:
             found.append((address, f"one recording for different words: “{on_page[address]}”"))
         if not path.is_file():
@@ -275,19 +284,20 @@ def sound_faults(
         elif not fact or fact["sha256"] != _sha256(path) or fact["text"] != on_page[address]:
             found.append((address, "nobody has checked this recording; run the check with --receipts"))
         else:
+            if unchanged and fact["sha256"] not in PODOROZHI_WHOLE:
+                found.append((address, "is not the publisher's whole, unchanged file"))
             if fact["loudness"] < -60 or fact["seconds"] < 0.15:
                 found.append((address, "is silent or empty"))
-            elif abs(fact["loudness"] - middle) > LOUDER:
+            elif abs(fact["loudness"] - middle) > LOUDER and not unchanged:
                 found.append((address, f"is {fact['loudness'] - middle:+.0f} dB beside the other recordings"))
-            if fact["wait"] > LONGEST_WAIT:
+            if fact["wait"] > LONGEST_WAIT and not unchanged:
                 found.append((address, f"starts with {fact['wait']} seconds of silence"))
             if fact["edge"] > CUT:
                 found.append((address, "is cut: it begins or ends in the middle of the sound"))
             other = same.setdefault(fact["sha256"], address)
             if _said(on_page[other]) != _said(on_page[address]):
                 found.append((address, f"is the same recording as {other}, but stands for another word"))
-        source = source_of.get(Path(address).stem, "")
-        if not source.startswith((ANNA, COMMONS)):
+        if not source.startswith((ANNA, COMMONS, PODOROZHI)):
             found.append((address, f"has no source we may use: “{source}”"))
         elif not _credited(page, source):
             found.append((address, "its source or licence is not named on the page"))
