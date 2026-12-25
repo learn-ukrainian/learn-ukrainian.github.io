@@ -32,6 +32,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from lu_machinery.guardrails.worktree_containment import resolve_main_root
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
 
 PRIMARY_ROOT = resolve_main_root(PROJECT_ROOT) or PROJECT_ROOT
 
@@ -65,7 +66,6 @@ DEFAULT_CURATED_INVENTORY = _resolve_repo_path(
     PROJECT_ROOT / "registry/lexicon/source-inventory/oneshot/ohoiko-ulp-curated-2026-07-19-bulk.yaml"
 )
 DEFAULT_INTAKE_DECISIONS_DIR = _resolve_repo_path(PROJECT_ROOT / "registry/lexicon/source-inventory-review-decisions")
-DEFAULT_SOURCES_DB = _resolve_repo_path(PROJECT_ROOT / "data" / "sources.db")
 
 SEPARATORS = ("—", "–", "―", " - ", " = ", ": ")
 CYRILLIC_PATTERN = r"[А-Яа-яЄІЇҐєіїґ\u0400-\u04FF]"
@@ -305,12 +305,16 @@ def measure_corpus_intake_ulp(
 
 
 def measure_taught_pairs_from_sources(
-    sources_db_path: Path = DEFAULT_SOURCES_DB,
+    sources_db_path: Path | None = None,
     manifest_path: Path = DEFAULT_MANIFEST,
 ) -> dict[str, Any]:
     """Extract and measure taught pairs from textbooks in sources.db."""
 
-    db_file = _resolve_repo_path(sources_db_path)
+    if sources_db_path is not None:
+        db_file = _resolve_repo_path(sources_db_path)
+    else:
+        resolved = resolve_store("sources", PROJECT_ROOT)
+        db_file = unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
     if not db_file.is_file():
         return {"error": f"sources.db not found at {db_file}"}
 
@@ -482,7 +486,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     p.add_argument("--inventory", type=Path, default=DEFAULT_CURATED_INVENTORY)
     p.add_argument("--decisions-dir", type=Path, default=DEFAULT_INTAKE_DECISIONS_DIR)
-    p.add_argument("--sources-db", type=Path, default=DEFAULT_SOURCES_DB)
+    p.add_argument("--sources-db", type=Path, default=None, help="Path to sources.db (default: resolved sources store)")
     p.add_argument("--measure-all", action="store_true", help="Run full measurement across all 3 categories")
     p.add_argument("--format-markdown", action="store_true", help="Print formatted markdown table for #7550")
     p.add_argument("--out", type=Path, help="Write output JSON report")

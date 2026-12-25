@@ -39,7 +39,7 @@
       },
       {
         "path": "scripts/lexicon/audit_sum11_relations.py",
-        "sha256": "a66c80e92d582e705b75d8778208076cf764b6600c63ad79e84a5a585329968e"
+        "sha256": "77ec1ac8bd373fc26a42a760e6883948861e5670572f6d143b5a9f3fc7d59b13"
       },
       {
         "path": "scripts/lexicon/backfill_course_usage.py",
@@ -67,7 +67,7 @@
       },
       {
         "path": "scripts/lexicon/build_teacher_deck_cloze.py",
-        "sha256": "0b8543414677888c2d57f325dd14e11aead9e65f271ee3c29eeed1b599091d5d"
+        "sha256": "54bc01eb57ea0a814be152b199beacb4c1e16a247a351d37f30dc133586e87aa"
       },
       {
         "path": "scripts/lexicon/calque_corrections.py",
@@ -75,7 +75,7 @@
       },
       {
         "path": "scripts/lexicon/census_atlas_6371_textbook_leftover.py",
-        "sha256": "7f4400c1eaff694a40686bfaf787827a47c04f7aa87b096d43268b3ad8c32455"
+        "sha256": "9fe7bf5bcfd61121f8f535e015a10d427786fcb0d5aeda1b5a7a587bf8a0e041"
       },
       {
         "path": "scripts/lexicon/check_manifest_freshness.py",
@@ -103,15 +103,15 @@
       },
       {
         "path": "scripts/lexicon/curated_seed_atlas_admission.py",
-        "sha256": "c852a18653401cff486e258076d1ed3dab2b37791b95d3f4dd6ae232372e5285"
+        "sha256": "b550cc28903feecb0ae37b2e1c50f189ccb388a1f2cbd6d835c3b51830996993"
       },
       {
         "path": "scripts/lexicon/curated_textbook_jsonl_repromote.py",
-        "sha256": "7e7d3d71acb7a18623f5569ead41fcf619422c6aa1a9c1a9064f048d80a9c2bf"
+        "sha256": "e8e800978e4b1cc884bea494b998024c908fc64702b4114d6782c26e21171194"
       },
       {
         "path": "scripts/lexicon/curriculum_atlas_intake.py",
-        "sha256": "d1805ea4da4f6e9591fae52e95c689bd2115c49221f78970e7dab831e47f3910"
+        "sha256": "3e26bffe2bb254973bb1f94603aa78920d8ce63a14dca5035ef6e6d12dde4e6b"
       },
       {
         "path": "scripts/lexicon/derivational_morphology.py",
@@ -167,7 +167,7 @@
       },
       {
         "path": "scripts/lexicon/generate_antonym_candidates.py",
-        "sha256": "70645a66a271ae00f17be319ed1bd80ed39786dcaefed9f8c0921be6aacf4621"
+        "sha256": "bd42fe0a7e3cd2e3a0353ff723ae97ce34c1e79c3d13cc6d1bc1c4f5763e487c"
       },
       {
         "path": "scripts/lexicon/generate_needs_review_ledger.py",
@@ -179,7 +179,7 @@
       },
       {
         "path": "scripts/lexicon/generate_vesum_form_shards.py",
-        "sha256": "e860828071a7e1e8fc46a0458c11b06cdb5c556dd91be112d85c22eb7ae5445d"
+        "sha256": "1119e37e05ef8be9d28fa4e89496dd54b1b131d2912f5316b25516369b06b089"
       },
       {
         "path": "scripts/lexicon/grow_lexicon_from_content.py",
@@ -187,11 +187,11 @@
       },
       {
         "path": "scripts/lexicon/heritage_calque_wave.py",
-        "sha256": "f1800199f4dc4b4359e15bc457df61d1dfe39855f304e51a3ef16a162b4c5cc7"
+        "sha256": "26652edb96769ac2ebe8ebc3353eddca3d2436361680ba5b1cb3582c2ce3f6c9"
       },
       {
         "path": "scripts/lexicon/heritage_classifier.py",
-        "sha256": "f11b1f86918e63550b661c4421c8521e51e2408474ec41b9e0bce3f39f4eed5b"
+        "sha256": "a4d028bda104c9c6bc760413d285fa6400c6468c7e70d450ebd1fe13675ff360"
       },
       {
         "path": "scripts/lexicon/import_ohoiko_vocab.py",
@@ -359,11 +359,11 @@
       },
       {
         "path": "scripts/lexicon/thin_page_report.py",
-        "sha256": "e2cd59c6611661e26c3b948cc5159441e116840a26c16ebbbaff49d3edf2479a"
+        "sha256": "c00ca7d82d74125b1919cd4f069dcc6ec9f87033a3140a8ca023689c06a92eaf"
       },
       {
         "path": "scripts/lexicon/triage_needs_review.py",
-        "sha256": "e164f25033190ae47ebdc57e72b2f6669814c3942eb99419ba0d599fd9ce12f2"
+        "sha256": "540f9ebddd4f06241ab0ddaedd4dbff263bbb023b4d57956bdaad9a772ad9efd"
       },
       {
         "path": "scripts/lexicon/ulif_raw_cache.py",
@@ -375,7 +375,7 @@
       },
       {
         "path": "scripts/lexicon/ulp_taught_pair_extractor.py",
-        "sha256": "fe618c95a1bc5e5408afe7da4678e658d5462410b2cd917cc1df85e1b7bafb3f"
+        "sha256": "a87515809770abb115e51c32fb8dd301136389b1f6399574dd6d1d2cedc0b877"
       },
       {
         "path": "scripts/lexicon/validate_paradigm_stress.py",
@@ -387,11 +387,11 @@
       },
       {
         "path": "scripts/lexicon/verify_manifest.py",
-        "sha256": "4dd5db63076438f63fbfeddfa521a6bff4a3d19d7d58cda7f2c59a355835f11f"
+        "sha256": "1bf5c5d991139d8c17e79875d8863ed0de72819a79a23e91eaed1a8a510d78ea"
       },
       {
         "path": "scripts/lexicon/verify_synonym_pairs.py",
-        "sha256": "911caf47b58d5c80904f9b31b361aa8c6929a84a4af6c6dac94de81dba9c96dd"
+        "sha256": "a1917cd44f77ff9aa69e68e5abc68bac271edc89841179da6f44d654ca07f04b"
       },
       {
         "path": "scripts/lexicon/vesum_form_key.py",

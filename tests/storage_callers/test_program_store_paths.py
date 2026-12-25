@@ -655,3 +655,77 @@ def test_ingest_esum_ingest_finds_vesum_store_without_data_dir(tmp_path: Path) -
     assert proc.returncode == 0, proc.stderr
     rows = [json.loads(line) for line in out_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert [row["lemma"] for row in rows] == ["біб"]
+
+
+def test_lexicon_generate_antonym_candidates_resolves_vesum_override_and_refusal(tmp_path: Path) -> None:
+    """Defect class: generate_antonym_candidates defaults --vesum-db to ROOT/data/vesum.db instead of resolve_store (#13021)."""
+    cwd = _empty_cwd(tmp_path)
+    vesum_db = tmp_path / "vesum.db"
+    with sqlite3.connect(vesum_db) as conn:
+        conn.execute("CREATE TABLE forms (word_form TEXT, lemma TEXT, pos TEXT, tags TEXT)")
+        conn.executemany(
+            "INSERT INTO forms VALUES (?, ?, ?, ?)",
+            [
+                ("великий", "великий", "adj", "adj:m:v_naz"),
+                ("невеликий", "невеликий", "adj", "adj:m:v_naz"),
+            ],
+        )
+        conn.commit()
+
+    out_resolved = tmp_path / "antonyms_resolved.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/lexicon/generate_antonym_candidates.py"),
+            "--out",
+            str(out_resolved),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(vesum_db=vesum_db),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc.returncode == 0, proc.stderr
+    payload = json.loads(out_resolved.read_text(encoding="utf-8"))
+    assert [(r["word_a"], r["word_b"]) for r in payload["relations"]] == [("великий", "невеликий")]
+
+    # Explicit --vesum-db wins over LU_VESUM_DB and produces byte-identical output.
+    out_explicit = tmp_path / "antonyms_explicit.json"
+    proc_cli = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/lexicon/generate_antonym_candidates.py"),
+            "--vesum-db",
+            str(vesum_db),
+            "--out",
+            str(out_explicit),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(vesum_db="file:/refused/vesum.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_cli.returncode == 0, proc_cli.stderr
+    assert out_resolved.read_bytes() == out_explicit.read_bytes()
+
+    # Refused store exits non-zero with a clear diagnostic message.
+    proc_refused = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/lexicon/generate_antonym_candidates.py"),
+            "--out",
+            str(tmp_path / "antonyms_refused.json"),
+        ],
+        cwd=cwd,
+        env=_subprocess_env(vesum_db="file:/refused/vesum.db"),
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert proc_refused.returncode != 0
+    assert "uri_override" in (proc_refused.stderr + proc_refused.stdout)
