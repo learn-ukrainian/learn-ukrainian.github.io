@@ -598,34 +598,6 @@ def test_gate_requires_the_mdx_compiler_job(event: str) -> None:
     assert not steps[0].get("continue-on-error") and not job.get("continue-on-error")
 
 
-@pytest.mark.parametrize("mypy,boundary", [(0, 0), (1, 0), (0, 1), (2, 3)])
-def test_a_red_ratchet_beside_the_other_checks_fails_the_job(tmp_path: Path, mypy: int, boundary: int) -> None:
-    """Defect class: a check started in the background fails and nobody reads its result."""
-    steps = {step.get("name"): step for step in _load("ci.yml")["jobs"]["checks"]["steps"]}
-    start = steps["Start the mypy and package boundary ratchets"]
-    finish = steps["Mypy and package boundary ratchets"]
-    python = tmp_path / ".venv" / "bin" / "python"
-    python.parent.mkdir(parents=True)
-    python.write_text(
-        "#!/usr/bin/env bash\necho \"ran $2\"\n"
-        f"case $2 in lu_machinery.lint.mypy_ratchet) sleep 1; exit {mypy};; "
-        f"lu_machinery.lint.boundary_ratchet) exit {boundary};; esac\nexit 9\n"
-    )
-    python.chmod(0o755)
-    env = {**os.environ, "RUNNER_TEMP": str(tmp_path)}
-    for step in (start, finish):
-        assert "if" not in step and not step.get("continue-on-error")
-        result = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=tmp_path, env=env, check=False,
-                                capture_output=True, text=True, timeout=30)
-        if step is start:
-            assert result.returncode == 0, result.stderr
-    assert result.returncode == (1 if mypy or boundary else 0), result.stdout
-    assert "ran lu_machinery.lint.mypy_ratchet" in result.stdout
-    assert "ran lu_machinery.lint.boundary_ratchet" in result.stdout
-    assert ("The mypy ratchet failed" in result.stdout) == bool(mypy)
-    assert ("The boundary ratchet failed" in result.stdout) == bool(boundary)
-
-
 def test_gate_requires_real_event_and_candidate_identity() -> None:
     for event in ("pull_request", "merge_group", "schedule", "workflow_dispatch"):
         assert _run_gate(event).returncode == 0
@@ -789,6 +761,34 @@ def test_ci_gate_guard_steps_lack_continue_on_error() -> None:
         assert "continue-on-error" not in step or not step["continue-on-error"], (
             f"Step {step.get('name')!r} must not have continue-on-error"
         )
+
+@pytest.mark.parametrize("mypy,boundary", [(0, 0), (1, 0), (0, 1), (2, 3)])
+def test_a_red_ratchet_beside_the_other_checks_fails_the_job(tmp_path: Path, mypy: int, boundary: int) -> None:
+    """Defect class: a check started in the background fails and nobody reads its result."""
+    steps = {step.get("name"): step for step in _load("ci.yml")["jobs"]["checks"]["steps"]}
+    start = steps["Start the mypy and package boundary ratchets"]
+    finish = steps["Mypy and package boundary ratchets"]
+    python = tmp_path / ".venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    python.write_text(
+        "#!/usr/bin/env bash\necho \"ran $2\"\n"
+        f"case $2 in lu_machinery.lint.mypy_ratchet) sleep 1; exit {mypy};; "
+        f"lu_machinery.lint.boundary_ratchet) exit {boundary};; esac\nexit 9\n"
+    )
+    python.chmod(0o755)
+    env = {**os.environ, "RUNNER_TEMP": str(tmp_path)}
+    for step in (start, finish):
+        assert "if" not in step and not step.get("continue-on-error")
+        result = subprocess.run(["bash", "-e", "-c", step["run"]], cwd=tmp_path, env=env, check=False,
+                                capture_output=True, text=True, timeout=30)
+        if step is start:
+            assert result.returncode == 0, result.stderr
+    assert result.returncode == (1 if mypy or boundary else 0), result.stdout
+    assert "ran lu_machinery.lint.mypy_ratchet" in result.stdout
+    assert "ran lu_machinery.lint.boundary_ratchet" in result.stdout
+    assert ("The mypy ratchet failed" in result.stdout) == bool(mypy)
+    assert ("The boundary ratchet failed" in result.stdout) == bool(boundary)
+
 
 def test_pr_affected_checks_are_required_and_defer_truthfully() -> None:
     """Missing or non-success changed-test proof must never admit a PR."""
