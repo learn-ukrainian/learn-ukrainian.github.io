@@ -293,8 +293,7 @@ export function savePlacePosition(
  * Explicitly switch saving off or on.
  * - Switching off writes `enabled: false` (preserving any existing valid place
  *   only until cleared) and stops all automatic saves immediately.
- * - Switching back on updates `enabled: true` when a valid place exists, or
- *   clears a disabled-only / damaged record so the next deliberate action saves.
+ * - Switching back on sets `enabled: true` even if there is no position yet.
  */
 export function setPlaceSavingEnabled(
   storage: StorageLike | null,
@@ -344,14 +343,23 @@ export function setPlaceSavingEnabled(
 }
 
 /**
- * Remove only `lu-trail:v1:a1-v1`. Never touches any other browser storage key.
+ * Forget the position, preserving an explicit opt-out in the same v1 key.
  */
 export function clearPlaceRecord(storage: StorageLike | null): PlaceClearResult {
   if (!storage) {
     return { ok: false, reason: 'unavailable', detail: 'storage_missing' };
   }
+  const current = readPlaceRecord(storage);
+  if (current.status === 'unavailable') {
+    return { ok: false, reason: 'unavailable', detail: current.reason };
+  }
   try {
-    storage.removeItem(TRAIL_POST_A1_STORAGE_KEY);
+    if (current.status === 'ok' && !current.record.enabled) {
+      const preference = { ...current.record, lesson: null, tab: null, anchor: null };
+      storage.setItem(TRAIL_POST_A1_STORAGE_KEY, JSON.stringify(preference));
+    } else {
+      storage.removeItem(TRAIL_POST_A1_STORAGE_KEY);
+    }
     return { ok: true };
   } catch (error) {
     return {
