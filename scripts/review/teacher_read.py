@@ -1344,15 +1344,27 @@ def validate_step_order(
     steps = workflow_data.get("steps")
     if not isinstance(steps, list):
         return faults
+    # One replacement word invalidates sound and all later A1 steps, even with
+    # identical learner text. The new receipt renews only sound. Compare each
+    # downstream proof with it, since the old proofs can still be in order.
+    sound = _workflow_step_map(workflow_data).get("sound", {})
+    redo = sound.get("redo")
+    invalidated = redo.get("invalidates") if isinstance(redo, dict) else None
     for step in steps:
         if not isinstance(step, dict):
             continue
         step_id = step.get("id")
-        if not isinstance(step_id, str) or step_id not in parsed:
+        if not isinstance(step_id, str):
             continue
         needs = step.get("needs") or []
         if not isinstance(needs, list):
             continue
+        if step_id not in parsed:
+            if step_id == "teacher_read" and "sound" in needs:
+                faults.append(f"{page}: step 'teacher_read' needs a UTC timestamp to prove it followed 'sound'")
+            continue
+        if isinstance(invalidated, list) and step_id in invalidated and "sound" not in needs:
+            needs = [*needs, "sound"]
         for dep in needs:
             if not isinstance(dep, str):
                 continue
@@ -2733,7 +2745,8 @@ def check_all(
                 raw_sts = rec.get("step_timestamps")
                 if isinstance(raw_sts, dict):
                     for k, v in raw_sts.items():
-                        if isinstance(k, str) and isinstance(v, str):
+                        # Only the current receipt proves when A1 sound passed.
+                        if isinstance(k, str) and isinstance(v, str) and not (a1_match and k == "sound"):
                             step_ts[k] = v
                 rec_ts = rec.get("recorded_at")
                 if isinstance(rec_ts, str):
@@ -2751,8 +2764,7 @@ def check_all(
                     faults.append(
                         f"{page}: live_check fingerprint does not match current page text; re-check live page"
                     )
-            if step_ts:
-                faults.extend(validate_step_order(wf_data, step_ts, page=page))
+            faults.extend(validate_step_order(wf_data, step_ts, page=page))
 
     return faults, len(pages)
 

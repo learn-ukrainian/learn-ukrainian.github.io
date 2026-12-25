@@ -290,8 +290,8 @@ def test_changed_learner_text_or_stress_invalidates_record_but_metadata_does_not
     assert "learner text changed since teacher read" in faults[0]
 
 
-def test_changed_a1_recording_does_not_invalidate_teacher_read(tmp_path: Path) -> None:
-    """Defect class: swapping an audio file falsely forces a teacher re-read even though Neon does not judge recordings."""
+def test_changed_a1_recording_does_not_change_text_fingerprint(tmp_path: Path) -> None:
+    """Audio bytes must not enter the text fingerprint in a text-only workflow."""
     _write_workflow(tmp_path, "a1")
     dist = tmp_path / "site/dist"
     _write_a1_lesson(tmp_path, dist, number=1, audio_bytes=b"original-sound")
@@ -307,11 +307,59 @@ def test_changed_a1_recording_does_not_invalidate_teacher_read(tmp_path: Path) -
         dist=dist,
     )
     assert faults == []
-    # Rewrite the recording with different bytes; teacher reading must stay valid.
+    # This fixture has no sound prerequisite. The real A1 workflow is exercised below.
     (dist / "audio/a1/lesson-01/pryvit.mp3").write_bytes(b"replaced-audio-bytes-after-swap")
     fp_after = tr.extract_page_content("a1/lesson-01", root=tmp_path, dist=dist).fingerprint
     assert fp_after == fp_before
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+
+@pytest.mark.parametrize("dated", [True, False], ids=["stale-reading", "undated-reading"])
+def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path, dated: bool) -> None:
+    """An old sound timestamp in the reading must not hide a replacement recording."""
+    page = "a1/lesson-01"
+    workflow = tr.workflow_path_for_page(page)
+    target = tr.workflow_path_for_page(page, tmp_path)
+    target.parent.mkdir(parents=True)
+    target.write_bytes(workflow.read_bytes())
+    dist = tmp_path / "site/dist"
+    _write_a1_lesson(tmp_path, dist)
+    audio = dist / "audio/a1/lesson-01/pryvit.mp3"
+    receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
+    sound = json.loads(receipt.read_text())["sound"]
+    entry = sound["/audio/a1/lesson-01/pryvit.mp3"]
+    entry["sha256"] = tr.sha256_file(audio)
+    steps = [step["id"] for step in json.loads(workflow.read_text())["steps"]]
+    times = {step: f"2026-12-25T{hour:02d}:00:00Z" for hour, step in enumerate(steps, start=7)}
+    _write_a1_receipt(tmp_path, sound=sound, recorded_at=times["sound"])
+    record, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
+        could_count=0, must=[], recorded_at=times["teacher_read"], step_timestamps=times,
+        root=tmp_path, dist=dist,
+    )
+    assert not faults
+    tr.record_owner_read(
+        page, approved_by="owner", recorded_at=times["owner_read"], source="#14150", root=tmp_path, dist=dist,
+    )
+    tr.record_live_check(
+        page, url=f"https://example.org/{page}/", checked_at=times["live_check"], root=tmp_path, dist=dist,
+    )
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    audio.write_bytes(b"replacement word")
+    entry["sha256"] = tr.sha256_file(audio)
+    _write_a1_receipt(tmp_path, sound=sound, recorded_at="2026-12-25T18:00:00Z")
+    reading = json.loads(record.read_text())
+    assert tr.extract_page_content(page, root=tmp_path, dist=dist).fingerprint == reading["fingerprint"]
+    if not dated:
+        del reading["recorded_at"], reading["step_timestamps"]["teacher_read"]
+        record.write_text(json.dumps(reading))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    stale = steps[steps.index("sound") + 1:]
+    for step in stale:
+        assert any(f"step '{step}'" in fault and "'sound'" in fault for fault in faults), faults
+    if dated:
+        assert len(faults) == len(stale)
 
 
 def test_a1_index_ignores_open_count_growth_but_catches_prose_change(tmp_path: Path) -> None:

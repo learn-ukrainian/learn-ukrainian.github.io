@@ -99,6 +99,11 @@ its record stops the next one, and a step can only be removed with a link to the
 | 10. Freeze the lesson and publish it (CI refuses publication or a changed learner text without a settled record in `plans/teacher-reads/`, required `owner_read` record and valid `receipt.json` sound section; before landing, the publisher runs `.venv/bin/python -m scripts.review.teacher_read check-conditions --issue-json ... --pr-json ...` to verify zero open ticket conditions or review points) | after the operator's yes; the lessons not named in step 9 after the review of record |
 | 11. Look at the public page once | Gemini Neon |
 
+**Replacing even one word recording** makes step 4 and every later step outdated, even when the text
+fingerprint stays the same. Check the sound again and record the UTC time in `receipt.json` as
+`sound_recorded_at`. That receipt renews only step 4. Repeat steps 5–11 in order, including step 9
+when it applies. Record the new teacher reading time with `--recorded-at`.
+
 **The final review** comes after all repairs. The reviewer goes through the built page like a learner, at 390 and 1440 px:
 reads all of it, does every exercise once right and once wrong, plays every sound and looks at every picture. A reviewer
 without a browser gets pictures of every part, the sound files with their words, and the results of the exercises from a

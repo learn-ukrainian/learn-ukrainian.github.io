@@ -128,6 +128,9 @@
       "redo": {
         "role": "sound-worker",
         "invalidates": [
+          "teacher_read",
+          "teacher_repairs",
+          "teacher_reread",
           "review_of_record",
           "owner_read",
           "publish",
