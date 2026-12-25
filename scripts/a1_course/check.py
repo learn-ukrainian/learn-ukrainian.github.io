@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
 
@@ -105,7 +106,12 @@ def check_lesson(
     if write:
         if receipt.get("ukrainian", {}).get("sha256") != digest(page):
             receipt["ukrainian"] = ask_dictionaries(page)
-        receipt["sound"] = listen(page, dist, receipt.get("sound", {}), about)
+        sound = listen(page, dist, receipt.get("sound", {}), about)
+        # A new sound check invalidates later readings. Reusing the same
+        # measurements must not reset their prerequisite on every run.
+        if sound != receipt.get("sound") or "sound_recorded_at" not in receipt:
+            receipt["sound_recorded_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+        receipt["sound"] = sound
         receipt["links"] = ask_links(page, receipt.get("links", {}))
         path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(receipt, ensure_ascii=False, indent=1)
