@@ -104,6 +104,8 @@ VESUM_FIXTURE_ROWS: list[tuple[str, str, str, str]] = [
     ("форма", "форма", "noun", "noun:inanim:f:v_naz"),
     ("сьогодні", "сьогодні", "adv", "adv"),
     ("читає", "читати", "verb", "verb:imperf:pres:s:3"),
+    ("міст", "міст", "noun", "noun:inanim:m:v_naz"),
+    ("міст", "місто", "noun", "noun:inanim:p:v_rod"),
     ("склади", "склад", "noun", "noun:inanim:p:v_naz"),
 ]
 
@@ -307,7 +309,7 @@ def test_answer_not_in_choices_planted_and_clean(tmp_path: Path, vesum_db: Path)
 
 
 def test_multiple_correct_answers_planted_and_clean(tmp_path: Path, vesum_db: Path) -> None:
-    """Fails when two-right-answer defects (2 correct quiz opts, duplicate opts, non-bijective match-up, cross-group item, or dual-valid VESUM case variants) are missed or falsely flagged."""
+    """Fails when two-right-answer defects (2 correct quiz opts, duplicate opts, ambiguous duplicate-left match-up, cross-group item, or dual-valid VESUM case variants) are missed, or when solvable repeated-right match-up pairs false-alarm."""
     _write_module(
         tmp_path,
         "dirty",
@@ -339,8 +341,8 @@ def test_multiple_correct_answers_planted_and_clean(tmp_path: Path, vesum_db: Pa
                     "type": "match-up",
                     "title": "Пари",
                     "pairs": [
-                        {"left": "книга", "right": "що"},
-                        {"left": "стіл", "right": "що"},
+                        {"left": "книга", "right": "нова"},
+                        {"left": "книга", "right": "новий"},
                     ],
                 },
                 {
@@ -381,10 +383,10 @@ def test_multiple_correct_answers_planted_and_clean(tmp_path: Path, vesum_db: Pa
                 },
                 {
                     "type": "match-up",
-                    "title": "Пари",
+                    "title": "Пари (повтор праворуч валідний у MatchUp.tsx)",
                     "pairs": [
-                        {"left": "книга", "right": "нова"},
-                        {"left": "стіл", "right": "новий"},
+                        {"left": "книга", "right": "що"},
+                        {"left": "стіл", "right": "що"},
                     ],
                 },
                 {
@@ -423,6 +425,27 @@ def test_task_contradiction_planted_and_clean(tmp_path: Path, vesum_db: Path) ->
                     ],
                 },
                 {
+                    "type": "fill-in",
+                    "title": "Множина",
+                    "instruction": "Оберіть форму множини.",
+                    "items": [{"sentence": "Це ___.", "answer": "стіл", "options": ["стіл", "книги"]}],
+                },
+                {
+                    "type": "fill-in",
+                    "title": "Жіночий рід",
+                    "instruction": "Оберіть слово жіночого роду.",
+                    "items": [{"sentence": "Це ___.", "answer": "стіл", "options": ["стіл", "книга"]}],
+                },
+                {
+                    "type": "quiz",
+                    "title": "Число і рід",
+                    "items": [
+                        {"question": "Оберіть форму множини.", "options": ["стіл", "книги"], "correct": 0},
+                        {"question": "Оберіть слово жіночого роду.", "options": ["стіл", "книга"], "correct": 0},
+                        {"question": "Яке число має «стіл»?", "options": ["множина", "однина"], "correct": 0},
+                    ],
+                },
+                {
                     "type": "group-sort",
                     "title": "Сортування",
                     "groups": [
@@ -449,6 +472,27 @@ def test_task_contradiction_planted_and_clean(tmp_path: Path, vesum_db: Path) ->
                     "items": [
                         {"sentence": "Я без ___.", "answer": "книги", "options": ["книга", "книги"]},
                         {"sentence": "Це ___ книга.", "answer": "нова", "options": ["новий", "нова"]},
+                    ],
+                },
+                {
+                    "type": "fill-in",
+                    "title": "Множина",
+                    "instruction": "Оберіть форму множини.",
+                    "items": [{"sentence": "Це ___.", "answer": "книги", "options": ["стіл", "книги"]}],
+                },
+                {
+                    "type": "fill-in",
+                    "title": "Жіночий і середній рід",
+                    "instruction": "Оберіть родовий множини.",
+                    "items": [{"sentence": "багато ___", "answer": "міст", "options": ["міст", "книга"]}],
+                },
+                {
+                    "type": "quiz",
+                    "title": "Число і рід",
+                    "items": [
+                        {"question": "Оберіть форму множини.", "options": ["стіл", "книги"], "correct": 1},
+                        {"question": "Оберіть слово жіночого роду.", "options": ["стіл", "книга"], "correct": 1},
+                        {"question": "Яке число має «стіл»?", "options": ["множина", "однина"], "correct": 1},
                     ],
                 },
                 {
@@ -479,7 +523,7 @@ def test_task_contradiction_planted_and_clean(tmp_path: Path, vesum_db: Path) ->
     res = sweep.run_sweep(tmp_path, vesum_db=vesum_db, enable_stress=False)
     dirty_hits = [f for f in res.findings if f.module == "dirty" and f.kind == "task_contradiction"]
     clean_hits = [f for f in res.findings if f.module == "clean" and f.kind == "task_contradiction"]
-    assert len(dirty_hits) >= 6
+    assert len(dirty_hits) >= 11
     assert clean_hits == []
 
 
@@ -648,6 +692,16 @@ def test_broken_gap_sentence_planted_and_clean(tmp_path: Path, vesum_db: Path) -
                             "sentence": "До котрої вона зайнята? Вона зайнята до ___.",
                             "answer": "шостої",
                             "options": ["шостої", "книги"],
+                        },
+                        {
+                            "sentence": "Я читаю ___",
+                            "answer": "книгу...",
+                            "options": ["книгу...", "стіл"],
+                        },
+                        {
+                            "sentence": "Що це за ___?!",
+                            "answer": "книга",
+                            "options": ["книга", "стіл"],
                         },
                     ],
                 },
@@ -828,7 +882,7 @@ def test_counts_report_tsv_json_and_repair_order(tmp_path: Path, vesum_db: Path)
 
 
 def test_missing_sources_are_reported_honestly(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """Fails when missing VESUM DB, missing module.md/plan, or missing curriculum root silently claims clean coverage."""
+    """Fails when missing/corrupt VESUM DB or missing module.md/plan crashes, emits VESUM-dependent false positives, or silently claims clean coverage."""
     _write_module(
         tmp_path,
         "partial",
@@ -838,7 +892,12 @@ def test_missing_sources_are_reported_honestly(tmp_path: Path, capsys: pytest.Ca
                     "type": "fill-in",
                     "title": "Пропуск",
                     "items": [{"sentence": "Я читаю ___.", "answer": "книгу", "options": ["книгу", "книга"]}],
-                }
+                },
+                {
+                    "type": "unjumble",
+                    "title": "Власна назва без ВЕСУМ",
+                    "items": [{"words": ["Мама", "й", "Тарас", "вдома"], "answer": "Мама й Тарас вдома."}],
+                },
             ]
         },
         module_md=None,  # type: ignore[arg-type]
@@ -847,13 +906,24 @@ def test_missing_sources_are_reported_honestly(tmp_path: Path, capsys: pytest.Ca
     missing_db = tmp_path / "no-such-vesum.db"
     res = sweep.run_sweep(tmp_path, vesum_db=missing_db, enable_stress=False)
     assert not res.vesum_available
+    assert res.findings == []
     assert any("VESUM-dependent checks skipped" in line for line in res.not_checked)
     assert any("missing module.md" in line for line in res.not_checked)
     assert any("missing plans/a2/*.yaml" in line for line in res.not_checked)
 
-    # With --require-dictionaries, missing VESUM must fail closed with exit 2.
+    # Corrupt non-SQLite VESUM DB must also mark VESUM unavailable cleanly (no sqlite3 traceback).
+    corrupt_db = tmp_path / "corrupt-vesum.db"
+    corrupt_db.write_bytes(b"not a sqlite database")
+    res_corrupt = sweep.run_sweep(tmp_path, vesum_db=corrupt_db, enable_stress=False)
+    assert not res_corrupt.vesum_available
+    assert res_corrupt.findings == []
+
+    # With --require-dictionaries, missing or corrupt VESUM must fail closed with exit 2.
     rc = sweep.main(["--curriculum-root", str(tmp_path), "--vesum-db", str(missing_db), "--no-stress", "--require-dictionaries"])
     assert rc == 2
+    assert "VESUM" in capsys.readouterr().err
+    rc_corrupt = sweep.main(["--curriculum-root", str(tmp_path), "--vesum-db", str(corrupt_db), "--no-stress", "--require-dictionaries"])
+    assert rc_corrupt == 2
     assert "VESUM" in capsys.readouterr().err
 
     # Missing curriculum root must fail closed with exit 2.

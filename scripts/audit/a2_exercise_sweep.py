@@ -172,10 +172,11 @@ ASPECT_LABELS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("imperf", "imperfective", re.compile(r"\b(?:недоконан|imperfective)\w*", re.IGNORECASE)),
     ("perf", "perfective", re.compile(r"(?<!не)\b(?:доконан|perfective)\w*", re.IGNORECASE)),
 )
+_GENDER_CONTEXT_RE = re.compile(r"\bр[іо]д\w*\b", re.IGNORECASE)
 GENDER_LABELS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
-    ("m", "masculine", re.compile(r"\b(?:чоловіч\w*\s+р[іо]д\w*|masculine)\b", re.IGNORECASE)),
-    ("f", "feminine", re.compile(r"\b(?:жіноч\w*\s+р[іо]д\w*|feminine)\b", re.IGNORECASE)),
-    ("n", "neuter", re.compile(r"\b(?:середн\w*\s+р[іо]д\w*|neuter)\b", re.IGNORECASE)),
+    ("m", "masculine", re.compile(r"\b(?:чоловіч\w*|masculine)\b", re.IGNORECASE)),
+    ("f", "feminine", re.compile(r"\b(?:жіноч\w*|feminine)\b", re.IGNORECASE)),
+    ("n", "neuter", re.compile(r"\b(?:середн\w*|neuter)\b", re.IGNORECASE)),
 )
 NUMBER_LABELS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("s", "singular", re.compile(r"\b(?:однин|singular)\w*", re.IGNORECASE)),
@@ -276,7 +277,7 @@ class VesumCache:
             for idx in range(0, len(needed), 500):
                 for key, analyses in verify_words(needed[idx : idx + 500], db_path=self.db_path).items():
                     self._cache[key] = analyses
-        except (VesumStoreMissing, FileNotFoundError, OSError) as exc:
+        except (VesumStoreMissing, FileNotFoundError, OSError, sqlite3.Error) as exc:
             self.available = False
             self.unavailable_reason = str(exc)
 
@@ -509,14 +510,14 @@ def _check_existing_activity_validators(activities_doc: Any, vesum: VesumCache, 
         msg = str(v.get("issue", ""))
         emit("task_contradiction", "activities.yaml:error-correction", msg, msg, "scripts/audit/checks/activity_format_checks.py:check_error_correction_hints")
 
-    for v in check_unjumble_runon_answer(flat):
-        msg = str(v.get("message", ""))
-        m = re.search(r'capital letter "([^"]+)"', msg)
-        if m and vesum.available and vesum.is_proper_noun(m.group(1).rstrip(".,!?:;—»")):
-            continue
-        emit("broken_gap_sentence", f"activities.yaml:{v.get('activity', 'unjumble')}", str(v.get("answer") or msg), msg, "scripts/audit/checks/activity_validation.py:check_unjumble_runon_answer")
-
     if vesum.available:
+        for v in check_unjumble_runon_answer(flat):
+            msg = str(v.get("message", ""))
+            m = re.search(r'capital letter "([^"]+)"', msg)
+            if m and vesum.is_proper_noun(m.group(1).rstrip(".,!?:;—»")):
+                continue
+            emit("broken_gap_sentence", f"activities.yaml:{v.get('activity', 'unjumble')}", str(v.get("answer") or msg), msg, "scripts/audit/checks/activity_validation.py:check_unjumble_runon_answer")
+
         for v in check_indeclinable_case_drills(flat, db_path=vesum.db_path):
             if v.get("type") == "VESUM_DB_UNAVAILABLE":
                 continue
@@ -583,21 +584,20 @@ def _check_missing_choice_and_structure(section_acts: Sequence[tuple[str, int, d
                     emit("answer_not_in_choices", f"{act_place}#target[{ti}]", f"target={str(tgt)!r} | text={text[:90]!r}", f"mark-the-words target {str(tgt)!r} is not present in text", "a2_exercise_sweep:mark_the_words_targets")
 
         elif atype == "match-up":
-            seen_left: dict[str, int] = {}
-            seen_right: dict[str, int] = {}
+            # MatchUp.tsx:171 grades by right-label equality (PR #12443), so repeated right labels
+            # are solvable. Repeated left labels with *different* right labels remain ambiguous.
+            seen_left: dict[str, tuple[int, str]] = {}
             for pi, pair in enumerate(act.get("pairs") or [], 1):
                 if not isinstance(pair, dict):
                     continue
                 left, right = str(pair.get("left") or "").strip(), str(pair.get("right") or "").strip()
                 lk, rk = _normalize_text_key(left), _normalize_text_key(right)
                 if lk and lk in seen_left:
-                    emit("multiple_correct_answers", f"{act_place}#pair[{pi}]", f"left={left!r} (also pair[{seen_left[lk]}])", f"duplicate left tile {left!r} in match-up makes pairing non-one-to-one", "a2_exercise_sweep:match_up_bijection")
+                    prev_pi, prev_rk = seen_left[lk]
+                    if rk != prev_rk:
+                        emit("multiple_correct_answers", f"{act_place}#pair[{pi}]", f"left={left!r} (also pair[{prev_pi}])", f"duplicate left tile {left!r} with different right targets makes pairing ambiguous", "a2_exercise_sweep:match_up_left_ambiguity")
                 elif lk:
-                    seen_left[lk] = pi
-                if rk and rk in seen_right:
-                    emit("multiple_correct_answers", f"{act_place}#pair[{pi}]", f"right={right!r} (also pair[{seen_right[rk]}])", f"duplicate right tile {right!r} in match-up makes pairing non-one-to-one", "a2_exercise_sweep:match_up_bijection")
-                elif rk:
-                    seen_right[rk] = pi
+                    seen_left[lk] = (pi, rk)
 
         elif atype == "group-sort":
             seen_group: dict[str, str] = {}
@@ -655,6 +655,8 @@ def _check_missing_choice_and_structure(section_acts: Sequence[tuple[str, int, d
 
 
 def _extract_gram_labels(text: str, specs: Sequence[tuple[str, str, re.Pattern[str]]]) -> list[tuple[str, str]]:
+    if specs is GENDER_LABELS and not _GENDER_CONTEXT_RE.search(text) and not re.search(r"\b(?:masculine|feminine|neuter)\b", text, re.IGNORECASE):
+        return []
     return [(tag, name) for tag, name, pattern in specs if pattern.search(text)]
 
 
@@ -682,7 +684,11 @@ def _check_words_against_gram(words: Sequence[str], facet: str, req_tag: str, ve
         an = [a for w in words for a in vesum.lookup(w) if a.get("pos") == "verb"]
         ok = any(req_tag in a["tags"].split(":") for a in an)
     elif facet == "gender":
-        an = [a for w in words for a in vesum.lookup(w) if a.get("pos") in ("noun", "adj") and ":p:" not in a.get("tags", "")]
+        all_na = [a for w in words for a in vesum.lookup(w) if a.get("pos") in ("noun", "adj")]
+        # Ukrainian plural forms carry :p: without a gender tag in VESUM; do not falsify via a singular homograph (e.g. міст = gen.pl of місто / nom.sg of міст).
+        if any("p" in a["tags"].split(":") for a in all_na):
+            return None
+        an = all_na
         ok = any(req_tag in a["tags"].split(":") for a in an)
     else:  # number
         an = [a for w in words for a in vesum.lookup(w) if a.get("pos") in ("noun", "adj", "verb")]
@@ -709,6 +715,8 @@ def _check_dictionary_contradictions_and_dual_answers(
         if atype == "fill-in":
             h_cases = _extract_gram_labels(header, CASE_LABELS)
             h_asps = _extract_gram_labels(header, ASPECT_LABELS)
+            h_gens = _extract_gram_labels(header, GENDER_LABELS)
+            h_nums = _extract_gram_labels(header, NUMBER_LABELS)
             for ii, it in enumerate(act.get("items") or [], 1):
                 if not isinstance(it, dict):
                     continue
@@ -735,10 +743,9 @@ def _check_dictionary_contradictions_and_dual_answers(
                     if decl and not any(req_case[0] in a["tags"].split(":") for a in decl):
                         emit("task_contradiction", place, f"{sent} [answer={ans!r}]", f"{gov_source}, but VESUM does not attest {req_case[1]} ({req_case[0]}) for «{ans_words[0]}»", "VESUM")
 
-                if len(h_cases) == 1 and (bad := _check_words_against_gram(ans_words, "case", h_cases[0][0], vesum)):
-                    emit("task_contradiction", place, f"{sent} [answer={ans!r}]", f"task asks for {h_cases[0][1]} ({h_cases[0][0]}), but VESUM attests only {bad}", "VESUM")
-                if len(h_asps) == 1 and (bad := _check_words_against_gram(ans_words, "aspect", h_asps[0][0], vesum)):
-                    emit("task_contradiction", place, f"{sent} [answer={ans!r}]", f"task asks for {h_asps[0][1]} ({h_asps[0][0]}), but VESUM attests only {bad}", "VESUM")
+                for facet, labels in (("case", h_cases), ("aspect", h_asps), ("gender", h_gens), ("number", h_nums)):
+                    if len(labels) == 1 and (bad := _check_words_against_gram(ans_words, facet, labels[0][0], vesum)):
+                        emit("task_contradiction", place, f"{sent} [answer={ans!r}]", f"task asks for {labels[0][1]} ({labels[0][0]}), but VESUM attests only {bad}", "VESUM")
 
                 if (
                     len(ans_words) == 1
@@ -807,18 +814,24 @@ def _check_dictionary_contradictions_and_dual_answers(
                     continue
                 place = f"{act_place}#{ii}"
                 quoted = QUOTED_UK_RE.findall(q)
-                c_cases, c_asps, c_gens = _extract_gram_labels(corr_text, CASE_LABELS), _extract_gram_labels(corr_text, ASPECT_LABELS), _extract_gram_labels(corr_text, GENDER_LABELS)
+                c_cases, c_asps = _extract_gram_labels(corr_text, CASE_LABELS), _extract_gram_labels(corr_text, ASPECT_LABELS)
+                c_gens, c_nums = _extract_gram_labels(corr_text, GENDER_LABELS), _extract_gram_labels(corr_text, NUMBER_LABELS)
                 if len(quoted) == 1:
-                    for facet, labels in (("case", c_cases), ("aspect", c_asps), ("gender", c_gens)):
+                    for facet, labels in (("case", c_cases), ("aspect", c_asps), ("gender", c_gens), ("number", c_nums)):
                         if len(labels) == 1 and (bad := _check_words_against_gram([quoted[0]], facet, labels[0][0], vesum)):
                             emit("task_contradiction", place, f"{q} -> {corr_text!r}", f"quiz marks «{quoted[0]}» as {labels[0][1]} ({labels[0][0]}), contradicted by VESUM {bad}", "VESUM")
                 corr_words = TOKEN_RE.findall(corr_text)
                 q_cases, q_asps = _extract_gram_labels(q, CASE_LABELS), _extract_gram_labels(q, ASPECT_LABELS)
+                q_gens, q_nums = _extract_gram_labels(q, GENDER_LABELS), _extract_gram_labels(q, NUMBER_LABELS)
                 if len(corr_words) == 1 and not CASE_MEANING_RE.search(q):
                     if len(q_cases) == 1 and not c_cases and CASE_ASK_RE.search(q) and (bad := _check_words_against_gram(corr_words, "case", q_cases[0][0], vesum)):
                         emit("task_contradiction", place, f"{q} -> {corr_text!r}", f"quiz asks for {q_cases[0][1]} ({q_cases[0][0]}), contradicted by VESUM {bad}", "VESUM")
                     if len(q_asps) == 1 and not c_asps and (bad := _check_words_against_gram(corr_words, "aspect", q_asps[0][0], vesum)):
                         emit("task_contradiction", place, f"{q} -> {corr_text!r}", f"quiz asks for {q_asps[0][1]} ({q_asps[0][0]}), contradicted by VESUM {bad}", "VESUM")
+                    if len(q_gens) == 1 and not c_gens and CASE_ASK_RE.search(q) and (bad := _check_words_against_gram(corr_words, "gender", q_gens[0][0], vesum)):
+                        emit("task_contradiction", place, f"{q} -> {corr_text!r}", f"quiz asks for {q_gens[0][1]} ({q_gens[0][0]}), contradicted by VESUM {bad}", "VESUM")
+                    if len(q_nums) == 1 and not c_nums and CASE_ASK_RE.search(q) and (bad := _check_words_against_gram(corr_words, "number", q_nums[0][0], vesum)):
+                        emit("task_contradiction", place, f"{q} -> {corr_text!r}", f"quiz asks for {q_nums[0][1]} ({q_nums[0][0]}), contradicted by VESUM {bad}", "VESUM")
 
         elif atype == "mark-the-words":
             for ti, tgt in enumerate(act.get("targets") or act.get("answers") or act.get("correct_words") or [], 1):
@@ -1029,9 +1042,11 @@ def _check_fill_in_substituted_sentences(section_acts: Sequence[tuple[str, int, 
                 continue
             place = f"{act_place}#{ii}"
             filled = BLANK_RE.sub(ans, sent, count=1).strip()
+            # Preserve normal ellipsis ('...', '?..', '!..') and interrobang ('?!', '!?') before checking doubled punctuation.
+            punct_check = re.sub(r"\.\.\.|[?!]\.\.|\?!|!\?", ".", filled)
             if dup_m := re.search(r"\b([А-ЯҐЄІЇа-яґєії]{2,})\s+\1\b", filled, re.IGNORECASE):
                 emit("broken_gap_sentence", place, filled, f"substituting answer duplicates adjacent word «{dup_m.group(1)}»", "a2_exercise_sweep:gap_substitution")
-            elif re.search(r"(?<!\.)[.!?]{2,}(?!\.)|\s+[.,!?;:]", filled):
+            elif re.search(r"[.!?]{2,}|\s+[.,!?;:]", punct_check):
                 emit("broken_gap_sentence", place, filled, "substituting answer produces broken punctuation", "a2_exercise_sweep:gap_substitution")
             elif re.search(r"[.!?]\s+[А-ЯҐЄІЇA-Z]", ans):
                 emit("broken_gap_sentence", place, filled, "answer contains a sentence break inside a single-sentence gap", "a2_exercise_sweep:gap_substitution")
