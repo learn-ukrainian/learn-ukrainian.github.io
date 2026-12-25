@@ -203,7 +203,6 @@ def test_voda_accusative_override_replaces_wrong_ulif_form_without_mutating_db(s
     [
         ("весну", "ве́сну", "весну́"),
         ("зиму", "зи́му", "зиму́"),
-        ("ціну", "ці́ну", "ціну́"),
     ],
 )
 def test_dual_authority_accusative_nouns_accept_both_stresses(
@@ -221,6 +220,18 @@ def test_dual_authority_accusative_nouns_accept_both_stresses(
     assert stress.verify_stress(second)["matches"][0]["input_mismatch"] is False
 
 
+def test_tsinu_keeps_single_general_accusative_stress_from_ulif(sentence_stress_db) -> None:
+    """Defect: fixed-idiom 'ці́ну' widens general accusative 'ціну́' to dual stress and drops its spoken form (F1)."""
+    res = stress.verify_stress("ціну́")
+    assert res["status"] == "ok"
+    assert res["stress_source"] == "ulif"
+    (match,) = res["matches"]
+    assert match["stressed_form"] == "ціну́"
+    assert match["input_mismatch"] is False
+    assert stress.spoken_stressed_form(match) == "ціну́"
+    assert stress.verify_stress("ці́ну")["matches"][0]["input_mismatch"] is True
+
+
 @pytest.mark.parametrize(
     ("sentence", "wrong_word", "expected"),
     [
@@ -228,6 +239,7 @@ def test_dual_authority_accusative_nouns_accept_both_stresses(
         ("Приї́дь до мене́ за́втра.", "мене́", ["ме́не"]),
         ("А у тебе́ є сестра́?", "тебе́", ["те́бе"]),
         ("Він подиви́вся на себе́.", "себе́", ["се́бе"]),
+        ("Він пройшо́в повз мене́.", "мене́", ["ме́не"]),
         ("У Тебе́ є кни́га?", "Тебе́", ["Те́бе"]),
         ("У ме́не́ є кіт.", "ме́не́", ["ме́не"]),
     ],
@@ -255,6 +267,9 @@ def test_sentence_stress_flags_wrong_pronoun_stress_after_preposition(
         "Я ба́чу тебе́.",
         "У тебе є сестра?",
         "О, тебе́ вже кли́чуть.",
+        "Це ко́ло мене́ ціка́вить.",
+        "Голова́ ра́ди мене́ запроси́в.",
+        "Ця по́за мене́ диву́є.",
     ],
 )
 def test_sentence_stress_accepts_valid_pronoun_sentences(sentence: str) -> None:
@@ -303,6 +318,7 @@ def test_sentence_stress_flags_wrong_noun_stress_after_numeral(
         "У ме́не два брати.",
         "Їх було́ два: брати́ пішли́.",
         "У ме́не дві ді́ти.",
+        "У не́ї два імена́.",
     ],
 )
 def test_sentence_stress_accepts_valid_numeral_sentences(sentence_stress_db, sentence: str) -> None:

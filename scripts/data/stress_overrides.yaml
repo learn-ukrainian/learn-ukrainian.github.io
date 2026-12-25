@@ -119,13 +119,13 @@ scoped_overrides:
   # Accusative singular of вода (вода#1, #13883): ULIF's own live page at
   # lcorp.ulif.org.ua/dictua/ (and our stored row id=689866) prints воду́,
   # contradicting ULIF's own phraseology (ні за холо́дну во́ду) and СУМ-20
-  # (94 exact occurrences of во́ду, 0 of воду́).
+  # (slovnyk.me mirror: 94 exact occurrences of во́ду, 0 of воду́).
   - form: воду
     lemma: вода
     required_tags: [upos=NOUN, Case=Acc, Number=Sing]
     stressed_form: во́ду
     sources:
-      - dictionary: СУМ-20
+      - dictionary: СУМ-20 (slovnyk.me mirror)
         corrects: ULIF
         url: https://slovnyk.me/dict/newsum/вода
         evidence: "Стрибки́ у во́ду; Ли́ти во́ду; Ні (ані́) за холо́дну во́ду (94 attestations of во́ду, 0 of воду́)"
@@ -133,7 +133,7 @@ scoped_overrides:
         url: https://lcorp.ulif.org.ua/dictua/
         evidence: "ні (ані́) за холо́дну во́ду"
   # Accusative singular nouns in the A1 word list where two Ukrainian authorities
-  # attest different stresses (#13883 AC-02/AC-03); both stresses remain valid.
+  # attest different general stresses (#13883 AC-02/AC-03); both stresses remain valid.
   - form: весну
     lemma: весна
     required_tags: [upos=NOUN, Case=Acc, Number=Sing]
@@ -156,17 +156,6 @@ scoped_overrides:
       - dictionary: ULIF (зима#2)
         url: https://lcorp.ulif.org.ua/dictua/
         evidence: "зиму́"
-  - form: ціну
-    lemma: ціна
-    required_tags: [upos=NOUN, Case=Acc, Number=Sing]
-    stressed_form: ці́ну́
-    sources:
-      - dictionary: СУМ-20
-        url: https://slovnyk.me/dict/newsum/ціна
-        evidence: "набива́ти / наби́ти собі́ ці́ну; лама́ти ціну́; підніма́ти ціну́"
-      - dictionary: ULIF (ціна#1)
-        url: https://lcorp.ulif.org.ua/dictua/
-        evidence: "ціну́"
 
 # Verbs whose present or simple future is wrong in ULIF (#13883): there the entry contradicts the entry without -ся
 # (вису́вається, but висува́є). A verb whose two entries agree is never corrected here. `form` is one person of the

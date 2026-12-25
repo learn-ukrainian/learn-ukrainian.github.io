@@ -26,15 +26,18 @@ dictionary, СУМ-20 and Правопис 2019):
 - `воду` (`вода`, `Case=Acc, Number=Sing`) is corrected to `во́ду` (`corrects: ULIF`).
   Live `lcorp.ulif.org.ua/dictua/` itself prints `воду́` in the `вода#1` paradigm
   table (faithfully preserved in stored row `id=689866`), contradicting ULIF's own
-  phraseology (`ні (ані́) за холо́дну во́ду`, section `id=54654`) and СУМ-20 (94
-  exact attestations of `во́ду`, 0 of `воду́`). The stored ULIF copy is never
-  mutated.
-- `весну` (`ве́сну́`: Pohribnyi `зн. ве́сну`, ULIF `весну́`), `зиму` (`зи́му́`:
-  Pohribnyi `зн. зи́му`, ULIF `зиму́`), and `ціну` (`ці́ну́`: СУМ-20 `набива́ти
-  собі́ ці́ну` and `лама́ти ціну́`, ULIF `ціну́`) retain both Ukrainian-attested
+  phraseology (`ні (ані́) за холо́дну во́ду`, section `id=54654`) and СУМ-20
+  (slovnyk.me mirror: 94 exact attestations of `во́ду`, 0 of `воду́`). The stored
+  ULIF copy is never mutated.
+- `весну` (`ве́сну́`: Pohribnyi `зн. ве́сну`, ULIF `весну́`) and `зиму` (`зи́му́`:
+  Pohribnyi `зн. зи́му`, ULIF `зиму́`) retain both Ukrainian-attested general
   stresses as `dual_stress: true` with `variants`. Either single mark is accepted
   (`input_mismatch: false`), while `spoken_stressed_form()` returns `None` rather
   than speaking two acute marks together.
+- `ціну` (`ціна#1`) keeps its single general accusative stress `ціну́` from ULIF,
+  Pohribnyi and СУМ-20 (slovnyk.me mirror: `лама́ти ціну́`, `підніма́ти ціну́`,
+  `розумі́ти ціну́`, `за вся́ку ціну́`); `ці́ну` appears in СУМ-20 only in the fixed
+  idiom `набива́ти / наби́ти собі́ ці́ну` and is not generalized.
 
 ## Sentence-level stress checks
 
@@ -43,24 +46,26 @@ Ukrainian sentence-context stress shifts that single-word lookup cannot resolve
 (#13883):
 
 1. **Pronoun after preposition** (`rule: "pronoun_after_preposition"`): personal
-   and reflexive pronouns `мене`, `тебе`, `себе` immediately following a
-   Genitive/Accusative preposition (whitespace-only gap; punctuation breaks the
-   phrase) retract stress to the first syllable (`у ме́не`, `до ме́не`, `у те́бе`,
+   and reflexive pronouns `мене`, `тебе`, `себе` immediately following an
+   unambiguous Genitive/Accusative preposition (whitespace-only gap; punctuation
+   breaks the phrase; common noun homographs such as `коло`, `поза`, `ради` are
+   excluded) retract stress to the first syllable (`у ме́не`, `до ме́не`, `у те́бе`,
    `на се́бе`; Правопис 2019, § 108–109). Runs offline without Sources DB.
-2. **Noun after numeral** (`rule: "noun_after_numeral"`): plural nominative
-   nouns governed by `два`, `дві`, `три`, `чотири`, `обидва`, `обидві` (including
+2. **Noun after numeral** (`rule: "noun_after_numeral"`): regular-stem plural
+   nominative nouns governed by `два`, `дві`, `три`, `чотири` (including
    hyphenated ranges like `два-три` and up to two intervening plural adjectives
    such as `два ста́рші бра́ти`) take the stress of their genitive singular
    (`два бра́ти`, `дві сестри́`, `два вікна́`, `два сло́ва`, `два скла́ди`).
    The checker reads genitive-singular stress from checked ULIF rows matching
-   the numeral's gender and plural syllable count (excluding suppletives such as
-   `дитина`/`діти`), unions any attested dual stress from the orthography
+   the numeral's gender, plural stem, and syllable count (failing conservative
+   on suppletives such as `дитина`/`діти` and stem-changing paradigms such as
+   `ім'я`/`і́мені`/`імена́`), unions any attested dual stress from the orthography
    `* Але: два/дві, три, чотири …` notes when present, and fails closed without
    false alarms when VESUM or a complete ULIF build is unavailable.
 
 Unmarked words are ignored. Each finding returns `rule`, `word`, `phrase`,
-`expected`, `span`, and `reason`. Lesson checkers (such as `scripts/a1_course`)
-call this function alongside single-word `verify_stresses`.
+`expected`, `span`, and `reason`. No lesson checker calls this function yet;
+wiring it into `scripts/a1_course` belongs to successor task `cto-a1kinds`.
 
 `verb_overrides` in the same file correct the present or simple future of verbs
 whose ULIF table contradicts the entry of the same verb without `-ся`

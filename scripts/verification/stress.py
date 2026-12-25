@@ -930,7 +930,8 @@ def verify_stresses(
 
 
 # Ukrainian Genitive/Accusative prepositions after which мене́, тебе́, себе́ retract
-# stress to the first syllable (Правопис 2019, § 108–109).
+# stress to the first syllable (Правопис 2019, § 108–109). Excludes common noun
+# homographs (коло, поза, ради) that can precede an object pronoun (Це ко́ло мене́ ціка́вить).
 _PRONOUN_SHIFT_PREPOSITIONS = frozenset(
     {
         "без",
@@ -949,18 +950,19 @@ _PRONOUN_SHIFT_PREPOSITIONS = frozenset(
         "з-поза",
         "з-поміж",
         "за",
+        "замість",
         "заради",
         "зі",
         "зо",
         "із",
         "із-за",
         "із-під",
-        "коло",
         "крізь",
         "крім",
         "між",
         "на",
         "навколо",
+        "навпроти",
         "над",
         "надо",
         "об",
@@ -973,7 +975,7 @@ _PRONOUN_SHIFT_PREPOSITIONS = frozenset(
         "після",
         "по",
         "побіля",
-        "поза",
+        "повз",
         "поміж",
         "понад",
         "попід",
@@ -981,11 +983,11 @@ _PRONOUN_SHIFT_PREPOSITIONS = frozenset(
         "посеред",
         "про",
         "проти",
-        "ради",
         "серед",
         "у",
         "уві",
         "через",
+        "щодо",
     }
 )
 _PREPOSITION_SHIFT_PRONOUNS: dict[str, tuple[int, str]] = {
@@ -995,9 +997,7 @@ _PREPOSITION_SHIFT_PRONOUNS: dict[str, tuple[int, str]] = {
 }
 _NUMERAL_GENDERS: dict[str, frozenset[str]] = {
     "два": frozenset({"m", "n"}),
-    "обидва": frozenset({"m", "n"}),
     "дві": frozenset({"f"}),
-    "обидві": frozenset({"f"}),
     "три": frozenset({"m", "f", "n"}),
     "чотири": frozenset({"m", "f", "n"}),
 }
@@ -1044,10 +1044,11 @@ def _entry_genders(label: str) -> set[str]:
 def _expected_numeral_noun_indices(bare_pl: str, allowed_genders: frozenset[str], conn: Any) -> set[int] | None:
     """Return allowed 0-based vowel indices for *bare_pl* after два/дві/три/чотири.
 
-    In Ukrainian, a noun governed by два/дві/три/чотири/обидва/обидві takes the
-    nominative plural ending with the stress of its genitive singular. Returns
-    None when VESUM or ULIF cannot prove the stress unambiguously for every
-    eligible noun lemma/entry (failing conservative to avoid false alarms).
+    In Ukrainian, regular-stem nouns governed by два/дві/три/чотири take the
+    nominative plural ending with the stress of their genitive singular. Returns
+    None when VESUM or ULIF cannot prove a matching-stem genitive singular for
+    every eligible noun lemma/entry (failing conservative on suppletives like
+    дитина/діти and 4th-declension stem shifts like ім'я/і́мені/імена́).
     """
     analyses = _vesum_lookup(bare_pl.lower())
     lemmas = sorted(
@@ -1093,15 +1094,21 @@ def _expected_numeral_noun_indices(bare_pl: str, allowed_genders: frozenset[str]
             )
             if not has_pl:
                 continue
+            gs_forms = [f for f in forms if set(json.loads(f["grammatical_tags"])) >= {"v_rod", "s"}]
+            if not gs_forms:
+                return None
             entry_ok = False
-            for f in forms:
-                if not (set(json.loads(f["grammatical_tags"])) >= {"v_rod", "s"}):
-                    continue
-                gs_vpos = _vowel_positions(f["form_unstressed"])
-                # Suppletive or stem-length-changing plurals (дитина/діти, людина/люди)
-                # cannot transfer genitive-singular syllable offsets onto the plural.
-                if len(gs_vpos) != len(pl_vpos):
-                    continue
+            for f in gs_forms:
+                gs_norm = f["form_unstressed"].lower().translate(str.maketrans("’ʼ", "''"))
+                gs_vpos = _vowel_positions(gs_norm)
+                # Every genitive-singular variant must share the plural's stem and
+                # syllable count (excludes дитина/діти, людина/люди, ім'я/імена́).
+                if (
+                    len(gs_vpos) != len(pl_vpos)
+                    or gs_norm[:-1] != bare_norm[:-1]
+                    or (gs_norm.endswith("ені") and bare_norm.endswith("ена"))
+                ):
+                    return None
                 for gi in json.loads(f["stress_vowel_indices"]):
                     if gi not in gs_vpos:
                         continue
@@ -1136,8 +1143,8 @@ def check_sentence_stress(sentence: str) -> list[dict[str, Any]]:
     1. Personal/reflexive pronouns ``мене``, ``тебе``, ``себе`` after a
        Genitive/Accusative preposition retract stress to the first syllable
        (``у ме́не``, ``до ме́не``, ``у те́бе``, ``на се́бе``; Правопис 2019, § 108–109).
-    2. Plural nouns governed by ``два``, ``дві``, ``три``, ``чотири``,
-       ``обидва``, ``обидві`` take the stress of their genitive singular
+    2. Regular-stem plural nouns governed by ``два``, ``дві``, ``три``,
+       ``чотири`` take the stress of their genitive singular
        (``два бра́ти``, ``дві сестри́``, ``два скла́ди``).
 
     Unmarked words are not reported. Punctuation breaks phrases. When the
@@ -1206,7 +1213,7 @@ def check_sentence_stress(sentence: str) -> list[dict[str, Any]]:
                         )
                     continue
 
-            # Rule 2: noun stress after два, дві, три, чотири, обидва, обидві
+            # Rule 2: noun stress after два, дві, три, чотири
             for back in range(1, min(4, i + 1)):
                 num_raw, num_bare, _, num_start, _ = tokens[i - back]
                 if not all(sentence[tokens[k][4] : tokens[k + 1][3]].isspace() for k in range(i - back, i)):
