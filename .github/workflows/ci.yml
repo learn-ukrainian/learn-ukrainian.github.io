@@ -676,8 +676,9 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The unit tests and six parts of the browser suite, all on the one build of the frontend
-  # job. CI Gate requires every part whenever that job built the site.
+  # The browser suite in four parts, the first with the unit tests, all on the one build of
+  # the frontend job. CI Gate requires every part whenever that job built the site. Four is
+  # what the runner-slot budget leaves (lu_machinery.ci.slot_inventory, 58 slots).
   frontend-tests:
     name: Frontend tests (${{ matrix.part }})
     needs: [frontend]
@@ -687,7 +688,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [unit, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+        part: [1/4, 2/4, 3/4, 4/4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -729,7 +730,7 @@ jobs:
           fi
           /opt/google/chrome/chrome --version
       # Each script first verifies that the build and its inputs are the recorded ones.
-      - if: matrix.part == 'unit'
+      - if: matrix.part == '1/4'
         name: Unit and built-output tests
         working-directory: site
         env:
@@ -740,15 +741,14 @@ jobs:
           node --experimental-strip-types tests/helpers/ci-build-artifact.ts verify --record "$FRONTEND_BUILD_RECORD"
           npm run test:built-output
       # Playwright puts every test into exactly one part. The weights are tests per part and
-      # only even out the time: 72 s each on 2026-12-25, where equal counts gave 44 to 137 s.
-      - if: matrix.part != 'unit'
-        name: Playwright suite against dist
+      # only even out the time: 137 s each on 2026-12-25, the unit tests in part 1 included.
+      - name: Playwright suite against dist
         working-directory: site
         env:
           ASTRO_PREVIEW_BACKGROUND: '0'
           PYTHON: ${{ github.workspace }}/.venv/bin/python
           PART: ${{ matrix.part }}
-          PWTEST_SHARD_WEIGHTS: '75:66:75:80:159:230'
+          PWTEST_SHARD_WEIGHTS: '39:129:152:365'
         run: ./node_modules/.bin/playwright test --workers=2 --forbid-only --shard="$PART"
 
   # A PR that changes pytest infrastructure runs guards only in pr-affected, so it runs

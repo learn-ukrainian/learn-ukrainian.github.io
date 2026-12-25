@@ -629,15 +629,18 @@ def test_gate_requires_the_site_tests_of_every_built_site(event: str) -> None:
 def test_site_test_parts_cover_the_whole_browser_suite() -> None:
     """Defect class: a browser test runs in no part because parts and total disagree."""
     job = _load("ci.yml")["jobs"]["frontend-tests"]
-    unit, *browser = job["strategy"]["matrix"]["part"]
-    assert unit == "unit"
-    assert browser == [f"{part}/{len(browser)}" for part in range(1, len(browser) + 1)]
+    parts = job["strategy"]["matrix"]["part"]
+    assert parts == [f"{part}/{len(parts)}" for part in range(1, len(parts) + 1)]
     suite = [step for step in job["steps"] if "playwright test" in str(step.get("run", ""))]
     assert len(suite) == 1
-    assert suite[0]["if"] == "matrix.part != 'unit'"
+    assert "if" not in suite[0]
     assert suite[0]["env"]["PART"] == "${{ matrix.part }}"
     assert suite[0]["run"].split()[2:] == ["--workers=2", "--forbid-only", '--shard="$PART"']
-    assert len(suite[0]["env"]["PWTEST_SHARD_WEIGHTS"].split(":")) == len(browser)
+    assert len(suite[0]["env"]["PWTEST_SHARD_WEIGHTS"].split(":")) == len(parts)
+    # The unit tests run in exactly one part that exists.
+    unit = [step for step in job["steps"] if "test:unit:ci" in str(step.get("run", ""))]
+    assert len(unit) == 1
+    assert [part for part in parts if unit[0]["if"] == f"matrix.part == '{part}'"] == ["1/4"]
     assert not job.get("continue-on-error") and not any(step.get("continue-on-error") for step in job["steps"])
 
 
