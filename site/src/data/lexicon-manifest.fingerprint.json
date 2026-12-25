@@ -19,7 +19,7 @@
       },
       {
         "path": "scripts/lexicon/admit_textbook_book_glossary.py",
-        "sha256": "fb2346ed2569f4154fc52b23312910ee589303d11ede37880575edee23820f34"
+        "sha256": "4974ac8f05ad0e67bc729f93f7f582c62016ae7f6d4b3594c3e74ac4bd6a29f3"
       },
       {
         "path": "scripts/lexicon/apply_anchor_worksheet.py",
@@ -131,7 +131,7 @@
       },
       {
         "path": "scripts/lexicon/enrich_manifest.py",
-        "sha256": "21c61ef7a111673731a1233893fcf806f5109f2c382af60920dc4d53f938cdec"
+        "sha256": "77073be2a63b177c73c38d4c576b4faad6fa8761bec42d175ff0cd6b42596b0e"
       },
       {
         "path": "scripts/lexicon/esum_garbled.py",
@@ -159,7 +159,7 @@
       },
       {
         "path": "scripts/lexicon/fill_slovnyk_sum20_cache.py",
-        "sha256": "47d3e159ff92dc1f3100fb09e984429860839667828a604aa7e91fb4adb7bfca"
+        "sha256": "88e884884a3702f59e5675af5c6a344f09efcc02a4a01c6d199a7e115c356416"
       },
       {
         "path": "scripts/lexicon/fix_esum_garbled_etymologies.py",
@@ -235,7 +235,7 @@
       },
       {
         "path": "scripts/lexicon/mine_wikipedia_relations.py",
-        "sha256": "c60386c829b900e74f1626327d97ba7e7b3cb15539ce56aac7d68e0525cce94e"
+        "sha256": "3396bfa3642b7478329729f3958d314faed5642334b2bb55c448765c2ad00b64"
       },
       {
         "path": "scripts/lexicon/miyklas_relation_miner.py",

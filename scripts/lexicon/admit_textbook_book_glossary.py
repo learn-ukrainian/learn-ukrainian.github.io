@@ -88,10 +88,13 @@ from scripts.lexicon.enrich_manifest import (
     _slovnyk_lookup_word,
 )
 from scripts.lexicon.extract_book_headword_inventory import _atomic_write_yaml
+from scripts.lib.request_identity import ACCESS_REFUSED_STATUS_CODES, AccessRefusedError, build_user_agent
 
-USER_AGENT = (
-    "learn-ukrainian-word-atlas/1.0 (noncommercial educational per-lemma lookup; issue #7551; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+USER_AGENT = build_user_agent(
+    "learn-ukrainian-word-atlas",
+    "1.0",
+    "noncommercial educational per-lemma lookup",
+    "issue #7551",
 )
 SLOVNYK_SLUGS = ("newsum", "vts", "ukreng")
 SLEEP_SECONDS = 0.3
@@ -287,7 +290,10 @@ def ensure_slovnyk_cache(lemma: str) -> dict[str, Any]:
         elif code == 404:
             lookups[slug] = None
             changed = True
-        # else: transient (403 challenge / timeout / 5xx) — leave unset, retry later.
+        elif code in ACCESS_REFUSED_STATUS_CODES or code == 429 or "Just a moment" in body:
+            url = f"https://slovnyk.me/dict/{slug}/{urllib.parse.quote(lookup_word)}"
+            raise AccessRefusedError(url, code, "slovnyk.me refusal or challenge")
+        # else: transient (timeout / 5xx) — leave unset, retry later.
     if changed:
         import datetime as dt
 
