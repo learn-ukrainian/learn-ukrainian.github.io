@@ -53,35 +53,37 @@ _SUB_ARTICLE_SEP_RE = re.compile(r"\{\{.*?\}\}", re.DOTALL)
 _MULTI_ACUTE_RE = re.compile(r"\u0301+")
 _MULTI_SPACE_RE = re.compile(r"\s+")
 
-# Abbreviations whose trailing period does NOT end the headword clause or sense sentence.
-_NON_TERMINAL_ABBREVS = frozenset({
-    "т", "ін", "под", "сл", "дієсл", "ім", "прикм", "присл", "перев", "розм",
-    "книжн", "жарт", "діал", "заст", "зневажл", "лайл", "несхв", "ірон", "фам",
-    "вульг", "поет", "нар", "уроч", "знев", "осудл", "ритор", "філос", "іст",
-    "міфол", "бібл", "церк", "спец", "мед", "муз", "військ", "мор", "спорт",
-    "техн", "юр", "запереч", "одн", "мн", "безос", "наказ", "мин", "теп",
-    "майб", "інф", "дод", "прийм", "спол", "част", "займ", "числ", "виг",
-    "перен", "рідк", "рідше", "частіше", "укр", "рос", "лат", "гр", "фр",
-    "нім", "англ", "пол", "ст", "р", "рр", "м", "с", "тв", "вид", "пор",
-    "див", "напр", "тощо", "інш", "зменш", "пестл", "згруб", "підсил",
-    "евфем", "канц", "публ", "офіц", "етн", "фольк", "арх", "обл", "жарг",
-    "прост", "біол", "бот", "зоол", "анат", "геогр", "геол", "астр", "мат",
-    "фіз", "хім", "екон", "політ", "дип", "театр", "мист", "літ", "лінгв",
-    "грам", "друкар", "буд", "с.-г", "залізн", "авіа", "авто", "шах", "карт",
-    "мисл", "риб", "кулін", "шкільн", "студ",
+# Abbreviations that are ONLY non-terminal before lowercase text or another abbreviation,
+# NEVER before a numbered sense ("1.") or an uppercase definition sentence ("Ні за яких...").
+_REGISTER_OR_ENDING_ABBREVS = frozenset({
+    "ін", "под", "розм", "книжн", "жарт", "діал", "заст", "зневажл", "лайл",
+    "несхв", "ірон", "фам", "вульг", "поет", "уроч", "знев", "осудл", "ритор",
+    "філос", "іст", "міфол", "бібл", "церк", "спец", "мед", "муз", "військ",
+    "мор", "спорт", "техн", "юр", "запереч", "одн", "мн", "безос", "наказ",
+    "мин", "теп", "майб", "інф", "дод", "перен", "рідк", "зменш", "пестл",
+    "згруб", "підсил", "евфем", "канц", "публ", "офіц", "етн", "фольк", "арх",
+    "обл", "жарг", "прост", "дієсл", "ім", "прикм", "присл", "прийм", "спол",
+    "част", "займ", "числ", "виг", "тощо", "інш",
+})
+
+# Abbreviations that stay non-terminal even before uppercase (initials, "т." in "т.ін.", "сл.", "Укр.").
+_STRICT_NON_TERMINAL_ABBREVS = frozenset({
+    "т", "сл", "перев", "нар", "укр", "рос", "лат", "гр", "фр", "нім", "англ",
+    "пол", "ст", "р", "рр", "м", "с", "тв", "вид", "пор", "див", "напр", "с.-г",
 })
 
 # Register and grammar markers that begin a grammar/style note inside a headword or sense.
+# Trailing periods are optional because ``_find_sentence_end`` strips the terminal period of head_block.
 _GRAMMAR_START_RE = re.compile(
-    r"(?:,\s*(?=(?:зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл|числ|займ|інф)\.|перев\.|розм\.|книжн\.|жарт\.|"
-    r"діал\.|заст\.|грубо|зневажл\.|лайл\.|несхв\.|ірон\.|фам\.|вульг\.|нар\.-поет\.|уроч\.|поет\.|"
-    r"безос\.|рідко|рідше|частіше|осудл\.|знев\.|ритор\.|бібл\.|церк\.|міфол\.|спец\.|іст\.|жарг\.|"
-    r"евфем\.|прост\.|фольк\.|у\s+знач\.|із\s+запереч\.|перен\.|підсил\.|згруб\.|зменш\.|пестл\.|"
-    r"у\s+формі|у\s+ролі|тільки\s+в|звичайно|при\s+зверт\.|у\s+відповідь))|"
+    r"(?:,\s*(?=(?:зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл|числ|займ|інф)\.?|перев\.?|розм\.?|книжн\.?|жарт\.?|"
+    r"діал\.?|заст\.?|грубо|зневажл\.?|лайл\.?|несхв\.?|ірон\.?|фам\.?|вульг\.?|нар\.-поет\.?|уроч\.?|поет\.?|"
+    r"безос\.?|рідко|рідше|частіше|осудл\.?|знев\.?|ритор\.?|бібл\.?|церк\.?|міфол\.?|спец\.?|іст\.?|жарг\.?|"
+    r"евфем\.?|прост\.?|фольк\.?|у\s+знач\.|із\s+запереч\.?|перен\.?|підсил\.?|згруб\.?|зменш\.?|пестл\.?|"
+    r"у\s+формі|у\s+ролі|тільки\s+в|звичайно|при\s+зверт\.?|у\s+відповідь))|"
     r"\s+(?=(?:у\s+|в\s+|до\s+|від\s+|од\s+|на\s+|з\s+|із\s+|зі\s+|про\s+|за\s+|під\s+|над\s+|перед\s+|"
     r"між\s+|для\s+|по\s+|при\s+|через\s+|проти\s+|серед\s+|коло\s+|біля\s+)?"
     r"(?:кого|чого|кому|чому|ким|чим|чий|чия|чиє|чиї|який|яка|яке|які)(?:[\s,/()—–-]|$)|"
-    r"і\s+без\s+додатка|без\s+додатка|зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл)\.))",
+    r"і\s+без\s+додатка|без\s+додатка|зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл)\.?))",
     re.IGNORECASE,
 )
 
@@ -428,7 +430,7 @@ def clean_ulif_pcl_html(raw_html: str) -> str:
     return text.strip()
 
 
-def _is_non_terminal_period(text: str, dot_pos: int) -> bool:
+def _is_non_terminal_period(text: str, dot_pos: int, next_non_space: str) -> bool:
     """Return True if the period at *dot_pos* ends an abbreviation, not a sentence."""
     before = text[:dot_pos].rstrip()
     if not before:
@@ -442,8 +444,15 @@ def _is_non_terminal_period(text: str, dot_pos: int) -> bool:
     word_m = re.search(r"([а-яіїєґА-ЯІЇЄҐ'-]+)$", before.replace(ACUTE, ""))
     if word_m:
         token = word_m.group(1).lower().strip("-")
-        if token in _NON_TERMINAL_ABBREVS:
+        if token in _STRICT_NON_TERMINAL_ABBREVS:
             return True
+        if token in _REGISTER_OR_ENDING_ABBREVS:
+            # Register/collocation abbreviations end the clause when followed by a numbered sense
+            # ("1.") or an uppercase definition sentence ("Ні за яких..."), NOT before lowercase notes.
+            return not (
+                next_non_space
+                and (next_non_space[0].isupper() or next_non_space[0].isdigit() or next_non_space[0] in '—–-«"„[')
+            )
     return False
 
 
@@ -470,16 +479,17 @@ def _find_sentence_end(text: str, start: int = 0) -> int | None:
                     i += 1
                 i += 1
                 continue
-            if ch == "." and _is_non_terminal_period(text, i):
+            rest = text[i + 1 :].lstrip() if i + 1 < n else ""
+            if ch == "." and _is_non_terminal_period(text, i, rest):
                 i += 1
                 continue
             # Must be end of string or followed by whitespace + uppercase/digit/dash/quote/bracket
             if i + 1 == n:
                 return i
-            if text[i + 1].isspace():
-                rest = text[i + 1 :].lstrip()
-                if not rest or rest[0].isupper() or rest[0].isdigit() or rest[0] in "—–-«\"„[":
-                    return i
+            if text[i + 1].isspace() and (
+                not rest or rest[0].isupper() or rest[0].isdigit() or rest[0] in '—–-«"„['
+            ):
+                return i
         i += 1
     return None
 
@@ -627,9 +637,14 @@ def parse_idiom_article(
         homonym_number = int(hm.group(1))
         working = working[hm.end() :].strip()
 
-    # Split headword+grammar block from senses/body at the first terminal period/exclamation/question.
+    # Split headword+grammar block from senses/body at the first terminal period/exclamation/question,
+    # OR before a numbered sense " 1. " when the 2003 source omitted the period after the headword.
     head_end = _find_sentence_end(working, 0)
-    if head_end is None:
+    sense1_m = re.search(r"(?<![.\d])\s+(?=1\.\s+)", working)
+    if sense1_m is not None and (head_end is None or sense1_m.start() < head_end):
+        head_block = working[: sense1_m.start()].strip()
+        body = working[sense1_m.end() :].strip()
+    elif head_end is None:
         headword_formula, grammar_note = _split_headword_and_grammar(working)
         return ParsedIdiomArticle(
             headword_formula=headword_formula,
@@ -640,12 +655,12 @@ def parse_idiom_article(
             source_id=source_id,
             source_citation=citation,
         )
-
-    head_block = working[:head_end].strip()
-    # Keep terminal ! or ? as part of the headword formula (e.g. "а там хоч і не розвидняйсь!")
-    if working[head_end] in "!?":
-        head_block = working[: head_end + 1].strip()
-    body = working[head_end + 1 :].strip()
+    else:
+        head_block = working[:head_end].strip()
+        # Keep terminal ! or ? as part of the headword formula (e.g. "а там хоч і не розвидняйсь!")
+        if working[head_end] in "!?":
+            head_block = working[: head_end + 1].strip()
+        body = working[head_end + 1 :].strip()
 
     headword_formula, grammar_note = _split_headword_and_grammar(head_block)
 

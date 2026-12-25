@@ -324,7 +324,15 @@ def resolve_homonym_links(
     resolved: list[UlifIdiomLink] = []
     stats: dict[str, int] = collections.Counter()
 
-    for (spelling, idiom_key), links in grouped.items():
+    for (spelling, idiom_key), raw_group in grouped.items():
+        # Deduplicate stress-variant <option> rows that sit on the SAME homonym page
+        # (e.g. "і ма́ти не впізна́є" and "і ма́ти не впізнає́" both on мати#1).
+        by_homonym: dict[int, UlifIdiomLink] = {}
+        for lk in raw_group:
+            if lk.homonym_index not in by_homonym:
+                by_homonym[lk.homonym_index] = lk
+        links = [by_homonym[hi] for hi in sorted(by_homonym)]
+
         all_homonyms = homonyms_by_spelling.get(spelling, [])
         if len(links) == 1:
             link = links[0]

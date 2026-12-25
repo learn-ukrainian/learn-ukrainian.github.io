@@ -15,11 +15,23 @@ from scripts.atlas.ulif_idioms.clean import (
     validate_no_forbidden_sources,
 )
 from scripts.atlas.ulif_idioms.extract import (
+    UlifFirstEntryText,
     UlifIdiomLink,
+    UlifPhraseologyCorpus,
     UlifWordEntry,
     normalize_idiom_key,
     parse_phraseology_page_html,
     resolve_homonym_links,
+)
+from scripts.atlas.ulif_idioms.match import (
+    EquivalenceProof,
+    Fraz2003Article,
+    Fraz2003Index,
+    expand_headword_formula,
+    match_all_ulif_idioms,
+    norm_euphony,
+    norm_punct,
+    prove_ulif_2003_equivalence,
 )
 
 
@@ -138,3 +150,123 @@ def test_resolve_homonym_links_disambiguates_by_stress_and_marks_ambiguous() -> 
     assert by_sp["викликати#2"].homonym_ambiguous is False
     assert by_sp["ключ#1"].homonym_ambiguous is True
     assert by_sp["ключ#2"].homonym_ambiguous is True
+
+
+def test_expand_headword_formula_handles_brackets_parens_slashes_and_valency() -> None:
+    """Defect class: formula expander drops optional brackets, parens, aspect slashes, or leaves valency pronouns."""
+    variants = expand_headword_formula(
+        "[аж] за (поза) ву\u0301хами (рідше уша\u0301ми) лящи\u0301ть / заляща\u0301ло у кого і без додатка"
+    )
+    normed = {norm_punct(v) for v in variants}
+    assert "аж поза вухами лящить" in normed
+    assert "аж поза ушами лящить" in normed
+    assert "за вухами залящало" in normed
+    assert "аж за вухами лящить" in normed
+    assert not any("кого" in v for v in normed)
+
+
+def test_match_all_ulif_idioms_refuses_unverified_proof() -> None:
+    """Defect class: 2003 text joined without a passing 200-name equivalence proof."""
+    corpus = UlifPhraseologyCorpus(
+        page_count=1,
+        missing_raw_count=0,
+        total_links=1,
+        idiom_display_names={"бити ключем": "би\u0301ти ключе\u0301м"},
+        idiom_all_display_variants={"бити ключем": ["би\u0301ти ключе\u0301м"]},
+        first_entry_texts={},
+        raw_links=[],
+        word_entries={},
+        homonyms_by_spelling={},
+    )
+    empty_fraz = Fraz2003Index(
+        articles={},
+        by_exact_word={},
+        by_punct_word={},
+        by_euph_word={},
+        by_bow_word={},
+        by_formula_punct={},
+        by_formula_euph={},
+        by_formula_bow={},
+        row_count=0,
+    )
+    failed_proof = EquivalenceProof(
+        sample_size=200,
+        total_dual_attested=200,
+        same_work_count=100,
+        same_work_rate=0.5,
+        verified=False,
+        mean_full_similarity=0.5,
+        median_full_similarity=0.5,
+        mean_core_similarity=0.5,
+        median_core_similarity=0.5,
+        category_counts={"substantive_difference": 100},
+        cases=[],
+    )
+    with pytest.raises(RuntimeError, match="equivalence proof failed"):
+        match_all_ulif_idioms(corpus, empty_fraz, proof=failed_proof)
+
+
+def test_prove_and_match_cascades_exact_formula_euphony_ulif_first_and_open() -> None:
+    """Defect class: variant matching skips formula/euphony/ULIF-saved tiers or misclassifies open items."""
+    text_2003 = (
+        "[аж] за (поза) ву\u0301хами лящи\u0301ть, жарт. "
+        "Жадібно, з великим апетитом. Їсть, аж за вухами лящить (З газети)."
+    )
+    parsed_2003 = parse_idiom_article(text_2003, source_id=FRAZ_2003_SOURCE_ID)
+    art = Fraz2003Article(
+        article_id=1,
+        row_ids=(10,),
+        headwords=("аж за вухами лящить",),
+        clean_text=text_2003,
+        parsed=parsed_2003,
+    )
+    fraz = Fraz2003Index(
+        articles={1: art},
+        by_exact_word={"аж за вухами лящить": [1]},
+        by_punct_word={norm_punct("аж за вухами лящить"): [1]},
+        by_euph_word={norm_euphony("аж за вухами лящить"): [1]},
+        by_bow_word={},
+        by_formula_punct={norm_punct(v): [1] for v in expand_headword_formula(parsed_2003.headword_formula)},
+        by_formula_euph={norm_euphony(v): [1] for v in expand_headword_formula(parsed_2003.headword_formula)},
+        by_formula_bow={},
+        row_count=1,
+    )
+    corpus = UlifPhraseologyCorpus(
+        page_count=2,
+        missing_raw_count=0,
+        total_links=4,
+        idiom_display_names={
+            "аж за вухами лящить": "аж за ву\u0301хами лящи\u0301ть",
+            "аж поза вухами лящить": "аж по\u0301за ву\u0301хами лящи\u0301ть",
+            "тільки в уліф": "ті\u0301льки в улі\u0301ф",
+            "зовсім невідомий": "зо\u0301всім невідо\u0301мий",
+        },
+        idiom_all_display_variants={},
+        first_entry_texts={
+            "аж за вухами лящить": UlifFirstEntryText(
+                "аж за вухами лящить", "аж за ву\u0301хами лящи\u0301ть", "вухо", 1, "a" * 64, text_2003
+            ),
+            "тільки в уліф": UlifFirstEntryText(
+                "тільки в уліф",
+                "ті\u0301льки в улі\u0301ф",
+                "уліф",
+                1,
+                "b" * 64,
+                "ті\u0301льки в улі\u0301ф. Значення з УМІФ.",
+            ),
+        },
+        raw_links=[],
+        word_entries={},
+        homonyms_by_spelling={},
+    )
+    proof = prove_ulif_2003_equivalence(corpus, fraz, sample_size=1)
+    assert proof.verified is True
+    assert proof.same_work_count == 1
+    records, tiers = match_all_ulif_idioms(corpus, fraz, proof=proof)
+    assert records["аж за вухами лящить"].match_tier == "1_exact_2003_word"
+    assert records["аж поза вухами лящить"].match_tier == "4_formula_variant"
+    assert records["тільки в уліф"].match_tier == "8_ulif_saved_first_entry"
+    assert records["тільки в уліф"].source_id == ULIF_SOURCE_ID
+    assert records["зовсім невідомий"].match_tier == "open"
+    assert records["зовсім невідомий"].open_reason is not None
+    assert tiers["open"] == 1
