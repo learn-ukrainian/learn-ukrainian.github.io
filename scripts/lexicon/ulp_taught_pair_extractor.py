@@ -32,7 +32,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from lu_machinery.guardrails.worktree_containment import resolve_main_root
 from lu_machinery.lib.readonly_sqlite import open_readonly as _open_readonly
-from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 PRIMARY_ROOT = resolve_main_root(PROJECT_ROOT) or PROJECT_ROOT
 
@@ -314,7 +314,9 @@ def measure_taught_pairs_from_sources(
         db_file = _resolve_repo_path(sources_db_path)
     else:
         resolved = resolve_store("sources", PROJECT_ROOT)
-        db_file = unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
+        if isinstance(resolved, StoreRefusal):
+            return {"error": f"sources.db unavailable ({resolved.reason})"}
+        db_file = resolved.path
     if not db_file.is_file():
         return {"error": f"sources.db not found at {db_file}"}
 
@@ -514,6 +516,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {args.out}", flush=True)
+
+    if "error" in taught:
+        print(f"ERROR: {taught['error']}", file=sys.stderr)
+        return 1
 
     return 0
 

@@ -375,7 +375,7 @@
       },
       {
         "path": "scripts/lexicon/ulp_taught_pair_extractor.py",
-        "sha256": "a87515809770abb115e51c32fb8dd301136389b1f6399574dd6d1d2cedc0b877"
+        "sha256": "7958db693620f5e26165315f44b1374baebd5d640c8016cf0a7162ba83971ce9"
       },
       {
         "path": "scripts/lexicon/validate_paradigm_stress.py",
@@ -387,7 +387,7 @@
       },
       {
         "path": "scripts/lexicon/verify_manifest.py",
-        "sha256": "1bf5c5d991139d8c17e79875d8863ed0de72819a79a23e91eaed1a8a510d78ea"
+        "sha256": "e97585d93da86096f8f107500340efb524a4f31b501e83f2dc4b3ad19c674af2"
       },
       {
         "path": "scripts/lexicon/verify_synonym_pairs.py",
