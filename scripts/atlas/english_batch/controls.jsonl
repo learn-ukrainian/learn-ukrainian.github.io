@@ -12,10 +12,10 @@
 {"id": "w060", "english": "row", "alt": "row of seats", "verdict": "ok"}
 {"id": "w065", "english": "yellow", "alt": "", "verdict": "ok"}
 {"id": "w070", "english": "to give a pumpkin", "alt": "", "verdict": "wrong"}
-{"id": "w075", "english": "circle", "alt": "", "verdict": "thin"}
+{"id": "w075", "english": "circle", "alt": "", "verdict": "wrong"}
 {"id": "w080", "english": "superfluous person", "alt": "fifth wheel", "verdict": "ok"}
 {"id": "w085", "english": "mother", "alt": "", "verdict": "ok"}
-{"id": "w090", "english": "to say", "alt": "", "verdict": "wrong"}
+{"id": "w090", "english": "to listen", "alt": "", "verdict": "wrong"}
 {"id": "w095", "english": "lunch", "alt": "dinner", "verdict": "ok"}
 {"id": "w100", "english": "to see", "alt": "to catch sight of", "verdict": "ok"}
 {"id": "w105", "english": "flour", "alt": "", "verdict": "wrong"}
@@ -33,7 +33,7 @@
 {"id": "w165", "english": "happy", "alt": "", "verdict": "thin"}
 {"id": "w170", "english": "to beat someone", "alt": "", "verdict": "wrong"}
 {"id": "w175", "english": "book", "alt": "", "verdict": "thin"}
-{"id": "w180", "english": "year", "alt": "", "verdict": "ok"}
+{"id": "w180", "english": "time", "alt": "", "verdict": "thin"}
 {"id": "w185", "english": "to eat", "alt": "", "verdict": "ok"}
 {"id": "w190", "english": "presentation", "alt": "", "verdict": "wrong"}
 {"id": "w195", "english": "satin", "alt": "", "verdict": "wrong"}
