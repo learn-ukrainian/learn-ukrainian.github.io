@@ -1,7 +1,6 @@
 {
- "sha256": "83abb3cb0afcab24216c3d19d49a651d868f91706151f3f54769f4338c83c6fa",
+ "sha256": "001607e2825b21cb617e3adced490097f9d8efbada8e9e7e3fb8f46eb68922f7",
  "not in VESUM": {
-  "барабанщиком": { "ULIF": true, "marked wrong": true },
   "будзів": { "ULIF": true, "marked wrong": false },
   "холошні": { "ULIF": true, "marked wrong": false }
  },
