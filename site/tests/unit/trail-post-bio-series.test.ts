@@ -31,6 +31,7 @@ import PersonPage from '../../src/pages/bio/[person].astro';
 import { loadPublished } from '../../src/trail-post/bio/catalog';
 import {
   decodeHtmlEntities,
+  htmlInlineToMarkdown,
   htmlToMarkdown,
   isFragmentNavigationLabel,
   renderBiographyMarkdown,
@@ -464,25 +465,34 @@ function sourceLineKey(line: string): string {
   return line
     .trim()
     .replace(/^\*\*Абзац \d+\.\*\* /, '')
-    .replace(/[[\]]/g, '');
+    .replace(/[[\]]/g, '')
+    .replace(/\s+/g, ' ');
 }
 
 function sourceNoteLines(story: Story) {
   const lines = new Map<string, string[][]>();
-  for (const { html, baseHeadingLevel } of sourceSections(story)) {
+  const record = (line: string) => {
+    const key = sourceLineKey(line);
+    if (!key.match(STANDALONE_NOTE_CODE_RE)) return;
+    const occurrences = lines.get(key) ?? [];
+    occurrences.push(stripMarkdownProtectedSpans(line).match(STANDALONE_NOTE_CODE_RE) ?? []);
+    lines.set(key, occurrences);
+  };
+  // Bracket links ourselves so a regression in the exporter cannot hide a leak.
+  const bracketLinks = (html: string) => {
     const template = parseFragment(html);
     for (const link of fragmentLinks(template)) {
       const label = linkLabel(link);
       if (ONLY_NOTE_CODES_LINE_RE.test(label)) link.replaceWith(`[${label}]`);
     }
-    // Bracket links ourselves so a regression in the exporter cannot hide a leak.
-    for (const line of htmlToMarkdown(template.innerHTML, baseHeadingLevel, true).split('\n')) {
-      const key = sourceLineKey(line);
-      if (!key.match(STANDALONE_NOTE_CODE_RE)) continue;
-      const occurrences = lines.get(key) ?? [];
-      occurrences.push(stripMarkdownProtectedSpans(line).match(STANDALONE_NOTE_CODE_RE) ?? []);
-      lines.set(key, occurrences);
-    }
+    return template.innerHTML;
+  };
+  for (const source of story.sources) record(`### ${source.title}`);
+  for (const picture of [story.opening, ...story.pictures]) {
+    record(`- ${htmlInlineToMarkdown(bracketLinks(picture.credit))}`);
+  }
+  for (const { html, baseHeadingLevel } of sourceSections(story)) {
+    htmlToMarkdown(bracketLinks(html), baseHeadingLevel, true).split('\n').forEach(record);
   }
   return lines;
 }
@@ -970,10 +980,10 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
   const danglingAnchorLines = new Set<string>();
 
   const labelOf = (node: { textContent: string }) => node.textContent.replace(/\s+/g, ' ').trim();
-  // A fold can span several array items, just as in the exported section.
+  // The exporter joins each section's array items before reading folds and siblings.
   for (const { html } of collectHtmlSections(entry.story)) {
-    if (!html.toLowerCase().includes('<summary')) continue;
-    const root = parseFragment(html).content;
+    const template = parseFragment(html);
+    const root = template.content;
     for (const summary of root.querySelectorAll('summary')) {
       const label = labelOf(summary);
       if (!label) continue;
@@ -988,13 +998,6 @@ function detectHtmlOnlyLabelsInMarkdown(entry: LoadedBiography): Violation[] {
         if (!htmlToMarkdown(copy.innerHTML, 3).trim()) emptyFoldLines.add(label);
       }
     }
-  }
-
-  // Read the labels from the HTML so a correct exporter cannot hide them from the check.
-  for (const { text: html } of storyStrings(entry.story)) {
-    if (!html.includes('<')) continue;
-    const template = parseFragment(html);
-    const root = template.content;
     root.querySelectorAll('svg,code').forEach((node) => node.replaceWith(' '));
     for (const div of root.querySelectorAll('div[role="tablist"],div.only-js')) {
       const label = labelOf(div);
@@ -2435,14 +2438,15 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
 
   it('distinguishes linked source codes from plain bibliography sigla, including sourceIntro', () => {
     const entry = makeCleanSyntheticEntry({
+      opening: { ...makeCleanSyntheticEntry().story.opening, credit: 'Portrait Ф90 archive.' },
       sourceIntro: '<p>See <a href = "#ref">Ф90</a> here.</p>',
       sources: [
         ...makeCleanSyntheticEntry().story.sources,
         {
           id: 'ref',
-          title: 'Books',
+          title: 'Books (Ф90)',
           body: [
-            '<p>Book Ф90 edition.</p>',
+            '<p>Book Ф90\u00a0edition.</p>',
             '<p>Compare Ф90 with <a href="#ref">Ф90</a> below.</p>',
           ],
         },
@@ -2482,6 +2486,7 @@ describe('synthetic defect detection, real-entry anchors, and ratchet mechanics'
     });
     const markdown = 'Show · Hide\nLeft · Right\nOne · Two\nPart A · Part B · Close';
     expect(detectHtmlOnlyLabelsInMarkdown({ ...entry, markdown }).map((v) => v.detail)).toEqual([
+      '# | control | One · Two',
       '# | control | Part A · Part B · Close',
     ]);
   });
