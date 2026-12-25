@@ -52,7 +52,7 @@ def check_lesson(
     if row is None:
         return [Fault(number, "number", "the outline has no such lesson")]
     if len(pages) != 1:
-        return [Fault(number, "page", f"the site has {len(pages)} pages named a1-lesson-{number:02d}, not 1")]
+        return [Fault(number, "page", f"the site has {len(pages)} pages for lesson-{number:02d}, not 1")]
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     if write:

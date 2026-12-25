@@ -221,5 +221,7 @@ test('the frame stays Ukrainian unless a page asks for English (defect class: la
   expect(uk).toMatch(/<html lang="uk"[\s\S]*<nav aria-label="Меню">/);
   const en = await container.renderToString(Shell, { props: { ...props, lang: 'en' } });
   expect(en).toMatch(/<html lang="en"[\s\S]*<nav aria-label="Menu">/);
-  expect(en.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/[а-яіїєґ]/i);
+  window.document.write(en);
+  for (const script of window.document.querySelectorAll('script')) script.remove();
+  expect(window.document.documentElement.outerHTML).not.toMatch(/[а-яіїєґ]/i);
 });

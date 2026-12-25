@@ -1,17 +1,4 @@
-import type { ArcPosition } from './arc';
 import type { ChromeKey } from './i18n/chrome';
-
-type Publication = Pick<ArcPosition, 'position' | 'lesson_numbers' | 'built_lessons'>;
-
-/** A beginner needs the whole opening module, not a published lesson later in the arc.
- * built_lessons comes from the arc generator's existing page + passed-gates check.
- */
-export function deriveA1PrimaryHref(positions: readonly Publication[]): '/a1/' | '/a1-v1/' {
-  const first = positions.find((position) => position.position === 1);
-  return first && first.lesson_numbers.length > 0
-    && first.lesson_numbers.every((number) => first.built_lessons.includes(number))
-    ? '/a1/' : '/a1-v1/';
-}
 
 type Edition = {
   id: string;
