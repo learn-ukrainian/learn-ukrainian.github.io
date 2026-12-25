@@ -361,6 +361,7 @@ jobs:
       contents: read
       actions: read
       issues: read
+      pull-requests: read
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -518,7 +519,56 @@ jobs:
       - name: Teacher read records
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-        run: .venv/bin/python -m scripts.review.teacher_read check --no-dist --base-ref "${BASE_SHA:-origin/main}"
+          GH_TOKEN: ${{ github.token }}
+        run: .venv/bin/python -m scripts.review.teacher_read check --no-dist --verify-github-comments --base-ref "${BASE_SHA:-origin/main}"
+      - name: Teacher read open conditions
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changed="$(git diff --name-only "${BASE_SHA:-origin/main}...HEAD" -- \
+            plans/teacher-reads/ plans/workflow/ site/src/data/a1/lessons/ site/src/data/bio/entries/ site/src/data/history/lessons/ \
+            | grep -v '^plans/teacher-reads/before-check\.json$' || true)"
+          if [ -z "$changed" ]; then
+            echo "No curriculum page, workflow, or teacher-read record changed; skipping PR open-condition gate."
+            exit 0
+          fi
+          tmp_dir="$(mktemp -d "$RUNNER_TEMP/teacher-cond.XXXXXX")"
+          trap 'rm -rf -- "$tmp_dir"' EXIT
+          gh pr view "$PR_NUMBER" --repo "$REPO" --json title,body,reviews,comments > "$tmp_dir/pr-fields.json"
+          owner="${REPO%%/*}"
+          repo_name="${REPO#*/}"
+          cat <<'EOF' > "$tmp_dir/threads.graphql"
+            query($owner: String!, $repo: String!, $pr: Int!, $endCursor: String) {
+              repository(owner: $owner, name: $repo) {
+                pullRequest(number: $pr) {
+                  reviewThreads(first: 100, after: $endCursor) {
+                    nodes { isResolved path }
+                    pageInfo { hasNextPage endCursor }
+                  }
+                }
+              }
+            }
+          EOF
+          gh api graphql --paginate -F owner="$owner" -F repo="$repo_name" -F pr="$PR_NUMBER" \
+            -F query=@"$tmp_dir/threads.graphql" \
+            --jq '.data.repository.pullRequest.reviewThreads.nodes' > "$tmp_dir/thread-pages.json"
+          jq -e --slurpfile pages "$tmp_dir/thread-pages.json" '
+            if ($pages | length) > 0 and all($pages[]; type == "array")
+            then . + {reviewThreads: ($pages | add)}
+            else error("Missing review thread data") end
+          ' "$tmp_dir/pr-fields.json" > "$tmp_dir/pr.json"
+          issue_args=()
+          linked_issue="$(jq -r '.body // ""' "$tmp_dir/pr.json" | grep -Eio '\b(?:closes|fixes|resolves)[[:space:]]+#[0-9]+' | grep -Eo '[0-9]+' | head -n 1 || true)"
+          if [ -n "$linked_issue" ]; then
+            gh issue view "$linked_issue" --repo "$REPO" --json title,body > "$tmp_dir/issue.json"
+            issue_args=(--issue-json "$tmp_dir/issue.json")
+          fi
+          .venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$tmp_dir/pr.json" "${issue_args[@]}"
 
   mdx-compiler:
     # Runs beside Frontend, which spent three minutes on these tests before its build.

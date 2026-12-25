@@ -7,13 +7,17 @@ site/src/data/a1/lessons and by their page, so a new lesson needs no entry anywh
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
+import os
 import re
 import sys
+import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
+from typing import Any
 
 from scripts.a1_course.course import COURSE, course_faults, tables
 from scripts.a1_course.exercises import exercise_faults
@@ -37,6 +41,20 @@ BAD_RECORDING_HASHES: dict[str, str] = {
     "f70a1a6ccb7eddb1f609efd220ab2b24ac9374d904e4a66563d2a57dd8cf8156": "known bad recording (dym.mp3: the и of “дим” sounds like і)",
     "ecefb9910ff618abdab225b3ad66b3f2d9d182ed00946717aaa0f66202a8ff2e": "known bad recording (kyiv.mp3: says “кию”, not “Київ”)",
 }
+SOUND_CHECK_MODELS: tuple[str, ...] = (
+    "Yehor/w2v-xls-r-uk",
+    "mouseyy/uk_wav2vec2_with_stress_mark",
+)
+SOUND_RUN_ID_RE = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
+
+
+def sound_section_sha256(sound: Any) -> str | None:
+    """Return a deterministic TruffleHog-safe digest of a receipt's ``sound`` section."""
+    if not isinstance(sound, dict) or not sound:
+        return None
+    payload = json.dumps(sound, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    digest_bytes = hashlib.sha256(payload.encode("utf-8")).digest()
+    return "sha256-b64:" + base64.urlsafe_b64encode(digest_bytes).decode("ascii").rstrip("=")
 
 # Lessons that were public before anyone listened to which sounds their recordings say: ticket, ``fingerprint`` and the
 # recordings known to be wrong. Their sounds are printed and do not count as passed, but they fail nothing while the
@@ -120,6 +138,53 @@ def _bad_recording_faults(
     return faults
 
 
+def _sound_check_run_faults(number: int, receipt: dict[str, Any], now: str) -> list[Fault]:
+    """Refuse hand-typed sound receipts lacking matching --receipts main-server run provenance."""
+    _, then, _ = WAITING.get(number, ("", "", {}))
+    if now == then:
+        return []
+    sound = receipt.get("sound")
+    if not isinstance(sound, dict) or not sound:
+        return []
+    expected_sha = sound_section_sha256(sound)
+    run_meta = receipt.get("sound_check_run")
+    if not isinstance(run_meta, dict):
+        return [
+            Fault(
+                number,
+                "receipt.json",
+                "missing 'sound_check_run' provenance (run `scripts/a1_course/check.py --receipts` on the main server; hand-typed receipts do not pass)",
+            )
+        ]
+    faults: list[Fault] = []
+    run_id = run_meta.get("run_id")
+    if not isinstance(run_id, str) or not SOUND_RUN_ID_RE.fullmatch(run_id.strip()):
+        faults.append(Fault(number, "receipt.json", "sound_check_run 'run_id' must be an 8-128 char identifier"))
+    runner = run_meta.get("runner")
+    if not isinstance(runner, str) or not runner.strip():
+        faults.append(Fault(number, "receipt.json", "sound_check_run 'runner' must name who ran --receipts"))
+    if run_meta.get("host") != "main-server":
+        faults.append(Fault(number, "receipt.json", "sound_check_run 'host' must be 'main-server'"))
+    models = run_meta.get("models")
+    if not isinstance(models, list) or not all(m in models for m in SOUND_CHECK_MODELS):
+        faults.append(
+            Fault(
+                number,
+                "receipt.json",
+                f"sound_check_run 'models' must include {', '.join(SOUND_CHECK_MODELS)}",
+            )
+        )
+    if expected_sha is not None and run_meta.get("sound_sha256") != expected_sha:
+        faults.append(
+            Fault(
+                number,
+                "receipt.json",
+                "sound_check_run 'sound_sha256' does not match the current sound section; re-run --receipts",
+            )
+        )
+    return faults
+
+
 def check_lesson(
     number: int,
     pages: list[Path],
@@ -129,6 +194,9 @@ def check_lesson(
     receipts: Path,
     write: bool = False,
     to_hear: list[tuple[str, Path, str]] | None = None,
+    *,
+    runner: str | None = None,
+    run_id: str | None = None,
 ) -> list[Fault]:
     """The faults of one lesson. ``to_hear`` collects the recordings a person must listen to: word, file, reason."""
     row = next((row for row in course.table("lessons.tsv") if row["lesson"] == number), None)
@@ -148,6 +216,29 @@ def check_lesson(
         if sound != receipt.get("sound") or "sound_recorded_at" not in receipt:
             receipt["sound_recorded_at"] = datetime.now(UTC).isoformat(timespec="seconds")
         receipt["sound"] = sound
+        if sound:
+            resolved_runner = (
+                runner.strip()
+                if isinstance(runner, str) and runner.strip()
+                else (
+                    os.environ.get("LEARN_UKRAINIAN_DISPATCH_TASK_ID", "").strip()
+                    or os.environ.get("USER", "").strip()
+                    or "main-server-reviewer"
+                )
+            )
+            resolved_run_id = (
+                run_id.strip()
+                if isinstance(run_id, str) and run_id.strip()
+                else (os.environ.get("LEARN_UKRAINIAN_RUN_NONCE", "").strip() or uuid.uuid4().hex)
+            )
+            receipt["sound_check_run"] = {
+                "run_id": resolved_run_id,
+                "runner": resolved_runner,
+                "host": "main-server",
+                "recorded_at": receipt["sound_recorded_at"],
+                "sound_sha256": sound_section_sha256(sound),
+                "models": list(SOUND_CHECK_MODELS),
+            }
         receipt["links"] = ask_links(page, receipt.get("links", {}))
         path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(receipt, ensure_ascii=False, indent=1)
@@ -168,6 +259,7 @@ def check_lesson(
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
         *sound_faults(page, dist, receipt.get("sound", {}), about, table),
         *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
+        *_sound_check_run_faults(number, receipt, lesson_fp),
         *_said_faults(number, said_faults(page, receipt.get("sound", {}), about), lesson_fp),
         *link_faults(page, dist, receipt.get("links", {})),
     ]
@@ -198,6 +290,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--page", type=Path, help="with --receipts: write a page that plays each recording a person must listen to"
     )
+    parser.add_argument("--runner", default=None, help="with --receipts: reviewer identity recorded in sound_check_run")
+    parser.add_argument("--run-id", default=None, help="with --receipts: explicit run identifier recorded in sound_check_run")
     parser.add_argument("--receipt-dir", type=Path, default=COURSE / "lessons", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if not (args.dist / "index.html").is_file():
@@ -213,7 +307,18 @@ def main(argv: list[str] | None = None) -> int:
     faults = [
         fault
         for number, pages in chosen.items()
-        for fault in check_lesson(number, pages, course, args.dist, args.data, args.receipt_dir, args.receipts, to_hear)
+        for fault in check_lesson(
+            number,
+            pages,
+            course,
+            args.dist,
+            args.data,
+            args.receipt_dir,
+            args.receipts,
+            to_hear,
+            runner=args.runner,
+            run_id=args.run_id,
+        )
     ]
     if args.page:
         args.page.write_text(listening_page(to_hear), encoding="utf-8")

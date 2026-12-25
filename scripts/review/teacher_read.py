@@ -32,6 +32,9 @@ import subprocess
 import sys
 import threading
 import unicodedata
+import urllib.error
+import urllib.request
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -45,6 +48,16 @@ BAD_RECORDING_HASHES: dict[str, str] = {
     "f70a1a6ccb7eddb1f609efd220ab2b24ac9374d904e4a66563d2a57dd8cf8156": "known bad recording (dym.mp3: the и of “дим” sounds like і)",
     "ecefb9910ff618abdab225b3ad66b3f2d9d182ed00946717aaa0f66202a8ff2e": "known bad recording (kyiv.mp3: says “кию”, not “Київ”)",
 }
+SOUND_CHECK_MODELS: tuple[str, ...] = (
+    "Yehor/w2v-xls-r-uk",
+    "mouseyy/uk_wav2vec2_with_stress_mark",
+)
+SOUND_RUN_ID_RE = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
+EXPECTED_GITHUB_REPO = ("learn-ukrainian", "learn-ukrainian.github.io")
+DEFAULT_OWNER_GITHUB_LOGINS = frozenset({"krisztiankoos"})
+GITHUB_COMMENT_URL_RE = re.compile(
+    r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/(issues|pull)/(\d+)#(issuecomment|discussion_r)-(\d+)$"
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS_DIR_REL = Path("plans/teacher-reads")
@@ -221,6 +234,13 @@ RECORD_OPTIONAL_KEYS = frozenset(
     {
         "plan_sha256",
         "sound_sha256",
+        "sound_check_run",
+        "response_sha256",
+        "must_count",
+        "before_fingerprint",
+        "writer",
+        "editor",
+        "reviewer",
         "recordings_checked",
         "about_plan",
         "recorded_at",
@@ -236,8 +256,53 @@ LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
 LIVE_CHECK_ALLOWED_KEYS = LIVE_CHECK_REQUIRED_KEYS | LIVE_CHECK_OPTIONAL_KEYS
 MUST_ALLOWED_KEYS = frozenset({"place", "issue", "status", "proof"})
-MIN_DECLINE_PROOF_LEN = 8
-OWNER_DECISION_LINK_RE = re.compile(r"(?:https://\S+|#\d+)")
+MIN_PROOF_LEN = 12
+VACUOUS_PROOFS = frozenset(
+    {
+        "accepted",
+        "already fixed",
+        "by design",
+        "declined",
+        "done",
+        "fine",
+        "fixed",
+        "good",
+        "ignore",
+        "ignored",
+        "later",
+        "n/a",
+        "na",
+        "no change",
+        "no changes",
+        "no need",
+        "none",
+        "not applicable",
+        "not needed",
+        "ok",
+        "okay",
+        "repaired",
+        "resolved",
+        "skip",
+        "skipped",
+        "unchanged",
+        "won't fix",
+        "wontfix",
+        "works for me",
+    }
+)
+CONCRETE_REF_RE = re.compile(r"(?:https://\S+|#\d+|[0-9a-f]{7,40}\b|[A-Za-z0-9_/-]+\.[a-z]{1,4}:\d+)")
+EDIT_NOTES_ROLE_RE = re.compile(r"^\s*(?:[-*]\s*)?(writer|editor)\s*[:=]\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
+EDIT_NOTES_OWNER_Q_RE = re.compile(
+    r"\b(?:open\s+questions?|questions?\s+for\s+(?:the\s+)?owner|ask\s+(?:the\s+)?owner|needs?\s+owner)\b",
+    re.IGNORECASE,
+)
+EDIT_NOTES_NO_Q_RE = re.compile(
+    r"\b(?:no|none|zero|0)\s+(?:open\s+)?questions?\b|"
+    r"(?:open\s+)?questions?(?:\s+for\s+(?:the\s+)?owner)?\s*[:=]\s*(?:none|no|n/a|0)\b",
+    re.IGNORECASE,
+)
+LESSON_HEADER_RE = re.compile(r"^\s*#\s+Lesson\s+(\d+)\b", re.IGNORECASE | re.MULTILINE)
+OWNER_DECISION_LINK_RE = GITHUB_COMMENT_URL_RE
 
 UNCHECKED_BOX_RE = re.compile(r"^\s*[-*]\s*\[\s\]\s*(.+)$", re.MULTILINE)
 OPEN_REVIEW_CAVEAT_RE = re.compile(
@@ -475,6 +540,10 @@ def _extract_html_main_fast(raw_html: str) -> tuple[list[str], set[str]]:
     img_addrs = _extract_image_addresses(container)
     island_strings: list[str] = []
     island_sounds: set[str] = set()
+    for audio in container.select("audio[src], audio source[src]"):
+        src = str(audio.get("src") or "").strip()
+        if src.startswith("/") and SOUND_FILE_RE.search(src):
+            island_sounds.add(src)
     for island in container.find_all("astro-island"):
         raw_attr = island.get("props")
         if isinstance(raw_attr, str) and raw_attr:
@@ -540,6 +609,10 @@ def _extract_html_main(
         say = str(button.get("data-say") or "")
         if say.startswith("/") and SOUND_FILE_RE.search(say):
             sound_paths.add(say)
+    for audio in main.select("audio[src], audio source[src]"):
+        src = str(audio.get("src") or "").strip()
+        if src.startswith("/") and SOUND_FILE_RE.search(src):
+            sound_paths.add(src)
 
     for tag in main.find_all(True):
         if tag.find_parent("astro-island"):
@@ -895,10 +968,15 @@ def _render_readable_page_txt(
             tag.get("data-lu-svg-labels") == "1"
             or "mapcaption" in (tag.get("class") or [])
             or "start" in (tag.get("class") or [])
+            or "era" in (tag.get("class") or [])
         ):
             text = _clean_space(tag.get_text(" "))
             if text:
                 out.append(text)
+        elif tag.name == "strong" and "l-label" in (tag.get("class") or []) and tag.find_parent("figure"):
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(f"[Label] {text}")
         elif tag.name == "astro-island":
             comp_name = json.loads(str(tag.get("opts") or "{}")).get("name", "")
             raw_props = json.loads(str(tag.get("props") or "{}"))
@@ -1907,8 +1985,257 @@ def _workflow_step_map(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     }
 
 
-def check_workflows(*, root: Path = ROOT, base_ref: str | None = "origin/main") -> list[str]:
-    """Validate plans/workflow/*.json and refuse deleted workflows or weakened/removed steps without an owner_decision link."""
+def _allowed_github_logins_from_workflow(wf_data: dict[str, Any] | None) -> frozenset[str]:
+    if not isinstance(wf_data, dict):
+        return DEFAULT_OWNER_GITHUB_LOGINS
+    steps = wf_data.get("steps")
+    if not isinstance(steps, list):
+        return DEFAULT_OWNER_GITHUB_LOGINS
+    for step in steps:
+        if isinstance(step, dict) and step.get("id") == "owner_read":
+            proof = step.get("proof")
+            if isinstance(proof, dict) and isinstance(proof.get("allowed_github_logins"), list):
+                cleaned = {
+                    str(x).strip().lower()
+                    for x in proof["allowed_github_logins"]
+                    if isinstance(x, str) and x.strip() and not AGENT_IDENTITY_RE.search(x)
+                }
+                if cleaned:
+                    return frozenset(cleaned)
+    return DEFAULT_OWNER_GITHUB_LOGINS
+
+
+def _parse_github_comment_url(raw: Any) -> tuple[str, str, str, str, str, str] | None:
+    """Parse one full repository GitHub comment URL (issues/pull #issuecomment-N or #discussion_r-N)."""
+    if not isinstance(raw, str):
+        return None
+    match = GITHUB_COMMENT_URL_RE.fullmatch(raw.strip())
+    if not match:
+        return None
+    owner, repo, kind, number, frag_kind, comment_id = match.groups()
+    if (owner.lower(), repo.lower()) != EXPECTED_GITHUB_REPO:
+        return None
+    return owner, repo, kind, number, frag_kind, comment_id
+
+
+def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
+    """Fetch one GitHub issue or PR review comment by full URL and verify it belongs to the linked thread."""
+    parsed = _parse_github_comment_url(url)
+    if parsed is None:
+        raise ValueError(f"Not a full repository GitHub comment URL: {url!r}")
+    owner, repo, kind, number, frag_kind, comment_id = parsed
+    endpoint = (
+        f"https://api.github.com/repos/{owner}/{repo}/issues/comments/{comment_id}"
+        if frag_kind == "issuecomment"
+        else f"https://api.github.com/repos/{owner}/{repo}/pulls/comments/{comment_id}"
+    )
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "learn-ukrainian-teacher-read",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+    if token.strip():
+        headers["Authorization"] = f"Bearer {token.strip()}"
+    req = urllib.request.Request(endpoint, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        raise RuntimeError(f"failed to fetch GitHub comment {url}: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise RuntimeError(f"unexpected GitHub API response for {url}")
+    thread_url = str(payload.get("issue_url") or payload.get("pull_request_url") or payload.get("html_url") or "")
+    if not re.search(rf"/(?:issues|pulls|pull)/{re.escape(number)}(?:$|[#/])", thread_url):
+        raise RuntimeError(f"GitHub comment {comment_id} does not belong to {kind}/{number}")
+    author = (payload.get("user") or {}).get("login")
+    return {
+        "author": str(author or ""),
+        "body": str(payload.get("body") or ""),
+        "html_url": str(payload.get("html_url") or url),
+        "created_at": str(payload.get("created_at") or ""),
+    }
+
+
+def _verify_github_comment_proof(
+    url: str,
+    *,
+    required_exact: list[str],
+    required_ci: list[str],
+    allowed_logins: frozenset[str],
+    label: str,
+    comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
+) -> list[str]:
+    """Open a GitHub comment URL and confirm its author and required tokens."""
+    fetcher = comment_fetcher if comment_fetcher is not None else fetch_github_comment
+    try:
+        comment = fetcher(url)
+    except Exception as exc:  # noqa: BLE001
+        return [f"{label}: could not verify GitHub comment ({exc})"]
+    if not isinstance(comment, dict):
+        return [f"{label}: GitHub comment lookup returned non-object response"]
+    author = str(comment.get("author") or "").strip()
+    body = str(comment.get("body") or "")
+    faults: list[str] = []
+    if not author or author.lower() not in allowed_logins or AGENT_IDENTITY_RE.search(author):
+        faults.append(
+            f"{label}: GitHub comment author {author!r} is not an allowlisted owner "
+            f"({', '.join(sorted(allowed_logins))})"
+        )
+    for token in required_exact:
+        if token and token not in body:
+            faults.append(
+                f"{label}: linked GitHub comment does not contain required token {token!r} (fingerprint/page mismatch)"
+            )
+    body_low = body.lower()
+    for token in required_ci:
+        if token and token.lower() not in body_low:
+            faults.append(
+                f"{label}: linked GitHub comment does not mention {token!r}"
+            )
+    return faults
+
+
+def _validate_concrete_proof(proof: Any) -> str | None:
+    """Return None if ``proof`` is a concrete explanation or reference, else an error reason."""
+    if not isinstance(proof, str) or not proof.strip():
+        return "missing non-empty proof"
+    cleaned = _clean_space(proof)
+    norm = re.sub(r"[.!?,;:]+$", "", cleaned.lower()).strip()
+    if norm in VACUOUS_PROOFS:
+        return f"vacuous placeholder proof {cleaned!r} is refused"
+    if CONCRETE_REF_RE.search(cleaned):
+        return None
+    if len(cleaned) < MIN_PROOF_LEN or len(cleaned.split()) < 2:
+        return f"proof {cleaned!r} is too short; cite a source, file:line, commit, or concrete reason (min {MIN_PROOF_LEN} chars, 2 words)"
+    return None
+
+
+def _normalize_actor(raw: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9]+", "-", raw.strip().lower()).strip("-")
+    cleaned = re.sub(r"-(?:low|medium|high|xhigh|max)(?:-[a-z])?$", "", cleaned)
+    if "neon" in cleaned:
+        return "gemini-4-neon"
+    if "hydrogen" in cleaned:
+        return "gemini-4-hydrogen"
+    if "opus" in cleaned:
+        return "claude-opus"
+    if "sonnet" in cleaned:
+        return "claude-sonnet"
+    if "haiku" in cleaned:
+        return "claude-haiku"
+    if "astra" in cleaned:
+        return "gpt-6-astra"
+    if re.search(r"(?:^|-)sol(?:$|-)", cleaned):
+        return "gpt-6-sol"
+    if "luna" in cleaned:
+        return "gpt-6-luna"
+    return cleaned
+
+
+def _actor_matches(left: str, right: str) -> bool:
+    a, b = left.strip().lower(), right.strip().lower()
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    na, nb = _normalize_actor(a), _normalize_actor(b)
+    return bool(na and nb and na == nb)
+
+
+def _edit_notes_has_open_question(notes_text: str) -> bool:
+    if UNCHECKED_BOX_RE.search(notes_text):
+        return True
+    for line in notes_text.splitlines():
+        if EDIT_NOTES_OWNER_Q_RE.search(line) and not EDIT_NOTES_NO_Q_RE.search(line):
+            return True
+    return False
+
+
+def _extract_edit_notes_roles(notes_text: str) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    for m in EDIT_NOTES_ROLE_RE.finditer(notes_text):
+        role = m.group(1).strip().lower()
+        actor = _clean_space(m.group(2))
+        if actor:
+            found.append((role, actor))
+    return found
+
+
+def _a1_sound_run_for_page(page: str, root: Path) -> dict[str, str] | None:
+    m = re.fullmatch(r"a1/lesson-(\d+)", page)
+    if not m:
+        return None
+    receipt_file = root / A1_COURSE_DIR_REL / "lessons" / f"lesson-{m.group(1)}" / "receipt.json"
+    if not receipt_file.is_file():
+        return None
+    rdata, err = _load_json_dict(receipt_file, str(receipt_file))
+    if err or rdata is None:
+        return None
+    run_meta = rdata.get("sound_check_run")
+    if not isinstance(run_meta, dict):
+        return None
+    run_id = run_meta.get("run_id")
+    runner = run_meta.get("runner")
+    if isinstance(run_id, str) and run_id.strip() and isinstance(runner, str) and runner.strip():
+        return {"run_id": run_id.strip(), "runner": runner.strip()}
+    return None
+
+
+def _validate_sound_check_run_meta(
+    run_meta: Any,
+    *,
+    expected_sound_sha: str | None,
+    expected_recorded_at: str | None,
+    ref_now: dt.datetime,
+    label: str,
+) -> list[str]:
+    if not isinstance(run_meta, dict):
+        return [
+            f"{label}: receipt.json missing 'sound_check_run' provenance "
+            "(the final reviewer must run `scripts/a1_course/check.py --receipts` on the main server)"
+        ]
+    faults: list[str] = []
+    run_id = run_meta.get("run_id")
+    if not isinstance(run_id, str) or not SOUND_RUN_ID_RE.fullmatch(run_id.strip()):
+        faults.append(f"{label}: receipt.json sound_check_run 'run_id' must be an 8-128 char identifier")
+    runner = run_meta.get("runner")
+    if not isinstance(runner, str) or not runner.strip():
+        faults.append(f"{label}: receipt.json sound_check_run 'runner' must be a non-empty string")
+    if run_meta.get("host") != "main-server":
+        faults.append(f"{label}: receipt.json sound_check_run 'host' must be 'main-server'")
+    models = run_meta.get("models")
+    if not isinstance(models, list) or not all(m in models for m in SOUND_CHECK_MODELS):
+        faults.append(
+            f"{label}: receipt.json sound_check_run 'models' must include {', '.join(SOUND_CHECK_MODELS)}"
+        )
+    rec_ts_raw = run_meta.get("recorded_at")
+    rec_ts = parse_utc_timestamp(rec_ts_raw)
+    if rec_ts is None:
+        faults.append(f"{label}: receipt.json sound_check_run 'recorded_at' must be a UTC timestamp")
+    elif _is_future_ts(rec_ts, ref_now):
+        faults.append(f"{label}: receipt.json sound_check_run 'recorded_at' ({rec_ts_raw}) is in the future")
+    elif expected_recorded_at:
+        exp_ts = parse_utc_timestamp(expected_recorded_at)
+        if exp_ts is not None and rec_ts != exp_ts:
+            faults.append(
+                f"{label}: receipt.json sound_check_run 'recorded_at' ({rec_ts_raw}) does not match sound_recorded_at ({expected_recorded_at})"
+            )
+    if expected_sound_sha is not None and normalize_fingerprint(run_meta.get("sound_sha256")) != expected_sound_sha:
+        faults.append(
+            f"{label}: receipt.json sound_check_run 'sound_sha256' does not match the current sound section"
+        )
+    return faults
+
+
+def check_workflows(
+    *,
+    root: Path = ROOT,
+    base_ref: str | None = "origin/main",
+    verify_comments: bool = False,
+    comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
+) -> list[str]:
+    """Validate plans/workflow/*.json and refuse deleted/new/weakened workflows without a verified owner_decision comment URL."""
     faults: list[str] = []
     wf_dir = root / WORKFLOW_DIR_REL
     current_files: dict[str, Path] = {}
@@ -1952,20 +2279,57 @@ def check_workflows(*, root: Path = ROOT, base_ref: str | None = "origin/main") 
             continue
         if base_data is None:
             owner_dec = data.get("owner_decision")
-            if not isinstance(owner_dec, str) or not OWNER_DECISION_LINK_RE.search(owner_dec.strip()):
+            if _parse_github_comment_url(owner_dec) is None:
                 faults.append(
-                    f"{rel}: new workflow file requires a linked 'owner_decision' (https://... or #NNN)"
+                    f"{rel}: new workflow file requires 'owner_decision' as a full GitHub comment URL "
+                    "(https://github.com/learn-ukrainian/learn-ukrainian.github.io/(issues|pull)/N#issuecomment-ID)"
+                )
+            elif verify_comments:
+                assert isinstance(owner_dec, str)
+                wf_kind = str(data.get("kind") or Path(rel).stem)
+                faults.extend(
+                    _verify_github_comment_proof(
+                        owner_dec.strip(),
+                        required_exact=[],
+                        required_ci=[wf_kind],
+                        allowed_logins=_allowed_github_logins_from_workflow(None),
+                        label=f"{rel}: new workflow owner_decision",
+                        comment_fetcher=comment_fetcher,
+                    )
                 )
             continue
         base_map = _workflow_step_map(base_data)
         curr_map = _workflow_step_map(data)
+        allowed_logins = _allowed_github_logins_from_workflow(base_data)
         justifications: dict[str, str] = {}
         for entry in raw_removed or []:
             if isinstance(entry, dict) and isinstance(entry.get("id"), str):
-                justifications[entry["id"]] = str(entry.get("owner_decision") or "")
+                justifications[entry["id"]] = str(entry.get("owner_decision") or "").strip()
 
-        def has_decision(step_id: str, lookup: dict[str, str] = justifications) -> bool:
-            return bool(OWNER_DECISION_LINK_RE.search(lookup.get(step_id, "").strip()))
+        verified_decisions: set[str] = set()
+
+        def has_decision(
+            step_id: str,
+            lookup: dict[str, str] = justifications,
+            rel_path: str = rel,
+            logins: frozenset[str] = allowed_logins,
+            checked: set[str] = verified_decisions,
+        ) -> bool:
+            url = lookup.get(step_id, "")
+            if _parse_github_comment_url(url) is None:
+                return False
+            if verify_comments and step_id not in checked:
+                checked.add(step_id)
+                v_faults = _verify_github_comment_proof(
+                    url,
+                    required_exact=[],
+                    required_ci=[Path(rel_path).name, step_id],
+                    allowed_logins=logins,
+                    label=f"{rel_path}: step '{step_id}' owner_decision",
+                    comment_fetcher=comment_fetcher,
+                )
+                faults.extend(v_faults)
+            return True
 
         for sid in sorted(set(base_map) - set(curr_map)):
             if not has_decision(sid):
@@ -2582,6 +2946,55 @@ def validate_record_data(
             f"{page}: 'sound_sha256' must be a canonical sha256-b64:... or 64-char hex digest"
         )
 
+    if "sound_check_run" in data:
+        scr = data["sound_check_run"]
+        if not isinstance(scr, dict):
+            faults.append(f"{page}: 'sound_check_run' must be an object with 'run_id' and 'runner'")
+        else:
+            rid = scr.get("run_id")
+            rnr = scr.get("runner")
+            if not isinstance(rid, str) or not SOUND_RUN_ID_RE.fullmatch(rid.strip()):
+                faults.append(f"{page}: 'sound_check_run.run_id' must be an 8-128 char identifier")
+            if not isinstance(rnr, str) or not rnr.strip():
+                faults.append(f"{page}: 'sound_check_run.runner' must be a non-empty string")
+
+    if "response_sha256" in data:
+        resp_sha = data["response_sha256"]
+        if not isinstance(resp_sha, str) or not SHA256_RE.fullmatch(resp_sha):
+            faults.append(f"{page}: 'response_sha256' must be a 64-char lowercase SHA-256 hex string")
+
+    if "must_count" in data:
+        mc = data["must_count"]
+        if type(mc) is not int or mc < 0:
+            faults.append(f"{page}: 'must_count' must be a non-negative integer, got {mc!r}")
+
+    if "before_fingerprint" in data and normalize_fingerprint(data["before_fingerprint"]) is None:
+        faults.append(
+            f"{page}: 'before_fingerprint' must be a canonical sha256-b64:... or 64-char hex digest"
+        )
+
+    for role_key in ("writer", "editor", "reviewer"):
+        if role_key in data:
+            role_val = data[role_key]
+            if not isinstance(role_val, str) or not role_val.strip():
+                faults.append(f"{page}: '{role_key}' must be a non-empty string")
+
+    raw_writer = data.get("writer")
+    raw_editor = data.get("editor")
+    raw_reviewer = data.get("reviewer")
+    writer_val = raw_writer if isinstance(raw_writer, str) else ""
+    editor_val = raw_editor if isinstance(raw_editor, str) else ""
+    reviewer_val = raw_reviewer if isinstance(raw_reviewer, str) else ""
+    if reviewer_val.strip():
+        if writer_val.strip() and _actor_matches(reviewer_val, writer_val):
+            faults.append(
+                f"{page}: reviewer {reviewer_val!r} cannot also be the writer ({writer_val!r})"
+            )
+        if editor_val.strip() and _actor_matches(reviewer_val, editor_val):
+            faults.append(
+                f"{page}: reviewer {reviewer_val!r} cannot also be the editor ({editor_val!r})"
+            )
+
     if "recordings_checked" in data and type(data["recordings_checked"]) is not bool:
         faults.append(f"{page}: 'recordings_checked' must be a boolean")
 
@@ -2620,6 +3033,15 @@ def validate_record_data(
         faults.append(
             f"{page}: 'model' must be one of {', '.join(sorted(KNOWN_MODELS))}, got {model!r}"
         )
+    else:
+        if writer_val.strip() and _actor_matches(model, writer_val):
+            faults.append(
+                f"{page}: teacher reader model {model!r} cannot also be the writer ({writer_val!r})"
+            )
+        if editor_val.strip() and _actor_matches(model, editor_val):
+            faults.append(
+                f"{page}: teacher reader model {model!r} cannot also be the editor ({editor_val!r})"
+            )
 
     date_val = data.get("date")
     if not isinstance(date_val, str) or not DATE_RE.fullmatch(date_val):
@@ -2642,6 +3064,11 @@ def validate_record_data(
     if not isinstance(must, list):
         faults.append(f"{page}: 'must' must be a list")
     else:
+        if "must_count" in data and type(data["must_count"]) is int and data["must_count"] != len(must):
+            faults.append(
+                f"{page}: 'must_count' ({data['must_count']}) does not match len(must) ({len(must)}); "
+                "points from Neon's answer may not be dropped"
+            )
         for idx, item in enumerate(must, 1):
             if not isinstance(item, dict):
                 faults.append(f"{page}: MUST #{idx} must be an object")
@@ -2659,17 +3086,29 @@ def validate_record_data(
                 faults.append(f"{page}: MUST #{idx} needs a non-empty 'issue'")
             if status == "repaired":
                 has_repaired_must = True
+                proof_err = _validate_concrete_proof(proof)
+                if proof_err is not None:
+                    faults.append(f"{page}: MUST #{idx} is repaired without concrete proof ({proof_err})")
                 continue
             if status == "declined":
-                if not isinstance(proof, str) or len(proof.strip()) < MIN_DECLINE_PROOF_LEN:
-                    faults.append(
-                        f"{page}: MUST #{idx} is declined without a concrete proof (min {MIN_DECLINE_PROOF_LEN} chars)"
-                    )
+                proof_err = _validate_concrete_proof(proof)
+                if proof_err is not None:
+                    faults.append(f"{page}: MUST #{idx} is declined without concrete proof ({proof_err})")
             else:
                 faults.append(
                     f"{page}: MUST #{idx} is open (status={status!r}): {issue or 'unnamed'}"
                 )
     if has_repaired_must:
+        before_fp = normalize_fingerprint(data.get("before_fingerprint"))
+        curr_fp = normalize_fingerprint(fp)
+        if before_fp is None:
+            faults.append(
+                f"{page}: record has repaired MUST item(s) without 'before_fingerprint' proving the page changed"
+            )
+        elif curr_fp is not None and before_fp == curr_fp:
+            faults.append(
+                f"{page}: record has repaired MUST item(s) but 'before_fingerprint' equals current fingerprint (page unchanged)"
+            )
         sts = data.get("step_timestamps")
         reread_raw = sts.get("teacher_reread") if isinstance(sts, dict) else None
         reread_ts = parse_utc_timestamp(reread_raw)
@@ -2727,8 +3166,11 @@ def validate_owner_read_data(
     elif _is_future_ts(rec_ts, ref_now):
         faults.append(f"{page}: owner_read 'recorded_at' ({data.get('recorded_at')}) is in the future")
     source = data.get("source")
-    if not isinstance(source, str) or not OWNER_DECISION_LINK_RE.search(source):
-        faults.append(f"{page}: owner_read 'source' must link to the owner's approval (https://... or #NNN)")
+    if _parse_github_comment_url(source) is None:
+        faults.append(
+            f"{page}: owner_read 'source' must be one full GitHub comment URL "
+            "(https://github.com/learn-ukrainian/learn-ukrainian.github.io/(issues|pull)/N#issuecomment-ID)"
+        )
     if "note" in data and not isinstance(data["note"], str):
         faults.append(f"{page}: owner_read 'note' must be a string")
     return faults
@@ -2852,8 +3294,15 @@ def record_reading(
     could_count: int,
     must: list[dict[str, Any]],
     read_fingerprint: str | None = None,
+    before_fingerprint: str | None = None,
     plan_sha256: str | None = None,
     sound_sha256: str | None = None,
+    sound_check_run: dict[str, str] | None = None,
+    response_sha256: str | None = None,
+    must_count: int | None = None,
+    writer: str | None = None,
+    editor: str | None = None,
+    reviewer: str | None = None,
     about_plan: list[str] | None = None,
     owner_question: bool = False,
     recorded_at: str | None = None,
@@ -2884,6 +3333,7 @@ def record_reading(
         else sha256_bytes(build_plan_packet(page, root=root).encode("utf-8"))
     )
     resolved_sound_sha = sound_sha256.strip() if sound_sha256 else _a1_sound_sha_for_page(page, root)
+    resolved_sound_run = sound_check_run if sound_check_run is not None else _a1_sound_run_for_page(page, root)
     record: dict[str, Any] = {
         "page": page,
         "fingerprint": content.fingerprint,
@@ -2898,6 +3348,22 @@ def record_reading(
     }
     if resolved_sound_sha:
         record["sound_sha256"] = resolved_sound_sha
+    if resolved_sound_run:
+        record["sound_check_run"] = dict(resolved_sound_run)
+    if response_sha256:
+        record["response_sha256"] = response_sha256.strip().lower()
+    if must_count is not None:
+        record["must_count"] = must_count
+    elif response_sha256:
+        record["must_count"] = len(must)
+    if before_fingerprint:
+        record["before_fingerprint"] = before_fingerprint.strip()
+    if writer:
+        record["writer"] = writer.strip()
+    if editor:
+        record["editor"] = editor.strip()
+    if reviewer:
+        record["reviewer"] = reviewer.strip()
     if owner_question:
         record["owner_question"] = True
     if recorded_at:
@@ -2991,6 +3457,8 @@ def check_all(
     issue_data: dict[str, Any] | None = None,
     pr_data: dict[str, Any] | None = None,
     now: dt.datetime | None = None,
+    verify_comments: bool = False,
+    comment_fetcher: Callable[[str], dict[str, Any]] | None = None,
 ) -> tuple[list[str], int]:
     """Run the CI teacher-read, workflow and open-condition gate. Returns (faults, page_count)."""
     faults: list[str] = []
@@ -2999,7 +3467,14 @@ def check_all(
     wpath = waiting_path(root)
     waiting_rel = (RECORDS_DIR_REL / WAITING_FILENAME).as_posix()
 
-    faults.extend(check_workflows(root=root, base_ref=base_ref))
+    faults.extend(
+        check_workflows(
+            root=root,
+            base_ref=base_ref,
+            verify_comments=verify_comments,
+            comment_fetcher=comment_fetcher,
+        )
+    )
     if issue_data is not None or pr_data is not None:
         faults.extend(check_open_conditions(issue_data=issue_data, pr_data=pr_data))
 
@@ -3028,33 +3503,38 @@ def check_all(
                 )
             for page in sorted(set(waiting) & set(base_waiting)):
                 if waiting[page] != base_waiting[page]:
-                    is_v1_to_v2_upgrade = (
-                        base_waiting[page].startswith("sha256-b64:")
-                        and waiting[page].startswith("sha256-v2-b64:")
+                    faults.append(
+                        f"before-check.json: cannot change baseline fingerprint of {page}; "
+                        "run teacher_read.py and record a new teacher reading instead"
                     )
-                    if not is_v1_to_v2_upgrade:
-                        faults.append(
-                            f"before-check.json: cannot change baseline fingerprint of {page}; "
-                            "run teacher_read.py and record a new teacher reading instead"
-                        )
 
     base_owner_identities: dict[Path, frozenset[str]] = {}
+    base_owner_github_logins: dict[Path, frozenset[str]] = {}
 
     def allowed_owners_for_page(page: str) -> frozenset[str]:
         wf_path = workflow_path_for_page(page, root)
         if wf_path in base_owner_identities:
             return base_owner_identities[wf_path]
         identities = DEFAULT_OWNER_IDENTITIES
+        logins = DEFAULT_OWNER_GITHUB_LOGINS
         if base_ref is not None:
             rel = wf_path.relative_to(root).as_posix()
             base_wf, base_err = _git_json_at_ref(root, base_ref, rel)
             if base_err is None and base_wf is not None:
                 identities = _owner_identities_from_workflow(base_wf)
+                logins = _allowed_github_logins_from_workflow(base_wf)
         elif wf_path.is_file():
             loaded, _ = _load_json_dict(wf_path, wf_path.relative_to(root).as_posix())
             identities = _owner_identities_from_workflow(loaded)
+            logins = _allowed_github_logins_from_workflow(loaded)
         base_owner_identities[wf_path] = identities
+        base_owner_github_logins[wf_path] = logins
         return identities
+
+    def allowed_github_logins_for_page(page: str) -> frozenset[str]:
+        allowed_owners_for_page(page)
+        wf_path = workflow_path_for_page(page, root)
+        return base_owner_github_logins.get(wf_path, DEFAULT_OWNER_GITHUB_LOGINS)
 
     records: dict[str, dict[str, Any]] = {}
     owner_reads: dict[str, dict[str, Any]] = {}
@@ -3100,6 +3580,20 @@ def check_all(
                         now=ref_now,
                     )
                 )
+                if verify_comments:
+                    src_url = odata.get("source")
+                    owner_fp = normalize_fingerprint(odata.get("fingerprint"))
+                    if isinstance(src_url, str) and _parse_github_comment_url(src_url) is not None and owner_fp:
+                        faults.extend(
+                            _verify_github_comment_proof(
+                                src_url.strip(),
+                                required_exact=[rel_owner_page, owner_fp],
+                                required_ci=[],
+                                allowed_logins=allowed_github_logins_for_page(rel_owner_page),
+                                label=f"{rel_owner_page}: owner_read",
+                                comment_fetcher=comment_fetcher,
+                            )
+                        )
                 owner_reads[rel_owner_page] = odata
                 continue
             rel_page = path.relative_to(records_dir).with_suffix("").as_posix()
@@ -3198,17 +3692,45 @@ def check_all(
 
         # Owner-read gate: any non-waiting lesson page to which owner_read applies needs its own
         # owner_read record bound to the exact current fingerprint (allowlisted owner only).
+        a1_match = re.fullmatch(r"a1/lesson-(\d+)", page)
+        notes_open_question = False
+        if a1_match and page not in waiting:
+            nn_pre = a1_match.group(1)
+            edit_notes_path = root / A1_COURSE_DIR_REL / "lessons" / f"lesson-{nn_pre}" / "edit-notes.md"
+            if edit_notes_path.is_file():
+                try:
+                    edit_notes_text = edit_notes_path.read_text(encoding="utf-8")
+                except OSError:
+                    edit_notes_text = ""
+                else:
+                    notes_open_question = _edit_notes_has_open_question(edit_notes_text)
+                    for note_role, note_actor in _extract_edit_notes_roles(edit_notes_text):
+                        if isinstance(rec, dict):
+                            rec_rev = str(rec.get("reviewer") or "")
+                            rec_mod = str(rec.get("model") or "")
+                            if rec_rev and _actor_matches(rec_rev, note_actor):
+                                faults.append(
+                                    f"{page}: edit-notes.md names {note_actor!r} as {note_role}, "
+                                    f"which conflicts with reviewer {rec_rev!r}"
+                                )
+                            if rec_mod and _actor_matches(rec_mod, note_actor):
+                                faults.append(
+                                    f"{page}: edit-notes.md names {note_actor!r} as {note_role}, "
+                                    f"so {rec_mod!r} cannot be the teacher reader"
+                                )
+
         owner_rec = owner_reads.get(page)
         needs_owner = (
             page not in waiting
             and not _is_entrance_page(page)
-            and _page_requires_owner_read(page, wf_data, rec)
+            and (_page_requires_owner_read(page, wf_data, rec) or notes_open_question)
         )
         if needs_owner:
             if owner_rec is None:
+                extra_q = " (open question found in edit-notes.md)" if notes_open_question else ""
                 faults.append(
                     f"{page}: missing owner_read record at "
-                    f"plans/teacher-reads/{OWNER_READS_SUBDIR}/{page}.json"
+                    f"plans/teacher-reads/{OWNER_READS_SUBDIR}/{page}.json{extra_q}"
                 )
             elif current_fp is not None and normalize_fingerprint(owner_rec.get("fingerprint")) != current_fp:
                 faults.append(
@@ -3216,13 +3738,63 @@ def check_all(
                     f"{owner_rec.get('recorded_at', '?')}; owner approval must be refreshed"
                 )
 
+        # Workflow lesson records must bind Neon's response hash, point count, and distinct writer/editor/reviewer roles.
+        if (
+            page not in waiting
+            and wf_data is not None
+            and not _is_entrance_page(page)
+            and isinstance(rec, dict)
+        ):
+            if "response_sha256" not in rec:
+                faults.append(
+                    f"{page}: teacher-read record missing 'response_sha256' (SHA-256 of Neon's answer)"
+                )
+            if "must_count" not in rec:
+                faults.append(
+                    f"{page}: teacher-read record missing 'must_count' (number of MUST points in Neon's answer)"
+                )
+            for role_key in ("writer", "editor", "reviewer"):
+                if role_key not in rec:
+                    faults.append(
+                        f"{page}: teacher-read record missing '{role_key}'"
+                    )
+
         # New or edited A1 lessons (not waiting unchanged in before-check.json) must pass the
         # deterministic A1 automatic checks and have a receipt.json with the new sound section.
         a1_receipt_data: dict[str, Any] | None = None
-        a1_match = re.fullmatch(r"a1/lesson-(\d+)", page)
         if a1_match:
             lesson_num = int(a1_match.group(1))
             nn = a1_match.group(1)
+            if page not in waiting:
+                lesson_dir = root / A1_COURSE_DIR_REL / "lessons" / f"lesson-{nn}"
+                all_lessons_dir = root / A1_COURSE_DIR_REL / "lessons"
+                for proof_name in ("plan.md", "edit-notes.md"):
+                    pfile = lesson_dir / proof_name
+                    if not pfile.is_file():
+                        continue
+                    try:
+                        ptext = pfile.read_text(encoding="utf-8")
+                    except OSError:
+                        continue
+                    hdr_match = LESSON_HEADER_RE.search(ptext)
+                    if hdr_match and int(hdr_match.group(1)) != lesson_num:
+                        faults.append(
+                            f"{page}: {proof_name} header names Lesson {hdr_match.group(1)}, not Lesson {lesson_num}"
+                        )
+                    pdigest = sha256_bytes(_clean_space(ptext).encode("utf-8"))
+                    if all_lessons_dir.is_dir():
+                        for other in sorted(all_lessons_dir.glob(f"lesson-*/{proof_name}")):
+                            if other.parent == lesson_dir or not other.is_file():
+                                continue
+                            try:
+                                odigest = sha256_bytes(_clean_space(other.read_text(encoding="utf-8")).encode("utf-8"))
+                            except OSError:
+                                continue
+                            if odigest == pdigest:
+                                faults.append(
+                                    f"{page}: {proof_name} is an exact copy of {other.relative_to(root).as_posix()}"
+                                )
+                                break
             if page not in waiting and not no_dist:
                 html_path = built_html_path(page, resolved_dist)
                 if html_path.is_file():
@@ -3247,15 +3819,45 @@ def check_all(
                                     faults.append(
                                         f"{page}: {addr}: {BAD_RECORDING_HASHES[raw_sha.lower()]}"
                                     )
-                        receipt_sound_ts = parse_utc_timestamp(
-                            rdata.get("sound_recorded_at") or rdata.get("recorded_at")
-                        )
+                        raw_sound_ts = rdata.get("sound_recorded_at") or rdata.get("recorded_at")
+                        receipt_sound_ts = parse_utc_timestamp(raw_sound_ts)
                         if receipt_sound_ts is not None and _is_future_ts(receipt_sound_ts, ref_now):
                             faults.append(
-                                f"{page}: receipt.json sound timestamp "
-                                f"({rdata.get('sound_recorded_at') or rdata.get('recorded_at')}) is in the future"
+                                f"{page}: receipt.json sound timestamp ({raw_sound_ts}) is in the future"
                             )
                         current_sound_sha = sound_section_sha256(rdata)
+                        run_meta = rdata.get("sound_check_run")
+                        faults.extend(
+                            _validate_sound_check_run_meta(
+                                run_meta,
+                                expected_sound_sha=current_sound_sha,
+                                expected_recorded_at=raw_sound_ts if isinstance(raw_sound_ts, str) else None,
+                                ref_now=ref_now,
+                                label=page,
+                            )
+                        )
+                        if isinstance(run_meta, dict) and isinstance(rec, dict):
+                            run_runner = str(run_meta.get("runner") or "")
+                            run_id = str(run_meta.get("run_id") or "")
+                            if run_runner:
+                                for role_key in ("writer", "editor"):
+                                    role_actor = str(rec.get(role_key) or "")
+                                    if role_actor and _actor_matches(run_runner, role_actor):
+                                        faults.append(
+                                            f"{page}: sound_check_run runner {run_runner!r} cannot also be the {role_key} ({role_actor!r})"
+                                        )
+                            rec_run = rec.get("sound_check_run")
+                            if not isinstance(rec_run, dict):
+                                faults.append(
+                                    f"{page}: teacher-read record missing 'sound_check_run' naming the main-server --receipts run"
+                                )
+                            elif (
+                                str(rec_run.get("run_id") or "").strip() != run_id.strip()
+                                or str(rec_run.get("runner") or "").strip() != run_runner.strip()
+                            ):
+                                faults.append(
+                                    f"{page}: teacher-read 'sound_check_run' does not match receipt.json sound_check_run"
+                                )
                         if current_sound_sha is not None:
                             if isinstance(rec, dict):
                                 rec_sound_sha = normalize_fingerprint(rec.get("sound_sha256"))
@@ -3414,6 +4016,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Skip git base comparison (for isolated fixtures without git history).",
     )
+    p_check.add_argument(
+        "--verify-github-comments",
+        action="store_true",
+        help="Open linked GitHub owner comment URLs and verify author, page, and fingerprint/decision.",
+    )
     p_check.add_argument("--issue-json", type=Path, default=None, help="Optional JSON dump of linked issue to check for open conditions.")
     pr_help = (
         "Combine gh pr view --json title,body,reviews,comments with the reviewThreads list "
@@ -3490,6 +4097,15 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional explicit digest of the A1 receipt sound section (default: auto-computed from receipt.json).",
     )
+    p_rec.add_argument("--response-file", type=Path, default=None, help="Path to Neon's raw answer text to hash into response_sha256.")
+    p_rec.add_argument("--response-sha256", default=None, help="Explicit 64-char SHA-256 of Neon's answer text.")
+    p_rec.add_argument("--must-count", type=int, default=None, help="Count of MUST points in Neon's answer (must equal len(must)).")
+    p_rec.add_argument("--before-fingerprint", default=None, help="Page fingerprint before repairs (required when any MUST is repaired).")
+    p_rec.add_argument("--writer", default=None, help="Model or seat that wrote the lesson.")
+    p_rec.add_argument("--editor", default=None, help="Model or seat that edited the lesson.")
+    p_rec.add_argument("--reviewer", default=None, help="Independent reviewer of record (cannot match writer or editor).")
+    p_rec.add_argument("--sound-run-id", default=None, help="Run ID of the main-server --receipts run (default: from receipt.json).")
+    p_rec.add_argument("--sound-runner", default=None, help="Runner identity of the main-server --receipts run (default: from receipt.json).")
     p_rec.add_argument(
         "--date",
         default=dt.datetime.now(dt.UTC).date().isoformat(),
@@ -3609,6 +4225,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 base_ref=base_ref,
                 issue_data=issue_data,
                 pr_data=pr_data,
+                verify_comments=args.verify_github_comments,
             )
             for fault in faults:
                 print(fault)
@@ -3721,6 +4338,16 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 if args.plan_sha256
                 else (sha256_file(args.plan) if args.plan else None)
             )
+            response_sha = (
+                args.response_sha256
+                if args.response_sha256
+                else (sha256_file(args.response_file) if args.response_file else None)
+            )
+            sound_run_arg = (
+                {"run_id": args.sound_run_id, "runner": args.sound_runner}
+                if args.sound_run_id and args.sound_runner
+                else None
+            )
             must_items: list[dict[str, Any]] = []
             if args.must_file is not None:
                 loaded = json.loads(args.must_file.read_text(encoding="utf-8"))
@@ -3735,6 +4362,13 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 tutor_sha256=tutor_sha,
                 plan_sha256=plan_sha,
                 sound_sha256=args.sound_sha256,
+                sound_check_run=sound_run_arg,
+                response_sha256=response_sha,
+                must_count=args.must_count,
+                before_fingerprint=args.before_fingerprint,
+                writer=args.writer,
+                editor=args.editor,
+                reviewer=args.reviewer,
                 read_fingerprint=args.read_fingerprint,
                 date_str=args.date,
                 could_count=args.could,

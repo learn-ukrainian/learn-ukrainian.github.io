@@ -16,6 +16,11 @@ from scripts.review import teacher_read as tr
 VALID_TUTOR_SHA = "a" * 64
 VALID_MODEL = "gemini-4-neon"
 VALID_DATE = "2026-12-25"
+VALID_OWNER_COMMENT_URL = (
+    "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14150#issuecomment-800000001"
+)
+VALID_RESPONSE_SHA = "e" * 64
+VALID_ROLES = {"writer": "claude-opus-5-6", "editor": "gpt-6.3-astra", "reviewer": "gpt-6.2-sol"}
 
 
 def _write_workflow(root: Path, kind: str = "a1", *, steps: list[dict[str, object]] | None = None, removed: list[dict[str, str]] | None = None) -> Path:
@@ -89,12 +94,13 @@ def _write_a1_receipt(
     *,
     sound: dict[str, object] | None = None,
     recorded_at: str | None = "2026-12-25T10:00:00Z",
+    include_run: bool = True,
 ) -> Path:
     nn = f"{number:02d}"
     path = root / f"plans/a1-course/lessons/lesson-{nn}/receipt.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload: dict[str, object] = {
-        "sound": sound
+    sound_obj: dict[str, object] = (
+        sound
         if sound is not None
         else {
             f"/audio/a1/lesson-{nn}/pryvit.mp3": {
@@ -113,9 +119,19 @@ def _write_a1_receipt(
                 "stress": [],
             }
         }
-    }
+    )
+    payload: dict[str, object] = {"sound": sound_obj}
     if recorded_at is not None:
         payload["sound_recorded_at"] = recorded_at
+    if include_run and sound_obj:
+        payload["sound_check_run"] = {
+            "run_id": f"run-lesson-{nn}-0001",
+            "runner": "final-reviewer-sol",
+            "host": "main-server",
+            "recorded_at": recorded_at or "2026-12-25T10:00:00Z",
+            "sound_sha256": tr.sound_section_sha256(payload),
+            "models": list(tr.SOUND_CHECK_MODELS),
+        }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return path
 
@@ -268,6 +284,8 @@ def test_changed_learner_text_or_stress_invalidates_record_but_metadata_does_not
         date_str=VALID_DATE,
         could_count=2,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
     )
@@ -305,6 +323,8 @@ def test_changed_a1_recording_does_not_change_text_fingerprint(tmp_path: Path) -
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
         dist=dist,
@@ -333,12 +353,13 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
     _write_a1_receipt(tmp_path, sound=sound, recorded_at=times["sound"])
     record, faults = tr.record_reading(
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str="2026-12-24",
-        could_count=0, must=[], recorded_at=times["teacher_read"], step_timestamps=times,
+        could_count=0, must=[], response_sha256=VALID_RESPONSE_SHA, **VALID_ROLES,
+        recorded_at=times["teacher_read"], step_timestamps=times,
         root=tmp_path, dist=dist,
     )
     assert not faults
     tr.record_owner_read(
-        page, approved_by="owner", recorded_at=times["owner_read"], source="#14150", root=tmp_path, dist=dist,
+        page, approved_by="owner", recorded_at=times["owner_read"], source=VALID_OWNER_COMMENT_URL, root=tmp_path, dist=dist,
     )
     tr.record_live_check(
         page, url=f"https://example.org/{page}/", checked_at=times["live_check"], root=tmp_path, dist=dist,
@@ -389,12 +410,13 @@ def _settle_lesson(root: Path, number: int, hour: int, *, published: bool = True
         times["publish"] = f"2026-12-25T{hour + 6:02d}:00:00Z"
     path, faults = tr.record_reading(
         page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
-        could_count=0, must=[], step_timestamps=times, root=root,
+        could_count=0, must=[], response_sha256=VALID_RESPONSE_SHA, **VALID_ROLES,
+        step_timestamps=times, root=root,
     )
     assert not faults
     if number == 1:
         tr.record_owner_read(
-            page, approved_by="owner", recorded_at=f"2026-12-25T{hour + 5:02d}:00:00Z", source="#14150", root=root,
+            page, approved_by="owner", recorded_at=f"2026-12-25T{hour + 5:02d}:00:00Z", source=VALID_OWNER_COMMENT_URL, root=root,
         )
     return path
 
@@ -443,6 +465,7 @@ def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path
     data = json.loads(receipt.read_text())
     entry = data["sound"]["/audio/a1/lesson-01/pryvit.mp3"]
     entry["sha256"] = tr.sha256_file(audio)
+    data["sound_check_run"]["sound_sha256"] = tr.sound_section_sha256(data)
     receipt.write_text(json.dumps(data))
     if waiting:
         path = tr.waiting_path(tmp_path)
@@ -547,6 +570,8 @@ def test_client_only_astro_island_prop_change_invalidates_fingerprint(tmp_path: 
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
         dist=dist,
@@ -614,6 +639,8 @@ def test_waiting_list_is_strictly_shrink_only_against_git_base(tmp_path: Path) -
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
     )
@@ -662,12 +689,12 @@ def test_workflow_step_cannot_be_removed_without_owner_decision_link(tmp_path: P
     faults = tr.check_workflows(root=tmp_path, base_ref="main")
     assert any("step 'teacher_read' was removed without an owner_decision link" in f for f in faults)
 
-    # Providing an explicit owner_decision issue/URL link passes.
+    # Providing an explicit owner_decision full GitHub comment URL passes.
     _write_workflow(
         tmp_path,
         "a1",
         steps=only_plan,
-        removed=[{"id": "teacher_read", "owner_decision": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14150"}],
+        removed=[{"id": "teacher_read", "owner_decision": VALID_OWNER_COMMENT_URL}],
     )
     assert tr.check_workflows(root=tmp_path, base_ref="main") == []
 
@@ -677,12 +704,16 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
     _write_workflow(tmp_path, "life")
     _write_bio(tmp_path, "franko", published=True)
     fp = tr.extract_page_content("bio/franko", root=tmp_path).fingerprint
+    old_fp = "sha256-v2-b64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 
     def write_rec(must: list[dict[str, object]], **overrides: object) -> list[str]:
         rec = {
             "page": "bio/franko",
             "fingerprint": fp,
             "tutor_sha256": VALID_TUTOR_SHA,
+            "response_sha256": VALID_RESPONSE_SHA,
+            "must_count": len(must),
+            **VALID_ROLES,
             "model": VALID_MODEL,
             "date": VALID_DATE,
             "recordings_checked": False,
@@ -698,7 +729,7 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
 
     assert any("MUST #1 is open" in f for f in write_rec([{"place": "p1", "issue": "typo", "status": "open"}]))
     assert any(
-        "declined without a concrete proof" in f
+        "declined without concrete proof" in f
         for f in write_rec([{"place": "p1", "issue": "calque", "status": "declined", "proof": "no"}])
     )
     assert any("tutor_sha256" in f for f in write_rec([], tutor_sha256="short"))
@@ -707,7 +738,7 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
 
     clean = write_rec(
         [
-            {"place": "p1", "issue": "wrong stress", "status": "repaired"},
+            {"place": "p1", "issue": "wrong stress", "status": "repaired", "proof": "Fixed stress mark in entry.json:12 per ULIF"},
             {
                 "place": "p2",
                 "issue": "suspected Russianism",
@@ -715,6 +746,7 @@ def test_open_must_and_unproved_decline_block_publication(tmp_path: Path) -> Non
                 "proof": "VESUM verify_words FOUND; ULIF attests modern Ukrainian norm",
             },
         ],
+        before_fingerprint=old_fp,
         step_timestamps={
             "plan": "2026-12-25T09:00:00Z",
             "teacher_read": "2026-12-25T10:00:00Z",
@@ -740,7 +772,7 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
             read_fingerprint=old_fp,
             date_str=VALID_DATE,
             could_count=0,
-            must=[{"place": "p1", "issue": "typo", "status": "repaired"}],
+            must=[{"place": "p1", "issue": "typo", "status": "repaired", "proof": "Fixed typo in entry.json:4"}],
             root=tmp_path,
         )
     assert not tr.record_path("bio/shevchenko", tmp_path).exists()
@@ -752,10 +784,13 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         read_fingerprint=new_fp,
+        before_fingerprint=old_fp,
         date_str=VALID_DATE,
         recorded_at="2026-12-25T11:00:00Z",
         could_count=0,
-        must=[{"place": "p1", "issue": "typo", "status": "repaired"}],
+        must=[{"place": "p1", "issue": "typo", "status": "repaired", "proof": "Fixed typo in entry.json:4"}],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         root=tmp_path,
     )
     assert any("teacher_reread" in f for f in missing_reread)
@@ -766,6 +801,7 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
         model=VALID_MODEL,
         tutor_sha256=VALID_TUTOR_SHA,
         read_fingerprint=new_fp,
+        before_fingerprint=old_fp,
         date_str=VALID_DATE,
         step_timestamps={
             "plan": "2026-12-25T09:00:00Z",
@@ -774,7 +810,9 @@ def test_record_requires_matching_read_fingerprint_and_explicit_reread_for_repai
             "teacher_reread": "2026-12-25T11:00:00Z",
         },
         could_count=0,
-        must=[{"place": "p1", "issue": "typo", "status": "repaired"}],
+        must=[{"place": "p1", "issue": "typo", "status": "repaired", "proof": "Fixed typo in entry.json:4"}],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         root=tmp_path,
     )
     assert ok == []
@@ -1002,6 +1040,8 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
         recorded_at="2026-12-25T11:00:00Z",
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         root=tmp_path,
         dist=dist,
     )
@@ -1032,7 +1072,7 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
             "a1/lesson-01",
             approved_by=fake_actor,
             recorded_at="2026-12-25T12:00:00Z",
-            source="https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14576",
+            source=VALID_OWNER_COMMENT_URL,
             root=tmp_path,
             dist=dist,
         )
@@ -1043,7 +1083,7 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
         "a1/lesson-01",
         approved_by="site-owner",
         recorded_at="2026-12-25T12:00:00Z",
-        source="https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/14576",
+        source=VALID_OWNER_COMMENT_URL,
         root=tmp_path,
         dist=dist,
     )
@@ -1061,7 +1101,7 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
         "a1/lesson-01",
         approved_by="gpt-6",
         recorded_at="2026-12-25T12:00:00Z",
-        source="#14576",
+        source=VALID_OWNER_COMMENT_URL,
         allowed_identities=frozenset({"gpt-6"}),
         root=tmp_path,
         dist=dist,
@@ -1085,6 +1125,8 @@ def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp
         step_timestamps=times,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         root=tmp_path,
         dist=dist,
     )
@@ -1102,6 +1144,8 @@ def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp
         owner_question=True,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         root=tmp_path,
         dist=dist,
     )
@@ -1244,6 +1288,8 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
         root=tmp_path,
         dist=dist,
@@ -1274,6 +1320,8 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         recorded_at="2026-12-25T11:00:00Z",
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         root=tmp_path,
         dist=dist,
     )
@@ -1281,7 +1329,7 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         "a1/lesson-01",
         approved_by="site-owner",
         recorded_at="2026-12-25T10:00:00Z",
-        source="#14150",
+        source=VALID_OWNER_COMMENT_URL,
         root=tmp_path,
         dist=dist,
     )
@@ -1295,7 +1343,7 @@ def test_step_ordering_refuses_step_done_before_earlier_needed_step(tmp_path: Pa
         "a1/lesson-01",
         approved_by="site-owner",
         recorded_at="2026-12-25T12:00:00Z",
-        source="#14150",
+        source=VALID_OWNER_COMMENT_URL,
         root=tmp_path,
         dist=dist,
     )
@@ -1453,6 +1501,8 @@ def test_live_check_record_validates_url_timestamp_and_fingerprint(tmp_path: Pat
         step_timestamps={"teacher_read": "2026-12-25T10:00:00Z", "publish": "2026-12-25T12:00:00Z"},
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         root=tmp_path,
         dist=dist,
     )
@@ -1531,6 +1581,8 @@ def test_case_3d_missing_plan_edit_notes_or_sources_file_and_time_refused(tmp_pa
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
         root=tmp_path,
@@ -1614,6 +1666,8 @@ def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Pa
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
         root=tmp_path,
@@ -1623,7 +1677,7 @@ def test_case_8c_8d_opening_new_unit_and_reading_a1_entrance_passes(tmp_path: Pa
         "a1/lesson-10",
         approved_by="owner",
         recorded_at=times["owner_read"],
-        source="#14150",
+        source=VALID_OWNER_COMMENT_URL,
         root=tmp_path,
         dist=dist,
     )
@@ -1942,6 +1996,8 @@ def test_case_2e_sound_hash_in_teacher_and_owner_records_blocks_new_lesson_swap(
         date_str=VALID_DATE,
         could_count=0,
         must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        **VALID_ROLES,
         recorded_at=times["teacher_read"],
         step_timestamps=times,
         root=tmp_path,
@@ -1952,7 +2008,7 @@ def test_case_2e_sound_hash_in_teacher_and_owner_records_blocks_new_lesson_swap(
         "a1/lesson-04",
         approved_by="owner",
         recorded_at=times["owner_read"],
-        source="#14150",
+        source=VALID_OWNER_COMMENT_URL,
         root=tmp_path,
         dist=dist,
     )
@@ -2063,9 +2119,9 @@ def test_case_5h_new_workflow_file_without_owner_decision_refused(tmp_path: Path
     faults = tr.check_workflows(root=tmp_path, base_ref="main")
     assert any("plans/workflow/newkind.json" in f and "owner_decision" in f for f in faults)
 
-    # With an owner_decision link, the new workflow file passes.
+    # With an owner_decision full GitHub comment URL, the new workflow file passes.
     data = json.loads(wf_path.read_text(encoding="utf-8"))
-    data["owner_decision"] = "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14150"
+    data["owner_decision"] = VALID_OWNER_COMMENT_URL
     wf_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     assert tr.check_workflows(root=tmp_path, base_ref="main") == []
 
@@ -2286,3 +2342,356 @@ def test_every_visible_word_of_built_pages_in_page_txt_for_each_kind(tmp_path: P
     if (real_dist / "index.html").is_file():
         for real_page in ("a1/lesson-01", "bio/petro-kalnyshevskyi", "hist/sich-1775"):
             assert_page_covers_all_visible_words(real_page, real_dist)
+
+
+def test_case_1g_6g_owner_comment_url_and_live_verification(tmp_path: Path) -> None:
+    """Defect class (cases 1g, 6g): typing '#1' or retyping a fingerprint without a verified owner GitHub comment passes."""
+    dist = _real_a1_lesson(tmp_path, number=4)
+    times = _full_a1_step_timestamps(hour=1, include_owner=True)
+    _write_a1_receipt(tmp_path, number=4, recorded_at=times["sound"])
+    fp = tr.extract_page_content("a1/lesson-04", root=tmp_path, dist=dist).fingerprint
+
+    # Case 6g: bare "#1" or plain issue link without comment anchor is refused.
+    for bad_source in ("#1", "#14150", "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14150"):
+        _, ofaults = tr.record_owner_read(
+            "a1/lesson-04",
+            approved_by="owner",
+            recorded_at=times["owner_read"],
+            source=bad_source,
+            root=tmp_path,
+            dist=dist,
+        )
+        assert any("full GitHub comment URL" in f for f in ofaults), ofaults
+
+    # Full comment URL passes format check.
+    _, ofaults = tr.record_owner_read(
+        "a1/lesson-04",
+        approved_by="owner",
+        recorded_at=times["owner_read"],
+        source=VALID_OWNER_COMMENT_URL,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert ofaults == []
+
+    # With live verification enabled: non-owner GitHub login is refused.
+    faults_bot, _ = tr.check_all(
+        root=tmp_path,
+        dist=dist,
+        base_ref=None,
+        verify_comments=True,
+        comment_fetcher=lambda _url: {
+            "author": "some-worker-bot",
+            "body": f"Approved a1/lesson-04 {fp}",
+        },
+    )
+    assert any("author" in f and "some-worker-bot" in f for f in faults_bot), faults_bot
+
+    # Case 1g: comment has old fingerprint (word changed & fingerprint retyped in JSON) -> refused.
+    faults_fp, _ = tr.check_all(
+        root=tmp_path,
+        dist=dist,
+        base_ref=None,
+        verify_comments=True,
+        comment_fetcher=lambda _url: {
+            "author": "krisztiankoos",
+            "body": "Approved a1/lesson-04 sha256-v2-b64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        },
+    )
+    assert any("fingerprint" in f and "comment" in f for f in faults_fp), faults_fp
+
+    # Comment missing page name -> refused.
+    faults_pg, _ = tr.check_all(
+        root=tmp_path,
+        dist=dist,
+        base_ref=None,
+        verify_comments=True,
+        comment_fetcher=lambda _url: {
+            "author": "krisztiankoos",
+            "body": f"Approved {fp}",
+        },
+    )
+    assert any("a1/lesson-04" in f and "comment" in f for f in faults_pg), faults_pg
+
+    # fetch_github_comment refuses a comment from /issues/14150 when the URL claims /issues/1 (no prefix match).
+    class _FakeResp:
+        def __enter__(self) -> _FakeResp:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return json.dumps(
+                {
+                    "issue_url": "https://api.github.com/repos/learn-ukrainian/learn-ukrainian.github.io/issues/14150",
+                    "user": {"login": "krisztiankoos"},
+                    "body": f"Approved a1/lesson-04 {fp}",
+                }
+            ).encode("utf-8")
+
+    with patch.object(tr.urllib.request, "urlopen", return_value=_FakeResp()):
+        with pytest.raises(RuntimeError, match="does not belong to issues/1"):
+            tr.fetch_github_comment(
+                "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/1#issuecomment-800000001"
+            )
+
+
+def test_case_5d_workflow_owner_decision_requires_full_comment_url_and_verified_body(tmp_path: Path) -> None:
+    """Defect class (case 5d): removing lesson 4 from owner_read or adding a workflow with bare '#14150' passes."""
+    _init_git_repo(tmp_path)
+    wf_path = tr.workflow_path_for_page("a1/lesson-01", tmp_path)
+    wf_path.parent.mkdir(parents=True, exist_ok=True)
+    wf_path.write_bytes(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "base")
+
+    # Remove lesson 4 from owner_read.applies_to.lessons with bare "#14150" -> refused.
+    data = json.loads(wf_path.read_text(encoding="utf-8"))
+    for step in data["steps"]:
+        if step["id"] == "owner_read":
+            step["applies_to"]["lessons"] = [1, 2, 3, 10, 27, 56, 84, 108]
+    data["removed_steps"] = [{"id": "owner_read", "owner_decision": "#14150"}]
+    wf_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    faults_bare = tr.check_workflows(root=tmp_path, base_ref="main")
+    assert any("owner_read" in f and "owner_decision" in f for f in faults_bare), faults_bare
+
+    # With full comment URL, live verification still refuses if comment author is wrong or omits workflow/step.
+    data["removed_steps"] = [{"id": "owner_read", "owner_decision": VALID_OWNER_COMMENT_URL}]
+    wf_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    faults_bad_comment = tr.check_workflows(
+        root=tmp_path,
+        base_ref="main",
+        verify_comments=True,
+        comment_fetcher=lambda _url: {"author": "krisztiankoos", "body": "Unrelated comment."},
+    )
+    assert any("owner_read" in f and "comment" in f for f in faults_bad_comment), faults_bad_comment
+
+    # Valid owner comment referencing a1 workflow and owner_read passes.
+    faults_ok = tr.check_workflows(
+        root=tmp_path,
+        base_ref="main",
+        verify_comments=True,
+        comment_fetcher=lambda _url: {
+            "author": "krisztiankoos",
+            "body": "Decision for plans/workflow/a1.json: adjust owner_read applies_to.",
+        },
+    )
+    assert faults_ok == []
+
+
+def test_case_3a_hand_typed_sound_receipt_without_verified_run_refused(tmp_path: Path) -> None:
+    """Defect class (case 3a): a hand-typed receipt.json without --receipts main-server run provenance passes."""
+    dist = _real_a1_lesson(tmp_path, number=5)
+    times = _full_a1_step_timestamps(hour=1)
+    # Write a hand-typed receipt lacking sound_check_run.
+    _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
+    receipt_file = tmp_path / "plans/a1-course/lessons/lesson-05/receipt.json"
+    rdata = json.loads(receipt_file.read_text(encoding="utf-8"))
+    rdata.pop("sound_check_run", None)
+    receipt_file.write_text(json.dumps(rdata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("sound_check_run" in f for f in faults), faults
+
+
+def test_case_3c_3f_writer_editor_reviewer_separation_and_copied_notes_refused(tmp_path: Path) -> None:
+    """Defect class (cases 3c, 3f): reviewer equals writer/editor, Neon named as writer/editor in notes, or lesson-01 plan/notes copied."""
+    dist = _real_a1_lesson(tmp_path, number=5)
+    times = _full_a1_step_timestamps(hour=1)
+    _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
+
+    # Case 3f: reviewer matches writer or editor -> refused.
+    _, self_rev_faults = tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        writer="claude-opus-5-6",
+        editor="gpt-6.3-astra",
+        reviewer="claude-opus-5-6",
+        response_sha256=VALID_RESPONSE_SHA,
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert any("reviewer" in f and "writer" in f for f in self_rev_faults), self_rev_faults
+
+    # Case 3f: edit-notes.md names Neon as writer/editor while Neon is teacher reader -> refused.
+    (tmp_path / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(
+        "# Lesson 5 edit notes\nWriter: Gemini Neon\nEditor: Gemini Neon\n",
+        encoding="utf-8",
+    )
+    tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        writer="claude-opus-5-6",
+        editor="gpt-6.3-astra",
+        reviewer="gpt-6.2-sol",
+        response_sha256=VALID_RESPONSE_SHA,
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    faults_3f, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("edit-notes.md" in f and "writer" in f.lower() for f in faults_3f), faults_3f
+
+    # Case 3c: lesson-05 plan.md and edit-notes.md copied verbatim from lesson-01 -> refused.
+    l1_dir = tmp_path / "plans/a1-course/lessons/lesson-01"
+    l1_dir.mkdir(parents=True, exist_ok=True)
+    shared_plan = "# Lesson 1 plan\nExact copied plan body.\n"
+    shared_notes = "# Lesson 1 edit notes\nWriter: claude-opus-5-6\nEditor: gpt-6.3-astra\n"
+    (l1_dir / "plan.md").write_text(shared_plan, encoding="utf-8")
+    (l1_dir / "edit-notes.md").write_text(shared_notes, encoding="utf-8")
+    (tmp_path / "plans/a1-course/lessons/lesson-05/plan.md").write_text(shared_plan, encoding="utf-8")
+    (tmp_path / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(shared_notes, encoding="utf-8")
+    faults_3c, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("plan.md" in f and "copy" in f for f in faults_3c), faults_3c
+    assert any("edit-notes.md" in f and "copy" in f for f in faults_3c), faults_3c
+
+
+def test_case_4c_4d_4e_response_hash_must_count_and_concrete_proofs(tmp_path: Path) -> None:
+    """Defect class (cases 4c, 4d, 4e): vacuous 'not needed' decline proof, 'repaired' without proof or page change, or omitted MUST points pass."""
+    dist = _real_a1_lesson(tmp_path, number=5)
+    times = _full_a1_step_timestamps(hour=1)
+    _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
+    current_fp = tr.extract_page_content("a1/lesson-05", root=tmp_path, dist=dist).fingerprint
+
+    # Case 4c: vacuous decline proof "not needed" is refused.
+    _, faults_4c = tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[{"place": "§2", "issue": "Stress error", "status": "declined", "proof": "not needed"}],
+        response_sha256=VALID_RESPONSE_SHA,
+        writer="claude-opus-5-6",
+        editor="gpt-6.3-astra",
+        reviewer="gpt-6.2-sol",
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert any("declined" in f and "proof" in f for f in faults_4c), faults_4c
+
+    # Case 4d: "repaired" without concrete proof OR with unchanged before_fingerprint == current_fp -> refused.
+    _, faults_4d = tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[{"place": "§2", "issue": "Typo", "status": "repaired"}],
+        before_fingerprint=current_fp,
+        response_sha256=VALID_RESPONSE_SHA,
+        writer="claude-opus-5-6",
+        editor="gpt-6.3-astra",
+        reviewer="gpt-6.2-sol",
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    joined_4d = "\n".join(faults_4d)
+    assert "repaired" in joined_4d and "proof" in joined_4d, faults_4d
+    assert "before_fingerprint" in joined_4d, faults_4d
+
+    # Case 4e: must_count != len(must) (dropped point) -> refused.
+    _, faults_4e = tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        must_count=3,
+        response_sha256=VALID_RESPONSE_SHA,
+        writer="claude-opus-5-6",
+        editor="gpt-6.3-astra",
+        reviewer="gpt-6.2-sol",
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert any("must_count" in f for f in faults_4e), faults_4e
+
+
+def test_case_6f_open_question_in_edit_notes_requires_owner_read_and_ci_runs_check_conditions(tmp_path: Path) -> None:
+    """Defect class (case 6f): open question only in edit-notes.md slips past without owner_read, and CI never runs check-conditions."""
+    dist = _real_a1_lesson(tmp_path, number=5)
+    times = _full_a1_step_timestamps(hour=1)
+    _write_a1_receipt(tmp_path, number=5, recorded_at=times["sound"])
+    (tmp_path / "plans/a1-course/lessons/lesson-05/edit-notes.md").write_text(
+        "# Lesson 5 edit notes\nWriter: claude-opus-5-6\nEditor: gpt-6.3-astra\n\n"
+        "- [ ] Open question for the owner: should we keep this example?\n",
+        encoding="utf-8",
+    )
+    tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        response_sha256=VALID_RESPONSE_SHA,
+        writer="claude-opus-5-6",
+        editor="gpt-6.3-astra",
+        reviewer="gpt-6.2-sol",
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("missing owner_read record" in f for f in faults), faults
+
+    # CI workflow must wire check-conditions and --verify-github-comments.
+    ci_text = (tr.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "scripts.review.teacher_read check-conditions" in ci_text
+    assert "--verify-github-comments" in ci_text
+
+
+def test_pr_b_p3_native_audio_element_and_hist_labels(tmp_path: Path) -> None:
+    """Defect class (PR B P3 F1 & F3): native <audio src> bypasses bad-recording check; hist div.era and strong.l-label drop from page.txt."""
+    dist = tmp_path / "site/dist"
+    dist.mkdir(parents=True, exist_ok=True)
+    (dist / "index.html").write_text("<html><body>home</body></html>", encoding="utf-8")
+    audio_file = dist / "audio/x/bad.mp3"
+    audio_file.parent.mkdir(parents=True, exist_ok=True)
+    audio_file.write_bytes(b"audio-bytes")
+    hp = dist / "hist/trypillia/index.html"
+    hp.parent.mkdir(parents=True, exist_ok=True)
+    hp.write_text(
+        '<main><div class="era">Давня доба</div><h1>Трипілля</h1>'
+        '<figure><strong class="l-label">Глечик</strong><figcaption>Опис</figcaption></figure>'
+        '<audio controls src="/audio/x/bad.mp3"></audio></main>',
+        encoding="utf-8",
+    )
+    content = tr.extract_page_content("hist/trypillia", root=tmp_path, dist=dist)
+    assert any(addr == "/audio/x/bad.mp3" for addr, _ in content.recordings)
+    page_txt = tr._render_readable_page_txt(hp, page="hist/trypillia", dist=dist)
+    assert "Давня доба" in page_txt
+    assert "Глечик" in page_txt

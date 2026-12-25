@@ -529,7 +529,7 @@ def test_known_bad_recording_hash_refused_in_other_lessons(tmp_path: Path) -> No
     folder.mkdir()
     page = tmp_path / "dist/a1/lesson-04/index.html"
     page.parent.mkdir(parents=True)
-    page.write_text(lesson({}), encoding="utf-8")
+    page.write_text(lesson(PARTS, letters=ALL_LETTERS, number="Lesson 4"), encoding="utf-8")
     audio = tmp_path / "dist/audio/a1/lesson-04/renamed.mp3"
     audio.parent.mkdir(parents=True)
     audio.write_bytes(b"fake-audio")
@@ -556,3 +556,70 @@ def test_known_bad_recording_hash_refused_in_other_lessons(tmp_path: Path) -> No
     course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
     faults = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
     assert any("known bad recording" in f.reason for f in faults), faults
+
+
+def test_case_3a_receipts_writes_sound_check_run_and_hand_typed_receipt_refused(tmp_path: Path) -> None:
+    """Defect class (case 3a): a hand-typed receipt.json without --receipts sound_check_run provenance passes a1_course.check."""
+    folder = tmp_path / "lesson-04"
+    folder.mkdir()
+    page = tmp_path / "dist/a1/lesson-04/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(lesson(PARTS, letters=ALL_LETTERS, number="Lesson 4"), encoding="utf-8")
+    audio = tmp_path / "dist/audio/a1/lesson-04/ok.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"ok-audio")
+    receipt = folder / "receipt.json"
+    sound = {
+        "/audio/a1/lesson-04/ok.mp3": {
+            "text": "кіт",
+            "sha256": "b" * 64,
+            "seconds": 0.6,
+            "wait": 0.05,
+            "loudness": -18.0,
+            "edge": -50.0,
+            "word": "кіт",
+            "said": "кіт",
+            "instead": "",
+            "by": -3.0,
+            "away": 0.1,
+            "vowels": [],
+            "stress": [],
+        }
+    }
+    row4 = {**ROW, "lesson": 4}
+    course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+
+    # 1. Hand-typed receipt lacking sound_check_run is refused.
+    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": sound}), encoding="utf-8")
+    faults_hand = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
+    assert any("sound_check_run" in f.reason for f in faults_hand), faults_hand
+
+    # 2. Running check_lesson(..., write=True) writes valid sound_check_run provenance matching sound_sha256.
+    with (
+        patch.object(check, "listen", return_value=sound),
+        patch.object(check, "ask_links", return_value={}),
+        patch.object(check, "link_faults", return_value=[]),
+        patch.object(check, "sound_verdicts", return_value=([], [])),
+        patch.object(check, "doubts", return_value=[]),
+        patch.object(check, "sound_faults", return_value=[]),
+        patch.object(check, "said_faults", return_value=[]),
+    ):
+        faults_written = check.check_lesson(
+            4,
+            [page],
+            course_data,
+            tmp_path / "dist",
+            tmp_path,
+            tmp_path,
+            write=True,
+            runner="final-reviewer-sol",
+            run_id="run-12345678",
+        )
+    assert faults_written == [], faults_written
+    written = json.loads(receipt.read_text(encoding="utf-8"))
+    run_meta = written["sound_check_run"]
+    assert run_meta["runner"] == "final-reviewer-sol"
+    assert run_meta["run_id"] == "run-12345678"
+    assert run_meta["host"] == "main-server"
+    assert run_meta["sound_sha256"].startswith("sha256-b64:")
+    assert "Yehor/w2v-xls-r-uk" in run_meta["models"]
