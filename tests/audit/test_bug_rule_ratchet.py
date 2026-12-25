@@ -56,7 +56,7 @@ def test_baseline_only_shrinks(tree: Path) -> None:
 
 
 def run_checks(root: Path, *, local: bool) -> subprocess.CompletedProcess[str]:
-    """Real Bash, ESLint and suppression data. Keep unrelated Python jobs out of this fixture."""
+    """Run the aggregate with its own Git history and no inherited runner settings."""
     scratch = root / "temp"
     scratch.mkdir()
     env = {"PATH": os.environ["PATH"], "TMPDIR": str(scratch)}
@@ -70,20 +70,20 @@ def run_checks(root: Path, *, local: bool) -> subprocess.CompletedProcess[str]:
 @pytest.fixture
 def checks_tree(tmp_path: Path) -> Path:
     root = ratchet.PROJECT_ROOT
-    for folder in ("site", "packages", "scripts", "pocketbase", "tests"):
-        (tmp_path / folder).mkdir()
-        (tmp_path / folder / "clean.js").write_text("export {};\n", encoding="utf-8")
-    (tmp_path / "node_modules").symlink_to(root / "node_modules", target_is_directory=True)
+    # Nightly has Node but no npm install. Model a clean lint result with the
+    # temporary cache ESLint leaves behind. No file result exists after deletion.
+    eslint = tmp_path / "node_modules/.bin/eslint"
+    eslint.parent.mkdir(parents=True)
+    eslint.write_text('#!/bin/sh\ntouch "$TMPDIR/linter-cache"\n', encoding="utf-8")
+    eslint.chmod(0o755)
     (tmp_path / ".venv/bin").mkdir(parents=True)
-    (tmp_path / ".venv/bin/python").symlink_to(shutil.which("true"))
+    (tmp_path / ".venv/bin/python").symlink_to(shutil.which("true"))  # unrelated content checks
+    (tmp_path / "site").mkdir()
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs/lesson-schema.yaml").touch()
     ci = tmp_path / "scripts/ci"
-    ci.mkdir()
+    ci.mkdir(parents=True)
     shutil.copyfile(root / "scripts/ci/checks.sh", ci / "checks.sh")
-    (ci / "eslint-bug-rules.mjs").write_text(
-        'export default [{rules: {"no-unused-vars": "error"}}];\n', encoding="utf-8"
-    )
     (ci / "eslint-suppressions.json").write_text(
         '{"site/old file.js":{"no-unused-vars":{"count":1}}}', encoding="utf-8"
     )
