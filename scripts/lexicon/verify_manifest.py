@@ -52,6 +52,14 @@ def _store_path(store: StoreId, explicit: Path | None) -> Path:
     resolved = resolve_store(store, ROOT)
     return unavailable_store_path(store) if isinstance(resolved, StoreRefusal) else resolved.path
 
+
+def __getattr__(name: str) -> Path:
+    if name == "DEFAULT_VESUM":
+        return _store_path("vesum", None)
+    if name == "DEFAULT_SOURCES_DB":
+        return _store_path("sources", None)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
