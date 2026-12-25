@@ -1,10 +1,12 @@
 
 import asyncio
 import sqlite3
+import threading
 from contextlib import closing
 
 import pytest
 
+from scripts.verification import check_ru_morph
 from scripts.verification.check_ru_morph import (
     _morph_ru,
     check_russian_patterns_batch,
@@ -190,3 +192,33 @@ def test_batch_handles_live_fail_table():
 
     assert batch_results["книга"]["matches_russian"] is False
     assert batch_results["книга"]["confidence"] == 0.0
+
+
+def test_simultaneous_first_questions_load_one_analyzer(monkeypatch):
+    """Defect: threads that ask first at the same time each load a 20 MB dictionary."""
+    monkeypatch.delitem(vars(check_ru_morph), "_morph_uk", raising=False)
+    both_asked = threading.Barrier(2)
+    loads = []
+
+    def slow_load(lang):
+        loads.append(lang)
+        second_load.wait(timeout=0.5)  # a second load, if the lock allowed one, would start now
+        second_load.set()
+        return object()
+
+    second_load = threading.Event()
+    monkeypatch.setattr(check_ru_morph, "MorphAnalyzer", slow_load)
+    got = []
+
+    def ask():
+        both_asked.wait(timeout=10)
+        got.append(check_ru_morph._analyzer("_morph_uk"))
+
+    threads = [threading.Thread(target=ask) for _ in range(2)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=10)
+    monkeypatch.delitem(vars(check_ru_morph), "_morph_uk", raising=False)
+    assert loads == ["uk"]
+    assert len(got) == 2 and got[0] is got[1]
