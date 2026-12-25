@@ -39,6 +39,8 @@ from typing import Any
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
+from scripts.a1_course.course import teacher_questions, teaching
+
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS_DIR_REL = Path("plans/teacher-reads")
 OWNER_READS_SUBDIR = "owner-reads"
@@ -755,14 +757,18 @@ def _render_readable_page_txt(html_path: Path) -> str:
                     if isinstance(q_sound, dict) and q_sound.get("text"):
                         snd_label = f" [audio: {q_sound['text']}]"
                     out.append(f"- Q: {q.get('question', '')}{snd_label}")
-                    for opt in q.get("options", []) or []:
+                    reasons = q.get("optionWhy") or []
+                    for n, opt in enumerate(q.get("options", []) or []):
                         if isinstance(opt, dict):
                             mark = " [correct]" if opt.get("correct") else ""
-                            out.append(f"  - {opt.get('text', '')}{mark}")
+                            why = f" (feedback: {reasons[n]})" if n < len(reasons) and reasons[n] else ""
+                            out.append(f"  - {opt.get('text', '')}{mark}{why}")
             elif comp_name == "FillIn":
                 for item in props.get("items", []) or []:
                     if isinstance(item, dict):
-                        out.append(f"- Fill in: {item.get('sentence', '')} -> {item.get('answer', '')} ({item.get('explanation', '')})")
+                        choice = " / ".join(str(o) for o in item.get("options") or [])
+                        offered = f" [choice: {choice}]" if choice else ""
+                        out.append(f"- Fill in: {item.get('sentence', '')}{offered} -> {item.get('answer', '')} ({item.get('explanation', '')})")
             elif comp_name == "CountSyllables":
                 for item in props.get("items", []) or []:
                     if isinstance(item, dict):
@@ -832,13 +838,15 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
             prior = [r for r in lessons_rows if r.get("lesson", "").isdigit() and int(r["lesson"]) < num]
             current = [r for r in lessons_rows if r.get("lesson") == str(num)]
             upcoming = [r for r in lessons_rows if r.get("lesson", "").isdigit() and num < int(r["lesson"]) <= num + 5]
-            if current:
-                row = current[0]
-                sections.append(
-                    f"## Lesson in the course\n\n"
-                    f"- Lesson {num} (Unit {row.get('unit')}: {row.get('unit_title')}): "
-                    f"**{row.get('title')}** — example: {row.get('example')}"
-                )
+            if not current:
+                raise ValueError(f"lessons.tsv has no lesson {num}, so nothing says what {page} teaches")
+            row = current[0]
+            sections.append(
+                f"## Lesson in the course\n\n"
+                f"- Lesson {num} (Unit {row.get('unit')}: {row.get('unit_title')}): "
+                f"**{row.get('title')}** — example: {row.get('example')}"
+            )
+            sections.append(teacher_questions(row, lessons_rows))
             if prior:
                 sections.append(
                     "## Taught before\n\n"
@@ -850,6 +858,16 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                 sections.append(
                     "## Comes later\n\n"
                     + "\n".join(f"- Lesson {r['lesson']}: {r['title']} ({r.get('example', '')})" for r in upcoming)
+                )
+            # Without this list the reader cannot say which words arrive too early.
+            met: dict[int, list[str]] = {}
+            for r in words_rows:
+                if r.get("lesson", "").isdigit() and int(r["lesson"]) < num:
+                    met.setdefault(int(r["lesson"]), []).append(r.get("word", ""))
+            if met:
+                sections.append(
+                    "## Words already taught\n\n"
+                    + "\n".join(f"- Lesson {n}: {', '.join(found)}" for n, found in sorted(met.items()))
                 )
             lesson_words = [r for r in words_rows if r.get("lesson") == str(num)]
             if lesson_words:
@@ -940,7 +958,10 @@ def check_a1_lesson_html(
     *,
     root: Path = ROOT,
 ) -> list[str]:
-    """Run the four deterministic A1 lesson checks that a program can decide with certainty.
+    """Run the deterministic A1 lesson checks that a program can decide with certainty.
+
+    The first three are for lessons that teach letters or handwriting by the ``teaches`` column of lessons.tsv.
+    A lesson whose row is missing, or does not say what it teaches, is a fault.
 
     1. Every letter shown in a letter strip has an example word in that section.
     2. Every exercise word whose task depends on letters/vowels uses only letters/vowels taught up to there.
@@ -958,6 +979,14 @@ def check_a1_lesson_html(
 
     faults: list[str] = []
     label = f"a1/lesson-{lesson_number:02d}"
+    rows = _read_tsv(root / A1_COURSE_DIR_REL / "lessons.tsv")
+    row = next((r for r in rows if r.get("lesson") == str(lesson_number)), None)
+    if row is None:
+        return [f"{label}: lessons.tsv has no such lesson, so nothing says which checks it needs"]
+    try:
+        teaches_letters = bool(teaching(row).keys() & {"letters", "handwriting"})
+    except ValueError as exc:
+        return [f"{label}: {exc}"]
 
     # Collect headings and their section elements, plus Astro components.
     components: list[tuple[str, str, dict[str, Any]]] = []  # (heading, comp_name, props)
@@ -986,7 +1015,7 @@ def check_a1_lesson_html(
 
     # --- Check 1: Shown letter without an example word ---
     shown_letters_all: set[str] = set()
-    for heading, tags in section_blocks:
+    for heading, tags in section_blocks if teaches_letters else ():
         # Look for letter-showcase strips: container whose own text is strictly >= 3 single
         # uppercase Cyrillic letters (no surrounding prose, no handwriting images).
         strips: list[list[str]] = []
@@ -1066,7 +1095,7 @@ def check_a1_lesson_html(
                         if CYRILLIC_RE.fullmatch(ch):
                             taught_letters.add(ch)
 
-    for heading, comp_name, props in components:
+    for heading, comp_name, props in components if teaches_letters else ():
         if comp_name == "CountSyllables" and taught_vowels:
             for item in props.get("items", []) or []:
                 if not isinstance(item, dict) or not isinstance(item.get("word"), str):
@@ -1091,8 +1120,7 @@ def check_a1_lesson_html(
 
     # --- Check 3: New letters without handwriting or without italics ---
     comp_names = {name for _, name, _ in components}
-    teaches_new_letters = bool(shown_letters_all) or "HandwritingGuide" in comp_names or "Handwriting" in comp_names
-    if teaches_new_letters:
+    if teaches_letters:
         if "HandwritingGuide" not in comp_names or "Handwriting" not in comp_names:
             faults.append(
                 f"{label}: lesson introduces new letters but lacks a HandwritingGuide and Handwriting practice"
@@ -1774,7 +1802,8 @@ def _render_brief(page: str, task_id: str, input_names: list[str]) -> str:
         "explanation, example, dialogue, exercise and picture. Also say where a heading or an English "
         "explanation could be taken for a grammar term or could mislead a beginner. Do not judge recordings "
         "(sound is checked separately). If you think the plan itself is wrong, put that under a separate "
-        "heading `About the plan`. Separate MUST (wrong or misleading) from COULD (taste). Change nothing; "
+        "heading `About the plan`. Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
+        "each MUST names the rule, the dictionary or the wrong conclusion of the learner. Change nothing; "
         "you only read.\n"
     )
 
@@ -1809,7 +1838,8 @@ def _render_part_brief(
         "Use page.txt and plan.md to check how this part fits the rest of the page and course. "
         "Do not judge recordings (sound is checked separately). "
         "If you think the plan itself is wrong, put that under a separate heading `About the plan`. "
-        "Separate MUST (wrong or misleading) from COULD (taste). Change nothing; you only read.\n"
+        "Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
+        "each MUST names the rule, the dictionary or the wrong conclusion of the learner. Change nothing; you only read.\n"
     )
 
 

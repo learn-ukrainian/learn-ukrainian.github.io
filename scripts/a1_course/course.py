@@ -122,8 +122,11 @@ def teacher_questions(row: dict, lessons: list[dict]) -> str:
     topics = teaching(row)
     questions = [
         f"## What this lesson teaches — {row['teaches']}",
-        "Can a beginner solve each task with the words and forms taught so far and see why only one answer works? "
-        "Which words or forms arrive too early? Does the language of explanations and directions suit the unit?",
+        "Answer each of these questions in your reading.",
+        "Which word on the page is not in the lists of words taught up to this lesson? Names and other forms of a "
+        "listed word are not new. In which exercise could a second answer also be right? Both are always a MUST.",
+        "Can a beginner solve each task with the forms taught so far? Which form arrives too early? "
+        "Does the language of explanations and directions suit the unit?",
     ]
     if point := topics.get("grammar"):
         questions.append(

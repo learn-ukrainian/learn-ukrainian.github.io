@@ -106,7 +106,7 @@ instructions switch to Ukrainian from unit 7. The teacher judges the explanation
 A `closed set` entry names the members by their `word` in `words.tsv`. A `TypeWords` dictation
 can cover both listening and writing. The check uses the dictionary readings of inflected answers.
 Run the course checker and the teacher’s automatic checks before the reading. The teacher receives the questions for the selected kinds,
-the unit sequence and the earlier grammar points.
+the unit sequence, and the grammar and words taught earlier.
 
 ## How a lesson is made
 
@@ -121,7 +121,7 @@ its record stops the next one, and a step can only be removed with a link to the
 | 4. Edit the English and tone, propose any Ukrainian changes and record the edits in the lesson's `edit-notes.md` | Astra |
 | 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
 | 6. Try Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice. Check the sound. A model given only a transcript cannot count as a listener. | sound worker |
-| 7. Read the finished page as a teacher in parts and as a whole, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
+| 7. Read the finished page as a teacher, section by section, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
 | 8. Check the Ukrainian against the dictionaries | Sol |
 | 9. Repair each confirmed problem from both readings or record evidence for declining it in `plans/teacher-reads/` | page worker |
 | 10. Check each repair again until the problem is resolved | the reader who raised the point |
@@ -130,8 +130,8 @@ its record stops the next one, and a step can only be removed with a link to the
 | 13. Freeze and publish the lesson after the review of record and any required owner approval | publisher |
 | 14. Check the public page and record the result with `record-live` | Gemini Neon |
 
-For step 7, `scripts/review/teacher_read.py prepare --parts` includes every exercise item, tiled phone pictures,
-the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
+For step 7, `scripts/review/teacher_read.py prepare --parts` writes one order for each group of
+sections. Each order includes every exercise item, tiled phone pictures, the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
 be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
 in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
 
