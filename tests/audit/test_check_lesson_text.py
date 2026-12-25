@@ -263,6 +263,8 @@ def test_forbidden_sources_are_detected(text: str, path: Path, level: str, probl
         ('"html": "<p>Переклад за рукописом. Перша публікація життєпису в журналі «Киевская старина», 1886.</p>",', ENTRY),
         ('"credit": "Фреска · Константинъ, 2024 · CC BY-SA 4.0",', ENTRY),
         ('"text": "Розшук вів начальник Таємної канцелярії генерал-майор Андрій Ушаков.",', ENTRY),
+        ('"text": "Генерал Ушаков наголосив, що справу закрито.",', ENTRY),
+        ('"text": "Ушаков прибув із тлумачем до Києва.",', ENTRY),
         ("Він наловив риб у ставку.", DRAFT),
     ],
 )
@@ -302,6 +304,35 @@ def test_proper_name_spelling_variants_flagged_and_cases_ignored(tmp_path: Path)
     findings = check.scan_text("Після цього полковник Галаган вирушив далі.\n", DRAFT, published_names=index)
     assert any(f.level == "warning" and "Ґалаґан" in f.problem for f in findings), findings
     assert all(f.level != "error" for f in findings)
+
+
+def test_yaml_multiline_scalars_report_exact_source_lines_for_changed_lines() -> None:
+    """Fails when block (|, >), plain, or quoted multi-line YAML scalars misreport line numbers to changed-line filtering."""
+    act_yaml = Path("/repo/curriculum/l2-uk-en/b1/demo/activities.yaml")
+    yml = (
+        "items:\n"  # L1
+        "  - type: cloze\n"  # L2
+        "    text: >-\n"  # L3 (indicator)
+        "      Перший чистий рядок.\n"  # L4
+        '      У реченні "Якщо ти прийдеш" є помилка.\n'  # L5
+        "    literal: |\n"  # L6 (indicator)
+        "      Чистий рядок.\n"  # L7
+        "      Тут є м'ясо з помилкою.\n"  # L8
+        "    plain:\n"  # L9
+        "      Чистий початок\n"  # L10
+        '      і "помилкові" лапки.\n'  # L11
+        '    dquoted: "Чистий рядок\n'  # L12
+        '      і \\"помилкові\\" лапки."\n'  # L13
+        "    squoted: 'Чистий рядок\n"  # L14
+        "      і м''ясо з помилкою.'\n"  # L15
+    )
+    # Changing the error line catches it on that exact line.
+    for error_line in (5, 8, 11, 13, 15):
+        found = check.scan_text(yml, act_yaml, lines={error_line})
+        assert [f.line for f in found] == [error_line], (error_line, found)
+        assert all(f.level == "error" for f in found), found
+    # Changing indicator lines or clean neighbouring lines must stay quiet (never blame untouched errors).
+    assert check.scan_text(yml, act_yaml, lines={3, 4, 6, 7, 9, 10, 12, 14}) == []
 
 
 def test_known_findings_ratchet_refuses_new_entries_and_allows_shrinking(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

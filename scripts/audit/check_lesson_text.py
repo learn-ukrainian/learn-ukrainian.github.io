@@ -125,7 +125,11 @@ RU_LEXICOGRAPHER_SURNAME_RE = re.compile(
     r"(?<![А-Яа-яЄєІіЇїҐґ])(?:Ожегов[а-яєіїґ]*|Ушаков[а-яєіїґ]*|Фасмер[а-яєіїґ]*)(?![А-Яа-яЄєІіЇїҐґ])",
     re.I,
 )
-DICT_CONTEXT_RE = re.compile(r"словник|словарь|тлумач|наголос", re.I)
+DICT_CONTEXT_RE = re.compile(
+    r"(?<![А-Яа-яЄєІіЇїҐґ])(?:словник|словарь|тлумачн|тлумаченн)"
+    r"|(?<![А-Яа-яЄєІіЇїҐґ])наголос(?:у|ові|ом|і|е|и|ів|ам|ами|ах)?(?![А-Яа-яЄєІіЇїҐґ])",
+    re.I,
+)
 # Uppercase abbreviations are matched case-sensitively so common words like «риб» never match «РИБ».
 RU_BOOK_BAN_ABBR_RE = re.compile(
     r"(?<![А-Яа-яЄєІіЇїҐґ])(?:АЮЗР|АЗР|ПСРЛ|ПЛДР|ПСЗРІ|СИРИО|РИБ|ЗОЮР|Записки\s+ЮЗОРГО)(?![А-Яа-яЄєІіЇїҐґ])"
@@ -325,11 +329,46 @@ def _extract_prose_segments(lines_list: list[str], path: Path) -> dict[int, list
                     for item in node.value:
                         _walk_yaml(item, key)
                 elif isinstance(node, yaml.ScalarNode) and node.tag == "tag:yaml.org,2002:str" and node.value:
-                    base_line = node.start_mark.line + 1
-                    for offset, sub in enumerate(node.value.split("\n")):
-                        sub = sub.rstrip("\r")
-                        if sub:
-                            result.setdefault(base_line + offset, []).append((key, sub))
+                    start_line = node.start_mark.line
+                    end_line = node.end_mark.line
+                    end_col = node.end_mark.column
+                    is_block = node.style in ("|", ">")
+                    if not is_block and start_line == end_line:
+                        for sub in node.value.split("\n"):
+                            sub = sub.rstrip("\r")
+                            if sub:
+                                result.setdefault(start_line + 1, []).append((key, sub))
+                    else:
+                        first_idx = start_line + 1 if is_block else start_line
+                        last_idx = end_line - 1 if end_col == 0 else end_line
+                        for idx in range(max(0, first_idx), min(len(lines_list), last_idx + 1)):
+                            seg = lines_list[idx]
+                            if not is_block:
+                                if idx == start_line:
+                                    seg = seg[node.start_mark.column :]
+                                if idx == last_idx and end_col > 0:
+                                    cut = end_col - (node.start_mark.column if idx == start_line else 0)
+                                    seg = seg[:cut]
+                                if node.style == '"':
+                                    if idx == start_line and seg.startswith('"'):
+                                        seg = seg[1:]
+                                    if idx == last_idx and seg.endswith('"'):
+                                        seg = seg[:-1]
+                                    if seg.endswith("\\") and not seg.endswith("\\\\"):
+                                        seg = seg[:-1]
+                                    seg = ESCAPE.sub(
+                                        lambda m: chr(int(m[1], 16)) if m[1] else " " if m[2] in "nrt" else m[2],
+                                        seg,
+                                    )
+                                elif node.style == "'":
+                                    if idx == start_line and seg.startswith("'"):
+                                        seg = seg[1:]
+                                    if idx == last_idx and seg.endswith("'"):
+                                        seg = seg[:-1]
+                                    seg = seg.replace("''", "'")
+                            seg = seg.strip()
+                            if seg:
+                                result.setdefault(idx + 1, []).append((key, seg))
             _walk_yaml(root_node)
             return result
         for n, line in enumerate(lines_list, start=1):
