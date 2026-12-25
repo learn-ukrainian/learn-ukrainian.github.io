@@ -21,7 +21,17 @@ FEEDBACK = {"optionWhy", "why", "explanation"}
 IN_ENGLISH = {
     **dict.fromkeys(("Quiz", "FillIn", "GroupSort"), ("englishOnly", True)),
     **dict.fromkeys(
-        ("ImageToLetter", "WatchAndRepeat", "CountSyllables", "Anagram", "Order", "DialogueBox"), ("isUkrainian", False)
+        (
+            "ImageToLetter",
+            "WatchAndRepeat",
+            "CountSyllables",
+            "Anagram",
+            "Order",
+            "DialogueBox",
+            "TrueFalseQuestion",
+            "UnjumbleQuestion",
+        ),
+        ("isUkrainian", False),
     ),
 }
 GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice are written
@@ -211,6 +221,36 @@ def _watch(props: Props, _: dict[str, str]) -> Iterator[str]:
             yield f"“{item.get('letter')}”: no video"
 
 
+def _true_false(props: Props, _: dict[str, str]) -> Iterator[str]:
+    """“Це (не) …” beside a picture. The recording names what the picture shows."""
+    name, picture = f"“{props['statement']}”", props.get("image") or {}
+    if not (picture.get("src") and picture.get("alt")):
+        yield f"{name}: no picture, or no words for a learner who does not see it"
+    if not str(props.get("explanation") or "").strip():
+        yield f"{name}: no feedback"
+    yield from _silent(name, props.get("sound"))
+    says = _bare(props["statement"]).split()
+    true = (_heard(props) in says) != ("не" in says)
+    if true != props["isTrue"]:
+        yield f"{name}: the picture shows “{_heard(props)}”, so the key must be {true}"
+
+
+def _unjumble(props: Props, _: dict[str, str]) -> Iterator[str]:
+    name, answer = f"“{props['answer']}”", _bare(props["answer"]).split()
+    tiles = [_bare(tile) for tile in re.split(r"[/|,]\s*", props["words"])]  # the marks that Unjumble.tsx reads
+    if sorted(tiles) != sorted(answer):
+        yield f"{name}: the tiles {' / '.join(tiles)} do not make the sentence"
+    if tiles == answer:
+        yield f"{name}: the tiles already stand in the right order"
+    if not str(props.get("hint") or "").strip():
+        yield f"{name}: the learner does not see the English"
+    if not str(props.get("explanation") or "").strip():
+        yield f"{name}: no feedback"
+    yield from _silent(name, props.get("sound"))
+    if _heard(props) != " ".join(answer):
+        yield f"{name}: the recording says “{_heard(props)}”"
+
+
 def _handwriting(props: Props, _: dict[str, str]) -> Iterator[str]:
     if props.get("copy") and props["copy"] not in props["lines"]:
         yield f"“{props['copy']}” is to be copied without help, but it was not traced before"
@@ -231,6 +271,8 @@ RULES: dict[str, Callable[[Props, dict[str, str]], Iterator[str]]] = {
     "DialogueBox": _dialogue,
     "WatchAndRepeat": _watch,
     "Handwriting": _handwriting,
+    "TrueFalseQuestion": _true_false,
+    "UnjumbleQuestion": _unjumble,
 }
 
 

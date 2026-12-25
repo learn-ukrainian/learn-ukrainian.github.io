@@ -109,15 +109,17 @@ export default function HandwritingGuide({ letters, words }: HandwritingGuidePro
         const drawing = LETTER_DRAWINGS[guide.capital];
         const wide = (text: string) => layoutHandwriting(text).width;
         const below = BELOW.test(guide.small);
-        const letters = { width: Math.max(wide(guide.capital), wide(guide.small)) + 16, bottom: below ? 100 : 80 };
-        const pairs = { width: Math.max(wide(guide.small + guide.next), drawing.mistake[0] + MISTAKE_GAP + wide(guide.small)), bottom: below ? 94 : 72 };
+        const [first, second] = guide.before ? [guide.before, guide.small] : [guide.small, guide.next ?? ''];
+        const pair = first + second;
+        const letters = { width: Math.max(guide.capitalText ? wide(guide.capital) : 0, wide(guide.small)) + 16, bottom: below ? 100 : 80 };
+        const pairs = { width: Math.max(wide(pair), drawing.mistake[0] + MISTAKE_GAP + wide(guide.small)), bottom: BELOW.test(pair) ? 94 : 72 };
         return (
           <section key={guide.capital} className={styles.card} aria-label={`${guide.capital} ${guide.small}`}>
             <p className={styles.print}><b lang="uk">{guide.capital} {guide.small}</b> <span>in print</span></p>
             <div className={styles.figures}>
-              <div><Written text={guide.capital} frame={letters} name={`capital ${guide.capital} in handwriting`} arrows={drawing.capital} /><p>{guide.capitalText}</p></div>
+              {guide.capitalText && <div><Written text={guide.capital} frame={letters} name={`capital ${guide.capital} in handwriting`} arrows={drawing.capital} /><p>{guide.capitalText}</p></div>}
               <div><Written text={guide.small} frame={letters} name={`small ${guide.small} in handwriting`} arrows={drawing.small} /><p>{guide.smallText}</p></div>
-              <div><Written text={guide.small + guide.next} frame={pairs} name={`${guide.small} joined to ${guide.next}`} join /><p><b>Join.</b> {guide.joinText}</p></div>
+              <div><Written text={pair} frame={pairs} name={`${first} joined to ${second}`} join /><p><b>Join.</b> {guide.joinText}</p></div>
               <div><Mistake guide={guide} frame={pairs} /><p><b>A usual mistake.</b> {guide.mistakeText}</p></div>
             </div>
           </section>

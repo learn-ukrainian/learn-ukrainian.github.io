@@ -53,6 +53,10 @@ PARTS: dict[str, dict] = {
     "DialogueBox": {"isUkrainian": False, "exchanges": [{"text": "До́брий день!", "translationEn": "Hello!", "audioUrl": SOUND}]},
     "WatchAndRepeat": {"isUkrainian": False, "items": [{"video": "https://www.youtube.com/watch?v=hvB3VpcR3ZE", "letter": "А"}]},
     "Handwriting": {"guided": True, "lines": ["К к", "мама", "так"], "copy": "так"},
+    "TrueFalseQuestion": {"isUkrainian": False, "statement": "Я кіт.", "isTrue": True, "explanation": "It is a cat.", "sound": said("кіт"),
+                          "image": {"src": "data:image/svg+xml,x", "alt": "An animal with whiskers"}},
+    "UnjumbleQuestion": {"isUkrainian": False, "words": "кіт. / Я", "answer": "Я кіт.", "hint": "I am a cat.",
+                         "explanation": "The animal comes last.", "sound": said("Я кіт.")},
 }  # fmt: skip
 TAUGHT_LETTERS = {
     "letters": [{"capital": "К", "small": "к", "next": "а", "joinText": "It runs up to а."}],
@@ -98,7 +102,7 @@ TABLE = [
     for word in TAUGHT.split()
 ]
 TABLE += [{**TABLE[0], "lesson": 0, "word": plain(word), "lemma": plain(word), "stressed": word}
-          for word in ("ба́чу", "дім", "сір", "Ки́їв", "молоко́", "алфа́ві́т", "вай-фай", "за́мок", "замо́к")]  # fmt: skip
+          for word in ("ба́чу", "дім", "не", "сір", "Ки́їв", "молоко́", "алфа́ві́т", "вай-фай", "за́мок", "замо́к")]  # fmt: skip
 
 
 BOTH = {"алфавіт": ["алфа́ві́т"]}  # so ULIF writes that either stress is right
@@ -181,10 +185,10 @@ PAGE_FAULTS = [
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "sound": ""}]})}, "letter card К: has no sound"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [CARD, CARD]})}, "has the video of another letter"),
     ({"letters": ALL_LETTERS + island("LetterGrid", {"letters": [{**CARD, "lower": "л"}]})}, "are not one letter"),
-    ({"after": "<h3>Exercise 15. Empty</h3><p>Choose.</p>"}, "Exercise 15. Empty: a heading without an exercise"),
-    ({"after": f"<h3>Exercise 20. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 15"),
-    ({"after": f"<h3>Exercise 15. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
-    ({"after": f"<h3>Exercise 15. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
+    ({"after": "<h3>Exercise 17. Empty</h3><p>Choose.</p>"}, "Exercise 17. Empty: a heading without an exercise"),
+    ({"after": f"<h3>Exercise 25. Late</h3>{island('StressWords', PARTS['StressWords'])}"}, "must be numbered 1 to 17"),
+    ({"after": f"<h3>Exercise 17. Mute</h3>{island('StressWords', PARTS['StressWords'])}"}, "is not told what to do"),
+    ({"after": f"<h3>Exercise 17. New</h3>{island('Crossword', {})}"}, "the exercise type Crossword has no rule yet"),
     ({"after": f"<h2>More</h2>{island('Quiz', PARTS['Quiz'])}"}, "stands outside an exercise"),
     ({"text": "<p>That greeting has two beats.</p>"}, "calls a syllable a beat, “two beats”"),
     ({"text": "<p>Each beat in a word has a vowel.</p>"}, "calls a syllable a beat"),
@@ -254,9 +258,24 @@ KEY_FAULTS = [
     ("DialogueBox", "exchanges.0.translationEn", "Sorry, I cannot help with that.", "AI refusal text"),
     ("WatchAndRepeat", "items.0.video", "https://example.org/", "no video"),
     ("Handwriting", "copy", "тато", "was not traced before"),
+    ("TrueFalseQuestion", "isTrue", False, "the key must be True"),
+    ("TrueFalseQuestion", "statement", "Я не кіт.", "the key must be False"),
+    ("TrueFalseQuestion", "sound", said("сир"), "the picture shows “сир”, so the key must be False"),
+    ("TrueFalseQuestion", "image", None, "no picture"),
+    ("TrueFalseQuestion", "image.alt", "", "no words for a learner who does not see it"),
+    ("TrueFalseQuestion", "explanation", "", "no feedback"),
+    ("TrueFalseQuestion", "isUkrainian", None, "can turn Ukrainian"),
+    ("UnjumbleQuestion", "words", "кит. / Я", "do not make the sentence"),
+    ("UnjumbleQuestion", "words", "кіт, / Я", "do not make the sentence"),
+    ("UnjumbleQuestion", "words", "Я / кіт.", "already stand in the right order"),
+    ("UnjumbleQuestion", "hint", "", "does not see the English"),
+    ("UnjumbleQuestion", "explanation", "", "no feedback"),
+    ("UnjumbleQuestion", "sound", said("кіт"), "the recording says “кіт”"),
+    ("UnjumbleQuestion", "isUkrainian", None, "can turn Ukrainian"),
     *((name, place, "", "no recording") for name, place in [
         ("FillIn", "items.0.sound.url"), ("CountSyllables", "items.0.sound.url"), ("StressWords", "sounds.0.url"),
-        ("Anagram", "items.0.sound.url"), ("TypeWords", "items.0.sound.url")]),
+        ("Anagram", "items.0.sound.url"), ("TypeWords", "items.0.sound.url"),
+        ("TrueFalseQuestion", "sound.url"), ("UnjumbleQuestion", "sound.url")]),
 ]  # fmt: skip
 
 
@@ -303,6 +322,8 @@ def test_a_lesson_is_found_by_itself(
         ("MatchUpAloud", {"pairs": [{**pair, "right": "a short word"} for pair in PARTS["MatchUpAloud"]["pairs"]]}),
         ("Anagram", {"items": [{"scrambled": "и ї в К", "answer": "Ки́їв", "sound": said("Ки́їв")}]}),
         ("WatchAndRepeat", {"items": [{"video": "https://youtu.be/hvB3VpcR3ZE?t=3", "letter": "А"}]}),
+        ("TrueFalseQuestion", {"statement": "Я не кіт.", "isTrue": False}),
+        ("TrueFalseQuestion", {"statement": "Я не кит.", "isTrue": True}),
     ],
 )  # fmt: skip
 def test_what_an_exercise_accepts_passes(
