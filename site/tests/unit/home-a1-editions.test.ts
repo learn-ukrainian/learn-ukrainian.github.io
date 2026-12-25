@@ -46,12 +46,13 @@ describe('public A1 edition entry points', () => {
     home = parse(await container.renderToString(Home as any));
   });
 
-  test('home actions start the usable course and label the preparation edition', () => {
+  test('home actions start the new A1 course and keep the previous edition one click away', () => {
     const actions = home.querySelector('.home-actions')!;
     requireBothEditions(actions);
-    expect(actions.querySelector('.home-primary')?.getAttribute('href')).toBe('/a1-v1/');
-    expect(actions.querySelector('a[href="/a1/"]')?.textContent).toContain('in preparation');
+    expect(actions.querySelector('.home-primary')?.getAttribute('href')).toBe('/a1/');
+    expect(actions.querySelector('a[href="/a1-v1/"]')?.textContent).toContain('Open previous A1');
     expect(home.querySelector('.home-intro')?.textContent).not.toMatch(/archive|архів/);
+    expect(home.textContent).not.toContain('in preparation');
   });
 
   test('Available Now has adjacent, distinctly labelled edition cards in both locales', () => {
@@ -59,27 +60,27 @@ describe('public A1 edition entry points', () => {
     requireBothEditions(cards);
     const current = cards.querySelector('a[href="/a1/"]')!;
     const previous = cards.querySelector('a[href="/a1-v1/"]')!;
-    expect(cards.firstElementChild).toBe(previous);
-    expect(previous.nextElementSibling).toBe(current);
+    expect(cards.firstElementChild).toBe(current);
+    expect(current.nextElementSibling).toBe(previous);
     for (const locale of ['en', 'uk'] as const) {
       expect(current.querySelector(`h3 [data-loc="${locale}"]`)?.textContent)
-        .toBe(CHROME_STRINGS[locale]['home.track.a1Preparing']);
+        .toBe(CHROME_STRINGS[locale]['home.track.a1New']);
       expect(previous.querySelector(`h3 [data-loc="${locale}"]`)?.textContent)
-        .toBe(CHROME_STRINGS[locale]['home.track.a1Available']);
+        .toBe(CHROME_STRINGS[locale]['home.track.a1Previous']);
     }
+    expect(current.textContent).toContain('Lesson 1');
     expect(previous.textContent).toContain('55');
-    expect(current.textContent).toContain('in preparation');
   });
 
-  test('course ladder links both editions and shows the complete previous course', () => {
+  test('course ladder links both editions with live lesson count for new A1 and complete previous course', () => {
     const ladder = home.querySelector('.track-column')!;
     requireBothEditions(ladder);
+    expect(ladder.querySelector('a')?.getAttribute('href')).toBe('/a1/');
+    expect(ladder.querySelector('a[href="/a1/"]')?.textContent).toContain('1 of 114 lessons open');
     expect(ladder.querySelector('a[href="/a1-v1/"]')?.textContent).toContain('55');
-    expect(ladder.querySelector('a')?.getAttribute('href')).toBe('/a1-v1/');
-    expect(ladder.querySelector('a[href="/a1/"]')?.textContent).toContain('in preparation');
   });
 
-  test('course map shows manifest-derived module counts on core rows and seminar availability without counts', () => {
+  test('course map shows live open-lesson count for A1, manifest-derived module counts on other core rows, and seminar availability without counts', () => {
     // The manifest, not the generated JSON, is the oracle for core ladder counts: a stale stats file must fail here.
     const manifest = yaml.load(
       readFileSync(new URL('../../../curriculum/l2-uk-en/curriculum.yaml', import.meta.url), 'utf8'),
@@ -90,7 +91,11 @@ describe('public A1 edition entry points', () => {
     for (const row of coreRows) {
       const id = row.getAttribute('href')!.replaceAll('/', '');
       const meta = row.querySelector('.track-meta')!.textContent!.trim();
-      expect(meta, id).toMatch(new RegExp(`^${manifest.levels[id].modules!.length}\\s`));
+      if (id === 'a1') {
+        expect(meta, id).toContain('1 of 114 lessons open');
+      } else {
+        expect(meta, id).toMatch(new RegExp(`^${manifest.levels[id].modules!.length}\\s`));
+      }
     }
     const seminarRows = new Map(
       [...columns[1].querySelectorAll('a.track-link')].map((row) => [
@@ -135,13 +140,13 @@ describe('public A1 edition entry points', () => {
       expect(nav.querySelectorAll('a[aria-current="page"]')).toHaveLength(1);
       expect(nav.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe(currentPath);
       for (const locale of ['en', 'uk'] as const) {
-        expect(nav.querySelector(`a[href="/a1-v1/"] [data-loc="${locale}"]`)?.textContent)
-          .toBe(CHROME_STRINGS[locale]['nav.a1']);
         expect(nav.querySelector(`a[href="/a1/"] [data-loc="${locale}"]`)?.textContent)
-          .toBe(CHROME_STRINGS[locale]['home.track.a1Preparing']);
+          .toBe(CHROME_STRINGS[locale]['nav.a1']);
+        expect(nav.querySelector(`a[href="/a1-v1/"] [data-loc="${locale}"]`)?.textContent)
+          .toBe(CHROME_STRINGS[locale]['nav.a1Previous']);
       }
     }
-    expect(page.querySelector('footer a[href="/a1-v1/"]')).not.toBeNull();
+    expect(page.querySelector('footer a[href="/a1/"]')).not.toBeNull();
   });
 
   test('English and Ukrainian cover the same chrome keys', () => {
@@ -159,32 +164,23 @@ describe('public A1 edition entry points', () => {
     expect(deriveA1PrimaryHref([{ ...opening, lesson_numbers: [], built_lessons: [1, 2] }])).toBe('/a1-v1/');
     expect(deriveA1PrimaryHref([later])).toBe('/a1-v1/');
     expect(deriveA1PrimaryHref([later, { ...opening, built_lessons: [2, 1] }])).toBe('/a1/');
-    expect(levelEntryHref('A1')).toBe('/a1-v1/');
+    expect(levelEntryHref('A1')).toBe('/a1/');
     expect(levelEntryHref('B2')).toBe('/b2/');
   });
 
-  test('publishing the opening module automatically promotes home, map, header, footer and picker together', async () => {
-    vi.resetModules();
-    vi.doMock('../../src/data/arc-a1.json', () => ({ default: openingPublished }));
-    try {
-      const { default: PromotedHome } = await import('../../src/pages/index.astro');
-      const { levelEntryHref: promotedLevelHref } = await import('../../src/lib/a1-entry');
-      const container = await AstroContainer.create();
-      const promoted = parse(await container.renderToString(PromotedHome));
-      expect(promoted.querySelector('.home-primary')?.getAttribute('href')).toBe('/a1/');
-      expect(promoted.querySelector('.home-actions a[href="/a1-v1/"]')?.textContent).toContain('Open previous A1');
-      expect(promoted.querySelector('.lu-card-grid a')?.getAttribute('href')).toBe('/a1/');
-      expect(promoted.querySelector('.lu-card-grid a')?.textContent).toContain('opening module is available');
-      expect(promoted.querySelector('.track-column a')?.getAttribute('href')).toBe('/a1/');
-      expect(promoted.querySelector('.track-column a')?.textContent).not.toContain('planned');
-      expect(promoted.querySelector('header nav a[href="/a1/"] [data-loc="en"]')?.textContent).toBe('A1');
-      expect(promoted.querySelector('footer a[href="/a1/"]')).not.toBeNull();
-      expect(promoted.querySelector('header nav a[href="/a1-v1/"] [data-loc="en"]')?.textContent).toBe('A1 previous');
-      expect(promotedLevelHref('A1')).toBe('/a1/');
-      expect(promoted.textContent).not.toContain('in preparation');
-    } finally {
-      vi.doUnmock('../../src/data/arc-a1.json');
-      vi.resetModules();
-    }
+  test('promoted home, map, header, footer and picker all point A1 to /a1/ and keep /a1-v1/ reachable', async () => {
+    const container = await AstroContainer.create();
+    const promoted = parse(await container.renderToString(Home as any));
+    expect(promoted.querySelector('.home-primary')?.getAttribute('href')).toBe('/a1/');
+    expect(promoted.querySelector('.home-actions a[href="/a1-v1/"]')?.textContent).toContain('Open previous A1');
+    expect(promoted.querySelector('.lu-card-grid a')?.getAttribute('href')).toBe('/a1/');
+    expect(promoted.querySelector('.lu-card-grid a')?.textContent).toContain('Lesson 1');
+    expect(promoted.querySelector('.track-column a')?.getAttribute('href')).toBe('/a1/');
+    expect(promoted.querySelector('.track-column a')?.textContent).not.toContain('planned');
+    expect(promoted.querySelector('header nav a[href="/a1/"] [data-loc="en"]')?.textContent).toBe('A1');
+    expect(promoted.querySelector('footer a[href="/a1/"]')).not.toBeNull();
+    expect(promoted.querySelector('header nav a[href="/a1-v1/"] [data-loc="en"]')?.textContent).toBe('A1 previous');
+    expect(levelEntryHref('A1')).toBe('/a1/');
+    expect(promoted.textContent).not.toContain('in preparation');
   });
 });

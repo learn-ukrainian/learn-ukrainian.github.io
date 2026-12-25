@@ -1,7 +1,8 @@
 # The new entrance of the A1 course
 
 Chosen on 2026-12-24: design 1, the way. It stays close to the entrances of the lives and of history. The page is
-hidden at `/preview/a1-entrance-way/` and goes public together with lesson 1. The page `/a1/` stays as it is until then.
+public at `/a1/` together with lesson 1 at `/a1/lesson-01/`. The earlier 55-module A1 course stays open at `/a1-v1/`,
+and `/preview/a1-entrance-way/` and `/preview/a1-lesson-01/` redirect to the public addresses.
 
 From top to bottom: the first lesson, how a lesson goes, what one can do after the course, a line of the units, then
 the units. A unit with an open lesson shows its drawing and its lessons. A unit to come is one row with a small
@@ -80,11 +81,10 @@ Read on 2026-12-24. The pages of Deutsche Welle (Nicos Weg) and NHK (Easy Japane
 
 None of these pages says anything to a learner who comes back without an account.
 
-## When it goes public, with lesson 1
+## Public addresses (live since 2026-12-25)
 
-1. Move the page to `/a1/` and take off `noindex`.
-2. Give the lessons their public address in `lessonHref` (`course.ts`).
-3. Let the lesson page call `rememberLesson(lesson.number)` from `last-lesson.ts`. Until then only a click on this page
-   is remembered, not a step from one lesson to the next.
-4. In the shared menu and footer, "A1" and "Course map" still lead to the earlier course.
-5. Add the page to the browser tests in `site/e2e`.
+1. Entrance: `/a1/` (`site/src/pages/a1/index.astro`), indexed and in the sitemap, with a link to `/a1-v1/`.
+2. Lessons: `/a1/lesson-NN/` (`site/src/pages/a1/lesson-[number].astro` and `lessonHref` in `course.ts`).
+3. `LessonPage.astro` calls `rememberLesson(lesson.number)` from `last-lesson.ts` on load.
+4. Shared navigation, homepage, and footer link "A1" and "Course map" to `/a1/` (`a1-entry.ts`, `route-scope.ts`).
+5. Browser checks in `site/e2e/a1-lessons.spec.ts` cover `/a1/` and every open `/a1/lesson-NN/`.

@@ -68,8 +68,8 @@ test('a lesson opens by its file alone (defect class: open_lesson_without_page_o
     .flatMap((unit) => unit.lessons)
     .filter((lesson) => lesson.href);
   expect(open.map((lesson) => lesson.href)).toEqual([
-    '/preview/a1-lesson-02/',
-    '/preview/a1-lesson-10/',
+    '/a1/lesson-02/',
+    '/a1/lesson-10/',
   ]);
 });
 
@@ -124,21 +124,32 @@ test('every unit has its own drawing, and the page names the object behind it (d
     expect(credits.filter((line) => line?.startsWith(`Unit ${number}:`))).not.toEqual([]);
 });
 
-test('links lead only to open lessons, and the page stays hidden (defect class: dead_link_or_public_preview)', async () => {
-  const document = await show(1, 2);
+test('links lead only to open lessons, public /a1/ is indexable, and /a1-v1/ stays reachable (defect class: dead_link_or_hidden_public_entrance)', async () => {
+  const container = await AstroContainer.create();
+  const publicHtml = await container.renderToString(Page, {
+    props: { units: course(1, 2) },
+    request: new Request('https://example.org/a1/'),
+  });
+  window.document.write(publicHtml);
+  const document = window.document as unknown as Document;
   const links = [
-    ...document.querySelectorAll<HTMLAnchorElement>('main a[href^="/preview/a1-lesson-"]'),
+    ...document.querySelectorAll<HTMLAnchorElement>('main a[href^="/a1/lesson-"]'),
   ];
   expect(new Set(links.map((link) => link.getAttribute('href')))).toEqual(
-    new Set(['/preview/a1-lesson-01/', '/preview/a1-lesson-02/']),
+    new Set(['/a1/lesson-01/', '/a1/lesson-02/']),
   );
   expect(document.querySelectorAll('.lessons li')).toHaveLength(
     course().flatMap((unit) => unit.lessons).length,
   );
-  expect(document.querySelector('meta[name=robots]')?.getAttribute('content')).toBe(
-    'noindex, nofollow',
-  );
+  expect(document.querySelector('meta[name=robots]')).toBeNull();
+  expect(document.querySelector('main a[href="/a1-v1/"]')).not.toBeNull();
   expect(document.documentElement.lang).toBe('en');
+
+  const previewHtml = await container.renderToString(Page, {
+    props: { units: course(1) },
+    request: new Request('https://example.org/preview/a1-entrance-way/'),
+  });
+  expect(previewHtml).toContain('<meta name="robots" content="noindex, nofollow">');
 });
 
 test('before the first lesson exists there is no start link (defect class: start_leads_nowhere)', async () => {
@@ -153,7 +164,7 @@ test('a returning learner gets the last lesson and can forget it (defect class: 
   initReturn(document);
   const [start, ...more] = visible(document, 'a.start');
   expect(more).toEqual([]);
-  expect(start.getAttribute('href')).toContain('/preview/a1-lesson-02/');
+  expect(start.getAttribute('href')).toContain('/a1/lesson-02/');
   expect(words(start)).toContain('Lesson 2. This is…');
 
   visible(document, '[data-forget]')[0].click();

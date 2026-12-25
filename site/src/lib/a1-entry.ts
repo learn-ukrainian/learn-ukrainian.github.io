@@ -1,4 +1,3 @@
-import arc from '../data/arc-a1.json';
 import type { ArcPosition } from './arc';
 import type { ChromeKey } from './i18n/chrome';
 
@@ -24,7 +23,8 @@ type Edition = {
   statusKey: ChromeKey;
 };
 
-export const a1PrimaryHref = deriveA1PrimaryHref(arc.positions);
+/** The new A1 course opened at `/a1/` with Lesson 1; the earlier 55-module course stays at `/a1-v1/`. */
+export const a1PrimaryHref: '/a1/' | '/a1-v1/' = '/a1/';
 export const a1NewIsPrimary = a1PrimaryHref === '/a1/';
 const current = {
   id: 'a1', href: '/a1/',
