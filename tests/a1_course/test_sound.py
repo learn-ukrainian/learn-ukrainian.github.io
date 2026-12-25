@@ -148,6 +148,41 @@ def test_an_unknown_recording_is_caught(
     assert reason in faults(tmp_path, monkeypatch, **known)
 
 
+COURSE = "https://podorozhiua.com/1-0/1-3m/"
+COURSE_CREDIT = (
+    f'<p><a href="{COURSE}">PodorozhiUA</a> <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC</a></p>'
+)
+
+
+@pytest.mark.parametrize("change", [{"volume": 0.03}, {"wait": 0.7}])
+def test_a_recording_that_may_not_be_changed_is_taken_as_it_is(
+    change: dict[str, float], tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: the check asks for a louder or shorter copy of a file whose licence forbids any change."""
+    tone(folder / "sut.mp3")
+    tone(folder / "kava.mp3", **change)
+    more = '<button data-say="/audio/a1/lesson-01/sut.mp3">вода́</button>' + COURSE_CREDIT
+    assert faults(tmp_path, monkeypatch, more, COURSE) == ""
+    assert "kava.mp3: " in faults(tmp_path, monkeypatch, more)  # any other source must be repaired
+
+
+@pytest.mark.parametrize(
+    ("change", "more", "reason"),
+    [
+        ({"volume": 0.0}, COURSE_CREDIT, "is silent or empty"),
+        ({"end": 0.0}, COURSE_CREDIT, "is cut"),
+        ({}, "", "its source or licence is not named on the page"),
+        ({}, f'<p><a href="{COURSE}">PodorozhiUA</a></p>', "its source or licence is not named on the page"),
+    ],
+)
+def test_a_recording_that_may_not_be_changed_must_still_be_whole_and_credited(
+    change: dict[str, float], more: str, reason: str, tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: a silent, cut or uncredited file passes because its licence forbids changes."""
+    tone(folder / "kava.mp3", **change)
+    assert f"kava.mp3: {reason}" in faults(tmp_path, monkeypatch, more, COURSE)
+
+
 def test_a_copied_recording_is_caught(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Defect class: the file of one word was saved under the name of another."""
     (folder / "sut.mp3").write_bytes((folder / "voda.mp3").read_bytes())
