@@ -28,6 +28,7 @@ from scripts.a1_course.vowels import (
 BLANK = 0
 VOCABULARY = {"[PAD]": BLANK, "|": 1} | {letter: n for n, letter in enumerate("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'-", 2)}
 VOCABULARY |= {"[UNK]": len(VOCABULARY), "+": len(VOCABULARY) + 1}  # “+” stands before the stressed vowel
+STRESS_SIGNS = {{"'": "’"}.get(sign, sign): number for sign, number in VOCABULARY.items() if sign != "-"}
 HALIA, ANNA = vowels.VOICES["halia"], vowels.VOICES["anna"]
 
 
@@ -230,9 +231,14 @@ def test_a_vowel_that_cannot_be_measured_is_not_called_clear() -> None:
 )
 def test_a_wrong_stress_goes_to_a_person(said: str, text: str, heard: list[str]) -> None:
     """Defect class: a recording stresses another syllable and nobody hears of it, or a good one is doubted."""
-    signs = {sign: number for sign, number in VOCABULARY.items() if sign != "-"}
-    stress = hear_stress(answers(said), text, signs, BLANK)
+    stress = hear_stress(answers(said), text, STRESS_SIGNS, BLANK)
     assert judge(text, fact(letters(text), text, stress=stress), None) == ([], heard)
+
+
+def test_the_stress_model_has_its_own_apostrophe() -> None:
+    """Defect class: the apostrophe is left out, so its sound counts as a stress mark and a good «де́в'ять» is doubted."""
+    unclear = answers("д+ев'ять", {1: ("[PAD]", 0.7), 4: ("+", 0.4)})
+    assert hear_stress(unclear, "де́в'ять", STRESS_SIGNS, BLANK)[0][2] < 0
 
 
 def test_a_plain_list_names_the_recording_to_use(

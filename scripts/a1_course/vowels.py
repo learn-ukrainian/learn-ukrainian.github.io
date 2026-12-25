@@ -227,7 +227,8 @@ def hear_stress(answers: Any, text: str, vocabulary: dict[str, int], blank: int)
 
     def fit(places: set[int]) -> float:
         spelling = "".join("+" * (i in places) + ("|" if letter == " " else letter) for i, letter in enumerate(whole))
-        return _score(answers, [vocabulary[sign] for sign in spelling if sign in vocabulary], blank)
+        line = [vocabulary[sign] for sign in spelling.replace("'", "’") if sign in vocabulary]  # it knows no hyphen
+        return _score(answers, line, blank)
 
     for word in whole.split():
         vowels = {start + i for i, letter in enumerate(word) if letter in VOWELS}
