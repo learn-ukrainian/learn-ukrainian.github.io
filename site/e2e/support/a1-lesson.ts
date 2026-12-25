@@ -241,6 +241,18 @@ const LEARNER: Record<string, (task: Task) => Promise<void>> = {
       await task.button(/^(Next|Result)/);
     }
   },
+  async DivideWords(task) {
+    for (const { answer, explanation, sound } of task.data.items) {
+      const parts: string[] = answer.normalize('NFD').replaceAll('\u0301', '').normalize('NFC').split(/[-\s·]/);
+      const places = parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('').length);
+      for (const place of task.wrong ? places.slice(1) : places) await task.at.locator(`button[data-split-index="${place}"]`).click();
+      await task.button(/^Check/);
+      await task.says(task.at.getByText(task.wrong ? /^❌ Correct answer:/ : '✅ Correct!'), [task.wrong && answer]);
+      await task.says(task.at.getByText(explanation));
+      await task.heard(firstSound(sound));
+      await task.button(/^(Next|Result)/);
+    }
+  },
   async StressWords(task) {
     for (const [index, { url, text }] of task.data.sounds.entries()) {
       const stress = String(text.indexOf('\u0301') - 1);

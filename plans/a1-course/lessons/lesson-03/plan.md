@@ -1,6 +1,6 @@
 # A1 lesson 3: Who is this?
 
-The title is the one in `plans/a1-course/lessons.tsv`. The text is `lesson.md` beside this file; the page is a second job.
+The title is the one in `plans/a1-course/lessons.tsv`. The text is `lesson.md` beside this file; the page is built from `site/src/data/a1/lessons/lesson-03/`.
 Afterwards the learner reads and writes П, Р, И, В, Х and Д, counts the syllables of a word, asks who and where, says he, she, one, two and three, and understands a friendly question about a name.
 
 ## Situation
@@ -108,14 +108,15 @@ Anna Ohoiko’s free pages first, then Shtooka. Nothing from a paid page, no syn
 Кіт, теа́тр, метро́, дім and дим are in lesson 1 already, and so are most of the others: `site/public/audio/a1/lesson-01/`.
 One play sign can start several of them in a row: Хто це? (хто, це), Три, два, оди́н!, Мене́ зва́ти Ні́на, and the choices of exercise 13, question 5, and exercise 16, question 5. Those choices have a sound because Мене́ зва́ти has a letter the learner can’t read yet, and a sound on that choice alone would give the answer away. A play sign stands in `lesson.md` only where these recordings exist. The photo conversation has no recording as a whole: its lines are reading text, and the words in them can be heard in the text around it.
 
-## For the page job
+## The page
 
-- The strokes and guides of П, Р, И, В, Х and Д in `letterStrokes.ts` and `letterGuides.ts` come after the handwriting work of lesson 1 (PR #14267). The old shape of the capital Р there closes the round stroke and has to be drawn again.
-- DivideWords needs a kind in the lesson template and a rule in `scripts/a1_course/exercises.py`.
-- The row of зва́ти in `words.tsv` names only “Мене звати…”. It needs “Як тебе звати?” as well, or the checker reports the letter б of тебе́.
-- The words of the last list need the word table or their meaning on the page; the table of part 6 gives it.
+- The strokes and guides of П, Р, И, В, Х and Д are in `letterStrokes.ts` and `letterGuides.ts`. The capital Р is drawn again: its round stroke stays open. The alphabet cards of lesson 1 use the same shapes.
+- DivideWords is a kind of the lesson template, with a rule in `scripts/a1_course/exercises.py`.
+- The row of зва́ти in `words.tsv` names “Як тебе звати?” as well as “Мене звати…”.
+- The table of part 6 is the dictionary of the lesson: every word with its stress, meaning and recording.
+- Small differences from `lesson.md`: the groups of exercise 9 are “Він · he” and “Вона́ · she”; одна́, одне́ and дві are glossed as forms of “one” and “two”; the numbers stand in rows; дім, дим and кіт have pictures; the guide says “A usual mistake”, as in lesson 1.
 
 ## Open
 
 - No person has listened to the recordings for this lesson yet.
-- A teacher should look at the handwriting when it is drawn.
+- A teacher should look at the handwriting: it is drawn, but nobody has compared the finished letters with the copybook.

@@ -2,7 +2,7 @@ schema_version: "1.0"
 generator_version: "1.0.0"
 generated_from:
   components_dir: site/src/components/{*.tsx, *.astro}
-  components_sha256: f4e35a259d4988e4d97a2681cda7e6cb194412776bfba9429f858cfbcb78e470
+  components_sha256: 979c97975064d6128206e4062856b7c48058ce6c6db83673fa594e7714deaa7c
   config_tables_sha256: 630f93d171d2daa5a6b90fc452350fe1915a503db02207c72716ad38e570bad1
   lesson_contract_sha256: aa26f331d9277420224d39028ebaa1ebee39b7590a62d53764366a88afdf067b
 components:
@@ -717,12 +717,21 @@ components:
         description: Array of activity items rendered by the component.
         ukrainian_text: 'true'
       optional:
+      - name: isUkrainian
+        type: boolean
+        description: UI language flag for Ukrainian labels and feedback.
+        ukrainian_text: 'false'
+        default: false
       - name: instruction
         type: string
         description: Instruction shown to the learner above the activity.
         ukrainian_text: 'true'
     nested_types:
       DivideWordsItem:
+      - name: sound
+        type: ItemSound
+        description: Recording to listen to before answering; it plays again after the answer.
+        ukrainian_text: 'false'
       - name: word
         type: string
         description: Ukrainian word shown to the learner.

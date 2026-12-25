@@ -110,7 +110,7 @@ export default function HandwritingGuide({ letters, words }: HandwritingGuidePro
         const wide = (text: string) => layoutHandwriting(text).width;
         const below = BELOW.test(guide.small);
         const letters = { width: Math.max(wide(guide.capital), wide(guide.small)) + 16, bottom: below ? 100 : 80 };
-        const pairs = { width: Math.max(wide(guide.small + guide.next), drawing.mistake[0] + MISTAKE_GAP + wide(guide.small)), bottom: below ? 94 : 72 };
+        const pairs = { width: Math.max(wide(guide.small + guide.next), drawing.mistake[0] + MISTAKE_GAP + wide(guide.small)), bottom: BELOW.test(guide.small + guide.next) ? 94 : 72 };
         return (
           <section key={guide.capital} className={styles.card} aria-label={`${guide.capital} ${guide.small}`}>
             <p className={styles.print}><b lang="uk">{guide.capital} {guide.small}</b> <span>in print</span></p>
