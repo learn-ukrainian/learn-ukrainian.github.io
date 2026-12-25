@@ -2954,3 +2954,46 @@ test("projected neutral route does not pull bundled heteronym lookup keys (defec
   });
   expect(atlasLinkLookupKeys(projected.record)).toEqual([]);
 });
+
+test("enrichmentPending notice is hidden once meaning, forms and English are present (defect class: spurious_enrichment_pending_on_complete_core_article)", () => {
+  const completeCore = articleProps({
+    lemma: "амперметр",
+    url_slug: "амперметр",
+    gloss: null,
+    entry_type: "lemma",
+    enrichment: {
+      definition_cards: [{ id: "sum20-official", source: "СУМ-20", definitions: ["Прилад для вимірювання струму"] }],
+      morphology: {
+        pos: "іменник чоловічого роду",
+        source: "ULIF",
+        form_count: 14,
+        forms: [],
+        printed: [[{ text: "амперме́тр", form: true, rows: 1, cols: 1 }]],
+      },
+      translation: { en: ["ammeter"], source: "dmklinger", pos: "noun" },
+    },
+  });
+  const completeDoc = new DOMParser().parseFromString(renderWordAtlasArticle(completeCore), "text/html");
+  expect(completeDoc.body.textContent).not.toContain("This entry is being enriched.");
+  expect(completeDoc.body.textContent).not.toContain("Стаття доповнюється.");
+
+  // Removing English restores the enrichmentPending line.
+  const withoutEnglish = articleProps({
+    lemma: "амперметр",
+    url_slug: "амперметр",
+    gloss: null,
+    entry_type: "lemma",
+    enrichment: {
+      definition_cards: [{ id: "sum20-official", source: "СУМ-20", definitions: ["Прилад для вимірювання струму"] }],
+      morphology: {
+        pos: "іменник чоловічого роду",
+        source: "ULIF",
+        form_count: 14,
+        forms: [],
+        printed: [[{ text: "амперме́тр", form: true, rows: 1, cols: 1 }]],
+      },
+    },
+  });
+  const missingEnDoc = new DOMParser().parseFromString(renderWordAtlasArticle(withoutEnglish), "text/html");
+  expect(missingEnDoc.body.textContent).toContain("This entry is being enriched.");
+});

@@ -826,4 +826,62 @@ describe("an explicit article projection wins over the bundled stress pair", () 
     expect(doc.querySelector(".paradigm-table td")?.textContent).toBe("BOUND_FORM");
     expect(doc.body.textContent).not.toMatch(/SIBLING_|будівля|пристрій/);
   });
+
+  test("spelling-level course_usage renders once above tabs with neutral note and never inside tabs (defect class: heteronym_course_usage_dropped_or_duplicated)", () => {
+    const second = {
+      ...route,
+      headword: "замо́к",
+      definition_cards: [{ id: "ulif-short", source: "ULIF", definitions: ["LOCK_MEANING"] }],
+      enrichment: {
+        translation: { en: ["lock"], source: "kaikki/Wiktionary (CC BY-SA 3.0)", pos: "noun" },
+        etymology: { text: "From Proto-Slavic *zamъkъ.", source: "kaikki/Wiktionary (CC BY-SA 3.0)" },
+      },
+      sections: {
+        idioms: {
+          source: "ULIF",
+          items: [{ phrase: "тримати за сімома замками", definition: "Замикати.", source: "ULIF" }],
+        },
+      },
+    };
+    const first = {
+      ...side,
+      enrichment: {
+        translation: { en: ["castle"], source: "kaikki/Wiktionary (CC BY-SA 3.0)", pos: "noun" },
+        etymology: { text: "Borrowed from Polish zamek.", source: "kaikki/Wiktionary (CC BY-SA 3.0)" },
+      },
+    };
+    const doc = render({
+      ...route,
+      heteronyms: [first, second],
+      course_usage: [
+        { track: "b1", module_num: 2, slug: "b1-castle-lesson", context: "vocabulary" },
+        { track: "a2", module_num: 3, slug: "a2-castle-lesson", context: "vocabulary" },
+        { track: "c2", module_num: 1, slug: "hidden-c2-lesson", context: "vocabulary" },
+        { track: "folk", module_num: 1, slug: "retired-folk-lesson", context: "vocabulary" },
+      ],
+    });
+    const shared = doc.querySelector(".atlas-shared-course-usage");
+    const nav = doc.querySelector(".atlas-heteronym-nav");
+    expect(shared).not.toBeNull();
+    expect(nav).not.toBeNull();
+    // Shared spelling-level course section stands BEFORE the tab bar, sorted by public track.
+    expect(Boolean(shared!.compareDocumentPosition(nav!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    const sharedLinks = Array.from(shared!.querySelectorAll(".used-in-card .module-title")).map((el) => el.textContent);
+    expect(sharedLinks).toEqual(["a2-castle-lesson", "b1-castle-lesson"]);
+    expect(shared!.textContent).toContain("можуть відповідати будь-якому з наголосів");
+    expect(shared!.textContent).not.toContain("hidden-c2-lesson");
+    expect(shared!.textContent).not.toContain("retired-folk-lesson");
+    // Panels keep their own reading-bound English/etymology/idioms and never duplicate course links.
+    const panels = doc.querySelectorAll(".atlas-heteronym-panel");
+    expect(panels).toHaveLength(2);
+    expect(panels[0].textContent).toContain("castle");
+    expect(panels[0].textContent).toContain("Polish zamek");
+    expect(panels[0].textContent).not.toContain("lock");
+    expect(panels[0].textContent).not.toContain("a2-castle-lesson");
+    expect(panels[1].textContent).toContain("lock");
+    expect(panels[1].textContent).toContain("Proto-Slavic");
+    expect(panels[1].textContent).toContain("тримати за сімома замками");
+    expect(panels[1].textContent).not.toContain("castle");
+    expect(panels[1].textContent).not.toContain("a2-castle-lesson");
+  });
 });
