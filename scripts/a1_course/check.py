@@ -23,15 +23,23 @@ from scripts.a1_course.ukrainian import ask_dictionaries, digest, doubts, ukrain
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
-PAGE = re.compile(r"a1-lesson-(\d+)")
+PAGE = re.compile(r"(?:a1-)?lesson-(\d+)")
+REDIRECT_META = re.compile(r'http-equiv\s*=\s*["\']?refresh', re.IGNORECASE)
 RECEIPT = "lesson-{:02d}/receipt.json"
+
+
+def _is_redirect_stub(path: Path) -> bool:
+    return bool(REDIRECT_META.search(path.read_text(encoding="utf-8", errors="ignore")[:1024]))
 
 
 def find_lessons(dist: Path, data: Path) -> dict[int, list[Path]]:
     """Each lesson number with its built pages; an empty list when a lesson has data but no page."""
     folders = [re.fullmatch(r"lesson-(\d+)", path.name) for path in data.glob("lesson-*")]
     found: dict[int, list[Path]] = {int(match[1]): [] for match in folders if match}
-    for path in sorted(dist.glob("**/a1-lesson-*/index.html")):
+    candidates = sorted({*dist.glob("**/a1-lesson-*/index.html"), *dist.glob("a1/lesson-*/index.html")})
+    for path in candidates:
+        if _is_redirect_stub(path):
+            continue
         if match := PAGE.fullmatch(path.parent.name):
             found.setdefault(int(match[1]), []).append(path)
     return dict(sorted(found.items()))
@@ -44,7 +52,7 @@ def check_lesson(
     if row is None:
         return [Fault(number, "number", "the outline has no such lesson")]
     if len(pages) != 1:
-        return [Fault(number, "page", f"the site has {len(pages)} pages named a1-lesson-{number:02d}, not 1")]
+        return [Fault(number, "page", f"the site has {len(pages)} pages for lesson-{number:02d}, not 1")]
     page, table, path = read_page(pages[0], number), course.table("words.tsv"), receipts / RECEIPT.format(number)
     receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     if write:

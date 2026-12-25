@@ -10,7 +10,7 @@ In units 1–3, English explains the Ukrainian examples and the main text is 15�
 
 ## Unit 1. Letters and first conversations (1–9)
 
-Read, write and say your first sentences. Greetings come by ear first. Lessons 2–6 teach the letters in small groups, including А, М, Т, О, У and К alongside the groups below.
+You read, write and say your first sentences. Greetings come by ear first. Lessons 2–6 teach the letters in small groups, including А, М, Т, О, У and К alongside the groups below.
 
 1. **Hello!** — Meet Ukrainian and its Cyrillic alphabet with in-page letter videos. Listen for vowel sounds and stress in real words, then hear and exchange a greeting. Introduce in plain words that Ukrainian has no articles. Letter-by-letter teaching begins in lesson 2.
 2. **This is…** — Letters Н, І, Е, С, Ц, Л. Practise hard and soft Л, Н and Ц, hard consonants before Е, and word stress. By ear, hear thanks and a polite reply.
@@ -81,7 +81,7 @@ You show your home, say where things are and give your address.
 
 ## Unit 6. My day (47–55)
 
-You tell what you do and when.
+You talk about what you do and when.
 
 47. **Work and study** — Talk about work, study and education. Practise the present tense of “to work.”
 48. **We speak Ukrainian** — Use the present tense of “to speak” and “to sit.” Learn “in Ukrainian” as a set phrase.
@@ -109,7 +109,7 @@ You talk about hobbies, call people and make plans.
 
 ## Unit 8. Yesterday (65–74)
 
-You tell what happened. The past stays in use from here on.
+You talk about what happened. The past stays in use from here on.
 
 65. **Where were you yesterday?** — Say where you or someone else was, using past forms of “to be.”
 66. **What did you do?** — Use common verbs in the past tense.
@@ -177,7 +177,7 @@ You say what hurts and ask for help.
 
 ## Unit 13. Holidays (108–111)
 
-You invite, congratulate and talk about traditions.
+You invite people, send good wishes and talk about traditions.
 
 108. **Ukrainian holidays** — Talk about Ukrainian public and religious holidays.
 109. **Birthday and wedding** — Give congratulations and good wishes and talk about gifts.
@@ -186,7 +186,7 @@ You invite, congratulate and talk about traditions.
 
 ## Unit 14. My story (112–114)
 
-You put everything together, almost only in Ukrainian.
+You put everything together, almost entirely in Ukrainian.
 
 112. **My country and my city** — Talk about your home country and city.
 113. **A letter to a friend** — Write a letter of about 50 words.

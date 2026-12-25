@@ -1,0 +1,204 @@
+/* Design 2: a letter on top, a sheet of stamps below. */
+.a1-stamps {
+  --hole: 7px;
+}
+.a1-stamps .letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding-block: clamp(1.6rem, 4vw, 3.4rem);
+}
+.a1-stamps h1 {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.a1-stamps .begin {
+  margin-top: 1.6rem;
+}
+.a1-stamps .opening {
+  margin: 1rem 0 0;
+  font: 1.25rem/1.5 var(--serif);
+}
+.a1-stamps h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin-bottom: 0.7rem;
+}
+
+/* A stamp: paper with holes along its edge. */
+.a1-stamps .stamp {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: calc(var(--hole) * 2);
+  color: #2f2a22;
+  background: #fff9e7;
+  /* Half circles are cut out along the edge; `round` fits a whole number of them to each side. */
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--hole) * 1.6) calc(100% - var(--hole) * 1.6)
+      no-repeat,
+    radial-gradient(circle, #0000 calc(var(--hole) * 0.62), #000 calc(var(--hole) * 0.7))
+      calc(var(--hole) * -1) calc(var(--hole) * -1) / calc(var(--hole) * 2) calc(var(--hole) * 2)
+      round;
+}
+.a1-stamps .stamp :is(small, em:not(.tag), .goal) {
+  color: #51493b;
+}
+.a1-stamps .stamp .tag {
+  color: #13604f;
+  border-color: #13604f;
+}
+.a1-stamps .scene {
+  display: block;
+}
+.a1-stamps .scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.a1-stamps .blank {
+  display: grid;
+  border-radius: 0;
+}
+.a1-stamps .big {
+  --hole: 11px;
+  margin: 0;
+}
+.a1-stamps .paper {
+  filter: drop-shadow(0 6px 14px var(--tp-shadow)) drop-shadow(0 1px 2px #312c2055);
+}
+.a1-stamps .big .stamp {
+  rotate: 1.5deg;
+}
+.a1-stamps .big figcaption {
+  padding: 1.1rem 0.2rem 0;
+  color: var(--soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.a1-stamps .lesson {
+  padding-block: 2.6rem 1.6rem;
+  background: var(--muted);
+}
+
+.a1-stamps .after {
+  padding-top: 2.6rem;
+}
+.a1-stamps #course {
+  padding-top: 2.8rem;
+  scroll-margin-top: var(--nav);
+}
+.a1-stamps .sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+  gap: 1.1rem;
+  margin-top: 1.4rem;
+  padding: 1.3rem;
+  background: light-dark(#e6d3b1, #264550);
+  border-radius: 0.7rem;
+}
+.a1-stamps summary {
+  display: block;
+  height: 100%;
+  list-style: none;
+}
+.a1-stamps summary::-webkit-details-marker {
+  display: none;
+}
+.a1-stamps .sheet .stamp {
+  height: 100%;
+}
+.a1-stamps .sheet small {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+}
+.a1-stamps .sheet b {
+  margin-top: 0.15rem;
+  font: 700 1.18rem/1.25 var(--serif);
+}
+.a1-stamps .goal {
+  margin-top: 0.3rem;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+.a1-stamps summary:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.a1-stamps .more {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #8f2d18;
+}
+.a1-stamps .more::after {
+  content: ' ▾';
+}
+.a1-stamps [open] .more::after {
+  content: ' ▴';
+}
+
+/* The lessons of an open stamp. */
+.a1-stamps details[open] {
+  grid-column: 1 / -1;
+}
+.a1-stamps .drawer {
+  padding: 0.9rem clamp(0.8rem, 2.5vw, 1.8rem);
+  background: var(--surface);
+  border-radius: 0.5rem;
+}
+.a1-stamps .drawer p {
+  margin: 0 0 0.4rem;
+  color: var(--soft);
+}
+.a1-stamps .lessons {
+  columns: 19rem;
+  column-gap: 2rem;
+}
+.a1-stamps .lessons li {
+  break-inside: avoid;
+}
+/* Where the browser can: the stamp stays in its place and the lessons open below its row. */
+@supports selector(::details-content) {
+  .a1-stamps .sheet {
+    grid-auto-flow: dense;
+  }
+  .a1-stamps details {
+    display: contents;
+  }
+  .a1-stamps details[open]::details-content {
+    grid-column: 1 / -1;
+  }
+  .a1-stamps details:not([open])::details-content {
+    display: none;
+  }
+}
+.a1-stamps .foot {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+@media (width <= 700px) {
+  .a1-stamps .letter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a1-stamps .begin {
+    margin-top: 1.2rem;
+  }
+  .a1-stamps .opening {
+    font-size: 1.15rem;
+  }
+  .a1-stamps .sheet {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6rem), 1fr));
+    gap: 0.7rem;
+    padding: 0.7rem;
+  }
+}

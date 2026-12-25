@@ -1,5 +1,15 @@
 [
   {
+    "id": "course-a1-open",
+    "kind": "section",
+    "href": "/a1/",
+    "uk_title": "Новий курс A1 відкрито: урок 1",
+    "published": "2026-12-25T02:45:00Z",
+    "en_title": "New A1 course opens: Lesson 1",
+    "uk": "Відкриваємо новий курс української мови A1 з новим входом і першим уроком «Привіт!» — шість голосних, наголос, абетка й перші привітання. Попередній курс A1 із 55 модулів залишається доступним за окремим посиланням.",
+    "en": "The new A1 Ukrainian course opens with its new entrance and Lesson 1, “Hello!” — the alphabet, six vowels and stress, handwriting, and first greetings. The previous 55-module A1 course stays available through its own link."
+  },
+  {
     "id": "page-sophia-names",
     "kind": "section",
     "href": "/sophia-names/",

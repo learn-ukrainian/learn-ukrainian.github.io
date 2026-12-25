@@ -24,6 +24,7 @@ IN_ENGLISH = {
         ("ImageToLetter", "WatchAndRepeat", "CountSyllables", "Anagram", "Order", "DialogueBox"), ("isUkrainian", False)
     ),
 }
+GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice are written
 WITHOUT_KEY = {"DialogueBox", "WatchAndRepeat", "Handwriting"}  # may also stand in the text of the lesson
 Props = dict[str, Any]
 
@@ -235,6 +236,31 @@ def _part_faults(part: Component, unit: int, meanings: dict[str, str]) -> Iterat
             yield f"the answer stands on the page before the learner answers: “{text}”"
 
 
+def _guide_faults(page: Page) -> Iterator[Fault]:
+    """A learner is taught how a letter is written by hand before the learner practises it: the teaching part stands
+    directly before the practice and has each letter that is practised on its own."""
+    taught: set[str] = set()
+    before = ""
+    for part in page.components:
+        if part.name == GUIDE:
+            taught |= {guide["small"] for guide in part.props.get("letters") or []}
+            if not 2 <= len(part.props.get("words") or []) <= 3:
+                yield Fault(page.lesson, GUIDE, "needs two or three joined words after its letters")
+        elif part.name == "Handwriting" and not part.props.get("print"):
+            if before != GUIDE:
+                yield Fault(
+                    page.lesson, "Handwriting", f"no teaching part ({GUIDE}) stands directly before the practice"
+                )
+            elif not part.props.get("guided"):
+                yield Fault(page.lesson, "Handwriting", "does not link back to its teaching part (set guided)")
+            alone = {
+                plain(letter) for line in part.props.get("lines") or [] for letter in line.split() if len(letter) == 1
+            }
+            if missing := sorted(alone - taught):
+                yield Fault(page.lesson, "Handwriting", f"practises letters that nothing teaches: {' '.join(missing)}")
+        before = part.name
+
+
 def exercise_faults(page: Page, unit: int, meanings: dict[str, str]) -> list[Fault]:
     """``meanings`` gives the English of each word in the lesson's own word list."""
 
@@ -257,4 +283,4 @@ def exercise_faults(page: Page, unit: int, meanings: dict[str, str]) -> list[Fau
         for part in page.components
         if part.name in RULES.keys() - WITHOUT_KEY and id(part) not in inside
     ]
-    return faults
+    return [*faults, *_guide_faults(page)]

@@ -283,6 +283,10 @@ def test_ci_yml_frontend_job_runs_only_through_the_scope_step() -> None:
     assert "github.event.merge_group.base_sha" in steps[scope_index]["env"]["BASE_SHA"]
     for step in steps[scope_index + 1 :]:
         assert step.get("if") == "steps.scope.outputs.run == 'true'", step
+    # The unit and browser tests of the build run by that same decision.
+    assert frontend["outputs"] == {"run": "${{ steps.scope.outputs.run }}"}
+    assert jobs["frontend-tests"]["needs"] == ["frontend"]
+    assert jobs["frontend-tests"]["if"] == "needs.frontend.outputs.run == 'true'"
 
 
 def _declared_selector_graph(manifest: dict) -> dict:

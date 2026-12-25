@@ -55,6 +55,8 @@ const redirects = {
   ...Object.fromEntries(legacyFolkRedirects.readings.map((slug) => [`/readings/${slug}`, '/readings/'])),
   '/lexicon/practice': '/practice/',
   '/words-of-the-day/practice': '/practice/',
+  '/preview/a1-entrance-way': '/a1/',
+  '/preview/a1-lesson-01': '/a1/lesson-01/',
   '/lexicon/проєк': '/lexicon/проєкт/',
   '/lexicon/%D0%BF%D1%80%D0%BE%D1%94%D0%BA': '/lexicon/проєкт/',
   ...hiddenTrackRedirects,

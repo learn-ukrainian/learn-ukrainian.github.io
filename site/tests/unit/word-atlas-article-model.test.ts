@@ -8,6 +8,7 @@ import wordAtlasCss from "@site/src/styles/word-atlas.css?raw";
 import { launchHardenedChromium } from "../../e2e/support/hardened-browser.mjs";
 import {
   articleAttribution,
+  atlasLinkLookupKeys,
   translationAttributions,
   atlasWikipediaOkAsIntro,
   buildAtlasLinkCatalogFromSearchRows,
@@ -2125,6 +2126,16 @@ describe("usage-label scope on entry pages (#9603)", () => {
     const view = buildWordAtlasArticleView(props.record, "test", "test");
     expect(view.statusBadges).toContainEqual({ className: "archaic", label: "Історизм · ЕСУМ, т. 5, с. 580", title: "ЕСУМ, т. 5, с. 580" });
     expect(view.styleNotes.join(" ")).not.toContain("історизм");
+    // Dropping an uncredited description must not drop an independently named witness.
+    const record = props.record;
+    const withoutDescription = (esum_referent: string) => buildWordAtlasArticleView({
+      ...record, entry: {
+        ...record.entry, gloss: null,
+        heritage_status: { ...record.entry.heritage_status as object, esum_referent },
+      },
+    }, "test", "test");
+    expect(withoutDescription("управитель").statusBadges).toEqual(view.statusBadges);
+    expect(withoutDescription("unrelated").statusBadges).not.toEqual(view.statusBadges);
   });
 
   test("платівка: an unlabelled СУМ-20 card outweighs the ЕСУМ (заст.) marker, which stays a sourced note", () => {
@@ -2900,4 +2911,46 @@ describe("public-track course_usage filtering (#13929)", () => {
     expect(doc.body.innerHTML).not.toContain("/folk/");
     expect(doc.body.innerHTML).not.toContain("/c2/");
   });
+});
+
+test("an unnamed meaning cannot borrow the official dictionary label", () => {
+  const props = articleProps({
+    lemma: "амперметр", url_slug: "амперметр", gloss: null, entry_type: "lemma",
+    enrichment: { meaning: { definitions: ["UNNAMED"], source: " " },
+      definition_cards: [{ id: "sum20", definitions: ["NO_SOURCE"], source: "" }] },
+  });
+  const html = renderWordAtlasArticle(props);
+  expect(html).not.toMatch(/UNNAMED|NO_SOURCE/);
+});
+
+test("a bound printed table keeps plural cells past the legacy cap and cannot mix in another homonym", () => {
+  const printed = Array.from({ length: 32 }, (_, i) => [
+    { text: i < 24 ? "singular" : "plural", form: false, cols: 1, rows: 1 },
+    { text: "printed-" + i, form: true, cols: 2, rows: 1 },
+  ]);
+  const props = articleProps({
+    lemma: "fixture", url_slug: "fixture", gloss: null, entry_type: "lemma",
+    enrichment: { morphology: {
+      pos: "adj", source: "printed source", printed, form_count: 32,
+      forms: [{ form: "WRONG_HOMONYM", label: "other" }],
+    } },
+  });
+  const doc = new DOMParser().parseFromString(renderWordAtlasArticle(props), "text/html");
+  const forms = doc.querySelectorAll(".paradigm-table td.form");
+  expect(forms).toHaveLength(32);
+  expect(forms[31].textContent).toBe("printed-31");
+  expect(forms[31].getAttribute("colspan")).toBe("2");
+  expect(doc.querySelector(".paradigm-table tr:last-child th")?.textContent).toBe("plural");
+  expect(doc.body.textContent).not.toContain("WRONG_HOMONYM");
+});
+
+test("projected neutral route does not pull bundled heteronym lookup keys (defect class: projected_empty_heteronyms_falls_back_to_bundle)", () => {
+  const projected = articleProps({
+    lemma: "замок",
+    url_slug: "замок",
+    gloss: null,
+    entry_type: "lemma",
+    heteronyms: [],
+  });
+  expect(atlasLinkLookupKeys(projected.record)).toEqual([]);
 });

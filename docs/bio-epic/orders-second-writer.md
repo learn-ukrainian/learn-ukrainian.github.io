@@ -2,13 +2,13 @@
 
 This is the text that the second writer gets. The person who sends it fills in the words in capitals and sends
 everything below the line. How the whole work goes:
-[How One Biography Is Made](how-history-and-biographies-were-made.md#how-one-biography-is-made).
+[How One Biography Is Made](how-history-and-biographies-were-made.md#how-one-biography-is-made) and
+[One Page, One Pull Request](../runbooks/one-page-one-pull-request.md).
 
 | Placeholder | What to put there |
 | --- | --- |
 | `NAME`, `SLUG` | The person, and the short name of the folder |
-| `PACK_COMMIT` | The commit that holds the finished source pack |
-| `TEXT_COMMIT` | The commit that holds the first writer's text |
+| `BRANCH`, `PR` | The single branch and open draft pull request holding the source pack and first writer's commits |
 | `WEAK_PLACES` | The three places the first writer was least sure of. They are information, not orders |
 | `COORDINATOR` | Who gets the message and answers questions |
 
@@ -22,10 +22,10 @@ word cards, pictures and questions. The page stays hidden.
 ## Read first
 
 1. "What both writers keep to" in `docs/bio-epic/how-history-and-biographies-were-made.md`. These rules bind you.
-2. The first text with its scene list and check: `git show TEXT_COMMIT:plans/bio-drafts/SLUG/draft.md`, and
-   `scenes.md` and `fact-check.md` beside it.
-3. The whole source pack: `git show PACK_COMMIT:plans/bio-drafts/SLUG-sources/sources.md`.
-4. `site/src/data/bio/entries/danylo-romanovych/entry.json`, the model for the parts of the page, not for the voice.
+2. `docs/runbooks/one-page-one-pull-request.md` (how this shared branch is owned and how reviewer independence is kept).
+3. The first text with its scene list and check on this branch: `plans/bio-drafts/SLUG/draft.md`, `scenes.md`, and `fact-check.md`.
+4. The whole source pack on this branch: `plans/bio-drafts/SLUG-sources/sources.md`.
+5. `site/src/data/bio/entries/danylo-romanovych/entry.json`, the model for the parts of the page, not for the voice.
 
 Weak places: WEAK_PLACES
 
@@ -76,11 +76,13 @@ Start only when the table for the text is finished.
 
 ## Delivery
 
-- One branch that begins with the first writer's commit, and one draft pull request with the label `hold` and credit to both
-  writers. CI is green.
+- Work on the existing branch (`BRANCH`) and open draft pull request (`PR`), keeping `[hold]` and the `hold` label and
+  updating the PR body with credit to the collector and both writers (see `docs/runbooks/one-page-one-pull-request.md`).
+  Accept PR ownership before pushing, never rebase or rewrite earlier commits (merge `origin/main` if the base moved),
+  and verify CI is green.
 - You change only `plans/bio-drafts/SLUG/`, `site/src/data/bio/entries/SLUG/` and the receipt. If a shared file must change, ask
   COORDINATOR first.
 - Run only the biography tests, one test process at a time, and build the site at most once.
 - Order no reviewers. COORDINATOR orders the comparison with the sources and the Ukrainian review.
-- Send COORDINATOR the pull request, its commit, the number of words, map stops, word cards and pictures, the facts added, the
+- Send COORDINATOR the pull request (`PR`), your commit, the number of words, map stops, word cards and pictures, the facts added, the
   facts changed, the rows corrected by your check, and what you are least sure of.
