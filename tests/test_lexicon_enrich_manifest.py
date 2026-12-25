@@ -8270,17 +8270,9 @@ def test_stage_a_orders_stress_pairs_by_puls_aspect_and_non_rare_attestation(sta
     assert [s["headword"] for s in ordered] == ["виника́ти", "ви́никати"]
 
 
-def test_stage_a_single_reading_preserve_keeps_public_fields_and_blocks_faulty_sources(stage_a_store, monkeypatch):
-    """Defect class: single_reading_article_loses_public_english_or_keeps_russian_literary_quote."""
-    from scripts.verification import vesum
-
+def test_stage_a_single_reading_preserve_keeps_public_fields_and_withholds_unverified_literary_and_faulty_sources(stage_a_store):
+    """Defect class: single_reading_article_loses_public_english_or_leaks_unverified_literary_quote_or_faulty_source."""
     db = stage_a_store
-    db.execute("CREATE TABLE ulif_forms(entry_id INTEGER, form_unstressed TEXT)")
-    db.execute("INSERT INTO ulif_forms VALUES (17014, 'амперметр'), (99999, 'чужий')")
-    monkeypatch.setattr(vesum, "verify_words", lambda words: {
-        w: [{"lemma": "амперметр", "pos": "noun", "tags": "noun:inanim:m:v_naz"}] if w == "амперметр" else []
-        for w in words
-    })
     reading = {"entry_id": 17014, "head": "амперме́тр"}
     source = {
         "lemma": "амперметр",
@@ -8296,22 +8288,39 @@ def test_stage_a_single_reading_preserve_keeps_public_fields_and_blocks_faulty_s
     target: dict[str, object] = {"enrichment": {}}
     enrich_manifest_module._stage_a_single_reading_preserve(db, source, target, reading, "noun", "амперметр", {}, set())
     assert target["enrichment"]["translation"] == source["enrichment"]["translation"]
-    assert target["enrichment"]["literary_attestation"] == source["enrichment"]["literary_attestation"]
+    assert "literary_attestation" not in target["enrichment"]
     assert "synonyms" not in target.get("sections", {})
 
-    # Russian text in literary quotation and Goroh mixed-language translation must be withheld.
-    bad_source = {
-        "lemma": "амперметр",
-        "pos": "noun",
-        "enrichment": {
-            "translation": {"en": ["cattle", "rinder"], "source": "Горох (переклад)"},
-            "literary_attestation": {"text": "Аще кто амперметр дворъ или иное.", "source": "literary_fts"},
-        },
-    }
-    bad_target: dict[str, object] = {"enrichment": {}}
-    enrich_manifest_module._stage_a_single_reading_preserve(db, bad_source, bad_target, reading, "noun", "амперметр", {}, set())
-    assert "translation" not in bad_target["enrichment"]
-    assert "literary_attestation" not in bad_target["enrichment"]
+    # Unverified literary quotes (surname, soft-hyphen split, OCR surname break, opera title,
+    # style-guide calque, Russian text) and Goroh mixed-language translations are all withheld.
+    rejected_quotes = [
+        ("галій", "Зібрав і упорядкував матеріяли Микола Галій."),
+        ("індій", "перлина в Індій\xadському океані, картопля"),
+        ("ненка", "Гестапівець (до Моргу ненка). Востаннє тобі раджу: проси пощади..."),
+        ("батерфляй", "почала свою улюблену арію з «Мадам Батерфляй»"),
+        ("заказати", "йде в ресторан вечерю для вас заказати"),
+        ("амперметр", "Аще кто амперметр дворъ или иное."),
+    ]
+    for lemma, bad_quote in rejected_quotes:
+        bad_target: dict[str, object] = {"enrichment": {}}
+        enrich_manifest_module._stage_a_single_reading_preserve(
+            db,
+            {
+                "lemma": lemma,
+                "enrichment": {
+                    "translation": {"en": ["cattle", "rinder"], "source": "Горох (переклад)"},
+                    "literary_attestation": {"text": bad_quote, "source": "literary_fts"},
+                },
+            },
+            bad_target,
+            reading,
+            "noun",
+            lemma,
+            {},
+            set(),
+        )
+        assert "translation" not in bad_target["enrichment"]
+        assert "literary_attestation" not in bad_target["enrichment"]
 
 
 def test_stage_a_ulif_idiom_parser_preserves_multi_bold_headwords_across_inline_italics(stage_a_store):
@@ -8364,6 +8373,12 @@ def test_stage_a_blocks_dangling_etymology_bare_abbrev_gloss_and_cross_reading_e
         "See the etymology of the corresponding lemma form. From сила (syla) + -ою (-oju)."
     ) == "From сила (syla) + -ою (-oju)."
     assert enrich_manifest_module._stage_a_clean_english_glosses(["Dim"]) == []
+    assert enrich_manifest_module._stage_a_clean_english_glosses(["fig."]) == []
+    # Ordinary English words (fig, arch, dim, part, bot, lit) must never be dropped (F4).
+    assert enrich_manifest_module._stage_a_clean_english_glosses(["fig"]) == ["fig"]
+    assert enrich_manifest_module._stage_a_clean_english_glosses(["part", "portion", "dim", "arch", "bot", "lit"]) == [
+        "part", "portion", "dim", "arch", "bot", "lit",
+    ]
     assert enrich_manifest_module._stage_a_clean_english_glosses(["sterilizer 2. pressure bomb"]) == [
         "sterilizer", "pressure bomb",
     ]

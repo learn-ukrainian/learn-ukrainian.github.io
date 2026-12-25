@@ -8901,13 +8901,14 @@ _STAGE_A_KAIKKI_POS = {
 }
 _STAGE_A_RARE_TAGS = frozenset({"rare", "archaic", "dated", "obsolete", "dialectal", "historical"})
 _STAGE_A_SKIP_SENSE_TAGS = frozenset({"form-of", "alt-of", "misspelling", "soft-redirect"})
-_STAGE_A_RUSSIAN_LETTERS_RE = re.compile(r"[ыэёъЫЭЁЪ]")
 _STAGE_A_TOKEN_RE = re.compile(r"[А-Яа-яІіЇїЄєҐґ\u0301’ʼ'-]+")
 _STAGE_A_ABBREV_GLOSS_RE = re.compile(
-    r"^(?:dim|aug|pl|sg|gen|dat|acc|ins|loc|voc|perf|impf|masc|fem|neut|"
+    r"^(?:(?:dim|aug|pl|sg|gen|dat|acc|ins|loc|voc|perf|impf|masc|fem|neut|"
     r"obs|arch|dial|coll|fig|lit|poet|bot|zool|anat|med|tech|chem|phys|math|"
-    r"mus|mil|eccl|hist|geog|attr|adv|adj|prep|conj|part|interj|pron|num)\.?$",
-    re.IGNORECASE,
+    r"mus|mil|eccl|hist|geog|attr|adv|adj|prep|conj|part|interj|pron|num)\."
+    r"|Dim|Aug|Dial|Coll|Obs|Arch|Impf|Perf"
+    r"|pl|sg|gen|dat|acc|ins|loc|voc|perf|impf|masc|fem|neut|"
+    r"obs|dial|coll|poet|zool|anat|chem|phys|mus|mil|eccl|hist|geog|attr|adv|adj|prep|conj|interj|pron|num)$",
 )
 _STAGE_A_DANGLING_ETYM_RE = re.compile(
     r"^(?:(?:the\s+)?same\s+as\s+etymology\s+\d+\b|see\s+etymology\s+\d+\b|see\s+.+$)",
@@ -9318,6 +9319,7 @@ def _stage_a_parse_ulif_idiom_html(raw_html: str) -> tuple[str, str]:
         head = head[:sense_tail.start()].strip()
         rest = f"{marker} {rest}".strip() if rest else marker
     head = head.rstrip(".,;:").strip()
+    rest = rest.lstrip(" .").strip()
     return head, rest
 
 
@@ -9400,53 +9402,6 @@ def _stage_a_clean_course_usage(source: dict[str, Any]) -> list[dict[str, Any]]:
         row for row in (source.get("course_usage") or [])
         if isinstance(row, dict) and row.get("slug") and row.get("track") and row.get("track") != "folk"
     ]
-
-
-def _stage_a_literary_matches_reading(
-    conn: SQLiteConnection, reading: dict[str, Any], lemma: str, text: str,
-) -> bool:
-    """Keep a literary example only when it is Ukrainian and unambiguously inflects this lemma."""
-    from scripts.verification.vesum import verify_words
-
-    if not text or _STAGE_A_RUSSIAN_LETTERS_RE.search(text):
-        return False
-    if _STAGE_A_IDEOLOGY.search(text.lower()) or cites_soviet_dictionary_outside_context(text):
-        return False
-    try:
-        own_forms = {
-            str(r[0]).lower().replace("’", "'").replace("ʼ", "'")
-            for r in conn.execute("SELECT form_unstressed FROM ulif_forms WHERE entry_id=?", (reading["entry_id"],))
-            if r[0]
-        }
-    except sqlite3.Error:
-        return False
-    if not own_forms:
-        return False
-    tokens = [
-        tok.replace("\u0301", "").lower().replace("’", "'").replace("ʼ", "'")
-        for tok in _STAGE_A_TOKEN_RE.findall(text)
-    ]
-    matched = sorted({tok for tok in tokens if tok in own_forms})
-    if not matched:
-        return False
-    lemma_norm = lemma.lower().replace("’", "'").replace("ʼ", "'")
-    vesum_res = verify_words(matched)
-    for tok in matched:
-        analyses = vesum_res.get(tok) or []
-        if not analyses or not all(
-            str(row.get("lemma") or "").lower().replace("’", "'").replace("ʼ", "'") == lemma_norm
-            for row in analyses
-        ):
-            continue
-        variants = tuple({tok, tok.replace("'", "’"), tok.replace("'", "ʼ")})
-        placeholders = ",".join("?" for _ in variants)
-        other_eids = conn.execute(
-            f"SELECT 1 FROM ulif_forms WHERE form_unstressed IN ({placeholders}) AND entry_id!=? LIMIT 1",
-            (*variants, reading["entry_id"]),
-        ).fetchone()
-        if not other_eids:
-            return True
-    return False
 
 
 def _stage_a_vts_first_headword(conn: SQLiteConnection, lemma: str) -> str | None:
@@ -9712,12 +9667,6 @@ def _stage_a_single_reading_preserve(
         is_split_mirror = syn_src == "Словник синонімів української мови" and bool(syns.get("mirror_source_urls"))
         if syns.get("items") and not is_split_mirror and not cites_soviet_dictionary_outside_context(syn_src):
             target.setdefault("sections", {})["synonyms"] = syns
-
-    if "literary_attestation" not in enrichment:
-        lit = block.get("literary_attestation") or {}
-        lit_text = str(lit.get("text") or "").strip()
-        if lit_text and _stage_a_literary_matches_reading(conn, reading, lemma, lit_text):
-            enrichment["literary_attestation"] = lit
 
 
 
