@@ -255,6 +255,8 @@ RECORD_OPTIONAL_KEYS = frozenset(
         "sound_sha256",
         "sound_check_run",
         "response_sha256",
+        "response",
+        "verdicts",
         "must_count",
         "before_fingerprint",
         "writer",
@@ -1636,6 +1638,56 @@ def _parse_review_verdict_comment(body: str) -> tuple[str | None, str] | None:
     return None
 
 
+def fetch_ticket(number: int) -> dict[str, Any]:
+    """Use all pages of comments, including tickets larger than gh issue view's first page."""
+    endpoint = f"repos/{'/'.join(EXPECTED_GITHUB_REPO)}/issues/{number}"
+
+    def get(path: str, *options: str) -> Any:
+        return json.loads(subprocess.check_output(["gh", "api", path, *options], timeout=60))
+
+    issue = get(endpoint)
+    if not isinstance(issue, dict) or issue.get("number") != number or "pull_request" in issue or "body" not in issue:
+        raise ValueError(f"Expected ticket #{number}, not a PR or incomplete response")
+    pages = get(endpoint + "/comments", "--paginate", "--slurp")
+    if not isinstance(pages, list) or not pages or not all(isinstance(page, list) for page in pages):
+        raise ValueError(f"Missing comments on ticket #{number}")
+    issue["comments"] = [comment for page in pages for comment in page]
+    return issue
+
+
+def check_linked_tickets(pr: dict[str, Any]) -> list[str]:
+    """Use the publisher's Markdown and keyword rules. Only local tickets satisfy this gate."""
+    from lu_machinery.ci.pr_issue_link import ISSUE_LINK_RE, markdown_prose
+
+    repo = "/".join(EXPECTED_GITHUB_REPO)
+    numbers = {
+        int(match["url_num"] or match["num"])
+        for match in ISSUE_LINK_RE.finditer(markdown_prose(pr.get("body") or ""))
+        if (match["url_repo"] or match["slug"] or repo).lower() == repo
+    }
+    if not numbers:
+        return ["No linked ticket for this page. Add Refs #N to the pull request body."]
+    faults = []
+    for number in sorted(numbers):
+        faults.extend(check_open_conditions(issue_data=fetch_ticket(number), label=f"#{number}"))
+    return faults
+
+
+def _open_musts(data: dict[str, Any], label: str) -> list[str]:
+    comments = data.get("comments", [])
+    if not isinstance(comments, list):
+        return [f"{label}: missing comment list"]
+    faults = []
+    for comment in comments:
+        if not isinstance(comment, dict) or not isinstance(comment.get("body"), str):
+            faults.append(f"{label}: unreadable comment")
+            continue
+        for line in comment["body"].splitlines():
+            if re.match(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)?(?:\*\*)?MUST\b(?!\s*:?\s*(?:none|0|resolved|closed)\b)", line):
+                faults.append(f"{label}: open MUST in comment: {_clean_space(line)[:160]}")
+    return faults
+
+
 def check_open_conditions(
     *,
     issue_data: dict[str, Any] | None = None,
@@ -1647,6 +1699,7 @@ def check_open_conditions(
     faults: list[str] = []
 
     if issue_data is not None:
+        faults.extend(_open_musts(issue_data, label))
         title = issue_data.get("title") or label
         body = str(issue_data.get("body") or "")
         for match in UNCHECKED_BOX_RE.finditer(body):
@@ -1654,6 +1707,7 @@ def check_open_conditions(
             faults.append(f"{label}: open ticket condition ({title}): [ ] {item}")
 
     if pr_data is not None:
+        faults.extend(_open_musts(pr_data, label))
         pr_title = pr_data.get("title") or label
         body = str(pr_data.get("body") or "")
         for match in UNCHECKED_BOX_RE.finditer(body):
@@ -2213,6 +2267,43 @@ def fetch_github_comment(url: str, *, timeout: int = 20) -> dict[str, Any]:
         "created_at": str(payload.get("created_at") or ""),
         "performed_via_github_app": bool(payload.get("performed_via_github_app")),
     }
+
+
+def _check_verdicts(
+    page: str,
+    record: dict[str, Any],
+    workflow: dict[str, Any],
+    fetch: Callable[[str], dict[str, Any]] | None,
+) -> list[str]:
+    """A verdict must attest to this step on this page at the recorded GitHub time."""
+    faults = []
+    links = record.get("verdicts")
+    times = record.get("step_timestamps")
+    for step, spec in _workflow_step_map(workflow).items():
+        if step not in ("ukrainian_check", "final_read") or not spec.get("required_for_publish"):
+            continue
+        label = f"{page}: {step} verdict"
+        url = links.get(step) if isinstance(links, dict) else None
+        if not isinstance(url, str) or _parse_github_comment_url(url) is None:
+            faults.append(f"{label} needs a full GitHub comment URL")
+            continue
+        if fetch is None:
+            continue
+        try:
+            comment = fetch(url)
+        except Exception as exc:  # noqa: BLE001
+            faults.append(f"{label} could not be verified ({exc})")
+            continue
+        body = str(comment.get("body") or "") if isinstance(comment, dict) else ""
+        stamp = parse_utc_timestamp(comment.get("created_at")) if isinstance(comment, dict) else None
+        if not stamp or not isinstance(times, dict) or stamp != parse_utc_timestamp(times.get(step)):
+            faults.append(f"{label} creation time does not match the recorded step")
+        tokens = (step, page, str(record.get("fingerprint")))
+        if re.findall(r"(?im)^VERDICT:[ \t]*(\S+)[ \t]*$", body) != ["APPROVED"] or not all(
+            re.search(rf"(?<![\w/-]){re.escape(token)}(?![\w/-])", body) for token in tokens
+        ):
+            faults.append(f"{label} must approve this step, page and fingerprint")
+    return faults
 
 
 def _line_is_explicit_owner_approval(
@@ -3160,6 +3251,12 @@ def validate_record_data(
             if not isinstance(rnr, str) or not rnr.strip():
                 faults.append(f"{page}: 'sound_check_run.runner' must be a non-empty string")
 
+    response = data.get("response")
+    if not isinstance(response, str) or not response.strip():
+        faults.append(f"{page}: a non-empty response from Neon is required")
+    elif sha256_bytes(response.encode("utf-8")) != data.get("response_sha256"):
+        faults.append(f"{page}: response_sha256 does not match Neon's answer")
+
     if "response_sha256" in data:
         resp_sha = data["response_sha256"]
         if not isinstance(resp_sha, str) or not SHA256_RE.fullmatch(resp_sha):
@@ -3500,7 +3597,8 @@ def record_reading(
     plan_sha256: str | None = None,
     sound_sha256: str | None = None,
     sound_check_run: dict[str, str] | None = None,
-    response_sha256: str | None = None,
+    response: str | None = None,
+    verdicts: dict[str, str] | None = None,
     must_count: int | None = None,
     writer: str | None = None,
     editor: str | None = None,
@@ -3552,11 +3650,14 @@ def record_reading(
         record["sound_sha256"] = resolved_sound_sha
     if resolved_sound_run:
         record["sound_check_run"] = dict(resolved_sound_run)
-    if response_sha256:
-        record["response_sha256"] = response_sha256.strip().lower()
+    if response is not None:
+        record["response"] = response
+        record["response_sha256"] = sha256_bytes(response.encode("utf-8"))
+    if verdicts:
+        record["verdicts"] = verdicts
     if must_count is not None:
         record["must_count"] = must_count
-    elif response_sha256:
+    elif response:
         record["must_count"] = len(must)
     if before_fingerprint:
         record["before_fingerprint"] = before_fingerprint.strip()
@@ -3947,10 +4048,9 @@ def check_all(
             and not _is_entrance_page(page)
             and isinstance(rec, dict)
         ):
-            if "response_sha256" not in rec:
-                faults.append(
-                    f"{page}: teacher-read record missing 'response_sha256' (SHA-256 of Neon's answer)"
-                )
+            faults.extend(_check_verdicts(
+                page, rec, wf_data, (comment_fetcher or fetch_github_comment) if verify_comments else None,
+            ))
             if "must_count" not in rec:
                 faults.append(
                     f"{page}: teacher-read record missing 'must_count' (number of MUST points in Neon's answer)"
@@ -4196,7 +4296,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  .venv/bin/python -m scripts.review.teacher_read check-conditions --issue-json issue.json --pr-json pr.json\n"
             "  .venv/bin/python -m scripts.review.teacher_read prepare a1/lesson-01 --out-dir \"$TMPDIR/read\" --tutor PATH\n"
             "  .venv/bin/python -m scripts.review.teacher_read start a1/lesson-01 --out-dir \"$TMPDIR/read\" --tutor PATH --starter PATH\n"
-            "  .venv/bin/python -m scripts.review.teacher_read record a1/lesson-01 --model gemini-4-neon-high --tutor PATH --could 2\n"
+            "  .venv/bin/python -m scripts.review.teacher_read record a1/lesson-01 --model gemini-4-neon-high --tutor PATH --response-file answer.txt --read-fingerprint FP\n"
             "Outputs: check/check-a1/check-conditions print one fault per line; prepare/fingerprint print JSON.\n"
             "Exit codes: 0 success / no faults, 1 check fault, 2 wrong usage or missing input/build, 3 held by route.py.\n"
             "Related: plans/workflow/a1.json, plans/teacher-reads/, plans/a1-course/README.md, issue #14150"
@@ -4224,7 +4324,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_check.add_argument(
         "--verify-github-comments",
         action="store_true",
-        help="Open linked GitHub owner comment URLs and verify author, page, and fingerprint/decision.",
+        help="Open GitHub verdict and owner comments and verify the step, time, page and approval as applicable.",
     )
     p_check.add_argument("--issue-json", type=Path, default=None, help="Optional JSON dump of linked issue to check for open conditions.")
     pr_help = (
@@ -4241,6 +4341,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cond = sub.add_parser("check-conditions", help="Check ticket/PR JSON and optional A1 receipt for open conditions or review points.")
     p_cond.add_argument("--issue-json", type=Path, default=None, help="JSON file from `gh issue view --json title,body,comments`")
     p_cond.add_argument("--pr-json", type=Path, default=None, help=pr_help)
+    p_cond.add_argument("--linked-issues", action="store_true", help="Require a local ticket in --pr-json and fetch every linked ticket and comment via gh.")
     p_cond.add_argument("--receipt", type=Path, default=None, help="Optional A1 lesson receipt.json to check for unlistened sound doubts.")
     p_cond.add_argument("--label", default="publication", help="Label printed in fault lines.")
 
@@ -4302,8 +4403,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional explicit digest of the A1 receipt sound section (default: auto-computed from receipt.json).",
     )
-    p_rec.add_argument("--response-file", type=Path, default=None, help="Path to Neon's raw answer text to hash into response_sha256.")
-    p_rec.add_argument("--response-sha256", default=None, help="Explicit 64-char SHA-256 of Neon's answer text.")
+    p_rec.add_argument("--response-file", type=Path, required=True, help="UTF-8 public answer from Neon to keep with the record. Never include private instructions.")
+    for step in ("ukrainian_check", "final_read"):
+        p_rec.add_argument("--" + step.replace("_", "-") + "-url", help=f"Full GitHub verdict comment URL for {step} when required by the workflow.")
     p_rec.add_argument("--must-count", type=int, default=None, help="Count of MUST points in Neon's answer (must equal len(must)).")
     p_rec.add_argument("--before-fingerprint", default=None, help="Page fingerprint before repairs (required when any MUST is repaired).")
     p_rec.add_argument("--writer", default=None, help="Model or seat that wrote the lesson.")
@@ -4456,6 +4558,10 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             faults = check_open_conditions(
                 issue_data=issue_data, pr_data=pr_data, a1_receipt=receipt, label=args.label
             )
+            if args.linked_issues:
+                if pr_data is None:
+                    raise ValueError("--linked-issues needs --pr-json")
+                faults.extend(check_linked_tickets(pr_data))
             for fault in faults:
                 print(fault)
             print(f"{len(faults)} open condition(s)")
@@ -4543,11 +4649,10 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 if args.plan_sha256
                 else (sha256_bytes(build_plan_packet(args.page, root=root, extra_plan=args.plan).encode("utf-8")) if args.plan else None)
             )
-            response_sha = (
-                args.response_sha256
-                if args.response_sha256
-                else (sha256_file(args.response_file) if args.response_file else None)
-            )
+            response = args.response_file.read_text(encoding="utf-8")
+            if not response.strip():
+                raise ValueError("--response-file must contain a non-empty answer")
+            verdicts = {"ukrainian_check": args.ukrainian_check_url, "final_read": args.final_read_url}
             sound_run_arg = (
                 {"run_id": args.sound_run_id, "runner": args.sound_runner}
                 if args.sound_run_id and args.sound_runner
@@ -4568,7 +4673,8 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 plan_sha256=plan_sha,
                 sound_sha256=args.sound_sha256,
                 sound_check_run=sound_run_arg,
-                response_sha256=response_sha,
+                response=response,
+                verdicts={k: v for k, v in verdicts.items() if v},
                 must_count=args.must_count,
                 before_fingerprint=args.before_fingerprint,
                 writer=args.writer,

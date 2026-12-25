@@ -533,7 +533,7 @@ jobs:
           tmp_dir="$(mktemp -d "$RUNNER_TEMP/teacher-cond.XXXXXX")"
           trap 'rm -rf -- "$tmp_dir"' EXIT
           git diff --no-renames --name-only "${BASE_SHA:-origin/main}...HEAD" -- \
-            plans/teacher-reads/ plans/workflow/ site/src/data/a1/lessons/ site/src/data/bio/entries/ site/src/data/history/lessons/ \
+            plans/teacher-reads/ plans/workflow/ site/src/pages/a1/index.astro site/src/data/a1/lessons/ site/src/data/bio/entries/ site/src/data/history/lessons/ \
             > "$tmp_dir/changed-raw.txt"
           set +e
           grep -v '^plans/teacher-reads/before-check\.json$' "$tmp_dir/changed-raw.txt" > "$tmp_dir/changed.txt"
@@ -569,13 +569,7 @@ jobs:
             then . + {reviewThreads: ($pages | add)}
             else error("Missing review thread data") end
           ' "$tmp_dir/pr-fields.json" > "$tmp_dir/pr.json"
-          issue_args=()
-          linked_issue="$(jq -r '.body // ""' "$tmp_dir/pr.json" | grep -Eio '\b(?:closes|fixes|resolves)[[:space:]]+#[0-9]+' | grep -Eo '[0-9]+' | head -n 1 || true)"
-          if [ -n "$linked_issue" ]; then
-            gh issue view "$linked_issue" --repo "$REPO" --json title,body > "$tmp_dir/issue.json"
-            issue_args=(--issue-json "$tmp_dir/issue.json")
-          fi
-          .venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$tmp_dir/pr.json" "${issue_args[@]}"
+          .venv/bin/python -m scripts.review.teacher_read check-conditions --pr-json "$tmp_dir/pr.json" --linked-issues
 
   mdx-compiler:
     # Runs beside Frontend, which spent three minutes on these tests before its build.
