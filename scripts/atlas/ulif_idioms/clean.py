@@ -1,0 +1,685 @@
+"""Clean and structure ULIF and 2003 phraseology texts without loss or invention.
+
+Handles:
+- Lingvo DSL control markup in ``sources.db:frazeolohichnyi``:
+  ``[']X[/']`` / ``{[']}X{[/']}`` stress marks -> ``X`` + U+0301,
+  ``≤...≥`` -> ``[...]`` (the 2003 print/ULIF optional-component / editorial brackets),
+  ``{{</fras>}}``, ``<ID>...</ID>``, ``<fna>...</fna>``, ``<fras>``, ``<frases>``, ``|``,
+  and embedded ``{{...}}`` homonym-article separators.
+- ULIF ``div.p_cl`` HTML: strips tags cleanly, collapses ULIF's occasional doubled
+  combining acute (``\\u0301\\u0301`` -> ``\\u0301``), preserves stress and text verbatim.
+- Structural segmentation into ``headword_formula``, ``grammar_note``, numbered
+  ``senses`` (each with ``sense``, optional ``grammar_note``, and ``examples``
+  with ``text`` and ``author`` separated).
+- Hard guard rejecting forbidden sources (old Atlas articles, СУМ-11, Russian sources).
+"""
+
+from __future__ import annotations
+
+import html
+import re
+import unicodedata
+from dataclasses import asdict, dataclass, field
+from typing import Any
+
+ACUTE = "\u0301"
+
+ULIF_SOURCE_ID = "ulif"
+ULIF_CITATION = (
+    "«Словники України online», Український мовно-інформаційний фонд НАН України, "
+    "https://lcorp.ulif.org.ua/dictua/"
+)
+FRAZ_2003_SOURCE_ID = "frazeolohichnyi_2003"
+FRAZ_2003_CITATION = (
+    "Словник фразеологізмів української мови / уклад. В. М. Білоноженко та ін.; "
+    "відп. ред. В. О. Винник. Київ: Наукова думка, 2003. ISBN 966-00-0797-3 "
+    "(співавтор УМІФ НАН України)."
+)
+
+# Forbidden source guard (Requirement 6: no old Atlas articles, no СУМ-11, no Russian sources).
+ALLOWED_SOURCE_IDS = frozenset({ULIF_SOURCE_ID, FRAZ_2003_SOURCE_ID})
+FORBIDDEN_SOURCE_PATTERNS = re.compile(
+    r"(?:СУМ|SUM)[-_‐‑‒–— ]?11|sum\.in\.ua|slovnyk\.me/dict/sum/"
+    r"|atlas\.db|article_payloads|old_article|wiktionary_ru|gramota\.ru|dal\.|ozhegov|ushakov",
+    re.IGNORECASE,
+)
+
+# Control marks that must NEVER remain in cleaned text.
+RESIDUAL_CONTROL_RE = re.compile(r"['\]\[]?\[/?'\]|<ID>|<fna>|<fras>|<frases>|</ID>|</fna>|</fras>|</frases>|\{\{|\}\}|[≤≥|]")
+
+_STRESS_DSL_RE = re.compile(r"\{?\['\]\}?([^\[\]{}])\{?\[/'\]\}?")
+_XML_TAG_RE = re.compile(r"<ID>.*?</ID>|<[^>]+>|\|", re.DOTALL)
+_SUB_ARTICLE_SEP_RE = re.compile(r"\{\{.*?\}\}", re.DOTALL)
+_MULTI_ACUTE_RE = re.compile(r"\u0301+")
+_MULTI_SPACE_RE = re.compile(r"\s+")
+
+# Abbreviations whose trailing period does NOT end the headword clause or sense sentence.
+_NON_TERMINAL_ABBREVS = frozenset({
+    "т", "ін", "под", "сл", "дієсл", "ім", "прикм", "присл", "перев", "розм",
+    "книжн", "жарт", "діал", "заст", "зневажл", "лайл", "несхв", "ірон", "фам",
+    "вульг", "поет", "нар", "уроч", "знев", "осудл", "ритор", "філос", "іст",
+    "міфол", "бібл", "церк", "спец", "мед", "муз", "військ", "мор", "спорт",
+    "техн", "юр", "запереч", "одн", "мн", "безос", "наказ", "мин", "теп",
+    "майб", "інф", "дод", "прийм", "спол", "част", "займ", "числ", "виг",
+    "перен", "рідк", "рідше", "частіше", "укр", "рос", "лат", "гр", "фр",
+    "нім", "англ", "пол", "ст", "р", "рр", "м", "с", "тв", "вид", "пор",
+    "див", "напр", "тощо", "інш", "зменш", "пестл", "згруб", "підсил",
+    "евфем", "канц", "публ", "офіц", "етн", "фольк", "арх", "обл", "жарг",
+    "прост", "біол", "бот", "зоол", "анат", "геогр", "геол", "астр", "мат",
+    "фіз", "хім", "екон", "політ", "дип", "театр", "мист", "літ", "лінгв",
+    "грам", "друкар", "буд", "с.-г", "залізн", "авіа", "авто", "шах", "карт",
+    "мисл", "риб", "кулін", "шкільн", "студ",
+})
+
+# Register and grammar markers that begin a grammar/style note inside a headword or sense.
+_GRAMMAR_START_RE = re.compile(
+    r"(?:,\s*(?=(?:зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл|числ|займ|інф)\.|перев\.|розм\.|книжн\.|жарт\.|"
+    r"діал\.|заст\.|грубо|зневажл\.|лайл\.|несхв\.|ірон\.|фам\.|вульг\.|нар\.-поет\.|уроч\.|поет\.|"
+    r"безос\.|рідко|рідше|частіше|осудл\.|знев\.|ритор\.|бібл\.|церк\.|міфол\.|спец\.|іст\.|жарг\.|"
+    r"евфем\.|прост\.|фольк\.|у\s+знач\.|із\s+запереч\.|перен\.|підсил\.|згруб\.|зменш\.|пестл\.|"
+    r"у\s+формі|у\s+ролі|тільки\s+в|звичайно|при\s+зверт\.|у\s+відповідь))|"
+    r"\s+(?=(?:у\s+|в\s+|до\s+|від\s+|од\s+|на\s+|з\s+|із\s+|зі\s+|про\s+|за\s+|під\s+|над\s+|перед\s+|"
+    r"між\s+|для\s+|по\s+|при\s+|через\s+|проти\s+|серед\s+|коло\s+|біля\s+)?"
+    r"(?:кого|чого|кому|чому|ким|чим|чий|чия|чиє|чиї|який|яка|яке|які)(?:[\s,/()—–-]|$)|"
+    r"і\s+без\s+додатка|без\s+додатка|зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл)\.))",
+    re.IGNORECASE,
+)
+
+# Leading sense-level grammar/valency/register prefix right after "1." / "2." (e.g. "зі сл. роби́ти, працюва́ти і под. Недбало...").
+_SENSE_GRAMMAR_PREFIX_RE = re.compile(
+    r"^((?:(?:у\s+|в\s+|до\s+|від\s+|од\s+|на\s+|з\s+|із\s+|зі\s+|про\s+|за\s+|під\s+|над\s+|перед\s+|"
+    r"між\s+|для\s+|по\s+|при\s+|через\s+)?"
+    r"(?:кого|чого|кому|чому|ким|чим|чий|чия|чиє|чиї|де|куди|звідки|коли|як)|"
+    r"зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл|інф)\.|перев\.|розм\.|книжн\.|жарт\.|діал\.|заст\.|"
+    r"грубо|зневажл\.|лайл\.|несхв\.|ірон\.|фам\.|вульг\.|нар\.-поет\.|уроч\.|поет\.|безос\.|"
+    r"рідко|рідше|частіше|осудл\.|знев\.|у\s+знач\.|із\s+запереч\.|у\s+формі|тільки\s+в|"
+    r"і\s+без\s+додатка|без\s+додатка)[^.]{0,140}?(?:(?:т\.?\s*ін|под|сл|дієсл|ім|прикм|перев|розм|книжн|"
+    r"жарт|діал|заст|зневажл|лайл|несхв|ірон|фам|вульг|поет|уроч|безос|запереч|одн|мн)\.)*)\.\s+(?=[А-ЯІЇЄҐ])",
+)
+
+# Author citation at the end of an example: "(М. Стельмах)", "(Панас Мирний)", "(Укр. пісні)", "(З газети)", "(І. Нечуй-Левицький)".
+_EXAMPLE_END_RE = re.compile(
+    r"\(([^()]{2,90})\)\s*(?:[.;]|$)",
+)
+
+# Recognizes an author/source citation parenthetical vs an ordinary inline parenthetical inside a quote.
+_AUTHOR_CITE_RE = re.compile(
+    r"^(?:"
+    r"[А-ЯІЇЄҐ]\.\s*(?:[А-ЯІЇЄҐ]\.\s*)?[А-ЯІЇЄҐ][а-яіїєґ'’ʼ-]+(?:-[А-ЯІЇЄҐ][а-яіїєґ'’ʼ-]+)*"  # І. Франко, І. Нечуй-Левицький
+    r"|(?:Панас|Леся|Марко|Остап|Іван|Тарас|Григорій|Олесь|Василь|Михайло|Юрій|Борис|Дмитро|Максим|Павло|"
+    r"Степан|Петро|Олександр|Олена|Ольга|Наталя|Ліна|Ганна|Софія|Данило|Семен|Пантелеймон|Григір|Євген|"
+    r"Володимир|Андрій|Анатолій|Віктор|Микола|Сергій|Федір|Яків|Ярослав|Роман|Кость|Архип|Гнат|Левко|"
+    r"Сава|Валер['’ʼ]ян|Тодось|Улас|Олекса|Ірина|Зінаїда|Любов|Катря|Надія|Марія|Оксана)\s+"
+    r"[А-ЯІЇЄҐ][а-яіїєґ'’ʼ-]+(?:-[А-ЯІЇЄҐ][а-яіїєґ'’ʼ-]+)*"  # Панас Мирний, Леся Українка, Марко Вовчок
+    r"|З\s+(?:газети|газет|журналу|журналів|радіо|телепередачі|виступу|доповіді|листа|щоденника|народних\s+уст|уст\s+народу|нар\.\s*уст|фольклору|пісні|казки|літопису|Біблії|книги|твору|інтерв['’ʼ]ю|кінофільму).*"
+    r"|Укр\.\s*(?:пісні|нар\.\s*(?:пісні|казки|думи|присл\.|приказки)|думи|казки|присл\.|приказки|балади|драми|байки|легенди).*"
+    r"|Нар\.\s*(?:пісні|казки|думи|творчість|присл\.|приказки|лірика|гумор|сатира).*"
+    r"|Українські\s+.*"
+    r"|Народн[іа]\s+.*"
+    r"|Минуле\s+укр\.\s+театру.*"
+    r"|Історія\s+.*"
+    r"|Слово\s+про\s+.*"
+    r"|Літопис\s+.*"
+    r"|Біблія.*"
+    r"|Євангеліє.*"
+    r"|Фольклор.*"
+    r"|Прислів['’ʼ]я.*"
+    r"|Загадки.*"
+    r"|Колядки.*"
+    r"|Пісні\s+.*"
+    r"|Казки\s+.*"
+    r"|Думи.*"
+    r"|Байки.*"
+    r"|Із\s+(?:газети|журналу|книги|літопису|пісні|казки|нар\.).*"
+    r"|Антологія\s+.*"
+    r"|Хрестоматія\s+.*"
+    r"|Номис.*"
+    r"|Франко.*"
+    r"|Котляревський.*"
+    r"|Шевченко.*"
+    r"|Квітка-Основ['’ʼ]яненко.*"
+    r"|Карпенко-Карий.*"
+    r"|Коцюбинський.*"
+    r"|Старицький.*"
+    r"|Кропивницький.*"
+    r"|Грінченко.*"
+    r"|Куліш.*"
+    r"|Сковорода.*"
+    r"|Гребінка.*"
+    r"|Гулак-Артемовський.*"
+    r"|Руданський.*"
+    r"|Тичина.*"
+    r"|Рильський.*"
+    r"|Сосюра.*"
+    r"|Гончар.*"
+    r"|Стельмах.*"
+    r"|Довженко.*"
+    r"|Яновський.*"
+    r"|Головко.*"
+    r"|Смолич.*"
+    r"|Панч.*"
+    r"|Вишня.*"
+    r"|Козланюк.*"
+    r"|Тютюнник.*"
+    r"|Загребельний.*"
+    r"|Бажан.*"
+    r"|Малишко.*"
+    r"|Первомайський.*"
+    r"|Збанацький.*"
+    r"|Дмитерко.*"
+    r"|Собко.*"
+    r"|Козаченко.*"
+    r"|Шиян.*"
+    r"|Рудь.*"
+    r"|Кучер.*"
+    r"|Минко.*"
+    r"|Цюпа.*"
+    r"|Мушкетик.*"
+    r"|Земляк.*"
+    r"|Іваничук.*"
+    r"|Дрозд.*"
+    r"|Шевчук.*"
+    r"|Костенко.*"
+    r"|Симоненко.*"
+    r"|Вінграновський.*"
+    r"|Драч.*"
+    r"|Павличко.*"
+    r"|Олійник.*"
+    r"|Стус.*"
+    r"|Кобилянська.*"
+    r"|Стефаник.*"
+    r"|Мартович.*"
+    r"|Черемшина.*"
+    r"|Хоткевич.*"
+    r"|Винниченко.*"
+    r"|Підмогильний.*"
+    r"|Хвильовий.*"
+    r"|Куліш.*"
+    r"|Антоненко-Давидович.*"
+    r"|Багряний.*"
+    r"|Самчук.*"
+    r"|Осьмачка.*"
+    r"|Барка.*"
+    r"|Маланюк.*"
+    r"|Олесь.*"
+    r"|Вороний.*"
+    r"|Тесленко.*"
+    r"|Васильченко.*"
+    r"|Копиленко.*"
+    r"|Корнійчук.*"
+    r"|Ле.*"
+    r"|Скляренко.*"
+    r"|Тулуб.*"
+    r"|Вільде.*"
+    r"|Ільченко.*"
+    r"|Логвиненко.*"
+    r"|Гордієнко.*"
+    r"|Чабанівський.*"
+    r"|Журахович.*"
+    r"|Большак.*"
+    r"|Гуцало.*"
+    r"|Щербак.*"
+    r"|Яворівський.*"
+    r"|Федорів.*"
+    r"|Владко.*"
+    r"|Трублаїні.*"
+    r"|Донченко.*"
+    r"|Іваненко.*"
+    r"|Забіла.*"
+    r"|Воронько.*"
+    r"|Сенченко.*"
+    r"|Шовкопляс.*"
+    r"|Рябокляч.*"
+    r"|Бойченко.*"
+    r"|Бедзик.*"
+    r"|Хижняк.*"
+    r"|Міщенко.*"
+    r"|Качура.*"
+    r"|Досвітній.*"
+    r"|Епік.*"
+    r"|Ірчан.*"
+    r"|Кириленко.*"
+    r"|Микитенко.*"
+    r"|Кочерга.*"
+    r"|Мамонтов.*"
+    r"|Кротевич.*"
+    r"|Бурлака.*"
+    r"|Чорнобривець.*"
+    r"|Автомонов.*"
+    r"|Баш.*"
+    r"|Близнець.*"
+    r"|Гжицький.*"
+    r"|Гримайло.*"
+    r"|Дашкієв.*"
+    r"|Десняк.*"
+    r"|Зарудний.*"
+    r"|Земляк.*"
+    r"|Ільницький.*"
+    r"|Канівець.*"
+    r"|Кібець.*"
+    r"|Коломієць.*"
+    r"|Кондратенко.*"
+    r"|Крижанівський.*"
+    r"|Лебідь.*"
+    r"|Лісовий.*"
+    r"|Лозовий.*"
+    r"|Масенко.*"
+    r"|Мельник.*"
+    r"|Мордовець.*"
+    r"|Муратов.*"
+    r"|Нагнибіда.*"
+    r"|Нехода.*"
+    r"|Носенко.*"
+    r"|Опанасенко.*"
+    r"|Палажченко.*"
+    r"|Пільгук.*"
+    r"|Підсуха.*"
+    r"|Познанська.*"
+    r"|Полторацький.*"
+    r"|Речмедін.*"
+    r"|Романівська.*"
+    r"|Руденко.*"
+    r"|Свідзінський.*"
+    r"|Сиротюк.*"
+    r"|Смілянський.*"
+    r"|Соколов.*"
+    r"|Стаднюк.*"
+    r"|Степанюк.*"
+    r"|Стороженко.*"
+    r"|Ткач.*"
+    r"|Томчаній.*"
+    r"|Упеник.*"
+    r"|Усенко.*"
+    r"|Фомін.*"
+    r"|Хорунжий.*"
+    r"|Чендей.*"
+    r"|Чорний.*"
+    r"|Шаповал.*"
+    r"|Шеремет.*"
+    r"|Шпорта.*"
+    r"|Юхвід.*"
+    r"|Ярош.*"
+    r")[.,\s\d-]*$"
+)
+
+# Numbered sense boundary: ". 1. " or ") 2. " or ". 2. " (not an abbreviation like "1." inside a date).
+_SENSE_NUM_RE = re.compile(r"(?:^|(?<=[.!?)]\s)|(?<=[.!?)]))(\d+)\.\s+")
+
+
+@dataclass(frozen=True)
+class ParsedExample:
+    text: str
+    author: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"text": self.text, "author": self.author}
+
+
+@dataclass(frozen=True)
+class ParsedSense:
+    number: int | None
+    grammar_note: str
+    sense: str
+    examples: list[ParsedExample] = field(default_factory=list)
+    sub_variants: list[dict[str, Any]] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "number": self.number,
+            "grammar_note": self.grammar_note,
+            "sense": self.sense,
+            "examples": [ex.to_dict() for ex in self.examples],
+            "sub_variants": list(self.sub_variants),
+        }
+
+
+@dataclass(frozen=True)
+class ParsedIdiomArticle:
+    headword_formula: str
+    grammar_note: str
+    homonym_number: int | None
+    senses: list[ParsedSense]
+    clean_text: str
+    source_id: str
+    source_citation: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "headword_formula": self.headword_formula,
+            "grammar_note": self.grammar_note,
+            "homonym_number": self.homonym_number,
+            "senses": [s.to_dict() for s in self.senses],
+            "clean_text": self.clean_text,
+            "source_id": self.source_id,
+            "source_citation": self.source_citation,
+        }
+
+
+def validate_no_forbidden_sources(source_id: str, text: str = "") -> None:
+    """Fail closed if a forbidden source (old Atlas, СУМ-11, Russian) is passed."""
+    if source_id not in ALLOWED_SOURCE_IDS:
+        raise ValueError(f"forbidden or unregistered idiom source_id: {source_id!r}")
+    if text and FORBIDDEN_SOURCE_PATTERNS.search(text):
+        raise ValueError(f"forbidden source marker detected in text for {source_id!r}")
+
+
+def _normalize_whitespace_and_stress(text: str) -> str:
+    text = unicodedata.normalize("NFC", text)
+    text = _MULTI_ACUTE_RE.sub(ACUTE, text)
+    text = text.replace("\xa0", " ")
+    return _MULTI_SPACE_RE.sub(" ", text).strip()
+
+
+def clean_frazeolohichnyi_headwords(raw_word: str) -> list[str]:
+    """Strip Lingvo XML/brace control markup from ``frazeolohichnyi.word``."""
+    stripped = _XML_TAG_RE.sub("\x01", raw_word)
+    stripped = re.sub(r"[{}≤≥]", " ", stripped)
+    out: list[str] = []
+    for piece in stripped.split("\x01"):
+        cleaned = _normalize_whitespace_and_stress(piece).strip()
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out
+
+
+def clean_frazeolohichnyi_definition(raw_definition: str) -> list[str]:
+    """Clean one ``frazeolohichnyi.definition`` row into 1+ clean article strings.
+
+    Removes every Lingvo DSL control mark:
+    - ``[']X[/']`` and ``{[']}X{[/']}`` -> ``X`` + U+0301 (exact source stress)
+    - ``≤`` / ``≥`` -> ``[`` / ``]`` (original 2003 print brackets)
+    - ``{{...}}`` embedded homonym-article separators -> splits into separate articles
+    - Any stray XML tag or unmatched brace is removed cleanly.
+    """
+    text = html.unescape(raw_definition)
+    # Split merged homonym entries on {{...}} BEFORE stripping stress, because the {{...}}
+    # block itself contains a duplicate index headword for the second homonym article.
+    parts = _SUB_ARTICLE_SEP_RE.split(text)
+    cleaned_articles: list[str] = []
+    for part in parts:
+        part = _STRESS_DSL_RE.sub(lambda m: m.group(1) + ACUTE, part)
+        part = part.replace("≤", "[").replace("≥", "]")
+        part = _XML_TAG_RE.sub(" ", part)
+        part = part.replace("{", "").replace("}", "")
+        part = _normalize_whitespace_and_stress(part)
+        if part:
+            cleaned_articles.append(part)
+    return cleaned_articles
+
+
+def clean_ulif_pcl_html(raw_html: str) -> str:
+    """Clean ULIF's ``div.p_cl`` HTML into plain text with source stress intact.
+
+    Preserves combining acute marks (collapsing ULIF's doubled ``\\u0301\\u0301``
+    artifact to a single U+0301), normalizes ``&nbsp;`` and inline spacing, and
+    strips all HTML tags without shortening or inventing any text.
+    """
+    text = re.sub(r"<br\s*/?>", " ", raw_html, flags=re.IGNORECASE)
+    text = re.sub(r"</p>\s*<p[^>]*>", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text)
+    text = _normalize_whitespace_and_stress(text)
+    # Fix ULIF HTML spacing artifacts around punctuation like " ." or " ," or "Г . Хоткевич"
+    text = re.sub(r"\s+([,;:!?])", r"\1", text)
+    text = re.sub(r"([(\[«])\s+", r"\1", text)
+    text = re.sub(r"\s+([)\]»])", r"\1", text)
+    # Normalize "1. " glued directly after a period: ").2." -> "). 2."
+    text = re.sub(r"([.!?)\]])(\d+\.\s+)", r"\1 \2", text)
+    return text.strip()
+
+
+def _is_non_terminal_period(text: str, dot_pos: int) -> bool:
+    """Return True if the period at *dot_pos* ends an abbreviation, not a sentence."""
+    before = text[:dot_pos].rstrip()
+    if not before:
+        return True
+    # Check ellipsis ".." or "..."
+    if before.endswith("."):
+        return True
+    # Single-letter initial like "М." or "І."
+    if re.search(r"(?:^|[\s(—–-])([А-ЯІЇЄҐ])$", before):
+        return True
+    word_m = re.search(r"([а-яіїєґА-ЯІЇЄҐ'-]+)$", before.replace(ACUTE, ""))
+    if word_m:
+        token = word_m.group(1).lower().strip("-")
+        if token in _NON_TERMINAL_ABBREVS:
+            return True
+    return False
+
+
+def _find_sentence_end(text: str, start: int = 0) -> int | None:
+    """Find the index of the first real sentence-ending punctuation (. / ! / ?) from *start*."""
+    depth_paren = 0
+    depth_bracket = 0
+    i = start
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "(":
+            depth_paren += 1
+        elif ch == ")" and depth_paren > 0:
+            depth_paren -= 1
+        elif ch == "[":
+            depth_bracket += 1
+        elif ch == "]" and depth_bracket > 0:
+            depth_bracket -= 1
+        elif depth_paren == 0 and depth_bracket == 0 and ch in ".!?":
+            # Skip multi-dot ellipsis like ".." or "..."
+            if ch == "." and i + 1 < n and text[i + 1] == ".":
+                while i + 1 < n and text[i + 1] == ".":
+                    i += 1
+                i += 1
+                continue
+            if ch == "." and _is_non_terminal_period(text, i):
+                i += 1
+                continue
+            # Must be end of string or followed by whitespace + uppercase/digit/dash/quote/bracket
+            if i + 1 == n:
+                return i
+            if text[i + 1].isspace():
+                rest = text[i + 1 :].lstrip()
+                if not rest or rest[0].isupper() or rest[0].isdigit() or rest[0] in "—–-«\"„[":
+                    return i
+        i += 1
+    return None
+
+
+def _split_headword_and_grammar(head_block: str) -> tuple[str, str]:
+    """Separate the idiom headword formula from trailing valency/register notes."""
+    m = _GRAMMAR_START_RE.search(head_block)
+    if m is None:
+        return head_block.strip(" ,;"), ""
+    pos = m.start()
+    # Do not split inside parentheses or square brackets.
+    prefix = head_block[:pos]
+    if prefix.count("(") != prefix.count(")") or prefix.count("[") != prefix.count("]"):
+        # Search for next match outside parens/brackets
+        for m2 in _GRAMMAR_START_RE.finditer(head_block, pos + 1):
+            p2 = head_block[: m2.start()]
+            if p2.count("(") == p2.count(")") and p2.count("[") == p2.count("]"):
+                return p2.strip(" ,;"), head_block[m2.start() :].lstrip(" ,;").strip()
+        return head_block.strip(" ,;"), ""
+    return prefix.strip(" ,;"), head_block[pos:].lstrip(" ,;").strip()
+
+
+def _split_examples_block(examples_text: str) -> tuple[list[ParsedExample], list[dict[str, Any]]]:
+    """Split a block of literary citations into ``(examples, sub_variants)``.
+
+    Examples in the 2003/ULIF dictionary are separated by ``;`` or ``.`` after
+    ``(<Author>)``. A sub-variant headword (stressed lowercase phrase followed by
+    ``.`` before its own example, e.g. ``ада́мові слі́зки. А я совітував... (Т. Шевченко).``)
+    is preserved either as a ``sub_variants`` item or kept intact without dropping text.
+    """
+    text = examples_text.strip()
+    if not text:
+        return [], []
+
+    examples: list[ParsedExample] = []
+    sub_variants: list[dict[str, Any]] = []
+    cursor = 0
+    current_sub_head: str | None = None
+
+    for m in _EXAMPLE_END_RE.finditer(text):
+        author_cand = m.group(1).strip()
+        if not _AUTHOR_CITE_RE.match(author_cand):
+            continue
+        seg = text[cursor : m.start()].strip()
+        cursor = m.end()
+        # Strip leading ";" or "." separator left over from previous example
+        seg = seg.lstrip("; ").strip()
+        if not seg:
+            continue
+
+        # Check if segment starts with an embedded sub-variant headword (lowercase/stressed + ". " + quote)
+        sub_m = re.match(r"^([а-яіїєґА-ЯІЇЄҐ][^.!?]{2,95}?)\.\s+(?=[А-ЯІЇЄҐ—–\[«\"-])", seg)
+        if sub_m and ACUTE in sub_m.group(1) and not seg.startswith(("—", "–", "[")):
+            cand_head = sub_m.group(1).strip()
+            # Sub-variant headwords are short phraseological forms, not full narrative sentences.
+            if len(cand_head.split()) <= 10 and cand_head[0].islower():
+                current_sub_head = cand_head
+                seg = seg[sub_m.end() :].strip()
+
+        ex = ParsedExample(text=seg, author=author_cand)
+        if current_sub_head is not None:
+            sub_variants.append({"variant_headword": current_sub_head, "example": ex.to_dict()})
+        else:
+            examples.append(ex)
+
+    # Never drop trailing text if an example had no parenthetical author!
+    remainder = text[cursor:].lstrip("; ").strip()
+    if remainder:
+        if current_sub_head is not None:
+            sub_variants.append(
+                {"variant_headword": current_sub_head, "example": ParsedExample(text=remainder, author=None).to_dict()}
+            )
+        else:
+            examples.append(ParsedExample(text=remainder, author=None))
+
+    return examples, sub_variants
+
+
+def _parse_single_sense_body(number: int | None, body: str) -> ParsedSense:
+    """Parse one sense body into ``(grammar_note, sense_definition, examples, sub_variants)``."""
+    text = body.strip()
+    grammar_note = ""
+    gm = _SENSE_GRAMMAR_PREFIX_RE.match(text)
+    if gm:
+        grammar_note = gm.group(1).strip(" ,.")
+        text = text[gm.end() :].strip()
+
+    # Find where the sense definition ends and examples begin.
+    # In the 2003/ULIF dictionary, the definition is 1+ sentences before the first
+    # example sentence (which ends in an author citation "(Author)").
+    # Strategy: locate the sentence boundary right after the definition sentence(s).
+    # Usually the definition is the FIRST sentence; if no author citation exists in the
+    # remainder, check whether there is a second sentence that's an unattributed example.
+    end_idx = _find_sentence_end(text, 0)
+    if end_idx is None:
+        return ParsedSense(number=number, grammar_note=grammar_note, sense=text, examples=[], sub_variants=[])
+
+    sense_def = text[: end_idx + 1].strip()
+    rest = text[end_idx + 1 :].strip()
+    if not rest:
+        return ParsedSense(number=number, grammar_note=grammar_note, sense=sense_def, examples=[], sub_variants=[])
+
+    # Check if rest starts with a second definition clause (e.g. "// Nuance. Example (Author).")
+    if rest.startswith("//"):
+        # Keep the nuance inside sense_def if followed by examples, splitting at its sentence end.
+        nuance_end = _find_sentence_end(rest, 2)
+        if nuance_end is not None:
+            sense_def = f"{sense_def} {rest[: nuance_end + 1].strip()}"
+            rest = rest[nuance_end + 1 :].strip()
+
+    examples, sub_variants = _split_examples_block(rest)
+    return ParsedSense(
+        number=number,
+        grammar_note=grammar_note,
+        sense=sense_def,
+        examples=examples,
+        sub_variants=sub_variants,
+    )
+
+
+def parse_idiom_article(
+    clean_text: str,
+    *,
+    source_id: str,
+    source_citation: str | None = None,
+) -> ParsedIdiomArticle:
+    """Structure a cleaned ULIF or 2003 idiom article into headword, grammar, senses, and examples.
+
+    Guarantees:
+    - No forbidden source (enforces ``validate_no_forbidden_sources``).
+    - No residual Lingvo DSL / HTML control marks.
+    - Nothing invented, nothing shortened: full ``clean_text`` is preserved verbatim.
+    """
+    validate_no_forbidden_sources(source_id, clean_text)
+    if RESIDUAL_CONTROL_RE.search(clean_text):
+        raise ValueError(f"uncleaned control marks remain in article text: {clean_text[:120]!r}")
+
+    citation = source_citation or (ULIF_CITATION if source_id == ULIF_SOURCE_ID else FRAZ_2003_CITATION)
+    working = _normalize_whitespace_and_stress(clean_text)
+
+    # Optional leading homonym article number ("1 б'ю...", "2 влучати...")
+    homonym_number: int | None = None
+    hm = re.match(r"^(\d+)\s+(?!\.)", working)
+    if hm:
+        homonym_number = int(hm.group(1))
+        working = working[hm.end() :].strip()
+
+    # Split headword+grammar block from senses/body at the first terminal period/exclamation/question.
+    head_end = _find_sentence_end(working, 0)
+    if head_end is None:
+        headword_formula, grammar_note = _split_headword_and_grammar(working)
+        return ParsedIdiomArticle(
+            headword_formula=headword_formula,
+            grammar_note=grammar_note,
+            homonym_number=homonym_number,
+            senses=[],
+            clean_text=clean_text,
+            source_id=source_id,
+            source_citation=citation,
+        )
+
+    head_block = working[:head_end].strip()
+    # Keep terminal ! or ? as part of the headword formula (e.g. "а там хоч і не розвидняйсь!")
+    if working[head_end] in "!?":
+        head_block = working[: head_end + 1].strip()
+    body = working[head_end + 1 :].strip()
+
+    headword_formula, grammar_note = _split_headword_and_grammar(head_block)
+
+    # Check for numbered senses: "1. ... 2. ... 3. ..."
+    senses: list[ParsedSense] = []
+    if re.match(r"^1\.\s+", body):
+        # Find ascending sense numbers 1., 2., 3., ... outside quotes/parentheses
+        markers: list[tuple[int, int, int]] = []
+        expected = 1
+        for m in _SENSE_NUM_RE.finditer(body):
+            num = int(m.group(1))
+            if num == expected:
+                # Ensure not inside parentheses
+                prefix = body[: m.start()]
+                if prefix.count("(") == prefix.count(")"):
+                    markers.append((m.start(), m.end(), num))
+                    expected += 1
+        for idx, (_s, content_start, num) in enumerate(markers):
+            content_end = markers[idx + 1][0] if idx + 1 < len(markers) else len(body)
+            senses.append(_parse_single_sense_body(num, body[content_start:content_end]))
+    elif body:
+        senses.append(_parse_single_sense_body(None, body))
+
+    return ParsedIdiomArticle(
+        headword_formula=headword_formula,
+        grammar_note=grammar_note,
+        homonym_number=homonym_number,
+        senses=senses,
+        clean_text=clean_text,
+        source_id=source_id,
+        source_citation=citation,
+    )
+
+
+def article_to_dict(article: ParsedIdiomArticle) -> dict[str, Any]:
+    """Serialize a ``ParsedIdiomArticle`` to a JSON-compatible dictionary."""
+    return asdict(article)
