@@ -1,0 +1,109 @@
+---
+// The A1 entrance: the way through the course, in the form of the lives and the history entrance.
+import '../entrance/entrance.css';
+import './a1.css';
+import './way.css';
+import register from '../art/register.json';
+import Scene from '../entrance/Scene.astro';
+import TrailPostShell from '../shell/TrailPostShell.astro';
+import Able from './Able.astro';
+import Lessons from './Lessons.astro';
+import Start from './Start.astro';
+import { openLine, openState, type Unit } from './course';
+import { FREE, LANGUAGE, STEPS, TIME } from './words';
+
+interface Props {
+  units: Unit[];
+}
+const { units } = Astro.props;
+const isClosed = (unit: Unit) => unit.lessons.every((lesson) => !lesson.href);
+---
+<TrailPostShell lang="en" title="Ukrainian for beginners" section={{ href: Astro.url.pathname, name: 'Ukrainian for beginners' }}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <a slot="tools" href="#course">All lessons</a>
+  <div class="wrap way a1 a1-way">
+    <div class="hero">
+      <div class="hail">
+        <h1>Ukrainian from the beginning</h1>
+        <p class="lead" data-for="new">A course for people who don’t know a single Ukrainian letter yet.</p>
+        <Start units={units} />
+        <p class="state">{openLine(units)} {FREE}</p>
+        <p class="choices jump"><a href="#course">See the whole course</a></p>
+      </div>
+      <figure class="cover">
+        <Scene id="bend" />
+        <figcaption>
+          Drawn for this site after decorated eggs in the Ivan Honchar Museum, Kyiv:{' '}
+          <a href="https://honchar.org.ua/collections/detail/1584">a horse</a> by day,{' '}
+          <a href="https://honchar.org.ua/collections/detail/1695">a bird</a> by night
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="about">
+      <h2>What a lesson is like</h2>
+      <p>{TIME} {LANGUAGE}</p>
+      <ol class="steps">
+        {STEPS.map(({ name, text }) => <li><b>{name}</b><span>{text}</span></li>)}
+      </ol>
+    </section>
+
+    <section class="about">
+      <h2>What you can do after the course</h2>
+      <Able units={units} />
+    </section>
+
+    <section id="course" class="about">
+      <h2>The whole course</h2>
+      <p>{units.length} units with {units.flatMap((unit) => unit.lessons).length} lessons take you from the alphabet to a conversation about your life. Each unit ends with a review that brings no new words.</p>
+      <nav class="rail" aria-label="Units">
+        <ol>
+          {units.map((unit) => (
+            <li class:list={{ empty: isClosed(unit) }}>
+              <a href={`#unit-${unit.number}`}><small>Unit {unit.number}{!isClosed(unit) && `, ${openState(unit)}`}</small><b>{unit.title}</b></a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </section>
+    {units.map((unit) => {
+      const state = openState(unit);
+      // A unit to come is one row: it opens to show its lessons.
+      return isClosed(unit) ? (
+        <details id={`unit-${unit.number}`} class="coming">
+          <summary>
+            <Scene id={unit.scene} />
+            <small>Unit {unit.number}: {unit.lessons.length} lessons, {state}</small>
+            <h3>{unit.title}</h3>
+            <span>{unit.goal}</span>
+          </summary>
+          <p class="wait">These lessons are not open yet.</p>
+          <Lessons unit={unit} />
+        </details>
+      ) : (
+        <section id={`unit-${unit.number}`} class="era">
+          <Scene id={unit.scene} />
+          <div class="body">
+            <p class="years">Unit {unit.number}<em>{state}</em></p>
+            <h3>{unit.title}</h3>
+            <p class="gist">{unit.goal}</p>
+            <Lessons unit={unit} />
+          </div>
+        </section>
+      );
+    })}
+    <details class="credits">
+      <summary>The drawings and the museum objects behind them</summary>
+      <p>The drawings were made for this site. They are free interpretations, and the faces are invented.</p>
+      <ul>
+        {units.map(({ number, scene }) => register.scenes[scene].sources.map(({ object, url }) => (
+          <li>Unit {number}: <a href={url}>{object}</a></li>
+        )))}
+      </ul>
+    </details>
+  </div>
+</TrailPostShell>
+<script>
+  import { initReturn } from './last-lesson';
+  initReturn();
+</script>

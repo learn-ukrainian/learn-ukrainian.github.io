@@ -1,0 +1,19 @@
+---
+// The lessons of one unit. An open one is a link; another says in words that it is coming.
+import type { Unit } from './course';
+
+interface Props {
+  unit: Unit;
+}
+const { number, lessons } = Astro.props.unit;
+const some = lessons.some((lesson) => lesson.href);
+---
+<ol class="lessons" aria-label={`Lessons of unit ${number}`}>
+  {lessons.map(({ number, title, href }) => (
+    <li>
+      <i>{number}</i>
+      {href ? <a href={href} data-lesson={number} data-title={title}>{title}</a> : <span>{title}</span>}
+      {href ? <em class="tag">Open</em> : some && <em>coming</em>}
+    </li>
+  ))}
+</ol>
