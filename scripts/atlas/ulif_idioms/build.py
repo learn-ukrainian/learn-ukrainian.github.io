@@ -46,7 +46,7 @@ from scripts.atlas.ulif_idioms.extract import (
     extract_ulif_phraseology,
     resolve_homonym_links,
 )
-from scripts.atlas.ulif_idioms.fetch import IdiomFetchLedger, build_open_fetch_list
+from scripts.atlas.ulif_idioms.fetch import LEDGER_FILENAME, IdiomFetchLedger, build_open_fetch_list
 from scripts.atlas.ulif_idioms.match import (
     EQUIVALENCE_SAMPLE_SIZE,
     load_frazeolohichnyi_index,
@@ -74,9 +74,16 @@ def build_idioms_dataset(
     output_dir: Path,
     fetch_state_dir: Path | None = None,
     proof_sample_size: int = EQUIVALENCE_SAMPLE_SIZE,
+    min_proof_sample_size: int = EQUIVALENCE_SAMPLE_SIZE,
+    allow_missing_raw: bool = False,
     skip_corpus_freq: bool = False,
 ) -> dict[str, Any]:
-    """Run the full offline assembly pipeline and write artifacts to *output_dir*."""
+    """Run the full offline assembly pipeline and write artifacts to *output_dir*.
+
+    Fails closed when ``corpus.missing_raw_count > 0`` unless ``allow_missing_raw=True``.
+    Requires at least ``min_proof_sample_size`` dual-attested idioms (default 200) to
+    authorize the 2003 dictionary join.
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
 
     corpus = extract_ulif_phraseology(
@@ -84,13 +91,23 @@ def build_idioms_dataset(
         raw_cache_db=raw_cache_db,
         sources_db=sources_db,
     )
+    if corpus.missing_raw_count > 0 and not allow_missing_raw:
+        raise RuntimeError(
+            f"missing or empty raw ULIF phraseology pages ({corpus.missing_raw_count}): "
+            f"{corpus.missing_raw_entries[:10]}; pass allow_missing_raw=True only for partial recovery."
+        )
     fraz_index = load_frazeolohichnyi_index(sources_db)
-    proof = prove_ulif_2003_equivalence(corpus, fraz_index, sample_size=proof_sample_size)
+    proof = prove_ulif_2003_equivalence(
+        corpus,
+        fraz_index,
+        sample_size=proof_sample_size,
+        min_sample_size=min_proof_sample_size,
+    )
 
     # Load any previously fetched ULIF idioms from resumable fetch ledger
     fetched_texts: dict[str, tuple[str, str]] = {}
     if fetch_state_dir is not None:
-        fetch_ledger_path = fetch_state_dir / "idiom_fetch_ledger.sqlite"
+        fetch_ledger_path = fetch_state_dir / LEDGER_FILENAME
         if fetch_ledger_path.exists():
             fl = IdiomFetchLedger(fetch_ledger_path)
             try:
@@ -228,6 +245,8 @@ def build_idioms_dataset(
         },
         "counts": {
             "ulif_phraseology_pages": corpus.page_count,
+            "ulif_missing_raw_pages": corpus.missing_raw_count,
+            "ulif_missing_raw_entries": corpus.missing_raw_entries,
             "ulif_raw_links": corpus.total_links,
             "resolved_word_idiom_links": len(resolved_links),
             "distinct_ulif_idioms": len(records),
@@ -298,7 +317,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--ledger-db", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--fetch-state-dir", type=Path, default=None)
-    parser.add_argument("--proof-sample-size", type=int, default=EQUIVALENCE_SAMPLE_SIZE)
+    parser.add_argument("--allow-missing-raw", action="store_true")
     parser.add_argument("--skip-corpus-freq", action="store_true")
     args = parser.parse_args(argv)
 
@@ -308,7 +327,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         ledger_db=args.ledger_db,
         output_dir=args.output_dir,
         fetch_state_dir=args.fetch_state_dir,
-        proof_sample_size=args.proof_sample_size,
+        allow_missing_raw=args.allow_missing_raw,
         skip_corpus_freq=args.skip_corpus_freq,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))

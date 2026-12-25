@@ -1,9 +1,9 @@
 """Careful, resumable ULIF phraseology fetcher built on ``fetch_ulif_homonyms`` (#14568).
 
 Reuses ``scripts.lexicon.runner.fetch_ulif_homonyms`` (``PoliteClient``, ``USER_AGENT``,
-``MIN_DELAY_SECONDS``, ``RunnerLock``, view-state helpers, and ``ulif_raw_cache``) to
-fetch individual idiom entries from ULIF's ``ctl00$ContentPlaceHolder1$phras_lb``
-list box for names still open after offline matching.
+``MIN_DELAY_SECONDS``, ``CONSECUTIVE_RETRY_STOP``, ``RunnerLock``, view-state helpers,
+and ``ulif_raw_cache``) to fetch individual idiom entries from ULIF's
+``ctl00$ContentPlaceHolder1$phras_lb`` list box for names still open after offline matching.
 
 Safety guardrails:
 - Enforces ``delay_seconds >= 1.0`` (at most one request per second).
@@ -11,10 +11,11 @@ Safety guardrails:
   ``allow_full_run=True`` is explicitly passed.
 - Groups open idioms by ``(spelling, homonym_index)`` so opening one word's
   phraseology tab fetches all open idioms on that word at 1 POST per idiom.
-- Resumable SQLite ledger (``idiom_fetch_ledger``) + content-addressed raw HTML
-  storage via ``scripts.lexicon.ulif_raw_cache``.
-- Stops immediately on HTTP 403 (``Forbidden``), consecutive retry exhaustion,
-  request cap, or SIGINT/SIGTERM.
+- Resumable append-only JSONL ledger (``idiom_fetch_ledger.jsonl``, fsynced per
+  record; no unallowlisted SQLite writer) + content-addressed raw HTML storage via
+  ``scripts.lexicon.ulif_raw_cache``.
+- Stops immediately on HTTP 403 (``Forbidden``), consecutive retry exhaustion
+  (``fuh.CONSECUTIVE_RETRY_STOP`` -> ``retry_storm``), request cap, or SIGINT/SIGTERM.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ import argparse
 import collections
 import hashlib
 import json
-import sqlite3
+import os
 import sys
 import time
 from collections.abc import Mapping, Sequence
@@ -45,6 +46,7 @@ from scripts.lexicon.runner import fetch_ulif_homonyms as fuh
 
 PHRAS_TAB_CONTROL = "ctl00$ContentPlaceHolder1$phras"
 PHRAS_LISTBOX_CONTROL = "ctl00$ContentPlaceHolder1$phras_lb"
+LEDGER_FILENAME = "idiom_fetch_ledger.jsonl"
 DEFAULT_TRIAL_LIMIT = 20
 DEFAULT_DELAY_SECONDS = 1.1
 
@@ -144,43 +146,33 @@ def build_open_fetch_list(
 
 
 class IdiomFetchLedger:
-    """Resumable SQLite ledger for targeted ULIF idiom fetches."""
+    """Resumable append-only JSONL ledger for targeted ULIF idiom fetches.
 
-    def __init__(self, db_path: Path) -> None:
-        db_path.parent.mkdir(parents=True, exist_ok=True)
-        self.db_path = db_path
-        self.conn = sqlite3.connect(db_path, timeout=30)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA journal_mode=WAL")
-        self.conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS idiom_fetches (
-                idiom_key TEXT PRIMARY KEY,
-                display_name TEXT NOT NULL,
-                spelling TEXT NOT NULL,
-                homonym_index INTEGER NOT NULL,
-                option_value TEXT NOT NULL,
-                state TEXT NOT NULL,
-                response_sha256 TEXT NOT NULL DEFAULT '',
-                clean_text TEXT NOT NULL DEFAULT '',
-                error TEXT NOT NULL DEFAULT '',
-                attempts INTEGER NOT NULL DEFAULT 0,
-                updated_at TEXT NOT NULL
-            );
-            CREATE TABLE IF NOT EXISTS fetch_meta (
-                key TEXT PRIMARY KEY,
-                value TEXT NOT NULL
-            );
-            """
-        )
-        self.conn.commit()
+    Uses plain JSONL with per-record ``fsync`` rather than a writable SQLite
+    connection so ``scripts/atlas/ulif_idioms`` never opens a writable SQLite
+    database outside the repository's SQLite boundary allowlist.
+    """
+
+    def __init__(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.path = path
+        self._records: dict[str, dict[str, Any]] = {}
+        if path.exists():
+            with path.open("r", encoding="utf-8") as fh:
+                for line in fh:
+                    stripped = line.strip()
+                    if not stripped:
+                        continue
+                    row = json.loads(stripped)
+                    if isinstance(row, dict) and isinstance(row.get("idiom_key"), str):
+                        self._records[row["idiom_key"]] = row
 
     def close(self) -> None:
-        self.conn.close()
+        return None
 
     def state_of(self, idiom_key: str) -> str | None:
-        row = self.conn.execute("SELECT state FROM idiom_fetches WHERE idiom_key = ?", (idiom_key,)).fetchone()
-        return None if row is None else str(row["state"])
+        row = self._records.get(idiom_key)
+        return None if row is None else str(row.get("state", ""))
 
     def record(
         self,
@@ -191,45 +183,40 @@ class IdiomFetchLedger:
         clean_text: str = "",
         error: str = "",
     ) -> None:
-        self.conn.execute(
-            """
-            INSERT INTO idiom_fetches (
-                idiom_key, display_name, spelling, homonym_index, option_value,
-                state, response_sha256, clean_text, error, attempts, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
-            ON CONFLICT(idiom_key) DO UPDATE SET
-                state = excluded.state,
-                response_sha256 = excluded.response_sha256,
-                clean_text = excluded.clean_text,
-                error = excluded.error,
-                attempts = idiom_fetches.attempts + 1,
-                updated_at = excluded.updated_at
-            """,
-            (
-                target.idiom_key,
-                target.display_name,
-                target.spelling,
-                target.homonym_index,
-                target.option_value,
-                state,
-                response_sha256,
-                clean_text,
-                error,
-                _now_iso(),
-            ),
-        )
-        self.conn.commit()
+        prev = self._records.get(target.idiom_key)
+        attempts = int(prev.get("attempts", 0)) + 1 if prev is not None else 1
+        row = {
+            "idiom_key": target.idiom_key,
+            "display_name": target.display_name,
+            "spelling": target.spelling,
+            "homonym_index": target.homonym_index,
+            "option_value": target.option_value,
+            "state": state,
+            "response_sha256": response_sha256,
+            "clean_text": clean_text,
+            "error": error,
+            "attempts": attempts,
+            "updated_at": _now_iso(),
+        }
+        with self.path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        self._records[target.idiom_key] = row
 
     def load_fetched_texts(self) -> dict[str, tuple[str, str]]:
         """Return ``{idiom_key: (clean_text, response_sha256)}`` for all stored fetches."""
-        rows = self.conn.execute(
-            "SELECT idiom_key, clean_text, response_sha256 FROM idiom_fetches WHERE state = 'stored' AND clean_text != ''"
-        ).fetchall()
-        return {str(r["idiom_key"]): (str(r["clean_text"]), str(r["response_sha256"])) for r in rows}
+        out: dict[str, tuple[str, str]] = {}
+        for key, row in self._records.items():
+            if row.get("state") == "stored" and row.get("clean_text"):
+                out[key] = (str(row["clean_text"]), str(row.get("response_sha256", "")))
+        return out
 
     def counts(self) -> dict[str, int]:
-        rows = self.conn.execute("SELECT state, COUNT(*) AS n FROM idiom_fetches GROUP BY state").fetchall()
-        return {str(r["state"]): int(r["n"]) for r in rows}
+        counts: dict[str, int] = collections.Counter()
+        for row in self._records.values():
+            counts[str(row.get("state", ""))] += 1
+        return dict(counts)
 
 
 def _find_live_option_value(page_html: str, target_idiom_key: str) -> str | None:
@@ -289,7 +276,11 @@ def _open_phraseology_tab(
         if not isinstance(items, list):
             raise fuh.SessionInvalid("registry_feed_invalid_window")
         target_norm = fuh.normalize_ulif_spelling(spelling)
-        matches = [it for it in items if isinstance(it, dict) and fuh.normalize_ulif_spelling(str(it.get("word", ""))) == target_norm]
+        matches = [
+            it
+            for it in items
+            if isinstance(it, dict) and fuh.normalize_ulif_spelling(str(it.get("word", ""))) == target_norm
+        ]
         if homonym_index < 1 or homonym_index > len(matches):
             raise fuh.SessionInvalid(f"homonym_index_{homonym_index}_out_of_range_{len(matches)}")
         uid = matches[homonym_index - 1]["uid"]
@@ -350,7 +341,8 @@ def fetch_open_idioms(
     """Fetch open ULIF idioms politely (<=1 req/s), resumably, and bounded by *limit*.
 
     Refuses ``delay_seconds < 1.0`` and refuses ``limit is None`` unless
-    ``allow_full_run=True`` is explicitly passed.
+    ``allow_full_run=True`` is explicitly passed. Stops with ``retry_storm`` after
+    ``fuh.CONSECUTIVE_RETRY_STOP`` consecutive failed pages/requests.
     """
     if delay_seconds < fuh.MIN_DELAY_SECONDS:
         raise ValueError(f"delay_seconds must be >= {fuh.MIN_DELAY_SECONDS}, got {delay_seconds}")
@@ -360,7 +352,7 @@ def fetch_open_idioms(
     state_dir.mkdir(parents=True, exist_ok=True)
     lock = fuh.RunnerLock(state_dir, break_stale=break_stale_lock, scanner=scanner)
     lock.acquire()
-    ledger = IdiomFetchLedger(state_dir / "idiom_fetch_ledger.sqlite")
+    ledger = IdiomFetchLedger(state_dir / LEDGER_FILENAME)
     raw_cache_path = state_dir / "idiom_raw_cache.sqlite"
     active_transport = transport if transport is not None else fuh._requests_transport(fuh.USER_AGENT)
     client = fuh.PoliteClient(
@@ -375,6 +367,7 @@ def fetch_open_idioms(
     stored = 0
     skipped_done = 0
     errors = 0
+    consecutive_retries = 0
     stop_reason = "completed"
 
     try:
@@ -407,10 +400,15 @@ def fetch_open_idioms(
                     attempted += 1
                     errors += 1
                     ledger.record(t, state="error", error=f"open_page:{exc}")
+                consecutive_retries += 1
+                if consecutive_retries >= fuh.CONSECUTIVE_RETRY_STOP:
+                    stop_reason = "retry_storm"
+                    break
                 continue
 
             current_html = phras_html
             current_tokens = phras_tokens
+            is_initial_page = True
             for t in page_targets:
                 attempted += 1
                 live_val = _find_live_option_value(current_html, t.idiom_key)
@@ -419,9 +417,9 @@ def fetch_open_idioms(
                     ledger.record(t, state="absent_from_phras_lb", error="option_not_found_on_live_page")
                     continue
 
-                # Check if this option is ALREADY the initially displayed article on the page
+                # Only reuse the initial page's p_cl before any selection POST has moved the article!
                 opts, initial_pcl = parse_phraseology_page_html(current_html)
-                if opts and normalize_idiom_key(opts[0][0]) == t.idiom_key and initial_pcl:
+                if is_initial_page and opts and normalize_idiom_key(opts[0][0]) == t.idiom_key and initial_pcl:
                     resp_html = current_html
                 else:
                     post_fields = fuh._form_fields(
@@ -443,7 +441,12 @@ def fetch_open_idioms(
                     except (fuh.SessionInvalid, fuh.RequestExhausted) as exc:
                         errors += 1
                         ledger.record(t, state="error", error=f"select_option:{exc}")
+                        consecutive_retries += 1
+                        if consecutive_retries >= fuh.CONSECUTIVE_RETRY_STOP:
+                            stop_reason = "retry_storm"
+                            break
                         continue
+                    is_initial_page = False
                     nxt_tokens = fuh._tokens(resp_html)
                     if nxt_tokens is not None:
                         current_tokens = nxt_tokens
@@ -456,7 +459,12 @@ def fetch_open_idioms(
                     continue
                 # Validate cleanly parseable & free of forbidden sources before storing
                 try:
-                    parse_idiom_article(pcl_text, source_id=ULIF_SOURCE_ID, source_citation=ULIF_CITATION)
+                    parse_idiom_article(
+                        pcl_text,
+                        source_id=ULIF_SOURCE_ID,
+                        source_citation=ULIF_CITATION,
+                        known_headwords=(t.display_name,),
+                    )
                 except ValueError as exc:
                     errors += 1
                     ledger.record(t, state="error", error=f"parse_rejected:{exc}")
@@ -467,6 +475,7 @@ def fetch_open_idioms(
                 ulif_raw_cache.put(sha, body_bytes, stored_at=_now_iso(), path=raw_cache_path)
                 ledger.record(t, state="stored", response_sha256=sha, clean_text=pcl_text)
                 stored += 1
+                consecutive_retries = 0
 
             if stop_reason != "completed":
                 break

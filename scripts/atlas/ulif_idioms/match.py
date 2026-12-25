@@ -131,7 +131,7 @@ def _norm_for_compare(text: str) -> str:
     return _MULTI_SPACE_RE.sub(" ", s).strip().lower()
 
 
-def _strip_valency(clause: str) -> str:
+def _strip_valency(clause: str, *, min_headwords: tuple[str, ...] = ()) -> str:
     """Remove trailing grammatical valency/register descriptors from a headword clause."""
     s = clause.strip()
     # Strip register/collocation clauses at end (period optional after sentence-end split)
@@ -143,10 +143,17 @@ def _strip_valency(clause: str) -> str:
         s,
         flags=re.IGNORECASE,
     )
-    # Iteratively strip trailing valency phrases like "чиє (чия), у кого, кому і без додатка"
+    known_norms = {norm_punct(kw) for kw in min_headwords if norm_punct(kw)}
+    # Iteratively strip trailing valency phrases like "чиє (чия), у кого, кому і без додатка",
+    # never stripping a pronoun that belongs to a known headword (e.g. "ні з чим").
     for _ in range(3):
+        if norm_punct(s) in known_norms:
+            break
         prev = s
-        s = _VALENCY_TAIL_RE.sub("", s).strip(" ,;")
+        cand = _VALENCY_TAIL_RE.sub("", s).strip(" ,;")
+        if not cand or (len(norm_punct(cand)) <= 3 and " " not in cand):
+            break
+        s = cand
         if s == prev:
             break
     return s.strip(" ,;")
@@ -244,7 +251,12 @@ def _expand_parens_and_slashes(text: str, *, limit: int = 128) -> set[str]:
     return out
 
 
-def expand_headword_formula(formula: str, *, limit: int = 192) -> set[str]:
+def expand_headword_formula(
+    formula: str,
+    *,
+    limit: int = 192,
+    known_headwords: tuple[str, ...] = (),
+) -> set[str]:
     """Expand a 2003/ULIF headword formula into concrete surface variants.
 
     Handles:
@@ -255,12 +267,12 @@ def expand_headword_formula(formula: str, *, limit: int = 192) -> set[str]:
     """
     variants: set[str] = set()
     for raw_clause in formula.split(";"):
-        clause = _strip_valency(raw_clause)
+        clause = _strip_valency(raw_clause, min_headwords=known_headwords)
         if not clause:
             continue
         for bracket_variant in _expand_brackets(clause, limit=48):
             # Re-strip valency in case optional brackets held valency words
-            cleaned_bv = _strip_valency(bracket_variant)
+            cleaned_bv = _strip_valency(bracket_variant, min_headwords=known_headwords)
             if not cleaned_bv:
                 continue
             for expanded in _expand_parens_and_slashes(cleaned_bv, limit=limit):
@@ -391,12 +403,13 @@ def load_frazeolohichnyi_index(sources_db: Path) -> Fraz2003Index:
             bucket.append(art_id)
 
     for art_id, art_text in clean_text_by_art.items():
+        hws = tuple(headwords_by_art[art_id])
         parsed = parse_idiom_article(
             art_text,
             source_id=FRAZ_2003_SOURCE_ID,
             source_citation=FRAZ_2003_CITATION,
+            known_headwords=hws,
         )
-        hws = tuple(headwords_by_art[art_id])
         articles[art_id] = Fraz2003Article(
             article_id=art_id,
             row_ids=tuple(row_ids_by_art[art_id]),
@@ -423,7 +436,7 @@ def load_frazeolohichnyi_index(sources_db: Path) -> Fraz2003Index:
                 if isinstance(vh, str) and vh.strip():
                     formulas.append(vh.strip())
         for formula in formulas:
-            for variant in expand_headword_formula(formula):
+            for variant in expand_headword_formula(formula, known_headwords=hws):
                 np = norm_punct(variant)
                 if not np:
                     continue
@@ -519,8 +532,13 @@ def prove_ulif_2003_equivalence(
     fraz_index: Fraz2003Index,
     *,
     sample_size: int = EQUIVALENCE_SAMPLE_SIZE,
+    min_sample_size: int = EQUIVALENCE_SAMPLE_SIZE,
 ) -> EquivalenceProof:
-    """Prove on *sample_size* dual-attested idioms that ULIF and 2003 are the same work."""
+    """Prove on *sample_size* dual-attested idioms that ULIF and 2003 are the same work.
+
+    ``verified`` requires both ``same_work_rate >= EQUIVALENCE_PASS_THRESHOLD`` and
+    at least ``min_sample_size`` evaluated idioms (default 200).
+    """
     dual_keys = sorted(set(corpus.first_entry_texts) & set(fraz_index.by_exact_word))
     if not dual_keys:
         return EquivalenceProof(
@@ -548,7 +566,12 @@ def prove_ulif_2003_equivalence(
 
     for key in selected_keys:
         u_entry = corpus.first_entry_texts[key]
-        u_parsed = parse_idiom_article(u_entry.clean_text, source_id=ULIF_SOURCE_ID, source_citation=ULIF_CITATION)
+        u_parsed = parse_idiom_article(
+            u_entry.clean_text,
+            source_id=ULIF_SOURCE_ID,
+            source_citation=ULIF_CITATION,
+            known_headwords=(u_entry.option_value,),
+        )
 
         # Pick best matching 2003 article across exact word and formula matches
         cand_ids = list(dict.fromkeys([
@@ -588,7 +611,7 @@ def prove_ulif_2003_equivalence(
         total_dual_attested=len(dual_keys),
         same_work_count=same_work_count,
         same_work_rate=same_work_rate,
-        verified=same_work_rate >= EQUIVALENCE_PASS_THRESHOLD,
+        verified=actual_n >= min_sample_size and same_work_rate >= EQUIVALENCE_PASS_THRESHOLD,
         mean_full_similarity=sum(full_sims) / float(actual_n),
         median_full_similarity=sorted_full[actual_n // 2],
         mean_core_similarity=sum(core_sims) / float(actual_n),
@@ -759,7 +782,12 @@ def match_all_ulif_idioms(
         # Tier 8: Already present in ULIF's own saved first-idiom div.p_cl!
         if key in corpus.first_entry_texts:
             u_ent = corpus.first_entry_texts[key]
-            u_art = parse_idiom_article(u_ent.clean_text, source_id=ULIF_SOURCE_ID, source_citation=ULIF_CITATION)
+            u_art = parse_idiom_article(
+                u_ent.clean_text,
+                source_id=ULIF_SOURCE_ID,
+                source_citation=ULIF_CITATION,
+                known_headwords=(display_name, u_ent.option_value),
+            )
             records[key] = MatchedIdiomRecord(
                 idiom_key=key,
                 display_name=display_name,
@@ -775,7 +803,12 @@ def match_all_ulif_idioms(
         # Tier 9: Newly fetched from ULIF (if provided)
         if key in fetched:
             clean_txt, resp_sha = fetched[key]
-            u_art = parse_idiom_article(clean_txt, source_id=ULIF_SOURCE_ID, source_citation=ULIF_CITATION)
+            u_art = parse_idiom_article(
+                clean_txt,
+                source_id=ULIF_SOURCE_ID,
+                source_citation=ULIF_CITATION,
+                known_headwords=(display_name,),
+            )
             records[key] = MatchedIdiomRecord(
                 idiom_key=key,
                 display_name=display_name,

@@ -27,7 +27,7 @@ import collections
 import html
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -38,7 +38,7 @@ from scripts.lexicon import ulif_raw_cache
 
 _SELECT_PHRAS_RE = re.compile(r"<select[^>]*phras_lb[^>]*>(.*?)</select>", re.DOTALL | re.IGNORECASE)
 _OPTION_RE = re.compile(r"<option([^>]*)>(.*?)</option>", re.DOTALL | re.IGNORECASE)
-_PCL_DIV_RE = re.compile(r'<div[^>]*class="p_cl"[^>]*>(.*?)</div>', re.DOTALL | re.IGNORECASE)
+_PCL_DIV_RE = re.compile(r"""<div[^>]*class=["']p_cl["'][^>]*>(.*?)</div>""", re.DOTALL | re.IGNORECASE)
 _MULTI_SPACE_RE = re.compile(r"\s+")
 _MULTI_ACUTE_RE = re.compile(r"\u0301+")
 
@@ -114,6 +114,7 @@ class UlifPhraseologyCorpus:
     raw_links: list[UlifIdiomLink]
     word_entries: dict[str, UlifWordEntry]
     homonyms_by_spelling: dict[str, list[UlifWordEntry]]
+    missing_raw_entries: list[str] = field(default_factory=list)
 
 
 def parse_phraseology_page_html(page_html: str) -> tuple[list[tuple[str, bool]], str | None]:
@@ -186,6 +187,7 @@ def extract_ulif_phraseology(
         first_entry_texts: dict[str, UlifFirstEntryText] = {}
         raw_links: list[UlifIdiomLink] = []
         missing_raw = 0
+        missing_raw_entries: list[str] = []
         seen_pages: set[tuple[str, int]] = set()
 
         for sp, hi, sha in rows:
@@ -195,6 +197,7 @@ def extract_ulif_phraseology(
             if page_key in seen_pages:
                 continue
             seen_pages.add(page_key)
+            entry_key = f"{sp_str}#{hi_int}"
 
             blob_row = raw_conn.execute(
                 f"SELECT body FROM {ulif_raw_cache.RAW_TABLE} WHERE response_sha256 = ?",
@@ -202,15 +205,15 @@ def extract_ulif_phraseology(
             ).fetchone()
             if blob_row is None:
                 missing_raw += 1
+                missing_raw_entries.append(entry_key)
                 continue
             body_bytes = ulif_raw_cache.decode_body(str(sha), bytes(blob_row[0]), raw_conn, dictionary=zdict)
             page_html = body_bytes.decode("utf-8", "replace")
             options, pcl_text = parse_phraseology_page_html(page_html)
             if not options:
                 missing_raw += 1
+                missing_raw_entries.append(entry_key)
                 continue
-
-            entry_key = f"{sp_str}#{hi_int}"
             for order_idx, (opt_label, _selected) in enumerate(options, start=1):
                 key = normalize_idiom_key(opt_label)
                 if key not in idiom_display_names:
@@ -246,7 +249,7 @@ def extract_ulif_phraseology(
         raw_conn.close()
 
     return UlifPhraseologyCorpus(
-        page_count=len(seen_pages),
+        page_count=len(seen_pages) - missing_raw,
         missing_raw_count=missing_raw,
         total_links=len(raw_links),
         idiom_display_names=idiom_display_names,
@@ -255,6 +258,7 @@ def extract_ulif_phraseology(
         raw_links=raw_links,
         word_entries=word_entries,
         homonyms_by_spelling=homonyms_by_spelling,
+        missing_raw_entries=missing_raw_entries,
     )
 
 

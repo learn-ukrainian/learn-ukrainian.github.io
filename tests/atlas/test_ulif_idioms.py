@@ -31,6 +31,7 @@ from scripts.atlas.ulif_idioms.extract import (
     resolve_homonym_links,
 )
 from scripts.atlas.ulif_idioms.fetch import (
+    LEDGER_FILENAME,
     IdiomFetchLedger,
     OpenFetchTarget,
     build_open_fetch_list,
@@ -274,7 +275,7 @@ def test_prove_and_match_cascades_exact_formula_euphony_ulif_first_and_open() ->
         word_entries={},
         homonyms_by_spelling={},
     )
-    proof = prove_ulif_2003_equivalence(corpus, fraz, sample_size=1)
+    proof = prove_ulif_2003_equivalence(corpus, fraz, sample_size=1, min_sample_size=1)
     assert proof.verified is True
     assert proof.same_work_count == 1
     records, tiers = match_all_ulif_idioms(corpus, fraz, proof=proof)
@@ -518,7 +519,7 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
     lcon.close()
 
     # Seed one fetched ULIF idiom in fetch_state_dir
-    fl = IdiomFetchLedger(fetch_state_dir / "idiom_fetch_ledger.sqlite")
+    fl = IdiomFetchLedger(fetch_state_dir / LEDGER_FILENAME)
     fl.record(
         OpenFetchTarget("рідкісна рука", "рідкі\u0301сна рука\u0301", "рука", 1, "рука#1", 3, "рідкі\u0301сна рука\u0301", "open"),
         state="stored",
@@ -541,6 +542,7 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
         output_dir=out_dir,
         fetch_state_dir=fetch_state_dir,
         proof_sample_size=1,
+        min_proof_sample_size=1,
     )
     assert summary["counts"]["distinct_ulif_idioms"] == 4
     assert summary["counts"]["resolved_idioms"] == 3
@@ -559,3 +561,217 @@ def test_build_idioms_dataset_end_to_end_with_ordering_and_fetch_merge(tmp_path:
     assert ruka_idioms[1]["corpus_chunks"] == 1
     assert len(data["open_idioms"]) == 1
     assert data["open_idioms"][0]["idiom_key"] == "ще відкритий"
+
+
+def test_parse_idiom_article_handles_sense_grammar_ending_in_i_t_in() -> None:
+    """Defect class (F1): sense grammar note ending in 'і т.ін.' is misparsed as the definition."""
+    text = (
+        "на чо\u0301му світ стої\u0301ть. "
+        "1. зі сл. ла\u0301яти, кля\u0301сти, проклина\u0301ти і т.ін. Не стримуючись, не соромлячись у виразах; дуже. "
+        "Лає [Олекса] на чому світ стоїть (Панас Мирний). "
+        "2. зі сл. крича\u0301ти, репетува\u0301ти і т.ін. Дуже голосно. "
+        "Кричав на чому світ стоїть (І. Франко)."
+    )
+    parsed = parse_idiom_article(text, source_id=FRAZ_2003_SOURCE_ID, known_headwords=("на чому світ стоїть",))
+    assert len(parsed.senses) == 2
+    assert parsed.senses[0].grammar_note == "зі сл. ла\u0301яти, кля\u0301сти, проклина\u0301ти і т.ін"
+    assert parsed.senses[0].sense == "Не стримуючись, не соромлячись у виразах; дуже."
+    assert parsed.senses[0].examples[0].text == "Лає [Олекса] на чому світ стоїть"
+    assert parsed.senses[0].examples[0].author == "Панас Мирний"
+    assert parsed.senses[1].grammar_note == "зі сл. крича\u0301ти, репетува\u0301ти і т.ін"
+    assert parsed.senses[1].sense == "Дуже голосно."
+
+
+def test_parse_idiom_article_preserves_internal_pronouns_in_headword() -> None:
+    """Defect class (F2): pronouns inside an idiom headword ('ні з чим', 'ні з чим не розминеться') are truncated as valency."""
+    art1 = parse_idiom_article(
+        "ні з чим, зі сл. іти\u0301, залиша\u0301тися і т.ін. Без нічого, без результату. Пішов ні з чим (З газети).",
+        source_id=FRAZ_2003_SOURCE_ID,
+        known_headwords=("ні з чим",),
+    )
+    assert art1.headword_formula == "ні з чим"
+    assert art1.grammar_note == "зі сл. іти\u0301, залиша\u0301тися і т.ін"
+
+    art2 = parse_idiom_article(
+        "НІ З ЧИМ НЕ РОЗМИНЕ\u0301ТЬСЯ. Усе підряд забирає. Він ні з чим не розминеться (Панас Мирний).",
+        source_id=FRAZ_2003_SOURCE_ID,
+        known_headwords=("ні з чим не розминеться",),
+    )
+    assert art2.headword_formula == "НІ З ЧИМ НЕ РОЗМИНЕ\u0301ТЬСЯ"
+    assert art2.grammar_note == ""
+
+
+def test_score_idioms_in_corpus_excludes_russian_literary_works_and_superseded_textbooks(tmp_path: Path) -> None:
+    """Defect class (F3): Russian literary works or superseded textbook transcriptions inflate Ukrainian corpus frequency."""
+    db_path = tmp_path / "sources.db"
+    conn = sqlite3.connect(db_path)
+    conn.executescript(
+        """
+        CREATE TABLE literary_texts (id INTEGER PRIMARY KEY, work_id TEXT, chunk_id TEXT, title TEXT, text TEXT);
+        CREATE VIRTUAL TABLE literary_fts USING fts5(title, text, content='literary_texts', content_rowid='id', tokenize='unicode61');
+        CREATE TABLE textbooks (id INTEGER PRIMARY KEY, transcription_status TEXT, title TEXT, text TEXT);
+        CREATE VIRTUAL TABLE textbooks_fts USING fts5(title, text, content='textbooks', content_rowid='id', tokenize='unicode61');
+
+        INSERT INTO literary_texts VALUES (1, 'ivan_franko_rovta', 'ru_chunk_1', 'Russian work', 'И подал ему на руку перстень свой');
+        INSERT INTO literary_texts VALUES (2, 'ukrainian_work_ok', 'uk_chunk_1', 'Ukrainian work', 'Це було йому на руку.');
+        INSERT INTO literary_fts(rowid, title, text) SELECT id, title, text FROM literary_texts;
+
+        INSERT INTO textbooks VALUES (1, 'superseded', 'Old', 'Це йому на руку.');
+        INSERT INTO textbooks VALUES (2, 'current', 'New', 'Це йому на руку.');
+        INSERT INTO textbooks_fts(rowid, title, text) SELECT id, title, text FROM textbooks;
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    scores = score_idioms_in_corpus({"на руку": "на ру\u0301ку"}, sources_db=db_path)
+    assert scores["на руку"].breakdown == {"literary": 1, "textbooks": 1}
+    assert scores["на руку"].total_chunks == 2
+
+
+def test_fetch_open_idioms_stops_on_retry_storm_and_avoids_stale_first_option_shortcut(tmp_path: Path) -> None:
+    """Defect class (F5, F7): retry storm keeps hitting failing server or stale initial-page shortcut stores wrong article."""
+    now = [100.0]
+
+    def fake_clock() -> float:
+        return now[0]
+
+    def fake_sleep(sec: float) -> None:
+        now[0] += sec
+
+    # F5: always 503 across 6 pages -> must stop at CONSECUTIVE_RETRY_STOP (3) with stop_reason='retry_storm'
+    targets_503 = [
+        OpenFetchTarget(f"ідіома {i}", f"ідіо\u0301ма {i}", f"слово{i}", 1, f"слово{i}#1", 1, f"ідіо\u0301ма {i}", "open")
+        for i in range(6)
+    ]
+    summary_503 = fetch_open_idioms(
+        targets_503,
+        state_dir=tmp_path / "storm",
+        delay_seconds=1.0,
+        limit=20,
+        transport=lambda _m, _f: fuh.HttpResult(503, "Unavailable", {}),
+        sleep=fake_sleep,
+        clock=fake_clock,
+        scanner=lambda: False,
+    )
+    assert summary_503["stop_reason"] == "retry_storm"
+    assert summary_503["errors"] == fuh.CONSECUTIVE_RETRY_STOP
+    assert summary_503["stored"] == 0
+
+    # F7: targets on same page in order (second, first) -> 'перший' must NOT reuse 'другий' text
+    t_second = OpenFetchTarget("другий", "дру\u0301гий", "слово", 1, "слово#1", 2, "дру\u0301гий", "open")
+    t_first = OpenFetchTarget("перший", "пе\u0301рший", "слово", 1, "слово#1", 1, "пе\u0301рший", "open")
+
+    def ordered_transport(method: str, fields: dict[str, str] | None) -> fuh.HttpResult:
+        if method == "GET" and fields is None:
+            return fuh.HttpResult(200, f"<form>{_fake_viewstate('s')}<input type='submit' name='{fuh.SEARCH_BUTTON}' value='Go'/></form>", {})
+        if method == "GET" and fields and "start" in fields:
+            return fuh.HttpResult(200, json.dumps({"total": 10, "items": [{"order": 1, "uid": 7, "word": "слово"}]}), {})
+        assert fields is not None
+        if fuh.SEARCH_BUTTON in fields:
+            return fuh.HttpResult(200, f"<form>{_fake_viewstate('sr')}<input id='ContentPlaceHolder1_registryCenterOrder' value='1'/></form>", {})
+        if fields.get("__EVENTTARGET") == fuh.REGISTRY_SELECT:
+            return fuh.HttpResult(200, f"<form>{_fake_viewstate('e')}<a id='ContentPlaceHolder1_phras'></a></form>", {})
+        opts_html = (
+            '<select id="ContentPlaceHolder1_phras_lb" name="ctl00$ContentPlaceHolder1$phras_lb">'
+            '<option value="пе\u0301рший">пе\u0301рший</option>'
+            '<option value="дру\u0301гий">дру\u0301гий</option>'
+            "</select>"
+        )
+        if fields.get("__EVENTTARGET") == "ctl00$ContentPlaceHolder1$phras":
+            return fuh.HttpResult(200, f"<form>{_fake_viewstate('p')}<div class='p_cl'><p><b>пе\u0301рший.</b> Значення першого.</p></div>{opts_html}</form>", {})
+        if fields.get("__EVENTTARGET") == "ctl00$ContentPlaceHolder1$phras_lb":
+            chosen = fields.get("ctl00$ContentPlaceHolder1$phras_lb", "")
+            if chosen == "дру\u0301гий":
+                return fuh.HttpResult(200, f"<form>{_fake_viewstate('p2')}<div class='p_cl'><p><b>дру\u0301гий.</b> Значення другого.</p></div>{opts_html}</form>", {})
+            if chosen == "пе\u0301рший":
+                return fuh.HttpResult(200, f"<form>{_fake_viewstate('p3')}<div class='p_cl'><p><b>пе\u0301рший.</b> Значення першого.</p></div>{opts_html}</form>", {})
+        raise AssertionError(f"unexpected request: {method} {fields}")
+
+    state_dir = tmp_path / "order_state"
+    summary_ord = fetch_open_idioms(
+        [t_second, t_first],
+        state_dir=state_dir,
+        delay_seconds=1.0,
+        limit=10,
+        transport=ordered_transport,
+        sleep=fake_sleep,
+        clock=fake_clock,
+        scanner=lambda: False,
+    )
+    assert summary_ord["stored"] == 2
+    loaded = IdiomFetchLedger(state_dir / LEDGER_FILENAME).load_fetched_texts()
+    assert loaded["другий"][0].startswith("дру\u0301гий. Значення другого.")
+    assert loaded["перший"][0].startswith("пе\u0301рший. Значення першого.")
+
+
+def test_build_fails_on_missing_raw_pages_and_enforces_min_proof_sample_size(tmp_path: Path) -> None:
+    """Defect class (F6, F8): missing raw bodies are silently omitted or sub-200 proof sample passes default gate."""
+    sources_db = tmp_path / "sources.db"
+    raw_cache_db = tmp_path / "ulif_raw.sqlite"
+    ledger_db = tmp_path / "ledger.sqlite"
+
+    scon = sqlite3.connect(sources_db)
+    scon.executescript(
+        """
+        CREATE TABLE ulif_dictua_entries (id INTEGER PRIMARY KEY, normalized_query TEXT, homonym_index INTEGER, canonical_headword TEXT, grammatical_label TEXT, sense_gloss TEXT);
+        CREATE TABLE frazeolohichnyi (id INTEGER PRIMARY KEY, word TEXT, definition TEXT, text TEXT, source TEXT);
+        INSERT INTO ulif_dictua_entries VALUES (1, 'рука', 1, 'рука́', 'іменник', '');
+        """
+    )
+    scon.execute(
+        "INSERT INTO frazeolohichnyi VALUES (?, ?, ?, ?, ?)",
+        (1, "під рукою {{</fras>}}", "під рук[']о[/']ю. Близько.", "", "Фразеологічний словник"),
+    )
+    scon.commit()
+    scon.close()
+
+    page_html = (
+        '<div class="p_cl"><p><b>під руко\u0301ю.</b> Близько.</p></div>'
+        '<select id="ContentPlaceHolder1_phras_lb"><option value="під руко\u0301ю">під руко\u0301ю</option></select>'
+    ).encode("utf-8")
+    page_sha = hashlib.sha256(page_html).hexdigest()
+    ulif_raw_cache.put(page_sha, page_html, stored_at="2026-12-25T00:00:00Z", path=raw_cache_db)
+
+    lcon = sqlite3.connect(ledger_db)
+    lcon.execute("CREATE TABLE responses (id INTEGER PRIMARY KEY, spelling TEXT, homonym_index INTEGER, tab_kind TEXT, response_sha256 TEXT)")
+    lcon.execute("INSERT INTO responses VALUES (1, 'рука', 1, 'phraseology', ?)", (page_sha,))
+    lcon.execute("INSERT INTO responses VALUES (2, 'око', 1, 'phraseology', ?)", ("f" * 64,))
+    lcon.commit()
+    lcon.close()
+
+    # F6: missing raw body must fail closed by default
+    with pytest.raises(RuntimeError, match="missing or empty raw ULIF phraseology pages"):
+        build_idioms_dataset(
+            sources_db=sources_db,
+            raw_cache_db=raw_cache_db,
+            ledger_db=ledger_db,
+            output_dir=tmp_path / "out_fail",
+            proof_sample_size=1,
+            min_proof_sample_size=1,
+        )
+
+    # F8: default min_proof_sample_size=200 must refuse a 1-item sample even with 100% match rate
+    with pytest.raises(RuntimeError, match="equivalence proof failed"):
+        build_idioms_dataset(
+            sources_db=sources_db,
+            raw_cache_db=raw_cache_db,
+            ledger_db=ledger_db,
+            output_dir=tmp_path / "out_f8",
+            allow_missing_raw=True,
+            proof_sample_size=1,
+        )
+
+    # With allow_missing_raw=True and explicit min_proof_sample_size=1, missing page is explicitly reported
+    summary = build_idioms_dataset(
+        sources_db=sources_db,
+        raw_cache_db=raw_cache_db,
+        ledger_db=ledger_db,
+        output_dir=tmp_path / "out_ok",
+        allow_missing_raw=True,
+        proof_sample_size=1,
+        min_proof_sample_size=1,
+    )
+    assert summary["counts"]["ulif_phraseology_pages"] == 1
+    assert summary["counts"]["ulif_missing_raw_pages"] == 1
+    assert summary["counts"]["ulif_missing_raw_entries"] == ["око#1"]

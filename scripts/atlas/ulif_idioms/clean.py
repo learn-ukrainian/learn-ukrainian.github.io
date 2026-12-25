@@ -74,29 +74,42 @@ _STRICT_NON_TERMINAL_ABBREVS = frozenset({
 
 # Register and grammar markers that begin a grammar/style note inside a headword or sense.
 # Trailing periods are optional because ``_find_sentence_end`` strips the terminal period of head_block.
-_GRAMMAR_START_RE = re.compile(
-    r"(?:,\s*(?=(?:зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл|числ|займ|інф)\.?|перев\.?|розм\.?|книжн\.?|жарт\.?|"
+_REGISTER_NOTE_START_RE = re.compile(
+    r",\s*(?=(?:зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл|числ|займ|інф)\.?|перев\.?|розм\.?|книжн\.?|жарт\.?|"
     r"діал\.?|заст\.?|грубо|зневажл\.?|лайл\.?|несхв\.?|ірон\.?|фам\.?|вульг\.?|нар\.-поет\.?|уроч\.?|поет\.?|"
     r"безос\.?|рідко|рідше|частіше|осудл\.?|знев\.?|ритор\.?|бібл\.?|церк\.?|міфол\.?|спец\.?|іст\.?|жарг\.?|"
     r"евфем\.?|прост\.?|фольк\.?|у\s+знач\.|із\s+запереч\.?|перен\.?|підсил\.?|згруб\.?|зменш\.?|пестл\.?|"
     r"у\s+формі|у\s+ролі|тільки\s+в|звичайно|при\s+зверт\.?|у\s+відповідь))|"
-    r"\s+(?=(?:у\s+|в\s+|до\s+|від\s+|од\s+|на\s+|з\s+|із\s+|зі\s+|про\s+|за\s+|під\s+|над\s+|перед\s+|"
-    r"між\s+|для\s+|по\s+|при\s+|через\s+|проти\s+|серед\s+|коло\s+|біля\s+)?"
-    r"(?:кого|чого|кому|чому|ким|чим|чий|чия|чиє|чиї|який|яка|яке|які)(?:[\s,/()—–-]|$)|"
-    r"і\s+без\s+додатка|без\s+додатка|зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл)\.?))",
+    r"\s+(?=(?:і\s+без\s+додатка|без\s+додатка|зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл)\.?))",
     re.IGNORECASE,
 )
 
-# Leading sense-level grammar/valency/register prefix right after "1." / "2." (e.g. "зі сл. роби́ти, працюва́ти і под. Недбало...").
-_SENSE_GRAMMAR_PREFIX_RE = re.compile(
-    r"^((?:(?:у\s+|в\s+|до\s+|від\s+|од\s+|на\s+|з\s+|із\s+|зі\s+|про\s+|за\s+|під\s+|над\s+|перед\s+|"
-    r"між\s+|для\s+|по\s+|при\s+|через\s+)?"
-    r"(?:кого|чого|кому|чому|ким|чим|чий|чия|чиє|чиї|де|куди|звідки|коли|як)|"
+# Valency pronouns ONLY count as grammar notes when they form the TRAILING tail of a headword clause
+# (possibly followed by more valency pronouns, "і без додатка", or register labels — NEVER followed
+# by ordinary idiom words like "не розминеться").
+_TRAILING_VALENCY_START_RE = re.compile(
+    r"\s+("
+    r"(?:(?:у|в|до|від|од|на|з|із|зі|про|за|під|над|перед|між|для|по|при|через|проти|серед|коло|біля)\s+)?"
+    r"(?:кого|чого|кому|чому|ким|чим|чий|чия|чиє|чиї|який|яка|яке|які)"
+    r"(?:[\s,/()—–-]+(?:"
+    r"і\s+без\s+додатка|без\s+додатка|рідше|перев\.?|частіше|і\s+т\.?\s*ін\.?|і\s+под\.?|"
+    r"у|в|до|від|од|на|з|із|зі|про|за|під|над|перед|між|для|по|при|через|проти|серед|коло|біля|"
+    r"кого|чого|кому|чому|ким|чим|чий|чия|чиє|чиї|який|яка|яке|які|і|та|або|чи|й|"
+    r"зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл)\.?|"
+    r"розм\.?|книжн\.?|жарт\.?|діал\.?|заст\.?|грубо|зневажл\.?|лайл\.?|несхв\.?|ірон\.?|фам\.?|"
+    r"вульг\.?|нар\.-поет\.?|уроч\.?|поет\.?|безос\.?|рідко|осудл\.?|знев\.?|із\s+запереч\.?"
+    r"))*)$",
+    re.IGNORECASE,
+)
+
+# Leading sense-level grammar/valency/register starter right after "1." / "2.".
+_SENSE_GRAMMAR_STARTER_RE = re.compile(
+    r"^(?:(?:(?:у|в|до|від|од|на|з|із|зі|про|за|під|над|перед|між|для|по|при|через)\s+)?"
+    r"(?:кого|чого|кому|чому|ким|чим|чий|чия|чиє|чиї|де|куди|звідки|коли|як)(?:[\s,/().]|$)|"
     r"зі\s+сл\.|з\s+(?:дієсл|ім|прикм|присл|інф)\.|перев\.|розм\.|книжн\.|жарт\.|діал\.|заст\.|"
     r"грубо|зневажл\.|лайл\.|несхв\.|ірон\.|фам\.|вульг\.|нар\.-поет\.|уроч\.|поет\.|безос\.|"
     r"рідко|рідше|частіше|осудл\.|знев\.|у\s+знач\.|із\s+запереч\.|у\s+формі|тільки\s+в|"
-    r"і\s+без\s+додатка|без\s+додатка)[^.]{0,140}?(?:(?:т\.?\s*ін|под|сл|дієсл|ім|прикм|перев|розм|книжн|"
-    r"жарт|діал|заст|зневажл|лайл|несхв|ірон|фам|вульг|поет|уроч|безос|запереч|одн|мн)\.)*)\.\s+(?=[А-ЯІЇЄҐ])",
+    r"і\s+без\s+додатка|без\s+додатка)",
 )
 
 # Author citation at the end of an example: "(М. Стельмах)", "(Панас Мирний)", "(Укр. пісні)", "(З газети)", "(І. Нечуй-Левицький)".
@@ -494,22 +507,66 @@ def _find_sentence_end(text: str, start: int = 0) -> int | None:
     return None
 
 
-def _split_headword_and_grammar(head_block: str) -> tuple[str, str]:
-    """Separate the idiom headword formula from trailing valency/register notes."""
-    m = _GRAMMAR_START_RE.search(head_block)
-    if m is None:
+def _min_headword_cover_pos(head_block: str, known_headwords: tuple[str, ...]) -> int:
+    """Return the minimum split offset in *head_block* so no known headword is truncated."""
+    if not known_headwords:
+        return 0
+    block_plain = unicodedata.normalize("NFC", head_block).replace(ACUTE, "").replace("’", "'").replace("ʼ", "'").lower()
+    # Map each index in block_plain back to its character offset in head_block
+    plain_to_raw: list[int] = []
+    for idx, ch in enumerate(unicodedata.normalize("NFC", head_block)):
+        if ch != ACUTE:
+            plain_to_raw.append(idx)
+    plain_to_raw.append(len(unicodedata.normalize("NFC", head_block)))
+
+    min_pos = 0
+    for kw in known_headwords:
+        kw_plain = unicodedata.normalize("NFC", kw).replace(ACUTE, "").replace("’", "'").replace("ʼ", "'").strip(" .,").lower()
+        if not kw_plain:
+            continue
+        if block_plain.startswith(kw_plain) and (
+            len(block_plain) == len(kw_plain) or not block_plain[len(kw_plain)].isalnum()
+        ):
+            min_pos = max(min_pos, plain_to_raw[len(kw_plain)])
+    return min_pos
+
+
+def _split_headword_and_grammar(
+    head_block: str,
+    *,
+    known_headwords: tuple[str, ...] = (),
+) -> tuple[str, str]:
+    """Separate the idiom headword formula from trailing valency/register notes.
+
+    Never splits inside parentheses/brackets, never splits before covering any
+    *known_headwords* prefix (e.g. ``ні з чим``), and only treats pronouns
+    (``кого/чого/чим/який``) as valency when they form a trailing tail with no
+    following idiom words (preventing splits like ``ні | з чим не розминеться``).
+    """
+    min_pos = _min_headword_cover_pos(head_block, known_headwords)
+
+    def _balanced(prefix: str) -> bool:
+        return prefix.count("(") == prefix.count(")") and prefix.count("[") == prefix.count("]")
+
+    split_pos: int | None = None
+    # 1. Explicit register/collocation/valency-phrase marker (e.g. ", розм.", "зі сл.", "і без додатка")
+    for m in _REGISTER_NOTE_START_RE.finditer(head_block):
+        if m.start() >= min_pos and _balanced(head_block[: m.start()]):
+            split_pos = m.start()
+            break
+
+    # 2. Trailing valency pronoun tail within the candidate headword portion
+    head_candidate = head_block[:split_pos] if split_pos is not None else head_block
+    vm = _TRAILING_VALENCY_START_RE.search(head_candidate)
+    if vm is not None and vm.start() >= min_pos and _balanced(head_candidate[: vm.start()]):
+        # Guard against splitting an entire short idiom down to a single particle/preposition
+        before_valency = head_candidate[: vm.start()].strip(" ,;")
+        if len(before_valency.replace(ACUTE, "")) > 3 or " " in before_valency:
+            split_pos = vm.start()
+
+    if split_pos is None:
         return head_block.strip(" ,;"), ""
-    pos = m.start()
-    # Do not split inside parentheses or square brackets.
-    prefix = head_block[:pos]
-    if prefix.count("(") != prefix.count(")") or prefix.count("[") != prefix.count("]"):
-        # Search for next match outside parens/brackets
-        for m2 in _GRAMMAR_START_RE.finditer(head_block, pos + 1):
-            p2 = head_block[: m2.start()]
-            if p2.count("(") == p2.count(")") and p2.count("[") == p2.count("]"):
-                return p2.strip(" ,;"), head_block[m2.start() :].lstrip(" ,;").strip()
-        return head_block.strip(" ,;"), ""
-    return prefix.strip(" ,;"), head_block[pos:].lstrip(" ,;").strip()
+    return head_block[:split_pos].strip(" ,;"), head_block[split_pos:].lstrip(" ,;").strip()
 
 
 def _split_examples_block(examples_text: str) -> tuple[list[ParsedExample], list[dict[str, Any]]]:
@@ -568,14 +625,28 @@ def _split_examples_block(examples_text: str) -> tuple[list[ParsedExample], list
     return examples, sub_variants
 
 
+def _extract_sense_grammar_prefix(text: str) -> tuple[str, str]:
+    """Extract a leading sense-level grammar/register note (including ``... і т.ін.``).
+
+    Uses ``_find_sentence_end`` so dotted abbreviations like ``зі сл. лаяти і т.ін.``
+    terminate cleanly right before the uppercase sense definition.
+    """
+    if not _SENSE_GRAMMAR_STARTER_RE.match(text):
+        return "", text
+    end_idx = _find_sentence_end(text, 0)
+    if end_idx is None or end_idx > 180:
+        return "", text
+    rest = text[end_idx + 1 :].strip()
+    if not rest or not rest[0].isupper():
+        return "", text
+    note = text[:end_idx].strip(" ,")
+    return note, rest
+
+
 def _parse_single_sense_body(number: int | None, body: str) -> ParsedSense:
     """Parse one sense body into ``(grammar_note, sense_definition, examples, sub_variants)``."""
     text = body.strip()
-    grammar_note = ""
-    gm = _SENSE_GRAMMAR_PREFIX_RE.match(text)
-    if gm:
-        grammar_note = gm.group(1).strip(" ,.")
-        text = text[gm.end() :].strip()
+    grammar_note, text = _extract_sense_grammar_prefix(text)
 
     # Find where the sense definition ends and examples begin.
     # In the 2003/ULIF dictionary, the definition is 1+ sentences before the first
@@ -615,6 +686,7 @@ def parse_idiom_article(
     *,
     source_id: str,
     source_citation: str | None = None,
+    known_headwords: tuple[str, ...] = (),
 ) -> ParsedIdiomArticle:
     """Structure a cleaned ULIF or 2003 idiom article into headword, grammar, senses, and examples.
 
@@ -645,7 +717,7 @@ def parse_idiom_article(
         head_block = working[: sense1_m.start()].strip()
         body = working[sense1_m.end() :].strip()
     elif head_end is None:
-        headword_formula, grammar_note = _split_headword_and_grammar(working)
+        headword_formula, grammar_note = _split_headword_and_grammar(working, known_headwords=known_headwords)
         return ParsedIdiomArticle(
             headword_formula=headword_formula,
             grammar_note=grammar_note,
@@ -662,7 +734,7 @@ def parse_idiom_article(
             head_block = working[: head_end + 1].strip()
         body = working[head_end + 1 :].strip()
 
-    headword_formula, grammar_note = _split_headword_and_grammar(head_block)
+    headword_formula, grammar_note = _split_headword_and_grammar(head_block, known_headwords=known_headwords)
 
     # Check for numbered senses: "1. ... 2. ... 3. ..."
     senses: list[ParsedSense] = []
