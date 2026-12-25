@@ -1032,6 +1032,38 @@ def _version_dirs(out: Path) -> list[str]:
     return sorted(p.name for p in (out / "atlas" / "versions").iterdir() if not p.name.startswith("."))
 
 
+def test_every_row_is_rendered_once_however_deep_the_shards_split(
+    tmp_path: Path, fixture_db: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: each level of a shard trie renders its rows again, so the export takes a multiple of its time."""
+    rendered: dict[str, list] = defaultdict(list)
+
+    def count(owner: object, name: str, key: int) -> None:
+        real = getattr(owner, name)
+
+        def counted(*args: object) -> object:
+            rendered[name].append(args[key] if name != "_record" else args[key]["slug"])
+            return real(*args)
+
+        monkeypatch.setattr(owner, name, counted)
+
+    count(exporter.EntryReplay, "_record", 1)
+    count(exporter, "_replay_article_search_row", 1)
+    count(exporter, "_replay_alias_search_row", 1)
+    report = export_runtime_shards(
+        db_path=fixture_db, out_dir=tmp_path, include_decks=False, verify=True, entry_max_gzip_bytes=6_000,
+        search_max_gzip_bytes=700,
+    )
+    counts = report["counts"]
+    assert min(counts["entryShards"], counts["searchArticleShards"], counts["searchAliasShards"]) > 1
+    assert {name: len(keys) for name, keys in rendered.items()} == {
+        "_record": counts["publicRoutes"],
+        "_replay_article_search_row": counts["searchArticles"],
+        "_replay_alias_search_row": counts["searchAliases"],
+    }
+    assert all(len(set(keys)) == len(keys) for keys in rendered.values())
+
+
 _CHANGED_LIMITS = [
     {"compression_level": 6},
     {"entry_max_gzip_bytes": 6_000},
