@@ -324,3 +324,14 @@ def test_component_ownership_does_not_expand_frontend_cheap_exit() -> None:
     assert set(owned["components"]) == set(components.NODE_IDS)
     run, _, matched = scope.decide_from_changed(["scripts/config.py", "docs/a.md"])
     assert run is False and matched == []
+
+
+def test_teacher_checker_selection_keeps_harness_and_frontend_consumers() -> None:
+    """A harness-only assignment misses the built pages checked by teacher_read."""
+    from lu_machinery.ci import components
+
+    manifest = components.load_manifest(_REPO_ROOT / "scripts/ci/components.json")
+    path = "scripts/review/teacher_read.py"
+    graph = _declared_selector_graph(manifest)
+    assert "harness" in components.affected([path], manifest, graph)["components"]
+    assert not components.parity_gaps([path], manifest, _REPO_ROOT, graph)
