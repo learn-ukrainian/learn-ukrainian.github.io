@@ -93,7 +93,7 @@ def _score(answers: Any, places: list[int], blank: int) -> float:
 
 
 def _places(answers: Any, places: list[int], blank: int) -> list[float]:
-    """The moment of each letter in seconds, on the best path through the recording."""
+    """The moment of each letter in seconds, on the best path; empty when the recording is too short for the letters."""
     import numpy
 
     line = numpy.array([blank] + [x for place in places for x in (place, blank)])
@@ -107,6 +107,8 @@ def _places(answers: Any, places: list[int], blank: int) -> list[float]:
         ways = numpy.stack([state, numpy.r_[minus, state[:-1]], two])
         back[t] = ways.argmax(0)
         state = ways.max(0) + answers[t, line]
+    if max(state[-1], state[-2]) == minus:
+        return []
     at = n - 1 if state[-1] > state[-2] else n - 2
     when: list[list[int]] = [[] for _ in places]
     for t in range(len(answers) - 1, -1, -1):
@@ -195,17 +197,17 @@ def hear(answers: Any, samples: Any, text: str, vocabulary: dict[str, int], blan
         if number not in (last, blank):
             said += names[int(number)]
         last = number
-    said, own = said.replace("|", " ").strip(), fit(word)
+    said, own = letters(said.replace("|", " ")), fit(word)  # one space, also after a pause
     by, instead = max((fit(other) - own, other) for other in one_sound_away(word, strong) or [word])
     when = _places(answers, [vocabulary["|" if letter == " " else letter] for letter in word], blank)
     vowels = []
     for i, letter in enumerate(word):
-        if letter in "иі":
+        if when and letter in "иі":
             start = max(when[i] - 0.08, when[i - 1] + STEP if i else 0, 0)
             end = min(when[i] + 0.14, when[i + 1] if i + 1 < len(word) else 1e9)
             if measured := _formants(samples, start, end):
                 vowels.append([i, *measured])
-    away = (fit(said) - own) / len(word) if letters(said) == said and said else 0.0
+    away = (fit(said) - own) / len(word) if said else 0.0
     return {
         "said": said,
         "instead": instead,
@@ -298,7 +300,7 @@ def told_apart(one: str, other: str) -> int | None:
     if len(one) != len(other) or len(places) != 1:
         return None
     a, b = (word[places[0]] for word in (one, other))
-    near = {a, b} <= {*VOWELS} or b in NEAR.get(a, "") or VOICED.get(a) == b
+    near = {a, b} <= {*VOWELS} or b in NEAR.get(a, "") or a in NEAR.get(b, "") or VOICED.get(a) == b
     return places[0] if near else None
 
 
@@ -380,9 +382,10 @@ def main(argv: list[str] | None = None) -> int:
     keys = [f"{hashlib.sha256(path.read_bytes()).hexdigest()} {text}" for path, text, *_ in rows]
     known: dict[str, dict[str, Any]] = {}
     if args.facts and args.facts.is_file():
-        for line in args.facts.read_text(encoding="utf-8").splitlines():
-            entry = json.loads(line)
-            known[entry.pop("key")] = entry
+        with args.facts.open(encoding="utf-8") as lines:
+            for line in lines:
+                entry = json.loads(line)
+                known[entry.pop("key")] = entry
     new = {key: (path, text) for key, (path, text, *_) in zip(keys, rows, strict=True) if key not in known}
     for key, fact in zip(new, hear_all(new.values()) if new else [], strict=True):
         known[key] = fact

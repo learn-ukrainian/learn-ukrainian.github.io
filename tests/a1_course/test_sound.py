@@ -319,6 +319,28 @@ def test_a_word_hidden_on_the_page_is_heard_too(tmp_path: Path, folder: Path, mo
     assert (address, "nothing says which words it has") in sound.sound_verdicts(page, facts, {})[1]
 
 
+def test_a_new_hidden_word_needs_a_person_again(tmp_path: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Defect class: a person listened for “ка́ва”; the lesson now says “ка́ша” of the same file, and nobody listens."""
+    (tmp_path / "index.html").write_text(PAGE.replace(">ка́ва</button>", ">Play</button>").format(more=""), "utf-8")
+    page, address = read_page(tmp_path / "index.html", 1), "/audio/a1/lesson-01/kava.mp3"
+    monkeypatch.setattr(sound.vowels, "hear_all", lambda rows: (says(text) for _, text in rows))
+    facts = sound.listen(page, tmp_path, {}, {"kava": {"uk": "ка́ва"}})
+    facts[address]["listened"] = True
+    assert sound.listen(page, tmp_path, facts, {"kava": {"uk": "ка́ва"}})[address]["listened"] is True
+    assert "listened" not in sound.listen(page, tmp_path, facts, {"kava": {"uk": "ка́ша"}})[address]
+    unknown = sound.listen(page, tmp_path, {}, {})
+    unknown[address]["listened"] = True  # when nothing said which word it is
+    assert "listened" not in sound.listen(page, tmp_path, unknown, {"kava": {"uk": "ка́ва"}})[address]
+
+
+def test_two_words_hidden_on_the_page_must_be_told_apart(tmp_path: Path) -> None:
+    """Defect class: “Which one is smoke?” plays two recordings without their words, and nobody compares them."""
+    page = quiz((["1", "2"], [("dim", "src"), ("dym", "src")]))
+    words = {"dim": {"word": "дім"}, "dym": {"word": "дим"}}
+    wrong, _ = verdicts(tmp_path, page, {"dim": "olia", "dym": "anna"}, **words)
+    assert wrong == [("/dim.mp3", "“дім” and “дим” must be told apart by ear, but one speaker does not say both")]
+
+
 @pytest.mark.parametrize(
     "changed", ["", "data/lesson-01/lesson.ts", "audio/a1/lesson-01/kava.mp3", "lesson-01/receipt.json"]
 )

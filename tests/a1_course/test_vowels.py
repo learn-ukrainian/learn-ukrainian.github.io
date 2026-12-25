@@ -26,18 +26,20 @@ from scripts.a1_course.vowels import (
 
 BLANK = 0
 VOCABULARY = {"[PAD]": BLANK, "|": 1} | {letter: n for n, letter in enumerate("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'-", 2)}
+VOCABULARY["[UNK]"] = len(VOCABULARY)
 HALIA, ANNA = vowels.VOICES["halia"], vowels.VOICES["anna"]
 
 
 def answers(said: str, unsure: dict[int, tuple[str, float]] | None = None) -> Any:
     """What the model answers for a recording that says ``said``: each letter for one moment, silence around it.
-    ``unsure`` gives a letter a rival with its share of the probability."""
+    ``unsure`` gives a letter a rival with its share of the probability; “?” is a sound the model does not know."""
+    signs = {" ": "|", "?": "[UNK]"}
     rows, silence = [], numpy.eye(len(VOCABULARY))[BLANK] + 1e-4
     for i, letter in enumerate(said):
         shares = numpy.full(len(VOCABULARY), 1e-4)
         rival, share = (unsure or {}).get(i, (letter, 0.0))
-        shares[VOCABULARY[letter if letter != " " else "|"]] = 1 - share
-        shares[VOCABULARY[rival if rival != " " else "|"]] += share
+        shares[VOCABULARY[signs.get(letter, letter)]] = 1 - share
+        shares[VOCABULARY[signs.get(rival, rival)]] += share
         quiet = numpy.full(len(VOCABULARY), 1e-4)
         quiet[BLANK] = 1
         rows += [quiet] * 4 + [shares]
@@ -94,6 +96,19 @@ def test_another_word_is_wrong_even_when_it_is_also_near() -> None:
     """Defect class: a small doubt about one sound hides that the recording says quite another word."""
     wrong, doubtful = judge("бу́ти", fact("бути", "бу́ти", said="вчитель", by=1.0, away=6.0), None)
     assert (wrong, doubtful) == (["says “вчитель”, not “бути”"], [])
+
+
+def test_a_recording_shorter_than_its_text_is_wrong() -> None:
+    """Defect class: a cut file stops the whole run with an error, so nothing is known about any recording."""
+    text = "Добрий день, дуже приємно познайомитись!"
+    short = hear(answers("добр"), vowel(400, 2000, 0.2), text, VOCABULARY, BLANK)
+    assert judge(text, short, None) == (["says “добр”, not “" + letters(text) + "”"], [])
+
+
+def test_a_pause_between_words_hides_nothing() -> None:
+    """Defect class: a pause gives two spaces, or the model an unknown sign, and another text is only doubtful."""
+    for said in ("вчитель  добрий", "вчитель ? добрий"):
+        assert judge("мама", fact(said, "мама"), None) == (["says “вчитель добрий”, not “мама”"], [])
 
 
 def test_silence_is_wrong() -> None:
@@ -169,8 +184,9 @@ def test_each_speaker_is_judged_by_their_own_voice() -> None:
 
 def test_only_words_that_differ_in_a_near_sound_are_a_pair() -> None:
     """Defect class: any two short words count as a pair, or a real one such as “рис” and “рись” is missed."""
-    pairs = [("дім", "дим"), ("Рис", "рись"), ("гриб", "грип"), ("коза́", "коса́"), ("не", "ні")]
-    assert [told_apart(*pair) for pair in pairs] == [1, 3, 3, 2, 1]
+    pairs = [("дім", "дим"), ("Рис", "рись"), ("гриб", "грип"), ("коза́", "коса́"), ("не", "ні"), ("го́ри", "хо́ри")]
+    assert [told_apart(*pair) for pair in pairs] == [1, 3, 3, 2, 1, 0]
+    assert [told_apart(*pair[::-1]) for pair in pairs] == [1, 3, 3, 2, 1, 0]  # the order means nothing
     others = [("сік", "сім"), ("дім", "дім"), ("тут", "так"), ("рис", "рися"), ("ми", "ти")]
     assert [told_apart(*pair) for pair in others] == [None] * 5
 

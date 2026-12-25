@@ -83,10 +83,10 @@ def _choices(value: Any) -> Iterator[tuple[frozenset[str], dict[str, Any]]]:
             yield from _choices(item)
 
 
-def compared(page: Page) -> list[tuple[str, str]]:
+def compared(page: Page, word: dict[str, str]) -> list[tuple[str, str]]:
     """Two recordings that the learner tells apart by ear: their words differ in one near sound, and they play in one
-    question, or in two questions of an exercise with the same options, such as the pictures of a house and smoke."""
-    said = recordings(page)
+    question, or in two questions of an exercise with the same options, such as the pictures of a house and smoke.
+    ``word`` is what each recording should say, by address; the page itself may hide it."""
     found: dict[tuple[str, str], None] = {}
     for exercise in page.exercises:
         together: dict[frozenset[str], set[str]] = {}
@@ -94,8 +94,8 @@ def compared(page: Page) -> list[tuple[str, str]]:
             for options, question in _choices(part.props):
                 together.setdefault(options, set()).update(address for address, _ in _played(question))
         for played in together.values():
-            for pair in combinations(sorted(played), 2):
-                if vowels.told_apart(*(said[address] for address in pair)) is not None:
+            for pair in combinations(sorted(played & word.keys()), 2):
+                if vowels.told_apart(*(word[address] for address in pair)) is not None:
                     found[pair] = None
     return [*found]
 
@@ -173,7 +173,9 @@ def listen(page: Page, dist: Path, known: dict[str, Any], about: dict[str, dict[
     facts = {}
     for address, text in sorted(found.items()):
         if address in new:
-            kept = {"listened": known[address]["listened"]} if address in same and "listened" in known[address] else {}
+            # A person who listened to a word on the page need not do so again; for a new hidden word they must.
+            settled = address in same and "word" not in known[address] and vowels.sayable(text)
+            kept = {"listened": known[address]["listened"]} if settled and "listened" in known[address] else {}
             digest = _sha256(dist / address[1:])
             facts[address] = {"text": text, "sha256": digest, **measured[address], **kept}
             if address in heard:
@@ -196,7 +198,8 @@ def sound_verdicts(
     middle = vowels.centres(said.values())
     results: list[tuple[tuple[str, ...], tuple[list[str], list[str]]]]
     results = [((a,), vowels.judge(word, fact, middle.get(voice))) for a, (voice, word, fact) in said.items()]
-    results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in compared(page) if a in said and b in said]
+    pairs = compared(page, {address: word for address, (_, word, _) in said.items()})
+    results += [((a, b), vowels.judge_pair(said[a], said[b])) for a, b in pairs]
     results += [((a,), ([], ["nothing says which words it has"])) for a in facts if a not in said]
     wrong = [(addresses[0], reason) for addresses, (stops, _) in results for reason in stops]
     doubtful = [
