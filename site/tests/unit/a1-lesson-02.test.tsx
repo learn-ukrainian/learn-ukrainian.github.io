@@ -166,6 +166,34 @@ describe('A1 lesson 2: the six letters', () => {
       });
     }
   });
+
+  test('defect class: a mistake in a capital is set beside the small letter, or ✗ and ✓ touch the ink, are cut off or stand nearer to the other form', () => {
+    const { container } = render(<HandwritingGuide {...exercises.writeGuide} />);
+    const paths = (group: Element) => [...group.querySelectorAll('path')].map((path) => path.getAttribute('d')!);
+    const highest = (d: string) => Math.min(...[...d.matchAll(/([MCV])([^A-Za-z]*)/g)].flatMap(([, command, values]) => values.trim().split(/ +/).map(Number).filter((_, index) => command === 'V' || index % 2)));
+    const capital = screen.getByRole('img', { name: 'І: a usual mistake, then the right form' });
+    const [dotted, right] = capital.querySelectorAll('g > g');
+    expect(paths(right)).toEqual(layoutHandwriting('І').strokes.map(({ d }) => d)); // capital І, without a dot
+    expect(paths(dotted)).toHaveLength(2); // the same capital with its wrong dot
+    const drawings = [...container.querySelectorAll('svg[aria-label$="a usual mistake, then the right form"]')];
+    expect(drawings).toHaveLength(6);
+    for (const svg of drawings) {
+      const name = svg.getAttribute('aria-label')!;
+      const top = Number(svg.getAttribute('viewBox')!.split(' ')[1]);
+      const ink = Math.min(...paths(svg.querySelector('g')!).map(highest)) - 1.5; // half the width of the pen
+      const marks = [...svg.querySelectorAll('text')].map((mark) => Number(mark.getAttribute('y')));
+      expect(marks, name).toHaveLength(2);
+      for (const y of marks) {
+        expect(ink - y, name).toBeGreaterThanOrEqual(3);
+        expect(y - 11 - top, name).toBeGreaterThanOrEqual(3);
+      }
+    }
+    // The wrong dot, after the slant of 25 degrees, belongs to ✗.
+    const [, dotX, dotY] = /^M([\d.]+) (-?[\d.]+)/.exec(paths(dotted)[1])!.map(Number);
+    const at = 30 + dotX - dotY * Math.tan((25 * Math.PI) / 180);
+    const [no, yes] = [...capital.querySelectorAll('text')].map((mark) => Math.abs(Number(mark.getAttribute('x')) - at));
+    expect(no * 2).toBeLessThan(yes);
+  });
 });
 
 const quizzes = Object.entries({ read: exercises.read, pictures: exercises.pictures, niOrNe: exercises.niOrNe, evening: exercises.evening, city: exercises.city, situations: exercises.situations, check: exercises.check })

@@ -11,6 +11,8 @@ interface Drawing {
   small: readonly Arrow[];
   /** The usual mistake: width and strokes. */
   mistake: readonly [number, ...string[]];
+  /** Set when the mistake is made in the capital: the right form beside it is then the capital too. */
+  mistakeInCapital?: true;
 }
 
 export interface LetterGuide {
@@ -88,6 +90,7 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     capital: [['M1 12 C7 12 11 9 15 4', -4, 16], ['M14 22 V42', 8, 36], ['M16 65 C11 68 4 67 0 61', 20, 72]],
     small: [['M5 38 V52', -2, 48], ['M12 65 C16 67 20 65 23 61', 8, 72], ['M20 21 L14 25', 25, 23]],
     mistake: [26, 'M3 17 C9 17 15 13 20 8 V44 C20 55 17 60 11 60 C6 60 3 58 3 53', 'M20 -2 h.1'],
+    mistakeInCapital: true,
   },
   Л: {
     capital: [[HOOK_UP, -6, 58], ['M40 4 V28', 40, -2], ['M37 65 C42 68 47 66 50 60', 43, 76]],
