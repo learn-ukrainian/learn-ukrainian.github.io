@@ -291,7 +291,7 @@ def _load_trie_at(signature: tuple[Path, int, int, int]):
     import marisa_trie
 
     trie = marisa_trie.BytesTrie()
-    trie.load(str(signature[0]))
+    trie.mmap(str(signature[0]))  # mapped: every sources server on the host shares the 12 MB
     return trie
 
 
