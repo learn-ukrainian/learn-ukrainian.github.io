@@ -1,6 +1,6 @@
 # Plan: The first true line
 
-Proposal: PR #14243. **First of the four ideas.** Approved to be built on 2026-12-23. Corrected that day twice: for the
+Proposal: [saved here](../first-true-line/proposal.md) (PR #14243). **First of the four ideas.** Approved to be built on 2026-12-23. Corrected that day twice: for the
 new A1+ course (114 lessons in 14 units, word list in PR #14263), and after advice from GPT 6.3 Astra and Gemini 4 Neon.
 
 **Result: 26 real lines, from lesson 4 to lesson 112.** 23 of the 27 lines measured before stay and four go. Three
