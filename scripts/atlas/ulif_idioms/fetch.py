@@ -159,7 +159,10 @@ class IdiomFetchLedger:
         self._records: dict[str, dict[str, Any]] = {}
         if path.exists():
             raw_bytes = path.read_bytes()
-            lines = raw_bytes.splitlines(keepends=True)
+            # Split strictly on LF (b"\n"), never str/bytes.splitlines(), which splits on
+            # Unicode line separators inside JSON strings (test_jsonl_splitlines_guard).
+            parts = raw_bytes.split(b"\n")
+            lines = [p + b"\n" for p in parts[:-1]] + ([parts[-1]] if parts[-1] else [])
             valid_offset = 0
             truncated_tail = False
             for idx, raw_line in enumerate(lines):
