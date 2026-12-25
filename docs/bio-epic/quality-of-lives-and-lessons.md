@@ -26,6 +26,7 @@ Each release adds one row. A fault is counted once, even when the page repeats i
 | 2026-12-24 | 4 lives of the Khmelnytskyi age | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 4,612 | 343 | 162 | 3.5 | not sampled |
 | 2026-12-24 | 4 lives, Doroshenko to Orlyk | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 4,678 | 367 | 278 | 5.9 | not sampled |
 | 2026-12-24 | 2 history lessons and 1 life: Rusalka Dnistrova, the last Sich, Palii | Gemini 4 Neon and GPT-6.2 Sol | 2,358 | 235 | 165 | 7.0 | not sampled |
+| 2026-12-25 | 2 lives: Dovbush and Kalnyshevskyi | Gemini 4 Neon and GPT-6.2 Sol, after a first list | 2,172 | 235 | 175 | 8.1 | not sampled |
 | **2027-01-21, next measurement** | The pages published after 2026-12-24 | both models | | | | | owner: `claude-cto` |
 
 **Named** is the checker's list. **Held** means that whoever corrected the page opened the source and
@@ -52,6 +53,10 @@ The lessons on Rusalka Dnistrova and the last Sich and the life of Palii had no 
 what a finished page holds before any check. Sol named 135 of the 165 corrected sentences, Neon 73, both of them 43.
 The re-check of the changed sentences named 59 more, and 42 of these were corrected as well. One led to an older edition
 that prints another year under a letter than the translation we had used.
+Dovbush and Kalnyshevskyi had been corrected from a first list. Sol named 150 of the 175 sentences corrected after
+that, Neon 58, both of them 33. Two kinds of small slips came several times: Polish quotations with accents that the
+printed book does not have (15 quotations, seen only on the page images), and the words "nobody knows" where only our
+own sources are silent.
 
 ## What each step catches
 
