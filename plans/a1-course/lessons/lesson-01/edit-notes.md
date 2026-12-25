@@ -67,17 +67,18 @@
 | “The four words below use only those letters”: ма́ма, та́то, кіт, так | “The five words below use only those letters”: the same and те́ма, “topic” | Е is one of the seven letters and was in none of the words. |
 | Україна, four syllables (exercise 10) | супермаркет, four syllables | Ї comes later in the course, so a learner could not count it from what was taught. |
 | Anna: До́брий день! / You: До́брий день! / Anna: Як вас зва́ти? / You: Мене́ зва́ти … (exercise 17) | Anna: До́брий день! Мене́ зва́ти А́нна. Як вас зва́ти? / You: До́брий день! / You: Мене́ зва́ти … | Anna asked for a name and never gave hers. |
-| Як вас зва́ти? as a tile of exercise 16 | Мене́ зва́ти А́нна. Як вас зва́ти? | The same conversation as in exercise 17, with one right order. |
 | “an underground railway” (exercise 1), “the underground” (word list and credits) | “the metro”, “metro” | One word for one thing. The text explains it once, where the word first appears. |
-| – | “You can do the writing on another day. Nothing later in this lesson needs it.” | Handwriting takes about 14 minutes in the middle of the lesson. |
+| – | “The tracing and copying can wait for another day. Nothing later in this lesson needs them.” | Handwriting takes about 14 minutes in the middle of the lesson. |
 | – | “In the drawings of two joined letters, the red ring only marks the place where they join. You don’t write it.” | The ring was explained nowhere and looked like a loop to write. |
 | Ь and ь by hand on the letter card | ь only | No word begins with ь, so it has no handwritten capital of its own to learn. |
-| “In Ukrainian, the stress can fall on any syllable.” | “One syllable stands out: it is stressed. Each word has its own place for the stress, so you learn the stress together with the word.” | The old sentence could be read as a free choice. |
-| “metro”, Kyiv’s underground railway | “metro”, a city’s underground railway | Kyiv is not the only city with one. |
-| Як вас зва́ти? “is a polite way to ask someone’s name” | The same, and “**вас** is the polite “you”, so the question goes with До́брий день! and not with Приві́т!” | The learner has both greetings and one question. |
+| “In Ukrainian, the stress can fall on any syllable.” | “One syllable stands out: it is stressed. Different words have it in different places, so you learn the stress together with the word.” | The old sentence could be read as a free choice. |
+| “metro”, Kyiv’s underground railway | “metro”, a city railway that is often underground | Kyiv is not the only city with one, and a metro also runs above ground. |
+| Як вас зва́ти? “is a polite way to ask someone’s name” | The same, and “**вас** is the polite “you”, as polite as the greeting До́брий день! For friends and children there is another “you”, which comes later in the course.” | The learner has both greetings and one question. The question can also follow Приві́т!, so the text does not forbid it. |
 | “Tap each phrase, then its meaning.” (exercise 14) | “Tap each phrase to hear it, then tap its meaning.” | Each phrase plays when it is tapped, and nothing said so. |
 | “Put the conversation in order.” (exercise 16) | “Tap the lines in the right order. You hear each line as you tap it.” | The same. In exercise 15 each choice has a play button. |
 | “**Е** in Olena and **И** in Iryna” | “**е** in Оле́на and **и** in Іри́на”, each with its recording | The names in Latin letters do not have these letters. |
 | “in each row” (exercise 2) | “in each set” | On a phone the seven letters take two lines. |
+
+Exercise 16 keeps its four lines. With Anna’s name in the question, “Nice to meet you!” could stand before the learner’s name as well, and the exercise accepts one order.
 
 A second teacher reading saw the repaired page. Not taken from it: “супермаркет is listed but never met” (exercise 10 shows it with sound and meaning, as its fifth word), and “from memory” in exercise 19 (hearing a question is no look back).

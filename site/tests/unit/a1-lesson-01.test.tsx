@@ -287,7 +287,7 @@ describe('A1 lesson 1: every exercise can be solved, explains a mistake and play
     expect(Object.keys(phrases.sounds)).toEqual(phrases.pairs.map(({ left }) => left));
     expect(Object.keys(sort.sounds).sort()).toEqual(Object.values(sort.groups).flat().map(({ text }) => text).sort());
     expect(order.correct_order.map((index) => order.items[index])).toEqual(
-      (['dobryi-den', 'anna-question', 'mene-zvaty', 'duzhe-pryiemno'] as const).map((key) => recordings[key].uk));
+      (['dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno'] as const).map((key) => recordings[key].uk));
     const { container } = render(<>
       <MatchUpAloud pairs={phrases.pairs} sounds={phrases.sounds} /><Order {...order} isUkrainian={false} /><GroupSort englishOnly {...sort} />
     </>);

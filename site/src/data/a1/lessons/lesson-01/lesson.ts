@@ -64,7 +64,6 @@ export const recordings = {
   'duzhe-pryiemno': ohoiko('Ду́же приє́мно!', 'Nice to meet you!', 'ph-essential/'),
   // The greeting and her name are one take, the opening of her podcast episode 1-03; the question is the phrase above.
   'anna-hello': ohoiko('До́брий день! Мене́ зва́ти А́нна. Як вас зва́ти?', 'Hello! My name is Anna. What is your name?', 'episode3/'),
-  'anna-question': ohoiko('Мене́ зва́ти А́нна. Як вас зва́ти?', 'My name is Anna. What is your name?', 'episode3/'),
   // One speaker for the pair, with the clearest і and и found: plan.md, “Sound”.
   kit: ohoiko('кіт', 'cat', 'animals-in-ukrainian-with-audio/'),
   kyt: ohoiko('кит', 'whale', 'animals-in-ukrainian-with-audio/'),
@@ -248,10 +247,10 @@ export const exercises = {
     speaker, text: recordings[key].uk, translationEn: recordings[key].en.replace(' (your line)', ''), audioUrl: url(key),
   })),
   order: {
-    items: (['mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'anna-question'] as const).map((key) => recordings[key].uk),
+    items: (['mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'yak-vas-zvaty'] as const).map((key) => recordings[key].uk),
     correct_order: [1, 3, 0, 2],
-    explanation: 'The greeting comes first. Anna gives her name and asks for yours. After your answer comes “Nice to meet you!”',
-    sounds: byText('mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'anna-question'),
+    explanation: 'The greeting comes first, then the question, the name and “Nice to meet you!”',
+    sounds: byText('mene-zvaty', 'dobryi-den', 'duzhe-pryiemno', 'yak-vas-zvaty'),
   },
   sort: (() => {
     const groups: Record<string, Key[]> = {
@@ -318,7 +317,7 @@ export const lesson: Lesson = {
         { words: cards('mama', 'tato', 'kit', 'tak', 'tema') },
         { heading: 'A restaurant in Kyiv' },
         { letters: ['В', 'Н', 'Р', 'С', 'У', 'Х'] },
-        { p: 'These six shapes can be misleading. The sign **РЕСТОРАН** seems to start with an English P. It’s a word you’ve already heard — {restoran}, “restaurant”. In {metro} (“metro”, a city’s underground railway), the same shape comes just before the final O. At the café next door, {kava} means “coffee”.' },
+        { p: 'These six shapes can be misleading. The sign **РЕСТОРАН** seems to start with an English P. It’s a word you’ve already heard — {restoran}, “restaurant”. In {metro} (“metro”, a city railway that is often underground), the same shape comes just before the final O. At the café next door, {kava} means “coffee”.' },
         { pictures: [
           { src: sign('restaurant', 'РЕСТОРАН'), alt: 'A restaurant sign reading РЕСТОРАН' },
           { src: metroSign, alt: 'A big green letter М on a post at the entrance of a metro station', caption: 'A metro sign in Kyiv. [Photo: Roland Geider, public domain](https://commons.wikimedia.org/wiki/File:Kiev_metro_-_metro_sign.jpg)' },
@@ -339,7 +338,7 @@ export const lesson: Lesson = {
         { heading: 'How six letters are written' },
         { p: 'Printed letters stand apart. In handwriting the pen stays on the paper as long as it can, so corners become curves and most letters end in a stroke that runs into the next one. The letters lean to the right.' },
         { p: 'In the drawings of two joined letters, the red ring only marks the place where they join. You don’t write it.' },
-        { p: 'You can do the writing on another day. Nothing later in this lesson needs it.' },
+        { p: 'The tracing and copying can wait for another day. Nothing later in this lesson needs them.' },
         { guide: exercises.writeGuide },
         { exercise: { kind: 'handwriting', guided: true, name: 'Handwriting practice', instruction: 'Trace the letters and words, then copy the last word.', lines: exercises.write.letters, copy: exercises.write.copy, sounds: exercises.write.sounds } },
       ],
@@ -360,7 +359,7 @@ export const lesson: Lesson = {
         { p: 'The words for juice, cheese and soup show three of the six vowels: **і**, **и** and **у**.' },
         { words: [withPicture('sik', 'juice'), withPicture('syr', 'cheese'), withPicture('sup', 'soup')] },
         { heading: 'Stress' },
-        { p: 'A syllable, {sklad} in Ukrainian, is a part of a word with one vowel in it. So {mama} has two syllables and {apteka} has three. One syllable stands out: it is stressed. Each word has its own place for the stress, so you learn the stress together with the word.' },
+        { p: 'A syllable, {sklad} in Ukrainian, is a part of a word with one vowel in it. So {mama} has two syllables and {apteka} has three. One syllable stands out: it is stressed. Different words have it in different places, so you learn the stress together with the word.' },
         { words: [{ ...say('mama'), place: 'at the start' }, { ...say('apteka'), place: 'in the middle' }, { ...say('voda'), place: 'at the end' }] },
         { p: 'As in the greeting, the stroke goes above the stressed vowel (**а́**). It’s common in dictionaries and textbooks, rare on signs and in messages.' },
         { p: 'In {moloko} (“milk”), all three vowels are **О**. Only the last one is stressed.' },
@@ -383,7 +382,7 @@ export const lesson: Lesson = {
         { p: '{pryvit} is an informal “hi” for friends, family and children. {dobryi-den} is a polite daytime greeting. It works just as well with a stranger as with the pharmacist you see every week.' },
         { list: cards('pryvit', 'dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno') },
         { p: 'Your name goes straight after {mene-zvaty}' },
-        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name. **вас** is the polite “you”, so the question goes with {dobryi-den} and not with {pryvit}' },
+        { p: '{yak-vas-zvaty} is a polite way to ask someone’s name. **вас** is the polite “you”, as polite as the greeting {dobryi-den} For friends and children there is another “you”, which comes later in the course.' },
         { p: 'Once you’ve exchanged names, either of you can say {duzhe-pryiemno}' },
         { heading: 'Exercises' },
         { exercise: { kind: 'match', name: 'Five phrases', instruction: 'Tap each phrase to hear it, then tap its meaning.', ...exercises.phrases } },
