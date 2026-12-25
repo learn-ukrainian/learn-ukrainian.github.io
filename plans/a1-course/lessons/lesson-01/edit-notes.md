@@ -55,11 +55,25 @@
 | “Repeat!” under the video (exercise 6) | – | It looked like a button. The instruction above says the same. |
 | “an underground train” (exercise 1, the sign МЕТРО) | “an underground railway” | The word names the railway, and the explanation says so. |
 
-## After the owner heard дім as дим
+## After the owner heard дім as дим, and a teacher reading of the public page
 
 | Before | After | Why |
 | --- | --- | --- |
-| “A change of vowel” | “Different vowels” | Vowel change is a topic of its own in Ukrainian grammar. Here nothing changes. |
+| “A change of vowel” | “Different vowels, different words” | Vowel change is a topic of its own in Ukrainian grammar. Here nothing changes. |
 | дім and дим, “house” and “smoke”, in the text, the cards, exercises 9 and 19 and the word list | кіт and кит, “cat” and “whale”, in the same places, both read by Anna Ohoiko | The vowels of the old pair sound nearly the same. |
-| “In the words for “house” and “smoke”, only the middle letter changes, from **і** to **и**.” | “**і** and **и** are two different vowels. The word for “cat” has **і**, and the word for “whale” has **и**. The other letters are the same.” | It says what is meant, and it now comes before juice, cheese and soup. |
-| кіт read by Halia Raptova | кіт read by Anna Ohoiko, everywhere on the page | One word has one recording, and the pair has one speaker. |
+| “In the words for “house” and “smoke”, only the middle letter changes, from **і** to **и**.” | “**і** and **и** are two different vowels. One vowel changes the meaning: the word for “cat” has **і**, and the word for “whale” has **и**.” | It says what is meant, and it now comes first. |
+| “The words for juice, cheese and soup all start with **С**. Each has a different vowel.” | “The words for juice, cheese and soup show three of the six vowels: **і**, **и** and **у**.” | The three words also end differently, so they are not a set that differs in one letter. |
+| кіт, сік and сир read by Halia Raptova | The same words read by Anna Ohoiko, everywhere on the page | One word has one recording, and each comparison of і and и has one speaker. |
+| “The four words below use only those letters”: ма́ма, та́то, кіт, так | “The five words below use only those letters”: the same and те́ма, “topic” | Е is one of the seven letters and was in none of the words. |
+| Україна, four syllables (exercise 10) | супермаркет, four syllables | Ї comes later in the course, so a learner could not count it from what was taught. |
+| Anna: До́брий день! / You: До́брий день! / Anna: Як вас зва́ти? / You: Мене́ зва́ти … (exercise 17) | Anna: До́брий день! Мене́ зва́ти А́нна. Як вас зва́ти? / You: До́брий день! / You: Мене́ зва́ти … | Anna asked for a name and never gave hers. |
+| Як вас зва́ти? as a tile of exercise 16 | Мене́ зва́ти А́нна. Як вас зва́ти? | The same conversation as in exercise 17, with one right order. |
+| “an underground railway” (exercise 1), “the underground” (word list and credits) | “the metro”, “metro” | One word for one thing. The text explains it once, where the word first appears. |
+| – | “You can do the writing on another day. Nothing later in this lesson needs it.” | Handwriting takes about 14 minutes in the middle of the lesson. |
+| – | “In the drawings of two joined letters, the red ring only marks the place where they join. You don’t write it.” | The ring was explained nowhere and looked like a loop to write. |
+| Ь and ь by hand on the letter card | ь only | No word begins with ь, so it has no handwritten capital of its own to learn. |
+| “In Ukrainian, the stress can fall on any syllable.” | “One syllable stands out: it is stressed. Each word has its own place for the stress, so learn the stress together with the word.” | The old sentence could be read as a free choice. |
+| “metro”, Kyiv’s underground railway | “metro”, a city’s underground railway | Kyiv is not the only city with one. |
+| Як вас зва́ти? “is a polite way to ask someone’s name” | The same, and “**вас** is the polite “you”, so the question goes with До́брий день! and not with Приві́т!” | The learner has both greetings and one question. |
+| “Tap each phrase, then its meaning.” (exercise 14) | “Tap each phrase to hear it, then tap its meaning.” | Each phrase plays when it is tapped, and nothing said so. |
+| “Put the conversation in order.” (exercise 16) | “Tap the lines in the right order. You hear each line as you tap it.” | The same. In exercise 15 each choice has a play button. |

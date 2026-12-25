@@ -96,7 +96,7 @@ describe('A1 lesson 1: what the learner reads', () => {
     const used = new Set([...strings(blocks), ...prose.flatMap((text) => parseProse(text, lesson.sounds)).flatMap(strings)].filter((text) => text.startsWith('/audio/')));
     expect(files.filter((file) => !used.has(`/audio/a1/lesson-01/${file}`))).toEqual([]);
     for (const [key, { source: from, voice }] of Object.entries(recordings)) {
-      expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
+      expect(from, key).toMatch(voice === 'anna' ? /^https:\/\/www\.ukrainianlessons\.com\/[a-z0-9-]+\/$/ : /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(ogg|wav)$/);
     }
     const credits = lesson.credits.text.join(' ');
     const names = { anna: 'Anna Ohoiko', halia: 'Halia Raptova', zhenia: 'Zhenia Muzyka', svitlana: 'Svitlana Churak', tohaomg: 'Tohaomg', andriana: 'Andriana' };
@@ -287,7 +287,7 @@ describe('A1 lesson 1: every exercise can be solved, explains a mistake and play
     expect(Object.keys(phrases.sounds)).toEqual(phrases.pairs.map(({ left }) => left));
     expect(Object.keys(sort.sounds).sort()).toEqual(Object.values(sort.groups).flat().map(({ text }) => text).sort());
     expect(order.correct_order.map((index) => order.items[index])).toEqual(
-      (['dobryi-den', 'yak-vas-zvaty', 'mene-zvaty', 'duzhe-pryiemno'] as const).map((key) => recordings[key].uk));
+      (['dobryi-den', 'anna-question', 'mene-zvaty', 'duzhe-pryiemno'] as const).map((key) => recordings[key].uk));
     const { container } = render(<>
       <MatchUpAloud pairs={phrases.pairs} sounds={phrases.sounds} /><Order {...order} isUkrainian={false} /><GroupSort englishOnly {...sort} />
     </>);

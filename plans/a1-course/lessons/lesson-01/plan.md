@@ -47,11 +47,11 @@ These three are prints by GPT-6.3 Astra (OpenAI Codex, 14 December 2026) in `sit
 | 14 Five phrases | MatchUp | what each phrase means | 5 |
 | 15 What do you say? | Quiz | the right phrase for a situation | 4 |
 | 16 Put the talk in order | Order | the course of a first meeting | 4 |
-| 17 Talk with Anna | DialogueBox | saying one's own lines | 6 |
+| 17 Talk with Anna | DialogueBox | saying one's own lines | 5 |
 | 18 Family, food, places | GroupSort | the meaning of twelve words | 12 |
 | 19 Five questions | Quiz | a look back at the whole lesson | 5 |
 
-Nineteen exercises, fourteen types, 108 items. All types are the site's own.
+Nineteen exercises, fourteen types, 107 items. All types are the site's own.
 Two small wrappers are not new types. `StressWords` runs `PracticeStress` through a list, because that component shows one word and waits for a parent.
 `MatchUpAloud` adds sound and English labels to `MatchUp`, which itself must keep the settings of the shared activity kit.
 No exercise asks which consonant makes which sound. Letters of later lessons are only recognised by shape, or stand inside a whole word that is heard.
@@ -94,6 +94,7 @@ text, 8 for cards and words, 7 for the new part, 7 for tracing and 24 for the ot
 - Each letter now has a card: print, handwriting, one recorded word or name, and Anna Ohoiko's video, which opens inside the card.
 - The six vowels are heard alone, then in three words each. кіт, кит and сік, сир, суп are compared by ear, with pictures.
 - "Ukrainian has no articles", with one example.
+- те́ма stands beside ма́ма, та́то, кіт and так, because Е was in none of the four. Exercise 10 counts суперма́ркет, not Украї́на: Ї is a letter of a later lesson.
 - Added: "A word has as many syllables as it has vowels", because exercise 10 needs it.
 - Added words, one for each letter that had none: банк, готель, ґудзик, екзамен, євро, журнал, зоопарк, Київ, лимон, меню, футбол, центр, чай, школа, борщ. They stand on the cards only and are not in the word list.
 - Outside the exercises nothing tells the reader what to do. Credits are at the end.
@@ -107,12 +108,12 @@ All other forms and stress marks are those of the reviewed text.
 
 ## Sound
 
-68 recordings in `site/public/audio/a1/lesson-01/`; each word, phrase and exercise item has one. No synthetic voice, nothing from a paid page.
+72 recordings in `site/public/audio/a1/lesson-01/`; each word, phrase and exercise item has one. No synthetic voice, nothing from a paid page.
 
 | Voice | Recordings | Licence or source |
 | --- | ---: | --- |
-| Anna Ohoiko | 37 | free pages of ukrainianlessons.com |
-| Halia Raptova, Shtooka | 18 | CC BY 3.0 US |
+| Anna Ohoiko | 42 | free pages of ukrainianlessons.com |
+| Halia Raptova, Shtooka | 17 | CC BY 3.0 US |
 | Zhenia Muzyka, Shtooka | 8 | CC BY 3.0 US |
 | Svitlana Churak, Shtooka | 2 | CC BY 3.0 US |
 | Tohaomg, Lingua Libre | 1 (the vowel О) | CC BY-SA 4.0 |
@@ -120,7 +121,9 @@ All other forms and stress marks are those of the reviewed text.
 
 Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
 `metro` and `yevro` are the last word of Anna Ohoiko's «станція метро» (`74_stantsiia_metro.mp3` from 0.775 s, with 0.03 s of fade-in) and «одне євро» (`64_odne_yevro.mp3` from 0.64 s). The Shtooka files sounded like «метру» and «євру».
-кіт and кит are Anna Ohoiko’s `1.kit_.mp3` (0.080 to 0.630 s) and `63.kyt_.mp3` (0.150 to 0.710 s) from her page about animals. Halia Raptova’s і and и lie close together: her кит says кіт, and her дім was heard as дим. The vowels of nine pairs were measured on 25 December 2026, and Anna Ohoiko’s pair is the furthest apart (F1 293 and 392 Hz, F2 2475 and 2017 Hz). кит is not in `words.tsv`; here it stands with its meaning.
+кіт and кит are Anna Ohoiko’s `1.kit_.mp3` (0.080 to 0.630 s) and `63.kyt_.mp3` (0.150 to 0.710 s) from her page about animals. Halia Raptova’s і and и lie close together: her кит says кіт, and her дім was heard as дим. The vowels of nine pairs were measured on 25 December 2026, and Anna Ohoiko’s pair is the furthest apart (F1 293 and 392 Hz, F2 2475 and 2017 Hz). кит is not in `words.tsv`; here it stands with its meaning. сік and сир are Anna Ohoiko’s too, because Halia Raptova’s сир has the same narrow и.
+`anna-hello` and `anna-question` have one speaker, Anna Ohoiko, and one join: «Добрий день! Мене звати Анна.» is one take, the opening of her podcast episode 1-03 (30.42 to 32.82 s; from 31.41 s for the name alone), and after 0.35 s comes «Як вас звати?» from her phrase page. No free recording was found that has all three sentences together.
+Anna Ohoiko’s recordings come first, then Wikimedia Commons. She has no free recording of тема.
 In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
 Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.
 
@@ -133,7 +136,7 @@ Consonants have no recording of their own: the free ones add a vowel, which woul
 
 ## Open
 
-- No person has listened to all 68 files in this page yet. On 24 December 2026 Gemini Neon wrote down 68 of the 69 files of that day without knowing the word, and every word was right, and so was the stress of every single word.
+- No person has listened to all 72 files in this page yet. On 24 December 2026 Gemini Neon wrote down 68 of the 69 files of that day without knowing the word, and every word was right, and so was the stress of every single word.
 - The videos load from YouTube's privacy address. That they play could not be proven on the build machine, because YouTube asks it to sign in.
 - The vowels alone come from three voices.
 - The handwriting is drawn for this lesson. A teacher should look at the letters named under “Handwriting”.
