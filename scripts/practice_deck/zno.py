@@ -39,6 +39,10 @@ except ModuleNotFoundError as exc:
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+import scripts  # noqa: F401  (binds the product roots for the installed release)
+
+# isort: split
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 from scripts.practice_deck.markup_integrity import (
     apply_markup_overlay,
@@ -47,7 +51,6 @@ from scripts.practice_deck.markup_integrity import (
     stem_requires_markup,
 )
 
-DEFAULT_DB = ROOT / "data" / "sources.db"
 DEFAULT_OUT_DIR = ROOT / "site" / "src" / "data"
 DEFAULT_MARKUP_OVERLAY = ROOT / "registry" / "practice" / "zno-markup-overlay.json"
 DEFAULT_EXPLANATIONS = ROOT / "registry" / "practice" / "zno-explanations.json"
@@ -351,12 +354,17 @@ def _residual_counts(conn: SQLiteConnection, emitted: int) -> dict[str, int]:
 
 
 def build_zno_shards(
-    db_path: Path,
+    db_path: Path | None = None,
     *,
     markup_overlay_path: Path = DEFAULT_MARKUP_OVERLAY,
     explanations_path: Path = DEFAULT_EXPLANATIONS,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, Any], dict[str, Any]]:
     """Build deterministic deck payloads, summary receipt, and per-task fill residual."""
+    if db_path is None:
+        resolved = resolve_store("sources", ROOT)
+        if isinstance(resolved, StoreRefusal):
+            raise FileNotFoundError(f"sources.db unavailable ({resolved.reason})")
+        db_path = resolved.path
     overlay_by_id = load_markup_overlay(markup_overlay_path)
     explanations = json.loads(explanations_path.read_text(encoding="utf-8"))
     explanations_by_id = explanations["items"]
@@ -559,8 +567,8 @@ Related: registry/practice/zno-markup-overlay.json; registry/practice/zno-explan
 """,
     )
     parser.add_argument(
-        "--db", type=Path, default=DEFAULT_DB,
-        help="Source SQLite database (default: data/sources.db).",
+        "--db", type=Path, default=None,
+        help="Source SQLite database (default: the resolved sources store).",
     )
     parser.add_argument(
         "--out-dir", type=Path, default=DEFAULT_OUT_DIR,
@@ -581,8 +589,17 @@ Related: registry/practice/zno-markup-overlay.json; registry/practice/zno-explan
         help="Write per-task fill residual inventory (default: batch_state/practice/zno-fill-residual.json)",
     )
     args = parser.parse_args(argv)
+    if args.db is not None:
+        db_path = args.db
+        if not db_path.is_file():
+            raise SystemExit(f"sources.db not found: {db_path}")
+    else:
+        resolved = resolve_store("sources", ROOT)
+        if isinstance(resolved, StoreRefusal):
+            raise SystemExit(f"sources.db unavailable ({resolved.reason})")
+        db_path = resolved.path
     shards, residual, fill_residual = build_zno_shards(
-        args.db, markup_overlay_path=args.markup_overlay, explanations_path=args.explanations,
+        db_path, markup_overlay_path=args.markup_overlay, explanations_path=args.explanations,
     )
     write_zno_shards(shards, residual, args.out_dir)
     write_zno_fill_residual(fill_residual, args.fill_residual)
