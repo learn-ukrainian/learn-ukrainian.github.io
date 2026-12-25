@@ -385,7 +385,7 @@ Vira’s question is informal, the kind friends of friends ask each other. The o
    - *Heard after the answer:* три, два, оди́н
 4. Only a tail shows in the photo. You want to know which animal it belongs to.
    - **Ти де?** This asks a friend “Where are you?”
-   - **Хто це?** ✓ You can ask **хто** about an animal too.
+   - **Хто це?** ✓ In Ukrainian, **хто** is the word for animals too.
    - **Він тут.** This means “He’s here.”
    - *Heard after the answer:* хто
 5. ▶ You meet a friend of a friend. How do you reply?

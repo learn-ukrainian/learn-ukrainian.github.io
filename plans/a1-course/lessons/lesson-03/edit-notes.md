@@ -57,3 +57,7 @@ Its notes brought more:
 | Катери́на without a meaning | (“Kateryna”) | The learner sees that it is a name. |
 | “хто can refer to an animal too” | “хто is the word for animals too” | It is the rule, not a possibility. |
 | A sentence about counting rhymes | Gone | Nothing in the lesson belonged to it. |
+
+## After the second look at 38c87c91bf
+
+The same reader says the text is ready for the page. All five repairs hold, every exercise item has exactly one right answer, and every line of feedback is true. One matter of taste was left: in exercise 13, question 4, the feedback still said “You can ask хто about an animal too.” It now says “In Ukrainian, хто is the word for animals too”, as part 3 does.
