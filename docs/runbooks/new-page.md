@@ -71,7 +71,7 @@ each, the files and the state of the pull request. For your stage, open:
 | --- | --- |
 | 1. Sources | [How One Biography Is Made](../bio-epic/how-history-and-biographies-were-made.md#how-one-biography-is-made), step 1, and the [source rules](../best-practices/story-sources.md) |
 | 2. First text | [Order for the first writer](../bio-epic/orders-first-writer.md) |
-| 3. Second text and hidden page | [Order for the second writer](../bio-epic/orders-second-writer.md) and [Dictionary Check](language-checks.md) |
+| 3. Second text and hidden page | [Order for the second writer](../bio-epic/orders-second-writer.md) and [Dictionary Check](language-checks.md). Write the announcement `whats_new` now: all later checks read it too |
 | 4. Every statement against its source | [Every Statement Against Its Source](../bio-epic/source-check.md) |
 | 5. Teacher reading | [Teacher reading](#teacher-reading) |
 | 6. Review and landing | [Publication](#publication) |
@@ -107,7 +107,8 @@ coordinator. The text never goes into the repository.
 2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files.
 3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
    accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
-   again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about doubts on the plan.
+   again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and
+   each question for the owner, and keep them for the record.
 4. **Record** the reading, with the fingerprint of the text that was read last and the real times in UTC
    (`YYYY-MM-DDTHH:MM:SSZ`):
 
@@ -118,7 +119,9 @@ coordinator. The text never goes into the repository.
    ```
 
    `must.json` is a list of objects with `place`, `issue`, `status` (`repaired` or `declined`) and, for `declined`, `proof`.
-   Each run writes the whole record again, so give every option again.
+   Add `--about-plan "<doubt>"` for each doubt on the plan and `--owner-question` when a question for the owner is open. Without
+   them the check does not ask for the owner reading of the lesson. Each run writes the whole record again, so give every
+   option again, these two included.
 
 **An A1 record also needs the time of every other required step,** one `--step-ts <step>=<time>` for each. Two come from
 elsewhere: `sound` from the receipt and `owner_read` from its own record. Add `final_read` (when the final review ended) and
@@ -129,9 +132,9 @@ run no longer count. The reviewer of record confirms the new head, and CI runs a
 
 The coordinator does this, or you when your order says so.
 
-1. **Switch the page on in its own pull request, before the review of record.** A life: `"published": true` and
-   `whats_new` in `entry.json`, and its place in `series.json`. A history lesson: `published` and `whats_new` in
-   `lesson.json`. An A1 lesson has no switch.
+1. **Switch the page on in its own pull request, before the review of record.** Set `"published": true` in
+   `entry.json` of a life or `lesson.json` of a history lesson, and put a life into `series.json`. If you change `whats_new` or
+   any other text now, repeat the checks of the text first. An A1 lesson has no switch.
 2. **Get the review of record** on the pushed head with the `review-loop` skill and `--review-profile ukrainian`. The reviewer
    comes from a model family that has no commit on the branch.
 3. **Owner reading of an A1 lesson.** It is needed for the lessons in `owner_read.applies_to` of `a1.json`, and when the

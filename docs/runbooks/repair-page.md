@@ -67,8 +67,8 @@ coordinator for a person who listens.
 | --- | --- |
 | A1: only a recording | [Build and check](new-page.md#steps-an-a1-lesson) as for a new lesson, then every step in `redo.invalidates` of `sound` in `a1.json`, in order. The text is the same, but the old readings no longer count |
 | A1: text, stress, handwriting or an exercise | Build and check, then every step in `redo.invalidates` of `write` |
-| Life or history: words in a sentence | [Dictionary Check](language-checks.md), then [the changed sentences against their source](../bio-epic/source-check.md#when-you-change-a-sentence-on-a-public-page), [teacher reading](new-page.md#teacher-reading), review of record |
-| Life or history: only a stress mark, a picture size or a place on the map | Dictionary Check for a stress mark, then review of record. Run `teacher_read check`: if it says that the learner text changed, also the teacher reading |
+| Life or history: words anywhere on the page, also the name of a place, a label on the map or the address of a source | [Dictionary Check](language-checks.md), then [the changed sentences against their source](../bio-epic/source-check.md#when-you-change-a-sentence-on-a-public-page), [teacher reading](new-page.md#teacher-reading), review of record |
+| Life or history: only a stress mark, a picture size or the position of a marker on the map | Dictionary Check for a stress mark, then review of record. Run `teacher_read check`: if it says that the learner text changed, also the teacher reading |
 
 The checks of the lesson itself must pass at once. `teacher_read check` stays red until the last of these steps has its record.
 To print the steps after a changed recording:
