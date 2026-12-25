@@ -641,6 +641,9 @@ def test_site_test_parts_cover_the_whole_browser_suite() -> None:
     unit = [step for step in job["steps"] if "test:unit:ci" in str(step.get("run", ""))]
     assert len(unit) == 1
     assert [part for part in parts if unit[0]["if"] == f"matrix.part == '{part}'"] == ["1/4"]
+    # They read origin/main, which only a full-history checkout has.
+    checkout = job["steps"][0]["with"]
+    assert _interpolate(checkout["fetch-depth"], {"matrix": {"part": "1/4"}}) == "0"
     assert not job.get("continue-on-error") and not any(step.get("continue-on-error") for step in job["steps"])
 
 
