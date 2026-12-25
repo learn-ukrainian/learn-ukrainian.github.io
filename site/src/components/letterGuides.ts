@@ -84,6 +84,36 @@ export const LETTER_DRAWINGS: Record<string, Drawing> = {
     small: [['M3 38 V52', -3, 46], ['M31 29 C24 25 17 27 14 34', 37, 32], ['M32 43 V51', 38, 49]],
     mistake: [34, 'M10 8 V60', 'M26 41 C26 38 25 36 22 36 C17 36 17 46 10 47 C17 45 21 46 21 50 C21 53 20 54 20 56 C20 59 22 60 25 60 C29 60 31 57 34 53'],
   },
+  П: {
+    capital: [['M12 14 V34', 11, 44], ['M34 16 V36', 33, 46], ['M1 20 C-2 11 2 3 12 3', -3, 28]],
+    small: [['M5 38 V52', -2, 50], ['M14 32 C17 27 23 27 27 33', 13, 29], ['M31 40 V50', 36, 40]],
+    mistake: [37, 'M10 36 V53 C10 58 12 60 15 60 C20 60 23 49 25 36 V53 C25 58 27 60 30 60 C33 60 35 57 37 53'],
+  },
+  Р: {
+    capital: [['M12 16 V36', 11, 46], ['M1 18 C4 9 12 3 22 3', -4, 26]],
+    small: [['M5 40 V60', -2, 54], ['M14 32 C17 27 23 27 27 33', 13, 29], ['M31 40 V50', 35, 40]],
+    mistake: [40, 'M16 36 V84', 'M16 42 C19 37 22 36 26 36 C32 36 34 42 34 48 C34 55 31 60 25 60 C21 60 18 58 16 55'],
+  },
+  И: {
+    capital: [['M-1 14 C2 5 6 2 12 2', -4, 23], ['M12 26 V44', 7, 38], ['M24 53 C30 48 34 36 36 24', 25, 44], ['M49 14 V34', 51, 10]],
+    small: [['M5 38 V50', -2, 48], ['M12 65 C17 67 22 66 25 62', 6, 70], ['M30 38 V48', 34, 37]],
+    mistake: [38, 'M7 36 L16 60 L26 36 V53 C26 58 28 60 31 60 C34 60 36 57 38 53'],
+  },
+  В: {
+    capital: [['M12 16 V36', 11, 46], ['M1 18 C4 9 12 3 22 3', -4, 26], ['M46 34 C50 40 50 48 46 55', 54, 48]],
+    small: [['M18 30 C24 23 28 17 28 11', 31, 26], ['M5 16 V34', -2, 28], ['M20 64 C27 62 30 55 30 48', 23, 75]],
+    mistake: [30, 'M10 42 C16 34 23 22 23 14 C23 10 21 8 18 8 C12 8 10 16 10 24 V50 C10 57 13 60 17 60 C22 60 26 57 30 53'],
+  },
+  Х: {
+    capital: [['M-1 14 C2 5 8 2 15 3', -4, 23], ['M52 14 C49 5 43 2 36 3', 56, 23]],
+    small: [['M0 38 C2 32 7 30 13 32', -3, 46], ['M33 38 C32 32 27 30 21 31', 39, 45]],
+    mistake: [42, 'M4 41 C6 37 8 36 10 36 C14 36 16 42 16 48 C16 56 14 60 10 60 C7 60 5 58 4 55', 'M37 41 C36 37 34 36 31 36 C26 36 24 42 24 48 C24 56 27 60 31 60 C36 60 39 57 42 53'],
+  },
+  Д: {
+    capital: [['M27 16 V36', 28, 46], ['M14 66 C22 65 28 66 34 66', 6, 73], ['M1 17 C5 8 13 3 23 2', -4, 26]],
+    small: [['M20 31 C12 30 5 36 3 45', 9, 29], ['M31 42 V60', 34, 40], ['M8 84 C8 76 14 69 21 64', 3, 92]],
+    mistake: [38, 'M14 36 V53 C14 58 16 60 19 60 C24 60 28 49 30 36 V72 C30 83 28 88 23 88 C19 88 17 85 17 81 C17 73 27 64 38 53'],
+  },
 };
 
 const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
@@ -128,6 +158,48 @@ const TEXTS: Record<string, Omit<LetterGuide, 'capital' | 'small'>> = {
     next: 'а',
     joinText: 'The last stroke of к runs up to the top of а.',
     mistakeText: 'к is no taller than а. A long first stroke belongs to the English k.',
+  },
+  П: {
+    capitalText: 'The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke comes down beside the first and turns out to the right. The bar comes last. It starts with a small curve on the left and runs to the right along the top line.',
+    smallText: 'The pen starts at the middle line and comes straight down to the writing line. It goes back up the same stroke and over into a round arch, comes down again and turns out to the right.',
+    next: 'р',
+    joinText: 'In привіт, the last stroke of п runs up to the middle line, where р begins.',
+    mistakeText: 'The arch of п is at the top. With the curve at the bottom, it becomes и.',
+  },
+  Р: {
+    capitalText: 'The pen starts at the top line and comes straight down to the writing line, ending in a small hook to the left. The second stroke starts on the left, between the middle line and the top line. It rises to the top line, curves over to the right, comes down and turns in a little to the left. It stops above the middle line, short of the first stroke.',
+    smallText: 'The pen starts at the middle line and goes straight down, well below the writing line. It goes back up the same stroke and over into a round arch at the middle line, comes down to the writing line and turns out to the right.',
+    next: 'и',
+    joinText: 'In три, the last stroke of р runs up to the middle line, where и begins.',
+    mistakeText: 'Closing the arch of р gives it its printed shape. By hand it stays open at the bottom.',
+  },
+  И: {
+    capitalText: 'The pen starts on the left, just below the top line, and a small curve leads up to it. A long stroke comes down, turns on the writing line and goes back up to the top line. The last stroke comes down and turns out to the right.',
+    smallText: 'The pen starts at the middle line, comes down, turns on the writing line and goes back up. The last stroke comes down and turns out to the right.',
+    next: 'в',
+    joinText: 'In привіт, the last stroke of и runs straight into в.',
+    mistakeText: 'A sharp corner on the writing line makes и look like an English v. The turn is round, as in a handwritten u.',
+  },
+  В: {
+    capitalText: 'The first stroke is the same as in Р. The second starts on the left, between the middle line and the top line. It rises to the top line and makes two curves on the right, one below the other. The lower curve turns back to the left on the writing line and ends in a small hook.',
+    smallText: 'The pen starts near the middle line, goes up to the top line and loops over to the left. A long stroke comes down to the writing line. It turns right, goes back up to the middle line and curves to the left to close a small oval.',
+    next: 'і',
+    joinText: 'A small curl at the middle line joins в to the next letter, as in він.',
+    mistakeText: 'If the oval stays open, в looks like a tall English e.',
+  },
+  Х: {
+    capitalText: 'Two curves meet in the middle, back to back. The pen starts at the upper left, curves right and ends in a hook to the left on the writing line. The second stroke starts at the upper right, curves left and ends in a hook to the right.',
+    smallText: 'The same two curves fit between the middle line and the writing line.',
+    next: 'т',
+    joinText: 'In хто, the second curve of х runs up to the middle line, where т begins.',
+    mistakeText: 'If the curves don’t touch, х looks like a pair of brackets facing outwards.',
+  },
+  Д: {
+    capitalText: 'The pen starts at the top line and comes down to the writing line. It makes a small flat loop to the left and runs on to the right. The second stroke starts at the upper left, curves over the top line and down the right side to meet the first stroke.',
+    smallText: 'The pen draws the oval of а, then goes straight down below the writing line. It makes a loop to the left and comes back up, crossing the downward stroke at the writing line.',
+    next: 'е',
+    joinText: 'In де, the loop of д runs on through the writing line into е.',
+    mistakeText: 'If the oval is open at the top, д looks like у.',
   },
 };
 

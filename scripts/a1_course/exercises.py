@@ -21,7 +21,8 @@ FEEDBACK = {"optionWhy", "why", "explanation"}
 IN_ENGLISH = {
     **dict.fromkeys(("Quiz", "FillIn", "GroupSort"), ("englishOnly", True)),
     **dict.fromkeys(
-        ("ImageToLetter", "WatchAndRepeat", "CountSyllables", "Anagram", "Order", "DialogueBox"), ("isUkrainian", False)
+        ("ImageToLetter", "WatchAndRepeat", "CountSyllables", "DivideWords", "Anagram", "Order", "DialogueBox"),
+        ("isUkrainian", False),
     ),
 }
 GUIDE = "HandwritingGuide"  # teaches how the letters of a handwriting practice are written
@@ -137,6 +138,20 @@ def _syllables(props: Props, _: dict[str, str]) -> Iterator[str]:
             yield f"“{item['word']}”: the recording says “{_heard(item)}”"
 
 
+def _divide(props: Props, _: dict[str, str]) -> Iterator[str]:
+    for item in props["items"]:
+        name, parts = f"“{item['word']}”", re.split(r"[-\s·]", item["answer"])  # the marks that DivideWords.tsx reads
+        if "".join(parts) != item["word"]:
+            yield f"{name}: the parts {' '.join(parts)} do not make the word"
+        if wrong := [part for part in parts if len(VOWEL.findall(part)) != 1]:
+            yield f"{name}: “{wrong[0]}” is not a syllable, because it does not have exactly one vowel"
+        if not str(item.get("explanation") or "").strip():
+            yield f"{name}: no feedback"
+        yield from _silent(name, item.get("sound"))
+        if _heard(item) != _bare(item["word"]):
+            yield f"{name}: the recording says “{_heard(item)}”"
+
+
 def _stress(props: Props, _: dict[str, str]) -> Iterator[str]:
     for sound in props["sounds"]:
         text, stressed = sound["text"], re.findall(f"(.){ACUTE}", sound["text"])
@@ -222,6 +237,7 @@ RULES: dict[str, Callable[[Props, dict[str, str]], Iterator[str]]] = {
     "MarkTheWordsActivity": _mark,
     "ImageToLetter": _image_to_letter,
     "CountSyllables": _syllables,
+    "DivideWords": _divide,
     "StressWords": _stress,
     "Anagram": _anagram,
     "Order": _order,
