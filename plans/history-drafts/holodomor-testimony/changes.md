@@ -55,6 +55,17 @@ These were slips of the second editor, found by the check, not faults of the fir
 - «ГПУ» was explained as a secret police. No page that was opened says so; the box now says «спецслужба».
 - The guards at the churches had no origin. Maria calls them Russians, and the lesson now says that these are her words.
 
+## Corrected after the comparison with the sources
+
+Gemini 4 Neon compared the page with its sources on 25 December 2026. Claude Opus 5.6 opened every passage it named and corrected the text. The list, with the exact words, is at the end of [additions.md](additions.md).
+
+- The street, the free Sundays and the days of free entry of the museum.
+- The date of the report of the American commission, and the post of James Mace in it.
+- The half loaf that was kept «на сьогодні», the period and the number of hiding places, the «записи» of Radchenko that were destroyed, the at least eight shops, the name of the court.
+- Both numbers of the Holodomor Museum, 4 and 10,5 million, with their places on its page.
+- Pages in notes 10, 11 and 28, and the address of the archived photographs of Bokan.
+- The memorial at Mhar rests on two other sources, which open directly.
+
 ## Changed against the pack
 
 - Claims 45 and 46 cite the English introduction on p. 675. Kovalenko's own words are on p. 676.
