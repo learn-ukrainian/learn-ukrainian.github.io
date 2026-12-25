@@ -403,22 +403,25 @@ jobs:
         with:
           path: .mypy_cache
           key: mypy-scripts-v1-${{ runner.os }}-${{ hashFiles('.python-version', 'uv.lock', 'pyproject.toml') }}
-      - name: Mypy ratchet
+      # The two ratchets and the collection below each use one processor and only read the
+      # checkout, so they run side by side. "Mypy and package boundary ratchets" waits for
+      # both, prints their output and fails if either failed.
+      - name: Start the mypy and package boundary ratchets
         env:
           LU_PRODUCT_ROOT: ${{ github.workspace }}
           LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
-        run: .venv/bin/python -m lu_machinery.lint.mypy_ratchet
-      - name: Save mypy cache
-        if: github.ref == 'refs/heads/main' && steps.mypy-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .mypy_cache
-          key: mypy-scripts-v1-${{ runner.os }}-${{ hashFiles('.python-version', 'uv.lock', 'pyproject.toml') }}
-      - name: Package boundary ratchet
-        env:
-          LU_PRODUCT_ROOT: ${{ github.workspace }}
-          LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
-        run: .venv/bin/python -m lu_machinery.lint.boundary_ratchet
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ratchets"
+          for ratchet in mypy boundary; do
+            (
+              out="$RUNNER_TEMP/ratchets/$ratchet"
+              status=0
+              .venv/bin/python -m "lu_machinery.lint.${ratchet}_ratchet" > "$out.log" 2>&1 || status=$?
+              echo "$status" > "$out.partial"
+              mv "$out.partial" "$out.exit"
+            ) > /dev/null 2>&1 < /dev/null &
+          done
       - name: Collect pytest for PR admission
         if: github.event_name == 'pull_request'
         # Report per-file counts instead of potentially oversized parameter IDs.
@@ -477,6 +480,30 @@ jobs:
               echo "npm rebuild refused the unapproved probe postinstall for $project."
             )
           done
+      - name: Mypy and package boundary ratchets
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          failed=0
+          for ratchet in mypy boundary; do
+            out="$RUNNER_TEMP/ratchets/$ratchet"
+            until [ -e "$out.exit" ]; do sleep 1; done
+            echo "::group::$ratchet ratchet"
+            cat "$out.log"
+            echo "::endgroup::"
+            if [ "$(cat "$out.exit")" != 0 ]; then
+              tail -n 40 "$out.log"
+              echo "::error::The $ratchet ratchet failed."
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Save mypy cache
+        if: github.ref == 'refs/heads/main' && steps.mypy-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .mypy_cache
+          key: mypy-scripts-v1-${{ runner.os }}-${{ hashFiles('.python-version', 'uv.lock', 'pyproject.toml') }}
       - name: Lint and content contracts
         env:
           EVENT_NAME: ${{ github.event_name }}
