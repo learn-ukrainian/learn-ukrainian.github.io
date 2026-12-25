@@ -2719,8 +2719,6 @@ async def handle_search_text(args: dict):
         return [TextContent(type="text", text=prose)], envelope
 
     lines: list[str] = []
-    if any(isinstance(hit, dict) and hit.get("language") == "ru" for hit in hits):
-        lines.append(RUSSIAN_LITERARY_NOTICE)
     lines.append(f'Found {len(hits)} results for: "{query}"\n')
     for i, hit in enumerate(hits, 1):
         lines.append(f"### Result {i}")
