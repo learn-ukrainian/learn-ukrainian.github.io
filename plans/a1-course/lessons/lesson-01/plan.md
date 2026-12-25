@@ -114,16 +114,17 @@ All other forms and stress marks are those of the reviewed text.
 | --- | ---: | --- |
 | Anna Ohoiko | 41 | free pages of ukrainianlessons.com |
 | Halia Raptova, Shtooka | 17 | CC BY 3.0 US |
-| Zhenia Muzyka, Shtooka | 8 | CC BY 3.0 US |
+| Zhenia Muzyka, Shtooka | 7 | CC BY 3.0 US |
 | Svitlana Churak, Shtooka | 2 | CC BY 3.0 US |
-| Tohaomg, Lingua Libre | 1 (the vowel О) | CC BY-SA 4.0 |
+| Tohaomg, Lingua Libre | 2 (the vowel О, Київ) | CC BY-SA 4.0 |
 | Andriana, Lingua Libre | 2 (the vowels Е, И) | CC0 |
 
 Changes: silence cut, one loudness, saved as MP3. The address of every original is in `lesson.ts`.
 `metro` and `yevro` are the last word of Anna Ohoiko's «станція метро» (`74_stantsiia_metro.mp3` from 0.775 s, with 0.03 s of fade-in) and «одне євро» (`64_odne_yevro.mp3` from 0.64 s). The Shtooka files sounded like «метру» and «євру».
 кіт and кит are Anna Ohoiko’s `1.kit_.mp3` (0.080 to 0.630 s) and `63.kyt_.mp3` (0.150 to 0.710 s) from her page about animals. Halia Raptova’s і and и lie close together: her кит says кіт, and her дім was heard as дим. The vowels of nine pairs were measured on 25 December 2026, and Anna Ohoiko’s pair is the furthest apart (F1 293 and 392 Hz, F2 2475 and 2017 Hz). кит is not in `words.tsv`; here it stands with its meaning. сік and сир are Anna Ohoiko’s too, because Halia Raptova’s сир has the same narrow и.
 `anna-hello` has one speaker, Anna Ohoiko, and one join: «Добрий день! Мене звати Анна.» is one take, the opening of her podcast episode 1-03 (30.42 to 32.82 s), and after 0.35 s comes «Як вас звати?» from her phrase page. No free recording was found that has all three sentences together.
-Anna Ohoiko’s recordings come first, then Wikimedia Commons. She has no free recording of тема.
+Anna Ohoiko’s recordings come first, then Wikimedia Commons. No free recording of тема or Київ alone was found on her site. Київ is Tohaomg’s (0.28 to 0.86 s), because the end of the word was missing in Zhenia Muzyka’s.
+`ya-tut` starts 0.48 s into Anna Ohoiko’s `Я-тут.wav`: before that a trace of «м» is heard.
 In the browser each file loads, belongs to the word on its button, starts within 0.2 seconds and is equally loud within about 3 dB.
 Consonants have no recording of their own: the free ones add a vowel, which would teach a wrong habit. A consonant is heard inside its word.
 
