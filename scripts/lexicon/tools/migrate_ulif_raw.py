@@ -27,6 +27,7 @@ from lu_machinery.lib.readonly_sqlite import (
     refuse_writable_corpus_database,
 )
 from lu_machinery.storage.generations import store_kind
+from lu_machinery.storage.topology import StoreRefusal, resolve_store, unavailable_store_path
 
 from scripts.lexicon import ulif_raw_cache
 from scripts.wiki import sources_db
@@ -36,7 +37,7 @@ BATCH_SIZE = 10_000
 TRAINING_ROWS = 500
 DICTIONARY_BYTES = 64 * 1024
 RAW_TABLE = ulif_raw_cache.RAW_TABLE
-DEFAULT_DB = Path(__file__).resolve().parents[3] / "data/sources.db"
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def _table_counts(conn: sqlite3.Connection, *, exclude_raw: bool = False) -> dict[str, int]:
@@ -368,9 +369,9 @@ def main(argv: list[str] | None = None) -> int:
         description="Compress a standalone ULIF cache or move legacy ULIF bodies out of sources.db.\nUse only in a fenced offline window after a restore-tested backup.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
-  .venv/bin/python scripts/lexicon/tools/migrate_ulif_raw.py --check
+  .venv/bin/python scripts/lexicon/tools/migrate_ulif_raw.py --check --db copy.db
   .venv/bin/python scripts/lexicon/tools/migrate_ulif_raw.py --compress-cache --cache raw.sqlite
-  .venv/bin/python scripts/lexicon/tools/migrate_ulif_raw.py --execute
+  .venv/bin/python scripts/lexicon/tools/migrate_ulif_raw.py --execute --db copy.db
   .venv/bin/python scripts/lexicon/tools/migrate_ulif_raw.py --verify-cache --cache raw.sqlite
 Outputs: JSON report on stdout. --compress-cache exclusively creates CACHE.new and verifies it.
          --verify-cache reads both files. Neither swaps files. Stop all users and checkpoint first.
@@ -380,7 +381,11 @@ Outputs: JSON report on stdout. --compress-cache exclusively creates CACHE.new a
 Exit codes: 0 success; 1 precondition, integrity, or lookup mismatch.
 Related: issue #8800 Plan v3 and backup issue #8811.""",
     )
-    parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Sources SQLite path (default: data/sources.db)")
+    parser.add_argument(
+        "--db",
+        type=Path,
+        help="Sources SQLite path (default: the resolved sources store; --check and --execute need a path)",
+    )
     parser.add_argument(
         "--cache", type=Path, default=None, help="Raw cache SQLite path (default: data/lexicon/cache/ulif_raw.sqlite)"
     )
@@ -405,9 +410,16 @@ Related: issue #8800 Plan v3 and backup issue #8811.""",
         "--compare-lookups", metavar="FILE", type=Path, help="Compare ULIF lookup outputs with a recorded JSON file"
     )
     args = parser.parse_args(argv)
-    db = args.db.resolve()
+    if args.db is not None:
+        db = args.db.resolve()
+    else:
+        resolved = resolve_store("sources", ROOT)
+        db = unavailable_store_path("sources") if isinstance(resolved, StoreRefusal) else resolved.path
     cache = args.cache or ulif_raw_cache.cache_path(db)
     try:
+        if args.db is None and (args.check or args.execute):
+            # The default is the store in use, whatever file it names; it is never swapped.
+            raise RuntimeError("--check and --execute need --db with a copy, never the store in use")
         if args.check:
             result = _preflight(db)
         elif args.execute:

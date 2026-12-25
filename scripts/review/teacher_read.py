@@ -41,6 +41,13 @@ from bs4.element import Tag
 
 from scripts.a1_course.course import teacher_questions, teaching
 
+# Recordings proven wrong by ear and by sound check: refused by SHA-256 hash everywhere,
+# kept in lockstep with scripts/a1_course/check.py (enforced by test_known_bad_recording_hash_*).
+BAD_RECORDING_HASHES: dict[str, str] = {
+    "f70a1a6ccb7eddb1f609efd220ab2b24ac9374d904e4a66563d2a57dd8cf8156": "known bad recording (dym.mp3: the и of “дим” sounds like і)",
+    "ecefb9910ff618abdab225b3ad66b3f2d9d182ed00946717aaa0f66202a8ff2e": "known bad recording (kyiv.mp3: says “кию”, not “Київ”)",
+}
+
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS_DIR_REL = Path("plans/teacher-reads")
 OWNER_READS_SUBDIR = "owner-reads"
@@ -66,6 +73,8 @@ STARTER_ENV = "LU_TEACHER_STARTER_PATH"
 KNOWN_MODELS = frozenset({"gemini-4-neon"})
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SHA256_B64_RE = re.compile(r"^sha256-b64:[A-Za-z0-9_-]{43}$")
+SHA256_V2_B64_RE = re.compile(r"^sha256-v2-b64:[A-Za-z0-9_-]{43}$")
+MAX_CLOCK_SKEW = dt.timedelta(minutes=5)
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 UTC_TS_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|\+00:00)$")
 PAGE_RE = re.compile(r"^[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*$")
@@ -83,6 +92,8 @@ NEW_SOUND_REQUIRED_FIELDS = ("word", "said", "instead", "by", "away", "vowels", 
 CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
 CYRILLIC_WORD_RE = re.compile(r"[А-Яа-яЄєІіЇїҐґ\u0301'-]+")
 SOUND_FILE_RE = re.compile(r"\.(?:mp3|m4a|og[ag]|opus|wav)$", re.IGNORECASE)
+IMAGE_FILE_RE = re.compile(r"\.(?:webp|png|jpe?g|svg|gif|avif)(?:[?#].*)?$", re.IGNORECASE)
+IMAGE_PROP_KEYS = frozenset({"image", "img", "src", "picture", "photo", "illustration", "poster", "artwork"})
 REDIRECT_META_RE = re.compile(r'http-equiv\s*=\s*["\']?refresh', re.IGNORECASE)
 ADDRESS_RE = re.compile(r"(?:https?:|data:|/)\S*$")
 SVG_TEXT_RE = re.compile(r"<(text|title|desc)\b[^>]*>([\s\S]*?)</\1>", re.IGNORECASE)
@@ -111,6 +122,8 @@ NON_CURRICULUM_PAGES = frozenset(
         "missing-content",
         "missing-content/index",
         "practice/index",
+        "preview/a1-clips",
+        "preview/first-lines",
         "privacy/index",
         "search/index",
         "whats-new/index",
@@ -122,7 +135,6 @@ NON_CURRICULUM_PREFIXES = (
     "hist/era/",
     "lexicon/",
     "lexicon-v2/",
-    "preview/",
 )
 WORKFLOW_KIND_ALIASES = {"bio": "life", "hist": "history"}
 # Biographies (bio -> life.json) and history lessons (hist -> history.json) have no workflow file yet:
@@ -143,7 +155,6 @@ NOT_READ_JSON_KEYS = frozenset(
         "duration",
         "era",
         "evidenceRefs",
-        "file",
         "height",
         "id",
         "kind",
@@ -209,11 +220,19 @@ RECORD_REQUIRED_KEYS = frozenset(
     {"page", "fingerprint", "tutor_sha256", "model", "date", "could_count", "must"}
 )
 RECORD_OPTIONAL_KEYS = frozenset(
-    {"plan_sha256", "recordings_checked", "about_plan", "recorded_at", "step_timestamps", "owner_question"}
+    {
+        "plan_sha256",
+        "sound_sha256",
+        "recordings_checked",
+        "about_plan",
+        "recorded_at",
+        "step_timestamps",
+        "owner_question",
+    }
 )
 RECORD_ALLOWED_KEYS = RECORD_REQUIRED_KEYS | RECORD_OPTIONAL_KEYS
 OWNER_READ_REQUIRED_KEYS = frozenset({"page", "fingerprint", "approved_by", "recorded_at", "source"})
-OWNER_READ_OPTIONAL_KEYS = frozenset({"note"})
+OWNER_READ_OPTIONAL_KEYS = frozenset({"note", "sound_sha256"})
 OWNER_READ_ALLOWED_KEYS = OWNER_READ_REQUIRED_KEYS | OWNER_READ_OPTIONAL_KEYS
 LIVE_CHECK_REQUIRED_KEYS = frozenset({"page", "url", "checked_at", "fingerprint"})
 LIVE_CHECK_OPTIONAL_KEYS = frozenset({"checked_by", "note"})
@@ -306,6 +325,10 @@ def _html_lines(fragment: str) -> list[str]:
 def _walk_story_json(value: Any, key: str, lines: list[str]) -> None:
     if isinstance(value, str):
         lines.extend(_html_lines(value))
+    elif isinstance(value, bool):
+        lines.append(f"{key}={str(value).lower()}" if key else str(value).lower())
+    elif isinstance(value, int | float):
+        lines.append(f"{key}={value}" if key else str(value))
     elif isinstance(value, list):
         if key in JOINED_JSON_KEYS and value:
             joined = "".join(
@@ -323,8 +346,6 @@ def _walk_story_json(value: Any, key: str, lines: list[str]) -> None:
     elif isinstance(value, dict):
         for name, item in value.items():
             if name in NOT_READ_JSON_KEYS or item is None:
-                continue
-            if isinstance(item, bool | int | float):
                 continue
             _walk_story_json(item, name, lines)
 
@@ -347,10 +368,20 @@ def _astro_strings_and_sounds(
     if isinstance(value, str):
         if SOUND_FILE_RE.search(value) and value.startswith("/"):
             sounds.add(value)
+        elif (
+            IMAGE_FILE_RE.search(value)
+            or value.startswith("data:image/")
+            or (key.lower() in IMAGE_PROP_KEYS and ADDRESS_RE.match(value))
+        ):
+            strings.append(f"img:{value}")
         elif not ADDRESS_RE.match(value):
             cleaned = _clean_space(value)
             if cleaned:
                 strings.append(cleaned)
+    elif isinstance(value, bool):
+        strings.append(f"{key}={str(value).lower()}" if key else str(value).lower())
+    elif isinstance(value, int | float):
+        strings.append(f"{key}={value}" if key else str(value))
     elif isinstance(value, list):
         for item in value:
             _astro_strings_and_sounds(item, key, strings, sounds)
@@ -362,6 +393,40 @@ def _astro_strings_and_sounds(
                     strings.append(cleaned)
         for name, item in value.items():
             _astro_strings_and_sounds(item, name, strings, sounds)
+
+
+def _extract_svg_map_labels(container: Tag) -> list[str]:
+    """Extract readable labels from <svg> diagrams/maps inside <main>, including aria-hidden maps."""
+    labels: list[str] = []
+    for svg in container.find_all("svg"):
+        if svg.find_parent("nav") or svg.find_parent(class_="lu-breadcrumbs"):
+            continue
+        texts: list[str] = []
+        seen: set[str] = set()
+        for tnode in svg.find_all(["text", "title", "desc"]):
+            cleaned = _clean_space(tnode.get_text(" "))
+            if cleaned and cleaned not in seen:
+                seen.add(cleaned)
+                texts.append(cleaned)
+        if texts:
+            labels.append("Написи на карті: " + ", ".join(texts))
+    return labels
+
+
+def _extract_image_addresses(container: Tag) -> list[str]:
+    """Extract learner-visible picture addresses (img[src], source[srcset]) outside astro-islands."""
+    addrs: list[str] = []
+    for tag in container.find_all(["img", "source"]):
+        if tag.find_parent("astro-island"):
+            continue
+        if tag.name == "img":
+            src = _clean_space(str(tag.get("src") or ""))
+            if src:
+                addrs.append(f"img:{src}")
+        srcset = _clean_space(str(tag.get("srcset") or ""))
+        if srcset:
+            addrs.append(f"srcset:{srcset}")
+    return addrs
 
 
 def _own_text(block: Tag) -> str:
@@ -397,15 +462,19 @@ def _normalize_a1_index_dom(main: Tag) -> None:
         node.decompose()
 
 
-def _extract_html_main_fast(raw_html: str) -> list[str]:
-    """Fast extraction of <main> text (excluding shared site frame) plus <astro-island props> payloads."""
+def _extract_html_main_fast(raw_html: str) -> tuple[list[str], set[str]]:
+    """Fast extraction of <main> text (excluding shared site frame) plus images, maps, sounds and <astro-island props>."""
     main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.IGNORECASE)
     region = main_match.group(1) if main_match else raw_html
     soup = BeautifulSoup(region, "lxml")
     root_el = soup.find("body")
     container: Tag = root_el if isinstance(root_el, Tag) else soup
-    for hidden in container.select(f"script, style, template, [aria-hidden=true], {SHARED_FRAME_SELECTORS}"):
+    for hidden in container.select(f"script, style, template, {SHARED_FRAME_SELECTORS}"):
         hidden.decompose()
+    svg_labels = _extract_svg_map_labels(container)
+    for hidden in container.select("[aria-hidden=true]"):
+        hidden.decompose()
+    img_addrs = _extract_image_addresses(container)
     island_strings: list[str] = []
     island_sounds: set[str] = set()
     for island in container.find_all("astro-island"):
@@ -420,8 +489,10 @@ def _extract_html_main_fast(raw_html: str) -> list[str]:
                 _astro_strings_and_sounds(decoded, "", island_strings, island_sounds)
     cleaned_region = "".join(str(child) for child in container.contents)
     lines = _html_lines(cleaned_region)
+    lines.extend(svg_labels)
+    lines.extend(img_addrs)
     lines.extend(island_strings)
-    return lines
+    return lines, island_sounds
 
 
 def _extract_html_main(
@@ -440,13 +511,22 @@ def _extract_html_main(
         and "data-say=" not in raw_html
         and "data-a1-lesson=" not in raw_html
     ):
-        return _extract_html_main_fast(raw_html), []
+        fast_lines, fast_sounds = _extract_html_main_fast(raw_html)
+        fast_recordings: list[tuple[str, str]] = []
+        for address in sorted(fast_sounds):
+            audio_file = dist / address.lstrip("/")
+            if audio_file.is_file():
+                fast_recordings.append((address, sha256_file(audio_file)))
+        return fast_lines, fast_recordings
 
     soup = BeautifulSoup(raw_html, "lxml")
     main = soup.find("main")
     if not isinstance(main, Tag):
         raise ValueError(f"{html_path} has no <main> element")
-    for hidden in main.select(f"script, style, template, [aria-hidden=true], {SHARED_FRAME_SELECTORS}"):
+    for hidden in main.select(f"script, style, template, {SHARED_FRAME_SELECTORS}"):
+        hidden.decompose()
+    svg_labels = _extract_svg_map_labels(main)
+    for hidden in main.select("[aria-hidden=true]"):
         hidden.decompose()
     if normalize_a1_index:
         _normalize_a1_index_dom(main)
@@ -478,6 +558,8 @@ def _extract_html_main(
             own = _own_text(tag)
             if own:
                 lines.append(own)
+    lines.extend(svg_labels)
+    lines.extend(_extract_image_addresses(main))
 
     recordings: list[tuple[str, str]] = []
     for address in sorted(sound_paths):
@@ -489,21 +571,21 @@ def _extract_html_main(
 
 
 def _fingerprint_payload(page: str, lines: list[str]) -> str:
-    """Hash canonical learner text as TruffleHog-safe ``sha256-b64:...``; recordings are checked by the sound step."""
+    """Hash canonical learner text, answer keys and pictures as TruffleHog-safe ``sha256-v2-b64:...``."""
     payload = json.dumps(
         {"page": page, "lines": lines},
         ensure_ascii=False,
         separators=(",", ":"),
     )
     digest = hashlib.sha256(payload.encode("utf-8")).digest()
-    return "sha256-b64:" + base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
+    return "sha256-v2-b64:" + base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
 
 
 def normalize_fingerprint(raw: Any) -> str | None:
-    """Normalize a ``sha256-b64:...`` or legacy 64-char hex digest to canonical ``sha256-b64:...``."""
+    """Normalize a ``sha256-v2-b64:...``, ``sha256-b64:...`` or legacy 64-char hex digest."""
     if not isinstance(raw, str):
         return None
-    if SHA256_B64_RE.fullmatch(raw):
+    if SHA256_V2_B64_RE.fullmatch(raw) or SHA256_B64_RE.fullmatch(raw):
         b64 = raw.split(":", 1)[1]
         try:
             decoded = base64.urlsafe_b64decode(b64 + "=")
@@ -513,6 +595,41 @@ def normalize_fingerprint(raw: Any) -> str | None:
     if SHA256_RE.fullmatch(raw):
         return "sha256-b64:" + base64.urlsafe_b64encode(bytes.fromhex(raw)).decode("ascii").rstrip("=")
     return None
+
+
+def sound_section_sha256(a1_receipt: dict[str, Any]) -> str | None:
+    """Return a deterministic TruffleHog-safe digest of the ``sound`` section in an A1 receipt.json."""
+    sound = a1_receipt.get("sound")
+    if not isinstance(sound, dict) or not sound:
+        return None
+    payload = json.dumps(sound, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    digest = hashlib.sha256(payload.encode("utf-8")).digest()
+    return "sha256-b64:" + base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
+
+
+def _a1_sound_sha_for_page(page: str, root: Path) -> str | None:
+    m = re.fullmatch(r"a1/lesson-(\d+)", page)
+    if not m:
+        return None
+    receipt_file = root / A1_COURSE_DIR_REL / "lessons" / f"lesson-{m.group(1)}" / "receipt.json"
+    if not receipt_file.is_file():
+        return None
+    rdata, err = _load_json_dict(receipt_file, str(receipt_file))
+    if err or rdata is None:
+        return None
+    return sound_section_sha256(rdata)
+
+
+def _utc_now(now: dt.datetime | None = None) -> dt.datetime:
+    return now if now is not None else dt.datetime.now(dt.UTC)
+
+
+def _is_future_ts(ts: dt.datetime, now: dt.datetime) -> bool:
+    return ts > now + MAX_CLOCK_SKEW
+
+
+def _is_future_date(d: dt.date, now: dt.datetime) -> bool:
+    return d > (now + dt.timedelta(hours=14)).date()
 
 
 def parse_utc_timestamp(raw: Any) -> dt.datetime | None:
@@ -586,7 +703,7 @@ def _html_has_ukrainian_in_main(html_path: Path) -> bool:
     region = STRIP_HIDDEN_HTML_RE.sub("", region)
     if CYRILLIC_RE.search(ANY_TAG_RE.sub(" ", region)):
         return True
-    return "astro-island" in region and any(CYRILLIC_RE.search(line) for line in _extract_html_main_fast(region))
+    return "astro-island" in region and any(CYRILLIC_RE.search(line) for line in _extract_html_main_fast(region)[0])
 
 
 def _discover_dist_pages_and_faults(dist: Path) -> tuple[list[str], list[str]]:
@@ -713,14 +830,54 @@ def _read_tsv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
-def _render_readable_page_txt(html_path: Path) -> str:
-    """Render built HTML <main> as clean, structured Markdown for the teacher reader."""
+def _render_readable_page_txt(
+    html_path: Path,
+    *,
+    page: str | None = None,
+    dist: Path | None = None,
+) -> str:
+    """Render built HTML <main> (or built bio .md + map labels) as clean Markdown for the teacher reader."""
     raw_html = html_path.read_text(encoding="utf-8")
     soup = BeautifulSoup(raw_html, "lxml")
     main = soup.find("main")
     if not isinstance(main, Tag):
         return ""
-    for hidden in main.select("script, style, template, [aria-hidden=true]"):
+    for hidden in main.select(f"script, style, template, {SHARED_FRAME_SELECTORS}"):
+        hidden.decompose()
+
+    svg_labels = _extract_svg_map_labels(main)
+
+    if page and page.startswith("bio/") and page != "bio/index" and dist is not None:
+        bio_md = dist / f"{page}.md"
+        if bio_md.is_file():
+            md_text = bio_md.read_text(encoding="utf-8").strip()
+            extras: list[str] = [lbl for lbl in svg_labels if lbl not in md_text]
+            for cap in main.select(".mapcaption, figcaption, summary"):
+                cap_txt = _clean_space(cap.get_text(" "))
+                if cap_txt and cap_txt not in md_text and cap_txt not in extras:
+                    extras.append(cap_txt)
+            if extras:
+                md_text = md_text + "\n\n## Написи на картах\n\n" + "\n".join(extras)
+            return md_text + "\n"
+
+    # Preserve SVG map/diagram labels in document order before stripping aria-hidden decorative elements.
+    for svg in list(main.find_all("svg")):
+        if svg.find_parent("nav") or svg.find_parent(class_="lu-breadcrumbs"):
+            continue
+        texts: list[str] = []
+        seen: set[str] = set()
+        for tnode in svg.find_all(["text", "title", "desc"]):
+            cleaned = _clean_space(tnode.get_text(" "))
+            if cleaned and cleaned not in seen:
+                seen.add(cleaned)
+                texts.append(cleaned)
+        if texts:
+            placeholder = soup.new_tag("div")
+            placeholder["data-lu-svg-labels"] = "1"
+            placeholder.string = "Написи на карті: " + ", ".join(texts)
+            svg.replace_with(placeholder)
+
+    for hidden in main.select("[aria-hidden=true], dialog, .bookmark, .only-js"):
         hidden.decompose()
 
     out: list[str] = []
@@ -732,22 +889,35 @@ def _render_readable_page_txt(html_path: Path) -> str:
             text = _clean_space(tag.get_text(" "))
             if text:
                 out.append(f"\n{'#' * level} {text}\n")
+        elif tag.name == "summary":
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(f"\n### {text}\n")
+        elif tag.name == "div" and (
+            tag.get("data-lu-svg-labels") == "1"
+            or "mapcaption" in (tag.get("class") or [])
+            or "start" in (tag.get("class") or [])
+        ):
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(text)
         elif tag.name == "astro-island":
             comp_name = json.loads(str(tag.get("opts") or "{}")).get("name", "")
             raw_props = json.loads(str(tag.get("props") or "{}"))
             props = {k: _decode_astro_prop(v) for k, v in raw_props.items()}
+            emitted_here: list[str] = []
             if isinstance(props.get("instruction"), str) and props["instruction"].strip():
-                out.append(f"Instruction: {props['instruction'].strip()}")
+                emitted_here.append(f"Instruction: {props['instruction'].strip()}")
             if comp_name == "DialogueBox":
                 title = props.get("title")
                 if title:
-                    out.append(f"Dialogue: {title}")
+                    emitted_here.append(f"Dialogue: {title}")
                 for ex in props.get("exchanges", []) or []:
                     if isinstance(ex, dict):
                         spk = ex.get("speaker", "")
                         txt = ex.get("text", "")
                         en = ex.get("translationEn", "")
-                        out.append(f"- **{spk}:** {txt} ({en})" if en else f"- **{spk}:** {txt}")
+                        emitted_here.append(f"- **{spk}:** {txt} ({en})" if en else f"- **{spk}:** {txt}")
             elif comp_name == "Quiz":
                 for q in props.get("questions", []) or []:
                     if not isinstance(q, dict):
@@ -756,32 +926,32 @@ def _render_readable_page_txt(html_path: Path) -> str:
                     snd_label = ""
                     if isinstance(q_sound, dict) and q_sound.get("text"):
                         snd_label = f" [audio: {q_sound['text']}]"
-                    out.append(f"- Q: {q.get('question', '')}{snd_label}")
+                    emitted_here.append(f"- Q: {q.get('question', '')}{snd_label}")
                     reasons = q.get("optionWhy") or []
                     for n, opt in enumerate(q.get("options", []) or []):
                         if isinstance(opt, dict):
                             mark = " [correct]" if opt.get("correct") else ""
                             why = f" (feedback: {reasons[n]})" if n < len(reasons) and reasons[n] else ""
-                            out.append(f"  - {opt.get('text', '')}{mark}{why}")
+                            emitted_here.append(f"  - {opt.get('text', '')}{mark}{why}")
             elif comp_name == "FillIn":
                 for item in props.get("items", []) or []:
                     if isinstance(item, dict):
                         choice = " / ".join(str(o) for o in item.get("options") or [])
                         offered = f" [choice: {choice}]" if choice else ""
-                        out.append(f"- Fill in: {item.get('sentence', '')}{offered} -> {item.get('answer', '')} ({item.get('explanation', '')})")
+                        emitted_here.append(f"- Fill in: {item.get('sentence', '')}{offered} -> {item.get('answer', '')} ({item.get('explanation', '')})")
             elif comp_name == "CountSyllables":
                 for item in props.get("items", []) or []:
                     if isinstance(item, dict):
-                        out.append(f"- Count syllables: {item.get('word', '')} ({item.get('translation', '')}) -> {item.get('correct', '')}")
+                        emitted_here.append(f"- Count syllables: {item.get('word', '')} ({item.get('translation', '')}) -> {item.get('correct', '')}")
             elif comp_name == "MatchUp" or comp_name == "MatchUpAloud":
                 for pair in props.get("pairs", []) or []:
                     if isinstance(pair, dict):
-                        out.append(f"- Match: {pair.get('left', '')} = {pair.get('right', '')}")
+                        emitted_here.append(f"- Match: {pair.get('left', '')} = {pair.get('right', '')}")
             elif comp_name == "Order":
                 items = props.get("items", []) or []
                 order_idx = props.get("correct_order", []) or []
                 ordered = [items[i] for i in order_idx if isinstance(i, int) and 0 <= i < len(items)]
-                out.append("- Put in order: " + " → ".join(str(x) for x in ordered))
+                emitted_here.append("- Put in order: " + " → ".join(str(x) for x in ordered))
             elif comp_name == "GroupSort":
                 groups = props.get("groups", {}) or {}
                 if isinstance(groups, dict):
@@ -790,7 +960,7 @@ def _render_readable_page_txt(html_path: Path) -> str:
                             x.get("text", str(x)) if isinstance(x, dict) else str(x)
                             for x in (gitems or [])
                         ]
-                        out.append(f"- Group {gname}: {', '.join(words_list)}")
+                        emitted_here.append(f"- Group {gname}: {', '.join(words_list)}")
             elif comp_name == "LetterGrid":
                 letters = props.get("letters", []) or []
                 cards_txt = [
@@ -799,14 +969,46 @@ def _render_readable_page_txt(html_path: Path) -> str:
                     if isinstance(c, dict)
                 ]
                 if cards_txt:
-                    out.append("Alphabet cards: " + "; ".join(cards_txt))
+                    emitted_here.append("Alphabet cards: " + "; ".join(cards_txt))
             else:
                 strings: list[str] = []
                 _astro_strings_and_sounds(props, "", strings, set())
-                filtered = [s for s in strings if s not in ("audio", "image", "orthography", "form-choice")]
+                filtered = [
+                    s
+                    for s in strings
+                    if s not in ("audio", "image", "orthography", "form-choice")
+                    and not s.startswith("img:")
+                ]
                 if filtered:
-                    out.append(f"[{comp_name}] " + " | ".join(filtered))
+                    emitted_here.append(f"[{comp_name}] " + " | ".join(filtered))
+            # Also include any SSR-rendered visible prose inside the island (e.g. activity headers or guide legend)
+            # that did not come from props so no visible learner instruction is dropped.
+            emitted_blob = "\n".join(emitted_here)
+            for ssr_tag in tag.find_all(["h2", "h3", "h4", "p", "li", "figcaption", "div", "span"]):
+                if ssr_tag.find_parent("button"):
+                    continue
+                if ssr_tag.name == "div":
+                    raw_cls = ssr_tag.get("class")
+                    classes = [str(c) for c in raw_cls] if isinstance(raw_cls, list) else []
+                    if not any(
+                        tok in c.lower()
+                        for c in classes
+                        for tok in ("header", "title", "instruction", "prompt", "credit")
+                    ):
+                        continue
+                elif ssr_tag.name == "span":
+                    raw_cls = ssr_tag.get("class")
+                    classes = [str(c) for c in raw_cls] if isinstance(raw_cls, list) else []
+                    if not any("placeholder" in c.lower() for c in classes):
+                        continue
+                ssr_txt = _clean_space(ssr_tag.get_text(" "))
+                if ssr_txt and ssr_txt not in emitted_blob:
+                    emitted_here.append(ssr_txt)
+                    emitted_blob += "\n" + ssr_txt
+            out.extend(emitted_here)
         elif tag.name == "p":
+            if tag.find_parent(["li", "td", "th", "dt", "dd", "figcaption", "summary", "blockquote"]):
+                continue
             text = _clean_space(tag.get_text(" "))
             if text:
                 out.append(text)
@@ -814,6 +1016,25 @@ def _render_readable_page_txt(html_path: Path) -> str:
             text = _clean_space(tag.get_text(" "))
             if text:
                 out.append(f"- {text}")
+        elif tag.name == "dt":
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(f"- **{text}**")
+        elif tag.name == "dd":
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                if out and out[-1].startswith("- **") and " — " not in out[-1]:
+                    out[-1] = f"{out[-1]} — {text}"
+                else:
+                    out.append(f"  {text}")
+        elif tag.name == "tr":
+            cells = [_clean_space(c.get_text(" ")) for c in tag.find_all(["th", "td"], recursive=False)]
+            if any(cells):
+                out.append("| " + " | ".join(cells) + " |")
+        elif tag.name == "blockquote":
+            text = _clean_space(tag.get_text(" "))
+            if text:
+                out.append(f"> {text}")
         elif tag.name == "figcaption":
             text = _clean_space(tag.get_text(" "))
             if text:
@@ -898,6 +1119,50 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
             "because printed italics have handwriting shapes (т, и, п, д, г).\n"
             "- Directions are in English in units 1–6; Ukrainian share rises later.\n"
             "- Sound priority: Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice."
+        )
+    elif page.startswith("bio/") and page != "bio/index":
+        slug = page.split("/", 1)[1]
+        entry_file = root / BIO_DIR_REL / slug / "entry.json"
+        if entry_file.is_file():
+            entry, err = _load_json_dict(entry_file, str(entry_file))
+            if err is None and entry is not None:
+                meta_lines: list[str] = []
+                for field, label in (("name", "Person"), ("role", "Role"), ("years", "Years"), ("era", "Era")):
+                    val = entry.get(field)
+                    if isinstance(val, str) and val.strip():
+                        meta_lines.append(f"- **{label}:** {val.strip()}")
+                if meta_lines:
+                    sections.append("## Biography metadata\n\n" + "\n".join(meta_lines))
+        scenes_file = root / "plans/bio-drafts" / slug / "scenes.md"
+        if scenes_file.is_file():
+            sections.append("## Biography plan (scenes)\n\n" + scenes_file.read_text(encoding="utf-8").strip())
+        sections.append(
+            "## Standing decisions of the owner (Biographies)\n\n"
+            "- Written in natural, plain Ukrainian for learners; every hard or archaic word has a stressed word card.\n"
+            "- Historical claims and quotations come from verified primary and academic Ukrainian sources.\n"
+            "- Ukrainian historical perspective throughout; never pivot through Russian or imperial framing."
+        )
+    elif page.startswith("hist/") and page != "hist/index":
+        slug = page.split("/", 1)[1]
+        lesson_file = root / HIST_DIR_REL / slug / "lesson.json"
+        if lesson_file.is_file():
+            lesson_data, err = _load_json_dict(lesson_file, str(lesson_file))
+            if err is None and lesson_data is not None:
+                meta_lines = []
+                for field, label in (("title", "Title"), ("subtitle", "Subtitle"), ("year", "Year"), ("era", "Era")):
+                    val = lesson_data.get(field)
+                    if isinstance(val, (str, int)) and str(val).strip():
+                        meta_lines.append(f"- **{label}:** {str(val).strip()}")
+                if meta_lines:
+                    sections.append("## History lesson metadata\n\n" + "\n".join(meta_lines))
+        scenes_file = root / "plans/history-drafts" / slug / "scenes.md"
+        if scenes_file.is_file():
+            sections.append("## History lesson plan (scenes)\n\n" + scenes_file.read_text(encoding="utf-8").strip())
+        sections.append(
+            "## Standing decisions of the owner (History)\n\n"
+            "- Written in natural, clear Ukrainian for learners; glossary terms carry stress marks.\n"
+            "- Every historical fact, date and map label is grounded in verified Ukrainian and academic sources.\n"
+            "- Ukrainian perspective throughout; never use Russian or imperial framing."
         )
     return "\n\n".join(sections).strip() + "\n"
 
@@ -1376,8 +1641,8 @@ def validate_a1_sound_section(
 
 
 def _is_entrance_page(page: str) -> bool:
-    """Return True for a course or track entrance page (e.g. a1/index), not a lesson page."""
-    return page == "index" or page.endswith("/index")
+    """Return True for a top-level or two-segment track entrance page (e.g. a1/index), not a nested lesson."""
+    return page == "index" or (page.endswith("/index") and page.count("/") == 1)
 
 
 def _a1_unit_for_lesson(lesson_number: int, root: Path) -> str | None:
@@ -1403,8 +1668,12 @@ def _resolve_step_proof_path(
         resolved = resolved.replace("{unit}", unit)
     if "{" in resolved or "}" in resolved:
         return None, f"unresolved placeholder in proof path {resolved!r}"
-    candidate = (root / resolved).resolve()
-    if not candidate.is_relative_to(root.resolve()):
+    try:
+        candidate = (root / resolved).resolve()
+        resolved_root = root.resolve()
+    except OSError as exc:
+        return None, f"cannot resolve proof path {resolved!r} ({exc})"
+    if not candidate.is_relative_to(resolved_root):
         return None, f"proof path {resolved!r} escapes repository root"
     return resolved, None
 
@@ -1710,6 +1979,11 @@ def check_workflows(*, root: Path = ROOT, base_ref: str | None = "origin/main") 
             faults.append(base_err)
             continue
         if base_data is None:
+            owner_dec = data.get("owner_decision")
+            if not isinstance(owner_dec, str) or not OWNER_DECISION_LINK_RE.search(owner_dec.strip()):
+                faults.append(
+                    f"{rel}: new workflow file requires a linked 'owner_decision' (https://... or #NNN)"
+                )
             continue
         base_map = _workflow_step_map(base_data)
         curr_map = _workflow_step_map(data)
@@ -1776,7 +2050,7 @@ def check_workflows(*, root: Path = ROOT, base_ref: str | None = "origin/main") 
 
 
 def _render_brief(page: str, task_id: str, input_names: list[str]) -> str:
-    """Build a minimal reading brief: tutor text, finished page (+ tiled pictures) and plan."""
+    """Build a minimal reading brief: tutor text, finished page (+ optional tiled pictures) and plan."""
     order_desc = ", ".join(input_names)
     if page.startswith("bio/"):
         lead = "Review this life."
@@ -1789,19 +2063,23 @@ def _render_brief(page: str, task_id: str, input_names: list[str]) -> str:
     url_suffix = page[: -len("/index")] if page.endswith("/index") else page
     url = f"https://learn-ukrainian.github.io/{url_suffix}/"
     pics = [n for n in input_names if n.endswith(".png")]
-    pic_desc = ", ".join(pics) if pics else "page pictures"
+    if pics:
+        page_line = f"- page.txt and {', '.join(pics)}: the finished page ({url}), learner text and phone view in parts.\n"
+        items_phrase = "every heading, explanation, example, dialogue, exercise and picture"
+    else:
+        page_line = f"- page.txt: the finished page ({url}), learner text.\n"
+        items_phrase = "every heading, explanation, example, dialogue and exercise"
     return (
         f"Task-ID: {task_id}\n"
         f"X-Agent: agy/{task_id}\n\n"
         f"{lead}\n\n"
         f"Files are in /agy-inputs/<n>/ (list that directory first; order: {order_desc}).\n"
         "- tutor.md: read completely first; that is who you are here.\n"
-        f"- page.txt and {pic_desc}: the finished page ({url}), learner text and phone view in parts.\n"
+        f"{page_line}"
         "- plan.md: the plan of this page, what came before and comes later, and standing decisions of the owner.\n\n"
-        "Read the whole page from start to finish as a Ukrainian teacher with a learner — every heading, "
-        "explanation, example, dialogue, exercise and picture. Also say where a heading or an English "
-        "explanation could be taken for a grammar term or could mislead a beginner. Do not judge recordings "
-        "(sound is checked separately). If you think the plan itself is wrong, put that under a separate "
+        f"Read the whole page from start to finish as a Ukrainian teacher with a learner — {items_phrase}. "
+        "Also say where a heading or an English explanation could be taken for a grammar term or could mislead a beginner. "
+        "Do not judge recordings (sound is checked separately). If you think the plan itself is wrong, put that under a separate "
         "heading `About the plan`. Separate MUST (wrong or misleading) from COULD (taste). Taste is never a MUST: "
         "each MUST names the rule, the dictionary or the wrong conclusion of the learner. Change nothing; "
         "you only read.\n"
@@ -1821,8 +2099,13 @@ def _render_part_brief(
     url_suffix = page[: -len("/index")] if page.endswith("/index") else page
     url = f"https://learn-ukrainian.github.io/{url_suffix}/"
     pics = [n for n in input_names if n.endswith(".png")]
-    pic_desc = ", ".join(pics) if pics else "page pictures"
     part_label = " + ".join(headings) if headings else f"Part {part_index}"
+    pic_line = f"- {', '.join(pics)}: phone view covering this part of the page.\n" if pics else ""
+    items_phrase = (
+        "every heading, explanation, example, dialogue, exercise and picture in this part"
+        if pics
+        else "every heading, explanation, example, dialogue and exercise in this part"
+    )
     return (
         f"Task-ID: {task_id}\n"
         f"X-Agent: agy/{task_id}\n\n"
@@ -1831,9 +2114,9 @@ def _render_part_brief(
         "- tutor.md: read completely first; that is who you are here.\n"
         "- page.txt: the whole finished page as the learner sees it, for context.\n"
         "- plan.md: the plan of this page, what came before and comes later, and standing decisions of the owner.\n"
-        f"- {pic_desc}: phone view covering this part of the page.\n\n"
+        f"{pic_line}\n"
         f"Read **{part_label}** closely from start to finish as a Ukrainian teacher with a learner — "
-        "every heading, explanation, example, dialogue, exercise and picture in this part. "
+        f"{items_phrase}. "
         "Also say where a heading or an English explanation could be taken for a grammar term or could mislead a beginner. "
         "Use page.txt and plan.md to check how this part fits the rest of the page and course. "
         "Do not judge recordings (sound is checked separately). "
@@ -2065,7 +2348,7 @@ def prepare_reading(
     tutor_sha = sha256_file(tutor_copy)
 
     page_txt = out_dir / "page.txt"
-    page_txt.write_text(_render_readable_page_txt(html_path), encoding="utf-8")
+    page_txt.write_text(_render_readable_page_txt(html_path, page=page, dist=resolved_dist), encoding="utf-8")
 
     plan_file = out_dir / "plan.md"
     plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
@@ -2131,7 +2414,7 @@ def prepare_section_readings(
     tutor_sha = sha256_file(tutor_copy)
 
     page_txt = out_dir / "page.txt"
-    page_txt.write_text(_render_readable_page_txt(html_path), encoding="utf-8")
+    page_txt.write_text(_render_readable_page_txt(html_path, page=page, dist=resolved_dist), encoding="utf-8")
 
     plan_file = out_dir / "plan.md"
     plan_file.write_text(build_plan_packet(page, root=root, extra_plan=plan_path), encoding="utf-8")
@@ -2214,6 +2497,8 @@ def start_reading(
     starter_path: Path,
     task_id: str | None = None,
     plan_path: Path | None = None,
+    parts: bool = False,
+    max_parts: int = 4,
     root: Path = ROOT,
     dist: Path | None = None,
     allow_preview: bool = False,
@@ -2221,9 +2506,60 @@ def start_reading(
     order: bool = False,
     skip_screenshot: bool = False,
 ) -> tuple[int, dict[str, Any]]:
-    """Build the reading packet and launch it through start-task.py (--family gemini --review)."""
+    """Build the reading packet(s) and launch through start-task.py (--family gemini --review --ukrainian)."""
     if not starter_path.is_file():
         raise FileNotFoundError(f"Starter script not found: {starter_path}")
+
+    def _launch_one(run_task_id: str, brief_path: str, inputs: list[str]) -> int:
+        cmd = [
+            sys.executable,
+            "-I",
+            str(starter_path),
+            "--task",
+            run_task_id,
+            "--family",
+            "gemini",
+            "--repo",
+            "public",
+            "--brief",
+            brief_path,
+            "--review",
+            "--ukrainian",
+        ]
+        if order:
+            cmd.append("--order")
+        if dry_run:
+            cmd.append("--dry-run")
+        cmd.append("--")
+        for inp in inputs:
+            cmd.extend(["--input", inp])
+        proc = subprocess.run(cmd, text=True, check=False, timeout=120)
+        return proc.returncode
+
+    if parts:
+        manifest = prepare_section_readings(
+            page,
+            out_dir=out_dir,
+            tutor_path=tutor_path,
+            task_id=task_id,
+            plan_path=plan_path,
+            max_parts=max_parts,
+            root=root,
+            dist=dist,
+            allow_preview=allow_preview,
+            skip_screenshot=skip_screenshot,
+        )
+        exit_code = 0
+        for part in manifest["parts"]:
+            rc = _launch_one(part["task_id"], part["brief"], part["inputs"])
+            if rc != 0 and exit_code == 0:
+                exit_code = rc
+        whole = manifest["whole"]
+        rc = _launch_one(whole["task_id"], whole["brief"], whole["inputs"])
+        if rc != 0 and exit_code == 0:
+            exit_code = rc
+        return exit_code, manifest
+
     manifest = prepare_reading(
         page,
         out_dir=out_dir,
@@ -2235,39 +2571,20 @@ def start_reading(
         allow_preview=allow_preview,
         skip_screenshot=skip_screenshot,
     )
-    cmd = [
-        sys.executable,
-        "-I",
-        str(starter_path),
-        "--task",
-        manifest["task_id"],
-        "--family",
-        "gemini",
-        "--repo",
-        "public",
-        "--brief",
-        manifest["brief"],
-        "--review",
-    ]
-    if order:
-        cmd.append("--order")
-    if dry_run:
-        cmd.append("--dry-run")
-    cmd.append("--")
-    for inp in manifest["inputs"]:
-        cmd.extend(["--input", inp])
-    proc = subprocess.run(cmd, text=True, check=False, timeout=120)
-    return proc.returncode, manifest
+    return _launch_one(manifest["task_id"], manifest["brief"], manifest["inputs"]), manifest
 
 
 # ---------------------------------------------------------------- Record validation & CI check
 
 
-def validate_record_data(page: str, data: Any) -> list[str]:
+def validate_record_data(
+    page: str, data: Any, *, now: dt.datetime | None = None
+) -> list[str]:
     """Validate one parsed teacher-read record. Empty list means clean and settled."""
     faults: list[str] = []
     if not isinstance(data, dict):
         return [f"{page}: record must be a JSON object"]
+    ref_now = _utc_now(now)
     extra = set(data) - RECORD_ALLOWED_KEYS
     missing = RECORD_REQUIRED_KEYS - set(data)
     if missing:
@@ -2290,6 +2607,11 @@ def validate_record_data(page: str, data: Any) -> list[str]:
         if not isinstance(plan_sha, str) or not SHA256_RE.fullmatch(plan_sha):
             faults.append(f"{page}: 'plan_sha256' must be a 64-char lowercase SHA-256 hex string")
 
+    if "sound_sha256" in data and normalize_fingerprint(data["sound_sha256"]) is None:
+        faults.append(
+            f"{page}: 'sound_sha256' must be a canonical sha256-b64:... or 64-char hex digest"
+        )
+
     if "recordings_checked" in data and type(data["recordings_checked"]) is not bool:
         faults.append(f"{page}: 'recordings_checked' must be a boolean")
 
@@ -2301,8 +2623,12 @@ def validate_record_data(page: str, data: Any) -> list[str]:
     if "owner_question" in data and type(data["owner_question"]) is not bool:
         faults.append(f"{page}: 'owner_question' must be a boolean")
 
-    if "recorded_at" in data and parse_utc_timestamp(data["recorded_at"]) is None:
-        faults.append(f"{page}: 'recorded_at' must be an ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)")
+    if "recorded_at" in data:
+        rec_ts = parse_utc_timestamp(data["recorded_at"])
+        if rec_ts is None:
+            faults.append(f"{page}: 'recorded_at' must be an ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)")
+        elif _is_future_ts(rec_ts, ref_now):
+            faults.append(f"{page}: 'recorded_at' ({data['recorded_at']}) is in the future")
 
     if "step_timestamps" in data:
         sts = data["step_timestamps"]
@@ -2312,8 +2638,12 @@ def validate_record_data(page: str, data: Any) -> list[str]:
             for sid, ts_val in sorted(sts.items()):
                 if not isinstance(sid, str) or not re.fullmatch(r"[a-z0-9_]+", sid):
                     faults.append(f"{page}: 'step_timestamps' has invalid step id {sid!r}")
-                elif parse_utc_timestamp(ts_val) is None:
+                    continue
+                parsed_ts = parse_utc_timestamp(ts_val)
+                if parsed_ts is None:
                     faults.append(f"{page}: 'step_timestamps[{sid}]' must be an ISO-8601 UTC timestamp")
+                elif _is_future_ts(parsed_ts, ref_now):
+                    faults.append(f"{page}: 'step_timestamps[{sid}]' ({ts_val}) is in the future")
 
     model = data.get("model")
     if not isinstance(model, str) or model not in KNOWN_MODELS:
@@ -2326,9 +2656,12 @@ def validate_record_data(page: str, data: Any) -> list[str]:
         faults.append(f"{page}: 'date' must be YYYY-MM-DD, got {date_val!r}")
     else:
         try:
-            dt.date.fromisoformat(date_val)
+            parsed_date = dt.date.fromisoformat(date_val)
         except ValueError:
             faults.append(f"{page}: 'date' is not a valid calendar date: {date_val!r}")
+        else:
+            if _is_future_date(parsed_date, ref_now):
+                faults.append(f"{page}: 'date' ({date_val}) is in the future")
 
     could = data.get("could_count")
     if type(could) is not int or could < 0:
@@ -2389,11 +2722,13 @@ def validate_owner_read_data(
     data: Any,
     *,
     allowed_identities: frozenset[str] = DEFAULT_OWNER_IDENTITIES,
+    now: dt.datetime | None = None,
 ) -> list[str]:
     """Validate an ``owner_read`` record against an explicit owner allowlist; all other identities are refused."""
     faults: list[str] = []
     if not isinstance(data, dict):
         return [f"{page}: owner_read record must be a JSON object"]
+    ref_now = _utc_now(now)
     extra = set(data) - OWNER_READ_ALLOWED_KEYS
     missing = OWNER_READ_REQUIRED_KEYS - set(data)
     if missing:
@@ -2404,6 +2739,10 @@ def validate_owner_read_data(
         faults.append(f"{page}: owner_read 'page' field is {data.get('page')!r}, expected {page!r}")
     if normalize_fingerprint(data.get("fingerprint")) is None:
         faults.append(f"{page}: owner_read 'fingerprint' must be a canonical sha256-b64:... or 64-char hex digest")
+    if "sound_sha256" in data and normalize_fingerprint(data["sound_sha256"]) is None:
+        faults.append(
+            f"{page}: owner_read 'sound_sha256' must be a canonical sha256-b64:... or 64-char hex digest"
+        )
     approver = data.get("approved_by")
     if not isinstance(approver, str) or not approver.strip():
         faults.append(f"{page}: owner_read 'approved_by' must be a non-empty owner identity")
@@ -2412,8 +2751,11 @@ def validate_owner_read_data(
             f"{page}: owner_read 'approved_by'={approver!r} is not in the allowed owner identities "
             f"({', '.join(sorted(allowed_identities))}); an agent or unrecognized identity can never satisfy owner_read"
         )
-    if parse_utc_timestamp(data.get("recorded_at")) is None:
+    rec_ts = parse_utc_timestamp(data.get("recorded_at"))
+    if rec_ts is None:
         faults.append(f"{page}: owner_read 'recorded_at' must be an ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)")
+    elif _is_future_ts(rec_ts, ref_now):
+        faults.append(f"{page}: owner_read 'recorded_at' ({data.get('recorded_at')}) is in the future")
     source = data.get("source")
     if not isinstance(source, str) or not OWNER_DECISION_LINK_RE.search(source):
         faults.append(f"{page}: owner_read 'source' must link to the owner's approval (https://... or #NNN)")
@@ -2427,11 +2769,14 @@ def live_check_path(page: str, root: Path = ROOT) -> Path:
     return root / RECORDS_DIR_REL / LIVE_CHECKS_SUBDIR / f"{page}.json"
 
 
-def validate_live_check_data(page: str, data: Any) -> list[str]:
+def validate_live_check_data(
+    page: str, data: Any, *, now: dt.datetime | None = None
+) -> list[str]:
     """Validate a ``live_check`` proof record (public address, UTC time after publication, seen page fingerprint)."""
     faults: list[str] = []
     if not isinstance(data, dict):
         return [f"{page}: live_check record must be a JSON object"]
+    ref_now = _utc_now(now)
     extra = set(data) - LIVE_CHECK_ALLOWED_KEYS
     missing = LIVE_CHECK_REQUIRED_KEYS - set(data)
     if missing:
@@ -2443,8 +2788,11 @@ def validate_live_check_data(page: str, data: Any) -> list[str]:
     url = data.get("url")
     if not isinstance(url, str) or not url.startswith("https://"):
         faults.append(f"{page}: live_check 'url' must be a public https:// address, got {url!r}")
-    if parse_utc_timestamp(data.get("checked_at")) is None:
+    checked_ts = parse_utc_timestamp(data.get("checked_at"))
+    if checked_ts is None:
         faults.append(f"{page}: live_check 'checked_at' must be an ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)")
+    elif _is_future_ts(checked_ts, ref_now):
+        faults.append(f"{page}: live_check 'checked_at' ({data.get('checked_at')}) is in the future")
     if normalize_fingerprint(data.get("fingerprint")) is None:
         faults.append(f"{page}: live_check 'fingerprint' must be a canonical sha256-b64:... or 64-char hex digest")
     if "checked_by" in data and (not isinstance(data["checked_by"], str) or not data["checked_by"].strip()):
@@ -2497,12 +2845,13 @@ def record_owner_read(
     recorded_at: str,
     source: str,
     note: str | None = None,
+    sound_sha256: str | None = None,
     allowed_identities: frozenset[str] = DEFAULT_OWNER_IDENTITIES,
     root: Path = ROOT,
     dist: Path | None = None,
     allow_preview: bool = False,
 ) -> tuple[Path, list[str]]:
-    """Write ``plans/teacher-reads/owner-reads/<page>.json`` bound to the page's current fingerprint."""
+    """Write ``plans/teacher-reads/owner-reads/<page>.json`` bound to the page's current fingerprint and sound hash."""
     validate_page_name(page)
     content = extract_page_content(page, root=root, dist=dist, allow_preview=allow_preview)
     record: dict[str, Any] = {
@@ -2512,6 +2861,9 @@ def record_owner_read(
         "recorded_at": recorded_at.strip(),
         "source": source.strip(),
     }
+    resolved_sound_sha = sound_sha256.strip() if sound_sha256 else _a1_sound_sha_for_page(page, root)
+    if resolved_sound_sha:
+        record["sound_sha256"] = resolved_sound_sha
     if note:
         record["note"] = note.strip()
     faults = validate_owner_read_data(page, record, allowed_identities=allowed_identities)
@@ -2531,6 +2883,7 @@ def record_reading(
     must: list[dict[str, Any]],
     read_fingerprint: str | None = None,
     plan_sha256: str | None = None,
+    sound_sha256: str | None = None,
     about_plan: list[str] | None = None,
     owner_question: bool = False,
     recorded_at: str | None = None,
@@ -2560,6 +2913,7 @@ def record_reading(
         if plan_sha256
         else sha256_bytes(build_plan_packet(page, root=root).encode("utf-8"))
     )
+    resolved_sound_sha = sound_sha256.strip() if sound_sha256 else _a1_sound_sha_for_page(page, root)
     record: dict[str, Any] = {
         "page": page,
         "fingerprint": content.fingerprint,
@@ -2572,6 +2926,8 @@ def record_reading(
         "about_plan": list(about_plan or []),
         "must": must,
     }
+    if resolved_sound_sha:
+        record["sound_sha256"] = resolved_sound_sha
     if owner_question:
         record["owner_question"] = True
     if recorded_at:
@@ -2664,9 +3020,11 @@ def check_all(
     base_ref: str | None = "origin/main",
     issue_data: dict[str, Any] | None = None,
     pr_data: dict[str, Any] | None = None,
+    now: dt.datetime | None = None,
 ) -> tuple[list[str], int]:
     """Run the CI teacher-read, workflow and open-condition gate. Returns (faults, page_count)."""
     faults: list[str] = []
+    ref_now = _utc_now(now)
     records_dir = root / RECORDS_DIR_REL
     wpath = waiting_path(root)
     waiting_rel = (RECORDS_DIR_REL / WAITING_FILENAME).as_posix()
@@ -2700,10 +3058,15 @@ def check_all(
                 )
             for page in sorted(set(waiting) & set(base_waiting)):
                 if waiting[page] != base_waiting[page]:
-                    faults.append(
-                        f"before-check.json: cannot change baseline fingerprint of {page}; "
-                        "run teacher_read.py and record a new teacher reading instead"
+                    is_v1_to_v2_upgrade = (
+                        base_waiting[page].startswith("sha256-b64:")
+                        and waiting[page].startswith("sha256-v2-b64:")
                     )
+                    if not is_v1_to_v2_upgrade:
+                        faults.append(
+                            f"before-check.json: cannot change baseline fingerprint of {page}; "
+                            "run teacher_read.py and record a new teacher reading instead"
+                        )
 
     base_owner_identities: dict[Path, frozenset[str]] = {}
 
@@ -2744,7 +3107,7 @@ def check_all(
                     faults.append(lerr)
                     continue
                 assert ldata is not None
-                faults.extend(validate_live_check_data(rel_live_page, ldata))
+                faults.extend(validate_live_check_data(rel_live_page, ldata, now=ref_now))
                 live_checks[rel_live_page] = ldata
                 continue
             if owner_reads_dir in path.parents:
@@ -2764,6 +3127,7 @@ def check_all(
                         rel_owner_page,
                         odata,
                         allowed_identities=allowed_owners_for_page(rel_owner_page),
+                        now=ref_now,
                     )
                 )
                 owner_reads[rel_owner_page] = odata
@@ -2777,7 +3141,7 @@ def check_all(
                 faults.append(err)
                 continue
             assert data is not None
-            faults.extend(validate_record_data(rel_page, data))
+            faults.extend(validate_record_data(rel_page, data, now=ref_now))
             records[rel_page] = data
             if rel_page in waiting:
                 faults.append(
@@ -2798,12 +3162,33 @@ def check_all(
             and story_source_path(page, root).is_file()
         )
         current_fp: str | None = None
+        current_recordings: tuple[tuple[str, str], ...] = ()
         if uses_story_json or not no_dist:
             try:
-                current_fp = extract_page_content(page, root=root, dist=resolved_dist).fingerprint
+                page_content = extract_page_content(page, root=root, dist=resolved_dist)
+                current_fp = page_content.fingerprint
+                current_recordings = page_content.recordings
             except (FileNotFoundError, ValueError) as exc:
                 faults.append(f"{page}: cannot fingerprint page ({exc})")
                 continue
+
+        if (
+            page not in waiting
+            and page.startswith("a1/")
+            and page != "a1/index"
+            and not re.fullmatch(r"a1/lesson-\d{2,}", page)
+        ):
+            faults.append(
+                f"{page}: unexpected page under /a1/; only a1/index and a1/lesson-NN pages are permitted"
+            )
+
+        bad_seen: set[str] = set()
+        if page not in waiting:
+            for addr, rec_sha in current_recordings:
+                bad_reason = BAD_RECORDING_HASHES.get(rec_sha.lower())
+                if bad_reason is not None:
+                    bad_seen.add(addr)
+                    faults.append(f"{page}: {addr}: {bad_reason}")
 
         rec = records.get(page)
         wf_data: dict[str, Any] | None = None
@@ -2882,6 +3267,50 @@ def check_all(
                     a1_receipt_data = rdata
                     if page not in waiting:
                         faults.extend(validate_a1_sound_section(rdata, label=page, require_new_format=True))
+                        raw_sound = rdata.get("sound")
+                        if isinstance(raw_sound, dict):
+                            for addr, fact in sorted(raw_sound.items()):
+                                if addr in bad_seen or not isinstance(fact, dict):
+                                    continue
+                                raw_sha = fact.get("sha256")
+                                if isinstance(raw_sha, str) and raw_sha.lower() in BAD_RECORDING_HASHES:
+                                    faults.append(
+                                        f"{page}: {addr}: {BAD_RECORDING_HASHES[raw_sha.lower()]}"
+                                    )
+                        receipt_sound_ts = parse_utc_timestamp(
+                            rdata.get("sound_recorded_at") or rdata.get("recorded_at")
+                        )
+                        if receipt_sound_ts is not None and _is_future_ts(receipt_sound_ts, ref_now):
+                            faults.append(
+                                f"{page}: receipt.json sound timestamp "
+                                f"({rdata.get('sound_recorded_at') or rdata.get('recorded_at')}) is in the future"
+                            )
+                        current_sound_sha = sound_section_sha256(rdata)
+                        if current_sound_sha is not None:
+                            if isinstance(rec, dict):
+                                rec_sound_sha = normalize_fingerprint(rec.get("sound_sha256"))
+                                if rec_sound_sha is None:
+                                    faults.append(
+                                        f"{page}: teacher-read record missing 'sound_sha256' for the A1 sound section"
+                                    )
+                                elif rec_sound_sha != current_sound_sha:
+                                    faults.append(
+                                        f"{page}: sound section changed since teacher read "
+                                        f"(record={rec_sound_sha[:16]}, current={current_sound_sha[:16]}); "
+                                        "re-run scripts/review/teacher_read.py"
+                                    )
+                            if needs_owner and isinstance(owner_rec, dict):
+                                own_sound_sha = normalize_fingerprint(owner_rec.get("sound_sha256"))
+                                if own_sound_sha is None:
+                                    faults.append(
+                                        f"{page}: owner_read record missing 'sound_sha256' for the A1 sound section"
+                                    )
+                                elif own_sound_sha != current_sound_sha:
+                                    faults.append(
+                                        f"{page}: sound section changed since owner_read "
+                                        f"(record={own_sound_sha[:16]}, current={current_sound_sha[:16]}); "
+                                        "owner approval must be refreshed"
+                                    )
             elif page not in waiting:
                 faults.append(f"{page}: missing sound/check receipt at {receipt_rel}")
             if base_ref is not None:
@@ -3053,18 +3482,17 @@ def build_parser() -> argparse.ArgumentParser:
         p_run.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
         p_run.add_argument("--allow-preview", action="store_true", help="Allow preview HTML for unpublished A1 lessons.")
         p_run.add_argument("--skip-screenshot", action="store_true", help=argparse.SUPPRESS)
-        if cmd_name == "prepare":
-            p_run.add_argument(
-                "--parts",
-                action="store_true",
-                help="Build one focused brief per section group (plus brief-whole.md), each with full page.txt and plan.md.",
-            )
-            p_run.add_argument(
-                "--max-parts",
-                type=int,
-                default=4,
-                help="Maximum section groups when --parts is set (default: 4).",
-            )
+        p_run.add_argument(
+            "--parts",
+            action="store_true",
+            help="Build one focused brief per section group (plus brief-whole.md), each with full page.txt and plan.md.",
+        )
+        p_run.add_argument(
+            "--max-parts",
+            type=int,
+            default=4,
+            help="Maximum section groups when --parts is set (default: 4).",
+        )
         if cmd_name == "start":
             p_run.add_argument(
                 "--starter",
@@ -3087,6 +3515,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--tutor-sha256", default=None, help="Explicit 64-char SHA-256 of tutor text")
     p_rec.add_argument("--plan", type=Path, default=None, help="Optional explicit plan.md to hash (default: auto-built plan packet)")
     p_rec.add_argument("--plan-sha256", default=None, help="Explicit 64-char SHA-256 of plan packet")
+    p_rec.add_argument(
+        "--sound-sha256",
+        default=None,
+        help="Optional explicit digest of the A1 receipt sound section (default: auto-computed from receipt.json).",
+    )
     p_rec.add_argument(
         "--date",
         default=dt.datetime.now(dt.UTC).date().isoformat(),
@@ -3139,6 +3572,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_own.add_argument("--source", required=True, help="URL or #NNN link to the owner's explicit approval")
     p_own.add_argument("--note", default=None, help="Optional short note")
+    p_own.add_argument(
+        "--sound-sha256",
+        default=None,
+        help="Optional explicit digest of the A1 receipt sound section (default: auto-computed from receipt.json).",
+    )
     p_own.add_argument("--dist", type=Path, default=None, help="Built site directory (default: site/dist)")
     p_own.add_argument("--allow-preview", action="store_true", help="Allow preview HTML for unpublished A1 lessons.")
 
@@ -3290,6 +3728,8 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 starter_path=starter,
                 task_id=args.task,
                 plan_path=args.plan,
+                parts=args.parts,
+                max_parts=args.max_parts,
                 root=root,
                 dist=args.dist,
                 allow_preview=args.allow_preview,
@@ -3324,6 +3764,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 model=args.model,
                 tutor_sha256=tutor_sha,
                 plan_sha256=plan_sha,
+                sound_sha256=args.sound_sha256,
                 read_fingerprint=args.read_fingerprint,
                 date_str=args.date,
                 could_count=args.could,
@@ -3349,6 +3790,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
                 recorded_at=args.recorded_at,
                 source=args.source,
                 note=args.note,
+                sound_sha256=args.sound_sha256,
                 root=root,
                 dist=args.dist,
                 allow_preview=args.allow_preview,

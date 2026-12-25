@@ -673,13 +673,6 @@
       "occurrence": 1
     },
     {
-      "path": "scripts/lexicon/tools/migrate_ulif_raw.py",
-      "kind": "store_path",
-      "scope": "<module>",
-      "fingerprint": "f02ea8aabb65f166aff5e1b550ecd48bd91ba52ed0571a74dfda1f4a206da0e7",
-      "occurrence": 0
-    },
-    {
       "path": "scripts/lexicon/triage_needs_review.py",
       "kind": "store_path",
       "scope": "<module>",
@@ -768,20 +761,6 @@
       "kind": "store_path",
       "scope": "resolve_sources_db",
       "fingerprint": "a5e72d52cd45061758338c2e2a8dbc8b121cfdd915406951f9786cc01b3c5257",
-      "occurrence": 0
-    },
-    {
-      "path": "scripts/practice_deck/publish.py",
-      "kind": "store_path",
-      "scope": "<module>",
-      "fingerprint": "b66ac653403e103d46f5d3b6f7b64621dc84462f66c178036e5cf5aff5146a8f",
-      "occurrence": 0
-    },
-    {
-      "path": "scripts/practice_deck/publish.py",
-      "kind": "store_path",
-      "scope": "<module>",
-      "fingerprint": "4746d00cffb36c687a0dcf18cb1cc15f19bd1a07f788dc0daf43a1948ea4b68e",
       "occurrence": 0
     },
     {
