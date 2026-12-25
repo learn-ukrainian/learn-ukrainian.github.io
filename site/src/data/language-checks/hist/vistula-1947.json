@@ -1,8 +1,9 @@
 {
- "sha256": "a3b9e5bcb77d29bccefff4fa8a01cd25f4558123ce3a5515d90e007ee728dbd7",
+ "sha256": "c0693befa64381fe43170e87688bc3054dc86ba19aea6b575d9afb00d4a94afc",
  "not in VESUM": {
   "вул": { "ULIF": false, "marked wrong": false },
-  "по-лемківськи": { "ULIF": true, "marked wrong": false }
+  "по-лемківськи": { "ULIF": true, "marked wrong": false },
+  "ін": { "ULIF": false, "marked wrong": false }
  },
  "stress": {
   "в'язень": [ "в'я́зень" ],

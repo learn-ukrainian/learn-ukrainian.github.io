@@ -37,7 +37,7 @@ The story has about 2,610 words, and the box «Хто такі лемки» has 
 - People who kissed the ground as they left (Misylo, p. 268).
 - Father Teodor Seredynskyi and his secret services in Bytiv (Misylo, p. 221).
 - The two officers who wanted to hold the overcrowded train, and the two children without names (Misylo, p. 247).
-- Yellow sand and dwarf pines at the gate of Yavozhno (Rams, p. 173).
+- The gate of Yavozhno, dwarf pines and yellow sand (Rams, p. 173).
 - The cross that was given back, the wound and the wish to live (Patriyarkhat, 1998).
 - Two-year-old Iryna, who hid her bread for the men (Nashe Slovo, 2017).
 - The hole in the cellar wall through which the Tkachyks met (Hovanska, 2005).
