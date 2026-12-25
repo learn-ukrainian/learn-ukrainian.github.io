@@ -104,7 +104,7 @@ def _sum20(db: sqlite3.Connection, lemma: str) -> tuple[str, list[str]] | None:
                      "ORDER BY id LIMIT 1", (lemma, lemma)).fetchone()
     if row is None:
         return None
-    senses = [s.get("definition", "").strip() for s in json.loads(row["senses_json"]).get("senses", [])]
+    senses = [s.get("definition", "").strip().lstrip(". ").rstrip(";, ") for s in json.loads(row["senses_json"]).get("senses", [])]
     return row["source_url"], [s for s in senses if s]
 
 
@@ -112,6 +112,19 @@ def _vts(db: sqlite3.Connection, lemma: str) -> tuple[str, str] | None:
     row = db.execute("SELECT source_url, text FROM slovnyk_me_entries WHERE dictionary_slug = 'vts' "
                      "AND normalized_word = ? ORDER BY id LIMIT 1", (lemma,)).fetchone()
     return None if row is None else (row["source_url"], row["text"].strip())
+
+
+def _vts_sense(article: str, sense: int) -> str:
+    """First sentence of numbered sense ``sense`` in a ВТС article, from its first capital letter."""
+    parts = re.split(r"\d+》", article)
+    if len(parts) <= sense:
+        return ""
+    body = parts[sense].split("||")[0].split("Джерело:")[0]
+    start = re.search(r"[А-ЯІЇЄҐ]", body)
+    if start is None:
+        return ""
+    sentence = re.split(r"(?<=\.)\s+(?=[А-ЯІЇЄҐ])", body[start.start():].strip())[0]
+    return sentence.strip()
 
 
 def resolve_pick(db: sqlite3.Connection, pick: dict) -> dict:
@@ -125,6 +138,7 @@ def resolve_pick(db: sqlite3.Connection, pick: dict) -> dict:
         return {"word": opts.get("w", lemma), "class": "фразеологізм", "meaning": opts["m"],
                 "source": "Фразеологічний словник", "ref": f"frazeolohichnyi:{row['id']}"}
     homonym = int(opts["h"]) if "h" in opts else None
+    lookup = opts.get("q", lemma)  # meaning lookup lemma when the dictionary files the word elsewhere (ж → же)
     sense = int(opts.get("s", "1"))
     entries = _ulif(db, lemma, homonym)
     entries = [e for e in entries if not e["canonical_headword"][:1].isupper()] or entries
@@ -135,10 +149,13 @@ def resolve_pick(db: sqlite3.Connection, pick: dict) -> dict:
     glosses = _segments(entry["sense_gloss"])
     if opts.get("src", "auto") == "auto" and glosses:
         meaning, source, ref = glosses[sense - 1], "ULIF", f"ulif:{entry['id']}"
-    elif opts.get("src", "auto") in ("auto", "sum20") and (found := _sum20(db, lemma)) and found[1]:
+    elif opts.get("src", "auto") in ("auto", "sum20") and (found := _sum20(db, lookup)) and found[1]:
         meaning, source, ref = found[1][sense - 1], "СУМ-20", found[0]
-    elif (vts := _vts(db, lemma)) is not None:
-        meaning, source, ref = opts["m"] if opts.get("m") in vts[1] else vts[1], "ВТС", vts[0]
+    elif (vts := _vts(db, lookup)) is not None:
+        meaning = opts.get("m") or _vts_sense(vts[1], sense)
+        if not meaning or meaning not in vts[1]:
+            raise SystemExit(f"{lemma!r}: ВТС article needs m=<verbatim meaning>; article: {vts[1][:300]}")
+        source, ref = "ВТС", vts[0]
     else:
         raise SystemExit(f"{lemma!r}: no meaning in ULIF, СУМ-20 or ВТС")
     return {"word": word, "class": klass, "meaning": meaning, "source": source, "ref": ref}
@@ -158,7 +175,14 @@ def read_picks(path: Path = PICKS) -> list[dict]:
 def freeze(db_path: Path, picks_path: Path = PICKS, out: Path = TESTSET, sha_out: Path = TESTSET_SHA) -> str:
     db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
-    rows = [{"category": p["category"], **resolve_pick(db, p)} for p in read_picks(picks_path)]
+    rows, errors = [], []
+    for pick in read_picks(picks_path):
+        try:
+            rows.append({"category": pick["category"], **resolve_pick(db, pick)})
+        except SystemExit as exc:
+            errors.append(str(exc))
+    if errors:
+        raise SystemExit("\n".join(errors))
     random.Random(SHUFFLE_SEED).shuffle(rows)
     lines = [json.dumps({"id": f"w{n:03d}", **row}, ensure_ascii=False) for n, row in enumerate(rows, 1)]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
