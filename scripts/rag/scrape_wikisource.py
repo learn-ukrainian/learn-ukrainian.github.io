@@ -33,6 +33,7 @@ Output: data/literary_texts/wikisource-{author}.jsonl
 import argparse
 import html
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -463,47 +464,55 @@ def _write_folk_jsonl(
 ) -> int:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     total_chunks = 0
-    with open(output_path, "w", encoding="utf-8") as f:
-        for index, work in enumerate(worklist, 1):
-            title = work["title"]
-            source_url = work["source_url"]
-            print(f"  [{index}/{len(worklist)}] {title}")
-            try:
-                wikitext, html_text = fetch_parse(title)
-                version_target = _version_target_title(wikitext)
-                if version_target:
-                    print(f"    versions page → {version_target}")
-                    wikitext, html_text = fetch_parse(version_target)
-                    source_url = source_url_for_title(version_target)
-                text = extract_text(wikitext, html_text)
-            except Exception as exc:
-                print(f"    ERROR: {type(exc).__name__}: {exc}")
-                continue
+    tmp_path = output_path.with_name(f".{output_path.name}.{os.getpid()}.part")
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            for index, work in enumerate(worklist, 1):
+                title = work["title"]
+                source_url = work["source_url"]
+                print(f"  [{index}/{len(worklist)}] {title}")
+                try:
+                    wikitext, html_text = fetch_parse(title)
+                    version_target = _version_target_title(wikitext)
+                    if version_target:
+                        print(f"    versions page → {version_target}")
+                        wikitext, html_text = fetch_parse(version_target)
+                        source_url = source_url_for_title(version_target)
+                    text = extract_text(wikitext, html_text)
+                except AccessRefusedError:
+                    raise
+                except Exception as exc:
+                    print(f"    ERROR: {type(exc).__name__}: {exc}")
+                    continue
 
-            if len(text) < 50:
-                print(f"    Skipped: too short ({len(text)} chars)")
-                continue
+                if len(text) < 50:
+                    print(f"    Skipped: too short ({len(text)} chars)")
+                    continue
 
-            incipit = _incipit(text)
-            print(f"    incipit: {incipit}")
+                incipit = _incipit(text)
+                print(f"    incipit: {incipit}")
 
-            work_title = f"{NAROD_AUTHOR}. {title}"
-            chunks = chunk_folk_text(text, work_title, source_url, min_tokens=20)
-            for chunk in chunks:
-                chunk.update({
-                    "title": title,
-                    "work": work_title,
-                    "author": NAROD_AUTHOR,
-                    "year": NAROD_YEAR,
-                    "genre": genre,
-                    "language_period": NAROD_PERIOD,
-                    "incipit": incipit,
-                })
-                f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
-            print(f"    {len(text):,} chars → {len(chunks)} chunks [{genre}]")
-            total_chunks += len(chunks)
-            if index < len(worklist):
-                time.sleep(DELAY_BETWEEN_WORKS)
+                work_title = f"{NAROD_AUTHOR}. {title}"
+                chunks = chunk_folk_text(text, work_title, source_url, min_tokens=20)
+                for chunk in chunks:
+                    chunk.update({
+                        "title": title,
+                        "work": work_title,
+                        "author": NAROD_AUTHOR,
+                        "year": NAROD_YEAR,
+                        "genre": genre,
+                        "language_period": NAROD_PERIOD,
+                        "incipit": incipit,
+                    })
+                    f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
+                print(f"    {len(text):,} chars → {len(chunks)} chunks [{genre}]")
+                total_chunks += len(chunks)
+                if index < len(worklist):
+                    time.sleep(DELAY_BETWEEN_WORKS)
+        os.replace(tmp_path, output_path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
     return total_chunks
 
 

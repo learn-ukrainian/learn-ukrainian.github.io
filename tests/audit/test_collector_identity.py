@@ -134,6 +134,10 @@ def find_browser_user_agent_violations(
                 for target in node.targets:
                     if isinstance(target, ast.Name):
                         env[target.id] = val
+            elif isinstance(node, ast.AnnAssign) and node.value is not None and isinstance(node.target, ast.Name):
+                val = _string_from_expr(node.value, env)
+                if val is not None:
+                    env[node.target.id] = val
 
         for node in ast.walk(tree):
             # 1. Dict literal {"User-Agent": "..."}
@@ -166,6 +170,16 @@ def find_browser_user_agent_violations(
                     ):
                         violations.append(f"{rel}:{node.lineno}: subscript User-Agent contains {tok!r}: {val!r}")
 
+            # 2b. Annotated assignment USER_AGENT: str = "..."
+            elif isinstance(node, ast.AnnAssign) and node.value is not None:
+                val = _string_from_expr(node.value, env)
+                if val is not None and (tok := contains_browser_token(val)):
+                    target = node.target
+                    if isinstance(target, ast.Name) and (
+                        "user_agent" in target.id.lower() or target.id.lower().endswith("_ua")
+                    ):
+                        violations.append(f"{rel}:{node.lineno}: {target.id} contains {tok!r}: {val!r}")
+
             # 3. Sequence literals for curl/CLI flags: ["-A", "Mozilla/5.0 ..."] or ["-H", "User-Agent: Mozilla/5.0 ..."]
             elif isinstance(node, ast.List | ast.Tuple):
                 elts = node.elts
@@ -180,8 +194,22 @@ def find_browser_user_agent_violations(
                     elif s.lower().startswith("user-agent:") and (tok := contains_browser_token(s)):
                         violations.append(f"{rel}:{node.lineno}: header flag contains {tok!r}: {s!r}")
 
-            # 4. Raw string literal "User-Agent: Mozilla/5.0..." in any call argument
+            # 4. Call arguments: "User-Agent: Mozilla/5.0..." or req.add_header("User-Agent", "Mozilla/5.0...")
             elif isinstance(node, ast.Call):
+                if (
+                    isinstance(node.func, ast.Attribute)
+                    and node.func.attr in {"add_header", "add_unredirected_header"}
+                    and len(node.args) >= 2
+                ):
+                    hdr_name = _string_from_expr(node.args[0], env)
+                    hdr_val = _string_from_expr(node.args[1], env)
+                    if (
+                        hdr_name is not None
+                        and hdr_name.lower() == "user-agent"
+                        and hdr_val is not None
+                        and (tok := contains_browser_token(hdr_val))
+                    ):
+                        violations.append(f"{rel}:{node.lineno}: {node.func.attr} contains {tok!r}: {hdr_val!r}")
                 for arg in node.args:
                     s = _string_from_expr(arg, env)
                     if s is not None and s.lower().startswith("user-agent:") and (tok := contains_browser_token(s)):
@@ -236,6 +264,18 @@ def test_browser_user_agent_scanner_catches_new_script_and_respects_named_except
         'CMD = ["curl", "-A", UA, "https://example.org"]\n',
         encoding="utf-8",
     )
+    bad_ann = fake_scripts / "rogue_annassign.py"
+    bad_ann.write_text(
+        'USER_AGENT: str = "Firefox/125.0"\n',
+        encoding="utf-8",
+    )
+    bad_add_header = fake_scripts / "rogue_add_header.py"
+    bad_add_header.write_text(
+        'from urllib.request import Request\n'
+        'req = Request("https://example.org")\n'
+        'req.add_header("User-Agent", "Mozilla/5.0 (compatible)")\n',
+        encoding="utf-8",
+    )
     own_page = fake_scripts / "own_page_only.py"
     own_page.write_text(
         'HEADERS = {"User-Agent": "Mozilla/5.0 (own-pages-only)"}\n',
@@ -249,6 +289,8 @@ def test_browser_user_agent_scanner_catches_new_script_and_respects_named_except
     )
     assert any("scripts/rogue_urllib.py" in item for item in found), found
     assert any("scripts/rogue_curl.py" in item for item in found), found
+    assert any("scripts/rogue_annassign.py" in item for item in found), found
+    assert any("scripts/rogue_add_header.py" in item for item in found), found
     assert not any("scripts/own_page_only.py" in item for item in found), found
 
 
@@ -375,6 +417,104 @@ def test_collectors_stop_on_403_refusal_without_browser_fallback(
     with pytest.raises(AccessRefusedError):
         admit.ensure_slovnyk_cache("мама")
     assert len(admit_calls) == 1
+
+
+def test_wikisource_category_refusal_stops_and_preserves_existing_jsonl_and_rows(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Defect class: Wikisource category mode swallows 403 refusal, truncates JSONL, and deletes DB rows (F1)."""
+    import sqlite3
+
+    from scripts.rag import scrape_wikisource as wikisrc
+
+    existing_jsonl = tmp_path / "wikisource-folk-dumy.jsonl"
+    existing_jsonl.write_text('{"chunk_id":"existing-1","text":"kept"}\n', encoding="utf-8")
+
+    db_path = tmp_path / "sources.db"
+    conn = sqlite3.connect(db_path)
+    conn.execute("CREATE TABLE literary_texts (chunk_id TEXT, source_file TEXT)")
+    conn.execute("INSERT INTO literary_texts VALUES ('existing-1', 'wikisource-folk-dumy')")
+    conn.commit()
+    conn.close()
+
+    monkeypatch.setattr(wikisrc, "_folk_output_path", lambda _cat: existing_jsonl)
+    monkeypatch.setattr(
+        wikisrc,
+        "build_worklist",
+        lambda _cat, skip_titles_file=None, limit=None: [
+            {"title": "Твір 1", "source_url": "https://uk.wikisource.org/wiki/1"},
+            {"title": "Твір 2", "source_url": "https://uk.wikisource.org/wiki/2"},
+        ],
+    )
+    parse_calls: list[str] = []
+
+    def refuse_parse(title: str) -> tuple[str, str]:
+        parse_calls.append(title)
+        raise AccessRefusedError("https://uk.wikisource.org/w/api.php", 403)
+
+    monkeypatch.setattr(wikisrc, "fetch_parse", refuse_parse)
+    with pytest.raises(AccessRefusedError):
+        wikisrc.scrape_category("Категорія:Думи", ingest=True, db_path=db_path)
+
+    assert parse_calls == ["Твір 1"]
+    assert existing_jsonl.read_text(encoding="utf-8") == '{"chunk_id":"existing-1","text":"kept"}\n'
+    conn = sqlite3.connect(db_path)
+    try:
+        rows = conn.execute("SELECT chunk_id FROM literary_texts").fetchall()
+    finally:
+        conn.close()
+    assert rows == [("existing-1",)]
+
+
+def test_fetch_wikipedia_and_slovnyk_me_ingest_stop_batch_on_403_refusal(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Defect class: Wikipedia or slovnyk_me_ingest batch continues after HTTP 403 or writes negative cache (F2)."""
+    import sqlite3
+
+    from scripts.ingest import slovnyk_me_ingest as sm_ingest
+    from scripts.wiki import fetch_wikipedia as fw
+
+    # 1. fetch_wikipedia.py stops on first 403 and writes zero negative-cache rows
+    wiki_db = tmp_path / "wiki_sources.db"
+    monkeypatch.setattr(fw, "DB_PATH", wiki_db)
+    monkeypatch.setattr(fw, "refuse_writable_corpus_database", lambda _p: None)
+    monkeypatch.setattr(fw, "_extract_topics_from_plans", lambda _track: ["Тема 1", "Тема 2"])
+    monkeypatch.setattr(fw, "_pace_api_call", lambda: None)
+    wiki_calls: list[str] = []
+
+    def refuse_wiki(req, timeout=15):
+        wiki_calls.append(req.get_header("User-agent") or "")
+        raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(fw.urllib.request, "urlopen", refuse_wiki)
+    with pytest.raises(AccessRefusedError):
+        fw.fetch_for_track("hist")
+
+    assert wiki_calls == [fw.USER_AGENT]
+    conn = sqlite3.connect(wiki_db)
+    try:
+        neg_rows = conn.execute("SELECT topic FROM wikipedia_negative_cache").fetchall()
+    finally:
+        conn.close()
+    assert neg_rows == []
+
+    # 2. slovnyk_me_ingest.py stops word loop on first 403 / Cloudflare challenge and exits 1
+    sm_db = tmp_path / "sm_sources.db"
+    sm_calls: list[str] = []
+
+    def fake_fetch_entries(word: str, *, outages=None, **_kwargs):
+        sm_calls.append(word)
+        if outages is not None:
+            outages.append({"dictionary_slug": "vts", "word": word, "error": "HTTP 403"})
+        return []
+
+    monkeypatch.setattr(sm_ingest, "fetch_entries", fake_fetch_entries)
+    rc = sm_ingest.main(["--db", str(sm_db), "--db-role", "staging", "--create-db", "--sleep", "0", "слово1", "слово2"])
+    assert rc == 1
+    assert sm_calls == ["слово1"]
 
 
 def test_request_identity_module_is_stdlib_only() -> None:

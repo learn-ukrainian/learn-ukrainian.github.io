@@ -14,7 +14,6 @@ JSONL schemas:
   derived from `subtitles`, so existing DB ingestion keeps working.
 
 Usage:
-    .venv/bin/python scripts/wiki/fetch_external_sources.py --ulp-blogs
     .venv/bin/python scripts/wiki/fetch_external_sources.py --other-blogs
     .venv/bin/python scripts/wiki/fetch_external_sources.py --channel-name realna-istoria
     .venv/bin/python scripts/wiki/fetch_external_sources.py --channel https://www.youtube.com/@SomeChannel
@@ -1029,7 +1028,11 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Registered YouTube channels:\n" + channel_names,
     )
-    parser.add_argument("--ulp-blogs", action="store_true", help="Fetch ULP blog articles")
+    parser.add_argument(
+        "--ulp-blogs",
+        action="store_true",
+        help="Disabled under #8999 (ukrainianlessons.com terms forbid crawling)",
+    )
     parser.add_argument("--other-blogs", action="store_true", help="Fetch non-ULP articles")
     parser.add_argument("--all-blogs", action="store_true", help="Fetch all blog articles")
 

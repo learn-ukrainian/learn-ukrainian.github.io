@@ -36,7 +36,7 @@ from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.lib.readonly_sqlite import open_readonly, refuse_writable_corpus_database
 from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store
 
-from scripts.lib.request_identity import build_user_agent
+from scripts.lib.request_identity import ACCESS_REFUSED_STATUS_CODES, AccessRefusedError, build_user_agent
 
 USER_AGENT = build_user_agent("learn-ukrainian-bot")
 
@@ -172,6 +172,8 @@ def _api_get(url: str) -> dict | None:
             with urllib.request.urlopen(req, timeout=15) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
+            if e.code in ACCESS_REFUSED_STATUS_CODES:
+                raise AccessRefusedError(url, e.code) from e
             if e.code == 429:
                 wait = min(_BACKOFF_BASE_S * (2 ** attempt), _BACKOFF_MAX_S)
                 print(f"    ⏳ rate-limited (429), sleeping {wait:.0f}s "
@@ -302,76 +304,77 @@ def fetch_for_track(track: str) -> int:
     conn.execute("PRAGMA journal_mode=WAL")
     _ensure_table(conn)
 
-    # Positive cache: titles we already have
-    existing = {
-        row[0].lower()
-        for row in conn.execute("SELECT title FROM wikipedia").fetchall()
-    }
-    # Negative cache: topics that previously returned nothing — skip them
-    negative = {
-        row[0].lower()
-        for row in conn.execute("SELECT topic FROM wikipedia_negative_cache").fetchall()
-    }
+    try:
+        # Positive cache: titles we already have
+        existing = {
+            row[0].lower()
+            for row in conn.execute("SELECT title FROM wikipedia").fetchall()
+        }
+        # Negative cache: topics that previously returned nothing — skip them
+        negative = {
+            row[0].lower()
+            for row in conn.execute("SELECT topic FROM wikipedia_negative_cache").fetchall()
+        }
 
-    topics = _extract_topics_from_plans(track)
-    if not topics:
-        print(f"  ⚠️  No plans found for {track}")
-        conn.close()
-        return 0
+        topics = _extract_topics_from_plans(track)
+        if not topics:
+            print(f"  ⚠️  No plans found for {track}")
+            return 0
 
-    pre_neg = len(topics)
-    topics = [t for t in topics if t.lower() not in negative]
-    skipped_neg = pre_neg - len(topics)
+        pre_neg = len(topics)
+        topics = [t for t in topics if t.lower() not in negative]
+        skipped_neg = pre_neg - len(topics)
 
-    print(f"  📋 {len(topics)} topics from {track} plans"
-          + (f" ({skipped_neg} skipped via negative cache)" if skipped_neg else ""))
+        print(f"  📋 {len(topics)} topics from {track} plans"
+              + (f" ({skipped_neg} skipped via negative cache)" if skipped_neg else ""))
 
-    new_count = 0
-    seen_titles: set[str] = set()
-    now_iso = datetime.datetime.now(tz=datetime.UTC).isoformat()
+        new_count = 0
+        seen_titles: set[str] = set()
+        now_iso = datetime.datetime.now(tz=datetime.UTC).isoformat()
 
-    for topic in topics:
-        # Search Wikipedia for matching articles
-        titles = _search_wikipedia(topic, limit=2)
-        if not titles:
-            # No search result → try direct fetch with the topic as title
-            titles = [topic]
+        for topic in topics:
+            # Search Wikipedia for matching articles
+            titles = _search_wikipedia(topic, limit=2)
+            if not titles:
+                # No search result → try direct fetch with the topic as title
+                titles = [topic]
 
-        got_any = False
-        for title in titles:
-            if title.lower() in existing or title.lower() in seen_titles:
-                # Already have it — count as "got_any" so we don't
-                # negative-cache a topic that resolves to a known article
+            got_any = False
+            for title in titles:
+                if title.lower() in existing or title.lower() in seen_titles:
+                    # Already have it — count as "got_any" so we don't
+                    # negative-cache a topic that resolves to a known article
+                    got_any = True
+                    continue
+                seen_titles.add(title.lower())
+
+                article = _fetch_wikipedia_article(title)
+                if not article:
+                    continue
+
+                conn.execute(
+                    """INSERT OR IGNORE INTO wikipedia (title, url, text, char_count, fetched_at)
+                       VALUES (?, ?, ?, ?, ?)""",
+                    (article["title"], article["url"], article["text"],
+                     article["char_count"], now_iso),
+                )
+                existing.add(article["title"].lower())
+                new_count += 1
                 got_any = True
-                continue
-            seen_titles.add(title.lower())
+                print(f"    ✅ {article['title']} ({article['char_count']:,} chars)")
 
-            article = _fetch_wikipedia_article(title)
-            if not article:
-                continue
+            if not got_any:
+                # Record topic in negative cache so future runs skip it
+                conn.execute(
+                    "INSERT OR IGNORE INTO wikipedia_negative_cache (topic, tried_at) VALUES (?, ?)",
+                    (topic, now_iso),
+                )
 
-            conn.execute(
-                """INSERT OR IGNORE INTO wikipedia (title, url, text, char_count, fetched_at)
-                   VALUES (?, ?, ?, ?, ?)""",
-                (article["title"], article["url"], article["text"],
-                 article["char_count"], now_iso),
-            )
-            existing.add(article["title"].lower())
-            new_count += 1
-            got_any = True
-            print(f"    ✅ {article['title']} ({article['char_count']:,} chars)")
-
-        if not got_any:
-            # Record topic in negative cache so future runs skip it
-            conn.execute(
-                "INSERT OR IGNORE INTO wikipedia_negative_cache (topic, tried_at) VALUES (?, ?)",
-                (topic, now_iso),
-            )
-
-    conn.commit()
-    total = conn.execute("SELECT COUNT(*) FROM wikipedia").fetchone()[0]
-    neg_total = conn.execute("SELECT COUNT(*) FROM wikipedia_negative_cache").fetchone()[0]
-    conn.close()
+        conn.commit()
+        total = conn.execute("SELECT COUNT(*) FROM wikipedia").fetchone()[0]
+        neg_total = conn.execute("SELECT COUNT(*) FROM wikipedia_negative_cache").fetchone()[0]
+    finally:
+        conn.close()
     print(f"  📥 {new_count} new articles (total: {total}, negative cache: {neg_total})")
     return new_count
 
@@ -435,17 +438,21 @@ def main() -> None:
         print(f"Error: {DB_PATH} not found. Run build_sources_db.py first.", file=sys.stderr)
         sys.exit(1)
 
-    if args.all:
-        total = 0
-        for track in SEMINAR_TRACKS:
-            print(f"\n🌐 Fetching Wikipedia for {track}...")
-            total += fetch_for_track(track)
-        print(f"\n✅ Total new articles: {total}")
-    elif args.track:
-        print(f"🌐 Fetching Wikipedia for {args.track}...")
-        fetch_for_track(args.track)
-    else:
-        parser.error("Specify --track or --all")
+    try:
+        if args.all:
+            total = 0
+            for track in SEMINAR_TRACKS:
+                print(f"\n🌐 Fetching Wikipedia for {track}...")
+                total += fetch_for_track(track)
+            print(f"\n✅ Total new articles: {total}")
+        elif args.track:
+            print(f"🌐 Fetching Wikipedia for {args.track}...")
+            fetch_for_track(args.track)
+        else:
+            parser.error("Specify --track or --all")
+    except AccessRefusedError as exc:
+        print(f"  🛑 {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

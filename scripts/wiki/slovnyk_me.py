@@ -520,11 +520,16 @@ def fetch_entries(
             except requests.RequestException as exc:
                 if outages is not None:
                     status = getattr(getattr(exc, "response", None), "status_code", None)
+                    msg = str(exc)
+                    if "cloudflare challenge" in msg.lower():
+                        err_label = msg
+                    else:
+                        err_label = f"HTTP {status}" if status else type(exc).__name__
                     outages.append(
                         {
                             "dictionary_slug": canonical_slug,
                             "word": variant,
-                            "error": f"HTTP {status}" if status else type(exc).__name__,
+                            "error": err_label,
                         }
                     )
                 row = None
