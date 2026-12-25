@@ -1010,7 +1010,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-mastery/activities.yaml",
-      "sha256": "b156f44708856cd23a3dcb2f325018ecb33b40ec1c3215303aa678848a565d1d"
+      "sha256": "32e9eac0eeff1d67cbec743af0e0fac82a59f6bbdc7c63d0332d16923bed62d0"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-mastery/module.md",
@@ -1074,7 +1074,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/activities.yaml",
-      "sha256": "5e3fb29d618dd0d3e29a8b5c061108fbe5a0e0e3da156f0c36d90a9c9461bc34"
+      "sha256": "e245c6315f939d5d46934ba546a640ae29316c7393395c873c7df21e211f8953"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-foundations/module.md",
@@ -1170,7 +1170,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-adjectives-pronouns/activities.yaml",
-      "sha256": "55f5d501599fdd2e4239fc4f4c6df8f13f17a6e87b32c046106a658cf5690195"
+      "sha256": "f30819415a21e4a6d8cfc1d34ae6035a879d5b5f0c2382fd932e9c66945ee554"
     },
     {
       "path": "curriculum/l2-uk-en/a2/dative-adjectives-pronouns/module.md",
@@ -1394,7 +1394,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-prepositions-source/activities.yaml",
-      "sha256": "8f9a83e4327d4b9348b3bd58b390a885622750cf81b48d7e12e3861674b77a2c"
+      "sha256": "ecb35ddc213724b7ea60fe9739cb638bc34b2a83103f95944c1b186cd2cc5be6"
     },
     {
       "path": "curriculum/l2-uk-en/a2/genitive-prepositions-source/module.md",
@@ -1794,7 +1794,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/activities.yaml",
-      "sha256": "de7c89e29ffc52ea2226c5f99523a52e8a65ee829873d780f4e898fdd574d417"
+      "sha256": "62be5bcb614d32e5ac8e06fc9ba0a4dd6ff4ce3487b79f4e1d7229e3ad0aaf2e"
     },
     {
       "path": "curriculum/l2-uk-en/a2/real-conditionals/module.md",
@@ -13330,7 +13330,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-mastery.mdx",
-      "sha256": "56a3cb2aa71e6b7e68f799ca4f97f11ba8b411750e9ee3aa92a45641b1f1e35c"
+      "sha256": "deabb9b1fc6a0471653d2af83446e0ae4b9dbffc529a2b02d64ee6202fc711f7"
     },
     {
       "path": "site/src/content/docs/a2/because-and-although.mdx",
@@ -13346,7 +13346,7 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-foundations.mdx",
-      "sha256": "d4232115993d5d9af601bba82da833a1f037d748059dcb6a24c6306f809efcab"
+      "sha256": "99b52ed638ca5dc504773482fb6a4b5c1ee915025f9dce00093844319847cd7e"
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-genitive.mdx",
@@ -13370,7 +13370,7 @@
     },
     {
       "path": "site/src/content/docs/a2/dative-adjectives-pronouns.mdx",
-      "sha256": "449afc560b4b13bb809e63850a2020935f1b34cf9843f8837a0b3a17aa4aa12c"
+      "sha256": "5ae568801ee2dd994409b204490b9e1537d574ab1a20f20d4a73ab91f68c21f4"
     },
     {
       "path": "site/src/content/docs/a2/dative-nouns.mdx",
@@ -13426,7 +13426,7 @@
     },
     {
       "path": "site/src/content/docs/a2/genitive-prepositions-source.mdx",
-      "sha256": "3a3b4b32f2faed7e71e38e773e018e0abac552ac27d29c1f8fcd8f0977c80be0"
+      "sha256": "64320edbf9db3e51d9407d5600c45333f7e2271b9840e5e9d62072a78b7e0034"
     },
     {
       "path": "site/src/content/docs/a2/home-and-daily-life.mdx",
@@ -13530,7 +13530,7 @@
     },
     {
       "path": "site/src/content/docs/a2/real-conditionals.mdx",
-      "sha256": "e34562034198b9c7c33e999721c1674f9566a8a2d13d1424366b2551b9554464"
+      "sha256": "bd2b1ccb0ea30de6ece7f62ef817ea10c73af5708c7a9ead01663991975604c6"
     },
     {
       "path": "site/src/content/docs/a2/relative-clauses.mdx",
