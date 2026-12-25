@@ -23,6 +23,8 @@ interface Props {
   subtitle?: string;
   currentPath?: string;
   isLesson?: boolean;
+  /** A lesson of the new A1 course: it draws its own cover and parts, and its exercises stay in English. */
+  isCourse?: boolean;
   spriteOrnaments?: readonly A1OrnamentId[];
 }
 
@@ -32,13 +34,14 @@ const {
   subtitle = description,
   currentPath = '/a1-v1/',
   isLesson = false,
+  isCourse = false,
   spriteOrnaments = [A1_BRAND_ORNAMENT],
 } = Astro.props;
 
 const canonicalPath = normalizeTrailPostPath(currentPath);
-const uiCueResolution = resolveA1RouteUiCue(canonicalPath);
-const uiCue = uiCueResolution.cue;
+const uiCue = isCourse ? 'en' : resolveA1RouteUiCue(canonicalPath).cue;
 const useEnglishLessonChrome = isLesson && uiCue === 'paired';
+const inEnglish = useEnglishLessonChrome || isCourse;
 const headerLinks = buildTrailPostHeaderLinks(canonicalPath);
 const menuDestinations = buildTrailPostMenuDestinations(canonicalPath);
 const footerLinks = buildTrailPostFooterLinks(canonicalPath);
@@ -49,11 +52,11 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
 
 <!doctype html>
 <html
-  lang={useEnglishLessonChrome ? 'en' : 'uk'}
+  lang={inEnglish ? 'en' : 'uk'}
   data-trail-post
-  data-trail-post-route={isLesson ? 'a1-lesson' : 'a1-home'}
+  data-trail-post-route={isCourse ? 'a1-course' : isLesson ? 'a1-lesson' : 'a1-home'}
   data-tp-ui-cue={uiCue}
-  data-chrome-locale={useEnglishLessonChrome ? 'en' : 'uk'}
+  data-chrome-locale={inEnglish ? 'en' : 'uk'}
 >
   <head>
     <meta charset="utf-8" />
@@ -231,12 +234,14 @@ const documentTitle = `${title} · ${TRAIL_POST_STRINGS.courseTitleSuffix.uk}`;
         </span>
       </a>
 
-      <div class="tp-preview-bar" role="status" data-trail-post-preview="notice">
-        <div class="tp-wrap tp-preview-bar-inner">
-          <span class="tp-preview-bar-uk" lang="uk">{TRAIL_POST_STRINGS.privatePreview.uk}</span>
-          <span class="tp-preview-bar-en" lang="en">{TRAIL_POST_STRINGS.privatePreview.en}</span>
+      {!isCourse && (
+        <div class="tp-preview-bar" role="status" data-trail-post-preview="notice">
+          <div class="tp-wrap tp-preview-bar-inner">
+            <span class="tp-preview-bar-uk" lang="uk">{TRAIL_POST_STRINGS.privatePreview.uk}</span>
+            <span class="tp-preview-bar-en" lang="en">{TRAIL_POST_STRINGS.privatePreview.en}</span>
+          </div>
         </div>
-      </div>
+      )}
 
       <header class="tp-header">
         <div class="tp-wrap tp-header-inner">

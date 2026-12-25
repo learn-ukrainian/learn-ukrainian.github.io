@@ -1,0 +1,53 @@
+/* Colours of the drawn lesson scenes: one drawing, a palette for day and one for night, both taken from the prints in art/scenes. */
+[data-trail-post] {
+  --art-deep: #15544a;
+  --art-ink: #472a23;
+  --art-cloud: #fff1cf;
+  --art-sky: #85ccca;
+  --art-glow: #fce098;
+  --art-star: transparent;
+  --art-far: #809344;
+  --art-hill: #387a62;
+  --art-wall: #f7dda4;
+  --art-plaster: #dc842c;
+  --art-roof: #9b4b28;
+  --art-window: #29766b;
+  --art-milk: #fff1cf;
+  --art-line: #172e2c;
+  --art-red: #bd4021;
+  --art-gold: #efab32;
+  --art-green: #176353;
+  --art-leaf: #387a62;
+  --art-brown: #63342b;
+  --art-bark: #9b4b28;
+  --art-indigo: #2265a2;
+  --art-stone: #f9e3ae;
+  --art-metro: #65be86;
+  --art-ground: #f9e3ae;
+}
+[data-trail-post][data-theme='dark'] {
+  --art-deep: #123a49;
+  --art-cloud: #6ca4b9;
+  --art-sky: #193e59;
+  --art-glow: #ffeeb7;
+  --art-star: #fff1cf;
+  --art-far: #437378;
+  --art-hill: #245768;
+  --art-wall: #d9a971;
+  --art-plaster: #ab6d3e;
+  --art-roof: #712e23;
+  --art-window: #ffeeb7;
+  --art-milk: #fff1cf;
+  --art-line: #172e2c;
+  --art-leaf: #245768;
+  --art-green: #176353;
+  --art-bark: #542d22;
+  --art-indigo: #2265a2;
+  --art-stone: #d9a971;
+  --art-metro: #65be86;
+  --art-ground: #ab6d3e;
+}
+[data-trail-post]:not([data-theme='dark']) .art-night,
+[data-trail-post][data-theme='dark'] .art-day {
+  display: none;
+}

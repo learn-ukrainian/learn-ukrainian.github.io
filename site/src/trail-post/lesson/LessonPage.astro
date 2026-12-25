@@ -1,0 +1,70 @@
+---
+/** The page of every lesson in the A1 course: the cover, the trail through the parts, the parts and the credits. */
+import './art.css';
+import './lesson.css';
+import { A1_ORNAMENT_IDS, getOrnamentSymbolId } from '../art/motifs';
+import TrailPostA1Frame from '../frame/TrailPostA1Frame.astro';
+import LessonBlock from './LessonBlock.astro';
+import Prose from './Prose.astro';
+import Scene from './Scene.astro';
+import { numberExercises, type Lesson } from './lesson';
+
+interface Props { lesson: Lesson; path: string }
+const { lesson, path } = Astro.props;
+const { cover, sounds, credits } = lesson;
+const numbers = numberExercises(lesson);
+const parts = lesson.parts.map((part, index) => ({ ...part, mark: part.mark ?? A1_ORNAMENT_IDS[index % A1_ORNAMENT_IDS.length] }));
+const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId(mark)}`;
+---
+<TrailPostA1Frame title={lesson.title} description={lesson.description} currentPath={path} isCourse spriteOrnaments={parts.map(({ mark }) => mark)}>
+  <div class="tp-lesson">
+    <header class="cover">
+      <div class="tp-wrap cover-in">
+        <div class="intro">
+          <p class="kicker">Lesson {lesson.number}</p>
+          <h1>{lesson.title}</h1>
+          {lesson.subtitle && <p class="subtitle">{lesson.subtitle}</p>}
+          <p class="lead"><Prose text={cover.lead} sounds={sounds} /></p>
+          {cover.text.map((text) => <p><Prose text={text} sounds={sounds} /></p>)}
+        </div>
+        <Scene scene={cover.scene} />
+      </div>
+      <div class="trim" aria-hidden="true"><svg viewBox="0 0 200 40">{[0, 1, 2, 3, 4].map((i) => <use href={symbol('lozenge')} x={[4, 38, 78, 126, 164][i]} y={[4, 4, -2, 4, 4][i] + 2} width={i === 2 ? 40 : 32} height={i === 2 ? 40 : 32} />)}</svg></div>
+    </header>
+    <div class="tp-wrap way">
+      <nav class="trail" aria-label="Parts of this lesson" data-trail>
+        <button type="button" aria-expanded="false" aria-controls="trail-parts">
+          <svg aria-hidden="true" viewBox="0 0 64 64"><use href={symbol('lozenge')} /></svg>
+          <b>{parts[0].title}</b><span>1 / {parts.length}</span>
+        </button>
+        <ol id="trail-parts">{parts.map(({ id, title, mark }) => (
+          <li><a href={`#${id}`}><svg aria-hidden="true" viewBox="0 0 64 64"><use href={symbol(mark)} /></svg><span>{title}</span></a></li>
+        ))}</ol>
+      </nav>
+      <article>
+        {parts.map(({ id, title, blocks, mark }, index) => (
+          <section id={id}>
+            <div class="part" aria-hidden="true"><span class="stamp"><svg viewBox="0 0 64 64"><use href={symbol(mark)} /></svg></span></div>
+            <h2><span>{index + 1}.</span> {title}</h2>
+            {blocks.map((block) => <LessonBlock block={block} sounds={sounds} number={numbers.get(block)} />)}
+          </section>
+        ))}
+        <footer class="credits">
+          <h2>{credits.title}</h2>
+          {credits.text.map((text) => <p><Prose text={text} /></p>)}
+        </footer>
+      </article>
+    </div>
+  </div>
+</TrailPostA1Frame>
+
+<script>
+  import { playSound } from '../../components/SayWord';
+  import { initTrail } from './trail';
+  // Words in the text are plain HTML; words inside an exercise play by themselves.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button[data-say]');
+    if (button && !button.closest('astro-island')) playSound(button.dataset.say, (state) => { button.dataset.state = state; });
+  });
+  initTrail();
+</script>

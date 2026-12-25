@@ -2,9 +2,15 @@ import React, { useState, useMemo } from 'react';
 import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
+import { AnswerSound, playSound } from './SayWord';
 import { shuffleNotCorrect } from './utils';
 
 interface OrderProps {
+  /**
+   * @schemaDescription Recordings by line; a line plays when it is tapped.
+   * @ukrainianText false
+   */
+  sounds?: Record<string, string>;
   /**
    * @schemaDescription Array of activity items rendered by the component.
    * @ukrainianText true
@@ -34,7 +40,7 @@ interface OrderProps {
   isUkrainian?: boolean;
 }
 
-export default function Order({ items, correct_order, explanation, instruction, isUkrainian: bakedIsUkrainian }: OrderProps) {
+export default function Order({ items, correct_order, explanation, instruction, isUkrainian: bakedIsUkrainian, sounds }: OrderProps) {
   const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   const correctSequence = useMemo(() => correct_order.map(i => items[i]), [items, correct_order]);
 
@@ -53,6 +59,7 @@ export default function Order({ items, correct_order, explanation, instruction, 
 
   const handleClick = (item: typeof shuffled[0], fromSelected: boolean) => {
     if (showResult) return;
+    playSound(sounds?.[item.text]);
     if (fromSelected) {
       setSelected(prev => prev.filter(x => x.id !== item.id));
       setAvailable(prev => [...prev, item]);
@@ -168,6 +175,7 @@ export default function Order({ items, correct_order, explanation, instruction, 
             {explanation && (
               <p className={styles.explanation} data-activity="order-explanation">{explanation}</p>
             )}
+            {sounds && <AnswerSound sounds={correct_order.map((index) => ({ url: sounds[items[index]], text: items[index] }))} />}
           </div>
         )}
       </div>
