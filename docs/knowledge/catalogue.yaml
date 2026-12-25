@@ -1393,14 +1393,14 @@ entries:
 
   - id: poc-designs
     kind: doc_family
-    paths: [docs/poc/**]
+    paths: [docs/poc/**, docs/design/word-atlas-trail-post/*]
     purpose: HTML proof-of-concept page designs (lesson, folk, lit, site) and the Word Atlas per-page designs, route map and hub specs.
     keywords: [POC design, mockup, Word Atlas design, practice hub spec, slovnyk hub]
     lifecycle: active
     owner: atlas-practice
     query:
       - {surface: api, how: "GET /artifacts/poc/<file>"}
-      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/poc"}
+      - {surface: git_grep, how: "git grep -n -i -F '<term>' -- docs/poc docs/design/word-atlas-trail-post"}
     content_searchable: true
     overrides:
       - {path: docs/poc/word-atlas/SLOVNYK-HUB-LAYERS.md, lifecycle: draft, evidence: "Own status: proposed implementation standard (2026-08-08)."}

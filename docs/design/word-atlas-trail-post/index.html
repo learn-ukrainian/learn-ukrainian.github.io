@@ -1509,11 +1509,17 @@ function searchBox(all = false) {
 const matches = (list, q) => list.some((s) => norm(s).includes(q));
 function results() {
   const q = norm(state.q || '');
-  const rank = (c) => (norm(c.name) === q ? 0 : c.keys.includes(q) ? 1 : norm(c.name).startsWith(q) ? 2 : 3);
-  const found = cards.filter(
+  // Prefer complete readings in either language. Search inside definitions only on a miss.
+  const rank = (c) => {
+    if (norm(c.name) === q) return 0;
+    if (c.keys.includes(q)) return 1;
+    if (c.gloss.split(',').some((part) => norm(part) === q)) return 2;
+    return norm(c.name).startsWith(q) ? 3 : 4;
+  };
+  const exact = q ? cards.filter((c) => rank(c) < 3) : [];
+  const found = exact.length ? exact : cards.filter(
     (c) =>
       !q ||
-      c.keys.includes(q) ||
       matches(
         [
           c.name,
