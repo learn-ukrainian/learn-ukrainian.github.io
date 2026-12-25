@@ -335,8 +335,8 @@
   min-width: 0;
 }
 .story a {
-  /* A name of 12 letters stays whole beside the picture on a phone with large text. */
-  font: 700 min(1.22rem, 7.1vw) / 1.25 var(--serif);
+  /* A name of 13 letters stays whole beside the picture on a phone with large text. */
+  font: 700 min(1.22rem, 6.4vw) / 1.25 var(--serif);
   color: var(--text);
   text-decoration-thickness: 1px;
 }
