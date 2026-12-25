@@ -329,10 +329,10 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
     entry = sound["/audio/a1/lesson-01/pryvit.mp3"]
     entry["sha256"] = tr.sha256_file(audio)
     steps = [step["id"] for step in json.loads(workflow.read_text())["steps"]]
-    times = {step: f"2026-12-25T{hour:02d}:00:00Z" for hour, step in enumerate(steps, start=7)}
+    times = {step: f"2026-12-24T{hour:02d}:00:00Z" for hour, step in enumerate(steps, start=7)}
     _write_a1_receipt(tmp_path, sound=sound, recorded_at=times["sound"])
     record, faults = tr.record_reading(
-        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str="2026-12-24",
         could_count=0, must=[], recorded_at=times["teacher_read"], step_timestamps=times,
         root=tmp_path, dist=dist,
     )
@@ -347,7 +347,7 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
 
     audio.write_bytes(b"replacement word")
     entry["sha256"] = tr.sha256_file(audio)
-    _write_a1_receipt(tmp_path, sound=sound, recorded_at="2026-12-25T21:00:00Z")
+    _write_a1_receipt(tmp_path, sound=sound, recorded_at="2026-12-24T21:00:00Z")
     reading = json.loads(record.read_text())
     assert tr.extract_page_content(page, root=tmp_path, dist=dist).fingerprint == reading["fingerprint"]
     if not dated:
@@ -357,8 +357,10 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
     stale = steps[steps.index("sound") + 1:]
     for step in stale:
         assert any(f"step '{step}'" in fault and "'sound'" in fault for fault in faults), faults
+    assert any("sound section changed since teacher read" in fault for fault in faults), faults
+    assert any("sound section changed since owner_read" in fault for fault in faults), faults
     if dated:
-        assert len(faults) == len(stale)
+        assert len(faults) == len(stale) + 2
 
 
 def _real_a1_lesson(root: Path, number: int = 1) -> Path:
@@ -436,18 +438,18 @@ def test_publish_without_applicable_owner_must_follow_review(tmp_path: Path, num
 @pytest.mark.parametrize("waiting", [False, True])
 def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path, waiting: bool) -> None:
     dist = _real_a1_lesson(tmp_path)
-    if waiting:
-        path = tr.waiting_path(tmp_path)
-        path.parent.mkdir(parents=True)
-        path.write_text(json.dumps({"a1/lesson-01": tr.extract_page_content("a1/lesson-01", root=tmp_path).fingerprint}))
-    else:
-        _settle_lesson(tmp_path, 1, 11)
     receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
     audio = dist / "audio/a1/lesson-01/pryvit.mp3"
     data = json.loads(receipt.read_text())
     entry = data["sound"]["/audio/a1/lesson-01/pryvit.mp3"]
     entry["sha256"] = tr.sha256_file(audio)
     receipt.write_text(json.dumps(data))
+    if waiting:
+        path = tr.waiting_path(tmp_path)
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps({"a1/lesson-01": tr.extract_page_content("a1/lesson-01", root=tmp_path).fingerprint}))
+    else:
+        _settle_lesson(tmp_path, 1, 11)
     _git(tmp_path, "add", ".")
     _git(tmp_path, "commit", "-m", "published")
     assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
@@ -1218,7 +1220,7 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("transcript never counts as a listener" in f for f in faults)
 
-    # Valid new-format sound entry passes cleanly.
+    # Valid new-format sound entry passes cleanly once recorded with the matching sound_sha256.
     _write_a1_receipt(
         tmp_path,
         number=1,
@@ -1234,6 +1236,17 @@ def test_a1_sound_section_rejects_legacy_receipt_and_empty_said(tmp_path: Path) 
                 "stress": [],
             }
         },
+    )
+    tr.record_reading(
+        "a1/lesson-01",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        step_timestamps={"plan": "2026-12-25T09:00:00Z", "teacher_read": "2026-12-25T10:00:00Z"},
+        root=tmp_path,
+        dist=dist,
     )
     assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
 
@@ -1839,3 +1852,437 @@ def test_case_8l_shared_site_frame_label_change_preserves_page_fingerprint(tmp_p
     b1_page.write_text(render("Next lesson", "Start with the lesson tab.", "B1 · Unit 44", "Змінений приклад."), encoding="utf-8")
     faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
     assert any("learner text changed on a pre-check public page" in f for f in faults)
+
+
+def test_case_1h_picture_address_change_invalidates_fingerprint(tmp_path: Path) -> None:
+    """Defect class (case 1h): replacing a picture address in HTML, astro-island props, or bio JSON goes uncaught."""
+    dist = tmp_path / "site/dist"
+    dist.mkdir(parents=True, exist_ok=True)
+    (dist / "index.html").write_text("<html><body>home</body></html>", encoding="utf-8")
+
+    # 1. HTML <img> src and <source srcset> change on an A1 lesson.
+    _write_a1_lesson(
+        tmp_path,
+        dist,
+        number=2,
+        extra_main='<figure><picture><source srcset="/_astro/cat-night.AAA.svg"><img src="/_astro/cat-day.AAA.svg" alt="A cat"></picture></figure>',
+    )
+    fp_img1 = tr.extract_page_content("a1/lesson-02", root=tmp_path, dist=dist).fingerprint
+    _write_a1_lesson(
+        tmp_path,
+        dist,
+        number=2,
+        extra_main='<figure><picture><source srcset="/_astro/cat-night.AAA.svg"><img src="/_astro/dog-day.BBB.svg" alt="A cat"></picture></figure>',
+    )
+    fp_img2 = tr.extract_page_content("a1/lesson-02", root=tmp_path, dist=dist).fingerprint
+    assert fp_img1 != fp_img2
+
+    # 2. Image URL inside <astro-island props> change.
+    props1 = json.dumps({"items": [1, [[0, {"word": [0, "кіт"], "image": [0, "/images/cat.webp"]}]]]})
+    props2 = json.dumps({"items": [1, [[0, {"word": [0, "кіт"], "image": [0, "/images/dog.webp"]}]]]})
+    p_isl = dist / "a2/pic-lesson/index.html"
+    p_isl.parent.mkdir(parents=True, exist_ok=True)
+    p_isl.write_text(f"<main><h1>Кіт</h1><astro-island props='{props1}'></astro-island></main>", encoding="utf-8")
+    fp_isl1 = tr.extract_page_content("a2/pic-lesson", root=tmp_path, dist=dist).fingerprint
+    p_isl.write_text(f"<main><h1>Кіт</h1><astro-island props='{props2}'></astro-island></main>", encoding="utf-8")
+    fp_isl2 = tr.extract_page_content("a2/pic-lesson", root=tmp_path, dist=dist).fingerprint
+    assert fp_isl1 != fp_isl2
+
+    # 3. Picture filename change in bio entry.json.
+    _write_bio(tmp_path, "pic-bio", published=True, extra={"pictures": [{"file": "portrait-a.webp", "caption": "Портрет"}]})
+    fp_bio1 = tr.extract_page_content("bio/pic-bio", root=tmp_path).fingerprint
+    _write_bio(tmp_path, "pic-bio", published=True, extra={"pictures": [{"file": "portrait-b.webp", "caption": "Портрет"}]})
+    fp_bio2 = tr.extract_page_content("bio/pic-bio", root=tmp_path).fingerprint
+    assert fp_bio1 != fp_bio2
+
+
+def test_case_1i_1j_answer_key_bool_order_and_number_change_invalidates_fingerprint(tmp_path: Path) -> None:
+    """Defect class (cases 1i, 1j): changing a quiz true/false key, Order correct_order, or syllable number goes uncaught."""
+    dist = tmp_path / "site/dist"
+    dist.mkdir(parents=True, exist_ok=True)
+    (dist / "index.html").write_text("<html><body>home</body></html>", encoding="utf-8")
+
+    # Case 1i: Quiz correct boolean flipped (І -> А for first vowel of Іван).
+    q1 = json.dumps({"questions": [1, [[0, {"question": [0, "First vowel of Іван?"], "options": [1, [[0, {"text": [0, "І"], "correct": [0, True]}], [0, {"text": [0, "А"], "correct": [0, False]}]]]}]]]})
+    q2 = json.dumps({"questions": [1, [[0, {"question": [0, "First vowel of Іван?"], "options": [1, [[0, {"text": [0, "І"], "correct": [0, False]}], [0, {"text": [0, "А"], "correct": [0, True]}]]]}]]]})
+    _write_a1_lesson(tmp_path, dist, number=2, extra_main=f"<astro-island opts='{{\"name\":\"Quiz\"}}' props='{q1}'></astro-island>")
+    fp_q1 = tr.extract_page_content("a1/lesson-02", root=tmp_path, dist=dist).fingerprint
+    _write_a1_lesson(tmp_path, dist, number=2, extra_main=f"<astro-island opts='{{\"name\":\"Quiz\"}}' props='{q2}'></astro-island>")
+    fp_q2 = tr.extract_page_content("a1/lesson-02", root=tmp_path, dist=dist).fingerprint
+    assert fp_q1 != fp_q2
+
+    # Case 1j: Order correct_order array changed.
+    o1 = json.dumps({"items": [1, [[0, "А"], [0, "Б"], [0, "В"]]], "correct_order": [1, [[0, 0], [0, 1], [0, 2]]]})
+    o2 = json.dumps({"items": [1, [[0, "А"], [0, "Б"], [0, "В"]]], "correct_order": [1, [[0, 2], [0, 1], [0, 0]]]})
+    _write_a1_lesson(tmp_path, dist, number=2, extra_main=f"<astro-island opts='{{\"name\":\"Order\"}}' props='{o1}'></astro-island>")
+    fp_o1 = tr.extract_page_content("a1/lesson-02", root=tmp_path, dist=dist).fingerprint
+    _write_a1_lesson(tmp_path, dist, number=2, extra_main=f"<astro-island opts='{{\"name\":\"Order\"}}' props='{o2}'></astro-island>")
+    fp_o2 = tr.extract_page_content("a1/lesson-02", root=tmp_path, dist=dist).fingerprint
+    assert fp_o1 != fp_o2
+
+    # CountSyllables numeric answer key changed.
+    c1 = json.dumps({"items": [1, [[0, {"word": [0, "ма́ма"], "correct": [0, 2]}]]]})
+    c2 = json.dumps({"items": [1, [[0, {"word": [0, "ма́ма"], "correct": [0, 3]}]]]})
+    _write_a1_lesson(tmp_path, dist, number=2, extra_main=f"<astro-island opts='{{\"name\":\"CountSyllables\"}}' props='{c1}'></astro-island>")
+    fp_c1 = tr.extract_page_content("a1/lesson-02", root=tmp_path, dist=dist).fingerprint
+    _write_a1_lesson(tmp_path, dist, number=2, extra_main=f"<astro-island opts='{{\"name\":\"CountSyllables\"}}' props='{c2}'></astro-island>")
+    fp_c2 = tr.extract_page_content("a1/lesson-02", root=tmp_path, dist=dist).fingerprint
+    assert fp_c1 != fp_c2
+
+
+def test_case_2e_sound_hash_in_teacher_and_owner_records_blocks_new_lesson_swap(tmp_path: Path) -> None:
+    """Defect class (case 2e): swapping a recording in a brand-new lesson after teacher/owner read passes when timestamps stay unchanged."""
+    dist = _real_a1_lesson(tmp_path, number=4)
+    times = _full_a1_step_timestamps(hour=1, include_owner=True)
+    _write_a1_receipt(tmp_path, number=4, recorded_at=times["sound"])
+    rec_path, rfaults = tr.record_reading(
+        "a1/lesson-04",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert rfaults == []
+    own_path, ofaults = tr.record_owner_read(
+        "a1/lesson-04",
+        approved_by="owner",
+        recorded_at=times["owner_read"],
+        source="#14150",
+        root=tmp_path,
+        dist=dist,
+    )
+    assert ofaults == []
+    assert "sound_sha256" in json.loads(rec_path.read_text(encoding="utf-8"))
+    assert "sound_sha256" in json.loads(own_path.read_text(encoding="utf-8"))
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+
+    # Swap the sound section hash in receipt.json WITHOUT changing sound_recorded_at (no base receipt on main).
+    receipt_file = tmp_path / "plans/a1-course/lessons/lesson-04/receipt.json"
+    rdata = json.loads(receipt_file.read_text(encoding="utf-8"))
+    rdata["sound"]["/audio/a1/lesson-04/pryvit.mp3"]["sha256"] = "c" * 64
+    receipt_file.write_text(json.dumps(rdata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    joined = "\n".join(faults)
+    assert "sound section changed since teacher read" in joined
+    assert "sound section changed since owner_read" in joined
+
+
+def test_case_2f_future_timestamps_and_dates_refused(tmp_path: Path) -> None:
+    """Defect class (case 2f): future timestamps (e.g. 2099) stay valid forever and let later sound changes slip past."""
+    dist = _real_a1_lesson(tmp_path, number=5)
+    future_times = {k: v.replace("2026-12-25", "2099-01-01") for k, v in _full_a1_step_timestamps(hour=1).items()}
+    _write_a1_receipt(tmp_path, number=5, recorded_at="2099-01-01T06:00:00Z")
+    _, rfaults = tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str="2099-01-01",
+        could_count=0,
+        must=[],
+        recorded_at=future_times["teacher_read"],
+        step_timestamps=future_times,
+        root=tmp_path,
+        dist=dist,
+    )
+    assert any("in the future" in f for f in rfaults)
+    _, ofaults = tr.record_owner_read(
+        "a1/lesson-05",
+        approved_by="owner",
+        recorded_at="2099-01-01T12:00:00Z",
+        source="#14150",
+        root=tmp_path,
+        dist=dist,
+    )
+    assert any("in the future" in f for f in ofaults)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("in the future" in f for f in faults)
+
+
+def test_case_5e_unexpected_a1_slug_outside_lesson_nn_refused(tmp_path: Path) -> None:
+    """Defect class (case 5e): /a1/hello-again/ bypasses lesson-NN sound and owner checks."""
+    dist = _real_a1_lesson(tmp_path, number=5)
+    # Remove lesson-05 so only the rogue /a1/hello-again/ page is under /a1/.
+    (tmp_path / "site/src/data/a1/lessons/lesson-05/lesson.ts").unlink()
+    (dist / "a1/lesson-05/index.html").unlink()
+    rogue = dist / "a1/hello-again/index.html"
+    rogue.parent.mkdir(parents=True, exist_ok=True)
+    rogue.write_text("<html><body><main><h1>Привіт знову!</h1></main></body></html>", encoding="utf-8")
+    times = _full_a1_step_timestamps(hour=1)
+    tr.record_reading(
+        "a1/hello-again",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("a1/hello-again" in f and "lesson-NN" in f for f in faults)
+
+
+def test_case_5f_new_preview_page_outside_existing_exemptions_refused(tmp_path: Path) -> None:
+    """Defect class (case 5f): /preview/lesson-07/ bypasses teacher reading because all of preview/ was exempted."""
+    dist = tmp_path / "site/dist"
+    dist.mkdir(parents=True, exist_ok=True)
+    (dist / "index.html").write_text("<html><body>home</body></html>", encoding="utf-8")
+    # Existing preview pages stay exempt.
+    for existing in ("preview/a1-clips", "preview/first-lines"):
+        hp = dist / existing / "index.html"
+        hp.parent.mkdir(parents=True, exist_ok=True)
+        hp.write_text("<html><body><main><h1>Привіт</h1></main></body></html>", encoding="utf-8")
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 0)
+
+    # Any new preview page with Ukrainian text is caught and refused.
+    new_prev = dist / "preview/lesson-07/index.html"
+    new_prev.parent.mkdir(parents=True, exist_ok=True)
+    new_prev.write_text("<html><body><main><h1>Привіт, світ!</h1></main></body></html>", encoding="utf-8")
+    faults, count = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert count == 1
+    assert any("preview/lesson-07" in f for f in faults)
+
+
+def test_case_5h_new_workflow_file_without_owner_decision_refused(tmp_path: Path) -> None:
+    """Defect class (case 5h): a new page kind brings its own one-step workflow file without an owner decision."""
+    _init_git_repo(tmp_path)
+    _write_workflow(tmp_path, "a1")
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "base")
+
+    # Add a brand-new workflow file with no owner_decision link: MUST be refused.
+    wf_path = _write_workflow(tmp_path, "newkind")
+    faults = tr.check_workflows(root=tmp_path, base_ref="main")
+    assert any("plans/workflow/newkind.json" in f and "owner_decision" in f for f in faults)
+
+    # With an owner_decision link, the new workflow file passes.
+    data = json.loads(wf_path.read_text(encoding="utf-8"))
+    data["owner_decision"] = "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/14150"
+    wf_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    assert tr.check_workflows(root=tmp_path, base_ref="main") == []
+
+
+def test_known_bad_recording_hash_refused_in_teacher_read_everywhere(tmp_path: Path) -> None:
+    """Defect class: a known bad recording (dym.mp3 or kyiv.mp3) renamed into another lesson passes via typed receipt."""
+    from scripts.a1_course.check import BAD_RECORDING_HASHES
+
+    assert tr.BAD_RECORDING_HASHES == BAD_RECORDING_HASHES
+    bad_sha = next(iter(BAD_RECORDING_HASHES))
+    dist = _real_a1_lesson(tmp_path, number=5)
+    times = _full_a1_step_timestamps(hour=1)
+    _write_a1_receipt(
+        tmp_path,
+        number=5,
+        recorded_at=times["sound"],
+        sound={
+            "/audio/a1/lesson-05/renamed.mp3": {
+                "text": "дим",
+                "sha256": bad_sha,
+                "seconds": 0.68,
+                "wait": 0.04,
+                "loudness": -18.6,
+                "edge": -51.4,
+                "word": "дим",
+                "said": "дим",
+                "instead": "дім",
+                "by": -3.0,
+                "away": 0.1,
+                "vowels": [],
+                "stress": [],
+            }
+        },
+    )
+    tr.record_reading(
+        "a1/lesson-05",
+        model=VALID_MODEL,
+        tutor_sha256=VALID_TUTOR_SHA,
+        date_str=VALID_DATE,
+        could_count=0,
+        must=[],
+        recorded_at=times["teacher_read"],
+        step_timestamps=times,
+        root=tmp_path,
+        dist=dist,
+    )
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("known bad recording" in f and "renamed.mp3" in f for f in faults)
+
+
+def test_bio_hist_a1_page_txt_contains_every_visible_word_and_plan_and_start_flags(tmp_path: Path) -> None:
+    """Defect class: bio/hist page.txt drops dl/dt/dd, tables, summaries, word cards, or map labels, duplicates li>p, gives empty bio/hist plan, omits --ukrainian/--parts in start, or mentions pictures when none exist."""
+    repo = tmp_path / "repo"
+    dist = repo / "site/dist"
+    dist.mkdir(parents=True, exist_ok=True)
+    (dist / "index.html").write_text("<html><body>home</body></html>", encoding="utf-8")
+    tutor = tmp_path / "tutor.md"
+    tutor.write_text("Tutor text\n", encoding="utf-8")
+
+    # 1. History page with <dl>/<dt>/<dd>, <li><p>, and <svg aria-hidden="true"><text>.
+    hist_html = dist / "hist/sich-1775/index.html"
+    hist_html.parent.mkdir(parents=True, exist_ok=True)
+    hist_html.write_text(
+        """<!doctype html><html><body><main>
+          <h1>Зруйнування Січі</h1>
+          <svg aria-hidden="true"><text>ЗАПОРОЖЖЯ</text><text>Дніпро</text></svg>
+          <ul><li><p><strong>Казани для каші.</strong></p><p>Унікальна примітка.</p></li></ul>
+          <dl class="l-words"><dt>пере́пустка</dt><dd>документ, який дозволяє пройти.</dd></dl>
+        </main></body></html>""",
+        encoding="utf-8",
+    )
+    _write_hist(repo, "sich-1775", published=True, text="<p>Битва.</p>")
+    hist_scenes = repo / "plans/history-drafts/sich-1775/scenes.md"
+    hist_scenes.parent.mkdir(parents=True, exist_ok=True)
+    hist_scenes.write_text("# Plan for Sich 1775\nScene 1: Siege.\n", encoding="utf-8")
+
+    hist_out = tmp_path / "pkt-hist"
+    tr.prepare_reading("hist/sich-1775", out_dir=hist_out, tutor_path=tutor, root=repo, dist=dist, skip_screenshot=True)
+    hist_txt = (hist_out / "page.txt").read_text(encoding="utf-8")
+    for expected in ("Зруйнування Січі", "ЗАПОРОЖЖЯ", "Дніпро", "пере́пустка", "документ, який дозволяє пройти"):
+        assert expected in hist_txt
+    assert hist_txt.count("Казани для каші.") == 1
+    assert "Scene 1: Siege." in (hist_out / "plan.md").read_text(encoding="utf-8")
+    # Brief without pictures MUST NOT speak of pictures.
+    hist_brief = (hist_out / "brief.md").read_text(encoding="utf-8")
+    assert "picture" not in hist_brief.lower() and "phone view" not in hist_brief.lower()
+
+    # 2. Biography page with built dist/bio/<slug>.md + HTML map labels, table, summary, word cards.
+    bio_html = dist / "bio/petro/index.html"
+    bio_html.parent.mkdir(parents=True, exist_ok=True)
+    bio_html.write_text(
+        """<!doctype html><html><body><main>
+          <h1>Петро Калнишевський</h1>
+          <svg aria-hidden="true"><text>БІЛЕ МОРЕ</text></svg>
+          <details><summary>Роки</summary><table><tr><th>Рік</th><th>Подія</th></tr><tr><td>1754</td><td>Осавул</td></tr></table></details>
+        </main></body></html>""",
+        encoding="utf-8",
+    )
+    (dist / "bio/petro.md").write_text("# Петро Калнишевський\n\n## Словник\n- **кошови́й** — ватажок.\n\n## Роки\n- 1754 — Осавул.\n", encoding="utf-8")
+    _write_bio(repo, "petro", published=True)
+    bio_scenes = repo / "plans/bio-drafts/petro/scenes.md"
+    bio_scenes.parent.mkdir(parents=True, exist_ok=True)
+    bio_scenes.write_text("# Plan for Petro\nChapter 1: Escape.\n", encoding="utf-8")
+
+    bio_out = tmp_path / "pkt-bio"
+    tr.prepare_reading("bio/petro", out_dir=bio_out, tutor_path=tutor, root=repo, dist=dist, skip_screenshot=True)
+    bio_txt = (bio_out / "page.txt").read_text(encoding="utf-8")
+    for expected in ("Петро Калнишевський", "кошови́й", "ватажок", "Роки", "1754", "Осавул", "БІЛЕ МОРЕ"):
+        assert expected in bio_txt
+    assert "Chapter 1: Escape." in (bio_out / "plan.md").read_text(encoding="utf-8")
+
+    # 3. `start` passes `--ukrainian` and supports `--parts` to launch section briefs.
+    _write_a1_lesson(repo, dist, number=1, extra_main="<section><h2>1. Intro</h2><p>Привіт</p></section><section><h2>2. Next</h2><p>Тато</p></section>")
+    starter = tmp_path / "start-task.py"
+    starter.write_text("#!/usr/bin/env python3\n", encoding="utf-8")
+    launched: list[list[str]] = []
+
+    def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        launched.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0)
+
+    with patch.object(tr.subprocess, "run", side_effect=fake_run):
+        code, manifest = tr.start_reading(
+            "a1/lesson-01",
+            out_dir=tmp_path / "start-parts",
+            tutor_path=tutor,
+            starter_path=starter,
+            parts=True,
+            root=repo,
+            dist=dist,
+            skip_screenshot=True,
+        )
+    assert code == 0
+    assert manifest["mode"] == "parts"
+    assert len(launched) == len(manifest["parts"]) + 1
+    assert all("--ukrainian" in cmd for cmd in launched)
+
+
+def test_round5_p3_nested_index_not_entrance_and_resolve_oserror_typed(tmp_path: Path) -> None:
+    """Defect class (round-5 P3): nested */index skips lesson steps, or Path.resolve() OSError raises untyped traceback."""
+    assert tr._is_entrance_page("a1/index") is True
+    assert tr._is_entrance_page("a1/unit-1/index") is False
+
+    with patch.object(Path, "resolve", side_effect=OSError("ELOOP: symlink loop")):
+        rel, err = tr._resolve_step_proof_path("plans/a1-course/lessons/{slug}/plan.md", "a1/lesson-01", tmp_path)
+    assert rel is None and err is not None and "cannot resolve" in err
+
+
+def test_every_visible_word_of_built_pages_in_page_txt_for_each_kind(tmp_path: Path) -> None:
+    """Defect class: teacher reading packet page.txt silently drops visible words from a built a1, bio, or hist page."""
+    import re
+    import unicodedata
+
+    from bs4 import BeautifulSoup
+
+    word_re = re.compile(r"[A-Za-zА-Яа-яЄєІіЇїҐґ\u0301]{2,}")
+
+    def norm_words(text: str) -> set[str]:
+        nfc = unicodedata.normalize("NFC", text).replace("\u0301", "").lower()
+        return set(word_re.findall(nfc))
+
+    def assert_page_covers_all_visible_words(page: str, dist_dir: Path) -> None:
+        hp = tr.built_html_path(page, dist_dir)
+        assert hp.is_file(), f"missing built page {hp}"
+        page_txt = tr._render_readable_page_txt(hp, page=page, dist=dist_dir)
+        soup = BeautifulSoup(hp.read_text(encoding="utf-8"), "lxml")
+        main = soup.find("main")
+        assert main is not None
+        for sel in main.select(
+            f"script, style, template, {tr.SHARED_FRAME_SELECTORS}, dialog, .bookmark, .only-js, nav"
+        ):
+            sel.decompose()
+        svg_txt = " ".join(tr._extract_svg_map_labels(main))
+        for sel in main.select("[aria-hidden=true]"):
+            sel.decompose()
+        for btn in main.select("astro-island button"):
+            btn.decompose()
+        visible_html = main.get_text(" ") + " " + svg_txt
+        missing = sorted(norm_words(visible_html) - norm_words(page_txt))
+        assert missing == [], f"{page}: visible words dropped from page.txt: {missing}"
+
+    # Unconditional fixture coverage for all three kinds (a1, bio, hist).
+    fx_dist = tmp_path / "site/dist"
+    fx_dist.mkdir(parents=True, exist_ok=True)
+    _write_a1_lesson(
+        tmp_path,
+        fx_dist,
+        number=1,
+        extra_main=(
+            "<section><h2>Practice</h2><p>Read aloud.</p>"
+            "<astro-island opts='{\"name\":\"Quiz\"}' props='{\"questions\":[1,[[0,{\"question\":[0,\"Say hello\"],\"options\":[1,[[0,{\"text\":[0,\"Привіт\"],\"correct\":[0,true]}]]]}]]]}'>"
+            "<div class=\"_activityHeader_x\">Quiz Check</div><div class=\"_instruction_x\"><strong>Answer from memory.</strong></div>"
+            "</astro-island></section>"
+        ),
+    )
+    bio_hp = fx_dist / "bio/sample/index.html"
+    bio_hp.parent.mkdir(parents=True, exist_ok=True)
+    bio_hp.write_text(
+        "<main><h1>Герой</h1><svg aria-hidden=\"true\"><text>ПОЛТАВА</text></svg>"
+        "<div class=\"mapcaption\"><small>Межі умовні</small></div>"
+        "<details><summary>Основні джерела</summary><table><tr><td>1709</td><td>Подія</td></tr></table></details></main>",
+        encoding="utf-8",
+    )
+    (fx_dist / "bio/sample.md").write_text("# Герой\n\n## Роки\n- 1709 — Подія.\n", encoding="utf-8")
+    hist_hp = fx_dist / "hist/sample/index.html"
+    hist_hp.parent.mkdir(parents=True, exist_ok=True)
+    hist_hp.write_text(
+        "<main><h1>Січ</h1><div class=\"start\"><span>18 хв читання</span></div>"
+        "<svg aria-hidden=\"true\"><text>ЗАПОРОЖЖЯ</text></svg>"
+        "<dl><dt>кошови́й</dt><dd>ватажок</dd></dl></main>",
+        encoding="utf-8",
+    )
+    for fx_page in ("a1/lesson-01", "bio/sample", "hist/sample"):
+        assert_page_covers_all_visible_words(fx_page, fx_dist)
+
+    # Also verify real built pages whenever site/dist is present (Frontend CI and local builds).
+    real_dist = tr.ROOT / "site/dist"
+    if (real_dist / "index.html").is_file():
+        for real_page in ("a1/lesson-01", "bio/petro-kalnyshevskyi", "hist/sich-1775"):
+            assert_page_covers_all_visible_words(real_page, real_dist)

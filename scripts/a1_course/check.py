@@ -31,6 +31,13 @@ REDIRECT_META = re.compile(r'http-equiv\s*=\s*["\']?refresh', re.IGNORECASE)
 RECEIPT = "lesson-{:02d}/receipt.json"
 AUDIO = "audio/a1/lesson-{:02d}"
 
+# Recordings proven wrong by ear and by sound check: refused by SHA-256 hash everywhere,
+# regardless of filename or lesson number, except on an unchanged lesson still in WAITING.
+BAD_RECORDING_HASHES: dict[str, str] = {
+    "f70a1a6ccb7eddb1f609efd220ab2b24ac9374d904e4a66563d2a57dd8cf8156": "known bad recording (dym.mp3: the и of “дим” sounds like і)",
+    "ecefb9910ff618abdab225b3ad66b3f2d9d182ed00946717aaa0f66202a8ff2e": "known bad recording (kyiv.mp3: says “кию”, not “Київ”)",
+}
+
 # Lessons that were public before anyone listened to which sounds their recordings say: ticket, ``fingerprint`` and the
 # recordings known to be wrong. Their sounds are printed and do not count as passed, but they fail nothing while the
 # lesson stays exactly as it is; a changed lesson gets the whole check, and its entry can go. This list only gets
@@ -84,6 +91,35 @@ def _said_faults(number: int, faults: list[Fault], now: str) -> list[Fault]:
     return []
 
 
+def _bad_recording_faults(
+    number: int, dist: Path, sound: dict[str, object], now: str
+) -> list[Fault]:
+    """Refuse any recording whose SHA-256 matches BAD_RECORDING_HASHES (on disk or in receipt)."""
+    _, then, _ = WAITING.get(number, ("", "", {}))
+    if now == then:
+        return []
+    faults: list[Fault] = []
+    seen: set[str] = set()
+    audio_dir = dist / AUDIO.format(number)
+    if audio_dir.is_dir():
+        for audio_file in sorted(audio_dir.rglob("*")):
+            if not audio_file.is_file():
+                continue
+            digest_hex = hashlib.sha256(audio_file.read_bytes()).hexdigest()
+            reason = BAD_RECORDING_HASHES.get(digest_hex)
+            if reason is not None:
+                place = "/" + audio_file.relative_to(dist).as_posix()
+                seen.add(place)
+                faults.append(Fault(number, place, reason))
+    for addr, fact in sorted(sound.items()):
+        if addr in seen or not isinstance(fact, dict):
+            continue
+        raw_sha = fact.get("sha256")
+        if isinstance(raw_sha, str) and raw_sha.lower() in BAD_RECORDING_HASHES:
+            faults.append(Fault(number, addr, BAD_RECORDING_HASHES[raw_sha.lower()]))
+    return faults
+
+
 def check_lesson(
     number: int,
     pages: list[Path],
@@ -124,15 +160,15 @@ def check_lesson(
             to_hear += [
                 (receipt["sound"][place].get("word", ""), dist / place[1:], reason) for place, reason in unclear
             ]
+    lesson_fp = fingerprint(number, dist, data, receipts)
     return [
         *course_faults(page, row, table, course.LETTERS),
         *text_faults(page, row["unit"]),
         *exercise_faults(page, row["unit"], page.meanings),
         *ukrainian_faults(page, receipt.get("ukrainian"), row, table),
         *sound_faults(page, dist, receipt.get("sound", {}), about, table),
-        *_said_faults(
-            number, said_faults(page, receipt.get("sound", {}), about), fingerprint(number, dist, data, receipts)
-        ),
+        *_bad_recording_faults(number, dist, receipt.get("sound", {}), lesson_fp),
+        *_said_faults(number, said_faults(page, receipt.get("sound", {}), about), lesson_fp),
         *link_faults(page, dist, receipt.get("links", {})),
     ]
 
