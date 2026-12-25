@@ -90,6 +90,9 @@ When in doubt: V7 doc overrides → V6 doc fills in → V5 doc fills in.
 
 ### Operational
 
+- `docs/onboarding/writer.md` — first page for a writer (sources, rules, runbooks, whom to ask)
+- `docs/runbooks/new-page.md` — build and publish a new A1 lesson, biography, or history lesson
+- `docs/runbooks/repair-page.md` — repair a reported fault on a public Ukrainian page
 - `docs/SCRIPTS.md` — commands and scripts
 - `docs/MONITOR-API.md` — Monitor API endpoints
 - `docs/agent-runtime-guide.md` — agent CLI invocation adapter layer
@@ -112,7 +115,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 
 <!-- BEGIN GENERATED: catalogue families. Edit docs/knowledge/catalogue.yaml, then run python -m scripts.docs.catalogue readme -->
 
-117 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
+118 document families and 33 local data stores, generated from `docs/knowledge/catalogue.yaml`. Status words: current = `active`, historical = `archive`.
 
 ### Document families
 
@@ -138,6 +141,7 @@ A full spec-gap audit + reorganization plan exists at `audit/2026-05-18-docs-gap
 | `strategy` | doc_family | current | `docs/strategy/*` | Strategic direction for the Ukrainian open-model data infrastructure. |
 | `gemma-finetuning-guides` | doc_family | historical | `docs/guides/**` | July 2026 Gemma fine-tuning, Hugging Face plan and trial budget guides tied to the retired fine-tuning plan. |
 | `best-practices` | doc_family | current | `docs/best-practices/**` | Engineering and content standards that CLAUDE.md and the rules point to - code, git, review, prompts, activities, audit, fleet doctrine, module quality, V7 and ULP presentation. |
+| `onboarding` | doc_family | current | `docs/onboarding/**` | Short role-specific onboarding pages delivered at task start so an unfamiliar agent can begin safely without searching the repository. |
 | `runbooks` | doc_family | current | `docs/runbooks/*`, `docs/ci/data-tier-selection.md` | Operating procedures for driver seats, harnesses, review isolation, sessions, handoffs, CI, storage, backup, worktree cleanup, module gates and builds. |
 | `runbooks-atlas` | doc_family | current | `docs/runbooks/atlas-*.md`, `docs/runbooks/word-atlas-*.md`, `docs/runbooks/teacher-curated-*.md`, `docs/runbooks/stem-textbook-*.md` | Word Atlas runbooks - entry model, source census and scope, static API, 20k runner durability, re-enrich campaign, teacher seed rebuild and textbook ingest. |
 | `runbooks-data-foundry` | doc_family | current | `docs/runbooks/ukrainian-data-foundry-*.md` | Ukrainian Data Foundry build, admission, treatment, correction and model-view recipes. |
