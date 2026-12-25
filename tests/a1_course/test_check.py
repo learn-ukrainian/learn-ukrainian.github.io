@@ -520,3 +520,39 @@ def test_find_lessons_reads_public_a1_lesson_and_skips_preview_redirect(tmp_path
         '<!doctype html><meta http-equiv="refresh" content="0;url=/a1/lesson-01/">', encoding="utf-8"
     )
     assert check.find_lessons(dist, data) == {1: [public_page]}
+
+
+def test_known_bad_recording_hash_refused_in_other_lessons(tmp_path: Path) -> None:
+    """Defect class: a recording known to be wrong (dym.mp3 or kyiv.mp3) is copied under another name into lesson 4."""
+    bad_sha = next(iter(check.BAD_RECORDING_HASHES))
+    folder = tmp_path / "lesson-04"
+    folder.mkdir()
+    page = tmp_path / "dist/a1/lesson-04/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(lesson({}), encoding="utf-8")
+    audio = tmp_path / "dist/audio/a1/lesson-04/renamed.mp3"
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b"fake-audio")
+    receipt = folder / "receipt.json"
+    sound = {
+        "/audio/a1/lesson-04/renamed.mp3": {
+            "text": "кіт",
+            "sha256": bad_sha,
+            "seconds": 0.6,
+            "wait": 0.05,
+            "loudness": -18.0,
+            "edge": -50.0,
+            "word": "кіт",
+            "said": "кіт",
+            "instead": "",
+            "by": -3.0,
+            "away": 0.1,
+            "vowels": [],
+            "stress": [],
+        }
+    }
+    receipt.write_text(json.dumps({"ukrainian": facts(page), "sound": sound}), encoding="utf-8")
+    row4 = {**ROW, "lesson": 4}
+    course_data = SimpleNamespace(table={"lessons.tsv": [row4], "words.tsv": TABLE}.__getitem__, LETTERS=[])
+    faults = check.check_lesson(4, [page], course_data, tmp_path / "dist", tmp_path, tmp_path)
+    assert any("known bad recording" in f.reason for f in faults), faults
