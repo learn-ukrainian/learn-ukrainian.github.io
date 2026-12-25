@@ -54,3 +54,12 @@
 | “Perfect! You found all the correct letters.” (exercise 2) | “You found all the correct letters.” | The tone. The line belongs to the shared component. |
 | “Repeat!” under the video (exercise 6) | – | It looked like a button. The instruction above says the same. |
 | “an underground train” (exercise 1, the sign МЕТРО) | “an underground railway” | The word names the railway, and the explanation says so. |
+
+## After the owner heard дім as дим
+
+| Before | After | Why |
+| --- | --- | --- |
+| “A change of vowel” | “Different vowels” | Vowel change is a topic of its own in Ukrainian grammar. Here nothing changes. |
+| дім and дим, “house” and “smoke”, in the text, the cards, exercises 9 and 19 and the word list | кіт and кит, “cat” and “whale”, in the same places, both read by Anna Ohoiko | The vowels of the old pair sound nearly the same. |
+| “In the words for “house” and “smoke”, only the middle letter changes, from **і** to **и**.” | “**і** and **и** are two different vowels. The word for “cat” has **і**, and the word for “whale” has **и**. The other letters are the same.” | It says what is meant, and it now comes before juice, cheese and soup. |
+| кіт read by Halia Raptova | кіт read by Anna Ohoiko, everywhere on the page | One word has one recording, and the pair has one speaker. |
