@@ -5,6 +5,7 @@ lifecycle: active
 owner: docs-knowledge
 last_verified: 2026-12-25
 review_in_days: 60
+blind_trial_verified: 2026-12-25
 verified_against:
   - docs/best-practices/story-sources.md
   - docs/runbooks/new-page.md
@@ -25,8 +26,8 @@ Learn Ukrainian publishes a free, non-commercial Ukrainian curriculum and readin
 - **Never use a Russian-language source.** A book, article, site, or recording counts as Russian when its title, notes, or commentary are in Russian, even when it holds a Ukrainian text. Retell Russian-only documents through a Ukrainian study; never quote them in Russian.
 - **Soviet-era Ukrainian editions:** use recorded primary text only; never use Soviet commentary.
 - **Dictionaries (`sources` MCP):** VESUM (`verify_word`, `verify_lemma`) and ULIF (`query_ulif_records`, `verify_stress`) prevail for forms and stress; use СУМ-20 (`query_sum20`) only for gaps, then ВТС (`search_slovnyk_me`) cited by name. **Never use СУМ-11.** Check Russianism suspicions in Antonenko-Davydovych (`search_style_guide` and `search_text` with `source_file='antonenko-davydovych-yak-my-hovorymo'`), `query_r2u`, and `search_ua_gec_errors`.
-- **Biographies and history:** scholarly encyclopedias (ЕІУ, ЕСУ), letters, chronicles, and Ukrainian scholarship first; Wikipedia only with a recorded reason. Save cited web pages and SHA-256 hashes. **A life without enough reliable material stays out** — stop and report the gap.
-- **A1 sound:** **Anna Ohoiko's** free recordings first (`ukrainianlessons.com`, credited by name), then **Wikimedia Commons** (credited with file and free-licence links), then **our own voice** (Eneida recipe). Never use unconsented voices.
+- **Biographies and history:** scholarly encyclopedias (ЕІУ, ЕСУ), letters, chronicles, and Ukrainian scholarship first; Wikipedia only with a recorded reason. Save cited web pages and SHA-256 hashes beside `sources.md` in `plans/<bio|history>-drafts/<slug>-sources/`. **A life without enough reliable primary or Ukrainian material to tell a grounded story without guessing stays out** — stop and report the gap.
+- **A1 sound:** **Anna Ohoiko's** free recordings first (`ukrainianlessons.com`, credited by name), then **Wikimedia Commons** (credited with file and free-licence links), then **our own computer voice** (see [Computer Voice](../runbooks/computer-voice.md)). Never use unconsented voices.
 
 ## What a writer never does
 
