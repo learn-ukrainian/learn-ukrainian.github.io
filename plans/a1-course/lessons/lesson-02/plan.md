@@ -2,7 +2,7 @@
 
 The title is the one in `plans/a1-course/lessons.tsv`. “Six letters, hard and soft” stands under it.
 
-Text: [`lesson.md`](lesson.md), complete. The page is a second job. It uses the template of lesson 1 (PR #14527).
+Text: [`lesson.md`](lesson.md), complete. The page is built from `site/src/data/a1/lessons/lesson-02/` with the template of lesson 1.
 Afterwards the learner reads six more letters, says what something is and isn’t, asks “Is this…?”, answers yes or no, and can take a glass of juice politely.
 
 ## Situation
@@ -50,7 +50,7 @@ The evening comes back whole in “The whole evening”, 22 words without a new 
 Sixteen exercises, ten types, 86 items. All types are the site’s own.
 “Fill in” stays with single words. A gap in a sentence would need a recording of that sentence, and there is none.
 
-The English of “The whole evening” stands behind a tap on the page, so that the learner tries the Ukrainian first. Exercise 10 asks about it.
+The English of “The whole evening” stands open after exercise 10, so that the learner tries the Ukrainian first and nothing on the page is folded.
 
 ## Words
 
@@ -78,9 +78,10 @@ Addresses of Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn
 | Ніна, Олена, Оксана | Shtooka | Commons: `Uk-Ніна.ogg`, `Uk-Олена.ogg`, `Uk-Оксана.ogg` |
 | Exercise 11 | PodorozhiUA | <https://podorozhiua.com/wp-content/uploads/2018/08/1.3-4-audio.mp3>, 17 seconds |
 
-- A speech recogniser wrote down 24 files, and each was the expected word. кіно, ціна and Ніна were not among them, because Commons limited the downloads; nor were the names Олена and Оксана, which lesson 1 already uses. **No person has listened yet.**
+- The recordings that lesson 1 does not have lie in `site/public/audio/a1/lesson-02/`. `scripts/a1_course/sound.py` found all of them whole and credited; [`receipt.json`](receipt.json) has the result for each file.
+- A speech recogniser wrote down something else for five of them: кіно (“Кіну”), не (“Нее”), це (“С”), ціна (“Цінна”) and the Будь ласка! of “you’re welcome” (“Подласка”). Listen to these first. **No person has listened yet.**
 - No free recording of the sentences was found. On the page every word of a sentence is its own button. So the learner reads that a question lives in the voice, but cannot hear «Це Оксана.» beside «Це Оксана?». A recording by a person would help most here.
-- The PodorozhiUA licence (CC BY-NC-ND 4.0) allows the whole file with credit, no cuts. `scripts/a1_course/sound.py` accepts only Anna Ohoiko and Commons, so the page job must add this source or leave exercise 11 out. Nothing else depends on it.
+- The PodorozhiUA licence (CC BY-NC-ND 4.0) allows the whole file with credit and no changes. The page has the original file, byte for byte. `sound.py` accepts the site as a source and does not judge its loudness or its first pause, because neither may be corrected. It is about 10 dB quieter than the other recordings.
 
 ## Drawings
 
@@ -88,20 +89,22 @@ Addresses of Anna Ohoiko’s files continue `https://e786f826.delivery.rocketcdn
 | --- | --- | --- |
 | Cover | `painted-chest`, a cat on a painted chest | [Painted chest, 1909, KN-15872](https://honchar.org.ua/collections/detail/2964), used in the Chernivtsi region |
 | 4 Yes, no and not | `windmill`, the picture on Olena’s wall | [Decorated egg “Windmills”, 1960s, NDF-2714](https://honchar.org.ua/collections/detail/1083), Novyi Dorohyn |
-| Exercise 8 | a cat, a glass of juice, a poppy, a village | the glass exists in lesson 1; the other three are to be drawn |
+| Exercise 8 | a cat, a glass of juice, a poppy, a village | the glass from lesson 1; the other three are new, in `pictures.ts` |
 
 Both prints are in the art register, which suggests them for units 5 and 8. They fit here because the text speaks about what they show.
-The text names a windmill, a village and red flowers. Only the day version of `windmill` has poppies in its description, so it should stay on the page at night too.
+The text names a windmill, a village and red flowers. Only the day version of `windmill` has poppies in its description, so it stays on the page at night too.
 
 ## Handwriting
 
 Part 6 has the shape of the handwriting part of lesson 1: capital, small letter, the join with the next letter, a usual slip, then three joined words, and the practice directly after them. The order is І, Л, Ц, Н, С, Е, from the simplest stroke to the hardest.
-On the page the block is `HandwritingGuide`. The words of `lesson.md` go into `letterGuides.ts`; arrows and the drawing of each slip are still to be made.
+On the page the block is `HandwritingGuide`. The words of `lesson.md`, the arrows and the drawing of each slip are in `letterGuides.ts`.
 
 Source of the forms: І. А. Гусельнікова, «Мій перший зошит. Прописи. 1 клас. До „Букваря“ К. І. Пономарьової», Ранок, 2019. Part 1, pages 27–28 (І), 29–30 (Е), 31–32 (Л), 35–36 (С), 37–38 (Н); part 2, pages 34 and 36 (Ц). Joins: the words on the same pages and the table in part 2, page 63.
 The copybook shows forms, arrows and joins. **The usual slips are deduced from the forms, not taken from it**, and a teacher should look at them.
 
-For the page job: compare the six letters in `letterStrokes.ts` with this source. When this text was written, capital Н had no loop there, and small н was one stroke with a curved bar.
+The six letters in `letterStrokes.ts` were compared with part 1 of this source and follow it now: І, Л, Н, С, Е, capital and small. Capital Н has its loop, and small н has three strokes with a level bar.
+Part 2 was not at hand for the drawing. Ц and ц follow the text and the same author’s «Зошит-шаблон»; capital Ц should be compared with part 2, page 36.
+Lesson 1 shows the same letters on its alphabet cards, so they changed there too.
 
 ## Language checks
 
@@ -109,10 +112,11 @@ For the page job: compare the six letters in `letterStrokes.ts` with this source
 - Stress: ULIF. For Дякую it also knows a second verb with another stress; here it is дя́кувати.
 - Hard and soft Н, Л, С, Ц: Большакова, grade 2, 2019, page 42; Заболотний, grade 5, 2023, page 75.
 - “Here you are” for Будь ласка: Anna Ohoiko’s «Ось, будь ласка», “Here you go”. ULIF has the phrase without a meaning. “You’re welcome”: Ukrainian Lessons Podcast, lesson 54.
-- The text and course rules of `scripts/a1_course` find nothing. Its rules for exercises, sound and links read a built page, so they have not run.
+- The text and course rules of `scripts/a1_course` find nothing. Its rules for exercises, sound and links find nothing on the built page either.
 
 ## Open
 
 - A person listens to every recording.
 - A teacher looks at the handwriting part.
-- Exercise 11: extend the sound rule or leave it out.
+- A recording of «Це Оксана?» beside «Це Оксана.» would let the learner hear the question.
+- Capital Ц: compare the drawing with part 2 of the copybook.

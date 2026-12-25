@@ -429,7 +429,7 @@ describe('A1 lesson page: one template for every lesson', () => {
     expect(kinds).toHaveLength(14);
     for (const kind of kinds) expect(source('trail-post/lesson/LessonExercise.astro')).toContain(`task.kind === '${kind}' && <`);
     const fields = [...types.slice(types.indexOf('export type LessonBlock'), types.indexOf('export interface LessonPart')).matchAll(/^ {2}\| \{ (\w+)/gm)].map((match) => match[1]);
-    expect(fields).toHaveLength(13);
+    expect(fields).toHaveLength(14);
     for (const field of fields) expect(source('trail-post/lesson/LessonBlock.astro')).toContain(`{'${field}' in block && <`);
   });
 

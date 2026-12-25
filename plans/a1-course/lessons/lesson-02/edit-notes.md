@@ -56,3 +56,18 @@ Still open, and in the plan: a recorded question, a person who listens to the re
 
 The third look approved the text. Its two small notes are settled here: in exercise 16 the three phrases learned by ear have their sound button, as in exercise 12, and exercise 15 lists its answers without the stress mark, as the learner types them.
 The plan follows lesson 1 as it is now (PR #14527), which leaves там and мак to this lesson.
+
+## The page
+
+The page has every sentence, question, answer and reason of [`lesson.md`](lesson.md). A script compared the two line by line. These things look different on the page:
+
+| In the text | On the page | Why |
+| --- | --- | --- |
+| The English of “The whole evening” stands behind a tap. | It stands open under “The story in English”, after exercise 10. | Nothing on a lesson page is folded. The learner still meets the Ukrainian first. |
+| One ▶ after a sentence | Every word is its own button, with its comma, point or question mark inside. | There is no recording of the sentences. A mark outside the button could slip to the next line. |
+| “Before о”, “A usual slip” | “Joining”, “A usual mistake” | The headings of the handwriting block in lesson 1. |
+| The choices stand in a table. | Each question has a short line above it, such as “Which word do you hear?” | The quiz needs a question to show and to read aloud. |
+| The words of part 7 | The same words, in the order of the lesson's word list block | The block sorts them under “use” and “recognise”. |
+| A windmill | Its day print stays at night. | The text speaks of red flowers, and only the day print has them. |
+
+In exercise 11 the metro and the bank are only heard. Р and б are not taught yet, so the page does not print their Ukrainian names.
