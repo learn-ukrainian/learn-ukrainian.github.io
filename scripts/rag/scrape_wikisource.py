@@ -62,6 +62,8 @@ except ModuleNotFoundError:  # run by path: put the repository root on sys.path
     import scripts  # noqa: F401  (binds the product roots for the installed release)
 from lu_machinery.lib.readonly_sqlite import refuse_writable_corpus_database
 
+from scripts.lib.request_identity import ACCESS_REFUSED_STATUS_CODES, AccessRefusedError, build_user_agent
+
 API = "https://uk.wikisource.org/w/api.php"
 WIKI_BASE_URL = "https://uk.wikisource.org/wiki"
 DEFAULT_FOLK_CATEGORY = "Категорія:Думи"
@@ -97,12 +99,11 @@ _MAX_429_RETRIES = 4              # total attempts per call before giving up
 
 _last_call_ts: float = 0.0        # module-level; tracks the last API hit
 
+USER_AGENT = build_user_agent("LearnUkrainianBot", "1.0", "educational project")
+
 SESSION = requests.Session()
 SESSION.headers.update({
-    "User-Agent": (
-        "LearnUkrainianBot/1.0 "
-        "(https://learn-ukrainian.github.io; educational project)"
-    ),
+    "User-Agent": USER_AGENT,
 })
 
 
@@ -141,6 +142,8 @@ def api_get(params: dict) -> dict:
         _pace_api_call()
         try:
             r = SESSION.get(API, params=params, timeout=30)
+            if r.status_code in ACCESS_REFUSED_STATUS_CODES:
+                raise AccessRefusedError(API, r.status_code)
             if r.status_code == 429:
                 wait = min(_BACKOFF_BASE_S * (2 ** attempt), _BACKOFF_MAX_S)
                 print(f"    ⏳ rate-limited (429), sleeping {wait:.0f}s "
@@ -171,6 +174,8 @@ def fetch_json(url: str, retries: int = 3) -> dict:
         _pace_api_call()
         try:
             response = SESSION.get(url, timeout=30)
+            if response.status_code in ACCESS_REFUSED_STATUS_CODES:
+                raise AccessRefusedError(url, response.status_code)
             if response.status_code == 429:
                 wait = min(_BACKOFF_BASE_S * (2 ** (attempt - 1)), _BACKOFF_MAX_S)
                 print(f"    rate-limited (429), sleeping {wait:.0f}s before retry {attempt}/{retries}")

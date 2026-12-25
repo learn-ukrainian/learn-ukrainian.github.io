@@ -26,6 +26,8 @@ if TYPE_CHECKING:
 
 try:
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection
+
+    from scripts.lib.request_identity import build_user_agent
 except ModuleNotFoundError as exc:
     # Script execution puts the script directory on sys.path, so the
     # top-level package is absent (exc.name == "scripts"). Any other
@@ -38,6 +40,8 @@ except ModuleNotFoundError as exc:
         sys.path.insert(0, str(_scripts_dir))
     from lu_machinery.lib.readonly_sqlite import SQLiteConnection  # type: ignore[no-redef]
 
+    from lib.request_identity import build_user_agent  # type: ignore[no-redef]
+
 SUM20_SOURCE_ID = "sum20_official"
 SUM20_OFFICIAL_BASE_URL = "https://sum20ua.com"
 # Recorded crawl-delay in docs/sources/permissions-register.yaml, sum20_robots.
@@ -47,9 +51,11 @@ SUM20_ATTRIBUTION_LABEL = (
 )
 PARSER_VERSION = "sum20_official_v4"
 QUARANTINE_COLUMN = "quarantine_reason"
-DEFAULT_USER_AGENT = (
-    "learn-ukrainian-sum20-ingest/1.0 (noncommercial educational corpus; issue 5228; "
-    "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues)"
+DEFAULT_USER_AGENT = build_user_agent(
+    "learn-ukrainian-sum20-ingest",
+    "1.0",
+    "noncommercial educational corpus",
+    "issue 5228",
 )
 
 _ARTICLE_RE = re.compile(r"<article\b[^>]*>.*?</article\s*>", re.IGNORECASE | re.DOTALL)

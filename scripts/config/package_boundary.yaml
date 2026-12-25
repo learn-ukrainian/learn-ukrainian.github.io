@@ -72,6 +72,9 @@ packages:
   lexicon:
     reason: operator classification
     role: product
+  lib:
+    reason: Shared project HTTP request identity helper (#8999).
+    role: shared
   linguistics:
     reason: operator classification
     role: product

@@ -37,6 +37,10 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-slovko-validator")
+
 ZENODO_RECORD_ID = "25255780"
 ZENODO_DOI = f"10.5281/zenodo.{ZENODO_RECORD_ID}"
 ARCHIVE_FILENAME = "slovko-wordnet-2026-12-15-18575.zip"
@@ -301,7 +305,7 @@ def download_archive(
         return dest
 
     part = data_dir / f".{filename}.part"
-    req = urllib.request.Request(url, headers={"User-Agent": "learn-ukrainian-slovko-validator/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=180) as resp, part.open("wb") as out:
             while True:

@@ -17,6 +17,9 @@ from urllib.request import Request, urlopen
 from bs4 import BeautifulSoup
 
 from scripts.a1_course.page import Fault, Page
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-a1-links")
 
 WORD_PAGE = re.compile(r"/lexicon/[^/]+/?")  # made on demand by site/src/pages/404.astro, not by the build
 VIDEO = re.compile(r"(?:youtu\.be/|[?&]v=|/embed/)([\w-]{11})")
@@ -52,7 +55,7 @@ def _open(address: str) -> dict[str, Any]:
     asked = f"https://www.youtube.com/oembed?format=json&url={quote(address, safe='')}" if video else address
     asked = quote(asked, safe=":/?&=%#+,;@()!*'~$")
     try:
-        with urlopen(Request(asked, headers={"User-Agent": "Mozilla/5.0 (link check)"}), timeout=20) as answer:
+        with urlopen(Request(asked, headers={"User-Agent": USER_AGENT}), timeout=20) as answer:
             return {"status": answer.status, **({"title": json.load(answer)["title"]} if video else {})}
     except HTTPError as error:
         return {"status": error.code}

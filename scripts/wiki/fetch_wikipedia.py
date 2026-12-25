@@ -36,6 +36,10 @@ from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.lib.readonly_sqlite import open_readonly, refuse_writable_corpus_database
 from lu_machinery.storage.topology import StoreBinding, StoreRefusal, resolve_store
 
+from scripts.lib.request_identity import build_user_agent
+
+USER_AGENT = build_user_agent("learn-ukrainian-bot")
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "sources.db"
 CURRICULUM_DIR = PROJECT_ROOT / "curriculum" / "l2-uk-en"
@@ -160,7 +164,7 @@ def _api_get(url: str) -> dict | None:
     only if every 429 retry is exhausted — callers catch and skip.
     """
     req = urllib.request.Request(
-        url, headers={"User-Agent": "learn-ukrainian-bot/1.0 (https://learn-ukrainian.github.io)"},
+        url, headers={"User-Agent": USER_AGENT},
     )
     for attempt in range(_MAX_429_RETRIES):
         _pace_api_call()
