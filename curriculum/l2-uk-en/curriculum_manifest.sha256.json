@@ -978,7 +978,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-past/activities.yaml",
-      "sha256": "4fcda36fd247fde809201628b8bff0c1744552a2adc67d9c2566f77200b7b729"
+      "sha256": "79e7b5def27d6427d04eecfb310658293c0a261b7b6ca4c030a0d72493198409"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-in-past/module.md",
@@ -1010,7 +1010,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-mastery/activities.yaml",
-      "sha256": "1112ab0102c4999a8362be34502124ceddfac844ef0a42e9976acf2aebc9c4f6"
+      "sha256": "b156f44708856cd23a3dcb2f325018ecb33b40ec1c3215303aa678848a565d1d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/aspect-mastery/module.md",
@@ -1138,7 +1138,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/activities.yaml",
-      "sha256": "8293c7ee4ad9e2e34c538fce79c2ff06a60f1f798483991083129afadd66170b"
+      "sha256": "d41fd0c7eadefaa47d5f15eafdf6918526c04e485f7ecf047158b25a67877b4d"
     },
     {
       "path": "curriculum/l2-uk-en/a2/checkpoint-verbs/module.md",
@@ -1906,7 +1906,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/activities.yaml",
-      "sha256": "10aeb68622da10b052217a3e58143c571d0e8e25b12beb972bb3038c0d266dd2"
+      "sha256": "13bae6c717dc360c09821cb70220ac12a4a4c915cfc87f95666f25c226e93cef"
     },
     {
       "path": "curriculum/l2-uk-en/a2/telling-stories-and-travel/module.md",
@@ -13322,7 +13322,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-past.mdx",
-      "sha256": "bdf35ab4959972c910104e16db18e6c9799543b735a2fb20c0c86519ced72ded"
+      "sha256": "2d39665a87deba8a431636ac5d5efbf8c04a8d733946b328394d605b3eb897cb"
     },
     {
       "path": "site/src/content/docs/a2/aspect-in-vocabulary.mdx",
@@ -13330,7 +13330,7 @@
     },
     {
       "path": "site/src/content/docs/a2/aspect-mastery.mdx",
-      "sha256": "b9710c246bc210052259a520d7f3efef92f8374c777a611f4a5d4e798a25cb5d"
+      "sha256": "56a3cb2aa71e6b7e68f799ca4f97f11ba8b411750e9ee3aa92a45641b1f1e35c"
     },
     {
       "path": "site/src/content/docs/a2/because-and-although.mdx",
@@ -13362,7 +13362,7 @@
     },
     {
       "path": "site/src/content/docs/a2/checkpoint-verbs.mdx",
-      "sha256": "189384782eacdb37096fcf07dd23f7c09ac40a94032fe88aedee65d06b5588cf"
+      "sha256": "cfeb4568f6ea8d128cc00d16eb2a0172933318c79283ff1a1413e6f9ffb3e8a6"
     },
     {
       "path": "site/src/content/docs/a2/comparison.mdx",
@@ -13558,7 +13558,7 @@
     },
     {
       "path": "site/src/content/docs/a2/telling-stories-and-travel.mdx",
-      "sha256": "a558d3837c88be7593d8dc5bb2b5f20f7e4ce7d5d44b9362bf5bb05543ba7d22"
+      "sha256": "dce374e7895cac23f363a1129f0529c8bff7a0770d41cc2d98dbcf1a342af8ae"
     },
     {
       "path": "site/src/content/docs/a2/vocative-expanded.mdx",
