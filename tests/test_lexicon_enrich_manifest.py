@@ -8127,22 +8127,44 @@ def test_stage_a_bilingual_list_must_match_one_stressed_record(stage_a_store):
 
 
 def test_stage_a_withholds_unlemmatized_literary_attestation_and_goroh_translation(stage_a_store):
-    """Defect class: wrong_reading_literary_attestation and mixed-language Goroh translation."""
+    """Defect class: wrong_reading_literary_attestation, mixed-language/unverified translations, and mirror synonym splits."""
     reading, card, _ = enrich_manifest_module.stage_a_reading(stage_a_store, "амперметр", "noun", None)
-    source = {
-        "lemma": "амперметр",
-        "pos": "noun",
-        "enrichment": {
-            "translation": {"en": ["cattle", "rinder"], "source": "Горох (переклад)"},
-            "literary_attestation": {
-                "source": "literary_fts",
-                "chunk_id": "653fcba4_c0000",
-                "text": "амперметр у чужому значенні",
+    for bad_source in ("Горох (переклад)", "kaikki/Wiktionary (CC BY-SA 3.0)"):
+        source = {
+            "lemma": "амперметр",
+            "pos": "noun",
+            "wiki_reference": {
+                "attribution": "uk.wiktionary",
+                "wiktionary_url": "https://uk.wiktionary.org/wiki/%D0%B0%D0%BC%D0%BF%D0%B5%D1%80%D0%BC%D0%B5%D1%82%D1%80",
+                "wikisource_url": "https://uk.wikisource.org/wiki/other",
             },
-        },
-    }
-    target: dict[str, object] = {"enrichment": {"definition_cards": [card]}}
-    enrich_manifest_module._stage_a_optional(stage_a_store, source, target, reading, {"reason": "single_reading"})
-    assert "translation" not in target["enrichment"]
-    assert "literary_attestation" not in target["enrichment"]
-    assert target["enrichment"]["definition_cards"] == [card]
+            "sections": {
+                "synonyms": {
+                    "source": "Словник синонімів української мови",
+                    "mirror_source_urls": ["https://slovnyk.me/dict/synonyms/fixture"],
+                    "items": ["татарське", "зілля"],
+                },
+                "form_notes": {
+                    "source": "Орфографічний словник української мови",
+                    "mirror_source_urls": ["https://slovnyk.me/dict/orthography/fixture"],
+                    "items": [{"dictionary": "orthography", "text": "амперме́тр"}],
+                },
+            },
+            "enrichment": {
+                "translation": {"en": ["cattle", "rinder"], "source": bad_source},
+                "literary_attestation": {
+                    "source": "literary_fts",
+                    "chunk_id": "653fcba4_c0000",
+                    "text": "амперметр у чужому значенні",
+                },
+            },
+        }
+        target: dict[str, object] = {"enrichment": {"definition_cards": [card]}}
+        enrich_manifest_module._stage_a_optional(stage_a_store, source, target, reading, {"reason": "single_reading"})
+        assert "translation" not in target["enrichment"]
+        assert "literary_attestation" not in target["enrichment"]
+        assert target["enrichment"]["definition_cards"] == [card]
+        assert "synonyms" not in target.get("sections", {})
+        assert "form_notes" in target.get("sections", {})
+        assert "wikisource_url" not in target.get("wiki_reference", {})
+        assert target["wiki_reference"]["wiktionary_url"].startswith("https://uk.wiktionary.org/")

@@ -9042,6 +9042,7 @@ def _stage_a_optional(
             enrichment["translation"] = translation
     elif (translation.get("en") and translation.get("source") and translation.get("pos", pos) in (pos, source["pos"])
             and translation["source"] != "Горох (переклад)"
+            and not translation["source"].startswith("kaikki/")
             and " (base form " not in translation["source"] and " (diminutive of " not in translation["source"]):
         enrichment["translation"] = translation
     if source.get("gloss") and any(p.get("source_locator") for p in source.get("source_provenance") or []):
@@ -9055,17 +9056,19 @@ def _stage_a_optional(
         article.get("url") and article.get("title", "").lower() == lemma
         and re.match(re.escape(reading["head"]) + r"(?=[,\s]|$)", article.get("summary", "").lower())
     )):
-        target["wiki_reference"] = wiki
+        # wikisource_url is derived from the same unlemmatized literary match withheld above.
+        cleaned_wiki = {k: v for k, v in wiki.items() if k != "wikisource_url"}
+        if any(cleaned_wiki.get(k) for k in ("wikipedia", "wiktionary_url")):
+            target["wiki_reference"] = cleaned_wiki
     if (source.get("pronunciation") or {}).get("source"):
         target["pronunciation"] = source["pronunciation"]
     if source.get("course_usage") and all(row.get("slug") and row.get("track") for row in source["course_usage"]):
         target["course_usage"] = source["course_usage"]
-    for field in ("synonyms", "antonyms", "form_notes"):
-        section = (source.get("sections") or {}).get(field) or {}
-        if len(section.get("synsets") or []) > 1:
-            continue
-        if section.get("source") and section.get("mirror_source_urls") and section.get("items"):
-            target.setdefault("sections", {})[field] = section
+    # Legacy mirror synonyms/antonyms split multiword phrases and drop ULIF register labels;
+    # ULIF synonym explanations belong to Stage B. Keep only attributed form_notes here.
+    form_notes = (source.get("sections") or {}).get("form_notes") or {}
+    if form_notes.get("source") and form_notes.get("mirror_source_urls") and form_notes.get("items"):
+        target.setdefault("sections", {})["form_notes"] = form_notes
     if "VESUM" in (block.get("sources") or []):
         enrichment["sources"] = ["VESUM"]
 
