@@ -277,7 +277,7 @@ export const lesson: Lesson = {
         { p: 'Olena has two friends, Nina and Oksana.' },
         { words: cards('nina', 'olena', 'oksana') },
         { p: 'Five of the six letters are in these three names. **Н** looks like an H, but it’s the N in Nina. **С** looks like a C, but it’s the S in Oksana. **Л** and **Е** are the L and E in Olena. **І** is the first vowel in Nina.' },
-        { p: 'The sixth letter, **Ц**, begins the word {tse}. It has a small tail at the bottom right.' },
+        { p: `The sixth letter, **Ц**, begins the word ${spoken('це.')} It has a small tail at the bottom right.` },
         { alphabet },
         { heading: 'Whole words' },
         { p: 'The six new letters and the ones in **ма́ма**, **та́то**, **тут** and **так** are enough to read these five words.' },

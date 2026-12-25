@@ -59,7 +59,7 @@ describe('A1 lesson 2: words and voices', () => {
   test('defect class: a sentence of the evening is lost, or its mark stands apart from its word and can start a line', () => {
     const sentences = [...cells, ...prose].filter((text) => text.startsWith('{')).map((text) => parseProse(text, lesson.sounds).map((token) => (token.type === 'sound' ? token.sound.text : token.type === 'text' ? token.text : '')).join(''));
     for (const sentence of ['Це ма́ма, а це та́то.', 'Ні, це не Окса́на. Це Ні́на.', 'А кіт? Кіт там?', 'Це сік?', 'Це мак.']) expect(sentences).toContain(sentence);
-    for (const text of prose.filter((line) => /\}\s*\{/.test(line))) expect(text).not.toMatch(/\}[.,?!]/);
+    for (const text of prose) expect(text).not.toMatch(/\}[.,?!]/);
   });
 
   test('defect class: a recording is missing, never played, or without the credit its licence asks for', () => {

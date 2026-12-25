@@ -65,7 +65,7 @@ The page has every sentence, question, answer and reason of [`lesson.md`](lesson
 | --- | --- | --- |
 | The English of “The whole evening” stands behind a tap. | It stands open under “The story in English”, after exercise 10. | Nothing on a lesson page is folded. The learner still meets the Ukrainian first. |
 | One ▶ after a sentence | Every word is its own button, with its comma, point or question mark inside. | There is no recording of the sentences. A mark outside the button could slip to the next line. |
-| “Before о”, “A usual slip” | “Joining”, “A usual mistake” | The headings of the handwriting block in lesson 1. |
+| “Before о”, “A usual slip” | “Join”, “A usual mistake” | The headings of the handwriting block in lesson 1. |
 | The choices stand in a table. | Each question has a short line above it, such as “Which word do you hear?” | The quiz needs a question to show and to read aloud. |
 | The words of part 7 | The same words, in the order of the lesson's word list block | The block sorts them under “use” and “recognise”. |
 | A windmill | Its day print stays at night. | The text speaks of red flowers, and only the day print has them. |
