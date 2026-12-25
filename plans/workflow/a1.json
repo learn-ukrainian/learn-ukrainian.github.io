@@ -16,21 +16,61 @@
   },
   "steps": [
     {
-      "id": "plan",
-      "title": "Plan of the lesson",
+      "id": "sources",
+      "title": "Collect the sources for the unit in its two-digit unit file",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": [],
       "redo": {
         "role": "course-planner",
         "invalidates": [
+          "plan",
           "write",
+          "edit",
           "auto_checks",
           "sound",
           "teacher_read",
+          "ukrainian_check",
           "teacher_repairs",
           "teacher_reread",
-          "review_of_record",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Collect the sources for the unit in its two-digit unit file",
+        "private": false
+      },
+      "inputs": [
+        "plans/a1-course/lessons.tsv",
+        "plans/a1-course/outline.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/a1-course/sources/unit-{unit}.md"
+      }
+    },
+    {
+      "id": "plan",
+      "title": "Plan of the lesson",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["sources"],
+      "redo": {
+        "role": "course-planner",
+        "invalidates": [
+          "write",
+          "edit",
+          "auto_checks",
+          "sound",
+          "teacher_read",
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
           "owner_read",
           "publish",
           "live_check"
@@ -42,6 +82,7 @@
         "private": false
       },
       "inputs": [
+        "plans/a1-course/sources/unit-{unit}.md",
         "plans/a1-course/lessons.tsv",
         "plans/a1-course/outline.md",
         "plans/a1-course/words.tsv",
@@ -54,19 +95,21 @@
     },
     {
       "id": "write",
-      "title": "Text and page by the writer",
+      "title": "Claude Opus writes the text and exercises and builds the hidden lesson page",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["plan"],
       "redo": {
         "role": "writer",
         "invalidates": [
+          "edit",
           "auto_checks",
           "sound",
           "teacher_read",
+          "ukrainian_check",
           "teacher_repairs",
           "teacher_reread",
-          "review_of_record",
+          "final_read",
           "owner_read",
           "publish",
           "live_check"
@@ -87,18 +130,55 @@
       }
     },
     {
-      "id": "auto_checks",
-      "title": "Automatic checks (text, course, exercises, letters, handwriting, italics, meanings, Ukrainian, links)",
+      "id": "edit",
+      "title": "Astra edits the English and tone and only proposes changes to the Ukrainian",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["write"],
       "redo": {
-        "role": "writer",
+        "role": "editor",
         "invalidates": [
+          "auto_checks",
+          "sound",
           "teacher_read",
+          "ukrainian_check",
           "teacher_repairs",
           "teacher_reread",
-          "review_of_record",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Astra edits the English and tone and only proposes changes to the Ukrainian",
+        "private": false
+      },
+      "inputs": [
+        "site/src/data/a1/lessons/{slug}/lesson.ts",
+        "plans/a1-course/lessons/{slug}/plan.md"
+      ],
+      "proof": {
+        "kind": "file",
+        "path": "plans/a1-course/lessons/{slug}/edit-notes.md"
+      }
+    },
+    {
+      "id": "auto_checks",
+      "title": "Run every check that fits what this lesson teaches and repair what it finds",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["edit"],
+      "redo": {
+        "role": "writer",
+        "invalidates": [
+          "sound",
+          "teacher_read",
+          "ukrainian_check",
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
           "owner_read",
           "publish",
           "live_check"
@@ -112,7 +192,8 @@
       "inputs": [
         "site/dist/a1/{slug}/index.html",
         "plans/a1-course/lessons.tsv",
-        "plans/a1-course/words.tsv"
+        "plans/a1-course/words.tsv",
+        "plans/a1-course/lessons/{slug}/edit-notes.md"
       ],
       "proof": {
         "kind": "a1_receipt",
@@ -121,7 +202,7 @@
     },
     {
       "id": "sound",
-      "title": "Sound sourcing (Anna Ohoiko first, then Wikimedia Commons, then Eneida recipe) and sound check (a model given only a transcript never counts as a listener)",
+      "title": "Source and check the sound (Anna Ohoiko first, then Wikimedia Commons, then our own computer voice). A model given only a transcript cannot count as a listener",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["auto_checks"],
@@ -129,9 +210,10 @@
         "role": "sound-worker",
         "invalidates": [
           "teacher_read",
+          "ukrainian_check",
           "teacher_repairs",
           "teacher_reread",
-          "review_of_record",
+          "final_read",
           "owner_read",
           "publish",
           "live_check"
@@ -162,9 +244,10 @@
       "redo": {
         "role": "teacher-reader",
         "invalidates": [
+          "ukrainian_check",
           "teacher_repairs",
           "teacher_reread",
-          "review_of_record",
+          "final_read",
           "owner_read",
           "publish",
           "live_check"
@@ -189,18 +272,49 @@
       }
     },
     {
-      "id": "teacher_repairs",
-      "title": "Every point repaired or declined with proof (no silent drops; plan doubts forwarded apart)",
+      "id": "ukrainian_check",
+      "title": "Sol checks the Ukrainian against the dictionaries",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["teacher_read"],
+      "redo": {
+        "role": "ukrainian-reviewer",
+        "invalidates": [
+          "teacher_repairs",
+          "teacher_reread",
+          "final_read",
+          "owner_read",
+          "publish",
+          "live_check"
+        ]
+      },
+      "prompt": {
+        "path": "plans/a1-course/README.md",
+        "name": "Sol checks the Ukrainian against the dictionaries",
+        "private": false
+      },
+      "inputs": [
+        "site/dist/a1/{slug}/index.html",
+        "site/src/data/a1/lessons/{slug}/lesson.ts"
+      ],
+      "proof": {
+        "kind": "github_verdict",
+        "profile": "ukrainian"
+      }
+    },
+    {
+      "id": "teacher_repairs",
+      "title": "Repair or decline every point from both readers with evidence and report plan doubts separately",
+      "required_for_publish": true,
+      "required_since": "2026-12-25",
+      "needs": ["ukrainian_check"],
       "redo": {
         "role": "page-worker",
         "invalidates": [
           "auto_checks",
           "sound",
           "teacher_reread",
-          "review_of_record",
+          "final_read",
           "owner_read",
           "publish",
           "live_check"
@@ -222,14 +336,14 @@
     },
     {
       "id": "teacher_reread",
-      "title": "Second teacher reading of what changed until nothing wrong is left",
+      "title": "The reader who raised each point checks the repair until the issue is resolved",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["teacher_repairs"],
       "redo": {
         "role": "teacher-reader",
         "invalidates": [
-          "review_of_record",
+          "final_read",
           "owner_read",
           "publish",
           "live_check"
@@ -251,8 +365,8 @@
       }
     },
     {
-      "id": "review_of_record",
-      "title": "Independent review of record on the last head (asks whether a beginner is misled, not only forms and keys; no open review points or ticket conditions)",
+      "id": "final_read",
+      "title": "Another Gemini Neon reviewer reads the finished page as a learner on phone and computer, tries every exercise right and wrong, plays every sound and gives the review of record",
       "required_for_publish": true,
       "required_since": "2026-12-25",
       "needs": ["teacher_reread"],
@@ -270,6 +384,7 @@
         "private": false
       },
       "inputs": [
+        "site/dist/a1/{slug}/index.html",
         "site/src/data/a1/lessons/{slug}/lesson.ts",
         "plans/teacher-reads/a1/{slug}.json"
       ],
@@ -280,12 +395,12 @@
     },
     {
       "id": "owner_read",
-      "title": "The owner reads (lessons 1–4, unit-start immersion shifts 27/56/84/108, and lessons with an open question)",
+      "title": "The owner reads lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question",
       "required_for_publish": true,
       "required_since": "2026-12-25",
-      "needs": ["review_of_record"],
+      "needs": ["final_read"],
       "applies_to": {
-        "lessons": [1, 2, 3, 4, 27, 56, 84, 108],
+        "lessons": [1, 2, 3, 4, 10, 27, 56, 84, 108],
         "when_open_question": true
       },
       "redo": {

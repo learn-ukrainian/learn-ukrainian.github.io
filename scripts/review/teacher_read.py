@@ -561,7 +561,9 @@ def _html_has_ukrainian_in_main(html_path: Path) -> bool:
     main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw, re.IGNORECASE)
     region = main_match.group(1) if main_match else raw
     region = STRIP_HIDDEN_HTML_RE.sub("", region)
-    return bool(CYRILLIC_RE.search(ANY_TAG_RE.sub(" ", region)))
+    if CYRILLIC_RE.search(ANY_TAG_RE.sub(" ", region)):
+        return True
+    return "astro-island" in region and any(CYRILLIC_RE.search(line) for line in _extract_html_main_fast(region))
 
 
 def _discover_dist_pages_and_faults(dist: Path) -> tuple[list[str], list[str]]:
@@ -856,7 +858,7 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
             "- Handwriting and italics are taught from Lesson 1 in every lesson that brings new letters (never optional), "
             "because printed italics have handwriting shapes (т, и, п, д, г).\n"
             "- Directions are in English in units 1–6; Ukrainian share rises later.\n"
-            "- Sound priority: Anna Ohoiko's free recordings first, then Wikimedia Commons, then the Eneida recipe."
+            "- Sound priority: Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice."
         )
     return "\n\n".join(sections).strip() + "\n"
 
@@ -1328,6 +1330,7 @@ def validate_step_order(
     step_timestamps: dict[str, str],
     *,
     page: str,
+    needs_owner: bool = True,
 ) -> list[str]:
     """Refuse any workflow step done before an earlier needed step (or without its prerequisite timestamp)."""
     faults: list[str] = []
@@ -1347,8 +1350,8 @@ def validate_step_order(
     # One replacement word invalidates sound and all later A1 steps, even with
     # identical learner text. The new receipt renews only sound. Compare each
     # downstream proof with it, since the old proofs can still be in order.
-    sound = _workflow_step_map(workflow_data).get("sound", {})
-    redo = sound.get("redo")
+    by_id = _workflow_step_map(workflow_data)
+    redo = by_id.get("sound", {}).get("redo")
     invalidated = redo.get("invalidates") if isinstance(redo, dict) else None
     for step in steps:
         if not isinstance(step, dict):
@@ -1363,6 +1366,12 @@ def validate_step_order(
             if step_id == "teacher_read" and "sound" in needs:
                 faults.append(f"{page}: step 'teacher_read' needs a UTC timestamp to prove it followed 'sound'")
             continue
+        if not needs_owner and "owner_read" in needs:
+            # On an ordinary lesson, publish follows the prerequisites of the
+            # skipped owner reading (final_read in the A1 workflow).
+            prior_steps = by_id.get("owner_read", {}).get("needs")
+            if isinstance(prior_steps, list):
+                needs = [dep for dep in needs if dep != "owner_read"] + prior_steps
         if isinstance(invalidated, list) and step_id in invalidated and "sound" not in needs:
             needs = [*needs, "sound"]
         for dep in needs:
@@ -1370,7 +1379,10 @@ def validate_step_order(
                 continue
             if dep not in parsed:
                 # Only require prerequisite timestamp when any timestamp is tracked for that step's chain
-                if dep in ("sound", "teacher_read", "teacher_repairs", "teacher_reread", "review_of_record", "owner_read"):
+                if dep in (
+                    "sound", "teacher_read", "ukrainian_check", "teacher_repairs",
+                    "teacher_reread", "final_read", "review_of_record", "owner_read",
+                ):
                     faults.append(
                         f"{page}: step {step_id!r} ({step_timestamps[step_id]}) cannot count because "
                         f"earlier needed step {dep!r} has no recorded UTC timestamp"
@@ -1564,7 +1576,7 @@ def check_workflows(*, root: Path = ROOT, base_ref: str | None = "origin/main") 
         if raw_removed is not None and not isinstance(raw_removed, list):
             faults.append(f"{rel}: 'removed_steps' must be a list")
             continue
-        if base_ref is None:
+        if base_ref is None or wfaults:
             continue
         base_data, base_err = _git_json_at_ref(root, base_ref, rel)
         if base_err:
@@ -1609,6 +1621,10 @@ def check_workflows(*, root: Path = ROOT, base_ref: str | None = "origin/main") 
                 faults.append(
                     f"{rel}: step {sid!r} dropped required dependency {dropped_needs} without an owner_decision link in removed_steps"
                 )
+            previous = bstep.get("redo", {}).get("invalidates", [])
+            current = cstep.get("redo", {}).get("invalidates", [])
+            if set(previous) - set(current) and not has_decision(sid):
+                faults.append(f"{rel}: step {sid!r} weakened redo.invalidates without an owner_decision link")
             bapp = bstep.get("applies_to")
             capp = cstep.get("applies_to")
             if isinstance(bapp, dict):
@@ -2714,25 +2730,38 @@ def check_all(
         # deterministic A1 automatic checks and have a receipt.json with the new sound section.
         a1_receipt_data: dict[str, Any] | None = None
         a1_match = re.fullmatch(r"a1/lesson-(\d+)", page)
-        if a1_match and page not in waiting:
+        if a1_match:
             lesson_num = int(a1_match.group(1))
             nn = a1_match.group(1)
-            if not no_dist:
+            if page not in waiting and not no_dist:
                 html_path = built_html_path(page, resolved_dist)
                 if html_path.is_file():
                     faults.extend(check_a1_lesson_html(html_path, lesson_num, root=root))
             receipt_file = root / A1_COURSE_DIR_REL / "lessons" / f"lesson-{nn}" / "receipt.json"
-            if not receipt_file.is_file():
-                faults.append(
-                    f"{page}: missing sound/check receipt at {receipt_file.relative_to(root).as_posix()}"
-                )
-            else:
-                rdata, rerr = _load_json_dict(receipt_file, str(receipt_file.relative_to(root)))
+            receipt_rel = receipt_file.relative_to(root).as_posix()
+            if receipt_file.is_file():
+                rdata, rerr = _load_json_dict(receipt_file, receipt_rel)
                 if rerr:
                     faults.append(rerr)
                 elif rdata is not None:
                     a1_receipt_data = rdata
-                    faults.extend(validate_a1_sound_section(rdata, label=page, require_new_format=True))
+                    if page not in waiting:
+                        faults.extend(validate_a1_sound_section(rdata, label=page, require_new_format=True))
+            elif page not in waiting:
+                faults.append(f"{page}: missing sound/check receipt at {receipt_rel}")
+            if base_ref is not None:
+                base_receipt, err = _git_json_at_ref(root, base_ref, receipt_rel)
+                before = base_receipt or {}
+                current = a1_receipt_data or {}
+                if err:
+                    faults.append(err)
+                elif before.get("sound") != current.get("sound"):
+                    prior = parse_utc_timestamp(before.get("sound_recorded_at") or before.get("recorded_at"))
+                    renewed = parse_utc_timestamp(current.get("sound_recorded_at"))
+                    if renewed is None or (prior is not None and renewed <= prior):
+                        faults.append(f"{page}: changed sound requires a newer sound_recorded_at in the receipt")
+                    if page in waiting:
+                        faults.append(f"{page}: sound changed on a before-check page; record a teacher reading")
 
         # Step-ordering check: a step done before an earlier needed step does not count.
         if page not in waiting and wf_data is not None:
@@ -2756,6 +2785,18 @@ def check_all(
                 if isinstance(owner_ts, str):
                     step_ts["owner_read"] = owner_ts
             live_rec = live_checks.get(page)
+            # A live check belongs to the published version. Its unchanged
+            # record cannot attest to a repair that has yet to go live.
+            checked = parse_utc_timestamp(live_rec.get("checked_at")) if live_rec else None
+            read = parse_utc_timestamp(step_ts.get("teacher_read"))
+            if checked and read and checked < read and base_ref is not None:
+                live_rel = live_check_path(page, root).relative_to(root).as_posix()
+                prior_live, err = _git_json_at_ref(root, base_ref, live_rel)
+                if err:
+                    faults.append(err)
+                elif prior_live == live_rec:
+                    live_rec = None
+                    step_ts.pop("live_check", None)
             if isinstance(live_rec, dict):
                 live_ts = live_rec.get("checked_at")
                 if isinstance(live_ts, str):
@@ -2764,7 +2805,7 @@ def check_all(
                     faults.append(
                         f"{page}: live_check fingerprint does not match current page text; re-check live page"
                     )
-            faults.extend(validate_step_order(wf_data, step_ts, page=page))
+            faults.extend(validate_step_order(wf_data, step_ts, page=page, needs_owner=needs_owner))
 
     return faults, len(pages)
 

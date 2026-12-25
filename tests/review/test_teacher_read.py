@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+from itertools import pairwise
 from pathlib import Path
 from unittest.mock import patch
 
@@ -318,12 +319,8 @@ def test_changed_a1_recording_does_not_change_text_fingerprint(tmp_path: Path) -
 def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path, dated: bool) -> None:
     """An old sound timestamp in the reading must not hide a replacement recording."""
     page = "a1/lesson-01"
-    workflow = tr.workflow_path_for_page(page)
-    target = tr.workflow_path_for_page(page, tmp_path)
-    target.parent.mkdir(parents=True)
-    target.write_bytes(workflow.read_bytes())
-    dist = tmp_path / "site/dist"
-    _write_a1_lesson(tmp_path, dist)
+    dist = _real_a1_lesson(tmp_path)
+    workflow = tr.workflow_path_for_page(page, tmp_path)
     audio = dist / "audio/a1/lesson-01/pryvit.mp3"
     receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
     sound = json.loads(receipt.read_text())["sound"]
@@ -348,7 +345,7 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
 
     audio.write_bytes(b"replacement word")
     entry["sha256"] = tr.sha256_file(audio)
-    _write_a1_receipt(tmp_path, sound=sound, recorded_at="2026-12-25T18:00:00Z")
+    _write_a1_receipt(tmp_path, sound=sound, recorded_at="2026-12-25T21:00:00Z")
     reading = json.loads(record.read_text())
     assert tr.extract_page_content(page, root=tmp_path, dist=dist).fingerprint == reading["fingerprint"]
     if not dated:
@@ -360,6 +357,118 @@ def test_new_word_receipt_invalidates_every_approval_after_sound(tmp_path: Path,
         assert any(f"step '{step}'" in fault and "'sound'" in fault for fault in faults), faults
     if dated:
         assert len(faults) == len(stale)
+
+
+def _real_a1_lesson(root: Path, number: int = 1) -> Path:
+    _init_git_repo(root)
+    target = tr.workflow_path_for_page("a1/lesson-01", root)
+    target.parent.mkdir(parents=True)
+    target.write_bytes(tr.workflow_path_for_page("a1/lesson-01").read_bytes())
+    dist = root / "site/dist"
+    _write_a1_lesson(root, dist, number=number)
+    return dist
+
+
+def _settle_lesson(root: Path, number: int, hour: int, *, published: bool = True) -> Path:
+    page = f"a1/lesson-{number:02d}"
+    times = {
+        step: f"2026-12-25T{hour + i:02d}:00:00Z"
+        for i, step in enumerate(("teacher_read", "ukrainian_check", "teacher_repairs", "teacher_reread", "final_read"))
+    }
+    if published:
+        times["publish"] = f"2026-12-25T{hour + 6:02d}:00:00Z"
+    path, faults = tr.record_reading(
+        page, model=VALID_MODEL, tutor_sha256=VALID_TUTOR_SHA, date_str=VALID_DATE,
+        could_count=0, must=[], step_timestamps=times, root=root,
+    )
+    assert not faults
+    if number == 1:
+        tr.record_owner_read(
+            page, approved_by="owner", recorded_at=f"2026-12-25T{hour + 5:02d}:00:00Z", source="#14150", root=root,
+        )
+    return path
+
+
+def test_a1_workflow_cannot_omit_an_agreed_step_or_its_prerequisite() -> None:
+    """A missing step or disconnected dependency lets an incomplete lesson reach publication."""
+    steps = json.loads(tr.workflow_path_for_page("a1/lesson-01").read_text())["steps"]
+    assert [s["id"] for s in steps] == [
+        "sources", "plan", "write", "edit", "auto_checks", "sound", "teacher_read", "ukrainian_check",
+        "teacher_repairs", "teacher_reread", "final_read", "owner_read", "publish", "live_check",
+    ]
+    for previous, step in pairwise(steps):
+        assert previous["id"] in step["needs"]
+        faults = tr.validate_step_order(
+            {"steps": [previous, step]},
+            {previous["id"]: "2026-12-25T12:00:00Z", step["id"]: "2026-12-25T11:00:00Z"},
+            page="a1/lesson-01",
+        )
+        assert any(f"step '{step['id']}'" in f and f"before earlier needed step '{previous['id']}'" in f for f in faults)
+
+
+def test_first_ordinary_lesson_requires_owner_read(tmp_path: Path) -> None:
+    dist = _real_a1_lesson(tmp_path, 10)
+    _settle_lesson(tmp_path, 10, 11, published=False)
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("missing owner_read record" in f for f in faults)
+
+
+@pytest.mark.parametrize("number", [5, 9])
+def test_publish_without_applicable_owner_must_follow_review(tmp_path: Path, number: int) -> None:
+    dist = _real_a1_lesson(tmp_path, number)
+    path = _settle_lesson(tmp_path, number, 11)
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref=None) == ([], 1)
+    rec = json.loads(path.read_text())
+    rec["step_timestamps"]["publish"] = "2026-12-25T12:00:00Z"
+    path.write_text(json.dumps(rec))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref=None)
+    assert any("'publish'" in f and "'final_read'" in f for f in faults)
+
+
+@pytest.mark.parametrize("waiting", [False, True])
+def test_changed_sound_cannot_keep_old_time_or_baseline_exemption(tmp_path: Path, waiting: bool) -> None:
+    dist = _real_a1_lesson(tmp_path)
+    if waiting:
+        path = tr.waiting_path(tmp_path)
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps({"a1/lesson-01": tr.extract_page_content("a1/lesson-01", root=tmp_path).fingerprint}))
+    else:
+        _settle_lesson(tmp_path, 1, 11)
+    receipt = tmp_path / "plans/a1-course/lessons/lesson-01/receipt.json"
+    audio = dist / "audio/a1/lesson-01/pryvit.mp3"
+    data = json.loads(receipt.read_text())
+    entry = data["sound"]["/audio/a1/lesson-01/pryvit.mp3"]
+    entry["sha256"] = tr.sha256_file(audio)
+    receipt.write_text(json.dumps(data))
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "published")
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
+    audio.write_bytes(b"replacement")
+    entry["sha256"] = tr.sha256_file(audio)
+    if waiting:
+        data["sound_recorded_at"] = "2026-12-25T18:00:00Z"
+    receipt.write_text(json.dumps(data))
+    faults, _ = tr.check_all(root=tmp_path, dist=dist, base_ref="main")
+    assert any(("before-check" if waiting else "sound_recorded_at") in f for f in faults)
+
+
+@pytest.mark.parametrize("repair", ["sound", "text"])
+def test_old_live_proof_does_not_block_repaired_page_before_publication(tmp_path: Path, repair: str) -> None:
+    dist = _real_a1_lesson(tmp_path)
+    _write_a1_receipt(tmp_path, recorded_at="2026-12-25T01:00:00Z")
+    _settle_lesson(tmp_path, 1, 2)
+    tr.record_live_check(
+        "a1/lesson-01", url="https://example.org/a1/lesson-01/", checked_at="2026-12-25T09:00:00Z", root=tmp_path,
+    )
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "live")
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
+    if repair == "sound":
+        _write_a1_receipt(tmp_path, recorded_at="2026-12-25T10:00:00Z")
+    else:
+        _write_a1_lesson(tmp_path, dist, heading="New title", create_receipt=False)
+    _settle_lesson(tmp_path, 1, 11, published=False)
+    assert tr.check_all(root=tmp_path, dist=dist, base_ref="main") == ([], 1)
 
 
 def test_a1_index_ignores_open_count_growth_but_catches_prose_change(tmp_path: Path) -> None:
@@ -409,6 +518,8 @@ def test_client_only_astro_island_prop_change_invalidates_fingerprint(tmp_path: 
     page_file.parent.mkdir(parents=True, exist_ok=True)
     props_v1 = json.dumps({"questions": [1, [[0, {"question": [0, "Де живе мама?"]}]]]})
     props_v2 = json.dumps({"questions": [1, [[0, {"question": [0, "Де працює тато?"]}]]]})
+    page_file.write_text(f"<main><h1>Quiz</h1><astro-island props='{props_v1}'></astro-island></main>")
+    assert tr.discover_dist_pages(dist) == ["a2/bridge"]
     page_file.write_text(
         f"<!doctype html><html><body><main><h1>Міст</h1><astro-island props='{props_v1}'></astro-island></main></body></html>\n",
         encoding="utf-8",
@@ -493,6 +604,18 @@ def test_waiting_list_is_strictly_shrink_only_against_git_base(tmp_path: Path) -
     assert rfaults == []
     assert "bio/two" not in json.loads(wpath.read_text(encoding="utf-8"))
     assert tr.check_all(root=tmp_path, no_dist=True, base_ref="main") == ([], 2)
+
+
+def test_sound_redo_cannot_drop_teacher_invalidation(tmp_path: Path) -> None:
+    _real_a1_lesson(tmp_path)
+    path = tr.workflow_path_for_page("a1/lesson-01", tmp_path)
+    _git(tmp_path, "add", ".")
+    _git(tmp_path, "commit", "-m", "workflow")
+    data = json.loads(path.read_text())
+    sound = next(step for step in data["steps"] if step["id"] == "sound")
+    sound.pop("redo")
+    path.write_text(json.dumps(data))
+    assert any("invalidates" in f for f in tr.check_workflows(root=tmp_path, base_ref="main"))
 
 
 def test_workflow_step_cannot_be_removed_without_owner_decision_link(tmp_path: Path) -> None:
@@ -919,24 +1042,7 @@ def test_owner_read_record_required_and_rejects_agents(tmp_path: Path) -> None:
 
 def test_owner_read_applies_only_to_documented_a1_lessons_and_open_questions(tmp_path: Path) -> None:
     """Defect class: CI blocks A1 lesson 5 (not on owner list, no open question) or fails to demand owner_read on lesson 1 / open-question lessons."""
-    _write_workflow(
-        tmp_path,
-        "a1",
-        steps=[
-            {"id": "sound", "title": "Sound", "required_for_publish": True, "needs": [], "proof": {"kind": "a1_sound"}},
-            {"id": "teacher_read", "title": "Teacher", "required_for_publish": True, "needs": ["sound"], "proof": {"kind": "teacher_read"}},
-            {
-                "id": "owner_read",
-                "title": "Owner",
-                "required_for_publish": True,
-                "needs": ["teacher_read"],
-                "applies_to": {"lessons": [1, 2, 3, 4, 27, 56, 84, 108], "when_open_question": True},
-                "proof": {"kind": "owner_read", "reject_agents": True, "allowed_identities": ["owner", "site-owner", "operator"]},
-            },
-        ],
-    )
-    dist = tmp_path / "site/dist"
-    _write_a1_lesson(tmp_path, dist, number=5)
+    dist = _real_a1_lesson(tmp_path, 5)
     tr.record_reading(
         "a1/lesson-05",
         model=VALID_MODEL,

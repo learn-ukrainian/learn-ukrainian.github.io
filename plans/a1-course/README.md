@@ -87,22 +87,36 @@ its record stops the next one, and a step can only be removed with a link to the
 
 | Step | Who |
 | --- | --- |
-| 1. Plan of the lesson (what was taught before, what this lesson teaches, what comes later, and standing owner decisions) | course planner |
-| 2. Write the text and build the page, hidden, with the exercise types the site already has | Claude Opus 5.6 |
-| 3. Run the automatic checks below (`scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`: text, exercises, every shown letter with an example word, exercise letters already taught, handwriting and italics for new letters, one English meaning per word, Ukrainian receipts and links) and repair what they find | the writer |
-| 4. Sound: Anna Ohoiko's free recordings first, then Wikimedia Commons, then the Eneida recipe, and the sound check (a model given only a transcript never counts as a listener) | sound worker |
-| 5. Teacher reading of the finished page in parts plus whole (`scripts/review/teacher_read.py prepare --parts`: text with all paginated exercise items and tiled phone pictures, Ukrainian tutor text, lesson plan, prior/next lessons and standing owner decisions; flags headings or English explanations that could be taken for a grammar term or mislead a beginner; does not judge recordings; doubts about the plan are reported apart) | Gemini Neon |
-| 6. Check every point from the teacher reading: repair confirmed ones or decline with proof (no silent drops; record in `plans/teacher-reads/`) | page worker |
-| 7. Second teacher reading of what changed, repeated until nothing wrong is left | Gemini Neon |
-| 8. Independent review of record on the last head (explicitly asks whether a beginner is misled, not only about forms and keys; no open review points or ticket conditions) | Sol, or another eligible seat outside the writer's family |
-| 9. Read the page: lessons 1 to 4, the first lesson after each change in the share of Ukrainian (27, 56, 84 and 108, where units 4, 7, 10 and 13 start), and each lesson with a question for the operator | the operator |
-| 10. Freeze the lesson and publish it (CI refuses publication or a changed learner text without a settled record in `plans/teacher-reads/`, required `owner_read` record and valid `receipt.json` sound section; before landing, the publisher runs `.venv/bin/python -m scripts.review.teacher_read check-conditions --issue-json ... --pr-json ...` to verify zero open ticket conditions or review points) | after the operator's yes; the lessons not named in step 9 after the review of record |
-| 11. Look at the public page once | Gemini Neon |
+| 1. Gather the sources for the unit in `sources/unit-NN.md`, using its two-digit number | course planner |
+| 2. Plan what the lesson teaches, what learners already know and what comes next | course planner |
+| 3. Write the text and exercises and build the hidden page using the site's exercise types | Claude Opus |
+| 4. Edit the English and tone, propose any Ukrainian changes and record the edits in the lesson's `edit-notes.md` | Astra |
+| 5. Run every check that fits what this lesson teaches with `scripts/a1_course/check.py` and `scripts/review/teacher_read.py check-a1`, then repair what the checks find | the writer |
+| 6. Try Anna Ohoiko's free recordings first, then Wikimedia Commons, then our own computer voice. Check the sound. A model given only a transcript cannot count as a listener. | sound worker |
+| 7. Read the finished page as a teacher in parts and as a whole, using the private tutor instructions, lesson plan and phone images | Gemini Neon |
+| 8. Check the Ukrainian against the dictionaries | Sol |
+| 9. Repair each confirmed problem from both readings or record evidence for declining it in `plans/teacher-reads/` | page worker |
+| 10. Check each repair again until the problem is resolved | the reader who raised the point |
+| 11. Review the finished page as a learner on a phone and computer, try every exercise right and wrong, play every recording and give the independent review of record | a different Gemini Neon reviewer |
+| 12. Read lessons 1–4, 10, 27, 56, 84 and 108 and any lesson with an open question for the owner | the owner |
+| 13. Freeze and publish the lesson after the review of record and any required owner approval | publisher |
+| 14. Check the public page and record the result with `record-live` | Gemini Neon |
 
-**Replacing even one word recording** makes step 4 and every later step outdated, even when the text
-fingerprint stays the same. Check the sound again and record the UTC time in `receipt.json` as
-`sound_recorded_at`. That receipt renews only step 4. Repeat steps 5–11 in order, including step 9
-when it applies. Record the new teacher reading time with `--recorded-at`.
+For step 7, `scripts/review/teacher_read.py prepare --parts` includes every exercise item, tiled phone pictures,
+the plan, prior and next lessons and standing decisions. Ask whether a heading or English explanation could
+be mistaken for a grammar term or mislead a beginner. Report doubts about the plan separately. Sound is checked
+in step 6. Only the fingerprint of the private tutor instructions goes in the repository.
+
+Before step 13, CI checks the teacher record, any required owner record and the sound receipt. The publisher runs
+`.venv/bin/python -m scripts.review.teacher_read check-conditions --issue-json ... --pr-json ...`
+to confirm that no ticket condition or review point remains open.
+
+**Replacing even one word recording** makes step 6 and every later step outdated, even when the text
+fingerprint stays the same. Run `.venv/bin/python -m scripts.a1_course.check N --receipts` for lesson N.
+The new receipt records `sound_recorded_at` and renews only step 6. Repeat steps 7–14 in order, including
+step 12 when it applies. Record the new teacher reading time with `--recorded-at`. A lesson on the
+pre-check list must leave that list when its sound changes. The live check for a previous publication
+stays on file until the new page is public. Check the new page then and record the result with `record-live`.
 
 **The final review** comes after all repairs. The reviewer goes through the built page like a learner, at 390 and 1440 px:
 reads all of it, does every exercise once right and once wrong, plays every sound and looks at every picture. A reviewer
