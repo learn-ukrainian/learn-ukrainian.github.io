@@ -257,6 +257,13 @@
   .two li { grid-template-columns: 9.5rem minmax(0, 1fr); }
   .two li:last-child { border-bottom: 0; }
 
+  table { width: 100%; margin: 1.2rem 0 1.5rem; border-collapse: collapse; border-bottom: 1px solid var(--tp-rule); }
+  th, td { padding: 0.55rem 1rem 0.55rem 0; vertical-align: baseline; text-align: left; overflow-wrap: normal; border-top: 1px solid var(--tp-rule); }
+  td:first-child { white-space: nowrap; }
+  th { font-size: 0.9rem; color: var(--lu-text-muted); }
+  th:last-child, td:last-child { padding-right: 0; }
+  td b { font-size: 1.2rem; }
+
   /* A word inside a sentence must not push the lines apart. */
   p:not(.row, .lead, .alone) > button[data-say] { min-height: 32px; margin: -3px 0; padding: 0 0.6em 0 0.25em; }
   p:not(.row, .lead, .alone) > button[data-say] > [aria-hidden] { width: 1.5rem; height: 1.5rem; }
@@ -375,6 +382,9 @@
   .exercise .practice-stress button.stress-vowel { min-width: 46px; font-size: inherit; color: var(--lu-text); background: color-mix(in srgb, var(--vowel) 10%, var(--lu-surface)); border-color: var(--vowel); }
   .exercise .practice-stress button.stress-vowel:is(.correct, .wrong), .exercise [data-activity='order'] button:disabled:not([class*='submit']) { color: var(--lu-text); opacity: 1; }
   .exercise :is(.stress-vowel-key, .practice-stress-verdict) { display: none; }
+  /* The places between the letters are narrow, so that a word stays on one line on a phone. */
+  .exercise [data-activity='divide-words-letters'] { --co-gray-300: var(--lu-text-muted); --co-blue-deep: var(--lu-primary); }
+  .exercise button[data-activity='divide-words-split'] { min-width: 34px; }
 
   @media (min-width: 640px) {
     /* A question about a picture: the picture on the left, the answers beside it. */
