@@ -326,6 +326,8 @@
 .story img {
   flex: none;
   object-fit: cover;
+  /* A tall picture keeps its upper part, where the face is. */
+  object-position: 50% 15%;
   border-radius: 0.35rem;
   background: var(--muted);
 }
@@ -495,7 +497,7 @@
     margin-bottom: 1rem;
   }
   .start b {
-    font-size: 1.35rem;
+    font-size: min(1.35rem, 7vw);
   }
   /* A long era shows three stories here and leads to the rest. */
   .some li:nth-child(n + 4) {
