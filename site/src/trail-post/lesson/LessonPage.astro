@@ -17,7 +17,7 @@ const parts = lesson.parts.map((part, index) => ({ ...part, mark: part.mark ?? A
 const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId(mark)}`;
 ---
 <TrailPostA1Frame title={lesson.title} description={lesson.description} currentPath={path} isCourse spriteOrnaments={parts.map(({ mark }) => mark)}>
-  <div class="tp-lesson">
+  <div class="tp-lesson" data-a1-lesson={lesson.number}>
     <header class="cover">
       <div class="tp-wrap cover-in">
         <div class="intro">
@@ -60,7 +60,10 @@ const symbol = (mark: (typeof parts)[number]['mark']) => `#${getOrnamentSymbolId
 
 <script>
   import { playSound } from '../../components/SayWord';
+  import { rememberLesson } from '../a1/last-lesson';
   import { initTrail } from './trail';
+  const lessonNumber = Number(document.querySelector<HTMLElement>('.tp-lesson')?.dataset.a1Lesson);
+  if (Number.isInteger(lessonNumber) && lessonNumber > 0) rememberLesson(lessonNumber);
   // Words in the text are plain HTML; words inside an exercise play by themselves.
   document.addEventListener('click', (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>('button[data-say]');

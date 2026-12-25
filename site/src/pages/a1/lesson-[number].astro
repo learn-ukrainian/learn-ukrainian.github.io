@@ -2,7 +2,7 @@
 import LessonPage from '../../trail-post/lesson/LessonPage.astro';
 import type { Lesson } from '../../trail-post/lesson/lesson';
 
-/** Every folder in data/a1/lessons with a lesson.ts is a page: lesson-01 becomes /preview/a1-lesson-01/. */
+/** Every folder in data/a1/lessons with a lesson.ts is a public page: lesson-01 becomes /a1/lesson-01/. */
 export function getStaticPaths() {
   const lessons = import.meta.glob<{ lesson: Lesson }>('../../data/a1/lessons/*/lesson.ts', { eager: true });
   return Object.values(lessons).map(({ lesson }) => ({ params: { number: String(lesson.number).padStart(2, '0') }, props: { lesson } }));

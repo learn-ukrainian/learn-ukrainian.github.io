@@ -45,7 +45,7 @@ const SCENES: Record<number, SceneId> = {
 };
 
 export const lessonHref = (number: number) =>
-  `/preview/a1-lesson-${String(number).padStart(2, '0')}/`;
+  `/a1/lesson-${String(number).padStart(2, '0')}/`;
 
 /** Lesson numbers from the paths of the lesson files. */
 export const numbersOf = (paths: string[]) =>
