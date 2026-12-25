@@ -480,3 +480,19 @@ def test_a_receipt_holds_what_the_dictionaries_say(tmp_path: Path, capsys: pytes
     assert receipt["russianisms"] == [{"form": "кушать", "place": "Hello!"}]
     assert "for a person: no dictionary has the stress of “кушать”" in out
     assert "for a person: “за́мок” can also be “замо́к”" in out
+
+
+def test_find_lessons_reads_public_a1_lesson_and_skips_preview_redirect(tmp_path: Path) -> None:
+    """Defect class: preview_redirect_collides_with_public_lesson_check."""
+    data = tmp_path / "data"
+    (data / "lesson-01").mkdir(parents=True)
+    dist = tmp_path / "dist"
+    public_page = dist / "a1/lesson-01/index.html"
+    public_page.parent.mkdir(parents=True)
+    public_page.write_text("<html><body><main><h1>Hello!</h1></main></body></html>", encoding="utf-8")
+    redirect_stub = dist / "preview/a1-lesson-01/index.html"
+    redirect_stub.parent.mkdir(parents=True)
+    redirect_stub.write_text(
+        '<!doctype html><meta http-equiv="refresh" content="0;url=/a1/lesson-01/">', encoding="utf-8"
+    )
+    assert check.find_lessons(dist, data) == {1: [public_page]}

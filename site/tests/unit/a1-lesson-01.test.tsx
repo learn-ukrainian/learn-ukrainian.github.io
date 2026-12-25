@@ -131,9 +131,11 @@ describe('A1 lesson 1: what the learner reads', () => {
     }
   });
 
-  test('defect class: the page is indexed, or an exercise follows the site language', () => {
+  test('defect class: a preview page is indexed, a public course page is hidden, or an exercise follows the site language', () => {
     expect(source('trail-post/lesson/LessonPage.astro')).toMatch(/<TrailPostA1Frame [^>]*isCourse/);
-    expect(source('trail-post/frame/TrailPostA1Frame.astro')).toContain('<meta name="robots" content="noindex, nofollow" />');
+    expect(source('trail-post/frame/TrailPostA1Frame.astro')).toContain(
+      "{(!isCourse || canonicalPath.startsWith('/preview/')) && <meta name=\"robots\" content=\"noindex, nofollow\" />}",
+    );
     const tags = [...source('trail-post/lesson/LessonExercise.astro').matchAll(/<(Quiz|FillIn|GroupSort|ImageToLetter|WatchAndRepeat|CountSyllables|Anagram|Order|DialogueBox)\b[^>]*?\/>/g)];
     expect(tags.length).toBe(9);
     for (const [tag, name] of tags) expect(tag).toContain(/Quiz|FillIn|GroupSort/.test(name) ? ' englishOnly ' : 'isUkrainian={false}');
@@ -432,7 +434,7 @@ describe('A1 lesson page: one template for every lesson', () => {
   });
 
   test('defect class: the page is written for lesson 1 only', () => {
-    const page = source('pages/preview/a1-lesson-[number].astro');
+    const page = source('pages/a1/lesson-[number].astro');
     expect(page).toContain("import.meta.glob<{ lesson: Lesson }>('../../data/a1/lessons/*/lesson.ts'");
     expect(page + template).not.toMatch(/lessons\/lesson-\d|recordings|Lesson 1\b/);
   });

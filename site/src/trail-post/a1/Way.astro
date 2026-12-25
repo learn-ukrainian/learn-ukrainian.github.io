@@ -17,9 +17,10 @@ interface Props {
 }
 const { units } = Astro.props;
 const isClosed = (unit: Unit) => unit.lessons.every((lesson) => !lesson.href);
+const isPreview = Astro.url.pathname.startsWith('/preview/');
 ---
 <TrailPostShell lang="en" title="Ukrainian for beginners" section={{ href: Astro.url.pathname, name: 'Ukrainian for beginners' }}>
-  <meta slot="head" name="robots" content="noindex, nofollow" />
+  {isPreview && <meta slot="head" name="robots" content="noindex, nofollow" />}
   <a slot="tools" href="#course">All lessons</a>
   <div class="wrap way a1 a1-way">
     <div class="hero">
@@ -28,6 +29,7 @@ const isClosed = (unit: Unit) => unit.lessons.every((lesson) => !lesson.href);
         <p class="lead" data-for="new">A course for people who don’t know a single Ukrainian letter yet.</p>
         <Start units={units} />
         <p class="state">{openLine(units)} {FREE}</p>
+        <p class="choices"><a href="/a1-v1/">Previous A1 course (55 modules)</a></p>
         <p class="choices jump"><a href="#course">See the whole course</a></p>
       </div>
       <figure class="cover">

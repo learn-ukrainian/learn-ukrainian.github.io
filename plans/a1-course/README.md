@@ -111,7 +111,7 @@ covered or outside the screen, a lost picture, pale letters, labels in another l
 does each exercise once right and once wrong.
 
 The command prints one line for each fault. CI runs it after each build of the site. It finds
-a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1-lesson-NN`.
+a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/lesson-NN` (or hidden `preview/a1-lesson-NN`).
 
 | Checked | Rules |
 | --- | --- |

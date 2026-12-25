@@ -1,11 +1,18 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { accessibility, listen, lookAt, openLesson, solve, wordsOf } from './support/a1-lesson';
 import { expect, test } from './support/hardened-browser.mjs';
 
+const isRedirectStub = (filePath: string) =>
+  existsSync(filePath) && /http-equiv\s*=\s*["']?refresh/i.test(readFileSync(filePath, 'utf8').slice(0, 1024));
+
 /** Every lesson of the A1 course in a browser (#14360). A lesson is found by its page, so a new one needs no entry here. */
 const LESSONS = ['', 'preview/', 'a1/'].flatMap((folder) =>
-  (existsSync(`dist/${folder}`) ? readdirSync(`dist/${folder}`) : []).filter((name) => /^a1-lesson-\d+$/.test(name)).map((name) => `/${folder}${name}/`));
+  (existsSync(`dist/${folder}`) ? readdirSync(`dist/${folder}`) : [])
+    .filter((name) => (folder === 'a1/' ? /^(?:a1-)?lesson-\d+$/.test(name) : /^a1-lesson-\d+$/.test(name)))
+    .filter((name) => !isRedirectStub(`dist/${folder}${name}/index.html`))
+    .map((name) => `/${folder}${name}/`),
+);
 
 
 /** Place, pictures and both themes at one width. */
@@ -28,6 +35,7 @@ for (const lesson of LESSONS) {
     test.setTimeout(180_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     const errors = await openLesson(page, lesson);
+    if (!lesson.startsWith('/preview/')) await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     const faults = [...(await lookAround(page, 1440)), ...(await lookAround(page, 390))];
     const english = await wordsOf(page);
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -40,6 +48,25 @@ for (const lesson of LESSONS) {
     if ((await wordsOf(phone)) !== english) faults.push('the lesson speaks another language when the site is in Ukrainian');
     faults.push(...(await solve(phone, true)), ...(await lookAt(phone)), ...phoneErrors);
     expect(faults).toEqual([]);
+  });
+}
+
+if (existsSync('dist/a1/index.html') && existsSync('dist/a1/lesson-01/index.html')) {
+  test('/a1/ public entrance renders cleanly at 390/1440 px day and night and links to lesson 1 and /a1-v1/ (defect class: a1_entrance_broken_layout_or_missing_links)', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error' && !message.text().includes('net::ERR_')) errors.push(message.text());
+    });
+    await page.goto('/a1/', { timeout: 20_000 });
+    await page.evaluate(() => document.fonts.ready);
+    const faults = [...(await lookAround(page, 1440)), ...(await lookAround(page, 390)), ...errors];
+    expect(faults).toEqual([]);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('[data-for="new"] a.start')).toHaveAttribute('href', '/a1/lesson-01/');
+    await expect(page.locator('main a[href="/a1-v1/"]')).toHaveCount(1);
+    await page.click('#unit-2 summary');
+    await expect(page.locator('#unit-2')).toHaveAttribute('open', '');
   });
 }
 
