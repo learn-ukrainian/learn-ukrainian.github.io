@@ -6,7 +6,7 @@ import pytest
 
 from scripts.a1_course import course, text, ukrainian
 from scripts.a1_course.page import Page, plain, read_page
-from tests.a1_course.test_check import ALL_LETTERS, PARTS, facts, island, run
+from tests.a1_course.test_check import ALL_LETTERS, PARTS, TABLE, entry, fact, facts, island, run, said
 from tests.a1_course.test_check import lesson as built_lesson
 from tests.test_stress import sentence_stress_db  # noqa: F401  (a fixture)
 
@@ -40,6 +40,9 @@ def test_teacher_gets_only_applicable_questions_and_the_whole_review_unit() -> N
     assert "accusative" in meal and "reply" in meal and "italics" not in meal
     assert "vocative" in photo and rows[17]["title"] in photo and "accusative" not in photo
     assert "italics" in course.teacher_questions(lesson(8), rows)
+    # “вода́” of lesson 27 stands with its meaning in the alphabet of lesson 1: no fault there, but one in lesson 29.
+    assert "shown with its meaning" in course.teacher_questions(lesson(1), rows)
+    assert "shown with its meaning" not in meal
     assert lesson(50)["closed_set"] in course.teacher_questions(lesson(50), rows)
 
 
@@ -144,13 +147,16 @@ def test_english_directions_glossary_labels_and_credits_are_not_lesson_headings(
         ("Мене́ зва́ти кіт. У мене кіт.", "“у мене” needs a stress mark, and the lesson never prints ме́не"),
         ("У ме́не кіт. У мене кіт. Мене́ зва́ти кіт.", None),
         ("Кіт у ___ мене́ зва́ти.", None),
+        ("Ме́не зва́ти кіт. У ме́не кіт.", "the stress of “Ме́не” is wrong: мене́"),
     ],
 )
 def test_the_command_refuses_a_stress_that_the_phrase_makes_wrong(
     sentences: str, reason: str | None, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Defect: “у мене́” passes, or an unmarked “у мене” does, because each stress of the word is right somewhere."""
-    code, out = run(tmp_path, capsys, built_lesson(PARTS, letters=ALL_LETTERS, text=f"<p>{sentences}</p>"))
+    """Defect: “у мене́” passes, or an unmarked “у мене” does; or the right “у ме́не” is refused, because ULIF has only
+    “мене́” for the word alone."""
+    html, only_alone = built_lesson(PARTS, letters=ALL_LETTERS, text=f"<p>{sentences}</p>"), fact("мене", stress=["мене́"])
+    code, out = run(tmp_path, capsys, html, change=only_alone, table=[*TABLE, entry("мене́", 0)])
     assert (code, (reason or "0 fault(s)") in out) == (1 if reason else 0, True), out
 
 
@@ -170,7 +176,39 @@ def test_a_noun_after_a_numeral_is_checked_with_the_dictionaries(
 ) -> None:
     """Defect: “два брати́” passes, because “брати́” is right without the numeral."""
     page = page_at(tmp_path, 18, f"<p>{sentence}</p>")
-    assert ukrainian.phrase_stress(page) == [["Title", fault] for fault in faults]
+    assert ukrainian.phrase_stress(page)["phrases"] == [["Title", fault] for fault in faults]
+
+
+def fill_in(sentence: str, answer: str, options: list[str], heard: str) -> dict:
+    item = {"sentence": sentence, "answer": answer, "options": options, "sound": said(heard), "explanation": "Why."}
+    return {"englishOnly": True, "items": [item]}
+
+
+@pytest.mark.parametrize(("key", "right"), [("ме́не", True), ("мене́", False)])
+def test_a_key_with_a_wrong_stress_is_refused_in_its_sentence(
+    key: str, right: bool, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect: the key of an exercise makes “у мене́”; the recording says “у ме́не”, and nothing reads the whole sentence."""
+    part = fill_in("У ___ кіт.", key, ["мене́", "ме́не"], "У ме́не кіт.")
+    part["items"] += PARTS["FillIn"]["items"]
+    html = built_lesson({**PARTS, "FillIn": part}, letters=ALL_LETTERS)
+    code, out = run(tmp_path, capsys, html, change=fact("мене", stress=["мене́"]))
+    assert (code, "in “у мене” the stress of “мене́” is wrong: ме́не" in out) == (0 if right else 1, not right), out
+
+
+def test_another_key_after_a_numeral_needs_a_new_receipt(
+    sentence_stress_db: object,  # noqa: F811
+    tmp_path: Path,
+) -> None:
+    """Defect: the key changes from “дві сестри́” to “дві се́стри”, and the old receipt still says that all is well."""
+    pages = [
+        page_at(tmp_path, 18, island("FillIn", fill_in("Дві ___.", key, ["се́стри", "сестри́"], "Дві сестри́.")))
+        for key in ("сестри́", "се́стри")
+    ]
+    good, bad = (ukrainian.phrase_stress(page) for page in pages)
+    assert good == {"phrases": [], "right": ["сестри́"]}
+    assert bad["phrases"] == [["Title", "in “дві сестри” the stress of “се́стри” is wrong: сестри́"]]
+    assert ukrainian.digest(pages[0]) != ukrainian.digest(pages[1])
 
 
 @pytest.mark.parametrize("known", [None, [["talk", "wrong stress"]], []])

@@ -50,6 +50,7 @@ class Component:
     name: str
     props: dict[str, Any]
     html: Tag
+    place: str = ""
 
 
 @dataclass
@@ -152,7 +153,7 @@ def read_page(path: Path, lesson: int) -> Page:
                 page.lines.append(Line(label, place, "label", inside))
         if tag.name == "astro-island":
             data = {key: _decode(value) for key, value in json.loads(str(tag["props"])).items()}
-            part = Component(json.loads(str(tag["opts"]))["name"], data, tag)
+            part = Component(json.loads(str(tag["opts"]))["name"], data, tag, place)
             page.components.append(part)
             if in_passage and page.passage is not None and part.name == "DialogueBox":
                 page.passage.extend(text for key, text in strings(data.get("exchanges")) if key == "text")

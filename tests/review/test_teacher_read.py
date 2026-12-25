@@ -936,9 +936,26 @@ def test_a_lesson_without_a_known_kind_is_refused(teaches: str | None, tmp_path:
     assert tr.main(["check-a1", "1", "--dist", str(dist)], root=tmp_path) == 1
 
 
+def test_an_explicit_plan_does_not_take_away_the_questions(tmp_path: Path) -> None:
+    """Defect class: with --plan the teacher gets no questions, and a lesson without a kind is not refused."""
+    plan = tmp_path / "other.md"
+    plan.write_text("Another order of the parts.", encoding="utf-8")
+    packet = tr.build_plan_packet("a1/lesson-29", extra_plan=plan)
+    assert "accusative of things before its explanation" in packet
+    assert packet.count("## Lesson plan") == 1 and "Another order of the parts." in packet
+    assert tr.build_plan_packet("bio/someone", extra_plan=plan) == "Another order of the parts."
+    _write_a1_lesson(tmp_path, tmp_path / "site/dist", number=1, teaches="poetry")
+    with pytest.raises(ValueError, match=r"lessons\.tsv"):
+        tr.build_plan_packet("a1/lesson-01", root=tmp_path, extra_plan=plan)
+
+
 def test_the_teacher_sees_every_choice_and_its_feedback(tmp_path: Path) -> None:
     """Defect class: a second right answer or a wrong explanation is not in the text the teacher gets."""
-    fill = {"items": [1, [[0, {"sentence": [0, "У ___ є брат."], "answer": [0, "мене"], "options": [1, [[0, "мене"], [0, "тебе"]]]}]]]}
+    gap = {"sentence": [0, "У ___ є брат."], "answer": [0, "мене"], "options": [1, [[0, "мене"], [0, "тебе"]]],
+           "explanation": [0, "general reason"]}
+    own = {**gap, "mode": [0, "form-choice"], "explanation": [0, "never shown"],
+           "optionWhy": [1, [[0, "about me"], [0, "about you"]]]}
+    fill = {"items": [1, [[0, gap], [0, own]]]}
     quiz = {"questions": [1, [[0, {"question": [0, "Yes?"], "optionWhy": [1, [[0, "так is yes"]]],
                                    "options": [1, [[0, {"text": [0, "так"], "correct": [0, True]}]]]}]]]}
     extra = "".join(
@@ -947,7 +964,9 @@ def test_the_teacher_sees_every_choice_and_its_feedback(tmp_path: Path) -> None:
     )
     html_path = _write_a1_lesson(tmp_path, tmp_path / "site/dist", extra_main=extra)
     text = tr._render_readable_page_txt(html_path)
-    assert "мене / тебе" in text and "так is yes" in text
+    assert "мене / тебе" in text and "так is yes" in text and "general reason" in text
+    assert "мене (feedback: about me)" in text and "тебе (feedback: about you)" in text
+    assert "never shown" not in text  # FillIn shows the reason of the choice instead
 
 
 def test_prepare_and_start_build_plan_packet_and_respect_limits(tmp_path: Path) -> None:

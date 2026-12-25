@@ -51,6 +51,13 @@ What the guide does not tell you:
 - **The computer voice is not ready for lessons.** The lesson check accepts only recordings by Anna Ohoiko and from
   Wikimedia Commons ([Computer Voice](computer-voice.md), section 1). If neither has the word, ask the coordinator.
 
+Before you build, make sure of two things. Without them the checks below refuse the lesson:
+
+- The column `teaches` of [`lessons.tsv`](../../plans/a1-course/lessons.tsv) says what the lesson teaches. It selects the
+  checks and the teacher's questions ([what each kind needs](../../plans/a1-course/README.md#what-is-checked-in-each-lesson)).
+  If it does not fit your lesson, ask the coordinator.
+- The main text stands in one section with the ID `main-text`. The check counts its words.
+
 Build and check lesson N (`NN` has two digits):
 
 ```bash
@@ -104,7 +111,8 @@ coordinator. The text never goes into the repository.
    .venv/bin/python -m scripts.review.teacher_read prepare <page> --out-dir "$LU_TASK_SCRATCH/read" --parts
    ```
 
-2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files.
+2. **Read.** The coordinator gives the briefs to Gemini Neon, which changes no files. For an A1 lesson only the briefs of
+   the parts are used, not the one for the whole page.
 3. **Settle every `MUST`,** a point that is wrong or misleads a learner. Repair it, or decline it with proof; if Neon does not
    accept the proof, ask the coordinator. `COULD` is a matter of taste, and you choose. After a repair, build and prepare
    again, and Neon reads what changed, until nothing wrong is left. Tell the coordinator about each doubt on the plan and

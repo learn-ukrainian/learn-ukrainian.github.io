@@ -13,6 +13,7 @@ from collections.abc import Iterable
 from typing import Any
 
 from scripts.a1_course.course import teaching
+from scripts.a1_course.exercises import completed
 from scripts.a1_course.page import ACUTE, CYRILLIC, Fault, Page, plain
 
 APOSTROPHE = re.compile("[’ʼ]")  # the word table and VESUM write '
@@ -49,35 +50,53 @@ def page_words(page: Page) -> dict[str, str]:
     return {w: p for w, p in places.items() if not any(sign != w and sign.startswith(w) for sign in signs)}
 
 
+def _counted(page: Page) -> list[str]:
+    """Phrases with a numeral, also in a completed exercise. Only the dictionaries can judge these."""
+    texts = [text for text, _ in [*phrases(page), *completed(page)]]
+    return [text for text in texts if COUNTED.search(plain(text))]
+
+
 def digest(page: Page) -> str:
-    return hashlib.sha256("\n".join(sorted(text for text, _ in phrases(page))).encode()).hexdigest()
+    # Another key can make “дві се́стри” from the same words, so the completed phrase counts too.
+    texts = {text for text, _ in phrases(page)} | set(_counted(page))
+    return hashlib.sha256("\n".join(sorted(texts)).encode()).hexdigest()
 
 
-def phrase_stress(page: Page) -> list[list[str]]:
-    """Stress that the phrase decides, not the word: “у ме́не” beside “мене́”, “два бра́ти” beside “брати́”. Each fault is
-    a place and a reason. A noun after a numeral needs the dictionaries; without them only the pronouns are checked."""
+def phrase_stress(page: Page) -> dict[str, list]:
+    """Stress that the phrase decides, not the word: “у ме́не” beside “мене́”, “два бра́ти” beside “брати́”.
+
+    ``phrases`` holds each fault, a place and a reason. ``right`` holds the words whose stress is right because of
+    their phrase, if they stand in no other phrase. A noun after a numeral needs the dictionaries; without them only the
+    pronouns are checked."""
     from scripts.verification.stress import check_sentence_stress
 
     # A gap breaks the phrase, so the words on its two sides are not read together.
-    pieces = {
-        piece: line.place for line in reversed(page.lines) for piece in FOREIGN.split(GAP.sub(" | ", line.text))
-    }
+    texts = [(GAP.sub(" | ", line.text), line.place) for line in page.lines] + completed(page)
+    pieces = {piece: place for text, place in reversed(texts) for piece in FOREIGN.split(text)}
     printed = {word.lower() for piece in pieces for word in words(piece) if ACUTE in word}
-    found = []
+    faults, right, free = [], set(), set()
     for piece, place in reversed(pieces.items()):
-        # The check passes over a word without a mark. With a mark on every vowel, the word is reported
-        # wherever the phrase decides its stress.
-        marked = WORD.sub(lambda w: w[0] if ACUTE in w[0] else VOWEL.sub(lambda v: v[0] + ACUTE, w[0]), piece)
-        for fault in check_sentence_stress(marked):
-            right = " or ".join(fault["expected"])
-            if fault["word"] in piece:
-                reason = f"in “{plain(fault['phrase'])}” the stress of “{fault['word']}” is wrong: {right}"
-            elif printed.isdisjoint(form.lower() for form in fault["expected"]):
-                reason = f"“{plain(fault['phrase'])}” needs a stress mark, and the lesson never prints {right}"
-            else:  # as with single words, one mark in the lesson is enough
+        # The check passes over a right stress and a word without a mark. With a mark on every vowel, it reports each
+        # word whose stress the phrase decides.
+        marked = WORD.sub(lambda w: VOWEL.sub(lambda v: v[0] + ACUTE, w[0].replace(ACUTE, "")), piece)
+        decided = {plain(marked[: fault["span"][0]]): fault for fault in check_sentence_stress(marked)}
+        found = list(WORD.finditer(piece))
+        for match in found:
+            word, fault = match[0], decided.get(plain(piece[: match.start()]))
+            if fault is None:
+                if len(found) > 1:  # a word on a card or a button has no phrase
+                    free.add(word.lower())
                 continue
-            found.append([place, reason])
-    return found
+            forms, phrase = [form.lower() for form in fault["expected"]], plain(fault["phrase"])
+            if word.lower() in forms:
+                right.add(word.lower())
+            elif ACUTE in word:
+                reason = f"in “{phrase}” the stress of “{word}” is wrong: {' or '.join(forms)}"
+                faults.append([place, reason])
+            elif printed.isdisjoint(forms):  # as with single words, one mark in the lesson is enough
+                reason = f"“{phrase}” needs a stress mark, and the lesson never prints {' or '.join(forms)}"
+                faults.append([place, reason])
+    return {"phrases": faults, "right": sorted(right - free)}
 
 
 def ask_dictionaries(page: Page) -> dict[str, Any]:
@@ -101,7 +120,7 @@ def ask_dictionaries(page: Page) -> dict[str, Any]:
     for start in range(0, len(asked), 500):
         for row in verify_stresses(asked[start : start + 500])["words"]:
             stresses[row["input"].lower()] |= {reading["stressed_form"].lower() for reading in row["readings"]}
-    facts: dict[str, Any] = {"sha256": digest(page), "words": {}, "russianisms": [], "phrases": phrase_stress(page)}
+    facts: dict[str, Any] = {"sha256": digest(page), "words": {}, "russianisms": [], **phrase_stress(page)}
     for form in forms:
         analyses = [row for spelling in (form, form.capitalize(), form.upper()) for row in vesum.get(spelling) or []]
         fact: dict[str, Any] = {"lemmas": sorted({row["lemma"] for row in analyses}), "stress": sorted(stresses[form])}
@@ -130,13 +149,14 @@ def either(stressed: str) -> set[str]:
     return {stressed} | {plain(stressed[:place]) + ACUTE + plain(stressed[place:]) for place in marks}
 
 
-def _stress_faults(places: dict[str, str], facts: dict[str, Any], table: list[dict]) -> Found:
-    """The word table counts as a dictionary here: each of its stresses has a source."""
+def _stress_faults(places: dict[str, str], facts: dict[str, Any], table: list[dict], right: set[str]) -> Found:
+    """The word table counts as a dictionary here: each of its stresses has a source. ``right`` has its stress from
+    the phrase: ULIF gives “мене́” for the word alone, and “у ме́не” is right too."""
     marked = {plain(word) for word in places if ACUTE in word}
     in_table = {plain(entry["stressed"]): entry["stressed"].lower() for entry in table if ACUTE in entry["stressed"]}
     for word, place in places.items():
         sources = [*facts["words"][plain(word)]["stress"], *filter(None, [in_table.get(plain(word))])]
-        allowed = {form for stressed in sources for form in either(stressed)}
+        allowed = {form for stressed in sources for form in either(stressed)} | ({word.lower()} & right)
         if word.count(ACUTE) > 1 and word.lower() not in allowed:
             yield place, f"“{word}” has two stress marks"
         elif len(VOWEL.findall(word)) > 1 and plain(word) not in marked and allowed:
@@ -147,7 +167,9 @@ def _stress_faults(places: dict[str, str], facts: dict[str, Any], table: list[di
             yield place, f"the stress of “{word}” is wrong: {' or '.join(sources)}"
 
 
-def _table_faults(page: Page, places: dict[str, str], facts: dict[str, Any], row: dict, table: list[dict]) -> Found:
+def _table_faults(
+    page: Page, places: dict[str, str], facts: dict[str, Any], row: dict, table: list[dict], right: set[str]
+) -> Found:
     def lemmas(text: str) -> set[str]:
         return {
             plain(x) for word in words(text) for x in [word, *facts["words"].get(plain(word), {}).get("lemmas", [])]
@@ -197,7 +219,7 @@ def _table_faults(page: Page, places: dict[str, str], facts: dict[str, Any], row
                 if plain(member) not in practice:
                     yield "closed set", f"“{member}” needs practice {mode}"
     met = {lemma for word in places for lemma in lemmas(word)}
-    printed = {word.lower() for word in places if ACUTE in word}
+    printed = {word.lower() for word in places if ACUTE in word} - right
     in_table = {entry["stressed"].lower() for entry in table}
     for entry in table:
         if (
@@ -228,14 +250,15 @@ def ukrainian_faults(page: Page, facts: dict[str, Any] | None, row: dict, table:
     if not facts or facts["sha256"] != digest(page):
         state = "is old: the Ukrainian changed after it" if facts else "is missing"
         return [Fault(page.lesson, "receipt", f"the dictionary receipt {state}; run the check with --receipts")]
-    if "phrases" not in facts and any(COUNTED.search(plain(text)) for text, _ in phrases(page)):
+    if "phrases" not in facts and _counted(page):
         reason = "the dictionary receipt is older than the check of stress after a numeral; run the check with --receipts"
         return [Fault(page.lesson, "receipt", reason)]
-    places = page_words(page)
+    places, now = page_words(page), phrase_stress(page)
+    right = {*facts.get("right", []), *now["right"]}
     found = [
         (place, f"VESUM has no form “{w}”") for w, place in places.items() if not facts["words"][plain(w)]["lemmas"]
     ]
     found += [(bad["place"], f"Russianism “{bad['form']}”") for bad in facts["russianisms"]]
-    found += [*_stress_faults(places, facts, table), *_table_faults(page, places, facts, row, table)]
-    found += [(place, reason) for place, reason in [*facts.get("phrases", []), *phrase_stress(page)]]
+    found += [*_stress_faults(places, facts, table, right), *_table_faults(page, places, facts, row, table, right)]
+    found += [(place, reason) for place, reason in [*facts.get("phrases", []), *now["phrases"]]]
     return [Fault(page.lesson, place, reason) for place, reason in dict.fromkeys(found)]

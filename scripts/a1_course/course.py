@@ -120,11 +120,14 @@ def teaching(row: dict) -> dict[str, str]:
 def teacher_questions(row: dict, lessons: list[dict]) -> str:
     """Give the reader the sequence of grammar points and the questions that apply to this lesson."""
     topics = teaching(row)
+    # The learner reads the first words of the alphabet before their lesson in the word table, with a picture or a gloss.
+    glossed = " A word shown with its meaning is not a fault here." if "letters" in topics else ""
     questions = [
         f"## What this lesson teaches — {row['teaches']}",
         "Answer each of these questions in your reading.",
         "Which word on the page is not in the lists of words taught up to this lesson? Names and other forms of a "
-        "listed word are not new. In which exercise could a second answer also be right? Both are always a MUST.",
+        f"listed word are not new.{glossed} In which exercise could a second answer also be right? "
+        "Both are always a MUST.",
         "Can a beginner solve each task with the forms taught so far? Which form arrives too early? "
         "Does the language of explanations and directions suit the unit?",
     ]

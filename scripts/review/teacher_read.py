@@ -936,9 +936,15 @@ def _render_readable_page_txt(
             elif comp_name == "FillIn":
                 for item in props.get("items", []) or []:
                     if isinstance(item, dict):
-                        choice = " / ".join(str(o) for o in item.get("options") or [])
+                        options, reasons = item.get("options") or [], item.get("optionWhy")
+                        # As in FillIn.tsx: in these modes a reason for each choice replaces the explanation.
+                        own = item.get("mode") in ("form-choice", "orthography") and reasons is not None
+                        choice = " / ".join(str(o) for o in options)
                         offered = f" [choice: {choice}]" if choice else ""
-                        emitted_here.append(f"- Fill in: {item.get('sentence', '')}{offered} -> {item.get('answer', '')} ({item.get('explanation', '')})")
+                        why = "" if own else f" ({item.get('explanation', '')})"
+                        emitted_here.append(f"- Fill in: {item.get('sentence', '')}{offered} -> {item.get('answer', '')}{why}")
+                        if own:
+                            emitted_here += [f"  - {o} (feedback: {r})" for o, r in zip(options, reasons or [], strict=False)]
             elif comp_name == "CountSyllables":
                 for item in props.get("items", []) or []:
                     if isinstance(item, dict):
@@ -1044,7 +1050,7 @@ def _render_readable_page_txt(
 
 def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None = None) -> str:
     """Build a concise plan + prior/next context + standing owner decisions file for the reader."""
-    if extra_plan is not None:
+    if extra_plan is not None and not re.fullmatch(r"a1/lesson-\d+", page):
         return extra_plan.read_text(encoding="utf-8")
 
     sections: list[str] = [f"# Plan and standing decisions for `{page}`"]
@@ -1100,7 +1106,9 @@ def build_plan_packet(page: str, *, root: Path = ROOT, extra_plan: Path | None =
                     )
                 )
             plan_file = course_dir / "lessons" / f"lesson-{nn}" / "plan.md"
-            if plan_file.is_file():
+            if extra_plan is not None:  # in place of the plan of the lesson; the questions of its kind stay
+                sections.append("## Lesson plan\n\n" + extra_plan.read_text(encoding="utf-8").strip())
+            elif plan_file.is_file():
                 # Keep the pedagogical order section of plan.md, leaving out internal build/CI notes.
                 raw_plan = plan_file.read_text(encoding="utf-8")
                 cut = raw_plan.find("\n## Changes to the text")
@@ -3513,7 +3521,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_rec.add_argument("--tutor", type=Path, default=None, help=f"Path to tutor text to hash (or use --tutor-sha256 / {TUTOR_ENV})")
     p_rec.add_argument("--tutor-sha256", default=None, help="Explicit 64-char SHA-256 of tutor text")
-    p_rec.add_argument("--plan", type=Path, default=None, help="Optional explicit plan.md to hash (default: auto-built plan packet)")
+    p_rec.add_argument("--plan", type=Path, default=None, help="The same --plan as for `prepare`, if it had one (default: auto-built plan packet)")
     p_rec.add_argument("--plan-sha256", default=None, help="Explicit 64-char SHA-256 of plan packet")
     p_rec.add_argument(
         "--sound-sha256",
@@ -3749,7 +3757,7 @@ def main(argv: list[str] | None = None, *, root: Path = ROOT) -> int:
             plan_sha = (
                 args.plan_sha256
                 if args.plan_sha256
-                else (sha256_file(args.plan) if args.plan else None)
+                else (sha256_bytes(build_plan_packet(args.page, root=root, extra_plan=args.plan).encode("utf-8")) if args.plan else None)
             )
             must_items: list[dict[str, Any]] = []
             if args.must_file is not None:
