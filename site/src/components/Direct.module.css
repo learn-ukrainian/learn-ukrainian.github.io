@@ -446,6 +446,22 @@
   line-height: 1.2;
 }
 
+/* A card with handwriting: print and handwriting side by side, then the word, its meaning and the video. */
+.letterGridRich { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.letterGridRich .letterCard {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 0.35rem 0.3rem;
+  min-width: 0; padding: 0.6rem;
+}
+.letterGridRich .letterCard > * { grid-column: 1 / -1; }
+.letterGridRich .letterCard > .letterCardUpper { grid-column: 1; font-size: 2rem; line-height: 1; }
+.letterGridRich .letterCard > .letterCardLower { grid-column: 2; margin: 0; font-size: 2rem; font-weight: 800; line-height: 1; color: var(--ifm-heading-color); }
+.letterGridRich .letterCard > .letterCardHand { grid-column: 3; justify-self: end; max-width: 100%; height: 3.4rem; object-fit: contain; border-radius: 6px; }
+.letterGridRich .letterCardWord { max-width: 100%; margin: 0; font-size: 1.05rem; }
+.letterGridRich .letterCardNote { margin: 0 0 0 0.2rem; font-size: 0.95rem; font-style: normal; text-align: left; color: var(--lu-text-muted); }
+.letterGridRich .letterCard > [data-activity='video'] { width: 100%; }
+.letterGridRich .letterCard > [data-activity='video'] button { width: 100%; }
+.letterGridRich .letterCard:has(iframe) { grid-column: 1 / -1; }
+
 /* ─── VocabCard ─── */
 
 .vocabCardsContainer {

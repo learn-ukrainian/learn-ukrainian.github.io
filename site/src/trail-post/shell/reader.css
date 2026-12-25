@@ -375,6 +375,11 @@
     font-size: min(var(--title-size), 13.3cqi);
     max-width: 7.5em;
   }
+  /* A word of 13 letters needs up to 8.5em there. */
+  .intro h1.longest {
+    font-size: min(var(--title-size), 11.5cqi);
+    max-width: 8.6em;
+  }
   .start {
     gap: 1.35rem;
   }

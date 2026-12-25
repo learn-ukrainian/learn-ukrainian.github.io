@@ -65,6 +65,18 @@ one A1 textbook has 1,656.
 them as bad, but the law and PULS use `поліцейський`, so the learner must recognise them. To speak, the learner uses
 `поліція`. The A2 of this row is the PULS level of `поліцейський`; PULS does not have `поліціянт`.
 
+## Rules for the text
+
+- **The reader is a grown-up.** The text uses the normal term and explains it once in a plain sentence: a syllable is a
+  *syllable*, with `склад` beside it, never a "beat". No nursery words, no pet names for letters, no cheering.
+- **Handwriting is taught before it is practised.** The block `guide` stands directly before a handwriting practice, after
+  one short paragraph. For each letter it shows where the pen starts, the order and direction of the strokes, the height
+  against the lines, the join with the next letter and one usual mistake beside the right form. Two or three joined words
+  follow. The practice and the teaching part link to each other (`guided: true`).
+- **A letter is taught in the form of the Ukrainian school.** Compare it with a Ukrainian copybook, name the copybook in the
+  plan of the lesson, and draw the letter yourself. Then `letterStrokes.ts` gets the form and `letterGuides.ts` the arrows and
+  the texts; the lesson only names its letters: `letterGuides('П', 'Р')`.
+
 ## How a lesson is made
 
 | Step | Who |
@@ -73,8 +85,16 @@ them as bad, but the law and PULS use `поліцейський`, so the learner
 | 2. Run the check below and repair what it finds | the writer |
 | 3. Edit the English | Astra |
 | 4. Read the page as a teacher and check the Ukrainian | Gemini Neon, then Sol |
-| 5. Read the page | the operator |
-| 6. Freeze the lesson and publish it | after the operator's yes |
+| 5. Review the finished page once more, as described below | Gemini Neon, or another who did not make it |
+| 6. Read the page: lessons 1 to 4, the first lesson after each change in the share of Ukrainian (27, 56, 84 and 108, where units 4, 7, 10 and 13 start), and each lesson with a question for the operator | the operator |
+| 7. Freeze the lesson and publish it | after the operator's yes; the lessons not named in step 6 after the final review |
+| 8. Look at the public page once | Gemini Neon |
+
+**The final review** comes after all repairs. The reviewer goes through the built page like a learner, at 390 and 1440 px:
+reads all of it, does every exercise once right and once wrong, plays every sound and looks at every picture. A reviewer
+without a browser gets pictures of every part, the sound files with their words, and the results of the exercises from a
+browser run. The review answers four questions: what would a learner stumble over, what is wrong, what is dull or childish,
+and may the page go on. When something changes afterwards, the reviewer looks at that part again.
 
 A person judges whether a lesson is good. The machine finds the mistakes that can be described.
 **When a reader finds such a mistake, it becomes a check in the same week**, with a planted fault in
@@ -91,13 +111,14 @@ covered or outside the screen, a lost picture, pale letters, labels in another l
 does each exercise once right and once wrong.
 
 The command prints one line for each fault. CI runs it after each build of the site. It finds
-a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1-lesson-NN`.
+a lesson by its folder `site/src/data/a1/lessons/lesson-NN` and its page `a1/lesson-NN` (or hidden `preview/a1-lesson-NN`).
 
 | Checked | Rules |
 | --- | --- |
-| Text | no production notes, no descriptions of sounds, no orders outside an exercise, no Ukrainian directions in units 1-6 |
+| Text | no production notes, no descriptions of sounds, no orders outside an exercise, no Ukrainian directions in units 1-6, no syllable called a beat |
 | Course | title and number as in `lessons.tsv`; complete letter cards; only letters already met |
 | Exercises | one right answer, a key that agrees with the recording, feedback for each answer, no answer shown before |
+| Handwriting | a teaching part directly before each practice of joined letters, with every letter that is practised alone and two or three words |
 | Links | each link and video opens (outside addresses are asked once, with `--receipts`); a letter card has the video of its own letter |
 | Sound | each Ukrainian word has a recording by Anna Ohoiko or from Wikimedia Commons, credited on the page with its licence; none is lost, silent, cut, late or much louder than the others |
 | Ukrainian | each form is in VESUM, each stress is one the dictionaries give, no Russianism; the words `words.tsv` gives this lesson, and none it gives a later one |
