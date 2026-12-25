@@ -136,7 +136,7 @@ import asyncio, importlib.util, os, sys
 
 opened = []
 sys.addaudithook(lambda event, args: opened.append(os.fsdecode(args[0]))
-                 if event == "open" and isinstance(args[0], (str, bytes)) else None)
+                 if event in ("open", "sqlite3.connect") and not isinstance(args[0], int) else None)
 spec = importlib.util.spec_from_file_location("sources_server", sys.argv[1])
 server = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(server)

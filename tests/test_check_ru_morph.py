@@ -215,10 +215,13 @@ def test_simultaneous_first_questions_load_one_analyzer(monkeypatch):
         got.append(check_ru_morph._analyzer("_morph_uk"))
 
     threads = [threading.Thread(target=ask) for _ in range(2)]
-    for thread in threads:
-        thread.start()
-    for thread in threads:
-        thread.join(timeout=10)
-    monkeypatch.delitem(vars(check_ru_morph), "_morph_uk", raising=False)
+    try:
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(timeout=10)
+    finally:
+        # Not through monkeypatch: it would put the stand-in back after the test.
+        vars(check_ru_morph).pop("_morph_uk", None)
     assert loads == ["uk"]
     assert len(got) == 2 and got[0] is got[1]
