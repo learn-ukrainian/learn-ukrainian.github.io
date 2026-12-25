@@ -83,7 +83,9 @@
 }
 .a1 .lessons a {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  column-gap: 0.7rem;
   min-height: 44px;
   font: 700 1.22rem/1.25 var(--serif);
 }
@@ -92,7 +94,6 @@
 }
 .a1 [data-here]::after {
   content: 'you were here';
-  margin-left: 0.7rem;
   font: 400 0.9rem var(--sans);
   color: var(--soft);
 }
@@ -101,7 +102,7 @@
 .a1 .start {
   display: block;
   max-width: 32rem;
-  padding: 1.1rem 1.4rem;
+  padding: 1.1rem min(1.4rem, 6vw);
   color: var(--lu-on-primary-fill);
   background: var(--primary);
   border: 0;
@@ -117,7 +118,8 @@
 }
 .a1 .start b {
   text-decoration: none;
-  font: 700 1.7rem/1.2 var(--serif);
+  /* Enlarged text keeps a long title whole. */
+  font: 700 clamp(1.4rem, 7vw, 1.7rem) / 1.2 var(--serif);
 }
 .a1 .start b::after {
   content: ' →';
